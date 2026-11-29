@@ -1,0 +1,505 @@
+{
+  "structural_sections": [
+    {
+      "name": "wing tongue",
+      "group": "Wing_R",
+      "center": [
+        131.2500015258789,
+        34.87325543165207,
+        2.8109165728092194
+      ],
+      "axis": "y",
+      "radius": 3,
+      "layer": 2.84,
+      "wall_crossings": [
+        [
+          -1.997,
+          "Outer wall",
+          0.42
+        ],
+        [
+          -1.588,
+          "Inner wall",
+          0.45
+        ],
+        [
+          -1.164,
+          "Inner wall",
+          0.45
+        ]
+      ]
+    },
+    {
+      "name": "inboard pylon neck",
+      "group": "Engine_R_In",
+      "center": [
+        75.9499960266348,
+        132.9999983520508,
+        23.80000094451745
+      ],
+      "axis": "y",
+      "radius": 2.4,
+      "layer": 23.84,
+      "wall_crossings": [
+        [
+          -0.66,
+          "Outer wall",
+          0.42
+        ],
+        [
+          -0.231,
+          "Inner wall",
+          0.489
+        ],
+        [
+          0.231,
+          "Inner wall",
+          0.489
+        ],
+        [
+          0.66,
+          "Outer wall",
+          0.42
+        ]
+      ]
+    },
+    {
+      "name": "outboard pylon neck",
+      "group": "Engine_R_Out",
+      "center": [
+        98.19499785090655,
+        133.00000451660156,
+        20.300002415757106
+      ],
+      "axis": "y",
+      "radius": 2.4,
+      "layer": 20.36,
+      "wall_crossings": [
+        [
+          -0.66,
+          "Outer wall",
+          0.42
+        ],
+        [
+          -0.231,
+          "Inner wall",
+          0.489
+        ],
+        [
+          0.231,
+          "Inner wall",
+          0.489
+        ],
+        [
+          0.66,
+          "Outer wall",
+          0.42
+        ]
+      ]
+    },
+    {
+      "name": "main gear oleo",
+      "group": "Gear_R_Wing",
+      "center": [
+        81.00000305175782,
+        160.62500117527583,
+        2.0200007103967117
+      ],
+      "axis": "x",
+      "radius": 2.2,
+      "layer": 2.0,
+      "wall_crossings": [
+        [
+          -0.82,
+          "Outer wall",
+          0.42
+        ],
+        [
+          -0.411,
+          "Inner wall",
+          0.45
+        ],
+        [
+          0.009,
+          "Inner wall",
+          0.442
+        ],
+        [
+          0.084,
+          "Inner wall",
+          0.442
+        ],
+        [
+          0.51,
+          "Inner wall",
+          0.45
+        ],
+        [
+          0.928,
+          "Outer wall",
+          0.42
+        ]
+      ]
+    },
+    {
+      "name": "nose gear oleo",
+      "group": "Gear_Nose",
+      "center": [
+        37.00000053405762,
+        161.3000030517578,
+        1.6500004291455497
+      ],
+      "axis": "x",
+      "radius": 2.2,
+      "layer": 1.64,
+      "wall_crossings": [
+        [
+          -0.82,
+          "Outer wall",
+          0.42
+        ],
+        [
+          -0.411,
+          "Inner wall",
+          0.45
+        ],
+        [
+          -0.0,
+          "Inner wall",
+          0.423
+        ],
+        [
+          0.411,
+          "Inner wall",
+          0.45
+        ],
+        [
+          0.82,
+          "Outer wall",
+          0.42
+        ]
+      ]
+    }
+  ],
+  "tires_with_distinct_dark_wall": 18,
+  "tools": {
+    "Fuselage_R": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "Fuselage_L": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "Stand": [
+      4
+    ],
+    "Gear_R_Body": [
+      3,
+      4
+    ],
+    "Gear_L_Body": [
+      3,
+      4
+    ],
+    "Gear_R_Wing": [
+      3,
+      4
+    ],
+    "Gear_L_Wing": [
+      3,
+      4
+    ],
+    "Gear_Nose": [
+      3,
+      4
+    ],
+    "Wing_R": [
+      3
+    ],
+    "Wing_L": [
+      3
+    ],
+    "Dowel_Aft": [
+      3
+    ],
+    "Dowel_Middle": [
+      3
+    ],
+    "Dowel_Front": [
+      3
+    ],
+    "Engine_R_Out": [
+      3,
+      4
+    ],
+    "Engine_R_In": [
+      3,
+      4
+    ],
+    "Engine_L_Out": [
+      3,
+      4
+    ],
+    "Engine_L_In": [
+      3,
+      4
+    ]
+  },
+  "exposed_details": [
+    "Fuselage_L_2_Blue black.stl",
+    "Fuselage_L_3_Blue black.stl",
+    "Fuselage_L_4_Blue black.stl",
+    "Fuselage_L_5_Blue black.stl",
+    "Fuselage_L_6_Blue black.stl",
+    "Fuselage_L_7_Blue black.stl",
+    "Fuselage_L_8_Alloy.stl",
+    "Fuselage_R_2_Blue black.stl",
+    "Fuselage_R_3_Blue black.stl",
+    "Fuselage_R_4_Blue black.stl",
+    "Fuselage_R_5_Blue black.stl",
+    "Fuselage_R_6_Blue black.stl",
+    "Fuselage_R_7_Blue black.stl"
+  ],
+  "section_fits": {
+    "Wing_L": {
+      "male": {
+        "edges_mm": [
+          -6.0,
+          6.0
+        ],
+        "plate_axis": "x",
+        "layer_mm": 2.84
+      },
+      "socket": {
+        "edges_mm": [
+          -6.22,
+          6.220000000000001
+        ],
+        "plate_axis": "x",
+        "layer_mm": 16.04
+      },
+      "section_clearance_per_side_mm": 0.22
+    },
+    "Wing_R": {
+      "male": {
+        "edges_mm": [
+          -6.0,
+          6.0
+        ],
+        "plate_axis": "x",
+        "layer_mm": 2.84
+      },
+      "socket": {
+        "edges_mm": [
+          -6.22,
+          6.220000000000001
+        ],
+        "plate_axis": "x",
+        "layer_mm": 16.04
+      },
+      "section_clearance_per_side_mm": 0.22
+    },
+    "Engine_L_In": {
+      "male": {
+        "edges_mm": [
+          -0.87,
+          0.87
+        ],
+        "plate_axis": "y",
+        "layer_mm": 25.28
+      },
+      "socket": {
+        "edges_mm": [
+          -1.089,
+          1.096
+        ],
+        "plate_axis": "y",
+        "layer_mm": 1.64
+      },
+      "section_clearance_per_side_mm": 0.223
+    },
+    "Engine_L_Out": {
+      "male": {
+        "edges_mm": [
+          -0.87,
+          0.87
+        ],
+        "plate_axis": "y",
+        "layer_mm": 21.56
+      },
+      "socket": {
+        "edges_mm": [
+          -1.084,
+          1.097
+        ],
+        "plate_axis": "y",
+        "layer_mm": 0.92
+      },
+      "section_clearance_per_side_mm": 0.221
+    },
+    "Engine_R_In": {
+      "male": {
+        "edges_mm": [
+          -0.87,
+          0.87
+        ],
+        "plate_axis": "y",
+        "layer_mm": 25.28
+      },
+      "socket": {
+        "edges_mm": [
+          -1.096,
+          1.089
+        ],
+        "plate_axis": "y",
+        "layer_mm": 1.64
+      },
+      "section_clearance_per_side_mm": 0.223
+    },
+    "Engine_R_Out": {
+      "male": {
+        "edges_mm": [
+          -0.87,
+          0.87
+        ],
+        "plate_axis": "y",
+        "layer_mm": 21.56
+      },
+      "socket": {
+        "edges_mm": [
+          -1.101,
+          1.084
+        ],
+        "plate_axis": "y",
+        "layer_mm": 0.92
+      },
+      "section_clearance_per_side_mm": 0.223
+    },
+    "Gear_Nose": {
+      "male": {
+        "edges_mm": [
+          -1.03,
+          1.03
+        ],
+        "plate_axis": "x",
+        "layer_mm": 1.64
+      },
+      "socket": {
+        "edges_mm": [
+          -1.25,
+          1.25
+        ],
+        "plate_axis": "x",
+        "layer_mm": 0.56
+      },
+      "section_clearance_per_side_mm": 0.22
+    },
+    "Gear_L_Wing": {
+      "male": {
+        "edges_mm": [
+          -1.03,
+          1.03
+        ],
+        "plate_axis": "x",
+        "layer_mm": 2.0
+      },
+      "socket": {
+        "edges_mm": [
+          -1.25,
+          1.25
+        ],
+        "plate_axis": "x",
+        "layer_mm": 15.56
+      },
+      "section_clearance_per_side_mm": 0.22
+    },
+    "Gear_L_Body": {
+      "male": {
+        "edges_mm": [
+          -1.03,
+          1.03
+        ],
+        "plate_axis": "x",
+        "layer_mm": 2.0
+      },
+      "socket": {
+        "edges_mm": [
+          -1.25,
+          1.25
+        ],
+        "plate_axis": "x",
+        "layer_mm": 5.48
+      },
+      "section_clearance_per_side_mm": 0.22
+    },
+    "Gear_R_Wing": {
+      "male": {
+        "edges_mm": [
+          -1.03,
+          1.03
+        ],
+        "plate_axis": "x",
+        "layer_mm": 2.0
+      },
+      "socket": {
+        "edges_mm": [
+          -1.25,
+          1.25
+        ],
+        "plate_axis": "x",
+        "layer_mm": 15.56
+      },
+      "section_clearance_per_side_mm": 0.22
+    },
+    "Gear_R_Body": {
+      "male": {
+        "edges_mm": [
+          -1.03,
+          1.03
+        ],
+        "plate_axis": "x",
+        "layer_mm": 2.0
+      },
+      "socket": {
+        "edges_mm": [
+          -1.25,
+          1.25
+        ],
+        "plate_axis": "x",
+        "layer_mm": 5.48
+      },
+      "section_clearance_per_side_mm": 0.22
+    }
+  },
+  "support_segments": {
+    "Gear_Nose": 185,
+    "Gear_L_Wing": 321,
+    "Gear_R_Wing": 321,
+    "Gear_L_Body": 376,
+    "Gear_R_Body": 376
+  },
+  "stand": {
+    "aircraft_g": 51.28,
+    "stand_g": 7.28,
+    "aircraft_cg_mm": [
+      94.832,
+      -0.038,
+      15.904
+    ],
+    "combined_cg_mm": [
+      94.943,
+      -0.033,
+      12.871
+    ],
+    "rear_load_fraction": 0.508,
+    "base_edge_margin_mm": 19.93,
+    "margin_with_2mm_uncertainty": 17.93,
+    "tip_angle_deg": 38.7,
+    "neck_static_stress_estimate_MPa": 0.1243
+  }
+}

@@ -1,0 +1,128 @@
+{
+ "objects": {
+  "Fuselage_L": {
+   "total_g": 21.78,
+   "by_tool": {
+    "1": 10.54,
+    "2": 2.36,
+    "3": 7.58,
+    "4": 1.3
+   }
+  },
+  "Fuselage_R": {
+   "total_g": 21.16,
+   "by_tool": {
+    "1": 9.96,
+    "2": 2.41,
+    "3": 7.49,
+    "4": 1.3
+   }
+  },
+  "Engine_L_In": {
+   "total_g": 0.52,
+   "by_tool": {
+    "3": 0.5,
+    "4": 0.02
+   }
+  },
+  "Engine_L_Out": {
+   "total_g": 0.51,
+   "by_tool": {
+    "3": 0.49,
+    "4": 0.02
+   }
+  },
+  "Wing_L": {
+   "total_g": 2.82,
+   "by_tool": {
+    "3": 2.82
+   }
+  },
+  "Engine_R_In": {
+   "total_g": 0.52,
+   "by_tool": {
+    "3": 0.5,
+    "4": 0.02
+   }
+  },
+  "Engine_R_Out": {
+   "total_g": 0.51,
+   "by_tool": {
+    "3": 0.49,
+    "4": 0.02
+   }
+  },
+  "Wing_R": {
+   "total_g": 2.8,
+   "by_tool": {
+    "3": 2.8
+   }
+  },
+  "Gear_Nose": {
+   "total_g": 0.06,
+   "by_tool": {
+    "3": 0.05,
+    "4": 0.01
+   }
+  },
+  "Gear_L_Wing": {
+   "total_g": 0.13,
+   "by_tool": {
+    "3": 0.08,
+    "4": 0.05
+   }
+  },
+  "Gear_L_Body": {
+   "total_g": 0.11,
+   "by_tool": {
+    "3": 0.06,
+    "4": 0.05
+   }
+  },
+  "Gear_R_Wing": {
+   "total_g": 0.13,
+   "by_tool": {
+    "3": 0.08,
+    "4": 0.05
+   }
+  },
+  "Gear_R_Body": {
+   "total_g": 0.11,
+   "by_tool": {
+    "3": 0.06,
+    "4": 0.05
+   }
+  },
+  "Stand": {
+   "total_g": 7.28,
+   "by_tool": {
+    "4": 7.28
+   }
+  },
+  "Dowel_Front": {
+   "total_g": 0.04,
+   "by_tool": {
+    "3": 0.04
+   }
+  },
+  "Dowel_Middle": {
+   "total_g": 0.04,
+   "by_tool": {
+    "3": 0.04
+   }
+  },
+  "Dowel_Aft": {
+   "total_g": 0.04,
+   "by_tool": {
+    "3": 0.04
+   }
+  }
+ },
+ "off_board": {
+  "Prime tower": 26.7,
+  "Support interface": 0.06,
+  "Support": 0.17,
+  "Support transition": 0.02
+ },
+ "on_board_g": 58.57
+}

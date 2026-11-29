@@ -1,0 +1,1065 @@
+{
+  "colors": [
+    "F3F1E9",
+    "267156",
+    "A6ACB0",
+    "243542"
+  ],
+  "parts": {
+    "Engine_L_In": [
+      {
+        "stl": "Engine_L_In_1_Blue black.stl",
+        "slot": 4,
+        "volume_mm3": 16.6273
+      },
+      {
+        "stl": "Engine_L_In_2_Alloy.stl",
+        "slot": 3,
+        "volume_mm3": 466.5218
+      }
+    ],
+    "Engine_L_Out": [
+      {
+        "stl": "Engine_L_Out_1_Blue black.stl",
+        "slot": 4,
+        "volume_mm3": 16.6273
+      },
+      {
+        "stl": "Engine_L_Out_2_Alloy.stl",
+        "slot": 3,
+        "volume_mm3": 454.9092
+      }
+    ],
+    "Wing_L": [
+      {
+        "stl": "Wing_L_1_Alloy.stl",
+        "slot": 3,
+        "volume_mm3": 3174.5124
+      }
+    ],
+    "Engine_R_In": [
+      {
+        "stl": "Engine_R_In_1_Blue black.stl",
+        "slot": 4,
+        "volume_mm3": 16.6273
+      },
+      {
+        "stl": "Engine_R_In_2_Alloy.stl",
+        "slot": 3,
+        "volume_mm3": 466.5218
+      }
+    ],
+    "Engine_R_Out": [
+      {
+        "stl": "Engine_R_Out_1_Blue black.stl",
+        "slot": 4,
+        "volume_mm3": 16.6273
+      },
+      {
+        "stl": "Engine_R_Out_2_Alloy.stl",
+        "slot": 3,
+        "volume_mm3": 454.9092
+      }
+    ],
+    "Wing_R": [
+      {
+        "stl": "Wing_R_1_Alloy.stl",
+        "slot": 3,
+        "volume_mm3": 3173.3086
+      }
+    ],
+    "Gear_Nose": [
+      {
+        "stl": "Gear_Nose_1_Alloy.stl",
+        "slot": 3,
+        "volume_mm3": 42.5872
+      },
+      {
+        "stl": "Gear_Nose_2_Blue black.stl",
+        "slot": 4,
+        "volume_mm3": 4.2106
+      },
+      {
+        "stl": "Gear_Nose_3_Blue black.stl",
+        "slot": 4,
+        "volume_mm3": 4.2106
+      }
+    ],
+    "Gear_L_Wing": [
+      {
+        "stl": "Gear_L_Wing_1_Alloy.stl",
+        "slot": 3,
+        "volume_mm3": 70.71
+      },
+      {
+        "stl": "Gear_L_Wing_2_Blue black.stl",
+        "slot": 4,
+        "volume_mm3": 10.6227
+      },
+      {
+        "stl": "Gear_L_Wing_3_Blue black.stl",
+        "slot": 4,
+        "volume_mm3": 10.6227
+      },
+      {
+        "stl": "Gear_L_Wing_4_Blue black.stl",
+        "slot": 4,
+        "volume_mm3": 10.6227
+      },
+      {
+        "stl": "Gear_L_Wing_5_Blue black.stl",
+        "slot": 4,
+        "volume_mm3": 10.6227
+      }
+    ],
+    "Gear_L_Body": [
+      {
+        "stl": "Gear_L_Body_1_Alloy.stl",
+        "slot": 3,
+        "volume_mm3": 53.8597
+      },
+      {
+        "stl": "Gear_L_Body_2_Blue black.stl",
+        "slot": 4,
+        "volume_mm3": 10.6227
+      },
+      {
+        "stl": "Gear_L_Body_3_Blue black.stl",
+        "slot": 4,
+        "volume_mm3": 10.6227
+      },
+      {
+        "stl": "Gear_L_Body_4_Blue black.stl",
+        "slot": 4,
+        "volume_mm3": 10.6227
+      },
+      {
+        "stl": "Gear_L_Body_5_Blue black.stl",
+        "slot": 4,
+        "volume_mm3": 10.6227
+      }
+    ],
+    "Gear_R_Wing": [
+      {
+        "stl": "Gear_R_Wing_1_Alloy.stl",
+        "slot": 3,
+        "volume_mm3": 70.71
+      },
+      {
+        "stl": "Gear_R_Wing_2_Blue black.stl",
+        "slot": 4,
+        "volume_mm3": 10.6227
+      },
+      {
+        "stl": "Gear_R_Wing_3_Blue black.stl",
+        "slot": 4,
+        "volume_mm3": 10.6227
+      },
+      {
+        "stl": "Gear_R_Wing_4_Blue black.stl",
+        "slot": 4,
+        "volume_mm3": 10.6227
+      },
+      {
+        "stl": "Gear_R_Wing_5_Blue black.stl",
+        "slot": 4,
+        "volume_mm3": 10.6227
+      }
+    ],
+    "Gear_R_Body": [
+      {
+        "stl": "Gear_R_Body_1_Alloy.stl",
+        "slot": 3,
+        "volume_mm3": 53.8597
+      },
+      {
+        "stl": "Gear_R_Body_2_Blue black.stl",
+        "slot": 4,
+        "volume_mm3": 10.6227
+      },
+      {
+        "stl": "Gear_R_Body_3_Blue black.stl",
+        "slot": 4,
+        "volume_mm3": 10.6227
+      },
+      {
+        "stl": "Gear_R_Body_4_Blue black.stl",
+        "slot": 4,
+        "volume_mm3": 10.6227
+      },
+      {
+        "stl": "Gear_R_Body_5_Blue black.stl",
+        "slot": 4,
+        "volume_mm3": 10.6227
+      }
+    ],
+    "Stand": [
+      {
+        "stl": "Stand_1_Blue black.stl",
+        "slot": 4,
+        "volume_mm3": 9743.3556
+      }
+    ],
+    "Dowel_Front": [
+      {
+        "stl": "Dowel_Front_1_Alloy.stl",
+        "slot": 3,
+        "volume_mm3": 33.44
+      }
+    ],
+    "Dowel_Middle": [
+      {
+        "stl": "Dowel_Middle_1_Alloy.stl",
+        "slot": 3,
+        "volume_mm3": 33.44
+      }
+    ],
+    "Dowel_Aft": [
+      {
+        "stl": "Dowel_Aft_1_Alloy.stl",
+        "slot": 3,
+        "volume_mm3": 33.4399
+      }
+    ],
+    "Fuselage_L": [
+      {
+        "stl": "Fuselage_L_1_Alloy.stl",
+        "slot": 3,
+        "volume_mm3": 1848.4827
+      },
+      {
+        "stl": "Fuselage_L_2_Blue black.stl",
+        "slot": 4,
+        "volume_mm3": 11.9673
+      },
+      {
+        "stl": "Fuselage_L_3_Blue black.stl",
+        "slot": 4,
+        "volume_mm3": 9.1219
+      },
+      {
+        "stl": "Fuselage_L_4_Blue black.stl",
+        "slot": 4,
+        "volume_mm3": 11.0693
+      },
+      {
+        "stl": "Fuselage_L_5_Blue black.stl",
+        "slot": 4,
+        "volume_mm3": 7.4967
+      },
+      {
+        "stl": "Fuselage_L_6_Blue black.stl",
+        "slot": 4,
+        "volume_mm3": 8.0195
+      },
+      {
+        "stl": "Fuselage_L_7_Blue black.stl",
+        "slot": 4,
+        "volume_mm3": 8.3027
+      },
+      {
+        "stl": "Fuselage_L_8_Alloy.stl",
+        "slot": 3,
+        "volume_mm3": 76.0944
+      },
+      {
+        "stl": "Fuselage_L_9_Alloy.stl",
+        "slot": 3,
+        "volume_mm3": 6752.4677
+      },
+      {
+        "stl": "Fuselage_L_10_Blue black.stl",
+        "slot": 4,
+        "volume_mm3": 1042.9576
+      },
+      {
+        "stl": "Fuselage_L_11_Evergreen.stl",
+        "slot": 2,
+        "volume_mm3": 1957.4889
+      },
+      {
+        "stl": "Fuselage_L_12_Porcelain.stl",
+        "slot": 1,
+        "volume_mm3": 13154.3144
+      }
+    ],
+    "Fuselage_R": [
+      {
+        "stl": "Fuselage_R_1_Alloy.stl",
+        "slot": 3,
+        "volume_mm3": 1849.5323
+      },
+      {
+        "stl": "Fuselage_R_2_Blue black.stl",
+        "slot": 4,
+        "volume_mm3": 11.9797
+      },
+      {
+        "stl": "Fuselage_R_3_Blue black.stl",
+        "slot": 4,
+        "volume_mm3": 9.1362
+      },
+      {
+        "stl": "Fuselage_R_4_Blue black.stl",
+        "slot": 4,
+        "volume_mm3": 11.0779
+      },
+      {
+        "stl": "Fuselage_R_5_Blue black.stl",
+        "slot": 4,
+        "volume_mm3": 7.4972
+      },
+      {
+        "stl": "Fuselage_R_6_Blue black.stl",
+        "slot": 4,
+        "volume_mm3": 8.0197
+      },
+      {
+        "stl": "Fuselage_R_7_Blue black.stl",
+        "slot": 4,
+        "volume_mm3": 8.3027
+      },
+      {
+        "stl": "Fuselage_R_8_Alloy.stl",
+        "slot": 3,
+        "volume_mm3": 6752.47
+      },
+      {
+        "stl": "Fuselage_R_9_Blue black.stl",
+        "slot": 4,
+        "volume_mm3": 1042.9564
+      },
+      {
+        "stl": "Fuselage_R_10_Evergreen.stl",
+        "slot": 2,
+        "volume_mm3": 1991.9412
+      },
+      {
+        "stl": "Fuselage_R_11_Porcelain.stl",
+        "slot": 1,
+        "volume_mm3": 12748.4784
+      }
+    ]
+  },
+  "joints": [
+    {
+      "part": "Wing_L",
+      "host": "Fuselage_L",
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "travel": 5,
+      "key": [
+        12,
+        1.8
+      ],
+      "opening": [
+        12.44,
+        2.24
+      ],
+      "depth": 4.55,
+      "engage": 4.2,
+      "center": [
+        79.6,
+        -16,
+        13.75
+      ]
+    },
+    {
+      "part": "Wing_R",
+      "host": "Fuselage_R",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "travel": 5,
+      "key": [
+        12,
+        1.8
+      ],
+      "opening": [
+        12.44,
+        2.24
+      ],
+      "depth": 4.55,
+      "engage": 4.2,
+      "center": [
+        79.6,
+        16,
+        13.75
+      ]
+    },
+    {
+      "part": "Engine_L_In",
+      "host": "Wing_L",
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "travel": 2.7,
+      "key": [
+        3.6,
+        1.74
+      ],
+      "opening": [
+        4.04,
+        2.18
+      ],
+      "depth": 1.74,
+      "engage": 1.42,
+      "center": [
+        92.4,
+        -34.247,
+        13.85
+      ]
+    },
+    {
+      "part": "Engine_L_Out",
+      "host": "Wing_L",
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "travel": 2.7,
+      "key": [
+        3.6,
+        1.74
+      ],
+      "opening": [
+        4.04,
+        2.18
+      ],
+      "depth": 1.74,
+      "engage": 1.42,
+      "center": [
+        113.2,
+        -60.286,
+        15.04
+      ]
+    },
+    {
+      "part": "Engine_R_In",
+      "host": "Wing_R",
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "travel": 2.7,
+      "key": [
+        3.6,
+        1.74
+      ],
+      "opening": [
+        4.04,
+        2.18
+      ],
+      "depth": 1.74,
+      "engage": 1.42,
+      "center": [
+        92.4,
+        34.247,
+        13.85
+      ]
+    },
+    {
+      "part": "Engine_R_Out",
+      "host": "Wing_R",
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "travel": 2.7,
+      "key": [
+        3.6,
+        1.74
+      ],
+      "opening": [
+        4.04,
+        2.18
+      ],
+      "depth": 1.74,
+      "engage": 1.42,
+      "center": [
+        113.2,
+        60.286,
+        15.04
+      ]
+    },
+    {
+      "part": "Gear_Nose",
+      "host": "Fuselage",
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "travel": 5.5,
+      "key": [
+        2.06,
+        1.92
+      ],
+      "opening": [
+        2.5,
+        2.36
+      ],
+      "depth": 2.83,
+      "engage": 2.5,
+      "center": [
+        21.935,
+        0,
+        9.2
+      ]
+    },
+    {
+      "part": "Gear_L_Wing",
+      "host": "Fuselage",
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "travel": 5.5,
+      "key": [
+        2.06,
+        1.92
+      ],
+      "opening": [
+        2.5,
+        2.36
+      ],
+      "depth": 2.83,
+      "engage": 2.5,
+      "center": [
+        88.2,
+        -15.567,
+        12.85
+      ]
+    },
+    {
+      "part": "Gear_L_Body",
+      "host": "Fuselage",
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "travel": 5.5,
+      "key": [
+        2.06,
+        1.92
+      ],
+      "opening": [
+        2.5,
+        2.36
+      ],
+      "depth": 2.83,
+      "engage": 2.5,
+      "center": [
+        96.9,
+        -5.435,
+        9.0
+      ]
+    },
+    {
+      "part": "Gear_R_Wing",
+      "host": "Fuselage",
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "travel": 5.5,
+      "key": [
+        2.06,
+        1.92
+      ],
+      "opening": [
+        2.5,
+        2.36
+      ],
+      "depth": 2.83,
+      "engage": 2.5,
+      "center": [
+        88.2,
+        15.567,
+        12.85
+      ]
+    },
+    {
+      "part": "Gear_R_Body",
+      "host": "Fuselage",
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "travel": 5.5,
+      "key": [
+        2.06,
+        1.92
+      ],
+      "opening": [
+        2.5,
+        2.36
+      ],
+      "depth": 2.83,
+      "engage": 2.5,
+      "center": [
+        96.9,
+        5.435,
+        9.0
+      ]
+    }
+  ],
+  "rotations": {
+    "Engine_L_In": [
+      [
+        -4.371138828673793e-08,
+        0.0,
+        -1.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        -4.371138828673793e-08,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "Engine_L_Out": [
+      [
+        -4.371138828673793e-08,
+        0.0,
+        -1.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        -4.371138828673793e-08,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "Wing_L": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.997515082359314,
+        -0.07045292854309082,
+        0.0
+      ],
+      [
+        0.0,
+        0.07045292854309082,
+        0.997515082359314,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "Engine_R_In": [
+      [
+        -4.371138828673793e-08,
+        0.0,
+        -1.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        -4.371138828673793e-08,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "Engine_R_Out": [
+      [
+        -4.371138828673793e-08,
+        0.0,
+        -1.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        -4.371138828673793e-08,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "Wing_R": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.997515082359314,
+        0.07045292854309082,
+        0.0
+      ],
+      [
+        0.0,
+        -0.07045292854309082,
+        0.997515082359314,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "Gear_Nose": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        7.549790126404332e-08,
+        -1.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        7.549790126404332e-08,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "Gear_L_Wing": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        7.549790126404332e-08,
+        -1.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        7.549790126404332e-08,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "Gear_L_Body": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        7.549790126404332e-08,
+        -1.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        7.549790126404332e-08,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "Gear_R_Wing": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        7.549790126404332e-08,
+        -1.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        7.549790126404332e-08,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "Gear_R_Body": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        7.549790126404332e-08,
+        -1.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        7.549790126404332e-08,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "Stand": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "Dowel_Front": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "Dowel_Middle": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "Dowel_Aft": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "Fuselage_L": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        -4.371138828673793e-08,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        -1.0,
+        -4.371138828673793e-08,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "Fuselage_R": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        7.549790126404332e-08,
+        -1.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        7.549790126404332e-08,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  }
+}

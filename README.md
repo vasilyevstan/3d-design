@@ -5,6 +5,7 @@
 | Project | What it is |
 | --- | --- |
 | [Margaret](Margaret/) | A 200 mm free-sailing model yacht in the style of a Jeanneau Sun Odyssey 43. It prints on one four-colour plate, has a detachable lead-ballast bulb and paper sails, and comes with a minimalist table stand. |
+| [Boeing 747 — N473EV](Boeing747/) | The 200 mm classic 747 freighter from *Die Hard 2*, with extended landing gear, a removable display stand and a four-colour, two-plate P2S project. |
 
 ![Margaret design views](Margaret/Margaret-views.png)
 

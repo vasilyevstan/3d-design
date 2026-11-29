@@ -1,0 +1,244 @@
+{
+  "aircraft_xyz_mm": [
+    200.0,
+    168.802,
+    54.3
+  ],
+  "fin_crown_station_mm": 150.2,
+  "assembly": [
+    {
+      "group": "Dowel_Front",
+      "travel_mm": 5.0,
+      "max_step_mm": 0.12,
+      "last_gap_mm": 0.035,
+      "nearby_poses_checked": 19
+    },
+    {
+      "group": "Dowel_Middle",
+      "travel_mm": 5.0,
+      "max_step_mm": 0.12,
+      "last_gap_mm": 0.035,
+      "nearby_poses_checked": 19
+    },
+    {
+      "group": "Dowel_Aft",
+      "travel_mm": 5.0,
+      "max_step_mm": 0.12,
+      "last_gap_mm": 0.035,
+      "nearby_poses_checked": 19
+    },
+    {
+      "group": "Fuselage_R",
+      "travel_mm": 8,
+      "max_step_mm": 0.12,
+      "last_gap_mm": 0.035,
+      "nearby_poses_checked": 19
+    },
+    {
+      "group": "Wing_L",
+      "travel_mm": 5,
+      "max_step_mm": 0.12,
+      "last_gap_mm": 0.035,
+      "nearby_poses_checked": 43
+    },
+    {
+      "group": "Wing_R",
+      "travel_mm": 5,
+      "max_step_mm": 0.12,
+      "last_gap_mm": 0.035,
+      "nearby_poses_checked": 43
+    },
+    {
+      "group": "Engine_L_In",
+      "travel_mm": 2.7,
+      "max_step_mm": 0.12,
+      "last_gap_mm": 0.035,
+      "nearby_poses_checked": 24
+    },
+    {
+      "group": "Engine_L_Out",
+      "travel_mm": 2.7,
+      "max_step_mm": 0.12,
+      "last_gap_mm": 0.035,
+      "nearby_poses_checked": 24
+    },
+    {
+      "group": "Engine_R_In",
+      "travel_mm": 2.7,
+      "max_step_mm": 0.12,
+      "last_gap_mm": 0.035,
+      "nearby_poses_checked": 24
+    },
+    {
+      "group": "Engine_R_Out",
+      "travel_mm": 2.7,
+      "max_step_mm": 0.12,
+      "last_gap_mm": 0.035,
+      "nearby_poses_checked": 24
+    },
+    {
+      "group": "Gear_Nose",
+      "travel_mm": 5.5,
+      "max_step_mm": 0.12,
+      "last_gap_mm": 0.035,
+      "nearby_poses_checked": 45
+    },
+    {
+      "group": "Gear_L_Wing",
+      "travel_mm": 5.5,
+      "max_step_mm": 0.12,
+      "last_gap_mm": 0.035,
+      "nearby_poses_checked": 47
+    },
+    {
+      "group": "Gear_L_Body",
+      "travel_mm": 5.5,
+      "max_step_mm": 0.12,
+      "last_gap_mm": 0.035,
+      "nearby_poses_checked": 43
+    },
+    {
+      "group": "Gear_R_Wing",
+      "travel_mm": 5.5,
+      "max_step_mm": 0.12,
+      "last_gap_mm": 0.035,
+      "nearby_poses_checked": 47
+    },
+    {
+      "group": "Gear_R_Body",
+      "travel_mm": 5.5,
+      "max_step_mm": 0.12,
+      "last_gap_mm": 0.035,
+      "nearby_poses_checked": 43
+    },
+    {
+      "group": "Stand",
+      "travel_mm": 16,
+      "max_step_mm": 0.12,
+      "last_gap_mm": 0.035,
+      "nearby_poses_checked": 68
+    }
+  ],
+  "combined_fit_sections": [
+    {
+      "part": "Wing_L",
+      "residual_side_allowance_mm": [
+        0.06,
+        0.06
+      ],
+      "nominal_engagement_mm": 4.2,
+      "depth_spare_mm": 0.35
+    },
+    {
+      "part": "Wing_R",
+      "residual_side_allowance_mm": [
+        0.06,
+        0.06
+      ],
+      "nominal_engagement_mm": 4.2,
+      "depth_spare_mm": 0.35
+    },
+    {
+      "part": "Engine_L_In",
+      "residual_side_allowance_mm": [
+        0.06,
+        0.06
+      ],
+      "nominal_engagement_mm": 1.42,
+      "depth_spare_mm": 0.32
+    },
+    {
+      "part": "Engine_L_Out",
+      "residual_side_allowance_mm": [
+        0.06,
+        0.06
+      ],
+      "nominal_engagement_mm": 1.42,
+      "depth_spare_mm": 0.32
+    },
+    {
+      "part": "Engine_R_In",
+      "residual_side_allowance_mm": [
+        0.06,
+        0.06
+      ],
+      "nominal_engagement_mm": 1.42,
+      "depth_spare_mm": 0.32
+    },
+    {
+      "part": "Engine_R_Out",
+      "residual_side_allowance_mm": [
+        0.06,
+        0.06
+      ],
+      "nominal_engagement_mm": 1.42,
+      "depth_spare_mm": 0.32
+    },
+    {
+      "part": "Gear_Nose",
+      "residual_side_allowance_mm": [
+        0.06,
+        0.06
+      ],
+      "nominal_engagement_mm": 2.5,
+      "depth_spare_mm": 0.33
+    },
+    {
+      "part": "Gear_L_Wing",
+      "residual_side_allowance_mm": [
+        0.06,
+        0.06
+      ],
+      "nominal_engagement_mm": 2.5,
+      "depth_spare_mm": 0.33
+    },
+    {
+      "part": "Gear_L_Body",
+      "residual_side_allowance_mm": [
+        0.06,
+        0.06
+      ],
+      "nominal_engagement_mm": 2.5,
+      "depth_spare_mm": 0.33
+    },
+    {
+      "part": "Gear_R_Wing",
+      "residual_side_allowance_mm": [
+        0.06,
+        0.06
+      ],
+      "nominal_engagement_mm": 2.5,
+      "depth_spare_mm": 0.33
+    },
+    {
+      "part": "Gear_R_Body",
+      "residual_side_allowance_mm": [
+        0.06,
+        0.06
+      ],
+      "nominal_engagement_mm": 2.5,
+      "depth_spare_mm": 0.33
+    }
+  ],
+  "stand_to_hardware_mm": {
+    "Engine_L_In": 20.109,
+    "Engine_L_Out": 40.392,
+    "Wing_L": 10.345,
+    "Engine_R_In": 20.109,
+    "Engine_R_Out": 40.392,
+    "Wing_R": 10.345,
+    "Gear_Nose": 34.334,
+    "Gear_L_Wing": 8.8,
+    "Gear_L_Body": 8.8,
+    "Gear_R_Wing": 8.8,
+    "Gear_R_Body": 8.8
+  },
+  "saddle_bearing_gaps_mm": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ]
+}
