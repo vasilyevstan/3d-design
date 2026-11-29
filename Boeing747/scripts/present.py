@@ -84,6 +84,7 @@ shot("plan",(100,0,12),(0,0,1),214,(1200,1020))
 shot("front",(80,0,25),(-1,0,0),183,(1300,520))
 if "--draft" not in sys.argv:
     shot("flight-deck",(23,0,19),(-.78,-1.2,.43),65)
+    shot("flight-deck-starboard",(28,0,24),(-.65,1,.2),45)
     shot("powerplants",(92,-43,12),(-1.0,-.8,-.25),79)
     shot("running-gear",(85,-2,7),(-.44,-.8,-.39),73)
     if stand:

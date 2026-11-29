@@ -254,17 +254,448 @@
     "Fuselage_L_2_Blue black.stl",
     "Fuselage_L_3_Blue black.stl",
     "Fuselage_L_4_Blue black.stl",
-    "Fuselage_L_5_Blue black.stl",
-    "Fuselage_L_6_Blue black.stl",
-    "Fuselage_L_7_Blue black.stl",
-    "Fuselage_L_8_Alloy.stl",
+    "Fuselage_L_8_Blue black.stl",
+    "Fuselage_L_9_Alloy.stl",
     "Fuselage_R_2_Blue black.stl",
     "Fuselage_R_3_Blue black.stl",
     "Fuselage_R_4_Blue black.stl",
-    "Fuselage_R_5_Blue black.stl",
-    "Fuselage_R_6_Blue black.stl",
-    "Fuselage_R_7_Blue black.stl"
+    "Fuselage_R_8_Blue black.stl",
+    "Fuselage_R_9_Alloy.stl"
   ],
+  "glazing": {
+    "Fuselage_L": {
+      "cockpit_mullions": [
+        {
+          "mesh_gap_mm": 0.797,
+          "porcelain_wall_segments": 36,
+          "layers": 17
+        },
+        {
+          "mesh_gap_mm": 0.75,
+          "porcelain_wall_segments": 86,
+          "layers": 19
+        }
+      ],
+      "Flight deck glazing": [
+        {
+          "group": "Fuselage_L",
+          "feature": "Flight deck glazing",
+          "slot": 4,
+          "bounds_mm": [
+            10.552,
+            13.553,
+            21.431,
+            24.3
+          ],
+          "y_bounds_mm": [
+            -4.268,
+            -1.529
+          ],
+          "segments": 140,
+          "layers": 21,
+          "centerline_segments": 0,
+          "centerline_layers": 0,
+          "centerline_min_abs_y_mm": null,
+          "max_line_width_mm": 0.655
+        },
+        {
+          "group": "Fuselage_L",
+          "feature": "Flight deck glazing",
+          "slot": 4,
+          "bounds_mm": [
+            14.35,
+            15.8,
+            22.294,
+            24.92
+          ],
+          "y_bounds_mm": [
+            -4.396,
+            -2.198
+          ],
+          "segments": 72,
+          "layers": 17,
+          "centerline_segments": 0,
+          "centerline_layers": 0,
+          "centerline_min_abs_y_mm": null,
+          "max_line_width_mm": 0.582
+        },
+        {
+          "group": "Fuselage_L",
+          "feature": "Flight deck glazing",
+          "slot": 4,
+          "bounds_mm": [
+            16.55,
+            18.137,
+            22.779,
+            24.879
+          ],
+          "y_bounds_mm": [
+            -4.727,
+            -2.743
+          ],
+          "segments": 70,
+          "layers": 15,
+          "centerline_segments": 0,
+          "centerline_layers": 0,
+          "centerline_min_abs_y_mm": null,
+          "max_line_width_mm": 0.616
+        }
+      ],
+      "Upper deck light": [
+        {
+          "group": "Fuselage_L",
+          "feature": "Upper deck light",
+          "slot": 4,
+          "bounds_mm": [
+            34.19,
+            35.21,
+            25.15,
+            26.93
+          ],
+          "y_bounds_mm": [
+            -5.239,
+            -0.38
+          ],
+          "segments": 208,
+          "layers": 39,
+          "centerline_segments": 0,
+          "centerline_layers": 0,
+          "centerline_min_abs_y_mm": null,
+          "max_line_width_mm": 0.583
+        },
+        {
+          "group": "Fuselage_L",
+          "feature": "Upper deck light",
+          "slot": 4,
+          "bounds_mm": [
+            37.89,
+            38.91,
+            25.15,
+            26.93
+          ],
+          "y_bounds_mm": [
+            -5.255,
+            -0.38
+          ],
+          "segments": 213,
+          "layers": 39,
+          "centerline_segments": 0,
+          "centerline_layers": 0,
+          "centerline_min_abs_y_mm": null,
+          "max_line_width_mm": 0.598
+        },
+        {
+          "group": "Fuselage_L",
+          "feature": "Upper deck light",
+          "slot": 4,
+          "bounds_mm": [
+            41.59,
+            42.61,
+            25.15,
+            26.93
+          ],
+          "y_bounds_mm": [
+            -5.238,
+            -0.38
+          ],
+          "segments": 212,
+          "layers": 39,
+          "centerline_segments": 0,
+          "centerline_layers": 0,
+          "centerline_min_abs_y_mm": null,
+          "max_line_width_mm": 0.561
+        }
+      ],
+      "Anti-glare panel": [
+        {
+          "group": "Fuselage_L",
+          "feature": "Anti-glare panel",
+          "slot": 4,
+          "bounds_mm": [
+            8.398,
+            9.897,
+            21.457,
+            23.144
+          ],
+          "y_bounds_mm": [
+            -2.5,
+            0.0
+          ],
+          "segments": 68,
+          "layers": 20,
+          "centerline_segments": 4,
+          "centerline_layers": 4,
+          "centerline_min_abs_y_mm": 0.2,
+          "max_line_width_mm": 0.66
+        }
+      ],
+      "Upper deck door perimeter": [],
+      "White cheatline": [
+        {
+          "group": "Fuselage_L",
+          "feature": "White cheatline",
+          "slot": 1,
+          "bounds_mm": [
+            0.755,
+            181.15,
+            14.12,
+            14.67
+          ],
+          "y_bounds_mm": [
+            -9.519,
+            0.0
+          ],
+          "segments": 367,
+          "layers": 79,
+          "centerline_segments": 0,
+          "centerline_layers": 0,
+          "centerline_min_abs_y_mm": null,
+          "max_line_width_mm": 0.55
+        }
+      ],
+      "anti_glare_front_pane_frame": {
+        "group": "Fuselage_L",
+        "gap_mm": 0.655,
+        "x": [
+          9.897,
+          10.552
+        ],
+        "z": [
+          21.457,
+          23.144
+        ],
+        "segments": 65,
+        "layers": 22
+      }
+    },
+    "Fuselage_R": {
+      "cockpit_mullions": [
+        {
+          "mesh_gap_mm": 0.797,
+          "porcelain_wall_segments": 37,
+          "layers": 17
+        },
+        {
+          "mesh_gap_mm": 0.75,
+          "porcelain_wall_segments": 88,
+          "layers": 19
+        }
+      ],
+      "Flight deck glazing": [
+        {
+          "group": "Fuselage_R",
+          "feature": "Flight deck glazing",
+          "slot": 4,
+          "bounds_mm": [
+            10.549,
+            13.553,
+            21.431,
+            24.3
+          ],
+          "y_bounds_mm": [
+            1.529,
+            4.269
+          ],
+          "segments": 151,
+          "layers": 21,
+          "centerline_segments": 0,
+          "centerline_layers": 0,
+          "centerline_min_abs_y_mm": null,
+          "max_line_width_mm": 0.655
+        },
+        {
+          "group": "Fuselage_R",
+          "feature": "Flight deck glazing",
+          "slot": 4,
+          "bounds_mm": [
+            14.35,
+            15.8,
+            22.294,
+            24.921
+          ],
+          "y_bounds_mm": [
+            2.198,
+            4.396
+          ],
+          "segments": 72,
+          "layers": 17,
+          "centerline_segments": 0,
+          "centerline_layers": 0,
+          "centerline_min_abs_y_mm": null,
+          "max_line_width_mm": 0.59
+        },
+        {
+          "group": "Fuselage_R",
+          "feature": "Flight deck glazing",
+          "slot": 4,
+          "bounds_mm": [
+            16.55,
+            18.137,
+            22.779,
+            24.881
+          ],
+          "y_bounds_mm": [
+            2.743,
+            4.729
+          ],
+          "segments": 72,
+          "layers": 15,
+          "centerline_segments": 0,
+          "centerline_layers": 0,
+          "centerline_min_abs_y_mm": null,
+          "max_line_width_mm": 0.608
+        }
+      ],
+      "Upper deck light": [
+        {
+          "group": "Fuselage_R",
+          "feature": "Upper deck light",
+          "slot": 4,
+          "bounds_mm": [
+            34.19,
+            35.21,
+            25.15,
+            26.93
+          ],
+          "y_bounds_mm": [
+            0.38,
+            5.239
+          ],
+          "segments": 214,
+          "layers": 39,
+          "centerline_segments": 0,
+          "centerline_layers": 0,
+          "centerline_min_abs_y_mm": null,
+          "max_line_width_mm": 0.583
+        },
+        {
+          "group": "Fuselage_R",
+          "feature": "Upper deck light",
+          "slot": 4,
+          "bounds_mm": [
+            37.89,
+            38.91,
+            25.15,
+            26.93
+          ],
+          "y_bounds_mm": [
+            0.38,
+            5.255
+          ],
+          "segments": 219,
+          "layers": 39,
+          "centerline_segments": 0,
+          "centerline_layers": 0,
+          "centerline_min_abs_y_mm": null,
+          "max_line_width_mm": 0.6
+        },
+        {
+          "group": "Fuselage_R",
+          "feature": "Upper deck light",
+          "slot": 4,
+          "bounds_mm": [
+            41.59,
+            42.61,
+            25.15,
+            26.93
+          ],
+          "y_bounds_mm": [
+            0.38,
+            5.238
+          ],
+          "segments": 214,
+          "layers": 39,
+          "centerline_segments": 0,
+          "centerline_layers": 0,
+          "centerline_min_abs_y_mm": null,
+          "max_line_width_mm": 0.56
+        }
+      ],
+      "Anti-glare panel": [
+        {
+          "group": "Fuselage_R",
+          "feature": "Anti-glare panel",
+          "slot": 4,
+          "bounds_mm": [
+            8.399,
+            9.897,
+            21.457,
+            23.144
+          ],
+          "y_bounds_mm": [
+            0.0,
+            2.504
+          ],
+          "segments": 69,
+          "layers": 20,
+          "centerline_segments": 4,
+          "centerline_layers": 4,
+          "centerline_min_abs_y_mm": 0.2,
+          "max_line_width_mm": 0.663
+        }
+      ],
+      "Upper deck door perimeter": [
+        {
+          "group": "Fuselage_R",
+          "feature": "Upper deck door perimeter",
+          "slot": 3,
+          "bounds_mm": [
+            27.0,
+            30.55,
+            25.0,
+            28.15
+          ],
+          "y_bounds_mm": [
+            0.38,
+            5.253
+          ],
+          "segments": 478,
+          "layers": 39,
+          "centerline_segments": 0,
+          "centerline_layers": 0,
+          "centerline_min_abs_y_mm": null,
+          "max_line_width_mm": 0.425
+        }
+      ],
+      "White cheatline": [
+        {
+          "group": "Fuselage_R",
+          "feature": "White cheatline",
+          "slot": 1,
+          "bounds_mm": [
+            0.755,
+            181.15,
+            14.12,
+            14.67
+          ],
+          "y_bounds_mm": [
+            0.0,
+            9.519
+          ],
+          "segments": 282,
+          "layers": 79,
+          "centerline_segments": 0,
+          "centerline_layers": 0,
+          "centerline_min_abs_y_mm": null,
+          "max_line_width_mm": 0.55
+        }
+      ],
+      "anti_glare_front_pane_frame": {
+        "group": "Fuselage_R",
+        "gap_mm": 0.652,
+        "x": [
+          9.897,
+          10.549
+        ],
+        "z": [
+          21.457,
+          23.144
+        ],
+        "segments": 67,
+        "layers": 24
+      }
+    }
+  },
   "section_fits": {
     "Wing_L": {
       "male": {
@@ -484,22 +915,22 @@
     "Gear_R_Body": 376
   },
   "stand": {
-    "aircraft_g": 51.28,
+    "aircraft_g": 51.41,
     "stand_g": 7.28,
     "aircraft_cg_mm": [
-      94.832,
-      -0.038,
-      15.904
+      94.921,
+      -0.035,
+      15.905
     ],
     "combined_cg_mm": [
-      94.943,
-      -0.033,
-      12.871
+      95.021,
+      -0.031,
+      12.878
     ],
-    "rear_load_fraction": 0.508,
-    "base_edge_margin_mm": 19.93,
-    "margin_with_2mm_uncertainty": 17.93,
+    "rear_load_fraction": 0.51,
+    "base_edge_margin_mm": 19.94,
+    "margin_with_2mm_uncertainty": 17.94,
     "tip_angle_deg": 38.7,
-    "neck_static_stress_estimate_MPa": 0.1243
+    "neck_static_stress_estimate_MPa": 0.1251
   }
 }

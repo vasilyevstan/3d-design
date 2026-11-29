@@ -94,7 +94,59 @@ checks=[]
 moments={}
 support={}
 ink={}
+glazing={}
 dtype=np.dtype([("n","<f4",3),("v","<f4",(3,3)),("a","<u2")])
+detail_slots={"Flight deck glazing":4,"Upper deck light":4,"Anti-glare panel":4,
+              "Upper deck door perimeter":3,"White cheatline":1}
+for group in ("Fuselage_L","Fuselage_R"):
+    for part in geo["parts"][group]:
+        feature=part.get("feature")
+        if part["slot"]!=detail_slots.get(feature):
+            continue
+        pts=np.fromfile(out/"stl"/part["stl"],dtype,offset=84)["v"].reshape(-1,3,3)
+        index=sum(1 for g in glazing if g.startswith(group+":") and glazing[g]["feature"]==feature)+1
+        key=f"{group}:{feature}:{index}"
+        glazing[key]=dict(group=group,feature=feature,
+                          slot=part["slot"],
+                          bounds_mm=[float(pts[:,:,0].min()),float(pts[:,:,0].max()),
+                                     float(pts[:,:,2].min()),float(pts[:,:,2].max())],
+                          y_bounds_mm=[float(pts[:,:,1].min()),float(pts[:,:,1].max())],
+                          segments=0,layers=set(),centerline_segments=0,
+                          centerline_layers=set(),centerline_min_abs_y_mm=None,
+                          max_line_width_mm=0.)
+for group in ("Fuselage_L","Fuselage_R"):
+    for feature,count in (("Flight deck glazing",3),("Upper deck light",3),
+                          ("Anti-glare panel",1),("White cheatline",1),
+                          ("Upper deck door perimeter",int(group=="Fuselage_R"))):
+        actual=sum(d["group"]==group and d["feature"]==feature for d in glazing.values())
+        if actual!=count:
+            raise ValueError(f"{group} has {actual} {feature} bodies; expected {count}")
+mullions={}
+panel_gaps={}
+for group in ("Fuselage_L","Fuselage_R"):
+    panes=sorted((d for d in glazing.values()
+                  if d["group"]==group and d["feature"]=="Flight deck glazing"),
+                 key=lambda d:d["bounds_mm"][0])
+    panel=next(d for d in glazing.values()
+               if d["group"]==group and d["feature"]=="Anti-glare panel")
+    gap=panes[0]["bounds_mm"][0]-panel["bounds_mm"][1]
+    if gap<.5:
+        raise ValueError(f"{group} anti-glare panel is too close to the front pane: {gap:.3f} mm")
+    panel_gaps[group]=dict(group=group,gap_mm=gap,
+                           x=[panel["bounds_mm"][1],panes[0]["bounds_mm"][0]],
+                           z=[max(panel["bounds_mm"][2],panes[0]["bounds_mm"][2]),
+                              min(panel["bounds_mm"][3],panes[0]["bounds_mm"][3])],
+                           segments=0,layers=set())
+    for i,(a,b) in enumerate(zip(panes,panes[1:]),1):
+        gap=b["bounds_mm"][0]-a["bounds_mm"][1]
+        if gap<.50:
+            raise ValueError(f"{group} cockpit mullion is too narrow in the mesh: {gap:.3f} mm")
+        key=f"{group}:cockpit-mullion:{i}"
+        mullions[key]=dict(group=group,mesh_gap_mm=gap,
+                           x=[a["bounds_mm"][1],b["bounds_mm"][0]],
+                           z=[max(a["bounds_mm"][2],b["bounds_mm"][2]),
+                              min(a["bounds_mm"][3],b["bounds_mm"][3])],
+                           segments=0,layers=set())
 for group in ("Fuselage_L","Fuselage_R"):
     for part in geo["parts"][group]:
         if part["slot"] not in (3,4) or part["volume_mm3"]>400:
@@ -124,6 +176,39 @@ for group,feature,tool,z,w,x,y,X,Y,e in paths():
     if not feature or feature.startswith(("Support","Custom","Prime tower")):
         continue
     tools.setdefault(group,set()).add(tool)
+    if group in ("Fuselage_L","Fuselage_R") and tool in (1,3,4):
+        r=np.array(layout[group]["rot"])[:3,:3]
+        offset=np.array(layout[group]["offset"])
+        p0=(np.array([x,y,z])-offset) @ r
+        p1=(np.array([X,Y,z])-offset) @ r
+        mx,mz=(p0[0]+p1[0])/2,(p0[2]+p1[2])/2
+        for detail in glazing.values():
+            if detail["group"]!=group or detail["slot"]!=tool:
+                continue
+            x0,x1,z0,z1=detail["bounds_mm"]
+            if x0+.08<=mx<=x1-.08 and z0+.08<=mz<=z1-.08:
+                detail["segments"]+=1
+                detail["layers"].add(round(z,3))
+                detail["max_line_width_mm"]=max(detail["max_line_width_mm"],w)
+                if detail["feature"]=="Anti-glare panel":
+                    distance=abs((p0[1]+p1[1])/2)
+                    prior=detail["centerline_min_abs_y_mm"]
+                    detail["centerline_min_abs_y_mm"]=distance if prior is None else min(prior,distance)
+                    if distance<.6:
+                        detail["centerline_segments"]+=1
+                        detail["centerline_layers"].add(round(z,3))
+        if group in ("Fuselage_L","Fuselage_R") and tool==1 and \
+                feature in ("Outer wall","Overhang wall"):
+            for gap in mullions.values():
+                if gap["group"]==group and gap["x"][0]+.04<=mx<=gap["x"][1]-.04 and \
+                        gap["z"][0]+.04<=mz<=gap["z"][1]-.04:
+                    gap["segments"]+=1
+                    gap["layers"].add(round(z,3))
+            gap=panel_gaps[group]
+            if gap["x"][0]+.04<=mx<=gap["x"][1]-.04 and \
+                    gap["z"][0]+.04<=mz<=gap["z"][1]-.04:
+                gap["segments"]+=1
+                gap["layers"].add(round(z,3))
     m=moments.setdefault(group,[0.,0.,0.,0.])
     m[0]+=e
     m[1]+=e*(x+X)/2
@@ -191,6 +276,52 @@ if any(g.startswith(("Fuselage","Wing_","Engine_","Stand")) for g in support):
     raise ValueError(f"Support under a mating host: {support}")
 if any(not r[-1] for ls in ink.values() for r in ls):
     raise ValueError(f"Lost exposed detail: {[r[0] for ls in ink.values() for r in ls if not r[-1]]}")
+glazing_report={}
+for group in ("Fuselage_L","Fuselage_R"):
+    glazing_report[group]={}
+    for feature in ("Flight deck glazing","Upper deck light","Anti-glare panel",
+                    "Upper deck door perimeter","White cheatline"):
+        parts=sorted((d for d in glazing.values()
+                      if d["group"]==group and d["feature"]==feature),
+                     key=lambda d:d["bounds_mm"][0])
+        for part in parts:
+            min_segments=8 if part["slot"]==4 else 2
+            if part["segments"]<min_segments or len(part["layers"])<2:
+                raise ValueError(f"{part['feature']} lacks distinct sliced paths: {part}")
+            y0,y1=part["y_bounds_mm"]
+            if feature=="Anti-glare panel" and \
+                    ((group=="Fuselage_L" and y1<-.08) or (group=="Fuselage_R" and y0>.08)):
+                raise ValueError(f"{group} anti-glare panel does not meet the fuselage center seam: {part}")
+            if feature=="Anti-glare panel" and \
+                    (part["centerline_segments"]<4 or len(part["centerline_layers"])<2):
+                raise ValueError(f"{group} anti-glare panel has no continuous centerline toolpath: {part}")
+            part["layers"]=len(part["layers"])
+            part["centerline_layers"]=len(part["centerline_layers"])
+            if part["centerline_min_abs_y_mm"] is not None:
+                part["centerline_min_abs_y_mm"]=round(part["centerline_min_abs_y_mm"],3)
+            part["bounds_mm"]=[round(v,3) for v in part["bounds_mm"]]
+            part["y_bounds_mm"]=[round(v,3) for v in part["y_bounds_mm"]]
+            part["max_line_width_mm"]=round(part["max_line_width_mm"],3)
+        if feature=="Flight deck glazing":
+            gaps=[]
+            for a,b in zip(parts,parts[1:]):
+                gap=b["bounds_mm"][0]-a["bounds_mm"][1]
+                record=mullions[f"{group}:cockpit-mullion:{len(gaps)+1}"]
+                if record["segments"]<2 or len(record["layers"])<2:
+                    raise ValueError(f"{group} cockpit mullion has no continuous porcelain toolpath: {record}")
+                gaps.append(dict(mesh_gap_mm=round(gap,3),
+                                 porcelain_wall_segments=record["segments"],
+                                 layers=len(record["layers"])))
+            glazing_report[group]["cockpit_mullions"]=gaps
+        glazing_report[group][feature]=parts
+    gap=panel_gaps[group]
+    if gap["segments"]<2 or len(gap["layers"])<2:
+        raise ValueError(f"{group} lacks a sliced porcelain frame between anti-glare panel and front pane: {gap}")
+    gap["layers"]=len(gap["layers"])
+    gap["gap_mm"]=round(gap["gap_mm"],3)
+    gap["x"]=[round(v,3) for v in gap["x"]]
+    gap["z"]=[round(v,3) for v in gap["z"]]
+    glazing_report[group]["anti_glare_front_pane_frame"]=gap
 def center(names):
     mass=sum(moments[g][0] for g in names)
     cg=np.zeros(3)
@@ -226,6 +357,6 @@ if "Stand" in moments:
                  neck_static_stress_estimate_MPa=round(stress,4))
 report=dict(structural_sections=checks,tires_with_distinct_dark_wall=sum(map(len,tires.values())),
             tools={k:sorted(v) for k,v in tools.items()},exposed_details=[r[0] for ls in ink.values() for r in ls],
-            section_fits=fits,support_segments=support,stand=metrics)
+            glazing=glazing_report,section_fits=fits,support_segments=support,stand=metrics)
 (out/"paths.json").write_text(json.dumps(report,indent=2)+"\n")
 print("PATHS:",[(p["name"],len(p["wall_crossings"])) for p in checks],report["tires_with_distinct_dark_wall"],"tires")

@@ -149,7 +149,8 @@ def foil(name, rows, vertical=False):
     return loft(name,rings)
 
 
-def add(group, obj, slot):
+def add(group, obj, slot, feature=None):
+    obj["source_feature"]=feature or obj.name
     obj.name = f"{group}_{len(groups.setdefault(group, []))+1}_{materials[slot-1].name}"
     obj.data.materials.clear()
     obj.data.materials.append(materials[slot-1])
@@ -332,6 +333,120 @@ for label,x,z in (("Front",31,18),("Middle",124,18),("Aft",173,19)):
         boolean(half,box("Registration socket",x-2.16,x+2.16,-2.55,2.55,z-1.26,z+1.26),'DIFFERENCE')
 
 
+def side_surface(x,z,sign):
+    i=max(0,min(len(xs)-2,next((i for i in range(len(xs)-1) if xs[i]<=x<=xs[i+1]),len(xs)-2)))
+    t=(x-xs[i])/(xs[i+1]-xs[i])
+    a,b=section(xs[i]),section(xs[i+1])
+    first,last=(0,18) if sign>0 else (18,36)
+    for j in range(first,last):
+        z0=a[j][2]*(1-t)+b[j][2]*t
+        z1=a[j+1][2]*(1-t)+b[j+1][2]*t
+        if min(z0,z1)-1e-6<=z<=max(z0,z1)+1e-6:
+            u=(z-z0)/(z1-z0)
+            p0=Vector(a[j])*(1-t)+Vector(b[j])*t
+            p1=Vector(a[j+1])*(1-t)+Vector(b[j+1])*t
+            p=p0*(1-u)+p1*u
+            p.z=z
+            return p
+    raise ValueError(f"No fuselage surface at {(x,z,sign)}")
+
+
+def upper_surface_point(x,y):
+    i=max(0,min(len(xs)-2,next((i for i in range(len(xs)-1) if xs[i]<=x<=xs[i+1]),len(xs)-2)))
+    t=(x-xs[i])/(xs[i+1]-xs[i])
+    a,b=section(xs[i]),section(xs[i+1])
+    sign=1 if y>=0 else -1
+    first,last=(0,18) if sign>0 else (18,36)
+    for j in range(first,last):
+        y0=a[j][1]*(1-t)+b[j][1]*t
+        y1=a[j+1][1]*(1-t)+b[j+1][1]*t
+        if min(y0,y1)-1e-6<=y<=max(y0,y1)+1e-6:
+            u=(y-y0)/(y1-y0)
+            p0=Vector(a[j])*(1-t)+Vector(b[j])*t
+            p1=Vector(a[j+1])*(1-t)+Vector(b[j+1])*t
+            p=p0*(1-u)+p1*u
+            p.y=y
+            return p
+    raise ValueError(f"No upper surface at {(x,y,sign)}")
+
+
+def surface_window(name,quad,sign,depth=.8):
+    steps=8
+    outer,inner=[],[]
+    for j in range(steps+1):
+        v=j/steps
+        for i in range(steps+1):
+            u=i/steps
+            x=quad[0][0]*(1-u)*(1-v)+quad[1][0]*u*(1-v)+quad[2][0]*u*v+quad[3][0]*(1-u)*v
+            z=quad[0][1]*(1-u)*(1-v)+quad[1][1]*u*(1-v)+quad[2][1]*u*v+quad[3][1]*(1-u)*v
+            p=side_surface(x,z,sign)
+            tx=side_surface(x+.02,z,sign)-side_surface(x-.02,z,sign)
+            tz=side_surface(x,z+.02,sign)-side_surface(x,z-.02,sign)
+            normal=tz.cross(tx).normalized()
+            if normal.y*sign<0:
+                normal.negate()
+            outer.append(p+normal*.12)
+            inner.append(p-normal*depth)
+    stride=steps+1
+    faces=[]
+    for j in range(steps):
+        for i in range(steps):
+            a=j*stride+i
+            faces.append((a,a+1,a+stride+1,a+stride))
+            faces.append((len(outer)+a,len(outer)+a+stride,
+                          len(outer)+a+stride+1,len(outer)+a+1))
+    perimeter=list(range(steps+1))
+    perimeter.extend(j*stride+steps for j in range(1,steps+1))
+    perimeter.extend(steps*stride+i for i in range(steps-1,-1,-1))
+    perimeter.extend(j*stride for j in range(steps-1,0,-1))
+    for k,a in enumerate(perimeter):
+        b=perimeter[(k+1)%len(perimeter)]
+        faces.append((a,b,len(outer)+b,len(outer)+a))
+    return mesh(name,outer+inner,faces)
+
+
+def upper_surface_patch(name,depth=.65):
+    steps_x,steps_y=16,32
+    outer,inner=[],[]
+    for j in range(steps_y+1):
+        v=j/steps_y
+        y=-2.5+5*v
+        s=abs(y)/2.5
+        t=max(0,min(1,(s-.4)/.6))
+        q=t*t*(3-2*t)
+        front,aft=8.4+.3*q,9.6
+        for i in range(steps_x+1):
+            u=i/steps_x
+            x=front+(aft-front)*u
+            p=upper_surface_point(x,y)
+            tx=upper_surface_point(x+.02,y)-upper_surface_point(x-.02,y)
+            ty=upper_surface_point(x,y+.02)-upper_surface_point(x,y-.02)
+            normal=tx.cross(ty).normalized()
+            if normal.z<0:
+                normal.negate()
+            outer.append(p+normal*.45)
+            inner.append(p-normal*depth)
+    stride=steps_x+1
+    faces=[]
+    for j in range(steps_y):
+        for i in range(steps_x):
+            a=j*stride+i
+            faces.append((a,a+1,a+stride+1,a+stride))
+            faces.append((len(outer)+a,len(outer)+a+stride,
+                          len(outer)+a+stride+1,len(outer)+a+1))
+    perimeter=list(range(steps_x+1))
+    perimeter.extend(j*stride+steps_x for j in range(1,steps_y+1))
+    perimeter.extend(steps_y*stride+i for i in range(steps_x-1,-1,-1))
+    perimeter.extend(j*stride for j in range(steps_y-1,0,-1))
+    for k,a in enumerate(perimeter):
+        b=perimeter[(k+1)%len(perimeter)]
+        faces.append((a,b,len(outer)+b,len(outer)+a))
+    return mesh(name,outer+inner,faces)
+
+
+anti_glare_form=upper_surface_patch("Anti-glare panel")
+
+
 def export_mesh(obj,path,transform=I):
     import struct
     # A triangulation diagonal on a cut face can coincide with an existing
@@ -369,28 +484,36 @@ for side,obj in (("L",body),("R",right)):
     if not draft:
         sign=-1 if side=="L" else 1
         y0,y1=sorted((.38*sign,12*sign))
-        windscreen=loft("Raked front windscreen",[[(10.15,.36*sign,z),(11.75,.36*sign,z),
-                         (13.55,3.8*sign,z),(11.72,3.8*sign,z)] for z in (21.5,29.3)])
-        add(group,partition(obj,windscreen),4)
-        panes=[[(12.85,22.9),(13.8,24.85),(15.45,25.08),(15.2,23.45)],
-               [(15.95,23.52),(16.18,25.15),(18.25,25.12),(18.0,23.65)]]
+        panes=[[(10.55,22.0),(11.1,23.45),(12.9,24.3),(13.35,22.55)],
+               [(14.35,22.8),(14.55,24.55),(15.55,24.92),(15.62,23.25)],
+               [(16.55,23.25),(16.72,24.88),(17.95,24.82),(17.72,23.55)]]
         for pane in panes:
-            add(group,partition(obj,panel("Flight deck glazing",pane,y0,y1)),4)
-        for x in (24.3,28.0,31.7):
-            aperture=[(x-.52,24.65),(x+.52,24.65),(x+.66,24.88),(x+.66,25.83),
-                      (x+.45,26.06),(x-.45,26.06),(x-.66,25.83),(x-.66,24.88)]
-            add(group,partition(obj,panel("Upper deck light",aperture,y0,y1)),4)
+            add(group,partition(obj,surface_window("Flight deck glazing",pane,sign)),4,"Flight deck glazing")
+        for x in (34.7,38.4,42.1):
+            aperture=[(x-.39,25.15),(x+.39,25.15),(x+.51,25.38),(x+.51,26.72),
+                      (x+.36,26.93),(x-.36,26.93),(x-.51,26.72),(x-.51,25.38)]
+            add(group,partition(obj,panel("Upper deck light",aperture,y0,y1)),4,"Upper deck light")
+        add(group,partition(obj,clone(anti_glare_form)),4,"Anti-glare panel")
         # The port conversion door is an inlaid perimeter, not a hollow doorway.
         if side=="L":
             outer=panel("Cargo door perimeter",[(132,14.7),(142.8,14.7),(143.3,15.3),
                         (143.3,21.8),(142.5,22.55),(132.3,22.55),(131.7,21.9),(131.7,15.15)],-12,-4)
             boolean(outer,box("Door interior",132.23,142.79,-13,-3,15.27,21.98),'DIFFERENCE')
             add(group,partition(obj,outer),3)
-    for slab,slot in ((box("Silver belly",-2,205,-90,90,-3,13.0),3),
-                      (box("Lower cheatline",-2,205,-90,90,13.0,13.74),4),
-                      (box("Green band",-2,205,-90,90,14.38,15.72),2)):
-        add(group,partition(obj,slab),slot)
+        else:
+            outer=panel("Upper deck door perimeter",
+                        [(27.0,25.0),(30.4,25.0),(30.55,27.75),(29.9,28.15),(27.15,28.15)],.38,12)
+            inner=panel("Upper deck door inset",
+                        [(27.36,25.36),(30.04,25.36),(30.17,27.58),(29.76,27.79),(27.5,27.79)],.38,12)
+            boolean(outer,inner,'DIFFERENCE')
+            add(group,partition(obj,outer),3,"Upper deck door perimeter")
+    for slab,slot,feature in ((box("Silver belly",-2,205,-90,90,-3,13.0),3,"Silver belly"),
+                              (box("Lower green band",-2,205,-90,90,13.0,14.12),2,"Lower green band"),
+                              (box("White cheatline",-2,205,-90,90,14.12,14.67),1,"White cheatline"),
+                              (box("Upper green band",-2,205,-90,90,14.67,15.78),2,"Upper green band")):
+        add(group,partition(obj,slab),slot,feature)
     add(group,obj,1)
+remove(anti_glare_form)
 remove(paint_form)
 
 layout={}
@@ -404,7 +527,8 @@ for group,parts in groups.items():
         collection.objects.link(obj)
         path=out/"stl"/(obj.name+".stl")
         volume=export_mesh(obj,path)
-        stats[group].append(dict(stl=path.name,slot=slot,volume_mm3=round(volume,4)))
+        stats[group].append(dict(stl=path.name,slot=slot,feature=obj.get("source_feature",obj.name),
+                                 volume_mm3=round(volume,4)))
         for p in obj.data.polygons:
             p.use_smooth=True
         obj.data.set_sharp_from_angle(angle=math.radians(24))
