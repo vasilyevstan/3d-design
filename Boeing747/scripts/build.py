@@ -380,11 +380,9 @@ def surface_window(name,quad,sign,depth=.8):
             x=quad[0][0]*(1-u)*(1-v)+quad[1][0]*u*(1-v)+quad[2][0]*u*v+quad[3][0]*(1-u)*v
             z=quad[0][1]*(1-u)*(1-v)+quad[1][1]*u*(1-v)+quad[2][1]*u*v+quad[3][1]*(1-u)*v
             p=side_surface(x,z,sign)
-            tx=side_surface(x+.02,z,sign)-side_surface(x-.02,z,sign)
-            tz=side_surface(x,z+.02,sign)-side_surface(x,z-.02,sign)
-            normal=tz.cross(tx).normalized()
-            if normal.y*sign<0:
-                normal.negate()
+            # Extrude along the side axis: a surface-normal offset tilts forward on the
+            # nose and eats the porcelain mullions between neighbouring panes.
+            normal=Vector((0,sign,0))
             outer.append(p+normal*.12)
             inner.append(p-normal*depth)
     stride=steps+1
@@ -405,43 +403,119 @@ def surface_window(name,quad,sign,depth=.8):
     return mesh(name,outer+inner,faces)
 
 
-def upper_surface_patch(name,depth=.65):
-    steps_x,steps_y=16,32
-    outer,inner=[],[]
-    for j in range(steps_y+1):
-        v=j/steps_y
-        y=-2.5+5*v
-        s=abs(y)/2.5
-        t=max(0,min(1,(s-.4)/.6))
-        q=t*t*(3-2*t)
-        front,aft=8.4+.3*q,9.6
-        for i in range(steps_x+1):
-            u=i/steps_x
-            x=front+(aft-front)*u
-            p=upper_surface_point(x,y)
-            tx=upper_surface_point(x+.02,y)-upper_surface_point(x-.02,y)
-            ty=upper_surface_point(x,y+.02)-upper_surface_point(x,y-.02)
-            normal=tx.cross(ty).normalized()
-            if normal.z<0:
-                normal.negate()
-            outer.append(p+normal*.45)
-            inner.append(p-normal*depth)
-    stride=steps_x+1
+def nose_point(x,phi):
+    w,bottom,crown,hump=[surface_at(stations,x,i) for i in range(1,5)]
+    return w*math.cos(phi),(bottom+crown)/2+(crown-bottom)/2*math.sin(phi)+hump*max(0,math.sin(phi))**4
+
+
+def line_crossing(phi,line,lo=3.,hi=16.):
+    # x where the surface meridian at angle phi meets a straight z(x) glazing line.
+    for _ in range(50):
+        m=(lo+hi)/2
+        lo,hi=(m,hi) if nose_point(m,phi)[1]<line(m) else (lo,m)
+    return (lo+hi)/2
+
+
+def line_phi(line,test):
+    lo,hi=math.radians(30),math.radians(89.9)
+    for _ in range(50):
+        m=(lo+hi)/2
+        lo,hi=(m,hi) if test(m,line_crossing(m,line)) else (lo,m)
+    return (lo+hi)/2
+
+
+def grid_slab(name,outer,inner,nu,nv):
+    stride=nu+1
     faces=[]
-    for j in range(steps_y):
-        for i in range(steps_x):
+    for j in range(nv):
+        for i in range(nu):
             a=j*stride+i
             faces.append((a,a+1,a+stride+1,a+stride))
             faces.append((len(outer)+a,len(outer)+a+stride,
                           len(outer)+a+stride+1,len(outer)+a+1))
-    perimeter=list(range(steps_x+1))
-    perimeter.extend(j*stride+steps_x for j in range(1,steps_y+1))
-    perimeter.extend(steps_y*stride+i for i in range(steps_x-1,-1,-1))
-    perimeter.extend(j*stride for j in range(steps_y-1,0,-1))
+    perimeter=list(range(nu+1))
+    perimeter.extend(j*stride+nu for j in range(1,nv+1))
+    perimeter.extend(nv*stride+i for i in range(nu-1,-1,-1))
+    perimeter.extend(j*stride for j in range(nv-1,0,-1))
     for k,a in enumerate(perimeter):
         b=perimeter[(k+1)%len(perimeter)]
         faces.append((a,b,len(outer)+b,len(outer)+a))
     return mesh(name,outer+inner,faces)
+
+
+def windshield(name,sign,sill,head,x_aft,post=.32,depth=.8):
+    # The No. 1 windshield wraps from the centre post over the nose shoulder to
+    # its aft post, bounded by straight sill and head lines as on the aircraft.
+    ends=[]
+    for line in (sill,head):
+        inner=line_phi(line,lambda phi,x:nose_point(x,phi)[0]>post)
+        aft=line_phi(line,lambda phi,x:x>x_aft)
+        ends.append((inner,aft,line))
+    nu,nv=20,6
+    outer,inner_pts=[],[]
+    for j in range(nv+1):
+        v=j/nv
+        for i in range(nu+1):
+            u=i/nu
+            (s0,s1,sl),(h0,h1,hl)=ends
+            ps,ph=s0+(s1-s0)*u,h0+(h1-h0)*u
+            xs_,xh_=line_crossing(ps,sl),line_crossing(ph,hl)
+            if i==nu:
+                xs_=xh_=x_aft
+            if i==0:
+                ys_,yh_=post,post
+            else:
+                ys_,yh_=nose_point(xs_,ps)[0],nose_point(xh_,ph)[0]
+            x=xs_+(xh_-xs_)*v
+            y=(ys_+(yh_-ys_)*v)*sign
+            p=upper_surface_point(x,y)
+            ty=upper_surface_point(x,y+.02)-upper_surface_point(x,y-.02)
+            normal=Vector((0,-ty.z,ty.y)).normalized()
+            if normal.z<0:
+                normal.negate()
+            outer.append(p+normal*.12)
+            inner_pts.append(p-normal*depth)
+    return grid_slab(name,outer,inner_pts,nu,nv)
+
+
+def upper_surface_patch(name,depth=.65):
+    # Dark anti-glare panel directly beneath the windshields, 0.65 mm ahead of the
+    # sill so a porcelain frame separates them, deepest on the centreline.
+    sill=lambda x:22.45+.17*(x-10.4)
+    edge=[]
+    for k in range(41):
+        phi=math.radians(70+20*k/40)
+        x=line_crossing(phi,sill)
+        edge.append((nose_point(x,phi)[0],x))
+    edge.sort()
+    def sill_x(y):
+        y=abs(y)
+        for (y0,x0),(y1,x1) in zip(edge,edge[1:]):
+            if y0<=y<=y1:
+                return x0+(x1-x0)*(y-y0)/(y1-y0)
+        return edge[0][1] if y<edge[0][0] else edge[-1][1]
+    half=2.2
+    steps_x,steps_y=12,32
+    outer,inner=[],[]
+    for j in range(steps_y+1):
+        y=-half+2*half*j/steps_y
+        s=abs(y)/half
+        q=s*s*(3-2*s)
+        aft=sill_x(y)-.65
+        front=aft-(3.0-2.2*q)
+        for i in range(steps_x+1):
+            x=front+(aft-front)*i/steps_x
+            p=upper_surface_point(x,y)
+            tx=upper_surface_point(x+.02,y)-upper_surface_point(x-.02,y)
+            ty=upper_surface_point(x,y+.02)-upper_surface_point(x,y-.02)
+            normal=tx.cross(ty)
+            normal.x=0
+            normal.normalize()
+            if normal.z<0:
+                normal.negate()
+            outer.append(p+normal*.45)
+            inner.append(p-normal*depth)
+    return grid_slab(name,outer,inner,steps_x,steps_y)
 
 
 anti_glare_form=upper_surface_patch("Anti-glare panel")
@@ -455,9 +529,23 @@ def export_mesh(obj,path,transform=I):
         bm=bmesh.new()
         bm.from_mesh(obj.data)
         bm.transform(transform @ obj.matrix_world)
+        # Coincident partition boundaries can leave zero-thickness flaps: twin
+        # faces with identical vertices and opposite winding. Remove both.
+        seen={}
+        for f in bm.faces:
+            seen.setdefault(frozenset(v.index for v in f.verts),[]).append(f)
+        twins=[f for fs in seen.values() if len(fs)>1 for f in fs]
+        if twins:
+            bmesh.ops.delete(bm,geom=twins,context='FACES')
+            bmesh.ops.delete(bm,geom=[v for v in bm.verts if not v.link_faces],context='VERTS')
         if tol:
             bmesh.ops.dissolve_degenerate(bm,edges=list(bm.edges),dist=tol)
         bmesh.ops.triangulate(bm,faces=list(bm.faces),ngon_method=method)
+        # Two closed shells that touch along one edge (four faces on it) are valid
+        # solids; separate them there instead of rejecting the part.
+        pinch=[e for e in bm.edges if len(e.link_faces)==4]
+        if pinch:
+            bmesh.ops.split_edges(bm,edges=pinch)
         bad=sum(not e.is_manifold for e in bm.edges)
         if not bad or (tol and method=='EAR_CLIP'):
             break
@@ -484,15 +572,42 @@ for side,obj in (("L",body),("R",right)):
     if not draft:
         sign=-1 if side=="L" else 1
         y0,y1=sorted((.38*sign,12*sign))
-        panes=[[(10.55,22.0),(11.1,23.45),(12.9,24.3),(13.35,22.55)],
-               [(14.35,22.8),(14.55,24.55),(15.55,24.92),(15.62,23.25)],
-               [(16.55,23.25),(16.72,24.88),(17.95,24.82),(17.72,23.55)]]
+        # Registered on the N473EV photographs: one straight sill and one straight
+        # head line, three panes per side separated by porcelain posts; the first
+        # wraps across the nose to the centre post as in the film's head-on view.
+        sill=lambda x:22.45+.17*(x-10.4)
+        head=lambda x:23.3+.378*(x-11.3)
+        add(group,partition(obj,windshield("Flight deck glazing",sign,sill,
+                                           lambda x:23.83+.25*(x-12.7),12.7)),4,"Flight deck glazing")
+        panes=[[(13.25,sill(13.25)),(13.25,head(13.25)),(14.5,head(14.5)),(14.5,sill(14.5))],
+               [(15.05,sill(15.05)),(15.05,head(15.05)),(15.65,head(15.65)),(15.9,sill(15.9))]]
         for pane in panes:
             add(group,partition(obj,surface_window("Flight deck glazing",pane,sign)),4,"Flight deck glazing")
-        for x in (34.7,38.4,42.1):
-            aperture=[(x-.39,25.15),(x+.39,25.15),(x+.51,25.38),(x+.51,26.72),
-                      (x+.36,26.93),(x-.36,26.93),(x-.51,26.72),(x-.51,25.38)]
+        for x in (31.2,35.5,39.8):
+            aperture=[(x-.3,24.8),(x+.3,24.8),(x+.43,24.93),(x+.43,25.72),
+                      (x+.3,25.85),(x-.3,25.85),(x-.43,25.72),(x-.43,24.93)]
             add(group,partition(obj,panel("Upper deck light",aperture,y0,y1)),4,"Upper deck light")
+        # Text-free curved return (film still f5): a 0.7 mm bowl that dips beneath
+        # the stripes and curls back up; cut first so it stays continuous.
+        arc=[]
+        for r,rng in ((4.9,range(0,25)),(4.2,range(24,-1,-1))):
+            for k in rng:
+                a=math.radians(195+150*k/24)
+                arc.append((175.45+r*math.cos(a),32.9+r*math.sin(a)))
+        ring=panel("Fin ring",arc,*sorted((.37*sign,8.1*sign)))
+        boolean(ring,box("Fin ring clip",160,190,-10,10,0,27.5),'DIFFERENCE')
+        add(group,partition(obj,ring),4,"Fin ring")
+        # Text-free approximation of the four diagonal fin stripes, parallel to the leading edge.
+        d=Vector((28.4,22.3)).normalized()
+        n=Vector((d.y,-d.x))
+        for o0,o1,slot in ((6.0,7.1,4),(7.6,8.5,2),(9.0,10.1,4),(10.6,11.5,2)):
+            quad=[]
+            for o,zz in ((o0,27.5),(o0,56),(o1,56),(o1,27.5)):
+                p=Vector((162,32))+n*o
+                p=p+d*((zz-p.y)/d.y)
+                quad.append((p.x,zz))
+            ys=sorted((.3*sign,8*sign))
+            add(group,partition(obj,panel("Fin stripe",quad,*ys)),slot,"Fin stripe")
         add(group,partition(obj,clone(anti_glare_form)),4,"Anti-glare panel")
         # The port conversion door is an inlaid perimeter, not a hollow doorway.
         if side=="L":
@@ -502,15 +617,28 @@ for side,obj in (("L",body),("R",right)):
             add(group,partition(obj,outer),3)
         else:
             outer=panel("Upper deck door perimeter",
-                        [(27.0,25.0),(30.4,25.0),(30.55,27.75),(29.9,28.15),(27.15,28.15)],.38,12)
+                        [(21.4,23.7),(23.4,23.7),(23.4,26.75),(22.95,27.2),(21.85,27.2),(21.4,26.75)],.38,12)
             inner=panel("Upper deck door inset",
-                        [(27.36,25.36),(30.04,25.36),(30.17,27.58),(29.76,27.79),(27.5,27.79)],.38,12)
+                        [(21.76,24.06),(23.04,24.06),(23.04,26.6),(22.8,26.84),(22.0,26.84),(21.76,26.6)],.38,12)
             boolean(outer,inner,'DIFFERENCE')
             add(group,partition(obj,outer),3,"Upper deck door perimeter")
-    for slab,slot,feature in ((box("Silver belly",-2,205,-90,90,-3,13.0),3,"Silver belly"),
-                              (box("Lower green band",-2,205,-90,90,13.0,14.12),2,"Lower green band"),
-                              (box("White cheatline",-2,205,-90,90,14.12,14.67),1,"White cheatline"),
-                              (box("Upper green band",-2,205,-90,90,14.67,15.78),2,"Upper green band")):
+    # Bands keep fixed fractions of the local section depth, so they converge on
+    # the radome and tail cone as on the aircraft; the belly stays white.
+    # Explicit levels carry every band across the radome (film head-on view) and
+    # blend into the fractions by x=6; rows sit between fuselage rings.
+    def band(name,f0,f1,tail,nose):
+        rows=[(-1,*nose)]
+        for x in [(a+b)/2 for a,b in zip(xs,xs[1:]) if a<188]:
+            bot,crown=surface_at(stations,x,2),surface_at(stations,x,3)
+            t=max(0,min(1,(x-1)/5))
+            rows.append((x,*(n+(bot+f*(crown-bot)-n)*t for n,f in zip(nose,(f0,f1)))))
+        rows+=[(189,*tail),(205,*tail)]
+        return loft(name,[[(x,-90,z0),(x,90,z0),(x,90,z1),(x,-90,z1)] for x,z0,z1 in rows])
+    # Each later cutter reaches into the band already removed below it; a shared
+    # boundary would leave a zero-thickness sheet in the porcelain.
+    for slab,slot,feature in ((band("Lower green band",.34,.457,(18.3,18.95),(14.5,15.65)),2,"Lower green band"),
+                              (band("White cheatline",.43,.492,(18.75,19.2),(15.45,16.4)),1,"White cheatline"),
+                              (band("Dark upper band",.465,.622,(19.0,19.9),(16.2,18.1)),4,"Dark upper band")):
         add(group,partition(obj,slab),slot,feature)
     add(group,obj,1)
 remove(anti_glare_form)

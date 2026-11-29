@@ -1,21 +1,21 @@
 {
  "objects": {
   "Fuselage_L": {
-   "total_g": 21.82,
+   "total_g": 24.41,
    "by_tool": {
-    "1": 10.33,
-    "2": 3.87,
-    "3": 7.58,
-    "4": 0.04
+    "1": 14.31,
+    "2": 3.76,
+    "3": 2.14,
+    "4": 4.2
    }
   },
   "Fuselage_R": {
-   "total_g": 21.25,
+   "total_g": 23.86,
    "by_tool": {
-    "1": 9.79,
-    "2": 3.92,
-    "3": 7.5,
-    "4": 0.04
+    "1": 13.91,
+    "2": 3.73,
+    "3": 2.07,
+    "4": 4.15
    }
   },
   "Engine_L_In": {
@@ -119,10 +119,10 @@
   }
  },
  "off_board": {
-  "Prime tower": 24.58,
+  "Prime tower": 26.65,
   "Support interface": 0.06,
   "Support": 0.17,
   "Support transition": 0.02
  },
- "on_board_g": 58.7
+ "on_board_g": 63.9
 }

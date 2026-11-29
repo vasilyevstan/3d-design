@@ -269,79 +269,103 @@
         "stl": "Fuselage_L_2_Blue black.stl",
         "slot": 4,
         "feature": "Flight deck glazing",
-        "volume_mm3": 4.8188
+        "volume_mm3": 6.4382
       },
       {
         "stl": "Fuselage_L_3_Blue black.stl",
         "slot": 4,
         "feature": "Flight deck glazing",
-        "volume_mm3": 2.1554
+        "volume_mm3": 1.229
       },
       {
         "stl": "Fuselage_L_4_Blue black.stl",
         "slot": 4,
         "feature": "Flight deck glazing",
-        "volume_mm3": 1.797
+        "volume_mm3": 0.9034
       },
       {
         "stl": "Fuselage_L_5_Blue black.stl",
         "slot": 4,
         "feature": "Upper deck light",
-        "volume_mm3": 7.3847
+        "volume_mm3": 4.0581
       },
       {
         "stl": "Fuselage_L_6_Blue black.stl",
         "slot": 4,
         "feature": "Upper deck light",
-        "volume_mm3": 7.4001
+        "volume_mm3": 4.1151
       },
       {
         "stl": "Fuselage_L_7_Blue black.stl",
         "slot": 4,
         "feature": "Upper deck light",
-        "volume_mm3": 7.3292
+        "volume_mm3": 4.1207
       },
       {
         "stl": "Fuselage_L_8_Blue black.stl",
         "slot": 4,
-        "feature": "Anti-glare panel",
-        "volume_mm3": 1.9598
+        "feature": "Fin ring",
+        "volume_mm3": 11.9057
       },
       {
-        "stl": "Fuselage_L_9_Alloy.stl",
+        "stl": "Fuselage_L_9_Blue black.stl",
+        "slot": 4,
+        "feature": "Fin stripe",
+        "volume_mm3": 42.0545
+      },
+      {
+        "stl": "Fuselage_L_10_Evergreen.stl",
+        "slot": 2,
+        "feature": "Fin stripe",
+        "volume_mm3": 32.7489
+      },
+      {
+        "stl": "Fuselage_L_11_Blue black.stl",
+        "slot": 4,
+        "feature": "Fin stripe",
+        "volume_mm3": 37.1321
+      },
+      {
+        "stl": "Fuselage_L_12_Evergreen.stl",
+        "slot": 2,
+        "feature": "Fin stripe",
+        "volume_mm3": 26.5634
+      },
+      {
+        "stl": "Fuselage_L_13_Blue black.stl",
+        "slot": 4,
+        "feature": "Anti-glare panel",
+        "volume_mm3": 2.5983
+      },
+      {
+        "stl": "Fuselage_L_14_Alloy.stl",
         "slot": 3,
         "feature": "Shell.003",
         "volume_mm3": 76.0944
       },
       {
-        "stl": "Fuselage_L_10_Alloy.stl",
-        "slot": 3,
-        "feature": "Silver belly",
-        "volume_mm3": 6752.4676
-      },
-      {
-        "stl": "Fuselage_L_11_Evergreen.stl",
+        "stl": "Fuselage_L_15_Evergreen.stl",
         "slot": 2,
         "feature": "Lower green band",
-        "volume_mm3": 1590.6384
+        "volume_mm3": 3012.7057
       },
       {
-        "stl": "Fuselage_L_12_Porcelain.stl",
+        "stl": "Fuselage_L_16_Porcelain.stl",
         "slot": 1,
         "feature": "White cheatline",
-        "volume_mm3": 804.853
+        "volume_mm3": 900.1569
       },
       {
-        "stl": "Fuselage_L_13_Evergreen.stl",
-        "slot": 2,
-        "feature": "Upper green band",
-        "volume_mm3": 1621.3549
+        "stl": "Fuselage_L_17_Blue black.stl",
+        "slot": 4,
+        "feature": "Dark upper band",
+        "volume_mm3": 3318.3072
       },
       {
-        "stl": "Fuselage_L_14_Porcelain.stl",
+        "stl": "Fuselage_L_18_Porcelain.stl",
         "slot": 1,
         "feature": "Shell.002",
-        "volume_mm3": 12161.0459
+        "volume_mm3": 15558.0699
       }
     ],
     "Fuselage_R": [
@@ -355,79 +379,103 @@
         "stl": "Fuselage_R_2_Blue black.stl",
         "slot": 4,
         "feature": "Flight deck glazing",
-        "volume_mm3": 4.831
+        "volume_mm3": 6.4524
       },
       {
         "stl": "Fuselage_R_3_Blue black.stl",
         "slot": 4,
         "feature": "Flight deck glazing",
-        "volume_mm3": 2.1626
+        "volume_mm3": 1.2351
       },
       {
         "stl": "Fuselage_R_4_Blue black.stl",
         "slot": 4,
         "feature": "Flight deck glazing",
-        "volume_mm3": 1.8028
+        "volume_mm3": 0.9014
       },
       {
         "stl": "Fuselage_R_5_Blue black.stl",
         "slot": 4,
         "feature": "Upper deck light",
-        "volume_mm3": 7.3844
+        "volume_mm3": 4.0582
       },
       {
         "stl": "Fuselage_R_6_Blue black.stl",
         "slot": 4,
         "feature": "Upper deck light",
-        "volume_mm3": 7.3996
+        "volume_mm3": 4.1149
       },
       {
         "stl": "Fuselage_R_7_Blue black.stl",
         "slot": 4,
         "feature": "Upper deck light",
-        "volume_mm3": 7.3284
+        "volume_mm3": 4.1202
       },
       {
         "stl": "Fuselage_R_8_Blue black.stl",
         "slot": 4,
-        "feature": "Anti-glare panel",
-        "volume_mm3": 1.9647
+        "feature": "Fin ring",
+        "volume_mm3": 5.3554
       },
       {
-        "stl": "Fuselage_R_9_Alloy.stl",
+        "stl": "Fuselage_R_9_Blue black.stl",
+        "slot": 4,
+        "feature": "Fin stripe",
+        "volume_mm3": 26.1885
+      },
+      {
+        "stl": "Fuselage_R_10_Evergreen.stl",
+        "slot": 2,
+        "feature": "Fin stripe",
+        "volume_mm3": 14.9096
+      },
+      {
+        "stl": "Fuselage_R_11_Blue black.stl",
+        "slot": 4,
+        "feature": "Fin stripe",
+        "volume_mm3": 10.8663
+      },
+      {
+        "stl": "Fuselage_R_12_Evergreen.stl",
+        "slot": 2,
+        "feature": "Fin stripe",
+        "volume_mm3": 4.0679
+      },
+      {
+        "stl": "Fuselage_R_13_Blue black.stl",
+        "slot": 4,
+        "feature": "Anti-glare panel",
+        "volume_mm3": 2.6096
+      },
+      {
+        "stl": "Fuselage_R_14_Alloy.stl",
         "slot": 3,
         "feature": "Upper deck door perimeter",
-        "volume_mm3": 14.6613
+        "volume_mm3": 12.8745
       },
       {
-        "stl": "Fuselage_R_10_Alloy.stl",
-        "slot": 3,
-        "feature": "Silver belly",
-        "volume_mm3": 6752.47
-      },
-      {
-        "stl": "Fuselage_R_11_Evergreen.stl",
+        "stl": "Fuselage_R_15_Evergreen.stl",
         "slot": 2,
         "feature": "Lower green band",
-        "volume_mm3": 1590.6358
+        "volume_mm3": 3028.0516
       },
       {
-        "stl": "Fuselage_R_12_Porcelain.stl",
+        "stl": "Fuselage_R_16_Porcelain.stl",
         "slot": 1,
         "feature": "White cheatline",
-        "volume_mm3": 804.8459
+        "volume_mm3": 918.7442
       },
       {
-        "stl": "Fuselage_R_13_Evergreen.stl",
-        "slot": 2,
-        "feature": "Upper green band",
-        "volume_mm3": 1656.1199
+        "stl": "Fuselage_R_17_Blue black.stl",
+        "slot": 4,
+        "feature": "Dark upper band",
+        "volume_mm3": 3330.3442
       },
       {
-        "stl": "Fuselage_R_14_Porcelain.stl",
+        "stl": "Fuselage_R_18_Porcelain.stl",
         "slot": 1,
         "feature": "Shell.002",
-        "volume_mm3": 11740.2512
+        "volume_mm3": 15216.2825
       }
     ]
   },

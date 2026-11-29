@@ -96,12 +96,19 @@ support={}
 ink={}
 glazing={}
 dtype=np.dtype([("n","<f4",3),("v","<f4",(3,3)),("a","<u2")])
-detail_slots={"Flight deck glazing":4,"Upper deck light":4,"Anti-glare panel":4,
-              "Upper deck door perimeter":3,"White cheatline":1}
+def center_bounds(pts):
+    # Bounds of the strip beside the sagittal seam, where the windshield centre
+    # post and the anti-glare panel face each other.
+    v=pts.reshape(-1,3)
+    v=v[np.abs(v[:,1])<.6]
+    return [float(v[:,0].min()),float(v[:,0].max()),float(v[:,2].min()),float(v[:,2].max())] if len(v) else None
+detail_slots={"Flight deck glazing":(4,),"Upper deck light":(4,),"Anti-glare panel":(4,),
+              "Upper deck door perimeter":(3,),"White cheatline":(1,),"Dark upper band":(4,),
+              "Fin stripe":(2,4),"Fin ring":(4,)}
 for group in ("Fuselage_L","Fuselage_R"):
     for part in geo["parts"][group]:
         feature=part.get("feature")
-        if part["slot"]!=detail_slots.get(feature):
+        if part["slot"] not in detail_slots.get(feature,()):
             continue
         pts=np.fromfile(out/"stl"/part["stl"],dtype,offset=84)["v"].reshape(-1,3,3)
         index=sum(1 for g in glazing if g.startswith(group+":") and glazing[g]["feature"]==feature)+1
@@ -111,13 +118,14 @@ for group in ("Fuselage_L","Fuselage_R"):
                           bounds_mm=[float(pts[:,:,0].min()),float(pts[:,:,0].max()),
                                      float(pts[:,:,2].min()),float(pts[:,:,2].max())],
                           y_bounds_mm=[float(pts[:,:,1].min()),float(pts[:,:,1].max())],
+                          center_bounds_mm=center_bounds(pts),
                           segments=0,layers=set(),centerline_segments=0,
                           centerline_layers=set(),centerline_min_abs_y_mm=None,
                           max_line_width_mm=0.)
 for group in ("Fuselage_L","Fuselage_R"):
     for feature,count in (("Flight deck glazing",3),("Upper deck light",3),
-                          ("Anti-glare panel",1),("White cheatline",1),
-                          ("Upper deck door perimeter",int(group=="Fuselage_R"))):
+                          ("Anti-glare panel",1),("White cheatline",1),("Dark upper band",1),
+                          ("Fin stripe",4),("Fin ring",1),("Upper deck door perimeter",int(group=="Fuselage_R"))):
         actual=sum(d["group"]==group and d["feature"]==feature for d in glazing.values())
         if actual!=count:
             raise ValueError(f"{group} has {actual} {feature} bodies; expected {count}")
@@ -129,13 +137,13 @@ for group in ("Fuselage_L","Fuselage_R"):
                  key=lambda d:d["bounds_mm"][0])
     panel=next(d for d in glazing.values()
                if d["group"]==group and d["feature"]=="Anti-glare panel")
-    gap=panes[0]["bounds_mm"][0]-panel["bounds_mm"][1]
+    pc,wc=panel["center_bounds_mm"],panes[0]["center_bounds_mm"]
+    gap=wc[0]-pc[1]
     if gap<.5:
         raise ValueError(f"{group} anti-glare panel is too close to the front pane: {gap:.3f} mm")
-    panel_gaps[group]=dict(group=group,gap_mm=gap,
-                           x=[panel["bounds_mm"][1],panes[0]["bounds_mm"][0]],
-                           z=[max(panel["bounds_mm"][2],panes[0]["bounds_mm"][2]),
-                              min(panel["bounds_mm"][3],panes[0]["bounds_mm"][3])],
+    # The frame climbs the nose between the panel's aft edge and the pane sill.
+    panel_gaps[group]=dict(group=group,gap_mm=gap,x=[pc[1],wc[0]],
+                           z=[min(pc[3],wc[2])-.3,max(pc[3],wc[2])+.3],
                            segments=0,layers=set())
     for i,(a,b) in enumerate(zip(panes,panes[1:]),1):
         gap=b["bounds_mm"][0]-a["bounds_mm"][1]
@@ -176,7 +184,7 @@ for group,feature,tool,z,w,x,y,X,Y,e in paths():
     if not feature or feature.startswith(("Support","Custom","Prime tower")):
         continue
     tools.setdefault(group,set()).add(tool)
-    if group in ("Fuselage_L","Fuselage_R") and tool in (1,3,4):
+    if group in ("Fuselage_L","Fuselage_R") and tool in (1,2,3,4):
         r=np.array(layout[group]["rot"])[:3,:3]
         offset=np.array(layout[group]["offset"])
         p0=(np.array([x,y,z])-offset) @ r
@@ -280,7 +288,7 @@ glazing_report={}
 for group in ("Fuselage_L","Fuselage_R"):
     glazing_report[group]={}
     for feature in ("Flight deck glazing","Upper deck light","Anti-glare panel",
-                    "Upper deck door perimeter","White cheatline"):
+                    "Upper deck door perimeter","White cheatline","Dark upper band","Fin stripe","Fin ring"):
         parts=sorted((d for d in glazing.values()
                       if d["group"]==group and d["feature"]==feature),
                      key=lambda d:d["bounds_mm"][0])
@@ -301,6 +309,7 @@ for group in ("Fuselage_L","Fuselage_R"):
                 part["centerline_min_abs_y_mm"]=round(part["centerline_min_abs_y_mm"],3)
             part["bounds_mm"]=[round(v,3) for v in part["bounds_mm"]]
             part["y_bounds_mm"]=[round(v,3) for v in part["y_bounds_mm"]]
+            part.pop("center_bounds_mm",None)
             part["max_line_width_mm"]=round(part["max_line_width_mm"],3)
         if feature=="Flight deck glazing":
             gaps=[]
