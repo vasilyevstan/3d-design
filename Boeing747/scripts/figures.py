@@ -47,6 +47,7 @@ for (text,x,y),(tx,ty) in zip(json.loads((views.parent/"assembly-labels.json").r
     f=font(19)
     size=d.textbbox((0,0),text,font=f)
     width=size[2]+20
+    tx=min(tx,im.width-width-12)
     d.line([(x,y),(tx+width/2,ty+15)],fill="#d0dfdf",width=2)
     d.ellipse((x-4,y-4,x+4,y+4),fill="#8dd2bd")
     d.rounded_rectangle((tx,ty,tx+width,ty+32),radius=6,fill="#283845",outline="#69898a")

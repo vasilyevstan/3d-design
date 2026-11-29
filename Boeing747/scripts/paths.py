@@ -1,4 +1,5 @@
 """Probe model extrusion (not a shaded mesh) in the final, named P2S project."""
+import bisect
 import json
 import math
 import re
@@ -14,6 +15,12 @@ layout=json.loads((out/"slice/layout.json").read_text())
 geo=json.loads((out/"geometry.json").read_text())
 root=ET.parse(out/"slice/Metadata/slice_info.config")
 ids={o.get("identify_id"):o.get("name") for o in root.findall(".//object")}
+# Bambu omits object labels on a plate holding a single object (the stand).
+sole={}
+for plate in root.findall("plate"):
+    objects=plate.findall("object")
+    if len(objects)==1:
+        sole[plate.find("metadata[@key='index']").get("value")]=objects[0].get("name")
 moves=re.compile(r"([XYZEIJ])(-?(?:\d+(?:\.\d*)?|\.\d+))")
 
 
@@ -21,7 +28,8 @@ def paths():
     for path in sorted((out/"slice/Metadata").glob("plate_*.gcode")):
         x=y=z=0.
         width=.42
-        obj=feature=None
+        feature=None
+        obj=sole.get(re.search(r"plate_(\d+)",path.name).group(1))
         tool=1
         for line in path.open():
             if line.startswith("; start printing object, unique label id:"):
@@ -61,8 +69,13 @@ def to_bed(name,point):
 
 
 def section(name,group,center,axis,radius):
+    # axis: aircraft "x"/"y" or an aircraft-frame vector; measured along its
+    # projection on the bed plane.
     x,y,z=to_bed(group,center)
-    return dict(name=name,group=group,center=tuple(map(float,(x,y,z))),axis=axis,radius=radius)
+    vec={"x":[1,0,0],"y":[0,1,0]}[axis] if isinstance(axis,str) else axis
+    d=(np.array(layout[group]["rot"])@np.array(vec,dtype=float))[:2]
+    d=(d/np.linalg.norm(d)).tolist()
+    return dict(name=name,group=group,center=tuple(map(float,(x,y,z))),axis=axis,dir=d,radius=radius)
 
 
 probes=[section("wing tongue","Wing_R",[79.6,16,13.75],"y",3),
@@ -70,18 +83,24 @@ probes=[section("wing tongue","Wing_R",[79.6,16,13.75],"y",3),
         section("outboard pylon neck","Engine_R_Out",[112,60.286,14.55],"y",2.4),
         section("main gear oleo","Gear_R_Wing",[88.2,15.567,8.5],"x",2.2),
         section("nose gear oleo","Gear_Nose",[21.935,0,6],"x",2.2)]
+stand=geo.get("stand")
+if stand and "Stand" in layout:
+    th=math.radians(stand["pitch_deg"])
+    neck=np.array(stand["pivot"])+4*np.array([math.sin(th),0,-math.cos(th)])
+    probes.append(section("stand neck","Stand",neck.tolist(),"x",3.2))
 by_group={}
 fitprobes=[]
 for j in geo["joints"]:
-    axis="y" if j["part"].startswith("Engine") else "x"
+    axis=j.get("slice_axis") or ("y" if j["part"].startswith("Engine") else "x")
     k=1 if axis=="y" else 0
+    vec=j.get("slice_dir") or axis
     for role,group,width in (("male",j["part"],j["key"][k]),("socket",j["host"],j["opening"][k])):
         center=j["center"][:]
         if group=="Fuselage":
             group+=("_L" if center[1]<0 else "_R")
             if center[1]==0:
                 center[1]=.5
-        p=section(j["part"]+" "+role,group,center,axis,width/2+.75)
+        p=section(j["part"]+" "+role,group,center,vec,width/2+.75)
         p.update(role=role,joint=j["part"])
         fitprobes.append(p)
 for p in probes+fitprobes:
@@ -103,7 +122,7 @@ def center_bounds(pts):
     v=v[np.abs(v[:,1])<.6]
     return [float(v[:,0].min()),float(v[:,0].max()),float(v[:,2].min()),float(v[:,2].max())] if len(v) else None
 detail_slots={"Flight deck glazing":(4,),"Upper deck light":(4,),"Anti-glare panel":(4,),
-              "Upper deck door perimeter":(3,),"White cheatline":(1,),"Dark upper band":(4,),
+              "White cheatline":(1,),"Dark upper band":(4,),
               "Fin stripe":(2,4),"Fin ring":(4,)}
 for group in ("Fuselage_L","Fuselage_R"):
     for part in geo["parts"][group]:
@@ -125,7 +144,7 @@ for group in ("Fuselage_L","Fuselage_R"):
 for group in ("Fuselage_L","Fuselage_R"):
     for feature,count in (("Flight deck glazing",3),("Upper deck light",3),
                           ("Anti-glare panel",1),("White cheatline",1),("Dark upper band",1),
-                          ("Fin stripe",4),("Fin ring",1),("Upper deck door perimeter",int(group=="Fuselage_R"))):
+                          ("Fin stripe",4),("Fin ring",1)):
         actual=sum(d["group"]==group and d["feature"]==feature for d in glazing.values())
         if actual!=count:
             raise ValueError(f"{group} has {actual} {feature} bodies; expected {count}")
@@ -168,15 +187,71 @@ for group in ("Fuselage_L","Fuselage_R"):
         high=bed.max(axis=0)
         low[2]=high[2]-.65
         ink.setdefault(group,[]).append([part["stl"],part["slot"],low,high,False])
-for name,x,y,seat,nose in (("Gear_Nose",21.935,0,8.1,True),
-                           ("Gear_L_Wing",88.2,-15.567,11.75,False),("Gear_R_Wing",88.2,15.567,11.75,False),
-                           ("Gear_L_Body",96.9,-5.435,7.9,False),("Gear_R_Body",96.9,5.435,7.9,False)):
-    for ax in ([x] if nose else [x-2.04,x+2.04]):
+for name,x,y,nose in (("Gear_Nose",21.935,0,True),
+                      ("Gear_L_Wing",88.2,-15.567,False),("Gear_R_Wing",88.2,15.567,False),
+                      ("Gear_L_Body",96.9,-5.435,False),("Gear_R_Body",96.9,5.435,False)):
+    R,sp=(1.645,1.295) if nose else (1.765,1.585)
+    for ax in ([x] if nose else [x-2.08,x+2.08]):
         for side in (-1,1):
-            yc=y+side*(1.12 if nose else 1.36)
-            center=to_bed(name,[ax,yc,1.44 if nose else 1.8])
+            center=to_bed(name,[ax,y+side*sp,R])
             # A count must belong to this wheel's axial slab, not its neighbor's.
-            tires.setdefault(name,[]).append([center.tolist(),False])
+            tires.setdefault(name,[]).append([center.tolist(),False,R])
+# Hub inlays: alloy paths inside the 0.3 mm flush hub slab on each tire face.
+hubs={}
+for name,ax,yc,R in geo.get("hubs",[]):
+    hubs.setdefault(name,[]).append(dict(center=to_bed(name,[ax,yc,R]).tolist(),segments=0))
+# Cabin windows: own alloy paths per window and dark frame paths between neighbours.
+windows={}
+for side,rows in geo.get("windows",{}).items():
+    group="Fuselage_"+side
+    rows=sorted(rows)
+    wins=[dict(c=np.array(r[:3]),n=np.array(r[3:]),segments=0) for r in rows]
+    frames=[dict(c=(a["c"]+b["c"])/2,n=a["n"],segments=0) for a,b in zip(wins,wins[1:]) if b["c"][0]-a["c"][0]<1.6]
+    windows[group]=dict(wins=wins,frames=frames,wx=[w["c"][0] for w in wins],fx=[f["c"][0] for f in frames])
+# Fan vanes: dark extrusions crossing the r 2.10 circle, per layer between the
+# backing-disc face (bed z 0.5) and the vane tops there (bed z 0.93).
+FAN_R,FAN_Z=2.10,(.56,.95)
+fans={g:dict(center=[(layout[g]["bounds"][0]+layout[g]["bounds"][2])/2,(layout[g]["bounds"][1]+layout[g]["bounds"][3])/2],
+             layers={}) for g in layout if g.endswith("_Fan")}
+# Engraved lines: walls inside the groove depth where the skin faces up on the bed.
+grooves=[]
+for k,g in enumerate(geo.get("grooves",[])):
+    for row in g["points"]:
+        c,n,depth=np.array(row[:3]),np.array(row[3:6]),row[6]
+        group=g["group"]
+        if group=="Fuselage":
+            if abs(c[1])<1:
+                continue
+            group+="_L" if c[1]<0 else "_R"
+        if group not in layout or depth<.2:
+            continue
+        nb=np.array(layout[group]["rot"])@n
+        if nb[2]<.98:
+            continue
+        b=to_bed(group,c)
+        grooves.append(dict(groove=k,feature=g["feature"],group=group,bed=b.tolist(),depth=depth,seen=False))
+groove_index={}
+for q in grooves:
+    groove_index.setdefault(q["group"],{}).setdefault((round(q["bed"][0]),round(q["bed"][1])),[]).append(q)
+# Gear features (torque-link arms, side braces, door keels): each sample row
+# from build.py lies at one aircraft y, i.e. one bed z; rows within 0.011 mm of
+# a slice plane (print_z - 0.06) are checked on that layer.
+SUPPRESS="--suppress-gear-features" in sys.argv[2:]
+gear_feats=geo.get("gear_features",[])
+gear_segs={}
+for f in gear_feats:
+    f["samples"],f["foot"]=[],{}
+    for yy,samples,foot in f["rows"]:
+        pts=np.array([to_bed(f["group"],[a,yy,b]) for a,b in samples])
+        if np.ptp(pts[:,2])>.005:
+            raise ValueError(f"{f['group']} {f['feature']}: sample row is not level on the bed")
+        bz=float(pts[:,2].mean())
+        k=round((bz-.14)/.12)
+        if k<1 or abs(bz-(.14+.12*k))>.011:
+            continue
+        layer=round(.2+.12*k,2)
+        f["foot"].setdefault(layer,[]).append(np.array([to_bed(f["group"],[a,yy,b])[:2] for a,b in foot]))
+        f["samples"]+=[[layer,p[0],p[1],False] for p in pts]
 for group,feature,tool,z,w,x,y,X,Y,e in paths():
     if feature and feature.startswith("Support"):
         support[group or "unassigned"]=support.get(group or "unassigned",0)+1
@@ -184,12 +259,50 @@ for group,feature,tool,z,w,x,y,X,Y,e in paths():
     if not feature or feature.startswith(("Support","Custom","Prime tower")):
         continue
     tools.setdefault(group,set()).add(tool)
+    if tool==3 and (group or "").startswith("Gear_"):
+        gear_segs.setdefault((group,round(z,2)),[]).append((x,y,X,Y))
+    mx_,my_=(x+X)/2,(y+Y)/2
+    if "wall" in feature.lower() and group in groove_index:
+        # Distance to the segment itself: a long straight wall beside a groove
+        # has its midpoint far from the probes it runs past.
+        dx,dy=X-x,Y-y
+        L2=dx*dx+dy*dy
+        n=max(1,math.ceil(math.sqrt(L2)/.5))
+        keys={(round(x+dx*k/n)+i,round(y+dy*k/n)+j) for k in range(n+1) for i in (-1,0,1) for j in (-1,0,1)}
+        for key in keys:
+            for q in groove_index[group].get(key,()):
+                bx,by,bz=q["bed"]
+                if q["seen"] or not bz-q["depth"]+.03<=z<=bz-.12:
+                    continue
+                t=0 if L2==0 else min(1,max(0,((bx-x)*dx+(by-y)*dy)/L2))
+                if math.hypot(x+t*dx-bx,y+t*dy-by)<.6:
+                    q["seen"]=True
+    if tool==3:
+        for h in hubs.get(group,()):
+            cx,cy,cz=h["center"]
+            if abs(z-cz)<.12 and math.hypot(mx_-cx,my_-cy)<.9:
+                h["segments"]+=1
+    if tool==4 and group in fans and FAN_Z[0]<=z<=FAN_Z[1]:
+        cx,cy=fans[group]["center"]
+        d0,d1=math.hypot(x-cx,y-cy),math.hypot(X-cx,Y-cy)
+        if (d0-FAN_R)*(d1-FAN_R)<=0 and d0!=d1:
+            f=(FAN_R-d0)/(d1-d0)
+            fans[group]["layers"].setdefault(round(z,3),[]).append(
+                math.degrees(math.atan2(y+(Y-y)*f-cy,x+(X-x)*f-cx))%360)
     if group in ("Fuselage_L","Fuselage_R") and tool in (1,2,3,4):
         r=np.array(layout[group]["rot"])[:3,:3]
         offset=np.array(layout[group]["offset"])
         p0=(np.array([x,y,z])-offset) @ r
         p1=(np.array([X,Y,z])-offset) @ r
         mx,mz=(p0[0]+p1[0])/2,(p0[2]+p1[2])/2
+        if tool in (3,4) and group in windows:
+            W=windows[group]
+            mid=(p0+p1)/2
+            items,xs_,dx_,dz_,lo_=(W["wins"],W["wx"],.3,.4,-.85) if tool==3 else (W["frames"],W["fx"],.2,.35,-.7)
+            for i in range(bisect.bisect_left(xs_,mx-dx_),bisect.bisect_right(xs_,mx+dx_)):
+                it=items[i]
+                if abs(mz-it["c"][2])<dz_ and lo_<=(mid-it["c"])@it["n"]<=.15:
+                    it["segments"]+=1
         for detail in glazing.values():
             if detail["group"]!=group or detail["slot"]!=tool:
                 continue
@@ -224,8 +337,7 @@ for group,feature,tool,z,w,x,y,X,Y,e in paths():
     m[3]+=e*(z-(.10 if z<.21 else .06))
     if tool==4 and "wall" in feature.lower():
         for tire in tires.get(group,[]):
-            center=tire[0]
-            r=1.44 if group=="Gear_Nose" else 1.80
+            center,r=tire[0],tire[2]
             if (.15<abs(z-center[2])<.55 and
                 abs(math.hypot((x+X)/2-center[0],(y+Y)/2-center[1])-r)<.49):
                 tire[1]=True
@@ -239,11 +351,66 @@ for group,feature,tool,z,w,x,y,X,Y,e in paths():
         px,py,pz=p["center"]
         if abs(z-pz)>.17 or (p.get("role") and feature not in ("Outer wall","Overhang wall")):
             continue
-        u,v,U,V,pu,pv=(x,y,X,Y,px,py) if p["axis"]=="y" else (y,x,Y,X,py,px)
-        if min(u,U)<=pu<max(u,U):
-            d=v+(V-v)*(pu-u)/(U-u)-pv
+        cx,cy=p["dir"]
+        s0,t0=(x-px)*cx+(y-py)*cy,(y-py)*cx-(x-px)*cy
+        s1,t1=(X-px)*cx+(Y-py)*cy,(Y-py)*cx-(X-px)*cy
+        if min(t0,t1)<=0<max(t0,t1):
+            d=s0+(s1-s0)*(-t0)/(t1-t0)
             if abs(d)<p["radius"]:
                 p["layers"].setdefault(z,[]).append([round(d,3),feature,round(w,3)])
+def inside(poly,pts):
+    hit=np.zeros(len(pts),bool)
+    for (x0,y0),(x1,y1) in zip(poly,np.roll(poly,-1,axis=0)):
+        if y0!=y1:
+            hit^=((y0>pts[:,1])!=(y1>pts[:,1]))&(pts[:,0]<x0+(pts[:,1]-y0)*(x1-x0)/(y1-y0))
+    return hit
+
+
+gear_report=[]
+for f in gear_feats:
+    rows={}
+    for s in f["samples"]:
+        rows.setdefault(s[0],[]).append(s)
+    for layer,ss in rows.items():
+        segs=np.array(gear_segs.get((f["group"],layer),[]),float).reshape(-1,4)
+        if SUPPRESS and len(segs):
+            # Negative control: drop this feature's own extrusion (0.05 mm
+            # pieces inside its footprint); neighbours' paths stay.
+            n=np.maximum(1,np.ceil(np.hypot(segs[:,2]-segs[:,0],segs[:,3]-segs[:,1])/.05)).astype(int)
+            idx=np.repeat(np.arange(len(segs)),n)
+            k=np.concatenate([np.arange(m) for m in n])
+            a,b=segs[idx,:2],segs[idx,2:]
+            t0,t1=(k/n[idx])[:,None],((k+1)/n[idx])[:,None]
+            segs=np.hstack([a+(b-a)*t0,a+(b-a)*t1])
+            mid=(segs[:,:2]+segs[:,2:])/2
+            drop=np.zeros(len(segs),bool)
+            for poly in f["foot"][layer]:
+                drop|=inside(poly,mid)
+            segs=segs[~drop]
+        if not len(segs):
+            continue
+        a,d=segs[:,:2],segs[:,2:]-segs[:,:2]
+        L2=(d*d).sum(1)
+        for s in ss:
+            p=np.array(s[1:3])
+            t=np.clip(((p-a)*d).sum(1)/np.where(L2==0,1,L2),0,1)
+            s[3]=bool((np.hypot(*(a+d*t[:,None]-p).T)<.25).any())
+    covered=sum(s[3] for s in f["samples"])
+    layers=sorted(l for l,ss in rows.items() if sum(s[3] for s in ss)*2>=len(ss))
+    gear_report.append(dict(group=f["group"],feature=f["feature"],samples=len(f["samples"]),
+                            coverage=round(covered/max(1,len(f["samples"])),3),layers=layers))
+if SUPPRESS:
+    alive=[r for r in gear_report if r["coverage"]>=.6]
+    for r in gear_report:
+        print("SUPPRESSED:",r["group"],r["feature"],r["coverage"],len(r["layers"]),"layers")
+    if alive or not gear_report:
+        raise ValueError(f"Gear feature gate passes with the feature's own paths removed: {alive}")
+    print(f"NEGATIVE CONTROL OK: all {len(gear_report)} gear features fail when their own paths are removed")
+    sys.exit(0)
+weak=[r for r in gear_report if r["coverage"]<.6 or not r["samples"] or
+      (r["group"]=="Gear_Nose" and len(r["layers"])<4)]
+if weak:
+    raise ValueError(f"Gear features lost in G-code: {weak}")
 for p in probes:
     layers=p.pop("layers")
     if not layers:
@@ -267,14 +434,14 @@ for p in fitprobes:
     if not neg or not pos:
         raise ValueError(f"Incomplete perimeter {p}: {cuts}")
     interval=[max(neg),min(pos)] if sign==1 else [min(neg),max(pos)]
-    fits.setdefault(p["joint"],{})[p["role"]]=dict(edges_mm=interval,plate_axis=p["axis"],layer_mm=h)
+    fits.setdefault(p["joint"],{})[p["role"]]=dict(edges_mm=interval,plate_dir=[round(c,4) for c in p["dir"]],layer_mm=h)
 for j,f in fits.items():
     a,b=f["male"]["edges_mm"]
     c,d=f["socket"]["edges_mm"]
     f["section_clearance_per_side_mm"]=round(((d-c)-(b-a))/2,3)
     if f["section_clearance_per_side_mm"]<=.10:
         raise ValueError(f"{j} lacks printed clearance: {f}")
-missing=[(g,c) for g,ls in tires.items() for c,seen in ls if not seen]
+missing=[(g,c) for g,ls in tires.items() for c,seen,_ in ls if not seen]
 if missing:
     raise ValueError(f"Missing tire wall: {missing}")
 for g,parts in geo["parts"].items():
@@ -284,11 +451,56 @@ if any(g.startswith(("Fuselage","Wing_","Engine_","Stand")) for g in support):
     raise ValueError(f"Support under a mating host: {support}")
 if any(not r[-1] for ls in ink.values() for r in ls):
     raise ValueError(f"Lost exposed detail: {[r[0] for ls in ink.values() for r in ls if not r[-1]]}")
+detail={"gear_features":gear_report}
+for g,hs in hubs.items():
+    if any(h["segments"]<3 for h in hs):
+        raise ValueError(f"{g}: hub inlay lost in G-code: {hs}")
+detail["hubs"]={g:[h["segments"] for h in hs] for g,hs in hubs.items()}
+detail["windows"]={}
+for g,W in windows.items():
+    seen=[w["segments"]>=2 for w in W["wins"]]
+    framed=[f["segments"]>=1 for f in W["frames"]]
+    runs,cur=[],1
+    for a,b in zip(W["wins"],W["wins"][1:]):
+        if b["c"][0]-a["c"][0]<1.6:
+            cur+=1
+        else:
+            runs.append(cur)
+            cur=1
+    runs.append(cur)
+    if not all(seen) or not all(framed):
+        raise ValueError(f"{g}: windows {sum(seen)}/{len(seen)}, frames {sum(framed)}/{len(framed)} in G-code")
+    detail["windows"][g]=dict(windows=len(seen),dark_frames=len(framed),runs=runs)
+detail["fan_vanes"]={}
+for g,f in fans.items():
+    per_layer=[]
+    for z,angles in sorted(f["layers"].items()):
+        a=sorted(angles)
+        gaps=[(a[(i+1)%len(a)]-a[i])%360 for i in range(len(a))]
+        per_layer.append((z,sum(1 for gap in gaps if gap>8) or 1))
+    runs=[(z0,z1) for (z0,c0),(z1,c1) in zip(per_layer,per_layer[1:]) if c0==c1==12 and z1-z0<.2]
+    if not runs:
+        raise ValueError(f"{g}: no two consecutive layers with 12 separate vanes at r {FAN_R}: {per_layer}")
+    detail["fan_vanes"][g]=dict(vane_clusters=12,per_layer=per_layer)
+by_groove={}
+for q in grooves:
+    by_groove.setdefault((q["groove"],q["feature"],q["group"]),[]).append(q["seen"])
+# The upper-deck and cargo doors are engraved outlines, not coloured frames.
+logged={g["feature"] for g in geo.get("grooves",[])}
+missing={"Upper deck door outline","Cargo door outline"}-logged
+if missing:
+    raise ValueError(f"Door outlines not engraved: {sorted(missing)}")
+if any(part.get("feature")=="Upper deck door perimeter" for parts in geo["parts"].values() for part in parts):
+    raise ValueError("Sub-minimum inlaid door perimeter is back")
+detail["grooves"]=[dict(feature=f,group=g,probes=len(v),with_walls=sum(v)) for (k,f,g),v in sorted(by_groove.items())]
+weak=[d for d in detail["grooves"] if d["with_walls"]<max(1,.6*d["probes"])]
+if weak:
+    raise ValueError(f"Engraved lines without groove walls in G-code: {weak}")
 glazing_report={}
 for group in ("Fuselage_L","Fuselage_R"):
     glazing_report[group]={}
     for feature in ("Flight deck glazing","Upper deck light","Anti-glare panel",
-                    "Upper deck door perimeter","White cheatline","Dark upper band","Fin stripe","Fin ring"):
+                    "White cheatline","Dark upper band","Fin stripe","Fin ring"):
         parts=sorted((d for d in glazing.values()
                       if d["group"]==group and d["feature"]==feature),
                      key=lambda d:d["bounds_mm"][0])
@@ -341,31 +553,41 @@ def center(names):
     return cg
 plane=[g for g in moments if g!="Stand"]
 metrics={}
-if "Stand" in moments:
+if "Stand" in moments and stand:
     cp,cs=center(plane),center(list(moments))
-    theta=np.arange(64)*math.tau/64
-    base=np.array([96+39.4*np.cos(theta),20*np.sin(theta)]).T
+    th=math.radians(stand["pitch_deg"])
+    # Aircraft frame -> post frame (z up through the post axis, origin at the pivot).
+    to_post=np.array([[math.cos(th),0,math.sin(th)],[0,1,0],[-math.sin(th),0,math.cos(th)]])
+    lp,ls=to_post@(cp-stand["pivot"]),to_post@(cs-stand["pivot"])
+    offset=float(math.hypot(lp[0],lp[1]))
+    a_,b_=stand["base_semi_axes_mm"]
+    theta=np.arange(128)*math.tau/128
+    base=np.array([a_*np.cos(theta),b_*np.sin(theta)]).T
     edges=np.roll(base,-1,axis=0)-base
-    delta=cs[:2]-base
-    margins=(edges[:,0]*delta[:,1]-edges[:,1]*delta[:,0])/np.linalg.norm(edges,axis=1)
-    margin=float(margins.min())
-    rear=float((cp[0]-73)/43)
+    delta=ls[:2]-base
+    margin=float(((edges[:,0]*delta[:,1]-edges[:,1]*delta[:,0])/np.linalg.norm(edges,axis=1)).min())
+    height=float(ls[2]-stand["base_bottom_mm"])
     mass=json.loads((out/"mass.json").read_text())["objects"]
     grams=sum(mass[g]["total_g"] for g in plane)
-    force=grams*.00981*max(rear,1-rear)
-    # Conservative hollow elliptical post: only a 1 mm outer shell carries load.
-    area=math.pi*(2.7*3.25-1.7*2.25)
-    inertia=math.pi*(3.25*2.7**3-2.25*1.7**3)/4
-    stress=force/area+force*6.5*2.7/inertia
-    if not (0<rear<1 and margin>2 and abs(cp[1])+2<4.63):
-        raise ValueError("Insufficient cradle or tip margin")
-    metrics=dict(aircraft_g=round(grams,2),stand_g=mass["Stand"]["total_g"],
+    force=grams*.00981
+    # Solid round neck; bending from the CG offset plus 2 mm placement uncertainty.
+    r=stand["neck_radius_mm"]
+    stress=force/(math.pi*r*r)+force*(offset+2)*r/(math.pi*r**4/4)
+    if offset>2 or margin<25 or math.degrees(math.atan2(margin,height))<25:
+        raise ValueError(f"Stand balance: CG {offset:.2f} mm off the post axis, base margin {margin:.1f} mm")
+    metrics=dict(aircraft_g=round(grams,2),stand_g=mass["Stand"]["total_g"],pitch_deg=stand["pitch_deg"],
                  aircraft_cg_mm=cp.round(3).tolist(),combined_cg_mm=cs.round(3).tolist(),
-                 rear_load_fraction=round(rear,3),base_edge_margin_mm=round(margin,2),
-                 margin_with_2mm_uncertainty=round(margin-2,2),tip_angle_deg=round(math.degrees(math.atan2(margin,cs[2]+12)),1),
+                 aircraft_cg_offset_from_post_axis_mm=round(offset,3),
+                 base_edge_margin_mm=round(margin,2),combined_cg_height_mm=round(height,2),
+                 tip_angle_deg=round(math.degrees(math.atan2(margin,height)),1),
                  neck_static_stress_estimate_MPa=round(stress,4))
 report=dict(structural_sections=checks,tires_with_distinct_dark_wall=sum(map(len,tires.values())),
             tools={k:sorted(v) for k,v in tools.items()},exposed_details=[r[0] for ls in ink.values() for r in ls],
-            glazing=glazing_report,section_fits=fits,support_segments=support,stand=metrics)
+            glazing=glazing_report,section_fits=fits,support_segments=support,stand=metrics,details=detail)
 (out/"paths.json").write_text(json.dumps(report,indent=2)+"\n")
 print("PATHS:",[(p["name"],len(p["wall_crossings"])) for p in checks],report["tires_with_distinct_dark_wall"],"tires")
+print("DETAILS:",{g:(w["windows"],w["runs"]) for g,w in detail["windows"].items()},
+      {g:v["vane_clusters"] for g,v in detail["fan_vanes"].items()},
+      sum(d["with_walls"] for d in detail["grooves"]),"/",sum(d["probes"] for d in detail["grooves"]),"groove probes")
+print("STAND:",metrics)
+print("GEAR:",[(r["group"][5:],r["feature"],r["coverage"],len(r["layers"])) for r in gear_report])

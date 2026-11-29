@@ -51,7 +51,7 @@ process=preset("process","0.12mm High Quality @BBL P2S")
 process.update(print_settings_id=process["name"],curr_bed_type="Textured PEI Plate",
                wall_generator="arachne",wall_loops="3",sparse_infill_density="15%",
                enable_support="0",brim_type="no_brim",enable_prime_tower="1",
-               prime_tower_width="32",wipe_tower_x=["158","209"],wipe_tower_y=["14","114"])
+               prime_tower_width="32",wipe_tower_x=["158","209","200"],wipe_tower_y=["14","114","200"])
 save("machine.json",machine)
 save("process.json",process)
 for i,col in enumerate(geo["colors"],1):
@@ -63,10 +63,15 @@ places={"Fuselage_L":(1,111,85),"Fuselage_R":(1,111,172),
         "Engine_L_In":(2,36,133),"Engine_L_Out":(2,58,133),
         "Engine_R_In":(2,80,133),"Engine_R_Out":(2,102,133),
         "Gear_Nose":(2,37,162),"Gear_L_Wing":(2,60,162),"Gear_R_Wing":(2,81,162),
-        "Gear_L_Body":(2,102,162),"Gear_R_Body":(2,123,162),"Stand":(2,177,200),
-        "Dowel_Front":(2,37,190),"Dowel_Middle":(2,55,190),"Dowel_Aft":(2,73,190)}
+        "Gear_L_Body":(2,102,162),"Gear_R_Body":(2,123,162),
+        "Engine_L_In_Fan":(2,95,190),"Engine_L_Out_Fan":(2,105,190),
+        "Engine_R_In_Fan":(2,115,190),"Engine_R_Out_Fan":(2,125,190),
+        "Wing_L_Canoes":(2,150,200),"Wing_R_Canoes":(2,185,200),
+        "Dowel_Front":(2,37,190),"Dowel_Middle":(2,55,190),"Dowel_Aft":(2,73,190),
+        "Stand":(3,128,128)}
 plates=[{"plate_name":title,"need_arrange":False,"objects":[]} for title in
-        ("Classic 747 - fuselage and tail","Classic 747 - wings, powerplants, gear and stand")]
+        ("Classic 747 - fuselage and tail","Classic 747 - wings, powerplants and gear",
+         "Classic 747 - takeoff stand")]
 spec,layout={},{}
 for idx,(group,parts) in enumerate(geo["parts"].items(),1):
     plate,cx,cy=places[group]
@@ -101,10 +106,17 @@ for idx,(group,parts) in enumerate(geo["parts"].items(),1):
         plates[plate-1]["objects"].append(dict(path=str(path),count=1,filaments=[slot],assemble_index=[idx]))
     settings={"wall_loops":"3"}
     if group.startswith("Gear_"):
+        # Arachne overhang-wall detection in this BambuStudio build emits a
+        # 0.026 mm bead on the gear frames and aborts with "negative spacing"
+        # (bisected to detect_overhang_wall; classic walls also avoid it but
+        # drop the thin torque links). Gears are supported, so plain walls do.
         settings.update(enable_support="1",support_type="normal(auto)",support_on_build_plate_only="1",
-                        support_threshold_angle="28",sparse_infill_density="100%")
-    if group.startswith("Engine_"):
+                        support_threshold_angle="28",sparse_infill_density="100%",detect_overhang_wall="0")
+    if group.startswith("Engine_") and not group.endswith("_Fan"):
         settings.update(brim_type="outer_only",brim_width="2")
+    if group=="Stand":
+        # Upright post: denser infill and an extra wall for a stiff neck and a heavier base.
+        settings.update(wall_loops="4",sparse_infill_density="35%")
     spec[str(idx)]=dict(name=group,extruder=max(parts,key=lambda p:p["volume_mm3"])["slot"],settings=settings)
 save("plates.json",dict(plates=plates))
 save("objects.json",spec)

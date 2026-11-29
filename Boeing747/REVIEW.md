@@ -1,10 +1,69 @@
 # N473EV — review decisions
 
-## Source-comparison rebuild: accepted for digital release (candidate 12)
+## High-detail rebuild: accepted for digital release (candidates 13 and 14)
+
+The user rejected candidate 12 (`456617d`) as "very basic" and asked for "the level of detail that it looks like a real plane and not a toy", displayed on a one-legged takeoff stand. A new comparison with the film stills overturned candidate 12's "no passenger windows" decision: a *Die Hard 2* still shows a continuous main-deck window row in the dark band. Candidate 13 therefore rebuilt the aircraft with the following detail:
+- **Body:** main-deck windows (72 port, 81 starboard); engraved passenger, cargo and bulk door outlines; the radome seam and tail-cone joint.
+- **Wings and tail:** control-surface breaks; four flap-track canoes per wing; rudder and elevator lines.
+- **Engines:** JT9D nacelles with separate fan inserts.
+- **Gear:** detailed legs with torque links, braces, doors and hubs.
+- **Stand:** a 15° pedestal takeoff stand.
+
+The same three models reviewed the plan, then the build: GPT-6.2 Sol as challenger, Claude Opus 5.5 as defender and GPT-6.1 Sol as deliberator.
+
+| Round | Challenger (GPT-6.2 Sol) | Defender (Claude Opus 5.5) | Binding deliberation (GPT-6.1 Sol) |
+| --- | --- | --- | --- |
+| Plan | Required:<br>• exact per-run window verification;<br>• a fan lead-in and stop;<br>• assembly sweeps that move the new part families;<br>• doors specific to this aircraft, with the bulk door at x = 137.8;<br>• root lights and dark well mouths;<br>• a 2.59 mm nose track;<br>• 8–10 fan vanes, not 16.<br>Also flagged a canoe straddling the wing split and trapped gear supports, and asked to drop louvres, aerials and the plaque. | Conceded most points. Proposed:<br>• digital gates instead of a coupon print;<br>• cores between the paired tires;<br>• gear printed so the doors lie on the bed;<br>• the canoes grouped into one object per wing, for 23 objects;<br>• engine color bands along the axis. | Adopted the windows, doors, canoes, fans and gear detail. Rejected louvres, beacons, aerials and the plaque. Set these gates:<br>• manifold export;<br>• 4 slots;<br>• fewer than 30 objects;<br>• details survive in the G-code;<br>• sections of at least 0.8 mm;<br>• all 18 tires on the ground plane. |
+| Candidate 13 renders | Design, likeness and assembly PASS; detail FAIL. Called out dumbbell-like tires, pinwheel fans, door frames below the inlay minimum, a pylon moat and thin canoes. | Amended the tire fix to an alloy brake sleeve with a 45° start, and the fan to 6 long + 6 short vanes. Added three gaps: a deeper intake, tilted wing trucks and gear-well liners. | Adopted the five fixes and the deeper intake. Rejected tilted trucks to keep the 18-contact gate, and deferred well liners. Added a fan gate (12 clusters on two consecutive layers) and named groove gates for the engraved door outlines. |
+| Candidate 14 acceptance | **ACCEPT.** Non-blocking notes: square ends on the short fan vanes, a pylon highlight, a stale README. | **ACCEPT WITH FIXES.** Blocking regression: classic walls on the gear dropped the thin torque links (nose link 33 → 0 segments, main links 40 → 20). | **ACCEPT WITH REQUIRED FIXES:** thicken the torque links, add feature-local gear gates with a negative control, taper the fan vanes, rewrite the docs and disclose the groove-gate exclusions. |
+| Fan taper conflict | — | — | Builder evidence showed the specified taper loses the short vanes after one layer. **Ruling: keep candidate 14's square-ended vanes; withdraw the taper.** The ≥ 0.45 mm gap rule was not waived. |
+
+### Gear slicing fix
+
+Bambu Studio (2.9.1.70) aborted plate 2 with "negative extrusion width 0.0257522" on the main-gear frames.
+- **Bisect.** It came down to one layer of `Gear_R_Wing`'s frame alone. The mesh section at that layer has no region thinner than 0.1 mm.
+- **Variants.** Eight Arachne and support variants all crashed with the same width. Two settings removed the crash:
+  - `wall_generator=classic`: this was candidate 14's first fix, which dropped the torque links;
+  - `detect_overhang_wall=0` with Arachne kept.
+- **Final fix.** All five gears now use Arachne with overhang-wall detection off. They are supported, so overhang walls add nothing.
+
+Other changes for the ruling:
+- The main torque-link arms are now 0.598 mm wide, measured perpendicular to each arm.
+- The nose link is a solid web, because 0.55 mm arms would have closed its scissor opening anyway.
+- The full three-plate slice completes.
+- `paths.py` checks 18 gear features in the G-code, sampled from the build's own centreline rows:
+  - both torque-link arms on all five gears;
+  - the side-brace rod and door keel on the four main gears.
+- **Every feature has 100% coverage.** The nose arms span 4 layers; the main arms span 5.
+- A negative control (`--suppress-gear-features`) removes each feature's own extrusions. All 18 then fail with 0% coverage.
+
+### Final digital evidence (candidate 14)
+
+- **Assembly:**
+  - 22 swept paths and 18 sectioned fits;
+  - all 18 tires at z = 0.000;
+  - the nearest hardware to the stand is 0.87 mm away; the neck clears the belly by 0.69 mm.
+- **G-code:**
+  - 72/81 window regions, all four fans with 12 vane clusters, 18 dark tire walls;
+  - wall crossings at the wing tongue (3), pylon necks (2 each), main oleo (3), nose oleo (4) and stand neck (8);
+  - 18/18 gear features.
+- **Groove gate.** All 348 gated probes have walls inside the groove. The gate counts only probes facing up on the bed (normal z ≥ 0.98) and at least 0.2 mm deep, so it excludes 469 of 817:
+  - 390 probes on curved or vertical skin, including most of the door outlines, the radome seam, the tail-cone joint and the elevator hinges;
+  - 46 on the fuselage centre seam;
+  - 12 elevator-hinge probes shallower than 0.2 mm;
+  - all 21 upper-deck door-outline probes, which face sideways.
+
+  These lines exist in the mesh but are **not proven to survive slicing**.
+- **Stand.** Deposited aircraft CG is 0.049 mm from the post axis; base margin 43.98 mm; tip angle 34.5°; neck stress estimate 0.16 MPa.
+- **Slice.** 18 h 18 m 53 s and 250.28 g over three plates. 3MF SHA-256: `d6436cbea256ddd5a8b6650b40b477034e8bf6c22f70978add071edab2628c18`.
+
+Every review covers the exported meshes, renders and digital slice only. Nothing has been physically printed; color bleed, thin-feature survival on a real printer, fit and stand strength remain untested.
+
+## Superseded: source-comparison rebuild (candidate 12)
 
 The user rejected candidate 10 (`35379e5`) as low quality, with messy windows, and asked for passenger windows along the body. We compared it side by side with same-airframe photographs of N473EV and *Die Hard 2* film stills. The references were used locally and are not redistributed here.
 
-**Passenger windows.** N473EV was a 747-121(A/SF) freighter conversion. The photographs and the film stills show a plain main deck with no passenger window row. All three reviewers agreed to follow the source. A main-deck window row is available as an explicit, non-accurate variant if requested.
+**Passenger windows.** N473EV was a 747-121(A/SF) freighter conversion. The photographs and the film stills show a plain main deck with no passenger window row. All three reviewers agreed to follow the source at the time. Candidates 13 and 14 above reversed this after a film still showed the main-deck window row.
 
 | Reviewer | Role | Candidate 11 position | Candidate 12 verification |
 | --- | --- | --- | --- |

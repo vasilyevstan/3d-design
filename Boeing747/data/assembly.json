@@ -4,7 +4,7 @@
     168.802,
     54.3
   ],
-  "fin_crown_station_mm": 150.2,
+  "fin_crown_station_mm": 149.8,
   "assembly": [
     {
       "group": "Dowel_Front",
@@ -42,11 +42,25 @@
       "nearby_poses_checked": 43
     },
     {
+      "group": "Wing_L_Canoes",
+      "travel_mm": 1.5,
+      "max_step_mm": 0.12,
+      "last_gap_mm": 0.035,
+      "nearby_poses_checked": 14
+    },
+    {
       "group": "Wing_R",
       "travel_mm": 5,
       "max_step_mm": 0.12,
       "last_gap_mm": 0.035,
       "nearby_poses_checked": 43
+    },
+    {
+      "group": "Wing_R_Canoes",
+      "travel_mm": 1.5,
+      "max_step_mm": 0.12,
+      "last_gap_mm": 0.035,
+      "nearby_poses_checked": 14
     },
     {
       "group": "Engine_L_In",
@@ -56,11 +70,25 @@
       "nearby_poses_checked": 24
     },
     {
+      "group": "Engine_L_In_Fan",
+      "travel_mm": 4.0,
+      "max_step_mm": 0.12,
+      "last_gap_mm": 0.035,
+      "nearby_poses_checked": 29
+    },
+    {
       "group": "Engine_L_Out",
       "travel_mm": 2.7,
       "max_step_mm": 0.12,
       "last_gap_mm": 0.035,
       "nearby_poses_checked": 24
+    },
+    {
+      "group": "Engine_L_Out_Fan",
+      "travel_mm": 4.0,
+      "max_step_mm": 0.12,
+      "last_gap_mm": 0.035,
+      "nearby_poses_checked": 35
     },
     {
       "group": "Engine_R_In",
@@ -70,11 +98,25 @@
       "nearby_poses_checked": 24
     },
     {
+      "group": "Engine_R_In_Fan",
+      "travel_mm": 4.0,
+      "max_step_mm": 0.12,
+      "last_gap_mm": 0.035,
+      "nearby_poses_checked": 29
+    },
+    {
       "group": "Engine_R_Out",
       "travel_mm": 2.7,
       "max_step_mm": 0.12,
       "last_gap_mm": 0.035,
       "nearby_poses_checked": 24
+    },
+    {
+      "group": "Engine_R_Out_Fan",
+      "travel_mm": 4.0,
+      "max_step_mm": 0.12,
+      "last_gap_mm": 0.035,
+      "nearby_poses_checked": 35
     },
     {
       "group": "Gear_Nose",
@@ -113,21 +155,42 @@
     },
     {
       "group": "Stand",
-      "travel_mm": 16,
+      "travel_mm": 12,
       "max_step_mm": 0.12,
       "last_gap_mm": 0.035,
-      "nearby_poses_checked": 68
+      "nearby_poses_checked": 101
     }
   ],
   "combined_fit_sections": [
+    {
+      "part": "Wing_L_Canoes",
+      "residual_side_allowance_mm": [
+        0.04,
+        0.04
+      ],
+      "probes": 24,
+      "nominal_engagement_mm": 0.24,
+      "depth_spare_mm": 0.0
+    },
     {
       "part": "Wing_L",
       "residual_side_allowance_mm": [
         0.06,
         0.06
       ],
+      "probes": 27,
       "nominal_engagement_mm": 4.2,
       "depth_spare_mm": 0.35
+    },
+    {
+      "part": "Wing_R_Canoes",
+      "residual_side_allowance_mm": [
+        0.04,
+        0.04
+      ],
+      "probes": 24,
+      "nominal_engagement_mm": 0.24,
+      "depth_spare_mm": 0.0
     },
     {
       "part": "Wing_R",
@@ -135,6 +198,7 @@
         0.06,
         0.06
       ],
+      "probes": 27,
       "nominal_engagement_mm": 4.2,
       "depth_spare_mm": 0.35
     },
@@ -144,8 +208,19 @@
         0.06,
         0.06
       ],
+      "probes": 27,
       "nominal_engagement_mm": 1.42,
       "depth_spare_mm": 0.32
+    },
+    {
+      "part": "Engine_L_In_Fan",
+      "residual_side_allowance_mm": [
+        0.04,
+        0.04
+      ],
+      "probes": 48,
+      "nominal_engagement_mm": 0.5,
+      "depth_spare_mm": 2.9
     },
     {
       "part": "Engine_L_Out",
@@ -153,8 +228,19 @@
         0.06,
         0.06
       ],
+      "probes": 27,
       "nominal_engagement_mm": 1.42,
       "depth_spare_mm": 0.32
+    },
+    {
+      "part": "Engine_L_Out_Fan",
+      "residual_side_allowance_mm": [
+        0.04,
+        0.04
+      ],
+      "probes": 48,
+      "nominal_engagement_mm": 0.5,
+      "depth_spare_mm": 2.9
     },
     {
       "part": "Engine_R_In",
@@ -162,8 +248,19 @@
         0.06,
         0.06
       ],
+      "probes": 27,
       "nominal_engagement_mm": 1.42,
       "depth_spare_mm": 0.32
+    },
+    {
+      "part": "Engine_R_In_Fan",
+      "residual_side_allowance_mm": [
+        0.04,
+        0.04
+      ],
+      "probes": 48,
+      "nominal_engagement_mm": 0.5,
+      "depth_spare_mm": 2.9
     },
     {
       "part": "Engine_R_Out",
@@ -171,8 +268,19 @@
         0.06,
         0.06
       ],
+      "probes": 27,
       "nominal_engagement_mm": 1.42,
       "depth_spare_mm": 0.32
+    },
+    {
+      "part": "Engine_R_Out_Fan",
+      "residual_side_allowance_mm": [
+        0.04,
+        0.04
+      ],
+      "probes": 48,
+      "nominal_engagement_mm": 0.5,
+      "depth_spare_mm": 2.9
     },
     {
       "part": "Gear_Nose",
@@ -180,6 +288,7 @@
         0.06,
         0.06
       ],
+      "probes": 27,
       "nominal_engagement_mm": 2.5,
       "depth_spare_mm": 0.33
     },
@@ -189,6 +298,7 @@
         0.06,
         0.06
       ],
+      "probes": 27,
       "nominal_engagement_mm": 2.5,
       "depth_spare_mm": 0.33
     },
@@ -198,6 +308,7 @@
         0.06,
         0.06
       ],
+      "probes": 27,
       "nominal_engagement_mm": 2.5,
       "depth_spare_mm": 0.33
     },
@@ -207,6 +318,7 @@
         0.06,
         0.06
       ],
+      "probes": 27,
       "nominal_engagement_mm": 2.5,
       "depth_spare_mm": 0.33
     },
@@ -216,24 +328,54 @@
         0.06,
         0.06
       ],
+      "probes": 27,
       "nominal_engagement_mm": 2.5,
       "depth_spare_mm": 0.33
+    },
+    {
+      "part": "Stand",
+      "residual_side_allowance_mm": [
+        0.04,
+        0.04
+      ],
+      "probes": 24,
+      "nominal_engagement_mm": 7.0,
+      "depth_spare_mm": 0.0
     }
   ],
   "stand_to_hardware_mm": {
-    "Engine_L_In": 20.109,
-    "Engine_L_Out": 40.392,
-    "Wing_L": 10.345,
-    "Engine_R_In": 20.109,
-    "Engine_R_Out": 40.392,
-    "Wing_R": 10.345,
-    "Gear_Nose": 34.334,
-    "Gear_L_Wing": 8.8,
-    "Gear_L_Body": 8.8,
-    "Gear_R_Wing": 8.8,
-    "Gear_R_Body": 8.8
+    "Wing_L_Canoes": 17.094,
+    "Wing_R_Canoes": 17.094,
+    "Engine_L_In": 32.074,
+    "Engine_L_In_Fan": 39.025,
+    "Engine_L_Out": 54.681,
+    "Engine_L_Out_Fan": 55.821,
+    "Wing_L": 15.41,
+    "Engine_R_In": 32.074,
+    "Engine_R_In_Fan": 39.025,
+    "Engine_R_Out": 54.681,
+    "Engine_R_Out_Fan": 55.821,
+    "Wing_R": 15.41,
+    "Gear_Nose": 70.9,
+    "Gear_L_Wing": 12.6,
+    "Gear_L_Body": 0.87,
+    "Gear_R_Wing": 12.6,
+    "Gear_R_Body": 0.87
   },
-  "saddle_bearing_gaps_mm": [
+  "stand_neck_to_belly_mm": 0.69,
+  "tire_ground_z_mm": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
     0.0,
     0.0,
     0.0,
