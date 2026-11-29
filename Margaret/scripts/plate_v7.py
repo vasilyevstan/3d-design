@@ -94,6 +94,14 @@ hx0, hx1, hy0, hy1 = heel_box()
 # overhanging floor, from below the bed; the upper through-bore from below the bed up past where it opens
 BLOCKERS = {"Hull_lower": [(hx0-0.9, hx1+0.9, hy0-0.9, hy1+0.9, SEAM-7.0, SEAM+1.0)],
             "Hull_upper": [(hx0-0.9, hx1+0.9, hy0-0.9, hy1+0.9, SEAM-1.0, SEAM+27.0)]}
+# rev 19: the 4 lug holes (3.5 mm deep, open on the seam face) and the rudder bore were filled with support too
+_st = json.load(open(os.path.join(os.environ["MARGARET_OUT"], "stats.json")))
+for lx, ly in _st["lugs"]:
+    BLOCKERS["Hull_lower"].append((lx-1.9, lx+1.9, ly-1.9, ly+1.9, SEAM-4.5, SEAM+1.0))
+    BLOCKERS["Hull_upper"].append((lx-1.9, lx+1.9, ly-1.9, ly+1.9, SEAM-1.0, SEAM+4.5))
+_rx = _st["rudder_x"]
+BLOCKERS["Hull_lower"].append((_rx-2.0, _rx+2.0, -2.0, 2.0, SEAM-15.0, SEAM+1.0))
+BLOCKERS["Hull_upper"].append((_rx-2.0, _rx+2.0, -2.0, 2.0, SEAM-1.0, SEAM+12.0))
 plates, layout, objects, idx = [], {}, {}, 0
 for pname, comps in PLATES:
   recipe = []

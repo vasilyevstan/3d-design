@@ -1,0 +1,400 @@
+{
+ "tag": "v7m",
+ "rig_tag": "v7o",
+ "1_hull_halves": {
+  "note": "upper half lowered straight onto the lower half",
+  "steps": 33,
+  "grow_0.00": {
+   "free": true,
+   "blocked_steps": 0,
+   "first_blocked": []
+  }
+ },
+ "2_fin": {
+  "note": "fin tenon pushed straight up into the hull socket, travel 6.0 mm",
+  "steps": 61,
+  "grow_0.00": {
+   "free": true,
+   "blocked_steps": 0,
+   "first_blocked": []
+  },
+  "grow_0.10": {
+   "free": false,
+   "blocked_steps": 1,
+   "first_blocked": [
+    {
+     "at": "-0.05",
+     "hits": {
+      "lower": 288
+     }
+    }
+   ]
+  }
+ },
+ "3_rudder": {
+  "note": "rudder stock pushed up through the tube from below, travel 23.4 mm",
+  "steps": 235,
+  "grow_0.00": {
+   "free": true,
+   "blocked_steps": 0,
+   "first_blocked": []
+  },
+  "grow_0.10": {
+   "free": true,
+   "blocked_steps": 0,
+   "first_blocked": []
+  }
+ },
+ "4_wheel_Port": {
+  "note": "stub axle pushed along +x into the binnacle bore",
+  "steps": 35,
+  "grow_0.00": {
+   "free": true,
+   "blocked_steps": 0,
+   "first_blocked": []
+  },
+  "grow_0.10": {
+   "free": true,
+   "blocked_steps": 0,
+   "first_blocked": []
+  },
+  "stub_beyond_rim_mm": 2.38
+ },
+ "4_wheel_Starboard": {
+  "note": "stub axle pushed along +x into the binnacle bore",
+  "steps": 35,
+  "grow_0.00": {
+   "free": true,
+   "blocked_steps": 0,
+   "first_blocked": []
+  },
+  "grow_0.10": {
+   "free": true,
+   "blocked_steps": 0,
+   "first_blocked": []
+  },
+  "stub_beyond_rim_mm": 2.38
+ },
+ "5_cup": {
+  "note": "cup pushed straight up onto the fin cap",
+  "steps": 41,
+  "grow_0.00": {
+   "free": true,
+   "blocked_steps": 0,
+   "first_blocked": []
+  },
+  "grow_0.10": {
+   "free": false,
+   "blocked_steps": 1,
+   "first_blocked": [
+    {
+     "at": "-0.05",
+     "hits": {
+      "fin_cap": 975
+     }
+    }
+   ]
+  }
+ },
+ "6_mast": {
+  "note": "mast + shroud frame lowered straight down from 27.2 mm",
+  "steps": 273,
+  "grow_0.00": {
+   "free": true,
+   "blocked_steps": 0,
+   "first_blocked": []
+  },
+  "grow_0.10": {
+   "free": true,
+   "blocked_steps": 0,
+   "first_blocked": []
+  }
+ },
+ "7_boom_pose_hits": {},
+ "8_sail_pose": {
+  "hits": {},
+  "z_range": [
+   46.05,
+   239.4
+  ],
+  "x_range": [
+   -49.04,
+   21.46
+  ],
+  "y_range": [
+   -0.58,
+   0.26
+  ]
+ },
+ "9_masthead_hole": {
+  "z": 236.4,
+  "axis": "x",
+  "d_mm": 0.84,
+  "through_on_axis": true,
+  "blocked_at_y_0.6": true,
+  "blocked_at_z_0.6": true
+ },
+ "9_boom_holes_through": {
+  "gooseneck loop": true,
+  "mainsheet": true,
+  "clew start": true,
+  "clew medium": true,
+  "clew": true
+ },
+ "10_sail_ties": [
+  {
+   "hole": "head",
+   "z": 233.9,
+   "x": 19.26,
+   "d": 1.2,
+   "loop_gap_to_frame_mm": null,
+   "in_spreader_root_band": false,
+   "gap_hole_centre_to_mast_mm": 2.41
+  },
+  {
+   "hole": "tack",
+   "z": 46.05,
+   "x": 19.26,
+   "d": 1.2,
+   "loop_gap_to_frame_mm": 15.109,
+   "in_spreader_root_band": false,
+   "gap_hole_centre_to_mast_mm": 2.41
+  },
+  {
+   "hole": "clew",
+   "z": 45.55,
+   "x": -45.04,
+   "d": 1.2,
+   "loop_gap_to_frame_mm": null,
+   "in_spreader_root_band": false,
+   "gap_hole_centre_to_mast_mm": 66.71
+  },
+  {
+   "hole": "luff",
+   "z": 57.05,
+   "x": 19.46,
+   "d": 1.0,
+   "loop_gap_to_frame_mm": 11.345,
+   "in_spreader_root_band": false,
+   "gap_hole_centre_to_mast_mm": 2.21
+  },
+  {
+   "hole": "luff",
+   "z": 77.05,
+   "x": 19.46,
+   "d": 1.0,
+   "loop_gap_to_frame_mm": 4.502,
+   "in_spreader_root_band": false,
+   "gap_hole_centre_to_mast_mm": 2.21
+  },
+  {
+   "hole": "luff",
+   "z": 97.05,
+   "x": 19.46,
+   "d": 1.0,
+   "loop_gap_to_frame_mm": 21.813,
+   "in_spreader_root_band": false,
+   "gap_hole_centre_to_mast_mm": 2.21
+  },
+  {
+   "hole": "luff",
+   "z": 117.05,
+   "x": 19.46,
+   "d": 1.0,
+   "loop_gap_to_frame_mm": 18.69,
+   "in_spreader_root_band": false,
+   "gap_hole_centre_to_mast_mm": 2.21
+  },
+  {
+   "hole": "luff",
+   "z": 137.05,
+   "x": 19.46,
+   "d": 1.0,
+   "loop_gap_to_frame_mm": 15.565,
+   "in_spreader_root_band": false,
+   "gap_hole_centre_to_mast_mm": 2.21
+  },
+  {
+   "hole": "luff",
+   "z": 157.05,
+   "x": 19.46,
+   "d": 1.0,
+   "loop_gap_to_frame_mm": 12.39,
+   "in_spreader_root_band": false,
+   "gap_hole_centre_to_mast_mm": 2.21
+  },
+  {
+   "hole": "luff",
+   "z": 177.05,
+   "x": 19.46,
+   "d": 1.0,
+   "loop_gap_to_frame_mm": 8.772,
+   "in_spreader_root_band": false,
+   "gap_hole_centre_to_mast_mm": 2.21
+  },
+  {
+   "hole": "luff",
+   "z": 197.05,
+   "x": 19.46,
+   "d": 1.0,
+   "loop_gap_to_frame_mm": 5.154,
+   "in_spreader_root_band": false,
+   "gap_hole_centre_to_mast_mm": 2.21
+  },
+  {
+   "hole": "luff",
+   "z": 217.05,
+   "x": 19.46,
+   "d": 1.0,
+   "loop_gap_to_frame_mm": 1.537,
+   "in_spreader_root_band": false,
+   "gap_hole_centre_to_mast_mm": 2.21
+  }
+ ],
+ "10_head_hole_below_masthead_hole_mm": 2.5,
+ "10_clew_hole_vs_boom_hole1_x_mm": 4.0,
+ "11_furler": {
+  "mast_high_0.0": {
+   "fit_over_then_down": {
+    "grow_0.00": {
+     "free": true,
+     "blocked_steps": 0,
+     "first_blocked": [],
+     "tab_left_in_pocket_min_mm": 1.28,
+     "tab_in_pocket_at_end_mm": 3.2
+    },
+    "grow_0.10": {
+     "free": true,
+     "blocked_steps": 0,
+     "first_blocked": [],
+     "tab_left_in_pocket_min_mm": 1.28,
+     "tab_in_pocket_at_end_mm": 3.2
+    }
+   },
+   "remove_up_then_forward": {
+    "grow_0.00": {
+     "free": true,
+     "blocked_steps": 0,
+     "first_blocked": [],
+     "tab_left_in_pocket_min_mm": 1.67,
+     "tab_in_pocket_at_end_mm": 2.76
+    },
+    "grow_0.10": {
+     "free": true,
+     "blocked_steps": 0,
+     "first_blocked": [],
+     "tab_left_in_pocket_min_mm": 1.67,
+     "tab_in_pocket_at_end_mm": 2.76
+    }
+   },
+   "readme_full_path": {
+    "grow_0.00": {
+     "free": true,
+     "blocked_steps": 0,
+     "first_blocked": [],
+     "tab_left_in_pocket_min_mm": 0.01,
+     "tab_in_pocket_at_end_mm": 3.2
+    },
+    "grow_0.10": {
+     "free": true,
+     "blocked_steps": 0,
+     "first_blocked": [],
+     "tab_left_in_pocket_min_mm": 0.01,
+     "tab_in_pocket_at_end_mm": 3.2
+    }
+   }
+  },
+  "mast_high_1.0": {
+   "fit_over_then_down": {
+    "grow_0.00": {
+     "free": true,
+     "blocked_steps": 0,
+     "first_blocked": [],
+     "tab_left_in_pocket_min_mm": 0.32,
+     "tab_in_pocket_at_end_mm": 2.24
+    }
+   },
+   "remove_up_then_forward": {
+    "grow_0.00": {
+     "free": true,
+     "blocked_steps": 0,
+     "first_blocked": [],
+     "tab_left_in_pocket_min_mm": 0.71,
+     "tab_in_pocket_at_end_mm": 1.8
+    }
+   },
+   "readme_full_path": {
+    "grow_0.00": {
+     "free": true,
+     "blocked_steps": 0,
+     "first_blocked": [],
+     "tab_left_in_pocket_min_mm": 0.05,
+     "tab_in_pocket_at_end_mm": 2.24
+    }
+   }
+  },
+  "mast_high_2.0": {
+   "fit_over_then_down": {
+    "grow_0.00": {
+     "free": true,
+     "blocked_steps": 0,
+     "first_blocked": [],
+     "tab_left_in_pocket_min_mm": -0.64,
+     "tab_in_pocket_at_end_mm": 1.28
+    }
+   },
+   "remove_up_then_forward": {
+    "grow_0.00": {
+     "free": true,
+     "blocked_steps": 0,
+     "first_blocked": [],
+     "tab_left_in_pocket_min_mm": -0.25,
+     "tab_in_pocket_at_end_mm": 0.84
+    }
+   },
+   "readme_full_path": {
+    "grow_0.00": {
+     "free": true,
+     "blocked_steps": 0,
+     "first_blocked": [],
+     "tab_left_in_pocket_min_mm": -0.16,
+     "tab_in_pocket_at_end_mm": 1.28
+    }
+   }
+  },
+  "seated_push_1mm": {
+   "forward": {
+    "stopped": true,
+    "stopped_at": [
+     0.22,
+     0.0,
+     0.0
+    ]
+   },
+   "aft": {
+    "stopped": true,
+    "stopped_at": [
+     -0.22,
+     0.0,
+     0.0
+    ]
+   },
+   "port": {
+    "stopped": true,
+    "stopped_at": [
+     0.0,
+     0.26,
+     0.0
+    ]
+   },
+   "starboard": {
+    "stopped": true,
+    "stopped_at": [
+     0.0,
+     -0.26,
+     0.0
+    ]
+   }
+  }
+ }
+}

@@ -1144,3 +1144,73 @@ was "wobbly". **Grok's lip was adopted.**
 about 1.5 mm (at least 1.1), then forward. Upgrade: reprint plate 3 only.
 
 ![The furler's head tang in the masthead slot: seated, lifted, removed](views/details/masthead-joint.png)
+
+## Step 19 — can it be assembled as printed? (v7o rev 19)
+
+**Owner:** "I printed the previous version of a sail and I cannot attach to the mast — validate that it is possible
+to assemble the model as they are printed as separate parts." The print was v7m: a U-hook furler, and a lower hull
+whose blind mast socket the slicer had filled with a support column.
+
+**Method**
+- `scripts/review19/assembly.py` (Blender, headless) moves every printed part along its README assembly path in
+  0.05 mm steps and tests for overlap with the parts already fitted. It runs at the nominal size (grow 0) and with
+  every part grown by 0.1 mm (allowing for print swell). It also checks the sail tie points against the holes and the
+  spreader roots, and runs the furler paths at several mast heights. `ASM_RIG_TAG` loads the rig from another version
+  (the v7o rig on the v7m hull).
+- `support_pockets.py` reads the sliced G-code and finds support inside blind holes and where a mating part goes;
+  `pockets_gcode.py` measures the chainplate and stemhead pockets as printed.
+
+**Results (`data/assembly_v7o.json`, `assembly_v7m.json`, `assembly_v7m_rig_v7o.json`)**
+- Hull halves on their lugs, fin, ballast cup, rudder, wheels, and the mast with its shroud frame: all free along
+  their paths at grow 0. At grow 0.1 the fin and the cup touch only at the final 0.05 mm step: that is the designed
+  shoulder and glue plane.
+- Boom and display sail: no overlap where they sit. The masthead hole and all 5 boom holes go right through. The sail
+  luff loops have at least 1.54 mm of room and none fall at a spreader root.
+- **v7m furler (what you printed):** the tab depth in the stemhead pocket depends on how high the mast stands:
+
+  | Mast above its seat, mm | 0 | 1 | 1.5 | 2 | 3 | 5.8 (the support column) |
+  |---|---|---|---|---|---|---|
+  | Foot tab in its pocket, mm | 2.40 | 1.44 | 0.96 | 0.48 | −0.48 | **−3.17** |
+
+  With the mast held 5.8 mm high, the tab ends 3.2 mm *above* its pocket, so the furler cannot be attached. Even
+  fully seated, the U-hook stops fore-aft (±0.4 mm) but **nothing stops it sideways**: the wobble you saw.
+- **v7o furler:** all fitting and removal paths are free at mast heights 0, 1 and 2 mm. Seated, the tab is 3.2 mm
+  deep, and the head moves no more than 0.22 mm fore-aft and 0.26 mm sideways.
+- **v7o rig on a v7m hull:** free at grow 0 and 0.1 (same mast heel), once the socket is cleared.
+
+**Defect found and fixed: support in the lug holes.** The delivered v7o 3MF filled all 4 lug holes in **both** hull
+halves with support up to bed z 3.24 mm, and the 2 mm pins go 3.25 mm deep, so the halves would not close on their
+pins. `plate_v7.py` now also blocks support over the 4 lugs and the rudder bore in each half (12 blockers in all,
+previously 2). After the re-slice only a first-layer strand (z 0.2) is left at the mouths, which Assembly step 1
+already picks out (`data/support_mates.json`). Plate 1 now takes 7 h 08 min, plate 2 2 h 48 min; part masses are unchanged.
+Pockets as printed: chainplate pocket ≥ 1.64 mm for a 1.2 mm tab, stemhead pocket ≥ 1.47 mm for a 1.1 mm tab
+(`data/pockets_gcode.json`).
+
+![Left: lug-hole section from the G-code before and after the blockers. Right: furler foot tab depth vs. mast height](views/details/assembly-check.png)
+
+**Challenge/defend**
+
+Round 1 (diagnosis and README): all three agreed with the diagnosis. Adopted:
+- Use the mast seating gauge (19.5–19.8 mm; above 20.3 mm something blocks the heel) rather than "the heel
+  bottoms out".
+- Report the seated tab depth, and test the furler from a fully-out start.
+- Use a drop of CA, not a turn of thread, on an old U-hook.
+- Check blind cavities for support (this found the lug-hole defect).
+- Add the rig order: mast → boom → sail → furler last.
+- Clear the socket before upgrading.
+- Mention the strands at the bore mouths.
+
+Round 2 (as built and re-sliced):
+
+| Reviewer | Verdict | Notes |
+|---|---|---|
+| GPT-6.2-sol | **Agree** for the re-slice | Blocking only until the repository's 3MF is replaced by the re-sliced one with 12 blockers. Done in this commit |
+| Opus 5.5 | **Agree**, nothing blocking | Lug holes clear; pockets ≥ 0.18/0.22 mm per side; plate 3 alone upgrades a v7m. Asked for "keep the foot pressed into its pocket" (added to step 8); the rudder-bore samples are confirmed by the step 4 dry fit |
+| Grok 4.7 | **Agree**, nothing blocking | Re-read the G-code: rudder and mast bores only z 0.2, forward lugs empty; the lower-lug samples at z 4.2 lie past the 3.5 mm hole depth. The 0.01 mm minimum is the entry, not a mid-path pop-out |
+
+**Decisions:** no geometry change. Support blockers over the lugs and the rudder bore; the 3MF is re-sliced.
+README changes:
+- Step 1: strands, and drill the lug holes on older prints (Ø2 mm, 3.5 mm deep).
+- Step 8: keep the foot pressed into its pocket.
+- Upgrade path: clear the socket, then reprint plate 3.
+- Joint table rows for the chainplate and stemhead tabs.

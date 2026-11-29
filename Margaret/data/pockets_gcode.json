@@ -1,0 +1,60 @@
+{
+ "chainplate_port": {
+  "x": {
+   "layers": 12,
+   "median_mm": 1.652,
+   "min_mm": 1.641
+  },
+  "y": {
+   "layers": 12,
+   "median_mm": 1.808,
+   "min_mm": 1.806
+  }
+ },
+ "chainplate_stbd": {
+  "x": {
+   "layers": 12,
+   "median_mm": 1.655,
+   "min_mm": 1.643
+  },
+  "y": {
+   "layers": 12,
+   "median_mm": 1.808,
+   "min_mm": 1.804
+  }
+ },
+ "stemhead": {
+  "x": {
+   "layers": 14,
+   "median_mm": 1.623,
+   "min_mm": 1.615
+  },
+  "y": {
+   "layers": 14,
+   "median_mm": 1.507,
+   "min_mm": 1.469
+  }
+ },
+ "tabs_mm": {
+  "shroud_tab": [
+   1.2,
+   1.2
+  ],
+  "furler_foot_tab": [
+   1.1,
+   1.1
+  ]
+ },
+ "model_pocket_mm": {
+  "chainplate_seat": [
+   1.6,
+   1.7999999999999998
+  ],
+  "stemhead": [
+   0.75,
+   -0.8,
+   0.7000000000000002,
+   4.0
+  ]
+ }
+}
