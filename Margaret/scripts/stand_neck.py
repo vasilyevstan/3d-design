@@ -36,15 +36,19 @@ BASE_T, BASE_BEVEL, BASE_FOOT = 1.4, 0.8, 0.3
 BASE_B, BASE_K = 31.0, 0.25  # egg: y = B sin t (1 + K cos t), widest ahead of centre
 BASE_X_HI = 28.0            # base front (G well inside: forward tipping)
 BASE_MARGIN = 4.5           # base edge beyond the neck root fillet (aft)
-XR0, XF0 = -60.0, -53.5     # neck root: rear and front faces (between the rudder and the bulb tail)
+XR0, XF0 = float(os.environ.get("STAND_XR0", -61.5)), -53.5  # neck root faces; v7p: rear face 1.5 mm aft (stiffer)
 NECK_HW = 2.8               # neck half-width (y)
 ROOT_R = 4.0                # neck-to-base fillet radius
 HEAD_R = 2.5                # neck plan corner radius = head rear corner radius
 LEAN = 48.0                 # neck lean from vertical (print overhang limit 50)
 ZA_F, R_F = -42.0, 10.0     # front face vertical up to ZA_F, then an R_F arc into the lean
-R_R, T_L = 16.0, 5.0        # rear arc radius; neck thickness square to the lean
-X_TIP, TIP_R = 5.0, 1.5     # fork prong tips (at the fin's leading edge) and their plan corner radius
-SLIDE = 29.0                # lift-off: up LIFT, forward SLIDE, then up
+R_R, T_L = 16.0, float(os.environ.get("STAND_TL", 6.5))  # rear arc radius; neck thickness square to the lean (v7o 5.0)
+X_TIP, TIP_R = float(os.environ.get("STAND_XTIP", 25.0)), 1.5  # prong tips; v7p: 20 mm past the fin's leading edge (dip)
+SPINE_H = float(os.environ.get("STAND_SPINE_H", 0.0))   # centreline rib on the base, from the neck root forward
+SPINE_HW = float(os.environ.get("STAND_SPINE_HW", 1.5))
+SPINE_X1 = float(os.environ.get("STAND_SPINE_X1", -10.0))
+SPINE_XFLAT = float(os.environ.get("STAND_SPINE_XFLAT", XF0))  # full height up to here, then a cosine taper to SPINE_X1
+SLIDE = float(os.environ.get("STAND_SLIDE", 27.0))  # lift-off: up LIFT, forward SLIDE, then up (v7o 29)
 LIFT = 3.0                  # the slot is cut for the fin carried anywhere from 0 to LIFT higher while sliding
 MU_PLA = 0.3                # PLA on PLA static friction (assumed, published 0.2-0.4) for the forward-hold estimate
 Z_TOP = -8.0                # head stack top (trimmed by the hull height field)
@@ -52,6 +56,21 @@ Z_ROOT = -12.25             # fin sections above this are inside the hull socket
 OVERHANG_MAX = 50.0
 PLA_STAND_G_PER_CM3 = 1.10  # estimate until sliced
 TL, CL, SL = math.tan(math.radians(LEAN)), math.cos(math.radians(LEAN)), math.sin(math.radians(LEAN))
+
+
+PRETILT = float(os.environ.get("STAND_PRETILT", 0.0))  # deg nose-up: the stand is built for the boat pitched up by this
+PIVOT = Vector(json.load(open(os.path.join(OUT, "hydro_check.json")))["G"])   # about her G (sailing trim)
+_ct, _st = math.cos(math.radians(PRETILT)), math.sin(math.radians(PRETILT))
+
+
+def tilt(v):
+    d = v-PIVOT
+    return PIVOT+Vector((d.x*_ct-d.z*_st, d.y, d.x*_st+d.z*_ct))
+
+
+def untilt(v):
+    d = v-PIVOT
+    return PIVOT+Vector((d.x*_ct+d.z*_st, d.y, -d.x*_st+d.z*_ct))
 
 
 def load(names):
@@ -63,7 +82,7 @@ def load(names):
         bpy.ops.wm.stl_import(filepath=p)
         ob = bpy.context.selected_objects[0]
         base = len(verts)
-        verts += [ob.matrix_world @ v.co for v in ob.data.vertices]
+        verts += [tilt(ob.matrix_world @ v.co) for v in ob.data.vertices]
         polys += [tuple(base+i for i in pl.vertices) for pl in ob.data.polygons]
         bpy.data.objects.remove(ob, do_unlink=True)
     return verts, polys
@@ -381,6 +400,17 @@ base = rings_solid("Base", [egg(A-BASE_FOOT, BASE_B-BASE_FOOT, Z_BED), egg(A, BA
                             egg(A, BASE_B, ZB-BASE_BEVEL), egg(A-BASE_BEVEL, BASE_B-BASE_BEVEL, ZB)])
 v_base = volume(base)
 boolean(neck, base, "UNION")
+v_spine = 0.0
+if SPINE_H > 0:
+    rings = []
+    for x in np.linspace(XR0+1.0, SPINE_X1, 120):
+        t = min(1.0, max(0.0, (x-SPINE_XFLAT)/(SPINE_X1-SPINE_XFLAT)))
+        h = max(0.08, SPINE_H*0.5*(1+math.cos(math.pi*min(t, 0.97))))
+        rings.append([(x, SPINE_HW, ZB-0.4)]+[(x, SPINE_HW*math.cos(a), ZB+h*math.sin(a)) for a in np.linspace(0, math.pi, 17)]
+                     +[(x, -SPINE_HW, ZB-0.4)])
+    spine = rings_solid("Spine", rings)
+    v_spine = volume(spine)
+    boolean(neck, spine, "UNION")
 stand = neck
 
 bm = bmesh.new(); bm.from_mesh(stand.data)
@@ -475,20 +505,24 @@ P = np.array([[v.x, v.y, v.z] for v in hv+fv+rv])
 path = [(0.0, 0.0, t) for t in np.arange(0.25, LIFT+1e-9, 0.25)]
 path += [(s, 0.0, LIFT) for s in np.arange(0.5, SLIDE+1e-9, 0.5)]
 path += [(SLIDE, 0.0, LIFT+t) for t in np.arange(2.0, 50.1, 2.0)]
-PAR_D = Vector((0.123, 0.981, 0.149)).normalized()
+PAR_DS = [Vector(v).normalized() for v in ((0.123, 0.981, 0.149), (0.7, -0.3, 0.64), (-0.21, 0.33, -0.92))]
 
 
-def inside(p):
+def parity(p, D):
     o, k = Vector(p), 0
     while True:
-        h = st_tree.ray_cast(o, PAR_D)
+        h = st_tree.ray_cast(o, D)
         if h[0] is None:
-            return k % 2 == 1
-        k += 1; o = h[0]+PAR_D*1e-4
+            return k % 2
+        k += 1; o = h[0]+D*1e-4
+
+
+def inside(p):                                             # majority of three rays: one ray grazing an edge can miscount
+    return sum(parity(p, D) for D in PAR_DS) >= 2
 
 
 bb_lo, bb_hi = np.array(lo)-0.01, np.array(hi)+0.01
-hits, checked, closest = {}, 0, (99.0, None)
+hits, checked, closest = {}, 0, (99.0, None, None)
 for o in path:
     Q = P+np.array(o)
     m = np.all((Q >= bb_lo) & (Q <= bb_hi), axis=1)
@@ -505,7 +539,7 @@ for s in np.arange(0.0, SLIDE+1e-9, 0.5):
     for q in R_+np.array((s, 0.0, LIFT)):
         n = st_tree.find_nearest(Vector(q))
         if n[0] is not None and n[3] < closest[0]:
-            closest = (round(n[3], 3), round(float(s), 1))
+            closest = (round(n[3], 3), round(float(s), 1), [round(c, 2) for c in n[0]], [round(float(c), 2) for c in q])
 EXPLORE = os.environ.get("STAND_EXPLORE") == "1"
 if hits and not EXPLORE:
     raise RuntimeError("lift-off path blocked %s" % hits)
@@ -533,6 +567,19 @@ if ds and os.path.exists(ds):
     dj = json.load(open(ds))
     dm = dj["mass_g"]-dj["replaces_paper_g"]
     cases["full lead, printed display sail"] = (M+dm, (G*M+Vector(dj["centroid"])*dm)/(M+dm))
+# v7p: the furled genoa (display only, not in the sailing mass) and the ballast cup filled to capacity
+pm = os.environ.get("PLATE_MASS_JSON")
+if pm and os.path.exists(pm):
+    fm = json.load(open(pm))["objects"]["Furler"]["total_g"]
+    fvv, fpp = load(["Furler", "Furler_ink"])
+    fc = untilt(sum(fvv, Vector())/len(fvv))
+    m0, g0 = cases.get("full lead, printed display sail", (M, G))
+    cases["full lead, display sail and furler"] = (m0+fm, (g0*m0+fc*fm)/(m0+fm))
+    cap = hj["cup_capacity_g_at_packing"]-Lm
+    lc = Vector((Lc.x, 0.0, -48.75))
+    m1, g1 = cases["full lead, display sail and furler"]
+    cases["cup filled to capacity, display sail and furler"] = (m1+cap, (g1*m1+lc*cap)/(m1+cap))
+cases = {k: (m, tilt(Vector(g))) for k, (m, g) in cases.items()}   # boat coordinates -> as seated (pre-tilt)
 FOOT = [(p[0], p[1]) for p in egg(A-BASE_FOOT, BASE_B-BASE_FOOT, Z_BED, 720)]
 
 
@@ -559,7 +606,8 @@ for k, (m, g) in cases.items():
         raise RuntimeError("G %.2f not over the pads %s with 5 mm margin" % (g.x, PAD_X))
 report = {
     "type": "swan-neck from aft",
-    "forward_hold": {"lock": "none (rev 12): gravity in the pad cradle plus friction",
+    "pretilt_deg_nose_up": PRETILT, "pretilt_pivot": [round(c, 2) for c in PIVOT],
+    "forward_hold": {"lock": "none: gravity in the pad cradle (v7p: pads run %.0f mm forward, a real dip) plus friction" % X_TIP,
                      "lift_needed_vs_forward_slide_mm": cradle, "cradle_slope_at_rest_deg": round(math.degrees(math.atan(CRADLE_SLOPE)), 2),
                      "cradle_rim": {"slide_mm": PEAK[0], "lift_mm": PEAK[1]},
                      "cradle_slope_deg": round(math.degrees(math.atan(CRADLE_AVG)), 2),
@@ -587,14 +635,17 @@ report = {
     "clearances": gaps,
     "lift_off": {"path": "lift %.1f mm, slide forward %.0f mm, lift off" % (LIFT, SLIDE), "steps": len(path),
                  "vertex_checks": checked, "hits": hits,
-                 "rudder_closest_to_stand_on_slide_mm": {"gap": closest[0], "at_slide_mm": closest[1]}},
+                 "rudder_closest_to_stand_on_slide_mm": {"gap": closest[0], "at_slide_mm": closest[1], "stand_point": closest[2] if len(closest) > 2 else None, "rudder_point": closest[3] if len(closest) > 3 else None}},
     "printability": {"downward_area_mm2": round(down_area, 1), "area_over_%d_deg_mm2" % OVERHANG_MAX: round(over_area, 2),
                      "max_overhang_from_vertical_deg_faces_over_0.05mm2": round(over_max, 1),
                      "head_underside_supported_mm2": round(sup_area, 1),
                      "supports": "tree supports under the fork head only; base, fillet and neck support-free"},
     "stability": stab,
     "nonmanifold_edges": nonman, "nonmanifold_at": nm_at[:12], "volume_cm3": round(vol/1000, 2),
-    "volume_parts_cm3": {"base": round(v_base/1000, 2), "neck": round(v_neck/1000, 2), "head": round(v_head/1000, 2)},
+    "volume_parts_cm3": {"base": round(v_base/1000, 2), "neck": round(v_neck/1000, 2), "head": round(v_head/1000, 2),
+                         "spine": round(v_spine/1000, 2)},
+    "spine": {"height_mm": SPINE_H, "half_width_mm": SPINE_HW, "full_height_to_x": SPINE_XFLAT, "x_end": SPINE_X1,
+              "section": "half-ellipse rib on the base centreline from the neck root, cosine taper"} if SPINE_H > 0 else None,
     "size_mm": [round(hi[i]-lo[i], 1) for i in range(3)],
     "assembled_bbox": [[round(v, 2) for v in lo], [round(v, 2) for v in hi]]}
 json.dump(report, open(os.path.join(SOUT, "stand.json"), "w"), indent=1)

@@ -27,6 +27,14 @@ ink = bpy.data.objects["Upper_ink"].active_material
 st.data.materials.clear(); st.data.materials.append(ink)
 for p in st.data.polygons:
     p.use_smooth = False
+_sj = os.path.join(SD, "stand.json")
+if os.path.exists(_sj):                          # stand built for the boat pitched nose-up: show the boat level, as it sits
+    import json, math                            # once its weight has settled the stand (day one)
+    from mathutils import Matrix
+    _j = json.load(open(_sj)); _t = _j.get("pretilt_deg_nose_up", 0.0)
+    if _t:
+        _p = Vector(_j["pretilt_pivot"])
+        st.matrix_world = Matrix.Translation(_p) @ Matrix.Rotation(math.radians(_t), 4, "Y") @ Matrix.Translation(-_p) @ st.matrix_world
 white = bpy.data.objects["Upper_white"].active_material
 SAIL_TITLE = "Display sail (separate print)"
 sail = None

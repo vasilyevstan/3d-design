@@ -1,0 +1,28 @@
+{
+ "boat_g": 67.94,
+ "case": "full lead, printed display sail",
+ "pitch_bow_down_deg": 1.0,
+ "pitch_band_deg": [
+  0.92,
+  1.04
+ ],
+ "basis": "3D FE (review20/stand_fe.py): QM6 bricks, printed shell + 15 % core at 5 % stiffness, E 2300 MPa; rigid boat (heave + pitch) on compression-only pad springs, one-sided table contact. Spine-A stand at h = 1.4 mm converged: 0.916 deg, base lift 0.12 mm. h = 0.7 mm (untilted A and the final tilted stand) plateaus at 0.92-1.04 deg; its table active set keeps flipping (alternating-sign nodal reactions in the 2-element base), so it is not formally converged. The final tilted stand at h = 1.4 reports 1.39 deg: voxel aliasing of the 4 mm spine (64 voxels lost, 2032 -> 1968 elements, same geometry).",
+ "v7o_pitch_bow_down_deg": 3.02,
+ "v7o_note": "h = 1.4 converged; base peels 0.9 mm at the rear (x -68.5..-12.5)",
+ "variants_h14_deg": {
+  "v7o": 3.02,
+  "v7p no spine": 2.54,
+  "spine to -10": 1.445,
+  "spine tapered to +10": 1.226,
+  "spine A (built)": 0.916,
+  "6 mm spine": 0.948,
+  "spine A solid core": 0.773,
+  "glued to the table": 0.683
+ },
+ "pretilt_deg_nose_up": 1.0,
+ "creep": "printed PLA flexural creep modulus after 1 week = 0.56 x static (Fischbach & Weinberg, arXiv 2302.11240): x1.8 one week, x3 long-term sensitivity",
+ "net_day_one_deg": 0.0,
+ "net_after_1_week_deg": 0.8,
+ "net_long_term_x3_deg": 2.0,
+ "acceptance_test": "load the printed stand with the boat (or 68 g at G); deck pitch at 0 h, 24 h, 7 days; pass <= 1.0 deg bow-down at day 7, fail > 1.5 deg"
+}

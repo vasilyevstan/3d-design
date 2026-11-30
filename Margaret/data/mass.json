@@ -70,9 +70,9 @@
    }
   },
   "Stand": {
-   "total_g": 10.61,
+   "total_g": 11.87,
    "by_tool": {
-    "3": 10.61
+    "3": 11.87
    }
   },
   "Display_sail": {
@@ -85,9 +85,9 @@
  },
  "off_board": {
   "Prime tower": 16.35,
-  "Support": 35.18,
-  "Support interface": 5.32,
+  "Support": 36.43,
+  "Support interface": 5.35,
   "Support transition": 1.58
  },
- "on_board_g": 66.77
+ "on_board_g": 68.03
 }

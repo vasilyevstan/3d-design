@@ -34,12 +34,16 @@ cases = {"full lead, paper sail": (hj["mass_g"]["total"], hj["G"][0])}
 if dsj and os.path.exists(dsj):
     dj = json.load(open(dsj)); dm = dj["mass_g"]-dj["replaces_paper_g"]; M = hj["mass_g"]["total"]
     cases["full lead, display sail"] = (M+dm, (hj["G"][0]*M+dj["centroid"][0]*dm)/(M+dm))
+for name, c in st["stability"]["cases"].items():            # v7p: furler and a cup filled to capacity (from stand_neck.py)
+    if "furler" in name:
+        cases[name] = (c["boat_mass_g"], c["G"][0])
 E = 2300.0           # MPa, FDM PLA across layers (conservative)
 S_Z = 15.0           # MPa, PLA interlayer tensile strength, conservative (published 15-35)
 rows = []
-zs = np.arange(ZB+0.05, ZHB-0.05, 0.25)
+ZS0 = ZB+st.get("spine", {}).get("height_mm", 0.0)          # v7p: the spine rib joins the neck root; beam starts above it (FE covers the root)
+zs = np.arange(ZS0+0.05, ZHB-0.05, 0.25)
 secs = [section(z) for z in zs]
-res = {"E_MPa": E, "interlayer_strength_MPa": S_Z, "cases": {}}
+res = {"E_MPa": E, "interlayer_strength_MPa": S_Z, "beam_from_z": round(float(ZS0), 2), "cases": {}}
 for name, (mg, gx) in cases.items():
     W = mg/1000*9.81
     worst = (0, None); th = dl = 0.0
@@ -56,7 +60,10 @@ for name, (mg, gx) in cases.items():
         "max_layer_tension_MPa": round(worst[0], 3), "at_z": worst[1], "section_area_mm2": worst[2], "section_depth_x_mm": worst[3],
         "safety_factor_static": round(S_Z/worst[0], 1), "safety_factor_3g_bump": round(S_Z/(3*worst[0]), 1),
         "head_rotation_deg": round(math.degrees(th), 3), "load_point_sag_mm": round(dl, 3),
-        "sag_after_creep_x2_mm": round(2*dl, 3)}
+        "creep": "printed PLA flexural creep modulus after 1 week = 0.56 x static (Fischbach & Weinberg, arXiv 2302.11240); "
+                 "x1.8 = one week, x3 = assumed years at room temperature (keep out of sun / >40 C)",
+        "head_rotation_after_1_week_deg": round(1.8*math.degrees(th), 3), "head_rotation_long_term_x3_deg": round(3*math.degrees(th), 3),
+        "sag_after_1_week_mm": round(1.8*dl, 3), "sag_long_term_x3_mm": round(3*dl, 3)}
 res["sections"] = [{"z": round(float(z), 2), "A": round(s[0], 2), "xc": round(s[1], 2), "Iyy": round(s[2], 1), "depth": round(s[5]-s[4], 2)}
                    for z, s in list(zip(zs, secs))[::8]]
 json.dump(res, open(os.environ.get("CALC_OUT", os.path.join(SD, "stand_strength.json")), "w"), indent=1)

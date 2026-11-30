@@ -1214,3 +1214,87 @@ README changes:
 - Step 8: keep the foot pressed into its pocket.
 - Upgrade path: clear the socket, then reprint plate 3.
 - Joint table rows for the chainplate and stemhead tabs.
+
+## Step 20 — does her weight bend the stand, and how does she sit on it? (stand v7p)
+
+**Owner:** "consider the weight of the model — everything is printed with PLA, then the model on the stand bends it
+down with weight? If you change the stand, still keep it light and minimalistic design", then "besides weight consider
+how the model will physically stand on the stand, maybe the forking part of the stand should have a dip".
+
+**Findings on the v7o stand**
+- The neck-only beam check (σ = M·c/I − W/A per print layer) passed easily (SF 10.6), but it ignored the base.
+  A 3D finite-element model of the whole stand (`scripts/review20/stand_fe.py`) is the real check. It uses 8-node
+  bricks with incompatible modes, 3 layers through the 1.4 mm base, a 1.05 mm solid shell over a 15 % core at 5 %
+  stiffness and E 2300 MPa. The stand stands loose on a table with one-sided contact, and the boat sits on the actual
+  pad cells as a rigid body through compression-only springs.
+- Result: at 68 g she pitched **3.02° bow-down**. The base acted as a cantilever from the neck root forward to the
+  table under her centre of gravity, and its rear peeled 0.9 mm off the table. The first FE gave 1.84°, but it was
+  unconverged (26-iteration contact cap, pads pulling on the hull); the rewrite iterates both contact sets to
+  convergence.
+- Creep: printed PLA keeps about 0.56× its flexural stiffness after a week under load (Fischbach & Weinberg,
+  arXiv 2302.11240). That is ×1.8 after a week and ×3 assumed long-term, so v7o would reach about 5° and 9°.
+- Seating: the pads ended 5 mm ahead of the keel, so the "cradle" was 0.13 mm deep over 9.5 mm. She held to 17.5° of
+  forward tilt, but her centre of gravity left the pads after 8.6 mm of slide.
+
+**Variants** (FE, h = 1.4 mm, 68 g, bow-down pitch)
+
+| Stand | Pitch | Decision |
+|---|---|---|
+| v7o | 3.02° | replaced |
+| v7p, no spine (dip, neck 6.5 mm) | 2.54° | base still peels |
+| 4 mm spine to x −10 | 1.45° | — |
+| 4 mm spine, tapered to +10 | 1.23° | — |
+| **Spine A**: 4 mm high, full height to x −4, cosine taper to +10, 0.68 cm³ | **0.92°** | **built** |
+| Spine B, 6 mm | 0.95° | no better |
+| Spine A, solid core | 0.77° | rejected: +1.4 g for 16 % |
+| Glued to the table (floor) | 0.68° | — |
+
+At h = 0.7 spine A plateaus at 0.92–1.04°. Its contact set cycles between neighbouring pad nodes there (a residual of
+about 3.5 W in alternating table reactions) and never formally converges, so 1.0° is reported, with the band.
+
+**Round 1** (`scripts/review20/BRIEF.md`, GPT-6.2-sol, Opus 5.5, Grok 4.7): all three kept the dip to +25 mm and the
+6.5 mm neck. They rejected a lip at the pad tips (it would block the bulb on lift-off) and preferred a spine to a
+2.1 mm base. Opus would skip a pre-tilt unless long-term droop passed about 1.5°. Targets: GPT ≤ 1.5° long-term at
+69 g and ≤ 2° at 89 g; Opus ≤ 1.5° long-term at 68 g; Grok ≤ 1° after a week. Their shared blocker was the
+unconverged first FE, which was rewritten. Grok's "the spine doubles I" was wrong: by the parallel-axis effect it
+raises the base's I about 15×.
+
+**Built (v7p)**
+- The dip: the pads run to 25 mm ahead of the keel (59 mm long). Slope 5.37° at rest; she must rise 0.97 mm to slide
+  12 mm forward; she holds to 21.3° of forward tilt; a 0.24 N push starts her. Her centre of gravity stays over the
+  pads for 27 mm.
+- Spine A. Neck 8.0 × 5.6 at the root (rear face 1.5 mm further aft), 6.5 mm thick in the lean.
+- A **1.0° nose-up pre-tilt** about her centre of gravity, so she is level under load on day one, about 0.8°
+  bow-down after a week and about 2.0° in the ×3 case.
+- Size 98.0 × 63.8 × 56.5 mm. Volume 10.91 cm³ (base 6.59, neck 2.48, head 1.43, spine 0.68). Sliced 11.87 g
+  finished (v7o 10.61 g), 14.85 g with supports. The supports grew from 1.69 to 2.98 g because the longer head
+  underside grew from 195 to 288 mm².
+- Lift-off: the first run with the pre-tilt pinched the rudder against the neck at the end of the 29 mm slide
+  (0.14 mm). The audit now reports the closest point: rudder (−49.56, −0.4, −23.28) against neck (−48.58, −0.32,
+  −24.37). The slide is now 27 mm (`STAND_SLIDE`), and the bulb still clears the fork: 827,173 vertex checks, no
+  contact, rudder 1.47 mm.
+- The lift-off audit's single-ray inside test gave 2 false hits in the empty slot. It is now a majority of 3 rays,
+  confirmed with 5 rays (`scripts/review20/inside_check.py`).
+- `stand_strength.py` now starts the neck beam at the top of the spine; the spine had produced nonsense rotations.
+  Results: 0.83 MPa, SF 18, 0.32° elastic at 68 g; 1.09 MPa, SF 13.7 with the cup full (89 g).
+- Tipping is now 26.4–30.3° at minimum across the cases, with her centre of gravity 27.3–31.7 mm inside both pad ends
+  (v7o 8.6 mm). Clearances: fin to slot 0.40, bulb to neck 4.0, bulb to base 8.0, rudder at rest 19.3, fin trailing
+  edge to the stop 0.40 mm.
+- The plate 4 re-slice takes 1 h 20 min (was 1 h 12 min). Plates 1–3 are unchanged.
+
+![The stand alone: spine, neck and the longer fork pads](views/stand/3-stand-alone.png)
+
+**Round 2** (`scripts/review20/BRIEF2.md`, on the built stand and its numbers):
+
+| Reviewer | Verdict | Notes |
+|---|---|---|
+| GPT-6.2-sol | **Accept** | Keep 1.0°: 1.5° would cut the rudder's lift-off gap from 1.47 to about 0.9 mm to offset creep nobody has measured. Keep the +25 mm tips and the 3 / 27 mm path; don't cut the +1.26 g. The fine-mesh contact has not converged, so run one 7-day test (69.4 g, pass ≤ 1° bow-down at day 7) before calling the droop verified |
+| Opus 5.5 | **Accept**, no blocker | 0.9 mm is too tight for a hand-guided slide, so keep 1.0°. Another FE run will not change the decision (the h = 0.7 chatter is the thin base on the table). Print it and measure it: 68 g, 0 h / 24 h / 7 days, pass ≤ 1.0°, fail > 1.5°; that also tests the ×1.8 creep factor. Write 27 mm, not 29 (0.14 mm rudder pinch). Don't trim the base: the furler case is already down to 26.4° of tipping |
+| Grok 4.7 | **Accept**, ship it | 1.5° would sit 0.5° nose-up on day one and cut the rudder gap. A spine ending at x −10 leaves 1.45°, which the pre-tilt would no longer level, so keep spine A |
+
+**Decisions:** build v7p as above.
+- The README stand section has the new size, dip, spine, pre-tilt, FE droop, creep and heat advice, the 27 mm slide,
+  the new masses and the 7-day droop test. The test reads the level top edge of the blue with a ruler instead of
+  Opus's phone inclinometer, because a phone laid on her would bend the stand. It is done at her 68 g display trim.
+- Rebuild step 7 lists the spine and pre-tilt variables.
+- The droop figures stay "calculated" until the 7-day test has been done on a print.

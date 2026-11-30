@@ -478,6 +478,7 @@ if (SD / "stand.json").exists() and all((W / ("stand-%d.png" % i)).exists() for 
     import re
     SJ = json.load(open(SD / "stand.json"))
     SS = json.load(open(SD / "stand_strength.json")) if (SD / "stand_strength.json").exists() else None
+    FE = json.load(open(SD / "stand_fe.json")) if (SD / "stand_fe.json").exists() else None     # v7p: stand under load
 
     def slice_info(path):
         t = path.read_text() if path.exists() else ""
@@ -493,7 +494,7 @@ if (SD / "stand.json").exists() and all((W / ("stand-%d.png" % i)).exists() for 
     has5 = (W / "stand-5.png").exists()
     bs, nk, fk, ck, lo = SJ["base"], SJ["neck"], SJ["fork"], SJ["forward_hold"], SJ["lift_off"]
     PH, RH, R5 = 1000, (440 if has4 else 0), (600 if has5 else 0)
-    FOOT = 230 if has4 else 196
+    FOOT = (230 if has4 else 196) + (34 if FE else 0)
     SH = HEAD + 20 + PH + 20 + (R5 + 20 if has5 else 0) + (RH + 20 if has4 else 0) + FOOT
     ss = Image.new("RGB", (1800, SH), "#edf1ee")
     sd = ImageDraw.Draw(ss)
@@ -535,6 +536,10 @@ if (SD / "stand.json").exists() and all((W / ("stand-%d.png" % i)).exists() for 
         "No pins, no glue: the fork's two pads follow the hull bottom either side of the keel (%.0f mm long, zero gap) and carry her;"
         " the keel root sits in the fork slot with %.1f mm per side, so she cannot roll." % (fk["pads_x"][1] - fk["pads_x"][0],
                                                                                          fk["slot_clearance_mm"]),
+        "Fork closed %.1f mm behind the keel: no sliding aft. The pads form a dip: to slide %.0f mm forward she must rise %.2f mm,"
+        " so she holds to about %.0f deg of forward tilt (a %.2f N push starts her)."
+        % (SJ["clearances"]["fin_te_to_stop_mm"], ck["cradle_rim"]["slide_mm"], ck["cradle_rim"]["lift_mm"], ck["holds_up_to_forward_tilt_deg"],
+           ck["push_to_start_slide_N_full_lead"]) if "cradle_rim" in ck else
         "Fork closed %.1f mm behind the keel's trailing edge: she cannot slide aft. No forward lock: the pads are a shallow cradle (%.1f deg average);"
         " with PLA friction she holds to about %.1f deg of forward tilt (a %.1f N push starts her)."
         % (SJ["clearances"]["fin_te_to_stop_mm"], ck["cradle_slope_deg"], ck["holds_up_to_forward_tilt_deg"], ck["push_to_start_slide_N_full_lead"]),
@@ -547,6 +552,11 @@ if (SD / "stand.json").exists() and all((W / ("stand-%d.png" % i)).exists() for 
                                   max(c["max_layer_tension_MPa"] for c in SS["cases"].values()),
                                   min(c["safety_factor_static"] for c in SS["cases"].values()))) if SS else ""),
     ]
+    if FE:
+        lines.append("Under her %.0f g (3D FE): the stand flexes %.1f deg bow-down (v7o %.1f deg); a %.0f mm spine rib stiffens it and it is built %.1f deg"
+                     " nose-up, so she sits level. PLA creep: ~%.1f deg after a week; keep it out of sun."
+                     % (FE["boat_g"], FE["pitch_bow_down_deg"], FE["v7o_pitch_bow_down_deg"], SJ["spine"]["height_mm"],
+                        SJ.get("pretilt_deg_nose_up", 0.0), FE["net_after_1_week_deg"]))
     if has4:
         mk = DJ.get("markings")
         lines.append("Display sail: white PLA %.2f mm, %.1f g%s%s; same outline and holes as the FULL paper sail, tied on with the same thread."

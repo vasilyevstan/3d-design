@@ -1,211 +1,242 @@
 {
  "E_MPa": 2300.0,
  "interlayer_strength_MPa": 15.0,
+ "beam_from_z": -59.76,
  "cases": {
   "full lead, paper sail": {
-   "boat_g": 63.92,
-   "G_x": -3.68,
-   "W_N": 0.6271,
-   "max_layer_tension_MPa": 1.328,
-   "at_z": -39.4,
-   "section_area_mm2": 29.43,
-   "section_depth_x_mm": 6.23,
-   "safety_factor_static": 11.3,
-   "safety_factor_3g_bump": 3.8,
-   "head_rotation_deg": 0.674,
-   "load_point_sag_mm": 0.543,
-   "sag_after_creep_x2_mm": 1.086
+   "boat_g": 63.91,
+   "G_x": -3.69,
+   "W_N": 0.627,
+   "max_layer_tension_MPa": 0.783,
+   "at_z": -40.46,
+   "section_area_mm2": 38.77,
+   "section_depth_x_mm": 7.9,
+   "safety_factor_static": 19.2,
+   "safety_factor_3g_bump": 6.4,
+   "head_rotation_deg": 0.297,
+   "load_point_sag_mm": 0.245,
+   "creep": "printed PLA flexural creep modulus after 1 week = 0.56 x static (Fischbach & Weinberg, arXiv 2302.11240); x1.8 = one week, x3 = assumed years at room temperature (keep out of sun / >40 C)",
+   "head_rotation_after_1_week_deg": 0.535,
+   "head_rotation_long_term_x3_deg": 0.892,
+   "sag_after_1_week_mm": 0.44,
+   "sag_long_term_x3_mm": 0.734
   },
   "full lead, display sail": {
-   "boat_g": 67.95,
-   "G_x": -3.58,
-   "W_N": 0.6666,
-   "max_layer_tension_MPa": 1.415,
-   "at_z": -39.4,
-   "section_area_mm2": 29.43,
-   "section_depth_x_mm": 6.23,
-   "safety_factor_static": 10.6,
-   "safety_factor_3g_bump": 3.5,
-   "head_rotation_deg": 0.718,
-   "load_point_sag_mm": 0.58,
-   "sag_after_creep_x2_mm": 1.16
+   "boat_g": 67.94,
+   "G_x": -3.59,
+   "W_N": 0.6665,
+   "max_layer_tension_MPa": 0.834,
+   "at_z": -40.46,
+   "section_area_mm2": 38.77,
+   "section_depth_x_mm": 7.9,
+   "safety_factor_static": 18.0,
+   "safety_factor_3g_bump": 6.0,
+   "head_rotation_deg": 0.317,
+   "load_point_sag_mm": 0.261,
+   "creep": "printed PLA flexural creep modulus after 1 week = 0.56 x static (Fischbach & Weinberg, arXiv 2302.11240); x1.8 = one week, x3 = assumed years at room temperature (keep out of sun / >40 C)",
+   "head_rotation_after_1_week_deg": 0.57,
+   "head_rotation_long_term_x3_deg": 0.95,
+   "sag_after_1_week_mm": 0.47,
+   "sag_long_term_x3_mm": 0.784
+  },
+  "full lead, display sail and furler": {
+   "boat_g": 69.43,
+   "G_x": -2.46,
+   "W_N": 0.6811,
+   "max_layer_tension_MPa": 0.871,
+   "at_z": -40.46,
+   "section_area_mm2": 38.77,
+   "section_depth_x_mm": 7.9,
+   "safety_factor_static": 17.2,
+   "safety_factor_3g_bump": 5.7,
+   "head_rotation_deg": 0.332,
+   "load_point_sag_mm": 0.28,
+   "creep": "printed PLA flexural creep modulus after 1 week = 0.56 x static (Fischbach & Weinberg, arXiv 2302.11240); x1.8 = one week, x3 = assumed years at room temperature (keep out of sun / >40 C)",
+   "head_rotation_after_1_week_deg": 0.597,
+   "head_rotation_long_term_x3_deg": 0.995,
+   "sag_after_1_week_mm": 0.504,
+   "sag_long_term_x3_mm": 0.84
+  },
+  "cup filled to capacity, display sail and furler": {
+   "boat_g": 89.4,
+   "G_x": -3.77,
+   "W_N": 0.877,
+   "max_layer_tension_MPa": 1.094,
+   "at_z": -40.46,
+   "section_area_mm2": 38.77,
+   "section_depth_x_mm": 7.9,
+   "safety_factor_static": 13.7,
+   "safety_factor_3g_bump": 4.6,
+   "head_rotation_deg": 0.415,
+   "load_point_sag_mm": 0.341,
+   "creep": "printed PLA flexural creep modulus after 1 week = 0.56 x static (Fischbach & Weinberg, arXiv 2302.11240); x1.8 = one week, x3 = assumed years at room temperature (keep out of sun / >40 C)",
+   "head_rotation_after_1_week_deg": 0.747,
+   "head_rotation_long_term_x3_deg": 1.245,
+   "sag_after_1_week_mm": 0.614,
+   "sag_long_term_x3_mm": 1.023
   }
  },
  "sections": [
   {
-   "z": -63.4,
-   "A": 141.06,
-   "xc": -56.75,
-   "Iyy": 1682.9,
-   "depth": 13.61
+   "z": -59.71,
+   "A": 39.35,
+   "xc": -57.5,
+   "Iyy": 173.4,
+   "depth": 8.0
   },
   {
-   "z": -61.4,
-   "A": 41.84,
-   "xc": -56.75,
-   "Iyy": 156.7,
-   "depth": 7.52
+   "z": -57.71,
+   "A": 39.35,
+   "xc": -57.5,
+   "Iyy": 173.4,
+   "depth": 8.0
   },
   {
-   "z": -59.4,
-   "A": 30.95,
-   "xc": -56.75,
-   "Iyy": 87.6,
-   "depth": 6.5
+   "z": -55.71,
+   "A": 39.35,
+   "xc": -57.5,
+   "Iyy": 173.4,
+   "depth": 8.0
   },
   {
-   "z": -57.4,
-   "A": 30.95,
-   "xc": -56.75,
-   "Iyy": 87.6,
-   "depth": 6.5
+   "z": -53.71,
+   "A": 39.35,
+   "xc": -57.5,
+   "Iyy": 173.4,
+   "depth": 8.0
   },
   {
-   "z": -55.4,
-   "A": 30.95,
-   "xc": -56.75,
-   "Iyy": 87.6,
-   "depth": 6.5
+   "z": -51.71,
+   "A": 39.35,
+   "xc": -57.5,
+   "Iyy": 173.4,
+   "depth": 8.0
   },
   {
-   "z": -53.4,
-   "A": 30.95,
-   "xc": -56.75,
-   "Iyy": 87.6,
-   "depth": 6.5
+   "z": -49.71,
+   "A": 39.35,
+   "xc": -57.5,
+   "Iyy": 173.4,
+   "depth": 8.0
   },
   {
-   "z": -51.4,
-   "A": 30.95,
-   "xc": -56.75,
-   "Iyy": 87.6,
-   "depth": 6.5
+   "z": -47.71,
+   "A": 39.35,
+   "xc": -57.5,
+   "Iyy": 173.4,
+   "depth": 8.0
   },
   {
-   "z": -49.4,
-   "A": 30.95,
-   "xc": -56.75,
-   "Iyy": 87.6,
-   "depth": 6.5
+   "z": -45.71,
+   "A": 39.35,
+   "xc": -57.5,
+   "Iyy": 173.4,
+   "depth": 8.0
   },
   {
-   "z": -47.4,
-   "A": 30.95,
-   "xc": -56.75,
-   "Iyy": 87.6,
-   "depth": 6.5
+   "z": -43.71,
+   "A": 39.35,
+   "xc": -57.5,
+   "Iyy": 173.4,
+   "depth": 8.0
   },
   {
-   "z": -45.4,
-   "A": 30.95,
-   "xc": -56.75,
-   "Iyy": 87.6,
-   "depth": 6.5
+   "z": -41.71,
+   "A": 39.03,
+   "xc": -57.47,
+   "Iyy": 169.3,
+   "depth": 7.94
   },
   {
-   "z": -43.4,
-   "A": 30.93,
-   "xc": -56.75,
-   "Iyy": 87.4,
-   "depth": 6.49
+   "z": -39.71,
+   "A": 38.78,
+   "xc": -57.18,
+   "Iyy": 166.2,
+   "depth": 7.9
   },
   {
-   "z": -41.4,
-   "A": 30.05,
-   "xc": -56.65,
-   "Iyy": 80.6,
-   "depth": 6.34
+   "z": -37.71,
+   "A": 39.48,
+   "xc": -56.54,
+   "Iyy": 175.0,
+   "depth": 8.02
   },
   {
-   "z": -39.4,
-   "A": 29.43,
-   "xc": -56.27,
-   "Iyy": 76.1,
-   "depth": 6.23
+   "z": -35.71,
+   "A": 41.61,
+   "xc": -55.47,
+   "Iyy": 203.6,
+   "depth": 8.4
   },
   {
-   "z": -37.4,
-   "A": 29.76,
-   "xc": -55.52,
-   "Iyy": 78.5,
-   "depth": 6.29
+   "z": -33.71,
+   "A": 46.05,
+   "xc": -53.84,
+   "Iyy": 273.1,
+   "depth": 9.2
   },
   {
-   "z": -35.4,
-   "A": 31.56,
-   "xc": -54.32,
-   "Iyy": 92.5,
-   "depth": 6.61
+   "z": -31.71,
+   "A": 48.82,
+   "xc": -51.86,
+   "Iyy": 323.6,
+   "depth": 9.69
   },
   {
-   "z": -33.4,
-   "A": 35.26,
-   "xc": -52.53,
-   "Iyy": 126.6,
-   "depth": 7.27
+   "z": -29.71,
+   "A": 48.95,
+   "xc": -49.65,
+   "Iyy": 326.2,
+   "depth": 9.71
   },
   {
-   "z": -31.4,
-   "A": 36.4,
-   "xc": -50.41,
-   "Iyy": 138.7,
-   "depth": 7.47
+   "z": -27.71,
+   "A": 48.95,
+   "xc": -47.43,
+   "Iyy": 326.2,
+   "depth": 9.71
   },
   {
-   "z": -29.4,
-   "A": 36.4,
-   "xc": -48.19,
-   "Iyy": 138.7,
-   "depth": 7.47
+   "z": -25.71,
+   "A": 48.95,
+   "xc": -45.21,
+   "Iyy": 326.2,
+   "depth": 9.71
   },
   {
-   "z": -27.4,
-   "A": 36.4,
-   "xc": -45.97,
-   "Iyy": 138.7,
-   "depth": 7.47
+   "z": -23.71,
+   "A": 48.95,
+   "xc": -42.99,
+   "Iyy": 326.2,
+   "depth": 9.71
   },
   {
-   "z": -25.4,
-   "A": 36.4,
-   "xc": -43.74,
-   "Iyy": 138.7,
-   "depth": 7.47
+   "z": -21.71,
+   "A": 52.43,
+   "xc": -40.77,
+   "Iyy": 353.5,
+   "depth": 9.71
   },
   {
-   "z": -23.4,
-   "A": 36.4,
-   "xc": -41.52,
-   "Iyy": 138.7,
-   "depth": 7.47
+   "z": -19.71,
+   "A": 63.57,
+   "xc": -38.55,
+   "Iyy": 441.1,
+   "depth": 9.71
   },
   {
-   "z": -21.4,
-   "A": 40.02,
-   "xc": -39.3,
-   "Iyy": 155.5,
-   "depth": 7.47
+   "z": -17.71,
+   "A": 76.14,
+   "xc": -36.33,
+   "Iyy": 540.0,
+   "depth": 9.71
   },
   {
-   "z": -19.4,
-   "A": 49.04,
-   "xc": -37.08,
-   "Iyy": 197.5,
-   "depth": 7.47
-  },
-  {
-   "z": -17.4,
-   "A": 58.47,
-   "xc": -34.86,
-   "Iyy": 241.4,
-   "depth": 7.47
-  },
-  {
-   "z": -15.4,
-   "A": 63.26,
-   "xc": -32.64,
-   "Iyy": 263.7,
-   "depth": 7.47
+   "z": -15.71,
+   "A": 83.6,
+   "xc": -34.1,
+   "Iyy": 598.6,
+   "depth": 9.71
   }
  ]
 }
