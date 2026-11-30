@@ -152,7 +152,7 @@ if "Stand" in groups:
     for group in plane:
         if group.startswith(("Engine_","Gear_","Wing_")):
             d=min(stand.tree.find_nearest(Vector(p))[3] for p in groups[group].v)
-            if d<.5:
+            if d<.8:
                 raise ValueError(f"{group} touches stand: {d}")
             clear[group]=round(d,3)
     # Below the socket mouth the post must stay clear of the belly.

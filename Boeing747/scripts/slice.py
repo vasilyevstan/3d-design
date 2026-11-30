@@ -114,9 +114,6 @@ for idx,(group,parts) in enumerate(geo["parts"].items(),1):
                         support_threshold_angle="28",sparse_infill_density="100%",detect_overhang_wall="0")
     if group.startswith("Engine_") and not group.endswith("_Fan"):
         settings.update(brim_type="outer_only",brim_width="2")
-    if group=="Stand":
-        # Upright post: denser infill and an extra wall for a stiff neck and a heavier base.
-        settings.update(wall_loops="4",sparse_infill_density="35%")
     spec[str(idx)]=dict(name=group,extruder=max(parts,key=lambda p:p["volume_mm3"])["slot"],settings=settings)
 save("plates.json",dict(plates=plates))
 save("objects.json",spec)

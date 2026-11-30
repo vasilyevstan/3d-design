@@ -1,6 +1,70 @@
 # N473EV — review decisions
 
-## High-detail rebuild: accepted for digital release (candidates 13 and 14)
+## Nose, flight deck and minimal stand: accepted for digital release (candidate 15)
+
+After candidate 14 (`043668e`) the user asked for a "minimalistic, big lower and light" stand inspired by the Margaret project, and more realism. They said the cockpit, front fuselage and nose did "not seem right". The close-up they sent showed three problems:
+- a grey seam ring that made the radome look like a separate cap;
+- the bands bending and converging at the radome tip;
+- a notch on the crown centreline.
+
+This round was led by **Claude Opus 5.5**, who wrote the critique and gave every binding ruling. **GPT-6.2 Sol** defended the builder's proposals. The renders were compared locally with N473EV photographs and *Die Hard 2* stills; the references are not redistributed.
+
+| Round | Outcome |
+| --- | --- |
+| Plan (Opus critique, GPT defence, Opus ruling) | Accepted removing the radome seam and a fuller nose hump. Modified the bands, windshield, anti-glare panel and stand to the measured targets below. Added a belly nose-gear door outline and no other new detail: the remaining candidates are below printable scale or were banned in earlier rounds (flag, louvres, beacons, aerials, plaque, text). |
+| Build validation (Opus) | **PASS WITH FIXES.** The No. 2 pane read as a triangle in side view, and the end of the anti-glare panel drooped into a knob. Conditions: prove the anti-glare frame survives in the G-code; prove inlay depth along the skin normal is at least 0.3 mm; add negative controls. |
+| Final (Opus) | **PASS**, no further fixes. |
+
+### What changed
+
+- **Nose.** The radome seam is gone, and the crown runs smoothly from the tip into a fuller hump. The tip is more finely tessellated so it shades without a pole.
+- **Bands.** They are level along the forward fuselage, as in the photographs: dark 15.30–17.75 mm, white 14.60–15.30 mm and green 12.30–14.60 mm. The upper edges stay level to x 166 and the green lower edge to x 170, then they blend into the candidate 14 tail values by x 189. The window rows are centred at 16.5 mm.
+- **Windshield.**
+  - The No. 1 pane runs from x 11.2 at the sill to x 13.0 at the head on the centre line, either side of a 0.64 mm centre post.
+  - It is followed by No. 2 (aft edge at x 14.8) and No. 3 (x 15.35–16.2), all four-sided.
+  - Head-on, the arch rises less than 1 mm towards the outer corners, with no "eyebrow" panes.
+- **Anti-glare panel.**
+  - It points forward to x 8.3 on the centre line and rises outboard in a U.
+  - It ends in a rounded cap at No. 1's outer corner (x 11.46, |y| 3.36), inside a 0.62 mm porcelain frame.
+- **Belly.** An engraved forward nose-gear door outline, 0.48 mm wide, runs from x 14.6 to x 19.0, 0.63 mm clear of the gear well.
+- **Stand.**
+  - A thin 124 × 92 × 1.4 mm ellipse with a top bevel and a bottom chamfer.
+  - One straight post, 60 mm high: Ø6 at a filleted root, tapering to a Ø4.4 neck that passes between the body bogies.
+  - The candidate 14 keyed peg and belly socket are kept.
+  - It prints with the default three walls and 15% infill. It weighs 16.34 g, down from 26.07 g, and is steadier: the tip angle rises from 34.5° to 38.8°.
+
+**Accepted deviations from the first ruling (all approved by Opus):**
+- **Anti-glare panel.** It ends at No. 1's outer corner rather than at x 14.0: running it on under No. 2 would have broken the 0.55 mm porcelain frame.
+- **Belly door.** The outline ends at x 19.0, because the nose-gear well starts at x 19.635.
+- **No. 1 pane.** The centre post is a parallel 0.60 mm No. 1/No. 2 post. No. 1's outer edge leans from |y| 2.75 at the sill to 2.20 at the head; a 2.35 mm head gave a post only 34.9° from horizontal.
+- **Windshield stations.** No. 2's aft edge sits at x 14.8 and No. 3 at x 15.35–16.2, so that both stay four-sided.
+- **Frame and stand pivot.** The anti-glare frame is set at 0.62 mm in plan, which gives a true 3D gap of 0.62 mm. The panes and the anti-glare panel are cut vertically, so plan clearance equals 3D clearance. The stand pivot moved to x 96.86, so the deposited aircraft CG sits on the post axis.
+
+### Final digital evidence (candidate 15)
+
+- **Assembly:**
+  - 22 swept paths and 18 sectioned fits;
+  - all 18 tires at z = 0.000;
+  - the nearest hardware to the stand is 1.00 mm away; the neck clears the belly by 0.67 mm.
+- **G-code:**
+  - 72/81 window regions, all four fans with 12 vane clusters, 18 dark tire walls and 18/18 gear features;
+  - wall crossings at the wing tongue (3), pylon necks (2 each), main oleo (3), nose oleo (4) and stand neck (6).
+- **Flight deck:**
+  - the 0.60 mm and 0.55 mm mullions print porcelain walls on 13 and 21 layers;
+  - the 0.62 mm anti-glare frame prints at least 13 porcelain wall segments on both seam layers;
+  - the glazing inlays are at least 0.50 mm deep along the skin normal.
+- **Negative controls.** The gear features, cockpit mullions and anti-glare frames each fail when their own paths are removed. Each post fails when narrowed to 0.40 mm.
+- **Groove gate.** 363 of 363 gated probes pass. It excludes 418 of 781, including the belly nose-gear door outline, which faces sideways on the bed. Those lines exist in the mesh but are **not proven to survive slicing**.
+- **Stand.** Aircraft CG 0.014 mm from the post axis; base margin 45.99 mm; tip angle 38.8°; neck stress estimate 0.17 MPa.
+- **Slice.** 17 h 10 m 35 s and 241.33 g over three plates. 3MF SHA-256: `48726963c48f6e24928996518daa3e47089aa87130bfc39331e5a3166fde0709`.
+
+**First-print checks (from the final ruling):**
+- The stand base's unloaded edge lifts no more than 0.3 mm.
+- The 0.32 mm centre half-posts and the 0.55 mm No. 2/No. 3 mullions print without gaps.
+
+Nothing has been physically printed.
+
+## Superseded: high-detail rebuild (candidates 13 and 14)
 
 The user rejected candidate 12 (`456617d`) as "very basic" and asked for "the level of detail that it looks like a real plane and not a toy", displayed on a one-legged takeoff stand. A new comparison with the film stills overturned candidate 12's "no passenger windows" decision: a *Die Hard 2* still shows a continuous main-deck window row in the dark band. Candidate 13 therefore rebuilt the aircraft with the following detail:
 - **Body:** main-deck windows (72 port, 81 starboard); engraved passenger, cargo and bulk door outlines; the radome seam and tail-cone joint.

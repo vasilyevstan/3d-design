@@ -2,10 +2,14 @@
 
 ![The four-color 747 climbing on its one-legged takeoff stand](views/cover.png)
 
-This is the **getaway aircraft from *Die Hard 2***: Evergreen's 747-121(A/SF) N473EV, with a short upper deck. It is shown just after lift-off: 15° nose-up, gear down, on a one-legged pedestal stand. The model has the following detail:
+This is the **getaway aircraft from *Die Hard 2***: Evergreen's 747-121(A/SF) N473EV, with a short upper deck. It is shown just after lift-off: 15° nose-up, gear down, on a minimal one-legged stand. The model has the following detail:
+- **Nose and flight deck:**
+  - a smooth, seamless radome that runs into a fuller nose hump;
+  - a wraparound No. 1 windshield on each side, meeting at a 0.64 mm centre post, followed by No. 2 and No. 3 side panes in porcelain frames;
+  - a dark anti-glare panel that dips to a point on the centreline and rises outboard in a U under the windshield.
 - **Windows:** a continuous main-deck window row in the dark band. There are 72 windows on the port side, where the main-deck cargo door interrupts the row, and 81 on the starboard side. The row continues over the wing root, as on the aircraft.
-- **Doors:** five engraved passenger-door outlines per side, the port cargo-door outline, starboard lower cargo doors and a bulk cargo door.
-- **Surface lines:** the radome seam, tail-cone joint, wing control-surface breaks and the rudder split.
+- **Doors:** five engraved passenger-door outlines per side, the port cargo-door outline, starboard lower cargo doors, a bulk cargo door and the forward nose-gear door outline on the belly.
+- **Surface lines:** the tail-cone joint, wing control-surface breaks and the rudder split.
 - **Wings:** four flap-track canoes per wing.
 - **Engines:** four JT9D-style nacelles. Each has an alloy inlet lip, a thrust-reverser seam, a fan-nozzle step, an exposed core cowl and an exhaust plug. Each also has a separate dark fan insert with an alloy spinner and 12 swept vane reliefs.
 - **Landing gear (scaled 1:353 and thickened locally so it can print):**
@@ -21,8 +25,8 @@ This is the **getaway aircraft from *Die Hard 2***: Evergreen's 747-121(A/SF) N4
 | --- | ---: |
 | Aircraft length / span / height above tire plane | 200.0 / 168.80 / 54.30 mm |
 | Approximate scale | 1:353 (2.8304 mm per metre) |
-| Stand base / post height / pitch | 100 × 88 mm oval / 75 mm / 15° |
-| Displayed on stand (length / span / height) | 202.5 / 168.8 / 121.3 mm |
+| Stand base / post height / pitch | 124 × 92 × 1.4 mm ellipse / 60 mm / 15° |
+| Displayed on stand (length / span / height) | 202.5 / 168.8 / 103.0 mm |
 
 ## Close-ups
 
@@ -46,7 +50,7 @@ Other views: [profile](views/profile.png) · [plan](views/plan.png) · [front](v
 The nose axle is 21.94 mm behind the radome, and the fin rises above the crown at 149.8 mm.
 
 **Livery.** It follows same-airframe photographs and film stills, with the titles removed for the film:
-- a dark upper band carrying the main-deck windows, a white cheatline and a green lower band, all continuous across the radome, over a white belly;
+- a dark upper band carrying the main-deck windows, a white cheatline and a green lower band, all continuous across the radome, over a white belly. The bands run level along the forward fuselage (dark 15.30–17.75 mm, white 14.60–15.30 mm, green 12.30–14.60 mm above the tire plane) and only sweep up towards the tail aft of x ≈ 166 mm;
 - a dark anti-glare panel under a wraparound windshield;
 - three upper-deck lights per side;
 - on the fin, two dark and two green diagonal stripes and a text-free dark ring.
@@ -72,24 +76,25 @@ Use the **P2S, 0.4 mm nozzle, Textured PEI plate, Bambu PLA Basic** presets. The
 Some objects override these:
 - **Gear:** 100% infill, build-plate-only supports and overhang-wall detection off (see [REVIEW.md](REVIEW.md#gear-slicing-fix)).
 - **Engine bodies:** a 2 mm outer brim.
-- **Stand:** four walls and 35% infill.
+
+The stand uses the project defaults (three walls, 15% infill), which keeps it light.
 
 Do not scale individual objects, auto-arrange, or flatten the colored volumes independently.
 
 | AMS slot | Filament in project | Where it goes | Spool use, all plates |
 | --- | --- | --- | ---: |
-| 1 | Porcelain / warm white `#F3F1E9` | Fuselage, white belly, cheatline, frames, fin, engine cowls | 87.37 g |
-| 2 | Evergreen green `#267156` | Lower fuselage band, two fin stripes | 35.75 g |
+| 1 | Porcelain / warm white `#F3F1E9` | Fuselage, white belly, cheatline, frames, fin, engine cowls | 86.60 g |
+| 2 | Evergreen green `#267156` | Lower fuselage band, two fin stripes | 37.11 g |
 | 3 | Alloy / light gray `#A6ACB0` | Main-deck windows, wings, canoes, inlet lips, cores, spinners, gear structure, hubs, keys | 70.78 g |
-| 4 | Blue black `#243542` | Glazing, upper band, anti-glare panel, fin stripes and ring, fans, exhaust, tires, stand | 56.38 g |
+| 4 | Blue black `#243542` | Glazing, upper band, anti-glare panel, fin stripes and ring, fans, exhaust, tires, stand | 46.84 g |
 
 | Plate | Named objects and orientation | Estimated time | Filament incl. purge and tower |
 | --- | --- | ---: | ---: |
-| 1 | `Fuselage_L`, `Fuselage_R`. Glue faces down; tailplanes, fin and inner wing roots are integral | 10 h 57 m 54 s | 156.32 g |
+| 1 | `Fuselage_L`, `Fuselage_R`. Glue faces down; tailplanes, fin and inner wing roots are integral | 11 h 02 m 11 s | 157.10 g |
 | 2 | 20 objects:<br>• `Wing_L`, `Wing_R` lie on the lower wing land.<br>• `Wing_L_Canoes`, `Wing_R_Canoes` lie mounting face down.<br>• The four `Engine_*` bodies stand intake-down on a brim.<br>• The four `Engine_*_Fan` inserts lie blades up.<br>• The five `Gear_*` lie on their side.<br>• `Dowel_Front`, `Dowel_Middle`, `Dowel_Aft` | 5 h 01 m 57 s | 67.89 g |
-| 3 | `Stand`, upright with the base on the bed | 2 h 19 m 02 s | 26.07 g |
+| 3 | `Stand`, upright with the base on the bed | 1 h 06 m 27 s | 16.34 g |
 
-Total slicer estimate: **18 h 18 m 53 s and 250.28 g from the spools**. Deposited parts are about **56.56 g for the aircraft and 26.07 g for the stand**. Most of the difference is the 29.95 g prime tower and purge. Leave some filament beyond the estimates.
+Total slicer estimate: **17 h 10 m 35 s and 241.33 g from the spools**. Deposited parts are about **57.33 g for the aircraft and 16.34 g for the stand**. The difference is purge and the 29.95 g prime tower. Leave some filament beyond the estimates.
 
 Print the plates separately. Before sending each plate, check the four slot mappings and that the bed is clear.
 
@@ -122,23 +127,32 @@ All of these checks are on the exported meshes and the sliced G-code. None of th
 - **Assembly sweep.**
   - The 22 nominal assembly motions were swept in the order above, in steps of at most 0.12 mm. Each sweep stops 0.035 mm before the intended contact.
   - The 18 keyed joints were also sectioned with +0.08 mm on each key and −0.08 mm on each socket.
-  - Sampled G-code clearance is 0.20–0.22 mm per side at the structural keys. The canoe keys and fan seats sample wider, at 0.35–0.60 mm.
+  - Sampled G-code clearance is 0.20–0.22 mm per side at the structural keys and the stand peg. The canoe keys and fan seats sample wider, at 0.35–0.60 mm.
   - All 18 tire contacts lie on z = 0.
-  - The nearest gear, engine or wing to the stand is 0.87 mm; the stand neck clears the belly by 0.69 mm.
+  - The nearest gear, engine or wing to the stand is 1.00 mm; the stand neck clears the belly by 0.67 mm.
 - **Details in the G-code.**
   - 72 and 81 separate alloy window regions survive in the port and starboard halves.
   - All four fans keep 12 separate vane clusters on consecutive layers.
   - There are 18 distinct dark tire regions.
-- **Gear detail.** Each feature is checked in the G-code: torque-link arms on all five gears, side-brace rods and door keels on all four main gears. Coverage is 100% each; the nose links span 4 layers. A negative control removes each feature's own paths, and every feature then fails as it should.
+- **Flight deck.**
+  - Each half keeps its 0.32 mm half of the centre post on every glazing layer.
+  - The No. 1/No. 2 post is 0.60 mm wide (52–53 porcelain wall segments over 13 layers per half). The No. 2/No. 3 mullion is 0.55 mm (132–142 segments over 21 layers).
+  - The porcelain frame between the anti-glare panel and the windshield is 0.62 mm, and its true 3D gap to every pane is 0.619 mm. At least 13 porcelain wall segments print in it on each of the 2 layers beside the seam.
+  - The dark glazing inlays are at least 0.66 / 0.54 / 0.50 mm deep along the skin normal (No. 1 / No. 2 / No. 3).
+  - The posts are checked in 3D, not only in plan. A control narrows each post to 0.40 mm, and the gate then fails.
+- **Gear detail.** Each feature is checked in the G-code: torque-link arms on all five gears, side-brace rods and door keels on all four main gears. Coverage is 100% each; the nose links span 4 layers.
+- **Negative control.** `--suppress-gear-features` removes the paths of the 18 gear features, the 4 cockpit mullions and the 2 anti-glare frames; every one of them then fails, as it should.
 - **Engraved lines.**
-  - 348 of 348 gated groove probes have walls inside the groove.
-  - The gate covers only probes facing up on the bed (normal z ≥ 0.98) and at least 0.2 mm deep. That excludes 469 of 817 probes: lines on curved or steep skin, those on the centre seam, the shallow elevator hinges and the upper-deck door outline.
-  - Those excluded lines are present in the mesh but are **not proven to survive slicing**.
+  - 363 of 363 gated groove probes have walls inside the groove.
+  - The gate covers only probes facing up on the bed (normal z ≥ 0.98) and at least 0.2 mm deep. That excludes 418 of 781 probes: 358 on curved or steep skin, 48 on the centre seam and 12 shallow elevator-hinge probes.
+  - The excluded probes include most door outlines, the upper-deck door outline, the belly nose-gear door outline and the elevator hinges. Those lines are present in the mesh but are **not proven to survive slicing**.
 - **Stand.**
-  - Deposited aircraft CG sits 0.049 mm from the post axis.
-  - The base-edge margin is 43.98 mm and the tip angle 34.5°.
-  - Static neck stress is about 0.16 MPa.
+  - Deposited aircraft CG sits 0.014 mm from the post axis.
+  - The base-edge margin is 45.99 mm and the tip angle 38.8°.
+  - Static neck stress is about 0.17 MPa.
   - These are estimates, not tests of adhesion, creep or knocks.
+
+**Check on your first print.** The thin 1.4 mm stand base must lie flat, with no more than 0.3 mm of lift at its unloaded edge. The 0.32 mm centre half-posts and the 0.55 mm No. 2/No. 3 mullions must print as unbroken white lines.
 
 Evidence: [assembly](data/assembly.json), [G-code paths and gates](data/paths.json), [per-object mass](data/mass.json), [plate estimates](data/times.json), [plate layout](data/layout.json), [geometry](data/geometry.json).
 
@@ -150,9 +164,9 @@ Evidence: [assembly](data/assembly.json), [G-code paths and gates](data/paths.js
 | [Boeing747-P2S.3mf](Boeing747-P2S.3mf) | Ready-to-open three-plate project, sliced; the preferred print input |
 | [stl/](stl/) | The 103 colored meshes in assembled aircraft coordinates (mm). They are not pre-oriented for the bed; use the 3MF to print |
 | [data/](data/) | Geometry, joints, plate transforms, slice times and masses, G-code gates, stand estimates and assembly evidence |
-| [views/](views/) / [REVIEW.md](REVIEW.md) | Original renders and the three-model challenge, defence and deliberation decisions |
+| [views/](views/) / [REVIEW.md](REVIEW.md) | Original renders and the multi-model challenge, defence and deliberation decisions |
 
-**Requirements.** Run from the repository root on macOS, with Blender 5.2, Bambu Studio (tested with 2.9.1.70) and Python 3 with NumPy, Shapely and Matplotlib. Use a fresh output directory, so no previous export is mistaken for a deliverable. Every Blender command below runs a **separate background process** and does not touch an open scene.
+**Requirements.** Run from the repository root on macOS, with Blender 5.2, Bambu Studio (tested with 2.9.1.70) and Python 3 with NumPy, SciPy, Shapely and Matplotlib. Use a fresh output directory, so no previous export is mistaken for a deliverable. Every Blender command below runs a **separate background process** and does not touch an open scene.
 
 ```bash
 OUT="$(mktemp -d)"

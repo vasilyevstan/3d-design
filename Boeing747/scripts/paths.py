@@ -8,6 +8,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import numpy as np
+from scipy.spatial import cKDTree
 
 
 out=Path(sys.argv[1])
@@ -150,10 +151,42 @@ for group in ("Fuselage_L","Fuselage_R"):
             raise ValueError(f"{group} has {actual} {feature} bodies; expected {count}")
 mullions={}
 panel_gaps={}
+def edge_samples(tris,step=.02):
+    # Points every <=0.02 mm along every triangle edge: the closest approach of
+    # two neighbouring panes lies on their rims and side walls.
+    out=[]
+    for a,b in ((0,1),(1,2),(2,0)):
+        p,q=tris[:,a].astype(float),tris[:,b].astype(float)
+        n=int(np.ceil(np.linalg.norm(q-p,axis=1).max()/step))+1
+        t=np.linspace(0,1,n)[None,:,None]
+        out.append((p[:,None]+(q-p)[:,None]*t).reshape(-1,3))
+    return np.unique(np.vstack(out).round(4),axis=0)
+pane_points={}
+glare_points={}
+for group in ("Fuselage_L","Fuselage_R"):
+    for part in geo["parts"][group]:
+        if part.get("feature")=="Flight deck glazing" and part["slot"]==4:
+            pane_points.setdefault(group,[]).append(
+                edge_samples(np.fromfile(out/"stl"/part["stl"],dtype,offset=84)["v"]))
+        elif part.get("feature")=="Anti-glare panel" and part["slot"]==4:
+            glare_points[group]=edge_samples(np.fromfile(out/"stl"/part["stl"],dtype,offset=84)["v"])
+def clearance(a,b):
+    d,i=cKDTree(b).query(a)
+    k=int(d.argmin())
+    return float(d[k]),a[k]-b[i[k]]
+controls=[]
+def narrowing_control(name,a,b,gap,floor):
+    # Negative control: the same 3D gate must reject this post narrowed to 0.40 mm.
+    _,v=clearance(a,b)
+    if clearance(a,b+v/np.linalg.norm(v)*(gap-.40))[0]>=floor:
+        raise ValueError(f"{name}: 3D clearance gate passes a 0.40 mm post")
+    controls.append(name)
+strips={}
 for group in ("Fuselage_L","Fuselage_R"):
     panes=sorted((d for d in glazing.values()
                   if d["group"]==group and d["feature"]=="Flight deck glazing"),
                  key=lambda d:d["bounds_mm"][0])
+    clouds=sorted(pane_points[group],key=lambda p:p[:,0].min())
     panel=next(d for d in glazing.values()
                if d["group"]==group and d["feature"]=="Anti-glare panel")
     pc,wc=panel["center_bounds_mm"],panes[0]["center_bounds_mm"]
@@ -164,16 +197,32 @@ for group in ("Fuselage_L","Fuselage_R"):
     panel_gaps[group]=dict(group=group,gap_mm=gap,x=[pc[1],wc[0]],
                            z=[min(pc[3],wc[2])-.3,max(pc[3],wc[2])+.3],
                            segments=0,layers=set())
-    for i,(a,b) in enumerate(zip(panes,panes[1:]),1):
-        gap=b["bounds_mm"][0]-a["bounds_mm"][1]
+    for i,((a,b),(ca,cb)) in enumerate(zip(zip(panes,panes[1:]),zip(clouds,clouds[1:])),1):
+        # Leaning posts overlap in x, so the post is the panes' true 3D clearance.
+        ta,tb=cKDTree(ca),cKDTree(cb)
+        gap=clearance(ca,cb)[0]
         if gap<.50:
             raise ValueError(f"{group} cockpit mullion is too narrow in the mesh: {gap:.3f} mm")
         key=f"{group}:cockpit-mullion:{i}"
-        mullions[key]=dict(group=group,mesh_gap_mm=gap,
-                           x=[a["bounds_mm"][1],b["bounds_mm"][0]],
-                           z=[max(a["bounds_mm"][2],b["bounds_mm"][2]),
-                              min(a["bounds_mm"][3],b["bounds_mm"][3])],
+        narrowing_control(key,ca,cb,gap,.50)
+        lo=np.minimum(ca.min(axis=0),cb.min(axis=0))
+        hi=np.maximum(ca.max(axis=0),cb.max(axis=0))
+        mullions[key]=dict(group=group,mesh_gap_mm=gap,trees=(ta,tb),reach=gap+.25,lo=lo,hi=hi,
                            segments=0,layers=set())
+    # Porcelain frame round the anti-glare panel: >=0.55 mm to every pane, and
+    # the strip beside the seam (|y| < 0.6) >=0.50 mm to No. 1.
+    ag,no1=glare_points[group],clouds[0]
+    seam=np.abs(ag[:,1])<.6
+    frame=min(clearance(ag[~seam],c)[0] for c in clouds)
+    strip=clearance(ag[seam],no1)[0]
+    if frame<.55 or strip<.50:
+        raise ValueError(f"{group} anti-glare frame is too narrow in the mesh: "
+                         f"{frame:.3f} mm off the seam, {strip:.3f} mm beside it")
+    narrowing_control(f"{group}:anti-glare strip",ag[seam],no1,strip,.50)
+    reach=strip+.25
+    strips[group]=dict(frame_mm=frame,mesh_gap_mm=strip,trees=(cKDTree(ag),cKDTree(no1)),reach=reach,
+                       lo=np.maximum(ag.min(axis=0),no1.min(axis=0))-reach,
+                       hi=np.minimum(ag.max(axis=0),no1.max(axis=0))+reach,layers={})
 for group in ("Fuselage_L","Fuselage_R"):
     for part in geo["parts"][group]:
         if part["slot"] not in (3,4) or part["volume_mm3"]>400:
@@ -311,7 +360,7 @@ for group,feature,tool,z,w,x,y,X,Y,e in paths():
                 detail["segments"]+=1
                 detail["layers"].add(round(z,3))
                 detail["max_line_width_mm"]=max(detail["max_line_width_mm"],w)
-                if detail["feature"]=="Anti-glare panel":
+                if detail["feature"] in ("Anti-glare panel","Flight deck glazing"):
                     distance=abs((p0[1]+p1[1])/2)
                     prior=detail["centerline_min_abs_y_mm"]
                     detail["centerline_min_abs_y_mm"]=distance if prior is None else min(prior,distance)
@@ -320,11 +369,17 @@ for group,feature,tool,z,w,x,y,X,Y,e in paths():
                         detail["centerline_layers"].add(round(z,3))
         if group in ("Fuselage_L","Fuselage_R") and tool==1 and \
                 feature in ("Outer wall","Overhang wall"):
+            mid=(p0+p1)/2
+            # The negative-control run drops these porcelain paths (below).
             for gap in mullions.values():
-                if gap["group"]==group and gap["x"][0]+.04<=mx<=gap["x"][1]-.04 and \
-                        gap["z"][0]+.04<=mz<=gap["z"][1]-.04:
+                if not SUPPRESS and gap["group"]==group and (gap["lo"]<=mid).all() and (mid<=gap["hi"]).all() and \
+                        all(t.query(mid)[0]<=gap["reach"] for t in gap["trees"]):
                     gap["segments"]+=1
                     gap["layers"].add(round(z,3))
+            st=strips[group]
+            if not SUPPRESS and abs(mid[1])<.6 and (st["lo"]<=mid).all() and (mid<=st["hi"]).all() and \
+                    all(t.query(mid)[0]<=st["reach"] for t in st["trees"]):
+                st["layers"][round(z,3)]=st["layers"].get(round(z,3),0)+1
             gap=panel_gaps[group]
             if gap["x"][0]+.04<=mx<=gap["x"][1]-.04 and \
                     gap["z"][0]+.04<=mz<=gap["z"][1]-.04:
@@ -366,6 +421,17 @@ def inside(poly,pts):
     return hit
 
 
+def mullion_ok(record):
+    return record["segments"]>=2 and len(record["layers"])>=2
+def strip_need(group):
+    # Every layer on which both the anti-glare panel and No. 1 print beside the seam.
+    ag=next(d for d in glazing.values() if d["group"]==group and d["feature"]=="Anti-glare panel")
+    no1=min((d for d in glazing.values() if d["group"]==group and d["feature"]=="Flight deck glazing"),
+            key=lambda d:d["bounds_mm"][0])
+    return sorted(ag["centerline_layers"]&no1["centerline_layers"])
+def strip_ok(group):
+    need=strip_need(group)
+    return bool(need) and all(strips[group]["layers"].get(z,0)>=2 for z in need)
 gear_report=[]
 for f in gear_feats:
     rows={}
@@ -405,7 +471,12 @@ if SUPPRESS:
         print("SUPPRESSED:",r["group"],r["feature"],r["coverage"],len(r["layers"]),"layers")
     if alive or not gear_report:
         raise ValueError(f"Gear feature gate passes with the feature's own paths removed: {alive}")
-    print(f"NEGATIVE CONTROL OK: all {len(gear_report)} gear features fail when their own paths are removed")
+    alive=[k for k,r in mullions.items() if mullion_ok(r)]+[g for g in strips if strip_ok(g)]
+    if alive or not mullions or not strips:
+        raise ValueError(f"Cockpit post gate passes with its porcelain paths removed: {alive}")
+    print(f"NEGATIVE CONTROL OK: all {len(gear_report)} gear features, {len(mullions)} cockpit mullions and "
+          f"{len(strips)} anti-glare strips fail when their own paths are removed; "
+          f"{len(controls)} posts narrowed to 0.40 mm fail the 3D gate")
     sys.exit(0)
 weak=[r for r in gear_report if r["coverage"]<.6 or not r["samples"] or
       (r["group"]=="Gear_Nose" and len(r["layers"])<4)]
@@ -496,9 +567,18 @@ detail["grooves"]=[dict(feature=f,group=g,probes=len(v),with_walls=sum(v)) for (
 weak=[d for d in detail["grooves"] if d["with_walls"]<max(1,.6*d["probes"])]
 if weak:
     raise ValueError(f"Engraved lines without groove walls in G-code: {weak}")
+strip_report={}
+for group,st in strips.items():
+    need=strip_need(group)
+    if not strip_ok(group):
+        raise ValueError(f"{group} anti-glare strip lacks porcelain walls on a layer: "
+                         f"need {need}, have {st['layers']}")
+    strip_report[group]=dict(frame_mm=round(st["frame_mm"],3),mesh_gap_mm=round(st["mesh_gap_mm"],3),
+                             layers=len(need),min_porcelain_wall_segments=min(st["layers"][z] for z in need))
 glazing_report={}
 for group in ("Fuselage_L","Fuselage_R"):
-    glazing_report[group]={}
+    glazing_report[group]={"anti_glare_strip":strip_report[group],"negative_controls_3d":
+                           [c for c in controls if c.startswith(group)]}
     for feature in ("Flight deck glazing","Upper deck light","Anti-glare panel",
                     "White cheatline","Dark upper band","Fin stripe","Fin ring"):
         parts=sorted((d for d in glazing.values()
@@ -526,11 +606,11 @@ for group in ("Fuselage_L","Fuselage_R"):
         if feature=="Flight deck glazing":
             gaps=[]
             for a,b in zip(parts,parts[1:]):
-                gap=b["bounds_mm"][0]-a["bounds_mm"][1]
                 record=mullions[f"{group}:cockpit-mullion:{len(gaps)+1}"]
-                if record["segments"]<2 or len(record["layers"])<2:
-                    raise ValueError(f"{group} cockpit mullion has no continuous porcelain toolpath: {record}")
-                gaps.append(dict(mesh_gap_mm=round(gap,3),
+                if not mullion_ok(record):
+                    raise ValueError(f"{group} cockpit mullion has no continuous porcelain toolpath: "
+                                     f"{record['mesh_gap_mm']:.3f} mm, {record['segments']} segments")
+                gaps.append(dict(mesh_gap_mm=round(record["mesh_gap_mm"],3),
                                  porcelain_wall_segments=record["segments"],
                                  layers=len(record["layers"])))
             glazing_report[group]["cockpit_mullions"]=gaps
@@ -573,8 +653,10 @@ if "Stand" in moments and stand:
     # Solid round neck; bending from the CG offset plus 2 mm placement uncertainty.
     r=stand["neck_radius_mm"]
     stress=force/(math.pi*r*r)+force*(offset+2)*r/(math.pi*r**4/4)
-    if offset>2 or margin<25 or math.degrees(math.atan2(margin,height))<25:
-        raise ValueError(f"Stand balance: CG {offset:.2f} mm off the post axis, base margin {margin:.1f} mm")
+    tip=math.degrees(math.atan2(margin,height))
+    if offset>.5 or margin<25 or tip<35 or mass["Stand"]["total_g"]>18:
+        raise ValueError(f"Stand: CG {offset:.2f} mm off the post axis, base margin {margin:.1f} mm, "
+                         f"tip {tip:.1f} deg, {mass['Stand']['total_g']} g")
     metrics=dict(aircraft_g=round(grams,2),stand_g=mass["Stand"]["total_g"],pitch_deg=stand["pitch_deg"],
                  aircraft_cg_mm=cp.round(3).tolist(),combined_cg_mm=cs.round(3).tolist(),
                  aircraft_cg_offset_from_post_axis_mm=round(offset,3),
