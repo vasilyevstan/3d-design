@@ -1,0 +1,1771 @@
+{
+  "target": "vehicle",
+  "archive_sha256": "ce22820ec8f76fcd61087bd3969801741e04e4803eeb3fc5c63188e9afd0886a",
+  "studio_version": "02.09.01.70",
+  "settings": {
+    "printer_settings_id": "Bambu Lab P2S 0.4 nozzle",
+    "print_settings_id": "0.12mm High Quality @BBL P2S",
+    "nozzle_diameter": [
+      "0.4"
+    ],
+    "layer_height": "0.12",
+    "curr_bed_type": "Textured PEI Plate",
+    "filament_colour": [
+      "#11251C",
+      "#171717",
+      "#B9BEC2",
+      "#AF202B"
+    ],
+    "filament_settings_id": [
+      "Bambu PLA Basic @BBL P2S",
+      "Bambu PLA Basic @BBL P2S",
+      "Bambu PLA Basic @BBL P2S",
+      "Bambu PLA Basic @BBL P2S"
+    ],
+    "enable_prime_tower": "1",
+    "enable_support": "1",
+    "support_type": "normal(manual)",
+    "support_on_build_plate_only": "1"
+  },
+  "bounds_order": "xmin,ymin,zmin,xmax,ymax,zmax; deposited extents are model extrusion centreline endpoints",
+  "geometry": {
+    "volumes": 30,
+    "triangles": 276214,
+    "source_groups": [
+      "L_front_door",
+      "L_front_wheel",
+      "L_rear_door",
+      "L_rear_wheel",
+      "R_front_door",
+      "R_front_wheel",
+      "R_rear_door",
+      "R_rear_wheel",
+      "bonnet",
+      "boot",
+      "fixed"
+    ],
+    "assembled_xyz_mm": [
+      -75.0,
+      -31.4,
+      0.0,
+      75.0,
+      31.4,
+      45.21912
+    ],
+    "archive_plate_xyz_mm": [
+      53.0,
+      133.60001,
+      0.0,
+      203.0,
+      196.39999,
+      45.21913
+    ],
+    "max_registration_error_mm": 1.61e-05
+  },
+  "groups": [
+    {
+      "group": "Scorpio vehicle",
+      "parts": [
+        {
+          "source_group": "L_front_door",
+          "file": "stl/L_front_door--green.stl",
+          "slot": 1,
+          "bounds": [
+            -31.649999618530273,
+            -27.74272918701172,
+            7.199999809265137,
+            4.638286590576172,
+            -24.796310424804688,
+            31.407028198242188
+          ],
+          "faces": 2684,
+          "sha256": "e9cf95bc1f08a36a4d4c94626f28585bb5f3aeb78ebb5868575c2522567cfd84"
+        },
+        {
+          "source_group": "L_rear_door",
+          "file": "stl/L_rear_door--green.stl",
+          "slot": 1,
+          "bounds": [
+            5.199999809265137,
+            -27.743024826049805,
+            7.199999809265137,
+            38.599998474121094,
+            -24.812889099121094,
+            32.23599624633789
+          ],
+          "faces": 4196,
+          "sha256": "ab2dfdc69d9596416be76355d3adcb157dccfa8482379711042561653360a07a"
+        },
+        {
+          "source_group": "R_front_door",
+          "file": "stl/R_front_door--green.stl",
+          "slot": 1,
+          "bounds": [
+            -31.649999618530273,
+            24.796310424804688,
+            7.199999809265137,
+            4.638286590576172,
+            27.74272918701172,
+            31.407028198242188
+          ],
+          "faces": 2684,
+          "sha256": "845be64d427cf9d00c4d17d2035954a02777e99f799b3336a22c2b3ce357dd18"
+        },
+        {
+          "source_group": "R_rear_door",
+          "file": "stl/R_rear_door--green.stl",
+          "slot": 1,
+          "bounds": [
+            5.199999809265137,
+            24.812889099121094,
+            7.199999809265137,
+            38.599998474121094,
+            27.743024826049805,
+            32.236000061035156
+          ],
+          "faces": 4196,
+          "sha256": "58b412c2dff55b68ef5c735952559a81f81e3448003e2b7f8532d63201e64f08"
+        },
+        {
+          "source_group": "bonnet",
+          "file": "stl/bonnet--green.stl",
+          "slot": 1,
+          "bounds": [
+            -72.0999984741211,
+            -24.386898040771484,
+            22.939178466796875,
+            -34.29999923706055,
+            24.386898040771484,
+            30.985013961791992
+          ],
+          "faces": 16040,
+          "sha256": "6b940d00c083cbb7481a6552c7204a7237498483fa88b46a34695d8a29cde0f4"
+        },
+        {
+          "source_group": "boot",
+          "file": "stl/boot--green.stl",
+          "slot": 1,
+          "bounds": [
+            51.0,
+            -20.799999237060547,
+            19.600000381469727,
+            73.37384796142578,
+            20.799999237060547,
+            32.19621276855469
+          ],
+          "faces": 12140,
+          "sha256": "f6cea969b35c6fc963fcfca387b30512c8a7e9aa81ff0a6b5159d2d18f3cfb9b"
+        },
+        {
+          "source_group": "fixed",
+          "file": "stl/fixed--green.stl",
+          "slot": 1,
+          "bounds": [
+            -74.46110534667969,
+            -27.84848976135254,
+            4.599999904632568,
+            74.56111145019531,
+            27.848487854003906,
+            45.21912384033203
+          ],
+          "faces": 68842,
+          "sha256": "04606a1803502cc995d0913de0a164a45becccaf16816891d6693da00107f929",
+          "repeated_vertex_facets": 4
+        },
+        {
+          "source_group": "L_front_door",
+          "file": "stl/L_front_door--black.stl",
+          "slot": 2,
+          "bounds": [
+            -32.3476676940918,
+            -31.399999618530273,
+            8.5,
+            4.300000190734863,
+            -21.457059860229492,
+            44.12724304199219
+          ],
+          "faces": 5912,
+          "sha256": "0e0820cd28c4cb3fc895b6bfab054695e0b7b00290b5572777ed4667118c785f"
+        },
+        {
+          "source_group": "L_front_wheel",
+          "file": "stl/L_front_wheel--black.stl",
+          "slot": 2,
+          "bounds": [
+            -56.220001220703125,
+            -26.5,
+            0.0,
+            -36.779998779296875,
+            -20.729999542236328,
+            19.31999969482422
+          ],
+          "faces": 3456,
+          "sha256": "c05dec788cc55db28e2edf78cbb66e3da85910c35b40997edd2b78e9c9d0a1bb"
+        },
+        {
+          "source_group": "L_rear_door",
+          "file": "stl/L_rear_door--black.stl",
+          "slot": 2,
+          "bounds": [
+            4.5023322105407715,
+            -28.049781799316406,
+            8.5,
+            38.57518768310547,
+            -21.472217559814453,
+            44.068931579589844
+          ],
+          "faces": 4952,
+          "sha256": "d6aa5717d9ba3a934a91efb49b775e953fb35f080fb587ea17dbf16f083cb2a8"
+        },
+        {
+          "source_group": "L_rear_wheel",
+          "file": "stl/L_rear_wheel--black.stl",
+          "slot": 2,
+          "bounds": [
+            31.079999923706055,
+            -26.5,
+            0.0,
+            50.52000045776367,
+            -20.729999542236328,
+            19.31999969482422
+          ],
+          "faces": 3456,
+          "sha256": "2a33c9d11dc1d7b2023f4d1a7810898329c018b06b92b1a77f6a20b1725feec5"
+        },
+        {
+          "source_group": "R_front_door",
+          "file": "stl/R_front_door--black.stl",
+          "slot": 2,
+          "bounds": [
+            -32.3476676940918,
+            21.457059860229492,
+            8.5,
+            4.300000190734863,
+            31.399999618530273,
+            44.12724685668945
+          ],
+          "faces": 5912,
+          "sha256": "486855c32a40ba96e31de2db78f2c3df8cf24e4879fd95850bd915e61f0e7384"
+        },
+        {
+          "source_group": "R_front_wheel",
+          "file": "stl/R_front_wheel--black.stl",
+          "slot": 2,
+          "bounds": [
+            -56.220001220703125,
+            20.729999542236328,
+            0.0,
+            -36.779998779296875,
+            26.5,
+            19.31999969482422
+          ],
+          "faces": 3456,
+          "sha256": "a752e3f1e404dcded256446a3a5ca63c518ab698ee889f242ab51c1e9c40556c"
+        },
+        {
+          "source_group": "R_rear_door",
+          "file": "stl/R_rear_door--black.stl",
+          "slot": 2,
+          "bounds": [
+            4.5023322105407715,
+            21.472217559814453,
+            8.5,
+            38.575191497802734,
+            28.049781799316406,
+            44.068931579589844
+          ],
+          "faces": 4952,
+          "sha256": "3dca069a5a2c10d2f3055af1ec497805c4af06490e7939956a6b9c1120ece6cb"
+        },
+        {
+          "source_group": "R_rear_wheel",
+          "file": "stl/R_rear_wheel--black.stl",
+          "slot": 2,
+          "bounds": [
+            31.079999923706055,
+            20.729999542236328,
+            0.0,
+            50.52000045776367,
+            26.5,
+            19.31999969482422
+          ],
+          "faces": 3456,
+          "sha256": "8c2d038f5c4faaa9daa2e6ca3e24cb8831da578875b1f046cca652fe15a97c6d"
+        },
+        {
+          "source_group": "bonnet",
+          "file": "stl/bonnet--black.stl",
+          "slot": 2,
+          "bounds": [
+            -38.29999923706055,
+            -14.199999809265137,
+            24.760000228881836,
+            -31.139999389648438,
+            14.199999809265137,
+            29.18000030517578
+          ],
+          "faces": 2376,
+          "sha256": "943cb2029f4997ccafaf4249e949722386aee7035fc12d86252117720f8dc5cd"
+        },
+        {
+          "source_group": "boot",
+          "file": "stl/boot--black.stl",
+          "slot": 2,
+          "bounds": [
+            48.13999938964844,
+            -17.3541259765625,
+            20.0,
+            73.51905059814453,
+            17.3541259765625,
+            29.780000686645508
+          ],
+          "faces": 4612,
+          "sha256": "a67b963d7df10b6796d052dcaa398e92cc21d44e267487a8cf9714737a943c7a"
+        },
+        {
+          "source_group": "fixed",
+          "file": "stl/fixed--black.stl",
+          "slot": 2,
+          "bounds": [
+            -74.01587677001953,
+            -27.98977279663086,
+            4.599999904632568,
+            73.50404357910156,
+            27.98977279663086,
+            44.51491165161133
+          ],
+          "faces": 64820,
+          "sha256": "c420a99f257eab48f1b37bb45d0900e6a87aeaacbfc1ea5db96973925e043dd1",
+          "repeated_vertex_facets": 4
+        },
+        {
+          "source_group": "boot",
+          "file": "stl/boot--red.stl",
+          "slot": 4,
+          "bounds": [
+            71.492919921875,
+            -17.383777618408203,
+            20.0,
+            73.49127960205078,
+            17.383777618408203,
+            27.399999618530273
+          ],
+          "faces": 2448,
+          "sha256": "4f7d5d168cb36a85161a3e0743460a5cd37bfad3d3bc0f6b7a21b636d5ad2507"
+        },
+        {
+          "source_group": "fixed",
+          "file": "stl/fixed--red.stl",
+          "slot": 4,
+          "bounds": [
+            67.28687286376953,
+            -25.915237426757812,
+            20.0,
+            73.01455688476562,
+            25.91742706298828,
+            27.399999618530273
+          ],
+          "faces": 4684,
+          "sha256": "d844d99a41f1e061f8f25eec0442caf9697b48c3a032ff4be5a9f0c1df13d1a9"
+        },
+        {
+          "source_group": "L_front_door",
+          "file": "stl/L_front_door--silver.stl",
+          "slot": 3,
+          "bounds": [
+            -30.299999237060547,
+            -28.107885360717773,
+            16.200000762939453,
+            3.700000047683716,
+            -27.587120056152344,
+            16.700000762939453
+          ],
+          "faces": 1132,
+          "sha256": "69f57a840a49707e8bab36bc2fdfaef3f275caf980d523af2050983fbab7a1d8"
+        },
+        {
+          "source_group": "L_front_wheel",
+          "file": "stl/L_front_wheel--silver.stl",
+          "slot": 3,
+          "bounds": [
+            -53.029998779296875,
+            -26.59000015258789,
+            3.069999933242798,
+            -39.970001220703125,
+            -20.920000076293945,
+            16.1299991607666
+          ],
+          "faces": 4944,
+          "sha256": "051d62ee9f52e5bf3025ba9631ecb7f76609cb9503e7bd523dfa5ff6974b3e1f"
+        },
+        {
+          "source_group": "L_rear_door",
+          "file": "stl/L_rear_door--silver.stl",
+          "slot": 3,
+          "bounds": [
+            6.599999904632568,
+            -28.109682083129883,
+            16.200000762939453,
+            27.700000762939453,
+            -27.63111686706543,
+            16.700000762939453
+          ],
+          "faces": 812,
+          "sha256": "3e38da13d0fc6590fc1d7d7f202ec5134798e5c626c4ab080e4c50015ae2630f"
+        },
+        {
+          "source_group": "L_rear_wheel",
+          "file": "stl/L_rear_wheel--silver.stl",
+          "slot": 3,
+          "bounds": [
+            34.27000045776367,
+            -26.59000015258789,
+            3.069999933242798,
+            47.33000183105469,
+            -20.920000076293945,
+            16.1299991607666
+          ],
+          "faces": 4944,
+          "sha256": "427cde849948df79476480668a49c0edbc9f7634c9c954d443f175b1964c676c"
+        },
+        {
+          "source_group": "R_front_door",
+          "file": "stl/R_front_door--silver.stl",
+          "slot": 3,
+          "bounds": [
+            -30.299999237060547,
+            27.587120056152344,
+            16.200000762939453,
+            3.700000047683716,
+            28.107885360717773,
+            16.700000762939453
+          ],
+          "faces": 1132,
+          "sha256": "e52fe63df1b532f4a659c163c724266987bf3e198750273bc599972c09d4c62e"
+        },
+        {
+          "source_group": "R_front_wheel",
+          "file": "stl/R_front_wheel--silver.stl",
+          "slot": 3,
+          "bounds": [
+            -53.029998779296875,
+            20.920000076293945,
+            3.069999933242798,
+            -39.970001220703125,
+            26.59000015258789,
+            16.1299991607666
+          ],
+          "faces": 4944,
+          "sha256": "33dff306f30a0fa733e10a9431a418156e5ff9932e45d8e7a7221641f0f662fa"
+        },
+        {
+          "source_group": "R_rear_door",
+          "file": "stl/R_rear_door--silver.stl",
+          "slot": 3,
+          "bounds": [
+            6.599999904632568,
+            27.63111686706543,
+            16.200000762939453,
+            27.700000762939453,
+            28.109682083129883,
+            16.700000762939453
+          ],
+          "faces": 812,
+          "sha256": "7361ddf6be79ef7ff61073f0efaba58c968b1365ac739307d81bc57227cc7e75"
+        },
+        {
+          "source_group": "R_rear_wheel",
+          "file": "stl/R_rear_wheel--silver.stl",
+          "slot": 3,
+          "bounds": [
+            34.27000045776367,
+            20.920000076293945,
+            3.069999933242798,
+            47.33000183105469,
+            26.59000015258789,
+            16.1299991607666
+          ],
+          "faces": 4944,
+          "sha256": "b9fc9b57972ab43e3387b01635258a1ce44f86118c85d5c46d2f17955e2d12e4"
+        },
+        {
+          "source_group": "boot",
+          "file": "stl/boot--silver.stl",
+          "slot": 3,
+          "bounds": [
+            72.4810791015625,
+            -8.19871997833252,
+            21.5,
+            73.55830383300781,
+            8.198619842529297,
+            25.0
+          ],
+          "faces": 692,
+          "sha256": "dd518399b19925e9b6047a1aa03645bb5a84548a849bc7acd15fddb883a60b47"
+        },
+        {
+          "source_group": "fixed",
+          "file": "stl/fixed--silver.stl",
+          "slot": 3,
+          "bounds": [
+            -75.0,
+            -29.700000762939453,
+            0.0,
+            75.0,
+            29.700000762939453,
+            28.350000381469727
+          ],
+          "faces": 26592,
+          "sha256": "6a02f215ba74cabd07a4e727862177d01ae7b6106c5b4a4f7fed6fa5337262b7"
+        }
+      ],
+      "plate": 1,
+      "slot": 1,
+      "offset": [
+        128.0,
+        165.0,
+        -0.0
+      ],
+      "protected_world_mm": {
+        "bonnet_bay": [
+          -72.5,
+          -24.5,
+          9.2,
+          -21.5,
+          24.5,
+          40
+        ],
+        "cabin": [
+          -21.5,
+          -25,
+          8.4,
+          40.1,
+          25,
+          46
+        ],
+        "boot_bay": [
+          40.1,
+          -24.5,
+          10.6,
+          72.5,
+          24.5,
+          40
+        ],
+        "bonnet_shaft_-12": [
+          -36.35,
+          -16.3,
+          24.2,
+          -30.65,
+          -7.7,
+          29.8
+        ],
+        "bonnet_shaft_+12": [
+          -36.35,
+          7.7,
+          24.2,
+          -30.65,
+          16.3,
+          29.8
+        ],
+        "boot_shaft_-12": [
+          47.65,
+          -16.3,
+          24.8,
+          53.35,
+          -7.7,
+          30.400000000000002
+        ],
+        "boot_shaft_+12": [
+          47.65,
+          7.7,
+          24.8,
+          53.35,
+          16.3,
+          30.400000000000002
+        ],
+        "L_front_door": [
+          -33.0,
+          -27.75,
+          12,
+          -26.799999999999997,
+          -21.549999999999997,
+          22
+        ],
+        "L_rear_door": [
+          3.85,
+          -27.75,
+          12,
+          10.05,
+          -21.549999999999997,
+          22
+        ],
+        "L_front_wheel": [
+          -51.1,
+          -27.1,
+          5.0,
+          -41.9,
+          -20.1,
+          14.2
+        ],
+        "L_rear_wheel": [
+          36.199999999999996,
+          -27.1,
+          5.0,
+          45.4,
+          -20.1,
+          14.2
+        ],
+        "R_front_door": [
+          -33.0,
+          21.549999999999997,
+          12,
+          -26.799999999999997,
+          27.75,
+          22
+        ],
+        "R_rear_door": [
+          3.85,
+          21.549999999999997,
+          12,
+          10.05,
+          27.75,
+          22
+        ],
+        "R_front_wheel": [
+          -51.1,
+          20.1,
+          5.0,
+          -41.9,
+          27.1,
+          14.2
+        ],
+        "R_rear_wheel": [
+          36.199999999999996,
+          20.1,
+          5.0,
+          45.4,
+          27.1,
+          14.2
+        ]
+      },
+      "support_enforcers": {
+        "_enforce_engine_floor.stl": [
+          -75,
+          -13.6,
+          0,
+          -26,
+          13.6,
+          8.4
+        ],
+        "_enforce_cabin_floor.stl": [
+          -30,
+          -17.0,
+          0,
+          30,
+          17.0,
+          7.8
+        ],
+        "_enforce_boot_floor.stl": [
+          43,
+          -13.6,
+          0,
+          75,
+          13.6,
+          9.4
+        ],
+        "_enforce_nose_valance.stl": [
+          -75,
+          -27,
+          0,
+          -55.6,
+          27,
+          8.4
+        ],
+        "_enforce_tail_valance.stl": [
+          55.5,
+          -27,
+          0,
+          75,
+          27,
+          8.4
+        ],
+        "_enforce_left_rocker.stl": [
+          -31.5,
+          -27.5,
+          0,
+          31.7,
+          -17.8,
+          7.85
+        ],
+        "_enforce_left_mirror_tip.stl": [
+          -22,
+          -31.15,
+          26.4,
+          -19,
+          -29.45,
+          29.5
+        ],
+        "_enforce_right_rocker.stl": [
+          -31.5,
+          17.8,
+          0,
+          31.7,
+          27.5,
+          7.85
+        ],
+        "_enforce_right_mirror_tip.stl": [
+          -22,
+          29.45,
+          26.4,
+          -19,
+          31.15,
+          29.5
+        ]
+      }
+    }
+  ],
+  "plates": [
+    {
+      "plate": 1,
+      "estimated_seconds": 88058,
+      "spool_grams_by_slot": {
+        "1": 92.68,
+        "2": 110.5,
+        "3": 89.23,
+        "4": 10.68
+      },
+      "layers": 376,
+      "first_layer_mm": 0.2,
+      "top_layer_mm": 45.2,
+      "time_header": "1d 0h 20m 36s; total estimated time: 1d 0h 27m 38s",
+      "header_slots": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "objects": {
+        "Scorpio vehicle": {
+          "model_slots": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "deposited_xyz_mm": [
+            53.21,
+            133.81,
+            0.2,
+            202.79,
+            196.19,
+            45.2
+          ],
+          "deposited_xyz_by_slot": {
+            "2": [
+              54.198,
+              133.81,
+              0.2,
+              201.301,
+              196.19,
+              44.48
+            ],
+            "3": [
+              53.21,
+              135.51,
+              0.2,
+              202.79,
+              194.49,
+              28.04
+            ],
+            "1": [
+              53.749,
+              137.367,
+              4.76,
+              202.351,
+              192.635,
+              45.2
+            ],
+            "4": [
+              195.535,
+              139.3,
+              20.12,
+              201.292,
+              190.702,
+              27.44
+            ]
+          }
+        }
+      },
+      "support_moves": 13073,
+      "support_xyz_mm": [
+        50.803,
+        134.111,
+        0.2,
+        205.198,
+        195.89,
+        8.12
+      ],
+      "support_audit": {
+        "bearing_core_witnesses": {
+          "method": "Centre-of-gap witnesses in straight bearing cores; XY G1 capsules using reported line width, two flanking material witnesses at each location. Layer centres; no melt spread, bridge sag or axial end-clearance proof.",
+          "counts": {
+            "L_front_wheel": {
+              "locations": 24,
+              "gap_hit": 0,
+              "both_sides_present": 24
+            },
+            "L_rear_wheel": {
+              "locations": 24,
+              "gap_hit": 0,
+              "both_sides_present": 24
+            },
+            "R_front_wheel": {
+              "locations": 24,
+              "gap_hit": 0,
+              "both_sides_present": 24
+            },
+            "R_rear_wheel": {
+              "locations": 24,
+              "gap_hit": 0,
+              "both_sides_present": 24
+            },
+            "L_front_door": {
+              "locations": 216,
+              "gap_hit": 0,
+              "both_sides_present": 216
+            },
+            "L_rear_door": {
+              "locations": 216,
+              "gap_hit": 0,
+              "both_sides_present": 216
+            },
+            "R_front_door": {
+              "locations": 216,
+              "gap_hit": 0,
+              "both_sides_present": 216
+            },
+            "R_rear_door": {
+              "locations": 216,
+              "gap_hit": 0,
+              "both_sides_present": 216
+            },
+            "bonnet_shaft_-12": {
+              "locations": 24,
+              "gap_hit": 0,
+              "both_sides_present": 24
+            },
+            "bonnet_shaft_+12": {
+              "locations": 24,
+              "gap_hit": 0,
+              "both_sides_present": 24
+            },
+            "boot_shaft_-12": {
+              "locations": 24,
+              "gap_hit": 0,
+              "both_sides_present": 24
+            },
+            "boot_shaft_+12": {
+              "locations": 24,
+              "gap_hit": 0,
+              "both_sides_present": 24
+            }
+          }
+        },
+        "frame": "assembled STL mm; support segment vs protected AABB, XY padded by max(0.30, bead width/2), downward bead thickness 0.20 mm; overlapping regions counted independently",
+        "protected_region_hits": {
+          "bonnet_bay": {
+            "moves": 0
+          },
+          "cabin": {
+            "moves": 0
+          },
+          "boot_bay": {
+            "moves": 0
+          },
+          "bonnet_shaft_-12": {
+            "moves": 0
+          },
+          "bonnet_shaft_+12": {
+            "moves": 0
+          },
+          "boot_shaft_-12": {
+            "moves": 0
+          },
+          "boot_shaft_+12": {
+            "moves": 0
+          },
+          "L_front_door": {
+            "moves": 0
+          },
+          "L_rear_door": {
+            "moves": 0
+          },
+          "L_front_wheel": {
+            "moves": 0
+          },
+          "L_rear_wheel": {
+            "moves": 0
+          },
+          "R_front_door": {
+            "moves": 0
+          },
+          "R_rear_door": {
+            "moves": 0
+          },
+          "R_front_wheel": {
+            "moves": 0
+          },
+          "R_rear_wheel": {
+            "moves": 0
+          }
+        },
+        "longest_single_bridge_or_floating_moves": {
+          "L_front_wheel": {
+            "mm": 3.715,
+            "feature": "Bridge",
+            "from": [
+              -44.55,
+              -25.39,
+              13.04
+            ],
+            "to": [
+              -48.27,
+              -25.39,
+              13.04
+            ]
+          },
+          "R_front_wheel": {
+            "mm": 3.716,
+            "feature": "Bridge",
+            "from": [
+              -44.73,
+              25.39,
+              13.04
+            ],
+            "to": [
+              -48.45,
+              25.39,
+              13.04
+            ]
+          },
+          "R_rear_wheel": {
+            "mm": 3.716,
+            "feature": "Bridge",
+            "from": [
+              38.85,
+              25.39,
+              13.04
+            ],
+            "to": [
+              42.57,
+              25.39,
+              13.04
+            ]
+          },
+          "L_rear_wheel": {
+            "mm": 3.715,
+            "feature": "Bridge",
+            "from": [
+              42.75,
+              -25.39,
+              13.04
+            ],
+            "to": [
+              39.03,
+              -25.39,
+              13.04
+            ]
+          },
+          "bonnet_bay": {
+            "mm": 41.791,
+            "feature": "Floating vertical shell",
+            "from": [
+              -22.58,
+              -20.89,
+              21.56
+            ],
+            "to": [
+              -22.58,
+              20.9,
+              21.56
+            ]
+          },
+          "cabin": {
+            "mm": 40.133,
+            "feature": "Bridge",
+            "from": [
+              31.52,
+              19.98,
+              28.4
+            ],
+            "to": [
+              31.52,
+              -20.16,
+              28.4
+            ]
+          },
+          "boot_bay": {
+            "mm": 40.133,
+            "feature": "Bridge",
+            "from": [
+              46.58,
+              20.16,
+              28.4
+            ],
+            "to": [
+              46.58,
+              -19.98,
+              28.4
+            ]
+          },
+          "L_front_door": {
+            "mm": 2.872,
+            "feature": "Floating vertical shell",
+            "from": [
+              -26.8,
+              -22.17,
+              20.96
+            ],
+            "to": [
+              -29.67,
+              -22.17,
+              20.96
+            ]
+          },
+          "R_front_door": {
+            "mm": 2.96,
+            "feature": "Bridge",
+            "from": [
+              -26.8,
+              22.04,
+              20.6
+            ],
+            "to": [
+              -29.76,
+              22.05,
+              20.6
+            ]
+          },
+          "bonnet_shaft_+12": {
+            "mm": 2.583,
+            "feature": "Bridge",
+            "from": [
+              -36.03,
+              10.59,
+              27.32
+            ],
+            "to": [
+              -36.03,
+              13.17,
+              27.32
+            ]
+          },
+          "bonnet_shaft_-12": {
+            "mm": 2.583,
+            "feature": "Bridge",
+            "from": [
+              -36.03,
+              -13.41,
+              27.32
+            ],
+            "to": [
+              -36.03,
+              -10.83,
+              27.32
+            ]
+          },
+          "boot_shaft_-12": {
+            "mm": 2.583,
+            "feature": "Bridge",
+            "from": [
+              53.03,
+              -10.59,
+              27.92
+            ],
+            "to": [
+              53.03,
+              -13.17,
+              27.92
+            ]
+          },
+          "boot_shaft_+12": {
+            "mm": 2.583,
+            "feature": "Bridge",
+            "from": [
+              53.03,
+              13.41,
+              27.92
+            ],
+            "to": [
+              53.03,
+              10.83,
+              27.92
+            ]
+          }
+        },
+        "lateral_screen_of_downward_flags": {
+          "same_direction_lateral_clear": 0,
+          "no_axis_clearance_proof": 5208,
+          "example_world_xyz": [
+            [
+              -54.99,
+              26.05,
+              3.32
+            ],
+            [
+              -54.99,
+              23.15,
+              3.32
+            ],
+            [
+              -75.25,
+              -23.15,
+              3.32
+            ]
+          ],
+          "method": "For each downward-flagged G1, test one common cardinal XY escape direction for ALL its samples against model deposition within +/-0.21 mm Z, dilated two 0.50 mm cells. Individual lines are not whole connected supports; this does not certify physical extraction."
+        },
+        "backing_screen": {
+          "method": "Longest run along consecutive same-layer model G1 moves (each starting where the last ended) with no lower model OR support path sampled within the preceding 0.30 mm, 0.50 mm XY grid dilated one cell; not a load or sag simulation. First model Z is within each named window.",
+          "windows_world_mm": {
+            "roof": [
+              -9.2,
+              -21,
+              40.5,
+              26.6,
+              21,
+              46
+            ],
+            "bonnet_skin": [
+              -70.8,
+              -20.5,
+              17.5,
+              -25.5,
+              20.5,
+              27.5
+            ],
+            "boot_skin": [
+              44.5,
+              -20.5,
+              21.5,
+              70.8,
+              20.5,
+              29.5
+            ],
+            "L_boot_jog": [
+              54.0,
+              -21.2,
+              30.0,
+              58.4,
+              -15.5,
+              32.4
+            ],
+            "L_a_pillar_foot": [
+              -32.6,
+              -24.4,
+              30.9,
+              -28.0,
+              -19.17,
+              31.8
+            ],
+            "L_front_header": [
+              -13.94,
+              -23.13,
+              42.2,
+              3.5,
+              -21.46,
+              43.2
+            ],
+            "L_rear_header": [
+              5.2,
+              -23.34,
+              41.4,
+              33.0,
+              -21.47,
+              43.0
+            ],
+            "R_boot_jog": [
+              54.0,
+              15.5,
+              30.0,
+              58.4,
+              21.2,
+              32.4
+            ],
+            "R_a_pillar_foot": [
+              -32.6,
+              19.17,
+              30.9,
+              -28.0,
+              24.4,
+              31.8
+            ],
+            "R_front_header": [
+              -13.94,
+              21.46,
+              42.2,
+              3.5,
+              23.13,
+              43.2
+            ],
+            "R_rear_header": [
+              5.2,
+              21.47,
+              41.4,
+              33.0,
+              23.34,
+              43.0
+            ],
+            "bonnet_shaft_-12_hardware": [
+              -36.35,
+              -16.3,
+              24.2,
+              -30.65,
+              -7.7,
+              29.8
+            ],
+            "bonnet_shaft_+12_hardware": [
+              -36.35,
+              7.7,
+              24.2,
+              -30.65,
+              16.3,
+              29.8
+            ],
+            "boot_shaft_-12_hardware": [
+              47.65,
+              -16.3,
+              24.8,
+              53.35,
+              -7.7,
+              30.400000000000002
+            ],
+            "boot_shaft_+12_hardware": [
+              47.65,
+              7.7,
+              24.8,
+              53.35,
+              16.3,
+              30.400000000000002
+            ],
+            "L_front_door_hardware": [
+              -33.0,
+              -27.75,
+              12,
+              -26.799999999999997,
+              -21.549999999999997,
+              22
+            ],
+            "L_rear_door_hardware": [
+              3.85,
+              -27.75,
+              12,
+              10.05,
+              -21.549999999999997,
+              22
+            ],
+            "L_front_wheel_head_core": [
+              -48.1,
+              -26.25,
+              7.09,
+              -44.9,
+              -24.950000000000003,
+              7.8999999999999995
+            ],
+            "L_front_wheel_stem_foot": [
+              -48.6,
+              -29.82,
+              0,
+              -44.4,
+              -27.080000000000002,
+              0.3
+            ],
+            "L_rear_wheel_head_core": [
+              39.199999999999996,
+              -26.25,
+              7.09,
+              42.4,
+              -24.950000000000003,
+              7.8999999999999995
+            ],
+            "L_rear_wheel_stem_foot": [
+              38.699999999999996,
+              -29.82,
+              0,
+              42.9,
+              -27.080000000000002,
+              0.3
+            ],
+            "R_front_door_hardware": [
+              -33.0,
+              21.549999999999997,
+              12,
+              -26.799999999999997,
+              27.75,
+              22
+            ],
+            "R_rear_door_hardware": [
+              3.85,
+              21.549999999999997,
+              12,
+              10.05,
+              27.75,
+              22
+            ],
+            "R_front_wheel_head_core": [
+              -48.1,
+              24.950000000000003,
+              7.09,
+              -44.9,
+              26.25,
+              7.8999999999999995
+            ],
+            "R_front_wheel_stem_foot": [
+              -48.6,
+              27.080000000000002,
+              0,
+              -44.4,
+              29.82,
+              0.3
+            ],
+            "R_rear_wheel_head_core": [
+              39.199999999999996,
+              24.950000000000003,
+              7.09,
+              42.4,
+              26.25,
+              7.8999999999999995
+            ],
+            "R_rear_wheel_stem_foot": [
+              38.699999999999996,
+              27.080000000000002,
+              0,
+              42.9,
+              29.82,
+              0.3
+            ]
+          },
+          "observed": {
+            "roof": {
+              "first_model_z": 40.52,
+              "longest_mm": 18.006,
+              "feature": "Overhang wall",
+              "start_xyz": [
+                5.1,
+                -13.39,
+                43.76
+              ],
+              "end_xyz": [
+                16.95,
+                -1.06,
+                43.76
+              ]
+            },
+            "bonnet_skin": {
+              "first_model_z": 17.6,
+              "longest_mm": 157.63,
+              "feature": "Bridge",
+              "start_xyz": [
+                -39.97,
+                2.34,
+                19.88
+              ],
+              "end_xyz": [
+                -39.97,
+                -2.34,
+                19.88
+              ]
+            },
+            "boot_skin": {
+              "first_model_z": 21.56,
+              "longest_mm": 83.985,
+              "feature": "Bridge",
+              "start_xyz": [
+                45.39,
+                16.7,
+                28.4
+              ],
+              "end_xyz": [
+                44.6,
+                19.98,
+                28.4
+              ]
+            },
+            "L_boot_jog": {
+              "first_model_z": 30.08,
+              "longest_mm": 4.704,
+              "feature": "Outer wall",
+              "start_xyz": [
+                54.1,
+                -20.4,
+                30.8
+              ],
+              "end_xyz": [
+                55.73,
+                -20.37,
+                30.8
+              ]
+            },
+            "L_a_pillar_foot": {
+              "first_model_z": 30.92,
+              "longest_mm": 3.212,
+              "feature": "Overhang wall",
+              "start_xyz": [
+                -31.47,
+                -24.2,
+                31.04
+              ],
+              "end_xyz": [
+                -31.41,
+                -24.2,
+                31.04
+              ]
+            },
+            "L_front_header": {
+              "first_model_z": 42.2,
+              "longest_mm": 14.364,
+              "feature": "Overhang wall",
+              "start_xyz": [
+                1.9,
+                -22.83,
+                42.8
+              ],
+              "end_xyz": [
+                -12.46,
+                -22.84,
+                42.8
+              ]
+            },
+            "L_rear_header": {
+              "first_model_z": 41.48,
+              "longest_mm": 4.772,
+              "feature": "Overhang wall",
+              "start_xyz": [
+                11.48,
+                -22.84,
+                42.8
+              ],
+              "end_xyz": [
+                11.48,
+                -22.01,
+                42.8
+              ]
+            },
+            "R_boot_jog": {
+              "first_model_z": 30.08,
+              "longest_mm": 4.836,
+              "feature": "Overhang wall",
+              "start_xyz": [
+                55.78,
+                20.5,
+                30.8
+              ],
+              "end_xyz": [
+                54.1,
+                20.4,
+                30.8
+              ]
+            },
+            "R_a_pillar_foot": {
+              "first_model_z": 30.92,
+              "longest_mm": 3.213,
+              "feature": "Overhang wall",
+              "start_xyz": [
+                -31.47,
+                22.66,
+                31.04
+              ],
+              "end_xyz": [
+                -31.41,
+                22.66,
+                31.04
+              ]
+            },
+            "R_front_header": {
+              "first_model_z": 42.2,
+              "longest_mm": 14.364,
+              "feature": "Overhang wall",
+              "start_xyz": [
+                1.9,
+                22.02,
+                42.8
+              ],
+              "end_xyz": [
+                -12.46,
+                22.01,
+                42.8
+              ]
+            },
+            "R_rear_header": {
+              "first_model_z": 41.48,
+              "longest_mm": 4.773,
+              "feature": "Overhang wall",
+              "start_xyz": [
+                11.48,
+                22.01,
+                42.8
+              ],
+              "end_xyz": [
+                11.48,
+                22.84,
+                42.8
+              ]
+            },
+            "bonnet_shaft_-12_hardware": {
+              "first_model_z": 24.2,
+              "longest_mm": 10.772,
+              "feature": "Overhang wall",
+              "start_xyz": [
+                -32.89,
+                -13.93,
+                24.92
+              ],
+              "end_xyz": [
+                -32.89,
+                -13.87,
+                24.92
+              ]
+            },
+            "bonnet_shaft_+12_hardware": {
+              "first_model_z": 24.2,
+              "longest_mm": 10.772,
+              "feature": "Overhang wall",
+              "start_xyz": [
+                -33.21,
+                10.07,
+                24.92
+              ],
+              "end_xyz": [
+                -33.15,
+                10.07,
+                24.92
+              ]
+            },
+            "boot_shaft_-12_hardware": {
+              "first_model_z": 25.52,
+              "longest_mm": 10.772,
+              "feature": "Overhang wall",
+              "start_xyz": [
+                49.84,
+                -13.93,
+                25.52
+              ],
+              "end_xyz": [
+                49.91,
+                -13.93,
+                25.52
+              ]
+            },
+            "boot_shaft_+12_hardware": {
+              "first_model_z": 25.52,
+              "longest_mm": 10.772,
+              "feature": "Overhang wall",
+              "start_xyz": [
+                49.84,
+                10.07,
+                25.52
+              ],
+              "end_xyz": [
+                49.91,
+                10.07,
+                25.52
+              ]
+            },
+            "L_front_door_hardware": {
+              "first_model_z": 12.08,
+              "longest_mm": 7.551,
+              "feature": "Overhang wall",
+              "start_xyz": [
+                -32.3,
+                -23.0,
+                12.32
+              ],
+              "end_xyz": [
+                -32.99,
+                -23.74,
+                12.32
+              ]
+            },
+            "L_rear_door_hardware": {
+              "first_model_z": 12.08,
+              "longest_mm": 6.813,
+              "feature": "Overhang wall",
+              "start_xyz": [
+                4.54,
+                -23.0,
+                12.32
+              ],
+              "end_xyz": [
+                4.53,
+                -24.05,
+                12.32
+              ]
+            },
+            "L_front_wheel_head_core": {
+              "first_model_z": 7.28,
+              "longest_mm": 2.494,
+              "feature": "Overhang wall",
+              "start_xyz": [
+                -47.75,
+                -25.06,
+                7.28
+              ],
+              "end_xyz": [
+                -45.25,
+                -25.06,
+                7.28
+              ]
+            },
+            "L_front_wheel_stem_foot": {
+              "first_model_z": 0.2,
+              "longest_mm": 9.76,
+              "feature": "Outer wall",
+              "start_xyz": [
+                -44.9,
+                -27.6,
+                0.2
+              ],
+              "end_xyz": [
+                -44.96,
+                -27.6,
+                0.2
+              ]
+            },
+            "L_rear_wheel_head_core": {
+              "first_model_z": 7.28,
+              "longest_mm": 5.336,
+              "feature": "Overhang wall",
+              "start_xyz": [
+                39.28,
+                -26.09,
+                7.28
+              ],
+              "end_xyz": [
+                42.1,
+                -26.09,
+                7.28
+              ]
+            },
+            "L_rear_wheel_stem_foot": {
+              "first_model_z": 0.2,
+              "longest_mm": 9.76,
+              "feature": "Outer wall",
+              "start_xyz": [
+                42.4,
+                -27.6,
+                0.2
+              ],
+              "end_xyz": [
+                42.34,
+                -27.6,
+                0.2
+              ]
+            },
+            "R_front_door_hardware": {
+              "first_model_z": 12.08,
+              "longest_mm": 7.553,
+              "feature": "Overhang wall",
+              "start_xyz": [
+                -32.99,
+                23.74,
+                12.32
+              ],
+              "end_xyz": [
+                -32.3,
+                23.0,
+                12.32
+              ]
+            },
+            "R_rear_door_hardware": {
+              "first_model_z": 12.08,
+              "longest_mm": 6.815,
+              "feature": "Overhang wall",
+              "start_xyz": [
+                4.53,
+                24.05,
+                12.32
+              ],
+              "end_xyz": [
+                4.55,
+                23.0,
+                12.32
+              ]
+            },
+            "R_front_wheel_head_core": {
+              "first_model_z": 7.28,
+              "longest_mm": 2.494,
+              "feature": "Overhang wall",
+              "start_xyz": [
+                -45.25,
+                25.06,
+                7.28
+              ],
+              "end_xyz": [
+                -47.75,
+                25.06,
+                7.28
+              ]
+            },
+            "R_front_wheel_stem_foot": {
+              "first_model_z": 0.2,
+              "longest_mm": 9.78,
+              "feature": "Outer wall",
+              "start_xyz": [
+                -44.9,
+                27.6,
+                0.2
+              ],
+              "end_xyz": [
+                -44.9,
+                27.66,
+                0.2
+              ]
+            },
+            "R_rear_wheel_head_core": {
+              "first_model_z": 7.28,
+              "longest_mm": 5.336,
+              "feature": "Overhang wall",
+              "start_xyz": [
+                42.1,
+                26.09,
+                7.28
+              ],
+              "end_xyz": [
+                39.28,
+                26.09,
+                7.28
+              ]
+            },
+            "R_rear_wheel_stem_foot": {
+              "first_model_z": 0.2,
+              "longest_mm": 9.78,
+              "feature": "Outer wall",
+              "start_xyz": [
+                42.4,
+                27.6,
+                0.2
+              ],
+              "end_xyz": [
+                42.4,
+                27.66,
+                0.2
+              ]
+            }
+          }
+        },
+        "straight_down_screen": {
+          "moves_near_lower_model": 5208,
+          "first_world_xyz": [
+            -54.99,
+            25.76,
+            3.32
+          ],
+          "method": "0.30 mm max XY sampling; 0.50 mm grid, model centrelines dilated two cells. A hit lacks a clear straight-down path; alternative extraction is not proven. Zero is not a physical breakaway or strength test."
+        }
+      }
+    }
+  ],
+  "geometry_release_blockers": [],
+  "limits": "Digital slice only; no physical fit, joint clearance, support removability, AMS loading or printer test is implied.",
+  "support_review": "required"
+}
