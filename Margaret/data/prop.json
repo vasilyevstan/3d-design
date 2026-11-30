@@ -1,0 +1,94 @@
+{
+ "colour": "black",
+ "hex": "#1E1E1E",
+ "shaft_angle_deg": 10.0,
+ "hub_forward_face": [
+  -67.6,
+  0.0,
+  -10.55
+ ],
+ "prop": {
+  "diameter": 8.0,
+  "blades": 3,
+  "pitch_mm": 21.0,
+  "hub_d": 4.0,
+  "hub_l": 3.0,
+  "bore_d": 2.2,
+  "blade_horizontal_width": 0.9
+ },
+ "cap": {
+  "d": 3.8,
+  "l": 3.0,
+  "bore_d": 1.85,
+  "bore_depth": 2.2
+ },
+ "strut": {
+  "boss_d": 4.0,
+  "shaft_d": 1.8,
+  "web_t": 0.9,
+  "pad_w": 2.4,
+  "pad_t": 0.6,
+  "pad_x": [
+   -66.81,
+   -52.31
+  ],
+  "bore_d": 2.0,
+  "bore_depth": 4.8,
+  "saddle_plane": {
+   "c": -19.0744,
+   "b": -0.20062,
+   "max_gap_to_hull": 0.114
+  }
+ },
+ "axle": {
+  "filament_d": 1.75,
+  "length": 10.0,
+  "in_boss": 4.8,
+  "in_cap": 1.8,
+  "end_play": 0.4
+ },
+ "mesh": {
+  "Prop_strut": {
+   "faces": 7266,
+   "nonmanifold": 0,
+   "vol_mm3": 104.215
+  },
+  "Propeller": {
+   "faces": 4302,
+   "nonmanifold": 0,
+   "vol_mm3": 37.849
+  },
+  "Prop_cap": {
+   "faces": 1632,
+   "nonmanifold": 0,
+   "vol_mm3": 20.978
+  }
+ },
+ "clearance": {
+  "prop_tip_to_hull_mm": 1.361,
+  "prop_to_rudder_mm": 4.059,
+  "cap_to_rudder_mm": 1.468,
+  "strut_to_rudder_mm": 6.815,
+  "prop_to_rudder_-35_mm": 2.363,
+  "prop_to_rudder_-20_mm": 1.883,
+  "prop_to_rudder_+20_mm": 1.473,
+  "prop_to_rudder_+35_mm": 1.744,
+  "strut_vertices_above_hull_skin": 0,
+  "prop_diameter_mm": 8.0,
+  "cap_tip_x": -73.706
+ },
+ "bed": {
+  "Prop_strut": {
+   "bed_area_mm2": 34.65,
+   "height_mm": 6.73
+  },
+  "Propeller": {
+   "bed_area_mm2": 11.23,
+   "height_mm": 3.0
+  },
+  "Prop_cap": {
+   "bed_area_mm2": 6.18,
+   "height_mm": 3.0
+  }
+ }
+}

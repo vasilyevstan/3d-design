@@ -44,6 +44,10 @@ VIEWS = {
  "stemhead": ((190, -170, 100), (90.5, 0, 21.5), 13, (1200, 900)),
  "rig_front": ((500, 0, 125), (22, 0, 125), 250, (900, 1400)),
  "rig_q": ((330, -330, 190), (40, 0, 110), 270, (1100, 1300)),
+ # rev 21: shaft-drive propeller on a glued strut ahead of the rudder
+ "prop_side": ((-66, -400, -9), (-66, 0, -9), 26, (1200, 800)),
+ "prop_q": ((-160, -110, -70), (-68, 0, -10), 30, (1200, 900)),
+ "prop_aft": ((-400, -40, -30), (-70, 0, -10), 24, (1200, 900)),
 }
 for k in os.environ.get("CLOSE_VIEWS", ",".join(VIEWS)).split(","):
     cam(*VIEWS[k]); sc.render.filepath = os.path.join(OUTD, k + ".png")

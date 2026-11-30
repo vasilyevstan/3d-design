@@ -1298,3 +1298,71 @@ raises the base's I about 15×.
   Opus's phone inclinometer, because a phone laid on her would bend the stand. It is done at her 68 g display trim.
 - Rebuild step 7 lists the spine and pre-tilt variables.
 - The droop figures stay "calculated" until the 7-day test has been done on a print.
+
+## Step 21 — a black propeller that spins (v7q)
+
+**Owner:** "shall we add a propeller to the boat as well? it can be black, can be simple and rotating".
+
+**Brief** (`scripts/review21/BRIEF.md`): the 2001 Sun Odyssey 43 had a Yanmar 4JH3E on a **shaft**, not a saildrive.
+A saildrive leg aft of the keel (x −30 to −45) would also sit in the stand's fork on the 27 mm lift-off slide, so the
+model gets a shaft, a strut and an 8 mm three-blade prop just ahead of the rudder. The draft put the shaft, web and
+boss into `Lower_blue`, with 0.6 mm blades, a Ø1.95 mm bore in a Ø3.5 mm boss, and a 10 mm filament axle.
+
+**Round 1** (GPT-6.2-sol, Opus 5.5, Grok 4.7; all accept-with-changes):
+
+| Point | Raised by | Decision |
+|---|---|---|
+| A strut in `Lower_blue` changes plate 2; her lower hull is already printed, maybe glued | GPT, Opus | **Adopted:** a separate black strut, printed on a 0.6 × 2.4 × 14.5 mm saddle pad shaped to the hull bottom (max gap 0.11 mm), epoxied on. Plates 1–4 stay byte-identical |
+| 0.6 mm blades slice as one line and snap | Opus, Grok | **Adopted:** 0.9 mm horizontal blade thickness, R_IN 1.7, elliptical tip down to 0.45 mm. The G-code has an outer wall on every blade layer up to 2.6 mm |
+| Ø3.5 boss / Ø1.95 bore: 0.78 mm wall, won't take the filament | Grok | **Adopted in part:** boss Ø4.0, blind bore Ø2.0 × 4.8 mm as a truncated teardrop with its roof away from the bed (it prints lying down); ream with Ø1.8 if tight. Prop bore Ø2.2 (vertical hole), hub Ø4.0. Grok's Ø5.0 boss was not needed for a 1.1 mm wall |
+| The axle stack does not close (4.5 + 0.4 + 3.0 + 1.9 = 9.8 on 10.0) | all three | **Adopted, differently:** keep 10.0 mm and change the bores: 4.8 in the boss + 3.0 hub + 0.4 end play + 1.8 into a 2.2 mm-deep spinner bore (0.4 mm margin). GPT's 9.6 mm cut and Grok's 13 mm axle with a 0.8 mm spacer are not needed |
+| Paper spacer: one sheet is 0.1 mm, not 0.4 | Opus, Grok | **Adopted:** four sheets or a business card |
+| Print it navy, not a 5th filament | Opus | **Defended:** the owner asked for black. Plate 5 is one colour (filament 5 `#1E1E1E`), so no purge or prime tower; the README says to map it to navy at send time if the AMS has only four slots |
+| Ship the props as a separate single-spool job | GPT | **Defended:** rev 17 asked for every part in one 3MF, so it is plate 5 of the same project, which is a single-spool job anyway |
+| Heat-stake both axle ends | Grok | **Defended:** a hot tip next to a 3.8 mm spinner and a 0.4 mm play gap is more likely to weld the prop than epoxy is |
+| Don't lock the prop: drag | Grok | **Adopted** in the README: free-spinning, and optional for sailing |
+
+**Built (v7q)**, `scripts/prop_v7.py`:
+- Propeller Ø8.0 mm, three helicoidal blades, pitch 21 mm, hub Ø4.0 × 3.0 mm, bore Ø2.2. Spinner cap Ø3.8 × 3.0 mm
+  with a Ø1.85 × 2.2 mm bore. The axis rises 10° forward; the hub's forward face is at (−67.6, 0, −10.55).
+- Strut: boss Ø4.0 tapering into a teardrop strut, a 0.9 mm fairing web forward to x −55, the saddle pad from
+  x −66.8 to −52.3. No strut vertex lies above the hull skin.
+- Clearances: blade tips to hull 1.36 mm; spinner to rudder 1.47 mm; prop to rudder 4.06 mm centred, 1.47 / 1.88 mm
+  at ±20° and 1.74 / 2.36 mm at ±35°; strut to rudder 6.8 mm.
+- Bed contact: strut 34.7 mm² (6.7 mm tall), prop 11.2 mm² (3.0), cap 6.2 mm² (3.0). Volumes 104 / 37.8 / 21 mm³.
+- Plate 5: strut, two props, two caps, 2 min 44 s (9 min 46 s with heating), 0.26 g black; 0.19 g goes on board.
+  Nothing is laid inside the prop or spinner bores (G-code).
+- Stand: the prop is 13.1 mm from the stand at rest and 1.90 mm at the closest point of the lift-off path (end of the
+  27 mm slide); 0 hits in 998,568 vertex checks. The stand is byte-identical to v7p.
+- Float: lead 75 → 74 balls (11.8 g), all-up 63.94 g, trim 0.08° → 0.04° bow-down, GM 15.97 → 15.90 mm, GZmax
+  10.89 → 10.79 mm, AVS 132.2° → 131.9°.
+
+**Bugs found on the way**
+- The first chain run silently used the old four-plate layout: `plate_v7.py` had failed, but Blender exits 0 after a
+  Python traceback. `run_chain.sh` now stops unless `plate.log` contains `PLATE OK`.
+- Exporting to float32 STL welded near-coincident boolean vertices, so `Prop_strut-bed` came out with 6 non-manifold
+  edges although the Blender mesh was clean. The script now welds (2e-4 mm) and triangulates before export, then
+  re-imports every STL it wrote and fails on any non-manifold edge.
+- One blade's union failed where its face was coplanar with the hub face at z = 0; a 0.0137 rad offset fixes it.
+- The stand's pre-tilt pivots about the boat's centre of gravity, so the prop's 0.15 mm G shift moved the stand by
+  about 0.01 mm. `STAND_PIVOT` pins the v7p pivot; the stand STL stays byte-identical and needs no reprint, while
+  the audit uses v7q's real mass and G (minimum tipping 30.2° → 30.1°).
+
+![Propeller: side, three-quarter, from aft and plate 5](views/details/propeller.png)
+
+**Round 2** (`scripts/review21/BRIEF2.md`, on the renders and numbers):
+
+| Reviewer | Verdict | Notes |
+|---|---|---|
+| GPT-6.2-sol | **Accept-with-changes**, no geometry change | Dry-fit one printed set: hub spins on real filament, spinner grips; measured 0.4 mm shim; 360° at both ends of the travel; spinner survives a gentle tug |
+| Opus 5.5 | **Accept**, one change | The strut is placed by hand and the clearances need it within about ±0.5 mm. Asked for a 0.4 mm alignment spine on the saddle, a stated gauge, a thin glue film and a spin check at full rudder lock before the glue cures. Optional: cure the axle before the prop goes on, glue inside the spinner only |
+| Grok 4.7 | **Accept-with-changes**, no geometry change | Ream the boss bore Ø1.8 (the lying teardrop prints tight; wall 1.1 mm). Epoxy, not CA, on the pad and the spinner; keep the spacer in until it skins |
+
+**Decisions:** no geometry change; Assembly step 10 in the README takes every assembly point.
+- **Opus's spine is defended:** a spine needs a matching groove in the hull, which means reprinting the lower hull,
+  and without a groove it lifts the pad. Instead, the strut sits on the sight line between the fin's trailing edge
+  and the rudder's leading edge, and a **Ø1.5 mm drill shank** between the spinner tip and the rudder sets it fore
+  and aft (designed gap 1.47 mm; the pad's forward end is then 152 mm from the bow tip). The spin check at full lock
+  both ways catches any yaw before the epoxy cures.
+- GPT's fit check, Grok's ream and epoxy, and Opus's cure-the-axle-first order are all in the step.
+- The prop's spin and fit stay "calculated" until a printed set has been assembled.

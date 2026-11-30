@@ -72,6 +72,11 @@ extras.append(("paper sail 80 g/m2 (full)", area_full*0.008, ce_full))
 extras.append(("sail ties (printed rig, paper main)", 0.05, Vector((-15.0, 0.0, 110.0))))
 extras.append(("deck seam CA/epoxy", 0.8, Vector((-5.0, 0.0, 2.5))))
 extras.append(("bulb joint + shot glue", 0.4, Vector((ST["bulb"]["x_center"], 0.0, -47.0))))
+if SLICE:                                       # rev 21: glue-on strut + prop + spinner (not in stats.json parts)
+    _o = json.load(open(SLICE))["objects"]
+    _g = sum(_o[k]["total_g"] for k in ("Prop_strut", "Propeller", "Prop_cap") if k in _o)
+    if _g:
+        extras.append(("propeller, strut, spinner (sliced)", _g, Vector((-63.0, 0.0, -10.0))))
 
 env = load("_HydroEnvelope")
 bmesh.ops.triangulate(env, faces=list(env.faces))

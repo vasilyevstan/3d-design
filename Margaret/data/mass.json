@@ -81,6 +81,36 @@
     "1": 4.49,
     "3": 0.06
    }
+  },
+  "Prop_strut": {
+   "total_g": 0.12,
+   "by_tool": {
+    "5": 0.12
+   }
+  },
+  "Propeller": {
+   "total_g": 0.05,
+   "by_tool": {
+    "5": 0.05
+   }
+  },
+  "Propeller_spare": {
+   "total_g": 0.05,
+   "by_tool": {
+    "5": 0.05
+   }
+  },
+  "Prop_cap": {
+   "total_g": 0.02,
+   "by_tool": {
+    "5": 0.02
+   }
+  },
+  "Prop_cap_spare": {
+   "total_g": 0.02,
+   "by_tool": {
+    "5": 0.02
+   }
   }
  },
  "off_board": {
@@ -89,5 +119,5 @@
   "Support interface": 5.35,
   "Support transition": 1.58
  },
- "on_board_g": 68.03
+ "on_board_g": 68.29
 }

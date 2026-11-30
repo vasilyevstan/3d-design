@@ -8,11 +8,12 @@ B=/Applications/Blender.app/Contents/MacOS/Blender
 BS=/Applications/BambuStudio.app/Contents/MacOS/BambuStudio
 mkdir -p "$S/render" "$DL"
 echo "== plate"; MARGARET_OUT="$V" $B -b --factory-startup -P "$F/plate_v7.py" > "$V/plate.log" 2>&1
+grep -q "PLATE OK" "$V/plate.log" || { echo "plate step failed: see $V/plate.log"; exit 1; }   # Blender exits 0 on errors
 cd "$V/plate"
 echo "== slice"; MARGARET_WORK="$PWD" python3 "$F/prepare_slice.py" > prep.log 2>&1
 rm -f Margaret-P2S.3mf assembled.3mf patched.3mf
 # rev 17: assemble all plates (no slice), give objects real names / object filament / per-object settings, slice all
-$BS --load-settings "machine.json;process.json" --load-filaments "f1.json;f2.json;f3.json;f4.json" \
+$BS --load-settings "machine.json;process.json" --load-filaments "f1.json;f2.json;f3.json;f4.json;f5.json" \
     --load-assemble-list plate.json --arrange 0 --orient 0 --export-3mf "$PWD/assembled.3mf" > assemble.log 2>&1
 python3 "$F/patch3mf.py" assembled.3mf patched.3mf objects.json
 $BS --slice 0 --export-3mf "$PWD/Margaret-P2S.3mf" "$PWD/patched.3mf" > slice.log 2>&1
@@ -21,7 +22,7 @@ python3 "$F/gcode_mass.py" x > mass.json
 python3 "$F/plate_times.py" x > times.json
 cat times.json
 cd "$F"
-PLA=$(python3 -c "import json;d=json.load(open('$V/plate/mass.json'));print(round(sum(o['total_g'] for k, o in d['objects'].items() if k not in ('Stand', 'Display_sail')),2))")
+PLA=$(python3 -c "import json;d=json.load(open('$V/plate/mass.json'));print(round(sum(o['total_g'] for k, o in d['objects'].items() if k not in ('Stand', 'Display_sail', 'Propeller_spare', 'Prop_cap_spare')),2))")
 echo "== hydro (PLA $PLA g)"
 MARGARET_OUT="$V" SLICE_MASS="$V/plate/mass.json" POUR_TILT=0 HYDRO_JSON="$V/hydro_check.json" python3 hydro_check.py > "$V/hydro.log" 2>&1
 echo "== stability"; MARGARET_OUT="$V" PLA_G="$PLA" SLICE_MASS="$V/plate/mass.json" $B -b --factory-startup -P stability_v7.py > "$V/stab.log" 2>&1

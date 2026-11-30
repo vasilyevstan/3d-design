@@ -26,6 +26,7 @@ os.makedirs(SOUT, exist_ok=True)
 HULL = ["Lower_blue", "Lower_white", "Lower_ink", "Upper_white", "Upper_ink", "Upper_teak"]
 FIN = ["Fin_cap", "Ballast_cup"]
 RUD = ["Rudder", "Rudder_ink"]
+PROP = ["Prop_strut", "Propeller", "Prop_cap"]
 SLOT_CLEAR = 0.4            # fin to slot wall, per side
 LIFT_CLEAR = 0.8            # bulb to the flared slot wall on the final lift
 CHEEK_T = 2.4               # fork cheek thickness beside the slot
@@ -60,6 +61,8 @@ TL, CL, SL = math.tan(math.radians(LEAN)), math.cos(math.radians(LEAN)), math.si
 
 PRETILT = float(os.environ.get("STAND_PRETILT", 0.0))  # deg nose-up: the stand is built for the boat pitched up by this
 PIVOT = Vector(json.load(open(os.path.join(OUT, "hydro_check.json")))["G"])   # about her G (sailing trim)
+if os.environ.get("STAND_PIVOT"):  # rev 21: pin the v7p pivot so a tiny G shift does not change the printed stand
+    PIVOT = Vector([float(c) for c in os.environ["STAND_PIVOT"].split(",")])
 _ct, _st = math.cos(math.radians(PRETILT)), math.sin(math.radians(PRETILT))
 
 
@@ -91,6 +94,7 @@ def load(names):
 hv, hp = load(HULL)
 fv, fp = load(FIN)
 rv, rp = load(RUD)
+pv, pp = load(PROP)                                        # rev 21 glue-on strut + prop + cap (if built)
 cv, cpl = load(["Ballast_cup"])
 hull = BVHTree.FromPolygons(hv, hp)
 fin = BVHTree.FromPolygons(fv, fp)
@@ -472,7 +476,7 @@ fin_pts = [v for v in fv if Z_HB-0.5 < v.z < Z_ROOT+0.2]
 bulb_pts = [v for v in fv if v.z < -40.0]
 gaps = {"fin_to_slot_mm": min_gap(fin_pts), "bulb_to_neck_mm": min_gap([v for v in bulb_pts if v.x < -20.0]),
         "bulb_to_base_mm": round(z_flat-ZB, 3),
-        "rudder_to_stand_mm": min_gap(rv), "fin_te_to_stop_mm": round(FIN_TE_X-X_STOP, 3)}
+        "rudder_to_stand_mm": min_gap(rv), "prop_to_stand_mm": min_gap(pv) if pv else None, "fin_te_to_stop_mm": round(FIN_TE_X-X_STOP, 3)}
 if gaps["fin_to_slot_mm"][0] < SLOT_CLEAR-0.06 or gaps["bulb_to_neck_mm"][0] < 2.5:
     raise RuntimeError("clearance %s" % gaps)
 # contact pads: height-field cells where the stand top meets the hull bottom
@@ -501,7 +505,7 @@ PEAK = max(cradle, key=lambda c: c[1])                     # top of the cradle r
 CRADLE_AVG = PEAK[1]/PEAK[0]                               # average slope up to the rim: used for the (conservative) hold
 
 # ---------------- lift-off path: up LIFT, forward SLIDE, up 50 ----------------
-P = np.array([[v.x, v.y, v.z] for v in hv+fv+rv])
+P = np.array([[v.x, v.y, v.z] for v in hv+fv+rv+pv])
 path = [(0.0, 0.0, t) for t in np.arange(0.25, LIFT+1e-9, 0.25)]
 path += [(s, 0.0, LIFT) for s in np.arange(0.5, SLIDE+1e-9, 0.5)]
 path += [(SLIDE, 0.0, LIFT+t) for t in np.arange(2.0, 50.1, 2.0)]
@@ -540,6 +544,14 @@ for s in np.arange(0.0, SLIDE+1e-9, 0.5):
         n = st_tree.find_nearest(Vector(q))
         if n[0] is not None and n[3] < closest[0]:
             closest = (round(n[3], 3), round(float(s), 1), [round(c, 2) for c in n[0]], [round(float(c), 2) for c in q])
+pclosest = (99.0, None, None, None)                        # closest approach of the prop parts on the whole lift + slide
+if pv:
+    PR_ = np.array([[v.x, v.y, v.z] for v in pv])
+    for o in path[:-25]:
+        for q in PR_+np.array(o):
+            n = st_tree.find_nearest(Vector(q))
+            if n[0] is not None and n[3] < pclosest[0]:
+                pclosest = (round(n[3], 3), [round(float(c), 1) for c in o], [round(c, 2) for c in n[0]], [round(float(c), 2) for c in q])
 EXPLORE = os.environ.get("STAND_EXPLORE") == "1"
 if hits and not EXPLORE:
     raise RuntimeError("lift-off path blocked %s" % hits)
@@ -635,7 +647,8 @@ report = {
     "clearances": gaps,
     "lift_off": {"path": "lift %.1f mm, slide forward %.0f mm, lift off" % (LIFT, SLIDE), "steps": len(path),
                  "vertex_checks": checked, "hits": hits,
-                 "rudder_closest_to_stand_on_slide_mm": {"gap": closest[0], "at_slide_mm": closest[1], "stand_point": closest[2] if len(closest) > 2 else None, "rudder_point": closest[3] if len(closest) > 3 else None}},
+                 "rudder_closest_to_stand_on_slide_mm": {"gap": closest[0], "at_slide_mm": closest[1], "stand_point": closest[2] if len(closest) > 2 else None, "rudder_point": closest[3] if len(closest) > 3 else None},
+                 "prop_closest_to_stand_on_path_mm": {"gap": pclosest[0], "at_offset_mm": pclosest[1], "stand_point": pclosest[2], "prop_point": pclosest[3]} if pv else None},
     "printability": {"downward_area_mm2": round(down_area, 1), "area_over_%d_deg_mm2" % OVERHANG_MAX: round(over_area, 2),
                      "max_overhang_from_vertical_deg_faces_over_0.05mm2": round(over_max, 1),
                      "head_underside_supported_mm2": round(sup_area, 1),
