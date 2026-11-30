@@ -125,15 +125,16 @@ def surface_at(nodes, x, column):
 # x, half breadth, lower contour, main crown, extra narrow upper-deck crown.
 stations = [(0,.12,15.95,16.18,0),(.5,1.55,14.95,17.4,0),(2,3.35,13.3,18.9,0),
             (5,5.25,11.8,20.7,.1),(10,6.85,10.0,22.0,1.35),(16,7.9,8.75,23.1,3.15),
-            (23,8.65,7.8,24.2,4.35),(32,9.05,7.15,24.65,4.65),(46,9.1985,6.55,24.8,4.1),
-            (54,9.1985,6.25,24.8,2.4),(62,9.1985,6.05,24.8,.52),(69,9.1985,6,24.8,0),
+            (23,8.65,7.8,24.2,3.30),(32,9.05,7.15,24.65,3.00),(46,9.1985,6.55,24.8,2.25),
+            (54,9.1985,6.25,24.8,1.60),(62,9.1985,6.05,24.8,.80),(69,9.1985,6,24.8,0),
             (121,9.1985,6,24.8,0),(139,9.05,6.8,24.8,0),(153,8.2,8.55,24.6,0),
             (169,5.85,11.8,24.15,0),(183,2.95,15.15,23.1,0),(191,1.35,17.5,21.5,0),
             (194.25,.4,19.1,20.25,0)]
 
 
-# Upper-deck hump weight sin^HUMP_N: 1.5 gives the round head-on dome of the
-# film still (half-widths within 0.25 mm); crown, keel and breadth are unchanged.
+# Classic short upper deck: crown 27.69 at x 28.7, 2.89 above the main crown
+# (r1 side photo, Boeing D6-58326 A-H). Hump weight sin^HUMP_N: 1.5 gives the
+# round head-on dome of the film still; keel and breadth are unchanged.
 HUMP_N = 1.5
 
 
@@ -807,11 +808,11 @@ for sign, side in ((-1,"L"),(1,"R")):
 # One-legged display stand: the aircraft climbs out 15 deg nose-up with the
 # gear still down. The stand is built in the post frame (z = world up, origin
 # on the faired belly centreline, z 5.4) and posed into the aircraft frame. The pivot puts
-# the deposited aircraft CG (x 94.0, z 16.0) on the post axis.
+# the deposited aircraft CG (x 94.3, z 15.9) on the post axis.
 # Minimal, light stand after Margaret's: a thin bevelled ellipse and one slim
 # straight post (Ø6 root, filleted, tapering to the neck between the bogies).
 STAND_PITCH,STAND_H=15.0,60.0
-STAND_PIVOT=Vector((96.86,0,5.4))
+STAND_PIVOT=Vector((97.09,0,5.4))
 STAND_BASE=(62.0,46.0,1.4)
 STAND_NECK_R=2.2
 post_m=Matrix.Translation(STAND_PIVOT)@rotation("Y",-STAND_PITCH)
@@ -951,10 +952,10 @@ if not draft:
     # RH upper-deck door and the port main-deck cargo door of the conversion,
     # engraved like the passenger doors (their 0.36-0.57 mm inlaid frames were
     # below the 0.7 mm inlay minimum). Centrelines of the former frames.
-    hu=arc_between(22.4,23.88,27.02)/2
+    hu=arc_between(22.4,22.00,25.14)/2
     hc=arc_between(137.5,14.95,22.3)/2
     doors=[("Door outline",*d) for d in doors]
-    doors+=[("Upper deck door outline",22.4,23.88,hu,.82,hu,.3,1),
+    doors+=[("Upper deck door outline",22.4,22.00,hu,.82,hu,.3,1),
             ("Cargo door outline",137.5,14.95,hc,5.55,hc,.6,-1)]
     door_runs=[]
     for name,xc,z_ref,v0,hx,hs,r,s in doors:
@@ -1152,7 +1153,7 @@ def flight_deck():
     view=lambda x,y:x*math.sin(th)+skin_z(x,y)*math.cos(th)
     x_view=lambda y,v:bisect(lambda x:view(x,y)-v,6,18)
     y_at=lambda x,z:bisect(lambda y:skin_z(x,y)-z,0,surface_at(stations,x,1)*.999)
-    post,mullion,gap=.32,.60,.62
+    post,mullion,lead,lap,tail=.32,.60,.62,.08,.75
     # No. 1: sill x 11.2 and head x 13.0 at the 0.64 mm centre post; both stay
     # level in the head-on still. Its outer post leans inboard at the top (sill
     # corner |y| 2.75, head corner 2.2) as the panes narrow upwards in f1, so
@@ -1164,10 +1165,10 @@ def flight_deck():
         ys,yh=post+(2.75-post)*t,post+(2.2-post)*t
         sill1.append((x_view(ys,v_sill+.15*t*t),ys))
         head1.append((x_view(yh,v_head-.35*t*t),yh))
-    # No. 2 continues both lines to its aft post at x 14.8 on the side-photo sill
+    # No. 2 continues both lines to its aft post at x NO2_AFT_X (14.7) on the side-photo sill
     # and head lines; No. 3 (side panel) keeps those lines too.
-    e=(14.8,y_at(14.8,WINDSHIELD_SILL(14.8)))
-    f=(14.8,y_at(14.8,WINDSHIELD_HEAD(14.8)))
+    e=(NO2_AFT_X,y_at(NO2_AFT_X,WINDSHIELD_SILL(NO2_AFT_X)))
+    f=(NO2_AFT_X,y_at(NO2_AFT_X,WINDSHIELD_HEAD(NO2_AFT_X)))
     def onward(c,end,m1):
         t=Vector((c[-1][0]-c[-2][0],c[-1][1]-c[-2][1])).normalized()
         span=math.hypot(end[0]-c[-1][0],end[1]-c[-1][1])
@@ -1204,92 +1205,181 @@ def flight_deck():
           "No.1 outer sill (%.2f, %.2f) head (%.2f, %.2f)"%(fwd_h,fwd_deg,top_x,top_deg,post_deg,*B,*D))
     if fwd_h<.6 or top_x<.5 or post_deg<35 or fwd_deg-top_deg<20:
         raise ValueError("No. 2 does not read as a four-sided pane in side view")
-    # Anti-glare: 0.62 mm porcelain frame below the sill, in plan (panel and
-    # panes are both extruded vertically, so that is their true clearance at
-    # every depth, not the shorter horizontal span of a skin-measured gap); 2.7 mm deep on the
-    # centreline (tip x 8.3), flat-bottomed, narrowing to 0.70 mm and ending in a
-    # round cap under No. 1's outer corner: past it the sill falls away down the
-    # side and the tail would droop into a knob.
-    line=resample([(11.2,0.)]+sill_line,240)
-    ds=arc3(line)[-1]/240
+    # Anti-glare: one dark visor with the panes (N473EV f1n, ck4, img4). Its top
+    # edge is the whole sill line (centreline, No. 1, the No. 1/No. 2 post foot,
+    # No. 2, the No. 2/No. 3 post foot, No. 3 to its aft sill corner) lapped `lap`
+    # into the panes, which are partitioned first, so no porcelain is left on the
+    # sill: the real ~0.15 mm frame is unprintable and c15's 0.62 mm frame read as
+    # a white "mouth". Under No. 1 the lower edge is c15's registered lip (tip
+    # x 8.3, flat bottom), `lead` in plan below the sill; past No. 1's outer
+    # corner the skin width tapers linearly to `tail` at the No. 2/No. 3 post
+    # foot and holds it to a square end under No. 3's aft sill corner.
+    no3_sill=[(x,y_at(x,WINDSHIELD_SILL(x))) for x in (NO2_AFT_X+(16.2-NO2_AFT_X)*k/15 for k in range(1,16))]
+    line=resample([(11.2,0.)]+sill_line+no3_sill,360)
+    ds=arc3(line)[-1]/360
+    s1=arc3([(11.2,0.)]+sill1)[-1]
+    s_post=arc3([(11.2,0.)]+sill_line)[-1]
     x,depth_c,prev=11.2,0.,skin_p(11.2,0)
     while x>8.3:
         x-=.004
         p=skin_p(x,0)
         depth_c+=(p-prev).length
         prev=p
-    a0c=sum((skin_p(11.2-gap*(k+1)/50,0)-skin_p(11.2-gap*k/50,0)).length for k in range(50))
+    a0c=sum((skin_p(11.2-lead*(k+1)/50,0)-skin_p(11.2-lead*k/50,0)).length for k in range(50))
     w0=depth_c-a0c
     width=lambda s:.70+(w0-.70)*math.exp(-(abs(s)/2.4)**7)
-    s_end=arc3([(11.2,0.)]+sill1)[-1]-.05
-    # Round cap tangent to both converging edges: centre (s_k, gap + r), touching
-    # the frame line at s_k and the still-narrowing lower edge at s_c.
-    def cap(s):
-        m=(width(s+1e-4)-width(s-1e-4))/2e-4
-        k=1/math.sqrt(1+m*m)
-        r=width(s)/(1+k)
-        return r,s+r*m*k
-    s_c=bisect(lambda s:sum(cap(s))-s_end,0,s_end)
-    r,s_k=cap(s_c)
-    def march(i,rels):
-        # Points at skin distances rels past the frame, which ends `gap` in plan
-        # from the sill.
+    def march(i,w,skip,zstop=None):
+        # The point `w` along the skin past `skip` (in plan) below line[i],
+        # square to the line; also returns the skin length of that skip;
+        # or, with `zstop`, the first point at or below that z.
         a,b=line[max(0,i-1)],line[min(len(line)-1,i+1)]
         t=Vector((b[0]-a[0],b[1]-a[1])).normalized()
         x,y=line[i]
-        prev,acc,n,a0,hits=skin_p(x,y),0.,0,None,[]
-        while len(hits)<len(rels):
+        prev,acc,n,a0=skin_p(x,y),0.,0,(0. if skip==0 else None)
+        while True:
             x,y=x-t.y*.005,y+t.x*.005
             n+=1
             p=skin_p(x,y)
             acc+=(p-prev).length
             prev=p
-            if a0 is None and n*.005>=gap-1e-9:
+            if a0 is None and n*.005>=skip-1e-9:
                 a0=acc
-            while a0 is not None and len(hits)<len(rels) and acc>=a0+rels[len(hits)]:
-                hits.append((x,y))
-        return hits
-    upper,lower,n_pre=[],[],0
-    for i in range(len(line)):
+            if a0 is not None and (acc>=a0+w if zstop is None else p.z<=zstop):
+                return (x,y),a0
+    upper,lower,W=[],[],[]
+    for i,(x,y) in enumerate(line):
         s=i*ds
-        n_pre+=s<=s_c
-        h=math.sqrt(max(0.,r*r-max(0.,s-s_k)**2))
-        if s<=s_c:
-            d0,d1=r-h,width(s)
+        a,b=line[max(0,i-1)],line[min(len(line)-1,i+1)]
+        t=Vector((b[0]-a[0],b[1]-a[1])).normalized()
+        upper.append((x+t.y*lap,y-t.x*lap))
+        if s<=s1:
+            l,a0=march(i,width(s),lead)
+            w=W1=a0+width(s)
         else:
-            if h<.06:
-                break
-            d0,d1=r-h,r+h
-        u,l=march(i,(d0,d1))
-        upper.append(u)
+            w=tail+(W1-tail)*max(0.,(s_post-s)/(s_post-s1))
+            l,_=march(i,w,0.)
         lower.append(l)
-    # The lower edge climbs from the bottom of the U into the cap, head-on and
-    # from above the bow: no flat or drooping run in the last 1.5 mm.
+        W.append(w)
+    # c15 N5, f1n, img4: the lower edge rises outward from its lowest point.
+    # The 0.75 tail follows the sill, which falls 0.6 along No. 2, so the band
+    # is widened (never narrowed) down to the edge's lower convex hull.
+    zl=[skin_z(*p) for p in lower]
+    i0=zl.index(min(zl))
+    for i in range(len(line)-2,i0,-1):
+        z=min(zl[i],zl[i0]+(i-i0)*min((zl[j]-zl[i0])/(j-i0) for j in range(i+1,len(zl))))
+        if zl[i]>z:
+            lower[i]=march(i,0.,0.,z)[0]
+    # Shape gate. R1 (c15's anti-knob test, now on the last 1.5 mm): the lower
+    # edge rises to its end head-on and from above the bow. R2-R4: the band is
+    # no taller aft of No. 1's outer corner than there, has no trough aft of it
+    # below the lip, and never runs forward in side view. R5: the tail keeps
+    # its skin width (march and 3D chord). R6 restores c15's whole-edge rise:
+    # no point aft of the lowest one droops more than 0.01 below the running
+    # maximum (as-built c16 drooped 0.328).
+    i1=int(s1/ds)
+    band=[skin_z(*a)-skin_z(*b) for a,b in zip(line,lower)]
+    zl=[skin_z(*p) for p in lower]
+    droop=max(max(zl[i0:i+1])-zl[i] for i in range(i0,len(zl)))
     rise=[]
     for eye in ((-1,0,0),(-1,.6,.55)):
         d=-Vector(eye).normalized()
         up=(Vector((0,0,1))-d*d.z).normalized()
-        h=[skin_p(*p).dot(up) for p in resample(lower[:n_pre],60)]
+        h=[skin_p(*p).dot(up) for p in resample(lower,90)]
         steps=[b-a for a,b in zip(h,h[1:])]
-        tail=int(60*min(1,1.5/arc3(lower[:n_pre])[-1]))
-        b=h.index(min(h))
-        rise.append((b<=60-tail and min(steps[b:])>0,min(steps[b:] or [-1]),min(steps[-tail:])))
+        n=int(90*min(1,1.5/arc3(lower)[-1]))
+        rise.append((h.index(min(h))<=90-n and min(steps[-n:])>0,round(min(steps[-n:]),4)))
+    chord=min((skin_p(*a)-skin_p(*b)).length for a,b in zip(line,lower) if a[0]>=NO2_AFT_X)
+    shape=dict(R1=rise,R2=max(band[i1:])<=band[i1]+.01,R3=min(zl[i1:])>=min(zl[:i1+1]),
+               R4=min(b[0]-a[0] for a,b in zip(lower,lower[1:]))>=-.002,
+               R5=min(W)>=tail-.005 and chord>=tail-.01,R6=droop<=.01)
+    if not all(ok for ok,_ in rise) or not all(v for k,v in shape.items() if k!="R1") or abs(line[-1][0]-16.2)>.01:
+        raise ValueError(f"Anti-glare visor fails its shape gate: {shape}, end x {line[-1][0]:.3f}")
+    # Starboard geometry for the paths.py cockpit gates (taken before mirroring).
+    info=dict(line=line,lower=lower,panes=panes,y_at=y_at,lap=lap,
+              posts=[[(11.2,0.),(13.0,0.),(13.0,post),(11.2,post)],[B,sill2[0],head2[0],D],
+                     [(x,y_at(x,fz(x))) for x,fz in ((NO2_AFT_X,WINDSHIELD_SILL),(NO3_X,WINDSHIELD_SILL),
+                                                    (NO3_X,WINDSHIELD_HEAD),(NO2_AFT_X,WINDSHIELD_HEAD))]])
     upper=[(x,-y) for x,y in upper[:0:-1]]+upper
     lower=[(x,-y) for x,y in lower[:0:-1]]+lower
     glare=skin_slab("Anti-glare panel",between(upper,lower,8),out=.2,depth=1.,plan=True)
-    print("COCKPIT: No.1/No.2 post %.3f in plan; No.1 head-on head %.2f->%.2f sill %.2f->%.2f; anti-glare tip x %.2f, "
-          "end x %.2f |y| %.2f, cap width %.2f, lower-edge rise head-on/bow min %.4f/%.4f end %.4f/%.4f, at x 10.3 |y| %.2f z %.2f"%(
-        post_w,skin_z(13.0,post),skin_z(*head1[-1]),skin_z(11.2,post),skin_z(*sill1[-1]),lower[len(lower)//2][0],
-        max(p[0] for p in upper),max(p[1] for p in lower),2*r,rise[0][1],rise[1][1],rise[0][2],rise[1][2],
-        *(lambda q:(q[1],skin_z(*q)))(min((p for p in lower if p[1]>0),key=lambda p:abs(p[0]-10.3)))))
-    if not all(ok for ok,_,_ in rise):
-        raise ValueError(f"Anti-glare lower edge flattens or droops before its cap: {rise}")
-    return panes,glare
+    q=min(info["lower"],key=lambda p:abs(p[0]-10.3))
+    print("COCKPIT: No.1/No.2 post %.3f in plan; No.1 head-on head %.3f->%.3f sill %.3f->%.3f; visor tip x %.3f, "
+          "end x %.3f, skin width %.3f->%.3f (min %.3f, tail chord %.3f), lower edge at x %.3f |y| %.3f z %.3f; "
+          "end rise head-on/bow %.4f/%.4f, droop %.4f"%(
+        post_w,skin_z(13.0,post),skin_z(*head1[-1]),skin_z(11.2,post),skin_z(*sill1[-1]),info["lower"][0][0],
+        line[-1][0],W1,W[-1],min(W),chord,*q,skin_z(*q),rise[0][1],rise[1][1],droop))
+    return panes,glare,info
 
 
 WINDSHIELD_SILL=lambda x:22.45+.17*(x-10.4)
 WINDSHIELD_HEAD=lambda x:23.3+.378*(x-11.3)
-cockpit_panes,anti_glare_form=flight_deck()
+# No. 2's aft post edge and No. 3 (side panel, an (x, z) quad on the side surface).
+NO2_AFT_X,NO3_X=14.7,15.25
+NO3=[(NO3_X,WINDSHIELD_SILL(NO3_X)),(NO3_X,WINDSHIELD_HEAD(NO3_X)),
+     (16.0,WINDSHIELD_HEAD(16.0)),(16.2,WINDSHIELD_SILL(16.2))]
+# Upper-deck light centres: 0.59 of the way from the band top (17.75) to the crown at x 35.5.
+LIGHT_Z=23.545
+cockpit_panes,anti_glare_form,cockpit_info=flight_deck()
+
+
+def cockpit_export(info,sign):
+    # Outer-skin samples (aircraft frame, one half) for the paths.py cockpit
+    # gates: pane sills (G1), post rows every 0.02 mm of |y| (G2, one bed z per
+    # row, as gear_feature) and dark-region footprints and samples (G3).
+    P=lambda x,y:[round(c,4) for c in skin_p(x,sign*y)]
+    y_at=info["y_at"]
+    def dense(c,step=.05):
+        out=[]
+        for a,b in zip(c,c[1:]):
+            n=max(1,math.ceil(math.dist(a,b)/step))
+            out+=[(a[0]+(b[0]-a[0])*k/n,a[1]+(b[1]-a[1])*k/n) for k in range(n)]
+        return out+[c[-1]]
+    def edge_dist(p,poly):
+        def seg(a,b):
+            ab=(b[0]-a[0],b[1]-a[1])
+            t=max(0,min(1,((p[0]-a[0])*ab[0]+(p[1]-a[1])*ab[1])/(ab[0]**2+ab[1]**2)))
+            return math.hypot(p[0]-a[0]-t*ab[0],p[1]-a[1]-t*ab[1])
+        return min(seg(a,b) for a,b in zip(poly,poly[1:]+poly[:1]))
+    # Post samples keep lap+0.05 in plan off the visor's sill line: the posts
+    # end on the visor, so their feet inside its lap are dark by design.
+    line=info["line"]
+    def line_dist(p):
+        return min(math.hypot(p[0]-a[0]-t*(b[0]-a[0]),p[1]-a[1]-t*(b[1]-a[1]))
+                   for a,b in zip(line,line[1:])
+                   for t in (max(0,min(1,((p[0]-a[0])*(b[0]-a[0])+(p[1]-a[1])*(b[1]-a[1]))/
+                                          max(1e-12,(b[0]-a[0])**2+(b[1]-a[1])**2))),))
+    def rows(poly):
+        out=[]
+        ys=[p[1] for p in poly]
+        for k in range(math.floor(min(ys)/.02)+1,math.ceil(max(ys)/.02)):
+            c=k*.02
+            xs=sorted(x0+(c-y0)*(x1-x0)/(y1-y0) for (x0,y0),(x1,y1) in zip(poly,poly[1:]+poly[:1])
+                      if (y0>c)!=(y1>c))
+            for a,b in zip(xs[::2],xs[1::2]):
+                if b-a>.2:
+                    n=max(1,int((b-a-.2)/.05))
+                    row=[(a+.1+(b-a-.2)*j/n,c) for j in range(n+1)]
+                    row=[P(*q) for q in row if line_dist(q)>=info["lap"]+.05]
+                    if len(row)>=2:
+                        out.append(row)
+        return out
+    sills=[[P(*q) for q in dense(rows_[0])] for rows_ in info["panes"]]
+    sills.append([P(x,y_at(x,WINDSHIELD_SILL(x))) for x in (NO3_X+(16.2-NO3_X)*k/19 for k in range(20))])
+    regions=[]
+    for rows_ in info["panes"]:
+        foot=rows_[0]+rows_[-1][::-1]
+        grid=[q for row in between(resample(rows_[0],40),resample(rows_[-1],40),12) for q in row]
+        regions.append(dict(axes="xy",foot=foot,samples=[P(*q) for q in grid if edge_dist(q,foot)>=.35]))
+    quad=lambda u,v:tuple(NO3[0][k]*(1-u)*(1-v)+NO3[3][k]*u*(1-v)+NO3[2][k]*u*v+NO3[1][k]*(1-u)*v for k in (0,1))
+    regions.append(dict(axes="xz",foot=NO3,samples=[P(x,y_at(x,z)) for x,z in
+                        (quad(u,v) for u in (.4,.5,.6) for v in (.3,.4,.5,.6,.7)) if edge_dist((x,z),NO3)>=.35]))
+    tail=[(a,b) for a,b in zip(info["line"],info["lower"]) if a[0]>=NO2_AFT_X]
+    regions.append(dict(axes="xy",foot=[a for a,_ in tail]+[b for _,b in tail[::-1]],
+                        samples=[P((a[0]+b[0])/2,(a[1]+b[1])/2) for a,b in tail]))
+    for r in regions:
+        r["foot"]=[[round(c,4) for c in p] for p in r["foot"]]
+    return dict(sills=sills,posts=[dict(foot=[[round(c,4) for c in p] for p in poly],rows=rows(poly))
+                                   for poly in info["posts"]],regions=regions)
 
 
 def export_mesh(obj,path,transform=I):
@@ -1359,7 +1449,7 @@ for side,obj in (("L",body),("R",right)):
         # back face (vertical or sideways extrusion is thinner on steep skin).
         # Rays that leave through a side wall sit on the inherent edge wedge.
         depths=[]
-        def normal_depth(part,surf,pts):
+        def normal_depth(part,surf,pts,any_face=False):
             m=part.matrix_world
             tree=BVHTree.FromPolygons([m@v.co for v in part.data.vertices],[q.vertices for q in part.data.polygons])
             back=[]
@@ -1369,7 +1459,7 @@ for side,obj in (("L",body),("R",right)):
                 n=n if n.dot(p-Vector((p.x,0,16)))>0 else -n
                 hit=tree.ray_cast(p+n*.3,-n)[0]
                 exit_,exit_n=tree.ray_cast(hit-n*1e-4,-n)[:2] if hit else (None,None)
-                if exit_ and exit_n.dot(-n)>.8:
+                if exit_ and (any_face or exit_n.dot(-n)>.8):
                     back.append((hit-exit_).length)
             if len(back)<len(pts)/2:
                 raise ValueError(f"Flight deck glazing: only {len(back)}/{len(pts)} rays reach the back face")
@@ -1377,19 +1467,20 @@ for side,obj in (("L",body),("R",right)):
         for rows in cockpit_panes:
             part=add(group,partition(obj,skin_slab("Flight deck glazing",rows,sign,plan=True)),4,"Flight deck glazing")
             normal_depth(part,lambda x,y:skin_p(x,sign*y),[q for row in rows[1:-1] for q in row[1:-1]])
-        sill,head=WINDSHIELD_SILL,WINDSHIELD_HEAD
-        no3=[(15.35,sill(15.35)),(15.35,head(15.35)),(15.95,head(15.95)),(16.2,sill(16.2))]
+        no3=NO3
         part=add(group,partition(obj,surface_window("Flight deck glazing",no3,sign)),4,"Flight deck glazing")
         quad_pt=lambda u,v:tuple(no3[0][k]*(1-u)*(1-v)+no3[3][k]*u*(1-v)+no3[2][k]*u*v+no3[1][k]*(1-u)*v for k in (0,1))
         normal_depth(part,lambda x,z:side_surface(x,z,sign),
                      [quad_pt(u,v) for u in (.15,.3,.5,.7,.85) for v in (.15,.3,.5,.7,.85)])
-        print("GLAZING DEPTH %s: %s mm along the skin normal"%(side,depths))
-        if min(depths)<.3:
-            raise ValueError(f"Flight deck glazing inlay too shallow: {depths}")
+        z0,z1=LIGHT_Z-.525,LIGHT_Z+.525
         for x in (31.2,35.5,39.8):
-            aperture=[(x-.3,24.8),(x+.3,24.8),(x+.43,24.93),(x+.43,25.72),
-                      (x+.3,25.85),(x-.3,25.85),(x-.43,25.72),(x-.43,24.93)]
+            aperture=[(x-.3,z0),(x+.3,z0),(x+.43,z0+.13),(x+.43,z1-.13),
+                      (x+.3,z1),(x-.3,z1),(x-.43,z1-.13),(x-.43,z0+.13)]
             add(group,partition(obj,panel("Upper deck light",aperture,y0,y1)),4,"Upper deck light")
+        crown=lambda x:surface_at(stations,x,3)+surface_at(stations,x,4)
+        if crown(35.5)-z1<3.0 or crown(22.4)-25.14<2.0:
+            raise ValueError(f"Upper deck lights/door too close to the crown: {crown(35.5)-z1:.2f}, "
+                             f"{crown(22.4)-25.14:.2f}")
         # Text-free curved return (film still f5): a 0.7 mm bowl that dips beneath
         # the stripes and curls back up; cut first so it stays continuous.
         arc=[]
@@ -1411,7 +1502,15 @@ for side,obj in (("L",body),("R",right)):
                 quad.append((p.x,zz))
             ys=sorted((.3*sign,8*sign))
             add(group,partition(obj,panel("Fin stripe",quad,*ys)),slot,"Fin stripe")
-        add(group,partition(obj,clone(anti_glare_form)),4,"Anti-glare panel")
+        part=add(group,partition(obj,clone(anti_glare_form)),4,"Anti-glare panel")
+        # The visor tail (0.45 mm in plan) is narrower than it is deep: its normal
+        # rays leave through the lower side wall, which then bounds the inlay.
+        normal_depth(part,lambda x,y:skin_p(x,sign*y),
+                     [((a[0]+b[0])/2,(a[1]+b[1])/2) for a,b in zip(cockpit_info["line"],cockpit_info["lower"])
+                      if NO2_AFT_X+.05<=a[0]<=16.2-.25],any_face=True)
+        print("GLAZING DEPTH %s: %s mm along the skin normal (No. 1-3, visor tail)"%(side,depths))
+        if min(depths)<.3:
+            raise ValueError(f"Flight deck glazing or visor inlay too shallow: {depths}")
         # Main-deck window row: one light alloy inlay per window, 0.8 mm deep.
         cutter=shells("Cabin windows",[([[p-n*.8 for p in pts],[p+n*.12 for p in pts]],False)
                                        for _,pts,(_,n) in window_sites[side]])
@@ -1496,7 +1595,9 @@ for group,parts in groups.items():
 (out/"geometry.json").write_text(json.dumps(dict(colors=colors,parts=stats,joints=joints,rotations=layout,
                                                 tire_contacts=tire_contacts,stand=stand_info,grooves=groove_log,
                                                 gear_features=gear_features,
-                                                hubs=hubs,windows={s:[[round(c,4) for c in (*c_,*n_)] for _,_,(c_,n_) in w]
+                                                hubs=hubs,
+                                                cockpit={g:cockpit_export(cockpit_info,s) for g,s in (("Fuselage_L",-1),("Fuselage_R",1))},
+                                                windows={s:[[round(c,4) for c in (*c_,*n_)] for _,_,(c_,n_) in w]
                                                          for s,w in window_sites.items()}),
                                            indent=2)+"\n")
 scene.world=bpy.data.worlds.new("Studio")

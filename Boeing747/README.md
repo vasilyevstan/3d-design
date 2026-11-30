@@ -4,9 +4,9 @@
 
 This is the **getaway aircraft from *Die Hard 2***: Evergreen's 747-121(A/SF) N473EV, with a short upper deck. It is shown just after lift-off: 15° nose-up, gear down, on a minimal one-legged stand. The model has the following detail:
 - **Nose and flight deck:**
-  - a smooth, seamless radome that runs into a fuller nose hump;
-  - a wraparound No. 1 windshield on each side, meeting at a 0.64 mm centre post, followed by No. 2 and No. 3 side panes in porcelain frames;
-  - a dark anti-glare panel that dips to a point on the centreline and rises outboard in a U under the windshield.
+  - a smooth, seamless radome that runs into the short upper-deck hump, whose crown stands 2.9 mm (about 1.0 m full size) above the main crown, as in Boeing's body data;
+  - a wraparound No. 1 windshield on each side, meeting at a 0.64 mm centre post, followed by No. 2 and No. 3 side panes separated by porcelain posts;
+  - one dark anti-glare visor from a point on the centreline to No. 3's aft corner. Its lower edge rises outward in a U, and the panes sit in it as one dark shape, as on N473EV.
 - **Windows:** a continuous main-deck window row in the dark band. There are 72 windows on the port side, where the main-deck cargo door interrupts the row, and 81 on the starboard side. The row continues over the wing root, as on the aircraft.
 - **Doors:** five engraved passenger-door outlines per side, the port cargo-door outline, starboard lower cargo doors, a bulk cargo door and the forward nose-gear door outline on the belly.
 - **Surface lines:** the tail-cone joint, wing control-surface breaks and the rudder split.
@@ -51,7 +51,7 @@ The nose axle is 21.94 mm behind the radome, and the fin rises above the crown a
 
 **Livery.** It follows same-airframe photographs and film stills, with the titles removed for the film:
 - a dark upper band carrying the main-deck windows, a white cheatline and a green lower band, all continuous across the radome, over a white belly. The bands run level along the forward fuselage (dark 15.30–17.75 mm, white 14.60–15.30 mm, green 12.30–14.60 mm above the tire plane) and only sweep up towards the tail aft of x ≈ 166 mm;
-- a dark anti-glare panel under a wraparound windshield;
+- one dark anti-glare visor that takes in the wraparound windshield;
 - three upper-deck lights per side;
 - on the fin, two dark and two green diagonal stripes and a text-free dark ring.
 
@@ -83,18 +83,18 @@ Do not scale individual objects, auto-arrange, or flatten the colored volumes in
 
 | AMS slot | Filament in project | Where it goes | Spool use, all plates |
 | --- | --- | --- | ---: |
-| 1 | Porcelain / warm white `#F3F1E9` | Fuselage, white belly, cheatline, frames, fin, engine cowls | 86.60 g |
+| 1 | Porcelain / warm white `#F3F1E9` | Fuselage, white belly, cheatline, cockpit posts, fin, engine cowls | 86.30 g |
 | 2 | Evergreen green `#267156` | Lower fuselage band, two fin stripes | 37.11 g |
 | 3 | Alloy / light gray `#A6ACB0` | Main-deck windows, wings, canoes, inlet lips, cores, spinners, gear structure, hubs, keys | 70.78 g |
-| 4 | Blue black `#243542` | Glazing, upper band, anti-glare panel, fin stripes and ring, fans, exhaust, tires, stand | 46.84 g |
+| 4 | Blue black `#243542` | Glazing, upper band, anti-glare visor, fin stripes and ring, fans, exhaust, tires, stand | 46.86 g |
 
 | Plate | Named objects and orientation | Estimated time | Filament incl. purge and tower |
 | --- | --- | ---: | ---: |
-| 1 | `Fuselage_L`, `Fuselage_R`. Glue faces down; tailplanes, fin and inner wing roots are integral | 11 h 02 m 11 s | 157.10 g |
+| 1 | `Fuselage_L`, `Fuselage_R`. Glue faces down; tailplanes, fin and inner wing roots are integral | 11 h 01 m 34 s | 156.82 g |
 | 2 | 20 objects:<br>• `Wing_L`, `Wing_R` lie on the lower wing land.<br>• `Wing_L_Canoes`, `Wing_R_Canoes` lie mounting face down.<br>• The four `Engine_*` bodies stand intake-down on a brim.<br>• The four `Engine_*_Fan` inserts lie blades up.<br>• The five `Gear_*` lie on their side.<br>• `Dowel_Front`, `Dowel_Middle`, `Dowel_Aft` | 5 h 01 m 57 s | 67.89 g |
-| 3 | `Stand`, upright with the base on the bed | 1 h 06 m 27 s | 16.34 g |
+| 3 | `Stand`, upright with the base on the bed | 1 h 06 m 28 s | 16.34 g |
 
-Total slicer estimate: **17 h 10 m 35 s and 241.33 g from the spools**. Deposited parts are about **57.33 g for the aircraft and 16.34 g for the stand**. The difference is purge and the 29.95 g prime tower. Leave some filament beyond the estimates.
+Total slicer estimate: **17 h 09 m 59 s and 241.05 g from the spools**. Deposited parts are about **57.05 g for the aircraft and 16.34 g for the stand**. The difference is purge and the prime tower. Leave some filament beyond the estimates.
 
 Print the plates separately. Before sending each plate, check the four slot mappings and that the bed is clear.
 
@@ -129,25 +129,27 @@ All of these checks are on the exported meshes and the sliced G-code. None of th
   - The 18 keyed joints were also sectioned with +0.08 mm on each key and −0.08 mm on each socket.
   - Sampled G-code clearance is 0.20–0.22 mm per side at the structural keys and the stand peg. The canoe keys and fan seats sample wider, at 0.35–0.60 mm.
   - All 18 tire contacts lie on z = 0.
-  - The nearest gear, engine or wing to the stand is 1.00 mm; the stand neck clears the belly by 0.67 mm.
+  - The nearest gear, engine or wing to the stand is 0.96 mm; the stand neck clears the belly by 0.68 mm.
 - **Details in the G-code.**
   - 72 and 81 separate alloy window regions survive in the port and starboard halves.
   - All four fans keep 12 separate vane clusters on consecutive layers.
   - There are 18 distinct dark tire regions.
 - **Flight deck.**
-  - Each half keeps its 0.32 mm half of the centre post on every glazing layer.
-  - The No. 1/No. 2 post is 0.60 mm wide (52–53 porcelain wall segments over 13 layers per half). The No. 2/No. 3 mullion is 0.55 mm (132–142 segments over 21 layers).
-  - The porcelain frame between the anti-glare panel and the windshield is 0.62 mm, and its true 3D gap to every pane is 0.619 mm. At least 13 porcelain wall segments print in it on each of the 2 layers beside the seam.
-  - The dark glazing inlays are at least 0.66 / 0.54 / 0.50 mm deep along the skin normal (No. 1 / No. 2 / No. 3).
+  - Each half keeps its 0.32 mm half of the centre post on its glazing layers (100% of the post's G-code samples are porcelain; 25% when its own paths are removed).
+  - The No. 1/No. 2 post is 0.60 mm wide (62–67 porcelain wall segments over 11 layers per half). The No. 2/No. 3 mullion is 0.55 mm (125–128 segments over 19 layers); 89–90% of its G-code samples are porcelain (2% with its own paths removed).
+  - The visor meets every pane sill on the outer skin: 100% of the sill samples of all six panes touch it, with no porcelain gap, and it covers No. 3's aft corner. Swapping the candidate 15 panel back in fails this check (0% coverage).
+  - The dark regions behind No. 1, No. 2 and No. 3 are 100% dark in the G-code (0% with their own paths removed), and the visor tail is dark in 88% of its 0.1 mm x-bins on 4 layers.
+  - The visor's lower edge rises outward from its lowest point (largest droop 0.005 mm; a build without the widening step is rejected at 0.33 mm).
+  - The dark glazing inlays are at least 0.64 / 0.53 / 0.51 mm deep along the skin normal (No. 1 / No. 2 / No. 3), and the visor tail 0.35 mm.
   - The posts are checked in 3D, not only in plan. A control narrows each post to 0.40 mm, and the gate then fails.
 - **Gear detail.** Each feature is checked in the G-code: torque-link arms on all five gears, side-brace rods and door keels on all four main gears. Coverage is 100% each; the nose links span 4 layers.
-- **Negative control.** `--suppress-gear-features` removes the paths of the 18 gear features, the 4 cockpit mullions and the 2 anti-glare frames; every one of them then fails, as it should.
+- **Negative control.** `--suppress-gear-features` removes the paths of the 18 gear features and the 4 cockpit mullions; every one of them then fails, as it should. The cockpit post and dark-region checks remove each feature's own paths on every run.
 - **Engraved lines.**
-  - 363 of 363 gated groove probes have walls inside the groove.
-  - The gate covers only probes facing up on the bed (normal z ≥ 0.98) and at least 0.2 mm deep. That excludes 418 of 781 probes: 358 on curved or steep skin, 48 on the centre seam and 12 shallow elevator-hinge probes.
+  - 359 of 359 gated groove probes have walls inside the groove.
+  - The gate covers only probes facing up on the bed (normal z ≥ 0.98) and at least 0.2 mm deep. That excludes 419 of 778 probes: 359 on curved or steep skin, 48 on the centre seam and 12 shallow elevator-hinge probes.
   - The excluded probes include most door outlines, the upper-deck door outline, the belly nose-gear door outline and the elevator hinges. Those lines are present in the mesh but are **not proven to survive slicing**.
 - **Stand.**
-  - Deposited aircraft CG sits 0.014 mm from the post axis.
+  - Deposited aircraft CG sits 0.006 mm from the post axis.
   - The base-edge margin is 45.99 mm and the tip angle 38.8°.
   - Static neck stress is about 0.17 MPa.
   - These are estimates, not tests of adhesion, creep or knocks.

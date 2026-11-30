@@ -1,6 +1,58 @@
 # N473EV — review decisions
 
-## Nose, flight deck and minimal stand: accepted for digital release (candidate 15)
+## Issue #1 photo comparison: accepted for digital release (candidate 16)
+
+In issue #1 the user put a candidate 15 render next to four photographs of real 747s, including N473EV, and asked "Does it look the same?". Matched-camera renders and an exact-scale overlay on a side photo of N473EV showed three differences:
+- the upper-deck hump was about 1.7 mm too tall;
+- the upper-deck lights sat about 1.8 mm too high;
+- the flight deck read as a cartoon face: separate dark panes ("eyes") above a separate anti-glare panel ("mouth") in a porcelain frame. On N473EV the mask meets the glazing as one dark visor.
+
+**Process.** **Claude Opus 5.5** led and gave every binding ruling. **GPT-6.2 Sol** challenged independently and **GPT-6.1 Sol** defended and deliberated. The same three models then reviewed the plan before implementation. The photographs and the side-by-side sheets were compared locally and are not redistributed.
+
+| Round | Outcome |
+| --- | --- |
+| Critique (Opus lead, GPT-6.2 Sol challenge, in parallel) | Both confirmed the hump, light and "face" findings, with different targets (hump peak 27.69 vs 28.10; light centre 23.55 vs 23.75; mask lapped vs a 0.58 mm sill). |
+| Deliberation (GPT-6.1 Sol) | Sided with Opus on hump, lights and abutment; kept the candidate 15 pane registration and the window row; asked for stronger gates. |
+| Ruling (Opus) | Decisions D1–D18 (below). |
+| Plan review (all three) | Both GPT reviews found blockers: an impossible whole-edge rise test, stale targets, and weak gate attribution. Opus issued an amended final ruling, with every number recomputed by `build.py`'s own helpers and the gate code dry-run on candidate 15 artefacts. |
+| Build validation (Opus) | **NOT PASS, one fix.** The visor's lower edge sagged 0.33 mm along No. 2 ("mustache" head-on, a shoulder in 3/4). Fixed and re-shot. |
+| Final | **PASS** on Opus's pre-stated rebuild acceptance values; all gates and controls pass. |
+
+### Decisions (D1–D18, as amended by the final ruling)
+
+- **D1 hump.** Peak 27.69 at x 29, 2.89 mm above the main crown (candidate 15: 4.52). Boeing body data and a perspective-free photo measurement give 2.7–2.8. The hump column of `stations` becomes {23: 3.30, 32: 3.00, 46: 2.25, 54: 1.60, 62: 0.80}; `HUMP_N` stays 1.5 (D9).
+- **D2 lights.** Centre z 23.545 (apertures 23.02–24.07), from the light-to-crown ratio of 0.58–0.60 measured in three photographs; the build ratio is 0.592.
+- **D3 RH upper-deck door.** z 22.00–25.14, so its top is level with the cockpit head line, as in the photographs.
+- **D4–D5 visor.** No porcelain frame: the mask laps 0.08 mm under the panes and runs continuously from the centreline tip (x 8.3) to No. 3's aft corner (x 16.20), with candidate 15's lip under No. 1, a taper to a 0.75 mm skin width and a square end.
+- **D6–D8 panes.** Candidate 15 registration kept (No. 1 sill x 11.2, head x 13.0, centre post 0.64). No. 1/No. 2 post stays 0.60. No. 2 ends at x 14.70; No. 3 is (15.25, sill), (15.25, head), (16.00, head), (16.20, sill).
+- **D10.** The small crown rise at x 12–15 from the new hump slope is accepted.
+- **D11–D12.** The main-deck window row, engine/gear contrast and main-section depth are unchanged and recorded as open items.
+- **D13–D17 gates.** The porcelain-frame and seam-strip gates are removed openly, because the feature is deleted; no threshold is lowered. New gates, each with a negative control:
+  - **G1 sill abutment:** analytic outer-skin sill samples every 0.05 mm must touch the visor (coverage ≥ 0.90, longest gap ≤ 0.30, No. 3's aft corner covered).
+  - **G2 posts:** G-code porcelain at rows derived from geometry on real slice planes (≥ 0.90 centre, ≥ 0.80 others, every row covered); each post's own paths removed must fail.
+  - **G3 dark regions:** pane-local dark coverage ≥ 0.60 on ≥ 2 layers, with own-footprint removal failing; visor tail dark in ≥ 0.80 of x-bins on ≥ 2 layers.
+  - Mullion presence per layer kept.
+- **D18.** Mask and panes stay separate bodies of the same slot; object counts are unchanged.
+- **Visor shape gate.** The amended ruling replaced the whole-edge rise with R1–R5 (end rise, band height, no trough, no forward run, tail width). Build validation **withdrew the premise** that a whole-edge rise was unreachable: widening the band (never narrowing it) down to the lower convex hull of its edge restores it. **R6** (droop ≤ 0.01 behind the lowest point) restores candidate 15's monotonic rule. The x 10.3 lower-edge target changed from 22.59 to 22.30, which also matches the photo registration.
+- **Overturned or withdrawn:** the 0.62 mm porcelain frame and seam strip; the whole-edge rise "unreachable" premise; the perspective-fit fallback F2; truncating the visor at x 14.7.
+
+**Deviation accepted by Opus.** The G2 post check skips post samples within the visor lap plus 0.05 mm (0.13 mm in plan) of the sill line. The posts end on the visor, so those feet are dark by design. No threshold changed, rows still need ≥ 2 samples, and the controls still fail. Without it, a 2-sample foot row of the No. 2/No. 3 post at layer 5.12 failed.
+
+**Fallback used.** F6, the stand pivot: x 96.86 → 97.09 put the lighter aircraft's CG back on the post axis (offset 0.226 → 0.006 mm).
+
+### Final digital evidence (candidate 16)
+
+- **Build.** No. 1 head 24.999 → 24.597 and sill 23.977 → 23.803 head-on; visor tip x 8.295, end x 16.200, width 1.513 → 0.750; lower edge at x 10.30 z 22.304; droop 0.0047; glazing depth ≥ 0.51 (panes) and 0.35 (visor tail).
+- **Assembly.** 22 swept paths and 18 sectioned fits; all 18 tires at z = 0; nearest hardware to the stand 0.955 mm; neck to belly 0.676 mm.
+- **G-code.** G1 1.0 coverage and no gap on all six panes. G2: centre 1.0 (own paths removed 0.25), No. 1/No. 2 1.0 (0.338), No. 2/No. 3 0.90/0.889 (0.022). G3 1.0 behind each pane (0.0 with own paths removed); tail 0.875 of bins on 4 layers. Mullions 0.60/0.55 mm. 359 of 359 gated groove probes pass (the lowered door outline has 2 fewer gated probes per side).
+- **Negative controls.** `--suppress-gear-features`: all 18 gear features and 4 mullions fail; 4 posts narrowed to 0.40 mm fail. One-off: candidate 15's anti-glare panel swapped into the candidate 16 output fails G1 (coverage 0.0, gap 3.05 mm); a build without the widening step fails R6. Candidate 15's G-code gives 0 visor-tail bins.
+- **Renders.** Hump excess 2.891 (target 2.6–3.15); light ratio 0.592 (0.59 ± 0.03); the crown lies on the N473EV side photo's crown edge in the exact-scale overlay (an edge detector, which picks up the blur halo, reads 0.5–0.7 mm below it; candidate 15 read 0.6–1.3 mm above it); door top 25.14 vs glazing head 25.08; head-on, one visor with a U-shaped lower edge and white posts.
+- **Stand.** Aircraft 57.05 g, stand 16.34 g; CG 0.006 mm from the post axis; margin 45.99 mm; tip angle 38.8°.
+- **Slice.** 17 h 09 m 59 s and 241.05 g over three plates (candidate 15: 17 h 10 m 35 s, 241.33 g). 3MF SHA-256: `dd3c3c0816074898cee37c369e6aff6eba196a106fe0e80fc10804bae34d4160`.
+
+Nothing has been physically printed.
+
+## Superseded: nose, flight deck and minimal stand (candidate 15)
 
 After candidate 14 (`043668e`) the user asked for a "minimalistic, big lower and light" stand inspired by the Margaret project, and more realism. They said the cockpit, front fuselage and nose did "not seem right". The close-up they sent showed three problems:
 - a grey seam ring that made the radome look like a separate cap;
