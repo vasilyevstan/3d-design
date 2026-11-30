@@ -107,13 +107,13 @@ def stats(ob):
     return {"faces": len(ob.data.polygons), "nonmanifold": bad, "vol_mm3": round(vol, 3)}
 
 
-def blade(name, theta0):
+def blade(name, theta0, r_in=R_IN):
     def h(r):
         if r <= R_ROUND:
             return BLADE_H
         u = (r-R_ROUND)/(D/2-R_ROUND)
         return max(BLADE_H*math.sqrt(max(1.0-u*u, 0.0)), 0.45)
-    rs = [R_IN+(D/2-R_IN)*i/24 for i in range(25)]
+    rs = [r_in+(D/2-r_in)*i/24 for i in range(25)]
     rings, nv = [], 10
     for r in rs:
         hz = h(r)
@@ -324,6 +324,106 @@ rad = max(math.hypot((v.co-F).dot(Y), (v.co-F).dot(UP)) for v in prop.data.verti
 clear["prop_diameter_mm"] = round(2*rad, 3)
 clear["cap_tip_x"] = round(min(v.co.x for v in cp.data.vertices), 3)
 log("clearances", clear)
+
+# ---------------------------------------------------------------- rev 22: one-piece print-in-place unit (rotor + captive pin)
+# Printed aft face down (blades' aft edges on the bed). Frame: z = h along +A from the hub's aft face, columns (Y, UP, A).
+UNIT = os.environ.get("PROP_UNIT", "1") == "1"
+U_HUB_R, U_PIN_R, U_GAP, U_CONE = 2.3, 0.6, 0.3, 0.3*math.sqrt(2.0)   # radial gap 0.30; cones 0.30 normal = 0.42 axial
+U_BORE_R = U_PIN_R+U_GAP
+U_HEAD_R, U_CB_R, U_HEAD_H = 1.15, 1.55, 0.5      # head (the "prop nut") in a counterbore: 0.40 radial (slices ~0.33)
+U_HEAD_CH, U_CB_CH = 0.2, 0.3                     # first-layer reliefs: 0.6 mm gap in the first layer
+U_SH0 = HUB_L+0.3                                 # stub flare starts 0.3 above the hub's forward face
+U_COLLAR_R, U_STUB_R = 0.95, 0.85                 # collar D1.9 > bore D1.8 keeps the unit together; stub D1.7
+U_END = HUB_L+BOSS_S0+AX_DEPTH                    # stub bottoms in the strut bore: that sets the 0.2 boss gap
+U_R_IN = 1.85
+Faft = F-A*HUB_L
+TU = Matrix.Translation(Faft) @ Matrix((Y, UP, A)).transposed().to_4x4()
+if UNIT:
+    hc0 = U_HEAD_H+U_CONE-(U_CB_R-U_HEAD_R)
+    rotor = revolve("Prop_unit", [(U_CB_R+U_CB_CH, 0.0), (U_HUB_R-0.2, 0.0), (U_HUB_R, 0.2), (U_HUB_R, HUB_L-0.2),
+                                  (U_HUB_R-0.2, HUB_L), (U_BORE_R+0.15, HUB_L), (U_BORE_R, HUB_L-0.15),
+                                  (U_BORE_R, hc0+U_CB_R-U_BORE_R), (U_CB_R, hc0), (U_CB_R, U_CB_CH)])
+    for k in range(3):
+        G.boolean(rotor, blade("UBlade%d" % k, 2*math.pi*k/3+0.0137, U_R_IN), "UNION")
+    zc = U_SH0+U_COLLAR_R-U_PIN_R
+    pin = revolve("Prop_unit_pin", [(0.0, 0.0), (U_HEAD_R-U_HEAD_CH, 0.0), (U_HEAD_R, U_HEAD_CH), (U_HEAD_R, U_HEAD_H),
+                                    (U_PIN_R, U_HEAD_H+U_HEAD_R-U_PIN_R), (U_PIN_R, U_SH0), (U_COLLAR_R, zc),
+                                    (U_COLLAR_R, zc+0.3), (U_STUB_R, zc+0.3+U_COLLAR_R-U_STUB_R),
+                                    (U_STUB_R, U_END-0.1), (U_STUB_R-0.1, U_END), (0.0, U_END)])
+    for o in (rotor, pin):
+        o.data.transform(TU)
+        log(o.name, stats(o))
+    tr, tp = bvh(rotor), bvh(pin)
+    unit_gap = round(min(min(tp.find_nearest(v.co)[3] for v in rotor.data.vertices),
+                         min(tr.find_nearest(v.co)[3] for v in pin.data.vertices)), 3)
+    # sliced-layer gaps: horizontal rotor-pin gap at each layer mid-plane (first layer 0.2, then 0.16)
+    layer_gaps = []
+    hs = [0.1]+[0.2+0.16*(k+0.5) for k in range(int((HUB_L-0.2)/0.16))]
+    rprof = [(U_CB_R+U_CB_CH, 0.0), (U_CB_R, U_CB_CH), (U_CB_R, hc0), (U_BORE_R, hc0+U_CB_R-U_BORE_R),
+             (U_BORE_R, HUB_L-0.15), (U_BORE_R+0.15, HUB_L)]
+    sprof = [(U_HEAD_R-U_HEAD_CH, 0.0), (U_HEAD_R, U_HEAD_CH), (U_HEAD_R, U_HEAD_H),
+             (U_PIN_R, U_HEAD_H+U_HEAD_R-U_PIN_R), (U_PIN_R, U_SH0)]
+    for h in hs:
+        def interp(prof, h):
+            for (r0, z0), (r1, z1) in zip(prof, prof[1:]):
+                if z0 <= h <= z1:
+                    return r0+(r1-r0)*(h-z0)/(z1-z0) if z1 > z0 else min(r0, r1)
+        layer_gaps.append(round(interp(rprof, h)-interp(sprof, h), 3))
+    log("unit gap", unit_gap, "layer gaps", list(zip([round(h, 2) for h in hs], layer_gaps)))
+    # play: axial travel to first contact (aft: head cones; forward: strut boss face), tilt about the best axial pivot
+    obst_bm = bmesh.new(); obst_bm.from_mesh(pin.data); obst_bm.from_mesh(strut.data)
+    obst = BVHTree.FromBMesh(obst_bm); obst_bm.free()
+
+    def hits(T):
+        bm = bmesh.new(); bm.from_mesh(rotor.data); bm.transform(T); t = BVHTree.FromBMesh(bm); bm.free()
+        return bool(t.overlap(obst))
+
+    play = {}
+    for sgn, key in ((-1, "aft_mm"), (1, "fwd_mm")):
+        d = 0.0
+        while d < 2.0 and not hits(Matrix.Translation(A*sgn*(d+0.01))):
+            d += 0.01
+        play[key] = round(d, 2)
+    tilt = {}
+    for axn, ax in (("Y", Y), ("UP", UP)):
+        for sgn in (-1, 1):
+            best = (0.0, 0.0)
+            for hp in [0.25*k for k in range(13)]:
+                piv = Faft+A*hp
+                a_ = 0.0
+                while a_ < 30.0 and not hits(Matrix.Translation(piv) @ Matrix.Rotation(math.radians(sgn*(a_+0.25)), 4, ax)
+                                             @ Matrix.Translation(-piv)):
+                    a_ += 0.25
+                best = max(best, (a_, hp))
+            tilt["%s%+d" % (axn, sgn)] = {"deg": best[0], "pivot_h": best[1], "axis": axn, "sign": sgn}
+    log("unit play", play, "tilt", tilt)
+    # clearances of the swept blades at nominal, pushed aft, and rocked to each tilt limit
+    states = {"nominal": Matrix.Identity(4), "aft": Matrix.Translation(-A*play["aft_mm"])}
+    for k_, v_ in tilt.items():
+        piv = Faft+A*v_["pivot_h"]
+        states["tilt_"+k_] = (Matrix.Translation(piv) @ Matrix.Rotation(math.radians(v_["sign"]*v_["deg"]), 4,
+                              Y if v_["axis"] == "Y" else UP) @ Matrix.Translation(-piv))
+    rud_t = {0: rt}
+    for ang in (-35, -20, 20, 35):
+        Rr = Matrix.Translation((rx, 0, 0)) @ Matrix.Rotation(math.radians(ang), 4, "Z") @ Matrix.Translation((-rx, 0, 0))
+        bm = bmesh.new(); bm.from_mesh(rud.data); bm.transform(Rr); rud_t[ang] = BVHTree.FromBMesh(bm); bm.free()
+    unit_clear = {}
+    for sk, ST in states.items():
+        pts = []
+        for k in range(36):
+            Rk = Matrix.Translation(F) @ Matrix.Rotation(math.radians(10*k), 4, A) @ Matrix.Translation(-F)
+            pts += [ST @ (Rk @ v.co) for v in rotor.data.vertices]
+        pts += [ST @ v.co for v in pin.data.vertices if (v.co-Faft).dot(A) < 0.05]   # the visible head
+        unit_clear[sk] = {"hull": round(min(ht.find_nearest(p)[3] for p in pts), 3)}
+        for ang, t in rud_t.items():
+            unit_clear[sk]["rudder_%+d" % ang] = round(min(t.find_nearest(p)[3] for p in pts), 3)
+    unit_min = {"hull": min(v["hull"] for v in unit_clear.values()),
+                "rudder": min(vv for v in unit_clear.values() for kk, vv in v.items() if kk.startswith("rudder"))}
+    log("unit clearances", unit_clear, "min", unit_min)
+    bm = bmesh.new(); bm.from_mesh(rotor.data); bm.from_mesh(pin.data); bm.to_mesh(rotor.data); bm.free()
+    bpy.data.objects.remove(pin, do_unlink=True)
+    unit = rotor
+    log("unit joined", stats(unit))
 for o in (hull_ob, rud):
     bpy.data.objects.remove(o, do_unlink=True)
 
@@ -360,16 +460,19 @@ def weld(ob):                                          # float32 STL welds what 
     bm.to_mesh(ob.data); bm.free()
 
 
-for ob in (strut, prop, cp):
+PARTS = [strut, prop, cp]+([unit] if UNIT else [])
+for ob in PARTS:
     weld(ob)
 st_strut = stats(strut)
 beds = {"Propeller": to_bed(prop, inv_prop), "Prop_cap": to_bed(cp, inv_cap), "Prop_strut": to_bed(strut, Rs)}
-for ob in (strut, prop, cp):
+if UNIT:
+    beds["Prop_unit"] = to_bed(unit, TU.inverted())
+for ob in PARTS:
     write_stl(ob, os.path.join(OUT, ob.name+".stl"))
     write_stl(ob, os.path.join(OUT, ob.name+"-bed.stl"), beds[ob.name])
 # print-orientation check: what touches the bed
 bed_check = {}
-for ob in (strut, prop, cp):
+for ob in PARTS:
     bm = bmesh.new(); bm.from_mesh(ob.data); bm.transform(beds[ob.name])
     area = sum(f.calc_area() for f in bm.faces if all(v.co.z < 0.02 for v in f.verts))
     bed_check[ob.name] = {"bed_area_mm2": round(area, 2), "height_mm": round(max(v.co.z for v in bm.verts), 2)}
@@ -387,9 +490,17 @@ info = {"colour": COLOUR, "hex": HEX, "shaft_angle_deg": math.degrees(ALPHA), "h
                  "in_cap": round(AXLE_L-AX_DEPTH-2*GAP-HUB_L, 2), "end_play": 2*GAP},
         "mesh": {"Prop_strut": st_strut, "Propeller": stats(prop), "Prop_cap": stats(cp)},
         "clearance": clear, "bed": bed_check}
+if UNIT:
+    info["unit"] = {"hub_d": 2*U_HUB_R, "pin_d": 2*U_PIN_R, "bore_d": 2*U_BORE_R, "radial_gap": U_GAP,
+                    "cone_gap_normal": 0.3, "cone_gap_axial": round(U_CONE, 3), "head_d": 2*U_HEAD_R,
+                    "counterbore_d": 2*U_CB_R, "head_h": U_HEAD_H, "head_ch": U_HEAD_CH, "cb_ch": U_CB_CH,
+                    "roof_h": round(hc0, 4), "first_layer_gap": layer_gaps[0], "collar_d": 2*U_COLLAR_R,
+                    "stub_d": 2*U_STUB_R, "stub_tip_h": U_END, "boss_gap": BOSS_S0, "min_gap_mm": unit_gap,
+                    "layer_gaps": dict(zip(["%.2f" % h for h in hs], layer_gaps)), "play": play, "tilt": tilt,
+                    "clearance": unit_clear, "clearance_min": unit_min, "mesh": stats(unit)}
 json.dump(info, open(os.path.join(OUT, "prop.json"), "w"), indent=1)
 bad = [k for k, v in info["mesh"].items() if v["nonmanifold"] or not v["faces"]]
-for ob in (strut, prop, cp):                           # the gate plate_v7.py applies: re-import the written STLs
+for ob in PARTS:                                       # the gate plate_v7.py applies: re-import the written STLs
     for suf in ("", "-bed"):
         bpy.ops.wm.stl_import(filepath=os.path.join(OUT, ob.name+suf+".stl"))
         im = bpy.context.selected_objects[0]
@@ -403,14 +514,15 @@ if bad:
 
 # ---------------------------------------------------------------- add to the boat scene
 if os.environ.get("PROP_BLEND", "1") == "1":
-    names = [o.name for o in (strut, prop, cp, axle)]
+    names = [o.name for o in (strut, prop, cp, axle)]+["Prop_unit"]
+    shown = ["Prop_strut", "Prop_unit"] if UNIT else names[:3]    # rev 22: the one-piece unit replaces prop + cap + axle
     blend = os.path.join(OUT, "Margaret.blend")
     bpy.ops.wm.open_mainfile(filepath=blend)
     for n in names:
         if n in bpy.data.objects:
             bpy.data.objects.remove(bpy.data.objects[n], do_unlink=True)
     # meshes from the previous file are gone after open_mainfile: rebuild from the written STLs
-    for n in names[:3]:
+    for n in shown:
         bpy.ops.wm.stl_import(filepath=os.path.join(OUT, n+".stl"))
         ob = bpy.context.selected_objects[0]; ob.name = n; ob.data.name = n
         ob["printable"] = True; ob["print_colour"] = COLOUR
@@ -422,23 +534,24 @@ if os.environ.get("PROP_BLEND", "1") == "1":
         bsdf.inputs["Base Color"].default_value = c4; bsdf.inputs["Roughness"].default_value = 0.45
         ob.data.materials.clear(); ob.data.materials.append(mat)
         ob.select_set(False)
-    me = bpy.data.meshes.new("Preview_Axle")
-    bm = bmesh.new()
-    prof = [(0.0, 0.0), (AX_R, 0.0), (AX_R, AXLE_L), (0.0, AXLE_L)]
-    ring = [[bm.verts.new((r*math.cos(2*math.pi*k/24), r*math.sin(2*math.pi*k/24), z)) for r, z in prof] for k in range(24)]
-    for k in range(24):
-        r0, r1 = ring[k], ring[(k+1) % 24]
-        for j in range(4):
-            bm.faces.new((r0[j], r1[j], r1[(j+1) % 4], r0[(j+1) % 4]))
-    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-6)
-    bm.transform(Matrix.Translation(F+A*(BOSS_S0+AX_DEPTH)) @ M3.to_4x4())
-    bm.to_mesh(me); bm.free()
-    ob = bpy.data.objects.new("Preview_Axle", me); bpy.context.scene.collection.objects.link(ob)
-    ob["printable"] = False
-    m2 = bpy.data.materials.get("Filament axle preview") or bpy.data.materials.new("Filament axle preview")
-    m2.use_nodes = True
-    m2.node_tree.nodes.get("Principled BSDF").inputs["Base Color"].default_value = (0.75, 0.75, 0.72, 1)
-    ob.data.materials.append(m2)
+    if not UNIT:
+        me = bpy.data.meshes.new("Preview_Axle")
+        bm = bmesh.new()
+        prof = [(0.0, 0.0), (AX_R, 0.0), (AX_R, AXLE_L), (0.0, AXLE_L)]
+        ring = [[bm.verts.new((r*math.cos(2*math.pi*k/24), r*math.sin(2*math.pi*k/24), z)) for r, z in prof] for k in range(24)]
+        for k in range(24):
+            r0, r1 = ring[k], ring[(k+1) % 24]
+            for j in range(4):
+                bm.faces.new((r0[j], r1[j], r1[(j+1) % 4], r0[(j+1) % 4]))
+        bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-6)
+        bm.transform(Matrix.Translation(F+A*(BOSS_S0+AX_DEPTH)) @ M3.to_4x4())
+        bm.to_mesh(me); bm.free()
+        ob = bpy.data.objects.new("Preview_Axle", me); bpy.context.scene.collection.objects.link(ob)
+        ob["printable"] = False
+        m2 = bpy.data.materials.get("Filament axle preview") or bpy.data.materials.new("Filament axle preview")
+        m2.use_nodes = True
+        m2.node_tree.nodes.get("Principled BSDF").inputs["Base Color"].default_value = (0.75, 0.75, 0.72, 1)
+        ob.data.materials.append(m2)
     bpy.ops.wm.save_as_mainfile(filepath=blend)
-    log("blend updated", names)
+    log("blend updated", shown)
 log("DONE")

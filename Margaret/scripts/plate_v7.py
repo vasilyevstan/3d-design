@@ -22,15 +22,19 @@ PLATES = [("Margaret 1 - upper hull", ["Hull_upper"]),
           ("Margaret 3 - mast, furler, boom, wheels", ["Mast", "Furler", "Boom", "Wheel_Port", "Wheel_Starboard"]),
           ("Margaret 4 - display stand and display sail", ["Stand", "Display_sail"])]
 PROP_PARTS = ["Prop_strut", "Propeller", "Propeller_spare", "Prop_cap", "Prop_cap_spare"]
-if os.path.exists(os.path.join(OUT, "Prop_strut-bed.stl")):     # rev 21: prop_v7.py was run on this build
+UNIT_PARTS = ["Prop_strut", "Prop_unit", "Prop_unit_spare", "Propeller_kit", "Prop_cap_kit"]
+if os.path.exists(os.path.join(OUT, "Prop_unit-bed.stl")):      # rev 22: one-piece prop units + one 3-part kit as fallback
+    PLATES.append(("Margaret 5 - one-piece propeller, strut, fallback kit (black, one spool)", UNIT_PARTS))
+elif os.path.exists(os.path.join(OUT, "Prop_strut-bed.stl")):   # rev 21: prop_v7.py was run on this build
     PLATES.append(("Margaret 5 - propeller, strut, spinner (black, one spool)", PROP_PARTS))
 MAIN = {"Hull_upper": WHITE, "Hull_lower": BLUE, "Fin_cap": BLUE, "Ballast_cup": BLUE, "Rudder": BLUE, "Mast": WHITE,
         "Furler": WHITE, "Boom": WHITE, "Wheel_Port": INK, "Wheel_Starboard": INK, "Stand": INK, "Display_sail": WHITE,
-        "Prop_strut": BLACK, "Propeller": BLACK, "Propeller_spare": BLACK, "Prop_cap": BLACK, "Prop_cap_spare": BLACK}
+        "Prop_strut": BLACK, "Propeller": BLACK, "Propeller_spare": BLACK, "Prop_cap": BLACK, "Prop_cap_spare": BLACK,
+        "Prop_unit": BLACK, "Prop_unit_spare": BLACK, "Propeller_kit": BLACK, "Prop_cap_kit": BLACK}
 SETTINGS = {"Stand": {"enable_support": "1", "support_type": "tree(auto)", "support_on_build_plate_only": "0",
                       "wall_loops": "3", "sparse_infill_density": "15%"},
             "Display_sail": {"enable_support": "0", "wall_loops": "3", "sparse_infill_density": "15%"}}
-for _n in ("Prop_strut", "Propeller", "Propeller_spare", "Prop_cap", "Prop_cap_spare"):   # small solid parts, no supports
+for _n in PROP_PARTS+UNIT_PARTS:                                  # small solid parts, no supports
     SETTINGS[_n] = {"enable_support": "0", "wall_loops": "3"}
 COMPONENTS = {
     "Hull_lower": ([("Lower_blue", BLUE), ("Lower_white", WHITE), ("Lower_ink", INK)], R(180, "X"), (107.0, 30.9)),
@@ -57,6 +61,11 @@ COMPONENTS = {
     "Propeller_spare": ([("Propeller-bed", BLACK)], "bed", (142.0, 146.0)),
     "Prop_cap": ([("Prop_cap-bed", BLACK)], "bed", (114.0, 112.0)),
     "Prop_cap_spare": ([("Prop_cap-bed", BLACK)], "bed", (142.0, 112.0)),
+    # plate 5 (rev 22): two print-in-place units (rotor + captive pin) and one rev 21 kit (prop + spinner) as fallback
+    "Prop_unit": ([("Prop_unit-bed", BLACK)], "bed", (114.0, 146.0)),
+    "Prop_unit_spare": ([("Prop_unit-bed", BLACK)], "bed", (142.0, 146.0)),
+    "Propeller_kit": ([("Propeller-bed", BLACK)], "bed", (114.0, 112.0)),
+    "Prop_cap_kit": ([("Prop_cap-bed", BLACK)], "bed", (142.0, 112.0)),
 }
 COMPONENTS.update(json.loads(os.environ.get("PLATE_OVERRIDE", "{}")))
 SEAM = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "hull_params_v7.json")))["seam"]

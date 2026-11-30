@@ -88,25 +88,25 @@
     "5": 0.12
    }
   },
-  "Propeller": {
+  "Prop_unit": {
+   "total_g": 0.08,
+   "by_tool": {
+    "5": 0.08
+   }
+  },
+  "Prop_unit_spare": {
+   "total_g": 0.08,
+   "by_tool": {
+    "5": 0.08
+   }
+  },
+  "Propeller_kit": {
    "total_g": 0.05,
    "by_tool": {
     "5": 0.05
    }
   },
-  "Propeller_spare": {
-   "total_g": 0.05,
-   "by_tool": {
-    "5": 0.05
-   }
-  },
-  "Prop_cap": {
-   "total_g": 0.02,
-   "by_tool": {
-    "5": 0.02
-   }
-  },
-  "Prop_cap_spare": {
+  "Prop_cap_kit": {
    "total_g": 0.02,
    "by_tool": {
     "5": 0.02
@@ -119,5 +119,5 @@
   "Support interface": 5.35,
   "Support transition": 1.58
  },
- "on_board_g": 68.29
+ "on_board_g": 68.37
 }

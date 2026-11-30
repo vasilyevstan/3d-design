@@ -22,7 +22,7 @@ python3 "$F/gcode_mass.py" x > mass.json
 python3 "$F/plate_times.py" x > times.json
 cat times.json
 cd "$F"
-PLA=$(python3 -c "import json;d=json.load(open('$V/plate/mass.json'));print(round(sum(o['total_g'] for k, o in d['objects'].items() if k not in ('Stand', 'Display_sail', 'Propeller_spare', 'Prop_cap_spare')),2))")
+PLA=$(python3 -c "import json;d=json.load(open('$V/plate/mass.json'));print(round(sum(o['total_g'] for k, o in d['objects'].items() if k not in ('Stand', 'Display_sail', 'Propeller_spare', 'Prop_cap_spare', 'Prop_unit_spare', 'Propeller_kit', 'Prop_cap_kit')),2))")
 echo "== hydro (PLA $PLA g)"
 MARGARET_OUT="$V" SLICE_MASS="$V/plate/mass.json" POUR_TILT=0 HYDRO_JSON="$V/hydro_check.json" python3 hydro_check.py > "$V/hydro.log" 2>&1
 echo "== stability"; MARGARET_OUT="$V" PLA_G="$PLA" SLICE_MASS="$V/plate/mass.json" $B -b --factory-startup -P stability_v7.py > "$V/stab.log" 2>&1

@@ -27,6 +27,8 @@ HULL = ["Lower_blue", "Lower_white", "Lower_ink", "Upper_white", "Upper_ink", "U
 FIN = ["Fin_cap", "Ballast_cup"]
 RUD = ["Rudder", "Rudder_ink"]
 PROP = ["Prop_strut", "Propeller", "Prop_cap"]
+if os.path.exists(os.path.join(os.environ["MARGARET_OUT"], "Prop_unit.stl")):   # rev 22: one-piece unit
+    PROP = ["Prop_strut", "Prop_unit"]
 SLOT_CLEAR = 0.4            # fin to slot wall, per side
 LIFT_CLEAR = 0.8            # bulb to the flared slot wall on the final lift
 CHEEK_T = 2.4               # fork cheek thickness beside the slot

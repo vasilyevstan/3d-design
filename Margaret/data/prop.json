@@ -89,6 +89,139 @@
   "Prop_cap": {
    "bed_area_mm2": 6.18,
    "height_mm": 3.0
+  },
+  "Prop_unit": {
+   "bed_area_mm2": 11.1,
+   "height_mm": 8.0
+  }
+ },
+ "unit": {
+  "hub_d": 4.6,
+  "pin_d": 1.2,
+  "bore_d": 1.7999999999999998,
+  "radial_gap": 0.3,
+  "cone_gap_normal": 0.3,
+  "cone_gap_axial": 0.424,
+  "head_d": 2.3,
+  "counterbore_d": 3.1,
+  "head_h": 0.5,
+  "head_ch": 0.2,
+  "cb_ch": 0.3,
+  "roof_h": 0.5243,
+  "first_layer_gap": 0.7,
+  "collar_d": 1.9,
+  "stub_d": 1.7,
+  "stub_tip_h": 8.0,
+  "boss_gap": 0.2,
+  "min_gap_mm": 0.3,
+  "layer_gaps": {
+   "0.10": 0.7,
+   "0.28": 0.42,
+   "0.44": 0.4,
+   "0.60": 0.424,
+   "0.76": 0.424,
+   "0.92": 0.424,
+   "1.08": 0.394,
+   "1.24": 0.3,
+   "1.40": 0.3,
+   "1.56": 0.3,
+   "1.72": 0.3,
+   "1.88": 0.3,
+   "2.04": 0.3,
+   "2.20": 0.3,
+   "2.36": 0.3,
+   "2.52": 0.3,
+   "2.68": 0.3,
+   "2.84": 0.3
+  },
+  "play": {
+   "aft_mm": 0.42,
+   "fwd_mm": 0.19
+  },
+  "tilt": {
+   "Y-1": {
+    "deg": 5.75,
+    "pivot_h": 0.75,
+    "axis": "Y",
+    "sign": -1
+   },
+   "Y+1": {
+    "deg": 5.75,
+    "pivot_h": 0.75,
+    "axis": "Y",
+    "sign": 1
+   },
+   "UP-1": {
+    "deg": 5.75,
+    "pivot_h": 0.75,
+    "axis": "UP",
+    "sign": -1
+   },
+   "UP+1": {
+    "deg": 5.75,
+    "pivot_h": 0.75,
+    "axis": "UP",
+    "sign": 1
+   }
+  },
+  "clearance": {
+   "nominal": {
+    "hull": 2.122,
+    "rudder_+0": 3.405,
+    "rudder_-35": 4.229,
+    "rudder_-20": 3.756,
+    "rudder_+20": 3.443,
+    "rudder_+35": 3.726
+   },
+   "aft": {
+    "hull": 2.29,
+    "rudder_+0": 3.004,
+    "rudder_-35": 3.827,
+    "rudder_-20": 3.355,
+    "rudder_+20": 3.041,
+    "rudder_+35": 3.322
+   },
+   "tilt_Y-1": {
+    "hull": 2.17,
+    "rudder_+0": 3.055,
+    "rudder_-35": 3.899,
+    "rudder_-20": 3.415,
+    "rudder_+20": 3.092,
+    "rudder_+35": 3.386
+   },
+   "tilt_Y+1": {
+    "hull": 2.081,
+    "rudder_+0": 3.774,
+    "rudder_-35": 4.577,
+    "rudder_-20": 4.115,
+    "rudder_+20": 3.811,
+    "rudder_+35": 4.084
+   },
+   "tilt_UP-1": {
+    "hull": 2.118,
+    "rudder_+0": 3.363,
+    "rudder_-35": 4.09,
+    "rudder_-20": 3.648,
+    "rudder_+20": 3.474,
+    "rudder_+35": 3.79
+   },
+   "tilt_UP+1": {
+    "hull": 2.119,
+    "rudder_+0": 3.419,
+    "rudder_-35": 4.342,
+    "rudder_-20": 3.833,
+    "rudder_+20": 3.391,
+    "rudder_+35": 3.62
+   }
+  },
+  "clearance_min": {
+   "hull": 2.081,
+   "rudder": 3.004
+  },
+  "mesh": {
+   "faces": 5488,
+   "nonmanifold": 0,
+   "vol_mm3": 63.69
   }
  }
 }

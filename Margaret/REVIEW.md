@@ -1366,3 +1366,80 @@ boss into `Lower_blue`, with 0.6 mm blades, a Ø1.95 mm bore in a Ø3.5 mm boss,
   both ways catches any yaw before the epoxy cures.
 - GPT's fit check, Grok's ream and epoxy, and Opus's cure-the-axle-first order are all in the step.
 - The prop's spin and fit stay "calculated" until a printed set has been assembled.
+
+## Step 22 — one-piece print-in-place propeller (v7r)
+
+User: "do you think we can print the propeller as one piece?" Yes: the propeller now prints **on its own captive pin**,
+so the filament axle, the spinner cap and the 0.4 mm spacer are gone and one glue joint (pin into strut) is left.
+
+**Round 1** (`scripts/review22/BRIEF.md`): Proposal A, a print-in-place rotor on a captive pin, printed aft face down
+with the strut unchanged; Proposal B, strut plus propeller plus pin all in one piece.
+
+| Reviewer | Verdict | Main points |
+|---|---|---|
+| GPT-6.2-sol | Modify A, reject B | Print the two units with two different gaps |
+| Opus 5.5 | Modify A, reject B | Ø4.4 hub with a Ø3.0 counterbore for the head; at least 1 mm plain neck as a glue barrier |
+| Grok 4.7 | Modify A, reject B | Breakaway ties to hold the rotor still while printing; Ø4.8 hub flange |
+
+All three rejected B. A single print needs the strut's saddle pad on the bed while the propeller stands vertical, which needs supports, and any glue mistake ruins the whole part.
+
+**Adopted** (the points the reviewers agreed on):
+- Pin Ø1.2 mm in a Ø1.8 mm bore (0.30 mm radial gap). Cone gaps 0.30 mm normal to the surface (0.42 mm along the axis).
+- A head ("prop nut") in a counterbore in the hub's aft face.
+- A 0.6 mm (now 0.7 mm) first-layer relief.
+- The stub flare starts 0.3 mm above the hub.
+- Hull and rudder clearances re-checked in every play and tilt position.
+- Spin check before the glue cures. Two units on plate 5, plus the old three-part kit as a fallback.
+
+**My addition:**
+- A Ø1.9 mm collar on the pin, larger than the Ø1.8 mm rotor bore, so the unit stays together before it is glued.
+- The pin's Ø1.7 mm stub bottoms in the strut's 4.8 mm bore and sets the 0.2 mm hub-to-boss gap.
+
+**Defended:**
+- **Grok's breakaway ties:** they would leave nubs in the bearing gap. The bore guides the rotor, so it can lean only about 0.3 mm over 3 mm while printing.
+- **Grok's Ø4.8 flange:** not needed; the wall is wide enough.
+- **Opus's 1 mm plain neck:** it would move the propeller aft or change the strut. The collar dams the glue instead, plus the glue instruction.
+- **GPT's two gap variants:** the majority chose 0.30 mm, so both units are identical.
+
+**Bug found by reading the G-code:**
+- First build: `gcode_gap.py` (a new script) parses plate 5's G1/G2/G3 moves and gets each bead's width from the extrusion. It found that the rotor's inner walls print undersize: counterbore 1.43 mm radius instead of 1.50 mm, bore 0.87 mm instead of 0.90 mm.
+- The narrowest free gap between beads was therefore **0.229 mm** at z 0.52, round the head.
+- Fix: head Ø2.4 → Ø2.3 and counterbore Ø3.0 → Ø3.1 (0.40 mm designed radial gap there). The hub grew Ø4.4 → Ø4.6, so the wall at the counterbore is 0.75 mm.
+
+**Results (v7r):**
+- Sliced bead-edge gaps by height:
+
+  | z (mm) | 0.20 | 0.36 | 0.52 | 0.68 | 0.84 | 1.00 | 1.16 | 1.32 and up |
+  |---|---|---|---|---|---|---|---|---|
+  | Gap (mm) | 0.66 | 0.35 | 0.32 | 0.37 | 0.36 | 0.39 | 0.36 | 0.265–0.268 (bore, 0.30 designed) |
+
+  The pin is laid down on all 18 layers of both units (`data/unit_gcode.json`).
+- End play 0.42 mm aft and 0.19 mm forward. Tilt ±5.75° (pivot 0.75 mm above the aft face).
+- Worst case over 36 rotor angles × {nominal, fully aft, 4 tilts} × rudder 0/±20/±35°:
+  - hull 2.08 mm (v7q 1.36 mm);
+  - rudder 3.00 mm (v7q 1.47 mm, spinner).
+
+  The gauge between the prop nut and the rudder's leading edge along the shaft is now 5.15 mm (a Ø5 mm drill shank).
+- Unit: 5,488 faces, 63.7 mm³, manifold as written and re-imported. Bed contact 11.1 mm², 8.0 mm tall.
+- Plate 5: strut, two units, kit propeller and kit cap. 3 min 39 s (10 min 41 s with heating), 0.34 g black; 0.20 g goes on board.
+- Stand: byte-identical. The propeller is 13.1 mm from the stand at rest and 1.90 mm at the closest point of the lift-off path.
+- Float: unchanged. 74 balls, 63.95 g, trim 0.04° bow-down, GM 15.9 mm.
+
+**Round 2** (`scripts/review22/ROUND2.md`, on the sliced gaps and renders):
+
+| Reviewer | Verdict | Notes |
+|---|---|---|
+| GPT-6.2-sol | **Accept** | Keep the Ø1.8 bore; 0.264 mm is a reasonable start on a P2S. The 8 mm propeller is 0.53 m at 1:66 (my brief said 1.2 m by mistake). Glue the stub tip only; check 360° at both stops after cure |
+| Opus 5.5 | **Accept** | Vertical walls fuse only from blobs or seams, not from sag; 0.25–0.3 mm is fine there, and the overhangs now print at 0.32–0.39 mm. Suggested seam position "Back" |
+| Grok 4.7 | **Accept** after a defense | Said the Ø1.9 collar may wedge in the Ø2.0 bore and stop the stub short; asked for a Ø2.2 ream |
+
+**Decisions:** no geometry change.
+- **Grok's Ø2.2 ream is defended** (Grok accepted):
+  - The collar is part of the fixed pin, not the bearing. A snug collar is a press fit and does not touch the rotor's gaps.
+  - If the stub stops 0.1–0.2 mm short, the hub sits 0.3–0.4 mm off the boss, which is only cosmetic.
+  - A Ø2.2 ream would leave the Ø1.7 stub 0.25 mm loose per side, and the propeller axis could cock by up to about 3°.
+- **Opus's seam setting is not used:** every closed loop has its own seam, including the bore wall, so the setting cannot keep the seam off the bore.
+- **Glue instruction:** a thin epoxy film on the front 2 mm of the pin only, not on the collar and not in the bore. Push home; 0.2–0.4 mm off the strut is fine. Spin it while the epoxy skins over, then 360° at both stops after it cures.
+- Whether it frees and spins stays "calculated" until a printed unit has been freed. The spare unit and the three-part kit are the fallback.
+
+![Propeller: fitted, and the one-piece unit as printed and in half section](views/details/propeller.png)

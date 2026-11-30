@@ -1,0 +1,276 @@
+{
+ "unit0": {
+  "centre": [
+   113.785,
+   146.253
+  ],
+  "layers": 18,
+  "pin_missing_layers": [],
+  "min_free_gap": 0.264,
+  "rows": [
+   {
+    "z": 0.2,
+    "pin_beads": 151,
+    "pin_outer_edge": 1.05,
+    "rotor_inner_edge": 1.71,
+    "free_gap": 0.659
+   },
+   {
+    "z": 0.36,
+    "pin_beads": 218,
+    "pin_outer_edge": 1.152,
+    "rotor_inner_edge": 1.505,
+    "free_gap": 0.354
+   },
+   {
+    "z": 0.52,
+    "pin_beads": 203,
+    "pin_outer_edge": 1.152,
+    "rotor_inner_edge": 1.47,
+    "free_gap": 0.318
+   },
+   {
+    "z": 0.68,
+    "pin_beads": 177,
+    "pin_outer_edge": 1.051,
+    "rotor_inner_edge": 1.418,
+    "free_gap": 0.367
+   },
+   {
+    "z": 0.84,
+    "pin_beads": 126,
+    "pin_outer_edge": 0.892,
+    "rotor_inner_edge": 1.25,
+    "free_gap": 0.358
+   },
+   {
+    "z": 1.0,
+    "pin_beads": 76,
+    "pin_outer_edge": 0.732,
+    "rotor_inner_edge": 1.122,
+    "free_gap": 0.39
+   },
+   {
+    "z": 1.16,
+    "pin_beads": 58,
+    "pin_outer_edge": 0.602,
+    "rotor_inner_edge": 0.962,
+    "free_gap": 0.361
+   },
+   {
+    "z": 1.32,
+    "pin_beads": 52,
+    "pin_outer_edge": 0.602,
+    "rotor_inner_edge": 0.87,
+    "free_gap": 0.268
+   },
+   {
+    "z": 1.48,
+    "pin_beads": 52,
+    "pin_outer_edge": 0.602,
+    "rotor_inner_edge": 0.868,
+    "free_gap": 0.266
+   },
+   {
+    "z": 1.64,
+    "pin_beads": 52,
+    "pin_outer_edge": 0.602,
+    "rotor_inner_edge": 0.868,
+    "free_gap": 0.266
+   },
+   {
+    "z": 1.8,
+    "pin_beads": 52,
+    "pin_outer_edge": 0.602,
+    "rotor_inner_edge": 0.867,
+    "free_gap": 0.265
+   },
+   {
+    "z": 1.96,
+    "pin_beads": 52,
+    "pin_outer_edge": 0.602,
+    "rotor_inner_edge": 0.866,
+    "free_gap": 0.264
+   },
+   {
+    "z": 2.12,
+    "pin_beads": 51,
+    "pin_outer_edge": 0.602,
+    "rotor_inner_edge": 0.866,
+    "free_gap": 0.265
+   },
+   {
+    "z": 2.28,
+    "pin_beads": 52,
+    "pin_outer_edge": 0.601,
+    "rotor_inner_edge": 0.866,
+    "free_gap": 0.265
+   },
+   {
+    "z": 2.44,
+    "pin_beads": 52,
+    "pin_outer_edge": 0.602,
+    "rotor_inner_edge": 0.866,
+    "free_gap": 0.264
+   },
+   {
+    "z": 2.6,
+    "pin_beads": 51,
+    "pin_outer_edge": 0.601,
+    "rotor_inner_edge": 0.871,
+    "free_gap": 0.27
+   },
+   {
+    "z": 2.76,
+    "pin_beads": 58,
+    "pin_outer_edge": 0.601,
+    "rotor_inner_edge": 0.87,
+    "free_gap": 0.268
+   },
+   {
+    "z": 2.92,
+    "pin_beads": 58,
+    "pin_outer_edge": 0.601,
+    "rotor_inner_edge": 0.87,
+    "free_gap": 0.269
+   }
+  ]
+ },
+ "unit1": {
+  "centre": [
+   141.786,
+   146.252
+  ],
+  "layers": 18,
+  "pin_missing_layers": [],
+  "min_free_gap": 0.264,
+  "rows": [
+   {
+    "z": 0.2,
+    "pin_beads": 152,
+    "pin_outer_edge": 1.051,
+    "rotor_inner_edge": 1.711,
+    "free_gap": 0.661
+   },
+   {
+    "z": 0.36,
+    "pin_beads": 216,
+    "pin_outer_edge": 1.152,
+    "rotor_inner_edge": 1.505,
+    "free_gap": 0.353
+   },
+   {
+    "z": 0.52,
+    "pin_beads": 204,
+    "pin_outer_edge": 1.152,
+    "rotor_inner_edge": 1.477,
+    "free_gap": 0.326
+   },
+   {
+    "z": 0.68,
+    "pin_beads": 166,
+    "pin_outer_edge": 1.051,
+    "rotor_inner_edge": 1.417,
+    "free_gap": 0.366
+   },
+   {
+    "z": 0.84,
+    "pin_beads": 126,
+    "pin_outer_edge": 0.892,
+    "rotor_inner_edge": 1.251,
+    "free_gap": 0.358
+   },
+   {
+    "z": 1.0,
+    "pin_beads": 77,
+    "pin_outer_edge": 0.732,
+    "rotor_inner_edge": 1.122,
+    "free_gap": 0.39
+   },
+   {
+    "z": 1.16,
+    "pin_beads": 58,
+    "pin_outer_edge": 0.602,
+    "rotor_inner_edge": 0.962,
+    "free_gap": 0.36
+   },
+   {
+    "z": 1.32,
+    "pin_beads": 52,
+    "pin_outer_edge": 0.602,
+    "rotor_inner_edge": 0.87,
+    "free_gap": 0.268
+   },
+   {
+    "z": 1.48,
+    "pin_beads": 52,
+    "pin_outer_edge": 0.602,
+    "rotor_inner_edge": 0.867,
+    "free_gap": 0.265
+   },
+   {
+    "z": 1.64,
+    "pin_beads": 52,
+    "pin_outer_edge": 0.601,
+    "rotor_inner_edge": 0.868,
+    "free_gap": 0.266
+   },
+   {
+    "z": 1.8,
+    "pin_beads": 52,
+    "pin_outer_edge": 0.602,
+    "rotor_inner_edge": 0.867,
+    "free_gap": 0.265
+   },
+   {
+    "z": 1.96,
+    "pin_beads": 52,
+    "pin_outer_edge": 0.602,
+    "rotor_inner_edge": 0.866,
+    "free_gap": 0.264
+   },
+   {
+    "z": 2.12,
+    "pin_beads": 51,
+    "pin_outer_edge": 0.602,
+    "rotor_inner_edge": 0.865,
+    "free_gap": 0.264
+   },
+   {
+    "z": 2.28,
+    "pin_beads": 52,
+    "pin_outer_edge": 0.601,
+    "rotor_inner_edge": 0.866,
+    "free_gap": 0.265
+   },
+   {
+    "z": 2.44,
+    "pin_beads": 52,
+    "pin_outer_edge": 0.602,
+    "rotor_inner_edge": 0.869,
+    "free_gap": 0.267
+   },
+   {
+    "z": 2.6,
+    "pin_beads": 51,
+    "pin_outer_edge": 0.601,
+    "rotor_inner_edge": 0.87,
+    "free_gap": 0.269
+   },
+   {
+    "z": 2.76,
+    "pin_beads": 58,
+    "pin_outer_edge": 0.602,
+    "rotor_inner_edge": 0.869,
+    "free_gap": 0.267
+   },
+   {
+    "z": 2.92,
+    "pin_beads": 58,
+    "pin_outer_edge": 0.602,
+    "rotor_inner_edge": 0.87,
+    "free_gap": 0.269
+   }
+  ]
+ }
+}

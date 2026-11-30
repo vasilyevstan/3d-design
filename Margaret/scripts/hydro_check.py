@@ -165,9 +165,9 @@ EXTRAS = [("paper sail 80 g/m2 (full)", full["area_cm2"]*0.008, np.array([sail["
           ("bulb joint + lead glue", 0.4, np.array([b["x_center"], 0, -47.0]))]
 if SLICE:                                       # rev 21: glue-on strut + prop + spinner (not in stats.json parts)
     _o = json.load(open(SLICE))["objects"]
-    _g = sum(_o[k]["total_g"] for k in ("Prop_strut", "Propeller", "Prop_cap") if k in _o)
+    _g = sum(_o[k]["total_g"] for k in (("Prop_strut", "Prop_unit") if "Prop_unit" in _o else ("Prop_strut", "Propeller", "Prop_cap")) if k in _o)
     if _g:
-        EXTRAS.append(("propeller, strut, spinner (sliced)", _g, np.array([-63.0, 0, -10.0])))
+        EXTRAS.append(("propeller unit, strut (sliced)" if "Prop_unit" in _o else "propeller, strut, spinner (sliced)", _g, np.array([-63.0, 0, -10.0])))
 m_pla = sum(p["m"] for p in parts.values())
 M_known = m_pla+sum(e[1] for e in EXTRAS)
 mom_known = sum(p["m"]*p["c"] for p in parts.values())+sum(e[1]*e[2] for e in EXTRAS)

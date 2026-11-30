@@ -74,9 +74,9 @@ extras.append(("deck seam CA/epoxy", 0.8, Vector((-5.0, 0.0, 2.5))))
 extras.append(("bulb joint + shot glue", 0.4, Vector((ST["bulb"]["x_center"], 0.0, -47.0))))
 if SLICE:                                       # rev 21: glue-on strut + prop + spinner (not in stats.json parts)
     _o = json.load(open(SLICE))["objects"]
-    _g = sum(_o[k]["total_g"] for k in ("Prop_strut", "Propeller", "Prop_cap") if k in _o)
+    _g = sum(_o[k]["total_g"] for k in (("Prop_strut", "Prop_unit") if "Prop_unit" in _o else ("Prop_strut", "Propeller", "Prop_cap")) if k in _o)
     if _g:
-        extras.append(("propeller, strut, spinner (sliced)", _g, Vector((-63.0, 0.0, -10.0))))
+        extras.append(("propeller unit, strut (sliced)" if "Prop_unit" in _o else "propeller, strut, spinner (sliced)", _g, Vector((-63.0, 0.0, -10.0))))
 
 env = load("_HydroEnvelope")
 bmesh.ops.triangulate(env, faces=list(env.faces))

@@ -6,12 +6,12 @@
   "sail ties (printed rig, paper main)": 0.05,
   "deck seam CA/epoxy": 0.8,
   "bulb joint + shot glue": 0.4,
-  "propeller, strut, spinner (sliced)": 0.19
+  "propeller unit, strut (sliced)": 0.2
  },
  "displacement_g_at_DWL": 63.88,
  "LCB_x": -4.0,
  "VCB_z": -10.62,
- "lead_needed_g": 11.77,
+ "lead_needed_g": 11.76,
  "lead_balls_3mm": 74,
  "lead_capacity_balls_discrete": 127,
  "lead_capacity_g_discrete": 20.3,
@@ -20,7 +20,7 @@
  "ball_d_mm": 3.0,
  "lead_fill_top_z": -47.75,
  "fill_method": "discrete lowest-first",
- "lead_x_needed_for_level_trim": -9.83,
+ "lead_x_needed_for_level_trim": -9.79,
  "cavity_x": [
   -31.62,
   11.92
@@ -52,38 +52,38 @@
   },
   {
    "phi": 10,
-   "GZ_mm": 2.698,
+   "GZ_mm": 2.697,
    "RM_mNm": 1.69
   },
   {
    "phi": 15,
-   "GZ_mm": 3.943,
-   "RM_mNm": 2.471
+   "GZ_mm": 3.941,
+   "RM_mNm": 2.469
   },
   {
    "phi": 20,
-   "GZ_mm": 5.059,
-   "RM_mNm": 3.17
+   "GZ_mm": 5.057,
+   "RM_mNm": 3.169
   },
   {
    "phi": 25,
-   "GZ_mm": 6.048,
-   "RM_mNm": 3.79
+   "GZ_mm": 6.046,
+   "RM_mNm": 3.788
   },
   {
    "phi": 30,
-   "GZ_mm": 6.939,
-   "RM_mNm": 4.348
+   "GZ_mm": 6.936,
+   "RM_mNm": 4.346
   },
   {
    "phi": 35,
-   "GZ_mm": 7.707,
-   "RM_mNm": 4.829
+   "GZ_mm": 7.703,
+   "RM_mNm": 4.827
   },
   {
    "phi": 40,
-   "GZ_mm": 8.146,
-   "RM_mNm": 5.104
+   "GZ_mm": 8.142,
+   "RM_mNm": 5.102
   }
  ],
  "sails": {
