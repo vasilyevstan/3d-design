@@ -454,6 +454,13 @@ def tree(obj):
     return BVHTree.FromPolygons([v.co.copy() for v in me.vertices],[tuple(p.vertices) for p in me.polygons])
 
 
+def recess(objs,p,d):
+    # Depth of a recess below a face: first hit of a ray started 0.1 outside it.
+    p,d=Vector(p),Vector(d)
+    hits=[h for h in (tree(o).ray_cast(p,d)[0] for o in objs) if h]
+    return min((h-p).length for h in hits)-.1 if hits else 0.
+
+
 def span(a,b,n):
     return [a+(b-a)*i/(n-1) for i in range(n)]
 
@@ -695,13 +702,29 @@ def finish_gear(group,frame,wheelsets,door=None,light=None):
 
 def main_gear(group,x,y,seat):
     # 747 four-wheel bogie at 1:353: round oleo and stepped piston, torque link,
-    # side and drag braces, bogie beam and pivot, strut door on the outboard face.
+    # side and drag braces, bogie beam and pivot. The bay between the tyres is
+    # open (N473EV img4, Korean img2): the body gear has a small high strut
+    # door, the wing gear a large forward door with a raked aft edge that shows
+    # the strut, piston and torque link aft of it; each door sits on the
+    # outboard face, carried by two webs.
     o=1 if y>0 else -1
+    wing=seat>10
     R,sp,outer=1.765,1.585,2.195
     inner=sp-(outer-sp)
     plain,downward=tire_profiles(R,1.22,1.25)
-    dt=underside(tree(body),span(x-1.75,x+1.55,7),span(y+o*1.2,y+o*2.25,5))-.2
-    y_in,y_out=sorted((y,y+o*1.3)),sorted((y+o*1.2,y+o*1.8))
+    if wing:
+        dt=underside(tree(body),span(x-3.85,x+.20,9),span(y+o*1.2,y+o*2.25,5))-.2
+        # The outer web's aft corners sit 0.05 forward of the raked door edge.
+        edge=lambda xo:4.30+(xo+1.35)*(dt-4.30)/1.50
+        webs=(box("Door web",x-.65,x-.05,*sorted((y,y+o*1.3)),4.35,seat-.55),
+              panel("Door web",[(x-.65,edge(-.65)),(x-.05,edge(-.05)),(x-.05,dt),(x-.65,dt)],
+                    *sorted((y+o*1.2,y+o*1.90))))
+        outline=[(x-3.85,4.00),(x-1.30,4.30),(x+.20,dt),(x-3.50,dt)]
+    else:
+        dt=underside(tree(body),span(x-1.42,x+1.71,7),span(y+o*1.2,y+o*2.25,5))-.2
+        webs=(box("Door web",x-.4,x+.4,*sorted((y,y+o*1.3)),dt-1.35,seat-.55),
+              box("Door web",x-.4,x+.4,*sorted((y+o*1.2,y+o*1.90)),dt-1.35,dt))
+        outline=[(x-1.42,dt-1.40),(x+1.71,dt-1.40),(x+1.71,dt),(x-1.42,dt)]
     frame=box("Keyed oleo",x-1.03,x+1.03,y-.96,y+.96,seat-.6,seat+2.5)
     for part in (box("Seating shoulder",x-1.58,x+1.58,y-1.22,y+1.22,seat-.52,seat+.15),
                  cylinder("Oleo",(x,y,seat-.4),(x,y,4.7),.65),
@@ -710,12 +733,9 @@ def main_gear(group,x,y,seat):
                  cylinder("Bogie beam",(x-2.6,y,R),(x+2.6,y,R),.45,24),
                  cylinder("Bogie pivot",(x,y-.62,R),(x,y+.62,R),.55,24),
                  panel("Torque link",main_link(x),y-.32,y+.32),
-                 box("Door web",x-.4,x+.4,*y_in,3.85,seat-.55),
-                 box("Door web",x-.4,x+.4,*y_out,3.85,dt),
-                 box("Door keel",x-.22,x+.22,*sorted((y,y+o*outer)),R+.2,4.0),
                  cylinder("Drag brace",(x-.25,y+o*1.36,4.85),(x-1.25,y+o*1.36,dt-.45),.41,20),
                  xpanel("Side brace",[(y,4.95),(y,seat-.45),(y-o*.9,seat-.45)],x-.25,x+.25),
-                 cylinder("Side brace rod",(x,y-o*.9,seat-.45),(x,y,4.95),.4,20)):
+                 cylinder("Side brace rod",(x,y-o*.9,seat-.45),(x,y,4.95),.4,20))+webs:
         union(frame,part)
     wheelsets=[]
     for ax in (x-2.08,x+2.08):
@@ -734,10 +754,17 @@ def main_gear(group,x,y,seat):
             hubs.append([group,ax,face-s*.15,R])
             if s==-o:
                 union(frame,cylinder("Hubcap",(ax,face-s*.05,R),(ax,face+s*.12,R),.42,24))
+            else:
+                # Bed face: an alloy ring around a 45-degree recessed cone.
+                cone=coaxial("Hub cone",ax,R,[(face-s*.32,.13),(face,.45),(face+s*.05,.50)])
+                boolean(frame,cone,'DIFFERENCE',True)
+                boolean(ws,cone,'DIFFERENCE')
         wheelsets.append(ws)
-    door=panel("Gear door",[(x-1.7,4.05),(x-1.4,3.75),(x+1.2,3.75),(x+1.5,4.05),(x+1.5,dt),(x-1.7,dt)],
-               *sorted((y+o*1.695,y+o*outer)))
+    door=panel("Gear door",outline,*sorted((y+o*1.695,y+o*outer)))
     gear_seat(group,x,y,seat)
+    for ax,ws in zip((x-2.08,x+2.08),wheelsets):
+        if recess((frame,ws),(ax,y+o*(outer+.1),R),(0,-o,0))<.30:
+            raise ValueError(f"{group} hub cone at x {ax:.2f} is shallower than 0.30")
     finish_gear(group,frame,wheelsets,door)
     # Upper-arm centreline 0.3 inside the outer edge, clear of the piston and
     # at least 0.26 above the lower arm's footprint; the lower arm mirrors it.
@@ -759,9 +786,6 @@ def main_gear(group,x,y,seat):
         return ([(x,z) for z in zs if z<=seat-.95],
                 [(x-.45,zc-L-.05),(x+.45,zc-L-.05),(x+.45,min(zc+L+.05,seat-.6)),(x-.45,min(zc+L+.05,seat-.6))])
     gear_feature(group,"Side brace",[y-o*d for d in rows_between(.68,.86)],brace)
-    gear_feature(group,"Door keel",[y+o*d for d in rows_between(.7,2.12)],
-                 lambda yy:([(x,2.3+.15*k) for k in range(9)],
-                            [(x-.3,R+.15),(x+.3,R+.15),(x+.3,3.8),(x-.3,3.8)]))
 
 
 def nose_gear(group,x,seat):
@@ -788,8 +812,14 @@ def nose_gear(group,x,seat):
         tire_contacts.append([group,x,s*sp])
         hubs.append([group,x,s*(outer-.15),R])
     union(frame,cylinder("Hubcap",(x,outer-.05,R),(x,outer+.12,R),.38,24))
+    # Bed (port) face: an alloy ring around a 45-degree recessed cone.
+    cone=coaxial("Hub cone",x,R,[(-(outer-.25),.10),(-outer,.35),(-(outer+.05),.40)])
+    boolean(frame,cone,'DIFFERENCE',True)
+    boolean(ws,cone,'DIFFERENCE')
     light=box("Taxi light",x-1.25,x-.35,-.38,.38,4.55,5.0)
     gear_seat(group,x,0,seat)
+    if recess((frame,ws),(x,-(outer+.1),R),(0,1,0))<.22:
+        raise ValueError(f"{group} hub cone is shallower than 0.22")
     finish_gear(group,frame,[ws],light=light)
     # Both arm centrelines 0.275 inside the web's edges, clear of the piston.
     link=nose_link(x)
@@ -835,7 +865,8 @@ if not draft:
     stand=posed(loft("Stand base",[ring(z,a-d,b-d,128) for z,d in
                                    ((-H-t,.3),(-H-t+.3,0),(-H-.6,0),(-H,.6))]))
     # 4 mm root fillet, Ø6 post, then the neck from below the tires up to the
-    # belly so it passes between the body-gear bogies (inner hubs at |y| 3.04).
+    # belly so it passes between the body-gear bogies (inner tyre faces at |y| 3.24,
+    # inboard hubcaps 3.12).
     fillet=[(-H+dz,3+4-math.sqrt(16-(dz-4)**2)) for dz in (0,.25,.5,1,1.5,2,2.5,3,3.5,4)]
     union(stand,posed(loft("Post",[ring(z,r,r,48) for z,r in
                                    [(-H-.4,7.0)]+fillet+[(-10,3.0),(-7.5,STAND_NECK_R),(1,STAND_NECK_R)]])))
@@ -1123,14 +1154,6 @@ def trim(c,d):
     return [(a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u)]+c[i:]
 
 
-def hermite(p0,p1,m0,m1,n=30):
-    pts=[]
-    for k in range(n+1):
-        t=k/n
-        h=(2*t**3-3*t*t+1,t**3-2*t*t+t,-2*t**3+3*t*t,t**3-t*t)
-        pts.append(tuple(h[0]*p0[i]+h[1]*m0[i]+h[2]*p1[i]+h[3]*m1[i] for i in range(2)))
-    return pts
-
 
 def skin_slab(name,rows,sign=1,out=.12,depth=.8,plan=False):
     # plan: extrude straight down so every edge keeps its plan (x, y) through the
@@ -1149,31 +1172,26 @@ def between(a,b,nv):
 
 
 def flight_deck():
-    th=math.radians(20)
-    view=lambda x,y:x*math.sin(th)+skin_z(x,y)*math.cos(th)
-    x_view=lambda y,v:bisect(lambda x:view(x,y)-v,6,18)
     y_at=lambda x,z:bisect(lambda y:skin_z(x,y)-z,0,surface_at(stations,x,1)*.999)
-    post,mullion,lead,lap,tail=.32,.60,.62,.08,.75
-    # No. 1: sill x 11.2 and head x 13.0 at the 0.64 mm centre post; both stay
-    # level in the head-on still. Its outer post leans inboard at the top (sill
-    # corner |y| 2.75, head corner 2.2) as the panes narrow upwards in f1, so
-    # No. 2 keeps a forward edge and a top edge in side view.
-    v_sill,v_head=view(11.2,post),view(13.0,post)
+    x_at=lambda y,z:bisect(lambda x:skin_z(x,y)-z,9,16)
+    post,mullion,lead,strip,tail=.32,.60,.62,.52,.85
+    # No. 1 (N473EV img4, Korean img2, Lufthansa img1): straight sill and head
+    # in the head-on view, from the 0.64 mm centre post (sill x 11.2, head x
+    # 13.0) to the level side lines, sill corner B at |y| 2.75 and head corner
+    # D at |y| 1.90. The pane narrows upwards, so its outer post leans inboard
+    # and No. 2 keeps a forward edge and a top edge in side view.
+    zs1,zh1=skin_z(11.2,post),skin_z(13.0,post)
     sill1,head1=[],[]
     for k in range(31):
         t=k/30
-        ys,yh=post+(2.75-post)*t,post+(2.2-post)*t
-        sill1.append((x_view(ys,v_sill+.15*t*t),ys))
-        head1.append((x_view(yh,v_head-.35*t*t),yh))
-    # No. 2 continues both lines to its aft post at x NO2_AFT_X (14.7) on the side-photo sill
-    # and head lines; No. 3 (side panel) keeps those lines too.
-    e=(NO2_AFT_X,y_at(NO2_AFT_X,WINDSHIELD_SILL(NO2_AFT_X)))
-    f=(NO2_AFT_X,y_at(NO2_AFT_X,WINDSHIELD_HEAD(NO2_AFT_X)))
-    def onward(c,end,m1):
-        t=Vector((c[-1][0]-c[-2][0],c[-1][1]-c[-2][1])).normalized()
-        span=math.hypot(end[0]-c[-1][0],end[1]-c[-1][1])
-        return hermite(c[-1],end,(t.x*span,t.y*span),(m1[0]*span,m1[1]*span))
-    sill2,head2=onward(sill1,e,(.9,.3)),onward(head1,f,(1,0))
+        ys,yh=post+(2.75-post)*t,post+(1.90-post)*t
+        sill1.append((x_at(ys,zs1+(WINDSHIELD_SILL(0)-zs1)*t),ys))
+        head1.append((x_at(yh,zh1+(WINDSHIELD_HEAD(0)-zh1)*t),yh))
+    B,D=sill1[-1],head1[-1]
+    # No. 2 runs on the level side sill and head lines to its aft post at x
+    # NO2_AFT_X; No. 3 (side panel) keeps those lines too.
+    sill2=[B]+[(x,y_at(x,WINDSHIELD_SILL(x))) for x in (B[0]+(NO2_AFT_X-B[0])*k/23 for k in range(1,24))]
+    head2=[D]+[(x,y_at(x,WINDSHIELD_HEAD(x))) for x in (D[0]+(NO2_AFT_X-D[0])*k/23 for k in range(1,24))]
     # The leaning post runs nearly along x: No. 2's forward edge lies on the line
     # `mullion` outboard of No. 1's outer edge B-D in plan (vertical walls keep
     # that width through the depth), where the sill and head lines cross it.
@@ -1181,7 +1199,6 @@ def flight_deck():
         ab=(b[0]-a[0],b[1]-a[1])
         t=max(0,min(1,((p[0]-a[0])*ab[0]+(p[1]-a[1])*ab[1])/(ab[0]**2+ab[1]**2)))
         return math.hypot(p[0]-a[0]-t*ab[0],p[1]-a[1]-t*ab[1])
-    B,D=sill1[-1],head1[-1]
     u=Vector((D[0]-B[0],D[1]-B[1])).normalized()
     off=lambda p:(p[1]-B[1])*u.x-(p[0]-B[0])*u.y
     def clear(c):
@@ -1205,18 +1222,22 @@ def flight_deck():
           "No.1 outer sill (%.2f, %.2f) head (%.2f, %.2f)"%(fwd_h,fwd_deg,top_x,top_deg,post_deg,*B,*D))
     if fwd_h<.6 or top_x<.5 or post_deg<35 or fwd_deg-top_deg<20:
         raise ValueError("No. 2 does not read as a four-sided pane in side view")
-    # Anti-glare: one dark visor with the panes (N473EV f1n, ck4, img4). Its top
-    # edge is the whole sill line (centreline, No. 1, the No. 1/No. 2 post foot,
-    # No. 2, the No. 2/No. 3 post foot, No. 3 to its aft sill corner) lapped `lap`
-    # into the panes, which are partitioned first, so no porcelain is left on the
-    # sill: the real ~0.15 mm frame is unprintable and c15's 0.62 mm frame read as
-    # a white "mouth". Under No. 1 the lower edge is c15's registered lip (tip
-    # x 8.3, flat bottom), `lead` in plan below the sill; past No. 1's outer
-    # corner the skin width tapers linearly to `tail` at the No. 2/No. 3 post
-    # foot and holds it to a square end under No. 3's aft sill corner.
-    no3_sill=[(x,y_at(x,WINDSHIELD_SILL(x))) for x in (NO2_AFT_X+(16.2-NO2_AFT_X)*k/15 for k in range(1,16))]
-    line=resample([(11.2,0.)]+sill_line+no3_sill,360)
-    ds=arc3(line)[-1]/360
+    h2=skin_z(*head2[-1])-skin_z(*sill2[-1])
+    if abs(fwd_h-1.15)>.03 or abs(h2-1.15)>.03:
+        raise ValueError("No.2 pane height %.3f/%.3f is not the ruled 1.15"%(fwd_h,h2))
+    # Sill strip and anti-glare wedge (N473EV img4, Korean img2, Lufthansa
+    # img1): grey glass in thin white frames, a white sill line, then a black
+    # wedge under the panes. The glass (alloy) is partitioned first; `strip`
+    # of porcelain skin is left below the whole sill line (centreline, No. 1,
+    # the post feet, No. 2, No. 3 to x 16.2), and the visor's upper edge runs
+    # `strip` along the skin below it. Under No. 1 the visor's lower edge is
+    # c15's registered lip (tip x 8.3, flat bottom), `lead` in plan below the
+    # sill; past No. 1's outer corner its width from the sill tapers linearly
+    # to strip+`tail` at the No. 2/No. 3 post foot and holds it to a square end
+    # at x 16.2. The lines are built to x 16.65 and trimmed at x 16.2.
+    no3_sill=[(x,y_at(x,WINDSHIELD_SILL(x))) for x in (NO2_AFT_X+(16.65-NO2_AFT_X)*k/20 for k in range(1,21))]
+    line=resample([(11.2,0.)]+sill_line+no3_sill,380)
+    ds=arc3(line)[-1]/380
     s1=arc3([(11.2,0.)]+sill1)[-1]
     s_post=arc3([(11.2,0.)]+sill_line)[-1]
     x,depth_c,prev=11.2,0.,skin_p(11.2,0)
@@ -1231,12 +1252,15 @@ def flight_deck():
     def march(i,w,skip,zstop=None):
         # The point `w` along the skin past `skip` (in plan) below line[i],
         # square to the line; also returns the skin length of that skip;
-        # or, with `zstop`, the first point at or below that z.
+        # or, with `zstop`, the first point at or below that z. The last 0.005
+        # step is interpolated to the exact skin length (or z), so the lip
+        # does not jitter by a step (R4).
         a,b=line[max(0,i-1)],line[min(len(line)-1,i+1)]
         t=Vector((b[0]-a[0],b[1]-a[1])).normalized()
         x,y=line[i]
         prev,acc,n,a0=skin_p(x,y),0.,0,(0. if skip==0 else None)
         while True:
+            px,py,pacc,pz=x,y,acc,prev.z
             x,y=x-t.y*.005,y+t.x*.005
             n+=1
             p=skin_p(x,y)
@@ -1245,30 +1269,39 @@ def flight_deck():
             if a0 is None and n*.005>=skip-1e-9:
                 a0=acc
             if a0 is not None and (acc>=a0+w if zstop is None else p.z<=zstop):
-                return (x,y),a0
+                f=(a0+w-pacc)/(acc-pacc) if zstop is None else ((pz-zstop)/(pz-p.z) if pz>p.z else 1.)
+                f=min(1.,max(0.,f))
+                return (px+(x-px)*f,py+(y-py)*f),a0
     upper,lower,W=[],[],[]
     for i,(x,y) in enumerate(line):
         s=i*ds
-        a,b=line[max(0,i-1)],line[min(len(line)-1,i+1)]
-        t=Vector((b[0]-a[0],b[1]-a[1])).normalized()
-        upper.append((x+t.y*lap,y-t.x*lap))
+        upper.append(march(i,strip,0.)[0])
         if s<=s1:
             l,a0=march(i,width(s),lead)
             w=W1=a0+width(s)
         else:
-            w=tail+(W1-tail)*max(0.,(s_post-s)/(s_post-s1))
+            w=strip+tail+(W1-strip-tail)*max(0.,(s_post-s)/(s_post-s1))
             l,_=march(i,w,0.)
         lower.append(l)
         W.append(w)
     # c15 N5, f1n, img4: the lower edge rises outward from its lowest point.
-    # The 0.75 tail follows the sill, which falls 0.6 along No. 2, so the band
-    # is widened (never narrowed) down to the edge's lower convex hull.
+    # The tail follows the level sill, so the band is widened (never narrowed)
+    # down to the edge's lower convex hull.
     zl=[skin_z(*p) for p in lower]
     i0=zl.index(min(zl))
     for i in range(len(line)-2,i0,-1):
         z=min(zl[i],zl[i0]+(i-i0)*min((zl[j]-zl[i0])/(j-i0) for j in range(i+1,len(zl))))
         if zl[i]>z:
             lower[i]=march(i,0.,0.,z)[0]
+    # Trim both edges exactly at x 16.2 (the lower edge's final chord spans
+    # the rows it drops past the upper edge's crossing).
+    k=max(i for i in range(len(line)) if upper[i][0]<=16.2 and lower[i][0]<=16.2)
+    def cut(c):
+        j=next(i for i in range(k+1,len(c)) if c[i][0]>16.2)
+        a,b=c[j-1],c[j]
+        f=(16.2-a[0])/(b[0]-a[0])
+        return c[:k+1]+[(16.2,a[1]+(b[1]-a[1])*f)]
+    upper,lower,W=cut(upper),cut(lower),W[:k+2]
     # Shape gate. R1 (c15's anti-knob test, now on the last 1.5 mm): the lower
     # edge rises to its end head-on and from above the bow. R2-R4: the band is
     # no taller aft of No. 1's outer corner than there, has no trough aft of it
@@ -1277,7 +1310,7 @@ def flight_deck():
     # no point aft of the lowest one droops more than 0.01 below the running
     # maximum (as-built c16 drooped 0.328).
     i1=int(s1/ds)
-    band=[skin_z(*a)-skin_z(*b) for a,b in zip(line,lower)]
+    band=[skin_z(*a)-skin_z(*b) for a,b in zip(upper,lower)]
     zl=[skin_z(*p) for p in lower]
     droop=max(max(zl[i0:i+1])-zl[i] for i in range(i0,len(zl)))
     rise=[]
@@ -1288,31 +1321,54 @@ def flight_deck():
         steps=[b-a for a,b in zip(h,h[1:])]
         n=int(90*min(1,1.5/arc3(lower)[-1]))
         rise.append((h.index(min(h))<=90-n and min(steps[-n:])>0,round(min(steps[-n:]),4)))
-    chord=min((skin_p(*a)-skin_p(*b)).length for a,b in zip(line,lower) if a[0]>=NO2_AFT_X)
+    chord=min((skin_p(*a)-skin_p(*b)).length for a,b in zip(upper,lower) if a[0]>=NO2_AFT_X)
+    r4=min(b[0]-a[0] for a,b in zip(lower,lower[1:]))
     shape=dict(R1=rise,R2=max(band[i1:])<=band[i1]+.01,R3=min(zl[i1:])>=min(zl[:i1+1]),
-               R4=min(b[0]-a[0] for a,b in zip(lower,lower[1:]))>=-.002,
-               R5=min(W)>=tail-.005 and chord>=tail-.01,R6=droop<=.01)
-    if not all(ok for ok,_ in rise) or not all(v for k,v in shape.items() if k!="R1") or abs(line[-1][0]-16.2)>.01:
-        raise ValueError(f"Anti-glare visor fails its shape gate: {shape}, end x {line[-1][0]:.3f}")
+               R4=r4>=-.002,R5=min(W)-strip>=tail-.005 and chord>=tail-.01,R6=droop<=.01)
+    ends=(upper[-1][0],lower[-1][0])
+    if not all(ok for ok,_ in rise) or not all(v for k,v in shape.items() if k!="R1") or \
+            max(abs(e-16.2) for e in ends)>.01:
+        raise ValueError(f"Anti-glare visor fails its shape gate: {shape}, R4 {r4:.5f}, end x {ends}")
+    # The lip stays where c16 registered it on the photos.
+    j=next(i for i in range(1,len(lower)) if lower[i][0]>=10.3)
+    a,b=lower[j-1],lower[j]
+    lip=skin_p(10.3,a[1]+(b[1]-a[1])*(10.3-a[0])/(b[0]-a[0])).z
+    if abs(lower[0][0]-8.30)>.02 or abs(lip-22.304)>.05:
+        raise ValueError("Visor lip moved from c16: tip %.3f lip z %.3f"%(lower[0][0],lip))
+    # The porcelain strip: every point of the visor's upper edge lies 0.50-0.60
+    # (3D) from the sill line on the skin.
+    from mathutils.kdtree import KDTree
+    sill=line[:k+1]+[(16.2,y_at(16.2,WINDSHIELD_SILL(16.2)))]
+    ref=[]
+    for a,b in zip(sill,sill[1:]):
+        n=max(1,math.ceil(math.dist(a,b)/.01))
+        ref+=[skin_p(a[0]+(b[0]-a[0])*j/n,a[1]+(b[1]-a[1])*j/n) for j in range(n)]
+    ref.append(skin_p(*sill[-1]))
+    kd=KDTree(len(ref))
+    for j,p in enumerate(ref):
+        kd.insert(p,j)
+    kd.balance()
+    sw=[kd.find(skin_p(*p))[2] for p in upper]
+    if not .50<=min(sw)<=max(sw)<=.60:
+        raise ValueError(f"Sill strip width {min(sw):.3f}-{max(sw):.3f} is outside 0.50-0.60")
     # Starboard geometry for the paths.py cockpit gates (taken before mirroring).
-    info=dict(line=line,lower=lower,panes=panes,y_at=y_at,lap=lap,
+    info=dict(line=line,upper=upper,lower=lower,panes=panes,y_at=y_at,
               posts=[[(11.2,0.),(13.0,0.),(13.0,post),(11.2,post)],[B,sill2[0],head2[0],D],
                      [(x,y_at(x,fz(x))) for x,fz in ((NO2_AFT_X,WINDSHIELD_SILL),(NO3_X,WINDSHIELD_SILL),
                                                     (NO3_X,WINDSHIELD_HEAD),(NO2_AFT_X,WINDSHIELD_HEAD))]])
     upper=[(x,-y) for x,y in upper[:0:-1]]+upper
     lower=[(x,-y) for x,y in lower[:0:-1]]+lower
     glare=skin_slab("Anti-glare panel",between(upper,lower,8),out=.2,depth=1.,plan=True)
-    q=min(info["lower"],key=lambda p:abs(p[0]-10.3))
-    print("COCKPIT: No.1/No.2 post %.3f in plan; No.1 head-on head %.3f->%.3f sill %.3f->%.3f; visor tip x %.3f, "
-          "end x %.3f, skin width %.3f->%.3f (min %.3f, tail chord %.3f), lower edge at x %.3f |y| %.3f z %.3f; "
-          "end rise head-on/bow %.4f/%.4f, droop %.4f"%(
-        post_w,skin_z(13.0,post),skin_z(*head1[-1]),skin_z(11.2,post),skin_z(*sill1[-1]),info["lower"][0][0],
-        line[-1][0],W1,W[-1],min(W),chord,*q,skin_z(*q),rise[0][1],rise[1][1],droop))
+    print("COCKPIT: No.1/No.2 post %.3f in plan; No.1 head-on head %.3f->%.3f sill %.3f->%.3f; No.2 height %.3f/%.3f; "
+          "strip %.3f-%.3f; visor tip x %.3f, lip z %.3f, ends x %.3f/%.3f, width %.3f->%.3f (tail min %.3f, "
+          "chord %.3f); R1 %.4f/%.4f R2 %s R3 %s R4 %.5f R5 %s R6 droop %.4f"%(
+        post_w,zh1,skin_z(*D),zs1,skin_z(*B),fwd_h,h2,min(sw),max(sw),info["lower"][0][0],lip,*ends,
+        W1,W[-1],min(W)-strip,chord,rise[0][1],rise[1][1],shape["R2"],shape["R3"],r4,shape["R5"],droop))
     return panes,glare,info
 
 
-WINDSHIELD_SILL=lambda x:22.45+.17*(x-10.4)
-WINDSHIELD_HEAD=lambda x:23.3+.378*(x-11.3)
+WINDSHIELD_SILL=lambda x:23.80
+WINDSHIELD_HEAD=lambda x:24.95
 # No. 2's aft post edge and No. 3 (side panel, an (x, z) quad on the side surface).
 NO2_AFT_X,NO3_X=14.7,15.25
 NO3=[(NO3_X,WINDSHIELD_SILL(NO3_X)),(NO3_X,WINDSHIELD_HEAD(NO3_X)),
@@ -1324,8 +1380,9 @@ cockpit_panes,anti_glare_form,cockpit_info=flight_deck()
 
 def cockpit_export(info,sign):
     # Outer-skin samples (aircraft frame, one half) for the paths.py cockpit
-    # gates: pane sills (G1), post rows every 0.02 mm of |y| (G2, one bed z per
-    # row, as gear_feature) and dark-region footprints and samples (G3).
+    # gates: the sill strip's midline (G1'), post rows every 0.02 mm of |y|
+    # (G2, one bed z per row, as gear_feature) and dark-region footprints and
+    # samples (G3).
     P=lambda x,y:[round(c,4) for c in skin_p(x,sign*y)]
     y_at=info["y_at"]
     def dense(c,step=.05):
@@ -1340,14 +1397,6 @@ def cockpit_export(info,sign):
             t=max(0,min(1,((p[0]-a[0])*ab[0]+(p[1]-a[1])*ab[1])/(ab[0]**2+ab[1]**2)))
             return math.hypot(p[0]-a[0]-t*ab[0],p[1]-a[1]-t*ab[1])
         return min(seg(a,b) for a,b in zip(poly,poly[1:]+poly[:1]))
-    # Post samples keep lap+0.05 in plan off the visor's sill line: the posts
-    # end on the visor, so their feet inside its lap are dark by design.
-    line=info["line"]
-    def line_dist(p):
-        return min(math.hypot(p[0]-a[0]-t*(b[0]-a[0]),p[1]-a[1]-t*(b[1]-a[1]))
-                   for a,b in zip(line,line[1:])
-                   for t in (max(0,min(1,((p[0]-a[0])*(b[0]-a[0])+(p[1]-a[1])*(b[1]-a[1]))/
-                                          max(1e-12,(b[0]-a[0])**2+(b[1]-a[1])**2))),))
     def rows(poly):
         out=[]
         ys=[p[1] for p in poly]
@@ -1358,13 +1407,14 @@ def cockpit_export(info,sign):
             for a,b in zip(xs[::2],xs[1::2]):
                 if b-a>.2:
                     n=max(1,int((b-a-.2)/.05))
-                    row=[(a+.1+(b-a-.2)*j/n,c) for j in range(n+1)]
-                    row=[P(*q) for q in row if line_dist(q)>=info["lap"]+.05]
+                    row=[P(*q) for q in ((a+.1+(b-a-.2)*j/n,c) for j in range(n+1))]
                     if len(row)>=2:
                         out.append(row)
         return out
-    sills=[[P(*q) for q in dense(rows_[0])] for rows_ in info["panes"]]
-    sills.append([P(x,y_at(x,WINDSHIELD_SILL(x))) for x in (NO3_X+(16.2-NO3_X)*k/19 for k in range(20))])
+    U=info["upper"]
+    k=len(U)-2
+    sill=[tuple(q) for q in info["line"][:k+1]]+[(16.2,y_at(16.2,WINDSHIELD_SILL(16.2)))]
+    strip=[P(*q) for q in dense([((a[0]+b[0])/2,(a[1]+b[1])/2) for a,b in zip(sill,U)],.05)]
     regions=[]
     for rows_ in info["panes"]:
         foot=rows_[0]+rows_[-1][::-1]
@@ -1372,13 +1422,14 @@ def cockpit_export(info,sign):
         regions.append(dict(axes="xy",foot=foot,samples=[P(*q) for q in grid if edge_dist(q,foot)>=.35]))
     quad=lambda u,v:tuple(NO3[0][k]*(1-u)*(1-v)+NO3[3][k]*u*(1-v)+NO3[2][k]*u*v+NO3[1][k]*(1-u)*v for k in (0,1))
     regions.append(dict(axes="xz",foot=NO3,samples=[P(x,y_at(x,z)) for x,z in
-                        (quad(u,v) for u in (.4,.5,.6) for v in (.3,.4,.5,.6,.7)) if edge_dist((x,z),NO3)>=.35]))
-    tail=[(a,b) for a,b in zip(info["line"],info["lower"]) if a[0]>=NO2_AFT_X]
+                        (quad(u,v) for u in (.45,.5,.55) for v in (.35,.45,.5,.55,.65))
+                        if edge_dist((x,z),NO3)>=.35]))
+    tail=[(a,b) for a,b in zip(info["upper"],info["lower"]) if a[0]>=NO2_AFT_X]
     regions.append(dict(axes="xy",foot=[a for a,_ in tail]+[b for _,b in tail[::-1]],
                         samples=[P((a[0]+b[0])/2,(a[1]+b[1])/2) for a,b in tail]))
     for r in regions:
         r["foot"]=[[round(c,4) for c in p] for p in r["foot"]]
-    return dict(sills=sills,posts=[dict(foot=[[round(c,4) for c in p] for p in poly],rows=rows(poly))
+    return dict(strip=strip,posts=[dict(foot=[[round(c,4) for c in p] for p in poly],rows=rows(poly))
                                    for poly in info["posts"]],regions=regions)
 
 
@@ -1444,7 +1495,7 @@ for side,obj in (("L",body),("R",right)):
     obj=core
     if not draft:
         y0,y1=sorted((.38*sign,12*sign))
-        # Three panes per side separated by porcelain posts (see flight_deck()).
+        # Three alloy panes per side separated by porcelain posts (see flight_deck()).
         # Each pane's inlay thickness is measured along the skin normal, skin to
         # back face (vertical or sideways extrusion is thinner on steep skin).
         # Rays that leave through a side wall sit on the inherent edge wedge.
@@ -1465,10 +1516,10 @@ for side,obj in (("L",body),("R",right)):
                 raise ValueError(f"Flight deck glazing: only {len(back)}/{len(pts)} rays reach the back face")
             depths.append(round(min(back),3))
         for rows in cockpit_panes:
-            part=add(group,partition(obj,skin_slab("Flight deck glazing",rows,sign,plan=True)),4,"Flight deck glazing")
+            part=add(group,partition(obj,skin_slab("Flight deck glazing",rows,sign,plan=True)),3,"Flight deck glazing")
             normal_depth(part,lambda x,y:skin_p(x,sign*y),[q for row in rows[1:-1] for q in row[1:-1]])
         no3=NO3
-        part=add(group,partition(obj,surface_window("Flight deck glazing",no3,sign)),4,"Flight deck glazing")
+        part=add(group,partition(obj,surface_window("Flight deck glazing",no3,sign)),3,"Flight deck glazing")
         quad_pt=lambda u,v:tuple(no3[0][k]*(1-u)*(1-v)+no3[3][k]*u*(1-v)+no3[2][k]*u*v+no3[1][k]*(1-u)*v for k in (0,1))
         normal_depth(part,lambda x,z:side_surface(x,z,sign),
                      [quad_pt(u,v) for u in (.15,.3,.5,.7,.85) for v in (.15,.3,.5,.7,.85)])
@@ -1503,10 +1554,10 @@ for side,obj in (("L",body),("R",right)):
             ys=sorted((.3*sign,8*sign))
             add(group,partition(obj,panel("Fin stripe",quad,*ys)),slot,"Fin stripe")
         part=add(group,partition(obj,clone(anti_glare_form)),4,"Anti-glare panel")
-        # The visor tail (0.45 mm in plan) is narrower than it is deep: its normal
-        # rays leave through the lower side wall, which then bounds the inlay.
+        # The visor tail is narrower than it is deep: its normal rays leave
+        # through the lower side wall, which then bounds the inlay.
         normal_depth(part,lambda x,y:skin_p(x,sign*y),
-                     [((a[0]+b[0])/2,(a[1]+b[1])/2) for a,b in zip(cockpit_info["line"],cockpit_info["lower"])
+                     [((a[0]+b[0])/2,(a[1]+b[1])/2) for a,b in zip(cockpit_info["upper"],cockpit_info["lower"])
                       if NO2_AFT_X+.05<=a[0]<=16.2-.25],any_face=True)
         print("GLAZING DEPTH %s: %s mm along the skin normal (No. 1-3, visor tail)"%(side,depths))
         if min(depths)<.3:

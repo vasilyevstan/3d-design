@@ -1,6 +1,61 @@
 # N473EV — review decisions
 
-## Issue #1 photo comparison: accepted for digital release (candidate 16)
+## Issue #1 follow-up: straight windscreen and detailed gear, accepted for digital release (candidate 17)
+
+After candidate 16 the user wrote on issue #1: "the main cockpit windows are still different, they are skewed and wrong. also the landing gear are just bricks, should be more detail." Matched-camera renders against the issue photographs confirmed both points:
+- **Windscreen.** The panes and the visor were both Blue black, so they merged into one dark patch with no visible sill. The curved No. 1 edges and No. 2's rising head read as skewed panes; N473EV's panes are light, straight-edged and level-headed, framed by a thin light sill line above the dark mask.
+- **Gear.** Each main leg carried a flat door slab and a "door keel" box that filled the bay between the tyres, and every hub was flat. The strut, piston and torque link were hidden.
+
+**Process.** As for candidate 16: **Claude Opus 5.5** led and gave every binding ruling, **GPT-6.2 Sol** challenged and **GPT-6.1 Sol** defended. All three reviewed the plan before implementation. The photographs are compared locally and are not redistributed.
+
+| Round | Outcome |
+| --- | --- |
+| Critique (Opus lead) | Proposals L1–L12: alloy glass, straight level pane lines, a porcelain sill strip, a mask wedge under it, no keels, new doors, recessed hub cones. |
+| Challenge (GPT-6.2 Sol) and defence (GPT-6.1 Sol) | C1–C15 and D1–D15: cost of the alloy glass, the lip and R4 behaviour of the new mask, door heights, the strength of the gates. |
+| Ruling (Opus) | Straight level panes in alloy, a 0.52 mm sill strip, the mask as a wedge under it ending at the candidate 16 lip point; keels deleted, a small high body door, a large raked wing door, hub cones; one gate and one control per new feature. Lamps, brace extension and tyre detail deferred. |
+| Plan review (all three) | Both GPT reviews found blockers: the ruled visor sampling failed R4 (−0.002 floor), and the proposed cone gate passed the flat candidate 16 hubs. Opus found the strip gate's radius too tight and recounted the transition baseline as 257 / 134. Opus issued a binding final ruling with an interpolated march end, a width-aware cone gate including supports, and an open-bay gate on asserted slice planes. |
+| Cost amendment (Opus) | The slice came in 75 s over the 17:39:59 time cap (see below). Ruled: raise the time cap to 17:45:00, keep the filament and transition caps, record it here and report it to the user as vetoable. |
+| Build validation (Opus) | **ACCEPT**, no material fixes (render and preview measurements below). |
+
+### Decisions
+
+- **Panes.** Straight lines: No. 1 sill (11.20, 0.32) → (12.11, 2.75), head (13.00, 0.32) → (13.53, 1.90); side sill level at z 23.80 and head at 24.95. No. 2 is 1.15 mm tall at both ends (pinned in the build). No. 3 is (15.25, 23.80), (15.25, 24.95), (16.00, 24.95), (16.20, 23.80). Posts unchanged: centre 0.64, No. 1/No. 2 0.60, No. 2/No. 3 0.55.
+- **Glass colour.** All three panes per side are Alloy (slot 3); the mask stays Blue black. No glass-only darkening in renders.
+- **Sill strip.** Porcelain, 0.52 mm true skin width below the whole sill line, from the centreline to x 16.20 (built 0.520 everywhere; asserted in [0.50, 0.60]).
+- **Mask.** Lower edge computed from the sill line as in candidate 16, so the lip is kept: tip x 8.296, lip z 22.282 at x 10.3. Aft of No. 1 the total width tapers to a 0.85 mm tail; the march's last step is interpolated so it ends exactly at x 16.20 (R4 −0.00052). R1–R6 pass.
+- **Gear.** The four keels are deleted. Body door 3.13 × 1.40 mm high on the leg on two webs; wing door from (x−3.85, 4.00) to the wing underside with an 11.7° raked aft edge, so the strut, piston and torque link show behind it. Each outboard (bed) hub face gets a 45° cone recess, ≥ 0.30 mm deep on the mains and 0.22 mm on the nose.
+- **Gates.** Removed openly with the features they checked: G1 sill abutment (the visor no longer touches the panes), the anti-glare/pane lap filter in G2, and the door-keel gear feature (14 gear features remain, asserted by name). New, each with an inline control:
+  - **G1′ sill strip:** porcelain (any non-support tool-1 path) within 0.45 mm (0.60 on the first layer) of the strip midline, coverage ≥ 0.90, longest gap ≤ 0.30 mm. Control: deleting those paths within 0.55 mm of mid-No. 1 must fail there.
+  - **G3 panes** now look for alloy paths; the visor tail still for dark ones.
+  - **Hub cones:** width-aware clearance of every path, supports included, from the nine bed-hub centres: ≥ 0.08 / 0.04 mm on the mains' first two layers and 0.04 on the nose. Control: a 0.42 mm support bead 0.21 from a hub centre.
+  - **Open bay:** no gear path within 0.20 mm of the bay on three asserted slice planes; the alloy piston ≥ 80% present on ≥ 2 of 3 layers. Control: an injected keel bead.
+  - **Door mesh:** spans, heights, rake and volume from the STL. Controls: the candidate 16 body door and a 5° wing door.
+  - **Print cost** (in `slice.py`): filament changes ≤ 281 / 141 / 0, time ≤ 17:45:00, filament ≤ 251.05 g.
+
+**One-time negatives on candidate 16** (published 3MF and geometry, scratch script):
+
+| Gate | Candidate 16 | Required |
+| --- | --- | --- |
+| G1′ coverage on each sill (L and R) | 0.049 / 0.046 / 0.300 | ≤ 0.40 |
+| Hub cones | 9 of 9 fail (−0.035 mm on layer 0.20) | all fail |
+| Open bay | 4 of 4 filled on all three planes; piston passes 4 of 4 | bay fails, piston passes |
+
+**Cost trade (vetoable).** Candidate 16 printed in 17 h 09 m 59 s and 241.05 g, with 257 / 134 / 0 filament changes. Candidate 17 takes 17 h 41 m 14 s (+31 m 15 s) and 246.55 g, with 278 / 134 / 0. Plate 1 (the fuselage halves with the alloy glass) is +1821 s and +8.94 g of Alloy; plate 2 (new doors and cones) +54 s. The ruled time cap of 17:39:59 was exceeded by 75 s; Opus raised it to 17:45:00 by explicit amendment rather than revert the glass for one minute. If the user prefers the shorter print, fallback F5 restores the all-dark glazing and recovers about 30 minutes.
+
+### Final digital evidence (candidate 17)
+
+- All build asserts, `paths.py` gates and controls, and the `--suppress-gear-features` run pass. G1′: 100% coverage, no gap (control gap 1.0 mm). Hub cones: 0.47 / 0.15 mm (mains), 0.22 mm (nose). Doors: body 3.13 × 1.40, z ≥ 4.69; wing 4.05 × 7.56, nothing below 10.59 within 0.5 mm forward of the leg.
+- **Opus render validation:** strip 4.75–5.93 px across No. 1 head-on (floor 4, ceiling CAD + 2 = 7.81), 6.4–8.6 px along No. 2 / No. 3 in side view (floor 6); no column where mask touches glass; head and sill level within 0.8 px. Glass at least mask + 54 and darker than the skin in every view. The panes read straight and un-skewed against the N473EV nose photograph; the wing gear shows the strut, piston and torque link aft of the raked door; the outboard hubs show a silver ring with a dark centre.
+- **Door–web contact in the plate 2 G-code:** from layer 0.44 (0.65 mm wing, 2.0 mm body), 1.7–6.6 mm on layer 0.56; each door is one piece.
+
+**Accepted deviations.**
+- Glass luminance misses "porcelain − 30" in 2 of 7 views: the head-on presentation view by exposure only (glass/skin ratio 0.76, as in the passing views) and a grazing view where the metallic glass reflects the sky. The only remedy would be render-only darkening, which the ruling forbids.
+- The web starts at bed z 0.295, so door–web contact begins at layer 0.44, not 0.32 as the criterion assumed. A hidden wedge of at most 0.35 × 2.4 mm on one layer is unprinted on the inner face of the wing door's aft edge.
+- About 2 mm of support per layer (layers 0.80–1.16) stands on each door's hidden inner face, under the braces. Leave it in place.
+
+**Residuals.** The white sill line reads heavier than in the photographs because 0.5 mm is the printable floor, and the visor's tail at x 16.2 is blunt.
+
+## Superseded: issue #1 photo comparison (candidate 16)
 
 In issue #1 the user put a candidate 15 render next to four photographs of real 747s, including N473EV, and asked "Does it look the same?". Matched-camera renders and an exact-scale overlay on a side photo of N473EV showed three differences:
 - the upper-deck hump was about 1.7 mm too tall;
@@ -40,7 +95,7 @@ In issue #1 the user put a candidate 15 render next to four photographs of real 
 
 **Fallback used.** F6, the stand pivot: x 96.86 → 97.09 put the lighter aircraft's CG back on the post axis (offset 0.226 → 0.006 mm).
 
-### Final digital evidence (candidate 16)
+### Final digital evidence (candidate 16, superseded)
 
 - **Build.** No. 1 head 24.999 → 24.597 and sill 23.977 → 23.803 head-on; visor tip x 8.295, end x 16.200, width 1.513 → 0.750; lower edge at x 10.30 z 22.304; droop 0.0047; glazing depth ≥ 0.51 (panes) and 0.35 (visor tail).
 - **Assembly.** 22 swept paths and 18 sectioned fits; all 18 tires at z = 0; nearest hardware to the stand 0.955 mm; neck to belly 0.676 mm.

@@ -135,3 +135,21 @@ for script,filename in (("plate_times.py","times.json"),("gcode_mass.py","mass.j
     with (out/filename).open("w") as f:
         subprocess.run([sys.executable,str(TOOLS/script),str(work)],check=True,stdout=f)
 print("SLICED",project,(out/"times.json").read_text())
+# Print cost: filament transitions per plate (adjacent differing tool lines)
+# and total time/filament stay within the c16 baseline (257/134/0, 17:09:59,
+# 241.05 g) plus the allowance accepted for the alloy flight-deck glass (time
+# cap 17:45:00 by explicit lead amendment; see REVIEW.md).
+caps={1:281,2:141,3:0}
+for p in sorted((work/"Metadata").glob("plate_*.gcode")):
+    T=re.findall(r"(?m)^\s*T([0-3])\s*$",p.read_text())
+    n=sum(a!=b for a,b in zip(T,T[1:]))
+    k=int(re.search(r"plate_(\d+)",p.name).group(1))
+    print("TRANSITIONS plate",k,n)
+    if n>caps[k]:
+        raise ValueError(f"plate {k}: {n} filament transitions > {caps[k]}")
+t=json.loads((out/"times.json").read_text())
+sec=lambda s:sum(int(v)*{"h":3600,"m":60,"s":1}[u] for v,u in re.findall(r"(\d+)([hms])",s))
+total,grams=sum(sec(p["total"]) for p in t.values()),sum(sum(p["grams"]) for p in t.values())
+print(f"COST {total}s {grams:.2f} g")
+if total>17*3600+45*60 or grams>251.05:
+    raise ValueError(f"print cost {total}s / {grams:.2f} g exceeds the c17 allowance")

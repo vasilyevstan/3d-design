@@ -1,12 +1,12 @@
 {
  "objects": {
   "Fuselage_L": {
-   "total_g": 24.24,
+   "total_g": 24.25,
    "by_tool": {
     "1": 13.53,
     "2": 4.42,
     "3": 2.04,
-    "4": 4.26
+    "4": 4.25
    }
   },
   "Fuselage_R": {
@@ -14,8 +14,8 @@
    "by_tool": {
     "1": 13.54,
     "2": 4.42,
-    "3": 2.04,
-    "4": 4.26
+    "3": 2.05,
+    "4": 4.25
    }
   },
   "Wing_L_Canoes": {
@@ -168,10 +168,10 @@
   }
  },
  "off_board": {
-  "Prime tower": 29.95,
-  "Support": 0.17,
+  "Prime tower": 30.89,
+  "Support": 0.29,
   "Support transition": 0.02,
-  "Support interface": 0.04
+  "Support interface": 0.06
  },
- "on_board_g": 73.39
+ "on_board_g": 73.37
 }

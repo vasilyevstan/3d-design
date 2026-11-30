@@ -116,7 +116,7 @@ support={}
 ink={}
 glazing={}
 dtype=np.dtype([("n","<f4",3),("v","<f4",(3,3)),("a","<u2")])
-detail_slots={"Flight deck glazing":(4,),"Upper deck light":(4,),"Anti-glare panel":(4,),
+detail_slots={"Flight deck glazing":(3,),"Upper deck light":(4,),"Anti-glare panel":(4,),
               "White cheatline":(1,),"Dark upper band":(4,),
               "Fin stripe":(2,4),"Fin ring":(4,)}
 for group in ("Fuselage_L","Fuselage_R"):
@@ -154,14 +154,11 @@ def edge_samples(tris,step=.02):
         out.append((p[:,None]+(q-p)[:,None]*t).reshape(-1,3))
     return np.unique(np.vstack(out).round(4),axis=0)
 pane_points={}
-glare_points={}
 for group in ("Fuselage_L","Fuselage_R"):
     for part in geo["parts"][group]:
-        if part.get("feature")=="Flight deck glazing" and part["slot"]==4:
+        if part.get("feature")=="Flight deck glazing" and part["slot"]==3:
             pane_points.setdefault(group,[]).append(
                 edge_samples(np.fromfile(out/"stl"/part["stl"],dtype,offset=84)["v"]))
-        elif part.get("feature")=="Anti-glare panel" and part["slot"]==4:
-            glare_points[group]=edge_samples(np.fromfile(out/"stl"/part["stl"],dtype,offset=84)["v"])
 def clearance(a,b):
     d,i=cKDTree(b).query(a)
     k=int(d.argmin())
@@ -173,7 +170,7 @@ def narrowing_control(name,a,b,gap,floor):
     if clearance(a,b+v/np.linalg.norm(v)*(gap-.40))[0]>=floor:
         raise ValueError(f"{name}: 3D clearance gate passes a 0.40 mm post")
     controls.append(name)
-sill_report,nose_segs={},{}
+strip_report,nose_segs={},{}
 for group in ("Fuselage_L","Fuselage_R"):
     panes=sorted((d for d in glazing.values()
                   if d["group"]==group and d["feature"]=="Flight deck glazing"),
@@ -191,25 +188,6 @@ for group in ("Fuselage_L","Fuselage_R"):
         hi=np.maximum(ca.max(axis=0),cb.max(axis=0))
         mullions[key]=dict(group=group,mesh_gap_mm=gap,trees=(ta,tb),reach=gap+.25,lo=lo,hi=hi,
                            segments=0,layers=set())
-    # G1: the visor meets every pane sill on the outer skin, with no porcelain
-    # line between them. Sill samples every 0.05 mm (build.py) are valid
-    # within 0.05 of the pane's edge samples and covered within 0.05 of the
-    # visor's; No. 3's aft sill corner (the visor's square end) must be covered.
-    ck,visor=geo["cockpit"][group],cKDTree(glare_points[group])
-    sill_report[group]=[]
-    for k,(S,cloud) in enumerate(zip(ck["sills"],clouds),1):
-        S=np.array(S)
-        valid=cKDTree(cloud).query(S)[0]<=.05
-        hit=valid&(visor.query(S)[0]<=.05)
-        run=gap=0
-        for h in hit:
-            run=0 if h else run+1
-            gap=max(gap,run)
-        rec=dict(samples=len(S),valid=round(float(valid.mean()),3),coverage=round(float(hit.mean()),3),
-                 longest_gap_mm=round(gap*.05,2))
-        if len(S)<10 or rec["valid"]<.9 or rec["coverage"]<.9 or gap*.05>.30 or (k==3 and not hit[-1]):
-            raise ValueError(f"{group} anti-glare visor does not meet pane {k}'s sill: {rec}")
-        sill_report[group].append(rec)
 for group in ("Fuselage_L","Fuselage_R"):
     for part in geo["parts"][group]:
         if part["slot"] not in (3,4) or part["volume_mm3"]>400:
@@ -269,12 +247,20 @@ for k,g in enumerate(geo.get("grooves",[])):
 groove_index={}
 for q in grooves:
     groove_index.setdefault(q["group"],{}).setdefault((round(q["bed"][0]),round(q["bed"][1])),[]).append(q)
-# Gear features (torque-link arms, side braces, door keels): each sample row
+# Gear features (torque-link arms, side braces): each sample row
 # from build.py lies at one aircraft y, i.e. one bed z; rows within 0.011 mm of
 # a slice plane (print_z - 0.06) are checked on that layer.
 SUPPRESS="--suppress-gear-features" in sys.argv[2:]
 gear_feats=geo.get("gear_features",[])
-gear_segs={}
+want={(g,f) for g in ("Gear_L_Wing","Gear_R_Wing","Gear_L_Body","Gear_R_Body")
+      for f in ("Torque link upper arm","Torque link lower arm","Side brace")}| \
+     {("Gear_Nose","Torque link upper arm"),("Gear_Nose","Torque link lower arm")}
+have=[(f["group"],f["feature"]) for f in gear_feats]
+if len(have)!=14 or set(have)!=want:
+    raise ValueError(f"gear features changed: {sorted(set(have)^want)}")
+# gear_segs: tool-3 (alloy) gear paths; gear_all: every non-support gear path;
+# hub_segs: first two layers under the bed hubs, supports included.
+gear_segs,gear_all,hub_segs={},{},{}
 for f in gear_feats:
     f["samples"],f["foot"]=[],{}
     for yy,samples,foot in f["rows"]:
@@ -289,11 +275,15 @@ for f in gear_feats:
         f["foot"].setdefault(layer,[]).append(np.array([to_bed(f["group"],[a,yy,b])[:2] for a,b in foot]))
         f["samples"]+=[[layer,p[0],p[1],False] for p in pts]
 for group,feature,tool,z,w,x,y,X,Y,e in paths():
+    if z<.33 and ((group or "").startswith("Gear_") or (not group and (feature or "").startswith("Support"))):
+        hub_segs.setdefault((group or "unassigned",round(z,2)),[]).append((x,y,X,Y,w))
     if feature and feature.startswith("Support"):
         support[group or "unassigned"]=support.get(group or "unassigned",0)+1
         continue
     if not feature or feature.startswith(("Support","Custom","Prime tower")):
         continue
+    if (group or "").startswith("Gear_"):
+        gear_all.setdefault((group,round(z,2)),[]).append((x,y,X,Y))
     tools.setdefault(group,set()).add(tool)
     if tool==3 and (group or "").startswith("Gear_"):
         gear_segs.setdefault((group,round(z,2)),[]).append((x,y,X,Y))
@@ -331,8 +321,11 @@ for group,feature,tool,z,w,x,y,X,Y,e in paths():
         p0=(np.array([x,y,z])-offset) @ r
         p1=(np.array([X,Y,z])-offset) @ r
         mx,mz=(p0[0]+p1[0])/2,(p0[2]+p1[2])/2
-        if mx<17.5 and mz>20.5 and (tool==4 or (tool==1 and feature in ("Outer wall","Overhang wall"))):
-            nose_segs.setdefault((group,tool),[]).append((round(z,2),*p0,*p1))
+        if mx<17.5 and mz>20.5:
+            if tool in (3,4) or (tool==1 and feature in ("Outer wall","Overhang wall")):
+                nose_segs.setdefault((group,tool),[]).append((round(z,2),*p0,*p1))
+            if tool==1:
+                nose_segs.setdefault((group,"skin"),[]).append((round(z,2),*p0,*p1))
         if tool in (3,4) and group in windows:
             W=windows[group]
             mid=(p0+p1)/2
@@ -459,7 +452,46 @@ for group in ("Fuselage_L","Fuselage_R"):
     ck=geo["cockpit"][group]
     LP,PP=nose_pieces(group,1)
     LD,PD=nose_pieces(group,4)
+    LG,PG=nose_pieces(group,3)
     posts,regions=[],[]
+    # G1': the 0.52 porcelain strip between the alloy panes' sills and the
+    # visor reaches the outer skin as tool-1 paths (any non-support feature):
+    # midline samples within 0.45 (0.60 on the first layer), coverage >= 0.90
+    # and no uncovered run longer than 0.30 mm. Control: removing the paths
+    # within 0.55 of mid-No.1 (|y| 1.31-1.69, clear of every post) must fail there.
+    S=np.array(ck["strip"],float)
+    arc=np.r_[0,np.cumsum(np.linalg.norm(np.diff(S,axis=0),axis=1))]
+    bz=np.array([to_bed(group,p)[2] for p in S])
+    lay=np.where(bz<=.20,.2,np.round(.2+.12*np.ceil((bz-.20)/.12-1e-9),2))
+    LS,PS=nose_pieces(group,"skin")
+    def strip_cover(keep):
+        hit=np.zeros(len(S),bool)
+        for l in np.unique(lay):
+            m=lay==l
+            hit[m]=near(PS[keep&(np.abs(LS-l)<.005)],S[m],.60 if l==.2 else .45)
+        gaps,i=[],0
+        while i<len(S):
+            if hit[i]:
+                i+=1
+                continue
+            j=i
+            while j+1<len(S) and not hit[j+1]:
+                j+=1
+            gaps.append((arc[j]-arc[i],arc[i],arc[j]))
+            i=j+1
+        return hit.mean(),max(gaps,default=(0.,0.,0.))
+    cov,gap=strip_cover(np.ones(len(PS),bool))
+    if cov<.90 or gap[0]>.30:
+        raise ValueError(f"{group} sill strip lost in G-code: coverage {cov:.2f}, gap {gap}")
+    win=(np.abs(S[:,1])>=1.31)&(np.abs(S[:,1])<=1.69)
+    if win.sum()<6:
+        raise ValueError(f"{group} strip control window has {win.sum()} samples")
+    ccov,cgap=strip_cover(~near(S[win],PS,.55))
+    lo,hi=arc[win].min(),arc[win].max()
+    if not (cgap[0]>.30 and cgap[1]<=hi and cgap[2]>=lo):
+        raise ValueError(f"{group} strip gate does not fail at the control window: {ccov:.2f} {cgap}")
+    strip_report[group]=dict(samples=len(S),coverage=round(float(cov),3),gap_mm=round(float(gap[0]),3),
+                             control_gap_mm=round(float(cgap[0]),3))
     # G2: porcelain outer wall on the outer skin across each post, on every
     # layer whose slice plane crosses it (rows from the geometry, not from paths).
     for name,post in zip(("centre","No.1/No.2","No.2/No.3"),ck["posts"]):
@@ -478,8 +510,9 @@ for group in ("Fuselage_L","Fuselage_R"):
         if ctl>=need:
             raise ValueError(f"{group} {name} post gate passes with its own paths removed: {rec}")
         posts.append(rec)
-    # G3: dark paths at each pane's interior samples (>=0.35 inside its edges,
-    # radius 0.30, so only its own footprint can cover them) and along the tail.
+    # G3: alloy paths at each pane's interior samples (>=0.35 inside its edges,
+    # radius 0.30, so only its own footprint can cover them) and dark paths
+    # along the visor tail.
     for name,reg in zip(("No.1","No.2","No.3","visor tail"),ck["regions"]):
         S,foot=np.array(reg["samples"]),np.array(reg["foot"])
         ax=[0,2] if reg["axes"]=="xz" else [0,1]
@@ -492,16 +525,17 @@ for group in ("Fuselage_L","Fuselage_R"):
             if len(S)<20 or bins<.8 or rec["layers"]<2:
                 raise ValueError(f"{group} anti-glare tail lacks dark paths: {rec}")
         else:
+            own=inside(foot,np.abs(PG[:,ax]))
             def score(keep):
                 if not keep.any():
                     return 0.,0
-                d,i=cKDTree(PD[keep]).query(S)
-                return float((d<=.30).mean()),len(set(LD[keep][i[d<=.30]]))
-            cov,layers=score(np.ones(len(PD),bool))
+                d,i=cKDTree(PG[keep]).query(S)
+                return float((d<=.30).mean()),len(set(LG[keep][i[d<=.30]]))
+            cov,layers=score(np.ones(len(PG),bool))
             ctl,_=score(~own)
             rec=dict(region=name,samples=len(S),coverage=round(cov,3),layers=layers,own_paths_removed=round(ctl,3))
             if len(S)<(3 if name=="No.3" else 10) or cov<.6 or layers<2:
-                raise ValueError(f"{group} {name} pane lacks its own dark paths: {rec}")
+                raise ValueError(f"{group} {name} pane lacks its own alloy paths: {rec}")
             if ctl>=.6:
                 raise ValueError(f"{group} {name} pane gate passes with its own paths removed: {rec}")
         regions.append(rec)
@@ -517,7 +551,7 @@ if SUPPRESS:
         raise ValueError(f"Cockpit post gate passes with its porcelain paths removed: {alive}")
     print(f"NEGATIVE CONTROL OK: all {len(gear_report)} gear features and {len(mullions)} cockpit mullions "
           f"fail when their own paths are removed; {len(controls)} posts narrowed to 0.40 mm fail the 3D gate; "
-          f"6 cockpit posts and 6 panes failed their own-path removal above")
+          f"6 cockpit posts, 6 panes and 2 sill strips failed their controls above")
     sys.exit(0)
 weak=[r for r in gear_report if r["coverage"]<.6 or not r["samples"] or
       (r["group"]=="Gear_Nose" and len(r["layers"])<4)]
@@ -568,6 +602,104 @@ for g,hs in hubs.items():
     if any(h["segments"]<3 for h in hs):
         raise ValueError(f"{g}: hub inlay lost in G-code: {hs}")
 detail["hubs"]={g:[h["segments"] for h in hs] for g,hs in hubs.items()}
+# Hub cones: the bed-face hubs keep their recess clear of every path (bead
+# width included, supports too) on the first layers.
+def hub_clearance(c,segs):
+    s=np.array(segs,float).reshape(-1,5)
+    if not len(s):
+        return 9.
+    a,d=s[:,:2],s[:,2:4]-s[:,:2]
+    L2=(d*d).sum(1)
+    t=np.clip(((c-a)*d).sum(1)/np.where(L2>0,L2,1),0,1)
+    return float((np.linalg.norm(a+d*t[:,None]-c,axis=1)-s[:,4]/2).min())
+bed_hubs=[(g,np.array(h["center"][:2])) for g,hs in hubs.items() for h in hs if h["center"][2]<.5]
+if len(bed_hubs)!=9:
+    raise ValueError(f"expected 9 bed hubs, found {len(bed_hubs)}")
+cone_report=[]
+for g,c in bed_hubs:
+    for l,floor in (((.2,.08),(.32,.04)) if g!="Gear_Nose" else ((.2,.04),)):
+        v=hub_clearance(c,hub_segs.get((g,l),[])+hub_segs.get(("unassigned",l),[]))
+        cone_report.append((g,l,round(v,3)))
+        if v<floor:
+            raise ValueError(f"{g} hub cone filled on layer {l}: clearance {v:.3f} < {floor} (see F6)")
+g,c=next((g,c) for g,c in bed_hubs if g!="Gear_Nose")
+if hub_clearance(c,hub_segs.get((g,.2),[])+[(c[0]+.21,c[1]-1,c[0]+.21,c[1]+1,.42)])>=.08:
+    raise ValueError("cone gate passes with a 0.42 support bead 0.21 from the hub centre")
+detail["hub_cones"]=cone_report
+# Open bay: no path between the tyres on three planes inboard of the door,
+# while the alloy piston shows there; a keel bead injected on 1.16 must fail.
+PLANE={.735:1.52,1.095:1.16,1.575:.68}
+PISTON={.135:2.12,.015:2.24,-.105:2.36}
+def pieces(segs):
+    s=np.array(segs,float).reshape(-1,4)
+    n=np.maximum(1,np.ceil(np.hypot(*(s[:,2:]-s[:,:2]).T)/.05)).astype(int)
+    i=np.repeat(np.arange(len(s)),n)
+    t=((np.concatenate([np.arange(m) for m in n]+[[]])+.5)/n[i])[:,None]
+    return s[i,:2]+(s[i,2:]-s[i,:2])*t
+def bay_hits(g,l,S,extra=()):
+    return near(pieces(gear_all.get((g,l),[])+list(extra)),S,.20).any()
+bay_report={}
+for g in ("Gear_L_Wing","Gear_R_Wing","Gear_L_Body","Gear_R_Body"):
+    H=[h for h in geo["hubs"] if h[0]==g]
+    x,y=np.mean([h[1] for h in H]),np.mean([h[2] for h in H])
+    o=np.sign(y)
+    for d,l in PLANE.items():
+        if plane_layer(g,[x,y+o*d,3.])!=l:
+            raise ValueError(f"{g}: bay plane offset {d} is not print layer {l}")
+        S=np.array([to_bed(g,[x+dx,y+o*d,zz])[:2] for dx in (-.18,0,.18) for zz in np.arange(2.45,3.96,.15)])
+        if bay_hits(g,l,S):
+            raise ValueError(f"{g}: gear bay filled on layer {l}")
+    ok=0
+    for d,l in PISTON.items():
+        if plane_layer(g,[x,y+o*d,3.])!=l:
+            raise ValueError(f"{g}: piston plane offset {d} is not print layer {l}")
+        S=np.array([to_bed(g,[x,y+o*d,zz])[:2] for zz in np.arange(2.6,4.21,.2)])
+        ok+=near(pieces(gear_segs.get((g,l),[])),S,.25).mean()>=.8
+    if ok<2:
+        raise ValueError(f"{g}: piston not visible in the open bay ({ok}/3 layers)")
+    a,b=to_bed(g,[x,y+o*1.095,2.45])[:2],to_bed(g,[x,y+o*1.095,3.60])[:2]
+    S=np.array([to_bed(g,[x+dx,y+o*1.095,zz])[:2] for dx in (-.18,0,.18) for zz in np.arange(2.45,3.96,.15)])
+    if not bay_hits(g,1.16,S,[(*a,*b)]):
+        raise ValueError(f"{g}: open-bay gate passes with an injected keel bead")
+    bay_report[g]=dict(open_planes=sorted(PLANE.values()),piston_layers=int(ok))
+detail["open_bay"]=bay_report
+# Gear doors (aircraft-frame STL vertices): the small high body door and the
+# raked wing door; the c16 body door and a 5-degree wing door must fail.
+def door_ok(wing,v,vol,xl):
+    lo,hi=v.min(0),v.max(0)
+    sp=hi-lo
+    if wing:
+        aft=v[v[:,0]>=xl-.5]
+        return bool(abs(sp[0]-4.05)<=.05 and abs(lo[2]-4.00)<=.05 and sp[2]>=7.0 and len(aft)
+                    and aft[:,2].min()>=7.50 and vol>=10.35)
+    return bool(abs(sp[0]-3.13)<=.05 and abs(sp[2]-1.40)<=.05 and lo[2]>=4.60 and vol>=1.75)
+def slab(poly,t=.5):
+    P=np.array(poly,float)
+    area=abs(np.dot(P[:,0],np.roll(P[:,1],-1))-np.dot(P[:,1],np.roll(P[:,0],-1)))/2
+    return np.array([(px,yy,pz) for px,pz in P for yy in (0,t)]),area*t
+door_report={}
+for g in ("Gear_L_Wing","Gear_R_Wing","Gear_L_Body","Gear_R_Body"):
+    wing="Wing" in g
+    H=[h for h in geo["hubs"] if h[0]==g]
+    xl=float(np.mean([h[1] for h in H]))
+    door=[p for p in geo["parts"][g] if p.get("feature")=="Gear door"]
+    if len(door)!=1:
+        raise ValueError(f"{g}: {len(door)} gear doors")
+    v=np.fromfile(out/"stl"/door[0]["stl"],dtype,offset=84)["v"].reshape(-1,3).astype(float)
+    if not door_ok(wing,v,door[0]["volume_mm3"],xl):
+        raise ValueError(f"{g}: gear door shape {np.ptp(v,0).round(3)} z {v[:,2].min():.3f} "
+                         f"vol {door[0]['volume_mm3']}")
+    dt=float(v[:,2].max())
+    if wing:
+        ctl=slab([(xl-3.85,4.00),(xl-.45,4.32),(xl+.20,dt),(xl-3.50,dt)])
+    else:
+        ctl=slab([(xl-1.7,4.05),(xl-1.4,3.75),(xl+1.2,3.75),(xl+1.5,4.05),(xl+1.5,6.09),(xl-1.7,6.09)])
+        ctl=(ctl[0],3.4381)
+    if door_ok(wing,*ctl,xl):
+        raise ValueError(f"{g}: door gate passes its control door")
+    door_report[g]=dict(span_mm=np.ptp(v,0).round(3).tolist(),z_min_mm=round(float(v[:,2].min()),3),
+                        volume_mm3=door[0]["volume_mm3"])
+detail["gear_doors"]=door_report
 detail["windows"]={}
 for g,W in windows.items():
     seen=[w["segments"]>=2 for w in W["wins"]]
@@ -611,14 +743,14 @@ if weak:
 glazing_report={}
 for group in ("Fuselage_L","Fuselage_R"):
     glazing_report[group]={"negative_controls_3d":[c for c in controls if c.startswith(group)],
-                           "sill_abutment":sill_report[group],**cockpit[group]}
+                           "sill_strip":strip_report[group],**cockpit[group]}
     for feature in ("Flight deck glazing","Upper deck light","Anti-glare panel",
                     "White cheatline","Dark upper band","Fin stripe","Fin ring"):
         parts=sorted((d for d in glazing.values()
                       if d["group"]==group and d["feature"]==feature),
                      key=lambda d:d["bounds_mm"][0])
         for part in parts:
-            min_segments=8 if part["slot"]==4 else 2
+            min_segments=8 if part["slot"]==4 or feature=="Flight deck glazing" else 2
             if part["segments"]<min_segments or len(part["layers"])<2:
                 raise ValueError(f"{part['feature']} lacks distinct sliced paths: {part}")
             y0,y1=part["y_bounds_mm"]
@@ -697,3 +829,6 @@ print("DETAILS:",{g:(w["windows"],w["runs"]) for g,w in detail["windows"].items(
       sum(d["with_walls"] for d in detail["grooves"]),"/",sum(d["probes"] for d in detail["grooves"]),"groove probes")
 print("STAND:",metrics)
 print("GEAR:",[(r["group"][5:],r["feature"],r["coverage"],len(r["layers"])) for r in gear_report])
+print("CONES:",cone_report)
+print("BAY:",bay_report,"DOORS:",door_report)
+print("STRIP:",strip_report)
