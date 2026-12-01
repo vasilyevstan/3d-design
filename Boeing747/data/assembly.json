@@ -152,13 +152,6 @@
       "max_step_mm": 0.12,
       "last_gap_mm": 0.035,
       "nearby_poses_checked": 43
-    },
-    {
-      "group": "Stand",
-      "travel_mm": 12,
-      "max_step_mm": 0.12,
-      "last_gap_mm": 0.035,
-      "nearby_poses_checked": 101
     }
   ],
   "combined_fit_sections": [
@@ -331,38 +324,270 @@
       "probes": 27,
       "nominal_engagement_mm": 2.5,
       "depth_spare_mm": 0.33
-    },
-    {
-      "part": "Stand",
-      "residual_side_allowance_mm": [
-        0.04,
-        0.04
-      ],
-      "probes": 24,
-      "nominal_engagement_mm": 7.0,
-      "depth_spare_mm": 0.0
     }
   ],
   "stand_to_hardware_mm": {
-    "Wing_L_Canoes": 17.119,
-    "Wing_R_Canoes": 17.119,
-    "Engine_L_In": 32.048,
-    "Engine_L_In_Fan": 38.713,
-    "Engine_L_Out": 54.723,
-    "Engine_L_Out_Fan": 55.847,
-    "Wing_L": 15.127,
-    "Engine_R_In": 32.048,
-    "Engine_R_In_Fan": 38.713,
-    "Engine_R_Out": 54.723,
-    "Engine_R_Out_Fan": 55.847,
-    "Wing_R": 15.127,
-    "Gear_Nose": 70.39,
-    "Gear_L_Wing": 12.439,
-    "Gear_L_Body": 0.955,
-    "Gear_R_Wing": 12.439,
-    "Gear_R_Body": 0.955
+    "Wing_L_Canoes": 12.089,
+    "Wing_R_Canoes": 12.089,
+    "Engine_L_In": 14.283,
+    "Engine_L_In_Fan": 16.448,
+    "Engine_L_Out": 41.928,
+    "Engine_L_Out_Fan": 43.401,
+    "Wing_L": 1.61,
+    "Engine_R_In": 14.283,
+    "Engine_R_In_Fan": 16.448,
+    "Engine_R_Out": 41.928,
+    "Engine_R_Out_Fan": 43.405,
+    "Wing_R": 1.61,
+    "Gear_Nose": 53.12,
+    "Gear_L_Wing": 4.43,
+    "Gear_L_Body": 12.4,
+    "Gear_R_Wing": 4.43,
+    "Gear_R_Body": 12.396
   },
-  "stand_neck_to_belly_mm": 0.676,
+  "stand_gates": {
+    "G10a": {
+      "components": 1,
+      "non_two_face_edges": 0,
+      "min_face_area_mm2": 2.642582987686571e-10,
+      "zero_area_faces": 0
+    },
+    "G6a": {
+      "max_overhang_deg": 45.57,
+      "at_print_xyz": [
+        114.4,
+        0.71,
+        -30.32
+      ],
+      "control_ledge_deg": 90.0,
+      "control_failed": true
+    },
+    "G2": {
+      "lands": 2296,
+      "witness": {
+        "feather": 516,
+        "margin": 566,
+        "seam": 287,
+        "wall": 70
+      },
+      "signed_mm": {
+        "land": [
+          -0.0022,
+          0.0027
+        ],
+        "feather": [
+          0.0685,
+          0.1249
+        ],
+        "margin": [
+          0.1047,
+          0.4941
+        ],
+        "seam": [
+          0.3494,
+          0.35
+        ],
+        "wall": [
+          0.1751,
+          0.4552
+        ]
+      },
+      "min_stand_vertex_mm": -0.0022,
+      "control_proud_patch": {
+        "vertices": 16,
+        "penetration_mm": -0.2987,
+        "failed": true
+      },
+      "control_flat_deck": {
+        "failed": true,
+        "fails": [
+          "land",
+          "feather",
+          "margin",
+          "seam",
+          "wall",
+          "penetration"
+        ]
+      }
+    },
+    "G1": {
+      "stand_joint": false,
+      "lift_mm": 0.1,
+      "overlap": [],
+      "contained": 0,
+      "control_peg": {
+        "overlaps": [
+          "Fuselage_L",
+          "Fuselage_R"
+        ],
+        "failed": true
+      },
+      "belly": {
+        "first_hit_max_z": 5.737,
+        "second_difference_max": 0.0037,
+        "worst_at": [
+          101.0,
+          -2.25
+        ],
+        "ok": true
+      },
+      "control_c17_belly": {
+        "first_hit_max_z": 12.623,
+        "second_difference_max": 6.84,
+        "worst_at": [
+          95.0,
+          0.25
+        ],
+        "ok": false,
+        "failed": true
+      }
+    },
+    "G5": {
+      "stand_to_hardware_mm": {
+        "Wing_L_Canoes": 12.089,
+        "Wing_R_Canoes": 12.089,
+        "Engine_L_In": 14.283,
+        "Engine_L_In_Fan": 16.448,
+        "Engine_L_Out": 41.928,
+        "Engine_L_Out_Fan": 43.401,
+        "Wing_L": 1.61,
+        "Engine_R_In": 14.283,
+        "Engine_R_In_Fan": 16.448,
+        "Engine_R_Out": 41.928,
+        "Engine_R_Out_Fan": 43.405,
+        "Wing_R": 1.61,
+        "Gear_Nose": 53.12,
+        "Gear_L_Wing": 4.43,
+        "Gear_L_Body": 12.4,
+        "Gear_R_Wing": 4.43,
+        "Gear_R_Body": 12.396
+      }
+    },
+    "G4": {
+      "paths": [
+        {
+          "path": "up",
+          "hardware_min_mm": 1.126,
+          "skin_margin_min_mm": 0.045,
+          "stop_t": 13.0,
+          "fail": null,
+          "hardware_min_t": 0.0,
+          "hardware_nearest": "Wing_R",
+          "hardware_min_first_2mm": 1.126
+        },
+        {
+          "path": "aft10",
+          "hardware_min_mm": 1.126,
+          "skin_margin_min_mm": 0.044,
+          "stop_t": 12.75,
+          "fail": null,
+          "hardware_min_t": 0.0,
+          "hardware_nearest": "Wing_R",
+          "hardware_min_first_2mm": 1.126
+        },
+        {
+          "path": "port10",
+          "hardware_min_mm": 1.126,
+          "skin_margin_min_mm": 0.033,
+          "stop_t": 13.25,
+          "fail": null,
+          "hardware_min_t": 0.0,
+          "hardware_nearest": "Wing_R",
+          "hardware_min_first_2mm": 1.126
+        },
+        {
+          "path": "stbd10",
+          "hardware_min_mm": 1.126,
+          "skin_margin_min_mm": 0.032,
+          "stop_t": 13.25,
+          "fail": null,
+          "hardware_min_t": 0.0,
+          "hardware_nearest": "Wing_R",
+          "hardware_min_first_2mm": 1.126
+        },
+        {
+          "path": "up12-nose10",
+          "hardware_min_mm": 1.126,
+          "skin_margin_min_mm": 0.045,
+          "stop_t": 13.25,
+          "fail": null,
+          "hardware_min_t": 0.0,
+          "hardware_nearest": "Wing_R",
+          "hardware_min_first_2mm": 1.126
+        },
+        {
+          "path": "up from x+0.30",
+          "hardware_min_mm": 1.126,
+          "skin_margin_min_mm": null,
+          "stop_t": 13.0,
+          "fail": null,
+          "hardware_min_t": 0.0,
+          "hardware_nearest": "Wing_R",
+          "hardware_min_first_2mm": 1.126
+        },
+        {
+          "path": "up from x-0.30",
+          "hardware_min_mm": 1.052,
+          "skin_margin_min_mm": null,
+          "stop_t": 13.0,
+          "fail": null,
+          "hardware_min_t": 11.0,
+          "hardware_nearest": "Gear_R_Wing",
+          "hardware_min_first_2mm": 1.126
+        },
+        {
+          "path": "up from y+0.30",
+          "hardware_min_mm": 1.009,
+          "skin_margin_min_mm": null,
+          "stop_t": 13.0,
+          "fail": null,
+          "hardware_min_t": 0.0,
+          "hardware_nearest": "Wing_L",
+          "hardware_min_first_2mm": 1.009
+        },
+        {
+          "path": "up from y-0.30",
+          "hardware_min_mm": 1.009,
+          "skin_margin_min_mm": null,
+          "stop_t": 13.0,
+          "fail": null,
+          "hardware_min_t": 0.0,
+          "hardware_nearest": "Wing_R",
+          "hardware_min_first_2mm": 1.009
+        }
+      ],
+      "nose10_from_seat_report": {
+        "path": "nose10 from seat (report)",
+        "hardware_min_mm": 0.0,
+        "skin_margin_min_mm": null,
+        "stop_t": 14.0,
+        "fail": {
+          "t": 7.75,
+          "why": [
+            "hardware Gear_L_Wing 0.780 at t 7.75"
+          ]
+        },
+        "hardware_min_t": 12.15,
+        "hardware_nearest": "Gear_R_Wing",
+        "hardware_min_first_2mm": 1.126
+      },
+      "control_plate": {
+        "tyre_top": [
+          94.82,
+          3.52,
+          3.53
+        ],
+        "static_mm": 1.0,
+        "fail": {
+          "t": 0.25,
+          "why": [
+            "hardware Gear_R_Body 0.759 at t 0.25"
+          ]
+        },
+        "failed": true
+      }
+    }
+  },
   "tire_ground_z_mm": [
     0.0,
     0.0,

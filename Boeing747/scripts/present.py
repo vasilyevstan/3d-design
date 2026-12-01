@@ -123,10 +123,26 @@ if "--draft" not in sys.argv:
     shot("flight-deck-starboard",(28,0,24),(-.65,1,.2),45)
     shot("powerplants",(92,-43,12),(-1.0,-.8,-.25),79)
     shot("running-gear",(85,-2,7),(-.44,-.8,-.39),73)
+    # Gear mechanism close-ups (figures.py joins the panels): the starboard
+    # body and wing legs from inboard, showing the torque-link scissor and its
+    # knee pin boss, then the nose leg from front-below with both steering lugs.
+    hidden=[col for col in s.collection.children if col.name.startswith("Gear_L_")]
+    for col in hidden:
+        col.hide_render=True
+    shot("gear-mechanism-body",(98.0,4.9,4.3),(.25,-.95,.05),10,(700,820))
+    shot("gear-mechanism-wing",(89.3,15.1,4.6),(-.15,-.97,-.05),11,(700,820))
+    for col in hidden:
+        col.hide_render=False
+    shot("gear-mechanism-nose",(21.9,0,5.2),(-.85,0,-.53),8,(820,820))
     if stand:
         stand.hide_render=False
+        # Cradle close-ups at the seat: forward and aft straps hugging the skin.
+        shot("stand-cradle-fwd",(78.5,0,2),(-.55,-.70,-.45),45,(960,820))
+        shot("stand-cradle-aft",(117,0,3),(.55,-.70,-.45),40,(960,820))
         pose(takeoff)
         shot("takeoff-stand",takeoff@Vector((97.6,0,3)),(-.5,-1.2,-.22),56)
+        c,z=bounds()
+        shot("takeoff-stand-full",c,(-.5,-1.2,-.22),222)
         for col in s.collection.children:
             col.hide_render=(col!=stand)
         c,z=bounds([stand])
@@ -197,13 +213,12 @@ if "--draft" not in sys.argv:
     s.world.color=(.068,.082,.097)
     s.view_settings.view_transform="Standard"
     pose(level)
-    th=math.radians(info["pitch_deg"]) if info else 0
     offsets={}
     for col in s.collection.children:
         n=col.name
         if n=="Stand":
-            # Withdrawn along the tilted post axis.
-            d=(30*math.sin(th),0,-30*math.cos(th))
+            # Lowered clear below the cradle, straight down.
+            d=(0,0,-30)
         elif n.startswith(("Wing_","Engine_","Gear_")):
             sg=-1 if "_L" in n else 1 if "_R" in n else 0
             d=(0,sg*(25 if not n.startswith("Gear_") else 14),-18 if not n.startswith("Wing_") else 0)

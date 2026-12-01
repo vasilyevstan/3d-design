@@ -3,16 +3,16 @@
   "Fuselage_L": {
    "total_g": 24.25,
    "by_tool": {
-    "1": 13.53,
+    "1": 13.54,
     "2": 4.42,
     "3": 2.04,
     "4": 4.25
    }
   },
   "Fuselage_R": {
-   "total_g": 24.25,
+   "total_g": 24.26,
    "by_tool": {
-    "1": 13.54,
+    "1": 13.55,
     "2": 4.42,
     "3": 2.05,
     "4": 4.25
@@ -161,17 +161,17 @@
    }
   },
   "Stand": {
-   "total_g": 16.34,
+   "total_g": 16.77,
    "by_tool": {
-    "4": 16.34
+    "4": 16.77
    }
   }
  },
  "off_board": {
   "Prime tower": 30.89,
-  "Support": 0.29,
+  "Support": 0.3,
   "Support transition": 0.02,
   "Support interface": 0.06
  },
- "on_board_g": 73.37
+ "on_board_g": 73.81
 }

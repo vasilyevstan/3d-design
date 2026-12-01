@@ -53,3 +53,28 @@ for (text,x,y),(tx,ty) in zip(json.loads((views.parent/"assembly-labels.json").r
     d.rounded_rectangle((tx,ty,tx+width,ty+32),radius=6,fill="#283845",outline="#69898a")
     d.text((tx+10,ty+4),text,font=f,fill="white")
 im.save(views/"assembly-guide.png")
+
+
+def panels(name,parts):
+    # Side-by-side captioned panels; the single-panel renders are not kept.
+    ims=[Image.open(views/f"{p}.png").convert("RGB") for p,_ in parts]
+    h=max(i.height for i in ims)
+    fig=Image.new("RGB",(sum(i.width for i in ims)+6*(len(ims)-1),h+46),"#263342")
+    x=0
+    d=ImageDraw.Draw(fig)
+    for i,(p,caption) in zip(ims,parts):
+        fig.paste(i,(x,46))
+        d.text((x+16,12),caption,font=font(20),fill="#f3f1e9")
+        x+=i.width+6
+    fig.save(views/f"{name}.png")
+    for p,_ in parts:
+        (views/f"{p}.png").unlink()
+
+
+if (views/"gear-mechanism-body.png").exists():
+    panels("gear-mechanism",(("gear-mechanism-body","Body gear: torque-link knee pin boss"),
+                             ("gear-mechanism-wing","Wing gear: torque-link knee pin boss"),
+                             ("gear-mechanism-nose","Nose leg: steering-collar lugs")))
+if (views/"stand-cradle-fwd.png").exists():
+    panels("stand-cradle",(("stand-cradle-fwd","Forward strap under the belly and wing-body fairing"),
+                           ("stand-cradle-aft","Aft strap under the fairing closure")))

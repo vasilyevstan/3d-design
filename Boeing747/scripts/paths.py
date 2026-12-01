@@ -8,29 +8,42 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import numpy as np
+from scipy import ndimage, sparse
+from scipy.optimize import linprog
 from scipy.spatial import cKDTree
 
 
 out=Path(sys.argv[1])
 layout=json.loads((out/"slice/layout.json").read_text())
 geo=json.loads((out/"geometry.json").read_text())
-root=ET.parse(out/"slice/Metadata/slice_info.config")
-ids={o.get("identify_id"):o.get("name") for o in root.findall(".//object")}
-# Bambu omits object labels on a plate holding a single object (the stand).
-sole={}
-for plate in root.findall("plate"):
-    objects=plate.findall("object")
-    if len(objects)==1:
-        sole[plate.find("metadata[@key='index']").get("value")]=objects[0].get("name")
+# --baseline-gcode DIR: once-per-design negative evidence for the new gear
+# features, scored against an older build's sliced gear plate (its own layout).
+BASELINE=None
+if "--baseline-gcode" in sys.argv[2:]:
+    BASELINE=Path(sys.argv[sys.argv.index("--baseline-gcode")+1])
+def slice_names(d):
+    root=ET.parse(d/"slice/Metadata/slice_info.config")
+    ids={o.get("identify_id"):o.get("name") for o in root.findall(".//object")}
+    # Bambu omits object labels on a plate holding a single object (the stand).
+    sole={}
+    for plate in root.findall("plate"):
+        objects=plate.findall("object")
+        if len(objects)==1:
+            sole[plate.find("metadata[@key='index']").get("value")]=objects[0].get("name")
+    return ids,sole
 moves=re.compile(r"([XYZEIJ])(-?(?:\d+(?:\.\d*)?|\.\d+))")
 
 
-def paths():
-    for path in sorted((out/"slice/Metadata").glob("plate_*.gcode")):
+def paths(d=out,plates=None):
+    ids,sole=slice_names(d)
+    for path in sorted((d/"slice/Metadata").glob("plate_*.gcode")):
+        plate=re.search(r"plate_(\d+)",path.name).group(1)
+        if plates is not None and int(plate) not in plates:
+            continue
         x=y=z=0.
         width=.42
         feature=None
-        obj=sole.get(re.search(r"plate_(\d+)",path.name).group(1))
+        obj=sole.get(plate)
         tool=1
         for line in path.open():
             if line.startswith("; start printing object, unique label id:"):
@@ -64,8 +77,8 @@ def paths():
                 x,y,z=X,Y,Z
 
 
-def to_bed(name,point):
-    p=layout[name]
+def to_bed(name,point,lay=None):
+    p=(lay or layout)[name]
     return np.einsum("ji,i->j",np.array(p["rot"]),point)+p["offset"]
 
 
@@ -86,9 +99,10 @@ probes=[section("wing tongue","Wing_R",[79.6,16,13.75],"y",3),
         section("nose gear oleo","Gear_Nose",[21.935,0,6],"x",2.2)]
 stand=geo.get("stand")
 if stand and "Stand" in layout:
-    th=math.radians(stand["pitch_deg"])
-    neck=np.array(stand["pivot"])+4*np.array([math.sin(th),0,-math.cos(th)])
-    probes.append(section("stand neck","Stand",neck.tolist(),"x",3.2))
+    # G8: each cradle arm at its midpoint between the node and its landing.
+    for name,s in (("stand fwd arm","F"),("stand aft arm","A")):
+        mid=(np.array(stand["node"])+np.array(stand["landing"][s]))/2
+        probes.append(section(name,"Stand",mid.round(2).tolist(),"x",3.2))
 by_group={}
 fitprobes=[]
 for j in geo["joints"]:
@@ -247,24 +261,33 @@ for k,g in enumerate(geo.get("grooves",[])):
 groove_index={}
 for q in grooves:
     groove_index.setdefault(q["group"],{}).setdefault((round(q["bed"][0]),round(q["bed"][1])),[]).append(q)
-# Gear features (torque-link arms, side braces): each sample row
-# from build.py lies at one aircraft y, i.e. one bed z; rows within 0.011 mm of
-# a slice plane (print_z - 0.06) are checked on that layer.
+# Gear features (torque-link arms, side braces, knee pin bosses, nose steering
+# lugs): each sample row from build.py lies at one aircraft y, i.e. one bed z;
+# rows within 0.011 mm of a slice plane (print_z - 0.06) are checked on that layer.
 SUPPRESS="--suppress-gear-features" in sys.argv[2:]
 gear_feats=geo.get("gear_features",[])
-want={(g,f) for g in ("Gear_L_Wing","Gear_R_Wing","Gear_L_Body","Gear_R_Body")
-      for f in ("Torque link upper arm","Torque link lower arm","Side brace")}| \
-     {("Gear_Nose","Torque link upper arm"),("Gear_Nose","Torque link lower arm")}
+MAINS=("Gear_L_Wing","Gear_R_Wing","Gear_L_Body","Gear_R_Body")
+LUGS={("Gear_Nose","Steering lug starboard"),("Gear_Nose","Steering lug port")}
+NEW_FEATURES={(g,"Torque link pin boss") for g in MAINS}|LUGS
+# The count comes from the declared build variant, never from the records present.
+variant=geo.get("gear_variant","full")
+if variant not in ("full","no-lugs"):
+    raise ValueError(f"unknown gear_variant {variant!r}")
+want={(g,f) for g in MAINS
+      for f in ("Torque link upper arm","Torque link lower arm","Side brace","Torque link pin boss")}| \
+     {("Gear_Nose","Torque link upper arm"),("Gear_Nose","Torque link lower arm")}| \
+     (LUGS if variant=="full" else set())
+gear_need=20 if variant=="full" else 18
 have=[(f["group"],f["feature"]) for f in gear_feats]
-if len(have)!=14 or set(have)!=want:
-    raise ValueError(f"gear features changed: {sorted(set(have)^want)}")
+if len(want)!=gear_need or len(have)!=gear_need or set(have)!=want:
+    raise ValueError(f"gear features changed ({variant}: {len(have)} of {gear_need}): {sorted(set(have)^want)}")
 # gear_segs: tool-3 (alloy) gear paths; gear_all: every non-support gear path;
 # hub_segs: first two layers under the bed hubs, supports included.
 gear_segs,gear_all,hub_segs={},{},{}
-for f in gear_feats:
-    f["samples"],f["foot"]=[],{}
-    for yy,samples,foot in f["rows"]:
-        pts=np.array([to_bed(f["group"],[a,yy,b]) for a,b in samples])
+def feature_rows(f,lay=None):
+    samples,feet=[],{}
+    for yy,pts2,foot in f["rows"]:
+        pts=np.array([to_bed(f["group"],[a,yy,b],lay) for a,b in pts2])
         if np.ptp(pts[:,2])>.005:
             raise ValueError(f"{f['group']} {f['feature']}: sample row is not level on the bed")
         bz=float(pts[:,2].mean())
@@ -272,8 +295,12 @@ for f in gear_feats:
         if k<1 or abs(bz-(.14+.12*k))>.011:
             continue
         layer=round(.2+.12*k,2)
-        f["foot"].setdefault(layer,[]).append(np.array([to_bed(f["group"],[a,yy,b])[:2] for a,b in foot]))
-        f["samples"]+=[[layer,p[0],p[1],False] for p in pts]
+        feet.setdefault(layer,[]).append(np.array([to_bed(f["group"],[a,yy,b],lay)[:2] for a,b in foot]))
+        samples+=[[layer,p[0],p[1],False] for p in pts]
+    return samples,feet
+for f in gear_feats:
+    f["samples"],f["foot"]=feature_rows(f)
+stand_segs={}
 for group,feature,tool,z,w,x,y,X,Y,e in paths():
     if z<.33 and ((group or "").startswith("Gear_") or (not group and (feature or "").startswith("Support"))):
         hub_segs.setdefault((group or "unassigned",round(z,2)),[]).append((x,y,X,Y,w))
@@ -282,6 +309,8 @@ for group,feature,tool,z,w,x,y,X,Y,e in paths():
         continue
     if not feature or feature.startswith(("Support","Custom","Prime tower")):
         continue
+    if group=="Stand":
+        stand_segs.setdefault(round(z,3),[]).append((x,y,X,Y,w))
     if (group or "").startswith("Gear_"):
         gear_all.setdefault((group,round(z,2)),[]).append((x,y,X,Y))
     tools.setdefault(group,set()).add(tool)
@@ -396,14 +425,13 @@ def inside(poly,pts):
 
 def mullion_ok(record):
     return record["segments"]>=2 and len(record["layers"])>=2
-gear_report=[]
-for f in gear_feats:
+def score_feature(f,samples,foot,segs_by_layer,suppress=False):
     rows={}
-    for s in f["samples"]:
+    for s in samples:
         rows.setdefault(s[0],[]).append(s)
     for layer,ss in rows.items():
-        segs=np.array(gear_segs.get((f["group"],layer),[]),float).reshape(-1,4)
-        if SUPPRESS and len(segs):
+        segs=np.array(segs_by_layer.get((f["group"],layer),[]),float).reshape(-1,4)
+        if suppress and len(segs):
             # Negative control: drop this feature's own extrusion (0.05 mm
             # pieces inside its footprint); neighbours' paths stay.
             n=np.maximum(1,np.ceil(np.hypot(segs[:,2]-segs[:,0],segs[:,3]-segs[:,1])/.05)).astype(int)
@@ -414,7 +442,7 @@ for f in gear_feats:
             segs=np.hstack([a+(b-a)*t0,a+(b-a)*t1])
             mid=(segs[:,:2]+segs[:,2:])/2
             drop=np.zeros(len(segs),bool)
-            for poly in f["foot"][layer]:
+            for poly in foot[layer]:
                 drop|=inside(poly,mid)
             segs=segs[~drop]
         if not len(segs):
@@ -425,10 +453,44 @@ for f in gear_feats:
             p=np.array(s[1:3])
             t=np.clip(((p-a)*d).sum(1)/np.where(L2==0,1,L2),0,1)
             s[3]=bool((np.hypot(*(a+d*t[:,None]-p).T)<.25).any())
-    covered=sum(s[3] for s in f["samples"])
+    covered=sum(s[3] for s in samples)
     layers=sorted(l for l,ss in rows.items() if sum(s[3] for s in ss)*2>=len(ss))
-    gear_report.append(dict(group=f["group"],feature=f["feature"],samples=len(f["samples"]),
-                            coverage=round(covered/max(1,len(f["samples"])),3),layers=layers))
+    return dict(group=f["group"],feature=f["feature"],samples=len(samples),
+                coverage=round(covered/max(1,len(samples)),3),layers=layers)
+gear_report=[score_feature(f,f["samples"],f["foot"],gear_segs,SUPPRESS) for f in gear_feats]
+baseline_report=None
+if BASELINE:
+    # The new features' windows (this geometry) against the baseline build's
+    # alloy gear paths, placed with the baseline's own plate layout: each must
+    # score below the 0.6 coverage gate, i.e. the gate sees the new detail.
+    base_layout=json.loads((BASELINE/"slice/layout.json").read_text())
+    new=[f for f in gear_feats if (f["group"],f["feature"]) in NEW_FEATURES]
+    base_segs={}
+    for group,feature,tool,z,w,x,y,X,Y,e in paths(BASELINE,{base_layout[f["group"]]["plate"] for f in gear_feats}):
+        if tool==3 and (group or "").startswith("Gear_") and feature and \
+                not feature.startswith(("Support","Custom","Prime tower")):
+            base_segs.setdefault((group,round(z,2)),[]).append((x,y,X,Y))
+    baseline_report=[]
+    for f in new:
+        samples,foot=feature_rows(f,base_layout)
+        r=score_feature(f,samples,foot,base_segs)
+        r["baseline"]=str(BASELINE)
+        baseline_report.append(r)
+        print("BASELINE:",r["group"],r["feature"],r["coverage"],len(r["layers"]),"layers",r["samples"],"samples")
+    if len(baseline_report)!=len(NEW_FEATURES&want) or any(not r["samples"] for r in baseline_report):
+        raise ValueError(f"baseline run scored {len(baseline_report)} new features: {baseline_report}")
+    alive=[r for r in baseline_report if r["coverage"]>=.6]
+    if alive:
+        raise ValueError(f"New gear features already pass in the baseline G-code {BASELINE}: {alive}")
+    # Mapping check: the pre-existing features must still be found in the
+    # baseline paths, otherwise the scores above prove nothing.
+    ref=[score_feature(f,*feature_rows(f,base_layout),base_segs) for f in gear_feats
+         if (f["group"],f["feature"]) not in NEW_FEATURES]
+    lost=[(r["group"],r["feature"],r["coverage"]) for r in ref if r["coverage"]<.6]
+    if not ref or lost:
+        raise ValueError(f"Baseline mapping check: existing gear features not found in {BASELINE}: {lost}")
+    print(f"BASELINE: mapping check {len(ref)} existing features found, min coverage {min(r['coverage'] for r in ref)}")
+    baseline_report.append(dict(mapping_check_existing_features=len(ref),min_coverage=min(r["coverage"] for r in ref)))
 # Cockpit gates on the deposited paths (aircraft frame), split into <=0.05 mm
 # pieces as in the gear control; geometry from build.py's "cockpit" export.
 def nose_pieces(group,tool):
@@ -544,8 +606,9 @@ if SUPPRESS:
     alive=[r for r in gear_report if r["coverage"]>=.6]
     for r in gear_report:
         print("SUPPRESSED:",r["group"],r["feature"],r["coverage"],len(r["layers"]),"layers")
-    if alive or not gear_report:
-        raise ValueError(f"Gear feature gate passes with the feature's own paths removed: {alive}")
+    if alive or len(gear_report)!=gear_need or any(not r["samples"] for r in gear_report):
+        raise ValueError(f"Gear feature gate passes with the feature's own paths removed: {alive} "
+                         f"({len(gear_report)} of {gear_need} features scored)")
     alive=[k for k,r in mullions.items() if mullion_ok(r)]
     if alive or not mullions:
         raise ValueError(f"Cockpit post gate passes with its porcelain paths removed: {alive}")
@@ -554,7 +617,8 @@ if SUPPRESS:
           f"6 cockpit posts, 6 panes and 2 sill strips failed their controls above")
     sys.exit(0)
 weak=[r for r in gear_report if r["coverage"]<.6 or not r["samples"] or
-      (r["group"]=="Gear_Nose" and len(r["layers"])<4)]
+      (r["group"]=="Gear_Nose" and len(r["layers"])<4) or
+      (r["feature"]=="Torque link pin boss" and len(r["layers"])<3)]
 if weak:
     raise ValueError(f"Gear features lost in G-code: {weak}")
 for p in probes:
@@ -806,9 +870,24 @@ if "Stand" in moments and stand:
     mass=json.loads((out/"mass.json").read_text())["objects"]
     grams=sum(mass[g]["total_g"] for g in plane)
     force=grams*.00981
-    # Solid round neck; bending from the CG offset plus 2 mm placement uncertainty.
-    r=stand["neck_radius_mm"]
-    stress=force/(math.pi*r*r)+force*(offset+2)*r/(math.pi*r**4/4)
+    # Arm bending REPORT: hollow tube (outer r, minus the thinner printed wall
+    # stack across the G8 arm sections: outer bead edge to inner bead edge, so
+    # bead overlap is not double-counted), lever = arm span + 2 mm placement.
+    walls=[]
+    for p in checks:
+        if p["name"] in ("stand fwd arm","stand aft arm"):
+            for neg in (True,False):
+                s=sorted((abs(d),w) for d,feat,w in p["wall_crossings"] if (d<0)==neg)
+                if s:
+                    walls.append((len(s),s[-1][0]-s[0][0]+(s[-1][1]+s[0][1])/2))
+    ro=stand["arm_radius_mm"]
+    # A side whose loop seam gap happens to sit on the probe line shows one
+    # crossing fewer; only complete stacks (the full loop count) are used.
+    full=max(n for n,_ in walls)
+    nwall,wall=min((s for s in walls if s[0]==full),key=lambda s:s[1])
+    ri=max(0.,ro-wall)
+    lever=stand["arm_span_mm"]+2
+    stress=force/(math.pi*(ro*ro-ri*ri))+force*lever*ro/(math.pi*(ro**4-ri**4)/4)
     tip=math.degrees(math.atan2(margin,height))
     if offset>.5 or margin<25 or tip<35 or mass["Stand"]["total_g"]>18:
         raise ValueError(f"Stand: CG {offset:.2f} mm off the post axis, base margin {margin:.1f} mm, "
@@ -818,16 +897,305 @@ if "Stand" in moments and stand:
                  aircraft_cg_offset_from_post_axis_mm=round(offset,3),
                  base_edge_margin_mm=round(margin,2),combined_cg_height_mm=round(height,2),
                  tip_angle_deg=round(math.degrees(math.atan2(margin,height)),1),
-                 neck_static_stress_estimate_MPa=round(stress,4))
+                 arm_static_stress_estimate_MPa=round(stress,4),
+                 arm_stress_model=dict(r_outer_mm=ro,r_inner_mm=round(ri,3),walls_per_side=nwall,
+                                       wall_mm=round(wall,3),lever_mm=round(lever,2),load_N=round(force,4),
+                                       incomplete_sides_excluded=sum(n<full for n,_ in walls)))
+    # ---- Stand print checks on the Stand plate's own extrusions ----
+    pivot_bed=to_bed("Stand",stand["pivot"])
+    def q_of(p):
+        # Print/post frame q (q_x, y, q_z) about the pivot; print = q + constant.
+        return to_bed("Stand",p)-pivot_bed
+    node_q=q_of(stand["node"])
+    zs=sorted(stand_segs)
+    S={z:np.array(stand_segs[z],float) for z in zs}
+    def raster(segs,px,x0,y0,shape):
+        # Bead footprint: centreline samples every px/2, each widened to its
+        # own line width; pixel (i,j) covers x0+i*px, y0+j*px.
+        img=np.zeros(shape,bool)
+        if not len(segs):
+            return img
+        n=np.maximum(1,np.ceil(np.hypot(segs[:,2]-segs[:,0],segs[:,3]-segs[:,1])/(px/2))).astype(int)
+        cnt=n+1
+        i=np.repeat(np.arange(len(segs)),cnt)
+        t=(np.arange(cnt.sum())-np.repeat(np.cumsum(cnt)-cnt,cnt))/np.repeat(n,cnt)
+        ci=np.floor((segs[i,0]+(segs[i,2]-segs[i,0])*t-x0)/px).astype(int)
+        cj=np.floor((segs[i,1]+(segs[i,3]-segs[i,1])*t-y0)/px).astype(int)
+        R=np.round(segs[i,4]/2/px*4)/4
+        ok=(ci>=0)&(ci<shape[0])&(cj>=0)&(cj<shape[1])
+        for r in np.unique(R[ok]):
+            m=ok&(R==r)
+            c=np.zeros(shape,bool)
+            c[ci[m],cj[m]]=True
+            k=int(math.ceil(r))
+            a,b=np.mgrid[-k:k+1,-k:k+1]
+            img|=ndimage.binary_dilation(c,a*a+b*b<=r*r)
+        return img
+    EIGHT=np.ones((3,3),bool)
+    # G6(b): printed y-extent of each arm at fixed print heights, on the
+    # extrusion component within its axis +-2.3 in q_x (beads rasterised at
+    # their full line width at 0.05 mm, so no centreline adjustment is added).
+    PXA=.05
+    def arm_section(s,qz):
+        qL=q_of(stand["landing"][s])
+        ax=node_q[0]+(qz-node_q[2])*(qL[0]-node_q[0])/(qL[2]-node_q[2])
+        z=min(zs,key=lambda z:abs(z-.06-(pivot_bed[2]+qz)))
+        cx,cy=pivot_bed[0]+ax,pivot_bed[1]+node_q[1]
+        seg=S[z]
+        seg=seg[(np.minimum(seg[:,0],seg[:,2])<=cx+2.8)&(np.maximum(seg[:,0],seg[:,2])>=cx-2.8)]
+        if not len(seg):
+            raise ValueError(f"G6(b): no Stand extrusion near the {s} arm at q_z {qz}")
+        x0=cx-2.8
+        y0=min(seg[:,1].min(),seg[:,3].min())-.5
+        shape=(int(5.6/PXA)+1,int((max(seg[:,1].max(),seg[:,3].max())+.5-y0)/PXA)+1)
+        img=raster(seg,PXA,x0,y0,shape)
+        xc=x0+(np.arange(shape[0])+.5)*PXA
+        yc=y0+(np.arange(shape[1])+.5)*PXA
+        img&=(np.abs(xc-cx)<=2.3)[:,None]
+        lab,nlab=ndimage.label(img,EIGHT)
+        if not nlab:
+            raise ValueError(f"G6(b): no extrusion within the {s} arm window at q_z {qz}")
+        I,J=np.nonzero(lab)
+        k=lab[I,J][np.argmin(np.hypot(xc[I]-cx,yc[J]-cy))]
+        comp=lab==k
+        def extent(m):
+            j=np.nonzero(m.any(0))[0]
+            return float((j.max()-j.min()+1)*PXA) if len(j) else 0.
+        ctl=extent(comp&(np.abs(yc-cy)<=1.4)[None,:])
+        return dict(strap=s,q_z=qz,layer_z=z,axis_q_x=round(float(ax),3),
+                    y_extent_mm=round(extent(comp),3),diam_2p8_control_mm=round(ctl,3))
+    g6b=[arm_section(s,qz) for s,heights in (("F",(-30,-20,-12)),("A",(-30,-20,-14))) for qz in heights]
+    thin=[r for r in g6b if r["y_extent_mm"]<3.2]
+    if thin:
+        raise ValueError(f"G6(b): printed arm thinner than 3.2 mm: {thin}")
+    if any(r["diam_2p8_control_mm"]>=3.2 for r in g6b):
+        raise ValueError(f"G6(b) passes a 2.8 mm arm (control): {g6b}")
+    # G10(c): every extrusion component (8-connected, 0.1 mm px) must rest on
+    # the previous layer's footprint grown by 1 px; the first layer is exempt.
+    PXI=.1
+    X0,Y0=layout["Stand"]["bounds"][0]-2,layout["Stand"]["bounds"][1]-2
+    def box(z):
+        s=S[z]
+        w=s[:,4].max()
+        return (int((min(s[:,0].min(),s[:,2].min())-w-X0)/PXI)-2,int((min(s[:,1].min(),s[:,3].min())-w-Y0)/PXI)-2,
+                int((max(s[:,0].max(),s[:,2].max())+w-X0)/PXI)+3,int((max(s[:,1].max(),s[:,3].max())+w-Y0)/PXI)+3)
+    def islands(layers,edit=None):
+        found,prev=[],None
+        for z in layers:
+            b=box(z)
+            img=raster(S[z],PXI,X0+b[0]*PXI,Y0+b[1]*PXI,(b[2]-b[0],b[3]-b[1]))
+            if edit:
+                img=edit(z,b,img)
+            if prev is not None:
+                pb,pimg=prev
+                u=(min(b[0],pb[0]),min(b[1],pb[1]),max(b[2],pb[2]),max(b[3],pb[3]))
+                cur=np.zeros((u[2]-u[0],u[3]-u[1]),bool)
+                cur[b[0]-u[0]:b[2]-u[0],b[1]-u[1]:b[3]-u[1]]=img
+                below=np.zeros_like(cur)
+                below[pb[0]-u[0]:pb[2]-u[0],pb[1]-u[1]:pb[3]-u[1]]=pimg
+                below=ndimage.binary_dilation(below,EIGHT)
+                lab,nlab=ndimage.label(cur,EIGHT)
+                held=np.bincount(lab[cur&below],minlength=nlab+1)
+                for k in range(1,nlab+1):
+                    if not held[k]:
+                        I,J=np.nonzero(lab==k)
+                        x,y=X0+(u[0]+I.mean()+.5)*PXI,Y0+(u[1]+J.mean()+.5)*PXI
+                        found.append(dict(layer_z=z,pixels=int(len(I)),print_xy=[round(x,2),round(y,2)],
+                                          q_x=round(x-pivot_bed[0],2),q_z=round(z-pivot_bed[2],2)))
+            prev=(b,img)
+        return found
+    new_islands=islands(zs)
+    if new_islands:
+        raise ValueError(f"G10(c): {len(new_islands)} unsupported Stand islands in G-code: {new_islands[:10]}")
+    # Control: remove the A arm (print x beyond the node) on the 3 layers below
+    # the A strap's first printed layer; that layer must then report an island.
+    a_low=to_bed("Stand",[stand["a_ramp"]["x0"],0.,stand["apex"]["A"]])[2]
+    first=next(i for i,z in enumerate(zs) if z-.06>=a_low)
+    cut=set(zs[first-3:first])
+    node_x=pivot_bed[0]+node_q[0]
+    def drop_a_arm(z,b,img):
+        if z in cut:
+            img=img.copy()
+            img[(X0+(b[0]+np.arange(img.shape[0])+.5)*PXI)>node_x,:]=False
+        return img
+    ctl_islands=islands(zs[first-4:first+2],drop_a_arm)
+    if not any(r["layer_z"]==zs[first] and r["print_xy"][0]>node_x for r in ctl_islands):
+        raise ValueError(f"G10(c) control: removing the A arm under the A strap leaves no island: {ctl_islands}")
+    metrics["print"]=dict(arm_y_extent=g6b,islands=dict(layers=len(zs),new_islands=0,
+                          control=dict(removed_layers_z=sorted(cut),a_strap_first_layer_z=zs[first],
+                                       islands=ctl_islands)))
+    print("STAND PRINT:",f"arm y-extent F {[r['y_extent_mm'] for r in g6b if r['strap']=='F']}",
+          f"A {[r['y_extent_mm'] for r in g6b if r['strap']=='A']} (>=3.2; 2.8 control "
+          f"{max(r['diam_2p8_control_mm'] for r in g6b)} fails); islands 0 in {len(zs)} layers "
+          f"(control: {len(ctl_islands)} at z {sorted({r['layer_z'] for r in ctl_islands})})")
+    # ---- G3 hold LP: rigid aircraft on the exported bearing lands, 8-facet
+    # friction pyramids, G-code CG and weight (scipy HiGHS). ----
+    lands=np.array(stand["lands"],float).reshape(-1,6)
+    HP,HM=lands[:,:3],lands[:,3:]/np.linalg.norm(lands[:,3:],axis=1)[:,None]
+    if not len(HP) or (HM[:,2]<=0).any():
+        raise ValueError("G3: stand lands missing or with outward normals")
+    CG,W=cp,grams*9.81e-3
+    TIP,NOSE=np.array([126.6,84.4,16.95]),np.array([2.,0,15.])
+    def grav(pitch,roll=0.):
+        p,r=math.radians(pitch),math.radians(roll)
+        return np.array([math.sin(p),math.cos(p)*math.sin(r),-math.cos(p)*math.cos(r)])
+    def hold_lp(P,M,loads,mu=0.,var=None,K=8):
+        # Contact normal and tangent multipliers balance the loads (force and
+        # moment about the CG); var=(dir,point) maximises an extra load there.
+        n=len(P)
+        A=[np.vstack([M.T,np.cross(P-CG,M).T])]
+        if mu:
+            a=np.cross(M,np.where(np.abs(M[:,2:3])<.9,[[0,0,1.]],[[1.,0,0]]))
+            a/=np.linalg.norm(a,axis=1)[:,None]
+            b=np.cross(M,a)
+            ang=2*np.pi*np.arange(K)/K
+            T=(np.cos(ang)[None,:,None]*a[:,None]+np.sin(ang)[None,:,None]*b[:,None]).reshape(-1,3)
+            A.append(np.vstack([T.T,np.cross(np.repeat(P,K,axis=0)-CG,T).T]))
+        rhs=np.zeros(6)
+        for f,p in loads:
+            rhs-=np.r_[f,np.cross(p-CG,f)]
+        Aeq=np.hstack(A)
+        c=np.zeros(Aeq.shape[1])
+        if var is not None:
+            f,p=var
+            Aeq=np.hstack([Aeq,np.r_[f,np.cross(p-CG,f)][:,None]])
+            c=np.r_[c,-1.]
+        Aub=bub=None
+        if mu:
+            i=np.arange(n)
+            Aub=sparse.coo_matrix((np.r_[np.full(n,-mu),np.ones(n*K)],
+                                   (np.r_[i,np.repeat(i,K)],np.r_[i,n+np.arange(n*K)])),
+                                  shape=(n,Aeq.shape[1])).tocsr()
+            bub=np.zeros(n)
+        bounds=[(0,None)]*Aeq.shape[1]
+        if var is not None:
+            bounds[-1]=(0,5.)
+        r=linprog(c,A_ub=Aub,b_ub=bub,A_eq=Aeq,b_eq=rhs,bounds=bounds,method="highs")
+        if var is None:
+            return r.status==0
+        return -r.fun if r.status==0 else None
+    def crit(f,lo,hi,it):
+        if not f(lo):
+            return None
+        for _ in range(it):
+            mid=(lo+hi)/2
+            lo,hi=(mid,hi) if f(mid) else (lo,mid)
+        return round(lo,2)
+    def mu_req(P,M):
+        g=W*grav(15)
+        if hold_lp(P,M,[(g,CG)]):
+            return 0.
+        if not hold_lp(P,M,[(g,CG)],mu=1.):
+            return math.inf
+        lo,hi=0.,1.
+        for _ in range(9):
+            mid=(lo+hi)/2
+            lo,hi=(lo,mid) if hold_lp(P,M,[(g,CG)],mu=mid) else (mid,hi)
+        return round(hi,3)
+    def loads15(P,M,mu):
+        g=W*grav(15)
+        tips=[hold_lp(P,M,[(g,CG)],mu=mu,var=(grav(15),TIP*np.array([1,s,1]))) for s in (1,-1)]
+        return tips,hold_lp(P,M,[(g,CG)],mu=mu,var=(np.array([0,1.,0]),NOSE))
+    def rnd(v,k=4):
+        return None if v is None else (v if isinstance(v,str) or math.isinf(v) else round(v,k))
+    asb_mu=mu_req(HP,HM)
+    asb_tips,asb_nose=loads15(HP,HM,.15)
+    sb=np.array(stand["setback"],int)
+    sb_mu=mu_req(HP[sb],HM[sb])
+    sb_tips,sb_nose=loads15(HP[sb],HM[sb],.15)
+    y5=np.abs(HP[:,1])<=5
+    ctl_mu=mu_req(HP[y5],HM[y5])
+    if ctl_mu<=.10:
+        raise ValueError(f"G3 control: lands |y|<=5 ({y5.sum()}) still hold at mu {ctl_mu}")
+    fails=[]
+    if asb_mu>.10:
+        fails.append(f"as-built mu_req {asb_mu} > 0.10")
+    if any(t is None or t<.065 for t in asb_tips):
+        fails.append(f"as-built tips {asb_tips} < 0.065 N")
+    # Nose lateral is gated at 0.11 N on the build's exact skin normals (c18 G3
+    # ruling; the 0.12 N estimate came from smoothed probe normals and no strap
+    # footprint changes it). The physical nose-nudge check confirms it.
+    if asb_nose is None or asb_nose<.11:
+        fails.append(f"as-built nose lateral {asb_nose} < 0.11 N")
+    if sb_mu>.15:
+        fails.append(f"setback mu_req {sb_mu} > 0.15")
+    if any(t is None or t<.055 for t in sb_tips):
+        fails.append(f"setback tips {sb_tips} < 0.055 N")
+    hold=dict(lands=len(HP),cg_mm=CG.round(3).tolist(),weight_N=round(W,4),
+              as_built=dict(mu_req_15deg=rnd(asb_mu,3),tips_N_mu015=[rnd(t) for t in asb_tips],
+                            nose_lateral_N_mu015=rnd(asb_nose)),
+              setback=dict(lands=len(sb),mu_req_15deg=rnd(sb_mu,3),tips_N_mu015=[rnd(t) for t in sb_tips],
+                           nose_lateral_N_mu015=rnd(sb_nose)),
+              control_abs_y_le_5=dict(lands=int(y5.sum()),mu_req_15deg=rnd(ctl_mu,3),fails=True))
+    # REPORTS (not gated).
+    hold["frictionless_pitch_deg"]=crit(lambda t:hold_lp(HP,HM,[(W*grav(t),CG)]),0,60,12)
+    for mu in (.15,.30):
+        hold[f"critical_pitch_deg_mu{mu:.2f}"]=crit(lambda t:hold_lp(HP,HM,[(W*grav(t),CG)],mu=mu),0,80,12)
+        hold[f"roll_off_deg_mu{mu:.2f}"]=crit(lambda r:hold_lp(HP,HM,[(W*grav(15,r),CG)],mu=mu),0,89,12)
+    onF=(HP[:,0]>=stand["straps"]["F"]["x"][0]-1e-6)&(HP[:,0]<=stand["straps"]["F"]["x"][1]+1e-6)
+    area={}
+    for s,m in (("F",onF),("A",~onF)):
+        xs=np.unique(HP[m,0].round(4))
+        ys=np.unique(HP[m,1].round(4))
+        dx=float(np.diff(xs).min()) if len(xs)>1 else 0.
+        dy=float(np.diff(ys).min()) if len(ys)>1 else 0.
+        area[s]=dict(lands=int(m.sum()),plan_area_mm2=round(m.sum()*dx*dy,2),pitch_mm=[round(dx,3),round(dy,3)])
+    hold["land_area"]=area
+    nl=lambda mu:hold_lp(HP,HM,[(W*grav(15),CG)],mu=mu,var=(np.array([0,1.,0]),NOSE))
+    for mu in (.20,.30):
+        hold[f"nose_lateral_N_mu{mu:.2f}"]=rnd(nl(mu))
+    lo,hi=.15,1.
+    if (nl(hi) or 0)<.12:
+        hold["mu_for_nose_lateral_0p12N"]=None
+    else:
+        for _ in range(10):
+            mid=(lo+hi)/2
+            lo,hi=(lo,mid) if (nl(mid) or 0)>=.12 else (mid,hi)
+        hold["mu_for_nose_lateral_0p12N"]=round(hi,3)
+    # +-0.12 sensitivity: one group of lands raised 0.12 in z, the aircraft
+    # re-seated by a linearised 4-DOF LP (drop along world-up U plus small
+    # rotations about the CG; horizontal position held by friction) minimising
+    # CG height; active lands are those within 0.02 of contact.
+    U=np.array([-math.sin(th),0,math.cos(th)])
+    Aseat=np.c_[(HM*U).sum(1),np.cross(HP-CG,HM)]
+    port=HP[:,1]<0
+    sens=[]
+    for name,sel in (("F +0.12",onF),("A +0.12",~onF),("port +0.12",port),("starboard +0.12",~port),
+                     ("F-port & A-starboard +0.12",onF==port),("F-starboard & A-port +0.12",onF!=port)):
+        delta=np.where(sel,.12,0.)
+        r=linprog([1.,0,0,0],A_ub=-Aseat,b_ub=-delta*HM[:,2],bounds=[(None,None)]*4,method="highs")
+        rec=dict(case=name)
+        if r.status!=0:
+            rec["seat"]={2:"infeasible",3:"unbounded"}.get(r.status,r.message)
+        else:
+            act=(Aseat*r.x).sum(1)-delta*HM[:,2]<=.02
+            m=mu_req(HP[act],HM[act])
+            rec.update(seat="ok",cg_rise_mm=round(float(r.x[0]),4),rotation_mrad=(r.x[1:]*1e3).round(3).tolist(),
+                       active_F=int((act&onF).sum()),active_A=int((act&~onF).sum()),
+                       mu_req_15deg="infeasible (>1)" if math.isinf(m) else m)
+        sens.append(rec)
+    hold["sensitivity_0p12"]=sens
+    metrics["hold"]=hold
+    print("STAND HOLD:",f"as-built mu_req {asb_mu} (<=0.10), tips {rnd(asb_tips[0])}/{rnd(asb_tips[1])} N (>=0.065), "
+          f"nose lateral {rnd(asb_nose)} N (>=0.11; mu0.20 {hold['nose_lateral_N_mu0.20']}, mu0.30 "
+          f"{hold['nose_lateral_N_mu0.30']}, 0.12 N at mu {hold['mu_for_nose_lateral_0p12N']}); setback mu_req {sb_mu} (<=0.15), tips "
+          f"{rnd(sb_tips[0])}/{rnd(sb_tips[1])} N (>=0.055); control |y|<=5 mu_req {ctl_mu} fails; "
+          f"pitch frictionless {hold['frictionless_pitch_deg']}, mu0.15 {hold['critical_pitch_deg_mu0.15']}, "
+          f"mu0.30 {hold['critical_pitch_deg_mu0.30']} deg; roll-off mu0.15 {hold['roll_off_deg_mu0.15']} deg; "
+          f"sensitivity mu_req {[s.get('mu_req_15deg',s['seat']) for s in sens]}")
+    if fails:
+        raise ValueError(f"G3 hold LP fails: {fails}")
 report=dict(structural_sections=checks,tires_with_distinct_dark_wall=sum(map(len,tires.values())),
             tools={k:sorted(v) for k,v in tools.items()},exposed_details=[r[0] for ls in ink.values() for r in ls],
             glazing=glazing_report,section_fits=fits,support_segments=support,stand=metrics,details=detail)
+if baseline_report is not None:
+    report["baseline_new_features"]=baseline_report
 (out/"paths.json").write_text(json.dumps(report,indent=2)+"\n")
 print("PATHS:",[(p["name"],len(p["wall_crossings"])) for p in checks],report["tires_with_distinct_dark_wall"],"tires")
 print("DETAILS:",{g:(w["windows"],w["runs"]) for g,w in detail["windows"].items()},
       {g:v["vane_clusters"] for g,v in detail["fan_vanes"].items()},
       sum(d["with_walls"] for d in detail["grooves"]),"/",sum(d["probes"] for d in detail["grooves"]),"groove probes")
-print("STAND:",metrics)
+print("STAND:",{k:v for k,v in metrics.items() if k not in ("hold","print")})
 print("GEAR:",[(r["group"][5:],r["feature"],r["coverage"],len(r["layers"])) for r in gear_report])
 print("CONES:",cone_report)
 print("BAY:",bay_report,"DOORS:",door_report)

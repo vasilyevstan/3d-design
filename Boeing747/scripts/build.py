@@ -16,6 +16,7 @@ if not bpy.app.background:
 args = sys.argv[sys.argv.index("--") + 1:]
 out = Path(args[0]).resolve()
 draft = "--draft" in args[1:]
+nose_lugs = "--no-nose-lugs" not in args[1:]
 out.mkdir(parents=True, exist_ok=True)
 (out / "stl").mkdir(exist_ok=True)
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -760,6 +761,19 @@ def main_gear(group,x,y,seat):
                 boolean(frame,cone,'DIFFERENCE',True)
                 boolean(ws,cone,'DIFFERENCE')
         wheelsets.append(ws)
+    # Torque-link knee pin boss on the scissor apex, standing inboard of the
+    # web; its 45-degree base lets it grow bed-up when the gear prints on its
+    # outboard face.
+    kx=x+1.12
+    boss=loft("Torque link pin boss",[[(kx+r*math.cos(a),y-o*d,3.65+r*math.sin(a))
+                                        for a in (math.tau*i/24 for i in range(24))]
+                                       for d,r in ((.26,.25),(.46,.45),(.72,.45))])
+    bt=tree(boss)
+    gap=min(min((bt.find_nearest(v.co)[1] for v in ws.data.vertices),default=9) for ws in wheelsets)
+    gap=min(gap,min(min(t.find_nearest(v.co)[1] for v in boss.data.vertices) for t in map(tree,wheelsets)))
+    if gap<.25:
+        raise ValueError(f"{group} pin boss is {gap:.3f} from a tyre (< 0.25)")
+    union(frame,boss)
     door=panel("Gear door",outline,*sorted((y+o*1.695,y+o*outer)))
     gear_seat(group,x,y,seat)
     for ax,ws in zip((x-2.08,x+2.08),wheelsets):
@@ -786,6 +800,9 @@ def main_gear(group,x,y,seat):
         return ([(x,z) for z in zs if z<=seat-.95],
                 [(x-.45,zc-L-.05),(x+.45,zc-L-.05),(x+.45,min(zc+L+.05,seat-.6)),(x-.45,min(zc+L+.05,seat-.6))])
     gear_feature(group,"Side brace",[y-o*d for d in rows_between(.68,.86)],brace)
+    gear_feature(group,"Torque link pin boss",[y-o*d for d in rows_between(.33,.71)],
+                 lambda yy:([(kx+.24*math.cos(a),3.65+.24*math.sin(a)) for a in (math.tau*i/8 for i in range(8))],
+                            [(x+.62,3.15),(x+1.62,3.15),(x+1.62,4.15),(x+.62,4.15)]))
 
 
 def nose_gear(group,x,seat):
@@ -817,6 +834,16 @@ def nose_gear(group,x,seat):
     boolean(frame,cone,'DIFFERENCE',True)
     boolean(ws,cone,'DIFFERENCE')
     light=box("Taxi light",x-1.25,x-.35,-.38,.38,4.55,5.0)
+    if nose_lugs:
+        # Steering-collar lugs: rounded vertical edges, roots in the collar and
+        # oleo, 0.45 above the taxi light; the port lug is plate-supported.
+        def lug(y0,y1,rc=.15):
+            pts=[]
+            for cx,cy,a0 in ((x+.45-rc,y0+rc,-90),(x+.45-rc,y1-rc,0),(x-.45+rc,y1-rc,90),(x-.45+rc,y0+rc,180)):
+                pts.extend((cx+rc*math.cos(math.radians(a0+15*k)),cy+rc*math.sin(math.radians(a0+15*k))) for k in range(7))
+            return loft("Steering lug",[[(a,b,z) for a,b in pts] for z in (5.45,6.05)])
+        for y0,y1 in ((.40,1.34),(-1.34,-.40)):
+            union(frame,lug(y0,y1))
     gear_seat(group,x,0,seat)
     if recess((frame,ws),(x,-(outer+.1),R),(0,1,0))<.22:
         raise ValueError(f"{group} hub cone is shallower than 0.22")
@@ -828,6 +855,10 @@ def nose_gear(group,x,seat):
                  lambda yy:([(x-.15-t,4.1194-.65*t) for t in (.6,.65,.7,.75,.8)],link))
     gear_feature(group,"Torque link lower arm",links,
                  lambda yy:([(x-.1219-t,2.8596+.85*t) for t in (.62,.67,.72,.77,.82)],link))
+    if nose_lugs:
+        lug_foot=[(21.385,5.35),(22.485,5.35),(22.485,6.15),(21.385,6.15)]
+        for name,ys in (("Steering lug starboard",rows_between(.80,1.32)),("Steering lug port",rows_between(-.80,-1.32))):
+            gear_feature(group,name,ys,lambda yy:([(x-.20,5.75),(x+.20,5.75),(x,5.62),(x,5.88)],lug_foot))
 
 
 nose_gear("Gear_Nose",21.935,8.1)
@@ -835,19 +866,57 @@ for sign, side in ((-1,"L"),(1,"R")):
     main_gear("Gear_"+side+"_Wing",88.2,sign*15.567,11.75)
     main_gear("Gear_"+side+"_Body",96.9,sign*5.435,7.9)
 
-# One-legged display stand: the aircraft climbs out 15 deg nose-up with the
-# gear still down. The stand is built in the post frame (z = world up, origin
-# on the faired belly centreline, z 5.4) and posed into the aircraft frame. The pivot puts
-# the deposited aircraft CG (x 94.3, z 15.9) on the post axis.
-# Minimal, light stand after Margaret's: a thin bevelled ellipse and one slim
-# straight post (Ø6 root, filleted, tapering to the neck between the bogies).
+# Display stand: the aircraft climbs out 15 deg nose-up with the gear down,
+# carried by a cradle that nothing enters. A Ø6 post on a thin ellipse (after
+# Margaret's) ends in a 45-degree cone at node N; two straight Ø3.6 arms run
+# from N to a forward strap under the belly and wing-body fairing and an aft
+# strap under the fairing closure. Each strap is a heightfield whose bearing
+# lands follow the skin exactly; every other vertex is relieved by a ball
+# erosion of its class radius. The aircraft is lifted straight up off it.
 STAND_PITCH,STAND_H=15.0,60.0
 STAND_PIVOT=Vector((97.09,0,5.4))
 STAND_BASE=(62.0,46.0,1.4)
-STAND_NECK_R=2.2
+STAND_ARM_R=1.8
+STAND_TOP=-33.56
+STAND_LIFT=12
+STAND_RELIEF=dict(land=0.,feather=.125,margin=.25,seam=.35,wall=.45)
+STAND_LANDING=dict(F=Vector((78.5,0,-5.0)),A=Vector((117.0,0,1.55)))
+STAND_APEX=dict(F=-7.60,A=-1.60)
+STAND_RAMP=(116.0,.5)
+STAND_STRAPS=dict(F=((76.7,80.3),16.75),A=((114.0,120.0),7.75))
 post_m=Matrix.Translation(STAND_PIVOT)@rotation("Y",-STAND_PITCH)
-stand_info=None
-if not draft:
+q_of_stand=post_m.inverted()
+
+
+def solid_check(obj,label):
+    bm=bmesh.new()
+    bm.from_mesh(obj.data)
+    bm.verts.index_update()
+    open_edges=sum(len(e.link_faces)!=2 for e in bm.edges)
+    tiny=[f.calc_center_median().copy() for f in bm.faces if f.calc_area()<1e-8]
+    seen,comps=set(),0
+    for v in bm.verts:
+        if v.index in seen:
+            continue
+        comps+=1
+        stack=[v]
+        seen.add(v.index)
+        while stack:
+            u=stack.pop()
+            for e in u.link_edges:
+                w=e.other_vert(u)
+                if w.index not in seen:
+                    seen.add(w.index)
+                    stack.append(w)
+    bm.free()
+    if open_edges or tiny or comps!=1:
+        raise ValueError(f"Stand after {label}: {open_edges} non-manifold edges, {len(tiny)} tiny faces "
+                         f"{[tuple(round(c,3) for c in q_of_stand@p) for p in tiny[:4]]} (post frame), {comps} components")
+
+
+def build_stand():
+    import numpy as np
+
     def posed(obj):
         obj.data.transform(post_m)
         obj.data.update()
@@ -856,35 +925,184 @@ if not draft:
     def ring(z,rx,ry,n=64):
         return [(rx*math.cos(a),ry*math.sin(a),z) for a in (math.tau*j/n for j in range(n))]
 
-    def rect(z,hx,hy):
-        return [(-hx,-hy,z),(hx,-hy,z),(hx,hy,z),(-hx,hy,z)]
+    def erode(m,k):
+        P=np.pad(m,k,constant_values=False)
+        res=np.ones_like(m)
+        for di in range(-k,k+1):
+            for dj in range(-k,k+1):
+                res&=P[k+di:k+di+m.shape[0],k+dj:k+dj+m.shape[1]]
+        return res
 
     H=STAND_H
     a,b,t=STAND_BASE
+    q_of=post_m.inverted()
+    # The belly is final here (no socket), so one skin tree serves every strap vertex.
+    skin_tree=tree(body)
     # 0.3 mm bottom chamfer against elephant's foot, 0.6 mm x 45 deg top bevel.
     stand=posed(loft("Stand base",[ring(z,a-d,b-d,128) for z,d in
                                    ((-H-t,.3),(-H-t+.3,0),(-H-.6,0),(-H,.6))]))
-    # 4 mm root fillet, Ø6 post, then the neck from below the tires up to the
-    # belly so it passes between the body-gear bogies (inner tyre faces at |y| 3.24,
-    # inboard hubcaps 3.12).
-    fillet=[(-H+dz,3+4-math.sqrt(16-(dz-4)**2)) for dz in (0,.25,.5,1,1.5,2,2.5,3,3.5,4)]
-    union(stand,posed(loft("Post",[ring(z,r,r,48) for z,r in
-                                   [(-H-.4,7.0)]+fillet+[(-10,3.0),(-7.5,STAND_NECK_R),(1,STAND_NECK_R)]])))
-    boolean(stand,box("Neck clearance",85,110,-6,6,4.75,14),'DIFFERENCE')
-    union(stand,posed(loft("Stand peg",[rect(-1.5,1.6,1.2),rect(6.6,1.6,1.2),rect(7.0,1.3,.9)])))
-    # Keyed socket on the belly centreline, half in each fuselage half; the
-    # peg top bears on its ceiling (floor stop), the lead-in centres the peg.
-    boolean(body,posed(loft("Stand socket",[rect(-3,2.6,2.2),rect(.6,1.8,1.4),rect(7.0,1.8,1.4)])),'DIFFERENCE')
-    up=post_m.to_3x3()@Vector((0,0,1))
-    stand_probes=[[round(c,4) for c in post_m@Vector((u*1.76,v*1.36,z))] for z in (1.5,3.5,5.5)
-                  for u,v in ((1,0),(-1,0),(0,1),(0,-1),(1,1),(1,-1),(-1,1),(-1,-1))]
-    joints.append(dict(part="Stand",host="Fuselage",axis=[round(-c,6) for c in up],travel=12,
-                       key=[3.2,2.4],opening=[3.6,2.8],depth=7.0,engage=7.0,floor_stop=True,
-                       center=[round(c,4) for c in post_m@Vector((0,0,3.5))],probes=stand_probes,slice_axis="x",
-                       slice_dir=[round(c,6) for c in post_m.to_3x3()@Vector((1,0,0))]))
-    stand_info=dict(pitch_deg=STAND_PITCH,pivot=list(STAND_PIVOT),height_mm=H,base_semi_axes_mm=[a,b],
-                    base_bottom_mm=-H-t,neck_radius_mm=STAND_NECK_R)
+    # 4 mm root fillet, Ø6 post, and a 45-degree cone closed by one summit
+    # vertex (a triangle fan, no pole of thin facets). The fillet's foot ring
+    # sits 0.05 inside the base: on its top plane it left zero-area slivers.
+    fillet=[(-H+dz,3+4-math.sqrt(16-(dz-4)**2)) for dz in (.25,.5,1,1.5,2,2.5,3,3.5,4)]
+    rings=[ring(z,r,r,48) for z,r in [(-H-.4,7.0),(-H-.05,7.0)]+fillet+[(STAND_TOP,3.0)]]
+    n=48
+    verts=[v for rg in rings for v in rg]+[(0,0,STAND_TOP+3.0)]
+    faces=[tuple(range(n-1,-1,-1))]
+    for k in range(len(rings)-1):
+        faces.extend((k*n+j,k*n+(j+1)%n,(k+1)*n+(j+1)%n,(k+1)*n+j) for j in range(n))
+    top0=(len(rings)-1)*n
+    faces.extend((top0+j,top0+(j+1)%n,len(verts)-1) for j in range(n))
+    union(stand,posed(mesh("Post",verts,faces)))
+    solid_check(stand,"post")
+    node=post_m@Vector((0,0,STAND_TOP))
+    straps={}
+    lands_out,setback,witness=[],[],[]
+    for s in "FA":
+        (x0,x1),yhi=STAND_STRAPS[s]
+        xs=np.linspace(x0,x1,16) if s=="F" else np.arange(x0,x1+1e-9,.25)
+        ys=np.arange(-yhi,yhi+1e-9,.25)
+        X,Y=np.meshgrid(xs,ys,indexing="ij")
+        sk=np.zeros(X.shape)
+        M=np.zeros(X.shape+(3,))
+        for i,j in np.ndindex(X.shape):
+            hit,nrm,_,_=skin_tree.ray_cast(Vector((X[i,j],Y[i,j],-20)),Vector((0,0,1)))
+            if hit is None:
+                raise ValueError(f"Strap {s} lattice vertex ({X[i,j]:.2f}, {Y[i,j]:.2f}) misses the skin")
+            nrm=nrm.normalized()
+            if nrm.z>1e-6:
+                raise ValueError(f"Strap {s}: first skin hit faces up at ({X[i,j]:.2f}, {Y[i,j]:.2f})")
+            sk[i,j]=hit.z
+            M[i,j]=(-nrm.x,-nrm.y,-nrm.z)
+        hx=xs[1]-xs[0]
+        P1=np.pad(sk,1,mode="edge")
+        gy=np.maximum(np.abs(P1[1:-1,2:]-sk),np.abs(sk-P1[1:-1,:-2]))/.25
+        gx=np.maximum(np.abs(P1[2:,1:-1]-sk),np.abs(sk-P1[:-2,1:-1]))/hx
+        mz=np.minimum(M[...,2],1/np.sqrt(1+gx**2+gy**2))
+        ok=(mz>=.30)&(np.abs(Y)>=1.0)
+        land=erode(ok,2)
+        setb=erode(ok,4)
+        near=np.zeros_like(land)
+        P=np.pad(land,1,constant_values=False)
+        for di in (-1,0,1):
+            for dj in (-1,0,1):
+                near|=P[1+di:1+di+land.shape[0],1+dj:1+dj+land.shape[1]]
+        cls=np.full(X.shape,"margin",object)
+        cls[np.abs(Y)<1.0]="seam"
+        cls[mz<.30]="wall"
+        cls[near&~land]="feather"
+        cls[land]="land"
+        r=np.vectorize(STAND_RELIEF.get)(cls).astype(float)
+        # Ball erosion: every lattice vertex q carves a ball of radius r(q)
+        # below its skin point; the top is the lowest ball surface over it.
+        top=sk-r
+        for di in range(-2,3):
+            for dj in range(-2,3):
+                if di==dj==0:
+                    continue
+                dd=math.hypot(di*hx,dj*.25)
+                sh=np.full(sk.shape,np.inf)
+                rs=np.zeros(sk.shape)
+                a0,a1=max(0,di),sk.shape[0]+min(0,di)
+                b0,b1=max(0,dj),sk.shape[1]+min(0,dj)
+                sh[a0-di:a1-di,b0-dj:b1-dj]=sk[a0:a1,b0:b1]
+                rs[a0-di:a1-di,b0-dj:b1-dj]=r[a0:a1,b0:b1]
+                top=np.minimum(top,np.where(rs>dd,sh-np.sqrt(np.maximum(rs**2-dd**2,0)),np.inf))
+        # Step shadow: beside the 2 mm step where the lower fuselage meets the
+        # wing-body fairing, a relieved vertex within 2 lattice steps (in y) of a
+        # wall vertex is cut to that wall's skin foot, so a sideways lift cannot
+        # catch the step face.
+        relieved=np.isin(cls,("margin","wall","seam"))
+        for dj in (-2,-1,1,2):
+            sh=np.full(sk.shape,np.inf)
+            b0,b1=max(0,dj),sk.shape[1]+min(0,dj)
+            sh[:,b0-dj:b1-dj]=np.where(cls[:,b0:b1]=="wall",sk[:,b0:b1],np.inf)
+            top=np.where(relieved,np.minimum(top,sh),top)
+        top[land]=sk[land]
+        bot=STAND_APEX[s]+1.05*np.abs(Y)
+        if s=="A":
+            bot=bot+STAND_RAMP[1]*np.maximum(0,X-STAND_RAMP[0])
+        th=top-bot
+        if th.min()<1.2:
+            k=np.unravel_index(np.argmin(th),th.shape)
+            raise ValueError(f"Strap {s} is {th.min():.3f} thick at ({X[k]:.2f}, {Y[k]:.2f}) (< 1.2)")
+        if not np.array_equal((np.abs(top-sk)<1e-6)&(cls=="land"),land):
+            raise ValueError(f"Strap {s}: bearing set differs from the land mask")
+        # Heightfield solid: shared-index top and bottom grids, one diagonal,
+        # four boundary walls.
+        nx,ny=X.shape
+        idx=lambda k,i,j:k*nx*ny+i*ny+j
+        verts=[(float(X[i,j]),float(Y[i,j]),float(z[i,j])) for z in (top,bot) for i in range(nx) for j in range(ny)]
+        faces=[]
+        for k in (0,1):
+            for i in range(nx-1):
+                for j in range(ny-1):
+                    p,q,u,v=idx(k,i,j),idx(k,i+1,j),idx(k,i+1,j+1),idx(k,i,j+1)
+                    faces+=[(p,q,u),(p,u,v)]
+        loop=[(i,0) for i in range(nx)]+[(nx-1,j) for j in range(1,ny)]+ \
+             [(i,ny-1) for i in range(nx-2,-1,-1)]+[(0,j) for j in range(ny-2,0,-1)]
+        for p,q in zip(loop,loop[1:]+loop[:1]):
+            faces.append((idx(0,*p),idx(0,*q),idx(1,*q),idx(1,*p)))
+        straps[s]=mesh(f"Strap {s}",verts,faces)
+        base=len(lands_out)
+        for i,j in zip(*np.nonzero(land)):
+            if setb[i,j]:
+                setback.append(len(lands_out))
+            lands_out.append([round(float(c),4) for c in (X[i,j],Y[i,j],sk[i,j],*M[i,j])])
+        for i,j in zip(*np.nonzero(~land)):
+            witness.append([round(float(X[i,j]),4),round(float(Y[i,j]),4),round(float(top[i,j]),4),cls[i,j],float(r[i,j])])
+        print(f"STRAP {s}: lands {int(land.sum())}, setback {int(setb.sum())}, min thickness {th.min():.3f},",
+              {c:int((cls==c).sum()) for c in STAND_RELIEF})
+        if len(lands_out)-base!=int(land.sum()):
+            raise ValueError(f"Strap {s}: exported lands differ from the mask")
+    arms={}
+    for s in "FA":
+        L=STAND_LANDING[s]
+        arm=cylinder(f"Stand arm {s}",node,L,STAND_ARM_R,32)
+        st=tree(straps[s])
+        (x0,x1),yhi=STAND_STRAPS[s]
+        for v in arm.data.vertices[32:]:
+            p=v.co
+            hit=st.ray_cast(p,Vector((0,0,1)))[0]
+            cover=st.find_nearest(p)[1]
+            if hit is None or not (x0<p.x<x1 and abs(p.y)<yhi) or cover<.20:
+                raise ValueError(f"Arm {s} end cap at {tuple(round(c,2) for c in p)} has cover {cover:.3f} (< 0.20)")
+        for v in arm.data.vertices[:32]:
+            q=q_of@v.co
+            rq=math.hypot(q.x,q.y)
+            lim=3.0 if q.z<=STAND_TOP else 3.0-(q.z-STAND_TOP)
+            if rq>lim*math.cos(math.pi/48)-.005 or q.z<-H:
+                raise ValueError(f"Arm {s} start cap leaves the post and cone (r {rq:.3f}, q_z {q.z:.3f})")
+        arms[s]=arm
+    for s in "FA":
+        union(stand,arms[s])
+        solid_check(stand,f"arm {s}")
+    for s in "FA":
+        low=min((v.co for v in straps[s].data.vertices),key=lambda p:(q_of@p).z).copy()
+        L=STAND_LANDING[s]
+        d=(L-node).normalized()
+        off=(low-node)-d*(low-node).dot(d)
+        if off.length>1.5:
+            raise ValueError(f"Strap {s} print minimum {tuple(round(c,2) for c in low)} is {off.length:.2f} from its arm axis")
+        union(stand,straps[s])
+        solid_check(stand,f"strap {s}")
+    zmax=max(v.co.z for v in stand.data.vertices)
+    span_q=abs((q_of@STAND_LANDING["F"]).x)
+    print(f"STAND: node {tuple(round(c,2) for c in node)}, arm span {span_q:.2f}, max z {zmax:.3f}")
+    info=dict(pitch_deg=STAND_PITCH,pivot=list(STAND_PIVOT),height_mm=H,base_semi_axes_mm=[a,b],
+              base_bottom_mm=-H-t,arm_radius_mm=STAND_ARM_R,arm_span_mm=round(span_q,2),
+              node=[round(c,4) for c in node],
+              landing={s:[round(c,4) for c in L] for s,L in STAND_LANDING.items()},
+              apex=STAND_APEX,a_ramp=dict(x0=STAND_RAMP[0],slope=STAND_RAMP[1]),
+              straps={s:dict(x=list(xr),y=yh) for s,(xr,yh) in STAND_STRAPS.items()},
+              relief={k:v for k,v in STAND_RELIEF.items() if k!="land"},
+              lands=lands_out,setback=setback,witness=witness,handling_lift_mm=STAND_LIFT)
     add("Stand",stand,4)
+    return info
+
+
+stand_info=None if draft else build_stand()
+
 
 @functools.lru_cache(maxsize=None)
 def skin_params(x):
@@ -1638,7 +1856,7 @@ for group,parts in groups.items():
     elif group.startswith("Engine"):
         rot=rotation("Y",-90)
     elif group=="Stand":
-        # Base flat on the bed; the post and peg print vertically.
+        # Base flat on the bed; the post prints vertically, the arms at 54 degrees.
         rot=rotation("Y",STAND_PITCH)
     else:
         rot=I
@@ -1646,6 +1864,7 @@ for group,parts in groups.items():
 (out/"geometry.json").write_text(json.dumps(dict(colors=colors,parts=stats,joints=joints,rotations=layout,
                                                 tire_contacts=tire_contacts,stand=stand_info,grooves=groove_log,
                                                 gear_features=gear_features,
+                                                gear_variant="full" if nose_lugs else "no-lugs",
                                                 hubs=hubs,
                                                 cockpit={g:cockpit_export(cockpit_info,s) for g,s in (("Fuselage_L",-1),("Fuselage_R",1))},
                                                 windows={s:[[round(c,4) for c in (*c_,*n_)] for _,_,(c_,n_) in w]

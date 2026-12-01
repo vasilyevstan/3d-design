@@ -105,6 +105,10 @@ for idx,(group,parts) in enumerate(geo["parts"].items(),1):
             arr.tofile(f)
         plates[plate-1]["objects"].append(dict(path=str(path),count=1,filaments=[slot],assemble_index=[idx]))
     settings={"wall_loops":"3"}
+    if group=="Stand":
+        # c18 cost ruling: the cradle's long strap perimeters cost about 9 min
+        # at three walls; two walls keep the plate set inside the time cap.
+        settings["wall_loops"]="2"
     if group.startswith("Gear_"):
         # Arachne overhang-wall detection in this BambuStudio build emits a
         # 0.026 mm bead on the gear frames and aborts with "negative spacing"
