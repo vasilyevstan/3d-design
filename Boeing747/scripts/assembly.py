@@ -1,5 +1,5 @@
 """Check ordered fitting paths on the exported STLs, including interference inside sockets,
-and certify the cradle stand (c18 gates G1, G2, G4, G5, G6a, G10a with negative controls)."""
+the outboard pylon pads (W1-fit) and the swan-neck peg stand (S2, S3, S4, S8, S9 with negative controls)."""
 import json
 import math
 import sys
@@ -14,7 +14,6 @@ from mathutils.kdtree import KDTree
 
 args=sys.argv[sys.argv.index("--")+1:]
 out=Path(args[0])
-c17=Path(args[args.index("--c17")+1]) if "--c17" in args else None
 geo=json.loads((out/"geometry.json").read_text())
 dt=np.dtype([("n","<f4",3),("v","<f4",(3,3)),("attr","<u2")])
 
@@ -99,9 +98,9 @@ while pending:
         raise ValueError(f"No host fitted for {[j['part'] for j in pending]}")
     pending.remove(j)
     insert(j["part"],j["axis"],j["travel"])
-# G1(a): the cradle has no joint; the aircraft is set on it, nothing enters the model.
-if any("Stand" in (j["part"],j["host"]) for j in geo["joints"]):
-    raise ValueError("G1(a): the stand must not have a joint")
+for j in geo["joints"]:
+    if j["part"]=="Stand":
+        insert("Stand",j["axis"],j["travel"])
 
 # Test expanded key cross-sections *inside* the actual cavity at the seated
 # position, not just contacts between surfaces. .08 mm on each partner.
@@ -274,7 +273,7 @@ def hw_distance(SV,SF,stree,names,limit=2.):
 
 
 def mesh_report(V,F,label):
-    """G10(a): one watertight connected solid, every edge two faces, no zero-area faces."""
+    """S8 mesh: one watertight connected solid, every edge two faces, no zero-area faces."""
     e=np.sort(np.vstack([F[:,[0,1]],F[:,[1,2]],F[:,[2,0]]]),axis=1)
     _,cnt=np.unique(e,axis=0,return_counts=True)
     bad=int((cnt!=2).sum())
@@ -294,18 +293,19 @@ def mesh_report(V,F,label):
     r=dict(components=comps,non_two_face_edges=bad,min_face_area_mm2=float(area.min()),
            zero_area_faces=int((area<1e-10).sum()))
     if comps!=1 or bad or r["zero_area_faces"]:
-        raise ValueError(f"G10(a) {label}: {r}")
+        raise ValueError(f"S8 mesh {label}: {r}")
     return r
 
 
 def overhang(V,F,rot):
-    """G6(a): largest overhang (angle from vertical, asin(-n_z)) of downward facets in print pose."""
+    """S4: largest overhang (angle from vertical, asin(-n_z)) of downward facets in print pose."""
     P=V@rot.T
     c=np.cross(P[F[:,1]]-P[F[:,0]],P[F[:,2]]-P[F[:,0]])
     area=np.linalg.norm(c,axis=1)/2
     n=c/np.maximum(np.linalg.norm(c,axis=1),1e-30)[:,None]
     bed=P[:,2].min()
-    on_bed=(P[F][:,:,2].max(axis=1)<bed+1e-3)&(n[:,2]<-.999)
+    # Bed faces and the 0.3 mm elephant's-foot chamfer lie in the first layer, printed on the plate.
+    on_bed=P[F][:,:,2].max(axis=1)<bed+.3+1e-3
     m=(area>=.01)&(n[:,2]<0)&~on_bed
     ang=np.degrees(np.arcsin(np.clip(-n[m,2],0,1)))
     i=int(np.argmax(ang))
@@ -320,273 +320,448 @@ def box(lo,hi):
     return v,f
 
 
-def belly(grp,ind):
-    """G1(c): first belly hit from below along the old socket band; smooth means no cavity."""
-    ys=[s*(.25+.5*k) for k in range(6) for s in (1,-1)]
-    xs=np.arange(90,104.0001,.5)
-    zmax,d2max,where=-math.inf,0.,None
-    for y in ys:
-        z=[]
-        for x in xs:
-            hits=[h[0].z for k in SKIN for s in ind[k]
-                  if (h:=s.tree.ray_cast(Vector((x,y,-20)),Vector((0,0,1))))[0] is not None]
-            if not hits:
-                raise ValueError(f"G1(c): no belly at x {x}, y {y}")
-            z.append(min(hits))
-        z=np.array(z)
-        d2=np.abs(z[2:]-2*z[1:-1]+z[:-2])
-        zmax=max(zmax,float(z.max()))
-        if d2.max()>d2max:
-            d2max,where=float(d2.max()),(float(xs[1+int(np.argmax(d2))]),y)
-    return dict(first_hit_max_z=round(zmax,3),second_difference_max=round(d2max,4),worst_at=where,
-                ok=bool(zmax<=6.5 and d2max<=.10))
+def rot_y(deg):
+    c,s=math.cos(math.radians(deg)),math.sin(math.radians(deg))
+    return np.array([[c,0,s],[0,1,0],[-s,0,c]])
+
+
+def rot_axis(axis,deg):
+    a=np.asarray(axis,float)/np.linalg.norm(axis)
+    c,s=math.cos(math.radians(deg)),math.sin(math.radians(deg))
+    K=np.array([[0,-a[2],a[1]],[a[2],0,-a[0]],[-a[1],a[0],0]])
+    return np.eye(3)+s*K+(1-c)*K@K
+
+
+def loft_np(rings):
+    # Closed loft of equal rings with end caps, triangulated.
+    n=len(rings[0])
+    V=np.array([p for r in rings for p in r],float)
+    F=[]
+    for k in range(len(rings)-1):
+        for j in range(n):
+            a,b,c,d=k*n+j,k*n+(j+1)%n,(k+1)*n+(j+1)%n,(k+1)*n+j
+            F+=[(a,b,c),(a,c,d)]
+    F+=[(0,j+1,j) for j in range(1,n-1)]
+    m=(len(rings)-1)*n
+    F+=[(m,m+j,m+j+1) for j in range(1,n-1)]
+    return V,np.array(F)
+
+
+class StandFrame:
+    """Post frame q (z = world up) posed into the aircraft frame: A = P + R q."""
+    def __init__(self,st):
+        self.st=st
+        self.R=rot_y(-st["pitch_deg"])
+        self.P=np.array(st["pivot"],float)
+        self.U=self.R@[0,0,1]
+
+    def to_air(self,q):
+        return np.asarray(q,float)@self.R.T+self.P
+
+    def to_q(self,a):
+        return (np.asarray(a,float)-self.P)@self.R
+
+    def centre(self,z,P=None):
+        P=np.array(P or self.st["centreline"]["bezier"],float)
+        z0,z1=P[0,2],P[3,2]
+        if z<=z0 or z>=z1:
+            return np.array([P[0,0] if z<=z0 else P[3,0],0,z]),np.array([0,0,1.])
+        lo,hi=0.,1.
+        for _ in range(60):
+            t=(lo+hi)/2
+            u=1-t
+            if u**3*P[0,2]+3*u*u*t*P[1,2]+3*u*t*t*P[2,2]+t**3*P[3,2]<z:
+                lo=t
+            else:
+                hi=t
+        u=1-t
+        p=u**3*P[0]+3*u*u*t*P[1]+3*u*t*t*P[2]+t**3*P[3]
+        d=3*(u*u*(P[1]-P[0])+2*u*t*(P[2]-P[1])+t*t*(P[3]-P[2]))
+        return p,d/np.linalg.norm(d)
+
+    def radius(self,z,root=None,neck=None,top_r=None,neck_from=-10.):
+        law=self.st["radius_law"]
+        r0,fh=law["fillet"]
+        (z_root,r_root),(z_leg,r_leg)=law["leg"]
+        (z_neck,r_neck),_=law["neck"]
+        r_root=root if root is not None else r_root
+        r_leg=neck if neck is not None else r_leg
+        r_neck=top_r if top_r is not None else r_neck
+        dz=z+self.st["height_mm"]
+        if dz<=fh:
+            return r_root+fh-math.sqrt(max(0,fh*fh-(max(dz,0)-fh)**2)) if dz>=0 else r_root+fh
+        if z<=z_leg:
+            return r_root+(r_leg-r_root)*(z-z_root)/(z_leg-z_root)
+        if z<=z_neck:
+            return r_leg+(r_neck-r_leg)*(z-z_leg)/(z_neck-z_leg)
+        return r_neck
+
+    def tube(self,radius,top=-1.4,P=None,n=48):
+        H=self.st["height_mm"]
+        zs=[-H-.4,-H-.05]+[-H+d for d in (.25,.5,1,1.5,2,2.5,3,3.5,4)]
+        zs+=list(np.arange(-55.2,top,.8))+[top]
+        rings=[]
+        for z in zs:
+            c,t=self.centre(z,P)
+            n1=np.cross(t,[0,1,0])
+            n1/=np.linalg.norm(n1)
+            r=radius(z)
+            rings.append([self.to_air(c+r*(n1*math.cos(a)+np.array([0,1,0])*math.sin(a)))
+                          for a in (math.tau*j/n for j in range(n))])
+        return loft_np(rings)
+
+    def peg(self,rings):
+        return loft_np([[self.to_air((x*hx,y*hy,z)) for x,y in ((-1,-1),(1,-1),(1,1),(-1,1))] for z,hx,hy in rings])
+
+
+def solid(V,F):
+    return Solid(V,F)
+
+
+def pair_distance(SV,SF,stree,solids,limit=2.):
+    """hw_distance against arbitrary (V,F,tree) solids."""
+    best=limit
+    pairs=[]
+    lo,hi=SV.min(axis=0)-limit,SV.max(axis=0)+limit
+    for k,(V,F,T) in enumerate(solids):
+        m=np.all((V>=lo)&(V<=hi),axis=1)
+        for i in np.nonzero(m)[0]:
+            r=stree.find_nearest(Vector(V[i]),limit)
+            if r[0] is not None:
+                pairs.append((r[3],"h",i,k,r[2]))
+        vlo,vhi=V[m].min(axis=0)-limit if m.any() else hi,V[m].max(axis=0)+limit if m.any() else lo
+        mm=np.all((SV>=vlo)&(SV<=vhi),axis=1)
+        for i in np.nonzero(mm)[0]:
+            r=T.find_nearest(Vector(SV[i]),limit)
+            if r[0] is not None:
+                pairs.append((r[3],"s",i,k,r[2]))
+    if not pairs:
+        return best
+    pairs.sort(key=lambda q:q[0])
+    best=pairs[0][0]
+    if best<1.:
+        exact=[]
+        for _,kind,i,k,fi in pairs[:20]:
+            V,F,_=solids[k]
+            if kind=="s":
+                A=[SV[SF[t]] for t in np.nonzero((SF==i).any(axis=1))[0]]
+                B=[V[F[fi]]]
+            else:
+                A=[V[F[t]] for t in np.nonzero((F==i).any(axis=1))[0]]
+                B=[SV[SF[fi]]]
+            exact.append(min(tri_tri(a,b) for a in A for b in B))
+        best=min(exact+[best])
+    return best
+
+
+def sub(V,F,mask):
+    F2=F[mask]
+    used,inv=np.unique(F2,return_inverse=True)
+    V2=V[used]
+    F2=inv.reshape(-1,3)
+    return V2,F2,BVHTree.FromPolygons(V2.tolist(),F2.tolist(),all_triangles=True)
+
+
+def front_occlusion(fr,stands,views):
+    """S9: aircraft pixels hidden by a stand on a 0.125 mm parallel-ray raster, per view and phase."""
+    step=.125
+    air=[g for g in groups if g!="Stand"]
+    off=np.cumsum([0]+[len(groups[g].v) for g in air])
+    AV=np.vstack([groups[g].v for g in air])
+    AT=BVHTree.FromPolygons(AV.tolist(),np.vstack([groups[g].F+o for g,o in zip(air,off)]).tolist(),all_triangles=True)
+    trees={k:None if V is None else (BVHTree.FromPolygons(V.tolist(),F.tolist(),all_triangles=True),V) for k,(V,F) in stands.items()}
+    out={}
+    for name,w in views:
+        d=rot_y(-15)@(np.array(w,float)/np.linalg.norm(w))
+        e1=np.cross(d,rot_y(-15)@[0,0,1.])
+        e1/=np.linalg.norm(e1)
+        e2=np.cross(e1,d)
+        pu,pv=AV@e1,AV@e2
+        c0=min((AV@d).min(),-200)-5
+        u_piv=fr.P@e1
+        D=Vector(d)
+        for phase in (0,.5):
+            hit={}
+            for v in np.arange(pv.min()-1,pv.max()+1,step)+phase*step:
+                for u in np.arange(pu.min()-1,pu.max()+1,step)+phase*step:
+                    o=u*e1+v*e2+c0*d
+                    h=AT.ray_cast(Vector(o),D)[0]
+                    if h is not None:
+                        hit[(u,v)]=(o,float((np.array(h)-o)@d))
+            core=sum(1 for u,v in hit if abs(u-u_piv)<=18)
+            for sname,tv in trees.items():
+                occ=[]
+                if tv:
+                    T,V=tv
+                    su,sv=V@e1,V@e2
+                    for (u,v),(o,da) in hit.items():
+                        if su.min()-step<=u<=su.max()+step and sv.min()-step<=v<=sv.max()+step:
+                            h=T.ray_cast(Vector(o),D)[0]
+                            if h is not None and float((np.array(h)-o)@d)<da-.005:
+                                occ.append((u,v))
+                rows={}
+                for u,v in occ:
+                    rows[v]=rows.get(v,0)+1
+                vrow=max(rows,key=rows.get) if rows else None
+                r=out.setdefault((name,sname),dict(phases=[],rows=[],e1=e1,e2=e2))
+                r["phases"].append((round(100*len(occ)/len(hit),3),round(100*sum(1 for u,v in occ if abs(u-u_piv)<=18)/core,3),
+                                    round(rows[vrow]*step if rows else 0.,3)))
+                r["rows"].append(vrow)
+    return out
+
+
+def leg_width(fr,e1,e2,v_row):
+    # Analytic horizontal width of the leg on raster row v_row.
+    best=None
+    for z in np.arange(-60,-1.4,.05):
+        c,t=fr.centre(z)
+        a=fr.to_air(c)
+        dv=abs(a@e2-v_row)
+        if best is None or dv<best[0]:
+            tt=fr.R@t
+            cosa=abs(tt@e2)/math.hypot(tt@e1,tt@e2)
+            best=(dv,2*fr.radius(z)/max(cosa,1e-6),z)
+    return best
 
 
 def stand_gates():
     t0=time.time()
     st=geo["stand"]
-    th=math.radians(st["pitch_deg"])
-    U=np.array([-math.sin(th),0,math.cos(th)])
+    fr=StandFrame(st)
+    U=fr.U
     S=groups["Stand"]
     SV,SF=S.v,S.F
+    Q=fr.to_q(SV)
     rep={}
-    rep["G10a"]=mesh_report(SV,SF,"Stand")
+    rep["S8_mesh"]=mesh_report(SV,SF,"Stand")
+    print("S8 mesh",rep["S8_mesh"])
 
-    # G6(a): print pose overhang; a 1.2 mm horizontal ledge must fail.
+    # S4: print pose overhang; a 1.2 mm horizontal ledge must fail.
     rot=np.array(geo["rotations"]["Stand"])[:3,:3]
     ang,at=overhang(SV,SF,rot)
-    if ang>49:
-        raise ValueError(f"G6(a): Stand overhang {ang:.2f} deg at {at}")
+    if ang>45:
+        raise ValueError(f"S4: Stand overhang {ang:.2f} deg at {at}")
     lv,lf=box(np.array([100,-.6,-20]),np.array([101.2,.6,-19.7]))
-    lv=(lv-[100.6,0,-19.85])@np.linalg.inv(rot).T+np.array(st["node"])+[0,10,8]
+    lv=(lv-[100.6,0,-19.85])@np.linalg.inv(rot).T+fr.to_air((0,3,-20))
     cang,_=overhang(np.vstack([SV,lv]),np.vstack([SF,lf+len(SV)]),rot)
-    if cang<=49:
-        raise ValueError(f"G6(a) control: a horizontal ledge passed ({cang:.1f} deg)")
-    rep["G6a"]=dict(max_overhang_deg=round(ang,2),at_print_xyz=np.round(at,2).tolist(),
-                    control_ledge_deg=round(cang,2),control_failed=True)
+    if cang<=45:
+        raise ValueError(f"S4 control: a horizontal ledge passed ({cang:.1f} deg)")
+    rep["S4"]=dict(max_overhang_deg=round(ang,2),at_print_xyz=np.round(at,2).tolist(),
+                   control_ledge_deg=round(cang,2),control_failed=True)
+    print(f"S4 overhang {ang:.2f} deg (control ledge {cang:.1f} deg)")
 
-    # Match every exported land and witness to its Stand STL vertex (export == mesh).
-    kd=KDTree(len(SV))
-    for i,p in enumerate(SV):
-        kd.insert(Vector(p),i)
-    kd.balance()
+    # Surfaces: the socket is the fuselage cavity around the peg axis; the peg is
+    # the stand above its neck cut.
+    FUS=[]
+    for k in SKIN:
+        G=groups[k]
+        def in_socket(q):
+            f=np.clip((q[...,2]+3)/3.6,0,1)*.8
+            return (np.abs(q[...,0])<=2.62-f)&(np.abs(q[...,1])<=2.22-f)&(q[...,2]>=-3.05)&(q[...,2]<=7.6)
+        # Socket walls by centroid (up to the internal band faces just above the roof),
+        # plus the internal y=0 seam faces that meet the socket edge.
+        seam=(np.abs(G.v[G.F][:,:,1])<1e-4).all(axis=1)
+        sock=in_socket(fr.to_q(G.v[G.F].mean(axis=1)))|seam&in_socket(fr.to_q(G.v[G.F])).any(axis=1)
+        FUS.append((G,sock))
+    # Belly: exterior non-socket faces near the stand; partition faces between paint bodies are internal.
+    belly=[]
+    for G,m in FUS:
+        c=G.v[G.F].mean(axis=1)
+        n=np.cross(G.v[G.F[:,1]]-G.v[G.F[:,0]],G.v[G.F[:,2]]-G.v[G.F[:,0]])
+        n/=np.maximum(np.linalg.norm(n,axis=1),1e-30)[:,None]
+        keep=~m&(np.linalg.norm(c-fr.P,axis=1)<30)
+        for i in np.nonzero(keep)[0]:
+            if any(s.inside(c[i]+.02*n[i]) for k in SKIN for s in individual[k]):
+                keep[i]=False
+        belly.append(sub(G.v,G.F,keep))
+    socket=[sub(G.v,G.F,m) for G,m in FUS]
+    peg_face=(np.abs(Q[SF][:,:,0])<=1.61).all(axis=1)&(np.abs(Q[SF][:,:,1])<=1.21).all(axis=1)&(Q[SF][:,:,2]>-1.6).all(axis=1)
+    NV,NF,NT=sub(SV,SF,~peg_face)
 
-    def match(points):
-        idx=[]
-        for p in points:
-            co,i,d=kd.find(Vector(p))
-            if d>.01:
-                raise ValueError(f"G2: exported point {p} is {d:.4f} from the Stand mesh")
-            idx.append(i)
-        return np.array(idx)
-    lands=np.array([l[:3] for l in st["lands"]],float)
-    wit=st["witness"]
-    li=match(lands)
-    wi=match([w[:3] for w in wit])
-    wcls=np.array([w[3] for w in wit])
-    top=np.concatenate([li,wi])
-    bounds=dict(feather=(.05,.50),margin=(.10,.50),seam=(.30,.50),wall=(.10,.50))
-
-    def g2(V,check):
-        fails=[]
-        g=np.array([signed(V[i],SKIN) for i in li])
-        if np.abs(g).max()>.02:
-            fails.append(("land",float(np.abs(g).max())))
-        per={"land":(round(float(g.min()),4),round(float(g.max()),4))}
-        gw=np.array([signed(V[i],SKIN) for i in wi])
-        for c,(a,b) in bounds.items():
-            m=wcls==c
-            if m.any():
-                per[c]=(round(float(gw[m].min()),4),round(float(gw[m].max()),4))
-                if gw[m].min()<a or gw[m].max()>b:
-                    fails.append((c,per[c]))
-        pen=0.
-        for i in check:
-            k=inside_any(V[i],plane)
-            if k:
-                pen=min(pen,-nearest(V[i],[k]))
-        if pen<-.02:
-            fails.append(("penetration",round(pen,4)))
-        return fails,per,round(pen,4)
-    fails,per,pen=g2(SV,range(len(SV)))
-    if fails:
-        raise ValueError(f"G2 failed: {fails}")
-    # Control (i): 0.30 proud patch on the F lands.
-    fx=(lands[:,0]>=78.25)&(lands[:,0]<=78.75)&(np.abs(lands[:,1])>=2.25)&(np.abs(lands[:,1])<=3.0)
-    patch=li[fx]
-    if len(patch)==0:
-        raise ValueError("G2 control (i): empty patch")
-    V1=SV.copy()
-    V1[patch,2]+=.30
-    f1,_,p1=g2(V1,patch)
-    if not any(k=="penetration" for k,_ in f1):
-        raise ValueError(f"G2 control (i) passed: {f1}")
-    # Control (ii): F top replaced by a flat deck at its mean height.
-    Ftop=np.unique(top[SV[top,0]<=81])
-    V2=SV.copy()
-    V2[Ftop,2]=SV[li[lands[:,0]<=81],2].mean()
-    f2,_,_=g2(V2,Ftop)
-    if not any(k=="land" for k,_ in f2):
-        raise ValueError(f"G2 control (ii) passed: {f2}")
-    rep["G2"]=dict(lands=len(li),witness={c:int((wcls==c).sum()) for c in bounds},signed_mm=per,
-                   min_stand_vertex_mm=pen,control_proud_patch=dict(vertices=int(len(patch)),penetration_mm=p1,failed=True),
-                   control_flat_deck=dict(failed=True,fails=[k for k,_ in f2]))
-    print("G2",rep["G2"]["signed_mm"],"min vertex",pen,f"({time.time()-t0:.0f}s)")
-
-    # G1(b): aircraft lifted 0.10 along U: no overlap, no containment either way.
-    d=.10*U
-    Vs=SV-d
-    stree=BVHTree.FromPolygons(Vs.tolist(),S.f,all_triangles=True)
-    lo,hi=Vs.min(axis=0),Vs.max(axis=0)
-    hit=[k for k in near_box(lo,hi,plane) if stree.overlap(groups[k].tree)]
-    cand=near_box(lo,hi,plane)
-    inn=[i for i in range(len(Vs)) if inside_any(Vs[i],cand)]
-    rev=[k for k in plane for s in individual[k] if S.inside(s.v[0]+d)]
-    if hit or inn or rev:
-        raise ValueError(f"G1(b): overlap {hit}, stand vertices inside {len(inn)}, inside stand {rev}")
-    # Control: a 2x2x3 peg on the A top at (117, 0) must fail.
-    a_top=SV[top][np.argmin(np.hypot(SV[top,0]-117,SV[top,1]))]
-    pv,pf=box(a_top+[-1,-1,-.5],a_top+[1,1,2.5])
-    pv=pv-d
-    ptree=BVHTree.FromPolygons(pv.tolist(),pf.tolist(),all_triangles=True)
-    pk=[k for k in near_box(pv.min(axis=0),pv.max(axis=0),plane) if ptree.overlap(groups[k].tree)]
-    pin=[p for p in pv if inside_any(p,plane)]
-    if not (pk or pin):
-        raise ValueError("G1(b) control: a peg into the belly passed")
-    rep["G1"]=dict(stand_joint=False,lift_mm=.10,overlap=[],contained=0,control_peg=dict(overlaps=pk,failed=True))
-    rep["G1"]["belly"]=belly(groups,individual)
-    if not rep["G1"]["belly"]["ok"]:
-        raise ValueError(f"G1(c): {rep['G1']['belly']}")
-    if c17:
-        cgeo=json.loads((c17/"geometry.json").read_text())
-        cind,cgrp=load(c17,cgeo,SKIN)
-        cb=belly(cgrp,cind)
-        if cb["ok"]:
-            raise ValueError(f"G1(c) control: the c17 socket belly passed {cb}")
-        rep["G1"]["control_c17_belly"]=dict(cb,failed=True)
-    print("G1",rep["G1"]["belly"],"c17",rep["G1"].get("control_c17_belly"),f"({time.time()-t0:.0f}s)")
-
-    # G5: static hardware clearance (unchanged).
+    # S3: static clearances, then the two neck controls.
     clear={}
     for group in HARDWARE:
         dd=min(S.tree.find_nearest(Vector(p))[3] for p in groups[group].v)
         if dd<.8:
-            raise ValueError(f"{group} touches stand: {dd}")
+            raise ValueError(f"S3: {group} touches stand: {dd}")
         clear[group]=round(dd,3)
+    hw=hw_distance(SV,SF,S.tree,HARDWARE)
+    neck=pair_distance(NV,NF,NT,belly)
+    if any(s.inside(p) for k in SKIN for s in individual[k] for p in NV[::7]):
+        neck=-neck
+    dowel=min(pair_distance(V,F,T,[(groups[g].v,groups[g].F,groups[g].tree) for g in groups if g.startswith("Dowel_")],5.)
+              for V,F,T in socket)
+    wells=[]
+    for k in SKIN:
+        for s,p in zip(individual[k],geo["parts"][k]):
+            if p["feature"]=="Gear well":
+                wells.append((s.v,s.F,s.tree))
+    well=min(pair_distance(V,F,T,wells,5.) for V,F,T in socket)
+    if neck<.5 or hw[0]<.8 or dowel<1.0 or well<.8:
+        raise ValueError(f"S3: neck-belly {neck:.3f}, hardware {hw}, socket-dowel {dowel:.3f}, socket-wells {well:.3f}")
+    cv,cf=fr.tube(lambda z:2.7 if z>-10 else fr.radius(z))
+    c54=hw_distance(cv,cf,BVHTree.FromPolygons(cv.tolist(),cf.tolist(),all_triangles=True),HARDWARE)
+    uv,uf=fr.tube(fr.radius,top=st["centreline"]["straight"][1][2])
+    untrim=pair_distance(uv,uf,BVHTree.FromPolygons(uv.tolist(),uf.tolist(),all_triangles=True),belly)
+    inter=any(s.inside(p) for k in SKIN for s in individual[k] for p in uv[uv@U>fr.P@U-1])
+    if c54[0]>=.8 or not inter:
+        raise ValueError(f"S3 controls passed: Ø5.4 neck {c54}, untrimmed neck interference {inter}")
+    rep["S3"]=dict(neck_belly_mm=round(neck,3),hardware_mm=round(hw[0],3),hardware_nearest=hw[1],
+                   socket_dowel_mm=round(dowel,3),socket_wells_mm=round(well,3),per_group=clear,
+                   control_neck_54=dict(hardware_mm=round(c54[0],3),nearest=c54[1],failed=True),
+                   control_untrimmed=dict(belly_mm=round(untrim,3),interference=True,failed=True))
+    print(f"S3 neck-belly {neck:.3f}, hardware {hw[0]:.3f} ({hw[1]}), socket-dowel {dowel:.3f}, socket-wells {well:.3f}; "
+          f"controls Ø5.4 neck {c54[0]:.3f} ({c54[1]}), untrimmed neck interferes ({time.time()-t0:.0f}s)")
 
-    # G4: lift-off / put-on sweeps until certified separation.
-    zmin=min(groups[k].lo[2] for k in plane)
-    ts=np.concatenate([np.arange(0,2,.1),np.arange(2,30.0001,.25)])
+    # S2: free tilt about the fixed socket mouth (withdraw, then tilt), lift-off
+    # d10, the insertion sweep and the off-axis release once clear (d 12).
+    M=fr.to_air((0,0,.6))
+    plane_t=[(k,groups[k].tree) for k in groups if k!="Stand"]
+    qx,qy=fr.R@[1,0,0],fr.R@[0,1,0]
 
-    def sweep(name,M,start,legs,hw_only=False,skin=True,stop_on_fail=False):
-        MV,MF=M.v,M.F
+    def posed(V,axis,deg,d):
+        return (V-d*U-M)@rot_axis(axis,deg).T+M
 
-        def disp(t):
-            dd=np.array(start,float)
-            rem=t
-            for vec,L in legs:
-                s=rem if L is None else min(rem,L)
-                dd=dd+np.array(vec)*s
-                rem-=s
-                if rem<=1e-12:
+    def overlaps(V,F,axis,deg,d,detail=False,only=None):
+        X=posed(V,axis,deg,d)
+        T=BVHTree.FromPolygons(X.tolist(),F.tolist(),all_triangles=True)
+        lo,hi=X.min(axis=0),X.max(axis=0)
+        hits=[(k,T.overlap(groups[k].tree)) for k in near_box(lo,hi,only or [k for k,_ in plane_t])]
+        hits=[(k,h) for k,h in hits if h]
+        if not detail:
+            return bool(hits)
+        return hits,X
+
+    def tilt(V,F,strict=True):
+        res={}
+        for name,axis in (("+qx",qx),("-qx",-qx),("+qy",qy),("-qy",-qy)):
+            for i in range(1,201):
+                deg=i*.1
+                r=overlaps(V,F,axis,deg,.10,True)
+                if r[0]:
+                    hits,X=r
+                    ks={k for k,_ in hits}
+                    qs=fr.to_q(np.array([X[F[a]].mean(axis=0) for k,h in hits for a,_ in h]))
+                    qa=np.array([fr.to_q(groups[k].v[groups[k].F[b]].mean(axis=0)) for k,h in hits for _,b in h])
+                    if strict and not ks<=set(SKIN) or strict and ( qs[:,2].min()<=.6 or not ((qa[:,2]>.6)&(qa[:,2]<6.95)).any()):
+                        raise ValueError(f"S2: first tilt contact about {name} at {deg:.1f} deg is not peg-to-socket wall: {ks}")
+                    res[name]=round(deg,1)
                     break
-            return dd
-
-        def hw_at(t):
-            dd=disp(t)
-            V=MV-dd
-            tr=BVHTree.FromPolygons(V.tolist(),M.f,all_triangles=True)
-            return hw_distance(V,MF,tr,HARDWARE),V,tr,dd
-        res=dict(path=name,hardware_min_mm=math.inf,skin_margin_min_mm=None,stop_t=None,fail=None)
-        smargin=math.inf
-        for t in ts:
-            (h,who),V,tr,dd=hw_at(t)
-            if V[:,2].max()<=zmin-.8:
-                res["stop_t"]=round(float(t),2)
-                break
-            names=HARDWARE if (hw_only or t<.1) else plane
-            lo,hi=V.min(axis=0),V.max(axis=0)
-            bad=[k for k in near_box(lo,hi,names) if tr.overlap(groups[k].tree)]
-            bad+=[f"stand in {k}" for k in names for s in individual[k] if s.inside(MV[0]-dd)]
-            bad+=[f"{k} in stand" for k in names for s in individual[k] if M.inside(s.v[0]+dd)]
-            tf,tmin=t,t
-            if h<1.:
-                first=None
-                for t2 in np.arange(max(0,t-.25),t+.2501,.05):
-                    h2,w2=hw_at(t2)[0]
-                    if h2<.8 and first is None:
-                        first=t2
-                    if h2<h:
-                        h,who,tmin=h2,w2,t2
-                if first is not None:
-                    tf=first
-            if h<res["hardware_min_mm"]:
-                res["hardware_min_mm"],res["hardware_min_t"],res["hardware_nearest"]=h,round(float(tmin),2),who
-            if t<=2:
-                res["hardware_min_first_2mm"]=round(min(res.get("hardware_min_first_2mm",math.inf),h),3)
-            fail_t=t if bad else math.inf
-            if h<.8:
-                bad.append(f"hardware {who} {h:.3f} at t {tmin:.2f}")
-                fail_t=min(fail_t,tf)
-            if skin and not hw_only and t>=.1:
-                need=min(.25*t,.20)
-                for i in top:
-                    r=nearest(V[i],SKIN,.25)
-                    smargin=min(smargin,r-need)
-                    if r<need:
-                        bad.append(f"skin {r:.3f}<{need:.3f} at {np.round(MV[i],2)}")
-                        fail_t=min(fail_t,t)
-                        break
-            if bad and res["fail"] is None:
-                res["fail"]=dict(t=round(float(fail_t),2),why=bad[:3])
-                if stop_on_fail:
-                    return res
-        if res["stop_t"] is None and res["fail"] is None:
-            res["fail"]=dict(t=30,why=["no certified separation by t 30"])
-        res["hardware_min_mm"]=round(res["hardware_min_mm"],3)
-        if smargin<math.inf:
-            res["skin_margin_min_mm"]=round(smargin,3)
+            else:
+                res[name]=20.
         return res
-    s10,c10=math.sin(math.radians(10)),math.cos(math.radians(10))
-    N10=[-.4226,0,.9063]
-    paths=[("up",[0,0,0],[(U,None)],{}),
-           ("aft10",[0,0,0],[([-.0872,0,.9962],None)],{}),
-           ("port10",[0,0,0],[(U*c10-np.array([0,s10,0]),None)],{}),
-           ("stbd10",[0,0,0],[(U*c10+np.array([0,s10,0]),None)],{}),
-           ("up12-nose10",[0,0,0],[(U,12.),(N10,None)],{})]
-    paths+=[(f"up from {n}",o,[(U,None)],dict(hw_only=True)) for n,o in
-            (("x+0.30",[.3,0,0]),("x-0.30",[-.3,0,0]),("y+0.30",[0,.3,0]),("y-0.30",[0,-.3,0]))]
-    sweeps=[]
-    for name,start,legs,kw in paths:
-        r=sweep(name,S,start,legs,**kw)
-        sweeps.append(r)
-        print("G4",r,f"({time.time()-t0:.0f}s)")
-    fails=[r for r in sweeps if r["fail"]]
-    if fails:
-        raise ValueError(f"G4 failed: {fails}")
-    nose=sweep("nose10 from seat (report)",S,[0,0,0],[(N10,None)],skin=False)
-    # Control: a 1.0 x 1.0 x 0.3 plate on the stand 1.0 above the Gear_R_Body forward tyre top.
-    tv=np.vstack([s.v for s,p in zip(individual["Gear_R_Body"],geo["parts"]["Gear_R_Body"]) if p["feature"]=="Tire"])
-    ax,yc=min((c[1],c[2]) for c in geo["tire_contacts"] if c[0]=="Gear_R_Body")
-    tyre=tv[(abs(tv[:,0]-ax)<1.5)&(abs(tv[:,1]-yc)<.5)]
-    tp=tyre[np.argmax(tyre[:,2])]
-    pv,pf=box(tp+[-.5,-.5,1.],tp+[.5,.5,1.3])
-    P=Solid(np.vstack([SV,pv]),np.vstack([SF,pf+len(SV)]))
-    static=hw_distance(P.v,P.F,P.tree,HARDWARE)
-    if static[0]<.8:
-        raise ValueError(f"G4 control plate violates G5 statically: {static}")
-    ctrl=sweep("control plate up",P,[0,0,0],[(U,None)],stop_on_fail=True)
-    if not ctrl["fail"]:
-        raise ValueError(f"G4 control passed: {ctrl}")
-    rep["G5"]=dict(stand_to_hardware_mm=clear)
-    rep["G4"]=dict(paths=sweeps,nose10_from_seat_report=nose,
-                   control_plate=dict(tyre_top=np.round(tp,3).tolist(),static_mm=round(static[0],3),
-                                      fail=ctrl["fail"],failed=True))
-    print("G4 control",ctrl["fail"],"nose10",nose["hardware_min_mm"],f"({time.time()-t0:.0f}s)")
+
+    def lift(V,F,only=None):
+        for i in range(0,121):
+            d=i*.1
+            if not any(overlaps(V,F,a,10,d,only=only) for a in (qx,-qx,qy,-qy)):
+                return round(d,2)
+        return 12.
+    play=tilt(SV,SF)
+    d10,d10_skin=lift(SV,SF),lift(SV,SF,SKIN)
+    short=fr.peg([(-1.5,1.6,1.2),(2.2,1.6,1.2),(2.6,1.3,.9)])
+    cplay,cd10=tilt(*short,False),lift(*short)
+    if max(play.values())>5 or d10<4.0:
+        raise ValueError(f"S2: free tilt {play}, lift-off d10 {d10}")
+    if max(cplay.values())<=5 or cd10>=4.0:
+        raise ValueError(f"S2 control passed: 2 mm peg tilt {cplay}, d10 {cd10}")
+    sweep=[]
+    for t in np.concatenate([np.arange(0,1,.1),np.arange(1,12.0001,.5)]):
+        V=SV-t*U
+        T=BVHTree.FromPolygons(V.tolist(),S.f,all_triangles=True)
+        h=hw_distance(V,SF,T,HARDWARE)[0]
+        o=pair_distance(V,SF,T,belly,1.)
+        sweep.append((round(float(t),2),round(h,3),round(o,3)))
+    hmin,omin=min(s[1] for s in sweep),min(s[2] for s in sweep)
+    tip=fr.to_air((0,0,6.9))
+    roof=min(r[3] for k in SKIN for s in individual[k] if (r:=s.tree.ray_cast(Vector(tip),Vector(U)))[0] is not None)-.1
+    if hmin<.8 or omin<.15 or not -.005<=roof<=.05:
+        raise ValueError(f"S2 sweep: hardware {hmin}, outside-socket contact {omin}, peg tip to roof {roof:.3f}; {[s for s in sweep if s[2]<.15]}")
+    def off_axis(d):
+        res={}
+        for name,a in (("+qx",qx),("-qx",-qx),("+qy",qy),("-qy",-qy)):
+            X=posed(SV,a,10,d)
+            T=BVHTree.FromPolygons(X.tolist(),SF.tolist(),all_triangles=True)
+            res[name]=(overlaps(SV,SF,a,10,d),round(hw_distance(X,SF,T,HARDWARE)[0],3))
+        return res
+    off12,off2=off_axis(12.),off_axis(2.)
+    if any(o or h<.5 for o,h in off12.values()):
+        raise ValueError(f"S2 off-axis release at d 12: {off12}")
+    if not any(o for o,_ in off2.values()):
+        raise ValueError(f"S2 off-axis control at d 2 is overlap-free: {off2}")
+    rep["S2"]=dict(free_tilt_deg=play,lift_off_d10_mm=d10,lift_off_d10_fuselage_only_mm=d10_skin,sweep_hardware_min_mm=hmin,sweep_outside_socket_min_mm=omin,
+                   peg_tip_to_roof_mm=round(roof,3),tilt_seat_withdrawn_mm=.10,
+                   control_2mm_peg=dict(free_tilt_deg=cplay,lift_off_d10_mm=cd10,failed=True),
+                   off_axis_d12={k:dict(overlap=o,hardware_mm=h) for k,(o,h) in off12.items()},
+                   off_axis_control_d2={k:dict(overlap=o,hardware_mm=h) for k,(o,h) in off2.items()})
+    print(f"S2 free tilt {play} (max {max(play.values())}), d10 {d10} (fuselage only {d10_skin}), sweep hardware {hmin}, outside socket {omin}, "
+          f"peg tip to roof {roof:.3f}; control 2 mm peg tilt {cplay} d10 {cd10}; off-axis 10 deg at d 12 (overlap, hardware) {off12}, "
+          f"control d 2 {off2} ({time.time()-t0:.0f}s)")
+
+    # S9: front occlusion, candidate and runtime controls.
+    views=[("head-on",(1,0,0)),("camera-stbd",(1,-.25,.18)),("camera-port",(1,.25,.18))]
+    occ=front_occlusion(fr,{"stand":(SV,SF),"leg_d86":fr.tube(lambda z:4.3),
+                            "leg_d6_untapered":fr.tube(lambda z:fr.radius(z,neck=3.0)),"none":(None,None)},views)
+    s9={}
+    for name,_ in views:
+        r=occ[(name,"stand")]
+        k=int(np.argmax([p[2] for p in r["phases"]]))
+        dv,aw,az=leg_width(fr,r["e1"],r["e2"],r["rows"][k])
+        c8,c6,c0=(occ[(name,c)]["phases"] for c in ("leg_d86","leg_d6_untapered","none"))
+        s9[name]=dict(stand_phases_full_core_width=r["phases"],analytic_width_mm=round(aw,3),analytic_q_z=round(az,2),
+                      control_d86=c8,control_d6_untapered=c6,control_none=c0)
+        print(f"S9 {name}: stand (full %, core %, width mm) per phase {r['phases']}, analytic leg {aw:.3f} at q_z {az:.1f}; "
+              f"controls Ø8.6 {c8}, Ø6 untapered {c6}, none {c0}")
+        if abs(aw-r["phases"][k][2])>.25 or dv>.07:
+            raise ValueError(f"S9 {name}: raster width {r['phases'][k][2]} vs analytic leg {aw:.3f} at q_z {az:.2f} (row off {dv:.3f})")
+        if not all(p[0]<=3 and p[1]<=6 and p[2]<=5.5 for p in r["phases"]):
+            raise ValueError(f"S9 {name} failed: {r['phases']}")
+        # Controls clear the gates by 0.25 pp (full%, core%) and 0.25 mm (width);
+        # the Ø6 untapered control is width-only (its shares are informational).
+        if not (all(p[0]>=3.25 and p[1]>=6.25 and p[2]>=5.75 for p in c8) and all(p[2]>=5.75 for p in c6)
+                and all(p==(0,0,0) for p in c0)):
+            raise ValueError(f"S9 {name} controls: Ø8.6 {c8}, Ø6 {c6}, none {c0}")
+    rep["S9"]=s9
+    print(f"S9 done ({time.time()-t0:.0f}s)")
     return rep,clear
 
 
+def pad_gaps(dz=0.):
+    """W1-fit: vertical gap from each outboard pylon pad's flat top to the bare wing land."""
+    res={}
+    for j in geo["joints"]:
+        if not (j["part"].endswith("_Out") and j["part"].startswith("Engine_")):
+            continue
+        keyx,yc=j["center"][0],j["center"][1]
+        E,W=groups[j["part"]],groups[j["host"]]
+        gaps=[]
+        for x in np.arange(keyx-3.745,keyx+3.677+1e-6,.25):
+            for y in np.arange(yc-2.5,yc+2.5001,.25):
+                if abs(x-keyx)<=2.15 and abs(y-yc)<=1.25:
+                    continue
+                e=E.tree.ray_cast(Vector((x,y,30)),Vector((0,0,-1)))
+                w=W.tree.ray_cast(Vector((x,y,0)),Vector((0,0,1)))
+                if e[0] is None or w[0] is None or e[1].z<.99:
+                    continue
+                if abs(e[0].z+dz-w[0].z)>1.5:
+                    continue
+                gaps.append(w[0].z-(e[0].z+dz))
+        g=np.array(gaps)
+        res[j["part"]]=dict(samples=len(g),min_mm=round(float(g.min()),3),max_mm=round(float(g.max()),3),
+                            share_le_015=round(float((g<=.15).mean()),3))
+    return res
+
+
 stand_rep,clear=stand_gates() if "Stand" in groups else (None,{})
+# W1-fit: pad top to bare wing land; raising the engine 0.10 must close the gap.
+pads,pads_ctrl=pad_gaps(),pad_gaps(.10)
+for k,r in pads.items():
+    print(f"W1-fit {k}: {r['samples']} samples, gap min {r['min_mm']} max {r['max_mm']}, <=0.15 {100*r['share_le_015']:.1f}% "
+          f"(control +0.10 min {pads_ctrl[k]['min_mm']})")
+    if r["min_mm"]<.05 or r["share_le_015"]<.9 or r["samples"]<100:
+        raise ValueError(f"W1-fit {k}: {r}")
+    if pads_ctrl[k]["min_mm"]>=.05:
+        raise ValueError(f"W1-fit control passed {k}: {pads_ctrl[k]}")
 for x in np.arange(144,157,.1):
     z=max((h[0].z for s in individual["Fuselage_R"] if
            (h:=s.tree.ray_cast(Vector((x,.035,60)),Vector((0,0,-1))))[0] is not None),default=0.)
@@ -599,8 +774,8 @@ if not 147<=x<=152:
     raise ValueError(f"Fin root outside reference range: {x}")
 report=dict(aircraft_xyz_mm=span.round(3).tolist(),fin_crown_station_mm=round(x,2),
             assembly=results,combined_fit_sections=fits,stand_to_hardware_mm=clear,
-            stand_gates=stand_rep,tire_ground_z_mm=tires)
+            stand_gates=stand_rep,pylon_pads=dict(gaps=pads,control_engine_up_010=pads_ctrl),tire_ground_z_mm=tires)
 (out/"assembly.json").write_text(json.dumps(report,indent=2,default=lambda o:o.tolist() if hasattr(o,"tolist") else str(o))+"\n")
 print("ASSEMBLY:",len(results),"paths;",len(fits),"fit sections;",len(tires),"tires on the ground (max",
       max(map(abs,tires)),"mm);","nearest gear/engine/wing to stand",min(clear.values(),default=None),"mm;",
-      "stand gates G1 G2 G4 G5 G6a G10a pass with controls" if stand_rep else "no stand")
+      "stand gates S2 S3 S4 S8 S9 and W1-fit pass with controls" if stand_rep else "no stand")

@@ -2,14 +2,15 @@
 
 ![The four-color 747 climbing on its one-legged takeoff stand](views/cover.png)
 
-This is the **getaway aircraft from *Die Hard 2***: Evergreen's 747-121(A/SF) N473EV, with a short upper deck. It is shown just after lift-off: 15° nose-up, gear down, on a minimal one-legged cradle stand that holds it from below without entering it. The model has the following detail:
+This is the **getaway aircraft from *Die Hard 2***: Evergreen's 747-121(A/SF) N473EV, with a short upper deck. It is shown just after lift-off: 15° nose-up, gear down, on a one-legged stand: a tapered swan-neck leg whose keyed peg enters a socket in the belly. The model has the following detail:
 - **Nose and flight deck:**
   - a smooth, seamless radome that runs into the short upper-deck hump, whose crown stands 2.9 mm (about 1.0 m full size) above the main crown, as in Boeing's body data;
   - straight-edged, light alloy-grey windscreen panes: a wraparound No. 1 on each side, meeting at a 0.64 mm centre post, then No. 2 and No. 3. Head and sill lines are level and the porcelain posts run full height;
   - a thin white sill line (0.52 mm) under the panes, then the dark anti-glare visor. The visor runs from a point on the centreline to No. 3's aft corner, and its lower edge rises outward in a U, as on N473EV.
 - **Windows:** a continuous main-deck window row in the dark band. There are 72 windows on the port side, where the main-deck cargo door interrupts the row, and 81 on the starboard side. The row continues over the wing root, as on the aircraft.
 - **Doors:** five engraved passenger-door outlines per side, the port cargo-door outline, starboard lower cargo doors, a bulk cargo door and the forward nose-gear door outline on the belly.
-- **Surface lines:** the tail-cone joint, wing control-surface breaks and the rudder split.
+- **Surface lines:** wing control-surface breaks, the rudder split and the elevator inboard/outboard split.
+- **Tail cone:** a smooth cone ending in a dark APU exhaust inside a light rim, with no joint ring; the livery bands converge and taper out before it.
 - **Wings:** four flap-track canoes per wing.
 - **Engines:** four JT9D-style nacelles. Each has an alloy inlet lip, a thrust-reverser seam, a fan-nozzle step, an exposed core cowl and an exhaust plug. Each also has a separate dark fan insert with an alloy spinner and 12 swept vane reliefs.
 - **Landing gear (scaled 1:353 and thickened locally so it can print):**
@@ -27,7 +28,7 @@ This is the **getaway aircraft from *Die Hard 2***: Evergreen's 747-121(A/SF) N4
 | --- | ---: |
 | Aircraft length / span / height above tire plane | 200.0 / 168.80 / 54.30 mm |
 | Approximate scale | 1:353 (2.8304 mm per metre) |
-| Stand base / post height / pitch | 124 × 92 × 1.4 mm ellipse / 60 mm / 15° |
+| Stand base / post height / pitch | 104 × 88 × 1.4 mm ellipse / 60 mm / 15°, keyed belly peg on a tapered swan-neck leg |
 | Displayed on stand (length / span / height) | 202.5 / 168.8 / 102.5 mm |
 
 ## Close-ups
@@ -39,9 +40,13 @@ The close-ups are original Cycles renders of the printable geometry, in the four
 | ![Main-deck windows, door outlines and wing root](views/photo-cabin.png) | ![Inboard engine with fan insert, pylon and canoes](views/photo-engine.png) |
 | ![Body and wing bogies with open bays, hub cones, torque links and doors](views/photo-gear.png) | ![Wing underside with flap-track canoes](views/photo-wing-underside.png) |
 | ![Tail with fin stripes, rudder split and tail cone](views/photo-tail.png) | ![The aircraft seated on the takeoff stand](views/takeoff-stand.png) |
-| ![Gear mechanism: knee pin bosses on the body and wing torque links, nose steering-collar lugs](views/gear-mechanism.png) | ![The forward and aft cradle straps under the belly and wing-body fairing](views/stand-cradle.png) |
+| ![Gear mechanism: knee pin bosses on the body and wing torque links, nose steering-collar lugs](views/gear-mechanism.png) | ![Tail cone: side, rear three-quarter, APU exhaust and from below](views/tail-cone.png) |
 
-Other views: [profile](views/profile.png) · [plan](views/plan.png) · [front](views/front.png) · [reference stations](views/reference-stations.png) · [flight deck, port](views/flight-deck.png) · [flight deck, starboard](views/flight-deck-starboard.png) · [engines](views/powerplants.png) · [gear](views/running-gear.png) · [stand alone](views/stand.png) · [whole aircraft on the stand](views/takeoff-stand-full.png) · [assembled](views/assembled.png).
+![The stand from the front: head-on and the two front-low cameras](views/stand-front.png)
+
+![Candidate 18 cradle and tail cone beside candidate 19, same cameras](views/before-after.png)
+
+Other views: [profile](views/profile.png) · [plan](views/plan.png) · [front](views/front.png) · [reference stations](views/reference-stations.png) · [flight deck, port](views/flight-deck.png) · [flight deck, starboard](views/flight-deck-starboard.png) · [engines](views/powerplants.png) · [gear](views/running-gear.png) · [stand alone](views/stand.png) · [stand side](views/stand-side.png) · [peg and socket](views/stand-peg.png) · [whole aircraft on the stand](views/takeoff-stand-full.png) · [assembled](views/assembled.png).
 
 ### What is to scale?
 
@@ -53,7 +58,7 @@ Other views: [profile](views/profile.png) · [plan](views/plan.png) · [front](v
 The nose axle is 21.94 mm behind the radome, and the fin rises above the crown at 149.8 mm.
 
 **Livery.** It follows same-airframe photographs and film stills, with the titles removed for the film:
-- a dark upper band carrying the main-deck windows, a white cheatline and a green lower band, all continuous across the radome, over a white belly. The bands run level along the forward fuselage (dark 15.30–17.75 mm, white 14.60–15.30 mm, green 12.30–14.60 mm above the tire plane) and only sweep up towards the tail aft of x ≈ 166 mm;
+- a dark upper band carrying the main-deck windows, a white cheatline and a green lower band, all continuous across the radome, over a white belly. The bands run level along the forward fuselage (dark 15.45–17.75 mm, white 14.78–15.45 mm, green 12.30–14.78 mm above the tire plane) and only sweep up towards the tail aft of x ≈ 166 mm. On the tail cone they converge and taper out: green ends at x 190.8, dark at 192.45 (the white cheatline, the same colour as the cone, runs on to 192.5), ahead of the APU rim. This ending is a printable interpretation of the same-airframe photographs, not a measurement;
 - light windscreen glass on a thin white sill line over a dark anti-glare visor;
 - three upper-deck lights per side;
 - on the fin, two dark and two green diagonal stripes and a text-free dark ring.
@@ -80,24 +85,24 @@ Some objects override these:
 - **Gear:** 100% infill, build-plate-only supports and overhang-wall detection off (see [REVIEW.md](REVIEW.md#gear-slicing-fix)).
 - **Engine bodies:** a 2 mm outer brim.
 
-- **Stand:** two walls, 15% infill (Stand-only slicer setting). The cradle's long strap perimeters cost about 9 minutes at three walls; two walls keep the total under the time cap and the stand at 16.77 g.
+- **Stand:** the project defaults (three walls, 15% infill). The thin leg is mostly wall. Three walls were adopted only because the slice stayed under 17 h 42 m with two walls (17 h 16 m 45 s) and under 17 h 44 m with three (17 h 18 m 31 s; 17 h 18 m 45 s after the tail fix).
 
 Do not scale individual objects, auto-arrange, or flatten the colored volumes independently.
 
 | AMS slot | Filament in project | Where it goes | Spool use, all plates |
 | --- | --- | --- | ---: |
-| 1 | Porcelain / warm white `#F3F1E9` | Fuselage, white belly, cheatline, cockpit posts and sill line, fin, engine cowls, gear doors | 83.53 g |
-| 2 | Evergreen green `#267156` | Lower fuselage band, two fin stripes | 36.75 g |
-| 3 | Alloy / light gray `#A6ACB0` | Windscreen panes, main-deck windows, wings, canoes, inlet lips, cores, spinners, gear structure, hubs, keys | 79.70 g |
-| 4 | Blue black `#243542` | Upper-deck lights, upper band, anti-glare visor, fin stripes and ring, fans, exhaust, tires, stand | 47.02 g |
+| 1 | Porcelain / warm white `#F3F1E9` | Fuselage, white belly, cheatline, cockpit posts and sill line, fin, APU rim, engine cowls, gear doors | 81.63 g |
+| 2 | Evergreen green `#267156` | Lower fuselage band, two fin stripes | 36.76 g |
+| 3 | Alloy / light gray `#A6ACB0` | Windscreen panes, main-deck windows, wings, canoes, inlet lips, cores, spinners, gear structure, hubs, keys | 78.72 g |
+| 4 | Blue black `#243542` | Upper-deck lights, upper band, anti-glare visor, fin stripes and ring, APU exhaust, fans, exhaust, tires, stand | 43.56 g |
 
 | Plate | Named objects and orientation | Estimated time | Filament incl. purge and tower |
 | --- | --- | ---: | ---: |
-| 1 | `Fuselage_L`, `Fuselage_R`. Glue faces down; tailplanes, fin and inner wing roots are integral | 11 h 31 m 20 s | 162.36 g |
-| 2 | 20 objects:<br>• `Wing_L`, `Wing_R` lie on the lower wing land.<br>• `Wing_L_Canoes`, `Wing_R_Canoes` lie mounting face down.<br>• The four `Engine_*` bodies stand intake-down on a brim.<br>• The four `Engine_*_Fan` inserts lie blades up.<br>• The five `Gear_*` lie on their side.<br>• `Dowel_Front`, `Dowel_Middle`, `Dowel_Aft` | 5 h 03 m 09 s | 67.87 g |
-| 3 | `Stand`, upright with the base on the bed | 1 h 09 m 23 s | 16.77 g |
+| 1 | `Fuselage_L`, `Fuselage_R`. Glue faces down; tailplanes, fin and inner wing roots are integral | 11 h 31 m 59 s | 162.35 g |
+| 2 | 20 objects:<br>• `Wing_L`, `Wing_R` lie on the lower wing land (now truly on the bed: earlier candidates floated it about 0.8 mm up on the outboard engine pads).<br>• `Wing_L_Canoes`, `Wing_R_Canoes` lie mounting face down.<br>• The four `Engine_*` bodies stand intake-down on a brim.<br>• The four `Engine_*_Fan` inserts lie blades up.<br>• The five `Gear_*` lie on their side.<br>• `Dowel_Front`, `Dowel_Middle`, `Dowel_Aft` | 4 h 48 m 31 s | 65.04 g |
+| 3 | `Stand`, upright with the base on the bed | 58 m 15 s | 13.28 g |
 
-Total slicer estimate: **17 h 43 m 52 s and 247.00 g from the spools**. The alloy windscreen glass adds about 30 minutes and 5.5 g over the all-dark glazing of candidate 16 (see [REVIEW.md](REVIEW.md)). Deposited parts are about **57.07 g for the aircraft and 16.77 g for the stand**. The difference is purge and the prime tower. Leave some filament beyond the estimates.
+Total slicer estimate: **17 h 18 m 45 s and 240.67 g from the spools**. The alloy windscreen glass adds about 30 minutes and 5.5 g over the all-dark glazing of candidate 16 (see [REVIEW.md](REVIEW.md)). Deposited parts are about **57.24 g for the aircraft and 13.28 g for the stand**. The difference is purge and the prime tower. Leave some filament beyond the estimates.
 
 Print the plates separately. Before sending each plate, check the four slot mappings and that the bed is clear.
 
@@ -120,25 +125,32 @@ Print the plates separately. Before sending each plate, check the four slot mapp
 4. **Engines and fans.**
    - In order: `Engine_L_In`, `Engine_L_Out`, `Engine_R_In`, `Engine_R_Out`.
    - Each pylon key goes up into its wing pocket, with the inlet facing the nose. Glue at the pylon, not at the thin wing skin.
+   - The outboard engines carry their mounting pad on the pylon top. Glue that flat pad face to the wing underside.
    - Right after each engine, push its `*_Fan` insert into the intake, backing disc first with the blades and spinner facing forward, until it stops on the seat floor.
 5. **Gear.** In order: `Gear_Nose`, `Gear_L_Wing`, `Gear_L_Body`, `Gear_R_Wing`, `Gear_R_Body`. Push each rectangular key up until its shoulder meets the seat. Check stance and symmetry before the glue sets; all 18 tires should touch a flat surface.
 6. **Display.**
-   - Put `Stand` on a level surface. It is a cradle: a forward strap under the belly (reaching |y| 16.75 mm, lands to 16.25) and an aft strap under the wing-body fairing, on a Y-fork. Nothing enters the aircraft, and the belly is plain skin.
-   - Hold the aircraft by the fuselage at the 15° pose, above the cradle. Lower it straight down for the last 12 mm until it sits on both straps.
-   - To remove it, lift it straight up at least 12 mm before tilting or moving it. Tilting it nose-down straight off the cradle sweeps the wing-gear tyres over the forward strap.
-   - Leave the stand **unglued**.
-   - Beside the 2 mm skin step where the lower fuselage meets the wing-body fairing, the strap tops are cut back ("step shadow"), so a slightly sideways lift does not catch on the step.
+   - Put `Stand` on a level surface. Its keyed peg enters the rectangular socket in the belly just aft of the wing-body fairing; the key sets the yaw.
+   - Hold the aircraft at the 15° pose and lower it **vertically along the peg axis** (the straight top of the leg), not along the curved leg, until the belly seats on the peg shoulder. To remove it, lift it straight back up the same axis.
+   - Leave the stand **unglued**. Keep any glue on the fuselage at least 3 mm forward of the tail tip, so the APU exhaust stays open.
+
+**Why some small parts stay loose.** Printing them on their host would cost detail or strength:
+- **Fan inserts (4):** the engines print intake-down. A built-in fan's spinner and blades would hang inside the intake, where supports cannot be removed; printing exhaust-down leaves the plug and nozzle unsupported instead. The separate insert prints blades-up at full detail.
+- **Canoes (8):** the wing prints on its flat underside and the canoes hang below it, so each would need supports scarring both. A runner joining a wing's four canoes would thin the wing to 0.53 mm under a flap line (minimum 0.60). Pockets locate them; glue them.
+- **Dowel keys (3):** the fuselage halves print glue-face down. A fixed key would point into the bed and need supports or spoil the glue face. The loose keys are interchangeable and self-locating.
+- **Gear legs (5):** each prints on its side so struts, hubs and tyres keep their detail and strength. Attached to the body they would be long sideways overhangs, and the nose leg would straddle the fuselage split.
+- **Stand peg:** it is part of the stand.
+- **Outboard engine pad:** it now prints as part of each outboard engine, not the wing. Glue its flat top to the wing land.
 
 ### What was verified (digitally)
 
 All of these checks are on the exported meshes and the sliced G-code. None of them is a physical print test.
 
 - **Assembly sweep.**
-  - The 21 nominal assembly motions were swept in the order above, in steps of at most 0.12 mm. Each sweep stops 0.035 mm before the intended contact.
-  - The 17 keyed joints were also sectioned with +0.08 mm on each key and −0.08 mm on each socket.
+  - The 22 nominal assembly motions (including seating the aircraft on the stand peg) were swept in the order above, in steps of at most 0.12 mm. Each sweep stops 0.035 mm before the intended contact.
+  - The 18 keyed joints were also sectioned with +0.08 mm on each key and −0.08 mm on each socket.
   - Sampled G-code clearance is 0.22 mm per side at the structural keys. The canoe keys and fan seats sample wider, at 0.35–0.60 mm.
   - All 18 tire contacts lie on z = 0.
-  - Seated on the stand, the nearest hardware is a wing, 1.126 mm from the stand (two-sided check). Starting 0.30 mm sideways from the seat it is 1.009 mm.
+  - Seated on the stand, the nearest hardware is the port body-gear, 0.955 mm from the stand leg, also over the whole lift-off sweep.
 - **Details in the G-code.**
   - 72 and 81 separate alloy window regions survive in the port and starboard halves.
   - All four fans keep 12 separate vane clusters on consecutive layers.
@@ -158,39 +170,42 @@ All of these checks are on the exported meshes and the sliced G-code. None of th
   - **Hub cones:** the nine bed-side hubs keep their recess clear of every path, supports included: 0.47 / 0.15 mm on the first two layers of the mains, 0.22 mm on the nose. A 0.42 mm support bead near a hub centre fails the check, and so do all nine flat candidate 16 hubs. In the mesh the cones are at least 0.30 mm deep (mains) and 0.22 mm (nose).
   - **Doors:** body doors are 3.13 × 1.40 mm, high on the leg; wing doors are 4.05 mm long and 7.56 mm tall, with the aft edge raked so nothing of the door lies below 10.59 mm within 0.5 mm forward of the leg. The candidate 16 body door and a 5° wing door both fail. The doors touch their webs from layer 0.44 upward.
 - **Negative control.** `--suppress-gear-features` removes the paths of the 20 gear features and the 4 cockpit mullions; every one of them then fails, as it should. The cockpit post, pane, sill-line, hub-cone, open-bay and door checks run their controls on every run.
-- **Print cost.** The slice is gated at no more than 281 / 141 / 0 filament changes per plate (now 278 / 134 / 0), 17 h 45 m and 251.05 g.
+- **Print cost.** The slice is gated at no more than 281 / 141 / 0 filament changes per plate (now 278 / 126 / 0), 17 h 45 m and 251.05 g.
 - **Engraved lines.**
-  - 359 of 359 gated groove probes have walls inside the groove.
-  - The gate covers only probes facing up on the bed (normal z ≥ 0.98) and at least 0.2 mm deep. That excludes 419 of 778 probes: 359 on curved or steep skin, 48 on the centre seam and 12 shallow elevator-hinge probes.
+  - 347 of 347 gated groove probes have walls inside the groove.
+  - The gate covers only probes facing up on the bed (normal z ≥ 0.98) and at least 0.2 mm deep. That excludes 400 of 747 probes: 352 on curved or steep skin, 36 on the centre seam and 12 shallow elevator-hinge probes.
   - The excluded probes include most door outlines, the upper-deck door outline, the belly nose-gear door outline and the elevator hinges. Those lines are present in the mesh but are **not proven to survive slicing**.
+- **Tail cone.**
+  - The cone runs straight from x 185 to the tip: largest deviation from a straight chord 0.169 mm (limit 0.20; candidate 18: 0.397), ending in a Ø2.10 round tip. The old joint ring is gone (skin deviation 0.005 mm; the ring scored 0.300).
+  - The APU exhaust is a real Ø0.85 bore floored by a dark plug at x 193.25: all rear rays hit the dark plug. In the G-code the bore stays at least 0.656 mm open at all 28 witness stations on the two seam layers, and the dark floor ends at x 193.22–193.25. A filled bore, a bore filled with dark, a stripped rim or a plug printed in white each fail.
+  - The light rim's bead centrelines reach x 193.90–193.96 on the first layer (plane 0.10) and 194.04–194.06 on plane 0.26 (printed edges about 0.25 further), above and below the bore on both halves. The first layer stops short of the 194.25 tip by the same 0.15 mm elephant-foot inset as every first-layer edge. Candidate 19's first slice (plug r 0.50) stopped the rim at 193.52 / 193.54; see [REVIEW.md](REVIEW.md).
+  - The bands end with deposited outer-wall paths at their tapered ends and no green or dark paths aft of them; an injected green path at x 193 is detected.
+- **Wings on the bed.** Each wing now lays 1290 / 1288 mm² of first layer (candidates 14–18: 2.3 mm², floating 0.8 mm on the outboard engine pads). Every object has at least 49% of its footprint on the first layer. The outboard engines carry the pad and seat 0.08–0.10 mm under the wing.
+- **Elevator split.** Engraved with at least 0.613 mm of skin left under it; at least 0.158 mm deep in the G-code at x 189.2, 189.8 and 190.6.
 - **Stand (CAD gates passed; physical checks pending).**
-  - Calculated cradle: zero-nominal-gap bearing lands with relieved margins/seam on the belly and wing-body fairing; nothing enters the aircraft; the belly is plain skin. It holds the 15° pose by shape plus friction: the CAD model needs μ ≈ 0.084 (0.121 with 0.5 mm setback) and is accepted at μ 0.15. At μ 0.15 it resists about 0.115 N (≈12 g) sideways at the nose tip. PLA-on-PLA friction is unverified until the first print. Lift straight up at least 12 mm before tilting; lower straight down onto the cradle.
-  - **Lands.** The forward strap has 1288 bearing land points and the aft strap 1008, both 0 mm from the skin. The relieved margins sit 0.10–0.49 mm below it, and the strap is at least 1.27 mm thick.
-  - **Plain belly.** Probed in x and y across the belly, the skin is smooth: the largest second difference is 0.004 mm. The candidate 17 belly, with its socket, scores 6.84 mm and fails, as it should.
-  - **Hold** (linear-programming check on the exact land normals, μ 0.15): an extra 0.071 N (≈7 g) pressing down at either wingtip is still held. The pose holds up to 19.98° nose-up (32.4° at μ 0.30) against the displayed 15°. Roll-off is 39.6° at μ 0.15 and 52.9° at μ 0.30. Nose-tip side force is 0.115 N at μ 0.15, 0.131 N at μ 0.20 and 0.165 N at μ 0.30, reaching 0.12 N at μ 0.167. A control cradle, cut down to |y| ≤ 5 mm, needs μ 0.188 and fails.
-  - **Lift-off.** These lifts were sampled until the aircraft was fully separated:
-    - straight up, also from seats offset 0.30 mm in x or y;
-    - 10° off vertical towards the tail, towards port and towards starboard;
-    - 12 mm straight up, then 10° towards the nose.
-
-    Every path keeps at least 1.0 mm from the gear, engines and wings, and never cuts the skin (smallest skin margin 0.032 mm). A control plate added to the stand 1 mm above a body-gear tyre fails after 0.25 mm of lift. Lifting 10° towards the nose straight from the seat would touch a wing-gear tyre after about 12 mm. That path is reported rather than gated, which is why the display step says to lift straight up first.
-  - **Printability.** The steepest overhang is 45.6° (a ruled ledge control fails at 90°). The stand is one part, and the sliced stand has no floating islands; deleting three arm layers creates one, as the control requires. The arms are 3.6 mm wide in the G-code, against a 3.2 mm minimum. Each arm section has at least 3 wall crossings, against a minimum of 2.
-  - Deposited aircraft CG sits 0.008 mm from the post axis. The base-edge margin is 45.99 mm and the tip angle 38.7°. Static arm stress is about 3.1 MPa, treating each arm as a two-wall hollow tube.
+  - **One part, keyed.** The peg enters the c17 belly socket with 0.20 mm clearance per side in the G-code (x at three depths; y at the 0.12 mm layer step), and the socket roof bridges over it. The key allows 2.0° of free tilt about the socket mouth (a 2 mm peg allows 8.2–8.4°), and it cannot tilt 10° until lifted 5.3 mm up the peg. Lifted 12 mm, it tilts 10° in any direction without touching the aircraft (at least 0.92 mm from the gear); lifted only 2 mm, it collides.
+  - **Clearances.** Leg to belly 0.619 mm, to the nearest gear 0.955 mm; socket to dowel 5.0 mm and to the gear wells 1.9 mm.
+  - **Front occlusion.** Head-on, the stand hides 2.30% of the aircraft's front view and is 4.875 mm wide at most; from the two front-low cameras at most 2.03% and 5.25 mm. A Ø8.6 straight leg scores at least 3.29% / 8.6 mm.
+  - **Leg.** One S-curve, tangent 32.6° (no kink), overhang at most 31.9°. The printed y-width matches the design at four heights (5.84 → 4.40 mm, within 0.25 mm), with 3 wall crossings on each side.
+  - **Stability.** Aircraft CG is 0.041 mm from the peg axis; base-edge margin 43.7 mm, tip angle 36.3°. Leg stress from the aircraft's weight is 0.51 MPa; a 0.12 N side pull on the nose adds torsion for 1.3 MPa.
+  - **Printability.** One part with no floating islands over 569 layers; deleting three leg layers creates one, as the control requires.
   - These are estimates, not tests of adhesion, creep, friction or knocks.
 
 **Check on your first print.** The thin 1.4 mm stand base must lie flat, with no more than 0.3 mm of lift at its unloaded edge. The 0.32 mm centre half-posts, the 0.55 mm No. 2/No. 3 mullions and the 0.52 mm sill line under the windscreen must print as unbroken white lines. On the gear plate, check that each door is joined to its webs and that the outboard hub cones print open.
 
-Then check the cradle stand. Its hold depends on PLA-on-PLA friction, which is unverified until these pass:
-1. **Seat.** Pencil the strap lands and seat the aircraft once. Contact must cover at least 60% of each land side; if not, dress the lands with 400 grit. There must be no visible rock.
-2. **Shim control.** A 0.30 mm paper shim on a forward land (x 78.5, |y| ≈ 2.5) must make the aircraft visibly rock.
-3. **Pitch.** With a 6.5 mm shim under the front edge of the base (about +3°) for 60 s, creep is at most 0.2 mm.
-4. **Roll.** A 5 g clip on either wingtip lifts nothing. With 10 g the aircraft returns to the seat with at most 0.3 mm residual.
-5. **Handling.** Ten cycles of lifting straight up at least 12 mm and lowering straight down, with no touch on the gear or doors.
-6. **Gear.** The knee pin bosses are not fused to the tyres, and the support under the port steering lug comes off cleanly.
-7. **Arm press.** Press each stand arm sideways by hand: no flex or cracking.
-8. **Nose nudge.** With the aircraft seated, pull the nose tip sideways with a thread over a smooth edge carrying 12 g (≈0.12 N), for 10 s each side. Against a pencil mark it must not yaw or slip more than 0.3 mm.
+Then check:
+1. **Seat and yaw.** The peg goes fully home by hand, and the key holds the aircraft square to the base with no visible yaw.
+2. **Pitch.** The aircraft sits at 15° nose-up.
+3. **Roll.** Wingtips are level within 1 mm with no rock on the peg.
+4. **Nose nudge.** A 12 g (≈0.12 N) sideways pull at the nose tip for 10 s neither turns the aircraft on the peg nor leaves the leg bent.
+5. **Tilt-capture.** Tilted by hand, the aircraft returns to the seat; it cannot rock more than about 2°.
+6. **Lift-off.** Lift straight up the peg axis with no touch on the gear or doors.
+7. **Leg flex.** Press the leg sideways by hand: it springs back with no crack or set.
+8. **APU bore.** The dark exhaust shows open in its light rim, with no glue or stringing inside.
+9. **Wing first layer.** The whole lower wing land is a printed first layer on the bed, not drooped strands.
+10. **Outboard pad.** The glue line between each outboard pad and the wing is thin and continuous.
 
-If a stand check fails, the next step is a re-ruled design (a lateral stop or a 12° pose); see [REVIEW.md](REVIEW.md).
+If a stand check fails, see [REVIEW.md](REVIEW.md).
 
 Evidence: [assembly](data/assembly.json), [G-code paths and gates](data/paths.json), [per-object mass](data/mass.json), [plate estimates](data/times.json), [plate layout](data/layout.json), [geometry](data/geometry.json).
 
@@ -215,8 +230,11 @@ S=Boeing747/scripts
 python3 "$S/slice.py" "$OUT"
 python3 "$S/paths.py" "$OUT"                            # all G-code gates
 python3 "$S/paths.py" "$OUT" --suppress-gear-features   # negative control; must report NEGATIVE CONTROL OK
+# optional: python3 "$S/paths.py" "$OUT" --float-baseline <candidate 18 output dir>   # its floating wings must fail W1
 # optional: python3 "$S/paths.py" "$OUT" --baseline-gcode <older output dir>   # new gear features must score 0 there
 "$B" -b "$OUT/Boeing747.blend" --python-exit-code 1 -P "$S/present.py" -- "$OUT"
+# optional before/after panel: git show 9e6d4f2:Boeing747/Boeing747.blend > <dir>/c18.blend, then
+# "$B" -b <dir>/c18.blend --python-exit-code 1 -P "$S/present.py" -- "$OUT" --before
 python3 "$S/figures.py" "$OUT"
 ```
 

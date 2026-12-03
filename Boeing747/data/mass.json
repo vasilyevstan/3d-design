@@ -3,19 +3,19 @@
   "Fuselage_L": {
    "total_g": 24.25,
    "by_tool": {
-    "1": 13.54,
+    "1": 13.52,
     "2": 4.42,
     "3": 2.04,
-    "4": 4.25
+    "4": 4.26
    }
   },
   "Fuselage_R": {
    "total_g": 24.26,
    "by_tool": {
-    "1": 13.55,
+    "1": 13.52,
     "2": 4.42,
     "3": 2.05,
-    "4": 4.25
+    "4": 4.26
    }
   },
   "Wing_L_Canoes": {
@@ -46,9 +46,9 @@
    }
   },
   "Engine_L_Out": {
-   "total_g": 0.51,
+   "total_g": 0.52,
    "by_tool": {
-    "1": 0.38,
+    "1": 0.39,
     "3": 0.1,
     "4": 0.03
    }
@@ -61,9 +61,9 @@
    }
   },
   "Wing_L": {
-   "total_g": 2.82,
+   "total_g": 2.89,
    "by_tool": {
-    "3": 2.82
+    "3": 2.89
    }
   },
   "Engine_R_In": {
@@ -82,9 +82,9 @@
    }
   },
   "Engine_R_Out": {
-   "total_g": 0.51,
+   "total_g": 0.52,
    "by_tool": {
-    "1": 0.38,
+    "1": 0.39,
     "3": 0.1,
     "4": 0.03
    }
@@ -97,9 +97,9 @@
    }
   },
   "Wing_R": {
-   "total_g": 2.81,
+   "total_g": 2.89,
    "by_tool": {
-    "3": 2.81
+    "3": 2.89
    }
   },
   "Gear_Nose": {
@@ -161,17 +161,17 @@
    }
   },
   "Stand": {
-   "total_g": 16.77,
+   "total_g": 13.28,
    "by_tool": {
-    "4": 16.77
+    "4": 13.28
    }
   }
  },
  "off_board": {
-  "Prime tower": 30.89,
+  "Prime tower": 30.49,
   "Support": 0.3,
   "Support transition": 0.02,
   "Support interface": 0.06
  },
- "on_board_g": 73.81
+ "on_board_g": 70.48
 }

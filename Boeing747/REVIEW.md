@@ -1,6 +1,101 @@
 # N473EV — review decisions
 
-## Cradle stand that does not enter the aircraft, and gear mechanism detail, accepted for digital release (candidate 18)
+## Keyed swan-neck stand, tail cone and APU exhaust, wings on the bed (candidate 19)
+
+The user asked, with screenshots of candidate 18:
+1. "the stand hides the part of the model when looking from the front, we need to redesign it, if there is no other otion we should go with the pole into the body design, the stand's leg should be curvy and elegant, lights and not over engineered";
+2. "the end part is weird, run the three model review on the current model and each important piece of the model, challenge, create a plan - review the plan, implement, challenge the final result";
+3. "not losing quality or detail - can those be printed asa single piece and check if we can add more detail to the whole model and keeping the printing easy".
+
+**Process.** **Claude Opus 5.5** led and gave the binding ruling; **GPT-6.2 Sol** challenged and **GPT-6.1 Sol** defended. All three reviewed the plan before implementation. Every result below is a digital gate on the exported meshes or the sliced G-code. **This candidate was checked digitally and has not been printed.**
+
+### Rulings
+
+| Request | Ruling |
+| --- | --- |
+| 1. Stand | The candidate 18 cradle is **superseded**. No support that stays out of the aircraft was shown to both hold and stay out of sight (a narrow saddle needs μ 0.188 and fails the hold check), so the user's permitted pole applies: the candidate 17 keyed belly socket and a peg on a tapered S-curve ("swan-neck") leg, 104 × 88 mm base. |
+| 2. Tail end | T1: a straight, smooth cone end. T2: a real dark APU exhaust bore in a light rim. T3: the fake joint ring removed. T4: the bands converge and taper out ahead of the rim (green ends at x 190.8, dark at 192.45; the white cheatline runs on to 192.5). The band ending is a printable interpretation of the same-airframe photographs, not a measurement. |
+| 3a. One piece? | Fans, canoes, dowels and gear legs: **no** (reasons in the README assembly section). Stand peg: yes, it is part of the stand. The outboard engine pad moves from the wing to the engine. |
+| 3b. More detail | Adopted: the tail work, and D1, the elevator inboard/outboard split. D3 (stabiliser-root fairing) was trialled and **dropped**: with the fairing off, the largest section turning angle is ≤ 9.2°, under the 18° that would show a step to fix. D2 (Krueger lines) is deferred to candidate 20: after W1 it would straddle layers 1–2, with no robust control. The canoe runner R is cut: the tested runner route leaves 0.532 mm of skin under the y 40 flap line (minimum 0.60). Also rejected: cargo-door ticks and handles (a 0.48 mm line reads as a scratch), flap panel continuations (none missing), pylon seam and nacelle latches (low gain), belly hatches (unknown layout, conflicts with the socket), APU hatch (competes with the rim on a 1.85 mm cone), beacons and lights (no red or green filament), antennas, wicks and rivets (below printable minima), door depth and reverser groove (deferred). |
+
+**W1: the wings have printed floating since candidate 14 (new, must-fix).** In the committed candidate 18 G-code each wing deposits only 2.3 mm² on its first layer (ratio 0.002); the ≈ 1300 mm² lower land first appears at Z 0.92, printed in mid-air. The cause was the outboard "pylon mounting fairing" unioned into the wing: rotated for print, it became the wing's lowest point. It now prints as part of each outboard engine, glued flat to the wing. The README's "lie on the lower wing land" is now true.
+
+### Front occlusion (the request 1 evidence)
+
+| Stand, aircraft at 15° | Head-on: hidden % of front view / core % / widest blocked band | Front-low (worst camera) |
+| --- | --- | --- |
+| Candidate 18 cradle | 11.76 / 22.5 / 25.9 mm | — |
+| Candidate 19 swan neck (exported mesh, worst phase) | 2.299 / 4.396 / 4.875 mm | 2.032 / 4.522 / 5.25 mm |
+| Control: Ø8.6 straight leg (must clear the gates by 0.25 pp and 0.25 mm) | 3.389 / 6.478 / 8.625 mm | 3.287 / 7.316 / 8.75 mm |
+| Control: untapered Ø6 leg (width-only control; shares informational) | 2.176 / 4.160 / 6.0 mm | 2.086 / 4.642 / 6.125 mm |
+
+The analytic leg width agrees with the raster (4.851 vs 4.875 head-on; 5.243 vs 5.25 front-low). The run3 Ø8 control cleared the 3% gate by only 0.045 pp, so the final challenge replaced it with Ø8.6 and an explicit 0.25 pp / 0.25 mm margin. No stand scores exactly 0.
+
+### Gates and controls (every control fails, as required)
+
+| Gate | Candidate 19 | Control |
+| --- | --- | --- |
+| T1 cone fairness / end / fin buried | 0.1688 (≤ 0.20) / 2.10 (≥ 1.5) / 1.30 (≥ 0.3) | candidate 18: 0.397 / 0.80 |
+| T2 mesh: rear rays (must hit slot 4) / plug face | 0 bad rays, plug face x 193.250 | filled bore 9 bad (first hit 194.25); through-hole 9 bad (first hit 190.0) |
+| T2 G-code: bore void / rim reach / floor | 28 witnesses (plane 0.10 x 193.4–193.9, plane 0.26 x 193.4–194.1, both halves), min 0.656 (≥ 0.45, `None` fails, any bead covering z 19.70 closes it); rim above / below 193.959 / 193.901 on 0.10 (≥ 193.70) and 194.058 / 194.04 on 0.26 (≥ 193.95); floor slot 4 at 193.221 / 193.25 (slot 4 in 193.10–193.40) | strip rim aft of 193.54 (run3): short by 0.174 / 0.415, `None` at x 193.8–194.1; fill white: void 0, floor slot 1; fill dark: void 0; plug printed white: floor slot 1 |
+| T3 ring removed | skin deviation 0.0049 (≤ 0.02) | candidate 18 ring 0.300 |
+| T4 band widths / boundaries / keel | green/white/dark ≥ 0.766 / 0.70 / 0.95 (≥ 0.60); boundaries at x 100/150/166 unchanged (0.0000); 0 non-white keel hits | green to 191.6: 0.509; detector aimed at green sees slot 2 |
+| T4(f) band-end hook | 0 / 12 rays hit dark below the cheatline at x 192.41 / 192.44 | run4 geometry (white 192.40): 12 / 12 dark; detector at z 19.60 sees dark 4 / 4 |
+| T4 G-code: band ends / aft paths | outer-wall paths at the dark and green ends, both halves; 0 paths aft | ends deleted: absent; injected green path at x 193.0: detected |
+| W1 mesh / G-code / fit | 971.9 mm² per wing (≥ 800); first layer 1290.2 / 1288.1 mm² (≥ 700), lowest object ratio 0.49 (≥ 0.40); pad gap 0.08–0.104 (≥ 0.05) | candidate 18 fairing 0.5 mm²; wing layers < Z 0.92 deleted: 0.0; candidate 18 G-code (`--float-baseline`): 2.3 mm², ratio 0.002; pad +0.10: −0.02 |
+| D1 elevator split: skin / G-code depth | 0.6129 (≥ 0.60); min 0.158 at x 189.2 / 189.8 / 190.6 (≥ 0.15; 0.208–0.216 at 189.2) | groove to x 191.58: 0.548; filled: 0.000 |
+| S1 peg fit (G-code) | 0.20 per side in x at three depths (0.15–0.25); y 0.20 at the 0.12 layer step; socket roof over the peg | widened 0.20: 0.000 |
+| S2 key | free tilt 2.0° about the fixed socket mouth (≤ 5); 10° tilt needs 5.3 mm of lift, 4.8 against the fuselage alone (≥ 4.0); sweep to hardware 0.955; lifted 12 mm, 10° off-axis in all 4 directions is collision-free, hardware ≥ 0.921 (≥ 0.5) | 2 mm peg: 8.2–8.4°, 0.4 mm; off-axis at 2 mm lift: collides in all 4 directions |
+| S3 clearances | leg–belly 0.619, hardware 0.955 (≥ 0.8), socket–dowel 5.0, socket–wells 1.907 | Ø5.4 neck 0.457 to `Gear_R_Body`; untrimmed neck interferes with the belly |
+| S4 leg shape | tangent 32.6°; overhang 31.91° | 30 mm offset 50.2°; ruled ledge 90.0° |
+| S5 printed leg width | 5.881 / 5.329 / 4.878 / 4.515 mm vs design 5.843 / 5.322 / 4.852 / 4.400 at q_z −50 / −30 / −12 / −5 (within 0.25); 3 wall crossings each side | Ø3.6 neck: off by 0.915 |
+| S6 stability | CG 0.041 from the peg axis (≤ 0.5); margin 43.68 mm (≥ 25); tip 36.29° (≥ 35); Stand 13.28 g (≤ 18) | base b 40: tip 33.71° |
+| S7 leg stress | 0.513 MPa at q_z −50.9 (≤ 2.0); advisory 0.12 N nose nudge 1.315 MPa | Ø4.4 leg at 40: 2.822 MPa |
+| S8 one part | 1 mesh component, no islands in 569 layers | three leg layers deleted: 1 island at z 31.88 |
+| S9 occlusion | see the table above | see the table above |
+| Gear and cockpit features | `--suppress-gear-features`: NEGATIVE CONTROL OK | — |
+
+### Cost
+
+| | Candidate 18 | Candidate 19 | Cap |
+| --- | ---: | ---: | ---: |
+| Time | 17 h 43 m 52 s | **17 h 18 m 45 s** | 17 h 45 m |
+| Filament | 247.00 g | **240.67 g** | 251.05 g |
+| Filament changes per plate | 278 / 134 / 0 | 278 / 126 / 0 | 281 / 141 / 0 |
+| Stand | 16.77 g, 1 h 09 m 23 s | 13.28 g, 58 m 15 s | 18 g |
+
+No cap was raised. The stand now uses the default three walls: the rule allowed it only if the slice was ≤ 17 h 42 m with two walls (17 h 16 m 45 s) and ≤ 17 h 44 m with three (17 h 18 m 31 s). S5 and S7 were re-run on three walls.
+
+`Boeing747-P2S.3mf` SHA-256: `2f59d40089525d7b0b3b12aa432329409fa02fc001028703dc1560f455fe085f`.
+
+### Final-result challenge and fixes
+
+The final-result challenge returned **accept with fixes**; Opus ruled the fixes.
+
+- **T2 rim.**
+  - *Root cause.* The first slice (plug r 0.50 in a r 0.425 bore) stopped the light rim at x 193.52 / 193.54 on the seam planes 0.10 / 0.26. The wider plug left a stepped lip, and the slicer dropped those paths. A Bambu Studio proxy with the same presets reproduced this; a plug-free proxy reached 193.76–194.04.
+  - *Fix.* The plug now matches the bore (r 0.42). On the real re-slice that fixed plane 0.10 and the starboard half, but the port half still had no upper rim on plane 0.26 (reach 192.80). The ruling's fallback F1 was therefore applied: the last station grows to Ø2.10 (z 18.65–20.75), for a 0.625 rim. T1 rises to 0.1688 (≤ 0.20), as predicted.
+- **T2 gate rewrite.**
+  - 28 witnesses, and any `None` fails. The removed partial pass required only 8 values, which was an undeclared weakening.
+  - Any bead in any slot covering z 19.70 closes the void, and the floor must be slot 4. Mesh rays must also end on slot 4.
+  - Plane 0.10 is gated to x 193.9 plus a rim reach ≥ 193.70. On the first layer every outline is pulled in by elephant-foot compensation (0.15) plus half the 0.5 initial line width, so no geometry can lay a centreline past ≈ 193.85 there. Requiring x 194.0 / 194.1 would test the global elephant-foot setting, which stays unchanged.
+  - A Ø0.40 bore gives a 0.346 chord at plane 0.10 and no opening at 0.26. That analytic control was therefore dropped; the white and dark fill controls cover the void detector.
+- **S2 transform.** The tilt now pivots about the fixed socket mouth: withdraw first, then tilt. The old order pivoted about a stand point d below the mouth and inflated the lift-off d10 (7.3 → 5.3; 4.8 against the fuselage alone). An off-axis release check was added at 12 mm lift.
+- **S9.** The control is Ø8.6 with an explicit 0.25 pp margin. Ø8 had cleared the 3% gate by only 0.045 pp. The Ø6 untapered control is width-only.
+- **D1.** The gate stations are x 189.2 / 189.8 / 190.6. At x 189.0 the reference plane lay in the hinge groove.
+- **Approved as lead measurement corrections:** T4 aft check limited to z < 30 (the fin stripes run aft to x ≈ 196 above z 37), W1 float baseline 2.3 mm², S3 leg–belly 0.619, S4 overhang excluding the first-layer chamfer, S7 three-wall control 2.822 MPa (maximum at q_z −50.9 because the base fillet enlarges the root), and S1 / S5 as reported.
+- **Implementation deviations in the fix round.**
+  - F1 made the dark band's end face at x 192.4 coincide with the white band's in the boolean, leaving 6 non-manifold edges. Following the existing rule that each later cutter reaches past the earlier one, the dark band now ends at 192.45; the T4 G-code end window follows it. With white at 192.40 and dark at 192.45, the dark cutter's 0.15 overlap below the cheatline became a 0.05 × 0.15 mm dark hook, visible in the renders but not printed in the G-code. White now ends at 192.50, 0.05 past dark. Gate T4(f) witnesses this: 12 rays at x 192.41 / 192.44 and z 19.33–19.41 must hit white, and the old geometry fails with 12/12 dark hits. A detector at z 19.60 must see dark 4/4.
+  - The "no plug" G-code control now reprints the plug beads in white rather than deleting them. Deleted, the floor probe found the dark band's end (slot 4, x ≈ 192.6); that control still failed on position, but not on the required slot.
+- The optional render-only leg shading fix was not made. Sharp-edge and auto-smooth trials did not change the visible streaks within the 15-minute limit.
+
+### Physical checks still required
+
+See the README list: seat and yaw, 15° pitch, roll, nose nudge, tilt-capture, lift-off, leg flex, APU bore clear, wing first layer on the bed, and the outboard pad glue line.
+
+## Superseded: cradle stand that does not enter the aircraft, and gear mechanism detail (candidate 18)
+
+The cradle below is superseded by the candidate 19 keyed swan-neck stand; the gear mechanism detail is kept.
 
 The user asked for "the stand that would be able to hold the model, at the same time hold the plane, not to get sticked into the plane model", and then "let's also ensure that gear mechanism is detailed enough". Candidate 17 held the aircraft on a keyed peg in a belly socket, so the stand entered the model.
 

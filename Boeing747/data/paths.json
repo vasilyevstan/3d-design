@@ -6,7 +6,7 @@
       "center": [
         131.2500015258789,
         34.87325543165207,
-        2.7806221544742584
+        2.0361839830875397
       ],
       "axis": "y",
       "dir": [
@@ -14,20 +14,20 @@
         1.0
       ],
       "radius": 3,
-      "layer": 2.84,
+      "layer": 2.0,
       "wall_crossings": [
         [
-          -1.995,
+          -2.002,
           "Outer wall",
           0.42
         ],
         [
-          -1.586,
+          -1.593,
           "Inner wall",
           0.45
         ],
         [
-          -1.162,
+          -1.169,
           "Inner wall",
           0.45
         ]
@@ -78,14 +78,19 @@
       "layer": 20.36,
       "wall_crossings": [
         [
-          -0.663,
+          -0.717,
           "Outer wall",
-          0.42
+          0.465
         ],
         [
-          0.663,
+          0.936,
           "Outer wall",
-          0.42
+          0.548
+        ],
+        [
+          1.146,
+          "Outer wall",
+          0.575
         ]
       ]
     },
@@ -161,12 +166,12 @@
       ]
     },
     {
-      "name": "stand fwd arm",
+      "name": "stand neck",
       "group": "Stand",
       "center": [
-        117.67734538435936,
+        127.99998931471788,
         128.0,
-        42.00068306088448
+        57.40000189587819
       ],
       "axis": "x",
       "dir": [
@@ -174,58 +179,35 @@
         0.0
       ],
       "radius": 3.2,
-      "layer": 41.96,
+      "layer": 57.44,
       "wall_crossings": [
         [
-          -1.927,
+          -1.988,
           "Outer wall",
           0.42
         ],
         [
-          -1.514,
+          -1.576,
           "Inner wall",
           0.45
         ],
         [
-          2.081,
-          "Outer wall",
-          0.42
-        ]
-      ]
-    },
-    {
-      "name": "stand aft arm",
-      "group": "Stand",
-      "center": [
-        137.1203435468674,
-        128.0,
-        40.1866542840004
-      ],
-      "axis": "x",
-      "dir": [
-        1.0,
-        0.0
-      ],
-      "radius": 3.2,
-      "layer": 40.16,
-      "wall_crossings": [
-        [
-          -2.065,
-          "Outer wall",
-          0.42
-        ],
-        [
-          -1.655,
+          -1.148,
           "Inner wall",
           0.45
         ],
         [
-          1.535,
+          1.128,
           "Inner wall",
           0.45
         ],
         [
-          1.94,
+          1.575,
+          "Inner wall",
+          0.45
+        ],
+        [
+          1.988,
           "Outer wall",
           0.42
         ]
@@ -460,7 +442,7 @@
             -2.75,
             -0.32
           ],
-          "segments": 142,
+          "segments": 144,
           "layers": 28,
           "centerline_segments": 14,
           "centerline_layers": 2,
@@ -546,7 +528,7 @@
             -6.968,
             -0.38
           ],
-          "segments": 207,
+          "segments": 206,
           "layers": 53,
           "centerline_segments": 0,
           "centerline_layers": 0,
@@ -590,7 +572,7 @@
             -5.756,
             0.0
           ],
-          "segments": 342,
+          "segments": 341,
           "layers": 47,
           "centerline_segments": 28,
           "centerline_layers": 4,
@@ -605,20 +587,20 @@
           "slot": 1,
           "bounds_mm": [
             0.17,
-            193.6,
+            192.5,
             14.78,
-            19.2
+            19.45
           ],
           "y_bounds_mm": [
             -9.519,
             0.0
           ],
-          "segments": 7492,
+          "segments": 10581,
           "layers": 79,
           "centerline_segments": 0,
           "centerline_layers": 0,
           "centerline_min_abs_y_mm": null,
-          "max_line_width_mm": 0.802
+          "max_line_width_mm": 0.761
         }
       ],
       "Dark upper band": [
@@ -628,15 +610,15 @@
           "slot": 4,
           "bounds_mm": [
             0.0,
-            193.6,
+            192.45,
             15.45,
-            19.9
+            20.4
           ],
           "y_bounds_mm": [
             -9.198,
             0.0
           ],
-          "segments": 25182,
+          "segments": 25090,
           "layers": 76,
           "centerline_segments": 0,
           "centerline_layers": 0,
@@ -659,7 +641,7 @@
             -1.839,
             -0.3
           ],
-          "segments": 1011,
+          "segments": 1010,
           "layers": 13,
           "centerline_segments": 0,
           "centerline_layers": 0,
@@ -680,7 +662,7 @@
             -1.754,
             -0.3
           ],
-          "segments": 319,
+          "segments": 317,
           "layers": 12,
           "centerline_segments": 0,
           "centerline_layers": 0,
@@ -701,7 +683,7 @@
             -1.651,
             -0.3
           ],
-          "segments": 959,
+          "segments": 958,
           "layers": 11,
           "centerline_segments": 0,
           "centerline_layers": 0,
@@ -722,7 +704,7 @@
             -1.499,
             -0.3
           ],
-          "segments": 240,
+          "segments": 238,
           "layers": 10,
           "centerline_segments": 0,
           "centerline_layers": 0,
@@ -745,7 +727,7 @@
             -1.67,
             -0.37
           ],
-          "segments": 852,
+          "segments": 851,
           "layers": 11,
           "centerline_segments": 0,
           "centerline_layers": 0,
@@ -1012,20 +994,20 @@
           "slot": 1,
           "bounds_mm": [
             0.17,
-            193.6,
+            192.5,
             14.78,
-            19.2
+            19.45
           ],
           "y_bounds_mm": [
             0.0,
             9.519
           ],
-          "segments": 7059,
+          "segments": 9648,
           "layers": 79,
           "centerline_segments": 0,
           "centerline_layers": 0,
           "centerline_min_abs_y_mm": null,
-          "max_line_width_mm": 0.802
+          "max_line_width_mm": 0.76
         }
       ],
       "Dark upper band": [
@@ -1035,15 +1017,15 @@
           "slot": 4,
           "bounds_mm": [
             0.0,
-            193.6,
+            192.45,
             15.45,
-            19.9
+            20.4
           ],
           "y_bounds_mm": [
             0.0,
             9.198
           ],
-          "segments": 26759,
+          "segments": 26852,
           "layers": 76,
           "centerline_segments": 0,
           "centerline_layers": 0,
@@ -1177,16 +1159,16 @@
       },
       "socket": {
         "edges_mm": [
-          -1.2,
-          1.191
+          -1.35,
+          1.342
         ],
         "plate_dir": [
           0.0,
           1.0
         ],
-        "layer_mm": 0.92
+        "layer_mm": 0.2
       },
-      "section_clearance_per_side_mm": 0.349
+      "section_clearance_per_side_mm": 0.499
     },
     "Wing_L": {
       "male": {
@@ -1198,7 +1180,7 @@
           1.0,
           0.0
         ],
-        "layer_mm": 2.84
+        "layer_mm": 2.0
       },
       "socket": {
         "edges_mm": [
@@ -1227,16 +1209,16 @@
       },
       "socket": {
         "edges_mm": [
-          -1.191,
-          1.2
+          -1.342,
+          1.35
         ],
         "plate_dir": [
           0.0,
           1.0
         ],
-        "layer_mm": 0.92
+        "layer_mm": 0.2
       },
-      "section_clearance_per_side_mm": 0.349
+      "section_clearance_per_side_mm": 0.5
     },
     "Wing_R": {
       "male": {
@@ -1248,7 +1230,7 @@
           1.0,
           0.0
         ],
-        "layer_mm": 2.84
+        "layer_mm": 2.0
       },
       "socket": {
         "edges_mm": [
@@ -1277,14 +1259,14 @@
       },
       "socket": {
         "edges_mm": [
-          -1.092,
-          1.094
+          -1.085,
+          1.101
         ],
         "plate_dir": [
           0.0,
           1.0
         ],
-        "layer_mm": 1.64
+        "layer_mm": 0.8
       },
       "section_clearance_per_side_mm": 0.222
     },
@@ -1316,7 +1298,7 @@
     "Engine_L_Out": {
       "male": {
         "edges_mm": [
-          -0.871,
+          -0.879,
           0.87
         ],
         "plate_dir": [
@@ -1327,16 +1309,16 @@
       },
       "socket": {
         "edges_mm": [
-          -1.087,
-          1.099
+          -1.236,
+          1.25
         ],
         "plate_dir": [
           0.0,
           1.0
         ],
-        "layer_mm": 0.92
+        "layer_mm": 0.2
       },
-      "section_clearance_per_side_mm": 0.222
+      "section_clearance_per_side_mm": 0.368
     },
     "Engine_L_Out_Fan": {
       "male": {
@@ -1353,7 +1335,7 @@
       "socket": {
         "edges_mm": [
           -2.6744999999999997,
-          3.089
+          2.6765
         ],
         "plate_dir": [
           0.0,
@@ -1361,7 +1343,7 @@
         ],
         "layer_mm": 3.2
       },
-      "section_clearance_per_side_mm": 0.604
+      "section_clearance_per_side_mm": 0.397
     },
     "Engine_R_In": {
       "male": {
@@ -1377,14 +1359,14 @@
       },
       "socket": {
         "edges_mm": [
-          -1.094,
-          1.092
+          -1.101,
+          1.085
         ],
         "plate_dir": [
           0.0,
           1.0
         ],
-        "layer_mm": 1.64
+        "layer_mm": 0.8
       },
       "section_clearance_per_side_mm": 0.223
     },
@@ -1416,7 +1398,7 @@
     "Engine_R_Out": {
       "male": {
         "edges_mm": [
-          -0.871,
+          -0.873,
           0.87
         ],
         "plate_dir": [
@@ -1427,16 +1409,16 @@
       },
       "socket": {
         "edges_mm": [
-          -1.099,
-          1.087
+          -1.25,
+          1.236
         ],
         "plate_dir": [
           0.0,
           1.0
         ],
-        "layer_mm": 0.92
+        "layer_mm": 0.2
       },
-      "section_clearance_per_side_mm": 0.222
+      "section_clearance_per_side_mm": 0.371
     },
     "Engine_R_Out_Fan": {
       "male": {
@@ -1587,6 +1569,81 @@
         "layer_mm": 5.48
       },
       "section_clearance_per_side_mm": 0.219
+    },
+    "Stand": {
+      "male": {
+        "edges_mm": [
+          -1.5999999999999999,
+          1.5999999999999999
+        ],
+        "plate_dir": [
+          1.0,
+          0.0
+        ],
+        "layer_mm": 64.88
+      },
+      "socket": {
+        "edges_mm": [
+          -1.7999999999999998,
+          1.7999999999999998
+        ],
+        "plate_dir": [
+          0.9659,
+          -0.2588
+        ],
+        "layer_mm": 0.56
+      },
+      "section_clearance_per_side_mm": 0.2
+    },
+    "Stand q1.5": {
+      "male": {
+        "edges_mm": [
+          -1.5999999999999999,
+          1.5999999999999999
+        ],
+        "plate_dir": [
+          1.0,
+          0.0
+        ],
+        "layer_mm": 62.96
+      },
+      "socket": {
+        "edges_mm": [
+          -1.7999999999999998,
+          1.7999999999999998
+        ],
+        "plate_dir": [
+          0.9659,
+          -0.2588
+        ],
+        "layer_mm": 0.56
+      },
+      "section_clearance_per_side_mm": 0.2
+    },
+    "Stand q5.5": {
+      "male": {
+        "edges_mm": [
+          -1.5999999999999999,
+          1.5999999999999999
+        ],
+        "plate_dir": [
+          1.0,
+          0.0
+        ],
+        "layer_mm": 66.92
+      },
+      "socket": {
+        "edges_mm": [
+          -1.7999999999999998,
+          1.7999999999999998
+        ],
+        "plate_dir": [
+          0.9659,
+          -0.2588
+        ],
+        "layer_mm": 0.56
+      },
+      "section_clearance_per_side_mm": 0.2
     }
   },
   "support_segments": {
@@ -1597,245 +1654,138 @@
     "Gear_Nose": 563
   },
   "stand": {
-    "aircraft_g": 57.07,
-    "stand_g": 16.77,
+    "aircraft_g": 57.24,
+    "stand_g": 13.28,
     "pitch_deg": 15.0,
     "aircraft_cg_mm": [
-      94.282,
-      -0.006,
-      15.9
+      94.32,
+      -0.002,
+      15.896
     ],
     "combined_cg_mm": [
-      97.993,
-      -0.005,
-      1.556
+      97.808,
+      -0.002,
+      3.605
     ],
-    "aircraft_cg_offset_from_post_axis_mm": 0.008,
-    "base_edge_margin_mm": 45.99,
-    "combined_cg_height_mm": 57.45,
-    "tip_angle_deg": 38.7,
-    "arm_static_stress_estimate_MPa": 3.089,
-    "arm_stress_model": {
-      "r_outer_mm": 1.8,
-      "r_inner_mm": 0.96,
-      "walls_per_side": 2,
-      "wall_mm": 0.84,
-      "lever_mm": 22.65,
-      "load_N": 0.5599,
-      "incomplete_sides_excluded": 1
+    "aircraft_cg_offset_from_peg_axis_mm": 0.041,
+    "base_edge_margin_mm": 43.68,
+    "combined_cg_height_mm": 59.48,
+    "tip_angle_deg": 36.29,
+    "tip_control_b40_deg": 33.71,
+    "leg_stress_MPa": 0.5127,
+    "leg_bending_MPa": 0.482,
+    "leg_stress_q_z": -50.89,
+    "leg_stress_control_MPa": 2.8223,
+    "wall_mm": 1.263,
+    "load_N": 0.5615,
+    "nose_nudge_advisory": {
+      "force_N": 0.12,
+      "von_mises_MPa": 1.3155,
+      "bending_MPa": 0.4825,
+      "torsion_MPa": 0.6957,
+      "q_z": -7.39
+    },
+    "leg_print": [
+      {
+        "q_z": -50.0,
+        "layer_z": 11.48,
+        "y_width_mm": 5.881,
+        "diameter_mm": 5.843,
+        "crossings": [
+          3,
+          3
+        ],
+        "wall_mm": [
+          1.268,
+          1.276
+        ]
+      },
+      {
+        "q_z": -30.0,
+        "layer_z": 31.52,
+        "y_width_mm": 5.329,
+        "diameter_mm": 5.322,
+        "crossings": [
+          3,
+          3
+        ],
+        "wall_mm": [
+          1.269,
+          1.273
+        ]
+      },
+      {
+        "q_z": -12.0,
+        "layer_z": 49.52,
+        "y_width_mm": 4.878,
+        "diameter_mm": 4.852,
+        "crossings": [
+          3,
+          3
+        ],
+        "wall_mm": [
+          1.276,
+          1.299
+        ]
+      },
+      {
+        "q_z": -5.0,
+        "layer_z": 56.48,
+        "y_width_mm": 4.515,
+        "diameter_mm": 4.4,
+        "crossings": [
+          3,
+          3
+        ],
+        "wall_mm": [
+          1.275,
+          1.263
+        ]
+      }
+    ],
+    "fit": {
+      "stations": {
+        "Stand": 0.2,
+        "Stand q1.5": 0.2,
+        "Stand q5.5": 0.2
+      },
+      "y_half_width_mm": 1.2,
+      "y_clearance_mm": 0.2,
+      "intrusions": {},
+      "roof_1_46": {
+        "Fuselage_R": true,
+        "Fuselage_L": true
+      },
+      "note": "socket y wall = layer top 1.40 (0.2 + 10 x 0.12); 0.12 layer quantisation",
+      "control_widened_0p20": {
+        "x": 0.0,
+        "y": 0.0
+      }
     },
     "print": {
-      "arm_y_extent": [
-        {
-          "strap": "F",
-          "q_z": -30,
-          "layer_z": 31.52,
-          "axis_q_x": -2.595,
-          "y_extent_mm": 3.6,
-          "diam_2p8_control_mm": 2.8
-        },
-        {
-          "strap": "F",
-          "q_z": -20,
-          "layer_z": 41.48,
-          "axis_q_x": -9.885,
-          "y_extent_mm": 3.6,
-          "diam_2p8_control_mm": 2.8
-        },
-        {
-          "strap": "F",
-          "q_z": -12,
-          "layer_z": 49.52,
-          "axis_q_x": -15.716,
-          "y_extent_mm": 3.6,
-          "diam_2p8_control_mm": 2.8
-        },
-        {
-          "strap": "A",
-          "q_z": -30,
-          "layer_z": 31.52,
-          "axis_q_x": 2.63,
-          "y_extent_mm": 3.6,
-          "diam_2p8_control_mm": 2.8
-        },
-        {
-          "strap": "A",
-          "q_z": -20,
-          "layer_z": 41.48,
-          "axis_q_x": 10.016,
-          "y_extent_mm": 3.6,
-          "diam_2p8_control_mm": 2.8
-        },
-        {
-          "strap": "A",
-          "q_z": -14,
-          "layer_z": 47.48,
-          "axis_q_x": 14.447,
-          "y_extent_mm": 3.6,
-          "diam_2p8_control_mm": 2.8
-        }
-      ],
       "islands": {
-        "layers": 605,
+        "layers": 569,
         "new_islands": 0,
         "control": {
           "removed_layers_z": [
-            49.52,
-            49.64,
-            49.76
+            31.52,
+            31.64,
+            31.76
           ],
-          "a_strap_first_layer_z": 49.88,
           "islands": [
             {
-              "layer_z": 49.88,
-              "pixels": 1258,
+              "layer_z": 31.88,
+              "pixels": 2564,
               "print_xy": [
-                144.24,
+                133.14,
                 128.0
               ],
-              "q_x": 16.24,
-              "q_z": -11.52
+              "q_x": 5.14,
+              "q_z": -29.52
             }
           ]
         }
       }
-    },
-    "hold": {
-      "lands": 2296,
-      "cg_mm": [
-        94.282,
-        -0.006,
-        15.9
-      ],
-      "weight_N": 0.5599,
-      "as_built": {
-        "mu_req_15deg": 0.084,
-        "tips_N_mu015": [
-          0.0709,
-          0.0708
-        ],
-        "nose_lateral_N_mu015": 0.115
-      },
-      "setback": {
-        "lands": 1408,
-        "mu_req_15deg": 0.121,
-        "tips_N_mu015": [
-          0.0649,
-          0.0647
-        ],
-        "nose_lateral_N_mu015": 0.1012
-      },
-      "control_abs_y_le_5": {
-        "lands": 990,
-        "mu_req_15deg": 0.188,
-        "fails": true
-      },
-      "frictionless_pitch_deg": 8.94,
-      "critical_pitch_deg_mu0.15": 19.98,
-      "roll_off_deg_mu0.15": 39.61,
-      "critical_pitch_deg_mu0.30": 32.4,
-      "roll_off_deg_mu0.30": 52.93,
-      "land_area": {
-        "F": {
-          "lands": 1288,
-          "plan_area_mm2": 77.28,
-          "pitch_mm": [
-            0.24,
-            0.25
-          ]
-        },
-        "A": {
-          "lands": 1008,
-          "plan_area_mm2": 63.0,
-          "pitch_mm": [
-            0.25,
-            0.25
-          ]
-        }
-      },
-      "nose_lateral_N_mu0.20": 0.1305,
-      "nose_lateral_N_mu0.30": 0.1646,
-      "mu_for_nose_lateral_0p12N": 0.167,
-      "sensitivity_0p12": [
-        {
-          "case": "F +0.12",
-          "seat": "ok",
-          "cg_rise_mm": 0.0804,
-          "rotation_mrad": [
-            -0.0,
-            3.08,
-            0.0
-          ],
-          "active_F": 1288,
-          "active_A": 926,
-          "mu_req_15deg": 0.084
-        },
-        {
-          "case": "A +0.12",
-          "seat": "ok",
-          "cg_rise_mm": 0.0581,
-          "rotation_mrad": [
-            0.0,
-            -3.279,
-            -0.0
-          ],
-          "active_F": 1288,
-          "active_A": 1008,
-          "mu_req_15deg": 0.084
-        },
-        {
-          "case": "port +0.12",
-          "seat": "ok",
-          "cg_rise_mm": 0.1229,
-          "rotation_mrad": [
-            -7.48,
-            -0.025,
-            0.914
-          ],
-          "active_F": 542,
-          "active_A": 315,
-          "mu_req_15deg": 0.316
-        },
-        {
-          "case": "starboard +0.12",
-          "seat": "ok",
-          "cg_rise_mm": 0.1228,
-          "rotation_mrad": [
-            7.48,
-            -0.025,
-            -0.914
-          ],
-          "active_F": 542,
-          "active_A": 315,
-          "mu_req_15deg": 0.316
-        },
-        {
-          "case": "F-port & A-starboard +0.12",
-          "seat": "ok",
-          "cg_rise_mm": 0.1152,
-          "rotation_mrad": [
-            -4.186,
-            0.119,
-            -4.383
-          ],
-          "active_F": 194,
-          "active_A": 229,
-          "mu_req_15deg": 0.148
-        },
-        {
-          "case": "F-starboard & A-port +0.12",
-          "seat": "ok",
-          "cg_rise_mm": 0.1152,
-          "rotation_mrad": [
-            4.215,
-            0.119,
-            4.382
-          ],
-          "active_F": 194,
-          "active_A": 228,
-          "mu_req_15deg": 0.148
-        }
-      ]
     }
   },
   "details": {
@@ -2082,6 +2032,383 @@
         ]
       }
     ],
+    "tail_gcode": {
+      "T2": {
+        "void_mm": {
+          "Fuselage_R": {
+            "0.1": {
+              "193.4": 0.8136714174976731,
+              "193.5": 0.8112050766127652,
+              "193.6": 0.8088133492493412,
+              "193.7": 0.8064962171739865,
+              "193.8": 0.8382606693409542,
+              "193.9": 0.883673798576794
+            },
+            "0.26": {
+              "193.4": 0.6562161141145708,
+              "193.5": 0.6598953493814363,
+              "193.6": 0.6571561520317566,
+              "193.7": 0.6611560177078886,
+              "193.8": 0.6587486718404278,
+              "193.9": 0.6642342874271989,
+              "194.0": 0.666003721220136,
+              "194.1": 0.679883661585631
+            }
+          },
+          "Fuselage_L": {
+            "0.1": {
+              "193.4": 0.8164149053641587,
+              "193.5": 0.8130717781678634,
+              "193.6": 0.809820587504344,
+              "193.7": 0.8064260947642516,
+              "193.8": 0.8335313368434285,
+              "193.9": 0.8823477598800835
+            },
+            "0.26": {
+              "193.4": 0.6572397924610591,
+              "193.5": 0.6601417368707772,
+              "193.6": 0.6578005612667042,
+              "193.7": 0.661644335153202,
+              "193.8": 0.658614865143317,
+              "193.9": 0.6625412296163127,
+              "194.0": 0.6597666518418457,
+              "194.1": 0.67830044126217
+            }
+          }
+        },
+        "rim_reach": {
+          "Fuselage_R": {
+            "0.1": {
+              "above": 193.959,
+              "below": 193.901
+            },
+            "0.26": {
+              "above": 194.058,
+              "below": 194.04
+            }
+          },
+          "Fuselage_L": {
+            "0.1": {
+              "above": 193.959,
+              "below": 193.901
+            },
+            "0.26": {
+              "above": 194.058,
+              "below": 194.04
+            }
+          }
+        },
+        "floor": {
+          "Fuselage_R": {
+            "0.1": [
+              4,
+              193.221
+            ],
+            "0.26": [
+              4,
+              193.25
+            ]
+          },
+          "Fuselage_L": {
+            "0.1": [
+              4,
+              193.221
+            ],
+            "0.26": [
+              4,
+              193.25
+            ]
+          }
+        },
+        "plane_038_report": {
+          "Fuselage_R": {
+            "193.5": 0.3659672856802132,
+            "193.8": 0.36584255624182305,
+            "194.1": 0.4120501572653019
+          },
+          "Fuselage_L": {
+            "193.5": 0.3610303497175913,
+            "193.8": 0.3655779756036708,
+            "194.1": 0.38916351174092867
+          }
+        }
+      },
+      "T4": {
+        "ends": {
+          "Fuselage_R": {
+            "2": true,
+            "4": true
+          },
+          "Fuselage_L": {
+            "2": true,
+            "4": true
+          }
+        },
+        "aft": []
+      },
+      "D1": {
+        "Fuselage_R 16.34 189.2": 0.194,
+        "Fuselage_R 16.46 189.2": 0.208,
+        "Fuselage_R 16.58 189.2": 0.211,
+        "Fuselage_R 16.7 189.2": 0.216,
+        "Fuselage_R 16.34 189.8": 0.145,
+        "Fuselage_R 16.46 189.8": 0.161,
+        "Fuselage_R 16.58 189.8": 0.211,
+        "Fuselage_R 16.7 189.8": 0.191,
+        "Fuselage_R 16.34 190.6": 0.143,
+        "Fuselage_R 16.46 190.6": 0.159,
+        "Fuselage_R 16.58 190.6": 0.277,
+        "Fuselage_R 16.7 190.6": 0.191,
+        "Fuselage_L 16.34 189.2": 0.2,
+        "Fuselage_L 16.46 189.2": 0.213,
+        "Fuselage_L 16.58 189.2": 0.216,
+        "Fuselage_L 16.7 189.2": 0.19,
+        "Fuselage_L 16.34 189.8": 0.146,
+        "Fuselage_L 16.46 189.8": 0.163,
+        "Fuselage_L 16.58 189.8": 0.169,
+        "Fuselage_L 16.7 189.8": 0.192,
+        "Fuselage_L 16.34 190.6": 0.143,
+        "Fuselage_L 16.46 190.6": 0.158,
+        "Fuselage_L 16.58 190.6": 0.171,
+        "Fuselage_L 16.7 190.6": 0.19
+      }
+    },
+    "first_layer": {
+      "objects": {
+        "Wing_R_Canoes": {
+          "first_mm2": 54.4,
+          "max_mm2": 66.6,
+          "ratio": 0.817
+        },
+        "Dowel_Aft": {
+          "first_mm2": 14.9,
+          "max_mm2": 17.1,
+          "ratio": 0.869
+        },
+        "Gear_Nose": {
+          "first_mm2": 7.7,
+          "max_mm2": 15.7,
+          "ratio": 0.49
+        },
+        "Wing_L_Canoes": {
+          "first_mm2": 54.6,
+          "max_mm2": 66.6,
+          "ratio": 0.82
+        },
+        "Engine_R_Out": {
+          "first_mm2": 10.3,
+          "max_mm2": 15.4,
+          "ratio": 0.671
+        },
+        "Gear_L_Wing": {
+          "first_mm2": 34.3,
+          "max_mm2": 44.0,
+          "ratio": 0.78
+        },
+        "Engine_R_Out_Fan": {
+          "first_mm2": 17.7,
+          "max_mm2": 19.9,
+          "ratio": 0.89
+        },
+        "Stand": {
+          "first_mm2": 7759.6,
+          "max_mm2": 7759.6,
+          "ratio": 1.0
+        },
+        "Engine_R_In_Fan": {
+          "first_mm2": 17.7,
+          "max_mm2": 19.9,
+          "ratio": 0.891
+        },
+        "Dowel_Front": {
+          "first_mm2": 14.9,
+          "max_mm2": 17.1,
+          "ratio": 0.869
+        },
+        "Fuselage_L": {
+          "first_mm2": 4148.1,
+          "max_mm2": 4148.1,
+          "ratio": 1.0
+        },
+        "Wing_R": {
+          "first_mm2": 1288.1,
+          "max_mm2": 1493.1,
+          "ratio": 0.863
+        },
+        "Fuselage_R": {
+          "first_mm2": 4148.6,
+          "max_mm2": 4148.6,
+          "ratio": 1.0
+        },
+        "Engine_L_In_Fan": {
+          "first_mm2": 17.7,
+          "max_mm2": 19.9,
+          "ratio": 0.89
+        },
+        "Gear_R_Body": {
+          "first_mm2": 17.3,
+          "max_mm2": 24.8,
+          "ratio": 0.695
+        },
+        "Wing_L": {
+          "first_mm2": 1290.2,
+          "max_mm2": 1493.6,
+          "ratio": 0.864
+        },
+        "Engine_L_Out_Fan": {
+          "first_mm2": 17.7,
+          "max_mm2": 19.9,
+          "ratio": 0.89
+        },
+        "Gear_R_Wing": {
+          "first_mm2": 34.4,
+          "max_mm2": 43.7,
+          "ratio": 0.788
+        },
+        "Engine_L_Out": {
+          "first_mm2": 10.3,
+          "max_mm2": 15.4,
+          "ratio": 0.667
+        },
+        "Dowel_Middle": {
+          "first_mm2": 14.9,
+          "max_mm2": 17.1,
+          "ratio": 0.869
+        },
+        "Gear_L_Body": {
+          "first_mm2": 17.3,
+          "max_mm2": 24.8,
+          "ratio": 0.696
+        },
+        "Engine_R_In": {
+          "first_mm2": 10.3,
+          "max_mm2": 15.4,
+          "ratio": 0.672
+        },
+        "Engine_L_In": {
+          "first_mm2": 10.3,
+          "max_mm2": 15.4,
+          "ratio": 0.669
+        }
+      },
+      "float_baseline": {
+        "Wing_R_Canoes": {
+          "first_mm2": 54.4,
+          "max_mm2": 66.6,
+          "ratio": 0.817
+        },
+        "Dowel_Aft": {
+          "first_mm2": 14.9,
+          "max_mm2": 17.1,
+          "ratio": 0.869
+        },
+        "Gear_Nose": {
+          "first_mm2": 7.7,
+          "max_mm2": 15.7,
+          "ratio": 0.49
+        },
+        "Wing_L_Canoes": {
+          "first_mm2": 54.6,
+          "max_mm2": 66.6,
+          "ratio": 0.82
+        },
+        "Engine_R_Out": {
+          "first_mm2": 10.3,
+          "max_mm2": 15.4,
+          "ratio": 0.671
+        },
+        "Gear_L_Wing": {
+          "first_mm2": 34.3,
+          "max_mm2": 44.0,
+          "ratio": 0.78
+        },
+        "Engine_R_Out_Fan": {
+          "first_mm2": 17.7,
+          "max_mm2": 19.9,
+          "ratio": 0.89
+        },
+        "Stand": {
+          "first_mm2": 9684.3,
+          "max_mm2": 9684.3,
+          "ratio": 1.0
+        },
+        "Engine_R_In_Fan": {
+          "first_mm2": 17.7,
+          "max_mm2": 19.9,
+          "ratio": 0.891
+        },
+        "Dowel_Front": {
+          "first_mm2": 14.9,
+          "max_mm2": 17.1,
+          "ratio": 0.869
+        },
+        "Fuselage_L": {
+          "first_mm2": 4181.3,
+          "max_mm2": 4181.3,
+          "ratio": 1.0
+        },
+        "Wing_R": {
+          "first_mm2": 2.3,
+          "max_mm2": 1493.7,
+          "ratio": 0.002
+        },
+        "Fuselage_R": {
+          "first_mm2": 4182.2,
+          "max_mm2": 4182.2,
+          "ratio": 1.0
+        },
+        "Engine_L_In_Fan": {
+          "first_mm2": 17.7,
+          "max_mm2": 19.9,
+          "ratio": 0.89
+        },
+        "Gear_R_Body": {
+          "first_mm2": 17.3,
+          "max_mm2": 24.8,
+          "ratio": 0.695
+        },
+        "Wing_L": {
+          "first_mm2": 2.3,
+          "max_mm2": 1493.9,
+          "ratio": 0.002
+        },
+        "Engine_L_Out_Fan": {
+          "first_mm2": 17.7,
+          "max_mm2": 19.9,
+          "ratio": 0.89
+        },
+        "Gear_R_Wing": {
+          "first_mm2": 34.4,
+          "max_mm2": 43.7,
+          "ratio": 0.788
+        },
+        "Engine_L_Out": {
+          "first_mm2": 10.3,
+          "max_mm2": 15.4,
+          "ratio": 0.667
+        },
+        "Dowel_Middle": {
+          "first_mm2": 14.9,
+          "max_mm2": 17.1,
+          "ratio": 0.869
+        },
+        "Gear_L_Body": {
+          "first_mm2": 17.3,
+          "max_mm2": 24.8,
+          "ratio": 0.696
+        },
+        "Engine_R_In": {
+          "first_mm2": 10.3,
+          "max_mm2": 15.4,
+          "ratio": 0.672
+        },
+        "Engine_L_In": {
+          "first_mm2": 10.3,
+          "max_mm2": 15.4,
+          "ratio": 0.669
+        }
+      }
+    },
     "hubs": {
       "Gear_Nose": [
         12,
@@ -2588,8 +2915,8 @@
       {
         "feature": "Door outline",
         "group": "Fuselage_L",
-        "probes": 11,
-        "with_walls": 11
+        "probes": 10,
+        "with_walls": 10
       },
       {
         "feature": "Door outline",
@@ -2626,18 +2953,6 @@
         "group": "Fuselage_L",
         "probes": 22,
         "with_walls": 22
-      },
-      {
-        "feature": "Tail cone joint",
-        "group": "Fuselage_L",
-        "probes": 6,
-        "with_walls": 6
-      },
-      {
-        "feature": "Tail cone joint",
-        "group": "Fuselage_R",
-        "probes": 6,
-        "with_walls": 6
       }
     ]
   }

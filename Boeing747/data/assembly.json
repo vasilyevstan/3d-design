@@ -152,6 +152,13 @@
       "max_step_mm": 0.12,
       "last_gap_mm": 0.035,
       "nearby_poses_checked": 43
+    },
+    {
+      "group": "Stand",
+      "travel_mm": 12,
+      "max_step_mm": 0.12,
+      "last_gap_mm": 0.035,
+      "nearby_poses_checked": 101
     }
   ],
   "combined_fit_sections": [
@@ -324,267 +331,336 @@
       "probes": 27,
       "nominal_engagement_mm": 2.5,
       "depth_spare_mm": 0.33
+    },
+    {
+      "part": "Stand",
+      "residual_side_allowance_mm": [
+        0.04,
+        0.04
+      ],
+      "probes": 24,
+      "nominal_engagement_mm": 7.0,
+      "depth_spare_mm": 0.0
     }
   ],
   "stand_to_hardware_mm": {
-    "Wing_L_Canoes": 12.089,
-    "Wing_R_Canoes": 12.089,
-    "Engine_L_In": 14.283,
-    "Engine_L_In_Fan": 16.448,
-    "Engine_L_Out": 41.928,
-    "Engine_L_Out_Fan": 43.401,
-    "Wing_L": 1.61,
-    "Engine_R_In": 14.283,
-    "Engine_R_In_Fan": 16.448,
-    "Engine_R_Out": 41.928,
-    "Engine_R_Out_Fan": 43.405,
-    "Wing_R": 1.61,
-    "Gear_Nose": 53.12,
-    "Gear_L_Wing": 4.43,
-    "Gear_L_Body": 12.4,
-    "Gear_R_Wing": 4.43,
-    "Gear_R_Body": 12.396
+    "Wing_L_Canoes": 17.119,
+    "Wing_R_Canoes": 17.119,
+    "Engine_L_In": 32.048,
+    "Engine_L_In_Fan": 38.713,
+    "Engine_L_Out": 54.723,
+    "Engine_L_Out_Fan": 55.847,
+    "Wing_L": 15.127,
+    "Engine_R_In": 32.048,
+    "Engine_R_In_Fan": 38.713,
+    "Engine_R_Out": 54.723,
+    "Engine_R_Out_Fan": 55.847,
+    "Wing_R": 15.127,
+    "Gear_Nose": 70.39,
+    "Gear_L_Wing": 12.439,
+    "Gear_L_Body": 0.955,
+    "Gear_R_Wing": 12.439,
+    "Gear_R_Body": 0.955
   },
   "stand_gates": {
-    "G10a": {
+    "S8_mesh": {
       "components": 1,
       "non_two_face_edges": 0,
-      "min_face_area_mm2": 2.642582987686571e-10,
+      "min_face_area_mm2": 0.007918009297995994,
       "zero_area_faces": 0
     },
-    "G6a": {
-      "max_overhang_deg": 45.57,
+    "S4": {
+      "max_overhang_deg": 31.91,
       "at_print_xyz": [
-        114.4,
-        0.71,
-        -30.32
+        100.78,
+        0.12,
+        -55.43
       ],
       "control_ledge_deg": 90.0,
       "control_failed": true
     },
-    "G2": {
-      "lands": 2296,
-      "witness": {
-        "feather": 516,
-        "margin": 566,
-        "seam": 287,
-        "wall": 70
+    "S3": {
+      "neck_belly_mm": 0.619,
+      "hardware_mm": 0.955,
+      "hardware_nearest": "Gear_L_Body",
+      "socket_dowel_mm": 5.0,
+      "socket_wells_mm": 1.907,
+      "per_group": {
+        "Wing_L_Canoes": 17.119,
+        "Wing_R_Canoes": 17.119,
+        "Engine_L_In": 32.048,
+        "Engine_L_In_Fan": 38.713,
+        "Engine_L_Out": 54.723,
+        "Engine_L_Out_Fan": 55.847,
+        "Wing_L": 15.127,
+        "Engine_R_In": 32.048,
+        "Engine_R_In_Fan": 38.713,
+        "Engine_R_Out": 54.723,
+        "Engine_R_Out_Fan": 55.847,
+        "Wing_R": 15.127,
+        "Gear_Nose": 70.39,
+        "Gear_L_Wing": 12.439,
+        "Gear_L_Body": 0.955,
+        "Gear_R_Wing": 12.439,
+        "Gear_R_Body": 0.955
       },
-      "signed_mm": {
-        "land": [
-          -0.0022,
-          0.0027
-        ],
-        "feather": [
-          0.0685,
-          0.1249
-        ],
-        "margin": [
-          0.1047,
-          0.4941
-        ],
-        "seam": [
-          0.3494,
-          0.35
-        ],
-        "wall": [
-          0.1751,
-          0.4552
-        ]
-      },
-      "min_stand_vertex_mm": -0.0022,
-      "control_proud_patch": {
-        "vertices": 16,
-        "penetration_mm": -0.2987,
+      "control_neck_54": {
+        "hardware_mm": 0.457,
+        "nearest": "Gear_R_Body",
         "failed": true
       },
-      "control_flat_deck": {
-        "failed": true,
-        "fails": [
-          "land",
-          "feather",
-          "margin",
-          "seam",
-          "wall",
-          "penetration"
-        ]
-      }
-    },
-    "G1": {
-      "stand_joint": false,
-      "lift_mm": 0.1,
-      "overlap": [],
-      "contained": 0,
-      "control_peg": {
-        "overlaps": [
-          "Fuselage_L",
-          "Fuselage_R"
-        ],
-        "failed": true
-      },
-      "belly": {
-        "first_hit_max_z": 5.737,
-        "second_difference_max": 0.0037,
-        "worst_at": [
-          101.0,
-          -2.25
-        ],
-        "ok": true
-      },
-      "control_c17_belly": {
-        "first_hit_max_z": 12.623,
-        "second_difference_max": 6.84,
-        "worst_at": [
-          95.0,
-          0.25
-        ],
-        "ok": false,
+      "control_untrimmed": {
+        "belly_mm": 0.0,
+        "interference": true,
         "failed": true
       }
     },
-    "G5": {
-      "stand_to_hardware_mm": {
-        "Wing_L_Canoes": 12.089,
-        "Wing_R_Canoes": 12.089,
-        "Engine_L_In": 14.283,
-        "Engine_L_In_Fan": 16.448,
-        "Engine_L_Out": 41.928,
-        "Engine_L_Out_Fan": 43.401,
-        "Wing_L": 1.61,
-        "Engine_R_In": 14.283,
-        "Engine_R_In_Fan": 16.448,
-        "Engine_R_Out": 41.928,
-        "Engine_R_Out_Fan": 43.405,
-        "Wing_R": 1.61,
-        "Gear_Nose": 53.12,
-        "Gear_L_Wing": 4.43,
-        "Gear_L_Body": 12.4,
-        "Gear_R_Wing": 4.43,
-        "Gear_R_Body": 12.396
-      }
-    },
-    "G4": {
-      "paths": [
-        {
-          "path": "up",
-          "hardware_min_mm": 1.126,
-          "skin_margin_min_mm": 0.045,
-          "stop_t": 13.0,
-          "fail": null,
-          "hardware_min_t": 0.0,
-          "hardware_nearest": "Wing_R",
-          "hardware_min_first_2mm": 1.126
+    "S2": {
+      "free_tilt_deg": {
+        "+qx": 2.0,
+        "-qx": 2.0,
+        "+qy": 2.0,
+        "-qy": 2.0
+      },
+      "lift_off_d10_mm": 5.3,
+      "lift_off_d10_fuselage_only_mm": 4.8,
+      "sweep_hardware_min_mm": 0.955,
+      "sweep_outside_socket_min_mm": 0.224,
+      "peg_tip_to_roof_mm": -0.0,
+      "tilt_seat_withdrawn_mm": 0.1,
+      "control_2mm_peg": {
+        "free_tilt_deg": {
+          "+qx": 8.2,
+          "-qx": 8.2,
+          "+qy": 8.4,
+          "-qy": 8.4
         },
-        {
-          "path": "aft10",
-          "hardware_min_mm": 1.126,
-          "skin_margin_min_mm": 0.044,
-          "stop_t": 12.75,
-          "fail": null,
-          "hardware_min_t": 0.0,
-          "hardware_nearest": "Wing_R",
-          "hardware_min_first_2mm": 1.126
+        "lift_off_d10_mm": 0.4,
+        "failed": true
+      },
+      "off_axis_d12": {
+        "+qx": {
+          "overlap": false,
+          "hardware_mm": 0.921
         },
-        {
-          "path": "port10",
-          "hardware_min_mm": 1.126,
-          "skin_margin_min_mm": 0.033,
-          "stop_t": 13.25,
-          "fail": null,
-          "hardware_min_t": 0.0,
-          "hardware_nearest": "Wing_R",
-          "hardware_min_first_2mm": 1.126
+        "-qx": {
+          "overlap": false,
+          "hardware_mm": 0.921
         },
-        {
-          "path": "stbd10",
-          "hardware_min_mm": 1.126,
-          "skin_margin_min_mm": 0.032,
-          "stop_t": 13.25,
-          "fail": null,
-          "hardware_min_t": 0.0,
-          "hardware_nearest": "Wing_R",
-          "hardware_min_first_2mm": 1.126
+        "+qy": {
+          "overlap": false,
+          "hardware_mm": 2.0
         },
-        {
-          "path": "up12-nose10",
-          "hardware_min_mm": 1.126,
-          "skin_margin_min_mm": 0.045,
-          "stop_t": 13.25,
-          "fail": null,
-          "hardware_min_t": 0.0,
-          "hardware_nearest": "Wing_R",
-          "hardware_min_first_2mm": 1.126
-        },
-        {
-          "path": "up from x+0.30",
-          "hardware_min_mm": 1.126,
-          "skin_margin_min_mm": null,
-          "stop_t": 13.0,
-          "fail": null,
-          "hardware_min_t": 0.0,
-          "hardware_nearest": "Wing_R",
-          "hardware_min_first_2mm": 1.126
-        },
-        {
-          "path": "up from x-0.30",
-          "hardware_min_mm": 1.052,
-          "skin_margin_min_mm": null,
-          "stop_t": 13.0,
-          "fail": null,
-          "hardware_min_t": 11.0,
-          "hardware_nearest": "Gear_R_Wing",
-          "hardware_min_first_2mm": 1.126
-        },
-        {
-          "path": "up from y+0.30",
-          "hardware_min_mm": 1.009,
-          "skin_margin_min_mm": null,
-          "stop_t": 13.0,
-          "fail": null,
-          "hardware_min_t": 0.0,
-          "hardware_nearest": "Wing_L",
-          "hardware_min_first_2mm": 1.009
-        },
-        {
-          "path": "up from y-0.30",
-          "hardware_min_mm": 1.009,
-          "skin_margin_min_mm": null,
-          "stop_t": 13.0,
-          "fail": null,
-          "hardware_min_t": 0.0,
-          "hardware_nearest": "Wing_R",
-          "hardware_min_first_2mm": 1.009
+        "-qy": {
+          "overlap": false,
+          "hardware_mm": 2.0
         }
-      ],
-      "nose10_from_seat_report": {
-        "path": "nose10 from seat (report)",
-        "hardware_min_mm": 0.0,
-        "skin_margin_min_mm": null,
-        "stop_t": 14.0,
-        "fail": {
-          "t": 7.75,
-          "why": [
-            "hardware Gear_L_Wing 0.780 at t 7.75"
-          ]
-        },
-        "hardware_min_t": 12.15,
-        "hardware_nearest": "Gear_R_Wing",
-        "hardware_min_first_2mm": 1.126
       },
-      "control_plate": {
-        "tyre_top": [
-          94.82,
-          3.52,
-          3.53
-        ],
-        "static_mm": 1.0,
-        "fail": {
-          "t": 0.25,
-          "why": [
-            "hardware Gear_R_Body 0.759 at t 0.25"
-          ]
+      "off_axis_control_d2": {
+        "+qx": {
+          "overlap": true,
+          "hardware_mm": 0.0
         },
-        "failed": true
+        "-qx": {
+          "overlap": true,
+          "hardware_mm": 0.0
+        },
+        "+qy": {
+          "overlap": true,
+          "hardware_mm": 1.045
+        },
+        "-qy": {
+          "overlap": true,
+          "hardware_mm": 0.92
+        }
+      }
+    },
+    "S9": {
+      "head-on": {
+        "stand_phases_full_core_width": [
+          [
+            2.299,
+            4.396,
+            4.875
+          ],
+          [
+            2.295,
+            4.387,
+            4.875
+          ]
+        ],
+        "analytic_width_mm": 4.851,
+        "analytic_q_z": -11.95,
+        "control_d86": [
+          [
+            3.405,
+            6.511,
+            8.625
+          ],
+          [
+            3.389,
+            6.478,
+            8.625
+          ]
+        ],
+        "control_d6_untapered": [
+          [
+            2.176,
+            4.16,
+            6.0
+          ],
+          [
+            2.168,
+            4.143,
+            6.0
+          ]
+        ],
+        "control_none": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "camera-stbd": {
+        "stand_phases_full_core_width": [
+          [
+            2.025,
+            4.509,
+            5.25
+          ],
+          [
+            2.02,
+            4.493,
+            5.25
+          ]
+        ],
+        "analytic_width_mm": 5.243,
+        "analytic_q_z": -25.9,
+        "control_d86": [
+          [
+            3.291,
+            7.326,
+            8.75
+          ],
+          [
+            3.302,
+            7.346,
+            8.75
+          ]
+        ],
+        "control_d6_untapered": [
+          [
+            2.075,
+            4.619,
+            6.125
+          ],
+          [
+            2.069,
+            4.604,
+            6.125
+          ]
+        ],
+        "control_none": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "camera-port": {
+        "stand_phases_full_core_width": [
+          [
+            2.022,
+            4.498,
+            5.25
+          ],
+          [
+            2.032,
+            4.522,
+            5.25
+          ]
+        ],
+        "analytic_width_mm": 5.243,
+        "analytic_q_z": -25.9,
+        "control_d86": [
+          [
+            3.292,
+            7.324,
+            8.75
+          ],
+          [
+            3.287,
+            7.316,
+            8.75
+          ]
+        ],
+        "control_d6_untapered": [
+          [
+            2.073,
+            4.611,
+            6.125
+          ],
+          [
+            2.086,
+            4.642,
+            6.125
+          ]
+        ],
+        "control_none": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      }
+    }
+  },
+  "pylon_pads": {
+    "gaps": {
+      "Engine_L_Out": {
+        "samples": 120,
+        "min_mm": 0.08,
+        "max_mm": 0.104,
+        "share_le_015": 1.0
+      },
+      "Engine_R_Out": {
+        "samples": 120,
+        "min_mm": 0.08,
+        "max_mm": 0.104,
+        "share_le_015": 1.0
+      }
+    },
+    "control_engine_up_010": {
+      "Engine_L_Out": {
+        "samples": 120,
+        "min_mm": -0.02,
+        "max_mm": 0.004,
+        "share_le_015": 1.0
+      },
+      "Engine_R_Out": {
+        "samples": 120,
+        "min_mm": -0.02,
+        "max_mm": 0.004,
+        "share_le_015": 1.0
       }
     }
   },

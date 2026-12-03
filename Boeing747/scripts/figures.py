@@ -75,6 +75,13 @@ if (views/"gear-mechanism-body.png").exists():
     panels("gear-mechanism",(("gear-mechanism-body","Body gear: torque-link knee pin boss"),
                              ("gear-mechanism-wing","Wing gear: torque-link knee pin boss"),
                              ("gear-mechanism-nose","Nose leg: steering-collar lugs")))
-if (views/"stand-cradle-fwd.png").exists():
-    panels("stand-cradle",(("stand-cradle-fwd","Forward strap under the belly and wing-body fairing"),
-                           ("stand-cradle-aft","Aft strap under the fairing closure")))
+if (views/"stand-front-head.png").exists():
+    panels("stand-front",(("stand-front-head","Head-on: the swan-neck leg behind the nose"),
+                          ("stand-front-port","Front-low, port camera"),
+                          ("stand-front-stbd","Front-low, starboard camera")))
+if (views/"tail-side.png").exists():
+    panels("tail-cone",(("tail-side","Tail cone, side"),("tail-rear34","Rear three-quarter"),
+                        ("tail-rear","APU exhaust bore"),("tail-below34","From below")))
+if (views/"before-front-low.png").exists():
+    panels("before-after",(("before-front-low","c18: cradle"),("after-front-low","c19: keyed peg, swan-neck leg"),
+                           ("before-tail-rear34","c18: tail cone"),("after-tail-rear34","c19: tail cone")))

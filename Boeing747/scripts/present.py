@@ -98,6 +98,23 @@ def shot(name,target,eye,width,aspect=(1200,820),up=None):
 
 pose(takeoff)
 centre,size=bounds()
+# c18 vs c19 comparison: one camera for both builds (c18 rendered with --before
+# from its own saved blend, after this run has written the cameras).
+compare={"front-low":[True,list(centre),(-1,-.25,-.18),max(size.y,size.z)*1.1,(1300,900)],
+         "tail-rear34":[False,(188,0,19),(1,-.8,.25),32,(1200,820)]}
+if "--before" in sys.argv:
+    compare=json.loads((out/"before-after.json").read_text())
+(out/"before-after.json").write_text(json.dumps(compare))
+for name,(posed,t,e,w,a) in compare.items():
+    pose(takeoff if posed else level)
+    if stand:
+        stand.hide_render=not posed
+    shot(("before-" if "--before" in sys.argv else "after-")+name,t,e,w,a)
+if stand:
+    stand.hide_render=False
+if "--before" in sys.argv:
+    sys.exit(0)
+pose(takeoff)
 hero=(centre,(-1.28,-1.7,.5),max(size.x,size.z*1.45)*1.12)
 shot("assembled",*hero)
 s.render.filepath="//views/assembled.png"
@@ -134,12 +151,31 @@ if "--draft" not in sys.argv:
     for col in hidden:
         col.hide_render=False
     shot("gear-mechanism-nose",(21.9,0,5.2),(-.85,0,-.53),8,(820,820))
+    # Tail cone: APU exhaust bore and the converging band ends (level, no stand).
+    shot("tail-side",(188,0,19),(0,-1,0),32)
+    shot("tail-rear34",(188,0,19),(1,-.8,.25),32)
+    shot("tail-rear",(194,0,19.7),(1,0,0),16,(820,820))
+    shot("tail-below34",(188,0,18),(.6,-.6,-.55),32)
     if stand:
         stand.hide_render=False
-        # Cradle close-ups at the seat: forward and aft straps hugging the skin.
-        shot("stand-cradle-fwd",(78.5,0,2),(-.55,-.70,-.45),45,(960,820))
-        shot("stand-cradle-aft",(117,0,3),(.55,-.70,-.45),40,(960,820))
         pose(takeoff)
+        # Head-on and the two S9 occlusion cameras (camera = -ray direction).
+        c,z=bounds()
+        for name,eye in (("stand-front-head",(-1,0,0)),("stand-front-port",(-1,-.25,-.18)),
+                         ("stand-front-stbd",(-1,.25,-.18))):
+            shot(name,c,eye,max(z.y,z.z)*1.1,(1300,900))
+        shot("stand-side",c,(0,-1,0),max(z.x,z.z)*1.05,(1400,900))
+        # The aircraft lifted 10 mm up the peg axis, showing the key and socket.
+        lift=Vector((-math.sin(math.radians(info["pitch_deg"])),0,math.cos(math.radians(info["pitch_deg"]))))*10
+        for col in s.collection.children:
+            if col!=stand:
+                for obj in col.objects:
+                    obj.location+=lift
+        shot("stand-peg",takeoff@(Vector(info["pivot"])+lift/2),(-.5,-1.2,-.1),30,(960,820))
+        for col in s.collection.children:
+            if col!=stand:
+                for obj in col.objects:
+                    obj.location-=lift
         shot("takeoff-stand",takeoff@Vector((97.6,0,3)),(-.5,-1.2,-.22),56)
         c,z=bounds()
         shot("takeoff-stand-full",c,(-.5,-1.2,-.22),222)
@@ -217,7 +253,7 @@ if "--draft" not in sys.argv:
     for col in s.collection.children:
         n=col.name
         if n=="Stand":
-            # Lowered clear below the cradle, straight down.
+            # Lowered clear below the belly, straight down off the peg.
             d=(0,0,-30)
         elif n.startswith(("Wing_","Engine_","Gear_")):
             sg=-1 if "_L" in n else 1 if "_R" in n else 0

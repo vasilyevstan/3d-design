@@ -129,8 +129,30 @@ stations = [(0,.12,15.95,16.18,0),(.5,1.55,14.95,17.4,0),(2,3.35,13.3,18.9,0),
             (23,8.65,7.8,24.2,3.30),(32,9.05,7.15,24.65,3.00),(46,9.1985,6.55,24.8,2.25),
             (54,9.1985,6.25,24.8,1.60),(62,9.1985,6.05,24.8,.80),(69,9.1985,6,24.8,0),
             (121,9.1985,6,24.8,0),(139,9.05,6.8,24.8,0),(153,8.2,8.55,24.6,0),
-            (169,5.85,11.8,24.15,0),(183,2.95,15.15,23.1,0),(191,1.35,17.5,21.5,0),
-            (194.25,.4,19.1,20.25,0)]
+            (169,5.85,11.8,24.15,0),(183,2.95,15.15,23.1,0),(191,1.45,17.8,21.3,0),
+            (194.25,1.05,18.65,20.75,0)]
+
+
+def cone_check(nodes):
+    # Gate T1: the cone runs straight from x 185 to a round 1.7 mm end face and the
+    # crown stays 0.3 above the fin datum (z 20.0) where the fin root sits.
+    prof = lambda x: [surface_at(nodes, x, c) for c in (1,2,3)]
+    A, B = prof(185), prof(194.25)
+    dev = max(abs(p-(a+(b-a)*(x-185)/9.25)) for x in (185+.25*i for i in range(1,37))
+              for p,a,b in zip(prof(x),A,B))
+    return dev, min(2*B[0], B[2]-B[1]), min(prof(186+.25*i)[2]-20 for i in range(21))
+
+
+def cone_ok(nodes):
+    dev, end, buried = cone_check(nodes)
+    return dev <= .2 and end >= 1.5 and buried >= .3
+
+
+c18_cone = stations[:-2]+[(191,1.35,17.5,21.5,0),(194.25,.4,19.1,20.25,0)]
+print("T1 cone dev %.4f, end %.2f, buried %.2f (control c18 %.3f / %.2f)"%(cone_check(stations)+cone_check(c18_cone)[:2]))
+assert cone_ok(stations), f"T1 cone fairness/end/fin depth {cone_check(stations)}"
+assert not cone_ok(c18_cone) and cone_check(c18_cone)[0] > .2 and cone_check(c18_cone)[1] < 1.5, cone_check(c18_cone)
+assert not cone_ok(stations[:-2]+[(191,1.45,17.8,20.2,0),stations[-1]]), "T1 buried-depth control"
 
 
 # Classic short upper deck: crown 27.69 at x 28.7, 2.89 above the main crown
@@ -423,6 +445,27 @@ def rows_at(rows,s,k):
     return a[k]+(s-a[0])/(b[0]-a[0])*(b[k]-a[k])
 
 
+def elevator_split(sign,x_end):
+    le,te,base,th=[rows_at(tail_data,16.5,k) for k in (1,2,3,4)]
+    n=round((x_end-188.35)/.1)
+    return [(Vector((x,sign*16.5,base+th*lerp(UPPER,(x-le)/(te-le)))),.22)
+            for x in (188.35+(x_end-188.35)*i/n for i in range(n+1))]
+
+
+def split_residual(x_end):
+    # Gate D1: stab left under the 0.22 split groove over its 0.48 width.
+    res=[]
+    for p,_ in elevator_split(1,x_end):
+        for y in (16.26,16.5,16.74):
+            le,te,th=[rows_at(tail_data,y,k) for k in (1,2,4)]
+            res.append(th*lerp(UPPER,(p.x-le)/(te-le))-.22)
+    return min(res)
+
+
+assert split_residual(191.2)>=.6 and split_residual(191.58)<.6, (split_residual(191.2),split_residual(191.58))
+print(f"D1-mesh: elevator split residual {split_residual(191.2):.4f} (control x_end 191.58 {split_residual(191.58):.4f})")
+
+
 if not draft:
     # Elevator hinge lines (upper and flat lower face), rudder hinge line on both
     # fin faces and the upper/lower rudder split. Lines stop where the remaining
@@ -441,6 +484,8 @@ if not draft:
                 h=th*lerp(UPPER,.7)
                 samples.append((Vector((le+.7*(te-le),sign*y,base+(h if up>0 else 0))),min(.3,(h-.6)/2)))
             tail_groove("Elevator hinge",samples,Vector((0,0,up)))
+        # Inboard/outboard elevator split at |y| 16.5, stopped where 0.6 of stab remains.
+        tail_groove("Elevator split",elevator_split(sign,191.2),Vector((0,0,1)))
         for path in ([(24.5+28.5*i/56,.7) for i in range(57)],[(38.5,.7+.25*i/12) for i in range(13)]):
             samples=[]
             for z,f in path:
@@ -495,6 +540,17 @@ cowl_line=[(0,3.06),(.1,3.22),(.8,3.42),(2.2,3.53),(4.4,3.57),(6.0,3.55),(7.4,3.
 core_line=[(9.6,2.56),(10.6,2.5),(11.6,2.42),(12.6,2.3),(13.6,2.14)]
 nacelle_line=[(3.4,2.68),(.38,2.70),(.1,2.74),(0,2.84)]+cowl_line+core_line+ \
              [(13.6,1.5),(14.2,1.35),(15.0,1.08),(15.8,.72),(16.4,.32)]
+fairing_c18={}
+
+
+def land_area(obj,rot):
+    m=rot.to_3x3()
+    vs=[m@v.co for v in obj.data.vertices]
+    z0=min(v.z for v in vs)
+    return sum(p.area for p in obj.data.polygons
+               if (m@p.normal).z<=-.98 and max(vs[i].z for i in p.vertices)<=z0+.03)
+
+
 for sign, side in ((-1,"L"),(1,"R")):
     wing=members["Wing_"+side]
     for label, y, lip, z, bottom in (("In",34.247,67.1,7.65,13.0),("Out",60.286,91.7,9.45,14.84)):
@@ -507,17 +563,27 @@ for sign, side in ((-1,"L"),(1,"R")):
             if xx>keyx+.3:
                 return 1.05-.5*(min(xx,x1)-keyx-.3)/2.25
             return .2+.85*s*s*(3-2*s)
+        pad=None
         if label=="Out":
-            # Mounting fairing shaped to the pylon: a 0.35 mm rim outside the
-            # 0.22 mm seat clearance, tapering aft of the pylon trailing edge.
-            b0,rows=bottom,[]
+            # Mounting fairing shaped to the pylon (0.35 mm rim outside the 0.22
+            # seat clearance), carried by the engine as a pad 0.08 under the bare
+            # lower land so the wing's land stays its lowest print face (W1).
+            b0,rows,c18_rows=bottom,[],[]
+            wt0=tree(wing)
+            k=math.tan(math.radians(4.04))
+            hw_at=lambda xx:pylon_hw(xx)+.57 if xx<=x1 else \
+                pylon_hw(x1)+.57+(.6-pylon_hw(x1)-.57)*(xx-x1)/(keyx+4.8-x1)
+            zlo_at=lambda xx:b0-.66+1.06*max(0,(keyx-3.1-xx)/1.9,(xx-keyx-3.1)/1.7)
             for i in range(41):
+                xx=keyx-3.745+7.422*i/40
+                zhi=underside(wt0,[xx],[y],z)-.08
+                rows.append(rounded_section(xx,y,hw_at(xx),min(zlo_at(xx),zhi-.42),zhi))
                 xx=keyx-5+9.8*i/40
-                zlo=b0-.66+1.06*max(0,(keyx-3.1-xx)/1.9,(xx-keyx-3.1)/1.7)
-                hw=pylon_hw(xx)+.57 if xx<=x1 else \
-                    pylon_hw(x1)+.57+(.6-pylon_hw(x1)-.57)*(xx-x1)/(keyx+4.8-x1)
-                rows.append(rounded_section(xx,y,hw,min(zlo,b0+.28),b0+.4))
-            union(wing,loft("Pylon mounting fairing",rows))
+                c18_rows.append(rounded_section(xx,y,hw_at(xx),min(zlo_at(xx),b0+.28),b0+.4))
+            fairing_c18[side]=c18_rows
+            pad=loft("Pylon mounting fairing",rows)
+            for v in pad.data.vertices:
+                v.co.z+=(abs(v.co.y)-60.286)*k
             bottom-=.65
         top=bottom+.18
         nac=radial("Nacelle",y,z,[(lip+t,r) for t,r in nacelle_line])
@@ -561,6 +627,8 @@ for sign, side in ((-1,"L"),(1,"R")):
         for part,_,_ in trims:
             boolean(part,pylon,'DIFFERENCE',True)
         union(nac,pylon)
+        if pad:
+            union(nac,pad)
         # Mate on the flat lower wing land; the head projects into the wing.
         # A 45-degree front face keeps the head printable without supports.
         union(nac,panel("pylon key",[(keyx-1.8,bottom-.3),(keyx+1.8,bottom-.3),(keyx+1.8,bottom+1.42),
@@ -613,6 +681,15 @@ for sign, side in ((-1,"L"),(1,"R")):
         joints.append(dict(part=group+"_Fan",host=group,axis=[-1,0,0],travel=4.0,key=[4.96,4.96],
                            opening=[5.36,5.36],depth=3.4,engage=.5,center=[lip+3.15,y,z],
                            round=True,floor_stop=True))
+    # Gate W1: the lower land is the wing's lowest print face (c18 floated it on the fairing).
+    rot=rotation("X",4.04 if side=="L" else -4.04)
+    area=land_area(wing,rot)
+    ctl=clone(wing)
+    union(ctl,loft("c18 fairing",fairing_c18[side]))
+    area_c18=land_area(ctl,rot)
+    remove(ctl)
+    print(f"W1-mesh Wing_{side}: first-layer land {area:.1f} mm2 (control c18 fairing {area_c18:.1f} mm2)")
+    assert area>=800 and area_c18<5, (area,area_c18)
     add("Wing_"+side,wing,3)
 
 
@@ -866,26 +943,74 @@ for sign, side in ((-1,"L"),(1,"R")):
     main_gear("Gear_"+side+"_Wing",88.2,sign*15.567,11.75)
     main_gear("Gear_"+side+"_Body",96.9,sign*5.435,7.9)
 
-# Display stand: the aircraft climbs out 15 deg nose-up with the gear down,
-# carried by a cradle that nothing enters. A Ø6 post on a thin ellipse (after
-# Margaret's) ends in a 45-degree cone at node N; two straight Ø3.6 arms run
-# from N to a forward strap under the belly and wing-body fairing and an aft
-# strap under the fairing closure. Each strap is a heightfield whose bearing
-# lands follow the skin exactly; every other vertex is relieved by a ball
-# erosion of its class radius. The aircraft is lifted straight up off it.
+# Display stand: the aircraft climbs out 15 deg nose-up with the gear down on a
+# keyed peg in a belly socket (pivot on the faired belly centreline, z 5.4,
+# deposited CG on the peg axis). The leg is a tapered swan neck in the post
+# frame q (z = world up): Ø6 root 16 mm aft on a 4 mm fillet, S-curving forward
+# to a vertical Ø4.4 neck that passes between the body-gear bogies, so head-on
+# it hides little more than the neck. Base: a thin bevelled ellipse.
 STAND_PITCH,STAND_H=15.0,60.0
 STAND_PIVOT=Vector((97.09,0,5.4))
-STAND_BASE=(62.0,46.0,1.4)
-STAND_ARM_R=1.8
-STAND_TOP=-33.56
-STAND_LIFT=12
-STAND_RELIEF=dict(land=0.,feather=.125,margin=.25,seam=.35,wall=.45)
-STAND_LANDING=dict(F=Vector((78.5,0,-5.0)),A=Vector((117.0,0,1.55)))
-STAND_APEX=dict(F=-7.60,A=-1.60)
-STAND_RAMP=(116.0,.5)
-STAND_STRAPS=dict(F=((76.7,80.3),16.75),A=((114.0,120.0),7.75))
+STAND_BASE=(52.0,44.0,1.4)
+STAND_NECK_R=2.2
+STAND_BEZIER=[(16,0,-60),(16,0,-34),(0,0,-34),(0,0,-10)]
+STAND_TOP=1.0
 post_m=Matrix.Translation(STAND_PIVOT)@rotation("Y",-STAND_PITCH)
 q_of_stand=post_m.inverted()
+
+
+def stand_radius(z,root=3.0,neck=2.4,fillet=7.0):
+    # Radius law in q_z: 4 mm root fillet, linear taper root->neck, neck step to 2.2.
+    dz=z+STAND_H
+    if dz<=4:
+        return fillet-math.sqrt(max(0,16-(min(dz,4)-4)**2)) if dz>=0 else fillet
+    if z<=-56:
+        return root
+    if z<=-10:
+        return root+(neck-root)*(z+56)/46
+    if z<=-7.5:
+        return neck+(STAND_NECK_R-neck)*(z+10)/2.5
+    return STAND_NECK_R
+
+
+def stand_centre(z,P=STAND_BEZIER):
+    # Centreline point and unit tangent at height z (Bezier z is monotonic).
+    if z<=P[0][2] or z>=P[3][2]:
+        return Vector((P[0][0] if z<=P[0][2] else P[3][0],0,z)),Vector((0,0,1))
+    lo,hi=0.,1.
+    for _ in range(60):
+        t=(lo+hi)/2
+        u=1-t
+        if u**3*P[0][2]+3*u*u*t*P[1][2]+3*u*t*t*P[2][2]+t**3*P[3][2]<z:
+            lo=t
+        else:
+            hi=t
+    u=1-t
+    p=Vector([u**3*a+3*u*u*t*b+3*u*t*t*c+t**3*d for a,b,c,d in zip(*P)])
+    d=Vector([3*(u*u*(b-a)+2*u*t*(c-b)+t*t*(d_-c)) for a,b,c,d_ in zip(*P)])
+    return p,d.normalized()
+
+
+def stand_tangent_max(P):
+    return max(math.degrees(math.acos(stand_centre(-60+50*i/2000,P)[1].z)) for i in range(2001))
+
+
+def stand_heights():
+    # The foot ring sits 0.05 inside the base: on its top plane it left zero-area slivers.
+    fillet=[-STAND_H+dz for dz in (-.05,.25,.5,1,1.5,2,2.5,3,3.5,4)]
+    n=round(46/.8)
+    return [-STAND_H-.4]+fillet+[-56+46*i/n for i in range(1,n+1)]+[-9.2,-8.35,-7.5]+ \
+        [-7.5+(STAND_TOP+7.5)*i/9 for i in range(1,10)]
+
+
+def stand_tube(name,radius,P=STAND_BEZIER,n=48):
+    rings=[]
+    for z in stand_heights():
+        c,t=stand_centre(z,P)
+        n1=t.cross(Vector((0,1,0))).normalized()
+        r=radius(z)
+        rings.append([c+r*(n1*math.cos(a)+Vector((0,1,0))*math.sin(a)) for a in (math.tau*j/n for j in range(n))])
+    return loft(name,rings)
 
 
 def solid_check(obj,label):
@@ -914,9 +1039,12 @@ def solid_check(obj,label):
                          f"{[tuple(round(c,3) for c in q_of_stand@p) for p in tiny[:4]]} (post frame), {comps} components")
 
 
-def build_stand():
-    import numpy as np
-
+# Gate S4 (centreline): tangent <= 40 deg from vertical; a 30 mm offset S-curve fails.
+_tan,_tan30=stand_tangent_max(STAND_BEZIER),stand_tangent_max([(30,0,-60),(30,0,-34),(0,0,-34),(0,0,-10)])
+print(f"S4 leg tangent {_tan:.1f} deg (control 30 mm offset {_tan30:.1f} deg)")
+assert _tan<=40 and _tan30>40, (_tan,_tan30)
+stand_info=None
+if not draft:
     def posed(obj):
         obj.data.transform(post_m)
         obj.data.update()
@@ -925,183 +1053,39 @@ def build_stand():
     def ring(z,rx,ry,n=64):
         return [(rx*math.cos(a),ry*math.sin(a),z) for a in (math.tau*j/n for j in range(n))]
 
-    def erode(m,k):
-        P=np.pad(m,k,constant_values=False)
-        res=np.ones_like(m)
-        for di in range(-k,k+1):
-            for dj in range(-k,k+1):
-                res&=P[k+di:k+di+m.shape[0],k+dj:k+dj+m.shape[1]]
-        return res
+    def rect(z,hx,hy):
+        return [(-hx,-hy,z),(hx,-hy,z),(hx,hy,z),(-hx,hy,z)]
 
     H=STAND_H
     a,b,t=STAND_BASE
-    q_of=post_m.inverted()
-    # The belly is final here (no socket), so one skin tree serves every strap vertex.
-    skin_tree=tree(body)
     # 0.3 mm bottom chamfer against elephant's foot, 0.6 mm x 45 deg top bevel.
     stand=posed(loft("Stand base",[ring(z,a-d,b-d,128) for z,d in
                                    ((-H-t,.3),(-H-t+.3,0),(-H-.6,0),(-H,.6))]))
-    # 4 mm root fillet, Ø6 post, and a 45-degree cone closed by one summit
-    # vertex (a triangle fan, no pole of thin facets). The fillet's foot ring
-    # sits 0.05 inside the base: on its top plane it left zero-area slivers.
-    fillet=[(-H+dz,3+4-math.sqrt(16-(dz-4)**2)) for dz in (.25,.5,1,1.5,2,2.5,3,3.5,4)]
-    rings=[ring(z,r,r,48) for z,r in [(-H-.4,7.0),(-H-.05,7.0)]+fillet+[(STAND_TOP,3.0)]]
-    n=48
-    verts=[v for rg in rings for v in rg]+[(0,0,STAND_TOP+3.0)]
-    faces=[tuple(range(n-1,-1,-1))]
-    for k in range(len(rings)-1):
-        faces.extend((k*n+j,k*n+(j+1)%n,(k+1)*n+(j+1)%n,(k+1)*n+j) for j in range(n))
-    top0=(len(rings)-1)*n
-    faces.extend((top0+j,top0+(j+1)%n,len(verts)-1) for j in range(n))
-    union(stand,posed(mesh("Post",verts,faces)))
-    solid_check(stand,"post")
-    node=post_m@Vector((0,0,STAND_TOP))
-    straps={}
-    lands_out,setback,witness=[],[],[]
-    for s in "FA":
-        (x0,x1),yhi=STAND_STRAPS[s]
-        xs=np.linspace(x0,x1,16) if s=="F" else np.arange(x0,x1+1e-9,.25)
-        ys=np.arange(-yhi,yhi+1e-9,.25)
-        X,Y=np.meshgrid(xs,ys,indexing="ij")
-        sk=np.zeros(X.shape)
-        M=np.zeros(X.shape+(3,))
-        for i,j in np.ndindex(X.shape):
-            hit,nrm,_,_=skin_tree.ray_cast(Vector((X[i,j],Y[i,j],-20)),Vector((0,0,1)))
-            if hit is None:
-                raise ValueError(f"Strap {s} lattice vertex ({X[i,j]:.2f}, {Y[i,j]:.2f}) misses the skin")
-            nrm=nrm.normalized()
-            if nrm.z>1e-6:
-                raise ValueError(f"Strap {s}: first skin hit faces up at ({X[i,j]:.2f}, {Y[i,j]:.2f})")
-            sk[i,j]=hit.z
-            M[i,j]=(-nrm.x,-nrm.y,-nrm.z)
-        hx=xs[1]-xs[0]
-        P1=np.pad(sk,1,mode="edge")
-        gy=np.maximum(np.abs(P1[1:-1,2:]-sk),np.abs(sk-P1[1:-1,:-2]))/.25
-        gx=np.maximum(np.abs(P1[2:,1:-1]-sk),np.abs(sk-P1[:-2,1:-1]))/hx
-        mz=np.minimum(M[...,2],1/np.sqrt(1+gx**2+gy**2))
-        ok=(mz>=.30)&(np.abs(Y)>=1.0)
-        land=erode(ok,2)
-        setb=erode(ok,4)
-        near=np.zeros_like(land)
-        P=np.pad(land,1,constant_values=False)
-        for di in (-1,0,1):
-            for dj in (-1,0,1):
-                near|=P[1+di:1+di+land.shape[0],1+dj:1+dj+land.shape[1]]
-        cls=np.full(X.shape,"margin",object)
-        cls[np.abs(Y)<1.0]="seam"
-        cls[mz<.30]="wall"
-        cls[near&~land]="feather"
-        cls[land]="land"
-        r=np.vectorize(STAND_RELIEF.get)(cls).astype(float)
-        # Ball erosion: every lattice vertex q carves a ball of radius r(q)
-        # below its skin point; the top is the lowest ball surface over it.
-        top=sk-r
-        for di in range(-2,3):
-            for dj in range(-2,3):
-                if di==dj==0:
-                    continue
-                dd=math.hypot(di*hx,dj*.25)
-                sh=np.full(sk.shape,np.inf)
-                rs=np.zeros(sk.shape)
-                a0,a1=max(0,di),sk.shape[0]+min(0,di)
-                b0,b1=max(0,dj),sk.shape[1]+min(0,dj)
-                sh[a0-di:a1-di,b0-dj:b1-dj]=sk[a0:a1,b0:b1]
-                rs[a0-di:a1-di,b0-dj:b1-dj]=r[a0:a1,b0:b1]
-                top=np.minimum(top,np.where(rs>dd,sh-np.sqrt(np.maximum(rs**2-dd**2,0)),np.inf))
-        # Step shadow: beside the 2 mm step where the lower fuselage meets the
-        # wing-body fairing, a relieved vertex within 2 lattice steps (in y) of a
-        # wall vertex is cut to that wall's skin foot, so a sideways lift cannot
-        # catch the step face.
-        relieved=np.isin(cls,("margin","wall","seam"))
-        for dj in (-2,-1,1,2):
-            sh=np.full(sk.shape,np.inf)
-            b0,b1=max(0,dj),sk.shape[1]+min(0,dj)
-            sh[:,b0-dj:b1-dj]=np.where(cls[:,b0:b1]=="wall",sk[:,b0:b1],np.inf)
-            top=np.where(relieved,np.minimum(top,sh),top)
-        top[land]=sk[land]
-        bot=STAND_APEX[s]+1.05*np.abs(Y)
-        if s=="A":
-            bot=bot+STAND_RAMP[1]*np.maximum(0,X-STAND_RAMP[0])
-        th=top-bot
-        if th.min()<1.2:
-            k=np.unravel_index(np.argmin(th),th.shape)
-            raise ValueError(f"Strap {s} is {th.min():.3f} thick at ({X[k]:.2f}, {Y[k]:.2f}) (< 1.2)")
-        if not np.array_equal((np.abs(top-sk)<1e-6)&(cls=="land"),land):
-            raise ValueError(f"Strap {s}: bearing set differs from the land mask")
-        # Heightfield solid: shared-index top and bottom grids, one diagonal,
-        # four boundary walls.
-        nx,ny=X.shape
-        idx=lambda k,i,j:k*nx*ny+i*ny+j
-        verts=[(float(X[i,j]),float(Y[i,j]),float(z[i,j])) for z in (top,bot) for i in range(nx) for j in range(ny)]
-        faces=[]
-        for k in (0,1):
-            for i in range(nx-1):
-                for j in range(ny-1):
-                    p,q,u,v=idx(k,i,j),idx(k,i+1,j),idx(k,i+1,j+1),idx(k,i,j+1)
-                    faces+=[(p,q,u),(p,u,v)]
-        loop=[(i,0) for i in range(nx)]+[(nx-1,j) for j in range(1,ny)]+ \
-             [(i,ny-1) for i in range(nx-2,-1,-1)]+[(0,j) for j in range(ny-2,0,-1)]
-        for p,q in zip(loop,loop[1:]+loop[:1]):
-            faces.append((idx(0,*p),idx(0,*q),idx(1,*q),idx(1,*p)))
-        straps[s]=mesh(f"Strap {s}",verts,faces)
-        base=len(lands_out)
-        for i,j in zip(*np.nonzero(land)):
-            if setb[i,j]:
-                setback.append(len(lands_out))
-            lands_out.append([round(float(c),4) for c in (X[i,j],Y[i,j],sk[i,j],*M[i,j])])
-        for i,j in zip(*np.nonzero(~land)):
-            witness.append([round(float(X[i,j]),4),round(float(Y[i,j]),4),round(float(top[i,j]),4),cls[i,j],float(r[i,j])])
-        print(f"STRAP {s}: lands {int(land.sum())}, setback {int(setb.sum())}, min thickness {th.min():.3f},",
-              {c:int((cls==c).sum()) for c in STAND_RELIEF})
-        if len(lands_out)-base!=int(land.sum()):
-            raise ValueError(f"Strap {s}: exported lands differ from the mask")
-    arms={}
-    for s in "FA":
-        L=STAND_LANDING[s]
-        arm=cylinder(f"Stand arm {s}",node,L,STAND_ARM_R,32)
-        st=tree(straps[s])
-        (x0,x1),yhi=STAND_STRAPS[s]
-        for v in arm.data.vertices[32:]:
-            p=v.co
-            hit=st.ray_cast(p,Vector((0,0,1)))[0]
-            cover=st.find_nearest(p)[1]
-            if hit is None or not (x0<p.x<x1 and abs(p.y)<yhi) or cover<.20:
-                raise ValueError(f"Arm {s} end cap at {tuple(round(c,2) for c in p)} has cover {cover:.3f} (< 0.20)")
-        for v in arm.data.vertices[:32]:
-            q=q_of@v.co
-            rq=math.hypot(q.x,q.y)
-            lim=3.0 if q.z<=STAND_TOP else 3.0-(q.z-STAND_TOP)
-            if rq>lim*math.cos(math.pi/48)-.005 or q.z<-H:
-                raise ValueError(f"Arm {s} start cap leaves the post and cone (r {rq:.3f}, q_z {q.z:.3f})")
-        arms[s]=arm
-    for s in "FA":
-        union(stand,arms[s])
-        solid_check(stand,f"arm {s}")
-    for s in "FA":
-        low=min((v.co for v in straps[s].data.vertices),key=lambda p:(q_of@p).z).copy()
-        L=STAND_LANDING[s]
-        d=(L-node).normalized()
-        off=(low-node)-d*(low-node).dot(d)
-        if off.length>1.5:
-            raise ValueError(f"Strap {s} print minimum {tuple(round(c,2) for c in low)} is {off.length:.2f} from its arm axis")
-        union(stand,straps[s])
-        solid_check(stand,f"strap {s}")
-    zmax=max(v.co.z for v in stand.data.vertices)
-    span_q=abs((q_of@STAND_LANDING["F"]).x)
-    print(f"STAND: node {tuple(round(c,2) for c in node)}, arm span {span_q:.2f}, max z {zmax:.3f}")
-    info=dict(pitch_deg=STAND_PITCH,pivot=list(STAND_PIVOT),height_mm=H,base_semi_axes_mm=[a,b],
-              base_bottom_mm=-H-t,arm_radius_mm=STAND_ARM_R,arm_span_mm=round(span_q,2),
-              node=[round(c,4) for c in node],
-              landing={s:[round(c,4) for c in L] for s,L in STAND_LANDING.items()},
-              apex=STAND_APEX,a_ramp=dict(x0=STAND_RAMP[0],slope=STAND_RAMP[1]),
-              straps={s:dict(x=list(xr),y=yh) for s,(xr,yh) in STAND_STRAPS.items()},
-              relief={k:v for k,v in STAND_RELIEF.items() if k!="land"},
-              lands=lands_out,setback=setback,witness=witness,handling_lift_mm=STAND_LIFT)
+    union(stand,posed(stand_tube("Leg",stand_radius)))
+    boolean(stand,box("Neck clearance",85,110,-6,6,4.75,14),'DIFFERENCE')
+    union(stand,posed(loft("Stand peg",[rect(-1.5,1.6,1.2),rect(6.6,1.6,1.2),rect(7.0,1.3,.9)])))
+    solid_check(stand,"peg")
+    # Keyed socket on the belly centreline, half in each fuselage half; the
+    # peg top bears on its ceiling (floor stop), the lead-in centres the peg.
+    boolean(body,posed(loft("Stand socket",[rect(-3,2.6,2.2),rect(.6,1.8,1.4),rect(7.0,1.8,1.4)])),'DIFFERENCE')
+    up=post_m.to_3x3()@Vector((0,0,1))
+    slice_dir=post_m.to_3x3()@Vector((1,0,0))
+    assert (rotation("Y",STAND_PITCH).to_3x3()@slice_dir-Vector((1,0,0))).length<1e-6
+    stand_probes=[[round(c,4) for c in post_m@Vector((u*1.76,v*1.36,z))] for z in (1.5,3.5,5.5)
+                  for u,v in ((1,0),(-1,0),(0,1),(0,-1),(1,1),(1,-1),(-1,1),(-1,-1))]
+    joints.append(dict(part="Stand",host="Fuselage",axis=[round(-c,6) for c in up],travel=12,
+                       key=[3.2,2.4],opening=[3.6,2.8],depth=7.0,engage=7.0,floor_stop=True,
+                       center=[round(c,4) for c in post_m@Vector((0,0,3.5))],probes=stand_probes,slice_axis="x",
+                       slice_dir=[round(c,6) for c in slice_dir]))
+    stand_info=dict(pitch_deg=STAND_PITCH,pivot=list(STAND_PIVOT),height_mm=H,base_semi_axes_mm=[a,b],
+                    base_bottom_mm=-H-t,neck_radius_mm=STAND_NECK_R,
+                    centreline=dict(bezier=STAND_BEZIER,straight=[[0,0,-10],[0,0,STAND_TOP]],start_z=-H-.4),
+                    radius_law=dict(fillet=[7.0,4.0],leg=[[-56,3.0],[-10,2.4]],neck=[[-7.5,STAND_NECK_R],[STAND_TOP,STAND_NECK_R]],
+                                    note="r=fillet[0]-sqrt(16-(q_z+60-4)^2) on q_z -60..-56, then linear through the points"),
+                    neck_cut_z=4.75,
+                    segments=48,diameters={str(z):round(2*stand_radius(z),3) for z in (-50,-30,-12,-5)})
+    print(f"STAND: leg tangent {_tan:.1f} deg, Ø {stand_info['diameters']}")
     add("Stand",stand,4)
-    return info
-
-
-stand_info=None if draft else build_stand()
 
 
 @functools.lru_cache(maxsize=None)
@@ -1219,9 +1203,7 @@ if not draft:
     door_runs.append(engrave("Nose gear door outline",nose_doors))
     print(f"NOSE DOORS: groove x {min(p.x for p,_ in nose_doors)-.24:.2f}-{max(p.x for p,_ in nose_doors)+.24:.2f} "
           f"|y| <= {max(abs(p.y) for p,_ in nose_doors)+.24:.2f}; gap to well {nose_well_x-(max(p.x for p,_ in nose_doors)+.24):.2f}")
-    # Tail-cone joint (open across the fin root). The radome seam is not engraved:
-    # it is invisible on the aircraft at 1:353 and read as a separate nose cap.
-    engrave("Tail cone joint",[skin(189.5,math.radians(130+280*i/140))[:2] for i in range(141)],False)
+    # No radome seam or tail-cone joint: at 1:353 they read as toy seams.
     # Main-deck windows at the 20 in frame pitch on a constant cabin datum in
     # the dark band, with gaps at doors, the port cargo door and the wing root.
     for sign,side in ((-1,"L"),(1,"R")):
@@ -1694,6 +1676,80 @@ def export_mesh(obj,path,transform=I):
     return volume
 
 
+# Bands run level from the radome tip (the tip sits in the dark band, as in
+# the side photos and the film head-on still) past the last window, then
+# sweep up onto the tail cone (photo r1); the belly stays white. Each edge
+# is (level, x where it leaves the level, z at x=190); from x 190 the bands
+# hold level and stop square at x_end, ahead of the round APU end. Rows sit
+# between rings.
+def keel_clear(x,arc=1.0):
+    # z on the section 1 mm of arc up from the keel line.
+    phi,prev,s=-math.pi/2,nose_point(x,-math.pi/2),0.
+    while s<arc:
+        phi+=.002
+        p=nose_point(x,phi)
+        s+=math.hypot(p[0]-prev[0],p[1]-prev[1])
+        prev=p
+    return prev[1]
+
+
+def edge(e,x,x1=190):
+    level,x0,tail=e
+    t=max(0,min(1,(x-x0)/(x1-x0)))
+    return level+(tail-level)*t*t*(3-2*t)
+
+
+def band_rows(lower,upper,x_end,keel=False):
+    held=[190+.2*i for i in range(int((x_end-190)/.2+1e-6)+1)]
+    held+=[x_end] if x_end-held[-1]>1e-6 else []
+    rows=[(-1,lower[0],upper[0])]
+    for x in [(a+b)/2 for a,b in zip(xs,xs[1:]) if b<=190]+held:
+        z0=edge(lower,x)
+        rows.append((x,max(z0,keel_clear(x)) if keel and x>100 else z0,edge(upper,x)))
+    return rows
+
+
+def band(name,lower,upper,x_end,keel=False):
+    return loft(name,[[(x,-90,z0),(x,90,z0),(x,90,z1),(x,-90,z1)] for x,z0,z1 in band_rows(lower,upper,x_end,keel)])
+
+
+# Each later cutter reaches into the band already removed below it; a shared
+# boundary would leave a zero-thickness sheet in the porcelain. Exposed
+# levels (photo r1, film f1/f2): green 12.30-14.78, white 14.78-15.45,
+# dark 15.45-17.75; at x 190 green 17.85-18.75, white 18.75-19.45, dark 19.45-20.40.
+# White ends 0.05 past dark so the dark cutter's overlap below z 19.45 stays
+# covered to its end (no dark hook); coplanar ends leave a non-manifold sheet.
+BANDS=(("Lower green band",2,(12.30,170,17.85),(14.78,166,18.75),190.8,True),
+       ("White cheatline",1,(14.60,166,18.60),(15.45,166,19.45),192.5,False),
+       ("Dark upper band",4,(15.30,166,19.30),(17.75,166,20.40),192.45,False))
+APU_Z=19.70
+APU_R=.425
+
+
+def band_widths(bands):
+    # Gate T4(a): exposed z-width of each band from x 189 to 0.3 short of its end.
+    (_,_,gl,gu,ge,_),(_,_,wl,wu,we,_),(_,_,dl,du,de,_)=bands
+    worst=[]
+    for lo,hi,x_end,keel in ((lambda x:max(edge(gl,x),keel_clear(x)),lambda x:edge(gu,x),ge,True),
+                             (lambda x:edge(gu,x),lambda x:edge(wu,x),we,False),
+                             (lambda x:edge(wu,x),lambda x:edge(du,x),de,False)):
+        xx=[189+.2*i for i in range(int((x_end-.3-189)/.2+1e-6)+1)]
+        worst.append(min(hi(x)-lo(x) for x in xx))
+        assert all(surface_at(stations,x,3)>edge(du,x)+.3 for x in xx), "T4 dark band above the crown"
+        assert not keel or all(surface_at(stations,x,2)<lo(x) for x in xx), "T4 keel inside the green band"
+    return worst
+
+
+_w=band_widths(BANDS)
+_wc=band_widths((BANDS[0][:4]+(191.6,True),)+BANDS[1:])
+print(f"T4(a) band widths green/white/dark {[round(v,3) for v in _w]} (control green to 191.6: {_wc[0]:.3f})")
+assert min(_w)>=.6 and _wc[0]<.6, (_w,_wc)
+c18_bands=((12.30,170,18.3),(14.78,166,18.95),(14.60,166,18.75),(15.45,166,19.2),(15.30,166,19.0),(17.75,166,19.9))
+_d=max(abs(edge(o,x,189)-edge(n,x)) for o,n in zip(c18_bands,[e for b in BANDS for e in b[2:4]]) for x in (100,150,166))
+print(f"T4(d) band boundaries at x 100/150/166 vs c18: max diff {_d:.4f}")
+assert _d<=.01
+
+
 for side,obj in (("L",body),("R",right)):
     group="Fuselage_"+side
     sign=-1 if side=="L" else 1
@@ -1784,46 +1840,141 @@ for side,obj in (("L",body),("R",right)):
         cutter=shells("Cabin windows",[([[p-n*.8 for p in pts],[p+n*.12 for p in pts]],False)
                                        for _,pts,(_,n) in window_sites[side]])
         add(group,partition(obj,cutter),3,"Cabin windows")
-        # Soot-dark APU exhaust at the tail-cone tip.
-        add(group,partition(obj,box("APU exhaust",193.6,197,-3,3,15,22)),4,"APU exhaust")
-    # Bands run level from the radome tip (the tip sits in the dark band, as in
-    # the side photos and the film head-on still) past the last window, then
-    # sweep up onto the tail cone (photo r1); the belly stays white. Each edge
-    # is (level, x where it leaves the level, z at x=189). Rows sit between rings.
-    def keel_clear(x,arc=1.0):
-        # z on the section 1 mm of arc up from the keel line.
-        phi,prev,s=-math.pi/2,nose_point(x,-math.pi/2),0.
-        while s<arc:
-            phi+=.002
-            p=nose_point(x,phi)
-            s+=math.hypot(p[0]-prev[0],p[1]-prev[1])
-            prev=p
-        return prev[1]
-
-    def edge(e,x):
-        level,x0,tail=e
-        t=max(0,min(1,(x-x0)/(189-x0)))
-        return level+(tail-level)*t*t*(3-2*t)
-
-    def band(name,lower,upper,keel=False):
-        rows=[(-1,lower[0],upper[0])]
-        for x in [(a+b)/2 for a,b in zip(xs,xs[1:]) if a<188]:
-            z0=edge(lower,x)
-            rows.append((x,max(z0,keel_clear(x)) if keel and x>100 else z0,edge(upper,x)))
-        rows+=[(x,lower[2],upper[2]) for x in (189,205)]
-        return loft(name,[[(x,-90,z0),(x,90,z0),(x,90,z1),(x,-90,z1)] for x,z0,z1 in rows])
-    # Each later cutter reaches into the band already removed below it; a shared
-    # boundary would leave a zero-thickness sheet in the porcelain. Exposed
-    # levels (photo r1, film f1/f2): green 12.30-14.60, white 14.60-15.30,
-    # dark 15.30-17.75.
-    for name,slot,lower,upper,keel in (
-            ("Lower green band",2,(12.30,170,18.3),(14.78,166,18.95),True),
-            ("White cheatline",1,(14.60,166,18.75),(15.45,166,19.2),False),
-            ("Dark upper band",4,(15.30,166,19.0),(17.75,166,19.9),False)):
-        add(group,partition(obj,band(name,lower,upper,keel)),slot,name)
+        # Soot-dark APU exhaust: a Ø0.85 bore 1.0 deep in the round cone end,
+        # floored by a dark plug that overlaps the dark band's last layers. The
+        # plug matches the bore: a wider plug leaves a stepped lip that the
+        # slicer drops on the seam layers.
+        boolean(obj,cylinder("APU bore",(193.25,0,APU_Z),(195.5,0,APU_Z),APU_R,32),'DIFFERENCE')
+        add(group,partition(obj,cylinder("APU exhaust",(192.25,0,APU_Z),(193.30,0,APU_Z),APU_R-.005,32)),4,"APU exhaust")
+    for name,slot,lower,upper,x_end,keel in BANDS:
+        add(group,partition(obj,band(name,lower,upper,x_end,keel)),slot,name)
     add(group,obj,1)
 remove(anti_glare_form)
 remove(paint_form)
+
+
+def tail_bodies(extra=()):
+    bodies=[(o,slot,o.get("source_feature","")) for g in ("Fuselage_L","Fuselage_R") for o,slot in groups[g]
+            if max(v.co.x for v in o.data.vertices)>160]+list(extra)
+    return [(tree(o),slot,f) for o,slot,f in bodies]
+
+
+def first_hit(trees,o,d):
+    best=None
+    for t,slot,f in trees:
+        h=t.ray_cast(o,d)[0]
+        if h and (best is None or (h-o).length<best[0]):
+            best=((h-o).length,h,slot,f)
+    return best
+
+
+def apu_rays(trees):
+    # Gate T2-mesh: rear rays along -x from x 196. Inner rays end on the dark
+    # plug at the bore floor; the rim rays on the porcelain end face.
+    bad,inner=[],[]
+    for r in (0,.3,.55,.8):
+        for k in range(1 if r==0 else 8):
+            a=math.radians(22.5+45*k)
+            o=Vector((196,r*math.cos(a)+(1e-3 if r==0 else 0),APU_Z+r*math.sin(a)))
+            h=first_hit(trees,o,Vector((-1,0,0)))
+            if r<.5:
+                inner.append(h[1].x if h else -1)
+                if not h or not (193.15<=h[1].x<=193.35 and h[3]=="APU exhaust" and h[2]==4):
+                    bad.append((r,k,h and round(h[1].x,3),h and h[3]))
+            elif not h or h[2]!=1 or h[1].x<194.0:
+                bad.append((r,k,h and round(h[1].x,3),h and h[3]))
+    return bad,min(inner)
+
+
+def skin_dev(trees,xs_,phis):
+    # Gate T3: inward radial rays from 3 mm outside the analytic skin.
+    devs=[]
+    for x in xs_:
+        for sign in (-1,1):
+            for f in phis:
+                p,n,_=skin(x,math.radians(f) if sign>0 else math.pi-math.radians(f))
+                h=first_hit(trees,p+3*n,-n)
+                if not h:
+                    raise ValueError(f"T3 ray at x {x} phi {f} side {sign} missed the cone")
+                dev=3-h[0]
+                if dev>.5:
+                    raise ValueError(f"T3 ray at x {x} phi {f} side {sign} hit an appendage ({dev:.2f} outside)")
+                devs.append(abs(dev))
+    return max(devs)
+
+
+if not draft:
+    trees=tail_bodies()
+    bad,inner=apu_rays(trees)
+    fill=cylinder("Bore fill",(193.2,0,APU_Z),(194.25,0,APU_Z),.43,32)
+    fill_bad,fill_x=apu_rays(tail_bodies([(fill,1,"control")]))
+    remove(fill)
+    cut=[]
+    for t_,slot,f in [(o,slot,o.get("source_feature","")) for g in ("Fuselage_L","Fuselage_R") for o,slot in groups[g]
+                      if max(v.co.x for v in o.data.vertices)>189]:
+        c=boolean(clone(t_),cylinder("Through hole",(190,0,APU_Z),(196,0,APU_Z),.425,32),'DIFFERENCE')
+        cut.append((c,slot,f))
+    hole_bad,hole_x=apu_rays([(tree(c),slot,f) for c,slot,f in cut])
+    print(f"T2-mesh: {len(bad)} bad rays, plug face x {inner:.3f} (controls: filled bore {len(fill_bad)} bad, "
+          f"first hit {fill_x:.3f}; through-hole {len(hole_bad)} bad, first hit {hole_x:.3f})")
+    assert not bad and fill_bad and hole_bad, (bad,fill_bad,hole_bad)
+    for c,_,_ in cut:
+        remove(c)
+    # T2 walls: plug cover and bore wall to the skin (64 angles).
+    porcelain=[(t,slot,f) for t,slot,f in trees if slot==1]
+    plug=[(t,slot,f) for t,slot,f in trees if f=="APU exhaust"]
+    walls={}
+    for x,inner_set,label in ((192.3,plug,"plug"),(193.2,plug,"plug"),(193.5,porcelain,"bore"),
+                              (194.0,porcelain,"bore"),(194.24,porcelain,"bore")):
+        w=[]
+        for k in range(64):
+            a=math.tau*(k+.5)/64
+            d=Vector((0,math.cos(a),math.sin(a)))
+            c=Vector((x,0,APU_Z))
+            hi=first_hit(inner_set,c+.01*d,d)
+            ho=first_hit(trees,c+4*d,-d)
+            w.append((4-ho[0])-(hi[0]+.01))
+        walls[(label,x)]=min(w)
+    print("T2 walls:",{f"{k[0]} {k[1]}":round(v,3) for k,v in walls.items()})
+    assert all(v>=(.45 if k[0]=="plug" else .40) for k,v in walls.items()), walls
+    phis=(-75,-60,-30,0,20)
+    dev=skin_dev(trees,(188.9,189.5,190.1),phis)
+    ring=[]
+    for t_,slot,f in [(o,slot,o.get("source_feature","")) for g in ("Fuselage_L","Fuselage_R") for o,slot in groups[g]
+                      if max(v.co.x for v in o.data.vertices)>188]:
+        # c18 ring, sampled half a step off so no ray runs along a groove-floor edge.
+        pts=[skin(189.5,math.radians(130+280*(i+.5)/140))[:2] for i in range(140)]
+        cutter=shells("Old ring",[(groove_rings([q for q,_ in pts],[n for _,n in pts],[.3]*len(pts)),False)])
+        ring.append((boolean(clone(t_),cutter,'DIFFERENCE'),slot,f))
+    dev_c=skin_dev([(tree(c),slot,f) for c,slot,f in ring],(189.5,),phis)
+    for c,_,_ in ring:
+        remove(c)
+    print(f"T3 cone skin deviation {dev:.4f} (control c18 ring {dev_c:.3f})")
+    assert dev<=.02 and dev_c>.02, (dev,dev_c)
+    # T4(e): the belly stays white under the cone; the detector sees green on the side.
+    keel=[]
+    for x in range(166,195):
+        for y in (-.2,.2):
+            h=first_hit(trees,Vector((x,y,0)),Vector((0,0,1)))
+            if h and h[2]!=1:
+                keel.append((x,y,h[2]))
+    zg=(edge(BANDS[0][2],180)+edge(BANDS[0][3],180))/2
+    det=first_hit(trees,Vector((180,20,zg)),Vector((0,-1,0)))
+    print(f"T4(e) keel witness: {len(keel)} non-white hits; detector at green mid-level x 180 sees slot {det[2]}")
+    assert not keel and det[2]==2, (keel,det)
+    # T4(f): no dark hook below the cheatline at the dark band end; the detector
+    # at z 19.60 must see the exposed dark band at the same stations.
+    hook,hdet=[],[]
+    for sy in (1,-1):
+        for x in (192.41,192.44):
+            for z in (19.33,19.37,19.41):
+                h=first_hit(trees,Vector((x,4*sy,z)),Vector((0,-sy,0)))
+                if not h or h[2]!=1 or not 1.0<abs(h[1].y)<1.5:
+                    hook.append((x,sy,z,h and h[2],h and round(abs(h[1].y),3)))
+            h=first_hit(trees,Vector((x,4*sy,19.60)),Vector((0,-sy,0)))
+            hdet.append(bool(h and h[2]==4))
+    print(f"T4(f) hook witness: {len(hook)} dark hits / 12 {hook}; detector at z 19.60 sees dark {sum(hdet)}/4")
+    assert not hook and all(hdet), (hook,hdet)
 
 layout={}
 stats={}
@@ -1856,7 +2007,7 @@ for group,parts in groups.items():
     elif group.startswith("Engine"):
         rot=rotation("Y",-90)
     elif group=="Stand":
-        # Base flat on the bed; the post prints vertically, the arms at 54 degrees.
+        # Base flat on the bed; the neck prints vertically, the S-curve at most 33 deg off it.
         rot=rotation("Y",STAND_PITCH)
     else:
         rot=I
