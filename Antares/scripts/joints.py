@@ -7,7 +7,7 @@ Reserve the following spaces in the host solids (coordinates relative to pivot):
 Door: u=+X, t=side*dY, h=dZ. Fixed anchor [-4.40,-3.08] x
 [-1.10,1.10] x [-4.80,4.80]. End cheeks reach u=0.12, plus the
 R1.10 pin. Rotor R2.45, |h|<=3.20-gap. The moving tongue is
-u=1.79..4.40, t=-0.62..1.20 across the rotor height. Keep the body out
+u=1.79..4.40, t=-0.62..0.98 across the rotor height. Keep the body out
 of the rotor's swept sector; remove material inside R(1.10+gap) from
 any door skin overlapping the bore. The specified u>=1.60 skin needs no
 such relief at the default gap (at 0.50 allow for the faceted hole).
@@ -232,7 +232,7 @@ def door_joint(add, tag, x, y, z, side, gap=0.4):
                   (-1.10, 1.10), (-1.10, 1.10), (-4.40, -3.08))
     add(fixed, 'fixed', 'black')
     _stopped_rotor(add, tag, tag+" door", frame, 3.20, 2.45, 1.80, 34, gap,
-                   (1.79, 4.40, -0.62, 1.20))
+                   (1.79, 4.40, -0.62, 0.98))
 
 
 def lid_joint(add, tag, x, z, direction, gap=0.4):

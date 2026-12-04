@@ -2,7 +2,7 @@
 
 Coordinates are model mm. The nose points −X: the front bumper is at x = −75, the rear bumper at x = +75, +Y is the car's right side and z = 0 is the ground. Scale is 1:31.63, so the real 4744 mm saloon is 150.0 mm long, and the 1766 mm width is a half-width of 27.9. The real car's height is 1429 mm (45.2 model), its wheelbase 2761 (87.3) and its tracks 1477/1476.
 
-This is a personal, non-commercial look-alike of the owner's first car, a 1990–94 four-door saloon, built like an unbadged game car. It has no maker's oval, no model script and a blank plate. Glass is omitted. It prints in place, without glue, on a Bambu Lab P2S.
+This is a personal, non-commercial look-alike of the owner's first car, a 1990–94 four-door saloon, built like an unbadged game car. It has no maker's name, no model script and blank plates; the grille and tail carry only a plain, blank oval badge shape. Glass is omitted. It prints in place, without glue, on a Bambu Lab P2S.
 
 Only numbers derived from public photos are recorded here. The photos themselves are not committed. The sources are public Wikimedia Commons photos of the reference car; their file names are left out so that the repository carries no maker or model name.
 
@@ -146,7 +146,7 @@ Plan L2 turned D1–D7 into numbers: section functions, shut lines, the glasshou
 ### Step 2 decisions
 
 - **D8. Reference split.** H for shared hardpoints only. S4 for the glasshouse behind B. S2 for the tail. O breaks ties.
-- **D9. Arches.** R 12.2 about (axle x, z 9.8), top 22.0. The tub's inner radius is ≈ 11.2.
+- **D9. Arches.** R 12.2 about (axle x, z 9.8), top 22.0. The tub's inner radius is ≈ 11.2. Round 8 of the likeness loop (Step 8) tightened the arch to R 11.6.
 - **D10. Rear door** (supersedes D3's dog-leg).
   - Vertical cut at x 38.6 from the belt to the arch lip at z ≈ 21.6.
   - The door owns the front part of the arch lip, with a rolled return. The quarter starts at x 39.0.
@@ -454,7 +454,7 @@ The three likeness reviewers from Step 1 scored the Step 4 car 6 (Sol), 5 (Grok)
   - The boot hinge risers turn black.
   - The 5–7 mm deck trough comes from the hinge at (50.5, 27.6), so it stays: a body-colour filler could only reach x ≈ 47.6–48.4 inside the lid's sweep.
 - **D54. Tail band from O.** One full-width smoked band carries wine-red upper and lower tiers on both the lid and corner units: red 25.4–27.4, smoked 22.3–25.4, red 20.0–22.3. That is 27/42/31 %; Opus measured 27/41/32 and I measured 27/43/30. The plate sits in the black centre band.
-- **D55. Wine-red lamps.** Slot 4 is `#7A1F2A` (was `#AF202B`). O's lenses sample at #51–73 / 23–27 / 29 in shade.
+- **D55. Wine-red lamps.** Slot 4 is `#7A1F2A` (was `#AF202B`). O's lenses sample at #51–73 / 23–27 / 29 in shade. Step 6 later darkened it to `#561721`, the value in use.
 - **D56. Front plate at z 13.0–16.5**, its top flush with the strip's top. In N the black rubbing strips end at the plate's edges, level with its top. The band that runs unbroken above the plate is the body-colour bumper top, which is green on this car.
 - **D57. Greenhouse frozen.** All three reviewers put the remaining side gap down to upright side glass and a window band about 1.7 mm too shallow (belt z 31.7 against about 30). A 2.5 roof crown makes it worse. The next lever is the glass slope (0.26 → 0.33), which moves the door frames and so needs a new door and gate pass.
 
@@ -498,3 +498,256 @@ Every reviewer accepted the three contested calls: the grille slats, the single 
 - **Landings make thin lips printable.** The bonnet lip and beak print as 0.24 bridges, like the skins.
 - **Share one arc across shut lines,** so a roll never steps.
 - **Bound review rounds** with a reply format, a word cap and view-only access. Send a wrap-up note to a reviewer that runs long.
+
+## Step 6: the owner's rear three-quarter view
+
+The owner did not recognise the Step 5 car. Its three reviewer signoffs were not evidence of likeness. For this revision the comparison is [old and new geometry from the same camera](views/Rear-comparison.jpg): low rear-right, frame 1, same focal length, distance and lighting. The camera approximates the photograph; it is not a calibrated reconstruction. Both images are Blender renders; the private photo is not included.
+
+| Reviewer | Challenge | Change or defence |
+|---|---|---|
+| Opus | The rear screen stopped too early. Rounding the roof or changing the paint would still leave a long boot. | Screen base x 46.3 → 54.0, centre height 34.0 → 32.65. This leaves 21 mm to the bumper instead of 28.7. Moved the boot hinge from x 50.5 to 57.0 with its mounts, gutter and shelf. Kept the 52° travel, roof crest, wheel centres and car length. |
+| Sol | Compare the transition into the deck and the hanging bumpers, not just the height of the side glass. | Extended the rear screen opening down between the sails, tucked both bumper undersides in and raised the visible rear apron to z 9.05. Opus found the floor was still visible on the first revision; the new pan rises to z 8.95. The far rear tyre is now visible under the bumper in the comparison. |
+| Grok | The front indicator terminated on a square corner and the tail read as red stripes on a box. | Extended and fluted the front indicator return; moved the outer tail lens around the quarter so it meets the flank. Kept the short return visible in the owner's photo instead of extending it another 5 mm. Used a darker four-slot red and a smoked centre. No amber spool, lettering or badges. |
+
+The lowered door shoulders and rounded header returns frame genuinely open windows, including the front and rear screens. A right-side filler flap, flat five-aperture wheel faces and a blank plate plinth give the eye reference points at the owner's angle. These are geometry changes, not paint added to a render.
+
+**Final comparison:** Sol found the outer lamp now nearly flush but noted a small lower-edge notch. Opus found the apron depth closer but the bumper too body-coloured. Grok found the darker red closer but the tiers still too sharply separated beside the plate. Retained the tiers because the photo shows colour both above and below the smoked band; four solid filaments cannot reproduce its translucent lens. None of these opinions establishes that the owner recognises the model.
+
+**Mechanical and slice evidence:** At 0.1° sampling, each group is connected and there are no swept intersections, combined contacts, pair contacts or gaps below their thresholds. The 150 mm model's P2S review archive estimates 27 h 42 min, 355.75 g and 376 layers. The audit found zero support moves in protected regions, 1,056 clear bearing witnesses with material on both sides, and no geometry blocker. It could not prove extraction for all exterior support. The coupon geometry and archive were not changed. No physical print or operator approval is claimed.
+
+## Step 7: compare the surfaces to the photograph
+
+The owner found the edges too angular, the rear window skewed and unfamiliar shapes on the body. Sol, Grok and Opus compared the old car, prototypes and final car with the photographs. We held the Blender camera and lighting fixed for [before/after](views/Surface-comparison.jpg). For the [photo-angle result](views/Photo-angle.png), a separate perspective fit used wheel hubs, plate corners, the rear strip and filler as landmarks. The window was not used to fit the camera; this is a visual registration, not a reconstruction from factory dimensions. The private photograph was used in deliberation, not added to the project.
+
+| Challenge | What changed in the printable body |
+|---|---|
+| At the front, the bonnet and wings reflected like separate slabs. The flat bumper met the side at an angle. | Barrelled the door and wing sections and gave the shoulders a tangent roll, 3.55 mm high forward and 2.65 mm aft. Bowed the bumper and lamp plan while keeping the blank plate backed and inside the 150 mm envelope. The headlamps have shallow optical relief and the mirrors and handles have lofted housings. |
+| The roof ended in a notch and the black lower screen edge and flared sail exaggerated the skew. | One continuous roof and a single rounded gasket replace intersecting roof caps and four seal strips. The rear header rises, the base opens out to a 44.4 mm width, the web retreats beneath the seal, and each sail blends into the deck. A mirrored nearest-vertex comparison of the evaluated gasket in Blender found less than 0.00001 mm left/right error. Perspective and the far side of the open cabin are still visible. |
+| In the photo the quarter turns into the tail as one pressing; the prototype showed a hump and separate caps. | One curved mesh on each side carries the outer belt, quarter shoulder and roll to the boot shut. The boot is one continuous upper skin with a gently tapered edge. The bumper and silver strip end at the arch curve; the filler sits lower. The plate sits inside its bezel. |
+| The rear window showed two little green posts. Rounded red lamp patches on prototype C looked like applied tabs. | Rays from the comparison camera identified the posts as the rear shut flange and its backing face, not interior fittings. Lowered both below the belt. Each lamp's three bands now follow the measured parent surface, including the free outer return; sampled face error is 0.10–0.12 mm against a 0.20 mm build threshold. The constant-y boot split remains unchanged. It remains opaque printed plastic, not a translucent lens. |
+| Covering the hinge gap would foul the fork or shelf when the lid opened. | The prototype did foul both. A cosmetic cover was rejected; the boot hinge slot remains visible to preserve the 52° sweep and 0.40 mm fit. The pivots, coupon and required gaps were not altered. |
+
+**Three-model challenge and implementation:** Sol, Grok and Opus challenged the correction plan and converged on locally seating the lamp tiers, rounding the rear-gasket lower corners inward, mitring the rear-door header into the divider, and reducing the filler flap/reveal to near-flush. They rejected a global tail-angle change and a boot-hinge cover: the 8° centre-tail baseline, boot motion, fit and seam stay unchanged. These changes are implemented and rebuilt. The boot slot is intentionally visible because covering it risks collision through the 52° sweep. The reviewers still differ on lamp segmentation and C-pillar width; none establishes owner approval.
+
+**Additional front and side references.** The owner selected one front-right image and explicitly excluded headlamp wipers. It determines the [opening view](views/Selected-front.png); the owner's original rear photograph still determines the tail. Burgundy and blue cars show the side silhouette but have different wheels and equipment. We did not adopt a spoiler, sunroof or wheel covers from those examples.
+
+The front view exposed a stray silver triangle: the fixed indicator protruded through the wing. The lens, landing and surround now stop at the wing. The two headlamps carry shallow reflector detail without wipers or mounts. The bonnet has continuous pressed lines and a one-piece rear edge; its internal bearing faces remain smooth above their landings. The fixed arch lips, black side mouldings and five-vent wheel faces follow the dark side reference. Sol's quarterlight change rounds the trim into the sill, rather than moving the whole sail. Opus suggested omitting bolt holes, but the square-on dark green reference shows the small bolt wells separately from the five vents; both are modelled.
+
+**Final file:** 150.0 mm long, fitted front-right opening camera, two windscreen wipers, no headlamp wipers. All eleven rigid groups are connected and the final 0.1° motion report has zero intersections, combined contacts, pair contacts and closed gaps under 0.32 mm. Bambu Studio 02.09.01.70's provisional one-plate archive matches all 30 source STLs (SHA-256 `bb21ba3d981b05aee9dfc0422b80e3e02447054787accd6ead54bf159fc6b8f7`). Its 1,056 bearing witnesses have material on both sides and no material in the witness gap. There are zero support moves in 15 protected regions and zero geometry release blockers, but exterior support-removal review is still required. Estimated consumption is 357.55 g over 27 h 50 min 12 s. Physical freedom of movement, bridge quality and support removal still depend on the printer; print the coupon first.
+
+## Step 8: the likeness loop (rounds 2–10)
+
+The owner still rejected the Step 7 car: it read as a poorly built toy, the roof and rear-window shapes were wrong and the tail dropped away at 90°. Later complaints were the nose, a side moulding that had to run as one line at one level through the whole body, and the curves of the front and rear screens. They asked for a loop that ends only when three models agree the car looks like the photographs. This step supersedes the figures at the end of Step 7. Each round was committed under the title shown in the table below.
+
+**The loop.** Each round:
+1. Overlay the car on the owner's photographs from cameras fitted to them (the silhouette drawn on the unmodified photo, same-crop zooms and unregistered side-by-sides) and measure the differences.
+2. Write a plan. Three challengers dispute it: an expert designer, a checker of build quality and simplicity, and an expert on the original photographs. The plan changes until all three agree.
+3. Implement one step at a time. The challengers attack each step, the author defends it with measurements, and only then is it ported into `build.py`.
+4. Rebuild and run the gates: the 150.0 mm assertion, the 1° motion gate, sliver and degenerate-triangle scans, and the P2S slice with its audit.
+5. Three separate acceptance reviewers (Grok, Sol and Opus), independent of the challengers, score eight boards against the photographs. The pass rule was fixed beforehand and never relaxed: each overall score at least 8/10, no board below 7, no MAJOR difference left, and an honest "same car". The loop ends only when all three pass in the same round.
+6. Commit, then plan the next round from the reviewers' MAJOR differences.
+
+From round 5 the car was also captured from the live Blender viewport at the owner's angle, because the owner judges what they see in the open window. In round 10 those captures used the display's anti-aliasing and no selection. Extra zoomed-out, FXAA and AA-off captures showed the trim and shut lines still continuous.
+
+| Round | Commit title | Grok | Sol | Opus | Result |
+|---|---|---:|---:|---:|---|
+| 1 | the Step 7 car (the commit before round 3) | 6 | 5 | 5 | fail |
+| 2 | folded into round 3 | 6 | 6 | 7 | fail |
+| 3 | `Antares loop round 3` | 8 | 7 | 7 | fail |
+| 4 | `Antares loop round 4` | 8 | 7 | 7 | fail |
+| 5 | `Antares loop round 5 results` | 8 | 7 | 7 | fail |
+| 6 | built, never scored; carried into round 7 | | | | |
+| 7 | `Antares loop round 7` | 7 | 7 | 7 | fail |
+| 8 | `Antares loop round 8` | 8 | 7 | 7.5 | fail |
+| 9 | `Antares loop round 9` | 8 | 8 | 7.5 | fail |
+| 10 | `Antares loop round 10` | 8 | 8 | 8 | **pass** |
+
+| Round | What changed |
+|---|---|
+| 2 | Greenhouse (windscreen and rear-screen lines, roof), bonnet and nose, tail and wheels, each fitted to overlay measurements. |
+| 3 | Nose cut, swept headlamps, five-spoke wheels, a flat tail face with 4.6 mm corner radii. |
+| 4 | Lamp lens 4.2 mm tall with about 2.7 mm of side wrap, two-slat grille, five-window wheel faces, swept rear underside with a 0.6 mm bumper strip, lower fascia pockets. |
+| 5–6 | Lamp return, landing corner, undertray, door-strip tab. A round bonnet dome over the front half, stiffening to a flat-shouldered section aft of x −42. Flank decoupling. The lens's inner top corner carved into the bonnet's leading edge. |
+| 7 | Windscreen and scuttle shape, rear-screen plan bow (`RBOW` 1.8), bonnet bowed forward at the centre. Every chrome strip on one level (z 14.75–15.30), interrupted only by the rear shut line and the arch flange. Nose rebuilt (smoothstep lift `RAMP_L` 4.8, front-wing rows, rounded indicator end, tapered tongue), with six closed nose gaps fixed at the root. |
+| 8 | Nose step removed (0.60 back and 0.87 up → 0.03 and 0.06 mm). Lens top +0.35 and crown −0.3 (reveal 0.65–0.97 → 0.27–0.71 mm). Roof trailing edge rolled off 1.2 mm over x 27–34. Front-wing moulding of a black strip with a silver cap about 3.2 mm long. Wheel arches R 12.2 → 11.6. |
+| 9 | Lens ends, nose S-ramp, thinner lens reveal, tail bands, rear lip. |
+| 10 | Bonnet fold removed; lens top and bonnet edge +0.25 mm. |
+
+**Round 10.** In round 9 all three reviewers named the same defect: a fold on the bonnet top where the S-shaped valley beside each headlamp meets its ridge (x −68…−66). Ablations on 0.1 mm height fields showed that the lowered pad forming the lamp's inner S (`nose_terrace`) caused it and nothing else: the pad's y-profile was a hard edge that survived about 10 mm behind the leading edge. The pad is now diffused across y (σ growing from 0 to `SIG` 4.0 mm over `SIGL` 5.0 mm, so the first 0.5 mm of the edge is exact and the notch is untouched), a little shallower (`TER` 1.3 → 1.05) and recovers over a longer run (`TER_REC` 4.0 → 5.0). Half of the old fold in the reviewer's metric was mesh noise, so the bonnet skin is 78 % denser. The lens top and bonnet edge rise 0.25 mm (`ZLT` 22.2).
+- Curvature over the zone (largest Hessian eigenvalue of the bonnet height field after a 0.1 mm Gaussian, x −69…−63, |y| 10.5–14): max/p95 fell from 0.88/0.53 to 0.56/0.33 per mm, against the reviewer's bar of 0.6/0.45. Folds on `bonnet--green` fell from 38 (6.7 mm of edge) to 12 (0.42 mm).
+- Side effect: the notch is shallower. The valley sits 0.391 mm below the grille-top edge instead of 0.617 mm, while the valley-to-lamp dip that all three had frozen is 2.322 mm instead of 2.297.
+- Triangles: `bonnet--green` 36,248 → 64,608; the model 507,704 → 536,062 (+5.59 %). Only four STLs changed. The slice grew 0.015 % in time and not at all in filament.
+
+**Round 10 acceptance.** Grok 8/10 (every board 8), Sol 8/10 (every board 8 except board 6 at 7) and Opus 8/10 (board mean 7.94, lowest 7.5): each passed, found no MAJOR difference and judged it the same car. All three accepted the decisions not to build three things: a taller, tighter lamp inner shoulder (2.48 × 5.0 mm against about 3.2 × 4.9 mm in the photograph; it would steepen the S wall that round 10 had just softened), a lower `CAT_FALL` (measured inert, +0.04 mm), and a backing wall behind the rear-quarter moulding (it would sit in the boot skirt's path, so the 0.4 mm running clearance stays).
+
+**Final gates (round 10, committed build).**
+- Size: 150.0 mm long (x ±75.0), body 57.3 mm wide (64.1 over the mirrors), 45.0 mm high, wheelbase 89.0 mm. Against a strict 1:31.63 scale the body is 2.6 % wider and the wheelbase 2.0 % longer: the proportions follow the photographs.
+- 0.1° motion gate: one connected cluster per group (fixed 291 parts, bonnet 22, boot 26, doors 18/15/18/15, wheels 5 each). Zero intersections, zero combined contacts, zero pair contacts and zero sampled closed gaps under 0.32 mm. The gate samples vertices against faces and is not a certified lower bound. A separate reveal profile on the STLs found 0.292 mm in silver at the lamp lens, 0.216 at a green landing and 0.220 in black; the smallest gap anywhere is 0.208 mm. The coupon does not test the thin lens reveals.
+- P2S slice (Bambu Studio 02.09.01.70, provisional): 27 h 59 min 50 s, 374 layers, 356.43 g (green 108.73, black 107.37, silver 133.41, wine red 6.92). `inspect_slice --review` exits 0 with no geometry release blockers. There are zero support moves in the 15 protected regions, and 1,056 bearing witnesses have material on both sides of an empty running gap. Archive SHA-256 `b7819fd3e05455b567dc574173c00790aac83bdaf67a91951eb226633018ffde`. Exterior support-removal review is still required.
+- Meshes: the 30 STLs have no open edges (vertices matched to 0.0001 mm). 37 edges are shared by four or six triangles where surface patches touch: 7 in each door's black frame at the header return (0.02–2.5 mm long), 2 in `fixed--black` near (72.64, ±16.63, 18.16) and 7 in `fixed--green` near (71, ±21.64, z 30.2–31.4). `bonnet--green` has none. Before the loop `fixed--black` had 96 such edges (some of them open), `fixed--green` 108 and `bonnet--green` 16. The slicer reports no repair.
+
+**Remaining differences.** Each was named by at least two reviewers as minor; none is rated MAJOR. They are disclosed, not built.
+- Front: a soft highlight band on the bonnet beside the far lamp and a small pinch where the bonnet edge meets the lamp's inner end. The lamp's inner shoulder is lower and wider than in the photographs. The lens dome is 0.3 mm flatter and the lens a flat slab with no inner optics, and its reveal is 0.29–0.35 mm against about 0.2 mm. The bumper shelf, indicator end and grille backing are simplified, and the bonnet front has no V creases.
+- Side: the scuttle band is 4.75 mm against about 2.5 mm (the bonnet corner and A-post clearance is 0.39 mm). The front-wing moulding cap is about 3.2 mm against about 6 mm. The sill is bare, the arch-lip ends are abrupt, the greenhouse is skeletal, the C-pillar has micro-folds and the belt line dips.
+- Rear: a thin dark pocket above the rear bumper behind the wheel (the 0.4 mm running clearance), the boot-lid side-seam hairline and the lower backlight seal remain. The tail lamps are bar stacks with a hard black separator; the red stays `#561721`, defended with pixel data from the photographs. The plate is blank.
+
+**Limits.** The overlays carry about ±0.4 mm of trace error and read the model 0.5–0.7 mm low at the front end. The scores are reviewers' opinions of renders and the live viewport; the owner has not yet judged the final car. Nothing has been printed: print the coupon first, then the car, and check the thin lens reveals and the bonnet landings.
+
+## Step 9: the 10/10 loop (round 11 onwards)
+
+The owner rejected the round 10 car although all three reviewers had passed it at 8/10. The complaints: crackled, "holey" panels and ragged chrome in the live viewport, a wrong nose, too little detail and finesse, no exhaust pipe, a wrong shape at the rear corner, and a door frame that seemed to end on the roof. The exit rule is now stricter: **loop until every reviewer scores the car 10/10 for similarity, quality and ease of build.** Six reviewers count: the three acceptance judges (Grok, Sol and Opus) and three challengers (an expert designer, a checker of build quality and simplicity, and an expert on the original photographs). Each is given the real photographs next to matching renders, so that it can judge the shapes, the likeness and the surfaces (no holes, no broken surfaces).
+
+**The crackle was depth precision in the viewport, not geometry.** The model is in millimetres, so Blender's stock 0.01 near clip left about 0.5 mm of depth resolution at the saved camera distance. Sub-millimetre trim, flap, wheel-face and lamp shells z-fought: crackled panels, ragged chrome, white patches on the wheels, speckled tail lamps. Re-rendering the same views with a 20 mm near clip removed all of it, so the surfaces themselves are closed and clean. Every 3D view in every workspace and the camera now save near 0.5 / far 2000, which gives about 0.01 mm of resolution at 300 mm (commit `Antares: bake a 0.5 mm near clip into the saved 3D views and camera`). Resolution still falls with the square of the distance (about 0.03 mm at 500 mm and 0.07 mm at 750 mm), so a detail has to stand proud of a coplanar neighbour by more than that. Far, telephoto review renders use a 20 mm clip and say so; the live-viewport captures use the saved 0.5. The strip that seemed to end on the roof is the bead along the roof gutter where the door frame meets the roof, as on the real car; it looked ragged for the same reason.
+
+**Judge calibration.** Before judging, the three fresh reviewers passed a blind set of ten images: they read every image code back, named the crackled image of each pair as not acceptable, reported that the real car has a tailpipe and the model had none, and listed measurable differences at the nose. They then judge from real photographs beside renders from cameras fitted to them, from close-ups and from captures of the live Blender viewport, and they describe the images before they score. A viewport artefact that the owner would see counts as a MAJOR defect of the deliverable even when the geometry is clean. The differences that two or more judges agreed on became the round 11 work list.
+
+**Round 11 changes.**
+- Bonnet edge: the lowered terrace beside each lamp is gone and the lift is a short, smooth ramp (3.0 mm), which removes the S-wave along the leading edge.
+- Grille: green slats with a silver oval relief (3.5 × 1.5 mm). Each headlamp has a thin divider between its two lenses, three indicator ribs on the outer lens and a reflector ring (about 3.3 mm). Round 12 replaced the ribs and the ring with a smooth reflector bowl.
+- Front plate: a silver blank in a black frame. The fog lamps sit in black surrounds, with the silver lens 0.04 mm proud. The rubbing strip is split per side and ends cleanly at the plate frame.
+- Rear panel: one boot-lid tail panel and a lamp bridge in place of separate pieces; tail lamps split into boot and fixed units; a plain oval badge shape at the right end of the black panel and a boot lock on the centreline; a plate bezel with a blank plate; two bumper pads.
+- Tailpipe: a round pipe with a bright tip under the left end of the rear bumper, as on the real car.
+- Tabs under the rear bumper: a ray-cast probe found the slab hanging beside each rear wheel; it is the wheelhouse web, a 1.55 mm plate that reached down to z 4.6 mm. Its ends now rise to z 9.9 mm, above the bumper's lower edge at z 9.2 mm, and its slopes stay steeper than 45°.
+
+**Gates (round 11 build).**
+- Size: 150.0 mm long (x ±75.0), 440 print meshes (fixed 308 parts, bonnet 22, boot 24, doors 18/15/18/15, wheels 5 each).
+- 0.1° motion gate: zero intersections, zero combined contacts, zero pair contacts and zero sampled closed gaps under 0.32 mm. The lamp seat is 0.080 mm at the boot and 0.107 mm on the fixed body, against a 0.20 mm limit. A separate reveal profile on the STLs finds 0.314 mm in silver at the lamp lens, 0.216 at a green landing and 0.220 in black; the coupon does not test the thin lens reveals. The first round 11 build had only 0.269 mm at the lens's inner top corner, where the bonnet's lift starts inboard of the lens end; a 0.05 mm clearance there, fading out by 1.5 mm further out, restored it.
+- P2S slice (Bambu Studio 02.09.01.70, provisional, exit code 2): 28 h 8 min 52 s, 374 layers, 358.16 g (green 108.76, black 108.05, silver 133.37, wine red 7.98), four filaments. `inspect_slice --review` exits 0 with no geometry release blockers; there are zero support moves in the 15 protected regions, and 1,056 bearing witnesses have material on both sides. Archive SHA-256 `51747e4f34a1e04de155d53fc9f22348f3e999ee00e343f5716b971e2b88e116`. Exterior support-removal review is still required.
+- Meshes: the 30 STLs have no open edges and no flipped neighbours (vertices matched to 0.0001 mm). The same 37 edges as in round 10 are shared by four or six triangles: 28 in the door frames' black headers, 2 in `fixed--black` and 7 in `fixed--green`, none longer than 2.53 mm.
+- The coupon geometry did not change (every vertex is within 0.001 mm of the committed STL), so its archive is the one already committed.
+
+**Differences found before the panel.** Each is minor and not yet built.
+- The lamp lens top is flatter than the real arched top, the real lamp shows a bright multi-facet reflector where the model has a ring, and the grille oval reads slightly egg-shaped.
+- A dark undertray shelf shows below the front valance, and the bumper top is a flat shelf where the real one slopes.
+- The middle band of the tail lamp is black where the real one is ribbed grey: the car has only four colours.
+- Raised for later rounds: the wheel hole pattern, the flush oval fuel flap, the raised centre of the bonnet between its two creases and the diagonal sweep of the rear shoulder.
+
+**Round 11 panel (none scored a 10).** All six reviewers read back the receipt codes of their image packet correctly, so each had seen the real photographs, the matched renders and the live-viewport captures. Scores are similarity, quality and ease of build:
+
+| Reviewer | Similarity | Quality | Ease |
+|---|---:|---:|---:|
+| Designer challenger | 8 | 8 | 8 |
+| Build and quality challenger | 8 | 8 | 8 |
+| Original-photo challenger | 7 | 8 | 8 |
+| Sol | 7 | 7 | 8 |
+| Grok | 7 | 10 | 8 |
+| Opus | 7 | 8 | 7 |
+
+What two or more reviewers named, or one rated MAJOR:
+- **Headlamps:** a grey slab with a black ring and slats that read as toy vents (four reviewers; three MAJOR).
+- **Rear:** flat red bars with stepped ends and no wrap round the corner (three reviewers; two MAJOR), and the rear strip about 0.7 mm low.
+- **Grille and bonnet edge:** Grok found the slat block too tall and Opus found the grille too short; the bonnet's nose edge dipped in too deep a U.
+- **Lens inner top corner:** a bright speck and a soft crease.
+- **Minor:** the boot lid's lower-corner step, bright tabs under the rear garnish, no wing repeater, the wheels and the bare sill.
+- **Ease:** the 0.314 mm lens reveal (the coupon's smallest tested gap is 0.40 mm), the 0.216 and 0.220 mm landings (the coupon's landing sample is 0.24 mm), 37 multiply-shared edges and 32 zero-area triangles, the tailpipe join and the order of support removal.
+- **Quality:** Grok scored 10 (no crackle, holes or ragged edges). Only Sol rated MAJOR a door bead stepping out of the gutter and a rear divider projecting below the sill bead; Grok and Opus found the bead good, and the live-viewport capture looked fine on my check. Round 12 did not target either, so the next panel shows whether they persist.
+
+**Round 12 changes.**
+- **Headlamps:** the black reflector ring and the three indicator ribs are gone; the 0.3 mm divider between headlamp and indicator stays. Each headlamp lens now has a smooth oval dish, about 7.4 × 3.1 mm and 0.3 mm deep (`BOWL_*`), whose rim reads as a clean oval edge. The lens's top-landing strips, now black, stand 0.05 mm behind the lens face (`out` .15 → .10), and the thinned-reveal term `R93` is 0, so the silver lens keeps its full 0.4 mm reveal (measured 0.429 mm against 0.314 mm in round 11).
+- **The speck:** it was the engine's silver intake and head seen through the 0.4 mm shut line above the lamp. They are now graphite.
+- **Grille:** the full-width lower nose panel rises (`GT` 19.7 → 20.3), so the grille's top sits right under the bonnet's edge at about 69 % of the lamp's height (Opus wanted 75–80 %; Grok found the old slat block twice the real slot height). It carries three slats (z 17.5, 18.6 and 19.7) with 0.6 mm open gaps instead of two, and the oval relief moves up to z 18.6.
+- **Rear strip:** a 0.75 mm ramp (`RISE`) lifts the strip from the door chrome to the tail, where it runs level across the whole tail as one moulding. The real car's rear chrome sits about 0.9–1.4 mm above its door chrome. Setting `RISE` to 0 restores a single level.
+- **Tabs under the garnish:** these were the rear wheelhouse webs seen through the 0.5 mm lid slit. The web top is trimmed from z 17.15 to 15.0.
+- **Wing repeater:** a silver 1.5 × 1.0 mm block ahead of each front door shut line, where the real car has an amber lamp.
+- **Ease:** the landing allowance `RG` rose 0.02 → 0.05 mm, so every landing is now at least 0.243 mm (0.216 and 0.220 mm in round 11), against the coupon's 0.24 mm landing sample. The tailpipe sits 0.6 mm higher (`PIPE_Z` 8.5 → 9.1), so its top is buried 0.92 mm in the rear cover's underside at the front end, tapering out over about 2.6 mm (it was about 0.3 mm); that burial is still its only attachment, and the README gives the support-removal order around it.
+- **Viewport fringes:** the rim-lip tip (2.90 → 2.86) and the rear plate blank were refitted so no coplanar faces z-fight in the owner's view.
+- **Mesh hygiene:** the 32 zero-area triangles came from the bevel of the first, very short segment of each window-frame return in the doors' black frames (8 per door); they are welded. The tail-panel inner corners now overlap the centre panel by 0.1 mm instead of meeting it along one edge, and the rolled rear quarter welds the 2 µm slivers its tight corner roll produced. The earlier "37 edges" came from an ad-hoc count that included the edges those degenerate triangles created. The new `scripts/check_mesh.py` is the reproducible measure: on the round 11 STLs it finds 9 edges shared by more than two triangles (2 in `fixed--black`, 7 in `fixed--green`) and the 32 zero-area triangles; on the round 12 STLs it finds none. Welding changed the volume of `fixed--green` by 0.013 mm³ of 11,767 and moved no bounding box.
+
+**Checked and left.**
+- The boot lid's lower-corner jog is on the real car (about 3.6 mm there, 1.3–1.6 mm on the model), so it stays.
+- The dashed hairline under the lamp outline is the sub-pixel chamfer of the lamp surround against the green jamb landing: aliasing, not a hole.
+- The wheel dish matches the owner's photograph and the silver car's (five wedge windows); only one blue side photograph shows seven spokes.
+- Tail-lamp colours differ between cars; the red stays `#561721`.
+
+**Gates (round 12 build).**
+- Size: 150.0 mm long (x ±75.0), 435 mesh objects (fixed 303 parts, bonnet 22, boot 24, doors 18/15/18/15, wheels 5 each).
+- 0.1° motion gate: zero intersections, zero combined contacts, zero pair contacts and zero sampled closed gaps under 0.32 mm. The lamp seat error is 0.080 mm at the boot and 0.107 mm on the fixed body, against a 0.20 mm limit. A separate reveal profile on the STLs finds 0.429 mm in silver at the lamp lens, 0.243 at a green landing and 0.249 in black. Where the bonnet nose crosses a lamp-surround corner the black distance is 0.309 mm: a 0.238 mm vertical landing seen diagonally. The grille-centre lip sits 0.347 mm above the black panel. The lens reveal is above the coupon's smallest tested gap (0.40 mm) and the landings sit at its 0.24 mm landing sample; the coupon does not test the thin reveals over the lenses themselves.
+- P2S slice (Bambu Studio 02.09.01.70, provisional, exit code 2): 28 h 8 min 48 s, 374 layers, 358.03 g (green 108.74, black 108.27, silver 133.04, wine red 7.98), four filaments. `inspect_slice --review` exits 0 with no geometry release blockers: zero support moves in the 15 protected regions, and all 1,056 bearing witnesses have material on both sides with none in the running gap. Archive SHA-256 `4f444de7652df742bf9588221de599768f0403097e6c12f6d0b47a7373da8da0`. The G-code has support up to z 10.5 under the rear cover and up to z 29.1 under each door-mirror tip (the enforcer boxes in `slice.py` reach z 10.8 and 29.5); the earlier text, which said supports end at z 9.2, understated this. Exterior support-removal review is still required.
+- Meshes: `check_mesh.py` finds no open edges, no edges shared by more than two triangles, no flipped triangles and no zero-area triangles in any of the 30 STLs (537,766 triangles).
+- The coupon scripts are unchanged, so the coupon was not re-run and its archive is the one already committed.
+
+**Round 12 panel (none scored a 10).** All six reviewers again read back all 28 receipt codes of their packet correctly. Scores are similarity, quality and ease of build:
+
+| Reviewer | Similarity | Quality | Ease |
+|---|---:|---:|---:|
+| Designer challenger | 8 | 9 | 9 |
+| Build and quality challenger | 8 | 9 | 8 |
+| Original-photo challenger | 7 | 8 | 8 |
+| Sol | 7 | 7 | 8 |
+| Grok | 7 | 10 | 8 |
+| Opus | 7 | 9 | 7 |
+
+What the reviewers named:
+- **Tail lamp:** the outer lamp reads as three equal bars, where the real one is a tall lens that wraps on to the side.
+- **Rear shoulder and boot-lid edge:** the roll is too soft where the real trailing edge is crisp.
+- **Headlamp:** one dish where the real lamp has two reflectors. The indicator end was called both "square" and a "soft blob", so it stayed.
+- **Rear door divider:** its foot hung 0.56 mm below the belt bead.
+- **Nose:** a pale fragment at the lamp's inner brow. It was the engine's intake runner seen through the 1 mm slit between the radiator-crossmember landing and the bonnet skin.
+- **Rear plate:** framed, not recessed as on the real car.
+- **Ease:** the tailpipe's single top anchor and its thin wall (0.49 mm), and the 0.309 mm reveal at the lamp-surround corner.
+- **Minor:** sill and rocker stubs, the widths of the moulding breaks, softness of the bonnet creases, the C-pillar sail and the arch lip.
+
+**Round 13 changes.**
+- **Tail lamps:** the outer lamp group now follows the tail plan as one path: the flat face, the R4.6 plan corner, then 2.4 mm along the quarter's side (`LAMP_WRAP`; the photographs show about 2.5), with rounded ends. The boot group is unchanged, and the lamp seat errors stay at 0.080 mm (boot) and 0.107 mm (fixed).
+- **Rear shoulder and boot edge:** the roll radius `RR` is 1.6 (was 2.0) and the rear quarter's shoulder rounding is 2.2 mm high at the tail (`shoulder_h`, was 2.65), so the trailing edge is crisper. The lid skin's roll now has 5 samples instead of 8: at `RR` 1.6 the 8 samples were 0.09 mm apart, closer than the skin's 0.12 mm bevel, and the first build produced 14 zero-area triangles at the roll's end.
+- **Rear door divider:** its foot now ends at the lower edge of the belt bead.
+- **Rear plate:** the frame stands 0.50 mm proud of the panel (was 0.20 mm) and the blank 0.24 mm, so the blank sits 0.26 mm inside its frame.
+- **Tailpipe:** the bore is 0.55 mm (was 0.66), so the wall is 0.6 mm instead of 0.49; the position is unchanged. Probed on the build at y −19.07 mm: outer z 8.11–10.45 mm, bore 8.72–9.84 mm (wall 0.61 mm). The pipe is buried 0.91, 0.84, 0.58 and 0.12 mm in the rear cover at x 71, 72, 72.5 and 73 mm, and free from x 73.1 mm to its tip at x 74.8 mm.
+- **Headlamps:** two smooth dishes replace the single one (`BOWLS`): a small inner dish about 3.0 × 2.3 mm and 0.25 mm deep, and a large outer dish about 5.6 × 3.1 mm and 0.3 mm deep.
+- **Engine in the bonnet slit:** behind each headlamp the radiator-crossmember landing rises 0.62 mm and runs 0.7 mm deeper, fading out between |y| 18.5 and 21 mm (`BAF`). Its top stands about 0.42 mm under the bonnet skin, and the pale intake runner no longer shows through the slit (the same pixel in the nose three-quarter render now hits the graphite landing).
+
+**Checked and left (round 13).**
+- **Grille height:** the claim that the grille is only about 69 % of the lamp's height was measured against the matched render: 49 px for the grille and 50 px for the lamp, in the same render at the same scale. Nothing was changed.
+- **Chrome strip levels:** the wing, front-door and rear-door strips all span z 15.05–15.61 mm, so the claim that one of them sits at another level does not hold. The only step is the 0.75 mm `RISE` on the tail moulding.
+- **Tail-lamp bands:** the real lamp's bands measure about 28 / 40 / 32 % of its height and the model's tiers the same, so the band split stays.
+- **Left unchanged because the reviewers contradicted each other or the gain is small:** the indicator end, the bonnet creases, the sill and rocker stubs, the moulding break widths, the C-pillar sail, the arch lip, the mirror-tip chamfer, and the 0.309 mm lip-reveal corner (a 0.238 mm vertical landing seen diagonally, above the 0.20 mm landing gate and level with the coupon's 0.24 mm landing sample).
+
+**Gates (round 13 build).**
+- Size: 150.0 mm long (x ±75.0), 435 mesh objects (fixed 303 parts, bonnet 22, boot 24, doors 18/15/18/15, wheels 5 each).
+- 0.1° motion gate: zero intersections, zero combined contacts, zero pair contacts and zero sampled closed gaps under 0.32 mm. The lamp seat error is 0.080 mm at the boot and 0.107 mm on the fixed body, against a 0.20 mm limit. The reveal profile on the STLs is as in round 12: 0.429 mm in silver at the lamp lens, 0.243 at a green landing, 0.245 in black (0.265 where the raised crossmember landing fades out), 0.309 mm at the lamp-surround corner, and 0.347 mm for the grille-centre lip over the black panel.
+- P2S slice (Bambu Studio 02.09.01.70, provisional, exit code 2): 28 h 9 min 46 s, 374 layers, 358.22 g (green 108.68, black 108.48, silver 133.04, wine red 8.01), four filaments. `inspect_slice --review` exits 0 with no geometry release blockers: zero support moves in the 15 protected regions, and all 1,056 bearing witnesses have material on both sides with none in the running gap. Archive SHA-256 `c02059dd655c993aefd56e6324652901ecef375f2717311bda4f9ab1a37d6e6a`. The G-code has support up to z 10.52 under the rear cover (one small patch at the tailpipe reaches z 10.64) and up to z 29.12 under each door-mirror tip; the enforcer boxes in `slice.py` reach z 10.8 and 29.5. Exterior support-removal review is still required.
+- Meshes: `check_mesh.py` finds no open edges, no edges shared by more than two triangles, no flipped triangles and no zero-area triangles in any of the 30 STLs (544,232 triangles).
+- The coupon scripts are unchanged, so the coupon was not re-run and its archive is the one already committed.
+
+**Round 13 panel (none scored a 10).** All six reviewers read back all 30 receipt codes of their packet correctly. Scores are similarity, quality and ease of build:
+
+| Reviewer | Similarity | Quality | Ease |
+|---|---:|---:|---:|
+| Designer challenger | 8 | 9 | 9 |
+| Build and quality challenger | 8 | 9 | 8 |
+| Original-photo challenger | 8 | 8 | 8 |
+| Sol | 7 | 7 | 8 |
+| Grok | 9 | 10 | 10 |
+| Opus | 7 | 10 | 8 |
+
+What the reviewers named:
+- **Rear quarter corner (Opus, MAJOR):** the corner from the quarter's top to the tail still read as a rounded pillow, where the real car has a crisp edge of about 1.3–2 mm over a flat, upright band.
+- **Indicator end (Sol, MAJOR):** the near indicator ended bluntly under a notched brow, where the real lens tapers into the wing.
+- **Sill and rocker stubs (Sol, MAJOR):** the ends of the undertray, floor pan and firewall hung about 1.1 mm below the sill behind the front wheel, about 0.3 mm at the B-pillar and about 0.6 mm ahead of the rear arch.
+- **Named by more than one:** the tailpipe's single top anchor, soft headlamp dishes, a heavy black band in the outer tail lamp (three reviewers) and a thin C-pillar sail. Sol also named the rear-plate surround.
+- **Single opinions:** fog-lamp slots about 4 : 1 against about 2 : 1 on the real car, the grille's slat count, the roof crown, the arch lip, the bumper ledge, the wheel cap, the crossmember ribs under the rear cover, the windscreen feet and the mirror-tip supports.
+
+**Round 14 changes.**
+- **Rear corner:** the roll radius `RR` is 1.2 (was 1.6), the rear quarter's shoulder rounding ends 1.9 mm high at the tail (was 2.2), and the tail face stays upright to 1.5 mm above the lamps before easing to 5° (it eased to 10° from 0.3 mm above, which with the roll read as one 4.4 mm pillow). The lid skin's roll has 4 samples instead of 5: at `RR` 1.2 five were 0.115 mm apart, closer than the skin's 0.12 mm bevel, and the first build produced collapsed triangles at the roll's end.
+- **Sill:** the bottoms of the undertray, the undertray tongue, the floor pan and all three firewall pieces (the centre one and the two beside it) rise from z 4.6 to the rocker's bottom line (5.9), and the A-post's shut face starts there (it started at 5.0), so no stub hangs below the sill beside the wheels. Behind the front wheel the undertray's outline steps up to the sill line. The firewall's centre piece was the last one: its 1.3 mm foot still showed below the sill's front end in a level side view until the second round-14 build.
+- **Indicator end:** the lens's top edge now rounds off over a 2.1 mm run and drops 1.2 mm (`TIPT_RL`, `TIPT_RR`; the lower edge keeps 0.8 mm), so the end is a bullet whose top slopes into the wing instead of a near-vertical cut. The blend into the wing is a quintic ease (`ease5`), which leaves no shading crease where it finishes, and the black strip and surround sink 0.14 mm under the wing's skin at the lens's end (was 0.06 mm): at 0.02 mm proud their faces crossed the lens's and showed as a ragged black flame.
+- **Headlamp dishes:** the inner dish is round (3.2 mm across) and the outer one 5.6 × 3.4 mm, 0.28 and 0.30 mm deep (`BOWLS`). The floor is flatter and the wall steeper (28° at the rim, under the bevel's 30° limit), so the rim reads as a defined oval edge instead of a cloud. The lamp is sampled in 24 plan segments and 26 rows.
+- **Fog lamps:** each is a silver lens about 2.4 : 1 in a black frame (lens z 9.1–11.1, frame 8.8–11.4), seated in its own taller window in the bumper's pocket, where round 13 had slits about 4 : 1.
+- **Tailpipe:** raised 0.25 mm (`PIPE_Z` 9.35), with a 0.5 mm bore (was 0.55) and 24 sides (was 20), so the wall is 0.66 mm (was 0.6). Probed on the build at y −19.07 mm: outer z 8.36–10.71 mm, bore 9.03–10.05 mm (wall 0.66 mm, 0.63 mm at the lip). The pipe is buried 1.17, 1.09, 0.84 and 0.38 mm in the rear cover at x 71.0, 72.0, 72.5 and 73.0 mm, and free from x 73.3 mm to its tip at x 74.8 mm.
+
+**Checked and left (round 14).**
+- **Indicator-lens crease:** the lens's outer face has a ridge of about 0.035 mm near its end, where the plan's normal turns from 35° to 0°; the wing's own surface scans smooth. It shows only at about 45 px/mm, far below the printer's resolution, and a proper fix would shift the lens, strip and landing heights against each other.
+- **Brow step:** the lens's top still falls about 0.7 mm under the headlamp's brow before its rounded end.
+- **Dashed hairline under the headlamp:** as in round 12, the sub-pixel chamfer of the lamp surround against the green jamb landing.
+- **Tail-lamp black band** (three reviewers): the middle band is black because the car has only four colours. Its share of the lamp's height, 38–42 %, matches the photographs (about 40 %), so it stays.
+- **Low parts still below the sill line:** the engine undertray (z 4.6 between and just ahead of the front wheel, then rising to the bumper), the wheelhouse webs, the sump (5.5) and the rear seat bulkhead. In level side renders (1° above level, 28 px/mm) the tyres hide all of them except the undertray's sloped plate ahead of the front wheel, which reads as a skid plate under the bumper. No reviewer named it, so it stays.
+- **Left unchanged because they were single opinions:** the C-pillar sail, the plate surround, the wheel cap, the bumper ledge, the grille's slat count, the roof crown, the arch lip, the mirror-tip supports and the windscreen feet.
+
+**Gates (round 14 build).**
+- Size: 150.0 mm long (x ±75.0), 435 mesh objects (fixed 303 parts, bonnet 22, boot 24, doors 18/15/18/15, wheels 5 each).
+- 0.1° motion gate: zero intersections, zero combined contacts, zero pair contacts and zero sampled closed gaps under 0.32 mm. The lamp seat error is 0.080 mm at the boot and 0.107 mm on the fixed body, against a 0.20 mm limit. The reveal profile on the STLs is as in round 13: 0.429 mm in silver at the lamp lens, 0.243 at a green landing, 0.245 in black (0.265 where the raised crossmember landing fades out), about 0.31 mm at the lamp-surround corner, and 0.347 mm for the grille-centre lip over the black panel.
+- P2S slice (Bambu Studio 02.09.01.70, provisional, exit code 2): 27 h 58 min 30 s, 374 layers, 356.00 g (green 105.97, black 108.93, silver 133.08, wine red 8.02), four filaments. `inspect_slice --review` exits 0 with no geometry release blockers: zero support moves in the 15 protected regions, and all 1,056 bearing witnesses have material on both sides with none in the running gap. Archive SHA-256 `92ddce9b313cf00a6825039c93254c8302146a4f41679d41f5d7082361f49530`. The G-code has support up to z 10.52 under the rear cover and up to z 29.12 under each door-mirror tip; the enforcer boxes in `slice.py` reach z 10.8 and 29.5, and the tailpipe's top is at z 10.71. Exterior support-removal review is still required.
+- Meshes: `check_mesh.py` finds no open edges, no edges shared by more than two triangles, no flipped triangles and no zero-area triangles in any of the 30 STLs (567,834 triangles).
+- The coupon scripts are unchanged, so the coupon was not re-run and its archive is the one already committed.
+
+**Status.** Round 14 is built and passes every gate above. The panel has not scored it yet; this step carries the scores, and the changes they lead to, as the loop continues.

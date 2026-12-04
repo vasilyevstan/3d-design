@@ -36,7 +36,7 @@ APP = Path("/Applications/BambuStudio.app/Contents")
 MACHINE = "Bambu Lab P2S 0.4 nozzle"
 PROCESS = "0.12mm High Quality @BBL P2S"
 FILAMENT = "Bambu PLA Basic @BBL P2S"
-PALETTE = {"green": "#11251C", "black": "#171717", "silver": "#B9BEC2", "red": "#7A1F2A"}
+PALETTE = {"green": "#11251C", "black": "#171717", "silver": "#B9BEC2", "red": "#561721"}
 # Studio clips each overlapping volume by the volumes listed after it (measured: later wins),
 # so the body goes first and every accent prints over it; silver plates win over the black tail band.
 PRIORITY = ("green", "black", "red", "silver")
@@ -169,7 +169,8 @@ def exterior_enforcers():
              "cabin_floor": [-30, -17.0, 0, 30, 17.0, 7.8],
              "boot_floor": [43, -13.6, 0, 75, 13.6, 9.4],
              "nose_valance": [-75, -27, 0, -55.6, 27, 8.4],
-             "tail_valance": [55.5, -27, 0, 75, 27, 8.4]}
+             # the rear cover's underside lifts to about 10.5 mm at the corners, so supports must reach it
+             "tail_valance": [55.5, -27, 0, 75, 27, 10.8]}
     for sign, side in ((-1, "left"), (1, "right")):
         y = sorted([sign*17.8, sign*27.5])
         boxes[f"{side}_rocker"] = [-31.5, y[0], 0, 31.7, y[1], 7.85]

@@ -147,11 +147,11 @@ class SupportAudit:
                         "bonnet_skin": [-70.8, -20.5, 17.5, -25.5, 20.5, 27.5],
                         "boot_skin": [44.5, -20.5, 21.5, 70.8, 20.5, 29.5]}
         for side, s in (("L", -1), ("R", 1)):
-            # The boot lid jog edge over its rail, the A-pillar's first layers and the door header underside.
-            for name, (x0, x1, a, b, z0, z1) in {"boot_jog": (54.0, 58.4, 15.5, 21.2, 30.0, 32.4),
+            # The tapered lid edge and hinge cover, the A-pillar's first layers and the door header underside.
+            for name, (x0, x1, a, b, z0, z1) in {"boot_taper": (54.8, 67, 18.5, 21.3, 29.5, 32.4),
                                                   "a_pillar_foot": (-32.6, -28.0, 19.17, 24.4, 30.9, 31.8),
-                                                  "front_header": (-13.94, 3.5, 21.46, 23.13, 42.2, 43.2),
-                                                  "rear_header": (5.2, 33.0, 21.47, 23.34, 41.4, 43.0)}.items():
+                                                  "front_header": (-13.94, 3.5, 20.25, 22.75, 41.1, 43.2),
+                                                  "rear_header": (5.2, 33.0, 20.25, 22.75, 40.2, 43.0)}.items():
                 self.samples[f"{side}_{name}"] = [x0, min(s*a, s*b), z0, x1, max(s*a, s*b), z1]
         for name, b in self.regions.items():
             if name.endswith("_wheel"):
