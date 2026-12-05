@@ -873,7 +873,8 @@ for side in (1, -1):
     add.append(coaming_solid(side))
 add.append(coachroof("CR_outer", 0.0, 2.5))
 roof_mast = pc(RT, X_MAST)
-add.append(prism("MastCollar", stadium(X_MAST, 0, 7.4, 6.0), "z", roof_mast-1.5, roof_mast+0.8))
+MAST_COLLAR_TOP = roof_mast+0.8
+add.append(prism("MastCollar", stadium(X_MAST, 0, 7.4, 6.0), "z", roof_mast-1.5, MAST_COLLAR_TOP))
 ZB = deck_z(94.0, 0.0)
 # printed rig (rev 10): no thread padeyes. Chainplate blocks with funnel pockets take the feet of the printed
 # mast + shroud frame; a stemhead block with a pocket on the stay axis takes the foot tab of the printed furler.
@@ -902,18 +903,24 @@ FURL_N = (FURL_T[1], -FURL_T[0])               # in-plane normal (points forward
 FURL_Y0 = -0.6                                 # flat (print-bed) face of the furler, y = const
 FTAB_A, FTAB_H, FURL_DRUM_S = 0.55, 1.1, 1.0   # foot tab half-width / thickness; drum bottom 1 mm above the block
 FPOCKET = (FTAB_A+0.2, FURL_Y0-0.2, FURL_Y0+FTAB_H+0.2, 4.0)   # seat half-width, y0, y1, depth along the axis
-FTAB_L = 4.2                                   # rev18: tab below the drum (was 3.4): 3.2 mm in the pocket, 0.8 off its floor
-# rev18: keyed masthead tang. The open U-hook let the head slide off sideways (the foot tab allows ~+-18 mm at the
-# head); a flat J-tang on the furler head now drops into a slot in the masthead cap. Cheeks hold it sideways, a low
-# front lip holds it fore and aft (a nudge or a bow-down tilt can no longer walk it out); lift the head ~1.6 mm to
-# fit or remove. Gravity slides the leaning furler down the stay and swings it aft onto the slot floor.
-TANG_T, TANG_CLR, TANG_C = 1.0, 0.25, 0.2      # tang thickness in y (bed face; 0.2+5x0.16 layers); side / other clearance
-SLOT_Y = (FURL_Y0-TANG_CLR, FURL_Y0+TANG_T+TANG_CLR)
-SLOT_YM = 0.5*(SLOT_Y[0]+SLOT_Y[1])
-CAP_HW = 0.5*(SLOT_Y[1]-SLOT_Y[0])+1.0         # cap centred on the slot, 1.0 mm cheeks (was +-1.2 around the mast)
-SLOT_X0, SLOT_Z0 = CAP_XA+0.8, CAP_TOP-2.8     # slot: 0.8 mm aft wall, floor 2.8 below the cap top
-LIP_X, LIP_TOP, LIP_CH = CAP_XF-0.6, CAP_TOP-1.2, 0.4   # front lip 0.6 thick, 1.6 high, 0.4 chamfer on its aft top
-HEAD_GAP = 0.6                                 # head body to cap front: room for the mainsail head lashing
+FTAB_L = FURL_DRUM_S+FPOCKET[3]-0.1           # rev23: the tab bottoms on the pocket floor (0.1 nominal), 3.9 engaged; the foot
+                                               # (not the head) now sets the furler's height
+# rev23: plain masthead cap and two D-pins lying on the mast's aft (print) face, standing up from the cap like the
+# VHF whip and the wind-vane spindle. The furler's head eye drops over the port pin, the display main's head eye over
+# the starboard pin (the two parts print face-down on opposite sides, so their eye centres cannot share one pin);
+# each lifts off on its own. Fitting the furler: eye on the pin first, then lower it so the foot tab finds its pocket
+# (the head slides 4.2 mm down the pin while the foot slides 4.0 mm along the stay; the furler turns only ~0.3 deg).
+CAP_Y = (-2.5, 1.7)                            # cap block y extent (carries both pins)
+PIN_R, PIN_CH = 0.7, 0.3                       # Ø1.4 pins, 0.3 mm tip chamfer
+PIN_XC = MAST_XA+math.sqrt(PIN_R**2-0.495**2)  # D-pin: 0.99 mm flat chord on the print face
+PIN_F = (0.8, CAP_TOP+8.0)                     # furler pin (y, top z): eye centre = furler bed face -0.6 + 0.5 + 0.9
+PIN_M = (-1.6, CAP_TOP+5.0)                    # main pin: display-sail bed face -0.3 - 0.4 - 0.9
+EYE_R, EYE_WALL = 0.9, 0.8                     # Ø1.8 eyes (0.2 mm per side), 0.8 mm walls
+EYE_X = (PIN_XC-EYE_R-EYE_WALL, PIN_XC+EYE_R+EYE_WALL)
+FEYE_Z = (CAP_TOP+1.8, CAP_TOP+3.8)            # furler eye block seated, 0.6 above the main's eye (r2: +0.3 mast tolerance)
+MEYE_Z = (CAP_TOP, CAP_TOP+1.2)                # display main eye block, resting on the cap
+FEYE_Y = (FURL_Y0, PIN_F[0]+EYE_R*math.sqrt(2)+0.8)   # floor 0.5, teardrop peak, 0.8 roof
+HEAD_GAP = 0.6                                 # head body to cap front
 
 
 def funnel(name, cx, cy, seat, mouth, z_floor, z_top, flare=0.6):
@@ -1710,15 +1717,38 @@ mast_rings = [[(x, y, MAST_HEEL) for x, y in mast_section(*mast_dw(MAST_HEEL), -
 mast_rings += [[(x, y, z) for x, y in mast_section(*mast_dw(z))] for z in MZ[1:]]
 mast = rings_solid("MastSpar", mast_rings)
 dt, wt = mast_dw(MAST_TOP)
-G.boolean(mast, pad("MastCap", MAST_XA, MAST_XA+dt+0.45, SLOT_YM-CAP_HW, SLOT_YM+CAP_HW, MAST_TOP-5.0, MAST_TOP+0.6, 0.45, 0.25),
+G.boolean(mast, pad("MastCap", MAST_XA, MAST_XA+dt+0.45, CAP_Y[0], CAP_Y[1], MAST_TOP-5.0, CAP_TOP, 0.45, 0.25),
           "UNION")
-G.boolean(mast, prism("TangSlot", [(SLOT_X0, SLOT_Z0), (LIP_X, SLOT_Z0), (LIP_X, LIP_TOP-LIP_CH), (LIP_X+LIP_CH, LIP_TOP),
-                                   (CAP_XF+1.0, LIP_TOP), (CAP_XF+1.0, CAP_TOP+1.0), (SLOT_X0, CAP_TOP+1.0)],
-                      "y", SLOT_Y[0], SLOT_Y[1]), "DIFFERENCE")
-G.boolean(mast, prism_x("SlotLeadIn", [(SLOT_Y[0], CAP_TOP-0.3), (SLOT_Y[0]-0.31, CAP_TOP+0.01), (SLOT_Y[0]-0.31, CAP_TOP+1.0),
-                                       (SLOT_Y[1]+0.31, CAP_TOP+1.0), (SLOT_Y[1]+0.31, CAP_TOP+0.01), (SLOT_Y[1], CAP_TOP-0.3)],
-                        SLOT_X0, CAP_XF+1.0), "DIFFERENCE")      # 0.3 mm lead-in on the cheek tops
+
+
+def d_rings(xc, yc, r, zs, n=18):
+    """Circle (xc, yc, r) cut flat at the print face x = MAST_XA; zs = [(z, scale)] (scaled about the chord middle)."""
+    a0 = math.acos((MAST_XA-xc)/r)
+    out = []
+    for z_, k_ in zs:
+        ring = []
+        for i in range(n+1):
+            a_ = -a0+2*a0*i/n
+            ring.append((MAST_XA+(xc+r*math.cos(a_)-MAST_XA)*k_, yc+r*math.sin(a_)*k_, z_))
+        out.append(ring)
+    return out
+
+
+for nm_, (py_, ptop_) in (("PinFurler", PIN_F), ("PinMain", PIN_M)):
+    G.boolean(mast, rings_solid(nm_, d_rings(PIN_XC, py_, PIN_R, [(CAP_TOP-0.6, 1.0), (ptop_-PIN_CH, 1.0),
+                                                                   (ptop_, 0.55)])), "UNION")
+# rev23 gooseneck: a round neck (Ø2.54, flat 1.0 mm chord on the print face) between the saddle and a new upper
+# collar; the boom's nose jaw snaps onto it from aft and swings round it, captured by the collars
+NECK_R = 1.27
+NECK_XC = MAST_XA+math.sqrt(NECK_R**2-0.5**2)
+NECK_Z = (GOOSE_Z, GOOSE_Z+3.15)
+COLLAR_H = 0.8
+G.boolean(mast, rbox("NeckCut", MAST_XA-1.0, MAST_XA+d43+2.0, -3.0, 3.0, NECK_Z[0]-0.2, NECK_Z[1]+0.2, 0.3), "DIFFERENCE")
+G.boolean(mast, rings_solid("Neck", d_rings(NECK_XC, 0.0, NECK_R, [(NECK_Z[0]-0.6, 1.0), (NECK_Z[1]+0.6, 1.0)], 28)),
+          "UNION")
 G.boolean(mast, rbox("Gooseneck", MAST_XA, MAST_XA+d43+0.8, -(w43/2+1.2), w43/2+1.2, GOOSE_Z-1.4, GOOSE_Z, 0.6), "UNION")
+G.boolean(mast, rbox("GooseCollar", MAST_XA, MAST_XA+d43+0.8, -(w43/2+1.2), w43/2+1.2, NECK_Z[1], NECK_Z[1]+COLLAR_H, 0.6),
+          "UNION")
 spar_only = dup(mast, "SparOnly")
 # printed shroud frame (navy, part "Shrouds"): cap shrouds hounds -> spreader tips -> chainplate, lowers from below
 # the lower spreader root; a flat 0.6 mm frame on the mast's aft print face. Tabs at the feet drop into the
@@ -1774,6 +1804,12 @@ for s in (1, -1):
     else:
         G.boolean(shrouds, side, "UNION")
 G.boolean(shrouds, spar_only, "DIFFERENCE")
+# rev23 navy marks inlaid in the aft face (same 0.6 mm layers as the shroud frame): a home bar whose lower edge meets
+# the deck-collar top when the mast is fully seated, and three tape-wrap ticks for sailing with the paper main
+HOME_Z = (MAST_COLLAR_TOP, MAST_COLLAR_TOP+1.5)
+LUFF_TICKS = [75.0, 125.0, 190.0]
+for nm_, z0_, z1_, hw_ in [("HomeBar", HOME_Z[0], HOME_Z[1], 0.7)]+[("Tick", z_-0.4, z_+0.4, 0.4) for z_ in LUFF_TICKS]:
+    G.boolean(shrouds, rbox(nm_, MAST_XA, MAST_XA+SHR_T, -hw_, hw_, z0_, z1_, 0.15, 3), "UNION")
 for i, (zsp, half) in enumerate(SPREADERS):
     dep, h0, h1 = SPREADER_SEC[i]
     poly = [(-half, zsp-h1/2), (0.0, zsp-h0/2), (half, zsp-h1/2), (half, zsp+h1/2), (0.0, zsp+h0/2), (-half, zsp+h1/2)]
@@ -1809,9 +1845,9 @@ def furl_ring(s, a, c, n=24):
 
 # rev16: the v7l body (1.1-2.2 mm wide, 1.3-1.6 mm tall, ~0.95 mm on the bed over its upper half) was too thin to print
 DRUM_S0, DRUM_S1 = FURL_DRUM_S, FURL_DRUM_S+1.6
-BODY_A0, BODY_A, BODY_A1 = 1.3, 1.7, 1.15     # half-widths: drum top, belly (s 12-45), head: 2.6 / 3.4 / 2.3 mm
+BODY_A0, BODY_A, BODY_A1 = 1.3, 1.7, 1.4      # half-widths: drum top, belly (s 12-45), head: 2.6 / 3.4 / 2.8 mm (rev23)
 BODY_S1, BODY_S2 = 12.0, 45.0
-BODY_H, BODY_H1 = 2.4, 2.0                     # print height at the belly and at the head
+BODY_H, BODY_H1 = 3.0, 2.6                     # print height at the belly and at the head (rev23: was 2.4 / 2.0)
 HEAD_CLR = HOOK_B[0]-CAP_XF-HEAD_GAP                  # last ~3 mm narrow: aft edge >= HEAD_GAP from the cap front
 drum = rings_solid("FurlerDrum", [furl_ring(DRUM_S0, 1.5, 1.5), furl_ring(DRUM_S0+0.3, 1.9, 1.87),   # 3.8 x 2.8 mm
                                   furl_ring(DRUM_S1-0.3, 1.9, 1.87), furl_ring(DRUM_S1, 1.5, 1.5)])
@@ -1831,36 +1867,69 @@ for s_ in _ss:
     a_ = min(a_, (HEAD_CLR+(-FURL_T[0])*(FURL_L-s_))/FURL_N[0])   # stay clear of the masthead cap (runs 5 mm down)
     body_rings.append(furl_ring(s_, a_, h_/(1+FURL_F)))
 furler = rings_solid("FurlerBody", body_rings)
-# rev18: flat J-tang from the head: a bridge over the lip and a leg down behind it (design pose: TANG_C off the aft
-# wall, the floor, the lip and its top; TANG_CLR each side)
-tx0, tz0, tz1 = SLOT_X0+TANG_C, SLOT_Z0+TANG_C, CAP_TOP+0.4
-lx1, zb, nx = LIP_X-TANG_C, LIP_TOP+TANG_C, CAP_XF+HEAD_GAP    # leg front, bridge underside, front part aft face
-tx1 = HOOK_B[0]+0.7                             # bottom front corner, inside the body
-tx2 = tx1+FURL_T[0]/FURL_T[1]*(tz1-tz0)         # front edge parallel to the stay
-tang = [(tx0+0.25, tz0), (lx1, tz0),            # leg (0.25 mm chamfer aft only: its square front locks on the lip)
-        (lx1, zb-0.3), (lx1+0.3, zb), (nx, zb), (nx, tz0), (tx1, tz0)]   # 0.3 mm root fillet, parallel to the lip chamfer
-tang += [(tx2-0.5+0.5*math.cos(math.radians(a_)), tz1-0.5+0.5*math.sin(math.radians(a_))) for a_ in range(0, 91, 15)]
-tang += [(tx0+0.5+0.5*math.cos(math.radians(a_)), tz1-0.5+0.5*math.sin(math.radians(a_))) for a_ in range(90, 181, 15)]
-tang += [(tx0, tz0+0.25)]
-G.boolean(furler, prism("FurlerTang", tang, "y", FURL_Y0, FURL_Y0+TANG_T), "UNION")
+# rev23: head arm over the cap to an eye block round the port masthead pin (eye axis = model z, so it prints as a
+# horizontal Ø1.8 hole with a teardrop roof: 0.5 floor, 0.8 roof). Design pose = seated (foot tab on the pocket floor).
+LEG_X = CAP_XF+HEAD_GAP
+arm = [(LEG_X, CAP_TOP-4.1), (HOOK_B[0]+1.1, CAP_TOP-4.1), (HOOK_B[0]+0.4, FEYE_Z[1]-0.5), (HOOK_B[0]-0.1, FEYE_Z[1]),
+       (EYE_X[0]+0.6, FEYE_Z[1]), (EYE_X[0], FEYE_Z[1]-0.6), (EYE_X[0], FEYE_Z[0]+0.3), (EYE_X[0]+0.3, FEYE_Z[0]),
+       (LEG_X-0.4, FEYE_Z[0]), (LEG_X, FEYE_Z[0]-0.4)]
+G.boolean(furler, prism("FurlerArm", arm, "y", FEYE_Y[0], FEYE_Y[1]), "UNION")
+
+
+def eye_drop(xc, yc, r, up, n=24):
+    """(x, y) outline of a Ø2r hole with a 45-degree peak towards +y (up=1) or -y (up=-1)."""
+    pts = [(xc+r*math.cos(math.radians(135+270*k/n)), yc+up*r*math.sin(math.radians(135+270*k/n))) for k in range(n+1)]
+    pts.append((xc, yc+up*r*math.sqrt(2)))
+    return pts if up > 0 else list(reversed(pts))
+
+
+G.boolean(furler, prism("FurlerEye", eye_drop(PIN_XC, PIN_F[0], EYE_R, 1), "z", FEYE_Z[0]-1.0, FEYE_Z[1]+1.0), "DIFFERENCE")
 furler.name = "Furler"; drum.name = "Furler_ink"
-log("furler length", round(FURL_L, 2), "axis", [round(v, 4) for v in FURL_T], "tang x", (round(tx0, 2), round(tx1, 2)),
-    "tang z", (round(tz0, 2), round(tz1, 2)), "cap", (round(CAP_XA, 2), round(CAP_XF, 2), round(CAP_TOP, 2)),
-    "slot", (round(SLOT_X0, 2), round(SLOT_Z0, 2), SLOT_Y), "lip", (round(LIP_X, 2), round(LIP_TOP, 2)), "leg", round(lx1-tx0, 2))
+log("furler length", round(FURL_L, 2), "axis", [round(v, 4) for v in FURL_T], "eye z", FEYE_Z, "eye y", FEYE_Y,
+    "cap", (round(CAP_XA, 2), round(CAP_XF, 2), round(CAP_TOP, 2)), "pins", PIN_F, PIN_M, "pin xc", round(PIN_XC, 3))
 log("mast section heel", mast_dw(0.0), "gooseneck", (round(d43, 2), round(w43, 2)), "top", (round(dt, 2), round(wt, 2)))
 
 BOOM_Z0, BOOM_H, BOOM_W = GOOSE_Z+0.05, 2.6, 1.9
 BOOM_AFT = -45.5
-BOOM_FWD = MAST_XA-0.35
-boom = prism_x("BoomSpar", rrect(-BOOM_W/2, BOOM_W/2, BOOM_Z0, BOOM_Z0+BOOM_H, 0.65), BOOM_AFT+1.0, BOOM_FWD-1.0)
+# rev23: snap jaw on the boom nose (prints flat with the boom): cavity Ø2.80 round the Ø2.54 neck, mouth 2.30 with a
+# flared lead-in, arms 0.8 at the root tapering to 0.6 at the tips (~1.7 % snap strain). Push the boom forward onto
+# the neck until it clicks; it swings round the neck and the saddle / upper collar keep it from sliding up or down.
+# v7s slice check: 0.6 mm tips sliced as one centre line with the tips dropped (printed mouth ~2.7, no snap), so the
+# arms are a uniform 0.9 (two full 0.45 walls to the tip) with round ends that act as the lead-in; mouth 2.34.
+JAW_R, JAW_MOUTH, JAW_T = 1.40, 2.34, (0.9, 0.9)
+_rc = JAW_R+JAW_T[0]/2
+_tm = math.asin((JAW_MOUTH/2+JAW_T[0]/2)/_rc)       # the round ends' closest approach is the mouth
+_ang = [_tm+(2*math.pi-2*_tm)*k/40 for k in range(41)]
+
+
+def _cap(a_, sgn, phis):
+    """Round arm end at angle a_: points C + r(cos(phi) radial + sin(phi) tangent), tangent pointing off the arm."""
+    cx_, cy_, r_ = NECK_XC+_rc*math.cos(a_), _rc*math.sin(a_), JAW_T[0]/2
+    rad_, tan_ = (math.cos(a_), math.sin(a_)), (-sgn*math.sin(a_), sgn*math.cos(a_))
+    return [(cx_+r_*(math.cos(f_)*rad_[0]+math.sin(f_)*tan_[0]), cy_+r_*(math.cos(f_)*rad_[1]+math.sin(f_)*tan_[1]))
+            for f_ in phis]
+
+
+_ph = [math.pi*k_/12 for k_ in range(1, 12)]
+jaw = [(NECK_XC+JAW_R*math.cos(a_), JAW_R*math.sin(a_)) for a_ in _ang]
+jaw += _cap(_ang[-1], 1, _ph[::-1])
+jaw += [(NECK_XC+(JAW_R+JAW_T[0])*math.cos(a_), (JAW_R+JAW_T[0])*math.sin(a_)) for a_ in reversed(_ang)]
+jaw += _cap(_ang[0], -1, _ph)
+JAW_BACK = NECK_XC-JAW_R-JAW_T[0]
+boom = prism_x("BoomSpar", rrect(-BOOM_W/2, BOOM_W/2, BOOM_Z0, BOOM_Z0+BOOM_H, 0.65), BOOM_AFT+1.0, NECK_XC-JAW_R-0.3)
 G.boolean(boom, rbox("BoomEnd", BOOM_AFT, BOOM_AFT+5.0, -1.25, 1.25, BOOM_Z0, BOOM_Z0+BOOM_H, 1.2), "UNION")
-G.boolean(boom, rbox("BoomTongue", BOOM_FWD-4.0, BOOM_FWD, -1.2, 1.2, BOOM_Z0, BOOM_Z0+BOOM_H, 1.15), "UNION")
-BOOM_HOLES = {"gooseneck loop": BOOM_FWD-1.3, "mainsheet": TRAV_X, "clew start": TRAV_X-3.6,
+G.boolean(boom, prism("BoomJaw", jaw, "z", BOOM_Z0, BOOM_Z0+BOOM_H), "UNION")
+BOOM_HOLES = {"tack": JAW_BACK-1.45, "mainsheet": TRAV_X, "clew start": TRAV_X-3.6,
               "clew medium": -32.5, "clew": BOOM_AFT+1.25}
 for k_, (x0_, x1_) in {"sheet": (TRAV_X-5.3, TRAV_X+1.7), "medium": (-34.2, -30.8)}.items():
     G.boolean(boom, rbox("BoomBoss", x0_, x1_, -1.2, 1.2, BOOM_Z0, BOOM_Z0+BOOM_H, 0.35), "UNION")
 for k, hx in BOOM_HOLES.items():
     G.boolean(boom, lathe("BoomHole", hx, 0, [(0.42, BOOM_Z0-1), (0.42, BOOM_Z0+BOOM_H+1)], 16), "DIFFERENCE")
+# rev23: dimple count = hole number from aft: 1 full, 2 medium, 3 start
+for hx_, n_, d_ in ((BOOM_HOLES["clew start"], 3, -1), (BOOM_HOLES["clew medium"], 2, -1), (BOOM_HOLES["clew"], 1, 1)):
+    for k_ in range(n_):
+        G.boolean(boom, lathe("ClewDot", hx_+d_*(1.25+0.95*k_), 0, [(0.35, BOOM_Z0+BOOM_H-0.3), (0.35, BOOM_Z0+BOOM_H+1)], 12),
+                  "DIFFERENCE")
 boom.name = "Boom"
 rudder = naca_rudder("RudderBlade", X_RUD)
 RUD_INK_Z = 9.0
@@ -2165,12 +2234,13 @@ json.dump({"parts": tot, "canoe_cm3": vol*SX/1000, "LCB": (LCB-X_CENTER)*SX,
                       "axis_head": (fx(HOOK_B[0]), 0.0, HOOK_B[1]), "length_mm": round(FURL_L*1.0, 2),
                       "body_max_width_mm": 2*BODY_A, "body_head_width_mm": 2*BODY_A1, "body_height_mm": [BODY_H, BODY_H1], "flat_face_y": FURL_Y0, "drum_s": [DRUM_S0, DRUM_S1],
                       "foot_tab": [2*FTAB_A, FTAB_H, FTAB_L], "stemhead_pocket": FPOCKET,
-                      "tang": {"x": (fx(tx0), fx(tx1)), "z": (tz0, tz1), "t_mm": TANG_T, "clearance": TANG_CLR,
-                               "leg_x": (fx(tx0), fx(lx1)), "bridge_z0": zb},
-                      "slot": {"x0": fx(SLOT_X0), "x_front": fx(CAP_XF), "z0": SLOT_Z0, "top_z": CAP_TOP, "y": SLOT_Y,
-                               "cap_width_mm": 2*CAP_HW, "cap_y": (SLOT_YM-CAP_HW, SLOT_YM+CAP_HW),
-                               "aft_wall_mm": SLOT_X0-CAP_XA, "head_gap_mm": HEAD_GAP,
-                               "lip": {"x0": fx(LIP_X), "top_z": LIP_TOP, "t_mm": CAP_XF-LIP_X, "chamfer": LIP_CH}}},
+                      "eye": {"x": (fx(EYE_X[0]), fx(EYE_X[1])), "y": FEYE_Y, "z": FEYE_Z, "r": EYE_R}},
+           "masthead": {"cap_top": CAP_TOP, "cap_x": (fx(CAP_XA), fx(CAP_XF)), "cap_y": CAP_Y, "pin_r": PIN_R,
+                        "pin_xc": fx(PIN_XC), "pin_furler": PIN_F, "pin_main": PIN_M, "eye_r": EYE_R, "eye_wall": EYE_WALL,
+                        "eye_x": (fx(EYE_X[0]), fx(EYE_X[1])), "main_eye_z": MEYE_Z, "furler_eye_z": FEYE_Z},
+           "gooseneck": {"neck_xc": fx(NECK_XC), "neck_r": NECK_R, "neck_z": NECK_Z, "collar_h": COLLAR_H,
+                         "jaw_r": JAW_R, "jaw_mouth": JAW_MOUTH, "jaw_t": JAW_T},
+           "marks": {"home_bar_z": HOME_Z, "luff_ticks_z": LUFF_TICKS, "deck_collar_top": MAST_COLLAR_TOP},
            "display_only_parts": ["Furler", "Furler_ink"],
            "wheel": {"x": fx(WHEEL_X), "y": WHEEL_Y, "z": WHEEL_Z, "r": WHEEL_R},
            "rudder_x": fx(X_RUD)}, open(os.path.join(OUT, "stats.json"), "w"), indent=1)
@@ -2236,17 +2306,6 @@ sail["printable"] = False
 sail.data.materials.append(material("Paper sail preview", (0.96, 0.94, 0.84, 1)))
 
 stay_paths = {"Preview_Mainsheet": [(fx(TRAV_X), 0.0, BOOM_Z0), (fx(SHEET_EYE[0]), 0.0, SHEET_EYE[2])]}
-# rev 17: the gooseneck lashing - stopper knot on the boom top, down through the boom's forward hole, both legs out under
-# the boom nose and level forward to two tight turns round the mast resting on the saddle top. The legs leave from the
-# underside, so a drop of the boom nose stretches them (they carry it); a route from the boom top down to the saddle
-# would only pull the nose down (round-2 review).
-GX_, LZ_ = fx(BOOM_HOLES["gooseneck loop"]), GOOSE_Z+0.12      # 0.24 thread resting on the saddle top
-LB_, KT_ = BOOM_Z0-0.12, BOOM_Z0+BOOM_H+0.12                    # leg under the boom; knot on the boom top
-stay_paths["Preview_GooseneckLashing"] = [
-    (GX_, 0.0, KT_), (GX_, 0.0, LB_), (fx(BOOM_FWD), w43/2-0.2, LB_), (fx(MAST_XA+0.4), w43/2+0.25, LZ_),
-    (fx(MAST_XA+d43*0.6), w43/2+0.15, LZ_), (fx(MAST_XA+d43+0.25), 0.0, LZ_), (fx(MAST_XA+d43*0.6), -(w43/2+0.15), LZ_),
-    (fx(MAST_XA+0.4), -(w43/2+0.25), LZ_), (fx(BOOM_FWD), -(w43/2-0.2), LB_), (GX_, 0.0, LB_), (GX_, 0.0, KT_)]
-stay_paths["Preview_GooseneckKnot"] = [(GX_-0.22, 0.0, KT_+0.05), (GX_+0.22, 0.0, KT_+0.05)]
 build_stats.update(build_stats_extra)
 build_stats["anchor"] = {"toe_u": round(ANCHOR_U0, 2), "crown_front_x_prescale": ANCH_X1, "cheek_end_x_prescale": CHEEK_X1,
                          "roller": ROLLER, "shackle": SHACKLE, "fluke_shadow_gap_mm": FL_OT,

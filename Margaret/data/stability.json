@@ -1,5 +1,5 @@
 {
- "PLA_g": 50.13,
+ "PLA_g": 50.19,
  "PLA_source": "sliced per object",
  "extras_g": {
   "paper sail 80 g/m2 (full)": 0.53,
@@ -11,7 +11,7 @@
  "displacement_g_at_DWL": 63.88,
  "LCB_x": -4.0,
  "VCB_z": -10.62,
- "lead_needed_g": 11.76,
+ "lead_needed_g": 11.7,
  "lead_balls_3mm": 74,
  "lead_capacity_balls_discrete": 127,
  "lead_capacity_g_discrete": 20.3,
@@ -20,7 +20,7 @@
  "ball_d_mm": 3.0,
  "lead_fill_top_z": -47.75,
  "fill_method": "discrete lowest-first",
- "lead_x_needed_for_level_trim": -9.79,
+ "lead_x_needed_for_level_trim": -9.97,
  "cavity_x": [
   -31.62,
   11.92
@@ -32,7 +32,7 @@
  "G": [
   -4.0,
   0.01,
-  -3.3
+  -3.08
  ],
  "lateral_area_cm2": 34.0,
  "CLR_xz": [
@@ -47,43 +47,43 @@
   },
   {
    "phi": 5,
-   "GZ_mm": 1.373,
-   "RM_mNm": 0.86
+   "GZ_mm": 1.353,
+   "RM_mNm": 0.848
   },
   {
    "phi": 10,
-   "GZ_mm": 2.697,
-   "RM_mNm": 1.69
+   "GZ_mm": 2.658,
+   "RM_mNm": 1.666
   },
   {
    "phi": 15,
-   "GZ_mm": 3.941,
-   "RM_mNm": 2.469
+   "GZ_mm": 3.884,
+   "RM_mNm": 2.434
   },
   {
    "phi": 20,
-   "GZ_mm": 5.057,
-   "RM_mNm": 3.169
+   "GZ_mm": 4.982,
+   "RM_mNm": 3.122
   },
   {
    "phi": 25,
-   "GZ_mm": 6.046,
-   "RM_mNm": 3.788
+   "GZ_mm": 5.953,
+   "RM_mNm": 3.73
   },
   {
    "phi": 30,
-   "GZ_mm": 6.936,
-   "RM_mNm": 4.346
+   "GZ_mm": 6.827,
+   "RM_mNm": 4.278
   },
   {
    "phi": 35,
-   "GZ_mm": 7.703,
-   "RM_mNm": 4.827
+   "GZ_mm": 7.577,
+   "RM_mNm": 4.748
   },
   {
    "phi": 40,
-   "GZ_mm": 8.142,
-   "RM_mNm": 5.102
+   "GZ_mm": 8.001,
+   "RM_mNm": 5.013
   }
  ],
  "sails": {
@@ -95,9 +95,9 @@
    "CE_x": -2.0,
    "lead_mm_CE_ahead_of_CLR": 4.0,
    "heel_deg_at_1.0_mps": 3.6,
-   "heel_deg_at_1.5_mps": 8.0,
-   "heel_deg_at_2.0_mps": 14.0,
-   "heel_deg_at_3.0_mps": 29.0
+   "heel_deg_at_1.5_mps": 8.1,
+   "heel_deg_at_2.0_mps": 14.2,
+   "heel_deg_at_3.0_mps": 29.4
   },
   "medium": {
    "area_cm2": 32.3,
@@ -107,9 +107,9 @@
    "CE_x": 2.0,
    "lead_mm_CE_ahead_of_CLR": 8.1,
    "heel_deg_at_1.0_mps": 1.4,
-   "heel_deg_at_1.5_mps": 3.1,
+   "heel_deg_at_1.5_mps": 3.2,
    "heel_deg_at_2.0_mps": 5.6,
-   "heel_deg_at_3.0_mps": 12.4
+   "heel_deg_at_3.0_mps": 12.5
   },
   "start": {
    "area_cm2": 25.5,
@@ -120,8 +120,8 @@
    "lead_mm_CE_ahead_of_CLR": 12.2,
    "heel_deg_at_1.0_mps": 1.1,
    "heel_deg_at_1.5_mps": 2.5,
-   "heel_deg_at_2.0_mps": 4.4,
-   "heel_deg_at_3.0_mps": 9.8
+   "heel_deg_at_2.0_mps": 4.5,
+   "heel_deg_at_3.0_mps": 9.9
   }
  },
  "part_mass_g": {
@@ -134,9 +134,9 @@
   "Window_ink": 0.38,
   "Fin_cap": 2.95,
   "Ballast_cup": 2.22,
-  "Mast": 1.82,
+  "Mast": 1.87,
   "Shrouds": 0.56,
-  "Boom": 0.42,
+  "Boom": 0.43,
   "Rudder": 0.31,
   "Rudder_ink": 0.0,
   "Wheel_Port": 0.05,

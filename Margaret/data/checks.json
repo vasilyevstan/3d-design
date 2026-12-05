@@ -40,18 +40,97 @@
   "hull_overlaps": {},
   "mast_overlaps": {},
   "drum_overlaps": {},
-  "tang_min_gap_to_mast_mm": 0.2,
-  "tang_at": [
-   22.96,
-   0.4,
-   238.0
+  "eye_min_gap_to_mast_mm": 0.2,
+  "eye_at": [
+   22.18,
+   -0.1,
+   244.4
   ],
-  "drum_tab_min_gap_to_hull_mm": 0.2,
+  "drum_tab_min_gap_to_hull_mm": 0.1,
   "foot_at": [
-   91.3,
+   90.41,
    -0.6,
-   18.75
+   17.77
   ]
+ },
+ "furler_fit_path": {
+  "0.0": {
+   "turn_deg": 0.0,
+   "eye_dx": 0.0,
+   "eye_lift": 0.0,
+   "pin_engaged_mm": 6.2,
+   "overlaps": {}
+  },
+  "0.5": {
+   "turn_deg": -0.037,
+   "eye_dx": 0.0,
+   "eye_lift": 0.52,
+   "pin_engaged_mm": 5.68,
+   "overlaps": {}
+  },
+  "1.0": {
+   "turn_deg": -0.074,
+   "eye_dx": -0.0,
+   "eye_lift": 1.05,
+   "pin_engaged_mm": 5.15,
+   "overlaps": {}
+  },
+  "1.5": {
+   "turn_deg": -0.11,
+   "eye_dx": -0.0,
+   "eye_lift": 1.57,
+   "pin_engaged_mm": 4.63,
+   "overlaps": {}
+  },
+  "2.0": {
+   "turn_deg": -0.147,
+   "eye_dx": 0.0,
+   "eye_lift": 2.09,
+   "pin_engaged_mm": 4.11,
+   "overlaps": {}
+  },
+  "2.5": {
+   "turn_deg": -0.184,
+   "eye_dx": -0.0,
+   "eye_lift": 2.61,
+   "pin_engaged_mm": 3.59,
+   "overlaps": {}
+  },
+  "3.0": {
+   "turn_deg": -0.221,
+   "eye_dx": 0.0,
+   "eye_lift": 3.13,
+   "pin_engaged_mm": 3.07,
+   "overlaps": {}
+  },
+  "3.5": {
+   "turn_deg": -0.257,
+   "eye_dx": 0.0,
+   "eye_lift": 3.66,
+   "pin_engaged_mm": 2.54,
+   "overlaps": {}
+  },
+  "3.9": {
+   "turn_deg": -0.287,
+   "eye_dx": -0.0,
+   "eye_lift": 4.07,
+   "pin_engaged_mm": 2.13,
+   "overlaps": {}
+  },
+  "4.5": {
+   "turn_deg": -0.331,
+   "eye_dx": 0.0,
+   "eye_lift": 4.7,
+   "pin_engaged_mm": 1.5,
+   "overlaps": {}
+  },
+  "5.0": {
+   "turn_deg": -0.367,
+   "eye_dx": 0.0,
+   "eye_lift": 5.22,
+   "pin_engaged_mm": 0.98,
+   "overlaps": {}
+  }
  },
  "islands": {
   "Lower_ink": {
@@ -93,79 +172,79 @@
  "railings": "removed in rev 12",
  "boom_swing": {
   "-45": {
-   "min_gap": 0.392,
+   "min_gap": 0.05,
    "overlaps": {}
   },
   "-40": {
-   "min_gap": 0.388,
+   "min_gap": 0.05,
    "overlaps": {}
   },
   "-35": {
-   "min_gap": 0.374,
+   "min_gap": 0.05,
    "overlaps": {}
   },
   "-30": {
-   "min_gap": 0.371,
+   "min_gap": 0.05,
    "overlaps": {}
   },
   "-25": {
-   "min_gap": 0.363,
+   "min_gap": 0.05,
    "overlaps": {}
   },
   "-20": {
-   "min_gap": 0.361,
+   "min_gap": 0.05,
    "overlaps": {}
   },
   "-15": {
-   "min_gap": 0.359,
+   "min_gap": 0.05,
    "overlaps": {}
   },
   "-10": {
-   "min_gap": 0.357,
+   "min_gap": 0.05,
    "overlaps": {}
   },
   "-5": {
-   "min_gap": 0.363,
+   "min_gap": 0.05,
    "overlaps": {}
   },
   "0": {
-   "min_gap": 0.362,
+   "min_gap": 0.05,
    "overlaps": {}
   },
   "5": {
-   "min_gap": 0.363,
+   "min_gap": 0.05,
    "overlaps": {}
   },
   "10": {
-   "min_gap": 0.357,
+   "min_gap": 0.05,
    "overlaps": {}
   },
   "15": {
-   "min_gap": 0.359,
+   "min_gap": 0.05,
    "overlaps": {}
   },
   "20": {
-   "min_gap": 0.361,
+   "min_gap": 0.05,
    "overlaps": {}
   },
   "25": {
-   "min_gap": 0.363,
+   "min_gap": 0.05,
    "overlaps": {}
   },
   "30": {
-   "min_gap": 0.371,
+   "min_gap": 0.05,
    "overlaps": {}
   },
   "35": {
-   "min_gap": 0.374,
+   "min_gap": 0.05,
    "overlaps": {}
   },
   "40": {
-   "min_gap": 0.388,
+   "min_gap": 0.05,
    "overlaps": {}
   },
   "45": {
-   "min_gap": 0.392,
+   "min_gap": 0.05,
    "overlaps": {}
   }
  },
@@ -173,6 +252,19 @@
   -45,
   45
  ],
+ "gooseneck": {
+  "snap_interference_per_side_mm": 0.1,
+  "boom_z": [
+   43.05,
+   45.65
+  ],
+  "neck_z": [
+   43.0,
+   46.15
+  ],
+  "vertical_play_mm": 0.55,
+  "jaw_min_gap_to_mast_mm": 0.05
+ },
  "mast_vs_hull_overlaps": {},
  "mast_heel_min_gap": {
   "gap": 0.249,

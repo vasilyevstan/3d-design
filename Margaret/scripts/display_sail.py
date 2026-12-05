@@ -1,5 +1,6 @@
 """Optional printed DISPLAY mainsail for Margaret (white + navy PLA, flat on the bed, one-sided relief).
-Same outline and tie holes as the full paper sail, so it ties on the same way.  Display only: it weighs ~10x the
+Same outline as the full paper sail; the head is a 3 mm eye block that drops over the starboard masthead pin, tack and
+clew tie to the boom.  Display only: it weighs ~10x the
 paper sail and sits high, so sail on the water with the paper sails.
 Markings (sail_marks.py, same as the paper PDF): sail number "MGT 43" on both faces, staggered (starboard higher), each
 reading correctly from its own side - port set as a first-layer navy inlay in the bed face, starboard set as a one-layer
@@ -20,8 +21,13 @@ ST = json.load(open(os.path.join(OUT, "stats.json")))
 S = ST["sails"]["full"]
 L, F = S["luff_mm"], S["foot_mm"]
 LUFF_X, TACK_Z = ST["sail"]["luff_x"], ST["sail"]["tack_z"]
-AVOID, HOUNDS_Z = ST["luff_tie_z_avoid"], ST["rig"]["hounds_z"]
-TAB_W, TAB_H = 4.5, 5.0                         # head tab, as on the paper template
+MH = ST["masthead"]
+TAB_W = 4.5                                     # head tab width
+TAB_H = MH["main_eye_z"][1]-TACK_Z-L            # head tab reaches the top of the eye block (sits on the mast cap)
+Y_BED = -0.3                                    # bed (port) face of the sheet: the eye block grows from it to -y
+EYE_Y = MH["pin_main"][0]                       # eye hole centre = main pin y (-1.6)
+EYE_ROOF = 0.8
+HB_Z0 = MH["main_eye_z"][0]-6.0                 # head board (eye block thickness) runs this far down aft of the mast
 T, RELIEF, BATTEN = 0.52, 0.16, 0.32            # 0.2 + 2 x 0.16 layers; relief one / two layers
 INK = 0.2                                       # port-face inlay depth = the 0.2 mm first layer
 FONT_PATH = "/System/Library/Fonts/Supplemental/Arial Bold.ttf"
@@ -34,19 +40,7 @@ zl = L*(1-TAB_W/F)
 OUTLINE = [(0.0, 0.0), (F, 0.0), (TAB_W, zl), (TAB_W, L+TAB_H), (0.0, L+TAB_H)]   # (u aft along the foot, v up the luff)
 
 
-def ties():
-    out, z = [], TACK_Z+14.0
-    while z < TACK_Z+L-9.0 and z < HOUNDS_Z-8.0:
-        bad = next((a for a in AVOID if a[0]-2.0 <= z <= a[1]+2.0), None)
-        if bad:
-            z = bad[1]+3.0
-            continue
-        out.append(z); z += 20.0
-    return out
-
-
-HOLES = [((2.2, L+2.5), 0.6, "head"), ((2.2, 3.0), 0.6, "tack"), ((F-4.0, 2.5), 0.6, "clew")]
-HOLES += [((2.0, z-TACK_Z), 0.5, "luff") for z in ties()]
+HOLES = [((2.2, 3.0), 0.6, "tack"), ((F-4.0, 2.5), 0.6, "clew")]
 
 
 def inset(poly, d):
@@ -106,7 +100,36 @@ def strip(p, d, length, w):
     return [(p[0]+nx*w/2, p[1]+ny*w/2), (q[0]+nx*w/2, q[1]+ny*w/2), (q[0]-nx*w/2, q[1]-ny*w/2), (p[0]-nx*w/2, p[1]-ny*w/2)]
 
 
-Y0, Y1 = T/2, -T/2                                 # +y = port (smooth, bed side); relief on starboard (-y)
+Y0, Y1 = Y_BED, Y_BED-T                            # +y = port (smooth, bed side); relief on starboard (-y)
+
+
+def yprism(name, pts, y0, y1):
+    """Prism of an (x, z) polygon (assembled coordinates) between the planes y0 and y1."""
+    return prism(name, [(LUFF_X-x, z-TACK_Z) for x, z in pts], y0, y1)
+
+
+def zprism(name, pts, z0, z1):
+    """Prism of an (x, y) polygon (assembled coordinates) between the planes z0 and z1."""
+    bm = bmesh.new()
+    a = [bm.verts.new((x, y, z0)) for x, y in pts]
+    b = [bm.verts.new((x, y, z1)) for x, y in pts]
+    n = len(pts)
+    for i in range(n):
+        bm.faces.new((a[i], a[(i+1) % n], b[(i+1) % n], b[i]))
+    bm.faces.new(a); bm.faces.new(list(reversed(b)))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
+    ob = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(ob)
+    return ob
+
+
+EX0, EX1 = MH["eye_x"]
+MAST_AFT = MH["cap_x"][0]
+HB_X1 = LUFF_X                                      # below the cap top the head board stays aft of the luff line
+EYE_Y1 = EYE_Y-MH["eye_r"]*1.3-EYE_ROOF             # roof over the teardrop peak
+HB_X0 = min(EX0, LUFF_X-TAB_W+0.3)                  # head board spans the head tab, eye overhangs the cap
+HEAD_BLOCK = [(HB_X0, HB_Z0), (HB_X1, HB_Z0), (HB_X1, MH["main_eye_z"][0]), (EX1, MH["main_eye_z"][0]),
+              (EX1, MH["main_eye_z"][1]), (HB_X0, MH["main_eye_z"][1])]
 sail = prism("Display_sail", OUTLINE, Y0, Y1)
 e = 0.05
 # relief layer 1: tabling round every edge, cross-cut seams, corner patches
@@ -255,6 +278,7 @@ def line_patch(n, m, y0, y1):
 boolean(r1, line_patch(NS, NUM_PATCH, Y1+2*e, Y1-BATTEN-e), "DIFFERENCE")
 boolean(r1, number_set(NS, Y1+2*e, Y1-RELIEF-e, "cut_s"), "DIFFERENCE")
 boolean(sail, r1, "UNION")
+boolean(sail, yprism("head_block", HEAD_BLOCK[::-1], Y0, EYE_Y1), "UNION")
 # insignia: navy right through the cloth (and any relief over it); port number: navy first layer of the bed face
 boolean(sail, merged("cut_i", [prism("band", b, Y0+0.1, Y1-BATTEN-0.1) for b in BANDS]), "DIFFERENCE")
 boolean(sail, number_set(NP, Y0+0.1, Y0-INK, "cut_p"), "DIFFERENCE")
@@ -276,6 +300,10 @@ for ob in (sail, pr):
     for (u, v), rad, _ in HOLES:
         poly = [(u+rad*math.cos((a+0.5)*math.tau/24), v+rad*math.sin((a+0.5)*math.tau/24)) for a in range(24)]
         boolean(ob, prism("hole", poly, Y0+1.0, Y1-1.0), "DIFFERENCE")
+    # pin eye: vertical hole, teardrop peak towards -y (the top when printed port face down)
+    r_e, xc = MH["eye_r"], MH["pin_xc"]
+    eye = [(xc+r_e*math.cos(math.radians(a)), EYE_Y+r_e*math.sin(math.radians(a))) for a in range(-45, 226, 9)] + [(xc, EYE_Y-r_e*math.sqrt(2))]
+    boolean(ob, zprism("eye", eye, MH["main_eye_z"][0]-1.0, MH["main_eye_z"][1]+1.0), "DIFFERENCE")
 
 
 def mesh_tris(ob):
@@ -291,6 +319,14 @@ def mesh_tris(ob):
     return nm, vl, ts
 
 
+CLASH = {}
+for nm in ("Mast", "Furler", "Shrouds"):
+    bpy.ops.wm.stl_import(filepath=os.path.join(OUT, nm+".stl"))
+    other = bpy.context.selected_objects[0]
+    tst = sail.copy(); tst.data = sail.data.copy(); bpy.context.scene.collection.objects.link(tst)
+    boolean(tst, other, "INTERSECT")
+    _bm = bmesh.new(); _bm.from_mesh(tst.data); CLASH[nm] = round(_bm.calc_volume(signed=False), 4); _bm.free()
+    bpy.data.objects.remove(tst, do_unlink=True)
 nonman, vol, tris = mesh_tris(sail)
 nm_print, vol_print, tris_print = mesh_tris(pr)
 nm_ink, vol_ink, tris_ink = mesh_tris(ink)
@@ -343,12 +379,17 @@ rep = {"nonmanifold_edges": nonman, "volume_cm3": round((vol+vol_ink)/1000, 3), 
                     "reefs": [{"v_mm": round(r["v"], 1), "points": len(r["points"]), "patch_r_mm": r["patch_r"]}
                               for r in MK["reefs"]],
                     "ink_on_bed": abs(ink_lo) < 1e-3},
+       "clash_mm3": CLASH,
+       "head_eye": {"pin_xc": round(MH["pin_xc"], 3), "y": EYE_Y, "z": MH["main_eye_z"], "d_mm": 2*MH["eye_r"],
+                    "block_y": [Y0, round(EYE_Y1, 3)], "head_board_z0": HB_Z0},
        "holes": [{"name": n, "u": round(u, 2), "v": round(v, 2), "d": 2*r} for (u, v), r, n in HOLES],
        "bed_size_mm": [round(hi[i]-lo[i], 2) for i in range(3)],
        "mouse_ears": {"d_mm": 2*EAR_R, "t_mm": EAR_T, "at": ["tack", "clew", "head"], "print_only": True,
                       "mass_g": round((vol_print-vol)/1000*PLA, 2)}}
 json.dump(rep, open(os.path.join(SOUT, "display_sail.json"), "w"), indent=1)
 print("DISPLAY SAIL", json.dumps(rep))
+if max(CLASH.values()) > 1e-3:
+    raise RuntimeError("display sail clashes with the rig: %s" % CLASH)
 if nonman:
     raise RuntimeError("display sail non-manifold")
 if OVERLAP > 1e-3 or vol_ink < 10.0:

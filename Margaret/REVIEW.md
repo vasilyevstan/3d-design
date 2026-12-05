@@ -1443,3 +1443,72 @@ All three rejected B. A single print needs the strut's saddle pad on the bed whi
 - Whether it frees and spins stays "calculated" until a printed unit has been freed. The spare unit and the three-part kit are the fallback.
 
 ![Propeller: fitted, and the one-piece unit as printed and in half section](views/details/propeller.png)
+
+## Step 23 — a rig that goes together by hand (v7s)
+
+**Owner's report on the printed v7r rig:**
+- The genoa's hook did not really hook into the masthead.
+- The main was very hard to glue to the mast, and so was the boom.
+- The furled genoa was so thin and small that it was hard to print and fragile.
+
+**Asked for:** guide marks on the mast, and an easy, straightforward assembly. Plan it, challenge the plan with several models, then build it.
+
+**Round 1** (`scripts/review23/BRIEF.md`): GPT-6.2-sol, Opus 5.5 and Grok 4.7 each challenged the concept independently. Merged plan: `scripts/review23/PLAN.md`.
+
+**Plan challenge:**
+- GPT showed that "lift straight up" drives the foot tab sideways into its 16° pocket: 1.1 mm across the pocket axis against 0.2 mm of clearance. Removal is therefore head-up-the-pin, with the foot following along the stay.
+- GPT also asked for a sweep of the real fit path at nominal and +0.3 mm mast height.
+
+**Built (v7s); hull, keel, rudder, wheels, propeller and stand are unchanged:**
+- **Masthead:**
+  - The slot, lip and J-tang are gone. The cap is a plain block with two D-pins (Ø1.4, flat on the mast's aft print face, 0.3 mm tip chamfer).
+  - The **tall port pin** (8 mm above the cap) carries the furler. The **short starboard pin** (5 mm) carries the printed display main.
+  - Why two pins: the furler and the display sail print on opposite faces, so their eye centres cannot share one y.
+  - The Ø0.84 paper-sail head-tie hole stays 4.2 mm under the cap. Ray-cast at ±0.2 mm, it is clear.
+- **Furler:**
+  - Thickened to a 2.6–3.0 mm print height and 2.8 mm at the head.
+  - An arm over the cap ends in a round Ø1.8 teardrop eye. The foot tab sets the height: it bottoms in the stemhead pocket with 0.1 mm to the floor.
+  - Fit path, swept in 0.1 mm steps: the head slides down the pin while the foot slides 3.9 mm down the stay, with a 0.22–0.29° turn and an eye x-drift of 0.0.
+  - Overlap is zero at every step. Pin engagement is 6.2 mm at the start of the drop and ≥ 2.1 mm when seated.
+  - Furler mass: 2.0 g (v7r 1.5 g).
+- **Gooseneck:**
+  - The thread lashing is replaced by a **snap jaw** on the boom nose, which clicks onto a round Ø2.54 neck on the mast between the saddle and a new upper collar.
+  - Vertical play 0.55 mm; swing ±45° with no overlaps.
+- **Marks:**
+  - A navy **home bar** on the mast's aft face. Its lower edge meets the deck collar top when the mast is seated, and it replaces the ruler gauge.
+  - Navy luff ticks at z 75, 125 and 190 for tape wraps.
+  - Dimples beside clew holes 1–3 (1, 2 and 3 dots).
+- **Display main:**
+  - A 3 mm head board with an eye block drops over the starboard pin. The luff holes are gone; tack and clew holes stay.
+  - Overlap with the Mast, Furler and Shrouds STLs: 0.0 mm³. Mass 4.7 g.
+- **Paper sails:**
+  - Head as before (masthead hole, or above the upper spreader).
+  - Tack: one tie to boom hole 5.
+  - Luff: tape at the navy ticks instead of thread loops (template updated).
+
+**G-code gate (failed, then fixed):**
+- The first jaw had 0.6 mm tapered tips. Arachne laid them as a single centre line and dropped the tips. The printed mouth was about 2.7 mm, wider than the 2.54 mm neck, so the boom would never snap on.
+- Fix: uniform 0.9 mm arms (two full 0.45 walls right to the tip), round tip caps as the lead-in, and a 2.34 mm mouth.
+- Re-sliced, the printed throat is 2.36–2.39 mm on every layer (2.55 on the first layer because of elephant-foot compensation), about 0.08 mm of snap per side (`views/details/gooseneck-jaw-gcode.png`).
+
+**Round 2** (`scripts/review23/BRIEF-round2.md`, `ROUND2.md`, on the built v7s with numbers and renders):
+
+| Reviewer | Verdict | Findings |
+|---|---|---|
+| GPT-6.2-sol | **No-go** → fixed | With the mast and main 0.30 mm high, the furler eye hit the main's eye 0.05 mm before seating (nominal gap 0.20 mm). Raise the furler eye 0.4 mm. The main must go on before the furler |
+| Opus 5.5 | **Go** | Same order dependency (the eye blocks overlap 0.6 mm in y): write it down. Lift the mast from the heel end; don't pry at the pins. Confirm the head-tie hole. Snap strain ≈ 1.3 %: right |
+| Grok 4.7 | **Go** | No change. Snap ≈ 1.7 % strain is fine; Ø1.4 pin in a Ø1.8 eye is the right gap; leave the first-layer throat |
+
+**Decisions:**
+- Furler eye raised 0.4 mm, now z 242.4–244.4: 0.6 mm above the main's eye block.
+- Re-check of the display main raised 0 / 0.3 / 0.5 / 0.6 mm against the seated furler (exact boolean): 0.0 mm³ every time. The fit path is still clean.
+- Order written into the README, the sheet and the masthead picture: main first, furler last, off in reverse.
+- Peel the mast from the heel end.
+- Own finding: the dimples were counted 1/2/3 from the start-sail side, but the holes are numbered from aft. They now match: 1 dot = full (hole 1), 3 dots = start (hole 3).
+
+**Result:**
+- On-board PLA 50.19 g, all-up 64.0 g with 74 balls (11.84 g lead), GM 15.7 mm, trim 0.05° bow-down. Unchanged within 0.1 g.
+- Plate 3: 53 min, 5.0 g of parts. Plate 4 (stand + display sail): 1 h 45 min.
+- Whether the jaw clicks firmly and the eyes drop freely stays "calculated" until plate 3 is printed.
+
+![Masthead: tall port pin for the furler, short starboard pin for the display main](views/details/masthead.png)

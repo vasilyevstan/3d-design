@@ -112,6 +112,7 @@ def scale_bar(y):
 TACK_Z = ST["sail"]["tack_z"]
 AVOID = ST["luff_tie_z_avoid"]
 HOUNDS_Z = ST["rig"]["hounds_z"]
+TICKS = ST["marks"]["luff_ticks_z"]
 TAB_W, TAB_H = 4.5, 5.0
 TABLING, SEAM_STEP = 1.2, 24.0          # same cloth layout as the printed display sail (display_sail.py)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -226,16 +227,11 @@ def sail(x0, y0, key, title, clew_note, sub=None):
     circle(x0 + 2.2, y0 - 3.0)                           # tack
     circle(x0 + F - 4.0, y0 - 2.5)                       # clew
     head_abs = TACK_Z + L
-    ties = []
-    z = TACK_Z + 14.0
-    while z < head_abs - 9.0 and z < HOUNDS_Z - 8.0:
-        bad = next((a for a in AVOID if a[0] - 2.0 <= z <= a[1] + 2.0), None)
-        if bad:
-            z = bad[1] + 3.0
-            continue
-        ties.append(z); z += 20.0
+    ties = [z for z in TICKS if z < head_abs - 9.0]          # tape wraps at the navy mast ticks
     for z in ties:
-        circle(x0 + 2.0, y0 - (z - TACK_Z), 0.5)
+        yz = y0 - (z - TACK_Z)
+        line(x0 - 3.0, yz, x0 + 3.0, yz, 0.35)
+        label(x0 + 3.6, yz + 1.0, "tape", 5)
     for a in AVOID:
         if TACK_Z < a[0] < head_abs:
             ya = y0 - ((a[0] + a[1]) / 2 - TACK_Z)
@@ -260,13 +256,13 @@ ties_start = sail(118, 258, "start", "START", "clew -> 3rd hole from the boom en
 tx = 112
 label(tx, 44, "How to fit", 11, True)
 fit = ["1. Laminate with MATTE clear tape on both faces (keeps the grey seams).",
-       "2. Pierce the marked holes with a pin, then open to ~1 mm.",
+       "2. Pierce the head, tack and clew holes with a pin, open to ~1 mm.",
        "3. Head: thread through the tab hole. Full sail: tie to the",
        "    masthead hole. Start / medium: tie round the mast just",
        "    ABOVE the upper spreader (the spreader stops it sliding).",
-       "4. Luff: small thread loops through each luff hole and round",
-       "    the mast. Keep loops off the spreader roots (dashed marks).",
-       "5. Tack: lash round the mast just above the boom.",
+       "4. Tack: one tie down to boom hole 5 (the tack hole behind the jaw).",
+       "5. Luff: a 3 mm strip of tape round mast + luff at each navy tick",
+       "    on the mast (the 'tape' marks on the template).",
        "6. Clew: tie down to the matching boom hole; snug, not tight.",
        "7. Sheet: tie a thread to boom hole 4 (from aft), run it down through",
        "    the coachroof sheet eye, set the boom ~15 deg off centre, tie off.",
@@ -414,16 +410,10 @@ def dot(p, r=9, col=red):
     ad.ellipse((p[0] - r, p[1] - r, p[0] + r, p[1] + r), outline=col, width=4)
 
 
-head = px(sl["luff_x"], rg["masthead_hole_z"]); tack = px(rg["boom_holes_x"]["gooseneck loop"], rg["boom_top_z"])
+head = px(sl["luff_x"], rg["masthead_hole_z"]); tack = px(rg["boom_holes_x"]["tack"], rg["boom_top_z"])
 clew = px(bh["clew"], rg["boom_top_z"]); sh_b = px(bh["mainsheet"], rg["boom_top_z"] - 1.3)
 sh_e = px(rg["sheet_eye"][0], rg["sheet_eye"][2])
-ties = []
-z = sl["tack_z"] + 14.0
-while z < sl["head_z"] - 9.0 and z < rg["hounds_z"] - 8.0:
-    bad = next((a for a in ST["luff_tie_z_avoid"] if a[0] - 2.0 <= z <= a[1] + 2.0), None)
-    if bad:
-        z = bad[1] + 3.0; continue
-    ties.append(z); z += 20.0
+ties = [z for z in ST["marks"]["luff_ticks_z"] if z < sl["head_z"] - 9.0]
 for z in ties:
     dot(px(sl["luff_x"] + 0.5, z), 6, blue)
 for p in (head, tack, clew, sh_b, sh_e):
@@ -431,16 +421,16 @@ for p in (head, tack, clew, sh_b, sh_e):
 ad.line((sh_b, sh_e), fill=red, width=3)
 # boom holes numbered from aft (rev 17: holes 3 and 4 are only 3.7 mm apart)
 for n, (k, dx) in enumerate([("clew", 0), ("clew medium", 0), ("clew start", 9), ("mainsheet", -9),
-                             ("gooseneck loop", 0)], 1):
+                             ("tack", 0)], 1):
     q = px(bh[k], rg["boom_top_z"] + 4.2)
     q = (q[0] + dx, q[1])
     ad.rectangle((q[0] - 10, q[1] - 13, q[0] + 10, q[1] + 13), fill=(255, 255, 255))
     ad.text((q[0] - 6, q[1] - 12), str(n), font=font(20, True), fill=navy)
 callouts = [
     (head, "1  HEAD", "full sail: masthead hole. start/medium: just above the upper spreader"),
-    (px(sl["luff_x"] + 0.5, ties[len(ties) // 2]), "2  LUFF", "%d thread loops round the mast, every 20 mm" % len(ties)),
-    (tack, "3  BOOM + TACK", "boom: knot on top of hole 5, legs out under the boom, two tight\n"
-                             "turns round the mast on the saddle. tack: round the mast above"),
+    (px(sl["luff_x"] + 0.5, ties[len(ties) // 2]), "2  LUFF", "%d tape wraps round mast + luff at the navy ticks" % len(ties)),
+    (tack, "3  BOOM + TACK", "boom: snap the jaw onto the mast neck from aft (click).\n"
+                             "tack: one tie down to boom hole 5"),
     (clew, "4  CLEW", "boom hole 1 (full), 2 (medium) or 3 (start), counted from aft"),
     (sh_e, "5  SHEET", "boom hole 4 -> coachroof eye; tie off ~15 deg out"),
 ]
@@ -559,7 +549,7 @@ if (SD / "stand.json").exists() and all((W / ("stand-%d.png" % i)).exists() for 
                         SJ.get("pretilt_deg_nose_up", 0.0), FE["net_after_1_week_deg"]))
     if has4:
         mk = DJ.get("markings")
-        lines.append("Display sail: white PLA %.2f mm, %.1f g%s%s; same outline and holes as the FULL paper sail, tied on with the same thread."
+        lines.append("Display sail: white PLA %.2f mm, %.1f g%s%s; eye drops over the short starboard masthead pin BEFORE the furler (furler last, off first); tack and clew tie to the boom."
                      " Display only: sail on the water with paper."
                      % (DJ["thickness_mm"], DJ["mass_g"],
                         (", navy %s %s inlaid on port, relief on starboard" % (mk["code"], mk["number"])) if mk else

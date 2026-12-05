@@ -36,23 +36,23 @@
    }
   },
   "Mast": {
-   "total_g": 2.38,
+   "total_g": 2.43,
    "by_tool": {
-    "1": 1.91,
+    "1": 1.95,
     "3": 0.47
    }
   },
   "Furler": {
-   "total_g": 1.49,
+   "total_g": 1.98,
    "by_tool": {
-    "1": 1.47,
+    "1": 1.95,
     "3": 0.02
    }
   },
   "Boom": {
-   "total_g": 0.42,
+   "total_g": 0.43,
    "by_tool": {
-    "1": 0.42
+    "1": 0.43
    }
   },
   "Wheel_Port": {
@@ -76,9 +76,9 @@
    }
   },
   "Display_sail": {
-   "total_g": 4.54,
+   "total_g": 4.66,
    "by_tool": {
-    "1": 4.49,
+    "1": 4.6,
     "3": 0.06
    }
   },
@@ -114,10 +114,10 @@
   }
  },
  "off_board": {
-  "Prime tower": 16.35,
+  "Prime tower": 17.18,
   "Support": 36.43,
   "Support interface": 5.35,
   "Support transition": 1.58
  },
- "on_board_g": 68.37
+ "on_board_g": 69.03
 }

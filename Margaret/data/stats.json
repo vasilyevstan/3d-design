@@ -25,8 +25,8 @@
    "vol_cm3": 20.483
   },
   "Upper_ink": {
-   "verts": 40224,
-   "faces": 80136,
+   "verts": 40225,
+   "faces": 80138,
    "nonmanifold": 0,
    "vol_cm3": 0.9
   },
@@ -55,34 +55,34 @@
    "vol_cm3": 2.196
   },
   "Mast": {
-   "verts": 1096,
-   "faces": 2192,
+   "verts": 1447,
+   "faces": 2894,
    "nonmanifold": 0,
-   "vol_cm3": 1.695
+   "vol_cm3": 1.729
   },
   "Shrouds": {
-   "verts": 841,
-   "faces": 1674,
+   "verts": 969,
+   "faces": 1914,
    "nonmanifold": 0,
-   "vol_cm3": 0.367
+   "vol_cm3": 0.369
   },
   "Furler": {
-   "verts": 1672,
+   "verts": 1670,
    "faces": 3340,
    "nonmanifold": 0,
-   "vol_cm3": 1.277
+   "vol_cm3": 1.759
   },
   "Furler_ink": {
    "verts": 111,
    "faces": 218,
    "nonmanifold": 0,
-   "vol_cm3": 0.019
+   "vol_cm3": 0.02
   },
   "Boom": {
-   "verts": 1118,
-   "faces": 2252,
+   "verts": 1395,
+   "faces": 2806,
    "nonmanifold": 0,
-   "vol_cm3": 0.349
+   "vol_cm3": 0.361
   },
   "Rudder": {
    "verts": 1334,
@@ -146,7 +146,7 @@
  "ballast_cavity_cm3": 4.697749983930342,
  "lead_3mm_balls_64pct": 212,
  "lead_mass_g_64pct": 33.92,
- "total_parts_cm3": 46.783,
+ "total_parts_cm3": 47.314,
  "lugs": [
   [
    50.52762283228525,
@@ -194,7 +194,7 @@
   "gooseneck_z": 43.0,
   "boom_top_z": 45.65,
   "boom_holes_x": {
-   "gooseneck loop": 19.95654891686237,
+   "tack": 18.991757979682383,
    "mainsheet": -20.856610675808785,
    "clew start": -24.581005467535434,
    "clew medium": -36.89219936240962,
@@ -339,10 +339,10 @@
   ],
   "length_mm": 226.1,
   "body_max_width_mm": 3.4,
-  "body_head_width_mm": 2.3,
+  "body_head_width_mm": 2.8,
   "body_height_mm": [
-   2.4,
-   2.0
+   3.0,
+   2.6
   ],
   "flat_face_y": -0.6,
   "drum_s": [
@@ -352,7 +352,7 @@
   "foot_tab": [
    1.1,
    1.1,
-   4.2
+   4.9
   ],
   "stemhead_pocket": [
    0.75,
@@ -360,46 +360,83 @@
    0.7000000000000002,
    4.0
   ],
-  "tang": {
+  "eye": {
    "x": [
-    22.69811730521671,
-    26.034554306138492
+    20.416873242410798,
+    23.93435721237485
+   ],
+   "y": [
+    -0.6,
+    2.8727922061357853
    ],
    "z": [
-    237.99999999999997,
-    241.0
+    242.4,
+    244.4
    ],
-   "t_mm": 1.0,
-   "clearance": 0.25,
-   "leg_x": [
-    22.69811730521671,
-    23.57748829770772
-   ],
-   "bridge_z0": 239.6
-  },
-  "slot": {
-   "x0": 22.491206483454118,
-   "x_front": 24.405131584758088,
-   "z0": 237.79999999999998,
-   "top_z": 240.6,
-   "y": [
-    -0.85,
-    0.65
-   ],
-   "cap_width_mm": 3.5,
-   "cap_y": [
-    -1.85,
-    1.65
-   ],
-   "aft_wall_mm": 0.8000000000000007,
-   "head_gap_mm": 0.6,
-   "lip": {
-    "x0": 23.78439911947031,
-    "top_z": 239.4,
-    "t_mm": 0.6000000000000014,
-    "chamfer": 0.4
-   }
+   "r": 0.9
   }
+ },
+ "masthead": {
+  "cap_top": 240.6,
+  "cap_x": [
+   21.66356319640375,
+   24.405131584758088
+  ],
+  "cap_y": [
+   -2.5,
+   1.7
+  ],
+  "pin_r": 0.7,
+  "pin_xc": 22.175615227392825,
+  "pin_furler": [
+   0.8,
+   248.6
+  ],
+  "pin_main": [
+   -1.6,
+   245.6
+  ],
+  "eye_r": 0.9,
+  "eye_wall": 0.8,
+  "eye_x": [
+   20.416873242410798,
+   23.93435721237485
+  ],
+  "main_eye_z": [
+   240.6,
+   241.79999999999998
+  ],
+  "furler_eye_z": [
+   242.4,
+   244.4
+  ]
+ },
+ "gooseneck": {
+  "neck_xc": 22.871335887730968,
+  "neck_r": 1.27,
+  "neck_z": [
+   43.0,
+   46.15
+  ],
+  "collar_h": 0.8,
+  "jaw_r": 1.4,
+  "jaw_mouth": 2.34,
+  "jaw_t": [
+   0.9,
+   0.9
+  ]
+ },
+ "marks": {
+  "home_bar_z": [
+   23.2,
+   24.7
+  ],
+  "luff_ticks_z": [
+   75.0,
+   125.0,
+   190.0
+  ],
+  "deck_collar_top": 23.2
  },
  "display_only_parts": [
   "Furler",

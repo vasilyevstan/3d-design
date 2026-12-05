@@ -1,18 +1,18 @@
 {
  "nonmanifold_edges": 0,
- "volume_cm3": 3.656,
- "mass_g": 4.53,
- "white_volume_cm3": 3.61,
+ "volume_cm3": 3.753,
+ "mass_g": 4.65,
+ "white_volume_cm3": 3.707,
  "ink_volume_cm3": 0.0462,
  "ink_mass_g": 0.057,
  "white_ink_overlap_mm3": 0.0,
  "replaces_paper_g": 0.5,
  "centroid": [
-  -1.93,
-  -0.02,
-  110.13
+  -1.37,
+  -0.62,
+  113.33
  ],
- "area_cm2": 66.89,
+ "area_cm2": 67.0,
  "luff_mm": 188.35,
  "foot_mm": 70.5,
  "thickness_mm": 0.52,
@@ -88,13 +88,26 @@
   ],
   "ink_on_bed": true
  },
+ "clash_mm3": {
+  "Mast": 0.0,
+  "Furler": 0.0,
+  "Shrouds": 0.0
+ },
+ "head_eye": {
+  "pin_xc": 22.176,
+  "y": -1.6,
+  "z": [
+   240.6,
+   241.79999999999998
+  ],
+  "d_mm": 1.8,
+  "block_y": [
+   -0.3,
+   -3.57
+  ],
+  "head_board_z0": 234.6
+ },
  "holes": [
-  {
-   "name": "head",
-   "u": 2.2,
-   "v": 190.85,
-   "d": 1.2
-  },
   {
    "name": "tack",
    "u": 2.2,
@@ -106,66 +119,12 @@
    "u": 66.5,
    "v": 2.5,
    "d": 1.2
-  },
-  {
-   "name": "luff",
-   "u": 2.0,
-   "v": 14.0,
-   "d": 1.0
-  },
-  {
-   "name": "luff",
-   "u": 2.0,
-   "v": 34.0,
-   "d": 1.0
-  },
-  {
-   "name": "luff",
-   "u": 2.0,
-   "v": 54.0,
-   "d": 1.0
-  },
-  {
-   "name": "luff",
-   "u": 2.0,
-   "v": 74.0,
-   "d": 1.0
-  },
-  {
-   "name": "luff",
-   "u": 2.0,
-   "v": 94.0,
-   "d": 1.0
-  },
-  {
-   "name": "luff",
-   "u": 2.0,
-   "v": 114.0,
-   "d": 1.0
-  },
-  {
-   "name": "luff",
-   "u": 2.0,
-   "v": 134.0,
-   "d": 1.0
-  },
-  {
-   "name": "luff",
-   "u": 2.0,
-   "v": 154.0,
-   "d": 1.0
-  },
-  {
-   "name": "luff",
-   "u": 2.0,
-   "v": 174.0,
-   "d": 1.0
   }
  ],
  "bed_size_mm": [
   80.5,
-  203.35,
-  0.84
+  205.75,
+  3.27
  ],
  "mouse_ears": {
   "d_mm": 10.0,

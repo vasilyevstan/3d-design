@@ -6,6 +6,8 @@ sc.render.engine = "BLENDER_EEVEE"; sc.render.film_transparent = False
 hide = os.environ.get("CLOSE_HIDE", "Preview_").split(",")
 for o in sc.objects:
     if o.type == "MESH" and any(o.name.startswith(h) for h in hide if h): o.hide_render = True
+for f in filter(None, os.environ.get("CLOSE_STL", "").split(",")):     # extra parts (e.g. the display sail on its pin)
+    bpy.ops.wm.stl_import(filepath=f)
 def cam(eye, target, scale, res):
     d = bpy.data.cameras.new("c"); d.type = "ORTHO"; d.ortho_scale = scale; d.clip_start = 0.1; d.clip_end = 5000
     o = bpy.data.objects.new("c", d); sc.collection.objects.link(o)
@@ -24,10 +26,10 @@ VIEWS = {
  "anchor_q": ((190, -150, 90), (97, 0, 18), 17, (1200, 900)),
  "anchor_side": ((97, -400, 18), (97, 0, 18), 15, (1200, 900)),
  "anchor_front": ((400, 0, 30), (97, 0, 18), 15, (1200, 900)),
- "masthead": ((140, -260, 300), (23.5, 0, 237.5), 14, (1200, 900)),
- "masthead_side": ((23.5, -400, 237.5), (23.5, 0, 237.5), 11, (1200, 900)),
- # rev 18: furler J-tang seated in the masthead slot behind the lip, seen from forward and above
- "masthead_fwd": ((110, -70, 300), (24.0, 0, 238.0), 9, (1200, 900)),
+ "masthead": ((140, -260, 320), (22.5, 0, 243.0), 16, (1200, 900)),
+ "masthead_side": ((22.5, -400, 242.5), (22.5, 0, 242.5), 15, (1200, 900)),
+ # rev 23: two masthead pins (furler eye on port pin, display main eye on starboard pin), from forward and above
+ "masthead_fwd": ((110, -70, 320), (22.5, 0, 243.5), 12, (1200, 900)),
  "chainplate": ((80, -150, 75), (22.9, -26.0, 19.0), 14, (1200, 900)),
  "cleat_mid": ((-10, -120, 70), (-34.3, -25.0, 17.5), 12, (1200, 900)),
  "cleat_bow": ((120, -90, 80), (78.4, -9.0, 20.5), 12, (1200, 900)),

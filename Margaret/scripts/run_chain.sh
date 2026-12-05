@@ -35,4 +35,5 @@ MARGARET_SLICE="{\"time\": \"$TIME\", \"grams\": $PLA}" MARGARET_WORK="$S/render
     python3 presentation_v7.py > "$S/presentation.log" 2>&1
 echo "== close-ups"; CLOSE_OUT="$F/diag7/$T" CLOSE_VIEWS=bow_q,stern_q,stern_aft,foredeck,anchor_q,anchor_side,anchor_front,cleat_bow17,cleat_spring,cleat_quarter,deck_cleats $B -b "$S/Margaret.blend" -P closeups.py > "$S/close.log" 2>&1
 CLOSE_OUT="$F/diag7/$T" CLOSE_VIEWS=gooseneck CLOSE_HIDE=Preview_PaperSail $B -b "$S/Margaret.blend" -P closeups.py >> "$S/close.log" 2>&1
+CLOSE_OUT="$F/diag7/$T" CLOSE_VIEWS=masthead,masthead_fwd,masthead_side CLOSE_HIDE=Preview_PaperSail CLOSE_STL="$V/dsail/Display_sail.stl" $B -b "$S/Margaret.blend" -P closeups.py >> "$S/close.log" 2>&1
 echo "CHAIN OK $T"

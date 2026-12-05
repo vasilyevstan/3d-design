@@ -81,17 +81,34 @@ d, n, p = min_dist(low, hull_trees, 3.0)
 res["shrouds"] = {"triangle_overlaps": overlaps(sbm, hull_trees), "foot_and_tab_min_gap_mm": round(d, 3),
                   "nearest_part": n, "at": p}
 fur = load("Furler"); fbm = bm_of(fur)
-mtree0 = {"Mast": tree(bm_of(load("Mast")))}
-head = [v for v in fbm.verts if v.z > st["furler"]["slot"]["z0"]-3.0]    # tang + head body
-d, n, p = min_dist(head, mtree0, 3.0)
+mast_ob = load("Mast"); mtree0 = {"Mast": tree(bm_of(mast_ob))}
+mh = st["masthead"]
 dbm = bm_of(load("Furler_ink"))              # drum + foot tab (navy) sit in the stemhead pocket
 d2, n2, p2 = min_dist(dbm.verts, hull_trees, 3.0)
+eye = [v for v in fbm.verts if v.z > mh["furler_eye_z"][0]-0.01 and v.x < mh["cap_x"][1]]
+d, n, p = min_dist(eye, mtree0, 3.0)
 res["furler"] = {"hull_overlaps": overlaps(fbm, hull_trees), "mast_overlaps": overlaps(fbm, mtree0),
-                 "drum_overlaps": overlaps(dbm, hull_trees),
-                 "tang_min_gap_to_mast_mm": round(d, 3), "tang_at": p,
+                 "drum_overlaps": overlaps(dbm, hull_trees), "eye_min_gap_to_mast_mm": round(d, 3), "eye_at": p,
                  "drum_tab_min_gap_to_hull_mm": round(d2, 3), "foot_at": p2}
-
-
+# rev23 fit path: the eye slides down the vertical pin while the foot tab slides down the pocket (the stay axis);
+# for each foot travel u the furler is translated u up the axis and turned about the foot so the eye stays on the pin
+A = Vector(st["furler"]["axis_foot"]); B = Vector(st["furler"]["axis_head"])
+T = (B-A).normalized()
+H0 = Vector((mh["pin_xc"], mh["pin_furler"][0], 0.5*sum(mh["furler_eye_z"])))
+both = {**hull_trees, **mtree0}
+sweep = {}
+for u in [0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 3.9, 4.5, 5.0]:
+    F1 = A+T*u; H1 = H0+T*u
+    a1 = math.atan2(H1.z-F1.z, H1.x-F1.x); r_ = (H1-F1).xz.length
+    a2 = math.acos(max(-1, min(1, (H0.x-F1.x)/r_)))         # same radius, head back on the pin's x
+    phi = a2-a1
+    m = Matrix.Translation(F1) @ Matrix.Rotation(-phi, 4, "Y") @ Matrix.Translation(-F1) @ Matrix.Translation(T*u)
+    mb = bm_of(fur, m); md = M.__new__(M); md.verts = [m @ v for v in dbm.verts]; md.tris = dbm.tris
+    Hm = m @ H0
+    sweep[u] = {"turn_deg": round(math.degrees(phi), 3), "eye_dx": round(Hm.x-H0.x, 3), "eye_lift": round(Hm.z-H0.z, 2),
+                "pin_engaged_mm": round(mh["pin_furler"][1]-mh["pin_r"]*0+0-(mh["furler_eye_z"][0]+Hm.z-H0.z), 2),
+                "overlaps": {**overlaps(mb, both), **{"drum_"+k: v for k, v in overlaps(md, both).items()}}}
+res["furler_fit_path"] = sweep
 def islands(name):
     ob = bpy.data.objects.get(name) or load(name)
     me = ob.data
@@ -172,10 +189,10 @@ if isinstance(st.get("railings"), dict):
 else:
     res["railings"] = "removed in rev 12"
 
-# 3 boom swing about the gooseneck thread loop
+# 3 boom swing about the gooseneck neck (rev23 snap jaw)
 mast = bpy.data.objects["Mast"]; mtree = {"Mast": tree(bm_of(mast)), "Shrouds": tree(sbm), **rail_trees}
 boom = load("Boom")
-px = st["rig"]["boom_holes_x"]["gooseneck loop"]
+px = st["gooseneck"]["neck_xc"]
 swing = {}
 for ang in range(-45, 50, 5):
     m = Matrix.Translation((px, 0, 0)) @ Matrix.Rotation(math.radians(ang), 4, "Z") @ Matrix.Translation((-px, 0, 0))
@@ -186,6 +203,12 @@ for ang in range(-45, 50, 5):
 res["boom_swing"] = swing
 res["boom_free_range_deg"] = [min(a for a, v in swing.items() if not v["overlaps"]),
                               max(a for a, v in swing.items() if not v["overlaps"])]
+gn = st["gooseneck"]; bz = [v.z for v in bm_of(boom).verts]
+jaw_pts = [v for v in bm_of(boom).verts if v.x > px-2.5]
+res["gooseneck"] = {"snap_interference_per_side_mm": round((2*gn["neck_r"]-gn["jaw_mouth"])/2, 3),
+                    "boom_z": [round(min(bz), 2), round(max(bz), 2)], "neck_z": gn["neck_z"],
+                    "vertical_play_mm": round(gn["neck_z"][1]-max(bz)+min(bz)-gn["neck_z"][0], 3),
+                    "jaw_min_gap_to_mast_mm": round(min_dist(jaw_pts, {"Mast": mtree["Mast"]}, 2.0)[0], 3)}
 
 # 4 mast heel in socket
 res["mast_vs_hull_overlaps"] = overlaps(bm_of(mast), hull_trees)
