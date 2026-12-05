@@ -4,6 +4,8 @@ A personal, non-commercial look-alike of the owner's first car, an early-1990s E
 
 **Current design target:** open [`Exterior-study.blend`](Exterior-study.blend) to review the closed body. Behind each front indicator, [the dotted line on the wing is shorter](views/Closed-wing-splice.png); the outside paint surface did not move. Several dots remain at the upper end, along with the original tip crease and short square corner. The [painted tabs above the indicators](views/Closed-front-corner.png) remain removed. At the rear, the shorter [tail-lamp ends](views/Closed-rear-lamps.png) and raised [corner trim](views/Closed-rear-trim.png) are retained; the inner left trim spacing remains open. The whole exterior is not signed off. `Antares.blend` remains the separate opening mechanical baseline.
 
+The front indicators are still smooth. In a [rejected surface trial](views/Closed-indicator-trial.png), three shallow bands were too faint in the near-quarter view and changed the far lens outline. The trial is not in the Blender file.
+
 The mechanical baseline is designed to print **already assembled, on one P2S plate in four colours, with no glue**. It has not been physically printed:
 - all four doors open to 34° and carry their black window frames;
 - the bonnet opens 53° and the boot 52°;
