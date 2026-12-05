@@ -2,7 +2,7 @@
 
 A personal, non-commercial look-alike of the owner's first car, an early-1990s European executive four-door saloon. Like a game car, it is unbranded: no maker's name, lettering or registration number, the badge shapes are plain blank ovals, and the plates are blank. It is a likeness built from public photos and a photo of the owner's own car, not a copy of factory drawings, and it has been refined over fourteen rounds of photo comparison with review models ([REVIEW.md](REVIEW.md), Steps 8 and 9). There is no glass; the window openings are open.
 
-**Current design target:** open `Exterior-study.blend` to review the closed body. The nose and rear corner are still under comparison with the owner's photographs. `Antares.blend` is the opening mechanical baseline, not the latest exterior study. The two are kept separate so a hinge or print clearance does not dictate the sheet-metal shape.
+**Current design target:** open [`Exterior-study.blend`](Exterior-study.blend) to review the closed body. The [front-corner comparison](views/Closed-front-corner.png) shows the previous model on the left and the revised model on the right: the painted tabs over both indicators are gone. The painted surface still tightens behind the outer tips; the front and rear are not signed off. `Antares.blend` remains the separate opening mechanical baseline.
 
 The mechanical baseline is designed to print **already assembled, on one P2S plate in four colours, with no glue**. It has not been physically printed:
 - all four doors open to 34° and carry their black window frames;
@@ -27,6 +27,7 @@ More views: [rear three-quarter](views/Rear-three-quarter.png) · [profile](view
 
 | File | Use |
 | --- | --- |
+| `Exterior-study.blend` | Static, 150 mm closed-body likeness study. Visible panel seams, one frame, no opening animation. Not a print file. |
 | `Antares-coupon-P2S.3mf` | Bambu Studio project, **already sliced**: the test coupon. **Print it first.** |
 | `Antares-P2S.review.3mf` | Bambu Studio project, already sliced: the whole car on one plate. **Provisional** until the coupon passes (see [Printing](#printing)). |
 | `Antares.blend` | Editable assembled model (Blender 5.2, 1 unit = 1 mm, nose towards −X). Each moving part has its own collection and a named pivot. Frame 1 is closed, frame 65 fully open and frame 125 closed again. The `Studio • not for print` collection holds the floor, lights and camera. |
@@ -116,6 +117,8 @@ This re-checks the same archive against the STLs and renames it `Antares-P2S.3mf
 6. To close the boot, centre the lid and press the middle of its rear edge. Do not force it if a side catches: hinge play and bridge sag have not been tested on a printed lid.
 
 ## Rebuilding
+
+For the closed exterior only, run `blender -b --factory-startup --python-exit-code 1 -P Antares/scripts/build.py -- --shell-only` from the repository root. This writes `Antares/Exterior-study.blend` without rebuilding the opening model or its STLs. To keep the saved study untouched, set `ANTARES_OUT` to a separate output directory.
 
 From the repository root, with Blender 5.2 and Bambu Studio installed:
 

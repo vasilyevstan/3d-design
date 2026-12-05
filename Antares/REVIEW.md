@@ -761,3 +761,15 @@ The key visual target is the separate painted tongue above the outer indicator o
 The opening baseline is 150 mm long. Its 30 STL files (567,008 triangles) had zero open, multi-use, flipped or collapsed faces; the 0.1-degree motion check found no sampled collisions or gaps below the applicable floors. The matching provisional slice uses 349.20 g on one plate over 27 h 26 min 58 s. These are digital results only: the coupon has not been physically approved and exterior support removal is unverified.
 
 The next passes use `Exterior-study.blend` for closed-body work. Validate the actual saved geometry against the same photographs before integrating any change into the opening model.
+
+## Step 11: closed exterior, first front-corner revision
+
+The painted tabs above the indicators have been removed on both sides. The revised wing surface meets a backed dark trim edge derived from the indicator rim, instead of overlapping it with a second painted cap. See the [same-camera model comparison](views/Closed-front-corner.png). The centre bonnet edge, silver lenses, dividers and rear were not reshaped. This is a preferred working revision, **not an approved exterior**.
+
+The saved study measures 150.000 mm and has one frame and no animation actions. Six of the 370 evaluated model meshes changed; none of the six had non-manifold edges, inconsistently joined faces or collapsed triangles. Rebuilding with `--shell-only` reproduced all 370 meshes, evaluated normals and material slots. The opening model, STLs and provisional slice were not updated.
+
+All six independent judges preferred the revision. The photographic and building judges passed the local corner; the other four kept it open. Whole-car likeness / visible quality: whole car 7/8, measurement 7/8, surface craft 7/7, automotive design 7/8, building 7/8, photographic evidence 8/8. All reviewed the same saved revision against the owner's photographs. Ease of build was deferred.
+
+The new edge has no projecting tongue, but the painted shoulder still tightens just behind the indicator. Across a 0.089 mm sample the rendered surface normal turns 9.13 degrees, versus 0.23 degrees across 0.096 mm before. Speckling farther back at the wing splice comes from coincident or nearly coincident faces of individually closed solids, not a through-hole. A squared end near the divider is backed by the lamp landing. Keep the new edge and correct these local surface transitions without widening the gap or moving the bonnet.
+
+Two refitted rear views show that the fixed outer tail lamps wrap too far onto the sides. The excess is present at both independently identifiable red/smoked boundaries, not just at one height. A continuous shorter lamp end is under review; no rear edit or change of body radius is included in this revision.

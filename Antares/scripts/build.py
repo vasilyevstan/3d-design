@@ -13,6 +13,7 @@ from mathutils.bvhtree import BVHTree
 HERE = Path(__file__).resolve().parent
 ROOT = Path(os.environ.get("ANTARES_OUT", HERE.parent)).resolve()
 ROOT.mkdir(parents=True,exist_ok=True)
+shell_only = "--shell-only" in sys.argv
 sys.path.insert(0, str(HERE))
 from math import cos, sin, pi, sqrt
 
@@ -294,7 +295,7 @@ def slab(name, top, base, g="fixed", c="green", r=.1):
     border=[i*m for i in range(n)]+[(n-1)*m+j for j in range(1,m)]+[i*m+m-1 for i in range(n-2,-1,-1)]+list(range(m-2,0,-1))
     fs+=[[a,b,b+n*m,a+n*m] for a,b in zip(border,border[1:]+border[:1])]
     return mesh(name,vs,fs,g,c,r)
-def side(name, cols, s, g="fixed", c="green", r=.1, curl=True, rows=ROWS):
+def side(name, cols, s, g="fixed", c="green", r=.1, curl=True, rows=ROWS, grids=False):
     top,base=[],[]
     for xo,xi,zlo,zhi,tin in cols:
         if zhi is None: zhi=ZB(solve(xo,28,lambda x:W(x)-2.1))
@@ -310,7 +311,7 @@ def side(name, cols, s, g="fixed", c="green", r=.1, curl=True, rows=ROWS):
                 x=solve(xo,z,lambda x:Y(x,z)); o_.append((x,s*Y(x,z),z))
                 x=solve(xi,z,lambda x:W(x)-2.9); i_.append((x,s*(W(x)-2.9),z))
         top.append(o_); base.append(i_)
-    return slab(name,top,base,g,c,r)
+    return (top,base) if grids else slab(name,top,base,g,c,r)
 def path(pts,u):
     i=min(int(u),len(pts)-2); t=u-i
     p0,p1,p2,p3=[Vector(pts[max(0,min(len(pts)-1,k))]) for k in (i-1,i,i+1,i+2)]
@@ -570,7 +571,11 @@ for s,L in SIDES:
     cs=[(wing_end,wing_end,13,None,None)]+[(x,x,13,None,None) for x in map(NX,(-63.1,-62,-60.3,-58.75))]
     cs+=[(x,x,arch_top(x),None,None) for x in arch_xs(AX[0])]
     cs+=[(x,x,6.6,None,None) for x in (-34.22,-33.75)]+[(arc(XF),arc(XF),6.6,None,None)]
-    weld_slivers(side(L+" front wing",cs,s,rows=FWROWS))
+    if shell_only:
+        if s == -1: wing_sections = {}
+        wing_sections[s] = side("",cs,s,rows=FWROWS,grids=True)
+    else:
+        weld_slivers(side(L+" front wing",cs,s,rows=FWROWS))
     def shut_face(name,zs,cols,end,cap=None):
         top,base=[],[]
         for k in range(cols):
@@ -1320,6 +1325,174 @@ def brow_grid(s,tree):
         top.append(tc); base.append(bc)
     print("BROW A (%.2f, %.2f) F (%.2f, %.2f) first row %.2f long, %d rows, landing misses %d"%(A[0],aA,xF,aF,d0,len(top),miss))
     return top,base
+
+def closed_return(s,L,lens,head,old,under):
+    """Lay the painted skin out from the optical tooling edge, not from a second plan.
+    The side starts on the lens foot/end, then shares its upper rail with the crown.
+    The unmodified wing and brow grids resume at the fourth original wing station."""
+    # band/slab stores outside columns, then inside columns. Use its computed 3D
+    # points (including end-height iteration, mean normal, inset, lean and slide).
+    def rails(obj):
+        v=obj.data.vertices; n=len(v)//22
+        return [[v[i*11+j].co.copy() for j in range(11)] for i in range(n)], [
+            (v[(n+i)*11+10].co-v[i*11+10].co).normalized() for i in range(n)]
+    ic,ni=rails(lens); hc,nh=rails(head)
+    # Seat a narrow graphite seal on the unbevelled part of the lens's top face.
+    # It has no independent plan, no proud end cap, and ends at the same station.
+    def seal(q,n): return q+n*.11+Vector((0,0,.43-.21*ease((q.x+63.7)/1.25)))
+    raw=[seal(c[-1],n) for c,n in zip(ic,ni)]
+    # The optical tooling has a small change of heading where its normal field
+    # turns the corner. Fair the *paint/seal* edge in arclength, not the silver.
+    # The other edge of the seal still bears on every real lens station.
+    at,ar=along(raw); upper=[]
+    for i,q in enumerate(raw):
+        weights=[math.exp(-.5*(h/.72)**2) for h in seq(-1.8,1.8,31)]
+        p=sum((Vector(at(ar[i]+h))*w for h,w in zip(seq(-1.8,1.8,31),weights)),Vector())/sum(weights)
+        v=q.lerp(p,ease(ar[i]/1.1)*ease((ar[-1]-ar[i])/.85)); v.z=q.z
+        turn=ease((q.x+63.8)/1.15)
+        v.y+=turn*(s*Y(v.x,v.z)-v.y)
+        upper.append(v)
+    front=[seal(c[-1],n) for c,n in zip(hc[-2:],nh[-2:])]+upper
+    normals=nh[-2:]+ni
+    seal_face=[[c[-1]+n*.085-Vector((0,0,.055)),q] for c,n,q in zip(hc[-2:]+ic,normals,front)]
+    gasket=slab(L+" indicator top landing",seal_face,[[p+n*.32 for p in row] for row,n in zip(seal_face,normals)],"fixed","black",0)
+    for poly in gasket.data.polygons: poly.use_smooth=poly.index<len(front)-1
+    out,inside=wing_sections[s]; J=3; xj=out[J][0][0]
+    # Below the optical cut, retain the actual original outside AND inside
+    # columns. Above it the old extruded front wall ends behind the silver lens.
+    j0=next(j for j,p in enumerate(out[0]) if p[2]>17.9)
+    start=list(map(Vector,out[0][:j0+1])); foot=start[-1]
+    for j in range(j0+1,len(out[0])):
+        a=(j-j0)/(len(out[0])-1-j0); p=foot.lerp(upper[-1],a)
+        p.x=foot.x+(upper[-1].x-foot.x)*ease(a/.42)
+        p.y=s*Y(p.x,p.z); start.append(p)
+    tip=upper[-1]; zf=lambda x: ZB(x)+.35
+    theta0=math.asin(1-(zf(tip.x)-tip.z)/shoulder_h(tip.x))
+    lower=lambda x:curve(x,[(row[j0][0],row[j0][2]) for row in out[:J+1]])
+    def height(x):
+        th=theta0+(pi/2-theta0)*ease((x-tip.x)/(xj-tip.x))
+        return zf(x)-shoulder_h(x)*(1-sin(th))
+    ds=seq(0,1,19); tops=[]; bases=[]; join=[]
+    for t in ds:
+        x=tip.x+(xj-tip.x)*t
+        theta=theta0+(pi/2-theta0)*ease(t)
+        h=zf(x)-shoulder_h(x)*(1-sin(theta))
+        a=W(x)-2.4+1.86*cos(theta)
+        a+=(s*tip.y-(W(tip.x)-2.4+1.86*cos(theta0)))*(1-ease(t))
+        col=[]; base=[]
+        for j,(v,d,inn) in enumerate(zip(start,out[J],inside[J])):
+            i=min(J-1,int(t*J)); f=t*J-i
+            if j<=j0:
+                col.append(Vector(out[i][j]).lerp(Vector(out[i+1][j]),f))
+                base.append(Vector(inside[i][j]).lerp(Vector(inside[i+1][j]),f))
+                continue
+            xx=v.x+(d[0]-v.x)*t
+            mixz=ease((xx-tip.x)/(xj-tip.x))
+            f=(v.z-lower(v.x))/(height(v.x)-lower(v.x))*(1-mixz)+(d[2]-out[J][j0][2])/(zf(xj)-out[J][j0][2])*mixz
+            z=lower(xx)+f*(height(xx)-lower(xx))
+            y=Y(xx,z)
+            if j==len(start)-1: y=a
+            p=Vector((xx,s*y,z)); col.append(p)
+            depth=(d[1]-inn[1])*s
+            base.append(p+Vector((0,-s*depth,-.42*f*(1-ease(t)))))
+        if t==1: col=list(map(Vector,out[J])); base=list(map(Vector,inside[J]))
+        tops.append(col); bases.append(base); join.append(col[-1])
+    wing=slab(L+" front wing",out[J:],inside[J:],"fixed","green",.1)
+    # Only the bulkhead at the shared section is not a tool edge.
+    me=wing.data; bm=bmesh.new(); bm.from_mesh(me); bm.edges.ensure_lookup_table()
+    weight=me.attributes.new("bevel_weight_edge","FLOAT","EDGE")
+    m=len(start); n=len(out[J:]); rim=set(range(m))|set(range(n*m,n*m+m))
+    for e in bm.edges:
+        i,j=(v.index for v in e.verts)
+        weight.data[e.index].value=float(not (i in rim and j in rim) and e.calc_face_angle(0)>.523599)
+        if i in rim and j in rim: me.edges[e.index].use_edge_sharp=True
+    for poly in me.polygons:
+        if all(v in rim for v in poly.vertices): poly.use_smooth=False
+    bm.free(); wing.modifiers[0].limit_method="WEIGHT"; weld_slivers(wing)
+    # Use the original inboard bonnet seam and the exact rows of the aft brow.
+    k=next(k for k,row in enumerate(old) if row[-1][0]>=xj)
+    mix=lambda p,q,t: Vector(p).lerp(Vector(q),t)
+    f=(xj-old[k-1][-1][0])/(old[k][-1][0]-old[k-1][-1][0])
+    end=[mix(p,q,f) for p,q in zip(old[k-1],old[k])]
+    endbase=[mix(p,q,f) for p,q in zip(under[k-1],under[k])]
+    p0=Vector(old[0][0]); p0.x-=.46; p0.y-=s*.39
+    p0.z=bonnet_top(p0.x,abs(p0.y))-.12
+    line=[tuple(p0)]+[row[0] for row in old[:k]]+[tuple(end[0])]
+    seam,arc=along(line); stop=next(i for i,p in enumerate(line) if p[0]>=tip.x+.45)
+    st=arc[stop-1]+(arc[stop]-arc[stop-1])*(tip.x+.45-line[stop-1][0])/(line[stop][0]-line[stop-1][0])
+    arcfront=[0.]
+    for p,q in zip(front,front[1:]): arcfront.append(arcfront[-1]+(q-p).length)
+    top=[]; base=[]
+    # Sample the inherited section in its native spacing, flattening ONLY the
+    # submerged old cap roll at the splice. This avoids dragging a steep old
+    # .12-mm roll across the visible shoulder during the transition.
+    oldend=list(end)
+    full=Vector(join[-1]); chord=full-end[0]; chord.z=0
+    us=[min(1,max(0,(q-end[0]).dot(chord)/chord.length_squared)) for q in end]
+    us[-1]=1
+    end=[end[0].lerp(full,u) for u in us]
+    for j,v in enumerate(end):
+        v.z=max(oldend[j].z,wtop(v.x,s*v.y)) if s*v.y>W(v.x)-2.9 else oldend[j].z
+    end[-1]=full
+    params=[(q,st*d/arcfront[-1],0) for q,d in zip(front,arcfront)]
+    params += [(q,st+(arc[-1]-st)*t,t) for q,t in zip(join[1:],ds[1:])]
+    for q,d,t in params:
+        p=Vector(seam(d)); row=[]; inner=[]
+        # Cross profiles follow the native elliptical shoulder. Corrections vanish
+        # at both rails; those rails, not overlapping slabs, own the aperture.
+        for j in range(len(end)):
+            u=us[j]
+            v=p.lerp(q,u)
+            w=lambda v:wtop(v.x,s*v.y)
+            v.z=w(v)+(p.z-w(p))*(1-ease(u))+(q.z-w(q))*u**3
+            # Recover the existing brow section gradually at its native station.
+            # Pull only the final narrow fraction into the unchanged wing cap.
+            fade=ease5(t)
+            if fade:
+                # Carry the measured end profile back along the same two rails,
+                # rather than pulling intermediate stations aft toward xj.
+                last=end[0].lerp(full,u)
+                last.z=w(last)+(end[0].z-w(end[0]))*(1-ease(u))+(full.z-w(full))*u**3
+                v.z+=(end[j].z-last.z)*fade
+            row.append(v)
+            # Return folds inward below the visible edge; never hang a vertical
+            # print wall in front of the lens. Only the aft original slab is deep.
+            n=Vector((.24,-s*.17,-.52))
+            inner.append(v+n.lerp(endbase[j]-end[j],fade))
+        if t>0 or q==front[-1]:
+            ii=min(range(len(join)),key=lambda i:(q-join[i]).length_squared)
+            row[-1]=join[ii]; inner[-1]=bases[ii][-1]
+        top.append(row); base.append(inner)
+    top+=old[k:]; base+=under[k:]
+    # The return and the fore-wing are ONE solid. Stitch their outer AND inner
+    # rail indices; generate walls only on the perimeter of the combined sheet.
+    vertices=[]; faces=[]; lookup={}; border={}; exterior=[]
+    def vid(p):
+        key=tuple(p)
+        if key not in lookup: lookup[key]=len(vertices); vertices.append(key)
+        return lookup[key]
+    for skin,lining in ((top,base),(tops,bases)):
+        a,b=([[vid(v) for v in row] for row in g] for g in (skin,lining))
+        for i in range(len(a)-1):
+            for j in range(len(a[0])-1):
+                ij=((i,j),(i+1,j),(i+1,j+1),(i,j+1))
+                surf=[a[k][h] for k,h in ij]; back=[b[k][h] for k,h in ij]
+                exterior.append(len(faces)); faces.extend([surf,back[::-1]])
+                for h in range(4):
+                    v,w=surf[h],surf[(h+1)%4]; key=tuple(sorted((v,w)))
+                    if key in border: del border[key]
+                    else: border[key]=[v,w,back[(h+1)%4],back[h]]
+    cap=mesh(L+" wing front top",vertices,faces+list(border.values()),"fixed","green")
+    # Keep the outside smooth without averaging its perimeter with its backing.
+    me=cap.data; normals=[(0,0,0)]*len(me.loops); sums={}
+    for f in exterior:
+        poly=me.polygons[f]
+        for j,v in enumerate(poly.vertices):
+            p=me.vertices[v].co; a=me.vertices[poly.vertices[j-1]].co-p; b=me.vertices[poly.vertices[(j+1)%4]].co-p
+            sums[v]=sums.get(v,Vector())+poly.normal*a.angle(b,0)
+    for f in exterior:
+        for li in me.polygons[f].loop_indices: normals[li]=tuple(sums[me.loops[li].vertex_index].normalized())
+    me.normals_split_custom_set(normals)
 for s,L in SIDES:
     weld_slivers(band(L+" nose panel jamb landing",part(LP,GY,27.15,s,14),16.8,GT,2.0,c="green",lean=NOSE_LEAN,mirror=False),4e-4)   # the beak's landing: it sits 0.24 above
     band(L+" fog lamp",part(FBf,14.6,19.4,s,23),9.1,11.1,.5,c="silver",mirror=False,out=-.22,inset=lower_in,sub=1,nz=4)
@@ -1330,10 +1503,13 @@ for s,L in SIDES:
     lands=[weld_slivers(band(L+" lamp surround",side_plan([GY]+HL+IND),surround_lo,LT,.5,c="black",lean=NOSE_LEAN,zl=18.2,mirror=False,out=.08,inset=surround_in,zq=corner_q,nz=6,slide=lamp_slide,soft=LSOFT))]   # the brow stands on these; the surround fills the wedge between the lens's arc and the lip
     for n,ys in (("headlamp",HL),("indicator",IND)):
         plan=side_plan(ys) if n=="indicator" else partys(LP,ys,s)
-        weld_slivers(band(L+" "+n,plan,lamp_lo,LTF,.6,c="silver",lean=NOSE_LEAN,zl=18.2,mirror=False,out=.15,inset=lens_in,nz=11,zq=corner_q,slide=lamp_slide,soft=LSOFT,sub=2),4e-4)
+        optic=weld_slivers(band(L+" "+n,plan,lamp_lo,LTF,.6,c="silver",lean=NOSE_LEAN,zl=18.2,mirror=False,out=.15,inset=lens_in,nz=11,zq=corner_q,slide=lamp_slide,soft=LSOFT,sub=2),4e-4)
+        if n=="headlamp": head=optic
+        if shell_only and n=="indicator": continue
         lands.append(weld_slivers(band(L+" "+n+" top landing",plan,lambda x,y: LTF(x,y)-.2,LTLc,.6,c="black",lean=NOSE_LEAN,zl=18.2,mirror=False,out=.10,nz=2,inset=strip_in,zq=corner_q,slide=lamp_slide,soft=LSOFT,sub=2),4e-4))   # its face stands .05 behind the lens's, so the two never share a plane where the strip overlaps the lens top
     top,base=brow_grid(s,surface_tree(*lands))
-    slab(L+" wing front top",top,base,"fixed","green",.06)
+    if shell_only: closed_return(s,L,optic,head,top,base)
+    else: slab(L+" wing front top",top,base,"fixed","green",.06)
 # The strip is the rear extreme (x 75), 1.12 below the lamps, and runs on to the arch.
 rear_section=[(9.05,2.55),(9.45,1.80),(10.3,1.15),(11.6,.77),(13.0,.48),(14.6,.30),
               (15.25,.39),(16.0,.15),(16.9,.08),(17.65,.2),(18.0,.38)]
@@ -1571,7 +1747,6 @@ def export():
           "mesh_counts":{g:len(v) for g,v in groups.items()}},indent=2))
 
 
-shell_only="--shell-only" in sys.argv
 if not shell_only:
     from joints import door_joint, lid_joint, wheel_joint, wheel_print_stem
     def sacrificial(obj,group,colour):
@@ -1606,12 +1781,13 @@ def bake_scale():
     print(f"SAL00N bake: scale {S:.5f}, x shift {T.translation.x:.4f}")
     return T
 T_BAKE=bake_scale()
-for g,(pt,axis,angle) in poses.items():
-    o=rigs[g]
-    for f,factor in [(1,0),(65,1),(125,0)]:
-        o.rotation_euler[axis]=math.radians(angle)*factor
-        o.keyframe_insert(data_path="rotation_euler",frame=f)
-SCENE.frame_end=125; SCENE.frame_set(1)
+if not shell_only:
+    for g,(pt,axis,angle) in poses.items():
+        o=rigs[g]
+        for f,factor in [(1,0),(65,1),(125,0)]:
+            o.rotation_euler[axis]=math.radians(angle)*factor
+            o.keyframe_insert(data_path="rotation_euler",frame=f)
+SCENE.frame_end=1 if shell_only else 125; SCENE.frame_set(1)
 cam=stage(); point_camera(cam,tuple(T_BAKE@Vector((-267.769,140.6035,48.9729))))
 # Preserve the owner's selected front-right view, fitted to the plate and wheel hubs.
 az,el=map(math.radians,(150.5783,4.817))

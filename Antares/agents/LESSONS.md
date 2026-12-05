@@ -78,3 +78,4 @@ and free of maker or model names and photo identifiers.
 (append `- pass N: <what was tried>; <evidence>; <rule>`)
 
 - pass 01 (blocked): unstamped judge images yielded contradictory advisory readings and four judges withheld votes; those readings cannot settle a plan. Have the conductor stamp the current matched packet and verify each receipt before counting votes or editing geometry.
+- closed exterior 01: using the indicator rim to lay out the painted edge removed both tabs. Check the adjacent shoulder as well: a correct silhouette can hide a concentrated normal turn. A manifold check on each solid cannot detect coincident exposed faces between solids. At a speckled splice, trace the stable-clip pixels to both surfaces before treating them as holes.
