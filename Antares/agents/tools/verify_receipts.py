@@ -15,7 +15,9 @@ for m in re.finditer(r"([A-Za-z0-9_]+?)(?:\.png)?\s*[=:]\s*`?([A-Z0-9]{4})`?", t
     got[m.group(1)] = m.group(2)
 
 def resolve(claimed):   # reviewers may give a short name (pair_1, real_a, open_all): accept a unique prefix
-    hits = [n for n in want if n == claimed or n.startswith(claimed + "_")]
+    if claimed in want:
+        return claimed
+    hits = [n for n in want if n.startswith(claimed + "_")]
     return hits[0] if len(hits) == 1 else None
 
 
