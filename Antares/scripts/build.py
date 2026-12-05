@@ -1418,10 +1418,7 @@ def closed_return(s,L,lens,head,old,under):
             base.append(p+Vector((0,-s*depth,-.42*f*(1-ease(t)))))
         if t==1: col=list(map(Vector,out[J])); base=list(map(Vector,inside[J]))
         tops.append(col); bases.append(base); join.append(col[-1])
-    # Outside paint meets at the native curve. The two internal closures
-    # diverge behind it; they no longer compete on a common x-facing plane.
-    aftback=[[Vector(b)+Vector((.06,0,0)) for b in inside[J]]]+inside[J+1:]
-    wing=slab(L+" front wing",out[J:],aftback,"fixed","green",.1)
+    wing=slab(L+" front wing",out[J:],inside[J:],"fixed","green",.1)
     # Only the bulkhead at the shared section is not a tool edge.
     me=wing.data; bm=bmesh.new(); bm.from_mesh(me); bm.edges.ensure_lookup_table()
     weight=me.attributes.new("bevel_weight_edge","FLOAT","EDGE")
@@ -1487,35 +1484,6 @@ def closed_return(s,L,lens,head,old,under):
             ii=min(range(len(join)),key=lambda i:(q-join[i]).length_squared)
             row[-1]=join[ii]; inner[-1]=bases[ii][-1]
         top.append(row); base.append(inner)
-    # Locally faired physical sections. These signed offsets are in design mm
-    # along the face/flank tangent-chart normal. Fit to adjacent facet planes
-    # over the section grid; no camera rays or custom-normal edits. The first
-    # and last vertex of every section (bonnet and optical seal) are locked.
-    direction=Vector((-0.6804138174,s*0.6804138174,0.2721655270))
-    for i,j0,distances in (
-        (9,5,(-0.000143, -1.4e-05, -1.6e-05, -3e-06, -5e-06)),
-        (10,5,(-0.002948, -0.001651, -0.001483, -0.0013, -0.001137)),
-        (11,4,(0.000641, -0.011602, -0.006298, -0.005621, -0.0048, -0.004275)),
-        (12,4,(-0.005209, -0.025371, -0.01332, -0.011623, -0.010054, -0.008905)),
-        (13,3,(-0.00512, -0.009927, -0.039331, -0.021381, -0.019179, -0.016349, -0.014438)),
-        (14,3,(-0.007787, -0.014044, -0.053408, -0.039564, -0.037044, -0.033876, -0.032315)),
-        (15,3,(-0.009633, -0.018566, -0.065004, -0.059507, -0.059236, -0.054478, -0.053013)),
-        (16,3,(-0.011013, -0.023164, -0.070266, -0.083394, -0.078869, -0.07343, -0.068719)),
-        (17,3,(-0.012768, -0.025245, -0.077845, -0.098956, -0.09264, -0.085556, -0.076104)),
-        (18,3,(-0.014303, -0.026817, -0.086114, -0.10991, -0.102916, -0.091869, -0.080035)),
-        (19,3,(-0.016116, -0.028233, -0.097525, -0.124049, -0.114423, -0.098972, -0.088621)),
-        (20,3,(-0.018087, -0.030418, -0.119056, -0.149056, -0.134643, -0.116722, -0.10973)),
-        (21,3,(-0.016599, -0.046014, -0.15249, -0.182698, -0.160766, -0.144056, -0.132033)),
-        (22,3,(-0.019599, -0.06812, -0.166151, -0.194446, -0.169256, -0.152383, -0.136099)),
-        (23,3,(-0.024812, -0.070908, -0.157264, -0.177101, -0.151434, -0.134508, -0.112909)),
-        (24,3,(-0.029498, -0.066632, -0.139514, -0.148531, -0.123612, -0.102546, -0.085)),
-        (25,3,(-0.031725, -0.063711, -0.11414, -0.112354, -0.084169, -0.065777, -0.063332)),
-        (26,3,(-0.035101, -0.043209, -0.076494, -0.060091, -0.037851, -0.03942, -0.050327)),
-        (27,3,(-0.017863, -0.027149, -0.017223, -0.000499, -0.010159, -0.033631, -0.034928)),
-        (28,3,(-0.003664, -0.013285, -0.003989, 0.026604, -0.018628, -0.009341, -0.025639)),
-    ):
-        for j,distance in enumerate(distances,j0):
-            top[i][j]+=direction*distance; base[i][j]+=direction*distance
     top+=old[k:]; base+=under[k:]
     # The return and the fore-wing are ONE solid. Stitch their outer AND inner
     # rail indices; generate walls only on the perimeter of the combined sheet.
@@ -1535,80 +1503,13 @@ def closed_return(s,L,lens,head,old,under):
                     v,w=surf[h],surf[(h+1)%4]; key=tuple(sorted((v,w)))
                     if key in border: del border[key]
                     else: border[key]=[v,w,back[(h+1)%4],back[h]]
-    # Physical cubic subdivision, across the joined crown AND flank. The optical
-    # rail is a fixed perimeter; after the tip their common line is an ordinary
-    # interior run of quads, not another crease. Knit the unchanged surrounding
-    # faces to the subdivided perimeter without a second wall or a T-junction.
-    def fair_cells():
-        import numpy as np
-        m=len(top[0]); side0=2*(len(top)-1)*(m-1); ns=len(tops[0])
-        cut={2*(i*(m-1)+j) for i in range(8,39) for j in range(2,m-1)}
-        cut.update(side0+2*(i*(ns-1)+j) for i in range(39-len(front)+1) for j in range(ns-17,ns-1))
-        source=faces+list(border.values()); ext=set(exterior)
-        grid=np.array([source[i] for i in sorted(cut)]); xyz=np.array(vertices)
-        chains={}
-        for level in range(3):
-            nq=len(grid); nv=len(xyz); face=xyz[grid].mean(1)
-            pair=np.sort(np.stack([grid,np.roll(grid,-1,axis=1)],-1).reshape(-1,2),axis=1)
-            edges,eidx,count=np.unique(pair,axis=0,return_inverse=True,return_counts=True);eidx=eidx.ravel()
-            mid=(xyz[edges[:,0]]+xyz[edges[:,1]])*.5; ends=count==1
-            efaces=np.zeros_like(mid);np.add.at(efaces,eidx,np.repeat(face,4,axis=0))
-            curved=(2*mid+efaces)*.25; curved[ends]=mid[ends]
-            val=np.bincount(grid.ravel(),minlength=nv);active=val>0
-            active[edges[ends].ravel()]=False; ids=np.flatnonzero(active)
-            F=np.zeros_like(xyz);E=np.zeros_like(xyz)
-            np.add.at(F,grid.ravel(),np.repeat(face,4,axis=0))
-            np.add.at(E,edges.ravel(),np.repeat(mid,2,axis=0))
-            k=val[ids,None]
-            moved=xyz.copy();moved[ids]=(F[ids]/k+2*E[ids]/k+(k-3)*xyz[ids])/k
-            eid=np.arange(len(edges))+nv; split={tuple(edge):int(v) for edge,v in zip(edges[ends],eid[ends])}
-            if not level:chains={e:[e[0],p,e[1]] for e,p in split.items()}
-            else:
-                for key,chain in chains.items():
-                    new=[]
-                    for a,b in zip(chain,chain[1:]):new.extend([a,split[tuple(sorted((a,b)))]])
-                    chains[key]=new+[chain[-1]]
-            edge=eid[eidx.reshape(nq,4)]; fc=np.arange(nq)+nv+len(edges)
-            grid=np.stack([grid,edge,np.tile(fc[:,None],(1,4)),np.roll(edge,1,axis=1)],axis=-1).reshape(-1,4)
-            xyz=np.vstack([moved,curved,face])
-        # The original two lofts approach the same elliptical shoulder after
-        # the optical tip. Sample that section itself in the recovery band,
-        # rather than interpolating their unequal chord lengths across it.
-        boundary={v for line in chains.values() for v in line}
-        for vi in np.unique(grid):
-            if vi in boundary:continue
-            x,y,z=xyz[vi]; y*=s; cy=W(x)-2.4; hh=shoulder_h(x); cz=ZB(x)+.35-hh
-            w=ease5((x-tip.x)/.70)*ease5((xj-x)/.68)*ease5((y-cy-.12)/.65)*ease5((z-cz-.05)/.50)
-            if w<=0:continue
-            rho=math.hypot((y-cy)/1.86,(z-cz)/hh)
-            if rho>.5:
-                xyz[vi,1]+=s*w*(y-cy)*(1/rho-1);xyz[vi,2]+=w*(z-cz)*(1/rho-1)
-        new=[];outside=[]
-        for fi,poly in enumerate(source):
-            if fi in cut:continue
-            loop=[]
-            for a,b in zip(poly,poly[1:]+poly[:1]):
-                loop.append(a); chain=chains.get(tuple(sorted((a,b))))
-                if chain:loop.extend((chain if a<b else chain[::-1])[1:-1])
-            if len(loop)>len(poly):
-                c=len(xyz);xyz=np.vstack((xyz,xyz[poly].mean(axis=0)))
-                if fi in ext:outside.extend(range(len(new),len(new)+len(loop)))
-                new.extend([[a,b,c] for a,b in zip(loop,loop[1:]+loop[:1])])
-            else:
-                if fi in ext:outside.append(len(new))
-                new.append(loop)
-        outside.extend(range(len(new),len(new)+len(grid)));new.extend(grid.tolist())
-        vertices[:]=xyz.tolist()
-        return new,outside
-    faces,exterior=fair_cells()
-
-    cap=mesh(L+" wing front top",vertices,faces,"fixed","green")
+    cap=mesh(L+" wing front top",vertices,faces+list(border.values()),"fixed","green")
     # Keep the outside smooth without averaging its perimeter with its backing.
     me=cap.data; normals=[(0,0,0)]*len(me.loops); sums={}
     for f in exterior:
         poly=me.polygons[f]
         for j,v in enumerate(poly.vertices):
-            p=me.vertices[v].co; a=me.vertices[poly.vertices[j-1]].co-p; b=me.vertices[poly.vertices[(j+1)%len(poly.vertices)]].co-p
+            p=me.vertices[v].co; a=me.vertices[poly.vertices[j-1]].co-p; b=me.vertices[poly.vertices[(j+1)%4]].co-p
             sums[v]=sums.get(v,Vector())+poly.normal*a.angle(b,0)
     for f in exterior:
         for li in me.polygons[f].loop_indices: normals[li]=tuple(sums[me.loops[li].vertex_index].normalized())
@@ -1654,9 +1555,13 @@ end_at_arch(band("Rear bumper cover",RBf,9.05,RB_TOP,2.0,c="green",C=(40,0),out=
 RS0,RS1=14.75,15.3   # the chrome is level with the door chrome at the arch ...
 RISE=.75   # ... and climbs to this much higher on the tail: the real rear chrome sits ~1 mm above the door chrome (side photographs)
 def rrise(x): return RISE*ease((x-54)/16)   # a gentle 2.5 degree sweep behind the arch, level across the tail face, so the line never steps
-end_at_arch(band("Rear bumper rubber moulding",RB,lambda x,y:13.7+rrise(x),lambda x,y:15.2+rrise(x),1.0,C=(40,0),r=.28,
-                 inset=lambda x,y,z:.12+.4*(z-14.45-rrise(x))**2,nz=9))   # the chrome strip is the rearmost point; the moulding sits 0.12 behind it
-end_at_arch(band("Rear bumper rubbing strip",RB,lambda x,y:RS0+rrise(x),lambda x,y:RS1+rrise(x),.8,c="silver",C=(40,0)))
+def trimrise(x,y):
+    if not shell_only:return rrise(x)
+    # Closed exterior: lift both corner trim pieces together; keep the centre and arch ends fixed.
+    return rrise(x)+(.85/1.02002)*ease5((x-58)/11)*ease5((abs(y)-8)/(23-8))
+end_at_arch(band("Rear bumper rubber moulding",RB,lambda x,y:13.7+trimrise(x,y),lambda x,y:15.2+trimrise(x,y),1.0,C=(40,0),r=.28,
+                 inset=lambda x,y,z:.12+.4*(z-14.45-trimrise(x,y))**2,nz=9))
+end_at_arch(band("Rear bumper rubbing strip",RB,lambda x,y:RS0+trimrise(x,y),lambda x,y:RS1+trimrise(x,y),.8,c="silver",C=(40,0)))
 # Two black pads between the chrome strip and the cover's top edge (straight rear photograph: 4.7 either side of the centre,
 # 2.1 wide, .6 tall), and the tailpipe on the car's left, emerging from under the bumper cover.
 for s,L in SIDES:

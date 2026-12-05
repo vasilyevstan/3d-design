@@ -783,3 +783,26 @@ At the original front-indicator hotspot the painted surface now turns about 2.8 
 The gap from the rear lens foot to the painted bumper shoulder already matches within about one pixel at the central corner station in both views. The excess is between the shoulder and the bright strip: 30.2 pixels on the model versus 19.5 in the right photograph, 35.5 versus 24.0 on the left. A local lift of the trim and its supporting moulding is a proposed **next** change, not present in this file. Measurements of the clear grille slot, central bonnet rise and fixed quarter-window opening did not establish a bilateral sheet-metal correction.
 
 Six independent reviews of the same saved model passed all ten image receipts. All six preferred it to Step 11 and accepted the shorter outer lamp ends. Whole-car likeness / visible quality: whole car 7/8, measurement 8/8, surface craft 8/7, automotive design 7/8, building 7/8, photographic evidence 7/8. Five kept the front-corner item open; the photographic judge passed the scoped tab/shoulder repair but still found the outer lamp blunter than the reference. The whole-car judge also flagged the upper inner headlamp arc in the three-quarter view; this concerns the optical opening, not proof that the central bonnet edge is wrong. Ease of build remains deferred. The study is still 150 mm long; the separate opening model and print files are unchanged.
+
+## Step 13: rear corner trim and front shoulder rollback
+
+The [bright strip and its backing](views/Closed-rear-trim.png) rise together by 0.85 mm at the rear corners and blend into the unchanged centre and side. The painted cover, tail lamps and 150 mm overall length stay fixed. Measuring from the lens foot and from the bumper shoulder separately, all six outer stations pass the four-pixel target (largest errors 3.56 and 2.44 native pixels). Under the lid lamp the right side also passes, but the left strip remains 6.44 pixels too low relative to the shoulder and 6.69 relative to the lens foot. The discrepancy is open; raising both sides farther would put the right side outside tolerance. This is a better trim position, not a full match.
+
+Two isolated attempts to join the front wing into one skin were rejected. The second removed the competing splice walls and reduced the aft fold from 15.9 to 3.9 degrees, but introduced a bright seam across the existing crest. Neither welded version was used. Candidate A retained the Step 12 front; B restored the Step 11 shoulder, retaining the removal of the projecting tab and the Step 12 fixed tail optics. B has a more localized tip crease but avoids A's broader aft fold. Both retain the visible square end and close-up splice. Only the study changed, not the opening model or print files.
+
+The upper inner headlamp curve was traced against the clear lens foot rather than the horizontal edge of the photograph. In the disputed three-quarter view the 60%-to-90% rise spans 11.9 pixels in the photograph and 12.6 in the model. The two other views allow a somewhat longer round but do not resolve the change against camera and edge-pick uncertainty. The lens outline, divider and bonnet centre were left unchanged.
+
+Four of six independent judges selected B, the saved study. The whole-car judge preferred A's unbroken tip highlight; the photographic judge would have kept Step 12 because neither candidate settles the front. All six preferred the raised rear strip as an incremental change. All ten image receipts verified for each judge. Whole-car likeness and visible quality were scored separately on each file:
+
+| Judge | A: likeness / quality | B: likeness / quality | Selection |
+| --- | --- | --- | --- |
+| Whole car | 7 / 8 | 7 / 7 | A |
+| Measurement | 8 / 8 | 8 / 8 | B |
+| Surface craft | 8 / 7 | 8 / 7 | B |
+| Automotive design | 7 / 7 | 7 / 8 | B |
+| Building | 7 / 8 | 7 / 8 | B |
+| Photographic evidence | 7 / 7 | 7 / 7 | Keep Step 12 |
+
+The whole-car judge also reported that the upper line across the main lamp falls relative to the lamp foot in one photograph but rises in the model. That reading spans the lamp rather than just its inner round. The physical edge and its displacement are not established well enough to prescribe a bonnet correction. Ease of build is deferred. Rebuilding the closed study reproduced all 370 evaluated meshes, normals and material assignments; the 14 checked optical meshes match Step 12.
+
+Below each outer indicator, first-hit rays show that the apparent slot is solid painted bodywork. At heights 16.8, 17.1 and 17.4 mm its outer surface steps sideways by 0.45, 0.66 and 1.18 mm within a 0.025 mm interval. Both quarter photographs show a horizontal painted break there, without the vertical end face. This lower step remains on B. The silver strip is a different feature: between corresponding visible landmarks its projected rise/run is 0.265 versus 0.280 in one quarter view and 0.135 versus 0.137 in the other (photograph versus model). There is no basis to lift the front strip or move the arch.
