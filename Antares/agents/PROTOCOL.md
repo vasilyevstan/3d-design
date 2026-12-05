@@ -23,7 +23,7 @@ mechanical, print and final scoring gates below. Until then, a functioning hinge
 
 | Agent | Own context | Does | Never |
 |---|---|---|---|
-| `conductor` (lead session) | yes | assigns workers, validates handoffs, recovers stalls, reports state, settles votes, commits and pushes | models geometry, judges work or invents a vote |
+| `conductor` (lead session) | yes | owns the flow toward the goal (all six valid judges at likeness 10): chooses the steps from the judges' results, creates new agents and changes existing ones (see `conductor.agent.md`), assigns workers, validates handoffs, recovers stalls, reports state, settles votes, commits and pushes | models geometry, judges work, invents a vote or weakens what makes a judge valid |
 | `analytic` panel: `analytic-A`, `analytic-B`, `analytic-C` | three separate contexts on three different model families | compare real photographs with matched renders and close-ups, write numbered measured instructions, challenge each other's assumptions and the designer's choices, verify the previous list | edit the model |
 | `3d-designer` | yes | plans from the instructions, implements in `scripts/build.py` through Blender, runs the gates, records lessons | judges its own work |
 | `judge-grok`, `judge-sol`, `judge-opus`, `judge-designer`, `judge-builder`, `judge-images` | six separate contexts, each pinned to its own model (at least three model families on the panel) | review the plan, dispute items, score the result | see another judge's answer before voting, edit files |
@@ -42,6 +42,8 @@ One model family has blind spots and learns the wrong lesson with confidence, so
   failed judge is re-run on the same model, never replaced by a vote from another judge.
 
 ## One pass of the loop (one pass = one commit and push)
+
+This is the default pass; the conductor adapts it to what the judges' results show ("Goal and authority" in `conductor.agent.md`).
 
 1. **Conductor**: the build is current, the saved model is open in the live Blender (MCP); hand the judges' feedback of the
    previous pass and every open owner remark to the analyst panel.

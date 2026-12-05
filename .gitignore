@@ -4,3 +4,6 @@
 __pycache__/
 # Node/Copilot CLI diagnostic crash reports
 report.*.json
+
+# Owner sample photographs (plates, badges): reference only, never committed
+Antares/samles/

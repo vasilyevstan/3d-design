@@ -5,7 +5,7 @@ repository, next to the model they work on.
 
 | Agent | Role | Model |
 |---|---|---|
-| [`conductor`](conductor.agent.md) | owns dispatch, evidence, recovery and owner-visible progress; never sculpts or judges | default |
+| [`conductor`](conductor.agent.md) | owns the flow toward six valid likeness-10 scores: picks the steps from the judges' results, creates new agents and changes existing ones, dispatch, evidence, recovery and owner-visible progress; never sculpts or judges | default |
 | `3d-designer` | draws and refines the model in Blender (MCP and `scripts/build.py`), plans from the analytic's instructions, runs the gates, records lessons in `LESSONS.md` | default |
 | `analytic` (run three times: `analytic-A`, `-B`, `-C`) | compares real photographs with matched renders and close-ups, writes numbered measured instructions, challenges the other two analysts' lists, verifies each fix | claude-opus-5.5 / gpt-6.2-sol / gemini-4-neon |
 | `judge-grok` | all-round likeness; answers every owner remark | grok-4.7 |
@@ -29,6 +29,15 @@ analytic A + B + C (alone, then challenge each other) -> merged instructions -> 
 ```
 
 First the six judges evaluate the closed exterior. Only after all six give likeness 10/10 on the same revision do opening parts become active work. Final delivery still requires all six to give 10 for similarity, quality and ease of build, with valid receipts.
+
+## Agent changes
+
+The conductor records here every agent it creates, changes or retires, with the reason.
+
+| Pass | Change | Reason |
+|---|---|---|
+| round 16 | analytic runs as three agents (A, B, C) on three models; judge-designer, judge-images and judge-builder pinned to their own models | owner: three models challenge the analysis; judges on at least three models |
+| round 16 | conductor given authority over the flow and over the agents | owner: decide the proper flow from the judges' results; goal is six valid likeness-10 scores |
 
 ## Live status
 
