@@ -1806,6 +1806,64 @@ def bake_scale():
     print(f"SAL00N bake: scale {S:.5f}, x shift {T.translation.x:.4f}")
     return T
 T_BAKE=bake_scale()
+def stitch_closed_wing(label):
+    """Join only the buried, complementary ten-cell port after both tool stacks.
+    Everything outside the two open disks comes from the evaluated stock sheets."""
+    objects=[bpy.data.objects[label+" "+n] for n in ("wing front top","front wing")]
+    dg=bpy.context.evaluated_depsgraph_get();ev=[o.evaluated_get(dg) for o in objects]
+    meshes=[o.to_mesh() for o in ev];points=[[v.co[:] for v in m.vertices] for m in meshes]
+    def edge(a,b): return tuple(sorted((a,b)))
+    disks=[];loops=[];keys=[]
+    for k,m in enumerate(meshes):
+        disk={};boundary={}
+        for p in m.polygons:
+            if len(p.vertices)!=4 or p.normal.x*(1-2*k)<.999999:continue
+            vs=p.vertices[:];q=[points[k][v] for v in vs]
+            if not all(abs(x+62.717342)<.000005 and 21.79827<=z<=24.05707 for x,y,z in q):continue
+            disk[p.index]=tuple(q)
+            for a,b in zip(vs,vs[1:]+vs[:1]):
+                e=edge(a,b)
+                if e in boundary:del boundary[e]
+                else:boundary[e]=(a,b)
+        assert len(disk)==10 and len(boundary)==22
+        assert abs(sum(m.polygons[i].area for i in disk)-2.99521)<.00003
+        disks.append(disk);loops.append(boundary);keys.append({frozenset(q) for q in disk.values()})
+    directed=[{(points[k][a],points[k][b]) for a,b in loop.values()} for k,loop in enumerate(loops)]
+    assert keys[0]==keys[1] and directed[0]=={(b,a) for a,b in directed[1]}
+    port={points[0][v]:v for pair in loops[0] for v in pair}
+    aftport={v for pair in loops[1] for v in pair};assert len(port)==len(aftport)==22
+    verts=points[0][:];aft={}
+    for i,p in enumerate(points[1]):
+        if i in aftport:aft[i]=port[p]
+        else:aft[i]=len(verts);verts.append(p)
+    maps=[range(len(points[0])),aft];faces=[];origin=[];smooth=[];norm=[];sharp=set()
+    for k,m in enumerate(meshes):
+        ids=maps[k];cn=[q.vector[:] for q in m.corner_normals]
+        for e in m.edges:
+            if e.use_edge_sharp:sharp.add(edge(*(ids[j] for j in e.vertices)))
+        for p in m.polygons:
+            if p.index in disks[k]:continue
+            faces.append([ids[j] for j in p.vertices]);origin.append((1 if not k else -1)*(p.index+1))
+            smooth.append(p.use_smooth);norm.extend(cn[i] for i in p.loop_indices)
+    m=bpy.data.meshes.new(label+" wing, joined port");m.from_pydata(verts,[],faces);m.update()
+    assert (len(m.vertices),len(m.edges),len(m.polygons))==(6220,12438,6220)
+    # Materials on evaluated mesh copies are transient IDs, not saveable links.
+    paint=objects[0].data.materials[0]
+    assert paint==objects[1].data.materials[0] and not paint.is_evaluated
+    m.materials.append(paint);m.polygons.foreach_set("use_smooth",smooth)
+    for e in m.edges:e.use_edge_sharp=edge(*e.vertices) in sharp
+    # Literal final-space Blender 5 free corner normals, not quantized fan-relative
+    # normals. Both original edge fans remain exactly as they were before stitching.
+    m.attributes.new("custom_normal","FLOAT_VECTOR","CORNER").data.foreach_set("vector",[v for n in norm for v in n])
+    m.attributes.new("wing_source_face","INT","FACE").data.foreach_set("value",origin)
+    m.update()
+    for o in ev:o.to_mesh_clear()
+    fore,old=objects;fore.data=m
+    fore.vertex_groups.new(name="Aft wing").add(list(aft.values()),1.0,'REPLACE')
+    groups["fixed"][:]=[(o,c) for o,c in groups["fixed"] if o!=old]
+    bpy.data.objects.remove(old,do_unlink=True)
+if shell_only:
+    for _,label in SIDES:stitch_closed_wing(label)
 if not shell_only:
     for g,(pt,axis,angle) in poses.items():
         o=rigs[g]
