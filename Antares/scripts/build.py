@@ -1862,8 +1862,108 @@ def stitch_closed_wing(label):
     fore.vertex_groups.new(name="Aft wing").add(list(aft.values()),1.0,'REPLACE')
     groups["fixed"][:]=[(o,c) for o,c in groups["fixed"] if o!=old]
     bpy.data.objects.remove(old,do_unlink=True)
+def extend_closed_port(side,label):
+    """Cancel only the common lower ribbon of the next three opposed caps.
+    Exact 2D intersections; shared knots are rounded once, never distance-welded."""
+    from fractions import Fraction as Q
+    from collections import defaultdict
+    o=bpy.data.objects[label+" wing front top"];m=o.data;m.calc_loop_triangles()
+    pos=[v.co[:] for v in m.vertices];cn=[v.vector[:] for v in m.attributes["custom_normal"].data]
+    src=[a.value for a in m.attributes["wing_source_face"].data]
+    donor=((2683,-3321),(2684,-3324),(2685,-2363))  # signed (source face + 1)
+    level={s:j for j,row in enumerate(donor) for s in row}
+    sub=lambda a,b:(a[0]-b[0],a[1]-b[1])
+    cross=lambda a,b:a[0]*b[1]-a[1]*b[0]
+    mix=lambda a,b,t:(a[0]+t*(b[0]-a[0]),a[1]+t*(b[1]-a[1]))
+    yz=lambda i:(Q(abs(pos[i][1])),Q(pos[i][2]))
+    cap={s:m.polygons[src.index(s)].vertices[:] for s in level}
+    outer=[];alias={}
+    for sign in (0,1):
+        rows=[]
+        for pair in donor:
+            ids=cap[pair[sign]];zs=sorted({pos[i][2] for i in ids})
+            a,b=[max((i for i in ids if pos[i][2]==z),key=lambda i:abs(pos[i][1])) for z in (zs[0],zs[-1])]
+            if rows:assert rows[-1]==a
+            else:rows.append(a)
+            rows.append(b)
+        if not sign:outer=rows
+        else:
+            assert rows[0]==outer[0] and all(pos[a]==pos[b] for a,b in zip(rows,outer))
+            alias=dict(zip(rows[1:],outer[1:]))
+    xp=pos[outer[0]][0];assert all(pos[i][0]==xp for ids in cap.values() for i in ids)
+    O=list(map(yz,outer));P=[(y-(Q(1,10) if i<3 else 0),z) for i,(y,z) in enumerate(O)]
+    assert abs(float(P[3][1])-24.299921)<1e-6
+    knots=[{a,b} for a,b in zip(P,P[1:])];frags=defaultdict(list)
+    for tri in m.loop_triangles:
+        fi=tri.polygon_index
+        if src[fi] not in level:continue
+        j=level[src[fi]];a=P[j];u=sub(P[j+1],a)
+        q=list(map(yz,tri.vertices));h=[cross(u,sub(t,a)) for t in q];keep=[]
+        for k,r in enumerate(q):
+            l=(k+1)%3
+            if h[k]>=0:keep.append(r)
+            if h[k]*h[l]<0:keep.append(mix(r,q[l],h[k]/(h[k]-h[l])))
+        if len(keep)<3:continue
+        knots[j].update(t for t in keep if not cross(u,sub(t,a)))
+        frags[fi].append((tri.index,tri.vertices[:],tri.loops[:],q,keep))
+    assert [len(k)-2 for k in knots]==([3,2,1] if side>0 else [2,1,1])
+    # P0 lies on the formerly shared cap-cap end edge; O0-P0 disappears.
+    # The only identified old vertices are the coincident O1/O2/O3 pairs.
+    cut={P[-1]:outer[-1]}
+    for t in sorted(set.union(*knots),key=lambda a:a[::-1]):
+        if t not in cut:cut[t]=len(pos);pos.append((xp,side*float(t[0]),float(t[1])))
+    assert len({tuple(Vector(pos[i])) for i in cut.values()})==len(cut)
+    faces=[];normals=[];tags=[];parents=[];smooth=[];diagonals=set()
+    def emit(ids,ns,f,parent=-1):
+        faces.append([alias.get(i,i) for i in ids]);normals.extend(ns);tags.append(src[f])
+        parents.append(parent);smooth.append(m.polygons[f].use_smooth)
+    for f in m.polygons:
+        fi=f.index
+        if src[fi] not in level:
+            emit(f.vertices,[cn[i] for i in f.loop_indices],fi);continue
+        j=level[src[fi]];a=P[j];u=sub(P[j+1],a)
+        for tid,ids,ll,q,keep in frags[fi]:
+            ring=[]
+            for t,r in zip(keep,keep[1:]+keep[:1]):
+                ring.append(t)
+                if t in knots[j] and r in knots[j]:
+                    ring+=sorted((n for n in knots[j] if min(t[1],r[1])<n[1]<max(t[1],r[1])),key=lambda n:n[1],reverse=t[1]>r[1])
+            denom=cross(sub(q[1],q[0]),sub(q[2],q[0]));nodes={}
+            for t in ring:
+                if t in q:k=q.index(t);idx=ids[k];n=cn[ll[k]]
+                else:
+                    idx=cut[t];b=cross(sub(t,q[0]),sub(q[2],q[0]))/denom
+                    c=cross(sub(q[1],q[0]),sub(t,q[0]))/denom
+                    n=sum((float(w)*Vector(cn[l]) for w,l in zip((1-b-c,b,c),ll)),Vector()).normalized()[:]
+                nodes[t]=(cut.get(t,idx),n)
+            if ring!=q:
+                # The old inboard endpoint is already shared. Don't give two
+                # coincident hidden donor fragments the same *interior* chord.
+                for k in sorted(range(len(ring)),key=lambda k:cross(u,sub(ring[k],a)),reverse=True):
+                    if cross(u,sub(ring[k],a))<=0:continue
+                    r=ring[k:]+ring[:k];chords={tuple(sorted((nodes[r[0]][0],nodes[t][0]))) for t in r[2:-1]}
+                    if not chords.isdisjoint(diagonals):continue
+                    diagonals.update(chords);ring=r;break
+                else:raise ValueError("no conforming hidden triangulation")
+            for k in range(1,len(ring)-1):
+                a0,b0,c0=(nodes[t] for t in (ring[0],ring[k],ring[k+1]))
+                emit((a0[0],b0[0],c0[0]),(a0[1],b0[1],c0[1]),fi,tid)
+    ids=[i for i in range(len(pos)) if i not in alias];index={i:k for k,i in enumerate(ids)}
+    group=o.vertex_groups["Aft wing"];aft={alias.get(v.index,v.index) for v in m.vertices if any(w.group==group.index for w in v.groups)}|set(cut.values())
+    sharp={tuple(sorted(index[alias.get(i,i)] for i in e.vertices)) for e in m.edges if e.use_edge_sharp}
+    me=bpy.data.meshes.new(label+" wing, extended buried port")
+    me.from_pydata([pos[i] for i in ids],[],[[index[i] for i in f] for f in faces]);me.materials.append(m.materials[0])
+    me.polygons.foreach_set("use_smooth",smooth)
+    for e in me.edges:e.use_edge_sharp=tuple(sorted(e.vertices)) in sharp
+    me.attributes.new("custom_normal","FLOAT_VECTOR","CORNER").data.foreach_set("vector",[v for n in normals for v in n])
+    me.attributes.new("wing_source_face","INT","FACE").data.foreach_set("value",tags)
+    me.attributes.new("port_parent_triangle","INT","FACE").data.foreach_set("value",parents)
+    me.update();o.data=me;group.add([index[i] for i in sorted(aft)],1.0,'REPLACE')
+    print("Extended buried port",label,"V/E/F",len(me.vertices),len(me.edges),len(me.polygons),"inner knots",[len(k)-2 for k in knots])
 if shell_only:
-    for _,label in SIDES:stitch_closed_wing(label)
+    for s,label in SIDES:
+        stitch_closed_wing(label)
+        extend_closed_port(s,label)
 if not shell_only:
     for g,(pt,axis,angle) in poses.items():
         o=rigs[g]
