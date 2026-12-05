@@ -24,27 +24,45 @@ mechanical, print and final scoring gates below. Until then, a functioning hinge
 | Agent | Own context | Does | Never |
 |---|---|---|---|
 | `conductor` (lead session) | yes | assigns workers, validates handoffs, recovers stalls, reports state, settles votes, commits and pushes | models geometry, judges work or invents a vote |
-| `analytic` | yes | compares real photographs with matched renders and close-ups, writes numbered measured instructions, verifies the previous list | edits the model |
+| `analytic` panel: `analytic-A`, `analytic-B`, `analytic-C` | three separate contexts on three different model families | compare real photographs with matched renders and close-ups, write numbered measured instructions, challenge each other's assumptions and the designer's choices, verify the previous list | edit the model |
 | `3d-designer` | yes | plans from the instructions, implements in `scripts/build.py` through Blender, runs the gates, records lessons | judges its own work |
-| `judge-grok`, `judge-sol`, `judge-opus`, `judge-designer`, `judge-builder`, `judge-images` | six separate contexts | review the plan, dispute items, score the result | see another judge's answer before voting, edit files |
+| `judge-grok`, `judge-sol`, `judge-opus`, `judge-designer`, `judge-builder`, `judge-images` | six separate contexts, each pinned to its own model (at least three model families on the panel) | review the plan, dispute items, score the result | see another judge's answer before voting, edit files |
+
+## Three models per review stage (owner's rule)
+
+One model family has blind spots and learns the wrong lesson with confidence, so no stage depends on a single model.
+
+- **Analyst panel.** Each pass, the analytic role runs as three separate agents on three different model families
+  (`analytic-A` claude-opus-5.5, `analytic-B` gpt-6.2-sol, `analytic-C` gemini-4-neon; replace a model only if it fails, and
+  record the swap). Each first works alone. Then each receives the other two lists anonymised and **challenges** them: agree /
+  amend / reject with its own measurement, plus every assumption it doubts (the camera, the reading, the part identified, an
+  earlier settled number, whether a region should be patched or rebuilt). The conductor merges: an instruction goes to the
+  designer when at least 2 of 3 analysts support it and no measured rejection stands unrefuted; numeric conflicts take the median.
+- **Judge panel.** Every judge file names its model; the six span at least three model families (see `README.md`). A missing or
+  failed judge is re-run on the same model, never replaced by a vote from another judge.
 
 ## One pass of the loop (one pass = one commit and push)
 
-1. **Conductor**: the build is current, `check_mesh` and `check_motion` are green, the model is open in the live Blender (MCP).
-2. **Analytic**: instructions `A01..An` for every visible difference or defect (including every owner remark that is still open),
-   plus DONE / NOT DONE / REGRESSED for the previous list.
+1. **Conductor**: the build is current, the saved model is open in the live Blender (MCP); hand the judges' feedback of the
+   previous pass and every open owner remark to the analyst panel.
+2. **Analyst panel**: three independent lists, then the challenge round, then the merged list `A01..An` for every visible
+   difference or defect (including every owner remark that is still open), plus DONE / NOT DONE / REGRESSED for the previous list.
 3. **3d-designer**: a plan with one entry `P01..` per instruction: cause in the code, change (design units and final mm),
-   expected result, print and motion risk, how it will be checked.
+   expected result, print risk, how it will be checked.
 4. **Six judges, separately**: review the plan on a stamped packet: agree / amend / reject / unsure per entry, with their own
    measurement, plus anything missing.
 5. **Conductor** settles the votes (rule below); the designer revises the plan and implements it.
-6. **3d-designer**: implement, rebuild, `check_mesh`, probes, `check_motion`, matched renders; open the result in the live Blender.
-7. **Analytic**: verify every instruction on fresh matched renders.
-8. **Six judges, separately**: score on a fresh stamped packet.
-9. **3d-designer**: append lessons to `LESSONS.md`. **Conductor**: update the docs, commit, push to `main`. Any score below 10
-   makes the judges' instructions the input of the next pass (step 2).
+6. **3d-designer**: implement, rebuild, `check_mesh`, probes, matched renders before/after from the same cameras; save; open
+   the result in the live Blender.
+7. **Six judges, separately**: score on a fresh stamped packet, with DONE / NOT DONE / REGRESSED per instruction.
+8. **3d-designer**: append lessons to `LESSONS.md`. **Conductor**: update the docs, commit, push to `main`. Any likeness score
+   below 10 sends the judges' instructions and verdicts back to the analyst panel as the input of the next pass (step 1).
 
-If three passes in a row do not raise any score, stop and report honestly what blocks (do not invent a pass).
+**The loop does not stop on a plateau** (owner: finish only when every judge gives likeness 10). If two passes in a row do not
+raise a likeness score, the analyst panel must change method, not polish: question the camera and the part identification,
+re-derive the region from the photographs, and prefer rebuilding a wrong region over patching it. The conductor tells the owner
+about the plateau and what is being changed, and keeps looping. Only a real external blocker (missing evidence that only the
+owner can supply, a broken tool) is reported as BLOCKED, with the smallest thing the owner can do about it.
 
 ## Live status (the owner watches this)
 

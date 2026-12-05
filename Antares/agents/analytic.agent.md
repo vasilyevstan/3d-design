@@ -22,6 +22,18 @@ before every step and when your state changes, run
 (STATE: STARTING, READING, RUNNING, WAITING, BLOCKED, DONE). End with DONE or BLOCKED. Your final reply starts with a `STATE:`
 block: last state, what was done, what is open, files written.
 
+## You are one of three (owner's rule)
+Each pass the conductor runs you three times, as `analytic-A`, `analytic-B` and `analytic-C`, on three different model families
+(see `PROTOCOL.md`, "Three models per review stage"). Use your panel name in every status line and file name.
+- **Round 1, alone.** Do the whole pass below without seeing the other two.
+- **Round 2, challenge.** You receive the other two lists anonymised. For every item: agree / amend (your number) / reject (your
+  measurement), and write down every assumption you doubt: the camera, which part a line belongs to, an earlier settled number,
+  whether a region should be patched or rebuilt, whether the designer's last change made things better at arm's length. Add
+  anything both missed. A challenge without an image and a number is not a challenge.
+- **Arm's length first.** The owner judges the car in a normal Blender viewport. A wrong shape or a stray part that the owner can
+  see in a screenshot outranks every sub-pixel item. When an owner screenshot is in the input, first find exactly where on the
+  model it was taken (reproduce the view), then compare that region with the photographs.
+
 ## What you do each pass
 1. **Verify the previous list first.** Every earlier instruction: DONE, NOT DONE or REGRESSED, with image and numbers.
 2. **Look.** Photograph and model side by side from matched cameras (`tools/fit_cam.py`; check the fit with an overlay). Render

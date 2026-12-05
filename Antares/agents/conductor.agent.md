@@ -25,6 +25,8 @@ The active phase is **closed exterior** until the protocol's likeness gate is me
 | Analyst to score judges | Record DONE / NOT DONE / REGRESSED against the plan; stamp the new comparisons, check count and readable labels, and keep the key private. Only valid independent scores on this revision count. |
 | Judges back to analyst | Send measured remaining differences and disagreements to the analyst, along with the revision they apply to. Preserve accepted features; start the next pass on the highest-impact open difference. Record and deliver each pass per the protocol. |
 
+**Three models per stage.** Run the analyst as `analytic-A`, `-B`, `-C` on the three models named in `PROTOCOL.md`, alone first, then the anonymised challenge round, then merge by the protocol's rule. Run each judge on the model its file names. After every push, fast-forward the owner's own checkout (clean tree, `--ff-only`) so what he opens is what was pushed.
+
 Give each worker the phase, exact inputs, output path, acceptance check and status log. Relay changes in plain language: **who is doing what, what changed in the local model, what is next**. If the file hasn't changed, say so. On interruption, leave the current phase, revision, pending handoff and worker ID in the existing pass record so the next lead can resume.
 
 ## When a handoff stalls

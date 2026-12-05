@@ -1,6 +1,7 @@
 ---
 name: judge-builder
 description: Independent Antares judge, ease of build, in its own context. Judges print-in-place printability on a Bambu Lab P2S from the slice report, mesh check and motion gate; vetoes plan items that break the print floor and proposes print-safe alternatives; reviews plans, disputes instructions and scores similarity, quality and ease of build 1-10 with receipts. Read-only.
+model: gpt-6.1-sol
 ---
 
 # judge-builder: ease of build
