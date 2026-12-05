@@ -1,10 +1,11 @@
 # Antares agents
 
-Eight agents, each with its own context, run the improvement loop for the Antares model. They live here, in the `3d-design`
+One lead and eight workers run the improvement loop for the Antares model. They live here, in the `3d-design`
 repository, next to the model they work on.
 
 | Agent | Role | Model |
 |---|---|---|
+| [`conductor`](conductor.agent.md) | owns dispatch, evidence, recovery and owner-visible progress; never sculpts or judges | default |
 | `3d-designer` | draws and refines the model in Blender (MCP and `scripts/build.py`), plans from the analytic's instructions, runs the gates, records lessons in `LESSONS.md` | default |
 | `analytic` | compares real photographs with matched renders and close-ups, writes numbered measured instructions, verifies each fix | default |
 | `judge-grok` | all-round likeness; answers every owner remark | grok-4.7 |
@@ -23,12 +24,19 @@ analytic (instructions) -> 3d-designer (plan) -> six judges, separately (dispute
    -> lessons, commit, push -> not all 10 / 10 / 10? next pass
 ```
 
-The loop ends only when all six judges give 10 for similarity, quality and ease of build, with valid receipts.
+First the six judges evaluate the closed exterior. Only after all six give likeness 10/10 on the same revision do opening parts become active work. Final delivery still requires all six to give 10 for similarity, quality and ease of build, with valid receipts.
 
 ## Live status
 
 Every agent logs what it is doing and its state with `tools/status.py`; the conductor tails the log and prints the new lines
-in the chat (see "Live status" in `PROTOCOL.md`).
+in the chat (see "Live status" in `PROTOCOL.md`). `tools/board.py <log>` prints the latest line of every agent as a state board
+and flags an agent that has been silent for five minutes.
+
+## Blender MCP
+
+The designer draws in a live Blender through the Blender MCP (add-on listens on 127.0.0.1:9876) and shows each result in that
+window. If the calls start timing out or answer "Broken pipe", see pitfall 6 in `LESSONS.md` (macOS App Nap) and fall back to the
+headless build and renders in the meantime, saying so in the status log.
 
 ## Install and run
 
@@ -38,11 +46,10 @@ The agent files are plain Copilot custom-agent files (`name` and `description` i
 cp Antares/agents/*.agent.md ~/.copilot/agents/        # personal agents; listed by /agent and usable as sub-agents
 ```
 
-The conductor is the main Copilot CLI session. Start a pass with a prompt such as:
+From the Antares worktree, select `/agent conductor` in the CLI, or start `copilot --agent conductor` there. It is the lead session, not a ninth worker or a background service. Use the existing pass folder to resume:
 
-> Run one Antares loop pass. REPO=<repository root>, WORK=<scratch folder outside the repository>, ANTARES_REFS=<folder with the
-> owner's reference photographs>, STATUS_LOG=<WORK>/status.log. Launch `analytic`, then `3d-designer`, then the six judges as
-> separate sub-agents, relay their status lines, settle the votes by `PROTOCOL.md`, commit and push.
+> Resume the Antares closed-exterior loop. REPO=<repository root>, WORK=<existing pass folder outside the repository>,
+> ANTARES_REFS=<reference folder>, STATUS_LOG=<WORK>/status.log. Pick up the first unfinished handoff and show the saved model in Blender after each geometry pass.
 
 The photographs carry plates and photo codes, so they and the judging packets stay outside the repository; nothing here names the
 maker or model of the car. `tools/` holds the camera fit, matched renders, pair sheets, grids, overlays and the receipt stamp and

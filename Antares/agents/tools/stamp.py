@@ -14,6 +14,8 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
+CODE_CHARS = "ACDGHKMNPRTUVWXYZ234679"
+
 
 def font(size):
     for path in ("/System/Library/Fonts/Supplemental/Arial Bold.ttf", "/System/Library/Fonts/Helvetica.ttc"):
@@ -26,7 +28,7 @@ def font(size):
 
 def code(rng, used):
     while True:
-        c = "".join(rng.choice("ABCDEFGHJKLMNPQRSTUVWXYZ23456789") for _ in range(4))
+        c = "".join(rng.choice(CODE_CHARS) for _ in range(4))
         if c not in used:
             used.add(c)
             return c
@@ -34,7 +36,7 @@ def code(rng, used):
 
 def stamp(src, dst, label):
     im = Image.open(src).convert("RGB")
-    size = max(26, im.height // 28)
+    size = max(30, im.height // 22)
     f = font(size)
     d = ImageDraw.Draw(im)
     box = d.textbbox((0, 0), label, font=f)

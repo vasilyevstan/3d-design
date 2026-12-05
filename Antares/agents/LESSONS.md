@@ -64,7 +64,17 @@ and free of maker or model names and photo identifiers.
    fixes: make the forward step smooth and monotone, taper the brow tongue's start, cap the wing's front x at the brow's edge.
 5. Accepted residuals unless an instruction says otherwise: 1.7 x 0.4 mm post-foot nub, no mirror housing on the mirror arms,
    tail deck up to 0.5 mm low at z 32 and above, lens plateau 0.15-0.2 low.
+6. Blender MCP stalls (add-on on 127.0.0.1:9876): after about 15 minutes in the background the GUI Blender stopped serving the
+   add-on's main-thread timer (0 % CPU, main thread parked in the window-surface redraw, every call timing out and then
+   "Broken pipe"). Working diagnosis: macOS App Nap. Fix: `defaults write org.blenderfoundation.blender NSAppSleepDisabled -bool YES`
+   (undo with `defaults delete org.blenderfoundation.blender NSAppSleepDisabled`), quit that Blender, and relaunch it with
+   `open -n -a /Applications/Blender.app --stdout /tmp/blender_gui.log --stderr /tmp/blender_gui.log --args <repo>/Antares/Antares.blend --python <repo>/Antares/agents/tools/open_latest_view.py`.
+   Check with `get_addon_status` and `look`; the first failing call had asked `get_scene_info` for `fields=["settings"]`, so keep
+   to other fields. AppleScript cannot drive this Blender; use `open -a` to bring it forward. Never kill the MCP client
+   processes you did not start. If the link is down, build and render headless and log it as a status line.
 
 ## Lessons by pass
 
 (append `- pass N: <what was tried>; <evidence>; <rule>`)
+
+- pass 01 (blocked): unstamped judge images yielded contradictory advisory readings and four judges withheld votes; those readings cannot settle a plan. Have the conductor stamp the current matched packet and verify each receipt before counting votes or editing geometry.

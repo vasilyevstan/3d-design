@@ -1,6 +1,6 @@
 # Antares review loop: protocol
 
-Shared by every agent in this folder. Read it completely before you act. The **conductor** is the main Copilot session: it
+Shared by every agent in this folder. Read it completely before you act. The **[conductor](conductor.agent.md)** is the lead Copilot agent: it
 launches the other agents as separate sub-agents (separate contexts), builds the image packets, keeps the packet keys, settles
 votes, commits and pushes.
 
@@ -11,11 +11,19 @@ no visual defects, easy to print without glue on a Bambu Lab P2S. The loop ends 
 (similarity / quality / ease of build) with valid receipts. A judge who cannot name a remaining difference gives 10. A judge who
 can name one writes it down as a measured instruction and scores below 10. Nobody scores to be polite.
 
+**Phase order (applies to every role).** First build the closed exterior at 150 mm with visible shut lines. During this phase
+the designer works on the exterior study; the opening model, STL set and P2S slice are not its deliverables. Validate the saved
+study's size and visible surfaces and compare it to the real photographs. Judges assess likeness and surface quality;
+mark ease of build **deferred**, never 10 by default. Do not require motion, clearance or slice gates for an exterior study.
+Advance only when all six independent judges give likeness 10/10 on the same verified revision with valid receipts and no
+unresolved visible defect. Then fit the opening panels and mechanisms to that exterior, repeat the photo checks and apply all
+mechanical, print and final scoring gates below. Until then, a functioning hinge cannot settle a shape dispute.
+
 ## Roles
 
 | Agent | Own context | Does | Never |
 |---|---|---|---|
-| conductor (main session) | yes | runs the loop, stamps packets, verifies receipts, settles votes, commits, pushes | invents a score or a vote |
+| `conductor` (lead session) | yes | assigns workers, validates handoffs, recovers stalls, reports state, settles votes, commits and pushes | models geometry, judges work or invents a vote |
 | `analytic` | yes | compares real photographs with matched renders and close-ups, writes numbered measured instructions, verifies the previous list | edits the model |
 | `3d-designer` | yes | plans from the instructions, implements in `scripts/build.py` through Blender, runs the gates, records lessons | judges its own work |
 | `judge-grok`, `judge-sol`, `judge-opus`, `judge-designer`, `judge-builder`, `judge-images` | six separate contexts | review the plan, dispute items, score the result | see another judge's answer before voting, edit files |
@@ -132,6 +140,7 @@ category with a named, measured open difference in that category is invalid and 
 | `stamp.py`, `verify_receipts.py` | conductor only: burn receipt codes into packet images; check a reviewer's `RECEIPTS` line against the key |
 | `open_latest_view.py` | `open -n -a Blender --args Antares/Antares.blend --python Antares/agents/tools/open_latest_view.py` opens the model framed in the 3/4 view |
 | `status.py` | every agent: print and log one status line (what I am doing, my state) for the conductor to relay |
+| `board.py <status_log>` | anyone: the state board, the latest line of every agent; flags NO STATUS after five minutes of silence |
 
 ## Where things live
 
