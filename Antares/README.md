@@ -2,7 +2,9 @@
 
 A personal, non-commercial look-alike of the owner's first car, an early-1990s European executive four-door saloon. Like a game car, it is unbranded: no maker's name, lettering or registration number, the badge shapes are plain blank ovals, and the plates are blank. It is a likeness built from public photos and a photo of the owner's own car, not a copy of factory drawings, and it has been refined over fourteen rounds of photo comparison with review models ([REVIEW.md](REVIEW.md), Steps 8 and 9). There is no glass; the window openings are open.
 
-The car is designed to print **already assembled, on one P2S plate in four colours, with no glue**. It has not been physically printed:
+**Current design target:** open `Exterior-study.blend` to review the closed body. The nose and rear corner are still under comparison with the owner's photographs. `Antares.blend` is the opening mechanical baseline, not the latest exterior study. The two are kept separate so a hinge or print clearance does not dictate the sheet-metal shape.
+
+The mechanical baseline is designed to print **already assembled, on one P2S plate in four colours, with no glue**. It has not been physically printed:
 - all four doors open to 34° and carry their black window frames;
 - the bonnet opens 53° and the boot 52°;
 - the four wheels turn on captive axles.
@@ -83,7 +85,7 @@ If the 0.40 door, lid and wheel samples and the 0.24 landing all pass, print the
 
 ### 2. Print the car
 
-`Antares-P2S.review.3mf`: one plate, **27 h 58 min 30 s**, 374 layers. It takes **356.00 g from the spools** (green 105.97, black 108.93, silver 133.08, wine red 8.02), including supports, purge and the prime tower.
+`Antares-P2S.review.3mf`: one plate, **27 h 26 min 58 s**, 374 layers. It takes **349.20 g from the spools** (green 103.26, black 106.91, silver 131.00, wine red 8.03), including supports, purge and the prime tower. These figures apply to the mechanical baseline only.
 
 The file stays **provisional** until the coupon has passed **and** you've checked its preview.
 
@@ -100,7 +102,7 @@ The file stays **provisional** until the coupon has passed **and** you've checke
 **Then promote it.** `--approve-exterior` records that you've confirmed every support is reachable from outside the car:
 
 ```sh
-python3 Antares/scripts/slice.py vehicle --owner-coupon-passed --approve-exterior 92ddce9b313cf00a6825039c93254c8302146a4f41679d41f5d7082361f49530
+python3 Antares/scripts/slice.py vehicle --owner-coupon-passed --approve-exterior 97bd934e9fae6d5d47930837270458a764307a4e973eae48266d246418f9c16f
 ```
 
 This re-checks the same archive against the STLs and renames it `Antares-P2S.3mf`, with its evidence in `data/Antares-P2S.slice.json`. Any rebuild changes the archive and its SHA-256, so re-slice, check the new preview and use the new SHA that `slice.py` prints.

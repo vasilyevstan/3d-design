@@ -751,3 +751,13 @@ What the reviewers named:
 - The coupon scripts are unchanged, so the coupon was not re-run and its archive is the one already committed.
 
 **Status.** Round 14 is built and passes every gate above. The panel has not scored it yet; this step carries the scores, and the changes they lead to, as the loop continues.
+
+## Step 10: round 15 baseline; separate the exterior from the mechanisms
+
+The saved opening model is the reference for mechanical regression. It is not an approved likeness. Five independent reports passed all 24 image receipts: similarity / surface quality / ease were 7/7/8 (whole car), 7/8/8 (measurement), 7/7/8 (surface craft), 7/10/8 (automotive design), and 8/8/6 (photographic evidence). The building judge's receipt correction did not finish, so that score is not counted. No previous score transfers to an exterior revision.
+
+The key visual target is the separate painted tongue above the outer indicator on both sides (roughly 3.4 mm in projection). It survives a near-clip change, unlike the low-clip crackle. Judges disagreed about the centre bonnet curve; distinguish the actual shut edge from its highlight, and hold that area constant for the corner comparison. A rear three-quarter view missed the rear wheel landmark by about 7.8 mm in projection, so it cannot justify a global deck or wheelbase change.
+
+The opening baseline is 150 mm long. Its 30 STL files (567,008 triangles) had zero open, multi-use, flipped or collapsed faces; the 0.1-degree motion check found no sampled collisions or gaps below the applicable floors. The matching provisional slice uses 349.20 g on one plate over 27 h 26 min 58 s. These are digital results only: the coupon has not been physically approved and exterior support removal is unverified.
+
+The next passes use `Exterior-study.blend` for closed-body work. Validate the actual saved geometry against the same photographs before integrating any change into the opening model.
