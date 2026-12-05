@@ -11,6 +11,8 @@ Everything prints from **one Bambu Studio project with five P2S plates** in four
 
 A swan-neck table stand (plate 4, navy) **rises from aft, between the rudder and the keel**, and lifts her up by the hull without any pins. An optional printed display mainsail on the same plate carries the same markings.
 
+A separate **transport sled** (`Margaret-transport.3mf`, one navy part, 21.6 g) carries the boat and her whole rig in one hand: see [Transport sled](#transport-sled).
+
 ![Design views](Margaret-views.png)
 
 ![Afloat — calculated equilibrium](Margaret-afloat.png)
@@ -19,19 +21,23 @@ A swan-neck table stand (plate 4, navy) **rises from aft, between the rudder and
 
 ![Display stand](Margaret-stand.png)
 
+![Transport sled](Margaret-transport.png)
+
 | File | Use |
 | --- | --- |
 | `Margaret-P2S.3mf` | Bambu Studio **project, already sliced**: every printable part on **five plates** — 1 upper hull; 2 lower hull, fin, ballast cup and rudder; 3 mast, boom, furler and wheels; 4 display stand and display sail; 5 shaft strut and two one-piece propeller units (black, one is a spare), plus the old three-part propeller kit as a fallback. Objects are named and carry their own filament. |
+| `Margaret-transport.3mf` | Bambu Studio project, already sliced: the **transport sled**, one navy PLA part, printed flat with no supports (21.6 g, 1 h 24 min). |
+| `Margaret-transport.png` | The sled with the boat seated, with the rig laid in, and in port profile, with print settings and packing order. |
 | `Margaret-paper-sails.pdf` | 1:1 templates: **start / medium / full** mainsails with the MGT 43 markings, an optional furled-genoa strip, rigging and trim notes. |
 | `Margaret-afloat.png` | The exported model floated at its calculated waterline, upright and at 15° heel. |
 | `Margaret-sail-rigging.png` | Where the paper sail is tied: head, luff, tack, clew and mainsheet. |
 | `Margaret-stand.png` | The swan-neck stand rising from aft: boat on the stand with the printed display sail, the fork under the hull, the stand alone and the port profile, with print settings. |
 | `Margaret.blend` | Editable assembled model (1 unit = 1 mm). Collections for each print group and for the paper-sail preview, plus seven cameras. The display stand and the printed display sail each have their own collection (the display sail is hidden in renders by default). |
-| `views/` | Six renders: bow quarter, both profiles, cockpit, deck plan, exploded bulb with lead. `views/details/` has close-ups of the anchor, bow, foredeck, stern name, deck edge (`deck-edge`), cleats (`deck-cleats`, `cleat-bow`, `cleat-spring`, `cleat-quarter`), the boom snap jaw (`gooseneck`, `gooseneck-jaw-gcode`), the masthead pins (`masthead`), chainplate and rig, the propeller (`propeller` sheet, `prop-side`, `prop-q`, `prop-aft`, and the one-piece unit as printed and in half section: `prop-unit-printed`, `prop-unit-section`), plus `name-depth-coupons.png` (why the name is 0.8 mm deep) and `name-gcode-check.png` (both names as the printer will lay them down). `views/afloat/` shows her at the calculated waterline, and `views/stand/` the stand renders plus both faces of the printed display sail with its markings. |
-| `stl/` | Every printable colour body, in **assembled position** (not print orientation), including `Shrouds`, `Furler`/`Furler_ink`, `Stand`, `Display_sail`/`Display_sail_ink` and `Prop_strut`/`Prop_unit` (plus the fallback kit's `Propeller`/`Prop_cap`), all in the same coordinates as the boat. |
-| `data/` | `stats.json` (dimensions, rig, furler, anchor, sails), `stability.json` (sails, heel, CLR/CE), `hydro_check.json` (float, trim, righting curve), `mass.json` (sliced mass per part), `times.json` (time and filament per plate), `checks.json` (clearances and fits), `fits_gcode_v7o.json` and `mast_fit_v7o.txt` (joints as printed), `tang_fit.json` (furler head in the masthead slot: gaps, fitting path, lift to release) and `slot_gcode.json` (the slot, lip and tang as sliced), `support_probe.json` (what the slicer puts inside the mast bore), `assembly_v7o.json`, `assembly_v7m.json` and `assembly_v7m_rig_v7o.json` (every part moved along its assembly path, sail tie points, furler fitting paths), `support_mates.json` (slicer support where a mating part goes, before and after the rev-19 blockers), `pockets_gcode.json` (chainplate and stemhead pockets as sliced), `column_compat.json` (v7m/v7n lower hull compatibility), `probe17.json` (mast seating gauge, rudder tube wall), `float.json`, `stand.json` (stand size, clearances, lift-off path, forward hold, tipping angles), `stand_strength.json` (neck stress on every print layer, safety factors, sag, creep), `stand_fe.json` (3D FE of the whole stand: how far she pitches bow-down under her weight, v7o and the variants, pre-tilt, creep, the 7-day test), `display_sail.json` (size, mass, markings), `prop.json` (strut, one-piece unit and fallback kit: sizes, running gaps per layer, end play and tilt, clearances to the hull and to the rudder at ±20° and ±35° in every position the play allows, contact areas on the bed), `unit_gcode.json` (the unit's running gaps measured on the plate-5 toolpaths, layer by layer), `namecheck.json` and `transom_gates.json` (G-code proof that both names print legibly). |
-| `scripts/` | Reproducible pipeline. `build_v7.py` builds the model (Blender 5.2, `MARGARET_OUT=<dir>`). The other scripts check, plate, slice-prep, compute hydrostatics, render and make the sheets/PDF; `stand_neck.py`, `stand_strength.py`, `display_sail.py` and `sail_marks.py` make and check the stand, the display sail and the shared sail markings. `scripts/coupon/` holds the name-printing experiment and the G-code name gates; `scripts/review14/` and `scripts/review17/` the joint, mast-bore and compatibility checks; `scripts/review20/` the stand's 3D FE (`stand_fe.py`) and the review briefs. `prop_v7.py` makes and checks the strut, the one-piece unit and the fallback kit; `gcode_gap.py` measures the unit's gaps on the sliced toolpaths, `unit_views.py` and `prop_sheet.py` render it; `scripts/review21/` and `scripts/review22/` hold the review briefs. |
-| `REVIEW.md` | Full multi-model challenge/defend log (Steps 0–22) with each accept/defend decision. |
+| `views/` | Six renders: bow quarter, both profiles, cockpit, deck plan, exploded bulb with lead. `views/details/` has close-ups of the anchor, bow, foredeck, stern name, deck edge (`deck-edge`), cleats (`deck-cleats`, `cleat-bow`, `cleat-spring`, `cleat-quarter`), the boom snap jaw (`gooseneck`, `gooseneck-jaw-gcode`), the masthead pins (`masthead`), chainplate and rig, the propeller (`propeller` sheet, `prop-side`, `prop-q`, `prop-aft`, and the one-piece unit as printed and in half section: `prop-unit-printed`, `prop-unit-section`), plus `name-depth-coupons.png` (why the name is 0.8 mm deep) and `name-gcode-check.png` (both names as the printer will lay them down). `views/afloat/` shows her at the calculated waterline, `views/transport/` the sled renders (`sled-1` seated, `sled-2` rig laid in, `sled-3` empty, `sled-4` profile), and `views/stand/` the stand renders plus both faces of the printed display sail with its markings. |
+| `stl/` | Every printable colour body, in **assembled position** (not print orientation), including `Shrouds`, `Furler`/`Furler_ink`, `Stand`, `Sled`, `Display_sail`/`Display_sail_ink` and `Prop_strut`/`Prop_unit` (plus the fallback kit's `Propeller`/`Prop_cap`), all in the same coordinates as the boat. |
+| `data/` | `stats.json` (dimensions, rig, furler, anchor, sails), `stability.json` (sails, heel, CLR/CE), `hydro_check.json` (float, trim, righting curve), `mass.json` (sliced mass per part), `times.json` (time and filament per plate), `checks.json` (clearances and fits), `fits_gcode_v7o.json` and `mast_fit_v7o.txt` (joints as printed), `tang_fit.json` (furler head in the masthead slot: gaps, fitting path, lift to release) and `slot_gcode.json` (the slot, lip and tang as sliced), `support_probe.json` (what the slicer puts inside the mast bore), `assembly_v7o.json`, `assembly_v7m.json` and `assembly_v7m_rig_v7o.json` (every part moved along its assembly path, sail tie points, furler fitting paths), `support_mates.json` (slicer support where a mating part goes, before and after the rev-19 blockers), `pockets_gcode.json` (chainplate and stemhead pockets as sliced), `column_compat.json` (v7m/v7n lower hull compatibility), `probe17.json` (mast seating gauge, rudder tube wall), `float.json`, `stand.json` (stand size, clearances, lift-off path, forward hold, tipping angles), `stand_strength.json` (neck stress on every print layer, safety factors, sag, creep), `stand_fe.json` (3D FE of the whole stand: how far she pitches bow-down under her weight, v7o and the variants, pre-tilt, creep, the 7-day test), `display_sail.json` (size, mass, markings), `prop.json` (strut, one-piece unit and fallback kit: sizes, running gaps per layer, end play and tilt, clearances to the hull and to the rudder at ±20° and ±35° in every position the play allows, contact areas on the bed), `unit_gcode.json` (the unit's running gaps measured on the plate-5 toolpaths, layer by layer), `namecheck.json` and `transom_gates.json` (G-code proof that both names print legibly), `sled.json` (transport sled: saddle profiles, lowering sweep, fore/aft play, rig clash and stops, band stretch) and `sled_slice.txt` (its sliced mass and time). |
+| `scripts/` | Reproducible pipeline. `build_v7.py` builds the model (Blender 5.2, `MARGARET_OUT=<dir>`). The other scripts check, plate, slice-prep, compute hydrostatics, render and make the sheets/PDF; `stand_neck.py`, `stand_strength.py`, `display_sail.py` and `sail_marks.py` make and check the stand, the display sail and the shared sail markings. `scripts/coupon/` holds the name-printing experiment and the G-code name gates; `scripts/review14/` and `scripts/review17/` the joint, mast-bore and compatibility checks; `scripts/review20/` the stand's 3D FE (`stand_fe.py`) and the review briefs. `prop_v7.py` makes and checks the strut, the one-piece unit and the fallback kit; `gcode_gap.py` measures the unit's gaps on the sliced toolpaths, `unit_views.py` and `prop_sheet.py` render it; `scripts/review21/` and `scripts/review22/` hold the review briefs. `transport_sled.py` makes and checks the transport sled, `sled_show.py` renders it and `sled_sheet.py` makes its sheet; `scripts/review24/` holds its briefs and plan. |
+| `REVIEW.md` | Full multi-model challenge/defend log (Steps 0–24) with each accept/defend decision. |
 
 ## Dimensions and proportions
 
@@ -309,6 +315,34 @@ A swan-neck stand, like a model-aircraft stand. It has a thin egg-shaped base an
 - **Use:** fit the bulb (taped or glued) before putting her on. **Lift her off before moving the stand**: nothing locks her going forward. Optional felt pads under the base protect the table.
 - **Rig and tune the sail off the stand.** Don't tie the sail or fit the furler while she sits on it.
 
+## Transport sled
+
+A separate, very light carrier for taking Margaret somewhere: **one navy PLA part, 21.6 g**, 255.6 × 94 × 69 mm, printed flat with no supports in 1 h 24 min (`Margaret-transport.3mf`). It carries the boat and her whole rig, and needs **three #33 rubber bands** (about 89 mm long lying flat).
+
+- **The boat** sits on **four half-saddles**, two stations at x +40 and x −60, either side of the keel.
+  - Each saddle's top edge is her own hull bottom less 0.2 mm, so she lowers straight in and rests on the turn of the bilge.
+  - She can't slide: the hull sections rise either side of each saddle, which leaves about 1–2 mm of fore/aft play.
+  - The middle stays open for the fin, the bulb (bulb fitted, 2.9 mm above the rig), the propeller and the rudder.
+  - One band goes over the coachroof onto **two raised ears** at x +8. Its path is 120 mm, so it stretches 1.35× and holds her with about 1–2 N; it misses the cleats and windows.
+- **The rig** lies flat underneath, exactly as it was printed.
+  - The mast (with its shroud frame), the furler and the boom each have their own lane on the floor ribs.
+  - Small pegs stop every spar sliding in any direction.
+  - A rib on each side of the wide spreader stops the mast, so the masthead pins never reach the end guard rib: they keep 1.05 mm.
+  - Two bands round the floor, sitting in notches under the rails, keep the rig down.
+- **Packing:**
+  1. Unsnap the boom. Lift the furler off its pin, then the mast out of its socket.
+  2. Lay the mast frame-down with its masthead to the guard end. Put the furler (drum to the guard end) in the long side lane and the boom in the short lane, starting at the guard end.
+  3. Slip the two keeper bands round the floor at the notches.
+  4. Lower the boat straight down onto the saddles, **stern toward the guard end** (the ears then stand beside the coachroof, 14 mm aft of the mast step); the rudder can stay in.
+  5. Hook the third band onto one ear, over the coachroof, and onto the other ear.
+
+  Unpack in reverse. Carry the sled by its rails, not by the boat, and keep it in a bag or box against dust.
+- **Checked from the same geometry** (`data/sled.json`):
+  - Lowering her from 60 mm above to a 0.1 mm gap: zero overlap with any part.
+  - Rig against the sled and against the seated boat: 0 mm³.
+  - Each spar shifted 1.6 mm along or 1.0 mm across hits a peg or rib.
+  - Manifold, sliced.
+
 ## Rebuilding (optional)
 
 All scripts are in `scripts/` and expect Blender 5.2 and Bambu Studio on macOS. Run them in this order:
@@ -329,6 +363,8 @@ All scripts are in `scripts/` and expect Blender 5.2 and Bambu Studio on macOS. 
 10. Rev-17 gates, the same way from `scripts/review17/`: `python3 review17/mast_fit_gcode.py <tag>` (mast heel vs bore on the toolpaths), `support_probe.py <tag>` (nothing but the loose first-layer strand inside the mast bore), `column_compat.py` (v7m vs v7n lower hull, ray-cast every 0.1 mm), and `MARGARET_OUT=build blender -b --factory-startup -P probe_v7n.py` (seating gauge and rudder-tube wall).
 11. Rev-18 gates from `scripts/review18/` (for the v7o–v7r tang head only): `python3 review18/tang_fit.py <tag>` (furler tang in the masthead slot: parked gaps, drop-in path, lift to release, settling under gravity, mast standing high), `slot_gcode.py <tag>` (slot, cheeks, lip and tang on the plate-3 toolpaths) and `joint_section.py <tag> out.png` (the section sheet).
 
+12. Transport sled: `MARGARET_OUT=build SLED_OUT=build/sled blender -b --factory-startup -P transport_sled.py` (needs the plate's rig STLs in `build/plate`), then `./stand_slice.sh <abs path to build/sled> Sled-bed.stl Margaret-transport.3mf 3 "Margaret transport sled"`, `SLED_DIR=build/sled MARGARET_WORK=build/sled/render blender -b Margaret.blend -P sled_show.py` and `python3 sled_sheet.py build/sled/render build/sled/sled.json build/sled/slice-Sled/times.txt Margaret-transport.png`.
+
 `run_chain.sh <tag>` runs everything from `plate_v7.py` in step 2 through step 6 plus the close-ups, after the build, the check, the propeller, the display sail and the stand (paths at the top of the script point to the author's machine). Blender exits 0 even when a script fails, so the chain stops unless `plate.log` ends with `PLATE OK`. The earlier raked-wall stand generator (`stand_v7.py`) is in the git history (commit `6378dd0`).
 
 ## Status
@@ -342,6 +378,7 @@ The design has been modelled and checked digitally:
 - buoyancy, trim and the righting curve were computed independently from the exported STLs
 - the stand's on/off path, clearances, overhangs, forward hold, tipping angles and neck stress were computed from the same geometry, and how far her weight bends the whole stand (with PLA creep) by 3D finite elements
 - the one-piece propeller clears the hull by 2.1 mm and the rudder by 3.0 mm at any rudder angle up to ±35°, wherever its 0.6 mm of end play and ±5.8° of tilt put it, and the stand by 1.9 mm along the whole lift-off path; its running gaps were measured on the sliced toolpaths (at least 0.26 mm between the beads, the pin laid down on every layer). Whether it frees and spins is a print test, which is why the plate has a spare and the old three-part kit
+- the transport sled's lowering path, fore/aft hold, rig clearances and stops, and band stretch were computed from the same STLs, and the sled was sliced
 - all of the above was challenged by several independent model reviewers (see `REVIEW.md`).
 
 **Test prints so far** (v7i/v7j hull halves, then a v7m set) showed these problems, all fixed:

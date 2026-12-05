@@ -1512,3 +1512,44 @@ All three rejected B. A single print needs the strut's saddle pad on the bed whi
 - Whether the jaw clicks firmly and the eyes drop freely stays "calculated" until plate 3 is printed.
 
 ![Masthead: tall port pin for the furler, short starboard pin for the display main](views/details/masthead.png)
+
+## Step 24 — transport sled (separate print)
+
+**Asked for:** "as a separate model, design me a simple structure to transport the model — very simple and lightweight".
+
+**Round 1** (`scripts/review24/BRIEF.md`). GPT-6.2-sol, Opus 5.5 and Grok 4.7 each answered on their own:
+- **GPT:** a hull-only sled on four pads, two straps, and the rig in a separate sleeve.
+- **Opus:** saddles at the turn of the bilge, one band over the coachroof, and grip the spar.
+- **Grok:** saddles, one band, and the rig not on the sled.
+
+Merged plan (`scripts/review24/PLAN.md`): the rig lies flat on a ladder floor *under* the boat, exactly as printed, with half-saddles either side of the keel and one band.
+
+**Plan challenge:**
+- **GPT (NO-GO):** the hull cages the rig only under the bulb, so add keeper straps. Also, a band from rail-height hooks would stretch 2.2×.
+- **Opus (GO with fixes):** the rig is not held down anywhere else, so add retention and a tilt test. A 252 mm sled leaves the masthead pins as the bumper, so make it 255 mm with a guard rib.
+- **Grok (NO-GO):** the mast does not fit with a heel block. The band hooks need raising to about z −8.
+
+All three were adopted:
+- two keeper bands round the floor, in notches under the rails;
+- side and end pegs on every lane;
+- a 255.6 mm sled with a 2.4 mm pin-guard rib;
+- band ears raised to z −4 at x +8.
+
+**Built** (`scripts/transport_sled.py`; boat and rig unchanged):
+- **Floor:** two rails 2.0 × 4 and nine 2.0 × 3 ribs. The rig lanes are the mast plus its frame on the centreline, the furler at y +30..+34 and the boom at y −33..−31.
+- **Half-saddles:** 2.0 mm thick at x +40 and x −60, with a 45° underside and a lightening window (20.5 mm bridge). The top edge is the hull bottom minus 0.2 mm over |y| 8..24, taken as the minimum across the plate thickness plus 0.3 mm on each side.
+- **Gussets:** after the first renders I added 10 mm 45° fore/aft gussets along the rail at every leg against parallelogram sway (16 mm ones cost 3.7 g, so they were shortened).
+
+**Checks** (`data/sled.json`):
+- **Lowering:** from +60 mm down to a 0.1 mm gap, zero overlap with every boat part; 0.4 mm lower she sinks into the hull, so she rests on the saddles.
+- **Fore/aft:** 1–2 mm of play forward, 1 mm aft.
+- **Rig:** 0 mm³ against the sled and against the seated boat. The bulb is 2.89 mm above the rig. Every spar collides after a 1.6 mm shift along X or a 1.0 mm shift across Y.
+- **Band:** 120 mm path, 1.35× stretch on a #33.
+
+**Round 2** (`scripts/review24/round2/BRIEF.md`):
+- **Grok:** GO.
+- **Opus:** GO, but the 3 × 3 mm ear column sees about 15 MPa while the band is stretched over the horn. It was widened to 5 mm, now about 9 MPa.
+- **GPT:** NO-GO, because after 1.5 mm of travel the Ø1.4 masthead pins would be what stops the mast at the guard. A rib and peg pair now catch the wide spreader on its masthead side with a 0.2 mm gap. The mast travels 0.45 mm and then stops, with the pin tips **1.05 mm** clear of the guard.
+- **Confirmation:** GPT and Opus both said GO.
+
+**Result:** one navy part, 255.6 × 94 × 69 mm, 17.8 cm³, manifold. Printed flat with no supports, it slices to **21.57 g in 1 h 23 min 54 s** (P2S, 0.16 mm, 3 walls, 15 %). It needs three #33 rubber bands. Files: `Margaret-transport.3mf`, `Margaret-transport.png`, `views/transport/`, `stl/Sled.stl`.
