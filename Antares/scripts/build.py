@@ -1,4 +1,4 @@
-"""Private Mk1-era saloon study. Blender 5.x; millimetres, nose at -X."""
+"""Private early-1990s sedan study. Blender 5.x; millimetres, nose at -X."""
 import json
 import math
 import os
@@ -26,7 +26,7 @@ if not bpy.app.background:
     raise RuntimeError("Run the generator in a fresh background Blender; do not overwrite a live scene")
 bpy.ops.wm.read_factory_settings(use_empty=True)
 SCENE = bpy.context.scene
-SCENE.name = "Antares | private saloon study"
+SCENE.name = "Antares | private sedan study"
 SCENE.unit_settings.system = "METRIC"
 SCENE.unit_settings.scale_length = 0.001
 SCENE.unit_settings.length_unit = "MILLIMETERS"
@@ -1422,7 +1422,7 @@ for y0,y1 in ((-20,-16.2),(16.2,20)):
     prism("Tail panel inner corner",[(71.35,11.0),(72.67,11.0),(73.3,RB_TOP-.05),(72.1,RB_TOP-.05)],y0,y1)
 
 # ---------------------------------------------------------------- F. nose and tail
-# Body-coloured wrap-around bumpers (1991-94 saloon): chrome strip, black intake slot and a thin black lip.
+# Body-coloured wrap-around bumpers (early-1990s sedan): chrome strip, black intake slot and a thin black lip.
 # Colour overlaps print by volume order (slice.py: green first), so every accent below wins over green.
 # FBf/RBf set the bumper faces .25 further in across nose and tail only: the strips stand .45 proud there,
 # while the bumper sides still meet the wings and quarters as before.
@@ -1476,7 +1476,7 @@ PX=NX(-74.7)+74.7   # the plate keeps its 0.3 stand-off from the compressed bump
 bx("Plate mounting pad",-74.64+PX,-73.25+PX,-8.45,8.45,11.7,15.1)
 band("Front plate blank",[(-75+PX,y) for y in seq(-8.2,8.2,5)],11.9,14.9,.8,c="silver",mirror=False,sub=1)  # top of the plate flush with the strip (1991 photo); the blank stands .15 proud of its black border
 band("Front plate frame",[(-75+PX+.15,y) for y in seq(-8.6,8.6,5)],11.5,15.3,.8,c="black",mirror=False,sub=1)   # 17.2 x 3.8 outside: the photographed plate is 4.3-4.5 times as wide as it is tall
-# 1992-94 saloon nose (blue 1994 and white 1991 photos): one lamp unit per side runs right up under the bonnet's thin
+# Early-1990s sedan nose (reference photographs): one lamp unit per side runs right up under the bonnet's thin
 # leading edge, and between the lamps that same edge runs level over a low black grille: the lip and the beak are one surface.
 YN=GY+1.05   # the fixed nose panel steps back from under the flank inboard of this
 # The grille is a recess: the black pocket sits 0.8 behind the lamps' plan with three bars 0.45 proud of it (a thin one through
