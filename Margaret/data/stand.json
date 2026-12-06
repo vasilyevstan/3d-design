@@ -120,11 +120,11 @@
   "holds_up_to_forward_tilt_deg": 21.3,
   "push_to_start_slide_N_full_lead": 0.239,
   "slide_before_G_leaves_pads_mm": {
-   "sailing trim (full lead, paper sail)": 28.27,
-   "no lead": 27.56,
-   "full lead, printed display sail": 28.27,
-   "full lead, display sail and furler": 26.76,
-   "cup filled to capacity, display sail and furler": 28.26
+   "sailing trim (full lead, paper sail)": 28.29,
+   "no lead": 27.58,
+   "full lead, printed display sail": 28.31,
+   "full lead, display sail and furler": 26.8,
+   "cup filled to capacity, display sail and furler": 28.29
   },
   "aft": "closed fork stop 0.40 mm behind the fin trailing edge",
   "roll": "fin in the slot, 0.4 mm per side"
@@ -272,9 +272,9 @@
   "supports": "tree supports under the fork head only; base, fillet and neck support-free"
  },
  "stability": {
-  "stand_mass_g": 11.9,
-  "stand_mass_source": "BambuStudio slice without supports (supports removed)",
-  "print_mass_incl_supports_g": 14.85,
+  "stand_mass_g": 12.0,
+  "stand_mass_source": "estimate 1.10 g/cm3",
+  "print_mass_incl_supports_g": null,
   "stand_cg": [
    -23.74,
    0.0,
@@ -282,88 +282,88 @@
   ],
   "cases": {
    "sailing trim (full lead, paper sail)": {
-    "boat_mass_g": 63.96,
+    "boat_mass_g": 63.93,
     "G": [
-     -3.39,
+     -3.41,
      0.01,
-     -0.29
+     -0.4
     ],
-    "G_margin_to_pads_aft_mm": 30.73,
-    "G_margin_to_pads_fore_mm": 28.27,
+    "G_margin_to_pads_aft_mm": 30.71,
+    "G_margin_to_pads_fore_mm": 28.29,
     "roll": "held by the fin in the slot (0.4 mm per side at the stop)",
     "assembly_tip_deg": {
      "sideways": 29.1,
-     "forward": 31.1,
-     "aft": 48.0,
-     "any_direction_min": 28.9
+     "forward": 31.2,
+     "aft": 48.1,
+     "any_direction_min": 29.0
     }
    },
    "no lead": {
-    "boat_mass_g": 55.16,
+    "boat_mass_g": 55.13,
     "G": [
-     -2.68,
+     -2.7,
      0.01,
-     8.07
+     7.94
     ],
-    "G_margin_to_pads_aft_mm": 31.44,
-    "G_margin_to_pads_fore_mm": 27.56,
+    "G_margin_to_pads_aft_mm": 31.42,
+    "G_margin_to_pads_fore_mm": 27.58,
+    "roll": "held by the fin in the slot (0.4 mm per side at the stop)",
+    "assembly_tip_deg": {
+     "sideways": 26.8,
+     "forward": 28.7,
+     "aft": 45.4,
+     "any_direction_min": 26.7
+    }
+   },
+   "full lead, printed display sail": {
+    "boat_mass_g": 67.99,
+    "G": [
+     -3.43,
+     -0.03,
+     6.24
+    ],
+    "G_margin_to_pads_aft_mm": 30.69,
+    "G_margin_to_pads_fore_mm": 28.31,
     "roll": "held by the fin in the slot (0.4 mm per side at the stop)",
     "assembly_tip_deg": {
      "sideways": 26.8,
      "forward": 28.6,
-     "aft": 45.3,
-     "any_direction_min": 26.6
-    }
-   },
-   "full lead, printed display sail": {
-    "boat_mass_g": 68.11,
-    "G": [
-     -3.39,
-     -0.03,
-     6.63
-    ],
-    "G_margin_to_pads_aft_mm": 30.73,
-    "G_margin_to_pads_fore_mm": 28.27,
-    "roll": "held by the fin in the slot (0.4 mm per side at the stop)",
-    "assembly_tip_deg": {
-     "sideways": 26.6,
-     "forward": 28.4,
-     "aft": 45.1,
-     "any_direction_min": 26.4
+     "aft": 45.2,
+     "any_direction_min": 26.5
     }
    },
    "full lead, display sail and furler": {
-    "boat_mass_g": 70.07,
+    "boat_mass_g": 69.95,
     "G": [
-     -1.88,
+     -1.92,
      -0.01,
-     10.52
+     10.15
     ],
-    "G_margin_to_pads_aft_mm": 32.24,
-    "G_margin_to_pads_fore_mm": 26.76,
+    "G_margin_to_pads_aft_mm": 32.2,
+    "G_margin_to_pads_fore_mm": 26.8,
     "roll": "held by the fin in the slot (0.4 mm per side at the stop)",
     "assembly_tip_deg": {
-     "sideways": 25.4,
-     "forward": 26.2,
-     "aft": 44.1,
-     "any_direction_min": 25.0
+     "sideways": 25.5,
+     "forward": 26.4,
+     "aft": 44.3,
+     "any_direction_min": 25.1
     }
    },
    "cup filled to capacity, display sail and furler": {
-    "boat_mass_g": 93.24,
+    "boat_mass_g": 93.12,
     "G": [
-     -3.38,
+     -3.41,
      -0.01,
-     -4.22
+     -4.53
     ],
-    "G_margin_to_pads_aft_mm": 30.74,
-    "G_margin_to_pads_fore_mm": 28.26,
+    "G_margin_to_pads_aft_mm": 30.71,
+    "G_margin_to_pads_fore_mm": 28.29,
     "roll": "held by the fin in the slot (0.4 mm per side at the stop)",
     "assembly_tip_deg": {
-     "sideways": 29.6,
-     "forward": 31.0,
-     "aft": 49.0,
-     "any_direction_min": 29.3
+     "sideways": 29.8,
+     "forward": 31.2,
+     "aft": 49.2,
+     "any_direction_min": 29.5
     }
    }
   }

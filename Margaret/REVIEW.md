@@ -1724,3 +1724,84 @@ Decided:
 - The ring needs sockets in both halves, so v7v halves do not mate with older ones: reprint plates 1 and 2.
 - Already-glued boats keep their hull. The Windex (plate 5) and the new furler (plate 3) fit any v7s+ mast.
 - The colour change needs no reprint.
+
+## Step 28 — elegant masthead: crown, Windex, display-sail head (v7w)
+
+Owner, with two screenshots: "you need to rework this part [the display sail's head block] it is bulky and out of design of the whole construction, also that [the Windex] should be more elegant"
+
+Diagnosis: everything else on the model is curved or filleted, but these were boxy. The display sail's head was a 3.27 mm rectangular slab, and the masthead cap was a rectangular box. The Windex was a cylinder with flat, square-ended plates.
+
+**Proposal (v7w, built before round 1 so the reviewers judged renders, not words).**
+- **H1, display-sail head:** remove the slab and replace it with three parts:
+  - a 1.0 mm headboard with rounded corners (R 0.3–0.8) and a 0.25 mm soft outer edge;
+  - a gusset that ramps from 2.3 mm at the eye to nothing, so the eye's load passes into the sail without a step;
+  - a round eye lug: a 0.8 mm wall round the Ø1.8 eye, with a 0.7 mm peak so it prints without support.
+  The eye position, its diameter and the pin fit are unchanged.
+- **W1, Windex:**
+  - The hub is R 1.7 with a 0.3 mm chamfer; the bore and the height on the pin are the same.
+  - The arm is 0.9 mm deep, with rounded outlines (R 0.22): a barbed arrowhead with a notch, a 1.0 mm shaft and a 0.94 mm tail boom.
+  - The vane is 0.8 mm thick, swept back and rounded (R 0.45).
+  - The pointer's length is found by bisection so that the centre of mass sits on the pin.
+- **C, mast crown:** the rectangular cap is replaced by a loft.
+  - Between z 233.4 and 238.4 the mast section flares smoothly (a smoothstep) into a rounded crown: nose R 1.2, aft corners R 0.45, a 0.25 mm top chamfer.
+  - The forward face, the furler geometry and the stay hole are unchanged.
+
+**Round 1** (`review28/BRIEF.md`, before/after sheets `ba_head.png`, `ba_windex.png`):
+
+| | Sail head | Windex | Crown |
+|---|---|---|---|
+| GPT | GO | FIX: the hub still dominates from below; trim 0.64 mm off the lower skirt | GO |
+| Opus | GO (optional 0.3 mm fillet on the gusset edge) | FIX: taper the solid top above the pin to about D2.4; arrowhead ±1.6 × 2.5 | GO; show it in a 3/4 view |
+| Grok | GO | GO: the hub is already at its minimum (0.8 mm walls) | GO |
+
+Decided:
+- **Adopted (Opus):** a conical hub roof. The 0.8 mm of solid above the pin tip tapers from R 1.7 to R 1.15. That is 34° from vertical, so it prints upside down on a Ø2.3 disc plus the arm.
+- **Adopted, softened:** barbs ±1.45 (2.9 mm wide, was 2.3) and a tip 2.6 mm ahead of the base. GPT and Grok said the old arrow already read clearly.
+- **Rejected (GPT), trimming the skirt:**
+  - The hub bottom (z 245.9) is fixed 0.3 mm above the short pin's tip, and the two pins are 2.4 mm apart, which is the hub radius plus the pin radius. So the hub cannot come down.
+  - Raising its bottom instead would cut the pin engagement from 2.7 to 2.06 mm, which means 31 % more tilt play in the bore.
+- **Rejected (Opus, optional), the 0.3 mm gusset fillet:** it is below what a 0.4 mm nozzle resolves, and the ramp is already 37°.
+- **Added:** crown 3/4 views (`ba_crown.png`). They show no kink where the flare starts.
+
+**Bugs found on the way.** The first H1 union left 744 non-manifold edges. The headboard, lug, tab and sail all shared the sheet's bed, top and luff planes, and edges lay inside faces. Fixes:
+- the headboard starts 0.06 mm inside the luff;
+- the lug's outline steps down 0.1 mm aft of the luff;
+- the luff tab stops 0.3 mm under the lug top.
+Result: 0 non-manifold edges.
+
+**Checks.**
+- **Outer skin against v7v:** 0.0 mm over 11,776 rays, so the hull is unchanged.
+- **Non-manifold edges:** 0 on every part.
+- **Display sail:** clashes with the mast, furler and shrouds 0 mm³.
+- **Windex:**
+  - centre of mass 0.0 mm off the pin;
+  - sweep clearance 0.614 mm at 260° (gate ≥ 0.5; v7v 0.513);
+  - overlap with the mast 0 mm³.
+- **Stand and sled:** STLs byte-identical to v7v. The stand's tipping angles are within 0.1°.
+- All five plates and the display sail sliced.
+
+**Results.**
+
+| | v7v | v7w | Gate |
+|---|---:|---:|---|
+| Onboard PLA | 53.30 g | 53.27 g | |
+| Mast / Windex / display sail | 2.43 / 0.05 / 4.66 g | 2.41 / 0.04 / 4.57 g | |
+| Windex length | 13.66 mm | 14.48 mm | |
+| Lead to the waterline | 55 balls | 55 balls | ≥ 55 |
+| GM (small angle) | 12.61 mm | 12.71 mm | ≥ 12 |
+| AVS | 121.2° | 121.6° | ≥ 120° |
+| GZ 10 / 20 / 30° (hydro) | 2.14 / 3.89 / 5.15 mm | 2.16 / 3.93 / 5.21 mm | |
+| Heel at 2 m/s, full sail | 17.6° | 17.4° | |
+| Plate times 1 / 2 / 3 / 4 / 5 | 7h13 / 2h48 / 52m / 1h18 / 11m | unchanged | |
+
+**Round 2:** GO from GPT, Opus and Grok.
+- Opus and Grok accepted both rejections.
+- GPT asked for two things, both done:
+  - publish the 3MF and the STLs together, and check that the released Windex is 14.48 mm;
+  - after fitting, spin the Windex once by hand (now in the README).
+
+**Upgrade.**
+- Reprint plate 3 for the crowned mast.
+- Reprint plate 5 for the Windex. The new Windex also fits a v7v mast.
+- Reprint the display sail on plate 4 if you use it.
+- Hull, furler, boom and stand are unchanged.

@@ -61,10 +61,10 @@
    "vol_cm3": 2.196
   },
   "Mast": {
-   "verts": 1447,
-   "faces": 2894,
+   "verts": 1796,
+   "faces": 3592,
    "nonmanifold": 0,
-   "vol_cm3": 1.729
+   "vol_cm3": 1.712
   },
   "Shrouds": {
    "verts": 969,
@@ -85,10 +85,10 @@
    "vol_cm3": 0.02
   },
   "Windex": {
-   "verts": 241,
-   "faces": 478,
+   "verts": 472,
+   "faces": 940,
    "nonmanifold": 0,
-   "vol_cm3": 0.044
+   "vol_cm3": 0.037
   },
   "Boom": {
    "verts": 1395,
@@ -158,7 +158,7 @@
  "ballast_cavity_cm3": 4.697749983930342,
  "lead_3mm_balls_64pct": 212,
  "lead_mass_g_64pct": 33.92,
- "total_parts_cm3": 49.695,
+ "total_parts_cm3": 49.671,
  "seam_ring": {
   "x_faces": [
    -73.0,
@@ -420,11 +420,29 @@
    242.4,
    244.4
   ],
+  "crown": {
+   "flare_z": [
+    233.4,
+    238.4
+   ],
+   "x_fwd": 24.094765352114198,
+   "nose_r": 1.2,
+   "top_chamfer": 0.25
+  },
   "windex": {
-   "hub_r": 1.75,
+   "hub_r": 1.7,
+   "roof_r": 1.15,
+   "arrow_w": 2.9,
    "bore_r": 0.9,
    "z0": 245.9,
-   "top": 249.4
+   "top": 249.4,
+   "arm_t": 0.9,
+   "fin_t": 0.8,
+   "fin_h": 2.9,
+   "pointer_u": 5.605,
+   "tail_u": 5.9,
+   "length": 14.36,
+   "com_dx": 0.0001
   }
  },
  "gooseneck": {

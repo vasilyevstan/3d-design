@@ -1861,8 +1861,33 @@ mast_rings = [[(x, y, MAST_HEEL) for x, y in mast_section(*mast_dw(MAST_HEEL), -
 mast_rings += [[(x, y, z) for x, y in mast_section(*mast_dw(z))] for z in MZ[1:]]
 mast = rings_solid("MastSpar", mast_rings)
 dt, wt = mast_dw(MAST_TOP)
-G.boolean(mast, pad("MastCap", MAST_XA, MAST_XA+dt+0.45, CAP_Y[0], CAP_Y[1], MAST_TOP-5.0, CAP_TOP, 0.45, 0.25),
-          "UNION")
+# rev 28: the 5.6 mm box cap is now a crown that flares smoothly out of the mast (S-curve over 5 mm) into the same
+# top face that carries both pins (y -2.5..1.7), with a rounded nose 0.3 mm shorter than the old box; flat aft print face
+def rrect4(x0, x1, y0, y1, rf, ra, seg=8):
+    """Rounded rectangle, forward corners radius rf, aft corners ra (same point count for any radii)."""
+    pts = []
+    for cx, cy, r, a0 in ((x1-rf, y0+rf, rf, -90), (x1-rf, y1-rf, rf, 0), (x0+ra, y1-ra, ra, 90), (x0+ra, y0+ra, ra, 180)):
+        for k in range(seg+1):
+            a = math.radians(a0+90*k/seg)
+            pts.append((cx+r*math.cos(a), cy+r*math.sin(a)))
+    return pts
+
+
+CROWN_Z = (MAST_TOP-6.6, MAST_TOP-1.6)           # flare from the plain mast section to the full crown section
+CROWN_XF, CROWN_RF, CROWN_CH = CAP_XF-0.3, 1.2, 0.25
+_crown = []
+_da, _wa = mast_dw(CROWN_Z[0])
+_rf0 = _wa/2-0.09
+for k in range(11):
+    s_ = k/10; z_ = CROWN_Z[0]+(CROWN_Z[1]-CROWN_Z[0])*s_; e_ = s_*s_*(3-2*s_)
+    i_ = 0.06*(1-e_)                               # the first ring sits just inside the mast (clean union)
+    x1_ = MAST_XA+_da+(CROWN_XF-MAST_XA-_da)*e_
+    _crown.append([(px, py, z_) for px, py in rrect4(MAST_XA+i_, x1_-i_, -_wa/2+(CAP_Y[0]+_wa/2)*e_+i_,
+                                                      _wa/2+(CAP_Y[1]-_wa/2)*e_-i_, _rf0+(CROWN_RF-_rf0)*e_, 0.45-i_)])
+for z_, d_ in ((CAP_TOP-CROWN_CH, 0.0), (CAP_TOP-0.3*CROWN_CH, 0.3*CROWN_CH), (CAP_TOP, CROWN_CH)):
+    _crown.append([(px, py, z_) for px, py in rrect4(MAST_XA+d_, CROWN_XF-d_, CAP_Y[0]+d_, CAP_Y[1]-d_,
+                                                      CROWN_RF-d_, 0.45-d_)])
+G.boolean(mast, rings_solid("MastCrown", _crown), "UNION")
 
 
 def d_rings(xc, yc, r, zs, n=18):
@@ -2062,20 +2087,54 @@ def eye_drop(xc, yc, r, up, n=24):
 G.boolean(furler, prism("FurlerEye", eye_drop(PIN_XC, PIN_F[0], EYE_R, 1), "z", FEYE_Z[0]-1.0, FEYE_Z[1]+1.0), "DIFFERENCE")
 furler.name = "Furler"; drum.name = "Furler_ink"
 
-# rev 27: Windex (black, push-on) on the furler pin - the masthead wind-vane spindle. Its blind bore rests on the
-# pin's chamfered tip, so it turns freely; the hub bottom is 0.3 above the main pin's tip (clears the display main pin).
+# rev 28: a slimmer, classic Windex. Ø3.4 hub (0.8 walls) with a chamfered skirt; one flat arm (0.9 deep, its top on
+# the print bed): a tapered pointer to a swept arrowhead, and a thin tail boom carrying a raked, swept tail fin (0.8
+# thick, the only vertical part). The pointer length is solved so that the centre of mass sits on the pivot. Prints
+# upside down (arm and hub top on the bed), push-on, its blind bore resting on the furler pin's tip.
 WX_C = (PIN_XC, PIN_F[0])
-WX_RO, WX_RB = 1.75, 0.9                       # hub OD 3.5, bore 1.8 on the 1.4 pin: 0.85 walls
+WX_RO, WX_RB = 1.7, 0.9                        # hub OD 3.4, bore 1.8 on the 1.4 pin: 0.8 walls
 WX_Z0, WX_ZT = PIN_M[1]+0.3, PIN_F[1]+0.8      # hub bottom / top: 0.8 roof over the pin tip
-windex = lathe("Windex", WX_C[0], WX_C[1], [(WX_RO-0.2, WX_Z0), (WX_RO, WX_Z0+0.2), (WX_RO, WX_ZT)], 32)
-G.boolean(windex, box_xy("WxShaft", WX_C[0]-5.2, WX_C[0]+4.6, WX_C[1]-0.45, WX_C[1]+0.45, WX_ZT-1.0, WX_ZT), "UNION")
-G.boolean(windex, prism("WxHead", [(WX_C[0]+4.0, WX_C[1]-1.5), (WX_C[0]+7.0, WX_C[1]), (WX_C[0]+4.0, WX_C[1]+1.5)],
-                        "z", WX_ZT-1.4, WX_ZT), "UNION")
-G.boolean(windex, prism("WxVane", [(WX_C[0]-3.0, WX_ZT), (WX_C[0]-6.2, WX_ZT), (WX_C[0]-6.2, WX_ZT-3.2),
-                                   (WX_C[0]-4.6, WX_ZT-3.2)], "y", WX_C[1]-0.45, WX_C[1]+0.45), "UNION")
-G.boolean(windex, lathe("WxBore", WX_C[0], WX_C[1], [(WX_RB+0.3, WX_Z0-0.5), (WX_RB+0.3, WX_Z0), (WX_RB, WX_Z0+0.3),
-                                                      (WX_RB, PIN_F[1])], 32), "DIFFERENCE")
+WX_T, WX_FIN_T, WX_FIN_H = 0.9, 0.8, 2.9       # arm depth, fin thickness, fin height (fin foot 0.6 above the main pin)
+WX_TAIL = 5.9                                  # tail boom end, aft of the pivot
+WX_HEAD, WX_BARB, WX_TOPR = 2.6, 1.45, 1.15     # arrow tip ahead of its base, barb half-span, hub roof radius
+
+
+def windex_arm(uh):
+    """Plan outline (u forward along the arrow, v to port) of pointer + arrowhead (base at u = uh) + tail boom."""
+    ut = uh+WX_HEAD
+    half = [(ut, 0.0), (uh-0.6, WX_BARB), (uh-0.25, WX_BARB), (uh+0.15, 0.45), (1.2, 0.5), (-1.2, 0.5),
+            (-WX_TAIL+0.5, 0.47), (-WX_TAIL, 0.0)]
+    return round_poly(half+[(u, -v) for u, v in reversed(half[1:-1])], 0.22, 4)
+
+
+def windex_build(uh):
+    ob = lathe("Windex", WX_C[0], WX_C[1], [(WX_RO-0.3, WX_Z0), (WX_RO, WX_Z0+0.3), (WX_RO, PIN_F[1]),
+                                                  (WX_TOPR, WX_ZT)], 40)   # conical roof above the pin tip
+    G.boolean(ob, prism("WxArm", [(WX_C[0]+u, WX_C[1]+v) for u, v in windex_arm(uh)], "z", WX_ZT-WX_T, WX_ZT), "UNION")
+    fin = [(-WX_TAIL+3.3, WX_ZT), (-WX_TAIL, WX_ZT), (-WX_TAIL-0.25, WX_ZT-WX_FIN_H), (-WX_TAIL+1.15, WX_ZT-WX_FIN_H)]
+    G.boolean(ob, prism("WxFin", [(WX_C[0]+u, z) for u, z in round_poly(fin, 0.45, 4)], "y",
+                        WX_C[1]-WX_FIN_T/2, WX_C[1]+WX_FIN_T/2), "UNION")
+    G.boolean(ob, lathe("WxBore", WX_C[0], WX_C[1], [(WX_RB+0.3, WX_Z0-0.5), (WX_RB+0.3, WX_Z0), (WX_RB, WX_Z0+0.3),
+                                                     (WX_RB, PIN_F[1])], 32), "DIFFERENCE")
+    bm = bmesh.new(); bm.from_mesh(ob.data); bmesh.ops.triangulate(bm, faces=bm.faces)
+    v6, mx = 0.0, 0.0
+    for f in bm.faces:
+        a, b, c = [v.co for v in f.verts]
+        d = a.dot(b.cross(c)); v6 += d; mx += d*(a.x+b.x+c.x)/4.0
+    bm.free()
+    return ob, mx/v6-WX_C[0]
+
+
+_lo, _hi = 3.0, 7.0                            # bisect the pointer length for a balanced vane
+for _ in range(14):
+    _mid = 0.5*(_lo+_hi)
+    _ob, _dx = windex_build(_mid)
+    bpy.data.objects.remove(_ob, do_unlink=True)
+    _lo, _hi = (_mid, _hi) if _dx < 0 else (_lo, _mid)
+WX_UH = round(0.5*(_lo+_hi), 3)
+windex, WX_DX = windex_build(WX_UH)
 windex.name = "Windex"
+log("windex pointer", WX_UH, "com dx", round(WX_DX, 4), "length", round(WX_UH+WX_HEAD+WX_TAIL+0.25, 2))
 stats(windex)
 log("furler length", round(FURL_L, 2), "axis", [round(v, 4) for v in FURL_T], "eye z", FEYE_Z, "eye y", FEYE_Y,
     "cap", (round(CAP_XA, 2), round(CAP_XF, 2), round(CAP_TOP, 2)), "pins", PIN_F, PIN_M, "pin xc", round(PIN_XC, 3))
@@ -2434,7 +2493,10 @@ json.dump({"parts": tot, "canoe_cm3": vol*SX/1000, "LCB": (LCB-X_CENTER)*SX,
            "masthead": {"cap_top": CAP_TOP, "cap_x": (fx(CAP_XA), fx(CAP_XF)), "cap_y": CAP_Y, "pin_r": PIN_R,
                         "pin_xc": fx(PIN_XC), "pin_furler": PIN_F, "pin_main": PIN_M, "eye_r": EYE_R, "eye_wall": EYE_WALL,
                         "eye_x": (fx(EYE_X[0]), fx(EYE_X[1])), "main_eye_z": MEYE_Z, "furler_eye_z": FEYE_Z,
-                        "windex": {"hub_r": WX_RO, "bore_r": WX_RB, "z0": WX_Z0, "top": WX_ZT}},
+                        "crown": {"flare_z": CROWN_Z, "x_fwd": fx(CROWN_XF), "nose_r": CROWN_RF, "top_chamfer": CROWN_CH},
+                        "windex": {"hub_r": WX_RO, "roof_r": WX_TOPR, "arrow_w": 2*WX_BARB, "bore_r": WX_RB, "z0": WX_Z0, "top": WX_ZT, "arm_t": WX_T,
+                                   "fin_t": WX_FIN_T, "fin_h": WX_FIN_H, "pointer_u": WX_UH, "tail_u": WX_TAIL,
+                                   "length": round(WX_UH+WX_HEAD+WX_TAIL+0.25, 2), "com_dx": round(WX_DX, 4)}},
            "gooseneck": {"neck_xc": fx(NECK_XC), "neck_r": NECK_R, "neck_z": NECK_Z, "collar_h": COLLAR_H,
                          "jaw_r": JAW_R, "jaw_mouth": JAW_MOUTH, "jaw_t": JAW_T},
            "marks": {"home_bar_z": HOME_Z, "luff_ticks_z": LUFF_TICKS, "deck_collar_top": MAST_COLLAR_TOP},

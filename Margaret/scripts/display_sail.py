@@ -1,6 +1,6 @@
 """Optional printed DISPLAY mainsail for Margaret (white + black PLA, flat on the bed, one-sided relief).
-Same outline as the full paper sail; the head is a 3 mm eye block that drops over the starboard masthead pin, tack and
-clew tie to the boom.  Display only: it weighs ~10x the
+Same outline as the full paper sail; the head is a slim headboard with a round eye lug that drops over the starboard
+masthead pin, tack and clew tie to the boom.  Display only: it weighs ~10x the
 paper sail and sits high, so sail on the water with the paper sails.
 Markings (sail_marks.py, same as the paper PDF): sail number "MGT 43" on both faces, staggered (starboard higher), each
 reading correctly from its own side - port set as a first-layer black inlay in the bed face, starboard set as a one-layer
@@ -23,11 +23,10 @@ L, F = S["luff_mm"], S["foot_mm"]
 LUFF_X, TACK_Z = ST["sail"]["luff_x"], ST["sail"]["tack_z"]
 MH = ST["masthead"]
 TAB_W = 4.5                                     # head tab width
-TAB_H = MH["main_eye_z"][1]-TACK_Z-L            # head tab reaches the top of the eye block (sits on the mast cap)
+TAB_H = MH["main_eye_z"][1]-0.3-TACK_Z-L        # head tab stops 0.3 under the top of the eye lug (the lug crowns the head)
 Y_BED = -0.3                                    # bed (port) face of the sheet: the eye block grows from it to -y
 EYE_Y = MH["pin_main"][0]                       # eye hole centre = main pin y (-1.6)
 EYE_ROOF = 0.8
-HB_Z0 = MH["main_eye_z"][0]-6.0                 # head board (eye block thickness) runs this far down aft of the mast
 T, RELIEF, BATTEN = 0.52, 0.16, 0.32            # 0.2 + 2 x 0.16 layers; relief one / two layers
 INK = 0.2                                       # port-face inlay depth = the 0.2 mm first layer
 FONT_PATH = "/System/Library/Fonts/Supplemental/Arial Bold.ttf"
@@ -125,11 +124,62 @@ def zprism(name, pts, z0, z1):
 
 EX0, EX1 = MH["eye_x"]
 MAST_AFT = MH["cap_x"][0]
-HB_X1 = LUFF_X                                      # below the cap top the head board stays aft of the luff line
 EYE_Y1 = EYE_Y-MH["eye_r"]*1.3-EYE_ROOF             # roof over the teardrop peak
-HB_X0 = min(EX0, LUFF_X-TAB_W+0.3)                  # head board spans the head tab, eye overhangs the cap
-HEAD_BLOCK = [(HB_X0, HB_Z0), (HB_X1, HB_Z0), (HB_X1, MH["main_eye_z"][0]), (EX1, MH["main_eye_z"][0]),
-              (EX1, MH["main_eye_z"][1]), (HB_X0, MH["main_eye_z"][1])]
+# rev 28: the 3.3 mm slab is gone. The head is a 1.0 mm triangular headboard (soft top edge) on the tab, a round eye
+# lug (0.8 walls round the same teardrop eye, sitting on the mast crown) and a gusset that ramps up from the
+# headboard into the lug at ~48 deg (an upward-facing slope when printed port face down: no overhang).
+HB_T, HB_SOFT, HB_IN = 1.0, 0.25, 0.06              # headboard thickness, soft top edge, inset from the sheet edges
+HB_X0, HB_ZT = LUFF_X-TAB_W+0.3, MH["main_eye_z"][1]-0.3-HB_IN
+HB_Z0 = MH["main_eye_z"][0]-5.6                     # the headboard meets the luff 5.6 mm below the cap top
+GUS_A, GUS_B, GUS_T = 0.8, 0.75, 2.3                # gusset: 2.3 high at its top-forward corner, falls 0.8/mm aft, 0.75/mm down
+
+
+def fillet(pts, radii, seg=6):
+    """Round each corner of a closed 2D polygon with its own radius (clipped to 45 % of the shorter edge)."""
+    out, n = [], len(pts)
+    for i in range(n):
+        A, P, B = pts[i-1], pts[i], pts[(i+1) % n]
+        la, lb = math.dist(A, P), math.dist(B, P)
+        u1 = ((A[0]-P[0])/la, (A[1]-P[1])/la); u2 = ((B[0]-P[0])/lb, (B[1]-P[1])/lb)
+        th = math.acos(max(-1.0, min(1.0, u1[0]*u2[0]+u1[1]*u2[1])))
+        t = min(radii[i]/math.tan(th/2), 0.45*min(la, lb)); rr = t*math.tan(th/2)
+        bis = (u1[0]+u2[0], u1[1]+u2[1]); lbis = math.hypot(*bis); bis = (bis[0]/lbis, bis[1]/lbis)
+        c = (P[0]+bis[0]*rr/math.sin(th/2), P[1]+bis[1]*rr/math.sin(th/2))
+        a1 = math.atan2(P[1]+u1[1]*t-c[1], P[0]+u1[0]*t-c[0]); a2 = math.atan2(P[1]+u2[1]*t-c[1], P[0]+u2[0]*t-c[0])
+        da = (a2-a1+math.pi) % (2*math.pi)-math.pi
+        out += [(c[0]+rr*math.cos(a1+da*k/seg), c[1]+rr*math.sin(a1+da*k/seg)) for k in range(seg+1)]
+    return out
+
+
+def loft(name, rings):
+    """Closed solid through equal-length 3D rings (capped at both ends)."""
+    bm = bmesh.new()
+    R = [[bm.verts.new(p) for p in r] for r in rings]
+    for r0, r1 in zip(R, R[1:]):
+        m = len(r0)
+        for j in range(m):
+            bm.faces.new((r0[j], r0[(j+1) % m], r1[(j+1) % m], r1[j]))
+    bm.faces.new(list(reversed(R[0]))); bm.faces.new(R[-1])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
+    ob = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(ob)
+    return ob
+
+
+HB_OUT = fillet([(LUFF_X-HB_IN, HB_ZT), (HB_X0, HB_ZT), (HB_X0, HB_ZT-1.4), (LUFF_X-HB_IN, HB_Z0)], [0.3, 0.8, 0.5, 0.6])
+
+
+def lug_outline(d, n=10):
+    """Hull of the eye wall circle and the teardrop-peak circle, offset inwards by d, flat on the bed face y = Y0
+    forward of the luff; over the sheet it stops 0.1 above the bed (inside the sheet: no coplanar faces)."""
+    xc, R, r = MH["pin_xc"], MH["eye_r"]+MH["eye_wall"]-d, 0.7-d
+    yc2 = EYE_Y-MH["eye_r"]*math.sqrt(2)
+    phi = math.degrees(math.acos((R-r)/(EYE_Y-yc2)))
+    th0 = 180-math.degrees(math.asin((Y0-0.1-EYE_Y)/R))   # wall circle at y = Y0-0.1 (aft side, inside the sheet)
+    th1 = math.degrees(math.asin((Y0-EYE_Y)/R))           # wall circle on the bed face (forward side)
+    arc = lambda cy, rad, a0, a1, m: [(xc+rad*math.cos(math.radians(a0+(a1-a0)*k/m)), cy+rad*math.sin(math.radians(a0+(a1-a0)*k/m))) for k in range(m+1)]
+    return (arc(EYE_Y, R, th0, 270-phi, n)+arc(yc2, r, 270-phi, 270+phi, n)+arc(EYE_Y, R, 270+phi-360, th1, n)
+            + [(LUFF_X+0.1, Y0), (LUFF_X+0.1, Y0-0.1)])
 sail = prism("Display_sail", OUTLINE, Y0, Y1)
 e = 0.05
 # relief layer 1: tabling round every edge, cross-cut seams, corner patches
@@ -278,7 +328,26 @@ def line_patch(n, m, y0, y1):
 boolean(r1, line_patch(NS, NUM_PATCH, Y1+2*e, Y1-BATTEN-e), "DIFFERENCE")
 boolean(r1, number_set(NS, Y1+2*e, Y1-RELIEF-e, "cut_s"), "DIFFERENCE")
 boolean(sail, r1, "UNION")
-boolean(sail, yprism("head_block", HEAD_BLOCK[::-1], Y0, EYE_Y1), "UNION")
+# head (rev 28): headboard plate with a soft top edge, gusset ramp, round eye lug
+plate = loft("headboard", [[(x, Y0-0.2, z) for x, z in HB_OUT], [(x, Y0-HB_T+HB_SOFT, z) for x, z in HB_OUT],
+                           [(x, Y0-HB_T, z) for x, z in inset(HB_OUT, HB_SOFT)]])
+gus = yprism("gusset", inset(HB_OUT, 0.35), Y0-0.6, EYE_Y1)
+_xr, _zr = LUFF_X-HB_IN-0.35, HB_ZT-0.35
+_t = lambda x, z: GUS_T+GUS_A*(x-_xr)+GUS_B*(z-_zr)
+_bm = bmesh.new()
+for _x in (HB_X0-2.0, LUFF_X+3.0):
+    for _z in (HB_Z0-2.0, HB_ZT+2.0):
+        _bm.verts.new((_x, Y0-_t(_x, _z), _z)); _bm.verts.new((_x, Y0-12.0, _z))
+bmesh.ops.convex_hull(_bm, input=list(_bm.verts))
+bmesh.ops.recalc_face_normals(_bm, faces=_bm.faces)
+_me = bpy.data.meshes.new("gus_cut"); _bm.to_mesh(_me); _bm.free()
+_cut = bpy.data.objects.new("gus_cut", _me); bpy.context.scene.collection.objects.link(_cut)
+boolean(gus, _cut, "DIFFERENCE")
+_z0, _z1 = MH["main_eye_z"]
+lug = loft("eye_lug", [[(x, y, _z0) for x, y in lug_outline(0.0)], [(x, y, _z1-0.2) for x, y in lug_outline(0.0)],
+                       [(x, y, _z1) for x, y in lug_outline(0.2)]])
+for _ob in (plate, gus, lug):
+    boolean(sail, _ob, "UNION")
 # insignia: black right through the cloth (and any relief over it); port number: black first layer of the bed face
 boolean(sail, merged("cut_i", [prism("band", b, Y0+0.1, Y1-BATTEN-0.1) for b in BANDS]), "DIFFERENCE")
 boolean(sail, number_set(NP, Y0+0.1, Y0-INK, "cut_p"), "DIFFERENCE")
@@ -381,7 +450,9 @@ rep = {"nonmanifold_edges": nonman, "volume_cm3": round((vol+vol_ink)/1000, 3), 
                     "ink_on_bed": abs(ink_lo) < 1e-3},
        "clash_mm3": CLASH,
        "head_eye": {"pin_xc": round(MH["pin_xc"], 3), "y": EYE_Y, "z": MH["main_eye_z"], "d_mm": 2*MH["eye_r"],
-                    "block_y": [Y0, round(EYE_Y1, 3)], "head_board_z0": HB_Z0},
+                    "lug_y": [Y0, round(EYE_Y1, 3)], "lug_wall_mm": MH["eye_wall"],
+                    "headboard": {"t_mm": HB_T, "x0": round(HB_X0, 3), "luff_z0": HB_Z0, "soft_edge_mm": HB_SOFT},
+                    "gusset": {"max_t_mm": GUS_T, "slope_per_mm": {"aft": GUS_A, "down": GUS_B}}},
        "holes": [{"name": n, "u": round(u, 2), "v": round(v, 2), "d": 2*r} for (u, v), r, n in HOLES],
        "bed_size_mm": [round(hi[i]-lo[i], 2) for i in range(3)],
        "mouse_ears": {"d_mm": 2*EAR_R, "t_mm": EAR_T, "at": ["tack", "clew", "head"], "print_only": True,

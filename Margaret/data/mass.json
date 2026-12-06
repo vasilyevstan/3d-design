@@ -42,9 +42,9 @@
    }
   },
   "Mast": {
-   "total_g": 2.43,
+   "total_g": 2.41,
    "by_tool": {
-    "1": 1.95,
+    "1": 1.93,
     "3": 0.47
    }
   },
@@ -82,9 +82,9 @@
    }
   },
   "Display_sail": {
-   "total_g": 4.66,
+   "total_g": 4.57,
    "by_tool": {
-    "1": 4.6,
+    "1": 4.51,
     "3": 0.06
    }
   },
@@ -113,21 +113,21 @@
    }
   },
   "Windex": {
-   "total_g": 0.05,
+   "total_g": 0.04,
    "by_tool": {
-    "3": 0.05
+    "3": 0.04
    }
   },
   "Windex_spare": {
-   "total_g": 0.05,
+   "total_g": 0.04,
    "by_tool": {
-    "3": 0.05
+    "3": 0.04
    }
   },
   "Windex_spare2": {
-   "total_g": 0.05,
+   "total_g": 0.04,
    "by_tool": {
-    "3": 0.05
+    "3": 0.04
    }
   }
  },
@@ -138,5 +138,5 @@
   "Support interface": 5.32,
   "Support transition": 1.59
  },
- "on_board_g": 72.1
+ "on_board_g": 71.97
 }
