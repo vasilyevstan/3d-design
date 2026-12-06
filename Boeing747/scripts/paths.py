@@ -16,15 +16,14 @@ from scipy.spatial import cKDTree
 out=Path(sys.argv[1])
 layout=json.loads((out/"slice/layout.json").read_text())
 geo=json.loads((out/"geometry.json").read_text())
-# --baseline-gcode DIR: once-per-design negative evidence for the new gear
-# features, scored against an older build's sliced gear plate (its own layout).
-BASELINE=None
-if "--baseline-gcode" in sys.argv[2:]:
-    BASELINE=Path(sys.argv[sys.argv.index("--baseline-gcode")+1])
 # --float-baseline DIR: once-per-design W1 evidence, the c18 slice's floating wing land.
 FLOAT=None
 if "--float-baseline" in sys.argv[2:]:
     FLOAT=Path(sys.argv[sys.argv.index("--float-baseline")+1])
+# --rb-baseline DIR: optional RB-anchor negative control on an earlier slice (c20 run2, ribs without the hub flare).
+RB_BASE=None
+if "--rb-baseline" in sys.argv[2:]:
+    RB_BASE=Path(sys.argv[sys.argv.index("--rb-baseline")+1])
 def slice_names(d):
     root=ET.parse(d/"slice/Metadata/slice_info.config")
     ids={o.get("identify_id"):o.get("name") for o in root.findall(".//object")}
@@ -96,11 +95,9 @@ def section(name,group,center,axis,radius):
     return dict(name=name,group=group,center=tuple(map(float,(x,y,z))),axis=axis,dir=d,radius=radius)
 
 
-probes=[section("wing tongue","Wing_R",[79.6,16,13.75],"y",3),
-        section("inboard pylon neck","Engine_R_In",[90.9,34.247,13.3],"y",2.4),
-        section("outboard pylon neck","Engine_R_Out",[112,60.286,14.55],"y",2.4),
-        section("main gear oleo","Gear_R_Wing",[88.2,15.567,8.5],"x",2.2),
-        section("nose gear oleo","Gear_Nose",[21.935,0,6],"x",2.2)]
+probes=[section("wing tongue","Wing_R",[77.85,16,12.10],"y",3),
+        section("inboard pylon neck","Engine_R_In",[90.9,34.247,12.645],"y",2.4),
+        section("outboard pylon neck","Engine_R_Out",[112,60.286,15.252],"y",2.4)]
 stand=geo.get("stand")
 if stand and "Stand" in layout:
     th=math.radians(stand["pitch_deg"])
@@ -132,7 +129,6 @@ for p in probes+fitprobes:
     p["layers"]={}
 
 tools={}
-tires={}
 checks=[]
 moments={}
 support={}
@@ -224,19 +220,6 @@ for group in ("Fuselage_L","Fuselage_R"):
         high=bed.max(axis=0)
         low[2]=high[2]-.65
         ink.setdefault(group,[]).append([part["stl"],part["slot"],low,high,False])
-for name,x,y,nose in (("Gear_Nose",21.935,0,True),
-                      ("Gear_L_Wing",88.2,-15.567,False),("Gear_R_Wing",88.2,15.567,False),
-                      ("Gear_L_Body",96.9,-5.435,False),("Gear_R_Body",96.9,5.435,False)):
-    R,sp=(1.645,1.295) if nose else (1.765,1.585)
-    for ax in ([x] if nose else [x-2.08,x+2.08]):
-        for side in (-1,1):
-            center=to_bed(name,[ax,y+side*sp,R])
-            # A count must belong to this wheel's axial slab, not its neighbor's.
-            tires.setdefault(name,[]).append([center.tolist(),False,R])
-# Hub inlays: alloy paths inside the 0.3 mm flush hub slab on each tire face.
-hubs={}
-for name,ax,yc,R in geo.get("hubs",[]):
-    hubs.setdefault(name,[]).append(dict(center=to_bed(name,[ax,yc,R]).tolist(),segments=0))
 # Cabin windows: own alloy paths per window and dark frame paths between neighbours.
 windows={}
 for side,rows in geo.get("windows",{}).items():
@@ -245,11 +228,6 @@ for side,rows in geo.get("windows",{}).items():
     wins=[dict(c=np.array(r[:3]),n=np.array(r[3:]),segments=0) for r in rows]
     frames=[dict(c=(a["c"]+b["c"])/2,n=a["n"],segments=0) for a,b in zip(wins,wins[1:]) if b["c"][0]-a["c"][0]<1.6]
     windows[group]=dict(wins=wins,frames=frames,wx=[w["c"][0] for w in wins],fx=[f["c"][0] for f in frames])
-# Fan vanes: dark extrusions crossing the r 2.10 circle, per layer between the
-# backing-disc face (bed z 0.5) and the vane tops there (bed z 0.93).
-FAN_R,FAN_Z=2.10,(.56,.95)
-fans={g:dict(center=[(layout[g]["bounds"][0]+layout[g]["bounds"][2])/2,(layout[g]["bounds"][1]+layout[g]["bounds"][3])/2],
-             layers={}) for g in layout if g.endswith("_Fan")}
 # Engraved lines: walls inside the groove depth where the skin faces up on the bed.
 grooves=[]
 for k,g in enumerate(geo.get("grooves",[])):
@@ -270,54 +248,20 @@ for k,g in enumerate(geo.get("grooves",[])):
 groove_index={}
 for q in grooves:
     groove_index.setdefault(q["group"],{}).setdefault((round(q["bed"][0]),round(q["bed"][1])),[]).append(q)
-# Gear features (torque-link arms, side braces, knee pin bosses, nose steering
-# lugs): each sample row from build.py lies at one aircraft y, i.e. one bed z;
-# rows within 0.011 mm of a slice plane (print_z - 0.06) are checked on that layer.
-SUPPRESS="--suppress-gear-features" in sys.argv[2:]
-gear_feats=geo.get("gear_features",[])
-MAINS=("Gear_L_Wing","Gear_R_Wing","Gear_L_Body","Gear_R_Body")
-LUGS={("Gear_Nose","Steering lug starboard"),("Gear_Nose","Steering lug port")}
-NEW_FEATURES={(g,"Torque link pin boss") for g in MAINS}|LUGS
-# The count comes from the declared build variant, never from the records present.
-variant=geo.get("gear_variant","full")
-if variant not in ("full","no-lugs"):
-    raise ValueError(f"unknown gear_variant {variant!r}")
-want={(g,f) for g in MAINS
-      for f in ("Torque link upper arm","Torque link lower arm","Side brace","Torque link pin boss")}| \
-     {("Gear_Nose","Torque link upper arm"),("Gear_Nose","Torque link lower arm")}| \
-     (LUGS if variant=="full" else set())
-gear_need=20 if variant=="full" else 18
-have=[(f["group"],f["feature"]) for f in gear_feats]
-if len(want)!=gear_need or len(have)!=gear_need or set(have)!=want:
-    raise ValueError(f"gear features changed ({variant}: {len(have)} of {gear_need}): {sorted(set(have)^want)}")
-# gear_segs: tool-3 (alloy) gear paths; gear_all: every non-support gear path;
-# hub_segs: first two layers under the bed hubs, supports included.
-gear_segs,gear_all,hub_segs={},{},{}
-def feature_rows(f,lay=None):
-    samples,feet=[],{}
-    for yy,pts2,foot in f["rows"]:
-        pts=np.array([to_bed(f["group"],[a,yy,b],lay) for a,b in pts2])
-        if np.ptp(pts[:,2])>.005:
-            raise ValueError(f"{f['group']} {f['feature']}: sample row is not level on the bed")
-        bz=float(pts[:,2].mean())
-        k=round((bz-.14)/.12)
-        if k<1 or abs(bz-(.14+.12*k))>.011:
-            continue
-        layer=round(.2+.12*k,2)
-        feet.setdefault(layer,[]).append(np.array([to_bed(f["group"],[a,yy,b],lay)[:2] for a,b in foot]))
-        samples+=[[layer,p[0],p[1],False] for p in pts]
-    return samples,feet
-for f in gear_feats:
-    f["samples"],f["foot"]=feature_rows(f)
+SUPPRESS="--suppress-features" in sys.argv[2:]
 stand_segs={}
+raw_segs={}
+fus_segs={}
+PIN_XZ=[tuple(h) for h in geo["pins"]["holes"]]
+door_wins={}
+for side,rows in geo.get("door_windows",{}).items():
+    door_wins["Fuselage_"+side]=[dict(c=np.array(r[:3]),n=np.array(r[3:]),segments=0,pts=[]) for r in rows]
 tail_segs={}
 sock_segs={}
 first_area={}
 for group,feature,tool,z,w,x,y,X,Y,e in paths():
     if group and z<=1.5 and feature and not feature.startswith(("Support","Custom","Prime tower","Brim","Skirt")):
         first_area[(group,round(z,2))]=first_area.get((group,round(z,2)),0)+math.hypot(X-x,Y-y)*w
-    if z<.33 and ((group or "").startswith("Gear_") or (not group and (feature or "").startswith("Support"))):
-        hub_segs.setdefault((group or "unassigned",round(z,2)),[]).append((x,y,X,Y,w))
     if feature and feature.startswith("Support"):
         support[group or "unassigned"]=support.get(group or "unassigned",0)+1
         continue
@@ -325,11 +269,9 @@ for group,feature,tool,z,w,x,y,X,Y,e in paths():
         continue
     if group=="Stand":
         stand_segs.setdefault(round(z,3),[]).append((x,y,X,Y,w,"wall" in feature.lower()))
-    if (group or "").startswith("Gear_"):
-        gear_all.setdefault((group,round(z,2)),[]).append((x,y,X,Y))
     tools.setdefault(group,set()).add(tool)
-    if tool==3 and (group or "").startswith("Gear_"):
-        gear_segs.setdefault((group,round(z,2)),[]).append((x,y,X,Y))
+    if (group or "").startswith("Engine_") or ((group or "").startswith("Wing_") and z<.40):
+        raw_segs.setdefault(group,[]).append((z,tool,x,y,X,Y,w))
     mx_,my_=(x+X)/2,(y+Y)/2
     if "wall" in feature.lower() and group in groove_index:
         # Distance to the segment itself: a long straight wall beside a groove
@@ -346,24 +288,20 @@ for group,feature,tool,z,w,x,y,X,Y,e in paths():
                 t=0 if L2==0 else min(1,max(0,((bx-x)*dx+(by-y)*dy)/L2))
                 if math.hypot(x+t*dx-bx,y+t*dy-by)<.6:
                     q["seen"]=True
-    if tool==3:
-        for h in hubs.get(group,()):
-            cx,cy,cz=h["center"]
-            if abs(z-cz)<.12 and math.hypot(mx_-cx,my_-cy)<.9:
-                h["segments"]+=1
-    if tool==4 and group in fans and FAN_Z[0]<=z<=FAN_Z[1]:
-        cx,cy=fans[group]["center"]
-        d0,d1=math.hypot(x-cx,y-cy),math.hypot(X-cx,Y-cy)
-        if (d0-FAN_R)*(d1-FAN_R)<=0 and d0!=d1:
-            f=(FAN_R-d0)/(d1-d0)
-            fans[group]["layers"].setdefault(round(z,3),[]).append(
-                math.degrees(math.atan2(y+(Y-y)*f-cy,x+(X-x)*f-cx))%360)
     if group in ("Fuselage_L","Fuselage_R") and tool in (1,2,3,4):
         r=np.array(layout[group]["rot"])[:3,:3]
         offset=np.array(layout[group]["offset"])
         p0=(np.array([x,y,z])-offset) @ r
         p1=(np.array([X,Y,z])-offset) @ r
         mx,mz=(p0[0]+p1[0])/2,(p0[2]+p1[2])/2
+        if (mz<12 and (13<mx<26 or 82<mx<103)) or (z<3.2 and any(abs(mx-a)<2.6 and abs(mz-b)<2.6 for a,b in PIN_XZ)):
+            fus_segs.setdefault(group,[]).append((round(z,3),tool,feature,*p0,*p1,w))
+        if tool==3:
+            for dw in door_wins.get(group,()):
+                mid=(p0+p1)/2
+                if abs(mid[0]-dw["c"][0])<.6 and abs(mid[2]-dw["c"][2])<.75 and -.85<=(mid-dw["c"])@dw["n"]<=.15:
+                    dw["segments"]+=1
+                    dw["pts"].append((*p0,*p1,w))
         if max(p0[0],p1[0])>186:
             tail_segs.setdefault(group,[]).append((round(z,3),tool,feature,*p0,*p1,w))
         if abs(mx-96.2)<6 and mz<12:
@@ -410,12 +348,6 @@ for group,feature,tool,z,w,x,y,X,Y,e in paths():
     m[1]+=e*(x+X)/2
     m[2]+=e*(y+Y)/2
     m[3]+=e*(z-(.10 if z<.21 else .06))
-    if tool==4 and "wall" in feature.lower():
-        for tire in tires.get(group,[]):
-            center,r=tire[0],tire[2]
-            if (.15<abs(z-center[2])<.55 and
-                abs(math.hypot((x+X)/2-center[0],(y+Y)/2-center[1])-r)<.49):
-                tire[1]=True
     for rec in ink.get(group,()):
         _,slot,lo,hi,seen=rec
         if not seen and slot==tool and lo[0]<=(x+X)/2<=hi[0] and lo[1]<=(y+Y)/2<=hi[1] and lo[2]<=z<=hi[2]+.12:
@@ -443,74 +375,8 @@ def inside(poly,pts):
 
 def mullion_ok(record):
     return record["segments"]>=2 and len(record["layers"])>=2
-def score_feature(f,samples,foot,segs_by_layer,suppress=False):
-    rows={}
-    for s in samples:
-        rows.setdefault(s[0],[]).append(s)
-    for layer,ss in rows.items():
-        segs=np.array(segs_by_layer.get((f["group"],layer),[]),float).reshape(-1,4)
-        if suppress and len(segs):
-            # Negative control: drop this feature's own extrusion (0.05 mm
-            # pieces inside its footprint); neighbours' paths stay.
-            n=np.maximum(1,np.ceil(np.hypot(segs[:,2]-segs[:,0],segs[:,3]-segs[:,1])/.05)).astype(int)
-            idx=np.repeat(np.arange(len(segs)),n)
-            k=np.concatenate([np.arange(m) for m in n])
-            a,b=segs[idx,:2],segs[idx,2:]
-            t0,t1=(k/n[idx])[:,None],((k+1)/n[idx])[:,None]
-            segs=np.hstack([a+(b-a)*t0,a+(b-a)*t1])
-            mid=(segs[:,:2]+segs[:,2:])/2
-            drop=np.zeros(len(segs),bool)
-            for poly in foot[layer]:
-                drop|=inside(poly,mid)
-            segs=segs[~drop]
-        if not len(segs):
-            continue
-        a,d=segs[:,:2],segs[:,2:]-segs[:,:2]
-        L2=(d*d).sum(1)
-        for s in ss:
-            p=np.array(s[1:3])
-            t=np.clip(((p-a)*d).sum(1)/np.where(L2==0,1,L2),0,1)
-            s[3]=bool((np.hypot(*(a+d*t[:,None]-p).T)<.25).any())
-    covered=sum(s[3] for s in samples)
-    layers=sorted(l for l,ss in rows.items() if sum(s[3] for s in ss)*2>=len(ss))
-    return dict(group=f["group"],feature=f["feature"],samples=len(samples),
-                coverage=round(covered/max(1,len(samples)),3),layers=layers)
-gear_report=[score_feature(f,f["samples"],f["foot"],gear_segs,SUPPRESS) for f in gear_feats]
-baseline_report=None
-if BASELINE:
-    # The new features' windows (this geometry) against the baseline build's
-    # alloy gear paths, placed with the baseline's own plate layout: each must
-    # score below the 0.6 coverage gate, i.e. the gate sees the new detail.
-    base_layout=json.loads((BASELINE/"slice/layout.json").read_text())
-    new=[f for f in gear_feats if (f["group"],f["feature"]) in NEW_FEATURES]
-    base_segs={}
-    for group,feature,tool,z,w,x,y,X,Y,e in paths(BASELINE,{base_layout[f["group"]]["plate"] for f in gear_feats}):
-        if tool==3 and (group or "").startswith("Gear_") and feature and \
-                not feature.startswith(("Support","Custom","Prime tower")):
-            base_segs.setdefault((group,round(z,2)),[]).append((x,y,X,Y))
-    baseline_report=[]
-    for f in new:
-        samples,foot=feature_rows(f,base_layout)
-        r=score_feature(f,samples,foot,base_segs)
-        r["baseline"]=str(BASELINE)
-        baseline_report.append(r)
-        print("BASELINE:",r["group"],r["feature"],r["coverage"],len(r["layers"]),"layers",r["samples"],"samples")
-    if len(baseline_report)!=len(NEW_FEATURES&want) or any(not r["samples"] for r in baseline_report):
-        raise ValueError(f"baseline run scored {len(baseline_report)} new features: {baseline_report}")
-    alive=[r for r in baseline_report if r["coverage"]>=.6]
-    if alive:
-        raise ValueError(f"New gear features already pass in the baseline G-code {BASELINE}: {alive}")
-    # Mapping check: the pre-existing features must still be found in the
-    # baseline paths, otherwise the scores above prove nothing.
-    ref=[score_feature(f,*feature_rows(f,base_layout),base_segs) for f in gear_feats
-         if (f["group"],f["feature"]) not in NEW_FEATURES]
-    lost=[(r["group"],r["feature"],r["coverage"]) for r in ref if r["coverage"]<.6]
-    if not ref or lost:
-        raise ValueError(f"Baseline mapping check: existing gear features not found in {BASELINE}: {lost}")
-    print(f"BASELINE: mapping check {len(ref)} existing features found, min coverage {min(r['coverage'] for r in ref)}")
-    baseline_report.append(dict(mapping_check_existing_features=len(ref),min_coverage=min(r["coverage"] for r in ref)))
 # Cockpit gates on the deposited paths (aircraft frame), split into <=0.05 mm
-# pieces as in the gear control; geometry from build.py's "cockpit" export.
+# pieces; geometry from build.py's "cockpit" export.
 def nose_pieces(group,tool):
     s=np.array(nose_segs.get((group,tool),[]),float).reshape(-1,7)
     n=np.maximum(1,np.ceil(np.linalg.norm(s[:,4:]-s[:,1:4],axis=1)/.05)).astype(int)
@@ -621,24 +487,13 @@ for group in ("Fuselage_L","Fuselage_R"):
         regions.append(rec)
     cockpit[group]=dict(posts=posts,dark_regions=regions)
 if SUPPRESS:
-    alive=[r for r in gear_report if r["coverage"]>=.6]
-    for r in gear_report:
-        print("SUPPRESSED:",r["group"],r["feature"],r["coverage"],len(r["layers"]),"layers")
-    if alive or len(gear_report)!=gear_need or any(not r["samples"] for r in gear_report):
-        raise ValueError(f"Gear feature gate passes with the feature's own paths removed: {alive} "
-                         f"({len(gear_report)} of {gear_need} features scored)")
     alive=[k for k,r in mullions.items() if mullion_ok(r)]
     if alive or not mullions:
         raise ValueError(f"Cockpit post gate passes with its porcelain paths removed: {alive}")
-    print(f"NEGATIVE CONTROL OK: all {len(gear_report)} gear features and {len(mullions)} cockpit mullions "
+    print(f"NEGATIVE CONTROL OK: all {len(mullions)} cockpit mullions "
           f"fail when their own paths are removed; {len(controls)} posts narrowed to 0.40 mm fail the 3D gate; "
           f"6 cockpit posts, 6 panes and 2 sill strips failed their controls above")
     sys.exit(0)
-weak=[r for r in gear_report if r["coverage"]<.6 or not r["samples"] or
-      (r["group"]=="Gear_Nose" and len(r["layers"])<4) or
-      (r["feature"]=="Torque link pin boss" and len(r["layers"])<3)]
-if weak:
-    raise ValueError(f"Gear features lost in G-code: {weak}")
 for p in probes:
     layers=p.pop("layers")
     if not layers:
@@ -669,9 +524,6 @@ for j,f in fits.items():
     f["section_clearance_per_side_mm"]=round(((d-c)-(b-a))/2,3)
     if f["section_clearance_per_side_mm"]<=.10:
         raise ValueError(f"{j} lacks printed clearance: {f}")
-missing=[(g,c) for g,ls in tires.items() for c,seen,_ in ls if not seen]
-if missing:
-    raise ValueError(f"Missing tire wall: {missing}")
 for g,parts in geo["parts"].items():
     if tools.get(g)!=set(p["slot"] for p in parts):
         raise ValueError(f"Material discrepancy: {g} {tools.get(g)}")
@@ -679,7 +531,7 @@ if any(g.startswith(("Fuselage","Wing_","Engine_","Stand")) for g in support):
     raise ValueError(f"Support under a mating host: {support}")
 if any(not r[-1] for ls in ink.values() for r in ls):
     raise ValueError(f"Lost exposed detail: {[r[0] for ls in ink.values() for r in ls if not r[-1]]}")
-detail={"gear_features":gear_report}
+detail={}
 # ---- c19 G-code gates on the fuselage halves (aircraft frame) and first layers ----
 def plane_of(z):
     return round(z-(.10 if z<.25 else .06),2)
@@ -700,27 +552,30 @@ for g,rows in tail_segs.items():
     TS[g]={p:tail_samples(v) for p,v in by.items()}
 def bore_void(s,x0,zc=19.70):
     # Width-aware z-coverage on the line x=x0: any bead covering zc closes the
-    # void; otherwise the gap between the slot-1 beads below and above zc.
+    # void; otherwise the gap between the wall beads (porcelain or the dark
+    # nozzle) below and above zc.
     s=s[(np.abs(s[:,0]-x0)<s[:,2]/2)&(np.abs(s[:,1]-zc)<2)]
     h=np.sqrt(np.maximum(0,(s[:,2]/2)**2-(s[:,0]-x0)**2))
     lo,hi=s[:,1]-h,s[:,1]+h
     if ((lo<=zc)&(hi>=zc)).any():
         return 0.
-    one=s[:,3]==1
+    one=np.isin(s[:,3],(1,4))
     below,above=hi[one&(hi<zc)],lo[one&(lo>zc)]
     return float(above.min()-below.max()) if len(below) and len(above) else None
 T2X={.10:np.arange(193.4,193.91,.1),.26:np.arange(193.4,194.11,.1)}
 T2REACH={.10:193.70,.26:193.95}
 def rim_reach(s):
-    r=s[(s[:,3]==1)&(np.abs(s[:,1]-19.70)<=1.2)]
+    r=s[np.isin(s[:,3],(1,4))&(np.abs(s[:,1]-19.70)<=1.2)]
     return {side:(round(float(r[m,0].max()),3) if m.any() else None)
             for side,m in (("above",r[:,1]>=20.0),("below",r[:,1]<=19.4))}
 def bore_floor(s):
-    f=s[(np.abs(s[:,1]-19.70)<=s[:,2]/2)&(s[:,0]<193.5)]
+    # Floor face beads only: centre within 0.30 of the bore axis, face x 193.10-193.40;
+    # every one must be dark (slot 4).
+    e=s[:,0]+s[:,2]/2
+    f=s[(np.abs(s[:,1]-19.70)<=.30)&(e>=193.10)&(e<=193.40)]
     if not len(f):
         return None
-    k=int(np.argmax(f[:,0]+f[:,2]/2))
-    return int(f[k,3]),round(float(f[k,0]+f[k,2]/2),3)
+    return int(4 if (f[:,3]==4).all() else f[f[:,3]!=4,3].min()),round(float((f[:,0]+f[:,2]/2).max()),3)
 def t2(ts):
     # 28 witnesses (plane 0.10 x 193.4-193.9, plane 0.26 x 193.4-194.1, both
     # halves), rim reach above/below the bore and the slot-4 floor. None fails.
@@ -739,10 +594,9 @@ if not t2_ok:
 def fill_line(slot):
     return edit_ts(lambda g,p,s:np.vstack([s,np.column_stack([np.linspace(193.2,194.2,51),np.full(51,19.70),
                                                               np.full(51,.42),np.full(51,slot),np.zeros(51)])]) if p in T2X else s)
-ctl={"strip":edit_ts(lambda g,p,s:s[~((s[:,3]==1)&(s[:,0]>193.54)&(np.abs(s[:,1]-19.70)<=1.2))] if p in T2X else s),
+ctl={"strip":edit_ts(lambda g,p,s:s[~(np.isin(s[:,3],(1,4))&(s[:,0]>193.54)&(np.abs(s[:,1]-19.70)<=1.2))] if p in T2X else s),
      "fill":fill_line(1),"foreign fill":fill_line(4),
-     "no plug":edit_ts(lambda g,p,s:np.where((((s[:,3]==4)&(s[:,0]>=192.25)&(s[:,0]<=193.30)&(np.abs(s[:,1]-19.70)<=.5)))[:,None]
-                                             &(np.arange(5)==3),1,s))}
+     "no plug":edit_ts(lambda g,p,s:s[~((s[:,3]==4)&(s[:,0]>=192.25)&(s[:,0]<=193.30)&(np.abs(s[:,1]-19.70)<=.5))])}
 ctl={k:t2(v) for k,v in ctl.items()}
 if any(c[0] for c in ctl.values()):
     raise ValueError(f"T2-gcode controls pass: {[k for k,c in ctl.items() if c[0]]}")
@@ -752,15 +606,77 @@ none_x=sorted({x for g in st[1] for p in st[1][g] for x,v in st[1][g][p].items()
 assert short[.10]>=.16 and short[.26]>=.41 and none_x and min(none_x)<=193.9, (short,none_x)
 for k in ("fill","foreign fill"):
     assert all(v==0 for g in ctl[k][1] for p in ctl[k][1][g] for v in ctl[k][1][g][p].values()), k
-assert all(f is None or f[0]!=4 for g in ctl["fill"][3] for f in ctl["fill"][3][g].values())
-assert all(f is None or f[0]!=4 for g in ctl["no plug"][3] for f in ctl["no plug"][3][g].values())
+assert all(f is None for g in ctl["no plug"][3] for f in ctl["no plug"][3][g].values())
 p38={g:{round(x,1):bore_void(TS[g][.38],x) for x in (193.5,193.8,194.1)} for g in TS if .38 in TS[g]}
 print(f"T2-gcode: 28 bore voids (>=0.45) min {min(v for g in t2_void for p in t2_void[g] for v in t2_void[g][p].values()):.3f} "
       f"{ {g:{p:{x:round(v,3) for x,v in d.items()} for p,d in t2_void[g].items()} for g in t2_void} }")
 print(f"T2-gcode: rim reach (0.10 >=193.70, 0.26 >=193.95) {t2_reach}; floor (slot 4, 193.10-193.40) {t2_floor}; "
       f"plane 0.38 report {p38}")
 print(f"T2-gcode controls: strip reach short by {short} with None at x {none_x}; fill void 0, floor "
-      f"{ctl['fill'][3]['Fuselage_L']}; foreign fill void 0; no plug (plug beads porcelain) floor {ctl['no plug'][3]['Fuselage_L']}")
+      f"{ctl['fill'][3]['Fuselage_L']}; foreign fill void 0; no plug (plug beads deleted) floor {ctl['no plug'][3]['Fuselage_L']}")
+# T2(d): the dark nozzle annulus (mesh section of "APU nozzle" in each plane
+# |y| <= 0.95, 0.02 raster) is >= 90 % slot-4 beads and <= 5 % slot-1 beads.
+def mesh_section(tris,y0,x0,z0,shape,px=.02):
+    t=tris[(tris[:,:,1].min(1)<y0)&(tris[:,:,1].max(1)>y0)].astype(float)
+    segs=[]
+    for tr in t:
+        pts=[]
+        for a,b in ((0,1),(1,2),(2,0)):
+            if (tr[a,1]-y0)*(tr[b,1]-y0)<0:
+                u=(y0-tr[a,1])/(tr[b,1]-tr[a,1])
+                pts.append(tr[a,[0,2]]+(tr[b,[0,2]]-tr[a,[0,2]])*u)
+        if len(pts)==2:
+            segs.append((*pts[0],*pts[1]))
+    S=np.array(segs).reshape(-1,4)
+    gx,gz=np.meshgrid(x0+(np.arange(shape[0])+.5)*px,z0+(np.arange(shape[1])+.5)*px,indexing="ij")
+    hit=np.zeros(shape,bool)
+    for ax,az,bx,bz in S:
+        if az!=bz:
+            m=((az>gz)!=(bz>gz))&(gx<ax+(gz-az)*(bx-ax)/(bz-az))
+            hit^=m
+    return hit,gx,gz
+NOZ={}
+for g in TS:
+    part=[q for q in geo["parts"][g] if q.get("feature")=="APU nozzle"]
+    if len(part)!=1:
+        raise ValueError(f"{g}: {len(part)} APU nozzle bodies")
+    tris=np.fromfile(out/"stl"/part[0]["stl"],dtype,offset=84)["v"]
+    sg=-1 if g.endswith("L") else 1
+    NOZ[g]={p:mesh_section(tris,sg*p,193.0,17.3,(140,250)) for p in TS[g] if p<=.95}
+def t2d(ts,efc=.15):
+    # First layer: the slicer insets the outline by the 0.15 elephant's-foot
+    # compensation, so plane 0.10 is scored on the section eroded by 0.15.
+    cov={}
+    for g in NOZ:
+        for p,(m,gx,gz) in NOZ[g].items():
+            if p==.10 and efc:
+                m=ndimage.distance_transform_edt(m)*.02>efc
+            s=ts[g][p]
+            P=np.c_[gx[m],gz[m]]
+            c={}
+            for k in (1,4):
+                b=s[s[:,3]==k]
+                if not len(b) or not len(P):
+                    c[k]=0.
+                    continue
+                d,i=cKDTree(b[:,:2]).query(P)
+                c[k]=float((d<=b[i,2]/2+.01).mean())
+            cov[(g,p)]=(int(m.sum()),round(c[4],3),round(c[1],3))
+    return all(n>0 and a>=.90 and b<=.05 for n,a,b in cov.values()),cov
+t2d_ok,t2d_cov=t2d(TS)
+if not t2d_ok:
+    raise ValueError(f"T2(d)-gcode: nozzle annulus coverage (pixels, slot 4, slot 1) {t2d_cov}")
+nozzle_beads=lambda s:(s[:,3]==4)&(s[:,0]>=193.25)&(np.abs(s[:,1]-19.70)<=1.30+s[:,2]/2)
+c_rel=edit_ts(lambda g,p,s:np.where(nozzle_beads(s)[:,None]&(np.arange(5)==3),1,s))
+c_noz=edit_ts(lambda g,p,s:s[~nozzle_beads(s)])
+t2d_rel,t2d_del,t2_del=t2d(c_rel),t2d(c_noz),t2(c_noz)
+t2d_raw={k:v for k,v in t2d(TS,0)[1].items() if k[1]==.10}
+if t2d_rel[0] or t2d_del[0] or t2_del[0]:
+    raise ValueError(f"T2(d) controls pass: relabel {t2d_rel[0]}, delete {t2d_del[0]}, delete reach {t2_del[0]}")
+print(f"T2(d)-gcode: nozzle annulus slot-4 coverage min {min(v[1] for v in t2d_cov.values()):.3f} (>=0.90), slot-1 max "
+      f"{max(v[2] for v in t2d_cov.values()):.3f} (<=0.05) on {len(t2d_cov)} plane sections {t2d_cov} (plane 0.10 section eroded by the 0.15 elephant's-foot inset; uneroded {t2d_raw}); controls: nozzle beads "
+      f"relabelled slot 1 -> slot-4 min {min(v[1] for v in t2d_rel[1].values()):.3f} slot-1 max {max(v[2] for v in t2d_rel[1].values()):.3f}; "
+      f"nozzle beads deleted -> slot-4 min {min(v[1] for v in t2d_del[1].values()):.3f}, reach {t2_del[2]}")
 # T4(b)/(c): band tail ends. Fin stripes (z >= 37) are outside the cone region (z < 30).
 BAND_END={2:190.8,4:192.45}
 def t4(ts):
@@ -771,6 +687,8 @@ def t4(ts):
         for p,s in ts[g].items():
             c=s[s[:,1]<30]
             plug=(c[:,0]>=192.25)&(c[:,0]<=193.30)&(p<=.5)&(np.abs(c[:,1]-19.70)<=.5)
+            # the dark APU nozzle footprint (P7) only
+            plug|=(c[:,0]>=193.20)&(np.abs(c[:,1]-19.70)<=1.30+c[:,2]/2)
             bad=((c[:,3]==2)&(c[:,0]>191.1))|((c[:,3]==4)&(c[:,0]>192.7)&~plug)
             if bad.any():
                 aft.append((g,p,round(float(c[bad,0].max()),3),int(c[bad,3].max())))
@@ -780,10 +698,12 @@ if not t4_ok:
     raise ValueError(f"T4 G-code: band ends presence {t4_pres}, aft paths {t4_aft[:10]}")
 c_del=t4(edit_ts(lambda g,p,s:s[~(np.isin(s[:,3],(2,4))&(s[:,0]>189))]))
 c_inj=t4(edit_ts(lambda g,p,s:np.vstack([s,[[193.0,18.3,.42,2,1]]]) if p==1.46 else s))
-if c_del[0] or c_inj[0]:
-    raise ValueError(f"T4 G-code controls pass: deleted {c_del[0]}, injected {c_inj[0]}")
+dark=np.column_stack([np.linspace(192.6,193.1,26),np.full(26,18.3),np.full(26,.42),np.full(26,4),np.zeros(26)])
+c_dark=t4(edit_ts(lambda g,p,s:np.vstack([s,dark]) if p==.26 else s))
+if c_del[0] or c_inj[0] or c_dark[0]:
+    raise ValueError(f"T4 G-code controls pass: deleted {c_del[0]}, injected {c_inj[0]}, dark {c_dark[0]}")
 print(f"T4(b/c)-gcode: outer-wall ends {t4_pres}, aft paths {len(t4_aft)}; controls deleted ends {c_del[1]}, "
-      f"injected slot-2 at x 193.0 {c_inj[2][:2]}")
+      f"injected slot-2 at x 193.0 {c_inj[2][:2]}, injected dark x 192.6-193.1 z 18.3 {c_dark[2][:2]}")
 # D1-gcode: stab upper outer wall recess in the elevator split slot.
 def stab_top(s,x0):
     s=s[(s[:,4]==1)&(np.abs(s[:,0]-x0)<.03)]
@@ -850,108 +770,466 @@ detail["tail_gcode"]=dict(T2=dict(void_mm={g:{str(p):v for p,v in d.items()} for
                                   floor={g:{str(p):v for p,v in d.items()} for g,d in t2_floor.items()},plane_038_report=p38),
                           T4=dict(ends=t4_pres,aft=t4_aft),D1={f"{g} {p} {x}":v for (g,p,x),v in d1_rec.items()})
 detail["first_layer"]=dict(objects=w1_res,float_baseline=float_report)
-for g,hs in hubs.items():
-    if any(h["segments"]<3 for h in hs):
-        raise ValueError(f"{g}: hub inlay lost in G-code: {hs}")
-detail["hubs"]={g:[h["segments"] for h in hs] for g,hs in hubs.items()}
-# Hub cones: the bed-face hubs keep their recess clear of every path (bead
-# width included, supports too) on the first layers.
-def hub_clearance(c,segs):
-    s=np.array(segs,float).reshape(-1,5)
-    if not len(s):
-        return 9.
-    a,d=s[:,:2],s[:,2:4]-s[:,:2]
-    L2=(d*d).sum(1)
-    t=np.clip(((c-a)*d).sum(1)/np.where(L2>0,L2,1),0,1)
-    return float((np.linalg.norm(a+d*t[:,None]-c,axis=1)-s[:,4]/2).min())
-bed_hubs=[(g,np.array(h["center"][:2])) for g,hs in hubs.items() for h in hs if h["center"][2]<.5]
-if len(bed_hubs)!=9:
-    raise ValueError(f"expected 9 bed hubs, found {len(bed_hubs)}")
-cone_report=[]
-for g,c in bed_hubs:
-    for l,floor in (((.2,.08),(.32,.04)) if g!="Gear_Nose" else ((.2,.04),)):
-        v=hub_clearance(c,hub_segs.get((g,l),[])+hub_segs.get(("unassigned",l),[]))
-        cone_report.append((g,l,round(v,3)))
-        if v<floor:
-            raise ValueError(f"{g} hub cone filled on layer {l}: clearance {v:.3f} < {floor} (see F6)")
-g,c=next((g,c) for g,c in bed_hubs if g!="Gear_Nose")
-if hub_clearance(c,hub_segs.get((g,.2),[])+[(c[0]+.21,c[1]-1,c[0]+.21,c[1]+1,.42)])>=.08:
-    raise ValueError("cone gate passes with a 0.42 support bead 0.21 from the hub centre")
-detail["hub_cones"]=cone_report
-# Open bay: no path between the tyres on three planes inboard of the door,
-# while the alloy piston shows there; a keel bead injected on 1.16 must fail.
-PLANE={.735:1.52,1.095:1.16,1.575:.68}
-PISTON={.135:2.12,.015:2.24,-.105:2.36}
-def pieces(segs):
-    s=np.array(segs,float).reshape(-1,4)
-    n=np.maximum(1,np.ceil(np.hypot(*(s[:,2:]-s[:,:2]).T)/.05)).astype(int)
-    i=np.repeat(np.arange(len(s)),n)
-    t=((np.concatenate([np.arange(m) for m in n]+[[]])+.5)/n[i])[:,None]
-    return s[i,:2]+(s[i,2:]-s[i,:2])*t
-def bay_hits(g,l,S,extra=()):
-    return near(pieces(gear_all.get((g,l),[])+list(extra)),S,.20).any()
-bay_report={}
-for g in ("Gear_L_Wing","Gear_R_Wing","Gear_L_Body","Gear_R_Body"):
-    H=[h for h in geo["hubs"] if h[0]==g]
-    x,y=np.mean([h[1] for h in H]),np.mean([h[2] for h in H])
-    o=np.sign(y)
-    for d,l in PLANE.items():
-        if plane_layer(g,[x,y+o*d,3.])!=l:
-            raise ValueError(f"{g}: bay plane offset {d} is not print layer {l}")
-        S=np.array([to_bed(g,[x+dx,y+o*d,zz])[:2] for dx in (-.18,0,.18) for zz in np.arange(2.45,3.96,.15)])
-        if bay_hits(g,l,S):
-            raise ValueError(f"{g}: gear bay filled on layer {l}")
-    ok=0
-    for d,l in PISTON.items():
-        if plane_layer(g,[x,y+o*d,3.])!=l:
-            raise ValueError(f"{g}: piston plane offset {d} is not print layer {l}")
-        S=np.array([to_bed(g,[x,y+o*d,zz])[:2] for zz in np.arange(2.6,4.21,.2)])
-        ok+=near(pieces(gear_segs.get((g,l),[])),S,.25).mean()>=.8
-    if ok<2:
-        raise ValueError(f"{g}: piston not visible in the open bay ({ok}/3 layers)")
-    a,b=to_bed(g,[x,y+o*1.095,2.45])[:2],to_bed(g,[x,y+o*1.095,3.60])[:2]
-    S=np.array([to_bed(g,[x+dx,y+o*1.095,zz])[:2] for dx in (-.18,0,.18) for zz in np.arange(2.45,3.96,.15)])
-    if not bay_hits(g,1.16,S,[(*a,*b)]):
-        raise ValueError(f"{g}: open-bay gate passes with an injected keel bead")
-    bay_report[g]=dict(open_planes=sorted(PLANE.values()),piston_layers=int(ok))
-detail["open_bay"]=bay_report
-# Gear doors (aircraft-frame STL vertices): the small high body door and the
-# raked wing door; the c16 body door and a 5-degree wing door must fail.
-def door_ok(wing,v,vol,xl):
-    lo,hi=v.min(0),v.max(0)
-    sp=hi-lo
-    if wing:
-        aft=v[v[:,0]>=xl-.5]
-        return bool(abs(sp[0]-4.05)<=.05 and abs(lo[2]-4.00)<=.05 and sp[2]>=7.0 and len(aft)
-                    and aft[:,2].min()>=7.50 and vol>=10.35)
-    return bool(abs(sp[0]-3.13)<=.05 and abs(sp[2]-1.40)<=.05 and lo[2]>=4.60 and vol>=1.75)
-def slab(poly,t=.5):
-    P=np.array(poly,float)
-    area=abs(np.dot(P[:,0],np.roll(P[:,1],-1))-np.dot(P[:,1],np.roll(P[:,0],-1)))/2
-    return np.array([(px,yy,pz) for px,pz in P for yy in (0,t)]),area*t
-door_report={}
-for g in ("Gear_L_Wing","Gear_R_Wing","Gear_L_Body","Gear_R_Body"):
-    wing="Wing" in g
-    H=[h for h in geo["hubs"] if h[0]==g]
-    xl=float(np.mean([h[1] for h in H]))
-    door=[p for p in geo["parts"][g] if p.get("feature")=="Gear door"]
-    if len(door)!=1:
-        raise ValueError(f"{g}: {len(door)} gear doors")
-    v=np.fromfile(out/"stl"/door[0]["stl"],dtype,offset=84)["v"].reshape(-1,3).astype(float)
-    if not door_ok(wing,v,door[0]["volume_mm3"],xl):
-        raise ValueError(f"{g}: gear door shape {np.ptp(v,0).round(3)} z {v[:,2].min():.3f} "
-                         f"vol {door[0]['volume_mm3']}")
-    dt=float(v[:,2].max())
-    if wing:
-        ctl=slab([(xl-3.85,4.00),(xl-.45,4.32),(xl+.20,dt),(xl-3.50,dt)])
-    else:
-        ctl=slab([(xl-1.7,4.05),(xl-1.4,3.75),(xl+1.2,3.75),(xl+1.5,4.05),(xl+1.5,6.09),(xl-1.7,6.09)])
-        ctl=(ctl[0],3.4381)
-    if door_ok(wing,*ctl,xl):
-        raise ValueError(f"{g}: door gate passes its control door")
-    door_report[g]=dict(span_mm=np.ptp(v,0).round(3).tolist(),z_min_mm=round(float(v[:,2].min()),3),
-                        volume_mm3=door[0]["volume_mm3"])
-detail["gear_doors"]=door_report
+# ---- c20 G-code gates: integral fans (FN), canoe tabs (CT), filament-pin
+# holes (PN), engraved gear doors (GD) and passenger-door windows (DW) ----
+def seg_pts(S,step=.02):
+    # Centreline samples (x, y, w, tool) of bed segments (z, tool, x, y, X, Y, w).
+    S=np.array(S,float).reshape(-1,7)
+    n=np.maximum(1,np.ceil(np.hypot(S[:,4]-S[:,2],S[:,5]-S[:,3])/step)).astype(int)
+    i=np.repeat(np.arange(len(S)),n+1)
+    t=(np.arange((n+1).sum())-np.repeat(np.cumsum(n+1)-(n+1),n+1))/np.repeat(n,n+1)
+    return np.c_[S[i,2]+(S[i,4]-S[i,2])*t,S[i,3]+(S[i,5]-S[i,3])*t,S[i,6],S[i,1]]
+def covered_by(P,Q):
+    # Grid/sample points P (k,2) inside any bead of samples Q (x, y, w, ...).
+    if not len(Q) or not len(P):
+        return np.zeros(len(P),bool)
+    d,i=cKDTree(Q[:,:2]).query(P)
+    return d<=Q[i,2]/2+.01
+def by_plane(rows):
+    out_={}
+    for r in rows:
+        out_.setdefault(plane_of(r[0]),[]).append(r)
+    return out_
+# FN: spinner column, fan-face bridge and open intake on all four engines.
+RIBBED=geo.get("fan_ribs",[])
+FACE_OF=lambda g:3.14 if g in RIBBED else 2.90
+def fn(eng):
+    rec={}
+    for g,(lip,ey,ez) in geo["engines"].items():
+        a=to_bed(g,[lip,ey,ez])
+        FACE=FACE_OF(g)
+        planes=by_plane(eng[g])
+        col,prev,foot,face,bad_ends,intake,loops_out=[],None,0.,None,[],[],[]
+        g0=np.arange(-1.2,1.2001,.02)
+        GX,GY=np.meshgrid(g0,g0,indexing="ij")
+        G=np.c_[GX.ravel(),GY.ravel()]
+        for p in sorted(planes):
+            t=round(p-a[2],2)
+            S=np.array(planes[p],float)
+            Q=seg_pts(S)
+            Q[:,:2]-=a[:2]
+            r=np.hypot(Q[:,0],Q[:,1])
+            if .10-.005<=t<=2.78+.005:
+                sp=Q[(Q[:,3]==3)&(r<=1.1)]
+                img=covered_by(G,sp)&(np.hypot(G[:,0],G[:,1])<=1.1)
+                near_=bool(len(sp)) and float((np.hypot(sp[:,0],sp[:,1])-sp[:,2]/2).min())<=.45
+                over=prev is None or bool((img&prev).any())
+                col.append((t,near_,over))
+                prev=img
+                if abs(t-.10)<.005:
+                    m=(S[:,1]==3)&(np.hypot(S[:,2]-a[0],S[:,3]-a[1])<=1.1)&(np.hypot(S[:,4]-a[0],S[:,5]-a[1])<=1.1)
+                    foot=float((np.hypot(S[m,4]-S[m,2],S[m,5]-S[m,3])*S[m,6]).sum())
+            if .8-.005<=t<=2.8+.005:
+                hit=(r+Q[:,2]/2>1.1)&(r-Q[:,2]/2<2.55)
+                if hit.any():
+                    intake.append((t,int(hit.sum())))
+            if abs(t-FACE)<.005:
+                ann=np.arange(-2.6,2.6001,.02)
+                AX,AY=np.meshgrid(ann,ann,indexing="ij")
+                A=np.c_[AX.ravel(),AY.ravel()]
+                A=A[(np.hypot(A[:,0],A[:,1])>=1.0)&(np.hypot(A[:,0],A[:,1])<=2.6)]
+                face=float(covered_by(A,Q[Q[:,3]==4]).mean())
+                # The slicer lays the face as concentric wall loops (short arcs at
+                # constant r) plus a bridge across the middle. Loops are anchored if
+                # they chain, bead-overlapping, out to the wall (r >= 2.55); a bridge
+                # end is anchored at r <= 1.05, r >= 2.55 or on an anchored loop.
+                segs=[]
+                for z_,tool,x0,y0,x1,y1,w in S[S[:,1]==4]:
+                    r0,r1=math.hypot(x0-a[0],y0-a[1]),math.hypot(x1-a[0],y1-a[1])
+                    rm=math.hypot((x0+x1)/2-a[0],(y0+y1)/2-a[1])
+                    if max(r0,r1,rm)<1.0 or min(r0,r1,rm)>2.6:
+                        continue
+                    segs.append((r0,r1,rm,math.hypot(x1-x0,y1-y0),w))
+                arcs=[q for q in segs if abs(q[0]-q[1])<=.05 and abs(q[2]-q[0])<=.05 and q[3]<=1.0]
+                loops={}
+                for q in arcs:
+                    loops.setdefault(round(q[2]*20)/20,[]).append(q[4])
+                anchored,edge=[],2.55
+                for R in sorted(loops,reverse=True):
+                    w=max(loops[R])
+                    if R+w/2>=edge-.01:
+                        anchored.append((R,w))
+                        edge=R-w/2
+                    else:
+                        break
+                def held(q,w):
+                    return q<=1.05 or q>=2.55 or any(abs(q-R)<=(W+w)/2 for R,W in anchored)
+                for q in segs:
+                    if any(q is x for x in arcs):
+                        if not any(abs(q[2]-R)<=.05 for R,_ in anchored):
+                            bad_ends.append((round(q[0],2),round(q[1],2),round(q[3],2),"loop"))
+                    elif q[3]>5.0 or not (held(q[0],q[4]) and held(q[1],q[4])):
+                        bad_ends.append((round(q[0],2),round(q[1],2),round(q[3],2)))
+                loops_out=[round(R,2) for R,_ in anchored]
+        planes_ok=len(col)>=22 and all(n_ and o for _,n_,o in col)
+        rec[g]=dict(column_planes=len(col),column_ok=planes_ok,foot_mm2=round(foot,3),face=None if face is None else round(face,3),
+                    loops=loops_out,
+                    bad_ends=bad_ends[:6],n_bad_ends=len(bad_ends),intake_hits=intake[:6])
+    ok=all(r["column_ok"] and r["foot_mm2"]>=.55 and r["face"] is not None and r["face"]>=.90 and not r["n_bad_ends"]
+           and not r["intake_hits"] for r in rec.values())
+    return ok,rec
+ENG={g:v for g,v in raw_segs.items() if g.startswith("Engine_")}
+fn_ok,fn_rec=fn(ENG)
+if not fn_ok:
+    raise ValueError(f"FN-gcode: {fn_rec}")
+def eng_edit(fun):
+    out_={}
+    for g,rows in ENG.items():
+        lip,ey,ez=geo["engines"][g]
+        a=to_bed(g,[lip,ey,ez])
+        out_[g]=fun(g,a,rows)
+    return out_
+c_spin=fn(eng_edit(lambda g,a,rows:[r for r in rows if not (r[1]==3 and round(plane_of(r[0])-a[2],2) in (.10,.26,.38)
+                                                                and math.hypot(r[2]-a[0],r[3]-a[1])<=1.1)]))
+c_free=fn(eng_edit(lambda g,a,rows:rows+[(a[2]+FACE_OF(g)+.06,4,a[0]+1.8-5.5,a[1],a[0]+1.8,a[1],.42)]))
+c_ring=fn(eng_edit(lambda g,a,rows:rows+[(a[2]+1.5+.06,1,a[0]+1.8*math.cos(k*math.tau/36),a[1]+1.8*math.sin(k*math.tau/36),
+                                           a[0]+1.8*math.cos((k+1)*math.tau/36),a[1]+1.8*math.sin((k+1)*math.tau/36),.42)
+                                          for k in range(36)]))
+def drop_loop(g,a,rows):
+    R=fn_rec[g]["loops"][1]
+    return [r for r in rows if not (r[1]==4 and abs(plane_of(r[0])-a[2]-FACE_OF(g))<.005 and
+                                    all(abs(math.hypot(u-a[0],v-a[1])-R)<=.05 for u,v in ((r[2],r[3]),(r[4],r[5]))))]
+c_loop=fn(eng_edit(drop_loop))
+if c_spin[0] or c_free[0] or c_ring[0] or c_loop[0]:
+    raise ValueError(f"FN controls pass: spinner {c_spin[0]}, free end {c_free[0]}, ring {c_ring[0]}, loop {c_loop[0]}")
+assert all(not r["column_ok"] or r["foot_mm2"]==0 for r in c_spin[1].values())
+assert all(r["n_bad_ends"] for r in c_free[1].values()) and all(r["intake_hits"] for r in c_ring[1].values())
+print(f"FN-gcode: spinner column {[(g[7:],r['column_planes'],r['column_ok']) for g,r in fn_rec.items()]}, foot (>=0.55 mm2) "
+      f"{[r['foot_mm2'] for r in fn_rec.values()]}; face plane {[FACE_OF(g) for g in fn_rec]} slot-4 annulus r1.0-2.6 (>=0.90) "
+      f"{[r['face'] for r in fn_rec.values()]}, anchored wall loops r {[r['loops'] for r in fn_rec.values()]}, bad bridge ends {[r['n_bad_ends'] for r in fn_rec.values()]}; open intake hits "
+      f"{[len(r['intake_hits']) for r in fn_rec.values()]}; controls: spinner layers 0.10/0.26/0.38 deleted foot "
+      f"{[r['foot_mm2'] for r in c_spin[1].values()]} column {[r['column_ok'] for r in c_spin[1].values()]}, "
+      f"5.5 mm free-end segment bad ends {[r['n_bad_ends'] for r in c_free[1].values()]}, r1.8 ring at lip+1.5 intake hits "
+      f"{[len(r['intake_hits']) for r in c_ring[1].values()]}, second wall loop deleted bad ends {[r['n_bad_ends'] for r in c_loop[1].values()]}")
+# Trial A ribs: 12 slot-4 clusters on rib planes 2.90/3.02, each spanning r 1.1-2.55 (anchored both ends).
+def rb(eng):
+    rec={}
+    for g in RIBBED:
+        lip,ey,ez=geo["engines"][g]
+        a=to_bed(g,[lip,ey,ez])
+        planes=by_plane(eng[g])
+        for t in (2.90,3.02):
+            Q=seg_pts(sum((v for p,v in planes.items() if abs(p-a[2]-t)<.005),[]))
+            Q=Q[Q[:,3]==4] if len(Q) else Q
+            n=0
+            for i in range(12):
+                cov=[]
+                for r in np.arange(1.1,2.5501,.05):
+                    A=math.radians(i*30+6*(r-1.05)/1.35)
+                    P=[to_bed(g,[lip+t,ey+r*math.cos(A)-d*math.sin(A),ez+r*math.sin(A)+d*math.cos(A)])[:2]
+                       for d in np.linspace(-.25,.25,11)]
+                    cov.append(bool(covered_by(np.array(P),Q).any()))
+                n+=all(cov)
+            rec[(g,t)]=n
+    return all(v==12 for v in rec.values()) and len(rec)==2*len(RIBBED),rec
+if RIBBED:
+    rb_ok,rb_rec=rb(ENG)
+    rb_del=rb(eng_edit(lambda g,a,rows:[r for r in rows if not (r[1]==4 and round(plane_of(r[0])-a[2],2) in (2.90,3.02))]))
+    if not rb_ok or rb_del[0]:
+        raise ValueError(f"RB-gcode: ribs {rb_rec}, control {rb_del[1]}")
+    print(f"RB-gcode: anchored rib clusters (12 per plane) {rb_rec}; control ribs deleted {rb_del[1]}")
+    def rib_lines(g,lay,lip,ey,ez,t):
+        out_=[]
+        for i in range(12):
+            P=[]
+            for r in np.linspace(.8,2.85,206):
+                A=math.radians(i*30+6*(r-1.05)/1.35)
+                P.append(to_bed(g,[lip+t,ey+r*math.cos(A),ez+r*math.sin(A)],lay)[:2])
+            out_.append(np.array(P))
+        return out_
+    def rib_samples(S,lines,a,step=.005):
+        # Slot-4 samples (x, y, w) of a plane split by nearest prescribed rib centreline (<= 0.4).
+        Q=seg_pts([r for r in S if r[1]==4],step) if any(r[1]==4 for r in S) else np.zeros((0,4))
+        D=np.array([cKDTree(L).query(Q[:,:2])[0] for L in lines]) if len(Q) else np.zeros((12,0))
+        k=D.argmin(0) if len(Q) else np.zeros(0,int)
+        return [Q[(k==i)&(D.min(0)<=.4)][:,:3] for i in range(12)]
+    def seg_dist(P,S):
+        # Exact XY distance from points P (n,2) to segments S (m, x0 y0 x1 y1 w): (n,m).
+        A,B=S[None,:,0:2],S[None,:,2:4]
+        AB=B-A
+        L=np.maximum((AB**2).sum(-1),1e-12)
+        t=np.clip(((P[:,None,:]-A)*AB).sum(-1)/L,0,1)
+        return np.linalg.norm(P[:,None,:]-(A+AB*t[...,None]),axis=-1)
+    def end_overlap(R,sup,a,inner,clip=0.):
+        # (w_rib+w_sup)/2 - d for the rib's end extrusion (within 0.25 of its path end).
+        if not len(R) or not len(sup):
+            return -9.
+        r=np.hypot(R[:,0]-a[0],R[:,1]-a[1])
+        e=R[r.argmin() if inner else r.argmax()]
+        if clip:
+            R=R[np.hypot(R[:,0]-e[0],R[:,1]-e[1])>=clip]
+            r=np.hypot(R[:,0]-a[0],R[:,1]-a[1])
+            e=R[r.argmin() if inner else r.argmax()]
+        E=R[np.hypot(R[:,0]-e[0],R[:,1]-e[1])<=.25]
+        return float(((E[:,2][:,None]+sup[None,:,4])/2-seg_dist(E[:,:2],sup)).max())
+    def rb_anchor(eng,lay,engines,clip=0.):
+        rec={}
+        for g in eng:
+            lip,ey,ez=engines[g]
+            a=to_bed(g,[lip,ey,ez],lay)
+            planes=by_plane(eng[g])
+            pl=lambda t:sum((v for q,v in planes.items() if abs(q-a[2]-t)<.005),[])
+            sup=np.array([r[2:7] for r in pl(2.78)],float).reshape(-1,5)
+            R90=rib_samples(pl(2.90),rib_lines(g,lay,lip,ey,ez,2.90),a)
+            R02=rib_samples(pl(3.02),rib_lines(g,lay,lip,ey,ez,3.02),a)
+            seg90=[np.array([r[2:7] for r in pl(2.90) if r[1]==4],float).reshape(-1,5)]
+            res=[]
+            for i in range(12):
+                # The 2.90 rib beneath: its own slot-4 segments (those within 0.4 of rib i).
+                S90=seg90[0]
+                if len(S90) and len(R90[i]):
+                    mid=(S90[:,0:2]+S90[:,2:4])/2
+                    S90=S90[cKDTree(R90[i][:,:2]).query(mid)[0]<=.3]
+                res.append((end_overlap(R90[i],sup,a,True,clip),end_overlap(R90[i],sup,a,False),
+                            end_overlap(R02[i],S90,a,True),end_overlap(R02[i],S90,a,False)))
+            rec[g]=np.array(res)
+        return rec
+    def rb_sep(eng):
+        rec={}
+        for g in RIBBED:
+            lip,ey,ez=geo["engines"][g]
+            a=to_bed(g,[lip,ey,ez])
+            planes=by_plane(eng[g])
+            for t in (2.90,3.02):
+                Q=seg_pts(sum((v for p,v in planes.items() if abs(p-a[2]-t)<.005),[]))
+                Q=Q[Q[:,3]==4] if len(Q) else Q
+                ang=np.arange(1440)*.25
+                pts=lambda A_:np.array([to_bed(g,[lip+t,ey+2.10*math.cos(math.radians(A)),ez+2.10*math.sin(math.radians(A))])[:2]
+                                        for A in A_])
+                occ=covered_by(pts(ang),Q)
+                runs=int((occ&~np.roll(occ,1)).sum()) or int(occ.all())
+                gaps=int(covered_by(pts([i*30+15+6*(2.10-1.05)/1.35 for i in range(12)]),Q).sum())
+                rec[(g,t)]=(runs,gaps)
+        return all(v==(12,0) for v in rec.values()),rec
+    anc=rb_anchor(ENG,layout,geo["engines"])
+    anc_ok=all((v>=.03).all() for v in anc.values())
+    sep_ok,sep_rec=rb_sep(ENG)
+    clip=rb_anchor(ENG,layout,geo["engines"],clip=.10)
+    clip12=rb_anchor(ENG,layout,geo["engines"],clip=.12)
+    sep_del=rb_sep(eng_edit(lambda g,a,rows:[r for r in rows if not (r[1]==4 and round(plane_of(r[0])-a[2],2) in (2.90,3.02))]))
+    def fill(g,a,rows):
+        add=[]
+        for t in (2.90,3.02):
+            for R in (1.0,1.35,1.70,2.05,2.40,2.6):
+                add+=[(a[2]+t+.06,4,a[0]+R*math.cos(k*math.tau/72),a[1]+R*math.sin(k*math.tau/72),
+                       a[0]+R*math.cos((k+1)*math.tau/72),a[1]+R*math.sin((k+1)*math.tau/72),.42) for k in range(72)]
+        return rows+add
+    sep_fill=rb_sep(eng_edit(fill))
+    base=None
+    if RB_BASE:
+        blay=json.loads((RB_BASE/"slice/layout.json").read_text())
+        bgeo=json.loads((RB_BASE/"geometry.json").read_text())
+        beng={}
+        for g_,feature,tool,z,w,x,y,X,Y,e in paths(RB_BASE,{2}):
+            if (g_ or "").startswith("Engine_") and feature and not feature.startswith(("Support","Custom","Prime tower")):
+                beng.setdefault(g_,[]).append((z,tool,x,y,X,Y,w))
+        base=rb_anchor(beng,blay,bgeo["engines"])
+    mm=lambda rec,j:{g[7:]:(round(float(v[:,j].min()),3),round(float(v[:,j].max()),3)) for g,v in rec.items()}
+    ctl_ok=(not sep_del[0] and all(v[0]==0 for v in sep_del[1].values()) and not sep_fill[0]
+            and all(v==(1,12) for v in sep_fill[1].values()) and max(float(v[:,0].max()) for v in clip12.values())<=-.02 and all(float(v[:,0].max())<0 for v in clip.values())
+            and (base is None or (sorted(base)==sorted(RIBBED) and all(v.shape==(12,4) for v in base.values())
+                                  and all(float(v[:,0].max())<=.03-.049 for v in base.values()))))
+    print(f"RB-anchor: rib end overlap with lip+2.78 beads (>=0.030, 96/96) inner {mm(anc,0)} outer {mm(anc,1)}; "
+          f"3.02 on the 2.90 rib inner {mm(anc,2)} outer {mm(anc,3)}; "
+          f"ends passing {sum(int((v[:,:2]>=.03).sum()) for v in anc.values())}/96 and {sum(int((v[:,2:]>=.03).sum()) for v in anc.values())}/96")
+    print(f"RB-sep: r2.10 cyclic cut (clusters, occupied gap sites) {sep_rec}")
+    print(f"RB controls: inner foot clipped 0.12 inner {mm(clip12,0)} (max of 48 <=-0.020); clipped 0.10 sign-loss inner {mm(clip,0)} (all 48 < 0); ribs deleted {sep_del[1]}; "
+          f"filled slot-4 annulus r1.0-2.6 {sep_fill[1]}; run2 baseline {RB_BASE} inner "
+          f"{'not run (optional --rb-baseline)' if base is None else mm(base,0)}{'' if base is None else ' (4 engines x 12, every inner <=-0.019)'}")
+    if not (anc_ok and sep_ok and ctl_ok):
+        raise ValueError(f"RB-anchor/RB-sep failed: anchor {anc_ok} sep {sep_ok} controls {ctl_ok} baseline {base is not None}")
+detail["fans"]=dict(FN=fn_rec)
+# CT: canoe tabs on planes 0.10/0.26, >= 0.45 wide at TE+1/+2/+2.6 and bead-connected to the wing.
+def tab_frame(g,tab):
+    o,es=np.array(tab["origin"]),np.array(tab["e_span"])
+    return lambda x,s_:to_bed(g,o+np.array([x,0,0])+es*s_)
+def ct(wings):
+    rec={}
+    for g,tabs in geo["canoe_tabs"].items():
+        planes=by_plane(wings.get(g,[]))
+        for tab in tabs:
+            F=tab_frame(g,tab)
+            te=tab["te"]
+            for p in (.10,.26):
+                Q=seg_pts(planes.get(p,[]))
+                Q=Q[np.hypot(Q[:,0]-F(te+1,0)[0],Q[:,1]-F(te+1,0)[1])<6] if len(Q) else Q
+                widths=[]
+                for dx in (1,2,2.6):
+                    ss=np.arange(-1.5,1.5001,.01)
+                    P=np.array([F(te+dx,v)[:2] for v in ss])
+                    # Deposited width: covered length across the tab section (the
+                    # slicer may leave an unfilled seam between the two wall beads).
+                    hw=.45*tab["W"]+(.32-.45*tab["W"])*dx/3+.1
+                    c=covered_by(P,Q)&(np.abs(ss)<=hw)
+                    widths.append(round(float(c.sum()*.01),3))
+                # Bead-connected: material within |s| <= 0.35 at every station TE-1 .. TE+2.6.
+                ss=np.arange(-.35,.3501,.05)
+                conn=all(covered_by(np.array([F(x,v)[:2] for v in ss]),Q).any() for x in np.arange(te-1,te+2.6001,.05))
+                rec[(g,tab["yc"],p)]=(widths,conn)
+    ok=len(rec)==16 and all(min(w)>=.45 and c for w,c in rec.values())
+    return ok,rec
+WNG={g:v for g,v in raw_segs.items() if g.startswith("Wing_")}
+ct_ok,ct_rec=ct(WNG)
+if not ct_ok:
+    raise ValueError(f"CT-gcode: canoe tabs {ct_rec}")
+def tab_region(g,r,x_lo,x_hi):
+    air=(np.array([(r[2]+r[4])/2,(r[3]+r[5])/2,r[0]])-layout[g]["offset"])@np.array(layout[g]["rot"])
+    for tab in geo["canoe_tabs"][g]:
+        sv=(air-np.array(tab["origin"]))@np.array(tab["e_span"])
+        if tab["te"]+x_lo<=air[0]<=tab["te"]+x_hi and abs(sv)<=1.5:
+            return True
+    return False
+c_p26=ct({g:[r for r in rows if not (plane_of(r[0])==.26 and tab_region(g,r,-.5,4))] for g,rows in WNG.items()})
+c_neck=ct({g:[r for r in rows if not tab_region(g,r,-1,.5)] for g,rows in WNG.items()})
+if c_p26[0] or c_neck[0]:
+    raise ValueError(f"CT controls pass: plane 0.26 deleted {c_p26[0]}, neck deleted {c_neck[0]}")
+print(f"CT-gcode: {sum(min(w)>=.45 and c for w,c in ct_rec.values())}/16 tab-planes (8 tabs x 0.10/0.26), min width "
+      f"{min(min(w) for w,_ in ct_rec.values()):.3f} (>=0.45), connected {sum(c for _,c in ct_rec.values())}/16; controls: "
+      f"plane 0.26 tab paths deleted {sum(min(w)>=.45 and c for w,c in c_p26[1].values())}/16, neck TE-1..TE+0.5 deleted "
+      f"connected {sum(c for _,c in c_neck[1].values())}/16")
+detail["canoe_tabs"]={f"{g} {y} {p}":v for (g,y,p),v in ct_rec.items()}
+# CR (Trial B): canoe relief grooves void in the first layer, solid beside them, closed by plane 0.26.
+def cr(wings):
+    rec={}
+    for g,tabs in geo["canoe_tabs"].items():
+        planes=by_plane(wings.get(g,[]))
+        Q1,Q2=seg_pts(planes.get(.10,[])),seg_pts(planes.get(.26,[]))
+        for tab in tabs:
+            if "xa" not in tab:
+                continue
+            F=tab_frame(g,tab)
+            xs=[tab["xa"]+.5+(tab["xb"]-tab["xa"]-.5)*f for f in (1/3,2/3)]
+            at=lambda v:np.array([F(x,v)[:2] for x in xs])
+            rec[(g,tab["yc"])]=dict(void=int((~covered_by(np.vstack([at(-.5),at(.5)]),Q1)).sum()),
+                                     solid=int(covered_by(np.vstack([at(0),at(-1),at(1)]),Q1).sum()),
+                                     roof=int(covered_by(np.vstack([at(-.5),at(.5)]),Q2).sum()))
+    ok=bool(rec) and all(r["void"]==4 and r["solid"]==6 and r["roof"]==4 for r in rec.values())
+    return ok,rec
+if any("xa" in t for ts_ in geo["canoe_tabs"].values() for t in ts_):
+    cr_ok,cr_rec=cr(WNG)
+    def fill_grooves(g,rows):
+        add=[]
+        for tab in geo["canoe_tabs"][g]:
+            if "xa" in tab:
+                F=tab_frame(g,tab)
+                for v in (-.5,.5):
+                    a_,b_=F(tab["xa"]+.5,v),F(tab["xb"],v)
+                    add.append((.20,1,a_[0],a_[1],b_[0],b_[1],.5))
+        return rows+add
+    cr_ctl=cr({g:fill_grooves(g,rows) for g,rows in WNG.items()})
+    if not cr_ok or cr_ctl[0]:
+        raise ValueError(f"CR-gcode: {cr_rec}; control {cr_ctl[1]}")
+    print(f"CR-gcode: {sum(r['void'] for r in cr_rec.values())}/{4*len(cr_rec)} first-layer groove voids, solid "
+          f"{sum(r['solid'] for r in cr_rec.values())}/{6*len(cr_rec)} at yc and yc+-1.0, plane 0.26 roof "
+          f"{sum(r['roof'] for r in cr_rec.values())}/{4*len(cr_rec)}; control grooves filled "
+          f"{sum(r['void'] for r in cr_ctl[1].values())}/{4*len(cr_rec)} voids")
+# PN: Ø2.05 pin holes in the split faces (fuselage planes = |y|).
+FS={g:{p:tail_samples(v) for p,v in by_plane(rows).items()} for g,rows in fus_segs.items()}
+PN=geo["pins"]
+def pn(fs,shrink=0.,pin=PN["pin_len"]):
+    rec,depth={},{}
+    for g in fs:
+        for hx,hz in PN["holes"]:
+            radii=[]
+            for p in np.round(np.arange(.38,2.301,.12),2):
+                s=fs[g].get(p,np.zeros((0,5)))
+                d=np.hypot(s[:,0]-hx,s[:,1]-hz)-s[:,2]/2-shrink
+                radii.append(round(float(d.min()),3) if len(d) else None)
+            roof=None
+            for p in sorted(fs[g]):
+                s=fs[g][p]
+                if p>2.0 and len(s) and (np.hypot(s[:,0]-hx,s[:,1]-hz)<=s[:,2]/2).any():
+                    roof=round(p-.06,2)
+                    break
+            rec[(g,hx)]=radii
+            depth[(g,hx)]=roof
+    axial={hx:(None if None in (depth[("Fuselage_L",hx)],depth[("Fuselage_R",hx)]) else
+               round(depth[("Fuselage_L",hx)]+depth[("Fuselage_R",hx)]-pin,3)) for hx,_ in PN["holes"]}
+    engage={hx:(None if axial[hx] is None else round(pin-max(depth[("Fuselage_L",hx)],depth[("Fuselage_R",hx)]),3))
+            for hx,_ in PN["holes"]}
+    ok=(len(rec)==6 and all(r is not None and .95<=r<=1.05 for v in rec.values() for r in v)
+        and all(a is not None and a>=.15 for a in axial.values()) and all(e>=2.0 for e in engage.values() if e is not None))
+    return ok,rec,depth,axial,engage
+pn_ok,pn_rec,pn_depth,pn_axial,pn_eng=pn(FS)
+if not pn_ok:
+    raise ValueError(f"PN-gcode: radii {pn_rec}, roof depth {pn_depth}, axial {pn_axial}, engagement {pn_eng}")
+c_small=pn(FS,.15)
+c_long=pn(FS,pin=5.3)
+if c_small[0] or c_long[0]:
+    raise ValueError(f"PN controls pass: Ø1.75-equivalent {c_small[0]}, 5.3 pin {c_long[0]}")
+print(f"PN-gcode: 6/6 holes, void radius {min(min(v) for v in pn_rec.values()):.3f}-{max(max(v) for v in pn_rec.values()):.3f} "
+      f"on planes 0.38-2.30 (0.95-1.05); roof depth {[(g[-1],h,d) for (g,h),d in pn_depth.items()]}; axial space "
+      f"{pn_axial} (>=0.15, pin {PN['pin_len']}); engagement {pn_eng} (>=2.0); controls: beads 0.15 inward (Ø1.75 hole) "
+      f"radius min {min(min(v) for v in c_small[1].values()):.3f}, 5.3 pin axial {c_long[3]}")
+detail["pins"]=dict(void_radius={f"{g} {h}":v for (g,h),v in pn_rec.items()},
+                    roof_depth={f"{g} {h}":v for (g,h),v in pn_depth.items()},axial=pn_axial,engagement=pn_eng)
+# GD: engraved gear-door grooves recessed >= 0.12 at their transverse legs.
+GD_PLANES={"Nose":(.26,.38,.50),"Body":(3.74,4.46,5.18),"Wing":(7.82,8.54,9.26)}
+def lowest(s,x0):
+    m=np.abs(s[:,0]-x0)<=.1
+    return float((s[m,1]-s[m,2]/2).min()) if m.any() else None
+def gd(fs,inject=False):
+    rec={}
+    doors=geo["gear_doors"]
+    for d in doors:
+        kind=d["name"].split()[0]
+        halves=("Fuselage_L","Fuselage_R") if d["y"]==0 else ("Fuselage_L" if d["y"]<0 else "Fuselage_R",)
+        for g in halves:
+            for p in GD_PLANES[kind]:
+                s=fs[g].get(p,np.zeros((0,5)))
+                s=s[s[:,1]<12]
+                for x0 in (d["x"]-d["hx"],d["x"]+d["hx"]):
+                    ref=[lowest(s,x0-.8),lowest(s,x0+.8)]
+                    if None in ref:
+                        rec[(d["name"],d["x"],g,p,round(x0,2))]=None
+                        continue
+                    # A side reference on the stand-socket chamfer (>0.15 off the
+                    # other side) is not skin; the skin side is used alone.
+                    zr=sum(ref)/2 if abs(ref[0]-ref[1])<=.15 else min(ref)
+                    ss=np.vstack([s,[[x0+dx,zr+.21,.42,1,0] for dx in np.arange(-.3,.301,.02)]]) if inject else s
+                    lo=lowest(ss,x0)
+                    rec[(d["name"],d["x"],g,p,round(x0,2))]=None if lo is None else round(lo-zr,3)
+    ok=len(rec)==2*2*3*2+4*3*2 and all(v is not None and v>=.12 for v in rec.values())
+    return ok,rec
+gd_ok,gd_rec=gd(FS)
+if not gd_ok:
+    raise ValueError(f"GD-gcode: groove recess {gd_rec}")
+c_bead=gd(FS,True)
+if c_bead[0] or any(v is not None and v>=.05 for v in c_bead[1].values()):
+    raise ValueError(f"GD control: injected 0.42 bead still recessed {c_bead[1]}")
+gd_min={}
+for (n,x,g,p,x0),v in gd_rec.items():
+    k=f"{n.split()[0]} {x}"
+    gd_min[k]=min(gd_min.get(k,9),v)
+print(f"GD-gcode: {len(gd_rec)} leg witnesses, groove recess min {min(gd_rec.values()):.3f} (>=0.12) per door {gd_min}; "
+      f"control 0.42 bead along each groove centre max recess {max(v for v in c_bead[1].values() if v is not None):.3f} (<0.05)")
+detail["gear_doors"]={f"{n} {x} {g} {p} {x0}":v for (n,x,g,p,x0),v in gd_rec.items()}
+# DW: one alloy window per passenger door, edge >= 0.6 from the door groove.
+def dw(shift=0.,drop=False):
+    seen,edge=0,9.
+    for g,ws in door_wins.items():
+        side=g[-1]
+        for w_,outline in zip(ws,geo["door_window_outlines"][side]):
+            O=np.array(outline,float)
+            O=np.vstack([a+(b-a)*t for a,b in zip(O,np.roll(O,-1,0)) for t in np.arange(0,1,.1)])
+            if drop or w_["segments"]<2:
+                continue
+            seen+=1
+            S=np.array(w_["pts"],float)
+            P=np.vstack([S[:,:3]+(S[:,3:6]-S[:,:3])*t for t in np.linspace(0,1,6)])+[shift,0,0]
+            W=np.tile(S[:,6],6)
+            d,_=cKDTree(O).query(P)
+            edge=min(edge,float((d-W/2-.24).min()))
+    return seen,edge
+dw_n,dw_edge=dw()
+if dw_n!=10 or dw_edge<.6:
+    raise ValueError(f"DW-gcode: {dw_n}/10 door windows, edge {dw_edge:.3f}")
+c_shift,c_drop=dw(1.0),dw(drop=True)
+if c_shift[1]>=.6 or c_drop[0]:
+    raise ValueError(f"DW controls pass: shift {c_shift}, deleted {c_drop}")
+print(f"DW-gcode: {dw_n}/10 door windows in slot 3, edge to door groove {dw_edge:.3f} (>=0.6); controls: +1.0 x shift "
+      f"{c_shift[1]:.3f}, slot-3 paths deleted {c_drop[0]}/10")
+detail["door_windows"]=dict(seen=dw_n,edge_mm=round(dw_edge,3))
 detail["windows"]={}
 for g,W in windows.items():
     seen=[w["segments"]>=2 for w in W["wins"]]
@@ -967,17 +1245,6 @@ for g,W in windows.items():
     if not all(seen) or not all(framed):
         raise ValueError(f"{g}: windows {sum(seen)}/{len(seen)}, frames {sum(framed)}/{len(framed)} in G-code")
     detail["windows"][g]=dict(windows=len(seen),dark_frames=len(framed),runs=runs)
-detail["fan_vanes"]={}
-for g,f in fans.items():
-    per_layer=[]
-    for z,angles in sorted(f["layers"].items()):
-        a=sorted(angles)
-        gaps=[(a[(i+1)%len(a)]-a[i])%360 for i in range(len(a))]
-        per_layer.append((z,sum(1 for gap in gaps if gap>8) or 1))
-    runs=[(z0,z1) for (z0,c0),(z1,c1) in zip(per_layer,per_layer[1:]) if c0==c1==12 and z1-z0<.2]
-    if not runs:
-        raise ValueError(f"{g}: no two consecutive layers with 12 separate vanes at r {FAN_R}: {per_layer}")
-    detail["fan_vanes"][g]=dict(vane_clusters=12,per_layer=per_layer)
 by_groove={}
 for q in grooves:
     by_groove.setdefault((q["groove"],q["feature"],q["group"]),[]).append(q["seen"])
@@ -1063,7 +1330,7 @@ if "Stand" in moments and stand:
     grams=sum(mass[g]["total_g"] for g in plane)
     W=grams*.00981
     if offset>.5 or margin<25 or tip<35 or mass["Stand"]["total_g"]>18:
-        raise ValueError(f"S6 Stand: CG {offset:.2f} mm off the peg axis, base margin {margin:.1f} mm, "
+        raise ValueError(f"S6 Stand: CG {offset:.2f} mm off the peg axis (qx {lp[0]:.3f} qy {lp[1]:.3f}), base margin {margin:.1f} mm, "
                          f"tip {tip:.1f} deg, {mass['Stand']['total_g']} g")
     ctl_tip=tip_of(a_,40)[1]
     if ctl_tip>=35:
@@ -1258,18 +1525,12 @@ if "Stand" in moments and stand:
                           control=dict(removed_layers_z=sorted(cut),islands=ctl_islands)))
     print(f"S8 one part: islands 0 in {len(zs)} layers (control: layers {sorted(cut)} deleted -> "
           f"{len(ctl_islands)} island(s) at z {sorted({r['layer_z'] for r in ctl_islands})})")
-report=dict(structural_sections=checks,tires_with_distinct_dark_wall=sum(map(len,tires.values())),
+report=dict(structural_sections=checks,
             tools={k:sorted(v) for k,v in tools.items()},exposed_details=[r[0] for ls in ink.values() for r in ls],
             glazing=glazing_report,section_fits=fits,support_segments=support,stand=metrics,details=detail)
-if baseline_report is not None:
-    report["baseline_new_features"]=baseline_report
 (out/"paths.json").write_text(json.dumps(report,indent=2)+"\n")
-print("PATHS:",[(p["name"],len(p["wall_crossings"])) for p in checks],report["tires_with_distinct_dark_wall"],"tires")
+print("PATHS:",[(p["name"],len(p["wall_crossings"])) for p in checks])
 print("DETAILS:",{g:(w["windows"],w["runs"]) for g,w in detail["windows"].items()},
-      {g:v["vane_clusters"] for g,v in detail["fan_vanes"].items()},
       sum(d["with_walls"] for d in detail["grooves"]),"/",sum(d["probes"] for d in detail["grooves"]),"groove probes")
 print("STAND:",{k:v for k,v in metrics.items() if k not in ("print","leg_print","fit")})
-print("GEAR:",[(r["group"][5:],r["feature"],r["coverage"],len(r["layers"])) for r in gear_report])
-print("CONES:",cone_report)
-print("BAY:",bay_report,"DOORS:",door_report)
 print("STRIP:",strip_report)

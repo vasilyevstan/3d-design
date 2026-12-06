@@ -87,11 +87,11 @@ def insert(group,axis,travel):
     fixed.append(group)
 
 
-for n in ("Front","Middle","Aft"):
-    insert("Dowel_"+n,[0,1,0],5.0)
+# The halves align on three filament pins (1.75 mm PLA offcuts, glued).
+PINS=dict(count=len(geo["pins"]["holes"]),d=geo["pins"]["pin_d"],length=geo["pins"]["pin_len"])
 insert("Fuselage_R",[0,1,0],8)
-# Host first: canoes follow their wing, fan inserts follow their engine.
-pending=[j for c in ("Wing_","Engine_","Gear_") for j in geo["joints"] if j["part"].startswith(c)]
+# Host first: engines follow their wing.
+pending=[j for c in ("Wing_","Engine_") for j in geo["joints"] if j["part"].startswith(c)]
 while pending:
     j=next((j for j in pending if j["host"]=="Fuselage" or j["host"] in fixed),None)
     if j is None:
@@ -139,15 +139,8 @@ for j in geo["joints"]:
         raise ValueError(j)
     fits.append(dict(part=j["part"],residual_side_allowance_mm=residual,probes=len(points),
                      nominal_engagement_mm=j["engage"],depth_spare_mm=round(j["depth"]-j["engage"],3)))
-# Every tire rests on the ground plane, so the kit also stands on its gear.
-tires=[]
-for group,ax,yc in geo["tire_contacts"]:
-    v=np.vstack([s.v for s,p in zip(individual[group],geo["parts"][group]) if p["feature"]=="Tire"])
-    near=v[(abs(v[:,0]-ax)<.3)&(abs(v[:,1]-yc)<.5)]
-    z=float(near[:,2].min())
-    if abs(z)>.02:
-        raise ValueError(f"{group} tire at x {ax}, y {yc} clears the ground by {z:.3f} mm")
-    tires.append(round(z,4))
+# Gear up: no gear parts in the kit.
+assert not [g for g in groups if g.startswith("Gear_")], sorted(groups)
 plane=[g for g in groups if g!="Stand"]
 v=np.vstack([groups[g].v for g in plane])
 span=v.max(axis=0)-v.min(axis=0)
@@ -155,7 +148,7 @@ if max(abs(span[0]-200),abs(span[1]-168.802))>.1:
     raise ValueError(span)
 
 SKIN=["Fuselage_L","Fuselage_R"]
-HARDWARE=[g for g in plane if g.startswith(("Gear_","Engine_","Wing_"))]
+HARDWARE=[g for g in plane if g.startswith(("Engine_","Wing_"))]
 
 
 def near_box(lo,hi,names,pad=0.):
@@ -589,29 +582,23 @@ def stand_gates():
     neck=pair_distance(NV,NF,NT,belly)
     if any(s.inside(p) for k in SKIN for s in individual[k] for p in NV[::7]):
         neck=-neck
-    dowel=min(pair_distance(V,F,T,[(groups[g].v,groups[g].F,groups[g].tree) for g in groups if g.startswith("Dowel_")],5.)
-              for V,F,T in socket)
-    wells=[]
-    for k in SKIN:
-        for s,p in zip(individual[k],geo["parts"][k]):
-            if p["feature"]=="Gear well":
-                wells.append((s.v,s.F,s.tree))
-    well=min(pair_distance(V,F,T,wells,5.) for V,F,T in socket)
-    if neck<.5 or hw[0]<.8 or dowel<1.0 or well<.8:
-        raise ValueError(f"S3: neck-belly {neck:.3f}, hardware {hw}, socket-dowel {dowel:.3f}, socket-wells {well:.3f}")
-    cv,cf=fr.tube(lambda z:2.7 if z>-10 else fr.radius(z))
-    c54=hw_distance(cv,cf,BVHTree.FromPolygons(cv.tolist(),cf.tolist(),all_triangles=True),HARDWARE)
+    sv=np.vstack([V for V,F,T in socket])
+    pd=geo["pins"]
+    pin=min(np.min(np.linalg.norm(np.c_[sv[:,0]-x,np.maximum(np.abs(sv[:,1])-pd["depth"],0),sv[:,2]-z],axis=1))-pd["d"]/2
+            for x,z in pd["holes"])
+    door=min(np.min(np.linalg.norm(sv[:,None,:]-np.array(d["points"])[None],axis=2))-.24 for d in geo["gear_doors"])
+    if neck<.5 or hw[0]<.8 or pin<3 or door<.8:
+        raise ValueError(f"S3: neck-belly {neck:.3f}, hardware {hw}, socket-pin hole {pin:.3f}, socket-door groove {door:.3f}")
     uv,uf=fr.tube(fr.radius,top=st["centreline"]["straight"][1][2])
     untrim=pair_distance(uv,uf,BVHTree.FromPolygons(uv.tolist(),uf.tolist(),all_triangles=True),belly)
     inter=any(s.inside(p) for k in SKIN for s in individual[k] for p in uv[uv@U>fr.P@U-1])
-    if c54[0]>=.8 or not inter:
-        raise ValueError(f"S3 controls passed: Ø5.4 neck {c54}, untrimmed neck interference {inter}")
+    if not inter:
+        raise ValueError(f"S3 control passed: untrimmed neck interference {inter}")
     rep["S3"]=dict(neck_belly_mm=round(neck,3),hardware_mm=round(hw[0],3),hardware_nearest=hw[1],
-                   socket_dowel_mm=round(dowel,3),socket_wells_mm=round(well,3),per_group=clear,
-                   control_neck_54=dict(hardware_mm=round(c54[0],3),nearest=c54[1],failed=True),
+                   socket_pin_hole_mm=round(pin,3),socket_door_groove_mm=round(door,3),per_group=clear,
                    control_untrimmed=dict(belly_mm=round(untrim,3),interference=True,failed=True))
-    print(f"S3 neck-belly {neck:.3f}, hardware {hw[0]:.3f} ({hw[1]}), socket-dowel {dowel:.3f}, socket-wells {well:.3f}; "
-          f"controls Ø5.4 neck {c54[0]:.3f} ({c54[1]}), untrimmed neck interferes ({time.time()-t0:.0f}s)")
+    print(f"S3 neck-belly {neck:.3f}, hardware {hw[0]:.3f} ({hw[1]}), socket-pin hole {pin:.3f}, socket-door groove {door:.3f}; "
+          f"control untrimmed neck interferes ({time.time()-t0:.0f}s)")
 
     # S2: free tilt about the fixed socket mouth (withdraw, then tilt), lift-off
     # d10, the insertion sweep and the off-axis release once clear (d 12).
@@ -774,8 +761,8 @@ if not 147<=x<=152:
     raise ValueError(f"Fin root outside reference range: {x}")
 report=dict(aircraft_xyz_mm=span.round(3).tolist(),fin_crown_station_mm=round(x,2),
             assembly=results,combined_fit_sections=fits,stand_to_hardware_mm=clear,
-            stand_gates=stand_rep,pylon_pads=dict(gaps=pads,control_engine_up_010=pads_ctrl),tire_ground_z_mm=tires)
+            stand_gates=stand_rep,pylon_pads=dict(gaps=pads,control_engine_up_010=pads_ctrl),pins=PINS)
 (out/"assembly.json").write_text(json.dumps(report,indent=2,default=lambda o:o.tolist() if hasattr(o,"tolist") else str(o))+"\n")
-print("ASSEMBLY:",len(results),"paths;",len(fits),"fit sections;",len(tires),"tires on the ground (max",
-      max(map(abs,tires)),"mm);","nearest gear/engine/wing to stand",min(clear.values(),default=None),"mm;",
+print("ASSEMBLY:",len(results),"paths;",len(fits),"fit sections;",PINS["count"],"x",PINS["d"],"x",PINS["length"],
+      "mm filament pins;","nearest engine/wing to stand",min(clear.values(),default=None),"mm;",
       "stand gates S2 S3 S4 S8 S9 and W1-fit pass with controls" if stand_rep else "no stand")

@@ -62,15 +62,9 @@ places={"Fuselage_L":(1,111,85),"Fuselage_R":(1,111,172),
         "Wing_L":(2,59,68),"Wing_R":(2,158,68),
         "Engine_L_In":(2,36,133),"Engine_L_Out":(2,58,133),
         "Engine_R_In":(2,80,133),"Engine_R_Out":(2,102,133),
-        "Gear_Nose":(2,37,162),"Gear_L_Wing":(2,60,162),"Gear_R_Wing":(2,81,162),
-        "Gear_L_Body":(2,102,162),"Gear_R_Body":(2,123,162),
-        "Engine_L_In_Fan":(2,95,190),"Engine_L_Out_Fan":(2,105,190),
-        "Engine_R_In_Fan":(2,115,190),"Engine_R_Out_Fan":(2,125,190),
-        "Wing_L_Canoes":(2,150,200),"Wing_R_Canoes":(2,185,200),
-        "Dowel_Front":(2,37,190),"Dowel_Middle":(2,55,190),"Dowel_Aft":(2,73,190),
         "Stand":(3,128,128)}
 plates=[{"plate_name":title,"need_arrange":False,"objects":[]} for title in
-        ("Classic 747 - fuselage and tail","Classic 747 - wings, powerplants and gear",
+        ("Classic 747 - fuselage and tail","Classic 747 - wings and powerplants",
          "Classic 747 - takeoff stand")]
 spec,layout={},{}
 for idx,(group,parts) in enumerate(geo["parts"].items(),1):
@@ -107,14 +101,7 @@ for idx,(group,parts) in enumerate(geo["parts"].items(),1):
     settings={"wall_loops":"3"}
     # Stand: 3 walls, 15% infill. The c19 cost ruling allows the third wall only
     # with headroom (<= 17:42 at 2 walls, <= 17:44 at 3); else set wall_loops "2".
-    if group.startswith("Gear_"):
-        # Arachne overhang-wall detection in this BambuStudio build emits a
-        # 0.026 mm bead on the gear frames and aborts with "negative spacing"
-        # (bisected to detect_overhang_wall; classic walls also avoid it but
-        # drop the thin torque links). Gears are supported, so plain walls do.
-        settings.update(enable_support="1",support_type="normal(auto)",support_on_build_plate_only="1",
-                        support_threshold_angle="28",sparse_infill_density="100%",detect_overhang_wall="0")
-    if group.startswith("Engine_") and not group.endswith("_Fan"):
+    if group.startswith("Engine_"):
         settings.update(brim_type="outer_only",brim_width="2")
     spec[str(idx)]=dict(name=group,extruder=max(parts,key=lambda p:p["volume_mm3"])["slot"],settings=settings)
 save("plates.json",dict(plates=plates))

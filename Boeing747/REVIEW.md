@@ -1,6 +1,121 @@
 # N473EV — review decisions
 
-## Keyed swan-neck stand, tail cone and APU exhaust, wings on the bed (candidate 19)
+## Gear-up takeoff climb and shape fidelity (candidate 20)
+
+The user asked for the gear retracted in the takeoff climb, fewer loose parts, and a closer match to the Boeing general arrangement: longer nacelles, the real dihedral, the outer-wing trailing edge and tip chord, a narrower nose and shoulders, a dark APU end, a white stand and door windows.
+
+**Process.** **Claude Opus 5.5** led and gave the binding ruling; **GPT-6.2 Sol** challenged and **GPT-6.1 Sol** defended. Every result below is a digital gate on the exported meshes or the sliced G-code, each with a negative control that must fail. **This candidate was checked digitally and has not been printed.**
+
+### Rulings
+- **Gear up.** The gear doors are closed and engraved: two nose pairs on the belly, the body and wing doors ray-cast onto the wing-body fairing (the belly skin lies under the fairing there). There are no gear prints. Candidate 19 (`60974d67`) stays the gear-down alternative.
+- **Kit: 9 printed objects plus 3 filament pins.** Fans, canoes and dowel keys are no longer separate prints: the fan face and spinner are integral, the canoes are flat tabs with a relief outline, and the dowel keys are replaced by 1.75 mm filament pins.
+- **Shape.** Nacelles lengthened to the ACAP 21.0 mm with breaks at 8.5 / 16.5 and an alloy heat shield along the pylon; 7° lower-surface dihedral with the wing root datum lowered 1.5 mm, the fairing top re-based and the wing key shortened (not thinned) so the mortise keeps its walls; the outer-wing trailing edge and tip chord moved to the ACAP planform; a dark APU nozzle.
+- **Stand** prints in Porcelain; render-only normals smooth its leg.
+- **Caps unchanged:** 17 h 45 m, 251.05 g, 281 / 141 / 0 transitions, Stand ≤ 18 g.
+- **Trials.** One attempt each, accept or fall back: A fan ribs, B canoe relief, C APU roll.
+
+### Shape, before → after
+| Measure | c19 | c20 |
+|---|---|---|
+| Nacelle length (lip to plug tip) | 16.35 | 20.95 |
+| Fan-cowl step / core-plug step | 9.45 / 13.70 | 8.35 / 16.60 |
+| TE at y80 | 139.4 | 133.66 (gate: within 0.20 at four stations) |
+| Tip chord | — | 10.80 |
+| Dihedral (lower / upper crest) | 4.27° / 1.47° | 7.00° / 4.45° |
+| Nose x5 half-breadth | 5.25 | 4.05 (ACAP 3.97; x3–23 within 0.104) |
+| Shoulders at x16 (belt+5 / belt+8) | 6.71 / 4.73 | 5.41 / 3.51 (target 5.47 / 3.43 ± 0.35) |
+| Cowl bottoms (in / out) | 4.08 / 5.88 | 3.58 / 5.88 |
+| Root datum | — | −1.5 |
+
+**Nose and shoulder re-loft (P5) is delivered** (`NOSE_C20 = True`), after a second ruling. The run 2 attempts failed because No. 1's outer corners kept candidate 19's absolute head-on |y| (2.75 / 1.90): on the narrower skin those points slide 0.77 / 0.48 mm aft, which squeezed No. 2's top edge to 0.07 mm. The corners are now held at their side-photo stations, sill x 12.1095 and head x 13.5309, with |y| read from the c20 skin (2.30 / 1.53); the CK-reg gate checks the x error (0.0000, ≤ 0.02) and No. 2's top edge is 0.64 mm (≥ 0.5). The visor lip is now gated relative to the skin under the tip: droop −0.248 mm (−0.30 to −0.10); candidate 19's absolute lip height would be +0.125. The primary variant passed; no fallback was used.
+
+### Gates and controls (every control fails, as required)
+| Gate | Result | Control |
+|---|---|---|
+| GD-mesh | socket to groove 1.269, groove–groove 0.611, wing door to junction 0.771, skin dev 0.011, width 0.47 | doors at \|y\| 1.9–5.0: 0.268; 0.15 groove: width 0.15 |
+| GD-gcode | 48 witnesses, recess ≥ 0.185 | bead along each groove: 0.000 |
+| FN | spinner column 23 layers ×4, foot 1.06 mm²; face 0.974–0.983 on plane 3.14, anchored wall loops, bridges ≤ 5.0 | spinner layers deleted, free segment, second loop deleted: all fail |
+| RB-anchor (Trial A) | both ends of all 48 ribs overlap the lip+2.78 beads: inner ≥ 0.062, outer ≥ 0.070 (≥ 0.030, 96/96 on both rib planes) | inner foot clipped 0.12: all 48 ≤ −0.020; clipped 0.10: all 48 < 0; optional `--rb-baseline` run 2 G-code (no flare, session evidence only, 4 × 12 required): −0.053 to −0.019 |
+| RB-sep | cyclic cut at r 2.10: 12 clusters, 0 occupied gaps on 8/8 planes | ribs deleted: 0 clusters; filled annulus: 1 cluster, 12/12 gaps occupied |
+| CT | 16/16 tab-planes, width ≥ 0.610, connected 16/16 | plane-0.26 tab paths deleted 8/16; neck deleted 0/16 |
+| CR (Trial B) | mesh residual ≥ 0.699; G-code 32/32 voids, 48/48 solid, roof 32/32 | grooves filled: 0/32 |
+| PN | 6/6 holes r 0.989–1.000, roof 2.6, axial 0.2, engagement 2.4; wall 2.046 | Ø1.75 hole 0.839; 5.3 pin −0.1; 3.4-deep hole wall 1.307 |
+| NA | 20.95, steps 8.35 / 16.60, one component | c19 lines 16.35 / 9.45 / 13.70 |
+| TE | −0.01 / +0.14 / +0.20 / +0.06, tip chord 10.80 | c19 y80: 5.81 |
+| NO / NS | breadth dev 0.104, crown x4/x8 0.074, x ≥ 32 0.004; shoulders 5.408 / 3.505 | c19 breadth 1.280; no shoulder pull-in 6.071 / 4.285 |
+| CK-reg / NO.2 / lip | corners x error 0.0000 / 0.0000; No. 2 top 0.64; lip droop −0.248 | c19 \|y\| 2.75 / 1.90: off by 0.77 / 0.48 and No. 2 not four-sided; c19 lip +0.125 |
+| DH | 7.00° / 4.45°, cowl bottoms 3.58 / 5.88 | c19 4.27° / 1.47°; no datum 4.92 / 8.08 |
+| WF / MW | fairing change 0.023; walls 0.659 / 0.581 | top 15.0: 1.96; unshortened box 0.042 |
+| T2 / T2(d) / T4 | 0 bad rays; bore ≥ 0.661; nozzle ≥ 95.2% dark, ≤ 2.8% white; walls ≥ 0.513 | filled bore, through hole, stripped rim, no plug, dark inject: all fail |
+| TC (Trial C) | flat end annulus 1.974 mm² | no roll 2.895 |
+| DW | 10/10, edge 0.770 | +1.0 shift −0.213; deleted 0/10 |
+| S1–S9 | as candidate 19; Stand 13.28 g in slot 1; head-on 2.36%, 4.875 mm; CG 0.004 from the peg axis, tip 36.42° | Ø8.6 3.80% / 8.6 mm; Ø6 untapered; untrimmed neck; base b 40 tip 33.83° |
+| W1 | mesh 967.3; G-code 1268.8 / 1264.5 mm² | wing first layers deleted: 0 |
+| Grep | no live gear, fan, canoe or dowel metadata; one assert that no `Gear_*` group exists | — |
+
+### Trials
+- **A, fan ribs: accepted.** 12 swept ribs, 0.48 wide, anchored at the spinner and the cowl wall behind each fan face. *Run 2 (superseded):* on one engine first, then all four, 12/12 clusters on both rib planes and the fan face 98% dark, but the inner rib ends fell 0.019–0.053 mm short of the layer below. *Run 3 (current):* one bounded trial added a concealed spinner-root flare (r 1.08 over lip+2.78 to 2.84, under the rib planes) on all four engines in one plate 2 re-slice. It passed: every rib end overlaps by ≥ 0.062 inboard and ≥ 0.070 outboard, plate 2 −6 s against run 2, +0.00 g, 113 transitions, no supports.
+- **B, canoe relief: accepted.** A 0.5 mm U groove in the lower wing land outlines each canoe body. On one wing first, then both: residual ≥ 0.699 mm over the grooves, 32/32 open grooves, W1 1269 / 1265 mm², and all 8 outlines read in `belly-doors.png`.
+- **C, APU roll: accepted.** The nozzle's outer edge rolls back over r 0.90–1.06 from x 194.10: flat end annulus 1.974 mm² (≤ 2.05; flat 2.895), nozzle wall at x 194.24 0.513 (≥ 0.40), T2 G-code unchanged, T1 / T3 unchanged.
+- **Time.** *Run 2 (superseded):* trials A–C together added 76 s (56 828 → 56 904 s), well inside +5 min each. *Run 3 (current, with the narrower nose and the rib flare):* 56 728 s (15 h 45 m 28 s), 217.58 g; plate 2 stays at 113 transitions.
+
+### Cost
+| | c19 | c20 | Cap |
+|---|---:|---:|---:|
+| Transitions P1 / P2 / P3 | 278 / 126 / 0 | 246 / 113 / 0 | 281 / 141 / 0 |
+| Time | 17 h 18 m 45 s | 15 h 45 m 28 s | 17 h 45 m |
+| Filament | 240.67 g | 217.58 g | 251.05 g |
+| Stand | 13.28 g | 13.28 g | 18 g |
+
+`Boeing747-P2S.3mf` SHA-256: `82dc42fef3a3a5a9688251ffa40c9e9e08ef7bd8eb638937a00da163098ebfa4`.
+
+### Losses
+| Lost item | Count |
+|---|---|
+| Tyres | 18 |
+| Struts | 5 |
+| Gated gear features | 20 |
+| Hubs | 9 |
+| Taxi light | 1 |
+| Fan vanes | 48, replaced by 12 ribs per engine |
+| Canoe bodies | 8, replaced by relief outlines |
+| Dowel keys | 3, replaced by pins |
+
+### Disclosed residuals
+- Wing tip lower z 18.50 vs the p24 loaded tip 15.18–16.54.
+- Upper dihedral 4.45° vs ACAP 3.6–3.7°.
+- Outer quarter-chord sweep 40.1° (y18–82.9: 38.9°) vs 37.5°.
+- Tail upsweep 17.31° retained.
+- p48 crown +1.0–1.5 at x8–12. The glazing is photo-registered.
+- The spinner reaches the lip plane.
+- The narrow wing-tip extension is omitted; tip t/c ≈ 11%.
+- Gear doors are schematic, placed from the c19 gear stations.
+- The losses above.
+
+### Implementation notes (deviations from the ruling's wording)
+- **Stand pivot.** The narrower nose moved the aircraft CG 0.64 mm off the peg axis (S6); per the ruling's contingency the pivot moved 0.66 mm aft (x 97.09 → 97.75). CG offset is now 0.004 mm.
+- **Spinner partition.** The colour step between the alloy spinner and the dark face sits at lip+2.87, not 2.84: at 2.84 a sliver ring of cowl material was left, and at 2.86 it was coplanar with the rib bottoms. The slice planes are 2.78 and 2.90, so the G-code is unchanged.
+- **RB clip control (conductor decision under section R, stricter than run 3).** The control clips each inner foot by 0.120 mm and requires the **maximum** of all 48 inner overlaps ≤ −0.020; a 0.100 clip is kept as a sign-loss witness (all 48 < 0). The run 2 anchoring control is optional (`paths.py <out> --rb-baseline <run 2 dir>`): run 2 G-code is session evidence and is not shipped, and when given it must return 12 results for each of the 4 engines.
+- **Renders.** Workbench shadows are off: the shadow pass drew diagonal streaks on the nacelles, stand and belly that are not in the geometry.
+- **TC / T1.** The tail cone is gated to a Ø2.10 station; the final flat terminal face inside the rolled lip is Ø1.80.
+- **T2(d)** scores plane 0.10 on the mesh section eroded by the 0.15 mm elephant-foot inset, as every first-layer edge is inset; raw values are printed.
+- **FN.** The slicer lays the fan face as concentric wall loops plus a short bridge, not as one bridge field, so anchoring is proven by a chain of overlapping loops out from the cowl wall (control: second loop deleted); the spinner column is measured width-aware.
+- **CT** uses the deposited covered width across the tab (the slicer leaves a seam between the two wall beads) plus a ±0.35 mm connectivity band.
+- **GD-gcode** uses the lower side as the reference where one side lands on the stand-socket chamfer.
+- The c18 baseline directory for the optional `--float-baseline` W1 check was not available; W1 runs its in-run control (first layers deleted → 0) instead.
+
+### Final validation (run 3)
+All three reviewers measured run 3 independently from the exported STLs and the packed G-code.
+- **Claude Opus 5.5 (lead): ACCEPT.** Its measurements: nose within 2% of ACAP from x 3 to 23; shoulders 5.405 / 3.500; no kink from x 23 to 32; nacelles 21.00 mm; dihedral 7.00°; tip chord 10.83 mm.
+- **GPT-6.1 Sol: ACCEPT.** The filled-annulus control now fails. Nose breadths, shoulders and the cockpit pass, and the printed-foot tip angle is 36.39°.
+- **GPT-6.2 Sol: ACCEPT WITH FIXES.** All 96 rib ends overlap by 0.062–0.099 mm and the stand fit is 0.20 mm a side. Its fixes have since been applied, all to gates and docs: NO / NS now gate the live inputs, the clip control is stricter, and the documented path command runs as written. A rebuild gives all 79 STLs SHA-256-identical to the run 3 slice.
+
+### Physical checks still required
+The pin dry fit, spinner foot, fan face, canoe tabs, and every stand check in the README remain to be printed and tested.
+
+## Alternative: gear-down, keyed swan-neck stand, tail cone and APU exhaust (candidate 19, 60974d67)
+
+Candidate 19 is the gear-down version of the kit, kept at commit `60974d67`.
 
 The user asked, with screenshots of candidate 18:
 1. "the stand hides the part of the model when looking from the front, we need to redesign it, if there is no other otion we should go with the pole into the body design, the stand's leg should be curvy and elegant, lights and not over engineered";

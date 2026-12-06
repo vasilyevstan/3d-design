@@ -19,7 +19,7 @@ s.render.engine="BLENDER_WORKBENCH"
 s.render.image_settings.file_format="PNG"
 s.display.shading.light="STUDIO"
 s.display.shading.color_type="MATERIAL"
-s.display.shading.show_shadows=True
+s.display.shading.show_shadows=False
 s.display.shading.show_cavity=True
 s.display.shading.cavity_type="WORLD"
 s.display.shading.cavity_ridge_factor=.7
@@ -52,6 +52,13 @@ camera_data.type="ORTHO"
 camera_data.clip_end=1600
 stand=bpy.data.collections.get("Stand")
 geo=json.loads((out/"geometry.json").read_text())
+if stand and "--before" not in sys.argv:
+    # Render copy only (the STL is untouched): smooth white leg, sharp above 60 deg.
+    for ob in stand.objects:
+        ob.data.shade_smooth()
+        ob.data.set_sharp_from_angle(angle=math.radians(60))
+        mod=ob.modifiers.new("Weighted normals","WEIGHTED_NORMAL")
+        mod.keep_sharp=True
 info=geo.get("stand")
 # One parent carries every part between the level reference pose and the
 # 15 degree climb on the one-legged stand (base on the ground at z=0).
@@ -98,10 +105,12 @@ def shot(name,target,eye,width,aspect=(1200,820),up=None):
 
 pose(takeoff)
 centre,size=bounds()
-# c18 vs c19 comparison: one camera for both builds (c18 rendered with --before
+# c19 vs c20 comparison: one camera for both builds (c19 rendered with --before
 # from its own saved blend, after this run has written the cameras).
-compare={"front-low":[True,list(centre),(-1,-.25,-.18),max(size.y,size.z)*1.1,(1300,900)],
-         "tail-rear34":[False,(188,0,19),(1,-.8,.25),32,(1200,820)]}
+compare={"nose-plan":[False,(17.5,0,20),(0,0,1),40,(1200,820)],
+         "nacelle-side":[False,(102,-60.3,9),(0,-1,0),30,(1200,820)],
+         "outer-wing-plan":[False,(112,-62,15),(0,0,1),64,(1200,820)],
+         "front-dihedral":[False,(80,0,15),(-1,0,0),183,(1200,480)]}
 if "--before" in sys.argv:
     compare=json.loads((out/"before-after.json").read_text())
 (out/"before-after.json").write_text(json.dumps(compare))
@@ -135,22 +144,17 @@ if stand:
 shot("profile",(100,0,27),(0,-1,0),214,(1350,505))
 shot("plan",(100,0,12),(0,0,1),214,(1200,1020))
 shot("front",(80,0,25),(-1,0,0),183,(1300,520))
+# Nose plan x 0-35 with the ACAP half-breadth points (drawn by figures.py).
+shot("nose-plan",(17.5,0,20),(0,0,1),40,(1200,820))
+pts=[[x,sg*b,*[round(v,4) for v in world_to_camera_view(s,cam,Vector((x,sg*b,30)))[:2]]]
+     for x,b in geo.get("acap_half_breadth",[]) for sg in (-1,1)]
+(out/"nose-plan-points.json").write_text(json.dumps(pts))
+# Underside: engraved gear doors and the canoe tabs.
+shot("belly-doors",(100,0,5),(0,0,-1),214,(1300,1100))
 if "--draft" not in sys.argv:
     shot("flight-deck",(23,0,19),(-.78,-1.2,.43),65)
     shot("flight-deck-starboard",(28,0,24),(-.65,1,.2),45)
     shot("powerplants",(92,-43,12),(-1.0,-.8,-.25),79)
-    shot("running-gear",(85,-2,7),(-.44,-.8,-.39),73)
-    # Gear mechanism close-ups (figures.py joins the panels): the starboard
-    # body and wing legs from inboard, showing the torque-link scissor and its
-    # knee pin boss, then the nose leg from front-below with both steering lugs.
-    hidden=[col for col in s.collection.children if col.name.startswith("Gear_L_")]
-    for col in hidden:
-        col.hide_render=True
-    shot("gear-mechanism-body",(98.0,4.9,4.3),(.25,-.95,.05),10,(700,820))
-    shot("gear-mechanism-wing",(89.3,15.1,4.6),(-.15,-.97,-.05),11,(700,820))
-    for col in hidden:
-        col.hide_render=False
-    shot("gear-mechanism-nose",(21.9,0,5.2),(-.85,0,-.53),8,(820,820))
     # Tail cone: APU exhaust bore and the converging band ends (level, no stand).
     shot("tail-side",(188,0,19),(0,-1,0),32)
     shot("tail-rear34",(188,0,19),(1,-.8,.25),32)
@@ -237,7 +241,6 @@ if "--draft" not in sys.argv:
 
     c,z=bounds()
     photo("cover",takeoff.inverted()@c,(-1.18,-1.85,.42),max(z.x,z.z*1.6)*1.12,(1420,860))
-    photo("photo-gear",(92,-6,4),(-1.0,-1.25,-.32),44,ground=False)
     photo("photo-engine",(84,-34.2,10.5),(-1.0,-.55,-.12),34,ground=False)
     photo("photo-wing-underside",(105,-42,12),(-.35,-.55,-1.0),118,lens=60,ground=False)
     photo("photo-cabin",(62,-12,20),(-.22,-1.0,.08),68)
@@ -255,13 +258,9 @@ if "--draft" not in sys.argv:
         if n=="Stand":
             # Lowered clear below the belly, straight down off the peg.
             d=(0,0,-30)
-        elif n.startswith(("Wing_","Engine_","Gear_")):
-            sg=-1 if "_L" in n else 1 if "_R" in n else 0
-            d=(0,sg*(25 if not n.startswith("Gear_") else 14),-18 if not n.startswith("Wing_") else 0)
-            if n.endswith("_Fan"):
-                d=(-11,d[1],d[2])
-            elif n.endswith("_Canoes"):
-                d=(0,d[1],-7)
+        elif n.startswith(("Wing_","Engine_")):
+            sg=-1 if "_L" in n else 1
+            d=(0,sg*25,-18 if n.startswith("Engine_") else 0)
         elif n.startswith("Fuselage_"):
             d=(0,-6 if n.endswith("_L") else 6,5)
         else:
@@ -270,15 +269,13 @@ if "--draft" not in sys.argv:
             obj.location+=Vector(d)
         offsets[n]=Vector(d)
     if stand:
-        # The stand has its own pictures; it would hide the gear and engines here.
+        # The stand has its own pictures; it would hide the engines here.
         stand.hide_render=True
     shot("assembly",(95,0,8),(-1.05,-1.5,.87),260,(1360,960))
     labels=[]
-    for text,group,point in (("1  Fuselage and three loose keys","Fuselage_L",(47,-5,18)),
-                             ("2  Wing panel and flap-track canoes","Wing_L",(90,-39,15)),
-                             ("3  Engine, pylon and fan insert","Engine_L_Out",(98,-60,10)),
-                             ("4  Nose gear","Gear_Nose",(22,0,3)),
-                             ("5  Wing and body bogies","Gear_R_Body",(97,5,4))):
+    for text,group,point in (("1  Fuselage halves on three filament pins","Fuselage_L",(47,-5,18)),
+                             ("2  Wing panel with flap-track canoe tabs","Wing_L",(90,-39,15)),
+                             ("3  Engine and pylon, integral fan face","Engine_L_Out",(98,-60,10))):
         pos=world_to_camera_view(s,cam,Vector(point)+offsets[group])
         labels.append([text,round(pos.x*1360),round((1-pos.y)*960)])
     (out/"assembly-labels.json").write_text(json.dumps(labels))

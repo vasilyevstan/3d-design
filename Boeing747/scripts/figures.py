@@ -32,7 +32,7 @@ p=[xy(*q) for q in landmarks]
 d.line(p,fill="#58c5b5",width=2)
 for x,y in p:
     d.ellipse((x-3,y-3,x+3,y+3),outline="#d7f0e2",width=2)
-for x,label in ((21.94,"Nose gear"),(150.2,"Fin root")):
+for x,label in ((21.94,"Nose gear doors"),(150.2,"Fin root")):
     y=3.0 if x<50 else 24.9
     px,py=xy(x,y)
     d.line([(px,py),(px+11,py+25),(px+76,py+25)],fill="#efc68b",width=2)
@@ -71,10 +71,15 @@ def panels(name,parts):
         (views/f"{p}.png").unlink()
 
 
-if (views/"gear-mechanism-body.png").exists():
-    panels("gear-mechanism",(("gear-mechanism-body","Body gear: torque-link knee pin boss"),
-                             ("gear-mechanism-wing","Wing gear: torque-link knee pin boss"),
-                             ("gear-mechanism-nose","Nose leg: steering-collar lugs")))
+pts=views.parent/"nose-plan-points.json"
+if pts.exists():
+    im=Image.open(views/"nose-plan.png").convert("RGB")
+    d=ImageDraw.Draw(im)
+    for x,y,u,v in json.loads(pts.read_text()):
+        px,py=u*im.width,(1-v)*im.height
+        d.ellipse((px-5,py-5,px+5,py+5),outline="#58c5b5",width=3)
+    d.text((20,16),"Nose plan x 0-35: teal rings are the ACAP plan half-breadths (x 3-23)",font=font(20),fill="#f3f1e9")
+    im.save(views/"nose-plan.png")
 if (views/"stand-front-head.png").exists():
     panels("stand-front",(("stand-front-head","Head-on: the swan-neck leg behind the nose"),
                           ("stand-front-port","Front-low, port camera"),
@@ -82,6 +87,16 @@ if (views/"stand-front-head.png").exists():
 if (views/"tail-side.png").exists():
     panels("tail-cone",(("tail-side","Tail cone, side"),("tail-rear34","Rear three-quarter"),
                         ("tail-rear","APU exhaust bore"),("tail-below34","From below")))
-if (views/"before-front-low.png").exists():
-    panels("before-after",(("before-front-low","c18: cradle"),("after-front-low","c19: keyed peg, swan-neck leg"),
-                           ("before-tail-rear34","c18: tail cone"),("after-tail-rear34","c19: tail cone")))
+if (views/"before-nose-plan.png").exists():
+    rows=[]
+    for k,label in (("nose-plan","nose plan"),("nacelle-side","nacelle side"),("outer-wing-plan","outer wing plan"),
+                    ("front-dihedral","front, dihedral")):
+        panels(f"row-{k}",((f"before-{k}",f"c19: {label}"),(f"after-{k}",f"c20: {label}")))
+        rows.append(Image.open(views/f"row-{k}.png"))
+        (views/f"row-{k}.png").unlink()
+    fig=Image.new("RGB",(max(r.width for r in rows),sum(r.height for r in rows)+6*(len(rows)-1)),"#263342")
+    y=0
+    for r in rows:
+        fig.paste(r,(0,y))
+        y+=r.height+6
+    fig.save(views/"before-after.png")

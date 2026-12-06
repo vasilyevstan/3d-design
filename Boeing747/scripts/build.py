@@ -16,7 +16,6 @@ if not bpy.app.background:
 args = sys.argv[sys.argv.index("--") + 1:]
 out = Path(args[0]).resolve()
 draft = "--draft" in args[1:]
-nose_lugs = "--no-nose-lugs" not in args[1:]
 out.mkdir(parents=True, exist_ok=True)
 (out / "stl").mkdir(exist_ok=True)
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -124,9 +123,15 @@ def surface_at(nodes, x, column):
 
 # x is aft from the radome, y is starboard, z is up from the tire contact plane.
 # x, half breadth, lower contour, main crown, extra narrow upper-deck crown.
-stations = [(0,.12,15.95,16.18,0),(.5,1.55,14.95,17.4,0),(2,3.35,13.3,18.9,0),
+# c20: forward nose half-breadths from the ACAP plan (x 0.5-23); x >= 32 unchanged.
+c19_nose = [(0,.12,15.95,16.18,0),(.5,1.55,14.95,17.4,0),(2,3.35,13.3,18.9,0),
             (5,5.25,11.8,20.7,.1),(10,6.85,10.0,22.0,1.35),(16,7.9,8.75,23.1,3.15),
-            (23,8.65,7.8,24.2,3.30),(32,9.05,7.15,24.65,3.00),(46,9.1985,6.55,24.8,2.25),
+            (23,8.65,7.8,24.2,3.30)]
+c20_nose = [(0,.12,15.95,16.18,0),(.5,1.15,14.95,17.4,0),(2,2.55,13.3,18.0,0),
+            (5,4.05,11.8,19.5,.1),(10,5.95,10.0,22.0,1.35),(16,7.15,8.75,23.1,3.15),
+            (23,8.25,7.8,24.2,3.30)]
+NOSE_C20 = True
+stations = (c20_nose if NOSE_C20 else c19_nose)+[(32,9.05,7.15,24.65,3.00),(46,9.1985,6.55,24.8,2.25),
             (54,9.1985,6.25,24.8,1.60),(62,9.1985,6.05,24.8,.80),(69,9.1985,6,24.8,0),
             (121,9.1985,6,24.8,0),(139,9.05,6.8,24.8,0),(153,8.2,8.55,24.6,0),
             (169,5.85,11.8,24.15,0),(183,2.95,15.15,23.1,0),(191,1.45,17.8,21.3,0),
@@ -134,7 +139,7 @@ stations = [(0,.12,15.95,16.18,0),(.5,1.55,14.95,17.4,0),(2,3.35,13.3,18.9,0),
 
 
 def cone_check(nodes):
-    # Gate T1: the cone runs straight from x 185 to a round 1.7 mm end face and the
+    # Gate T1: the cone runs straight from x 185 to a round 2.10 mm end face and the
     # crown stays 0.3 above the fin datum (z 20.0) where the fin root sits.
     prof = lambda x: [surface_at(nodes, x, c) for c in (1,2,3)]
     A, B = prof(185), prof(194.25)
@@ -159,6 +164,84 @@ assert not cone_ok(stations[:-2]+[(191,1.45,17.8,20.2,0),stations[-1]]), "T1 bur
 # (r1 side photo, Boeing D6-58326 A-H). Hump weight sin^HUMP_N: 1.5 gives the
 # round head-on dome of the film still; keel and breadth are unchanged.
 HUMP_N = 1.5
+# Shoulder law (c20): the upper nose shoulders pull in towards the crown at x 9-25
+# (ACAP B37 front view) while the belt breadth and the keel stay on the stations.
+K_SH = .76 if NOSE_C20 else 0.
+SH_X0 = 9
+
+
+def smooth(t):
+    t = min(1., max(0., t))
+    return 3*t*t-2*t**3
+
+
+def wgt(x):
+    if x <= SH_X0 or x >= 25:
+        return 0.
+    return smooth((x-SH_X0)/(15.8-SH_X0)) if x < 15.8 else 1. if x <= 16 else smooth((25-x)/9)
+
+
+def m_sh(x, s, k=None):
+    k = K_SH if k is None else k
+    return 1-k*wgt(x)*(.623*s*s-.389*s**4) if s > 0 else 1.
+
+
+def dm_sh(x, s, k=None):
+    k = K_SH if k is None else k
+    return -k*wgt(x)*(1.246*s-1.556*s**3) if s > 0 else 0.
+
+
+assert all(math.sqrt(1-(i/100)**2)*m_sh(x,i/100) > math.sqrt(1-((i+1)/100)**2)*m_sh(x,(i+1)/100)
+           for x in (9+.5*j for j in range(33)) for i in range(100)), "shoulder law not monotonic"
+
+
+ACAP_HB = {3:3.07,5:3.97,7:4.94,9:5.55,11:6.21,13:6.62,15:6.94,19:7.73,23:8.23}
+
+
+def nose_gate(st):
+    # Gate NO: ACAP plan half-breadths, crown+hump and unchanged columns aft of x 32.
+    T = ACAP_HB
+    old = c19_nose+stations[7:]
+    breadth = max(abs(surface_at(st,x,1)-t) for x,t in T.items())
+    top = lambda n,x: surface_at(n,x,3)+surface_at(n,x,4)
+    tops = max(abs(top(st,4)-19.11), abs(top(st,8)-21.98))
+    mid = max(abs(top(st,10+.5*i)-top(old,10+.5*i)) for i in range(13))
+    aft = max(abs(surface_at(st,x,c)-surface_at(old,x,c)) for x in range(32,195) for c in (1,2,3,4))
+    return breadth, tops, mid, aft
+
+
+def shoulder_gate(k):
+    # Gate NS: half-width at belt+5 / belt+8 at x 16 (z inverted on the section).
+    w, lo, cr, hu = [surface_at(stations,16,c) for c in (1,2,3,4)]
+    out = []
+    for dz in (5,8):
+        a, b = 0., 1.
+        for _ in range(60):
+            s = (a+b)/2
+            a, b = (s, b) if (lo+cr)/2+(cr-lo)/2*s+hu*s**HUMP_N < (lo+cr)/2+dz else (a, s)
+        out.append(w*math.sqrt(1-s*s)*m_sh(16,s,k))
+    return out
+
+
+_no, _no19 = nose_gate(stations), nose_gate(c19_nose+stations[7:])
+print("NO: breadth dev %.3f, x4/x8 top dev %.3f, x10-16 top vs c19 %.3f, x>=32 %.4f (control c19 breadth dev %.3f)"%(_no+_no19[:1]))
+assert _no[0] <= .3 and _no[1] <= .4 and _no[2] <= .06 and _no[3] <= .01, _no
+assert _no19[0]-.3 >= .9, _no19
+_ns, _ns0 = shoulder_gate(K_SH), shoulder_gate(0)
+print("NS: x16 belt+5 %.3f belt+8 %.3f (target 5.468/3.428 +-0.35; control K_SH 0 %.3f / %.3f)"%(*_ns,*_ns0))
+assert abs(_ns[0]-5.468) <= .35 and abs(_ns[1]-3.428) <= .35, _ns
+assert abs(_ns0[0]-5.468) > .35 or abs(_ns0[1]-3.428) > .35, _ns0
+_no_ok = lambda r: r[0] <= .3 and r[1] <= .4 and r[2] <= .06 and r[3] <= .01
+_ns_ok = lambda r: abs(r[0]-5.468) <= .35 and abs(r[1]-3.428) <= .35
+_live = stations[:]
+stations[:7] = c19_nose
+_mno = nose_gate(stations)
+stations[:] = _live
+_k, K_SH = K_SH, 0.
+_mns = shoulder_gate(K_SH)
+K_SH = _k
+assert _no_ok(_no) and _ns_ok(_ns) and not _no_ok(_mno) and not _ns_ok(_mns), (_mno, _mns)
+print("NEGATIVE CONTROL OK: live stations mutated to c19 make NO fail (breadth dev %.3f > 0.3); live K_SH mutated to 0 makes NS fail (%.3f / %.3f)"%(_mno[0],*_mns))
 
 
 TIP_X = 2.0
@@ -196,7 +279,7 @@ def profile(x):
 
 def section(x):
     w, bottom, crown, hump = profile(x)
-    return [(x, w*math.cos(a), (bottom+crown)/2+(crown-bottom)/2*math.sin(a)+hump*max(0,math.sin(a))**HUMP_N)
+    return [(x, w*math.cos(a)*m_sh(x,math.sin(a)), (bottom+crown)/2+(crown-bottom)/2*math.sin(a)+hump*max(0,math.sin(a))**HUMP_N)
             for a in (math.tau*j/72 for j in range(72))]
 
 
@@ -338,10 +421,29 @@ def tip_metrics():
 _dev,_turn=tip_metrics()
 print(f"TIP: dome R plan {TIP_W(.01)**2/.02:.2f} profile {TIP_H(.01)**2/.02:.2f}; rings to x6 "
       f"{sum(x<=6 for x in xs)}; max chord deviation x0-6 {_dev:.4f}; max meridian turn {_turn:.1f} deg")
-wing_data = [(0,44.5,110,10.7,6.2),(9,58,103,11.2,5.4),(18,66,100.8,11.85,4.6),
-             (34.247,80.5,105,13.0,3.65),(43,88.4,110.2,13.62,3.1),
-             (60.286,103.5,121.8,14.84,2.45),(82.9,124.4,142,16.44,1.35),
-             (84.401,126.6,146.7,16.55,1.18)]
+# c20: 7 degree lower-surface dihedral on a datum 1.50 lower (ACAP front view),
+# outer trailing edge and tip chord from the ACAP plan.
+K_DH = math.tan(math.radians(7))
+wbase = lambda y: 10.35+(y-18)*K_DH
+c19_wing = [(0,44.5,110,10.7,6.2),(9,58,103,11.2,5.4),(18,66,100.8,11.85,4.6),
+            (34.247,80.5,105,13.0,3.65),(43,88.4,110.2,13.62,3.1),
+            (60.286,103.5,121.8,14.84,2.45),(82.9,124.4,142,16.44,1.35),
+            (84.401,126.6,146.7,16.55,1.18)]
+wing_data = [(y,le,te,wbase(y),th) for y,le,te,_,th in c19_wing[:6]]+ \
+            [(82.9,124.4,135.4,wbase(82.9),1.35),(84.401,126.6,137.4,wbase(84.401),1.18)]
+
+
+def te_at(rows,y):
+    a,b=next((a,b) for a,b in zip(rows,rows[1:]) if a[0]<=y<=b[0])
+    return a[2]+(y-a[0])/(b[0]-a[0])*(b[2]-a[2])
+
+
+# Gate TE: outer trailing edge at y 66/70/75/80 and the tip chord.
+_te=[te_at(wing_data,y)-t for y,t in ((66,125.25),(70,127.5),(75,130.45),(80,133.6))]
+print("TE: dev %s mm, tip chord %.2f (control c19 y80 dev %.2f)"%(
+    " ".join(f"{d:+.2f}" for d in _te),wing_data[-1][2]-wing_data[-1][1],te_at(c19_wing,80)-133.6))
+assert max(map(abs,_te))<=.6 and 10.5<=wing_data[-1][2]-wing_data[-1][1]<=12.5
+assert te_at(c19_wing,80)-133.6-.6>=5.0
 tail_data = [(0,156,185,20.5,3.9),(5.5,166,187.7,21.1,3.2),
              (29.9,190.5,199.9,23.8,1.25),(31.3745,192.1,200,23.96,1.08)]
 fin_rows = [(20,142,191,0,4.4),(24.5,148.5,189.8,0,4.1),(26.5,154.1,189.0,0,3.85),
@@ -353,11 +455,46 @@ paint_form=loft("Fuselage paint envelope",
                  for x,w in [(-2,1.0)]+[(s[0],max(s[1]+.32,2.35 if s[0]>160 else 0)) for s in stations]+[(202,2.35)]])
 fairing_stations=[(52,.4,10.6),(59,5.8,8.4),(70,10.15,5.9),(82,11.1,5.3),
                   (98,11.35,5.4),(108,10.55,5.8),(119,8.2,7.1),(131,3.6,9.3),(138,.4,10.6)]
+# Fairing crown lowered with the wing datum so it keeps the c19 relation to the root.
+FAIR_TOP=12.3
+
+
+def fair_protrusion(root,top,x):
+    # Highest fairing-ellipse point above the root upper surface at station x,
+    # outside the cabin section (gate WF).
+    w,bot=[surface_at(fairing_stations,x,k) for k in (1,2)]
+    c,h=(bot+top)/2,(top-bot)/2
+    fw,fb,fc,_=profile(x)
+    best=-9e9
+    for k in range(1,200):
+        y=8.4+k*.05
+        if y>=w:
+            break
+        zf=c+h*math.sqrt(1-(y/w)**2)
+        q=(zf-(fb+fc)/2)/((fc-fb)/2)
+        if y<=fw*math.sqrt(max(0,1-q*q)):
+            continue
+        a,b=next(((a,b) for a,b in zip(root,root[1:]) if a[0]<=y<=b[0]),(None,None))
+        if a is None:
+            continue
+        t=(y-a[0])/(b[0]-a[0])
+        le,te,base,th=[a[i]+t*(b[i]-a[i]) for i in (1,2,3,4)]
+        f=(x-le)/(te-le)
+        if 0<=f<=1:
+            best=max(best,zf-base-lerp(UPPER,f)*th)
+    return best
+
+
+def root_rows(rows,r0,r9):
+    w13=[rows[1][i]+4/9*(rows[2][i]-rows[1][i]) for i in range(5)]
+    return [r0,r9,tuple(w13),rows[2]]
+
+
 rings=[]
 for i in range(73):
     x=52+86*i/72
     w,bot=[surface_at(fairing_stations,x,k) for k in (1,2)]
-    rings.append([(x,w*math.cos(a),(bot+15.0)/2+(15.0-bot)/2*math.sin(a))
+    rings.append([(x,w*math.cos(a),(bot+FAIR_TOP)/2+(FAIR_TOP-bot)/2*math.sin(a))
                   for a in (math.tau*j/48 for j in range(48))])
 union(body,loft("Wing body fairing",rings))
 def wing_at(y,k):
@@ -378,14 +515,34 @@ wing_breaks=[[(19,.73),(42,.73)],[(43,.73),(59,.73)],[(61,.73),(80.5,.73)],
              [(20,.60),(32,.60)],[(42,.60),(58,.60)]]
 wing_breaks+=[[(y,.73),(y,.95)] for y in (34.5,40,60)]
 wing_breaks+=[[(y,.60),(y,.73)] for y in (22,26,30,44,48,52,56)]
-# Flap-track canoes (centre |y|, length, width, depth); 3 mm of each runs aft
-# of the trailing edge. They print flat-top down and key into shallow pockets.
+# Flap-track canoes (centre |y|, length, width, depth): integral tabs since c20.
 canoe_specs=[(19.3,12,2.1,1.7),(27,11.5,2.0,1.6),(43,10,1.9,1.45),(54.5,9,1.75,1.3)]
 # The wing box passes under the cabin floor: the root meets the body side at
 # z 15, below the window row, so the windows run on over the wing as on the
 # aircraft. Outboard of y 13 (wing tongue, gear seat) the rows are unchanged.
-root_data=[(0,44.5,110,10.7,4.3),(9,58,103,11.1,3.9),(13,*[wing_at(13,k) for k in (1,2,3,4)]),wing_data[2]]
+root_data=[(0,44.5,110,wbase(0),4.3),(9,58,103,wbase(9)-.1,3.9),(13,*[wing_at(13,k) for k in (1,2,3,4)]),wing_data[2]]
+_r19=root_rows(c19_wing,(0,44.5,110,10.7,4.3),(9,58,103,11.1,3.9))
+_wf=[(x,fair_protrusion(root_data,FAIR_TOP,x)-fair_protrusion(_r19,15.0,x),
+      fair_protrusion(root_data,15.0,x)-fair_protrusion(_r19,15.0,x)) for x in range(88,104)]
+print("WF: fairing-over-root change vs c19 x88-103 max |d| %.3f (control top 15.0 max %.2f at x96 %.2f)"%(
+    max(abs(d) for _,d,_ in _wf),max(c for _,_,c in _wf),dict((x,c) for x,_,c in _wf)[96]))
+assert max(abs(d) for _,d,_ in _wf)<=.15 and dict((x,c) for x,_,c in _wf)[96]-.15>=1.5, _wf
 members = {}
+engine_axes,canoe_tabs,fan_ribs={},{},[]
+canoe_x={19.3:(92.54,98.64),27:(95.03,100.63),43:(103.60,107.70),54.5:(112.32,115.42)}
+
+
+def relief_path(xa,xb,step=.25):
+    # Centreline (x, span offset, in-plane normal) of the U groove: two legs at
+    # +-0.50 from xb forward to xa+0.50, closed by a semicircle r 0.50.
+    pts=[]
+    n=math.ceil((xb-xa-.5)/step)
+    pts+=[(xb-(xb-xa-.5)*i/n,-.5,(0,-1)) for i in range(n)]
+    for i in range(13):
+        a=math.radians(-90-180*i/12)
+        pts.append((xa+.5+.5*math.cos(a),.5*math.sin(a),(math.cos(a),math.sin(a))))
+    pts+=[(xa+.5+(xb-xa-.5)*i/n,.5,(0,1)) for i in range(1,n+1)]
+    return pts
 for sign, side in ((-1,"L"),(1,"R")):
     data = [(y*sign,x,e,z,t) for y,x,e,z,t in wing_data]
     union(body,foil("Root fairing",[(y*sign,x,e,z,t) for y,x,e,z,t in root_data]))
@@ -397,44 +554,43 @@ for sign, side in ((-1,"L"),(1,"R")):
             boolean(wing,shells("Control surface break",
                                 [(groove_rings(list(pts),[Vector((0,0,1))]*len(pts),list(ds),
                                                log=("Control surface break","Wing_"+side)),False)]),'DIFFERENCE')
-    dihedral=math.atan(.0708)
+    # Flap-track canoe tabs: flat on the lower land (the bed), 3 mm aft of the TE.
+    dihedral=math.atan(K_DH)
     e_span=Vector((0,sign*math.cos(dihedral),math.sin(dihedral)))
     e_n=Vector((0,-sign*math.sin(dihedral),math.cos(dihedral)))
-    canoes,probes=[],[]
     for yc,L,W,D in canoe_specs:
         origin=Vector((0,sign*yc,wing_at(yc,3)))
-        x_start=wing_at(yc,2)-(L-3)
-        P=lambda x,s,n,o=origin:Vector((x,0,0))+o+e_span*s+e_n*n
-        cst=[]
-        for i in range(24):
-            t=i/23
-            s=math.sin(math.pi*t**1.6)
-            # Full-bodied fairing: >=70% of peak width over the middle half.
-            cst.append((x_start+L*t,W*max(.12,s**.3),D*max(.1,s**.65)))
-        canoes.append([[P(x,-w/2,.24),P(x,w/2,.24)]+[P(x,w/2*math.cos(q),-d*math.sin(q))
-                        for q in (math.pi*k/12 for k in range(13))] for x,w,d in cst])
-        ends=[(cst[0][0]-.2,cst[0][1])]+[(x,w) for x,w,_ in cst]+[(cst[-1][0]+.2,cst[-1][1])]
-        boolean(wing,loft("Canoe pocket",[[P(x,-w/2-.2,-.5),P(x,w/2+.2,-.5),P(x,w/2+.2,.24),P(x,-w/2-.2,.24)]
-                                            for x,w in ends]),'DIFFERENCE')
-        for t in (.3,.5,.7):
-            x,w,_=cst[round(t*23)]
-            probes.extend(list(P(x,u*(w/2+.16),.12)) for u in (-1,1))
-        if yc==27:
-            center=list(P(x_start+.65*L,0,.12))
-    add(f"Wing_{side}_Canoes",shells("Flap track canoes",[(r,False) for r in canoes]),3,"Flap track canoe")
-    joints.append(dict(part=f"Wing_{side}_Canoes",host="Wing_"+side,axis=[round(c,6) for c in -e_n],travel=1.5,
-                       key=[1.6,1.6],opening=[2.0,2.0],depth=.24,engage=.24,floor_stop=True,
-                       center=center,probes=probes,slice_axis="y"))
+        te=wing_at(yc,2)
+        P=lambda x,s,n,o=origin:tuple(Vector((x,0,0))+o+e_span*s+e_n*n)
+        canoe_tabs.setdefault("Wing_"+side,[]).append(dict(yc=yc,W=W,te=te,origin=list(origin),
+                                                           e_span=list(e_span),e_n=list(e_n)))
+        union(wing,loft("Canoe tab",[[P(x,-hw,0),P(x,hw,0),P(x,hw,h),P(x,-hw,h)]
+                                      for x,hw,h in ((te-1,.45*W,.6),(te,.45*W,.6),(te+3,.32,.36))]))
+        # Canoe body relief: a U groove in the lower land around each tab.
+        xa,xb=canoe_x[yc]
+        canoe_tabs["Wing_"+side][-1].update(xa=xa,xb=xb)
+        boolean(wing,loft("Canoe relief",[[P(x+mx*d,v+mv*d,n) for d,n in ((-.25,-.3),(.25,-.3),(.25,.22),(-.25,.22))]
+                                          for x,v,(mx,mv) in relief_path(xa,xb)]),'DIFFERENCE')
+    # Gate CR-mesh: wing left over each groove (to the upper skin and its grooves) >= 0.60.
+    wt_=BVHTree.FromPolygons([v.co.copy() for v in wing.data.vertices],[tuple(q.vertices) for q in wing.data.polygons])
+    res=[]
+    for tab in canoe_tabs["Wing_"+side]:
+        o=Vector(tab["origin"])
+        for x,v,_ in relief_path(tab["xa"],tab["xb"]):
+            hit=wt_.ray_cast(Vector((x,0,0))+o+e_span*v+e_n*.23,e_n)
+            res.append(hit[3]+.01 if hit[0] else 0)
+    print(f"CR-mesh Wing_{side}: residual over the canoe grooves {min(res):.3f} (>=0.60), {len(res)} samples")
+    assert min(res)>=.6, min(res)
     wing_group = "Wing_"+side
     # A straight shoulder fits on the planar break in the inner wing.
     yl,yh=sorted((sign*13.8,sign*18.15))
-    key=box("wing tongue",73.6,85.6,yl,yh,12.85,14.65)
+    key=box("wing tongue",73.6,82.1,yl,yh,11.20,13.00)
     union(wing,key)
     yl,yh=sorted((sign*13.45,sign*18.5))
-    boolean(body,box("wing mortise",73.38,85.82,yl,yh,12.63,14.87),'DIFFERENCE')
+    boolean(body,box("wing mortise",73.38,82.32,yl,yh,10.98,13.22),'DIFFERENCE')
     joints.append(dict(part=wing_group, host="Fuselage_"+side, axis=[0,sign,0], travel=5,
-                       key=[12,1.8], opening=[12.44,2.24], depth=4.55, engage=4.2,
-                       center=[79.6,sign*16,13.75]))
+                       key=[8.5,1.8], opening=[8.94,2.24], depth=4.55, engage=4.2,
+                       center=[77.85,sign*16,12.10]))
     members[wing_group]=wing
     # Tailplanes and fin share the fuselage color volumes, removing three tiny glue joints.
     union(body,foil("Horizontal stabilizer",[(s*sign,x,e,z,t) for s,x,e,z,t in tail_data]))
@@ -531,16 +687,70 @@ def rounded_section(x,y,hw,zlo,zhi):
     return pts
 
 
-# JT9D-7 outer lines (distance aft of the lip, radius): rounded inlet lip with a
-# flat annulus for bed adhesion, fan cowl, fan-nozzle step, tapering core cowl,
-# primary-nozzle step and exhaust plug. The first ring caps the fan-seat floor,
-# 3.4 mm deep so the fan face sits in the shadow of the intake.
-cowl_line=[(0,3.06),(.1,3.22),(.8,3.42),(2.2,3.53),(4.4,3.57),(6.0,3.55),(7.4,3.5),
-           (8.4,3.42),(9.0,3.32),(9.6,3.18)]
-core_line=[(9.6,2.56),(10.6,2.5),(11.6,2.42),(12.6,2.3),(13.6,2.14)]
-nacelle_line=[(3.4,2.68),(.38,2.70),(.1,2.74),(0,2.84)]+cowl_line+core_line+ \
-             [(13.6,1.5),(14.2,1.35),(15.0,1.08),(15.8,.72),(16.4,.32)]
+# JT9D-7 outer lines (distance aft of the lip, radius), 21.0 mm lip to plug tip
+# (ACAP ruler): rounded inlet lip with a flat annulus for bed adhesion, fan
+# cowl, fan-nozzle step at 8.5, tapering core cowl, primary-nozzle step at 16.5
+# and exhaust plug. The first ring is the integral fan face 2.86 mm deep.
+cowl_line=[(0,3.06),(.1,3.22),(.8,3.42),(2.2,3.53),(4.4,3.57),(5.6,3.55),(6.8,3.50),
+           (7.6,3.42),(8.1,3.31),(8.5,3.18)]
+core_line=[(8.5,2.56),(10.5,2.50),(12.5,2.40),(14.5,2.25),(16.5,2.05)]
+nacelle_line=[(2.86,2.68),(.38,2.70),(.1,2.74),(0,2.84)]+cowl_line+core_line+ \
+             [(16.5,1.45),(17.6,1.2),(18.8,.85),(20.0,.45),(21.0,.2)]
+c19_nacelle=[(3.4,2.68),(.38,2.70),(.1,2.74),(0,2.84),(0,3.06),(.1,3.22),(.8,3.42),(2.2,3.53),(4.4,3.57),
+             (6.0,3.55),(7.4,3.5),(8.4,3.42),(9.0,3.32),(9.6,3.18),(9.6,2.56),(10.6,2.5),(11.6,2.42),
+             (12.6,2.3),(13.6,2.14),(13.6,1.5),(14.2,1.35),(15.0,1.08),(15.8,.72),(16.4,.32)]
+
+
+def nacelle_steps(objs,y,z,lip):
+    # Gate NA: silhouette opposite the pylon (lowest skin under the axis): tip
+    # length and the cowl and core/plug radius steps (largest drop over 0.3 mm).
+    ts=[tree(o) for o in objs]
+    prof=[]
+    for i in range(int(23/.05)):
+        xx=lip-.5+.05*i
+        hs=[h for h in (t.ray_cast(Vector((xx,y,z-10)),Vector((0,0,1)))[0] for t in ts) if h and h.z<z]
+        prof.append((xx-lip,z-min(h.z for h in hs) if hs else 0.))
+    tip=max(a for a,r in prof if r>.05)
+    steps=sorted(((prof[i][1]-prof[i+6][1],prof[i][0]+.15) for i in range(len(prof)-6) if prof[i][0]>4),reverse=True)
+    big=[steps[0][1]]+[next(x for d,x in steps if abs(x-steps[0][1])>3)]
+    return tip,*sorted(big)
 fairing_c18={}
+
+
+def islands(objs):
+    # Connected components of a group's colour bodies (each body one shell);
+    # bodies touch where a vertex of one lies on the other's surface.
+    shells_=sum(loose_parts(o) for o in objs)
+    ts=[tree(o) for o in objs]
+    link=lambda i,j:any(ts[j].find_nearest(v.co,1e-3)[0] is not None for v in objs[i].data.vertices)
+    comp=list(range(len(objs)))
+    for i in range(len(objs)):
+        for j in range(i+1,len(objs)):
+            if comp[i]!=comp[j] and link(i,j):
+                a,b=comp[j],comp[i]
+                comp=[b if c==a else c for c in comp]
+    return len(set(comp))+shells_-len(objs)
+
+
+def loose_parts(obj):
+    bm=bmesh.new()
+    bm.from_mesh(obj.data)
+    seen,n=set(),0
+    for v in bm.verts:
+        if v.index in seen:
+            continue
+        n+=1
+        stack=[v]
+        seen.add(v.index)
+        while stack:
+            u=stack.pop()
+            for e in u.link_edges:
+                w=e.other_vert(u)
+                if w.index not in seen:
+                    seen.add(w.index)
+                    stack.append(w)
+    bm.free()
+    return n
 
 
 def land_area(obj,rot):
@@ -553,7 +763,7 @@ def land_area(obj,rot):
 
 for sign, side in ((-1,"L"),(1,"R")):
     wing=members["Wing_"+side]
-    for label, y, lip, z, bottom in (("In",34.247,67.1,7.65,13.0),("Out",60.286,91.7,9.45,14.84)):
+    for label, y, lip, z, bottom in (("In",34.247,67.1,7.15,wbase(34.247)),("Out",60.286,91.7,9.45,wbase(60.286))):
         y*=sign
         keyx = (92.4 if label=="In" else 113.2)
         x0,x1=lip+3.8,keyx+2.55
@@ -570,7 +780,7 @@ for sign, side in ((-1,"L"),(1,"R")):
             # lower land so the wing's land stays its lowest print face (W1).
             b0,rows,c18_rows=bottom,[],[]
             wt0=tree(wing)
-            k=math.tan(math.radians(4.04))
+            k=K_DH
             hw_at=lambda xx:pylon_hw(xx)+.57 if xx<=x1 else \
                 pylon_hw(x1)+.57+(.6-pylon_hw(x1)-.57)*(xx-x1)/(keyx+4.8-x1)
             zlo_at=lambda xx:b0-.66+1.06*max(0,(keyx-3.1-xx)/1.9,(xx-keyx-3.1)/1.7)
@@ -586,19 +796,34 @@ for sign, side in ((-1,"L"),(1,"R")):
                 v.co.z+=(abs(v.co.y)-60.286)*k
             bottom-=.65
         top=bottom+.18
-        nac=radial("Nacelle",y,z,[(lip+t,r) for t,r in nacelle_line])
+        nac=radial("Nacelle",y,z,[(lip+t,r) for t,r in [(3.12,2.68)]+nacelle_line[1:]])
+        # A concealed 0.1 mm hub flare at t 2.62-2.84 lands the ribs' inner feet.
+        union(nac,radial("Spinner",y,z,[(lip,.60),(lip+1,.65),(lip+2,.80),(lip+2.62,.94),(lip+2.78,1.08),(lip+2.84,1.08),
+                                        (lip+2.86,.98),(lip+2.98,.98),(lip+3.24,.98)]))
+        # 12 swept fan ribs 0.48 wide across the open annulus behind the face.
+        for i in range(12):
+            rings=[]
+            for r in (.8,1.2,1.6,2.0,2.4,2.85):
+                a=math.radians(i*30+6*(r-1.05)/1.35)
+                c,tn=Vector((0,math.cos(a),math.sin(a))),Vector((0,-math.sin(a),math.cos(a)))
+                rings.append([tuple(Vector((lip+t,y,z))+c*r+tn*d) for t,d in
+                              ((2.86,-.24),(3.12,-.24),(3.12,.24),(2.86,.24))])
+            union(nac,loft("Fan rib",rings))
+        fan_ribs.append(f"Engine_{side}_{label}")
         ring=radial("Reverser seam",y,z,[(lip+6.06,3.9),(lip+6.54,3.9)])
         boolean(ring,radial("Seam floor",y,z,[(lip+6.0,3.24),(lip+6.6,3.24)]),'DIFFERENCE')
         boolean(nac,ring,'DIFFERENCE')
-        trims=[(partition(nac,radial("Inlet lip",y,z,[(lip-.3,3.6),(lip+.75,3.6)])),3,"Inlet lip"),
-               (partition(nac,radial("Fan exit",y,z,[(lip+9.3,3.0),(lip+9.62,3.0),(lip+9.62,2.62),
-                                                      (lip+10.1,2.62)])),4,"Fan exhaust"),
-               (None,4,"Primary nozzle"),(None,3,"Core cowl and plug")]
-        nozzle=radial("Nozzle ring",y,z,[(lip+13.2,1.85),(lip+13.8,1.85)])
-        boolean(nozzle,radial("Nozzle bore",y,z,[(lip+13.1,1.2),(lip+13.9,1.2)]),'DIFFERENCE')
-        trims[2]=(partition(nac,nozzle),4,"Primary nozzle")
-        trims[3]=(partition(nac,radial("Core",y,z,[(lip+10.05,2.7),(lip+13.72,2.7),
-                                                   (lip+13.72,1.6),(lip+16.6,1.6)])),3,"Core cowl and plug")
+        trims=[(partition(nac,radial("Spinner",y,z,[(lip-.1,1.12),(lip+2.87,1.12),(lip+2.87,1.0),(lip+3.12,1.0)])),3,"Spinner"),
+               (partition(nac,radial("Fan face",y,z,[(lip+2.86,2.75),(lip+3.4,2.75)])),4,"Fan face")]
+        trims+=[(partition(nac,radial("Inlet lip",y,z,[(lip-.3,3.6),(lip+.75,3.6)])),3,"Inlet lip"),
+                (partition(nac,radial("Fan exit",y,z,[(lip+8.2,3.0),(lip+8.52,3.0),(lip+8.52,2.62),
+                                                       (lip+9.0,2.62)])),4,"Fan exhaust"),
+                (None,4,"Primary nozzle"),(None,3,"Core cowl and plug")]
+        nozzle=radial("Nozzle ring",y,z,[(lip+16.1,1.78),(lip+16.7,1.78)])
+        boolean(nozzle,radial("Nozzle bore",y,z,[(lip+16.0,1.15),(lip+16.8,1.15)]),'DIFFERENCE')
+        trims[4]=(partition(nac,nozzle),4,"Primary nozzle")
+        trims[5]=(partition(nac,radial("Core",y,z,[(lip+8.95,2.7),(lip+16.62,2.7),
+                                                   (lip+16.62,1.6),(lip+21.2,1.6)])),3,"Core cowl and plug")
         # Rounded pylon: rises from the cowl to the leading edge, follows the
         # lower skin 0.08 mm clear, and ends in the keyed wing seat.
         wt=tree(wing)
@@ -615,12 +840,12 @@ for sign, side in ((-1,"L"),(1,"R")):
         for i in range(n+1):
             xx=x0+(x1-x0)*i/n
             t=xx-lip
-            if t<9.6:
+            if t<8.5:
                 zlo=z+lerp(cowl_line,t)-.45
-            elif t<13.6:
+            elif t<16.5:
                 zlo=z+lerp(core_line,t)-.3
             else:
-                zlo=z+2.14-.3+(z_end-.45-(z+1.84))*(t-13.6)/(x1-lip-13.6)
+                zlo=z+1.75+(z_end-.45-(z+1.75))*(t-16.5)/(x1-lip-16.5)
             sections.append(rounded_section(xx,y,pylon_hw(xx),zlo,zhigh(xx)))
             tops.append((xx,zhigh(xx)))
         pylon=loft("Pylon",sections)
@@ -652,37 +877,27 @@ for sign, side in ((-1,"L"),(1,"R")):
         boolean(wing,loft("pylon seat",seat),'DIFFERENCE')
         boolean(wing,box("pylon mortise",keyx-2.02,keyx+2.02,y-1.09,y+1.09,bottom-.4,bottom+1.74),'DIFFERENCE')
         group=f"Engine_{side}_{label}"
+        engine_axes[group]=[lip,y,z]
+        # Alloy heat shield: everything aft of the primary nozzle ring.
+        shield=partition(nac,box("Pylon heat shield",lip+16.7,lip+40,y-5,y+5,z-5,z+15))
         add(group,nac,1,"Cowl and pylon")
-        for part,slot,feature in trims:
+        for part,slot,feature in trims+[(shield,3,"Pylon heat shield")]:
             add(group,part,slot,feature)
+        objs=[o for o,_ in groups[group]]
+        na=nacelle_steps(objs,y,z,lip)
+        ctl=radial("c19 nacelle",y,z,[(lip+t,r) for t,r in c19_nacelle])
+        na19=nacelle_steps([ctl],y,z,lip)
+        remove(ctl)
+        isl=islands(objs)
+        print(f"NA {group}: lip-tip {na[0]:.2f}, cowl step {na[1]:.2f}, core/plug step {na[2]:.2f}, "
+              f"components {isl} (control c19 lines {na19[0]:.2f} / {na19[1]:.2f} / {na19[2]:.2f})")
+        assert 20<=na[0]<=22 and abs(na[1]-8.5)<=.4 and abs(na[2]-16.5)<=.5 and isl==1, (na,isl,[(o.get("source_feature"),loose_parts(o)) for o in objs])
+        assert na19[0]<20 and abs(na19[1]-8.5)>.4 and abs(na19[2]-16.5)>.5, na19
         joints.append(dict(part=group,host="Wing_"+side,axis=[0,0,-1],travel=2.7,
                            key=[3.6,1.74],opening=[4.04,2.18],depth=1.74,engage=1.42,
                            center=[keyx,y,bottom+.85]))
-        # Separate fan insert printed blades-up: backed disc, twelve swept relief
-        # vanes (six from the spinner, six outer half-span) 0.45 wide, 0.24 high
-        # at the root rising to 0.48 at the tip, and an alloy spinner; pushes into
-        # the intake against the seat floor.
-        fan=radial("Fan disc",y,z,[(lip+2.9,2.48),(lip+3.25,2.48),(lip+3.4,2.33)])
-        for i in range(12):
-            a0=i*math.tau/12
-            radii=[.8,1.05,1.4,1.75,2.1,2.4] if i%2==0 else [1.8,2.1,2.4]
-            rows=[]
-            for r in radii:
-                a=a0+math.radians(6)*(r-1.05)/1.35
-                h=.24+.24*max(0,r-1.05)/1.35
-                da=.225/r
-                rows.append([(xx,y+r*math.cos(a+s*da+tw),z+r*math.sin(a+s*da+tw))
-                             for xx,tw in ((lip+3.0,0),(lip+2.9-h,.12/r)) for s in ((-1,1) if xx==lip+3.0 else (1,-1))])
-            union(fan,loft("Fan blade",rows))
-        spinner=radial("Spinner",y,z,[(lip+1.8,.1),(lip+1.92,.38),(lip+2.2,.66),(lip+2.6,.88),(lip+3.0,.98)])
-        boolean(spinner,fan,'DIFFERENCE',True)
-        add(group+"_Fan",fan,4,"Fan")
-        add(group+"_Fan",spinner,3,"Spinner")
-        joints.append(dict(part=group+"_Fan",host=group,axis=[-1,0,0],travel=4.0,key=[4.96,4.96],
-                           opening=[5.36,5.36],depth=3.4,engage=.5,center=[lip+3.15,y,z],
-                           round=True,floor_stop=True))
     # Gate W1: the lower land is the wing's lowest print face (c18 floated it on the fairing).
-    rot=rotation("X",4.04 if side=="L" else -4.04)
+    rot=rotation("X",7.0 if side=="L" else -7.0)
     area=land_area(wing,rot)
     ctl=clone(wing)
     union(ctl,loft("c18 fairing",fairing_c18[side]))
@@ -693,264 +908,14 @@ for sign, side in ((-1,"L"),(1,"R")):
     add("Wing_"+side,wing,3)
 
 
-def xpanel(name,yz,x0,x1):
-    return loft(name,[[(x,y,z) for y,z in yz] for x in (x0,x1)])
-
-
-def wheel(name,axle,yc,s,radius,profile):
-    # Profile rows run from the inner face outward; the 270-degree vertex of
-    # every tread ring is the tire contact on z=0.
-    half=profile[-1][0]/2
-    return loft(name,[[(axle+r*math.cos(a),yc+s*(w-half),radius+r*math.sin(a))
-                       for a in (math.tau*i/40 for i in range(40))] for w,r in profile])
-
-
-def coaxial(name,axle,zc,rows):
-    # Solid of revolution about a spanwise (y) axis; rows are (y, radius).
-    return loft(name,[[(axle+r*math.cos(a),yy,zc+r*math.sin(a))
-                       for a in (math.tau*i/40 for i in range(40))] for yy,r in rows])
-
-
-def tire_profiles(R,W,down_face):
-    # Square-shouldered tread: face radius R-0.20, full radius 0.28 in from each
-    # face. The face that points at the bed when the gear prints on its side
-    # rises at 45 degrees from down_face instead, so no tire start hangs in air.
-    shoulder=[(0,R-.2),(.06,R-.1),(.14,R-.04),(.28,R)]
-    aft=[(W-w,r) for w,r in reversed(shoulder)]
-    return shoulder+aft,[(0,down_face),(R-down_face,R)]+aft
-
-
-tire_contacts=[]
-hubs=[]
-gear_wells=[]
-gear_features=[]
-
-
-def main_link(x):
-    # Torque-link scissor: arms 0.6 mm wide perpendicular to each arm.
-    return [(x+.3,5.0),(x+1.5,3.65),(x+.3,2.3),(x+.3,3.2),(x+.7,3.65),(x+.3,4.1)]
-
-
-def nose_link(x):
-    # At 1:353 a 0.55 mm arm closes the nose scissor, so it is a solid web.
-    return [(x-.3,4.35),(x-1.3,3.7),(x-1.3,3.5),(x-.3,2.65)]
-
-
-def gear_feature(group,feature,ys,row):
-    # Feature-local G-code gate (paths.py): one row per 0.02 mm of aircraft y
-    # (the gear's bed z), each with centreline samples and the feature
-    # footprint in aircraft (x, z). Samples sit where only this feature's own
-    # extrusion lies within the 0.25 mm coverage radius.
-    rows=[]
-    for yy in ys:
-        samples,foot=row(yy)
-        rows.append([round(yy,4),[[round(a,4),round(b,4)] for a,b in samples],
-                     [[round(a,4),round(b,4)] for a,b in foot]])
-    gear_features.append(dict(group=group,feature=feature,rows=rows))
-
-
-def rows_between(y0,y1):
-    n=int(round(abs(y1-y0)/.02))
-    return [y0+(y1-y0)*k/n for k in range(n+1)]
-
-
-def gear_seat(group,x,y,seat):
-    boolean(body,box("Gear shoulder seat",x-1.8,x+1.8,y-1.44,y+1.44,seat-4.5,seat+.15),'DIFFERENCE')
-    boolean(body,box("Gear socket",x-1.25,x+1.25,y-1.18,y+1.18,seat-4.5,seat+2.83),'DIFFERENCE')
-    gear_wells.append((x,y,seat))
-    joints.append(dict(part=group,host="Fuselage",axis=[0,0,-1],travel=5.5,key=[2.06,1.92],
-                       opening=[2.50,2.36],depth=2.83,engage=2.5,center=[x,y,seat+1.1]))
-
-
-def finish_gear(group,frame,wheelsets,door=None,light=None):
-    # Wheelsets overlap the alloy frame (axles, beam, pivot) instead of sharing
-    # Boolean faces with it: coincident cross-material faces left zero-width
-    # slivers that stopped the slicer. The frame part is listed first and wins.
-    for extra in (door,light):
-        if extra:
-            boolean(extra,frame,'DIFFERENCE',True)
-    add(group,frame,3,"Gear leg")
-    for ws in wheelsets:
-        add(group,ws,4,"Tire")
-    if door:
-        add(group,door,1,"Gear door")
-    if light:
-        add(group,light,1,"Taxi light")
-
-
-def main_gear(group,x,y,seat):
-    # 747 four-wheel bogie at 1:353: round oleo and stepped piston, torque link,
-    # side and drag braces, bogie beam and pivot. The bay between the tyres is
-    # open (N473EV img4, Korean img2): the body gear has a small high strut
-    # door, the wing gear a large forward door with a raked aft edge that shows
-    # the strut, piston and torque link aft of it; each door sits on the
-    # outboard face, carried by two webs.
-    o=1 if y>0 else -1
-    wing=seat>10
-    R,sp,outer=1.765,1.585,2.195
-    inner=sp-(outer-sp)
-    plain,downward=tire_profiles(R,1.22,1.25)
-    if wing:
-        dt=underside(tree(body),span(x-3.85,x+.20,9),span(y+o*1.2,y+o*2.25,5))-.2
-        # The outer web's aft corners sit 0.05 forward of the raked door edge.
-        edge=lambda xo:4.30+(xo+1.35)*(dt-4.30)/1.50
-        webs=(box("Door web",x-.65,x-.05,*sorted((y,y+o*1.3)),4.35,seat-.55),
-              panel("Door web",[(x-.65,edge(-.65)),(x-.05,edge(-.05)),(x-.05,dt),(x-.65,dt)],
-                    *sorted((y+o*1.2,y+o*1.90))))
-        outline=[(x-3.85,4.00),(x-1.30,4.30),(x+.20,dt),(x-3.50,dt)]
-    else:
-        dt=underside(tree(body),span(x-1.42,x+1.71,7),span(y+o*1.2,y+o*2.25,5))-.2
-        webs=(box("Door web",x-.4,x+.4,*sorted((y,y+o*1.3)),dt-1.35,seat-.55),
-              box("Door web",x-.4,x+.4,*sorted((y+o*1.2,y+o*1.90)),dt-1.35,dt))
-        outline=[(x-1.42,dt-1.40),(x+1.71,dt-1.40),(x+1.71,dt),(x-1.42,dt)]
-    frame=box("Keyed oleo",x-1.03,x+1.03,y-.96,y+.96,seat-.6,seat+2.5)
-    for part in (box("Seating shoulder",x-1.58,x+1.58,y-1.22,y+1.22,seat-.52,seat+.15),
-                 cylinder("Oleo",(x,y,seat-.4),(x,y,4.7),.65),
-                 cylinder("Oleo collar",(x,y,4.95),(x,y,4.55),.8),
-                 cylinder("Piston",(x,y,4.8),(x,y,R+.3),.45,24),
-                 cylinder("Bogie beam",(x-2.6,y,R),(x+2.6,y,R),.45,24),
-                 cylinder("Bogie pivot",(x,y-.62,R),(x,y+.62,R),.55,24),
-                 panel("Torque link",main_link(x),y-.32,y+.32),
-                 cylinder("Drag brace",(x-.25,y+o*1.36,4.85),(x-1.25,y+o*1.36,dt-.45),.41,20),
-                 xpanel("Side brace",[(y,4.95),(y,seat-.45),(y-o*.9,seat-.45)],x-.25,x+.25),
-                 cylinder("Side brace rod",(x,y-o*.9,seat-.45),(x,y,4.95),.4,20))+webs:
-        union(frame,part)
-    wheelsets=[]
-    for ax in (x-2.08,x+2.08):
-        # Alloy axle into both hubs and a brake sleeve between the tires; the
-        # sleeve flares at 45 degrees under the bed-facing tire face. The flare
-        # starts just inside the sleeve so its rim never lies on the sleeve faces.
-        union(frame,cylinder("Axle",(ax,y-2.05,R),(ax,y+2.05,R),.5,24))
-        union(frame,cylinder("Brake sleeve",(ax,y-inner-.15,R),(ax,y+inner+.15,R),.8,40))
-        union(frame,coaxial("Brake flare",ax,R,[(y-o*(inner-.49),.76),(y-o*inner,1.25)]))
-        ws=wheel("Tire",ax,y-sp,-1,R,plain if o<0 else downward)
-        union(ws,wheel("Tire",ax,y+sp,1,R,downward if o<0 else plain))
-        for s in (-1,1):
-            face=y+s*outer
-            union(frame,partition(ws,cylinder("Hub",(ax,face-s*.3,R),(ax,face+s*.2,R),.95,32)))
-            tire_contacts.append([group,ax,y+s*sp])
-            hubs.append([group,ax,face-s*.15,R])
-            if s==-o:
-                union(frame,cylinder("Hubcap",(ax,face-s*.05,R),(ax,face+s*.12,R),.42,24))
-            else:
-                # Bed face: an alloy ring around a 45-degree recessed cone.
-                cone=coaxial("Hub cone",ax,R,[(face-s*.32,.13),(face,.45),(face+s*.05,.50)])
-                boolean(frame,cone,'DIFFERENCE',True)
-                boolean(ws,cone,'DIFFERENCE')
-        wheelsets.append(ws)
-    # Torque-link knee pin boss on the scissor apex, standing inboard of the
-    # web; its 45-degree base lets it grow bed-up when the gear prints on its
-    # outboard face.
-    kx=x+1.12
-    boss=loft("Torque link pin boss",[[(kx+r*math.cos(a),y-o*d,3.65+r*math.sin(a))
-                                        for a in (math.tau*i/24 for i in range(24))]
-                                       for d,r in ((.26,.25),(.46,.45),(.72,.45))])
-    bt=tree(boss)
-    gap=min(min((bt.find_nearest(v.co)[1] for v in ws.data.vertices),default=9) for ws in wheelsets)
-    gap=min(gap,min(min(t.find_nearest(v.co)[1] for v in boss.data.vertices) for t in map(tree,wheelsets)))
-    if gap<.25:
-        raise ValueError(f"{group} pin boss is {gap:.3f} from a tyre (< 0.25)")
-    union(frame,boss)
-    door=panel("Gear door",outline,*sorted((y+o*1.695,y+o*outer)))
-    gear_seat(group,x,y,seat)
-    for ax,ws in zip((x-2.08,x+2.08),wheelsets):
-        if recess((frame,ws),(ax,y+o*(outer+.1),R),(0,-o,0))<.30:
-            raise ValueError(f"{group} hub cone at x {ax:.2f} is shallower than 0.30")
-    finish_gear(group,frame,wheelsets,door)
-    # Upper-arm centreline 0.3 inside the outer edge, clear of the piston and
-    # at least 0.26 above the lower arm's footprint; the lower arm mirrors it.
-    upper=[(x+.0765+1.2*t,4.8013-1.35*t) for t in (.56,.58,.6,.62,.64,.66)]
-    links=rows_between(y-.28,y+.28)
-    gear_feature(group,"Torque link upper arm",links,
-                 lambda yy:(upper,[(x+.3,5.0),(x+1.5,3.65),(x+.7,3.65),(x+.3,4.1)]))
-    gear_feature(group,"Torque link lower arm",links,
-                 lambda yy:([(a,7.3-b) for a,b in upper],[(x+.3,2.3),(x+1.5,3.65),(x+.7,3.65),(x+.3,3.2)]))
-    # Side brace: its web is buried in the oleo and rod, so the printed brace
-    # is the 0.8 mm rod where it leaves the oleo; the rod's slice is an ellipse
-    # along z of half-length L about the rod axis.
-    h=seat-.45-4.95
-    L=.4*math.hypot(.9,h)/.9
-    def brace(yy):
-        d=abs(yy-y)
-        zc=4.95+h*d/.9
-        zs=[zc-.7*L+k*.2 for k in range(int(1.4*L/.2)+1)]
-        return ([(x,z) for z in zs if z<=seat-.95],
-                [(x-.45,zc-L-.05),(x+.45,zc-L-.05),(x+.45,min(zc+L+.05,seat-.6)),(x-.45,min(zc+L+.05,seat-.6))])
-    gear_feature(group,"Side brace",[y-o*d for d in rows_between(.68,.86)],brace)
-    gear_feature(group,"Torque link pin boss",[y-o*d for d in rows_between(.33,.71)],
-                 lambda yy:([(kx+.24*math.cos(a),3.65+.24*math.sin(a)) for a in (math.tau*i/8 for i in range(8))],
-                            [(x+.62,3.15),(x+1.62,3.15),(x+1.62,4.15),(x+.62,4.15)]))
-
-
-def nose_gear(group,x,seat):
-    R,sp,outer=1.645,1.295,1.87
-    inner=sp-(outer-sp)
-    plain,downward=tire_profiles(R,1.15,1.12)
-    frame=box("Keyed oleo",x-1.03,x+1.03,-.96,.96,seat-.6,seat+2.5)
-    for part in (box("Seating shoulder",x-1.58,x+1.58,-1.22,1.22,seat-.52,seat+.15),
-                 cylinder("Oleo",(x,0,seat-.4),(x,0,4.3),.6),
-                 cylinder("Steering collar",(x,0,5.85),(x,0,5.4),.78),
-                 cylinder("Lower collar",(x,0,4.5),(x,0,4.15),.72),
-                 cylinder("Piston",(x,0,4.4),(x,0,R),.42,24),
-                 cylinder("Axle",(x,-1.70,R),(x,1.70,R),.42,24),
-                 cylinder("Brake sleeve",(x,-inner-.15,R),(x,inner+.15,R),.7,40),
-                 coaxial("Brake flare",x,R,[(inner-.46,.66),(inner,1.12)]),
-                 panel("Torque link",nose_link(x),-.3,.3),
-                 cylinder("Drag brace",(x-.2,0,5.0),(x-1.15,0,seat-.45),.41,20)):
-        union(frame,part)
-    # Prints on its port face: the starboard tire's inner face points at the bed.
-    ws=wheel("Tire",x,-sp,-1,R,plain)
-    union(ws,wheel("Tire",x,sp,1,R,downward))
-    for s in (-1,1):
-        union(frame,partition(ws,cylinder("Hub",(x,s*(outer-.3),R),(x,s*(outer+.2),R),.85,32)))
-        tire_contacts.append([group,x,s*sp])
-        hubs.append([group,x,s*(outer-.15),R])
-    union(frame,cylinder("Hubcap",(x,outer-.05,R),(x,outer+.12,R),.38,24))
-    # Bed (port) face: an alloy ring around a 45-degree recessed cone.
-    cone=coaxial("Hub cone",x,R,[(-(outer-.25),.10),(-outer,.35),(-(outer+.05),.40)])
-    boolean(frame,cone,'DIFFERENCE',True)
-    boolean(ws,cone,'DIFFERENCE')
-    light=box("Taxi light",x-1.25,x-.35,-.38,.38,4.55,5.0)
-    if nose_lugs:
-        # Steering-collar lugs: rounded vertical edges, roots in the collar and
-        # oleo, 0.45 above the taxi light; the port lug is plate-supported.
-        def lug(y0,y1,rc=.15):
-            pts=[]
-            for cx,cy,a0 in ((x+.45-rc,y0+rc,-90),(x+.45-rc,y1-rc,0),(x-.45+rc,y1-rc,90),(x-.45+rc,y0+rc,180)):
-                pts.extend((cx+rc*math.cos(math.radians(a0+15*k)),cy+rc*math.sin(math.radians(a0+15*k))) for k in range(7))
-            return loft("Steering lug",[[(a,b,z) for a,b in pts] for z in (5.45,6.05)])
-        for y0,y1 in ((.40,1.34),(-1.34,-.40)):
-            union(frame,lug(y0,y1))
-    gear_seat(group,x,0,seat)
-    if recess((frame,ws),(x,-(outer+.1),R),(0,1,0))<.22:
-        raise ValueError(f"{group} hub cone is shallower than 0.22")
-    finish_gear(group,frame,[ws],light=light)
-    # Both arm centrelines 0.275 inside the web's edges, clear of the piston.
-    link=nose_link(x)
-    links=rows_between(-.26,.26)
-    gear_feature(group,"Torque link upper arm",links,
-                 lambda yy:([(x-.15-t,4.1194-.65*t) for t in (.6,.65,.7,.75,.8)],link))
-    gear_feature(group,"Torque link lower arm",links,
-                 lambda yy:([(x-.1219-t,2.8596+.85*t) for t in (.62,.67,.72,.77,.82)],link))
-    if nose_lugs:
-        lug_foot=[(21.385,5.35),(22.485,5.35),(22.485,6.15),(21.385,6.15)]
-        for name,ys in (("Steering lug starboard",rows_between(.80,1.32)),("Steering lug port",rows_between(-.80,-1.32))):
-            gear_feature(group,name,ys,lambda yy:([(x-.20,5.75),(x+.20,5.75),(x,5.62),(x,5.88)],lug_foot))
-
-
-nose_gear("Gear_Nose",21.935,8.1)
-for sign, side in ((-1,"L"),(1,"R")):
-    main_gear("Gear_"+side+"_Wing",88.2,sign*15.567,11.75)
-    main_gear("Gear_"+side+"_Body",96.9,sign*5.435,7.9)
-
-# Display stand: the aircraft climbs out 15 deg nose-up with the gear down on a
-# keyed peg in a belly socket (pivot on the faired belly centreline, z 5.4,
+# Display stand: the aircraft climbs out 15 deg nose-up, gear up, on a keyed
+# peg in a belly socket (pivot on the faired belly centreline, z 5.4,
 # deposited CG on the peg axis). The leg is a tapered swan neck in the post
 # frame q (z = world up): Ø6 root 16 mm aft on a 4 mm fillet, S-curving forward
-# to a vertical Ø4.4 neck that passes between the body-gear bogies, so head-on
-# it hides little more than the neck. Base: a thin bevelled ellipse.
+# to a vertical Ø4.4 neck between the body gear doors, so head-on it hides
+# little more than the neck. Base: a thin bevelled ellipse.
 STAND_PITCH,STAND_H=15.0,60.0
-STAND_PIVOT=Vector((97.09,0,5.4))
+STAND_PIVOT=Vector((97.75,0,5.4))
 STAND_BASE=(52.0,44.0,1.4)
 STAND_NECK_R=2.2
 STAND_BEZIER=[(16,0,-60),(16,0,-34),(0,0,-34),(0,0,-10)]
@@ -1085,7 +1050,9 @@ if not draft:
                     neck_cut_z=4.75,
                     segments=48,diameters={str(z):round(2*stand_radius(z),3) for z in (-50,-30,-12,-5)})
     print(f"STAND: leg tangent {_tan:.1f} deg, Ø {stand_info['diameters']}")
-    add("Stand",stand,4)
+    add("Stand",stand,1)
+    # The stand prints in Porcelain (c20); a blue-black stand is the control.
+    assert groups["Stand"][0][1]==1 and not groups["Stand"][0][1]==4, "Stand slot"
 
 
 @functools.lru_cache(maxsize=None)
@@ -1100,7 +1067,9 @@ def skin(x,phi):
     R=(crown-bot)/2
     s,c=math.sin(phi),math.cos(phi)
     dz=R*c+HUMP_N*hump*max(0,s)**(HUMP_N-1)*c
-    return Vector((x,w*c,(bot+crown)/2+R*s+hump*max(0,s)**HUMP_N)),Vector((0,dz,w*s)).normalized(),math.hypot(w*s,dz)
+    m=m_sh(x,s)
+    dy=-w*s*m+w*c*c*dm_sh(x,s)
+    return Vector((x,w*c*m,(bot+crown)/2+R*s+hump*max(0,s)**HUMP_N)),Vector((0,dz,-dy)).normalized(),math.hypot(dy,dz)
 
 
 def skin_phi(x,z):
@@ -1141,6 +1110,7 @@ def rounded_outline(hx,hs,r,step=.25):
 
 passenger_doors=(26.9,53.2,86.6,115.3,156.1)
 window_sites={}
+door_window_sites={"L":[],"R":[]}
 if not draft:
     cover=tree(body)
 
@@ -1150,7 +1120,7 @@ if not draft:
         loc,normal,_,_=cover.find_nearest(q)
         return loc is not None and (q-loc).dot(normal)<0
 
-    def engrave(name,pts,closed=True):
+    def runs_of(pts,closed=True):
         # pts: (point, normal) along an outline; buried runs are dropped.
         flags=[covered(p,n) for p,n in pts]
         if closed and not any(flags):
@@ -1168,6 +1138,10 @@ if not draft:
                 else:
                     cur.append(item)
             closed=False
+        return runs,closed
+
+    def engrave(name,pts,closed=True):
+        runs,closed=runs_of(pts,closed)
         for run in runs:
             p,n=zip(*run)
             boolean(body,shells(name,[(groove_rings(list(p),list(n),[.3]*len(p),closed=closed,
@@ -1191,18 +1165,97 @@ if not draft:
     doors+=[("Upper deck door outline",22.4,22.00,hu,.82,hu,.3,1),
             ("Cargo door outline",137.5,14.95,hc,5.55,hc,.6,-1)]
     door_runs=[]
+    door_outline={}
     for name,xc,z_ref,v0,hx,hs,r,s in doors:
-        door_runs.append(engrave(name,[skin_at(xc+u,z_ref,v0+v,s) for u,v in rounded_outline(hx,hs,r)]))
-    # Nose-gear door pair on the belly ahead of the well: outer groove edge x
-    # 14.6-19.0 (0.6 clear of the dark well), half-width 1.4, r 0.4; the halves'
-    # joint at y 0 is the door split.
+        pts=[skin_at(xc+u,z_ref,v0+v,s) for u,v in rounded_outline(hx,hs,r)]
+        door_runs.append(engrave(name,pts))
+        if name=="Door outline":
+            door_outline[(xc,s)]=[p for p,_ in pts]
+    # Gear up (takeoff climb): closed gear doors engraved like the cabin doors.
+    # Nose pairs sit on the keel (the halves' joint at y 0 is the door split);
+    # body and wing doors lie on the belly fairing, so they are placed by
+    # vertical rays (on the fuselage skin under the fairing they would be buried).
     def belly(x,y):
         return skin(x,-math.acos(y/skin_params(x)[0]))[:2]
-    nose_well_x=min(x for x,y,_ in gear_wells if y==0)-2.3
-    nose_doors=[belly(16.8+u,v) for u,v in rounded_outline(1.96,1.16,.4)]
-    door_runs.append(engrave("Nose gear door outline",nose_doors))
-    print(f"NOSE DOORS: groove x {min(p.x for p,_ in nose_doors)-.24:.2f}-{max(p.x for p,_ in nose_doors)+.24:.2f} "
-          f"|y| <= {max(abs(p.y) for p,_ in nose_doors)+.24:.2f}; gap to well {nose_well_x-(max(p.x for p,_ in nose_doors)+.24):.2f}")
+
+    def cast(x,y):
+        loc,nrm,_,_=cover.ray_cast(Vector((x,y,-1)),Vector((0,0,1)))
+        assert loc is not None and nrm.z<-.2, (x,y,nrm)
+        return loc,nrm.normalized()
+
+    def fair_z(x,y):
+        # Analytic underside: fairing ellipse or fuselage section, whichever is lower.
+        w,lo,cr,_=profile(x)
+        z=(lo+cr)/2-(cr-lo)/2*math.sqrt(max(0,1-(y/w)**2))
+        if 52<x<138:
+            fw,fb=[surface_at(fairing_stations,x,k) for k in (1,2)]
+            if abs(y)<fw:
+                z=min(z,(fb+FAIR_TOP)/2-(FAIR_TOP-fb)/2*math.sqrt(1-(y/fw)**2))
+        return z
+
+    def door_pts(xc,yc,hx,hs,on_belly):
+        return [belly(xc+u,yc+v) if on_belly else cast(xc+u,yc+v) for u,v in rounded_outline(hx,hs,.4)]
+
+    gear_doors=[("Nose gear door outline",16.8,0,1.96,1.16),("Nose gear door outline",21.9,0,2.06,1.16)]
+    gear_doors+=[(f"{n} gear door outline",x,s*yc,hx,hs) for n,x,yc,hx,hs in
+                 (("Body",97.0,4.45,4.36,1.31),("Wing",87.6,8.55,3.76,1.41)) for s in (-1,1)]
+    socket_f=[p for p in body.data.polygons if (lambda q:(lambda f:abs(q.x)<=2.62-f and abs(q.y)<=2.22-f and
+              -3.05<=q.z<=7.6)(min(1,max(0,(q.z+3)/3.6))*.8))(q_of_stand@p.center)]
+    socket_t=BVHTree.FromPolygons([v.co.copy() for v in body.data.vertices],[tuple(p.vertices) for p in socket_f])
+    gear_door_log=[]
+    for name,xc,yc,hx,hs in gear_doors:
+        pts=door_pts(xc,yc,hx,hs,yc==0)
+        assert not any(covered(p,n) for p,n in pts) and engrave(name,pts)==1, name
+        gear_door_log.append(dict(name=name,x=xc,y=yc,hx=hx,hs=hs,points=[[round(c,4) for c in p] for p,_ in pts]))
+        print(f"GEAR DOORS: {name} at ({xc}, {yc}): groove x {min(p.x for p,_ in pts)-.24:.2f}-{max(p.x for p,_ in pts)+.24:.2f}, "
+              f"|y| {max(0,min(abs(p.y) for p,_ in pts)-.24) if yc else 0:.2f}-{max(abs(p.y) for p,_ in pts)+.24:.2f}")
+    ctl=len(runs_of(door_pts(97.0,4.45,4.36,1.31,True))[0])
+    print(f"GEAR DOORS control: body door on the fuselage skin (belly()) engraves {ctl} runs")
+    assert ctl==0
+    # Gate GD-mesh: socket mouth, door spacing, wing door to the fairing/root
+    # junction, continuous skin at the door centres and the groove width.
+    def sock_gap(pts):
+        return min(socket_t.find_nearest(Vector(p))[3] for p in pts)-.24
+    def root_lower(x,y):
+        a,b=next((a,b) for a,b in zip(root_data,root_data[1:]) if a[0]<=y<=b[0])
+        t=(y-a[0])/(b[0]-a[0])
+        le,te,base,th=[a[i]+t*(b[i]-a[i]) for i in (1,2,3,4)]
+        return base+lerp(LOWER,(x-le)/(te-le))*th
+    def junction(x):
+        fw,fb=[surface_at(fairing_stations,x,k) for k in (1,2)]
+        c,h=(fb+FAIR_TOP)/2,(FAIR_TOP-fb)/2
+        lo,hi=8.,fw
+        for _ in range(50):
+            m=(lo+hi)/2
+            lo,hi=(m,hi) if c+h*math.sqrt(max(0,1-(m/fw)**2))>root_lower(x,m) else (lo,m)
+        return lo
+    final=tree(body)
+    def recess_width(x,y,along):
+        n=0
+        for i in range(-60,61):
+            q=Vector((x+i*.01,y,-1)) if along=="x" else Vector((x,y+i*.01,-1))
+            h0,h1=cover.ray_cast(q,Vector((0,0,1)))[0],final.ray_cast(q,Vector((0,0,1)))[0]
+            n+=h0 is not None and h1 is not None and h1.z-h0.z>.15
+        return n*.01
+    socket_gap=min(sock_gap(d["points"]) for d in gear_door_log)
+    pairs=[min((Vector(p)-Vector(q)).length for p in a["points"] for q in b["points"])-.48
+           for i,a in enumerate(gear_door_log) for b in gear_door_log[i+1:]]
+    junc=min(junction(p[0])-abs(p[1])-.24 for d in gear_door_log if d["name"].startswith("Wing") for p in d["points"])
+    skin_dz=max(abs(final.ray_cast(Vector((d["x"],d["y"],-1)),Vector((0,0,1)))[0].z-fair_z(d["x"],d["y"])) for d in gear_door_log)
+    width=min(recess_width(d["x"]+s*d["hx"],d["y"],"x") for d in gear_door_log for s in (-1,1))
+    ctl_gap=min(sock_gap([p for p,_ in door_pts(97.0,s*3.45,4.36,1.31,False)]) for s in (-1,1))
+    tb=box("Groove control",-5,5,-5,5,-5,0)
+    tt=tree(tb)
+    boolean(tb,shells("Narrow groove",[(groove_rings([Vector((0,y,0)) for y in (-3,0,3)],[Vector((0,0,1))]*3,[.3]*3,hw=.075),False)]),'DIFFERENCE')
+    tn=tree(tb)
+    ctl_w=sum(tn.ray_cast(Vector((i*.01,0,5)),Vector((0,0,-1)))[0].z<tt.ray_cast(Vector((i*.01,0,5)),Vector((0,0,-1)))[0].z-.15
+              for i in range(-60,61))*.01
+    remove(tb)
+    print(f"GD-mesh: socket mouth to groove {socket_gap:.3f} (>=0.8), groove-groove {min(pairs):.3f} (>=0.4), wing door to "
+          f"fairing/root junction {junc:.3f} (>=0.6), door-centre skin dev {skin_dz:.3f} (<=0.15), groove width {width:.2f} (>=0.45); "
+          f"controls: doors at |y| 1.9-5.0 socket {ctl_gap:.3f}, 0.15-wide groove width {ctl_w:.2f}")
+    assert socket_gap>=.8 and min(pairs)>=.4 and junc>=.6 and skin_dz<=.15 and width>=.45, "GD-mesh"
+    assert ctl_gap<=.8-.5 and ctl_w<.45, "GD-mesh controls"
     # No radome seam or tail-cone joint: at 1:353 they read as toy seams.
     # Main-deck windows at the 20 in frame pitch on a constant cabin datum in
     # the dark band, with gaps at doors, the port cargo door and the wing root.
@@ -1217,12 +1270,56 @@ if not draft:
             if not any(covered(p,n) for p,n in pts):
                 sites.append((x,[p for p,_ in pts],skin_at(x,zc,1e-4,sign)))
         window_sites[side]=sites
+        # One window in each passenger door (E1), same inlay, own list.
+        for x in passenger_doors:
+            pts=[skin_at(x+u,16.5,v,sign) for u,v in rounded_outline(.375,.525,.25)]
+            assert not any(covered(p,n) for p,n in pts)
+            door_window_sites[side].append((x,[p for p,_ in pts],skin_at(x,16.5,1e-4,sign)))
+    def door_window_gap(dx):
+        return min(min((p+Vector((dx,0,0))-q).length for p in pts for q in door_outline[(x,s)])-.24
+                   for side,s in (("L",-1),("R",1)) for x,pts,_ in door_window_sites[side])
+    _dw,_dwc=door_window_gap(0),door_window_gap(1.0)
+    print(f"DW-mesh: {sum(map(len,door_window_sites.values()))} door windows, edge to door groove {_dw:.3f} (>=0.6); "
+          f"control +1.0 x shift {_dwc:.3f}; cabin windows {len(window_sites['L'])}L/{len(window_sites['R'])}R")
+    assert sum(map(len,door_window_sites.values()))==10 and _dw>=.6 and _dwc<.6, (_dw,_dwc)
 
 right=partition(body,box("Split", -2,204,0,90,-5,65))
-for label,x,z in (("Front",31,18),("Middle",124,18),("Aft",173,19)):
-    add("Dowel_"+label,box("Registration key",x-1.9,x+1.9,-2.2,2.2,z-1,z+1),3)
-    for half in (body,right):
-        boolean(half,box("Registration socket",x-2.16,x+2.16,-2.55,2.55,z-1.26,z+1.26),'DIFFERENCE')
+# Registration: three 1.75 mm filament pins (5.0 mm, glued) in Ø2.05 x 2.6 holes
+# with a 0.3 x 45 deg mouth chamfer, drilled square into each split face.
+PIN_HOLES=[(31,18),(124,18),(173,19)]
+PIN=dict(holes=PIN_HOLES,d=2.05,depth=2.6,chamfer=.3,pin_d=1.75,pin_len=5.0)
+
+
+def pin_hole(x,z,sg,depth):
+    r=PIN["d"]/2
+    return loft("Pin hole",[[(x+rr*math.cos(a),sg*y,z+rr*math.sin(a)) for a in (math.tau*j/48 for j in range(48))]
+                            for y,rr in ((-.5,r+.8),(0,r+PIN["chamfer"]),(PIN["chamfer"],r),(depth,r))])
+
+
+def pin_wall(x,z,depth):
+    # Least skin cover around the hole (side wall and end face) on the unsplit body.
+    pts=[Vector((x+r*math.cos(a),y,z+r*math.sin(a))) for a in (math.tau*j/24 for j in range(24))
+         for y in (1,depth-.5,depth) for r in (PIN["d"]/2,)]+[Vector((x+r*math.cos(a),depth,z+r*math.sin(a)))
+         for a in (math.tau*j/12 for j in range(12)) for r in (0,.5)]
+    return min(cover.find_nearest(p)[3] for p in pts)
+
+
+if not draft:
+    walls=[pin_wall(x,z,PIN["depth"]) for x,z in PIN_HOLES]
+    ctl=pin_wall(*PIN_HOLES[2],3.4)
+    print(f"PN-mesh: wall to skin {' / '.join(f'{w:.3f}' for w in walls)} (>=1.8); control 3.4-deep aft hole {ctl:.3f}")
+    assert min(walls)>=1.8 and ctl<1.8-.4, (walls,ctl)
+for x,z in PIN_HOLES:
+    boolean(body,pin_hole(x,z,-1,PIN["depth"]),'DIFFERENCE')
+    boolean(right,pin_hole(x,z,1,PIN["depth"]),'DIFFERENCE')
+_axes=[]
+for half in (body,right):
+    for x,z in PIN_HOLES:
+        v=[w.co for w in half.data.vertices if .2<abs(w.co.y)<2.7 and math.hypot(w.co.x-x,w.co.z-z)<1.1]
+        _axes.append((sum(c.x for c in v)/len(v),sum(c.z for c in v)/len(v)))
+_coax=max(math.dist(a,b) for a,b in zip(_axes[:3],_axes[3:]))
+print(f"PN-mesh: L/R hole axes coaxial within {_coax:.4f} mm")
+assert _coax<=.01
 
 
 def side_surface(x,z,sign):
@@ -1278,7 +1375,7 @@ def surface_window(name,quad,sign,depth=.8):
 
 def nose_point(x,phi):
     w,bottom,crown,hump=profile(x)
-    return w*math.cos(phi),(bottom+crown)/2+(crown-bottom)/2*math.sin(phi)+hump*max(0,math.sin(phi))**HUMP_N
+    return w*math.cos(phi)*m_sh(x,math.sin(phi)),(bottom+crown)/2+(crown-bottom)/2*math.sin(phi)+hump*max(0,math.sin(phi))**HUMP_N
 
 
 def grid_slab(name,outer,inner,nu,nv):
@@ -1307,7 +1404,13 @@ def grid_slab(name,outer,inner,nu,nv):
 # flat-bottomed anti-glare beneath a porcelain frame.
 def skin_z(x,y):
     w,bottom,crown,hump=profile(x)
-    s=math.sqrt(max(0.,1-min(1.,abs(y)/max(w,1e-9))**2))
+    s=0.
+    if abs(y)<w:
+        lo,hi=0.,1.
+        for _ in range(40):
+            s=(lo+hi)/2
+            lo,hi=(s,hi) if w*math.sqrt(1-s*s)*m_sh(x,s)>abs(y) else (lo,s)
+        s=(lo+hi)/2
     return (bottom+crown)/2+(crown-bottom)/2*s+hump*s**HUMP_N
 
 
@@ -1371,23 +1474,38 @@ def between(a,b,nv):
     return [[(p[0]+(q[0]-p[0])*j/nv,p[1]+(q[1]-p[1])*j/nv) for p,q in zip(a,b)] for j in range(nv+1)]
 
 
-def flight_deck():
-    y_at=lambda x,z:bisect(lambda y:skin_z(x,y)-z,0,surface_at(stations,x,1)*.999)
-    x_at=lambda y,z:bisect(lambda x:skin_z(x,y)-z,9,16)
-    post,mullion,lead,strip,tail=.32,.60,.62,.52,.85
+B_X,D_X=12.1095,13.5309
+y_at=lambda x,z:bisect(lambda y:skin_z(x,y)-z,0,surface_at(stations,x,1)*.999)
+x_at=lambda y,z:bisect(lambda x:skin_z(x,y)-z,9,16)
+
+
+def no1_edges(by,dy,post=.32):
     # No. 1 (N473EV img4, Korean img2, Lufthansa img1): straight sill and head
     # in the head-on view, from the 0.64 mm centre post (sill x 11.2, head x
-    # 13.0) to the level side lines, sill corner B at |y| 2.75 and head corner
-    # D at |y| 1.90. The pane narrows upwards, so its outer post leans inboard
-    # and No. 2 keeps a forward edge and a top edge in side view.
+    # 13.0) to the level side lines, sill corner B at x 12.11 and head corner
+    # D at x 13.53 in side view (r1); their |y| follows the skin (c19: 2.75 /
+    # 1.90). The pane narrows upwards, so its outer post leans inboard and
+    # No. 2 keeps a forward edge and a top edge in side view.
     zs1,zh1=skin_z(11.2,post),skin_z(13.0,post)
     sill1,head1=[],[]
     for k in range(31):
         t=k/30
-        ys,yh=post+(2.75-post)*t,post+(1.90-post)*t
+        ys,yh=post+(by-post)*t,post+(dy-post)*t
         sill1.append((x_at(ys,zs1+(WINDSHIELD_SILL(0)-zs1)*t),ys))
         head1.append((x_at(yh,zh1+(WINDSHIELD_HEAD(0)-zh1)*t),yh))
+    return zs1,zh1,sill1,head1
+
+
+def flight_deck(corners=None):
+    post,mullion,lead,strip,tail=.32,.60,.62,.52,.85
+    by,dy=corners or (y_at(B_X,WINDSHIELD_SILL(0)),y_at(D_X,WINDSHIELD_HEAD(0)))
+    zs1,zh1,sill1,head1=no1_edges(by,dy,post)
     B,D=sill1[-1],head1[-1]
+    ck=(abs(B[0]-B_X),abs(D[0]-D_X))
+    if corners is None:
+        print("CK-reg: No.1 sill corner B (%.4f, %.4f), head corner D (%.4f, %.4f), |y| from skin %.3f / %.3f; "
+              "x error %.4f / %.4f (<=0.02)"%(*B,*D,by,dy,*ck))
+        assert max(ck)<=.02, ck
     # No. 2 runs on the level side sill and head lines to its aft post at x
     # NO2_AFT_X; No. 3 (side panel) keeps those lines too.
     sill2=[B]+[(x,y_at(x,WINDSHIELD_SILL(x))) for x in (B[0]+(NO2_AFT_X-B[0])*k/23 for k in range(1,24))]
@@ -1418,7 +1536,7 @@ def flight_deck():
     fwd_deg=math.degrees(math.atan2(fwd_h,head2[0][0]-sill2[0][0]))
     top_deg=math.degrees(math.atan2(zs(head2[-1])-zs(head2[0]),top_x))
     post_deg=math.degrees(math.atan2(zs(D)-zs(B),D[0]-B[0]))
-    print("NO.2: forward edge %.2f tall at %.0f deg, top edge %.2f long at %.0f deg; No.1/No.2 post %.0f deg; "
+    print(("" if corners is None else "control ")+"NO.2: forward edge %.2f tall at %.0f deg, top edge %.2f long at %.0f deg; No.1/No.2 post %.0f deg; "
           "No.1 outer sill (%.2f, %.2f) head (%.2f, %.2f)"%(fwd_h,fwd_deg,top_x,top_deg,post_deg,*B,*D))
     if fwd_h<.6 or top_x<.5 or post_deg<35 or fwd_deg-top_deg<20:
         raise ValueError("No. 2 does not read as a four-sided pane in side view")
@@ -1529,12 +1647,16 @@ def flight_deck():
     if not all(ok for ok,_ in rise) or not all(v for k,v in shape.items() if k!="R1") or \
             max(abs(e-16.2) for e in ends)>.01:
         raise ValueError(f"Anti-glare visor fails its shape gate: {shape}, R4 {r4:.5f}, end x {ends}")
-    # The lip stays where c16 registered it on the photos.
+    # The lip stays where c16 registered it on the photos: tip x 8.30 and a
+    # near-flat visor bottom, lip z at x 10.3 0.10-0.30 below the visor tip on
+    # the skin (c20: relative to the corrected skin, whose top at x 8.30 is
+    # 0.309 below c19's).
     j=next(i for i in range(1,len(lower)) if lower[i][0]>=10.3)
     a,b=lower[j-1],lower[j]
     lip=skin_p(10.3,a[1]+(b[1]-a[1])*(10.3-a[0])/(b[0]-a[0])).z
-    if abs(lower[0][0]-8.30)>.02 or abs(lip-22.304)>.05:
-        raise ValueError("Visor lip moved from c16: tip %.3f lip z %.3f"%(lower[0][0],lip))
+    lip_droop=lip-skin_z(8.30,0)
+    if abs(lower[0][0]-8.30)>.02 or not -.30<=lip_droop<=-.10:
+        raise ValueError("Visor lip moved from c16: tip %.3f lip z %.3f droop %.3f"%(lower[0][0],lip,lip_droop))
     # The porcelain strip: every point of the visor's upper edge lies 0.50-0.60
     # (3D) from the sill line on the skin.
     from mathutils.kdtree import KDTree
@@ -1560,9 +1682,9 @@ def flight_deck():
     lower=[(x,-y) for x,y in lower[:0:-1]]+lower
     glare=skin_slab("Anti-glare panel",between(upper,lower,8),out=.2,depth=1.,plan=True)
     print("COCKPIT: No.1/No.2 post %.3f in plan; No.1 head-on head %.3f->%.3f sill %.3f->%.3f; No.2 height %.3f/%.3f; "
-          "strip %.3f-%.3f; visor tip x %.3f, lip z %.3f, ends x %.3f/%.3f, width %.3f->%.3f (tail min %.3f, "
+          "strip %.3f-%.3f; visor tip x %.3f, lip z %.3f droop %.3f, ends x %.3f/%.3f, width %.3f->%.3f (tail min %.3f, "
           "chord %.3f); R1 %.4f/%.4f R2 %s R3 %s R4 %.5f R5 %s R6 droop %.4f"%(
-        post_w,zh1,skin_z(*D),zs1,skin_z(*B),fwd_h,h2,min(sw),max(sw),info["lower"][0][0],lip,*ends,
+        post_w,zh1,skin_z(*D),zs1,skin_z(*B),fwd_h,h2,min(sw),max(sw),info["lower"][0][0],lip,lip_droop,*ends,
         W1,W[-1],min(W)-strip,chord,rise[0][1],rise[1][1],shape["R2"],shape["R3"],r4,shape["R5"],droop))
     return panes,glare,info
 
@@ -1576,6 +1698,19 @@ NO3=[(NO3_X,WINDSHIELD_SILL(NO3_X)),(NO3_X,WINDSHIELD_HEAD(NO3_X)),
 # Upper-deck light centres: 0.59 of the way from the band top (17.75) to the crown at x 35.5.
 LIGHT_Z=23.545
 cockpit_panes,anti_glare_form,cockpit_info=flight_deck()
+_ck=no1_edges(2.75,1.90)
+_ckB,_ckD=_ck[2][-1],_ck[3][-1]
+assert abs(_ckB[0]-B_X)>.4 and abs(_ckD[0]-D_X)>.4, (_ckB,_ckD)
+try:
+    flight_deck((2.75,1.90))
+    raise AssertionError("No.2 control (absolute corners) passes")
+except ValueError as e:
+    _no2c=str(e)
+_lipc=22.282-skin_z(8.30,0)
+assert _lipc>-.10+.2, _lipc
+print("NEGATIVE CONTROL OK: CK-reg absolute |y| 2.75/1.90 on the c20 skin gives B.x %.3f D.x %.3f (fail by %.2f / %.2f); "
+      "No.2 raises (%s); c19 absolute lip 22.282 droop %+.3f (fails -0.10 by %.3f)"%(
+      _ckB[0],_ckD[0],abs(_ckB[0]-B_X)-.02,abs(_ckD[0]-D_X)-.02,_no2c,_lipc,_lipc+.10))
 
 
 def cockpit_export(info,sign):
@@ -1724,6 +1859,12 @@ BANDS=(("Lower green band",2,(12.30,170,17.85),(14.78,166,18.75),190.8,True),
        ("Dark upper band",4,(15.30,166,19.30),(17.75,166,20.40),192.45,False))
 APU_Z=19.70
 APU_R=.425
+apu_flat={}
+
+
+def flat_end(o):
+    # Trial C: nozzle end faces x >= 194.24 with n.x > 0.98 (mm2).
+    return sum(p.area for p in o.data.polygons if p.center.x>=194.24 and p.normal.x>.98)
 
 
 def band_widths(bands):
@@ -1753,10 +1894,6 @@ assert _d<=.01
 for side,obj in (("L",body),("R",right)):
     group="Fuselage_"+side
     sign=-1 if side=="L" else 1
-    # Dark liners make the open gear wells read as wells around each socket.
-    for x,y,seat in gear_wells:
-        if y==0 or (y<0)==(side=="L"):
-            add(group,partition(obj,box("Gear well",x-2.3,x+2.3,y-1.9,y+1.9,seat-3,seat+.45)),4,"Gear well")
     if not draft:
         # Wing-root landing lights in the leading edge.
         for yy in (12,14):
@@ -1838,14 +1975,29 @@ for side,obj in (("L",body),("R",right)):
             raise ValueError(f"Flight deck glazing or visor inlay too shallow: {depths}")
         # Main-deck window row: one light alloy inlay per window, 0.8 mm deep.
         cutter=shells("Cabin windows",[([[p-n*.8 for p in pts],[p+n*.12 for p in pts]],False)
-                                       for _,pts,(_,n) in window_sites[side]])
+                                       for _,pts,(_,n) in window_sites[side]+door_window_sites[side]])
         add(group,partition(obj,cutter),3,"Cabin windows")
         # Soot-dark APU exhaust: a Ø0.85 bore 1.0 deep in the round cone end,
         # floored by a dark plug that overlaps the dark band's last layers. The
         # plug matches the bore: a wider plug leaves a stepped lip that the
         # slicer drops on the seam layers.
-        boolean(obj,cylinder("APU bore",(193.25,0,APU_Z),(195.5,0,APU_Z),APU_R,32),'DIFFERENCE')
+        ctl=clone(obj)
+        # Rolled nozzle lip: the end face beyond r 0.90-1.06 steps back to x 194.10.
+        roll=radial("APU roll",0,APU_Z,[(194.10,2.0),(194.35,2.0)])
+        core=[(194.0,1.06)]+[(194.10+.15*i/8,.90+.15*math.sqrt(max(0,1-(i/8)**2))) for i in range(9)]+[(194.40,.90)]
+        boolean(roll,loft("APU roll core",[[(x,r*math.cos(a),APU_Z+r*math.sin(a)) for a in
+                                            (math.tau*i/48 for i in range(48))] for x,r in core]),'DIFFERENCE')
+        boolean(obj,roll,'DIFFERENCE')
+        for o_ in (obj,ctl):
+            boolean(o_,cylinder("APU bore",(193.25,0,APU_Z),(195.5,0,APU_Z),APU_R,32),'DIFFERENCE')
         add(group,partition(obj,cylinder("APU exhaust",(192.25,0,APU_Z),(193.30,0,APU_Z),APU_R-.005,32)),4,"APU exhaust")
+        # Dark nozzle: the cone end aft of the bore floor (clear of fin and stabilisers).
+        noz=partition(obj,box("APU nozzle",193.25,195.5,-2,2,17.5,22))
+        add(group,noz,4,"APU nozzle")
+        c_noz=partition(ctl,box("APU nozzle",193.25,195.5,-2,2,17.5,22))
+        apu_flat[side]=(flat_end(noz),flat_end(c_noz))
+        remove(c_noz)
+        remove(ctl)
     for name,slot,lower,upper,x_end,keel in BANDS:
         add(group,partition(obj,band(name,lower,upper,x_end,keel)),slot,name)
     add(group,obj,1)
@@ -1870,7 +2022,7 @@ def first_hit(trees,o,d):
 
 def apu_rays(trees):
     # Gate T2-mesh: rear rays along -x from x 196. Inner rays end on the dark
-    # plug at the bore floor; the rim rays on the porcelain end face.
+    # plug at the bore floor; the rim rays on the dark nozzle end face.
     bad,inner=[],[]
     for r in (0,.3,.55,.8):
         for k in range(1 if r==0 else 8):
@@ -1881,7 +2033,7 @@ def apu_rays(trees):
                 inner.append(h[1].x if h else -1)
                 if not h or not (193.15<=h[1].x<=193.35 and h[3]=="APU exhaust" and h[2]==4):
                     bad.append((r,k,h and round(h[1].x,3),h and h[3]))
-            elif not h or h[2]!=1 or h[1].x<194.0:
+            elif not h or h[2]!=4 or h[3]!="APU nozzle" or h[1].x<194.0:
                 bad.append((r,k,h and round(h[1].x,3),h and h[3]))
     return bad,min(inner)
 
@@ -1921,7 +2073,7 @@ if not draft:
     for c,_,_ in cut:
         remove(c)
     # T2 walls: plug cover and bore wall to the skin (64 angles).
-    porcelain=[(t,slot,f) for t,slot,f in trees if slot==1]
+    porcelain=[(t,slot,f) for t,slot,f in trees if slot==1 or f=="APU nozzle"]
     plug=[(t,slot,f) for t,slot,f in trees if f=="APU exhaust"]
     walls={}
     for x,inner_set,label in ((192.3,plug,"plug"),(193.2,plug,"plug"),(193.5,porcelain,"bore"),
@@ -1950,13 +2102,16 @@ if not draft:
     for c,_,_ in ring:
         remove(c)
     print(f"T3 cone skin deviation {dev:.4f} (control c18 ring {dev_c:.3f})")
+    flat,flat0=sum(a for a,_ in apu_flat.values()),sum(b for _,b in apu_flat.values())
+    print(f"TC-mesh: APU flat end annulus {flat:.3f} mm2 (<=2.05; control no roll {flat0:.3f})")
+    assert flat<=2.05 and flat0>2.05, apu_flat
     assert dev<=.02 and dev_c>.02, (dev,dev_c)
     # T4(e): the belly stays white under the cone; the detector sees green on the side.
     keel=[]
     for x in range(166,195):
         for y in (-.2,.2):
             h=first_hit(trees,Vector((x,y,0)),Vector((0,0,1)))
-            if h and h[2]!=1:
+            if h and h[2]!=1 and h[3]!="APU nozzle":
                 keel.append((x,y,h[2]))
     zg=(edge(BANDS[0][2],180)+edge(BANDS[0][3],180))/2
     det=first_hit(trees,Vector((180,20,zg)),Vector((0,-1,0)))
@@ -1976,6 +2131,102 @@ if not draft:
     print(f"T4(f) hook witness: {len(hook)} dark hits / 12 {hook}; detector at z 19.60 sees dark {sum(hdet)}/4")
     assert not hook and all(hdet), (hook,hdet)
 
+def group_tris(objs):
+    import numpy as np
+    t=[]
+    for o in objs:
+        o.data.calc_loop_triangles()
+        m=o.matrix_world
+        v=np.array([tuple(m@x.co) for x in o.data.vertices])
+        t.append(v[np.array([lt.vertices[:] for lt in o.data.loop_triangles])])
+    return np.vstack(t)
+
+
+def section_z(t,y,xmax=None):
+    # Points where triangle edges cross the plane at y (optionally forward of xmax).
+    import numpy as np
+    pts=[]
+    for i,j in ((0,1),(1,2),(2,0)):
+        a,b=t[:,i],t[:,j]
+        k=(a[:,1]-y)*(b[:,1]-y)<0
+        u=((y-a[k,1])/(b[k,1]-a[k,1]))[:,None]
+        pts.append(a[k]+u*(b[k]-a[k]))
+    p=np.vstack(pts)
+    return p if xmax is None else p[p[:,0]<=xmax]
+
+
+def dihedral(t,sgn,te):
+    import numpy as np
+    ys=[y for y in np.arange(31.5,81.81,2) if abs(y-34.247)>2.5 and abs(y-60.286)>2.5]
+    lo,hi=[],[]
+    for y in ys:
+        p=section_z(t,sgn*y,te(y)-1.2)
+        lo.append(p[:,2].min())
+        hi.append(p[:,2].max())
+    slope=lambda z:math.degrees(math.atan(np.polyfit(ys,z,1)[0]))
+    return slope(lo),slope(hi)
+
+
+if not draft:
+    import subprocess, numpy as np
+    # Gate DH: lower min-z and upper max-z envelopes of both wings (x forward of
+    # the canoe tabs), cowl bottoms and span. Controls: the c19 wing STL and the
+    # 7 deg wing without the 1.50 datum (c19 axis offsets over the undropped base).
+    dh={s:dihedral(group_tris([o for o,_ in groups["Wing_"+s]]),-1 if s=="L" else 1,lambda y:te_at(wing_data,y))
+        for s in ("L","R")}
+    cowl={g:min(v.co.z for o,_ in groups[g] for v in o.data.vertices) for g in groups if g.startswith("Engine_")}
+    allv=[v.co.y for g in groups if g!="Stand" for o,_ in groups[g] for v in o.data.vertices]
+    span=max(allv)-min(allv)
+    root=Path(__file__).resolve().parents[2]
+    c19t=[]
+    for n in subprocess.run(["git","-C",str(root),"ls-tree","--name-only","60974d67","Boeing747/stl/"],
+                            capture_output=True,text=True,check=True).stdout.split():
+        if Path(n).name.startswith("Wing_L_"):
+            raw=subprocess.run(["git","-C",str(root),"show","60974d67:"+n],capture_output=True,check=True).stdout
+            c19t.append(np.frombuffer(raw[84:],np.dtype([("n","<f4",3),("v","<f4",(3,3)),("a","<u2")]))["v"].astype(float))
+    c19_te=lambda y:te_at(c19_wing,y)
+    dh19=dihedral(np.vstack(c19t),-1,c19_te)
+    nd={"In":7.65+(11.85+(34.247-18)*K_DH-13.0)-7.15,"Out":9.45+(11.85+(60.286-18)*K_DH-14.84)-9.45}
+    cowl_nd={g:z+nd[g.split("_")[2]] for g,z in cowl.items()}
+    print("DH: lower/upper slope "+", ".join(f"{s} {a:.2f}/{b:.2f} deg" for s,(a,b) in dh.items())+
+          "; cowl bottoms "+", ".join(f"{g[7:]} {z:.2f}" for g,z in sorted(cowl.items()))+f"; span {span:.3f} "
+          f"(controls: c19 {dh19[0]:.2f}/{dh19[1]:.2f} deg; no datum cowl bottoms "+
+          ", ".join(f"{g[7:]} {z:.2f}" for g,z in sorted(cowl_nd.items()))+")")
+    ok_dh=lambda d:6.3<=d[0]<=7.3 and 3.6<=d[1]<=4.6
+    ok_cowl=lambda c:all((3.23<=z<=3.88) if g.endswith("In") else (5.16<=z<=6.03) for g,z in c.items())
+    assert all(map(ok_dh,dh.values())) and ok_cowl(cowl) and abs(span-168.802)<=.01, (dh,cowl,span)
+    assert not ok_dh(dh19) and not ok_cowl(cowl_nd), (dh19,cowl_nd)
+    # Gate MW: wall thickness above and below the wing mortise in both halves,
+    # ray pairs from the cavity centre at the corners and edge midpoints.
+    mw={}
+    for side,sg in (("L",-1),("R",1)):
+        t=BVHTree.FromPolygons(*[[tuple(o.matrix_world@v.co) for o,_ in groups["Fuselage_"+side] for v in o.data.vertices],
+                                 [[i+off for i in p.vertices] for off,(o,_) in zip(
+                                     [sum(len(q.data.vertices) for q,_ in groups["Fuselage_"+side][:k]) for k in range(len(groups["Fuselage_"+side]))],
+                                     groups["Fuselage_"+side]) for p in o.data.polygons]])
+        def outer(x,y,d):
+            # Root surface above (d 1) or below (d -1) the mortise centre line;
+            # inside the cavity the first hit is the mortise face, then the skin.
+            # Colour partitions leave inner faces, so the skin is the last hit.
+            o=Vector((x,sg*y,12.10))
+            h=t.ray_cast(o,Vector((0,0,d)),8)[0]
+            if h is None:
+                return None,None
+            inner=last=h.z
+            while h is not None:
+                last=h.z
+                h=t.ray_cast(h+Vector((0,0,d*1e-4)),Vector((0,0,d)),8)[0]
+            return inner,last
+        # The root ends at |y| 18.0 (the mortise runs out through it to 18.5).
+        pts=[(x,y) for x in (73.40,77.85,82.30) for y in (13.47,16,17.98)]
+        mw[side]=[(outer(x,y,1)[1]-outer(x,y,1)[0],outer(x,y,-1)[0]-outer(x,y,-1)[1]) for x,y in pts]
+        mw[side+"c"]=[outer(x,y,1)[1]-13.37 for x,y in pts+[(85.82,13.47),(85.82,16),(85.82,18.0)] if outer(x,y,1)[1] is not None]
+    roof=min(w[0] for s in "LR" for w in mw[s])
+    floor=min(w[1] for s in "LR" for w in mw[s])
+    roof_c=min(min(mw[s+"c"]) for s in "LR")
+    print(f"MW: mortise roof wall {roof:.3f}, floor wall {floor:.3f} (>=0.55; control unshortened box roof {roof_c:.3f})")
+    assert roof>=.55 and floor>=.55 and roof_c<.55, (mw)
+
 layout={}
 stats={}
 for group,parts in groups.items():
@@ -1994,16 +2245,8 @@ for group,parts in groups.items():
         obj.data.set_sharp_from_angle(angle=math.radians(24))
     if group.startswith("Fuselage"):
         rot=rotation("X",90 if group.endswith("R") else -90)
-    elif group.endswith("_Canoes"):
-        # Canoe tops on the bed: the lower wing land rotated level, then flipped.
-        rot=rotation("X",184.04 if "_L_" in group else 175.96)
     elif group.startswith("Wing"):
-        rot=rotation("X",4.04 if group.endswith("L") else -4.04)
-    elif group.startswith("Gear"):
-        # The outboard tire faces and strut door lie on the bed.
-        rot=rotation("X",-90 if group.startswith("Gear_R") else 90)
-    elif group.endswith("_Fan"):
-        rot=rotation("Y",90)
+        rot=rotation("X",7.0 if group.endswith("L") else -7.0)
     elif group.startswith("Engine"):
         rot=rotation("Y",-90)
     elif group=="Stand":
@@ -2013,10 +2256,15 @@ for group,parts in groups.items():
         rot=I
     layout[group]=[list(row) for row in rot]
 (out/"geometry.json").write_text(json.dumps(dict(colors=colors,parts=stats,joints=joints,rotations=layout,
-                                                tire_contacts=tire_contacts,stand=stand_info,grooves=groove_log,
-                                                gear_features=gear_features,
-                                                gear_variant="full" if nose_lugs else "no-lugs",
-                                                hubs=hubs,
+                                                stand=stand_info,grooves=groove_log,pins=PIN,
+                                                gear_doors=gear_door_log if not draft else [],
+                                                door_windows={s:[[round(c,4) for c in (*c_,*n_)] for _,_,(c_,n_) in w]
+                                                              for s,w in door_window_sites.items()},
+                                                door_window_outlines={s:[[[round(c,4) for c in q] for q in door_outline[(x,sg)]] for x,_,_ in w]
+                                                                      for (s,sg),w in zip((("L",-1),("R",1)),door_window_sites.values())}
+                                                if not draft else {},
+                                                engines=engine_axes,canoe_tabs=canoe_tabs,fan_ribs=fan_ribs,
+                                                acap_half_breadth=sorted(ACAP_HB.items()),
                                                 cockpit={g:cockpit_export(cockpit_info,s) for g,s in (("Fuselage_L",-1),("Fuselage_R",1))},
                                                 windows={s:[[round(c,4) for c in (*c_,*n_)] for _,_,(c_,n_) in w]
                                                          for s,w in window_sites.items()}),
@@ -2024,4 +2272,6 @@ for group,parts in groups.items():
 scene.world=bpy.data.worlds.new("Studio")
 bpy.context.preferences.filepaths.save_version=0
 bpy.ops.wm.save_as_mainfile(filepath=str(out/"Boeing747.blend"))
+KIT=["Fuselage_L","Fuselage_R","Wing_L","Wing_R","Engine_L_In","Engine_L_Out","Engine_R_In","Engine_R_Out","Stand"]
+assert sorted(groups)==sorted(KIT if not draft else KIT[:-1]), sorted(groups)
 print("AIRFRAME:",len(groups),"assemblies;",len(joints),"joints")
