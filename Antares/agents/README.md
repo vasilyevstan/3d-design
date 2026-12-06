@@ -38,6 +38,7 @@ The conductor records here every agent it creates, changes or retires, with the 
 |---|---|---|
 | round 16 | analytic runs as three agents (A, B, C) on three models; judge-designer, judge-images and judge-builder pinned to their own models | owner: three models challenge the analysis; judges on at least three models |
 | round 16 | conductor given authority over the flow and over the agents | owner: decide the proper flow from the judges' results; goal is six valid likeness-10 scores |
+| round 16 | P08 designer context retired; a fresh `3d-designer` context runs with a rebuild mandate, one region at a time (greenhouse, rear, front, wheels), one writer to `build.py` | passes 01-08 patched single specks and seams while likeness stayed at 7-8; the merged list asks for whole-surface rebuilds |
 
 ## Live status
 
