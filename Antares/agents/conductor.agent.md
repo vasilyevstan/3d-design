@@ -34,7 +34,9 @@ likeness 10 **and** the owner says yes. You never edit geometry, never vote and 
 - **Stage 1:** curve network, then a loft body (trial on the bonnet-wing-lamp junction first). Gates, analysts,
   judge-builder's shut-line check. Owner checkpoint 2: the plain body.
 - **Stage 2:** detailing by region, with a whole-car regression overlay after each region; judges at milestones.
-- **Opening phase:** cuts at the grooves, hinges, print and motion gates, P2S slicing.
+- **Opening phase (owner R24):** freeze the approved exterior (`Exterior-approved.blend` + tag, never edited again); make
+  the doors, bonnet and boot open in a SEPARATE blend derived from it; run the same loop until all 10: likeness against the
+  frozen exterior with `compare.py`, ease of build from the slice, motion and print gates.
 
 ## The cycle you run
 1. **WORK:** the designer changes data or curves and runs a headless build. Every change cites its reference.

@@ -89,8 +89,13 @@ shapes, no visual defects, printable without glue on a Bambu Lab P2S, with doors
 - front face, tail (with the spoiler), side, wheels;
 - a whole-car regression overlay after each region.
 
-**Opening phase** (after the owner approves the exterior): cut the panels from the approved surface; add hinges and
-clearances; run the motion and print gates; slice for the P2S.
+**Opening phase** (after all judges give likeness 10 and the owner approves the exterior):
+- **Freeze** the approved exterior: save it as `Antares/Exterior-approved.blend` with its `exterior.py` revision and a git
+  tag. It is never edited again; it is the likeness reference of the opening phase.
+- **Separate file:** the doors, bonnet and boot are made to open in ANOTHER blend file derived from the frozen exterior
+  (cut the panels from the approved surface; hinges and clearances; print in place, no glue, Bambu Lab P2S).
+- **Same loop** (WORK, ANALYZE, TEST, JUDGE) until every judge gives 10: likeness is checked against the frozen exterior
+  with `compare.py` (closed, it must look the same), ease of build from the slice, motion and print gates (judge-builder).
 
 ## One cycle: WORK -> ANALYZE -> TEST -> JUDGE -> repeat
 

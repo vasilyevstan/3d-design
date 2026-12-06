@@ -24,12 +24,12 @@ closed only when the owner says so; until then it stays open, however good the n
 | R16 | **Owner's screenshot, round 16: an end corner seen from the side** is a bulbous lump with a vertical seam through it. Find where on the model this was taken. | side view of the body ends |
 | R17 | **Owner's screenshot, round 16: the tail from behind.** A boxy boot with cushion-like rolled corners, an L-shaped black line at one corner that the other side does not have, small red bars for lamps. | rear view, boot lid, tail lamps, shut lines |
 | R18 | **Owner's screenshot, round 16: looking into an open window** shows a large flat panel and loose bright rails and posts: it does not read as a car. | through the side and rear window openings |
-
 | R19 | "What you have now is terrible, it is even worse than it was." The round-16 model is not a base: the exterior is rebuilt from references. | whole car |
 | R20 | "Do not invent shapes." Every line comes from a reference; a shape no reference shows is not built (PROTOCOL rule 1). | every change |
 | R21 | "You can take images from the internet, you can compare." Use internet photographs and factory dimensions of the same body; compare in images. | reference pack |
 | R22 | "The plan should be endless loop until you get it right." | exit rule |
 | R23 | It is a **sedan** (the owner's word), four doors. | wording, whole car |
+| R24 | "When you are done looping and the likeness is 10/10 save this model and in another blender file modify this model to have opening doors, trunk and the hood; run that in the loop to preserve the original model likeness, ease of print." | opening phase (PROTOCOL) |
 
 **Trim sheet (owner, round 17):** master photograph = the black sedan in a yard, front three-quarter; rear boot spoiler: yes;
 headlamp wipers: no; windows: open (no glass); free sources only (no bought drawing).
