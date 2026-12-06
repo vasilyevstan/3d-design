@@ -77,7 +77,8 @@ the reference pack's `FORMATS.md`; final mm). Each subcommand writes images, `re
 python3 Antares/agents/tools/compare.py extract --blend Antares/Antares.blend --out WORK/model_lines.json [--names bonnet_front_edge ...]
 python3 Antares/agents/tools/compare.py curves  --model Antares/data/exterior_lines.json --ref REF/curves.json --out WORK/cmp/curves
 python3 Antares/agents/tools/compare.py views   --blend Antares/Antares.blend --cameras REF/cameras/*.json front side_L \
-        --lines REF/lines/*.json [--model-lines Antares/data/exterior_lines.json] [--ref REF/curves.json] --out WORK/cmp/views
+        --lines REF/lines/*.json [--model-lines Antares/data/exterior_lines.json] [--ref REF/curves.json] \
+        [--mode symmetric|one-sided] [--line-map REF/line_map.json] --out WORK/cmp/views
 python3 Antares/agents/tools/compare.py zebra   --blend Antares/Antares.blend --cameras REF/cameras/*.json --out WORK/cmp/zebra
 python3 Antares/agents/tools/compare_selftest.py --out WORK/compare_selftest   # negative control: must print SELFTEST: PASS
 ```
@@ -86,6 +87,25 @@ python3 Antares/agents/tools/compare_selftest.py --out WORK/compare_selftest   #
   straight reference lines also need a straight model line (<= 0.1 mm); profile plots for bonnet_front_edge x(y), z(y) and centreline z(x).
 - `views`: per camera (built-ins `side_L side_R front rear top` ORTHO at 0.05 mm/px, `front34 rear34 side_persp` PERSP) the
   silhouette and projected model lines against the traced lines, and the straightness test in matched photographs (the model may not
-  be less straight than the photo by more than the camera residual). Overlays and per-line crops, stamped.
+  be less straight than the photo by more than the camera residual). Overlays and per-line crops, stamped. Each compared line
+  lists its worst traced samples with the model point (x, y, z mm; silhouette points by ray cast) and the image-plane move that
+  brings the model onto the trace.
+- Partial traces (`views --mode one-sided`): the default metric is symmetric, so model length outside a trace that covers only
+  the visible part (a belt line behind a mirror, the front half of an arch) counts as error. One-sided measures only traced
+  sample -> nearest projected model line (or silhouette); model parts outside the trace's extent are ignored. Per line,
+  `"coverage": "partial"` in the traced-lines json makes that line one-sided and `"coverage": "full"` symmetric, whatever
+  `--mode` says, so one file can mix both. Mark coverage; never shorten or move traced points to fit.
+- Line map (`views --line-map MAP.json`) for traces whose name or meaning differs from the model line:
+  `{"lines": {"<trace line>" or "<view>/<trace line>": entry}}` (the view-specific key wins). An entry
+  `{"model": "<model line>" | ["<a>", "<b>", "silhouette"], "slice": {"x": [lo, hi], "y": [..], "z": [..]},
+  "coverage": "partial", "drop": [{"u": [lo, hi], "v": [lo, hi], "reason": ".."}], "reason": ".."}` compares the trace with the
+  union of those model lines, each cut to the slice box (world mm), and/or the silhouette, and leaves traced samples inside the
+  drop boxes (image px; e.g. a part the model does not have) unjudged; `{"exclude": "<reason>"}` skips the line. Every entry
+  needs a reason; report.md prints the whole map, each mapping, dropped-sample count and exclusion with its reason (nothing is
+  dropped silently). Typical uses: `roof` traced as the silhouette top in photo_front34 or side_photo -> `"silhouette"`; an
+  `outline` traced without wheels that climbs into the arches -> `["silhouette", "arch_FL", "arch_RL"]`; a bumper top traced
+  on the side return in side_photo -> the side-return model line sliced to that side.
 - `zebra`: zebra-stripe and glossy dark-green renders at the given cameras and the three standard views, stamped.
-- The self-test fails the legacy bonnet edge (z +2.3 mm, x +6.6 mm, not straight) and passes a straight, level edge.
+- The self-test fails the legacy bonnet edge (z +2.3 mm, x +6.6 mm, not straight) and passes a straight, level edge; a half
+  trace of that edge fails symmetric, passes one-sided (and still fails the legacy edge one-sided), and passes renamed with
+  `"coverage": "partial"` through a line map that also excludes a line with its reason shown in report.md.

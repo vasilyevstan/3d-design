@@ -8,7 +8,9 @@ Usage: python3 compare_selftest.py [--out DIR] [--blend Antares/Antares.blend]
   B  reference curves against themselves: curves must PASS with deviations ~0.
   C  a synthetic blend whose bonnet box has a straight, level front edge at the reference position:
      extract + curves (+ straightness) + views must PASS (the extractor does not invent curvature).
-Prints SELFTEST: PASS (exit 0) only if A fails and B and C pass, else SELFTEST: FAIL with details (exit 1).
+  D  half of the edge traced: views symmetric (default) must FAIL it on C, --mode one-sided must PASS it on C and FAIL it
+     on A; renamed with "coverage": "partial" and mapped by --line-map it passes, and an excluded line shows its reason.
+Prints SELFTEST: PASS (exit 0) only if A fails and B, C and D behave as stated, else SELFTEST: FAIL with details (exit 1).
 """
 import argparse
 import json
@@ -145,13 +147,60 @@ def main():
     if rc_cv != 0 or not cv.get("pass"):
         problems.append("C: views did not pass the synthetic straight edge")
 
+    # Case D: partial traces and the line map. Half of the edge (y -22..0) traced: symmetric must FAIL it on the synthetic
+    # edge (the untraced half counts as error), one-sided must PASS it there and still FAIL the legacy edge; a renamed
+    # partial trace mapped onto the model edge passes and an excluded line is reported with its reason.
+    D = out / "D"; D.mkdir(exist_ok=True)
+    half = [p for p, y in zip(uv.round(3).tolist(), ys) if y <= 0]
+    half_tr = dict(traced, lines={"bonnet_front_edge": {"pts": half, "closed": False, "straight": True,
+                                                         "confidence": "high", "note": "left half only"}})
+    halfp = D / "lines_half.json"; halfp.write_text(json.dumps(half_tr, indent=1))
+    why_ex = "selftest: reflection on the bonnet, not a body line"
+    map_tr = dict(traced, lines={"bonnet_half": {"pts": half, "closed": False, "coverage": "partial", "confidence": "high"},
+                                 "glare": {"pts": [[100.0, 100.0], [300.0, 120.0]], "closed": False, "confidence": "low"}})
+    mapp, lmp = D / "lines_mapped.json", D / "line_map.json"
+    mapp.write_text(json.dumps(map_tr, indent=1))
+    lmp.write_text(json.dumps({"lines": {
+        "bonnet_half": {"model": "bonnet_front_edge", "reason": "selftest: same edge under another name"},
+        "glare": {"exclude": why_ex}}}, indent=1))
+    common = ["--cameras", camp, "--ref", out / "curves.json"]
+    rc_d1 = run(["views", "--blend", blend, *common, "--lines", halfp, "--model-lines", C / "model_lines.json",
+                 "--mode", "one-sided", "--out", D / "one_sided"], log)
+    rc_d2 = run(["views", "--blend", blend, *common, "--lines", halfp, "--model-lines", C / "model_lines.json",
+                 "--out", D / "symmetric"], log)
+    rc_d3 = run(["views", "--blend", a.blend, *common, "--lines", halfp, "--model-lines", A / "model_lines.json",
+                 "--mode", "one-sided", "--out", D / "legacy_one_sided"], log)
+    rc_d4 = run(["views", "--blend", blend, *common, "--lines", mapp, "--model-lines", C / "model_lines.json",
+                 "--line-map", lmp, "--out", D / "mapped"], log)
+
+    def dline(d, n):
+        return rep(f"D/{d}")["cameras"].get("selftest_front34", {}).get("lines", {}).get(n, {})
+    d1, d2, d3 = dline("one_sided", "bonnet_front_edge"), dline("symmetric", "bonnet_front_edge"), \
+        dline("legacy_one_sided", "bonnet_front_edge")
+    d4, d4x = dline("mapped", "bonnet_half"), dline("mapped", "glare")
+    md4 = (D / "mapped" / "report.md").read_text()
+    d_res = (f"D partial trace: one-sided rc={rc_d1} max {d1.get('max', -1):.2f} px; symmetric rc={rc_d2} max "
+             f"{d2.get('max', -1):.1f} px; legacy one-sided rc={rc_d3} max {d3.get('max_mm', -1):.2f} mm; mapped+coverage "
+             f"rc={rc_d4} mode {d4.get('mode')} max {d4.get('max', -1):.2f} px, excluded line reported={why_ex in md4}")
+    if rc_d1 != 0 or d1.get("mode") != "one-sided" or not d1.get("pass"):
+        problems.append("D: one-sided did not pass the half trace of the synthetic straight edge")
+    if rc_d2 != 1 or d2.get("pass") is not False:
+        problems.append("D: symmetric (default) did not fail the half trace")
+    if rc_d3 != 1 or d3.get("pass") is not False:
+        problems.append("D: one-sided did not fail the legacy edge")
+    if rc_d4 != 0 or d4.get("mode") != "one-sided" or not d4.get("pass") or d4.get("model") != "bonnet_front_edge":
+        problems.append("D: the mapped partial trace (coverage key + line map) did not pass")
+    if not d4x.get("excluded") or why_ex not in md4 or "EXCLUDED" not in md4:
+        problems.append("D: the excluded line and its reason are not in report.md")
+
     (out / "selftest.log").write_text("\n\n".join(log))
-    print(a_res); print(b_res); print(c_res)
+    print(a_res); print(b_res); print(c_res); print(d_res)
     print(f"outputs: {out}")
     if problems:
         print("SELFTEST: FAIL"); [print("  - " + x) for x in problems]
         return 1
-    print("SELFTEST: PASS (legacy bonnet edge fails, straight level edge and self-comparison pass)")
+    print("SELFTEST: PASS (legacy bonnet edge fails, straight level edge and self-comparison pass; partial traces and "
+          "the line map judged correctly)")
     return 0
 
 

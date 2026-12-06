@@ -23,6 +23,7 @@ Subcommands. Each writes its images, report.json and report.md into --out and ex
       and max <= 0.5 mm; other (interior) lines max <= 0.4 mm; straightness <= 0.1 mm. A reference entry may override
       with "tol": {"p95": .., "max": .., "straight": ..}.
   views --blend F.blend [--cameras CAM ...] [--lines traced.json ...] [--model-lines model_lines.json] [--ref curves.json]
+        [--mode symmetric|one-sided] [--line-map MAP.json]
       CAM is a camera json (FORMATS.md) or a built-in: side_L side_R front rear top (ORTHO, --mm-per-px, default 0.05)
       or front34 rear34 side_persp (PERSP). Default: the five ORTHO views. Renders silhouette mask + shaded image at the
       camera's full resolution and compares (a) silhouette contour vs traced "outline", (b) each projected model line vs
@@ -30,6 +31,17 @@ Subcommands. Each writes its images, report.json and report.md into --out and ex
       projected model deviation; the model fails if it exceeds the photo's by more than the camera residual).
       Gates: ORTHO in mm as in curves; PERSP p95 <= R and max <= 2R px, R = worst fit.holdout err_px (default 1 px).
       Without --model-lines the lines are extracted from the blend. --ref projects the reference curves as well.
+      --mode one-sided: per traced sample the distance to the nearest projected model line (or silhouette); model parts
+      outside the trace's extent are ignored (for partial traces). Symmetric is the default. A traced line with
+      "coverage": "partial" is one-sided and "coverage": "full" symmetric whatever --mode says.
+      --line-map MAP.json: {"lines": {"<trace line>" or "<view>/<trace line>": entry}} (the view-specific key wins):
+        {"model": "<model line>" | ["<a>", "<b>", "silhouette"], "slice": {"x": [lo, hi], "y": [..], "z": [..]},
+         "coverage": "partial" | "full", "drop": [{"u": [lo, hi], "v": [lo, hi], "reason": ".."}], "reason": ".."}
+        compares the trace with the union of those model lines (each cut to the slice box, world mm) and/or the
+        silhouette, ignoring traced samples inside the drop boxes (image px); or {"exclude": "<reason>"} skips the line.
+        Every entry, mapping and exclusion is printed with its reason in report.md (nothing is dropped silently).
+      Each compared line reports the worst traced samples: model point (x, y, z mm; silhouette points by ray cast) and the
+      move, in the image plane at that point, that brings the model onto the trace.
       Overlays: reference image (or the shaded render) at 50 %, traced lines orange, model silhouette blue, model lines
       cyan, reference curves green, best-fit straight lines yellow; plus a zoomed crop per named line.
   zebra --blend F.blend [--cameras CAM ...] [--samples 16] [--res-scale 100]
@@ -433,6 +445,18 @@ def worker_main(job_path):
             bmin, bmax = np.minimum(bmin, w), np.maximum(bmax, w)
     res = {"bbox": [bmin.tolist(), bmax.tolist()], "body_objects": len(body),
            "hidden": [o.name for o in hidden], "cameras": [], "lines": {}, "line_source": {}}
+    if job.get("raycast") is not None:  # rays [ox, oy, oz, dx, dy, dz] -> first hit on the rendered body (world mm) or None
+        from mathutils import Vector
+        from mathutils.bvhtree import BVHTree
+        T = [t for t in (_w_tris(o, dg) for o in body) if len(t)]
+        T = np.concatenate(T) if T else np.zeros((0, 3, 3))
+        bvh = BVHTree.FromPolygons(T.reshape(-1, 3).tolist(), np.arange(len(T) * 3).reshape(-1, 3).tolist())
+        res["hits"] = []
+        for r in job["raycast"]:
+            loc = bvh.ray_cast(Vector(r[:3]), Vector(r[3:]))[0]
+            res["hits"].append(None if loc is None else list(loc))
+        Path(job["result"]).write_text(json.dumps(res))
+        return
     want = job.get("extract") or []
     if want:
         emb, where = _w_embedded(bpy)
@@ -558,6 +582,56 @@ def sym_dist(A, B, sample, fine, closed_a=False, closed_b=False):
             "model_to_ref": {"p95": float(np.percentile(d1, 95)), "max": float(d1.max())},
             "ref_to_model": {"p95": float(np.percentile(d2, 95)), "max": float(d2.max())},
             "worst_at": [round(float(c), 3) for c in worst[0]], "worst_on": worst[1]}
+
+
+def densify_carry(P, Q, step, closed=False):
+    """densify() of the 2D polyline P that carries the rows of Q (e.g. the 3D source points) along by linear interpolation."""
+    P, Q = np.asarray(P, float), np.asarray(Q, float)
+    if closed and len(P) > 2:
+        P, Q = np.vstack([P, P[:1]]), np.vstack([Q, Q[:1]])
+    if len(P) < 2:
+        return P.copy(), Q.copy()
+    op, oq = [], []
+    for a, b, qa, qb in zip(P[:-1], P[1:], Q[:-1], Q[1:]):
+        n = max(1, int(math.ceil(np.linalg.norm(b - a) / step)))
+        t = (np.arange(n) / n)[:, None]
+        op.append(a + (b - a) * t); oq.append(qa + (qb - qa) * t)
+    op.append(P[-1:]); oq.append(Q[-1:])
+    return np.vstack(op), np.vstack(oq)
+
+
+def match_dist(polys, T, closed_t, one_sided, sample=0.5, fine=0.1, keep=None):
+    """Traced polyline T against a set of model polylines [(uv, closed, P3 or None), ...] (image px).
+    one_sided: only traced samples -> nearest model sample (model parts outside the trace's extent are ignored);
+    otherwise symmetric (max of both directions, as sym_dist). keep(uv) -> bool mask of the traced samples to judge.
+    Also returns per-sample data for locating failures: traced uv, nearest model uv and its 3D point (nan if unknown)."""
+    from scipy.spatial import cKDTree
+    mu, m3 = [], []
+    for uv, closed, P3 in polys:
+        q = np.full((len(uv), 3), np.nan) if P3 is None else P3
+        a, b = densify_carry(uv, q, fine, closed)
+        mu.append(a); m3.append(b)
+    mu, m3 = np.vstack(mu), np.vstack(m3)
+    b = densify(T, sample, closed_t)
+    n_all = len(b)
+    if keep is not None:
+        b = b[keep(b)]
+    if len(b) < 2:
+        return None
+    d2, i2 = cKDTree(mu).query(b)
+    res = {"ref_to_model": {"p95": float(np.percentile(d2, 95)), "max": float(d2.max())},
+           "samples": len(b), "samples_dropped": n_all - len(b),
+           "_trace_uv": b, "_d": d2, "_model_uv": mu[i2], "_model_3d": m3[i2]}
+    if one_sided:
+        res.update({"p95": res["ref_to_model"]["p95"], "max": res["ref_to_model"]["max"], "model_to_ref": None,
+                    "worst_on": "reference"})
+        return res
+    a = np.vstack([densify(uv, sample, closed) for uv, closed, _ in polys])
+    d1, _ = cKDTree(densify(b, fine)).query(a)
+    res.update({"p95": float(max(np.percentile(d1, 95), res["ref_to_model"]["p95"])), "max": float(max(d1.max(), d2.max())),
+                "model_to_ref": {"p95": float(np.percentile(d1, 95)), "max": float(d1.max())},
+                "worst_on": "model" if d1.max() > d2.max() else "reference"})
+    return res
 
 
 def line_dev(P):
@@ -792,6 +866,168 @@ def _label(d, xy, text, col, f):
 COL = {"traced": (255, 120, 0), "sil": (40, 110, 255), "model": (0, 230, 255), "ref": (60, 220, 60),
        "fit": (255, 235, 0)}
 
+MAP_KEYS = {"model", "slice", "coverage", "drop", "exclude", "reason", "note"}
+
+
+def die(msg):
+    sys.stderr.write(f"compare.py: {msg}\n")
+    raise SystemExit(2)
+
+
+def load_line_map(path):
+    """--line-map json: {"lines": {"<trace line>" | "<view>/<trace line>": entry}}. An entry either excludes the trace line
+    ({"exclude": "<reason>"}) or redirects it ({"model": name | [names] | "silhouette", "slice": {"x": [lo, hi], ...},
+    "coverage": "partial" | "full", "drop": [{"u": [lo, hi], "v": [lo, hi], "reason": ".."}], "reason": ".."})."""
+    if not path:
+        return {}
+    try:
+        lm = json.loads(Path(path).read_text()).get("lines")
+    except (OSError, ValueError, AttributeError) as ex:
+        die(f"--line-map {path}: {ex}")
+    if not isinstance(lm, dict):
+        die(f"--line-map {path}: needs an object \"lines\"")
+    for k, e in lm.items():
+        bad = set(e) - MAP_KEYS if isinstance(e, dict) else {"(not an object)"}
+        if bad:
+            die(f"--line-map entry {k}: unknown keys {sorted(bad)}")
+        if "exclude" in e:
+            if not (isinstance(e["exclude"], str) and e["exclude"].strip()):
+                die(f"--line-map entry {k}: \"exclude\" must be the reason (non-empty text)")
+            continue
+        if not (isinstance(e.get("reason"), str) and e["reason"].strip()):
+            die(f"--line-map entry {k}: a \"reason\" is required")
+        m = e.get("model")
+        if m is not None and not (isinstance(m, str) or (isinstance(m, list) and m and all(isinstance(x, str) for x in m))):
+            die(f"--line-map entry {k}: \"model\" must be a name or a list of names")
+        if e.get("coverage") not in (None, "partial", "full"):
+            die(f"--line-map entry {k}: coverage must be \"partial\" or \"full\"")
+        for ax, r in (e.get("slice") or {}).items():
+            if ax not in AXES or len(r) != 2:
+                die(f"--line-map entry {k}: slice needs {{\"x\"|\"y\"|\"z\": [lo, hi]}}")
+        for dbox in e.get("drop") or []:
+            if not (isinstance(dbox.get("reason"), str) and dbox["reason"].strip()) or not ({"u", "v"} & set(dbox)):
+                die(f"--line-map entry {k}: every drop box needs \"u\" and/or \"v\" ranges and a \"reason\"")
+    return lm
+
+
+def slice_runs(P, closed, rng):
+    """Split a 3D polyline into the runs of points inside the box rng {"x": [lo, hi], ...} (no bridging across gaps)."""
+    if not rng:
+        return [(P, closed)]
+    m = np.ones(len(P), bool)
+    for ax, (lo, hi) in rng.items():
+        c = P[:, AXES.index(ax)]
+        m &= (c >= lo) & (c <= hi)
+    if m.all():
+        return [(P, closed)]
+    if closed:
+        k = int(np.argmin(m))
+        P, m = np.roll(P, -k, 0), np.roll(m, -k)
+    runs, cur = [], []
+    for p, ok in zip(P, m):
+        if ok:
+            cur.append(p)
+        elif cur:
+            runs.append(cur); cur = []
+    if cur:
+        runs.append(cur)
+    return [(np.asarray(r), False) for r in runs if len(r) >= 2]
+
+
+def cam_ray(cam, uv):
+    """World ray (origin, unit direction) through image point uv."""
+    R = quat_to_mat(cam["rotation_quat_wxyz"])
+    if cam["type"] == "ORTHO":
+        return unproject_ortho(cam, [uv])[0], -R[:, 2]
+    k = px_scale(cam)
+    vf, _ = _fit(cam)
+    xl = (uv[0] - cam["width"] / 2 + cam.get("shift_x", 0.0) * vf) / k
+    yl = (cam["height"] / 2 - uv[1] + cam.get("shift_y", 0.0) * vf) / k
+    d = R @ np.array([xl, yl, -1.0])
+    return np.asarray(cam["location"], float), d / np.linalg.norm(d)
+
+
+def move_vec(cam, trace_uv, model_uv, p3, mmpp):
+    """World vector (mm) that moves the model point onto the traced point within the image plane at that point."""
+    R = quat_to_mat(cam["rotation_quat_wxyz"])
+    s = mmpp
+    if cam["type"] != "ORTHO" and p3 is not None and np.all(np.isfinite(p3)):
+        s = float(project(cam, p3)[1][0]) / px_scale(cam)
+    du, dv = np.asarray(trace_uv, float) - np.asarray(model_uv, float)
+    return (du * R[:, 0] - dv * R[:, 1]) * s
+
+
+def move_text(v, p3):
+    parts = []
+    for i in np.argsort(-np.abs(v)):
+        if abs(v[i]) < 0.02:
+            continue
+        if i == 0:
+            w = "rearward" if v[i] > 0 else "forward"
+        elif i == 2:
+            w = "up" if v[i] > 0 else "down"
+        elif p3 is not None and np.isfinite(p3[1]) and abs(p3[1]) > 1.0:
+            w = "outboard" if np.sign(v[i]) == np.sign(p3[1]) else "inboard"
+        else:
+            w = "to car right" if v[i] > 0 else "to car left"
+        parts.append(f"{AXES[i]} {v[i]:+.2f} ({w})")
+    return ", ".join(parts) or "< 0.02 mm"
+
+
+def locate_failures(cam, st, mmpp, thr_mm, filled=None, queries=None):
+    """Runs of traced samples farther than thr_mm from the model: worst point, span, model 3D point, move vector.
+    Silhouette points (no 3D) get a ray-cast query through the nearest pixel inside the silhouette (filled later)."""
+    d_mm = st["_d"] * mmpp
+    over = d_mm > thr_mm
+    runs, i = [], 0
+    while i < len(over):
+        if over[i]:
+            j = i
+            while j + 1 < len(over) and over[j + 1]:
+                j += 1
+            runs.append((i, j)); i = j + 1
+        else:
+            i += 1
+    out = []
+    for i, j in sorted(runs, key=lambda r: -d_mm[r[0]:r[1] + 1].max())[:3]:
+        k = i + int(np.argmax(d_mm[i:j + 1]))
+        f = {"d_mm": float(d_mm[k]), "samples": int(j - i + 1), "trace_uv": st["_trace_uv"][k].round(2).tolist(),
+             "model_uv": st["_model_uv"][k].round(2).tolist()}
+        pts = {"at": k, "from": i, "to": j}
+        for key, idx in pts.items():
+            p = st["_model_3d"][idx]
+            f[key] = [round(float(c), 2) for c in p] if np.all(np.isfinite(p)) else None
+            if f[key] is None and queries is not None and filled is not None:
+                uv = st["_model_uv"][idx]
+                H, W = filled.shape
+                c0, r0 = int(np.floor(uv[0])), int(np.floor(uv[1]))
+                best = None
+                for r in range(max(0, r0 - 3), min(H, r0 + 4)):
+                    for c in range(max(0, c0 - 3), min(W, c0 + 4)):
+                        if filled[r, c]:
+                            dd = (c + 0.5 - uv[0]) ** 2 + (r + 0.5 - uv[1]) ** 2
+                            if best is None or dd < best[0]:
+                                best = (dd, (c + 0.5, r + 0.5))
+                if best:
+                    o, dv = cam_ray(cam, best[1])
+                    queries.append((f, key, o.tolist() + dv.tolist()))
+        f["move_mm"] = move_vec(cam, st["_trace_uv"][k], st["_model_uv"][k], st["_model_3d"][k], mmpp).round(3).tolist()
+        out.append(f)
+    return out
+
+
+def _where_text(fails):
+    if not fails:
+        return ""
+    s = []
+    for f in fails:
+        at = "(" + ", ".join(f"{c:.1f}" for c in f["at"]) + ")" if f.get("at") else f"px {f['trace_uv']}"
+        span = ""
+        if f.get("from") and f.get("to") and f["samples"] > 1:
+            span = f" over ({', '.join(f'{c:.1f}' for c in f['from'])})..({', '.join(f'{c:.1f}' for c in f['to'])})"
+        s.append(f"{f['d_mm']:.2f} mm at {at}{span}; move {move_text(np.asarray(f['move_mm']), f.get('at') and np.asarray(f['at']))}")
+    return " / ".join(s)
+
 
 def cmd_views(a):
     from PIL import Image, ImageDraw
@@ -813,6 +1049,7 @@ def cmd_views(a):
         t = json.loads(Path(lp).read_text()); t["_path"] = str(lp); traced.append(t)
     model_lines = json.loads(Path(a.model_lines).read_text()) if a.model_lines else None
     ref = json.loads(Path(a.ref).read_text()) if a.ref else {}
+    line_map, used_map, ray_queries = load_line_map(a.line_map), set(), []
     job = {"cameras": specs, "render": "views", "out": str(raw), "mm_per_px": a.mm_per_px, "exclude": a.exclude,
            "extract": [] if model_lines is not None else ["bonnet_front_edge", "centreline", "plan_halfwidth"]}
     res = run_worker(a.blend, job, raw)
@@ -854,7 +1091,7 @@ def cmd_views(a):
             uv, dep = project(cam, e["pts"])
             ok = dep > 0
             if ok.sum() >= 2:
-                proj[n] = (uv[ok], float(np.median(dep[ok])), e)
+                proj[n] = (uv[ok], float(np.median(dep[ok])), e, np.asarray(e["pts"], float)[ok])
         rproj = {}
         for n, e in ref.items():
             if n.startswith("outline"):
@@ -867,18 +1104,78 @@ def cmd_views(a):
             if len(T) < 2:
                 continue
             cls = gate_for(n, {})
-            if n == "outline":
-                if not len(sil):
-                    continue
-                st = sym_dist(sil, T, 0.5, 0.1, False, e.get("closed", False))
-                mmpp = mm_per_px(cam, d_ctr)
-            elif n in proj:
-                st = sym_dist(proj[n][0], T, 0.5, 0.1, proj[n][2].get("closed", False), e.get("closed", False))
-                mmpp = mm_per_px(cam, proj[n][1])
-            else:
-                crep["lines"][n] = {"compared": False, "why": "no model line of that name"}
+            me = line_map.get(f"{name}/{n}") or line_map.get(f"{cam.get('view')}/{n}") or line_map.get(n)
+            if me is not None:
+                used_map.add(next(k for k in (f"{name}/{n}", f"{cam.get('view')}/{n}", n) if k in line_map))
+            if me and "exclude" in me:
+                crep["lines"][n] = {"compared": False, "excluded": True, "why": f"excluded by line map: {me['exclude']}"}
                 continue
+            cov = (me or {}).get("coverage") or e.get("coverage")
+            if cov not in (None, "partial", "full"):
+                die(f"trace {n} ({name}): coverage must be \"partial\" or \"full\"")
+            one_sided = cov == "partial" or (cov is None and a.mode == "one-sided")
+            st = None
+            if me is None and not one_sided:  # unchanged symmetric path
+                if n == "outline":
+                    if not len(sil):
+                        continue
+                    st = sym_dist(sil, T, 0.5, 0.1, False, e.get("closed", False))
+                    mmpp = mm_per_px(cam, d_ctr)
+                elif n in proj:
+                    st = sym_dist(proj[n][0], T, 0.5, 0.1, proj[n][2].get("closed", False), e.get("closed", False))
+                    mmpp = mm_per_px(cam, proj[n][1])
+                else:
+                    crep["lines"][n] = {"compared": False, "why": "no model line of that name"}
+                    continue
+                target, mode_s = ("silhouette" if n == "outline" else n), "symmetric"
+                loc_polys = [(c, True, None) for c in cs] if n == "outline" else \
+                    [(proj[n][0], proj[n][2].get("closed", False), proj[n][3])]
+            if st is None:
+                names = (me or {}).get("model") or ("silhouette" if n == "outline" else n)
+                names = [names] if isinstance(names, str) else list(names)
+                polys, deps, missing = [], [], []
+                for mn in names:
+                    if mn == "silhouette":
+                        polys += [(c, True, None) for c in cs]
+                        deps.append(d_ctr)
+                        continue
+                    if mn not in model_lines:
+                        missing.append(mn); continue
+                    ml = model_lines[mn]
+                    for P3, cl in slice_runs(np.asarray(ml["pts"], float), ml.get("closed", False), (me or {}).get("slice")):
+                        uv, dep = project(cam, P3)
+                        ok = dep > 0
+                        if ok.sum() >= 2:
+                            polys.append((uv[ok], cl and ok.all(), P3[ok])); deps.append(float(np.median(dep[ok])))
+                if missing and me:
+                    die(f"--line-map entry for {name}/{n}: model line(s) {missing} not in the model lines")
+                if not polys:
+                    crep["lines"][n] = {"compared": False, "why": "no model line of that name" if not me else
+                                        f"mapped model {names} not visible in this camera"}
+                    continue
+                drops = (me or {}).get("drop") or []
+
+                def keep(b, drops=drops):
+                    k = np.ones(len(b), bool)
+                    for dbx in drops:
+                        inb = np.ones(len(b), bool)
+                        for ax, i in (("u", 0), ("v", 1)):
+                            if ax in dbx:
+                                inb &= (b[:, i] >= dbx[ax][0]) & (b[:, i] <= dbx[ax][1])
+                        k &= ~inb
+                    return k
+                st = match_dist(polys, T, e.get("closed", False), one_sided, keep=keep if drops else None)
+                if st is None:
+                    crep["lines"][n] = {"compared": False, "why": "fewer than two traced samples left after the drop boxes"}
+                    continue
+                mmpp = mm_per_px(cam, float(np.median(deps)))
+                target, mode_s = "+".join(names), ("one-sided" if one_sided else "symmetric")
+                if (me or {}).get("slice"):
+                    target += " [" + ", ".join(f"{k} {v[0]}..{v[1]}" for k, v in me["slice"].items()) + "]"
             st["p95_mm"], st["max_mm"], st["mm_per_px"] = st["p95"] * mmpp, st["max"] * mmpp, mmpp
+            st.update({"model": target, "mode": mode_s, "coverage": cov})
+            if me:
+                st["map"] = {"reason": me["reason"], "drop": [dict(dbx) for dbx in me.get("drop") or []]}
             why = []
             if ortho:
                 if cls.get("p95") is not None and st["p95_mm"] > cls["p95"]:
@@ -890,6 +1187,12 @@ def cmd_views(a):
                     why.append(f"p95 {st['p95']:.1f} px > residual {resid:.2f}")
                 if st["max"] > 2 * resid:
                     why.append(f"max {st['max']:.1f} px > 2 x residual {2 * resid:.2f}")
+            loc = st if "_d" in st else match_dist(loc_polys, T, e.get("closed", False), True)
+            if loc is not None:  # where the traced samples are off (traced side; the symmetric metric may add model-side error)
+                thr = cls["p95"] if cls.get("p95") is not None else cls["max"]
+                st["fail_regions"] = locate_failures(cam, loc, mmpp, thr, filled, ray_queries)
+            for k in [k for k in st if k.startswith("_")]:
+                st.pop(k)
             st.update({"compared": True, "class": cls["class"], "pass": not why, "why": why})
             crep["lines"][n] = st
             if why:
@@ -897,8 +1200,10 @@ def cmd_views(a):
             if e.get("straight"):
                 pdv = line_dev(T)[0]
                 s = {"photo_dev_px": pdv, "photo_dev_mm": pdv * mmpp, "residual_px": resid}
-                if n in proj:
-                    mdv = line_dev(proj[n][0])[0]
+                sm = n if n in proj else next((x for x in ([(me or {}).get("model")] if isinstance((me or {}).get("model"), str)
+                                                          else (me or {}).get("model") or []) if x in proj), None)
+                if sm:
+                    mdv = line_dev(proj[sm][0])[0]
                     s.update({"model_dev_px": mdv, "model_dev_mm": mdv * mmpp, "pass": mdv <= pdv + resid})
                     if mdv > pdv + resid:
                         bad.add(n)
@@ -926,7 +1231,7 @@ def cmd_views(a):
         d = ImageDraw.Draw(ov)
         for n, uv in rproj.items():
             _draw_poly(d, uv, COL["ref"], lw, ref[n].get("closed", False))
-        for n, (uv, _, e) in proj.items():
+        for n, (uv, _, e, _) in proj.items():
             _draw_poly(d, uv, COL["model"], lw, e.get("closed", False))
         for n, e in tr.items():
             _draw_poly(d, e["pts"], COL["traced"], lw, e.get("closed", False))
@@ -979,23 +1284,42 @@ def cmd_views(a):
         crep["pass"] = not why_cam; crep["why"] = why_cam
         rep["cameras"][name] = crep
         failing += [f"{name}/{n}" for n in sorted(bad)]
-        rows.append(f"## {name} ({cam['type']}, {W}x{H}, {crep['mm_per_px_at_car']:.4f} mm/px at the car, residual "
-                    f"{resid:.2f} px, projection check {proj_err:.3f} px)")
+    if ray_queries:  # 3D points of silhouette failures: ray cast through the nearest pixel inside the silhouette
+        hits = run_worker(a.blend, {"raycast": [q[2] for q in ray_queries], "exclude": a.exclude, "out": str(raw)}, raw,
+                          "blender_raycast.log")["hits"]
+        for (f, key, _), h in zip(ray_queries, hits):
+            f[key] = None if h is None else [round(float(c), 2) for c in h]
+    if line_map:
+        rows += ["## Line map", "", f"{a.line_map}", ""]
+        for k, e in line_map.items():
+            what = f"EXCLUDED: {e['exclude']}" if "exclude" in e else (
+                f"model {e.get('model', '(same name)')}" + (f", slice {e['slice']}" if e.get("slice") else "") +
+                (f", coverage {e['coverage']}" if e.get("coverage") else "") + f": {e['reason']}" +
+                "".join(f"; drop traced samples in u {d.get('u', 'all')} v {d.get('v', 'all')}: {d['reason']}"
+                        for d in e.get("drop") or []))
+            rows.append(f"- {k}: {what}" + ("" if k in used_map else " (not used: no such traced line in these views)"))
         rows.append("")
-        rows.append("| line | p95 px | max px | p95 mm | max mm | verdict |")
-        rows.append("|---|---|---|---|---|---|")
+    for name, crep in rep["cameras"].items():
+        W, H = crep["size"]
+        rows.append(f"## {name} ({crep['type']}, {W}x{H}, {crep['mm_per_px_at_car']:.4f} mm/px at the car, residual "
+                    f"{crep['residual_px']:.2f} px, projection check {crep['projection_check_px']:.3f} px)")
+        rows.append("")
+        rows.append("| line | model | mode | p95 px | max px | p95 mm | max mm | verdict | worst traced samples (x, y, z mm) and model move |")
+        rows.append("|---|---|---|---|---|---|---|---|---|")
         for n, s in crep["lines"].items():
             if s.get("compared"):
-                rows.append(f"| {n} | {s['p95']:.2f} | {s['max']:.2f} | {s['p95_mm']:.3f} | {s['max_mm']:.3f} | "
-                            f"{'PASS' if s['pass'] else 'FAIL: ' + '; '.join(s['why'])} |")
+                drop = f", {s['samples_dropped']} samples dropped" if s.get("samples_dropped") else ""
+                rows.append(f"| {n} | {s['model']} | {s['mode']}{drop} | {s['p95']:.2f} | {s['max']:.2f} | {s['p95_mm']:.3f} | "
+                            f"{s['max_mm']:.3f} | {'PASS' if s['pass'] else 'FAIL: ' + '; '.join(s['why'])} | "
+                            f"{_where_text(s.get('fail_regions')) or '-'} |")
             else:
-                rows.append(f"| {n} | - | - | - | - | not compared: {s['why']} |")
+                rows.append(f"| {n} | - | - | - | - | - | - | {'EXCLUDED' if s.get('excluded') else 'not compared'}: {s['why']} | - |")
         for n, s in crep["straightness"].items():
-            rows.append(f"| {n} straightness | photo {s['photo_dev_px']:.2f} | model {_f(s['model_dev_px'], 2)} | "
+            rows.append(f"| {n} straightness | | | photo {s['photo_dev_px']:.2f} | model {_f(s['model_dev_px'], 2)} | "
                         f"photo {s['photo_dev_mm']:.3f} | model {_f(s.get('model_dev_mm'))} | "
-                        f"{'-' if s['pass'] is None else ('PASS' if s['pass'] else 'FAIL')} |")
+                        f"{'-' if s['pass'] is None else ('PASS' if s['pass'] else 'FAIL')} | |")
         if not crep["lines"]:
-            rows.append("| (no traced lines for this camera) | | | | | |")
+            rows.append("| (no traced lines for this camera) | | | | | | | | |")
         rows.append("")
     codes = stamp_all(out, images)
     rep["stamp_codes"] = codes
@@ -1055,6 +1379,11 @@ def main(argv=None):
     v.add_argument("--blend", required=True); v.add_argument("--cameras", nargs="*")
     v.add_argument("--lines", nargs="*"); v.add_argument("--model-lines"); v.add_argument("--ref")
     v.add_argument("--mm-per-px", type=float, default=0.05); v.add_argument("--out", required=True)
+    v.add_argument("--mode", choices=("symmetric", "one-sided"), default="symmetric",
+                   help="symmetric (default) or one-sided: traced samples -> nearest model line only (partial traces); "
+                        "a trace line's \"coverage\": \"partial\" | \"full\" overrides it per line")
+    v.add_argument("--line-map", help="json that redirects trace lines to other / sliced model lines or the silhouette, "
+                                      "or excludes them with a reason (see the views help above)")
     z = sub.add_parser("zebra", help="zebra and glossy renders")
     z.add_argument("--blend", required=True); z.add_argument("--cameras", nargs="*")
     z.add_argument("--samples", type=int, default=16); z.add_argument("--res-scale", type=int, default=100)
