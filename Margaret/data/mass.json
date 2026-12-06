@@ -1,9 +1,9 @@
 {
  "objects": {
   "Hull_upper": {
-   "total_g": 25.79,
+   "total_g": 28.14,
    "by_tool": {
-    "1": 21.69,
+    "1": 24.05,
     "3": 1.39,
     "4": 2.71
    }
@@ -109,9 +109,9 @@
  },
  "off_board": {
   "Prime tower": 17.18,
-  "Support": 36.43,
-  "Support interface": 5.36,
+  "Support": 36.18,
+  "Support interface": 5.35,
   "Support transition": 1.58
  },
- "on_board_g": 69.03
+ "on_board_g": 71.38
 }

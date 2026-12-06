@@ -17,7 +17,8 @@ for o in list(bpy.data.objects):
 H = G.hull_tables(P)
 T0 = time.time()
 
-SEAM = P["seam"]; WALL = 0.85; DECK = 0.8
+SEAM = P["seam"]; WALL = 0.85; DECK = 1.12   # rev 26: 7 layers of 0.16 (was 0.8: a thumb press could crack the foredeck)
+SOLE = 1.12   # rev 26: cockpit soles (keep-box floors), walls stay 0.9
 BOTTOM_WALL = 1.2   # underwater hull shell (rev 13): 0.85 printed thin and flexible; 1.2 = three 0.4 mm beads
 LAND = 1.8
 X_MAST, X_FIN, X_RUD = 26.0, -1.0, -72.0
@@ -1289,11 +1290,26 @@ BUMPS = [(LAND-0.95, (-300, 300, 1.0), (SEAM-1.2, SEAM+1.2, 0.9)),
          (BOTTOM_WALL-WALL, (-300, 300, 1.0), (-100.0, SEAM-2.1, 0.9)),   # fades out as the seam land fades in
          (0.6, (-15.0, 17.0, 2.0), (9.1, 12.1, 0.8)),
          (0.6, (55.0, 86.0, 2.0), (7.0, 12.4, 0.8))]
-cav = loft_deck("Cavity", stations(P["x_aft"], 80.0, 150), 80, WALL, DECK, bumps=BUMPS)
-G.cut_plane(cav, *G.transom_plane(P, WALL))
+cav = loft_deck("Cavity", stations(P["x_aft"], 80.0, 150), 80, WALL, 0.8, bumps=BUMPS)   # loft kept at 0.8 so the
+G.cut_plane(cav, *G.transom_plane(P, WALL))                                                # lower hull is unchanged
 stats(cav); log("cav selfx", len(selfx(cav)))
+
+
+def deck_slab(name, drop, x0, x1, N=160, k=81):
+    """Everything above deck_z-drop (flat past the sheer): cut from the cavity it lowers only the ceiling."""
+    rings = []
+    for x in stations(x0, x1, N):
+        Bx = max(hb(x), 1.0); W = Bx+4.0
+        ring = [(x, -W+2*W*j/(k-1), deck_z(x, max(-Bx, min(Bx, -W+2*W*j/(k-1))))-drop) for j in range(k)]
+        rings.append(ring+[(x, W, 80.0), (x, -W, 80.0)])
+    return rings_solid(name, rings)
+
+
+if DECK > 0.8:   # rev 26: thicker deck, ceiling lowered under the flat deck only (the coachroof cavity is added after)
+    bool_many(cav, [deck_slab("DeckSlab", DECK, P["x_aft"]-2.0, 82.0)], "DIFFERENCE")
+    stats(cav); log("cav after deck slab", DECK)
 bool_many(cav, [coachroof("CR_cav", 0.9, 7.0, -42.0, 39.0)], "UNION")
-keep = [rbox("dV%d" % i, x0-0.9, x1+0.9, -hw-0.9, hw+0.9, z0-0.9, 80, r+0.9) for i, (x0, x1, hw, z0, r) in enumerate(VOIDS)]
+keep = [rbox("dV%d" % i, x0-0.9, x1+0.9, -hw-0.9, hw+0.9, z0-SOLE, 80, r+0.9) for i, (x0, x1, hw, z0, r) in enumerate(VOIDS)]
 keep.append(rbox("PlatformKeep", -110.0, PLAT_XF+0.9, -45.0, 45.0, PLAT_Z-1.0, 80, 1.0)); rake(keep[-1])
 for s in (1, -1):
     keep.append(rbox("BenchKeep%d" % s, -64.5, -38.9, *((8.7, 18.8) if s > 0 else (-18.8, -8.7)),

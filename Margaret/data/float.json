@@ -2,15 +2,15 @@
  "float-upright": {
   "waterline_row_px": 576.8,
   "heel_deg": 0,
-  "trim_deg_bow_down": 0.05,
-  "sink_mm": -0.025,
+  "trim_deg_bow_down": 0.126,
+  "sink_mm": -0.03,
   "GZ_mm": 0.011
  },
  "float-heel15": {
   "waterline_row_px": 1018.7,
   "heel_deg": 15,
-  "trim_deg_bow_down": 0.396,
-  "sink_mm": 0.561,
-  "GZ_mm": 3.884
+  "trim_deg_bow_down": 0.474,
+  "sink_mm": 0.557,
+  "GZ_mm": 3.229
  }
 }

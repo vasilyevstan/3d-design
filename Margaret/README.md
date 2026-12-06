@@ -1,4 +1,4 @@
-# Margaret — 200 mm free-sailing yacht (v7t)
+# Margaret — 200 mm free-sailing yacht (v7u)
 
 A printable model in the style of a **Jeanneau Sun Odyssey 43**: a likeness, not a copy. She has a blue underwater hull, white topsides and deck, a navy boot stripe and trim, and caulked teak on the cockpit, side decks and foredeck. **Margaret** is on both bows and repeated on the port transom face, and a navy delta anchor sits stowed on the bow roller as a separate-looking fitting. Six **navy horn cleats** stand just inside the toe rail where the real boat has them: a bow pair, a spring pair at the widest point and a pair on the stern quarters. There are no railings: at 1:66 a stanchion would be 0.4 mm and a lifeline 0.1 mm, finer than a 0.4 mm nozzle can print.
 
@@ -60,43 +60,43 @@ The above-water shape (sheer, coachroof, deck plan, open stern) follows the SO43
 
 | Item | Value |
 | --- | ---: |
-| Printed parts on board (per-object G-code mass; the display furler stays ashore) | 50.1 g |
+| Printed parts on board (per-object G-code mass; the display furler stays ashore) | 52.7 g |
 | Paper sail, ties, seam glue, bulb glue, propeller unit and strut (0.20 g) | 2.0 g |
-| Lead: **74 × 3 mm balls** | 11.8 g |
+| Lead: **59 × 3 mm balls** | 9.4 g |
 | **All-up mass** | **63.9 g** |
 | Displacement at the design waterline (boot stripe) | 63.9 g |
-| Hull sits deeper than designed / trim, lead poured **level** | 0.02 mm / 0.04° bow-down (bow 0.09 mm) |
-| Metacentric height GM | 15.9 mm |
-| Righting arm at 10° / 20° / 30° | 2.7 / 5.0 / 6.8 mm |
-| Sealed hull self-rights up to (water in the cockpit past 129° is not modelled) | 132° |
+| Hull sits deeper than designed / trim, lead poured **level** | 0.03 mm / 0.13° bow-down (bow 0.25 mm) |
+| Metacentric height GM | 13.2 mm |
+| Righting arm at 10° / 20° / 30° | 2.2 / 4.1 / 5.4 mm |
+| Sealed hull self-rights up to | 123° |
 | Deck edge reaches the water at | 31° |
-| Water reaches the cockpit at | 129° |
+| Water reaches the cockpit at | 130° |
 | Extra lift if pushed fully under (sealed hull) | 165 g |
-| Bulb capacity | ≈ 127 balls simulated ball-by-ball (74 needed) |
+| Bulb capacity | ≈ 127 balls simulated ball-by-ball (59 needed) |
 
-The bulb is placed so that lead poured in level trims her flat. The fin joins the front third of the bulb, as on real bulb keels. v7j thickens the underwater hull from 0.85 to 1.2 mm (a test print of the blue half came out too thin). That adds 3.7 g of PLA, which replaces 23 balls of lead to keep the 64 g all-up mass; her centre of gravity rises 2.6 mm, so GM drops from 18.6 to 16.0 mm and the righting arm at 30° from 8.1 to 6.8 mm. She is still stiff for a light-air model: the full sail heels her 14° at 2 m/s instead of 12°. v7k only changes the joint clearances (see Assembly); it moves 0.07 g of PLA and one lead ball, and GM is 15.9 mm. v7l only opens the rudder bore to Ø2.5 (the printed Ø2.1 bore did not take the stock); mass, lead and float figures are unchanged. v7m only thickens the display furler, which stays ashore, so nothing here changes. v7n moves the cleats and opens the mast bore; it is re-sliced as four plates, and the per-object G-code gives 50.1 g of PLA on board, so the lead goes from 74 to 75 balls and GM is 16.0 mm. v7o only changes the masthead and the furler's head (plate 3): the mast gains 0.01 g and the furler stays ashore, so every float figure is unchanged. v7q adds the propeller set: 0.19 g of black PLA under the stern, 63 mm aft of midships. One lead ball comes out (74), the aft weight halves the bow-down trim to 0.04°, and GM drops by 0.07 mm. v7r swaps the propeller and its spinner for the one-piece unit (+0.01 g): every float figure is unchanged. v7t prints the strut with the lower hull (0.11 g of blue instead of 0.12 g of black) and thickens the rudder stock (+0.01 g): still 74 lead balls, trim 0.07° bow down.
+The bulb is placed so that lead poured in level trims her flat. The fin joins the front third of the bulb, as on real bulb keels. v7j thickens the underwater hull from 0.85 to 1.2 mm (a test print of the blue half came out too thin). That adds 3.7 g of PLA, which replaces 23 balls of lead to keep the 64 g all-up mass; her centre of gravity rises 2.6 mm, so GM drops from 18.6 to 16.0 mm and the righting arm at 30° from 8.1 to 6.8 mm. She is still stiff for a light-air model: the full sail heels her 14° at 2 m/s instead of 12°. v7k only changes the joint clearances (see Assembly); it moves 0.07 g of PLA and one lead ball, and GM is 15.9 mm. v7l only opens the rudder bore to Ø2.5 (the printed Ø2.1 bore did not take the stock); mass, lead and float figures are unchanged. v7m only thickens the display furler, which stays ashore, so nothing here changes. v7n moves the cleats and opens the mast bore; it is re-sliced as four plates, and the per-object G-code gives 50.1 g of PLA on board, so the lead goes from 74 to 75 balls and GM is 16.0 mm. v7o only changes the masthead and the furler's head (plate 3): the mast gains 0.01 g and the furler stays ashore, so every float figure is unchanged. v7q adds the propeller set: 0.19 g of black PLA under the stern, 63 mm aft of midships. One lead ball comes out (74), the aft weight halves the bow-down trim to 0.04°, and GM drops by 0.07 mm. v7r swaps the propeller and its spinner for the one-piece unit (+0.01 g): every float figure is unchanged. v7t prints the strut with the lower hull (0.11 g of blue instead of 0.12 g of black) and thickens the rudder stock (+0.01 g): still 74 lead balls, trim 0.07° bow down. v7u thickens the deck from 0.8 to 1.12 mm (a thumb press could crack the 0.8 mm foredeck): +2.35 g of PLA high up replaces 15 balls (74 → 59), G rises 2.5 mm, GM drops from 15.7 to 13.2 mm and the self-righting limit from 131° to 123°. The full sail now heels her 17° at 2 m/s instead of 14°.
 
 **These are predictions, not test results.** The physical check is simple: weigh the dry, rigged boat (without the furler), then add lead until boat + lead = **63.9 g**. She should float with the water just under the blue/white line.
 
 ## Printing
 
 - **Settings:** Bambu Lab P2S, 0.4 mm nozzle, Bambu PLA Basic, **Textured PEI plate**. 0.16 mm layers, 2 walls, 7 % infill, supports from the build plate only, prime tower.
-- **Hull walls (v7j):** 1.2 mm below the waterline, rising smoothly to the 1.7 mm seam land; 0.85 mm topsides. The thickness is in the model, so no slicer change is needed: the G-code lays two wall lines with solid infill between them, and per layer it deposits 90–97 % of the cross-section area, so there are no gaps (`scripts/wall_fill.py`).
+- **Hull walls (v7j):** 1.2 mm below the waterline, rising smoothly to the 1.7 mm seam land; 0.85 mm topsides; **1.12 mm deck and cockpit soles (v7u**, 7 layers of 0.16 mm; it was 0.8 mm, only 0.35 mm of white under the teak; the coachroof stays 0.9 mm, its crown is 1.5–2.6 mm with the hatch and window frames). Sections: `views/deck-section-v7t-v7u.png`. The thickness is in the model, so no slicer change is needed: the G-code lays two wall lines with solid infill between them, and per layer it deposits 90–97 % of the cross-section area, so there are no gaps (`scripts/wall_fill.py`).
 - **AMS mapping:** 1 white `#F6F5EE`, 2 blue `#15499D`, 3 navy `#173347`, 4 teak/tan `#BF8A54`, 5 black `#1E1E1E` (plate 5 only; with four AMS slots, map it to navy when you send the plate).
-- **Five plates, one project, all already sliced (v7t).** Plates 1–3 and 5 are the boat; plate 4 is the display stand and the optional printed display sail. In Bambu Studio, pick a plate and press *Print plate*. Times are as Bambu Studio shows them (with heating and calibration). The filament column is what leaves the spools, including colour-change purge, the prime tower and the supports inside the hull halves, so it is much more than the finished parts.
+- **Five plates, one project, all already sliced (v7u).** Plates 1–3 and 5 are the boat; plate 4 is the display stand and the optional printed display sail. In Bambu Studio, pick a plate and press *Print plate*. Times are as Bambu Studio shows them (with heating and calibration). The filament column is what leaves the spools, including colour-change purge, the prime tower and the supports inside the hull halves, so it is much more than the finished parts.
 
   | Plate | Parts | Time | Filament from the spools | Finished parts |
   | --- | --- | ---: | --- | ---: |
-  | 1 | Upper hull: deck, coachroof, cleats, names, teak | 7 h 08 min | white 73.6 + navy 22.7 + teak 27.6 = 123.9 g | 25.8 g |
+  | 1 | Upper hull: deck, coachroof, cleats, names, teak | 7 h 11 min | white 75.8 + navy 22.7 + teak 27.5 = 126.0 g | 28.1 g |
   | 2 | Lower hull with the shaft strut, fin with bulb cap, ballast cup, rudder | 2 h 49 min | white 3.4 + blue 33.2 + navy 5.8 = 42.5 g | 21.5 g |
   | 3 | Mast with shroud frame and masthead pins, snap-on boom, furled genoa, two wheels | 0 h 53 min | white 12.0 + navy 3.5 = 15.6 g | 5.0 g |
   | 4 | Display stand, printed display sail | 1 h 45 min | white 13.1 + navy 17.8 = 30.9 g | 16.5 g |
   | 5 | Two one-piece propeller units (one spare), fallback kit (propeller and spinner cap) | 0 h 10 min | black 0.22 g (one colour: no purge, no prime tower) | 0.22 g (0.08 g fitted) |
 
-  The boat (plates 1–3 and 5) takes **10 h 59 min** and 182.2 g of filament for **52.4 g** of parts. All five plates need about 102 g white, 33 g blue, 50 g navy, 28 g teak and 0.2 g black: load at least 110 / 40 / 55 / 35 g so a spool doesn't run out mid-plate.
+  The boat (plates 1–3 and 5) takes **11 h 02 min** and 184.3 g of filament for **52.7 g** of parts. All five plates need about 104 g white, 33 g blue, 50 g navy, 28 g teak and 0.2 g black: load at least 110 / 40 / 55 / 35 g so a spool doesn't run out mid-plate.
 - **Colours:** every object carries its own filament in the project, so the fin and the ballast cup are blue (in v7m they opened as white, because only their part, not the object, had the filament set). The per-object G-code confirms it: fin and cup 100 % blue, stand 100 % navy.
 - **Support blockers:** blockers sit over both halves of the mast bore, the rudder bore and the 4 lug holes. Without them the slicer filled the blind mast socket in the lower half with a support column, which stopped the mast going home (v7m), and packed every lug hole 3.2 mm deep, so the alignment pins could not seat (found and fixed in rev 19). The G-code now leaves only a loose first-layer strand at the mouth of each; pick them out (Assembly step 1).
-- **Mass of the printed parts:** **50.2 g** goes sailing (summed from the G-code per object, excluding supports and purge), plus the 0.08 g propeller unit and the 2.0 g display furler. The lower hull alone, with its strut, is 16.0 g.
+- **Mass of the printed parts:** **52.7 g** goes sailing (summed from the G-code per object, excluding supports and purge), plus the 0.08 g propeller unit and the 2.0 g display furler. The lower hull alone, with its strut, is 16.0 g.
 - **Orientation, as laid out on the plates:**
   - Both hull halves print seam-face down. Supports inside them come out through the open seam.
   - The ballast cup prints opening up.
@@ -105,6 +105,7 @@ The bulb is placed so that lead poured in level trims her flat. The fin joins th
   - The furler prints flat on its flat face: 2.8 mm tall, 17 layers with a solid core, 1.9–2.7 mm on the bed along its whole length. When the plate has cooled, flex the plate and lift the furler from the drum end, not by the head eye. **Lift the mast from the heel end too, never by prying at the masthead:** the two masthead pins print lying on the bed and are only 1.2 mm thick in that direction. The boom prints upright with its snap jaw open; its arms are 0.9 mm so the slicer lays two full walls right to the tips (the printed throat measures 2.36–2.39 mm on the G-code, `views/details/gooseneck-jaw-gcode.png`). The boom, rudder and wheels print flat.
   - The one-piece propeller unit prints standing on the propeller's aft face with its pin inside: the pin's head (the "prop nut") sits in a counterbore, and the propeller runs on the pin with 0.30–0.40 mm designed gaps and 0.7 mm on the first layer, so the two never fuse on the bed. Measured between the extrusion beads on the sliced toolpaths, the narrowest gap is 0.26 mm (in the bore), 0.32 mm or more round the head, and the pin is laid down on every layer (`data/unit_gcode.json`). The blades' lower edges sit on the bed. The fallback kit's propeller and spinner print forward face down, as in v7q. No supports anywhere on the plate. The shaft strut prints on the lower hull (bottom up, as the hull lies seam-down): its teardrop sections point their tips into the hull and the propeller's bore has a pointed roof, so it needs no support; plate 2's support is identical to v7s (G-code compared).
 - Don't scale or re-orient parts. The joints are sized for this slice.
+- **Upgrading a v7t print to v7u:** reprint **plate 1** (7 h 11 min) for the thicker deck. Nothing else changed: the lower hull, its lip and the upper hull's seam zone are identical to v7t (0.000 mm apart, ray-cast), so the new upper mates with your v7t lower. If the halves are already glued, keep the boat and don't press hard on the foredeck or the aft cockpit floor. Weigh before filling: the new upper is 2.35 g heavier, so she takes about 15 fewer lead balls.
 - **Upgrading a v7s print to v7t:** reprint **plate 2** (2 h 49 min): the lower hull now carries the blue shaft strut, and the rudder's stock is Ø2.2 in the bore (it was Ø2.0 and loose). Plate 1 is unchanged (same geometry), plates 3 and 4 are byte-identical. If your lower hull is **already glued**, keep it: print only the rudder (plate 2, delete the other objects) and glue on the old black strut (`stl/Prop_strut.stl`, Assembly step 10).
 - **Upgrading a v7r print to v7s:** reprint **plate 3** (53 min: mast, boom and furler with the new pins, snap jaw and eye) and, if you use it, the display sail on **plate 4** (the stand on plate 4 is unchanged). The new mast has the same heel and shroud frame, so it fits every v7m–v7r hull. Hulls, keel, rudder, wheels, propeller and stand are unchanged (STLs compared).
 - **Upgrading a v7q print to v7r:** print **plate 5** only (11 min); it has a fresh strut, so it doesn't matter if the v7q axle is already glued into the old one. Every other part, the stand included, is byte-identical to v7q.
@@ -146,7 +147,7 @@ Joint clearances in v7o, measured on the sliced toolpaths (`data/fits_gcode_v7o.
    - The v7o (= v7n) upper half mates with an already-printed v7l or v7m lower half that is not yet glued: the seam faces, lugs and the whole lower hull are identical outside the mast socket (ray-cast every 0.1 mm, `data/column_compat.json`).
    - **Bubble test (required before any lead goes in):** hold the glued, empty hull completely under water for a minute. A stream of bubbles marks a leak: dry it, epoxy the spot (usually the seam or the rudder-tube ring) and test again.
 3. **Fin.** The socket is **0.1 mm per side** larger than the tenon (v7j had 0.2 mm, which let the fin rock ±4.8°; now about ±2.4° before glue). Dry-fit first. Then turn the hull upside down on its seam face, fill the socket with slow epoxy, push the tenon in, square the fin to the hull with a set square, and tape it until cured; the epoxy fills the gap and fixes the angle. The fin is part of the top half of the bulb, so there is no gap between keel and bulb.
-4. **Rudder.** The **Ø2.4 drill pass in step 2 is required** before the v7t rudder goes in: its stock is Ø2.2 in the bore (v7s and earlier: Ø2.0, which was loose) and an undrilled bore comes out about Ø2.35 across. Push the bare rudder up from below: the stock must turn with no more than a slight drag. If it binds, scrape the thin ridge along the side of the stock that printed on the bed. Expect to add tape for trim: it is the normal fit, not a repair (the stock is closer fore/aft, 0.07 mm a side, than across, 0.14 mm). Build it up gradually: start with **half a turn of thin PTFE tape** (0.04 mm if you have it, otherwise standard plumber's tape) and go up to one full turn only while the rudder still turns. round the stock in a 2 mm band starting 0.5 mm below the Ø2.2 section's top, i.e. about 1.2 mm below the stock's tip (the slotted Ø2.0 tip sits in the deck counterbore and touches nothing). It must turn with firm finger pressure and hold its angle; if it jams, take tape off. A v7s or older rudder (Ø2.0 stock) still needs 1–2 turns of standard tape. The slotted navy tip on deck lets you set the trim. Don't use paper masking tape: it goes soft in the wet tube and seizes.
+4. **Rudder.** The **Ø2.4 drill pass in step 2 is required** before the v7t rudder goes in: its stock is Ø2.2 in the bore (v7s and earlier: Ø2.0, which was loose) and an undrilled bore comes out about Ø2.35 across. Push the bare rudder up from below: the stock must turn with no more than a slight drag. If it binds, scrape the thin ridge along the side of the stock that printed on the bed. Expect to add tape for trim: it is the normal fit, not a repair (the stock is closer fore/aft, 0.07 mm a side, than across, 0.14 mm). Build it up gradually: start with **half a turn of thin PTFE tape** (0.04 mm if you have it, otherwise standard plumber's tape) and go up to one full turn only while the rudder still turns. Wind it round the stock in a 2 mm band starting 0.5 mm below the Ø2.2 section's top, i.e. about 1.2 mm below the stock's tip (the slotted Ø2.0 tip sits in the deck counterbore and touches nothing). It must turn with firm finger pressure and hold its angle; if it jams, take tape off. A v7s or older rudder (Ø2.0 stock) still needs 1–2 turns of standard tape. The slotted navy tip on deck lets you set the trim. Don't use paper masking tape: it goes soft in the wet tube and seizes.
 5. **Wheels.** Push each wheel's Ø1.6 mm stub axle into the teardrop bore (Ø2.0, 0.2 mm per side) on its binnacle and fix it with a drop of CA. The bore is about 0.8 mm deeper than the stub. The rim faces aft, toward the helm seat.
 6. **Mast and shroud frame.**
    - Lower the mast straight down: the D-shaped heel keys into the blind socket (through the deck into the lower half) while the two shroud-frame foot tabs drop into the chainplate pockets near the deck edge (0.2 mm clearance per side).
@@ -238,7 +239,7 @@ Joint clearances in v7o, measured on the sliced toolpaths (`data/fits_gcode_v7o.
 - 67.0 cm², 4.7 g. It prints on plate 4 next to the stand.
 - Print flat as sliced, no supports. Let the plate cool before peeling it off, then peel or snip off the three Ø10 mm mouse ears at the head, tack and clew (they only stop the corners lifting).
 - Fit it before the furler: eye over the starboard pin, then tie the tack to boom hole 5 and the clew to boom hole 1; tape the luff at the navy ticks like the paper sail. It stays clear of the mast, furler and shrouds (0.0 mm³ overlap on the STLs).
-- **Don't sail with it.** It is about 8× the paper sail's weight, high up: it raises her centre of gravity by about 7 mm and cuts the metacentric height from 16.0 to about 9 mm. She still floats upright, but heels much more. Swap to paper before she goes in the water.
+- **Don't sail with it.** It is about 8× the paper sail's weight, high up: it raises her centre of gravity by about 7 mm and cuts the metacentric height from 13.2 to about 6 mm. She still floats upright, but heels much more. Swap to paper before she goes in the water.
 - If the starboard number prints faint on your printer, rebuild with a 0.24 mm relief (`display_sail.py`, one more layer).
 
 ## Paper sails
@@ -253,11 +254,11 @@ Print the PDF at **100 %** and check the 50 mm bar. Use 80–100 g/m² paper. Th
 
 | Sail | Area | Heel at 1 m/s | Heel at 1.5 m/s | Heel at 2 m/s | Heel at 3 m/s | Use |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
-| **Start** | 26 cm² | 1° | 3° | 4° | 10° | First trials, normal light breeze |
-| Medium | 32 cm² | 1° | 3° | 6° | 12° | Steady light air |
-| Full | 66 cm² | 4° | 8° | 14° | 29° | **Only below ≈ 1.5 m/s**, or display |
+| **Start** | 26 cm² | 1° | 3° | 5° | 12° | First trials, normal light breeze |
+| Medium | 32 cm² | 2° | 4° | 7° | 15° | Steady light air |
+| Full | 66 cm² | 4° | 10° | 17° | 34° | **Only below ≈ 1.5 m/s**, or display |
 
-The deck edge goes under at about 31° of heel, so the full sail is nearly there at 3 m/s. Above about 3 m/s (a fresh breeze that ruffles the water everywhere) none of the paper sails is calculated to be safe: keep her ashore or try only the start sail on a retrieval line.
+The deck edge goes under at about 31° of heel, so the full sail puts it under at 3 m/s. Above about 3 m/s (a fresh breeze that ruffles the water everywhere) none of the paper sails is calculated to be safe: keep her ashore or try only the start sail on a retrieval line.
 
 The sail's centre of effort is slightly ahead of the keel's centre of lateral resistance (4 mm with the full sail, 12 mm with the start sail), so she may bear away. Turn the rudder's trailing edge a few degrees to windward and ease the sheet until she sails straight.
 
@@ -265,7 +266,7 @@ The sail's centre of effort is slightly ahead of the keel's centre of lateral re
 
 The bulb splits at a horizontal glue plane. The **upper half (fin cap)** is part of the fin. The **lower half (cup)** is a hollow shell with 0.9 mm walls. Two Ø2.1 mm posts in the cup locate it in Ø2.4 mm holes in the cap (0.15 mm per side in the model, about 0.12 mm as printed). They stop it rotating, but they do not hold it on.
 
-1. **Weigh** the finished, rigged boat without lead and without the furler. Lead target = **63.9 g − that mass** (≈ 11.8 g ≈ 74 balls at 0.16 g each).
+1. **Weigh** the finished, rigged boat without lead and without the furler. Lead target = **63.9 g − that mass** (≈ 9.4 g ≈ 59 balls at 0.16 g each).
 2. **Pour the lead in level** (the cup standing upright) and press the cup onto the cap. **Tape the seam all round with waterproof tape** for trials; the bulb stays fully detachable.
 3. **Float it in a tank.** The water should sit just under the blue/white line, level fore and aft. Check that she rights herself from a gentle heel to both sides.
 4. **Sail on a retrieval line**, start sail first.
@@ -373,6 +374,7 @@ All scripts are in `scripts/` and expect Blender 5.2 and Bambu Studio on macOS. 
 The design has been modelled and checked digitally:
 - all parts are manifold, with no tiny colour islands
 - clearance and swing checks pass, with **0 mm³** overlap between the cup and the cap; the furler goes on along its real path (head down the pin, foot down the pocket) with zero overlap at every 0.1 mm step and keeps ≥ 2.1 mm of pin in its eye, the display main's eye clears the seated furler even with the mast 0.6 mm high, the boom jaw's printed throat snaps 0.08 mm per side onto the neck, and the shroud feet clear their pockets by 0.21 mm
+- the deck and cockpit soles are 1.12 mm (v7u; ray-cast: 3.9 % of the deck area is under 0.85 mm, was 42 %), with the lower hull unchanged
 - the shaft strut is printed on the lower hull (v7t) with no extra support and unchanged propeller clearances (≥ 2.08 mm to the hull, ≥ 3.0 mm to the rudder at ±35°); the rudder stock is Ø2.2 in the bore and measures 2.26 × 2.12 mm on the toolpaths
 - the plate has been sliced, and the per-part G-code mass was fed back into the float calculation
 - the G-code was checked layer by layer to prove both names print legibly

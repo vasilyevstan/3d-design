@@ -1,14 +1,14 @@
 {
  "parts": {
   "Lower_blue": {
-   "verts": 34507,
-   "faces": 69014,
+   "verts": 34506,
+   "faces": 69012,
    "nonmanifold": 0,
    "vol_cm3": 11.617
   },
   "Lower_white": {
-   "verts": 6553,
-   "faces": 13122,
+   "verts": 6552,
+   "faces": 13120,
    "nonmanifold": 0,
    "vol_cm3": 0.883
   },
@@ -19,14 +19,14 @@
    "vol_cm3": 0.858
   },
   "Upper_white": {
-   "verts": 62107,
-   "faces": 124250,
+   "verts": 64335,
+   "faces": 128706,
    "nonmanifold": 0,
-   "vol_cm3": 20.483
+   "vol_cm3": 22.39
   },
   "Upper_ink": {
-   "verts": 40225,
-   "faces": 80138,
+   "verts": 40223,
+   "faces": 80134,
    "nonmanifold": 0,
    "vol_cm3": 0.9
   },
@@ -85,14 +85,14 @@
    "vol_cm3": 0.361
   },
   "Rudder": {
-   "verts": 1334,
-   "faces": 2664,
+   "verts": 1336,
+   "faces": 2668,
    "nonmanifold": 0,
-   "vol_cm3": 0.256
+   "vol_cm3": 0.266
   },
   "Rudder_ink": {
-   "verts": 102,
-   "faces": 200,
+   "verts": 160,
+   "faces": 316,
    "nonmanifold": 0,
    "vol_cm3": 0.003
   },
@@ -135,18 +135,18 @@
   "5.0": 96.765
  },
  "assembled_displacement_curve_cm3_at_z_mm": {
-  "-1.0": 56.564,
-  "0.0": 64.003,
-  "1.0": 71.883,
-  "2.0": 80.211,
-  "3.0": 88.855,
-  "4.0": 97.726,
-  "5.0": 106.637
+  "-1.0": 56.566,
+  "0.0": 64.005,
+  "1.0": 71.885,
+  "2.0": 80.213,
+  "3.0": 88.856,
+  "4.0": 97.727,
+  "5.0": 106.639
  },
  "ballast_cavity_cm3": 4.697749983930342,
  "lead_3mm_balls_64pct": 212,
  "lead_mass_g_64pct": 33.92,
- "total_parts_cm3": 47.314,
+ "total_parts_cm3": 49.231,
  "lugs": [
   [
    50.52762283228525,

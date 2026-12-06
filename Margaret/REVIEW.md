@@ -1591,3 +1591,53 @@ All three were adopted:
 - **Grok:** GO.
 
 The README now says: start with half a turn of thin PTFE, go up to a full turn only while the rudder still turns, and treat the tape as the normal fit.
+
+## Step 26 — thicker deck (v7u)
+
+Owner: "the upper body of the boat the deck seems thin and fragile check it and consider if needs to be changed".
+
+**Measured on v7t.** `review26/thick.py` ray-casts through all four colour parts, merging each part's solid intervals so coincident colour faces don't read as gaps.
+- **Deck and coachroof:** median 0.90 mm, 25th percentile 0.80; 42 % of the area is under 0.85 mm.
+- **Foredeck:** 0.35 mm of white under 0.45 mm of teak, 0.8 mm in all, spanning 27 mm unsupported.
+- **Aft cockpit sole:** 0.9 mm (0.45 white + 0.45 ink), spanning 41 mm.
+- **Topsides:** median 0.93; the coachroof crown is 1.5–2.6 mm.
+- **Estimate:** a 20 N thumb press on the foredeck plate gives about 50 MPa, close to printed PLA's strength. The owner is right.
+
+**Proposal.**
+- P1: deck 0.8 → 1.12 mm (7 layers of 0.16).
+- P2: cockpit soles 0.9 → 1.12 mm.
+- Rejected:
+  - 0.96 mm: margin only 1.4×.
+  - Under-deck beams: need support inside the hull and show through.
+  - 1.2 mm: more weight high up for little gain.
+
+**Round 1:** all three GO on P1 + P2 at 1.12.
+- GPT: about 26 MPa at 20 N; press-test the unglued print.
+- Opus: gates GM ≥ 12, AVS ≥ 120°, ≥ 55 balls.
+- Grok: stop only if GM < 12 mm.
+
+**Implementation.**
+- **First attempt, abandoned:** setting the cavity loft's drop to 1.12 resampled every section point. That moved the lower hull's inner surfaces by 0.06–0.10 mm, which would have broken compatibility with printed v7t lowers.
+- **v7u:** the loft stays at 0.8. A `deck_slab()` (everything above deck_z − 1.12, flat past the sheer) is subtracted from the cavity before the coachroof cavity is added back. The cockpit-sole keep boxes use `SOLE = 1.12`.
+- **Drift check (`review26/drift.py`):** v7t → v7u surface drift is 0.000 mm on Lower_blue, Lower_white and Lower_ink, and on Upper_white below z 4.6 (seam and lip). `checks.json` is byte-identical. A v7u upper fits a v7t lower.
+
+**Results (v7u, sliced).**
+- **Thickness:** deck and roof under 0.85 mm 42 % → 3.9 %; median 1.12 mm, 25th percentile 1.12. Topsides unchanged.
+- **Weight and print time:** upper hull 25.79 → 28.14 g; plate 1 7 h 08 → 7 h 11 min.
+- **Ballast:** lead 74 → 59 balls (11.7 → 9.4 g).
+
+| | v7t | v7u |
+|---|---|---|
+| G | −3.3 | −0.9 |
+| GM | 15.7 mm | 13.2 mm |
+| AVS | 131° | 123° |
+| Trim | 0.07° bow down | 0.13° bow down |
+| GZ 10 / 20 / 30° | 2.7 / 4.9 / 6.7 mm | 2.2 / 4.1 / 5.4 mm |
+
+- **Full sail at 3 m/s:** 29° → 34°, past the 31° deck-edge angle. Medium sail 15°, start sail 12°.
+
+**Round 2:** GPT, Opus and Grok all GO. All gates pass.
+- GPT and Grok: the full sail is light-air only. The README limits it to about 1.5 m/s and says to reef to the medium sail above that.
+- Opus: no lower-hull change was the right call.
+
+Upgrade: reprint plate 1 only.
