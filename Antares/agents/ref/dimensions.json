@@ -1,0 +1,62 @@
+{
+ "_doc": "Factory dimensions of the first-generation four-door sedan (facelift front), real mm and final mm at scale 150 / 4744. Overhangs and wheel centre height are measured on the side photo, not factory.",
+ "scale": {
+  "s": 0.031618887015177066,
+  "formula": "150 / 4744",
+  "length_final_mm": 150.0
+ },
+ "version": 2,
+ "length": {
+  "real_mm": 4744,
+  "final_mm": 150.0
+ },
+ "wheelbase": {
+  "real_mm": 2761,
+  "final_mm": 87.3
+ },
+ "track_front": {
+  "real_mm": 1477,
+  "final_mm": 46.701
+ },
+ "track_rear": {
+  "real_mm": 1476,
+  "final_mm": 46.669
+ },
+ "width": {
+  "real_mm": 1760,
+  "final_mm": 55.649
+ },
+ "height": {
+  "real_mm": 1429,
+  "final_mm": 45.183
+ },
+ "front_overhang": {
+  "real_mm": 823,
+  "final_mm": 26.022
+ },
+ "rear_overhang": {
+  "real_mm": 1160,
+  "final_mm": 36.678
+ },
+ "overhang_total": {
+  "real_mm": 1983,
+  "final_mm": 62.7
+ },
+ "tyre": {
+  "size": "205/50 R16",
+  "rim": "16 in, 6.5J, PCD 5x112, flat five-window alloy",
+  "outer_diameter_real_mm": 611.4,
+  "outer_radius_real_mm": 305.7,
+  "outer_radius_final_mm": 9.666,
+  "rim_flange_diameter_real_mm_measured": 447
+ },
+ "axle_x_final": {
+  "front": -48.978,
+  "rear": 38.322,
+  "note": "x of wheel centres in final mm (nose -x, x=0 mid-length)"
+ },
+ "wheel_centre_height": {
+  "real_mm": 293,
+  "final_mm": 9.264
+ }
+}

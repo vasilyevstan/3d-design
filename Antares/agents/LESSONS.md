@@ -1,20 +1,37 @@
-# 3d-designer: lessons and code map
+# Builder: lessons and code map
 
-The designer's memory. Read it first, every pass; append to it at the end of every pass. Keep entries short, numbered by pass,
+The builder's memory (the main session that implements the panel's final ruling, `car-experts/PROCESS.md`). Read it
+first, every candidate; append to it at the end of every candidate. Keep entries short, numbered by pass,
 and free of maker or model names and photo identifiers.
 
 ## Rules I follow
 
-**Round 17 (these come first; see `PROTOCOL.md`):** no invented shapes: every coordinate has a named source view, and
-UNKNOWN goes to the owner. Compare in images, never by votes or medians. The owner's word wins. Closed exterior first,
-with no gaps, lips or landings. Rebuild from references, don't patch. The new generator is in final mm. Rules 1-6 below
-apply to the legacy `build.py` (opening phase baseline).
+**Round 18 (these come first; see `car-experts/PROCESS.md`):** no invented shapes: every target comes from a named
+photograph. The base is the round-16 closed study rebuilt by `build.py --shell-only`; improve it candidate by candidate,
+never restart from scratch (R29). Implement the lead's final ruling exactly; a gate that cannot pass goes back to the
+lead as a DISPUTE and is never weakened. The owner's word wins. The round-17 loft (`exterior.py`) and its protocol are
+retired (history at `eeec5bb`).
+
+**Do not add (P10, binding until the owner says otherwise):** headlamp wipers; logos, lettering, plates or badges; a fifth
+colour; studs or slats below 0.45 mm; chunky lamp flutes (subtle real banding only, printable); a high wing; tow gear;
+twin exhaust; generic 5-spoke wheels; roof seams or doubled shut lines; interior or hinges before Phase B; whole-body
+restarts, global smoothing or global refits.
+
+**Review packet:** `Antares/agents/tools/review.sh <out-dir> [blend]` (about 4 min) runs `compare.py views` (two-sided
+outline at the four photo cameras, line map `ref/line_map.json`; dropped regions print NOT JUDGED), `zebra`, `glance`
+(photo pairs plus the `ref/cameras/owner-*.json` owner views), the no-glass diagnostic and G-topology
+(`tools/topology.py`: fresh STL export per object, `check_mesh` counts may not grow over `ref/topology_baseline.json`,
+length 150.000 +- 0.001, each STL bound to the export by its sha256; `--controls` runs four negative controls). It fails
+closed through `tools/packet_check.py`: new output folder, exit codes, views FAILs only from `ref/inherited_fails.json`,
+every expected image, the blend unchanged, `packet.json` with the blend's sha256. Run it on the committed blend, never a
+copy. The glance palette maps by material name only (the print colour is the slot's); an unknown material stops it.
+The photographs stay out of the repository (`ref/photos/` or `$ANTARES_PHOTOS`); compare pairs are never committed.
 
 1. `scripts/build.py` is the only source of truth. Back it up before editing, change one group at a time, rebuild and check after each.
 2. Numbers, not eyes: probe the built blend at the instruction's stations and compare with the photograph's numbers.
 3. A render is not proof. Matched camera, same grid, same reader for photograph and model, or it does not count.
 4. A fix that creates a defect gets two bounded attempts, then it is reverted and reported as open.
-5. Guards and print floor from `PROTOCOL.md` are not negotiable unless an instruction names the item.
+5. Gates and the print floor in `car-experts/PROCESS.md` are not negotiable unless the final ruling names the item.
 6. "Done" needs the gate output: `check_mesh` 0 defects, motion gate 0 / 0 / 0 / 0, probe within 0.3 mm.
 
 ## Repository and commands (run from the repository root)
@@ -124,7 +141,7 @@ reuse any number from that table. The fuel flap is on the right side only (still
 8. **Wrong variants nearly entered the reference pack:** a hatchback drawing, and the later generation with oval lamps.
    Check every reference for body (four-door sedan) and facelift.
 
-Rules that follow: see the five rules in `PROTOCOL.md`.
+Rules that follow: the five rules of the round-17 `PROTOCOL.md` (retired in round 18; history at `eeec5bb`).
 
 ## Round 17 Stage 1 (3d-designer): curve network + one lofted skin
 
@@ -199,7 +216,7 @@ Rules that follow: see the five rules in `PROTOCOL.md`.
   and an analyst explained it as camera shrink. The outline is now compared two-sided; only the camera residual is an
   allowance.
 - **Judges are calibrated on the owner's rejections.** Before scoring, every judge and analyst context names the
-  problems on the owner's rejected screenshots, blind (`CALIBRATION.md`). A context that cannot see them does not score.
+  problems on the owner's rejected screenshots, blind (`CALIBRATION.md`, retired in round 18). A context that cannot see them does not score.
 - **Detail is not deferred.** The face, wheels and trim are what a person recognises first; they are built with the body
   shape, not after it.
 - **The side view is a shape, not only a length.** Overall length and wheel positions matched the factory figures

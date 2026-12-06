@@ -240,14 +240,35 @@ def main():
     if rc_e2 != 0 or not e2l.get("pass") or not e2x.get("pass"):
         problems.append("E: the unchanged box did not pass outline and excess")
 
+    # Case F: drop boxes are symmetric: the grown nose inside a box is NOT JUDGED, the same nose with the box elsewhere fails
+    nu = float(ouv[:, 0].min() if nose == "u_min" else ouv[:, 0].max())
+    fu = float(ouv[:, 0].max() if nose == "u_min" else ouv[:, 0].min())
+
+    def fmap(u0, tag):
+        mp = E / f"line_map_{tag}.json"
+        mp.write_text(json.dumps({"lines": {"outline": {"model": "silhouette", "coverage": "partial", "reason": "selftest",
+                                                        "drop": [{"u": [u0 - 60.0, u0 + 60.0], "reason": f"selftest {tag}"}]}}}))
+        return mp
+    rc_f1 = run(["views", "--blend", grown, *ecommon, "--line-map", fmap(nu, "nose"), "--out", E / "drop_nose"], log)
+    rc_f2 = run(["views", "--blend", grown, *ecommon, "--line-map", fmap(fu, "tail"), "--out", E / "drop_tail"], log)
+    f1x = (ecam("drop_nose").get("excess") or {}).get("outline", {})
+    f2x = (ecam("drop_tail").get("excess") or {}).get("outline", {})
+    f1md = (E / "drop_nose" / "report.md").read_text()
+    f_res = (f"F symmetric drop: grown nose inside the box rc={rc_f1} EXCESS max {f1x.get('max_mm', -1):.3f} mm "
+             f"pass={f1x.get('pass')}; box at the tail rc={rc_f2} EXCESS max {f2x.get('max_mm', -1):.3f} mm pass={f2x.get('pass')}")
+    if rc_f1 != 0 or not f1x.get("pass") or "NOT JUDGED" not in f1md:
+        problems.append("F: model excess inside a drop box was judged (the drop is not symmetric) or not reported NOT JUDGED")
+    if rc_f2 != 1 or f2x.get("pass") is not False:
+        problems.append("F: the same excess outside the drop box did not fail")
+
     (out / "selftest.log").write_text("\n\n".join(log))
-    print(a_res); print(b_res); print(c_res); print(d_res); print(e_res)
+    print(a_res); print(b_res); print(c_res); print(d_res); print(e_res); print(f_res)
     print(f"outputs: {out}")
     if problems:
         print("SELFTEST: FAIL"); [print("  - " + x) for x in problems]
         return 1
     print("SELFTEST: PASS (legacy bonnet edge fails, straight level edge and self-comparison pass; partial traces and "
-          "the line map judged correctly; model excess beyond a traced outline fails)")
+          "the line map judged correctly; model excess beyond a traced outline fails; drop boxes are symmetric)")
     return 0
 
 

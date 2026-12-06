@@ -1,0 +1,1222 @@
+{
+ "_doc": "G-topology baseline: per-object check_mesh counts that may not grow (written by topology.py --write-baseline)",
+ "source": "Exterior-study.blend",
+ "objects": {
+  "Air cleaner": {
+   "triangles": 188
+  },
+  "Air cleaner rib": {
+   "triangles": 188
+  },
+  "Air cleaner rib.001": {
+   "triangles": 188
+  },
+  "Air cleaner rib.002": {
+   "triangles": 188
+  },
+  "Air cleaner rib.003": {
+   "triangles": 188
+  },
+  "Air cleaner tray": {
+   "triangles": 188
+  },
+  "Battery": {
+   "triangles": 188
+  },
+  "Battery rib": {
+   "triangles": 188
+  },
+  "Battery rib.001": {
+   "triangles": 188
+  },
+  "Battery rib.002": {
+   "triangles": 188
+  },
+  "Battery rib.003": {
+   "triangles": 188
+  },
+  "Battery tray": {
+   "triangles": 188
+  },
+  "Bench piping": {
+   "triangles": 68
+  },
+  "Bench piping.001": {
+   "triangles": 68
+  },
+  "Bench piping.002": {
+   "triangles": 68
+  },
+  "Bench piping.003": {
+   "triangles": 68
+  },
+  "Bench piping.004": {
+   "triangles": 68
+  },
+  "Bench piping.005": {
+   "triangles": 68
+  },
+  "Bonnet skin": {
+   "triangles": 59930
+  },
+  "Bonnet stiffening rib": {
+   "triangles": 1180
+  },
+  "Bonnet stiffening rib.001": {
+   "triangles": 1180
+  },
+  "Bonnet stiffening rib.002": {
+   "triangles": 1180
+  },
+  "Bonnet stiffening rib.003": {
+   "triangles": 1180
+  },
+  "Bonnet stiffening rib.004": {
+   "triangles": 1180
+  },
+  "Bonnet stiffening rib.005": {
+   "triangles": 1180
+  },
+  "Bonnet stiffening rib.006": {
+   "triangles": 1180
+  },
+  "Bonnet stiffening rib.007": {
+   "triangles": 1180
+  },
+  "Bonnet stiffening rib.008": {
+   "triangles": 1180
+  },
+  "Boot floor": {
+   "triangles": 204
+  },
+  "Boot floor flute": {
+   "triangles": 440
+  },
+  "Boot floor flute.001": {
+   "triangles": 440
+  },
+  "Boot floor flute.002": {
+   "triangles": 440
+  },
+  "Boot floor flute.003": {
+   "triangles": 440
+  },
+  "Boot floor flute.004": {
+   "triangles": 440
+  },
+  "Boot floor flute.005": {
+   "triangles": 440
+  },
+  "Boot floor flute.006": {
+   "triangles": 440
+  },
+  "Boot floor flute.007": {
+   "triangles": 440
+  },
+  "Boot floor flute.008": {
+   "triangles": 440
+  },
+  "Boot floor flute.009": {
+   "triangles": 440
+  },
+  "Boot lid tail panel": {
+   "collapsed": 12,
+   "tiny": 2,
+   "triangles": 9774
+  },
+  "Boot lock": {
+   "triangles": 220
+  },
+  "Cabin floor": {
+   "triangles": 188
+  },
+  "Cam cover": {
+   "triangles": 188
+  },
+  "Cam cover.001": {
+   "triangles": 188
+  },
+  "Centre console stack": {
+   "triangles": 12
+  },
+  "Console top": {
+   "triangles": 12
+  },
+  "Cowl": {
+   "triangles": 188
+  },
+  "Cowl louvre ledge": {
+   "triangles": 188
+  },
+  "Cowl louvre panel": {
+   "triangles": 596
+  },
+  "Cowl louvre ribs": {
+   "triangles": 492
+  },
+  "Cylinder head": {
+   "triangles": 188
+  },
+  "Cylinder head.001": {
+   "triangles": 188
+  },
+  "Dash vent": {
+   "triangles": 12
+  },
+  "Dash vent.001": {
+   "triangles": 12
+  },
+  "Dash vent.002": {
+   "triangles": 12
+  },
+  "Dashboard and toe board": {
+   "tiny": 1,
+   "triangles": 28
+  },
+  "Engine undertray": {
+   "triangles": 220
+  },
+  "Firewall": {
+   "triangles": 188
+  },
+  "Front bumper": {
+   "triangles": 6226
+  },
+  "Front intake slot": {
+   "triangles": 3812
+  },
+  "Front lower bumper": {
+   "triangles": 36704
+  },
+  "Front plate blank": {
+   "triangles": 372
+  },
+  "Front plate frame": {
+   "triangles": 372
+  },
+  "Front seat back": {
+   "triangles": 316
+  },
+  "Front seat back.001": {
+   "triangles": 316
+  },
+  "Front seat cushion": {
+   "triangles": 316
+  },
+  "Front seat cushion.001": {
+   "triangles": 316
+  },
+  "Front spoiler lip": {
+   "multi": 4,
+   "triangles": 4872
+  },
+  "Gauge bezel": {
+   "triangles": 108
+  },
+  "Gauge bezel.001": {
+   "triangles": 108
+  },
+  "Gauge dial": {
+   "triangles": 108
+  },
+  "Gauge dial.001": {
+   "triangles": 108
+  },
+  "Gear knob": {
+   "triangles": 12
+  },
+  "Gear lever": {
+   "triangles": 44
+  },
+  "Grille": {
+   "triangles": 692
+  },
+  "Grille bar": {
+   "triangles": 540
+  },
+  "Grille bar.001": {
+   "triangles": 540
+  },
+  "Grille bar.002": {
+   "triangles": 540
+  },
+  "Grille oval": {
+   "triangles": 220
+  },
+  "Head restraint": {
+   "triangles": 12
+  },
+  "Head restraint stay": {
+   "triangles": 44
+  },
+  "Head restraint stay.001": {
+   "triangles": 44
+  },
+  "Head restraint stay.002": {
+   "triangles": 44
+  },
+  "Head restraint stay.003": {
+   "triangles": 44
+  },
+  "Head restraint.001": {
+   "triangles": 12
+  },
+  "Horn pad": {
+   "triangles": 12
+  },
+  "Instrument binnacle": {
+   "triangles": 12
+  },
+  "Intake plenum landing": {
+   "triangles": 548
+  },
+  "Intake runner": {
+   "triangles": 540
+  },
+  "Intake runner.001": {
+   "triangles": 540
+  },
+  "Intake runner.002": {
+   "triangles": 540
+  },
+  "Intake runner.003": {
+   "triangles": 540
+  },
+  "Intake runner.004": {
+   "triangles": 540
+  },
+  "Intake runner.005": {
+   "triangles": 540
+  },
+  "L A-foot trim sweep": {
+   "triangles": 796
+  },
+  "L A-pillar": {
+   "triangles": 1132
+  },
+  "L A-post shut face": {
+   "triangles": 1308
+  },
+  "L A-post shut face top": {
+   "triangles": 372
+  },
+  "L B-pillar": {
+   "triangles": 508
+  },
+  "L B-post": {
+   "triangles": 476
+  },
+  "L B-post inner return": {
+   "triangles": 188
+  },
+  "L C-pillar": {
+   "triangles": 2646
+  },
+  "L C-pillar foot": {
+   "triangles": 2364
+  },
+  "L bonnet gutter landing": {
+   "triangles": 1284
+  },
+  "L bonnet hinge riser": {
+   "triangles": 332
+  },
+  "L bonnet side rail": {
+   "triangles": 796
+  },
+  "L boot gutter landing": {
+   "triangles": 1012
+  },
+  "L boot gutter web": {
+   "triangles": 796
+  },
+  "L boot lid hinge riser": {
+   "triangles": 332
+  },
+  "L boot lid side rail": {
+   "triangles": 868
+  },
+  "L cowl": {
+   "triangles": 188
+  },
+  "L dashboard end": {
+   "triangles": 24
+  },
+  "L firewall": {
+   "triangles": 188
+  },
+  "L fog lamp": {
+   "triangles": 1092
+  },
+  "L fog lamp frame": {
+   "triangles": 1172
+  },
+  "L front armrest": {
+   "triangles": 188
+  },
+  "L front axle carrier": {
+   "triangles": 188
+  },
+  "L front belt trim": {
+   "triangles": 700
+  },
+  "L front bumper rubbing strip": {
+   "triangles": 1412
+  },
+  "L front centre cap": {
+   "triangles": 768
+  },
+  "L front door card": {
+   "triangles": 892
+  },
+  "L front door glass": {
+   "triangles": 2380
+  },
+  "L front door handle": {
+   "triangles": 516
+  },
+  "L front door hinge pad": {
+   "triangles": 188
+  },
+  "L front door rubbing strip": {
+   "triangles": 1092
+  },
+  "L front door skin": {
+   "triangles": 2652
+  },
+  "L front door strip chrome": {
+   "triangles": 1052
+  },
+  "L front frame": {
+   "triangles": 1048
+  },
+  "L front frame B-side": {
+   "triangles": 784
+  },
+  "L front frame trim": {
+   "triangles": 988
+  },
+  "L front header return": {
+   "triangles": 468
+  },
+  "L front hub plate": {
+   "triangles": 384
+  },
+  "L front inner arch liner": {
+   "triangles": 844
+  },
+  "L front perforated wheel face": {
+   "triangles": 8000
+  },
+  "L front rim lip": {
+   "triangles": 960
+  },
+  "L front rolled arch lip": {
+   "triangles": 2446
+  },
+  "L front tyre": {
+   "triangles": 2688
+  },
+  "L front wheel tub": {
+   "triangles": 1692
+  },
+  "L front wheel well": {
+   "triangles": 768
+  },
+  "L front wheelhouse web": {
+   "triangles": 284
+  },
+  "L headlamp": {
+   "triangles": 7662
+  },
+  "L headlamp top landing": {
+   "triangles": 1944
+  },
+  "L indicator": {
+   "triangles": 14728
+  },
+  "L indicator top landing": {
+   "triangles": 228
+  },
+  "L kick panel": {
+   "triangles": 188
+  },
+  "L lamp surround": {
+   "triangles": 6396
+  },
+  "L lower optic": {
+   "triangles": 3052
+  },
+  "L lower optic.001": {
+   "triangles": 4538
+  },
+  "L mirror arm": {
+   "triangles": 188
+  },
+  "L mirror face": {
+   "collapsed": 8,
+   "tiny": 3,
+   "triangles": 732
+  },
+  "L mirror housing": {
+   "triangles": 1084
+  },
+  "L nose panel": {
+   "triangles": 1644
+  },
+  "L nose panel jamb landing": {
+   "triangles": 1922
+  },
+  "L quarter cheek": {
+   "triangles": 532
+  },
+  "L quarter glass": {
+   "triangles": 1508
+  },
+  "L quarter light loop": {
+   "triangles": 1372
+  },
+  "L quarter light seal": {
+   "triangles": 620
+  },
+  "L quarter shut backer": {
+   "triangles": 1052
+  },
+  "L quarter shut backer low": {
+   "triangles": 1162
+  },
+  "L quarter sliver": {
+   "triangles": 1500
+  },
+  "L rear arch flange": {
+   "triangles": 892
+  },
+  "L rear axle carrier": {
+   "triangles": 188
+  },
+  "L rear belt trim": {
+   "triangles": 700
+  },
+  "L rear bumper pad": {
+   "triangles": 508
+  },
+  "L rear centre cap": {
+   "triangles": 768
+  },
+  "L rear door card": {
+   "triangles": 1020
+  },
+  "L rear door glass": {
+   "collapsed": 4,
+   "tiny": 2,
+   "triangles": 3092
+  },
+  "L rear door handle": {
+   "triangles": 516
+  },
+  "L rear door hinge pad": {
+   "triangles": 188
+  },
+  "L rear door rubbing strip": {
+   "triangles": 812
+  },
+  "L rear door skin": {
+   "collapsed": 66,
+   "tiny": 6,
+   "triangles": 4390
+  },
+  "L rear door strip chrome": {
+   "triangles": 812
+  },
+  "L rear frame B-side": {
+   "triangles": 472
+  },
+  "L rear frame divider": {
+   "triangles": 472
+  },
+  "L rear frame header": {
+   "triangles": 616
+  },
+  "L rear frame header trim": {
+   "triangles": 604
+  },
+  "L rear header return": {
+   "triangles": 468
+  },
+  "L rear hub plate": {
+   "triangles": 384
+  },
+  "L rear inner arch liner": {
+   "triangles": 844
+  },
+  "L rear perforated wheel face": {
+   "triangles": 8000
+  },
+  "L rear quarter": {
+   "triangles": 3792
+  },
+  "L rear rim lip": {
+   "triangles": 960
+  },
+  "L rear rolled arch lip": {
+   "triangles": 2446
+  },
+  "L rear shut face": {
+   "triangles": 188
+  },
+  "L rear shut flange": {
+   "triangles": 316
+  },
+  "L rear tyre": {
+   "triangles": 2688
+  },
+  "L rear wheel tub": {
+   "triangles": 1692
+  },
+  "L rear wheel well": {
+   "triangles": 768
+  },
+  "L rear wheelhouse web": {
+   "triangles": 284
+  },
+  "L rocker": {
+   "triangles": 188
+  },
+  "L rolled rear quarter": {
+   "triangles": 16654
+  },
+  "L roof corner backer": {
+   "triangles": 188
+  },
+  "L roof eave skirt": {
+   "triangles": 5560
+  },
+  "L side repeater": {
+   "triangles": 292
+  },
+  "L smoked lamp lens": {
+   "triangles": 4488
+  },
+  "L strut top landing": {
+   "triangles": 380
+  },
+  "L strut tower": {
+   "triangles": 380
+  },
+  "L tail corner under lid": {
+   "triangles": 532
+  },
+  "L upper optic": {
+   "triangles": 3052
+  },
+  "L upper optic.001": {
+   "triangles": 5464
+  },
+  "L wing front top": {
+   "multi": 57,
+   "collapsed": 2,
+   "triangles": 12444
+  },
+  "L wing rubbing strip": {
+   "triangles": 372
+  },
+  "L wing strip chrome": {
+   "triangles": 372
+  },
+  "Lid side shut web": {
+   "triangles": 1092
+  },
+  "Lid side shut web.001": {
+   "triangles": 1092
+  },
+  "Nose panel landing": {
+   "triangles": 932
+  },
+  "Parcel shelf": {
+   "triangles": 28
+  },
+  "Parcel shelf rear": {
+   "triangles": 28
+  },
+  "Parcel shelf rear.001": {
+   "triangles": 28
+  },
+  "Parcel shelf rear.002": {
+   "triangles": 28
+  },
+  "Plate mounting pad": {
+   "triangles": 188
+  },
+  "R A-foot trim sweep": {
+   "triangles": 796
+  },
+  "R A-pillar": {
+   "triangles": 1132
+  },
+  "R A-post shut face": {
+   "triangles": 1308
+  },
+  "R A-post shut face top": {
+   "triangles": 372
+  },
+  "R B-pillar": {
+   "triangles": 508
+  },
+  "R B-post": {
+   "triangles": 476
+  },
+  "R B-post inner return": {
+   "triangles": 188
+  },
+  "R C-pillar": {
+   "triangles": 2646
+  },
+  "R C-pillar foot": {
+   "triangles": 2364
+  },
+  "R bonnet gutter landing": {
+   "triangles": 1284
+  },
+  "R bonnet hinge riser": {
+   "triangles": 332
+  },
+  "R bonnet side rail": {
+   "triangles": 796
+  },
+  "R boot gutter landing": {
+   "triangles": 1012
+  },
+  "R boot gutter web": {
+   "triangles": 796
+  },
+  "R boot lid hinge riser": {
+   "triangles": 332
+  },
+  "R boot lid side rail": {
+   "triangles": 868
+  },
+  "R cowl": {
+   "triangles": 188
+  },
+  "R dashboard end": {
+   "triangles": 24
+  },
+  "R firewall": {
+   "triangles": 188
+  },
+  "R fog lamp": {
+   "triangles": 1092
+  },
+  "R fog lamp frame": {
+   "triangles": 1172
+  },
+  "R front armrest": {
+   "triangles": 188
+  },
+  "R front axle carrier": {
+   "triangles": 188
+  },
+  "R front belt trim": {
+   "triangles": 700
+  },
+  "R front bumper rubbing strip": {
+   "triangles": 1412
+  },
+  "R front centre cap": {
+   "triangles": 768
+  },
+  "R front door card": {
+   "triangles": 892
+  },
+  "R front door glass": {
+   "triangles": 2380
+  },
+  "R front door handle": {
+   "triangles": 516
+  },
+  "R front door hinge pad": {
+   "triangles": 188
+  },
+  "R front door rubbing strip": {
+   "triangles": 1092
+  },
+  "R front door skin": {
+   "triangles": 2652
+  },
+  "R front door strip chrome": {
+   "triangles": 1052
+  },
+  "R front frame": {
+   "triangles": 1048
+  },
+  "R front frame B-side": {
+   "collapsed": 2,
+   "triangles": 784
+  },
+  "R front frame trim": {
+   "triangles": 988
+  },
+  "R front header return": {
+   "triangles": 468
+  },
+  "R front hub plate": {
+   "triangles": 384
+  },
+  "R front inner arch liner": {
+   "triangles": 844
+  },
+  "R front perforated wheel face": {
+   "triangles": 8000
+  },
+  "R front rim lip": {
+   "triangles": 960
+  },
+  "R front rolled arch lip": {
+   "triangles": 2446
+  },
+  "R front tyre": {
+   "triangles": 2688
+  },
+  "R front wheel tub": {
+   "triangles": 1692
+  },
+  "R front wheel well": {
+   "triangles": 768
+  },
+  "R front wheelhouse web": {
+   "triangles": 284
+  },
+  "R headlamp": {
+   "triangles": 7662
+  },
+  "R headlamp top landing": {
+   "triangles": 1944
+  },
+  "R indicator": {
+   "triangles": 14728
+  },
+  "R indicator top landing": {
+   "triangles": 228
+  },
+  "R kick panel": {
+   "triangles": 188
+  },
+  "R lamp surround": {
+   "triangles": 6396
+  },
+  "R lower optic": {
+   "triangles": 3052
+  },
+  "R lower optic.001": {
+   "triangles": 4276
+  },
+  "R mirror arm": {
+   "triangles": 188
+  },
+  "R mirror face": {
+   "collapsed": 8,
+   "tiny": 3,
+   "triangles": 732
+  },
+  "R mirror housing": {
+   "triangles": 1084
+  },
+  "R nose panel": {
+   "triangles": 1644
+  },
+  "R nose panel jamb landing": {
+   "triangles": 1922
+  },
+  "R quarter cheek": {
+   "triangles": 532
+  },
+  "R quarter glass": {
+   "triangles": 1508
+  },
+  "R quarter light loop": {
+   "triangles": 1372
+  },
+  "R quarter light seal": {
+   "triangles": 620
+  },
+  "R quarter shut backer": {
+   "triangles": 1052
+  },
+  "R quarter shut backer low": {
+   "triangles": 1162
+  },
+  "R quarter sliver": {
+   "triangles": 1500
+  },
+  "R rear arch flange": {
+   "triangles": 892
+  },
+  "R rear axle carrier": {
+   "triangles": 188
+  },
+  "R rear belt trim": {
+   "triangles": 700
+  },
+  "R rear bumper pad": {
+   "triangles": 508
+  },
+  "R rear centre cap": {
+   "triangles": 768
+  },
+  "R rear door card": {
+   "triangles": 1020
+  },
+  "R rear door glass": {
+   "collapsed": 4,
+   "tiny": 2,
+   "triangles": 3092
+  },
+  "R rear door handle": {
+   "triangles": 516
+  },
+  "R rear door hinge pad": {
+   "triangles": 188
+  },
+  "R rear door rubbing strip": {
+   "triangles": 812
+  },
+  "R rear door skin": {
+   "collapsed": 64,
+   "tiny": 6,
+   "triangles": 4390
+  },
+  "R rear door strip chrome": {
+   "triangles": 812
+  },
+  "R rear frame B-side": {
+   "triangles": 472
+  },
+  "R rear frame divider": {
+   "triangles": 472
+  },
+  "R rear frame header": {
+   "triangles": 616
+  },
+  "R rear frame header trim": {
+   "triangles": 604
+  },
+  "R rear header return": {
+   "triangles": 468
+  },
+  "R rear hub plate": {
+   "triangles": 384
+  },
+  "R rear inner arch liner": {
+   "triangles": 844
+  },
+  "R rear perforated wheel face": {
+   "triangles": 8000
+  },
+  "R rear quarter": {
+   "triangles": 5496
+  },
+  "R rear rim lip": {
+   "triangles": 960
+  },
+  "R rear rolled arch lip": {
+   "triangles": 2446
+  },
+  "R rear shut face": {
+   "triangles": 188
+  },
+  "R rear shut flange": {
+   "triangles": 316
+  },
+  "R rear tyre": {
+   "triangles": 2688
+  },
+  "R rear wheel tub": {
+   "triangles": 1692
+  },
+  "R rear wheel well": {
+   "triangles": 768
+  },
+  "R rear wheelhouse web": {
+   "triangles": 284
+  },
+  "R rocker": {
+   "triangles": 188
+  },
+  "R rolled rear quarter": {
+   "triangles": 16654
+  },
+  "R roof corner backer": {
+   "triangles": 188
+  },
+  "R roof eave skirt": {
+   "triangles": 5560
+  },
+  "R side repeater": {
+   "triangles": 292
+  },
+  "R smoked lamp lens": {
+   "triangles": 4448
+  },
+  "R strut top landing": {
+   "triangles": 380
+  },
+  "R strut tower": {
+   "triangles": 380
+  },
+  "R tail corner under lid": {
+   "triangles": 532
+  },
+  "R upper optic": {
+   "triangles": 3052
+  },
+  "R upper optic.001": {
+   "triangles": 5160
+  },
+  "R wing front top": {
+   "multi": 57,
+   "collapsed": 2,
+   "triangles": 12448
+  },
+  "R wing rubbing strip": {
+   "triangles": 372
+  },
+  "R wing strip chrome": {
+   "triangles": 372
+  },
+  "Radiator core": {
+   "triangles": 188
+  },
+  "Radiator crossmember landing": {
+   "triangles": 4132
+  },
+  "Radiator feet": {
+   "triangles": 188
+  },
+  "Radiator fin": {
+   "triangles": 188
+  },
+  "Radiator fin.001": {
+   "triangles": 188
+  },
+  "Radiator fin.002": {
+   "triangles": 188
+  },
+  "Radiator fin.003": {
+   "triangles": 188
+  },
+  "Radiator fin.004": {
+   "triangles": 188
+  },
+  "Radiator fin.005": {
+   "triangles": 188
+  },
+  "Radiator fin.006": {
+   "triangles": 188
+  },
+  "Radiator fin.007": {
+   "triangles": 188
+  },
+  "Radiator fin.008": {
+   "triangles": 188
+  },
+  "Radiator fin.009": {
+   "triangles": 188
+  },
+  "Radiator fin.010": {
+   "triangles": 188
+  },
+  "Radiator fin.011": {
+   "triangles": 188
+  },
+  "Rear bench back": {
+   "triangles": 316
+  },
+  "Rear bench cushion": {
+   "triangles": 316
+  },
+  "Rear bumper cover": {
+   "triangles": 15246
+  },
+  "Rear bumper rubber moulding": {
+   "triangles": 6472
+  },
+  "Rear bumper rubbing strip": {
+   "triangles": 4292
+  },
+  "Rear floor pan": {
+   "triangles": 188
+  },
+  "Rear groove web": {
+   "triangles": 452
+  },
+  "Rear groove web.001": {
+   "triangles": 452
+  },
+  "Rear head restraint": {
+   "triangles": 12
+  },
+  "Rear head restraint.001": {
+   "triangles": 12
+  },
+  "Rear oval badge": {
+   "triangles": 220
+  },
+  "Rear plate bezel": {
+   "triangles": 490
+  },
+  "Rear plate bezel.001": {
+   "triangles": 490
+  },
+  "Rear plate bezel.002": {
+   "triangles": 492
+  },
+  "Rear plate bezel.003": {
+   "triangles": 492
+  },
+  "Rear plate blank": {
+   "triangles": 692
+  },
+  "Rear screen glass": {
+   "triangles": 3520
+  },
+  "Rear screen seal": {
+   "triangles": 4352
+  },
+  "Rear screen web": {
+   "triangles": 988
+  },
+  "Rear seat bulkhead": {
+   "triangles": 12
+  },
+  "Roof panel": {
+   "collapsed": 20,
+   "triangles": 13336
+  },
+  "Screen base": {
+   "triangles": 1180
+  },
+  "Seat bolster": {
+   "triangles": 68
+  },
+  "Seat bolster.001": {
+   "triangles": 68
+  },
+  "Seat bolster.002": {
+   "triangles": 68
+  },
+  "Seat bolster.003": {
+   "triangles": 68
+  },
+  "Seat rail": {
+   "triangles": 12
+  },
+  "Seat rail.001": {
+   "triangles": 12
+  },
+  "Steering column": {
+   "triangles": 44
+  },
+  "Steering spoke": {
+   "triangles": 44
+  },
+  "Steering spoke.001": {
+   "triangles": 44
+  },
+  "Steering spoke.002": {
+   "triangles": 44
+  },
+  "Steering spoke.003": {
+   "triangles": 44
+  },
+  "Steering wheel": {
+   "triangles": 1344
+  },
+  "Sump": {
+   "triangles": 188
+  },
+  "Tail lamp bridge": {
+   "triangles": 2932
+  },
+  "Tail panel inner": {
+   "triangles": 252
+  },
+  "Tail panel inner corner": {
+   "triangles": 188
+  },
+  "Tail panel inner corner.001": {
+   "triangles": 188
+  },
+  "Tail shut strip": {
+   "triangles": 3892
+  },
+  "Tail shut web": {
+   "triangles": 3892
+  },
+  "Tailpipe": {
+   "triangles": 1052
+  },
+  "Tailpipe core": {
+   "triangles": 92
+  },
+  "Transmission tunnel": {
+   "triangles": 12
+  },
+  "Undertray tongue": {
+   "triangles": 188
+  },
+  "Undertray tongue.001": {
+   "triangles": 188
+  },
+  "Undertray tongue.002": {
+   "triangles": 188
+  },
+  "V6 block": {
+   "triangles": 188
+  },
+  "Vent louvre": {
+   "triangles": 188
+  },
+  "Vent louvre.001": {
+   "triangles": 188
+  },
+  "Vent louvre.002": {
+   "triangles": 188
+  },
+  "Vent louvre.003": {
+   "triangles": 188
+  },
+  "Vent louvre.004": {
+   "triangles": 188
+  },
+  "Vent louvre.005": {
+   "triangles": 188
+  },
+  "Windscreen glass": {
+   "triangles": 3520
+  },
+  "Windscreen seal back edge": {
+   "triangles": 1172
+  },
+  "Windscreen seal front edge": {
+   "triangles": 1172
+  },
+  "Windscreen seal left edge": {
+   "triangles": 812
+  },
+  "Windscreen seal right edge": {
+   "triangles": 812
+  },
+  "Windscreen side web left": {
+   "triangles": 688
+  },
+  "Windscreen side web right": {
+   "triangles": 688
+  },
+  "Wiper arm": {
+   "triangles": 478
+  },
+  "Wiper arm.001": {
+   "triangles": 478
+  }
+ }
+}

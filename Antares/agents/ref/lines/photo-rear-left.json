@@ -1,0 +1,101 @@
+{
+ "view": "photo-rear-left",
+ "image": "photo-rear-left.png",
+ "camera": "cameras/photo-rear-left.json",
+ "note": "owner's car; rear 3/4 from rear-left; no spoiler on this car",
+ "lines": {
+  "boot_lid_rear_edge": {
+   "pts": [
+    [
+     1529.7,
+     549.2
+    ],
+    [
+     1585.3,
+     523.8
+    ],
+    [
+     1642.8,
+     505.1
+    ],
+    [
+     1696.7,
+     476.1
+    ],
+    [
+     1752.2,
+     448.6
+    ],
+    [
+     1802.4,
+     428.3
+    ],
+    [
+     1847.5,
+     406.4
+    ]
+   ],
+   "closed": false,
+   "straight": false,
+   "confidence": "medium",
+   "note": "crease between boot-lid top and rear face, near (L) corner to far (R) corner; reflections make it soft"
+  },
+  "tail_lamp_L": {
+   "pts": [
+    [
+     1344.5,
+     681.0
+    ],
+    [
+     1459.8,
+     668.8
+    ],
+    [
+     1575.2,
+     661.1
+    ],
+    [
+     1575.1,
+     699.8
+    ],
+    [
+     1561.7,
+     769.3
+    ],
+    [
+     1560.7,
+     881.6
+    ]
+   ],
+   "closed": false,
+   "straight": false,
+   "confidence": "medium",
+   "note": "near (car left) tail lamp: top edge and inner edge only (outer side and bottom out of crop/occluded by watermark)",
+   "coverage": "partial"
+  },
+  "plate_rear": {
+   "pts": [
+    [
+     1683.0,
+     628.0
+    ],
+    [
+     1788.0,
+     557.0
+    ],
+    [
+     1772.0,
+     621.0
+    ],
+    [
+     1665.0,
+     711.0
+    ]
+   ],
+   "closed": true,
+   "straight": false,
+   "confidence": "medium",
+   "note": "UK plate outline (eyeballed corners = camera holdout picks)"
+  }
+ }
+}

@@ -38,7 +38,8 @@ Subcommands. Each writes its images, report.json and report.md into --out and ex
         {"model": "<model line>" | ["<a>", "<b>", "silhouette"], "slice": {"x": [lo, hi], "y": [..], "z": [..]},
          "coverage": "partial" | "full", "drop": [{"u": [lo, hi], "v": [lo, hi], "reason": ".."}], "reason": ".."}
         compares the trace with the union of those model lines (each cut to the slice box, world mm) and/or the
-        silhouette, ignoring traced samples inside the drop boxes (image px); or {"exclude": "<reason>"} skips the line.
+        silhouette, ignoring traced samples and model contour inside the drop boxes (image px, reported NOT JUDGED); or
+        {"exclude": "<reason>"} skips the line.
         Every entry, mapping and exclusion is printed with its reason in report.md (nothing is dropped silently).
       Each compared line reports the worst traced samples: model point (x, y, z mm; silhouette points by ray cast) and the
       move, in the image plane at that point, that brings the model onto the trace.
@@ -447,14 +448,13 @@ def _w_world(bpy, kind):
 
 def _w_glance_palette(bpy, body):
     """Four-colour print palette for the glance renders. Returns [(slot, original material)] to restore afterwards."""
-    # (category, regex on material / object names, linear base colour, metallic, roughness)
+    # (category, regex on the material name, linear base colour, metallic, roughness)
     PALETTE = [
-        ("red", r"tail_?lamp|red", (0.45, 0.02, 0.02), 0.0, 0.35),
+        ("red", r"tail_?lamp|red|garnet", (0.45, 0.02, 0.02), 0.0, 0.35),
         ("black", r"tyre|tire|grille|lip|mirror|wiper|smoked|graphite|black", (0.02, 0.02, 0.02), 0.0, 0.5),
-        ("silver", r"wheel_rim|chrome|lens|lamp|silver", (0.72, 0.72, 0.72), 0.6, 0.3),
-        ("green", r"body|green", (0.035, 0.075, 0.05), 0.0, 0.32),
+        ("silver", r"wheel_rim|chrome|lens|lamp|silver|alumin", (0.72, 0.72, 0.72), 0.6, 0.3),
+        ("green", r"body|green|pine", (0.035, 0.075, 0.05), 0.0, 0.32),
     ]
-    STRONG = {"red", "black", "silver"}  # an explicit non-body material (silver, graphite, red ...) wins over the object name
     mats = {}
     for cat, _, rgb, metal, rough in PALETTE:
         m = bpy.data.materials.new(f"glance {cat}"); m.use_nodes = True
@@ -471,16 +471,26 @@ def _w_glance_palette(bpy, body):
             if name and re.search(rx, name, re.I):
                 return cat
         return None
-    saved = []
+    saved, unmapped = [], []
     for o in body:
         if not hasattr(o.data, "materials"):
             continue
         if not o.material_slots:
             o.data.materials.append(None)
-        for s in o.material_slots:
-            cm = cat_of(s.material.name if s.material else "")
-            cat = cm if cm in STRONG else (cat_of(o.name) or cm or "green")
+        used = {p.material_index for p in o.data.polygons} if hasattr(o.data, "polygons") else None
+        for i, s in enumerate(o.material_slots):
+            if used is not None and i not in used and len(o.material_slots) > 1:
+                continue
+            # The print colour is the material slot's, so only the material name decides (no object-name fallback).
+            cat = cat_of(s.material.name if s.material else "")
+            if cat is None:
+                unmapped.append(f"{o.name} / {s.material.name if s.material else '(empty slot)'}")
+                continue
             saved.append((s, s.material)); s.material = mats[cat]
+    if unmapped:
+        for s, m in saved:
+            s.material = m
+        raise RuntimeError(f"glance palette: {len(unmapped)} unmapped material slot(s), e.g. {unmapped[:5]}")
     return saved
 
 
@@ -651,6 +661,23 @@ def worker_main(job_path):
     Path(job["result"]).write_text(json.dumps(res))
 
 
+def _cam_image(cj, cpath):
+    """Resolve a camera's reference photo. Relative names are looked up in $ANTARES_PHOTOS, then in ref/photos/ next to
+    the cameras folder (photos are never committed). A named photo that cannot be found stops the run."""
+    img = cj.get("image")
+    if not img:
+        return cj
+    p = Path(img)
+    if not p.is_absolute():
+        cands = [Path(os.environ["ANTARES_PHOTOS"]) / p] if os.environ.get("ANTARES_PHOTOS") else []
+        cands.append(Path(cpath).resolve().parent.parent / "photos" / p)
+        p = next((q for q in cands if q.exists()), cands[-1])
+    if not p.exists():
+        raise SystemExit(f"{cpath}: reference photo {img} not found (put it in ref/photos/ or set ANTARES_PHOTOS)")
+    cj["image"] = str(p)
+    return cj
+
+
 def run_worker(blend, job, out_dir, log_name="blender.log"):
     out_dir = Path(out_dir); out_dir.mkdir(parents=True, exist_ok=True)
     job = dict(job, result=str(out_dir / "worker_result.json"))
@@ -718,7 +745,8 @@ def densify_carry(P, Q, step, closed=False):
 def match_dist(polys, T, closed_t, one_sided, sample=0.5, fine=0.1, keep=None):
     """Traced polyline T against a set of model polylines [(uv, closed, P3 or None), ...] (image px).
     one_sided: only traced samples -> nearest model sample (model parts outside the trace's extent are ignored);
-    otherwise symmetric (max of both directions, as sym_dist). keep(uv) -> bool mask of the traced samples to judge.
+    otherwise symmetric (max of both directions, as sym_dist). keep(uv) -> bool mask of the samples to judge (applied to
+    the traced and, in symmetric mode, the model samples).
     Also returns per-sample data for locating failures: traced uv, nearest model uv and its 3D point (nan if unknown)."""
     from scipy.spatial import cKDTree
     mu, m3 = [], []
@@ -742,6 +770,10 @@ def match_dist(polys, T, closed_t, one_sided, sample=0.5, fine=0.1, keep=None):
                     "worst_on": "reference"})
         return res
     a = np.vstack([densify(uv, sample, closed) for uv, closed, _ in polys])
+    if keep is not None:
+        a = a[keep(a)]
+    if not len(a):
+        return None
     d1, _ = cKDTree(densify(b, fine)).query(a)
     res.update({"p95": float(max(np.percentile(d1, 95), res["ref_to_model"]["p95"])), "max": float(max(d1.max(), d2.max())),
                 "model_to_ref": {"p95": float(np.percentile(d1, 95)), "max": float(d1.max())},
@@ -1174,6 +1206,7 @@ def excess_measure(body_cs, body_filled, T, closed_t, keep=None, other=(), bound
     (a) bounds: for each declared direction ("u_min": the trace reaches the car's extreme toward small u, etc.) model
         contour points beyond the traced extreme are excess by how far beyond.
     exposed (bool image): only contour points on exposed pixels count (body edges hidden behind the wheels are skipped).
+    keep also applies to the model contour: points inside a drop box are not judged (the drop is symmetric).
     Returns per contour point: uv, loop id, excess d (px, 0 = none), target (where it should be), kind, considered."""
     from scipy.spatial import cKDTree
     T = np.asarray(T, float)
@@ -1203,7 +1236,8 @@ def excess_measure(body_cs, body_filled, T, closed_t, keep=None, other=(), bound
     vis = np.ones(len(C), bool)
     if exposed is not None:
         vis = exposed[np.clip(np.floor(C[:, 1]).astype(int), 0, H - 1), np.clip(np.floor(C[:, 0]).astype(int), 0, W - 1)]
-    cons = valid[jj] & (d <= cap_px) & vis
+    kc = keep(C) if keep is not None else np.ones(len(C), bool)
+    cons = valid[jj] & (d <= cap_px) & vis & kc
     ex = np.where(cons & inside, d, 0.0)
     tgt = foot.copy()
     kind = np.where(ex > 0, "span", "").astype(object)
@@ -1212,10 +1246,10 @@ def excess_measure(body_cs, body_filled, T, closed_t, keep=None, other=(), bound
         ax = 0 if bd[0] == "u" else 1
         lim = T[:, ax].min() if bd.endswith("min") else T[:, ax].max()
         o = (lim - C[:, ax]) if bd.endswith("min") else (C[:, ax] - lim)
-        sel = (o > 0) & (o > ex) & vis
+        sel = (o > 0) & (o > ex) & vis & kc
         ex[sel] = o[sel]; tgt[sel, ax] = lim; tgt[sel, 1 - ax] = C[sel, 1 - ax]; kind[sel] = bd
-        cons |= (o > 0) & vis
-        bound_d[bd] = np.where(vis, np.clip(o, 0, None), 0.0)
+        cons |= (o > 0) & vis & kc
+        bound_d[bd] = np.where(vis & kc, np.clip(o, 0, None), 0.0)
     return {"uv": C, "loop": loop, "d": ex, "target": tgt, "kind": kind, "considered": cons, "span_d": span_d,
             "bound_d": bound_d}
 
@@ -1314,7 +1348,7 @@ def cmd_views(a):
         if c in BUILTINS:
             nm, sp = c, {"builtin": c}
         else:
-            cj = json.loads(Path(c).read_text())
+            cj = _cam_image(json.loads(Path(c).read_text()), c)
             nm, sp = re.sub(r"[^A-Za-z0-9_-]", "_", str(cj.get("view") or Path(c).stem)), {"json": cj, "path": str(Path(c).resolve())}
         while nm in used:
             nm += "_b"
@@ -1619,8 +1653,8 @@ def cmd_views(a):
             what = f"EXCLUDED: {e['exclude']}" if "exclude" in e else (
                 f"model {e.get('model', '(same name)')}" + (f", slice {e['slice']}" if e.get("slice") else "") +
                 (f", coverage {e['coverage']}" if e.get("coverage") else "") + f": {e['reason']}" +
-                "".join(f"; drop traced samples in u {d.get('u', 'all')} v {d.get('v', 'all')}: {d['reason']}"
-                        for d in e.get("drop") or []))
+                "".join(f"; NOT JUDGED in u {d.get('u', 'all')} v {d.get('v', 'all')} (traced samples and model "
+                        f"contour dropped): {d['reason']}" for d in e.get("drop") or []))
             rows.append(f"- {k}: {what}" + ("" if k in used_map else " (not used: no such traced line in these views)"))
         rows.append("")
     if ex_jobs:
@@ -1718,7 +1752,7 @@ def cmd_glance(a):
         if c in BUILTINS:
             nm, sp = c, {"builtin": c}
         else:
-            cj = json.loads(Path(c).read_text())
+            cj = _cam_image(json.loads(Path(c).read_text()), c)
             nm = re.sub(r"[^A-Za-z0-9_-]", "_", str(cj.get("view") or Path(c).stem))
             if cj.get("location") is None or cj.get("rotation_quat_wxyz") is None:
                 fit = cj.get("fit") or {}

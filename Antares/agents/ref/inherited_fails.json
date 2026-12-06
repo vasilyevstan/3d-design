@@ -1,0 +1,12 @@
+{
+ "_doc": "Line FAILs of compare.py views inherited from the restored base (OPEN, P5). review.sh accepts views rc 1 only when every failing row is listed here. A candidate may remove rows it fixes; it never adds one.",
+ "since": "c1",
+ "views": [
+  "photo-front/bonnet_front_edge",
+  "photo-front/roof",
+  "photo-side/outline",
+  "photo-side/outline EXCESS",
+  "photo-side/roof",
+  "photo-side/roof EXCESS"
+ ]
+}

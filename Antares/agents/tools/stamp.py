@@ -2,8 +2,8 @@
 
 Usage: python3 stamp.py <out_dir> <key.json> name=path [name=path ...]
 Writes <out_dir>/cal_01.png ... (shuffled, so the number says nothing about the content) and <key.json> mapping
-file -> {code, name, source}. A judge can only report the code by opening the image, which is the receipt.
-The key stays with the orchestrator; judges only get <out_dir>.
+file -> {code, name, source}. A reviewer can only report the code by opening the image, which is the receipt.
+The key stays with the builder; reviewers only get <out_dir>.
 """
 import json
 import os

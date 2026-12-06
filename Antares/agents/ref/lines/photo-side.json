@@ -1,0 +1,1042 @@
+{
+ "view": "photo-side",
+ "image": "photo-side.png",
+ "camera": "cameras/photo-side.json",
+ "lines": {
+  "outline": {
+   "pts": [
+    [
+     321.0,
+     1235.6
+    ],
+    [
+     326.0,
+     1213.0
+    ],
+    [
+     347.1,
+     1190.7
+    ],
+    [
+     373.3,
+     1185.0
+    ],
+    [
+     366.1,
+     1159.2
+    ],
+    [
+     387.6,
+     1116.5
+    ],
+    [
+     409.3,
+     1094.3
+    ],
+    [
+     418.4,
+     1080.8
+    ],
+    [
+     433.7,
+     1061.5
+    ],
+    [
+     465.5,
+     1043.9
+    ],
+    [
+     510.4,
+     1022.9
+    ],
+    [
+     550.3,
+     1011.0
+    ],
+    [
+     650.9,
+     988.9
+    ],
+    [
+     749.4,
+     959.1
+    ],
+    [
+     850.2,
+     944.0
+    ],
+    [
+     950.7,
+     928.9
+    ],
+    [
+     1050.5,
+     911.0
+    ],
+    [
+     1119.3,
+     893.1
+    ],
+    [
+     1170.8,
+     891.8
+    ],
+    [
+     1251.5,
+     842.6
+    ],
+    [
+     1301.5,
+     814.6
+    ],
+    [
+     1353.0,
+     788.2
+    ],
+    [
+     1401.9,
+     758.5
+    ],
+    [
+     1450.9,
+     731.8
+    ],
+    [
+     1500.0,
+     706.0
+    ],
+    [
+     1528.1,
+     688.3
+    ],
+    [
+     1560.6,
+     687.9
+    ],
+    [
+     1600.3,
+     673.0
+    ],
+    [
+     1640.4,
+     667.0
+    ],
+    [
+     1700.1,
+     662.0
+    ],
+    [
+     1800.0,
+     658.0
+    ],
+    [
+     1900.0,
+     655.0
+    ],
+    [
+     1950.1,
+     653.0
+    ],
+    [
+     2050.0,
+     658.0
+    ],
+    [
+     2150.0,
+     662.0
+    ],
+    [
+     2250.1,
+     666.0
+    ],
+    [
+     2348.7,
+     682.9
+    ],
+    [
+     2398.8,
+     702.8
+    ],
+    [
+     2448.4,
+     723.6
+    ],
+    [
+     2497.3,
+     750.4
+    ],
+    [
+     2547.1,
+     775.3
+    ],
+    [
+     2597.0,
+     805.2
+    ],
+    [
+     2651.0,
+     826.3
+    ],
+    [
+     2699.5,
+     860.9
+    ],
+    [
+     2748.3,
+     887.7
+    ],
+    [
+     2800.1,
+     889.0
+    ],
+    [
+     2899.9,
+     901.0
+    ],
+    [
+     3000.9,
+     910.1
+    ],
+    [
+     3100.2,
+     934.0
+    ],
+    [
+     3149.3,
+     951.9
+    ],
+    [
+     3184.0,
+     960.5
+    ],
+    [
+     3196.0,
+     989.7
+    ],
+    [
+     3202.9,
+     1039.3
+    ],
+    [
+     3210.0,
+     1050.0
+    ],
+    [
+     3202.0,
+     1119.8
+    ],
+    [
+     3200.0,
+     1190.1
+    ],
+    [
+     3212.8,
+     1202.2
+    ],
+    [
+     3242.2,
+     1223.0
+    ],
+    [
+     3251.0,
+     1249.9
+    ],
+    [
+     3251.9,
+     1311.2
+    ],
+    [
+     3221.4,
+     1372.6
+    ],
+    [
+     3100.3,
+     1393.0
+    ],
+    [
+     2900.3,
+     1409.0
+    ],
+    [
+     2820.9,
+     1405.1
+    ],
+    [
+     2795.0,
+     1385.0
+    ],
+    [
+     2799.0,
+     1370.1
+    ],
+    [
+     2792.8,
+     1309.1
+    ],
+    [
+     2762.5,
+     1248.4
+    ],
+    [
+     2716.1,
+     1204.6
+    ],
+    [
+     2659.7,
+     1165.9
+    ],
+    [
+     2580.0,
+     1151.0
+    ],
+    [
+     2500.3,
+     1161.0
+    ],
+    [
+     2440.0,
+     1190.0
+    ],
+    [
+     2402.7,
+     1251.2
+    ],
+    [
+     2390.0,
+     1310.3
+    ],
+    [
+     2388.0,
+     1390.4
+    ],
+    [
+     2370.0,
+     1424.0
+    ],
+    [
+     2000.0,
+     1422.0
+    ],
+    [
+     1500.0,
+     1416.0
+    ],
+    [
+     1050.4,
+     1415.0
+    ],
+    [
+     1020.0,
+     1350.0
+    ],
+    [
+     1015.8,
+     1278.7
+    ],
+    [
+     984.9,
+     1223.2
+    ],
+    [
+     943.3,
+     1165.0
+    ],
+    [
+     871.4,
+     1134.2
+    ],
+    [
+     789.4,
+     1129.0
+    ],
+    [
+     710.0,
+     1155.0
+    ],
+    [
+     650.0,
+     1200.0
+    ],
+    [
+     614.7,
+     1271.6
+    ],
+    [
+     595.3,
+     1348.2
+    ],
+    [
+     550.4,
+     1430.9
+    ],
+    [
+     399.5,
+     1432.9
+    ],
+    [
+     390.0,
+     1353.3
+    ],
+    [
+     338.2,
+     1342.4
+    ],
+    [
+     319.0,
+     1289.8
+    ]
+   ],
+   "closed": true,
+   "straight": false,
+   "confidence": "high",
+   "note": "body silhouette incl. raised sunroof panel (x 1640-1915) and front mud flap (x 395-550, y 1350-1432); wheels excluded via arch openings; headlamp wiper arm excluded. Lower edge (sill, under-bumper) is medium: shadow under the car.",
+   "coverage": "partial",
+   "bounds": [
+    "u_min",
+    "u_max",
+    "v_min"
+   ]
+  },
+  "roof": {
+   "pts": [
+    [
+     1528.5,
+     688.2
+    ],
+    [
+     1560.6,
+     687.9
+    ],
+    [
+     1600.3,
+     673.0
+    ],
+    [
+     1640.4,
+     667.0
+    ],
+    [
+     1700.1,
+     662.0
+    ],
+    [
+     1800.0,
+     658.0
+    ],
+    [
+     1900.0,
+     655.0
+    ],
+    [
+     1950.1,
+     653.0
+    ],
+    [
+     2050.0,
+     658.0
+    ],
+    [
+     2150.0,
+     662.0
+    ],
+    [
+     2250.1,
+     666.0
+    ],
+    [
+     2348.7,
+     682.9
+    ],
+    [
+     2398.7,
+     702.7
+    ]
+   ],
+   "closed": false,
+   "straight": false,
+   "confidence": "high",
+   "note": "silhouette top; between x 1640 and 1915 it is the top of the raised (tilted) sunroof panel, the fixed roof is ~3 px lower",
+   "coverage": "partial"
+  },
+  "dlo_L": {
+   "pts": [
+    [
+     1205.0,
+     990.0
+    ],
+    [
+     1600.0,
+     986.0
+    ],
+    [
+     1870.0,
+     982.0
+    ],
+    [
+     2200.0,
+     977.0
+    ],
+    [
+     2540.0,
+     966.0
+    ],
+    [
+     2645.0,
+     955.0
+    ],
+    [
+     2600.0,
+     905.0
+    ],
+    [
+     2550.0,
+     850.0
+    ],
+    [
+     2500.0,
+     800.0
+    ],
+    [
+     2450.0,
+     760.0
+    ],
+    [
+     2400.0,
+     733.0
+    ],
+    [
+     2350.0,
+     718.0
+    ],
+    [
+     2250.0,
+     706.0
+    ],
+    [
+     2000.0,
+     701.0
+    ],
+    [
+     1800.0,
+     703.0
+    ],
+    [
+     1700.0,
+     708.0
+    ],
+    [
+     1625.0,
+     715.0
+    ],
+    [
+     1560.0,
+     735.0
+    ],
+    [
+     1440.0,
+     805.0
+    ],
+    [
+     1330.0,
+     880.0
+    ],
+    [
+     1220.0,
+     960.0
+    ],
+    [
+     1207.0,
+     980.0
+    ]
+   ],
+   "closed": true,
+   "straight": false,
+   "confidence": "medium",
+   "note": "outer edge of the bright window surround (chrome) of front door, rear door and rear quarter window; B-pillar not traced separately (x 1870-1900); A-pillar segment hand-placed on the glass-side edge of the chrome (~4 px inside the outer edge; not snapped)"
+  },
+  "belt_L": {
+   "pts": [
+    [
+     1205.0,
+     992.0
+    ],
+    [
+     1400.0,
+     989.0
+    ],
+    [
+     1600.0,
+     985.0
+    ],
+    [
+     1870.1,
+     986.0
+    ],
+    [
+     2200.0,
+     977.0
+    ],
+    [
+     2400.0,
+     972.0
+    ],
+    [
+     2539.9,
+     964.0
+    ],
+    [
+     2645.3,
+     958.0
+    ]
+   ],
+   "closed": false,
+   "straight": false,
+   "confidence": "high",
+   "note": "lower edge of the window chrome (waist)"
+  },
+  "sill_L": {
+   "pts": [
+    [
+     1050.0,
+     1415.0
+    ],
+    [
+     1500.0,
+     1416.0
+    ],
+    [
+     2000.0,
+     1422.0
+    ],
+    [
+     2370.0,
+     1424.0
+    ]
+   ],
+   "closed": false,
+   "straight": false,
+   "confidence": "low",
+   "note": "lower edge of the door/sill skin against the shadow under the car"
+  },
+  "arch_FL": {
+   "pts": [
+    [
+     594.0,
+     1349.3
+    ],
+    [
+     614.7,
+     1271.6
+    ],
+    [
+     650.0,
+     1200.0
+    ],
+    [
+     710.0,
+     1155.0
+    ],
+    [
+     789.4,
+     1129.0
+    ],
+    [
+     871.4,
+     1134.2
+    ],
+    [
+     943.3,
+     1165.0
+    ],
+    [
+     984.9,
+     1223.2
+    ],
+    [
+     1015.8,
+     1278.7
+    ],
+    [
+     1020.0,
+     1350.0
+    ]
+   ],
+   "closed": false,
+   "straight": false,
+   "confidence": "high",
+   "note": "wheel-opening lip, front left"
+  },
+  "arch_RL": {
+   "pts": [
+    [
+     2388.0,
+     1390.1
+    ],
+    [
+     2390.0,
+     1310.3
+    ],
+    [
+     2402.7,
+     1251.2
+    ],
+    [
+     2440.0,
+     1190.0
+    ],
+    [
+     2500.3,
+     1161.0
+    ],
+    [
+     2580.0,
+     1151.0
+    ],
+    [
+     2659.7,
+     1165.9
+    ],
+    [
+     2716.1,
+     1204.6
+    ],
+    [
+     2762.5,
+     1248.4
+    ],
+    [
+     2792.8,
+     1309.1
+    ],
+    [
+     2799.0,
+     1370.2
+    ]
+   ],
+   "closed": false,
+   "straight": false,
+   "confidence": "high",
+   "note": "wheel-opening lip, rear left"
+  },
+  "lamp_opening_L": {
+   "pts": [
+    [
+     410.4,
+     1101.0
+    ],
+    [
+     460.0,
+     1105.0
+    ],
+    [
+     491.9,
+     1149.3
+    ],
+    [
+     488.2,
+     1179.1
+    ],
+    [
+     469.6,
+     1186.0
+    ],
+    [
+     381.2,
+     1186.2
+    ],
+    [
+     366.0,
+     1159.3
+    ],
+    [
+     388.3,
+     1109.0
+    ]
+   ],
+   "closed": true,
+   "straight": false,
+   "confidence": "medium",
+   "note": "headlamp lens side view, wiper arm in front",
+   "coverage": "partial"
+  },
+  "bumper_front_top": {
+   "pts": [
+    [
+     326.0,
+     1213.0
+    ],
+    [
+     350.6,
+     1201.0
+    ],
+    [
+     450.0,
+     1197.0
+    ],
+    [
+     559.9,
+     1206.0
+    ],
+    [
+     600.5,
+     1209.0
+    ]
+   ],
+   "closed": false,
+   "straight": false,
+   "confidence": "medium",
+   "note": "top of front bumper side return under the lamp",
+   "coverage": "partial"
+  },
+  "bumper_front_strip": {
+   "pts": [
+    [
+     322.2,
+     1236.0
+    ],
+    [
+     450.0,
+     1248.0
+    ],
+    [
+     575.2,
+     1260.0
+    ]
+   ],
+   "closed": false,
+   "straight": false,
+   "confidence": "medium",
+   "note": "chrome strip in the front bumper side",
+   "coverage": "partial"
+  },
+  "rubbing_strip_L": {
+   "pts": [
+    [
+     1000.1,
+     1247.0
+    ],
+    [
+     1140.0,
+     1256.0
+    ],
+    [
+     1200.0,
+     1260.0
+    ],
+    [
+     1850.0,
+     1255.0
+    ],
+    [
+     1920.0,
+     1259.0
+    ],
+    [
+     2370.0,
+     1256.0
+    ]
+   ],
+   "closed": false,
+   "straight": true,
+   "confidence": "high",
+   "note": "side rubbing strips on wing and doors (chrome insert), level with the bumper strips"
+  },
+  "bumper_rear_strip": {
+   "pts": [
+    [
+     2800.0,
+     1249.0
+    ],
+    [
+     2999.9,
+     1246.0
+    ],
+    [
+     3244.9,
+     1243.0
+    ]
+   ],
+   "closed": false,
+   "straight": false,
+   "confidence": "medium",
+   "note": "chrome strip in rear bumper side",
+   "coverage": "partial"
+  },
+  "bumper_rear_top": {
+   "pts": [
+    [
+     2759.9,
+     1226.0
+    ],
+    [
+     2999.9,
+     1217.0
+    ],
+    [
+     3209.7,
+     1200.0
+    ]
+   ],
+   "closed": false,
+   "straight": false,
+   "confidence": "medium",
+   "note": "top of rear bumper side",
+   "coverage": "partial"
+  },
+  "tail_lamp_L": {
+   "pts": [
+    [
+     3144.4,
+     1049.1
+    ],
+    [
+     3208.1,
+     1041.1
+    ],
+    [
+     3204.0,
+     1100.0
+    ],
+    [
+     3209.8,
+     1193.6
+    ],
+    [
+     3137.2,
+     1197.8
+    ],
+    [
+     3136.0,
+     1120.0
+    ]
+   ],
+   "closed": true,
+   "straight": false,
+   "confidence": "medium",
+   "note": "tail lamp side return",
+   "coverage": "partial"
+  },
+  "shut_door_FL": {
+   "pts": [
+    [
+     1151.0,
+     960.0
+    ],
+    [
+     1147.0,
+     1100.0
+    ],
+    [
+     1144.0,
+     1249.9
+    ],
+    [
+     1142.0,
+     1419.9
+    ]
+   ],
+   "closed": false,
+   "straight": false,
+   "confidence": "medium",
+   "note": "front door front shut / wing rear edge"
+  },
+  "shut_door_RL": {
+   "pts": [
+    [
+     1875.0,
+     985.0
+    ],
+    [
+     1870.0,
+     1199.9
+    ],
+    [
+     1875.0,
+     1420.0
+    ]
+   ],
+   "closed": false,
+   "straight": true,
+   "confidence": "high",
+   "note": "front/rear door shut (B-pillar line)"
+  },
+  "shut_door_RL_rear": {
+   "pts": [
+    [
+     2409.7,
+     983.2
+    ],
+    [
+     2432.9,
+     1049.3
+    ],
+    [
+     2440.0,
+     1120.0
+    ],
+    [
+     2435.4,
+     1172.5
+    ],
+    [
+     2400.0,
+     1200.0
+    ]
+   ],
+   "closed": false,
+   "straight": false,
+   "confidence": "medium",
+   "note": "rear door rear shut, wraps into the rear arch"
+  },
+  "wheel_FL_centre": {
+   "pts": [
+    [
+     791.7,
+     1363.6
+    ]
+   ],
+   "closed": false,
+   "straight": false,
+   "confidence": "high",
+   "note": "hub centre, ellipse fit of the rim (r 143.5 px)"
+  },
+  "wheel_RL_centre": {
+   "pts": [
+    [
+     2574.4,
+     1390.2
+    ]
+   ],
+   "closed": false,
+   "straight": false,
+   "confidence": "high",
+   "note": "hub centre, ellipse fit of the rim (r 139 px)"
+  },
+  "ground_contact": {
+   "pts": [
+    [
+     792.0,
+     1556.0
+    ],
+    [
+     2575.0,
+     1574.0
+    ]
+   ],
+   "closed": false,
+   "straight": false,
+   "confidence": "medium",
+   "note": "tyre contact points (ground line, tilted 0.6 deg: camera roll)"
+  }
+ },
+ "perspective": {
+  "rim_radius_px": {
+   "front": 143.5,
+   "rear": 139.0
+  },
+  "rim_aspect": "rx/ry ~1.00 both",
+  "yaw_note": "rear wheel 3% smaller: camera yawed ~3-4 deg toward the front",
+  "length_shortfall": "bumper extremes give 4546 mm at the wheel-centre scale vs 4744 factory (-4.2%): ends are farther than the near-side wheel plane (camera ~4-6 m away)",
+  "far_side": "roof top surface visible (camera slightly above roof height or roof crown); far-side body not visible"
+ }
+}

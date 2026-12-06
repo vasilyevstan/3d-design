@@ -7,3 +7,6 @@ report.*.json
 
 # Owner sample photographs (plates, badges): reference only, never committed
 Antares/samles/
+
+# Reference photographs used by the locked cameras (owner and third-party photos): never committed
+Antares/agents/ref/photos/

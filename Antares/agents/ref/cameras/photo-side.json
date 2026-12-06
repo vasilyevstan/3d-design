@@ -1,0 +1,70 @@
+{
+ "view": "photo-side",
+ "image": "photo-side.png",
+ "width": 3500,
+ "height": 1971,
+ "type": "PERSP",
+ "location": [
+  -27.9718,
+  -544.6263,
+  67.2614
+ ],
+ "rotation_quat_wxyz": [
+  0.7329270336467983,
+  0.6798252834032517,
+  -0.02328993615388085,
+  -0.010636083364733576
+ ],
+ "lens_mm": 109.7831,
+ "sensor_width_mm": 36.0,
+ "sensor_fit": "HORIZONTAL",
+ "shift_x": -0.0,
+ "shift_y": 0.0,
+ "ortho_scale": null,
+ "fit": {
+  "points_used": [
+   "rim_FL",
+   "rim_RL",
+   "bumper_front_extreme",
+   "bumper_rear_extreme",
+   "roof_top",
+   "tyre_FL_bottom",
+   "tyre_FL_front"
+  ],
+  "rms_px": 16.89,
+  "rms_mm": 0.868,
+  "holdout": [
+   {
+    "name": "tyre_RL_bottom",
+    "err_px": 7.82,
+    "err_mm": 0.386
+   },
+   {
+    "name": "tyre_FL_rear",
+    "err_px": 5.28,
+    "err_mm": 0.258
+   },
+   {
+    "name": "tyre_RL_rear",
+    "err_px": 6.16,
+    "err_mm": 0.304
+   }
+  ],
+  "status": "LOCKED",
+  "reason": "near-side hardpoint holdouts 0.26-0.39 mm (rms 0.32) <= 0.5 mm. CAVEAT: soft roof-height check misses by 1.64 mm (32 px) because the rim ellipses are 1-2.4% wider than tall (photo likely ~1-2% anisotropically scaled; free pixel aspect fits 0.985 and halves the roof miss). Trust photo-side for x positions and the near-side plane (|y| ~ 23-28 mm); centreline heights (roof, y=0) only to ~1.5 mm.",
+  "f_px": 10673.4,
+  "elevation_deg": 4.28,
+  "roll_deg": -1.13,
+  "distance_real_m": 17.31,
+  "lens35_diag_mm": 115.0,
+  "params_real_mm": {
+   "FO": 823.0,
+   "steer": 0.0,
+   "h_f": 288.84,
+   "r_lip": 219.91,
+   "h_r": 288.84
+  },
+  "dimensions": "ref/dimensions.json (L 4744, WB 2761, track 1477/1476, tyre r 305.7)",
+  "method": "rim-lip ellipses, tyre silhouettes, bumper extremes of the photo; never the model"
+ }
+}

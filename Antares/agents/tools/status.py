@@ -2,7 +2,7 @@
 
 usage: python3 status.py <status_log> <agent> <STATE> "<doing now>" [done/total] ["<next>"]
 STATE is one of STARTING, READING, RUNNING, WAITING, BLOCKED, DONE. The line is printed and appended to <status_log>, which the
-conductor tails and relays to the owner.
+builder tails and relays to the owner.
 """
 import sys
 import time

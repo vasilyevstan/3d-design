@@ -1,0 +1,43 @@
+{
+ "view": "owner-high-front",
+ "image": null,
+ "width": 1200,
+ "height": 1600,
+ "type": "PERSP",
+ "location": [
+  -104.0528336119273,
+  33.55593701827131,
+  75.77103718553877
+ ],
+ "rotation_quat_wxyz": [
+  -0.4850516678032926,
+  -0.2633615676529274,
+  0.3978959250556344,
+  0.7328331304388181
+ ],
+ "lens_mm": 26.0,
+ "sensor_width_mm": 36.0,
+ "sensor_fit": "HORIZONTAL",
+ "shift_x": 0.0,
+ "shift_y": 0.0,
+ "ortho_scale": null,
+ "fit": {
+  "points_used": [],
+  "rms_px": 0.0,
+  "rms_mm": 0.0,
+  "holdout": [],
+  "status": "OWNER-VIEW",
+  "reason": "framed once by eye to the owner's screenshot (high front 3/4 framing of the owner's snow photograph (bonnet edge lamp to lamp)); render-only evidence, not a registered camera",
+  "framing": {
+   "target": [
+    -25.0,
+    0.0,
+    20.0
+   ],
+   "azimuth_deg": 157.0,
+   "elevation_deg": 33.0,
+   "distance_mm": 102.4,
+   "lens_mm": 26.0
+  }
+ }
+}

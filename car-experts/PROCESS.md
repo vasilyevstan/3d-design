@@ -1,0 +1,78 @@
+# Car model process
+
+The rules below were ruled binding by the lead in round 18 (P1-P10) and apply to every candidate.
+
+## Panel (P1)
+- Four reviewer contexts from two model lineages: lead, challenger, defender, shape critic. The main session is the
+  builder. Independence is per context, not per model family.
+- Every claim carries an image and its location, or a probe number with its method.
+
+## The loop (P2-P4)
+1. **Brief / ruling** (lead). A binding plan for one candidate: 2-6 numbered items, each with a target read from a named
+   photograph, exact numbers, the file and function, a gate with negative controls, and ordered fallbacks.
+2. **Plan challenge.** Reviewers vote per item `AGREE | AMEND | REJECT | UNSURE` and name what is MISSING.
+3. **Final ruling** (lead). Settles every AMEND and REJECT with a number. This is the spec.
+4. **Build** (builder). Implement the spec exactly in the build script, build headless, run every gate, render the review
+   packet (glance pairs, owner views, before/after). Three build attempts per item, then the item's ruled fallback; when
+   the fallbacks are used up, a DISPUTE goes to the lead (answer within 30 min: decide, defer or remove the item). Gates
+   are never weakened to pass.
+5. **Validation.** Each reviewer: `VERDICT: ACCEPT | ACCEPT WITH FIXES | REJECT`, the three largest remaining
+   differences in mm, and the answer to each owner screenshot from its own angle ("still visible / gone"). The
+   validation of candidate N is the review that opens candidate N+1.
+6. **Publish** (P9, below).
+
+Who runs which phase (P3): the full panel runs the first candidates, the first big change of a region, any DISPUTE and
+the entry into the opening (print-in-place) phase. Otherwise the fast track: the lead rules; the challenger challenges a
+surface or generator change, the defender a trim or detail change or anything that touches a protected cue; the shape
+critic joins for surface candidates; validation is lead + defender + one other. Each agent phase is time-boxed to 30 min.
+Agents keep their context within one candidate; a new candidate may start fresh agents.
+
+## Evidence rules
+- No invented shapes. Every target comes from a named photograph (or factory dimension) and the view it is read in.
+- Compare at the same matched camera and crop: photo left, model right, in the print palette. State the camera's
+  registration residual before blaming the model; a difference smaller than the residual is not a finding.
+- Separate artefacts from geometry: render shadows, palette mapping, lens, crop, pane state and stale files.
+- No scores, medians or votes on likeness: disputes are settled on the image by the lead's ruling.
+- Do not round up. "Accept" next to a named, visible open difference is not allowed.
+
+## Gates (P5-P7)
+- Every acceptance item has a gate; every gate states what it certifies and what it does NOT certify.
+- Negative controls (the wrong thing injected) must FAIL when a gate first enters service. They run again only when the
+  gate code, the reference pack or the camera hashes change; otherwise the recorded results are reused.
+- **Inherited fails (P5).** A baseline's gate FAILs are recorded in REVIEW.md as OPEN, with numbers. They never block a
+  candidate that does not scope them; out of scope they may not worsen; in scope they must pass. They live in a frozen
+  list the packet check reads (a candidate may remove rows, never add one). A tool crash or a missing line never passes.
+- **Topology classes.** An object whose face-writing code a candidate replaces must reach 0 multi-use edges, 0 collapsed
+  and 0 tiny triangles; an object only moved by existing code with new values may not grow per object; all others stay
+  equal to the baseline.
+- **Packet binding.** The review packet runs on the exact file that is committed, into a new folder, and fails closed:
+  every stage's exit code, every expected image and the blend's hash are checked, and the packet records that hash.
+- **Defender veto (P6).** Only for an actual regression, caused by this candidate, of a protected cue, shown with a
+  before/after image. It reverts only that item to the previous candidate's code. Pre-existing defects never veto.
+- Standing gates for a car (see the model's `REVIEW.md` for thresholds): topology and length on fresh STL exports;
+  two-sided regional outline at the matched cameras (dropped regions printed NOT JUDGED, never PASS); surface (zebra and
+  section inflections); every material slot on the print palette; render-only owner-view cameras framed to the owner's
+  screenshots; a no-glass diagnostic so likeness is never pane-assisted; print screening in print orientation.
+
+## Owner (P8) and publish (P9)
+- Remarks stay OPEN until the owner closes them; gates and panels never close a remark. The loop runs without asking
+  him between candidates. His word and screenshots win over any number.
+- Publish = `REVIEW.md` entry with: ruling reference and items; gate table (number, threshold, control result, run or
+  reused); inherited OPEN fails; pane state; three differences per reviewer; answers to the owner's screenshots. Then
+  commit, push to `main`, fast-forward the owner's checkout and load the result into the live Blender as a new scene.
+  Never show a half-built result.
+
+## Do not add (P10)
+Each model keeps a binding do-not-add list in its own docs (for `Antares/`: `agents/LESSONS.md`). Typical entries: logos,
+lettering, plates or badges; an extra print colour; studs or slats below 0.45 mm; whole-body restarts, global smoothing
+or refits; interior or hinges before the opening phase.
+
+## Finding format
+`ID. title - view - reference vs model (mm) - why it reads wrong - fix (exact numbers, file and function) - printability -
+gate + negative control`. Prefixes: lead `L`, challenger `C`, defender `D`, shape critic `S`.
+
+## Owner preferences (standing)
+- It must look like the owner's car, not a toy, in fine detail. Be especially diligent about shapes.
+- Prints must be easy: print-in-place, no glue, no tiny separate parts; features >= 0.45 mm.
+- Keep things simple. Announce each action before running it. Report done only when it is verified and published.
+- Fast, visible progress: every accepted candidate is pushed and shown in the live Blender.

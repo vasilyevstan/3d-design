@@ -1,0 +1,43 @@
+{
+ "view": "owner-front",
+ "image": null,
+ "width": 1338,
+ "height": 990,
+ "type": "PERSP",
+ "location": [
+  -174.77719165001758,
+  1.7730092434373692e-14,
+  41.34710736036156
+ ],
+ "rotation_quat_wxyz": [
+  0.5336602620019747,
+  0.4639037882578495,
+  -0.46390378825784956,
+  -0.5336602620019748
+ ],
+ "lens_mm": 50.0,
+ "sensor_width_mm": 36.0,
+ "sensor_fit": "HORIZONTAL",
+ "shift_x": 0.0,
+ "shift_y": 0.0,
+ "ortho_scale": null,
+ "fit": {
+  "points_used": [],
+  "rms_px": 0.0,
+  "rms_mm": 0.0,
+  "holdout": [],
+  "status": "OWNER-VIEW",
+  "reason": "framed once by eye to the owner's screenshot (R14 / R28 front view: the bonnet from the front); render-only evidence, not a registered camera",
+  "framing": {
+   "target": [
+    -30.0,
+    0.0,
+    21.0
+   ],
+   "azimuth_deg": 180.0,
+   "elevation_deg": 8.0,
+   "distance_mm": 146.2,
+   "lens_mm": 50.0
+  }
+ }
+}

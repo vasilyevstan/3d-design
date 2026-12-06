@@ -1,0 +1,106 @@
+{
+  "_doc": "compare.py views --line-map for the locked photo cameras. Trace points are never moved; this file only says what model geometry a trace is compared with, which traced samples are not judged, and which traces are excluded and why. Partial traces carry \"coverage\": \"partial\" in ref/lines/*.json.",
+  "lines": {
+    "roof": {
+      "model": "silhouette",
+      "coverage": "partial",
+      "reason": "the roof trace is the silhouette top of the roof (photo-front: far side of the crown, camera ~2.5 mm above the roof); the model line 'roof' is the y = 0 centreline over the roof, a different curve in an elevated view"
+    },
+    "photo-side/roof": {
+      "model": "silhouette",
+      "coverage": "partial",
+      "reason": "the roof trace is the silhouette top; the model line 'roof' is the y = 0 centreline",
+      "drop": [
+        {
+          "u": [
+            1640,
+            1915
+          ],
+          "reason": "raised (tilted) sunroof panel, not on the model; the fixed roof is ~3 px lower"
+        }
+      ]
+    },
+    "photo-side/outline": {
+      "model": "silhouette",
+      "coverage": "partial",
+      "reason": "the traced outline excludes the wheels and climbs into the arch openings, while the model silhouette includes the wheels: the arch openings are NOT JUDGED (trace and model) until the arch lip lines enter service",
+      "drop": [
+        {
+          "u": [
+            1640,
+            1915
+          ],
+          "v": [
+            0,
+            720
+          ],
+          "reason": "raised (tilted) sunroof panel, not on the model"
+        },
+        {
+          "u": [
+            395,
+            550
+          ],
+          "v": [
+            1350,
+            1432
+          ],
+          "reason": "front mud flap, not on the model"
+        },
+        {
+          "u": [
+            590,
+            1055
+          ],
+          "v": [
+            1100,
+            1440
+          ],
+          "reason": "front arch opening: wheels excluded in the trace; arch lip extractor enters in c3"
+        },
+        {
+          "u": [
+            2365,
+            2825
+          ],
+          "v": [
+            1140,
+            1440
+          ],
+          "reason": "rear arch opening: wheels excluded in the trace; arch lip extractor enters in c3"
+        }
+      ]
+    },
+    "photo-side/bumper_rear_top": {
+      "exclude": "NOT JUDGED on the round-16 base (c1-c3): the model line 'bumper_rear_top_cut' was embedded only by the retired round-17 generator and the views auto-extract has no rear-bumper line; the rear-bumper extractor enters with the rear candidate (c4), which deletes this key and restores the mapping below",
+      "model": "bumper_rear_top_cut",
+      "slice": {
+        "y": [
+          -30,
+          0
+        ],
+        "z": [
+          0,
+          19.2
+        ]
+      },
+      "coverage": "partial",
+      "reason": "the side view traces the side return of the rear bumper top; the model line 'bumper_rear_top' is the rear face only. The shared groove 'bumper_rear_top_cut' below z 19.2 holds the side return, the corner (under the tail lamp) and the rear face; left half kept"
+    },
+    "photo-rear-right/bumper_rear_top": {
+      "exclude": "NOT JUDGED on the round-16 base (c1-c3): the model line 'bumper_rear_top_cut' was embedded only by the retired round-17 generator and the views auto-extract has no rear-bumper line; the rear-bumper extractor enters with the rear candidate (c4), which deletes this key and restores the mapping below",
+      "model": "bumper_rear_top_cut",
+      "slice": {
+        "z": [
+          0,
+          19.2
+        ]
+      },
+      "coverage": "partial",
+      "reason": "the trace follows the bumper top across the rear face and round the near corner; the model line 'bumper_rear_top' is the rear face only. The shared groove 'bumper_rear_top_cut' below z 19.2 holds rear face, corners and side returns (the lamp outline parts above are cut away)"
+    },
+    "photo-rear-left/boot_lid_rear_edge": {
+      "exclude": "semantic mismatch: the trace is the crease between the boot-lid top and the rear face, the model line of that name is the boot-lid shut on the rear face (top of the lamp band, as traced in the rear photo); the model has no line for the crease"
+    }
+  }
+}
