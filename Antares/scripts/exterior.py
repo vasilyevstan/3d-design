@@ -101,7 +101,7 @@ def smoothstep(e0, e1, x):
 CL = pts('centreline')
 X_EDGE, Z_EDGE = (float(v) for v in np.asarray(NET['bonnet_front_edge']['pts'])[0, [0, 2]])   # bonnet front edge
 X_WS, X_BL = -31.1, 49.9              # windscreen base and backlight base on the centreline (side photo)
-X_BOOT_EDGE = 72.0                    # boot lid rear edge (rear photo z 26.0)
+X_BOOT_EDGE = 70.8                    # deck rear corner (side photo, x 70.8 z ~28.6); the rear face drops vertically from it
 # piecewise smoothing: the bonnet nose, bonnet, cabin, deck and rear face are smoothed separately so the edges stay put
 _segs = [(-75.0, X_EDGE, 0.0), (X_EDGE, X_WS, 2.0), (X_WS, X_BL, 2.0), (X_BL, X_BOOT_EDGE, 0.8), (X_BOOT_EDGE, 75.0, 0.0)]   # sigma: zebra-smooth panels (trace noise is curvature noise)
 _cx, _cz = [], []
@@ -143,7 +143,7 @@ SHUT_K = pts('shut_boot')
 # shoulder edge z_e(x): bonnet shut (wing top) -> belt -> boot side shut; x sorted
 _bf = np.array(NET['shut_bonnet']['shoulder']) if 'shoulder' in NET['shut_bonnet'] else SHUT_B[SHUT_B[:, 1] < -20][:, [0, 2]]
 _bk = SHUT_K[(SHUT_K[:, 1] < -20)][:, [0, 2]]
-_sh = np.vstack([_bf[_bf[:, 0] < -33.0], [[-31.5, 27.2]], BELT[:, [0, 2]], [[45.0, 30.5]], _bk[_bk[:, 0] > 50]])
+_sh = np.vstack([_bf[_bf[:, 0] < -33.0], [[-31.5, 27.2]], BELT[:, [0, 2]], [[45.0, 30.5]], _bk[(_bk[:, 0] > 50) & (_bk[:, 1] > 27.0)]])
 _sh = _sh[np.argsort(_sh[:, 0])]
 _shx, _shz = smooth_curve(_sh[:, 0], _sh[:, 1], X_EDGE, 72.0, 1.5)
 zBeltL = np.interp  # alias for readability
@@ -173,6 +173,7 @@ def wE(x):           # inner edge of the shoulder = bonnet / door-top / boot shu
 
 W_GLASS = 23.6       # glass base (front34 triangulation of the belt)
 K_GLASS = 4.1        # tumblehome: belt |y| 23.6 -> roof rail |y| 20.2 over 14 mm height (front34 + side photo)
+ROOF_P = 3.0         # roof cross-section exponent (flatter top than a parabola, same centre and dlo pin; front34 roof tangent)
 ROOF_CROWN = 2.4     # roof centre minus roof at |y| = 20 (rear photo roof edge 1.0 mm lower at |y| 11.4)
 A_PILLAR = 2.2      # UNKNOWN: A-pillar surface width (front34 reading, smallest assumption)
 Z_M = 15.3           # widest level (rubbing strip, side photo)
@@ -192,7 +193,9 @@ def zSill(x):
 
 # plan corner map (plan_halfwidth front and rear setbacks)
 PL = pts('plan_halfwidth')
-_pf = PL[PL[:, 0] < -60]; _pr = PL[PL[:, 0] > 60]
+_pf = PL[PL[:, 0] < -49]; _pr = PL[PL[:, 0] > 60]
+_PV = pts('plan_halfwidth_valance'); _PV = _PV[np.abs(_PV[:, 1]) > 1.0]; _PV = _PV[np.argsort(_PV[:, 0])]
+X_PF = float(_pf[:, 0].max())       # behind this the front plan is full width
 # The plan rail scales each section's width (a loft of the sections along the plan rail, monotonic: no folds).
 # Front: flat face lamp to lamp (|y| <= 10.2 at x -75), rounding to the full width at x -66; rear likewise.
 _pf = _pf[_pf[:, 1] > 1.0]; _pr = _pr[_pr[:, 1] > 1.0]
@@ -200,12 +203,21 @@ _WPF = pchip(_pf[:, 0], _pf[:, 1])
 _WPR = pchip(_pr[:, 0], _pr[:, 1])
 
 
-def plan_scale(x):
+_WPV = pchip(_PV[:, 0], np.abs(_PV[:, 1]))
+Z_VAL = (12.0, 13.6)  # valance step (lower bumper under the upper bumper, front34_master + side_photo)
+
+
+def plan_scale(x, z=None):
     x = np.asarray(x, float)
     f = np.ones_like(x)
-    mf = x < -60.0; mr = x > 60.0
+    mf = x < X_PF; mr = x > 60.0
     f[mf] = np.minimum(_WPF(x[mf]) / W_MAX, 1.0)
     f[mr] = np.minimum(_WPR(x[mr]) / W_MAX, 1.0)
+    if z is not None:
+        z = np.asarray(z, float)
+        fl = f.copy(); fl[mf] = np.minimum(_WPV(np.maximum(x[mf], _PV[:, 0].min())) / W_MAX, f[mf])
+        s = smoothstep(Z_VAL[0], Z_VAL[1], z)
+        f = fl + (f - fl) * s
     return f
 
 
@@ -234,7 +246,7 @@ def _dlo_top():
                 if best is None or q[2] > best[2]: best = q
         if best is not None: xs_.append(x); cz.append(best[2]); cy.append(abs(best[1]))
     xs_, cz, cy = map(np.array, (xs_, cz, cy))
-    c = (zCab(xs_) - (cz + RAIL_FRAME)) / (cy / 20.0) ** 2
+    c = (zCab(xs_) - (cz + RAIL_FRAME)) / (cy / 20.0) ** ROOF_P
     m = cz > 34.0                      # the roof part of the opening (above the A/C-pillar lower ends)
     return xs_[m], np.clip(c[m], 0.5, ROOF_CROWN)
 
@@ -251,7 +263,7 @@ def G(x, w):
     x = np.asarray(x, float); w = np.asarray(w, float)
     t = smoothstep(0.0, 20.0, x)
     xs = x - wrapF(w) * (1 - t) + wrapR(w) * t
-    cab = zCab(xs) - crown(x) * (w / 20.0) ** 2
+    cab = zCab(xs) - crown(x) * (w / 20.0) ** ROOF_P
     side = zBelt(x) + (W_GLASS - w) * K_GLASS
     return smin(cab, side, 0.9)
 
@@ -272,7 +284,7 @@ def T(x, w):
 
 
 # ------------------------------------------------------------------------------------------------ rings
-NA, NB, NC, ND = 12, 16, 22, 104
+NA, NB, NC, ND = 12, 32, 22, 104   # NB 32: the valance step (Z_VAL) gets >= 3 rows at every station
 _FAN_K = 1.0 - 0.003 * 1.45 ** np.arange(0, 16)
 _FAN_K = np.concatenate([_FAN_K[_FAN_K > 0.12], [0.06, 0.02]])   # graded: fine steps at the outer edge, where the set-back is steep
 
@@ -319,7 +331,8 @@ def full_ring(x, half):
 
 def stations():
     segs = [(-75.0, -69.0, 0.08), (-69.0, -60.0, 0.2), (-60.0, -33.0, 0.4), (-33.0, -10.0, 0.25), (-10.0, 26.0, 0.5),
-            (26.0, 52.0, 0.25), (52.0, 70.5, 0.4), (70.5, 75.0, 0.08)]
+            (26.0, 52.0, 0.25), (52.0, 69.5, 0.4), (69.5, 70.7, 0.08),
+            (70.7, 71.1, 0.02), (71.1, 75.0, 0.08)]
     xs = np.concatenate([np.arange(a, b, s) for a, b, s in segs] + [[75.0]])
     return xs
 
@@ -386,7 +399,7 @@ def run():
         return [c + k * (ring - c) for k in _FAN_K]
     rings = fan(rings[0])[::-1] + rings + fan(rings[-1])
     V, F = loft_mesh(rings)
-    V[:, 1] *= plan_scale(V[:, 0])
+    V[:, 1] *= plan_scale(V[:, 0], V[:, 2])
     body = mk_mesh('body', V, F)
     tri_caps(body)
     body.data.materials.append(M_BODY)
@@ -499,10 +512,10 @@ def run():
     # windscreen and backlight apertures: slabs following the glass (T - 2.2 .. T + 1.0) over the glass region
     def glass_slab(name, x0, x1, wlim):
         rings_s = []
-        for x in np.arange(x0, x1 + 1e-6, 0.25):
+        for x in np.append(np.arange(x0, x1 - 0.05, 0.25), x1):   # last ring exactly at x1 (off the cavity ring pitch)
             wl = float(wlim(x))
             wd = np.linspace(0, 24, 600)
-            okg = (G(np.full_like(wd, x), wd) > H(np.full_like(wd, x), wd) + 0.5)
+            okg = (G(np.full_like(wd, x), wd) > H(np.full_like(wd, x), wd) + 0.1)   # to the glass base line (no lip)
             if not okg[0]:
                 continue
             wg = wd[np.argmin(okg)] - 0.6 if not okg.all() else wd[-1]
@@ -533,10 +546,19 @@ def run():
     wa_tab = np.convolve(np.pad(wa_tab, 4, mode='edge'), np.ones(9) / 9, 'valid')
     wA = lambda x: np.interp(x, xa_tab, wa_tab)
     print('A-pillar windscreen half-width', [(round(a, 1), round(b, 2)) for a, b in zip(xa_tab[::10], wa_tab[::10])])
-    apert.append(glass_slab('win_screen', -31.5, -13.9, wA))
+    apert.append(glass_slab('win_screen', X_WS - 1.0, -13.875, wA))   # header end between cavity rings -14.0/-13.75 (no fin)
     # backlight half-width: rear photo 12.3 at the top .. 17.1 at the base (x 1.08 perspective) less 0.4 frame
-    wBL = lambda x: np.interp(x, [29.6, 47.0], [12.9, 18.0])
-    apert.append(glass_slab('win_back', 29.6, 47.4, wBL))
+    # backlight half-width (W5): the rear photo shows the backlight over 0.95-0.97 of the cabin width at every row, so
+    # its edge runs C_PILLAR inboard of the roof/side-glass intersection (cab = side) along the whole opening
+    C_PILLAR = 0.9
+    xbl_tab = np.arange(28.0, X_BL + 1.01, 0.25); wbl_tab = []
+    for xq in xbl_tab:
+        wq = np.linspace(0, 26, 2601); xx = np.full_like(wq, xq)
+        cab = zCab(xx) - crown(xx) * (wq / 20.0) ** ROOF_P; side = zBelt(xx) + (W_GLASS - wq) * K_GLASS
+        wbl_tab.append(float(wq[np.argmax(side <= cab)]) - C_PILLAR)
+    wBL = lambda x: np.interp(x, xbl_tab, wbl_tab)
+    print('backlight half-width', [(round(a, 1), round(b, 2)) for a, b in zip(xbl_tab[::8], wbl_tab[::8])])
+    apert.append(glass_slab('win_back', 29.6, X_BL + 1.0, wBL))
 
     # ---------------------------------------------------------------- grooves (swept rectangles snapped to the skin)
     def densify(P, step, closed):
@@ -623,11 +645,15 @@ def run():
                              'note': 'outline snapped to the skin (cut as part of a shared groove)'}
 
     G_LINES = ['shut_door_FL', 'shut_door_RL', 'shut_door_RL_rear', 'shut_door_FR', 'shut_door_RR', 'shut_door_RR_rear',
+               'shut_door_FL_link', 'shut_door_FR_link', 'shut_door_RL_rear_link_top', 'shut_door_RR_rear_link_top',
+               'shut_door_RL_rear_link_arch', 'shut_door_RR_rear_link_arch',   # closure links (not in any photo)
                'foglamp_L', 'foglamp_R',
                'shut_bonnet', 'shut_boot', 'bumper_front_top_L', 'bumper_front_top_R']
     for nme in G_LINES:
         e = NET[nme]
-        groove(nme, e['pts'], e.get('closed', False))
+        # T-junction ends (bonnet side shut meets the lamp-top shut at T; door shuts meet the window / divider / arch):
+        # end caps pushed 0.07 into the other groove so no coincident caps leave needle faces
+        groove(nme, e['pts'], e.get('closed', False), ext=0.0 if e.get('closed', False) else 0.07)
     # boot lid trailing edge shut just under the edge; bonnet front shut just under the bonnet edge (lamp to lamp)
     # tail: the boot lid rear shut runs along the tail lamp top line (z 26, rear photo) between the boot side shuts
     # (|y| 20.6); the lamp outlines are open grooves ending in it (no parallel grooves 0.25 apart)
@@ -668,13 +694,40 @@ def run():
     groove('grille_cut', gu, ext=0.07)
     line_only('grille_opening', GO, True)
     # door tops: 0.7 outboard of the dlo along the A-pillar and roof rail to the quarter divider front edge, both sides
-    top = dlo[(dlo[:, 1] > 29.5) & (dlo[:, 0] < qd[0, 0] + 0.5)]
+    # (print: the frame strip between the window edge and the groove is >= 0.86 ON THE SURFACE; no groove on the A-pillar,
+    # where the 1.5 mm pillar has no room: the front door's top edge there is the window opening itself)
+    GW = 0.15                                            # groove half-width
+    XB_SHUT = float(NET['shut_door_RL']['pts'][0][0])     # rear door front shut x at the belt (B groove continues it)
+    def up_surface(x, z0, dist):
+        # march up the left side skin from the window edge height z0 at station x by an arc length dist
+        prev = None; acc = 0.0
+        for z in np.arange(z0, z0 + 3.0, 0.01):
+            h = skin.ray_cast(Vector((x, -45.0, z)), Vector((0, 1, 0)))[0]
+            if h is None: break
+            q = np.array(h)
+            if prev is not None:
+                acc += np.linalg.norm(q - prev)
+                if acc >= dist: return q
+            prev = q
+        return prev
+    # quarter divider front edge (rear door window rear edge) and its inward normal into the divider
+    e0, e3 = qd[0], qd[3]; ed = (e0 - e3) / np.linalg.norm(e0 - e3); nd = np.array([-ed[1], ed[0]])
+    if nd[0] < 0: nd = -nd
+    DIV_OFF = 0.86 + GW + 0.05
+    div_top_x = e0[0] + DIV_OFF / nd[0]
+    top = dlo[(dlo[:, 1] > 29.5) & (dlo[:, 0] > -12.0) & (dlo[:, 0] < div_top_x + 0.3)]
     top = top[np.argsort(top[:, 0])]
-    rail = np.array([[p[0], -21.5, p[1] + DOOR_TOP] for p in top])
+    xs_r = np.arange(top[0, 0], div_top_x + 1e-6, 0.5)
+    rail = np.array([up_surface(xq, float(np.interp(xq, top[:, 0], top[:, 1])), 0.86 + GW) for xq in xs_r])
+    print('door-top rail z at x 0: %.2f (window edge %.2f)' % (np.interp(0.0, rail[:, 0], rail[:, 2]), np.interp(0.0, top[:, 0], top[:, 1])))
+    # divider groove: DIV_OFF behind the window edge, from the belt (joins the rear door rear shut) to the rail end
+    z_b = 28.99
+    div_bot = np.array([e3[0] + (z_b - e3[1]) * ed[0] / ed[1] + DIV_OFF / nd[0], z_b])
     for sgn, sfx in ((1, 'L'), (-1, 'R')):
         groove('shut_door_top_' + sfx, rail * [1, sgn, 1])
-        groove('shut_door_B_' + sfx, [[4.0, -21.6 * sgn, 28.9], [4.0, -21.0 * sgn, 35.0], [4.0, -20.2 * sgn, 42.6]])
-        groove('shut_door_div_' + sfx, [[qd[3, 0], -22.6 * sgn, qd[3, 1]], [qd[0, 0], -20.0 * sgn, qd[0, 1] + 0.6]])
+        # B: one groove at the rear door front shut's x from the belt; ends at z 39 (B-pillar web >= 0.58 below it)
+        groove('shut_door_B_' + sfx, [[XB_SHUT, -23.6 * sgn, 28.37], [XB_SHUT, -21.6 * sgn, 33.0], [XB_SHUT, -20.9 * sgn, 39.0]])
+        groove('shut_door_div_' + sfx, [[div_bot[0], -24.8 * sgn, div_bot[1]], [rail[-1, 0], rail[-1, 1] * sgn, rail[-1, 2]]])
     print('cutters ready', round(time.time() - t0, 1), 's')
 
     # ---------------------------------------------------------------- booleans (EXACT) on the closed solid
@@ -704,8 +757,17 @@ def run():
         bpy.data.collections.remove(c)
 
     bm = bmesh.new(); bm.from_mesh(body.data)
-    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-5)
-    bmesh.ops.dissolve_degenerate(bm, edges=bm.edges, dist=1e-5)
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=2e-4)   # boolean crossings within 0.2 um of a skin vertex leave needle triangles
+    bmesh.ops.dissolve_degenerate(bm, edges=bm.edges, dist=2e-4)
+    # the boolean can leave collinear needle triangles where a groove wall crosses a skin edge almost at a vertex:
+    # collapse their shortest edge (the face has no area, so the surface does not change)
+    for _ in range(4):
+        nd = [f for f in bm.faces if f.is_valid and f.calc_area() < 1e-9]
+        if not nd: break
+        for f in nd:
+            if f.is_valid:
+                e = min(f.edges, key=lambda e: e.calc_length())
+                if e.is_valid: bmesh.ops.collapse(bm, edges=[e], uvs=False)
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     bm.to_mesh(body.data); bm.free()
     for p in body.data.polygons: p.use_smooth = True

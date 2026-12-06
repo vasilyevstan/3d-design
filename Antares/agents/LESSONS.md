@@ -170,3 +170,21 @@ Rules that follow: see the five rules in `PROTOCOL.md`.
 18. **A grazing camera ray is a weak x source.** The lamp outer end from the master 3/4 lands at x -66.2..-68.7. The
     side photo puts it at -63.7. Forcing x -63.7 onto the master rays gives |y| 25.0-25.3, which is inside the body.
     - The master (locked, 0.28 mm) wins, and the conflict is reported rather than averaged.
+
+## Stage 1.1 (plain body rework), 3d-designer
+- Aperture cutters must reach the glass base line. A glass slab that stops short of the aperture end leaves an uncut lip
+  that looks like a fin at the cowl and at the rear-screen base. Threshold G > H + 0.1, not + 0.5.
+- Where no camera sees a width, use ratios from the rear photo (backlight / cabin 0.95-0.97), not absolute widths.
+- Lifting a silhouette bottom from a high camera: the visible lower edge is the near lower edge (|y| ~ 25), not y = 0.
+- Plan rails need non-zero width at their ends. A zero point at the nose collapsed the end ring and made the mesh
+  non-manifold. Filter |y| > 1 before the pchip.
+- Near-lamp and far-lamp traces in the same 3/4 photo can disagree by ~1.4 mm at the lamp inner top. Keep any blend
+  between them narrow (|y| 9.3-10.6); a wide blend moved the near lamp off its trace (0.00 -> 0.70 mm).
+- A sharp z-band in a lofted ring (valance step 1 mm high) needs >= 3 ring rows inside the band at every station.
+  With 1-2 rows, zebra showed a crenellated step: NB 16 -> 32, band 1.6 mm.
+- Closure links that no photo shows (door loops closed for printing) are separate curves with their own source note.
+  Mixed into a traced line, they fail the symmetric view check (model-to-trace) for the traced line.
+- Boolean crossings within ~0.1 um of a skin vertex leave collinear needle triangles. Merge at 2e-4 and collapse the
+  shortest edge of zero-area faces after the boolean; the surface does not change.
+- Live Blender: `wm.open_mainfile` through the MCP add-on drops the connection; the add-on may then answer from
+  another Blender session. Check `bpy.data.filepath` before anything else and do not act on a session that is not yours.
