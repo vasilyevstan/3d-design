@@ -858,3 +858,34 @@ The [same-camera comparisons at both clip settings](views/Closed-wing-stub.png) 
 At a 0.01 mm clip, some speckling **worsens**: the right stub under grazing light has 81 outliers instead of 60. Across all eight cameras, 157 pixels newly cross the threshold and 240 clear it in neutral light; in grazing light the counts are 241 and 250. Every changed colour lies over an original buried cap, but in each light 12 unchanged neighbouring pixels cross the threshold because their local median shifts. The net reduction is not an all-clips fix and does not indicate a change to the bonnet shape.
 
 **Decision: adopt for the closed exterior only.** All six judges selected this file over Step 16; all four image receipts verified for each. Whole-car likeness / visible quality: whole car 7/8, measurement 8/8, surface craft 8/7, automotive design 7/8, building 7/8, photographic evidence 7/7. These are the same scores as Steps 16 and 17. The dot cleanup is visible up close but does not improve recognition. The lamp optics still look smooth beside the photographs, and the front corner still needs same-lamp evidence before a shape change. The opening master was not edited. Ease of build remains deferred.
+
+## Step 19: round 16, rebuild of the greenhouse, rear, front and wheels
+
+**Why.** The owner sent six screenshots of the closed exterior and said almost all earlier corrections were still wrong: a see-through window skeleton with a hooked quarter-light trim, a W-shaped bonnet front with flat headlamps, a stepped ledge under the fuel flap, a bulbous end corner, black L-shaped slots in the tail and a slot in the roof.
+
+**How.** Three analysts working with three different model families each studied the owner's ten sample photographs and wrote their own instruction lists. They then challenged each other's lists anonymously. An item was kept when two of the three supported it. A fresh designer, told to rebuild rather than patch, planned 25 entries. Six judges on five model families reviewed that plan against stamped photo-and-model sheets and settled each number by majority and median. Cameras solved to the photographs (fit rms 0.24–0.68 mm) set the evidence rules: one photograph shows the far side, one cannot give widths, one cannot settle the roof crown, and one shows a hatchback body.
+
+**What changed.**
+- **Greenhouse.** Dark panes are fused into each window frame (`--no-glass` removes them). The roof slot is closed. The window line is raised, and the cabin tapers in towards the rear pillar.
+- **Rear quarters and tail.** The rear quarters are now one skin. The slots under the boot lid are closed, the fuel flap sits flush, and the tail lamps sit in real pockets split by the lid edge.
+- **Front.**
+  - The bonnet front is lofted with no dip, and each corner is one plane.
+  - The headlamps have recessed bowls and a 0.45 mm rim.
+  - The indicators are fluted.
+  - The chin lip is lowered to 6.5 mm, and the cowl is louvred.
+- **Wheels.** The tyres are 18.9 mm on a 9.45 mm axle, with centre caps.
+
+The closed exterior has no mesh defects and is still 150.000 mm long.
+
+**Score.** All six judges' 14 image receipts were valid.
+- Likeness: whole car 6, measurement 7, surface craft 6, automotive design 6, building 6, photographic evidence 6.
+- Visible quality: 7, 7, 5, 7, 6 and 5 in the same order.
+- Ease of build is deferred.
+
+The see-through skeleton, the roof slot and the fuel-flap ledge are fixed. The judges' remaining findings:
+- The wheel rim lip measures 14.0 mm in the side photograph against 12.7 mm on the model. The face reads as a steel wheel with a hubcap rather than an alloy.
+- The headlamps, fog lamps and tail lamps read as grey slabs and red bars.
+- The rear-quarter shoulder is 2–4 mm per side too wide, with a crease near the tail.
+- The front wing above the headlamp is faceted.
+
+Four judges traced the apparent extra roof width in the rear photograph to that camera's distance-to-focal-length ambiguity, so the roof was not narrowed. These findings are the input to the next analyst pass.
