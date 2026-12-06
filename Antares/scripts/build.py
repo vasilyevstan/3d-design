@@ -73,12 +73,15 @@ CLIP_NEAR, CLIP_FAR = 0.5, 2000
 FIT = {"door": .40, "lid": .40, "wheel": .40}
 BOOT_X=51.5
 XF, XR = -27.4, 6.95   # door pivots (front, rear). The front door's shut line sits 1.75 ahead of XF; in the photographs it stands 2.55 mm further aft than the first draft had it
+# W1 (round 16): the photographed tyre is 18.9 finished across, standing on its axis at 9.45 finished (9.2645 design; it was 9.6
+# with 19.71 visible and the bottom clamped flat).
+HUB_Z = 9.45/1.02002
 poses = {"bonnet": ((-33.5, 0, 27), 1, 53), "boot": ((BOOT_X, 0, 27.6), 1, -52)}
 for s, label in ((-1, "L"), (1, "R")):
     for x, name in ((XF, "front"), (XR, "rear")):
         poses[f"{label}_{name}_door"] = ((x, 24.65 * s, 17), 2, 34 * s)
     for x, name in ((-46.5, "front"), (40.8, "rear")):
-        poses[f"{label}_{name}_wheel"] = ((x, 23.6 * s, 9.6), 1, 360)
+        poses[f"{label}_{name}_wheel"] = ((x, 23.6 * s, HUB_Z), 1, 360)
 for g in ["fixed", *poses]:
     groups[g] = []
     coll = bpy.data.collections.new(g.replace("_", " ").title())
@@ -188,7 +191,7 @@ def seq(a,b,n):
 
 # ---------------------------------------------------------------- A. master surfaces and helpers
 YP, ZP = 24.65, 17.0                                # door pivot |y|, pivot z (the pivot x values XF, XR are set with the rig poses above)
-AX = (-46.5, 40.8); ARC_Z, AR = 9.8, 11.6            # axle x positions, wheel-arch centre z and radius (the photographed wheel-to-arch gap is ~1.1 mm)
+AX = (-46.5, 40.8); ARC_Z, AR = 9.35, 11.6            # axle x positions, wheel-arch centre z and radius. W1: the centre drops 0.46 finished with the hub (was 9.8)
 Z_SILL, SKIN, SHUT = 7.2, 1.3, .45
 # The front overhang (x < XA) is NOSE_C shorter than the first draft, which put the lamps 3 units too far forward against
 # the owner's side photograph. Everything is then scaled up (bake_scale) so the finished car is exactly 150 mm long.
@@ -272,16 +275,33 @@ def bonnet_base(x,y):
 ZLT = 22.2
 T_KEYS=[(0,21.45),(4,21.45),(8,21.5),(9,21.85),(10,22.65),(11,23.25),(12,23.6),(13,23.65),(16,(ZLT+1.0)*FIN),(40,(ZLT+1.0)*FIN)]
 def edge_T(a): return curve(a*FIN,T_KEYS)/FIN   # the edge's top over |y| a, in design units
-NOSE_F0, NOSE_F1 = 10.0, 5.0   # how far aft (units of x) the lift fades out: long over the grille, short over the lamp, blending over |y| 8-14
-# T is measured where the skin's leading edge really stands: the edge leans back and the crown climbs, so reading the plan point
-# (1.5 further forward) left the edge 0.5-0.7 too high and a black brow over every lens.
-def nose_lift(x,y):   # raises (or, over the grille, lowers) the plain crown so that the edge's top is T
+# F1 (round 16): the bonnet's front is a LOFT from the held leading edge (T_KEYS) to one clean section at x -62 finished (NOSE_XC):
+# the edge's offset from the plain crown fades by ease5 over the whole run, so value, slope and curvature all meet the crown at the
+# section (no slope break at x -64 as the old 5-unit fade over the lamp gave). A floor keeps every row from dipping below the
+# centre line's height at the same x (the old valley at |y| 8-9 between grille and lamp); it fades out over the
+# lamp's rise (|y| 9.5-12) and toward the clean section (u 0.5-1), where the crown's own fall takes over.
+NOSE_XC = (-62.0+1.5018)/FIN
+NOSE_FLOOR_K = .15   # soft-max width of the floor
+_NXE={}
+def nose_xe(a):
+    k=round(a,6)
+    if k not in _NXE: _NXE[k]=xface_z(a,edge_T(a)-.2)
+    return _NXE[k]
+def nose_loft(x,a):   # the loft's height over (x, |y| a), before the floor
+    T=edge_T(a); xe=nose_xe(a); F=max(1.0,NOSE_XC-xe); u=(x-xe)/F
+    if u>=1: return bonnet_base(x,a),u
+    return bonnet_base(x,a)+(T-bonnet_base(xe,a))*(1-ease5(u)),u
+def nose_lift(x,y):   # raises (or, over the grille, lowers) the plain crown so that the edge's top is T and the run to x -62 is one loft
     a=abs(y)
     if a>=25.5: return 0.0
-    T=edge_T(a); xe=xface_z(a,T-.2); d=x-xe
-    F=NOSE_F1+(NOSE_F0-NOSE_F1)*(1-ease((a-8.0)/6.0))
-    if d>=F: return 0.0
-    return (T-bonnet_base(xe,a))*(1-ease((a-21.5)/4.0))*(1-ease(d/F))
+    z,u=nose_loft(x,a)
+    if u>=1: return 0.0
+    wf=(1-ease((a-9.5)/2.5))*(1-ease((u-.5)/.5))*ease(u/.12)
+    if wf>0:
+        zc,_=nose_loft(x,0.0)   # the centre line's height at the same x: rows across the nose never dip below it
+        g=zc-z; k=NOSE_FLOOR_K   # C1 soft max(z, zc): 0 below -k, quadratic over |g| < k, g above
+        z+=wf*(0.0 if g<=-k else g if g>=k else (g+k)**2/(4*k))
+    return (z-bonnet_base(x,a))*(1-ease((a-21.5)/4.0))
 def bonnet_top(x,y): return bonnet_base(x,y)+nose_lift(x,y)
 _EDX={}
 def edge_dx(a):   # plan point -> where the skin's leading edge stands over |y| a: the face line meets the edge's own height, as bonnet_front finds it
@@ -297,7 +317,7 @@ def land(x,y): return bonnet_top(x,y)-bonnet_swage(x,y)-2.24
 RG = .05   # extra clearance under the bonnet's ribs and side rails: with ZLT 22.2 the lift's taper over the gutter landing (|y| 22-23) takes the bearing to 0.196 without it, and 0.216 at .02; .05 gives about 0.246, so every landing is at least the coupon's 0.24 plate
 def rear_lo(x):
     if x<=27.38: return Z_SILL
-    if x<36.839: return ARC_Z+sqrt(max(0,13.4**2-(x-AX[1])**2))
+    if x<36.839: return 9.8+sqrt(max(0,13.4**2-(x-AX[1])**2))   # the door's cut keeps its own centre (the arch's before W1 dropped it 0.45): it meets the hard-set corner below at 36.839
     return 24.99-sqrt(max(0,6.25-(x-36.1)**2))
 def slab(name, top, base, g="fixed", c="green", r=.1):
     n,m=len(top),len(top[0]); vs=[tuple(v) for col in top for v in col]+[tuple(v) for col in base for v in col]
@@ -533,6 +553,8 @@ RP=[(73.6-TSH,0),(73.6-TSH,8),(73.5-TSH,15),(TXF,TCY)]   # the flat face; the co
 # Tail lamp tiers (z): lower red optic, smoked lens, upper red optic - a tall narrow unit that hugs the tail.
 LZ=(19.0,21.3,24.35,26.3)   # outer values from the registered side photograph (grid z / 1.044, hedged +0.25); band split (bottom red / smoked / top red) 32/42/27 % of the design height, which reads 31/43/26 % on screen; two rear photographs measure 30/40/25 and 29/38/26 % per pixel column
 LAMP_WRAP=3.25   # how far the fixed lamp group runs on along the quarter's side after the corner arc: the photographs show 3.0-3.8 (round 15; 2.4 before)
+RDS_END=(27.11+1.5018)/1.02002   # R6: rear-door rubbing strip end, 0.40 short of the arch flange (27.51 finished at strip height; the 27.55 estimate would touch it)
+QF=18.0+.30/1.02002   # R3: the quarters' lower edge, one 0.30 x 0.20 groove above the bumper cover's top
 RB_TOP=18.0     # top of the rear bumper cover, where the quarter and the lid's foot meet it; its chrome strip runs level with the door strips (14.75-15.3)
 NOSE_LEAN=20   # degrees: the photographed lamp face and bonnet edge lean back 20-25 degrees; the earlier 10 left the nose cap 1-2 mm too far forward at z 23-25
 LEAN=math.tan(math.radians(NOSE_LEAN))
@@ -650,15 +672,15 @@ for s,L in SIDES:
     zq=lambda x: 24.99-sqrt(max(0,9-(x-36.1)**2)) if x<39.1 else 24.99
     side(L+" quarter sliver",[(x,x,arch_top(x),zq(x),None) for x in (36.99,37.2,37.5,37.8,38.1,38.4,38.7,38.9,39.1,39.3)],s,curl=False)
     xs=[39.1]+arch_xs(AX[1],39.3,52.9)+[52.9,53.3,54.2,55.0,56.2,57.5]
-    def quarter_floor(x):
-        return max(arch_top(x),18.6) if x>AX[1] else arch_top(x)
+    def quarter_floor(x):   # R3: down to the 0.30 groove above the bumper cover (was 18.6, leaving a 0.61 open slot)
+        return max(arch_top(x),QF) if x>AX[1] else arch_top(x)
     side(L+" rear quarter",[(x,x,quarter_floor(x),None,None) for x in xs],s)
     th=[math.radians(a) for a in seq(104,195,24)]
     def ap(R,t,outer):
         x,z=AX[1]+R*cos(t),ARC_Z+R*sin(t); return (x,s*((Y(x,z)-.05) if outer else 20.5),z)
     slab(L+" rear arch flange",[[ap(12.9,t,0),ap(12.9,t,1)] for t in th],[[ap(AR,t,0),ap(AR,t,1)] for t in th],"fixed","green",.08)
     strip(L+" front door rubbing strip",XF-1.0,4.3,13.7,15.2,s,L+"_front_door",out=.3,xb=(XF-1.0,3.95))   # the black stops 0.1 under the chrome insert's top, so the two tops are not coplanar
-    strip(L+" rear door rubbing strip",6.0,28.0,13.7,15.2,s,L+"_rear_door",out=.3)
+    strip(L+" rear door rubbing strip",6.0,RDS_END,13.7,15.2,s,L+"_rear_door",out=.3)   # R6: ends 0.40 from the arch lip
     strip(L+" wing rubbing strip",-36.0,XF-2.7,13.7,15.2,s,out=.3,xb=(-36.0,XF-3.0))   # like the door strips: the black stops 0.1 under the chrome cap's top
     strip(L+" wing strip chrome",-35.9,XF-2.8,14.75,15.3,s,c="silver",out=.36,inn=.1,xb=(-35.9,XF-3.0))
     strip(L+" side repeater",XF-4.95,XF-3.45,17.05,18.05,s,c="silver",out=.1,inn=.3)   # the wing's indicator repeater, 1.5 ahead of the door's shut line and 1.75 above the chrome (photographs); silver like the front indicator lens
@@ -678,9 +700,25 @@ def filler_ring(radius,offset):
         x,z=53.3+radius*cos(a),21.25+radius*sin(a)
         row.append((x,Y(x,z)+offset,z))
     return row
-rings("Filler door reveal",[filler_ring(3.12,-.38),filler_ring(3.12,.03),
-                            filler_ring(2.57,.03),filler_ring(2.57,-.38)],"fixed","black",.06,loop=True)
-rings("Filler flap",[filler_ring(2.62,-.23),filler_ring(2.62,.03)],"fixed","green",.09)
+# R4: no raised reveal and no coin: the flap is the quarter's own skin inside a cut shut line 0.40 wide and 0.20 deep,
+# whose outer edge is the flap's 5.1 diameter. The skin below the groove backs it.
+def cut_groove(target,r0,r1,depth):
+    rows=[filler_ring(r1,.5),filler_ring(r1,-depth),filler_ring(r0,-depth),filler_ring(r0,.5)]
+    n,m=len(rows),len(rows[0])
+    me=bpy.data.meshes.new("Filler groove cutter")   # a bare solid ring, never registered as a part
+    me.from_pydata([v for r in rows for v in r],[],[[i*m+j,((i+1)%n)*m+j,((i+1)%n)*m+(j+1)%m,i*m+(j+1)%m] for i in range(n) for j in range(m)])
+    bm=bmesh.new(); bm.from_mesh(me); bmesh.ops.recalc_face_normals(bm,faces=bm.faces); bm.to_mesh(me); bm.free()
+    cutter=bpy.data.objects.new("Filler groove cutter",me); bpy.context.scene.collection.objects.link(cutter)
+    t=bpy.data.objects[target]
+    bm_=t.modifiers.new("Filler groove","BOOLEAN"); bm_.operation="DIFFERENCE"; bm_.solver="EXACT"; bm_.object=cutter
+    with bpy.context.temp_override(object=t,active_object=t):
+        bpy.ops.object.modifier_move_to_index(modifier=bm_.name,index=0)
+        bpy.ops.object.modifier_apply(modifier=bm_.name)
+    bm=bmesh.new(); bm.from_mesh(t.data); bmesh.ops.dissolve_degenerate(bm,dist=.003,edges=bm.edges); bm.to_mesh(t.data); bm.free()
+    print("FILLER GROOVE",target,"faces",len(t.data.polygons),"modifiers",[m.type for m in t.modifiers])
+    bpy.data.objects.remove(cutter,do_unlink=True); bpy.data.meshes.remove(me)
+FILLER_R=5.1/2/1.02002
+cut_groove("R rear quarter",FILLER_R-.40/1.02002,FILLER_R,.20/1.02002)
 
 # ---------------------------------------------------------------- C. four opening doors
 for s,L in SIDES:
@@ -859,7 +897,7 @@ for s,L in SIDES:
     def eoff(x,z): return roof_rw(x)-(fy(z)-gh_d(x,z))
     def sk_hi(x,z):   # 0.40 inside the pane's inner face (-.25) low down, 0.30 inside the eave's outer face from the window top up
         T=wt(x)+WT_UP; return -.72+(eoff(x,z)-.3+.72)*ease((z-T+.9)/.4)
-    fslab(L+" roof eave skirt",[[(x,z) for z in seq(wt(x)+WT_UP-1.7,wt(x)+1.58,10)] for x in seq(-7.0,26.6,52)],"fixed",s,"black",
+    fslab(L+" roof eave skirt",[[(x,z) for z in seq(wt(x)+WT_UP-1.7,wt(x)+1.58,10)] for x in seq(-7.0,27.6,54)],"fixed",s,"black",
           lo=lambda x,z: sk_hi(x,z)-.85,hi=sk_hi)
     # One uninterrupted sail: the bottom feathers into the fixed deck and the head underlaps the roof.
     n,m=21,13; grid=[]
@@ -1025,6 +1063,8 @@ for k in range(4):
     for t in seq(0,1,25)[1:-1]:
         rows.append(station((P0[0]+(P1[0]-P0[0])*t,P0[1]+(P1[1]-P0[1])*t),a1))
 rings("Rear screen seal",rows,"fixed","black",.09,loop=True)
+for s_ in (-1,1):   # closes the top-down slit at the roof's rear corner between the roof edge, the screen seal and the C-pillar head
+    bx(("L" if s_<0 else "R")+" roof corner backer",31.5,33.0,*sorted((s_*16.9,s_*18.3)),39.6,40.0,"fixed","black",.05)
 if not no_glass:   # G1: the rear screen, 0.7 thick, 0.2 under the seal's face and fused 0.5 under its inner edge
     def rglass(u,v):
         p=rscreen(u,v); q=rscreen(min(u+.01,1),v); r=rscreen(u,min(v+.01,1))
@@ -1043,6 +1083,30 @@ slab("Rear screen web",[[(RBX(y/SBW)-d,y,rsz(RBX(y/SBW)-d,y)-.55) for y in ys] f
 
 # ---------------------------------------------------------------- E. scuttle, bonnet, boot lid and their landings
 bx("Cowl",-34.3,-30.4,-7.4,7.4,26.8,28.3)
+# F5 (round 16): the open trench between the bonnet's rear edge and the screen base becomes the photographed black louvre panel:
+# a backed plate rising from 29.1 to 30.5 (finished) over x -37.0..-32.55, carrying fore-and-aft ribs 0.45 wide at 0.9 pitch
+# (slots 0.45, 0.3 deep: the print floor), and a ledge under the bonnet's edge that closes the view down past the hinge risers
+# (0.47 under them). Every number below is finished mm, converted once.
+def cowl_louvre():
+    X=lambda xf:(xf+1.5018)/FIN; Z=lambda zf:zf/FIN; Yd=lambda yf:yf/FIN
+    fl=lambda xf:29.1+(xf+37.0)*1.4/4.45   # slot floor (finished)
+    EDGE=[(0,-37.42),(8,-37.32),(12,-37.18),(14,-37.10),(16,-37.00),(18,-36.88),(20,-36.76)]   # the bonnet's rear edge (probe, finished)
+    def front(y):   # 0.45 behind the moving edge, so the plate never runs under the swept corner
+        a=min(abs(y),20.0); k=max(i for i in range(len(EDGE)-1) if EDGE[i][0]<=a)
+        (y0,x0),(y1,x1)=EDGE[k],EDGE[k+1]; return x0+(x1-x0)*(a-y0)/(y1-y0)+.45
+    xb,yw=-32.3,18.5
+    def pt(x,y,h): return (X(x),Yd(y),Z(fl(x)+h))
+    ys=seq(-yw,yw,75)
+    slab("Cowl louvre panel",[[pt(front(y),y,0) for y in ys],[pt(xb,y,0) for y in ys]],
+         [[pt(front(y),y,-.8) for y in ys],[pt(xb,y,-.8) for y in ys]],"fixed","black",0)
+    vs,fs=[],[]
+    for k in range(-20,21):
+        y0,y1=k*.9-.225,k*.9+.225; x0=front(k*.9)+.25; n=len(vs)
+        vs+=[pt(x,y,h) for x in (x0,xb) for y in (y0,y1) for h in (-.1,.3)]
+        fs+=[(n+a,n+b,n+c,n+d) for a,b,c,d in ((0,2,3,1),(4,5,7,6),(0,1,5,4),(2,6,7,3),(0,4,6,2),(1,3,7,5))]
+    mesh("Cowl louvre ribs",vs,fs,"fixed","black",smooth=False)
+    bx("Cowl louvre ledge",X(-37.55),X(-36.3),-Yd(14.9),Yd(14.9),Z(27.9),Z(28.5))   # under the gap: the hinge risers end at -37.41, 0.47 above it
+cowl_louvre()
 bx("Firewall",-35,-33,-9.4,9.4,5.9,28.3)   # its foot used to show 1.3 below the sill line in the gap behind the front wheel
 for s,L in SIDES:
     bx(L+" cowl",-34.3,-30.4,s*16.6,s*(W(-32.35)-3.5),26.8,27.55)   # tops sit under the bonnet's swept rear corner
@@ -1119,7 +1183,7 @@ top,base=[],[]
 for j in range(25):     # edge rows at the lid edge, 23 inner rows across the rail outer edges
     e=j in (0,24); u=(-1 if j==0 else 1) if e else -1+2*(j-1)/22
     yf=(lambda x,u=u:u*lid_hw(x)) if e else (lambda x,u=u:u*lid_rs(x))
-    ye=yf(80); row=[(x,yf(x),boot_top(x,yf(x))) for x in jx(50.4,rxc(ye),8,16)+rxs(ye,rxz(ye,30.5)-.6)]
+    ye=yf(80); row=[(x,yf(x),boot_top(x,yf(x))) for x in jx(50.4,rxc(ye),8,16)+rxs(ye,rxz(ye,30.5)-.6)[:-4]]   # X1: the tail panel's arc carries the last four samples (they folded down 30 degrees off its tangent)
     top.append([(x,y,z-rdrop(x,y)) for x,y,z in row])
     base.append([(b,yf(b),boot_top(b,yf(b))-rdrop(x,yf(x))-1-.2*ease((x-51.15)/3)) for x,_,_ in row
                  for b in [x+.75*(1-ease((x-50.4)/2))]])
@@ -1129,18 +1193,52 @@ def lid_face(name,ys,foot):
     top,base=[],[]
     for y in ys:
         f=foot(y) if callable(foot) else foot
-        xe=rxz(y,30.5)-.6; zs=rzs(y,f,rz0(y)-rdrop(xe,y))
-        fx=lambda z: rxz(y,min(z,rzc(y)))-rpull(y,z)
-        top.append([(fx(z),y,z) for z in zs]); base.append([(fx(z)-1.2,y,z) for z in zs])
+        xe=rxz(y,30.5)-.6; x3=rxs(y,xe)[-5]
+        zs=rzs(y,f,boot_top(x3,y)-rdrop(x3,y))   # X1: up to the skin's last sample, so the two meet on one arc
+        def fx(z,y=y):
+            # X1: on the roll the face is the skin's own surface z = boot_top - rdrop, solved for x, so the two solids meet
+            # tangent on one surface (the old circle about rzc stood up to 0.035 proud of it and left a 23 degree facet)
+            g=lambda x: boot_top(x,y)-rdrop(x,y)
+            lo,hi=rxc(y),rxc(y)+RR
+            if z<=rzc(y) or z<g(hi): return rxz(y,min(z,rzc(y)))-rpull(y,z)
+            if z>=g(lo): return lo
+            for _ in range(40):
+                m=(lo+hi)/2
+                if g(m)>z: lo=m
+                else: hi=m
+            return (lo+hi)/2
+        # R3: the foot is chamfered 45 degrees, inner side higher, so the lid prints without a flat overhang at its shut line
+        zt=zs[-1]; zb=lambda z: z if z>=f+3.0 else f+1.25+(z-f)*(3.0-1.25)/3.0
+        top.append([(fx(z),y,z) for z in zs]); base.append([(fx(zb(z))-1.2,y,zb(z)) for z in zs])
     slab(name,top,base,"boot","green",.12)
 # One lid face from corner to corner. Between the outer lamp units (|y| < LS) it runs down to the bumper; outboard of them
 # only a foot above the lamps remains, so the lid wraps the unit's top corner as the photographed lid does and the lid
 # and body part at the unit's inner end, never through a lamp. The 0.15 between the last two columns slants the lid's edge by 1 degree.
-LS=19.05
-LS_FIXED=19.6   # the outer unit starts .55 beyond the lid's edge at the foot and .41 at the top of its 1 degree lean
-IZ=(LZ[0],LZ[0]+2.0,23.6,25.6)   # the inner unit's two red bands: flush with the lamp foot, and .7 below its top (straight rear photograph)
+LS=17.65   # R5 (c6): the lid's edge is the lamp split, at 18.0 finished
+LENS_UP=.20/1.02002-.08   # R5: lens face 0.20 finished proud of its host (0.08 seat + this)
+LID_FOOT=19.36/1.02002   # R3: the lid's foot, level with the lamps' foot
+LS_FIXED=18.05   # R5: 0.40 finished running gap beyond the lid's edge
+#  # the outer unit starts .55 beyond the lid's edge at the foot and .41 at the top of its 1 degree lean
+IZ=(LZ[0],LZ[0]+2.0,23.6,26.5/1.02002)   # R5: the inner red's top at 26.5 finished   # the inner unit's two red bands: flush with the lamp foot, and .7 below its top (straight rear photograph)
 lid_face("Boot lid tail panel",[-LID_END,-LID_END+.8,-LS-.15]+seq(-LS,LS,19)+[LS+.15,LID_END-.8,LID_END],
-         lambda y: RB_TOP+.5 if abs(y)<=LS+.01 else LZ[3]+.45)
+         lambda y: LID_FOOT if abs(y)<=LS+.01 else LZ[3]+.45)
+# X1: the skin and the tail panel are one solid, so their shared row is a smooth surface, not two bevelled edges (23 degree facet)
+def fuse_into(keep,other):
+    k=bpy.data.objects[keep]; o=bpy.data.objects[other]
+    m=k.modifiers.new("Fuse "+other,"BOOLEAN"); m.operation="UNION"; m.solver="EXACT"; m.object=o
+    with bpy.context.temp_override(object=k,active_object=k):
+        bpy.ops.object.modifier_move_to_index(modifier=m.name,index=0)
+        bpy.ops.object.modifier_apply(modifier=m.name)
+    for g in groups.values(): g[:]=[it for it in g if it[0] is not o]
+    me=o.data; bpy.data.objects.remove(o,do_unlink=True); bpy.data.meshes.remove(me)
+    bm=bmesh.new(); bm.from_mesh(k.data); bmesh.ops.dissolve_degenerate(bm,dist=.003,edges=bm.edges); bm.to_mesh(k.data); bm.free()
+fuse_into("Boot lid tail panel","Boot lid skin")
+# R3: under the lid a painted fixed strip closes the old open slot above the bumper; the lid's foot stands 0.40 above it,
+# level with the lamps' foot, and a dark web 1.6 behind the face (0.40 behind the lid and its lamps) backs the running gap.
+band("Tail shut strip",[(rx(y),y) for y in seq(0,LS_FIXED,24)],RB_TOP-.6,LID_FOOT-.40/1.02002,1.7,"fixed","green",C=(40,0),lean=LD,zl=18,sub=2)
+for s_ in (-1,1):   # R3: a web 0.40 behind the lid's inner face backs the lid's side and lamp-top shut lines (the old open shelf at z 27.08)
+    band("Lid side shut web",[(rx(y),s_*y) for y in seq(LS-.6,LID_END+.3,12)],LID_FOOT-.40/1.02002,LZ[3]+1.6,.6,"fixed","black",C=(40,0),lean=LD,zl=18,sub=2,out=-1.62/1.02002,mirror=False)
+band("Tail shut web",[(rx(y),y) for y in seq(0,LS_FIXED,24)],RB_TOP-.6,LID_FOOT+.5,.6,"fixed","black",C=(40,0),lean=LD,zl=18,sub=2,out=-1.62/1.02002)
 # Black tail panel across the lid between the outer units, carrying the inner units; it follows the lid face.
 band("Tail lamp bridge",[(rx(y),y) for y in seq(0,LS-.1,18)],LZ[0],LZ[3],.6,"boot","black",C=(40,0),lean=LD,zl=18,out=.12,sub=2)
 # The plate sits 1 mm lower than first drawn: in the straight rear photograph its frame top is 2.3 below the lamp tops, its foot 6.1.
@@ -1155,7 +1253,7 @@ def badge(name,yc,zc,a,b,out,n=28):
     rows=[[(rxz(yc+a*k*cos(t),zc+b*k*sin(t))+o,yc+a*k*cos(t),zc+b*k*sin(t)) for t in seq(0,2*pi,n+1)[:-1]]
           for k,o in ((1,-.5),(1,0),(.92,out*.6),(.8,out))]
     return rings(name,rows,"boot","silver")
-badge("Rear oval badge",16.7,22.2,1.9,.75,.3)   # plain oval at the right end of the black panel's middle band, on the car's right
+badge("Rear oval badge",LS-.45-1.9,22.2,1.9,.75,.3)   # R5: ends 0.45 inside the lid edge, which moved in to 17.65   # plain oval at the right end of the black panel's middle band, on the car's right
 badge("Boot lock",0,25.3,.45,.45,.3)           # the lock cylinder above the plate, level with the inner units' upper bands
 for s,L in SIDES:
     xs=jx(54.6,68.0,2,10)
@@ -1172,9 +1270,13 @@ for s,L in SIDES:
     # One quarter pressing from rubbing strip to boot shut. The side shoulder turns continuously
     # into the tail roll rather than leaving three intersecting skins visible above the lamp.
     # The plan corner is the same R4.6 arc as rx(), tangent to the flat tail face and to the side.
-    stations=[(57.45,W(57.45)),(60,W(60)),(62.5,W(62.5)),(64.7,TYS)]+\
-             list(reversed(arc_plan(TXF,TYS,TR,(15,30,45,60,75,90))))+[(rx(LID_END+.42),LID_END+.42)]
+    # R1: starts on the side pressing's last station (x 57.5), so the two skins share one section and do not overlap.
+    stations=[(57.5,W(57.5)),(60,W(60)),(62.5,W(62.5)),(64.7,TYS)]+\
+             list(reversed(arc_plan(TXF,TYS,TR,(15,30,45,60,75,90))))+[(rx(LID_END+.54),LID_END+.54)]   # the last station stands .12 outboard of the deck strip's inner edge, so the strip keeps width and its 0.42 from the lid
     top,base=[],[]
+    # R2: the shoulder tapers in above the lamps (photographed rear view); zero with zero slope at the shared x 57.5 section.
+    TAPE=[(25.98,0.0),(26.47,.255),(27.45,.627),(28.431,1.284),(29.411,1.951),(29.901,2.059),(30.392,1.971),(30.882,1.51),(31.568,.98),(32.352,.588)]
+    ymax={}   # R1: per row, the widest |y| met so far aft of x 60, so the side never bulges outward towards the tail
     for t in seq(0,len(stations)-1,97):
         P=path(stations,t); x,y=P; direction=(path(stations,min(t+.01,len(stations)-1))-path(stations,max(0,t-.01))).normalized()
         nx,ny=-direction.y,direction.x
@@ -1188,13 +1290,24 @@ for s,L in SIDES:
         z0=edge_h-h
         def inset(z):
             return (W(x)-Y(x,min(z,z0)))*side_w+LD(z)*(1-side_w)
+        TPW=ease5((x-57.5)/6.4)*ease((abs(ny)-.2)/.6)*ease((y-LID_END-.42)/2.5)   # fades out before the lid's corner so the roll keeps 0.40 from it
+        def tape(z): return TPW*curve(z,TAPE)
         tc,bc=[],[]
         def put(xx,yy,z,bx,by,bz):
             tc.append((xx,s*yy,z)); bc.append((bx,s*by,bz))
-        for z in seq(RB_TOP+.07,z0,14)[:-1]:
-            q=inset(z); put(x-nx*q,y-ny*q,z,x-nx*(q+1.25),y-ny*(q+1.25),z)
+        def clamp(k,q):   # R1: hold |y| at or below the widest value met further forward (from x 60, side stations only)
+            yy=y-ny*q
+            if x>=60 and ny>.3 and k in ymax and yy>ymax[k]: q+=(yy-ymax[k])/ny
+            if x>=59.5 and ny>.3: ymax[k]=min(ymax.get(k,9e9),y-ny*q)
+            return q
+        k=0
+        # R3: the skin's foot turns in 0.50 and drops behind the bumper cover's top, so the groove above the cover is backed
+        q0=clamp(k,inset(QF)+tape(QF))+.5; k+=1; put(x-nx*q0,y-ny*q0,RB_TOP-.25,x-nx*(q0+.85),y-ny*(q0+.85),RB_TOP-.25)
+        q0-=.0; k+=1; put(x-nx*q0,y-ny*q0,QF-.03,x-nx*(q0+.85),y-ny*(q0+.85),QF-.03)
+        for z in seq(QF,z0,14)[:-1]:
+            q=clamp(k,inset(z)+tape(z)); k+=1; put(x-nx*q,y-ny*q,z,x-nx*(q+1.25),y-ny*(q+1.25),z)
         for a in seq(0,pi/2,20):
-            q=inset(z0)+rad*(1-cos(a)); z=z0+h*sin(a)
+            z=z0+h*sin(a); q=clamp(k,inset(z0)+rad*(1-cos(a))+tape(z)); k+=1
             xx,yy=x-nx*q,y-ny*q
             put(xx,yy,z,xx-1.15*nx*cos(a),yy-1.15*ny*cos(a),z-1.15*sin(a))
         inner=lid_hw(xx+JD)+.42
@@ -1245,9 +1358,11 @@ for s,L in SIDES:
 for s,L in SIDES:
     for group,near,far,host_key,tiers in (
             # inner unit on the lid: two red bands on the black panel, raised .12 so they stand clear of the panel's own .12
-            ("boot",11.5,18.8,"boot",(("upper optic","red",IZ[2],IZ[3],.12),("lower optic","red",IZ[0],IZ[1],.12))),
-            ("fixed",LS_FIXED,LAMP_WRAP,(s,L),(("upper optic","red",LZ[2],LZ[3],0),("smoked lamp lens","black",LZ[1],LZ[2],0),
-                                              ("lower optic","red",LZ[0],LZ[1],0)))):
+            ("boot",10.8/1.02002,LS-.03,"boot",   # R5: inner end at |y| 10.8 finished; outer end at the lid edge
+            (("upper optic","red",IZ[2],IZ[3],.12),("lower optic","red",IZ[0],IZ[1],.12))),
+            # R5: the outer unit is one tiered lens face standing 0.20 proud of the quarter it is sunk 1.0 into
+            ("fixed",LS_FIXED,LAMP_WRAP,(s,L),(("upper optic","red",LZ[2],LZ[3],LENS_UP),("smoked lamp lens","black",LZ[1],LZ[2],LENS_UP),
+                                              ("lower optic","red",LZ[0],LZ[1],LENS_UP)))):
         tree=lamp_hosts[host_key]; plan=lamp_plan(group,near,far); length=[0.]
         for a,b in zip(plan,plan[1:]): length.append(length[-1]+math.hypot(b[0]-a[0],b[1]-a[1]))
         max_offset=0; max_seat_error=0
@@ -1281,7 +1396,8 @@ for s,L in SIDES:
                     max_seat_error=max(max_seat_error,seat_error)
                     if seat_error>.20:
                         raise RuntimeError(f"{L} {group} {name} misses its parent by {seat_error:.3f} mm")
-                    tc.append(tuple(top_point+section_normal*lift))
+                    # R1: the 0.20 proud face is for the tail; on the side wrap the lens stays at its 0.08 seat, so it does not stand out of the quarter's taper aft of x 60
+                    tc.append(tuple(top_point+section_normal*(lift*(1-ease((abs(ny)-.15)/.35)))))
                     inward=section_normal
                     bc.append((point.x-inward.x,y_point-inward.y,point.z-inward.z))
                 # where the top row meets the host's rounded top edge, the inner chain can fold back on itself
@@ -1312,14 +1428,24 @@ for y0,y1 in ((-20,-16.2),(16.2,20)):
 # while the bumper sides still meet the wings and quarters as before.
 FBf=[(x+.25*(1-ease((y-16)/10)),y) for x,y in FB]
 RBf=[(x-.25*(1-ease((y-16)/10)),y) for x,y in RB]
+# F2 (round 16): under the indicator's outer corner the bumper's painted top climbs to the lamp's black frame (FB_TOP_GAP under
+# the lens's foot) and its rounded brow tucks in further, so the corner is one faired painted plane from the bumper face to the
+# lens: the notch to the recessed jamb landing behind (a ledge, a 2.7 mm hole and the wing's end wall) is gone. The climb fades
+# in over |y| 21.5-24.5 (where the frame leaves the bumper's ledge) and out before the wing's front end (x -67.2 finished).
+FB_TOP, FB_TUCK = 17.0, .80
+def fb_w(x,y): return ease((abs(y)-21.5)/3.0)*(1-ease((x+65.0)/.7))
+def fb_top(x,y):
+    w=fb_w(x,y)
+    return FB_TOP if w<=0 else FB_TOP+w*max(0.0,surround_lo(x,y)+.05-FB_TOP)
 def bumper_brow(x,y,z):
-    t=max(0,(z-14.58)/2.42)
-    return .98*(1-sqrt(max(0,1-t*t)))
-band("Front bumper",FBf,12.5,17.0,2.0,c="green",inset=bumper_brow,
-     zs=lambda x,y,lo,hi:[lo,13.2,14.58]+[14.58+2.42*sin(a) for a in seq(pi/24,pi/2,12)])
+    hi=fb_top(x,y); t=max(0,(z-14.58)/(hi-14.58))
+    return (.98+FB_TUCK*fb_w(x,y))*(1-sqrt(max(0,1-t*t)))
+def front_bumper():   # built once the lamp's frame (surround_lo) is defined, below
+    band("Front bumper",FBf,12.5,fb_top,2.0,c="green",inset=bumper_brow,
+         zs=lambda x,y,lo,hi:[lo,13.2,14.58]+[14.58+(hi-14.58)*sin(a) for a in seq(pi/24,pi/2,12)])
 for s,L in SIDES:   # the strip ends at the plate's frame, which hides it in the photographs
     band(L+" front bumper rubbing strip",[(xof(FB,8.2),s*8.2)]+[(x,s*y) for x,y in FB if y>8.2],14.75,15.3,.8,c="silver",out=.2,mirror=False)   # same level as the door and wing chrome
-def chin(x,y,z): return 3.0*(max(0,12.8-z)/4.8)**1.33   # undercut of the lower fascia: at most ~40 degrees off vertical, so it prints without support
+def chin(x,y,z): return 3.0*(max(0,12.8-z)/4.8)**1.33 if z>=7.5 else 3.0*(5.3/4.8)**1.33+.858*(7.5-z)   # below 7.5 the curve goes on straight at its 40.6 degree slope (F4 lowered lip); undercut of the lower fascia: at most ~40 degrees off vertical, so it prints without support
 # The intake and fog pockets are dished PKD into the lower bumper with soft walls (.4 below, .6 above, .5 at the sides), so
 # their green walls catch the light and the pockets read as recesses; the inserts lie on the dish floor, .08 proud of it.
 PKD=.5
@@ -1336,8 +1462,10 @@ band("Front intake slot",part(FBf,0,11.15,1,46),9.2,10.5,.6,c="black",out=-.22,i
 # One rolled lip, fused to the chin: its face continues the chin's curve (.06 proud of the green face, so the colour change is a clean
 # line) and rolls under on a quarter circle of up to LIPR, which also leaves the underside no flat ledge at its front edge.
 # At the corners the lip rises towards the wheel arch, as the photographed valance does.
-LIPZ,LIPR,LIPT=7.5,.9,8.6
-def lip_lo(x,y): return LIPZ+.5*ease((abs(y)-23.5)/2.5)
+# F4 (round 16): the lip hangs to 6.5 finished (6.37 design) across the nose and round the corner to |y| 25.5, as the side photograph
+# shows, and kicks up to its old 8.0 at the corner only over the plan's last 0.8 before the arch (finished x -62 to -61).
+LIPZ,LIPR,LIPT=6.37,.9,8.6
+def lip_lo(x,y): return LIPZ+(8.0-LIPZ)*ease((x+59.6)/.8)
 def lip_r(x,y): return min(LIPR,LIPT-lip_lo(x,y)-.2)
 def lip_in(x,y,z):
     z0=lip_lo(x,y); R=lip_r(x,y); t=(z0+R-z)/R
@@ -1441,6 +1569,32 @@ lens_in=lambda x,y,z: wing_wrap(x,y,z,.15,lens_bow(x,y,z),.12)
 strip_in=lambda x,y,z: wing_wrap(x,y,z,.08,0,.14)   # the black strip and surround sink under the wing's skin at the lens's end, clear of the lens (.03 proud there): at .02 proud their faces crossed the lens's and showed as a ragged black flame
 surround_in=lambda x,y,z: wing_wrap(x,y,z,.08,0,.14)
 corner_q=lambda x,y: ease((abs(y)-24.0)/1.5)   # round the corner the lamps' top and bottom edges follow the wing where the face stands
+# F3 (round 16): the lenses stop reading as flat grey slabs.
+#  - Rim: the black frame shows at least RIM (0.45 finished) all round the clear lens; over the headlamp the top landing showed
+#    only 0.16, so the lens's top comes down inside the held outline (the landing's top, the lamp's 22.65, does not move).
+#  - Bowls: two reflector bowls are dished BOWL_D (0.3) into the headlamp's face, inner and outer zone as in the photographs;
+#    the band's back follows the face, so the wall stays the full 0.6.
+#  - Flutes: the indicator carries horizontal grooves (FLUTE_W wide, FLUTE_D deep, FLUTE_P pitch: the print floor's 0.30 x 0.20
+#    for horizontal grooves on a vertical face), fading out 0.35 inside the lens's top and bottom edges.
+RIM = .45/FIN
+def head_hi(x,y): return LTF(x,y)-max(0.0,RIM-(LTLc(x,y)-LTF(x,y)))
+BOWL_D, BOWLS = .30/FIN, ((12.3/FIN,2.2/FIN),(17.5/FIN,2.6/FIN))   # (|y| centre, half-width); the half-height is 0.42 of the lens's
+def bowl(x,y,z):
+    lo,hi=lamp_lo(x,y),head_hi(x,y); zc=(lo+hi)/2; rz=.42*(hi-lo); d=0.0
+    for yc,ry in BOWLS:
+        r=math.hypot((abs(y)-yc)/ry,(z-zc)/rz)
+        if r<1: d=max(d,1-ease5(r))
+    return BOWL_D*d
+FLUTE_W, FLUTE_D, FLUTE_P = .40/FIN, .20/FIN, .86/FIN
+def flute(x,y,z):
+    lo,hi=lamp_lo(x,y),LTF(x,y)
+    edge=ease((z-lo-.35)/.25)*ease((hi-.35-z)/.25)
+    if edge<=0: return 0.0
+    ph=((z-lo)%FLUTE_P)-FLUTE_P/2   # one groove per pitch, centred in it
+    if abs(ph)>=FLUTE_W/2: return 0.0
+    return FLUTE_D*edge*ease5((FLUTE_W/2-abs(ph))/.08)   # flat-bottomed: 0.40 at the face, 0.24 at the floor
+head_in=lambda x,y,z: lens_in(x,y,z)+bowl(x,y,z)
+ind_in=lambda x,y,z: lens_in(x,y,z)+flute(x,y,z)
 LTLc=lambda x,y: LTL(x,y)-.16*ease((abs(y)-25.0)/2.1)   # the landing comes down flush with the lens top at the corner, so it does not end in a raised tab
 # The headlamp lens is plain: dimples in it read as a pair of eyes.
 # The divider between headlamp and indicator stands up the other way from the leaned face. In the photographs its top is about
@@ -1454,6 +1608,7 @@ LSOFT=1.5   # mm of plan arc the face's lean direction is averaged over where th
 # faces; it fades back to the lens's own foot toward the wing.
 SB_LO=16.75
 surround_lo=lambda x,y: lamp_lo(x,y)-.3-(lamp_lo(x,y)-.3-SB_LO)*(1-ease((abs(y)-21.5)/3.0))
+front_bumper()
 # The wing's top (the brow) runs forward over the lamp's outer top corner and meets the bonnet's rounded corner: one painted
 # surface from the lip's end across the wing, cut by the bonnet's corner and its diagonal shut line (BROW_GAP clear all round).
 # Its front edge stands on the lip's face line and falls from the lip's height to the wing's; its inner edge follows the
@@ -1700,6 +1855,12 @@ def closed_return(s,L,lens,head,old,under):
     for f in exterior:
         for li in me.polygons[f].loop_indices: normals[li]=tuple(sums[me.loops[li].vertex_index].normalized())
     me.normals_split_custom_set(normals)
+dense=[]
+def swap_mesh(dst,src):   # dst takes src's mesh (and keeps its own name, group and modifiers); src is dropped from the build
+    old=dst.data; dst.data=src.data; dst.data.name=dst.name
+    for g in groups.values():
+        g[:]=[(o,c) for o,c in g if o is not src]
+    bpy.data.objects.remove(src); bpy.data.meshes.remove(old)
 for s,L in SIDES:
     weld_slivers(band(L+" nose panel jamb landing",part(LP,GY,27.15,s,14),16.8,GT,2.0,c="green",lean=NOSE_LEAN,mirror=False),4e-4)   # the beak's landing: it sits 0.24 above
     band(L+" fog lamp",part(FBf,14.6,19.4,s,23),9.1,11.1,.5,c="silver",mirror=False,out=-.22,inset=lower_in,sub=1,nz=4)
@@ -1710,13 +1871,38 @@ for s,L in SIDES:
     lands=[weld_slivers(band(L+" lamp surround",side_plan([GY]+HL+IND),surround_lo,LT,.5,c="black",lean=NOSE_LEAN,zl=18.2,mirror=False,out=.08,inset=surround_in,zq=corner_q,nz=6,slide=lamp_slide,soft=LSOFT))]   # the brow stands on these; the surround fills the wedge between the lens's arc and the lip
     for n,ys in (("headlamp",HL),("indicator",IND)):
         plan=side_plan(ys) if n=="indicator" else partys(LP,ys,s)
-        optic=weld_slivers(band(L+" "+n,plan,lamp_lo,LTF,.6,c="silver",lean=NOSE_LEAN,zl=18.2,mirror=False,out=.15,inset=lens_in,nz=11,zq=corner_q,slide=lamp_slide,soft=LSOFT,sub=2),4e-4)
+        hi_f,in_f,nzs=(head_hi,head_in,25) if n=="headlamp" else (LTF,ind_in,41)
+        # closed_return() reads the lens's columns as 11 rows each, so the lens is first built at 11 rows; the dense one that
+        # carries the bowls and flutes replaces its mesh once the wing has been laid out from it (same outline, same rails).
+        optic=weld_slivers(band(L+" "+n,plan,lamp_lo,hi_f,.6,c="silver",lean=NOSE_LEAN,zl=18.2,mirror=False,out=.15,inset=lens_in,nz=11,zq=corner_q,slide=lamp_slide,soft=LSOFT,sub=2),4e-4)
+        dense.append((optic,lambda plan=plan,hi_f=hi_f,in_f=in_f,nzs=nzs,n=n: weld_slivers(band(L+" "+n+" dense",plan,lamp_lo,hi_f,.6,c="silver",lean=NOSE_LEAN,zl=18.2,mirror=False,out=.15,inset=in_f,zs=lambda x,y,lo,hi,k=nzs: seq(lo,hi,k),zq=corner_q,slide=lamp_slide,soft=LSOFT,sub=2),4e-4)))
         if n=="headlamp": head=optic
         if shell_only and n=="indicator": continue
-        lands.append(weld_slivers(band(L+" "+n+" top landing",plan,lambda x,y: LTF(x,y)-.2,LTLc,.6,c="black",lean=NOSE_LEAN,zl=18.2,mirror=False,out=.10,nz=2,inset=strip_in,zq=corner_q,slide=lamp_slide,soft=LSOFT,sub=2),4e-4))   # its face stands .05 behind the lens's, so the two never share a plane where the strip overlaps the lens top
+        lands.append(weld_slivers(band(L+" "+n+" top landing",plan,lambda x,y: hi_f(x,y)-.2,LTLc,.6,c="black",lean=NOSE_LEAN,zl=18.2,mirror=False,out=.10,nz=2,inset=strip_in,zq=corner_q,slide=lamp_slide,soft=LSOFT,sub=2),4e-4))   # its face stands .05 behind the lens's, so the two never share a plane where the strip overlaps the lens top
     top,base=brow_grid(s,surface_tree(*lands))
     if shell_only: closed_return(s,L,optic,head,top,base)
     else: slab(L+" wing front top",top,base,"fixed","green",.06)
+    for low,make in dense: swap_mesh(low,make())
+    dense.clear()
+# F2 (round 16): the wing's lower front end stood 0.4-0.5 proud of the bumper's corner as a square end wall under the indicator
+# (x -67.46 finished). Over its last WT_RUN the wing's outer skin tucks in on to the bumper's surface (WT_IN inside it), so the
+# painted corner runs from the bumper on to the wing as one faired face with only the shut line between them.
+WT_RUN, WT_IN = 1.2/FIN, .03
+def tuck_wing_end(L):
+    wing=bpy.data.objects[L+" wing front top"]; tree=surface_tree(bpy.data.objects["Front bumper"])
+    me=wing.data; x_end=min(v.co.x for v in me.vertices)
+    for v in me.vertices:
+        x,y,z=v.co
+        w=1-ease((x-x_end)/WT_RUN)
+        if w<=0 or abs(y)<20: continue
+        sg=1 if y>0 else -1
+        hit=tree.ray_cast(Vector((x,sg*40.0,z)),Vector((0,-sg,0)))
+        if hit[0] is None: continue
+        yb=abs(hit[0].y)-WT_IN
+        if abs(y)>yb: v.co.y=sg*(abs(y)-w*(abs(y)-yb))
+    me.update()
+if shell_only:
+    for s,L in SIDES: tuck_wing_end(L)
 # The strip is the rear extreme (x 75), 1.12 below the lamps, and runs on to the arch.
 rear_section=[(9.05,2.55),(9.45,1.80),(10.3,1.15),(11.6,.77),(13.0,.48),(14.6,.30),
               (15.25,.39),(16.0,.15),(16.9,.08),(17.65,.2),(18.0,.38)]
@@ -1735,16 +1921,27 @@ def rlift(x,y,z): return 1.2*ease((abs(y)-16)/8)*ease((x-60)/10)*(1-ease((z-9.05
 def rinset(x,y,z):
     zo=z
     for _ in range(6): zo=z-rlift(x,y,zo)
-    return curve(zo,rear_section)+.5*ease((abs(y)-16)/8)*(1-ease((zo-9.05)/3.0))
+    # R3: the cover's top 0.8 steps out to the quarter above the groove (it stood 0.3 inside it on the side)
+    return curve(zo,rear_section)+.5*ease((abs(y)-16)/8)*(1-ease((zo-9.05)/3.0))-(RB_OUT+.16*(1-ease((x-53.15)/3)))*(1-ease((x-56)/8))*ease((abs(y)-24)/2)*ease5((zo-RB_TOP+.8)/.8)
+RB_OUT=.29
 end_at_arch(band("Rear bumper cover",RBf,9.05,RB_TOP,2.0,c="green",C=(40,0),out=-.2,inset=rinset,
                  zs=lambda x,y,lo,hi:[z+rlift(x,y,z) for z in seq(lo,hi,27)]))
+# R3: a dark web 0.20 behind the cover's face closes the groove between the cover and the quarters (and the slot under the lid).
+end_at_arch(band("Rear groove web",[(58.6,27.8),(55.5,27.8),(53.15,27.65)],RB_TOP-.25,QF+.25,.6,c="black",C=(40,0),out=-.2-.196,inset=rinset,mirror=False))
+end_at_arch(band("Rear groove web",[(58.6,-27.8),(55.5,-27.8),(53.15,-27.65)],RB_TOP-.25,QF+.25,.6,c="black",C=(40,0),out=-.2-.196,inset=rinset,mirror=False))
 RS0,RS1=14.75,15.3   # the chrome is level with the door chrome at the arch ...
 RISE=.75   # ... and climbs to this much higher on the tail: the real rear chrome sits ~1 mm above the door chrome (side photographs)
 def rrise(x): return RISE*ease((x-54)/16)   # a gentle 2.5 degree sweep behind the arch, level across the tail face, so the line never steps
 def trimrise(x,y):
     if not shell_only:return rrise(x)
     # Closed exterior: lift both corner trim pieces together; keep the centre and arch ends fixed.
-    return rrise(x)+(.85/1.02002)*ease5((x-58)/11)*ease5((abs(y)-8)/(23-8))
+    old=rrise(x)+(.85/1.02002)*ease5((x-58)/11)*ease5((abs(y)-8)/(23-8))
+    # R6: along the side the strip is one straight rise, centre 15.8 -> 16.7 finished over x 48 -> 71 finished; it hands over
+    # to the tail's lifted corner round the bumper's plan corner.
+    x0,x1=(48+1.5018)/1.02002,(71+1.5018)/1.02002
+    lin=(15.8/1.02002-(RS0+RS1)/2)+(16.7-15.8)/1.02002*max(0.,min(1.,(x-x0)/(x1-x0)))
+    w=ease5((x-x1)/3.5)
+    return lin*(1-w)+old*w
 end_at_arch(band("Rear bumper rubber moulding",RB,lambda x,y:13.7+trimrise(x,y),lambda x,y:15.2+trimrise(x,y),1.0,C=(40,0),r=.28,
                  inset=lambda x,y,z:.12+.4*(z-14.45-trimrise(x,y))**2,nz=9))
 end_at_arch(band("Rear bumper rubbing strip",RB,lambda x,y:RS0+trimrise(x,y),lambda x,y:RS1+trimrise(x,y),.8,c="silver",C=(40,0)))
@@ -1765,18 +1962,24 @@ for s,L in SIDES:
     for x,n in ((AX[0],"front"),(AX[1],"rear")):
         g=f"{L}_{n}_wheel"
         def lathe(name,profile,col):
-            rows=[[(x+r*cos(a),s*(23.6+o),max(0,9.6+r*sin(a))) for o,r in profile] for a in [2*pi*j/96 for j in range(96)]]
+            rows=[[(x+r*cos(a),s*(23.6+o),max(0,HUB_Z+r*sin(a))) for o,r in profile] for a in [2*pi*j/96 for j in range(96)]]
             return rings(f"{L} {n} {name}",rows,g,col,loop=True)
-        lathe("tyre",[(-2.87,6.27),(-2.84,8.3),(-2.48,9.24),(-1.85,9.63),(-1.25,9.72),(-1.10,9.52),(-.86,9.72),(.78,9.72),(.95,9.54),(1.15,9.72),(1.90,9.63),(2.55,9.2),(2.90,8.24),(2.88,6.27)],"black")
-        lathe("wheel well",[(-2.60,3.75),(-2.6,6.5),(2.37,6.5),(2.37,3.75)],"black")
-        lathe("rim lip",[(2.24,6.62),(2.24,7.30),(2.77,7.33),(2.86,7.08),(2.79,6.62)],"silver")   # the tip stays 0.03 inside the sidewall (2.89 there): at 2.90 it broke through as a hairline sliver along the whole rim
+        # W1/W2 (round 16): the tread (old r 9.72) lands on HUB_Z, so the tyre is 18.9 across, and the bead (old r 6.27) on the
+        # 12.7 rim lip (r 6.225 design): the sidewall reads 3.1 deep, as photographed. Old radii map linearly between the two.
+        TR=lambda r: 6.225+(r-6.27)*(HUB_Z-6.225)/(9.72-6.27)
+        lathe("tyre",[(o,TR(r)) for o,r in [(-2.87,6.27),(-2.84,8.3),(-2.48,9.24),(-1.85,9.63),(-1.25,9.72),(-1.10,9.52),(-.86,9.72),(.78,9.72),(.95,9.54),(1.15,9.72),(1.90,9.63),(2.55,9.2),(2.90,8.24),(2.88,6.27)]],"black")
+        lathe("wheel well",[(-2.60,3.2),(-2.6,5.6),(2.37,5.6),(2.37,3.2)],"black")
+        # The lip's visible edge is the tyre's bead (r 6.225); its buried outer part (to 6.29) and its inner edge (5.30, 0.225 inside
+        # the face's outer edge) make lip, face and tyre one overlapping body: no 0.03 film between face and lip.
+        lathe("rim lip",[(2.24,5.30),(2.24,6.26),(2.77,6.29),(2.86,6.05),(2.79,5.30)],"silver")   # the tip stays 0.03 inside the sidewall (2.89 there): at 2.90 it broke through as a hairline sliver along the whole rim
         # The owner's five-spoke alloy: one continuous face, five wide wedge windows (about 40 deg at their widest,
         # narrowing towards the hub) with a window pointing straight down. The face plate runs in over the bearing
         # race (r 3.40), so only the fixed axle head and its 0.4 gap show as a hub. Only the silver face turns.
         WIN_HW=[(4.30,.19),(4.45,.235),(4.70,.28),(5.00,.31),(5.35,.335),(5.70,.345),(6.10,.349),(6.40,.349)]   # window half-angle (rad) by radius, measured from the photograph
         verts,faces,indices=[],[],{}
+        FACE_K=.85   # W2: the face scales inside the 12.7 lip (outer edge 6.5 -> 5.525, 0.225 into the lip)
         def face_vertex(r,t,o):
-            p=(x+r*cos(t),s*(23.6+o),9.6+r*sin(t)); k=tuple(round(v,5) for v in p)
+            r*=FACE_K; p=(x+r*cos(t),s*(23.6+o),HUB_Z+r*sin(t)); k=tuple(round(v,5) for v in p)
             if k not in indices: indices[k]=len(verts); verts.append(p)
             return indices[k]
         for j in range(5):
@@ -1792,10 +1995,24 @@ for s,L in SIDES:
                 front,back=ringset[h],ringset[(h+1)%4]
                 for i in range(len(front)):
                     k=(i+1)%len(front)
-                    if h==3 and abs((verts[front[i]][0]-x)**2+(verts[front[i]][2]-9.6)**2-
-                                    ((verts[front[k]][0]-x)**2+(verts[front[k]][2]-9.6)**2))>.0001: continue
+                    if h==3 and abs((verts[front[i]][0]-x)**2+(verts[front[i]][2]-HUB_Z)**2-
+                                    ((verts[front[k]][0]-x)**2+(verts[front[k]][2]-HUB_Z)**2))>.0001*FACE_K**2: continue
                     faces.append((front[i],front[k],back[k],back[i]))
         weld_slivers(mesh(f"{L} {n} perforated wheel face",verts,faces,g,"silver",.075))
+        # W3 (round 16): a 4.0 (finished) centre cap on a closed hub plate. The plate runs 0.21 under the face's inner edge (r 2.89),
+        # 0.64 behind its front, so the square sightline through the wheel centre is shut; the cap stands just proud of the face.
+        def solid(name,profile,col):   # a closed lathe whose first and last profile points lie on the axis: one centre vertex each, fans
+            ring=[(o,r) for o,r in profile[1:-1]]; n=96; vs=[]
+            for a in [2*pi*j/n for j in range(n)]:
+                vs+=[(x+r*cos(a),s*(23.6+o),HUB_Z+r*sin(a)) for o,r in ring]
+            m=len(ring); c0,c1=len(vs),len(vs)+1
+            vs+=[(x,s*(23.6+profile[0][0]),HUB_Z),(x,s*(23.6+profile[-1][0]),HUB_Z)]
+            fs=[[i*m+j,((i+1)%n)*m+j,((i+1)%n)*m+j+1,i*m+j+1] for i in range(n) for j in range(m-1)]
+            fs+=[[c0,((i+1)%n)*m,i*m] for i in range(n)]+[[c1,i*m+m-1,((i+1)%n)*m+m-1] for i in range(n)]
+            return mesh(f"{L} {n_} {name}",vs,fs,g,col)
+        n_=n
+        solid("hub plate",[(2.20,0.0),(2.20,3.10),(2.60,3.10),(2.60,0.0)],"silver")
+        solid("centre cap",[(2.50,0.0),(2.50,1.96),(2.88,1.96),(2.98,1.80),(3.02,1.2),(3.03,0.0)],"silver")
         box(f"{L} {n} axle carrier",(x,s*17.65,9.7),(8.2,3.15,6.0),r=.8)
         # The web's ends rise to 9.9 so neither hangs below the bumper covers' lower edge; the slopes stay steeper than 45 degrees.
         # The rear web's top stays below the highest ray that can pass the boot lid's shut line, so the slit shows only the dark bulkhead.
@@ -1969,8 +2186,8 @@ if not shell_only:
         for x,n in [(XF,"front"),(XR,"rear")]:
             door_joint(yawed(add,(x,s*YP,ZP),25*s),f"{label}_{n}_door",x,s*YP,ZP,s,FIT["door"])
         for x,n in [(AX[0],"front"),(AX[1],"rear")]:
-            wheel_joint(add,f"{label}_{n}_wheel",x,s*23.6,9.6,s,FIT["wheel"])
-            wheel_print_stem(sacrificial,f"{label}_{n}_wheel",x,s*23.6,9.6,s)
+            wheel_joint(add,f"{label}_{n}_wheel",x,s*23.6,HUB_Z,s,FIT["wheel"])
+            wheel_print_stem(sacrificial,f"{label}_{n}_wheel",x,s*23.6,HUB_Z,s)
     for g,x,z,d in [("bonnet",-33.5,27,-1),("boot",BOOT_X,27.6,1)]:
         lid_joint(add,g,x,z,d,FIT["lid"])
 def bake_scale():
@@ -2032,7 +2249,8 @@ def stitch_closed_wing(label):
             faces.append([ids[j] for j in p.vertices]);origin.append((1 if not k else -1)*(p.index+1))
             smooth.append(p.use_smooth);norm.extend(cn[i] for i in p.loop_indices)
     m=bpy.data.meshes.new(label+" wing, joined port");m.from_pydata(verts,[],faces);m.update()
-    assert (len(m.vertices),len(m.edges),len(m.polygons))==(6220,12438,6220)
+    nv=len(points[0])+len(points[1])-22; nf=sum(len(q.polygons) for q in meshes)-20
+    assert (len(m.vertices),len(m.polygons))==(nv,nf), (len(m.vertices),len(m.edges),len(m.polygons),nv,nf)   # the joined sheet: both stock sheets less the shared port
     # Materials on evaluated mesh copies are transient IDs, not saveable links.
     paint=objects[0].data.materials[0]
     assert paint==objects[1].data.materials[0] and not paint.is_evaluated

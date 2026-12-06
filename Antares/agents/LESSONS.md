@@ -94,3 +94,13 @@ and free of maker or model names and photo identifiers.
 - Narrowing the A-pillar opened a render hole beside the windscreen. Lowering the pillar (tried twice, reverted) broke the door-glass clearance (0.198). The fix that held was a fixed web 0.8-2.0 under each side seal. Run holes.py on every matched render: any slot ray can cross the empty cabin and exit at the tail.
 - Duplicate x columns in a slab grid make zero-area faces. Overlapping fixed pieces need face offsets >= 0.15-0.2 to pass the near-coplanar check.
 - `--shell-only` does not rewrite the STLs, so check_mesh is not a gate for the closed study; use the per-object defect check on the blend.
+
+## Round 16, regions R, F, W
+- A lens or cap that wraps onto a side must fade its outward lift to 0 over the wrap. Otherwise it reads as a bulge (x 67-68). Opus's rule: nothing pushes outward aft of x 60.
+- `stitch_closed_wing` and `extend_closed_port` rely on the lens band's nz=11 topology. Build the low-res lens for `closed_return()`, then swap the dense mesh (bowls, flutes) into the same object afterwards (`dense` list + `swap_mesh`). Remove any temporary object from `groups` and from bpy.data.
+- Where the bumper corner meets the wing, tuck the end wall (`tuck_wing_end`) instead of capping it. A cap leaves a notch at the stitch.
+- To test for "no local minimum" along a lip or edge, compare rays at the same x; rays across x show the plan sweep, not a dip.
+- `lathe()` with r=0 profile points plus a weld makes zero-area faces (96 per object). For closed discs and caps, use `solid()`: a closed lathe with centre-vertex fans.
+- Moving ARC_Z shifts the rear-door cut step at x 36.839 (`rear_lo`) and opened a 0.16 door/quarter clearance. Keep the door-cut circle on its own fixed centre (9.8); only `arch_top` follows ARC_Z.
+- A slab that sits under a swept bonnet edge (the cowl louvre) must follow the edge in plan (edge table + 0.45). A straight front came to 0.01 from the bonnet.
+- Wheel sizes: measure them closed-loop on the clean side view, scaled by the wheelbase (1783 px = 89.05 mm, 20.02 px/mm). The visible silver lip reads about Ø14.0, the tyre about 19.4-19.7. Dispute any instruction that is more than 0.5 away from this with that receipt.
