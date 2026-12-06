@@ -1,0 +1,162 @@
+#!/usr/bin/env python3
+"""Negative control for compare.py: it must fail the legacy bonnet-edge curve and pass a straight, level edge.
+
+Usage: python3 compare_selftest.py [--out DIR] [--blend Antares/Antares.blend]
+  Reference: bonnet_front_edge = straight, level segment x = -73.2, z = 21.76, y = -22..+22 (straight: true), and its
+  projection through a synthetic high front-3/4 PERSP camera as the traced line (grey background image).
+  A  legacy blend: extract + curves + views must FAIL on bonnet_front_edge (z ~2.2 mm, x ~6.5 mm, straightness).
+  B  reference curves against themselves: curves must PASS with deviations ~0.
+  C  a synthetic blend whose bonnet box has a straight, level front edge at the reference position:
+     extract + curves (+ straightness) + views must PASS (the extractor does not invent curvature).
+Prints SELFTEST: PASS (exit 0) only if A fails and B and C pass, else SELFTEST: FAIL with details (exit 1).
+"""
+import argparse
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve()
+sys.path.insert(0, str(HERE.parent))
+import compare  # noqa: E402
+
+EDGE_X, EDGE_Z, EDGE_Y = -73.2, 21.76, 22.0
+
+
+def build_synthetic_blend(path):
+    """Runs inside Blender: a subdivided box named like a bonnet, front edge at x = -73.2, top z = 21.76."""
+    import bmesh
+    import bpy
+    for o in list(bpy.data.objects):
+        bpy.data.objects.remove(o)
+    me = bpy.data.meshes.new("selftest bonnet")
+    bm = bmesh.new()
+    bmesh.ops.create_cube(bm, size=1.0)
+    for v in bm.verts:  # x -73.2..-45, y -30..30, z 12..21.76
+        v.co.x = -73.2 if v.co.x < 0 else -45.0
+        v.co.y = -30.0 if v.co.y < 0 else 30.0
+        v.co.z = 12.0 if v.co.z < 0 else 21.76
+    bmesh.ops.subdivide_edges(bm, edges=bm.edges[:], cuts=7, use_grid_fill=True)
+    bm.to_mesh(me); bm.free()
+    ob = bpy.data.objects.new("Bonnet selftest skin", me)
+    bpy.context.scene.collection.objects.link(ob)
+    bpy.ops.wm.save_as_mainfile(filepath=path)
+
+
+def run(args, log):
+    p = subprocess.run([sys.executable, str(HERE.parent / "compare.py")] + [str(a) for a in args],
+                       capture_output=True, text=True)
+    log.append(f"$ compare.py {' '.join(str(a) for a in args)}\n{p.stdout.strip()}\n{p.stderr.strip()[-1500:]}")
+    if p.returncode == 2 or "Traceback" in p.stderr:
+        raise SystemExit(f"tool error in compare.py {args[0]}:\n{p.stderr[-3000:]}")
+    return p.returncode
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--out", default=str(Path.home() / ".cache" / "antares-compare-selftest"))
+    ap.add_argument("--blend", default=str(HERE.parents[2] / "Antares.blend"))
+    a = ap.parse_args()
+    out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
+    log, problems = [], []
+
+    ys = [round(-EDGE_Y + i, 3) for i in range(int(2 * EDGE_Y) + 1)]
+    edge = [[EDGE_X, y, EDGE_Z] for y in ys]
+    src = {"x": "selftest", "y": "selftest", "z": "selftest", "check": "selftest"}
+    curves = {"bonnet_front_edge": {"pts": edge, "closed": False, "straight": True, "source": src}}
+    (out / "curves.json").write_text(json.dumps(curves, indent=1))
+
+    from PIL import Image
+    W, H = 2400, 1600
+    grey = out / "grey_front34.png"
+    Image.new("RGB", (W, H), (128, 128, 128)).save(grey)
+    cam = compare.look_at_camera("selftest_front34", (-40.0, 0.0, 18.0), 215.0, 25.0, 380.0, lens=70.0, W=W, H=H,
+                                 image=str(grey), status="LOCKED")
+    cam["fit"].update({"points_used": ["selftest"], "holdout": [{"name": "selftest", "err_px": 1.0, "err_mm": 0.0}],
+                       "reason": "synthetic camera"})
+    camp = out / "cam_selftest_front34.json"
+    camp.write_text(json.dumps(cam, indent=1))
+    uv, depth = compare.project(cam, edge)
+    if not ((uv[:, 0] > 0) & (uv[:, 0] < W) & (uv[:, 1] > 0) & (uv[:, 1] < H) & (depth > 0)).all():
+        problems.append("synthetic camera does not see the whole reference edge")
+    traced = {"view": "selftest_front34", "image": str(grey), "camera": str(camp),
+              "lines": {"bonnet_front_edge": {"pts": uv.round(3).tolist(), "closed": False, "straight": True,
+                                              "confidence": "high", "note": "projection of the selftest edge"}}}
+    tracedp = out / "lines_selftest_front34.json"
+    tracedp.write_text(json.dumps(traced, indent=1))
+
+    def rep(d):
+        return json.loads((out / d / "report.json").read_text())
+
+    # Case A: the legacy model must fail
+    A = out / "A"
+    run(["extract", "--blend", a.blend, "--out", A / "model_lines.json", "--names", "bonnet_front_edge"], log)
+    rc_ac = run(["curves", "--model", A / "model_lines.json", "--ref", out / "curves.json", "--out", A / "curves"], log)
+    rc_av = run(["views", "--blend", a.blend, "--cameras", camp, "front", "--lines", tracedp, "--model-lines",
+                 A / "model_lines.json", "--ref", out / "curves.json", "--out", A / "views"], log)
+    ac = rep("A/curves")["lines"].get("bonnet_front_edge", {})
+    comps = (ac.get("profile") or {}).get("components", {})
+    dz, dx = comps.get("z", {}).get("max_abs", 0), comps.get("x", {}).get("max_abs", 0)
+    sdev = (ac.get("straightness") or {}).get("model_max_dev", 0)
+    av = rep("A/views")["cameras"].get("selftest_front34", {})
+    avl = av.get("lines", {}).get("bonnet_front_edge", {})
+    avs = av.get("straightness", {}).get("bonnet_front_edge", {})
+    a_res = (f"A legacy: curves rc={rc_ac} pass={ac.get('pass')} z dev {dz:.2f} mm, x dev {dx:.2f} mm, model straightness "
+             f"{sdev:.2f} mm; views rc={rc_av} line max {avl.get('max', 0):.1f} px ({avl.get('max_mm', 0):.2f} mm), "
+             f"straightness model {avs.get('model_dev_px') or 0:.1f} px vs photo {avs.get('photo_dev_px') or 0:.2f} px "
+             f"pass={avs.get('pass')}")
+    if rc_ac != 1 or ac.get("pass") is not False:
+        problems.append("A: curves did not fail the legacy edge")
+    if not (1.5 < dz < 3.0):
+        problems.append(f"A: z deviation {dz:.2f} mm, expected ~2.2")
+    if not (5.0 < dx < 8.0):
+        problems.append(f"A: x deviation {dx:.2f} mm, expected ~6.5")
+    if not sdev > 0.1:
+        problems.append("A: straightness of the legacy edge did not fail")
+    if rc_av != 1 or avl.get("pass") is not False or avs.get("pass") is not False:
+        problems.append("A: views did not fail the legacy edge (line and straightness)")
+
+    # Case B: reference against itself must pass
+    rc_b = run(["curves", "--model", out / "curves.json", "--ref", out / "curves.json", "--out", out / "B" / "curves"], log)
+    bl = rep("B/curves")["lines"].get("bonnet_front_edge", {})
+    b_res = f"B self: curves rc={rc_b} max {bl.get('max', -1):.2e} mm, straightness {bl.get('straightness', {}).get('model_max_dev', -1):.2e} mm"
+    if rc_b != 0 or bl.get("max", 1) > 1e-6:
+        problems.append("B: reference against itself did not pass with ~0 deviation")
+
+    # Case C: synthetic straight, level edge must pass extract + curves + views
+    C = out / "C"; C.mkdir(exist_ok=True)
+    blend = C / "synthetic.blend"
+    p = subprocess.run([compare.BLENDER, "-b", "--factory-startup", "--python-exit-code", "1", "-P", str(HERE), "--",
+                        "_build", str(blend)], capture_output=True, text=True)
+    if p.returncode != 0 or not blend.exists():
+        raise SystemExit("could not build the synthetic blend:\n" + p.stderr[-2000:])
+    run(["extract", "--blend", blend, "--out", C / "model_lines.json", "--names", "bonnet_front_edge"], log)
+    rc_cc = run(["curves", "--model", C / "model_lines.json", "--ref", out / "curves.json", "--out", C / "curves"], log)
+    rc_cv = run(["views", "--blend", blend, "--cameras", camp, "--lines", tracedp, "--model-lines", C / "model_lines.json",
+                 "--ref", out / "curves.json", "--out", C / "views"], log)
+    cl = rep("C/curves")["lines"].get("bonnet_front_edge", {})
+    cv = rep("C/views")["cameras"].get("selftest_front34", {})
+    c_res = (f"C synthetic straight edge: curves rc={rc_cc} max {cl.get('max', -1):.4f} mm, straightness "
+             f"{cl.get('straightness', {}).get('model_max_dev', -1):.4f} mm; views rc={rc_cv} line max "
+             f"{cv.get('lines', {}).get('bonnet_front_edge', {}).get('max', -1):.2f} px, straightness model "
+             f"{cv.get('straightness', {}).get('bonnet_front_edge', {}).get('model_dev_px') or -1:.2f} px")
+    if rc_cc != 0 or not cl.get("pass"):
+        problems.append("C: curves did not pass the synthetic straight edge")
+    if rc_cv != 0 or not cv.get("pass"):
+        problems.append("C: views did not pass the synthetic straight edge")
+
+    (out / "selftest.log").write_text("\n\n".join(log))
+    print(a_res); print(b_res); print(c_res)
+    print(f"outputs: {out}")
+    if problems:
+        print("SELFTEST: FAIL"); [print("  - " + x) for x in problems]
+        return 1
+    print("SELFTEST: PASS (legacy bonnet edge fails, straight level edge and self-comparison pass)")
+    return 0
+
+
+if __name__ == "__main__":
+    if "--" in sys.argv and sys.argv[sys.argv.index("--") + 1:][:1] == ["_build"]:
+        build_synthetic_blend(sys.argv[sys.argv.index("--") + 2])
+    else:
+        sys.exit(main())

@@ -66,3 +66,26 @@ From the Antares worktree, select `/agent conductor` in the CLI, or start `copil
 The photographs carry plates and photo codes, so they and the judging packets stay outside the repository; nothing here names the
 maker or model of the car. `tools/` holds the comparison tool, matched renders, pair sheets, grids, overlays and the image stamp the
 agents use.
+
+## compare.py
+
+`tools/compare.py` settles shape disputes with numbers and stamped images (formats: cameras, traced lines and 3D curves as in
+the reference pack's `FORMATS.md`; final mm). Each subcommand writes images, `report.json` and `report.md` (last line
+`RESULT: PASS` or `RESULT: FAIL (<n> lines: ...)`) into `--out` and exits 0 on PASS, 1 on FAIL. Run `compare.py --help` for details.
+
+```
+python3 Antares/agents/tools/compare.py extract --blend Antares/Antares.blend --out WORK/model_lines.json [--names bonnet_front_edge ...]
+python3 Antares/agents/tools/compare.py curves  --model Antares/data/exterior_lines.json --ref REF/curves.json --out WORK/cmp/curves
+python3 Antares/agents/tools/compare.py views   --blend Antares/Antares.blend --cameras REF/cameras/*.json front side_L \
+        --lines REF/lines/*.json [--model-lines Antares/data/exterior_lines.json] [--ref REF/curves.json] --out WORK/cmp/views
+python3 Antares/agents/tools/compare.py zebra   --blend Antares/Antares.blend --cameras REF/cameras/*.json --out WORK/cmp/zebra
+python3 Antares/agents/tools/compare_selftest.py --out WORK/compare_selftest   # negative control: must print SELFTEST: PASS
+```
+
+- `curves`: 3D lines against the reference curves; outline-class lines p95 <= 0.3 / max <= 0.5 mm, interior lines max <= 0.4 mm,
+  straight reference lines also need a straight model line (<= 0.1 mm); profile plots for bonnet_front_edge x(y), z(y) and centreline z(x).
+- `views`: per camera (built-ins `side_L side_R front rear top` ORTHO at 0.05 mm/px, `front34 rear34 side_persp` PERSP) the
+  silhouette and projected model lines against the traced lines, and the straightness test in matched photographs (the model may not
+  be less straight than the photo by more than the camera residual). Overlays and per-line crops, stamped.
+- `zebra`: zebra-stripe and glossy dark-green renders at the given cameras and the three standard views, stamped.
+- The self-test fails the legacy bonnet edge (z +2.3 mm, x +6.6 mm, not straight) and passes a straight, level edge.

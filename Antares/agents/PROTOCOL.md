@@ -148,11 +148,11 @@ fold, kink, lump or broken highlight at a 12 mm field of view.
 ## Coordinates and units
 
 The new generator works in final millimetres:
-- the nose is at -x, +x is the rear;
+- the nose is at -x, +x is the rear; x = 0 at mid-length (front bumper x = -75.0, rear bumper x = +75.0);
 - y = 0 is the mirror plane, left is -y;
 - z = 0 is the ground.
 
-There is no design-unit factor.
+There is no design-unit factor; one Blender unit is one millimetre. Scale = 150 / factory length.
 
 ## Live status (the owner watches)
 
