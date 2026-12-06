@@ -90,8 +90,8 @@ def insert(group,axis,travel):
 # The halves align on three filament pins (1.75 mm PLA offcuts, glued).
 PINS=dict(count=len(geo["pins"]["holes"]),d=geo["pins"]["pin_d"],length=geo["pins"]["pin_len"])
 insert("Fuselage_R",[0,1,0],8)
-# Host first: engines follow their wing.
-pending=[j for c in ("Wing_","Engine_") for j in geo["joints"] if j["part"].startswith(c)]
+# Host first: engines follow their wing; the five gear units go in last.
+pending=[j for c in ("Wing_","Engine_","Gear_") for j in geo["joints"] if j["part"].startswith(c)]
 while pending:
     j=next((j for j in pending if j["host"]=="Fuselage" or j["host"] in fixed),None)
     if j is None:
@@ -139,8 +139,9 @@ for j in geo["joints"]:
         raise ValueError(j)
     fits.append(dict(part=j["part"],residual_side_allowance_mm=residual,probes=len(points),
                      nominal_engagement_mm=j["engage"],depth_spare_mm=round(j["depth"]-j["engage"],3)))
-# Gear up: no gear parts in the kit.
-assert not [g for g in groups if g.startswith("Gear_")], sorted(groups)
+# G1: five whole gear units, each one keyed group.
+GEAR=sorted(g for g in groups if g.startswith("Gear_"))
+assert GEAR==["Gear_L_Body","Gear_L_Wing","Gear_Nose","Gear_R_Body","Gear_R_Wing"], GEAR
 plane=[g for g in groups if g!="Stand"]
 v=np.vstack([groups[g].v for g in plane])
 span=v.max(axis=0)-v.min(axis=0)
@@ -148,7 +149,7 @@ if max(abs(span[0]-200),abs(span[1]-168.802))>.1:
     raise ValueError(span)
 
 SKIN=["Fuselage_L","Fuselage_R"]
-HARDWARE=[g for g in plane if g.startswith(("Engine_","Wing_"))]
+HARDWARE=[g for g in plane if g.startswith(("Gear_","Engine_","Wing_"))]
 
 
 def near_box(lo,hi,names,pad=0.):
@@ -458,7 +459,7 @@ def sub(V,F,mask):
 def front_occlusion(fr,stands,views):
     """S9: aircraft pixels hidden by a stand on a 0.125 mm parallel-ray raster, per view and phase."""
     step=.125
-    air=[g for g in groups if g!="Stand"]
+    air=[g for g in groups if g!="Stand" and not g.startswith("Gear_")]
     off=np.cumsum([0]+[len(groups[g].v) for g in air])
     AV=np.vstack([groups[g].v for g in air])
     AT=BVHTree.FromPolygons(AV.tolist(),np.vstack([groups[g].F+o for g,o in zip(air,off)]).tolist(),all_triangles=True)
@@ -710,6 +711,75 @@ def stand_gates():
             raise ValueError(f"S9 {name} controls: Ø8.6 {c8}, Ø6 {c6}, none {c0}")
     rep["S9"]=s9
     print(f"S9 done ({time.time()-t0:.0f}s)")
+
+    # G11: lift 15 mm straight off the peg, then tilt; stand above q_z -8.5 against the gear units.
+    up=(Q[SF][:,:,2]>=-8.5).all(axis=1)
+    UV,UF,_=sub(SV,SF,up)
+    def gear_solids(dy=0.):
+        out={}
+        for g in GEAR:
+            V=groups[g].v.copy()
+            if dy and "Body" in g:
+                V[:,1]-=np.sign(V[:,1].mean())*dy
+            out[g]=(V,groups[g].F,BVHTree.FromPolygons(V.tolist(),groups[g].F.tolist(),all_triangles=True))
+        return out
+    def g11(sol,dt=15.):
+        wd=[]
+        for t in np.arange(0,15.0001,.1):
+            X=UV-t*U
+            T=BVHTree.FromPolygons(X.tolist(),UF.tolist(),all_triangles=True)
+            wd.append(min((pair_distance(X,UF,T,[s],3.),round(float(t),1),g) for g,s in sol.items()))
+        tl=[]
+        for b in range(24):
+            a=math.cos(math.radians(15*b))*qx+math.sin(math.radians(15*b))*qy
+            for deg in (0,5,10):
+                X=posed(UV,a,deg,dt)
+                T=BVHTree.FromPolygons(X.tolist(),UF.tolist(),all_triangles=True)
+                tl.append(min((pair_distance(X,UF,T,[s],3.),15*b,deg,g) for g,s in sol.items()))
+        return min(wd),min(tl)
+    (wa,wt,wg),(ta,tb,tdeg,tg)=g11(gear_solids())
+    (ca,_,_),_=g11(gear_solids(.5))
+    _,(cb,cbb,cbd,cbg)=g11(gear_solids(),12.)
+    cbk="tilt at d 12"
+    if cb>=.80:
+        _,(cb,cbb,cbd,cbg)=g11(gear_solids(1.0))
+        cbk="fallback body gear 1.0 inboard"
+    print(f"G11a: straight withdrawal 0-15 mm min {wa:.3f} at d {wt} to {wg} (>=0.85); G11b: d 15 x 24 bearings x 0/5/10 deg "
+          f"min {ta:.3f} (bearing {tb}, {tdeg} deg, {tg}) (>=0.80); controls: G11a body gear 0.5 inboard {ca:.3f} (<0.85), "
+          f"G11b {cbk} {cb:.3f} (bearing {cbb}, {cbd} deg, {cbg}) (<0.80)")
+    if wa<.85 or ta<.80:
+        raise ValueError(f"G11: withdrawal {wa:.3f}, tilt {ta:.3f}")
+    if not (ca<.85 and cb<.80):
+        raise ValueError(f"G11 control passed: {ca:.3f} / {cb:.3f}")
+    # G12: head-on in the world frame (aircraft pitched 15 deg, as S9), depth-ordered stand/gear overlap, 0.02 mm raster.
+    d=rot_y(-15)@[1,0,0.]
+    e1=np.cross(d,rot_y(-15)@[0,0,1.])
+    e1/=np.linalg.norm(e1)
+    e2=np.cross(e1,d)
+    D=Vector(d)
+    def g12(sol):
+        hide=[0,0]
+        su,sv=SV@e1,SV@e2
+        for g,(V,F,T) in sol.items():
+            gu,gv=V@e1,V@e2
+            for u in np.arange(max(su.min(),gu.min()),min(su.max(),gu.max()),.02):
+                for v in np.arange(max(sv.min(),gv.min()),min(sv.max(),gv.max()),.02):
+                    o=Vector(u*e1+v*e2-300*d)
+                    a,b=S.tree.ray_cast(o,D)[3],T.ray_cast(o,D)[3]
+                    if a is not None and b is not None:
+                        hide[b<a]+=1
+        return hide
+    sh,gh=g12(gear_solids())
+    ch=sum(g12(gear_solids(5.435-4.0)))
+    print(f"G12 head-on: gear-hides-stand {gh} px, stand-hides-gear {sh} px (=0); control body gear at |y| 4.0 {ch} px (>=50)")
+    if sh or gh:
+        raise ValueError(f"G12: {gh} / {sh} px")
+    if ch<50:
+        raise ValueError(f"G12 control: {ch} px")
+    print("NEGATIVE CONTROL OK: G11 and G12 controls fail")
+    rep["G11"]=dict(withdrawal_min_mm=round(wa,3),at_d=wt,nearest=wg,tilt_min_mm=round(ta,3),bearing=tb,deg=tdeg,
+                    tilt_nearest=tg,control_a_inboard_05=round(ca,3),control_b=[cbk,round(cb,3)])
+    rep["G12"]=dict(gear_hides_stand_px=gh,stand_hides_gear_px=sh,control_y4_px=ch)
     return rep,clear
 
 
@@ -764,5 +834,5 @@ report=dict(aircraft_xyz_mm=span.round(3).tolist(),fin_crown_station_mm=round(x,
             stand_gates=stand_rep,pylon_pads=dict(gaps=pads,control_engine_up_010=pads_ctrl),pins=PINS)
 (out/"assembly.json").write_text(json.dumps(report,indent=2,default=lambda o:o.tolist() if hasattr(o,"tolist") else str(o))+"\n")
 print("ASSEMBLY:",len(results),"paths;",len(fits),"fit sections;",PINS["count"],"x",PINS["d"],"x",PINS["length"],
-      "mm filament pins;","nearest engine/wing to stand",min(clear.values(),default=None),"mm;",
-      "stand gates S2 S3 S4 S8 S9 and W1-fit pass with controls" if stand_rep else "no stand")
+      "mm filament pins;","nearest gear/engine/wing to stand",min(clear.values(),default=None),"mm;",
+      "stand gates S2 S3 S4 S8 S9 G11 G12 and W1-fit pass with controls" if stand_rep else "no stand")

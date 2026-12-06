@@ -1,5 +1,44 @@
 # N473EV — review decisions
 
+## Candidate 21 — gear-down takeoff climb, nose V5, whole-unit landing gear
+
+Candidate 21 restores the landing gear in the takeoff-climb pose while retaining the c20 shape, printability and stand improvements. The nose uses the V5 profile, correcting the upturned tip, ski-jump scoop and chin while retaining the c20 photo-registered cockpit glazing. The exact release package is the final `.c21/run3` build and slice.
+
+**Review panel:** Claude Opus 5.5 led the review and issued the binding ruling; GPT-6.2 Sol challenged; GPT-6.1 Sol defended; the independent aircraft-shape critic checked likeness and nose geometry. Final run3 verdicts: **Opus ACCEPT; Sol62 ACCEPT WITH FIXES (publication wording only); Sol61 ACCEPT; shape critic ACCEPT and recommends publication.** No geometry or reslice change is required after run3.
+
+### Design and print decisions
+
+- **Five whole gear units:** Nose, left/right Body and left/right Wing. Each unit is one keyed print with tyres, hubs, struts, braces, links, lights and doors integrated; none of those is a separate print. All 18 tyres use the uniform scaled 46×16 proportion: 3.31 × 1.15 mm.
+- **Takeoff pose:** wing trucks 50° and body trucks 9° front-axle-up; nose rake 0°. Main gear stations are x 90.050 / 98.750 mm; nose axle is x 21.935 mm.
+- **Doors and stand:** closed bay doors are engraved; open strut doors are integral. The keyed white swan-neck stand is removed by lifting straight 15 mm before tilting.
+- **Qualified print details:** the nine upper hub faces are solid rather than dished; torque links are solid webs, not open scissors; aft nose doors and roots are omitted after their trial panels failed deposited-G-code checks. The struts are white for print contrast, not Boeing Gray. These losses are explicit, not hidden.
+- **Support:** gear-specific `outer_wall_line_width = 0.46 mm` and `enable_support = 1`. Bed-linked supports are confined to gear units; individual bead release is digitally modeled, but whole-support removal, physical fit and printing have not been tested. Connected support sections may need to be broken apart.
+
+### Run3 evidence and controls
+
+| Check | Final result |
+|---|---|
+| Package | 3 plates; 14 named print objects; 103 colored STLs; five gear units are on plate 1 |
+| Slice | 16:00:08; 218.70 g; transitions 248 / 113 / 0; stand 13.28 g |
+| Geometry diff | 98/103 STLs are byte-identical to run2; the five C1/C3 changes are positioner enlargements and the nose taxi-light housing. All 103 STLs are identical across the §8 gate-only rerun |
+| Nose V5 | Scoop metric 0.515 → 0.064; pole 15.746 mm; chin residual ≤0.140 mm across x 1–32. Crown residual vs ACAP-M at x 8/10/12 remains +0.368 / +0.702 / +0.770 mm due to the frozen c20 glazing registration |
+| P1 core-width gate | Minimum non-cap own-slot chord 0.4541 mm against 0.4499 mm; 8,914 retained stations across 37 features, coverage ≥0.88 |
+| P1 join-cap exception | One 0.448866 mm station at Gear_L_Wing Z=1.64, line L139225, on a 0.466832 mm bead. It is a rounded start-cap sample only; adjacent own-slot layer coverage and same-layer neighbouring-bead conditions are met. J1/J2/J3 abuse controls fail at 0 / 0 / 0.2653 mm; the 0.35 mm neck cannot pass |
+| C2w gear outer walls | 4,107 gear outer-wall tags; modal width 0.459992 mm; zero tags at 0.419992 mm. The 1,938 narrower Arachne tags (minimum 0.347872 mm) are reported non-core paths; P1 separately gates structural core features. Run2 nominal-width control fails |
+| P4 support gates | All five units: dk1 = 0 px; dk2 area ≤0.041 mm² at 0.030 mm depth; all 935/935 grazing-bead peel simulations pass, maximum individual shift 0.360 mm. e1/e2/e3 bond, trap and ledge controls fail. This is a per-bead simulation, not physical support-removal evidence |
+| Stand and gear fit | 1.098 mm straight-withdrawal clearance; lift 15 mm, then tilt; minimum tilt-sweep clearance 1.262 mm. The 12 mm early-tilt control fails at 0.759 mm |
+
+All final STL hashes are unchanged by the §8 gate-only rerun, and the 3MF contains the exact inspected G-code. Final `Boeing747-P2S.3mf` SHA-256: `2ef9d0146d787c12787836ea551f78c99f9994d95949f329b95fc830e4ca37f0`.
+
+### Shape residuals and remaining work
+
+The three largest remaining differences are:
+1. **Aft fuselage belly / tail-cone upsweep (S06):** approximately 0.9–1.5 mm low over x 135–192 mm; deferred to c22.
+2. **Nacelle plan position (S07):** nacelles sit approximately 1.0–1.5 mm aft of ACAP stations; vertical clearance is supported by ACAP and is not changed.
+3. **Cockpit brow (S02):** crown remains +0.368 / +0.702 / +0.770 mm above ACAP-M at x 8/10/12; correcting it requires windshield re-registration, deferred to c22.
+
+The tailplane tip/dihedral detail (S05) is also deferred. Physical printing, keyed fit, adhesion, support breakup/removal, tyre marking and stand stability remain untested. Candidate 21 is accepted as a **digitally validated printable kit**, not as a physically validated print.
+
 ## Gear-up takeoff climb and shape fidelity (candidate 20)
 
 The user asked for the gear retracted in the takeoff climb, fewer loose parts, and a closer match to the Boeing general arrangement: longer nacelles, the real dihedral, the outer-wing trailing edge and tip chord, a narrower nose and shoulders, a dark APU end, a white stand and door windows.

@@ -92,9 +92,13 @@ def bounds(cols=None):
     return (lo+hi)/2,hi-lo
 
 
-def shot(name,target,eye,width,aspect=(1200,820),up=None):
+def shot(name,target,eye,width,aspect=(1200,820),up=None,lens=None):
+    # lens: perspective camera at distance `width` (mm lens), else orthographic.
     s.render.resolution_x,s.render.resolution_y=aspect
-    cam.location=Vector(target)+Vector(eye).normalized()*470
+    camera_data.type="PERSP" if lens else "ORTHO"
+    if lens:
+        camera_data.lens=lens
+    cam.location=Vector(target)+Vector(eye).normalized()*(width if lens else 470)
     cam.rotation_euler=(Vector(target)-cam.location).to_track_quat("-Z","Y").to_euler()
     if up is not None:
         cam.rotation_euler.rotate_axis("Z",math.radians(up))
@@ -105,20 +109,21 @@ def shot(name,target,eye,width,aspect=(1200,820),up=None):
 
 pose(takeoff)
 centre,size=bounds()
-# c19 vs c20 comparison: one camera for both builds (c19 rendered with --before
-# from its own saved blend, after this run has written the cameras).
-compare={"nose-plan":[False,(17.5,0,20),(0,0,1),40,(1200,820)],
-         "nacelle-side":[False,(102,-60.3,9),(0,-1,0),30,(1200,820)],
-         "outer-wing-plan":[False,(112,-62,15),(0,0,1),64,(1200,820)],
-         "front-dihedral":[False,(80,0,15),(-1,0,0),183,(1200,480)]}
+# c20 vs c21 comparison: one camera for both builds (c20 rendered with --before
+# from its own saved blend, after this run has written the cameras). The owner
+# pair is perspective (90 mm lens at 55 mm; context 50 mm lens).
+compare={"nose-owner":[False,(6,0,18),(-.25,-1,-.05),55,(1100,470),90],
+         "nose-context":[False,(10,0,18),(-.25,-1,-.05),55,(1100,470),50],
+         "nose-side":[False,(16,0,17),(0,-1,0),36,(1200,700),None],
+         "gear-side":[False,(92,0,5.5),(0,-1,0),26,(1200,700),None]}
 if "--before" in sys.argv:
     compare=json.loads((out/"before-after.json").read_text())
 (out/"before-after.json").write_text(json.dumps(compare))
-for name,(posed,t,e,w,a) in compare.items():
+for name,(posed,t,e,w,a,lens) in compare.items():
     pose(takeoff if posed else level)
     if stand:
         stand.hide_render=not posed
-    shot(("before-" if "--before" in sys.argv else "after-")+name,t,e,w,a)
+    shot(("before-" if "--before" in sys.argv else "after-")+name,t,e,w,a,lens=lens)
 if stand:
     stand.hide_render=False
 if "--before" in sys.argv:
@@ -155,6 +160,18 @@ if "--draft" not in sys.argv:
     shot("flight-deck",(23,0,19),(-.78,-1.2,.43),65)
     shot("flight-deck-starboard",(28,0,24),(-.65,1,.2),45)
     shot("powerplants",(92,-43,12),(-1.0,-.8,-.25),79)
+    shot("running-gear",(86.85,-2,7),(-.44,-.8,-.39),73)
+    # Gear mechanism close-ups (figures.py joins the panels): the starboard
+    # body and wing legs from inboard (solid torque-link web, knee pin boss),
+    # then the nose leg from front-below (steering collar and lugs).
+    hidden=[col for col in s.collection.children if col.name.startswith("Gear_L_")]
+    for col in hidden:
+        col.hide_render=True
+    shot("gear-mechanism-body",(99.85,4.9,4.3),(.25,-.95,.05),10,(700,820))
+    shot("gear-mechanism-wing",(91.15,15.1,4.6),(-.15,-.97,-.05),11,(700,820))
+    for col in hidden:
+        col.hide_render=False
+    shot("gear-mechanism-nose",(21.9,0,5.2),(-.85,0,-.53),8,(820,820))
     # Tail cone: APU exhaust bore and the converging band ends (level, no stand).
     shot("tail-side",(188,0,19),(0,-1,0),32)
     shot("tail-rear34",(188,0,19),(1,-.8,.25),32)
@@ -241,6 +258,7 @@ if "--draft" not in sys.argv:
 
     c,z=bounds()
     photo("cover",takeoff.inverted()@c,(-1.18,-1.85,.42),max(z.x,z.z*1.6)*1.12,(1420,860))
+    photo("photo-gear",(93.85,-6,4),(-1.0,-1.25,-.32),44,ground=False)
     photo("photo-engine",(84,-34.2,10.5),(-1.0,-.55,-.12),34,ground=False)
     photo("photo-wing-underside",(105,-42,12),(-.35,-.55,-1.0),118,lens=60,ground=False)
     photo("photo-cabin",(62,-12,20),(-.22,-1.0,.08),68)
@@ -275,7 +293,8 @@ if "--draft" not in sys.argv:
     labels=[]
     for text,group,point in (("1  Fuselage halves on three filament pins","Fuselage_L",(47,-5,18)),
                              ("2  Wing panel with flap-track canoe tabs","Wing_L",(90,-39,15)),
-                             ("3  Engine and pylon, integral fan face","Engine_L_Out",(98,-60,10))):
+                             ("3  Engine and pylon, integral fan face","Engine_L_Out",(98,-60,10)),
+                             ("4  Five keyed gear units, CA-glued","Gear_L_Body",(98.75,-5.4,3))):
         pos=world_to_camera_view(s,cam,Vector(point)+offsets[group])
         labels.append([text,round(pos.x*1360),round((1-pos.y)*960)])
     (out/"assembly-labels.json").write_text(json.dumps(labels))
