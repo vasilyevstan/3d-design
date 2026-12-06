@@ -188,3 +188,20 @@ Rules that follow: see the five rules in `PROTOCOL.md`.
   shortest edge of zero-area faces after the boolean; the surface does not change.
 - Live Blender: `wm.open_mainfile` through the MCP add-on drops the connection; the add-on may then answer from
   another Blender session. Check `bpy.data.filepath` before anything else and do not act on a session that is not yours.
+
+## Owner verdict on Stage 1.1 (R25, R26, R27), conductor
+- **Millimetre agreement is not likeness.** The plain body passed most outline gates and three analysts scored it 5-7;
+  the owner scored it -5. A body without lamps, grille, bumper trim, real wheels and side trim reads as a blob, whatever
+  its outline. Likeness is scored only on glance pairs (photo beside a palette render, same crop) with the glance
+  checklist and its caps; the owner's last number anchors every score.
+- **A one-sided compare hides model excess.** Trace -> model distances never see geometry that sticks out beyond the
+  photo. In the matched side photo the nose and tail ran ~1-1.3 mm beyond the outline and the roof and deck sat high,
+  and an analyst explained it as camera shrink. The outline is now compared two-sided; only the camera residual is an
+  allowance.
+- **Judges are calibrated on the owner's rejections.** Before scoring, every judge and analyst context names the
+  problems on the owner's rejected screenshots, blind (`CALIBRATION.md`). A context that cannot see them does not score.
+- **Detail is not deferred.** The face, wheels and trim are what a person recognises first; they are built with the body
+  shape, not after it.
+- **The side view is a shape, not only a length.** Overall length and wheel positions matched the factory figures
+  (length / wheelbase 1.727 against 1.718) while the ends were wrong: a wedge nose and a cushion tail where the car has a
+  tall blunt face and a crisp vertical tail. Check the shape of the ends in the side photo, not just the extremes.

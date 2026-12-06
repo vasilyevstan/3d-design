@@ -37,4 +37,8 @@ To find a source: hide parts and colour-code the rest, plot the wireframe of the
 
 ## Lines added after misses
 
-(none yet; append `- <pass>: <what was missed>, <how to catch it next time>`)
+(append `- <pass>: <what was missed>, <how to catch it next time>`)
+- Stage 1.1 (R25, R26): scored a plain body with no lamps, grille, bumper trim, real wheels or side trim 5-7/10 from
+  outline millimetres; the owner gave -5. Catch it next time: glance pairs first and the glance checklist (any MISSING
+  face, wheel or end item caps likeness at 3); and the outline compare is two-sided: model geometry beyond the photo
+  outline (nose and tail ~1-1.3 mm in the side photo) is a defect, never "camera shrink".

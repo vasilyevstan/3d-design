@@ -88,6 +88,15 @@ shapes, no visual defects, printable without glue on a Bambu Lab P2S, with doors
 **Stage 2: detail**, with the whole car rendered after every region:
 - front face, tail (with the spoiler), side, wheels;
 - a whole-car regression overlay after each region.
+- **Order changed after R25 (owner scored the plain Stage 1.1 body -5/10):** a body without its face, wheels and trim does
+  not read as the car, so detail starts at once and is never deferred again. Order: front face (headlamp units with
+  lenses, grille with bars, bumper with chrome strips, plate recess, fog lamps, black lower lip) and the wheels (flat
+  five-hole alloys at the real size) first; then side trim (chrome window surrounds, rubbing strips, mirrors, handles,
+  repeater) and the tail (lamp band, ribbed centre panel, plate recess, bumper strip, spoiler). Confirmed shape fixes ride
+  along in the same region.
+- **Print palette (four colours):** body dark green (almost black); silver (wheels, chrome strips and window surrounds,
+  headlamp, indicator and fog-lamp lenses); black (tyres, grille, lower lip, smoked tail panel, mirrors, wipers); red (tail
+  lamps). Every review render uses this palette.
 
 **Opening phase** (after all judges give likeness 10 and the owner approves the exterior):
 - **Freeze** the approved exterior: save it as `Antares/Exterior-approved.blend` with its `exterior.py` revision and a git
@@ -101,7 +110,9 @@ shapes, no visual defects, printable without glue on a Bambu Lab P2S, with doors
 
 1. **WORK (3d-designer):** edit the data or curves of the current region and run a headless build. Every change cites its
    reference.
-2. **ANALYZE (`compare.py`):** all orthographic and matched-photo views.
+2. **ANALYZE (`compare.py`):** all orthographic and matched-photo views; the outline is compared two-sided (model
+   geometry beyond the photo outline counts as a failure, never "camera shrink" beyond the camera residual); glance
+   pairs (photo beside a palette render at the same crop) and the owner's viewport look at his angles.
 3. **TEST:**
    - `check_mesh` (no open, non-manifold, flipped or zero-area faces);
    - the printability envelope;
@@ -117,6 +128,37 @@ shapes, no visual defects, printable without glue on a Bambu Lab P2S, with doors
    then fast-forward the owner's checkout. The owner can veto at any time.
 
 ## Likeness 10 contract
+
+**Glance test first (R25).** Likeness is scored only from side-by-side pairs: the owner's photograph next to the model
+rendered from the matched camera (or the owner's screenshot angle) in the four-colour print palette on a light neutral
+background, both at normal viewing size. The question is the owner's: does it read as his car at a glance? The scorer first
+names, in order, what a person notices first that is not his car. Calibration anchor: the owner scored the plain Stage 1.1
+body (no lamps, grille, bumper trim or real wheels) **-5/10**; a score above the owner's last number needs a named, visible
+improvement since then. Millimetre results from `compare.py` are TEST gates, never a likeness score.
+
+**Calibration gate (R27).** No judge's or analyst's score counts until that context has passed the blind calibration in
+`CALIBRATION.md` (the owner's rejected screenshots beside his photographs, plus a real-car control). A context that fails
+is discarded; a model family that fails twice is replaced and the owner is told. Every new owner rejection is added to
+the calibration set.
+
+**Glance checklist and caps (R25, R26).** Every likeness score starts with this table, filled per acceptance view from
+the glance pairs (`compare.py glance`): each feature is RIGHT, WRONG (present but a person sees it is off) or MISSING.
+- Face: headlamp units (clear lenses, indicator wrapping the corner); grille with bars between the lamps; bonnet front
+  edge straight and level lamp to lamp; bumper bar with chrome strip, plate recess and fog lamps; black lower lip.
+- Wheels: silver flat five-hole alloys at the real size, black tyres, filling the arches as on the photos.
+- Side: chrome window surrounds and black B-pillar; rubbing strip with chrome along doors and bumpers; black sill;
+  mirrors; door handles; amber repeater.
+- Tail: full-width smoked lamp band with red lamps and black centre panel; plate recess; bumper bar with chrome strip;
+  boot spoiler; exhaust.
+- Ends and outline: blunt near-vertical nose face and crisp vertical tail in the side view (no wedge, no cushion);
+  roof, deck and ends inside the photo outline (two-sided compare, model excess counted).
+- Surfaces: no lump, fold, seam, ledge, floating piece or stray line a person notices.
+- Lines: every main line of the real car (bonnet front edge, lamp tops and ends, grille top, bumper lines, belt,
+  roof, deck, the end profiles in the side view, shut lines) has the same course on the model: straight or curved,
+  level or drooping or rising, crisp or rounded, one line or several. A line that bends where the real one is
+  straight is WRONG however small the bend (R4).
+Caps: any MISSING face, wheel or end item caps likeness at 3; any other MISSING item caps it at 6; any WRONG item caps it
+at 8. A 10 needs every row RIGHT in every acceptance view.
 
 A judge gives likeness 10 when, in every acceptance view (orthographic overlays, the matched owner photographs, the owner's
 screenshot angles):

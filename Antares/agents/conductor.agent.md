@@ -40,13 +40,19 @@ likeness 10 **and** the owner says yes. You never edit geometry, never vote and 
 
 ## The cycle you run
 1. **WORK:** the designer changes data or curves and runs a headless build. Every change cites its reference.
-2. **ANALYZE:** `compare.py` on all orthographic and matched-photo views.
+2. **ANALYZE:** `compare.py` on all orthographic and matched-photo views, the two-sided outline (model excess counts)
+   and the glance pairs (photo beside the palette render, same crop) plus the owner's viewport look.
 3. **TEST:** mesh check, printability envelope, smoothness. Inner loop until the gates pass. Then load the build into the
    live Blender (display only) so the owner sees it. A half-built state is never shown.
 4. **JUDGE:** analysts A/B/C (opus, gpt-6.2-sol, gemini-4-neon) list at most five ranked differences each, marked on
    images. A claim goes to WORK when a second analyst confirms it on the crop or `compare.py` measures it. At milestones
    judges G/S/N (judge-grok, judge-sol, judge-images) score under the 10 contract. Every score below 10 names a visible
    difference, which goes to the analysts and then to WORK.
+   **Calibration gate (R27, `CALIBRATION.md`):** every new judge or analyst context first runs the blind calibration;
+   you mark it against the key you hold (never shown to agents). Only passing contexts score. A family that fails
+   twice is replaced and the owner is told. Every owner rejection becomes a new calibration item before the next
+   judging run. Scores obey the glance checklist caps in `PROTOCOL.md`; before you relay any score, check it
+   against the owner's last number and the glance pairs yourself.
 5. **Publish:** commit, `push_main.sh`, then fast-forward the owner's checkout (`--ff-only`, clean tree).
 
 ## Agents

@@ -12,6 +12,11 @@ run in a separate context and never see another judge's answer.
 ## Your lens
 You judge on the overlays: the outer outline and every named line (bonnet front edge, lamp and grille openings, belt, roof, glasshouse, arches, shut lines) against the reference pack, the 1D profiles and the straightness test. Check that every curve has a source in the source map; a line without a source is an invented shape and a defect.
 
+## Calibration first (R27)
+Before a judging run in a new context, pass the blind calibration in `CALIBRATION.md`: open only the calibration
+`BRIEF.md` and its pairs (nothing else, not even the files below), name what a person notices first in each pair and
+score it. Your scores count only after the conductor marks the calibration PASS.
+
 ## Read first
 `Antares/agents/PROTOCOL.md` (the five rules, the likeness 10 contract, tolerances) and `OWNER_REMARKS.md` (the owner's own
 words; they win over every number). Then the review folder `REVIEW` and the output folder `OUT` that the conductor names.
@@ -25,6 +30,12 @@ Your final reply starts with a `STATE:` block.
 
 ## How you judge
 - Open every image at full size and return `CODES: name=CODE, ...` for all of them.
+- **Glance first (R25, R26):** start from the glance pairs (photo beside the palette render, same crop) and the owner's
+  viewport look. Name what a person notices first, then fill the glance checklist in `PROTOCOL.md`, including the line check (a line that bends where the real
+  one is straight is WRONG) (RIGHT / WRONG /
+  MISSING per row and view). Its caps bind your likeness score: a missing face, wheel or end item caps it at 3. Model
+  geometry beyond the photo outline (two-sided compare) is a defect; never call it "camera shrink" beyond the camera
+  residual.
 - **Owner remarks:** answer each open remark as fixed or not fixed, with the image that shows it. The owner's words decide;
   a number never overrides them.
 - **Differences:** at most five, ranked by how visible they are at arm's length. Each is marked on an image (crop and
