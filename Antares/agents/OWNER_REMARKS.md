@@ -8,9 +8,9 @@ closed only when the owner says so; until then it stays open, however good the n
 |---|---|---|
 | R1 | A look-alike of the owner's first car, 150 mm long, dark green (almost black); doors, bonnet and boot lid open; printable as it is, without glue, on a Bambu Lab P2S. Glass may be skipped. | whole car; `check_motion` |
 | R2 | A very high level of detail: it must not look like a child's drawing. Finesse everywhere. | all close-ups |
-| R3 | **The nose is wrong; the bonnet near the front lights is the wrong shape.** | bonnet front edge, lamp corners, wing/bonnet corner |
-| R4 | **"This curve is not correct"**: the bonnet's front edge between the lamps (the owner's close-up of the nose). Real car: the edge is flat over the grille, climbs with the lamp's inner arc, then is flat over the lamp. The model must not sag like a bowl. | nose, front and top views |
-| R5 | **"The hood is still wrong, all the remarks I told you before are still wrong."** Re-verify R3, R4 and the lamp/wing corner on every pass; never close them from numbers alone. | nose at matched cameras |
+| R3 | "The nose is wrong; the bonnet near the front lights is the wrong shape." | bonnet front edge, lamp corners, wing/bonnet corner |
+| R4 | "There is no curve between the headlamps, check the pictures." "It is not a viewing angle effect." The bonnet front edge is one straight, level line from lamp to lamp (master photo; the snow photo). Earlier settlements that made it climb or sweep back (G01, G02, F01, the "lip rise") are **void**. | bonnet front edge, front and high front 3/4 |
+| R5 | "The hood is still wrong, all the remarks I told you before are still wrong." Never close R3, R4 or the lamp/wing corner from numbers alone: the owner closes them. | nose at the owner's angles |
 | R6 | The shape of the back of the car is wrong; the rear corner shape is wrong (the owner's close-up of the rear corner); there must be an exhaust pipe. | tail, rear 3/4, top |
 | R7 | The door must not end on the roof: check how the door outline meets the glasshouse on the real car. | side, rear 3/4 |
 | R8 | No holes, no broken or uneven surfaces, no shapes nobody can explain ("what is that?"). | close-ups at 12 mm field of view |
@@ -24,6 +24,15 @@ closed only when the owner says so; until then it stays open, however good the n
 | R16 | **Owner's screenshot, round 16: an end corner seen from the side** is a bulbous lump with a vertical seam through it. Find where on the model this was taken. | side view of the body ends |
 | R17 | **Owner's screenshot, round 16: the tail from behind.** A boxy boot with cushion-like rolled corners, an L-shaped black line at one corner that the other side does not have, small red bars for lamps. | rear view, boot lid, tail lamps, shut lines |
 | R18 | **Owner's screenshot, round 16: looking into an open window** shows a large flat panel and loose bright rails and posts: it does not read as a car. | through the side and rear window openings |
+
+| R19 | "What you have now is terrible, it is even worse than it was." The round-16 model is not a base: the exterior is rebuilt from references. | whole car |
+| R20 | "Do not invent shapes." Every line comes from a reference; a shape no reference shows is not built (PROTOCOL rule 1). | every change |
+| R21 | "You can take images from the internet, you can compare." Use internet photographs and factory dimensions of the same body; compare in images. | reference pack |
+| R22 | "The plan should be endless loop until you get it right." | exit rule |
+| R23 | It is a **sedan** (the owner's word), four doors. | wording, whole car |
+
+**Trim sheet (owner, round 17):** master photograph = the black sedan in a yard, front three-quarter; rear boot spoiler: yes;
+headlamp wipers: no; windows: open (no glass); free sources only (no bought drawing).
 
 **Round 16 (owner):** "almost all the corrections I gave you are still wrong". R3-R8 and R13-R18 are open. The owner's screenshots
 are kept with the photographs, outside the repository. The analyst works as three agents on three different models that challenge

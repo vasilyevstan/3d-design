@@ -1,34 +1,31 @@
 # Antares agents
 
-One lead and ten workers run the improvement loop for the Antares model (the analytic role runs as three agents on three models). They live here, in the `3d-design`
-repository, next to the model they work on.
+One lead and nine workers run the round 17 loop for the Antares model (the analytic role runs as three agents on three
+models). They live here, in the `3d-design` repository, next to the model they work on.
 
 | Agent | Role | Model |
 |---|---|---|
-| [`conductor`](conductor.agent.md) | owns the flow toward six valid likeness-10 scores: picks the steps from the judges' results, creates new agents and changes existing ones, dispatch, evidence, recovery and owner-visible progress; never sculpts or judges | default |
-| `3d-designer` | draws and refines the model in Blender (MCP and `scripts/build.py`), plans from the analytic's instructions, runs the gates, records lessons in `LESSONS.md` | default |
-| `analytic` (run three times: `analytic-A`, `-B`, `-C`) | compares real photographs with matched renders and close-ups, writes numbered measured instructions, challenges the other two analysts' lists, verifies each fix | claude-opus-5.5 / gpt-6.2-sol / gemini-4-neon |
-| `judge-grok` | all-round likeness; answers every owner remark | grok-4.7 |
-| `judge-sol` | numbers: every opinion in millimetres | gpt-6.2-sol |
-| `judge-opus` | surface craft: kinks, tangent breaks, flat spots, highlights | claude-opus-5.5 |
-| `judge-designer` | automotive designer: proportion, stance, character lines, face | gemini-4-neon |
-| `judge-builder` | ease of build: slice, gaps, supports, motion; vetoes plan items that break the print floor | gpt-6.1-sol |
-| `judge-images` | photo evidence: camera match, closed-loop re-measurement, real difference or artefact | claude-sonnet-5.5 |
+| [`conductor`](conductor.agent.md) | owns the stages and the endless WORK, ANALYZE, TEST, JUDGE loop; the owner's words over every number; stall detection, method changes, publishing; never sculpts or judges | default |
+| `reference` | Stage 0: free sources of the right variant, factory dimensions from two sources, source map, `reference.blend`, camera rig fitted to hardpoints | default |
+| `3d-designer` | curve network and one lofted skin in final mm (`scripts/exterior.py`), every change citing a reference; headless builds, gates, live Blender display | default |
+| `analytic` (run three times: `analytic-A`, `-B`, `-C`) | at most five ranked visible differences marked on images; a claim goes to work only when a second analyst or `compare.py` confirms it | claude-opus-5.5 / gpt-6.2-sol / gemini-4-neon |
+| `judge-grok` (G) | all-round likeness from the owner's views | grok-4.7 |
+| `judge-sol` (S) | reference overlays, named lines, sources of every curve | gpt-6.1-sol |
+| `judge-images` (N) | matched photographs and surface craft | claude-sonnet-5.5 |
+| `judge-builder` | Stage 1 shut-line and hinge room check; opening phase print and motion | gpt-6.1-sol |
 
-The analyst stage uses three model families and the judge panel four (xAI, OpenAI, Anthropic, Google), so no single model's
-blind spot decides a shape (owner's rule, see `PROTOCOL.md`).
-
-The loop, the evidence rules, the instruction format, the voting rule and the 1-10 rubric are in [`PROTOCOL.md`](PROTOCOL.md).
-The owner's standing remarks, which every pass re-checks, are in [`OWNER_REMARKS.md`](OWNER_REMARKS.md).
+The comparison tool `tools/compare.py` (outline, named interior lines, profiles, straightness, zebra) is the arbiter of
+disputes: no medians, no votes on numbers. The loop, the five rules, the likeness 10 contract and the tolerances are in
+[`PROTOCOL.md`](PROTOCOL.md). The owner's remarks, which win over every number, are in [`OWNER_REMARKS.md`](OWNER_REMARKS.md).
 
 ```
-analytic A + B + C (alone, then challenge each other) -> merged instructions -> 3d-designer (plan)
-   -> six judges, separately (dispute the plan) -> conductor settles -> 3d-designer (implement, live Blender)
-   -> six judges, separately (score, verify each instruction) -> lessons, commit, push
-   -> feedback to the analyst panel -> not all likeness 10? next pass
+Stage 0: reference pack + camera rig + compare.py         -> owner checkpoint 1
+Stage 1: curve network -> lofted closed body -> gates     -> owner checkpoint 2
+Stage 2: details by region; then, every cycle:
+  WORK (designer, headless) -> ANALYZE (compare.py) -> TEST (mesh, envelope, smoothness; live Blender)
+  -> JUDGE (analysts A/B/C; judges G/S/N at milestones) -> commit, push -> repeat until all likeness 10 and the owner says yes
+Opening phase: doors, bonnet, boot open; print and motion gates; P2S slicing
 ```
-
-First the six judges evaluate the closed exterior. Only after all six give likeness 10/10 on the same revision do opening parts become active work. Final delivery still requires all six to give 10 for similarity, quality and ease of build, with valid receipts.
 
 ## Agent changes
 
@@ -39,6 +36,7 @@ The conductor records here every agent it creates, changes or retires, with the 
 | round 16 | analytic runs as three agents (A, B, C) on three models; judge-designer, judge-images and judge-builder pinned to their own models | owner: three models challenge the analysis; judges on at least three models |
 | round 16 | conductor given authority over the flow and over the agents | owner: decide the proper flow from the judges' results; goal is six valid likeness-10 scores |
 | round 16 | P08 designer context retired; a fresh `3d-designer` context runs with a rebuild mandate, one region at a time (greenhouse, rear, front, wheels), one writer to `build.py` | passes 01-08 patched single specks and seams while likeness stayed at 7-8; the merged list asks for whole-surface rebuilds |
+| round 17 | protocol rewritten; all earlier analyst, judge, designer and camera contexts retired; `reference` agent added; `judge-opus` and `judge-designer` retired; `judge-sol` moved to gpt-6.1-sol; judges score under the likeness 10 contract with no forced list of differences | owner: "terrible, even worse", "do not invent shapes", "there is no curve between the headlamps", "the plan should be endless loop until you get it right"; medians of perspective readings had invented shapes |
 
 ## Live status
 
@@ -60,11 +58,11 @@ The agent files are plain Copilot custom-agent files (`name` and `description` i
 cp Antares/agents/*.agent.md ~/.copilot/agents/        # personal agents; listed by /agent and usable as sub-agents
 ```
 
-From the Antares worktree, select `/agent conductor` in the CLI, or start `copilot --agent conductor` there. It is the lead session, not a ninth worker or a background service. Use the existing pass folder to resume:
+From the Antares worktree, select `/agent conductor` in the CLI, or start `copilot --agent conductor` there. It is the lead session, not a worker or a background service. Use the existing pass folder to resume:
 
-> Resume the Antares closed-exterior loop. REPO=<repository root>, WORK=<existing pass folder outside the repository>,
-> ANTARES_REFS=<reference folder>, STATUS_LOG=<WORK>/status.log. Pick up the first unfinished handoff and show the saved model in Blender after each geometry pass.
+> Resume the Antares round 17 loop. REPO=<repository root>, WORK=<pass folder outside the repository>,
+> REF=<reference pack folder>, STATUS_LOG=<WORK>/status.log. Pick up the first unfinished stage and show each passing build in Blender.
 
 The photographs carry plates and photo codes, so they and the judging packets stay outside the repository; nothing here names the
-maker or model of the car. `tools/` holds the camera fit, matched renders, pair sheets, grids, overlays and the receipt stamp and
-check the agents use.
+maker or model of the car. `tools/` holds the comparison tool, matched renders, pair sheets, grids, overlays and the image stamp the
+agents use.

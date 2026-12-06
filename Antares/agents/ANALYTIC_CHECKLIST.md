@@ -5,7 +5,7 @@ analytic missed (that is how the analytic improves). Nothing is "checked" withou
 
 ## Sweep (each at three zooms, two directions, plus top and low views)
 
-1. **Bonnet**: front edge profile (height against |y|) over the grille, the lamp's inner arc and the lamp; thickness of the lip;
+1. **Bonnet**: front edge (owner: one straight, level line from lamp to lamp, no curve between the headlamps; check straightness in his views); thickness of the lip;
    the dark shut line under it; the bonnet/wing corner (plan shape and rounding); cowl line; shut-line evenness.
 2. **Front lamps**: lens inner end (an inclined arc, not a vertical wall), outer end, top height, surround width, indicator,
    divider lean, the black recess under the lens.

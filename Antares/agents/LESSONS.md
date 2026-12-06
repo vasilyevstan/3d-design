@@ -5,6 +5,11 @@ and free of maker or model names and photo identifiers.
 
 ## Rules I follow
 
+**Round 17 (these come first; see `PROTOCOL.md`):** no invented shapes: every coordinate has a named source view, and
+UNKNOWN goes to the owner. Compare in images, never by votes or medians. The owner's word wins. Closed exterior first,
+with no gaps, lips or landings. Rebuild from references, don't patch. The new generator is in final mm. Rules 1-6 below
+apply to the legacy `build.py` (opening phase baseline).
+
 1. `scripts/build.py` is the only source of truth. Back it up before editing, change one group at a time, rebuild and check after each.
 2. Numbers, not eyes: probe the built blend at the instruction's stations and compare with the photograph's numbers.
 3. A render is not proof. Matched camera, same grid, same reader for photograph and model, or it does not count.
@@ -40,16 +45,12 @@ and free of maker or model names and photo identifiers.
 - Nose and lens block: `clear`, `LDROP`, `GAP`, `LTE`, `LT`, `ARC_YZ`, `LTF`, `LTL`, `LTLc`, and the `CLR` lambda with `ARCG`.
 - `brow_grid` (the slab along the top of the wing beside the bonnet), lamp surround and landing bands, `bake_scale`.
 
-## Facts measured on the real car (final mm; lip top = the bonnet's visible front edge; dark shut line = lip top - 0.65)
+## Void: the old "facts" about the nose (round 17)
 
-- The dark shut line is flat (about z 20.8) across the grille, then climbs about 2.3 mm over |y| 8.5-12.5 with the lens's rounded
-  inner corner, then is flat over the lamp. The edge is not an arch and not a bowl.
-- Lip top z at |y| 0 / 8 / 9 / 10 / 11 / 12 / 13 / 16 / 20 = 21.45 / 21.48 / 21.85 / 22.65 / 23.25 / 23.6 / 23.65 / 23.68 / 23.65.
-- The lens's inner end is an inclined, rounded arc, about 1.2 mm further inboard than a vertical wall:
-  |y| (z) = 8.9 (19.6), 9.0 (20.0), 9.2 (20.4), 9.45 (20.8), 9.75 (21.2), 10.2 (21.6), 10.8 (22.0), 11.5 (22.4); plateau by |y| about 12.3.
-- Grille half-width about 8.55; black surround about 0.43. The fuel flap is on the right side only.
-- Best-fit camera for the reference nose view: elevation about 5 degrees, distance 330 mm, rms 0.75 mm (3 degrees was wrong).
-- These numbers were applied and the owner still says the bonnet is wrong: treat them as hypotheses and re-measure.
+Rounds 14-16 recorded a bonnet front edge that "climbs about 2.3 mm with the lens's inner arc" and station tables (lip top
+21.45 ... 23.68). They came from medians of perspective-photo readings and are **void**. The owner: "there is no curve
+between the headlamps", "it is not a viewing angle effect". The edge is one straight, level line from lamp to lamp. Do not
+reuse any number from that table. The fuel flap is on the right side only (still true).
 
 ## Pitfalls learned
 
@@ -104,3 +105,23 @@ and free of maker or model names and photo identifiers.
 - Moving ARC_Z shifts the rear-door cut step at x 36.839 (`rear_lo`) and opened a 0.16 door/quarter clearance. Keep the door-cut circle on its own fixed centre (9.8); only `arch_top` follows ARC_Z.
 - A slab that sits under a swept bonnet edge (the cowl louvre) must follow the edge in plan (edge table + 0.45). A straight front came to 0.01 from the bonnet.
 - Wheel sizes: measure them closed-loop on the clean side view, scaled by the wheelbase (1783 px = 89.05 mm, 20.02 px/mm). The visible silver lip reads about Ø14.0, the tyre about 19.4-19.7. Dispute any instruction that is more than 0.5 away from this with that receipt.
+
+## Round 17: critical review (why rounds 1-16 failed where the 747 succeeded)
+
+1. **The 747 had an official general-arrangement drawing and smooth lofts from a few guide curves.** The car had
+   perspective photographs only, and proportions fitted to them: width +2.6 %, wheelbase +2.0 % against the factory figures.
+2. **Judges measured perspective photographs** with 0.4-0.75 mm camera error, and the median turned noise into shapes:
+   the "climbing" bonnet edge, the plan sweep-back (edge x -73.2 at the centre to -66.7 at |y| 22), the tail and quarter
+   tables. The owner saw a straight, level edge.
+3. **Cameras were fitted to the model under test** (circular), with no roll and a fixed focal length.
+4. **Patchwork:** the bonnet was a skin + 9 ribs + lips + landings + rails, and every fix added a piece or a clamp. The
+   result was lumps, folds (the deck at x 55), bulges (+0.32 at x 67) and a "crumpled" rear corner.
+5. **Opening gaps and lips inside the closed exterior** showed as second lines and ledges the owner rejected.
+6. **The rubric made a 10 impossible** ("list three differences; a 10 next to a named difference is void"). The panel
+   debated 0.03 mm while the big shapes stayed wrong.
+7. **The owner's words were paraphrased into shapes** (R4 "climbs with the lamp's arc"), and every agent then checked the
+   paraphrase.
+8. **Wrong variants nearly entered the reference pack:** a hatchback drawing, and the later generation with oval lamps.
+   Check every reference for body (four-door sedan) and facelift.
+
+Rules that follow: see the five rules in `PROTOCOL.md`.
