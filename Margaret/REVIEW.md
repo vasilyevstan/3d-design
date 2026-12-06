@@ -1553,3 +1553,41 @@ All three were adopted:
 - **Confirmation:** GPT and Opus both said GO.
 
 **Result:** one navy part, 255.6 × 94 × 69 mm, 17.8 cm³, manifold. Printed flat with no supports, it slices to **21.57 g in 1 h 23 min 54 s** (P2S, 0.16 mm, 3 walls, 15 %). It needs three #33 rubber bands. Files: `Margaret-transport.3mf`, `Margaret-transport.png`, `views/transport/`, `stl/Sled.stl`.
+
+## Step 25 — shaft strut printed on the hull, firmer rudder stock (v7t)
+
+**Asked for:** "on the bottom body currently it is not clear where should be the propeller, maybe we can print the shaft on the blue body? the hole for the rudder is a little bit loose".
+
+**Proposal** (`scripts/review25/BRIEF.md`):
+- **P1:** union the same strut (teardrop shaft, Ø4 boss, 0.9 web) into the blue lower hull, without the glue pad. Keep the black glue-on STL for hulls already printed.
+- **P2:** make the rudder stock Ø2.3 in the Ø2.5 bore, instead of Ø2.0.
+
+**Round 1:**
+- **GPT:** P1 GO. P2 challenged: Ø2.33 printed plus a 0.08 mm wrap gives Ø2.49 in a Ø2.40–2.45 bore, which jams. Dry-fit bare, then add thin tape only.
+- **Opus:** P1 GO; check the sled saddle (its ±8 mm opening clears the strut by 4 mm). P2 challenged: the Ø2.4 drill pass makes the bore 2.40, so one wrap is 55 % compression. Use Ø2.25 and make the drill pass mandatory.
+- **Grok:** P1 challenged: sinking it 0.8 mm leaves 0.4 mm of wall. P2 challenged: Ø2.3 leaves 0.01 mm a side in a real Ø2.35 hole. Use Ø2.2.
+
+**Decisions:**
+- Stock **Ø2.2** (Grok's figure, inside Opus's range).
+- Drill pass mandatory; tape added gradually.
+- Strut sunk **0.6 mm**. Grok's wall concern was rejected: a union only adds material, so the 1.2 mm wall stays whole. The measured maximum depth into the wall is 0.589 mm.
+
+**Built (v7t):**
+- `prop_v7.py` writes `Lower_blue_strut.stl`; `plate_v7.py` uses it for plate 2 and drops the black strut from plate 5.
+- `build_v7.py` adds a Ø2.2 journal from the blade root to z 9.3, stepping to the Ø2.0 slotted tip in the deck counterbore. The blade face stays flush with the stock's print face.
+- The upper hull is geometrically identical (same volume and faces). Plates 3 and 4 are byte-identical.
+
+**Checks:**
+- **Clearances:** propeller to hull 2.08 mm and to rudder ≥ 3.0 mm at ±35° in every play position, unchanged.
+- **Plate 2 G-code:** support extrusion identical to v7s (4059 = 4059 mm of filament). One new 0.9 mm bridge at the boss top.
+- **Mass:** lower hull 15.88 → 15.99 g; plate 5 drops from 0.34 to 0.22 g.
+- **Float:** still 74 lead balls, trim 0.07° bow down.
+- **Rudder stock on the toolpaths:** 2.264 mm fore/aft × 2.12 mm across (13 layers). In a drilled Ø2.4 bore that leaves 0.068 mm a side fore/aft (was 0.18) and 0.14 across (was 0.22). The swept corner radius is 1.19, so it turns.
+- **Stand and sled:** both audits used the larger black glue-on strut (with its pad), so they remain conservative.
+
+**Round 2:**
+- **GPT:** GO. Don't prescribe a full wrap: the swept corner leaves about 0.01 mm, so build the tape up.
+- **Opus:** GO. Present tape as the expected fit; across the boat the stock is still 0.14 mm a side.
+- **Grok:** GO.
+
+The README now says: start with half a turn of thin PTFE, go up to a full turn only while the rudder still turns, and treat the tape as the normal fit.

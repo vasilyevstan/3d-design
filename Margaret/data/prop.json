@@ -62,18 +62,34 @@
    "faces": 1632,
    "nonmanifold": 0,
    "vol_mm3": 20.978
+  },
+  "Prop_strut_hull": {
+   "faces": 7366,
+   "nonmanifold": 0,
+   "vol_mm3": 103.377
+  },
+  "Lower_blue_strut": {
+   "faces": 75794,
+   "nonmanifold": 0,
+   "vol_mm3": 11711.316
   }
+ },
+ "strut_on_hull": {
+  "sink_into_wall": 0.6,
+  "file": "Lower_blue_strut.stl",
+  "volume_added_mm3": 94.007
  },
  "clearance": {
   "prop_tip_to_hull_mm": 1.361,
-  "prop_to_rudder_mm": 4.059,
-  "cap_to_rudder_mm": 1.468,
-  "strut_to_rudder_mm": 6.815,
-  "prop_to_rudder_-35_mm": 2.363,
-  "prop_to_rudder_-20_mm": 1.883,
-  "prop_to_rudder_+20_mm": 1.473,
-  "prop_to_rudder_+35_mm": 1.744,
+  "prop_to_rudder_mm": 4.064,
+  "cap_to_rudder_mm": 1.479,
+  "strut_to_rudder_mm": 6.821,
+  "prop_to_rudder_-35_mm": 2.445,
+  "prop_to_rudder_-20_mm": 1.941,
+  "prop_to_rudder_+20_mm": 1.43,
+  "prop_to_rudder_+35_mm": 1.67,
   "strut_vertices_above_hull_skin": 0,
+  "hull_strut_max_depth_into_wall_mm": 0.589,
   "prop_diameter_mm": 8.0,
   "cap_tip_x": -73.706
  },
@@ -167,56 +183,56 @@
   "clearance": {
    "nominal": {
     "hull": 2.122,
-    "rudder_+0": 3.405,
-    "rudder_-35": 4.229,
-    "rudder_-20": 3.756,
-    "rudder_+20": 3.443,
-    "rudder_+35": 3.726
+    "rudder_+0": 3.411,
+    "rudder_-35": 4.294,
+    "rudder_-20": 3.8,
+    "rudder_+20": 3.407,
+    "rudder_+35": 3.667
    },
    "aft": {
     "hull": 2.29,
-    "rudder_+0": 3.004,
-    "rudder_-35": 3.827,
-    "rudder_-20": 3.355,
-    "rudder_+20": 3.041,
-    "rudder_+35": 3.322
+    "rudder_+0": 3.011,
+    "rudder_-35": 3.893,
+    "rudder_-20": 3.4,
+    "rudder_+20": 3.005,
+    "rudder_+35": 3.265
    },
    "tilt_Y-1": {
     "hull": 2.17,
-    "rudder_+0": 3.055,
-    "rudder_-35": 3.899,
-    "rudder_-20": 3.415,
-    "rudder_+20": 3.092,
-    "rudder_+35": 3.386
+    "rudder_+0": 3.062,
+    "rudder_-35": 3.965,
+    "rudder_-20": 3.46,
+    "rudder_+20": 3.056,
+    "rudder_+35": 3.318
    },
    "tilt_Y+1": {
     "hull": 2.081,
-    "rudder_+0": 3.774,
-    "rudder_-35": 4.577,
-    "rudder_-20": 4.115,
-    "rudder_+20": 3.811,
-    "rudder_+35": 4.084
+    "rudder_+0": 3.779,
+    "rudder_-35": 4.638,
+    "rudder_-20": 4.158,
+    "rudder_+20": 3.776,
+    "rudder_+35": 4.026
    },
    "tilt_UP-1": {
     "hull": 2.118,
-    "rudder_+0": 3.363,
-    "rudder_-35": 4.09,
-    "rudder_-20": 3.648,
-    "rudder_+20": 3.474,
-    "rudder_+35": 3.79
+    "rudder_+0": 3.357,
+    "rudder_-35": 4.154,
+    "rudder_-20": 3.682,
+    "rudder_+20": 3.427,
+    "rudder_+35": 3.724
    },
    "tilt_UP+1": {
     "hull": 2.119,
-    "rudder_+0": 3.419,
-    "rudder_-35": 4.342,
-    "rudder_-20": 3.833,
-    "rudder_+20": 3.391,
-    "rudder_+35": 3.62
+    "rudder_+0": 3.429,
+    "rudder_-35": 4.414,
+    "rudder_-20": 3.879,
+    "rudder_+20": 3.358,
+    "rudder_+35": 3.563
    }
   },
   "clearance_min": {
    "hull": 2.081,
-   "rudder": 3.004
+   "rudder": 3.005
   },
   "mesh": {
    "faces": 5488,

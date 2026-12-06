@@ -1,17 +1,17 @@
 {
- "PLA_g": 50.19,
+ "PLA_g": 50.31,
  "PLA_source": "sliced per object",
  "extras_g": {
   "paper sail 80 g/m2 (full)": 0.53,
   "sail ties (printed rig, paper main)": 0.05,
   "deck seam CA/epoxy": 0.8,
   "bulb joint + shot glue": 0.4,
-  "propeller unit, strut (sliced)": 0.2
+  "propeller unit, strut (sliced)": 0.08
  },
  "displacement_g_at_DWL": 63.88,
- "LCB_x": -4.0,
+ "LCB_x": -4.01,
  "VCB_z": -10.62,
- "lead_needed_g": 11.7,
+ "lead_needed_g": 11.71,
  "lead_balls_3mm": 74,
  "lead_capacity_balls_discrete": 127,
  "lead_capacity_g_discrete": 20.3,
@@ -20,7 +20,7 @@
  "ball_d_mm": 3.0,
  "lead_fill_top_z": -47.75,
  "fill_method": "discrete lowest-first",
- "lead_x_needed_for_level_trim": -9.97,
+ "lead_x_needed_for_level_trim": -10.51,
  "cavity_x": [
   -31.62,
   11.92
@@ -30,9 +30,9 @@
   -51.39
  ],
  "G": [
-  -4.0,
+  -4.01,
   0.01,
-  -3.08
+  -3.07
  ],
  "lateral_area_cm2": 34.0,
  "CLR_xz": [
@@ -47,43 +47,43 @@
   },
   {
    "phi": 5,
-   "GZ_mm": 1.353,
-   "RM_mNm": 0.848
+   "GZ_mm": 1.352,
+   "RM_mNm": 0.847
   },
   {
    "phi": 10,
-   "GZ_mm": 2.658,
-   "RM_mNm": 1.666
+   "GZ_mm": 2.656,
+   "RM_mNm": 1.665
   },
   {
    "phi": 15,
-   "GZ_mm": 3.884,
-   "RM_mNm": 2.434
+   "GZ_mm": 3.881,
+   "RM_mNm": 2.432
   },
   {
    "phi": 20,
-   "GZ_mm": 4.982,
-   "RM_mNm": 3.122
+   "GZ_mm": 4.978,
+   "RM_mNm": 3.119
   },
   {
    "phi": 25,
-   "GZ_mm": 5.953,
-   "RM_mNm": 3.73
+   "GZ_mm": 5.948,
+   "RM_mNm": 3.727
   },
   {
    "phi": 30,
-   "GZ_mm": 6.827,
-   "RM_mNm": 4.278
+   "GZ_mm": 6.821,
+   "RM_mNm": 4.274
   },
   {
    "phi": 35,
-   "GZ_mm": 7.577,
-   "RM_mNm": 4.748
+   "GZ_mm": 7.571,
+   "RM_mNm": 4.744
   },
   {
    "phi": 40,
-   "GZ_mm": 8.001,
-   "RM_mNm": 5.013
+   "GZ_mm": 7.994,
+   "RM_mNm": 5.009
   }
  ],
  "sails": {
@@ -125,9 +125,9 @@
   }
  },
  "part_mass_g": {
-  "Lower_blue": 13.17,
-  "Lower_white": 1.37,
-  "Lower_ink": 1.33,
+  "Lower_blue": 13.26,
+  "Lower_white": 1.38,
+  "Lower_ink": 1.34,
   "Upper_white": 21.58,
   "Upper_ink": 1.1,
   "Upper_teak": 2.72,
@@ -137,7 +137,7 @@
   "Mast": 1.87,
   "Shrouds": 0.56,
   "Boom": 0.43,
-  "Rudder": 0.31,
+  "Rudder": 0.32,
   "Rudder_ink": 0.0,
   "Wheel_Port": 0.05,
   "Wheel_Starboard": 0.05,

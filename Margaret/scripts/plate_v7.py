@@ -23,8 +23,12 @@ PLATES = [("Margaret 1 - upper hull", ["Hull_upper"]),
           ("Margaret 4 - display stand and display sail", ["Stand", "Display_sail"])]
 PROP_PARTS = ["Prop_strut", "Propeller", "Propeller_spare", "Prop_cap", "Prop_cap_spare"]
 UNIT_PARTS = ["Prop_strut", "Prop_unit", "Prop_unit_spare", "Propeller_kit", "Prop_cap_kit"]
+STRUT_ON_HULL = os.path.exists(os.path.join(OUT, "Lower_blue_strut.stl"))   # rev 25: strut printed with the lower hull
+if STRUT_ON_HULL:
+    UNIT_PARTS.remove("Prop_strut")
 if os.path.exists(os.path.join(OUT, "Prop_unit-bed.stl")):      # rev 22: one-piece prop units + one 3-part kit as fallback
-    PLATES.append(("Margaret 5 - one-piece propeller, strut, fallback kit (black, one spool)", UNIT_PARTS))
+    PLATES.append(("Margaret 5 - one-piece propeller%s, fallback kit (black, one spool)" % ("" if STRUT_ON_HULL else ", strut"),
+                   UNIT_PARTS))
 elif os.path.exists(os.path.join(OUT, "Prop_strut-bed.stl")):   # rev 21: prop_v7.py was run on this build
     PLATES.append(("Margaret 5 - propeller, strut, spinner (black, one spool)", PROP_PARTS))
 MAIN = {"Hull_upper": WHITE, "Hull_lower": BLUE, "Fin_cap": BLUE, "Ballast_cup": BLUE, "Rudder": BLUE, "Mast": WHITE,
@@ -67,6 +71,8 @@ COMPONENTS = {
     "Propeller_kit": ([("Propeller-bed", BLACK)], "bed", (114.0, 112.0)),
     "Prop_cap_kit": ([("Prop_cap-bed", BLACK)], "bed", (142.0, 112.0)),
 }
+if STRUT_ON_HULL:
+    COMPONENTS["Hull_lower"] = ([("Lower_blue_strut", BLUE)]+COMPONENTS["Hull_lower"][0][1:],)+COMPONENTS["Hull_lower"][1:]
 COMPONENTS.update(json.loads(os.environ.get("PLATE_OVERRIDE", "{}")))
 SEAM = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "hull_params_v7.json")))["seam"]
 

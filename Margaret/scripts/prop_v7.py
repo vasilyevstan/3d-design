@@ -167,6 +167,7 @@ def load_stl(path, name):
 
 
 hull_ob = load_stl(HULL_STL, "HullRef")
+lower_vol = stats(hull_ob)["vol_mm3"]
 bm = bmesh.new(); bm.from_mesh(hull_ob.data); hull_bvh = BVHTree.FromBMesh(bm); bm.free()
 
 
@@ -229,6 +230,11 @@ for j in range(n4):
 bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
 G.boolean(strut, link("Web", bm), "UNION")
 log("strut+web", stats(strut))
+# rev 25: the same strut printed as part of the blue lower hull: no pad, web and shaft sunk HULL_SINK into the
+# 1.2 mm bottom wall (a union only adds material, so the wall keeps its full thickness)
+HULL_SINK = 0.6
+hstrut = strut.copy(); hstrut.data = strut.data.copy(); hstrut.name = "Prop_strut_hull"
+bpy.context.scene.collection.objects.link(hstrut)
 # saddle pad under the plane, rounded plan ends
 pad_x1 = p0.x
 pad_x0 = -50.5
@@ -269,8 +275,14 @@ r = AX_BORE_R                                      # truncated teardrop roof, aw
 kite = [(0.0, 0.0), (0.7071*r, -0.7071*r), (0.214*r, -1.2*r), (-0.214*r, -1.2*r), (-0.7071*r, -0.7071*r)]
 G.boolean(bore, solid("BoreRoof", [[(yy, u, z) for yy, u in kite] for z in (0.3, AX_DEPTH)]), "UNION")
 bore.data.transform(Matrix.Translation(axis(BOSS_S0)) @ Matrix((Y, UP, A)).transposed().to_4x4())
+bore2 = bore.copy(); bore2.data = bore.data.copy(); bpy.context.scene.collection.objects.link(bore2)
 G.boolean(strut, bore, "DIFFERENCE")
 st_strut = stats(strut)
+hclip = solid("ClipHull", [[(x, -5.0, plane_z(x)-25), (x, 5.0, plane_z(x)-25), (x, 5.0, plane_z(x)+HULL_SINK),
+                             (x, -5.0, plane_z(x)+HULL_SINK)] for x in (-40.0, -80.0)])
+G.boolean(hstrut, hclip, "INTERSECT")
+G.boolean(hstrut, bore2, "DIFFERENCE")
+log("hull strut", stats(hstrut))
 log("strut", st_strut, "pad x %.2f .. %.2f" % (pad_x1, pad_x0))
 
 prop = place(propeller("Propeller"), 0.0)
@@ -320,6 +332,8 @@ for ang in (-35, -20, 20, 35):
 # strut must not poke into the hull shell deeper than its outer skin (it is glued on, not sunk in)
 inside = sum(1 for v in strut.data.vertices if v.co.z > hull_z(v.co.x, v.co.y)+0.01)
 clear["strut_vertices_above_hull_skin"] = inside
+clear["hull_strut_max_depth_into_wall_mm"] = round(max(v.co.z-hull_z(v.co.x, v.co.y) for v in hstrut.data.vertices
+                                                       if abs(v.co.y) < 1.3 and v.co.x < -40.5), 3)
 rad = max(math.hypot((v.co-F).dot(Y), (v.co-F).dot(UP)) for v in prop.data.vertices)
 clear["prop_diameter_mm"] = round(2*rad, 3)
 clear["cap_tip_x"] = round(min(v.co.x for v in cp.data.vertices), 3)
@@ -460,7 +474,11 @@ def weld(ob):                                          # float32 STL welds what 
     bm.to_mesh(ob.data); bm.free()
 
 
-PARTS = [strut, prop, cp]+([unit] if UNIT else [])
+# rev 25: lower hull with the strut printed on (plate 2 uses Lower_blue_strut.stl instead of Lower_blue.stl)
+hull2 = load_stl(HULL_STL, "Lower_blue_strut")
+hs2 = hstrut.copy(); hs2.data = hstrut.data.copy(); bpy.context.scene.collection.objects.link(hs2)
+G.boolean(hull2, hs2, "UNION")
+PARTS = [strut, prop, cp, hstrut, hull2]+([unit] if UNIT else [])
 for ob in PARTS:
     weld(ob)
 st_strut = stats(strut)
@@ -469,10 +487,11 @@ if UNIT:
     beds["Prop_unit"] = to_bed(unit, TU.inverted())
 for ob in PARTS:
     write_stl(ob, os.path.join(OUT, ob.name+".stl"))
-    write_stl(ob, os.path.join(OUT, ob.name+"-bed.stl"), beds[ob.name])
+    if ob.name in beds:
+        write_stl(ob, os.path.join(OUT, ob.name+"-bed.stl"), beds[ob.name])
 # print-orientation check: what touches the bed
 bed_check = {}
-for ob in PARTS:
+for ob in [o for o in PARTS if o.name in beds]:
     bm = bmesh.new(); bm.from_mesh(ob.data); bm.transform(beds[ob.name])
     area = sum(f.calc_area() for f in bm.faces if all(v.co.z < 0.02 for v in f.verts))
     bed_check[ob.name] = {"bed_area_mm2": round(area, 2), "height_mm": round(max(v.co.z for v in bm.verts), 2)}
@@ -488,7 +507,10 @@ info = {"colour": COLOUR, "hex": HEX, "shaft_angle_deg": math.degrees(ALPHA), "h
                   "saddle_plane": {"c": round(c, 4), "b": round(b, 5), "max_gap_to_hull": round(PLANE_GAP_MAX, 3)}},
         "axle": {"filament_d": 2*AX_R, "length": AXLE_L, "in_boss": AX_DEPTH,
                  "in_cap": round(AXLE_L-AX_DEPTH-2*GAP-HUB_L, 2), "end_play": 2*GAP},
-        "mesh": {"Prop_strut": st_strut, "Propeller": stats(prop), "Prop_cap": stats(cp)},
+        "mesh": {"Prop_strut": st_strut, "Propeller": stats(prop), "Prop_cap": stats(cp), "Prop_strut_hull": stats(hstrut),
+                 "Lower_blue_strut": stats(hull2)},
+        "strut_on_hull": {"sink_into_wall": HULL_SINK, "file": "Lower_blue_strut.stl",
+                          "volume_added_mm3": round(stats(hull2)["vol_mm3"]-lower_vol, 3)},
         "clearance": clear, "bed": bed_check}
 if UNIT:
     info["unit"] = {"hub_d": 2*U_HUB_R, "pin_d": 2*U_PIN_R, "bore_d": 2*U_BORE_R, "radial_gap": U_GAP,
@@ -501,7 +523,7 @@ if UNIT:
 json.dump(info, open(os.path.join(OUT, "prop.json"), "w"), indent=1)
 bad = [k for k, v in info["mesh"].items() if v["nonmanifold"] or not v["faces"]]
 for ob in PARTS:                                       # the gate plate_v7.py applies: re-import the written STLs
-    for suf in ("", "-bed"):
+    for suf in (("", "-bed") if ob.name in beds else ("",)):
         bpy.ops.wm.stl_import(filepath=os.path.join(OUT, ob.name+suf+".stl"))
         im = bpy.context.selected_objects[0]
         bm = bmesh.new(); bm.from_mesh(im.data); bmesh.ops.triangulate(bm, faces=list(bm.faces))
@@ -514,8 +536,8 @@ if bad:
 
 # ---------------------------------------------------------------- add to the boat scene
 if os.environ.get("PROP_BLEND", "1") == "1":
-    names = [o.name for o in (strut, prop, cp, axle)]+["Prop_unit"]
-    shown = ["Prop_strut", "Prop_unit"] if UNIT else names[:3]    # rev 22: the one-piece unit replaces prop + cap + axle
+    names = [o.name for o in (strut, prop, cp, axle)]+["Prop_unit", "Prop_strut_hull"]
+    shown = ["Prop_strut_hull", "Prop_unit"] if UNIT else names[:3]     # rev 25: the strut is part of the blue hull    # rev 22: the one-piece unit replaces prop + cap + axle
     blend = os.path.join(OUT, "Margaret.blend")
     bpy.ops.wm.open_mainfile(filepath=blend)
     for n in names:
@@ -525,10 +547,11 @@ if os.environ.get("PROP_BLEND", "1") == "1":
     for n in shown:
         bpy.ops.wm.stl_import(filepath=os.path.join(OUT, n+".stl"))
         ob = bpy.context.selected_objects[0]; ob.name = n; ob.data.name = n
-        ob["printable"] = True; ob["print_colour"] = COLOUR
+        col, hx = ("blue", "#15499D") if n == "Prop_strut_hull" else (COLOUR, HEX)
+        ob["printable"] = True; ob["print_colour"] = col
         c4 = tuple(((v/12.92) if v <= 0.04045 else ((v+0.055)/1.055)**2.4) for v in
-                   (int(HEX[i:i+2], 16)/255.0 for i in (1, 3, 5)))+(1.0,)
-        mat = bpy.data.materials.get("PLA %s %s" % (COLOUR, HEX)) or bpy.data.materials.new("PLA %s %s" % (COLOUR, HEX))
+                   (int(hx[i:i+2], 16)/255.0 for i in (1, 3, 5)))+(1.0,)
+        mat = bpy.data.materials.get("PLA %s %s" % (col, hx)) or bpy.data.materials.new("PLA %s %s" % (col, hx))
         mat.use_nodes = True
         bsdf = mat.node_tree.nodes.get("Principled BSDF")
         bsdf.inputs["Base Color"].default_value = c4; bsdf.inputs["Roughness"].default_value = 0.45

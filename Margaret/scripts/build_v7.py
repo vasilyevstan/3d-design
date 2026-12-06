@@ -358,6 +358,7 @@ def naca_fin(name, xfin, zroot=-12.3, ztip=-44.0, zend=None, ztop=None, hull=Non
 
 
 RUD_STOCK_R, RUD_STOCK_TOP = 1.0, 10.05
+RUD_JOURNAL_R, RUD_JOURNAL_TOP = 1.1, 9.3   # rev 25: D2.2 in the D2.5 bore (was D2.0, loose); D2.0 tip in the counterbore
 RUD_GAP = 0.7
 _HULL_BVH = []
 
@@ -375,7 +376,7 @@ def hull_bottom_z(x):
 
 RUD_C_ROOT, RUD_C_TIP, RUD_Z_HULL, RUD_TC = 12.0, 7.5, -5.0, 0.16
 RUD_HALF_T = 0.6               # blade is a 1.2 mm plate with faired NACA edges
-RUD_Y_OFF = RUD_HALF_T-RUD_STOCK_R  # blade face flush with the stock's print face
+RUD_Y_OFF = RUD_HALF_T-RUD_JOURNAL_R  # blade face flush with the stock's print face
 
 
 def naca_rudder(name, xrud):
@@ -411,7 +412,8 @@ def naca_rudder(name, xrud):
     for v in blade.data.vertices:
         v.co.y += RUD_Y_OFF
     zc = hull_bottom_z(xrud)-RUD_GAP
-    G.boolean(blade, lathe("RudderStock", xrud, 0, [(0.35, zc-3.2), (RUD_STOCK_R, zc-1.8), (RUD_STOCK_R, RUD_STOCK_TOP-0.25),
+    G.boolean(blade, lathe("RudderStock", xrud, 0, [(0.35, zc-3.2), (RUD_JOURNAL_R, zc-1.8), (RUD_JOURNAL_R, RUD_JOURNAL_TOP),
+                                                    (RUD_STOCK_R, RUD_JOURNAL_TOP+0.2), (RUD_STOCK_R, RUD_STOCK_TOP-0.25),
                                                     (RUD_STOCK_R-0.25, RUD_STOCK_TOP)], 32), "UNION")
     G.boolean(blade, rbox("TrimSlot", xrud-1.5, xrud+1.5, -0.25, 0.25, RUD_STOCK_TOP-0.55, RUD_STOCK_TOP+1, 0.05), "DIFFERENCE")
     return blade

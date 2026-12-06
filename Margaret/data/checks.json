@@ -3,9 +3,9 @@
   "blade_min_gap_mm": 0.679,
   "nearest_part": "Lower_blue",
   "at": [
-   -74.59,
-   -0.0,
-   -4.35
+   -74.8,
+   0.01,
+   -4.3
   ],
   "triangle_overlaps": {}
  },
