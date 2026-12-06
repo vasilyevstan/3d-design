@@ -10,7 +10,7 @@ sc = bpy.context.scene
 for ob in list(bpy.data.objects):
     bpy.data.objects.remove(ob, do_unlink=True)
 obs = []
-for name, rgb in (("Display_sail", (0.93, 0.92, 0.88, 1)), ("Display_sail_ink", (0.08, 0.16, 0.26, 1))):
+for name, rgb in (("Display_sail", (0.93, 0.92, 0.88, 1)), ("Display_sail_ink", (0.10, 0.10, 0.10, 1))):
     bpy.ops.wm.stl_import(filepath=os.path.join(SD, name + ".stl"))
     ob = bpy.context.selected_objects[0]; ob.name = name
     m = bpy.data.materials.new(name); m.diffuse_color = rgb

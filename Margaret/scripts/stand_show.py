@@ -24,7 +24,7 @@ for uc in list(st.users_collection):
     uc.objects.unlink(st)
 col.objects.link(st)
 ink = bpy.data.objects["Upper_ink"].active_material
-st.data.materials.clear(); st.data.materials.append(ink)
+st.data.materials.clear(); st.data.materials.append(bpy.data.objects["Upper_white"].active_material)   # rev 27: white stand
 for p in st.data.polygons:
     p.use_smooth = False
 _sj = os.path.join(SD, "stand.json")
@@ -65,7 +65,7 @@ if os.environ.get("SAIL_DIR"):
         si.data.materials.clear(); si.data.materials.append(ink)
         for p in si.data.polygons:
             p.use_smooth = False
-        si.color = (0.06, 0.12, 0.28, 1.0)
+        si.color = (0.10, 0.10, 0.10, 1.0)
     scol.hide_render = True                      # off in the boat views; the paper sail is the sailing default
 camcol = bpy.data.collections.get("Cameras")
 

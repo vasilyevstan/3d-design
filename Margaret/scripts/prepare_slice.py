@@ -22,7 +22,7 @@ p.update(wall_generator="arachne",wall_loops="2",sparse_infill_density="7%",enab
 n=len(json.loads((w/"plate.json").read_text())["plates"]) if (w/"plate.json").exists() else 1
 p.update(wipe_tower_x=["216"]*n,wipe_tower_y=["24"]*n)
 for n,d in [("machine",m),("process",p)]: (w/(n+".json")).write_text(json.dumps(d))
-# rev 21: filament 5 black for the propeller plate (remap to the navy spool at send time if there is no black)
-for i,col in enumerate(["#F6F5EE","#15499D","#173347","#BF8A54","#1E1E1E"],1):
+# rev 27: four filaments (AMS limit): 1 white, 2 blue, 3 black (was navy; the propeller plate uses it too), 4 teak
+for i,col in enumerate(["#F6F5EE","#15499D","#1E1E1E","#BF8A54"],1):
     d=dict(f,filament_colour=[col],default_filament_colour=[col],filament_settings_id=[f["name"]])
     (w/f"f{i}.json").write_text(json.dumps(d))

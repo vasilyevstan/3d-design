@@ -1,10 +1,10 @@
-"""Optional printed DISPLAY mainsail for Margaret (white + navy PLA, flat on the bed, one-sided relief).
+"""Optional printed DISPLAY mainsail for Margaret (white + black PLA, flat on the bed, one-sided relief).
 Same outline as the full paper sail; the head is a 3 mm eye block that drops over the starboard masthead pin, tack and
 clew tie to the boom.  Display only: it weighs ~10x the
 paper sail and sits high, so sail on the water with the paper sails.
 Markings (sail_marks.py, same as the paper PDF): sail number "MGT 43" on both faces, staggered (starboard higher), each
-reading correctly from its own side - port set as a first-layer navy inlay in the bed face, starboard set as a one-layer
-navy relief; a full-thickness navy wave insignia near the head; two reef rows (white relief cringle and reef-point patches).
+reading correctly from its own side - port set as a first-layer black inlay in the bed face, starboard set as a one-layer
+black relief; a full-thickness black wave insignia near the head; two reef rows (white relief cringle and reef-point patches).
 Run: MARGARET_OUT=<v7 build dir> SAIL_OUT=<dir> blender -b --factory-startup -P display_sail.py
 Writes Display_sail.stl + Display_sail_ink.stl (assembled boat coordinates, mm), Display_sail-bed.stl +
 Display_sail_ink-bed.stl (flat, relief up, with three 0.2 mm mouse ears at head, tack and clew that keep the thin corners
@@ -196,7 +196,7 @@ for k, f in enumerate((0.2, 0.4, 0.6, 0.8)):
     battens.append((q, blen))
     ob = clipped("batten%d" % k, strip((q[0]-di[0]*0.5, q[1]-di[1]*0.5), di, blen, BATTEN_W), Y1+e, Y1-BATTEN)
     boolean(r1, ob, "UNION")
-# ---- navy markings ----
+# ---- black markings ----
 FONT = bpy.data.fonts.load(FONT_PATH)
 
 
@@ -279,7 +279,7 @@ boolean(r1, line_patch(NS, NUM_PATCH, Y1+2*e, Y1-BATTEN-e), "DIFFERENCE")
 boolean(r1, number_set(NS, Y1+2*e, Y1-RELIEF-e, "cut_s"), "DIFFERENCE")
 boolean(sail, r1, "UNION")
 boolean(sail, yprism("head_block", HEAD_BLOCK[::-1], Y0, EYE_Y1), "UNION")
-# insignia: navy right through the cloth (and any relief over it); port number: navy first layer of the bed face
+# insignia: black right through the cloth (and any relief over it); port number: black first layer of the bed face
 boolean(sail, merged("cut_i", [prism("band", b, Y0+0.1, Y1-BATTEN-0.1) for b in BANDS]), "DIFFERENCE")
 boolean(sail, number_set(NP, Y0+0.1, Y0-INK, "cut_p"), "DIFFERENCE")
 ink = merged("Display_sail_ink", [number_set(NP, Y0, Y0-INK, "port"), number_set(NS, Y1, Y1-RELIEF, "stbd")]
@@ -371,9 +371,9 @@ rep = {"nonmanifold_edges": nonman, "volume_cm3": round((vol+vol_ink)/1000, 3), 
        "luff_mm": round(L, 2), "foot_mm": round(F, 2), "thickness_mm": T, "relief_mm": RELIEF, "batten_relief_mm": BATTEN,
        "relief_face": "starboard", "seams": len(parts), "seam_free_margin_round_starboard_number_mm": NUM_PATCH, "battens": [round(b, 1) for _, b in battens],
        "markings": {"font": os.path.basename(FONT_PATH), "code": MK["code"], "number": MK["number"],
-                    "port": dict(mark(NP), layer="navy inlay, first 0.2 mm layer of the bed face"),
-                    "starboard": dict(mark(NS), layer="navy relief, one 0.16 mm layer on the relief face"),
-                    "insignia": {"type": "two symmetric waves, navy through the full thickness",
+                    "port": dict(mark(NP), layer="black inlay, first 0.2 mm layer of the bed face"),
+                    "starboard": dict(mark(NS), layer="black relief, one 0.16 mm layer on the relief face"),
+                    "insignia": {"type": "two symmetric waves, black through the full thickness",
                                  "u_mm": round(MK["insignia"]["uc"], 1), "v_mm": round(MK["insignia"]["vc"], 1),
                                  "w_mm": round(MK["insignia"]["w"], 2), "h_mm": round(MK["insignia"]["h"], 2)},
                     "reefs": [{"v_mm": round(r["v"], 1), "points": len(r["points"]), "patch_r_mm": r["patch_r"]}
@@ -393,4 +393,4 @@ if max(CLASH.values()) > 1e-3:
 if nonman:
     raise RuntimeError("display sail non-manifold")
 if OVERLAP > 1e-3 or vol_ink < 10.0:
-    raise RuntimeError("navy markings: overlap %.4f mm3, volume %.2f mm3" % (OVERLAP, vol_ink))
+    raise RuntimeError("black markings: overlap %.4f mm3, volume %.2f mm3" % (OVERLAP, vol_ink))

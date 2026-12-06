@@ -1641,3 +1641,86 @@ Owner: "the upper body of the boat the deck seems thin and fragile check it and 
 - Opus: no lower-hull change was the right call.
 
 Upgrade: reprint plate 1 only.
+
+## Step 27 — seam ring, Windex, furler head, four colours (v7v)
+
+Owner, in four messages:
+- "can we think of the wind directors on top of the mast? I also wonder how the head sail will connect nicely to the mast on the top"
+- "we need to have 4 colors max in the model, so replace the dark dark blue with black, the stand is white"
+- "from experience it is very hard to align and glue together the bottom and the upper part of the boat, does not align correctly even if I put pieces of filament into the holes and apply glue on whole surface, there should be some guides that allow the bottom and the upper part to come together only in a single setting"
+- "if you change the thickness of walls - do not change the overall dimensions"
+
+**Round 1** (`review27/BRIEF.md`):
+- **T1, seam ring** replacing the 4 lugs. Proposal: a thin ring glued inside the hull across the seam, located in a groove in both halves. It is pointed forward and square aft, so it fits only one way round.
+- **T2, Windex** on the tall furler pin.
+- **T3, furler head:** a rounder swivel head with the eye height unchanged.
+- **T4, colours:** navy becomes black and the stand becomes white.
+
+| | Round-1 position |
+|---|---|
+| GPT | T1–T3 GO-with-changes, T4 GO. Keep 0.15 mm per side; dry-fit before glue; a skin of at least 0.95 mm at the groove; re-check the ballast (it estimated about 51 balls, below the 55 gate). Windex skirt below the short pin tip; drop the reference tabs. Keep the Ø1.8 teardrop eye at z 242.0–244.4. |
+| Opus | T1–T2 GO-with-changes, T3–T4 GO. A two-walled groove in the upper; ring 3.0 mm tall at 0.15 mm per side; gates of 55 balls and AVS ≥ 120°. Windex hub OD 3.4, its bottom at least 0.3 above the short pin. |
+| Grok | GO-with-changes. 0.20 mm on the long walls; keep the ring off plate 1 (warp); Windex bore 1.9 with a flat starboard face; furler link at least 1.2 × 1.6; AVS ≥ 120°. |
+
+Decided:
+- **T1:** a ring 0.84 × 3.0 mm, 0.15 mm per side on the faces and top. The groove is **one-sided** (outer face only) in both halves, so the ring can flex and forgives shrinkage; this answers Grok's binding concern. It is white and goes on plate 1, standing on its edge with a 4 mm brim.
+- **T2:** hub OD 3.5, bore 1.8, resting on the pin tip 0.3 mm above the short pin.
+- **T3:** as proposed.
+- **T4:** as proposed.
+
+**Implementation (v7v).**
+- **Seam ring:**
+  - It runs z 0.8–3.8 (1.3 mm into each half across the 2.5 mm seam) and x −73…+77. The transverse ends are backed by 0.85 mm ribs in both halves.
+  - Lower half: a vertical socket face at a skin of 0.85 mm and a 45° seat cone 0.7 deep, which needs no support. Upper half: an open 1.6 mm step; the seam land stops the halves.
+  - The 4 lugs, their bosses and their support blockers are gone.
+- **Windex:** black, three copies on plate 5 (0.05 g each), printed upside down.
+- **Furler head:** a slim swivel link and a round eye ring on the same pin, at the same eye height.
+- **Colours:** AMS 1 white `#F6F5EE`, 2 blue `#15499D`, 3 black `#1E1E1E`, 4 teak `#BF8A54`. This covers the model, the display-sail marks, the paper PDF, the renders, the sheets and both 3MFs. The stand is re-sliced white and the sled black.
+
+**Bugs found on the way.**
+1. **Non-manifold edge:** the upper fill's 45° chamfer passed exactly through the top edge of the socket cut at z 4.1. The chamfer now starts 0.05 mm above it.
+2. **Brim counted as mass:** the ring's brim was being counted as onboard mass; it is now excluded.
+3. **Support ledge on plate 2:** a support ledge grew under the lower seat (v7u had a long support at plate x 41–63). It was fixed by extending the seat cone; one two-layer, 9 mm strip remains in the open seam face (`review27/diag/p2_zoom.png`).
+4. **Coachroof crown (an older bug):** over x −35…+27 the crown was 1.6–2.0 mm thick instead of 1.12, because the window backing solid `WinThick` ran the full beam.
+   - It was found when the first v7v failed the gates: 50 balls, GM 11.8.
+   - Fix: the cavity roof follows DECK (1.12 mm), and a central strip is cut out of `WinThick`, so the glazing backing is unchanged.
+   - Probes read 1.12–1.16 mm; the upper loses 0.61 cm³ (0.75 g at z 22).
+
+**Checks.**
+- The ring intersects no part (0.000 mm³); face and top gaps are 0.150 mm; seat contact is 0.
+- **Outer skin against v7u:** at most 0.0015 mm over 11,776 rays (owner's item 4: the overall dimensions are unchanged). The skin beside the sockets is at least 0.937 mm (gate 0.85).
+- **Windex:** clears everything by 0.513 mm as it sweeps round; its centre of mass is 0.007 mm off the pin.
+- **Furler:** the full fit path has zero overlap.
+- **3MF:** declares exactly four PLA filaments; all five plates sliced.
+
+**Results (sliced G-code masses).**
+
+| | v7u | v7v | Gate |
+|---|---:|---:|---|
+| Onboard PLA | 52.66 g | 53.30 g | |
+| Upper / lower / ring | 28.14 / 15.99 / – | 27.99 / 15.64 / 1.09 g | |
+| Lead to the waterline | 59 balls (9.4 g) | 55 balls (8.8 g) | ≥ 55 |
+| GM (small angle) | 13.19 mm | 12.61 mm | ≥ 12 |
+| AVS | 123.1° | 121.2° | ≥ 120° |
+| GZ 10 / 20 / 30° (hydro) | 2.24 / 4.09 / 5.44 mm | 2.14 / 3.89 / 5.15 mm | |
+| Trim, bow-down | 0.13° | 0.17° | |
+| Cockpit floods at | 130.4° | 131.1° | |
+| Heel at 3 m/s, full / start sail | 34.0 / 11.8° | 35.2 / 12.3° | |
+| Plate times 1 / 2 / 3 / 4 / 5 | 7h11 / 2h49 / 53m / 1h45 / 10m | 7h13 / 2h48 / 52m / 1h18 / 11m | |
+
+- **Stand:** STL unchanged. Tipping is at least 25.0° in every case; the neck SF is 16.9 static.
+- **Sled:** the furler stop rib moved 0.09 mm for the new head; everything else is unchanged; 21.6 g black.
+
+**Round 2** (`review27/BRIEF2.md`): GPT, Opus and Grok accept T2, T3, the crown fix and T4.
+- **GPT, T4 (FIX):** the downloadable 3MF still had five slots with navy. That was the v7u file not yet replaced; the v7v 3MF was verified as four slots, with the ring and three Windexes, before it was copied.
+- **GPT, T1 (FIX the instructions, not the geometry):** say "one way round, within 0.15 mm", not "one position"; align the boot stripe, then tape and recheck it; remove the 9 mm support strip before the dry fit. All adopted.
+- **Grok, T1:** ACCEPT. A 3.0 mm brimmed ring on plate 1 is not the warp case it feared.
+- **Opus, T1:** first FIX — add 6 inner keepers to the upper half, because a loose ring's 150 mm legs give way under well below 1 N.
+  - Defended: the ring is epoxied into the lower half and set before the upper goes on. It is then a lip fused to the lower wall all round, so the halves have ±0.15 mm of play in every direction.
+  - Keepers would add only a pull-in against outward splay, which the tape already does. They would also bring back the two-sided capture that Grok called a binding risk, and would cost a full re-run of the chain.
+  - **Opus accepted** (bond about 100 N per side even at 1 MPa, against a few newtons of hand force), on one condition, adopted in the README: a continuous film of epoxy along the ring's whole outer face, not spots.
+
+**Upgrade.**
+- The ring needs sockets in both halves, so v7v halves do not mate with older ones: reprint plates 1 and 2.
+- Already-glued boats keep their hull. The Windex (plate 5) and the new furler (plate 3) fit any v7s+ mast.
+- The colour change needs no reprint.

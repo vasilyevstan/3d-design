@@ -457,7 +457,7 @@ STUB_R, STUB_L, AXLE_BORE_R = 0.8, 2.3, 0.95
 
 
 def helm_wheel(name, cx, cy, cz):
-    """Navy rim + white six-spoke hub (axle along X); flat aft face prints face-down."""
+    """Black rim + white six-spoke hub (axle along X); flat aft face prints face-down."""
     h = WHEEL_T/2
     rim_prof = [(-0.48, -h), (0.48, -h), (0.48, 0.15), (0.32, 0.45), (0.0, h),
                 (-0.32, 0.45), (-0.48, 0.15)]
@@ -518,7 +518,7 @@ def cleat(name, x, y, z, g=0.0, a=0.0):
     +-0.75 up to 0.88 (a visible waist) and horns whose undersides rise at 45 deg to 0.3-0.5 mm tips, so there is
     daylight under each horn and no
     supports when the upper hull prints deck-up. Sits on a 3.0 x 1.6 x 0.32 flange buried 0.25 mm. `g` grows the
-    whole fitting (the navy ink tool copy, as for the anchor). Rev 17: `a` yaws the cleat (deg, +ccw from above) about
+    whole fitting (the black ink tool copy, as for the anchor). Rev 17: `a` yaws the cleat (deg, +ccw from above) about
     its centre so it lies parallel to the local toe rail."""
     prof = [(-0.75, -0.25), (0.75, -0.25), (0.75, 0.88), (1.95, 2.08), (2.1, 2.20), (2.1, 2.50), (1.8, 2.68),
             (0.6, 2.72), (-0.6, 2.72), (-1.8, 2.68), (-2.1, 2.50), (-2.1, 2.20), (-1.95, 2.08), (-0.75, 0.88)]
@@ -687,11 +687,11 @@ def cr_w(x):
     return pc(WP, x)
 
 
-def cr_profile(x, d, zb_drop):
+def cr_profile(x, d, zb_drop, d_roof=None):
     w0 = cr_w(x); w = w0-d
     zde = deck_z(x, w0)
     raked = CR_ZA+(x-CR_XA)*CR_RAKE
-    rtd = smin(pc(RT, x)-d, raked-d*math.sqrt(1+CR_RAKE**2), 1.4)
+    rtd = smin(pc(RT, x)-(d if d_roof is None else d_roof), raked-d*math.sqrt(1+CR_RAKE**2), 1.4)
     W = max(w, 0.5)
     z = rtd-CRC
     for _ in range(50):
@@ -726,12 +726,12 @@ def cr_stations(x0, x1):
     return xs
 
 
-def coachroof(name, d, zb_drop, x0=None, x1=None):
+def coachroof(name, d, zb_drop, x0=None, x1=None, d_roof=None):
     x0 = CR_XA if x0 is None else x0
     x1 = CR_XF if x1 is None else x1
     rings = []
     for x in cr_stations(x0, x1):
-        prof, _ = cr_profile(x, d, zb_drop)
+        prof, _ = cr_profile(x, d, zb_drop, d_roof)
         rings.append([(x, y, z) for y, z in prof])
     return rings_solid(name, rings)
 
@@ -959,10 +959,10 @@ G.boolean(bow, rod_y("BowRoller", ROLLER[0], -1.3, 1.3, ROLLER[1], ROLLER[2], 28
 G.boolean(bow, pad("AnchorChock", 92.75, 93.85, -0.4, 0.4, ZB+0.3, ZB+0.75, 0.2, 0.1), "UNION")
 add.append(bow)
 
-# stowed delta anchor, a separate-looking navy object: 1.0 mm shank over the roller between the cheeks (0.65 mm
+# stowed delta anchor, a separate-looking black object: 1.0 mm shank over the roller between the cheeks (0.65 mm
 # daylight each side), resting only on the roller (saddle) and, via its D-ring shackle, on a white deck chock;
 # 0.9 mm air under the shank. The fluke hangs ahead of the 45-degree chin with a shadow gap and touches the stem
-# only with its toe pad (which starts its print); the navy crown stands ~1.5 mm proud of the cheeks.
+# only with its toe pad (which starts its print); the black crown stands ~1.5 mm proud of the cheeks.
 from mathutils.bvhtree import BVHTree
 _bvh = BVHTree.FromPolygons([v.co.copy() for v in outer.data.vertices], [tuple(p.vertices) for p in outer.data.polygons])
 
@@ -1176,8 +1176,8 @@ G.boolean(outer, lathe("RudCounterbore", X_RUD, 0, [(1.6, SOLE_Z-0.7), (1.6, 30.
 for s in (1, -1):
     G.boolean(outer, binnacle("Binnacle%d" % s, BINNACLE_AFT, s*WHEEL_Y, 10.25), "UNION")
 
-# rev 11 railings: two flat-printed navy fences (pulpit + stanchions + lifelines + pushpit side) and two flat
-# transom returns. Each post ends in a tab that drops into a pocket in a navy base pad just inside the toe rail.
+# rev 11 railings: two flat-printed black fences (pulpit + stanchions + lifelines + pushpit side) and two flat
+# transom returns. Each post ends in a tab that drops into a pocket in a black base pad just inside the toe rail.
 # Pads are added after the cockpit cuts (the return's inner leg stands on the helm seat).
 RAILINGS = False                               # rev 12: removed (user: "the railing are terrible"); a 0.4 mm
                                                # nozzle cannot print 1:66 stanchions/wire, so none at all
@@ -1308,7 +1308,9 @@ def deck_slab(name, drop, x0, x1, N=160, k=81):
 if DECK > 0.8:   # rev 26: thicker deck, ceiling lowered under the flat deck only (the coachroof cavity is added after)
     bool_many(cav, [deck_slab("DeckSlab", DECK, P["x_aft"]-2.0, 82.0)], "DIFFERENCE")
     stats(cav); log("cav after deck slab", DECK)
-bool_many(cav, [coachroof("CR_cav", 0.9, 7.0, -42.0, 39.0)], "UNION")
+# rev 27: roof 1.12 like the deck (sides stay 0.9). Before, the window backing below (1.6 deep, extruded across the
+# full beam) also lowered the crown to 1.6 over x -35..27: 1.1 g of PLA 22 mm above the waterline.
+bool_many(cav, [coachroof("CR_cav", 0.9, 7.0, -42.0, 39.0, d_roof=DECK)], "UNION")
 keep = [rbox("dV%d" % i, x0-0.9, x1+0.9, -hw-0.9, hw+0.9, z0-SOLE, 80, r+0.9) for i, (x0, x1, hw, z0, r) in enumerate(VOIDS)]
 keep.append(rbox("PlatformKeep", -110.0, PLAT_XF+0.9, -45.0, 45.0, PLAT_Z-1.0, 80, 1.0)); rake(keep[-1])
 for s in (1, -1):
@@ -1321,17 +1323,115 @@ for cx_, cy_, cz_, ctop_ in CHAINPLATES:           # solid bosses under the chai
 keep.append(rbox("KeelBox", X_FIN-10.4, X_FIN+10.4, -3.0, 3.0, -30, -5.6, 1.0))
 keep.append(lathe("RudTube", X_RUD, 0, [(2.2, -30), (2.2, 9.5)]))           # 0.95 mm wall round the r1.25 bore
 keep += RAIL_KEEP
-LUGS = []
-for lx in (52.0, -46.0):
-    yi = y_at_z(lx, SEAM, WALL+0.85)
-    zz = [SEAM-3.5+0.25*k for k in range(29)]
-    yh = min(yi-1.9, min(y_at_z(lx, z) for z in zz)-1.075-0.9)
-    marg = min(y_at_z(lx, z)-(yh+1.075) for z in zz)
-    log("lug x", lx, "inner y", round(yi, 2), "hole y", round(yh, 2), "min outer margin", round(marg, 2))
-    for s in (1, -1):
-        LUGS.append((lx, s*yh))
-        keep.append(rbox("Lug", lx-1.9, lx+1.9, min(s*(yh-2.1), s*(yi+0.6)), max(s*(yh-2.1), s*(yi+0.6)), SEAM-3.8, SEAM+3.8, 0.8))
-keep += window_solids("WinThick", -0.3, 1.6, 0.8)
+
+# rev 27: seam key ring instead of the four lug holes. One closed vertical band (white, printed standing) is glued
+# into a step socket in the lower half, where it sits on a 45-degree seat; the upper half drops over its top 1.3 mm.
+# The socket face S is the hull section at the seat level inset by RING_SKIN (normal to the skin, so the outer
+# skin is never thinner than 0.85 there); walls are only thickened inwards to S, the outer skin is untouched.
+RING_T, RING_H, RING_CLR, RING_CH = 0.84, 3.0, 0.15, 0.25    # band, height, clearance per side, edge chamfers
+RING_DL, RING_DU, RING_SEAT, RING_SKIN = 1.3, 1.6, 0.7, 0.85  # lower step to the seat, upper step, seat depth, skin
+RING_RIB, RING_RC = 0.85, 2.0                                 # transverse end ribs, plan corner radius of S
+_XC_EST = 3.160                                               # pre-scale X_CENTER of v7u (asserted after scaling)
+RING_XF = (-73.0, 77.0)                                       # final x of the ring's aft / forward outer faces
+RING_ZB = SEAM-RING_DL                                        # seat top (socket face ends, 45-degree cone starts)
+RING_Z0 = RING_ZB-RING_CLR-RING_CH                            # ring bottom when centred on the cone
+RING_Z1 = RING_Z0+RING_H
+
+
+def _off(poly, d):
+    """Vertex-normal offset of a closed CCW polygon (+d outwards); keeps the vertex count."""
+    n = len(poly); out = []
+    for i in range(n):
+        (x0, y0), (x1, y1), (x2, y2) = poly[i-1], poly[i], poly[(i+1) % n]
+        a = (y1-y0, -(x1-x0)); b = (y2-y1, -(x2-x1))
+        la, lb = math.hypot(*a), math.hypot(*b)
+        a = (a[0]/la, a[1]/la); b = (b[0]/lb, b[1]/lb)
+        m = (a[0]+b[0], a[1]+b[1]); lm = math.hypot(*m)
+        m = (m[0]/lm, m[1]/lm); k = d/max(m[0]*a[0]+m[1]*a[1], 0.3)
+        out.append((x1+k*m[0], y1+k*m[1]))
+    return out
+
+
+def _ring_socket_poly():
+    """Socket face S in (u = SX_EST*x, y), CCW, corners rounded to RING_RC."""
+    u0, u1 = RING_XF[0]-RING_CLR, RING_XF[1]+RING_CLR
+    xs = [(u0+(u1-u0)*k/120)/SX_EST+_XC_EST for k in range(121)]
+    yo = [y_at_z(x, RING_ZB) for x in xs]
+    yi = [y_at_z(x, RING_ZB, RING_SKIN) for x in xs]
+    ys = []
+    for k, x in enumerate(xs):
+        j0, j1 = max(k-1, 0), min(k+1, 120)
+        slope = (yo[j1]-yo[j0])/((xs[j1]-xs[j0])*SX_EST)
+        ys.append(yo[k]-(yo[k]-yi[k])*math.sqrt(1+slope*slope))
+    us = [(x-_XC_EST)*SX_EST for x in xs]
+    sharp = [(u, -y) for u, y in zip(us, ys)]+[(u, y) for u, y in reversed(list(zip(us, ys)))]
+    n = len(sharp)
+    corners = {0: None, 120: None, 121: None, n-1: None}   # the four transverse-end corners (CCW polygon)
+    for i in corners:                                       # analytic fillet: tangent points on both edges + arc
+        P, A, B = sharp[i], sharp[i-1], sharp[(i+1) % n]
+        te = ((A[0]-P[0])/math.dist(A, P), (A[1]-P[1])/math.dist(A, P))
+        ts = ((B[0]-P[0])/math.dist(B, P), (B[1]-P[1])/math.dist(B, P))
+        th = math.acos(max(-1.0, min(1.0, te[0]*ts[0]+te[1]*ts[1])))
+        t = RING_RC/math.tan(th/2)
+        bis = (te[0]+ts[0], te[1]+ts[1]); lb = math.hypot(*bis); bis = (bis[0]/lb, bis[1]/lb)
+        c = (P[0]+bis[0]*RING_RC/math.sin(th/2), P[1]+bis[1]*RING_RC/math.sin(th/2))
+        a1 = math.atan2(P[1]+te[1]*t-c[1], P[0]+te[0]*t-c[0]); a2 = math.atan2(P[1]+ts[1]*t-c[1], P[0]+ts[0]*t-c[0])
+        da = (a2-a1+math.pi) % (2*math.pi)-math.pi
+        corners[i] = (t, [(c[0]+RING_RC*math.cos(a1+da*k/10), c[1]+RING_RC*math.sin(a1+da*k/10)) for k in range(11)])
+    pts = []
+    for i, p in enumerate(sharp):
+        if i in corners:
+            pts += corners[i][1]
+        elif all(math.dist(p, sharp[j]) > corners[j][0]+0.3 for j in corners):
+            pts.append(p)
+    area = sum(pts[i-1][0]*pts[i][1]-pts[i][0]*pts[i-1][1] for i in range(len(pts)))/2
+    assert area > 0, "socket face must be CCW"
+    for i in range(len(pts)):                               # no reversed edge anywhere (would make the lofts self-cross)
+        e0 = (pts[i][0]-pts[i-1][0], pts[i][1]-pts[i-1][1]); e1 = (pts[(i+1) % len(pts)][0]-pts[i][0], pts[(i+1) % len(pts)][1]-pts[i][1])
+        assert e0[0]*e1[0]+e0[1]*e1[1] > -1e-9, ("reversed edge in socket face at", pts[i])
+    return pts
+
+
+RING_S = _ring_socket_poly()
+log("seam ring: socket face", len(RING_S), "pts, x", round(min(p[0] for p in RING_S), 2), round(max(p[0] for p in RING_S), 2),
+    "half-breadth", round(max(p[1] for p in RING_S), 2))
+
+
+def ring_loft(name, prof):
+    """Lofted closed solid: prof = [(z, offset of S)], S offset per ring, u converted back to pre-scale x."""
+    rings = [[(u/SX_EST+_XC_EST, y, z) for u, y in _off(RING_S, d)] for z, d in prof]
+    return rings_solid(name, rings)
+
+
+def ring_tube(name, prof):
+    """Closed tube: prof = cyclic [(z, offset)] going round the band section (no caps)."""
+    bm = bmesh.new()
+    R = [[bm.verts.new((u/SX_EST+_XC_EST, y, z)) for u, y in _off(RING_S, d)] for z, d in prof]
+    for r0, r1 in zip(R, R[1:]+R[:1]):
+        L = len(r0)
+        for j in range(L):
+            bm.faces.new((r0[j], r0[(j+1) % L], r1[(j+1) % L], r1[j]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    return link(name, bm)
+
+
+_rx0 = (RING_XF[0]-RING_CLR-RING_RIB)/SX_EST+_XC_EST
+_rx1 = (RING_XF[1]+RING_CLR+RING_RIB)/SX_EST+_XC_EST
+# the fill reaches 0.05 inside the socket face and stops 0.05 short of the cut's floor and roof, so no fill face
+# coincides with a cut face (coplanar faces left non-manifold edges after the exact boolean); the chamfer starts
+# 0.05 above the cut's roof: started at the roof's own edge it shared that edge with the cut (11 non-manifold edges)
+# above the upper's socket the fill ends in a 45-degree chamfer (the upper prints seam-down: a flat top would be an
+# unsupported ledge 1.55 mm above the bed); it runs out inside the flaring wall within ~2 mm
+ring_fill = box_xy("RingFill", _rx0, _rx1, -60.0, 60.0, RING_ZB-RING_SEAT+0.05, SEAM+RING_DU+3.4)
+G.boolean(ring_fill, ring_loft("RingFillHole", [(RING_ZB-RING_SEAT-0.05, -RING_SEAT-0.1), (RING_ZB, -0.05),
+                                                (SEAM+RING_DU+0.05, -0.05), (SEAM+RING_DU+3.55, 3.45)]), "DIFFERENCE")
+keep.append(ring_fill)
+_wt = window_solids("WinThick", -0.3, 1.6, 0.8)     # side-wall glazing backing; the crown strip is clipped out
+_crown = [(x, cr_w(x)-6.5) for x in [-36.0+i*0.5 for i in range(129)]]
+for _i, _t in enumerate(_wt):
+    G.boolean(_t, prism("WinThickCrown%d" % _i, [(x, -y) for x, y in _crown]+[(x, y) for x, y in reversed(_crown)],
+                        "z", -10.0, 40.0), "DIFFERENCE")
+keep += _wt
 bool_many(cav, keep, "DIFFERENCE")
 stats(cav); log("cav selfx", len(selfx(cav)))
 
@@ -1351,8 +1451,13 @@ bores = [prism("MastBore", mast_section(MAST_D0, MAST_W0, MAST_CLR), "z", MAST_H
 for s in (1, -1):
     bores.append(prism_x("AxleBore%d" % s, [(s*WHEEL_Y+a, WHEEL_Z+b) for a, b in teardrop(0.0, 0.0, 1.0, 24)],
                          BINNACLE_AFT-0.5, BINNACLE_AFT+2.7))
-for lx, ly in LUGS:
-    bores.append(lathe("LugHole", lx, ly, [(1.075, SEAM-3.5), (1.075, SEAM-0.4), (1.475, SEAM), (1.075, SEAM+0.4), (1.075, SEAM+3.5)], 32))
+# the seat cone runs on at 45 degrees to 1 mm below the seat until it leaves the wall (the lower prints upside down: a
+# flat floor to the cut left a horizontal ledge in the wall that the slicer supported, right under the ring's seat)
+_ring_cut = ring_loft("RingSocket", [(RING_ZB-RING_SEAT-1.0, -RING_SEAT-1.0), (RING_ZB, 0.0), (SEAM-0.3, 0.0), (SEAM-0.01, 0.29),
+                                     (SEAM+0.01, 0.29), (SEAM+0.3, 0.0), (SEAM+RING_DU, 0.0)])
+G.boolean(_ring_cut, ring_loft("RingSocketIn", [(RING_ZB-RING_SEAT-2.0, -1.75), (RING_ZB-0.65, -1.75),
+                                                 (RING_ZB-0.35, -1.44), (SEAM+RING_DU+1.0, -1.44)]), "DIFFERENCE")
+bores.append(_ring_cut)                          # annulus: cut only the band's path, the tubes inside stay whole
 bores += window_solids("WinCut", -0.8, 0.95)
 for cx_, cy_, cz_, ctop_ in CHAINPLATES:
     bores.append(funnel("ChainPocket", cx_, cy_, CHAIN_SEAT, (2.2, 2.4), ctop_-CHAIN_DEPTH, ctop_))
@@ -1360,7 +1465,21 @@ _fa, _fy0, _fy1, _fd = FPOCKET
 bores += RAIL_BORES
 bores.append(axis_solid("FurlerPocket", [(-_fd, _fa, _fy0, _fy1), (-0.5, _fa, _fy0, _fy1),
                                          (0.3, _fa+0.3, _fy0-0.2, _fy1+0.2)]))
-bool_many(shell, bores, "DIFFERENCE")
+_v0 = stats(shell)["vol_cm3"]
+bores.remove(_ring_cut)
+G.boolean(shell, _ring_cut, "DIFFERENCE")
+_dv = _v0-stats(shell)["vol_cm3"]
+log("seam ring socket cut removed %.3f cm3" % _dv)
+if not 0.1 < _dv < 2.5:
+    raise SystemExit("RING SOCKET CUT FAILED: removed %.3f cm3" % _dv)
+for _b in bores:
+    _bn = _b.name
+    G.boolean(shell, _b, "DIFFERENCE")
+    _bm = bmesh.new(); _bm.from_mesh(shell.data)
+    _bad = [e for e in _bm.edges if not e.is_manifold]
+    if _bad:
+        log("NONMANIFOLD after bore", _bn, len(_bad), [tuple(round(c, 2) for c in e.verts[0].co) for e in _bad[:4]])
+    _bm.free()
 stats(shell)
 
 lower = dup(shell, "Lower")
@@ -1381,6 +1500,13 @@ for _o in (lb, lw, li, lower, upper):           # rev 17 gate: the exact solver 
 parts = {}
 bpy.data.objects.remove(lower)
 parts.update({"Lower_blue": lb, "Lower_white": lw, "Lower_ink": li})
+c_, t_ = RING_CH, RING_T
+# only the bottom outer edge is chamfered (it rests on the 45-degree seat); the square top prints on the bed with its
+# full 0.84 width (the upper's 0.3 mm mouth flare is the lead-in)
+seam_ring = ring_tube("Seam_ring", [(RING_Z0, -RING_CLR-c_), (RING_Z0+c_, -RING_CLR), (RING_Z1, -RING_CLR),
+                                    (RING_Z1, -RING_CLR-t_), (RING_Z0, -RING_CLR-t_)])
+stats(seam_ring)
+parts["Seam_ring"] = seam_ring
 
 log("ink zones")
 NAME_X, NAME_Z, NAME_SIZE = 70.0, 8.5, 4.2
@@ -1443,13 +1569,13 @@ for s_ in (1, -1):
     G.boolean(tool, rbox("Instrument%d" % s_, BINNACLE_AFT-0.3, BINNACLE_AFT+3.7, s_*WHEEL_Y-2.2, s_*WHEEL_Y+2.2,
                          WHEEL_Z+1.7, WHEEL_Z+4.0, 0.3), "UNION")
 G.boolean(tool, anchor("AnchorInk", 0.03), "UNION")
-for i, (x, y, a) in enumerate(CLEATS):           # rev 11: navy cleats read against the white deck and teak
+for i, (x, y, a) in enumerate(CLEATS):           # rev 11: black cleats read against the white deck and teak
     G.boolean(tool, cleat("CleatInk%d" % i, x, y, deck_z(x, y), 0.03, a), "UNION")
 bool_many(tool, RAIL_INK, "UNION")
 # repeat the name on the port (+y) upper transom face, reading left-to-right from astern, inlaid 0.8 mm.
 # Slicer coupons (coupon/): a 0.6 mm inlay of these 0.5-0.6 mm strokes is near-square in every layer, so Arachne's
 # medial axis collapses and most strokes vanish; 0.8 mm prints every layer. A white pad behind the name keeps a
-# continuous two-bead white skin, so no navy/white seam runs through this wall (it can wet when heeled).
+# continuous two-bead white skin, so no black/white seam runs through this wall (it can wet when heeled).
 TN_Y0, TN_Y1 = PASS_HW+0.9, Yc-CORNER_R-0.6
 TN_ZC = 0.5*(PLAT_Z+HELM_Z)+0.3
 cu = bpy.data.curves.new("TNameCurve", "FONT")
@@ -1768,7 +1894,7 @@ G.boolean(mast, rbox("Gooseneck", MAST_XA, MAST_XA+d43+0.8, -(w43/2+1.2), w43/2+
 G.boolean(mast, rbox("GooseCollar", MAST_XA, MAST_XA+d43+0.8, -(w43/2+1.2), w43/2+1.2, NECK_Z[1], NECK_Z[1]+COLLAR_H, 0.6),
           "UNION")
 spar_only = dup(mast, "SparOnly")
-# printed shroud frame (navy, part "Shrouds"): cap shrouds hounds -> spreader tips -> chainplate, lowers from below
+# printed shroud frame (black, part "Shrouds"): cap shrouds hounds -> spreader tips -> chainplate, lowers from below
 # the lower spreader root; a flat 0.6 mm frame on the mast's aft print face. Tabs at the feet drop into the
 # chainplate pockets; the mast heel bottoms in its socket while the tabs and feet keep clearance.
 SHR_T, SHR_W, FOOT_R, TIP_R = 0.6, 1.0, 1.0, 0.8
@@ -1822,7 +1948,7 @@ for s in (1, -1):
     else:
         G.boolean(shrouds, side, "UNION")
 G.boolean(shrouds, spar_only, "DIFFERENCE")
-# rev23 navy marks inlaid in the aft face (same 0.6 mm layers as the shroud frame): a home bar whose lower edge meets
+# rev23 black marks inlaid in the aft face (same 0.6 mm layers as the shroud frame): a home bar whose lower edge meets
 # the deck-collar top when the mast is fully seated, and three tape-wrap ticks for sailing with the paper main
 HOME_Z = (MAST_COLLAR_TOP, MAST_COLLAR_TOP+1.5)
 LUFF_TICKS = [75.0, 125.0, 190.0]
@@ -1842,7 +1968,7 @@ G.boolean(mast, _cut, "DIFFERENCE")
 mast.name = "Mast"; shrouds.name = "Shrouds"
 log("shroud feet", [(round(y, 2), round(z, 2)) for _, y, z in SHROUD_FEET], "chainplates", CHAINPLATES)
 
-# printed furled genoa on a furler (display only): white D-section body on the stay axis, navy drum + foot tab
+# printed furled genoa on a furler (display only): white D-section body on the stay axis, black drum + foot tab
 # that drops into the stemhead pocket, and a flat tang that drops into the masthead slot (rev18).
 
 
@@ -1891,7 +2017,39 @@ LEG_X = CAP_XF+HEAD_GAP
 arm = [(LEG_X, CAP_TOP-4.1), (HOOK_B[0]+1.1, CAP_TOP-4.1), (HOOK_B[0]+0.4, FEYE_Z[1]-0.5), (HOOK_B[0]-0.1, FEYE_Z[1]),
        (EYE_X[0]+0.6, FEYE_Z[1]), (EYE_X[0], FEYE_Z[1]-0.6), (EYE_X[0], FEYE_Z[0]+0.3), (EYE_X[0]+0.3, FEYE_Z[0]),
        (LEG_X-0.4, FEYE_Z[0]), (LEG_X, FEYE_Z[0]-0.4)]
-G.boolean(furler, prism("FurlerArm", arm, "y", FEYE_Y[0], FEYE_Y[1]), "UNION")
+
+
+def round_poly(pts, r, seg=6):
+    """Fillet every corner of a closed 2D polygon (radius clipped to 45 % of the shorter neighbouring edge)."""
+    out = []
+    n = len(pts)
+    for i in range(n):
+        A, P, B = pts[i-1], pts[i], pts[(i+1) % n]
+        la, lb = math.dist(A, P), math.dist(B, P)
+        u1 = ((A[0]-P[0])/la, (A[1]-P[1])/la); u2 = ((B[0]-P[0])/lb, (B[1]-P[1])/lb)
+        th = math.acos(max(-1.0, min(1.0, u1[0]*u2[0]+u1[1]*u2[1])))
+        if th > math.radians(175):
+            out.append(P); continue
+        t = min(r/math.tan(th/2), 0.45*min(la, lb)); rr = t*math.tan(th/2)
+        bis = (u1[0]+u2[0], u1[1]+u2[1]); lbis = math.hypot(*bis); bis = (bis[0]/lbis, bis[1]/lbis)
+        c = (P[0]+bis[0]*rr/math.sin(th/2), P[1]+bis[1]*rr/math.sin(th/2))
+        T1 = (P[0]+u1[0]*t, P[1]+u1[1]*t); T2 = (P[0]+u2[0]*t, P[1]+u2[1]*t)
+        a1 = math.atan2(T1[1]-c[1], T1[0]-c[0]); a2 = math.atan2(T2[1]-c[1], T2[0]-c[0])
+        da = (a2-a1+math.pi) % (2*math.pi)-math.pi
+        for k in range(seg+1):
+            a = a1+da*k/seg
+            out.append((c[0]+rr*math.cos(a), c[1]+rr*math.sin(a)))
+    return out
+
+
+# rev 27: the head was a 3.5 mm slab; now a slim rounded link (1.6 mm on the bed, >= 1.4 x 1.6 everywhere) into a
+# round-ended eye lug: same Ø1.8 teardrop bore, 0.8 walls / roof, same z 242.4-244.4, same bed face y = -0.6
+LINK_Y1 = FURL_Y0+1.6
+G.boolean(furler, prism("FurlerArm", round_poly(arm, 0.6), "y", FEYE_Y[0], LINK_Y1), "UNION")
+_ye = FEYE_Y[1]-EYE_R-EYE_WALL                  # centre of the lug's round end
+_lug = [(PIN_XC-EYE_R-EYE_WALL, FURL_Y0), (PIN_XC+EYE_R+EYE_WALL, FURL_Y0)] + \
+       [(PIN_XC+(EYE_R+EYE_WALL)*math.cos(math.pi*k/16), _ye+(EYE_R+EYE_WALL)*math.sin(math.pi*k/16)) for k in range(17)]
+G.boolean(furler, prism("FurlerLug", _lug, "z", FEYE_Z[0], FEYE_Z[1]), "UNION")
 
 
 def eye_drop(xc, yc, r, up, n=24):
@@ -1903,6 +2061,22 @@ def eye_drop(xc, yc, r, up, n=24):
 
 G.boolean(furler, prism("FurlerEye", eye_drop(PIN_XC, PIN_F[0], EYE_R, 1), "z", FEYE_Z[0]-1.0, FEYE_Z[1]+1.0), "DIFFERENCE")
 furler.name = "Furler"; drum.name = "Furler_ink"
+
+# rev 27: Windex (black, push-on) on the furler pin - the masthead wind-vane spindle. Its blind bore rests on the
+# pin's chamfered tip, so it turns freely; the hub bottom is 0.3 above the main pin's tip (clears the display main pin).
+WX_C = (PIN_XC, PIN_F[0])
+WX_RO, WX_RB = 1.75, 0.9                       # hub OD 3.5, bore 1.8 on the 1.4 pin: 0.85 walls
+WX_Z0, WX_ZT = PIN_M[1]+0.3, PIN_F[1]+0.8      # hub bottom / top: 0.8 roof over the pin tip
+windex = lathe("Windex", WX_C[0], WX_C[1], [(WX_RO-0.2, WX_Z0), (WX_RO, WX_Z0+0.2), (WX_RO, WX_ZT)], 32)
+G.boolean(windex, box_xy("WxShaft", WX_C[0]-5.2, WX_C[0]+4.6, WX_C[1]-0.45, WX_C[1]+0.45, WX_ZT-1.0, WX_ZT), "UNION")
+G.boolean(windex, prism("WxHead", [(WX_C[0]+4.0, WX_C[1]-1.5), (WX_C[0]+7.0, WX_C[1]), (WX_C[0]+4.0, WX_C[1]+1.5)],
+                        "z", WX_ZT-1.4, WX_ZT), "UNION")
+G.boolean(windex, prism("WxVane", [(WX_C[0]-3.0, WX_ZT), (WX_C[0]-6.2, WX_ZT), (WX_C[0]-6.2, WX_ZT-3.2),
+                                   (WX_C[0]-4.6, WX_ZT-3.2)], "y", WX_C[1]-0.45, WX_C[1]+0.45), "UNION")
+G.boolean(windex, lathe("WxBore", WX_C[0], WX_C[1], [(WX_RB+0.3, WX_Z0-0.5), (WX_RB+0.3, WX_Z0), (WX_RB, WX_Z0+0.3),
+                                                      (WX_RB, PIN_F[1])], 32), "DIFFERENCE")
+windex.name = "Windex"
+stats(windex)
 log("furler length", round(FURL_L, 2), "axis", [round(v, 4) for v in FURL_T], "eye z", FEYE_Z, "eye y", FEYE_Y,
     "cap", (round(CAP_XA, 2), round(CAP_XF, 2), round(CAP_TOP, 2)), "pins", PIN_F, PIN_M, "pin xc", round(PIN_XC, 3))
 log("mast section heel", mast_dw(0.0), "gooseneck", (round(d43, 2), round(w43, 2)), "top", (round(dt, 2), round(wt, 2)))
@@ -1959,7 +2133,7 @@ wheel_p, spokes_p = helm_wheel("Wheel_Port", WHEEL_X, WHEEL_Y, WHEEL_Z)
 wheel_s, spokes_s = helm_wheel("Wheel_Starboard", WHEEL_X, -WHEEL_Y, WHEEL_Z)
 wheel_p.name, wheel_s.name = "Wheel_Port", "Wheel_Starboard"
 spokes_p.name, spokes_s.name = "WheelSpokes_Port", "WheelSpokes_Starboard"
-parts.update({"Mast": mast, "Shrouds": shrouds, "Furler": furler, "Furler_ink": drum,
+parts.update({"Mast": mast, "Shrouds": shrouds, "Furler": furler, "Furler_ink": drum, "Windex": windex,
               "Boom": boom, "Rudder": rudder, "Rudder_ink": rudder_ink,
               "Wheel_Port": wheel_p, "Wheel_Starboard": wheel_s,
               "WheelSpokes_Port": spokes_p, "WheelSpokes_Starboard": spokes_s})
@@ -1979,6 +2153,9 @@ for ob in list(parts.values())+list(aux.values()):
 
 def fx(x):
     return (x-X_CENTER)*SX
+
+
+assert abs(X_CENTER-_XC_EST) < 0.05 and abs(SX-SX_EST) < 0.003, ("seam ring was laid out for", _XC_EST, X_CENTER, SX)
 log("x scale", round(SX, 6), "hull length", round((HULL_X1-HULL_X0)*SX, 3),
     "overall", round((X_MAX-X_MIN)*SX, 3))
 
@@ -2235,7 +2412,8 @@ json.dump({"parts": tot, "canoe_cm3": vol*SX/1000, "LCB": (LCB-X_CENTER)*SX,
            "lead_3mm_balls_64pct": PELLET_COUNT,
            "lead_mass_g_64pct": round(PELLET_COUNT*0.160, 2),
            "total_parts_cm3": round(sum(v["vol_cm3"] for v in tot.values()), 3),
-           "lugs": [((x-X_CENTER)*SX, y) for x, y in LUGS],
+           "seam_ring": {"x_faces": list(RING_XF), "z": [RING_Z0, RING_Z1], "seat_z": RING_ZB, "upper_step_z": SEAM+RING_DU,
+                         "t": RING_T, "h": RING_H, "clr": RING_CLR, "skin": RING_SKIN},
            "bulb": {"x_center": fx(X_BULB), "cavity_x": [fx(v) for v in CAV_X], "posts_x": [fx(v) for v in POSTS],
                     "split_z": BULB_SPLIT, "post_r": POST_R, "cap_hole_r": CAP_HOLE_R, "post_top_z": POST_TOP, "length": BULB_L*SX,
                     "half_width": BULB_HW, "half_height": BULB_HH, "z_centre": BULB_ZC, "wall": BULB_WALL,
@@ -2255,7 +2433,8 @@ json.dump({"parts": tot, "canoe_cm3": vol*SX/1000, "LCB": (LCB-X_CENTER)*SX,
                       "eye": {"x": (fx(EYE_X[0]), fx(EYE_X[1])), "y": FEYE_Y, "z": FEYE_Z, "r": EYE_R}},
            "masthead": {"cap_top": CAP_TOP, "cap_x": (fx(CAP_XA), fx(CAP_XF)), "cap_y": CAP_Y, "pin_r": PIN_R,
                         "pin_xc": fx(PIN_XC), "pin_furler": PIN_F, "pin_main": PIN_M, "eye_r": EYE_R, "eye_wall": EYE_WALL,
-                        "eye_x": (fx(EYE_X[0]), fx(EYE_X[1])), "main_eye_z": MEYE_Z, "furler_eye_z": FEYE_Z},
+                        "eye_x": (fx(EYE_X[0]), fx(EYE_X[1])), "main_eye_z": MEYE_Z, "furler_eye_z": FEYE_Z,
+                        "windex": {"hub_r": WX_RO, "bore_r": WX_RB, "z0": WX_Z0, "top": WX_ZT}},
            "gooseneck": {"neck_xc": fx(NECK_XC), "neck_r": NECK_R, "neck_z": NECK_Z, "collar_h": COLLAR_H,
                          "jaw_r": JAW_R, "jaw_mouth": JAW_MOUTH, "jaw_t": JAW_T},
            "marks": {"home_bar_z": HOME_Z, "luff_ticks_z": LUFF_TICKS, "deck_collar_top": MAST_COLLAR_TOP},
@@ -2279,14 +2458,14 @@ def srgb(hexs):
     return tuple((v/12.92 if v <= 0.04045 else ((v+0.055)/1.055)**2.4) for v in c)+(1.0,)
 
 
-PRINT_COLOURS = {"white": "#F6F5EE", "blue": "#15499D", "ink": "#173347", "teak": "#BF8A54"}
+PRINT_COLOURS = {"white": "#F6F5EE", "blue": "#15499D", "ink": "#1E1E1E", "teak": "#BF8A54"}
 PART_COLOUR = {"Lower_blue": "blue", "Lower_white": "white", "Lower_ink": "ink", "Upper_white": "white",
                "Upper_ink": "ink", "Upper_teak": "teak", "Window_ink": "ink", "Fin_cap": "blue",
                "Ballast_cup": "blue", "Mast": "white", "Shrouds": "ink", "Furler": "white", "Furler_ink": "ink",
                "Boom": "white", "Rudder": "blue", "Rudder_ink": "ink",
                "Wheel_Port": "ink", "Wheel_Starboard": "ink", "WheelSpokes_Port": "white",
                "WheelSpokes_Starboard": "white", "Rail_Port": "ink", "Rail_Starboard": "ink",
-               "RailAft_Port": "ink", "RailAft_Starboard": "ink"}
+               "RailAft_Port": "ink", "RailAft_Starboard": "ink", "Seam_ring": "white", "Windex": "ink"}
 PRINT_MATS = {k: material("PLA %s %s" % (k, v), srgb(v), 0.55) for k, v in PRINT_COLOURS.items()}
 for name, ob in parts.items():
     ob["printable"] = True

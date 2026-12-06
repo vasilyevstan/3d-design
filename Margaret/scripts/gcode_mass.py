@@ -1,4 +1,4 @@
-"""On-board PLA per printed object from a Bambu G-code (supports, prime tower and purge excluded).
+"""On-board PLA per printed object from a Bambu G-code (supports, brim/skirt, prime tower and purge excluded).
 Usage: python3 gcode_mass.py plate_1.gcode [names comma-separated in assemble order]
        python3 gcode_mass.py <unzipped 3MF dir>   (rev 17: every plate_N.gcode, names from Metadata/slice_info.config)"""
 import glob, math, os, re, sys, json
@@ -55,7 +55,7 @@ for line in lines():
         if e <= 0:
             continue
         g = e*A*RHO
-        if obj is not None and feat and not feat.startswith("Support") and feat not in ("Prime tower", "Custom"):
+        if obj is not None and feat and not feat.startswith("Support") and feat not in ("Prime tower", "Custom", "Brim", "Skirt"):
             on.setdefault(obj, {}); on[obj][tool] = on[obj].get(tool, 0)+g
         else:
             k = feat if obj is not None or feat in ("Prime tower", "Custom") else "purge/other"

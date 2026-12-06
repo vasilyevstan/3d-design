@@ -30,6 +30,9 @@ VIEWS = {
  "masthead_side": ((22.5, -400, 242.5), (22.5, 0, 242.5), 15, (1200, 900)),
  # rev 23: two masthead pins (furler eye on port pin, display main eye on starboard pin), from forward and above
  "masthead_fwd": ((110, -70, 320), (22.5, 0, 243.5), 12, (1200, 900)),
+ # rev 27: wider masthead views (furler head, wind indicator)
+ "masthead_wide": ((160, 150, 300), (24.0, 0, 240.0), 26, (1200, 1000)),
+ "masthead_port": ((24.0, 400, 238.0), (24.0, 0, 238.0), 28, (1200, 1000)),
  "chainplate": ((80, -150, 75), (22.9, -26.0, 19.0), 14, (1200, 900)),
  "cleat_mid": ((-10, -120, 70), (-34.3, -25.0, 17.5), 12, (1200, 900)),
  "cleat_bow": ((120, -90, 80), (78.4, -9.0, 20.5), 12, (1200, 900)),

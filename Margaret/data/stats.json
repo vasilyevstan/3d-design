@@ -1,32 +1,38 @@
 {
  "parts": {
   "Lower_blue": {
-   "verts": 34506,
-   "faces": 69012,
+   "verts": 34547,
+   "faces": 69102,
    "nonmanifold": 0,
-   "vol_cm3": 11.617
+   "vol_cm3": 11.528
   },
   "Lower_white": {
-   "verts": 6552,
-   "faces": 13120,
+   "verts": 5917,
+   "faces": 11842,
    "nonmanifold": 0,
-   "vol_cm3": 0.883
+   "vol_cm3": 0.772
   },
   "Lower_ink": {
-   "verts": 5398,
-   "faces": 10812,
+   "verts": 4973,
+   "faces": 9954,
    "nonmanifold": 0,
-   "vol_cm3": 0.858
+   "vol_cm3": 0.757
+  },
+  "Seam_ring": {
+   "verts": 1390,
+   "faces": 2780,
+   "nonmanifold": 0,
+   "vol_cm3": 0.901
   },
   "Upper_white": {
-   "verts": 64335,
-   "faces": 128706,
+   "verts": 64473,
+   "faces": 128990,
    "nonmanifold": 0,
-   "vol_cm3": 22.39
+   "vol_cm3": 22.229
   },
   "Upper_ink": {
-   "verts": 40223,
-   "faces": 80134,
+   "verts": 40225,
+   "faces": 80138,
    "nonmanifold": 0,
    "vol_cm3": 0.9
   },
@@ -67,16 +73,22 @@
    "vol_cm3": 0.369
   },
   "Furler": {
-   "verts": 1670,
-   "faces": 3340,
+   "verts": 1886,
+   "faces": 3772,
    "nonmanifold": 0,
-   "vol_cm3": 1.759
+   "vol_cm3": 1.74
   },
   "Furler_ink": {
    "verts": 111,
    "faces": 218,
    "nonmanifold": 0,
    "vol_cm3": 0.02
+  },
+  "Windex": {
+   "verts": 241,
+   "faces": 478,
+   "nonmanifold": 0,
+   "vol_cm3": 0.044
   },
   "Boom": {
    "verts": 1395,
@@ -146,25 +158,23 @@
  "ballast_cavity_cm3": 4.697749983930342,
  "lead_3mm_balls_64pct": 212,
  "lead_mass_g_64pct": 33.92,
- "total_parts_cm3": 49.231,
- "lugs": [
-  [
-   50.52762283228525,
-   15.714955591243028
+ "total_parts_cm3": 49.695,
+ "seam_ring": {
+  "x_faces": [
+   -73.0,
+   77.0
   ],
-  [
-   50.52762283228525,
-   -15.714955591243028
+  "z": [
+   0.8,
+   3.8
   ],
-  [
-   -50.85867983138454,
-   23.482573340826356
-  ],
-  [
-   -50.85867983138454,
-   -23.482573340826356
-  ]
- ],
+  "seat_z": 1.2,
+  "upper_step_z": 4.1,
+  "t": 0.84,
+  "h": 3.0,
+  "clr": 0.15,
+  "skin": 0.85
+ },
  "bulb": {
   "x_center": -16.718394240556957,
   "cavity_x": [
@@ -409,7 +419,13 @@
   "furler_eye_z": [
    242.4,
    244.4
-  ]
+  ],
+  "windex": {
+   "hub_r": 1.75,
+   "bore_r": 0.9,
+   "z0": 245.9,
+   "top": 249.4
+  }
  },
  "gooseneck": {
   "neck_xc": 22.871335887730968,

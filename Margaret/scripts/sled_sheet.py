@@ -12,7 +12,7 @@ f = lambda s: ImageFont.truetype("/System/Library/Fonts/Helvetica.ttc", s)
 A, B, C = im("sled-1", 1100), im("sled-2", 900), im("sled-4", 2040)
 H = 120+max(A.height, B.height)+80+C.height+260
 S = Image.new("RGB", (2120, H), "white"); d = ImageDraw.Draw(S)
-d.text((40, 30), "Margaret - transport sled (separate print, navy PLA)", fill=(15, 30, 70), font=f(54))
+d.text((40, 30), "Margaret - transport sled (separate print, black PLA)", fill=(15, 30, 70), font=f(54))
 y = 120
 S.paste(A, (40, y), A); S.paste(B, (1180, y+60), B)
 d.text((40, y+A.height+10), "Seated on four half-saddles; one #33 rubber band over the coachroof", fill="black", font=f(30))

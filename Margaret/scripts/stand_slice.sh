@@ -1,13 +1,13 @@
 #!/bin/bash
 # BambuStudio slice of a bed-placed STL (stand, display sail).
-# Usage: stand_slice.sh <dir> [stl=Stand-bed.stl] [out=Margaret-stand.3mf] [filament 1-4, default 3 = navy] [plate name]
+# Usage: stand_slice.sh <dir> [stl=Stand-bed.stl] [out=Margaret-stand.3mf] [filament 1-4, default 1 = white (rev 27)] [plate name]
 #   e.g. the display sail: stand_slice.sh <dir> Display_sail-bed.stl Margaret-display-sail.3mf 1 "Margaret display sail"
-# If <name>_ink-bed.stl exists next to <name>-bed.stl it is added to the same object as a navy (filament 3) volume and
+# If <name>_ink-bed.stl exists next to <name>-bed.stl it is added to the same object as a black (filament 3) volume and
 # the plate becomes two-colour (all four AMS filaments loaded, prime tower kept).
 # SUPPORT=1 turns on tree supports that may land on the model (the aft-rising stand's fork head).
 set -euo pipefail
 F="$(cd "$(dirname "$0")" && pwd)"; SD="$1"; STL="${2:-Stand-bed.stl}"; OUT3="${3:-Margaret-stand.3mf}"
-FIL="${4:-3}"; NAME="${5:-Margaret stand}"
+FIL="${4:-1}"; NAME="${5:-Margaret stand}"
 if [ "$STL" = "Stand-bed.stl" ]; then W="$SD/slice"; else W="$SD/slice-${STL%-bed.stl}"; fi
 mkdir -p "$W"; cd "$W"
 MARGARET_WORK="$PWD" python3 "$F/prepare_slice.py" > prep.log 2>&1

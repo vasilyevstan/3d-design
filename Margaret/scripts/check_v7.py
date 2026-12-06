@@ -237,5 +237,128 @@ ev = cap.evaluated_get(bpy.context.evaluated_depsgraph_get()); me = ev.to_mesh()
 bmx = bmesh.new(); bmx.from_mesh(me); res["keel_hull_intersection_mm3"] = round(abs(bmx.calc_volume()), 4); bmx.free()
 ev.to_mesh_clear(); cap.modifiers.remove(mod)
 
+
+
+# 6 rev 27: seam ring fit, socket wall, outer skin unchanged against the reference build, Windex sweep and balance
+def inter_vol(a, b):
+    mod = a.modifiers.new("ix", "BOOLEAN"); mod.operation = "INTERSECT"; mod.object = b; mod.solver = "EXACT"
+    ev = a.evaluated_get(bpy.context.evaluated_depsgraph_get()); me = ev.to_mesh()
+    bmx = bmesh.new(); bmx.from_mesh(me); v = abs(bmx.calc_volume()); bmx.free()
+    ev.to_mesh_clear(); a.modifiers.remove(mod)
+    return round(v, 4)
+
+
+def centroid(ob):
+    me = ob.data; V = 0.0; C = Vector()
+    for p in me.polygons:
+        a, b, c = [me.vertices[i].co for i in p.vertices[:3]]
+        v = a.dot(b.cross(c))/6.0; V += v; C += v*(a+b+c)/4.0
+    return C/V, V
+
+
+if os.path.exists(os.path.join(OUT, "Seam_ring.stl")):
+    sr = st["seam_ring"]; ring = load("Seam_ring"); rm = bm_of(ring)
+    z0, z1 = sr["z"]
+    seat = [v for v in rm.verts if v.z < z0+0.3]
+    # the ring's outer face has vertices only at its chamfer top and its top: sample it at five heights
+    _fz = sorted({round(v.z, 3) for v in rm.verts})[1]
+    face = [Vector((v.x, v.y, zz)) for v in rm.verts if abs(v.z-_fz) < 1e-3 for zz in (1.5, 2.0, 2.45, 3.0, 3.5)]
+    top = [v for v in rm.verts if v.z > z1-0.05]
+    res["seam_ring"] = {"intersection_mm3": {n: inter_vol(ring, o) for n, o in hull.items() if n.startswith(("Lower", "Upper"))},
+                        "seat_min_gap": round(min_dist(seat, hull_trees, 2.0)[0], 3),
+                        "face_min_gap": min_dist(face, hull_trees, 2.0),
+                        "top_min_gap": min_dist(top, hull_trees, 2.0),
+                        "x": [round(min(v.x for v in rm.verts), 2), round(max(v.x for v in rm.verts), 2)],
+                        "z": [round(min(v.z for v in rm.verts), 3), round(max(v.z for v in rm.verts), 3)]}
+
+    REF = os.environ.get("REF_OUT", os.path.join(os.path.dirname(os.path.abspath(OUT)), "v7u"))
+    ref_trees = {}
+    for n in hull_names:
+        bpy.ops.wm.stl_import(filepath=os.path.join(REF, n+".stl"))
+        o = bpy.context.selected_objects[0]; ref_trees[n] = tree(bm_of(o)); bpy.data.objects.remove(o)
+
+    def hits(trees, org, d, far=200.0):
+        out = []
+        for t in trees.values():
+            o = org.copy(); travelled = 0.0
+            while travelled < far:
+                loc, nor, _, dist = t.ray_cast(o, d, far-travelled)
+                if loc is None:
+                    break
+                travelled += dist; out.append((travelled, nor.dot(d) < 0, nor.copy())); o = loc+d*1e-4; travelled += 1e-4
+        return sorted(out, key=lambda h: h[0])
+
+    def wall(trees, org, d):
+        """first entry distance, outer normal and the solid run (all colour parts together) from there."""
+        hs = hits(trees, org, d)
+        if not hs:
+            return None
+        depth = 0; t_in = hs[0][0]; nrm = hs[0][2]
+        for k, (t, enter, _) in enumerate(hs):
+            depth += 1 if enter else -1
+            if depth <= 0 and not (k+1 < len(hs) and hs[k+1][0]-t < 2e-3):
+                return t_in, nrm, t-t_in
+        return t_in, nrm, None
+
+    drift = {"max_mm": 0.0, "at": None, "rays": 0, "missed_changed": 0}
+    rays = [(Vector((x, s*80.0, z)), Vector((0, -s, 0))) for x in range(-98, 100, 2) for z in [k*0.5+0.01 for k in range(-10, 26)]
+            for s in (1, -1)]
+    rays += [(Vector((x, y, s*120.0)), Vector((0, 0, -s))) for x in range(-98, 100, 2) for y in range(-32, 34, 2) for s in (1, -1)]
+    for org, d in rays:
+        a, b = hits(ref_trees, org, d), hits(hull_trees, org, d)
+        if bool(a) != bool(b):
+            drift["missed_changed"] += 1; continue
+        if a:
+            drift["rays"] += 1
+            e = abs(a[0][0]-b[0][0])
+            if e > drift["max_mm"]:
+                drift["max_mm"] = round(e, 4); drift["at"] = [round(c, 1) for c in (org+d*b[0][0])]
+    res["outer_skin_vs_ref"] = drift
+
+    band = {}
+    for z in (z0+0.1, sr["seat_z"]-0.35, sr["seat_z"]+0.05, 2.0, st.get("seam", 2.5)-0.05, st.get("seam", 2.5)+0.05,
+              3.2, sr["upper_step_z"]-0.05, sr["upper_step_z"]+0.3):
+        worst = (99.0, None); worst_ref = (99.0, None)
+        for x in [sr["x_faces"][0]+1+k for k in range(int(sr["x_faces"][1]-sr["x_faces"][0]-1))]:
+            for s in (1, -1):
+                org, d = Vector((x, s*80.0, z)), Vector((0, -s, 0))
+                for trees, key in ((hull_trees, "new"), (ref_trees, "ref")):
+                    w = wall(trees, org, d)
+                    if not w or w[2] is None:
+                        continue
+                    n = w[1]; cos = abs(n.y)/max(math.hypot(n.x, n.y), 1e-6)
+                    tn = w[2]*cos
+                    if key == "new" and tn < worst[0]:
+                        worst = (round(tn, 3), [x, s])
+                    if key == "ref" and tn < worst_ref[0]:
+                        worst_ref = (round(tn, 3), [x, s])
+        band["z%.2f" % z] = {"min_wall_new": worst, "min_wall_v7u": worst_ref}
+    res["socket_band_wall"] = band
+
+if os.path.exists(os.path.join(OUT, "Windex.stl")):
+    mh = st["masthead"]; wx = mh["windex"]; ax, ay = mh["pin_xc"], mh["pin_furler"][0]
+    wob = load("Windex"); wm = bm_of(wob)
+    C, V = centroid(wob)
+    rig = {"Mast": mtree["Mast"] if "mtree" in globals() and "Mast" in mtree else tree(bm_of(load("Mast")))}
+    for n in ("Furler", "Furler_ink", "Shrouds"):
+        rig[n] = tree(bm_of(bpy.data.objects.get(n) or load(n)))
+    for n in ("Display_sail", "Display_sail_ink"):
+        f = os.path.join(OUT, "dsail", n+".stl")
+        if os.path.exists(f):
+            bpy.ops.wm.stl_import(filepath=f); o = bpy.context.selected_objects[0]; rig[n] = tree(bm_of(o))
+    outer = [v for v in wm.verts if math.hypot(v.x-ax, v.y-ay) > wx["bore_r"]+0.35]
+    worst = (9.0, None, None)
+    for a in range(0, 360, 10):
+        m = Matrix.Translation((ax, ay, 0)) @ Matrix.Rotation(math.radians(a), 4, "Z") @ Matrix.Translation((-ax, -ay, 0))
+        d, n, p = min_dist([m @ v for v in outer], rig, 3.0)
+        if d < worst[0]:
+            worst = (round(d, 3), n, a)
+    mast_ob = bpy.data.objects.get("Mast") or load("Mast")
+    res["windex"] = {"mass_g_solid": round(V/1000*1.24, 3), "com_offset_from_pin_mm": round(math.hypot(C.x-ax, C.y-ay), 3),
+                     "com_dx_dy": [round(C.x-ax, 3), round(C.y-ay, 3)], "com_z": round(C.z, 2),
+                     "sweep_min_gap": {"gap": worst[0], "part": worst[1], "angle_deg": worst[2]},
+                     "intersection_with_mast_mm3": inter_vol(wob, mast_ob),
+                     "length_mm": round(max(v.x for v in wm.verts)-min(v.x for v in wm.verts), 2)}
+
 print("CHECK", json.dumps(res, indent=1))
 json.dump(res, open(os.path.join(OUT, "checks.json"), "w"), indent=1)

@@ -14,32 +14,37 @@ from mathutils import Matrix, Vector
 OUT = os.environ["MARGARET_OUT"]
 PLATE = os.path.join(OUT, "plate"); os.makedirs(PLATE, exist_ok=True)
 BED = 256.0
-WHITE, BLUE, INK, TEAK, BLACK = 1, 2, 3, 4, 5
+WHITE, BLUE, INK, TEAK = 1, 2, 3, 4
+BLACK = INK   # rev 27: 4 filaments max - navy replaced by black, one black spool in slot 3
 R = lambda deg, ax: Matrix.Rotation(math.radians(deg), 4, ax)
 # component: ([(part, filament)], print orientation, plate centre (x, y)); "bed" = STL already in print orientation
-PLATES = [("Margaret 1 - upper hull", ["Hull_upper"]),
+PLATES = [("Margaret 1 - upper hull, seam ring", ["Hull_upper", "Seam_ring"]),
           ("Margaret 2 - lower hull, keel, rudder", ["Hull_lower", "Fin_cap", "Ballast_cup", "Rudder"]),
           ("Margaret 3 - mast, furler, boom, wheels", ["Mast", "Furler", "Boom", "Wheel_Port", "Wheel_Starboard"]),
           ("Margaret 4 - display stand and display sail", ["Stand", "Display_sail"])]
 PROP_PARTS = ["Prop_strut", "Propeller", "Propeller_spare", "Prop_cap", "Prop_cap_spare"]
 UNIT_PARTS = ["Prop_strut", "Prop_unit", "Prop_unit_spare", "Propeller_kit", "Prop_cap_kit"]
+WINDEX_PARTS = ["Windex", "Windex_spare", "Windex_spare2"] if os.path.exists(os.path.join(OUT, "Windex.stl")) else []
 STRUT_ON_HULL = os.path.exists(os.path.join(OUT, "Lower_blue_strut.stl"))   # rev 25: strut printed with the lower hull
 if STRUT_ON_HULL:
     UNIT_PARTS.remove("Prop_strut")
 if os.path.exists(os.path.join(OUT, "Prop_unit-bed.stl")):      # rev 22: one-piece prop units + one 3-part kit as fallback
-    PLATES.append(("Margaret 5 - one-piece propeller%s, fallback kit (black, one spool)" % ("" if STRUT_ON_HULL else ", strut"),
-                   UNIT_PARTS))
+    PLATES.append(("Margaret 5 - one-piece propeller%s, fallback kit, Windex (black, one spool)" % ("" if STRUT_ON_HULL else ", strut"),
+                   UNIT_PARTS+WINDEX_PARTS))
 elif os.path.exists(os.path.join(OUT, "Prop_strut-bed.stl")):   # rev 21: prop_v7.py was run on this build
     PLATES.append(("Margaret 5 - propeller, strut, spinner (black, one spool)", PROP_PARTS))
 MAIN = {"Hull_upper": WHITE, "Hull_lower": BLUE, "Fin_cap": BLUE, "Ballast_cup": BLUE, "Rudder": BLUE, "Mast": WHITE,
-        "Furler": WHITE, "Boom": WHITE, "Wheel_Port": INK, "Wheel_Starboard": INK, "Stand": INK, "Display_sail": WHITE,
+        "Furler": WHITE, "Boom": WHITE, "Wheel_Port": INK, "Wheel_Starboard": INK, "Stand": WHITE, "Display_sail": WHITE,
         "Prop_strut": BLACK, "Propeller": BLACK, "Propeller_spare": BLACK, "Prop_cap": BLACK, "Prop_cap_spare": BLACK,
-        "Prop_unit": BLACK, "Prop_unit_spare": BLACK, "Propeller_kit": BLACK, "Prop_cap_kit": BLACK}
+        "Prop_unit": BLACK, "Prop_unit_spare": BLACK, "Propeller_kit": BLACK, "Prop_cap_kit": BLACK,
+        "Seam_ring": WHITE, "Windex": BLACK, "Windex_spare": BLACK, "Windex_spare2": BLACK}
 SETTINGS = {"Stand": {"enable_support": "1", "support_type": "tree(auto)", "support_on_build_plate_only": "0",
                       "wall_loops": "3", "sparse_infill_density": "15%"},
             "Display_sail": {"enable_support": "0", "wall_loops": "3", "sparse_infill_density": "15%"}}
-for _n in PROP_PARTS+UNIT_PARTS:                                  # small solid parts, no supports
+for _n in PROP_PARTS+UNIT_PARTS+WINDEX_PARTS:                     # small solid parts, no supports
     SETTINGS[_n] = {"enable_support": "0", "wall_loops": "3"}
+# rev 27: the 0.84 x 3.0 mm seam ring, 150 mm long - a brim keeps the thin loop flat and on the bed
+SETTINGS["Seam_ring"] = {"enable_support": "0", "brim_type": "outer_and_inner", "brim_width": "4"}
 COMPONENTS = {
     "Hull_lower": ([("Lower_blue", BLUE), ("Lower_white", WHITE), ("Lower_ink", INK)], R(180, "X"), (107.0, 30.9)),
     "Hull_upper": ([("Upper_white", WHITE), ("Upper_ink", INK), ("Window_ink", INK), ("Upper_teak", TEAK)],
@@ -47,17 +52,19 @@ COMPONENTS = {
     # rev 12: the rev 11 printed railings were removed
     # display furler (stays ashore when sailing): flat face y=-0.6 down, turned along the free band
     "Furler": ([("Furler", WHITE), ("Furler_ink", INK)], ("scanZ", R(90, "X"), 95.0, 118.0), (128.0, 150.0)),  # rev16: thicker furler, re-centred in the free band
+    # rev 27: seam ring (glued into the lower half, locates the upper), printed upside down: square top on the bed
+    "Seam_ring": ([("Seam_ring", WHITE)], R(180, "X"), (107.0, 178.0)),
     "Fin_cap": ([("Fin_cap", BLUE)], Matrix.Identity(4), (31.0, 171.4)),
     "Ballast_cup": ([("Ballast_cup", BLUE)], Matrix.Identity(4), (95.0, 172.3)),
     "Rudder": ([("Rudder", BLUE), ("Rudder_ink", INK)], R(90, "Z") @ R(90, "X"), (163.0, 170.3)),
     "Wheel_Port": ([("Wheel_Port", INK), ("WheelSpokes_Port", WHITE)], R(-90, "Y"), (194.0, 171.1)),
     "Wheel_Starboard": ([("Wheel_Starboard", INK), ("WheelSpokes_Starboard", WHITE)], R(-90, "Y"), (212.0, 171.1)),
     "Boom": ([("Boom", WHITE)], Matrix.Identity(4), (40.0, 184.1)),
-    # mast prints on its flat aft face; the navy shroud frame (now spread to the outboard chainplates) lies on the
+    # mast prints on its flat aft face; the black shroud frame (now spread to the outboard chainplates) lies on the
     # bed in that same plane along the top edge
     "Mast": ([("Mast", WHITE), ("Shrouds", INK)], R(-90, "Y"), (128.0, 227.0)),
     # plate 4: the stand and display sail come already in print orientation from stand_neck.py / display_sail.py
-    "Stand": ([("stand/Stand-bed", INK)], "bed", (152.0, 150.0)),
+    "Stand": ([("stand/Stand-bed", WHITE)], "bed", (152.0, 150.0)),
     "Display_sail": ([("dsail/Display_sail-bed", WHITE), ("dsail/Display_sail_ink-bed", INK)], "bed", (50.0, 128.0)),
     # plate 5 (rev 21): prop_v7.py writes these in print orientation; a spare prop and spinner print alongside
     "Prop_strut": ([("Prop_strut-bed", BLACK)], "bed", (128.0, 128.0)),
@@ -70,6 +77,10 @@ COMPONENTS = {
     "Prop_unit_spare": ([("Prop_unit-bed", BLACK)], "bed", (142.0, 146.0)),
     "Propeller_kit": ([("Propeller-bed", BLACK)], "bed", (114.0, 112.0)),
     "Prop_cap_kit": ([("Prop_cap-bed", BLACK)], "bed", (142.0, 112.0)),
+    # rev 27: Windex, printed upside down (roof, arrow and vane flush on the bed), two spares - it is 12 mm long
+    "Windex": ([("Windex", BLACK)], R(180, "X"), (100.0, 129.0)),
+    "Windex_spare": ([("Windex", BLACK)], R(180, "X"), (128.0, 129.0)),
+    "Windex_spare2": ([("Windex", BLACK)], R(180, "X"), (156.0, 129.0)),
 }
 if STRUT_ON_HULL:
     COMPONENTS["Hull_lower"] = ([("Lower_blue_strut", BLUE)]+COMPONENTS["Hull_lower"][0][1:],)+COMPONENTS["Hull_lower"][1:]
@@ -121,11 +132,8 @@ hx0, hx1, hy0, hy1 = heel_box()
 # overhanging floor, from below the bed; the upper through-bore from below the bed up past where it opens
 BLOCKERS = {"Hull_lower": [(hx0-0.9, hx1+0.9, hy0-0.9, hy1+0.9, SEAM-7.0, SEAM+1.0)],
             "Hull_upper": [(hx0-0.9, hx1+0.9, hy0-0.9, hy1+0.9, SEAM-1.0, SEAM+27.0)]}
-# rev 19: the 4 lug holes (3.5 mm deep, open on the seam face) and the rudder bore were filled with support too
+# rev 19: the rudder bore was filled with support (rev 27: the lug holes are gone - the seam ring replaced them)
 _st = json.load(open(os.path.join(os.environ["MARGARET_OUT"], "stats.json")))
-for lx, ly in _st["lugs"]:
-    BLOCKERS["Hull_lower"].append((lx-1.9, lx+1.9, ly-1.9, ly+1.9, SEAM-4.5, SEAM+1.0))
-    BLOCKERS["Hull_upper"].append((lx-1.9, lx+1.9, ly-1.9, ly+1.9, SEAM-1.0, SEAM+4.5))
 _rx = _st["rudder_x"]
 BLOCKERS["Hull_lower"].append((_rx-2.0, _rx+2.0, -2.0, 2.0, SEAM-15.0, SEAM+1.0))
 BLOCKERS["Hull_upper"].append((_rx-2.0, _rx+2.0, -2.0, 2.0, SEAM-1.0, SEAM+12.0))

@@ -4,7 +4,7 @@
 
 | Project | What it is |
 | --- | --- |
-| [Margaret](Margaret/) | A 200 mm free-sailing model yacht in the style of a Jeanneau Sun Odyssey 43. It prints on one four-colour plate, has a detachable lead-ballast bulb and paper sails, and comes with a minimalist table stand. |
+| [Margaret](Margaret/) | A 200 mm free-sailing model yacht in the style of a Jeanneau Sun Odyssey 43. It prints in four colours (white, blue, black, teak) on five plates in one Bambu project, has a detachable lead-ballast bulb and paper sails, and comes with a minimalist table stand. |
 | [Boeing 747 — N473EV](Boeing747/) | The 200 mm classic 747 freighter from *Die Hard 2*, with extended landing gear, a removable display stand and a four-colour, two-plate P2S project. |
 | [Aircraft experts](aircraft-experts/) | Reusable multi-model agents (lead, challenger, defender, shape critic, builder) and an `aircraft-model` skill for designing printable aircraft that look real, learned from the 747. |
 | [Antares](Antares/) | A 150 mm unbranded look-alike of the owner's first car, an early-1990s executive saloon, in near-black green. It prints already assembled on one four-colour plate, needs no glue, and its doors, bonnet and boot open and its wheels turn. |

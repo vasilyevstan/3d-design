@@ -34,7 +34,7 @@ sheet = Image.new("RGB", (1800, H), "#edf1ee")
 d = ImageDraw.Draw(sheet)
 d.rectangle((0, 0, 1800, HEAD), fill=navy)
 d.text((38, 19), "Margaret", font=font(55, True), fill="#f5f4e9")
-d.text((42, 89), "SUN ODYSSEY 43-STYLE   /   200 MM FREE-SAILING MODEL   /   BAMBU P2S, FOUR PLATES",
+d.text((42, 89), "SUN ODYSSEY 43-STYLE   /   200 MM FREE-SAILING MODEL   /   BAMBU P2S, FIVE PLATES",
        font=font(19), fill="#c5d5d7")
 d.text((1760, 57), "DESIGN VIEWS  /  " + TAG, anchor="rm", font=font(20, True), fill=sand)
 items = [("Starboard bow quarter", "view-1.png"), ("Port profile", "view-2.png"),
@@ -56,7 +56,7 @@ spec = ("LOA 200.0 mm  /  beam 63.4 mm  /  draft 55.5 mm  /  masthead %.0f mm ab
         % (ST["rig"]["mast_top_z"], sails["full"]["area_cm2"], sails["medium"]["area_cm2"], sails["start"]["area_cm2"],
            HY["mass_g"]["lead"], HY["mass_g"]["lead_balls"], SB["lead_capacity_balls_discrete"], HY["mass_g"]["total"]))
 d.text((28, H - 76), spec, font=font(18), fill=navy)
-foot = "Blue underwater hull  /  white topsides and deck  /  navy trim and cleats  /  teak decks  /  printed shroud frame to the deck edge  /  paper sails to sail"
+foot = "Blue underwater hull  /  white topsides and deck  /  black trim and cleats  /  teak decks  /  printed shroud frame to the deck edge  /  paper sails to sail"
 if SLICE:
     foot += "  /  slice %s, %.0f g PLA" % (SLICE["time"], SLICE["grams"])
 d.text((28, H - 42), foot, font=font(16), fill=muted)
@@ -82,7 +82,7 @@ def label(x, y, s, sz=9, bold=False):
     s = s.replace("\\", "\\\\").replace("(", "\\(").replace(")", "\\)")
     assert all(ord(c) < 128 for c in s), s
     cmd.append("BT /%s %g Tf %.4f %.4f Td (%s) Tj ET" % ("B" if bold else "R", sz, x * PT, (297 - y) * PT, s))
-NAVY_RGB = "0.08 0.18 0.26"
+NAVY_RGB = "0.10 0.10 0.10"   # rev 27: sail marks black (4-colour model)
 
 
 def fill(pts, rgb=NAVY_RGB):
@@ -227,7 +227,7 @@ def sail(x0, y0, key, title, clew_note, sub=None):
     circle(x0 + 2.2, y0 - 3.0)                           # tack
     circle(x0 + F - 4.0, y0 - 2.5)                       # clew
     head_abs = TACK_Z + L
-    ties = [z for z in TICKS if z < head_abs - 9.0]          # tape wraps at the navy mast ticks
+    ties = [z for z in TICKS if z < head_abs - 9.0]          # tape wraps at the black mast ticks
     for z in ties:
         yz = y0 - (z - TACK_Z)
         line(x0 - 3.0, yz, x0 + 3.0, yz, 0.35)
@@ -239,7 +239,7 @@ def sail(x0, y0, key, title, clew_note, sub=None):
             label(x0 - 8.5, ya - 1.2, "spreader", 5)
     # labels sit BELOW the foot, outside the cut line, so the cut sail carries only the grey cloth detail
     label(x0 - 0.5, y0 + 14, "%s  %.1f cm2" % (title, s["area_cm2"]) + ("  -  " + sub if sub else ""), 9, True)
-    label(x0 - 0.5, y0 + 18.5, "luff %.1f mm  /  foot %.1f mm  /  grey and navy = sail detail, cut on the black line" % (L, F), 6.5)
+    label(x0 - 0.5, y0 + 18.5, "luff %.1f mm  /  foot %.1f mm  /  grey and black = sail detail, cut on the black line" % (L, F), 6.5)
     label(x0 + TAB_W + 1.2, y0 - L - 2.0, "HEAD", 6, True)
     label(x0 - 0.5, y0 + 4.5, "TACK", 6, True)
     label(x0 + F - 9, y0 + 4.5, "CLEW", 6, True)
@@ -261,7 +261,7 @@ fit = ["1. Laminate with MATTE clear tape on both faces (keeps the grey seams)."
        "    masthead hole. Start / medium: tie round the mast just",
        "    ABOVE the upper spreader (the spreader stops it sliding).",
        "4. Tack: one tie down to boom hole 5 (the tack hole behind the jaw).",
-       "5. Luff: a 3 mm strip of tape round mast + luff at each navy tick",
+       "5. Luff: a 3 mm strip of tape round mast + luff at each black tick",
        "    on the mast (the 'tape' marks on the template).",
        "6. Clew: tie down to the matching boom hole; snug, not tight.",
        "7. Sheet: tie a thread to boom hole 4 (from aft), run it down through",
@@ -428,7 +428,7 @@ for n, (k, dx) in enumerate([("clew", 0), ("clew medium", 0), ("clew start", 9),
     ad.text((q[0] - 6, q[1] - 12), str(n), font=font(20, True), fill=navy)
 callouts = [
     (head, "1  HEAD", "full sail: masthead hole. start/medium: just above the upper spreader"),
-    (px(sl["luff_x"] + 0.5, ties[len(ties) // 2]), "2  LUFF", "%d tape wraps round mast + luff at the navy ticks" % len(ties)),
+    (px(sl["luff_x"] + 0.5, ties[len(ties) // 2]), "2  LUFF", "%d tape wraps round mast + luff at the black ticks" % len(ties)),
     (tack, "3  BOOM + TACK", "boom: snap the jaw onto the mast neck from aft (click).\n"
                              "tack: one tie down to boom hole 5"),
     (clew, "4  CLEW", "boom hole 1 (full), 2 (medium) or 3 (start), counted from aft"),
@@ -504,7 +504,7 @@ if (SD / "stand.json").exists() and all((W / ("stand-%d.png" % i)).exists() for 
         panels.append(("Port profile: the neck rises between rudder and keel, leans %.0f deg forward to the fork, %.1f mm clear of the bulb"
                        % (nk["lean_deg"], nk["gap_to_bulb_tail_mm"]), "stand-5.png", (27, y5, 1773, y5 + R5)))
     if has4:
-        panels.append(("Printed display sail: sail number %s %s, wave insignia, reef points, seams, battens (navy second colour)"
+        panels.append(("Printed display sail: sail number %s %s, wave insignia, reef points, seams, battens (black second colour)"
                        % (DJ["markings"]["code"], DJ["markings"]["number"]) if DJ.get("markings") else
                        "Optional printed display sail: tabling, cross-cut seams, battens, corner patches (relief on one face)",
                        "stand-4.png", (27, y2, 1773, y2 + RH)))
@@ -521,7 +521,7 @@ if (SD / "stand.json").exists() and all((W / ("stand-%d.png" % i)).exists() for 
     qs = (full, nol) + ((dsc,) if dsc else ())
     tipj = lambda k: "/".join("%.0f" % q["assembly_tip_deg"][k] for q in qs)
     lines = [
-        "Stand %.0f x %.0f x %.0f mm  /  %.1f mm egg base, one neck, fork  /  navy PLA upright, 15%%, 3 walls, tree supports under the fork"
+        "Stand %.0f x %.0f x %.0f mm  /  %.1f mm egg base, one neck, fork  /  white PLA upright, 15%%, 3 walls, tree supports under the fork"
         % (sx, sy, sz, bs["thickness_mm"]) + ("  /  %s, %.1f g (%.1f g finished)" % (st_slice + (SJ["stability"]["stand_mass_g"],)) if st_slice else ""),
         "No pins, no glue: the fork's two pads follow the hull bottom either side of the keel (%.0f mm long, zero gap) and carry her;"
         " the keel root sits in the fork slot with %.1f mm per side, so she cannot roll." % (fk["pads_x"][1] - fk["pads_x"][0],
@@ -552,7 +552,7 @@ if (SD / "stand.json").exists() and all((W / ("stand-%d.png" % i)).exists() for 
         lines.append("Display sail: white PLA %.2f mm, %.1f g%s%s; eye drops over the short starboard masthead pin BEFORE the furler (furler last, off first); tack and clew tie to the boom."
                      " Display only: sail on the water with paper."
                      % (DJ["thickness_mm"], DJ["mass_g"],
-                        (", navy %s %s inlaid on port, relief on starboard" % (mk["code"], mk["number"])) if mk else
+                        (", black %s %s inlaid on port, relief on starboard" % (mk["code"], mk["number"])) if mk else
                         (", %.2f/%.2f mm relief" % (DJ["relief_mm"], DJ["batten_relief_mm"])),
                         (", slice %s" % ds_slice[0]) if ds_slice else ""))
     for k, t in enumerate(lines):

@@ -28,7 +28,7 @@ def imp(fn, name, mat, color):
     return o
 
 
-sled = imp("Sled.stl", "Sled", ink, (0.06, 0.12, 0.28, 1))
+sled = imp("Sled.stl", "Sled", ink, (0.10, 0.10, 0.10, 1))
 rig = imp("Sled_rig.stl", "Sled_rig", mast_mat, (0.9, 0.9, 0.9, 1))
 rub = bpy.data.materials.new("rubber"); rub.diffuse_color = (0.75, 0.35, 0.1, 1)
 rub.use_nodes = True

@@ -333,5 +333,214 @@
  "keel_vs_hull_overlaps": {
   "Lower_blue": 241
  },
- "keel_hull_intersection_mm3": 0.0
+ "keel_hull_intersection_mm3": 0.0,
+ "seam_ring": {
+  "intersection_mm3": {
+   "Lower_blue": 0.0,
+   "Lower_white": 0.0,
+   "Lower_ink": 0.0,
+   "Upper_white": 0.0,
+   "Upper_ink": 0.0,
+   "Upper_teak": 0.0
+  },
+  "seat_min_gap": 0.0,
+  "face_min_gap": [
+   0.14998041093349457,
+   "Lower_ink",
+   [
+    -72.98,
+    20.86,
+    2.0
+   ]
+  ],
+  "top_min_gap": [
+   0.14998041093349457,
+   "Upper_white",
+   [
+    -72.98,
+    20.86,
+    3.8
+   ]
+  ],
+  "x": [
+   -73.0,
+   77.0
+  ],
+  "z": [
+   0.8,
+   3.8
+  ]
+ },
+ "outer_skin_vs_ref": {
+  "max_mm": 0.0015,
+  "at": [
+   -44.0,
+   27.3,
+   1.0
+  ],
+  "rays": 11776,
+  "missed_changed": 0
+ },
+ "socket_band_wall": {
+  "z0.90": {
+   "min_wall_new": [
+    1.092,
+    [
+     2.0,
+     1
+    ]
+   ],
+   "min_wall_v7u": [
+    1.263,
+    [
+     76.0,
+     1
+    ]
+   ]
+  },
+  "z0.85": {
+   "min_wall_new": [
+    1.12,
+    [
+     -44.0,
+     1
+    ]
+   ],
+   "min_wall_v7u": [
+    1.253,
+    [
+     76.0,
+     1
+    ]
+   ]
+  },
+  "z1.25": {
+   "min_wall_new": [
+    0.937,
+    [
+     -21.0,
+     1
+    ]
+   ],
+   "min_wall_v7u": [
+    1.343,
+    [
+     73.0,
+     -1
+    ]
+   ]
+  },
+  "z2.00": {
+   "min_wall_new": [
+    1.23,
+    [
+     -16.0,
+     -1
+    ]
+   ],
+   "min_wall_v7u": [
+    1.683,
+    [
+     75.0,
+     1
+    ]
+   ]
+  },
+  "z2.45": {
+   "min_wall_new": [
+    1.147,
+    [
+     -19.0,
+     1
+    ]
+   ],
+   "min_wall_v7u": [
+    1.733,
+    [
+     76.0,
+     1
+    ]
+   ]
+  },
+  "z2.55": {
+   "min_wall_new": [
+    1.182,
+    [
+     -17.0,
+     -1
+    ]
+   ],
+   "min_wall_v7u": [
+    1.733,
+    [
+     76.0,
+     -1
+    ]
+   ]
+  },
+  "z3.20": {
+   "min_wall_new": [
+    1.657,
+    [
+     -17.0,
+     -1
+    ]
+   ],
+   "min_wall_v7u": [
+    1.722,
+    [
+     76.0,
+     -1
+    ]
+   ]
+  },
+  "z4.05": {
+   "min_wall_new": [
+    1.931,
+    [
+     -19.0,
+     1
+    ]
+   ],
+   "min_wall_v7u": [
+    1.659,
+    [
+     -23.0,
+     -1
+    ]
+   ]
+  },
+  "z4.40": {
+   "min_wall_new": [
+    1.838,
+    [
+     -18.0,
+     -1
+    ]
+   ],
+   "min_wall_v7u": [
+    1.401,
+    [
+     -18.0,
+     1
+    ]
+   ]
+  }
+ },
+ "windex": {
+  "mass_g_solid": 0.055,
+  "com_offset_from_pin_mm": 0.007,
+  "com_dx_dy": [
+   -0.007,
+   -0.0
+  ],
+  "com_z": 248.04,
+  "sweep_min_gap": {
+   "gap": 0.513,
+   "part": "Mast",
+   "angle_deg": 100
+  },
+  "intersection_with_mast_mm3": 0.0,
+  "length_mm": 13.66
+ }
 }
