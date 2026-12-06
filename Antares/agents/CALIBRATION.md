@@ -32,3 +32,13 @@ Kept with the photographs in the session folder, outside the repository (`r17/ca
 - Use the two-sided outline result: model geometry beyond the photo outline is a defect, never "camera shrink" beyond
   the camera residual.
 - Millimetre gates stay TEST gates; they never raise a likeness score.
+
+## First calibration (R27): outcome
+- Brief v1 (notice + score) failed every context. Two failure modes: GPT contexts saw the wrong lines but scored the
+  owner's rejected screenshots 5-7 (credit for outline); Claude and Gemini contexts scored like the owner but did not
+  check the course of the bonnet front edge. Brief v2 added the line check and the owner's -5 anchor; GPT and Claude
+  contexts then passed.
+- gemini-4-neon (analyst) failed twice; grok-4.7 failed twice as a judge and once as an analyst (it scored the real-car
+  control 5 and invented shape differences on it). Both are out of scoring roles.
+- Calibrated set: judges G claude-opus-5.5, S gpt-6.1-sol, N claude-sonnet-5.5; analysts A claude-opus-5.5,
+  B gpt-6.2-sol, C claude-sonnet-5.5. These contexts are reused for scoring; a new context is calibrated first.

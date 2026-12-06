@@ -42,11 +42,25 @@ Subcommands. Each writes its images, report.json and report.md into --out and ex
         Every entry, mapping and exclusion is printed with its reason in report.md (nothing is dropped silently).
       Each compared line reports the worst traced samples: model point (x, y, z mm; silhouette points by ray cast) and the
       move, in the image plane at that point, that brings the model onto the trace.
+      EXCESS (model beyond the photo outline; for every line compared with the silhouette): "bounds": ["u_min", "u_max",
+      "v_min", "v_max"] (subset; in the trace entry or its line-map entry) declares that the trace reaches the car's true
+      extreme in that image direction, and body silhouette (wheels hidden) beyond the trace there is excess; inside the
+      traced span, exposed body contour points whose nearest kept traced sample is not a trace end and not matched to a
+      mapped model line, and lies inside the body, are excess by that distance. mm at the ray-cast depth; gated like the
+      outline (PERSP: the camera residual where larger, the only allowance); a "<line> EXCESS" row per camera with the
+      worst places (x, y, z mm and the move).
       Overlays: reference image (or the shaded render) at 50 %, traced lines orange, model silhouette blue, model lines
-      cyan, reference curves green, best-fit straight lines yellow; plus a zoomed crop per named line.
+      cyan, reference curves green, best-fit straight lines yellow, excess magenta; plus a zoomed crop per named line.
   zebra --blend F.blend [--cameras CAM ...] [--samples 16] [--res-scale 100]
       Cycles zebra stripes (emission driven by the world reflection vector) and glossy almost-black dark-green paint
       renders at the given cameras plus the built-in front34, rear34 and side_persp.
+  glance --blend F.blend [--cameras CAM ...] [--lines traced.json ...]
+      What a person sees, per camera (default front34 rear34 side_L): palette_<cam>.png = the model in the four-colour
+      print palette (body dark green, silver, black, red; mapping table in _w_glance_palette) under soft studio light on a
+      light neutral background (Eevee); owner_<cam>.png = Workbench solid, studio light, material colour, mid grey (the
+      owner's live viewport); for cameras with a photo pair_<cam>.jpg = photo left, palette right at the same crop (union
+      of the traced points and the model mask + 8 %), 900 px high. Cameras without a pose are skipped with the reason.
+      Every image carries a 4-character code (stamp_key.json). Nothing is judged.
 
 Every image is stamped with a 4-character code by tools/stamp.py (stamped/ folder, key in stamp_key.json).
 Blender: $BLENDER or /Applications/Blender.app/Contents/MacOS/Blender, always headless with --factory-startup.
@@ -81,6 +95,9 @@ BUILTINS = list(ORTHO_BUILTINS) + list(PERSP_BUILTINS)
 OUTLINE_VIEWS = {"outline_side": "side_L", "outline_front": "front", "outline_top": "top"}
 DEFAULT_EXTRACT = ["bonnet_front_edge", "centreline", "plan_halfwidth", "outline_side", "outline_front", "outline_top"]
 EXCLUDE_DEFAULT = r"(?i)shadow floor|not for print"
+WHEEL_RE = r"(?i)wheel|tyre|tire"  # objects left out of the body-only silhouette used by the excess measure
+BOUND_KEYS = ("u_min", "u_max", "v_min", "v_max")
+EXCESS_CAP_MM = 4.0  # model contour farther than this from its nearest traced sample is not matched to that sample
 
 # ----------------------------------------------------------------------------------------------- camera maths (numpy)
 
@@ -428,6 +445,62 @@ def _w_world(bpy, kind):
     return w
 
 
+def _w_glance_palette(bpy, body):
+    """Four-colour print palette for the glance renders. Returns [(slot, original material)] to restore afterwards."""
+    # (category, regex on material / object names, linear base colour, metallic, roughness)
+    PALETTE = [
+        ("red", r"tail_?lamp|red", (0.45, 0.02, 0.02), 0.0, 0.35),
+        ("black", r"tyre|tire|grille|lip|mirror|wiper|smoked|graphite|black", (0.02, 0.02, 0.02), 0.0, 0.5),
+        ("silver", r"wheel_rim|chrome|lens|lamp|silver", (0.72, 0.72, 0.72), 0.6, 0.3),
+        ("green", r"body|green", (0.035, 0.075, 0.05), 0.0, 0.32),
+    ]
+    STRONG = {"red", "black", "silver"}  # an explicit non-body material (silver, graphite, red ...) wins over the object name
+    mats = {}
+    for cat, _, rgb, metal, rough in PALETTE:
+        m = bpy.data.materials.new(f"glance {cat}"); m.use_nodes = True
+        p = m.node_tree.nodes.get("Principled BSDF")
+        p.inputs["Base Color"].default_value = (*rgb, 1.0)
+        p.inputs["Metallic"].default_value = metal; p.inputs["Roughness"].default_value = rough
+        for k, v in (("Coat Weight", 0.6 if cat == "green" else 0.0), ("Coat Roughness", 0.08)):
+            if k in p.inputs:
+                p.inputs[k].default_value = v
+        mats[cat] = m
+
+    def cat_of(name):
+        for cat, rx, *_ in PALETTE:
+            if name and re.search(rx, name, re.I):
+                return cat
+        return None
+    saved = []
+    for o in body:
+        if not hasattr(o.data, "materials"):
+            continue
+        if not o.material_slots:
+            o.data.materials.append(None)
+        for s in o.material_slots:
+            cm = cat_of(s.material.name if s.material else "")
+            cat = cm if cm in STRONG else (cat_of(o.name) or cm or "green")
+            saved.append((s, s.material)); s.material = mats[cat]
+    return saved
+
+
+def _w_glance_lights(bpy, sc, cam):
+    """Soft studio key / fill / top suns placed relative to the camera, so every view reads the same way."""
+    from mathutils import Matrix
+    R = quat_to_mat(cam["rotation_quat_wxyz"])
+    X, Y, Z = R[:, 0], R[:, 1], R[:, 2]  # image right, image up, toward the camera
+    up = np.array([0.0, 0.0, 1.0])
+    for nm, d, e, ang in (("glance key", Z * 0.9 + up * 0.9 - X * 0.6, 0.8, 25), ("glance fill", Z * 0.8 + X * 0.9 + up * 0.2, 0.15, 40),
+                          ("glance top", up + 0.2 * Z, 0.25, 60)):
+        lo = bpy.data.objects.get(nm)
+        if lo is None:
+            ld = bpy.data.lights.new(nm, "SUN"); lo = bpy.data.objects.new(nm, ld); sc.collection.objects.link(lo)
+        lo.data.energy = e; lo.data.angle = math.radians(ang)
+        rm = look_rotation(d, (0, 0, 1) if abs(np.dot(d / np.linalg.norm(d), up)) < 0.95 else (0, 1, 0))
+        lo.rotation_mode = "QUATERNION"; lo.rotation_quaternion = Matrix(rm.tolist()).to_quaternion()
+        lo.hide_render = False
+
+
 def worker_main(job_path):
     import bpy
     job = json.loads(Path(job_path).read_text())
@@ -501,6 +574,14 @@ def worker_main(job_path):
             sc.display.render_aa = "OFF"; shd.light = "FLAT"; shd.color_type = "SINGLE"; shd.single_color = (1, 1, 1)
             r.film_transparent = True; r.image_settings.color_mode = "RGBA"
             r.filepath = str(out / f"mask_{name}.png"); bpy.ops.render.render(write_still=True)
+            # body-only mask (wheels hidden) for the excess measure: the traced outline follows the body into the arches
+            wheels = [o for o in body if re.search(WHEEL_RE, o.name) and not o.hide_render]
+            if wheels:
+                for o in wheels:
+                    o.hide_render = True
+                r.filepath = str(out / f"maskbody_{name}.png"); bpy.ops.render.render(write_still=True)
+                for o in wheels:
+                    o.hide_render = False
             # shaded
             sc.display.render_aa = "8"; shd.light = "STUDIO"; shd.color_type = "MATERIAL"
             r.film_transparent = False; r.image_settings.color_mode = "RGB"
@@ -508,6 +589,40 @@ def worker_main(job_path):
                 sc.world = bpy.data.worlds.new("compare grey")
             sc.world.color = (0.45, 0.46, 0.48)
             r.filepath = str(out / f"shade_{name}.png"); bpy.ops.render.render(write_still=True)
+        elif mode == "glance":
+            # (b) the owner's live viewport: Workbench solid, studio light, material colour, mid-grey background
+            r.engine = "BLENDER_WORKBENCH"
+            shd = sc.display.shading
+            shd.light = "STUDIO"; shd.color_type = "MATERIAL"
+            shd.show_cavity = False; shd.show_shadows = False; shd.show_object_outline = False
+            shd.show_specular_highlight = True
+            sc.display.render_aa = "8"
+            sc.view_settings.view_transform = "Standard"
+            if sc.world is None:
+                sc.world = bpy.data.worlds.new("compare grey")
+            sc.world.color = (0.2, 0.2, 0.2)
+            r.film_transparent = False; r.image_settings.color_mode = "RGB"
+            r.filepath = str(out / f"owner_{name}.png"); bpy.ops.render.render(write_still=True)
+            # (a) four-colour print palette, soft studio light with some specular, transparent film (composited later)
+            for o in sc.objects:
+                if o.type == "LIGHT" and not o.name.startswith("glance "):
+                    o.hide_render = True
+            saved = _w_glance_palette(bpy, body)
+            _w_glance_lights(bpy, sc, cam)
+            r.engine = "BLENDER_EEVEE"
+            if hasattr(sc, "eevee") and hasattr(sc.eevee, "taa_render_samples"):
+                sc.eevee.taa_render_samples = 32
+            w = bpy.data.worlds.get("glance studio") or bpy.data.worlds.new("glance studio")
+            w.use_nodes = True
+            w.node_tree.nodes["Background"].inputs["Color"].default_value = (0.55, 0.56, 0.58, 1)
+            w.node_tree.nodes["Background"].inputs["Strength"].default_value = 0.12
+            prev_world = sc.world; sc.world = w
+            sc.view_settings.view_transform = "Standard"; sc.view_settings.exposure = 0.0
+            r.film_transparent = True; r.image_settings.color_mode = "RGBA"
+            r.filepath = str(out / f"palette_{name}.png"); bpy.ops.render.render(write_still=True)
+            for s, m in saved:
+                s.material = m
+            sc.world = prev_world
         else:
             sc.render.resolution_percentage = int(job.get("res_scale", 100))
             r.engine = "CYCLES"
@@ -864,9 +979,17 @@ def _label(d, xy, text, col, f):
 
 
 COL = {"traced": (255, 120, 0), "sil": (40, 110, 255), "model": (0, 230, 255), "ref": (60, 220, 60),
-       "fit": (255, 235, 0)}
+       "fit": (255, 235, 0), "excess": (255, 0, 255)}
 
-MAP_KEYS = {"model", "slice", "coverage", "drop", "exclude", "reason", "note"}
+MAP_KEYS = {"model", "slice", "coverage", "drop", "exclude", "reason", "note", "bounds"}
+
+
+def check_bounds(where, b):
+    if b is None:
+        return []
+    if not (isinstance(b, list) and all(x in BOUND_KEYS for x in b)):
+        die(f"{where}: \"bounds\" must be a list of {list(BOUND_KEYS)}")
+    return b
 
 
 def die(msg):
@@ -901,6 +1024,7 @@ def load_line_map(path):
             die(f"--line-map entry {k}: \"model\" must be a name or a list of names")
         if e.get("coverage") not in (None, "partial", "full"):
             die(f"--line-map entry {k}: coverage must be \"partial\" or \"full\"")
+        check_bounds(f"--line-map entry {k}", e.get("bounds"))
         for ax, r in (e.get("slice") or {}).items():
             if ax not in AXES or len(r) != 2:
                 die(f"--line-map entry {k}: slice needs {{\"x\"|\"y\"|\"z\": [lo, hi]}}")
@@ -1029,6 +1153,157 @@ def _where_text(fails):
     return " / ".join(s)
 
 
+def _true_runs(m, closed):
+    """Inclusive (start, end) index runs of True in m; on a closed line a run may wrap (start > end)."""
+    idx = np.flatnonzero(m)
+    if not len(idx):
+        return []
+    br = np.flatnonzero(np.diff(idx) > 1)
+    runs = list(zip(np.r_[idx[0], idx[br + 1]].tolist(), np.r_[idx[br], idx[-1]].tolist()))
+    if closed and len(runs) > 1 and runs[0][0] == 0 and runs[-1][1] == len(m) - 1:
+        runs[0] = (runs[-1][0], runs[0][1]); runs.pop()
+    return runs
+
+
+def excess_measure(body_cs, body_filled, T, closed_t, keep=None, other=(), bounds=(), cap_px=np.inf, sample=0.5,
+                   exposed=None):
+    """Model silhouette beyond a traced outline (image px), the part a one-sided score cannot see.
+    (b) span: every model contour point whose nearest kept traced sample is not a trace end (open end or drop-box cut,
+        2 px), is matched to the silhouette rather than to another mapped model line, lies within cap_px, and covers
+        that sample (the sample is inside the model silhouette) is excess by its distance to the sample;
+    (a) bounds: for each declared direction ("u_min": the trace reaches the car's extreme toward small u, etc.) model
+        contour points beyond the traced extreme are excess by how far beyond.
+    exposed (bool image): only contour points on exposed pixels count (body edges hidden behind the wheels are skipped).
+    Returns per contour point: uv, loop id, excess d (px, 0 = none), target (where it should be), kind, considered."""
+    from scipy.spatial import cKDTree
+    T = np.asarray(T, float)
+    b = densify(T, sample, closed_t)
+    k = keep(b) if keep is not None else np.ones(len(b), bool)
+    if not body_cs or k.sum() < 2:
+        return None
+    n, ne = len(b), max(1, int(round(2.0 / sample)))
+    end = np.zeros(n, bool)
+    if not (closed_t and k.all()):
+        for s, e in _true_runs(k, closed_t):
+            L = (e - s) % n + 1
+            for i in range(min(ne, L)):
+                end[(s + i) % n] = True; end[(e - i) % n] = True
+    C = np.vstack(body_cs)
+    loop = np.concatenate([np.full(len(c), i) for i, c in enumerate(body_cs)])
+    valid = k & ~end
+    if other:
+        oth = np.vstack([densify(uv, 0.5, cl) for uv, cl, _ in other])
+        valid &= cKDTree(C).query(b)[0] <= cKDTree(oth).query(b)[0]
+    ki = np.flatnonzero(k)
+    d, j = cKDTree(b[ki]).query(C)
+    jj = ki[j]
+    foot = b[jj]
+    H, W = body_filled.shape
+    inside = body_filled[np.clip(np.floor(foot[:, 1]).astype(int), 0, H - 1), np.clip(np.floor(foot[:, 0]).astype(int), 0, W - 1)]
+    vis = np.ones(len(C), bool)
+    if exposed is not None:
+        vis = exposed[np.clip(np.floor(C[:, 1]).astype(int), 0, H - 1), np.clip(np.floor(C[:, 0]).astype(int), 0, W - 1)]
+    cons = valid[jj] & (d <= cap_px) & vis
+    ex = np.where(cons & inside, d, 0.0)
+    tgt = foot.copy()
+    kind = np.where(ex > 0, "span", "").astype(object)
+    span_d, bound_d = ex.copy(), {}
+    for bd in bounds:
+        ax = 0 if bd[0] == "u" else 1
+        lim = T[:, ax].min() if bd.endswith("min") else T[:, ax].max()
+        o = (lim - C[:, ax]) if bd.endswith("min") else (C[:, ax] - lim)
+        sel = (o > 0) & (o > ex) & vis
+        ex[sel] = o[sel]; tgt[sel, ax] = lim; tgt[sel, 1 - ax] = C[sel, 1 - ax]; kind[sel] = bd
+        cons |= (o > 0) & vis
+        bound_d[bd] = np.where(vis, np.clip(o, 0, None), 0.0)
+    return {"uv": C, "loop": loop, "d": ex, "target": tgt, "kind": kind, "considered": cons, "span_d": span_d,
+            "bound_d": bound_d}
+
+
+def inside_px(filled, uv, r=3):
+    """Centre of the nearest pixel inside the silhouette for each uv (nan if none within r px)."""
+    uv = np.asarray(uv, float)
+    H, W = filled.shape
+    best, out = np.full(len(uv), np.inf), np.full((len(uv), 2), np.nan)
+    c0, r0 = np.floor(uv[:, 0]).astype(int), np.floor(uv[:, 1]).astype(int)
+    for dr in range(-r, r + 1):
+        for dc in range(-r, r + 1):
+            rr, cc = r0 + dr, c0 + dc
+            ok = (rr >= 0) & (rr < H) & (cc >= 0) & (cc < W)
+            f = np.zeros(len(uv), bool); f[ok] = filled[rr[ok], cc[ok]]
+            dd = (cc + 0.5 - uv[:, 0]) ** 2 + (rr + 0.5 - uv[:, 1]) ** 2
+            m = f & (dd < best)
+            best[m] = dd[m]; out[m] = np.column_stack([cc[m] + 0.5, rr[m] + 0.5])
+    return out
+
+
+def excess_rays(cam, X, filled, max_rays=4000):
+    """Ray-cast queries for the excess contour points (3D point and depth): indices and rays."""
+    idx = np.flatnonzero(X["considered"] & (X["d"] > 0))
+    if len(idx) > max_rays:
+        idx = idx[np.linspace(0, len(idx) - 1, max_rays).round().astype(int)]
+    pin = inside_px(filled, X["uv"][idx])
+    ok = np.isfinite(pin[:, 0])
+    idx, pin = idx[ok], pin[ok]
+    rays = []
+    for p in pin:
+        o, dv = cam_ray(cam, p)
+        rays.append(o.tolist() + dv.tolist())
+    return idx, rays
+
+
+def excess_finish(cam, X, idx, hits, mmpp_default, thr_p95, thr_max):
+    """Excess in mm (camera mm/px at each point's depth), gate and the worst runs with where / which way to move."""
+    n = len(X["d"])
+    p3 = np.full((n, 3), np.nan)
+    mmpp = np.full(n, mmpp_default)
+    hi = [i for i, h in zip(idx, hits) if h is not None]
+    if hi:
+        H3 = np.asarray([h for h in hits if h is not None], float)
+        p3[hi] = H3
+        if cam["type"] != "ORTHO":
+            mmpp[hi] = project(cam, H3)[1] / px_scale(cam)
+        # points that were not ray cast take the nearest cast point's scale and 3D point
+        has = np.zeros(n, bool); has[hi] = True
+        src = np.flatnonzero(has)
+        near = src[np.clip(np.searchsorted(src, np.arange(n)), 0, len(src) - 1)]
+        mmpp[~has] = mmpp[near[~has]]; p3[~has] = p3[near[~has]]
+    d_mm = X["d"] * mmpp
+    c = X["considered"]
+    if not c.any():
+        return None
+    v, vp = d_mm[c], X["d"][c]
+    res = {"p95": float(np.percentile(vp, 95)), "max": float(vp.max()), "p95_mm": float(np.percentile(v, 95)),
+           "max_mm": float(v.max()), "samples": int(c.sum()), "excess_samples": int((d_mm[c] >= 0.1).sum()),
+           "thr_p95_mm": thr_p95, "thr_max_mm": thr_max,
+           "max_mm_by_kind": {k: float((dd * mmpp).max()) for k, dd in [("span", X["span_d"])] + list(X["bound_d"].items())}}
+    why = []
+    if res["p95_mm"] > thr_p95:
+        why.append(f"p95 {res['p95_mm']:.3f} mm > {thr_p95:.2f}")
+    if res["max_mm"] > thr_max:
+        why.append(f"max {res['max_mm']:.3f} mm > {thr_max:.2f}")
+    res.update({"pass": not why, "why": why})
+    over = c & (d_mm > thr_p95)
+    runs = []
+    for lp in np.unique(X["loop"][over]):
+        li = np.flatnonzero(X["loop"] == lp)
+        for s, e in _true_runs(over[li], True):
+            seg = li[np.arange(s, (e if e >= s else e + len(li)) + 1) % len(li)]
+            runs.append(seg)
+    fails = []
+    for seg in sorted(runs, key=lambda r: -d_mm[r].max())[:3]:
+        kk = seg[int(np.argmax(d_mm[seg]))]
+        f = {"d_mm": float(d_mm[kk]), "samples": int(len(seg)), "kind": str(X["kind"][kk]),
+             "trace_uv": X["target"][kk].round(2).tolist(), "model_uv": X["uv"][kk].round(2).tolist()}
+        for key, i in (("at", kk), ("from", seg[0]), ("to", seg[-1])):
+            f[key] = [round(float(x), 2) for x in p3[i]] if np.all(np.isfinite(p3[i])) else None
+        f["move_mm"] = move_vec(cam, X["target"][kk], X["uv"][kk], p3[kk] if np.all(np.isfinite(p3[kk])) else None,
+                                mmpp[kk]).round(3).tolist()
+        fails.append(f)
+    res["fail_regions"] = fails
+    return res
+
+
 def cmd_views(a):
     from PIL import Image, ImageDraw
     from scipy.ndimage import binary_dilation, binary_erosion
@@ -1049,7 +1324,7 @@ def cmd_views(a):
         t = json.loads(Path(lp).read_text()); t["_path"] = str(lp); traced.append(t)
     model_lines = json.loads(Path(a.model_lines).read_text()) if a.model_lines else None
     ref = json.loads(Path(a.ref).read_text()) if a.ref else {}
-    line_map, used_map, ray_queries = load_line_map(a.line_map), set(), []
+    line_map, used_map, ray_queries, ex_jobs = load_line_map(a.line_map), set(), [], []
     job = {"cameras": specs, "render": "views", "out": str(raw), "mm_per_px": a.mm_per_px, "exclude": a.exclude,
            "extract": [] if model_lines is not None else ["bonnet_front_edge", "centreline", "plan_halfwidth"]}
     res = run_worker(a.blend, job, raw)
@@ -1072,6 +1347,10 @@ def cmd_views(a):
         mask = _load_mask(raw / f"mask_{name}.png")
         cs, filled = _contours(mask)
         sil = np.vstack(cs) if cs else np.zeros((0, 2))
+        mbp = raw / f"maskbody_{name}.png"
+        bcs, bfilled = _contours(_load_mask(mbp)) if mbp.exists() else (cs, filled)
+        exposed = binary_dilation(~filled, iterations=2)  # pixels on or next to the outside of the full silhouette
+        ex_paint = []
         d_ctr = float(project(cam, bctr)[1][0])
         crep = {"type": cam["type"], "size": [W, H], "residual_px": resid, "projection_check_px": proj_err,
                 "mm_per_px_at_car": mm_per_px(cam, d_ctr), "lines": {}, "straightness": {}}
@@ -1114,7 +1393,8 @@ def cmd_views(a):
             if cov not in (None, "partial", "full"):
                 die(f"trace {n} ({name}): coverage must be \"partial\" or \"full\"")
             one_sided = cov == "partial" or (cov is None and a.mode == "one-sided")
-            st = None
+            bounds = check_bounds(f"trace {n} ({name})", (me or {}).get("bounds") or e.get("bounds"))
+            st, sil_used, other, keepf = None, False, [], None
             if me is None and not one_sided:  # unchanged symmetric path
                 if n == "outline":
                     if not len(sil):
@@ -1128,6 +1408,7 @@ def cmd_views(a):
                     crep["lines"][n] = {"compared": False, "why": "no model line of that name"}
                     continue
                 target, mode_s = ("silhouette" if n == "outline" else n), "symmetric"
+                sil_used = n == "outline"
                 loc_polys = [(c, True, None) for c in cs] if n == "outline" else \
                     [(proj[n][0], proj[n][2].get("closed", False), proj[n][3])]
             if st is None:
@@ -1165,6 +1446,8 @@ def cmd_views(a):
                         k &= ~inb
                     return k
                 st = match_dist(polys, T, e.get("closed", False), one_sided, keep=keep if drops else None)
+                sil_used, keepf = "silhouette" in names, (keep if drops else None)
+                other = [p for p in polys if p[2] is not None]
                 if st is None:
                     crep["lines"][n] = {"compared": False, "why": "fewer than two traced samples left after the drop boxes"}
                     continue
@@ -1195,6 +1478,21 @@ def cmd_views(a):
                 st.pop(k)
             st.update({"compared": True, "class": cls["class"], "pass": not why, "why": why})
             crep["lines"][n] = st
+            if bounds and not sil_used:
+                die(f"trace {n} ({name}): \"bounds\" only apply to lines compared with the silhouette")
+            if sil_used:
+                mm_c = mm_per_px(cam, d_ctr)
+                X = excess_measure(bcs, bfilled, T, e.get("closed", False), keepf, other, bounds, EXCESS_CAP_MM / mm_c,
+                                   exposed=exposed)
+                if X is not None:
+                    if ortho:
+                        thr = (GATE_OUTLINE["p95"], GATE_OUTLINE["max"])
+                    else:
+                        thr = (max(GATE_OUTLINE["p95"], resid * mm_c), max(GATE_OUTLINE["max"], 2 * resid * mm_c))
+                    ridx, rays = excess_rays(cam, X, bfilled)
+                    ex_jobs.append({"cam": cam, "name": name, "line": n, "X": X, "idx": ridx, "rays": rays, "mm_c": mm_c,
+                                    "thr": thr, "bounds": bounds, "crep": crep})
+                    ex_paint.append(X["uv"][X["considered"] & (X["d"] * mm_c >= 0.1)])
             if why:
                 why_cam.append(f"{n}: " + "; ".join(why)); bad.add(n)
             if e.get("straight"):
@@ -1227,6 +1525,12 @@ def cmd_views(a):
         arr = np.asarray(ov).copy()
         edge = filled & ~binary_erosion(filled)
         arr[binary_dilation(edge, iterations=max(0, lw // 2))] = COL["sil"]
+        if ex_paint:
+            pm = np.zeros((H, W), bool)
+            P = np.vstack(ex_paint)
+            if len(P):
+                pm[np.clip(P[:, 1].astype(int), 0, H - 1), np.clip(P[:, 0].astype(int), 0, W - 1)] = True
+                arr[binary_dilation(pm, iterations=max(2, lw))] = COL["excess"]
         ov = Image.fromarray(arr)
         d = ImageDraw.Draw(ov)
         for n, uv in rproj.items():
@@ -1248,6 +1552,8 @@ def cmd_views(a):
                 _label(d, (m[0] + 6 * lw, m[1] + 6 * lw), n, (255, 255, 255), fnt); labelled.add(n)
         leg = [("traced (reference image)", COL["traced"]), ("model silhouette", COL["sil"]), ("model lines", COL["model"]),
                ("reference curves", COL["ref"]), ("best-fit straight line of a straight trace", COL["fit"])]
+        if ex_paint:
+            leg.append(("model excess beyond the traced outline (>= 0.1 mm)", COL["excess"]))
         x0, y0 = 12, 12
         title = f"{name}  {cam['type']}  background: {bgsrc} 50%"
         lgw = max(d.textlength(t, font=fnt) for t in [title] + [t for t, _ in leg]) + fnt.size + 24
@@ -1289,6 +1595,24 @@ def cmd_views(a):
                           "blender_raycast.log")["hits"]
         for (f, key, _), h in zip(ray_queries, hits):
             f[key] = None if h is None else [round(float(c), 2) for c in h]
+    ex_rays = [r for j in ex_jobs for r in j["rays"]]
+    if ex_rays:  # excess points lie on the body-only silhouette: ray cast with the wheels left out
+        excl = "(?i)" + "|".join(x for x in (re.sub(r"^\(\?i\)", "", a.exclude or ""), WHEEL_RE[4:]) if x)
+        hits = run_worker(a.blend, {"raycast": ex_rays, "exclude": excl, "out": str(raw)}, raw,
+                          "blender_raycast_excess.log")["hits"]
+        pos = 0
+        for j in ex_jobs:
+            j["hits"] = hits[pos:pos + len(j["rays"])]; pos += len(j["rays"])
+    for j in ex_jobs:
+        r = excess_finish(j["cam"], j["X"], j["idx"], j.get("hits", []), j["mm_c"], *j["thr"])
+        if r is None:
+            continue
+        r["bounds"] = j["bounds"]
+        crep = j["crep"]
+        crep.setdefault("excess", {})[j["line"]] = r
+        if not r["pass"]:
+            crep["why"].append(f"{j['line']} EXCESS: " + "; ".join(r["why"])); crep["pass"] = False
+            failing.append(f"{j['name']}/{j['line']} EXCESS")
     if line_map:
         rows += ["## Line map", "", f"{a.line_map}", ""]
         for k, e in line_map.items():
@@ -1299,6 +1623,13 @@ def cmd_views(a):
                         for d in e.get("drop") or []))
             rows.append(f"- {k}: {what}" + ("" if k in used_map else " (not used: no such traced line in these views)"))
         rows.append("")
+    if ex_jobs:
+        rows[:0] = ["EXCESS rows: model body silhouette (wheels excluded) that sticks out beyond a traced outline, which the "
+                    "trace -> model score cannot see. Span: model contour points whose nearest traced sample is not a trace "
+                    "end and lies inside the model silhouette, by their distance to it; bounds: model contour beyond the "
+                    "traced extreme in a declared direction (u_min / u_max / v_min / v_max). mm at each point's depth. Gate: "
+                    "outline gate p95 0.3 / max 0.5 mm, or 1 / 2 x the camera residual where larger; that residual is the "
+                    "only allowance. Magenta on the overlay. Move = image-plane move that brings the model onto the trace.", ""]
     for name, crep in rep["cameras"].items():
         W, H = crep["size"]
         rows.append(f"## {name} ({crep['type']}, {W}x{H}, {crep['mm_per_px_at_car']:.4f} mm/px at the car, residual "
@@ -1314,6 +1645,14 @@ def cmd_views(a):
                             f"{_where_text(s.get('fail_regions')) or '-'} |")
             else:
                 rows.append(f"| {n} | - | - | - | - | - | - | {'EXCLUDED' if s.get('excluded') else 'not compared'}: {s['why']} | - |")
+        for n, s in (crep.get("excess") or {}).items():
+            bnd = f"; bounds {', '.join(s['bounds'])}" if s["bounds"] else ""
+            where = " / ".join(f"[{f['kind']}] " + _where_text([f]) for f in s["fail_regions"]) or "-"
+            kinds = ", ".join(f"{k} {v:.2f}" for k, v in s["max_mm_by_kind"].items())
+            rows.append(f"| {n} EXCESS | model body silhouette beyond the trace (span{bnd}) | excess, {s['samples']} contour "
+                        f"samples, {s['excess_samples']} >= 0.1 mm; max mm by kind: {kinds} | {s['p95']:.2f} | {s['max']:.2f} | {s['p95_mm']:.3f} | "
+                        f"{s['max_mm']:.3f} | {'PASS' if s['pass'] else 'FAIL: ' + '; '.join(s['why'])} "
+                        f"(gate {s['thr_p95_mm']:.2f} / {s['thr_max_mm']:.2f} mm) | {where} |")
         for n, s in crep["straightness"].items():
             rows.append(f"| {n} straightness | | | photo {s['photo_dev_px']:.2f} | model {_f(s['model_dev_px'], 2)} | "
                         f"photo {s['photo_dev_mm']:.3f} | model {_f(s.get('model_dev_mm'))} | "
@@ -1366,6 +1705,100 @@ def cmd_zebra(a):
     return write_report(out, "compare.py zebra", rep, rows, [str(m) for m in missing])
 
 
+def cmd_glance(a):
+    """Photo / model pairs at the same crop (print palette) and the owner's viewport look, per camera."""
+    from PIL import Image
+    sys.path.insert(0, str(HERE.parent))
+    import random
+    import stamp as stp
+    out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
+    raw = out / "raw"
+    specs, used, skipped = [], set(), {}
+    for c in a.cameras or ["front34", "rear34", "side_L"]:
+        if c in BUILTINS:
+            nm, sp = c, {"builtin": c}
+        else:
+            cj = json.loads(Path(c).read_text())
+            nm = re.sub(r"[^A-Za-z0-9_-]", "_", str(cj.get("view") or Path(c).stem))
+            if cj.get("location") is None or cj.get("rotation_quat_wxyz") is None:
+                fit = cj.get("fit") or {}
+                skipped[nm] = f"camera {fit.get('status', 'without a pose')}: {fit.get('reason', 'no location / rotation')}"
+                continue
+            sp = {"json": cj, "path": str(Path(c).resolve())}
+        while nm in used:
+            nm += "_b"
+        used.add(nm); sp["name"] = nm; specs.append(sp)
+    traced = []
+    for lp in a.lines or []:
+        t = json.loads(Path(lp).read_text()); t["_path"] = str(lp); traced.append(t)
+    res = run_worker(a.blend, {"cameras": specs, "render": "glance", "out": str(raw), "exclude": a.exclude,
+                               "mm_per_px": a.mm_per_px}, raw) if specs else {"cameras": []}
+    BG = (226, 226, 222)
+    rng, codes_used, key, rows, made = random.Random(), set(), {}, [], []
+
+    def burn(img, dst, label):
+        img.save(dst)
+        c = stp.code(rng, codes_used); stp.stamp(dst, dst, c)
+        if dst.suffix.lower() in (".jpg", ".jpeg"):
+            Image.open(dst).convert("RGB").save(dst, quality=92)
+        key[dst.name] = {"code": c, "name": label, "source": str(dst)}
+        made.append(dst)
+        return c
+    for cam in res["cameras"]:
+        name = cam.pop("_name"); cam.pop("_check", None)
+        spec = next(s for s in specs if s["name"] == name)
+        W, H = cam["width"], cam["height"]
+        pal = Image.open(raw / f"palette_{name}.png").convert("RGBA")
+        flat = Image.new("RGBA", pal.size, BG + (255,)); flat.alpha_composite(pal); flat = flat.convert("RGB")
+        burn(Image.open(raw / f"owner_{name}.png").convert("RGB"), out / f"owner_{name}.png", f"owner look {name}")
+        img = cam.get("image")
+        if not (spec.get("json") and img and Path(img).exists()):
+            burn(flat, out / f"palette_{name}.png", f"palette {name}")
+            rows.append(f"| {name} | built-in (no photo) | palette_{name}.png, owner_{name}.png | - |")
+            continue
+        photo = Image.open(img).convert("RGB")
+        if photo.size != (W, H):
+            photo = photo.resize((W, H), Image.LANCZOS)
+        alpha = np.asarray(pal)[:, :, 3] > 8
+        ys, xs = np.nonzero(alpha)
+        boxes = [[xs.min(), ys.min(), xs.max() + 1, ys.max() + 1]] if len(xs) else []
+        npts = 0
+        for t in traced:
+            cp = t.get("camera")
+            if (cp and Path(cp).resolve() == Path(spec["path"])) or t.get("view") in (cam.get("view"), name):
+                P = [np.asarray(ln["pts"], float).reshape(-1, 2) for ln in t.get("lines", {}).values() if ln.get("pts")]
+                if P:
+                    P = np.vstack(P); npts += len(P)
+                    boxes.append([P[:, 0].min(), P[:, 1].min(), P[:, 0].max(), P[:, 1].max()])
+        b = np.array(boxes, float) if boxes else np.array([[0, 0, W, H]], float)
+        x0, y0, x1, y1 = b[:, 0].min(), b[:, 1].min(), b[:, 2].max(), b[:, 3].max()
+        mx, my = 0.08 * (x1 - x0), 0.08 * (y1 - y0)
+        crop = (int(max(0, math.floor(x0 - mx))), int(max(0, math.floor(y0 - my))),
+                int(min(W, math.ceil(x1 + mx))), int(min(H, math.ceil(y1 + my))))
+        th = 900
+        tw = max(1, round((crop[2] - crop[0]) * th / (crop[3] - crop[1])))
+        gap = 12
+        pair = Image.new("RGB", (2 * tw + gap, th), (255, 255, 255))
+        pair.paste(photo.crop(crop).resize((tw, th), Image.LANCZOS), (0, 0))
+        pair.paste(flat.crop(crop).resize((tw, th), Image.LANCZOS), (tw + gap, 0))
+        c = burn(pair, out / f"pair_{name}.jpg", f"pair {name} (photo left, palette right)")
+        burn(flat, out / f"palette_{name}.png", f"palette {name}")
+        rows.append(f"| {name} | photo + model, crop {crop} px (traced pts {npts}, model mask) | pair_{name}.jpg ({c}), "
+                    f"palette_{name}.png, owner_{name}.png | - |")
+    (out / "stamp_key.json").write_text(json.dumps(key, indent=2))
+    for nm, why in skipped.items():
+        rows.append(f"| {nm} | SKIPPED | - | {why} |")
+    rep = {"command": "glance", "blend": str(a.blend), "cameras": [s["name"] for s in specs], "skipped": skipped,
+           "images": [p.name for p in made], "stamp_codes": {k: v["code"] for k, v in key.items()}, "lines_compared": 0}
+    md = ["Glance renders: pair_<cam>.jpg = photo left, model right in the four-colour print palette (body dark green, "
+          "silver, black, red) on a light neutral background, same crop (union of the traced lines and the model mask, "
+          "+8 %), 900 px high; owner_<cam>.png = Workbench solid / studio / material colour on mid grey (the owner's "
+          "live viewport); palette_<cam>.png = the palette render at the camera's full frame. Every image carries a "
+          "4-character code (stamp_key.json).", "", "| camera | kind | images (code) | note |", "|---|---|---|---|"]
+    md += rows + ["", "Lines compared: 0 (renders only, nothing was judged)"]
+    return write_report(out, "compare.py glance", rep, md, [])
+
+
 def main(argv=None):
     import argparse
     p = argparse.ArgumentParser(prog="compare.py", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -1388,10 +1821,14 @@ def main(argv=None):
     z.add_argument("--blend", required=True); z.add_argument("--cameras", nargs="*")
     z.add_argument("--samples", type=int, default=16); z.add_argument("--res-scale", type=int, default=100)
     z.add_argument("--out", required=True)
-    for s in (e, v, z):
+    g = sub.add_parser("glance", help="photo / model pairs in the print palette and the owner's viewport look")
+    g.add_argument("--blend", required=True); g.add_argument("--cameras", nargs="*")
+    g.add_argument("--lines", nargs="*", help="traced line jsons, only used for the pair crop")
+    g.add_argument("--mm-per-px", type=float, default=0.05); g.add_argument("--out", required=True)
+    for s in (e, v, z, g):
         s.add_argument("--exclude", default=EXCLUDE_DEFAULT, help="regex of object/collection names not rendered or measured")
     a = p.parse_args(argv)
-    return {"extract": cmd_extract, "curves": cmd_curves, "views": cmd_views, "zebra": cmd_zebra}[a.cmd](a)
+    return {"extract": cmd_extract, "curves": cmd_curves, "views": cmd_views, "zebra": cmd_zebra, "glance": cmd_glance}[a.cmd](a)
 
 
 if __name__ == "__main__":

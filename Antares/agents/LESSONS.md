@@ -205,3 +205,7 @@ Rules that follow: see the five rules in `PROTOCOL.md`.
 - **The side view is a shape, not only a length.** Overall length and wheel positions matched the factory figures
   (length / wheelbase 1.727 against 1.718) while the ends were wrong: a wedge nose and a cushion tail where the car has a
   tall blunt face and a crisp vertical tail. Check the shape of the ends in the side photo, not just the extremes.
+- **A judge that has never been tested against the owner is not a judge.** On the owner's rejected screenshots, the first
+  blind brief failed all six contexts: some scored a -5 body at 5-7, others missed the drooping bonnet edge. A line check
+  (every main line: straight or curved, level or drooping) and the owner's -5 anchor fixed both; two model families
+  that still failed were replaced.

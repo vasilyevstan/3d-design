@@ -1,22 +1,22 @@
 # Antares: review log
 
-Coordinates are model mm. The nose points −X: the front bumper is at x = −75, the rear bumper at x = +75, +Y is the car's right side and z = 0 is the ground. Scale is 1:31.63, so the real 4744 mm saloon is 150.0 mm long, and the 1766 mm width is a half-width of 27.9. The real car's height is 1429 mm (45.2 model), its wheelbase 2761 (87.3) and its tracks 1477/1476.
+Coordinates are model mm. The nose points −X: the front bumper is at x = −75, the rear bumper at x = +75, +Y is the car's right side and z = 0 is the ground. Scale is 1:31.63, so the real 4744 mm sedan is 150.0 mm long, and the 1766 mm width is a half-width of 27.9. The real car's height is 1429 mm (45.2 model), its wheelbase 2761 (87.3) and its tracks 1477/1476.
 
-This is a personal, non-commercial look-alike of the owner's first car, a 1990–94 four-door saloon, built like an unbadged game car. It has no maker's name, no model script and blank plates; the grille and tail carry only a plain, blank oval badge shape. Glass is omitted. It prints in place, without glue, on a Bambu Lab P2S.
+This is a personal, non-commercial look-alike of the owner's first car, a 1990–94 four-door sedan, built like an unbadged game car. It has no maker's name, no model script and blank plates; the grille and tail carry only a plain, blank oval badge shape. Glass is omitted. It prints in place, without glue, on a Bambu Lab P2S.
 
 Only numbers derived from public photos are recorded here. The photos themselves are not committed. The sources are public Wikimedia Commons photos of the reference car; their file names are left out so that the repository carries no maker or model name.
 
 | Tag | Photo | Used for |
 |---|---|---|
-| H | Square-on profile, Cambridge | Calibrated square-on profile. Axle-to-axle pixels are fixed to the 87.3 mm wheelbase (0.1193 mm per px), and the roof check gives 45.0 against 45.2. It is the five-door hatchback (Steps 2 and 5), so it is used only for hardpoints shared with the saloon |
-| S4 | Saloon, left-rear three-quarter | Seen at ≈ 36°: the glasshouse behind the B-pillar, the rear shut and the C-pillar |
-| S2 | Ex-police saloon (1992), straight-on rear | Scaled from the 520 mm plate |
-| S3 | Ex-police saloon (1992), right side | Right side of a saloon |
-| S1 | Dark-green saloon (1994), front three-quarter | |
-| ST | Saloon (1992), rear three-quarter | |
-| TX | Taxi saloon (1992), rear three-quarter, elevated | |
-| N | White saloon registered November 1991, front three-quarter | The nose: lamps, beak, grille, plate and bumper strip (Step 5) |
-| B | Saloon (June 1994), front three-quarter | Nose comparison (Step 5) |
+| H | Square-on profile, Cambridge | Calibrated square-on profile. Axle-to-axle pixels are fixed to the 87.3 mm wheelbase (0.1193 mm per px), and the roof check gives 45.0 against 45.2. It is the five-door hatchback (Steps 2 and 5), so it is used only for hardpoints shared with the sedan |
+| S4 | Sedan, left-rear three-quarter | Seen at ≈ 36°: the glasshouse behind the B-pillar, the rear shut and the C-pillar |
+| S2 | Ex-police sedan (1992), straight-on rear | Scaled from the 520 mm plate |
+| S3 | Ex-police sedan (1992), right side | Right side of a sedan |
+| S1 | Dark-green sedan (1994), front three-quarter | |
+| ST | Sedan (1992), rear three-quarter | |
+| TX | Taxi sedan (1992), rear three-quarter, elevated | |
+| N | White sedan registered November 1991, front three-quarter | The nose: lamps, beak, grille, plate and bumper strip (Step 5) |
+| B | Sedan (June 1994), front three-quarter | Nose comparison (Step 5) |
 | O | The owner's photo (private) | Rear of the owner's car: tail-band split and lamp colour (Step 5) |
 
 ## Step 0: draft 1, mechanics first
@@ -27,7 +27,7 @@ Draft 1 solved the print-in-place problem before likeness.
 - **Gates** (`check_motion.py`): every rigid group must be one connected component. There must be no intersection through each sweep, no contact across 100 simultaneous poses, and no sampled closed gap under 0.32 mm. Length must be 150.00 ± 0.04.
 - **Print evidence**: Bambu Studio slices of the car and of a nine-piece clearance coupon (0.35, 0.40 and 0.50 mm per side), with numeric support audits.
 
-The likeness review of draft 1 found it read as a generic boxy saloon. It had equal overhangs, a low belt, a short front door, a slab nose and tail, turbine wheel covers and no quarterlight. Step 1 deals with that. The joint contract and gates stay as they are.
+The likeness review of draft 1 found it read as a generic boxy sedan. It had equal overhangs, a low belt, a short front door, a slab nose and tail, turbine wheel covers and no quarterlight. Step 1 deals with that. The joint contract and gates stay as they are.
 
 ## Step 1: likeness critiques of plan L1
 
@@ -109,7 +109,7 @@ Each challenged point was accepted, partly accepted or rejected after re-measuri
 
 ## Step 2: critiques of plan L2
 
-Plan L2 turned D1–D7 into numbers: section functions, shut lines, the glasshouse, the tail tiers and the print supports. The same three reviewers challenged it. While re-measuring their points, photo H turned out to be the five-door hatchback. Its divider leans about 44° and its rear shut kinks back to x 36.8, where the saloon's shut is vertical. Everything behind the B-pillar above the belt now comes from the saloon photos S4 and S2. H keeps only the hardpoints both bodies share: the axles, arches, belt, A-pillar, B shut, bonnet and nose.
+Plan L2 turned D1–D7 into numbers: section functions, shut lines, the glasshouse, the tail tiers and the print supports. The same three reviewers challenged it. While re-measuring their points, photo H turned out to be the five-door hatchback. Its divider leans about 44° and its rear shut kinks back to x 36.8, where the sedan's shut is vertical. Everything behind the B-pillar above the belt now comes from the sedan photos S4 and S2. H keeps only the hardpoints both bodies share: the axles, arches, belt, A-pillar, B shut, bonnet and nose.
 
 | Reviewer | Model | Headline points |
 |---|---|---|
@@ -433,18 +433,18 @@ Ready to commit: Sol no (points 3–7), Grok yes, Opus yes after point 7. Every 
 
 The owner judged the Step 4 car: it did not look like his car, and it "looks like a Volvo 950". The new brief was a close look-alike drawn from the pictures, with no badge and without the car's name. The project became **Antares**. The mechanical contract did not change: FIT 0.40, SHUT 0.45, every pivot, stop and landing, and the gates.
 
-The three likeness reviewers from Step 1 scored the Step 4 car 6 (Sol), 5 (Grok) and 4/10 (Opus, "a formal long-boot saloon"). Close-up perspective renders traced the Volvo read to four causes:
-1. **A rear "tunnel".** The rear screen sat about 2 mm below fat green C-pillar walls. The sails had been fitted to photo H, which is the five-door hatchback with fastback glass to the tail. Every saloon photo (S1, S4, ST, TX, O) shows a slim body-colour sail flush with a big rear screen.
+The three likeness reviewers from Step 1 scored the Step 4 car 6 (Sol), 5 (Grok) and 4/10 (Opus, "a formal long-boot sedan"). Close-up perspective renders traced the Volvo read to four causes:
+1. **A rear "tunnel".** The rear screen sat about 2 mm below fat green C-pillar walls. The sails had been fitted to photo H, which is the five-door hatchback with fastback glass to the tail. Every sedan photo (S1, S4, ST, TX, O) shows a slim body-colour sail flush with a big rear screen.
 2. **A slab nose.** Separate lamp boxes sat in a tall panel under a thick bonnet brow, with no beak.
 3. **The tail.** Thin bright stripes and a square boot edge.
 4. **The renders.** Matte grey glazing and orthographic three-quarter views flattened every curve.
 
 ### Decisions
 
-- **D48. Saloon references only behind the B-pillar.** H keeps only the wheelbase and the front hardpoints.
+- **D48. Sedan references only behind the B-pillar.** H keeps only the wheelbase and the front hardpoints.
 - **D49. Flush rear screen, slim sails.** The sail ends at (48.6, ±21.3, 33.0). The screen base is at (46.3, ±21.0), z 34.0 at the centre falling to 33.4 at the corners, with a 0.6 black seal. The deck stays body colour, and the divider trim is gone.
 - **D50. Renders only.** Glazing parts get a glossy graphite material, chosen by part name. Slicing uses the colour keys, so the print is unchanged. The three-quarter and Open views are perspective (36 mm sensor, lens 36·distance/scale, about 46–49 mm); the elevations stay orthographic.
-- **D51. N1 nose.** The target is N, the white 1991 saloon. B's taller 1994 grille reads Volvo-like, so it is not used.
+- **D51. N1 nose.** The target is N, the white 1991 sedan. B's taller 1994 grille reads Volvo-like, so it is not used.
   - One wide silver lamp unit per side runs up under a 0.6 bonnet lip. The lip prints over lamp-top landings 0.24 below it.
   - Between the lamps, the bonnet drops in a body-colour beak to a low black grille (|y| ≤ 7.4, z 18.75–21.35) with two slats, at z 19.3 and 20.35.
   - The beak's flat bottom (z 21.84) prints over the nose-panel landing at 21.6, as the skins do.
@@ -470,7 +470,7 @@ The three likeness reviewers from Step 1 scored the Step 4 car 6 (Sol), 5 (Grok)
 
 ### Verification
 
-Scores are front / side / rear, out of 10, against "reads as the 1990–94 saloon, not a Volvo 940".
+Scores are front / side / rear, out of 10, against "reads as the 1990–94 sedan, not a Volvo 940".
 
 | Round | Sol | Grok | Opus |
 |---|---|---|---|
@@ -491,7 +491,7 @@ Every reviewer accepted the three contested calls: the grille slats, the single 
 
 ### Lessons
 
-- **Check each reference's body style before fitting a silhouette.** The hatchback profile put fastback sails on a saloon.
+- **Check each reference's body style before fitting a silhouette.** The hatchback profile put fastback sails on a sedan.
 - **Zoom in on the signature cues and measure them in model mm.** Here that meant the beak, the lamp corners and the tail split.
 - **Check every reviewer claim against the photo before acting.** In this round, five proposals were rejected and four adopted on photo evidence.
 - **Scale clearances under sloped moving edges by √(1 + slope²).** The gate measures normal distance.

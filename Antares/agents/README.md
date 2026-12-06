@@ -8,8 +8,8 @@ models). They live here, in the `3d-design` repository, next to the model they w
 | [`conductor`](conductor.agent.md) | owns the stages and the endless WORK, ANALYZE, TEST, JUDGE loop; the owner's words over every number; stall detection, method changes, publishing; never sculpts or judges | default |
 | `reference` | Stage 0: free sources of the right variant, factory dimensions from two sources, source map, `reference.blend`, camera rig fitted to hardpoints | default |
 | `3d-designer` | curve network and one lofted skin in final mm (`scripts/exterior.py`), every change citing a reference; headless builds, gates, live Blender display | default |
-| `analytic` (run three times: `analytic-A`, `-B`, `-C`) | at most five ranked visible differences marked on images; a claim goes to work only when a second analyst or `compare.py` confirms it | claude-opus-5.5 / gpt-6.2-sol / gemini-4-neon |
-| `judge-grok` (G) | all-round likeness from the owner's views | grok-4.7 |
+| `analytic` (run three times: `analytic-A`, `-B`, `-C`) | at most five ranked visible differences marked on images; a claim goes to work only when a second analyst or `compare.py` confirms it | claude-opus-5.5 / gpt-6.2-sol / claude-sonnet-5.5 (gemini and grok failed calibration) |
+| `judge-grok` (G) | all-round likeness from the owner's views | claude-opus-5.5 (grok-4.7 failed calibration twice) |
 | `judge-sol` (S) | reference overlays, named lines, sources of every curve | gpt-6.1-sol |
 | `judge-images` (N) | matched photographs and surface craft | claude-sonnet-5.5 |
 | `judge-builder` | Stage 1 shut-line and hinge room check; opening phase print and motion | gpt-6.1-sol |
@@ -80,6 +80,8 @@ python3 Antares/agents/tools/compare.py views   --blend Antares/Antares.blend --
         --lines REF/lines/*.json [--model-lines Antares/data/exterior_lines.json] [--ref REF/curves.json] \
         [--mode symmetric|one-sided] [--line-map REF/line_map.json] --out WORK/cmp/views
 python3 Antares/agents/tools/compare.py zebra   --blend Antares/Antares.blend --cameras REF/cameras/*.json --out WORK/cmp/zebra
+python3 Antares/agents/tools/compare.py glance  --blend Antares/Antares.blend --cameras REF/cameras/*.json front34 rear34 side_L \
+        --lines REF/lines/*.json --out WORK/cmp/glance
 python3 Antares/agents/tools/compare_selftest.py --out WORK/compare_selftest   # negative control: must print SELFTEST: PASS
 ```
 
@@ -105,7 +107,25 @@ python3 Antares/agents/tools/compare_selftest.py --out WORK/compare_selftest   #
   dropped silently). Typical uses: `roof` traced as the silhouette top in photo_front34 or side_photo -> `"silhouette"`; an
   `outline` traced without wheels that climbs into the arches -> `["silhouette", "arch_FL", "arch_RL"]`; a bumper top traced
   on the side return in side_photo -> the side-return model line sliced to that side.
+- Model excess (two-sided outline): a one-sided score cannot see model geometry that sticks out beyond the photo outline, so
+  every line compared with the silhouette is also measured the other way. (a) `"bounds": ["u_min", "u_max", "v_min", "v_max"]`
+  (any subset, in the trace entry or its line-map entry) declares that the trace reaches the car's true extreme in that image
+  direction (side_photo: nose, tail, roof top); body silhouette beyond the trace's extreme there is EXCESS. (b) Inside the
+  traced span, body contour points (wheels hidden, only where exposed on the outside of the full silhouette) whose nearest
+  traced sample is not a trace end, not a dropped sample and not matched to a mapped non-silhouette line, and lies inside the
+  body, are EXCESS by that distance. Millimetres use the camera scale at the ray-cast depth; the gate is the outline gate (PERSP:
+  the camera residual where larger, which is the only allowance). Excess is painted magenta on the overlay; report.md prints one
+  `<line> EXCESS` row per camera with p95 / max, max per kind (span, u_min ...) and the worst places as x, y, z mm with the move.
+  Declare bounds only where the extreme is visibly inside the trace.
+- `glance`: what a person sees. Per camera the model in the four-colour print palette (body dark green, silver for rims /
+  chrome / lenses / lamps, black for tyres / grille / lip / mirrors / wipers / smoked parts, red for tail lamps; explicit
+  silver / graphite / red materials win, otherwise the object name, otherwise body green) under soft studio light on a light
+  neutral background, and the owner's live-viewport look (Workbench solid, studio light, material colour, mid grey).
+  Matched cameras give `pair_<cam>.jpg` = photo left, palette right at the same crop (union of the traced lines and the model
+  mask + 8 %, 900 px high); built-ins give `palette_<cam>.png`; every camera gives `owner_<cam>.png`. All stamped; cameras
+  without a fitted pose are skipped with the reason in report.md. Nothing is judged (`Lines compared: 0`).
 - `zebra`: zebra-stripe and glossy dark-green renders at the given cameras and the three standard views, stamped.
 - The self-test fails the legacy bonnet edge (z +2.3 mm, x +6.6 mm, not straight) and passes a straight, level edge; a half
   trace of that edge fails symmetric, passes one-sided (and still fails the legacy edge one-sided), and passes renamed with
-  `"coverage": "partial"` through a line map that also excludes a line with its reason shown in report.md.
+  `"coverage": "partial"` through a line map that also excludes a line with its reason shown in report.md; a side outline
+  traced with the nose as a declared bound passes the one-sided score but FAILS EXCESS (1.0 mm) on a box grown 1 mm at the nose.

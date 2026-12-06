@@ -10,7 +10,11 @@ Usage: python3 compare_selftest.py [--out DIR] [--blend Antares/Antares.blend]
      extract + curves (+ straightness) + views must PASS (the extractor does not invent curvature).
   D  half of the edge traced: views symmetric (default) must FAIL it on C, --mode one-sided must PASS it on C and FAIL it
      on A; renamed with "coverage": "partial" and mapped by --line-map it passes, and an excluded line shows its reason.
-Prints SELFTEST: PASS (exit 0) only if A fails and B, C and D behave as stated, else SELFTEST: FAIL with details (exit 1).
+  E  model excess: the side outline of the C box traced through a side ORTHO camera (top, rear and bottom edges up to the
+     nose corners, "coverage": "partial", "bounds": the nose direction). On a copy of C grown 1 mm at the nose the
+     one-sided outline score must PASS (the trace still lies on the model) while the EXCESS check FAILS at ~1 mm at the
+     nose; on C itself both pass.
+Prints SELFTEST: PASS (exit 0) only if A fails and B, C, D and E behave as stated, else SELFTEST: FAIL with details (exit 1).
 """
 import argparse
 import json
@@ -25,8 +29,8 @@ import compare  # noqa: E402
 EDGE_X, EDGE_Z, EDGE_Y = -73.2, 21.76, 22.0
 
 
-def build_synthetic_blend(path):
-    """Runs inside Blender: a subdivided box named like a bonnet, front edge at x = -73.2, top z = 21.76."""
+def build_synthetic_blend(path, x_front=EDGE_X):
+    """Runs inside Blender: a subdivided box named like a bonnet, front edge at x = x_front (-73.2), top z = 21.76."""
     import bmesh
     import bpy
     for o in list(bpy.data.objects):
@@ -35,7 +39,7 @@ def build_synthetic_blend(path):
     bm = bmesh.new()
     bmesh.ops.create_cube(bm, size=1.0)
     for v in bm.verts:  # x -73.2..-45, y -30..30, z 12..21.76
-        v.co.x = -73.2 if v.co.x < 0 else -45.0
+        v.co.x = x_front if v.co.x < 0 else -45.0
         v.co.y = -30.0 if v.co.y < 0 else 30.0
         v.co.z = 12.0 if v.co.z < 0 else 21.76
     bmesh.ops.subdivide_edges(bm, edges=bm.edges[:], cuts=7, use_grid_fill=True)
@@ -193,19 +197,63 @@ def main():
     if not d4x.get("excluded") or why_ex not in md4 or "EXCLUDED" not in md4:
         problems.append("D: the excluded line and its reason are not in report.md")
 
+    # Case E: model excess beyond a traced outline (the part a one-sided score cannot see)
+    E = out / "E"; E.mkdir(exist_ok=True)
+    grown = E / "grown_1mm.blend"
+    p = subprocess.run([compare.BLENDER, "-b", "--factory-startup", "--python-exit-code", "1", "-P", str(HERE), "--",
+                        "_build", str(grown), str(EDGE_X - 1.0)], capture_output=True, text=True)
+    if p.returncode != 0 or not grown.exists():
+        raise SystemExit("could not build the grown synthetic blend:\n" + p.stderr[-2000:])
+    import numpy as np
+    WE, HE, mmpp = 1000, 500, 0.05
+    side = compare.camera_dict("selftest_side", WE, HE, "ORTHO", (-59.0, -1000.0, 17.0),
+                               compare.look_rotation((0, -1, 0), (0, 0, 1)), ortho_scale=WE * mmpp, image=None,
+                               status="LOCKED")
+    sidep = E / "cam_selftest_side.json"; sidep.write_text(json.dumps(side, indent=1))
+    corners = [[EDGE_X, -30.0, EDGE_Z], [-45.0, -30.0, EDGE_Z], [-45.0, -30.0, 12.0], [EDGE_X, -30.0, 12.0]]
+    outl = compare.densify(np.asarray(corners), 0.5)
+    ouv = compare.project(side, outl)[0]
+    nose = "u_min" if ouv[0, 0] < ouv[1, 0] else "u_max"
+    etr = {"view": "selftest_side", "camera": str(sidep), "lines": {"outline": {
+        "pts": ouv.round(3).tolist(), "closed": False, "coverage": "partial", "bounds": [nose],
+        "note": "top, rear and bottom edges up to the nose corners; the nose is the traced extreme"}}}
+    etp = E / "lines_outline.json"; etp.write_text(json.dumps(etr, indent=1))
+    ecommon = ["--cameras", sidep, "--lines", etp, "--model-lines", C / "model_lines.json"]
+    rc_e1 = run(["views", "--blend", grown, *ecommon, "--out", E / "grown"], log)
+    rc_e2 = run(["views", "--blend", blend, *ecommon, "--out", E / "same"], log)
+
+    def ecam(d):
+        return rep(f"E/{d}")["cameras"].get("selftest_side", {})
+    e1, e2 = ecam("grown"), ecam("same")
+    e1l, e1x = e1.get("lines", {}).get("outline", {}), (e1.get("excess") or {}).get("outline", {})
+    e2l, e2x = e2.get("lines", {}).get("outline", {}), (e2.get("excess") or {}).get("outline", {})
+    e1md = (E / "grown" / "report.md").read_text()
+    e_res = (f"E excess: grown 1 mm rc={rc_e1} one-sided outline max {e1l.get('max_mm', -1):.3f} mm pass={e1l.get('pass')}, "
+             f"EXCESS max {e1x.get('max_mm', -1):.3f} mm ({nose} {e1x.get('max_mm_by_kind', {}).get(nose, -1):.3f}) "
+             f"pass={e1x.get('pass')}; same box rc={rc_e2} outline pass={e2l.get('pass')}, EXCESS max "
+             f"{e2x.get('max_mm', -1):.3f} mm pass={e2x.get('pass')}")
+    if not e1l.get("pass"):
+        problems.append("E: the one-sided outline score did not pass on the grown box (the case needs it to)")
+    if rc_e1 != 1 or e1x.get("pass") is not False or not (0.8 < e1x.get("max_mm", 0) < 1.2) \
+            or "outline EXCESS" not in e1md:
+        problems.append("E: the 1 mm excess at the nose was not failed (~1 mm) and reported")
+    if rc_e2 != 0 or not e2l.get("pass") or not e2x.get("pass"):
+        problems.append("E: the unchanged box did not pass outline and excess")
+
     (out / "selftest.log").write_text("\n\n".join(log))
-    print(a_res); print(b_res); print(c_res); print(d_res)
+    print(a_res); print(b_res); print(c_res); print(d_res); print(e_res)
     print(f"outputs: {out}")
     if problems:
         print("SELFTEST: FAIL"); [print("  - " + x) for x in problems]
         return 1
     print("SELFTEST: PASS (legacy bonnet edge fails, straight level edge and self-comparison pass; partial traces and "
-          "the line map judged correctly)")
+          "the line map judged correctly; model excess beyond a traced outline fails)")
     return 0
 
 
 if __name__ == "__main__":
     if "--" in sys.argv and sys.argv[sys.argv.index("--") + 1:][:1] == ["_build"]:
-        build_synthetic_blend(sys.argv[sys.argv.index("--") + 2])
+        extra = sys.argv[sys.argv.index("--") + 3:]
+        build_synthetic_blend(sys.argv[sys.argv.index("--") + 2], *(float(x) for x in extra[:1]))
     else:
         sys.exit(main())

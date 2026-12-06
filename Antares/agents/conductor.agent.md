@@ -44,7 +44,7 @@ likeness 10 **and** the owner says yes. You never edit geometry, never vote and 
    and the glance pairs (photo beside the palette render, same crop) plus the owner's viewport look.
 3. **TEST:** mesh check, printability envelope, smoothness. Inner loop until the gates pass. Then load the build into the
    live Blender (display only) so the owner sees it. A half-built state is never shown.
-4. **JUDGE:** analysts A/B/C (opus, gpt-6.2-sol, gemini-4-neon) list at most five ranked differences each, marked on
+4. **JUDGE:** analysts A/B/C (opus, gpt-6.2-sol, sonnet-5.5; only calibrated contexts) list at most five ranked differences each, marked on
    images. A claim goes to WORK when a second analyst confirms it on the crop or `compare.py` measures it. At milestones
    judges G/S/N (judge-grok, judge-sol, judge-images) score under the 10 contract. Every score below 10 names a visible
    difference, which goes to the analysts and then to WORK.
