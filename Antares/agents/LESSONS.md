@@ -125,3 +125,48 @@ reuse any number from that table. The fuel flap is on the right side only (still
    Check every reference for body (four-door sedan) and facelift.
 
 Rules that follow: see the five rules in `PROTOCOL.md`.
+
+## Round 17 Stage 1 (3d-designer): curve network + one lofted skin
+
+1. **Check divider clip signs with a known reference point** before trusting a clipped curve.
+2. **Invented sweeps contradict the evidence.** A plan sweep added "for character" pushed the skin off the daylight
+   opening. Remove what no view shows.
+3. **An x-shift plan deformation folds the skin at the ends.** Scale the sections along the plan rail instead.
+4. **Smooth traces with odd-reflection padding**, which holds the end value and slope. Edge padding bends the ends.
+5. **Use the MANIFOLD boolean solver with clean, closed cutters.** It is about 100x faster than EXACT: the whole build
+   takes 7-8 s.
+6. **One groove per physical line.** Split swept cutters at sharp turns (over 25 deg), run each piece past the corner
+   by half the width, and give every cutter its own tiny width/depth offset. Otherwise coplanar walls leave zero-area
+   slivers and non-manifold edges.
+7. **Measure surface lines on the uncut skin.** Model lines for shut-type edges are the groove centrelines.
+8. **Placeholder coordinates cause false gate failures.** Derive every y from the evidenced section, never a constant.
+9. **Densify a sparse trace in the image (0.3 mm) before lifting it onto a curved surface.** Straight chords between
+   corners cut through the skin.
+10. **Lift camera traces by casting the locked camera's rays onto the skin.** Projecting along an axis destroys the
+    camera constraint. Never move evidence points to "make an edge"; intersect the rays.
+11. **Use the mirror plane as a stereo baseline.** Pair a near-side trace with the mirrored far-side trace in the same
+    locked camera; their rays triangulate 3D without the skin. The pair gap measures the camera error.
+    - It showed the lower-bumper fog lamps at x -70.3..-71.6, |y| 15.9-21.3 (gap 0.4-1.2). The skin-hit lift said
+      -72.5..-74 at |y| 18.6-23.8.
+    - So the lower bumper corners are about 2.5 mm too far forward (Stage 2).
+12. **compare.py `views` uses the symmetric distance.** Partial traces, silhouettes vs centrelines and name/semantic
+    mismatches fail even when ref->model is inside the residual. Read both directions and the semantics before
+    "fixing" shape.
+13. **Do not put in a lateral camera offset by hand.** YS = 0 makes the near-side lifts exact (grille and fog lamp
+    0.0 px). Both +1.2 and -1.2 made every near-side face line fail, and neither fixed the far side.
+14. **Placeholder lamp tops at the bonnet-edge height were wrong by 1.5 mm.** Two locked views (master 3/4 and side)
+    agree that the lamp top is at z 21.3-21.7, above the level bonnet edge at z 19.98. The owner's rule (the edge
+    between the lamps is straight and level) still holds.
+15. **Test the bonnet edge directly.** Intersect the master-camera rays with the level plane z = Z_E.
+    - Quadratic term 0.05 mm over |y| <= 10, straight-fit rms 0.04 mm: there is NO plan bow.
+    - The lift is skewed (dx/dy -0.165), i.e. camera roll/yaw. A z error only shifts the line, it does not skew it.
+16. **Zebra wiggles on near-flat panels were not trace noise.** Raising the centreline smoothing sigma from 0.8 to 2-3
+    left them unchanged. A sigma of 3 on the bonnet broke the bonnet-nose curvature (centreline max 0.53). A sigma of 3
+    on the shoulder broke the boot-edge grooves (non-manifold).
+    - Smoothing changes must be checked against the curves gate and the mesh gate, not only by eye.
+    - Final values: bonnet 2.0, cabin 2.0, deck 0.8, shoulder 1.5.
+17. **A plain loft rounds the tail into a cushion** (owner remark R17). The rear needs a defined boot-lid edge /
+    rear-panel break and a crisp tail-lamp corner, sourced from the rear photo. It is the first Stage 2 item.
+18. **A grazing camera ray is a weak x source.** The lamp outer end from the master 3/4 lands at x -66.2..-68.7. The
+    side photo puts it at -63.7. Forcing x -63.7 onto the master rays gives |y| 25.0-25.3, which is inside the body.
+    - The master (locked, 0.28 mm) wins, and the conflict is reported rather than averaged.
