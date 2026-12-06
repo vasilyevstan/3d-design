@@ -209,3 +209,14 @@ Rules that follow: see the five rules in `PROTOCOL.md`.
   blind brief failed all six contexts: some scored a -5 body at 5-7, others missed the drooping bonnet edge. A line check
   (every main line: straight or curved, level or drooping) and the owner's -5 anchor fixed both; two model families
   that still failed were replaced.
+
+## Stage 2a (designer): face, wheels, ends
+- A ray cast that starts inside the body hits the inner wall, so every placed face part landed at the wrong end of the car. Start ray origins outside the whole 150 mm body (e.g. -200 along the ray), never at a local offset.
+- A convex clip used as an inset chops a non-convex outline: the headlamp lens kept only a 1.4 mm sliver. Inset non-convex outlines along smoothed vertex normals; keep the convex clip only for convex apertures.
+- A global `remove_doubles` after the booleans made four non-manifold edges at a groove junction. Weld only the vertices of zero-area faces, and only when there are any. Print the counts before and after.
+- MANIFOLD booleans leave empty and cutter material slots on the target. End the build with a palette pass: one material per body, all faces index 0.
+- A pipeline step chained with `&&` under `set -e` failed silently (PchipInterpolator rejects repeated x), and the build ran on stale curves for a whole loop. Give each step its own line so `set -e` stops the run. Make tables strictly increasing before pchip.
+- compare.py `views` needs `pts` on every curves.json top-level entry, and every model line named in the review line map (e.g. `bumper_rear_top_cut` as a line-only outline).
+- A cabin cavity offset along the local gradient (t - WALL*sqrt(1+|grad|^2)) under-cuts convex corners. The cant-rail corner came out 0.54-0.67 thick for a 0.9 design wall, and raising WALL to 1.25 only reached 0.63-0.68. Use a true offset in each section (erode the heightfield with a disc of radius WALL): the B-pillar top and divider are now 1.0, and the groove web 0.78.
+- When two locked cameras pull the same coordinate opposite ways (roof: side camera says 1.1-1.4 too high, master front 3/4 says 1.6-1.8 too low at the far rail), stop moving it and report the conflict. The master's roof trace includes the raised sunroof panel, which the model does not have.
+- Moving the headlamp side end 1.5 rearward to suit the side photo cleared the side photo (1.55 -> 0.68) but broke the near lamp in the master (0.00 -> 0.73), and the side photo is believed stretched 1-2 % horizontally near the ends. It was reverted (master wins) and reported.

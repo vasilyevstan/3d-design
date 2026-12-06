@@ -40,6 +40,7 @@ RIM_R = 203.2 * S                         # 16 in rim
 TRACK_HALF = (1477 + 1476) / 4.0 * S
 W_MAX = 1760 / 2.0 * S                    # factory width
 GROOVE_W, GROOVE_D = 0.32, 0.22
+EXT_T = float(os.environ.get('EXT_T', '0.10'))   # bonnet side shut end past the lamp-top groove centre at T
 
 
 def pts(name):
@@ -101,7 +102,7 @@ def smoothstep(e0, e1, x):
 CL = pts('centreline')
 X_EDGE, Z_EDGE = (float(v) for v in np.asarray(NET['bonnet_front_edge']['pts'])[0, [0, 2]])   # bonnet front edge
 X_WS, X_BL = -31.1, 49.9              # windscreen base and backlight base on the centreline (side photo)
-X_BOOT_EDGE = 70.8                    # deck rear corner (side photo, x 70.8 z ~28.6); the rear face drops vertically from it
+X_BOOT_EDGE = 70.3                    # deck flat to its break (side photo deck edge 69.61 at |y| 20 -> centre 70.6); the rear face drops vertically from it
 # piecewise smoothing: the bonnet nose, bonnet, cabin, deck and rear face are smoothed separately so the edges stay put
 _segs = [(-75.0, X_EDGE, 0.0), (X_EDGE, X_WS, 2.0), (X_WS, X_BL, 2.0), (X_BL, X_BOOT_EDGE, 0.8), (X_BOOT_EDGE, 75.0, 0.0)]   # sigma: zebra-smooth panels (trace noise is curvature noise)
 _cx, _cz = [], []
@@ -113,12 +114,28 @@ CX, CZ = np.concatenate(_cx), np.concatenate(_cz)
 _o = np.argsort(CX, kind='stable'); CX, CZ = CX[_o], CZ[_o]
 
 
-def zC(x):
+def zC_net(x):
     return np.interp(x, CX, CZ)
 
 
 UND = pts('underside')
-zB = pchip(UND[:, 0], UND[:, 2])
+zB_net = pchip(UND[:, 0], UND[:, 2])
+# Stage 2a: the loft is boxed at both ends (bonnet carried forward past its front edge with its own slope, deck carried
+# rearward level, flat bottoms); the end faces are cut from it by the end sweeps (centre profile x plan set-back, below)
+S_BON = float((zC_net(X_EDGE + 0.3) - Z_EDGE) / 0.3)    # bonnet slope at its front edge (side photo)
+X_DECK = 70.3
+Z_DECK = float(zC_net(X_DECK))
+
+
+def zC(x):
+    x = np.asarray(x, float); z = zC_net(x)
+    z = np.where(x < X_EDGE, smax(Z_EDGE + S_BON * (x - X_EDGE), 17.6, 0.3), z)
+    return np.where(x > X_DECK, Z_DECK, z)
+
+
+def zB(x):
+    x = np.asarray(x, float)
+    return np.where(x < -71.6, float(zB_net(-71.6)), np.where(x > 72.5, float(zB_net(72.5)), zB_net(x)))
 
 # cabin profile (windscreen - roof - backlight), extended below the cowl/deck so G sinks under H outside the cabin
 _m = (CX >= X_WS) & (CX <= X_BL)
@@ -173,7 +190,8 @@ def wE(x):           # inner edge of the shoulder = bonnet / door-top / boot shu
 
 W_GLASS = 23.6       # glass base (front34 triangulation of the belt)
 K_GLASS = 4.1        # tumblehome: belt |y| 23.6 -> roof rail |y| 20.2 over 14 mm height (front34 + side photo)
-ROOF_P = 3.0         # roof cross-section exponent (flatter top than a parabola, same centre and dlo pin; front34 roof tangent)
+ROOF_P = 4.0         # roof cross-section exponent: Stage 2a flatter crown (side camera roof high at the centre, master
+                     # front 3/4 silhouette wants the far cant rail higher), same centre and dlo pin
 ROOF_CROWN = 2.4     # roof centre minus roof at |y| = 20 (rear photo roof edge 1.0 mm lower at |y| 11.4)
 A_PILLAR = 2.2      # UNKNOWN: A-pillar surface width (front34 reading, smallest assumption)
 Z_M = 15.3           # widest level (rubbing strip, side photo)
@@ -191,34 +209,80 @@ def zSill(x):
     return np.interp(x, s[:, 0], s[:, 2])
 
 
-# plan corner map (plan_halfwidth front and rear setbacks)
-PL = pts('plan_halfwidth')
-_pf = PL[PL[:, 0] < -49]; _pr = PL[PL[:, 0] > 60]
-_PV = pts('plan_halfwidth_valance'); _PV = _PV[np.abs(_PV[:, 1]) > 1.0]; _PV = _PV[np.argsort(_PV[:, 0])]
-X_PF = float(_pf[:, 0].max())       # behind this the front plan is full width
-# The plan rail scales each section's width (a loft of the sections along the plan rail, monotonic: no folds).
-# Front: flat face lamp to lamp (|y| <= 10.2 at x -75), rounding to the full width at x -66; rear likewise.
-_pf = _pf[_pf[:, 1] > 1.0]; _pr = _pr[_pr[:, 1] > 1.0]
-_WPF = pchip(_pf[:, 0], _pf[:, 1])
-_WPR = pchip(_pr[:, 0], _pr[:, 1])
-
-
-_WPV = pchip(_PV[:, 0], np.abs(_PV[:, 1]))
-Z_VAL = (12.0, 13.6)  # valance step (lower bumper under the upper bumper, front34_master + side_photo)
-
-
+# plan corner map (Stage 2a, band model). The centre profile (centreline top, underside bottom) gives, per height z, the
+# frontmost x_f(z) and rearmost x_r(z) of the body at y = 0. At height z the body reaches |y| where its distance from the
+# end, d = x - x_f(z) (or x_r(z) - x), equals the set-back dx(|y|) of that band (curves.json plan_setback):
+#   front: bumper bar and lower bumper DF (z <= 16.6), headlamp band DL (z >= 17.5), blended between (the bar top shelf);
+#   rear : bumper bar DR_BAR (z <= 18.2), lamp panel and deck DR_UP (z >= 19.0).
+# So the nose and tail faces keep the side-photo profile at every |y| (blunt vertical bar, raked lamp face, vertical
+# lamp panel) and the corners follow the plan set-backs; each x-section keeps its x (no folds).
+PSB = NET['plan_setback']
+def _inv(tab):
+    t = np.asarray(tab, float); t = t[t[:, 1] > 0] if (t[:, 1] == 0).sum() > 1 else t
+    y0 = float(np.asarray(tab, float)[np.asarray(tab, float)[:, 1] == 0][:, 0].max())
+    dk = np.concatenate([[0.0], t[t[:, 1] > 0][:, 1]]); yk = np.concatenate([[y0], t[t[:, 1] > 0][:, 0]])
+    f = pchip(dk, yk)
+    return lambda d: np.where(np.asarray(d) < 0, y0, f(np.maximum(d, 0.0)))
+_IF, _IL, _IRB, _IRU = (_inv(PSB[k]) for k in ('front_bar', 'front_lamp', 'rear_bar', 'rear_upper'))
+_ZB_F, _ZB_R = PSB['bands']['front']['bar_lamp_blend_z'], PSB['bands']['rear']['bar_upper_blend_z']
 def plan_scale(x, z=None):
+    """loft plan (bumper-bar level): front DF from x -75, rear DR_BAR from x 75; the end sweeps cut the other bands"""
     x = np.asarray(x, float)
     f = np.ones_like(x)
-    mf = x < X_PF; mr = x > 60.0
-    f[mf] = np.minimum(_WPF(x[mf]) / W_MAX, 1.0)
-    f[mr] = np.minimum(_WPR(x[mr]) / W_MAX, 1.0)
-    if z is not None:
-        z = np.asarray(z, float)
-        fl = f.copy(); fl[mf] = np.minimum(_WPV(np.maximum(x[mf], _PV[:, 0].min())) / W_MAX, f[mf])
-        s = smoothstep(Z_VAL[0], Z_VAL[1], z)
-        f = fl + (f - fl) * s
+    mf, mr = x < -45.0, x > 50.0
+    f[mf] = np.minimum(_IF(x[mf] + 75.5) / W_MAX, 1.0)   # 0.5 proud: the end sweep cuts the corner
+    f[mr] = np.minimum(_IRB(75.5 - x[mr]) / W_MAX, 1.0)
     return f
+
+
+def _tab(t, extra):
+    return np.vstack([np.asarray(t, float), extra])
+
+
+_TF = _tab(PSB['front_bar'], [[W_MAX + 0.5, 26.0], [40.0, 40.0]])
+_TL = _tab(PSB['front_lamp'], [[W_MAX + 0.5, 9.0], [40.0, 23.0]])
+_TRB = _tab(PSB['rear_bar'], [[W_MAX + 0.5, 11.0], [40.0, 25.0]])
+_TRU = _tab(PSB['rear_upper'], [[W_MAX + 0.5, 11.0], [40.0, 25.0]])
+
+
+_DXF = {}
+
+
+def _dx(tab, y):     # monotone smooth set-back (a linear table facets the corner)
+    k = id(tab)
+    if k not in _DXF:
+        _DXF[k] = pchip(tab[:, 0], tab[:, 1])
+    return _DXF[k](np.abs(y))
+
+
+def end_setback(front, y, z):
+    """plan set-back dx(|y|) of the end face at height z (0 on the centre profile)"""
+    if front:
+        t = smoothstep(_ZB_F[0], _ZB_F[1], z); d = _dx(_TF, y) * (1 - t) + _dx(_TL, y) * t
+        f = smoothstep(21.5, 22.5, z)          # above the lamp tops the sweep leaves the bonnet alone
+    else:
+        t = smoothstep(_ZB_R[0], _ZB_R[1], z); d = _dx(_TRB, y) * (1 - t) + _dx(_TRU, y) * t
+        f = smoothstep(29.6, 30.4, z)          # above the deck
+    return d * (1 - f) - 1.5 * f
+
+
+def end_profiles():
+    """centre profiles of the end faces (x, z), bottom -> top, from the network centreline and underside. The bar faces
+    are carried 0.3 beyond the loft cap (x -75 / 75), so the sweep crosses the loft there instead of lying on it."""
+    clf = CL[CL[:, 0] <= X_EDGE + 1e-6][:, [0, 2]]; clf = clf[np.argsort(clf[:, 0])]
+    unf = UND[UND[:, 0] <= -72.0 + 1e-6][:, [0, 2]]; unf = unf[np.argsort(-unf[:, 0])]   # lip front up to the bar
+    k = (unf[1, 0] - unf[0, 0]) / (unf[1, 1] - unf[0, 1])
+    lip0 = [unf[0, 0] + k * (3.0 - unf[0, 1]), 3.0]       # lip front carried straight down through the loft bottom
+    rake = (clf[-1, 0] - clf[-2, 0]) / (clf[-1, 1] - clf[-2, 1])
+    top = [clf[-1, 0] + rake * (33.0 - clf[-1, 1]), 33.0]  # headlamp rake carried up (above the edge it is ahead of the bonnet)
+    F = np.vstack([[lip0], unf, clf, [top]])
+    clr = CL[CL[:, 0] >= 70.5][:, [0, 2]]; clr = clr[np.lexsort((clr[:, 1], -clr[:, 0]))]
+    unr = UND[UND[:, 0] >= 73.6 - 1e-6][:, [0, 2]]; unr = unr[np.argsort(unr[:, 0])]
+    R = np.vstack([[[unr[0, 0], 3.0]], unr, clr, [[70.35, 29.75], [70.2, 30.2], [70.2, 33.0]]])
+    # push (cut-face beyond the loft cap): only where the set-back is ~0, i.e. on the flat middle of the bar face
+    F = np.hstack([F, np.maximum(0.0, -74.4 - F[:, :1]) * 0.5])
+    R = np.hstack([R, np.maximum(0.0, R[:, :1] - 74.4) * 0.5])
+    return F, R
 
 
 # ------------------------------------------------------------------------------------------------ top heightfield
@@ -384,7 +448,7 @@ def run():
         m.diffuse_color = (*rgb, 1)
         return m
 
-    M_BODY = material('body_green', (0.012, 0.035, 0.018), 0.35)
+    M_BODY = material('body_green', (0.035, 0.075, 0.05), 0.35)    # lifted so the form reads (owner: dark green, almost black)
     M_GRAPH = material('graphite', (0.02, 0.02, 0.022), 0.6)
     M_SILV = material('silver', (0.6, 0.6, 0.62), 0.3, 0.8)
     M_RED = material('red', (0.5, 0.02, 0.02), 0.4)
@@ -405,7 +469,53 @@ def run():
     body.data.materials.append(M_BODY)
     print('skin', len(V), 'verts', round(time.time() - t0, 1), 's')
 
-    # BVH of the uncut skin, for snapping lines
+    # ---------------------------------------------------------------- end faces (nose and tail): one swept cutter each
+    # surface x(s, y) = profile_x(s) -/+ set-back(|y|, z(s)); closed with a far wall, subtracted once from the boxed loft
+    def end_cutter(name, P, front):
+        # resample the profile by arc length (0.08) so the cut face has regular rows along its creases
+        seg = np.linalg.norm(np.diff(P[:, :2], axis=0), axis=1); sa = np.concatenate([[0], np.cumsum(seg)])
+        ss = np.unique(np.concatenate([np.arange(0, sa[-1], 0.08), sa]))
+        Px = np.interp(ss, sa, P[:, 0]); Pz = np.interp(ss, sa, P[:, 1]); Pp = np.interp(ss, sa, P[:, 2])
+        ys = np.unique(np.concatenate([np.linspace(-34.0, 34.0, 341), [0.0]]))
+        sg = -1.0 if front else 1.0                # front: the cut face is x <= surface (material removed ahead)
+        far = -95.0 if front else 95.0
+        nY = len(ys)
+        Vc = []
+        for x0, z0, p0 in zip(Px, Pz, Pp):
+            d = end_setback(front, ys, z0)
+            d = d - p0 * (1.0 - smoothstep(0.0, 0.3, d))
+            Vc.extend((x0 - sg * dd, y, z0) for y, dd in zip(ys, d))
+        nS = len(Px)
+        for x0, z0 in zip(Px, Pz):
+            Vc.extend((far, y, z0) for y in ys)
+        off = nS * nY
+        Fc = []
+        for i in range(nS - 1):
+            for j in range(nY - 1):
+                a, b = i * nY + j, (i + 1) * nY + j
+                Fc.append((a, a + 1, b + 1, b)); Fc.append((off + a, off + b, off + b + 1, off + a + 1))
+        for i in range(nS - 1):                       # side walls y = -34 / +34
+            for j in (0, nY - 1):
+                a, b = i * nY + j, (i + 1) * nY + j
+                Fc.append((a, b, off + b, off + a))
+        for i in (0, nS - 1):                         # bottom and top walls
+            for j in range(nY - 1):
+                a = i * nY + j
+                Fc.append((a, off + a, off + a + 1, a + 1))
+        ob = mk_mesh(name, Vc, Fc)
+        bm = bmesh.new(); bm.from_mesh(ob.data); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(ob.data); bm.free()
+        return ob
+    _PF, _PR = end_profiles()
+    end_obs = [end_cutter('end_front', _PF, True), end_cutter('end_rear', _PR, False)]
+
+    for ob in end_obs:
+        md = body.modifiers.new(ob.name, 'BOOLEAN'); md.operation = 'DIFFERENCE'; md.object = ob; md.solver = 'MANIFOLD'
+        bpy.context.view_layer.objects.active = body
+        bpy.ops.object.modifier_apply(modifier=md.name)
+        bpy.data.objects.remove(ob, do_unlink=True)
+    print('ends cut', len(body.data.vertices), 'verts', round(time.time() - t0, 1), 's')
+
+    # BVH of the skin (ends cut, no openings), for snapping lines
     def bvh_of(ob):
         bm = bmesh.new(); bm.from_mesh(ob.data); bm.transform(ob.matrix_world)
         t = BVHTree.FromBMesh(bm); bm.free(); return t
@@ -434,7 +544,7 @@ def run():
                 t = fp / (fp - fq); out.append(P + t * (Q - P))
         return out
 
-    def shrink(poly, d):
+    def shrink_cv(poly, d):
         """inward offset of a (near-)convex polygon: clip by each edge moved inward by d."""
         poly = [np.asarray(p, float) for p in poly]
         if area2(poly) < 0: poly = poly[::-1]
@@ -446,6 +556,26 @@ def run():
             nrm = np.array([e[1], -e[0]]) / L      # outward for CCW
             res = clip(res, nrm[0], nrm[1], nrm @ P - d)
         return np.array(res)
+
+    def shrink(poly, d):
+        """inward offset of a (possibly non-convex) outline: resample at 0.05, move every vertex along its smoothed
+        inward normal by d (a convex edge clip chops a non-convex lamp outline)."""
+        poly = [np.asarray(p, float) for p in poly]
+        if area2(poly) < 0: poly = poly[::-1]
+        P = np.vstack(poly + [poly[0]])
+        seg = np.linalg.norm(np.diff(P, axis=0), axis=1); sa = np.concatenate([[0], np.cumsum(seg)])
+        t = np.arange(0, sa[-1], 0.05)
+        Q = np.c_[np.interp(t, sa, P[:, 0]), np.interp(t, sa, P[:, 1])]
+        T = np.roll(Q, -1, 0) - np.roll(Q, 1, 0)
+        for _ in range(int(d / 0.05) + 2):
+            T = (np.roll(T, -1, 0) + 2 * T + np.roll(T, 1, 0)) / 4
+        T /= np.linalg.norm(T, axis=1)[:, None]
+        Nin = np.c_[-T[:, 1], T[:, 0]]             # inward (left of travel) for CCW
+        R = Q + Nin * d
+        # drop vertices that crossed (closer than d to the original outline)
+        dm = np.min(np.linalg.norm(R[:, None, :] - Q[None, ::2, :], axis=2), axis=1)
+        R = R[dm > 0.8 * d]
+        return R[::2]
 
     # wheel wells: arch outline (side photo) closed below the ground, cut from outside to |y| 18.3
     wells = []
@@ -473,20 +603,34 @@ def run():
     poly_rd = keep_side(clip(list(dlo), -1, 0, -xb1), qd[0], qd[3], [xb1 + 1.0, 35.0])
     poly_q = keep_side(list(dlo), qd[1], qd[2], [qd[:, 0].max() + 3.0, 32.0])
     # the aperture IS the daylight opening (side photo); 0.05 only keeps the cut edges off the traced vertices
-    win_polys = {'front': shrink(front, 0.05), 'rear': shrink(poly_rd, 0.05), 'quarter': shrink(poly_q, 0.05)}
+    win_polys = {'front': shrink_cv(front, 0.05), 'rear': shrink_cv(poly_rd, 0.05), 'quarter': shrink_cv(poly_q, 0.05)}
     apert = []
     for k, poly in win_polys.items():
         apert.append(prism_xz('win_%s_L' % k, poly, -40.0, -14.0))
         apert.append(prism_xz('win_%s_R' % k, poly, 14.0, 40.0))
 
-    # cabin cavity: inner offset of the greenhouse (normal offset 0.9 -> vertical offset 0.9 sqrt(1 + |grad T|^2))
-    WALL = 0.9
+    # cabin cavity: inner offset of the greenhouse. Stage 2a print: a TRUE offset in each cross-section (erosion of the
+    # heightfield by a disc of radius WALL in (w, z), the x slope folded in as sqrt(1 + tx^2)); the old local-gradient
+    # offset left the convex cant-rail corner 0.54-0.67 thick at the B-pillar top, divider and C-pillar base
+    WALL = 1.0
     Z_LOW = 23.0
 
     def Tin(x, w):
-        e = 0.05
-        t = T(x, w); tx = (T(x + e, w) - T(x - e, w)) / (2 * e); tw = (T(x, w + e) - T(x, np.maximum(w - e, 0)) ) / (2 * e)
-        return t - WALL * np.sqrt(1 + tx ** 2 + tw ** 2)
+        x0 = float(np.asarray(x).ravel()[0]); w = np.asarray(w, float)
+        st_ = 0.02; K = int(np.ceil(WALL / st_))
+        we = np.arange(-K * st_, 23.2 + WALL + 1e-9 + K * st_, st_)
+        xe = np.full_like(we, x0); e = 0.05
+        t = T(xe, np.abs(we)); tx = (T(xe + e, np.abs(we)) - T(xe - e, np.abs(we))) / (2 * e)
+        fx = np.sqrt(1 + tx ** 2)
+        best = np.full(len(we), np.inf)
+        for k in range(-K, K + 1):
+            dw = k * st_
+            r = np.sqrt(max(WALL ** 2 - dw ** 2, 0.0))
+            cand = np.roll(t - r * fx, -k)
+            if k > 0: cand[-k:] = np.inf
+            elif k < 0: cand[:-k] = np.inf
+            best = np.minimum(best, cand)
+        return np.interp(w, we, best)
 
     cav_rings = []
     for x in np.arange(-40.0, 58.0, 0.25):
@@ -584,7 +728,7 @@ def run():
 
     groove_obs = []
 
-    def groove(name, P, closed=False, step=0.15, ext=0.0):
+    def groove(name, P, closed=False, step=0.15, ext=0.0, width=None):
         P = np.array(P, float)
         if ext:   # T-junction ends: move the end cap off the other groove's centre plane (still inside it)
             for i, j in ((0, 1), (-1, -2)):
@@ -595,7 +739,7 @@ def run():
         Sx, N = Sx[keep], N[keep]
         model_lines[name] = {'pts': np.round(Sx, 3).tolist(), 'closed': closed, 'straight': False,
                              'note': 'groove centreline snapped to the skin'}
-        hw = GROOVE_W / 2
+        hw = (width or GROOVE_W) / 2
         # a swept rectangle folds on itself at a sharp turn: split the path there into separate cutters, each run
         # past the corner by the half width so their union fills the corner
         if closed:
@@ -647,13 +791,18 @@ def run():
     G_LINES = ['shut_door_FL', 'shut_door_RL', 'shut_door_RL_rear', 'shut_door_FR', 'shut_door_RR', 'shut_door_RR_rear',
                'shut_door_FL_link', 'shut_door_FR_link', 'shut_door_RL_rear_link_top', 'shut_door_RR_rear_link_top',
                'shut_door_RL_rear_link_arch', 'shut_door_RR_rear_link_arch',   # closure links (not in any photo)
-               'foglamp_L', 'foglamp_R',
                'shut_bonnet', 'shut_boot', 'bumper_front_top_L', 'bumper_front_top_R']
     for nme in G_LINES:
         e = NET[nme]
         # T-junction ends (bonnet side shut meets the lamp-top shut at T; door shuts meet the window / divider / arch):
         # end caps pushed 0.07 into the other groove so no coincident caps leave needle faces
-        groove(nme, e['pts'], e.get('closed', False), ext=0.0 if e.get('closed', False) else 0.07)
+        P_ = np.asarray(e['pts'], float)
+        if nme.startswith('bumper_front_top'):    # Stage 2a: across the nose the bumper top is the bar-shelf crease
+            line_only(nme, P_)
+            groove(nme + '_side', P_[np.abs(P_[:, 1]) >= 25.2])
+            continue
+        groove(nme, P_, e.get('closed', False), ext=0.0 if e.get('closed', False) else (EXT_T if nme == 'shut_bonnet' else 0.07),
+               width=0.40 if nme.endswith('_FL_link') or nme.endswith('_FR_link') else None)   # print: A-foot link >= 0.30 on the skin
     # boot lid trailing edge shut just under the edge; bonnet front shut just under the bonnet edge (lamp to lamp)
     # tail: the boot lid rear shut runs along the tail lamp top line (z 26, rear photo) between the boot side shuts
     # (|y| 20.6); the lamp outlines are open grooves ending in it (no parallel grooves 0.25 apart)
@@ -663,18 +812,15 @@ def run():
     half = np.vstack([[[xb, -20.6, 26.0]], ttop[:1]])
     groove('shut_boot_rear', np.vstack([half, (half * [1, -1, 1])[::-1]]))
     # rear bumper top = the tail lamp bottom: ONE groove (side trace -> lamp bottom -> rear trace, rear photo)
+    # Stage 2a: the rear bumper top and the lamp outlines are the end-face creases and the colour inlays (no grooves)
     BS = np.array(NET['bumper_rear_top_L']['pts']); BR = np.array(NET['bumper_rear_top']['pts'])
-    lb = TL[4:]                                            # outer bottom -> inner bottom, z 18.9
-    hb = np.vstack([BS[BS[:, 0] < lb[0, 0] - 1.0], lb, BR[(BR[:, 1] > lb[-1, 1] + 1.0) & (BR[:, 1] < 0)], [[BR[0, 0], 0.0, BR[0, 2]]]])
-    groove('bumper_rear_top_cut', np.vstack([hb, (hb[:-1] * [1, -1, 1])[::-1]]))
     line_only('bumper_rear_top', BR)
     line_only('bumper_rear_top_L', BS); line_only('bumper_rear_top_R', BS * [1, -1, 1])
+    # the shared bumper top: left side return -> rear face -> right side return (name kept for the review line map)
+    _bl = BS[np.argsort(BS[:, 0])]; _br = BR[np.argsort(BR[:, 1])]
+    line_only('bumper_rear_top_cut', np.vstack([_bl, _br, (_bl * [1, -1, 1])[::-1]]))
     for sgn, sfx in ((1, 'L'), (-1, 'R')):
-        groove('tail_lamp_' + sfx + '_cut', np.vstack([[[xb, -20.6, 26.0]], ttop[1:], TL[4:5]]) * [1, sgn, 1], ext=0.07)
-        groove('tail_lamp_' + sfx + '_inner', np.vstack([ttop[:1], TL[7:8]]) * [1, sgn, 1], ext=0.07)
         line_only('tail_lamp_' + sfx, TL * [1, sgn, 1], True)
-    # bumper front top across the face (lamp and grille bottoms sit on it)
-    groove('bumper_front_face', [[-72.3, y, 16.45] for y in np.linspace(-25.0, 25.0, 41)])
     # nose: the bonnet front shut IS the bonnet front edge, straight and level lamp to lamp (owner), continuing along
     # the lamp tops to the wing-top shuts (|y| 24); lamp outlines are open U grooves ending in it, grille sides run
     # down to the bumper face groove (one groove per physical line)
@@ -682,17 +828,250 @@ def run():
     iJ = NET['lamp_opening_L'].get('split', {'J': 1})['J']   # no split before the camera lift (skin-only pass)
     BE = np.array(NET['bonnet_front_edge']['pts'])
     topL = LP[:iJ + 1]                                    # T_L -> J_L
-    shf = np.vstack([topL, BE[1:-1], (topL * [1, -1, 1])[::-1]])
-    groove('shut_bonnet_front', shf)
+    # Stage 2a: the lamp tops are the headlamp-unit edges (colour bodies below); the shut groove is the bonnet front
+    # edge itself, straight and level lamp to lamp (owner), ending in the lamp units' inner top corners
+    groove('shut_bonnet_front', BE, ext=0.10)
     for sgn, sfx in ((1, 'L'), (-1, 'R')):
-        groove('lamp_opening_' + sfx + '_cut', np.vstack([LP[iJ:], LP[:1]]) * [1, sgn, 1], ext=0.07)
         line_only('lamp_opening_' + sfx, LP * [1, sgn, 1], True)
-    GO = np.array(NET['grille_opening']['pts'])          # closed loop; its top is the bonnet front edge
-    gu = GO[GO[:, 2] < Z_EDGE - 0.35]                      # sides and bottom (below the shared top)
-    k0 = int(np.argmax(np.abs(np.diff(np.vstack([gu, gu[:1]])[:, 1])) > 2.0)) + 1   # break where the loop wraps over the top
-    gu = np.roll(gu, -k0, axis=0)
-    groove('grille_cut', gu, ext=0.07)
+    GO = np.array(NET['grille_opening']['pts'])
     line_only('grille_opening', GO, True)
+    # ---------------------------------------------------------------- face colour bodies (Stage 2a)
+    # Each part is a sheet solid on the skin: a 2-D outline in a projection frame (direction d into the body), a
+    # triangulated grid inside it, every vertex ray-cast along d onto the skin, front = hit + d*f0, back = hit + d*f1.
+    # The body gets the matching pocket (same outline, front 1 mm proud, back at the part's back), so each colour body
+    # is a separate watertight solid sitting in its pocket (touching the body, no floating parts).
+    from mathutils.geometry import delaunay_2d_cdt
+    from mathutils import Vector as _V2
+    inlay_cut = []          # pocket cutters (subtracted from the body)
+    colour_obs = []         # (object, material)
+
+    def frame(yaw_deg, side):
+        a = math.radians(yaw_deg)
+        d = np.array([math.cos(a), side * math.sin(a), 0.0])      # side -1: left (-y) part, looking from front-left
+        u = np.array([-d[1], d[0], 0.0]); v = np.array([0.0, 0.0, 1.0])
+        return d, u, v
+
+    def inside(poly, P):
+        x, y = P[:, 0], P[:, 1]; res = np.zeros(len(P), bool)
+        n = len(poly)
+        for i in range(n):
+            x1, y1 = poly[i]; x2, y2 = poly[(i + 1) % n]
+            c = ((y1 > y) != (y2 > y)) & (x < (x2 - x1) * (y - y1) / (y2 - y1 + 1e-15) + x1)
+            res ^= c
+        return res
+
+    def resample(poly, step):
+        P = np.vstack([poly, poly[:1]])
+        seg = np.linalg.norm(np.diff(P, axis=0), axis=1); sa = np.concatenate([[0], np.cumsum(seg)])
+        n = max(8, int(sa[-1] / step))
+        t = np.linspace(0, sa[-1], n, endpoint=False)
+        return np.c_[np.interp(t, sa, P[:, 0]), np.interp(t, sa, P[:, 1])]
+
+    def sheet(name, poly, fr, f0, f1, step=0.2, bvh=None):
+        """closed solid between hit+d*f0 and hit+d*f1 over the 2-D outline poly (u, v) in frame fr"""
+        d, u, v = fr
+        poly = resample(np.asarray(poly, float), step)
+        lo, hi = poly.min(0), poly.max(0)
+        gu, gv = np.meshgrid(np.arange(lo[0] + step / 2, hi[0], step), np.arange(lo[1] + step / 2, hi[1], step))
+        G = np.c_[gu.ravel(), gv.ravel()]
+        G = G[inside(poly, G)]
+        # keep grid points off the outline (no slivers)
+        if len(G):
+            dmin = np.min(np.linalg.norm(G[:, None, :] - poly[None, :, :], axis=2), axis=1)
+            G = G[dmin > 0.5 * step]
+        pts2 = np.vstack([poly, G]); m = len(poly)
+        res = delaunay_2d_cdt([_V2((float(a), float(b))) for a, b in pts2], [(i, (i + 1) % m) for i in range(m)],
+                              [list(range(m))], 1, 1e-6)
+        ov, _, of = res[0], res[1], res[2]
+        O = np.array([[p[0], p[1]] for p in ov])
+        bt = bvh or skin
+        H = []
+        for a, b in O:
+            o = a * u + b * v - 200.0 * d
+            h = bt.ray_cast(_V2(o), _V2(d))[0]
+            if h is None:
+                return None
+            H.append(np.array(h))
+        H = np.array(H)
+        Fv = H + d * f0; Bv = H + d * f1
+        n = len(O)
+        # boundary loop in output indices: map the original outline vertices
+        orig = res[3]
+        loop = []
+        for i in range(m):
+            for k, ol in enumerate(orig):
+                if i in ol:
+                    loop.append(k); break
+        Fc = [tuple(f) for f in of] + [tuple(n + k for k in f[::-1]) for f in of]
+        for i in range(len(loop)):
+            a, b = loop[i], loop[(i + 1) % len(loop)]
+            Fc.append((a, n + a, n + b, b))
+        ob = mk_mesh(name, np.vstack([Fv, Bv]), Fc)
+        bm = bmesh.new(); bm.from_mesh(ob.data); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(ob.data); bm.free()
+        return ob
+
+    def part(name, poly, fr, f0, f1, mat, pocket=True, step=0.2):
+        ob = sheet(name, poly, fr, f0, f1, step)
+        ob.data.materials.append(mat); colour_obs.append(ob)
+        if pocket:
+            c = sheet(name + '_pocket', poly, fr, -1.0, f1, step)
+            inlay_cut.append(c)
+        return ob
+
+    def uv(P, fr):
+        d, u, v = fr
+        P = np.asarray(P, float)
+        return np.c_[P @ u, P @ v]
+
+    # headlamp units (master front 3/4, close front photos): black surround = the lamp opening; clear main lens and
+    # clear indicator lens set 0.35 inside it, 0.15 recessed, separated by the surround's divider (|y| 21.2-22.3)
+    LP = np.array(NET['lamp_opening_L']['pts'])
+    for sgn, sfx in ((1, 'L'), (-1, 'R')):
+        fr = frame(40.0, sgn)                          # lamp seen from front-outboard: front face and side wrap both hit
+        P = LP * [1, sgn, 1]
+        P[:, 1] = np.sign(P[:, 1]) * np.maximum(np.abs(P[:, 1]), 10.6)   # inner end stops at the grille end (|y| 10.45)
+        po = uv(P, fr)
+        sur = part('headlamp_surround_' + sfx, po, fr, 0.10, 0.80, M_GRAPH)
+        # divider: the u of the surface points at |y| 21.2 and 22.3 (lamp face)
+        def u_at(yabs):
+            h = skin.ray_cast(Vector((-90.0, -sgn * yabs, 19.0)), Vector((1, 0, 0)))[0]
+            return float(np.array(h) @ fr[1])
+        u1, u2 = u_at(21.45), u_at(21.95)            # divider web 0.5 (print floor 0.45; photo: a thin seam)
+        # inner (main lamp) side has the larger |y|... orientation by sign of u along -sgn*y
+        s_ = 1.0 if u2 > u1 else -1.0
+        main = clip(list(po), s_, 0.0, s_ * u1)          # keep the side of u1 toward the centre
+        ind = clip(list(po), -s_, 0.0, -s_ * u2)
+        for nm2, pl in (('main', main), ('ind', ind)):
+            sh = shrink(pl, 0.35)
+            if len(sh) < 3: continue
+            lens = sheet('headlamp_%s_%s' % (nm2, sfx), sh, fr, 0.25, 0.80)
+            lens.data.materials.append(M_SILV); colour_obs.append(lens)
+            cut = sheet('hl_hole_%s_%s' % (nm2, sfx), sh, fr, -1.0, 0.85)
+            md = sur.modifiers.new('hole', 'BOOLEAN'); md.operation = 'DIFFERENCE'; md.object = cut; md.solver = 'MANIFOLD'
+            bpy.context.view_layer.objects.active = sur; bpy.ops.object.modifier_apply(modifier=md.name)
+            bpy.data.objects.remove(cut, do_unlink=True)
+    # grille (master front 3/4, close front photos): black panel between the lamps, top under the bonnet front shut,
+    # three horizontal slots (two bars); slot/bar heights at the 0.45 print floor
+    frx = frame(0.0, 1)
+    GO = np.array(NET['grille_opening']['pts'])
+    GL = GO[GO[:, 1] <= 0]; GL = GL[np.argsort(np.arctan2(GL[:, 2] - GL[:, 2].mean(), GL[:, 1]))]
+    GO = np.vstack([GL, (GL * [1, -1, 1])[::-1]])                       # symmetric: left half traced, mirrored
+    GO = GO[np.argsort(np.arctan2(GO[:, 2] - GO[:, 2].mean(), GO[:, 1] - 0.0))]
+    gpo = clip(list(uv(GO, frx)), 0.0, 1.0, Z_EDGE - 0.30)
+    gr = part('grille', gpo, frx, 0.10, 0.80, M_GRAPH)
+    gy = float(np.abs(GO[:, 1]).max()) - 0.75
+    for k, (z0, z1) in enumerate(((19.15, 19.60), (18.25, 18.70), (17.40, 17.85))):
+        cut = sheet('grille_slot_%d' % k, [(-gy, z0), (gy, z0), (gy, z1), (-gy, z1)], frx, -1.0, 0.45)
+        md = gr.modifiers.new('slot', 'BOOLEAN'); md.operation = 'DIFFERENCE'; md.object = cut; md.solver = 'MANIFOLD'
+        bpy.context.view_layer.objects.active = gr; bpy.ops.object.modifier_apply(modifier=md.name)
+        bpy.data.objects.remove(cut, do_unlink=True)
+    # plate recess (master front 3/4: plate |y| <= 8.3, z 11.5-15.1), blank, 0.22 deep (body colour)
+    inlay_cut.append(sheet('plate_recess', [(-8.3, 11.5), (8.3, 11.5), (8.3, 15.1), (-8.3, 15.1)], frx, -1.0, 0.22))
+    # fog lamps (master front 3/4: |y| 15.9-22.1 on the lower face): clear lens in a black surround
+    FG = np.array(NET['foglamp_L']['pts'])
+    for sgn, sfx in ((1, 'L'), (-1, 'R')):
+        po = uv(FG * [1, sgn, 1], frx)
+        fs = part('foglamp_surround_' + sfx, po, frx, 0.05, 0.70, M_GRAPH, step=0.15)
+        sh = shrink(list(po), 0.30)
+        lens = sheet('foglamp_lens_' + sfx, sh, frx, 0.20, 0.70, 0.15)
+        lens.data.materials.append(M_SILV); colour_obs.append(lens)
+        cut = sheet('fl_hole_' + sfx, sh, frx, -1.0, 0.75, 0.15)
+        md = fs.modifiers.new('hole', 'BOOLEAN'); md.operation = 'DIFFERENCE'; md.object = cut; md.solver = 'MANIFOLD'
+        bpy.context.view_layer.objects.active = fs; bpy.ops.object.modifier_apply(modifier=md.name)
+        bpy.data.objects.remove(cut, do_unlink=True)
+    # black lower lip (master front 3/4, side photo): the lip face below z 8.5 across the front
+    part('lower_lip', [(-23.5, 6.95), (23.5, 6.95), (23.5, 8.45), (-23.5, 8.45)], frx, 0.0, 0.60, M_GRAPH, step=0.25)
+
+    # chrome strip on the bumper bar (master front 3/4 z 14.83-15.43; side photo z ~14.7): proud 0.25, from the plate
+    # edge (|y| 9.7) round the corner along the side to the front arch (x -58.5)
+    def strip_path(sgn, zc):
+        out = []
+        for y in np.arange(9.7, 26.0, 0.1):
+            h = skin.ray_cast(Vector((-90.0, sgn * y, zc)), Vector((1, 0, 0)))
+            if h[0] is None: continue
+            if abs(h[1][0]) < abs(h[1][1]): break
+            out.append(np.array(h[0]))
+        side = []
+        for x in np.arange(-58.5, -76.0, -0.1):
+            h = skin.ray_cast(Vector((x, sgn * 60.0, zc)), Vector((0, -sgn, 0)))
+            if h[0] is None: continue
+            if abs(h[1][1]) < abs(h[1][0]): break
+            side.append(np.array(h[0]))
+        P = np.array(out + side[::-1])
+        # resample by arc length, light smoothing in plan
+        seg = np.linalg.norm(np.diff(P, axis=0), axis=1); keep = np.concatenate([[True], seg > 1e-4]); P = P[keep]
+        sa = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))])
+        t = np.arange(0, sa[-1], 0.12)
+        Q = np.c_[np.interp(t, sa, P[:, 0]), np.interp(t, sa, P[:, 1])]
+        for _ in range(3):
+            Q[1:-1] = (Q[:-2] + 2 * Q[1:-1] + Q[2:]) / 4
+        return Q
+    Z_S0, Z_S1 = 14.83, 15.43
+    for sgn, sfx in ((1, 'L'), (-1, 'R')):
+        Q = strip_path(-sgn, 0.5 * (Z_S0 + Z_S1))
+        T_ = np.gradient(Q, axis=0); T_ /= np.linalg.norm(T_, axis=1)[:, None]
+        Nn = np.c_[T_[:, 1], -T_[:, 0]]
+        # outward = away from the car centre (-75..75 box centre at x -40)
+        if np.mean(np.sum(Nn * (Q - [-40.0, 0.0]), axis=1)) < 0: Nn = -Nn
+        prof = [(-0.35, Z_S0), (0.25, Z_S0 + 0.06), (0.25, Z_S1 - 0.06), (-0.35, Z_S1)]
+        Vs = [(q[0] + nn[0] * o, q[1] + nn[1] * o, z) for q, nn in zip(Q, Nn) for o, z in prof]
+        Fs = []
+        for i in range(len(Q) - 1):
+            a_, c_ = i * 4, (i + 1) * 4
+            for j in range(4):
+                Fs.append((a_ + j, a_ + (j + 1) % 4, c_ + (j + 1) % 4, c_ + j))
+        Fs.append((3, 2, 1, 0)); kk = (len(Q) - 1) * 4; Fs.append((kk, kk + 1, kk + 2, kk + 3))
+        st = mk_mesh('chrome_strip_' + sfx, Vs, Fs)
+        bm = bmesh.new(); bm.from_mesh(st.data); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(st.data); bm.free()
+        st.data.materials.append(M_SILV); colour_obs.append(st)
+        cpy = st.copy(); cpy.data = st.data.copy(); cpy.name = 'strip_pocket_' + sfx; sc.collection.objects.link(cpy)
+        inlay_cut.append(cpy)
+    # rear bumper chrome strip (rear photo: one strip across the whole bar, z 15.75-16.77 rotated-plane reading, plate
+    # anchored 16.3; side photo: along the bar side from the rear arch x 49 to the corner, z 16.3-17.0): z 16.05-16.65,
+    # proud 0.25, continuous from the left rear arch round the tail to the right rear arch
+    def rear_strip_path(zc):
+        def side(sgn):
+            out = []
+            for x in np.arange(49.0, 76.0, 0.1):
+                h = skin.ray_cast(Vector((x, sgn * 60.0, zc)), Vector((0, -sgn, 0)))
+                if h[0] is None: continue
+                if abs(h[1][1]) < abs(h[1][0]): break
+                out.append(np.array(h[0]))
+            return out
+        back = []
+        for y in np.arange(-26.0, 26.0001, 0.1):
+            h = skin.ray_cast(Vector((90.0, y, zc)), Vector((-1, 0, 0)))
+            if h[0] is None: continue
+            if abs(h[1][0]) < abs(h[1][1]): continue
+            back.append(np.array(h[0]))
+        P = np.array(side(-1) + back + side(1)[::-1])
+        seg = np.linalg.norm(np.diff(P, axis=0), axis=1); P = P[np.concatenate([[True], seg > 1e-4])]
+        sa = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))])
+        t = np.arange(0, sa[-1], 0.12)
+        Q = np.c_[np.interp(t, sa, P[:, 0]), np.interp(t, sa, P[:, 1])]
+        for _ in range(3):
+            Q[1:-1] = (Q[:-2] + 2 * Q[1:-1] + Q[2:]) / 4
+        return Q
+    ZR0, ZR1 = 16.05, 16.65
+    Q = rear_strip_path(0.5 * (ZR0 + ZR1))
+    T_ = np.gradient(Q, axis=0); T_ /= np.linalg.norm(T_, axis=1)[:, None]
+    Nn = np.c_[T_[:, 1], -T_[:, 0]]
+    if np.mean(np.sum(Nn * (Q - [40.0, 0.0]), axis=1)) < 0: Nn = -Nn
+    prof = [(-0.35, ZR0), (0.25, ZR0 + 0.06), (0.25, ZR1 - 0.06), (-0.35, ZR1)]
+    Vs = [(q[0] + nn[0] * o, q[1] + nn[1] * o, z) for q, nn in zip(Q, Nn) for o, z in prof]
+    Fs = []
+    for i in range(len(Q) - 1):
+        a_, c_ = i * 4, (i + 1) * 4
+        for j in range(4):
+            Fs.append((a_ + j, a_ + (j + 1) % 4, c_ + (j + 1) % 4, c_ + j))
+    Fs.append((3, 2, 1, 0)); kk = (len(Q) - 1) * 4; Fs.append((kk, kk + 1, kk + 2, kk + 3))
+    st = mk_mesh('chrome_strip_rear', Vs, Fs)
+    bm = bmesh.new(); bm.from_mesh(st.data); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(st.data); bm.free()
+    st.data.materials.append(M_SILV); colour_obs.append(st)
+    cpy = st.copy(); cpy.data = st.data.copy(); cpy.name = 'strip_pocket_rear'; sc.collection.objects.link(cpy)
+    inlay_cut.append(cpy)
+    print('face parts', len(colour_obs), round(time.time() - t0, 1), 's')
+
     # door tops: 0.7 outboard of the dlo along the A-pillar and roof rail to the quarter divider front edge, both sides
     # (print: the frame strip between the window edge and the groove is >= 0.86 ON THE SURFACE; no groove on the A-pillar,
     # where the 1.5 mm pillar has no room: the front door's top edge there is the window opening itself)
@@ -745,7 +1124,8 @@ def run():
         print('bool', label, len(target.data.vertices), 'verts', round(time.time() - t0, 1), 's')
 
     _st = os.environ.get('EXT_BOOLS', 'wells,cabin,grooves').split(',')
-    _ops = {'wells': lambda: wells, 'cabin': lambda: [cav] + apert, 'cav': lambda: [cav], 'apert': lambda: apert,
+    _st = _st + ['inlays'] if 'grooves' in _st else _st
+    _ops = {'inlays': lambda: inlay_cut, 'wells': lambda: wells, 'cabin': lambda: [cav] + apert, 'cav': lambda: [cav], 'apert': lambda: apert,
             'grooves': lambda: groove_obs}
     for k in _st:
         if k in _ops: bool_apply(body, _ops[k](), k)
@@ -757,8 +1137,13 @@ def run():
         bpy.data.collections.remove(c)
 
     bm = bmesh.new(); bm.from_mesh(body.data)
-    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=2e-4)   # boolean crossings within 0.2 um of a skin vertex leave needle triangles
-    bmesh.ops.dissolve_degenerate(bm, edges=bm.edges, dist=2e-4)
+    # boolean crossings within 0.2 um of a skin vertex can leave needle triangles: weld ONLY the vertices of such faces
+    # (a global weld also merges legitimate near-coincident groove/aperture corners and makes non-manifold edges)
+    nd0 = [f for f in bm.faces if f.calc_area() < 1e-9]
+    if nd0:
+        vs = list({v for f in nd0 for v in f.verts})
+        bmesh.ops.remove_doubles(bm, verts=vs, dist=2e-4)
+        bmesh.ops.dissolve_degenerate(bm, edges=list({e for f in nd0 if f.is_valid for e in f.edges}), dist=2e-4)
     # the boolean can leave collinear needle triangles where a groove wall crosses a skin edge almost at a vertex:
     # collapse their shortest edge (the face has no area, so the surface does not change)
     for _ in range(4):
@@ -769,6 +1154,7 @@ def run():
                 e = min(f.edges, key=lambda e: e.calc_length())
                 if e.is_valid: bmesh.ops.collapse(bm, edges=[e], uvs=False)
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    print('body cleanup: needles %d, nonmanifold after %d' % (len(nd0), sum(1 for e in bm.edges if not e.is_manifold)))
     bm.to_mesh(body.data); bm.free()
     for p in body.data.polygons: p.use_smooth = True
     try:
@@ -776,25 +1162,97 @@ def run():
     except Exception:
         pass
 
-    # ---------------------------------------------------------------- placeholder wheels (excluded from shape gates)
-    def cylinder(name, c, r, width, mat, nseg=64):
-        V, F = [], []
-        for s in (-0.5, 0.5):
+    # ---------------------------------------------------------------- wheels (side photo crop of the rear wheel, master
+    # front 3/4): 205/50 R16 tyre with a rounded shoulder (graphite), flat five-spoke alloy face in silver: thin outer lip,
+    # five trapezoid windows (r 0.42-0.88 of the visible rim radius 6.84), five lug nuts on r 1.75, centre cap r 0.95,
+    # face 0.5 inside the lip. Windows show the graphite backing (dark, as in the photo). Tyre flattened at z 0 (the
+    # loaded contact patch; print floor) and an axle stub r 1.5 into the wheel-well wall (|y| 18.3) so nothing floats.
+    def revolve(name, prof, c, side, nseg=96):
+        V, F, idx = [], [], []
+        for r, w in prof:
+            if r < 1e-6:
+                idx.append([len(V)] * nseg); V.append((c[0], c[1] + side * w, c[2]))
+            else:
+                idx.append(list(range(len(V), len(V) + nseg)))
+                for i in range(nseg):
+                    a = 2 * math.pi * i / nseg
+                    V.append((c[0] + r * math.cos(a), c[1] + side * w, c[2] + r * math.sin(a)))
+        n = len(prof)
+        for k in range(n):
+            A, Bq = idx[k], idx[(k + 1) % n]
             for i in range(nseg):
-                a = 2 * math.pi * i / nseg
-                V.append((c[0] + r * math.cos(a), c[1] + s * width, c[2] + r * math.sin(a)))
-        F.append(list(range(nseg))); F.append(list(range(2 * nseg - 1, nseg - 1, -1)))
-        F += [(i, (i + 1) % nseg, nseg + (i + 1) % nseg, nseg + i) for i in range(nseg)]
-        ob = mk_mesh(name, V, F); tri_caps(ob); ob.data.materials.append(mat)
-        for p in ob.data.polygons: p.use_smooth = False
+                q = [A[i], A[(i + 1) % nseg], Bq[(i + 1) % nseg], Bq[i]]
+                q2 = [q[0]] + [v for j, v in enumerate(q[1:]) if v != q[j]]
+                if q2[-1] == q2[0]: q2 = q2[:-1]
+                if len(set(q2)) >= 3: F.append(tuple(q2))
+        ob = mk_mesh(name, V, F)
+        bm = bmesh.new(); bm.from_mesh(ob.data); bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-6)
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(ob.data); bm.free()
         return ob
 
+    def mk_box(name, lo, hi):
+        V = [(a, b, c) for a in (lo[0], hi[0]) for b in (lo[1], hi[1]) for c in (lo[2], hi[2])]
+        F = [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)]
+        ob = mk_mesh(name, V, F)
+        bm = bmesh.new(); bm.from_mesh(ob.data); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(ob.data); bm.free()
+        return ob
+
+    def arc(cr, cw, rad, a0, a1, n=8):
+        return [(cr + rad * math.cos(t), cw + rad * math.sin(t)) for t in np.linspace(math.radians(a0), math.radians(a1), n)]
+
+    def boolean(target, cutter, op='DIFFERENCE'):
+        md = target.modifiers.new('b', 'BOOLEAN'); md.operation = op; md.object = cutter; md.solver = 'MANIFOLD'
+        bpy.context.view_layer.objects.active = target; bpy.ops.object.modifier_apply(modifier=md.name)
+        bpy.data.objects.remove(cutter, do_unlink=True)
+
+    HW = TYRE_W / 2; RL = 6.84; RSH = 1.1; RB = 6.95
+    y_well = 18.3
+    tyre_prof = ([(0.0, -(TRACK_HALF - y_well + 0.5)), (1.5, -(TRACK_HALF - y_well + 0.5)), (1.5, -HW)]
+                 + arc(TYRE_R - RSH, -HW + RSH, RSH, 270, 360) + arc(TYRE_R - RSH, HW - RSH, RSH, 0, 90)
+                 + [(8.0, HW - 0.02), (7.4, HW - 0.12), (RB, HW - 0.25), (RB, 1.8), (0.0, 1.8)])
+    rim_prof = [(0.0, 1.8), (RB, 1.8), (RB, HW - 0.25), (RL, HW - 0.15), (6.35, HW - 0.25), (6.2, 2.55),
+                (0.95, 2.55), (0.95, 2.70), (0.5, 2.78), (0.0, 2.80)]
     for nm, x in (('F', AXLE_F), ('R', AXLE_R)):
         for sd, y in (('L', -TRACK_HALF), ('R', TRACK_HALF)):
-            cylinder('wheel_tyre_%s%s' % (nm, sd), (x, y, WHEEL_Z), TYRE_R, TYRE_W, M_GRAPH)
-            yo = y + np.sign(y) * (TYRE_W / 2 - 0.15)
-            cylinder('wheel_rim_%s%s' % (nm, sd), (x, yo, WHEEL_Z), RIM_R, 0.4, M_SILV)
+            side = float(np.sign(y)); c = (x, y, WHEEL_Z)
+            ty = revolve('wheel_tyre_%s%s' % (nm, sd), tyre_prof, c, side)
+            ground = mk_box('gcut', (x - 15, y - 10, -5.0), (x + 15, y + 10, 0.0))
+            boolean(ty, ground)
+            ty.data.materials.append(M_GRAPH)
+            rim = revolve('wheel_rim_%s%s' % (nm, sd), rim_prof, c, side)
+            # five windows (trapezoids in polar: r 2.9-6.0, half-angle 13 deg inside, 23 deg outside; spoke at r 6 is 1.9 wide)
+            for k in range(5):
+                a0 = 2 * math.pi * k / 5 + math.radians(18)
+                wpts = []
+                for t in np.linspace(-1, 1, 9): wpts.append((2.9, a0 + t * math.radians(13)))
+                for t in np.linspace(1, -1, 13): wpts.append((6.0, a0 + t * math.radians(23)))
+                wpts = [(r * math.cos(a), r * math.sin(a)) for r, a in wpts]
+                m_ = len(wpts)
+                Vw = [(x + px, y + side * w, WHEEL_Z + pz) for w in (1.5, 3.6) for px, pz in wpts]
+                Fw = [tuple(range(m_))[::-1], tuple(range(m_, 2 * m_))] + \
+                     [(i, (i + 1) % m_, m_ + (i + 1) % m_, m_ + i) for i in range(m_)]
+                cw = mk_mesh('wcut', Vw, Fw)
+                bm = bmesh.new(); bm.from_mesh(cw.data); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(cw.data); bm.free()
+                boolean(rim, cw)
+            # five lug nuts (r 0.47 on a 1.75 circle, 0.22 proud of the face)
+            for k in range(5):
+                a = 2 * math.pi * k / 5 + math.radians(18 + 36)
+                nut = revolve('nut', [(0.0, 2.45), (0.47, 2.45), (0.47, 2.77), (0.0, 2.77)],
+                              (x + 1.75 * math.cos(a), y, WHEEL_Z + 1.75 * math.sin(a)), side, 16)
+                boolean(rim, nut, 'UNION')
+            rim.data.materials.append(M_SILV)
+            for o in (ty, rim):
+                for p_ in o.data.polygons: p_.use_smooth = False
 
+    # ---------------------------------------------------------------- one palette material per body (booleans leave
+    # empty slots or the cutter's material behind: reset every mesh to exactly one material, all faces index 0)
+    pal = {'body': M_BODY}
+    for o in sc.objects:
+        if o.type != 'MESH' or not o.data.polygons: continue
+        m_ = pal.get(o.name) or next((m for m in o.data.materials if m is not None), None)
+        if m_ is None: continue
+        o.data.materials.clear(); o.data.materials.append(m_)
+        o.data.polygons.foreach_set('material_index', [0] * len(o.data.polygons))
     # ---------------------------------------------------------------- measured model lines
     bv = bvh_of(body)
 
@@ -822,9 +1280,9 @@ def run():
                 if h is not None: out.append([round(float(h[0]), 4), 0.0, round(float(z), 4)])
             return out
         zf, zr = mid[0][2], mid[-1][2]
-        if top:   # the reference profile starts on the nose at z 12.6 and ends on the tail at z 15.2
-            return face(-90, 1, 12.6, zf) + mid + face(90, -1, zr, 15.2)
-        return face(-90, 1, 9.7, zf) + mid + face(90, -1, zr, 11.4)
+        if top:   # the reference profile starts and ends on the bumper bar faces
+            return face(-90, 1, float(CL[0, 2]), zf) + mid + face(90, -1, zr, float(CL[-1, 2]))
+        return face(-90, 1, float(UND[0, 2]), zf) + mid + face(90, -1, zr, float(UND[-1, 2]))
     cl = profile(True)
     model_lines['centreline'] = {'pts': cl, 'closed': False, 'straight': False, 'note': 'top profile at y = 0: end faces and top (ray cast, uncut skin)'}
     und = profile(False)
