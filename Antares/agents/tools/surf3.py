@@ -39,6 +39,15 @@ Rows, per side and box:
   than 3 visible faces there FAILS. Mask (frozen on c2, stored as the c2 triangles within 2.0 of a witness): an edge with
   both ends within 0.06 of `{s} indicator top landing`, `{s} headlamp top landing` or `{s} lamp surround` is a seated
   panel edge; the masked count and their largest jump are reported.
+  Seam-wall mask (fold witness only; r18/c3/i3/ruling-fold2.md 1): the gap of a wing face is the distance from its
+  centroid along its horizontal outward normal (|n_z| <= 0.70) to `Bonnet skin` (ray <= 1.0); the median gap is taken
+  over the wing faces with centroid x -67.0..-60.0. A face with gap <= 0.45 and within +-0.05 of that median is the
+  shut-line wall; an edge touching such a face is masked (count and largest jump reported). Seated plus seam-masked
+  edges <= 13 per side; seated masked edges stay <= 30 deg. Controls: the seam lip is masked (positive); the bonnet
+  moved +0.15 aft at |y| 21.5 and a 30 deg kink on the skin at (-66.85, +-22.2) must FAIL the fold row.
+  Lead deferrals (ruling-fold2.md 3, ref/inherited_fails.json "deferrals" / "item3"): a failing row listed there stays
+  FAIL in the report but does not fail its subitem while it is found once, sees >= 3 faces and its largest jump (unmasked,
+  seated or seam-masked) is <= the ruled max; otherwise the subitem FAILS.
 P7 subitems: (a) outer sections + radius + fold jump; (b) notch jump; (c) inner sections + residual + lump.
 Controls (--controls, each must FAIL its named row): +0.10 sigma 0.50 bump at (-64.5, +-24.0) outer and (-64.0, +-12.0)
 inner -> the residual's response at the point (bumped minus base; the residual is linear in z, and the c2 base
@@ -50,6 +59,31 @@ drop: r 0.30 FAILS, r 0.48 PASSES, and a run whose 15 deg tangent falls past its
 Lead amendments (r18/c3/i3/lead-gates.md): the base residual at each bump point <= 0.03 and the bumped residual > 0.06
 absolute as well as in response (window constants frozen); the outer lump reports its longest run and is read once a run
 reaches 6.0; a jump row whose mask removes > 13 edges or any edge > 30 deg FAILS pending the lead's review with an image.
+Shoulder rows (r18/c3/i3/ruling-a.md 1, outer V y sections): onset = the first |y| >= 25.0 where the outboard descent
+passes 15 deg, judged against the c2 onset frozen in ref/item3_gate.json ("onset", `--freeze-onset`) +-0.25; the residual
+support stops 0.5 before the onset; roll = onset ... 27.0 on the exact mesh polyline: monotone, no inflection (turns over
+1 deg changing sign), largest facet-to-facet turn <= 30 deg. Trough (ruling-a3.md 3, OPEN): the residual on the quarter
+section |y| 24.75 over x -64.5..-63.5, all 5 samples, target <= 0.03.
+Deferral kinds (ruling-a.md 4, ruling-a2.md, ruling-a3.md, ruling-a4.md), see `defer`: V/N rows by amplitude cap (an
+entry above 0.06 needs `above_res_max`), counts no higher than c2, no lost samples and, where given, the N-row dip (fill
+depth: the smaller neighbouring maximum minus the minimum on the mesh polyline) <= `dip_max`; roll rows by largest turn
+<= max, monotone, inflections no more than and within 0.10 of the ruled positions; trough <= max <= 0.05. Entries with a
+"type" are c3 trades (ruling-a4.md) with their cause and an A target.
+Deferral controls (ruling-a2.md 5, ruling-a4.md): each cap must FAIL when pushed past it: an added inflection pair on the
+middle inherited roll entry and on every traded one, a +0.3 deg turn at the first facet after the onset on every traded
+one, N amp +0.010, V amp +0.002 at the recorded `amp_at`, dip +0.006. ruling-a3 controls: a bump at (-64.5, +-25.0), a
+-0.08 dent at +-24.75 and a -0.02 trough dent at (-64.0, +-24.5); a 0.06 dip at |y| 25.5 and an onset moved +0.40 must
+FAIL; the crisp-roll variant (onset 26.3) on the real rows must PASS.
+Strict x -66 roll (ruling-a6.md 3): the two `roll V y x -66` deferrals are removed; the row is strict (<= 30 deg, monotone,
+no inflection; x66u 27.5 deg, 0 inflections) and must FAIL with an added inflection pair at |y| 26.2/26.25 (curve points at
+26.2 and 26.30, a 0.006 dip at 26.25) and with the
+turn at the first facet after the onset pushed to 30.5 deg.
+Tongue groove row (ruling-a6.md 4, ruling-a7.md; subitem a): `{s} wing front top` skin grid (vertex r*11+c, rows 0-3,
+11 columns, verified by its quads or the row FAILS), faces between vertex columns 5-9: (a) no face normal z < -0.20
+(normals oriented so the median z over rows 0-3 is positive), (b) the dihedral across the row lines <= 37.0 deg.
+Frozen in ref/item3_gate.json "tongue" (`--freeze-tongue --nb2-row1 <json>` on c2): c2 13.94 deg / -0.069 (positive).
+Controls: nb2's row 1 heights must FAIL the row; row 1 columns 6-8 moved 0.06 along the inward normal must FAIL the row
+(G1) and 0.10 must FAIL (b) (G2).
 """
 import hashlib
 import json
@@ -62,6 +96,7 @@ import numpy as np
 
 HERE = Path(__file__).resolve()
 REF = HERE.parent.parent / "ref" / "item3_gate.json"
+INH = HERE.parent.parent / "ref" / "inherited_fails.json"
 BLENDER = "/Applications/Blender.app/Contents/MacOS/Blender"
 STEP, K, EPS2, EPS3, SEC = 0.25, 2, 2e-3, 5e-3, 0.5
 EDGE_X, KAPPA, RES_MAX, RES_WIN, RES_GAP, RES_EDGE = 1.0, 0.2533, 0.06, 2.0, 1.0, 0.5
@@ -69,6 +104,9 @@ R_LO, R_HI, JUMP_MAX, MASK_D = 0.45, 0.60, 30.0, 0.06
 R_OPEN, R_OPEN_MIN, BETA_RANGE = (0.25, 1.25, 1.75, 4.25, 4.75, 5.25), 0.30, (-10.0, 30.0)   # ruling-3a.md 1-2
 SHORT_DROP = -30.0                           # ruling-3a.md addendum 3: a seam drop steeper than this ends a short run
 BASE_AT_BUMP, MASK_MAX_N = 0.03, 13          # lead-gates.md: base residual at a bump point; masked edges per witness
+ONSET_FROM, ONSET_DEG, ONSET_BAND, ROLL_STEP_MAX, ROLL_END = 25.0, 15.0, 0.25, 30.0, 27.0   # ruling-a.md 1
+TROUGH_Y, TROUGH_X, TROUGH_TARGET, TROUGH_CAP = 24.75, (-64.5, -63.5), 0.03, 0.05   # ruling-a3.md 3: the OPEN trough
+ROLL_TURN_SLACK, ROLL_INFL_MOVE = 0.5, 0.10   # ruling-a2.md 1: deferred roll rows, largest turn <= c2 + 0.5, inflections within 0.10
 CAMS = ["photo-front", "photo-side", "photo-rear-left", "photo-rear-right", "owner-corner", "owner-front",
         "owner-front34-high", "owner-high-front", "owner-side"]
 SIDES = (("R", 1), ("L", -1))
@@ -76,6 +114,9 @@ BOX = {"outer": ((-68.0, -62.0), (20.0, 27.0)), "inner": ((-71.5, -61.0), (8.5, 
 WIT = {"notch": (-62.700, 25.314, 24.431), "fold": (-67.165, 21.941, 23.113)}
 BUMP = {"outer": (-64.5, 24.0), "inner": (-64.0, 12.0)}
 SEAT = ("indicator top landing", "headlamp top landing", "lamp surround")
+GAP_OBJ, GAP_ACROSS, GAP_BAND, GAP_X, GAP_NZ, GAP_RAY = "Bonnet skin", 0.45, 0.05, (-67.0, -60.0), 0.70, 1.0   # ruling-fold2 1
+TG_COLS, TG_NZ, TG_DIH = (5, 9), -0.20, 37.0   # ruling-a6.md 4: tongue window (vertex columns), min normal z, max dihedral
+STRICT_ROLL = {"roll V y x -66": {"pair": (26.2, 26.25), "turn": 30.5}}   # ruling-a6.md 3: replacement controls
 
 
 def obj_of(box, s):
@@ -84,6 +125,41 @@ def obj_of(box, s):
 
 def st(a, b, h=STEP):
     return [round(a + h * i, 4) for i in range(int(round((b - a) / h)) + 1)]
+
+
+def tongue_normals(G):
+    """ruling-a6.md 4: face normals of the 4 x 11 tongue skin grid (face (r, c) = rows r..r+1, columns c..c+1), oriented so
+    the median normal z over skin rows 0-3 is positive (the outward side)."""
+    N = {}
+    for r in range(3):
+        for c in range(10):
+            a, b, cc, d = G[r, c], G[r, c + 1], G[r + 1, c + 1], G[r + 1, c]
+            n = np.cross(b - a, d - a) + np.cross(d - cc, b - cc)
+            N[(r, c)] = n / (np.linalg.norm(n) + 1e-30)
+    sg = 1.0 if np.median([n[2] for n in N.values()]) > 0 else -1.0
+    return {k: sg * v for k, v in N.items()}
+
+
+def read_tongue(G):
+    """ruling-a6.md 4: over the faces between vertex columns 5-9, (a) the lowest normal z and (b) the largest dihedral
+    across the row lines (faces of adjacent rows)."""
+    N = tongue_normals(np.asarray(G, float))
+    fc = range(TG_COLS[0], TG_COLS[1])
+    nz = min((float(N[(r, c)][2]), (r, c)) for r in range(3) for c in fc)
+    dh = max((math.degrees(math.acos(max(-1.0, min(1.0, float(N[(r - 1, c)] @ N[(r, c)]))))), (r, c))
+             for r in (1, 2) for c in fc)
+    return {"dihedral": round(dh[0], 2), "dihedral_at": list(dh[1]), "min_nz": round(nz[0], 3), "nz_at": list(nz[1]),
+            "ok_a": nz[0] >= TG_NZ, "ok_b": dh[0] <= TG_DIH}
+
+
+def tongue_groove(G, d, cols=(6, 7, 8)):
+    """ruling-a7.md: row 1 at the given columns moved d along the inward surface normal (the mean of its four faces)."""
+    G = np.asarray(G, float).copy()
+    N = tongue_normals(G)
+    for c in cols:
+        n = sum(N[k] for k in ((0, c - 1), (0, c), (1, c - 1), (1, c)))
+        G[1, c] -= d * n / np.linalg.norm(n)
+    return G
 
 
 # ------------------------------------------------------------------------------------------------ Blender worker
@@ -122,9 +198,20 @@ def worker(job):
         elif op["op"] == "prick":
             i = int(np.argmin(np.linalg.norm(V - np.array(op["c"]), axis=1)))
             V[i, 2] -= op["d"]
+        elif op["op"] == "shift":
+            cx, cy = op["c"]
+            d = np.hypot(V[:, 0] - cx, V[:, 1] - cy)
+            t = np.clip((2 * op["r"] - d) / op["r"], 0.0, 1.0)
+            V += np.outer(t * t * (3 - 2 * t), np.array(op["d"], float))
         elif op["op"] == "delete":
             cx, cy = op["c"]
             mesh[op["obj"]][1] = [f for f in F if math.hypot(*(V[f].mean(0)[:2] - (cx, cy))) > op["r"]]
+        elif op["op"] == "groove":                       # ruling-a.md 2: a dip along x at y = c (signed)
+            V[:, 2] -= op["a"] * np.exp(-((V[:, 1] - op["c"]) ** 2) / (2 * op["s"] ** 2))
+        elif op["op"] == "yshift":                       # ruling-a.md 2: everything outboard of |y| y0 moves d outboard
+            sg = 1.0 if op["side"] > 0 else -1.0
+            t = np.clip((sg * V[:, 1] - (op["y0"] - op["w"])) / op["w"], 0.0, 1.0)
+            V[:, 1] += sg * op["d"] * t * t * (3 - 2 * t)
     tris, own, tface = [], [], []
     for o in body:
         if o.name in mesh:
@@ -140,8 +227,38 @@ def worker(job):
     cams = [np.array(json.loads((HERE.parent.parent / "ref" / "cameras" / f"{c}.json").read_text())["location"], float)
             for c in CAMS]
     out = {"named": {}, "vsec": {}}
+    bsub = [t for t, o in enumerate(own) if o == GAP_OBJ]
+    bb = BVHTree.FromPolygons(TT[bsub].reshape(-1, 3).tolist(), np.arange(len(bsub) * 3).reshape(-1, 3).tolist()) \
+        if bsub else None
+
+    def gaps_of(V, F):
+        """Gap across the shut line: from each face centroid along its horizontal outward normal to `Bonnet skin`."""
+        g = []
+        for f in F:
+            a = V[f]; v = np.zeros(3)
+            for i in range(len(f)):
+                v += np.cross(a[i], a[(i + 1) % len(f)])
+            v /= np.linalg.norm(v) + 1e-30
+            h = np.array([v[0], v[1], 0.0]); hn = float(np.linalg.norm(h))
+            if bb is None or abs(v[2]) > GAP_NZ or hn < 1e-6:
+                g.append(None); continue
+            h /= hn
+            loc, _, _, d = bb.ray_cast(Vector(a.mean(0) + h * 1e-4), Vector(h), GAP_RAY)
+            g.append(None if loc is None else float(d) + 1e-4)
+        return g
     for n, (V, F) in mesh.items():
         lo, hi = np.array(job["roi"][n][0]), np.array(job["roi"][n][1])
+        grid = None
+        if n.endswith("wing front top"):            # ruling-a6.md 4: the tongue skin grid, rows 0-3 x 11 columns
+            fs = {frozenset(f) for f in F}
+            gok = len(V) >= 44 and all(frozenset((r * 11 + c, r * 11 + c + 1, (r + 1) * 11 + c + 1, (r + 1) * 11 + c)) in fs
+                                       for r in range(3) for c in range(10))
+            grid = {"grid": V[:44].tolist() if len(V) >= 44 else None, "grid_ok": bool(gok)}
+        seam_med = None
+        if n.endswith("wing front top"):
+            gall = gaps_of(V, F)
+            band = [d for f, d in zip(F, gall) if d is not None and GAP_X[0] <= V[f].mean(0)[0] <= GAP_X[1]]
+            seam_med = [float(np.median(band)) if band else None, len(band)]
         cen = np.array([V[f].mean(0) for f in F]) if F else np.zeros((0, 3))
         keep = np.where(np.all((cen >= lo) & (cen <= hi), axis=1))[0] if F else []
         F = [F[i] for i in keep]; cen = cen[keep] if len(keep) else np.zeros((0, 3))
@@ -167,6 +284,10 @@ def worker(job):
         remap = {v: i for i, v in enumerate(used)}
         out["named"][n] = {"V": V[used].tolist() if used else [], "F": [[remap[v] for v in f] for f in F],
                            "vis": vis.tolist(), "nrm": nrm.tolist()}
+        if seam_med is not None:
+            out["named"][n]["gap"] = gaps_of(V, F); out["named"][n]["gap_median"] = seam_med
+        if grid is not None:
+            out["named"][n].update(grid)
     for key, sec in job["vsec"].items():
         n = sec["obj"]
         sub = [t for t, o in enumerate(own) if o == n]
@@ -330,10 +451,106 @@ def count(d2, pos):
     return infl, ext
 
 
-def read_vrun(xs, zs, phys=(True, True)):
+def onset_of(cs, zs):
+    """ruling-a.md 1: the shoulder onset of an outer V y run, the first |y| >= 25.0 where the descent outboard passes
+    15 deg (segment slopes at their midpoints, the crossing interpolated between them); None if it never does."""
+    c, z = np.asarray(cs, float), np.asarray(zs, float)
+    if len(c) < 2:
+        return None
+    m = (c[:-1] + c[1:]) / 2
+    sl = -np.diff(z) / np.diff(c)
+    t = math.tan(math.radians(ONSET_DEG))
+    for k in range(len(m)):
+        if c[k] < ONSET_FROM - 1e-9 or sl[k] <= t:
+            continue
+        if k > 0 and sl[k - 1] < t:
+            return float(max(ONSET_FROM, m[k - 1] + (t - sl[k - 1]) / (sl[k] - sl[k - 1]) * (m[k] - m[k - 1])))
+        return float(max(ONSET_FROM, m[k]))
+    return None
+
+
+def read_roll(pl, onset, end=ROLL_END):
+    """ruling-a.md 1: the shoulder roll over onset ... 27.0 (or the run's end), judged on its own on the mesh polyline of
+    the section (one vertex per facet edge crossed): monotone in z (rise <= EPS2), no inflection (turns over 1 deg change sign), largest
+    facet-to-facet slope step <= 30 deg."""
+    P = np.asarray(pl, float)
+    P = P[np.argsort(P[:, 0], kind="stable")]
+    a, b = onset, min(end, float(P[-1, 0]))
+    if b - a < STEP:
+        return {"monotone": True, "rise": 0.0, "inflections": [], "step_deg": 0.0, "span": round(b - a, 3)}
+    za, zb = np.interp(a, P[:, 0], P[:, 1]), np.interp(b, P[:, 0], P[:, 1])
+    inner = P[(P[:, 0] > a + 1e-6) & (P[:, 0] < b - 1e-6)]
+    Q = np.vstack([[a, za], inner, [b, zb]])
+    d = np.diff(Q, axis=0)
+    Q = Q[np.concatenate([[True], np.hypot(d[:, 0], d[:, 1]) > 0.01])]
+    d = np.diff(Q, axis=0)
+    rise = float(max(0.0, d[:, 1].max()))
+    ang = np.degrees(np.arctan2(d[:, 1], d[:, 0]))
+    turn = np.diff(ang)
+    keep = [(np.sign(v), Q[i + 1, 0]) for i, v in enumerate(turn) if abs(v) > 1.0]
+    infl = [x for (p, x), (q, _) in zip(keep, keep[1:]) if p != q]
+    return {"monotone": rise <= EPS2, "rise": round(rise, 4), "inflections": [round(float(x), 2) for x in infl],
+            "step_deg": round(float(np.abs(turn).max()) if len(turn) else 0.0, 1), "span": round(b - a, 3)}
+
+
+def n_amp_at(runs):
+    """ruling-a.md 4: the amplitude of an N row, the largest local quadratic residual on the top-surface tail after
+    the last chord steeper than 45 deg (u rising), over the row's runs; (None, None) if no tail is long enough, else
+    (amp, (run index, u, signed residual))."""
+    amp, at = None, None
+    for j, P in enumerate(runs):
+        P = np.asarray(P, float)
+        if len(P) < 3:
+            continue
+        d = np.diff(P, axis=0)
+        st_ = [i for i, (a, b) in enumerate(d) if abs(math.degrees(math.atan2(b, a))) > 45 or a <= 0]
+        T = P[(st_[-1] + 1 if st_ else 0):]
+        if len(T) < 9:
+            continue
+        for u, b in read_vrun(list(T[:, 0]), list(T[:, 1]), (True, False))[3]:
+            if amp is None or abs(b) > amp:
+                amp, at = abs(b), (j, u, b)
+    return (None, None) if amp is None else (round(amp, 4), at)
+
+
+def n_amp(runs):
+    return n_amp_at(runs)[0]
+
+
+def n_dip(runs):
+    """ruling-a2.md addendum: the deepest dip of an N row on the exact mesh-section polyline (one vertex per facet edge
+    crossed), read as the fill depth (the smaller of the neighbouring local maxima - the local minimum; ruling-a4.md 3)
+    inside the counted window (1.0 from each run end by arc length); (depth, (run index, vertex index)) or (0.0, None)."""
+    best, at = 0.0, None
+    for j, pl in enumerate(runs):
+        P = np.asarray(pl, float)
+        if len(P) < 3:
+            continue
+        arc = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(P, axis=0).T))])
+        idx = [i for i in range(len(P)) if EDGE_X - 1e-9 <= arc[i] <= arc[-1] - EDGE_X + 1e-9]
+        z = [(i, P[i, 1]) for i in idx]
+        z = [q for k, q in enumerate(z) if k == 0 or abs(q[1] - z[k - 1][1]) > 1e-7]
+        ext = []
+        for k in range(1, len(z) - 1):
+            a, b, c = z[k - 1][1], z[k][1], z[k + 1][1]
+            if b < a and b < c:
+                ext.append(("min", z[k]))
+            elif b > a and b > c:
+                ext.append(("max", z[k]))
+        for k, (t, (i, zm)) in enumerate(ext):
+            if t != "min":
+                continue
+            nb = [ext[k + o][1][1] for o in (-1, 1) if 0 <= k + o < len(ext) and ext[k + o][0] == "max"]
+            if nb and min(nb) - zm > best:
+                best, at = min(nb) - zm, (j, i)
+    return round(float(best), 5), at
+
+
+def read_vrun(xs, zs, phys=(True, True), stop=None):
     """One V run: (coordinate, z) at 0.25; returns inflections/extrema (1.0 mm ends excluded), lump D2, residual.
     phys: whether each end is a physical end (ray miss / other object) rather than the box boundary; the residual fit
-    drops support within 0.5 of a physical end (an r <= 0.6 roll lives there and is judged by the radius row)."""
+    drops support within 0.5 of a physical end (an r <= 0.6 roll lives there and is judged by the radius row).
+    stop: ruling-a.md 1, residual support ends here (shoulder onset - 0.5); the roll beyond is judged by read_roll."""
     n = len(zs); e = int(round(EDGE_X / STEP))
     z = np.array(zs); x = np.array(xs)
     infl, ext = [], []
@@ -353,6 +570,8 @@ def read_vrun(xs, zs, phys=(True, True)):
         sup &= x >= x[0] + RES_EDGE - 1e-9
     if phys[1]:
         sup &= x <= x[-1] - RES_EDGE + 1e-9
+    if stop is not None:
+        sup &= x <= stop + 1e-9
     for i in range(e, n - e):
         w = sup & (np.abs(x - x[i]) <= RES_WIN) & (np.abs(x - x[i]) >= RES_GAP)
         if w.sum() >= 8 and (x[w] < x[i]).sum() >= 3 and (x[w] > x[i]).sum() >= 3:
@@ -465,11 +684,15 @@ def job_for(ref, ops=None, swap=None):
             roi[n] = [lo, hi]
             for name, (_, pts) in vsections(box, s).items():
                 vsec[f"{box} {sd} {name}"] = {"obj": n, "pts": pts}
+            if box == "outer":                   # ruling-a3.md 3: the quarter-spaced section through the trough
+                vsec[f"{box} {sd} T x |y| {TROUGH_Y:g}"] = {"obj": n, "pts": [(x, s * TROUGH_Y) for x in st(x0, x1)]}
     return {"named": sorted(named), "roi": roi, "vsec": vsec, "ops": ops or []}
 
 
-def evaluate(res, ref, swap=None, freeze=False):
-    rows, fz = [], {"vcov": {}, "ncov": {}, "ref": {}, "roll": {}}
+def evaluate(res, ref, swap=None, freeze=False, tweak=None):
+    """tweak(kind, box, side, check, data) -> data: a control's edit of one row's read data (kinds V, T, roll, Nraw, N)."""
+    tw = tweak or (lambda k, b, sd_, c_, d_: d_)
+    rows, fz = [], {"vcov": {}, "ncov": {}, "ref": {}, "roll": {}, "onset": {}}
     def row(sub, box, sd, check, value, limit, ok, **kw):
         rows.append(dict(sub=sub, box=box, side=sd, check=check, value=value, limit=limit, pass_=bool(ok), **kw))
     for box in BOX:
@@ -495,6 +718,7 @@ def evaluate(res, ref, swap=None, freeze=False):
                         cur.append((p[0] if kind == "x" else s * p[1], v[0], p))
                 if cur:
                     runs.append(cur); ends.append((i0 > 0, False))
+                runs = tw("V", box, sd, name, runs)
                 cov = []
                 e = int(round(EDGE_X / STEP))
                 for r in runs:
@@ -504,19 +728,58 @@ def evaluate(res, ref, swap=None, freeze=False):
                 need = ref["vcov"].get(key, []) if ref else []
                 have = {str(q[2]) for r in runs for q in r}
                 lost = [c for c in need if c not in have]
-                infl, ext = [], []
-                for r, ph in zip(runs, ends):
+                jo, on = None, None
+                if box == "outer" and kind == "y":       # ruling-a.md 1: the shoulder onset and the roll beyond it
+                    ov = [min(r[-1][0], ROLL_END) - max(r[0][0], ONSET_FROM) for r in runs]
+                    if ov and max(ov) > 0:
+                        jo = int(np.argmax(ov))
+                        on = onset_of([q[0] for q in runs[jo]], [q[1] for q in runs[jo]])
+                    if freeze:
+                        fz["onset"][key] = on
+                    fon = (ref.get("onset") or {}).get(key) if ref else None
+                    base_on = on if on is not None else fon
+                infl, ext, amp, amp_at = [], [], 0.0, None
+                for j, (r, ph) in enumerate(zip(runs, ends)):
                     longest = max(longest, r[-1][0] - r[0][0])
-                    i, x_, l_, rs = read_vrun([q[0] for q in r], [q[1] for q in r], ph)
+                    stop = base_on - 0.5 if j == jo and jo is not None and base_on is not None else None
+                    i, x_, l_, rs = read_vrun([q[0] for q in r], [q[1] for q in r], ph, stop)
                     infl += i; ext += x_
                     if l_ is not None:
                         lumpmax = max(lumpmax or 0.0, l_)
                     allres += [(name, a, b) for a, b in rs]
+                    for a_, b_ in rs:
+                        if abs(b_) > amp:
+                            amp, amp_at = abs(b_), [float(a_), float(b_)]
                 hits = sum(len(r) for r in runs)
                 row(sub, box, sd, f"{name}", {"runs": len(runs), "hits": hits, "inflections": len(infl), "extrema": len(ext),
                                               "lost": len(lost)}, "<=1, <=1, coverage", len(infl) <= 1 and len(ext) <= 1 and not lost,
                     kind="V", at_infl=[round(float(a), 2) for a in infl[:6]], at_ext=[round(float(a), 2) for a in ext[:6]],
-                    lost_at=lost[:4])
+                    lost_at=lost[:4], amp=round(amp, 4), amp_at=amp_at)
+                if box == "outer" and kind == "y" and not freeze:
+                    prof = [[round(q[0], 3), round(q[1], 4)] for q in runs[jo]] if jo is not None else []
+                    if ref is None or "onset" not in ref:
+                        row("a", box, sd, f"onset {name}", on, "frozen c2 onset missing (run --freeze-onset)", False,
+                            kind="onset")
+                    else:
+                        ok_o = fon is None or (on is not None and abs(on - fon) <= ONSET_BAND)
+                        row("a", box, sd, f"onset {name}", None if on is None else round(on, 3),
+                            f"c2 {fon if fon is None else round(fon, 3)} +-{ONSET_BAND}" if fon is not None else "n/a: no c2 onset",
+                            ok_o, kind="onset", c2=fon, profile=prof, phys=list(ends[jo]) if jo is not None else None)
+                    if on is not None:
+                        x_s = float(name.split()[-1])
+                        sta = {"c": [x_s, s * (ONSET_FROM - 3.0)], "t": [1.0, 0.0], "m": [0.0, float(s)]}
+                        pls = [np.array(pl, float) for pl in nslice(V, F, vis, sta, box, s) if len(pl) > 1]
+                        u_on = on - (ONSET_FROM - 3.0)
+                        pl = next((P for P in pls if P[0, 0] <= u_on + 1e-6 <= P[-1, 0] + 1e-6), None)
+                        if pl is None:
+                            row("a", box, sd, f"roll {name}", "no mesh run through the onset", "monotone, 0 inflections, "
+                                f"step <= {ROLL_STEP_MAX} deg", False, kind="roll")
+                        else:
+                            pl = pl.copy(); pl[:, 0] += ONSET_FROM - 3.0
+                            pl = tw("roll", box, sd, f"roll {name}", pl)
+                            rr = read_roll(pl, on)
+                            row("a", box, sd, f"roll {name}", rr, f"monotone, 0 inflections, step <= {ROLL_STEP_MAX} deg",
+                                rr["monotone"] and not rr["inflections"] and rr["step_deg"] <= ROLL_STEP_MAX, kind="roll")
             rmax = max(allres, key=lambda t: abs(t[2]), default=("-", 0, 0.0))
             row(sub, box, sd, "residual (local quadratic, +-2.0 without +-1.0)", round(abs(rmax[2]), 4) if allres else None,
                 f"<= {RES_MAX}, sampled", bool(allres) and abs(rmax[2]) <= RES_MAX, kind="residual", at=[rmax[0], round(rmax[1], 2)],
@@ -524,13 +787,39 @@ def evaluate(res, ref, swap=None, freeze=False):
             row(sub, box, sd, "lump (2 mm box, D2 over 2 mm, supplementary)",
                 f"n/a: longest run {longest:.2f} < 6.0 mm" if lumpmax is None else round(lumpmax, 4), f"<= {KAPPA}",
                 lumpmax is None or lumpmax <= KAPPA, kind="lump", longest_run=round(longest, 2))
+            if box == "outer":                          # ruling-a3.md 3: the OPEN trough, read on its own quarter section
+                tsam = res["vsec"].get(f"{box} {sd} T x |y| {TROUGH_Y:g}") or []
+                truns, tends, cur, i0 = [], [], [], 0
+                for k, (p, v) in enumerate(zip([(x, s * TROUGH_Y) for x in st(*BOX[box][0])], tsam)):
+                    if v is None or not v[1]:
+                        if cur:
+                            truns.append(cur); tends.append((i0 > 0, True))
+                        cur = []
+                    else:
+                        if not cur:
+                            i0 = k
+                        cur.append((p[0], v[0], p))
+                if cur:
+                    truns.append(cur); tends.append((i0 > 0, False))
+                truns = tw("T", box, sd, f"T x |y| {TROUGH_Y:g}", truns)
+                tres = []
+                for r_, ph in zip(truns, tends):
+                    tres += read_vrun([q[0] for q in r_], [q[1] for q in r_], ph)[3]
+                win = [(a, b) for a, b in tres if TROUGH_X[0] - 1e-6 <= a <= TROUGH_X[1] + 1e-6]
+                tv = max((abs(b) for _, b in win), default=None)
+                full = len(win) == int(round((TROUGH_X[1] - TROUGH_X[0]) / STEP)) + 1
+                row("a", box, sd, f"trough T x |y| {TROUGH_Y:g} x {TROUGH_X[0]:g}..{TROUGH_X[1]:g}",
+                    None if tv is None else round(tv, 4), f"<= {TROUGH_TARGET} (join-patch target, ruling-a3.md 3), all "
+                    f"{int(round((TROUGH_X[1] - TROUGH_X[0]) / STEP)) + 1} samples", tv is not None and full and tv <= TROUGH_TARGET,
+                    kind="trough", n=len(win), full=full, samples=[[f"T x |y| {TROUGH_Y:g}", a, round(b, 4)] for a, b in tres])
             rf = reference(V, F, vis, nrm, box, s) if freeze else ref["ref"][f"{box} {sd}"]
             if freeze:
                 fz["ref"][f"{box} {sd}"] = rf
             for sta in nstations(rf):
                 key = f"{box} {sd} N {sta['arc']:.2f}"
-                runs = nslice(V, F, vis, sta, box, s)
-                rs = [resample(pl) for pl in runs]
+                nm = f"N {sta['arc']:.2f} at ({sta['c'][0]:.2f}, {sta['c'][1]:.2f})"
+                runs = tw("Nraw", box, sd, nm, nslice(V, F, vis, sta, box, s))
+                rs = tw("N", box, sd, nm, [resample(pl) for pl in runs])
                 infl, ext, cov = [], [], set()
                 e = int(round(EDGE_X / STEP))
                 for P, _ in rs:
@@ -549,10 +838,11 @@ def evaluate(res, ref, swap=None, freeze=False):
                 rad = roll_radius(front) if len(front) > 2 else None
                 raw = min((np.asarray(pl, float) for pl in runs if len(pl) > 2), key=lambda t: t[0, 0], default=None)
                 rel, beta = rel_radius(raw) if raw is not None else (None, None)
-                row(sub, box, sd, f"N {sta['arc']:.2f} at ({sta['c'][0]:.2f}, {sta['c'][1]:.2f})",
+                row(sub, box, sd, nm,
                     {"runs": len(rs), "inflections": len(infl), "extrema": len(ext), "lost": len(lost)}, "<=1, <=1, coverage",
                     len(infl) <= 1 and len(ext) <= 1 and not lost, kind="N", at_infl=[list(map(float, a)) for a in infl[:6]],
-                    at_ext=[list(map(float, a)) for a in ext[:6]], lost_at=lost[:4],
+                    at_ext=[list(map(float, a)) for a in ext[:6]], lost_at=lost[:4], amp=n_amp([P for P, _ in rs]),
+                    dip=n_dip(runs)[0],
                     profile=[[round(float(a), 3), round(float(b), 4)] for P, _ in rs for a, b in P])
                 if box == "outer":                 # ruling-3a.md: judged stations 0.45-0.60; tongue/tip OPEN, any roll >= 0.30
                     if freeze:
@@ -574,6 +864,11 @@ def evaluate(res, ref, swap=None, freeze=False):
                             E.setdefault((min(a, b), max(a, b)), []).append(fi)
                     mask = np.array(ref["mask"][sd]) if ref and ref["mask"].get(sd) else np.zeros((0, 3, 3))
                     worst, at, nmask, mworst = 0.0, None, 0, 0.0
+                    med, nmed = g.get("gap_median", [None, 0])
+                    gp = g.get("gap") or [None] * len(F)
+                    seam = {fi for fi, d in enumerate(gp) if wn == "fold" and d is not None and med is not None
+                            and d <= GAP_ACROSS and abs(d - med) <= GAP_BAND}
+                    nseam, sworst = 0, 0.0
                     for (a, b), fs in E.items():
                         mid = (V[a] + V[b]) / 2
                         if np.linalg.norm(mid - wv) > 0.5:
@@ -584,17 +879,33 @@ def evaluate(res, ref, swap=None, freeze=False):
                         if len(fs) != 2 or not (vis[fs[0]] and vis[fs[1]]):
                             continue
                         ang = math.degrees(math.acos(max(-1.0, min(1.0, float(np.dot(nrm[fs[0]], nrm[fs[1]]))))))
+                        if fs[0] in seam or fs[1] in seam:      # ruling-fold2 1: the shut-line wall at the real gap
+                            nseam += 1; sworst = max(sworst, ang)
+                            continue
                         if len(mask) and all(tri_dist(V[q], mask) <= MASK_D for q in (a, b)):
                             nmask += 1; mworst = max(mworst, ang)
                             continue
                         if ang > worst:
                             worst, at = ang, [round(float(c), 3) for c in mid]
-                    mrev = nmask > MASK_MAX_N or mworst > JUMP_MAX   # lead-gates.md 5: lead review with an image first
+                    mrev = nmask + nseam > MASK_MAX_N or mworst > JUMP_MAX   # lead-gates.md 5: lead review with an image
                     row("b" if wn == "notch" else "a", box, sd, f"wing_normal_jump {wn}", round(worst, 2),
-                        f"<= {JUMP_MAX} deg, >= 3 visible faces, mask <= {MASK_MAX_N} edges all <= {JUMP_MAX}",
+                        f"<= {JUMP_MAX} deg, >= 3 visible faces, mask <= {MASK_MAX_N} edges, seated all <= {JUMP_MAX}",
                         worst <= JUMP_MAX and len(near) >= 3 and not mrev, kind="jump", at=at,
                         faces=len(near), masked=nmask, masked_max_deg=round(mworst, 2),
+                        seam_masked=nseam, seam_masked_max_deg=round(sworst, 2),
+                        gap_median=None if med is None else round(med, 4), gap_median_n=nmed,
                         note="MASK REVIEW REQUIRED (lead-gates.md 5)" if mrev else "")
+    for sd, s in SIDES:                              # ruling-a6.md 4: the tongue groove row
+        g = res["named"].get(f"{sd} wing front top", {})
+        lim = f"rows 0-3, columns {TG_COLS[0]}-{TG_COLS[1]}: min normal z >= {TG_NZ}, row-line dihedral <= {TG_DIH} deg"
+        if not g.get("grid_ok"):
+            row("a", "outer", sd, "tongue groove", "skin grid rows 0-3 x 11 not found (fail closed)", lim, False, kind="tongue")
+            continue
+        G = tw("tongue", "outer", sd, "tongue groove", np.array(g["grid"], float).reshape(4, 11, 3))
+        t = read_tongue(G)
+        row("a", "outer", sd, "tongue groove", {"dihedral": t["dihedral"], "min_nz": t["min_nz"]}, lim,
+            t["ok_a"] and t["ok_b"], kind="tongue", at={"dihedral": t["dihedral_at"], "nz": t["nz_at"]},
+            ok_a=t["ok_a"], ok_b=t["ok_b"])
     return rows, fz
 
 
@@ -603,22 +914,93 @@ def run(blend, out, ref, ops=None, swap=None, tag="main", freeze=False):
     return evaluate(res, ref, swap, freeze)
 
 
-def summary(rows):
+def defer(rows):
+    """Lead deferrals (ref/inherited_fails.json "deferrals" / "item3", bound like X_IN): a failing row named there is
+    excused only while it is found exactly once and stays inside its entry: fold jump rows see >= 3 faces and their largest
+    jump, masked or not, <= max; kind V/N: amp <= max, inflections/extrema <= the entry, nothing lost, dip <= dip_max;
+    kind roll: monotone, largest turn <= max, inflections no more than and within ROLL_INFL_MOVE of `inflections_at`;
+    kind trough: value <= max <= TROUGH_CAP with all samples. Returns [(subitem, reason)] for every broken entry."""
+    inh = json.loads(INH.read_text()) if INH.exists() else {}
+    bad = []
+    for d in inh.get("deferrals", {}).get("item3", []):
+        hit = [r for r in rows if r["check"] == d["check"] and r["side"] == d["side"] and r["box"] == d.get("box", r["box"])]
+        if len(hit) != 1:
+            bad.append((d.get("sub", "a"), f"deferred row {d['check']} {d['side']} found {len(hit)} times"))
+            continue
+        r = hit[0]
+        why = None
+        if d.get("kind") in ("V", "N"):          # ruling-a.md 4 / ruling-a2.md 2-3 + addendum: amp cap, counts may not grow
+            v, amp = r["value"], r.get("amp")
+            cap = d["max"]
+            why = []
+            if cap is not None and cap > RES_MAX and not d.get("above_res_max"):
+                why.append(f"entry max {cap} above {RES_MAX} without a ruling")
+            if cap is None:
+                why += [f"amp {amp} readable, c2 had none" for _ in [0] if amp is not None]
+            elif amp is None or amp > cap:
+                why.append(f"amp {amp} > max {cap}")
+            why += [f"{k} {v[k]} > c2 {d[k]}" for k in ("inflections", "extrema") if v[k] > d[k]]
+            why += [f"lost {v['lost']}" for _ in [0] if v["lost"]]
+            if "dip_max" in d and (r.get("dip") is None or r["dip"] > d["dip_max"]):
+                why.append(f"dip {r.get('dip')} > c2 {d['dip_max']} (mesh polyline)")
+            ok_txt = (f"amp {amp} <= {cap}, inflections {v['inflections']} <= {d['inflections']}, extrema {v['extrema']} <= "
+                      f"{d['extrema']}" + (f", dip {r.get('dip')} <= {d['dip_max']}" if "dip_max" in d else ""))
+        elif d.get("kind") == "roll":            # ruling-a2.md 1: turn <= c2 + 0.5, inflections <= c2 and within 0.10, monotone
+            v, c2i = r["value"], d["inflections_at"]
+            why = [] if isinstance(v, dict) else [f"no roll read: {v}"]
+            if not why:
+                why += [f"not monotone (rise {v['rise']})" for _ in [0] if not v["monotone"]]
+                why += [f"largest turn {v['step_deg']} > max {d['max']}" for _ in [0] if v["step_deg"] > d["max"]]
+                why += [f"inflections {len(v['inflections'])} > ruled {len(c2i)}" for _ in [0] if len(v["inflections"]) > len(c2i)]
+                why += [f"inflection at {a} not within {ROLL_INFL_MOVE} of ruled {c2i}" for a in v["inflections"]
+                        if not any(abs(a - b) <= ROLL_INFL_MOVE + 1e-9 for b in c2i)]
+                ok_txt = f"turn {v['step_deg']} <= {d['max']}, inflections {v['inflections']} vs ruled {c2i}"
+        elif d.get("kind") == "trough":          # ruling-a3.md 3: OPEN, capped at c2 + 0.005 and never above 0.05
+            why = [f"entry max {d['max']} above {TROUGH_CAP}" for _ in [0] if d["max"] > TROUGH_CAP]
+            why += [f"trough {r['value']} > max {d['max']}" for _ in [0] if r["value"] is None or r["value"] > d["max"]]
+            why += [f"{r.get('n')} samples in the window" for _ in [0] if not r.get("full")]
+            ok_txt = f"trough {r['value']} <= {d['max']} (OPEN, target {TROUGH_TARGET})"
+        if why is not None:
+            if r["pass_"]:
+                r["deferred"] = "not needed (row passes)"
+            elif not why:
+                r["deferred"] = f"{d['ruling']}: {ok_txt}"
+            else:
+                bad.append((r["sub"], f"deferred row {d['check']} {d['side']}: " + "; ".join(why)))
+            continue
+        top = max(r["value"], r.get("masked_max_deg", 0.0), r.get("seam_masked_max_deg", 0.0))
+        if r["pass_"]:
+            r["deferred"] = "not needed (row passes)"
+        elif math.isfinite(top) and top <= d["max"] and r.get("faces", 0) >= 3:
+            r["deferred"] = f"{d['ruling']}: largest jump {top} <= max {d['max']}"
+        else:
+            bad.append((r["sub"], f"deferred row {d['check']} {d['side']} largest jump {top} above its max {d['max']}"))
+    return bad
+
+
+def summary(rows, bad=()):
     by = {}
     for r in rows:
         by.setdefault(r["sub"], []).append(r)
-    return {k: [r for r in v if not r["pass_"]] for k, v in by.items()}
+    out = {k: [r for r in v if not r["pass_"] and not r.get("deferred")] for k, v in by.items()}
+    for sub, msg in bad:
+        out.setdefault(sub, []).append({"check": msg, "box": "", "side": ""})
+    return out
 
 
 def residual_at(rows, box, sd, pt, signed=False):
-    """Largest residual at the point over the sections through it (signed: the x-section value, else the y-section)."""
+    """The residual at the point, read only on sections through it (ruling-a3.md 4: a control's base is read at its own
+    x and |y|): V x and T x sections at exactly |y|, V y sections at exactly x; signed: the x-section value, else the
+    largest; None if no section through the point has a residual there."""
     got = {}
     for r in rows:
-        if r["kind"] == "residual" and r["box"] == box and r["side"] == sd:
+        if r["kind"] in ("residual", "trough") and r["box"] == box and r["side"] == sd:
             for name, x, v in r["samples"]:
-                if name.startswith("V x |y| ") and abs(float(name.split()[-1]) - abs(pt[1])) < 1e-6 and abs(x - pt[0]) < 0.13:
+                if name[:4] in ("V x ", "T x ") and abs(float(name.split()[-1]) - abs(pt[1])) < 1e-6 \
+                        and abs(x - pt[0]) < 0.13 and abs(v) >= abs(got.get("x", 0.0)):
                     got["x"] = v
-                if name.startswith("V y x ") and abs(float(name.split()[-1]) - pt[0]) < 1e-6 and abs(x - abs(pt[1])) < 0.13:
+                if name.startswith("V y x ") and abs(float(name.split()[-1]) - pt[0]) < 1e-6 \
+                        and abs(x - abs(pt[1])) < 0.13 and abs(v) >= abs(got.get("y", 0.0)):
                     got["y"] = v
     if not got:
         return None
@@ -686,9 +1068,45 @@ def main(a):
         print("frozen", REF, {k: len(v) for k, v in fz.items() if isinstance(v, dict)})
     if not REF.exists():
         sys.exit("surf3: ref/item3_gate.json missing (run --freeze on the c2 base)")
+    if "--freeze-onset" in a:                    # ruling-a.md 1: add the c2 shoulder onsets to the frozen reference
+        cur = json.loads(REF.read_text())
+        if sha != cur.get("base_blend_sha256"):
+            sys.exit("surf3: --freeze-onset must run on the frozen c2 base blend (sha differs)")
+        if "onset" in cur and "--force" not in a:
+            sys.exit("surf3: onset already frozen; refusing to overwrite")
+        _, fz = run(blend, out, cur, freeze=True, tag="onset")
+        cur["onset"] = {k: None if v is None else round(v, 4) for k, v in fz["onset"].items()}
+        REF.write_text(json.dumps(cur, separators=(",", ":")))
+        print("frozen onsets", json.dumps(cur["onset"]))
+        sys.exit(0)
+    if "--freeze-tongue" in a:                   # ruling-a6.md 4, ruling-a7.md: the tongue row's c2 reading and nb2 control
+        cur = json.loads(REF.read_text())
+        if sha != cur.get("base_blend_sha256"):
+            sys.exit("surf3: --freeze-tongue must run on the frozen c2 base blend (sha differs)")
+        if "tongue" in cur and "--force" not in a:
+            sys.exit("surf3: tongue already frozen; refusing to overwrite")
+        nb2 = json.loads(Path(a[a.index("--nb2-row1") + 1]).read_text())
+        rows_c2, _ = evaluate(run_worker(blend, out, job_for(cur), "tongue"), cur)
+        c2 = {r["side"]: r["value"] for r in rows_c2 if r["kind"] == "tongue"}
+        if not all(r["pass_"] for r in rows_c2 if r["kind"] == "tongue") or len(c2) != 2:
+            sys.exit(f"surf3: the c2 tongue positive does not PASS: {c2}")
+        cur["tongue"] = {"ruling": "r18/c3/i3/ruling-a6.md 4, ruling-a7.md", "object": "{s} wing front top",
+                         "grid": "vertex r*11+c, skin rows 0-3, 11 columns (col 0 seam ... col 10 seal)",
+                         "cols": list(TG_COLS), "nz_min": TG_NZ, "dihedral_max": TG_DIH, "c2": c2,
+                         "c2_all_columns_dihedral": 37.05, "x66u": {"dihedral": 34.55, "min_nz": -0.08},
+                         "nb2_row1_z": {sd: [round(float(z), 5) for z in nb2[sd]] for sd, _ in SIDES},
+                         "groove_controls": [{"tag": "G1", "d": 0.06, "cols": [6, 7, 8], "must_fail": "row"},
+                                             {"tag": "G2", "d": 0.10, "cols": [6, 7, 8], "must_fail": "b"}]}
+        REF.write_text(json.dumps(cur, separators=(",", ":")))
+        print("frozen tongue", json.dumps({k: v for k, v in cur["tongue"].items() if k != "nb2_row1_z"}))
+        sys.exit(0)
     ref = json.loads(REF.read_text())
-    rows, _ = run(blend, out, ref)
-    fails = summary(rows)
+    tg = ref.get("tongue")
+    if not tg or tg["cols"] != list(TG_COLS) or tg["nz_min"] != TG_NZ or tg["dihedral_max"] != TG_DIH:
+        sys.exit("surf3: the frozen tongue row (ruling-a6.md 4) is missing or differs from the code (run --freeze-tongue)")
+    res0 = run_worker(blend, out, job_for(ref), "main")
+    rows, _ = evaluate(res0, ref)
+    fails = summary(rows, defer(rows))
     md = [f"# c3 Item 3 gates: {blend} (sha {sha[:12]})", "",
           "Subitem (a) outer fold: V/N sections, radius, fold jump. (b) notch jump. (c) inner sections, residual, lump.", ""]
     for sub in ("a", "b", "c"):
@@ -696,8 +1114,9 @@ def main(a):
         md += [f"## ({sub}) {len(rr) - len(fails.get(sub, []))}/{len(rr)} rows pass -> {'PASS' if not fails.get(sub) else 'FAIL'}", "",
                "| box | side | row | value | limit | result |", "|---|---|---|---|---|---|"]
         for r in rr:
-            md.append(f"| {r['box']} | {r['side']} | {r['check']} | {json.dumps(r['value'])} | {r['limit']} | "
-                      f"{'PASS' if r['pass_'] else 'FAIL'} |")
+            res = "PASS" if r["pass_"] else f"FAIL, DEFERRED ({r['deferred']})" if r.get("deferred") else "FAIL"
+            md.append(f"| {r['box']} | {r['side']} | {r['check']} | {json.dumps(r['value'])} | {r['limit']} | {res} |")
+        md += [f"- {m['check']}" for m in fails.get(sub, []) if not m["box"]]
         md.append("")
     rep = {"blend": str(blend), "blend_sha256": sha, "ref_sha256": hashlib.sha256(REF.read_bytes()).hexdigest(),
            "rows": rows, "fail": {k: [r["check"] + " " + r["box"] + " " + r["side"] for r in v] for k, v in fails.items()}}
@@ -725,6 +1144,220 @@ def main(a):
                 md.append(f"- base residual at the bump point {box} {sd}: {v0} -> "
                           f"{'<= ' + str(BASE_AT_BUMP) + ' as required' if bok else 'over ' + str(BASE_AT_BUMP) + ' (lead-gates.md 3)'}")
                 rep["controls"][f"base at bump {box} {sd}"] = {"value": v0, "ok": bok}
+        base_ok = {(r["box"], r["side"], r["check"]): r["pass_"] or bool(r.get("deferred")) for r in rows}
+        def newly(cr, sd, kinds):
+            return [r["check"] for r in cr if r["box"] == "outer" and r["side"] == sd and r["kind"] in kinds
+                    and not r["pass_"] and base_ok.get((r["box"], r["side"], r["check"]), False)]
+        def rbase(sd, c, tag):                       # ruling-a3.md 4: a control's base is read at its own x and |y|
+            v0 = residual_at(rows, "outer", sd, c, signed=True)
+            md.append(f"- base residual at the {tag} point outer {sd} {c}: {v0}"
+                      f"{'' if v0 is not None else ' -> NOT READABLE at its own point (control invalid, ruling-a3.md 4)'}")
+            rep["controls"][f"base at {tag} {sd}"] = {"value": v0, "ok": v0 is not None}
+            return v0
+        for sd, s in SIDES:                          # ruling-a.md 2, moved by ruling-a3.md 1-2
+            c = (-64.5, s * 25.0)
+            v0 = rbase(sd, c, "ruling-a3 bump")
+            bok = v0 is not None and abs(v0) <= BASE_AT_BUMP
+            cok = cok and bok
+            md.append(f"  base {'<= ' + str(BASE_AT_BUMP) + ' as required' if bok else 'over ' + str(BASE_AT_BUMP) + ' (ruling-a3.md 1)'}")
+            cr, _ = run(blend, out, ref, [{"op": "bump", "obj": obj_of("outer", sd), "c": list(c), "a": 0.08, "s": 0.50}],
+                        tag=f"bump08_{sd}")
+            vb = residual_at(cr, "outer", sd, c, signed=True)
+            resp = None if vb is None or v0 is None else vb - v0
+            rrow = next(r for r in cr if r["kind"] == "residual" and r["box"] == "outer" and r["side"] == sd)
+            ctl(f"ruling-a3 bump +0.08 s0.50 outer {sd} at {c}", not rrow["pass_"] and resp is not None and resp > RES_MAX,
+                f"residual row {rrow['value']} at {rrow['at']}; point {vb} (base {v0}), response {None if resp is None else round(resp, 4)}")
+            c = (-64.5, s * TROUGH_Y)
+            v0 = rbase(sd, c, "ruling-a3 dent")
+            cr, _ = run(blend, out, ref, [{"op": "bump", "obj": obj_of("outer", sd), "c": list(c), "a": -0.08, "s": 0.50}],
+                        tag=f"dent08_{sd}")
+            rrow = next(r for r in cr if r["kind"] == "residual" and r["box"] == "outer" and r["side"] == sd)
+            ctl(f"ruling-a3 dent -0.08 s0.50 outer {sd} at {c}", v0 is not None and not rrow["pass_"],
+                f"residual row {rrow['value']} at {rrow['at']}; point {residual_at(cr, 'outer', sd, c, signed=True)} (base {v0})")
+            c = (-64.0, s * 24.5)
+            v0 = rbase(sd, c, "trough-cap dent")
+            cr, _ = run(blend, out, ref, [{"op": "bump", "obj": obj_of("outer", sd), "c": list(c), "a": -0.02, "s": 0.50}],
+                        tag=f"dent02_{sd}")
+            tb = [m for _, m in defer(cr) if m.startswith("deferred row trough") and m.split(":")[0].endswith(f" {sd}")]
+            trow = next(r for r in cr if r["kind"] == "trough" and r["side"] == sd)
+            ctl(f"ruling-a3 dent -0.02 s0.50 outer {sd} at {c} against the trough cap", v0 is not None and bool(tb),
+                f"trough {trow['value']}; {tb[0] if tb else 'trough deferral still holds'}")
+            cr, _ = run(blend, out, ref, [{"op": "groove", "obj": obj_of("outer", sd), "c": s * 25.5, "a": 0.06, "s": 0.30}],
+                        tag=f"dip_{sd}")
+            nf = newly(cr, sd, ("onset", "roll", "residual"))
+            ctl(f"dip 0.06 deep 0.6 wide at |y| 25.5 outer {sd}", bool(nf),
+                f"newly failing: {nf[:8]}{' ...' if len(nf) > 8 else ''} (roll rows: {sum('roll' in c_ for c_ in nf)})")
+            cr, _ = run(blend, out, ref, [{"op": "yshift", "obj": obj_of("outer", sd), "side": s, "y0": ONSET_FROM, "w": 0.5,
+                                           "d": 0.40}], tag=f"onset40_{sd}")
+            nf = newly(cr, sd, ("onset",))
+            ctl(f"onset moved +0.40 outboard outer {sd}", bool(nf), f"newly failing onset rows: {len(nf)} {nf[:4]}")
+        md.append("")
+        pos_all = True
+        for r in rows:                               # ruling-a.md 3: the crisp-roll variant (onset 26.3) on the real rows
+            if r["kind"] != "onset" or not r.get("profile"):
+                continue
+            A = np.array(r["profile"], float); y, z = A[:, 0], A[:, 1]
+            if y[0] > 24.5 or y[-1] < 26.75:
+                continue
+            yo, ye = 26.3, min(ROLL_END, float(y[-1]))
+            zf, ze = float(np.interp(24.5, y, z)), float(np.interp(ye, y, z))
+            t = np.clip((y - yo) / (ye - yo), 0.0, 1.0)
+            zv = np.where(y <= 24.5, z, zf - (zf - ze) * (1 - np.sqrt(1 - t * t)))
+            onv = onset_of(y, zv)
+            ph = tuple(r.get("phys") or (True, True))
+            r0 = max([abs(b) for _, b in read_vrun(list(y), list(zv), ph)[3]], default=None)
+            r1 = max([abs(b) for _, b in read_vrun(list(y), list(zv), ph, None if onv is None else onv - 0.5)[3]], default=0.0)
+            th = np.linspace(0, math.pi / 2, 25)
+            poly = np.vstack([A[y <= 24.5], [[yo, zf]], np.column_stack([yo + (ye - yo) * np.sin(th[1:]),
+                                                                       zf - (zf - ze) * (1 - np.cos(th[1:]))])])
+            rl = read_roll(poly, onv) if onv is not None else None
+            good = onv is not None and r1 <= RES_MAX and rl["monotone"] and not rl["inflections"] and rl["step_deg"] <= ROLL_STEP_MAX
+            pos_all = pos_all and good
+            band = r.get("c2") is not None and onv is not None and abs(onv - r["c2"]) > ONSET_BAND
+            md.append(f"- positive: crisp roll (onset 26.3) on {r['side']} {r['check'][6:]}: onset {None if onv is None else round(onv, 3)}, "
+                      f"residual {round(r1, 4)} (without the stop {None if r0 is None else round(r0, 4)}), roll {rl} -> "
+                      f"{'PASS as required' if good else 'FAILED (row broken)'}; band check (off here) "
+                      f"{'would flag it vs c2 ' + str(r.get('c2')) if band else 'clear'}")
+        cok = cok and pos_all
+        md.append("")
+        dbad = defer(rows)                           # the main rows' own deferral state (defer() is idempotent on rows)
+        def tctl(tag, kind, sd, rc, fn, want):       # ruling-a2.md 5: each deferral cap must FAIL when pushed past it
+            hold = next((r for r in rows if r["box"] == "outer" and r["side"] == sd and r["check"] == rc), None)
+            pre = hold is not None and bool(hold.get("deferred")) and not hold["pass_"] \
+                and not any(m.startswith(f"deferred row {rc} {sd}") for _, m in dbad)
+            n = []
+            def tw(k, box, s_, c_, d_):
+                if k == kind and box == "outer" and s_ == sd and c_ == rc:
+                    n.append(1)
+                    return fn(d_)
+                return d_
+            cr, _ = evaluate(res0, ref, tweak=tw)
+            r1 = next(r for r in cr if r["box"] == "outer" and r["side"] == sd and r["check"] == rc)
+            bad_ = [m for _, m in defer(cr) if m.startswith(f"deferred row {rc} {sd}")]
+            hit = bool(bad_) and want in bad_[0]
+            ctl(tag, pre and len(n) == 1 and hit, f"base deferred {pre}; edited {len(n)}x; now {r1['value']}, amp {r1.get('amp')}, "
+                f"dip {r1.get('dip')}; {bad_[0] if bad_ else 'deferral still holds'}")
+        def roll_pair(pl, on, avoid):
+            P = np.asarray(pl, float).copy()
+            ym = next((y for y in np.arange(on + 0.15, min(ROLL_END, P[-1, 0]) - 0.1, 0.05)
+                       if all(abs(y - a) > 0.25 for a in avoid)), None)
+            if ym is None:
+                return P
+            keep = P[np.abs(P[:, 0] - ym) > 0.05]
+            ins = np.array([[y, np.interp(y, P[:, 0], P[:, 1]) - (0.004 if k == 1 else 0.0)]
+                            for k, y in enumerate((ym - 0.04, ym, ym + 0.04))])
+            Q = np.vstack([keep, ins])
+            return Q[np.argsort(Q[:, 0], kind="stable")]
+        def roll_turn(pl, on, add):              # ruling-a4.md 1: raise the first vertex after the onset until the turn grows by add
+            P = np.asarray(pl, float).copy()
+            P = P[np.argsort(P[:, 0], kind="stable")]
+            i1 = int(np.argmax(P[:, 0] > on + 1e-6))
+            t0 = read_roll(P, on)["step_deg"]
+            lo, hi = 0.0, 0.1
+            for _ in range(50):
+                mid = (lo + hi) / 2
+                Q = P.copy(); Q[i1, 1] += mid
+                lo, hi = (lo, mid) if read_roll(Q, on)["step_deg"] >= t0 + add else (mid, hi)
+            P[i1, 1] += hi
+            return P
+        def n_push(rs, h):
+            amp, at = n_amp_at([P for P, _ in rs])
+            if at is None:
+                return rs
+            j, u, b = at
+            out_ = [(P.copy(), L) for P, L in rs]
+            i = int(np.argmin(np.abs(out_[j][0][:, 0] - u)))
+            out_[j][0][i, 1] += math.copysign(h, b)
+            return out_
+        def v_push(runs, at, h):
+            return [[(q[0], q[1] + (math.copysign(h, at[1]) if abs(q[0] - at[0]) < 1e-6 else 0.0), q[2]) for q in r]
+                    for r in runs]
+        def dip_push(runs, h):
+            _, at = n_dip(runs)
+            if at is None:
+                return runs
+            out_ = [list(pl) for pl in runs]
+            u, z = out_[at[0]][at[1]]
+            out_[at[0]][at[1]] = (u, z - h)
+            return out_
+        inh = json.loads(INH.read_text()).get("deferrals", {}).get("item3", []) if INH.exists() else []
+        for sd, s in SIDES:
+            rl = [d for d in inh if d.get("kind") == "roll" and d["side"] == sd]
+            inh_r = [d for d in rl if not d.get("type")]
+            for d in inh_r[len(inh_r) // 2:len(inh_r) // 2 + 1] + [d for d in rl if d.get("type")]:
+                on = next(r["value"] for r in rows if r["side"] == sd and r["check"] == "onset " + d["check"][5:])
+                tctl(f"deferred {d['check']} {sd} with an added inflection pair", "roll", sd, d["check"],
+                     lambda pl, on=on, av=d["inflections_at"]: roll_pair(pl, on, av), "inflections")
+                if d.get("type"):                    # ruling-a4.md 1-2: the traded rows also fail at turn + 0.3
+                    tctl(f"deferred {d['check']} {sd} turn +0.3 at the first facet after the onset", "roll", sd, d["check"],
+                         lambda pl, on=on: roll_turn(pl, on, 0.3), "largest turn")
+            for d in inh:
+                if d["side"] != sd or d.get("kind") not in ("V", "N"):
+                    continue
+                if d["check"].startswith("N 3.25"):
+                    tctl(f"deferred {d['check']} {sd} amp +0.010", "N", sd, d["check"], lambda rs: n_push(rs, 0.010), "amp")
+                if d["check"] == "V x |y| 26":
+                    at = next(r.get("amp_at") for r in rows if r["side"] == sd and r["box"] == "outer" and r["check"] == d["check"])
+                    tctl(f"deferred {d['check']} {sd} amp +0.002", "V", sd, d["check"],
+                         lambda runs, at=at: v_push(runs, at, 0.002), "amp")
+                if "dip_max" in d:
+                    tctl(f"deferred {d['check']} {sd} dip +0.006", "Nraw", sd, d["check"], lambda runs: dip_push(runs, 0.006), "dip")
+        def roll_pair_at(pl, ys, h=0.006):           # ruling-a6.md 3: curve, dip, curve at ys[0], ys[1], 2*ys[1]-ys[0]
+            P = np.asarray(pl, float).copy()          # (read_roll reports the pair at ys[0] and ys[1]; 0.006 is the
+            P = P[np.argsort(P[:, 0], kind="stable")]  # least dip that turns the x -66 facet corner at |y| 26.232)
+            y = (ys[0], ys[1], 2 * ys[1] - ys[0])
+            keep = P[(P[:, 0] < y[0] - 0.01) | (P[:, 0] > y[2] + 0.01)]
+            ins = np.array([[v, np.interp(v, P[:, 0], P[:, 1]) - (h if k == 1 else 0.0)] for k, v in enumerate(y)])
+            Q = np.vstack([keep, ins])
+            return Q[np.argsort(Q[:, 0], kind="stable")]
+        def roll_to(pl, on, deg):                    # ruling-a6.md 3: the first facet after the onset turned to deg
+            P = np.asarray(pl, float)
+            return roll_turn(P, on, deg - read_roll(P[np.argsort(P[:, 0], kind="stable")], on)["step_deg"])
+        def rtw(kind, sd, rc, fn, n):
+            def tw(k, box, s_, c_, d_):
+                if k == kind and box == "outer" and s_ == sd and c_ == rc:
+                    n.append(1)
+                    return fn(d_)
+                return d_
+            return tw
+        for sd, s in SIDES:                          # ruling-a6.md 3: the strict x -66 roll rows (deferrals removed)
+            for rc, sp in STRICT_ROLL.items():
+                hold = next((r for r in rows if r["box"] == "outer" and r["side"] == sd and r["check"] == rc), None)
+                on = next((r["value"] for r in rows if r["side"] == sd and r["check"] == "onset " + rc[5:]), None)
+                pre = hold is not None and hold["pass_"] and not hold.get("deferred") and on is not None
+                cok = cok and pre
+                md.append(f"- strict row {rc} {sd} (no deferral): {None if hold is None else hold['value']} -> "
+                          f"{'PASS strictly as required' if pre else 'NOT A STRICT PASS (ruling-a6.md 3)'}")
+                for tag, fn in ((f"an added inflection pair at |y| {sp['pair'][0]}/{sp['pair'][1]}",
+                                 lambda pl, sp=sp: roll_pair_at(pl, sp["pair"])),
+                                (f"the turn pushed to {sp['turn']} deg at the first facet after the onset",
+                                 lambda pl, on=on, sp=sp: roll_to(pl, on, sp["turn"]))):
+                    n = []
+                    cr, _ = evaluate(res0, ref, tweak=rtw("roll", sd, rc, fn, n))
+                    defer(cr)
+                    r1 = next(r for r in cr if r["box"] == "outer" and r["side"] == sd and r["check"] == rc)
+                    ctl(f"strict {rc} {sd} with {tag}", pre and len(n) == 1 and not r1["pass_"] and not r1.get("deferred"),
+                        f"edited {len(n)}x; now {r1['value']}")
+        for sd, s in SIDES:                          # ruling-a6.md 4, ruling-a7.md: the tongue groove row
+            hold = next(r for r in rows if r["kind"] == "tongue" and r["side"] == sd)
+            c2v = tg["c2"][sd]
+            pos = hold["pass_"] and c2v["dihedral"] <= TG_DIH and c2v["min_nz"] >= TG_NZ
+            cok = cok and pos
+            md.append(f"- positive: tongue row {sd}: this blend {hold['value']}; frozen c2 {c2v} -> "
+                      f"{'both PASS as required' if pos else 'FAILED (ruling-a6.md 4)'}")
+            def row1_at(G, z):
+                G = np.asarray(G, float).copy(); G[1, :, 2] = z
+                return G
+            cases = [("nb2's row 1 at seal height", lambda G, sd=sd: row1_at(G, tg["nb2_row1_z"][sd]), "row")]
+            cases += [(f"{g['tag']} row 1 cols {g['cols'][0]}-{g['cols'][-1]} moved {g['d']} along the inward normal",
+                       lambda G, g=g: tongue_groove(G, g["d"], tuple(g["cols"])), g["must_fail"]) for g in tg["groove_controls"]]
+            for tag, fn, must in cases:
+                n = []
+                cr, _ = evaluate(res0, ref, tweak=rtw("tongue", sd, "tongue groove", fn, n))
+                r1 = next(r for r in cr if r["kind"] == "tongue" and r["side"] == sd)
+                failed = not r1["pass_"] if must == "row" else not r1["ok_b"]
+                ctl(f"tongue {sd} {tag} (must FAIL {'the row' if must == 'row' else '(b) the dihedral'})", len(n) == 1 and failed,
+                    f"now {r1['value']} at {r1['at']}; (a) {'ok' if r1['ok_a'] else 'FAIL'}, (b) {'ok' if r1['ok_b'] else 'FAIL'}")
         for sd, s in SIDES:
             w = [WIT["notch"][0], s * WIT["notch"][1], WIT["notch"][2]]
             for op in ({"op": "kink", "obj": f"{sd} wing front top", "c": w, "r": 0.8, "deg": 50},
@@ -732,6 +1365,20 @@ def main(a):
                 cr, _ = run(blend, out, ref, [op], tag=f"{op['op']}_{sd}")
                 j = next(r for r in cr if r["check"] == "wing_normal_jump notch" and r["side"] == sd)
                 ctl(f"{op['op']} at the notch {sd}", not j["pass_"], f"notch jump {j['value']} deg at {j['at']}")
+        for sd, s in SIDES:        # ruling-fold2 1: the seam-wall mask at the real gap
+            j0 = next(r for r in rows if r["check"] == "wing_normal_jump fold" and r["side"] == sd)
+            pos = j0.get("seam_masked", 0) > 0; cok = cok and pos
+            md.append(f"- positive: seam-lip edges with the real bonnet across the gap are masked {sd}: "
+                      f"{j0.get('seam_masked')} edges, max {j0.get('seam_masked_max_deg')} deg, median gap "
+                      f"{j0.get('gap_median')} (n {j0.get('gap_median_n')}) -> {'masked as required' if pos else 'NOT MASKED (rule broken)'}")
+            for tag, op in ((f"bonnet +0.15 aft at |y| 21.5 {sd}",
+                             {"op": "shift", "obj": GAP_OBJ, "c": [-67.0, s * 21.5], "r": 0.5, "d": [0.15, 0.0, 0.0]}),
+                            (f"30 deg kink on unmasked skin within 0.5 of the fold witness {sd}",
+                             {"op": "kink", "obj": f"{sd} wing front top", "c": [-66.85, s * 22.2, 23.2], "r": 0.4, "deg": 30})):
+                cr, _ = run(blend, out, ref, [op], tag=tag.split()[0] + f"_{op['op']}_{sd}")
+                j = next(r for r in cr if r["check"] == "wing_normal_jump fold" and r["side"] == sd)
+                ctl(tag, not j["pass_"], f"fold jump {j['value']} deg at {j['at']}, seam-masked {j.get('seam_masked')} "
+                    f"(base {j0.get('seam_masked')})")
         cr, _ = run(blend, out, ref, swap={("outer", "R"): "Bonnet skin"}, tag="wrong_object")
         lost = sum(r["value"]["lost"] for r in cr if r["box"] == "outer" and r["side"] == "R" and r["kind"] in ("V", "N"))
         ctl("wrong object (Bonnet skin read as outer R)", lost > 0, f"{lost} frozen stations/bins lost")

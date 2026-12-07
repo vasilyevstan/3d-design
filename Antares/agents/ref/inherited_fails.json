@@ -1,5 +1,5 @@
 {
- "_doc": "Gate FAILs recorded OPEN (P5). views: rows inherited from the restored base (c1); review.sh accepts views rc 1 only when every failing row is listed here, and viewscmp.json shows no listed row worse than the previous candidate. A candidate may remove rows it fixes; it never adds one. deferrals: a lead may defer a named G-edge / G-lamp row for one ruling; packet_check accepts face rc 1 only when every failing row is a deferral and its measured value is finite and <= max (no worse than when it was deferred).",
+ "_doc": "Gate FAILs recorded OPEN (P5). views: rows inherited from the restored base (c1); review.sh accepts views rc 1 only when every failing row is listed here, and viewscmp.json shows no listed row worse than the previous candidate. A candidate may remove rows it fixes; it never adds one. deferrals: a lead may defer a named G-edge / G-lamp row for one ruling; packet_check accepts face rc 1 only when every failing row is a deferral and its measured value is finite and <= max (no worse than when it was deferred). deferrals / item3 (r18/c3/i3/ruling-fold2.md 3): surf3.py excuses a named failing Item 3 row only while it is found once and its largest jump (unmasked, seated or seam-masked) is <= max.",
  "since": "c1",
  "views": [
   "photo-front/bonnet_front_edge",
@@ -24,6 +24,344 @@
     "ruled_on_blend_sha256": "48e232b44906ab62b96b1d94db2869d0e9ecf49df46dc2adcda2cd7418e9c920",
     "measured": 0.612801,
     "max": 0.6129
+   }
+  ],
+  "item3": [
+   {
+    "sub": "a",
+    "check": "wing_normal_jump fold",
+    "side": "R",
+    "ruling": "r18/c3/i3/ruling-fold2.md (3, Option 2)",
+    "ruled_on": "f1 (c3 Item 3 base): fold 147.05 deg at (-67.236, 21.74, 23.524) before the seam-wall mask; tongue fin 0.03-0.34 wide (inherited from c2, not worsened); routed to the lip/brow candidate",
+    "measured": 147.05,
+    "max": 147.1
+   },
+   {
+    "sub": "a",
+    "check": "wing_normal_jump fold",
+    "side": "L",
+    "ruling": "r18/c3/i3/ruling-fold2.md (3, Option 2)",
+    "ruled_on": "f1 (c3 Item 3 base): fold 147.05 deg at (-67.236, -21.74, 23.524) before the seam-wall mask; tongue fin 0.03-0.34 wide (inherited from c2, not worsened); routed to the lip/brow candidate",
+    "measured": 147.05,
+    "max": 147.1
+   },
+   {
+    "sub": "a",
+    "box": "outer",
+    "check": "V x |y| 25",
+    "side": "R",
+    "kind": "V",
+    "inflections": 3,
+    "extrema": 2,
+    "measured": 0.0206,
+    "ruling": "r18/c3/i3/ruling-a.md (4)",
+    "max": 0.0472,
+    "ruled_on": "qualifying deferral: c2 amp 0.0422, nb2 0.0206"
+   },
+   {
+    "sub": "a",
+    "box": "outer",
+    "check": "V x |y| 26",
+    "side": "R",
+    "kind": "V",
+    "inflections": 3,
+    "extrema": 2,
+    "measured": 0.0532,
+    "ruling": "r18/c3/i3/ruling-a2.md (3)",
+    "max": 0.0535,
+    "type": "c3 regression traded for (b)",
+    "cause": "nb2 notch lift into c2 crease at x -63.5",
+    "ruled_on": "c2 amp 0.0446, nb2 0.0532; N97N close-up at x -63.5 |y| 26 before 3(a) closes"
+   },
+   {
+    "sub": "a",
+    "box": "outer",
+    "check": "V x |y| 26.5",
+    "side": "R",
+    "kind": "V",
+    "inflections": 2,
+    "extrema": 1,
+    "measured": 0.0567,
+    "ruling": "r18/c3/i3/ruling-a.md (4)",
+    "max": 0.0625,
+    "ruled_on": "qualifying deferral: c2 amp 0.0575, nb2 0.0567",
+    "above_res_max": "ruling-a.md 4 (c2 amp + 0.005)"
+   },
+   {
+    "sub": "a",
+    "box": "outer",
+    "check": "roll V y x -65",
+    "side": "R",
+    "kind": "roll",
+    "ruling": "r18/c3/i3/ruling-a2.md (1)",
+    "max": 31.0,
+    "inflections_at": [],
+    "measured": 30.5,
+    "ruled_on": "inherited: c2 turn 30.5 inflections []; nb2 30.5"
+   },
+   {
+    "sub": "a",
+    "box": "outer",
+    "check": "roll V y x -64.5",
+    "side": "R",
+    "kind": "roll",
+    "ruling": "r18/c3/i3/ruling-a2.md (1)",
+    "max": 29.9,
+    "inflections_at": [
+     26.14,
+     26.46
+    ],
+    "measured": 29.5,
+    "ruled_on": "inherited: c2 turn 29.4 inflections [26.14, 26.46]; nb2 29.5"
+   },
+   {
+    "sub": "a",
+    "box": "outer",
+    "check": "roll V y x -64",
+    "side": "R",
+    "kind": "roll",
+    "measured": 27.7,
+    "ruling": "r18/c3/i3/ruling-a4.md (1a)",
+    "type": "c3 regression traded for (b)",
+    "cause": "(b) lift at c2 crease",
+    "max": 27.8,
+    "inflections_at": [
+     25.96,
+     25.98
+    ],
+    "target": "A (ruling-a2 6): turn <= 15, no inflection",
+    "ruled_on": "c2 turn 26.6, nb2 27.7; cap nb2 + 0.1; onset in its frozen band"
+   },
+   {
+    "sub": "a",
+    "box": "outer",
+    "check": "roll V y x -63.5",
+    "side": "R",
+    "kind": "roll",
+    "measured": 8.4,
+    "ruling": "r18/c3/i3/ruling-a4.md (1a)",
+    "type": "c3 regression traded for (b)",
+    "cause": "(b) lift at c2 crease",
+    "max": 8.5,
+    "inflections_at": [
+     26.03,
+     26.1
+    ],
+    "target": "A (ruling-a2 6): turn <= 15, no inflection",
+    "ruled_on": "c2 turn 6.6, nb2 8.4; cap nb2 + 0.1; onset in its frozen band"
+   },
+   {
+    "sub": "a",
+    "box": "outer",
+    "check": "trough T x |y| 24.75 x -64.5..-63.5",
+    "side": "R",
+    "kind": "trough",
+    "ruling": "r18/c3/i3/ruling-a3.md (3)",
+    "max": 0.05,
+    "measured": 0.045,
+    "type": "OPEN",
+    "target": 0.03,
+    "ruled_on": "c2 0.0522, nb2 0.045; routed to A (join-patch rebuild)"
+   },
+   {
+    "sub": "a",
+    "box": "outer",
+    "check": "N 3.25 at (-66.62, 24.71)",
+    "side": "R",
+    "kind": "N",
+    "inflections": 1,
+    "extrema": 2,
+    "measured": 0.0684,
+    "ruling": "r18/c3/i3/ruling-a2.md (2)",
+    "max": 0.072,
+    "above_res_max": "ruling-a2.md 2",
+    "label": "above 0.06, below the 0.08 layer height; first row for the brow/lip candidate patch",
+    "ruled_on": "inherited: c2 amp 0.067, nb2 0.0684"
+   },
+   {
+    "sub": "a",
+    "box": "outer",
+    "check": "N 3.75 at (-66.52, 25.20)",
+    "side": "R",
+    "kind": "N",
+    "inflections": 1,
+    "extrema": 2,
+    "measured": 0.0045,
+    "ruling": "r18/c3/i3/ruling-a.md (4)",
+    "max": 0.0414,
+    "ruled_on": "qualifying deferral: c2 amp 0.0364, nb2 0.0045"
+   },
+   {
+    "sub": "a",
+    "box": "outer",
+    "check": "V x |y| 25",
+    "side": "L",
+    "kind": "V",
+    "inflections": 3,
+    "extrema": 2,
+    "measured": 0.0206,
+    "ruling": "r18/c3/i3/ruling-a.md (4)",
+    "max": 0.0472,
+    "ruled_on": "qualifying deferral: c2 amp 0.0422, nb2 0.0206"
+   },
+   {
+    "sub": "a",
+    "box": "outer",
+    "check": "V x |y| 26",
+    "side": "L",
+    "kind": "V",
+    "inflections": 3,
+    "extrema": 2,
+    "measured": 0.0532,
+    "ruling": "r18/c3/i3/ruling-a2.md (3)",
+    "max": 0.0535,
+    "type": "c3 regression traded for (b)",
+    "cause": "nb2 notch lift into c2 crease at x -63.5",
+    "ruled_on": "c2 amp 0.0446, nb2 0.0532; N97N close-up at x -63.5 |y| 26 before 3(a) closes"
+   },
+   {
+    "sub": "a",
+    "box": "outer",
+    "check": "V x |y| 26.5",
+    "side": "L",
+    "kind": "V",
+    "inflections": 2,
+    "extrema": 1,
+    "measured": 0.0567,
+    "ruling": "r18/c3/i3/ruling-a.md (4)",
+    "max": 0.0625,
+    "ruled_on": "qualifying deferral: c2 amp 0.0575, nb2 0.0567",
+    "above_res_max": "ruling-a.md 4 (c2 amp + 0.005)"
+   },
+   {
+    "sub": "a",
+    "box": "outer",
+    "check": "roll V y x -65.5",
+    "side": "L",
+    "kind": "roll",
+    "ruling": "r18/c3/i3/ruling-a2.md (1)",
+    "max": 32.0,
+    "inflections_at": [],
+    "measured": 31.5,
+    "ruled_on": "inherited: c2 turn 31.5 inflections []; nb2 31.5"
+   },
+   {
+    "sub": "a",
+    "box": "outer",
+    "check": "roll V y x -65",
+    "side": "L",
+    "kind": "roll",
+    "ruling": "r18/c3/i3/ruling-a2.md (1)",
+    "max": 31.0,
+    "inflections_at": [],
+    "measured": 30.5,
+    "ruled_on": "inherited: c2 turn 30.5 inflections []; nb2 30.5"
+   },
+   {
+    "sub": "a",
+    "box": "outer",
+    "check": "roll V y x -64.5",
+    "side": "L",
+    "kind": "roll",
+    "ruling": "r18/c3/i3/ruling-a2.md (1)",
+    "max": 29.9,
+    "inflections_at": [
+     26.14,
+     26.46
+    ],
+    "measured": 29.5,
+    "ruled_on": "inherited: c2 turn 29.4 inflections [26.14, 26.46]; nb2 29.5"
+   },
+   {
+    "sub": "a",
+    "box": "outer",
+    "check": "roll V y x -64",
+    "side": "L",
+    "kind": "roll",
+    "measured": 27.7,
+    "ruling": "r18/c3/i3/ruling-a4.md (1a)",
+    "type": "c3 regression traded for (b)",
+    "cause": "(b) lift at c2 crease",
+    "max": 27.8,
+    "inflections_at": [
+     25.96,
+     25.98
+    ],
+    "target": "A (ruling-a2 6): turn <= 15, no inflection",
+    "ruled_on": "c2 turn 26.6, nb2 27.7; cap nb2 + 0.1; onset in its frozen band"
+   },
+   {
+    "sub": "a",
+    "box": "outer",
+    "check": "roll V y x -63.5",
+    "side": "L",
+    "kind": "roll",
+    "measured": 8.4,
+    "ruling": "r18/c3/i3/ruling-a4.md (1a)",
+    "type": "c3 regression traded for (b)",
+    "cause": "(b) lift at c2 crease",
+    "max": 8.5,
+    "inflections_at": [
+     26.03,
+     26.1
+    ],
+    "target": "A (ruling-a2 6): turn <= 15, no inflection",
+    "ruled_on": "c2 turn 6.6, nb2 8.4; cap nb2 + 0.1; onset in its frozen band"
+   },
+   {
+    "sub": "a",
+    "box": "outer",
+    "check": "trough T x |y| 24.75 x -64.5..-63.5",
+    "side": "L",
+    "kind": "trough",
+    "ruling": "r18/c3/i3/ruling-a3.md (3)",
+    "max": 0.05,
+    "measured": 0.045,
+    "type": "OPEN",
+    "target": 0.03,
+    "ruled_on": "c2 0.0522, nb2 0.045; routed to A (join-patch rebuild)"
+   },
+   {
+    "sub": "a",
+    "box": "outer",
+    "check": "N 3.25 at (-66.62, -24.71)",
+    "side": "L",
+    "kind": "N",
+    "inflections": 1,
+    "extrema": 2,
+    "measured": 0.0684,
+    "ruling": "r18/c3/i3/ruling-a2.md (2)",
+    "max": 0.072,
+    "above_res_max": "ruling-a2.md 2",
+    "label": "above 0.06, below the 0.08 layer height; first row for the brow/lip candidate patch",
+    "ruled_on": "inherited: c2 amp 0.067, nb2 0.0684"
+   },
+   {
+    "sub": "a",
+    "box": "outer",
+    "check": "N 3.75 at (-66.52, -25.20)",
+    "side": "L",
+    "kind": "N",
+    "inflections": 1,
+    "extrema": 2,
+    "measured": 0.0045,
+    "ruling": "r18/c3/i3/ruling-a.md (4)",
+    "max": 0.0414,
+    "ruled_on": "qualifying deferral: c2 amp 0.0364, nb2 0.0045"
+   },
+   {
+    "sub": "a",
+    "box": "outer",
+    "check": "N 4.25 at (-66.61, -25.69)",
+    "side": "L",
+    "kind": "N",
+    "inflections": 2,
+    "extrema": 3,
+    "measured": 0.00975,
+    "ruling": "r18/c3/i3/ruling-a2.md (addendum); r18/c3/i3/ruling-a4.md (3)",
+    "max": null,
+    "dip_max": 0.0113,
+    "ruled_on": "inherited shelf dip: c2 dip 0.01126, nb2 0.00975 (fill depth: min of the neighbouring peaks - min, exact mesh polyline)"
    }
   ]
  }

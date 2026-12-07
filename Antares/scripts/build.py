@@ -8,6 +8,7 @@ from pathlib import Path
 import bmesh
 import bpy
 from mathutils import Matrix, Vector
+from mathutils.geometry import intersect_point_tri_2d
 from mathutils.bvhtree import BVHTree
 from mathutils.kdtree import KDTree
 
@@ -1944,9 +1945,12 @@ def closed_return(s,L,lens,head,old,under):
         upper.append(v)
     front=[seal(c[-1],n) for c,n in zip(hc[-2:],nh[-2:])]+upper
     normals=nh[-2:]+ni
-    seal_face=[[c[-1]+n*.085-Vector((0,0,.055)),q] for c,n,q in zip(hc[-2:]+ic,normals,front)]
-    gasket=slab(L+" indicator top landing",seal_face,[[p+n*.32 for p in row] for row,n in zip(seal_face,normals)],"fixed","black",0)
-    for poly in gasket.data.polygons: poly.use_smooth=poly.index<len(front)-1
+    # c3 Item 3(a): the photographed wing edge over the lamp is a crisp roll of r 0.45-0.60 (finished) down to a thin dark
+    # line on the lamp top (far_lamp.png x 900-980, y 200-260), not a ramp. The front rows keep the natural wing top and
+    # the seam blend, roll over I3_R by the plan distance square to the seal edge, then drop I3_V as a face; the seal sinks
+    # where the roll needs the depth, never below the lens top + I3_SEAT. Where the wing has no depth above the seal (its
+    # outer tip) the rows keep the round-16 ramp (weight g).
+    I3_R,I3_V,I3_SEAT,I3_E1=.48,.06,.04,.63
     out,inside=wing_sections[s]; J=3; xj=out[J][0][0]
     # Below the optical cut, retain the actual original outside AND inside
     # columns. Above it the old extruded front wall ends behind the silver lens.
@@ -2001,6 +2005,60 @@ def closed_return(s,L,lens,head,old,under):
     for poly in me.polygons:
         if all(v in rim for v in poly.vertices): poly.use_smooth=False
     bm.free(); wing.modifiers[0].limit_method="WEIGHT"; weld_slivers(wing)
+    # c3 Item 3(b): the front wing's flat top strip (|y| W-2.9..W-2.4 at ZB+.35) stands proud of the round-16 brow
+    # (0.08 at the port, fading to 0 by x -55 finished) and the front rows dip 0.03-0.10 below its front cap, so the cap,
+    # the strip's inner wall and the lining top show as a notch. One height rule, a function of (x,|y|) only, lifts the
+    # brow rows (here), the splice row and the front rows (below), so rows that meet in plan meet in height: ahead of the
+    # port the wing top is I3B_E over its own level, which buries the cap; aft of it that lip fades out by 0.55 and the
+    # brow meets the strip's inner edge I3B_M below it, running on under the strip at slope I3B_S beyond a plateau of
+    # I3B_P*lip. Inboard of the inner edge a quadratic ramp tangent to the row carries the step. The lift fades out
+    # 0.3-0.9 ahead of the port and 0.3-1.25 aft of it. Lifts only; the shared join, the seam, the lining, the strip and the C09 port are untouched.
+    I3B_M,I3B_W,I3B_E,I3B_S,I3B_P=.003,(.30,1.20),.02/FIN,.25,.30
+    yin=lambda x: W(x)-2.9
+    lip=lambda x: 1-ease((x-xj-.05)/.5)
+    # The lift also fades out aft between build x -59.70 and -58.75, so row old25 (finished x -61.34) and everything aft of
+    # it stay exactly as before and every changed face stays inside the Item 3 outer box (finished x <= -61.0).
+    reach=lambda x: (1-ease((xj-.3-x)/.6))*(1-ease((x+59.70)/.95))
+    def target(x,a):
+        # The lip is 1 up to 0.05 aft of the port (continuous across it) and tapers linearly from I3B_P inside the inner
+        # edge to 0 at the outer edge, where the strip corner (the shared join) is fixed; aft of the lip the brow runs
+        # I3B_M under the strip's inner edge and I3B_S down under the strip.
+        w0=lip(x); e=a-yin(x); g=min(1.,max(0.,1-(e-I3B_P)/(.5-I3B_P)))
+        return wtop(x,a)+I3B_E*w0*g-(1-w0)*(I3B_M+I3B_S*max(0.,e))
+    def along_a(row,a):   # the row's point (x,z) at |y| a, linear between its columns
+        for p,q in zip(row,row[1:]):
+            pa,qa=s*p[1],s*q[1]
+            if min(pa,qa)<=a<=max(pa,qa) and pa!=qa:
+                f=(a-pa)/(qa-pa); return p[0]+(q[0]-p[0])*f,p[2]+(q[2]-p[2])*f
+        return None
+    i3b=[0,0.]
+    def lift(row,keep_last,tag=""):
+        """New z for every point of one skin row; the last point is kept when it is a shared rail."""
+        zs=[p[2] for p in row]; x=row[-1][0]; hit=None
+        for _ in range(4):
+            hit=along_a(row,yin(x))
+            if hit is None: return zs
+            x=hit[0]
+        yi=yin(hit[0]); rw=reach(hit[0])
+        if rw<=0: return zs
+        dl=(target(hit[0],yi)-hit[1])*rw
+        inb=along_a(row,yi-.5)
+        sl=max(1e-3,(inb[1]-hit[1])/.5) if inb else .25
+        wd=min(I3B_W[1],max(I3B_W[0],2*max(dl,0.)/sl))
+        for n_,p in enumerate(row):
+            if keep_last and n_==len(row)-1: continue
+            a=s*p[1]; z=p[2]
+            if a>=yin(p[0]): zs[n_]=z+max(0.,target(p[0],a)-z)*reach(p[0])
+            elif dl>0:
+                u=(a-(yi-wd))/wd
+                if u>0: zs[n_]=z+dl*u*u
+        d=[z-p[2] for p,z in zip(row,zs)]
+        if any(abs(v)>1e-9 for v in d):
+            i3b[0]+=sum(abs(v)>1e-9 for v in d); i3b[1]=max(i3b[1],max(d))
+        return zs
+    for ri,row in enumerate(old):
+        zs=lift(row,False,"old%d"%ri)
+        old[ri]=[(p[0],p[1],z) for p,z in zip(row,zs)]
     # Use the original inboard bonnet seam and the exact rows of the aft brow.
     k=next(k for k,row in enumerate(old) if row[-1][0]>=xj)
     mix=lambda p,q,t: Vector(p).lerp(Vector(q),t)
@@ -2024,19 +2082,129 @@ def closed_return(s,L,lens,head,old,under):
     us[-1]=1
     end=[end[0].lerp(full,u) for u in us]
     for j,v in enumerate(end):
-        v.z=max(oldend[j].z,wtop(v.x,s*v.y)) if s*v.y>W(v.x)-2.9 else oldend[j].z
+        v.z=max(oldend[j].z,target(v.x,s*v.y)) if s*v.y>W(v.x)-2.9 else oldend[j].z   # c3 3(b): the one height rule
     end[-1]=full
     params=[(q,st*d/arcfront[-1],0) for q,d in zip(front,arcfront)]
     params += [(q,st+(arc[-1]-st)*t,t) for q,t in zip(join[1:],ds[1:])]
-    for q,d,t in params:
+    fpl=[(q.x,q.y) for q in front]
+    w=lambda v:wtop(v.x,s*v.y)
+    def rnorm(ir):   # plan normal of the seal edge at front[ir], pointing back over the wing (toward the seam)
+        tg=Vector(fpl[min(ir+1,len(fpl)-1)])-Vector(fpl[max(ir-1,0)]); nrm=Vector((tg.y,-tg.x)).normalized()
+        return -nrm if nrm.x<0 else nrm   # the wing lies aft of the seal edge (which runs along y); at the tongue the seam start stands over the edge
+    def near(v):   # plan distance from v to the seal edge, the edge's roll radius and weight there, and the edge normal
+        best=None
+        for i in range(len(fpl)-1):
+            (ax,ay),(bx,by)=fpl[i],fpl[i+1]; dx,dy=bx-ax,by-ay; L2=dx*dx+dy*dy
+            h=0. if L2<1e-12 else max(0.,min(1.,((v.x-ax)*dx+(v.y-ay)*dy)/L2))
+            e=math.hypot(v.x-ax-h*dx,v.y-ay-h*dy)
+            if best is None or e<best[0]: best=(e,i,h)
+        e,i,h=best; nr=rnorm(i).lerp(rnorm(i+1),h).normalized()
+        L=lambda a:a[i]+(a[i+1]-a[i])*h
+        return e,L(Rr),L(gg),nr,L(T0),L(K)
+    # The wing top as round 16 built it, without the front ramp: the seam blend over the native shoulder (front rows),
+    # the join rows and the tops grid unchanged. The roll is cut into the TANGENT of this top taken I3_E1 behind the
+    # edge, so the old ramp and the soft lip of the seam blend in front of it are replaced by the top's own slope.
+    def natural(q,d,t,u,j):
+        p=Vector(seam(d)); v=p.lerp(q,u)
+        z=w(v)+(p.z-w(p))*(1-ease(u))
+        if t>0: z+=(q.z-w(q))*u**3
+        fade=ease5(t)
+        if fade:
+            last=end[0].lerp(full,u)
+            last.z=w(last)+(end[0].z-w(end[0]))*(1-ease(u))+(full.z-w(full))*u**3
+            z+=(end[j].z-last.z)*fade
+        v.z=z; return v
+    field=[[natural(q,d,t,u,j) for j,u in enumerate(us)] for q,d,t in params]+[list(col) for col in tops]
+    tris=[]
+    for gr in (field[:len(params)],field[len(params):]):
+        for i in range(len(gr)-1):
+            for j in range(len(gr[i])-1):
+                a,b,c,d4=gr[i][j],gr[i+1][j],gr[i+1][j+1],gr[i][j+1]
+                tris+=[(a,b,c),(a,c,d4)]
+    def zat(x,y):
+        P=Vector((x,y))
+        for a,b,c in tris:
+            if min(a.x,b.x,c.x)>x or max(a.x,b.x,c.x)<x or min(a.y,b.y,c.y)>y or max(a.y,b.y,c.y)<y: continue
+            if intersect_point_tri_2d(P,a.xy,b.xy,c.xy):
+                d=(b.y-c.y)*(a.x-c.x)+(c.x-b.x)*(a.y-c.y)
+                if abs(d)<1e-14: continue
+                la=((b.y-c.y)*(x-c.x)+(c.x-b.x)*(y-c.y))/d; lb=((c.y-a.y)*(x-c.x)+(a.x-c.x)*(y-c.y))/d
+                return la*a.z+lb*b.z+(1-la-lb)*c.z
+        return None
+    # Tangent of the top at each seal-edge point (height at the edge T0, slope K rising aft), from the top I3_E1 and
+    # I3_E1+.3 behind it; faired along the edge (sigma .5) with the roll weight so neither the tongue (no top behind
+    # it) nor the tip (where "behind" climbs the shoulder) steps the line.
+    lt=[c[-1].z for c in hc[-2:]+ic]
+    Hm=[w(q)-(z+I3_SEAT) for q,z in zip(front,lt)]
+    gg=[ease((h-.30)/.25) for h in Hm]
+    raw=[]
+    for ir,q in enumerate(front):
+        nr=rnorm(ir); a=q.xy+nr*I3_E1; b=q.xy+nr*(I3_E1+.3)
+        z1=zat(a.x,a.y); z2=zat(b.x,b.y)
+        raw.append(None if z1 is None or z2 is None else ((z2-z1)/.3,z1-(z2-z1)/.3*I3_E1-w(q)))
+    T0=[];K=[]
+    for i,q in enumerate(front):
+        sw=sk=sd=0.
+        for j,r in enumerate(raw):
+            if r is None: continue
+            wt=math.exp(-.5*((arcfront[i]-arcfront[j])/.5)**2)*gg[j]
+            sw+=wt; sk+=wt*r[0]; sd+=wt*r[1]
+        kk,dT=(sk/sw,sd/sw) if sw>1e-6 else (0.,0.)
+        K.append(kk); T0.append(w(q)+dT)
+    def circ(R,k): return R*(sqrt(1+k*k)-k)   # depth of the face top below the tangent line's edge height
+    Rr=[min(I3_R,max(.03,(t-(z+I3_SEAT)-I3_V)/circ(1.,k))) for t,z,k in zip(T0,lt,K)]
+    seat=[q.z+(max(z+I3_SEAT,min(q.z,t-circ(R,k)-I3_V))-q.z)*g for q,t,z,R,k,g in zip(front,T0,lt,Rr,K,gg)]
+    # c3 3(a) (ruling-a5 1): at the lamp's outer tip the seal drop fell 0.22 -> 0.09 between seal points 21 and 22
+    # (a V-step in the seal line). From I3_TIP on, the drop is a Hermite fade in arc length that leaves point 20 with its
+    # own drop and slope and reaches 0 with zero slope at point 25, so the seal line descends monotonically into the c2 tip.
+    I3_TIP=(21,25); assert len(front)==29, len(front)
+    a0,a1=I3_TIP[0]-1,I3_TIP[1]
+    D=[q.z-z for q,z in zip(front,seat)]
+    D0=D[a0]; S0=(D[a0]-D[a0-1])/max(1e-6,arcfront[a0]-arcfront[a0-1]); Lh=arcfront[a1]-arcfront[a0]
+    for i in range(I3_TIP[0],a1):
+        t_=(arcfront[i]-arcfront[a0])/Lh
+        seat[i]=front[i].z-(D0*(2*t_**3-3*t_**2+1)+Lh*S0*(t_**3-2*t_**2+t_))
+    print("I3 roll: dT "+" ".join("%.2f"%(t-w(q)) for t,q in zip(T0,front))+" | K "+" ".join("%.2f"%k for k in K))
+    print("I3 roll: R "+" ".join("%.2f"%R for R in Rr)+" | g "+" ".join("%.2f"%g for g in gg))
+    sealed=[Vector((q.x,q.y,z)) for q,z in zip(front,seat)]
+    seal_face=[[c[-1]+n*.085-Vector((0,0,.055)),q] for c,n,q in zip(hc[-2:]+ic,normals,sealed)]
+    gasket=slab(L+" indicator top landing",seal_face,[[p+n*.32 for p in row] for row,n in zip(seal_face,normals)],"fixed","black",0)
+    for poly in gasket.data.polygons: poly.use_smooth=poly.index<len(front)-1
+    def drop(e,R): return R-sqrt(max(0.,R*R-(R-e)**2)) if e<R else 0.
+    for ir,(q,d,t) in enumerate(params):
         p=Vector(seam(d)); row=[]; inner=[]
+        uu=list(us); g=0.
+        if t==0:
+            g=gg[ir]; R=Rr[ir]; D=(q-p).xy.length
+            nrm=rnorm(ir)
+            span=max(1e-6,D*abs((p-q).xy.normalized().dot(nrm))) if D>1e-9 else 1e-6
+            sc=min(1.,.8*span/R)
+            ur=[1-R*sc*(1-sin(pi/2*(j-5)/4))/span for j in range(5,10)]
+            ur=[us[j]/us[5]*ur[0] for j in range(5)]+ur+[1.]
+            uu=[a+(b-a)*g for a,b in zip(us,ur)]
+            nin=Vector((nrm.x*.35,nrm.y*.35,-.10))
+            # c3 3(a) tongue: row 0 is the wing's inner boundary. Its lining must stay under its own skin row, or the
+            # shallow roll lining surfaces inboard of the wing (under the lamp landings) and shows from above.
+            if ir==0: nin=Vector((0,0,-.10))
         # Cross profiles follow the native elliptical shoulder. Corrections vanish
         # at both rails; those rails, not overlapping slabs, own the aperture.
         for j in range(len(end)):
-            u=us[j]
+            u=uu[j]
             v=p.lerp(q,u)
-            w=lambda v:wtop(v.x,s*v.y)
-            v.z=w(v)+(p.z-w(p))*(1-ease(u))+(q.z-w(q))*u**3
+            if t==0:
+                e,Rv,gv,nr,t0,kv=near(v)
+                if ir>=I3_TIP[0]: gv=g   # ruling-a5 1: the tip rows blend the c2 ramp and the roll by their own weight only
+                zn=w(v)+(p.z-w(p))*(1-ease(u))
+                zt=zn
+                if e<I3_E1:
+                    # circle of radius Rv tangent to the vertical face at e=0 and to the line t0+k*e at et
+                    et=Rv*(1-kv/sqrt(1+kv*kv))
+                    if e<et: zt=t0+kv*Rv-Rv*sqrt(1+kv*kv)+sqrt(max(0.,Rv*Rv-(e-Rv)**2))
+                    else: zt=t0+kv*e+(zn-t0-kv*e)*ease((e-et)/(I3_E1-et))
+                v.z=zn+(seat[ir]-w(q))*u**3*(1-g)+gv*ease(u/.25)*(zt-zn)
+                if j==len(end)-1: v.z=seat[ir]
+            else:
+                v.z=w(v)+(p.z-w(p))*(1-ease(u))+(q.z-w(q))*u**3
             # Recover the existing brow section gradually at its native station.
             # Pull only the final narrow fraction into the unchanged wing cap.
             fade=ease5(t)
@@ -2050,12 +2218,25 @@ def closed_return(s,L,lens,head,old,under):
             # Return folds inward below the visible edge; never hang a vertical
             # print wall in front of the lens. Only the aft original slab is deep.
             n=Vector((.24,-s*.17,-.52))
+            if t==0 and j>5: n=n.lerp(nin,g*(j-5)/5)
             inner.append(v+n.lerp(endbase[j]-end[j],fade))
         if t>0 or q==front[-1]:
             ii=min(range(len(join)),key=lambda i:(q-join[i]).length_squared)
             row[-1]=join[ii]; inner[-1]=bases[ii][-1]
+        if t>0:
+            zs=lift([tuple(v) for v in row],True,"t%.3f"%t)
+            for v,z in zip(row[:-1],zs[:-1]): v.z=z
         top.append(row); base.append(inner)
+    # c3 3(a) tongue: row 1 runs along the seal edge (its points lie on the edge segment front[0]-front[1]), so the
+    # roll's edge distance is 0 for every column and the row fell to seal height, a groove between rows 0 and 2.
+    # Row 1 takes the plan-weighted height of rows 0 and 2 at each column; its seam point and seal points stay.
+    for j in range(1,len(end)-2):
+        a,b,c=top[0][j],top[1][j],top[2][j]
+        da=(b.xy-a.xy).length; dc=(c.xy-b.xy).length
+        dz=a.z+(c.z-a.z)*da/max(1e-9,da+dc)-b.z; b.z+=dz; base[1][j].z+=dz
+    print("I3 tongue row 1 %s: "%L+" ".join("%.3f"%v.z for v in top[1]))
     top+=old[k:]; base+=under[k:]
+    print("I3B %s: %d points lifted, largest %.3f"%(L,i3b[0],i3b[1]))
     # The return and the fore-wing are ONE solid. Stitch their outer AND inner
     # rail indices; generate walls only on the perimeter of the combined sheet.
     vertices=[]; faces=[]; lookup={}; border={}; exterior=[]
