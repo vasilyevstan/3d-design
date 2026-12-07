@@ -272,8 +272,93 @@ def fences(t, rd):
     return bad
 
 
-def load_read(path, blend, t):
-    """The lamp read for this blend, or stop (fail closed): missing, stale (blend sha256) or outside a fence."""
+def _finite(*v):
+    return all(isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x) for x in v)
+
+
+def optics_check(t, ref=None):
+    """c3 Item 1 gate: the failing rows of the frozen lamp_optics binding (empty: bound). The receipt and the payload
+    are bound by sha256; the inputs (photo, camera, read constants, guard base blend) by sha256; the raw trace by a fresh
+    image-only re-trace of the photo; the R samples by projecting them back onto the re-traced stations; the fit by a
+    refit; both sides must be present and finite and the support rule must hold."""
+    ref = Path(ref or REF)
+    o, rc = t.get("lamp_optics"), t.get("lamp_optics_receipt")
+    if not isinstance(o, dict) or not isinstance(rc, dict):
+        return ["lamp_optics: not frozen in the face targets"]
+    rp = ref / str(rc.get("path"))
+    if not rp.is_file():
+        return [f"lamp_optics: receipt {rp.name} missing"]
+    bad = []
+    if sha256(rp) != rc.get("sha256"):
+        bad.append("lamp_optics: receipt sha256 differs from the targets")
+    rec = json.loads(rp.read_text())
+    if rec.get("payload_sha256") != F.canon(o):
+        bad.append("lamp_optics: payload sha256 differs from the receipt")
+    inp = o.get("inputs") or {}
+    if inp.get("photo_sha256") != sha256(ref / F.OPT["photo"]):
+        bad.append("lamp_optics: photo sha256 changed")
+    if inp.get("camera_sha256") != sha256(ref / F.OPT["camera"]):
+        bad.append("lamp_optics: camera sha256 changed")
+    if inp.get("opt_sha256") != F.canon(F.OPT):
+        bad.append("lamp_optics: read constants (face.OPT) changed")
+    gj = json.loads((ref / "guard.json").read_text())
+    if inp.get("base_blend_sha256") != gj["base_blend_sha256"]:
+        bad.append(f"lamp_optics: base blend sha256 is not the guard base {gj['base']}")
+    raw = rec.get("raw") or {}
+    fresh = F.optics_trace(ref / F.OPT["photo"], (raw.get("far") or {}).get("seed"))
+    if F.canon(fresh) != inp.get("raw_trace_sha256") or F.canon(raw) != inp.get("raw_trace_sha256"):
+        bad.append("lamp_optics: raw trace differs from the photo re-trace")
+    sides = {}
+    for side in ("R", "L"):
+        d = o.get(side)
+        P = np.asarray((d or {}).get("samples_xyz") or [], float)
+        if not isinstance(d, dict) or P.ndim != 2 or P.shape[1] != 3 or len(P) == 0:
+            bad.append(f"lamp_optics: side {side} trace missing"); continue
+        if not (np.isfinite(P).all() and _finite(*(d.get("centre_yz") or [None]), d.get("r"))):
+            bad.append(f"lamp_optics: side {side} data not finite"); continue
+        sides[side] = (d, P)
+    if "R" in sides:
+        d, P = sides["R"]
+        st = fresh["near"]["stations"]
+        hits = rec.get("near_hits") or []
+        lamp = F.OPT["lamp"]["R"]
+        sel = [i for i, s in enumerate(st) if s["class"] == "ok" and i < len(hits) and hits[i].get("obj") == lamp]
+        uv = np.array([[st[i]["u"], st[i]["v"]] for i in sel]).reshape(-1, 2)
+        cam = C._cam_image(json.loads((ref / F.OPT["camera"]).read_text()), str(ref / F.OPT["camera"]))
+        if len(uv) != len(P):
+            bad.append(f"lamp_optics: R has {len(P)} samples, the re-trace {len(uv)} lamp stations")
+        else:
+            with np.errstate(all="ignore"):
+                pu, _ = C.project(cam, P)
+            e = float(np.abs(pu - uv).max()) if len(P) else 0.0
+            if e > 0.05:
+                bad.append(f"lamp_optics: R samples do not project onto the re-traced stations (max {e:.2f} px)")
+        f = F.fit_record(P[:, 1:].tolist())
+        for k in ("n", "r", "residual_p95", "span_deg", "max_gap_deg"):
+            if not (_finite(f.get(k), d.get(k)) and abs(f[k] - d[k]) <= 1e-3):
+                bad.append(f"lamp_optics: R {k} {d.get(k)} differs from the refit {f.get(k)}")
+        if not all(_finite(a, b) and abs(a - b) <= 1e-3 for a, b in zip(f["centre_yz"], d.get("centre_yz") or [])):
+            bad.append(f"lamp_optics: R centre {d.get('centre_yz')} differs from the refit {f['centre_yz']}")
+        v, why = F.support_verdict(f)
+        if v == "UNSURE":
+            bad.append(f"lamp_optics: support rule UNSURE ({'; '.join(why)})")
+        if v != o.get("verdict"):
+            bad.append(f"lamp_optics: verdict {o.get('verdict')} but the refit gives {v}")
+        if "L" in sides:
+            dl, PL = sides["L"]
+            mir = np.column_stack([P[:, 0], -P[:, 1], P[:, 2]])
+            if PL.shape != P.shape or np.abs(PL - mir).max() > 1e-6 or dl.get("mirrored") != "R":
+                bad.append("lamp_optics: L is not the mirror of R")
+    return bad
+
+
+def load_read(path, blend, t, ref=None):
+    """The lamp read for this blend, or stop (fail closed): missing, stale (blend sha256) or outside a fence; from c3
+    (ref/guard.json frozen) also the Item 1 lamp_optics binding (optics_check)."""
+    if (Path(ref or REF) / "guard.json").exists() or "lamp_optics" in t or "lamp_optics_receipt" in t:
+        ob = optics_check(t, ref)
+        if ob:
+            C.die(f"lamp optics binding fails: {ob} (fail closed)")
     p = Path(path) if path else None
     if p is None or not p.exists():
         C.die(f"lamp read {path} missing: run lamp.py on this blend first (fail closed)")

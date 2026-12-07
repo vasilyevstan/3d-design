@@ -18,7 +18,7 @@ FAIL when:
 - the face report's targets payload differs from ref/face_targets.json (canonical JSON sha256);
 - with ref/guard.json frozen (c3 final ruling Item 5): the face report was not run with this guard (sha256), dropped
   rows, or lacks the guard rows (one per protected row plus the missing-rows row); viewscmp's base report is not the
-  guard's base views report (sha256).
+  guard's base views report (sha256); the lamp optics binding fails (c3 Item 1, lamp.py::optics_check).
 Writes packet.json (blend sha256, git HEAD, exit codes, fails) into the packet.
 """
 import glob, hashlib, json, math, os, subprocess, sys
@@ -124,6 +124,10 @@ if os.path.exists(f"{ref}/guard.json"):
         fails.append(f"face: {ng} guard rows, {len(gj['face']['protected']) + 1} expected")
     if (vc or {}).get("base_sha256") != gj["base_views_report_sha256"]:
         fails.append(f"viewscmp base is not the guard base {gj['base']} views report")
+    import lamp as LR  # c3 Item 1: the frozen lamp optics (payload, receipt, inputs, re-trace, refit, support rule)
+    fails += LR.optics_check(ft)
+    if isinstance(ft.get("lamp_optics"), dict) and isinstance(ft.get("lamp_optics_receipt"), dict):
+        bind.update(lamp_optics_sha256=LR.F.canon(ft["lamp_optics"]), lamp_optics_receipt_sha256=ft["lamp_optics_receipt"]["sha256"])
 if fr is not None and fr["targets"].get("provisional"):
     fails.append("face targets are provisional")
 if ft.get("provisional") or ft.get("pending"):
