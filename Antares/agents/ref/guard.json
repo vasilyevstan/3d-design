@@ -1,0 +1,946 @@
+{
+ "note": "c3 final ruling Item 5 and its addendum (A one-sided wiper IoU, B per-variant allowlist and per-vertex rule, C owner-corner XOR recorded only): frozen on the c2 base before any c3 edit. face: every base row present once; protected rows within tol of the base value (changed: lo <= value - base <= hi while its object exists). regress: per-item world boxes (mm), exact XOR 0 outside their projections at the listed cameras except record_only (silhouette mask and shaded render); object hashes exact except the objects of the active items (--items); every evaluated vertex of an allowlisted object outside its item boxes grown by vertex_rule.grow moves <= vertex_tol (topology changed: two-way nearest distance <= bvh_tol); material and colour exact.",
+ "candidate": "c3",
+ "base": "c2",
+ "base_commit": "57bf86d",
+ "base_blend_sha256": "48e232b44906ab62b96b1d94db2869d0e9ecf49df46dc2adcda2cd7418e9c920",
+ "base_face_report_sha256": "8e5c283185b6922704b5c1b10bd94a43f427c90e11d195afdeca3cda05d9313a",
+ "base_views_report_sha256": "beacf77b172129faaab58bdb302abce51c551b426698d3bce41990e501286335",
+ "face": {
+  "rows": [
+   {
+    "id": "span |y| <= 9.0 z range",
+    "check": "span |y| <= 9.0 z range",
+    "value": 0.0690007709800966,
+    "pass": true
+   },
+   {
+    "id": "span |y| <= 9.0 x range",
+    "check": "span |y| <= 9.0 x range",
+    "value": 0.019970962889644284,
+    "pass": true
+   },
+   {
+    "id": "centre x - X_E",
+    "check": "centre x - X_E",
+    "value": -0.0002539062499948841,
+    "pass": true
+   },
+   {
+    "id": "centre lip z - Z_E",
+    "check": "centre lip z - Z_E",
+    "value": 0.007796096801758523,
+    "pass": true
+   },
+   {
+    "id": "lip-front guard: max (lowest within # - lowest within #)",
+    "check": "lip-front guard: max (lowest within 0.3 - lowest within 1.0)",
+    "value": 0.0,
+    "pass": true
+   },
+   {
+    "id": "top - lip over every station, min (recorded; G-print judges the lip)",
+    "check": "top - lip over every station, min (recorded; G-print judges the lip)",
+    "value": 0.7334149118038908,
+    "pass": null
+   },
+   {
+    "id": "top - lip over every station, max (recorded)",
+    "check": "top - lip over every station, max (recorded)",
+    "value": 1.413323058323705,
+    "pass": null
+   },
+   {
+    "id": "construction R: max (normal distance to C_f - tol), tol 0.15 (# within y_e +-#)",
+    "check": "construction R: max (normal distance to C_f - tol), tol 0.15 (0.35 within y_e +-0.8)",
+    "value": -0.11099826765356174,
+    "pass": true
+   },
+   {
+    "id": "monotone R: smallest step over [0, y_c]",
+    "check": "monotone R: smallest step over [0, y_c]",
+    "value": -2.8987522416201728e-05,
+    "pass": true
+   },
+   {
+    "id": "band R: ptp(z - T - #) over [y_c, YCS]",
+    "check": "band R: ptp(z - T - 0.45) over [y_c, YCS]",
+    "value": 0.03307031983462849,
+    "pass": true
+   },
+   {
+    "id": "corner R: max (z - T - #) over (YCS, 22.57]",
+    "check": "corner R: max (z - T - 0.45) over (YCS, 22.57]",
+    "value": 0.023562623588666287,
+    "pass": true
+   },
+   {
+    "id": "no bow R: smallest x step over |y| [0, 22.57]",
+    "check": "no bow R: smallest x step over |y| [0, 22.57]",
+    "value": 0.0,
+    "pass": true
+   },
+   {
+    "id": "construction L: max (normal distance to C_f - tol), tol 0.15 (# within y_e +-#)",
+    "check": "construction L: max (normal distance to C_f - tol), tol 0.15 (0.35 within y_e +-0.8)",
+    "value": -0.11099826765356174,
+    "pass": true
+   },
+   {
+    "id": "monotone L: smallest step over [0, y_c]",
+    "check": "monotone L: smallest step over [0, y_c]",
+    "value": -2.8987522416201728e-05,
+    "pass": true
+   },
+   {
+    "id": "band L: ptp(z - T - #) over [y_c, YCS]",
+    "check": "band L: ptp(z - T - 0.45) over [y_c, YCS]",
+    "value": 0.03307031983462849,
+    "pass": true
+   },
+   {
+    "id": "corner L: max (z - T - #) over (YCS, 22.57]",
+    "check": "corner L: max (z - T - 0.45) over (YCS, 22.57]",
+    "value": 0.023680299345584632,
+    "pass": true
+   },
+   {
+    "id": "no bow L: smallest x step over |y| [0, 22.57]",
+    "check": "no bow L: smallest x step over |y| [0, 22.57]",
+    "value": 0.0,
+    "pass": true
+   },
+   {
+    "id": "G-plan: YCS_model in [YCS + 0.20, YCS + 0.80]",
+    "check": "G-plan: YCS_model in [YCS + 0.20, YCS + 0.80]",
+    "value": 20.7,
+    "pass": true
+   },
+   {
+    "id": "G-plan: build edge_plan y_c - read y_c",
+    "check": "G-plan: build edge_plan y_c - read y_c",
+    "value": -0.0206424520767996,
+    "pass": true
+   },
+   {
+    "id": "G-plan: build edge_plan ease start y_f (recorded)",
+    "check": "G-plan: build edge_plan ease start y_f (recorded)",
+    "value": 8.637,
+    "pass": null
+   },
+   {
+    "id": "G-plan: build edge_plan ease end y_e = 2 y_in - y_f (recorded)",
+    "check": "G-plan: build edge_plan ease end y_e = 2 y_in - y_f (recorded)",
+    "value": 10.863,
+    "pass": null
+   },
+   {
+    "id": "G-plan: build edge_plan y_c (recorded)",
+    "check": "G-plan: build edge_plan y_c (recorded)",
+    "value": 13.368,
+    "pass": null
+   },
+   {
+    "id": "G-plan: build edge_plan y_f - C_f fillet start (recorded)",
+    "check": "G-plan: build edge_plan y_f - C_f fillet start (recorded)",
+    "value": 0.004338852919287817,
+    "pass": null
+   },
+   {
+    "id": "photo edge offset max beyond |y| 9.0 (recorded, # columns)",
+    "check": "photo edge offset max beyond |y| 9.0 (recorded, 33 columns)",
+    "value": 2.979829596248717,
+    "pass": null
+   },
+   {
+    "id": "photo edge offset min (bank-corrected)",
+    "check": "photo edge offset min (bank-corrected)",
+    "value": -0.021159618863508107,
+    "pass": true
+   },
+   {
+    "id": "photo edge offset max (bank-corrected)",
+    "check": "photo edge offset max (bank-corrected)",
+    "value": 0.07800170661428835,
+    "pass": true
+   },
+   {
+    "id": "photo edge spread (peak-to-peak of the corrected offsets)",
+    "check": "photo edge spread (peak-to-peak of the corrected offsets)",
+    "value": 0.09916132547779645,
+    "pass": true
+   },
+   {
+    "id": "boundary straightness in the image (recorded)",
+    "check": "boundary straightness in the image (recorded)",
+    "value": 0.07540267861561735,
+    "pass": null
+   },
+   {
+    "id": "photo edge trace R end: 3D hit y (recorded, L#-d \u00a7#; u #)",
+    "check": "photo edge trace R end: 3D hit y (recorded, L2.3-d \u00a72; u 2300)",
+    "value": 7.9745330810546875,
+    "pass": null
+   },
+   {
+    "id": "photo edge trace L end: 3D hit y (recorded, L#-d \u00a7#; u #)",
+    "check": "photo edge trace L end: 3D hit y (recorded, L2.3-d \u00a72; u 2824)",
+    "value": -12.078109741210938,
+    "pass": null
+   },
+   {
+    "id": "proxy R: max |lip station z - photo mask boundary z| over the trace columns",
+    "check": "proxy R: max |lip station z - photo mask boundary z| over the trace columns",
+    "value": 0.014828578649822788,
+    "pass": true
+   },
+   {
+    "id": "proxy L: max |lip station z - photo mask boundary z| over the trace columns",
+    "check": "proxy L: max |lip station z - photo mask boundary z| over the trace columns",
+    "value": 0.020234847038171466,
+    "pass": true
+   },
+   {
+    "id": "IoU lamp_opening_R (unit, recorded; L# item #)",
+    "check": "IoU lamp_opening_R (unit, recorded; L2.5 item 6)",
+    "value": 0.8013958772926473,
+    "pass": null
+   },
+   {
+    "id": "IoU lamp_opening_L (unit, recorded; L# item #)",
+    "check": "IoU lamp_opening_L (unit, recorded; L2.5 item 6)",
+    "value": 0.5947309417040358,
+    "pass": null
+   },
+   {
+    "id": "IoU grille_opening (unit, recorded; L# item #)",
+    "check": "IoU grille_opening (unit, recorded; L2.5 item 6)",
+    "value": 0.6983989902345048,
+    "pass": null
+   },
+   {
+    "id": "grille top z - Z_E",
+    "check": "grille top z - Z_E",
+    "value": -0.3451416015624993,
+    "pass": true
+   },
+   {
+    "id": "lens top R: max |z - T| over [y_c, 22.0]",
+    "check": "lens top R: max |z - T| over [y_c, 22.0]",
+    "value": 0.17685702026730965,
+    "pass": true
+   },
+   {
+    "id": "lens top R: ptp(z - T)",
+    "check": "lens top R: ptp(z - T)",
+    "value": 0.1395311173599687,
+    "pass": true
+   },
+   {
+    "id": "lens inner end R: max normal distance to the circle (y_c, z_c, r_c)",
+    "check": "lens inner end R: max normal distance to the circle (y_c, z_c, r_c)",
+    "value": 0.09689080062628452,
+    "pass": true
+   },
+   {
+    "id": "lens top R: max |z - T| vs the candidate's lamp re-read (recorded)",
+    "check": "lens top R: max |z - T| vs the candidate's lamp re-read (recorded)",
+    "value": 0.17521839410093776,
+    "pass": null
+   },
+   {
+    "id": "lens inner end |y| at Z_E - y_in (R headlamp section)",
+    "check": "lens inner end |y| at Z_E - y_in (R headlamp section)",
+    "value": -0.03694865700832395,
+    "pass": true
+   },
+   {
+    "id": "X_IN R: frontmost x at Z_E, |y| y_in + 0.30 - X_IN",
+    "check": "X_IN R: frontmost x at Z_E, |y| y_in + 0.30 - X_IN",
+    "value": 0.6128012409234316,
+    "pass": false
+   },
+   {
+    "id": "lens top L: max |z - T| over [y_c, 22.0]",
+    "check": "lens top L: max |z - T| over [y_c, 22.0]",
+    "value": 0.1768586113287114,
+    "pass": true
+   },
+   {
+    "id": "lens top L: ptp(z - T)",
+    "check": "lens top L: ptp(z - T)",
+    "value": 0.13953270842137044,
+    "pass": true
+   },
+   {
+    "id": "lens inner end L: max normal distance to the circle (y_c, z_c, r_c)",
+    "check": "lens inner end L: max normal distance to the circle (y_c, z_c, r_c)",
+    "value": 0.09689080062628452,
+    "pass": true
+   },
+   {
+    "id": "lens top L: max |z - T| vs the candidate's lamp re-read (recorded)",
+    "check": "lens top L: max |z - T| vs the candidate's lamp re-read (recorded)",
+    "value": 0.1752199851623395,
+    "pass": null
+   },
+   {
+    "id": "lens inner end |y| at Z_E - y_in (L headlamp section)",
+    "check": "lens inner end |y| at Z_E - y_in (L headlamp section)",
+    "value": -0.03696578349699209,
+    "pass": true
+   },
+   {
+    "id": "X_IN L: frontmost x at Z_E, |y| y_in + 0.30 - X_IN",
+    "check": "X_IN L: frontmost x at Z_E, |y| y_in + 0.30 - X_IN",
+    "value": 0.6128012409234316,
+    "pass": false
+   },
+   {
+    "id": "optic (a) R headlamp z 19.00: max |x - LSQ cubic spline(y)|, knots 2.5",
+    "check": "optic (a) R headlamp z 19.00: max |x - LSQ cubic spline(y)|, knots 2.5",
+    "value": 0.0031241486693147635,
+    "pass": true
+   },
+   {
+    "id": "optic (a) R headlamp z 19.75: max |x - LSQ cubic spline(y)|, knots 2.5",
+    "check": "optic (a) R headlamp z 19.75: max |x - LSQ cubic spline(y)|, knots 2.5",
+    "value": 0.002609240853900019,
+    "pass": true
+   },
+   {
+    "id": "optic (a) R headlamp z 20.50: max |x - LSQ cubic spline(y)|, knots 2.5",
+    "check": "optic (a) R headlamp z 20.50: max |x - LSQ cubic spline(y)|, knots 2.5",
+    "value": 0.004343419869996978,
+    "pass": true
+   },
+   {
+    "id": "optic (a) R headlamp z 21.25: max |x - LSQ cubic spline(y)|, knots 2.5",
+    "check": "optic (a) R headlamp z 21.25: max |x - LSQ cubic spline(y)|, knots 2.5",
+    "value": 0.010174536038832116,
+    "pass": true
+   },
+   {
+    "id": "optic (b) R indicator |y| 23.0: max |x - LSQ cubic(z)|",
+    "check": "optic (b) R indicator |y| 23.0: max |x - LSQ cubic(z)|",
+    "value": 0.00045229619185249703,
+    "pass": true
+   },
+   {
+    "id": "optic (b) R indicator |y| 24.5: max |x - LSQ cubic(z)|",
+    "check": "optic (b) R indicator |y| 24.5: max |x - LSQ cubic(z)|",
+    "value": 0.00016626765591354342,
+    "pass": true
+   },
+   {
+    "id": "optic (b) R indicator |y| 26.0: max |x - LSQ cubic(z)|",
+    "check": "optic (b) R indicator |y| 26.0: max |x - LSQ cubic(z)|",
+    "value": 0.0011263948186126527,
+    "pass": true
+   },
+   {
+    "id": "optic (c) R headlamp |y| 15.0: dome sagitta ahead of the top-bottom chord",
+    "check": "optic (c) R headlamp |y| 15.0: dome sagitta ahead of the top-bottom chord",
+    "value": 0.2612650635000051,
+    "pass": true
+   },
+   {
+    "id": "optic (c) R headlamp |y| 18.0: dome sagitta ahead of the top-bottom chord",
+    "check": "optic (c) R headlamp |y| 18.0: dome sagitta ahead of the top-bottom chord",
+    "value": 0.2633749954999871,
+    "pass": true
+   },
+   {
+    "id": "optic (d) R: min lens wall (x) at the (a)/(b) stations",
+    "check": "optic (d) R: min lens wall (x) at the (a)/(b) stations",
+    "value": 0.5693651999999929,
+    "pass": true
+   },
+   {
+    "id": "optic (a) L headlamp z 19.00: max |x - LSQ cubic spline(y)|, knots 2.5",
+    "check": "optic (a) L headlamp z 19.00: max |x - LSQ cubic spline(y)|, knots 2.5",
+    "value": 0.0031241486693147635,
+    "pass": true
+   },
+   {
+    "id": "optic (a) L headlamp z 19.75: max |x - LSQ cubic spline(y)|, knots 2.5",
+    "check": "optic (a) L headlamp z 19.75: max |x - LSQ cubic spline(y)|, knots 2.5",
+    "value": 0.002609240853900019,
+    "pass": true
+   },
+   {
+    "id": "optic (a) L headlamp z 20.50: max |x - LSQ cubic spline(y)|, knots 2.5",
+    "check": "optic (a) L headlamp z 20.50: max |x - LSQ cubic spline(y)|, knots 2.5",
+    "value": 0.004343419869996978,
+    "pass": true
+   },
+   {
+    "id": "optic (a) L headlamp z 21.25: max |x - LSQ cubic spline(y)|, knots 2.5",
+    "check": "optic (a) L headlamp z 21.25: max |x - LSQ cubic spline(y)|, knots 2.5",
+    "value": 0.010174536038832116,
+    "pass": true
+   },
+   {
+    "id": "optic (b) L indicator |y| 23.0: max |x - LSQ cubic(z)|",
+    "check": "optic (b) L indicator |y| 23.0: max |x - LSQ cubic(z)|",
+    "value": 0.00045229619185249703,
+    "pass": true
+   },
+   {
+    "id": "optic (b) L indicator |y| 24.5: max |x - LSQ cubic(z)|",
+    "check": "optic (b) L indicator |y| 24.5: max |x - LSQ cubic(z)|",
+    "value": 0.00016626765591354342,
+    "pass": true
+   },
+   {
+    "id": "optic (b) L indicator |y| 26.0: max |x - LSQ cubic(z)|",
+    "check": "optic (b) L indicator |y| 26.0: max |x - LSQ cubic(z)|",
+    "value": 0.0011263948186126527,
+    "pass": true
+   },
+   {
+    "id": "optic (c) L headlamp |y| 15.0: dome sagitta ahead of the top-bottom chord",
+    "check": "optic (c) L headlamp |y| 15.0: dome sagitta ahead of the top-bottom chord",
+    "value": 0.2612650635000051,
+    "pass": true
+   },
+   {
+    "id": "optic (c) L headlamp |y| 18.0: dome sagitta ahead of the top-bottom chord",
+    "check": "optic (c) L headlamp |y| 18.0: dome sagitta ahead of the top-bottom chord",
+    "value": 0.2633749954999871,
+    "pass": true
+   },
+   {
+    "id": "optic (d) L: min lens wall (x) at the (a)/(b) stations",
+    "check": "optic (d) L: min lens wall (x) at the (a)/(b) stations",
+    "value": 0.5693651999999929,
+    "pass": true
+   },
+   {
+    "id": "circle band R: max |y_in(z) - y_circle(z)| over z 18.20-19.90 (#)",
+    "check": "circle band R: max |y_in(z) - y_circle(z)| over z 18.20-19.90 (35)",
+    "value": 0.08365103369922267,
+    "pass": true
+   },
+   {
+    "id": "inner floor R: min |y| of the headlamp at z <= 19.50",
+    "check": "inner floor R: min |y| of the headlamp at z <= 19.50",
+    "value": 9.237342834472656,
+    "pass": true
+   },
+   {
+    "id": "circle band L: max |y_in(z) - y_circle(z)| over z 18.20-19.90 (#)",
+    "check": "circle band L: max |y_in(z) - y_circle(z)| over z 18.20-19.90 (35)",
+    "value": 0.08365092275203523,
+    "pass": true
+   },
+   {
+    "id": "inner floor L: min |y| of the headlamp at z <= 19.50",
+    "check": "inner floor L: min |y| of the headlamp at z <= 19.50",
+    "value": 9.237342834472656,
+    "pass": true
+   },
+   {
+    "id": "trim R: black first hits below the photo lamp polygon and inboard of it (mm^#)",
+    "check": "trim R: black first hits below the photo lamp polygon and inboard of it (mm^2)",
+    "value": 1.8230810399999997,
+    "pass": true
+   },
+   {
+    "id": "trim R: black first hits above the photo lamp polygon (GAP band, recorded, mm^#)",
+    "check": "trim R: black first hits above the photo lamp polygon (GAP band, recorded, mm^2)",
+    "value": 5.8160582,
+    "pass": null
+   },
+   {
+    "id": "trim R: black first hits outboard of the photo lamp polygon (recorded, mm^#)",
+    "check": "trim R: black first hits outboard of the photo lamp polygon (recorded, mm^2)",
+    "value": 0.25167111999999997,
+    "pass": null
+   },
+   {
+    "id": "chin R: |chin top - surround bottom| at front and back, |y| 12/16/20",
+    "check": "chin R: |chin top - surround bottom| at front and back, |y| 12/16/20",
+    "value": 0.0,
+    "pass": true
+   },
+   {
+    "id": "chin R: |front x chin - surround| at lamp_lo, |y| 12/16/20",
+    "check": "chin R: |front x chin - surround| at lamp_lo, |y| 12/16/20",
+    "value": 0.0,
+    "pass": true
+   },
+   {
+    "id": "chin R: rays at lamp_lo +-0.02 hitting none (# rays)",
+    "check": "chin R: rays at lamp_lo +-0.02 hitting none (84 rays)",
+    "value": 0.0,
+    "pass": true
+   },
+   {
+    "id": "chin L: |chin top - surround bottom| at front and back, |y| 12/16/20",
+    "check": "chin L: |chin top - surround bottom| at front and back, |y| 12/16/20",
+    "value": 0.0,
+    "pass": true
+   },
+   {
+    "id": "chin L: |front x chin - surround| at lamp_lo, |y| 12/16/20",
+    "check": "chin L: |front x chin - surround| at lamp_lo, |y| 12/16/20",
+    "value": 0.0,
+    "pass": true
+   },
+   {
+    "id": "chin L: rays at lamp_lo +-0.02 hitting none (# rays)",
+    "check": "chin L: rays at lamp_lo +-0.02 hitting none (84 rays)",
+    "value": 0.0,
+    "pass": true
+   },
+   {
+    "id": "lens top R: centring median(z - T) over [y_c, 19.4]",
+    "check": "lens top R: centring median(z - T) over [y_c, 19.4]",
+    "value": -0.04795725998821254,
+    "pass": true
+   },
+   {
+    "id": "GAP R: min (lip bottom - lens top)/sqrt(#+s^#) over [y_c, 22.0]",
+    "check": "GAP R: min (lip bottom - lens top)/sqrt(1+s^2) over [y_c, 22.0]",
+    "value": 0.4917937300997227,
+    "pass": true
+   },
+   {
+    "id": "crescent R: min (lip bottom - lens top) over |y| 9.50-13.25 (recorded)",
+    "check": "crescent R: min (lip bottom - lens top) over |y| 9.50-13.25 (recorded)",
+    "value": 0.5064,
+    "pass": null
+   },
+   {
+    "id": "lens top L: centring median(z - T) over [y_c, 19.4]",
+    "check": "lens top L: centring median(z - T) over [y_c, 19.4]",
+    "value": -0.04795725998821254,
+    "pass": true
+   },
+   {
+    "id": "GAP L: min (lip bottom - lens top)/sqrt(#+s^#) over [y_c, 22.0]",
+    "check": "GAP L: min (lip bottom - lens top)/sqrt(1+s^2) over [y_c, 22.0]",
+    "value": 0.4917937300997227,
+    "pass": true
+   },
+   {
+    "id": "crescent L: min (lip bottom - lens top) over |y| 9.50-13.25 (recorded)",
+    "check": "crescent L: min (lip bottom - lens top) over |y| 9.50-13.25 (recorded)",
+    "value": 0.5064,
+    "pass": null
+   },
+   {
+    "id": "grille_layout: stations without exactly 2 bars (of #)",
+    "check": "grille_layout: stations without exactly 2 bars (of 57)",
+    "value": 0.0,
+    "pass": true
+   },
+   {
+    "id": "grille_layout: top bar centre z (median)",
+    "check": "grille_layout: top bar centre z (median)",
+    "value": 19.364845275878906,
+    "pass": true
+   },
+   {
+    "id": "grille_layout: mid bar centre z (median)",
+    "check": "grille_layout: mid bar centre z (median)",
+    "value": 18.124802589416504,
+    "pass": true
+   },
+   {
+    "id": "grille_layout: lowest bar centre z",
+    "check": "grille_layout: lowest bar centre z",
+    "value": 18.124802589416504,
+    "pass": true
+   },
+   {
+    "id": "grille_layout: min bar height",
+    "check": "grille_layout: min bar height",
+    "value": 0.47941017150878906,
+    "pass": true
+   },
+   {
+    "id": "grille_layout: min upper opening",
+    "check": "grille_layout: min upper opening",
+    "value": 0.7603263854980469,
+    "pass": true
+   },
+   {
+    "id": "grille_layout: min lower opening (to the first non-Grille floor)",
+    "check": "grille_layout: min lower opening (to the first non-Grille floor)",
+    "value": 0.5450975036621095,
+    "pass": true
+   },
+   {
+    "id": "grille_layout: min pocket depth behind the bar front (first hit Grille)",
+    "check": "grille_layout: min pocket depth behind the bar front (first hit Grille)",
+    "value": 0.45689056046265364,
+    "pass": true
+   },
+   {
+    "id": "grille_layout: min bar-centre depth, Grille front behind the bar front at the bar's centre z (recorded)",
+    "check": "grille_layout: min bar-centre depth, Grille front behind the bar front at the bar's centre z (recorded)",
+    "value": 0.4574645000000004,
+    "pass": null
+   },
+   {
+    "id": "grille_layout: attachment min (bar back x - Grille front x) at y 0, +-4, +-7, +-8.448",
+    "check": "grille_layout: attachment min (bar back x - Grille front x) at y 0, +-4, +-7, +-8.448",
+    "value": 0.7817443587002657,
+    "pass": true
+   },
+   {
+    "id": "IoU lens R scoped (# <= u <= #)",
+    "check": "IoU lens R scoped (1624.0 <= u <= 2143.2)",
+    "value": 0.9172766874747385,
+    "pass": true
+   },
+   {
+    "id": "IoU lens R scoped, old domain u <= 2143.2 (recorded)",
+    "check": "IoU lens R scoped, old domain u <= 2143.2 (recorded)",
+    "value": 0.8637459297162431,
+    "pass": null
+   },
+   {
+    "id": "R lens sites at u < 1624.0 (overshoot, recorded)",
+    "check": "R lens sites at u < 1624.0 (overshoot, recorded)",
+    "value": 1380.0,
+    "pass": null
+   },
+   {
+    "id": "IoU lens R whole (recorded)",
+    "check": "IoU lens R whole (recorded)",
+    "value": 0.8254586668555642,
+    "pass": null
+   },
+   {
+    "id": "IoU lens L photo-u",
+    "check": "IoU lens L photo-u",
+    "value": 0.8485804416403786,
+    "pass": true
+   },
+   {
+    "id": "IoU grille near (u < #, frozen L# bumper mask out)",
+    "check": "IoU grille near (u < 2536.25, frozen L2.4 bumper mask out)",
+    "value": 0.897056377847996,
+    "pass": true
+   },
+   {
+    "id": "indicator hold R: max |bbox delta| (y, z bounds, min x) vs L2.4",
+    "check": "indicator hold R: max |bbox delta| (y, z bounds, min x) vs L2.4",
+    "value": 0.0010223388671875,
+    "pass": true
+   },
+   {
+    "id": "indicator hold R: max x delta vs L2.4 (recorded)",
+    "check": "indicator hold R: max x delta vs L2.4 (recorded)",
+    "value": -0.0130615234375,
+    "pass": null
+   },
+   {
+    "id": "indicator hold R: keep-mask XOR vs ref-1 (L#, flute removed) (% of its sites)",
+    "check": "indicator hold R: keep-mask XOR vs ref-1 (L2.4, flute removed) (% of its sites)",
+    "value": 0.0,
+    "pass": true
+   },
+   {
+    "id": "indicator hold R: keep-mask XOR vs L2.4 (recorded)",
+    "check": "indicator hold R: keep-mask XOR vs L2.4 (recorded)",
+    "value": 3.8399071925754065,
+    "pass": null
+   },
+   {
+    "id": "indicator hold R: divider at z 19/20/21 vs L2.4",
+    "check": "indicator hold R: divider at z 19/20/21 vs L2.4",
+    "value": 0.0023391295430990056,
+    "pass": true
+   },
+   {
+    "id": "indicator hold R: surround behind the divider at z 19/20/21 (count)",
+    "check": "indicator hold R: surround behind the divider at z 19/20/21 (count)",
+    "value": 3.0,
+    "pass": true
+   },
+   {
+    "id": "indicator hold L: max |bbox delta| (y, z bounds, min x) vs L2.4",
+    "check": "indicator hold L: max |bbox delta| (y, z bounds, min x) vs L2.4",
+    "value": 0.0010223388671875,
+    "pass": true
+   },
+   {
+    "id": "indicator hold L: max x delta vs L2.4 (recorded)",
+    "check": "indicator hold L: max x delta vs L2.4 (recorded)",
+    "value": -0.0130615234375,
+    "pass": null
+   },
+   {
+    "id": "indicator hold L: keep-mask XOR vs ref-1 (L#, flute removed) (% of its sites)",
+    "check": "indicator hold L: keep-mask XOR vs ref-1 (L2.4, flute removed) (% of its sites)",
+    "value": 0.08337965536409116,
+    "pass": true
+   },
+   {
+    "id": "indicator hold L: keep-mask XOR vs L2.4 (recorded)",
+    "check": "indicator hold L: keep-mask XOR vs L2.4 (recorded)",
+    "value": 1.8094430308170766,
+    "pass": null
+   },
+   {
+    "id": "indicator hold L: divider at z 19/20/21 vs L2.4",
+    "check": "indicator hold L: divider at z 19/20/21 vs L2.4",
+    "value": 0.0023391295430990056,
+    "pass": true
+   },
+   {
+    "id": "indicator hold L: surround behind the divider at z 19/20/21 (count)",
+    "check": "indicator hold L: surround behind the divider at z 19/20/21 (count)",
+    "value": 3.0,
+    "pass": true
+   }
+  ],
+  "protected": {
+   "centre lip z - Z_E": 0.01,
+   "GAP R: min (lip bottom - lens top)/sqrt(#+s^#) over [y_c, 22.0]": 0.0001,
+   "GAP L: min (lip bottom - lens top)/sqrt(#+s^#) over [y_c, 22.0]": 0.0001,
+   "crescent R: min (lip bottom - lens top) over |y| 9.50-13.25 (recorded)": 0.0001,
+   "crescent L: min (lip bottom - lens top) over |y| 9.50-13.25 (recorded)": 0.0001,
+   "indicator hold R: divider at z 19/20/21 vs L2.4": 0.0001,
+   "indicator hold L: divider at z 19/20/21 vs L2.4": 0.0001,
+   "IoU lamp_opening_R (unit, recorded; L# item #)": 0.0001,
+   "IoU lamp_opening_L (unit, recorded; L# item #)": 0.0001,
+   "IoU grille_opening (unit, recorded; L# item #)": 0.0001,
+   "IoU lens R scoped (# <= u <= #)": 0.0001,
+   "IoU lens R scoped, old domain u <= 2143.2 (recorded)": 0.0001,
+   "R lens sites at u < 1624.0 (overshoot, recorded)": 0.0001,
+   "IoU lens R whole (recorded)": 0.0001,
+   "IoU lens L photo-u": 0.0001,
+   "IoU grille near (u < #, frozen L# bumper mask out)": 0.0001,
+   "chin R: |chin top - surround bottom| at front and back, |y| 12/16/20": 0.0001,
+   "chin R: |front x chin - surround| at lamp_lo, |y| 12/16/20": 0.0001,
+   "chin R: rays at lamp_lo +-0.02 hitting none (# rays)": 0.0001,
+   "chin L: |chin top - surround bottom| at front and back, |y| 12/16/20": 0.0001,
+   "chin L: |front x chin - surround| at lamp_lo, |y| 12/16/20": 0.0001,
+   "chin L: rays at lamp_lo +-0.02 hitting none (# rays)": 0.0001,
+   "grille_layout: stations without exactly 2 bars (of #)": 0.0001,
+   "grille_layout: top bar centre z (median)": 0.0001,
+   "grille_layout: mid bar centre z (median)": 0.0001,
+   "grille_layout: lowest bar centre z": 0.0001,
+   "grille_layout: min bar height": 0.0001,
+   "grille_layout: min upper opening": 0.0001,
+   "grille_layout: min lower opening (to the first non-Grille floor)": 0.0001,
+   "grille_layout: min pocket depth behind the bar front (first hit Grille)": 0.0001,
+   "grille_layout: min bar-centre depth, Grille front behind the bar front at the bar's centre z (recorded)": 0.0001,
+   "grille_layout: attachment min (bar back x - Grille front x) at y 0, +-4, +-7, +-8.448": 0.0001
+  },
+  "changed": {
+   "IoU lamp_opening_R (unit, recorded; L# item #)": {
+    "item": 4,
+    "when_object": "R headlamp wiper",
+    "why": "the wiper lies inside the photo lamp opening and is counted with the lamp unit and the lens (GROUPS and iou_rows gain `headlamp wiper`); lead addendum A: one-sided, -0.005 <= IoU - c2 <= +1e-4, the wiper may only lower lens IoU",
+    "lo": -0.005,
+    "hi": 0.0001
+   },
+   "IoU lens R scoped (# <= u <= #)": {
+    "item": 4,
+    "when_object": "R headlamp wiper",
+    "why": "the wiper lies inside the photo lamp opening and is counted with the lamp unit and the lens (GROUPS and iou_rows gain `headlamp wiper`); lead addendum A: one-sided, -0.005 <= IoU - c2 <= +1e-4, the wiper may only lower lens IoU",
+    "lo": -0.005,
+    "hi": 0.0001
+   },
+   "IoU lens R scoped, old domain u <= 2143.2 (recorded)": {
+    "item": 4,
+    "when_object": "R headlamp wiper",
+    "why": "the wiper lies inside the photo lamp opening and is counted with the lamp unit and the lens (GROUPS and iou_rows gain `headlamp wiper`); lead addendum A: one-sided, -0.005 <= IoU - c2 <= +1e-4, the wiper may only lower lens IoU",
+    "lo": -0.005,
+    "hi": 0.0001
+   },
+   "IoU lens R whole (recorded)": {
+    "item": 4,
+    "when_object": "R headlamp wiper",
+    "why": "the wiper lies inside the photo lamp opening and is counted with the lamp unit and the lens (GROUPS and iou_rows gain `headlamp wiper`); lead addendum A: one-sided, -0.005 <= IoU - c2 <= +1e-4, the wiper may only lower lens IoU",
+    "lo": -0.005,
+    "hi": 0.0001
+   },
+   "IoU lamp_opening_L (unit, recorded; L# item #)": {
+    "item": 4,
+    "when_object": "L headlamp wiper",
+    "why": "the wiper lies inside the photo lamp opening and is counted with the lamp unit and the lens (GROUPS and iou_rows gain `headlamp wiper`); lead addendum A: one-sided, -0.005 <= IoU - c2 <= +1e-4, the wiper may only lower lens IoU",
+    "lo": -0.005,
+    "hi": 0.0001
+   },
+   "IoU lens L photo-u": {
+    "item": 4,
+    "when_object": "L headlamp wiper",
+    "why": "the wiper lies inside the photo lamp opening and is counted with the lamp unit and the lens (GROUPS and iou_rows gain `headlamp wiper`); lead addendum A: one-sided, -0.005 <= IoU - c2 <= +1e-4, the wiper may only lower lens IoU",
+    "lo": -0.005,
+    "hi": 0.0001
+   }
+  }
+ },
+ "regress": {
+  "cameras": [
+   "photo-front",
+   "photo-side",
+   "photo-rear-left",
+   "photo-rear-right",
+   "owner-corner",
+   "owner-front",
+   "owner-front34-high",
+   "owner-high-front",
+   "owner-side"
+  ],
+  "boxes": {
+   "optic R": [
+    [
+     -71.5,
+     8.9,
+     17.8
+    ],
+    [
+     -66.3,
+     22.4,
+     22.9
+    ]
+   ],
+   "optic L": [
+    [
+     -71.5,
+     -22.4,
+     17.8
+    ],
+    [
+     -66.3,
+     -8.9,
+     22.9
+    ]
+   ],
+   "wiper R": [
+    [
+     -72.5,
+     8.9,
+     16.5
+    ],
+    [
+     -66.3,
+     22.4,
+     20.8
+    ]
+   ],
+   "wiper L": [
+    [
+     -72.5,
+     -22.4,
+     16.5
+    ],
+    [
+     -66.3,
+     -8.9,
+     20.8
+    ]
+   ],
+   "outer R": [
+    [
+     -68.0,
+     19.8,
+     19.5
+    ],
+    [
+     -61.0,
+     28.6,
+     25.5
+    ]
+   ],
+   "outer L": [
+    [
+     -68.0,
+     -28.6,
+     19.5
+    ],
+    [
+     -61.0,
+     -19.8,
+     25.5
+    ]
+   ],
+   "inner R": [
+    [
+     -71.5,
+     8.5,
+     19.5
+    ],
+    [
+     -61.0,
+     14.5,
+     24.5
+    ]
+   ],
+   "inner L": [
+    [
+     -71.5,
+     -14.5,
+     19.5
+    ],
+    [
+     -61.0,
+     -8.5,
+     24.5
+    ]
+   ]
+  },
+  "objects": {
+   "optic R": [
+    "R headlamp"
+   ],
+   "optic L": [
+    "L headlamp"
+   ],
+   "wiper R": [
+    "R headlamp wiper"
+   ],
+   "wiper L": [
+    "L headlamp wiper"
+   ],
+   "outer R": [
+    "R wing front top",
+    "R indicator top landing"
+   ],
+   "outer L": [
+    "L wing front top",
+    "L indicator top landing"
+   ],
+   "inner R": [
+    "Bonnet skin",
+    "R nose panel"
+   ],
+   "inner L": [
+    "Bonnet skin",
+    "L nose panel"
+   ]
+  },
+  "items": {
+   "3": [
+    "inner R",
+    "inner L",
+    "outer R",
+    "outer L"
+   ],
+   "2": [
+    "optic R",
+    "optic L"
+   ],
+   "4": [
+    "wiper R",
+    "wiper L"
+   ]
+  },
+  "record_only": [
+   "owner-corner"
+  ],
+  "vertex_rule": {
+   "grow": 0.5,
+   "vertex_tol": 1e-05,
+   "bvh_tol": 0.01
+  }
+ }
+}

@@ -14,7 +14,11 @@ FAIL when:
   ("deferrals" / "face" in ref/inherited_fails.json); a deferred row is missing, repeated, not finite or above its max;
 - an expected image or report is missing, empty or does not decode (four photo pairs, owner and palette renders for every
   ref/cameras/owner-*.json, two no-glass pairs, the G-edge image, zebra and glossy renders for every zebra camera);
-- the blend changed during the run, or the topology export was not made from this blend.
+- the blend changed during the run, or the topology export was not made from this blend;
+- the face report's targets payload differs from ref/face_targets.json (canonical JSON sha256);
+- with ref/guard.json frozen (c3 final ruling Item 5): the face report was not run with this guard (sha256), dropped
+  rows, or lacks the guard rows (one per protected row plus the missing-rows row); viewscmp's base report is not the
+  guard's base views report (sha256).
 Writes packet.json (blend sha256, git HEAD, exit codes, fails) into the packet.
 """
 import glob, hashlib, json, math, os, subprocess, sys
@@ -103,6 +107,23 @@ elif fr is not None:
         elif abs(v) > d["max"]:
             fails.append(f"face: deferred row {row} {v:.4f} above its max {d['max']}")
 ft = json.load(open(f"{ref}/face_targets.json")) if os.path.exists(f"{ref}/face_targets.json") else {"provisional": True}
+canon = lambda o: hashlib.sha256(json.dumps(o, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+bind = {"targets_sha256": canon(ft)}
+if fr is not None and canon(fr.get("targets")) != bind["targets_sha256"]:
+    fails.append("face: report targets differ from ref/face_targets.json")
+if os.path.exists(f"{ref}/guard.json"):
+    gj = json.load(open(f"{ref}/guard.json"))
+    bind.update(guard_sha256=hashlib.sha256(open(f"{ref}/guard.json", "rb").read()).hexdigest(), guard_base=gj["base"])
+    fg = (fr or {}).get("guard") or {}
+    if fg.get("sha256") != bind["guard_sha256"]:
+        fails.append(f"face: not run with ref/guard.json (guard {str(fg.get('sha256'))[:12]})")
+    if (fr or {}).get("dropped_rows"):
+        fails.append(f"face: rows dropped {fr['dropped_rows']}")
+    ng = sum(str(r.get("check", "")).startswith("guard") for r in (fr or {}).get("checks") or [])
+    if ng != len(gj["face"]["protected"]) + 1:
+        fails.append(f"face: {ng} guard rows, {len(gj['face']['protected']) + 1} expected")
+    if (vc or {}).get("base_sha256") != gj["base_views_report_sha256"]:
+        fails.append(f"viewscmp base is not the guard base {gj['base']} views report")
 if fr is not None and fr["targets"].get("provisional"):
     fails.append("face targets are provisional")
 if ft.get("provisional") or ft.get("pending"):
@@ -145,7 +166,7 @@ head = subprocess.run(["git", "-C", ant, "rev-parse", "HEAD"], capture_output=Tr
 dirty = subprocess.run(["git", "-C", ant, "status", "--porcelain", "--", "."], capture_output=True, text=True).stdout.splitlines()
 json.dump({"blend": blend, "blend_sha256": sha, "git_head": head, "dirty_paths": len(dirty), "rc": rc,
            "inherited_views_fails": inherited, "face_deferrals": list(deferred), "viewscmp": (vc or {}).get("result"),
-           "images_checked": len(images), "owner_views": owners, "fails": fails},
+           "images_checked": len(images), "owner_views": owners, "bindings": bind, "fails": fails},
           open(f"{out}/packet.json", "w"), indent=1)
 for f in fails:
     print("PACKET FAIL", f)

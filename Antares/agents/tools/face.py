@@ -66,6 +66,11 @@ the lenses moved 0.5 aft (the X_IN row, whose reading must move +0.5 +-0.02), ev
 deleted with a dummy (lowest point) on the centre witness, a photo lamp mask shifted 1 mm down; the YCS row on the lamp.py
 read of the blend built with YCS + 2.0; lamp_read.json missing, stale or outside a fence must be refused. The YCS row on
 the candidate's own read is recorded here; its positives are lamp.py --controls on the candidate's field (L2.3-b).
+--guard ref/guard.json (c3 final ruling, Item 5): the protected-row delta roster against the frozen base report. Every
+base row must be present once (stable ID: the row name with the numbers inside parentheses replaced by #); every
+protected row must stay within its tolerance of the base value (central lip 0.01, the others 1e-4), or within the
+authorised tolerance of a `changed` entry while its condition object exists. The lip row is G-edge, the others G-lamp.
+--drop-row ID (control only) removes that row before the guard; packet_check refuses a report made with it.
 Exit 0 PASS (with --controls: every control as required), 1 FAIL, 2 tool error.
 """
 import json
@@ -762,6 +767,32 @@ def overlay(out, cam, ev, L):
     return p
 
 
+def stable_id(name):
+    return re.sub(r"\(([^()]*)\)", lambda m: "(" + re.sub(r"\d+(?:\.\d+)?", "#", m.group(1)) + ")", name)
+
+
+def guard_rows(rows, names, g):
+    """Item 5 roster rows: (rows, edge_bad, lamp_bad, missing)."""
+    have = {}
+    for n, v, _, _ in rows:
+        have.setdefault(stable_id(n), []).append(v)
+    base = {r["id"]: r for r in g["face"]["rows"]}
+    missing = sorted(i for i in base if len(have.get(i, [])) != 1)
+    out = [("guard: base rows missing or repeated in this report", float(len(missing)), "== 0", not missing)]
+    for i, tol in g["face"]["protected"].items():
+        ch = g["face"].get("changed", {}).get(i)
+        b, c = base[i]["value"], have.get(i, [])
+        d = c[0] - b if len(c) == 1 and c[0] is not None and math.isfinite(c[0]) else float("nan")
+        if ch and ch["when_object"] in names:   # one-sided (lead addendum A): the item may only lower it, by <= -lo
+            out.append((f"guard {i}: value - {g['base']} ({g['base']} {b:.5f}; {ch['when_object']} present)", d,
+                        f"in [{ch['lo']}, {ch['hi']}]", bool(ch["lo"] <= d <= ch["hi"])))
+        else:
+            out.append((f"guard {i}: |value - {g['base']}| ({g['base']} {b:.5f})", abs(d), f"<= {tol}", bool(abs(d) <= tol)))
+    edge = [r[0] for r in out if not r[3] and r[0].startswith("guard centre lip")]
+    lamp = [r[0] for r in out if not r[3] and not r[0].startswith("guard centre lip")]
+    return out, edge, lamp, missing
+
+
 def fmt(rows):
     return ["| check | value | gate | verdict |", "|---|---|---|---|"] + [
         f"| {n} | {v:+.3f} | {g} | {'recorded' if ok is None else 'PASS' if ok else 'FAIL'} |" for n, v, g, ok in rows]
@@ -783,6 +814,16 @@ def cmd(a):
     rays = build_rays(cam, L, t)
     mut = json.loads(Path(a.mutate).read_text() if a.mutate and Path(a.mutate).exists() else a.mutate) if a.mutate else None
     ev = evaluate(a.blend, out, cam, L, t, rd, rays=rays, mutate=mut, relabel=a.relabel_grille, unsplit_ref=a.unsplit_ref)
+    guard = None
+    if a.drop_row:
+        ev["rows"] = [r for r in ev["rows"] if stable_id(r[0]) != a.drop_row]
+    if a.guard:
+        import hashlib
+        g = json.loads(Path(a.guard).read_text())
+        gr, ge, gl, gmiss = guard_rows(ev["rows"], ev["names"], g)
+        ev["rows"] += gr; ev["edge_bad"] += ge; ev["lamp_bad"] += gl
+        guard = {"path": str(Path(a.guard).resolve()), "sha256": hashlib.sha256(Path(a.guard).read_bytes()).hexdigest(),
+                 "base": g["base"], "missing": gmiss, "protected": len(g["face"]["protected"])}
     if a.freeze:
         import face_l25 as L25
         L25.freeze(ev["ctx"], a.blend)
@@ -799,7 +840,7 @@ def cmd(a):
            "g_edge": "PASS" if not ev["edge_bad"] else "FAIL", "g_lamp": "PASS" if not ev["lamp_bad"] else "FAIL",
            "edge_failures": ev["edge_bad"], "lamp_failures": ev["lamp_bad"], "projected_line": proj, "lens": ev["lens"],
            "stations": ev["stations"].round(4).tolist(), "l25": ev["l25"], "mutate": mut, "relabel_grille": a.relabel_grille,
-           "provenance": provenance(a.blend, a.build_py, ev["names"]),
+           "provenance": provenance(a.blend, a.build_py, ev["names"]), "guard": guard, "dropped_rows": a.drop_row,
            "photo_edge_offset_by_y": [[float(y), float(o)] for y, o in
                                       zip(ev["b3"][~np.isnan(ev["buv"][:, 1]), 1], ev["off"])][::10],
            "images": codes}
@@ -1031,6 +1072,8 @@ def main(argv=None):
     p.add_argument("--freeze", action="store_true", help="write ref/frozen_l24.* from this blend (the L2.4 base only)")
     p.add_argument("--freeze-ref1", action="store_true", help="write ref/frozen_ind_ref1.* (D-a1 ref-1 blend only)")
     p.add_argument("--build-py", help="the build.py the blend was built from (provenance)")
+    p.add_argument("--guard", help="ref/guard.json: the protected-row delta roster against the frozen base (c3 Item 5)")
+    p.add_argument("--drop-row", help="control only: drop the row with this stable ID before the guard")
     p.add_argument("--base-blend")
     p.add_argument("--ycs-neg-blend", help="the candidate built with YCS + 2.0 (control)")
     a = p.parse_args(argv)

@@ -5,8 +5,10 @@
 Every compared row (p95_mm and max_mm; both sides of two-sided rows) is listed. A row listed in
 ref/inherited_fails.json "views" passes only when neither number is larger than in the base (c2 validation, lead C02);
 another row passes when it passes, or failed in the base and is no more than 0.01 mm worse. A row present in only one
-packet fails, and so does a failing row not listed as inherited. rc 0 PASS, 1 FAIL.
+packet fails, and so does a failing row not listed as inherited. rc 0 PASS, 1 FAIL. base_sha256 records the base report
+(packet_check binds it to ref/guard.json base_views_report_sha256 when a guard is frozen).
 """
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -46,7 +48,8 @@ def compare(base, cand, inh):
 if __name__ == "__main__":
     bp, cp, out = sys.argv[1:4]
     rep = compare(json.load(open(bp)), json.load(open(cp)), json.load(open(INH_FILE))["views"])
-    rep.update(base_report=str(Path(bp).resolve()), cand_report=str(Path(cp).resolve()))
+    rep.update(base_report=str(Path(bp).resolve()), cand_report=str(Path(cp).resolve()),
+               base_sha256=hashlib.sha256(Path(bp).read_bytes()).hexdigest())
     json.dump(rep, open(out, "w"), indent=1)
     for r in rep["rows"]:
         print(("PASS " if r["pass"] else "FAIL ") + r["row"], r.get("base"), r.get("cand"), r.get("worse_mm"),

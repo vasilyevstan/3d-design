@@ -37,8 +37,10 @@ stage noglass $PY glance --blend "$BLEND" --cameras "$C/photo-front.json" "$C/ph
 # G-edge / G-lamp at the photo-front camera against the measured face targets (ref/face_targets.json, c2 L2.1).
 # The lamp re-read (lead L2.1.4): the lamp top line T, the corner (y_c, z_c, y_e) and YCS_model, read from this blend.
 stage lamp python3 "$HERE/lamp.py" --blend "$BLEND" --targets "$REF/face_targets.json" --out "$OUT/lamp"
+# With ref/guard.json frozen (c3 Item 5) the face stage also reports the guard rows against the base candidate.
+GUARD=(); [ -f "$REF/guard.json" ] && GUARD=(--guard "$REF/guard.json")
 stage face python3 "$HERE/face.py" --blend "$BLEND" --targets "$REF/face_targets.json" --lamp-read "$OUT/lamp/lamp_read.json" \
-  --out "$OUT/face"
+  --out "$OUT/face" ${GUARD[@]+"${GUARD[@]}"}
 # G-face / G-crown at the photo-side camera and against CRV (c2 lead L2.1 ruling R3/R4).
 stage nose python3 "$HERE/nose.py" --blend "$BLEND" --targets "$REF/face_targets.json" --out "$OUT/nose"
 # Views rows against the previous candidate's packet (c2 validation, lead C02).
