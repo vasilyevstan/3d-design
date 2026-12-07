@@ -125,6 +125,14 @@ def collapsed(f):
     return f[3:6] == f[6:9] or f[6:9] == f[9:12] or f[9:12] == f[3:6]
 
 
+VERTS = struct.Struct("<9f")
+
+
+def placed(f, offset):
+    """Facet f translated by offset as the archive stores it (float32): near-coincident vertices can merge there."""
+    return (*f[:3], *VERTS.unpack(VERTS.pack(*(v+offset[i % 3] for i, v in enumerate(f[3:12])))), f[-1])
+
+
 def bounds(path):
     lo, hi, count, duplicates = [math.inf] * 3, [-math.inf] * 3, 0, 0
     for f in facets(path):
@@ -183,12 +191,9 @@ def layout(root, target):
     colours = list(palette(target))
     parts = []
     for group, colour, path in inputs(root, target):
-        box, faces, duplicates = bounds(path)
-        p = dict(source_group=group, file=str(path.relative_to(root)), slot=colours.index(colour)+1,
-                 bounds=box, faces=faces, sha256=digest(path))
-        if duplicates:
-            p["repeated_vertex_facets"] = duplicates
-        parts.append(p)
+        box, faces, _ = bounds(path)
+        parts.append(dict(source_group=group, file=str(path.relative_to(root)), slot=colours.index(colour)+1,
+                          bounds=box, faces=faces, sha256=digest(path)))
     whole = union([p["bounds"] for p in parts])
     extra = {}
     if target == "vehicle":
@@ -210,6 +215,10 @@ def layout(root, target):
     require(w <= 224 and d <= (140 if target == "vehicle" else 212) and h < 256,
             f"Assembly too large for reserved bed area: {whole}")
     shift = [128-(whole[0]+whole[3])/2, (165 if target == "vehicle" else 128)-(whole[1]+whole[4])/2, -whole[2]]
+    for p in parts:   # count the facets that collapse once translated, as translate_stl drops them
+        duplicates = sum(collapsed(placed(f, shift)) for f in facets(root / p["file"]))
+        if duplicates:
+            p["repeated_vertex_facets"] = duplicates
     return [dict(group=f"Antares {target}", parts=parts, plate=1, slot=1, offset=shift, **extra)]
 
 
@@ -217,6 +226,7 @@ def translate_stl(src, dest, part, offset):
     with dest.open("wb") as out:
         out.write(bytes(80) + struct.pack("<I", part["faces"]-part.get("repeated_vertex_facets", 0)))
         for f in facets(src):
+            f = placed(f, offset)
             if collapsed(f):
                 continue
             normal = f[:3]
@@ -229,7 +239,7 @@ def translate_stl(src, dest, part, offset):
                 length = math.hypot(*cross)
                 if length:
                     normal = [c/length for c in cross]
-            out.write(FACET.pack(*normal, *(v+offset[i % 3] for i, v in enumerate(f[3:12])), f[-1]))
+            out.write(FACET.pack(*normal, *f[3:12], f[-1]))
 
 
 def enforcer_stl(dest, box):

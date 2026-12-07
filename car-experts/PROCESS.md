@@ -42,11 +42,17 @@ Agents keep their context within one candidate; a new candidate may start fresh 
 - **Inherited fails (P5).** A baseline's gate FAILs are recorded in REVIEW.md as OPEN, with numbers. They never block a
   candidate that does not scope them; out of scope they may not worsen; in scope they must pass. They live in a frozen
   list the packet check reads (a candidate may remove rows, never add one). A tool crash or a missing line never passes.
+  "May not worsen" is checked on the values, not the names: the packet compares every inherited row with the previous
+  candidate's packet and fails if one is larger or missing.
+- **Deferrals.** A lead may defer a gate row that a candidate scoped but cannot pass (with the ruling and the reason). The
+  deferral is kept apart from the frozen list and carries the measured value as a `max`; the packet fails if the row is
+  missing, not finite or above that max. It is listed OPEN in REVIEW.md with where it goes next.
 - **Topology classes.** An object whose face-writing code a candidate replaces must reach 0 multi-use edges, 0 collapsed
   and 0 tiny triangles; an object only moved by existing code with new values may not grow per object; all others stay
   equal to the baseline.
 - **Packet binding.** The review packet runs on the exact file that is committed, into a new folder, and fails closed:
-  every stage's exit code, every expected image and the blend's hash are checked, and the packet records that hash.
+  every stage's exit code, every expected image (present, non-empty, decodable), the blend hash named by the face and
+  topology reports, and the blend's own hash are checked, and the packet records that hash.
 - **Defender veto (P6).** Only for an actual regression, caused by this candidate, of a protected cue, shown with a
   before/after image. It reverts only that item to the previous candidate's code. Pre-existing defects never veto.
 - Standing gates for a car (see the model's `REVIEW.md` for thresholds): topology and length on fresh STL exports;

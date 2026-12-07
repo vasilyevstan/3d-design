@@ -1,0 +1,24 @@
+{
+ "ruling": "L2.4 lead ruling D3 (challenger AMEND accepted)",
+ "kappa": 0.2533,
+ "source": {
+  "commit": "b3ad38c559032e363f534e9ee8fb55baa88645d4",
+  "file": "Antares/Exterior-study.blend",
+  "git_blob": "cda721fcf74bdd80be93c2b72121b40e628d618b",
+  "sha256": "c6f820398360cb463de4d5245aa3874fc146e34132c67eddbf92907c234e0db1"
+ },
+ "window_x": [-20.0, 30.0],
+ "signals": ["centreline", "w24 R", "w24 L", "w30 R", "w30 L"],
+ "body_objects": 84,
+ "pooled_values": 319,
+ "p99": 0.16887,
+ "rule": "kappa = 1.5 x p99 of |D2| pooled over the signals",
+ "per_signal_p99": {"centreline": 0.1918, "w24 R": 0.0039, "w24 L": 0.0039, "w30 R": 0.0495, "w30 L": 0.0495},
+ "preprocessing": "close_w (1 mm closing: max then min over +-1 station) on the w signals only; the centreline is never closed",
+ "raw_without_closing": {"p99": 2.23684, "kappa": 3.3553, "note": "recorded only: shut-gap dips dominate the raw widths"},
+ "controls": {
+  "rear_shoulder_w30_x56_63": {"R": 0.6737, "L": 0.6737, "required": "> kappa", "result": "exceeds kappa both sides"},
+  "notch_3_samples_1p5mm": {"reading": 1.80, "required": "FAIL (> kappa)"},
+  "notch_1_sample_1p5mm": {"reading": 0.0, "raw_reading": 0.60, "status": "labelled blind spot: closing removes it; no shut-gap or sub-mm recess claim"}
+ }
+}

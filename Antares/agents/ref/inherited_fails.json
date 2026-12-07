@@ -1,5 +1,5 @@
 {
- "_doc": "Line FAILs of compare.py views inherited from the restored base (OPEN, P5). review.sh accepts views rc 1 only when every failing row is listed here. A candidate may remove rows it fixes; it never adds one.",
+ "_doc": "Gate FAILs recorded OPEN (P5). views: rows inherited from the restored base (c1); review.sh accepts views rc 1 only when every failing row is listed here, and viewscmp.json shows no listed row worse than the previous candidate. A candidate may remove rows it fixes; it never adds one. deferrals: a lead may defer a named G-edge / G-lamp row for one ruling; packet_check accepts face rc 1 only when every failing row is a deferral and its measured value is finite and <= max (no worse than when it was deferred).",
  "since": "c1",
  "views": [
   "photo-front/bonnet_front_edge",
@@ -8,5 +8,23 @@
   "photo-side/outline EXCESS",
   "photo-side/roof",
   "photo-side/roof EXCESS"
- ]
+ ],
+ "deferrals": {
+  "face": [
+   {
+    "row": "G-lamp: X_IN R: frontmost x at Z_E, |y| y_in + 0.30 - X_IN",
+    "ruling": "r18/c2/l25/lead-ruling-l25d.md (L2.5-d)",
+    "ruled_on_blend_sha256": "48e232b44906ab62b96b1d94db2869d0e9ecf49df46dc2adcda2cd7418e9c920",
+    "measured": 0.612801,
+    "max": 0.6129
+   },
+   {
+    "row": "G-lamp: X_IN L: frontmost x at Z_E, |y| y_in + 0.30 - X_IN",
+    "ruling": "r18/c2/l25/lead-ruling-l25d.md (L2.5-d)",
+    "ruled_on_blend_sha256": "48e232b44906ab62b96b1d94db2869d0e9ecf49df46dc2adcda2cd7418e9c920",
+    "measured": 0.612801,
+    "max": 0.6129
+   }
+  ]
+ }
 }

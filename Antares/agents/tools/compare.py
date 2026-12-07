@@ -9,9 +9,10 @@ Subcommands. Each writes its images, report.json and report.md into --out and ex
   extract --blend F.blend --out model_lines.json [--names bonnet_front_edge centreline plan_halfwidth outline_side ...]
       Model lines from a blend. Lines embedded in the blend (text block "exterior_lines.json" or scene property
       "antares_lines" / "exterior_lines", a JSON string) are preferred; the rest are measured on the evaluated meshes:
-        bonnet_front_edge  per y station (|y| 0..22, 0.5 mm, both sides): section of the objects named "*bonnet*" with the
-                           plane y = const; x = frontmost section point with x < -55, z = highest section point within
-                           1 mm behind it
+        bonnet_front_edge  per y station (|y| 0..22, 0.5 mm, both sides): section of the object named exactly "Bonnet skin"
+                           (no other object; missing = tool error, fail closed) with the plane y = const; x = frontmost
+                           section point with x < -55, z = highest (--edge-z top, default) or lowest (--edge-z lip,
+                           the photo-visible lip bottom) section point within 1 mm behind it
         centreline         z(x) of the top surface at y = 0 (vertical ray, 0.5 mm stations)
         plan_halfwidth     max |y| of the body (mirrors excluded) over x (0.5 mm stations), stored at +|y|
         outline_side / outline_front / outline_top   silhouette of the ortho view at 0.05 mm/px (x-z, y-z, x-y)
@@ -28,7 +29,8 @@ Subcommands. Each writes its images, report.json and report.md into --out and ex
       or front34 rear34 side_persp (PERSP). Default: the five ORTHO views. Renders silhouette mask + shaded image at the
       camera's full resolution and compares (a) silhouette contour vs traced "outline", (b) each projected model line vs
       the traced line of the same name, (c) straightness of traced lines with "straight": true (photo deviation vs
-      projected model deviation; the model fails if it exceeds the photo's by more than the camera residual).
+      projected model deviation; the model fails if it exceeds the photo's by more than the camera residual; for a
+      one-sided/partial trace only the projected model points within the trace's extent are judged).
       Gates: ORTHO in mm as in curves; PERSP p95 <= R and max <= 2R px, R = worst fit.holdout err_px (default 1 px).
       Without --model-lines the lines are extracted from the blend. --ref projects the reference curves as well.
       --mode one-sided: per traced sample the distance to the nearest projected model line (or silhouette); model parts
@@ -302,28 +304,44 @@ def top_z(T, xy, lo, hi):
     return float(z.max())
 
 
-def _w_extract(names, body, dg, bmin, bmax):
+BONNET_SKIN = "Bonnet skin"  # the painted bonnet panel; gutters, rails and ribs lie ahead of its plan corner
+
+
+def edge_sections(T, ys):
+    """Per y station [x_front, y, top, low_1.0, low_0.3] of the section x < -55: x_front = frontmost point; top / low =
+    highest / lowest point within 1.0 mm behind it; low_0.3 = lowest within 0.3 mm (lip-front guard). None if empty."""
+    lo, hi = T[:, :, 1].min(1), T[:, :, 1].max(1)
+    out = []
+    for y0 in ys:
+        s = section_points(T, 1, y0, lo, hi)
+        s = s[s[:, 0] < -55.0]
+        if not len(s):
+            out.append(None); continue
+        xf = s[:, 0].min()
+        z1, z3 = s[s[:, 0] < xf + 1.0][:, 2], s[s[:, 0] < xf + 0.3][:, 2]
+        out.append([float(xf), float(y0), float(z1.max()), float(z1.min()), float(z3.min())])
+    return out
+
+
+def edge_stations(T, ys, z_mode="top"):
+    """Bonnet front edge per y station: x = frontmost section point (x < -55); z = highest ("top") or lowest ("lip", the
+    photo-visible lower boundary, lead ruling L2.3-a §1) section point within 1 mm behind it; None where empty."""
+    k = {"top": 2, "lip": 3}[z_mode]
+    return [None if r is None else [r[0], r[1], r[k]] for r in edge_sections(T, ys)]
+
+
+def _w_extract(names, body, dg, bmin, bmax, edge_z=None):
     lines = {}
     tris = {o.name: _w_tris(o, dg) for o in body}
     allT = np.concatenate([t for t in tris.values() if len(t)]) if tris else np.zeros((0, 3, 3))
     if "bonnet_front_edge" in names:
-        T = [t for n, t in tris.items() if "bonnet" in n.lower() and len(t)]
-        if T:
-            T = np.concatenate(T)
-            lo, hi = T[:, :, 1].min(1), T[:, :, 1].max(1)
-            pts = []
-            for y0 in np.round(np.arange(-22.0, 22.0001, 0.5), 3):
-                s = section_points(T, 1, y0, lo, hi)
-                s = s[s[:, 0] < -55.0]
-                if not len(s):
-                    continue
-                xf = s[:, 0].min()
-                zt = s[s[:, 0] < xf + 1.0][:, 2].max()
-                pts.append([float(xf), float(y0), float(zt)])
-            if pts:
-                lines["bonnet_front_edge"] = {"pts": pts, "closed": False, "straight": False,
-                                              "note": "x = frontmost section point (x < -55), z = highest point within 1 mm "
-                                                      "behind it, per y station (sections of *bonnet* objects)"}
+        if not len(tris.get(BONNET_SKIN, ())):
+            raise SystemExit(f"bonnet_front_edge: no rendered mesh named {BONNET_SKIN!r} (fail closed)")
+        zm = edge_z or "top"
+        pts = [p for p in edge_stations(tris[BONNET_SKIN], np.round(np.arange(-22.0, 22.0001, 0.5), 3), zm) if p]
+        lines["bonnet_front_edge"] = {"pts": pts, "closed": False, "straight": False, "z_mode": zm,
+                                      "note": f"x = frontmost section point (x < -55), z = {'highest' if zm == 'top' else 'lowest'}"
+                                              f" point within 1 mm behind it, per y station (sections of {BONNET_SKIN!r} only)"}
     if "centreline" in names and len(allT):
         lo, hi = allT.min(1), allT.max(1)
         pts = []
@@ -446,15 +464,25 @@ def _w_world(bpy, kind):
     return w
 
 
+# (category, regex on the material name, linear base colour, metallic, roughness); the first match decides
+GLANCE_PALETTE = [
+    ("red", r"tail_?lamp|red|garnet", (0.45, 0.02, 0.02), 0.0, 0.35),
+    ("black", r"tyre|tire|grille|lip|mirror|wiper|smoked|graphite|black", (0.02, 0.02, 0.02), 0.0, 0.5),
+    ("silver", r"wheel_rim|chrome|lens|lamp|silver|alumin", (0.72, 0.72, 0.72), 0.6, 0.3),
+    ("green", r"body|green|pine", (0.035, 0.075, 0.05), 0.0, 0.32),
+]
+
+
+def palette_category(name):
+    for cat, rx, *_ in GLANCE_PALETTE:
+        if name and re.search(rx, name, re.I):
+            return cat
+    return None
+
+
 def _w_glance_palette(bpy, body):
     """Four-colour print palette for the glance renders. Returns [(slot, original material)] to restore afterwards."""
-    # (category, regex on the material name, linear base colour, metallic, roughness)
-    PALETTE = [
-        ("red", r"tail_?lamp|red|garnet", (0.45, 0.02, 0.02), 0.0, 0.35),
-        ("black", r"tyre|tire|grille|lip|mirror|wiper|smoked|graphite|black", (0.02, 0.02, 0.02), 0.0, 0.5),
-        ("silver", r"wheel_rim|chrome|lens|lamp|silver|alumin", (0.72, 0.72, 0.72), 0.6, 0.3),
-        ("green", r"body|green|pine", (0.035, 0.075, 0.05), 0.0, 0.32),
-    ]
+    PALETTE = GLANCE_PALETTE
     mats = {}
     for cat, _, rgb, metal, rough in PALETTE:
         m = bpy.data.materials.new(f"glance {cat}"); m.use_nodes = True
@@ -547,7 +575,7 @@ def worker_main(job_path):
             if k in want:
                 res["lines"][k] = v; res["line_source"][k] = where
         rest = [n for n in want if n not in res["lines"]]
-        for k, v in _w_extract(rest, body, dg, bmin, bmax).items():
+        for k, v in _w_extract(rest, body, dg, bmin, bmax, job.get("edge_z")).items():
             res["lines"][k] = v; res["line_source"][k] = "measured"
         for n in rest:
             if n in OUTLINE_VIEWS:
@@ -792,6 +820,24 @@ def line_dev(P):
     return float(n.max()), c, d
 
 
+def line_spread(P):
+    """Peak-to-peak spread of 2D points across their best-fit straight line (total least squares)."""
+    P = np.asarray(P, float)
+    c = P.mean(0)
+    _, _, vt = np.linalg.svd(P - c)
+    with np.errstate(all="ignore"):
+        r = (P - c) @ vt[1]
+    return float(r.max() - r.min())
+
+
+def within_extent(P, T):
+    """The points of P whose projection on the best-fit line of T lies within T's extent along that line."""
+    P, T = np.asarray(P, float), np.asarray(T, float)
+    _, c, d = line_dev(T)
+    t, s = (T - c) @ d, (P - c) @ d
+    return P[(s >= t.min()) & (s <= t.max())]
+
+
 def _mono(s):
     d = np.diff(s)
     return len(s) > 1 and (np.all(d > 0) or np.all(d < 0))
@@ -973,7 +1019,7 @@ def cmd_extract(a):
     raw = outp.parent / (outp.stem + "_extract")
     cams = [{"name": OUTLINE_VIEWS[n], "builtin": OUTLINE_VIEWS[n]} for n in names if n in OUTLINE_VIEWS]
     res = run_worker(a.blend, {"extract": names, "cameras": cams, "render": "views", "out": str(raw),
-                               "mm_per_px": a.mm_per_px, "exclude": a.exclude}, raw)
+                               "mm_per_px": a.mm_per_px, "exclude": a.exclude, "edge_z": a.edge_z}, raw)
     lines = res["lines"]
     for n in names:
         if n in OUTLINE_VIEWS and n not in lines:
@@ -1360,7 +1406,7 @@ def cmd_views(a):
     ref = json.loads(Path(a.ref).read_text()) if a.ref else {}
     line_map, used_map, ray_queries, ex_jobs = load_line_map(a.line_map), set(), [], []
     job = {"cameras": specs, "render": "views", "out": str(raw), "mm_per_px": a.mm_per_px, "exclude": a.exclude,
-           "extract": [] if model_lines is not None else ["bonnet_front_edge", "centreline", "plan_halfwidth"]}
+           "edge_z": a.edge_z, "extract": [] if model_lines is not None else ["bonnet_front_edge", "centreline", "plan_halfwidth"]}
     res = run_worker(a.blend, job, raw)
     if model_lines is None:
         model_lines = res["lines"]
@@ -1535,9 +1581,13 @@ def cmd_views(a):
                 sm = n if n in proj else next((x for x in ([(me or {}).get("model")] if isinstance((me or {}).get("model"), str)
                                                           else (me or {}).get("model") or []) if x in proj), None)
                 if sm:
-                    mdv = line_dev(proj[sm][0])[0]
-                    s.update({"model_dev_px": mdv, "model_dev_mm": mdv * mmpp, "pass": mdv <= pdv + resid})
-                    if mdv > pdv + resid:
+                    muv = proj[sm][0]
+                    if one_sided:  # a partial trace judges the model only over the trace's own span
+                        muv = within_extent(muv, T)
+                    mdv = line_dev(muv)[0] if len(muv) >= 2 else float("nan")
+                    s.update({"model_dev_px": mdv, "model_dev_mm": mdv * mmpp, "pass": mdv <= pdv + resid,
+                              "model_span": "trace extent" if one_sided else "whole line"})
+                    if not mdv <= pdv + resid:
                         bad.add(n)
                         why_cam.append(f"{n}: model not straight in this view: {mdv:.1f} px > photo {pdv:.1f} + {resid:.2f}")
                 else:
@@ -1861,6 +1911,10 @@ def main(argv=None):
     g.add_argument("--mm-per-px", type=float, default=0.05); g.add_argument("--out", required=True)
     for s in (e, v, z, g):
         s.add_argument("--exclude", default=EXCLUDE_DEFAULT, help="regex of object/collection names not rendered or measured")
+    for s in (e, v):
+        s.add_argument("--edge-z", choices=("top", "lip"), default="top",
+                       help="bonnet_front_edge z: highest (top) or lowest (lip, the photo-visible edge) point within 1 mm "
+                            "behind the front (lead ruling L2.3-a §1)")
     a = p.parse_args(argv)
     return {"extract": cmd_extract, "curves": cmd_curves, "views": cmd_views, "zebra": cmd_zebra, "glance": cmd_glance}[a.cmd](a)
 

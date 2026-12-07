@@ -1,0 +1,19 @@
+{
+ "what": "ref-1: L2.4 with only ind_in = lens_in (DISPUTE L2.5-a ruling D-a1)",
+ "blend": "/Users/stanvasilyev/.copilot/session-state/dcc2c95a-a557-40b3-8022-165f550d2081/files/r18/c2/l25/it1/ctl_bowl/Exterior-study.blend",
+ "blend_sha256": "7200e19a7bd30468586f1a7e64e1990998e45b0a8533ba3f57d04510d9bea1f8",
+ "build_py": "/Users/stanvasilyev/.copilot/session-state/dcc2c95a-a557-40b3-8022-165f550d2081/files/r18/c2/l25/it1/ctl_bowl/build_patched.py",
+ "build_py_sha256": "57db0a2f34bd7eb777c490dd2c99530cf12bb85aad1f8b4b99a3b6917ba69ad9",
+ "sites": {
+  "ind_R": 8949,
+  "ind_L": 3598
+ },
+ "shape": {
+  "ind_R": [
+   360636
+  ],
+  "ind_L": [
+   93720
+  ]
+ }
+}

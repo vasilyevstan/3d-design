@@ -171,22 +171,75 @@ Rules that follow: the five rules of the round-17 `PROTOCOL.md` (retired in roun
     "fixing" shape.
 13. **Do not put in a lateral camera offset by hand.** YS = 0 makes the near-side lifts exact (grille and fog lamp
     0.0 px). Both +1.2 and -1.2 made every near-side face line fail, and neither fixed the far side.
-14. **Placeholder lamp tops at the bonnet-edge height were wrong by 1.5 mm.** Two locked views (master 3/4 and side)
-    agree that the lamp top is at z 21.3-21.7, above the level bonnet edge at z 19.98. The owner's rule (the edge
-    between the lamps is straight and level) still holds.
+14. **Lamp tops: correct the photo-front bank first, and take depth from the side.** After the bank correction (a
+    rigid plate check fits 0.2–0.9 px against 10 px without it) the lamp tops sit at z ≈ 22.45 on the face, and the
+    top rises ≈ 0.05 mm per mm outboard over |y| 15–22 on both lamps. The old 21.3–21.7 was the uncorrected near lamp.
+    The inner end is one large round (r ≈ 4) that crosses the edge height at |y| ≈ 9.75. Take y_in and r_c only as the
+    mean of both lamps on planes. One lamp on the candidate's own face feeds the model's shape back (one side swaps
+    r 2.8 ↔ 5.3). Photo-front alone puts the face 1–1.5 mm ahead of the side frame; the side frame governs depth. The
+    edge between the lamps stays straight and level.
 15. **Test the bonnet edge directly.** Intersect the master-camera rays with the level plane z = Z_E.
     - Quadratic term 0.05 mm over |y| <= 10, straight-fit rms 0.04 mm: there is NO plan bow.
     - The lift is skewed (dx/dy -0.165), i.e. camera roll/yaw. A z error only shifts the line, it does not skew it.
-16. **Zebra wiggles on near-flat panels were not trace noise.** Raising the centreline smoothing sigma from 0.8 to 2-3
+16. **Compare like with like on the edge.** A photograph shows the bonnet's *visible lower boundary* (the lip bottom),
+    not the skin's top; on a printable lip they differ by 0.9–1.5 mm. Read the model's edge as the lowest skin point at
+    the front and prove it against the rendered mask before judging any photo-derived height.
+    - On a leaning face a climbing lip recedes as it climbs; start the plan ease where the edge leaves the level, not
+      at the lamp's inner end (L2.3: easing from the inner end held the lip forward and broke the face lean, 1.37).
+17. **Zebra wiggles on near-flat panels were not trace noise.** Raising the centreline smoothing sigma from 0.8 to 2-3
     left them unchanged. A sigma of 3 on the bonnet broke the bonnet-nose curvature (centreline max 0.53). A sigma of 3
     on the shoulder broke the boot-edge grooves (non-manifold).
     - Smoothing changes must be checked against the curves gate and the mesh gate, not only by eye.
     - Final values: bonnet 2.0, cabin 2.0, deck 0.8, shoulder 1.5.
-17. **A plain loft rounds the tail into a cushion** (owner remark R17). The rear needs a defined boot-lid edge /
+18. **A plain loft rounds the tail into a cushion** (owner remark R17). The rear needs a defined boot-lid edge /
     rear-panel break and a crisp tail-lamp corner, sourced from the rear photo. It is the first Stage 2 item.
-18. **A grazing camera ray is a weak x source.** The lamp outer end from the master 3/4 lands at x -66.2..-68.7. The
+19. **A grazing camera ray is a weak x source.** The lamp outer end from the master 3/4 lands at x -66.2..-68.7. The
     side photo puts it at -63.7. Forcing x -63.7 onto the master rays gives |y| 25.0-25.3, which is inside the body.
     - The master (locked, 0.28 mm) wins, and the conflict is reported rather than averaged.
+20. **Gates must aggregate exit status, and every judged window needs its own injected control** (L2.4 crown).
+    - A packet read gate results from the reports by hand, so a failing row could be listed as PASS. Run every gate
+      through one runner that records each row's exit code and fails on any row that is not explicitly expected to
+      fail (`gates2.sh`: `status.tsv`, `EXPECT`). An expected failure that passes is also a packet failure.
+    - A window that is shortened until the reading passes hides its end: the crown read 0.147 over -63..-44 and 0.313
+      at -66. Judge the transition (convex, capped) and the roll (monotone) as their own rows, and print the
+      full-window reading as a recorded row.
+    - A 0.2 mm bump inside the mid-crown passed the lump gate (0.18-0.21 < kappa). Inject a bump control at several
+      places in each judged window; a control that does not FAIL shows a blind spot, which is either closed by
+      another gate (the mid-crown surf box) or labelled.
+    - Run the controls as inverted rows that pass only when the control run exits 1 and its report lists failing rows,
+      so a crash never counts as a control FAIL.
+21. **Measure sections and depths where the geometry really is** (c2 L2.5 face gates).
+    - A cut plane exactly through a vertex column drops the triangle edges that lie in it: the grille bars carry a
+      vertex column at y = 0 and that station returned no section. Nudge zero distances (1e-12) and require every
+      station to return a section.
+    - On a leaning face compare at the same height: the grille pocket read 0.18–0.25 shallow because the bar's min x
+      and the grille hit were taken at different z on a nose that leans ~0.65 x per z. Fit the bar front at the opening's
+      height (BVH probe: 0.458 against the gate's 0.457).
+22. **A face lean moves plan windows.** The lamp band leans along the inboard plan normal, so a term placed at plan |y|
+    lands 1.0–1.4 further inboard at the finished top. Place windows in the frame the gate reads, and say which.
+23. **Bevel a concave V only if it is wider than the tool.** The surround top dropped 0.65 just before the lens's inner
+    climb, a concave corner tighter than the bevel radius, so the evaluated bevel folded over itself (20 overlap pairs,
+    14 crossings). Keeping that row crisp restored 5 / 0. Run the self-intersection check on the evaluated mesh: the base
+    mesh was clean.
+24. **Attribute a dependent change by reversing it.** A lamp-top formula also moved the wing front top. A build with only
+    that formula reverted gave the wing bit-identical to the previous candidate in every hashed field, which proves the
+    whole wing change comes from it and from nothing else.
+25. **Compare sites across blends on a fixed grid, and re-run every control at the close.**
+    - Grids anchored at each blend's own minimum sample different x, and a receipt reported a new headlamp show-through
+      of 0.079 where the fixed grid measures 0.0161, at one rim site that replaces two old ones. Anchor sample grids at
+      fixed multiples of the step; record every site, not only per-part maxima. A nearest-normal penetration depth is
+      meaningless on thin shells; measure what shows (top-down: the part's top above the skin).
+    - Earlier items move the geometry under recorded controls: the YCS "+1.5 ease" control has passed wrongly since L2.4.
+      A control that no longer fails is recorded OPEN, never counted as coverage.
+26. **A waiver by name is fail-open** (c2 validation, challenger C01/C02/C11).
+    - packet_check accepted the two X_IN rows by name: the same names at +1.11 instead of +0.61, a removed row, exit 0
+      with failing rows, or a report from another blend all passed. Bind every accepted failure to its measured value
+      (`deferrals` with `max`), the report to the blend sha, the failing list to the measured checks, and the exit code
+      to the failing list. Deferrals live apart from the frozen inherited list, which a candidate never grows.
+    - "File exists" is not evidence: a zero-byte image passed. Decode every expected image.
+    - A row marked "recorded" with `pass: True` hard-coded passed with all 1,008 compared records deleted. A comparison
+      that matters is asserted, with its expected count.
+    - Run each hardening's controls on clones of the real packet (`cp -c`), one mutation each, and expect exit 1.
 
 ## Stage 1.1 (plain body rework), 3d-designer
 - Aperture cutters must reach the glass base line. A glass slab that stops short of the aperture end leaves an uncut lip

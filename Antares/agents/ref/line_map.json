@@ -101,6 +101,11 @@
     },
     "photo-rear-left/boot_lid_rear_edge": {
       "exclude": "semantic mismatch: the trace is the crease between the boot-lid top and the rear face, the model line of that name is the boot-lid shut on the rear face (top of the lamp band, as traced in the rear photo); the model has no line for the crease"
+    },
+    "photo-front/bonnet_front_edge": {
+      "model": "bonnet_front_edge",
+      "coverage": "partial",
+      "reason": "the trace covers only the between-lamp span u 2300-2825 (its note: over the lamps the edge follows the lamp tops); the model edge (Bonnet skin only) runs to |y| 22, so it is judged one-sided, and its straightness over the trace's extent (round 18 c2, L2.0)"
     }
   }
 }

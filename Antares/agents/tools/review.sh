@@ -1,12 +1,17 @@
 #!/bin/bash
 # Review packet for one candidate build: two-sided outline at the four locked photo cameras, zebra and glossy surface
 # renders, glance pairs (photo | print-palette model at the same crop) plus the owner's viewport look, the owner-view
-# cameras (ref/cameras/owner-*.json, framed to his screenshots), a no-glass diagnostic (panes hidden) and G-topology.
-# Usage: Antares/agents/tools/review.sh <new-out-dir> [blend]   (default blend Antares/Exterior-study.blend)
+# cameras (ref/cameras/owner-*.json, framed to his screenshots), a no-glass diagnostic (panes hidden), G-edge / G-lamp
+# (face.py, on lamp.py's re-read of the lamp tops), G-face / G-crown (nose.py) and G-topology.
+# Usage: Antares/agents/tools/review.sh <new-out-dir> [blend] [base-packet]   (default blend Antares/Exterior-study.blend;
+# base-packet: the previous candidate's review packet, or ANTARES_BASE_PACKET; without one viewscmp, and so the packet, fails)
 # The reference photographs are not in the repository: put them in Antares/agents/ref/photos/ or set ANTARES_PHOTOS.
-# Fails closed (exit 1): the output folder must be new or empty; zebra, glance, no-glass and topology must exit 0;
-# views must exit 0, or 1 with every failing row listed in ref/inherited_fails.json; every expected image and report
-# must exist; the blend must not change during the run. packet.json binds the packet to the blend's sha256.
+# Fails closed (exit 1): the output folder must be new or empty; zebra, glance, no-glass, lamp, nose and topology must
+# exit 0 (against final targets: not provisional, nothing pending); views must exit 0, or 1 with every failing row listed
+# in ref/inherited_fails.json "views" and viewscmp showing none of them larger than in the base packet; face must exit 0,
+# or 1 with every failing row a lead deferral (inherited_fails.json "deferrals") no worse than its recorded max; every
+# expected image and report must exist, be non-empty and decode; the blend must not change during the run. packet.json
+# binds the packet to the blend's sha256 (see packet_check.py).
 set -uo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
 ANT=$(cd "$HERE/../.." && pwd)
@@ -22,13 +27,27 @@ PY="python3 $HERE/compare.py"
 : > "$OUT/rc.txt"
 stage() { local name=$1; shift; "$@" > "$OUT/$name.log" 2>&1; local rc=$?; echo "$name rc=$rc"; echo "$name $rc" >> "$OUT/rc.txt"; }
 stage views $PY views --blend "$BLEND" --cameras "${CAMS[@]}" side_L front rear top front34 rear34 --lines "${LINES[@]}" \
-  --line-map "$REF/line_map.json" --out "$OUT/views"
+  --line-map "$REF/line_map.json" --edge-z lip --out "$OUT/views"
 stage zebra $PY zebra --blend "$BLEND" --cameras "${CAMS[@]}" --out "$OUT/zebra"
 stage glance $PY glance --blend "$BLEND" --cameras "${CAMS[@]}" "$C"/owner-*.json front34 rear34 side_L --lines "${LINES[@]}" \
   --out "$OUT/glance"
 # No-glass diagnostic: the same pairs with the window panes hidden (render only), so likeness is not pane-assisted.
 stage noglass $PY glance --blend "$BLEND" --cameras "$C/photo-front.json" "$C/photo-side.json" --lines "$L/photo-front.json" \
   "$L/photo-side.json" --exclude '(?i)shadow floor|not for print|glass$' --out "$OUT/noglass"
+# G-edge / G-lamp at the photo-front camera against the measured face targets (ref/face_targets.json, c2 L2.1).
+# The lamp re-read (lead L2.1.4): the lamp top line T, the corner (y_c, z_c, y_e) and YCS_model, read from this blend.
+stage lamp python3 "$HERE/lamp.py" --blend "$BLEND" --targets "$REF/face_targets.json" --out "$OUT/lamp"
+stage face python3 "$HERE/face.py" --blend "$BLEND" --targets "$REF/face_targets.json" --lamp-read "$OUT/lamp/lamp_read.json" \
+  --out "$OUT/face"
+# G-face / G-crown at the photo-side camera and against CRV (c2 lead L2.1 ruling R3/R4).
+stage nose python3 "$HERE/nose.py" --blend "$BLEND" --targets "$REF/face_targets.json" --out "$OUT/nose"
+# Views rows against the previous candidate's packet (c2 validation, lead C02).
+BASE=${3:-${ANTARES_BASE_PACKET:-}}
+if [ -n "$BASE" ] && [ -f "$BASE/views/report.json" ]; then
+  stage viewscmp python3 "$HERE/viewscmp.py" "$BASE/views/report.json" "$OUT/views/report.json" "$OUT/viewscmp.json"
+else
+  echo "viewscmp: no base packet with views/report.json (${BASE:-unset})" > "$OUT/viewscmp.log"; echo "viewscmp rc=2"; echo "viewscmp 2" >> "$OUT/rc.txt"
+fi
 # G-topology on fresh STL exports of every object (controls: topology.py --controls, rerun when the gate code changes).
 stage topology python3 "$HERE/topology.py" "$BLEND" "$OUT/topology"
 grep -h 'RESULT' "$OUT"/*/report.md 2>/dev/null

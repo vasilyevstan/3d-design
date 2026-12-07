@@ -19,10 +19,12 @@ class BearingWitness:
         self.z = None
         self.grid = {}
         self.probes = []
+        self.sites = []
         self.tally = defaultdict(lambda: {"locations":0,"gap_hit":0,"both_sides_present":0})
 
     def finish_layer(self):
-        for name, marks in self.probes:
+        for name, side, marks in self.probes:
+            self.sites.append([name, round(self.z, 3), side, *map(int, marks)])
             row = self.tally[name]
             row["locations"] += 1
             row["gap_hit"] += int(marks[1])
@@ -37,9 +39,9 @@ class BearingWitness:
                 continue
             # Only the straight bearing core. Stops and the collar are not circular gaps.
             angles = [i*pi/12 for i in range(24)] if vertical else [0,pi]
-            for a in angles:
+            for i,a in enumerate(angles):
                 marks = [False]*3
-                self.probes.append((name,marks))
+                self.probes.append((name, f"a{i:02d}" if vertical else ("x+" if i == 0 else "x-"), marks))
                 for j,rad in enumerate((r-.23,r+.20,r+.63)):
                     xx = x+cos(a)*(rad if vertical else sqrt(rad*rad-dz*dz))
                     yy = y+sin(a)*rad if vertical else y
@@ -70,4 +72,6 @@ class BearingWitness:
             raise ValueError("Missing G-code bearing layers")
         return {"method":"Centre-of-gap witnesses in straight bearing cores; XY G1 capsules using reported line width, "
                          "two flanking material witnesses at each location. Layer centres; no melt spread, bridge sag or axial end-clearance proof.",
-                "counts":dict(self.tally)}
+                "counts":dict(self.tally),
+                "sites_format":"[station, G-code layer z, side (x+/x- for shafts and wheels, angle index a00-a23 for doors), pin, gap, barrel]",
+                "sites":sorted(self.sites)}
