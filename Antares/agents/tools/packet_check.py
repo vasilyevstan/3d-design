@@ -15,6 +15,8 @@ FAIL when:
 - an expected image or report is missing, empty or does not decode (four photo pairs, owner and palette renders for every
   ref/cameras/owner-*.json, two no-glass pairs, the G-edge image, zebra and glossy renders for every zebra camera);
 - the blend changed during the run, or the topology export was not made from this blend;
+- a headlamp wiper is not the pair `<s> headlamp wiper` + `<s> headlamp wiper arm`, or guard.json's regress list for it
+  names other objects (ruling-i4c §3);
 - the face report's targets payload differs from ref/face_targets.json (canonical JSON sha256);
 - with ref/guard.json frozen (c3 final ruling Item 5): the face report was not run with this guard (sha256), dropped
   rows, or lacks the guard rows (one per protected row plus the missing-rows row); viewscmp's base report is not the
@@ -166,6 +168,18 @@ if sha != sha0:
     fails.append("the blend changed during the review")
 if os.path.exists(f"{out}/topology/manifest.json") and json.load(open(f"{out}/topology/manifest.json"))["blend_sha256"] != sha:
     fails.append("topology export not made from this blend")
+# ruling-i4c §3: a headlamp wiper is two objects, the blade (`<s> headlamp wiper`, in the face groups) and the arm with its
+# pivot (`<s> headlamp wiper arm`, outside them); the guard's regress list names both
+if os.path.exists(f"{out}/topology/manifest.json") and os.path.exists(f"{ref}/guard.json"):
+    objs = set(json.load(open(f"{out}/topology/manifest.json"))["objects"])
+    rob = json.load(open(f"{ref}/guard.json"))["regress"]["objects"]
+    for s_ in "RL":
+        pair = [f"{s_} headlamp wiper", f"{s_} headlamp wiper arm"]
+        have = [n for n in pair if n in objs]
+        if have and have != pair:
+            fails.append(f"wiper {s_}: objects {have}, need both of {pair}")
+        if have and rob.get(f"wiper {s_}") != pair:
+            fails.append(f"guard.json regress wiper {s_} lists {rob.get(f'wiper {s_}')}, need {pair}")
 head = subprocess.run(["git", "-C", ant, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
 dirty = subprocess.run(["git", "-C", ant, "status", "--porcelain", "--", "."], capture_output=True, text=True).stdout.splitlines()
 json.dump({"blend": blend, "blend_sha256": sha, "git_head": head, "dirty_paths": len(dirty), "rc": rc,

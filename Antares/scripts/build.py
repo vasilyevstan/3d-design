@@ -1816,6 +1816,62 @@ def head_hi_at(P,N,face,depth,w=.5):   # the top where the arc, read at the colu
         del HTOP_AT[key]; return head_hi(P.x,P.y)
     return h
 head_in=lambda x,y,z: lens_in(x,y,z)-XIN_A/FIN*xin_w(y)
+# c3 Item 4: the headlamp wiper (blade, arm, pivot) on the photo-front read (ruling-i4: cast in the face frame, v - dv(u))
+# projected on to the c2 lens foot and lamp chin; it moves neither the chin nor the lens. Finished mm, R side, built after
+# bake_scale. WIPER_BLADE: (y top, z top, y bottom, z bottom) per read column u 2085-2213 (tops on the lens, bottoms on the
+# chin; the two columns whose bottom run reaches the dark hinge below the bar, u 2161/2165, are interpolated), z smoothed over
+# three columns, a section under 0.48 tall widened about its middle; every point stays on its read
+# column's line in yz. WIPER_ARM: the arm's centre line, from its top (row v 1440) through its lower read row (v 1456) down
+# outboard to the pivot (ruling-i4b §4: the arm runs on to the face below the lamp; the re-read extension lies within 0.01
+# of the second segment), WIPER_ARM_W across it. WIPER_PIVOT: the round boss under the bolt (centre y, z; diameter), the bolt
+# itself is under the print floor. ruling-i4b §3: the read is the shape target, the lateral anchor moves WIPER_DY outboard
+# (the photo's blade-to-lamp gap on both sides). All stand WIPER_PROUD in front of the host and sit WIPER_SEAT in it.
+WIPER_BLADE=[(14.686,18.575,14.797,17.877),(14.568,18.574,14.679,17.877),(14.449,18.572,14.561,17.881),(14.331,18.569,14.441,17.886),(14.213,18.566,14.322,17.89),(14.095,18.561,14.205,17.892),(13.978,18.556,14.087,17.891),(13.861,18.553,13.97,17.892),(13.744,18.55,13.852,17.892),(13.627,18.545,13.734,17.896),(13.51,18.538,13.613,17.901),(13.392,18.532,13.495,17.905),(13.275,18.528,13.378,17.906),(13.158,18.524,13.26,17.908),(13.041,18.52,13.141,17.91),(12.924,18.515,13.023,17.917),(12.808,18.506,12.903,17.922),(12.693,18.495,12.784,17.927),(12.577,18.49,12.665,17.941),(12.46,18.49,12.536,17.966),(12.343,18.492,12.406,18.003),(12.226,18.497,12.278,18.017),(12.11,18.499,12.162,18.019),(11.995,18.494,12.046,18.014),(11.88,18.487,11.931,18.007),(11.766,18.473,11.823,17.993),(11.653,18.462,11.721,17.976),(11.539,18.456,11.606,17.961),(11.425,18.45,11.49,17.962),(11.312,18.442,11.375,17.962),(11.199,18.437,11.258,17.957),(11.088,18.423,11.142,17.943),(10.99,18.415,11.005,17.935)]
+WIPER_ARM=[(14.87,18.291),(15.33,17.925),(15.919,17.481)]
+WIPER_ARM_W,WIPER_PIVOT,WIPER_DY=.54,(15.919,17.481,.90),1.08
+WIPER_PROUD,WIPER_SEAT=.28,.17
+def headlamp_wiper(s,L):
+    """Three closed black shells: the blade bar along the read columns (`<L> headlamp wiper`, counted with the lamp by the
+    face guard), the arm along its polyline to the pivot and the pivot boss (`<L> headlamp wiper arm`, on the chin below the
+    photographed opening, ruling-i4c §3); each section offset along x from the chin (or lens) it lies on, so its outline is
+    the read's in a front view."""
+    tree=surface_tree(*(bpy.data.objects[n] for n in (L+" lamp chin",L+" headlamp","Front bumper")))
+    def section(y,z):
+        y+=WIPER_DY
+        hit=tree.ray_cast(Vector((-90.0,s*y,z)),Vector((1,0,0)))
+        assert hit[0] is not None, f"headlamp wiper {L}: no chin at y {s*y:.3f} z {z:.3f}"
+        return (hit[0].x-WIPER_PROUD,s*y,z),(hit[0].x+WIPER_SEAT,s*y,z)
+    (ya,za),(yb,zb),(yc,zc)=WIPER_ARM
+    # the blade and the arm's top run half a sampling step past their end read stations, so every station is inside
+    e=.5/8; ya,za=ya-e*(yb-ya),za-e*(zb-za)
+    hw=lambda p,q: WIPER_ARM_W/2/math.sin(math.atan2(p[1]-q[1],q[0]-p[0]))   # horizontal half-width across the slope
+    h1,h2=hw((ya,za),(yb,zb)),hw((yb,zb),(yc,zc))
+    arm=[(ya+t*(yb-ya),za+t*(zb-za),h1) for t in seq(0,1,9)[:-1]]+[(yb,zb,(h1+h2)/2)]+[(yb+t*(yc-yb),zb+t*(zc-zb),h2) for t in seq(0,1,9)[1:]]
+    ext=lambda a,b: tuple(p+.5*(p-q) for p,q in zip(a,b))
+    blade=[ext(WIPER_BLADE[0],WIPER_BLADE[1])]+WIPER_BLADE+[ext(WIPER_BLADE[-1],WIPER_BLADE[-2])]
+    vs,fs,kb=[],[],0
+    for ends in ([((yt,zt),(yb_,zb_)) for yt,zt,yb_,zb_ in blade],[((y+h,z),(y-h,z)) for y,z,h in arm]):
+        k,n=len(vs),len(ends)
+        for a,b in ends:
+            (fa,ba),(fb,bb)=section(*a),section(*b)
+            vs+=[fa,fb,bb,ba]
+        fs+=[[k+i*4+j,k+(i+1)*4+j,k+(i+1)*4+(j+1)%4,k+i*4+(j+1)%4] for i in range(n-1) for j in range(4)]
+        fs+=[[k+3,k+2,k+1,k],[k+(n-1)*4+j for j in range(4)]]
+        kb=kb if k else len(vs)
+    # the boss is a short cylinder on the host's tangent plane at its centre: the chin ends 0.13 under the read centre and the
+    # bumper's top runs 2.5 forward from there, so a per-point cast would throw its lower third on to the bumper's nose
+    yp,zp,dp=WIPER_PIVOT; N=24; k=len(vs)
+    hit=tree.ray_cast(Vector((-90.0,s*(yp+WIPER_DY),zp)),Vector((1,0,0)))
+    assert hit[0] is not None, f"headlamp wiper {L}: no host at the pivot"
+    h,nh=hit[0],hit[1]
+    for y,z in [(yp,zp)]+[(yp+dp/2*math.cos(2*math.pi*i/N),zp+dp/2*math.sin(2*math.pi*i/N)) for i in range(N)]:
+        Y=s*(y+WIPER_DY); x=h.x-(nh.y*(Y-h.y)+nh.z*(z-h.z))/nh.x
+        vs+=[(x-WIPER_PROUD,Y,z),(x+WIPER_SEAT,Y,z)]
+    r=lambda i,b: k+2+2*(i%N)+b
+    fs+=[[k,r(i+1,0),r(i,0)] for i in range(N)]+[[k+1,r(i,1),r(i+1,1)] for i in range(N)]
+    fs+=[[r(i,0),r(i+1,0),r(i+1,1),r(i,1)] for i in range(N)]
+    mesh(L+" headlamp wiper",vs[:kb],[f for f in fs if f[0]<kb],"fixed","black",0,False)
+    return mesh(L+" headlamp wiper arm",vs[kb:],[[i-kb for i in f] for f in fs if f[0]>=kb],"fixed","black",0,False)
 ind_in=lens_in
 LTLc=lambda x,y: LTL(x,y)-.16*ease((abs(y)-25.0)/2.1)   # the landing comes down flush with the lens top at the corner, so it does not end in a raised tab
 # c2 L2.5 item 3: the landing's top stands at least 0.05 (finished) over the headlamp lens's top all along |y| 9.37-22.03.
@@ -2800,6 +2856,7 @@ if shell_only:
     for s,label in SIDES:
         stitch_closed_wing(label)
         extend_closed_port(s,label)
+for s,label in SIDES: headlamp_wiper(s,label)
 if not shell_only:
     for g,(pt,axis,angle) in poses.items():
         o=rigs[g]

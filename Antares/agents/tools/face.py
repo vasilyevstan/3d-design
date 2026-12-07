@@ -69,7 +69,9 @@ the candidate's own read is recorded here; its positives are lamp.py --controls 
 --guard ref/guard.json (c3 final ruling, Item 5): the protected-row delta roster against the frozen base report. Every
 base row must be present once (stable ID: the row name with the numbers inside parentheses replaced by #); every
 protected row must stay within its tolerance of the base value (central lip 0.01, the others 1e-4), or within the
-authorised tolerance of a `changed` entry while its condition object exists. The lip row is G-edge, the others G-lamp.
+authorised tolerance of a `changed` entry while its condition object exists, measured from the entry's own `base_value`
+when it has one (ruling-i4c: the wiper entries against x66u; `hi` null = no upper bound, the recorded lens L photo-u cap).
+The lip row is G-edge, the others G-lamp.
 --drop-row ID (control only) removes that row before the guard; packet_check refuses a report made with it.
 Exit 0 PASS (with --controls: every control as required), 1 FAIL, 2 tool error.
 """
@@ -88,8 +90,9 @@ import compare as C  # noqa: E402
 
 REF = HERE.parent.parent / "ref"
 LEAD_MM_PER_PX = 0.0277
-GROUPS = {"lamp_opening_R": r"^R (headlamp|indicator|lamp surround|headlamp top landing|indicator top landing)$",
-          "lamp_opening_L": r"^L (headlamp|indicator|lamp surround|headlamp top landing|indicator top landing)$",
+# `headlamp wiper` is the blade only: the anchored names leave `<s> headlamp wiper arm` (arm + pivot) out (ruling-i4c §3)
+GROUPS = {"lamp_opening_R": r"^R (headlamp|indicator|lamp surround|headlamp top landing|indicator top landing|headlamp wiper)$",
+          "lamp_opening_L": r"^L (headlamp|indicator|lamp surround|headlamp top landing|indicator top landing|headlamp wiper)$",
           "grille_opening": r"^Grille( bar(\.\d+)?| oval)?$"}
 TARGET_KEYS = ("X_E", "Z_E", "y_in", "r_c", "YCS", "X_IN", "front_dv_u", "z_LT_ref", "T_ref", "bottom_ref")
 LAMP_UNIT = r"^[LR] (headlamp|indicator|lamp surround|lamp chin|headlamp top landing|indicator top landing)$"   # c2 L2.5 item 2: the chin is the surround's lower part, green
@@ -781,11 +784,20 @@ def guard_rows(rows, names, g):
     out = [("guard: base rows missing or repeated in this report", float(len(missing)), "== 0", not missing)]
     for i, tol in g["face"]["protected"].items():
         ch = g["face"].get("changed", {}).get(i)
-        b, c = base[i]["value"], have.get(i, [])
+        ch = ch if isinstance(ch, list) else [ch] if ch else []
+        # first matching entry governs: `when_object` present in the blend, or no `when_object` (otherwise; ruling-i4 §4)
+        ch = next((e for e in ch if not e.get("when_object") or e["when_object"] in names), None)
+        # ruling-i4c §3: an entry may carry its own base (`base_value`, `base_label`: x66u = c2 + Item 3) and an open top
+        # (`hi` null: the recorded lens L photo-u with its no-drift cap)
+        bl = ch.get("base_label", g["base"]) if ch else g["base"]
+        b, c = ch.get("base_value", base[i]["value"]) if ch else base[i]["value"], have.get(i, [])
         d = c[0] - b if len(c) == 1 and c[0] is not None and math.isfinite(c[0]) else float("nan")
-        if ch and ch["when_object"] in names:   # one-sided (lead addendum A): the item may only lower it, by <= -lo
-            out.append((f"guard {i}: value - {g['base']} ({g['base']} {b:.5f}; {ch['when_object']} present)", d,
-                        f"in [{ch['lo']}, {ch['hi']}]", bool(ch["lo"] <= d <= ch["hi"])))
+        if ch:   # a ruled band for an item that moves the row (addendum A one-sided; ruling-i4 §3 two-sided, §4 Item 3)
+            why = f"{ch['when_object']} present" if ch.get("when_object") else f"item {ch['item']}"
+            why += "; recorded, cap" if ch.get("recorded") else ""
+            hi = math.inf if ch["hi"] is None else ch["hi"]
+            out.append((f"guard {i}: value - {bl} ({bl} {b:.5f}; {why})", d,
+                        f"in [{ch['lo']}, {'inf' if ch['hi'] is None else ch['hi']}]", bool(ch["lo"] <= d <= hi)))
         else:
             out.append((f"guard {i}: |value - {g['base']}| ({g['base']} {b:.5f})", abs(d), f"<= {tol}", bool(abs(d) <= tol)))
     edge = [r[0] for r in out if not r[3] and r[0].startswith("guard centre lip")]
@@ -1064,10 +1076,30 @@ OPT = {  # c3 final ruling Item 1: native photo-front pixels; the seed only guid
     "divider": [[1807.0, 1298.0], [1855.0, 1467.0]], "div_band": 12, "div_step": 4,
     "blade_u": [2085, 2213, 4], "blade_v": [1412, 1434], "blade_h": [10, 34],
     "arm_v": [1440, 1456, 2], "arm_u": [2040, 2085], "arm_w": [10, 35], "arm_track": 6, "wiper_dil": 4.0,
+    # c3 ruling-i4b §4: below row 1456 the arm runs on the dark bumper (no edges); its pivot is the bright bolt on a black
+    # boss: centre = the bolt's luminance-weighted centroid over `bright`, SURE when >= n_min pixels and the read arm's
+    # centre line, extended, passes within `miss` px; the arm is extended from its lowest read row to the pivot every 2 px
+    "pivot": {"window": [2030, 2070, 1462, 1492], "bright": 200.0, "n_min": 12, "miss": 6.0, "ext_step": 2},
     "cam_px": 11.64, "behind": 1.8, "dx": 0.50,
     "support": {"n": 12, "span": 90.0, "gap": 30.0, "p95": 0.30, "closed_span": 180.0, "closed_gap": 90.0},
     "far": {"dc": 0.60, "dr": 0.30}, "lamp": {"R": "R headlamp", "L": "L headlamp"},
+    # c3 ruling-i4 §1: every photo pixel is cast at (u, v - dv(u)), the L2.1 R2 bank correction (targets front_dv_u) that
+    # build_rays applies to every photo polygon, so the read and the face grids share one frame
+    "registration": "front_dv_u",
 }
+
+
+def optics_dv(cam):
+    """ruling-i4 §1: dv(u) of the face grids (front_dv over the bonnet_front_edge trace, checked against the targets)."""
+    t = json.loads((REF / "face_targets.json").read_text())
+    tr = np.asarray(json.loads((REF / "lines" / "photo-front.json").read_text())["lines"]["bonnet_front_edge"]["pts"], float)
+    o = np.argsort(tr[:, 0])
+    return front_dv(cam, t, tr[o, 0], tr[o, 1]), t["front_dv_u"]
+
+
+def optics_reg(dv, uv):
+    uv = np.asarray(uv, float).reshape(-1, 2)
+    return np.column_stack([uv[:, 0], uv[:, 1] - dv(uv[:, 0])])
 
 
 def canon(o):
@@ -1112,6 +1144,7 @@ class _Win:
 
     def __init__(self, L, win, s):
         self.u0, self.u1, self.v0, self.v1 = win
+        self.L = L
         self.B = _blur(L[self.v0:self.v1, self.u0:self.u1], s)
 
     def at(self, u, v):
@@ -1214,6 +1247,7 @@ def _wiper_px(W):
         if not weak or prev is None:
             prev = left + W.u0
     arm = arm[::-1]
+    pivot, ext = _pivot_px(W.L, arm)
     d = OPT["wiper_dil"]
     bs = [b for b in blade if not b["weak"]]
     bp = [[bs[0]["u"] - d, bs[0]["top"] - d]] + [[b["u"], b["top"] - d] for b in bs] + [[bs[-1]["u"] + d, bs[-1]["top"] - d],
@@ -1221,7 +1255,27 @@ def _wiper_px(W):
     a_ = [a for a in arm if not a["weak"]]
     ap = [[a_[0]["left"] - d, a_[0]["v"] - d]] + [[a["left"] - d, a["v"]] for a in a_] + [[a_[-1]["left"] - d, a_[-1]["v"] + d],
           [a_[-1]["right"] + d, a_[-1]["v"] + d]] + [[a["right"] + d, a["v"]] for a in a_[::-1]] + [[a_[0]["right"] + d, a_[0]["v"] - d]]
-    return blade, arm, [bp, ap]
+    return blade, arm, [bp, ap], pivot, ext
+
+
+def _pivot_px(L, arm):
+    """c3 ruling-i4b §4: the wiper pivot (native pixels) and the arm's run from its lowest read row to it."""
+    P = OPT["pivot"]
+    u0, u1, v0, v1 = P["window"]
+    w = np.clip(L[v0:v1, u0:u1] - P["bright"], 0, None)
+    a_ = [a for a in arm if not a["weak"]]
+    if not w.any() or len(a_) < 2:
+        return {"u": None, "v": None, "n_bright": int((w > 0).sum()), "line_miss_px": None, "verdict": "UNSURE"}, []
+    vv, uu = np.mgrid[v0:v1, u0:u1]
+    u, v = float((w * uu).sum() / w.sum()), float((w * vv).sum() / w.sum())
+    k = np.polyfit([a["v"] for a in a_], [(a["left"] + a["right"]) / 2 for a in a_], 1)
+    miss = float(np.polyval(k, v) - u)
+    n = int((w > 0).sum())
+    ok = n >= P["n_min"] and abs(miss) <= P["miss"]
+    lo = a_[-1]; cu, cv = (lo["left"] + lo["right"]) / 2, lo["v"]
+    ext = [{"u": cu + (u - cu) * (e - cv) / (v - cv), "v": float(e)}
+           for e in np.arange(cv + P["ext_step"], v, P["ext_step"])]
+    return {"u": u, "v": v, "n_bright": n, "line_miss_px": miss, "verdict": "SURE" if ok else "UNSURE"}, ext
 
 
 def _divider_px(W):
@@ -1271,7 +1325,7 @@ def optics_trace(photo=None, far_seed=None):
     L, M = _photo(photo or REF / OPT["photo"])
     nr = OPT["near"]
     W = _Win(L, nr["window"], OPT["blur"])
-    blade, arm, polys = _wiper_px(W)
+    blade, arm, polys, pivot, ext = _wiper_px(W)
 
     def stations(Wn, cu, cv, t0, t1, r0, r1, pl):
         th, U, V, R, S, nv, rs = _consensus(Wn, cu, cv, t0, t1, r0, r1)
@@ -1281,7 +1335,8 @@ def optics_trace(photo=None, far_seed=None):
                 for a, u, v, r, g, n, rr, c in zip(th, U, V, R, S, nv, rs.T, cls)]
     (cu, cv), (t0, t1), (r0, r1) = nr["seed"], nr["theta"], nr["r_px"]
     raw = {"near": {"seed": [cu, cv], "stations": stations(W, cu, cv, t0, t1, r0, r1, polys)},
-           "wiper_px": {"blade": blade, "arm": arm, "polygons": polys}, "divider_px": _divider_px(W)}
+           "wiper_px": {"blade": blade, "arm": arm, "polygons": polys, "pivot": pivot, "arm_ext": ext},
+           "divider_px": _divider_px(W)}
     if far_seed is not None:
         fu, fv, fr0, fr1 = far_seed
         Wf = _Win(L, OPT["far_window"], OPT["blur"])
@@ -1356,6 +1411,8 @@ def read_lamp_optics(base_blend, out, photo=None, camera=None):
     if bsha != gj["base_blend_sha256"]:
         C.die(f"read_lamp_optics: {base_blend} is not the guard base {gj['base']} (sha {bsha[:12]}; fail closed)")
     cam = C._cam_image(json.loads(camera.read_text()), str(camera))
+    dv, dv_rec = optics_dv(cam)
+    reg = lambda uv: optics_reg(dv, uv)
     raw = optics_trace(photo)
     st = raw["near"]["stations"]
     uv_st = np.array([[s["u"], s["v"]] for s in st])
@@ -1366,12 +1423,16 @@ def read_lamp_optics(base_blend, out, photo=None, camera=None):
     uv_arm = np.array([[a["left"], a["v"]] for a in arm] + [[a["right"], a["v"]] for a in arm]
                       + [[(a["left"] + a["right"]) / 2, a["v"]] for a in arm])
     uv_div = np.array([[d["u"], d["v"]] for d in raw["divider_px"]])
+    piv, ext = raw["wiper_px"]["pivot"], raw["wiper_px"]["arm_ext"]
+    uv_ext = np.array([[e["u"], e["v"]] for e in ext]).reshape(-1, 2)
+    uv_piv = np.array([[piv["u"], piv["v"]]]) if piv["u"] is not None else np.zeros((0, 2))
     c = OPT["cam_px"]
     pert = [(c, 0), (-c, 0), (0, c), (0, -c)]
     uv_ok = uv_st[okm]
-    xr = np.concatenate([rays_for(cam, uv_ok + np.array(d)) for d in pert]) if len(uv_ok) else np.zeros((0, 6))
-    groups = [("near", uv_st), ("blade", uv_bl), ("arm", uv_arm), ("divider", uv_div)]
-    rays = np.concatenate([rays_for(cam, g) for _, g in groups])
+    xr = np.concatenate([rays_for(cam, reg(uv_ok + np.array(d))) for d in pert]) if len(uv_ok) else np.zeros((0, 6))
+    groups = [("near", uv_st), ("blade", uv_bl), ("arm", uv_arm), ("divider", uv_div), ("arm_ext", uv_ext), ("pivot", uv_piv)]
+    shift = {g: [round(float(dv(uv[:, 0]).min()), 3), round(float(dv(uv[:, 0]).max()), 3)] for g, uv in groups if len(uv)}
+    rays = np.concatenate([rays_for(cam, reg(g)) for _, g in groups])
     names, _, obj, pt = run_worker(base_blend, out, rays, tag="optics", xrays=xr)
     w = out / "worker_optics"
     xobj, xpt = np.load(w / "xobj.npy"), np.load(w / "xpt.npy")
@@ -1390,7 +1451,7 @@ def read_lamp_optics(base_blend, out, photo=None, camera=None):
     fitR = fit_record(Pn[:, 1:].tolist())
     verdict, why = support_verdict(fitR)
     # sensitivities: a plane behind the cover, +-dx along the ray, the camera perturbation (recast on the cover)
-    dirs = rays_for(cam, uv_st[sel])[:, 3:] if sel else np.zeros((0, 3))
+    dirs = rays_for(cam, reg(uv_st[sel]))[:, 3:] if sel else np.zeros((0, 3))
     sens = {}
     if len(Pn) >= 3:
         x0 = float(Pn[:, 0].mean()) + OPT["behind"]
@@ -1427,6 +1488,7 @@ def read_lamp_optics(base_blend, out, photo=None, camera=None):
         Cn = np.array([[xm, fitR["centre_yz"][0], fitR["centre_yz"][1]], [xm, fitR["centre_yz"][0], fitR["centre_yz"][1] + 1],
                        [xm, -fitR["centre_yz"][0], fitR["centre_yz"][1]], [xm, -fitR["centre_yz"][0], fitR["centre_yz"][1] + 1]])
         uvc, _ = C.project(cam, Cn)
+        uvc = uvc + np.column_stack([np.zeros(len(uvc)), dv(uvc[:, 0])])  # the seed in native photo pixels
         kn, kf = np.linalg.norm(uvc[1] - uvc[0]), np.linalg.norm(uvc[3] - uvc[2])
         rr = fitR["r"] * kf
         fs = [round(float(x), 4) for x in (uvc[2][0], uvc[2][1], rr * OPT["far_r_scale"][0], rr * OPT["far_r_scale"][1])]
@@ -1434,7 +1496,9 @@ def read_lamp_optics(base_blend, out, photo=None, camera=None):
         fst = raw["far"]["stations"]
         fo = [s for s in fst if s["class"] == "ok"]
         if fo:
-            _, _, fobj, fpt = run_worker(base_blend, out, rays_for(cam, np.array([[s["u"], s["v"]] for s in fo])), tag="optics_far")
+            fuv = np.array([[s["u"], s["v"]] for s in fo])
+            shift["far"] = [round(float(dv(fuv[:, 0]).min()), 3), round(float(dv(fuv[:, 0]).max()), 3)]
+            _, _, fobj, fpt = run_worker(base_blend, out, rays_for(cam, reg(fuv)), tag="optics_far")
             fm = [i for i in range(len(fo)) if nm(int(fobj[i])) == OPT["lamp"]["L"]]
             ff = fit_record(fpt[fm][:, 1:].tolist())
         else:
@@ -1458,18 +1522,26 @@ def read_lamp_optics(base_blend, out, photo=None, camera=None):
                   mirrored="R", far_check=far["verdict"])
     w_obj = lambda g: [h["obj"] for h in hits[g]]
     nb = len(blade)
-    wip = {"blade": [{"u": b["u"], "top_uv": [b["u"], b["top"]], "bottom_uv": [b["u"], b["bottom"]],
+    wip = {"blade": [{"u": b["u"], "top_uv": [b["u"], b["top"]], "bottom_uv": [b["u"], b["bottom"]], "dv_px": float(dv(b["u"])),
                       "top": hits["blade"][i], "bottom": hits["blade"][nb + i], "centre": hits["blade"][2 * nb + i]}
                      for i, b in enumerate(blade)],
            "arm": [{"v": a["v"], "left_uv": [a["left"], a["v"]], "right_uv": [a["right"], a["v"]],
+                    "dv_px": [float(dv(a["left"])), float(dv(a["right"]))],
                     "left": hits["arm"][i], "right": hits["arm"][len(arm) + i], "centre": hits["arm"][2 * len(arm) + i]}
                    for i, a in enumerate(arm)],
-           "objects": sorted({o for o in w_obj("blade") + w_obj("arm") if o}),
-           "misses": sum(o is None for o in w_obj("blade") + w_obj("arm"))}
+           # c3 ruling-i4b §4: the arm's run on the bumper from its lowest read row to the pivot, and the pivot centre
+           "arm_ext": [{"v": e["v"], "uv": [e["u"], e["v"]], "dv_px": float(dv(e["u"])), "centre": hits["arm_ext"][i]}
+                       for i, e in enumerate(ext)],
+           "pivot": dict(piv, uv=[piv["u"], piv["v"]], dv_px=float(dv(piv["u"])) if piv["u"] is not None else None,
+                         centre=hits["pivot"][0] if hits["pivot"] else None),
+           "objects": sorted({o for o in w_obj("blade") + w_obj("arm") + w_obj("arm_ext") + w_obj("pivot") if o}),
+           "misses": sum(o is None for o in w_obj("blade") + w_obj("arm") + w_obj("arm_ext") + w_obj("pivot"))}
     payload = _rd({
         "ruling": "c3 final ruling Item 1: reflector boundary on the immutable c2 cover (cover-surface projection)",
         "inputs": {"photo_sha256": LR.sha256(photo), "camera_sha256": LR.sha256(camera), "base_blend_sha256": bsha,
                    "base": gj["base"], "raw_trace_sha256": raw_sha, "opt_sha256": canon(OPT)},
+        "registration": {"rule": "c3 ruling-i4 §1: cast at (u, v - dv(u)); *_uv fields are native photo pixels",
+                         "front_dv_u": dv_rec, "front_dv_u_sha256": canon(dv_rec), "shift_px": shift},
         "verdict": verdict, "why": why, "support_rule": OPT["support"],
         "R": side_R, "L": side_L,
         "masks": {"wiper_polygons_px": raw["wiper_px"]["polygons"],
@@ -1503,6 +1575,7 @@ def read_lamp_optics(base_blend, out, photo=None, camera=None):
         Pc = np.column_stack([np.full(len(a), side_R["x_mean"]), fitR["centre_yz"][0] + fitR["r"] * np.cos(a),
                               fitR["centre_yz"][1] + fitR["r"] * np.sin(a)])
         uvc, _ = C.project(cam, Pc)
+        uvc = uvc + np.column_stack([np.zeros(len(uvc)), dv(uvc[:, 0])])
         dr.line([((p[0] - u0) * k3, (p[1] - v0) * k3) for p in uvc] + [((uvc[0][0] - u0) * k3, (uvc[0][1] - v0) * k3)],
                 fill=(255, 255, 0), width=2)
     img.save(out / "optics_near_x3.png")
@@ -1613,12 +1686,22 @@ def optics_controls(out, blend, lamp_read):
         o["verdict"] = "open_arc"
         return forge(d, t, rec)
 
+    def c7(d, t, rec):  # ruling-i4 §1: the raw (native-pixel) Item 1 read, frozen consistently as it was at 3a28eb6
+        arc = json.loads((REF / "lamp_optics_raw_i1.json").read_text())
+        t["lamp_optics"] = arc["payload"]
+        rec.clear(); rec.update(arc["receipt"])
+        rp = d / t["lamp_optics_receipt"]["path"]
+        rp.write_text(json.dumps(rec, indent=1) + "\n")
+        t["lamp_optics_receipt"]["sha256"] = LR.sha256(rp)
+        return t
+
     res = [run("y+0.50 old receipt", "payload sha256 differs from the receipt", c1),
            run("camera sha changed", "camera sha256 changed", c2),
            run("c2 base blend sha changed", "base blend sha256 is not the guard base", c3),
            run("one side removed", "side L trace missing", c4),
            run("payload regenerated, different value", "R samples do not project onto the re-traced stations", c5),
-           run("open arc cut to 11 points", "support rule UNSURE", c6)]
+           run("open arc cut to 11 points", "support rule UNSURE", c6),
+           run("raw (unshifted) read", "read constants (face.OPT) changed", c7)]
     base = LR.optics_check(t0)
     rep = {"baseline_rows": base, "controls": res,
            "pass": not base and all(r["result"] == "FAIL as required" for r in res)}

@@ -29,3 +29,16 @@ of the matching section, with the candidate and the evidence.
 - Outline comparison must be two-sided: model excess beyond the photo outline counts as much as a deficit.
 - Map every material to the print palette before judging a render: an unmapped "aluminium" rendered the wheels green and a
   "lens" rule turned red tail lamps silver (round 18).
+- **An offline estimate never sets or justifies a limit; only a gate run on a built object does** (c3 Item 4, ruling-i4d).
+  A shell-by-hit reclassification of b5's wiper predicted unit R -0.00039 and lens L -0.00722. The real split-object build
+  (b6) read +0.00147 and -0.00777, and the lens L cap set from the estimate held by 0.00023.
+- **Every binding row needs a control that it catches on its own.** b6's R gap sits 0.33 above the photo's, so a rigid
+  0.60 inboard shift stayed inside the +-0.40 band (2.234). It was caught only by the other rows. A -0.80 shift (2.032)
+  now proves the gap row by itself (c3 Item 4, ruling-i4d).
+- **Score a part by what the photo shows inside the region.** The photo's own wiper arm and pivot lie outside the lamp
+  opening (0/9 and 0/1 read points), so "whole wiper inside the opening" was mis-scoped. Build the parts that belong to
+  another region as their own object (`<s> headlamp wiper arm`), so name-anchored groups count only the blade
+  (c3 Item 4, ruling-i4c).
+- **A boss on a curved host sits on the host's tangent plane at its centre.** Casting each vertex on to the host threw the
+  lower third of the pivot ring on to the bumper's nose (15 vertices outside the mask). The tangent-plane disc seats
+  0.17 deep and stays in the box (c3 Item 4, ruling-i4c §4).

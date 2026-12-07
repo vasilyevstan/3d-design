@@ -301,6 +301,9 @@ def optics_check(t, ref=None):
         bad.append("lamp_optics: camera sha256 changed")
     if inp.get("opt_sha256") != F.canon(F.OPT):
         bad.append("lamp_optics: read constants (face.OPT) changed")
+    dvr = t.get("front_dv_u") or {}
+    if (o.get("registration") or {}).get("front_dv_u_sha256") != F.canon(dvr) or not _finite(dvr.get("a_px"), dvr.get("b_px_per_px")):
+        bad.append("lamp_optics: read not registered in the face frame (front_dv_u; ruling-i4 §1)")
     gj = json.loads((ref / "guard.json").read_text())
     if inp.get("base_blend_sha256") != gj["base_blend_sha256"]:
         bad.append(f"lamp_optics: base blend sha256 is not the guard base {gj['base']}")
@@ -323,7 +326,9 @@ def optics_check(t, ref=None):
         hits = rec.get("near_hits") or []
         lamp = F.OPT["lamp"]["R"]
         sel = [i for i, s in enumerate(st) if s["class"] == "ok" and i < len(hits) and hits[i].get("obj") == lamp]
-        uv = np.array([[st[i]["u"], st[i]["v"]] for i in sel]).reshape(-1, 2)
+        uv = np.array([[st[i]["u"], st[i]["v"]] for i in sel], float).reshape(-1, 2)
+        if _finite(dvr.get("a_px"), dvr.get("b_px_per_px")):
+            uv[:, 1] -= dvr["a_px"] + dvr["b_px_per_px"] * uv[:, 0]   # the face frame (ruling-i4 §1)
         cam = C._cam_image(json.loads((ref / F.OPT["camera"]).read_text()), str(ref / F.OPT["camera"]))
         if len(uv) != len(P):
             bad.append(f"lamp_optics: R has {len(P)} samples, the re-trace {len(uv)} lamp stations")

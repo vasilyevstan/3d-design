@@ -1,5 +1,5 @@
 {
- "note": "c3 final ruling Item 5 and its addendum (A one-sided wiper IoU, B per-variant allowlist and per-vertex rule, C owner-corner XOR recorded only): frozen on the c2 base before any c3 edit. face: every base row present once; protected rows within tol of the base value (changed: lo <= value - base <= hi while its object exists). regress: per-item world boxes (mm), exact XOR 0 outside their projections at the listed cameras except record_only (silhouette mask and shaded render); object hashes exact except the objects of the active items (--items); every evaluated vertex of an allowlisted object outside its item boxes grown by vertex_rule.grow moves <= vertex_tol (topology changed: two-way nearest distance <= bvh_tol); material and colour exact.",
+ "note": "c3 final ruling Item 5 and its addendum (A one-sided wiper IoU, B per-variant allowlist and per-vertex rule, C owner-corner XOR recorded only): frozen on the c2 base before any c3 edit. face: every base row present once; protected rows within tol of the base value (changed: lo <= value - base <= hi while its object exists; a list of entries is read in order and the first whose `when_object` exists, or that has none, governs; ruling-i4 \u00a73, \u00a74). regress: per-item world boxes (mm), exact XOR 0 outside their projections at the listed cameras except record_only (silhouette mask and shaded render); object hashes exact except the objects of the active items (--items); every evaluated vertex of an allowlisted object outside its item boxes grown by vertex_rule.grow moves <= vertex_tol (topology changed: two-way nearest distance <= bvh_tol); material and colour exact.",
  "candidate": "c3",
  "base": "c2",
  "base_commit": "57bf86d",
@@ -734,47 +734,83 @@
    "grille_layout: attachment min (bar back x - Grille front x) at y 0, +-4, +-7, +-8.448": 0.0001
   },
   "changed": {
-   "IoU lamp_opening_R (unit, recorded; L# item #)": {
-    "item": 4,
-    "when_object": "R headlamp wiper",
-    "why": "the wiper lies inside the photo lamp opening and is counted with the lamp unit and the lens (GROUPS and iou_rows gain `headlamp wiper`); lead addendum A: one-sided, -0.005 <= IoU - c2 <= +1e-4, the wiper may only lower lens IoU",
-    "lo": -0.005,
-    "hi": 0.0001
-   },
+   "IoU lamp_opening_R (unit, recorded; L# item #)": [
+    {
+     "item": 4,
+     "when_object": "R headlamp wiper",
+     "why": "ruling-i4c \u00a73: the blade alone (`<s> headlamp wiper`) is counted with the lamp unit and the lens, arm and pivot are `<s> headlamp wiper arm` outside the groups; two-sided -0.005 <= IoU - x66u <= +0.005 while the wiper exists (x66u = c2 + Item 3, face_x66u report); the absolute floors still bind",
+     "lo": -0.005,
+     "hi": 0.005,
+     "base_label": "x66u",
+     "base_value": 0.80361328125
+    },
+    {
+     "item": 3,
+     "when_object": null,
+     "why": "ruling-i4 \u00a74: the Item 3 indicator top landing (e25cff6) raises the unit IoU, measured +0.00222 R / +0.00130 L; 0 <= IoU - c2 <= +0.003 without the wiper (with the wiper \u00a73 governs)",
+     "lo": 0.0,
+     "hi": 0.003
+    }
+   ],
    "IoU lens R scoped (# <= u <= #)": {
     "item": 4,
     "when_object": "R headlamp wiper",
-    "why": "the wiper lies inside the photo lamp opening and is counted with the lamp unit and the lens (GROUPS and iou_rows gain `headlamp wiper`); lead addendum A: one-sided, -0.005 <= IoU - c2 <= +1e-4, the wiper may only lower lens IoU",
+    "why": "ruling-i4c \u00a73: the blade alone (`<s> headlamp wiper`) is counted with the lamp unit and the lens, arm and pivot are `<s> headlamp wiper arm` outside the groups; two-sided -0.005 <= IoU - x66u <= +0.005 while the wiper exists (x66u = c2 + Item 3, face_x66u report); the absolute floors still bind",
     "lo": -0.005,
-    "hi": 0.0001
+    "hi": 0.005,
+    "base_label": "x66u",
+    "base_value": 0.9172766874747385
    },
    "IoU lens R scoped, old domain u <= 2143.2 (recorded)": {
     "item": 4,
     "when_object": "R headlamp wiper",
-    "why": "the wiper lies inside the photo lamp opening and is counted with the lamp unit and the lens (GROUPS and iou_rows gain `headlamp wiper`); lead addendum A: one-sided, -0.005 <= IoU - c2 <= +1e-4, the wiper may only lower lens IoU",
+    "why": "ruling-i4c \u00a73: the blade alone (`<s> headlamp wiper`) is counted with the lamp unit and the lens, arm and pivot are `<s> headlamp wiper arm` outside the groups; two-sided -0.005 <= IoU - x66u <= +0.005 while the wiper exists (x66u = c2 + Item 3, face_x66u report); the absolute floors still bind",
     "lo": -0.005,
-    "hi": 0.0001
+    "hi": 0.005,
+    "base_label": "x66u",
+    "base_value": 0.8637459297162431
    },
    "IoU lens R whole (recorded)": {
     "item": 4,
     "when_object": "R headlamp wiper",
-    "why": "the wiper lies inside the photo lamp opening and is counted with the lamp unit and the lens (GROUPS and iou_rows gain `headlamp wiper`); lead addendum A: one-sided, -0.005 <= IoU - c2 <= +1e-4, the wiper may only lower lens IoU",
+    "why": "ruling-i4c \u00a73: the blade alone (`<s> headlamp wiper`) is counted with the lamp unit and the lens, arm and pivot are `<s> headlamp wiper arm` outside the groups; two-sided -0.005 <= IoU - x66u <= +0.005 while the wiper exists (x66u = c2 + Item 3, face_x66u report); the absolute floors still bind",
     "lo": -0.005,
-    "hi": 0.0001
+    "hi": 0.005,
+    "base_label": "x66u",
+    "base_value": 0.8254586668555642
    },
-   "IoU lamp_opening_L (unit, recorded; L# item #)": {
-    "item": 4,
-    "when_object": "L headlamp wiper",
-    "why": "the wiper lies inside the photo lamp opening and is counted with the lamp unit and the lens (GROUPS and iou_rows gain `headlamp wiper`); lead addendum A: one-sided, -0.005 <= IoU - c2 <= +1e-4, the wiper may only lower lens IoU",
-    "lo": -0.005,
-    "hi": 0.0001
-   },
+   "IoU lamp_opening_L (unit, recorded; L# item #)": [
+    {
+     "item": 4,
+     "when_object": "L headlamp wiper",
+     "why": "ruling-i4c \u00a73: the blade alone (`<s> headlamp wiper`) is counted with the lamp unit and the lens, arm and pivot are `<s> headlamp wiper arm` outside the groups; two-sided -0.005 <= IoU - x66u <= +0.005 while the wiper exists (x66u = c2 + Item 3, face_x66u report); the absolute floors still bind",
+     "lo": -0.005,
+     "hi": 0.005,
+     "base_label": "x66u",
+     "base_value": 0.5960339306780518
+    },
+    {
+     "item": 3,
+     "when_object": null,
+     "why": "ruling-i4 \u00a74: the Item 3 indicator top landing (e25cff6) raises the unit IoU, measured +0.00222 R / +0.00130 L; 0 <= IoU - c2 <= +0.003 without the wiper (with the wiper \u00a73 governs)",
+     "lo": 0.0,
+     "hi": 0.003
+    }
+   ],
    "IoU lens L photo-u": {
     "item": 4,
     "when_object": "L headlamp wiper",
-    "why": "the wiper lies inside the photo lamp opening and is counted with the lamp unit and the lens (GROUPS and iou_rows gain `headlamp wiper`); lead addendum A: one-sided, -0.005 <= IoU - c2 <= +1e-4, the wiper may only lower lens IoU",
-    "lo": -0.005,
-    "hi": 0.0001
+    "why": "ruling-i4c \u00a73/\u00a75: recorded under D3 (the OPEN L registration), with a no-drift cap IoU - x66u >= -0.0080 while the wiper exists; the absolute floor 0.80 still binds",
+    "lo": -0.008,
+    "hi": null,
+    "base_label": "x66u",
+    "base_value": 0.8485804416403786,
+    "recorded": true,
+    "no_worse_than": {
+     "label": "b6",
+     "delta": -0.00777,
+     "note": "ruling-i4d \u00a72.1: later items and candidates do not lower this row below b6's -0.00777 against x66u unless the lamp-stack candidate rules a new base; recorded beside the cap, not a new failing control"
+    }
    }
   }
  },
@@ -896,10 +932,12 @@
     "L headlamp"
    ],
    "wiper R": [
-    "R headlamp wiper"
+    "R headlamp wiper",
+    "R headlamp wiper arm"
    ],
    "wiper L": [
-    "L headlamp wiper"
+    "L headlamp wiper",
+    "L headlamp wiper arm"
    ],
    "outer R": [
     "R wing front top",
