@@ -1,6 +1,7 @@
 """G-surface numeric (final ruling G-surface; lead L2.3-a box, L2.3 close §3 method): sections of the `Bonnet skin` top.
 
   python3 surf.py --blend <blend> --out <dir> [--box corner|crown|midcrown] [--controls] [--bump-control X Y ...]
+  python3 surf.py --box item3 --blend <blend> --out <dir> [--controls] [--freeze]   (c3 Item 3 gates: see surf3.py)
                   [--bump X Y]   (one control as the main reading: the gate runner inverts it, the row passes on FAIL)
 
 The top z comes from vertical rays (-z from z 60) on `Bonnet skin` only, every 0.25 mm along each section; a section
@@ -206,5 +207,13 @@ def main():
 if __name__ == "__main__":
     if "_worker" in sys.argv:
         worker(json.loads(Path(sys.argv[sys.argv.index("_worker") + 1]).read_text()))
+    elif "_worker3" in sys.argv:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import surf3
+        surf3.worker(json.loads(Path(sys.argv[sys.argv.index("_worker3") + 1]).read_text()))
+    elif "--box" in sys.argv and sys.argv[sys.argv.index("--box") + 1] == "item3":
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import surf3
+        surf3.main(sys.argv[1:])
     else:
         main()
