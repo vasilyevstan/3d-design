@@ -48,9 +48,22 @@ Rows, per side and box:
   Lead deferrals (ruling-fold2.md 3, ref/inherited_fails.json "deferrals" / "item3"): a failing row listed there stays
   FAIL in the report but does not fail its subitem while it is found once, sees >= 3 faces and its largest jump (unmasked,
   seated or seam-masked) is <= the ruled max; otherwise the subitem FAILS.
-P7 subitems: (a) outer sections + radius + fold jump; (b) notch jump; (c) inner sections + residual + lump.
-Controls (--controls, each must FAIL its named row): +0.10 sigma 0.50 bump at (-64.5, +-24.0) outer and (-64.0, +-12.0)
-inner -> the residual's response at the point (bumped minus base; the residual is linear in z, and the c2 base
+P7 subitems: (a) outer sections + radius + fold jump; (b) notch jump; (c) inner sections + residual + lump + swage.
+Inner box (c) rows (r18/c3/i3c/ruling-c1.md 1; they replace the generic section, residual and lump rows there):
+(c-T) trough = min(left max, right max) - local min <= 0.010 on every V y, V x and N section (1.0 mm ends excluded);
+(c-E) V y <= 2 curvature extrema and inflections <= c2 + 1, V x and N counts <= max(1, x66u); (c-R) residual <= 0.06 at
+centres > 1.25 from the swage crest line (frozen from build.py@36c1f49 `bonnet_swage`); (c-L) lump <= 0.2533 on V y
+sections at x >= -64; (c-S) at V y -63..-61 the swage step: depth (inner line - outer line at the crest, lines over
+crest -2.0..-1.1 and +1.1..+2.0) >= 0.25, 10-90 % width <= 2.2, y50 within 0.25 of x66u. Frozen numbers (c2 V y
+inflections, x66u V x / N counts, x66u y50, c2 and x66u deepest troughs) in ref/item3_gate.json "c_rows"
+(`--freeze-c --c2-blend <c2> --blend <x66u>`). (c) is DEFERRED OPEN (ruling-c2.md 3; kind "c" in `defer`): each failing
+x66u row is capped at trough <= x66u + 0.002 at the same site +-0.25, counts <= x66u; (c-R) <= x66u + 0.005 inside the
+T_KEYS S band (x <= -66.5, |y| 9.5-13.25) and outside it; (c-S) is never deferred.
+(c) controls (ruling-c1.md 2, ruling-c2.md 1/3; a row fails outright when it has no deferral or breaks its cap): c2 and
+x66u fail (c-T) (frozen); +0.08 s0.5 bump at (-63.5, +-13.5) -> (c-R) or (c-T); -0.05 s0.5 dent at (-66, +-10.25) ->
+(c-T); the swage removed, its crest moved +0.5, its step widened to 3.0 -> (c-S); a +0.010 s0.3 inflection bump at |y| 9.75 on V y -63
+-> (c-E) counts above its x66u cap; the deferred V y -65 trough deepened 0.010 at |y| 11.75 and a +0.08 s0.5 bump at (-67.5, +-12.0) -> their caps.
+Controls (--controls, each must FAIL its named row): +0.10 sigma 0.50 bump at (-64.5, +-24.0) outer -> the residual's response at the point (bumped minus base; the residual is linear in z, and the c2 base
 carries its own defects there) > 0.06; a 50 deg kink and a 0.10 pin-prick at the notch -> notch jump; the wrong object
 (`Bonnet skin` read as the outer box) and samples removed (wing faces within 1.0 of (-64.5, 24.0)) -> coverage;
 synthetic true circles (6 and 24 facets) at beta 0/10/15/20/25: r 0.30 and r 0.75 FAIL the radius row, r 0.48 and
@@ -117,6 +130,13 @@ SEAT = ("indicator top landing", "headlamp top landing", "lamp surround")
 GAP_OBJ, GAP_ACROSS, GAP_BAND, GAP_X, GAP_NZ, GAP_RAY = "Bonnet skin", 0.45, 0.05, (-67.0, -60.0), 0.70, 1.0   # ruling-fold2 1
 TG_COLS, TG_NZ, TG_DIH = (5, 9), -0.20, 37.0   # ruling-a6.md 4: tongue window (vertex columns), min normal z, max dihedral
 STRICT_ROLL = {"roll V y x -66": {"pair": (26.2, 26.25), "turn": 30.5}}   # ruling-a6.md 3: replacement controls
+C_TROUGH, C_EXT_VY, C_REXCL, C_LUMP_X = 0.010, 2, 1.25, -64.0                # ruling-c1.md 1: (c-T), (c-E), (c-R), (c-L)
+C_SWAGE_X, C_SWAGE_DEPTH, C_SWAGE_W, C_SWAGE_MOVE = (-63.0, -61.0), 0.25, 2.2, 0.25   # ruling-c1.md 1 (c-S)
+C_FIT_IN, C_FIT_OUT, C_SPAN = 1.1, 2.0, 1.5   # (c-S) read: side lines over crest -2.0..-1.1 and +1.1..+2.0, fractions over +-1.5
+C_BUMP, C_DENT = ((-63.5, 13.5), 0.08), ((-66.0, 10.25), -0.05)              # ruling-c1.md 2: (c) bump and dent, s 0.50
+C_PAIR_SEC, C_PAIR_Y, C_PAIR_H = "V y x -63", 9.75, 0.010                    # ruling-c1.md 2: the added inflection pair (ruling-c2.md 3: a calm stretch of a deferred section)
+C_SITE, C_BAND_X, C_BAND_Y = 0.25, -66.5, (9.5, 13.25)   # ruling-c2.md 1, 3: trough site +-0.25; the T_KEYS S band (x <= -66.5)
+C_RBUMP, C_TPUSH = ((-67.5, 12.0), 0.08), ("V y x -65", 11.75, 0.010)       # ruling-c2.md 1, 3: cap controls
 
 
 def obj_of(box, s):
@@ -591,6 +611,99 @@ def read_nrun(P):
     return count(d2, [tuple(np.round(q, 3)) for q in Q])
 
 
+# ------------------------------------------------------------------------------- (c) rows, r18/c3/i3c/ruling-c1.md 1
+def ease_(t):
+    t = max(0.0, min(1.0, t)); return t * t * (3 - 2 * t)
+
+
+def ease5_(t):
+    t = max(0.0, min(1.0, t)); return t * t * t * (t * (6 * t - 15) + 10)
+
+
+def swage_frozen():
+    """The swage line as built at 36c1f49 (build.py crease_y / bonnet_swage, finished mm = design * 1.02002, x - 1.5018):
+    per x station with a live swage, the step's inner and outer ends ya/yb (|y|), its centre (the crest line) and height."""
+    fin, xo, out = 1.02002, 1.5018, []
+    for xf in st(-71.5, -61.0):
+        xd = (xf + xo) / fin
+        amp = 0.3 * fin * ease5_((xd + 66.5) / 6)
+        if amp <= 0:
+            continue
+        cy = 10.1 + 8.65 * ease_((xd + 70.2) / 36.2)
+        ya, yb = fin * (cy - 1.25), fin * (cy + 0.75)
+        out.append([xf, round(ya, 4), round(yb, 4), round((ya + yb) / 2, 4), round(amp, 4)])
+    return out
+
+
+def swage_profile(sw, x, ay, shift=0.0, width=None):
+    """The frozen swage's height at (x, |y|), optionally moved outboard by shift or re-spread to a 10-90 % width."""
+    X = [r[0] for r in sw]
+    if not sw or x < X[0] - 1e-9 or x > X[-1] + 1e-9:
+        return 0.0
+    ya, yb, c, amp = (float(np.interp(x, X, [r[k] for r in sw])) for k in (1, 2, 3, 4))
+    L = (yb - ya) if width is None else width / 0.6084         # smoothstep: 10-90 % spans 0.6084 of its length
+    return amp * (1 - ease_((ay - shift - (c - L / 2)) / L))
+
+
+def crest_dist(sw, x, ay):
+    """Plan distance from (x, |y|) to the frozen crest polyline (inf if no swage)."""
+    if len(sw) < 2:
+        return math.inf
+    P = np.array([[r[0], r[3]] for r in sw]); p = np.array([x, ay])
+    a, b = P[:-1], P[1:]; e = b - a
+    t = np.clip(((p - a) * e).sum(1) / ((e * e).sum(1) + 1e-30), 0, 1)
+    return float(np.linalg.norm(p - (a + t[:, None] * e), axis=1).min())
+
+
+def trough_depth(zs, at, e=None):
+    """(c-T): inside the counted window (e samples off each end), for every local minimum the smaller of the highest point
+    on its left and on its right, minus the minimum; returns (deepest, its coordinate)."""
+    e = int(round(EDGE_X / STEP)) if e is None else e
+    z = list(zs)[e:len(zs) - e]; c = list(at)[e:len(at) - e]
+    best, where = 0.0, None
+    for i in range(1, len(z) - 1):
+        if z[i] < z[i - 1] and z[i] <= z[i + 1]:
+            d = min(max(z[:i]), max(z[i + 1:])) - z[i]
+            if d > best:
+                best, where = d, c[i]
+    return float(best), where
+
+
+def lump_vals(xs, zs):
+    """The lump's D2 values with their support (first, last station), the same stencil as read_vrun."""
+    z5, x5 = np.array(zs)[::2], np.array(xs)[::2]
+    if len(z5) < 5 + 8:
+        return []
+    sm = np.convolve(z5, np.ones(5) / 5, "valid")
+    d2l = sm[8:] - 2 * sm[4:-4] + sm[:-8]
+    return [(float(x5[k]), float(x5[k + 12]), float(abs(v))) for k, v in enumerate(d2l)]
+
+
+def swage_read(cs, zs, c):
+    """(c-S) on one V y run: lines fitted on the inner side (c-2.0..c-1.1) and outer side (c+1.1..c+2.0); depth = inner
+    minus outer at c; f = (inner line - z) / (inner line - outer line) over c+-1.5; width = |y| at f 0.9 (last upward
+    crossing) minus at f 0.1 (first); y50 = first f 0.5 crossing. None if a side has < 3 samples or a crossing is missing."""
+    y, z = np.asarray(cs, float), np.asarray(zs, float)
+    mi = (y >= c - C_FIT_OUT - 1e-9) & (y <= c - C_FIT_IN + 1e-9)
+    mo = (y >= c + C_FIT_IN - 1e-9) & (y <= c + C_FIT_OUT + 1e-9)
+    if mi.sum() < 3 or mo.sum() < 3:
+        return None
+    pi, po = np.polyfit(y[mi], z[mi], 1), np.polyfit(y[mo], z[mo], 1)
+    depth = float(np.polyval(pi, c) - np.polyval(po, c))
+    m = (y >= c - C_SPAN - 1e-9) & (y <= c + C_SPAN + 1e-9)
+    yy, zz = y[m], z[m]
+    den = np.polyval(pi, yy) - np.polyval(po, yy)
+    if len(yy) < 3 or np.any(np.abs(den) < 1e-6):
+        return {"depth": round(depth, 4), "width": None, "y50": None}
+    f = (np.polyval(pi, yy) - zz) / den
+    def ups(lv):
+        return [yy[k] + (lv - f[k]) / (f[k + 1] - f[k]) * (yy[k + 1] - yy[k]) for k in range(len(f) - 1) if f[k] < lv <= f[k + 1]]
+    u10, u50, u90 = ups(0.1), ups(0.5), ups(0.9)
+    w = float(u90[-1] - u10[0]) if u10 and u90 else None
+    return {"depth": round(depth, 4), "width": None if w is None else round(w, 4),
+            "y50": round(float(u50[0]), 4) if u50 else None}
+
+
 def roll_radius(P):
     """Front roll of a run ordered front->aft: arc from the 75 deg to the 15 deg tangent (below horizontal), / (pi/3)."""
     d = np.diff(P, axis=0)
@@ -703,6 +816,7 @@ def evaluate(res, ref, swap=None, freeze=False, tweak=None):
             V, F, vis, nrm = np.array(g["V"]), g["F"], g["vis"], np.array(g["nrm"])
             allres = []
             lumpmax = None; longest = 0.0
+            crw, clump = (ref or {}).get("c_rows") or {}, []
             for name, (kind, pts) in vsections(box, s).items():
                 key = f"{box} {sd} {name}"
                 samples = res["vsec"][key]
@@ -751,6 +865,47 @@ def evaluate(res, ref, swap=None, freeze=False, tweak=None):
                         if abs(b_) > amp:
                             amp, amp_at = abs(b_), [float(a_), float(b_)]
                 hits = sum(len(r) for r in runs)
+                if box == "inner":                       # ruling-c1.md 1: (c-E) counts, (c-T) trough, coverage
+                    tdep, tat = 0.0, None
+                    for r in runs:
+                        d_, a_ = trough_depth([q[1] for q in r], [q[0] for q in r])
+                        if d_ > tdep:
+                            tdep, tat = d_, a_
+                    if kind == "y":
+                        c2i = (crw.get("c2_infl") or {}).get(key)
+                        ok_e = c2i is not None and len(infl) <= c2i + 1 and len(ext) <= C_EXT_VY
+                        lim_e = f"(c-E) inflections <= c2 {c2i} + 1, extrema <= {C_EXT_VY}"
+                    else:
+                        xc = (crw.get("x66u_counts") or {}).get(key)
+                        ok_e = xc is not None and len(infl) <= max(1, xc[0]) and len(ext) <= max(1, xc[1])
+                        lim_e = (f"(c-E) inflections <= max(1, x66u {None if xc is None else xc[0]}), extrema <= "
+                                 f"max(1, x66u {None if xc is None else xc[1]})")
+                    ok_t = tdep <= C_TROUGH
+                    row(sub, box, sd, f"{name}", {"runs": len(runs), "hits": hits, "inflections": len(infl), "extrema": len(ext),
+                                                  "lost": len(lost), "trough": round(tdep, 4)},
+                        f"{lim_e}; (c-T) trough <= {C_TROUGH}; coverage", ok_e and ok_t and not lost, kind="V", ok_e=ok_e,
+                        ok_t=ok_t, trough_at=None if tat is None else round(float(tat), 2),
+                        at_infl=[round(float(a), 2) for a in infl[:6]], at_ext=[round(float(a), 2) for a in ext[:6]],
+                        lost_at=lost[:4], amp=round(amp, 4), amp_at=amp_at)
+                    xsec = float(name.split()[-1])
+                    for r in runs:
+                        for lo, hi, v in lump_vals([q[0] for q in r], [q[1] for q in r]):
+                            if (xsec if kind == "y" else lo) >= C_LUMP_X - 1e-9:
+                                clump.append((v, name))
+                    if kind == "y" and C_SWAGE_X[0] - 1e-9 <= xsec <= C_SWAGE_X[1] + 1e-9:   # (c-S)
+                        sw = crw.get("swage") or []
+                        c = float(np.interp(xsec, [q[0] for q in sw], [q[3] for q in sw])) if sw else None
+                        rr = next((r for r in runs if c is not None and r[0][0] <= c - C_FIT_OUT + 1e-9
+                                   and r[-1][0] >= c + C_FIT_OUT - 1e-9), None)
+                        rd = None if rr is None else swage_read([q[0] for q in rr], [q[1] for q in rr], c)
+                        y50f = (crw.get("y50") or {}).get(key)
+                        ok_s = rd is not None and rd["depth"] >= C_SWAGE_DEPTH and rd["width"] is not None \
+                            and rd["width"] <= C_SWAGE_W and rd["y50"] is not None and y50f is not None \
+                            and abs(rd["y50"] - y50f) <= C_SWAGE_MOVE + 1e-9
+                        row(sub, box, sd, f"swage {name}", rd, f"(c-S) depth >= {C_SWAGE_DEPTH}, width 10-90 % <= {C_SWAGE_W}, "
+                            f"y50 within {C_SWAGE_MOVE} of x66u {y50f}", ok_s, kind="swage", crest=None if c is None else round(c, 3),
+                            profile=[] if rr is None else [[round(q[0], 3), round(q[1], 4)] for q in rr])
+                    continue
                 row(sub, box, sd, f"{name}", {"runs": len(runs), "hits": hits, "inflections": len(infl), "extrema": len(ext),
                                               "lost": len(lost)}, "<=1, <=1, coverage", len(infl) <= 1 and len(ext) <= 1 and not lost,
                     kind="V", at_infl=[round(float(a), 2) for a in infl[:6]], at_ext=[round(float(a), 2) for a in ext[:6]],
@@ -781,6 +936,54 @@ def evaluate(res, ref, swap=None, freeze=False, tweak=None):
                             row("a", box, sd, f"roll {name}", rr, f"monotone, 0 inflections, step <= {ROLL_STEP_MAX} deg",
                                 rr["monotone"] and not rr["inflections"] and rr["step_deg"] <= ROLL_STEP_MAX, kind="roll")
             rmax = max(allres, key=lambda t: abs(t[2]), default=("-", 0, 0.0))
+            if box == "inner":                       # ruling-c1.md 1 (c-R) off the swage, (c-L) support wholly at x >= -64
+                sw = crw.get("swage") or []
+                pt = lambda t: (float(t[0].split()[-1]), t[1]) if t[0].startswith("V y") else (t[1], float(t[0].split()[-1]))
+                kept = [t for t in allres if crest_dist(sw, *pt(t)) > C_REXCL] if sw else []
+                rk = max(kept, key=lambda t: abs(t[2]), default=("-", 0, 0.0))
+                row(sub, box, sd, f"residual off the swage (c-R: local quadratic, +-2.0 without +-1.0, > {C_REXCL} from the crest)",
+                    round(abs(rk[2]), 4) if kept else None, f"<= {RES_MAX}, sampled{'' if sw else ', crest line not frozen'}",
+                    bool(kept) and abs(rk[2]) <= RES_MAX, kind="residual", at=[rk[0], round(rk[1], 2)], n=len(kept),
+                    dropped=len(allres) - len(kept), samples=[[a, round(b, 3), round(c, 4)] for a, b, c in kept])
+                lm = max(clump, default=None)
+                row(sub, box, sd, f"lump (c-L: 2 mm box, D2 over 2 mm, support wholly at x >= {C_LUMP_X:g})",
+                    "n/a: no support wholly at x >= -64" if lm is None else round(lm[0], 4), f"<= {KAPPA}",
+                    lm is None or lm[0] <= KAPPA, kind="lump", at=None if lm is None else lm[1], n=len(clump))
+                rf = reference(V, F, vis, nrm, box, s) if freeze else ref["ref"][f"{box} {sd}"]
+                if freeze:
+                    fz["ref"][f"{box} {sd}"] = rf
+                for sta in nstations(rf):               # (c-E) and (c-T) on the N sections
+                    key = f"{box} {sd} N {sta['arc']:.2f}"
+                    nm = f"N {sta['arc']:.2f} at ({sta['c'][0]:.2f}, {sta['c'][1]:.2f})"
+                    runs = tw("Nraw", box, sd, nm, nslice(V, F, vis, sta, box, s))
+                    rs = tw("N", box, sd, nm, [resample(pl) for pl in runs])
+                    infl, ext, cov, have, tdep, tat = [], [], set(), set(), 0.0, None
+                    e = int(round(EDGE_X / STEP))
+                    for P, _ in rs:
+                        if len(P) < 2:
+                            continue
+                        i, x_ = read_nrun(P); infl += i; ext += x_
+                        cov |= {round(u * 4) / 4 for u in P[e:len(P) - e, 0]}
+                        have |= {round(u * 4) / 4 for u in P[:, 0]}
+                        d_, a_ = trough_depth(P[:, 1], P[:, 0])
+                        if d_ > tdep:
+                            tdep, tat = d_, a_
+                    if freeze:
+                        fz["ncov"][key] = sorted(cov)
+                    need = ref["ncov"].get(key, []) if ref else []
+                    lost = [b for b in need if b not in have]
+                    xc = (crw.get("x66u_counts") or {}).get(key)
+                    ok_e = xc is not None and len(infl) <= max(1, xc[0]) and len(ext) <= max(1, xc[1])
+                    ok_t = tdep <= C_TROUGH
+                    row(sub, box, sd, nm, {"runs": len(rs), "inflections": len(infl), "extrema": len(ext), "lost": len(lost),
+                                           "trough": round(tdep, 4)},
+                        f"(c-E) inflections <= max(1, x66u {None if xc is None else xc[0]}), extrema <= max(1, x66u "
+                        f"{None if xc is None else xc[1]}); (c-T) trough <= {C_TROUGH}; coverage", ok_e and ok_t and not lost,
+                        kind="N", ok_e=ok_e, ok_t=ok_t, key=key, trough_at=None if tat is None else round(float(tat), 2),
+                        at_infl=[list(map(float, a)) for a in infl[:6]], at_ext=[list(map(float, a)) for a in ext[:6]],
+                        lost_at=lost[:4], amp=n_amp([P for P, _ in rs]), dip=n_dip(runs)[0],
+                        profile=[[round(float(a), 3), round(float(b), 4)] for P, _ in rs for a, b in P])
+                continue
             row(sub, box, sd, "residual (local quadratic, +-2.0 without +-1.0)", round(abs(rmax[2]), 4) if allres else None,
                 f"<= {RES_MAX}, sampled", bool(allres) and abs(rmax[2]) <= RES_MAX, kind="residual", at=[rmax[0], round(rmax[1], 2)],
                 samples=[[a, round(b, 3), round(c, 4)] for a, b, c in allres])
@@ -955,6 +1158,32 @@ def defer(rows):
                 why += [f"inflection at {a} not within {ROLL_INFL_MOVE} of ruled {c2i}" for a in v["inflections"]
                         if not any(abs(a - b) <= ROLL_INFL_MOVE + 1e-9 for b in c2i)]
                 ok_txt = f"turn {v['step_deg']} <= {d['max']}, inflections {v['inflections']} vs ruled {c2i}"
+        elif d.get("kind") == "c":               # ruling-c2.md 3: (c) DEFERRED OPEN at the x66u mesh values; (c-S) never
+            v, why, ok_txt = r["value"], [], ""
+            if r["kind"] in ("V", "N"):
+                t, at = v["trough"], r.get("trough_at")
+                if t > d["trough_max"] + 1e-9:
+                    why.append(f"trough {t} > max {d['trough_max']}")
+                if t > C_TROUGH and (at is None or d.get("trough_at") is None or abs(at - d["trough_at"]) > C_SITE + 1e-9):
+                    why.append(f"trough at {at}, not within {C_SITE} of the ruled site {d.get('trough_at')}")
+                why += [f"{k} {v[k]} > x66u {d[k]}" for k in ("inflections", "extrema") if v[k] > d[k]]
+                if v["lost"]:
+                    why.append(f"lost {v['lost']}")
+                ok_txt = (f"trough {t} <= {d['trough_max']} at {at} (site {d.get('trough_at')}), inflections "
+                          f"{v['inflections']} <= {d['inflections']}, extrema {v['extrema']} <= {d['extrema']} (OPEN)")
+            elif r["kind"] == "residual":
+                band, rest = c_rsplit(r.get("samples") or [])
+                if band > d["band_max"] + 1e-9:
+                    why.append(f"S band {band} > max {d['band_max']}")
+                if rest > d["out_max"] + 1e-9:
+                    why.append(f"outside the S band {rest} > max {d['out_max']}")
+                ok_txt = f"S band {band} <= {d['band_max']}, outside {rest} <= {d['out_max']} (OPEN)"
+            elif r["kind"] == "lump" and isinstance(v, (int, float)):
+                if v > d["max"] + 1e-9:
+                    why.append(f"lump {v} > max {d['max']}")
+                ok_txt = f"lump {v} <= {d['max']} (OPEN)"
+            else:
+                why.append(f"row kind {r['kind']} is not deferrable under ruling-c2.md 3")
         elif d.get("kind") == "trough":          # ruling-a3.md 3: OPEN, capped at c2 + 0.005 and never above 0.05
             why = [f"entry max {d['max']} above {TROUGH_CAP}" for _ in [0] if d["max"] > TROUGH_CAP]
             why += [f"trough {r['value']} > max {d['max']}" for _ in [0] if r["value"] is None or r["value"] > d["max"]]
@@ -976,6 +1205,19 @@ def defer(rows):
         else:
             bad.append((r["sub"], f"deferred row {d['check']} {d['side']} largest jump {top} above its max {d['max']}"))
     return bad
+
+
+def c_rsplit(samples):
+    """ruling-c2.md 1: the (c-R) samples' largest |residual| inside the T_KEYS S band (x <= -66.5, |y| 9.5-13.25) and
+    outside it."""
+    band, rest = 0.0, 0.0
+    for name, p, v in samples:
+        x, ay = (float(name.split()[-1]), p) if name.startswith("V y") else (p, float(name.split()[-1]))
+        if x <= C_BAND_X + 1e-9 and C_BAND_Y[0] - 1e-9 <= ay <= C_BAND_Y[1] + 1e-9:
+            band = max(band, abs(v))
+        else:
+            rest = max(rest, abs(v))
+    return round(band, 4), round(rest, 4)
 
 
 def summary(rows, bad=()):
@@ -1100,6 +1342,35 @@ def main(a):
         REF.write_text(json.dumps(cur, separators=(",", ":")))
         print("frozen tongue", json.dumps({k: v for k, v in cur["tongue"].items() if k != "nb2_row1_z"}))
         sys.exit(0)
+    if "--freeze-c" in a:                        # ruling-c1.md 1: the (c) rows' frozen numbers, read on c2 and x66u
+        cur = json.loads(REF.read_text())
+        if "c_rows" in cur and "--force" not in a:
+            sys.exit("surf3: c_rows already frozen; refusing to overwrite")
+        c2b = Path(a[a.index("--c2-blend") + 1])
+        c2sha = hashlib.sha256(c2b.read_bytes()).hexdigest()
+        if c2sha != cur.get("base_blend_sha256"):
+            sys.exit("surf3: --c2-blend is not the frozen c2 base blend (sha differs)")
+        prov = dict(cur); prov["c_rows"] = {"swage": swage_frozen()}
+        rows2, _ = evaluate(run_worker(c2b, out, job_for(prov), "c2"), prov)
+        rowsx, _ = evaluate(run_worker(blend, out, job_for(prov), "x66u"), prov)
+        inner = lambda rr, k: [r for r in rr if r["box"] == "inner" and r["kind"] == k]
+        c2_infl = {f"inner {r['side']} {r['check']}": r["value"]["inflections"] for r in inner(rows2, "V")
+                   if r["check"].startswith("V y")}
+        cnt = {f"inner {r['side']} {r['check']}": [r["value"]["inflections"], r["value"]["extrema"]] for r in inner(rowsx, "V")
+               if r["check"].startswith("V x")}
+        cnt.update({r["key"]: [r["value"]["inflections"], r["value"]["extrema"]] for r in inner(rowsx, "N")})
+        y50 = {f"inner {r['side']} {r['check'][6:]}": (r["value"] or {}).get("y50") for r in inner(rowsx, "swage")}
+        bt = {tag: {sd: max(r["value"]["trough"] for r in rr if r["box"] == "inner" and r["side"] == sd
+                            and r["kind"] in ("V", "N")) for sd, _ in SIDES} for tag, rr in (("c2", rows2), ("x66u", rowsx))}
+        if any(v is None for v in y50.values()) or len(y50) != 2 * len(st(*C_SWAGE_X, SEC)):
+            sys.exit(f"surf3: the x66u swage does not read on every (c-S) section: {y50}")
+        cur["c_rows"] = {"ruling": "r18/c3/i3c/ruling-c1.md 1-2", "c2_sha256": c2sha, "x66u_sha256": sha,
+                         "swage_note": "[x, ya, yb, crest, height] finished mm, build.py@36c1f49 crease_y/bonnet_swage",
+                         "swage": prov["c_rows"]["swage"], "c2_infl": c2_infl, "x66u_counts": cnt, "y50": y50,
+                         "base_trough": bt}
+        REF.write_text(json.dumps(cur, separators=(",", ":")))
+        print("frozen c_rows", json.dumps({k: v for k, v in cur["c_rows"].items() if k not in ("swage",)}))
+        sys.exit(0)
     ref = json.loads(REF.read_text())
     tg = ref.get("tongue")
     if not tg or tg["cols"] != list(TG_COLS) or tg["nz_min"] != TG_NZ or tg["dihedral_max"] != TG_DIH:
@@ -1108,7 +1379,8 @@ def main(a):
     rows, _ = evaluate(res0, ref)
     fails = summary(rows, defer(rows))
     md = [f"# c3 Item 3 gates: {blend} (sha {sha[:12]})", "",
-          "Subitem (a) outer fold: V/N sections, radius, fold jump. (b) notch jump. (c) inner sections, residual, lump.", ""]
+          "Subitem (a) outer fold: V/N sections, radius, fold jump. (b) notch jump. (c) inner-arc creases: trough, extrema, "
+          "residual off the swage, lump, swage step (ruling-c1.md; DEFERRED OPEN under ruling-c2.md).", ""]
     for sub in ("a", "b", "c"):
         rr = [r for r in rows if r["sub"] == sub]
         md += [f"## ({sub}) {len(rr) - len(fails.get(sub, []))}/{len(rr)} rows pass -> {'PASS' if not fails.get(sub) else 'FAIL'}", "",
@@ -1129,7 +1401,7 @@ def main(a):
             cok = cok and ok_failed
             md.append(f"- {tag}: {detail} -> {'FAILS as required' if ok_failed else 'PASSED (control broken)'}")
             rep["controls"][tag] = {"failed": ok_failed, "detail": detail}
-        for box in BOX:
+        for box in ("outer",):                       # ruling-c1.md 2: the inner bump is replaced by the (c) controls below
             for sd, s in SIDES:
                 c = (BUMP[box][0], s * BUMP[box][1])
                 cr, _ = run(blend, out, ref, [{"op": "bump", "obj": obj_of(box, sd), "c": list(c), "a": 0.10, "s": 0.50}],
@@ -1145,6 +1417,113 @@ def main(a):
                           f"{'<= ' + str(BASE_AT_BUMP) + ' as required' if bok else 'over ' + str(BASE_AT_BUMP) + ' (lead-gates.md 3)'}")
                 rep["controls"][f"base at bump {box} {sd}"] = {"value": v0, "ok": bok}
         base_ok = {(r["box"], r["side"], r["check"]): r["pass_"] or bool(r.get("deferred")) for r in rows}
+        crw = ref.get("c_rows") or {}
+        sw_c = crw.get("swage") or []
+        def c_newly(cr, sd, flag):                   # (c) rows that fail outright here (no deferral, or its cap broken,
+            defer(cr)                                # ruling-c2.md 3) and passed or were deferred on this blend
+            return [r["check"] for r in cr if r["box"] == "inner" and r["side"] == sd and not r["pass_"]
+                    and not r.get("deferred") and base_ok.get(("inner", sd, r["check"]), False)
+                    and ((r["kind"] in ("V", "N") and r.get("ok_t") is False) if flag == "ok_t" else r["kind"] == flag)]
+        def c_cap(cr, sd, check):                    # ruling-c2.md 3: why the named row's (c) deferral no longer holds
+            p = f"deferred row {check} {sd}: "
+            return [m[len(p):] for _, m in defer(cr) if m.startswith(p)]
+        cdef = {(d["check"], d["side"]) for d in (json.loads(INH.read_text()).get("deferrals", {}).get("item3", [])
+                                                   if INH.exists() else []) if d.get("kind") == "c"}
+        for tag in ("c2", "x66u"):                   # ruling-c1.md 2: c2 and x66u FAIL (c-T), read at --freeze-c
+            for sd, _ in SIDES:
+                v = ((crw.get("base_trough") or {}).get(tag) or {}).get(sd)
+                ctl(f"(c-T) on the {tag} blend {sd} (frozen at --freeze-c)", v is not None and v > C_TROUGH,
+                    f"deepest trough {v} (limit {C_TROUGH})")
+        for sd, s in SIDES:
+            (cx, cy), a_ = C_BUMP
+            c = (cx, s * cy)
+            v0 = residual_at(rows, "inner", sd, c, signed=True)
+            md.append(f"- base (c-R) residual at the (c) bump point inner {sd} {c}: {v0}"
+                      f"{'' if v0 is not None else ' -> NOT READABLE at its own point (control invalid, ruling-a3.md 4)'}")
+            cr, _ = run(blend, out, ref, [{"op": "bump", "obj": obj_of("inner", sd), "c": list(c), "a": a_, "s": 0.50}],
+                        tag=f"cbump_{sd}")
+            vb = residual_at(cr, "inner", sd, c, signed=True)
+            resp = None if vb is None or v0 is None else vb - v0
+            nr, nt = c_newly(cr, sd, "residual"), c_newly(cr, sd, "ok_t")
+            ctl(f"(c) bump +{a_} s0.50 inner {sd} at {c} (must FAIL (c-R) or (c-T))",
+                v0 is not None and (bool(nr) or bool(nt) or (resp is not None and resp > RES_MAX)),
+                f"point {vb} (base {v0}, response {None if resp is None else round(resp, 4)}); newly failing (c-R) {nr}, "
+                f"(c-T) {nt[:6]}")
+            (cx, cy), a_ = C_DENT
+            c = (cx, s * cy)
+            t0 = next((r["value"]["trough"] for r in rows if r["box"] == "inner" and r["side"] == sd
+                       and r["check"] == f"V y x {cx:g}"), None)
+            md.append(f"- base (c-T) trough on V y x {cx:g} inner {sd} (through the dent point {c}): {t0}")
+            cr, _ = run(blend, out, ref, [{"op": "bump", "obj": obj_of("inner", sd), "c": list(c), "a": a_, "s": 0.50}],
+                        tag=f"cdent_{sd}")
+            nt = c_newly(cr, sd, "ok_t")
+            ctl(f"(c) dent {a_} s0.50 inner {sd} at {c} (must FAIL (c-T))", t0 is not None and bool(nt),
+                f"newly failing (c-T) {nt[:6]}")
+            for tag, fn in (("the swage removed", lambda x, ay: -swage_profile(sw_c, x, ay)),
+                            ("the swage crest moved +0.5 outboard", lambda x, ay: swage_profile(sw_c, x, ay, 0.5)
+                             - swage_profile(sw_c, x, ay)),
+                            ("the swage step widened to 3.0 (10-90 %)", lambda x, ay: swage_profile(sw_c, x, ay, 0.0, 3.0)
+                             - swage_profile(sw_c, x, ay))):
+                n = []
+                def tw(k, box, s_, c_, d_, fn=fn, n=n):
+                    if k == "V" and box == "inner" and s_ == sd and c_.startswith("V y x "):
+                        xs_ = float(c_.split()[-1])
+                        if C_SWAGE_X[0] - 1e-9 <= xs_ <= C_SWAGE_X[1] + 1e-9:
+                            n.append(1)
+                            return [[(q[0], q[1] + fn(xs_, q[0]), q[2]) for q in r] for r in d_]
+                    return d_
+                cr, _ = evaluate(res0, ref, tweak=tw)
+                ns = c_newly(cr, sd, "swage")
+                pre = all(base_ok.get(("inner", sd, f"swage V y x {x_:g}"), False) for x_ in st(*C_SWAGE_X, SEC))
+                ctl(f"(c-S) {tag} inner {sd}", pre and bool(ns) and len(n) == len(st(*C_SWAGE_X, SEC)),
+                    f"base swage rows pass {pre}; edited {len(n)} sections; newly failing {ns}")
+            n = []
+            def tw(k, box, s_, c_, d_, n=n):
+                if k == "V" and box == "inner" and s_ == sd and c_ == C_PAIR_SEC:
+                    n.append(1)
+                    return [[(q[0], q[1] + C_PAIR_H * math.exp(-((q[0] - C_PAIR_Y) ** 2) / (2 * 0.3 ** 2)), q[2]) for q in r]
+                            for r in d_]
+                return d_
+            cr, _ = evaluate(res0, ref, tweak=tw)
+            r1 = next(r for r in cr if r["box"] == "inner" and r["side"] == sd and r["check"] == C_PAIR_SEC)
+            r0 = next(r for r in rows if r["box"] == "inner" and r["side"] == sd and r["check"] == C_PAIR_SEC)
+            why = c_cap(cr, sd, C_PAIR_SEC)
+            e_bad = not r1["pass_"] and not r1.get("deferred") and (r1.get("ok_e") is False
+                                                                    or any("inflections" in w or "extrema" in w for w in why))
+            ctl(f"(c-E) an added inflection pair (+{C_PAIR_H} s0.30 at |y| {C_PAIR_Y}) on {C_PAIR_SEC} inner {sd}",
+                len(n) == 1 and base_ok.get(("inner", sd, C_PAIR_SEC), False) and e_bad,
+                f"base {r0['value']} (c-E {'ok' if r0.get('ok_e') else 'FAIL'}, deferred {bool(r0.get('deferred'))}); "
+                f"now {r1['value']}; {why[0] if why else 'no deferral broken'}")
+            if (C_TPUSH[0], sd) in cdef:             # ruling-c2.md 3: the deferred trough deepened by 0.010 at its site
+                n = []
+                def tw(k, box, s_, c_, d_, n=n):
+                    if k == "V" and box == "inner" and s_ == sd and c_ == C_TPUSH[0]:
+                        n.append(1)
+                        return [[(q[0], q[1] - C_TPUSH[2] * math.exp(-((q[0] - C_TPUSH[1]) ** 2) / (2 * 0.3 ** 2)), q[2])
+                                 for q in r] for r in d_]
+                    return d_
+                cr, _ = evaluate(res0, ref, tweak=tw)
+                r0 = next(r for r in rows if r["box"] == "inner" and r["side"] == sd and r["check"] == C_TPUSH[0])
+                r1 = next(r for r in cr if r["box"] == "inner" and r["side"] == sd and r["check"] == C_TPUSH[0])
+                why = c_cap(cr, sd, C_TPUSH[0])
+                ctl(f"(c-T) deferred {C_TPUSH[0]} inner {sd} deepened {C_TPUSH[2]} at |y| {C_TPUSH[1]} (must FAIL its cap)",
+                    len(n) == 1 and bool(r0.get("deferred")) and any(w.startswith("trough") for w in why),
+                    f"base trough {r0['value']['trough']} at {r0.get('trough_at')} (deferred {bool(r0.get('deferred'))}); "
+                    f"now {r1['value']['trough']} at {r1.get('trough_at')}; {why[0] if why else 'deferral still holds'}")
+            rc = next((r["check"] for r in rows if r["box"] == "inner" and r["side"] == sd and r["kind"] == "residual"), None)
+            if (rc, sd) in cdef:                     # ruling-c2.md 1: a +0.08 bump in the S band must FAIL the (c-R) cap
+                (cx, cy), a_ = C_RBUMP
+                c = (cx, s * cy)
+                v0 = residual_at(rows, "inner", sd, c, signed=True)
+                md.append(f"- base (c-R) residual at the S-band bump point inner {sd} {c}: {v0}"
+                          f"{'' if v0 is not None else ' -> NOT READABLE at its own point (control invalid, ruling-a3.md 4)'}")
+                cr, _ = run(blend, out, ref, [{"op": "bump", "obj": obj_of("inner", sd), "c": list(c), "a": a_, "s": 0.50}],
+                            tag=f"crbump_{sd}")
+                vb = residual_at(cr, "inner", sd, c, signed=True)
+                why = c_cap(cr, sd, rc)
+                ctl(f"(c-R) S-band bump +{a_} s0.50 inner {sd} at {c} (must FAIL the cap)",
+                    v0 is not None and any(w.startswith("S band") for w in why),
+                    f"point {vb} (base {v0}); {why[0] if why else 'deferral still holds'}")
         def newly(cr, sd, kinds):
             return [r["check"] for r in cr if r["box"] == "outer" and r["side"] == sd and r["kind"] in kinds
                     and not r["pass_"] and base_ok.get((r["box"], r["side"], r["check"]), False)]
