@@ -23,8 +23,14 @@ Rows, per side and box:
   d2 is the signed turn h*sin(dtheta)), excluding 1.0 mm at each end of every run (the edge is judged by the radius row).
 - Coverage: every station (V) / 0.25 bin of the in-plane aft coordinate (N) covered on c2, less 1.0 mm at each end of each
   c2 run, must be covered; missing or undersampled coverage FAILS.
-- Radius (outer only): per N section, the arc length over which the profile turns from 75 deg to 15 deg below horizontal,
-  divided by pi/3; every outer N section must read 0.45-0.60; no roll found FAILS (c2 rolls are recorded only).
+- Radius (outer only; amended by r18/c3/i3/ruling-3a.md): on the front run's exact section polyline (not the 0.25
+  resample, which reads up to +0.06 on a true r 0.45 circle), the arc from the 75 deg tangent to the (beta + 15) deg
+  tangent, divided by (60 - beta) deg in radians; beta = median chord angle over arc 1.5-2.5 after the 75 deg crossing,
+  outside [-10, 30] or no 75 deg crossing -> no reading. Judged stations N 0.75 and N 2.25-3.75 must read 0.45-0.60;
+  the tongue (N 0.25/1.25/1.75) and tip (N 4.25/4.75/5.25) radii are OPEN and recorded, but any roll read there must be
+  r >= 0.30. A run that ends at a seam drop (steeper than -30 deg) before s75 + 1.5 reads with beta 0 (75 to 15 deg /
+  (pi/3)), the 15 deg tangent inside the run, flagged "short" (addendum 3). The absolute reading (75 to 15 deg / (pi/3),
+  on the resample) is recorded alongside.
 - Lump (supplementary): per V section run, 0.5 stations, 2 mm box, D2 over 2 mm; max |D2| <= kappa 0.2533.
 - Residual: per V section run, z minus a local quadratic fitted over +-2.0 mm without the +-1.0 mm centre (support
   drops 0.5 mm at a physical run end, where the roll lives); max |residual| <= 0.06 (1.0 mm run ends excluded).
@@ -37,8 +43,10 @@ P7 subitems: (a) outer sections + radius + fold jump; (b) notch jump; (c) inner 
 Controls (--controls, each must FAIL its named row): +0.10 sigma 0.50 bump at (-64.5, +-24.0) outer and (-64.0, +-12.0)
 inner -> the residual's response at the point (bumped minus base; the residual is linear in z, and the c2 base
 carries its own defects there) > 0.06; a 50 deg kink and a 0.10 pin-prick at the notch -> notch jump; the wrong object
-(`Bonnet skin` read as the outer box) and samples removed (wing faces within 1.0 of (-64.5, 24.0)) -> coverage; a
-synthetic r 0.30 roll -> radius (r 0.52 must PASS).
+(`Bonnet skin` read as the outer box) and samples removed (wing faces within 1.0 of (-64.5, 24.0)) -> coverage;
+synthetic true circles (6 and 24 facets) at beta 0/10/15/20/25: r 0.30 and r 0.75 FAIL the radius row, r 0.48 and
+r 0.52 PASS, r 0.45 and r 0.60 read within +-0.03; beta 35 FAILS (ruling-3a.md 1); a short run ending in a -50 deg
+drop: r 0.30 FAILS, r 0.48 PASSES, and a run whose 15 deg tangent falls past its end FAILS (addendum 3).
 Lead amendments (r18/c3/i3/lead-gates.md): the base residual at each bump point <= 0.03 and the bumped residual > 0.06
 absolute as well as in response (window constants frozen); the outer lump reports its longest run and is read once a run
 reaches 6.0; a jump row whose mask removes > 13 edges or any edge > 30 deg FAILS pending the lead's review with an image.
@@ -58,6 +66,8 @@ BLENDER = "/Applications/Blender.app/Contents/MacOS/Blender"
 STEP, K, EPS2, EPS3, SEC = 0.25, 2, 2e-3, 5e-3, 0.5
 EDGE_X, KAPPA, RES_MAX, RES_WIN, RES_GAP, RES_EDGE = 1.0, 0.2533, 0.06, 2.0, 1.0, 0.5
 R_LO, R_HI, JUMP_MAX, MASK_D = 0.45, 0.60, 30.0, 0.06
+R_OPEN, R_OPEN_MIN, BETA_RANGE = (0.25, 1.25, 1.75, 4.25, 4.75, 5.25), 0.30, (-10.0, 30.0)   # ruling-3a.md 1-2
+SHORT_DROP = -30.0                           # ruling-3a.md addendum 3: a seam drop steeper than this ends a short run
 BASE_AT_BUMP, MASK_MAX_N = 0.03, 13          # lead-gates.md: base residual at a bump point; masked edges per witness
 CAMS = ["photo-front", "photo-side", "photo-rear-left", "photo-rear-right", "owner-corner", "owner-front",
         "owner-front34-high", "owner-high-front", "owner-side"]
@@ -386,13 +396,58 @@ def roll_radius(P):
     return float((at(i15, 15) - at(i75, 75)) / (math.pi / 3))
 
 
-def synth_roll(r):
-    """Front face rising 1.0, a roll of radius r, then a flat top 4.0 aft; sampled finely (radius-row control)."""
-    th = np.linspace(0, math.pi / 2, 40)
-    face = [(0.0, z) for z in np.linspace(-1.0, 0.0, 11)]
-    roll = [(r - r * math.cos(a), r * math.sin(a)) for a in th]
-    top = [(r + u, r) for u in np.linspace(0.1, 4.0, 40)]
-    return np.array(face + roll + top)
+def rel_radius(P):
+    """Slope-relative roll radius of a run ordered front->aft (ruling-3a.md 1): (radius or None, beta or None)."""
+    P = np.asarray(P, float)
+    d = np.diff(P, axis=0)
+    L = np.linalg.norm(d, axis=1)
+    ok = L > 1e-9
+    d, L = d[ok], L[ok]
+    if len(d) < 2:
+        return None, None
+    phi = np.degrees(np.arctan2(d[:, 1], d[:, 0]))
+    s = np.concatenate([[0], np.cumsum(L)])
+    mid = (s[:-1] + s[1:]) / 2
+    i75 = next((i for i in range(len(phi)) if phi[i] <= 75), None)
+    if i75 is None or i75 == 0 or phi[:i75].max() < 75:
+        return None, None
+    def at(i, th):
+        if phi[i - 1] == phi[i]:
+            return mid[i]
+        return mid[i - 1] + (mid[i] - mid[i - 1]) * (phi[i - 1] - th) / (phi[i - 1] - phi[i])
+    s75 = at(i75, 75)
+    idrop = next((i for i in range(i75, len(phi)) if phi[i] < SHORT_DROP), None)
+    if idrop is not None and mid[idrop] < s75 + 1.5:
+        # ruling-3a.md addendum 3: the run ends at a seam drop before s75 + 1.5 -> beta 0, the 15 deg tangent inside the run
+        ie = next((i for i in range(i75, idrop) if phi[i] <= 15), None)
+        if ie is None:
+            return None, "short"
+        return float((at(ie, 15) - s75) / math.radians(60)), "short"
+    sel = (mid >= s75 + 1.5) & (mid <= s75 + 2.5)
+    if sel.sum() < 1:
+        return None, None
+    beta = float(np.median(phi[sel]))
+    if not BETA_RANGE[0] <= beta <= BETA_RANGE[1]:
+        return None, beta
+    ie = next((i for i in range(i75, len(phi)) if phi[i] <= beta + 15), None)
+    if ie is None:
+        return None, beta
+    return float((at(ie, beta + 15) - s75) / math.radians(60 - beta)), beta
+
+
+def synth_circle(r, beta, n, top=5.0, drop=False, upto=None):
+    """Vertical face, a true circle of radius r in n facets (to the beta deg tangent, or to `upto` deg), then a straight
+    top `top` long rising aft at beta deg, optionally ending in a -50 deg seam drop (ruling-3a.md 1 and addendum 3)."""
+    b = math.radians(beta)
+    face = [(0.0, z) for z in np.linspace(-1.2, 0.0, 6)]
+    end = math.pi / 2 + (b if upto is None else math.radians(upto))
+    arc = [(r + r * math.cos(t), r * math.sin(t)) for t in np.linspace(math.pi, end, n + 1)][1:]
+    x1, z1 = arc[-1]
+    pts = [(x1 + t * math.cos(b), z1 + t * math.sin(b)) for t in np.linspace(min(0.25, top / 4), top, 20)] if upto is None else []
+    if drop:
+        xd, zd = (pts or arc)[-1]
+        pts += [(xd + t * math.cos(math.radians(-50)), zd + t * math.sin(math.radians(-50))) for t in np.linspace(0.1, 1.0, 6)]
+    return np.array(face + arc + pts)
 
 
 # ------------------------------------------------------------------------------------------------ reading
@@ -492,16 +547,24 @@ def evaluate(res, ref, swap=None, freeze=False):
                 lost = [b for b in need if b not in have]
                 front = min(rs, key=lambda t: t[0][0, 0] if len(t[0]) else 1e9)[0] if rs else np.zeros((0, 2))
                 rad = roll_radius(front) if len(front) > 2 else None
+                raw = min((np.asarray(pl, float) for pl in runs if len(pl) > 2), key=lambda t: t[0, 0], default=None)
+                rel, beta = rel_radius(raw) if raw is not None else (None, None)
                 row(sub, box, sd, f"N {sta['arc']:.2f} at ({sta['c'][0]:.2f}, {sta['c'][1]:.2f})",
                     {"runs": len(rs), "inflections": len(infl), "extrema": len(ext), "lost": len(lost)}, "<=1, <=1, coverage",
                     len(infl) <= 1 and len(ext) <= 1 and not lost, kind="N", at_infl=[list(map(float, a)) for a in infl[:6]],
                     at_ext=[list(map(float, a)) for a in ext[:6]], lost_at=lost[:4],
                     profile=[[round(float(a), 3), round(float(b), 4)] for P, _ in rs for a, b in P])
-                if box == "outer":                 # every outer section is judged; no roll found FAILS
+                if box == "outer":                 # ruling-3a.md: judged stations 0.45-0.60; tongue/tip OPEN, any roll >= 0.30
                     if freeze:
                         fz["roll"][key] = rad is not None
-                    row("a", box, sd, f"radius N {sta['arc']:.2f}", None if rad is None else round(rad, 4),
-                        f"{R_LO}-{R_HI}", rad is not None and R_LO <= rad <= R_HI, kind="radius")
+                    open_ = any(abs(sta["arc"] - a) < 1e-6 for a in R_OPEN)
+                    if open_:
+                        ok_r, lim = rel is None or rel >= R_OPEN_MIN, f"OPEN: any roll >= {R_OPEN_MIN}"
+                    else:
+                        ok_r, lim = rel is not None and R_LO <= rel <= R_HI, f"{R_LO}-{R_HI}"
+                    row("a", box, sd, f"radius N {sta['arc']:.2f}", None if rel is None else round(rel, 4), lim, ok_r,
+                        kind="radius", beta=beta if beta is None or isinstance(beta, str) else round(beta, 1),
+                        absolute=None if rad is None else round(rad, 4), open=open_)
             if box == "outer":
                 for wn, w in WIT.items():
                     wv = np.array([w[0], s * w[1], w[2]])
@@ -675,11 +738,35 @@ def main(a):
         cr, _ = run(blend, out, ref, [{"op": "delete", "obj": "R wing front top", "c": [-64.5, 24.0], "r": 1.0}], tag="removed")
         lost = sum(r["value"]["lost"] for r in cr if r["box"] == "outer" and r["side"] == "R" and r["kind"] in ("V", "N"))
         ctl("samples removed (R wing faces within 1.0 of (-64.5, 24.0))", lost > 0, f"{lost} frozen stations/bins lost")
-        r30, r52 = roll_radius(synth_roll(0.30)), roll_radius(synth_roll(0.52))
-        ctl("synthetic r 0.30 roll against the radius row", not (R_LO <= r30 <= R_HI), f"reads r {r30:.4f}")
-        pos = R_LO <= r52 <= R_HI
-        md.append(f"- positive: synthetic r 0.52 roll reads r {r52:.4f} -> {'PASS as required' if pos else 'FAILED (row broken)'}")
-        cok = cok and pos
+        for beta in (0, 10, 15, 20, 25):
+            for n in (6, 24):
+                rd = {r: rel_radius(synth_circle(r, beta, n))[0] for r in (0.30, 0.45, 0.48, 0.52, 0.60, 0.75)}
+                inb = lambda v: v is not None and R_LO <= v <= R_HI
+                for r in (0.30, 0.75):
+                    ctl(f"synthetic r {r:.2f} circle beta {beta} ({n} facets) against the radius row", not inb(rd[r]),
+                        f"reads r {rd[r]}")
+                for r in (0.48, 0.52):
+                    pos = inb(rd[r]); cok = cok and pos
+                    md.append(f"- positive: synthetic r {r:.2f} circle beta {beta} ({n} facets) reads r {rd[r]} -> "
+                              f"{'PASS as required' if pos else 'FAILED (row broken)'}")
+                for r in (0.45, 0.60):
+                    acc = rd[r] is not None and abs(rd[r] - r) <= 0.03; cok = cok and acc
+                    md.append(f"- accuracy: synthetic r {r:.2f} circle beta {beta} ({n} facets) reads r {rd[r]} -> "
+                              f"{'within 0.03 as required' if acc else 'OUTSIDE 0.03 (row broken)'}")
+        r35 = rel_radius(synth_circle(0.52, 35, 24))[0]
+        ctl("synthetic r 0.52 circle beta 35 against the radius row", not (r35 is not None and R_LO <= r35 <= R_HI),
+            f"reads r {r35}")
+        for r in (0.30, 0.48):     # ruling-3a.md addendum 3: a short run (0.4 top) ending in a -50 deg seam drop
+            rs_ = rel_radius(synth_circle(r, 0, 6, top=0.4, drop=True))
+            good = rs_[0] is not None and R_LO <= rs_[0] <= R_HI and rs_[1] == "short"
+            if r < 0.4:
+                ctl(f"synthetic short run r {r:.2f} with a -50 deg drop against the radius row", not good, f"reads {rs_}")
+            else:
+                cok = cok and good
+                md.append(f"- positive: synthetic short run r {r:.2f} with a -50 deg drop reads {rs_} -> "
+                          f"{'PASS as required' if good else 'FAILED (row broken)'}")
+        rs_ = rel_radius(synth_circle(0.48, 0, 6, drop=True, upto=40))
+        ctl("synthetic short run whose 15 deg tangent falls past its end", rs_[0] is None, f"reads {rs_}")
     ok = not any(fails.values())
     md += ["", f"RESULT: {'PASS' if ok else 'FAIL'} (a {'FAIL' if fails.get('a') else 'PASS'}, b {'FAIL' if fails.get('b') else 'PASS'},"
            f" c {'FAIL' if fails.get('c') else 'PASS'})" + ("" if cok else " (CONTROLS BROKEN)")]
