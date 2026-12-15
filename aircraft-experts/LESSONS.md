@@ -7,6 +7,9 @@ model, the candidate and the evidence.
 - **Fit every view, not one.** The 747 nose matched in plan (c20) and was still wrong in side profile. The owner saw the curve at
   once (c21, "not a correct curve of the nose"). Profile the crown, chin, half-breadth and section at each station against the
   manufacturer's side, front and plan views, together.
+- **Size a captive pivot from the outside in.** On the 747 c22 trial both head radii exceeded the eye throat radius by
+  at least 0.163 mm in the slice, but the eye was 3.02 mm across beside 3.31 mm tyres. Check the visible envelope and sweep the
+  actual brake flares with the bogie: the forward flare hit the shoulder at 33.86° instead of the intended 50°.
 - **Register the glazing to the corrected skin.** Hold each windscreen pane's corner stations (x) from side photographs and take |y| from the
   skin at that station, so that a narrower nose does not push the panes off the surface (747 c20 P5 ruling).
 - **The cockpit must not read as a face.** Separate panes plus a dark "mouth" read as a cartoon. Make the anti-glare and glazing one
@@ -28,6 +31,9 @@ model, the candidate and the evidence.
 - Gear prints on its side with build-plate-only supports and 100% infill. Each gear unit is one piece, including its tyres, hubs, brakes and door. A single tyre is never a print of its own (747 c21).
 
 ## Gates
+- **Test each road against local backing.** Every layer island had a foothold in the 747 c22 slice, yet 3.51 mm of a
+  door web had no backing. A convex hull also hid an unsupported shoulder. Use the preceding bead footprints, check
+  each bridge end on its own path and reject a missing landing even if the rest of the island is connected.
 - A rib or spoke gate that samples prescribed points passes on a filled annulus. Add separation and gap checks (747 c20 RB-sep).
 - Wire gates to the live inputs (the current skin and current stations), not to copied constants (747 c20, NO/NS gates).
 - Every gate needs a negative control that fails. Prove "no geometry change" with per-STL SHA-256 after gate- or doc-only fixes.

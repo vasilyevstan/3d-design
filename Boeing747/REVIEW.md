@@ -1,5 +1,23 @@
 # N473EV — review decisions
 
+## Candidate 22 — rejected moving-gear trial
+
+**Candidate 21 remains the print project.** The lead, print challenger, defender and shape critic all rejected the articulated left wing unit (run 17). This was a full-size trial at model scale, not a physical print. No body gear, mirrored set or complete aircraft was qualified with this joint.
+
+![Fixed left wing gear and rejected moving version forced to 50 degrees, with the shoulder intersecting the axle flare in red](views/c22-interference.png)
+
+The trial kept all four tyres on one bogie. A closed eye on the bogie surrounded a two-headed pin integral to the strut. The unit was sliced on its side at a 22° bogie angle for a P2S with a 0.4 mm nozzle and 0.12 mm layers. Reconstructed toolpaths showed 0.224 mm minimum in-plane clearance and 0.240 mm axial clearance. The two heads extended 0.163 and 0.165 mm beyond the throat. These measurements do not prove release or retention under load.
+
+| Check | Why the trial failed |
+|---|---|
+| Stand | With the aircraft pitched up 15°, the forward axle flare hit the strut shoulder at about **33.86°** in the deposited sections, before the intended 50° stop. The image forces the two meshes to 50° to show the collision. At 2.90 mm from the bed-facing side, the shoulder and flare overlap by 0.152 mm² in CAD. |
+| Inner tyre and stop | The flare needed to start by 2.23 mm to back the tyre, but would have to start near 2.90 mm to clear the shoulder. The proposed supported stop face had at most 0.185 mm of engagement before the flare, short of 0.240 mm. Separate support arcs either hit the assembly or left less than 0.20 mm of exit clearance. |
+| Print support | All 175 layer islands had a foothold, yet individual paths still started in air. With automatic supports replaced by local posts, 3.51 mm of the door web and 3.57 mm of the mounting-key perimeter had no bead contact underneath. |
+| Table | The trial could rotate to 0° in the sampled loaded sections. Its four deposited tyre bottoms differed by 0.019 mm, exceeding the 0.005 mm digital limit. This was not an 18-tyre stability test. |
+| Appearance | At the same scale, the 3.02 mm bearing eye replaced a 1.10 mm pivot and looked like a third wheel. It cut 0.68 mm into each facing tread and left only 0.145 mm of daylight under the bogie instead of 1.205 mm. |
+
+The rejected trial is archived separately, not distributed as a print. Its plate G-code SHA-256 was `c8298fd473f7dc9b0c50e60bbcd0521e9a85f7d384815fa677fbb987a30c56d0`. The fixed project (`2bd6acd`) is unchanged: 3MF SHA-256 `2ef9d0146d787c12787836ea551f78c99f9994d95949f329b95fc830e4ca37f0`.
+
 ## Candidate 21 — gear-down takeoff climb, nose V5, whole-unit landing gear
 
 Candidate 21 restores the landing gear in the takeoff-climb pose while retaining the c20 shape, printability and stand improvements. The nose uses the V5 profile, correcting the upturned tip, ski-jump scoop and chin while retaining the c20 photo-registered cockpit glazing. The exact release package is the final `.c21/run3` build and slice.
