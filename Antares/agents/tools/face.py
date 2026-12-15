@@ -796,8 +796,13 @@ def guard_rows(rows, names, g):
             why = f"{ch['when_object']} present" if ch.get("when_object") else f"item {ch['item']}"
             why += "; recorded, cap" if ch.get("recorded") else ""
             hi = math.inf if ch["hi"] is None else ch["hi"]
-            out.append((f"guard {i}: value - {bl} ({bl} {b:.5f}; {why})", d,
-                        f"in [{ch['lo']}, {'inf' if ch['hi'] is None else ch['hi']}]", bool(ch["lo"] <= d <= hi)))
+            gate = f"in [{ch['lo']}, {'inf' if ch['hi'] is None else ch['hi']}]"
+            ok = bool(ch["lo"] <= d <= hi)
+            nw = ch.get("no_worse_than")
+            if nw:   # lead-fixes C3 / c4 Item 0: executed, not only recorded (exact witness of the named candidate)
+                gate += f" and >= {nw['label']} {nw['delta']!r}"
+                ok = ok and d >= nw["delta"] - 1e-12
+            out.append((f"guard {i}: value - {bl} ({bl} {b:.5f}; {why})", d, gate, ok))
         else:
             out.append((f"guard {i}: |value - {g['base']}| ({g['base']} {b:.5f})", abs(d), f"<= {tol}", bool(abs(d) <= tol)))
     edge = [r[0] for r in out if not r[3] and r[0].startswith("guard centre lip")]

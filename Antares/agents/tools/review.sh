@@ -2,7 +2,7 @@
 # Review packet for one candidate build: two-sided outline at the four locked photo cameras, zebra and glossy surface
 # renders, glance pairs (photo | print-palette model at the same crop) plus the owner's viewport look, the owner-view
 # cameras (ref/cameras/owner-*.json, framed to his screenshots), a no-glass diagnostic (panes hidden), G-edge / G-lamp
-# (face.py, on lamp.py's re-read of the lamp tops), G-face / G-crown (nose.py) and G-topology.
+# (face.py, on lamp.py's re-read of the lamp tops), G-face / G-crown (nose.py), G-wiper (wiper.py --controls) and G-topology.
 # Usage: Antares/agents/tools/review.sh <new-out-dir> [blend] [base-packet]   (default blend Antares/Exterior-study.blend;
 # base-packet: the previous candidate's review packet, or ANTARES_BASE_PACKET; without one viewscmp, and so the packet, fails)
 # The reference photographs are not in the repository: put them in Antares/agents/ref/photos/ or set ANTARES_PHOTOS.
@@ -43,6 +43,8 @@ stage face python3 "$HERE/face.py" --blend "$BLEND" --targets "$REF/face_targets
   --out "$OUT/face" ${GUARD[@]+"${GUARD[@]}"}
 # G-face / G-crown at the photo-side camera and against CRV (c2 lead L2.1 ruling R3/R4).
 stage nose python3 "$HERE/nose.py" --blend "$BLEND" --targets "$REF/face_targets.json" --out "$OUT/nose"
+# G-wiper with its controls (c4 Item 0); packet_check requires it under guard.json wiper_scope "active".
+stage wiper python3 "$HERE/wiper.py" --blend "$BLEND" --out "$OUT/wiper" --controls
 # Views rows against the previous candidate's packet (c2 validation, lead C02).
 BASE=${3:-${ANTARES_BASE_PACKET:-}}
 if [ -n "$BASE" ] && [ -f "$BASE/views/report.json" ]; then

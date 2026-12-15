@@ -1,6 +1,8 @@
 {
  "note": "c3 final ruling Item 5 and its addendum (A one-sided wiper IoU, B per-variant allowlist and per-vertex rule, C owner-corner XOR recorded only): frozen on the c2 base before any c3 edit. face: every base row present once; protected rows within tol of the base value (changed: lo <= value - base <= hi while its object exists; a list of entries is read in order and the first whose `when_object` exists, or that has none, governs; ruling-i4 \u00a73, \u00a74). regress: per-item world boxes (mm), exact XOR 0 outside their projections at the listed cameras except record_only (silhouette mask and shaded render); object hashes exact except the objects of the active items (--items); every evaluated vertex of an allowlisted object outside its item boxes grown by vertex_rule.grow moves <= vertex_tol (topology changed: two-way nearest distance <= bvh_tol); material and colour exact.",
  "candidate": "c3",
+ "wiper_scope": "active",
+ "wiper_scope_note": "c4 Item 0 (lead-fixes C2): pre = no wiper object may exist; active = exactly `R/L headlamp wiper` + `R/L headlamp wiper arm`, the regress pairs for both sides and a G-wiper receipt (review.sh stage wiper, --controls) bound to the packet blend sha256",
  "base": "c2",
  "base_commit": "57bf86d",
  "base_blend_sha256": "48e232b44906ab62b96b1d94db2869d0e9ecf49df46dc2adcda2cd7418e9c920",
@@ -808,8 +810,8 @@
     "recorded": true,
     "no_worse_than": {
      "label": "b6",
-     "delta": -0.00777,
-     "note": "ruling-i4d \u00a72.1: later items and candidates do not lower this row below b6's -0.00777 against x66u unless the lamp-stack candidate rules a new base; recorded beside the cap, not a new failing control"
+     "delta": -0.007771294762630165,
+     "note": "ruling-i4d \u00a72.1: later items and candidates do not lower this row below b6's exact witness against x66u unless the lamp-stack candidate rules a new base; executed by face.py guard_rows since c4 Item 0 (lead-fixes C3; control -0.00780 FAILs)"
     }
    }
   }

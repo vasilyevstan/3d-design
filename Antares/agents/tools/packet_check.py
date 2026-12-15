@@ -15,15 +15,23 @@ FAIL when:
 - an expected image or report is missing, empty or does not decode (four photo pairs, owner and palette renders for every
   ref/cameras/owner-*.json, two no-glass pairs, the G-edge image, zebra and glossy renders for every zebra camera);
 - the blend changed during the run, or the topology export was not made from this blend;
-- a headlamp wiper is not the pair `<s> headlamp wiper` + `<s> headlamp wiper arm`, or guard.json's regress list for it
-  names other objects (ruling-i4c §3);
+- guard.json has a duplicated key, or its `wiper_scope` is not "pre" or "active" (c4 Item 0, lead-fixes C2); under "pre"
+  an object named like a headlamp wiper exists; under "active" the wiper objects are not exactly `R/L headlamp wiper` +
+  `R/L headlamp wiper arm`, guard.json's regress list for a side names other objects (ruling-i4c §3), or the G-wiper
+  stage did not exit 0, its receipt names another blend, ran without its controls, or has fewer than 14 controls or one
+  that did not fail;
 - the face report's targets payload differs from ref/face_targets.json (canonical JSON sha256);
 - with ref/guard.json frozen (c3 final ruling Item 5): the face report was not run with this guard (sha256), dropped
-  rows, or lacks the guard rows (one per protected row plus the missing-rows row); viewscmp's base report is not the
+  rows, or lacks the guard rows (each protected ID exactly once, the missing-rows sentinel exactly once at 0 and PASS, no
+  other guard row); viewscmp's base report is not the
   guard's base views report (sha256); the lamp optics binding fails (c3 Item 1, lamp.py::optics_check).
 Writes packet.json (blend sha256, git HEAD, exit codes, fails) into the packet.
+
+  python3 packet_check.py <packet-dir> <blend> --controls
+checks the packet (it must PASS), then runs the c4 Item 0 negative controls on mutated copies (each must FAIL on its own
+row) and the executed lens L photo-u no-worse-than rule at -0.00780 (must FAIL); exit 0 only if all hold.
 """
-import glob, hashlib, json, math, os, subprocess, sys
+import glob, hashlib, json, math, os, re, subprocess, sys
 from pathlib import Path
 from PIL import Image
 
@@ -32,6 +40,21 @@ sys.path.insert(0, str(HERE))
 from viewscmp import rows as view_rows  # noqa: E402
 
 ANT = HERE.parent.parent
+SENTINEL = "guard: base rows missing or repeated in this report"
+WIPERS = sorted(f"{s_} headlamp wiper{a_}" for s_ in "LR" for a_ in ("", " arm"))
+
+
+def nodup(pairs):
+    keys = [k for k, _ in pairs]
+    dup = sorted({k for k in keys if keys.count(k) > 1})
+    if dup:
+        raise ValueError(f"duplicated keys {dup[:3]}")
+    return dict(pairs)
+
+
+if "--controls" in sys.argv:
+    import packet_controls
+    sys.exit(packet_controls.run([a for a in sys.argv[1:] if a != "--controls"]))
 out, blend = sys.argv[1], str(Path(sys.argv[2]).resolve())
 sha = hashlib.sha256(open(blend, "rb").read()).hexdigest()
 sha0 = sys.argv[3] if len(sys.argv) > 3 else sha
@@ -115,15 +138,26 @@ if fr is not None and canon(fr.get("targets")) != bind["targets_sha256"]:
     fails.append("face: report targets differ from ref/face_targets.json")
 if os.path.exists(f"{ref}/guard.json"):
     gj = json.load(open(f"{ref}/guard.json"))
+    try:
+        json.load(open(f"{ref}/guard.json"), object_pairs_hook=nodup)
+    except ValueError as e:
+        fails.append(f"guard.json: {e}")
     bind.update(guard_sha256=hashlib.sha256(open(f"{ref}/guard.json", "rb").read()).hexdigest(), guard_base=gj["base"])
     fg = (fr or {}).get("guard") or {}
     if fg.get("sha256") != bind["guard_sha256"]:
         fails.append(f"face: not run with ref/guard.json (guard {str(fg.get('sha256'))[:12]})")
     if (fr or {}).get("dropped_rows"):
         fails.append(f"face: rows dropped {fr['dropped_rows']}")
-    ng = sum(str(r.get("check", "")).startswith("guard") for r in (fr or {}).get("checks") or [])
-    if ng != len(gj["face"]["protected"]) + 1:
-        fails.append(f"face: {ng} guard rows, {len(gj['face']['protected']) + 1} expected")
+    grows = [str(r.get("check", "")) for r in (fr or {}).get("checks") or [] if str(r.get("check", "")).startswith("guard")]
+    if len(grows) != len(gj["face"]["protected"]) + 1:
+        fails.append(f"face: {len(grows)} guard rows, {len(gj['face']['protected']) + 1} expected")
+    sent = [r for r in (fr or {}).get("checks") or [] if r.get("check") == SENTINEL]
+    if len(sent) != 1 or sent[0].get("value") != 0 or sent[0].get("pass") is not True:
+        fails.append(f"face: guard sentinel row found {len(sent)} times" + (f", value {sent[0].get('value')}, pass "
+                                                                            f"{sent[0].get('pass')}" if sent else ""))
+    once = {i: sum(c.startswith(f"guard {i}: ") for c in grows) for i in gj["face"]["protected"]}
+    if any(n != 1 for n in once.values()):
+        fails.append(f"face: guard IDs not exactly once: {[(i, n) for i, n in once.items() if n != 1][:3]}")
     if (vc or {}).get("base_sha256") != gj["base_views_report_sha256"]:
         fails.append(f"viewscmp base is not the guard base {gj['base']} views report")
     import lamp as LR  # c3 Item 1: the frozen lamp optics (payload, receipt, inputs, re-trace, refit, support rule)
@@ -168,18 +202,38 @@ if sha != sha0:
     fails.append("the blend changed during the review")
 if os.path.exists(f"{out}/topology/manifest.json") and json.load(open(f"{out}/topology/manifest.json"))["blend_sha256"] != sha:
     fails.append("topology export not made from this blend")
-# ruling-i4c §3: a headlamp wiper is two objects, the blade (`<s> headlamp wiper`, in the face groups) and the arm with its
-# pivot (`<s> headlamp wiper arm`, outside them); the guard's regress list names both
+# c4 Item 0 (lead-fixes C2): an explicit wiper scope. ruling-i4c §3: a headlamp wiper is two objects, the blade
+# (`<s> headlamp wiper`, in the face groups) and the arm with its pivot (`<s> headlamp wiper arm`, outside them); the
+# guard's regress list names both; the G-wiper receipt is bound to this blend and ran its controls.
 if os.path.exists(f"{out}/topology/manifest.json") and os.path.exists(f"{ref}/guard.json"):
     objs = set(json.load(open(f"{out}/topology/manifest.json"))["objects"])
-    rob = json.load(open(f"{ref}/guard.json"))["regress"]["objects"]
-    for s_ in "RL":
-        pair = [f"{s_} headlamp wiper", f"{s_} headlamp wiper arm"]
-        have = [n for n in pair if n in objs]
-        if have and have != pair:
-            fails.append(f"wiper {s_}: objects {have}, need both of {pair}")
-        if have and rob.get(f"wiper {s_}") != pair:
-            fails.append(f"guard.json regress wiper {s_} lists {rob.get(f'wiper {s_}')}, need {pair}")
+    gj = json.load(open(f"{ref}/guard.json"))
+    ws = bind["wiper_scope"] = gj.get("wiper_scope")
+    wl = sorted(n for n in objs if re.search(r"(?i)headlamp.*wiper|wiper.*headlamp", n))   # not the windscreen wipers
+    if ws == "pre":
+        if wl:
+            fails.append(f"wiper_scope pre: wiper objects present {wl[:4]}")
+    elif ws == "active":
+        if wl != WIPERS:
+            fails.append(f"wiper_scope active: wiper objects {wl}, need exactly {WIPERS}")
+        for s_ in "RL":
+            pair = [f"{s_} headlamp wiper", f"{s_} headlamp wiper arm"]
+            if gj["regress"]["objects"].get(f"wiper {s_}") != pair:
+                fails.append(f"guard.json regress wiper {s_} lists {gj['regress']['objects'].get(f'wiper {s_}')}, need {pair}")
+        wj = load("wiper/wiper.json") or {}
+        pv, ctl = wj.get("provenance") or {}, wj.get("controls") or {}
+        if rc.get("wiper") != "0":
+            fails.append(f"wiper exited {rc.get('wiper')}")
+        if pv.get("blend_sha256") != sha:
+            fails.append(f"wiper receipt not made from this blend ({str(pv.get('blend_sha256'))[:12]})")
+        if pv.get("controls") is not True or pv.get("result") != "PASS":
+            fails.append(f"wiper receipt controls {pv.get('controls')}, result {pv.get('result')}")
+        if len(ctl) < 14 or not all(c.get("failed") is True for c in ctl.values()):
+            fails.append(f"wiper receipt: {len(ctl)} controls, {sum(c.get('failed') is True for c in ctl.values())} failed (need >= 14, all)")
+        bind["wiper_receipt_sha256"] = (hashlib.sha256(open(f"{out}/wiper/wiper.json", "rb").read()).hexdigest()
+                                        if os.path.exists(f"{out}/wiper/wiper.json") else None)
+    else:
+        fails.append(f"guard.json wiper_scope {ws!r}, need 'pre' or 'active'")
 head = subprocess.run(["git", "-C", ant, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
 dirty = subprocess.run(["git", "-C", ant, "status", "--porcelain", "--", "."], capture_output=True, text=True).stdout.splitlines()
 json.dump({"blend": blend, "blend_sha256": sha, "git_head": head, "dirty_paths": len(dirty), "rc": rc,

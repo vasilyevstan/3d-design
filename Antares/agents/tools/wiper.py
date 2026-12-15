@@ -45,6 +45,7 @@ b6's gap sits 0.33 over the photo's, so -0.60 stays inside the band) and -0.80 (
 (placement), the boss's vertices cast one by one on to the host as the first b5 had them (mask), and the L wiper alone
 shifted 0.30 outboard (symmetry). A control's other failing rows are printed as "also fails".
 """
+import hashlib
 import json
 import subprocess
 import sys
@@ -492,7 +493,6 @@ def main():
         if ctl:   # ruling-i4c §2: an L-only outboard shift must FAIL the symmetry row
             d2 = mirror_dev(VR, [(x, y - SYM_CTL, z) for x, y, z in VL])
             res["controls"]["L_only_p030"] = {"row": "symmetry", "failed": d2 > SYM_TOL, "notes": [f"mirror {d2:.4f}"], "also": []}
-    (out / "wiper.json").write_text(json.dumps(res, indent=1))
     for L in ("R", "L"):
         for row, r in res[L].items():
             ok &= r["ok"]
@@ -501,6 +501,10 @@ def main():
         ok &= c["failed"]
         print(f"CONTROL {op} -> {c['row']}: {'FAIL as required' if c['failed'] else 'PASSED, the gate is blind'}"
               f" {'; '.join(c['notes'])}" + (f" [also fails: {', '.join(c['also'])}]" if c.get("also") else ""))
+    # c4 Item 0: the receipt names the blend it measured (packet_check binds it to the packet's blend)
+    res["provenance"] = {"blend": str(blend), "blend_sha256": hashlib.sha256(blend.read_bytes()).hexdigest(),
+                         "controls": ctl, "result": "PASS" if ok else "FAIL"}
+    (out / "wiper.json").write_text(json.dumps(res, indent=1))
     print("RESULT:", "PASS" if ok else "FAIL")
     sys.exit(0 if ok else 1)
 
