@@ -42,3 +42,12 @@ of the matching section, with the candidate and the evidence.
 - **A boss on a curved host sits on the host's tangent plane at its centre.** Casting each vertex on to the host threw the
   lower third of the pivot ring on to the bumper's nose (15 vertices outside the mask). The tangent-plane disc seats
   0.17 deep and stays in the box (c3 Item 4, ruling-i4c §4).
+- **An admission runs on the exact base blend, over the part's full extent plus 0.5, with its sha recorded** (c4 Item 1,
+  ruling-i1). c3's room admission stopped its grid at the lens top and read its low end on c2, before the wipers. It
+  reported 3 failing land stations; c3 has 6.
+- **Cutting a hidden room by boolean: use a solver ladder with a volume check, and check the print-layer sliver rule on a
+  development build before freezing a shape** (c4 Item 1, ruling-i1-dev6; one straight prism is the R14 start point, not yet tested).
+  - EXACT with `use_self`, followed by the topology weld, left multi, collapsed and tiny faces, and plain FLOAT once
+    opened a landing. Accept the first FLOAT / weld / nudge result with 0 STL defects and a volume within 0.1 % of EXACT.
+  - Per-node seat depths along per-node normals left staircase slivers, stranded plate strips, oblique acute plate ends
+    and a lens spike. These came from the construction, so no rim repair could reach them.

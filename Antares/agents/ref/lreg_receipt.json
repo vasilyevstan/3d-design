@@ -1,0 +1,97 @@
+{
+ "blend": "Exterior-study.blend",
+ "blend_sha256": "579ddc69f0996bbb3187af5939de5330d6ab6084067bcb968d2906e08daf9300",
+ "wiper": "wiper.json of the same blend (sha checked)",
+ "camera_error_mm": 0.4,
+ "read": {
+  "R": {
+   "iou": 0.805082270470256,
+   "inner": {
+    "model_u": 2319.0,
+    "pt": [
+     -71.529,
+     8.23,
+     17.361
+    ],
+    "px_per_mm": 30.432,
+    "photo_u": 2289.0,
+    "offset_mm": 0.9858
+   },
+   "outer": {
+    "model_u": 1579.0,
+    "pt": [
+     -65.26,
+     27.509,
+     19.374
+    ],
+    "px_per_mm": 33.388,
+    "photo_u": 1625.0,
+    "offset_mm": 1.3777
+   },
+   "gap": {
+    "model_mm": 2.8408,
+    "photo_mm": 2.51,
+    "model_minus_photo": 0.3308
+   }
+  },
+  "L": {
+   "iou": 0.5926441905823349,
+   "inner": {
+    "model_u": 2751.0,
+    "pt": [
+     -69.928,
+     -7.815,
+     19.395
+    ],
+    "px_per_mm": 27.756,
+    "photo_u": 2839.0,
+    "offset_mm": 3.1705
+   },
+   "outer": {
+    "model_u": 3201.0,
+    "pt": [
+     -67.383,
+     -27.163,
+     18.653
+    ],
+    "px_per_mm": 24.921,
+    "photo_u": 3137.0,
+    "offset_mm": 2.5681
+   },
+   "gap": {
+    "model_mm": 2.6158,
+    "photo_mm": 3.26,
+    "model_minus_photo": -0.6442
+   }
+  }
+ },
+ "asymmetry_L_minus_R_mm": {
+  "inner": 2.1847,
+  "outer": 1.1904
+ },
+ "gap_asymmetry_L_minus_R_mm": -0.975,
+ "symmetric_part_mean_R_L_mm": {
+  "inner": 2.0781,
+  "outer": 1.9729
+ },
+ "beats": {
+  "inner": true,
+  "outer": true
+ },
+ "verdict": "L differs from the mirror beyond the camera error",
+ "shape_change": "none (read only, c4 ruling-i1-dev6)",
+ "controls": {
+  "shift06": {
+   "change_mm": {
+    "inner": -0.5764,
+    "outer": 0.5618
+   },
+   "ok": true
+  },
+  "verdict": {
+   "symmetric": "mirror stands",
+   "shifted_0.6": "L differs from the mirror beyond the camera error",
+   "ok": true
+  }
+ }
+}

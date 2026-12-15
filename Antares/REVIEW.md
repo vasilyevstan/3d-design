@@ -1069,3 +1069,97 @@ The owner's screenshots against c3 (glance codes and images in the c3 packet):
 | R28 close-up: rolled edge with a doubled line | owner-corner | not comparable (taken on the round-17 loft); the nearest look-alike, the rolled brow over the lamp, is still visible with its thin dark line below; the notch is gone |
 
 **Next: c4, the lamp stack (lead's binding brief).** The owner's own framing still shows the slab lamps, so c4 stays on the front: (0) the review-tool hardening above, built first; (1) make the room behind the lens to the targets in OPEN (clearance ≥ 0.75, wall ≥ 0.45, lands ≥ 0.45 at both arc ends; fallback clearance ≥ 0.65 for a 0.20 relief; otherwise R14 stays OPEN and c4 stops after item 1); (2) the reflector relief, 0.30 (fallback 0.20); (3) the wipers re-seat only as a consequence of the lens foot, with every G-wiper row and control still binding; (4) the left registration re-read in the registered frame, a shape change only if it beats ±0.40. The defender's protected list is adopted with c3 (579ddc69…) as its baseline; wheels stay frozen in c4. Roadmap after it: wheels and arches (c5), tail and rear (c6), side and panes (c7).
+
+## Step 23: round 18, candidate c4, the lamp stack (stopped in development)
+
+**Why.** The c3 validation ruled five lamp-stack items: (0) harden the review packet; (1) make room behind each headlamp lens; (2) cut the 0.30 reflector relief into that room; (3) re-seat the wipers only if the lens foot moves; (4) re-read the left lamp's registration in the registered (dv) frame, changing its shape only if the read beats the camera error of ±0.40.
+
+**What changed: no geometry.** The c4 study is the c3 blend, byte for byte (`Exterior-study.blend`, sha256 `579ddc69f0996bbb3187af5939de5330d6ab6084067bcb968d2906e08daf9300`), and every export is unchanged. The lamps still read as flat grey slabs (R14 OPEN).
+
+- **Item 0, the packet hardening (commit `b5923d5`).**
+  - `guard.json` sets an explicit wiper scope and the exact lens L witness −0.007771294762630165.
+  - `face.py` executes the no-worse-than rule.
+  - The G-wiper receipt names the blend's sha256, its controls flag and its result, and `review.sh` runs G-wiper with its controls.
+  - `packet_check.py` fails on any of these:
+    - duplicate guard keys;
+    - a protected guard ID that does not appear exactly once;
+    - a sentinel that is not exactly once at 0;
+    - a wiper set other than exactly the four headlamp-wiper objects;
+    - a receipt not bound to this blend.
+  - The c3 base packet, made at `b5923d5` with a clean tree, gives `PACKET PASS` (31 images; views rc 1 with the 6 inherited rows, face rc 1 with the 2 X_IN deferrals).
+  - `packet_check --controls` fails each of its six packet mutations on its own row, as required: wipers absent, three wipers, a duplicated guard ID, the sentinel replaced, a receipt from another blend, and a receipt without controls. Lens L photo-u at −0.00780 also fails the executed no-worse-than rule.
+- **Item 1, the room behind the lens: stopped in development, not failed at the gate.**
+  - **The ruled design (ruling-i1).**
+    - The lens back moves to at least the relief depth + 0.45 behind the lens front.
+    - The surround, nose-panel jamb landing and nose panel are pocketed to it, only inside a prism over the arc's floor and band.
+    - Rows A1–A5 cover the wall and seat, the stock behind the pocket, print-layer slivers, hidden (0 XOR at every packet camera) and topology.
+  - **Six development builds, a1–a6.** None of them was put through the formal gate.
+
+    | build | change | result |
+    |---|---|---|
+    | a1 | as ruled, base 0.75 | first build: EXACT booleans emptied the lens, surround and landing (the bevelled meshes self-intersect; fixed with `use_self`). Fixed: 61 of 3525 samples fail A1, 32 of them on a wall of 0.748 (no margin) and 29 at the top band end, where 53 room nodes were blocked by the radiator crossmember landing |
+    | a2 | base 0.80; the lens runs into the uncut next surface at the top end (contact seat); stock read as the union of the parts; cutters capped at 1.20 | 3 fail |
+    | a3 | lens-first inset 0.10 → 0.05 | 3 fail (gaps 0.032–0.046 at the contact seats) |
+    | a4 | contact overlap 0.10 | A1 and A2 0 fail; **packet FAIL on topology**: multi edges on the lens (9 against c3's 27), surround (70 / 57), panel (32 / 17) and landing (10 / 3), plus collapsed and tiny faces on the landing (EXACT with `use_self`, then the 1e-4 weld) |
+    | a5 | FLOAT booleans | the left landing opened (298 open edges) |
+    | a6 | a solver ladder: FLOAT, then FLOAT + weld, then FLOAT nudged 1e-4 + weld; each accepted only with 0 STL defects and a volume within 0.1 % of EXACT | A1 0 fail (wall margin +0.048, gap ≤ 0.004, overlap ≤ 0.105), A2 0 fail (union stock min 0.803), topology PASS, `PACKET PASS` |
+
+  - **a6 through the draft gate.**
+    - A3, the print-layer sliver rule (0.04 z slices, 0.025 px, per print colour), fails: 26 components on R and 25 on L.
+    - They fall into five classes:
+      - acute corners where the room's side walls cut the 0.45 surround plate obliquely (one component 3.04 tall);
+      - stranded plate and lens strips between the per-node seat depths;
+      - the thickened lens's bottom crescent;
+      - the contact-seat lens spike at the top end;
+      - the panel's top edge where the pocket runs out.
+    - Three bound rows fail on each side:
+      - lens deeper than 1.20 outside the contact seats: 16 of 93 samples;
+      - changed vertices outside the prism: 406 on R, including the landing re-meshed out to ρ 10.4;
+      - contact surfaces changed: 28 of 68.
+    - The defects come from how the room is built, not from its rim, so the ruled rim repair could not reach them.
+  - **Ruling (ruling-i1-dev6).** Stop. A formal run would be a known fail, and a redesign needs its own shape ruling for one small cue on a study that is not printed.
+    - The room code (`lamp_room()`, `room_boolean()`) and the draft gate (`lamp.py admission`) are not committed: their controls were never validated.
+    - They are archived with the a1–a6 receipts and rulings in the c4 scratch folder (`antares_tmp/c4/i1/archive`, outside the repository).
+- **Items 2 and 3: not started** (both need Item 1).
+- **Item 4, the left-lamp registration read (`agents/tools/lreg.py`, receipt `agents/ref/lreg_receipt.json`; read only).**
+  - **Method.** Both lamp units are re-read in the front photograph in the dv frame, on the face report's own grids. The model unit (lens, indicator, surround, top landings and wiper blade; the wiper arm and pivot are not counted) is compared with the traced lamp opening, and each end is converted to mm at its own scale. The unit IoU reproduces the face report: R 0.8051, L 0.5926.
+
+    | | inner end, model − photo | outer end, model − photo | G-wiper gap, model / photo |
+    |---|---|---|---|
+    | R (near) | +0.99 mm | +1.38 mm | 2.841 / 2.51 |
+    | L (far) | +3.17 mm | +2.57 mm | 2.616 / 3.26 |
+    | L − R | **+2.18** | **+1.19** | −0.98 |
+
+  - **Verdict.** L − R beats the camera error at both ends, mostly in the same sense: a width part of +1.69 mm per end ((2.18 + 1.19) / 2) and a shift part of 0.50 mm ((2.18 − 1.19) / 2, the model's left unit inboard of the photograph's).
+    - A real shift of the left lamp would move its two ends in opposite senses; here the same-sense part is over three times the shift part.
+    - At the left outer end the model's indicator projects on to the pavement, 2.57 mm past the photographed body edge (lead probe `antares_tmp/c4/lead_probe/lreg/lreg_ends_lead.png`, panel 4), so the far side of the front-photo registration is out by more than the camera error, and the 0.50 shift part cannot stand clear of it.
+    - Narrowing only the left lamp would build the far-side camera error into a symmetric car.
+    - So the read is recorded and no shape changes (ruling-i1-dev6). The left wiper's gap (2.616 against 3.26) stays OPEN with it.
+  - **Controls (both hold).**
+    - The left photo opening moved 0.6 mm outboard and re-read through the same masks: the inner and outer offsets change by −0.58 and +0.56.
+    - A symmetric left read gives "mirror stands", and the same read shifted 0.6 mm changes the verdict.
+  - **Near-lamp read, recorded for the next lamp candidate (a read, not a target).** On the near (R) lamp the model's black surround shows 0.99 mm past the traced opening at the inner end, where the lens itself ends 0.52 mm inside it (lead probe, lens and indicator only: inner −0.52, outer +1.38); on the black car the surround cannot be told from the body in the photograph. The indicator wraps 1.38 mm further round the outer corner. The R/L mean in the receipt (+2.08 / +1.97) contains the far-side excess and is not a target.
+
+**Correction to Step 22.** The admission behind Step 22's "three lands below 0.45 (0.294 / 0.129 / 0.108 at 67.6° / 72.6° / 73.9°); the low end now lands at ≥ 0.595" was incomplete:
+- its grid stopped at z 22.0, the lens top at |y| ≥ 12.45;
+- its low end was read on c2, before the wipers.
+
+On the c3 blend, over the part's full extent, 6 arc-end stations fail the 0.45 land: θ 332.6 at 0.212 and θ 337.6 at 0.373 (bounded by the wiper blade), and θ 62.6 at 0.356, 67.6 at 0.240, 72.6 at 0.129 and 73.9 at 0.108 (bounded by the lens top). Step 22 itself is not edited.
+
+**Validation (c4).** The lead ruled the stop and the scope of this step; no geometry changed, so there is no new likeness verdict. The c3 verdicts, remaining differences and owner-remark table stand.
+
+**OPEN after c4:**
+- **R14, the flat grey lamps.** The binding start point for any later lamp candidate:
+  - **Shape:**
+    - one straight prism along the mean lens normal over the ruled footprint;
+    - the lens filling it to a single proven depth, with no per-node or contact seats;
+    - plate ends cut perpendicular to the plate and rounded to r ≥ 0.25;
+    - top and bottom faces square to the print layers.
+  - **Order:**
+    - prove the stock at the top band end in front of the radiator crossmember landing first, then get a new A1/A2 shape ruling;
+    - dev-test the gate, every control and every positive on c3, and commit them before the first build.
+- **Left-lamp registration:** L − R +2.18 / +1.19 mm (width part +1.69 per end, shift part 0.50), with the model's far indicator projecting 2.57 mm past the photographed body edge; the far side of the front-photo registration is OPEN, not the lamp shape. The left wiper's gap 2.616 against 3.26 stays OPEN with it.
+- **The near lamp's outer-corner wrap:** the R indicator reaches 1.38 mm past the traced opening (read only; the inner end's +0.99 is the black surround).
+- Everything listed OPEN after c3, unchanged.
+
+**Next: c5, the wheels and arches**, named among the three largest remaining differences by the defender, the shape critic and the lead at the c3 validation (the challenger's outline rows excluded the wheels). Rims are Ø 12.83 against 13.9–14.3 and tyres 18.90 against 19.3–19.6, and the flat grey discs need to become open five-window alloys. After that come the tail and rear (c6) and the side and panes (c7).
