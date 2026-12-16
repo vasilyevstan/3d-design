@@ -1,0 +1,45 @@
+{
+ "view": "owner-rear-quarter-R",
+ "image": null,
+ "width": 1600,
+ "height": 1000,
+ "type": "PERSP",
+ "location": [
+  68.17209345374677,
+  70.15451988294117,
+  24.903780847044406
+ ],
+ "rotation_quat_wxyz": [
+  0.12904574468675856,
+  0.1161933104153839,
+  0.6589650089199635,
+  0.7318547857410421
+ ],
+ "lens_mm": 50.0,
+ "sensor_width_mm": 36.0,
+ "sensor_fit": "HORIZONTAL",
+ "shift_x": 0.0,
+ "shift_y": 0.0,
+ "ortho_scale": null,
+ "fit": {
+  "points_used": [],
+  "rms_px": 0.0,
+  "rms_mm": 0.0,
+  "holdout": [],
+  "status": "OWNER-VIEW",
+  "reason": "APPROXIMATE: the round-16 screenshot (R15) is not in the repository; framed from the remark text only ('the round flap on the right rear quarter, its stepped ledge and the black notch under it'); render-only evidence, never closes a remark (ruling-c6-final 1f)",
+  "framing": {
+   "target": [
+    52.8655,
+    28.1,
+    20.2
+   ],
+   "azimuth_deg": 70.0,
+   "elevation_deg": 6.0,
+   "distance_mm": 45.0,
+   "lens_mm": 50.0
+  }
+ },
+ "approximate": true,
+ "remark": "R15"
+}

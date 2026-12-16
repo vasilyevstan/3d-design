@@ -1268,4 +1268,114 @@ On the c3 blend, over the part's full extent, 6 arc-end stations fail the 0.45 l
 
 The study is now `Exterior-study.blend` sha256 `011b5410bd4bb8b7f6916083f873b4f2a287d2b5691750fefd6554c55a6f02a5`. The opening model's frozen print set (`7f24ccf`) still carries the oval badge; it stays DO NOT PRINT and is rebuilt in Phase B.
 
-**Next in c6:** Item 1 puts rear gates into service first: crease, quarter sections, lamp edges, the R17 L-gap, owner-rear cameras and a rear regress. c5 must fail each of them before any rear geometry changes. Then Items 2 and 3 (a clean quarter shoulder and a crisp crease), Item 4 (the outboard lamp edge) and Item 5 (the flap groove and the pipe end).
+**Item 1, the rear gates first (no geometry change).**
+- `agents/tools/rear.py` puts the rear rows into service before any rear geometry changes:
+  - 1a and 1b: the deck-to-tail crease;
+  - 1c: rear silhouettes;
+  - 1d: quarter sections;
+  - 1e: the R17 L-gap;
+  - 1g: a rear regress;
+  - 1h: topology and lamp seats;
+  - D-1 to D-6: the deferrals.
+- Its references are frozen in `agents/ref/`: crease traces, boxes, ID masks, deferrals and three owner cameras, each labelled approximate.
+- On B0 (Item 0's blend) every no-worse row passes against itself. Thirty-two target rows fail on purpose, and their B0 values are the "before" column below.
+- Fifty-two of 53 controls failed their own row on B0. The exception was a +0.80 shoulder inflate, which passed because B0's shoulder already sits about 2 mm off the photograph. It is retired (dispute ruling 5). In its place, a −0.80 deflation of the judged shoulder must fail, and the +0.80 inflate must lower the p95, as a direction check.
+- A row whose trace the photograph does not show (the rear-left quarter silhouette) is NOT JUDGED rather than borrowing the other side's trace.
+
+**Items 2 and 3, a clean quarter shoulder and a crisp deck-to-tail crease.** The lead ruled them one item, because the quarter shoulder cannot be cleaned without the crisp roll. In `build.py`:
+- The boot lid is one slab. Its rear edge rolls on a 0.69 radius, where c5's cushion had 2.2, and its width follows the c5 bake.
+- The rear quarter's top tape fades out over x 65–67. Its rear section is carried along the quarter's own facets into the seam at x 57.08–58.5, so the shoulder no longer steps or dents.
+- The rolled quarter loses Blender's clamp-overlap bevel. That bevel had shrunk the whole object's bevel to its tightest spot (about 0.005), so several of B0's "contacts" were artefacts.
+- Each tail-lamp lens is seated on its nearest host: the tail corner or the rolled quarter, with end caps skipped and the tail corner winning ties. The outer tiers have an explicit 0.006 radius.
+- After the bake, the lid and both rolled quarters get one shading rule on their final evaluated mesh, just before the weighted normals: an edge is sharp exactly when its dihedral is over 30° (a Geometry Nodes "Sharp over 30 degrees" step).
+
+**Development: builds T1–T10e and five dispute rulings.**
+- T1–T7: trial builds of the roll radius, tape fade and seam.
+- T8: the first full build. It passed the shoulder rows but left four collapsed triangles on the lid, a lost lamp seat and a 0.041 mm² recess beside the L-gap.
+- T9: Item 2 alone, without the crisp roll. It was rejected; the shoulder collapses (1d.i 44.9°).
+- T10, T10b: repaired the lid and both host ties.
+- T10c: passed every gate. In the live viewport it showed a bright line from shoulder to sill, because removing the quarter's bevel had also removed its hardened normals (corner normals 81° off the face). T10c was never committed.
+- T10d: T10c with sharp marks on the quarter's edges over 30°. The geometry is hash-equal to T10c on all 420 objects.
+- T10d's packet found the same fault on the lid. Its y-end faces met the underside at 90° with no bevel and no mark, so their corner normals sat 122.59° off. The live bevel had also marked its own 18–22° strip boundaries sharp. At close range this showed as a bright sliver along the lid's left shut edge and a bright wedge at its rear corner.
+- T10e: the post-bake rule above. The geometry is hash-equal to T10d on all 406 mesh objects. Only the lid's sharp set changes, from 352 edges to 460, and the sliver and wedge are gone.
+
+Two gates were added after T10c: 1h.normals (≤ 12°, with a sharp mark legal only over 30°) and 1h.shade-line (≤ 2.5 grey levels across every c6 object boundary).
+
+| Row | B0 | T10e | Rule |
+|---|---|---|---|
+| 1d.i shoulder seam, normal jump | 10.05° | **0.92°** | ≤ 2° |
+| 1d.e L-section roots at x 68 | 18 | **1** (z 30.943) | 1 |
+| 1d.f lump step at z 31 | 1.617 | **0.802** at (67, 31) | ≤ 1.25 in the tail-roll window |
+| 1d.f z 30 drop, x 58–62 | 1.824 | **0.207** | — |
+| 1d.h sections with more than one crossing | 13 | **2** (x 64–67.5) | ≤ 2 in x 64–69 |
+| 1d.d maximum slope | ∞ | **0.2537**, one rise of 0.0085 at x 65.0 | ≤ 0.28, one rise ≤ 0.01 |
+| 1d.g gap | 0.26–2.37 | 0.26–0.52 | — |
+| 1b turn width (crease) | 2.20–2.24 | **0.68–0.72** | 0.35–0.75 |
+| Crease wedge / stock behind it / shut kerf | 97.0–99.7° / ≥ 0.92 / 0.412 | 103.7–105.5° / ≥ 1.01 / 0.426 | ≥ 60° / ≥ 0.45 / ≥ B0 − 0.01 and ≥ 0.32 |
+| 1c rear shoulder p95, rear-right / rear-left | 34.0 / 24.4 px | 30.3 / 21.4 px | no worse |
+| 1c rear-right corner p95 | 39.1 px | 37.9 px | no worse |
+| D-6 lamp offset | 3.61 px | 1.72 px | ≤ 4.61 |
+| 1e L-gap: unmatched recess, both sides | 0 | 0 | 0 |
+| 1h lid writer, collapsed / tiny triangles | 12 / 2 | 0 / 0 | 0 |
+| 1h.normals, worst judged corner: lid / rolled quarters / tail corners | 7.42° / 2.37° / 0.09° | 3.12° / 9.88° / 0.09° | ≤ 12° |
+| 1h.normals, new sharp marks at ≤ 30° | — | 0 | 0 |
+| 1h.shade-line, median at the three rear cameras | 1.0 | 1.0 | ≤ 2.5 |
+| 1h lamp seats | 12 pairs | 12 pairs, ≥ 14 triangles each | every pair ≥ 12 triangles |
+
+**Packet on T10e** (rear.py, against B0, with every control): `CONTROLS: 105/105 as required`, `ROWS: PASS`, `RESULT: PASS`.
+- The evidence controls fail as required:
+  - T10c fails 1h.normals and shade-line (81.89°);
+  - T10d fails 1h.normals and sharp legality (122.59°, 21.7°);
+  - T10b fails seats;
+  - T7 fails P45 and D-6;
+  - the 0.40 tape fails 1d.c and 1d.g;
+  - c5 and B0 fail the turn width.
+- Every bounded row fails a control worse by one full residual. The side outline, for example, reads 2.811 at +0.4008 mm.
+- Three ruled controls could not fail where they were first placed. Dispute rulings 5 and 6 replaced them, with the reason recorded:
+  - the −0.60 tail-roll dent moves from x 67.5 to x 68.9 (1.327 against 1.25);
+  - the −0.20 low-window dent moves from (67, 27) to (68.9, 27) (0.518 against 0.41);
+  - the lid control clears T10e's end-to-tail marks (49.38°) instead of a B0 mark that does not exist.
+- The standard review packet (`review.sh` against the c2 guard base) reads PACKET PASS, with the same 6 inherited view rows and 2 face deferrals. The side outline is read through a one-row rebase in `ref/inherited_fails.json`, from B0's 2.40665 to T10e's 2.41032, citing dispute rulings 2 and 6.
+
+**Accepted, named and bounded, OPEN** (dispute rulings 2 and 5). Each is smaller than one camera residual, so it is not a resolvable likeness loss. A control worse by one full residual, or by the ruled offset, fails.
+
+| Row | B0 | T10e | Cap | Cause |
+|---|---|---|---|---|
+| 1b rear-left contour p95 | 74.3 px | 82.3 px | ≤ 82.5 (residual 15.93) | the crisp roll's 45° point sits 0.44–0.49 aft against the frozen tail face |
+| 1c rear-left corner p95 | 94.7 px | 100.2 px | ≤ 100.3 (residual 15.93) | Item 2 fills B0's dented shoulder, which was the R16 lump |
+| 1c rear-right quarter p95 | 8.7 px | 11.4 px | ≤ 11.4 (residual 7.39) | the tape fade's aft state |
+| D-3 side outline p95 | 2.4067 | 2.4103 | ≤ 2.4105 (about 0.07 px) | the same fill |
+| 1d.f low window (x 66–69, z ≤ 30.5) | 0.786 | 0.404 at (67, 27) | ≤ 0.41 (≤ 0.35 elsewhere) | about 1 px at the rear-left camera; better than B0 |
+| Deck forward of the roll start, two-way | 0 | 1.8e-4 | ≤ 2e-4 | the one-slab lid re-tessellates the deck (2,008 vertices against B0's 2,594, no n-gons); about 0.003 px |
+
+Three further exceptions are ruled to exact objects:
+- E7a: 1d.a R 1.26e-4 against ≤ 2e-4, on the rolled quarter's frozen section.
+- E7b: the lower optics move ≤ 0.002 at one station per side (L 0.00185 at |y| 10.75–11.0, R 1.6e-4 at 14.75) and ≤ 1e-4 elsewhere.
+- E7c: 1g.xor single-pixel ID flips at named pairs only (2, 1, 1, 4, 3 and 0 px on the six cameras).
+
+**What it looks like.** The B0 / T10e pairs at the same cameras, crop and shading:
+
+![B0 (left) and c6 T10e (right) at the rear-left photograph's camera, with the changed pixels](views/Closed-c6-rear-left.png)
+
+![B0 (left) and c6 T10e (right) at the rear-right photograph's camera, with the changed pixels](views/Closed-c6-rear-right.png)
+
+![B0 (left) and c6 T10e (right): the left rear quarter beside the tail lamp](views/Closed-c6-rear-quarter.png)
+
+- At whole-car distance, B0's lumpy pale blotch on the left rear quarter beside the tail lamp is gone. This is the clear visible change.
+- At the rear-right camera, the smaller dent on the right quarter beside the lamp is smoothed, and the deck-to-tail edge reads crisper. This is visible but subtle.
+- The changed pixels are 3.91 % at the rear-left camera, 2.09 % at rear-right and 4.51 % at the owner's rear-quarter camera.
+- The fine seam line at the shoulder is in B0 too; it is not new.
+- The other row changes are smaller than one camera residual and do not show at whole-car distance.
+
+The study is now `Exterior-study.blend` sha256 `feaca714920e8d592573dbaa76abcc9f4e481b3f6af7d5c9435fa0c3ebc91c53`.
+
+**OPEN after c6:**
+- The six bounded rows above, to be re-judged after the c7 camera audit.
+- The lid's underside and end-face corners lie in the boot-shut gap and are not judged by 1h.normals. They read 51.3° / 52.8° on B0 and 35.7° / 57.7° on T10e, against the 12° cap that applies to judged faces. They are not visible, and shade-line passes. This is open for the print (Phase B) admission.
+- Deck-forward records two grazing rays at (63.892, ±22, 31.718), a mirror pair on the y ±22 section edge, which hit T10e only. They are recorded, not judged, only while there are at most two, both within 0.05 of a section edge, and the kerf and shut rows pass. Any other excluded ray fails the row.
+- The rear errors stay 3–4.6 mm: crease position (1b), tail corners and shoulder. They depend on the rear-right photograph's registration, which reads every rear feature 30–49 px low.
+- Item 4 (the outboard lamp edge, side return 87 against 74 px) is deferred into c8.
+- Item 5 (pipe land and flap groove, under 1 mm) is deferred to the print admission.
+- **DO NOT PRINT** stands.
+
+**Next: c7.** First a camera registration audit, measurement only, bound to independent witnesses (wheel centres, the side hardpoints and x ±75.000), never to the plate pose. Then O1: the rear axle, 1.79 mm aft of the factory position.

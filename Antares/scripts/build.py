@@ -836,18 +836,23 @@ def rx(y):
 def rxz(y,z): return rx(y)-LD(z)   # tail panel: upright through the lamps, leaning forward into the roll above them
 # Owner's car: the boot's trailing edge and the tail corners' tops roll over, and the lamps start right under the roll.
 # Lid skin, lid tail panel, rear deck and tail corners all follow this one arc, so the shut lines show no step.
-RR=2.2   # the roll's radius: the photographed tail edge rolls over about 3 mm (round 15; rounds 12-14 tried 2.0, 1.6 and 1.2); it starts above the lamps' top
+RR=.69   # c6 Item 3: the roll's radius, 0.704 finished: both rear photographs show a crisp crease between deck and tail face (c5's 2.2 read as a cushion, R17/R26)
 def rz0(y): return boot_top(rxz(y,30.5)-.6,y)   # height of the tail's top edge (30.7-31.3)
-def rzc(y): return rz0(y)-RR                     # roll centre and lower tangent: clear of the lamps' top at LZ[3]
+# c6 D4: the crisp roll keeps c5's crease height, its 45-degree point (P45). Round 0.69 from c5's top edge it stood 0.26
+# (centre) to 0.36 (lid corner) finished above c5's as measured on c5's faceted lid, so the deck's trailing top sags by
+# rhp aft of c5's roll start (rxc5) and the roll is built under the sagged line; the deck ahead of rxc5 does not move.
+def rhp(y): return .257+.0045*min(abs(y),LID_END)
+def rzc(y): return rz0(y)-rhp(y)-RR              # roll centre and lower tangent: clear of the lamps' top at LZ[3]
 def rxc(y): return rxz(y,rzc(y))-RR              # roll centre x = upper tangent
-def rdrop(x,y):   # top surfaces curve down on to the roll ...
-    d=x-rxc(y); return RR-sqrt(max(0,RR*RR-d*d)) if d>0 else 0
+def rsag(x,y):    # the sag: ease5 from c5's roll start to this roll's upper tangent, so the roll meets a deck of the old slope
+    a=rxc5(y); return rhp(y)*ease5((x-a)/(rxc(y)-a))
+def rdrop(x,y):   # top surfaces sag and curve down on to the roll ...
+    d=x-rxc(y); return rsag(x,y)+(RR-sqrt(max(0,RR*RR-d*d)) if d>0 else 0)
 def rpull(y,z):   # ... and the tail faces curve forward under it
     e=z-rzc(y); return RR-sqrt(max(0,RR*RR-e*e)) if e>0 else 0
-def rzs(y,lo,hi,m=10):   # z samples: the leaning face, then evenly round the roll up to `hi`
-    zc=rzc(y); pe=math.asin(max(0,min(1,(hi-zc)/RR))); return seq(min(lo,zc-.05),zc,4)+[zc+RR*sin(pe*k/m) for k in range(1,m+1)]
-def rxs(y,xe,m=7):      # x samples round the roll from its upper tangent to `xe`; at least .12 apart, the lid skin's bevel radius (five of them were .115 apart at RR 1.2)
-    pe=math.asin(max(0,min(1,(xe-rxc(y))/RR))); return [rxc(y)+RR*sin(pe*k/m) for k in range(1,m+1)]
+RR_C5=2.2   # c5's roll radius: the lid keeps c5's deck and face samples outside the new corner (see "Boot lid")
+def rzc5(y): return rz0(y)-RR_C5
+def rxc5(y): return rxz(y,rzc5(y))-RR_C5
 SIDES=((-1,"L"),(1,"R"))
 
 # ---------------------------------------------------------------- B. fixed body sides, sills and posts
@@ -1436,39 +1441,6 @@ slab("Radiator crossmember landing",[[(xc(y,d(y)),y,land(xc(y,d(y)),y)+.62*BAF(y
      [[(xc(y,d(y)),y,17.5) for y in ys] for d in (lambda y:0,lambda y:.6,lambda y:1.2,lambda y:1.35+.55*BAF(y))],"fixed","black",.08)
 xs=seq(-54,-39,8); ys=seq(-3.5,3.5,5)
 slab("Intake plenum landing",[[(x,y,land(x,y)) for y in ys] for x in xs],[[(x,y,19.8) for y in ys] for x in xs],"fixed","silver",.25)
-# Boot lid
-top,base=[],[]
-for j in range(25):     # edge rows at the lid edge, 23 inner rows across the rail outer edges
-    e=j in (0,24); u=(-1 if j==0 else 1) if e else -1+2*(j-1)/22
-    yf=(lambda x,u=u:u*lid_hw(x)) if e else (lambda x,u=u:u*lid_rs(x))
-    ye=yf(80); row=[(x,yf(x),boot_top(x,yf(x))) for x in jx(50.4,rxc(ye),8,16)+rxs(ye,rxz(ye,30.5)-.6)[:-4]]   # X1: the tail panel's arc carries the last four samples (they folded down 30 degrees off its tangent)
-    top.append([(x,y,z-rdrop(x,y)) for x,y,z in row])
-    base.append([(b,yf(b),boot_top(b,yf(b))-rdrop(x,yf(x))-1-.2*ease((x-51.15)/3)) for x,_,_ in row
-                 for b in [x+.75*(1-ease((x-50.4)/2))]])
-slab("Boot lid skin",top,base,"boot","green",.12)
-# The outer lid edge turns inward at the TOP of the lamps, not on the deck roll.
-def lid_face(name,ys,foot):
-    top,base=[],[]
-    for y in ys:
-        f=foot(y) if callable(foot) else foot
-        xe=rxz(y,30.5)-.6; x3=rxs(y,xe)[-5]
-        zs=rzs(y,f,boot_top(x3,y)-rdrop(x3,y))   # X1: up to the skin's last sample, so the two meet on one arc
-        def fx(z,y=y):
-            # X1: on the roll the face is the skin's own surface z = boot_top - rdrop, solved for x, so the two solids meet
-            # tangent on one surface (the old circle about rzc stood up to 0.035 proud of it and left a 23 degree facet)
-            g=lambda x: boot_top(x,y)-rdrop(x,y)
-            lo,hi=rxc(y),rxc(y)+RR
-            if z<=rzc(y) or z<g(hi): return rxz(y,min(z,rzc(y)))-rpull(y,z)
-            if z>=g(lo): return lo
-            for _ in range(40):
-                m=(lo+hi)/2
-                if g(m)>z: lo=m
-                else: hi=m
-            return (lo+hi)/2
-        # R3: the foot is chamfered 45 degrees, inner side higher, so the lid prints without a flat overhang at its shut line
-        zt=zs[-1]; zb=lambda z: z if z>=f+3.0 else f+1.25+(z-f)*(3.0-1.25)/3.0
-        top.append([(fx(z),y,z) for z in zs]); base.append([(fx(zb(z))-1.2,y,zb(z)) for z in zs])
-    slab(name,top,base,"boot","green",.12)
 # One lid face from corner to corner. Between the outer lamp units (|y| < LS) it runs down to the bumper; outboard of them
 # only a foot above the lamps remains, so the lid wraps the unit's top corner as the photographed lid does and the lid
 # and body part at the unit's inner end, never through a lamp. The 0.15 between the last two columns slants the lid's edge by 1 degree.
@@ -1478,19 +1450,83 @@ LID_FOOT=19.36/1.02002   # R3: the lid's foot, level with the lamps' foot
 LS_FIXED=18.05   # R5: 0.40 finished running gap beyond the lid's edge
 #  # the outer unit starts .55 beyond the lid's edge at the foot and .41 at the top of its 1 degree lean
 IZ=(LZ[0],LZ[0]+2.0,23.6,26.5/1.02002)   # R5: the inner red's top at 26.5 finished   # the inner unit's two red bands: flush with the lamp foot, and .7 below its top (straight rear photograph)
-lid_face("Boot lid tail panel",[-LID_END,-LID_END+.8,-LS-.15]+seq(-LS,LS,19)+[LS+.15,LID_END-.8,LID_END],
+# c6 Item 3: the boot lid is ONE slab from its front edge over the deck, round the tail roll and down the tail face (the
+# skin and tail panel were two slabs fused by a boolean, which left a 0.03 notch at their shared station). Each of its
+# 25 rows runs deck -> face:
+#   A  c5's deck samples, to c5's roll's upper tangent (rxc5), with c5's base: unchanged;
+#   B  the corner: LID_SAG_N deck samples over the sag (rsag) on to this roll's upper tangent, the roll (LID_ROLL_N steps on the deck side by x,
+#      LID_ROLL_N-1 on the face side by z, about 0.045 apart), and 3 face samples down to c5's lower tangent (rzc5);
+#   C  c5's face samples below rzc5, with c5's base: unchanged, so the lamp hosts do not move.
+# In B the base is a quarter ellipse from A's last base point to C's first: the 1.2 stock round a 0.69 roll would fold
+# as a normal offset. The inner rows move from
+# the deck's rail-edge spacing to the face's column spacing over B's deck samples; the edge rows keep lid_hw.
+LID_ROLL_N,LID_SAG_N=12,10
+def lid_fx(z,y):
+    # X1: on the roll the face is the skin's own surface z = boot_top - rdrop, solved for x; below it the leaning face
+    g=lambda x: boot_top(x,y)-rdrop(x,y)
+    lo,hi=rxc(y),rxc(y)+RR
+    if z<=rzc(y) or z<g(hi): return rxz(y,min(z,rzc(y)))-rpull(y,z)
+    if z>=g(lo): return lo
+    for _ in range(40):
+        m=(lo+hi)/2
+        if g(m)>z: lo=m
+        else: hi=m
+    return (lo+hi)/2
+def boot_lid(name,ys,foot):
+    top,base=[],[]
+    for j in range(25):     # edge rows at the lid edge, 23 inner rows across the rail outer edges (on the deck)
+        e=j in (0,24); u=(-1 if j==0 else 1) if e else -1+2*(j-1)/22
+        yf=(lambda x,u=u:u*lid_hw(x)) if e else (lambda x,u=u:u*lid_rs(x))
+        yc=ys[j]; f=foot(yc); ye=yf(80)
+        # A: the deck
+        T=[];Bs=[]
+        for x in jx(50.4,rxc5(ye),8,16):
+            y=yf(x); T.append((x,y,boot_top(x,y)-rdrop(x,y)))
+            bx=x+.75*(1-ease((x-50.4)/2)); Bs.append((bx,yf(bx),boot_top(bx,yf(bx))-rdrop(x,y)-1-.2*ease((x-51.15)/3)))
+        x0,y0=T[-1][0],T[-1][1]
+        # B: the corner
+        TB=[]
+        for i in range(1,LID_SAG_N+1):
+            x=x0+(rxc(yc)-x0)*i/LID_SAG_N; y=yf(x) if e else y0+(yc-y0)*ease(i/LID_SAG_N)
+            TB.append((x,y,boot_top(x,y)-rdrop(x,y)))
+        for k in range(1,LID_ROLL_N+1):
+            x=rxc(yc)+RR*sin(pi/4*k/LID_ROLL_N); TB.append((x,yc,boot_top(x,yc)-rdrop(x,yc)))
+        zt=TB[-1][2]; zc=rzc(yc); pe=math.asin(max(0,min(1,(zt-zc)/RR)))
+        for k in range(1,LID_ROLL_N):
+            z=zc+RR*sin(pe*(LID_ROLL_N-k)/LID_ROLL_N); TB.append((lid_fx(z,yc),yc,z))
+        for i in (0,1,2):
+            z=zc-(zc-rzc5(yc))*i/3; TB.append((lid_fx(z,yc),yc,z))
+        # C: the face; R3: the foot is chamfered 45 degrees, inner side higher, so the lid prints without a flat overhang
+        zb=lambda z: z if z>=f+3.0 else f+1.25+(z-f)*(3.0-1.25)/3.0
+        zs=list(reversed(seq(min(f,rzc5(yc)-.05),rzc5(yc),4)))
+        TC=[(lid_fx(z,yc),yc,z) for z in zs]; BC=[(lid_fx(zb(z),yc)-1.2,yc,zb(z)) for z in zs]
+        # B's base: a quarter ellipse from A's last base to C's first, spaced as the skin above it
+        a0,c0=Bs[-1],BC[0]; P=[T[-1]]+TB+[TC[0]]
+        L=[0.0]
+        for p_,q_ in zip(P,P[1:]): L.append(L[-1]+math.dist(p_,q_))
+        BB=[]
+        for (x,y,z),l in zip(TB,L[1:-1]):
+            w=pi/2*l/L[-1]; BB.append((a0[0]+(c0[0]-a0[0])*sin(w),y,c0[2]+(a0[2]-c0[2])*cos(w)))
+        top.append(T+TB+TC); base.append(Bs+BB+BC)
+    o=slab(name,top,base,"boot","green",.12)
+    # B0's tool radius reached only the deck (A): it came from the old skin, and the fused part's own bevel was clamped by
+    # the boolean's slivers to under 0.002. Bevel weights keep the deck's: A's edges over 30 degrees, none on the corner or face.
+    m=len(top[0]); nm=len(top)*m; bm=bmesh.new(); bm.from_mesh(o.data)
+    bw=bm.edges.layers.float.get("bevel_weight_edge") or bm.edges.layers.float.new("bevel_weight_edge")
+    # (not on the underside at A's last column: B's first base sample can lie 0.06 behind it, inside the 0.12 radius, and the
+    # clamped bevel then ends 5e-5 from it, a collapsed triangle)
+    for e in bm.edges:
+        if all((v.index%nm)%m<len(T) for v in e.verts) and e.is_manifold and e.calc_face_angle(0)>math.radians(30) and \
+                not any(v.index>=nm and (v.index%nm)%m==len(T)-1 for v in e.verts): e[bw]=1.0
+    # C's rows run down the face here but ran up it in c5's tail panel: each C quad starts one corner on, so it splits on
+    # c5's diagonal and the lamps hosted on the face (non-planar near the outer units) stay where they were
+    c0=len(T)+len(TB)
+    for f in [f for f in bm.faces if all((v.index%nm)%m>=c0 for v in f.verts)]:
+        vs=[l.vert for l in f.loops]; mi,sm=f.material_index,f.smooth; bm.faces.remove(f)
+        nf=bm.faces.new(vs[1:]+vs[:1]); nf.material_index,nf.smooth=mi,sm
+    bm.to_mesh(o.data); bm.free(); o.modifiers["Tool radius"].limit_method="WEIGHT"
+boot_lid("Boot lid tail panel",[-LID_END,-LID_END+.8,-LS-.15]+seq(-LS,LS,19)+[LS+.15,LID_END-.8,LID_END],
          lambda y: LID_FOOT if abs(y)<=LS+.01 else LZ[3]+.45)
-# X1: the skin and the tail panel are one solid, so their shared row is a smooth surface, not two bevelled edges (23 degree facet)
-def fuse_into(keep,other):
-    k=bpy.data.objects[keep]; o=bpy.data.objects[other]
-    m=k.modifiers.new("Fuse "+other,"BOOLEAN"); m.operation="UNION"; m.solver="EXACT"; m.object=o
-    with bpy.context.temp_override(object=k,active_object=k):
-        bpy.ops.object.modifier_move_to_index(modifier=m.name,index=0)
-        bpy.ops.object.modifier_apply(modifier=m.name)
-    for g in groups.values(): g[:]=[it for it in g if it[0] is not o]
-    me=o.data; bpy.data.objects.remove(o,do_unlink=True); bpy.data.meshes.remove(me)
-    bm=bmesh.new(); bm.from_mesh(k.data); bmesh.ops.dissolve_degenerate(bm,dist=.003,edges=bm.edges); bm.to_mesh(k.data); bm.free()
-fuse_into("Boot lid tail panel","Boot lid skin")
 # R3: under the lid a painted fixed strip closes the old open slot above the bumper; the lid's foot stands 0.40 above it,
 # level with the lamps' foot, and a dark web 1.6 behind the face (0.40 behind the lid and its lamps) backs the running gap.
 band("Tail shut strip",[(rx(y),y) for y in seq(0,LS_FIXED,24)],RB_TOP-.6,LID_FOOT-.40/1.02002,1.7,"fixed","green",C=(40,0),lean=LD,zl=18,sub=2)
@@ -1533,7 +1569,49 @@ for s,L in SIDES:
              list(reversed(arc_plan(TXF,TYS,TR,(15,30,45,60,75,90))))+[(rx(LID_END+.54),LID_END+.54)]   # the last station stands .12 outboard of the deck strip's inner edge, so the strip keeps width and its 0.42 from the lid
     top,base=[],[]
     # R2: the shoulder tapers in above the lamps (photographed rear view); zero with zero slope at the shared x 57.5 section.
-    TAPE=[(25.98,0.0),(26.47,.255),(27.45,.627),(28.431,1.284),(29.411,1.951),(29.901,2.059),(30.392,1.971),(30.882,1.51),(31.568,.98),(32.352,.588)]
+    TAPE_K,TPW_L=.25,12.5   # c6 Item 2 trial 1: the taper x0.25, its fade lengthened to x 57.5-70.0 (the pinch and its 1.82 inward step go)
+    TAPE=[(z,v*TAPE_K) for z,v in [(25.98,0.0),(26.47,.255),(27.45,.627),(28.431,1.284),(29.411,1.951),(29.901,2.059),(30.392,1.971),(30.882,1.51),(31.568,.98),(32.352,.588)]]
+    # c6 D3: the taper fades out aft (ease5) between these finished x, so its bell no longer kinks the sections into the corner
+    TAPE_FADE=[(f+1.5017904)/1.0200238726 for f in (65.0,67.0)]
+    # c6 D4: the tail-top roll sits under the lid's sagged line (rhp) aft of the 1d sections (from design x 69.6), as the lid does
+    HQ_X=(69.6,71.2)
+    # c6 D2: the first columns lie on the frozen rear quarter's last section, its corners on its breakpoints, and ease5 back to
+    # their own section by finished x 58.5, so the two sheets' facets meet at x 57.15 (the coarse section kinks 15 degrees at z 30.9)
+    SEAM_X0,SEAM_X1=[(f+1.5017904)/1.0200238726 for f in (57.08,58.5)]
+    me_=bpy.data.objects[L+" rear quarter"].data; xm_=max(v.co.x for v in me_.vertices); rqs={}; nb_={}
+    for e in me_.edges:   # each terminal vertex's edge forward, so the section is carried on along the quarter's own facets
+        a_,b_=(me_.vertices[i].co for i in e.vertices)
+        for p_,q_ in ((a_,b_),(b_,a_)):
+            if p_.x>xm_-1e-5 and q_.x<xm_-1e-3 and abs(q_.y)>abs(p_.y)-.5:
+                d_=p_.x-q_.x; nb_.setdefault(round(p_.z,6),[]).append(((p_.z-q_.z)/d_,(abs(p_.y)-abs(q_.y))/d_,d_))
+    for v in me_.vertices:
+        if v.co.x>xm_-1e-5:
+            k_=round(v.co.z,6)
+            if abs(v.co.y)>rqs.get(k_,(0,))[0]: rqs[k_]=(abs(v.co.y),)+min(nb_.get(k_,[(0.0,0.0,1.0)]),key=lambda t:t[2])[:2]
+    rqs=sorted(rqs.items()); rq_z=[a for a,_ in rqs]; rq_y=[b[0] for _,b in rqs]; rq_s=[b[1:] for _,b in rqs]
+    def rq_at(x):   # the quarter's last section carried aft to x along its facets (linear, as the facets are flat)
+        d=x-xm_; return [(z+sz*d,yy+sy*d) for z,yy,(sz,sy) in zip(rq_z,rq_y,rq_s)]
+    def lin(z,pts):
+        if z<=pts[0][0]: return pts[0][1]
+        for (a,u),(b,v) in zip(pts,pts[1:]):
+            if z<=b: return u+(v-u)*(z-a)/(b-a)
+        return pts[-1][1]
+    def seam_match(tc,x,nx,ny,y,w):
+        pts=rq_at(tc[2][0]); bz=[a for a,_ in pts]
+        ks=[k for k in range(2,35) if bz[0]<=tc[k][2]<=bz[-1]]; zo={k:tc[k][2] for k in ks}; zt=dict(zo); last=-1
+        for b in bz:   # each breakpoint takes the nearest later sample, if it moves under half a pitch (so the order holds)
+            c=[k for k in ks if k>last]
+            if not c: break
+            k=min(c,key=lambda k:abs(zo[k]-b)); p=min(abs(zo[k]-zo.get(k-1,-9)),abs(zo.get(k+1,99)-zo[k]))
+            if abs(zo[k]-b)<.5*p: zt[k]=b; last=k
+        out=list(tc)
+        for k in ks:
+            xk=tc[k][0]
+            for _ in range(2):   # the sample's own x (it sits nx*q forward of the station), so the carried plane is exact there
+                yt=lin(zt[k],rq_at(xk)); yy=yt+(abs(tc[k][1])-yt)*w; q=(y-yy)/ny; xk=x-nx*q
+            out[k]=(xk,s*yy,zt[k]+(zo[k]-zt[k])*w)
+        return out
+    QRB=2.2; ymaxb={}   # c6 Item 3: the inner surface's roll radius and its own R1 ratchet
     ymax={}   # R1: per row, the widest |y| met so far aft of x 60, so the side never bulges outward towards the tail
     for t in seq(0,len(stations)-1,97):
         P=path(stations,t); x,y=P; direction=(path(stations,min(t+.01,len(stations)-1))-path(stations,max(0,t-.01))).normalized()
@@ -1541,39 +1619,49 @@ for s,L in SIDES:
         d=math.hypot(nx,ny); nx/=d; ny/=d
         if x>=TCX:   # the corner is an exact arc and the face is flat; the spline's slanted end tangent tipped the last roll .3 inboard, to .14 from the lid
             ang=math.atan2(max(0,y-TCY),x-TCX); nx,ny=cos(ang),sin(ang)
-        side_w=1-ease((x-61+TSH)/9)
-        edge_h=(ZB(x)+.35)*side_w+rz0(y)*(1-side_w)
-        h=shoulder_h(x)*side_w+RR*(1-side_w)
-        rad=1.86*side_w+RR*(1-side_w)
-        z0=edge_h-h
-        def inset(z):
-            return (W(x)-Y(x,min(z,z0)))*side_w+LD(z)*(1-side_w)
-        TPW=ease5((x-57.5)/6.4)*ease((abs(ny)-.2)/.6)*ease((y-LID_END-.42)/2.5)   # fades out before the lid's corner so the roll keeps 0.40 from it
-        def tape(z): return TPW*curve(z,TAPE)
-        tc,bc=[],[]
-        def put(xx,yy,z,bx,by,bz):
-            tc.append((xx,s*yy,z)); bc.append((bx,s*by,bz))
-        def clamp(k,q):   # R1: hold |y| at or below the widest value met further forward (from x 60, side stations only)
-            yy=y-ny*q
-            if x>=60 and ny>.3 and k in ymax and yy>ymax[k]: q+=(yy-ymax[k])/ny
-            if x>=59.5 and ny>.3: ymax[k]=min(ymax.get(k,9e9),y-ny*q)
-            return q
-        k=0
-        # R3: the skin's foot turns in 0.50 and drops behind the bumper cover's top, so the groove above the cover is backed
-        q0=clamp(k,inset(QF)+tape(QF))+.5; k+=1; put(x-nx*q0,y-ny*q0,RB_TOP-.25,x-nx*(q0+.85),y-ny*(q0+.85),RB_TOP-.25)
-        q0-=.0; k+=1; put(x-nx*q0,y-ny*q0,QF-.03,x-nx*(q0+.85),y-ny*(q0+.85),QF-.03)
-        for z in seq(QF,z0,14)[:-1]:
-            q=clamp(k,inset(z)+tape(z)); k+=1; put(x-nx*q,y-ny*q,z,x-nx*(q+1.25),y-ny*(q+1.25),z)
-        for a in seq(0,pi/2,20):
-            z=z0+h*sin(a); q=clamp(k,inset(z0)+rad*(1-cos(a))+tape(z)); k+=1
-            xx,yy=x-nx*q,y-ny*q
-            put(xx,yy,z,xx-1.15*nx*cos(a),yy-1.15*ny*cos(a),z-1.15*sin(a))
-        inner=lid_hw(xx+JD)+.42
-        for f in seq(0,1,9)[1:]:
-            by=yy+(inner-yy)*f; bz=edge_h+(boot_top(xx,by)-edge_h)*f
-            put(xx,by,bz,xx,by,bz-1.15)
+        # c6 Item 3: the skin is built round the roll radius RR; its inner surface is the same column built round QRB (c5's 2.2),
+        # whose offset stays clear of the corner (1.15 stock round a 0.69 roll turned the normal offset inside out, a 180 degree
+        # fold). Both share the flat side and top lines, so the crisper skin lies outside the softer one and the stock only grows.
+        def col(Rq,ymax):
+            side_w=1-ease((x-61+TSH)/9)
+            edge_h=(ZB(x)+.35)*side_w+(rz0(y)-rhp(y)*ease5((x-HQ_X[0])/(HQ_X[1]-HQ_X[0])))*(1-side_w)
+            h=shoulder_h(x)*side_w+Rq*(1-side_w)
+            rad=1.86*side_w+Rq*(1-side_w)
+            z0=edge_h-h
+            def inset(z):
+                return (W(x)-Y(x,min(z,z0)))*side_w+LD(z)*(1-side_w)
+            TPW=ease5((x-57.5)/TPW_L)*ease((abs(ny)-.2)/.6)*ease((y-LID_END-.42)/2.5)*(1-ease5((x-TAPE_FADE[0])/(TAPE_FADE[1]-TAPE_FADE[0])))   # fades out before the lid's corner so the roll keeps 0.40 from it
+            def tape(z): return TPW*curve(z,TAPE)
+            tc,bc=[],[]
+            def put(xx,yy,z,bx,by,bz):
+                tc.append((xx,s*yy,z)); bc.append((bx,s*by,bz))
+            def clamp(k,q):   # R1: hold |y| at or below the widest value met further forward (from x 60, side stations only)
+                yy=y-ny*q
+                if x>=60 and ny>.3 and k in ymax and yy>ymax[k]: q+=(yy-ymax[k])/ny
+                if x>=59.5 and ny>.3: ymax[k]=min(ymax.get(k,9e9),y-ny*q)
+                return q
+            k=0
+            # R3: the skin's foot turns in 0.50 and drops behind the bumper cover's top, so the groove above the cover is backed
+            q0=clamp(k,inset(QF)+tape(QF))+.5; k+=1; put(x-nx*q0,y-ny*q0,RB_TOP-.25,x-nx*(q0+.85),y-ny*(q0+.85),RB_TOP-.25)
+            q0-=.0; k+=1; put(x-nx*q0,y-ny*q0,QF-.03,x-nx*(q0+.85),y-ny*(q0+.85),QF-.03)
+            for z in seq(QF,z0,14)[:-1]:
+                q=clamp(k,inset(z)+tape(z)); k+=1; put(x-nx*q,y-ny*q,z,x-nx*(q+1.25),y-ny*(q+1.25),z)
+            for a in seq(0,pi/2,20):
+                z=z0+h*sin(a); q=clamp(k,inset(z0)+rad*(1-cos(a))+tape(z)); k+=1
+                xx,yy=x-nx*q,y-ny*q
+                put(xx,yy,z,xx-1.15*nx*cos(a),yy-1.15*ny*cos(a),z-1.15*sin(a))
+            inner=lid_hw(xx+JD)+.42
+            for f in seq(0,1,9)[1:]:
+                by=yy+(inner-yy)*f; bz=edge_h+(boot_top(xx,by)-rdrop(xx,by)-edge_h)*f
+                put(xx,by,bz,xx,by,bz-1.15)
+            return tc,bc
+        tc,_=col(RR,ymax); _,bc=col(QRB,ymaxb)
+        w_=ease5((x-SEAM_X0)/(SEAM_X1-SEAM_X0))
+        if w_<1: tc=seam_match(tc,x,nx,ny,y,w_)
         top.append(tc); base.append(bc)
-    weld_slivers(slab(L+" rolled rear quarter",top,base,"fixed","green",.06),.004)   # the tight plan-corner roll pinches its skin into ~2 micron slivers
+    q_=weld_slivers(slab(L+" rolled rear quarter",top,base,"fixed","green",.06),.004)   # the tight plan-corner roll pinches its skin into ~2 micron slivers
+    q_.modifiers.remove(q_.modifiers["Tool radius"])   # c6 Item 3: B0's 0.06 tool radius here was clamped to nothing (its evaluated mesh had fewer triangles than its raw one); keep that
+    # (its hardened normals went with it: the post-bake sharp pass below shades its edges over 30 degrees sharp)
 
 
 # Seat the coloured tiers on the actual exterior of their moving/fixed parent.
@@ -1610,9 +1698,22 @@ def closed_lamp_station(l,total,z,raw):
     arc=l-flat-dl*u
     a=min(pi/2,arc/TR); run=max(0.,arc-pi*TR/2)
     return TCX+TR*cos(a)-run,TCY+TR*sin(a),cos(a),sin(a),True
+# c6 T10: the two hosts are kept apart and chosen by one rule on both sides (see host_nearest): in one tree the nearest
+# point at the arc's start (y 22.7) fell on the rolled quarter's end cap on one side and its face on the other
+def host_nearest(hosts,nominal,nx,ny,s):
+    pn=Vector((nx,s*ny,0)); best=None
+    for h in hosts:   # the tail corner first: it keeps a tie within 1e-4
+        p_,n_,i_,d_=h.find_nearest(nominal)
+        if p_ is None: continue
+        if abs(n_.z)<.7 and abs(Vector((n_.x,n_.y,0)).normalized().dot(pn))<.3: continue   # an end cap across the plan
+        if best is None or d_<best[3]-1e-4: best=(p_,n_,h,d_)
+    if best is None:
+        best=min(((h,)+tuple(h.find_nearest(nominal)) for h in hosts),key=lambda t:t[4] if t[1] is not None else 9e9)
+        best=(best[1],best[2],best[0],best[4])
+    return best
 for s,L in SIDES:
-    lamp_hosts[(s,L)]=surface_tree(bpy.data.objects[L+" tail corner under lid"],
-                                   bpy.data.objects[L+" rolled rear quarter"])
+    lamp_hosts[(s,L)]=(surface_tree(bpy.data.objects[L+" tail corner under lid"]),
+                       surface_tree(bpy.data.objects[L+" rolled rear quarter"]))
 for s,L in SIDES:
     for group,near,far,host_key,tiers in (
             # inner unit on the lid: two red bands on the black panel, raised .12 so they stand clear of the panel's own .12
@@ -1637,7 +1738,8 @@ for s,L in SIDES:
                     u=(z-LZ[0])/(LZ[3]-LZ[0])
                     p=.21+.13*4*u*(1-u)-LD(z)
                     nominal=Vector((px+nx*p,s*(y+ny*p),z))
-                    point,normal,_,_=tree.find_nearest(nominal)
+                    if group=="boot": host=tree; point,normal,_,_=tree.find_nearest(nominal)
+                    else: point,normal,host,_=host_nearest(tree,nominal,nx,ny,s)
                     if point is None:
                         raise RuntimeError(f"No parent surface under {L} {name} at y={s*y:.3f}, z={z:.3f}")
                     if normal.dot(Vector((1,s,0)))<0: normal=-normal
@@ -1650,7 +1752,7 @@ for s,L in SIDES:
                     y_point=s*y if j==0 or (group=="boot" and j==len(plan)-1) else point.y
                     top_point=Vector((point.x+section_normal.x*.08,y_point+section_normal.y*.08,
                                       point.z+section_normal.z*.08))
-                    seat_error=tree.find_nearest(top_point)[3]
+                    seat_error=host.find_nearest(top_point)[3]
                     max_seat_error=max(max_seat_error,seat_error)
                     if seat_error>.20:
                         raise RuntimeError(f"{L} {group} {name} misses its parent by {seat_error:.3f} mm")
@@ -1663,7 +1765,9 @@ for s,L in SIDES:
                     floor=bc[k-1][2]+.6*(tc[k][2]-tc[k-1][2])
                     if bc[k][2]<floor: bc[k]=(bc[k][0],bc[k][1],floor)
                 top.append(tc);base.append(bc)
-            weld_slivers(slab(L+" "+name,top,base,group,c,.07))
+            # c6 T10c: the outer tiers' radius is the 0.006 c5 realised (its 0.07 was clamped to its tightest spot, which moved
+            # with every host change), so each bevel stays inside the 0.002 seat on its neighbours and its host's end cap
+            weld_slivers(slab(L+" "+name,top,base,group,c,.006 if group=="fixed" else .07))
         print(f"LAMP SEAT {L} {group}: profile shift {max_offset:.3f} mm, seat error {max_seat_error:.3f} mm")
 
 prism("Parcel shelf",[(30.5,28.3),(45.9,28.3),(46.7,25.8),(48.3,25.8),(48.3,27.0),
@@ -2873,6 +2977,24 @@ def c5_post_bake(T):
         assert [m.name for m in gl.data.materials]==[m.name for m in tw.data.materials] and {p.material_index for p in gl.data.polygons}=={0}
         print(f"c5 post-bake: {tw.name} clamped at |y| {yc:.4f}; {gl.name} floored, modifiers {[m.name for m in gl.modifiers]}")
 c5_post_bake(T_BAKE)
+# c6 Item 3: c5's deck bevel was the old skin's, baked into the lid in design units before the scale; the one slab's
+# live bevel is evaluated after it, so its width takes the scale to keep the deck where it was
+bpy.data.objects["Boot lid tail panel"].modifiers["Tool radius"].width*=T_BAKE.to_scale().x
+def sharp_over_30():
+    """c6 T10d/T10e: without a hardening bevel a 90-degree end smooths into its flank (the quarter's end cap, the lid's y-end
+    to underside), and the lid's live bevel marks its own 18-22 degree strip boundaries sharp. On the final evaluated mesh,
+    just before the weighted normals, an edge is sharp exactly when its dihedral is over 30 degrees."""
+    ng=bpy.data.node_groups.new("Sharp over 30 degrees","GeometryNodeTree")
+    for io in ("INPUT","OUTPUT"): ng.interface.new_socket("Geometry",in_out=io,socket_type="NodeSocketGeometry")
+    N,L=ng.nodes,ng.links; gi,go=N.new("NodeGroupInput"),N.new("NodeGroupOutput"); ang=N.new("GeometryNodeInputMeshEdgeAngle")
+    le=N.new("FunctionNodeCompare"); le.data_type,le.operation="FLOAT","LESS_EQUAL"; le.inputs[1].default_value=math.radians(30)
+    ss=N.new("GeometryNodeSetShadeSmooth"); ss.domain="EDGE"
+    L.new(gi.outputs[0],ss.inputs["Geometry"]); L.new(ang.outputs["Unsigned Angle"],le.inputs[0])
+    L.new(le.outputs[0],ss.inputs["Shade Smooth"]); L.new(ss.outputs[0],go.inputs[0])
+    for n in ["Boot lid tail panel"]+[L_+" rolled rear quarter" for _,L_ in SIDES]:
+        o=bpy.data.objects[n]; g=o.modifiers.new("Sharp over 30 degrees","NODES"); g.node_group=ng
+        o.modifiers.move(len(o.modifiers)-1,[m.name for m in o.modifiers].index("Weighted corner normals"))
+sharp_over_30()
 def stitch_closed_wing(label):
     """Join only the buried, complementary ten-cell port after both tool stacks.
     Everything outside the two open disks comes from the evaluated stock sheets."""

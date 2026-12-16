@@ -17,6 +17,13 @@ of the matching section, with the candidate and the evidence.
 - **Check every added part against the owner's exclusions before building it.** A photographed car is not the owner's
   car: c3 read headlamp wipers from the front photograph although the owner's trim sheet says "headlamp wipers: no";
   three candidates carried them until c6 Item 0 removed them. Keep the trim sheet in every brief.
+- **A gate pass is not a visible improvement.** c6's T8 passed rows that each moved less than one camera residual, and
+  the owner said: "I do not see any marginal even improvement". Rank work by visible error at whole-car distance. End
+  every loop in the owner's live Blender with base-against-candidate pairs and a pixel difference at the region's
+  whole-car camera, and say plainly whether the change shows (c6, dispute ruling 2 §3).
+- **Look at the candidate in the viewport before calling it done.** T10c passed every gate, yet the live view showed a
+  bright line from shoulder to sill. The gates cast rays against flat face normals, so they could not see a shading
+  fault. Shading rows (1h.normals, 1h.shade-line) now gate it (c6, dispute ruling 4).
 
 ## Shape (this body)
 - The bonnet front edge between the lamps is one straight, level line: no ramp, curve or bow (owner: "there is no curve
@@ -28,6 +35,8 @@ of the matching section, with the candidate and the evidence.
 - Wheels are flat silver discs with five small trapezoid windows and five studs, not spokes or plain domes.
 - At 150 mm the wheels need the photographed size, not a safe one: rim lip 14.2 against 14.26 and tyre 19.3 against 19.33,
   with windows open over 0.228 of the face. c4's 12.75 / 18.90 with about 8 % open read as "tiny black wheels" (c5).
+- The rear quarter's clean shoulder and the crisp deck-to-tail roll are one change. Without the 0.69 roll, the quarter
+  rows collapse (T9: shoulder normal jump 44.9° against 2°). With it, B0's lumpy blotch beside the tail lamp is gone (c6).
 
 ## Comparison
 - Photos are matched by fitting each camera to factory hardpoints, not to the model under test (that is circular).
@@ -82,6 +91,19 @@ of the matching section, with the candidate and the evidence.
 - **Anchor-string variants break when a constant changes.** wheel_probe variants patch build.py by string; changing
   `C5_WIN_RC` made three controls error, not fail. Re-run every control after any constant change and treat an error as
   a broken control (c5 d10).
+- **Blender's clamp-overlap bevel shrinks the whole object to its tightest spot.** B0's lamp tiers and rolled quarter
+  were clamped to about 0.005, so several of B0's "contacts" (lamp seats, coincident caps) were artefacts of the clamp.
+  Set explicit small radii (0.006 on the outer tiers) so the result is deterministic, and re-measure the base before
+  calling a lost contact a regression (c6, dispute ruling 3).
+- **Removing a bevel also removes its hardened normals.** Without the rolled quarter's bevel, a 90° end cap smoothed
+  into the flank, putting corner normals 81° off the face (T10c). The lid's unbevelled y-end corners read 122.59°
+  (T10d). A live bevel also marks its own 18–22° strip boundaries sharp, so marks on the base mesh are not the marks
+  the renderer sees. Set the rule on the final evaluated mesh, before Weighted Normal: an edge is sharp exactly when
+  its dihedral is over 30° (a Geometry Nodes step). Gate the end rows' normals at ≤ 12°, with a sharp mark legal only
+  over 30°. The fix leaves the geometry hash-equal (c6, T10e).
+- **A nearest-point query on a union of hosts can land on an end cap.** At the first lamp station the union tree
+  returned the rolled quarter's end cap, leaving a 0.12 notch. Query each host separately, skip end caps, take the
+  nearest, and break ties to one named host (c6, T10b).
 
 ## Printing
 - **Bambu height ranges key on the model-object ordinal.** `Metadata/layer_config_ranges.xml` written with the 3MF resource

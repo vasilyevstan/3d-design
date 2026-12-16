@@ -705,6 +705,14 @@
    "max_mm": 3.1261012370707806,
    "blend_sha256": "bf0b07888de3ed4cb93f0e0f5e8cc6d56f5eaa26607610d12f5199256b7b073e",
    "ruling": "r18/c5/ruling-c5-d9.md D-c: the ruled W1 tyre and W4 flank add 0.000683 mm to this one row's p95 (mm, not px); the base for this row only is c5 d9"
+  },
+  "photo-side/outline": {
+   "from_p95_mm": 2.40665417334365,
+   "from_max_mm": 3.1101930054397204,
+   "p95_mm": 2.41032008606926,
+   "max_mm": 3.1101930054397204,
+   "blend_sha256": "feaca714920e8d592573dbaa76abcc9f4e481b3f6af7d5c9435fa0c3ebc91c53",
+   "ruling": "r18/c6/dispute2-ruling.md 1 and dispute6-ruling.md (D-3 bounded: p95 <= 2.4105, max <= 3.1102; the full-residual +0.4008 mm control must fail): the Item 2 fill of the dented rear shoulder adds 0.0037 mm (about 0.07 px) to this one row's p95; the base for this row only is c6 T10e"
   }
  }
 }
