@@ -1,0 +1,78 @@
+{
+ "view": "photo-front",
+ "image": "photo-front.png",
+ "width": 3410,
+ "height": 2274,
+ "type": "PERSP",
+ "location": [
+  -211.6785,
+  107.9967,
+  47.9472
+ ],
+ "rotation_quat_wxyz": [
+  -0.375418012874738,
+  -0.33079989034634677,
+  0.5709035913946464,
+  0.6509238338613224
+ ],
+ "lens_mm": 68.131,
+ "sensor_width_mm": 36.0,
+ "sensor_fit": "HORIZONTAL",
+ "shift_x": -0.0,
+ "shift_y": 0.0,
+ "ortho_scale": null,
+ "fit": {
+  "points_used": [
+   "rim_FR",
+   "rim_RR",
+   "tyre_FR_bottom",
+   "tyre_RR_bottom",
+   "tyre_RR_front"
+  ],
+  "rms_px": 1.3,
+  "rms_mm": 0.049,
+  "holdout": [
+   {
+    "name": "tyre_FR_front",
+    "err_px": 6.23,
+    "err_mm": 0.18
+   },
+   {
+    "name": "plate_yplus_top",
+    "err_px": 11.5,
+    "err_mm": 0.305
+   },
+   {
+    "name": "plate_yminus_top",
+    "err_px": 11.64,
+    "err_mm": 0.323
+   },
+   {
+    "name": "plate_yminus_bot",
+    "err_px": 10.97,
+    "err_mm": 0.305
+   },
+   {
+    "name": "plate_yplus_bot",
+    "err_px": 10.34,
+    "err_mm": 0.275
+   }
+  ],
+  "status": "LOCKED",
+  "reason": "holdout rms 0.28 mm <= 0.5 mm",
+  "f_px": 6453.5,
+  "elevation_deg": 7.43,
+  "roll_deg": 0.11,
+  "distance_real_m": 7.57,
+  "lens35_diag_mm": 68.1,
+  "params_real_mm": {
+   "FO": 823.0,
+   "steer": 0.0,
+   "h_f": 291.25,
+   "r_lip": 221.98,
+   "h_r": 291.25
+  },
+  "dimensions": "ref/dimensions.json (L 4744, WB 2761, track 1477/1476, tyre r 305.7)",
+  "method": "rim-lip ellipses, tyre silhouettes, bumper extremes of the photo; never the model"
+ }
+}

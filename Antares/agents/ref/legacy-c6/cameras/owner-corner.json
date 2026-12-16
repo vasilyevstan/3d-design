@@ -1,0 +1,43 @@
+{
+ "view": "owner-corner",
+ "image": null,
+ "width": 924,
+ "height": 888,
+ "type": "PERSP",
+ "location": [
+  -76.29556153673738,
+  -30.60944487454488,
+  28.481016567360143
+ ],
+ "rotation_quat_wxyz": [
+  0.760316681568908,
+  0.45684435194447454,
+  -0.23781811685295903,
+  -0.39579581240961764
+ ],
+ "lens_mm": 50.0,
+ "sensor_width_mm": 36.0,
+ "sensor_fit": "HORIZONTAL",
+ "shift_x": 0.0,
+ "shift_y": 0.0,
+ "ortho_scale": null,
+ "fit": {
+  "points_used": [],
+  "rms_px": 0.0,
+  "rms_mm": 0.0,
+  "holdout": [],
+  "status": "OWNER-VIEW",
+  "reason": "framed once by eye to the owner's screenshot (R28 close-up: a body edge corner at a 12 mm field (front left bonnet, lamp and wing corner)); render-only evidence, not a registered camera",
+  "framing": {
+   "target": [
+    -64.0,
+    -22.0,
+    20.5
+   ],
+   "azimuth_deg": 215.0,
+   "elevation_deg": 28.0,
+   "distance_mm": 17.0,
+   "lens_mm": 50.0
+  }
+ }
+}

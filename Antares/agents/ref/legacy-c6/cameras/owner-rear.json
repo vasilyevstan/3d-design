@@ -1,0 +1,45 @@
+{
+ "view": "owner-rear",
+ "image": null,
+ "width": 1600,
+ "height": 1000,
+ "type": "PERSP",
+ "location": [
+  212.72214011007085,
+  0.0,
+  55.1867536226639
+ ],
+ "rotation_quat_wxyz": [
+  0.5495251793179634,
+  0.44499671605030994,
+  0.44499671605030994,
+  0.5495251793179634
+ ],
+ "lens_mm": 50.0,
+ "sensor_width_mm": 36.0,
+ "sensor_fit": "HORIZONTAL",
+ "shift_x": 0.0,
+ "shift_y": 0.0,
+ "ortho_scale": null,
+ "fit": {
+  "points_used": [],
+  "rms_px": 0.0,
+  "rms_mm": 0.0,
+  "holdout": [],
+  "status": "OWNER-VIEW",
+  "reason": "APPROXIMATE: the round-16 screenshot (R17) is not in the repository; framed from the remark text only ('the tail from behind: boxy boot, rolled corners, an L-shaped black line at one corner, small red lamp bars'); render-only evidence, never closes a remark (ruling-c6-final 1f)",
+  "framing": {
+   "target": [
+    66.0,
+    0.0,
+    24.0
+   ],
+   "azimuth_deg": 0.0,
+   "elevation_deg": 12.0,
+   "distance_mm": 150.0,
+   "lens_mm": 50.0
+  }
+ },
+ "approximate": true,
+ "remark": "R17"
+}

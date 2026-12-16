@@ -1901,6 +1901,9 @@ def main(argv=None):
                         "a trace line's \"coverage\": \"partial\" | \"full\" overrides it per line")
     v.add_argument("--line-map", help="json that redirects trace lines to other / sliced model lines or the silhouette, "
                                       "or excludes them with a reason (see the views help above)")
+    v.add_argument("--profile", choices=("audited", "legacy-c6"), default="audited",
+                   help="camera lane (c7 C0 §1.1): audited = the default ref/cameras; legacy-c6 = the pinned c6 cameras, "
+                        "traces and line map (ref/profiles/legacy-c6.json); bare photo-* names resolve in the lane's camera dir")
     z = sub.add_parser("zebra", help="zebra and glossy renders")
     z.add_argument("--blend", required=True); z.add_argument("--cameras", nargs="*")
     z.add_argument("--samples", type=int, default=16); z.add_argument("--res-scale", type=int, default=100)
@@ -1916,7 +1919,39 @@ def main(argv=None):
                        help="bonnet_front_edge z: highest (top) or lowest (lip, the photo-visible edge) point within 1 mm "
                             "behind the front (lead ruling L2.3-a §1)")
     a = p.parse_args(argv)
-    return {"extract": cmd_extract, "curves": cmd_curves, "views": cmd_views, "zebra": cmd_zebra, "glance": cmd_glance}[a.cmd](a)
+    return {"extract": cmd_extract, "curves": cmd_curves, "views": cmd_views_lane, "zebra": cmd_zebra, "glance": cmd_glance}[a.cmd](a)
+
+
+def cmd_views_lane(a):
+    """c7 C0 §1.1: resolve the lane, refuse a legacy-c6 run on any unpinned byte, run views unchanged, then record the
+    profile and the full sha256 of every camera, trace and line map in report.json."""
+    import lanes as LN
+    camdir = LN.REF / ("legacy-c6/cameras" if a.profile == "legacy-c6" else "cameras")
+    a.cameras = [str(camdir / f"{c}.json") if c in LN.PHOTO_CAMS else c for c in (a.cameras or [])] or None
+    if a.profile == "legacy-c6":
+        os.environ.setdefault("ANTARES_PHOTOS", str(LN.REF / "photos"))  # the pinned photos (legacy cameras sit one level deeper)
+        prof, err = LN.load_profile()
+        bad = [err] if err else LN.verify_profile(prof)
+        for c in a.cameras or []:
+            if c in BUILTINS:
+                continue
+            h = LN.sha(c); nm = Path(c).stem
+            if nm in LN.PHOTO_CAMS and h != prof["camera_sha256"][nm]:
+                bad.append(f"camera {c}: sha256 {h[:12]} != legacy {prof['camera_sha256'][nm][:12]}")
+        for f in (a.lines or []) + ([a.line_map] if a.line_map else []):
+            if LN.sha(f) not in prof["files"].values():
+                bad.append(f"{f}: sha256 {LN.sha(f)[:12]} not pinned in legacy-c6")
+        if bad:
+            die("legacy-c6 identity FAIL (before any threshold): " + "; ".join(bad))
+    rc = cmd_views(a)
+    rp = Path(a.out) / "report.json"
+    rep = json.loads(rp.read_text())
+    rep["profile"] = a.profile
+    rep["camera_sha256"] = {Path(c).stem: LN.sha(c) for c in a.cameras or [] if c not in BUILTINS}
+    rep["inputs_sha256"] = {str(f): LN.sha(f) for f in (a.lines or []) + ([a.line_map] if a.line_map else [])}
+    rep["blend_sha256"] = LN.sha(a.blend)
+    rp.write_text(json.dumps(rep, indent=1, default=float))
+    return rc
 
 
 if __name__ == "__main__":

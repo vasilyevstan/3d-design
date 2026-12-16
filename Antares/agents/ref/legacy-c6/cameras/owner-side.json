@@ -1,0 +1,43 @@
+{
+ "view": "owner-side",
+ "image": null,
+ "width": 1980,
+ "height": 676,
+ "type": "PERSP",
+ "location": [
+  -3.448756402351645e-14,
+  -187.7415542588989,
+  33.12816835864438
+ ],
+ "rotation_quat_wxyz": [
+  0.7313537016191706,
+  0.6819983600624985,
+  -6.26405331505712e-17,
+  -6.71737477299364e-17
+ ],
+ "lens_mm": 35.0,
+ "sensor_width_mm": 36.0,
+ "sensor_fit": "HORIZONTAL",
+ "shift_x": 0.0,
+ "shift_y": 0.0,
+ "ortho_scale": null,
+ "fit": {
+  "points_used": [],
+  "rms_px": 0.0,
+  "rms_mm": 0.0,
+  "holdout": [],
+  "status": "OWNER-VIEW",
+  "reason": "framed once by eye to the owner's screenshot (R26 / R28 side view, nose left); render-only evidence, not a registered camera",
+  "framing": {
+   "target": [
+    0.0,
+    0.0,
+    20.0
+   ],
+   "azimuth_deg": 270.0,
+   "elevation_deg": 4.0,
+   "distance_mm": 188.2,
+   "lens_mm": 35.0
+  }
+ }
+}

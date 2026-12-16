@@ -59,8 +59,19 @@ def hx(b):
     return hashlib.sha256(b).hexdigest()[:16]
 
 
+CAMDIR = REF / "cameras"
+
+
+def set_ref(ref, profile):
+    """c7 C0 §1.1: the lane's ref root and camera directory (legacy-c6 = ref/legacy-c6/cameras, verbatim c6 bytes)."""
+    global REF, BOXES, TRACES, DEFER, CAMDIR
+    REF = Path(ref).resolve()
+    BOXES, TRACES, DEFER = REF / "c6-boxes.json", REF / "lines" / "c6-rear.json", REF / "c6-deferrals.json"
+    CAMDIR = REF / ("legacy-c6/cameras" if profile == "legacy-c6" else "cameras")
+
+
 def load_cam(name):
-    return json.loads((REF / "cameras" / f"{name}.json").read_text())
+    return json.loads((CAMDIR / f"{name}.json").read_text())
 
 
 # ------------------------------------------------------------------------------------------------ Blender worker
@@ -3135,6 +3146,143 @@ def report(outd, rows, brows, ok, bad, ctl, cmd, fr, extra=None):
                                                   **(extra or {})}, indent=1, default=lambda o: float(o) if isinstance(o, (np.floating, np.integer)) else str(o)))
 
 
+# ---- c7 C0 §1.1-1.3 lanes (ruling-c7-final)
+
+AUD_RL = re.compile(r"rear-left|^1d\.j highlight")
+AUD_RR = re.compile(r"rear-right|^D-1 |^D-5|^D-6|^4\.lamp-u|^1b\.straightness")
+AUD_MIX = re.compile(r"^1g\.xor|^E7c |^1h\.shade-line|^1f\.|^D-3|^4\.side-width")
+
+
+def audited_labels(rows):
+    """§1.3 in the audited lane: rear-left rows are diagnostic only, rear-right rows legacy only; rows that mix the
+    rear cameras, read the c6 masks (projected through the legacy cameras; §1.6 re-map is the auditor's), compare with
+    the legacy-camera B0 views (D-3, §1.4) or take their window from a camera residual (4.side-width) are judged in
+    legacy-c6 only. None of these is judged here, and none reads PASS."""
+    for k, v in rows.items():
+        if AUD_RL.search(k):
+            v.update(kind="diag", status="DIAGNOSTIC", why="audited lane: rear-left is diagnostic only (c7 §1.3)")
+        elif AUD_RR.search(k) or AUD_MIX.search(k):
+            v.update(kind="legacy-only", status="LEGACY ONLY",
+                     why="audited lane: rear-right / mixed rear-camera / c6-mask row, judged in legacy-c6 only (c7 §1.3)")
+        else:
+            continue
+        v["pass"] = False
+
+
+def lane_identity(LN, a, ref=None, profile_path=None):
+    """§1.1 (a): every legacy pin, the B0 blend and both views reports, before any worker or threshold."""
+    ref = Path(ref) if ref else REF
+    prof, err = LN.load_profile(ref, path=profile_path)
+    if err:
+        return None, [err]
+    bad = LN.verify_profile(prof, ref)
+    if sha(a.base) != prof["b0_blend_sha256"]:
+        bad.append(f"--base sha256 {sha(a.base)[:12]} != B0 {prof['b0_blend_sha256'][:12]}")
+    if not (a.views_base and a.views_cand):
+        bad.append("legacy-c6 needs --views-base and --views-cand")
+    else:
+        if sha(a.views_base) != prof["views_base_sha256"]:
+            bad.append(f"--views-base sha256 {sha(a.views_base)[:12]} != pinned {prof['views_base_sha256'][:12]}")
+        okv, why = LN.check_views(json.loads(Path(a.views_cand).read_text()), prof, "views-cand")
+        if not okv:
+            bad.append("views-cand: " + why)
+    return prof, bad
+
+
+def _norm(v):
+    return json.loads(json.dumps(v, default=lambda o: float(o) if isinstance(o, (np.floating, np.integer)) else str(o)))
+
+
+def lane_rows(LN, prof, rows, cand, cand_blend):
+    out = {}
+    out["legacy.identity"] = RG({"profile_sha256": LN.sha(REF / LN.PROFILE_FILE), "files": len(prof["files"]),
+                                 "functions": sum(len(v) for v in prof["functions"].values())}, True,
+                                "every legacy-c6 pin (cameras, traces, line map, boxes, deferrals, masks, photos, B0, views "
+                                "reports, legacy row / matcher source) equal, judged before any threshold (c7 §1.1)")
+    rok, rv = LN.roster_row(rows, prof)
+    out["legacy.roster"] = RG(rv, rok, f"every c6 row ({prof['roster_count']}) present with its c6 kind and rule; c6 PASS / "
+                                       "OPEN-bounded / SHOWN rows keep their status; every c6 control present (E9, c7 §1.1)")
+    cok, cv = LN.shade_cov_row(rows, prof)
+    out["legacy.shade-coverage"] = RG(cv, cok, "every c6 1h.shade-line seam judged with n >= 0.5 x its c6 n "
+                                               f"({' / '.join(str(n) for n in prof['shade_seams'].values())}) (c7 §1.1 c)")
+    d6 = (rows.get("D-6 bounded") or {}).get("value")
+    out["legacy.D-6 raw"] = RG({"c7": d6, "c6": prof["d6_raw_c6"]}, d6 is not None and abs(d6) <= abs(prof["d6_raw_c6"]),
+                               f"|D-6| <= |c6 raw| {abs(prof['d6_raw_c6']):.4f} px (c7 §1.1; with D-6 bounded <= 4.61)")
+    tw = (rows.get("3.turn-width") or {}).get("value") or {}
+    out["legacy.turn-width 0.68-0.72"] = R_("diag", tw, bool(tw) and all(0.68 <= v <= 0.72 for v in tw.values()),
+                                            "c7 §1.1 text 0.68-0.72, recorded only: the exact c6 cap is 3.turn-width "
+                                            "0.35-0.75 (DISPUTE in the C0 receipt)")
+    if cand_blend and sha(cand_blend) == prof.get("c6_cand_blend_sha256"):
+        out["legacy.c6-reproduction"] = reproduction_row(rows, prof)
+    return out
+
+
+def reproduction_row(rows, prof):
+    diff = [n for n, v in prof["c6_values"].items() if n not in rows or _norm(rows[n]["value"]) != _norm(v)]
+    sdiff = [n for n, r in prof["roster"].items() if n in rows and rows[n]["status"] != r["status"]]
+    return RG({"rows": len(prof["c6_values"]), "value_diff": diff, "status_diff": sdiff}, not diff and not sdiff,
+              "candidate = the c6 blend: every c6 row value and status equal to the c6 receipt exactly (c7 §1.1 positive "
+              "check after the default side / rear-left swap)")
+
+
+def lane_controls(LN, prof, rows, cand, base, a, outd):
+    """c7 §1.1 controls (a)-(c) and the controls of the new lane rows."""
+    import copy
+    ctl = []
+
+    def add(name, rws, expected, ok, note=None, values=None):
+        ctl.append({"control": name, "rows": rws, "expected": expected, "ok": bool(ok), "note": note, "values": values})
+    cd = outd / "controls" / "lanes"; cd.mkdir(parents=True, exist_ok=True)
+    # (a) audited cameras into a legacy --views-cand
+    for rp in a.audited_views:
+        okv, why = LN.check_views(json.loads(Path(rp).read_text()), prof, "views-cand")
+        add(f"c7 (a) audited views report as legacy --views-cand ({Path(rp).parent.parent.name}/{Path(rp).parent.name})",
+            {"legacy.identity": "PASS" if okv else "FAIL"}, "FAIL", not okv, why[:300])
+    if a.audited_views:
+        import time
+        d = cd / "a_cli"; t0 = time.time()
+        p = subprocess.run([sys.executable, str(Path(__file__).resolve()), "--profile", "legacy-c6", "--base", a.base,
+                            "--cand", a.cand or a.base, "--out", str(d), "--views-base", a.views_base, "--views-cand",
+                            a.audited_views[0], "--ref", str(REF)], capture_output=True, text=True)
+        early = p.returncode == 1 and "before any threshold" in p.stdout and not (d / "base").exists()
+        add("c7 (a) CLI: rear.py --profile legacy-c6 with the audited --views-cand", {"legacy.identity": "FAIL" if early else "?"},
+            "FAIL", early, f"exit {p.returncode} in {time.time() - t0:.1f} s, no worker run: {not (d / 'base').exists()}; "
+            + p.stdout.strip().splitlines()[0][:200] if p.stdout.strip() else p.stderr[-200:])
+    # (b) one c6 row omitted
+    r2 = {k: v for k, v in rows.items() if k != "1h.shade-line"}
+    okb, vb = LN.roster_row(r2, prof)
+    add("c7 (b) one c6 row (1h.shade-line) omitted from the rows", {"legacy.roster": "PASS" if okb else "FAIL"}, "FAIL",
+        not okb, f"missing {vb['missing']}")
+    P = json.loads((REF / LN.PROFILE_FILE).read_text()); P["roster"].pop("1h.shade-line")
+    pp = cd / "legacy-c6-minus-row.json"; pp.write_text(json.dumps(P, indent=1, sort_keys=True, default=float) + "\n")
+    _, err = LN.load_profile(REF, path=pp)
+    vbad = LN.verify_profile(P, REF)
+    add("c7 (b) one c6 row deleted from the profile roster", {"legacy.identity": "FAIL" if (err and vbad) else "PASS"},
+        "FAIL", bool(err and vbad), f"{err}; {vbad[-1] if vbad else ''}"[:300])
+    # (c) one seam hidden from 1h.shade-line
+    cam, p_, q_ = "owner-rear-quarter-R", "R rear quarter", "R rolled rear quarter"
+    r3 = copy.copy(cand); r3._ids = dict(cand._ids)
+    ids = cand.ids(cam).copy(); ix = {n: i + 1 for i, n in enumerate(cand.body)}
+    ids[ids == ix[q_]] = ix[p_]; r3._ids[cam] = ids
+    sh = shade_rows(r3, base)["1h.shade-line"]
+    okc, vc = LN.shade_cov_row({"1h.shade-line": sh}, prof)
+    add(f"c7 (c) seam {p_} / {q_} hidden at {cam} (IDs merged)", {"legacy.shade-coverage": "PASS" if okc else "FAIL",
+                                                                 "1h.shade-line": sh["status"]}, "FAIL", not okc,
+        f"uncovered {vc['uncovered']}; 1h.shade-line alone reads {sh['status']} (why the coverage row is needed)")
+    # D-6 raw no-worse
+    d6 = abs(prof["d6_raw_c6"]) + 0.01
+    r4 = dict(rows); r4["D-6 bounded"] = dict(rows["D-6 bounded"], value=d6)
+    ok4 = lane_rows(LN, prof, r4, cand, None)["legacy.D-6 raw"]["pass"]
+    add("c7 D-6 raw = |c6| + 0.01 px (inside 4.61)", {"legacy.D-6 raw": "PASS" if ok4 else "FAIL"}, "FAIL", not ok4, f"|D-6| {d6:.4f}")
+    # reproduction row sees a 1e-9 change
+    if "legacy.c6-reproduction" in rows:
+        r5 = dict(rows); k = "D-6 bounded"; r5[k] = dict(rows[k], value=rows[k]["value"] + 1e-9)
+        ok5 = reproduction_row(r5, prof)["pass"]
+        add("c7 positive-check control: one c6 value moved by 1e-9", {"legacy.c6-reproduction": "PASS" if ok5 else "FAIL"},
+            "FAIL", not ok5)
+    return ctl
+
+
 def main():
     import argparse
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
@@ -3146,9 +3294,28 @@ def main():
     ap.add_argument("--reuse", action="store_true", help="reuse worker folders whose job and blend hash match")
     ap.add_argument("--evidence", action="append", default=[], metavar="TAG=BLEND",
                     help="packet evidence builds (t10c, t10b, t7, d_tape40); t10c also feeds the T10d = T10c geometry row")
+    ap.add_argument("--profile", choices=("legacy-c6", "audited"), required=True,
+                    help="c7 C0 §1.1 lane: legacy-c6 = the pinned c6 instrument (ref/profiles/legacy-c6.json); audited = "
+                         "the default ref/cameras, rear-left rows diagnostic and rear-right rows legacy only (§1.3)")
+    ap.add_argument("--ref", default=str(REF), help="ref root (default agents/ref; a scratch copy for the invariance check)")
+    ap.add_argument("--audited-views", action="append", default=[], metavar="REPORT",
+                    help="legacy-c6 control (a): views reports made on the audited cameras; each must fail the camera hash")
     a = ap.parse_args()
+    set_ref(a.ref, a.profile)
     outd = Path(a.out).resolve(); outd.mkdir(parents=True, exist_ok=True)
     cmd = "python3 " + " ".join([Path(sys.argv[0]).name] + sys.argv[1:])
+    import lanes as LN
+    prof = None
+    if a.profile == "legacy-c6":
+        prof, bad_id = lane_identity(LN, a)
+        if bad_id:
+            print("legacy.identity                                  gate      FAIL        " + "; ".join(bad_id))
+            print("RESULT: FAIL (legacy-c6 identity, before any threshold)")
+            (outd / "report.json").write_text(json.dumps({"result": "FAIL", "profile": a.profile, "identity": bad_id,
+                                                          "command": cmd, "rows": {}}, indent=1))
+            (outd / "report.md").write_text(f"# G-rear legacy-c6\n\ncommand: `{cmd}`\n\nRESULT: FAIL (legacy-c6 identity, "
+                                            "before any threshold)\n\n" + "\n".join(f"- {b}" for b in bad_id) + "\n")
+            sys.exit(1)
     cams = {c: load_cam(c) for c in ID_CAMS}
     job0 = {"cams": cams, "shade": SHADE_CAMS, "roster": ROSTER, "packet": True}
 
@@ -3189,8 +3356,14 @@ def main():
     if "t10d" in evid and rows.get("3.P45"):
         ref = work(evid["t10d"], outd / "evidence" / "t10d", jobc)
         rows["dispute5 geometry = T10d"] = geometry_equal_row(cand, ref, "T10d")
+    extra = {"profile": a.profile}
+    if prof is not None:
+        rows.update(lane_rows(LN, prof, rows, cand, a.cand))
+        extra["legacy_profile_sha256"] = LN.sha(REF / LN.PROFILE_FILE)
+    elif a.profile == "audited":
+        audited_labels(rows); audited_labels(brows)
     ok, bad = judge(rows, brows); rows_ok = ok
-    ctl, extra = [], {}
+    ctl = []
     if a.controls:
         c5 = work(a.c5, outd / "c5", jobc) if a.c5 else None
         c5t = json.loads(Path(a.c5_topo).read_text()) if a.c5_topo else None
@@ -3198,7 +3371,14 @@ def main():
                           {"topo": topo_c, "views": views_c})
         if c5 is not None:
             extra["c5_rows"] = rows_all(c5, base, fr, topo=c5t)
-        ok = ok and all(c["ok"] for c in ctl)
+        if prof is not None:
+            ctl += lane_controls(LN, prof, rows, cand, base, a, outd)
+            rr_ok, rr_v = LN.roster_row(rows, prof, ctl)
+            rows["legacy.roster"]["value"]["controls_missing"] = rr_v["controls_missing"]
+            if not rr_ok:
+                rows["legacy.roster"]["pass"] = False; rows["legacy.roster"]["status"] = "FAIL"
+                rows_ok = False; bad.append("legacy.roster")
+        ok = rows_ok and all(c["ok"] for c in ctl)
     print(f"{'row':48s} {'kind':9s} {'status':11s} value")
     for k, v in rows.items():
         print(f"{k:48s} {v['kind']:9s} {v['status']:11s} {short(v['value'], 110)}")
