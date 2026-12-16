@@ -932,9 +932,9 @@ for s,L in SIDES:
             top.append(tc); base.append(bc)
         slab(name,top,base,"fixed","green",.08)
     # The inner face stops below the bonnet's swept rear corner; the visible outer shut face (|y| >= 24.8) keeps full height.
-    shut_face(L+" A-post shut face",seq(5.9,28.4,15),10,lambda R:math.radians(-50),cap=lambda y:27.9+.5*ease((y-23.4)/1.0))   # starts on the rocker's bottom line (5.9): from 5.0 it hung a green stub below the sill
+    shut_face(L+" A-post shut face",[7.0]+seq(5.9,28.4,15)[1:],10,lambda R:math.radians(-50),cap=lambda y:27.9+.5*ease((y-23.4)/1.0))   # starts on the rocker's bottom line (5.9): from 5.0 it hung a green stub below the sill
     shut_face(L+" A-post shut face top",seq(28.0,ZB(XF-4.2)+.18,5),4,lambda R:math.asin(.15/R))
-    bx(L+" rocker",-34.5,AX[1]-11.8,s*21,s*23.85,5.9,6.8,c="green")   # c7: its end follows the rear axle, 0.20 inside the arch's fore edge
+    bx(L+" rocker",-34.5,AX[1]-11.8,s*21,s*23.85,7.0,7.9,c="green")   # c8 Item 2: the side line under the doors at the photographed 7.0 (was 5.9)   # c7: its end follows the rear axle, 0.20 inside the arch's fore edge
     # The post starts inside the rocker with its face 0.25 behind the rocker's and steps out at the rocker's top line, so the sill band
     # runs unbroken under the shut gap (its foot used to stand 0.48 proud of the rocker as a block).
     zs=[6.5,6.78,6.82]+seq(8.0,31.5,6)
@@ -1005,8 +1005,8 @@ for s,L in SIDES:
     strip(L+" side repeater",XF-4.95,XF-3.45,17.05,18.05,s,c="silver",out=.1,inn=.3)   # the wing's indicator repeater, 1.5 ahead of the door's shut line and 1.75 above the chrome (photographs); silver like the front indicator lens
     for nm,x0,x1 in (("front door",XF-1.0,4.3),("rear door",6.0,RDS_END+.6-.350234)):   # chrome insert along the top of each moulding; on the rear door it stops 0.35 short of the black, as before
         strip(f"{L} {nm} strip chrome",x0+.6,x1-.6,14.75,15.3,s,f"{L}_{nm.split()[0]}_door","silver",out=.36,inn=.1)
-bx("Cabin floor",-31.8,AX[1]-12.8,-23,23,5.9,7.9)   # c7: its end follows the rear axle, 1.29 ahead of the arch
-bx("Rear floor pan",AX[1]-13.3,41.5,-17,17,5.9,7.9)   # c7: its front edge follows the cabin floor's end with the same 0.5 overlap; the lowest visible side line is the rocker's bottom (5.9): the pan, tray and firewall ends used to hang 1.3 below it in the gaps beside the wheels
+bx("Cabin floor",-31.8,AX[1]-12.8,-23,23,7.0,7.9)   # c8 Item 2: at 5.9 it owns 6922 side rays under the raised rocker (probe), so it rises with it; c7: its end follows the rear axle, 1.29 ahead of the arch
+bx("Rear floor pan",AX[1]-13.3,41.5,-17,17,7.0,7.9)   # c7: its front edge follows the cabin floor's end with the same 0.5 overlap; the lowest visible side line is the rocker's bottom (5.9): the pan, tray and firewall ends used to hang 1.3 below it in the gaps beside the wheels
 prism("Engine undertray",[(-54.6,6.4),(-54.6,4.6),(-39.5,4.6),(-37.2,5.9),(-35.3,5.9),(-35.3,6.4)],-17,17)   # the tray's leading edge stays behind the front tyre's (-54.7 at z 4.6), so daylight shows between the valance's end and the wheel as in the photographs; behind the wheel it comes up to the sill line
 for y0,y1 in ((-9.2,9.2),(14.8,17),(-17,-14.8)):
     bx("Undertray tongue",-35.6,-34.0,y0,y1,5.9,6.4)
@@ -1057,7 +1057,6 @@ for s,L in SIDES:
     def f_lo(x):
         a=max(a_line(x)-3.1-.5*a_lift(x),ZB(x)+.5); h=wt(x)+WT_UP; return a+(h-a)*ease((x+12.5)/5.5)   # the opening's edge follows half the pillar's lift: the photographed glass corner sits between the two
     # The frame stops 0.12 under the trim's top edge: coplanar tops z-fought along the whole bead.
-    fslab(L+" front frame",[[(x,z) for z in seq(f_lo(x),f_hi(x)-.12,3)] for x in seq(XF+.4,4.6,25)],g,s)
     # G3 B band (final x 3.1-6.9): the front upright 4.46-5.10 (design), a 0.40 shut gap backed by the fixed B-pillar, then the
     # rear door's upright 5.49-8.24. Below the belt bead's top + 0.4 the front upright stops at 4.75, 0.45 ahead of the rear door skin.
     zb_cut=lambda x: ZB(x)+.9
@@ -1080,12 +1079,22 @@ for s,L in SIDES:
         m=slope(zA,xa); n=Vector((m,-1)).normalized(); return Vector((xa,zA(xa)))+RS*n
     def belt_miss(xa):
         c=a_centre(xa); mb=slope(zBl,c.x); return (c.y-zBl(c.x))/sqrt(1+mb*mb)-RS
-    lo_,hi_=XF+.4,XF+8.0
+    lo_,hi_=XF-1.6,XF+8.0   # c8 Item 1: the old bracket XF+.4 had no sign change, so the turn ran up the pillar
+    assert belt_miss(lo_)<0<belt_miss(hi_), "A-foot sweep: no sign change in the tangent bracket (%.3f, %.3f)"%(belt_miss(lo_),belt_miss(hi_))
     for _ in range(50):
         mid=(lo_+hi_)/2
-        if belt_miss(mid)>0: lo_=mid
+        if belt_miss(mid)<0: lo_=mid
         else: hi_=mid
-    xa=(lo_+hi_)/2; C=a_centre(xa); mb=slope(zBl,C.x); nb=Vector((-mb,1)).normalized()
+    xa=(lo_+hi_)/2
+    FRONT_MIN=-28.95   # c8 Item 1 fallback (a): the turn's front stays 0.20 aft of the door shut line (XF-1.75)
+    if a_centre(xa).x-RS-.275<FRONT_MIN:
+        lo_,hi_=xa,XF+8.0
+        for _ in range(50):
+            mid=(lo_+hi_)/2
+            if a_centre(mid).x-RS-.275<FRONT_MIN: lo_=mid
+            else: hi_=mid
+        xa=hi_
+    C=a_centre(xa); mb=slope(zBl,C.x); nb=Vector((-mb,1)).normalized()
     PA=Vector((xa,zA(xa))); PB=C-RS*nb; xb=PB.x
     phA=math.atan2(*(PA-C).yx); phB=math.atan2(*(PB-C).yx)
     while phB<=phA: phB+=2*pi
@@ -1094,6 +1103,8 @@ for s,L in SIDES:
         d=Vector((cos(ph),sin(ph))); sweep.append([tuple(C+(RS-.275)*d),tuple(C+(RS+.275)*d)])
     sweep.append([(xb,zBl(xb)+.275),(xb,zBl(xb)-.275)])
     print(L,"A-foot sweep: A tangent x %.2f, belt tangent x %.2f, front extreme x %.2f"%(xa,xb,C.x-RS-.275))
+    assert C.x-RS-.275>=FRONT_MIN-1e-6, "A-foot sweep: front extreme %.3f is within 0.20 of the door shut line"%(C.x-RS-.275)
+    fslab(L+" front frame",[[(x,z) for z in seq(f_lo(x),f_hi(x)-.12,3)] for x in seq(min(XF+.4,xa-.2),4.6,25)],g,s)   # c8 Item 1: backs the bead's new lower run
     fslab(L+" front frame trim",[[(x,z) for z in seq(f_hi(x)-.55,f_hi(x),2)] for x in seq(xa,5.10,27)],g,s,"silver",lo=.3,hi=.85,tuck=belt_tuck)
     weld_slivers(fslab(L+" A-foot trim sweep",sweep,g,s,"silver",lo=.3,hi=.85,tuck=belt_tuck))
     fslab(L+" front belt trim",[[(x,z) for z in seq(ZB(x)-.05,ZB(x)+.5,2)] for x in seq(xb,4.75,18)],g,s,"silver",lo=.3,hi=.85,tuck=belt_tuck)
@@ -1946,7 +1957,7 @@ def clear(x,y,g):   # the vertical gap that leaves `g` square to the lip where t
     a=abs(y); s=(edge_top(x,a+.08)-edge_top(x,a-.08))/.16
     return g*sqrt(1+s*s)
 LDROP=lambda y: L_DROP*ease((abs(y)-19.0)/8.0)   # the lamp's top edge falls toward its outer end, as the cat-eye outline in the photographs does, and stays down to the tip: letting the drop end lifted the top by L_DROP just before it (an "ear")
-XC=NX(-63.3)   # the indicator's aft end, on the wing's side
+XC=NX(-63.3)   # the indicator's aft end, on the wing's side (c8 Item 3, +1.52, is OPEN: closed_return's fixed 29-column wing cannot follow a longer return)
 # Past the plan's corner the lens's edges depend on |y| alone, so on the wing's side they stayed level for the last 1.3: a flat
 # tab with a square end. TIP closes both edges in from x -63.8 at the rate the corner was closing (0.1 each) and rounds the end
 # off over the last TIP_RL, so the lens ends as a tongue about 0.55 tall.

@@ -1441,3 +1441,42 @@ The study is now `Exterior-study.blend` sha256 `2b939ab9cfde2c2a83eb7e5dd72d33bf
 - **DO NOT PRINT** stands.
 
 **Next: c8**, a likeness-only candidate of several items the owner can see at his cameras (R31, R32). The panel's largest remaining differences: the rear-left tail corner silhouette (4.8 legacy / 5.6 audited, to be confirmed in a second view within ±1.0), the rear aperture's fore flank (p95 3.79, the arch front edge about 2 mm forward) and the tail-lamp width (about 12 % narrow at the outboard edge).
+
+## Step 27: round 18, candidate c8, the A-pillar trim hook and the sill line (likeness only)
+
+**Why.** The owner saw almost no change from c7 (R31) and set the order: likeness first, then the openings and the printing (R32). c8 is the first candidate under the likeness-only gates. The full panel reviewed the whole car. The challenger and the defender ranked the bright window trim's hook at the foot of the A-pillar first: about 7.5 mm aft and 7.9 mm high of the photographed foot, about 45 px at the owner's side camera (R13, R18). The lead's draft roof and sill moves (0.6–1.1 mm, 4–8 px) were too small to see; the plan challenge replaced the roof items with the hook (`ruling-c8-final`).
+
+**Item 1, the A-pillar foot.** The trim's tangent solve had a bracket with no sign change (x −27.0..−19.4 design), so its turn ran up the pillar. The bracket now starts at `XF-1.6` with a sign-change assert and a sign-safe update. The true root (x −28.54) put the turn's front within 0.20 of the door's shut line, so the ruled fallback clamps it there (front extreme −28.95 design). The front frame starts behind the bead's new lower run. The bead now comes down the windscreen pillar and turns into the belt trim in one line, about 9 mm lower and further forward; the loose connector across the window opening is gone.
+
+**Item 2, the sill line.** The rockers, the A-post shut face's foot, the rear floor pan and the cabin floor (a ray probe shows it owning 6,922 side rays at its old height) move their bottoms from z 5.9 to 7.0 design (7.14 finished), the photographed bottom edge. The side reads 1.1 mm thinner at the bottom.
+
+**Item 3, the front indicator return (OPEN).** Moving its end 1.55 mm aft left a faceted end, and a finer plan breaks `closed_return`, whose wing layout is fixed at 29 columns. Reverted to c7; still 1.2 / 1.55 / 1.95 mm short.
+
+The study is built `--shell-only --no-glass` from now on: the owner's windows are open, so the 8 panes are not built.
+
+| Row | c7 | c8 | Rule |
+|---|---|---|---|
+| A-foot trim at owner-side | 2 pieces (hook + connector) | **1 sweep** | 1 |
+| A-foot turn, lowest point | z ≈ 38, high on the pillar | **x −30.1..−31.0, z 29.1** (9.1 mm forward) | photo foot |
+| A-foot trim self-intersections L / R | 25 / 21 | **6 / 7** | no worse |
+| Side bottom edge (x −36..28), max low | 1.102 | **0.992** (rockers at 7.140) | ≤ 0.30 (FAIL, OPEN) |
+| A-pillar bead against the photo trace | p95 1.83, coverage 0.557 | p95 2.27, coverage 0.967 | ≤ 0.30 (FAIL, OPEN) |
+| Outline at photo-side / photo-front, outside the write sets | — | Δ 0.000 | ≤ +0.10 |
+| Side outline EXCESS p95 | 1.865 | 1.858 | no worse |
+| Objects changed against c7 (no glass) | — | 16, all in the write sets | regression guard |
+| Length | 150.000 | 150.000 | 150.000 |
+
+**Accepted with OPENs** (dispute ruling c8):
+- The bead runs 1–2 mm outboard of the trace along the A-pillar (as in c7; the A-frame was frozen), and the left mirror covers one photo station. The belt trim dips just behind the mirror.
+- The bottom edge is now set by four objects outside the roster: rear arch flange (up to +0.99), firewall (+0.58), B-post (+0.33), wing front top (+0.15). The next sill change takes them.
+- Front indicator return, roof front +0.884, roof rear −0.61, tail corners, rear arch fore edge, bonnet edge, chin, lamp bowls, tail-lamp width: carried.
+
+![c7 (left) and c8 (right): the A-pillar foot, the bright trim turns into the belt in one line](views/Closed-c8-a-pillar-foot.png)
+
+![c7 (left) and c8 (right) at the owner's high front three-quarter view](views/Closed-c8-owner-front34-high.png)
+
+![c7 (left) and c8 (right) at the owner's side view](views/Closed-c8-owner-side.png)
+
+The study is now `Exterior-study.blend` sha256 `3cf6e7c6c7974c76304271aa01a4904ce2999898c4e84de83a37e66dfec3a988`.
+
+**Next: c9**, the next largest visible differences at the owner's cameras.
