@@ -1,5 +1,5 @@
 {
- "_doc": "Gate FAILs recorded OPEN (P5). views: rows inherited from the restored base (c1); review.sh accepts views rc 1 only when every failing row is listed here, and viewscmp.json shows no listed row worse than the previous candidate. A candidate may remove rows it fixes; it never adds one. deferrals: a lead may defer a named G-edge / G-lamp row for one ruling; packet_check accepts face rc 1 only when every failing row is a deferral and its measured value is finite and <= max (no worse than when it was deferred). deferrals / item3 (r18/c3/i3/ruling-fold2.md 3): surf3.py excuses a named failing Item 3 row only while it is found once and its largest jump (unmasked, seated or seam-masked) is <= max.",
+ "_doc": "Gate FAILs recorded OPEN (P5). views: rows inherited from the restored base (c1); review.sh accepts views rc 1 only when every failing row is listed here, and viewscmp.json shows no listed row worse than the previous candidate. A candidate may remove rows it fixes; it never adds one. deferrals: a lead may defer a named G-edge / G-lamp row for one ruling; packet_check accepts face rc 1 only when every failing row is a deferral and its measured value is finite and <= max (no worse than when it was deferred). deferrals / item3 (r18/c3/i3/ruling-fold2.md 3): surf3.py excuses a named failing Item 3 row only while it is found once and its largest jump (unmasked, seated or seam-masked) is <= max. views_rebase: a lead may rebase one named views row to a measured candidate (blend_sha256); viewscmp applies it only when the base row equals from_p95_mm / from_max_mm exactly, and then compares the candidate with p95_mm / max_mm instead; every other row keeps its base.",
  "since": "c1",
  "views": [
   "photo-front/bonnet_front_edge",
@@ -696,5 +696,15 @@
     "ruled_on": "x66u mesh (sha 510fb40e5070): T_KEYS S band (x <= -66.5, |y| 9.5-13.25) 0.0983 at ['V y x -67.5', 12.0], outside 0.056; routed to the bonnet candidate (a level foot at |y| 11.5-13.5, slope <= 0.02/mm; new T_KEYS ruling)"
    }
   ]
+ },
+ "views_rebase": {
+  "photo-side/outline EXCESS": {
+   "from_p95_mm": 2.5877239656788573,
+   "from_max_mm": 3.1261012370707806,
+   "p95_mm": 2.5884073020881497,
+   "max_mm": 3.1261012370707806,
+   "blend_sha256": "bf0b07888de3ed4cb93f0e0f5e8cc6d56f5eaa26607610d12f5199256b7b073e",
+   "ruling": "r18/c5/ruling-c5-d9.md D-c: the ruled W1 tyre and W4 flank add 0.000683 mm to this one row's p95 (mm, not px); the base for this row only is c5 d9"
+  }
  }
 }

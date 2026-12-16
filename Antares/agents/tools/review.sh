@@ -53,6 +53,6 @@ else
   echo "viewscmp: no base packet with views/report.json (${BASE:-unset})" > "$OUT/viewscmp.log"; echo "viewscmp rc=2"; echo "viewscmp 2" >> "$OUT/rc.txt"
 fi
 # G-topology on fresh STL exports of every object (controls: topology.py --controls, rerun when the gate code changes).
-stage topology python3 "$HERE/topology.py" "$BLEND" "$OUT/topology"
+stage topology python3 "$HERE/topology.py" "$BLEND" "$OUT/topology" --baseline "$REF/topology_baseline_c5.json"   # c5: W3 retired the centre caps and hub plates
 grep -h 'RESULT' "$OUT"/*/report.md 2>/dev/null
 python3 "$HERE/packet_check.py" "$OUT" "$BLEND" "$SHA0"

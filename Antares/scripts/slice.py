@@ -35,6 +35,10 @@ ROOT = Path(__file__).resolve().parent.parent
 APP = Path("/Applications/BambuStudio.app/Contents")
 MACHINE = "Bambu Lab P2S 0.4 nozzle"
 PROCESS = "0.12mm High Quality @BBL P2S"
+# ruling-c5-d12: 0.08 layers over the upper wheel windows' outer-arc ceilings (hub z 9.45 + 4.05 .. + 7.05, the lip), 0.12
+# elsewhere, as a height-range modifier on every vehicle object; the wheel coupon (wheel_slice_probe) slices through the
+# same patch(), so the coupon and the car 3MF carry one definition. (min_z, max_z, layer_height), bed z, mm.
+LAYER_BANDS = ((13.50, 16.50, 0.08),)
 FILAMENT = "Bambu PLA Basic @BBL P2S"
 PALETTE = {"green": "#11251C", "black": "#171717", "silver": "#B9BEC2", "red": "#561721"}
 # Studio clips each overlapping volume by the volumes listed after it (measured: later wins),
@@ -307,17 +311,32 @@ def studio(work, label, args):
         raise ValueError(f"{label} failed ({result.returncode}): {reason}\n{log.read_text(errors='replace')[-3500:]}")
 
 
-def patch(work, groups, target):
+def layer_ranges(ids, bands=None):
+    """Metadata/layer_config_ranges.xml: every (object id, z offset) gets the same LAYER_BANDS, moved from assembled z
+    to the bed by the group's z offset (Bambu's shared reader: <objects><object id><range min_z max_z><option opt_key>).
+    The id is the object's 1-based place in the model, not its 3MF resource id: a resource id is silently dropped."""
+    bands = LAYER_BANDS if bands is None else bands
+    rows = ['<?xml version="1.0" encoding="utf-8"?>', "<objects>"]
+    for i, dz in ids:
+        rows.append(f' <object id="{i}">')
+        for lo, hi, h in bands:
+            rows += [f'  <range min_z="{lo + dz:.4f}" max_z="{hi + dz:.4f}">', f'   <option opt_key="layer_height">{h:.2f}</option>', "  </range>"]
+        rows.append(" </object>")
+    return "\n".join(rows + ["</objects>", ""]).encode()
+
+
+def patch(work, groups, target, bands=None):
     # CLI assembly stores extruders on volumes only. Re-open with real object
     # settings; do not reapply command-line profiles during the final slice.
+    # The vehicle also gets LAYER_BANDS (bands: a control's override) as height-range modifiers.
     with zipfile.ZipFile(work / "assembled.3mf") as src, zipfile.ZipFile(work / "project.3mf", "w") as dst:
         cfg = ET.fromstring(src.read("Metadata/model_settings.config"))
-        found = set()
+        found, oids = set(), []
         for obj in cfg.findall("object"):
             name = obj.find("metadata[@key='name']")
             idx = int(name.get("value").removeprefix("assemble_"))
             require(1 <= idx <= len(groups) and idx not in found, f"Unexpected assembled object: {idx}")
-            found.add(idx)
+            found.add(idx); oids.append((obj.get("id"), float(groups[idx-1]["offset"][2])))
             g = groups[idx-1]
             name.set("value", g["group"])
             for key, value in {"extruder": str(g["slot"]), **support(target, g)}.items():
@@ -326,12 +345,18 @@ def patch(work, groups, target):
                     meta = ET.SubElement(obj, "metadata", key=key)
                 meta.set("value", value)
         require(len(found) == len(groups), "CLI dropped a group during assembly")
+        order = re.findall(rb'<object id="(\d+)"[^>]*type="model"', src.read("3D/3dmodel.model"))
+        require([i.encode() for i, _ in oids] == order, f"model_settings objects {[i for i, _ in oids]} not in model order {order}")
+        oids = [(n, dz) for n, (_, dz) in enumerate(oids, 1)]
+        ranges = target == "vehicle" and (LAYER_BANDS if bands is None else bands)
         for item in src.infolist():
-            if re.fullmatch(r"Metadata/plate_\d+\.gcode(?:\.md5)?", item.filename):
+            if re.fullmatch(r"Metadata/plate_\d+\.gcode(?:\.md5)?", item.filename) or (ranges and item.filename == "Metadata/layer_config_ranges.xml"):
                 continue
             data = (ET.tostring(cfg, encoding="utf-8", xml_declaration=True)
                     if item.filename == "Metadata/model_settings.config" else src.read(item))
             dst.writestr(item, data)
+        if ranges:
+            dst.writestr("Metadata/layer_config_ranges.xml", layer_ranges(oids, ranges))
 
 
 def build(args):

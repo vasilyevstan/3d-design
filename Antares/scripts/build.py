@@ -251,6 +251,33 @@ def arch_top(x):
     for ax in AX:
         if abs(x-ax)<=AR+1e-6: return ARC_Z+sqrt(max(0,AR*AR-(x-ax)**2))
     return ARC_Z
+# c5 W4: the front arch's fore flank follows the owner's side photograph. Its edge (angle a about (AX[0], ARC_Z), 0 = aft) is
+# the larger of a fit circle and a floor about the hub (9.887, 10.085 finished, so the tyre keeps 0.40), bridged by their outer
+# bitangent arc of radius W4_RB (max() alone leaves a reflex notch at 139.4 deg that no inner fillet makes convex; the straight
+# common tangent, R infinite, printed 0.003 deg concave once the roll's 3D edge is seen in perspective, D7). The flank blends
+# C1 into the unchanged AR-.53 circle over 75-105 deg; the rear arch is untouched.
+W4_CF, W4_RF, W4_RH, W4_RB = (AX[0]+1.020, 10.510), 9.970, 9.887, 50.0
+def _w4_bitangent():
+    (fx,fz),hx,hz=W4_CF,AX[0],HUB_Z; d1,d2=W4_RB-W4_RF,W4_RB-W4_RH; D=sqrt((hx-fx)**2+(hz-fz)**2); ex,ez=(hx-fx)/D,(hz-fz)/D
+    a=(d1*d1-d2*d2+D*D)/(2*D); h=sqrt(d1*d1-a*a); best=None
+    for sg in (1,-1):   # the big circle holds both and touches each from outside; keep the one on the fore-upper side
+        cx,cz=fx+a*ex-sg*h*ez,fz+a*ez+sg*h*ex
+        tf=(cx+W4_RB*(fx-cx)/d1,cz+W4_RB*(fz-cz)/d1); th=(cx+W4_RB*(hx-cx)/d2,cz+W4_RB*(hz-cz)/d2)
+        if best is None or -tf[0]+tf[1]>-best[1][0]+best[1][1]: best=((cx,cz),tf,th)
+    return best
+W4_CB, W4_T1, W4_T2 = _w4_bitangent()
+W4_A1, W4_A2 = (math.atan2(p[1]-ARC_Z,p[0]-AX[0]) for p in (W4_T1,W4_T2))
+assert abs(math.degrees(W4_A1)-133.61)<.01 and abs(math.degrees(W4_A2)-145.19)<.01, (math.degrees(W4_A1),math.degrees(W4_A2))
+def _ray_circle(c,R,a):
+    ux,uz=cos(a),sin(a); wx,wz=AX[0]-c[0],ARC_Z-c[1]; b=ux*wx+uz*wz
+    return -b+sqrt(b*b-(wx*wx+wz*wz-R*R))
+def arch_edge(ax,a):
+    w=(math.degrees(a)-75)/30
+    if ax!=AX[0] or w<=1e-9: return AR-.53
+    w=min(1,w); w=w*w*(3-2*w)
+    fore=_ray_circle(W4_CF,W4_RF,a) if a<=W4_A1 else _ray_circle((AX[0],HUB_Z),W4_RH,a) if a>=W4_A2 else _ray_circle(W4_CB,W4_RB,a)
+    return (AR-.53)*(1-w)+fore*w
+def arch_d(ax,a): return arch_edge(ax,a)-(AR-.53)
 def r_fix(xp,z): return sqrt(1.75**2+(Y(xp-1.75,min(z,ZB(xp-1.75)))-YP)**2)+SHUT
 def arc(xp): return lambda z,y: xp-sqrt(max(0,r_fix(xp,z)**2-(y-YP)**2))
 def solve(xc,z,yf):
@@ -391,7 +418,7 @@ def side(name, cols, s, g="fixed", c="green", r=.1, curl=True, rows=ROWS, grids=
         iy=(lambda x,z: YP+tin(x,z)) if tin else inner_y
         o_,i_=[],[]
         for f in rows:
-            z=zlo+(zhi-zlo)*f
+            z=zlo(f,zhi) if callable(zlo) else zlo+(zhi-zlo)*f   # a callable zlo is the column's own row map (c5 W4)
             x=solve(xo,z,lambda x:Y(x,z)); o_.append((x,s*Y(x,z),z))
             x=solve(xi,z,lambda x:iy(x,z)); i_.append((x,s*iy(x,z),z))
         if curl:
@@ -825,13 +852,28 @@ SIDES=((-1,"L"),(1,"R"))
 
 # ---------------------------------------------------------------- B. fixed body sides, sills and posts
 def arch_xs(ax,lo=-99,hi=99): return [x for x in (ax-AR*cos(pi*j/36) for j in range(37)) if lo<=x<=hi]
+W4_PIN=22.0   # design z: G-regress c5's box top is 22.5 fin (22.06 d)
+def front_arch_col(x):   # c5 W4: the wing's fore cut follows arch_edge; samples outside the blend keep their exact values
+    a=math.acos(max(-1,min(1,(x-AX[0])/AR))); d=arch_d(AX[0],a)
+    if d==0: return (x,x,arch_top(x),None,None)
+    # The column keeps its c4 x and rows from row kp up, where row kp+1 is the highest row at or under W4_PIN, so every face whose
+    # shape or shading changes stays under the pin (moving the whole column to the new edge point resampled the wing to its belt,
+    # up to 0.034 fin off the c4 surface above the box). Below row kp the rows blend from the new edge point to row kp's c4 vertex.
+    r=AR+d; xn,zn=AX[0]+r*cos(a),ARC_Z+r*sin(a); z0=arch_top(x); zhi=ZB(x)
+    zs=[z0+(zhi-z0)*f for f in FWROWS]; kp=max(k for k in range(len(zs)-1) if zs[k+1]<=W4_PIN); zp=zs[kp]
+    assert kp>=1 and zp-zn>.3, (x,kp,zp,zn)
+    def zmap(f,zh):
+        z=z0+(zh-z0)*f
+        return z if z>=zp else zn+(z-z0)*(zp-zn)/(zp-z0)
+    xmap=lambda z,y: x+(xn-x)*min(1,max(0,(zp-z)/(zp-zn)))
+    return (xmap,xmap,zmap,zhi,None)
 # The wing's front end (wing_end) steps back to the lamp's corner between z 17 and 17.9 and forward on to the lip's face line over
 # z 21.9-22.3. ROWS has a single row in each step, which cut it into facets; these extra rows let each step round off as one smooth S.
 FW_Z0, FW_ZT = 13, ZB(NX(-66))   # foot and top of the front end's column
 FWROWS=sorted(set(ROWS)|{round((z-FW_Z0)/(FW_ZT-FW_Z0),4) for z in (17.1,17.25,17.4,17.55,17.7,21.9,21.96,22.07,22.13,22.23)})
 for s,L in SIDES:
     cs=[(wing_end,wing_end,13,None,None)]+[(x,x,13,None,None) for x in map(NX,(-63.1,-62,-60.3,-58.75))]
-    cs+=[(x,x,arch_top(x),None,None) for x in arch_xs(AX[0])]
+    cs+=[front_arch_col(x) for x in arch_xs(AX[0])]
     cs+=[(x,x,6.6,None,None) for x in (-34.22,-33.75)]+[(arc(XF),arc(XF),6.6,None,None)]
     if shell_only:
         if s == -1: wing_sections = {}
@@ -1355,6 +1397,7 @@ for k in range(3,12):   # the first rib (x -62.9) is gone: the nose's 20 degree 
     x0=max(-69.4+2.7*k,-62.9); ys=seq(-(bonnet_hw(x0)-.8),bonnet_hw(x0)-.8,33)   # ends buried .5 inside the side rails; the first rib stays well back from the lamps' rear faces
     slab("Bonnet stiffening rib",[[(x,y,bonnet_top(x,y)-.55) for y in ys] for x in (x0-.4,x0+.4)],
          [[(x,y,land(x,y)+.24+RG) for y in ys] for x in (x0-.4,x0+.4)],"bonnet","green",.06)
+ST_CLAMP, TUB_RO = 18.80, AR+.4   # c5 D5a: the strut towers' |y| clamp; the wheel tubs' outer radius (design)
 GXS=seq(-64.6,-59.6,9)+seq(-57.93,-34.6,15)   # gutter-landing rows, shared with the rails: denser where the lifted nose curves the surface, so both chords agree
 for s,L in SIDES:   # inner-frame side rails cap the rib ends, as on the boot lid
     xs=[x for x in GXS if -62.8<=x<=-39.5]   # the rails' front ends stay 0.6 further back than before: the leaning lamp faces came back to within 0.17 of them
@@ -1366,11 +1409,22 @@ for s,L in SIDES:
     top,base=[],[]
     for x in GXS:   # stops behind the lamp face at the front, which it would otherwise show through
         y0=bonnet_hw(x)-2.6; ys=seq(y0,min(inner_y(x,land(x,y0))+.3,yface(x)),5)
-        top.append([(x,s*y,land(x,y)) for y in ys]); base.append([(x,s*y,land(x,y)-1.0-(y-y0)) for y in ys])
+        # c5 D5 B3: over the front arch the base rests on the wheel tub's outer surface (r 12.0 about the tub centre, 0.05
+        # into it) instead of hanging through the tub's ceiling into the arch; the tub carries it in print
+        # The base mesh stays c4's; c5_post_bake cuts the floor from the bevelled stock, so the bevel's global clamp-overlap
+        # does not move the landing's vertices above the floor (flooring the base vertices here moved them by up to 0.025).
+        tub=9.7+sqrt(TUB_RO**2-(x-AX[0])**2)-.05 if abs(x-AX[0])<TUB_RO else -99
+        top.append([(x,s*y,land(x,y)) for y in ys]); base.append([(x,s*y,land(x,y)-1.0-(y-y0),tub) for y in ys])
+    th=min(t[2]-max(b[2],b[3]) for tc,bc in zip(top,base) for t,b in zip(tc,bc)); print(f"{L} bonnet gutter landing: thinnest {th:.3f}")
+    base=[[b[:3] for b in bc] for bc in base]
+    assert th>=.5, "c5 D5 B3: the gutter landing must stay a solid slab"
     slab(L+" bonnet gutter landing",top,base,"fixed","green",.06)
     A=[2*pi*i/24 for i in range(24)]; ring=[(-46.5+1.9*cos(a),s*16.8+1.9*sin(a)) for a in A]
     zr=min(land(x,y) for x,y in ring)-.35   # the collar's underside and the tower top follow the lowered bonnet's landing
-    tube(L+" strut tower",[(-46.5,s*16.8,15.7),(-46.5,s*16.8,zr+.1)],2.58,c="green",n=24)
+    tw=tube(L+" strut tower",[(-46.5,s*16.8,15.7),(-46.5,s*16.8,zr+.1)],2.58,c="green",n=24)
+    # c5 D5a A: the tower's outboard side is flattened at |y| 18.80, 0.05 inside the front liner's outer face, so it no longer
+    # shows in the front arch above the tyre (it reached |y| 19.38)
+    # (the clamp itself is applied in c5_post_bake, on the bevelled stock, so the vertices inside it stay c4's)
     rings(L+" strut top landing",[[(x,y,zr) for x,y in ring],[(x,y,land(x,y)) for x,y in ring]],"fixed","silver",.04)
 ys=seq(-24.6,24.6,99)   # fine enough that its chords follow the surface the lifted nose curves, under the rails' front ends
 xc=lambda y,d: max(-65.6,xface(y)+.35)+d   # follows the lamp face where the swept nose comes back behind x -65.6
@@ -2434,61 +2488,212 @@ rings("Tailpipe",pipe_rows([(70.6,PIPE_R),(PIPE_X-.25,PIPE_R),(PIPE_X,PIPE_R-.1)
 rings("Tailpipe core",pipe_rows([(PIPE_X-1.25,.53),(PIPE_X-.6,.53)],PIPE_Y,PIPE_Z),"fixed","black")   # .03 into the wall, so their surfaces never share a plane
 
 # ---------------------------------------------------------------- G. wheels, interior, engine bay
+# c5 (round 18, ruling-c5-final): the exterior study's wheels, built only with --shell-only; Phase B keeps the c4 wheel
+# below verbatim until its joint is redesigned (c5J). Finished targets (design = finished / 1.02002): tyre 19.33 across at
+# the hub row, flat on the ground over a 4.06 chord; a bright lip band r 6.40-7.05; a flat face 0.30 behind the lip tip
+# with five windows r 4.00-6.25 (27 deg wide at r 4.2, 34 at 4.5, 38 from 5.0 to 5.9) over a black floor 0.60 deep; a flat
+# cap 1.96 across, 0.15 proud. D2 (ruling-c5-d2): five dark lug rings 1.12 across, 0.35 deep, on PCD 3.56 between the
+# windows, each a black floor (tyre filament) with a silver nut standing to 0.10 below the face; D3/D4: a silver brake
+# disc r 5.85-6.20 (0.60 thick, 0.40 behind the face's back) on a black hat ring shows in the windows' outer part.
+# The slicer clips overlapping volumes in the order green, black, red, silver (silver wins), so the black floors are cut
+# out of the silver face and the silver nuts and disc may overlap black.
+C5_TR=lambda r: 6.912+(r-6.27)*(9.4753-6.912)/(9.72-6.27)
+C5_TYRE=[(-2.87,6.27),(-2.84,8.3),(-2.48,9.24),(-1.85,9.63),(-1.25,9.72),(-1.10,9.52),(-.86,9.72),(.78,9.72),(.95,9.54),
+         (1.15,9.72),(1.90,9.63),(2.55,9.2),(2.90,8.24),(2.88,6.27)]
+C5_LIP=[(1.75,6.274),(1.75,7.12),(2.78,7.12),(2.83,6.95),(2.86,6.85),(2.86,6.274)]   # front band to the bead (6.912), keyed 0.208 into the rubber (W1: >= 0.20) and 0.23 over the face
+# 0.85 thick, back 0.245 into the well; the hub boss (r <= 3.725) runs back to 0.940, so 0.86 of stock stands behind each lug floor
+C5_FACE=[(.940,0.0),(.940,3.725),(1.733,3.725),(1.733,6.50),(2.566,6.50),(2.566,.961),(2.713,.961),(2.713,0.0)]
+# Brake disc (r in, r out, front, thickness) behind the windows' outer part (D3/D4: the first inner radius of 5.70, 5.85,
+# 6.00 to pass both photo rows; its band, 0.281 front, is nearest the photograph's own 0.294). None leaves the floor plain.
+C5_DISC=(5.85/FIN,6.20/FIN,1.733-.40/FIN,.60/FIN)
+C5_WELL=[(-2.60,3.70),(-2.60,6.60),(1.978,6.60),(1.978,3.70)]
+if C5_DISC:   # the floor, grooved where the disc shows
+    C5_WELL[2:3]=[(1.978,6.60),(1.978,C5_DISC[1]),(C5_DISC[2]-C5_DISC[3],C5_DISC[1]),(C5_DISC[2]-C5_DISC[3],C5_DISC[0]),(1.978,C5_DISC[0])]
+C5_WIN=[(4.118,.2356),(4.412,.2967),(4.902,.3316),(5.784,.3316)]   # window half-angle (rad) by radius
+C5_WIN_R,C5_WIN_RC=(3.922,6.127),(.294,.392)                        # window radial span; inner and outer corner radius (ruling-c5-d12:
+# D-b withdrawn: the F4 strand is on the outer-arc ceiling, not the corner; R .588 failed A-kink, .490 and .294 kept the strand)
+# PCD radius, ring radius, nut radius, ring depth, floor, nut below face. The nut is 0.54 across (D2: 0.50 +- 0.04): a
+# horizontal pin prints only where its chord is a bead wide, so 0.50 left 2 layers at some phases and 0.54 keeps >= 3.
+C5_LUG=(1.78/FIN,.56/FIN,.27/FIN,.35/FIN,.45/FIN,.10/FIN)
+def c5_hw(r):
+    """Window half-angle at radius r: monotone cubic (Fritsch-Carlson) through C5_WIN, so the sides are smooth and never
+    overshoot the table; below the first row it runs on at the end slope, flat beyond the last."""
+    k=C5_WIN; h=[b-a for (a,u),(b,v) in zip(k,k[1:])]
+    d=[(v-u)/(b-a) for (a,u),(b,v) in zip(k,k[1:])]
+    def end(h0,h1,d0,d1):
+        e=((2*h0+h1)*d0-h0*d1)/(h0+h1)
+        return 0.0 if e*d0<=0 else (3*d0 if d0*d1<=0 and abs(e)>3*abs(d0) else e)
+    m=[end(h[0],h[1],d[0],d[1])]+[0.0 if d0*d1<=0 else 3*(h0+h1)/((2*h1+h0)/d0+(h1+2*h0)/d1)
+       for h0,h1,d0,d1 in zip(h,h[1:],d,d[1:])]+[end(h[-1],h[-2],d[-1],d[-2])]
+    if r<=k[0][0]: return k[0][1]+(r-k[0][0])*m[0]   # the wedge keeps narrowing into the hub, as photographed
+    if r>=k[-1][0]: return k[-1][1]
+    for i,((a,u),(b,v)) in enumerate(zip(k,k[1:])):
+        if r<=b:
+            h=b-a; t=(r-a)/h
+            return (2*t**3-3*t**2+1)*u+(t**3-2*t**2+t)*h*m[i]+(-2*t**3+3*t**2)*v+(t**3-t**2)*h*m[i+1]
+def c5_window():
+    """The window outline in its own frame (x along the window's centre line). Each corner is a true circle tangent to
+    the arc and to the side curve itself (the side bends within a corner's reach, so straight tangents would notch it)."""
+    r0,r1=C5_WIN_R; Ri,Ro=C5_WIN_RC
+    side=[Vector((r*cos(c5_hw(r)),r*sin(c5_hw(r)),0)) for r in seq(r0,r1,442)]
+    def near(c):
+        best=None
+        for a,b in zip(side,side[1:]):
+            e=b-a; t=min(1,max(0,(c-a).dot(e)/e.dot(e))); q=a+e*t; d=(c-q).length
+            if best is None or d<best[0]: best=(d,q)
+        return best
+    def corner(rc,R):
+        lo,hi=0.0,c5_hw(rc)
+        for _ in range(40):
+            t=(lo+hi)/2
+            if near(Vector((rc*cos(t),rc*sin(t),0)))[0]>R: lo=t
+            else: hi=t
+        t=(lo+hi)/2; c=Vector((rc*cos(t),rc*sin(t),0)); return t,c,near(c)[1]
+    def arc(c,R,p,q,n=12):
+        a0=math.atan2((p-c).y,(p-c).x); da=(math.atan2((q-c).y,(q-c).x)-a0+pi)%(2*pi)-pi
+        return [c+Vector((R*cos(a0+da*k/n),R*sin(a0+da*k/n),0)) for k in range(n+1)]
+    ti,ci,si=corner(r0+Ri,Ri); to,co,so=corner(r1-Ro,Ro)
+    pt=lambda r,t: Vector((r*cos(t),r*sin(t),0))
+    half=[pt(r0,t) for t in seq(0,ti,max(3,int(ti*r0/.04)))][:-1]
+    half+=arc(ci,Ri,pt(r0,ti),si)
+    half+=[p for p in side[::8] if si.length+.02<p.length<so.length-.02]
+    half+=arc(co,Ro,so,pt(r1,to))
+    half+=[pt(r1,t) for t in seq(to,0,max(3,int(to*r1/.04)))][1:]
+    return half+[Vector((p.x,-p.y,0)) for p in half[-2:0:-1]]
+def c5_wheel(x,n,s,L,g):
+    def lathe_rows(profile,angles): return [[(x+r*cos(a),s*(23.6+o),max(0,HUB_Z+r*sin(a))) for o,r in profile] for a in angles]
+    deg=[360*j/96 for j in range(96)]
+    for o,r in C5_TYRE:
+        rd=C5_TR(r)
+        if rd>HUB_Z: p=math.degrees(math.acos(HUB_Z/rd)); deg+=[270-p,270+p]
+    ang=[]
+    for d in sorted(deg):
+        if not ang or d-ang[-1]>.05: ang.append(d)
+    rings(f"{L} {n} tyre",lathe_rows([(o,C5_TR(r)) for o,r in C5_TYRE],[math.radians(d) for d in ang]),g,"black",loop=True)
+    uni=[2*pi*j/96 for j in range(96)]
+    rings(f"{L} {n} wheel well",lathe_rows(C5_WELL,uni),g,"black",loop=True)
+    rings(f"{L} {n} rim lip",lathe_rows(C5_LIP,uni),g,"silver",loop=True)
+    # the face, hub disc and cap: one closed lathe with the windows and stud recesses cut out of it
+    ring=C5_FACE[1:-1]; vs=[]
+    for a in uni: vs+=[(x+r*cos(a),s*(23.6+o),HUB_Z+r*sin(a)) for o,r in ring]
+    k=len(ring); c0,c1=len(vs),len(vs)+1
+    vs+=[(x,s*(23.6+C5_FACE[0][0]),HUB_Z),(x,s*(23.6+C5_FACE[-1][0]),HUB_Z)]
+    fs=[[i*k+j,((i+1)%96)*k+j,((i+1)%96)*k+j+1,i*k+j+1] for i in range(96) for j in range(k-1)]
+    fs+=[[c0,((i+1)%96)*k,i*k] for i in range(96)]+[[c1,i*k+k-1,((i+1)%96)*k+k-1] for i in range(96)]
+    cv,cf=[],[]
+    def prism(poly,o0,o1):
+        b=len(cv); m=len(poly)
+        for o in (o0,o1): cv.extend((x+p[0],s*(23.6+o),HUB_Z+p[1]) for p in poly)
+        cf.extend([b+i,b+(i+1)%m,b+m+(i+1)%m,b+m+i] for i in range(m))
+        cf.append(list(range(b+m-1,b-1,-1))); cf.append(list(range(b+m,b+2*m)))
+    win=c5_window(); front=C5_FACE[-3][0]; pr,rr,nr,dp,fl,nb=C5_LUG; floor=front-dp
+    circ=lambda c,r,m=32: [(c[0]+r*cos(t),c[1]+r*sin(t)) for t in [2*pi*q/m for q in range(m)]]
+    lugs=[]
+    for j in range(5):
+        a=-pi/2+2*pi*j/5
+        prism([(p.x*cos(a)-p.y*sin(a),p.x*sin(a)+p.y*cos(a)) for p in win],1.60,2.70)
+        b=a+pi/5; c=(pr*cos(b),pr*sin(b)); lugs.append(c)
+        prism(circ(c,rr),floor-fl,2.80)   # the pocket: the lug's black floor and the open ring above it
+    def bare(name,v,f):
+        me=bpy.data.meshes.new(name); me.from_pydata(v,[],f)
+        bm=bmesh.new(); bm.from_mesh(me); bmesh.ops.recalc_face_normals(bm,faces=bm.faces); bm.to_mesh(me); bm.free()
+        o=bpy.data.objects.new(name,me); bpy.context.scene.collection.objects.link(o); return o
+    face,cut=bare("c5 face blank",vs,fs),bare("c5 face cutter",cv,cf)
+    bo=face.modifiers.new("Windows and studs","BOOLEAN"); bo.operation="DIFFERENCE"; bo.solver="EXACT"; bo.object=cut
+    dg=bpy.context.evaluated_depsgraph_get(); ev=face.evaluated_get(dg)
+    # the boolean leaves n-gons with collinear points on a radial lathe edge; a plain fill of those makes zero-area
+    # triangles (d10 R front: 2), so the n-gons are triangulated BEAUTY here and none may be left under 1e-10 mm^2
+    bm=bmesh.new(); bm.from_mesh(ev.to_mesh()); ev.to_mesh_clear()
+    bmesh.ops.remove_doubles(bm,verts=bm.verts,dist=1e-6)   # coincident cut points (a hole through the hub) give zero-length edges
+    bmesh.ops.triangulate(bm,faces=[f for f in bm.faces if len(f.verts)>4],quad_method="BEAUTY",ngon_method="BEAUTY")
+    flat=lambda t:any((t[i]-t[0]).cross(t[i+1]-t[0]).length/2<1e-10 for i in range(1,len(t)-1))   # the exporter's fan (quads: 0-2)
+    bmesh.ops.triangulate(bm,faces=[f for f in bm.faces if len(f.verts)==4 and flat([v.co for v in f.verts])],quad_method="BEAUTY",ngon_method="BEAUTY")
+    for _ in range(4):   # a narrower window (wheel_probe fb12) leaves a triangle of 3 collinear points: merge it into its
+        bad=[f for f in bm.faces if len(f.verts)==3 and flat([v.co for v in f.verts])]   # neighbour over its long edge, refill
+        if not bad: break
+        bmesh.ops.dissolve_edges(bm,edges=list({max(f.edges,key=lambda e:e.calc_length()) for f in bad}))
+        bmesh.ops.triangulate(bm,faces=[f for f in bm.faces if len(f.verts)>3 and flat([v.co for v in f.verts])],quad_method="BEAUTY",ngon_method="BEAUTY")
+    bm.faces.ensure_lookup_table()
+    sliver=[f.index for f in bm.faces if flat([l.vert.co for l in f.loops])]
+    assert not sliver,f"{L} {n} wheel face: zero-area triangles {sliver[:5]}"
+    rv=[tuple(v.co) for v in bm.verts]; rf=[tuple(v.index for v in f.verts) for f in bm.faces]; bm.free()
+    for o in (face,cut):
+        d=o.data; bpy.data.objects.remove(o,do_unlink=True); bpy.data.meshes.remove(d)
+    mesh(f"{L} {n} perforated wheel face",rv,rf,g,"silver",smooth=False)
+    def cyls(name,cs,r,o0,o1,col,m=32):   # coaxial-free cylinders (axis along y), one island each
+        v,f=[],[]
+        for c in cs:
+            b=len(v)
+            for o in (o0,o1): v.extend((x+px,s*(23.6+o),HUB_Z+pz) for px,pz in circ(c,r,m))
+            f.extend([b+i,b+(i+1)%m,b+m+(i+1)%m,b+m+i] for i in range(m))
+            f.append(list(range(b+m-1,b-1,-1))); f.append(list(range(b+m,b+2*m)))
+        mesh(name,v,f,g,col,smooth=False)
+    cyls(f"{L} {n} lug floors",lugs,rr+.02,floor-fl-.02,floor,"black")    # 0.02 into the face all round: the face wins there
+    # rooted 0.20, so the nut is 0.45 long and prints (rooted 0.05 it was 0.30, under a bead, and vanished); behind it 0.25
+    # of black is under a bead too, so at the nut's own layers the ring prints as an open slot 0.80 deep (slice diagnostic)
+    cyls(f"{L} {n} wheel nuts",lugs,nr,floor-.20,front-nb,"silver")
+    if C5_DISC:
+        r0,r1,o1,t=C5_DISC
+        rings(f"{L} {n} brake disc",lathe_rows([(o1-t-.02,r0-.012),(o1-t-.02,r1+.012),(o1,r1+.012),(o1,r0-.012)],uni),g,"silver",loop=True)
+        rings(f"{L} {n} disc hat",lathe_rows([(o1-t,3.627),(o1-t,r0),(o1,r0),(o1,3.627)],uni),g,"black",loop=True)   # joins the hub boss (r 3.725)
 for s,L in SIDES:
     for x,n in ((AX[0],"front"),(AX[1],"rear")):
         g=f"{L}_{n}_wheel"
         def lathe(name,profile,col):
             rows=[[(x+r*cos(a),s*(23.6+o),max(0,HUB_Z+r*sin(a))) for o,r in profile] for a in [2*pi*j/96 for j in range(96)]]
             return rings(f"{L} {n} {name}",rows,g,col,loop=True)
-        # W1/W2 (round 16): the tread (old r 9.72) lands on HUB_Z, so the tyre is 18.9 across, and the bead (old r 6.27) on the
-        # 12.7 rim lip (r 6.225 design): the sidewall reads 3.1 deep, as photographed. Old radii map linearly between the two.
-        TR=lambda r: 6.225+(r-6.27)*(HUB_Z-6.225)/(9.72-6.27)
-        lathe("tyre",[(o,TR(r)) for o,r in [(-2.87,6.27),(-2.84,8.3),(-2.48,9.24),(-1.85,9.63),(-1.25,9.72),(-1.10,9.52),(-.86,9.72),(.78,9.72),(.95,9.54),(1.15,9.72),(1.90,9.63),(2.55,9.2),(2.90,8.24),(2.88,6.27)]],"black")
-        lathe("wheel well",[(-2.60,3.2),(-2.6,5.6),(2.37,5.6),(2.37,3.2)],"black")
-        # The lip's visible edge is the tyre's bead (r 6.225); its buried outer part (to 6.29) and its inner edge (5.30, 0.225 inside
-        # the face's outer edge) make lip, face and tyre one overlapping body: no 0.03 film between face and lip.
-        lathe("rim lip",[(2.24,5.30),(2.24,6.26),(2.77,6.29),(2.86,6.05),(2.79,5.30)],"silver")   # the tip stays 0.03 inside the sidewall (2.89 there): at 2.90 it broke through as a hairline sliver along the whole rim
-        # The owner's five-spoke alloy: one continuous face, five wide wedge windows (about 40 deg at their widest,
-        # narrowing towards the hub) with a window pointing straight down. The face plate runs in over the bearing
-        # race (r 3.40), so only the fixed axle head and its 0.4 gap show as a hub. Only the silver face turns.
-        WIN_HW=[(4.30,.19),(4.45,.235),(4.70,.28),(5.00,.31),(5.35,.335),(5.70,.345),(6.10,.349),(6.40,.349)]   # window half-angle (rad) by radius, measured from the photograph
-        verts,faces,indices=[],[],{}
-        FACE_K=.85   # W2: the face scales inside the 12.7 lip (outer edge 6.5 -> 5.525, 0.225 into the lip)
-        def face_vertex(r,t,o):
-            r*=FACE_K; p=(x+r*cos(t),s*(23.6+o),HUB_Z+r*sin(t)); k=tuple(round(v,5) for v in p)
-            if k not in indices: indices[k]=len(verts); verts.append(p)
-            return indices[k]
-        for j in range(5):
-            a=-pi/2+2*pi*j/5; ringset=[[],[],[],[]]
-            for t in seq(0,2*pi,65)[:-1]:
-                u,v=cos(t),sin(t); q=1/max(abs(u),abs(v))
-                r0,t0=4.95+1.55*u*q,a+.2*pi*v*q
-                u=math.copysign(abs(u)**(1/3),u);v=math.copysign(abs(v)**(1/3),v)
-                r1=5.175+.875*u; t1=a+curve(r1,WIN_HW)*v
-                for ring,(r,ang,o) in zip(ringset,((r0,t0,2.94),(r1,t1,2.94),(r1,t1,2.23),(r0,t0,2.23))):
-                    ring.append(face_vertex(r,ang,o))
-            for h in range(4):
-                front,back=ringset[h],ringset[(h+1)%4]
-                for i in range(len(front)):
-                    k=(i+1)%len(front)
-                    if h==3 and abs((verts[front[i]][0]-x)**2+(verts[front[i]][2]-HUB_Z)**2-
-                                    ((verts[front[k]][0]-x)**2+(verts[front[k]][2]-HUB_Z)**2))>.0001*FACE_K**2: continue
-                    faces.append((front[i],front[k],back[k],back[i]))
-        weld_slivers(mesh(f"{L} {n} perforated wheel face",verts,faces,g,"silver",.075))
-        # W3 (round 16): a 4.0 (finished) centre cap on a closed hub plate. The plate runs 0.21 under the face's inner edge (r 2.89),
-        # 0.64 behind its front, so the square sightline through the wheel centre is shut; the cap stands just proud of the face.
-        def solid(name,profile,col):   # a closed lathe whose first and last profile points lie on the axis: one centre vertex each, fans
-            ring=[(o,r) for o,r in profile[1:-1]]; n=96; vs=[]
-            for a in [2*pi*j/n for j in range(n)]:
-                vs+=[(x+r*cos(a),s*(23.6+o),HUB_Z+r*sin(a)) for o,r in ring]
-            m=len(ring); c0,c1=len(vs),len(vs)+1
-            vs+=[(x,s*(23.6+profile[0][0]),HUB_Z),(x,s*(23.6+profile[-1][0]),HUB_Z)]
-            fs=[[i*m+j,((i+1)%n)*m+j,((i+1)%n)*m+j+1,i*m+j+1] for i in range(n) for j in range(m-1)]
-            fs+=[[c0,((i+1)%n)*m,i*m] for i in range(n)]+[[c1,i*m+m-1,((i+1)%n)*m+m-1] for i in range(n)]
-            return mesh(f"{L} {n_} {name}",vs,fs,g,col)
-        n_=n
-        solid("hub plate",[(2.20,0.0),(2.20,3.10),(2.60,3.10),(2.60,0.0)],"silver")
-        solid("centre cap",[(2.50,0.0),(2.50,1.96),(2.88,1.96),(2.98,1.80),(3.02,1.2),(3.03,0.0)],"silver")
+        if shell_only:
+            c5_wheel(x,n,s,L,g)
+        else:
+            # W1/W2 (round 16): the tread (old r 9.72) lands on HUB_Z, so the tyre is 18.9 across, and the bead (old r 6.27) on the
+            # 12.7 rim lip (r 6.225 design): the sidewall reads 3.1 deep, as photographed. Old radii map linearly between the two.
+            TR=lambda r: 6.225+(r-6.27)*(HUB_Z-6.225)/(9.72-6.27)
+            lathe("tyre",[(o,TR(r)) for o,r in [(-2.87,6.27),(-2.84,8.3),(-2.48,9.24),(-1.85,9.63),(-1.25,9.72),(-1.10,9.52),(-.86,9.72),(.78,9.72),(.95,9.54),(1.15,9.72),(1.90,9.63),(2.55,9.2),(2.90,8.24),(2.88,6.27)]],"black")
+            lathe("wheel well",[(-2.60,3.2),(-2.6,5.6),(2.37,5.6),(2.37,3.2)],"black")
+            # The lip's visible edge is the tyre's bead (r 6.225); its buried outer part (to 6.29) and its inner edge (5.30, 0.225 inside
+            # the face's outer edge) make lip, face and tyre one overlapping body: no 0.03 film between face and lip.
+            lathe("rim lip",[(2.24,5.30),(2.24,6.26),(2.77,6.29),(2.86,6.05),(2.79,5.30)],"silver")   # the tip stays 0.03 inside the sidewall (2.89 there): at 2.90 it broke through as a hairline sliver along the whole rim
+            # The owner's five-spoke alloy: one continuous face, five wide wedge windows (about 40 deg at their widest,
+            # narrowing towards the hub) with a window pointing straight down. The face plate runs in over the bearing
+            # race (r 3.40), so only the fixed axle head and its 0.4 gap show as a hub. Only the silver face turns.
+            WIN_HW=[(4.30,.19),(4.45,.235),(4.70,.28),(5.00,.31),(5.35,.335),(5.70,.345),(6.10,.349),(6.40,.349)]   # window half-angle (rad) by radius, measured from the photograph
+            verts,faces,indices=[],[],{}
+            FACE_K=.85   # W2: the face scales inside the 12.7 lip (outer edge 6.5 -> 5.525, 0.225 into the lip)
+            def face_vertex(r,t,o):
+                r*=FACE_K; p=(x+r*cos(t),s*(23.6+o),HUB_Z+r*sin(t)); k=tuple(round(v,5) for v in p)
+                if k not in indices: indices[k]=len(verts); verts.append(p)
+                return indices[k]
+            for j in range(5):
+                a=-pi/2+2*pi*j/5; ringset=[[],[],[],[]]
+                for t in seq(0,2*pi,65)[:-1]:
+                    u,v=cos(t),sin(t); q=1/max(abs(u),abs(v))
+                    r0,t0=4.95+1.55*u*q,a+.2*pi*v*q
+                    u=math.copysign(abs(u)**(1/3),u);v=math.copysign(abs(v)**(1/3),v)
+                    r1=5.175+.875*u; t1=a+curve(r1,WIN_HW)*v
+                    for ring,(r,ang,o) in zip(ringset,((r0,t0,2.94),(r1,t1,2.94),(r1,t1,2.23),(r0,t0,2.23))):
+                        ring.append(face_vertex(r,ang,o))
+                for h in range(4):
+                    front,back=ringset[h],ringset[(h+1)%4]
+                    for i in range(len(front)):
+                        k=(i+1)%len(front)
+                        if h==3 and abs((verts[front[i]][0]-x)**2+(verts[front[i]][2]-HUB_Z)**2-
+                                        ((verts[front[k]][0]-x)**2+(verts[front[k]][2]-HUB_Z)**2))>.0001*FACE_K**2: continue
+                        faces.append((front[i],front[k],back[k],back[i]))
+            weld_slivers(mesh(f"{L} {n} perforated wheel face",verts,faces,g,"silver",.075))
+            # W3 (round 16): a 4.0 (finished) centre cap on a closed hub plate. The plate runs 0.21 under the face's inner edge (r 2.89),
+            # 0.64 behind its front, so the square sightline through the wheel centre is shut; the cap stands just proud of the face.
+            def solid(name,profile,col):   # a closed lathe whose first and last profile points lie on the axis: one centre vertex each, fans
+                ring=[(o,r) for o,r in profile[1:-1]]; n=96; vs=[]
+                for a in [2*pi*j/n for j in range(n)]:
+                    vs+=[(x+r*cos(a),s*(23.6+o),HUB_Z+r*sin(a)) for o,r in ring]
+                m=len(ring); c0,c1=len(vs),len(vs)+1
+                vs+=[(x,s*(23.6+profile[0][0]),HUB_Z),(x,s*(23.6+profile[-1][0]),HUB_Z)]
+                fs=[[i*m+j,((i+1)%n)*m+j,((i+1)%n)*m+j+1,i*m+j+1] for i in range(n) for j in range(m-1)]
+                fs+=[[c0,((i+1)%n)*m,i*m] for i in range(n)]+[[c1,i*m+m-1,((i+1)%n)*m+m-1] for i in range(n)]
+                return mesh(f"{L} {n_} {name}",vs,fs,g,col)
+            n_=n
+            solid("hub plate",[(2.20,0.0),(2.20,3.10),(2.60,3.10),(2.60,0.0)],"silver")
+            solid("centre cap",[(2.50,0.0),(2.50,1.96),(2.88,1.96),(2.98,1.80),(3.02,1.2),(3.03,0.0)],"silver")
         box(f"{L} {n} axle carrier",(x,s*17.65,9.7),(8.2,3.15,6.0),r=.8)
         # The web's ends rise to 9.9 so neither hangs below the bumper covers' lower edge; the slopes stay steeper than 45 degrees.
         # The rear web's top stays below the highest ray that can pass the boot lid's shut line, so the slit shows only the dark bulkhead.
@@ -2496,20 +2701,26 @@ for s,L in SIDES:
         prism(f"{L} {n} wheelhouse web",[(x-11.35,WT),(x-11.35,9.9),(x-8.0,4.6),(x+8.0,4.6),(x+11.35,9.9),(x+11.35,WT)],s*16.63,s*18.18,r=.5)
         rows=[]
         for a in seq(.03,pi-.03,49):
-            xo,zo=x+(AR+.4)*cos(a),9.7+(AR+.4)*sin(a)
+            xo,zo=x+TUB_RO*cos(a),9.7+TUB_RO*sin(a)
             yo=min(inner_y(xo,zo)+.3,25.4)
             rows.append([(x+10.7*cos(a),s*17.35,9.7+10.7*sin(a)),(x+10.7*cos(a),s*yo,9.7+10.7*sin(a)),(xo,s*yo,zo),(xo,s*17.35,zo)])
         rings(f"{L} {n} wheel tub",rows,"fixed","black",.12)
+        if n=="front":   # c5 D6: the green landing rests on the black tub face to face; the 0.05 overlap is cut from the landing
+            gl=bpy.data.objects[L+" bonnet gutter landing"]
+            bo=gl.modifiers.new("Tub contact","BOOLEAN"); bo.operation="DIFFERENCE"; bo.solver="EXACT"; bo.object=bpy.data.objects[f"{L} {n} wheel tub"]
         inner=[(x+12.45*cos(a),9.7+12.45*sin(a)) for a in seq(0,pi,49)]
         prism(f"{L} {n} inner arch liner",inner, *sorted((s*17.85,s*18.85)),r=.08)
         rows=[]
-        a0,a1=(.72 if n=="rear" else .035),(pi-.72 if n=="front" else pi-.035)
-        for a in seq(a0,a1,49):
+        # c5 D7: the front roll runs on round the fore flank to pi-.035 (it stopped at pi-.72, z 16.65, leaving the wing's cut
+        # 0.16-0.53 outside the edge below it), in 97 rows (1.8 deg facets), its fore taper 0.10 rad so it ends below 170 deg
+        a0,a1=(.72 if n=="rear" else .035),pi-.035
+        for a in seq(a0,a1,97 if n=="front" else 49):
             # The roll is 0.8 wide (it was 1.3) and tapers over its last 0.16 rad at both ends, so no square end face shows.
-            f=.3+.7*ease(min(a-a0,a1-a)/.16)
+            f=.3+.7*ease(min((a-a0)/.16,(a1-a)/(.10 if n=="front" else .16)))
             row=[]
             for radius,stand in ((AR+.33,-.42),(AR+.26,.06),(AR-.06,.31),(AR-.30,.35),(AR-.50,.12),(AR-.53,-.55),(AR-.50,-1.18),(AR+.33,-1.18)):
                 if radius<AR: radius=AR-(AR-radius)*f
+                radius+=arch_d(x,a)   # c5 W4: the front roll follows the arch edge (0 on the rear and below 75 deg)
                 if stand>0: stand*=f
                 xx,zz=x+radius*cos(a),ARC_Z+radius*sin(a)
                 row.append((xx,s*(Y(xx,zz)+stand),zz))
@@ -2687,6 +2898,36 @@ def bake_scale():
     return T
 T_BAKE=bake_scale()
 for job in SPLITS: cut_part(*job,T_BAKE)
+def c5_post_bake(T):
+    """c5 D5a and D6 B3 on the evaluated stock, in finished units. The bevel's clamp-overlap is global per object, so a base-mesh edit
+    moves bevel arcs far from it (the landing by up to 0.025, the tower's arcs on the facets next to the clamp); applying the bevel
+    first keeps every vertex inside the tower clamp and above the landing floor exactly c4's."""
+    S,sx=T.to_scale().x,T.translation.x
+    def apply(o,name):
+        assert o.matrix_world==Matrix.Identity(4) and o.modifiers[0].name==name, (o.name,[m.name for m in o.modifiers])
+        with bpy.context.temp_override(object=o,active_object=o): bpy.ops.object.modifier_apply(modifier=name)
+    for s,L in SIDES:
+        tw=bpy.data.objects[L+" strut tower"]; apply(tw,"Tool radius"); yc=ST_CLAMP*S
+        for v in tw.data.vertices:
+            if abs(v.co.y)>yc: v.co.y=s*yc
+        tw.data.update()
+        gl=bpy.data.objects[L+" bonnet gutter landing"]; gl["antares_bevel_width"]=gl.modifiers["Tool radius"].width; apply(gl,"Tool radius")
+        # B3's floor z >= 9.7+sqrt(12^2-(x-AX0)^2)-.05 d over |x-AX0| < 12: the circle r 12 about (AX0, 9.65), 720 facets (sag 1e-4),
+        # turned half a facet so no corner sits on x = AX0, where the tub has a row (a = pi/2): the two cuts met there in 2 slivers
+        n=720; cx,cz,R=S*AX[0]+sx,S*9.65,S*TUB_RO; y0,y1=sorted((s*15*S,s*30*S))
+        vs=[(cx+R*cos(2*pi*(i+.5)/n),y,cz+R*sin(2*pi*(i+.5)/n)) for y in (y0,y1) for i in range(n)]
+        fs=[[i,(i+1)%n,n+(i+1)%n,n+i] for i in range(n)]+[list(range(n))[::-1],list(range(n,2*n))]
+        me=bpy.data.meshes.new(L+" landing floor cutter"); me.from_pydata(vs,[],fs)
+        bm=bmesh.new(); bm.from_mesh(me); bmesh.ops.recalc_face_normals(bm,faces=bm.faces); bm.to_mesh(me); bm.free(); me.update()
+        cutter=bpy.data.objects.new(me.name,me); bpy.context.scene.collection.objects.link(cutter)
+        b=gl.modifiers.new("Tub floor","BOOLEAN"); b.operation="DIFFERENCE"; b.solver="EXACT"; b.object=cutter
+        with bpy.context.temp_override(object=gl,active_object=gl):
+            bpy.ops.object.modifier_move_to_index(modifier=b.name,index=0); bpy.ops.object.modifier_apply(modifier=b.name)
+        bpy.data.objects.remove(cutter,do_unlink=True); bpy.data.meshes.remove(me)
+        while len(gl.data.materials)>1 and gl.data.materials[-1] is None: gl.data.materials.pop()   # the cutter's empty slot
+        assert [m.name for m in gl.data.materials]==[m.name for m in tw.data.materials] and {p.material_index for p in gl.data.polygons}=={0}
+        print(f"c5 post-bake: {tw.name} clamped at |y| {yc:.4f}; {gl.name} floored, modifiers {[m.name for m in gl.modifiers]}")
+c5_post_bake(T_BAKE)
 def stitch_closed_wing(label):
     """Join only the buried, complementary ten-cell port after both tool stacks.
     Everything outside the two open disks comes from the evaluated stock sheets."""

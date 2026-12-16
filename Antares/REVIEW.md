@@ -1163,3 +1163,82 @@ On the c3 blend, over the part's full extent, 6 arc-end stations fail the 0.45 l
 - Everything listed OPEN after c3, unchanged.
 
 **Next: c5, the wheels and arches**, named among the three largest remaining differences by the defender, the shape critic and the lead at the c3 validation (the challenger's outline rows excluded the wheels). Rims are Ø 12.83 against 13.9–14.3 and tyres 18.90 against 19.3–19.6, and the flat grey discs need to become open five-window alloys. After that come the tail and rear (c6) and the side and panes (c7).
+
+## Step 24: round 18, candidate c5, the wheels and the front arch
+
+**Why.** At the c3 validation the defender, the shape critic and the lead each named the wheels and arches among the three largest remaining differences. The owner said it too: "tiny black wheels" (R25) and "flat grey discs" (R26). c4's rims were Ø 12.75 against 14.26 in the photographs, its tyres 18.90 against 19.33, and its faces were domed discs with five small ovals, about 8 % open.
+
+**What changed.** The lead's final c5 ruling sets W1–W5. The new wheels are built only in the closed study (`Exterior-study.blend`, sha256 `5c28effb9f3fa461761860fd101eccdf7271349b866d112200e183a39cca9cd1`). The opening model keeps its c4 wheels byte for byte (W5): its 479 objects and 30 STLs are hash-identical to the fresh mechanical build.
+- **W1:** the tyre is Ø 19.33 with a 4.05 ground flat, and the visible silver lip is Ø 14.10. The lip is seated at least 0.20 into the tyre bead.
+- **W2:** the face is flat and recessed 0.30 behind the lip, with five broad windows over a black floor 0.60 deep.
+  - The windows open 0.2277 of the lip disc (0.229 ± 0.010), with widths of 27/34/38/38° at r 4.2/4.5/5.0/5.8 and spoke chords of at least 2.80.
+  - The outer corners are R 0.392 d. R 0.490 and R 0.294 were tried and rejected.
+- **W3:** there is an integral flat cap of Ø 1.96, proud 0.15, with five stud recesses on a PCD of 3.56. There is no dome and no hub plate.
+- **W4 (both builds):** the front arch's fore flank follows the photographed edge, with its floor at 10.085 and a filleted, C1 blend into the arch circle. The rolled arch lip now continues round the wheel.
+  - The wing, strut tower and bonnet gutter landing change only inside their ruled boxes. The wing keeps c4's rows above the 22.0 d pin, and the tower is clamped at |y| 18.80 d.
+  - The landing's floor is cut by a 720-facet cylinder with r 12.0 about (−46.5, 9.65) d, turned half a facet.
+  - The arch stub and the floating sliver are gone.
+
+**Development: twelve builds, d1–d12, and twelve dispute rulings** (D1–D7, then ruling-c5-d9, d10, d11, d12 and d12b).
+- G-regress caught three build defects in d8: a global wing resample, the tower's bevel moving next to the clamp, and the landing's bevel clamp-overlap moving along its whole length. d9 fixed all three without loosening any gate.
+- The wheel's EXACT booleans left collinear n-gons, duplicate points and true zero-area triangles. These are now welded and triangulated, slivers are merged over their long edge, and the build asserts that no triangle is below 1e-10 mm².
+- One wheel-coupon row failed through d11: a 0.46 one-ended strand on the upper windows' outer-arc ceiling, against a 0.45 limit. It did not respond to the corner radius (0.46 at R 0.294 and 0.392, 0.48 at R 0.490), so ruling d12 added a 0.08 mm layer band instead (see **Print** below).
+
+**Gates on d12** (each control fails its own row, as required):
+
+| Gate | d12 | Controls |
+|---|---|---|
+| G-W1/W2a/W3 (`wheel_probe.py`) | PASS: area 0.2277, kink step −0.0000 with tangent jump 2.173° (≤ 3), chords 3.215/2.924/3.461, ground chord 4.0545 | 37 of 37 fail, including the R 0.588 kink run (5.570°) |
+| G-W2b (wheel photo) | front agreement 0.8966 (≥ 0.88), rear 0.8676 (≥ 0.86) | — |
+| G-arch | A1 p95 7.56 / 7.52 px (≤ 7.82); A3 1.000; K2 0.068° | CA1–CK2. A buried roll fails A1 and K2 here and N1 in G-clean; A3 alone cannot see it |
+| G-clean | landing thickness min 1.1201 over 42,786 rays (edge band 0.111, 11.6 %, cap 25 %); edge minimum 0.9387 = c4's | a 0.95-thick neck (0.9690), a widened band, a whisker, a ribbon and a landing gap |
+| G-regress c5 | 0 px XOR outside the boxes; C4-R1: all 622 protected c4 landing vertices kept vertex to vertex (0.0); C4-R2: every cut vertex on the floor polygon (327) or on the own-tub contact patch (73 / 71) and inside the c4 stock (worst 5.4e-6 mm). A patch vertex must lie on the tub, inside the arch span, not below the floor, and on a triangle whose three corners are all on the tub | 11 of 11, including a protected c4 vertex lifted 0.06 d (R1), a cut vertex lifted 0.06 d (R2) and a tub vertex slid 0.06 d below the floor (R2: it fails the patch rule even with the stock test ignored) |
+| Wheel coupon, two independent re-slices | F1–F4, F4u, S3/F6/F7 and B1 pass on both | d9 at 0.12 everywhere fails F4 (0.46) and F4u; a band misplaced to z 10–13 fails F4u (0.44 / 0.44); slit, peninsula, sector, anchor and strand controls |
+| Stud coupon | black floors 4/5/5/4/4 and silver nuts 4/3/3/4/4 layers (≥ 3 each) | — |
+| Review packet | PACKET PASS. viewscmp passes with the D-c rebase: the side-outline excess is read at d9's 2.5884, not c4's 2.5877. Against c4's own views report, 0 of 7 rows are worse | — |
+
+**Print.**
+- At 0.12 mm layers the strand over the upper wheel windows is 0.46. Under a 0.08 mm band over z 13.50–16.50 (hub 9.45 + 4.05 to the lip) it is gone at every span. The band is set once in `slice.py` (`LAYER_BANDS`) and written as a Bambu height range.
+- Bambu keys height ranges on the object's 1-based place in the model. A range written with the 3MF resource id was dropped without any error, so `slice.py` writes the ordinal and checks the order.
+- The B1 row checks the band in three ways: it reads the G-code layer heights back; it requires exactly one range record per model object; and it ties the car file to its vehicle slice receipt (archive sha256, the 30 frozen STLs as a list, and the 3MF's part inventory against the vehicle layout). Five controls fail it: a coupon passed as the car, the same coupon with the receipt re-bound to it, a car receipt with a part record repeated, and a duplicated range record in the car or in the coupon. So does the resource-id slice.
+- The car (the unchanged mechanical baseline) is re-sliced. Without the band it reproduces the published 27 h 26 min 58 s, 374 layers and 349.20 g. With the band it takes **28 h 40 min 30 s** (+1 h 13 min 32 s, +4.46 %), 387 layers and 359.61 g, with 0 gap hits at the 1,056 bearing witnesses.
+
+**Validation (c5, d12).**
+- **Challenger:** ACCEPT on the third pass. First it REJECTED two gate defects:
+  - the C4 control had not touched a protected vertex, and the row compared vertices with surfaces;
+  - B1 accepted a coupon as the car, and accepted duplicate range ids. Then a coupon with its receipt re-bound to it still passed.
+  All three are fixed and re-measured independently: 622 of 622 protected vertices per side at 0.0 mm; the re-bound coupon now fails on the 3MF's actual part inventory. The challenger also isolated the triangle-membership clause in a gate-only fixture, where it rejects a vertex that passes every other test. It found no geometry blocker.
+- **Defender:** ACCEPT. All 67 protected meshes are retained, and the +4.46 % is worth it.
+- **Shape critic:** ACCEPT.
+
+  | Measure | Before | After | Photographs |
+  |---|---|---|---|
+  | Rim lip | 12.75 | 14.2 | 14.26 |
+  | Tyre | 18.90 | 19.3 | 19.33 |
+  | Windows open | about 8 % | 0.228 | about 25 % |
+  | Fore-flank arch gap | 1.95 | about 0.9 | about 0.8 |
+
+  - Wheels and front arch: 7.5/10, against 3/10 before.
+  - Whole car: about 5.5/10, against 4.5/10 before.
+- **Lead:** ACCEPT WITH FIXES, then ACCEPT once the challenger accepted and the c4 | c5 pairs were re-issued. The first pairs took their c4 half from the wrong packet (the c2 guard base, without headlamp wipers). The re-issued c4 halves come from c4's own blend and match the earlier c4 panels pixel for pixel. The lead approved the own-tub contact patch, passed the band's +4.46 % to the owner as information, and named three largest remaining differences, all outside c5:
+  1. a lump on the rear quarter and boot lid beside the tail lamp, and tail lamps about 20 % oversize;
+  2. the rear axle about 1.9 mm aft, with a doubled rear-arch ring (about 3 mm against about 1 mm);
+  3. a dent in the front wing above the arch, the lamp slabs, and the inherited side-outline excess (max 3.126 mm).
+- R25 and R26 read as answered. The grey face tone is a palette question (T1), and only the owner closes a remark.
+
+![c4 (left) and c5 (right) from the owner's side camera](views/Closed-c5-wheels.png)
+
+**OPEN after c5:**
+- **O1:** the rear axle sits about 1.9 mm aft, and the rear arch shows a doubled ring (a single roll would be ≤ 1.2, against 3.4 now).
+- **O5:** the tyre width is not measured.
+- **O7 (Phase B):** the round-16 cowl louvre ledge fills both bonnet hinge bores in a fresh opening-model build (3 gap hits per shaft). The published print set predates it. Phase B must clear it by 0.40 radially and show 0 gap hits.
+- **c5J:** the opening model's 24 inherited wheel-to-fixed pairs stay open. **DO NOT PRINT** stands for the mechanical build.
+- The shape critic's ranked list for the next loop:
+  1. a lump on the rear quarter and boot lid;
+  2. oversized tail-lamp slabs;
+  3. a dent on the front wing and nose;
+  4. O1;
+  5. the flat headlamps, and a dark block under the far lamp (unchanged from c4);
+  6. the wheel face tone.
+
+**Next: c6, the tail and rear.**

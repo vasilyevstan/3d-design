@@ -9,7 +9,8 @@ Targets: ref/face_targets.json (face_crv, face_lean, crown, nose_top_A, wheel_re
              CRV centreline x
   face lean  photo-side: the model's front silhouette against the traced `outline` per image row, back-projected on the
              model silhouette's plane y and referenced to the front wheel (the photo hub on the rim plane against the
-             model's `L front centre cap` centre); r(z) every 0.5 over z 17.5-21.5, max |r - median r| <= 0.50; the
+             x, z of the bbox centre of the model's `wheel_ref.cap`; c5 retired the centre cap (W3), so it is `L front rim lip`, whose
+             bbox centre equals the c4 cap's, -48.93290, 9.45004, to 1e-5); r(z) every 0.5 over z 17.5-21.5, max |r - median r| <= 0.50; the
              median (side camera nose offset) is recorded. Below z 17.34 (bumper up to the grille start) nothing is
              judged: lead L2.1 ruling 2, the bumper top is a c6 item
   crown      top z on y 0 (downward rays) every 1 mm over x -66..-42: within +-0.30 of T(x)

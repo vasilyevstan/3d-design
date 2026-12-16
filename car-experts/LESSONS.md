@@ -23,6 +23,8 @@ of the matching section, with the candidate and the evidence.
 - The tail is a flat deck with a crisp edge and a vertical face carrying the lamp band; not a rolled cushion.
 - Rolled edges with a highlight and a doubled line inside read as toy-like (owner's close-up, round 17).
 - Wheels are flat silver discs with five small trapezoid windows and five studs, not spokes or plain domes.
+- At 150 mm the wheels need the photographed size, not a safe one: rim lip 14.2 against 14.26 and tyre 19.3 against 19.33,
+  with windows open over 0.228 of the face. c4's 12.75 / 18.90 with about 8 % open read as "tiny black wheels" (c5).
 
 ## Comparison
 - Photos are matched by fitting each camera to factory hardpoints, not to the model under test (that is circular).
@@ -51,3 +53,46 @@ of the matching section, with the candidate and the evidence.
     opened a landing. Accept the first FLOAT / weld / nudge result with 0 STL defects and a volume within 0.1 % of EXACT.
   - Per-node seat depths along per-node normals left staircase slivers, stranded plate strips, oblique acute plate ends
     and a lens spike. These came from the construction, so no rim repair could reach them.
+- **A control must change the thing the rule protects, and the row must compare like with like** (c5 C4, d12
+  challenger C01). A "near-floor lift" control moved a vertex the cut creates, and the rule measured distance to the
+  opposite *surface*, so all 622 protected c4 vertices could slide inside their plane and still read 0.0. Keep-vertex
+  rules match coordinates vertex to vertex; created vertices must lie on the cutter and inside the original stock.
+- **Replace a tolerance with the exact surfaces it stands for.** A 0.12 d floor tolerance hid a 0.06 d lift. The two rules
+  (c4 vertices more than 0.0002 d over the floor do not move; cut vertices lie on the 720-gon floor polygon within
+  1e-4 d) catch it without a band (c5 C4).
+- **A misplaced-band control can pass by phase alone** (c5, ruling-c5-d12b). 0.08 layers at z 10-13 shifted every later
+  0.12 layer by 0.04, and the window strand read 0.44 against a 0.45 limit. The band's effect is that the strand
+  disappears, so the row is "no one-ended component over 0.30 on the band's windows" (F4u), not the old limit.
+- **Neck and thinning controls follow the real bottom.** The landing's underside varies 0.47 over any 0.40 square, so a
+  flat-floored neck read 0.75 or 1.02; per-ray columns cut to 0.95 of the design thickness over their own bottom read
+  exactly 0.969 (c5 L1).
+- **Bind every external artifact to its receipt.** B1 accepted a 272-layer coupon as the 387-layer car because only the
+  band and its tops were compared, and a dictionary hid a duplicated range id. The car must be named by its vehicle
+  slice receipt (target, archive sha256, exact STL set) and range records counted before mapping (c5, d12 challenger C02).
+  A receipt can be re-bound to the wrong file, so also check the file's own content (the 3MF's part inventory against
+  the vehicle layout) (c5, C02b).
+- **Each half of an image pair comes from the blend its label names.** The c4 half of the c5 pairs came from the c2
+  guard-base packet (no headlamp wipers); the lead caught it. Take a base panel only from a packet whose `blend_sha256`
+  equals the named base, and check it against the last pairs of that base (identical outside the blind tag).
+- **Vertex identity is not surface identity.** Same 3594 vertices, but d9 -> d12 face interiors moved up to 0.0039 mm
+  after re-triangulation; quote vertex-only checks as such (c5, d12 challenger C05).
+- **Anchor-string variants break when a constant changes.** wheel_probe variants patch build.py by string; changing
+  `C5_WIN_RC` made three controls error, not fail. Re-run every control after any constant change and treat an error as
+  a broken control (c5 d10).
+
+## Printing
+- **Bambu height ranges key on the model-object ordinal.** `Metadata/layer_config_ranges.xml` written with the 3MF resource
+  id (26) was dropped silently by the CLI: the slice ran at 0.12 everywhere with no error. Write the 1-based object order,
+  check it against model_settings, and read the layer heights back from the G-code (c5, ruling-c5-d12b).
+- **A layer band is the lever for a ceiling strand, not a corner radius.** The window-4 strand stood on the outer-arc
+  ceiling (slope 17-24 deg) at 0.46 for R 0.294, 0.392 and 0.48 for 0.490; 0.08 layers over z 13.5-16.5 removed it for
+  +4.46 % print time on the car (c5).
+- **Run slicer jobs one at a time and re-slice twice.** Support segmentation and the estimate vary between runs (98,818
+  against 98,819 s on identical inputs); every F-row pass needs two independent re-slices (c5).
+- **Know which file is the print set.** The car 3MF is the frozen mechanical baseline (STLs from 7f24ccf); the exterior
+  study is not a print file. A fresh non-shell build carries study parts (the round-16 cowl louvre ledge) that fill the
+  bonnet hinge bores (3 gap hits per shaft), so time and identity rows are measured on the frozen STLs (c5, O7).
+- **EXACT booleans leave collinear n-gons, duplicate points and true zero-area triangles; the STL exporter fans quads on
+  the 0-2 diagonal.** Weld at 1e-6, triangulate n-gons and flat-fan quads, merge any 3-collinear triangle over its long
+  edge, then assert no triangle under 1e-10 mm2 (c5 wheel faces).
+- **Always pass `--python-exit-code 1` to Blender**: without it a `-P` script error exits 0 and a gate reads as passed.

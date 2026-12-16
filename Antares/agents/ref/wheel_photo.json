@@ -1,0 +1,51 @@
+{
+  "note": "G-W2b (round 18 c5): the photo-side camera's wheel lip circles fitted on the owner's side photograph (lead probe, c5 review); image px (cx, cy, r). The photo is not committed; its sha256 binds these circles to it.",
+  "camera": "photo-side",
+  "photo_sha256": "0d02bb6ca9e7605397028d4c356d66643992042d129a30c216b3fb58d1642cdb",
+  "plane_y": -27.0,
+  "lip_px": {
+    "front": [
+      791.6534184620507,
+      1366.4411491794615,
+      145.1093062120238
+    ],
+    "rear": [
+      2575.9784322053256,
+      1390.344167713955,
+      140.01524983067802
+    ]
+  },
+  "kappa_f": {
+    "value": 0.8983,
+    "rotation_deg": 69.0,
+    "band_r": [
+      1.5,
+      6.9
+    ],
+    "photo_sha256": "0d02bb6ca9e7605397028d4c356d66643992042d129a30c216b3fb58d1642cdb",
+    "registration": "studs",
+    "front_min": 0.88,
+    "rule": "D2 R3 / D4: front_min = max(0.870, min(0.880, kappa_f - 0.005)), registration on the lug rings"
+  },
+  "registration": {
+    "offset_mm": {
+      "front": [
+        0.1184,
+        0.1513
+      ],
+      "rear": [
+        -0.1213,
+        0.0776
+      ]
+    },
+    "spread_lip": {
+      "front": 0.3654,
+      "rear": 0.2649
+    },
+    "spread_studs": {
+      "front": 0.0164,
+      "rear": 0.0187
+    },
+    "rule": "D4: unwrap about the circle through the photographed wheel's own five lug-ring centroids"
+  }
+}
