@@ -37,6 +37,8 @@ numbers look.
 | R28 | **Owner's screenshots, round 17 Stage 2a:** "these are wrong shapes": the front view (beak bonnet over small slab lamps, a proud chin), the side view (pointed wedge nose, rolled cushion tail), and a close-up of a rolled edge with a highlight and a second line inside it. No candidate may show a rolled edge with a doubled line. | front, side, every body edge close-up |
 | R29 | "You were closer before you started from scratch, at least there was some resemblance, that means that our system does not work." "Scratch our agent system and learn from the Boeing project." The round-17 loft and agent system are retired; the base is the round-16 closed study; the work runs as Boeing-style candidates (`car-experts/PROCESS.md`). | process, base |
 | R30 | "Still keep on looping without asking me until you get the 100% similarity." The loop runs autonomously; the owner is not asked between candidates. | exit rule |
+| R31 | "If you are working in an open blender - I do not see any marginal even improvement." (Round 18, during c7, a 1.75 mm axle move that ran seven disputes.) Every candidate must make a change the owner can see at his cameras. | every candidate |
+| R32 | "Indeed there is not much change, we agreed that first we make the model, then we figure out opening doors, trunk, hood and the printing." Until he says the likeness is 10/10, the closed study is judged on likeness only; print, stock, clearance, slice and opening gates belong to Phase B (R24). | process, gates |
 
 **Trim sheet (owner, round 17):** master photograph = the black sedan in a yard, front three-quarter; rear boot spoiler: yes;
 headlamp wipers: no; windows: open (no glass); free sources only (no bought drawing).

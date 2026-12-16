@@ -24,6 +24,14 @@ of the matching section, with the candidate and the evidence.
 - **Look at the candidate in the viewport before calling it done.** T10c passed every gate, yet the live view showed a
   bright line from shoulder to sill. The gates cast rays against flat face normals, so they could not see a shading
   fault. Shading rows (1h.normals, 1h.shade-line) now gate it (c6, dispute ruling 4).
+- **Size every gate to what prints and shows.** c7 spent builds T1–T4 and six dispute rulings on rows of 0.001–0.003 mm
+  (the ring scan's own cell is 0.002) while the owner saw no change. A row below one scan cell, one camera pixel or the
+  nozzle's resolution is recorded as a bounded OPEN with its number, not chased; the next candidate must be visible at
+  the matched cameras (c7, dispute ruling 6).
+- **Likeness first, print later.** c7 carried print-in-place rows (wall stock, door clearances, cut-start heels, a P2S
+  slice of the sill end) into a closed study that is DO NOT PRINT, and they took most of its seven disputes. The owner:
+  "first we make the model, then we figure out opening doors, trunk, hood and the printing" (R32). Phase A judges only
+  mesh validity, outline, regression and the before/after pairs; every print and opening gate starts in Phase B.
 
 ## Shape (this body)
 - The bonnet front edge between the lamps is one straight, level line: no ramp, curve or bow (owner: "there is no curve
@@ -104,6 +112,26 @@ of the matching section, with the candidate and the evidence.
 - **A nearest-point query on a union of hosts can land on an end cap.** At the first lamp station the union tree
   returned the rolled quarter's end cap, leaving a 0.12 notch. Query each host separately, skip end caps, take the
   nearest, and break ties to one named host (c6, T10b).
+- **Blender's bevel overlap clamp is global.** One dense station pair anywhere shrinks the tool radius on the whole object
+  (the rear door skin went from 0.0143 to 0.0094 and drifted 0.033 on its protected crown). Pin the width with the clamp
+  off, and prove there is no overlap by toggling the clamp: the evaluated meshes must be identical (c7 T4).
+- **A sheared strip folds a bevel.** Adjacent columns whose rows start from very different floors (sill z 7.2 against the
+  arch cut's 10.34, 0.04 apart) make quads narrower across the edge (0.0085) than the tool radius (0.0143), so the bevel
+  overshoots the next row and the skin crosses itself. Bevel weight 0 on the strip does not cure it: the crisp edge beside
+  bevelled ones leaves a thin fin (heel 0.0008) and moves the fit minimum (0.3133 against 0.32). Remove the jump instead:
+  leave the sill on the cut circle's tangent about 5° short of vertical, with stations at most 0.03 apart along it, so
+  every row is at least the tool radius from the next (fit 0.3828, heel 1.29, 0 crossings). Gate with an edge/triangle
+  self-intersection test on the evaluated mesh; tiny-triangle and clamp checks cannot see it (c7 T4/T4b, ruling 6 §7).
+- **x-column grids cannot follow a vertical tangent.** A 0.002 chord error there needs stations 0.008 apart, under the tool
+  radius, which folds the bevel or leaves sub-micron faces. Keep a 0.03 station floor where chords only widen a kerf, and
+  leave a circle on its tangent line 15° short of vertical (c7 T4).
+- **Change a protected skin's low rows by splicing.** Keep the old grid from one fixed row index up (the same index in every
+  column), interpolate new columns on the old grid, and re-spread only the rows below. A per-column index sheared a sliver
+  into a 39° fold (c7 T4, dispute ruling 4 B1).
+- **A global thickness minimum is not stock evidence.** Marches started from faces buried inside other union members read
+  internal artefacts (0.337 at a buried sliver foot), and an oblique ray at an exposed convex corner reads near zero
+  (0.053 at a 0.029 ledge). Bury part ends inside the same fixed group and prove stock with a local closed section at
+  the named site (c7, dispute ruling 6 §5).
 
 ## Printing
 - **Bambu height ranges key on the model-object ordinal.** `Metadata/layer_config_ranges.xml` written with the 3MF resource

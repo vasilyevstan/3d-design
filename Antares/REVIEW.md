@@ -1379,3 +1379,65 @@ The study is now `Exterior-study.blend` sha256 `feaca714920e8d592573dbaa76abcc9f
 - **DO NOT PRINT** stands.
 
 **Next: c7.** First a camera registration audit, measurement only, bound to independent witnesses (wheel centres, the side hardpoints and x ±75.000), never to the plate pose. Then O1: the rear axle, 1.79 mm aft of the factory position.
+
+## Step 26: round 18, candidate c7, the rear axle and the rear door corner
+
+**Why.** The c6 panel found the rear axle 1.79 mm aft of the factory position (O1). In the side photograph the rear wheel sits off-centre in its arch. c7 was ruled in two parts: first a camera registration audit bound to independent witnesses (wheel centres, side hardpoints, x ±75.000), never to the plate pose; then the axle move.
+
+**C0, the camera audit (its own commit, `e968e75`).** Audited cameras, a pinned legacy-c6 lane (`rear.py --profile legacy-c6`), a matcher and a co-signed trace sidecar. Measurement only; no geometry changed.
+
+**C1, the axle and the door corner.**
+- The rear wheel group (wheels, carrier, web, liner, tub, pivot, spindle, race, stem) moves 1.75 mm forward as one rigid body, so the wheelbase is 87.30. Every moved object is hash-equal to c6 plus the shift (G-AX rigid, ≤ 1e-5).
+- The rear door's lower rear corner is cut concentric with the arch: radius r_c 1.5 (`RC_R`, a literal; an environment override aborts the build), so the door shut runs beside the arch band as in the photograph. c6 had a stepped ledge with a vertical line through the band there.
+- The cut leaves the sill on the cut circle's tangent 5° short of vertical, with stations at most 0.03 apart along it (`RC_T0`, `RC_X0` in `build.py`). A first version faced the jump with crisp edges (bevel weight 0), which left a thin fin and moved the fit minimum to 0.3133; the tangent removes the jump instead.
+- A quarter sliver fills the fixed side of the door's vertical shut, 0.7 deep into the quarter; the corner group is 0.615 thick, the sliver's own section 0.645.
+
+**Development: builds T1–T4b and seven dispute rulings.** T1–T3 set the corner; disputes 1–5 bounded the gates against the audited cameras; dispute 6 ruled r_c 1.5 against 0.6 (shape critic) and 2.5 (defender), the transition-sector gate G-TRANS and a certified swept clearance; T4 failed the fit (0.3133) and heel (0.0008) at the crisp cut start; T4b replaced it with the tangent. Dispute 7 accepted T4b with bounded OPENs instead of a fifth build. It set three conditions: a print probe on the existing mesh, a shade check and a regression guard on a frozen c7 write set. It also capped every later candidate at five gates, 2 builds and 1 dispute, with photo-residual changes under 0.01 mm reported as information.
+
+**Owner override (R31, R32).** The owner saw almost no change and reminded us of the agreed order: "first we make the model, then we figure out opening doors, trunk, hood and the printing". The print probe, the slice and the legacy-c6 lane rerun were dropped; they are Phase B work. Until the owner says the likeness is 10/10, the closed study is judged on likeness only (`car-experts/PROCESS.md`, Gates).
+
+| Row | c6 | c7 | Rule |
+|---|---|---|---|
+| Rear hub residual, side photograph (mm) | 1.839 | **0.031** | — |
+| Rear tyre silhouette p95 (mm) | 2.27 | **1.33** | — |
+| Door skin × arch flange, certified sweep | — | **0.3828** L/R | ≥ 0.32 shut / ≥ 0.40 wheel |
+| Non-adjacent crossings, door skin and card | — | **0** | 0 |
+| Corner group stock (union) / sliver own section | — | **0.615 / 0.645** | ≥ 0.60 free |
+| Door kerf in the transition sector | — | 0.4039–0.5000 | 0.400–0.50 |
+| Shade against c6, rear door above z 24.99 (kerf excluded): mean / worst 2 × 2 mm window | — | photo-side **0.332 / 1.842**, R raking **0.045 / 0.229** | ≤ 2.5; a 5°-tilted 2 × 2 patch fails (photo-side 15.24; tilted about the vertical, R raking 2.98) |
+| Objects differing from c6 | — | **51 of 420, all in the ruled write set** | every other object hash-equal; a 0.05 shift of one other object is reported |
+
+**Packet on T4b** (before the override): CONTROLS 229/231 (#72 and #96 misbehave as in T3), ROWS 765/798. Every remaining FAIL is a bounded OPEN below or Phase B work.
+
+**Accepted, named and bounded, OPEN** (dispute ruling 7 §3):
+
+| Item | c7 | Cap | Destination |
+|---|---|---|---|
+| Light wedge under the door corner, R raking only (G-TRANS 2 photo-side shade / G-TRANS 3) | 6.0 / 16.5 and 10.0 | same | aperture candidate |
+| Sharp edges ≤ 30° on each rear quarter at the same corner | 5, 15.1–16.1° | same | aperture candidate |
+| Door-skin face normals above z 24.99 against c6 (re-triangulated 0.014 bevels; NOT JUDGED) | homologous shading ≤ 2.14°, positions ≤ 0.0005 | 2.14° | information |
+| Door-skin collapsed triangles (denser tangent stations) | 164 / 162 | dispute 6 §6 formula | recorded |
+| Forward drift 1d.a / E7a | 0.0067 | 0.0067 | information |
+| Side fore lower sector | 2.2532, 26 unmatched (T3 2.2525, 25) | same | aperture candidate |
+| Quarter lip inner (= c6) | 0.0577 | 0.0577 | aperture candidate |
+
+**What it looks like.**
+
+![c6 (left) and c7 (right) at the side photograph's camera: the rear wheel sits centred in its arch](views/Closed-c7-photo-side.png)
+
+![c6 (left) and c7 (right) in raking light on the right rear door and wheel](views/Closed-c7-rear-door.png)
+
+![c6 (left) and c7 (right), 3× crop of the door's lower rear corner: it curves beside the arch instead of stepping](views/Closed-c7-rear-door-corner.png)
+
+- At the side camera the rear wheel now sits centred in its arch, as in the photograph. This is the visible change, and it is small at whole-car distance.
+- In raking light the door's lower rear corner curves into the arch instead of stepping. A faint light wedge about 3.0 × 0.7 mm remains under that corner (OPEN).
+
+The study is now `Exterior-study.blend` sha256 `2b939ab9cfde2c2a83eb7e5dd72d33bf6807e45bb6c7d98f01b71ec083853570`.
+
+**OPEN after c7:**
+- The arch's front edge sits about 2 mm forward of the photograph's; the rear aperture's fore flank p95 3.79.
+- The bounded rows above.
+- **For Phase B (print and openings):** three door-skin faces at the cut's sill end read 0.0412 / 0.1651 of section stock (≥ 0.45 for print); a probe classes all 87 / 88 thin oblique exits along the sliver's inner edge as bevel chords, none a fin; the legacy-c6 lane, the c7 roster freeze and controls #72 and #96; a P2S slice of the corner.
+- **DO NOT PRINT** stands.
+
+**Next: c8**, a likeness-only candidate of several items the owner can see at his cameras (R31, R32). The panel's largest remaining differences: the rear-left tail corner silhouette (4.8 legacy / 5.6 audited, to be confirmed in a second view within ±1.0), the rear aperture's fore flank (p95 3.79, the arch front edge about 2 mm forward) and the tail-lamp width (about 12 % narrow at the outboard edge).

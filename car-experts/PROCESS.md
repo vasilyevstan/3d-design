@@ -36,6 +36,14 @@ Agents keep their context within one candidate; a new candidate may start fresh 
 - Do not round up. "Accept" next to a named, visible open difference is not allowed.
 
 ## Gates (P5-P7)
+- **Likeness first (owner, R32).** Until the owner says the likeness is 10/10, the closed study is judged on likeness only.
+  The gates are: valid mesh (manifold, no self-intersections, length), two-sided outline at the matched cameras, the
+  regression guard (objects outside the candidate's write set unchanged), the before/after pairs at the owner's cameras
+  (the lead names the visible change in mm, or the candidate is not shipped), and at most one gate per item. Print,
+  stock, wall thickness, clearance, kerf, slice and opening gates wait for Phase B. A photo-residual change under 0.01 mm
+  is information, not a FAIL.
+- **Size of a candidate (R31).** 2-6 items that the owner can see at his cameras; at most 2 builds and 1 dispute per
+  candidate, then accept with OPENs or withdraw.
 - Every acceptance item has a gate; every gate states what it certifies and what it does NOT certify.
 - Negative controls (the wrong thing injected) must FAIL when a gate first enters service. They run again only when the
   gate code, the reference pack or the camera hashes change; otherwise the recorded results are reused.
@@ -58,7 +66,8 @@ Agents keep their context within one candidate; a new candidate may start fresh 
 - Standing gates for a car (see the model's `REVIEW.md` for thresholds): topology and length on fresh STL exports;
   two-sided regional outline at the matched cameras (dropped regions printed NOT JUDGED, never PASS); surface (zebra and
   section inflections); every material slot on the print palette; render-only owner-view cameras framed to the owner's
-  screenshots; a no-glass diagnostic so likeness is never pane-assisted; print screening in print orientation.
+  screenshots; a no-glass diagnostic so likeness is never pane-assisted; print screening in print orientation (Phase B
+  only).
 
 ## Owner (P8) and publish (P9)
 - Remarks stay OPEN until the owner closes them; gates and panels never close a remark. The loop runs without asking
@@ -79,6 +88,7 @@ gate + negative control`. Prefixes: lead `L`, challenger `C`, defender `D`, shap
 
 ## Owner preferences (standing)
 - It must look like the owner's car, not a toy, in fine detail. Be especially diligent about shapes.
-- Prints must be easy: print-in-place, no glue, no tiny separate parts; features >= 0.45 mm.
+- Prints must be easy: print-in-place, no glue, no tiny separate parts; features >= 0.45 mm. This is judged in Phase B,
+  after the likeness is approved; the closed study is not held up by print checks.
 - Keep things simple. Announce each action before running it. Report done only when it is verified and published.
 - Fast, visible progress: every accepted candidate is pushed and shown in the live Blender.

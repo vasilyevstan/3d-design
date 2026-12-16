@@ -78,11 +78,14 @@ XF, XR = -27.4, 6.95   # door pivots (front, rear). The front door's shut line s
 # W1 (round 16): the photographed tyre is 18.9 finished across, standing on its axis at 9.45 finished (9.2645 design; it was 9.6
 # with 19.71 visible and the bottom clamped flat).
 HUB_Z = 9.45/1.02002
+# c7 O1: one axle datum for the wheels, their rig pivots and everything that follows the arch. The rear axle stands 87.300
+# finished behind the front one (audited side camera; it was 40.8, a wheelbase of 89.048).
+AX = (-46.5, 39.08623266232655)
 poses = {"bonnet": ((-33.5, 0, 27), 1, 53), "boot": ((BOOT_X, 0, 27.6), 1, -52)}
 for s, label in ((-1, "L"), (1, "R")):
     for x, name in ((XF, "front"), (XR, "rear")):
         poses[f"{label}_{name}_door"] = ((x, 24.65 * s, 17), 2, 34 * s)
-    for x, name in ((-46.5, "front"), (40.8, "rear")):
+    for x, name in ((AX[0], "front"), (AX[1], "rear")):
         poses[f"{label}_{name}_wheel"] = ((x, 23.6 * s, HUB_Z), 1, 360)
 for g in ["fixed", *poses]:
     groups[g] = []
@@ -193,7 +196,7 @@ def seq(a,b,n):
 
 # ---------------------------------------------------------------- A. master surfaces and helpers
 YP, ZP = 24.65, 17.0                                # door pivot |y|, pivot z (the pivot x values XF, XR are set with the rig poses above)
-AX = (-46.5, 40.8); ARC_Z, AR = 9.35, 11.6            # axle x positions, wheel-arch centre z and radius. W1: the centre drops 0.46 finished with the hub (was 9.8)
+ARC_Z, AR = 9.35, 11.6            # wheel-arch centre z and radius (the axle x positions AX are set with the rig poses above). W1: the centre drops 0.46 finished with the hub (was 9.8)
 Z_SILL, SKIN, SHUT = 7.2, 1.3, .45
 # The front overhang (x < XA) is NOSE_C shorter than the first draft, which put the lamps 3 units too far forward against
 # the owner's side photograph. Everything is then scaled up (bake_scale) so the finished car is exactly 150 mm long.
@@ -400,10 +403,41 @@ def edge_top(x,y): return bonnet_top(x+edge_dx(abs(y)),y)   # the skin's top whe
 # The outer pressing is not a feature of the bearing face of the inner rib.
 def land(x,y): return bonnet_top(x,y)-bonnet_swage(x,y)-2.24
 RG = .05   # extra clearance under the bonnet's ribs and side rails: with ZLT 22.2 the lift's taper over the gutter landing (|y| 22-23) takes the bearing to 0.196 without it, and 0.216 at .02; .05 gives about 0.246, so every landing is at least the coupon's 0.24 plate
+# c7 Item 2: the rear door's lower cut is concentric with the arch, one 0.40 kerf outside the rolled lip's outer edge (AR+.33).
+# Its rear corner (r RC_R, tangent to the vertical rear edge x 38.6) drops until it touches that circle, so the cut runs on tangent from the sill to the
+# door's vertical rear edge (x 38.6), and the fixed side follows it 0.40 away along the normal on both arcs.
+KERF=.404   # c7 T4 (dispute4 A3): nominal; the cut's chords stray at most KERF_ERR inward and the ring scans read edges to 0.002, so 0.40 holds as measured
+RC_CUT=AR+.33+KERF
+RC_R=1.5   # c7 T4 (dispute6): the corner radius, 1.53 finished as photographed (the shut bends over about 1.05 x 1.0 finished); 2.5 was larger than the photograph's
+assert "ANTARES_RC_R" not in os.environ, "the rear door's corner radius is fixed at 1.5 (c7 dispute6); no override"
+RC_CNR=(38.6-RC_R,ARC_Z+sqrt((RC_CUT+RC_R)**2-(38.6-RC_R-AX[1])**2))   # the corner's centre
+RC_TAN=tuple(c+(k-c)*RC_CUT/(RC_CUT+RC_R) for c,k in zip((AX[1],ARC_Z),RC_CNR))   # where the corner meets the cut circle
+# c7 T4b (dispute6 §7): the cut leaves the sill on the circle's tangent 5 degrees short of vertical (RC_T0, 0.9 above the
+# arch centre), not on a 3.1 jump between two stations 0.04 apart: that strip's quads were 0.0085 across, under the tool
+# radius, so the bevel folded through the next row, and its chord ran 0.027 inside the cut circle. The tangent stays outside
+# the circle, so the kerf only widens below it (0.83 at the sill)
+RC_PHI=math.radians(5)
+RC_T0=(AX[1]-RC_CUT*cos(RC_PHI),ARC_Z+RC_CUT*sin(RC_PHI))
+RC_X0=RC_T0[0]-(RC_T0[1]-Z_SILL)*math.tan(RC_PHI)
 def rear_lo(x):
+    if x<=RC_X0: return Z_SILL
+    if x<RC_T0[0]: return Z_SILL+(x-RC_X0)/math.tan(RC_PHI)
+    if x<RC_TAN[0]: return ARC_Z+sqrt(max(0,RC_CUT**2-(x-AX[1])**2))
+    return RC_CNR[1]-sqrt(max(0,RC_R**2-(x-RC_CNR[0])**2))
+def rear_lo6(x):   # c6's cut, kept only to rebuild c6's door-skin grid above it (c7 T4, dispute4 B1)
     if x<=27.38: return Z_SILL
-    if x<36.839: return 9.8+sqrt(max(0,13.4**2-(x-AX[1])**2))   # the door's cut keeps its own centre (the arch's before W1 dropped it 0.45): it meets the hard-set corner below at 36.839
+    if x<36.839: return 9.8+sqrt(max(0,13.4**2-(x-40.8)**2))
     return 24.99-sqrt(max(0,6.25-(x-36.1)**2))
+KERF_ERR=.002   # c7 T4: the door cut's and the sliver top's chords stray at most this far, so the polygonal kerf keeps 0.40
+def chord_xs(f,x0,x1,dx=.30,err=.025/1.02002,mn=.01):
+    # stations from x0 to x1: even steps of at most dx, each halved until no chord of z = f(x) strays more than err
+    # (0.025 finished) from the curve
+    def split(a,b):
+        L=math.hypot(b-a,f(b)-f(a))
+        if b-a<mn or max(abs((b-a)*(f(t)-f(a))-(f(b)-f(a))*(t-a))/L for t in seq(a,b,41)[1:-1])<err: return [b]
+        return split(a,(a+b)/2)+split((a+b)/2,b)
+    ends=seq(x0,x1,math.ceil((x1-x0)/dx-1e-9)+1)
+    return [x0]+[x for a,b in zip(ends,ends[1:]) for x in split(a,b)]
 def slab(name, top, base, g="fixed", c="green", r=.1):
     n,m=len(top),len(top[0]); vs=[tuple(v) for col in top for v in col]+[tuple(v) for col in base for v in col]
     fs=[[i*m+j,(i+1)*m+j,(i+1)*m+j+1,i*m+j+1] for i in range(n-1) for j in range(m-1)]
@@ -724,7 +758,7 @@ RP=[(73.6-TSH,0),(73.6-TSH,8),(73.5-TSH,15),(TXF,TCY)]   # the flat face; the co
 # Tail lamp tiers (z): lower red optic, smoked lens, upper red optic - a tall narrow unit that hugs the tail.
 LZ=(19.0,21.3,24.35,26.3)   # outer values from the registered side photograph (grid z / 1.044, hedged +0.25); band split (bottom red / smoked / top red) 32/42/27 % of the design height, which reads 31/43/26 % on screen; two rear photographs measure 30/40/25 and 29/38/26 % per pixel column
 LAMP_WRAP=3.25   # how far the fixed lamp group runs on along the quarter's side after the corner arc: the photographs show 3.0-3.8 (round 15; 2.4 before)
-RDS_END=(27.11+1.5018)/1.02002   # R6: rear-door rubbing strip end, 0.40 short of the arch flange (27.51 finished at strip height; the 27.55 estimate would touch it)
+RDS_END=AX[1]-sqrt(RC_CUT**2-(13.7-ARC_Z)**2)   # R6, c7: the rear-door rubbing strip ends flush with the door's cut at its foot (z 13.7), so it keeps the 0.40 kerf to the arch lip
 QF=18.0+.30/1.02002   # R3: the quarters' lower edge, one 0.30 x 0.20 groove above the bumper cover's top
 RB_TOP=18.0     # top of the rear bumper cover, where the quarter and the lid's foot meet it; its chrome strip runs level with the door strips (14.75-15.3)
 NOSE_LEAN=20   # degrees: the photographed lamp face and bonnet edge lean back 20-25 degrees; the earlier 10 left the nose cap 1-2 mm too far forward at z 23-25
@@ -900,7 +934,7 @@ for s,L in SIDES:
     # The inner face stops below the bonnet's swept rear corner; the visible outer shut face (|y| >= 24.8) keeps full height.
     shut_face(L+" A-post shut face",seq(5.9,28.4,15),10,lambda R:math.radians(-50),cap=lambda y:27.9+.5*ease((y-23.4)/1.0))   # starts on the rocker's bottom line (5.9): from 5.0 it hung a green stub below the sill
     shut_face(L+" A-post shut face top",seq(28.0,ZB(XF-4.2)+.18,5),4,lambda R:math.asin(.15/R))
-    bx(L+" rocker",-34.5,29,s*21,s*23.85,5.9,6.8,c="green")
+    bx(L+" rocker",-34.5,AX[1]-11.8,s*21,s*23.85,5.9,6.8,c="green")   # c7: its end follows the rear axle, 0.20 inside the arch's fore edge
     # The post starts inside the rocker with its face 0.25 behind the rocker's and steps out at the rocker's top line, so the sill band
     # runs unbroken under the shut gap (its foot used to stand 0.48 proud of the rocker as a block).
     zs=[6.5,6.78,6.82]+seq(8.0,31.5,6)
@@ -920,25 +954,59 @@ for s,L in SIDES:
     zf=seq(21.5,30.05,6)
     slab(L+" rear shut flange",[[(x,s*(inner_y(x,z)+.3),z) for z in zf] for x in (39.4,40.2)],
          [[(x,s*22.5,z) for z in zf] for x in (39.4,40.2)],"fixed","green",.06)
-    zq=lambda x: 24.99-sqrt(max(0,9-(x-36.1)**2)) if x<39.1 else 24.99
-    side(L+" quarter sliver",[(x,x,arch_top(x),zq(x),None) for x in (36.99,37.2,37.5,37.8,38.1,38.4,38.7,38.9,39.1,39.3)],s,curl=False)
-    xs=[39.1]+arch_xs(AX[1],39.3,52.9)+[52.9,53.3,54.2,55.0,56.2,57.5]
+    # c7: the sliver's top is the door corner's r RC_R offset by the 0.40 kerf (r RC_R+.40, concentric); it starts where that circle
+    # touches the lip's outer edge (the tangent point's normal offset)
+    # T4: 15 degrees short of vertical it leaves the circle on its tangent up to z_c, so the columns stay at least 0.03 apart
+    # (at the vertical tangent a 0.002 chord needs 0.008, which left sub-micron bevel faces); outside the circle the kerf only
+    # widens, to about 0.45 at the corner's top, where the 0.50 vertical shut takes over
+    RQ=RC_R+KERF; T15=math.radians(15); xf=RC_CNR[0]+RQ*cos(T15); zf=RC_CNR[1]-RQ*sin(T15); xt=xf+(RC_CNR[1]-zf)*math.tan(T15)
+    zq=lambda x: RC_CNR[1]-sqrt(max(0,RQ**2-(x-RC_CNR[0])**2)) if x<=xf else min(RC_CNR[1],zf+(x-xf)/math.tan(T15))
+    sl0=AX[1]+(RC_TAN[0]-AX[1])*(RC_CUT-KERF)/RC_CUT
+    # c7 T4 (dispute4 A6): the sliver's foot is 0.30 inside the arch, buried in the rolled lip, so the joined stock under the kerf is 0.63 deep
+    sl_lo=lambda x: ARC_Z+sqrt(max(0,(AR-.30)**2-(x-AX[1])**2))
+    side(L+" quarter sliver",[(x,x,sl_lo(x),zq(x),None) for x in chord_xs(zq,sl0,xf,err=KERF_ERR,mn=.03)+[xt,39.1,39.3,39.7]],s,curl=False)   # c7 T4 (A6): its end runs 0.7 into the quarter, so the fixed side of the vertical shut is 0.7 deep, not 0.3
+    # c7 T4 (dispute4 A5, B1): the quarter keeps c6's own stations and, from its fifth row (f .18) up, c6's own columns, so
+    # the crown band, the tail and the tool radius's overlap clamp (global; the 52.36-52.40 pair sets it) are c6's; the
+    # four rows under that are spread from the moved arch, inside the excised annuli. Aft of x 48.26 both floors are the
+    # groove's QF and the columns are c6's whole.
+    xs=[39.1]+arch_xs(40.8,39.3,52.9)+[52.9,53.3,54.2,55.0,56.2,57.5]
     def quarter_floor(x):   # R3: down to the 0.30 groove above the bumper cover (was 18.6, leaving a 0.61 open slot)
         return max(arch_top(x),QF) if x>AX[1] else arch_top(x)
-    side(L+" rear quarter",[(x,x,quarter_floor(x),None,None) for x in xs],s)
+    def quarter_floor6(x):   # c6's, about its axle at 40.8
+        a6=ARC_Z+sqrt(max(0,AR*AR-(x-40.8)**2)) if abs(x-40.8)<=AR else ARC_Z
+        return max(a6,QF) if x>40.8 else a6
+    top,base=side(None,[(x,x,quarter_floor6(x),None,None) for x in xs],s,grids=True)
+    for x,o_,i_ in zip(xs,top,base):
+        lo=quarter_floor(x)
+        if lo!=quarter_floor6(x):
+            zk=o_[4][2]
+            assert zk-lo>.5 and min(math.hypot(x-c,zk-ARC_Z) for c in (AX[1],40.8))<=AR+.33+1.5, (x,lo,zk)
+            for j in range(4):
+                z=lo+(zk-lo)*ROWS[j]/ROWS[4]; o_[j]=(x,s*Y(x,z),z); i_[j]=(x,s*inner_y(x,z),z)
+    slab(L+" rear quarter",top,base)
     th=[math.radians(a) for a in seq(104,195,24)]
-    def ap(R,t,outer):
-        x,z=AX[1]+R*cos(t),ARC_Z+R*sin(t); return (x,s*((Y(x,z)-.05) if outer else 20.5),z)
-    slab(L+" rear arch flange",[[ap(12.9,t,0),ap(12.9,t,1)] for t in th],[[ap(AR,t,0),ap(AR,t,1)] for t in th],"fixed","green",.08)
+    def ap(R,t,face,dd=0):   # face 0: the inner y 20.5; 1: just under the skin; 2 (c7 X3): SKIN+0.40 behind it, and dd deeper
+        x,z=AX[1]+R*cos(t),ARC_Z+R*sin(t); return (x,s*(20.5 if face==0 else Y(x,z)-(.05 if face==1 else SKIN+.40+dd)),z)
+    # c7 X3: beyond the lip's outer edge (AR+.33) the flange stands back behind the skin, so it backs the door's kerf without
+    # showing as a second band; inside that edge it is as before
+    RL=AR+.33
+    # c7 T4 (dispute4 A2): the leg under the skin stands 0.15 further into the opening, inside the rolled lip and in its shadow,
+    # so the leg is 0.48 thick (0.33 left a 0.34 neck between the flange's back face and the lip); for 0.25 under the leg the web's
+    # inner face stays there too and then returns to AR at 45 degrees, so the leg's joint to the web is 0.48 as well (it was RL-AR, 0.33)
+    # c7 T4 (dispute4 A6): the leg's first three rings (104-111.9 degrees, under the door's corner) are 0.60 thick, the corner's
+    # free-feature floor, and their joint step 0.55 deep keeps 0.60 to the leg's outer corner; it tapers to 0.48 by the fourth
+    def leg(k): return (.27,.25,.55) if k<=2 else (.15,.25,.40)
+    rings(L+" rear arch flange",[[ap(AR,t,0),ap(12.9,t,0),ap(12.9,t,2),ap(RC_CUT,t,2),ap(RL,t,2),ap(RL,t,1),ap(AR-li,t,1),ap(AR-li,t,2),
+          ap(AR-li,t,2,d1),ap(AR,t,2,d2)] for k,t in enumerate(th) for li,d1,d2 in [leg(k)]],"fixed","green",.08)
     strip(L+" front door rubbing strip",XF-1.0,4.3,13.7,15.2,s,L+"_front_door",out=.3,xb=(XF-1.0,3.95))   # the black stops 0.1 under the chrome insert's top, so the two tops are not coplanar
     strip(L+" rear door rubbing strip",6.0,RDS_END,13.7,15.2,s,L+"_rear_door",out=.3)   # R6: ends 0.40 from the arch lip
     strip(L+" wing rubbing strip",-36.0,XF-2.7,13.7,15.2,s,out=.3,xb=(-36.0,XF-3.0))   # like the door strips: the black stops 0.1 under the chrome cap's top
     strip(L+" wing strip chrome",-35.9,XF-2.8,14.75,15.3,s,c="silver",out=.36,inn=.1,xb=(-35.9,XF-3.0))
     strip(L+" side repeater",XF-4.95,XF-3.45,17.05,18.05,s,c="silver",out=.1,inn=.3)   # the wing's indicator repeater, 1.5 ahead of the door's shut line and 1.75 above the chrome (photographs); silver like the front indicator lens
-    for nm,x0,x1 in (("front door",XF-1.0,4.3),("rear door",6.0,28.3)):   # chrome insert along the top of each moulding
+    for nm,x0,x1 in (("front door",XF-1.0,4.3),("rear door",6.0,RDS_END+.6-.350234)):   # chrome insert along the top of each moulding; on the rear door it stops 0.35 short of the black, as before
         strip(f"{L} {nm} strip chrome",x0+.6,x1-.6,14.75,15.3,s,f"{L}_{nm.split()[0]}_door","silver",out=.36,inn=.1)
-bx("Cabin floor",-31.8,28,-23,23,5.9,7.9)
-bx("Rear floor pan",27.5,41.5,-17,17,5.9,7.9)   # the lowest visible side line is the rocker's bottom (5.9): the pan, tray and firewall ends used to hang 1.3 below it in the gaps beside the wheels
+bx("Cabin floor",-31.8,AX[1]-12.8,-23,23,5.9,7.9)   # c7: its end follows the rear axle, 1.29 ahead of the arch
+bx("Rear floor pan",AX[1]-13.3,41.5,-17,17,5.9,7.9)   # c7: its front edge follows the cabin floor's end with the same 0.5 overlap; the lowest visible side line is the rocker's bottom (5.9): the pan, tray and firewall ends used to hang 1.3 below it in the gaps beside the wheels
 prism("Engine undertray",[(-54.6,6.4),(-54.6,4.6),(-39.5,4.6),(-37.2,5.9),(-35.3,5.9),(-35.3,6.4)],-17,17)   # the tray's leading edge stays behind the front tyre's (-54.7 at z 4.6), so daylight shows between the valance's end and the wheel as in the photographs; behind the wheel it comes up to the sill line
 for y0,y1 in ((-9.2,9.2),(14.8,17),(-17,-14.8)):
     bx("Undertray tongue",-35.6,-34.0,y0,y1,5.9,6.4)
@@ -1049,12 +1117,38 @@ for s,L in SIDES:
     rings(L+" mirror face",[[(x-.37,y,z) for x,y,z in face],face],g,"silver",.05)
     bx(L+" mirror arm",-23.7,-20.2,s*25.4,s*27.3,30.9,32.0,g)   # runs on under the longer housing
     g=L+"_rear_door"; tin=door_tin(XR)
-    xs=[5.2,5.55,6.0,6.6,7.4,8.5,10,12,14.5,17,19.5,22,24.5,26.3,27.38,27.42,28.3,29.5,31,32.5,34,35,36,36.835,37.2,37.6,38.0,38.3,38.45,38.55,38.6]
-    side(L+" rear door skin",[(x,x,rear_lo(x),None,tin) for x in xs],s,g)
+    # c7: stations no more than 0.30 apart that keep every chord of the
+    # cut within KERF_ERR, through the corner's tangent point to the vertical rear edge. T4 (dispute4 B1): they refine c6's
+    # own stations, and above the lowest c6 row under z 24.99 every column is c6's grid (c6's cut spread its rows), a new
+    # station interpolated on it, so the protected skin is not re-sampled; only the rows under that are spread from the new cut.
+    # Stations stay 0.03 apart (at the corner's vertical end a 0.002 chord needs 0.008, narrower than the pinned tool radius);
+    # a door-side chord of the corner lies inside its circle, so it only widens the kerf (at most 0.006 at r 1.0)
+    # T4b (dispute6 §7): from the sill the cut runs up its 5-degree tangent with stations no more than 0.03 apart, so each
+    # strip's rows start 0.32 apart, as on the circle beyond it
+    XS6=[5.2,5.55,6.0,6.6,7.4,8.5,10,12,14.5,17,19.5,22,24.5,26.3,27.38,27.42,28.3,29.5,31,32.5,34,35,36,36.835,37.2,37.6,38.0,38.3,38.45,38.55,38.6]
+    kn=sorted({x for x in XS6 if x<RC_X0 or x>RC_T0[0]}|{RC_X0,RC_T0[0],RC_TAN[0]})
+    xs=([x for x in kn if x<=RC_X0]+seq(RC_X0,RC_T0[0],math.ceil((RC_T0[0]-RC_X0)/.03-1e-9)+1)[1:]
+        +[x for a,b in zip(kn,kn[1:]) if a>=RC_T0[0] for x in chord_xs(rear_lo,a,b,err=KERF_ERR,mn=.03)[1:]])
+    top6,base6=side(None,[(x,x,rear_lo6(x),None,tin) for x in XS6],s,grids=True)
+    top,base=[],[]
+    for x in xs:
+        i=max(k for k in range(len(XS6)-1) if XS6[k]<=x+1e-9); t=(x-XS6[i])/(XS6[i+1]-XS6[i])
+        o_,i_=([tuple(a[q]+(b[q]-a[q])*t for q in range(3)) for a,b in zip(G[i],G[i+1])] for G in (top6,base6))
+        if rear_lo(x)!=rear_lo6(x):
+            # one row index for every column (c6's sixth row, f .33), so the rows under it stay continuous from column to column
+            lo=rear_lo(x); zk=o_[6][2]; assert zk-lo>1, (x,lo,zk)
+            for j in range(6):
+                z=lo+(zk-lo)*ROWS[j]/ROWS[6]; o_[j]=(x,s*Y(x,z),z); i_[j]=(x,s*(YP+tin(x,z)),z)
+        top.append(o_); base.append(i_)
+    o=slab(L+" rear door skin",top,base,g,"green",.1)
+    # c6's tool radius, pinned: the overlap clamp is global, so the cut's dense stations would shrink it on the whole skin
+    o.modifiers[0].width,o.modifiers[0].use_clamp_overlap=.014257744420321052,False
     bx(L+" rear door hinge pad",8.95,11.35,s*(YP+.8),s*(YP+2),14.2,19.8,g,"green")
-    xs=seq(11.6,36,16)
-    slab(L+" rear door card",[[(x,s*(YP+tin(x,z)+.15),z) for z in seq(max(8.5,rear_lo(x)+.9),ZB(x)-.9,6)] for x in xs],
-         [[(x,s*(YP+tin(x,z)-.9),z) for z in seq(max(8.5,rear_lo(x)+.9),ZB(x)-.9,6)] for x in xs],g,"black",.1)
+    def card_lo(x):   # 0.9 above the cut, and 0.9 out from it along the normal where the cut runs steep round the arch
+        return max(8.5,rear_lo(x)+.9,ARC_Z+sqrt(max(0,(RC_CUT+.9)**2-(x-AX[1])**2)) if abs(x-AX[1])<=RC_CUT+.9 else 0)
+    xs=sorted(set(seq(11.6,36,16))|set(chord_xs(card_lo,AX[1]-RC_CUT-.9,36,err=.01)))
+    slab(L+" rear door card",[[(x,s*(YP+tin(x,z)+.15),z) for z in seq(card_lo(x),ZB(x)-.9,6)] for x in xs],
+         [[(x,s*(YP+tin(x,z)-.9),z) for z in seq(card_lo(x),ZB(x)-.9,6)] for x in xs],g,"black",.1)
     handle(L+" rear door handle",31.85,24.9,s,g)
     # below the belt bead the upright's inner face stands 0.3 further in, clear of the door skin's own inner face
     fslab(L+" rear frame B-side",[[(x,z) for z in seq(ZB(x)-.35,wt(x)+HD_UP-.12,9)] for x in (5.49,6.87,8.24)],g,s,tuck=belt_tuck,
