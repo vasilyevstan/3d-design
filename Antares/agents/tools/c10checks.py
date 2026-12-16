@@ -1,8 +1,9 @@
-"""c10 construction checks: compares two c10dump.py dumps (c9, c10). usage: python3 c10checks.py <c9.npz> <c10.npz>"""
+"""c10 construction checks: compares two c10dump.py dumps (c9, c10). usage: python3 c10checks.py <c9.npz> <c10.npz> [R2 blend start]"""
 import sys, json
 import numpy as np
 
 A, B = np.load(sys.argv[1]), np.load(sys.argv[2])
+HOLD = float(sys.argv[3]) if len(sys.argv) > 3 else 62.25   # R2 blend start (c11 Build B: 61.75)
 S, X = 1.0200238725679893, -1.5017904043197632
 R2 = ["Boot lid tail panel", "Tail lamp bridge", "Tail shut strip", "Tail shut web", "Lid side shut web", "Lid side shut web.001",
       "Rear plate bezel", "Rear plate bezel.001", "Rear plate bezel.002", "Rear plate bezel.003", "Rear plate blank",
@@ -12,7 +13,7 @@ R2 = ["Boot lid tail panel", "Tail lamp bridge", "Tail shut strip", "Tail shut w
 
 
 def smooth(t): t = np.clip(t, 0, 1); return t * t * (3 - 2 * t)
-def tail_dx(x): return -1.50 * smooth((x - 62.25) / (66.84 - 62.25))
+def tail_dx(x): return -1.50 * smooth((x - HOLD) / (66.84 - HOLD))
 
 
 print("== R1 tracks (outer contour at the part's 25/50/75 % heights; resampled at 0.05 mm)")
@@ -82,7 +83,7 @@ for n in R2:
     a, b = A.get("base|" + n), B.get("base|" + n)
     if a is None or b is None: print("  missing", n); continue
     if a.shape != b.shape: print("  vertex count differs", n, a.shape, b.shape); continue
-    hold = a[:, 0] <= 62.25; e = b - a
+    hold = a[:, 0] <= HOLD; e = b - a
     w = dict(hold=float(np.abs(e[hold]).max()) if hold.any() else 0., dy=float(np.abs(e[:, 1]).max()), dz=float(np.abs(e[:, 2]).max()),
              map=float(np.abs(e[:, 0] - tail_dx(a[:, 0])).max()))
     for k in w: worst[k] = max(worst[k], w[k])

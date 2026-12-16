@@ -1521,3 +1521,41 @@ The study is now `Exterior-study.blend` sha256 `c721c31d5979651bf3350ed4d1fe05f7
 ![c9 (left) and c10 (right): the rear quarter window opening, the dark block gone](views/Closed-c10-rear-quarter-window.png)
 
 The study is now `Exterior-study.blend` sha256 `5fe775db451a3a39bc08df43f877db8eea110714d7734ccae31fa015a5f5aa85`.
+
+## Step 30: round 18, candidates c11 and c12, the tail brought forward (likeness only)
+
+**Why.** The tail was the largest remaining error at the photo-side camera: the rear bumper ends 1.6–2.75 mm too far aft, the tail face over the lamps 1.5 mm too far aft, and the tailpipe 3.2 mm too far aft (c10 panel; carried by the c10 dispute ruling).
+
+**c11 (nothing shipped).**
+- **Build A** passed every gate, but the chrome strip formed an S at the rear corner in the rear-left view: flat, then a tight wrap. The photo shows one sweep, so this was a STOP.
+- **Build B** re-anchored the corner, but a new strip-curvature gate showed the ruled point anchors could not be convex. Their slopes reversed between |y| 13, 16.5 and 20, so any curve through them dips. The height-dependent shift also bent the strip in plan.
+- c11 kept c10's geometry.
+
+**c12, the tail (DONE).**
+- **The rear plan is one convex curve, not point anchors.** It is flat to |y| 1, the slope eases to −0.15 by |y| 16.5, curvature ramps as a cube up to radius 4.0, and an R 4.0 arc runs to the side run at |y| 28.357. The chrome strip follows it with no extra shift; the length stays 150.000.
+- **The bumper's lower corner** rounds forward as in the raw photo, with targets re-picked every 10 rows.
+- **The tailpipe** moves 3.1 mm forward and 0.88 design up.
+- **The tail face over the lamps** comes 1.5 mm forward in x only; heights are pinned, and the blend starts at x 61.75.
+- 42 objects changed, all in the frozen roster.
+
+| Gate | c10 | c12 | Rule | Controls (must fail) |
+|---|---|---|---|---|
+| Bumper end rows at photo-side, p95 / max | 3.23 / 3.51 (c9) | **0.341 / 0.384** | ≤ 0.50 / 0.75 | c11 Build B 1.151 / 1.561 |
+| Strip curvature (min κ, min R, flat aft of 22) | — | **+0.0026, 3.99, 0** | convex, R ≥ 2.0, flat ≤ 0.5 | c11 A κ −0.030 flat 3.85; c11 B κ −0.029 flat 3.25 (c9 passes) |
+| Tailpipe tip u / rim centre v | 3278.5 | **3215.5 / 1364.5–1367** | 3212 ± 10 / 1365 ± 10 | c10, c11 B |
+| Tail face top-line step L / R / lid | — | **1.20° / 0.83° / 0.55°** | ≤ 1.5° | c11 A 1.57° |
+| Tail face paint / lens | — | +8.5 / +4.6 px, ≤ 1.7 px | ± 10 px | c9 R2 objects |
+| Other parts above the strip end (rear-left) | — | 0 px | 0 | 128 px |
+| Length / wheelbase | 150.000 / 87.300 | 150.000 / 87.300 | | strip −0.34: 149.85 |
+
+**OPEN:**
+- a small dark notch at the top corner of the bumper beside the tail lamp in the side view;
+- the lens front ends 0.03–0.78 mm ahead;
+- the rear bumper pad shows at photo-side;
+- carried: front indicator return, headlamp slabs, chin, A-pillar bead, roof.
+
+![c10 (left) and c12 (right): the rear-left corner, one sweep of the chrome strip](views/Closed-c12-rear-corner.png)
+
+![c10 (left) and c12 (right): the tail in the side view, bumper end, lower corner and tailpipe forward](views/Closed-c12-tail-side.png)
+
+The study is now `Exterior-study.blend` sha256 `4a41f0ed23fd8d77935b2b65dae25bf61df534e05498ad7b0b214e5d88711da3`.

@@ -800,10 +800,69 @@ def _r1_plan():
     knots=[(x,y) for x,y in run]+[tuple(join[min(range(len(L)),key=lambda k:abs(L[k]-L[-1]*i/6))]) for i in range(1,6)]
     des=[((x-X)/S,y/S) for x,y in knots]+RB_C9[-6:]
     return [((75.0 if abs(x-75)<1e-6 else x),y) for x,y in des],join,L
-R1_FB=4   # c10 R1 fallback in force: 0 ruled plan; 3 bumper rows deferred (cover, rubber, strip, corners and pads stay c9);
+def rb_plan_table(R=4.0,q=3.0,ds=0.0005):
+    # c12 R1.1 (lead plan4.py, ported to numpy): the chrome strip's outer track, finished mm, as a (|y|, x) table at ~0.0005 mm.
+    # x 75 to |y| 1; slope PCHIP through (1,0) (2,-.06) (4,-.10) (8,-.115) (13,-.13) (16.5,-.15) integrated from x(1) 75; a
+    # power-ramp clothoid k = k16+(1/R-k16)(s/L)^q from |y| 16.5 whose length L lands the closing arc of radius R, from its end
+    # heading to 90 deg, tangent to the side at |y| 28.357.
+    import numpy as np
+    KY=np.array([1.,2.,4.,8.,13.,16.5]); KP=np.array([0.,-.06,-.10,-.115,-.13,-.15]); B,Y0=28.357,1.0
+    h=np.diff(KY); d=np.diff(KP)/h; m=np.zeros(len(KY))
+    for i in range(1,len(KY)-1):
+        if d[i-1]*d[i]>0:
+            w1,w2=2*h[i]+h[i-1],h[i]+2*h[i-1]; m[i]=(w1+w2)/(w1/d[i-1]+w2/d[i])
+    def end(h0,h1,d0,d1):
+        e=((2*h0+h1)*d0-h0*d1)/(h0+h1)
+        if np.sign(e)!=np.sign(d0): return 0.
+        if np.sign(d0)!=np.sign(d1) and abs(e)>abs(3*d0): return 3*d0
+        return e
+    m[0]=end(h[0],h[1],d[0],d[1]); m[-1]=end(h[-1],h[-2],d[-1],d[-2])
+    def P(y):
+        i=np.clip(np.searchsorted(KY,y,side="right")-1,0,len(h)-1); t=(y-KY[i])/h[i]
+        return (2*t**3-3*t*t+1)*KP[i]+(t**3-2*t*t+t)*h[i]*m[i]+(-2*t**3+3*t*t)*KP[i+1]+(t**3-t*t)*h[i]*m[i+1]
+    ctr=lambda f,s: np.r_[0,np.cumsum((f[1:]+f[:-1])/2*np.diff(s))]
+    yc=np.arange(Y0,16.5+ds/2,ds); xc=75+ctr(P(yc),yc); k16=-m[-1]/(1+KP[-1]**2)**1.5
+    th0=np.arctan(.15)
+    def corner(L,dd):
+        s=np.arange(0,L+dd/2,dd); k=k16+(1/R-k16)*(s/L)**q; th=th0+ctr(k,s)
+        if th[-1]>=np.pi/2: return None
+        y=yc[-1]+ctr(np.cos(th),s); x=xc[-1]-ctr(np.sin(th),s)
+        ph=np.linspace(th[-1],np.pi/2,6000)
+        return np.r_[y,(y[-1]+R*(np.sin(ph)-np.sin(th[-1])))[1:]],np.r_[x,(x[-1]-R*(np.cos(th[-1])-np.cos(ph)))[1:]],th[-1]
+    Ls=np.linspace(.2,60,600); v=np.array([np.nan if (r:=corner(L,.005)) is None else r[0][-1] for L in Ls])
+    i=np.where((v[:-1]-B)*(v[1:]-B)<=0)[0][0]; lo,hi=Ls[i],Ls[i+1]
+    f=lambda L: corner(L,ds)[0][-1]-B; flo=f(lo)
+    for _ in range(50):
+        L=(lo+hi)/2; fm=f(L)
+        if (fm<0)==(flo<0): lo,flo=L,fm
+        else: hi=L
+    y,x,th1=corner(L,ds)
+    Y=np.r_[np.linspace(0,Y0,200,endpoint=False),yc,y[1:]]; X=np.r_[np.full(200,75.),xc,x[1:]]
+    return Y,X,dict(L=float(L),k16=float(k16),xs=float(x[-1]),yend=float(y[-1]),th1=float(np.degrees(th1)))
+R1_R,R1_Q=4.0,3.0   # c12 R1.1 (fallback 2: R 3.0, q 3)
+_RBT_Y,_RBT_X,_RBT_I=rb_plan_table(R1_R,R1_Q); _R1_XT=_RBT_I["xs"]
+def rb_plan(absy):   # finished |y| -> finished x of the strip's outer track (linear in the 0.0005 table)
+    import numpy as np
+    return 75.0 if absy<=1.0 else (_RBT_X[-1] if absy>=_RBT_Y[-1] else float(np.interp(absy,_RBT_Y,_RBT_X)))
+def _c12_plan(step=.25):
+    # knots every `step` of arc along the table (design units), then c9's side run forward of the tangent point, graded
+    import numpy as np
+    S,X=S_BAKE,X_BAKE; Y,Xt=_RBT_Y,_RBT_X
+    d=np.r_[0,np.cumsum(np.hypot(np.diff(Y),np.diff(Xt)))]; n=max(2,int(round(d[-1]/step)))
+    s=np.linspace(0,d[-1],n+1); ky=np.interp(s,d,Y); kx=np.interp(s,d,Xt); ky[-1],kx[-1]=Y[-1],Xt[-1]
+    knots=[(float(x),float(y)) for x,y in zip(kx,ky)]
+    XT=(Xt[-1]-X)/S; side=[(XT-a,27.8) for a in (.25,.5,1.0,1.75,3.0)]+[p for p in RB_C9[-6:] if p[0]<XT-3.5]
+    des=[((x-X)/S,y/S) for x,y in knots]; des[-1]=(XT,27.8); des+=side
+    join=[Vector((float(x),float(y))) for x,y in zip(Xt,Y) if y>=26.5-1e-9][::20]+[Vector((float(Xt[-1]),float(Y[-1])))]
+    L=[0.]
+    for p,q in zip(join,join[1:]): L.append(L[-1]+(q-p).length)
+    print(f"c12 R1 plan R {R1_R} q {R1_Q}: L {_RBT_I['L']:.4f} th1 {_RBT_I['th1']:.2f} tangent x {Xt[-1]:.4f} finished; {len(des)} knots; "
+          "x at |y| "+" ".join(f"{a}:{rb_plan(a):.3f}" for a in (0,2,4,8,13,16.5,20,22,24,25,26,27,27.5,28,28.2,28.357)))
+    return [((75.0 if abs(x-75)<1e-6 else x),y) for x,y in des],join,L
+R1_FB=0   # c10 R1 fallback in force: 0 ruled plan; 3 bumper rows deferred (cover, rubber, strip, corners and pads stay c9);
           # 4 R1 reverted (3, and the pipe held: with c9's cover no inlet ring is buried, so the pipe preflight fails)
-R2_FB=2   # c10 R2: 0 ruled -1.50; 1 -1.00; 2 deferred (the tail face stays c9)
-RB,_R1_JOIN,_R1_JL=_r1_plan()
+R2_FB=0   # c10 R2: 0 ruled -1.50; 1 -1.00; 2 deferred (the tail face stays c9)
+RB,_R1_JOIN,_R1_JL=_c12_plan()
 if R1_FB>=3: RB=RB_C9
 def _c9_corner():   # c9's plan through band()'s spline, finished units, the corner from |y| 26.5 to the side run's first knot
     pts=[(x,-y) for x,y in reversed(RB_C9[1:])]+RB_C9; n=len(RB_C9)-1; out=[]
@@ -817,12 +876,14 @@ def _c9_x_at(yf):
     raise ValueError(yf)
 _R1_C9J=[p for p in _R1_C9 if p.y>=26.5-1e-9 and p.x>=70*S_BAKE+X_BAKE-1e-9]
 _R1_C9J=[Vector((_c9_x_at(26.5),26.5))]+_R1_C9J
+if _R1_XT<70*S_BAKE+X_BAKE-1e-6:   # the new corner ends ahead of c9's, on c9's side run; its homolog runs on along that side
+    _R1_C9J+=[Vector((x,27.8*S_BAKE)) for x in seq(70*S_BAKE+X_BAKE,_R1_XT,41)[1:]]
 _R1_C9L=[0.]
 for p,q in zip(_R1_C9J,_R1_C9J[1:]): _R1_C9L.append(_R1_C9L[-1]+(q-p).length)
 def RB_HOME(x,y):   # design point on the c10 plan -> design point of its homologous c9 station
     xf,yf=x*S_BAKE+X_BAKE,abs(y)*S_BAKE; sg=1 if y>=0 else -1
     if yf<=26.5: return ((_c9_x_at(yf)-X_BAKE)/S_BAKE,y)
-    if xf<70*S_BAKE+X_BAKE-1e-6: return (x,y)
+    if xf<_R1_XT-1e-6: return (x,y)
     P=Vector((xf,yf)); best=None
     for i,(p,q) in enumerate(zip(_R1_JOIN,_R1_JOIN[1:])):
         d=q-p; t=max(0,min(1,(P-p).dot(d)/d.length_squared)); e=(p+d*t-P).length
@@ -2715,35 +2776,6 @@ def rinset(x,y,z):
 RB_OUT=.29
 def rear_cover(name,plan): return end_at_arch(band(name,plan,9.05,RB_TOP,2.0,c="green",C=(40,0),out=-.2,inset=rinset,
                  zs=lambda x,y,lo,hi:[z+rlift(x,y,z) for z in seq(lo,hi,27)]))
-rear_cover("Rear bumper cover",RBf)
-def r1_inner_corner():
-    if R1_FB>=3: return
-    # c10 R1: each inner corner's two aft vertices at |y| 20 take the cover's own x move at their height (its outer face, c10
-    # against c9's, read along x at the same |y| and z); at the inboard end (|y| 16.2) they stay, so the blend is linear.
-    ref=rear_cover("c9 rear bumper cover (reference)",[(x-.25*(1-ease((y-16)/10)),y) for x,y in RB_C9])
-    new=bpy.data.objects["Rear bumper cover"]
-    def tree(o): return BVHTree.FromPolygons([v.co for v in o.data.vertices],[p.vertices[:] for p in o.data.polygons])
-    tn,tr=tree(new),tree(ref)
-    def face_x(t,y,z): return t.ray_cast(Vector((90,y,z)),Vector((-1,0,0)))[0].x
-    for o in [bpy.data.objects[n] for n in ("Tail panel inner corner","Tail panel inner corner.001")]:
-        for v in o.data.vertices:
-            if abs(abs(v.co.y)-20)<1e-6 and v.co.x>72.5:
-                d=face_x(tn,v.co.y,v.co.z)-face_x(tr,v.co.y,v.co.z)
-                print("c10 R1 inner corner",o.name,"aft vertex (%.3f, %.2f, %.2f) dx %.4f design"%(v.co.x,v.co.y,v.co.z,d))
-                v.co.x+=d
-        o.data.update()
-    # the ruled escalation (the corner following the cover's inner face minus 0.10) is not built: that face lies at x 69.8-70.4
-    # here, ahead of the corner's fixed fore vertices (71.35 / 72.1), so it would turn the prism inside out
-    for o in [bpy.data.objects[n] for n in ("Tail panel inner corner","Tail panel inner corner.001")]:
-        for v in o.data.vertices:
-            h=tn.ray_cast(Vector((60,v.co.y,v.co.z)),Vector((1,0,0)))[0]
-            print("c10 R1 inner corner",o.name,"vertex (%.3f, %.2f, %.2f): cover inner face %s"%(v.co.x,v.co.y,v.co.z,None if h is None else round(h.x,3)))
-    for g in groups.values(): g[:]=[(o,c) for o,c in g if o!=ref]
-    me=ref.data; bpy.data.objects.remove(ref,do_unlink=True); bpy.data.meshes.remove(me)
-r1_inner_corner()
-# R3: a dark web 0.20 behind the cover's face closes the groove between the cover and the quarters (and the slot under the lid).
-end_at_arch(band("Rear groove web",[(58.6,27.8),(55.5,27.8),(53.15,27.65)],RB_TOP-.25,QF+.25,.6,c="black",C=(40,0),out=-.2-.196,inset=rinset,mirror=False))
-end_at_arch(band("Rear groove web",[(58.6,-27.8),(55.5,-27.8),(53.15,-27.65)],RB_TOP-.25,QF+.25,.6,c="black",C=(40,0),out=-.2-.196,inset=rinset,mirror=False))
 RS0,RS1=14.75,15.3   # the chrome is level with the door chrome at the arch ...
 RISE=.75   # ... and climbs to this much higher on the tail: the real rear chrome sits ~1 mm above the door chrome (side photographs)
 def rrise(x): return RISE*ease((x-54)/16)   # a gentle 2.5 degree sweep behind the arch, level across the tail face, so the line never steps
@@ -2762,26 +2794,86 @@ def trimhome(x,y):   # c10 R1: the chrome and rubber keep c9's heights at their 
     k=(x,y)
     if k not in _RB_HOME: _RB_HOME[k]=trimrise(x,y) if R1_FB>=3 else trimrise(*RB_HOME(x,y))
     return _RB_HOME[k]
-end_at_arch(band("Rear bumper rubber moulding",RB,lambda x,y:13.7+trimhome(x,y),lambda x,y:15.2+trimhome(x,y),1.0,C=(40,0),r=.28,
-                 inset=lambda x,y,z:.12+.4*(z-14.45-trimhome(x,y))**2,nz=9))
+# c12 R1.3: the cover and the rubber take a section x move (finished mm, + aft) keyed on the height below the chrome's top
+# at the same |y| (h = z_strip_top(|y|) - z, finished; photo-side rows at |y| 9), PCHIP in h and held beyond its ends. The
+# strip itself takes none: its outer track is rb_plan. As in c11 the move fades out forward of design x 69 (nothing at 62).
+R1_H=[0.,.52,1.55,2.59,4.66,6.22,6.74,7.25]
+R1_DX=[-1.00,-.38,-.34,0.,.31,-.26,-.95,-1.20]
+_r1dxh,_=_pchip(R1_H,R1_DX)
+_ZTOP={}
+def r1_ztop(x,y):   # design point -> design z of the chrome's top at that |y| (on the plan; along the side run forward of it)
+    yf=abs(y)*S_BAKE; sg=1 if y>=0 else -1; on=yf<28.357-1e-6
+    k=("p",round(yf,4)) if on else ("s",round(x,3))
+    if k not in _ZTOP: _ZTOP[k]=RS1+(trimhome((rb_plan(yf)-X_BAKE)/S_BAKE,sg*abs(y)) if on else trimhome(x,sg*27.8))
+    return _ZTOP[k]
+# The ruled h values are measured below z 17.84 finished at |y| 9 (the v1210 row there); the model's chrome top at |y| 9 stands
+# lower, so h is read from it raised by that constant, and still follows its rise with |y|.
+_R1_HOFF=17.84/S_BAKE-r1_ztop((rb_plan(9.0)-X_BAKE)/S_BAKE,9.0/S_BAKE)
+def r1_dx(x,y,z):   # design in, design out
+    if R1_FB>0: return 0.
+    h=min(max((r1_ztop(x,y)+_R1_HOFF-z)*S_BAKE,R1_H[0]),R1_H[-1])
+    return _r1dxh(h)/S_BAKE*ease((x-62)/7)
+def r1_shift(o):
+    for v in o.data.vertices: v.co.x+=r1_dx(*v.co)
+    o.data.update(); return o
+print("c12 R1 chrome top at |y| 9: z %.3f finished; h datum offset %.3f finished"%(r1_ztop((rb_plan(9.0)-X_BAKE)/S_BAKE,9.0/S_BAKE)*S_BAKE,_R1_HOFF*S_BAKE))
+r1_shift(rear_cover("Rear bumper cover",RBf))
+def r1_inner_corner():
+    if R1_FB>=3: return
+    # c11/c12 R1.4: the tail panel inner and both inner corners follow the cover: every vertex takes the cover's own x move (its
+    # outer face, new against c9's, read along x at the vertex's |y| and its height held to finished z 11.3-18.0; the nearest
+    # hit within 4 mm of height where the ray misses), so the panel stays behind the cover.
+    ref=rear_cover("c9 rear bumper cover (reference)",[(x-.25*(1-ease((y-16)/10)),y) for x,y in RB_C9])
+    new=bpy.data.objects["Rear bumper cover"]
+    def tree(o): return BVHTree.FromPolygons([v.co for v in o.data.vertices],[p.vertices[:] for p in o.data.polygons])
+    tn,tr=tree(new),tree(ref)
+    def face_x(t,y,z):
+        h=t.ray_cast(Vector((90,y,z)),Vector((-1,0,0)))[0]; return None if h is None else h.x
+    def follow(y,z):
+        z=min(max(z,11.3/S_BAKE),18.0/S_BAKE)
+        for dz in [0]+[s*k*.1/S_BAKE for k in range(1,40) for s in (-1,1)]:
+            a,c=face_x(tn,y,z+dz),face_x(tr,y,z+dz)
+            if a is not None and c is not None: return a-c
+        return 0.
+    for o in [bpy.data.objects[n] for n in ("Tail panel inner","Tail panel inner corner","Tail panel inner corner.001")]:
+        ds=[]
+        for v in o.data.vertices:
+            d=follow(v.co.y,v.co.z); v.co.x+=d; ds.append(d)
+        o.data.update()
+        print("c12 R1 follow",o.name,"%d vertices dx %.4f..%.4f design"%(len(ds),min(ds),max(ds)))
+    # the ruled escalation (the corner following the cover's inner face minus 0.10) is not built: that face lies at x 69.8-70.4
+    # here, ahead of the corner's fixed fore vertices (71.35 / 72.1), so it would turn the prism inside out
+    for o in [bpy.data.objects[n] for n in ("Tail panel inner corner","Tail panel inner corner.001")]:
+        for v in o.data.vertices:
+            h=tn.ray_cast(Vector((60,v.co.y,v.co.z)),Vector((1,0,0)))[0]
+            print("c10 R1 inner corner",o.name,"vertex (%.3f, %.2f, %.2f): cover inner face %s"%(v.co.x,v.co.y,v.co.z,None if h is None else round(h.x,3)))
+    for g in groups.values(): g[:]=[(o,c) for o,c in g if o!=ref]
+    me=ref.data; bpy.data.objects.remove(ref,do_unlink=True); bpy.data.meshes.remove(me)
+r1_inner_corner()
+# R3: a dark web 0.20 behind the cover's face closes the groove between the cover and the quarters (and the slot under the lid).
+end_at_arch(band("Rear groove web",[(58.6,27.8),(55.5,27.8),(53.15,27.65)],RB_TOP-.25,QF+.25,.6,c="black",C=(40,0),out=-.2-.196,inset=rinset,mirror=False))
+end_at_arch(band("Rear groove web",[(58.6,-27.8),(55.5,-27.8),(53.15,-27.65)],RB_TOP-.25,QF+.25,.6,c="black",C=(40,0),out=-.2-.196,inset=rinset,mirror=False))
+r1_shift(end_at_arch(band("Rear bumper rubber moulding",RB,lambda x,y:13.7+trimhome(x,y),lambda x,y:15.2+trimhome(x,y),1.0,C=(40,0),r=.28,
+                 inset=lambda x,y,z:.12+.4*(z-14.45-trimhome(x,y))**2,nz=9)))
 end_at_arch(band("Rear bumper rubbing strip",RB,lambda x,y:RS0+trimhome(x,y),lambda x,y:RS1+trimhome(x,y),.8,c="silver",C=(40,0)))
 # Two black pads between the chrome strip and the cover's top edge (straight rear photograph: 4.7 either side of the centre,
 # 2.1 wide, .6 tall), and the tailpipe on the car's left, emerging from under the bumper cover.
 for s,L in SIDES:
-    weld_slivers(band(L+" rear bumper pad",partys(RBf,seq(3.65,5.75,4),s),16.1+RISE,16.7+RISE,.6,"fixed","black",C=(40,0),
-                      inset=rinset,out=.05,mirror=False,r=.12,nz=3))
+    r1_shift(weld_slivers(band(L+" rear bumper pad",partys(RBf,seq(3.65,5.75,4),s),16.1+RISE,16.7+RISE,.6,"fixed","black",C=(40,0),
+                      inset=rinset,out=.05,mirror=False,r=.12,nz=3)))
 def pipe_rows(profile,yc,zc,n=24): return [[(x,yc+r*cos(t),zc+r*sin(t)) for t in seq(0,2*pi,n+1)[:-1]] for x,r in profile]
 # The pipe's top is buried 1.2 in the cover's underside at its front end; that is its only support: nothing else reaches it.
 # Round 15: a plain tube, 2.4 across, whose tip stands 1.0 past the cover's lower edge (73.4 at the pipe's top) and never past x 75.
 # c10 R1: the photographed pipe ends at finished x 71.20 (photo-side u 3212), its rim centre at v 1365 (S5: raised 0.60 design);
 # the whole c9 profile moves rigidly, the inlet staying 3.80 ahead of the tip.
-PIPE_Y,PIPE_Z,PIPE_R,PIPE_X=-18.7,9.35+.60,1.2,(71.20-X_BAKE)/S_BAKE
+PIPE_Y,PIPE_Z,PIPE_R,PIPE_X=-18.7,9.35+.88,1.2,(71.20-X_BAKE)/S_BAKE   # c12 R1.5: rim centre raised 0.88 design (fallback 4: +.60)
 def pipe_burial(xi):   # the pipe's top above the cover's underside at the inlet (design); None: no cover over it
     o=bpy.data.objects["Rear bumper cover"]
     t=BVHTree.FromPolygons([v.co for v in o.data.vertices],[p.vertices[:] for p in o.data.polygons])
     h=t.ray_cast(Vector((xi,PIPE_Y,-5)),Vector((0,0,1)))[0]
     return None if h is None else PIPE_Z+PIPE_R-h.z
 PIPE_IN=PIPE_X-3.80
+if R1_FB==0: PIPE_IN=69.80   # c11/c12 R1.5: the inlet 0.22 ahead of the core
 if R1_FB>=4: PIPE_Z,PIPE_X,PIPE_IN=9.35,74.4,70.6   # c9's pipe
 _b=pipe_burial(PIPE_IN)
 if R1_FB<4 and (_b is None or _b<1.0):   # preflight failed: R1 fallback 1, the inlet at 69.80 design (0.22 ahead of the core)
@@ -3258,7 +3350,7 @@ R2_ROSTER=["Boot lid tail panel","Tail lamp bridge","Tail shut strip","Tail shut
            "Plate mounting pad","Boot lock"]+[L_+" "+n for _,L_ in SIDES for n in ("smoked lamp lens","upper optic","upper optic.001",
            "lower optic","lower optic.001","rolled rear quarter","tail corner under lid","boot lid side rail","boot gutter web",
            "boot gutter landing")]
-def tail_dx(x,a=62.25,b=66.84,d=(-1.50,-1.00,0.)[R2_FB]): return d*ease((x-a)/(b-a))
+def tail_dx(x,a=61.75,b=66.84,d=(-1.50,-1.00,0.)[R2_FB]): return d*ease((x-a)/(b-a))
 if shell_only and R2_FB<2:
     for n in R2_ROSTER:
         o=bpy.data.objects[n]; bpy.context.view_layer.update(); mw=o.matrix_world.copy(); inv=mw.inverted()
