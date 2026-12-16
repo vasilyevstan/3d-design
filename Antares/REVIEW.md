@@ -1509,3 +1509,15 @@ The study is now `Exterior-study.blend` sha256 `3cf6e7c6c7974c76304271aa01a4904c
 ![c8 (left) and c9 (right) at the owner's side view](views/Closed-c9-owner-side.png)
 
 The study is now `Exterior-study.blend` sha256 `c721c31d5979651bf3350ed4d1fe05f702bb4100a2c6baac6c5cd549fdaa6cbf`.
+
+## Step 29: round 18, candidate c10, the rear quarter window opening cleared (likeness only)
+
+**Why.** The c10 panel ranked the tail first: the rear bumper ends sit 1.6–2.75 mm too far aft and the tail face over the lamps 1.5 mm. The defender also named a c9 regression: after the divider moved forward, the low shut backer showed as a dark block in the rear quarter window opening (up to 2.08 mm above the belt trim).
+
+**R3, the quarter window opening (DONE).** The low shut backer's top drops to `ZB(x)+.35` design across the opening, under the belt trim. A full 2D scan of the opening (x 30–40, z 28.5–35, from the top of the rear belt trim) shows 0.00 mm exposed. c9 (2.08), a partial cut (1.58) and a synthetic 0.5 mm band (1.16) all fail. Only `L/R quarter shut backer low` changed; all other 410 objects are hash-equal to c9.
+
+**R1 and R2, the tail (OPEN, measured, queued for c11).** Build A moved the bumper cover, rubber, strip and the whole tailpipe forward, and the tail face 1.5 mm forward in x only (heights pinned). The tail face passed (paint +8.5/+4.6 px, lens ≤ 1.7 px). The bumper end came to within ±0.62 mm of the photo, missing its p95 ≤ 0.50 gate by 0.083, because the protected inner tail panel stood 0.85–0.91 mm proud. The lead's dispute ruling keeps both at c9 geometry rather than weaken the gate. c11 Build A starts from that roster with a height-dependent correction (Δx −1.00 / −0.38 / −0.34 / 0 / +0.46 / +0.46 / +0.62 mm over the seven rows, the first also fixing the shelf under the lamps) and the pipe 0.60 design higher.
+
+![c9 (left) and c10 (right): the rear quarter window opening, the dark block gone](views/Closed-c10-rear-quarter-window.png)
+
+The study is now `Exterior-study.blend` sha256 `5fe775db451a3a39bc08df43f877db8eea110714d7734ccae31fa015a5f5aa85`.
