@@ -1,5 +1,50 @@
 # N473EV — review decisions
 
+## Candidate 23 — slim pivot trials
+
+**Rejected for printing.** Neither slim joint retained a working four-wheel bogie, and the [separate fixed level set](#separate-fixed-level-pose) failed a right-wing print check. The [candidate 21 stand kit](Boeing747-P2S.3mf) is unchanged. These were digital trials for the P2S with a 0.4 mm nozzle, not physical prints.
+
+![Left wing gear, fourth snap-fork slice: the pin fits through the open jaws and the beam ends before its landing](views/c23-fork.png)
+
+- **One-piece gear (1P).** The truck carried the pin through a central eye on the leg. At the proposed level print angle, 0.210 mm radial play and 15° stand pitch, the forward body axle moves just 0.147 mm from the print position to the 9° hanging position. A stop touching that axle would violate the 0.200 mm print gap. The pilot slice also left runs of about 1.45 and 2.76 mm without adequate backing at the two web starts.
+- **Snap fork (2F).** The leg was intended to clip over a four-wheel truck with an integral axle. The baseline and three adjustments all missed the required 0.040 mm capture on each side. In the last left wing slice, the projected pin was 0.785 mm wide and the opening was at least 0.821 mm. From 0.05 to 1.00 mm below centre, the pin's swept outline cleared the jaws by at least 0.012 mm. This is a local retention failure, not a simulation of the whole aircraft.
+- **Appearance.** The fork avoided c22's large round eye, but widened the piston from 0.90 to 1.10 mm. In the requested 50° wing pose its corner projected 0.432 mm below the beam, compared with 0.100 mm for the original round boss. The lead, print challenger, defender and shape critic rejected this design.
+- **Print paths.** The same trial left a 0.383 mm break in the first wing beam at print height 1.28 mm. The path stopped in air before the wipe, with zero landing instead of 0.200 mm. By contrast, following the continuous inboard paths across G-code line breaks gave at least 0.474 mm of landing on the wing gear and 0.282 mm on the body gear.
+
+The final single-colour trial contained the left wing and body pairs only (11 min 19 s, 0.22 g, no filament changes). Its archived 3MF SHA-256 is `c8fa3f51f613a030330d7166628d825d5fcb19c96086514e7e3686c612f43e15`. No moving kit was released. Stand project SHA-256: `2ef9d0146d787c12787836ea551f78c99f9994d95949f329b95fc830e4ca37f0`.
+
+### Separate fixed level pose
+
+**Design study only, not a second print plate.** Four complete fixed main units would replace the takeoff units, keeping the nose gear, doors, hubs, brakes, links and all 18 tyres. Simply levelling the bogies would leave the nose wheels 0.050 mm above the mains. Raising the main axle centres by 0.050 mm to 1.155 mm puts all 18 tyre bottoms at −0.500 mm in CAD. The piston, torque link and positioner follow the new geometry. The struts still show about 1.0–1.2 mm more exposed chrome than on a loaded aircraft at this scale.
+
+![Digital study only: N473EV with the four level main units and original nose gear](views/c23-ground.png)
+
+![Close-up of the rejected level-gear study, with the integrated four-wheel trucks and doors](views/c23-detail.png)
+
+![Stand and level left wing units at the same scale, showing the blocked support in trial 12](views/c23-level.png)
+
+Trial 12 still had one support strand trapped between the front tyre and the door on each wing unit. In the final layout (T90) the left and right wing units turn +90° and −90° on the bed, respectively, retaining the outboard face down. Both use a 25° support threshold. The body units keep their 28° setting. Changing the wing placement changed the body support paths too, even with identical input meshes and body settings.
+
+**Why T90 failed.** The supports could come out in simulation, but they did not back the start of the right wing gear's outer wall. At Z = 0.92 mm, line 14059 starts after travel, not as a continuation of an anchored extrusion. The first **3.812 mm** of the 4.449 mm centreline have no backing or earlier adjacent wall. Support overlaps part of the bead edge. The landings are **0.000 / 0.637 mm** against a minimum of 0.200 mm at each end. The longest comparable one-ended run on either c21 wing unit is 1.674 mm. Checking only paths marked `Bridge` missed this line because the slicer called it `Outer wall`.
+
+![Plan view of the 0.60 mm bead, underlying support, unsupported start and far landing](views/c23-backing.png)
+
+The shape critic accepted the 20 meshes. The defender accepted the nominal stance with the fit and load limitations below. The print challenger confirmed the support-removal result only. The lead rejected the plate on the missing landing. Passing the other checks does not make the part printable.
+
+| Digital check on T90 | Result |
+|---|---|
+| Ground clearance | 4.080 mm at the inboard nacelles and 0.405 mm at the wheel-end flares. |
+| Table plane | The 16 main tyre lows and the two nose tyre lows from the original kit span 0.001002 mm in the reconstructed extrusion paths (limit 0.005 mm). This does not establish physical load sharing or rocking. |
+| Mounts | The four keys and seating faces have zero measured difference in solid volume from c21. A 0.100 mm wider key fails the 0.001 mm³ comparison. The nominal 0.220 mm clearance per side does not retain the unit. |
+| Balance | Replacing the stand mains in the extrusion-weighted aircraft gives CG x = 94.682 mm without supports, stand, pins or glue. The nominal 16-main-tyre footprint extends 6.717 mm forward and 6.153 mm aft of it. In a rigid point-contact calculation the loaded subset leaves only about 2.55 mm of margin and permits a 0.006 mm nose gap. Neither calculation predicts the friction or flex of a real print. |
+| Removable supports | The independent replay found individual release paths for all 921 flagged support beads: wing L 119/119, R 123/123; body L 356/356, R 323/323. Maximum shift 0.330 mm. The trap and ledge controls failed as intended. |
+| Body supports | The original 350 and 337 bead counts were not reproduced. The panel checked the actual footprints instead: support area changed by 1.80% left and 3.32% right, with no change to supported model pixels on the 0.015 mm grid. Each support stayed bed-connected. |
+| Rejected plate alone | 1 h 15 min 57 s, 16.74 g including purge and tower, 34 changes. The same four c21 mains sliced alone took 1 h 15 min 56 s, 16.74 g and 34 changes. |
+
+The keys have no latch. Unglued units could fall out when lifted; gluing fixes one pose permanently. Do not pry out glued gear. No physical print, three-cycle hand-fit test of both sets, retention check or loaded stability test was performed.
+
+Rejected T90 archive only: 3MF SHA-256 `8398240844afef2abfc1a778e2d7e67417f57b0873f7e7f33ebfbf5bb0becd54`; plate G-code SHA-256 `86e0bc116d078989112912e251ea717d1439558fd207d0eab4a04c3cc3af558c`.
+
 ## Candidate 22 — rejected moving-gear trial
 
 **Candidate 21 remains the print project.** The lead, print challenger, defender and shape critic all rejected the articulated left wing unit (run 17). This was a full-size trial at model scale, not a physical print. No body gear, mirrored set or complete aircraft was qualified with this joint.

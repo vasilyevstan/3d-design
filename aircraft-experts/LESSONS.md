@@ -31,9 +31,16 @@ model, the candidate and the evidence.
 - Gear prints on its side with build-plate-only supports and 100% infill. Each gear unit is one piece, including its tyres, hubs, brakes and door. A single tyre is never a print of its own (747 c21).
 
 ## Gates
+- **Check the printed opening, not just the pin diameter.** In the 747 c23 snap fork, the slicer left a 0.821 mm
+  opening for a 0.785 mm axle. Project the actual bearing layers together and sweep the axle through the mouth.
+  A clear exit even with all layers superimposed disproves capture by those lips; a blocked projection alone
+  does not prove retention. Check the registered layers, axial travel and tilt before accepting a joint.
 - **Test each road against local backing.** Every layer island had a foothold in the 747 c22 slice, yet 3.51 mm of a
   door web had no backing. A convex hull also hid an unsupported shoulder. Use the preceding bead footprints, check
   each bridge end on its own path and reject a missing landing even if the rest of the island is connected.
+  Trace continuous extrusion across G-code commands regardless of feature tags. On the 747 c23 level trial,
+  an `Outer wall` started with 3.812 mm of unbacked centreline despite all tagged bridges passing.
+  Compare with the released part using the same test; check edge overlap separately from centreline support.
 - A rib or spoke gate that samples prescribed points passes on a filled annulus. Add separation and gap checks (747 c20 RB-sep).
 - Wire gates to the live inputs (the current skin and current stations), not to copied constants (747 c20, NO/NS gates).
 - Every gate needs a negative control that fails. Prove "no geometry change" with per-STL SHA-256 after gate- or doc-only fixes.
