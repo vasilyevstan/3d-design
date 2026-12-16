@@ -152,3 +152,10 @@ of the matching section, with the candidate and the evidence.
 - **Stage files for the owner's GUI Blender on the internal disk.** Importing a GLB from the external scratch drive in
   the GUI app raised a macOS removable-volume permission prompt; Blender's main thread waited in `open()` and, until
   the owner answered, directory reads on that drive stalled for every process (c5 publish).
+
+## Round 18, c9–c12: rosters and curves
+
+- **Move the neighbours.** A moved part takes every visually aligned neighbour with it, listed in the frozen roster before the build. In c9 the divider moved and its backer stayed, so the window showed two bars and then a dark block (c9, c10).
+- **Rule curves as functions, not points.** Point anchors can force a dip that no fit removes. In c11 the slopes reversed between |y| 13, 16.5 and 20, and two builds were lost. The lead rules a convex function with its constants, and self-checks it against the curvature gate before ruling (c12).
+- **Look at the zoom before shipping.** A build that passes every number can still read wrong, like the S-wave at the rear corner. The before/after zoom at the photo camera is part of the gate.
+- **No photo panels in committed views.** Photo panels show the badge and the plate, so committed views show only the model.
