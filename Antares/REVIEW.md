@@ -1480,3 +1480,32 @@ The study is built `--shell-only --no-glass` from now on: the owner's windows ar
 The study is now `Exterior-study.blend` sha256 `3cf6e7c6c7974c76304271aa01a4904ce2999898c4e84de83a37e66dfec3a988`.
 
 **Next: c9**, the next largest visible differences at the owner's cameras.
+
+## Step 28: round 18, candidate c9, the rear-door window divider (likeness only)
+
+**Why.** The c9 panel reviewed the whole car against the owner's photographs. At the photo-side camera the lead measured the rear door's window divider 5.0 mm too far aft at the belt (x 36.0 against 31.0 design) and leaning too little. The shape critic found the same error from the other side: the fixed rear quarter window is too short (R13, R18). The ruling also took the rear bumper corners (R1), the front indicator return (R2) and the rear-quarter top corners (R4).
+
+**R3, the divider (DONE, accepted with OPENs).** `xd(z)` now places the divider's rear edge on the photographed line. The cheek, both shut backers, the C-pillar's jamb, the quarter light seal and its loop follow it (`R3_FB=0`). The first build moved only the divider, which left the c8 backer showing as a second slanted bar, so the lead ruled that the neighbours move with it. The divider now reads as one bar, about 4.4 mm further forward at the foot, and the rear quarter window is that much longer.
+
+**R1, R2, R4 (OPEN, not built into c9).**
+- **R1, rear bumper corner:** after 2.55 mm forward, max 1.135 against 0.75. The remaining rows belong to the tail panel's inner corner, outside the roster.
+- **R2, front indicator return:** the longer return raised self-intersections in the wing front top from 499 to 717. It needs a rewrite of the seam in `closed_return`, planned for c10.
+- **R4, rear-quarter top corners:** the admission read found the photo radius 7.06 mm against c8's 3.20, so a tighter roll is not supported.
+
+| Row | c8 | c9 | Rule |
+|---|---|---|---|
+| Divider rear edge at z 31.00 / 36.45 / 41.90 | +4.36 / +2.79 / +1.20 | **−0.019 / −0.006 / −0.010** | ≤ 0.50 |
+| Divider foot / header | — | +0.398 / −0.009 | ≤ 0.50 |
+| Visible band at z 36.45 | — | 1.471 | 1.00 ± 0.25 (FAIL, OPEN) |
+| Second near-side bar in the rear window | backer 0.514 | backer 0.50 | ≤ 0.30 (FAIL, inherited) |
+| Backer foot block above the belt trim | 1.56 | 1.62 | ≤ 0.30 (FAIL, OPEN; the ruled cut fixed only the columns forward of x 34.5) |
+| Objects changed against c8 | — | 18, all in the write set | regression guard |
+| Length | 150.000 | 150.000 | 150.000 |
+
+**OPEN:** the band width; the backer's 0.5 mm band; the far-side divider seen through the open window (0.20 mm); the dark backer block at the foot; collapsed triangles in `L/R quarter shut backer` (4 / 2, c8 0); and R1, R2, R4 above. The headlamp slabs (R14, R25) and the A-pillar bead are unchanged in c9.
+
+![c8 (left) and c9 (right): the rear-door window divider, one bar, further forward](views/Closed-c9-rear-door-divider.png)
+
+![c8 (left) and c9 (right) at the owner's side view](views/Closed-c9-owner-side.png)
+
+The study is now `Exterior-study.blend` sha256 `c721c31d5979651bf3350ed4d1fe05f702bb4100a2c6baac6c5cd549fdaa6cbf`.

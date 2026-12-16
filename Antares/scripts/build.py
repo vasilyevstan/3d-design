@@ -313,6 +313,8 @@ GY = 8.38   # grille half-width (8.55 in the finished car; the 1991-94 front pho
 YF = GY+.42    # the lamps' inner ends: the black surround between grille and lens is a thin strip (0.43 in the finished car)
 GT = 19.32   # top of the full-width lower nose panel: the bonnet's lip prints over it, 0.24 up, as the skins do over landings, so over the grille the lip's bottom sits on the photographs' edge height (19.95 finished). The grille's top sits right under the bonnet's edge
 FIN = 1.02002   # design -> finished-car scale (bake_scale): the judges' numbers are finished-car mm
+# c9: the exact shell bake (scale, x shift) that finished-unit targets are solved with; bake_scale() asserts it is unchanged.
+S_BAKE, X_BAKE = 1.0200238725679893, -1.5017904043197632
 # The crown's section is a round dome (1-t^2) over the front half and stiffens to the flat-shouldered (1-t^2)^2 aft of x -42,
 # so the bonnet falls away evenly to its shoulders in the owner's three-quarter photographs instead of ridging along the middle.
 def bonnet_base(x,y):
@@ -707,7 +709,19 @@ def lid_hw(x): return 19.45+1.35*ease((x-49.4)/12)+(LID_END-20.8)*ease((x-57.4)/
 JD,JR=.85,.8
 def lid_rs(x): return lid_hw(x-JR)-.3      # outer edge of the boot lid side rail
 def jx(x0,x1,n0,n1): return seq(x0,x1,n0+n1+8)
-def xd(z): return 37.35-.88*(z-29.4)      # rear-door divider rear edge (its centre line is .65 forward)
+def xd_c8(z): return 37.35-.88*(z-29.4)   # c8's divider line: the C-pillar's outer jamb keeps it (c9 R3 write set)
+# c9 R3 (ruling-c9-final): the divider's visible rear edge (xd - .325) runs through the side photograph's finished targets
+# x 31.00 / 27.78 / 24.57 at z 31.00 / 36.45 / 41.90: a least-squares line in design units through the unbaked targets.
+def _r3_fit():
+    Z=[z/S_BAKE for z in (31.00,36.45,41.90)]; X=[(x-X_BAKE)/S_BAKE for x in (31.00,27.78,24.57)]
+    zm,xm=sum(Z)/3,sum(X)/3; b=sum((z-zm)*(x-xm) for z,x in zip(Z,X))/sum((z-zm)**2 for z in Z)
+    return xm+b*(29.4-zm),-b
+XDR0,XDS=_r3_fit()
+assert abs(XDR0+.325-32.774)<.02 and abs(XDS-.59)<.01, ("R3 solved divider line",XDR0+.325,XDS)
+def xd_rear(z): return XDR0-XDS*(z-29.4)
+R3_FB=0   # c9 R3 dispute ruling: the cheek, the backers, the C-pillar's jamb and the loop follow the divider (1: c8 x)
+def xdb(z): return xd_c8(z) if R3_FB>=1 else xd(z)   # the backers' line
+def xd(z): return xd_rear(z)+.325          # rear-door divider line: its rear edge is .325 aft of the columns' mean -.75+.425k
 def wt(x): return zc(x)-3.5               # window-opening top = underside of the door header
 CFK=[(30.3,43.9),(31.1,43.7),(32.9,42.2),(34.2,40.4),(36.0,38.1),(38.6,34.9),(39.8,32.4),(40.6,30.0),(41.3,26.4)]
 def CF(z): return curve(z,CFK)            # rear quarterlight to C-pillar: x as a function of z
@@ -1165,23 +1179,30 @@ for s,L in SIDES:
     fslab(L+" rear frame B-side",[[(x,z) for z in seq(ZB(x)-.35,wt(x)+HD_UP-.12,9)] for x in (5.49,6.87,8.24)],g,s,tuck=belt_tuck,
           lo=lambda x,z: -.9 if z<ZB(x)+.6 else max(-.6,.01-.61*(1-gh_r(x,z))))
     header_x=25.4; header_z0=wt(header_x)+WT_UP; header_z1=header_z0+HD_UP-WT_UP   # the header ends ahead of the divider's lowest point
-    header_cols=[[(x,z) for z in seq(wt(x)+WT_UP,wt(x)+HD_UP-.12,3)] for x in seq(5.9,header_x,12)]   # starts inside the upright
+    # c9 R3: the rail's fixed columns end before x 24.8 and before the divider's own columns, so x rises strictly
+    hx1=min(24.8,min(xd(z)-.75 for z in seq(header_z0,header_z1-.12,3))-.1)
+    header_cols=[[(x,z) for z in seq(wt(x)+WT_UP,wt(x)+HD_UP-.12,3)] for x in seq(5.9,hx1,12)]   # starts inside the upright
     header_cols.append([(xd(z)-.75,z) for z in seq(header_z0,header_z1-.12,3)])
+    assert all(max(p[0] for p in a)<min(p[0] for p in b) for a,b in zip(header_cols,header_cols[1:])), "R3 header rail order"
     fslab(L+" rear frame header",header_cols,g,s)
     # G4: the divider is 0.65 wide square to its lean (0.85 in x), on the same centre line; its foot is at final x 35.6.
     fslab(L+" rear frame divider",[[(xd(z)-.75+.425*k,z) for k in (-1,0,1)]
                                     for z in seq(ZB(38)-.05,header_z1-.12,9)],g,s)   # up into the header: no hole above its top
     # G4: the door carries a black cheek from the divider's foot back to its own shut line (final x 34.7-37.9), so the door's
     # 0.40 shut line runs on unbroken behind it; the fixed quarter light starts 0.40 aft.
-    CHEEK_X0,CHEEK_X1=35.49,38.43; cheek_top=ZB(38)+.5+.8   # ends 0.2 ahead of the belt bead's end
+    dxf=0. if R3_FB>=1 else xd(ZB(38)-.05)-xd_c8(ZB(38)-.05)   # c9 R3: the cheek follows the divider's foot (fallback 1: c8 x)
+    CHEEK_X0,CHEEK_X1=35.49+dxf,38.43+dxf; cheek_top=ZB(38)+.5+.8   # ends 0.2 ahead of the belt bead's end
     fslab(L+" quarter cheek",[[(x,z) for z in seq(ZB(x)+.3,cheek_top,4)] for x in seq(CHEEK_X0,CHEEK_X1,9)],g,s,tuck=belt_tuck)   # tucked like the frames: the belt bead stays proud of it
     window_return("rear header return",8.24,wt(8.24)+WT_UP,1,2.4)
-    trim_cols=[[(x,z) for z in seq(wt(x)+HD_UP-.55,wt(x)+HD_UP,2)] for x in seq(5.49,header_x,14)]
+    tx1=min(24.8,min(xd(z)-.85 for z in (header_z1-.55,header_z1))-.1)
+    trim_cols=[[(x,z) for z in seq(wt(x)+HD_UP-.55,wt(x)+HD_UP,2)] for x in seq(5.49,tx1,14)]
     trim_cols.append([(xd(z)-.85,z) for z in (header_z1-.55,header_z1)])
+    assert all(max(p[0] for p in a)<min(p[0] for p in b) for a,b in zip(trim_cols,trim_cols[1:])), "R3 trim rail order"
+    assert tx1<=hx1+.2, "R3: the trim's end stays with the header's"
     fslab(L+" rear frame header trim",trim_cols,g,s,"silver",lo=.3,hi=.85)
     fslab(L+" rear belt trim",[[(x,z) for z in seq(ZB(x)-.05,ZB(x)+.5,2)] for x in seq(5.25,38.63,18)],g,s,"silver",lo=.3,hi=.85,tuck=belt_tuck)
     if not no_glass:   # G1: the rear door's pane, up to the divider (0.35 into it, square to its lean)
-        zdiv=lambda x: 29.4+(37.35-1.175+.47-x)/.88
+        zdiv=lambda x: 29.4+(xd(29.4)-1.175+.47-x)/XDS
         top=lambda x: min(wt(x)+WT_UP,zdiv(x)-.35)
         xe=8.24-.35
         while top(xe+.2)+.35-(ZB(xe+.2)+.15)>=.7: xe+=.2
@@ -1260,33 +1281,39 @@ for s,L in SIDES:
     # Outer line fitted to the photographed outline (a cubic through the side photograph's top line, camera-corrected): 0.58 slope from the roof's corner to the boot.
     SB=[(30.25,50.0),(31.3,49.2),(32.45,48.25),(34.48,46.56),(35.63,44.60),(36.80,42.64),(37.98,40.68),(39.11,38.72),(40.19,36.76),(41.17,34.80),(42.02,32.84),(42.74,30.88)]
     def sail_out(z): return Vector((curve(z,SB),18.2+.4418*(41.73-z),z))   # the pillar's rear edge runs along the rear screen's side edge
-    def sail(f,u):
+    def sail(f,u,c8=False):
         z=30.25+(42.7-roll_off(31.5)-30.25)*f   # the head ends where the rolled-over roof's underside is
-        jx_=max(CF(z),xd(z)+.5)+.2*ease((z-40.0)/1.0)   # the head stands 0.2 further aft: 0.40 from the door's header corner
-        jamb=Vector((jx_,fy(z)-gh_d(jx_,z)+.3+.45*gh_r(jx_,z),z))   # G3: the jamb leans in with the quarter light's loop
-        p=jamb.lerp(sail_out(z),u)
+        def jamb_at(xl):
+            jx_=max(CF(z),xl(z)+.5)+.2*ease((z-40.0)/1.0)   # the head stands 0.2 further aft: 0.40 from the door's header corner
+            return Vector((jx_,fy(z)-gh_d(jx_,z)+.3+.45*gh_r(jx_,z),z))   # G3: the jamb leans in with the quarter light's loop
+        p=jamb_at(xd if u==0 and not c8 else xd_c8).lerp(sail_out(z),u)   # c9 R3: only the jamb follows the divider; the sail beyond it holds c8
         if f>.68:
             t=ease((f-.68)/.32)
             p.x+=t*t*ease(u/.7)*(x_end(p.y)-.35-p.x)   # only the rear of the head follows the roof's rear edge: dragging the front tab aft folded the strip back on itself
             p.z+=(roof_z(p.x,p.y)-.21-p.z)*t
         return p
-    for f in seq(0,1,n):
+    def sail_grid(c8):
+      grid=[]
+      for f in seq(0,1,n):
         row=[]
         for u in seq(0,1,m):
-            p=sail(f,u)
+            p=sail(f,u,c8)
             if f<.32:
                 # Quadratic runout: horizontal where it leaves the deck, tangent to the sail at its upper end.
-                turn=sail(0,u); end=sail(.32,u)
+                turn=sail(0,u,c8); end=sail(.32,u,c8)
                 foot=turn+Vector((3.35*ease(u),.85*ease(u),0))
                 foot.z=boot_top(foot.x,foot.y)-.16; turn.z=foot.z+.05
                 t=f/.32
                 p=p.lerp(foot*(1-t)**2+turn*2*t*(1-t)+end*t*t,ease(u/.45))
             row.append(p)
         grid.append(row)
+      return grid
+    grid_j,grid_8=sail_grid(False),sail_grid(True)   # c9 R3: the jamb column follows the divider; every column beyond it is c8's
     top,base=[],[]
     for i in range(n):
         tc,bc=[],[]
         for j in range(m):
+            grid=grid_j if j==0 else grid_8
             du=grid[min(i+1,n-1)][j]-grid[max(i-1,0)][j]; dv=grid[i][min(j+1,m-1)]-grid[i][max(j-1,0)]
             N=du.cross(dv).normalized()
             if N.y+N.z<0: N=-N
@@ -1329,12 +1356,12 @@ for s,L in SIDES:
     # (the cheek's, pulled in by the belt tuck) and rises to fuse into the quarter pane's inner face only where the pane is.
     zh0=wt(25.4)+WT_UP; zct=ZB(38)+.5+.8
     def bk_hi(x,z):
-        if z>zct+.42 and x>xd(z)+.22: return -.2
+        if z>zct+.42 and x>xdb(z)+.22: return -.2
         if x>39.0 and z>30.25: return -.2
         return -1.6
-    fslab(L+" quarter shut backer",[[(xd(z)+dx,z) for z in seq(zct-.5,zh0+.4,14)] for dx in (-1.0,-.1,.22,.23,.28)],
+    fslab(L+" quarter shut backer",[[(xdb(z)+dx,z) for z in seq(zct-.5,zh0+.4,14)] for dx in (-1.0,-.1,.22,.23,.28)],
           "fixed",s,"black",lo=-2.2,hi=bk_hi)   # up into the roof eave, faces 0.2 off its own
-    fslab(L+" quarter shut backer low",[[(x,z) for z in seq(ZB(x)+.1,zct+.6,5)] for x in seq(xd(zct)-1.0,39.6,16)],"fixed",s,"black",lo=-2.45,hi=lambda x,z: bk_hi(x,z)-(.25 if bk_hi(x,z)<-1 else 0))   # 0.25 off the strip's faces
+    fslab(L+" quarter shut backer low",[[(x,z) for z in seq(ZB(x)+.1,zct+.6,5)] for x in seq(xdb(zct)-1.0,39.6,16)],"fixed",s,"black",lo=-2.45,hi=lambda x,z: bk_hi(x,z)-(.25 if bk_hi(x,z)<-1 else 0))   # 0.25 off the strip's faces
     print(L,"quarter loop: corner centre (%.2f, %.2f), leg tangent z %.2f"%(cxq,czq,zt_))
     weld_slivers(fslab(L+" quarter light loop",loop,"fixed",s,"silver",lo=.3,hi=.85))
     if not no_glass:   # G1: the fixed quarter pane, 0.40 behind the door's cheek and divider, fused 0.35 under the loop
@@ -3046,6 +3073,7 @@ def bake_scale():
     for g,pivot in rigs.items():
         p=T@Vector(poses[g][0]); poses[g]=(tuple(p),)+tuple(poses[g][1:]); pivot.location=p
         for o,_ in groups[g]: o.matrix_parent_inverse=Matrix.Translation(-p)
+    if shell_only: assert abs(S-S_BAKE)<1e-8 and abs(T.translation.x-X_BAKE)<1e-6, ("c9 targets were solved with the c8 bake",S,T.translation.x)
     SCENE["antares_scale"],SCENE["antares_shift_x"]=S,T.translation.x
     SCENE["antares_edge_plan"]=json.dumps(EDGE_PLAN)
     print(f"SEDAN bake: scale {S:.5f}, x shift {T.translation.x:.4f}")
