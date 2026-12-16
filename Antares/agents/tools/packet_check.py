@@ -15,8 +15,9 @@ FAIL when:
 - an expected image or report is missing, empty or does not decode (four photo pairs, owner and palette renders for every
   ref/cameras/owner-*.json, two no-glass pairs, the G-edge image, zebra and glossy renders for every zebra camera);
 - the blend changed during the run, or the topology export was not made from this blend;
-- guard.json has a duplicated key, or its `wiper_scope` is not "pre" or "active" (c4 Item 0, lead-fixes C2); under "pre"
-  an object named like a headlamp wiper exists; under "active" the wiper objects are not exactly `R/L headlamp wiper` +
+- guard.json has a duplicated key, or its `wiper_scope` is not "pre", "excluded" or "active" (c4 Item 0, lead-fixes C2;
+  c6 Item 0); under "pre" an object named like a headlamp wiper exists; under "excluded" an object named like a headlamp
+  wiper or a badge exists; under "active" the wiper objects are not exactly `R/L headlamp wiper` +
   `R/L headlamp wiper arm`, guard.json's regress list for a side names other objects (ruling-i4c §3), or the G-wiper
   stage did not exit 0, its receipt names another blend, ran without its controls, or has fewer than 14 controls or one
   that did not fail;
@@ -213,6 +214,12 @@ if os.path.exists(f"{out}/topology/manifest.json") and os.path.exists(f"{ref}/gu
     if ws == "pre":
         if wl:
             fails.append(f"wiper_scope pre: wiper objects present {wl[:4]}")
+    elif ws == "excluded":   # c6 Item 0: the owner's trim sheet excludes headlamp wipers and badges
+        bl = sorted(n for n in objs if re.search(r"(?i)badge", n))
+        if wl:
+            fails.append(f"wiper_scope excluded: headlamp wiper objects present {wl[:4]}")
+        if bl:
+            fails.append(f"wiper_scope excluded: badge objects present {bl[:4]}")
     elif ws == "active":
         if wl != WIPERS:
             fails.append(f"wiper_scope active: wiper objects {wl}, need exactly {WIPERS}")
@@ -233,7 +240,7 @@ if os.path.exists(f"{out}/topology/manifest.json") and os.path.exists(f"{ref}/gu
         bind["wiper_receipt_sha256"] = (hashlib.sha256(open(f"{out}/wiper/wiper.json", "rb").read()).hexdigest()
                                         if os.path.exists(f"{out}/wiper/wiper.json") else None)
     else:
-        fails.append(f"guard.json wiper_scope {ws!r}, need 'pre' or 'active'")
+        fails.append(f"guard.json wiper_scope {ws!r}, need 'pre', 'excluded' or 'active'")
 head = subprocess.run(["git", "-C", ant, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
 dirty = subprocess.run(["git", "-C", ant, "status", "--porcelain", "--", "."], capture_output=True, text=True).stdout.splitlines()
 json.dump({"blend": blend, "blend_sha256": sha, "git_head": head, "dirty_paths": len(dirty), "rc": rc,

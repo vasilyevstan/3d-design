@@ -90,9 +90,9 @@ import compare as C  # noqa: E402
 
 REF = HERE.parent.parent / "ref"
 LEAD_MM_PER_PX = 0.0277
-# `headlamp wiper` is the blade only: the anchored names leave `<s> headlamp wiper arm` (arm + pivot) out (ruling-i4c §3)
-GROUPS = {"lamp_opening_R": r"^R (headlamp|indicator|lamp surround|headlamp top landing|indicator top landing|headlamp wiper)$",
-          "lamp_opening_L": r"^L (headlamp|indicator|lamp surround|headlamp top landing|indicator top landing|headlamp wiper)$",
+# c6 Item 0: the headlamp wiper (c3 Item 4, counted here from ruling-i4c §3 to c5) is removed by owner rule
+GROUPS = {"lamp_opening_R": r"^R (headlamp|indicator|lamp surround|headlamp top landing|indicator top landing)$",
+          "lamp_opening_L": r"^L (headlamp|indicator|lamp surround|headlamp top landing|indicator top landing)$",
           "grille_opening": r"^Grille( bar(\.\d+)?| oval)?$"}
 TARGET_KEYS = ("X_E", "Z_E", "y_in", "r_c", "YCS", "X_IN", "front_dv_u", "z_LT_ref", "T_ref", "bottom_ref")
 LAMP_UNIT = r"^[LR] (headlamp|indicator|lamp surround|lamp chin|headlamp top landing|indicator top landing)$"   # c2 L2.5 item 2: the chin is the surround's lower part, green

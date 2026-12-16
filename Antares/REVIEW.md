@@ -1242,3 +1242,30 @@ On the c3 blend, over the part's full extent, 6 arc-end stations fail the 0.45 l
   6. the wheel face tone.
 
 **Next: c6, the tail and rear.**
+
+## Step 25: round 18, candidate c6, the tail and rear
+
+**Why.** At the c5 validation all four reviewers named the rear as the largest remaining difference: a lump and seam on the rear quarter beside the tail lamp (R16), a rolled cushion where the photographs show a crisp deck-to-tail crease (R17, R26), and tail lamps that look too big. The owner's remarks R6 and R15–R17 are all about the rear. Opening c6, the brief also found an owner-rule conflict. The owner's trim sheet says "headlamp wipers: no" (see also Step 8), but c3 Item 4 had added black headlamp wipers read from the front photograph, whose car has them. His word wins over the photograph.
+
+**Panel.** This is the first big change of the rear, so the full panel ran it. Four reviews, a draft ruling, three plan challenges and the lead's final ruling settled every amendment with a number:
+- **The tail lamps are not 20 % oversize.** Three independent measures agree on width +10 % and height −6 % to +4 %, and the whole width excess is on the outboard edge.
+- **The rear-right photograph reads every rear feature 30–49 px low,** while the side photograph puts them right. Lamp, plate and bumper heights are therefore frozen, and those rows are deferred.
+- **The rear axle** sits 1.79 mm aft of the factory position (O1). It becomes its own candidate, c7.
+
+**Item 0, the owner's exclusions (its own commit).**
+- Exactly five objects are deleted: the two headlamp wiper blades, their two arms with pivots, and the oval badge on the tail panel. Nothing is added or patched, and the lens foot and chin are exposed as c2 built them.
+- `build.py` loses the c3 wiper block and both calls.
+- The guard's wiper scope becomes "excluded": no object named like a headlamp wiper or a badge may exist. G-wiper is retired; its c3–c5 receipts stay in history.
+- The face groups no longer count a wiper blade with the lens.
+- The topology baseline for c6 is c5's minus the five objects.
+
+| Gate (Item 0) | Result | Controls (each fails as required) |
+|---|---|---|
+| G-owner-rule (`owner_rule.py`): (a) inventory = c5 minus the five, 0 additions; (b) all 420 retained objects' evaluated mesh, transform, material and visibility hashes = c5; (c) no evaluated triangle in the frozen c5 wiper and oval volumes (exact triangle/box test) beyond c5's retained surfaces | PASS (420 objects, 0 differ, 0 new triangles in the volumes) | 8 of 8: c5 itself, c5 minus one arm, a blade renamed `R lamp trim`, a blade merged into the lens, the oval renamed, the oval fused into the tail panel, 0.10 of stock on the tail panel, the lens foot shifted 0.5 |
+| Review packet (guard scope "excluded") | PACKET PASS: the same 6 inherited view rows and 2 face deferrals as c5. Only the 6 lens and lamp-opening rows that counted the blade changed, each back to its pre-wiper value, and all pass under the c2 tolerance with no rebase | 5 of 5: a blade, an arm or the oval put back into the manifest; a duplicated guard id; a replaced sentinel. Lens L still fails at −0.00780 |
+
+![c5 (top) and c6 Item 0 (bottom) at the owner's front camera: the headlamp wipers are gone](views/Closed-c6-no-headlamp-wipers.png)
+
+The study is now `Exterior-study.blend` sha256 `011b5410bd4bb8b7f6916083f873b4f2a287d2b5691750fefd6554c55a6f02a5`. The opening model's frozen print set (`7f24ccf`) still carries the oval badge; it stays DO NOT PRINT and is rebuilt in Phase B.
+
+**Next in c6:** Item 1 puts rear gates into service first: crease, quarter sections, lamp edges, the R17 L-gap, owner-rear cameras and a rear regress. c5 must fail each of them before any rear geometry changes. Then Items 2 and 3 (a clean quarter shoulder and a crisp crease), Item 4 (the outboard lamp edge) and Item 5 (the flap groove and the pipe end).

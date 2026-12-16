@@ -43,8 +43,11 @@ stage face python3 "$HERE/face.py" --blend "$BLEND" --targets "$REF/face_targets
   --out "$OUT/face" ${GUARD[@]+"${GUARD[@]}"}
 # G-face / G-crown at the photo-side camera and against CRV (c2 lead L2.1 ruling R3/R4).
 stage nose python3 "$HERE/nose.py" --blend "$BLEND" --targets "$REF/face_targets.json" --out "$OUT/nose"
-# G-wiper with its controls (c4 Item 0); packet_check requires it under guard.json wiper_scope "active".
-stage wiper python3 "$HERE/wiper.py" --blend "$BLEND" --out "$OUT/wiper" --controls
+# G-wiper with its controls (c4 Item 0); packet_check requires it under guard.json wiper_scope "active". Retired under
+# "excluded" (c6 Item 0: the owner excludes headlamp wipers; owner_rule.py proves the removal).
+if python3 -c "import json,sys; sys.exit(json.load(open('$REF/guard.json')).get('wiper_scope') != 'active')" 2>/dev/null; then
+  stage wiper python3 "$HERE/wiper.py" --blend "$BLEND" --out "$OUT/wiper" --controls
+fi
 # Views rows against the previous candidate's packet (c2 validation, lead C02).
 BASE=${3:-${ANTARES_BASE_PACKET:-}}
 if [ -n "$BASE" ] && [ -f "$BASE/views/report.json" ]; then
@@ -53,6 +56,6 @@ else
   echo "viewscmp: no base packet with views/report.json (${BASE:-unset})" > "$OUT/viewscmp.log"; echo "viewscmp rc=2"; echo "viewscmp 2" >> "$OUT/rc.txt"
 fi
 # G-topology on fresh STL exports of every object (controls: topology.py --controls, rerun when the gate code changes).
-stage topology python3 "$HERE/topology.py" "$BLEND" "$OUT/topology" --baseline "$REF/topology_baseline_c5.json"   # c5: W3 retired the centre caps and hub plates
+stage topology python3 "$HERE/topology.py" "$BLEND" "$OUT/topology" --baseline "$REF/topology_baseline_c6.json"   # c6 Item 0: c5 minus the headlamp wipers and the oval badge
 grep -h 'RESULT' "$OUT"/*/report.md 2>/dev/null
 python3 "$HERE/packet_check.py" "$OUT" "$BLEND" "$SHA0"

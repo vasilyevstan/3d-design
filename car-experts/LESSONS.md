@@ -14,6 +14,9 @@ of the matching section, with the candidate and the evidence.
 - **Never paraphrase the owner into a shape.** "Climbs with the lamp's inner arc" was a paraphrase; the owner said "there is
   no curve between the headlamps". Quote him and read the target from his photo.
 - **Show only passing candidates in the live Blender**, never half-built states.
+- **Check every added part against the owner's exclusions before building it.** A photographed car is not the owner's
+  car: c3 read headlamp wipers from the front photograph although the owner's trim sheet says "headlamp wipers: no";
+  three candidates carried them until c6 Item 0 removed them. Keep the trim sheet in every brief.
 
 ## Shape (this body)
 - The bonnet front edge between the lamps is one straight, level line: no ramp, curve or bow (owner: "there is no curve
@@ -96,3 +99,6 @@ of the matching section, with the candidate and the evidence.
   the 0-2 diagonal.** Weld at 1e-6, triangulate n-gons and flat-fan quads, merge any 3-collinear triangle over its long
   edge, then assert no triangle under 1e-10 mm2 (c5 wheel faces).
 - **Always pass `--python-exit-code 1` to Blender**: without it a `-P` script error exits 0 and a gate reads as passed.
+- **Stage files for the owner's GUI Blender on the internal disk.** Importing a GLB from the external scratch drive in
+  the GUI app raised a macOS removable-volume permission prompt; Blender's main thread waited in `open()` and, until
+  the owner answered, directory reads on that drive stalled for every process (c5 publish).

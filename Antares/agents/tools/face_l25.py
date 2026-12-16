@@ -493,7 +493,7 @@ def iou_rows(ctx, frozen, relabel=0):
         n = f"lamp_opening_{s}"
         g = grids[n]; a, b = ctx["slices"][n]
         o = o_all[a:b]; ph = ins(g["uv"], g["poly"]); U = g["uv"][:, 0]
-        lens = np.isin(o, ids(rf"^{s} (headlamp|indicator|headlamp wiper)$"))   # c3 Item 4 (receipt r18/c3/i5): the wiper blade counts with the lens; `<s> headlamp wiper arm` (arm + pivot) does not (ruling-i4c §3)
+        lens = np.isin(o, ids(rf"^{s} (headlamp|indicator)$"))   # c6 Item 0: the c3 Item 4 wiper blade (counted with the lens to c5) is removed by owner rule
         if s == "R":
             dom = (U >= U_PHOTO_END_R) & (U <= uR)
             v = iou(lens & dom, ph & dom)

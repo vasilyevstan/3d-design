@@ -6,6 +6,11 @@ the four wiper objects removed from the topology manifest, one wiper object remo
 the guard row count held, the sentinel row replaced (count held), the G-wiper receipt naming another blend, the receipt
 without its controls. Then face.guard_rows is recomputed from the packet's face report: it must reproduce the report's
 guard rows, pass at the b6 witness and FAIL lens L photo-u at -0.00780 (the executed no-worse-than rule).
+
+Under guard.json wiper_scope "excluded" (c6 Item 0, the owner excludes headlamp wipers and badges) the wiper controls are
+a blade, an arm and the oval badge put back into the manifest, each failing on the excluded row; the G-wiper receipt
+controls are retired with the stage, and lens L photo-u must still FAIL at -0.00780 (the wiper-only witness allowance no
+longer governs, so the witness pass is not required).
 """
 import json, math, os, shutil, subprocess, sys, tempfile
 from pathlib import Path
@@ -63,6 +68,18 @@ def no_controls(j):
     j["provenance"]["controls"] = False
 
 
+def add(names):
+    return lambda j: j.update(objects=sorted(set(j["objects"]) | set(names)))
+
+
+SCOPE = json.load(open(REF / "guard.json")).get("wiper_scope")
+EXCLUDED = [
+    ("wiper_blade_present", "topology/manifest.json", add({"R headlamp wiper"}), "wiper_scope excluded: headlamp wiper objects"),
+    ("wiper_arm_present", "topology/manifest.json", add({"L headlamp wiper arm"}), "wiper_scope excluded: headlamp wiper objects"),
+    ("oval_badge_present", "topology/manifest.json", add({"Rear oval badge"}), "wiper_scope excluded: badge objects"),
+    ("guard_id_duplicated", "face/report.json", dup_guard, "face: guard IDs not exactly once"),
+    ("sentinel_replaced", "face/report.json", swap_sentinel, "face: guard sentinel row"),
+]
 CONTROLS = [
     ("wipers_absent", "topology/manifest.json", drop({"R headlamp wiper", "R headlamp wiper arm", "L headlamp wiper",
                                                       "L headlamp wiper arm"}), "wiper_scope active: wiper objects"),
@@ -91,7 +108,7 @@ def nwt_control(pkt):
         r2 = [(n, ch["base_value"] + delta if F.stable_id(n) == LENS_L else v, gt, ok) for n, v, gt, ok in rows]
         hit = [(n, ok) for n, _, _, ok in F.guard_rows(r2, names, g)[0] if n.startswith(f"guard {LENS_L}: ")]
         out[tag] = hit[0][1] if len(hit) == 1 else None
-    out["ok"] = same and out["at_witness"] is True and out["at_-0.00780"] is False
+    out["ok"] = same and out["at_-0.00780"] is False and (SCOPE == "excluded" or out["at_witness"] is True)
     return out
 
 
@@ -105,7 +122,7 @@ def run(args):
         rc, fl = check(base, blend)
         print(f"BASELINE {'PASS' if rc == 0 else 'FAIL'} {fl[:3]}")
         ok &= rc == 0
-        for name, rel, fn, want in CONTROLS:
+        for name, rel, fn, want in (EXCLUDED if SCOPE == "excluded" else CONTROLS):
             d = tmp / name
             linked(pkt, d, (rel, fn))
             rc, fl = check(d, blend)
