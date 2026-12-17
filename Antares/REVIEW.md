@@ -1653,3 +1653,34 @@ The study is now `Exterior-study.blend` sha256 `25ed8505ac2041bd1adbb28235f4863d
 ![c14 (left) and c15 (right): the sill line in the side view, the tabs gone](views/Closed-c15-sill.png)
 
 The study is now `Exterior-study.blend` sha256 `c5ee3db63f4b8bbf793c6812815e793568b5f03984802fb406f15c4d8d77031b`; `build.py` rebuilds it with all 412 object hashes equal.
+
+## Step 34: round 18, candidate c16, the A-pillar trim on the photo line, no slot (likeness only)
+
+**Why.** c15 lowered the A-pillar bright trim onto the photographed line (p95 0.256) but left a see-through slot under the pillar skin, so it was held. The trim was right and the pillar's lower, glass-side edge was too high. The c15 lead ruled them together.
+
+**R1 with the trim (DONE, ruled fallback 2).**
+- The A-pillar's lower edge now reaches 0.10 below the lowered trim all along, and the windscreen's top rolls into the roof by up to 0.84 design.
+- The windscreen base, the roof joint, the tail and every nose object are hash-equal to c15.
+- The pillar's top-edge lift (0.6–1.1 mm low at x −14.5…−12) is clipped by the roof cap aft of x −14.2, so it stays OPEN.
+
+**R2, the front indicator return (OPEN).**
+- Three local stitch repairs, one per located crossing pair, brought the tip within 0.32 px and the slant to 13.4 px.
+- Self-intersections are 502/475 against the caps of 499/466, still over by 3/9, so the return stays at c15.
+
+| Gate | c15 | c16 | Rule |
+|---|---|---|---|
+| Background between trim and pillar, photo-side / owner-side | 5316 / 1869 samples (with the trim lowered) | **0 / 0** | 0 |
+| A-pillar trim, 8 visible columns, p95 / max | 1.598 / 1.640 (c14) | **0.256 / 0.273** | ≤ 0.50 / 0.65 |
+| Upper outline at u1588 | 1.096 | 1.096 | ≤ 0.50 (OPEN, the pillar top) |
+| Objects changed | — | 15, all in the roster | regression guard |
+
+**OPEN:**
+- the pillar top 0.6–1.1 low;
+- a small dark facet on the left A-pillar at photo-side (shading on the deeper band; ray probes hit only the pillar);
+- the mirror arm sits 0.04 from the front frame;
+- the indicator return 3/9 crossings over its cap;
+- the nose height (lamps, bumper top and strip 1.05 high) is ruled for c17.
+
+![c15 (left) and c16 (right): the A-pillar, trim on the photo line with the pillar skin down to it](views/Closed-c16-a-pillar.png)
+
+The study is now `Exterior-study.blend` sha256 `08f9a0fd0d8efc2262de76cf9bff26f9cd67610effe612ee64ac4997b9e39b65`; `build.py` rebuilds it with all 412 object hashes equal.

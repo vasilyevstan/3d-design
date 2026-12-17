@@ -698,6 +698,28 @@ A_LIFT=[.98,1.08,1.23,1.52,1.08,.98,.69,.29]
 A_KEYS=[(x,z+l) for (x,z),l in zip(A_KEYS0,A_LIFT)]
 def a_line(x): return curve(x,A_KEYS)
 def a_lift(x): return a_line(x)-curve(x,A_KEYS0)
+# c16 R1 (a): the A-pillar's top (only the pillar band reads it; the frame and its trim keep a_line, see the c16 report).
+# R1_A=0: ruled fallback 2 -- (a) is OPEN: aft of x -14.2 the roof cap clips the lifted top, so the photo-side outline stays
+# 1.096 at u1588 (R A-pillar); read literally in f_hi/f_lo too it gives 0.802 and moves the R2 trim off the photo (p95 1.253).
+R1_ON=1; R1_A=0; R1_LA=.98; R1_B=.82
+def LA(x): return R1_LA*ease((x+19.8)/7.0) if R1_ON and R1_A else 0.
+def a_line16(x): return a_line(x)+LA(x)
+def _r1_aline_check():
+    xs=[-31+.05*i for i in range(521)]; a=[a_line16(x) for x in xs]; d=min(b-c for c,b in zip(a,a[1:]))
+    print("C16 R1 self-check a_line16: min step %.5f over [-31,-5] (non-decreasing %s); fin lift at x -14.5/-13.3/-12.0:"%(d,d>=-1e-12),
+          [round(FIN*LA(x),3) for x in (-14.5,-13.3,-12.0)])
+    assert d>=-1e-12
+if R1_ON: _r1_aline_check()
+def _r1_pillar_check(s,a_top,a_bot):
+    xs=[-31+.1*i for i in range(261)]; zt=[a_top(x) for x in xs]; d=min(b-a for a,b in zip(zt,zt[1:]))
+    sw=[i for i in range(1,len(xs)) if (a_line16(xs[i])>zt[i]+1e-9)!=(a_line16(xs[i-1])>zt[i-1]+1e-9)]
+    gap=max([abs(a_line16(xs[j])-zt[j]) for i in sw for j in (i-1,i)] or [0.])   # the cap's distance from a_line16 at the hand-off
+    tt=[(x,a_line(x)-1.15+r2_t(x)/S_BAKE,a_bot(x)) for x in R2_X]
+    worst=max(b-(t-.10) for x,t,b in tt)
+    print("C16 R1 self-check pillar %s: top min step %.5f (non-decreasing %s); hand-off to roof_z-.3 at x %s, gap there %.4f; "
+          "bottom - (trim top - 0.10) at the trim stations max %.4f:"%("L" if s<0 else "R",d,d>=-1e-9,[round(xs[i],1) for i in sw],gap,worst),
+          [round(b-t,3) for x,t,b in tt])
+    assert d>=-1e-9 and gap<=.05 and worst<=1e-9
 ZBC=[(51,32.2),(56,32.0),(62,31.6),(68,31.1),(73.8,30.4)]
 TAIL_CROWN=.55   # round 15: at the trailing edge the lid's centre line stands about .55 above its corners (the first model had none); the lower edge is not touched
 def boot_top(x,y):
@@ -1197,7 +1219,7 @@ cut_groove("R rear quarter",FILLER_R-.40/1.02002,FILLER_R,.20/1.02002)
 # the re-read is c14's). Y is not moved; the A-foot sweep refits its tangents to both limbs.
 R2_X=[(x-X_BAKE)/S_BAKE for x in (-27.093,-25.441,-23.546,-21.642,-19.826,-18.29,-15.882,-13.463,-11.516,-10.047)]
 R2_R=[1.7955,1.6746,1.6400,1.5187,1.2609,1.0641,.7558,.5086,.2856,.1615]   # model high, finished mm (c15gates.py on c14)
-R2_ON=0   # c15 R2 built and gated (p95 0.256) but held: the lowered trim and front frame open a see-through slot under the A-pillar skin; ships with the A-pillar/header lift (c16)
+R2_ON=1   # c16 R1: ships with the A-pillar band (no slot). c15 R2 built and gated (p95 0.256) but held: the lowered trim and front frame open a see-through slot under the A-pillar skin; ships with the A-pillar/header lift (c16)
 def _r2_raw(x,p):
     u=max(0.,min(1.,(x-R2_X[0])/(R2_X[-1]-R2_X[0]))); return -1.80*(1-ease(u))**p
 def _r2_fit():
@@ -1424,9 +1446,15 @@ for s,L in SIDES:
     def a_out(x,z):
         r=gh_r(x,z); v0=gy(x,z)-.84-.61*(1-r)-.45
         return v0-.22*max(0.,1-(v0-seal_y(x))/.5)-.15*ease((x+9.5)/2.5)   # clear of the side seal; 0.40 from the pane's fused top aft of x -9.5
+    # c16 R1: the band's top follows a_line16 (the photographed pillar is a wider band, its top up to 1.0 higher); its bottom
+    # reaches 0.10 below the lowered trim's top all the way along (c15 R2 opened a see-through slot between them).
+    def a_top(x):
+        a=a_line16(x); return min(a,roof_z(x,min(a_out(x,a),roof_rw(x)-.01))-.3)
+    def a_bot(x): return max(a_line16(x)-1.25+(min(0.,r2_t(x))/FIN-.10 if R1_ON else 0.),28.4,ZB(x)+.73)
+    if R1_ON: _r1_pillar_check(s,a_top,a_bot)
     for x in seq(-31.0,-5.0,24):   # runs on under the roof's front edge, so the pillar flows into the roof line
         RW=roof_rw(x)
-        zt=min(a_line(x),roof_z(x,min(a_out(x,a_line(x)),RW-.01))-.3); zs=seq(max(a_line(x)-1.25,28.4,ZB(x)+.73),zt,4)
+        zt=a_top(x); zs=seq(a_bot(x),zt,4)
         top.append([(x,s*a_out(x,z),z) for z in zs]); base.append([(x,s*min(fy(z)-3.0,a_out(x,z)-.65),z) for z in zs])
     slab(L+" A-pillar",top,base,"fixed","green",.1)
     # G3 roof slot: the 0.44 running gap between the eave and the door headers is backed by a fixed black skirt that hangs
@@ -1551,7 +1579,17 @@ WBOW=1.0   # in plan the glass bows forward at the centre, parallel to the bonne
 def WB(v): return Vector((-29.5-WBOW*(1-v*v),23.5*v,31.2))   # the base stands 1.0 higher with the pillar line
 def WH(v):
     x=-8.0+1.2*v*v; y=19.7*v; return Vector((x,y,roof_z(x,y)-.35))
-def screen(u,v): return WB(v)*(1-u)+WH(v)*u
+def screen_b(u):   # c16 R1 (c): the screen's top rolls into the roof; zero at the base and at the roof joint
+    if not R1_ON or u<.60: return 0.
+    return R1_B*(ease((u-.60)/.26) if u<=.86 else 1-ease((u-.86)/.14))
+def screen(u,v): return WB(v)*(1-u)+WH(v)*u+Vector((0,0,screen_b(u)))
+def _r1_screen_check():
+    us=[i/1000 for i in range(1001)]; z=[screen(u,0).z for u in us]; d=[(b-a)/.001 for a,b in zip(z,z[1:])]
+    bs=[screen_b(u) for u in us]
+    print("C16 R1 self-check screen: min dz/du %.3f (strictly rising %s); b min %.4f, b(0) %.4f, b(1) %.4f; fin lift at u .860/.888/.916:"%(
+        min(d),min(d)>0,min(bs),bs[0],bs[-1]),[round(FIN*screen_b(u),3) for u in (.860,.888,.916)])
+    assert min(d)>0 and min(bs)>=0 and bs[0]==0 and bs[-1]==0
+if R1_ON: _r1_screen_check()
 # The scuttle wedge carries the windscreen's lower edge, clear of the bonnet's swept lip, and reads as the dash top under the open glass.
 wb=[WB(v) for v in seq(-1,1,33)]
 slab("Screen base",[[(x,b.y,b.z+.57*(x-b.x)-.45) for x in (-30.4,b.x+2.6)] for b in wb],
@@ -2198,17 +2236,18 @@ LDROP=lambda y: L_DROP*ease((abs(y)-19.0)/8.0)   # the lamp's top edge falls tow
 # c14 C14-4: the return's end face leans: finished x_end(z) = -64.03 + 0.72 ease5((20.45 - z)/1.05), so the lens, its top landing,
 # its surround and chin end on one line that runs aft from the top (-64.03 above z 20.45) to the foot (-63.31 below 19.40).
 # EXT's stations stand at the top's end XC_T; end_slide moves each point to its row's x_k(z) along the plan.
-N2_RET=0   # c14 C14-4 (N2.2 return with the leaning end): wing SI over the c12 cap after fallback 1, so N2.2 stays OPEN (fallback 2)
+N2_RET=0   # c16 R2 OPEN (fallback 3): the leaning return with the three local repairs (R16_REP) read 502/475 self-intersections, fallback 1 (+1.20) 503/474, over the 499/466 caps
 N2_LEAN=1
+N2_DX=1.55   # c16 R2 fallback 1: the lean's X (finished mm aft of c12's end); 1.20 moves the end face and TIP_X0 forward in proportion
 def x_end_d(z):   # design z -> design x of the end face
-    zf=z*FIN; return ((-64.03+.72*(ease5((20.45-zf)/1.05) if N2_LEAN else 0))-X_BAKE)/S_BAKE
+    zf=z*FIN; return ((-64.03-(1.55-N2_DX)+.72*(ease5((20.45-zf)/1.05) if N2_LEAN else 0))-X_BAKE)/S_BAKE
 XC_T=x_end_d(30.0)
 XC=XC_T if N2_RET else NX(-63.3)   # the indicator's aft end at its top, on the wing's side
 XC_LO=XC   # its foot's (set below from lamp_lo when N2_RET)
 # Past the plan's corner the lens's edges depend on |y| alone, so on the wing's side they stayed level for the last 1.3: a flat
 # tab with a square end. TIP closes both edges in from x -63.8 at the rate the corner was closing (0.1 each) and rounds the end
 # off over the last TIP_RL, so the lens ends as a tongue about 0.55 tall.
-TIP_X0, TIP_RL, TIP_RR = (-62.28 if N2_RET else -63.8), .8, .8
+TIP_X0, TIP_RL, TIP_RR = ((-62.28 if N2_DX==1.55 else -63.8+1.52*N2_DX/1.55) if N2_RET else -63.8), .8, .8
 TIPT_RL, TIPT_RR = 2.1, 1.2   # the top edge rounds off over a longer run than the bottom: the photographed lens ends as a bullet whose top slopes into the wing, where round 13's ended in a near-vertical cut under a notched brow
 CAT_FALL, LO_RISE, L_DROP = .8, .45, .3   # how far the lens's top falls and its bottom rises toward the outer end: the photographed indicator ends nearly as tall as the lamp
 def tip(x,rl,rr,xc=None):   # xc: the end's x at the edge being rounded (the leaning end's foot sits aft of its top)
@@ -2454,6 +2493,69 @@ def n2_join(s,out,inside,tx):
         print("N2 J side %d: station inserted at gap %.6f (between %.4f and %.4f)"%(s,out[J][0][0]-tx,gaps[j],gaps[j+1]))
     print("N2 J side %d = %d, tip x %.6f, gap %.6f design"%(s,J,tx,out[J][0][0]-tx))
     return J,out[J][0][0]
+# c16 R2: three local repairs at the port, one per owner pair of the c15 locate table (no global re-spacing).
+R16_REP={1,2,3}
+def c16_repairs(s,L,top,base,tops,bases,params):
+    nseal=sum(1 for p in params if p[2]==0)
+    if 1 in R16_REP:   # (1) seal-edge rows 12-19: every vertex on the inboard (aft) side of the seal-edge perimeter wall + .05
+        def wall_x(p):
+            best=None
+            for i in range(nseal-1):
+                a,b,c=top[i][-1],top[i+1][-1],base[i][-1]
+                if not min(a.y,b.y)-1e-9<=p.y<=max(a.y,b.y)+1e-9: continue
+                n=(b-a).cross(c-a)
+                if abs(n.x)<1e-9: continue
+                x=a.x-(n.y*(p.y-a.y)+n.z*(p.z-a.z))/n.x; best=x if best is None else max(best,x)
+            return best
+        moved=0; dmax=0.; gaps=[]
+        for i in range(12,20):
+            for g in (top[i],base[i]):
+                for v in g[:-1]:
+                    wx=wall_x(v)
+                    if wx is None: continue
+                    if v.x<wx+.05: dmax=max(dmax,wx+.05-v.x); v.x=wx+.05; moved+=1
+                    gaps.append(v.x-wall_x(v))
+        print("C16 R2 repair 1 %s: %d vertices clamped (largest shift %.4f); self-check min(p.x - wall_x) rows 12-19 %.4f over %d vertices %s"
+              %(L,moved,dmax,min(gaps),len(gaps),"PASS" if min(gaps)>=.05-1e-5 else "FAIL"))   # mathutils stores float32
+        assert min(gaps)>=.05-1e-5
+    if 2 in R16_REP:   # (2) fade rows 48-56: x_i(t) = x_old(t) + (x_join - x_old(1)) ease((t-.7)/.3), t along the row (seam 0 -> join 1)
+        rows=[i for i in range(48,57) if 2 in R16_REP and (R16_REP2_ROWS is None or i in R16_REP2_ROWS)]
+        moved=0; err=0.; mono=True
+        for i in rows:
+            q=params[i][0]; xj=q.x; row=top[i]; n=len(row)-1; x1=row[-1].x
+            for j,v in enumerate(row):
+                t=j/n; d=(xj-x1)*ease((t-.7)/.3)
+                if abs(d)>0: v.x+=d; moved+=1
+            err=max(err,abs(row[-1].x-xj)); xs=[v.x for v in row]
+            sg=[b-a for a,b in zip(xs,xs[1:])]; mono&=all(x<=1e-12 for x in sg) or all(x>=-1e-12 for x in sg)
+        print("C16 R2 repair 2 %s: rows %s, %d vertices moved; self-check max |x_i(1)-x_join| %.6f, monotone x along t %s"%(L,rows[0:1]+rows[-1:],moved,err,mono))
+        assert err<=.01 and mono
+    if 3 in R16_REP:   # (3) n2_join lining rows 12-17 under the fade skin: z_lin = z_fade - .05 (lowered only)
+        fade=[r for r,p in zip(top,params) if p[2]>0]
+        tris=[]
+        for a,b in zip(fade,fade[1:]):
+            for j in range(len(a)-1): tris+=[(a[j],b[j],b[j+1]),(a[j],b[j+1],a[j+1])]
+        def zf(x,y):
+            P=Vector((x,y))
+            for a,b,c in tris:
+                if min(a.x,b.x,c.x)>x or max(a.x,b.x,c.x)<x or min(a.y,b.y,c.y)>y or max(a.y,b.y,c.y)<y: continue
+                if intersect_point_tri_2d(P,a.xy,b.xy,c.xy):
+                    d=(b.y-c.y)*(a.x-c.x)+(c.x-b.x)*(a.y-c.y)
+                    if abs(d)<1e-14: continue
+                    la=((b.y-c.y)*(x-c.x)+(c.x-b.x)*(y-c.y))/d; lb=((c.y-a.y)*(x-c.x)+(a.x-c.x)*(y-c.y))/d
+                    return la*a.z+lb*b.z+(1-la-lb)*c.z
+            return None
+        moved=0; sep=[]; dmax=0.
+        for i in range(12,18):
+            for v in bases[i][:-1]:   # the last column is the join's base, shared with the fade rows' lining
+                z=zf(v.x,v.y)
+                if z is None: continue
+                if v.z>z-.05: dmax=max(dmax,v.z-(z-.05)); v.z=z-.05; moved+=1
+                sep.append(z-v.z)
+        print("C16 R2 repair 3 %s: %d lining vertices lowered (largest %.4f); self-check min separation under the fade rows 12-17 %.4f over %d %s"
+              %(L,moved,dmax,min(sep) if sep else 9,len(sep),"PASS" if not sep or min(sep)>=.04-1e-5 else "FAIL"))
+        assert not sep or min(sep)>=.04-1e-5
+R16_REP2_ROWS=None
 def closed_return(s,L,lens,head,old,under):
     """Lay the painted skin out from the optical tooling edge, not from a second plan.
     The side starts on the lens foot/end, then shares its upper rail with the crown.
@@ -2774,6 +2876,7 @@ def closed_return(s,L,lens,head,old,under):
         da=(b.xy-a.xy).length; dc=(c.xy-b.xy).length
         dz=a.z+(c.z-a.z)*da/max(1e-9,da+dc)-b.z; b.z+=dz; base[1][j].z+=dz
     print("I3 tongue row 1 %s: "%L+" ".join("%.3f"%v.z for v in top[1]))
+    if N2_RET and R16_REP: c16_repairs(s,L,top,base,tops,bases,params)
     top+=old[k:]; base+=under[k:]
     print("I3B %s: %d points lifted, largest %.3f"%(L,i3b[0],i3b[1]))
     # The return and the fore-wing are ONE solid. Stitch their outer AND inner
