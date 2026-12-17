@@ -1706,3 +1706,30 @@ The study is now `Exterior-study.blend` sha256 `08f9a0fd0d8efc2262de76cf9bff26f9
 - the brow roll;
 - a strip-continuity gate like c12's;
 - the indicator join base rebuilt as one shared set of vertices.
+
+## Step 36: round 18, candidate c18, the front indicator wraps round the corner (likeness only)
+
+**Why.** Since c8, every panel had measured the front indicator return 1.2–1.9 mm short of the photo. Each attempt from c9 to c17 brought the tip and slant onto the photo but added self-intersections in the wing front top over the c12 caps (499/466): 717, 584, 530, 538, 502, 587. In c17 the remaining crossings were located across rows: skin rows 51–53 against the lining of rows 53–56 at the shared join base.
+
+**F4, the indicator (DONE).**
+- The leaning end runs from `x_end(z) = −64.03 + 0.72·ease5((20.45 − z)/1.05)` (finished) and extends the return 1.55 mm.
+- The shared join base (9 vertices per side, rows 48–56) is lowered 0.10 design, so the skin and lining can no longer cross.
+- 10 objects changed, all in the roster: L/R indicator, top landing, lamp surround, lamp chin and wing front top.
+
+| Gate | c16 | c18 | Rule |
+|---|---|---|---|
+| Tip at rows 1130/1140/1150 (px) | 24–39 short | **478.32 / 485.31 / 491.75** | 478.0 / 485.2 / 491.8 ± 10 |
+| Slant | — | 13.43 px | 13.8 ± 5 |
+| Foot kink | — | 7.9° | ≤ 15° |
+| Wing front top self-intersections L / R | 499 / 466 | **475 / 456** | ≤ 499 / 466 (controls 500/473, 502/507 fail) |
+| Skin × lining crossings | 3 per side | **0** | 0 |
+
+The packet's lamp guards now also fail on the indicator hold and the lens/opening IoU. Those compare against the older L2.4 indicator, which this change replaces on purpose.
+
+**Part A (OPEN, c19).** The front face as one coupled set: bumper top, strip and plate lowered together, the brow roll on a shared fade, and the lamps lowered. It failed its lens-height self-check before building: the lens top follows `LT`, which drops less than the arc at |y| 11, by 0.304 against 0.02. With Part A on, the indicator crossings also rose to 14. It sits behind `C18_A=0`.
+
+![c16 (left) and c18 (right): the indicator wraps round the corner into the wing](views/Closed-c18-indicator-34.png)
+
+![c16 (left) and c18 (right): the indicator from the front, its slanted end](views/Closed-c18-indicator-front.png)
+
+The study is now `Exterior-study.blend` sha256 `7477c61b2af32943652413ef3579182f38a4861c31a907a6b9d82ceba2e0cacd`; `build.py` rebuilds it with all 412 object hashes equal.
