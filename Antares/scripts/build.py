@@ -113,6 +113,8 @@ C27_WY1=os.environ.get("ANTARES_C27_WY1","0")=="1"; C27_E1D=2.0   # ruled fallba
 C28_FACE=int(os.environ.get("ANTARES_C28_FACE","1")); C28_WHEEL=int(os.environ.get("ANTARES_C28_WHEEL","1"))
 C29_GLASS,C29_FLANK,C29_FACE2=(int(os.environ.get("ANTARES_C29_"+k,"1")) for k in ("GLASS","FLANK","FACE2"))   # c29 region flags
 C29_REFL=int(os.environ.get("ANTARES_C29_REFL","0"))   # c29 2C-2 reflector bowls: off (owner: the bowls read as a dented lens; the lens stays as c28)
+C30_TAIL,C30_SAIL,C30_FIX=(int(os.environ.get("ANTARES_C30_"+k,"1")) for k in ("TAIL","SAIL","FIX"))   # c30 region flags (spec-c30); 0 gives back 7f5fbc0
+C30_TIDY=C30_TAIL and int(os.environ.get("ANTARES_C30_TIDY","1"))   # c30 owner fixes: dark lamp frames, short pipe stub, underbody closed
 poses = {"bonnet": ((-33.5, 0, 27), 1, 53), "boot": ((BOOT_X, 0, 27.6), 1, -52)}
 for s, label in ((-1, "L"), (1, "R")):
     for x, name in ((XF, "front"), (XR, "rear")):
@@ -889,8 +891,18 @@ def _r1_pillar_check(s,a_top,a_bot):
     assert d>=-1e-9 and gap<=.05 and worst<=1e-9
 ZBC=[(51,32.2),(56,32.0),(62,31.6),(68,31.1),(73.8,30.4)]
 TAIL_CROWN=.55   # round 15: at the trailing edge the lid's centre line stands about .55 above its corners (the first model had none); the lower edge is not touched
+def dz_deck(xf):   # c30 T2 (D12): the deck centre line's raise, finished x in, finished mm out
+    s_=lambda t: (lambda u: u*u*(3-2*u))(max(0.,min(1.,t)))
+    if xf<=52: return .40*s_((xf-50)/2)
+    if xf<=64: return .40
+    return .40*(1-s_((xf-64)/5))
+if C30_TAIL:
+    _xs=[48+.01*i for i in range(2301)]; _d=[dz_deck(x) for x in _xs]
+    print("T2 keys ok dz(50,52,64,69)=%s max|f''|=%.3f /mm2 (self-check 0.10) C1=%s"%([round(dz_deck(x),3) for x in (50,52,64,69)],
+          max(abs(_d[i+1]-2*_d[i]+_d[i-1])/1e-4 for i in range(1,len(_d)-1)),max(abs(_d[i+1]-_d[i]) for i in range(len(_d)-1))<.01))
 def boot_top(x,y):
-    zs=ZB(x)+.35; z=zs+(curve(x,ZBC)-zs)*(1-min(1,(y/(W(x)-2.9))**2))
+    zs=ZB(x)+.35; cf=1-min(1,(y/(W(x)-2.9))**2); z=zs+(curve(x,ZBC)-zs)*cf
+    if C30_TAIL: z+=dz_deck(x*S_BAKE+X_BAKE)/S_BAKE*cf   # c30 T2: scaled by the crown's own factor, so the shoulder holds
     return z-TAIL_CROWN*ease((x-62)/8)*ease((abs(y)-12)/10)
 LID_END=20.8+1.4   # round 15: the photographed lid's shut lines stand 1.4 further out at the tail (|y| 22.9 against 21.5)
 def lid_hw(x): return 19.45+1.35*ease((x-49.4)/12)+(LID_END-20.8)*ease((x-57.4)/12.6)   # the extra 1.4 starts behind the C-pillar feet (to x 57.7): a taper twice as steep beside them lets the opening lid's edge catch their front ends
@@ -1360,7 +1372,7 @@ def rx(y):
 def rxz(y,z): return rx(y)-LD(z)   # tail panel: upright through the lamps, leaning forward into the roll above them
 # Owner's car: the boot's trailing edge and the tail corners' tops roll over, and the lamps start right under the roll.
 # Lid skin, lid tail panel, rear deck and tail corners all follow this one arc, so the shut lines show no step.
-RR=.69   # c6 Item 3: the roll's radius, 0.704 finished: both rear photographs show a crisp crease between deck and tail face (c5's 2.2 read as a cushion, R17/R26)
+RR=.45/1.02002 if C30_TAIL else .69   # c30 T3: 0.45 finished (the bead limit; still a roll). c6 Item 3: the roll's radius, 0.704 finished: both rear photographs show a crisp crease between deck and tail face (c5's 2.2 read as a cushion, R17/R26)
 def rz0(y): return boot_top(rxz(y,30.5)-.6,y)   # height of the tail's top edge (30.7-31.3)
 # c6 D4: the crisp roll keeps c5's crease height, its 45-degree point (P45). Round 0.69 from c5's top edge it stood 0.26
 # (centre) to 0.36 (lid corner) finished above c5's as measured on c5's faceted lid, so the deck's trailing top sags by
@@ -1845,15 +1857,29 @@ def roof_profile(x):   # (y, z) from the left eave's foot over the crown to the 
     half+=[(RW-R+R*sin(a),zcen+R*cos(a)) for a in seq(pi/2,th,10)[:-1]]
     crownp=[(y,z0-c*y*y/r2) for y in seq(y0,-y0,41)]
     return [(-y,z) for y,z in half]+[(-y,z) for y,z in crownp]+[(y,z) for y,z in reversed(half)]
+C30_LI=3.5/S_BAKE   # c30 2C-1 (M4): the roof's lead-in length from the windscreen's top (finished x -9.7 to -6.2)
+def c30_lead(x,y,z):   # the roof's front C1 from the windscreen's top line (value and slope) into roof_z over C30_LI
+    a=min(1.,abs(y)/19.7); x0=-8.0+1.2*a*a; t=(x-x0)/C30_LI
+    wy=1-ease((abs(y)-18.7)/1.0)
+    if t>=1 or wy<=0: return z
+    t=max(0.,t); z0=roof_z(x0,19.7*a)-.35; m0=(z0-31.2)/(x0+29.5+1.0*(1-a*a))   # the screen's top WH(v) and its base WB(v), as defined below
+    x1=x0+C30_LI; z1=roof_z(x1,y); m1=(roof_z(x1+.05,y)-roof_z(x1-.05,y))/.1
+    h00,h10,h01,h11=2*t**3-3*t*t+1,t**3-2*t*t+t,-2*t**3+3*t*t,t**3-t*t
+    zh=h00*z0+h10*C30_LI*m0+h01*z1+h11*C30_LI*m1
+    return z+(zh-z)*wy
 def roof_build():
     top,base=[],[]
-    for f in seq(0,1,41):
+    fs=seq(0,1,41)
+    if C30_FIX:   # dense rows over the lead-in, so its curve is smooth
+        lf=C30_LI/(x_end(0.)+8.0); fs=[lf*i/14 for i in range(15)]+[f for f in seq(0,1,41) if f>lf+.01]
+    for f in fs:
         n=len(roof_profile(0.0)); xs=[0.0]*n
         for _ in range(3):
             pts=[]
             for k in range(n):
                 prof=roof_profile(xs[k]); y,z=prof[k]
                 x=(-8.0+1.2*min(1,abs(y)/19.7)**2)*(1-f)+x_end(y)*f
+                if C30_FIX: z=c30_lead(x,y,z)
                 pts.append((x,y,z)); xs[k]=x
         prof=[(y,z) for _,y,z in pts]
         tc,bc=[],[]
@@ -1893,6 +1919,10 @@ for s,L in SIDES:
     n,m=21,13; grid=[]
     # Outer line fitted to the photographed outline (a cubic through the side photograph's top line, camera-corrected): 0.58 slope from the roof's corner to the boot.
     SB=[(30.25,50.0),(31.3,49.2),(32.45,48.25),(34.48,46.56),(35.63,44.60),(36.80,42.64),(37.98,40.68),(39.11,38.72),(40.19,36.76),(41.17,34.80),(42.02,32.84),(42.74,30.88)]
+    if C30_SAIL:   # c30 2B-1: the sail's rear edge moves forward by the same dX(z) as the quarter light's loop (c29 M6), so it translates
+        _sb0=list(SB); SB=[(z,x-dX29(z)) for z,x in SB]
+        print("c30 SAIL",L,"rear edge dX at z %.2f/%.2f: %.3f/%.3f finished; chord %.3f -> %.3f design"%(SB[0][0],SB[-1][0],dX29(SB[0][0])*S_BAKE,dX29(SB[-1][0])*S_BAKE,
+              math.dist(_sb0[0],_sb0[-1]),math.dist(SB[0],SB[-1])))
     def sail_out(z): return Vector((curve(z,SB),18.2+.4418*(41.73-z),z))   # the pillar's rear edge runs along the rear screen's side edge
     def sail(f,u,c8=False):
         z=30.25+(42.7-roll_off(31.5)-30.25)*f   # the head ends where the rolled-over roof's underside is
@@ -2282,7 +2312,7 @@ LENS_UP=.20/1.02002-.08   # R5: lens face 0.20 finished proud of its host (0.08 
 LID_FOOT=19.36/1.02002   # R3: the lid's foot, level with the lamps' foot
 LS_FIXED=18.05   # R5: 0.40 finished running gap beyond the lid's edge
 #  # the outer unit starts .55 beyond the lid's edge at the foot and .41 at the top of its 1 degree lean
-IZ=(LZ[0],LZ[0]+2.0,23.6,26.5/1.02002)   # R5: the inner red's top at 26.5 finished   # the inner unit's two red bands: flush with the lamp foot, and .7 below its top (straight rear photograph)
+IZ=(LZ[0],LZ[0]+2.0,23.6,(26.8 if C30_TAIL else 26.5)/1.02002)   # c30: the inner lens top level with the outer (26.8 finished)   # R5: the inner red's top at 26.5 finished   # the inner unit's two red bands: flush with the lamp foot, and .7 below its top (straight rear photograph)
 # c6 Item 3: the boot lid is ONE slab from its front edge over the deck, round the tail roll and down the tail face (the
 # skin and tail panel were two slabs fused by a boolean, which left a 0.03 notch at their shared station). Each of its
 # 25 rows runs deck -> face:
@@ -2364,7 +2394,7 @@ boot_lid("Boot lid tail panel",[-LID_END,-LID_END+.8,-LS-.15]+seq(-LS,LS,19)+[LS
 # level with the lamps' foot, and a dark web 1.6 behind the face (0.40 behind the lid and its lamps) backs the running gap.
 band("Tail shut strip",[(rx(y),y) for y in seq(0,LS_FIXED,24)],RB_TOP-.6,LID_FOOT-.40/1.02002,1.7,"fixed","green",C=(40,0),lean=LD,zl=18,sub=2)
 for s_ in (-1,1):   # R3: a web 0.40 behind the lid's inner face backs the lid's side and lamp-top shut lines (the old open shelf at z 27.08)
-    band("Lid side shut web",[(rx(y),s_*y) for y in seq(LS-.6,LID_END+.3,12)],LID_FOOT-.40/1.02002,LZ[3]+1.6,.6,"fixed","black",C=(40,0),lean=LD,zl=18,sub=2,out=-1.62/1.02002,mirror=False)
+    band("Lid side shut web",[(rx(y),s_*y) for y in seq(LS-.6,LID_END+(0. if C30_TAIL else .3),12)],LID_FOOT-.40/1.02002,LZ[3]+1.6,.6,"fixed","black",C=(40,0),lean=LD,zl=18,sub=2,out=-1.62/1.02002,mirror=False)
 band("Tail shut web",[(rx(y),y) for y in seq(0,LS_FIXED,24)],RB_TOP-.6,LID_FOOT+.5,.6,"fixed","black",C=(40,0),lean=LD,zl=18,sub=2,out=-1.62/1.02002)
 # Black tail panel across the lid between the outer units, carrying the inner units; it follows the lid face.
 band("Tail lamp bridge",[(rx(y),y) for y in seq(0,LS-.1,18)],LZ[0],LZ[3],.6,"boot","black",C=(40,0),lean=LD,zl=18,out=.12,sub=2)
@@ -2393,7 +2423,14 @@ for s,L in SIDES:
          [[(x,s*y,boot_top(x,s*y)-3.24) for y in (lid_hw(x+JD)+.5,lid_hw(x+JD)+.9)] for x in xs],"fixed","green",.04)
     xs=seq(53.3,56.3,4); ys=seq(s*9.8,s*14.2,4)
     slab(L+" boot lid hinge riser",[[(x,y,boot_top(x,y)-.1) for y in ys] for x in xs],[[(x,y,29.0) for y in ys] for x in xs],"boot","black",.08)   # dark in the deck shut line
-    band(L+" tail corner under lid",part(RP,LS_FIXED,TCY,s,5),RB_TOP-.5,LZ[3]+.02,3.0,"fixed","green",C=(40,0),lean=LD,zl=18,mirror=False,sub=2,ymin=LS_FIXED)
+    if C30_TAIL:   # c30 T5 (fallback b): outboard of the lid's edge the corner rises to the deck -0.30, so the shut line no longer opens into a 4 mm notch
+        def _tc_hi(P,N,face,depth):
+            if abs(P.y)<LID_END+.03 or abs(P.y)>22.58+1e-6: return LZ[3]+.02   # clear of the rolled quarter's inner edge (|y| 22.61 design)
+            xr=P.x-RR-.3; return boot_top(xr,P.y)-rdrop(xr,P.y)-.30/S_BAKE
+        band(L+" tail corner under lid",[(xof(RP,y),s*y) for y in seq(LS_FIXED,LID_END,5)+[LID_END+.03,22.4,22.58,TCY]],RB_TOP-.5,LZ[3]+.02,3.0,
+             "fixed","green",C=(40,0),lean=LD,zl=18,mirror=False,sub=2,ymin=LS_FIXED,hi_at=_tc_hi)
+    else:
+        band(L+" tail corner under lid",part(RP,LS_FIXED,TCY,s,5),RB_TOP-.5,LZ[3]+.02,3.0,"fixed","green",C=(40,0),lean=LD,zl=18,mirror=False,sub=2,ymin=LS_FIXED)
     # One quarter pressing from rubbing strip to boot shut. The side shoulder turns continuously
     # into the tail roll rather than leaving three intersecting skins visible above the lamp.
     # The plan corner is the same R4.6 arc as rx(), tangent to the flat tail face and to the side.
@@ -2544,6 +2581,61 @@ def host_nearest(hosts,nominal,nx,ny,s):
         best=min(((h,)+tuple(h.find_nearest(nominal)) for h in hosts),key=lambda t:t[4] if t[1] is not None else 9e9)
         best=(best[1],best[2],best[0],best[4])
     return best
+# c30 2A-1: framed lamp units. Smoke ribs (0.45 wide, 0.15 proud, 0.90 pitch) are part of the smoked lens; the satin frame
+# (0.45 bars, 0.20 proud of the lens, top edge 27.25 finished) and the two dividers (0.15 proud) lie 0.03 off the lens face or,
+# above the lens, 0.03 off its host, so they touch nothing. The top rib stands 0.05 low so it clears the upper divider.
+C30_RIBS=[(c-.225)/S_BAKE for c in (22.6,23.5,24.35)]; C30_RW,C30_RP=.45/S_BAKE,.15/S_BAKE
+def c30_rib(z):
+    for a in C30_RIBS:
+        if a-.02<=z<=a+C30_RW+.02: return C30_RP*min(1.,(z-a+.02)/.02,(a+C30_RW+.02-z)/.02)
+    return 0.
+def c30_rib_zs(lo,hi):
+    zs=set(seq(lo,hi,7))
+    for a in C30_RIBS: zs|={a-.02,a,a+C30_RW,a+C30_RW+.02}
+    return sorted(z for z in zs if lo<=z<=hi)
+C30_TOP=27.25/S_BAKE; C30_W,C30_FP,C30_DP=.45/S_BAKE,.20/S_BAKE,.15/S_BAKE
+C30_DIV=[(z/S_BAKE,z/S_BAKE+C30_W) for z in (24.6,21.75)]
+def c30_lamp_trims(L,s,group,near,far,tree,ulift):
+    def face(raw,l,total,z,first,last):   # the lens face exactly as the tier loop builds it (lens point, section normal, host point)
+        px,y,nx,ny,corner=closed_lamp_station(l,total,z,raw) if shell_only and group=="fixed" else raw
+        u=(z-LZ[0])/(LZ[3]-LZ[0]); p=.21+.13*4*u*(1-u)-LD(z)
+        nominal=Vector((px+nx*p,s*(y+ny*p),z))
+        if group=="boot": point,normal,_,_=tree.find_nearest(nominal)
+        else: point,normal,_,_=host_nearest(tree,nominal,nx,ny,s)
+        if normal.dot(Vector((1,s,0)))<0: normal=-normal
+        sn=Vector((normal.x,0,normal.z)); sn=Vector((1,0,0)) if sn.length<.15 else sn.normalized()
+        if sn.x<0: sn=-sn
+        if corner: sn=normal.normalized()
+        hp=Vector((point.x,s*y if first or (group=="boot" and last) else point.y,point.z))
+        return hp+sn*(.08+ulift*(1-ease((abs(ny)-.15)/.35))),sn,hp
+    def bar(plan,z0,z1,proud,ext=False,js=None):
+        length=[0.]
+        for a,b in zip(plan,plan[1:]): length.append(length[-1]+math.hypot(b[0]-a[0],b[1]-a[1]))
+        n=len(plan); top,base=[],[]
+        for j in (range(n) if js is None else js(length)):
+            tc,bc=[],[]
+            for z in seq(z0,z1,3):
+                if ext:   # above the lens: carried up the leaning face from the lens top, its base 0.03 off the host
+                    zr=LZ[3]-.01; lf,sn,hp=face(plan[j],length[j],length[-1],zr,j==0,j==n-1); d=Vector((-(LD(z)-LD(zr)),0,z-zr))
+                    bc.append(tuple(hp+d+sn*.03)); tc.append(tuple(lf+d+sn*proud))
+                else:
+                    lf,sn,hp=face(plan[j],length[j],length[-1],z,j==0,j==n-1)
+                    bc.append(tuple(lf+sn*.03)); tc.append(tuple(lf+sn*proud))
+            top.append(tc); base.append(bc)
+        return top,base
+    ends=lambda length: [j for j,l in enumerate(length) if l<=C30_W+1e-6]
+    ende=lambda length: [j for j,l in enumerate(length) if l>=length[-1]-C30_W-1e-6]
+    mids=lambda length: [j for j,l in enumerate(length) if C30_W+.03<l<length[-1]-C30_W-.03]   # dividers stop 0.03 short of the end members
+    plan=lamp_plan(group,near,far)
+    tplan=lamp_plan("boot",.01,far) if group=="boot" else plan   # the inner frame's top line runs on across the plate panel to the centre
+    ztop=LZ[3] if group=="fixed" else IZ[3]
+    grids=[bar(tplan,LZ[3]+.03,C30_TOP,C30_FP,ext=True),bar(plan,LZ[0],LZ[0]+C30_W,C30_FP),
+           bar(plan,LZ[0],ztop,C30_FP,js=ends),bar(plan,LZ[0],ztop,C30_FP,js=ende)]
+    trim="black" if C30_TIDY else "silver"   # owner: the photographed units are framed dark, not in a bright cage
+    weld_slivers(slab_grids(L+" tail lamp frame",grids,group,trim,.03))
+    if group=="fixed":
+        for z0,z1 in C30_DIV: weld_slivers(slab_grids(L+" tail lamp divider",[bar(plan,z0,z1,C30_DP,js=mids)],group,trim,.03))
+    print("c30 lamp frame",L,group,"stations",len(plan),"top bar z %.3f-%.3f finished"%((LZ[3]+.03)*S_BAKE,C30_TOP*S_BAKE))
 for s,L in SIDES:
     lamp_hosts[(s,L)]=(surface_tree(bpy.data.objects[L+" tail corner under lid"]),
                        surface_tree(bpy.data.objects[L+" rolled rear quarter"]))
@@ -2566,7 +2658,8 @@ for s,L in SIDES:
                 drop_hi=max(0 if group=="fixed" else rcorner(l,.52), 0 if group=="boot" else rcorner(length[-1]-l,1.2))
                 lo=z0+(drop_lo if z0==LZ[0] else 0); hi=z1-(drop_hi if z1==LZ[3] else 0)
                 tc,bc=[],[]
-                for z in seq(lo,hi,7):
+                rib=C30_TAIL and name=="smoked lamp lens"
+                for z in (c30_rib_zs(lo,hi) if rib else seq(lo,hi,7)):
                     px,y,nx,ny,corner=closed_lamp_station(l,length[-1],z,raw) if shell_only and group=="fixed" else raw
                     u=(z-LZ[0])/(LZ[3]-LZ[0])
                     p=.21+.13*4*u*(1-u)-LD(z)
@@ -2590,7 +2683,7 @@ for s,L in SIDES:
                     if seat_error>.20:
                         raise RuntimeError(f"{L} {group} {name} misses its parent by {seat_error:.3f} mm")
                     # R1: the 0.20 proud face is for the tail; on the side wrap the lens stays at its 0.08 seat, so it does not stand out of the quarter's taper aft of x 60
-                    tc.append(tuple(top_point+section_normal*(lift*(1-ease((abs(ny)-.15)/.35)))))
+                    tc.append(tuple(top_point+section_normal*(lift*(1-ease((abs(ny)-.15)/.35))+(c30_rib(z)*ease((min(l,length[-1]-l)-C30_W-.05)/.25) if rib else 0.))))   # the ribs run out before the frame's end members
                     inward=section_normal
                     bc.append((point.x-inward.x,y_point-inward.y,point.z-inward.z))
                 # where the top row meets the host's rounded top edge, the inner chain can fold back on itself
@@ -2602,6 +2695,7 @@ for s,L in SIDES:
             # with every host change), so each bevel stays inside the 0.002 seat on its neighbours and its host's end cap
             weld_slivers(slab(L+" "+name,top,base,group,c,.006 if group=="fixed" else .07))
         print(f"LAMP SEAT {L} {group}: profile shift {max_offset:.3f} mm, seat error {max_seat_error:.3f} mm")
+        if C30_TAIL: c30_lamp_trims(L,s,group,near,far,tree,LENS_UP if group=="fixed" else .12)
 
 prism("Parcel shelf",[(30.5,28.3),(45.9,28.3),(46.7,25.8),(48.3,25.8),(48.3,27.0),
                       (47.0,27.0),(45.8,29.5),(30.5,29.5)],-21,21)
@@ -2994,6 +3088,10 @@ def ind28_rel(x,y,z):
     t,H=_lens_t(x,y,z); f=ease(t/.06)*ease((1-t)/.06)
     return f*sum(.12*max(0.0,1-abs((t-(k+.5)/6)*H)/.15) for k in range(6))/FIN
 head28_in=lambda x,y,z: head_in(x,y,z)+head28_rel(x,y,z)
+if C30_FIX:   # c30 2C-2 (§6 fallback: fill the V only, no corner change): over finished |y| 9.5-12.5 the lens's face stood only
+    # 0.03-0.10 in front of the black surround's, which broke through it as a dark V; the lens's inner end stands 0.15 further out there
+    _h28=head28_in
+    head28_in=lambda x,y,z: _h28(x,y,z)-.15/FIN*ease((FIN*abs(y)-9.5)/.3)*(1-ease5((FIN*abs(y)-12.0)/.5))
 ind28_in=lambda x,y,z: ind_in(x,y,z)+ind28_rel(x,y,z)
 LTLc=lambda x,y: LTL(x,y)-.16*ease((abs(y)-25.0)/2.1)   # the landing comes down flush with the lens top at the corner, so it does not end in a raised tab
 # c2 L2.5 item 3: the landing's top stands at least 0.05 (finished) over the headlamp lens's top all along |y| 9.37-22.03.
@@ -3660,14 +3758,35 @@ def end_at_arch(o):
 # lifted by rlift(), so rinset() reads the section at the row's original height.
 def rlift(x,y,z): return 1.2*ease((abs(y)-16)/8)*ease((x-60)/10)*(1-ease((z-9.05)/5.55))
 # The tuck is capped at .5: more leaves under 1.2 mm radius beneath the R5 corner's bevel and folds the surface.
+# c30 T6: the underside kicks up aft of finished x 61 (S bottom-edge columns). The rows below the rubber moulding's foot are
+# re-spaced linearly between the new bottom and that foot, so the section keeps its shape and nothing moves above the foot.
+ZUS30=[(61.0,9.23),(63.4,10.00),(65.4,10.63),(67.4,11.41),(69.4,12.25),(70.4,12.81),(71.4,14.30),(72.4,15.6)]
+_C30ZB={}
+def c30_zb(x,y):   # design plan point -> (c29 bottom, new bottom, moulding foot), design
+    k=(x,y)
+    if k not in _C30ZB:
+        zb0=9.05+rlift(x,y,9.05); zm=13.7+trimrise(x,y); yf=abs(y)*S_BAKE
+        w=1. if yf>=23.2 else ease((yf-13)/(23.2-13))   # c30: across the tail face it falls back to c29's bottom by |y| 13
+        zt=ncurve(min(x*S_BAKE+X_BAKE,72.4),ZUS30)/S_BAKE
+        zb=min(zb0+max(0.,zt-zb0)*w,zm-.45/S_BAKE)   # a 0.45 bead of cover stays under the moulding
+        _C30ZB[k]=(zb0,max(zb0,zb),zm)
+    return _C30ZB[k]
+def c30_map(x,y,z):
+    zb0,zb,zm=c30_zb(x,y)
+    return z if zb<=zb0+1e-9 or z>=zm else zb+(z-zb0)*(zm-zb)/(zm-zb0)
+def c30_unmap(x,y,z):
+    zb0,zb,zm=c30_zb(x,y)
+    return z if zb<=zb0+1e-9 or z>=zm else zb0+(z-zb)*(zm-zb0)/(zm-zb)
 def rinset(x,y,z):
+    if C30_TAIL: z=c30_unmap(x,y,z)
     zo=z
     for _ in range(6): zo=z-rlift(x,y,zo)
     # R3: the cover's top 0.8 steps out to the quarter above the groove (it stood 0.3 inside it on the side)
     return curve(zo,rear_section)+.5*ease((abs(y)-16)/8)*(1-ease((zo-9.05)/3.0))-(RB_OUT+.16*(1-ease((x-53.15)/3)))*(1-ease((x-56)/8))*ease((abs(y)-24)/2)*ease5((zo-RB_TOP+.8)/.8)
 RB_OUT=.29
 def rear_cover(name,plan): return end_at_arch(band(name,plan,9.05,RB_TOP,2.0,c="green",C=(40,0),out=-.2,inset=rinset,
-                 zs=lambda x,y,lo,hi:[z+rlift(x,y,z) for z in seq(lo,hi,27)]))
+                 zs=(lambda x,y,lo,hi:[c30_map(x,y,z+rlift(x,y,z)) for z in seq(lo,hi,27)]) if C30_TAIL else
+                    (lambda x,y,lo,hi:[z+rlift(x,y,z) for z in seq(lo,hi,27)])))
 RS0,RS1=14.75,15.3   # the chrome is level with the door chrome at the arch ...
 RISE=.75   # ... and climbs to this much higher on the tail: the real rear chrome sits ~1 mm above the door chrome (side photographs)
 def rrise(x): return RISE*ease((x-54)/16)   # a gentle 2.5 degree sweep behind the arch, level across the tail face, so the line never steps
@@ -3793,11 +3912,60 @@ def pipe_burial(xi):   # the pipe's top above the cover's underside at the inlet
 PIPE_IN=PIPE_X-3.80
 if R1_FB==0: PIPE_IN=69.80   # c11/c12 R1.5: the inlet 0.22 ahead of the core
 if R1_FB>=4: PIPE_Z,PIPE_X,PIPE_IN=9.35,74.4,70.6   # c9's pipe
+if C30_TAIL:   # c30 T8: 1.0 outboard, centre z 10.0 finished, and 6.0 of straight tube so it reads under the kicked underside
+    PIPE_Y,PIPE_Z=-19.7/S_BAKE,9.97/S_BAKE; PIPE_IN=PIPE_X-6.0   # 9.97: its top clears the Tail panel inner corner by 0.03
 _b=pipe_burial(PIPE_IN)
-if R1_FB<4 and (_b is None or _b<1.0):   # preflight failed: R1 fallback 1, the inlet at 69.80 design (0.22 ahead of the core)
+if C30_TAIL: print("c30 T8 pipe: tip x %.3f, inlet x %.3f finished, burial at the inlet %s design"%(PIPE_X*S_BAKE+X_BAKE,PIPE_IN*S_BAKE+X_BAKE,_b))
+elif R1_FB<4 and (_b is None or _b<1.0):   # preflight failed: R1 fallback 1, the inlet at 69.80 design (0.22 ahead of the core)
     print("c10 R1 pipe preflight: burial at the inlet %.3f %s design -> fallback 1"%(PIPE_IN,_b)); PIPE_IN=69.80
 print("c10 R1 pipe: tip x %.4f design, inlet %.3f, burial at the inlet %s design"%(PIPE_X,PIPE_IN,pipe_burial(PIPE_IN)))
-rings("Tailpipe",pipe_rows([(PIPE_IN,PIPE_R),(PIPE_X-.25,PIPE_R),(PIPE_X,PIPE_R-.1),(PIPE_X,.7),(PIPE_X-.2,.5),(PIPE_X-1.1,.5),(PIPE_X-1.2,.3)],PIPE_Y,PIPE_Z),"fixed","silver",.04)   # the bore is .5, so the wall is 0.7
+def c30_tidy():
+    # Owner fix: the pipe shows only as a 2.25 stub (photo-side, photo-rear-left), standing 0.03 off a dark closer that shuts the
+    # underbody behind the kicked-up cover, and the inner corner's end wall is cut up to the cover's lifted lower edge.
+    # All finished mm; built in design units before the bake. Returns the pipe's inlet x (design).
+    sc_=bpy.context.scene
+    def up_hit(x,y,z0=8.0/S_BAKE):
+        dg_=bpy.context.evaluated_depsgraph_get(); r=sc_.ray_cast(dg_,Vector((x,y,z0)),Vector((0,0,1)))
+        return r[1].z if r[0] else None
+    cv=bpy.data.objects["Rear bumper cover"].evaluated_get(bpy.context.evaluated_depsgraph_get())   # with its modifiers
+    cm=cv.to_mesh(); cm.transform(cv.matrix_world)
+    ctree=BVHTree.FromPolygons([v.co.copy() for v in cm.vertices],[p.vertices[:] for p in cm.polygons]); cv.to_mesh_clear()
+    for n in ("Tail panel inner corner","Tail panel inner corner.001"):
+        vs=bpy.data.objects[n].data.vertices
+        for yv in sorted({round(v.co.y,4) for v in vs}):
+            ring=[v for v in vs if abs(v.co.y-yv)<1e-3]; zb=min(v.co.z for v in ring); zt=max(v.co.z for v in ring)
+            bot=sorted([v for v in ring if v.co.z<zb+1e-4],key=lambda v:v.co.x); top=sorted([v for v in ring if v.co.z>zt-1e-4],key=lambda v:v.co.x)
+            hs=[h[0].z for v in bot for h in [ctree.ray_cast(Vector((v.co.x,yv,0)),Vector((0,0,1)))] if h[0] is not None]
+            zcut=min(max([zb]+[h+.10/S_BAKE for h in hs]),zt-.6/S_BAKE); t=(zcut-zb)/(zt-zb)
+            for v0,v1 in zip(bot,top): v0.co=v0.co.lerp(v1.co,t)
+            print("c30 tidy: %s end y %.2f bottom %.2f -> %.2f finished"%(n,yv*S_BAKE,zb*S_BAKE,zcut*S_BAKE))
+        bpy.data.objects[n].data.update()
+    XA,XF=(68.92-X_BAKE)/S_BAKE,(68.32-X_BAKE)/S_BAKE
+    for s_,L in SIDES:
+        yo=99.
+        for x in (XA,XF):
+            for z in seq(8.7/S_BAKE,14.2/S_BAKE,30):   # the side skin's inner face (higher up the lifted underside runs out past 20.5)
+                o_=Vector((x,s_*17.72/S_BAKE,z))
+                for _ in range(8):   # inboard of 20.5 the hits are the lifted underside
+                    h=ctree.ray_cast(o_,Vector((0,s_,0)))[0]
+                    if h is None: break
+                    if abs(h.y)>20.5/S_BAKE: yo=min(yo,abs(h.y)-.10/S_BAKE); break
+                    o_=h+Vector((0,s_*1e-4,0))
+        ys=seq(17.72/S_BAKE,yo,14); zlo=10.0/S_BAKE   # down to the pipe's centre only: lower it reads as a mud flap
+        tops=[min(min([z for z in (up_hit(x,s_*y) for x in (XA,XF)) if z is not None]+[17.1/S_BAKE])-.10/S_BAKE,17.0/S_BAKE) for y in ys]
+        # outboard of the pipe (|y| 21) the lower edge climbs to 1.5 under the lifted lip, so no flap hangs at the corner
+        bots=[zlo+(max(zlo,zt_-1.5/S_BAKE)-zlo)*ease((y*S_BAKE-21.0)/(yo*S_BAKE-21.0)) for y,zt_ in zip(ys,tops)]
+        grid=lambda x:[[(x,s_*y,zb_+(zt_-zb_)*k/8) for k in range(9)] for y,zt_,zb_ in zip(ys,tops,bots)]
+        slab(L+" tail underbody closer",grid(XA),grid(XF),"fixed","black",.05)
+        print("c30 tidy: %s closer |y| %.2f-%.2f, top %.2f-%.2f finished"%(L,ys[0]*S_BAKE,ys[-1]*S_BAKE,min(tops)*S_BAKE,max(tops)*S_BAKE))
+    return XA+.03/S_BAKE
+if C30_TIDY: PIPE_IN=c30_tidy()
+if C30_TAIL:   # c30 T8: the tip rolls over on a 0.45 lip (quarter round, r .22) into the 0.5 bore
+    _lr=.45/2/S_BAKE
+    rings("Tailpipe",pipe_rows([(PIPE_IN,PIPE_R)]+[(PIPE_X-_lr+_lr*sin(a),PIPE_R-_lr+_lr*cos(a)) for a in seq(0,pi/2,6)]+
+                               [(PIPE_X,.7),(PIPE_X-.2,.5),(PIPE_X-1.1,.5),(PIPE_X-1.2,.3)],PIPE_Y,PIPE_Z),"fixed","silver",.04)
+else:
+    rings("Tailpipe",pipe_rows([(PIPE_IN,PIPE_R),(PIPE_X-.25,PIPE_R),(PIPE_X,PIPE_R-.1),(PIPE_X,.7),(PIPE_X-.2,.5),(PIPE_X-1.1,.5),(PIPE_X-1.2,.3)],PIPE_Y,PIPE_Z),"fixed","silver",.04)   # the bore is .5, so the wall is 0.7
 rings("Tailpipe core",pipe_rows([(PIPE_X-1.25,.53),(PIPE_X-.6,.53)],PIPE_Y,PIPE_Z),"fixed","black")   # .03 into the wall, so their surfaces never share a plane
 
 # ---------------------------------------------------------------- G. wheels, interior, engine bay
@@ -4456,6 +4624,7 @@ R2_ROSTER=["Boot lid tail panel","Tail lamp bridge","Tail shut strip","Tail shut
            "Plate mounting pad","Boot lock"]+[L_+" "+n for _,L_ in SIDES for n in ("smoked lamp lens","upper optic","upper optic.001",
            "lower optic","lower optic.001","rolled rear quarter","tail corner under lid","boot lid side rail","boot gutter web",
            "boot gutter landing")]
+if C30_TAIL: R2_ROSTER+=[L_+" "+n for _,L_ in SIDES for n in ("tail lamp frame","tail lamp frame.001","tail lamp divider","tail lamp divider.001")]
 def tail_dx(x,a=61.75,b=66.84,d=(-1.50,-1.00,0.)[R2_FB]): return d*ease((x-a)/(b-a))
 if shell_only and R2_FB<2:
     for n in R2_ROSTER:

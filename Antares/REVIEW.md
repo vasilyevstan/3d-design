@@ -1905,3 +1905,37 @@ The study is now `Exterior-study.blend` sha256 `d62b427f0dba6c2bdb21f9c8d95bc311
 ![c28 (left) and c29 (right): the wheel](views/Closed-c29-wheel.png)
 
 The study is now `Exterior-study.blend` sha256 `c36504d157213c3123a4abe049bcda1bd495b034a2f29a0d0dfed4f9923b31d9`; `build.py` rebuilds it.
+
+## Step 45: round 18, candidate c30, the tail rebuilt as one region (likeness only)
+
+**Why.** This is the third region rebuild, after the face (c28) and the glasshouse and flank (c29). Its items come from the detailed catalogues and the side and rear photographs.
+
+**What changed** (flags `C30_TAIL`, `C30_SAIL`, `C30_FIX`, `C30_TIDY`; 48 objects plus 2 new):
+- **Tail lamps:** each is now a framed unit with a dark surround and dividers, its top edge raised, and three ribs in the smoked middle tier. This replaces the flat red/black/red bars.
+- **Boot lid:** raised 0.40 mm over its rear half. Its trailing roll is tighter (0.69 to 0.45) and the notch at each corner is closed.
+- **Rear bumper and exhaust:** the bumper's underside rises toward the back as in the side photograph, from z 9.1 to 14.6. It was flat before and hid the exhaust. The chrome tailpipe now shows about 2.25 mm past the bumper. Its hanger is tucked up, and two black closers (`L/R tail underbody closer`) hide the cavity behind the bumper.
+- **C-pillar sail:** finishes the c29 shift, moving as a whole.
+- **Roof front:** the step at the roof's front edge is reduced to 0.12–0.20 mm.
+- **Headlamp corner:** the dark V at the inner corner of the headlamp beside the grille is filled.
+- **No spoiler:** neither the owner's side photograph nor the rear photograph shows one.
+
+**Hard gates (all pass):**
+- manifold, with no new intersections;
+- nothing outside the write set changed;
+- the outline improves, photo-side p95 0.827 to 0.802 mm.
+
+**OPEN:**
+- From the rear three-quarter view, the raised bumper underside shows a dark gap near the rear wheel.
+- The outer shoulder line, set by the body plan.
+- The two-part rear rubbing strip section.
+- A small black block where the windscreen seal ends at the roof.
+- A slight rise on top of the headlamp lens at the filled corner.
+- The tailpipe needs gluing in Phase B.
+
+![c29 (left) and c30 (right): the tail](views/Closed-c30-tail-closeup.png)
+
+![c29 (left) and c30 (right), rear three-quarter](views/Closed-c30-rear34.png)
+
+![c29 (top) and c30 (bottom), side](views/Closed-c30-side.png)
+
+The study is now `Exterior-study.blend` sha256 `b0c1b9ee783b0755287eae085d2f2d5bce5474e47e05c194cfcc4085ae04c6cc`; `build.py` rebuilds it.
