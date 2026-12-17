@@ -1,0 +1,15 @@
+C25-MOD — physical fit test only | Run333 | NOT R7 or production
+Print coupon/C25-MOD-NOT-R7.3mf as sliced. Do not re-slice, scale, rearrange, or print a HOLD.
+SHA-256 e3a55af4c3c4e5eafe65ebde8be021db0b2105ce7d1583567d1b648bc39a7aa4
+Bambu Lab P2S, 0.4 mm nozzle, filament 3 grey PLA, one plate, 27m01s total, 1.47 g, zero changes.
+
+Identify each pair BEFORE removal. Coordinates in map12.csv are printer mm, not screen pixels.
+At increasing X: L A/B/C/D/E = 75/87/99/111/123; R A/B/C/D/E = 151/163/175/187/199.
+At increasing Y: Wing leg 79.599, Wing truck 92; Body leg 109.566, Body truck 124.
+Names without R_ are left. Label 20 trays by hand, family and letter. Keep the same column and family together.
+Check every start. Reject a failed start or damaged piece. Let the plate cool. Free each temporary V under the truck centre toward the bed; discard it. Do not trim, sand, drill or glue any fit face.
+Use the preview for orientation. Match the integral peg to the eye, wheels below grip. Push straight along peg axis, supporting the joint, not the wheels. Stop at 1 N or damage; never force it. Work A to E. Record each independently.
+
+PASS per pair: no failed start; seat force <=1 N; no cracking or whitening. Hold by the leg, truck hanging freely under its own weight. Measure drift over 24 h at 0° and again at Wing 47° OR Body 9°; <=1° at each. Cycle level to the family angle and back 25 times. Measure axial pull-out last: .030–.150 N inclusive. Inspect again. Stop and record any failure.
+Return results24.csv with failures and photos. Do not infer R7 fit or begin R7 from this print.
+Assembly reference: C25-MOD-assembly.blend. Select each “pitch Y” empty in the Outliner; change Y rotation only. Colours distinguish parts, not print colours.

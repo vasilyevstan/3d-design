@@ -1,5 +1,30 @@
 # N473EV — review decisions
 
+## Candidate 25 — moving main gear kit
+
+**Accepted by the lead.** The [C25 kit](C25-moving-gear/README.md) adds four main gears whose four-wheel trucks pivot by hand. Wing 47° and Body 9° give the stand pose; 0° sets every tyre on a table. The C21 airframe, nose gear and stand are reused unchanged, and the published fixed-gear [C21 kit](Boeing747-P2S.3mf) stays as the alternative. Everything was checked digitally on the sliced G-code; nothing has been physically printed.
+
+![Stand pose and table pose, main gear close-ups](C25-moving-gear/views/stand-gear-closeup.png)
+
+- **Route (F7).** Each main gear is a one-piece white leg plus a blue-black four-wheel truck with an integral peg, with no loose pins or clips. The leg keeps the round strut, braces, door and C21 key. It prints door-face-down like the C21 gear. A built-in pivot-pin column carries the eye to the bed, so the bore needs no support; its flush end shows between the outboard tyres. Flattening the leg (F1/F2) was rejected because it lost 27–44% of the front-view area. A glued two-piece leg (F3) was rejected because it added four load-bearing glue joints.
+- **Printing the eye.** Bambu applies the Classic/Arachne wall generator per object only; part and modifier settings are ignored, as the G-code shows. Each leg is therefore two welded objects: the eye and pedestal with Classic walls (bore ovality .022), and the rest with C21's Arachne settings for C21-level strut cores. A designed conical relief below the bore keeps every pedestal course a single filled ring.
+- **Fit.** The trucks ship as B, C and D for each gear, 12 in all. Bore minus peg on the final G-code: B +.016 (loosest), C +.002, D −.016 mm. The eye bore compensation was corrected after validation found every letter .0165 tight. The owner tries C first, then B or D.
+- **Motion.** All 12 pairs pass the .620 press (≥ .102), lowering at −10…+5° truck pitch (≥ .071), B-peg tilt (≥ .074) and both seated rotation checks. The README requires the truck to stand level on all four tyres during assembly; at +10° the parts would only rub (.043–.064).
+- **Likeness.** Shape critic ACCEPT. The disclosed concessions are the white pistons, one-colour trucks, the 47° Wing pose (C21: 50°), the run262 leg detail, the pin end, and no tilt positioner (a fixed rod would lock the truck). Silhouette changes are capped at the measured values; matched C21-vs-kit views are in `C25-moving-gear/views/g9/`.
+- **Assembly.** The keys seat at C21 depth (Δ 0.000), and a wrong-hand key fails. Stand clearance is 1.096 mm against C21's 1.098. In the table scene all 16 main-tyre quadrants and the nose tyres are at z 0.000.
+- **Cost.** 16h19m21s and 219.25 g (caps 17h45m / 251.05 g), with 248/113/0/0/0 colour changes. Two full-kit slices agree within 1 s.
+- **SHA-256.**
+  - P1–P3: `c5ea7eae2bc1a2c5d1d594d687a0b250493b7ef585d8d3bfd44b565fba4e7ad5`
+  - P4 legs: `ab0acb284eee8045bad001282cdb02d99d4097fb5edd94c97e964f7d5636f4d0`
+  - P5 trucks: `90dc27aa24229b4a16bc15d74510c2e6d432766a9ef42888ab97c11dfe59396b`
+- **Panel.** Lead ACCEPT (§25.21), shape critic ACCEPT, challenger and defender AMEND → resolved. Their amendments covered the bore fit, the full motion suite, the restated likeness gate and the README.
+- **Lessons.**
+  1. Set Bambu wall generators per object; for a mixed part, use welded objects.
+  2. A ring narrower than one bead (.46) is dropped or left hollow by the slicer; fix it in the geometry.
+  3. Mirrored legs don't slice symmetrically; a 180° bed turn cleared a support defect.
+  4. Re-measure the fit on every new eye article; never inherit it from a coupon.
+  5. Write gates against C21 parity, not absolute numbers that C21 itself fails.
+
 ## Candidate 23 — slim pivot trials
 
 **Rejected for printing.** Neither slim joint retained a working four-wheel bogie, and the [separate fixed level set](#separate-fixed-level-pose) failed a right-wing print check. The [candidate 21 stand kit](Boeing747-P2S.3mf) is unchanged. These were digital trials for the P2S with a 0.4 mm nozzle, not physical prints.

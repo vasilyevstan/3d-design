@@ -1,0 +1,608 @@
+C25 §25.17 KIT GATE LOG — Boeing 747 four moving main gears (run1 = delivered article, run2 = repeat slice)
+Binding leg verdict set (§25.13–25.17): G3, G6, G6-relief, G6-overtravel, G7-parity (incl. Link >= C21-.05), weld, mirror, 12.x, supports, G8, kit cost.
+NOTE: the leg25 aggregate line 'LEG GATES FAIL' counts the superseded legacy G7 chord / G7-core(e) gates (replaced by G7-parity, §25.10e/§25.13); it prints identically on the frozen binding w06 (c25-kit25/w06/leg25.log).
+
+======== §25.17b R Wing rotation diagnostics (free): +90 deg (geom5xp) then -90 deg (geom5xm) ========
+-- +90
+ROW Leg_R_Wing Link {'z': 2.0, 'area': 0.7332, 'cover': 0.9458, 'D': 0, 'wall': 9.0, 'straddle': False}
+ROW Leg_R_Wing Link {'z': 2.12, 'area': 0.9043, 'cover': 0.9561, 'D': 0, 'wall': 9.0, 'straddle': True}
+ROW Leg_R_Wing Link {'z': 2.24, 'area': 0.9043, 'cover': 0.9412, 'D': 0, 'wall': 9.0, 'straddle': True}
+ROW Leg_R_Wing Link {'z': 2.36, 'area': 0.9043, 'cover': 0.9562, 'D': 0, 'wall': 9.0, 'straddle': True}
+ROW Leg_R_Wing Link {'z': 2.48, 'area': 0.7663, 'cover': 0.9285, 'D': 0, 'wall': 9.0, 'straddle': False}
+Leg_R_Wing: G3 PASS wall 0.4715 (>=.450) ovality 0.0222 (<=.038) face 0.0113 (<=.030) depth 0.72 (>=.630) floor past tip 0.17 (>=.080) floor_top 1.76 open_top 2.48 first-course ovality 0.0199 courses 6 eye 5
+  G6 PASS G6-class starts 27 unbacked [] min (0.2391, 1.88, 6686, (np.float64(143.572), np.float64(127.025)), 'G6-eye/bore/frustum') (>=.030); G7-class starts 96 unbacked 5 [(0.0, 1.28, 4155, (np.float64(153.342), np.float64(127.156)), 'G7-support', 0.0), (0.0, 1.52, 5096, (np.float64(148.587), np.float64(127.138)), 'G7-support', 0.0), (0.0, 1.64, 5620, (np.float64(146.377), np.float64(126.65)), 'G7-support', 0.0), (0.0, 1.88, 6447, (np.float64(145.598), np.float64(126.87)), 'G7-support', 0.0)]; void (0, None) (<=.050) step (0.12879514191581415, 1.52, 34.5, 0.4158666861528157) (<=.135) support touching 0 []
+  G7 FAIL floating 10 peel 3 beads, unreleased 0, max shift 0.120 (<=.36); chord min (0.0, 'Drag brace', (1.88, (np.float64(143.062), np.float64(134.837)))) (>=.450); foot {'z': 0.2, 'cover_section': 0.8452, 'cover_column': 0.9554, 'axis_on_bed': True}
+  NEGATIVE CONTROL OK frustum step with the over-travel course eroded .07: step 0.1859 at 2.0 (> .135) -> FAIL
+  G6-relief PASS [(1.64, 1, 0.0701, 0.4588), (1.76, 1, 0.1903, 0.4598), (1.88, 1, 0.3507, 0.4168)] (one ring, width >= .40)
+  G7-core(e) FAIL Oleo2 cov 0.9902 D 0.167 wall 0.4507 FAIL; Gland3 cov 0.7719 D 0 wall 0.5315 FAIL; Keyedoleo0 cov 0.978 D 0.141 wall 0.4145 FAIL; Seatingshoulder1 cov 0.9631 D 0.141 wall 0.4145 FAIL; Dragbrace4 cov 0.9853 D 0.1485 wall 0.4444 FAIL; Sidebrace5 cov 0.9798 D 0.0731 wall 0.4405 FAIL; Sidebracerod6 cov 0.9667 D 0.0601 wall 0.4405 FAIL; Link cov 0.9285 D 0 wall 9.0 ok
+  G7-parity FAIL starts 5 vs C21 4 (+1), floating 0 (<= C21 1; within R1.2 []), release 0.12 unreleased 0 (<=.36); Oleo2 cov 0.9902/0.9336 D 0.167/0.2029; Gland3 cov 0.7719/0.5555 D 0/0; Keyedoleo0 cov 0.978/0.9802 D 0.141/0.1106; Seatingshoulder1 cov 0.9631/0.9643 D 0.141/0.1106; Dragbrace4 cov 0.9853/0.9235 D 0.1485/0.1939; Sidebrace5 cov 0.9798/0.9917 D 0.0731/0.0738; Sidebracerod6 cov 0.9667/0.8916 D 0.0601/0.1753; Link cov 0.9285/0.9801 D 0/0 why ['Link cover 0.9285@2.48 < C21 0.9801-.05']
+  NEGATIVE CONTROL OK 12b floating piece at .6 from the pivot axis (count = C21 1) -> FAIL
+  NEGATIVE CONTROL OK G3 floor at -.275: depth 0.6 past tip 0.05 (fails .630/.080)
+ROW Leg_R_Body Link {'z': 2.0, 'area': 0.6364, 'cover': 0.9344, 'D': 0, 'wall': 9.0, 'straddle': False}
+ROW Leg_R_Body Link {'z': 2.12, 'area': 0.8076, 'cover': 0.9622, 'D': 0, 'wall': 9.0, 'straddle': True}
+ROW Leg_R_Body Link {'z': 2.24, 'area': 0.8076, 'cover': 0.9621, 'D': 0, 'wall': 9.0, 'straddle': True}
+ROW Leg_R_Body Link {'z': 2.36, 'area': 0.8076, 'cover': 0.9617, 'D': 0, 'wall': 9.0, 'straddle': True}
+ROW Leg_R_Body Link {'z': 2.48, 'area': 0.6807, 'cover': 0.9776, 'D': 0, 'wall': 9.0, 'straddle': False}
+Leg_R_Body: G3 PASS wall 0.4741 (>=.450) ovality 0.0230 (<=.038) face 0.0112 (<=.030) depth 0.72 (>=.630) floor past tip 0.17 (>=.080) floor_top 1.76 open_top 2.48 first-course ovality 0.0203 courses 6 eye 5
+  G6 PASS G6-class starts 27 unbacked [] min (0.24, 1.88, 6765, (np.float64(134.487), np.float64(131.586)), 'G6-eye/bore/frustum') (>=.030); G7-class starts 62 unbacked 3 [(0.0, 1.64, 5894, (np.float64(134.85), np.float64(129.349)), 'G7-support', 0.0), (0.0, 1.88, 6927, (np.float64(135.066), np.float64(129.972)), 'G7-support', 0.0), (0.0, 2.0, 7499, (np.float64(134.192), np.float64(130.059)), 'G7-support', 0.0)]; void (0, None) (<=.050) step (0.12811980684832563, 1.52, 124.0, 0.4154588672226354) (<=.135) support touching 0 []
+  G7 FAIL floating 2 peel 0 beads, unreleased 0, max shift 0.000 (<=.36); chord min (0.0, 'Drag brace', (1.88, (np.float64(134.135), np.float64(135.743)))) (>=.450); foot {'z': 0.2, 'cover_section': 0.9792, 'cover_column': 0.9554, 'axis_on_bed': True}
+  NEGATIVE CONTROL OK frustum step with the over-travel course eroded .07: step 0.1855 at 2.0 (> .135) -> FAIL
+  G6-relief PASS [(1.64, 1, 0.0699, 0.4585), (1.76, 1, 0.1903, 0.4599), (1.88, 1, 0.3504, 0.4169)] (one ring, width >= .40)
+  G7-core(e) FAIL Oleo2 cov 0.9814 D 0.1669 wall 0.4506 FAIL; Gland3 cov 0.7713 D 0 wall 0.5317 FAIL; Keyedoleo0 cov 0.9858 D 0.1187 wall 0.4062 FAIL; Seatingshoulder1 cov 0.9641 D 0.1187 wall 0.4062 FAIL; Dragbrace4 cov 0.9777 D 0.0912 wall 0.4179 FAIL; Sidebrace5 cov 0.9762 D 0.0627 wall 0.4485 FAIL; Sidebracerod6 cov 0.9303 D 0.0973 wall 0.4485 FAIL; Link cov 0.9344 D 0 wall 9.0 ok
+  G7-parity PASS starts 3 vs C21 3 (+1), floating 0 (<= C21 0; within R1.2 []), release 0.0 unreleased 0 (<=.36); Oleo2 cov 0.9814/0.9463 D 0.1669/0.1346; Gland3 cov 0.7713/0.5332 D 0/0; Keyedoleo0 cov 0.9858/0.9864 D 0.1187/0.1167; Seatingshoulder1 cov 0.9641/0.9653 D 0.1187/0.1167; Dragbrace4 cov 0.9777/0.9848 D 0.0912/0.0836; Sidebrace5 cov 0.9762/0.9753 D 0.0627/0.0637; Sidebracerod6 cov 0.9303/0.9426 D 0.0973/0.0808; Link cov 0.9344/0.9762 D 0/0.0537 why []
+  NEGATIVE CONTROL OK 12b floating piece at .6 from the pivot axis (count = C21 0) -> FAIL
+  NEGATIVE CONTROL OK G3 floor at -.275: depth 0.6 past tip 0.05 (fails .630/.080)
+NEGATIVE CONTROL OK G3 Run283 eye ovality 0.044671 (> .038)
+LEG GATES FAIL
+MIRROR PASS Leg_R_Wing_E |dV| 0.000000 (<=.001) mirror axis y ICP p99 0.00000 max 0.00001 (<=.005) residual shift 0.0000
+MIRROR PASS Leg_R_Wing_L |dV| 0.000017 (<=.001) mirror axis y ICP p99 0.00001 max 0.00001 (<=.005) residual shift 0.0000
+  NEGATIVE CONTROL OK unmirrored Leg_L_Wing (E+L pair) at the R station: _E ICP p99 0.0000 max 0.0007 -> pass (axisymmetric E); _L ICP p99 1.2049 max 1.4647 -> FAIL -> leg FAIL
+MIRROR PASS Leg_R_Body_E |dV| 0.000004 (<=.001) mirror axis y ICP p99 0.00001 max 0.00001 (<=.005) residual shift 0.0000
+MIRROR PASS Leg_R_Body_L |dV| 0.000020 (<=.001) mirror axis y ICP p99 0.00001 max 0.00001 (<=.005) residual shift 0.0000
+  NEGATIVE CONTROL OK unmirrored Leg_L_Body (E+L pair) at the R station: _E ICP p99 0.0000 max 0.0008 -> pass (axisymmetric E); _L ICP p99 0.6078 max 1.0257 -> FAIL -> leg FAIL
+MIRROR25 PASS | controls OK
+[p4-diag17p] Leg_R_Wing: PLACEMENT PASS |tE-tL| 0.0024 (<=.005) tE [0.0017, -0.0] tL [-0.0006, 0.0] first course E 0.2 L 0.2
+[p4-diag17p] Leg_R_Wing: WELD PASS over 20 shared courses | overlap PASS 1.000 of 531 stations in [.02,.10] (>=.95) q0/5/50/95/100 [0.0342, 0.0396, 0.0635, 0.0768, 0.0816] missing 0 | excess PASS [] | connect PASS [] | axial PASS first L 2.6 E top 2.48 backed 0.966 (>=.90) double [] | exterior PASS worst 0.0134 (<=.03) n 10
+[p4-diag17p] Leg_R_Body: PLACEMENT PASS |tE-tL| 0.0016 (<=.005) tE [0.0, 0.0003] tL [-0.0, 0.0019] first course E 0.2 L 0.2
+[p4-diag17p] Leg_R_Body: WELD PASS over 20 shared courses | overlap PASS 1.000 of 531 stations in [.02,.10] (>=.95) q0/5/50/95/100 [0.0378, 0.0418, 0.0624, 0.0748, 0.0776] missing 0 | excess PASS [] | connect PASS [] | axial PASS first L 2.6 E top 2.48 backed 0.972 (>=.90) double [] | exterior PASS worst 0.0045 (<=.03) n 10
+[p4-diag17p E+.10x (placement control)] Leg_R_Wing: PLACEMENT FAIL |tE-tL| 0.0999 (<=.005) tE [0.0993, 0.0] tL [-0.0006, 0.0] first course E 0.2 L 0.2
+[p4-diag17p E+.10x (placement control)] Leg_R_Wing: WELD FAIL over 20 shared courses | overlap FAIL 0.045 of 531 stations in [.02,.10] (>=.95) q0/5/50/95/100 [-0.0019, 0.0429, 0.1608, 0.1757, 0.1805] missing 0 | excess PASS [] | connect PASS [] | axial PASS first L 2.6 E top 2.48 backed 1.000 (>=.90) double [] | exterior PASS worst 0.0183 (<=.03) n 10
+[p4-diag17p E+.10x (placement control)] Leg_R_Body: PLACEMENT FAIL |tE-tL| 0.0992 (<=.005) tE [0.0992, 0.0008] tL [-0.0, 0.0019] first course E 0.2 L 0.2
+[p4-diag17p E+.10x (placement control)] Leg_R_Body: WELD FAIL over 20 shared courses | overlap FAIL 0.879 of 531 stations in [.02,.10] (>=.95) q0/5/50/95/100 [-0.1102, -0.0677, 0.0579, 0.0814, 0.0864] missing 0 | excess PASS [] | connect PASS [] | axial PASS first L 2.6 E top 2.48 backed 0.911 (>=.90) double [] | exterior PASS worst 0.0101 (<=.03) n 10
+NEGATIVE CONTROL OK placement: E shifted .10 -> |tE-tL| [0.0999, 0.0992] > .005 FAIL
+WELD25 PASS /Volumes/BigMac_Ext/antares_tmp/c25-kit/p4-diag17p
+Leg_R_Wing: 12.x INSIDE PASS widths 0.3588..0.4122 (.395-.465) variable 0.0000 (pilot 7 0.0000 +.02) quantiles vs pilot 7 max 0.0000 over 5 courses (<=.01) unmatched courses []
+  12.x OUTSIDE PASS variable 0.7498 >= .5 x C21 0.4308 (Arachne)
+  NEGATIVE CONTROL OK pilot 7 (Classic leg) OUTSIDE variable 0.0000 < .5 x C21 -> FAIL; pilot 4 (Arachne eye) INSIDE widths 0.3658..0.5053 variable 0.8366 quantiles 0.0931 -> FAIL
+Leg_R_Body: 12.x INSIDE PASS widths 0.3588..0.4122 (.395-.465) variable 0.0000 (pilot 7 0.0000 +.02) quantiles vs pilot 7 max 0.0000 over 5 courses (<=.01) unmatched courses []
+  12.x OUTSIDE PASS variable 0.7797 >= .5 x C21 0.4330 (Arachne)
+  NEGATIVE CONTROL OK pilot 7 (Classic leg) OUTSIDE variable 0.0000 < .5 x C21 -> FAIL; pilot 4 (Arachne eye) INSIDE widths 0.3658..0.5026 variable 0.8343 quantiles 0.0904 -> FAIL
+12.x GENERATOR HONOURED
+25.14a CROSSING PASS samples 0 (== 0) {"Leg_R_Wing L-sup in E": {"roads": 140, "hits": 0, "courses": []}, "Leg_R_Wing E-sup in L": {"roads": 102, "hits": 0, "courses": []}, "Leg_R_Body L-sup in E": {"roads": 105, "hits": 0, "courses": []}, "Leg_R_Body E-sup in L": {"roads": 22, "hits": 0, "courses": []}}
+25.14a DOOR-FACE Leg_R_Wing PASS support contact 0.0000 mm^2 (<= C21 0.0000 x1.10 = 0.0000); down-facing door face 16.2631 mm^2 (of which on the bed 0.0000)
+  NEGATIVE CONTROL OK door face with a support pad under it: 16.2631 (> 0.0000) -> FAIL
+25.14a DOOR-FACE Leg_R_Body PASS support contact 0.0000 mm^2 (<= C21 0.0000 x1.10 = 0.0000); down-facing door face 4.2725 mm^2 (of which on the bed 0.0000)
+  NEGATIVE CONTROL OK door face with a support pad under it: 4.2725 (> 0.0000) -> FAIL
+SUPPORT GATES PASS
+-- -90
+ROW Leg_R_Wing Link {'z': 2.0, 'area': 0.7332, 'cover': 0.9304, 'D': 0, 'wall': 9.0, 'straddle': False}
+ROW Leg_R_Wing Link {'z': 2.12, 'area': 0.9043, 'cover': 0.9441, 'D': 0, 'wall': 9.0, 'straddle': True}
+ROW Leg_R_Wing Link {'z': 2.24, 'area': 0.9043, 'cover': 0.9451, 'D': 0, 'wall': 9.0, 'straddle': True}
+ROW Leg_R_Wing Link {'z': 2.36, 'area': 0.9043, 'cover': 0.9441, 'D': 0, 'wall': 9.0, 'straddle': True}
+ROW Leg_R_Wing Link {'z': 2.48, 'area': 0.7663, 'cover': 0.9683, 'D': 0, 'wall': 9.0, 'straddle': False}
+Leg_R_Wing: G3 PASS wall 0.4727 (>=.450) ovality 0.0222 (<=.038) face 0.0113 (<=.030) depth 0.72 (>=.630) floor past tip 0.17 (>=.080) floor_top 1.76 open_top 2.48 first-course ovality 0.0194 courses 6 eye 5
+  G6 PASS G6-class starts 27 unbacked [] min (0.2395, 1.88, 6628, (np.float64(153.377), np.float64(129.504)), 'G6-eye/bore/frustum') (>=.030); G7-class starts 97 unbacked 2 [(0.0, 1.88, 6778, (np.float64(151.97), np.float64(129.135)), 'G7-support', 0.0), (0.0, 2.0, 7388, (np.float64(152.415), np.float64(130.026)), 'G7-support', 0.0)]; void (0, None) (<=.050) step (0.12865849754403869, 1.52, 124.49999999999999, 0.4157212039350841) (<=.135) support touching 0 []
+  G7 FAIL floating 8 peel 3 beads, unreleased 0, max shift 0.120 (<=.36); chord min (0.0, 'Drag brace', (1.88, (np.float64(152.762), np.float64(137.107)))) (>=.450); foot {'z': 0.2, 'cover_section': 0.8452, 'cover_column': 0.9548, 'axis_on_bed': True}
+  NEGATIVE CONTROL OK frustum step with the over-travel course eroded .07: step 0.1813 at 2.0 (> .135) -> FAIL
+  G6-relief PASS [(1.64, 1, 0.07, 0.4582), (1.76, 1, 0.1903, 0.4597), (1.88, 1, 0.3504, 0.4171)] (one ring, width >= .40)
+  G7-core(e) FAIL Oleo2 cov 0.9902 D 0.167 wall 0.4486 FAIL; Gland3 cov 0.7719 D 0 wall 0.5317 FAIL; Keyedoleo0 cov 0.9783 D 0.1199 wall 0.4145 FAIL; Seatingshoulder1 cov 0.9662 D 0.1199 wall 0.4145 FAIL; Dragbrace4 cov 0.9851 D 0.1486 wall 0.4473 FAIL; Sidebrace5 cov 0.9883 D 0 wall 0.4381 FAIL; Sidebracerod6 cov 0.9537 D 0.0641 wall 0.4381 FAIL; Link cov 0.9304 D 0 wall 9.0 ok
+  G7-parity PASS starts 2 vs C21 4 (+1), floating 0 (<= C21 1; within R1.2 []), release 0.12 unreleased 0 (<=.36); Oleo2 cov 0.9902/0.9336 D 0.167/0.2029; Gland3 cov 0.7719/0.5555 D 0/0; Keyedoleo0 cov 0.9783/0.9802 D 0.1199/0.1106; Seatingshoulder1 cov 0.9662/0.9643 D 0.1199/0.1106; Dragbrace4 cov 0.9851/0.9235 D 0.1486/0.1939; Sidebrace5 cov 0.9883/0.9917 D 0/0.0738; Sidebracerod6 cov 0.9537/0.8916 D 0.0641/0.1753; Link cov 0.9304/0.9801 D 0/0 why []
+  NEGATIVE CONTROL OK 12b floating piece at .6 from the pivot axis (count = C21 1) -> FAIL
+  NEGATIVE CONTROL OK G3 floor at -.275: depth 0.6 past tip 0.05 (fails .630/.080)
+ROW Leg_R_Body Link {'z': 2.0, 'area': 0.6364, 'cover': 0.9344, 'D': 0, 'wall': 9.0, 'straddle': False}
+ROW Leg_R_Body Link {'z': 2.12, 'area': 0.8076, 'cover': 0.9622, 'D': 0, 'wall': 9.0, 'straddle': True}
+ROW Leg_R_Body Link {'z': 2.24, 'area': 0.8076, 'cover': 0.9621, 'D': 0, 'wall': 9.0, 'straddle': True}
+ROW Leg_R_Body Link {'z': 2.36, 'area': 0.8076, 'cover': 0.9617, 'D': 0, 'wall': 9.0, 'straddle': True}
+ROW Leg_R_Body Link {'z': 2.48, 'area': 0.6807, 'cover': 0.9776, 'D': 0, 'wall': 9.0, 'straddle': False}
+Leg_R_Body: G3 PASS wall 0.4741 (>=.450) ovality 0.0230 (<=.038) face 0.0112 (<=.030) depth 0.72 (>=.630) floor past tip 0.17 (>=.080) floor_top 1.76 open_top 2.48 first-course ovality 0.0203 courses 6 eye 5
+  G6 PASS G6-class starts 27 unbacked [] min (0.24, 1.88, 6925, (np.float64(134.487), np.float64(131.586)), 'G6-eye/bore/frustum') (>=.030); G7-class starts 62 unbacked 3 [(0.0, 1.64, 6038, (np.float64(134.85), np.float64(129.349)), 'G7-support', 0.0), (0.0, 1.88, 7086, (np.float64(135.066), np.float64(129.972)), 'G7-support', 0.0), (0.0, 2.0, 7665, (np.float64(134.192), np.float64(130.059)), 'G7-support', 0.0)]; void (0, None) (<=.050) step (0.12811980684832563, 1.52, 124.0, 0.4154588672226354) (<=.135) support touching 0 []
+  G7 FAIL floating 2 peel 0 beads, unreleased 0, max shift 0.000 (<=.36); chord min (0.0, 'Drag brace', (1.88, (np.float64(134.135), np.float64(135.743)))) (>=.450); foot {'z': 0.2, 'cover_section': 0.9792, 'cover_column': 0.9554, 'axis_on_bed': True}
+  NEGATIVE CONTROL OK frustum step with the over-travel course eroded .07: step 0.1855 at 2.0 (> .135) -> FAIL
+  G6-relief PASS [(1.64, 1, 0.0699, 0.4585), (1.76, 1, 0.1903, 0.4599), (1.88, 1, 0.3504, 0.4169)] (one ring, width >= .40)
+  G7-core(e) FAIL Oleo2 cov 0.9814 D 0.1669 wall 0.4506 FAIL; Gland3 cov 0.7713 D 0 wall 0.5317 FAIL; Keyedoleo0 cov 0.9858 D 0.1187 wall 0.4062 FAIL; Seatingshoulder1 cov 0.9641 D 0.1187 wall 0.4062 FAIL; Dragbrace4 cov 0.9777 D 0.0912 wall 0.4179 FAIL; Sidebrace5 cov 0.9762 D 0.0627 wall 0.4485 FAIL; Sidebracerod6 cov 0.9303 D 0.0973 wall 0.4485 FAIL; Link cov 0.9344 D 0 wall 9.0 ok
+  G7-parity PASS starts 3 vs C21 3 (+1), floating 0 (<= C21 0; within R1.2 []), release 0.0 unreleased 0 (<=.36); Oleo2 cov 0.9814/0.9463 D 0.1669/0.1346; Gland3 cov 0.7713/0.5332 D 0/0; Keyedoleo0 cov 0.9858/0.9864 D 0.1187/0.1167; Seatingshoulder1 cov 0.9641/0.9653 D 0.1187/0.1167; Dragbrace4 cov 0.9777/0.9848 D 0.0912/0.0836; Sidebrace5 cov 0.9762/0.9753 D 0.0627/0.0637; Sidebracerod6 cov 0.9303/0.9426 D 0.0973/0.0808; Link cov 0.9344/0.9762 D 0/0.0537 why []
+  NEGATIVE CONTROL OK 12b floating piece at .6 from the pivot axis (count = C21 0) -> FAIL
+  NEGATIVE CONTROL OK G3 floor at -.275: depth 0.6 past tip 0.05 (fails .630/.080)
+NEGATIVE CONTROL OK G3 Run283 eye ovality 0.044671 (> .038)
+LEG GATES FAIL
+MIRROR PASS Leg_R_Wing_E |dV| 0.000004 (<=.001) mirror axis x ICP p99 0.00001 max 0.00001 (<=.005) residual shift 0.0000
+MIRROR PASS Leg_R_Wing_L |dV| 0.000017 (<=.001) mirror axis x ICP p99 0.00001 max 0.00001 (<=.005) residual shift 0.0000
+  NEGATIVE CONTROL OK unmirrored Leg_L_Wing (E+L pair) at the R station: _E ICP p99 0.0000 max 0.0007 -> pass (axisymmetric E); _L ICP p99 1.2016 max 1.4684 -> FAIL -> leg FAIL
+MIRROR PASS Leg_R_Body_E |dV| 0.000004 (<=.001) mirror axis y ICP p99 0.00001 max 0.00001 (<=.005) residual shift 0.0000
+MIRROR PASS Leg_R_Body_L |dV| 0.000020 (<=.001) mirror axis y ICP p99 0.00001 max 0.00001 (<=.005) residual shift 0.0000
+  NEGATIVE CONTROL OK unmirrored Leg_L_Body (E+L pair) at the R station: _E ICP p99 0.0000 max 0.0008 -> pass (axisymmetric E); _L ICP p99 0.6078 max 1.0257 -> FAIL -> leg FAIL
+MIRROR25 PASS | controls OK
+[p4-diag17m] Leg_R_Wing: PLACEMENT PASS |tE-tL| 0.0020 (<=.005) tE [0.0001, 0.0001] tL [0.002, -0.0] first course E 0.2 L 0.2
+[p4-diag17m] Leg_R_Wing: WELD PASS over 20 shared courses | overlap PASS 1.000 of 531 stations in [.02,.10] (>=.95) q0/5/50/95/100 [0.0329, 0.0376, 0.0631, 0.0767, 0.0798] missing 0 | excess PASS [] | connect PASS [] | axial PASS first L 2.6 E top 2.48 backed 0.948 (>=.90) double [] | exterior PASS worst 0.0134 (<=.03) n 10
+[p4-diag17m] Leg_R_Body: PLACEMENT PASS |tE-tL| 0.0016 (<=.005) tE [0.0, 0.0003] tL [-0.0, 0.0019] first course E 0.2 L 0.2
+[p4-diag17m] Leg_R_Body: WELD PASS over 20 shared courses | overlap PASS 1.000 of 531 stations in [.02,.10] (>=.95) q0/5/50/95/100 [0.0378, 0.0418, 0.0624, 0.0748, 0.0776] missing 0 | excess PASS [] | connect PASS [] | axial PASS first L 2.6 E top 2.48 backed 0.972 (>=.90) double [] | exterior PASS worst 0.0045 (<=.03) n 10
+[p4-diag17m E+.10x (placement control)] Leg_R_Wing: PLACEMENT FAIL |tE-tL| 0.0970 (<=.005) tE [0.0991, -0.0001] tL [0.002, -0.0] first course E 0.2 L 0.2
+[p4-diag17m E+.10x (placement control)] Leg_R_Wing: WELD FAIL over 20 shared courses | overlap FAIL 0.000 of 531 stations in [.02,.10] (>=.95) q0/5/50/95/100 [-0.0669, -0.0623, -0.0365, -0.0224, -0.0192] missing 0 | excess PASS [] | connect FAIL [(2.0, [2], [1, 1]), (2.12, [2], [1, 1])] | axial FAIL first L 2.6 E top 2.48 backed 0.432 (>=.90) double [] | exterior PASS worst 0.0211 (<=.03) n 10
+[p4-diag17m E+.10x (placement control)] Leg_R_Body: PLACEMENT FAIL |tE-tL| 0.0992 (<=.005) tE [0.0992, 0.0008] tL [-0.0, 0.0019] first course E 0.2 L 0.2
+[p4-diag17m E+.10x (placement control)] Leg_R_Body: WELD FAIL over 20 shared courses | overlap FAIL 0.879 of 531 stations in [.02,.10] (>=.95) q0/5/50/95/100 [-0.1102, -0.0677, 0.0579, 0.0814, 0.0864] missing 0 | excess PASS [] | connect PASS [] | axial PASS first L 2.6 E top 2.48 backed 0.911 (>=.90) double [] | exterior PASS worst 0.0101 (<=.03) n 10
+NEGATIVE CONTROL OK placement: E shifted .10 -> |tE-tL| [0.097, 0.0992] > .005 FAIL
+WELD25 PASS /Volumes/BigMac_Ext/antares_tmp/c25-kit/p4-diag17m
+Leg_R_Wing: 12.x INSIDE PASS widths 0.3588..0.4122 (.395-.465) variable 0.0000 (pilot 7 0.0000 +.02) quantiles vs pilot 7 max 0.0000 over 5 courses (<=.01) unmatched courses []
+  12.x OUTSIDE PASS variable 0.7629 >= .5 x C21 0.4308 (Arachne)
+  NEGATIVE CONTROL OK pilot 7 (Classic leg) OUTSIDE variable 0.0000 < .5 x C21 -> FAIL; pilot 4 (Arachne eye) INSIDE widths 0.3658..0.5053 variable 0.8366 quantiles 0.0931 -> FAIL
+Leg_R_Body: 12.x INSIDE PASS widths 0.3588..0.4122 (.395-.465) variable 0.0000 (pilot 7 0.0000 +.02) quantiles vs pilot 7 max 0.0000 over 5 courses (<=.01) unmatched courses []
+  12.x OUTSIDE PASS variable 0.7797 >= .5 x C21 0.4330 (Arachne)
+  NEGATIVE CONTROL OK pilot 7 (Classic leg) OUTSIDE variable 0.0000 < .5 x C21 -> FAIL; pilot 4 (Arachne eye) INSIDE widths 0.3658..0.5026 variable 0.8343 quantiles 0.0904 -> FAIL
+12.x GENERATOR HONOURED
+25.14a CROSSING PASS samples 0 (== 0) {"Leg_R_Wing L-sup in E": {"roads": 147, "hits": 0, "courses": []}, "Leg_R_Wing E-sup in L": {"roads": 137, "hits": 0, "courses": []}, "Leg_R_Body L-sup in E": {"roads": 105, "hits": 0, "courses": []}, "Leg_R_Body E-sup in L": {"roads": 22, "hits": 0, "courses": []}}
+25.14a DOOR-FACE Leg_R_Wing PASS support contact 0.0000 mm^2 (<= C21 0.0000 x1.10 = 0.0000); down-facing door face 16.2631 mm^2 (of which on the bed 0.0000)
+  NEGATIVE CONTROL OK door face with a support pad under it: 16.2631 (> 0.0000) -> FAIL
+25.14a DOOR-FACE Leg_R_Body PASS support contact 0.0000 mm^2 (<= C21 0.0000 x1.10 = 0.0000); down-facing door face 4.2725 mm^2 (of which on the bed 0.0000)
+  NEGATIVE CONTROL OK door face with a support pad under it: 4.2725 (> 0.0000) -> FAIL
+SUPPORT GATES PASS
+RESULT +90: Leg_R_Wing G7-parity FAIL Link 0.9285@2.48 < .9301 (and starts 5 vs C21 4+1 pass) -> rejected
+RESULT -90: every R gate PASS, Link min 0.9304@2.00 >= .9301 -> ADOPTED (first rotation passing). §25.17c deviation NOT needed.
+
+======== §25.17a G6 must-fail control: pilot 13 y-mirror R orientation ========
+Leg_R_Wing: G3 PASS wall 0.4717 (>=.450) ovality 0.0221 (<=.038) face 0.0114 (<=.030) depth 0.72 (>=.630) floor past tip 0.17 (>=.080) floor_top 1.76 open_top 2.48 first-course ovality 0.0203 courses 6 eye 5
+  G6 PASS G6-class starts 27 unbacked [] min (0.2402, 1.88, 6768, (np.float64(150.73), np.float64(123.224)), 'G6-eye/bore/frustum') (>=.030); G7-class starts 98 unbacked 5 [(0.0, 1.28, 4361, (np.float64(149.844), np.float64(132.342)), 'G7-support', 0.0), (0.0, 1.52, 5307, (np.float64(149.868), np.float64(127.584)), 'G7-support', 0.0), (0.0, 1.64, 5863, (np.float64(150.35), np.float64(125.377)), 'G7-support', 0.0), (0.0, 1.88, 6812, (np.float64(150.134), np.float64(124.615)), 'G7-support', 0.0)]; void (0, None) (<=.050) step (0.1285775352265292, 1.52, 169.5, 0.41546855494292967) (<=.135) support touching 0 []
+Leg_R_Body: G3 PASS wall 0.4716 (>=.450) ovality 0.0222 (<=.038) face 0.0113 (<=.030) depth 0.72 (>=.630) floor past tip 0.17 (>=.080) floor_top 1.76 open_top 2.48 first-course ovality 0.0196 courses 6 eye 5
+  G6 FAIL G6-class starts 27 unbacked [] min (0.2904, 1.64, 6182, (np.float64(134.975), np.float64(124.246)), 'G6-eye/bore/frustum') (>=.030); G7-class starts 64 unbacked 3 [(0.0, 1.64, 6059, (np.float64(135.15), np.float64(126.651)), 'G7-support', 0.0), (0.0, 1.88, 7172, (np.float64(134.932), np.float64(126.026)), 'G7-support', 0.0), (0.0, 2.0, 7688, (np.float64(135.816), np.float64(125.929)), 'G7-support', 0.0)]; void (0, None) (<=.050) step (0.12862790939984825, 1.52, 214.50000000000003, 0.41556054587153335) (<=.135) support touching 1 [(0.00782, 1.76, 'lateral')]
+CONTROL: pilot 13 Leg_R_Body G6 FAIL (support road touching the protected eye column 0.00782 mm^2 at z1.76, lateral) -> NEGATIVE CONTROL OK
+
+======== KIT RUN 1: P4 audits (4 legs, 8 objects) ========
+-- mirror
+MIRROR PASS Leg_R_Wing_E |dV| 0.000004 (<=.001) mirror axis x ICP p99 0.00001 max 0.00001 (<=.005) residual shift 0.0000
+MIRROR PASS Leg_R_Wing_L |dV| 0.000017 (<=.001) mirror axis x ICP p99 0.00001 max 0.00001 (<=.005) residual shift 0.0000
+  NEGATIVE CONTROL OK unmirrored Leg_L_Wing (E+L pair) at the R station: _E ICP p99 0.0000 max 0.0007 -> pass (axisymmetric E); _L ICP p99 1.2016 max 1.4684 -> FAIL -> leg FAIL
+MIRROR PASS Leg_R_Body_E |dV| 0.000004 (<=.001) mirror axis y ICP p99 0.00001 max 0.00001 (<=.005) residual shift 0.0000
+MIRROR PASS Leg_R_Body_L |dV| 0.000020 (<=.001) mirror axis y ICP p99 0.00001 max 0.00001 (<=.005) residual shift 0.0000
+  NEGATIVE CONTROL OK unmirrored Leg_L_Body (E+L pair) at the R station: _E ICP p99 0.0000 max 0.0008 -> pass (axisymmetric E); _L ICP p99 0.6078 max 1.0257 -> FAIL -> leg FAIL
+MIRROR25 PASS | controls OK
+-- weld
+[p4] Leg_L_Wing: PLACEMENT PASS |tE-tL| 0.0014 (<=.005) tE [-0.0007, 0.0003] tL [-0.0, 0.0015] first course E 0.2 L 0.2
+[p4] Leg_L_Wing: WELD PASS over 20 shared courses | overlap PASS 1.000 of 531 stations in [.02,.10] (>=.95) q0/5/50/95/100 [0.0378, 0.0408, 0.0628, 0.0727, 0.0784] missing 0 | excess PASS [] | connect PASS [] | axial PASS first L 2.6 E top 2.48 backed 0.955 (>=.90) double [] | exterior PASS worst 0.0043 (<=.03) n 10
+[p4] Leg_L_Body: PLACEMENT PASS |tE-tL| 0.0021 (<=.005) tE [-0.0006, -0.0] tL [0.0, 0.002] first course E 0.2 L 0.2
+[p4] Leg_L_Body: WELD PASS over 20 shared courses | overlap PASS 1.000 of 531 stations in [.02,.10] (>=.95) q0/5/50/95/100 [0.0392, 0.0408, 0.0626, 0.0729, 0.0776] missing 0 | excess PASS [] | connect PASS [] | axial PASS first L 2.6 E top 2.48 backed 0.940 (>=.90) double [] | exterior PASS worst 0.0041 (<=.03) n 10
+[p4] Leg_R_Body: PLACEMENT PASS |tE-tL| 0.0016 (<=.005) tE [0.0, 0.0003] tL [-0.0, 0.0019] first course E 0.2 L 0.2
+[p4] Leg_R_Body: WELD PASS over 20 shared courses | overlap PASS 1.000 of 531 stations in [.02,.10] (>=.95) q0/5/50/95/100 [0.0378, 0.0418, 0.0624, 0.0748, 0.0776] missing 0 | excess PASS [] | connect PASS [] | axial PASS first L 2.6 E top 2.48 backed 0.972 (>=.90) double [] | exterior PASS worst 0.0045 (<=.03) n 10
+[p4] Leg_R_Wing: PLACEMENT PASS |tE-tL| 0.0020 (<=.005) tE [0.0001, 0.0001] tL [0.002, -0.0] first course E 0.2 L 0.2
+[p4] Leg_R_Wing: WELD PASS over 20 shared courses | overlap PASS 1.000 of 531 stations in [.02,.10] (>=.95) q0/5/50/95/100 [0.0329, 0.0376, 0.0631, 0.0767, 0.0798] missing 0 | excess PASS [] | connect PASS [] | axial PASS first L 2.6 E top 2.48 backed 0.948 (>=.90) double [] | exterior PASS worst 0.0134 (<=.03) n 10
+[p4 E+.10x (placement control)] Leg_L_Wing: PLACEMENT FAIL |tE-tL| 0.0977 (<=.005) tE [0.0977, 0.0014] tL [-0.0, 0.0015] first course E 0.2 L 0.2
+[p4 E+.10x (placement control)] Leg_L_Wing: WELD FAIL over 20 shared courses | overlap FAIL 0.881 of 531 stations in [.02,.10] (>=.95) q0/5/50/95/100 [-0.1111, -0.0686, 0.0576, 0.087, 0.0898] missing 0 | excess PASS [] | connect PASS [] | axial PASS first L 2.6 E top 2.48 backed 0.905 (>=.90) double [] | exterior PASS worst 0.0115 (<=.03) n 10
+[p4 E+.10x (placement control)] Leg_L_Body: PLACEMENT FAIL |tE-tL| 0.0986 (<=.005) tE [0.0986, -0.0] tL [0.0, 0.002] first course E 0.2 L 0.2
+[p4 E+.10x (placement control)] Leg_L_Body: WELD FAIL over 20 shared courses | overlap FAIL 0.895 of 531 stations in [.02,.10] (>=.95) q0/5/50/95/100 [-0.111, -0.0682, 0.0542, 0.085, 0.0897] missing 0 | excess PASS [] | connect PASS [] | axial FAIL first L 2.6 E top 2.48 backed 0.880 (>=.90) double [] | exterior PASS worst 0.0122 (<=.03) n 10
+[p4 E+.10x (placement control)] Leg_R_Body: PLACEMENT FAIL |tE-tL| 0.0992 (<=.005) tE [0.0992, 0.0008] tL [-0.0, 0.0019] first course E 0.2 L 0.2
+[p4 E+.10x (placement control)] Leg_R_Body: WELD FAIL over 20 shared courses | overlap FAIL 0.879 of 531 stations in [.02,.10] (>=.95) q0/5/50/95/100 [-0.1102, -0.0677, 0.0579, 0.0814, 0.0864] missing 0 | excess PASS [] | connect PASS [] | axial PASS first L 2.6 E top 2.48 backed 0.911 (>=.90) double [] | exterior PASS worst 0.0101 (<=.03) n 10
+[p4 E+.10x (placement control)] Leg_R_Wing: PLACEMENT FAIL |tE-tL| 0.0970 (<=.005) tE [0.0991, -0.0001] tL [0.002, -0.0] first course E 0.2 L 0.2
+[p4 E+.10x (placement control)] Leg_R_Wing: WELD FAIL over 20 shared courses | overlap FAIL 0.000 of 531 stations in [.02,.10] (>=.95) q0/5/50/95/100 [-0.0669, -0.0623, -0.0365, -0.0224, -0.0192] missing 0 | excess PASS [] | connect FAIL [(2.0, [2], [1, 1]), (2.12, [2], [1, 1])] | axial FAIL first L 2.6 E top 2.48 backed 0.432 (>=.90) double [] | exterior PASS worst 0.0211 (<=.03) n 10
+NEGATIVE CONTROL OK placement: E shifted .10 -> |tE-tL| [0.0977, 0.0986, 0.0992, 0.097] > .005 FAIL
+WELD25 PASS /Volumes/BigMac_Ext/antares_tmp/c25-kit/kit-run1/p4
+-- gen25
+Leg_L_Wing: 12.x INSIDE PASS widths 0.3588..0.4122 (.395-.465) variable 0.0000 (pilot 7 0.0000 +.02) quantiles vs pilot 7 max 0.0000 over 5 courses (<=.01) unmatched courses []
+  12.x OUTSIDE PASS variable 0.7485 >= .5 x C21 0.4219 (Arachne)
+  NEGATIVE CONTROL OK pilot 7 (Classic leg) OUTSIDE variable 0.0000 < .5 x C21 -> FAIL; pilot 4 (Arachne eye) INSIDE widths 0.3658..0.5053 variable 0.8366 quantiles 0.0931 -> FAIL
+Leg_L_Body: 12.x INSIDE PASS widths 0.3588..0.4122 (.395-.465) variable 0.0000 (pilot 7 0.0000 +.02) quantiles vs pilot 7 max 0.0000 over 5 courses (<=.01) unmatched courses []
+  12.x OUTSIDE PASS variable 0.7792 >= .5 x C21 0.4294 (Arachne)
+  NEGATIVE CONTROL OK pilot 7 (Classic leg) OUTSIDE variable 0.0000 < .5 x C21 -> FAIL; pilot 4 (Arachne eye) INSIDE widths 0.3658..0.5026 variable 0.8343 quantiles 0.0904 -> FAIL
+Leg_R_Body: 12.x INSIDE PASS widths 0.3588..0.4122 (.395-.465) variable 0.0000 (pilot 7 0.0000 +.02) quantiles vs pilot 7 max 0.0000 over 5 courses (<=.01) unmatched courses []
+  12.x OUTSIDE PASS variable 0.7797 >= .5 x C21 0.4330 (Arachne)
+  NEGATIVE CONTROL OK pilot 7 (Classic leg) OUTSIDE variable 0.0000 < .5 x C21 -> FAIL; pilot 4 (Arachne eye) INSIDE widths 0.3658..0.5026 variable 0.8343 quantiles 0.0904 -> FAIL
+Leg_R_Wing: 12.x INSIDE PASS widths 0.3588..0.4122 (.395-.465) variable 0.0000 (pilot 7 0.0000 +.02) quantiles vs pilot 7 max 0.0000 over 5 courses (<=.01) unmatched courses []
+  12.x OUTSIDE PASS variable 0.7629 >= .5 x C21 0.4308 (Arachne)
+  NEGATIVE CONTROL OK pilot 7 (Classic leg) OUTSIDE variable 0.0000 < .5 x C21 -> FAIL; pilot 4 (Arachne eye) INSIDE widths 0.3658..0.5053 variable 0.8366 quantiles 0.0931 -> FAIL
+12.x GENERATOR HONOURED
+-- sup25
+25.14a CROSSING PASS samples 0 (== 0) {"Leg_L_Wing L-sup in E": {"roads": 132, "hits": 0, "courses": []}, "Leg_L_Wing E-sup in L": {"roads": 94, "hits": 0, "courses": []}, "Leg_L_Body L-sup in E": {"roads": 99, "hits": 0, "courses": []}, "Leg_L_Body E-sup in L": {"roads": 36, "hits": 0, "courses": []}, "Leg_R_Body L-sup in E": {"roads": 105, "hits": 0, "courses": []}, "Leg_R_Body E-sup in L": {"roads": 22, "hits": 0, "courses": []}, "Leg_R_Wing L-sup in E": {"roads": 147, "hits": 0, "courses": []}, "Leg_R_Wing E-sup in L": {"roads": 137, "hits": 0, "courses": []}}
+25.14a DOOR-FACE Leg_L_Wing PASS support contact 0.0000 mm^2 (<= C21 0.0000 x1.10 = 0.0000); down-facing door face 16.2631 mm^2 (of which on the bed 16.2631)
+  NEGATIVE CONTROL OK door face with a support pad under it: 16.2631 (> 0.0000) -> FAIL
+25.14a DOOR-FACE Leg_L_Body PASS support contact 0.0000 mm^2 (<= C21 0.0000 x1.10 = 0.0000); down-facing door face 4.2725 mm^2 (of which on the bed 3.0772)
+  NEGATIVE CONTROL OK door face with a support pad under it: 4.2725 (> 0.0000) -> FAIL
+25.14a DOOR-FACE Leg_R_Body PASS support contact 0.0000 mm^2 (<= C21 0.0000 x1.10 = 0.0000); down-facing door face 4.2725 mm^2 (of which on the bed 0.0000)
+  NEGATIVE CONTROL OK door face with a support pad under it: 4.2725 (> 0.0000) -> FAIL
+25.14a DOOR-FACE Leg_R_Wing PASS support contact 0.0000 mm^2 (<= C21 0.0000 x1.10 = 0.0000); down-facing door face 16.2631 mm^2 (of which on the bed 0.0000)
+  NEGATIVE CONTROL OK door face with a support pad under it: 16.2631 (> 0.0000) -> FAIL
+SUPPORT GATES PASS
+-- leg25
+ROW Leg_L_Wing Link {'z': 2.0, 'area': 0.7332, 'cover': 0.9458, 'D': 0, 'wall': 9.0, 'straddle': False}
+ROW Leg_L_Wing Link {'z': 2.12, 'area': 0.9043, 'cover': 0.9433, 'D': 0, 'wall': 9.0, 'straddle': True}
+ROW Leg_L_Wing Link {'z': 2.24, 'area': 0.9043, 'cover': 0.9433, 'D': 0, 'wall': 9.0, 'straddle': True}
+ROW Leg_L_Wing Link {'z': 2.36, 'area': 0.9043, 'cover': 0.9578, 'D': 0, 'wall': 9.0, 'straddle': True}
+ROW Leg_L_Wing Link {'z': 2.48, 'area': 0.7663, 'cover': 0.9732, 'D': 0, 'wall': 9.0, 'straddle': False}
+Leg_L_Wing: G3 PASS wall 0.4739 (>=.450) ovality 0.0225 (<=.038) face 0.0113 (<=.030) depth 0.72 (>=.630) floor past tip 0.17 (>=.080) floor_top 1.76 open_top 2.48 first-course ovality 0.0195 courses 6 eye 5
+  G6 PASS G6-class starts 27 unbacked [] min (0.2302, 1.88, 11847, (np.float64(107.671), np.float64(132.469)), 'G6-eye/bore/frustum') (>=.030); G7-class starts 97 unbacked 5 [(0.0, 1.28, 7195, (np.float64(108.426), np.float64(123.658)), 'G7-support', 0.0), (0.0, 1.52, 8996, (np.float64(107.862), np.float64(128.413)), 'G7-support', 0.0), (0.0, 1.64, 10095, (np.float64(107.92), np.float64(130.623)), 'G7-support', 0.0), (0.0, 1.88, 11891, (np.float64(108.136), np.float64(131.395)), 'G7-support', 0.0)]; void (0, None) (<=.050) step (0.12961940614084289, 1.88, 219.5, 0.7796342138184111) (<=.135) support touching 0 []
+  G7 FAIL floating 12 peel 3 beads, unreleased 0, max shift 0.120 (<=.36); chord min (0.0, 'Torque link lower arm', (2.0, (np.float64(108.578), np.float64(132.093)))) (>=.450); foot {'z': 0.2, 'cover_section': 0.8452, 'cover_column': 0.9552, 'axis_on_bed': True, 'cover_section_ex_column': 0.8433}
+  NEGATIVE CONTROL OK frustum step with the over-travel course eroded .07: step 0.1851 at 2.0 (> .135) -> FAIL
+  G6-relief PASS [(1.64, 1, 0.0701, 0.4587), (1.76, 1, 0.1905, 0.4595), (1.88, 1, 0.3503, 0.4172)] (one ring, width >= .40)
+  G7-core(e) FAIL Oleo2 cov 0.9914 D 0.1647 wall 0.4507 FAIL; Gland3 cov 0.7719 D 0 wall 0.5329 FAIL; Keyedoleo0 cov 0.9777 D 0.1533 wall 0.4145 FAIL; Seatingshoulder1 cov 0.9504 D 0.1533 wall 0.4145 FAIL; Dragbrace4 cov 0.9874 D 0.1301 wall 0.4372 FAIL; Sidebrace5 cov 0.9798 D 0.0731 wall 0.441 FAIL; Sidebracerod6 cov 0.9667 D 0.06 wall 0.441 FAIL; Link cov 0.9433 D 0 wall 9.0 ok
+  G7-parity PASS starts 5 vs C21 4 (+1), floating 0 (<= C21 2; within R1.2 []), release 0.12 unreleased 0 (<=.36); Oleo2 cov 0.9914/0.9352 D 0.1647/0.2017; Gland3 cov 0.7719/0.614 D 0/0; Keyedoleo0 cov 0.9777/0.9797 D 0.1533/0.1367; Seatingshoulder1 cov 0.9504/0.9617 D 0.1533/0.1367; Dragbrace4 cov 0.9874/0.9286 D 0.1301/0.1399; Sidebrace5 cov 0.9798/0.9911 D 0.0731/0.0738; Sidebracerod6 cov 0.9667/0.8944 D 0.06/0.0508; Link cov 0.9433/0.9801 D 0/0 why []
+  NEGATIVE CONTROL OK 12b floating piece at .6 from the pivot axis (count = C21 2) -> FAIL
+  NEGATIVE CONTROL OK G3 floor at -.275: depth 0.6 past tip 0.05 (fails .630/.080)
+ROW Leg_L_Body Link {'z': 2.0, 'area': 0.6364, 'cover': 0.9557, 'D': 0, 'wall': 9.0, 'straddle': False}
+ROW Leg_L_Body Link {'z': 2.12, 'area': 0.8076, 'cover': 0.9648, 'D': 0, 'wall': 9.0, 'straddle': True}
+ROW Leg_L_Body Link {'z': 2.24, 'area': 0.8076, 'cover': 0.9649, 'D': 0, 'wall': 9.0, 'straddle': True}
+ROW Leg_L_Body Link {'z': 2.36, 'area': 0.8076, 'cover': 0.9649, 'D': 0, 'wall': 9.0, 'straddle': True}
+ROW Leg_L_Body Link {'z': 2.48, 'area': 0.6807, 'cover': 0.9794, 'D': 0, 'wall': 9.0, 'straddle': False}
+Leg_L_Body: G3 PASS wall 0.4717 (>=.450) ovality 0.0227 (<=.038) face 0.0114 (<=.030) depth 0.72 (>=.630) floor past tip 0.17 (>=.080) floor_top 1.76 open_top 2.48 first-course ovality 0.0201 courses 6 eye 5
+  G6 PASS G6-class starts 27 unbacked [] min (0.2389, 1.88, 11785, (np.float64(120.361), np.float64(131.252)), 'G6-eye/bore/frustum') (>=.030); G7-class starts 63 unbacked 4 [(0.0, 1.28, 7021, (np.float64(121.226), np.float64(126.317)), 'G7-support', 0.0), (0.0, 1.64, 9739, (np.float64(120.72), np.float64(129.349)), 'G7-support', 0.0), (0.0, 1.88, 11744, (np.float64(120.936), np.float64(129.972)), 'G7-support', 0.0), (0.0, 2.0, 12823, (np.float64(121.809), np.float64(130.071)), 'G7-support', 0.0)]; void (0, None) (<=.050) step (0.12944856856615894, 1.76, 153.75, 0.6578663714063164) (<=.135) support touching 0 []
+  G7 FAIL floating 3 peel 0 beads, unreleased 0, max shift 0.000 (<=.36); chord min (0.0, 'Key', (1.28, (np.float64(120.935), np.float64(121.156)))) (>=.450); foot {'z': 0.2, 'cover_section': 0.9791, 'cover_column': 0.9544, 'axis_on_bed': True, 'cover_section_ex_column': 0.9809}
+  NEGATIVE CONTROL OK frustum step with the over-travel course eroded .07: step 0.1846 at 2.0 (> .135) -> FAIL
+  G6-relief PASS [(1.64, 1, 0.0702, 0.4581), (1.76, 1, 0.1905, 0.4596), (1.88, 1, 0.3504, 0.4169)] (one ring, width >= .40)
+  G7-core(e) FAIL Oleo2 cov 0.9766 D 0.1644 wall 0.4506 FAIL; Gland3 cov 0.7713 D 0 wall 0.5329 FAIL; Keyedoleo0 cov 0.9858 D 0.1179 wall 0.4119 FAIL; Seatingshoulder1 cov 0.9347 D 0.1179 wall 0.4119 FAIL; Dragbrace4 cov 0.9766 D 0.1001 wall 0.46 ok; Sidebrace5 cov 0.9762 D 0.0627 wall 0.4486 FAIL; Sidebracerod6 cov 0.9305 D 0.0972 wall 0.4486 FAIL; Link cov 0.9557 D 0 wall 9.0 ok
+  G7-parity PASS starts 4 vs C21 4 (+1), floating 0 (<= C21 0; within R1.2 []), release 0.0 unreleased 0 (<=.36); Oleo2 cov 0.9766/0.9407 D 0.1644/0.1346; Gland3 cov 0.7713/0.5683 D 0/0; Keyedoleo0 cov 0.9858/0.9867 D 0.1179/0.1167; Seatingshoulder1 cov 0.9347/0.9665 D 0.1179/0.1167; Dragbrace4 cov 0.9766/0.9854 D 0.1001/0.0835; Sidebrace5 cov 0.9762/0.9753 D 0.0627/0.0637; Sidebracerod6 cov 0.9305/0.943 D 0.0972/0.0802; Link cov 0.9557/0.9764 D 0/0.0539 why []
+  NEGATIVE CONTROL OK 12b floating piece at .6 from the pivot axis (count = C21 0) -> FAIL
+  NEGATIVE CONTROL OK G3 floor at -.275: depth 0.6 past tip 0.05 (fails .630/.080)
+ROW Leg_R_Body Link {'z': 2.0, 'area': 0.6364, 'cover': 0.9344, 'D': 0, 'wall': 9.0, 'straddle': False}
+ROW Leg_R_Body Link {'z': 2.12, 'area': 0.8076, 'cover': 0.9622, 'D': 0, 'wall': 9.0, 'straddle': True}
+ROW Leg_R_Body Link {'z': 2.24, 'area': 0.8076, 'cover': 0.9621, 'D': 0, 'wall': 9.0, 'straddle': True}
+ROW Leg_R_Body Link {'z': 2.48, 'area': 0.6807, 'cover': 0.9776, 'D': 0, 'wall': 9.0, 'straddle': False}
+Leg_R_Body: G3 PASS wall 0.4741 (>=.450) ovality 0.0230 (<=.038) face 0.0112 (<=.030) depth 0.72 (>=.630) floor past tip 0.17 (>=.080) floor_top 1.76 open_top 2.48 first-course ovality 0.0203 courses 6 eye 5
+  G6 PASS G6-class starts 27 unbacked [] min (0.24, 1.88, 11572, (np.float64(134.487), np.float64(131.586)), 'G6-eye/bore/frustum') (>=.030); G7-class starts 62 unbacked 3 [(0.0, 1.64, 9523, (np.float64(134.85), np.float64(129.349)), 'G7-support', 0.0), (0.0, 1.88, 11514, (np.float64(135.066), np.float64(129.972)), 'G7-support', 0.0), (0.0, 2.0, 12550, (np.float64(134.192), np.float64(130.059)), 'G7-support', 0.0)]; void (0, None) (<=.050) step (0.12811980684832563, 1.52, 124.0, 0.4154588672226354) (<=.135) support touching 0 []
+  G7 FAIL floating 2 peel 0 beads, unreleased 0, max shift 0.000 (<=.36); chord min (0.0, 'Drag brace', (1.88, (np.float64(134.135), np.float64(135.743)))) (>=.450); foot {'z': 0.2, 'cover_section': 0.9792, 'cover_column': 0.9554, 'axis_on_bed': True}
+  NEGATIVE CONTROL OK frustum step with the over-travel course eroded .07: step 0.1855 at 2.0 (> .135) -> FAIL
+  G6-relief PASS [(1.64, 1, 0.0699, 0.4585), (1.76, 1, 0.1903, 0.4599), (1.88, 1, 0.3504, 0.4169)] (one ring, width >= .40)
+  G7-core(e) FAIL Oleo2 cov 0.9814 D 0.1669 wall 0.4506 FAIL; Gland3 cov 0.7713 D 0 wall 0.5317 FAIL; Keyedoleo0 cov 0.9858 D 0.1187 wall 0.4062 FAIL; Seatingshoulder1 cov 0.9641 D 0.1187 wall 0.4062 FAIL; Dragbrace4 cov 0.9777 D 0.0912 wall 0.4179 FAIL; Sidebrace5 cov 0.9762 D 0.0627 wall 0.4485 FAIL; Sidebracerod6 cov 0.9303 D 0.0973 wall 0.4485 FAIL; Link cov 0.9344 D 0 wall 9.0 ok
+  G7-parity PASS starts 3 vs C21 3 (+1), floating 0 (<= C21 0; within R1.2 []), release 0.0 unreleased 0 (<=.36); Oleo2 cov 0.9814/0.9463 D 0.1669/0.1346; Gland3 cov 0.7713/0.5332 D 0/0; Keyedoleo0 cov 0.9858/0.9864 D 0.1187/0.1167; Seatingshoulder1 cov 0.9641/0.9653 D 0.1187/0.1167; Dragbrace4 cov 0.9777/0.9848 D 0.0912/0.0836; Sidebrace5 cov 0.9762/0.9753 D 0.0627/0.0637; Sidebracerod6 cov 0.9303/0.9426 D 0.0973/0.0808; Link cov 0.9344/0.9762 D 0/0.0537 why []
+  NEGATIVE CONTROL OK 12b floating piece at .6 from the pivot axis (count = C21 0) -> FAIL
+  NEGATIVE CONTROL OK G3 floor at -.275: depth 0.6 past tip 0.05 (fails .630/.080)
+ROW Leg_R_Wing Link {'z': 2.0, 'area': 0.7332, 'cover': 0.9304, 'D': 0, 'wall': 9.0, 'straddle': False}
+ROW Leg_R_Wing Link {'z': 2.12, 'area': 0.9043, 'cover': 0.9441, 'D': 0, 'wall': 9.0, 'straddle': True}
+ROW Leg_R_Wing Link {'z': 2.24, 'area': 0.9043, 'cover': 0.9451, 'D': 0, 'wall': 9.0, 'straddle': True}
+ROW Leg_R_Wing Link {'z': 2.36, 'area': 0.9043, 'cover': 0.9441, 'D': 0, 'wall': 9.0, 'straddle': True}
+ROW Leg_R_Wing Link {'z': 2.48, 'area': 0.7663, 'cover': 0.9683, 'D': 0, 'wall': 9.0, 'straddle': False}
+Leg_R_Wing: G3 PASS wall 0.4727 (>=.450) ovality 0.0222 (<=.038) face 0.0113 (<=.030) depth 0.72 (>=.630) floor past tip 0.17 (>=.080) floor_top 1.76 open_top 2.48 first-course ovality 0.0194 courses 6 eye 5
+  G6 PASS G6-class starts 27 unbacked [] min (0.2395, 1.88, 11136, (np.float64(153.377), np.float64(129.504)), 'G6-eye/bore/frustum') (>=.030); G7-class starts 97 unbacked 2 [(0.0, 1.88, 11286, (np.float64(151.97), np.float64(129.135)), 'G7-support', 0.0), (0.0, 2.0, 12367, (np.float64(152.415), np.float64(130.026)), 'G7-support', 0.0)]; void (0, None) (<=.050) step (0.12865849754403869, 1.52, 124.49999999999999, 0.4157212039350841) (<=.135) support touching 0 []
+  G7 FAIL floating 8 peel 3 beads, unreleased 0, max shift 0.120 (<=.36); chord min (0.0, 'Drag brace', (1.88, (np.float64(152.762), np.float64(137.107)))) (>=.450); foot {'z': 0.2, 'cover_section': 0.8452, 'cover_column': 0.9548, 'axis_on_bed': True}
+  NEGATIVE CONTROL OK frustum step with the over-travel course eroded .07: step 0.1813 at 2.0 (> .135) -> FAIL
+  G6-relief PASS [(1.64, 1, 0.07, 0.4582), (1.76, 1, 0.1903, 0.4597), (1.88, 1, 0.3504, 0.4171)] (one ring, width >= .40)
+  G7-core(e) FAIL Oleo2 cov 0.9902 D 0.167 wall 0.4486 FAIL; Gland3 cov 0.7719 D 0 wall 0.5317 FAIL; Keyedoleo0 cov 0.9783 D 0.1199 wall 0.4145 FAIL; Seatingshoulder1 cov 0.9662 D 0.1199 wall 0.4145 FAIL; Dragbrace4 cov 0.9851 D 0.1486 wall 0.4473 FAIL; Sidebrace5 cov 0.9883 D 0 wall 0.4381 FAIL; Sidebracerod6 cov 0.9537 D 0.0641 wall 0.4381 FAIL; Link cov 0.9304 D 0 wall 9.0 ok
+  G7-parity PASS starts 2 vs C21 4 (+1), floating 0 (<= C21 1; within R1.2 []), release 0.12 unreleased 0 (<=.36); Oleo2 cov 0.9902/0.9336 D 0.167/0.2029; Gland3 cov 0.7719/0.5555 D 0/0; Keyedoleo0 cov 0.9783/0.9802 D 0.1199/0.1106; Seatingshoulder1 cov 0.9662/0.9643 D 0.1199/0.1106; Dragbrace4 cov 0.9851/0.9235 D 0.1486/0.1939; Sidebrace5 cov 0.9883/0.9917 D 0/0.0738; Sidebracerod6 cov 0.9537/0.8916 D 0.0641/0.1753; Link cov 0.9304/0.9801 D 0/0 why []
+  NEGATIVE CONTROL OK 12b floating piece at .6 from the pivot axis (count = C21 1) -> FAIL
+  NEGATIVE CONTROL OK G3 floor at -.275: depth 0.6 past tip 0.05 (fails .630/.080)
+NEGATIVE CONTROL OK G3 Run283 eye ovality 0.044671 (> .038)
+LEG GATES FAIL
+-- p5g8
+G8 PASS P5 truck roads identical to Run333 for 24/24 objects (Run333 22.3/24.2 inherited: starts min .0926322, voids [], spans 120 bad 0, slivers 0, corners .024687, peg core .732841 oval .006267, faces .023889)
+NEGATIVE CONTROL OK G8 Run323 (starts .025519) vs Run333 on the same A/E trucks: 8/16 objects differ -> FAIL (e.g. Gear_Wing_A_Pin {'n': 8509, 'ref': 8571, 'extra': 539, 'missing': 601})
+NEGATIVE CONTROL OK G8 letter swap B->C: 4/4 C trucks differ -> FAIL (e.g. ('Gear_Wing_C_Pin', {'n': 8566, 'ref': 8572, 'extra': 436, 'missing': 442}))
+BINDING run1 Leg_L_Wing: G3 PASS G6 PASS G6-relief PASS G6-overtravel PASS G7-parity PASS
+BINDING run1 Leg_L_Body: G3 PASS G6 PASS G6-relief PASS G6-overtravel PASS G7-parity PASS
+BINDING run1 Leg_R_Body: G3 PASS G6 PASS G6-relief PASS G6-overtravel PASS G7-parity PASS
+BINDING run1 Leg_R_Wing: G3 PASS G6 PASS G6-relief PASS G6-overtravel PASS G7-parity PASS
+
+======== KIT RUN 2: P4 audits (4 legs, 8 objects) ========
+-- mirror
+MIRROR PASS Leg_R_Wing_E |dV| 0.000004 (<=.001) mirror axis y ICP p99 0.00001 max 0.00001 (<=.005) residual shift 0.0000
+MIRROR PASS Leg_R_Wing_L |dV| 0.000017 (<=.001) mirror axis x ICP p99 0.00001 max 0.00001 (<=.005) residual shift 0.0000
+  NEGATIVE CONTROL OK unmirrored Leg_L_Wing (E+L pair) at the R station: _E ICP p99 0.0000 max 0.0007 -> pass (axisymmetric E); _L ICP p99 1.2016 max 1.4684 -> FAIL -> leg FAIL
+MIRROR PASS Leg_R_Body_E |dV| 0.000004 (<=.001) mirror axis y ICP p99 0.00001 max 0.00001 (<=.005) residual shift 0.0000
+MIRROR PASS Leg_R_Body_L |dV| 0.000020 (<=.001) mirror axis y ICP p99 0.00001 max 0.00001 (<=.005) residual shift 0.0000
+  NEGATIVE CONTROL OK unmirrored Leg_L_Body (E+L pair) at the R station: _E ICP p99 0.0000 max 0.0008 -> pass (axisymmetric E); _L ICP p99 0.6078 max 1.0257 -> FAIL -> leg FAIL
+MIRROR25 PASS | controls OK
+-- weld
+[p4] Leg_L_Wing: PLACEMENT PASS |tE-tL| 0.0014 (<=.005) tE [-0.0007, 0.0003] tL [-0.0, 0.0015] first course E 0.2 L 0.2
+[p4] Leg_L_Wing: WELD PASS over 20 shared courses | overlap PASS 1.000 of 531 stations in [.02,.10] (>=.95) q0/5/50/95/100 [0.0378, 0.0408, 0.0628, 0.0727, 0.0784] missing 0 | excess PASS [] | connect PASS [] | axial PASS first L 2.6 E top 2.48 backed 0.955 (>=.90) double [] | exterior PASS worst 0.0043 (<=.03) n 10
+[p4] Leg_L_Body: PLACEMENT PASS |tE-tL| 0.0021 (<=.005) tE [-0.0006, -0.0] tL [0.0, 0.002] first course E 0.2 L 0.2
+[p4] Leg_L_Body: WELD PASS over 20 shared courses | overlap PASS 1.000 of 531 stations in [.02,.10] (>=.95) q0/5/50/95/100 [0.0392, 0.0408, 0.0626, 0.0729, 0.0776] missing 0 | excess PASS [] | connect PASS [] | axial PASS first L 2.6 E top 2.48 backed 0.940 (>=.90) double [] | exterior PASS worst 0.0041 (<=.03) n 10
+[p4] Leg_R_Body: PLACEMENT PASS |tE-tL| 0.0016 (<=.005) tE [0.0, 0.0003] tL [-0.0, 0.0019] first course E 0.2 L 0.2
+[p4] Leg_R_Body: WELD PASS over 20 shared courses | overlap PASS 1.000 of 531 stations in [.02,.10] (>=.95) q0/5/50/95/100 [0.0378, 0.0418, 0.0624, 0.0748, 0.0776] missing 0 | excess PASS [] | connect PASS [] | axial PASS first L 2.6 E top 2.48 backed 0.972 (>=.90) double [] | exterior PASS worst 0.0045 (<=.03) n 10
+[p4] Leg_R_Wing: PLACEMENT PASS |tE-tL| 0.0020 (<=.005) tE [0.0001, 0.0001] tL [0.002, -0.0] first course E 0.2 L 0.2
+[p4] Leg_R_Wing: WELD PASS over 20 shared courses | overlap PASS 1.000 of 531 stations in [.02,.10] (>=.95) q0/5/50/95/100 [0.0329, 0.0376, 0.0631, 0.0767, 0.0798] missing 0 | excess PASS [] | connect PASS [] | axial PASS first L 2.6 E top 2.48 backed 0.948 (>=.90) double [] | exterior PASS worst 0.0134 (<=.03) n 10
+[p4 E+.10x (placement control)] Leg_L_Wing: PLACEMENT FAIL |tE-tL| 0.0977 (<=.005) tE [0.0977, 0.0014] tL [-0.0, 0.0015] first course E 0.2 L 0.2
+[p4 E+.10x (placement control)] Leg_L_Wing: WELD FAIL over 20 shared courses | overlap FAIL 0.881 of 531 stations in [.02,.10] (>=.95) q0/5/50/95/100 [-0.1111, -0.0686, 0.0576, 0.087, 0.0898] missing 0 | excess PASS [] | connect PASS [] | axial PASS first L 2.6 E top 2.48 backed 0.905 (>=.90) double [] | exterior PASS worst 0.0115 (<=.03) n 10
+[p4 E+.10x (placement control)] Leg_L_Body: PLACEMENT FAIL |tE-tL| 0.0986 (<=.005) tE [0.0986, -0.0] tL [0.0, 0.002] first course E 0.2 L 0.2
+[p4 E+.10x (placement control)] Leg_L_Body: WELD FAIL over 20 shared courses | overlap FAIL 0.895 of 531 stations in [.02,.10] (>=.95) q0/5/50/95/100 [-0.111, -0.0682, 0.0542, 0.085, 0.0897] missing 0 | excess PASS [] | connect PASS [] | axial FAIL first L 2.6 E top 2.48 backed 0.880 (>=.90) double [] | exterior PASS worst 0.0122 (<=.03) n 10
+[p4 E+.10x (placement control)] Leg_R_Body: PLACEMENT FAIL |tE-tL| 0.0992 (<=.005) tE [0.0992, 0.0008] tL [-0.0, 0.0019] first course E 0.2 L 0.2
+[p4 E+.10x (placement control)] Leg_R_Body: WELD FAIL over 20 shared courses | overlap FAIL 0.879 of 531 stations in [.02,.10] (>=.95) q0/5/50/95/100 [-0.1102, -0.0677, 0.0579, 0.0814, 0.0864] missing 0 | excess PASS [] | connect PASS [] | axial PASS first L 2.6 E top 2.48 backed 0.911 (>=.90) double [] | exterior PASS worst 0.0101 (<=.03) n 10
+[p4 E+.10x (placement control)] Leg_R_Wing: PLACEMENT FAIL |tE-tL| 0.0970 (<=.005) tE [0.0991, -0.0001] tL [0.002, -0.0] first course E 0.2 L 0.2
+[p4 E+.10x (placement control)] Leg_R_Wing: WELD FAIL over 20 shared courses | overlap FAIL 0.000 of 531 stations in [.02,.10] (>=.95) q0/5/50/95/100 [-0.0669, -0.0623, -0.0365, -0.0224, -0.0192] missing 0 | excess PASS [] | connect FAIL [(2.0, [2], [1, 1]), (2.12, [2], [1, 1])] | axial FAIL first L 2.6 E top 2.48 backed 0.432 (>=.90) double [] | exterior PASS worst 0.0211 (<=.03) n 10
+NEGATIVE CONTROL OK placement: E shifted .10 -> |tE-tL| [0.0977, 0.0986, 0.0992, 0.097] > .005 FAIL
+WELD25 PASS /Volumes/BigMac_Ext/antares_tmp/c25-kit/kit-run2/p4
+-- gen25
+Leg_L_Wing: 12.x INSIDE PASS widths 0.3588..0.4122 (.395-.465) variable 0.0000 (pilot 7 0.0000 +.02) quantiles vs pilot 7 max 0.0000 over 5 courses (<=.01) unmatched courses []
+  12.x OUTSIDE PASS variable 0.7485 >= .5 x C21 0.4219 (Arachne)
+  NEGATIVE CONTROL OK pilot 7 (Classic leg) OUTSIDE variable 0.0000 < .5 x C21 -> FAIL; pilot 4 (Arachne eye) INSIDE widths 0.3658..0.5053 variable 0.8366 quantiles 0.0931 -> FAIL
+Leg_L_Body: 12.x INSIDE PASS widths 0.3588..0.4122 (.395-.465) variable 0.0000 (pilot 7 0.0000 +.02) quantiles vs pilot 7 max 0.0000 over 5 courses (<=.01) unmatched courses []
+  12.x OUTSIDE PASS variable 0.7792 >= .5 x C21 0.4294 (Arachne)
+  NEGATIVE CONTROL OK pilot 7 (Classic leg) OUTSIDE variable 0.0000 < .5 x C21 -> FAIL; pilot 4 (Arachne eye) INSIDE widths 0.3658..0.5026 variable 0.8343 quantiles 0.0904 -> FAIL
+Leg_R_Body: 12.x INSIDE PASS widths 0.3588..0.4122 (.395-.465) variable 0.0000 (pilot 7 0.0000 +.02) quantiles vs pilot 7 max 0.0000 over 5 courses (<=.01) unmatched courses []
+  12.x OUTSIDE PASS variable 0.7797 >= .5 x C21 0.4330 (Arachne)
+  NEGATIVE CONTROL OK pilot 7 (Classic leg) OUTSIDE variable 0.0000 < .5 x C21 -> FAIL; pilot 4 (Arachne eye) INSIDE widths 0.3658..0.5026 variable 0.8343 quantiles 0.0904 -> FAIL
+Leg_R_Wing: 12.x INSIDE PASS widths 0.3588..0.4122 (.395-.465) variable 0.0000 (pilot 7 0.0000 +.02) quantiles vs pilot 7 max 0.0000 over 5 courses (<=.01) unmatched courses []
+  12.x OUTSIDE PASS variable 0.7629 >= .5 x C21 0.4308 (Arachne)
+  NEGATIVE CONTROL OK pilot 7 (Classic leg) OUTSIDE variable 0.0000 < .5 x C21 -> FAIL; pilot 4 (Arachne eye) INSIDE widths 0.3658..0.5053 variable 0.8366 quantiles 0.0931 -> FAIL
+12.x GENERATOR HONOURED
+-- sup25
+25.14a CROSSING PASS samples 0 (== 0) {"Leg_L_Wing L-sup in E": {"roads": 132, "hits": 0, "courses": []}, "Leg_L_Wing E-sup in L": {"roads": 94, "hits": 0, "courses": []}, "Leg_L_Body L-sup in E": {"roads": 99, "hits": 0, "courses": []}, "Leg_L_Body E-sup in L": {"roads": 36, "hits": 0, "courses": []}, "Leg_R_Body L-sup in E": {"roads": 105, "hits": 0, "courses": []}, "Leg_R_Body E-sup in L": {"roads": 22, "hits": 0, "courses": []}, "Leg_R_Wing L-sup in E": {"roads": 147, "hits": 0, "courses": []}, "Leg_R_Wing E-sup in L": {"roads": 137, "hits": 0, "courses": []}}
+25.14a DOOR-FACE Leg_L_Wing PASS support contact 0.0000 mm^2 (<= C21 0.0000 x1.10 = 0.0000); down-facing door face 16.2631 mm^2 (of which on the bed 16.2631)
+  NEGATIVE CONTROL OK door face with a support pad under it: 16.2631 (> 0.0000) -> FAIL
+25.14a DOOR-FACE Leg_L_Body PASS support contact 0.0000 mm^2 (<= C21 0.0000 x1.10 = 0.0000); down-facing door face 4.2725 mm^2 (of which on the bed 3.0772)
+  NEGATIVE CONTROL OK door face with a support pad under it: 4.2725 (> 0.0000) -> FAIL
+25.14a DOOR-FACE Leg_R_Body PASS support contact 0.0000 mm^2 (<= C21 0.0000 x1.10 = 0.0000); down-facing door face 4.2725 mm^2 (of which on the bed 0.0000)
+  NEGATIVE CONTROL OK door face with a support pad under it: 4.2725 (> 0.0000) -> FAIL
+25.14a DOOR-FACE Leg_R_Wing PASS support contact 0.0000 mm^2 (<= C21 0.0000 x1.10 = 0.0000); down-facing door face 16.2631 mm^2 (of which on the bed 0.0000)
+  NEGATIVE CONTROL OK door face with a support pad under it: 16.2631 (> 0.0000) -> FAIL
+SUPPORT GATES PASS
+-- leg25
+ROW Leg_L_Wing Link {'z': 2.0, 'area': 0.7332, 'cover': 0.9458, 'D': 0, 'wall': 9.0, 'straddle': False}
+ROW Leg_L_Wing Link {'z': 2.12, 'area': 0.9043, 'cover': 0.9433, 'D': 0, 'wall': 9.0, 'straddle': True}
+ROW Leg_L_Wing Link {'z': 2.24, 'area': 0.9043, 'cover': 0.9433, 'D': 0, 'wall': 9.0, 'straddle': True}
+ROW Leg_L_Wing Link {'z': 2.36, 'area': 0.9043, 'cover': 0.9578, 'D': 0, 'wall': 9.0, 'straddle': True}
+ROW Leg_L_Wing Link {'z': 2.48, 'area': 0.7663, 'cover': 0.9732, 'D': 0, 'wall': 9.0, 'straddle': False}
+Leg_L_Wing: G3 PASS wall 0.4739 (>=.450) ovality 0.0225 (<=.038) face 0.0113 (<=.030) depth 0.72 (>=.630) floor past tip 0.17 (>=.080) floor_top 1.76 open_top 2.48 first-course ovality 0.0195 courses 6 eye 5
+  G6 PASS G6-class starts 27 unbacked [] min (0.2302, 1.88, 11847, (np.float64(107.671), np.float64(132.469)), 'G6-eye/bore/frustum') (>=.030); G7-class starts 97 unbacked 5 [(0.0, 1.28, 7195, (np.float64(108.426), np.float64(123.658)), 'G7-support', 0.0), (0.0, 1.52, 8996, (np.float64(107.862), np.float64(128.413)), 'G7-support', 0.0), (0.0, 1.64, 10095, (np.float64(107.92), np.float64(130.623)), 'G7-support', 0.0), (0.0, 1.88, 11891, (np.float64(108.136), np.float64(131.395)), 'G7-support', 0.0)]; void (0, None) (<=.050) step (0.12961940614084289, 1.88, 219.5, 0.7796342138184111) (<=.135) support touching 0 []
+  G7 FAIL floating 12 peel 3 beads, unreleased 0, max shift 0.120 (<=.36); chord min (0.0, 'Torque link lower arm', (2.0, (np.float64(108.578), np.float64(132.093)))) (>=.450); foot {'z': 0.2, 'cover_section': 0.8452, 'cover_column': 0.9552, 'axis_on_bed': True, 'cover_section_ex_column': 0.8433}
+  NEGATIVE CONTROL OK frustum step with the over-travel course eroded .07: step 0.1851 at 2.0 (> .135) -> FAIL
+  G6-relief PASS [(1.64, 1, 0.0701, 0.4587), (1.76, 1, 0.1905, 0.4595), (1.88, 1, 0.3503, 0.4172)] (one ring, width >= .40)
+  G7-core(e) FAIL Oleo2 cov 0.9914 D 0.1647 wall 0.4507 FAIL; Gland3 cov 0.7719 D 0 wall 0.5329 FAIL; Keyedoleo0 cov 0.9777 D 0.1533 wall 0.4145 FAIL; Seatingshoulder1 cov 0.9504 D 0.1533 wall 0.4145 FAIL; Dragbrace4 cov 0.9874 D 0.1301 wall 0.4372 FAIL; Sidebrace5 cov 0.9798 D 0.0731 wall 0.441 FAIL; Sidebracerod6 cov 0.9667 D 0.06 wall 0.441 FAIL; Link cov 0.9433 D 0 wall 9.0 ok
+  G7-parity PASS starts 5 vs C21 4 (+1), floating 0 (<= C21 2; within R1.2 []), release 0.12 unreleased 0 (<=.36); Oleo2 cov 0.9914/0.9352 D 0.1647/0.2017; Gland3 cov 0.7719/0.614 D 0/0; Keyedoleo0 cov 0.9777/0.9797 D 0.1533/0.1367; Seatingshoulder1 cov 0.9504/0.9617 D 0.1533/0.1367; Dragbrace4 cov 0.9874/0.9286 D 0.1301/0.1399; Sidebrace5 cov 0.9798/0.9911 D 0.0731/0.0738; Sidebracerod6 cov 0.9667/0.8944 D 0.06/0.0508; Link cov 0.9433/0.9801 D 0/0 why []
+  NEGATIVE CONTROL OK 12b floating piece at .6 from the pivot axis (count = C21 2) -> FAIL
+  NEGATIVE CONTROL OK G3 floor at -.275: depth 0.6 past tip 0.05 (fails .630/.080)
+ROW Leg_L_Body Link {'z': 2.0, 'area': 0.6364, 'cover': 0.9557, 'D': 0, 'wall': 9.0, 'straddle': False}
+ROW Leg_L_Body Link {'z': 2.12, 'area': 0.8076, 'cover': 0.9648, 'D': 0, 'wall': 9.0, 'straddle': True}
+ROW Leg_L_Body Link {'z': 2.24, 'area': 0.8076, 'cover': 0.9649, 'D': 0, 'wall': 9.0, 'straddle': True}
+ROW Leg_L_Body Link {'z': 2.36, 'area': 0.8076, 'cover': 0.9649, 'D': 0, 'wall': 9.0, 'straddle': True}
+ROW Leg_L_Body Link {'z': 2.48, 'area': 0.6807, 'cover': 0.9794, 'D': 0, 'wall': 9.0, 'straddle': False}
+Leg_L_Body: G3 PASS wall 0.4717 (>=.450) ovality 0.0227 (<=.038) face 0.0114 (<=.030) depth 0.72 (>=.630) floor past tip 0.17 (>=.080) floor_top 1.76 open_top 2.48 first-course ovality 0.0201 courses 6 eye 5
+  G6 PASS G6-class starts 27 unbacked [] min (0.2389, 1.88, 11785, (np.float64(120.361), np.float64(131.252)), 'G6-eye/bore/frustum') (>=.030); G7-class starts 63 unbacked 4 [(0.0, 1.28, 7021, (np.float64(121.226), np.float64(126.317)), 'G7-support', 0.0), (0.0, 1.64, 9739, (np.float64(120.72), np.float64(129.349)), 'G7-support', 0.0), (0.0, 1.88, 11744, (np.float64(120.936), np.float64(129.972)), 'G7-support', 0.0), (0.0, 2.0, 12823, (np.float64(121.809), np.float64(130.071)), 'G7-support', 0.0)]; void (0, None) (<=.050) step (0.12944856856615894, 1.76, 153.75, 0.6578663714063164) (<=.135) support touching 0 []
+  G7 FAIL floating 3 peel 0 beads, unreleased 0, max shift 0.000 (<=.36); chord min (0.0, 'Key', (1.28, (np.float64(120.935), np.float64(121.156)))) (>=.450); foot {'z': 0.2, 'cover_section': 0.9791, 'cover_column': 0.9544, 'axis_on_bed': True, 'cover_section_ex_column': 0.9809}
+  NEGATIVE CONTROL OK frustum step with the over-travel course eroded .07: step 0.1846 at 2.0 (> .135) -> FAIL
+  G6-relief PASS [(1.64, 1, 0.0702, 0.4581), (1.76, 1, 0.1905, 0.4596), (1.88, 1, 0.3504, 0.4169)] (one ring, width >= .40)
+  G7-core(e) FAIL Oleo2 cov 0.9766 D 0.1644 wall 0.4506 FAIL; Gland3 cov 0.7713 D 0 wall 0.5329 FAIL; Keyedoleo0 cov 0.9858 D 0.1179 wall 0.4119 FAIL; Seatingshoulder1 cov 0.9347 D 0.1179 wall 0.4119 FAIL; Dragbrace4 cov 0.9766 D 0.1001 wall 0.46 ok; Sidebrace5 cov 0.9762 D 0.0627 wall 0.4486 FAIL; Sidebracerod6 cov 0.9305 D 0.0972 wall 0.4486 FAIL; Link cov 0.9557 D 0 wall 9.0 ok
+  G7-parity PASS starts 4 vs C21 4 (+1), floating 0 (<= C21 0; within R1.2 []), release 0.0 unreleased 0 (<=.36); Oleo2 cov 0.9766/0.9407 D 0.1644/0.1346; Gland3 cov 0.7713/0.5683 D 0/0; Keyedoleo0 cov 0.9858/0.9867 D 0.1179/0.1167; Seatingshoulder1 cov 0.9347/0.9665 D 0.1179/0.1167; Dragbrace4 cov 0.9766/0.9854 D 0.1001/0.0835; Sidebrace5 cov 0.9762/0.9753 D 0.0627/0.0637; Sidebracerod6 cov 0.9305/0.943 D 0.0972/0.0802; Link cov 0.9557/0.9764 D 0/0.0539 why []
+  NEGATIVE CONTROL OK 12b floating piece at .6 from the pivot axis (count = C21 0) -> FAIL
+  NEGATIVE CONTROL OK G3 floor at -.275: depth 0.6 past tip 0.05 (fails .630/.080)
+ROW Leg_R_Body Link {'z': 2.0, 'area': 0.6364, 'cover': 0.9344, 'D': 0, 'wall': 9.0, 'straddle': False}
+ROW Leg_R_Body Link {'z': 2.12, 'area': 0.8076, 'cover': 0.9622, 'D': 0, 'wall': 9.0, 'straddle': True}
+ROW Leg_R_Body Link {'z': 2.24, 'area': 0.8076, 'cover': 0.9621, 'D': 0, 'wall': 9.0, 'straddle': True}
+ROW Leg_R_Body Link {'z': 2.48, 'area': 0.6807, 'cover': 0.9776, 'D': 0, 'wall': 9.0, 'straddle': False}
+Leg_R_Body: G3 PASS wall 0.4741 (>=.450) ovality 0.0230 (<=.038) face 0.0112 (<=.030) depth 0.72 (>=.630) floor past tip 0.17 (>=.080) floor_top 1.76 open_top 2.48 first-course ovality 0.0203 courses 6 eye 5
+  G6 PASS G6-class starts 27 unbacked [] min (0.24, 1.88, 11572, (np.float64(134.487), np.float64(131.586)), 'G6-eye/bore/frustum') (>=.030); G7-class starts 62 unbacked 3 [(0.0, 1.64, 9523, (np.float64(134.85), np.float64(129.349)), 'G7-support', 0.0), (0.0, 1.88, 11514, (np.float64(135.066), np.float64(129.972)), 'G7-support', 0.0), (0.0, 2.0, 12550, (np.float64(134.192), np.float64(130.059)), 'G7-support', 0.0)]; void (0, None) (<=.050) step (0.12811980684832563, 1.52, 124.0, 0.4154588672226354) (<=.135) support touching 0 []
+  G7 FAIL floating 2 peel 0 beads, unreleased 0, max shift 0.000 (<=.36); chord min (0.0, 'Drag brace', (1.88, (np.float64(134.135), np.float64(135.743)))) (>=.450); foot {'z': 0.2, 'cover_section': 0.9792, 'cover_column': 0.9554, 'axis_on_bed': True}
+  NEGATIVE CONTROL OK frustum step with the over-travel course eroded .07: step 0.1855 at 2.0 (> .135) -> FAIL
+  G6-relief PASS [(1.64, 1, 0.0699, 0.4585), (1.76, 1, 0.1903, 0.4599), (1.88, 1, 0.3504, 0.4169)] (one ring, width >= .40)
+  G7-core(e) FAIL Oleo2 cov 0.9814 D 0.1669 wall 0.4506 FAIL; Gland3 cov 0.7713 D 0 wall 0.5317 FAIL; Keyedoleo0 cov 0.9858 D 0.1187 wall 0.4062 FAIL; Seatingshoulder1 cov 0.9641 D 0.1187 wall 0.4062 FAIL; Dragbrace4 cov 0.9777 D 0.0912 wall 0.4179 FAIL; Sidebrace5 cov 0.9762 D 0.0627 wall 0.4485 FAIL; Sidebracerod6 cov 0.9303 D 0.0973 wall 0.4485 FAIL; Link cov 0.9344 D 0 wall 9.0 ok
+  G7-parity PASS starts 3 vs C21 3 (+1), floating 0 (<= C21 0; within R1.2 []), release 0.0 unreleased 0 (<=.36); Oleo2 cov 0.9814/0.9463 D 0.1669/0.1346; Gland3 cov 0.7713/0.5332 D 0/0; Keyedoleo0 cov 0.9858/0.9864 D 0.1187/0.1167; Seatingshoulder1 cov 0.9641/0.9653 D 0.1187/0.1167; Dragbrace4 cov 0.9777/0.9848 D 0.0912/0.0836; Sidebrace5 cov 0.9762/0.9753 D 0.0627/0.0637; Sidebracerod6 cov 0.9303/0.9426 D 0.0973/0.0808; Link cov 0.9344/0.9762 D 0/0.0537 why []
+  NEGATIVE CONTROL OK 12b floating piece at .6 from the pivot axis (count = C21 0) -> FAIL
+  NEGATIVE CONTROL OK G3 floor at -.275: depth 0.6 past tip 0.05 (fails .630/.080)
+ROW Leg_R_Wing Link {'z': 2.0, 'area': 0.7332, 'cover': 0.9304, 'D': 0, 'wall': 9.0, 'straddle': False}
+ROW Leg_R_Wing Link {'z': 2.12, 'area': 0.9043, 'cover': 0.9441, 'D': 0, 'wall': 9.0, 'straddle': True}
+ROW Leg_R_Wing Link {'z': 2.24, 'area': 0.9043, 'cover': 0.9451, 'D': 0, 'wall': 9.0, 'straddle': True}
+ROW Leg_R_Wing Link {'z': 2.36, 'area': 0.9043, 'cover': 0.9441, 'D': 0, 'wall': 9.0, 'straddle': True}
+ROW Leg_R_Wing Link {'z': 2.48, 'area': 0.7663, 'cover': 0.9683, 'D': 0, 'wall': 9.0, 'straddle': False}
+Leg_R_Wing: G3 PASS wall 0.4727 (>=.450) ovality 0.0222 (<=.038) face 0.0113 (<=.030) depth 0.72 (>=.630) floor past tip 0.17 (>=.080) floor_top 1.76 open_top 2.48 first-course ovality 0.0194 courses 6 eye 5
+  G6 PASS G6-class starts 27 unbacked [] min (0.2395, 1.88, 11136, (np.float64(153.377), np.float64(129.504)), 'G6-eye/bore/frustum') (>=.030); G7-class starts 97 unbacked 2 [(0.0, 1.88, 11286, (np.float64(151.97), np.float64(129.135)), 'G7-support', 0.0), (0.0, 2.0, 12367, (np.float64(152.415), np.float64(130.026)), 'G7-support', 0.0)]; void (0, None) (<=.050) step (0.12865849754403869, 1.52, 124.49999999999999, 0.4157212039350841) (<=.135) support touching 0 []
+  G7 FAIL floating 8 peel 3 beads, unreleased 0, max shift 0.120 (<=.36); chord min (0.0, 'Drag brace', (1.88, (np.float64(152.762), np.float64(137.107)))) (>=.450); foot {'z': 0.2, 'cover_section': 0.8452, 'cover_column': 0.9548, 'axis_on_bed': True}
+  NEGATIVE CONTROL OK frustum step with the over-travel course eroded .07: step 0.1813 at 2.0 (> .135) -> FAIL
+  G6-relief PASS [(1.64, 1, 0.07, 0.4582), (1.76, 1, 0.1903, 0.4597), (1.88, 1, 0.3504, 0.4171)] (one ring, width >= .40)
+  G7-core(e) FAIL Oleo2 cov 0.9902 D 0.167 wall 0.4486 FAIL; Gland3 cov 0.7719 D 0 wall 0.5317 FAIL; Keyedoleo0 cov 0.9783 D 0.1199 wall 0.4145 FAIL; Seatingshoulder1 cov 0.9662 D 0.1199 wall 0.4145 FAIL; Dragbrace4 cov 0.9851 D 0.1486 wall 0.4473 FAIL; Sidebrace5 cov 0.9883 D 0 wall 0.4381 FAIL; Sidebracerod6 cov 0.9537 D 0.0641 wall 0.4381 FAIL; Link cov 0.9304 D 0 wall 9.0 ok
+  G7-parity PASS starts 2 vs C21 4 (+1), floating 0 (<= C21 1; within R1.2 []), release 0.12 unreleased 0 (<=.36); Oleo2 cov 0.9902/0.9336 D 0.167/0.2029; Gland3 cov 0.7719/0.5555 D 0/0; Keyedoleo0 cov 0.9783/0.9802 D 0.1199/0.1106; Seatingshoulder1 cov 0.9662/0.9643 D 0.1199/0.1106; Dragbrace4 cov 0.9851/0.9235 D 0.1486/0.1939; Sidebrace5 cov 0.9883/0.9917 D 0/0.0738; Sidebracerod6 cov 0.9537/0.8916 D 0.0641/0.1753; Link cov 0.9304/0.9801 D 0/0 why []
+  NEGATIVE CONTROL OK 12b floating piece at .6 from the pivot axis (count = C21 1) -> FAIL
+  NEGATIVE CONTROL OK G3 floor at -.275: depth 0.6 past tip 0.05 (fails .630/.080)
+NEGATIVE CONTROL OK G3 Run283 eye ovality 0.044671 (> .038)
+LEG GATES FAIL
+-- p5g8
+G8 PASS P5 truck roads identical to Run333 for 24/24 objects (Run333 22.3/24.2 inherited: starts min .0926322, voids [], spans 120 bad 0, slivers 0, corners .024687, peg core .732841 oval .006267, faces .023889)
+NEGATIVE CONTROL OK G8 Run323 (starts .025519) vs Run333 on the same A/E trucks: 8/16 objects differ -> FAIL (e.g. Gear_Wing_A_Pin {'n': 8509, 'ref': 8571, 'extra': 539, 'missing': 601})
+NEGATIVE CONTROL OK G8 letter swap B->C: 4/4 C trucks differ -> FAIL (e.g. ('Gear_Wing_C_Pin', {'n': 8566, 'ref': 8572, 'extra': 436, 'missing': 442}))
+BINDING run2 Leg_L_Wing: G3 PASS G6 PASS G6-relief PASS G6-overtravel PASS G7-parity PASS
+BINDING run2 Leg_L_Body: G3 PASS G6 PASS G6-relief PASS G6-overtravel PASS G7-parity PASS
+BINDING run2 Leg_R_Body: G3 PASS G6 PASS G6-relief PASS G6-overtravel PASS G7-parity PASS
+BINDING run2 Leg_R_Wing: G3 PASS G6 PASS G6-relief PASS G6-overtravel PASS G7-parity PASS
+
+======== KIT COST GATE (both runs, agreement, controls) ========
+  P1: 38201 s (10h36m41s) 147.44 g transitions 248 (<= 281) PASS sha 9c4848735268614a1224cbae4d2f7f7c855818f3292a2563f72bf34d5a7d4b24
+  P2: 15412 s (4h16m52s) 57.62 g transitions 113 (<= 141) PASS sha 9c4848735268614a1224cbae4d2f7f7c855818f3292a2563f72bf34d5a7d4b24
+  P3: 3495 s (0h58m15s) 13.28 g transitions 0 (<= 0) PASS sha 9c4848735268614a1224cbae4d2f7f7c855818f3292a2563f72bf34d5a7d4b24
+  P4: 625 s (0h10m25s) 0.19 g transitions 0 (<= 0) PASS sha 72003c72511c620bdee8799b61a80df6071340b1ae1da7b94c4a3940703abe25
+  P5: 1028 s (0h17m08s) 0.72 g transitions 0 (<= 0) PASS sha 90dc27aa24229b4a16bc15d74510c2e6d432766a9ef42888ab97c11dfe59396b
+  KIT 58761 s (16h19m21s) 219.25 g (<= 17h45m00s / 251.05 g) PASS
+  P1-P3 = C21 objects minus main gears: groups ['Gear_L_Body', 'Gear_L_Wing', 'Gear_R_Body', 'Gear_R_Wing'] removed, layout identical True, source stl = C21 True, C21 stl/geometry/slice.py = git 2bd6acd and clean True -> PASS
+  P1: 38199 s (10h36m39s) 147.44 g transitions 248 (<= 281) PASS sha c7d92177ffabb2241cb2687a3ee225331debf77e13bc91cf8e6b21e5b7b822d9
+  P2: 15413 s (4h16m53s) 57.62 g transitions 113 (<= 141) PASS sha c7d92177ffabb2241cb2687a3ee225331debf77e13bc91cf8e6b21e5b7b822d9
+  P3: 3495 s (0h58m15s) 13.28 g transitions 0 (<= 0) PASS sha c7d92177ffabb2241cb2687a3ee225331debf77e13bc91cf8e6b21e5b7b822d9
+  P4: 625 s (0h10m25s) 0.19 g transitions 0 (<= 0) PASS sha 7f669889e564c3668405c4c136aa6c176df721be1e4d3075e34231b897525f62
+  P5: 1028 s (0h17m08s) 0.72 g transitions 0 (<= 0) PASS sha 2001e99a9c06a3de58057302e16d7ca1f0238a9d4e01da3f9773c45d01c108b9
+  KIT 58760 s (16h19m20s) 219.25 g (<= 17h45m00s / 251.05 g) PASS
+  P1-P3 = C21 objects minus main gears: groups ['Gear_L_Body', 'Gear_L_Wing', 'Gear_R_Body', 'Gear_R_Wing'] removed, layout identical True, source stl = C21 True, C21 stl/geometry/slice.py = git 2bd6acd and clean True -> PASS
+KIT RUN kit-run1 PASS
+KIT RUN kit-run2 PASS
+KIT AGREE PASS time 58761 vs 58760 s, mass 219.25 vs 219.25 g (within 1%)
+  NEGATIVE CONTROL OK P1 G-code scored at the P4 cap: 248 transitions > 0 -> FAIL
+  NEGATIVE CONTROL OK agreement with run time +1.5% (58761 vs 59642 s) -> FAIL
+KITGATE25 PASS
+
+======== P4 G-code identity run1 vs run2: plate_1.gcode identical (sha prefix c78279a6edea508d both, header times stripped) ========
+======== §25.18–§25.20: FINAL KIT RUN 3 (P4 with E-object xy_hole_compensation −.002 = +.008 radius; P5 frozen) ========
+---- kit-run3 leg25
+§25.13 weld plate: G7 parity on L outside R 1.05 ; floating per object support stream
+Leg_L_Wing: G3 PASS wall 0.4655 (>=.450) ovality 0.0225 (<=.038) face 0.0092 (<=.030) depth 0.72 (>=.630) floor past tip 0.17 (>=.080) floor_top 1.76 open_top 2.48 first-course ovality 0.0205 courses 6 eye 5
+  G6 PASS G6-class starts 27 unbacked [] min (0.2302, 1.88, 11969, (np.float64(107.671), np.float64(132.469)), 'G6-eye/bore/frustum') (>=.030); G7-class starts 97 unbacked 5 [(0.0, 1.28, 7292, (np.float64(108.426), np.float64(123.658)), 'G7-support', 0.0), (0.0, 1.52, 9101, (np.float64(107.862), np.float64(128.413)), 'G7-support', 0.0), (0.0, 1.64, 10200, (np.float64(107.92), np.float64(130.623)), 'G7-support', 0.0), (0.0, 1.88, 12013, (np.float64(108.136), np.float64(131.395)), 'G7-support', 0.0)]; void (0, None) (<=.050) step (0.12961940614084289, 1.88, 219.5, 0.7796342138184111) (<=.135) support touching 0 []
+  G7 FAIL floating 13 peel 3 beads, unreleased 0, max shift 0.120 (<=.36); chord min (0.0, 'Torque link lower arm', (2.0, (np.float64(108.578), np.float64(132.093)))) (>=.450); foot {'z': 0.2, 'cover_section': 0.8452, 'cover_column': 0.9552, 'axis_on_bed': True, 'cover_section_ex_column': 0.8433}
+  NEGATIVE CONTROL OK frustum step with the over-travel course eroded .07: step 0.1899 at 2.0 (> .135) -> FAIL
+  G6-relief PASS [(1.64, 1, 0.0781, 0.4508), (1.76, 1, 0.1985, 0.4515), (1.88, 1, 0.3592, 0.4083)] (one ring, width >= .40)
+  G7-core(e) FAIL Oleo2 cov 0.9914 D 0.1647 wall 0.4507 FAIL; Gland3 cov 0.7719 D 0 wall 0.5329 FAIL; Keyedoleo0 cov 0.9777 D 0.1533 wall 0.4145 FAIL; Seatingshoulder1 cov 0.9504 D 0.1533 wall 0.4145 FAIL; Dragbrace4 cov 0.9874 D 0.1301 wall 0.4372 FAIL; Sidebrace5 cov 0.9798 D 0.0731 wall 0.441 FAIL; Sidebracerod6 cov 0.9667 D 0.06 wall 0.441 FAIL; Link cov 0.9433 D 0 wall 9.0 ok
+  G7-parity PASS starts 5 vs C21 4 (+1), floating 0 (<= C21 2; within R1.2 []), release 0.12 unreleased 0 (<=.36); Oleo2 cov 0.9914/0.9352 D 0.1647/0.2017; Gland3 cov 0.7719/0.614 D 0/0; Keyedoleo0 cov 0.9777/0.9797 D 0.1533/0.1367; Seatingshoulder1 cov 0.9504/0.9617 D 0.1533/0.1367; Dragbrace4 cov 0.9874/0.9286 D 0.1301/0.1399; Sidebrace5 cov 0.9798/0.9911 D 0.0731/0.0738; Sidebracerod6 cov 0.9667/0.8944 D 0.06/0.0508; Link cov 0.9433/0.9801 D 0/0 why []
+  NEGATIVE CONTROL OK 12b floating piece at .6 from the pivot axis (count = C21 2) -> FAIL
+  NEGATIVE CONTROL OK G3 floor at -.275: depth 0.6 past tip 0.05 (fails .630/.080)
+Leg_L_Body: G3 PASS wall 0.4639 (>=.450) ovality 0.0227 (<=.038) face 0.0090 (<=.030) depth 0.72 (>=.630) floor past tip 0.17 (>=.080) floor_top 1.76 open_top 2.48 first-course ovality 0.0208 courses 6 eye 5
+  G6 PASS G6-class starts 27 unbacked [] min (0.2389, 1.88, 11907, (np.float64(120.361), np.float64(131.252)), 'G6-eye/bore/frustum') (>=.030); G7-class starts 63 unbacked 4 [(0.0, 1.28, 7118, (np.float64(121.226), np.float64(126.317)), 'G7-support', 0.0), (0.0, 1.64, 9844, (np.float64(120.72), np.float64(129.349)), 'G7-support', 0.0), (0.0, 1.88, 11849, (np.float64(120.936), np.float64(129.972)), 'G7-support', 0.0), (0.0, 2.0, 12930, (np.float64(121.809), np.float64(130.071)), 'G7-support', 0.0)]; void (0, None) (<=.050) step (0.12944856856615894, 1.76, 153.75, 0.6578663714063164) (<=.135) support touching 0 []
+  G7 FAIL floating 12 peel 0 beads, unreleased 0, max shift 0.000 (<=.36); chord min (0.0, 'Key', (1.28, (np.float64(120.935), np.float64(121.156)))) (>=.450); foot {'z': 0.2, 'cover_section': 0.9791, 'cover_column': 0.9544, 'axis_on_bed': True, 'cover_section_ex_column': 0.9809}
+  NEGATIVE CONTROL OK frustum step with the over-travel course eroded .07: step 0.1895 at 2.0 (> .135) -> FAIL
+  G6-relief PASS [(1.64, 1, 0.0781, 0.4501), (1.76, 1, 0.1984, 0.4517), (1.88, 1, 0.359, 0.4083)] (one ring, width >= .40)
+  G7-core(e) FAIL Oleo2 cov 0.9766 D 0.1644 wall 0.4506 FAIL; Gland3 cov 0.7713 D 0 wall 0.5329 FAIL; Keyedoleo0 cov 0.9858 D 0.1179 wall 0.4119 FAIL; Seatingshoulder1 cov 0.9347 D 0.1179 wall 0.4119 FAIL; Dragbrace4 cov 0.9766 D 0.1001 wall 0.46 ok; Sidebrace5 cov 0.9762 D 0.0627 wall 0.4486 FAIL; Sidebracerod6 cov 0.9305 D 0.0972 wall 0.4486 FAIL; Link cov 0.9557 D 0 wall 9.0 ok
+  G7-parity PASS starts 4 vs C21 4 (+1), floating 0 (<= C21 0; within R1.2 []), release 0.0 unreleased 0 (<=.36); Oleo2 cov 0.9766/0.9407 D 0.1644/0.1346; Gland3 cov 0.7713/0.5683 D 0/0; Keyedoleo0 cov 0.9858/0.9867 D 0.1179/0.1167; Seatingshoulder1 cov 0.9347/0.9665 D 0.1179/0.1167; Dragbrace4 cov 0.9766/0.9854 D 0.1001/0.0835; Sidebrace5 cov 0.9762/0.9753 D 0.0627/0.0637; Sidebracerod6 cov 0.9305/0.943 D 0.0972/0.0802; Link cov 0.9557/0.9764 D 0/0.0539 why []
+  NEGATIVE CONTROL OK 12b floating piece at .6 from the pivot axis (count = C21 0) -> FAIL
+  NEGATIVE CONTROL OK G3 floor at -.275: depth 0.6 past tip 0.05 (fails .630/.080)
+Leg_R_Body: G3 PASS wall 0.4659 (>=.450) ovality 0.0241 (<=.038) face 0.0090 (<=.030) depth 0.72 (>=.630) floor past tip 0.17 (>=.080) floor_top 1.76 open_top 2.48 first-course ovality 0.0209 courses 6 eye 5
+  G6 PASS G6-class starts 27 unbacked [] min (0.24, 1.88, 11677, (np.float64(134.487), np.float64(131.586)), 'G6-eye/bore/frustum') (>=.030); G7-class starts 62 unbacked 3 [(0.0, 1.64, 9628, (np.float64(134.85), np.float64(129.349)), 'G7-support', 0.0), (0.0, 1.88, 11619, (np.float64(135.066), np.float64(129.972)), 'G7-support', 0.0), (0.0, 2.0, 12657, (np.float64(134.192), np.float64(130.059)), 'G7-support', 0.0)]; void (0, None) (<=.050) step (0.12811980684832563, 1.52, 124.0, 0.4154588672226354) (<=.135) support touching 0 []
+  G7 FAIL floating 2 peel 0 beads, unreleased 0, max shift 0.000 (<=.36); chord min (0.0, 'Drag brace', (1.88, (np.float64(134.135), np.float64(135.743)))) (>=.450); foot {'z': 0.2, 'cover_section': 0.9792, 'cover_column': 0.9554, 'axis_on_bed': True}
+  NEGATIVE CONTROL OK frustum step with the over-travel course eroded .07: step 0.1903 at 2.0 (> .135) -> FAIL
+  G6-relief PASS [(1.64, 1, 0.0781, 0.4503), (1.76, 1, 0.1985, 0.4517), (1.88, 1, 0.359, 0.4082)] (one ring, width >= .40)
+  G7-core(e) FAIL Oleo2 cov 0.9814 D 0.1669 wall 0.4506 FAIL; Gland3 cov 0.7713 D 0 wall 0.5317 FAIL; Keyedoleo0 cov 0.9858 D 0.1187 wall 0.4062 FAIL; Seatingshoulder1 cov 0.9641 D 0.1187 wall 0.4062 FAIL; Dragbrace4 cov 0.9777 D 0.0912 wall 0.4179 FAIL; Sidebrace5 cov 0.9762 D 0.0627 wall 0.4485 FAIL; Sidebracerod6 cov 0.9303 D 0.0973 wall 0.4485 FAIL; Link cov 0.9344 D 0 wall 9.0 ok
+  G7-parity PASS starts 3 vs C21 3 (+1), floating 0 (<= C21 0; within R1.2 []), release 0.0 unreleased 0 (<=.36); Oleo2 cov 0.9814/0.9463 D 0.1669/0.1346; Gland3 cov 0.7713/0.5332 D 0/0; Keyedoleo0 cov 0.9858/0.9864 D 0.1187/0.1167; Seatingshoulder1 cov 0.9641/0.9653 D 0.1187/0.1167; Dragbrace4 cov 0.9777/0.9848 D 0.0912/0.0836; Sidebrace5 cov 0.9762/0.9753 D 0.0627/0.0637; Sidebracerod6 cov 0.9303/0.9426 D 0.0973/0.0808; Link cov 0.9344/0.9762 D 0/0.0537 why []
+  NEGATIVE CONTROL OK 12b floating piece at .6 from the pivot axis (count = C21 0) -> FAIL
+  NEGATIVE CONTROL OK G3 floor at -.275: depth 0.6 past tip 0.05 (fails .630/.080)
+Leg_R_Wing: G3 PASS wall 0.4660 (>=.450) ovality 0.0226 (<=.038) face 0.0089 (<=.030) depth 0.72 (>=.630) floor past tip 0.17 (>=.080) floor_top 1.76 open_top 2.48 first-course ovality 0.0199 courses 6 eye 5
+  G6 PASS G6-class starts 27 unbacked [] min (0.2395, 1.88, 11241, (np.float64(153.377), np.float64(129.504)), 'G6-eye/bore/frustum') (>=.030); G7-class starts 97 unbacked 2 [(0.0, 1.88, 11391, (np.float64(151.97), np.float64(129.135)), 'G7-support', 0.0), (0.0, 2.0, 12474, (np.float64(152.415), np.float64(130.026)), 'G7-support', 0.0)]; void (0, None) (<=.050) step (0.12865849754403869, 1.52, 124.49999999999999, 0.4157212039350841) (<=.135) support touching 0 []
+  G7 FAIL floating 8 peel 3 beads, unreleased 0, max shift 0.120 (<=.36); chord min (0.0, 'Drag brace', (1.88, (np.float64(152.762), np.float64(137.107)))) (>=.450); foot {'z': 0.2, 'cover_section': 0.8452, 'cover_column': 0.9548, 'axis_on_bed': True}
+  NEGATIVE CONTROL OK frustum step with the over-travel course eroded .07: step 0.1851 at 2.0 (> .135) -> FAIL
+  G6-relief PASS [(1.64, 1, 0.0783, 0.4499), (1.76, 1, 0.1983, 0.4517), (1.88, 1, 0.3589, 0.4086)] (one ring, width >= .40)
+  G7-core(e) FAIL Oleo2 cov 0.9902 D 0.167 wall 0.4486 FAIL; Gland3 cov 0.7719 D 0 wall 0.5317 FAIL; Keyedoleo0 cov 0.9783 D 0.1199 wall 0.4145 FAIL; Seatingshoulder1 cov 0.9662 D 0.1199 wall 0.4145 FAIL; Dragbrace4 cov 0.9851 D 0.1486 wall 0.4473 FAIL; Sidebrace5 cov 0.9883 D 0 wall 0.4381 FAIL; Sidebracerod6 cov 0.9537 D 0.0641 wall 0.4381 FAIL; Link cov 0.9304 D 0 wall 9.0 ok
+  G7-parity PASS starts 2 vs C21 4 (+1), floating 0 (<= C21 1; within R1.2 []), release 0.12 unreleased 0 (<=.36); Oleo2 cov 0.9902/0.9336 D 0.167/0.2029; Gland3 cov 0.7719/0.5555 D 0/0; Keyedoleo0 cov 0.9783/0.9802 D 0.1199/0.1106; Seatingshoulder1 cov 0.9662/0.9643 D 0.1199/0.1106; Dragbrace4 cov 0.9851/0.9235 D 0.1486/0.1939; Sidebrace5 cov 0.9883/0.9917 D 0/0.0738; Sidebracerod6 cov 0.9537/0.8916 D 0.0641/0.1753; Link cov 0.9304/0.9801 D 0/0 why []
+  NEGATIVE CONTROL OK 12b floating piece at .6 from the pivot axis (count = C21 1) -> FAIL
+  NEGATIVE CONTROL OK G3 floor at -.275: depth 0.6 past tip 0.05 (fails .630/.080)
+NEGATIVE CONTROL OK G3 Run283 eye ovality 0.044671 (> .038)
+LEG GATES FAIL
+---- kit-run3 mirror
+MIRROR PASS Leg_R_Wing_E |dV| 0.000004 (<=.001) mirror axis x ICP p99 0.00001 max 0.00001 (<=.005) residual shift 0.0000
+MIRROR PASS Leg_R_Wing_L |dV| 0.000017 (<=.001) mirror axis x ICP p99 0.00001 max 0.00001 (<=.005) residual shift 0.0000
+  NEGATIVE CONTROL OK unmirrored Leg_L_Wing (E+L pair) at the R station: _E ICP p99 0.0000 max 0.0007 -> pass (axisymmetric E); _L ICP p99 1.2016 max 1.4684 -> FAIL -> leg FAIL
+MIRROR PASS Leg_R_Body_E |dV| 0.000004 (<=.001) mirror axis y ICP p99 0.00001 max 0.00001 (<=.005) residual shift 0.0000
+MIRROR PASS Leg_R_Body_L |dV| 0.000020 (<=.001) mirror axis y ICP p99 0.00001 max 0.00001 (<=.005) residual shift 0.0000
+  NEGATIVE CONTROL OK unmirrored Leg_L_Body (E+L pair) at the R station: _E ICP p99 0.0000 max 0.0008 -> pass (axisymmetric E); _L ICP p99 0.6078 max 1.0257 -> FAIL -> leg FAIL
+MIRROR25 PASS | controls OK
+---- kit-run3 weld
+[p4] Leg_L_Wing: PLACEMENT PASS |tE-tL| 0.0016 (<=.005) tE [-0.0003, -0.0] tL [-0.0, 0.0015] first course E 0.2 L 0.2
+[p4] Leg_L_Wing: WELD PASS over 20 shared courses | overlap PASS 0.996 of 531 stations in [.02,.10] (>=.95) q0/5/50/95/100 [-0.0271, 0.0408, 0.0635, 0.0762, 0.0784] missing 0 | excess PASS [] | connect PASS [] | axial PASS first L 2.6 E top 2.48 backed 0.971 (>=.90) double [] | exterior PASS worst 0.0037 (<=.03) n 10
+[p4] Leg_L_Body: PLACEMENT PASS |tE-tL| 0.0020 (<=.005) tE [-0.0, 0.0] tL [0.0, 0.002] first course E 0.2 L 0.2
+[p4] Leg_L_Body: WELD PASS over 20 shared courses | overlap PASS 0.998 of 531 stations in [.02,.10] (>=.95) q0/5/50/95/100 [-0.0276, 0.0418, 0.0635, 0.0751, 0.0776] missing 0 | excess PASS [] | connect PASS [] | axial PASS first L 2.6 E top 2.48 backed 0.971 (>=.90) double [] | exterior PASS worst 0.0034 (<=.03) n 10
+[p4] Leg_R_Body: PLACEMENT PASS |tE-tL| 0.0018 (<=.005) tE [0.0, 0.0001] tL [-0.0, 0.0019] first course E 0.2 L 0.2
+[p4] Leg_R_Body: WELD PASS over 20 shared courses | overlap PASS 1.000 of 531 stations in [.02,.10] (>=.95) q0/5/50/95/100 [0.0391, 0.0418, 0.0624, 0.074, 0.0775] missing 0 | excess PASS [] | connect PASS [] | axial PASS first L 2.6 E top 2.48 backed 0.969 (>=.90) double [] | exterior PASS worst 0.004 (<=.03) n 10
+[p4] Leg_R_Wing: PLACEMENT PASS |tE-tL| 0.0020 (<=.005) tE [0.0001, 0.0] tL [0.002, -0.0] first course E 0.2 L 0.2
+[p4] Leg_R_Wing: WELD PASS over 20 shared courses | overlap PASS 1.000 of 531 stations in [.02,.10] (>=.95) q0/5/50/95/100 [0.0392, 0.0415, 0.0632, 0.0767, 0.0805] missing 0 | excess PASS [] | connect PASS [] | axial PASS first L 2.6 E top 2.48 backed 0.947 (>=.90) double [] | exterior PASS worst 0.0135 (<=.03) n 10
+[p4 E+.10x (placement control)] Leg_L_Wing: PLACEMENT FAIL |tE-tL| 0.0979 (<=.005) tE [0.0979, 0.0001] tL [-0.0, 0.0015] first course E 0.2 L 0.2
+[p4 E+.10x (placement control)] Leg_L_Wing: WELD FAIL over 20 shared courses | overlap FAIL 0.881 of 531 stations in [.02,.10] (>=.95) q0/5/50/95/100 [-0.1109, -0.0685, 0.058, 0.0864, 0.0901] missing 0 | excess PASS [] | connect PASS [] | axial PASS first L 2.6 E top 2.48 backed 0.908 (>=.90) double [] | exterior PASS worst 0.0106 (<=.03) n 10
+[p4 E+.10x (placement control)] Leg_L_Body: PLACEMENT FAIL |tE-tL| 0.0992 (<=.005) tE [0.0992, -0.0] tL [0.0, 0.002] first course E 0.2 L 0.2
+[p4 E+.10x (placement control)] Leg_L_Body: WELD FAIL over 20 shared courses | overlap FAIL 0.896 of 531 stations in [.02,.10] (>=.95) q0/5/50/95/100 [-0.1105, -0.0679, 0.0579, 0.0814, 0.0892] missing 0 | excess PASS [] | connect PASS [] | axial PASS first L 2.6 E top 2.48 backed 0.910 (>=.90) double [] | exterior PASS worst 0.0086 (<=.03) n 10
+[p4 E+.10x (placement control)] Leg_R_Body: PLACEMENT FAIL |tE-tL| 0.0992 (<=.005) tE [0.0992, 0.0002] tL [-0.0, 0.0019] first course E 0.2 L 0.2
+[p4 E+.10x (placement control)] Leg_R_Body: WELD FAIL over 20 shared courses | overlap FAIL 0.896 of 531 stations in [.02,.10] (>=.95) q0/5/50/95/100 [-0.1103, -0.0678, 0.0579, 0.0824, 0.0867] missing 0 | excess PASS [] | connect PASS [] | axial PASS first L 2.6 E top 2.48 backed 0.909 (>=.90) double [] | exterior PASS worst 0.0153 (<=.03) n 10
+[p4 E+.10x (placement control)] Leg_R_Wing: PLACEMENT FAIL |tE-tL| 0.0974 (<=.005) tE [0.0994, 0.0002] tL [0.002, -0.0] first course E 0.2 L 0.2
+[p4 E+.10x (placement control)] Leg_R_Wing: WELD FAIL over 20 shared courses | overlap FAIL 0.000 of 531 stations in [.02,.10] (>=.95) q0/5/50/95/100 [-0.0607, -0.0583, -0.0365, -0.022, -0.0185] missing 0 | excess PASS [] | connect FAIL [(2.0, [2], [1, 1]), (2.12, [2], [1, 1])] | axial FAIL first L 2.6 E top 2.48 backed 0.430 (>=.90) double [] | exterior PASS worst 0.0212 (<=.03) n 10
+NEGATIVE CONTROL OK placement: E shifted .10 -> |tE-tL| [0.0979, 0.0992, 0.0992, 0.0974] > .005 FAIL
+WELD25 PASS /Volumes/BigMac_Ext/antares_tmp/c25-kit/kit-run3/p4
+---- kit-run3 gen25
+Leg_L_Wing: 12.x INSIDE PASS widths 0.3588..0.4122 (.395-.465) variable 0.0000 (pilot 7 0.0000 +.02) quantiles vs pilot 7 max 0.0000 over 5 courses (<=.01) unmatched courses []
+  12.x OUTSIDE PASS variable 0.7485 >= .5 x C21 0.4219 (Arachne)
+  NEGATIVE CONTROL OK pilot 7 (Classic leg) OUTSIDE variable 0.0000 < .5 x C21 -> FAIL; pilot 4 (Arachne eye) INSIDE widths 0.3658..0.5053 variable 0.8366 quantiles 0.0931 -> FAIL
+Leg_L_Body: 12.x INSIDE PASS widths 0.3588..0.4122 (.395-.465) variable 0.0000 (pilot 7 0.0000 +.02) quantiles vs pilot 7 max 0.0000 over 5 courses (<=.01) unmatched courses []
+  12.x OUTSIDE PASS variable 0.7792 >= .5 x C21 0.4294 (Arachne)
+  NEGATIVE CONTROL OK pilot 7 (Classic leg) OUTSIDE variable 0.0000 < .5 x C21 -> FAIL; pilot 4 (Arachne eye) INSIDE widths 0.3658..0.5026 variable 0.8343 quantiles 0.0904 -> FAIL
+Leg_R_Body: 12.x INSIDE PASS widths 0.3588..0.4122 (.395-.465) variable 0.0000 (pilot 7 0.0000 +.02) quantiles vs pilot 7 max 0.0000 over 5 courses (<=.01) unmatched courses []
+  12.x OUTSIDE PASS variable 0.7797 >= .5 x C21 0.4330 (Arachne)
+  NEGATIVE CONTROL OK pilot 7 (Classic leg) OUTSIDE variable 0.0000 < .5 x C21 -> FAIL; pilot 4 (Arachne eye) INSIDE widths 0.3658..0.5026 variable 0.8343 quantiles 0.0904 -> FAIL
+Leg_R_Wing: 12.x INSIDE PASS widths 0.3588..0.4122 (.395-.465) variable 0.0000 (pilot 7 0.0000 +.02) quantiles vs pilot 7 max 0.0000 over 5 courses (<=.01) unmatched courses []
+  12.x OUTSIDE PASS variable 0.7629 >= .5 x C21 0.4308 (Arachne)
+  NEGATIVE CONTROL OK pilot 7 (Classic leg) OUTSIDE variable 0.0000 < .5 x C21 -> FAIL; pilot 4 (Arachne eye) INSIDE widths 0.3658..0.5053 variable 0.8366 quantiles 0.0931 -> FAIL
+---- kit-run3 sup25
+25.14a CROSSING PASS samples 0 (== 0) {"Leg_L_Wing L-sup in E": {"roads": 132, "hits": 0, "courses": []}, "Leg_L_Wing E-sup in L": {"roads": 86, "hits": 0, "courses": []}, "Leg_L_Body L-sup in E": {"roads": 99, "hits": 0, "courses": []}, "Leg_L_Body E-sup in L": {"roads": 81, "hits": 0, "courses": []}, "Leg_R_Body L-sup in E": {"roads": 105, "hits": 0, "courses": []}, "Leg_R_Body E-sup in L": {"roads": 34, "hits": 0, "courses": []}, "Leg_R_Wing L-sup in E": {"roads": 147, "hits": 0, "courses": []}, "Leg_R_Wing E-sup in L": {"roads": 134, "hits": 0, "courses": []}}
+25.14a DOOR-FACE Leg_L_Wing PASS support contact 0.0000 mm^2 (<= C21 0.0000 x1.10 = 0.0000); down-facing door face 16.2631 mm^2 (of which on the bed 16.2631)
+  NEGATIVE CONTROL OK door face with a support pad under it: 16.2631 (> 0.0000) -> FAIL
+25.14a DOOR-FACE Leg_L_Body PASS support contact 0.0000 mm^2 (<= C21 0.0000 x1.10 = 0.0000); down-facing door face 4.2725 mm^2 (of which on the bed 3.0772)
+  NEGATIVE CONTROL OK door face with a support pad under it: 4.2725 (> 0.0000) -> FAIL
+25.14a DOOR-FACE Leg_R_Body PASS support contact 0.0000 mm^2 (<= C21 0.0000 x1.10 = 0.0000); down-facing door face 4.2725 mm^2 (of which on the bed 0.0000)
+  NEGATIVE CONTROL OK door face with a support pad under it: 4.2725 (> 0.0000) -> FAIL
+25.14a DOOR-FACE Leg_R_Wing PASS support contact 0.0000 mm^2 (<= C21 0.0000 x1.10 = 0.0000); down-facing door face 16.2631 mm^2 (of which on the bed 0.0000)
+  NEGATIVE CONTROL OK door face with a support pad under it: 16.2631 (> 0.0000) -> FAIL
+SUPPORT GATES PASS
+---- V1 G4 fit (kit-run3)
+Leg_L_Wing: Dthru 0.773202 Run333 0.774302 diff -0.001099 (<=.003 True) B +0.016425 C +0.001803 D -0.016024 centre±.006 True mono True span True -> PASS
+Leg_L_Body: Dthru 0.773088 Run333 0.773730 diff -0.000642 (<=.003 True) B +0.016311 C +0.001689 D -0.016138 centre±.006 True mono True span True -> PASS
+Leg_R_Wing: Dthru 0.773021 Run333 0.774791 diff -0.001770 (<=.003 True) B +0.016243 C +0.001619 D -0.016206 centre±.006 True mono True span True -> PASS
+Leg_R_Body: Dthru 0.772937 Run333 0.773856 diff -0.000919 (<=.003 True) B +0.016160 C +0.001536 D -0.016289 centre±.006 True mono True span True -> PASS
+G4-FIT25 PASS all 12 pairs
+ctl-current Leg_L_Wing: Dthru 0.757442 Run333 0.774302 diff -0.016859 (<=.003 False) B +0.000665 C -0.013957 D -0.031784 centre±.006 False mono True span True -> FAIL
+ctl-current Leg_L_Body: Dthru 0.757230 Run333 0.773730 diff -0.016500 (<=.003 False) B +0.000453 C -0.014169 D -0.031996 centre±.006 False mono True span True -> FAIL
+ctl-current Leg_R_Wing: Dthru 0.757395 Run333 0.774791 diff -0.017395 (<=.003 False) B +0.000618 C -0.014006 D -0.031831 centre±.006 False mono True span True -> FAIL
+ctl-current Leg_R_Body: Dthru 0.757545 Run333 0.773856 diff -0.016311 (<=.003 False) B +0.000768 C -0.013856 D -0.031681 centre±.006 False mono True span True -> FAIL
+NEGATIVE CONTROL OK G4 current kit bore -> FAIL
+NEGATIVE CONTROL OK G4 swapped letters B<->D -> FAIL
+NEGATIVE CONTROL OK G4 all loose (every letter = B peg) -> FAIL
+---- V2 G5 motion suite (kit-run3 G-code bore; §25.19 window −10..+5 ≥ .070, +10 logged > 0)
+G5 Leg_L_Wing B: delta +0.01642 press 0.104 (>=.100) descent -10:0.072 -5:0.097 +0:0.104 +5:0.095 +10:0.062 (-10..+5 >=.070 per §25.19; +10 logged, >0) tilt B 0.074 (>=.068) A1 lb 0.0718 (min 0.0735 at 47.5 deg) A2 0.0731 (>=.050) -> PASS
+G5 Leg_L_Wing C: delta +0.00180 press 0.103 (>=.100) descent -10:0.073 -5:0.097 +0:0.103 +5:0.096 +10:0.060 (-10..+5 >=.070 per §25.19; +10 logged, >0) tilt C 0.124 (>=.050) A1 lb 0.0718 (min 0.0735 at 47.5 deg) A2 0.0735 (>=.050) -> PASS
+G5 Leg_L_Wing D: delta -0.01602 press 0.102 (>=.100) descent -10:0.071 -5:0.096 +0:0.102 +5:0.095 +10:0.064 (-10..+5 >=.070 per §25.19; +10 logged, >0) tilt D 0.130 (>=.050) A1 lb 0.0718 (min 0.0735 at 47.5 deg) A2 0.0735 (>=.050) -> PASS
+NEGATIVE CONTROL OK G5 Leg_L_Wing brief seed pedestal press -0.445 (<.100 -> FAIL)
+NEGATIVE CONTROL OK G5 Leg_L_Wing top R.867 descent -10 0.046 +10 0.046 (<.070 -> FAIL)
+G5 Leg_L_Body B: delta +0.01631 press 0.102 (>=.100) descent -10:0.072 -5:0.096 +0:0.102 +5:0.096 +10:0.044 (-10..+5 >=.070 per §25.19; +10 logged, >0) tilt B 0.074 (>=.068) A1 lb 0.1284 (min 0.1300 at 0.0 deg) A2 0.0742 (>=.050) -> PASS
+G5 Leg_L_Body C: delta +0.00169 press 0.103 (>=.100) descent -10:0.071 -5:0.097 +0:0.103 +5:0.097 +10:0.047 (-10..+5 >=.070 per §25.19; +10 logged, >0) tilt C 0.124 (>=.050) A1 lb 0.1284 (min 0.1300 at 0.0 deg) A2 0.1242 (>=.050) -> PASS
+G5 Leg_L_Body D: delta -0.01614 press 0.103 (>=.100) descent -10:0.071 -5:0.096 +0:0.103 +5:0.097 +10:0.043 (-10..+5 >=.070 per §25.19; +10 logged, >0) tilt D 0.130 (>=.050) A1 lb 0.1284 (min 0.1300 at 0.0 deg) A2 0.1300 (>=.050) -> PASS
+NEGATIVE CONTROL OK G5 Leg_L_Body brief seed pedestal press -0.445 (<.100 -> FAIL)
+NEGATIVE CONTROL OK G5 Leg_L_Body top R.867 descent -10 0.046 +10 0.046 (<.070 -> FAIL)
+G5 Leg_R_Wing B: delta +0.01624 press 0.103 (>=.100) descent -10:0.072 -5:0.095 +0:0.103 +5:0.096 +10:0.061 (-10..+5 >=.070 per §25.19; +10 logged, >0) tilt B 0.074 (>=.068) A1 lb 0.0718 (min 0.0735 at 47.5 deg) A2 0.0731 (>=.050) -> PASS
+G5 Leg_R_Wing C: delta +0.00162 press 0.104 (>=.100) descent -10:0.071 -5:0.095 +0:0.103 +5:0.096 +10:0.063 (-10..+5 >=.070 per §25.19; +10 logged, >0) tilt C 0.124 (>=.050) A1 lb 0.0718 (min 0.0735 at 47.5 deg) A2 0.0735 (>=.050) -> PASS
+G5 Leg_R_Wing D: delta -0.01621 press 0.103 (>=.100) descent -10:0.071 -5:0.096 +0:0.103 +5:0.095 +10:0.063 (-10..+5 >=.070 per §25.19; +10 logged, >0) tilt D 0.130 (>=.050) A1 lb 0.0718 (min 0.0735 at 47.5 deg) A2 0.0735 (>=.050) -> PASS
+NEGATIVE CONTROL OK G5 Leg_R_Wing brief seed pedestal press -0.445 (<.100 -> FAIL)
+NEGATIVE CONTROL OK G5 Leg_R_Wing top R.867 descent -10 0.046 +10 0.046 (<.070 -> FAIL)
+G5 Leg_R_Body B: delta +0.01616 press 0.103 (>=.100) descent -10:0.072 -5:0.097 +0:0.103 +5:0.095 +10:0.045 (-10..+5 >=.070 per §25.19; +10 logged, >0) tilt B 0.075 (>=.068) A1 lb 0.1284 (min 0.1300 at 0.0 deg) A2 0.0747 (>=.050) -> PASS
+G5 Leg_R_Body C: delta +0.00154 press 0.105 (>=.100) descent -10:0.072 -5:0.096 +0:0.105 +5:0.096 +10:0.044 (-10..+5 >=.070 per §25.19; +10 logged, >0) tilt C 0.125 (>=.050) A1 lb 0.1284 (min 0.1300 at 0.0 deg) A2 0.1248 (>=.050) -> PASS
+G5 Leg_R_Body D: delta -0.01629 press 0.103 (>=.100) descent -10:0.073 -5:0.095 +0:0.103 +5:0.095 +10:0.044 (-10..+5 >=.070 per §25.19; +10 logged, >0) tilt D 0.130 (>=.050) A1 lb 0.1284 (min 0.1300 at 0.0 deg) A2 0.1300 (>=.050) -> PASS
+NEGATIVE CONTROL OK G5 Leg_R_Body brief seed pedestal press -0.445 (<.100 -> FAIL)
+NEGATIVE CONTROL OK G5 Leg_R_Body top R.867 descent -10 0.046 +10 0.046 (<.070 -> FAIL)
+G5-MOTION25 PASS all 12 pairs, controls OK
+---- P5 G8 (kit-run3 re-slice vs Run333; delivered P5 = frozen kit-run1 file)
+G8 PASS P5 truck roads identical to Run333 for 24/24 objects (Run333 22.3/24.2 inherited: starts min .0926322, voids [], spans 120 bad 0, slivers 0, corners .024687, peg core .732841 oval .006267, faces .023889)
+NEGATIVE CONTROL OK G8 Run323 (starts .025519) vs Run333 on the same A/E trucks: 8/16 objects differ -> FAIL (e.g. Gear_Wing_A_Pin {'n': 8509, 'ref': 8571, 'extra': 539, 'missing': 601})
+NEGATIVE CONTROL OK G8 letter swap B->C: 4/4 C trucks differ -> FAIL (e.g. ('Gear_Wing_C_Pin', {'n': 8566, 'ref': 8572, 'extra': 436, 'missing': 442}))
+---- V3 G9 restated (§25.20 concession caps, swept stand parity)
+NEGATIVE CONTROL OK G9 Gear_L_Wing silhouette front truck omitted: loss 21.9949 (> cap 2.53 -> FAIL)
+G9 Gear_L_Wing silhouette front: gain 0.171742 (<= 0.19) loss 2.300148 (<= concession cap 2.53) C21 44.6901 kit 42.5617 -> PASS
+NEGATIVE CONTROL OK G9 Gear_L_Wing silhouette side truck omitted: loss 15.2165 (> cap 0.91 -> FAIL)
+G9 Gear_L_Wing silhouette side: gain 1.262808 (<= 1.39) loss 0.830729 (<= concession cap 0.91) C21 47.4024 kit 47.8345 -> PASS
+G9 Gear_L_Wing tyre low kit -2.024784 C21 -2.143176 delta +0.118392 (<= +0.13) -> PASS
+G9 Gear_L_Wing key seat: first contact kit -0.0000 vs C21 -0.0000 (|d| 0.0000 <= .05) at [[88.47, -16.787, 10.278], [88.47, -16.787, 10.278]] -> PASS
+NEGATIVE CONTROL OK G9 Gear_L_Wing wrong-hand leg (Leg_R_Wing) at this station: contact at -0.2119 (d -0.2119) pts [[86.55, -13.412, 9.787], [90.25, -13.412, 9.787]] -> FAIL
+G9 Gear_L_Wing stand: static 12.4178 (>= 1.0) swept min 12.0409 at 0.0 deg (>= 1.0); C21 unit 12.4628 -> PASS
+NEGATIVE CONTROL OK G9 Gear_L_Body silhouette front truck omitted: loss 11.3097 (> cap 0.79 -> FAIL)
+G9 Gear_L_Body silhouette front: gain 0.260974 (<= 0.29) loss 0.714159 (<= concession cap 0.79) C21 26.9483 kit 26.4951 -> PASS
+NEGATIVE CONTROL OK G9 Gear_L_Body silhouette side truck omitted: loss 17.7478 (> cap 1.67 -> FAIL)
+G9 Gear_L_Body silhouette side: gain 0.527734 (<= 0.58) loss 1.520181 (<= concession cap 1.67) C21 34.5163 kit 33.5238 -> PASS
+G9 Gear_L_Body tyre low kit -0.826086 C21 -0.876168 delta +0.050082 (<= +0.06) -> PASS
+G9 Gear_L_Body key seat: first contact kit -0.0000 vs C21 -0.0000 (|d| 0.0000 <= .05) at [[97.17, -6.655, 6.213], [97.17, -6.655, 6.213]] -> PASS
+NEGATIVE CONTROL OK G9 Gear_L_Body wrong-hand leg (Leg_R_Body) at this station: contact at -0.2854 (d -0.2854) pts [[97.68, -3.43, 5.565], [97.68, -3.43, 5.565]] -> FAIL
+G9 Gear_L_Body stand: static 1.0968 (>= 1.0) swept min 1.0963 at 9.5 deg (>= 1.0); C21 unit 1.0978 -> PASS
+G9 Gear_R_Wing silhouette front: gain 0.171742 (<= 0.19) loss 2.300147 (<= concession cap 2.53) C21 44.6901 kit 42.5617 -> PASS
+G9 Gear_R_Wing silhouette side: gain 1.262809 (<= 1.39) loss 0.830729 (<= concession cap 0.91) C21 47.4024 kit 47.8345 -> PASS
+G9 Gear_R_Wing tyre low kit -2.024784 C21 -2.143176 delta +0.118392 (<= +0.13) -> PASS
+G9 Gear_R_Wing key seat: first contact kit -0.0000 vs C21 -0.0000 (|d| 0.0000 <= .05) at [[88.47, 14.347, 10.278], [88.47, 14.347, 10.278]] -> PASS
+NEGATIVE CONTROL OK G9 Gear_R_Wing wrong-hand leg (Leg_L_Wing) at this station: contact at -0.2119 (d -0.2119) pts [[86.55, 13.412, 9.787], [90.25, 13.412, 9.787]] -> FAIL
+G9 Gear_R_Wing stand: static 12.4178 (>= 1.0) swept min 12.0409 at 0.0 deg (>= 1.0); C21 unit 12.4628 -> PASS
+G9 Gear_R_Body silhouette front: gain 0.261007 (<= 0.29) loss 0.714178 (<= concession cap 0.79) C21 26.9483 kit 26.4951 -> PASS
+G9 Gear_R_Body silhouette side: gain 0.527774 (<= 0.58) loss 1.520180 (<= concession cap 1.67) C21 34.5162 kit 33.5238 -> PASS
+G9 Gear_R_Body tyre low kit -0.826086 C21 -0.876168 delta +0.050082 (<= +0.06) -> PASS
+G9 Gear_R_Body key seat: first contact kit -0.0000 vs C21 -0.0000 (|d| 0.0000 <= .05) at [[97.17, 4.215, 6.213], [97.17, 4.215, 6.213]] -> PASS
+NEGATIVE CONTROL OK G9 Gear_R_Body wrong-hand leg (Leg_L_Body) at this station: contact at -0.2854 (d -0.2854) pts [[97.68, 3.43, 5.565], [97.68, 3.43, 5.565]] -> FAIL
+G9 Gear_R_Body stand: static 1.0968 (>= 1.0) swept min 1.0963 at 9.5 deg (>= 1.0); C21 unit 1.0978 -> PASS
+G9 stand swept parity: kit min 1.0963 (Gear_L_Body) >= max(1.0, C21 min 1.0978 (Gear_L_Body) - .005 = 1.0928) -> PASS
+NEGATIVE CONTROL OK G9 stand offset 1.3 toward Gear_L_Body: static 0.0000 (< 1.0 -> FAIL)
+G9-25 PASS all units, controls OK
+---- §25.20(1) Body side loss split and drag-brace presence
+BRACE25 Body_side loss 1.5202; Dragbrace4 shadow 1.1102 inside kit silhouette 1.1102
+   1.2342 Gear_L_Body_1_Porcelain -> nearest kit Gland3
+   0.1472 Gear_L_Body_5_Blue black -> nearest kit TRUCK(47/9)
+   0.1388 Gear_L_Body_4_Blue black -> nearest kit TRUCK(47/9)
+BRACE25 Body_front loss 0.7142; Dragbrace4 shadow 1.1322 inside kit silhouette 1.1322
+   0.3472 Gear_L_Body_1_Porcelain -> nearest kit Gland3
+   0.1655 Gear_L_Body_3_Alloy -> nearest kit TRUCK(47/9)
+   0.1273 Gear_L_Body_5_Blue black -> nearest kit TRUCK(47/9)
+   0.0742 Gear_L_Body_4_Blue black -> nearest kit TRUCK(47/9)
+BRACE25 Body_presence Dragbrace4 in kit leg 1.0 worst out 0.0
+BRACE25 Wing_side loss 0.8307; Dragbrace4 shadow 3.6048 inside kit silhouette 3.6048
+   0.4676 Gear_L_Wing_5_Blue black -> nearest kit TRUCK(47/9)
+   0.2163 Gear_L_Wing_3_Alloy -> nearest kit Link
+   0.1469 Gear_L_Wing_1_Porcelain -> nearest kit Oleo2
+BRACE25 Wing_front loss 2.3001; Dragbrace4 shadow 3.6292 inside kit silhouette 3.6292
+   1.4654 Gear_L_Wing_1_Porcelain -> nearest kit Dragbrace4
+   0.3639 Gear_L_Wing_3_Alloy -> nearest kit TRUCK(47/9)
+   0.2059 Gear_L_Wing_5_Blue black -> nearest kit TRUCK(47/9)
+   0.1458 Gear_L_Wing_4_Blue black -> nearest kit TRUCK(47/9)
+   0.1190 Gear_L_Wing_1_Porcelain -> nearest kit Doorweb7
+BRACE25 Wing_presence Dragbrace4 in kit leg 1.0 worst out 0.0
+BRACE25 Body side 1.2342 C21 piece = Tilt positioner (C21 build.py ellipse_rod truck lo (x-1.96, zp+.45) -> leg (x-.60, 4.50)); fitted axis (-.56,-.34,3.41)->(-1.54,-.21,.57) pivot-local, kit sd up to -.85, run262 source up to .77 away. Drag brace present: NOT a defect.
+---- KIT COST GATE (kit-run3 vs kit-run2)
+  P1: 38201 s (10h36m41s) 147.44 g transitions 248 (<= 281) PASS sha c5ea7eae2bc1a2c5d1d594d687a0b250493b7ef585d8d3bfd44b565fba4e7ad5
+  P2: 15412 s (4h16m52s) 57.62 g transitions 113 (<= 141) PASS sha c5ea7eae2bc1a2c5d1d594d687a0b250493b7ef585d8d3bfd44b565fba4e7ad5
+  P3: 3495 s (0h58m15s) 13.28 g transitions 0 (<= 0) PASS sha c5ea7eae2bc1a2c5d1d594d687a0b250493b7ef585d8d3bfd44b565fba4e7ad5
+  P4: 625 s (0h10m25s) 0.19 g transitions 0 (<= 0) PASS sha ab0acb284eee8045bad001282cdb02d99d4097fb5edd94c97e964f7d5636f4d0
+  P5: 1028 s (0h17m08s) 0.72 g transitions 0 (<= 0) PASS sha 9ef307037925cc9ca51ce47f052a8f5a299fc9748f9bc8254b7f48c5eec7638a
+  KIT 58761 s (16h19m21s) 219.25 g (<= 17h45m00s / 251.05 g) PASS
+  P1-P3 = C21 objects minus main gears: groups ['Gear_L_Body', 'Gear_L_Wing', 'Gear_R_Body', 'Gear_R_Wing'] removed, layout identical True, source stl = C21 True, C21 stl/geometry/slice.py = git 2bd6acd and clean True -> PASS
+  P1: 38199 s (10h36m39s) 147.44 g transitions 248 (<= 281) PASS sha c7d92177ffabb2241cb2687a3ee225331debf77e13bc91cf8e6b21e5b7b822d9
+  P2: 15413 s (4h16m53s) 57.62 g transitions 113 (<= 141) PASS sha c7d92177ffabb2241cb2687a3ee225331debf77e13bc91cf8e6b21e5b7b822d9
+  P3: 3495 s (0h58m15s) 13.28 g transitions 0 (<= 0) PASS sha c7d92177ffabb2241cb2687a3ee225331debf77e13bc91cf8e6b21e5b7b822d9
+  P4: 625 s (0h10m25s) 0.19 g transitions 0 (<= 0) PASS sha 7f669889e564c3668405c4c136aa6c176df721be1e4d3075e34231b897525f62
+  P5: 1028 s (0h17m08s) 0.72 g transitions 0 (<= 0) PASS sha 2001e99a9c06a3de58057302e16d7ca1f0238a9d4e01da3f9773c45d01c108b9
+  KIT 58760 s (16h19m20s) 219.25 g (<= 17h45m00s / 251.05 g) PASS
+  P1-P3 = C21 objects minus main gears: groups ['Gear_L_Body', 'Gear_L_Wing', 'Gear_R_Body', 'Gear_R_Wing'] removed, layout identical True, source stl = C21 True, C21 stl/geometry/slice.py = git 2bd6acd and clean True -> PASS
+KIT RUN kit-run3 PASS
+KIT RUN kit-run2 PASS
+KIT AGREE PASS time 58761 vs 58760 s, mass 219.25 vs 219.25 g (within 1%)
+  NEGATIVE CONTROL OK P1 G-code scored at the P4 cap: 248 transitions > 0 -> FAIL
+  NEGATIVE CONTROL OK agreement with run time +1.5% (58761 vs 59642 s) -> FAIL
+KITGATE25 PASS
+======== P4 G-code identity kit-run3 vs accepted V1 (ff680e7c…fc06): plate_1.gcode sha prefix e8a666b1d1857fd8 vs e8a666b1d1857fd8 (identical; 3MF differs only in model_settings.config object order) ========
