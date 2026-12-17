@@ -1598,3 +1598,37 @@ The shape critic and the defender validated it: ACCEPT WITH FIXES, no veto. The 
 ![c12 (left) and c13 (right): the front, fog lamps and intake in the lower dam](views/Closed-c13-chin-front.png)
 
 The study is now `Exterior-study.blend` sha256 `8b36df7e033ab5ca2e71c9a433f9d88ee11dab995bfb1bdd9ad1b72f972889fe`.
+
+## Step 32: round 18, candidate c14, the chin finished: soft roll, lip band, square end (likeness only)
+
+**Why.** The c13 validations (shape critic and defender, ACCEPT WITH FIXES) named:
+- a flat bright ledge under the bumper where the photo has a soft roll;
+- a chamfered tab at the dam's aft end;
+- the lip band's top edge 14–19 px from the photo;
+- front lower bumper self-intersections that had risen 107 → 445.
+
+**What changed.**
+- **C14-1, the roll:** convex R 0.40, then a straight run at 74.4° (the photo's 74.5°), then a concave R 0.40 into the dam, over z 11.2 → 9.7 design. The bright ledge is gone.
+- **C14-2, the lip band:** `lip_hi` 6.67 → 7.42 and the dam bottom 6.6 → 7.35, with the lip bottom fixed. The fog lamps (1.65 design tall) and the intake rise with the dam.
+- **C14-3, the aft end:** the kick-up is deleted, so the dam and lip end square at the arch.
+- **Lower bumper:** depth 2.0 → 1.5 with a 6 mm soft offset. Self-intersections fall 445 → 0.
+
+| Gate | c13 | c14 | Rule |
+|---|---|---|---|
+| Roll: min convex radius / max slope | 0.156 / 78.5° | **0.400 / 74.4°** | ≥ 0.36 / ≤ 76° |
+| Chin rows at photo-side, max / p95 | 0.209 / 0.203 | 0.391 / 0.349 | ≤ 0.50 / 0.40 |
+| Lip band boundary v | 1403–1405 | **1389** | photo 1386–1394 |
+| Aft end u, rows v1370–1425 | 514–526 | **545–549** | 550 ± 6 |
+| Fog lamp centre against the photo (absolute) | 0.727 / 0.809 | **0.260 / 0.343** | ± 0.40 |
+| Front lower bumper self-intersections | 445 | **0** | ≤ 54 / 53 |
+| Objects changed | — | 7, all in the roster | regression guard |
+
+The fog-lamp witness is now measured against the photo rather than against the rubbing strip. The strip is frozen 0.90 mm high (OPEN), so the old relative reading measured the strip, not the lamp. The lead's dispute ruling made the change on the condition that c13 must fail the new witness, which it does.
+
+**C14-4, the front indicator return (OPEN).** The leaning end passed the edge and slant gates: 478.3/485.3/491.8 px, slant 13.4. But wing self-intersections were 530/503 against the c12 caps of 499/466, and the foot of the end kinked. The root cause of the earlier empty surround and chin meshes is fixed, and an assert now fails the build if either mesh is empty. c15 locates the crossings at the port top and fixes them there.
+
+![c13 (left) and c14 (right): the chin in the side view, soft roll and square end](views/Closed-c14-chin-side.png)
+
+![c13 (left) and c14 (right): the front, lip band and fog lamps](views/Closed-c14-chin-front.png)
+
+The study is now `Exterior-study.blend` sha256 `25ed8505ac2041bd1adbb28235f4863ddf900aa11acc4f3953da023bfe476bfa`; `build.py` rebuilds it with all 412 object hashes equal.
