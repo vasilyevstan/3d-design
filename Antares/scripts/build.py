@@ -1,4 +1,5 @@
 """Private early-1990s sedan study. Blender 5.x; millimetres, nose at -X."""
+import bisect
 import json
 import math
 import os
@@ -60,7 +61,8 @@ def mat(name, rgb, metallic, roughness):
 MATS = {"green": mat("01 • Midnight pine satin", (.0056, .0185, .0116), .16, .37),
         "black": mat("02 • Graphite / rubber", (.023, .026, .03), .03, .62),
         "silver": mat("03 • Satin aluminium", (.49, .54, .58), .08, .45),   # c21 item 1: satin pigmented plastic, not a mirror
-        "red": mat("04 • Garnet lens", (.092, .007, .011), .09, .32)}
+        "red": mat("04 • Garnet lens", (.092, .007, .011), .09, .32),
+        "lens": mat("05 • Clear lamp lens", (.80, .82, .84), 0.0, .18)}   # c22 I1: headlamp lens faces only; they still print (and export) as silver
 MATS["red"].node_tree.nodes.get("Principled BSDF").inputs["Specular IOR Level"].default_value=.22
 # Render-only finish for black-PLA glazing (the slicer still takes these parts as "black").
 GLAZING = mat("02 • Graphite / glazing", (.004, .005, .006), 0, .18)
@@ -88,6 +90,12 @@ C20_I1, C20_I2, C20_I3 = 0, 0, 1   # I1 OPEN (G3 top 0.540, no-slot, G2s v1200 a
 C21_I3, C21_I4 = 1, 0   # I4 OPEN: bA fixed the front gaps (0.335) but the trim reads jagged in the close-up and the side u1220 got worse; c22
 C21_I3_ZLO = 10.0   # ruled F1: 9.5
 C21_I3_CAP = (74.80, 74.99)   # finished x: smooth cap knee / limit, so the cover stays ahead of the strip's 75.000 (bake length datum)
+# c22: I1 headlamp lens material (MATS "lens" on the lens slots; compare palette row "lens", emission 0.20), I2 cabin roster shown
+# with the 9 body-crossing objects trimmed clear, I3 A-pillar surround depth as one C2 field D(s) along the trim centre line
+# I2 is OPEN and reverted (0): bB (ruled planes + F1 on the bench back) passed G2 (-51.0 % / -67.9 %, 0 intersections), but the
+# ruled > 0.90 volume floor cannot hold (dispute below at C22_I2_DISPUTE) and the packet's welded topology flags Rear bench back multi 2
+# I3 is OPEN and reverted (0): G4/G4S passed (F2 foot seeds) but the close-ups show a mid-height jog in the trim and a sunken band on the pillar face
+C22_I1, C22_I2, C22_I3 = 1, 0, 0
 poses = {"bonnet": ((-33.5, 0, 27), 1, 53), "boot": ((BOOT_X, 0, 27.6), 1, -52)}
 for s, label in ((-1, "L"), (1, "R")):
     for x, name in ((XF, "front"), (XR, "rear")):
@@ -867,6 +875,80 @@ def c21_az(x,z): return c21_a(x)*ease((z-C21_ZS[1])/(C21_ZS[0]-C21_ZS[1]))
 if C21_I4:   # ruled self-checks: the seeds are met (x PK), and nothing moves at the header and belt/foot joins
     for _x,_p in C21_P: assert abs(c21_dyf(_x)-C21_PK*_p)<=.02,(_x,c21_dyf(_x))
     assert c21_dyf(-12.67)==0. and c21_dyf(-29.017)==0. and c21_dyf(-10.)==0. and c21_dyf(-31.)==0.
+# c22 I3 (defender D1): the same seeds as one C2 field D(s) along the trim centre line (finished mm, inboard, near side; the
+# fslab sign mirrors it). s = arc length down the line (x, zA(x)) from the header end and on round the A-foot sweep's arc; PCHIP
+# through the seeds (end slopes 0, so D' is continuous into the tapers), a quintic taper q over C22_HT of arc above the header
+# seed and from the foot seed to the belt tangent xb (+ C22_FX along the front belt trim, ruled F1). y only; the pillar, frame,
+# frame trim, sweep (and the belt trim's ramp) all read D at their own column's s, so the trim translates with the skin.
+# bA carried ruled F1 (D = 0 at xb + 2.0, C22_FX 2.0), because with D = 0 at xb the 4.71 mm foot arc gives max |D''| 0.60 > 0.50;
+# bA's side u1220 rose to 1.548 (> 1.498). bB: ruled F2 instead (both foot seeds - 0.40): D = 0 at xb again, max |D''| 0.49
+C22_HT, C22_FX = 6.0, 0.0
+C22_F2 = {-24.127: .40, -26.017: .40}   # ruled F2: foot seeds lowered (finished mm)
+C22={}
+def q5(t):
+    t=min(max(t,0.),1.); return t**3*(10-15*t+6*t*t),30*t*t*(1-t)**2,60*t*(1-t)*(1-2*t)
+def _c22_pchip(X,Y):   # PCHIP (X increasing) with 0 end slopes; returns value, d/dx, d2/dx2
+    h=[b-a for a,b in zip(X,X[1:])]; d=[(Y[i+1]-Y[i])/h[i] for i in range(len(h))]; m=[0.]*len(X)
+    for i in range(1,len(X)-1):
+        if d[i-1]*d[i]>0:
+            w1,w2=2*h[i]+h[i-1],h[i]+2*h[i-1]; m[i]=(w1+w2)/(w1/d[i-1]+w2/d[i])
+    def f(x):
+        i=max(0,min(len(h)-1,next((k for k in range(len(h)) if x<=X[k+1]),len(h)-1))); H=h[i]; t=(x-X[i])/H
+        a,b,c,e=Y[i],H*m[i],Y[i+1],H*m[i+1]
+        v=(2*t**3-3*t*t+1)*a+(t**3-2*t*t+t)*b+(-2*t**3+3*t*t)*c+(t**3-t*t)*e
+        d1=((6*t*t-6*t)*a+(3*t*t-4*t+1)*b+(-6*t*t+6*t)*c+(3*t*t-2*t)*e)/H
+        d2=((12*t-6)*a+(6*t-4)*b+(-12*t+6)*c+(6*t-2)*e)/H**2
+        return v,d1,d2
+    return f
+def c22_D(sv):   # finished s in; (D, D', D'') finished out
+    c=C22
+    if sv<=c["s0"] or sv>=c["se"]: return 0.,0.,0.
+    if sv<c["sh"]:
+        q,q1,q2=q5(1-(c["sh"]-sv)/C22_HT); return c["Dh"]*q,c["Dh"]*q1/C22_HT,c["Dh"]*q2/C22_HT**2
+    if sv>c["sf"]:
+        L=c["se"]-c["sf"]; q,q1,q2=q5((c["se"]-sv)/L); return c["Df"]*q,-c["Df"]*q1/L,c["Df"]*q2/L**2
+    return c["P"](sv)
+def _c22_interp(X,Y,x):
+    i=max(1,min(len(X)-1,bisect.bisect_left(X,x))); t=(x-X[i-1])/(X[i]-X[i-1]); return Y[i-1]+t*(Y[i]-Y[i-1])
+def c22_sline(x): return _c22_interp(C22["lx"],C22["ls"],x)
+def c22_t(x): return c22_D(c22_sline(x))[0]/S_BAKE if C22_I3 else 0.   # design x in, design inboard offset out
+def c22_sw(x,z):   # the A-foot sweep: its end columns at xa / xb, its radial columns by their angle round the arc centre
+    c=C22
+    if abs(x-c["xa"])<1e-9: sv=c["sa"]
+    elif abs(x-c["xb"])<1e-9: sv=c["sb"]
+    else:
+        ph=math.atan2(z-c["C"][1],x-c["C"][0])
+        while ph<c["phA"]-1e-6: ph+=2*pi
+        assert ph<=c["phB"]+1e-6, ("c22 sweep column off the arc",x,z)
+        sv=c["sa"]+S_BAKE*c["RS"]*(ph-c["phA"])
+    return c22_D(sv)[0]/S_BAKE
+def c22_bt(x): return c22_D(_c22_interp(C22["bx"],C22["bs"],x))[0]/S_BAKE   # the front belt trim's ramp (x >= xb)
+def c22_setup(zA,zBl,xa,xb,C,phA,phB,RS):
+    if C22: return
+    S=S_BAKE; c=C22
+    lx=seq(-31.6,5.2,7361); ls=[0.]*len(lx)
+    for i in range(len(lx)-2,-1,-1):
+        ls[i]=ls[i+1]+S*math.hypot(lx[i+1]-lx[i],zA(lx[i+1])-zA(lx[i]))
+    c.update(lx=lx,ls=ls,xa=xa,xb=xb,C=(C.x,C.y),phA=phA,phB=phB,RS=RS)
+    sa=c22_sline(xa); sb=sa+S*RS*(phB-phA)
+    bx_=seq(xb,4.8,3101); bs=[sb]
+    for i in range(1,len(bx_)): bs.append(bs[-1]+S*math.hypot(bx_[i]-bx_[i-1],zBl(bx_[i])-zBl(bx_[i-1])))
+    c.update(sa=sa,sb=sb,bx=bx_,bs=bs)
+    ss=[c22_sline((xf-X_BAKE)/S) for xf,_ in C21_P]; P=sorted(zip(ss,[C21_PK*d-C22_F2.get(xf,0.) for xf,d in C21_P]))
+    c["P"]=_c22_pchip([a for a,_ in P],[b for _,b in P])
+    c.update(sh=P[0][0],Dh=P[0][1],sf=P[-1][0],Df=P[-1][1]); c["s0"]=c["sh"]-C22_HT; c["se"]=sb+C22_FX
+    for sv,dv in P: assert abs(c22_D(sv)[0]-dv)<=.02, ("c22 seed",sv,dv,c22_D(sv))
+    for e in (c["s0"],c["se"]):
+        for k in (-1e-9,1e-9): assert all(abs(v)<=1e-6 for v in c22_D(e+k)), ("c22 end not C2",e,c22_D(e+k))
+    for j in (c["sh"],c["sf"]):
+        jump=abs(c22_D(j-1e-7)[1]-c22_D(j+1e-7)[1]); assert jump<=.02, ("c22 D' jump",j,jump)
+    smp=[c22_D(c["s0"]+k*.002) for k in range(int((c["se"]-c["s0"])/.002)+1)]
+    m1,m2=max(abs(v[1]) for v in smp),max(abs(v[2]) for v in smp)
+    assert m1<=1.10 and m2<=.50, ("c22 D'/D'' bound",m1,m2)
+    print("C22 I3 field: s header end %.3f, header seed %.3f, foot seed %.3f, xa %.3f, xb %.3f, ramp end %.3f; foot taper %.3f mm; "
+          "max |D'| %.3f, max |D''| %.3f; D at xa %.3f, at xb %.3f"%(c["s0"],c["sh"],c["sf"],sa,sb,c["se"],c["se"]-c["sf"],m1,m2,c22_D(sa)[0],c22_D(sb)[0]))
+def c22_pillar(x,n):   # the A-pillar's rows: the door-side half moves by D, the windscreen half eases (q) to 0 at the windscreen row
+    d=c22_t(x); return [d*(1. if j/(n-1)<=.5 else q5(2-2*j/(n-1))[0]) for j in range(n)]
 def _r1_plan():
     S,X=S_BAKE,X_BAKE
     ya=[0,1.0,4,8,13,16.5,20,24.5,26.5]; xa=[75.0,75.0,74.85,74.40,73.75,73.15,72.70,72.30,72.25]
@@ -1362,13 +1444,19 @@ for s,L in SIDES:
     # c21 I4: along the A-foot sweep the move also fades in z, from its pillar-end column (which matches the frame trim's first
     # column) to 0 at its belt-end column, so the belt join keeps c20's y
     C21_ZS[:]=[zA(xa)-.275,zBl(xb)+.275]
-    fslab(L+" front frame",[[(x,z) for z in seq(f_lo(x),f_hi(x)-.12,3)] for x in seq(min(XF+.4,xa-.2),4.6,25)],g,s,
-          tuck=(lambda x,z: c21_a(x)) if C21_I4 else None)   # c8 Item 1: backs the bead's new lower run
-    fslab(L+" front frame trim",[[(x,z) for z in seq(f_hi(x)-.55,f_hi(x),2)] for x in seq(xa,5.10,27)],g,s,"silver",lo=.3,hi=.85,
-          tuck=(lambda x,z: belt_tuck(x,z)+c21_a(x)) if C21_I4 else belt_tuck)
+    assert not (C21_I4 and C22_I3)
+    if C22_I3: c22_setup(zA,zBl,xa,xb,C,phA,phB,RS)
+    fslab(L+" front frame",[[(x,z) for z in seq(f_lo(x),f_hi(x)-.12,3)] for x in seq(min(XF+.4,xa-.2),4.6,80 if C22_I3 else 25)],g,s,
+          tuck=(lambda x,z: c21_a(x)) if C21_I4 else (lambda x,z: c22_t(x)) if C22_I3 else None)   # c8 Item 1: backs the bead's new lower run
+    fslab(L+" front frame trim",[[(x,z) for z in seq(f_hi(x)-.55,f_hi(x),2)] for x in seq(xa,5.10,85 if C22_I3 else 27)],g,s,"silver",lo=.3,hi=.85,
+          tuck=(lambda x,z: belt_tuck(x,z)+c21_a(x)) if C21_I4 else (lambda x,z: belt_tuck(x,z)+c22_t(x)) if C22_I3 else belt_tuck)
     weld_slivers(fslab(L+" A-foot trim sweep",sweep,g,s,"silver",lo=.3,hi=.85,
-                       tuck=(lambda x,z: belt_tuck(x,z)+c21_az(x,z)) if C21_I4 else belt_tuck))
-    fslab(L+" front belt trim",[[(x,z) for z in seq(ZB(x)-.05,ZB(x)+.5,2)] for x in seq(xb,4.75,18)],g,s,"silver",lo=.3,hi=.85,tuck=belt_tuck)
+                       tuck=(lambda x,z: belt_tuck(x,z)+c21_az(x,z)) if C21_I4 else (lambda x,z: belt_tuck(x,z)+c22_sw(x,z)) if C22_I3 else belt_tuck))
+    bcols=seq(xb,4.75,18)
+    if C22_I3 and C22_FX>0:   # the ramp's columns <= 0.40 apart up to the first c21 column past its end, c21's beyond
+        xr=next(x for x in bcols if _c22_interp(C22["bx"],C22["bs"],x)>=C22["se"]); bcols=seq(xb,xr,int(math.ceil((xr-xb)/.38))+1)+[x for x in bcols if x>xr+1e-9]
+    fslab(L+" front belt trim",[[(x,z) for z in seq(ZB(x)-.05,ZB(x)+.5,2)] for x in bcols],g,s,"silver",lo=.3,hi=.85,
+          tuck=(lambda x,z: belt_tuck(x,z)+c22_bt(x)) if C22_I3 and C22_FX>0 else belt_tuck)
     if not no_glass:   # G1: a 0.7 pane, 0.40 inside the beads, fused 0.35 into the frame, header and belt bead
         def pane_lo(top):
             return lambda x,z: -.25+(max(-.6,.01-.61*(1-gh_r(x,z)))+.45)*ease((z-top(x))/.35)
@@ -1517,10 +1605,10 @@ for s,L in SIDES:
         a=a_line16(x); return min(a,roof_z(x,min(a_out(x,a),roof_rw(x)-.01))-.3)
     def a_bot(x): return max(a_line16(x)-1.25+(min(0.,r2_t(x))/FIN-.10 if R1_ON else 0.),28.4,ZB(x)+.73)
     if R1_ON: _r1_pillar_check(s,a_top,a_bot)
-    for x in seq(-31.0,-5.0,24):   # runs on under the roof's front edge, so the pillar flows into the roof line
+    for x in seq(-31.0,-5.0,66 if C22_I3 else 24):   # runs on under the roof's front edge, so the pillar flows into the roof line
         RW=roof_rw(x)
-        zt=a_top(x); zs=seq(a_bot(x),zt,4)
-        bl=[c21_a(x)*(len(zs)-1-j)/(len(zs)-1) for j in range(len(zs))]   # c21 I4: full move on the door-side row, 0 on the windscreen-side row
+        zt=a_top(x); zs=seq(a_bot(x),zt,9 if C22_I3 else 4)
+        bl=c22_pillar(x,len(zs)) if C22_I3 else [c21_a(x)*(len(zs)-1-j)/(len(zs)-1) for j in range(len(zs))]   # c21 I4: full move on the door-side row, 0 on the windscreen-side row
         top.append([(x,s*(a_out(x,z)-d),z) for z,d in zip(zs,bl)]); base.append([(x,s*(min(fy(z)-3.0,a_out(x,z)-.65)-d),z) for z,d in zip(zs,bl)])
     slab(L+" A-pillar",top,base,"fixed","green",.1)
     # G3 roof slot: the 0.44 running gap between the eave and the door headers is backed by a fixed black skirt that hangs
@@ -3713,6 +3801,131 @@ def bake_scale():
     SCENE["antares_edge_plan"]=json.dumps(EDGE_PLAN)
     print(f"SEDAN bake: scale {S:.5f}, x shift {T.translation.x:.4f}")
     return T
+# c22 I2: the cabin roster is shown, so the nine cabin forms that cross the body (lead exact-boolean overlap boxes) are trimmed
+# clear of it by >= 0.02 (finished) before the bake: keep half-spaces and removed boxes, each an EXACT boolean DIFFERENCE on the
+# base mesh (the bevel then rounds the new edges). Planes are finished mm: ("x", ">=", v) keeps x >= v; a box is a list of such
+# conditions whose intersection is removed. Nothing else about the objects changes.
+C22_I2_HIDE=("Dash vent","Gauge bezel","Gauge dial","Gear knob","Gear lever","Seat rail")
+C22_CLEAR={"Centre console stack":([("z",">=",8.08)],[]),
+    "Transmission tunnel":([("z",">=",8.08)],[]),
+    "Dashboard and toe board":([("x",">=",-30.12),("z",">=",8.08)],[[("x","<=",-29.07),("z",">=",29.13)]]),
+    "L dashboard end":([("x",">=",-30.12)],[[("x","<=",-28.43),("z",">=",29.13)]]),
+    "R dashboard end":([("x",">=",-30.12)],[[("x","<=",-28.43),("z",">=",29.13)]]),
+    "Parcel shelf":([],[[("x",">=",44.80),("z",">=",29.65)]]),
+    "Rear bench back":([],[[("y",">=",16.94),("z","<=",20.45)],[("y","<=",-16.94),("z","<=",20.45)]]),
+    "Rear bench cushion":([("z",">=",8.08)],[[("x",">=",25.60),("y",">=",16.94)],[("x",">=",25.60),("y","<=",-16.94)]]),
+    "Rear seat bulkhead":([("z",">=",10.42),("y","<=",17.68),("y",">=",-17.68)],[[("y",">=",16.38),("z","<=",15.34)],[("y","<=",-16.38),("z","<=",15.34)]])}
+C22_VMIN={"Rear seat bulkhead":.85}
+# c22 I2 dispute: the ruled > 0.90 volume floor cannot hold with the ruled planes, nor with F1, for the tunnel (its floor overlap alone is
+# 113.7 of 922.5 mm3), the dashboard and both dashboard ends; the clip keeps the ruled planes and asserts instead that nothing outside them changes
+C22_I2_DISPUTE=1
+def _c22_des(ax,v): return (v-X_BAKE)/S_BAKE if ax=="x" else v/S_BAKE
+def _c22_eval(o):
+    dg=bpy.context.evaluated_depsgraph_get(); bm=bmesh.new(); bm.from_object(o,dg); bm.transform(o.matrix_world)
+    V=[v.co.copy() for v in bm.verts]; vol=bm.calc_volume(); bm.free(); return V,vol
+def interior_clear(o,keep,cuts):
+    assert o.matrix_world==Matrix.Identity(4) and o.parent is None, o.name
+    AX="xyz"; BIG=500.
+    boxes=[[(ax,"<=" if op==">=" else ">=",v)] for ax,op,v in keep]+cuts
+    V0,vol0=_c22_eval(o); me=o.data; smooth=me.polygons[0].use_smooth; B0=[tuple(v.co) for v in me.vertices]
+    tmp=bpy.data.objects.new("c22 clear tmp",me.copy()); SCENE.collection.objects.link(tmp); cutters=[]
+    for k,box in enumerate(boxes):
+        lo,hi=[-BIG]*3,[BIG]*3
+        for ax,op,v in box:
+            i=AX.index(ax); d=_c22_des(ax,v)
+            if op=="<=": hi[i]=d
+            else: lo[i]=d
+        cm=bpy.data.meshes.new("c22 cutter"); vs=[(x,y,z) for x in (lo[0],hi[0]) for y in (lo[1],hi[1]) for z in (lo[2],hi[2])]
+        cm.from_pydata(vs,[],[(0,1,3,2),(4,6,7,5),(0,4,5,1),(2,3,7,6),(0,2,6,4),(1,5,7,3)]); cm.update()
+        bm=bmesh.new(); bm.from_mesh(cm); bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces)); bm.to_mesh(cm); bm.free()
+        c=bpy.data.objects.new("c22 cutter",cm); SCENE.collection.objects.link(c); cutters.append(c)
+        b=tmp.modifiers.new("c%d"%k,"BOOLEAN"); b.operation="DIFFERENCE"; b.solver="EXACT"; b.object=c
+    dg=bpy.context.evaluated_depsgraph_get(); new=bpy.data.meshes.new_from_object(tmp.evaluated_get(dg))
+    bm=bmesh.new(); bm.from_mesh(new); bm.to_mesh(me); bm.free(); me.update()
+    for p in me.polygons: p.use_smooth=smooth; p.material_index=0
+    corners=[box for box in boxes if len(box)>=2]
+    if corners:   # an L-shaped cut leaves a concave edge, which the 30-degree tool radius would fillet back into the removed box:
+        # the same 30-degree rule by weight, minus the edges on a removed box's inner corner line
+        assert o.modifiers[0].type=="BEVEL" and o.modifiers[0].limit_method=="ANGLE" and abs(o.modifiers[0].angle_limit-.523599)<1e-5
+        on=lambda p,box: all(abs(p[AX.index(ax)]-_c22_des(ax,v))<=1e-4 for ax,op,v in box)
+        bm=bmesh.new(); bm.from_mesh(me); bm.edges.ensure_lookup_table()
+        weight=me.attributes.get("bevel_weight_edge") or me.attributes.new("bevel_weight_edge","FLOAT","EDGE"); nx=0
+        for e in bm.edges:
+            corner=any(on(e.verts[0].co,b) and on(e.verts[1].co,b) for b in corners); nx+=corner
+            weight.data[e.index].value=float(not corner and e.calc_face_angle(0)>.523599)
+        bm.free(); o.modifiers[0].limit_method="WEIGHT"; assert nx>0, ("c22 I2 no corner edge",o.name)
+        print("C22 I2 %s: %d inner-corner edges left sharp"%(o.name,nx))
+    for c in cutters: m=c.data; bpy.data.objects.remove(c); bpy.data.meshes.remove(m)
+    m=tmp.data; bpy.data.objects.remove(tmp); bpy.data.meshes.remove(m); bpy.data.meshes.remove(new)
+    V,vol=_c22_eval(o); S=S_BAKE
+    fin=lambda p: (p.x*S+X_BAKE,p.y*S,p.z*S)
+    F=[fin(p) for p in V]
+    F0=[fin(p) for p in V0]
+    for ax,op,v in keep:   # the evaluated bbox sits on each keep plane (+-0.01 finished), or the plane was already clear of the object
+        i=AX.index(ax); ext=(min if op==">=" else max); e,e0=ext(f[i] for f in F),ext(f[i] for f in F0)
+        clear=(e0>=v) if op==">=" else (e0<=v)
+        if clear: print("C22 I2 %s: keep %s %s %.2f not binding (c21 extreme %.3f), unchanged %.3f"%(o.name,ax,op,v,e0,e)); assert abs(e-e0)<=.01
+        else:   # nothing beyond the plane; it sits on it unless another ruled cut removed everything near it
+            assert (e>=v-.01) if op==">=" else (e<=v+.01), ("c22 I2 keep plane",o.name,ax,op,v,e)
+            if abs(e-v)>.01: print("C22 I2 %s: keep %s %s %.2f clear after the other cuts, extreme %.3f (c21 %.3f)"%(o.name,ax,op,v,e,e0))
+    def inside(p):   # design-space base vertex strictly inside a removed region (1e-4 design)
+        for box in boxes:
+            if all((p[AX.index(ax)]<_c22_des(ax,v)-1e-4) if op=="<=" else (p[AX.index(ax)]>_c22_des(ax,v)+1e-4) for ax,op,v in box): return True
+        return False
+    def near(p):
+        return any(abs(p[AX.index(ax)]-_c22_des(ax,v))<=1e-4 for box in boxes for ax,op,v in box)
+    for box in cuts:   # nothing remains inside a removed box (0.01 finished inside its faces)
+        n=sum(all((f[AX.index(ax)]<=v-.01) if op=="<=" else (f[AX.index(ax)]>=v+.01) for ax,op,v in box) for f in F)
+        assert n==0, ("c22 I2 removed box not empty",o.name,box,n)
+    r=vol/vol0; vmin=C22_VMIN.get(o.name,.90)
+    if not C22_I2_DISPUTE: assert r>vmin, ("c22 I2 volume",o.name,r)
+    # dispute check: the clip removes only what lies in the ruled regions; every c21 base vertex outside them survives unmoved and
+    # every new base vertex is a c21 vertex or lies on a cut plane
+    K0={tuple(round(c,6) for c in p) for p in B0 if not inside(p)}; B1=[tuple(v.co) for v in me.vertices]
+    K1={tuple(round(c,6) for c in p) for p in B1}
+    lost=K0-K1; extra=[p for p in B1 if tuple(round(c,6) for c in p) not in K0 and not near(p)]
+    assert not lost and not extra, ("c22 I2 clip changed geometry outside the ruled regions",o.name,len(lost),len(extra))
+    print("C22 I2 %s: ruled volume check %s (%.3f vs > %.2f)%s; outside-region base vertices kept %d/%d, new off-plane 0"%(o.name,
+        "PASS" if r>vmin else "FAIL",r,vmin," - dispute: not asserted" if C22_I2_DISPUTE else "",len(K0),len(K0)))
+    print("C22 I2 %s: volume %.1f -> %.1f finished mm3 (%.3f), %d verts"%(o.name,vol0*S**3,vol*S**3,r,len(me.vertices)))
+# c22 I2 ruled F1 (bB): bA's ruled boxes on the bench back (|y| >= 16.94, z <= 20.45) opened the view onto the R rear tub at
+# owner-front34-high (tub + flange 11.17 % > 10.70 %: -47.8 %, needs -50 %). The bench back instead loses only what lies inside its
+# listed neighbours, each grown 0.02 finished mm along its vertex normals (EXACT DIFFERENCE).
+C22_F1={"Rear bench back":[f"{L} rear {n}" for L in "LR" for n in ("inner arch liner","wheel tub","wheelhouse web")]}
+def interior_clear_f1(o,names):
+    assert o.matrix_world==Matrix.Identity(4) and o.parent is None, o.name
+    V0,vol0=_c22_eval(o); me=o.data; smooth=me.polygons[0].use_smooth; B0={tuple(round(c,6) for c in v.co) for v in me.vertices}
+    dg=bpy.context.evaluated_depsgraph_get(); tmp=bpy.data.objects.new("c22 clear tmp",me.copy()); SCENE.collection.objects.link(tmp); cutters=[]
+    for k,n in enumerate(names):
+        nb=bpy.data.objects[n]; bm=bmesh.new(); bm.from_object(nb,dg); bm.transform(nb.matrix_world)
+        assert all(e.is_manifold for e in bm.edges), ("c22 I2 F1 neighbour not closed",n)
+        bm.normal_update(); grow=.02/S_BAKE
+        for v in bm.verts: v.co+=v.normal*grow
+        cm=bpy.data.meshes.new("c22 cutter"); bm.to_mesh(cm); bm.free()
+        c=bpy.data.objects.new("c22 cutter",cm); SCENE.collection.objects.link(c); cutters.append(c)
+        b=tmp.modifiers.new("c%d"%k,"BOOLEAN"); b.operation="DIFFERENCE"; b.solver="EXACT"; b.object=c
+    dg=bpy.context.evaluated_depsgraph_get(); new=bpy.data.meshes.new_from_object(tmp.evaluated_get(dg))
+    bm=bmesh.new(); bm.from_mesh(new); bm.to_mesh(me); bm.free(); me.update()
+    for p in me.polygons: p.use_smooth=smooth; p.material_index=0
+    # the 30-degree tool radius by weight, without the new (cut) edges: a fillet there would grow back into the neighbour
+    assert o.modifiers[0].type=="BEVEL" and o.modifiers[0].limit_method=="ANGLE" and abs(o.modifiers[0].angle_limit-.523599)<1e-5
+    bm=bmesh.new(); bm.from_mesh(me); bm.edges.ensure_lookup_table()
+    weight=me.attributes.get("bevel_weight_edge") or me.attributes.new("bevel_weight_edge","FLOAT","EDGE"); nx=0
+    for e in bm.edges:
+        cut=any(tuple(round(c,6) for c in v.co) not in B0 for v in e.verts); nx+=cut
+        weight.data[e.index].value=float(not cut and e.calc_face_angle(0)>.523599)
+    bm.free(); o.modifiers[0].limit_method="WEIGHT"
+    for c in cutters: m=c.data; bpy.data.objects.remove(c); bpy.data.meshes.remove(m)
+    m=tmp.data; bpy.data.objects.remove(tmp); bpy.data.meshes.remove(m); bpy.data.meshes.remove(new)
+    V,vol=_c22_eval(o); r=vol/vol0; vmin=C22_VMIN.get(o.name,.90)
+    assert r>vmin, ("c22 I2 F1 volume",o.name,r)
+    print("C22 I2 %s (F1, neighbours %s): volume %.1f -> %.1f finished mm3 (%.3f > %.2f PASS), %d verts, %d cut edges left sharp"%(
+        o.name,", ".join(names),vol0*S_BAKE**3,vol*S_BAKE**3,r,vmin,len(me.vertices),nx))
+if C22_I2:
+    for _n,(_k,_c) in C22_CLEAR.items():
+        if _n in C22_F1: interior_clear_f1(bpy.data.objects[_n],C22_F1[_n])
+        else: interior_clear(bpy.data.objects[_n],_k,_c)
+if os.environ.get("ANTARES_SELFCHECK"): print("SELFCHECK: in-build self-checks passed; stopping before the bake (nothing saved)"); sys.exit(0)
 T_BAKE=bake_scale()
 for job in SPLITS: cut_part(*job,T_BAKE)
 if N2_RET or C17_C5:   # c14 C14-4 fail-closed (c17: also with C5, which re-cuts the bumper under the surround): the surround and chin exist, within 15 % of c12's triangle counts
@@ -4016,6 +4229,16 @@ SCENE.render.image_settings.file_format="PNG"
 SCENE.view_settings.view_transform="AgX"
 bpy.context.preferences.filepaths.save_version=0
 if not shell_only: export()
+if C22_I1:   # c22 I1: the headlamps' lens faces take the clear lens material; the print part stays silver (4 filament colours)
+    for n in ("L headlamp","R headlamp"):
+        o=bpy.data.objects[n]; k=0
+        for sl in o.material_slots:
+            if sl.material==MATS["silver"]: sl.material=MATS["lens"]; k+=1
+        assert k==1 and [c for ob,c in groups["fixed"] if ob==o]==["silver"], (n,k)
+    assert not any(c=="lens" for items in groups.values() for _,c in items)
+    assert {c for items in groups.values() for _,c in items}<={"green","black","silver","red"}
+    assert [m.name for m in bpy.data.materials if "lamp lens" in m.name]==["05 • Clear lamp lens"]
+    assert sorted(o.name for o in bpy.data.objects if any(sl.material==MATS["lens"] for sl in o.material_slots))==["L headlamp","R headlamp"]
 # G2: the cabin and engine bay stay in the file (and in the print groups) but sit in one hidden collection, so the closed
 # exterior reads like the photographs; --show-interior brings them back.
 # The cabin floor and rear floor pan stay: they are body structure and close the roof's running gap and the shut gaps from below.
@@ -4026,10 +4249,13 @@ INTERIOR=("Bench piping","Centre console stack","Console top","Dash vent","Dashb
 if not show_interior:
     hid=bpy.data.collections.new("Interior • hidden"); SCENE.collection.children.link(hid)
     for o in list(SCENE.objects):
-        if o.type=="MESH" and any(o.name.startswith(k) or o.name[2:].startswith(k) for k in INTERIOR):
+        if o.type=="MESH" and any(o.name.startswith(k) or o.name[2:].startswith(k) for k in (C22_I2_HIDE if C22_I2 else INTERIOR)):
             for c in list(o.users_collection): c.objects.unlink(o)
             hid.objects.link(o)
     hid.hide_render=True; hid.hide_viewport=True
+    if C22_I2:   # the ruled shown roster: 43 cabin forms in view, 11 small parts still hidden
+        _sh=[o.name for o in SCENE.objects if o.type=="MESH" and o.name not in hid.objects and any(o.name.startswith(k) or o.name[2:].startswith(k) for k in INTERIOR)]
+        assert len(_sh)==43 and len(hid.objects)==11, (len(_sh),len(hid.objects))
     for lc in bpy.context.view_layer.layer_collection.children:
         if lc.collection==hid: lc.exclude=True
 bpy.ops.object.select_all(action="DESELECT")

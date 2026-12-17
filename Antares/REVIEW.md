@@ -1788,3 +1788,17 @@ The study is now `Exterior-study.blend` sha256 `c90b6e4ffc6de92092495ddc5e1cefcf
 ![c20 (left) and c21 (right): the rear bumper's lower edge](views/Closed-c21-rear-bumper.png)
 
 The study is now `Exterior-study.blend` sha256 `880020c7e6e4178ad31a8bac723e35cefc744c7d2d960a84bde5fb191c119787`; `build.py` rebuilds it with all 412 object hashes equal.
+
+## Step 40: round 18, candidate c22, clear headlamp lenses (likeness only)
+
+**Why.** After c21's satin silver, the headlamps still read grey: 147 against the photo's 206 (0–255). The lens already rendered pure white diffuse, and coat or roughness changes did nothing. The real glass reads bright because it reflects the sky.
+
+**I1, the headlamp lens (DONE).** The two headlamps get their own material, `05 • Clear lamp lens`: base .80/.82/.84 with a white emission of 0.20, standing in for the reflected sky. The review palette gets a lens row. The part still prints in silver. Lamp box 179.8 (target 175–215), lens p90 198 (≤ 230); wheels and door unchanged (+0.00). Controls: emission 0 (146.7) and emission 0.50 (218.0, p90 239) both fail. Only the materials of the L/R headlamp changed; no geometry.
+
+**OPEN:**
+- **I2, the cabin through the open windows.** The probe build trims the nine interior parts that met the body (console, tunnel, dashboard and its ends, parcel shelf, rear bench and back, bulkhead). The seats with their head restraints, the bench and the dashboard then show through the windows. Exposed wheel tubs drop by 51 % and 68 % in the two high owner views, with no intersections. But the rear bench back gained two weld errors. It goes to c23 with a weld fix.
+- **I3, A-pillar depth.** It passed its gates, but the zoom showed a jog in the silver trim at mid-height and a dark sunken band in the side view. It was reverted.
+
+![c21 (left) and c22 (right) from the front: the headlamps read clear](views/Closed-c22-headlamps.png)
+
+The study is now `Exterior-study.blend` sha256 `08282335a398bca2dfdeea863e8417bf1d679039de3ecfd8a0552b0c7fdd0382`; `build.py` rebuilds it with all 412 object hashes equal.

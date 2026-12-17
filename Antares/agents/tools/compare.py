@@ -469,9 +469,14 @@ GLANCE_PALETTE = [
     ("red", r"tail_?lamp|red|garnet", (0.45, 0.02, 0.02), 0.0, 0.35),
     ("black", r"tyre|tire|grille|lip|mirror|wiper|smoked|graphite|black", (0.02, 0.02, 0.02), 0.0, 0.5),
     # c21 item 1: silver PLA is a pigmented plastic, not a mirror (metallic 0.6 mirrored the dark studio and read mid-grey)
+    # c22 item 1: the headlamp lens returns the sky in the photographs; emission LENS_E is the review stand-in (print unchanged)
+    ("lens", r"lamp lens", (1.0, 1.0, 1.0), 0.0, 0.5),
     ("silver", r"wheel_rim|chrome|lens|lamp|silver|alumin", (1.0, 1.0, 1.0), 0.0, 0.5),
     ("green", r"body|green|pine", (0.035, 0.075, 0.05), 0.0, 0.32),
 ]
+
+
+LENS_E = float(os.environ.get("ANTARES_LENS_E", "0.20"))   # env override for the negative controls only
 
 
 def palette_category(name):
@@ -490,6 +495,8 @@ def _w_glance_palette(bpy, body):
         p = m.node_tree.nodes.get("Principled BSDF")
         p.inputs["Base Color"].default_value = (*rgb, 1.0)
         p.inputs["Metallic"].default_value = metal; p.inputs["Roughness"].default_value = rough
+        if cat == "lens":
+            p.inputs["Emission Color"].default_value = (1.0, 1.0, 1.0, 1.0); p.inputs["Emission Strength"].default_value = LENS_E
         for k, v in (("Coat Weight", 0.6 if cat == "green" else 0.0), ("Coat Roughness", 0.08)):
             if k in p.inputs:
                 p.inputs[k].default_value = v
