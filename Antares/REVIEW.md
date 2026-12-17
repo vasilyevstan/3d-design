@@ -1802,3 +1802,17 @@ The study is now `Exterior-study.blend` sha256 `880020c7e6e4178ad31a8bac723e35ce
 ![c21 (left) and c22 (right) from the front: the headlamps read clear](views/Closed-c22-headlamps.png)
 
 The study is now `Exterior-study.blend` sha256 `08282335a398bca2dfdeea863e8417bf1d679039de3ecfd8a0552b0c7fdd0382`; `build.py` rebuilds it with all 412 object hashes equal.
+
+## Step 41: round 18, candidate c23, the cabin through the open windows (likeness only)
+
+**Why.** Through the open windows, the high front views showed the bare wheel tubs and floor flanges where the real car shows its seats and dashboard.
+
+**I1, the cabin (DONE).** The 20 hidden interior parts (seats, head restraints, rear bench, dashboard, steering wheel, console, tunnel) are shown. The nine that met the body are trimmed at exact planes with 0.02 mm clearance; no vertex outside the cut boxes moved. Two sliver quads the cut left on the rear bench back are split on their other diagonal, so that part has no multi edges. Exposed wheel tubs and flanges drop by 51 % and 68 % in the two high owner views, with no intersections across all 43 cabin objects and no non-manifold edges. Controls: c21's full roster (9 intersecting) and the untouched bench back (2 multi edges) both fail. Only the 43 cabin objects changed.
+
+**OPEN:**
+- **A-pillar depth:** a depth field smooth enough to keep the trim free of jogs reaches about 0.67 mm, but the front view needs 1.51 mm near the foot. Parked as OPEN; the remaining error is probably the pillar foot's position, not its depth.
+- **A-foot trim turn (lowered):** it left a visible tick where the turn meets the waist trim, and the side reading stayed at 0.71 (needs 0.45). Held (`C23_C4=0`).
+
+![c22 (left) and c23 (right): seats and head restraints through the windscreen](views/Closed-c23-cabin.png)
+
+The study is now `Exterior-study.blend` sha256 `af8d08f21a36f94d5c3f1c210d75697aad623e709f7605cab25b26153c81dac3`; `build.py` rebuilds it with all 412 object hashes equal.
