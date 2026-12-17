@@ -104,6 +104,11 @@ C23_I1, C23_I2 = 1, 0
 # c23 retry (dispute-c23 ruling): I1 = bB cabin + scoped retriangulation of the bench back (c23_retri, weld withdrawn); I2 parked;
 # C4 = the A-foot lower trim turn: the belt track drops by dz(x) and the sweep is re-solved tangent into it (c4_dz)
 C23_C4=0; C4_L=1.00
+# c27: 1a the bonnet crown re-fit to the audited photo-side camera (crown27 in bonnet_top), 1b the cowl/louvre top rising out of
+# the bonnet line to the screen base (cowl27_top: panel, ribs and the L/R cowl slabs); each ships alone. ANTARES_C27_* override
+# them for the gate's control builds only (WY1: crown27 without its side fade, the shut-moving control).
+C27_1A=int(os.environ.get("ANTARES_C27_1A","0")); C27_1B=int(os.environ.get("ANTARES_C27_1B","1"))   # c27 1a held: DISPUTE (its crown fails the packet G-crown, CRV T +-0.30, by +0.73 at x -42)
+C27_WY1=os.environ.get("ANTARES_C27_WY1","0")=="1"; C27_E1D=2.0   # ruled fallback 1 (applied after bA failed G27-F): E1 starts at d 2.0
 poses = {"bonnet": ((-33.5, 0, 27), 1, 53), "boot": ((BOOT_X, 0, 27.6), 1, -52)}
 for s, label in ((-1, "L"), (1, "R")):
     for x, name in ((XF, "front"), (XR, "rear")):
@@ -448,7 +453,23 @@ def nose_lift(x,y):   # raises (or, over the grille, lowers) the plain crown so 
         g=zc-z; k=NOSE_FLOOR_K   # C1 soft max(z, zc): 0 below -k, quadratic over |g| < k, g above
         z+=wf*(0.0 if g<=-k else g if g>=k else (g+k)**2/(4*k))
     return (z-bonnet_base(x,a))*(1-ease((a-21.5)/4.0))
-def bonnet_top(x,y): return bonnet_base(x,y)+nose_lift(x,y)
+def bonnet_top0(x,y): return bonnet_base(x,y)+nose_lift(x,y)
+_LEAD27=[]
+def lead27():   # c27 1a: the leading edge's finished x at finished |y| 0, 2 .. 24, as bonnet_lead() finds it on the uncrowned top
+    if not _LEAD27:
+        for af in range(0,25,2):
+            a=af/S_BAKE; x=xface_z(a,ZLT+.8)
+            for _ in range(14): x+=.6*(xface_z(a,bonnet_top0(x,a)-.2)+corner_s(a)-x)
+            _LEAD27.append((float(af),x*S_BAKE+X_BAKE))
+    return _LEAD27
+def crown27(x,y):   # c27 1a, finished mm: the crown's lift to the audited photo-side silhouette, 0 over the edge, the rear edge and the side shut
+    xf=x*S_BAKE+X_BAKE; a=abs(y)*S_BAKE
+    if xf>=-38.5: return 0.0
+    E1=ease((xf-curve(a,lead27())-C27_E1D)/2.5)
+    if E1<=0: return 0.0
+    WY=1.0 if C27_WY1 else 1-ease((a-(bonnet_hw(x)*S_BAKE-4.0))/3.0)
+    return E1*(1-ease((xf+43.0)/4.5))*(.55+.22*math.exp(-((xf+53.5)/3.5)**2))*WY
+def bonnet_top(x,y): return bonnet_top0(x,y)+(crown27(x,y)/S_BAKE if C27_1A else 0.0)
 _EDX={}
 def edge_dx(a):   # plan point -> where the skin's leading edge stands over |y| a: the face line meets the edge's own height, as bonnet_front finds it
     k=round(a,6)
@@ -459,7 +480,7 @@ def edge_dx(a):   # plan point -> where the skin's leading edge stands over |y| 
     return _EDX[k]
 def edge_top(x,y): return bonnet_top(x+edge_dx(abs(y)),y)   # the skin's top where its leading edge stands over plan point (x, y), for the lens stack
 # The outer pressing is not a feature of the bearing face of the inner rib.
-def land(x,y): return bonnet_top(x,y)-bonnet_swage(x,y)-2.24
+def land(x,y): return bonnet_top0(x,y)-bonnet_swage(x,y)-2.24   # c27: the under-bonnet followers keep the uncrowned surface (frozen roster)
 RG = .05   # extra clearance under the bonnet's ribs and side rails: with ZLT 22.2 the lift's taper over the gutter landing (|y| 22-23) takes the bearing to 0.196 without it, and 0.216 at .02; .05 gives about 0.246, so every landing is at least the coupon's 0.24 plate
 # c7 Item 2: the rear door's lower cut is concentric with the arch, one 0.40 kerf outside the rolled lip's outer edge (AR+.33).
 # Its rear corner (r RC_R, tangent to the vertical rear edge x 38.6) drops until it touches that circle, so the cut runs on tangent from the sill to the
@@ -1907,6 +1928,34 @@ bx("Cowl",-34.3,-30.4,-7.4,7.4,26.8,28.3)
 # a backed plate rising from 29.1 to 30.5 (finished) over x -37.0..-32.55, carrying fore-and-aft ribs 0.45 wide at 0.9 pitch
 # (slots 0.45, 0.3 deep: the print floor), and a ledge under the bonnet's edge that closes the view down past the hinge risers
 # (0.47 under them). Every number below is finished mm, converted once.
+# c27 1b: the photographed cowl rises straight out of the bonnet line to the screen base. One top surface (finished mm) carries the
+# rib tops, the slot floor 0.30 under it and the L/R cowl slabs: z_top = B - 0.10 + (S - 0.05 - (B - 0.10)) (1 - (1 - t)^2), t from the
+# panel front (0.45 behind the bonnet's rear edge) to xb. B = the bonnet skin's top at its rear edge, S = the screen base's top at
+# xb + 0.2, both probed on the C27_1B = 0 blend (c23) at |y| 0, 1 .. 24 / 23.
+B27=[(0,31.394),(1,31.382),(2,31.365),(3,31.344),(4,31.300),(5,31.260),(6,31.202),(7,31.136),(8,31.061),(9,30.974),(10,30.885),(11,30.787),
+     (12,30.686),(13,30.574),(14,30.462),(15,30.357),(16,30.246),(17,30.136),(18,30.027),(19,29.742),(20,29.537),(21,29.455),(22,29.391),(23,29.339),(24,29.273)]
+S27=[(0,31.66),(2,31.65),(4,31.64),(6,31.62),(8,31.59),(10,31.56),(12,31.51),(14,31.46),(16,31.40),(18,31.33),(20,31.25),(22,31.17),(23,31.12)]
+EDGE27=[(0,-37.42),(8,-37.32),(12,-37.18),(14,-37.10),(16,-37.00),(18,-36.88),(20,-36.76),(21,-36.685),(22,-36.615),(23,-36.54)]   # the bonnet's rear edge (probe, finished)
+XB27=-32.3
+def lin27(a,keys):
+    if a<=keys[0][0]: return keys[0][1]
+    if a>=keys[-1][0]: return keys[-1][1]
+    k=max(i for i in range(len(keys)-1) if keys[i][0]<=a); (y0,x0),(y1,x1)=keys[k],keys[k+1]; return x0+(x1-x0)*(a-y0)/(y1-y0)
+def cowl27_front(y,ext=False): return lin27(abs(y) if ext else min(abs(y),20.0),EDGE27)+.45
+def cowl27_top(x,y,ext=False):   # finished x, y -> finished z
+    a=abs(y); f=cowl27_front(y,ext); t=max(0.0,min(1.0,(x-f)/(XB27-f))); b=lin27(a,B27)-.10
+    z=b+(lin27(a,S27)-.05-b)*(1-(1-t)**2)
+    xs=lin27(a,SEAL27)   # ruled fallback 2, applied from the probe: 0.10 under the windscreen seal's front lip (31.79 at xs, underside falling 2.15 per mm behind it)
+    return z if x<xs-.15 else min(z,31.69-2.3*max(0.0,x-xs))
+SEAL27=[(0,-32.58),(2,-32.57),(4,-32.55),(6,-32.52),(8,-32.47),(10,-32.40),(11,-32.36),(12,-32.32),(13,-32.28),(14,-32.23),(15,-32.18),(16,-32.12),(17,-32.07),(18,-32.00),(19,-31.94)]   # the seal's front x (probe, finished)
+AP27=[(22.70,31.70),(22.80,31.41),(22.90,31.11),(23.00,30.81),(23.10,30.50),(23.20,30.20),(23.30,29.976),(23.40,29.935)]   # the A-pillar foot's underside (probe, finished), front face x -33.12
+def cowl27_clip(x,y,z):   # >= 0.10 under the A-pillar foot (front face x -33.15), read 0.15 outboard (the underside falls outboard) and 0.25 ahead of the face
+    a=abs(y)
+    if x<-33.40 or a<22.4: return z
+    return min(z,lin27(a+.15,AP27)-.10)
+if C27_1B:
+    print("c27 1b self-check y 0: B %.3f S %.3f front %.3f; z_top at x -36.61 -35.61 -34.61 -33.60 -32.59: %s"%(lin27(0,B27),lin27(0,S27),cowl27_front(0),
+          " ".join("%.3f"%cowl27_top(x,0) for x in (-36.61,-35.61,-34.61,-33.60,-32.59))))
 def cowl_louvre():
     X=lambda xf:(xf+1.5018)/FIN; Z=lambda zf:zf/FIN; Yd=lambda yf:yf/FIN
     fl=lambda xf:29.1+(xf+37.0)*1.4/4.45   # slot floor (finished)
@@ -1915,21 +1964,50 @@ def cowl_louvre():
         a=min(abs(y),20.0); k=max(i for i in range(len(EDGE)-1) if EDGE[i][0]<=a)
         (y0,x0),(y1,x1)=EDGE[k],EDGE[k+1]; return x0+(x1-x0)*(a-y0)/(y1-y0)+.45
     xb,yw=-32.3,18.5
-    def pt(x,y,h): return (X(x),Yd(y),Z(fl(x)+h))
     ys=seq(-yw,yw,75)
-    slab("Cowl louvre panel",[[pt(front(y),y,0) for y in ys],[pt(xb,y,0) for y in ys]],
-         [[pt(front(y),y,-.8) for y in ys],[pt(xb,y,-.8) for y in ys]],"fixed","black",0)
-    vs,fs=[],[]
-    for k in range(-20,21):
-        y0,y1=k*.9-.225,k*.9+.225; x0=front(k*.9)+.25; n=len(vs)
-        vs+=[pt(x,y,h) for x in (x0,xb) for y in (y0,y1) for h in (-.1,.3)]
-        fs+=[(n+a,n+b,n+c,n+d) for a,b,c,d in ((0,2,3,1),(4,5,7,6),(0,1,5,4),(2,6,7,3),(0,4,6,2),(1,3,7,5))]
-    mesh("Cowl louvre ribs",vs,fs,"fixed","black",smooth=False)
+    if C27_1B:   # c27 1b: rib tops on cowl27_top, the slot floor 0.30 under them, the plate 0.8 under the floor
+        TS=[0,.03,.07,.12,.18,.25,.33,.42,.52,.63,.75,.87,1]
+        def q(x,y,h): return (X(x),Yd(y),Z(cowl27_top(x,y)+h))
+        cols=lambda y,t0: front(y)+(xb-front(y))*t0
+        slab("Cowl louvre panel",[[q(cols(y,t),y,-.30) for y in ys] for t in TS],[[q(cols(y,t),y,-1.10) for y in ys] for t in TS],"fixed","black",0)
+        vs,fs=[],[]
+        for k in range(-20,21):
+            y0,y1=k*.9-.225,k*.9+.225; x0=front(k*.9); n=len(vs)   # the rib fronts stand on the panel front, so the join is B - z_top(front) = 0.10
+            xs=[x0+(xb-x0)*t for t in TS]; m=len(xs)
+            for hh in (0,-.4):
+                for x in xs: vs+=[q(x,y0,hh),q(x,y1,hh)]
+            T=lambda i,j:i*2+j; Bo=lambda i,j:2*m+i*2+j
+            for i in range(m-1):
+                fs+=[(n+T(i,0),n+T(i,1),n+T(i+1,1),n+T(i+1,0)),(n+Bo(i,0),n+Bo(i+1,0),n+Bo(i+1,1),n+Bo(i,1)),
+                     (n+T(i,0),n+T(i+1,0),n+Bo(i+1,0),n+Bo(i,0)),(n+T(i,1),n+Bo(i,1),n+Bo(i+1,1),n+T(i+1,1))]
+            fs+=[(n+T(0,0),n+Bo(0,0),n+Bo(0,1),n+T(0,1)),(n+T(m-1,0),n+T(m-1,1),n+Bo(m-1,1),n+Bo(m-1,0))]
+        mesh("Cowl louvre ribs",vs,fs,"fixed","black",smooth=False)
+    else:
+        def pt(x,y,h): return (X(x),Yd(y),Z(fl(x)+h))
+        slab("Cowl louvre panel",[[pt(front(y),y,0) for y in ys],[pt(xb,y,0) for y in ys]],
+             [[pt(front(y),y,-.8) for y in ys],[pt(xb,y,-.8) for y in ys]],"fixed","black",0)
+        vs,fs=[],[]
+        for k in range(-20,21):
+            y0,y1=k*.9-.225,k*.9+.225; x0=front(k*.9)+.25; n=len(vs)
+            vs+=[pt(x,y,h) for x in (x0,xb) for y in (y0,y1) for h in (-.1,.3)]
+            fs+=[(n+a,n+b,n+c,n+d) for a,b,c,d in ((0,2,3,1),(4,5,7,6),(0,1,5,4),(2,6,7,3),(0,4,6,2),(1,3,7,5))]
+        mesh("Cowl louvre ribs",vs,fs,"fixed","black",smooth=False)
     bx("Cowl louvre ledge",X(-37.55),X(-36.3),-Yd(14.9),Yd(14.9),Z(27.9),Z(28.5))   # under the gap: the hinge risers end at -37.41, 0.47 above it
 cowl_louvre()
 bx("Firewall",-35,-33,-9.4,9.4,5.9,28.3)   # its foot used to show 1.3 below the sill line in the gap behind the front wheel
 for s,L in SIDES:
-    bx(L+" cowl",-34.3,-30.4,s*16.6,s*(W(-32.35)-3.5),26.8,27.55)   # tops sit under the bonnet's swept rear corner
+    if C27_1B:   # c27 1b: a slab on cowl27_top (the corner's own B), 0.75 thick, from the louvre panel's edge out to W - 3.5, clipped under the A-pillar foot
+        xs0,xs1=-34.3*S_BAKE+X_BAKE,min(-30.4*S_BAKE+X_BAKE,-32.62);   # ruled fallback 2: stops 0.10 ahead of the screen base's front face (x -32.52; its underside 29.2 is below the slab)
+        ys=sorted(s*y for y in seq(18.55,22.5,9)+seq(22.6,23.4,9)+seq(23.5,(W(-32.35)-3.5)*S_BAKE,4))
+        TS=[0,.04,.1,.18,.28,.4,.52,.64,.76,.88,1]
+        def cx(y,t): x0=max(xs0,cowl27_front(y,True)); return x0+(xs1-x0)*t
+        def zt(x,y): return cowl27_clip(x,y,cowl27_top(x,y,True))
+        cx27=[sorted([cx(y,t) for t in TS]+[-33.40]) for y in ys]
+        top=[[((cx27[j][i]-X_BAKE)/S_BAKE,ys[j]/S_BAKE,zt(cx27[j][i],ys[j])/S_BAKE) for j in range(len(ys))] for i in range(len(TS)+1)]
+        base=[[(p[0],p[1],p[2]-.75/S_BAKE) for p in row] for row in top]
+        slab(L+" cowl",top,base,"fixed","black",0)
+    else:
+        bx(L+" cowl",-34.3,-30.4,s*16.6,s*(W(-32.35)-3.5),26.8,27.55)   # tops sit under the bonnet's swept rear corner
     bx(L+" firewall",-35,-33,s*14.6,s*22.5,5.9,27.45)
 DASH=[(-30.7,7.7),(-30.7,29.8),(-22.3,29.8),(-20.5,28.0),(-20.5,22.5),(-22.0,21.0),(-29.2,13.8),(-29.2,7.7)]
 prism("Dashboard and toe board",DASH,-21.4,21.4,r=.3)
@@ -1967,19 +2045,26 @@ for v in [-u for u in reversed(VH[1:])]+VH:
     top.append([(x,y,bonnet_top(x,y)-roll(x-x0)) for x,y in row])
     base.append([(x,y,max(bonnet_top(x,y)-lip(x-xo)+.35*ease((x+36.3)/2),GT+.24)) for x,y in row])   # over the grille the lip runs on level, 0.24 over the nose panel's landing
 slab("Bonnet skin",top,base,"bonnet","green",.12)
+if C27_1A:   # c27 1a self-check: the ruled fn at the ruling's points, and (ANTARES_C27_SELF = the c23 side_top.json) measured - fn over u 480-1080
+    f27=lambda xf,yf: crown27((xf-X_BAKE)/S_BAKE,yf/S_BAKE)
+    print("c27 1a LEAD27 %s; fn(-69.8,0) %.3f fn(-37.4,0) %.3f fn(-53.7,0) %.3f fn(-47.0,0) %.3f fn(-40.9,0) %.3f"%(
+          " ".join("%g:%.3f"%k for k in lead27()),f27(-69.8,0),f27(-37.4,0),f27(-53.7,0),f27(-47.0,0),f27(-40.9,0)))
+    if os.environ.get("ANTARES_C27_SELF"):
+        rr=[r[8]-f27(r[4],r[5]) for r in json.load(open(os.environ["ANTARES_C27_SELF"])) if 480<=r[0]<=1080 and r[8] is not None]
+        print("c27 1a self-check %d points: residual rms %.3f max %.3f mean %+.3f"%(len(rr),math.sqrt(sum(v*v for v in rr)/len(rr)),max(abs(v) for v in rr),sum(rr)/len(rr)))
 for k in range(3,12):   # the first rib (x -62.9) is gone: the nose's 20 degree lean moved the radiator landing back under it, and the next rib stands only 1.6 further on
     x0=max(-69.4+2.7*k,-62.9); ys=seq(-(bonnet_hw(x0)-.8),bonnet_hw(x0)-.8,33)   # ends buried .5 inside the side rails; the first rib stays well back from the lamps' rear faces
-    slab("Bonnet stiffening rib",[[(x,y,bonnet_top(x,y)-.55) for y in ys] for x in (x0-.4,x0+.4)],
+    slab("Bonnet stiffening rib",[[(x,y,bonnet_top0(x,y)-.55) for y in ys] for x in (x0-.4,x0+.4)],
          [[(x,y,land(x,y)+.24+RG) for y in ys] for x in (x0-.4,x0+.4)],"bonnet","green",.06)
 ST_CLAMP, TUB_RO = 18.80, AR+.4   # c5 D5a: the strut towers' |y| clamp; the wheel tubs' outer radius (design)
 GXS=seq(-64.6,-59.6,9)+seq(-57.93,-34.6,15)   # gutter-landing rows, shared with the rails: denser where the lifted nose curves the surface, so both chords agree
 for s,L in SIDES:   # inner-frame side rails cap the rib ends, as on the boot lid
     xs=[x for x in GXS if -62.8<=x<=-39.5]   # the rails' front ends stay 0.6 further back than before: the leaning lamp faces came back to within 0.17 of them
-    slab(L+" bonnet side rail",[[(x,s*y,bonnet_top(x,s*y)-.55) for y in seq(bonnet_hw(x)-1.6,bonnet_hw(x)-.3,3)] for x in xs],
+    slab(L+" bonnet side rail",[[(x,s*y,bonnet_top0(x,s*y)-.55) for y in seq(bonnet_hw(x)-1.6,bonnet_hw(x)-.3,3)] for x in xs],
          [[(x,s*y,land(x,s*y)+.24+RG) for y in seq(bonnet_hw(x)-1.6,bonnet_hw(x)-.3,3)] for x in xs],"bonnet","green",.06)
 for s,L in SIDES:
     xs=seq(-38.3,-35.2,4); ys=seq(s*9.8,s*14.2,4)
-    slab(L+" bonnet hinge riser",[[(x,y,bonnet_top(x,y)-.1) for y in ys] for x in xs],[[(x,y,28.4) for y in ys] for x in xs],"bonnet","green",.08)
+    slab(L+" bonnet hinge riser",[[(x,y,bonnet_top0(x,y)-.1) for y in ys] for x in xs],[[(x,y,28.4) for y in ys] for x in xs],"bonnet","green",.08)
     top,base=[],[]
     for x in GXS:   # stops behind the lamp face at the front, which it would otherwise show through
         y0=bonnet_hw(x)-2.6; ys=seq(y0,min(inner_y(x,land(x,y0))+.3,yface(x)),5)

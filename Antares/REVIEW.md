@@ -1816,3 +1816,20 @@ The study is now `Exterior-study.blend` sha256 `08282335a398bca2dfdeea863e8417bf
 ![c22 (left) and c23 (right): seats and head restraints through the windscreen](views/Closed-c23-cabin.png)
 
 The study is now `Exterior-study.blend` sha256 `af8d08f21a36f94d5c3f1c210d75697aad623e709f7605cab25b26153c81dac3`; `build.py` rebuilds it with all 412 object hashes equal.
+
+## Step 42: round 18, candidates c24 to c27 (likeness only)
+
+**c24, c25 and c26 shipped nothing.**
+- **c24:**
+  - A black grille finish barely changed the grille, because it is built from two flat bars, so the problem is its shape.
+  - The boot-lid crown was withdrawn: the two rear photographs disagree, and the model already sits inside their range.
+- **c25:** the thinner grille bars and the lowered front strip each missed their checks by 0.1 to 0.2 mm, and neither showed at whole-car distance.
+- **c26** was a display-only change: brighter silver and a different view transform. It made the body a flat, clearly mid-green toy and was rejected on sight; the owner's colour is dark green, almost black.
+
+**c27, the cowl (DONE).** The cowl louvre panel and both cowl ends now rise in one surface from the bonnet's rear edge to the windscreen base. That removes the drop into the louvre trench and the pocket at the A-pillar foot. Only `Cowl louvre panel`, `Cowl louvre ribs`, `L cowl` and `R cowl` changed. The bonnet crown lift tried with it put a visible wrinkle in the bonnet beside the headlamp, so it is held (`C27_1A=0`).
+
+**Change of course.** The owner saw no change across these candidates. From the next candidate, the panel writes detailed difference catalogues: 47, 22 and more items, each with matched photo and model crops, sizes in mm and fixes. Each candidate then rebuilds a whole region at once, judged by eye at whole-car distance.
+
+![c23 (left) and c27 (right), high front three-quarter](views/Closed-c27-cowl.png)
+
+The study is now `Exterior-study.blend` sha256 `1319a971de7b29ce201c012ff3fb50efee84542a36f0f220f366bb61ec5daa26`; `build.py` rebuilds it with all 412 object hashes equal.
