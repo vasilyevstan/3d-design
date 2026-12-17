@@ -1869,3 +1869,39 @@ Three reviewers wrote detailed difference catalogues: 47, 22 and more items, eac
 ![c27 (left) and c28 (right): the wheel](views/Closed-c28-wheel.png)
 
 The study is now `Exterior-study.blend` sha256 `d62b427f0dba6c2bdb21f9c8d95bc311827063f4c676628fb6cd1e5081d3e8a1`; `build.py` rebuilds it.
+
+## Step 44: round 18, candidate c29, the glasshouse and flank rebuilt as one region (likeness only)
+
+**Why.** This is the second region rebuild (`car-experts/PROCESS.md`, "Region rebuilds"). It takes the glasshouse and flank items from the three detailed catalogues, plus the clearly visible c28 leftovers.
+
+**What changed** (flags `C29_GLASS`, `C29_FLANK`, `C29_FACE2`; 69 objects):
+- **Rear door window:** the black divider now follows the photographed door-frame line, leaning back, with its foot 3.2 mm aft at the door shut. This removes the dark block that made the glasshouse read as a cage. The rear door is shorter and its shut moves forward to the photographed line, and the quarter window is shorter.
+- **Roof edge:** the skirt under the roof edge is lifted 1.2 mm, so the window openings are taller.
+- **Mirror:** grown to the photographed 10.4 × 4.9 mm.
+- **Side strip:** it now has the photographed double bright line. The rear handle moves 1.85 mm forward, and the front door gets its lock.
+- **Face and wheels:** the bonnet creases get a real valley. The wheel spokes are straight and parallel, and the wheels are turned to the photographed phase (front −15°, rear −19°).
+- **Not kept:** twin round reflectors were tried in the headlamps, but the lens read as dented, so they are off (`ANTARES_C29_REFL=0`) and the lens is c28's.
+
+**Hard gates (all pass):**
+- every changed object is manifold, with no new intersections;
+- objects outside the write set are identical to c28, except the wheel nuts, lug floors and two rear trims that follow the moved parts;
+- the outline is no worse (photo-side p95 0.784 mm).
+
+**OPEN:**
+- thinner window frames and backers;
+- a slimmer A-pillar;
+- the step at the front edge of the roof;
+- the dark notch at the inner lamp corner beside the grille;
+- the indicator's "D" outline;
+- the rear handle cup;
+- the rear pillar sail stretches rather than moving forward.
+
+![c28 (top) and c29 (bottom), side](views/Closed-c29-side.png)
+
+![c28 (top) and c29 (bottom): the glasshouse](views/Closed-c29-glasshouse.png)
+
+![c28 (top) and c29 (bottom), high front three-quarter](views/Closed-c29-owner-front34-high.png)
+
+![c28 (left) and c29 (right): the wheel](views/Closed-c29-wheel.png)
+
+The study is now `Exterior-study.blend` sha256 `c36504d157213c3123a4abe049bcda1bd495b034a2f29a0d0dfed4f9923b31d9`; `build.py` rebuilds it.

@@ -111,6 +111,8 @@ C27_1A=int(os.environ.get("ANTARES_C27_1A","0")); C27_1B=int(os.environ.get("ANT
 C27_WY1=os.environ.get("ANTARES_C27_WY1","0")=="1"; C27_E1D=2.0   # ruled fallback 1 (applied after bA failed G27-F): E1 starts at d 2.0
 # c28 (spec-c28): region rebuilds of the face and the wheels; each flag at 0 gives back 81daaac bit for bit
 C28_FACE=int(os.environ.get("ANTARES_C28_FACE","1")); C28_WHEEL=int(os.environ.get("ANTARES_C28_WHEEL","1"))
+C29_GLASS,C29_FLANK,C29_FACE2=(int(os.environ.get("ANTARES_C29_"+k,"1")) for k in ("GLASS","FLANK","FACE2"))   # c29 region flags
+C29_REFL=int(os.environ.get("ANTARES_C29_REFL","0"))   # c29 2C-2 reflector bowls: off (owner: the bowls read as a dented lens; the lens stays as c28)
 poses = {"bonnet": ((-33.5, 0, 27), 1, 53), "boot": ((BOOT_X, 0, 27.6), 1, -52)}
 for s, label in ((-1, "L"), (1, "R")):
     for x, name in ((XF, "front"), (XR, "rear")):
@@ -273,8 +275,13 @@ def ease(t):
 def ease5(t):   # smoother than ease: no curvature jump at either end, so a blend that finishes on a surface leaves no shading crease
     t=max(0,min(1,t)); return t*t*t*(t*(6*t-15)+10)
 def shoulder_h(x): return 3.55-1.65*ease((x-29)/27)   # the rear quarter's shoulder is a crisper 1.9 high, the doors' stays 3.55
+# c29 2B-4 (M7): the sill kick. On the door skins only (_KICK set round their builds): from the break at finished z 9.85 the
+# skin runs 0.30 outward over a 1.0-tall ramp, then straight down to the bottom.
+K29_Z, K29_H, K29_D = 9.85/1.02002, 1.0/1.02002, .30/1.02002   # finished/FIN (FIN is defined later)
+_KICK=[0]
 def Y(x,z):
     h=shoulder_h(x); start=ZB(x)+.35-h
+    if _KICK[0] and z<K29_Z: return W(x)+curve(K29_Z,LOW)+K29_D*min(1.0,(K29_Z-z)/K29_H)
     if z<=16.8: return W(x)+curve(z,LOW)
     if z<start: return W(x)-.54*ease((z-16.8)/(start-16.8))
     t=min(1,(z-start)/h)
@@ -322,6 +329,9 @@ def solve(xc,z,yf):
     x=xc(z,26.0)
     for _ in range(4): x=xc(z,yf(x))
     return x
+def k29_lo(z0):   # a row map that puts rows 2 and 3 on the kick's foot and break, so the break runs level
+    if not (C29_FLANK and z0==Z_SILL): return z0
+    return lambda f,zhi: K29_Z-K29_H if f==ROWS[2] else K29_Z if f==ROWS[3] else z0+(zhi-z0)*f
 def door_tin(xp): return lambda x,z: max(inner_y(x,z)-YP, min(1.58-.16*(x-xp), Y(x,z)-YP-.9))
 def glass_y(z): return 25.8-.33*(z-30.5)
 def fy(z): return glass_y(z)-.35
@@ -349,7 +359,14 @@ def crease28_y(x):
     xf=x*S_BAKE+X_BAKE
     return crease_y(x)+.4*ease((xf+62)/6)-1.3*ease((-65.5-xf)/3.8)
 def crease28(x,y): return C28_CH*(1-ease((abs(y)-crease28_y(x)+C28_CW/2)/C28_CW))
-def swage(x,y): return crease28(x,y) if (C28_FACE and not _SW27[0]) else bonnet_swage(x,y)
+# c29 2C-1: the step plus a C2 valley (0.25 deep, half-width 0.80) just inboard of the step, so the swage casts a line
+C29_VD, C29_VW = .25, .80
+def crease29(x,y):
+    v=abs(y)-crease28_y(x)+.10
+    return crease28(x,y)-(C29_VD*(1-(v/C29_VW)**2)**3 if abs(v)<C29_VW else 0.0)
+def swage(x,y):
+    if C28_FACE and not _SW27[0]: return crease29(x,y) if C29_FACE2 else crease28(x,y)
+    return bonnet_swage(x,y)
 # The nose, from the owner's photographs: the bonnet's leading edge runs level over the grille, rises in one S over the lamp's inner
 # end and runs level over the lamp (the keys T_KEYS below), and the lens's inner end is the round arc under that rise.
 GY = 8.38   # grille half-width (8.55 in the finished car; the 1991-94 front photographs show a narrower grille than round 14's)
@@ -522,7 +539,16 @@ KERF=.404   # c7 T4 (dispute4 A3): nominal; the cut's chords stray at most KERF_
 RC_CUT=AR+.33+KERF
 RC_R=1.5   # c7 T4 (dispute6): the corner radius, 1.53 finished as photographed (the shut bends over about 1.05 x 1.0 finished); 2.5 was larger than the photograph's
 assert "ANTARES_RC_R" not in os.environ, "the rear door's corner radius is fixed at 1.5 (c7 dispute6); no override"
-RC_CNR=(38.6-RC_R,ARC_Z+sqrt((RC_CUT+RC_R)**2-(38.6-RC_R-AX[1])**2))   # the corner's centre
+# c29 2B-1 (M5 lower): the rear door's shut comes forward onto the photographed seam: vertical at finished x 35.78 from the
+# corner up to z 26.6, then leaning forward to the frame's foot (34.32, 30.29); the corner and the arch cut keep their c7 rule.
+XE29=(35.78-X_BAKE)/S_BAKE if C29_FLANK else 38.6
+XS29K=[(z/S_BAKE,(x-X_BAKE)/S_BAKE) for z,x in ((25.5,35.78),(26.62,35.78),(27.61,35.60),(28.60,35.19),(29.57,34.75),(30.29,34.32))]
+def xs29(z):   # the door's aft edge (design), above the corner
+    if not C29_FLANK: return 38.6
+    K=XS29K
+    if z>K[-1][0]: return K[-1][1]+(z-K[-1][0])*(K[-1][1]-K[-2][1])/(K[-1][0]-K[-2][0])
+    return _pchip28(K,z) if z>K[0][0] else XE29
+RC_CNR=(XE29-RC_R,ARC_Z+sqrt((RC_CUT+RC_R)**2-(XE29-RC_R-AX[1])**2))   # the corner's centre
 RC_TAN=tuple(c+(k-c)*RC_CUT/(RC_CUT+RC_R) for c,k in zip((AX[1],ARC_Z),RC_CNR))   # where the corner meets the cut circle
 # c7 T4b (dispute6 §7): the cut leaves the sill on the circle's tangent 5 degrees short of vertical (RC_T0, 0.9 above the
 # arch centre), not on a 3.1 jump between two stations 0.04 apart: that strip's quads were 0.0085 across, under the tool
@@ -590,20 +616,22 @@ def _pchip28(K,x):
         if x<=K[i+1][0]:
             t=(x-K[i][0])/h[i]; t2,t3=t*t,t*t*t
             return (2*t3-3*t2+1)*K[i][1]+(t3-2*t2+t)*h[i]*m[i]+(-2*t3+3*t2)*K[i+1][1]+(t3-t2)*h[i]*m[i+1]
+S29=[z/FIN for z in (16.30,15.95,15.40,14.45,.45)]   # c29 M7 (design): top, insert top, centre top, lip bottom; lip height
 def strip28_dz(x,y=None):
     if not C28_FACE: return 0.0
     if y is not None: return -.90*ease5((FIN*abs(y)-12)/12)/FIN
     return _pchip28(S28K,x)/FIN
-def strip(name,x0,x1,z0,z1,s,g="fixed",c="black",out=.3,inn=.4,xb=None,dz=None):
+def strip(name,x0,x1,z0,z1,s,g="fixed",c="black",out=.3,inn=.4,xb=None,dz=None,grids=False):
     xb=xb or (x0,x1); n=max(3,int(abs(x1-x0)/1.5)+2)
     if dz: n=max(n,int(abs(x1-x0)/.5)+2)
     D=dz or (lambda x: 0.0)
     top=[[(x,s*(Y(x,z)+out),z) for z in seq(z0+D(x),z1+D(x),4)] for x in seq(x0,x1,n)]
     base=[[(x,s*(Y(x,z)-inn),z) for z in seq(z0+D(x),z1+D(x),4)] for x in seq(xb[0],xb[1],n)]
-    return slab(name,top,base,g,c,.06)
-def handle(name,x,z,s,g):
+    return (top,base) if grids else slab(name,top,base,g,c,.06)
+def handle(name,x,z,s,g,k=1.0):
     rows=[]
     for dx,h,stand in ((-2.2,.35,.08),(-1.85,.9,.36),(-1.35,1,.46),(1.4,1,.46),(2,.76,.32),(2.2,.30,.08)):
+        h*=k
         rows.append([(x+dx,s*(Y(x+dx,z+dz*h)+off),z+dz*h)
                      for dz,off in ((-.85,-.35),(-.74,stand),(.42,stand+.12),(.85,.08),(.85,-.35))])
     return rings(name,rows,g,"black",.13)
@@ -792,6 +820,16 @@ def fslab(name,cols,g,s,c="black",lo=-.6,hi=.65,tuck=None,r=.08):
     def at(x,z,o): return (x,s*(fy(z)-gh_d(x,z)+o-tk(x,z)),z)
     return slab(name,[[at(x,z,H(x,z)) for x,z in col] for col in cols],
                 [[at(x,z,Lo(x,z)) for x,z in col] for col in cols],g,c,r)
+def slab_grids(name,grids,g="fixed",c="green",r=.1):   # c29: several closed slabs (top, base grids) in one object
+    VS,FS=[],[]
+    for top,base in grids:
+        n,m=len(top),len(top[0]); o=len(VS); vs=[tuple(v) for col in top for v in col]+[tuple(v) for col in base for v in col]
+        fs=[[i*m+j,(i+1)*m+j,(i+1)*m+j+1,i*m+j+1] for i in range(n-1) for j in range(m-1)]
+        fs+=[[v+n*m for v in reversed(f)] for f in fs.copy()]
+        border=[i*m for i in range(n)]+[(n-1)*m+j for j in range(1,m)]+[i*m+m-1 for i in range(n-2,-1,-1)]+list(range(m-2,0,-1))
+        fs+=[[a,b,b+n*m,a+n*m] for a,b in zip(border,border[1:]+border[:1])]
+        VS+=vs; FS+=[[v+o for v in f] for f in fs]
+    return mesh(name,VS,FS,g,c,r)
 def shell(name,grid,th,up,g="fixed",c="black",r=.08):
     # A gridded surface thickened by th against the side facing `up`.
     n,m=len(grid),len(grid[0]); top,base=[],[]
@@ -872,10 +910,28 @@ assert abs(XDR0+.325-32.774)<.02 and abs(XDS-.59)<.01, ("R3 solved divider line"
 def xd_rear(z): return XDR0-XDS*(z-29.4)
 R3_FB=0   # c9 R3 dispute ruling: the cheek, the backers, the C-pillar's jamb and the loop follow the divider (1: c8 x)
 def xdb(z): return xd_c8(z) if R3_FB>=1 else xd(z)   # the backers' line
-def xd(z): return xd_rear(z)+.325          # rear-door divider line: its rear edge is .325 aft of the columns' mean -.75+.425k
+def xd(z): return (xd29(z) if C29_GLASS else xd_rear(z))+.325          # rear-door divider line: its rear edge is .325 aft of the columns' mean -.75+.425k
+# c29 2A-3 (M5): the divider's rear edge through the side photograph's frame line, finished (x, z): the top held at c28's x at
+# z 41.95, then (27.9, 38.3), (31.1, 34.4) and the belt foot (34.32, 30.29); PCHIP in z, linear beyond the end keys.
+def _xd29_keys():
+    pts=[(41.95,None),(38.3,27.9),(34.4,31.1),(30.29,34.32)]
+    K=[]
+    for zf,xf in pts:
+        zd=zf/S_BAKE; K.append((zd,xd_rear(zd) if xf is None else (xf-X_BAKE)/S_BAKE))
+    return sorted(K)
+XD29K=_xd29_keys()
+def xd29(z):
+    K=XD29K
+    if z<K[0][0]: return K[0][1]+(z-K[0][0])*(K[1][1]-K[0][1])/(K[1][0]-K[0][0])
+    if z>K[-1][0]: return K[-1][1]+(z-K[-1][0])*(K[-1][1]-K[-2][1])/(K[-1][0]-K[-2][0])
+    return _pchip28(K,z)
 def wt(x): return zc(x)-3.5               # window-opening top = underside of the door header
 CFK=[(30.3,43.9),(31.1,43.7),(32.9,42.2),(34.2,40.4),(36.0,38.1),(38.6,34.9),(39.8,32.4),(40.6,30.0),(41.3,26.4)]
-def CF(z): return curve(z,CFK)            # rear quarterlight to C-pillar: x as a function of z
+def CF(z): return curve(z,CFK)-(dX29(z) if C29_GLASS else 0.)            # rear quarterlight to C-pillar: x as a function of z
+# c29 2A-4 (M6): the quarter light's rear edge forward by dX(z), finished (z, forward mm), PCHIP; returned in design units
+C29_M6=1.0   # fallbacks: 0.75, then apex only
+DX29K=[(31.3,1.80),(33.0,1.75),(36.0,1.30),(38.5,1.70),(39.5,1.68),(40.9,1.55),(42.5,.80),(43.9,0.)]
+def dX29(z): return C29_M6*_pchip28(DX29K,z*S_BAKE)/S_BAKE
 # Round 16 greenhouse (G3). The side glass leans in: the door-frame trims' outer line runs from the photographed belt to
 # |y| 21.35 at the front header (x <= 12 final), 20.3 at x 22 and 19.4 at the C-pillar top (x 30). gh_d is how far a frame,
 # trim or pane at (x, z) stands inside fy; it grows linearly from the belt top to gh_top and is held there above. Near the
@@ -1388,10 +1444,18 @@ for s,L in SIDES:
     # Backers behind the three shut gaps, so the gaps read as dark lines instead of see-through slots.
     bx(L+" kick panel",XF-3.3,XF-.7,s*14.6,s*21.7,7.7,27.9,c="green")
     bx(L+" B-post inner return",4.0,6.0,s*21.45,s*21.8,R4_Z if R4_ON else 5.9,29.8,c="green")   # c15 R4: visible under the sill at x 3 (0.81 EXCESS)
-    bx(L+" rear shut face",37.2,40.2,s*22.5,s*24.0,21.5,29.9,c="green")
-    zf=seq(21.5,30.05,6)
-    slab(L+" rear shut flange",[[(x,s*(inner_y(x,z)+.3),z) for z in zf] for x in (39.4,40.2)],
-         [[(x,s*22.5,z) for z in zf] for x in (39.4,40.2)],"fixed","green",.06)
+    if C29_FLANK:   # c29 2B-1: the shut face and flange follow the door's new aft edge (same offsets from it as c28's from x 38.6)
+        zs_=seq(22.0,29.9,12)   # starts above the arch flange's top (finished 22.28)
+        slab(L+" rear shut face",[[(xs29(z)-1.4+3.0*u,s*24.0,z) for z in zs_] for u in (0,.5,1)],
+             [[(xs29(z)-1.4+3.0*u,s*22.5,z) for z in zs_] for u in (0,.5,1)],"fixed","green",.15)
+        zf=seq(21.5,30.05,12)
+        slab(L+" rear shut flange",[[(xs29(z)+d,s*(inner_y(xs29(z)+d,z)+.3),z) for z in zf] for d in (.8,1.6)],
+             [[(xs29(z)+d,s*22.5,z) for z in zf] for d in (.8,1.6)],"fixed","green",.06)
+    else:
+        bx(L+" rear shut face",37.2,40.2,s*22.5,s*24.0,21.5,29.9,c="green")
+        zf=seq(21.5,30.05,6)
+        slab(L+" rear shut flange",[[(x,s*(inner_y(x,z)+.3),z) for z in zf] for x in (39.4,40.2)],
+             [[(x,s*22.5,z) for z in zf] for x in (39.4,40.2)],"fixed","green",.06)
     # c7: the sliver's top is the door corner's r RC_R offset by the 0.40 kerf (r RC_R+.40, concentric); it starts where that circle
     # touches the lip's outer edge (the tangent point's normal offset)
     # T4: 15 degrees short of vertical it leaves the circle on its tangent up to z_c, so the columns stay at least 0.03 apart
@@ -1402,7 +1466,30 @@ for s,L in SIDES:
     sl0=AX[1]+(RC_TAN[0]-AX[1])*(RC_CUT-KERF)/RC_CUT
     # c7 T4 (dispute4 A6): the sliver's foot is 0.30 inside the arch, buried in the rolled lip, so the joined stock under the kerf is 0.63 deep
     sl_lo=lambda x: ARC_Z+sqrt(max(0,(AR-.30)**2-(x-AX[1])**2))
-    side(L+" quarter sliver",[(x,x,sl_lo(x),zq(x),None) for x in chord_xs(zq,sl0,xf,err=KERF_ERR,mn=.03)+[xt,39.1,39.3,39.7]],s,curl=False)   # c7 T4 (A6): its end runs 0.7 into the quarter, so the fixed side of the vertical shut is 0.7 deep, not 0.3
+    RL29=AR+.33
+    if C29_FLANK:   # c29 2B-1: the quarter gains the skin the door gives up: the sliver under the corner plus a fill above it, one object
+        # its columns start at x 36.3 (0.14 tall there): ahead of that the arch flange's leg fills the lip under the door's corner
+        # ahead of x 37.0 its foot stands on the lip's outer edge (+0.02) instead of 0.30 inside it, clear of the flange's leg
+        x_sl=36.3; sl29=lambda x: sl_lo(x)+(ARC_Z+sqrt(max(0,(RL29+.02)**2-(x-AX[1])**2))-sl_lo(x))*(1-ease((x-36.6)/.4))
+        g1=side(None,[(x,x,sl29(x),zq(x),None) for x in [x_sl]+[x for x in chord_xs(zq,sl0,xf,err=KERF_ERR,mn=.03)+[xt]+seq(xt,39.1,6)[1:-1] if x>x_sl+.02]+[39.1,39.3,39.7]],s,curl=False,grids=True)
+        z0_=RC_CNR[1]-.3; RF=ROWS[:-1]
+        def fpt(u,f,curlf=None):
+            x=39.4; z=z0_
+            for _ in range(6):
+                zt=ZB(x)
+                z=z0_+(zt-z0_)*f if curlf is None else zt+.35*curlf
+                xk=xs29(z)+KERF; x=xk+(39.4-xk)*u
+            return x,z
+        cols_o,cols_i=[],[]
+        for u in seq(0,1,14):
+            o_,i_=[],[]
+            for f in ROWS:
+                x,z=fpt(u,f); o_.append((x,s*Y(x,z),z)); i_.append((x,s*inner_y(x,z),z))
+            for cf in (.35,.65,.85,.96,1):
+                x,z=fpt(u,None,cf); o_.append((x,s*Y(x,z),z)); i_.append((x,s*(W(x)-2.9),z))
+            cols_o.append(o_); cols_i.append(i_)
+        slab_grids(L+" quarter sliver",[g1,(cols_o,cols_i)])
+    else: side(L+" quarter sliver",[(x,x,sl_lo(x),zq(x),None) for x in chord_xs(zq,sl0,xf,err=KERF_ERR,mn=.03)+[xt,39.1,39.3,39.7]],s,curl=False)   # c7 T4 (A6): its end runs 0.7 into the quarter, so the fixed side of the vertical shut is 0.7 deep, not 0.3
     # c7 T4 (dispute4 A5, B1): the quarter keeps c6's own stations and, from its fifth row (f .18) up, c6's own columns, so
     # the crown band, the tail and the tool radius's overlap clamp (global; the 52.36-52.40 pair sets it) are c6's; the
     # four rows under that are spread from the moved arch, inside the excised annuli. Aft of x 48.26 both floors are the
@@ -1441,13 +1528,28 @@ for s,L in SIDES:
     rings(L+" rear arch flange",[[ap(AR,t,0),ap(12.9,t,0),ap(12.9,t,2),ap(RC_CUT,t,2),ap(RL,t,2),ap(RL,t,1),ap(AR-li,t,1),ap(AR-li,t,2),
           ap(AR-li,t,2,d1),ap(AR,t,2,d2)] for k,t in enumerate(th) for li,d1,d2 in [leg(k)]],"fixed","green",.08)
     _sd=strip28_dz if C28_FACE else None
-    strip(L+" front door rubbing strip",XF-1.0,4.3,13.7,15.2,s,L+"_front_door",out=.3,xb=(XF-1.0,3.95),dz=_sd)   # the black stops 0.1 under the chrome insert's top, so the two tops are not coplanar
-    strip(L+" rear door rubbing strip",6.0,RDS_END,13.7,15.2,s,L+"_rear_door",out=.3)   # R6: ends 0.40 from the arch lip
+    if C29_FLANK:   # c29 2B-5 (M7): the door moulding's section, level along both doors: silver top edge, black insert, silver centre,
+        # black lip (finished 16.30-15.95-15.40-14.90-14.45). The 6 mm ease sits on the wing strip, whose aft end rises onto the doors'
+        # centre band: eased on the door's front end it read as a hook, and the photo's door moulding is straight
+        _sh29=None
+        def _sw29(x): return strip28_dz(x)+ease((S_BAKE*x+X_BAKE+38.4)/6)*(S29[2]-15.3-strip28_dz(x))
+        _sd=_sw29
+        strip(L+" front door rubbing strip",XF-1.0,4.3,S29[3],S29[0]-.1,s,L+"_front_door",out=.3,xb=(XF-1.0,3.95))
+        strip(L+" rear door rubbing strip",6.0,RDS_END,S29[3],S29[0]-.1,s,L+"_rear_door",out=.3)
+    else:
+        strip(L+" front door rubbing strip",XF-1.0,4.3,13.7,15.2,s,L+"_front_door",out=.3,xb=(XF-1.0,3.95),dz=_sd)   # the black stops 0.1 under the chrome insert's top, so the two tops are not coplanar
+        strip(L+" rear door rubbing strip",6.0,RDS_END,13.7,15.2,s,L+"_rear_door",out=.3)   # R6: ends 0.40 from the arch lip
     strip(L+" wing rubbing strip",-36.0,XF-2.7,13.7,15.2,s,out=.3,xb=(-36.0,XF-3.0),dz=_sd)   # like the door strips: the black stops 0.1 under the chrome cap's top
     strip(L+" wing strip chrome",-35.9+(.4 if C28_FACE else 0),XF-2.8,14.75,15.3,s,c="silver",out=.36,inn=.1,xb=(-35.9+(.4 if C28_FACE else 0),XF-3.0),dz=_sd)
     strip(L+" side repeater",XF-4.95,XF-3.45,17.05,18.05,s,c="silver",out=.1,inn=.3)   # the wing's indicator repeater, 1.5 ahead of the door's shut line and 1.75 above the chrome (photographs); silver like the front indicator lens
     for nm,x0,x1 in (("front door",XF-1.0,4.3),("rear door",6.0,RDS_END+.6-.350234)):   # chrome insert along the top of each moulding; on the rear door it stops 0.35 short of the black, as before
-        strip(f"{L} {nm} strip chrome",x0+.6,x1-.6,14.75,15.3,s,f"{L}_{nm.split()[0]}_door","silver",out=.36,inn=.1,dz=_sd if nm=="front door" else None)
+        if C29_FLANK:
+            d29=_sh29 if nm=="front door" else None
+            # the silver top edge and the silver centre band are one object (two closed slabs), so the moulding adds no new part
+            slab_grids(f"{L} {nm} strip chrome",[strip(None,x0+.6,x1-.6,S29[1],S29[0],s,out=.36,inn=.1,dz=d29,grids=True),
+                       strip(None,x0+.6,x1-.6,S29[3]+S29[4],S29[2],s,out=.36,inn=.1,dz=d29,grids=True)],f"{L}_{nm.split()[0]}_door","silver",.06)
+        else:
+            strip(f"{L} {nm} strip chrome",x0+.6,x1-.6,14.75,15.3,s,f"{L}_{nm.split()[0]}_door","silver",out=.36,inn=.1,dz=_sd if nm=="front door" else None)
 bx("Cabin floor",-31.8,AX[1]-12.8,-23,23,7.0,7.9)   # c8 Item 2: at 5.9 it owns 6922 side rays under the raised rocker (probe), so it rises with it; c7: its end follows the rear axle, 1.29 ahead of the arch
 bx("Rear floor pan",AX[1]-13.3,41.5,-17,17,7.0,7.9)   # c7: its front edge follows the cabin floor's end with the same 0.5 overlap; the lowest visible side line is the rocker's bottom (5.9): the pan, tray and firewall ends used to hang 1.3 below it in the gaps beside the wheels
 prism("Engine undertray",[(-54.6,6.4),(-54.6,4.6),(-39.5,4.6),(-37.2,5.9),(-35.3,5.9),(-35.3,6.4)],-17,17)   # the tray's leading edge stays behind the front tyre's (-54.7 at z 4.6), so daylight shows between the valance's end and the wheel as in the photographs; behind the wheel it comes up to the sill line
@@ -1509,13 +1611,19 @@ if R2_ON: _r2_check()
 for s,L in SIDES:
     g=L+"_front_door"; tin=door_tin(XF)
     xs=[XF-1.75,XF-1.4,XF-.9,XF-.3,XF+.4,XF+1.4,XF+2.9,-22,-18,-14,-10,-6,-2,.5,2.1,3.0]
-    side(L+" front door skin",[(x,x,Z_SILL,None,tin) for x in xs]+[(arc(XR),arc(XR),Z_SILL,None,tin)],s,g)
+    _KICK[0]=C29_FLANK
+    side(L+" front door skin",[(x,x,k29_lo(Z_SILL),None,tin) for x in xs]+[(arc(XR),arc(XR),k29_lo(Z_SILL),None,tin)],s,g)
+    _KICK[0]=0
     bx(L+" front door hinge pad",XF+2,XF+4.4,s*(YP+.8),s*(YP+2),14.2,19.8,g,"green")
     xs=seq(XF+4.6,2.1,14)
     slab(L+" front door card",[[(x,s*(YP+tin(x,z)+.15),z) for z in seq(8.5,ZB(x)-.9,6)] for x in xs],
          [[(x,s*(YP+tin(x,z)-.9),z) for z in seq(8.5,ZB(x)-.9,6)] for x in xs],g,"black",.1)
     bx(L+" front armrest",-20,-8,s*(YP-.15),s*(YP+1.05),17.4,18.9,g)
     handle(L+" front door handle",-1.4,24.0,s,g)
+    if C29_FLANK:   # c29 2B-3 (M8): the lock cylinder, finished dia 0.90 standing 0.30 proud at x -0.10, z 24.88
+        lx,lz,lr=(-.10-X_BAKE)/S_BAKE,24.88/S_BAKE,.45/S_BAKE
+        prism(L+" front door lock",[(lx+lr*cos(t),lz+lr*sin(t)) for t in [2*pi*q/24 for q in range(24)]],
+              *sorted((s*(ly:=max(Y(lx+lr*u,lz+lr*v) for u in seq(-1,1,9) for v in seq(-1,1,9))+.005),s*(ly+.30/S_BAKE))),g=g,c="silver",r=.05)   # seated 0.005 off the skin's highest point under it, so it adds no intersection
     # One continuous window frame: a slim band up the A-pillar that eases into the header running back to the B-pillar.
     # Round 16 (G5): the opening's top (the header's underside) stands WT_UP higher and the header rail is 0.8 deep.
     def f_hi(x):
@@ -1620,8 +1728,12 @@ for s,L in SIDES:
         # Its underside is a 45-degree keel under the same lowest line, so the longer housing prints without support.
         def keel(y,z): return max(z,cz-2.2-1.25*hh+abs(y-cy))
         rows.append([(x2+.17*signed(cos(a)),s*(cy+hw*signed(cos(a))),keel(cy+hw*signed(cos(a)),cz-2.2+1.25*hh*signed(sin(a)))) for a in seq(0,2*pi,41)[:-1]])
-    weld_slivers(rings(L+" mirror housing",rows,g,"black",.07))
     face=[(x+.09,s*(29.2+(s*y-29.2)*.86),30.47+(z-30.47)*.79) for x,y,z in rows[-1]]
+    if C29_GLASS:   # c29 2A-7 (M8): the housing the photo's size, finished x -29.6..-19.8, z 28.0..32.9 (keel kept, steeper)
+        _P=[p for r in rows for p in r]; _x0,_x1=min(p[0] for p in _P),max(p[0] for p in _P); _z0,_z1=min(p[2] for p in _P),max(p[2] for p in _P)
+        _T=lambda p: ((-29.6-X_BAKE)/S_BAKE+(p[0]-_x0)*(9.8/S_BAKE)/(_x1-_x0),p[1],28.0/FIN+(p[2]-_z0)*(4.9/FIN)/(_z1-_z0))
+        rows=[[_T(p) for p in r] for r in rows]; face=[_T(p) for p in face]
+    weld_slivers(rings(L+" mirror housing",rows,g,"black",.07))
     rings(L+" mirror face",[[(x-.37,y,z) for x,y,z in face],face],g,"silver",.05)
     bx(L+" mirror arm",-23.7,-20.2,s*25.4,s*27.3,30.9,32.0,g)   # runs on under the longer housing
     g=L+"_rear_door"; tin=door_tin(XR)
@@ -1634,10 +1746,12 @@ for s,L in SIDES:
     # T4b (dispute6 §7): from the sill the cut runs up its 5-degree tangent with stations no more than 0.03 apart, so each
     # strip's rows start 0.32 apart, as on the circle beyond it
     XS6=[5.2,5.55,6.0,6.6,7.4,8.5,10,12,14.5,17,19.5,22,24.5,26.3,27.38,27.42,28.3,29.5,31,32.5,34,35,36,36.835,37.2,37.6,38.0,38.3,38.45,38.55,38.6]
+    if C29_FLANK: XS6=[x for x in XS6 if x<XE29-RC_R-.05]+[x for x in (XE29-RC_R,XE29-1.0,XE29-.6,XE29-.3,XE29-.15,XE29-.05,XE29)]   # c29 2B-1: the door ends at XE29 with c7's corner
     kn=sorted({x for x in XS6 if x<RC_X0 or x>RC_T0[0]}|{RC_X0,RC_T0[0],RC_TAN[0]})
     xs=([x for x in kn if x<=RC_X0]+seq(RC_X0,RC_T0[0],math.ceil((RC_T0[0]-RC_X0)/.03-1e-9)+1)[1:]
         +[x for a,b in zip(kn,kn[1:]) if a>=RC_T0[0] for x in chord_xs(rear_lo,a,b,err=KERF_ERR,mn=.03)[1:]])
-    top6,base6=side(None,[(x,x,rear_lo6(x),None,tin) for x in XS6],s,grids=True)
+    _KICK[0]=C29_FLANK
+    top6,base6=side(None,[(x,x,k29_lo(rear_lo6(x)),None,tin) for x in XS6],s,grids=True)
     top,base=[],[]
     for x in xs:
         i=max(k for k in range(len(XS6)-1) if XS6[k]<=x+1e-9); t=(x-XS6[i])/(XS6[i+1]-XS6[i])
@@ -1648,16 +1762,24 @@ for s,L in SIDES:
             for j in range(6):
                 z=lo+(zk-lo)*ROWS[j]/ROWS[6]; o_[j]=(x,s*Y(x,z),z); i_[j]=(x,s*(YP+tin(x,z)),z)
         top.append(o_); base.append(i_)
+    _KICK[0]=0
+    if C29_FLANK:   # c29 2B-1: above the corner the aft columns lean forward onto the seam (shear eased over 7 ahead of the end)
+        sh=lambda x,z: (xs29(z)-XE29)*ease((x-(XE29-7.))/7.)
+        top=[[(p[0]+sh(p[0],p[2]),p[1],p[2]) for p in col] for col in top]
+        base=[[(p[0]+sh(p[0],p[2]),p[1],p[2]) for p in col] for col in base]
     o=slab(L+" rear door skin",top,base,g,"green",.1)
     # c6's tool radius, pinned: the overlap clamp is global, so the cut's dense stations would shrink it on the whole skin
     o.modifiers[0].width,o.modifiers[0].use_clamp_overlap=.014257744420321052,False
     bx(L+" rear door hinge pad",8.95,11.35,s*(YP+.8),s*(YP+2),14.2,19.8,g,"green")
     def card_lo(x):   # 0.9 above the cut, and 0.9 out from it along the normal where the cut runs steep round the arch
         return max(8.5,rear_lo(x)+.9,ARC_Z+sqrt(max(0,(RC_CUT+.9)**2-(x-AX[1])**2)) if abs(x-AX[1])<=RC_CUT+.9 else 0)
-    xs=sorted(set(seq(11.6,36,16))|set(chord_xs(card_lo,AX[1]-RC_CUT-.9,36,err=.01)))
+    xc1=min(36,xs29(29.0)-.9) if C29_FLANK else 36   # c29 2B-1: the card stays >= 0.45 inside the new shut
+    xs=sorted(set(seq(11.6,xc1,16))|set(chord_xs(card_lo,AX[1]-RC_CUT-.9,xc1,err=.01)))
     slab(L+" rear door card",[[(x,s*(YP+tin(x,z)+.15),z) for z in seq(card_lo(x),ZB(x)-.9,6)] for x in xs],
          [[(x,s*(YP+tin(x,z)-.9),z) for z in seq(card_lo(x),ZB(x)-.9,6)] for x in xs],g,"black",.1)
-    handle(L+" rear door handle",31.85,24.9,s,g)
+    if C29_FLANK:   # c29 2B-2 (M8): 1.85 finished forward and 1.4x taller (2.05 visible)
+        handle(L+" rear door handle",30.04,24.9,s,g,k=1.4)
+    else: handle(L+" rear door handle",31.85,24.9,s,g)
     # below the belt bead the upright's inner face stands 0.3 further in, clear of the door skin's own inner face
     fslab(L+" rear frame B-side",[[(x,z) for z in seq(ZB(x)-.35,wt(x)+HD_UP-.12,9)] for x in (5.49,6.87,8.24)],g,s,tuck=belt_tuck,
           lo=lambda x,z: -.9 if z<ZB(x)+.6 else max(-.6,.01-.61*(1-gh_r(x,z))))
@@ -1675,7 +1797,7 @@ for s,L in SIDES:
     # 0.40 shut line runs on unbroken behind it; the fixed quarter light starts 0.40 aft.
     dxf=0. if R3_FB>=1 else xd(ZB(38)-.05)-xd_c8(ZB(38)-.05)   # c9 R3: the cheek follows the divider's foot (fallback 1: c8 x)
     CHEEK_X0,CHEEK_X1=35.49+dxf,38.43+dxf; cheek_top=ZB(38)+.5+.8   # ends 0.2 ahead of the belt bead's end
-    fslab(L+" quarter cheek",[[(x,z) for z in seq(ZB(x)+.3,cheek_top,4)] for x in seq(CHEEK_X0,CHEEK_X1,9)],g,s,tuck=belt_tuck)   # tucked like the frames: the belt bead stays proud of it
+    if not C29_GLASS: fslab(L+" quarter cheek",[[(x,z) for z in seq(ZB(x)+.3,cheek_top,4)] for x in seq(CHEEK_X0,CHEEK_X1,9)],g,s,tuck=belt_tuck)   # c29 2A-3: deleted, the divider's foot meets the shut   # tucked like the frames: the belt bead stays proud of it
     window_return("rear header return",8.24,wt(8.24)+WT_UP,1,2.4)
     tx1=min(24.8,min(xd(z)-.85 for z in (header_z1-.55,header_z1))-.1)
     trim_cols=[[(x,z) for z in seq(wt(x)+HD_UP-.55,wt(x)+HD_UP,2)] for x in seq(5.49,tx1,14)]
@@ -1683,7 +1805,7 @@ for s,L in SIDES:
     assert all(max(p[0] for p in a)<min(p[0] for p in b) for a,b in zip(trim_cols,trim_cols[1:])), "R3 trim rail order"
     assert tx1<=hx1+.2, "R3: the trim's end stays with the header's"
     fslab(L+" rear frame header trim",trim_cols,g,s,"silver",lo=.3,hi=.85)
-    fslab(L+" rear belt trim",[[(x,z) for z in seq(ZB(x)-.05,ZB(x)+.5,2)] for x in seq(5.25,38.63,18)],g,s,"silver",lo=.3,hi=.85,tuck=belt_tuck)
+    fslab(L+" rear belt trim",[[(x,z) for z in seq(ZB(x)-.05,ZB(x)+.5,2)] for x in seq(5.25,(xs29(ZB(35)+.5)+.03 if C29_FLANK else 38.63),18)],g,s,"silver",lo=.3,hi=.85,tuck=belt_tuck)
     if not no_glass:   # G1: the rear door's pane, up to the divider (0.35 into it, square to its lean)
         zdiv=lambda x: 29.4+(xd(29.4)-1.175+.47-x)/XDS
         top=lambda x: min(wt(x)+WT_UP,zdiv(x)-.35)
@@ -1764,7 +1886,8 @@ for s,L in SIDES:
     def eoff(x,z): return roof_rw(x)-(fy(z)-gh_d(x,z))
     def sk_hi(x,z):   # 0.40 inside the pane's inner face (-.25) low down, 0.30 inside the eave's outer face from the window top up
         T=wt(x)+WT_UP; return -.72+(eoff(x,z)-.3+.72)*ease((z-T+.9)/.4)
-    fslab(L+" roof eave skirt",[[(x,z) for z in seq(wt(x)+WT_UP-1.7,wt(x)+1.58,10)] for x in seq(-7.0,27.6,54)],"fixed",s,"black",
+    sk29=lambda x: 1.2*ease((x+7)/3)*(1-ease((x-24.0)/3.6)) if C29_GLASS else 0.   # c29 2A-1 (M1): the skirt's foot 1.2 up over the door windows
+    fslab(L+" roof eave skirt",[[(x,z) for z in seq(wt(x)+WT_UP-1.7+sk29(x),wt(x)+1.58,10)] for x in seq(-7.0,27.6,54)],"fixed",s,"black",
           lo=lambda x,z: sk_hi(x,z)-.85,hi=sk_hi)
     # One uninterrupted sail: the bottom feathers into the fixed deck and the head underlaps the roof.
     n,m=21,13; grid=[]
@@ -1835,7 +1958,8 @@ for s,L in SIDES:
     cxq=(lo_+hi_)/2
     zt_=min(seq(29.0,34.0,201),key=lambda z: math.hypot(CQ(z)-.1-cxq,z-czq))
     phT=math.atan2(zt_-czq,CQ(zt_)-.1-cxq)
-    loop=[[(x,zo),(x,zi)] for x in seq(39.03,cxq,8)[:-1]]
+    x_ls=max(xd(zi)-.325,xs29(zo))+.40 if C29_FLANK else 39.03   # c29: the belt bar runs forward to 0.40 behind the divider's foot
+    loop=[[(x,zo),(x,zi)] for x in seq(x_ls,cxq,max(8,int((cxq-x_ls)/.6)))[:-1]]
     for ph in seq(-pi/2,phT,17):
         t=(ph+pi/2)/(phT+pi/2); w=.39+(.55*cos(phT)-.39)*t
         d=Vector((cos(ph),sin(ph))); C2=Vector((cxq,czq))
@@ -1858,7 +1982,7 @@ for s,L in SIDES:
     # edge at the c9 top's height is tucked, so no c9-height column stands aft of the divider; the one slope down to the
     # tucked top stays ahead of the divider's edge. No column is added (a step column folds the slab).
     x_div=(30.98-X_BAKE)/S_BAKE   # the ruled c9 divider edge, finished x 30.98 at z 31
-    x_tk=xd_rear(zct+.6)          # the same edge at the c9 top (zct+.6)
+    x_tk=(xd29 if C29_GLASS else xd_rear)(zct+.6)          # the same edge at the c9 top (zct+.6)
     xs_lo=seq(xdb(zct)-1.0,39.6,16)
     fslab(L+" quarter shut backer low",[[(x,z) for z in seq(ZB(x)+.1,(ZB(x)+.35 if x>=x_tk-1e-9 else zct+.6),5)] for x in xs_lo],"fixed",s,"black",lo=-2.45,hi=lambda x,z: bk_hi(x,z)-(.25 if bk_hi(x,z)<-1 else 0))   # 0.25 off the strip's faces
     print(L,"c10 R3 low backer: divider x %.3f design at z31, %.3f at the c9 top z %.3f; C-pillar front edge at the belt x %.3f, columns %d, first column %.3f"%(x_div,x_tk,zct+.6,CQ(ZB(39.6)+.5),len(xs_lo),xs_lo[0]))
@@ -2064,7 +2188,10 @@ for s,L in SIDES:
 DASH=[(-30.7,7.7),(-30.7,29.8),(-22.3,29.8),(-20.5,28.0),(-20.5,22.5),(-22.0,21.0),(-29.2,13.8),(-29.2,7.7)]
 prism("Dashboard and toe board",DASH,-21.4,21.4,r=.3)
 for s,L in SIDES:   # the ends stay above the door hinge barrels' sweep
-    prism(L+" dashboard end",[(-30.7,20.5),(-30.7,29.8),(-22.3,29.8),(-20.5,28.0),(-20.5,22.5),(-22.0,21.0),(-22.5,20.5)],*sorted((s*21.0,s*23.2)),r=.3)
+    if C29_GLASS:   # c29 2A-8: the top clipped to 0.10 under the belt line, so it no longer stands over the belt behind the mirror
+        _de=lambda x: min(29.8 if x<=-22.3 else 29.8-(x+22.3),ZB(x)-.10)
+        prism(L+" dashboard end",[(-30.7,20.5)]+[(x,_de(x)) for x in seq(-30.7,-20.5,35)]+[(-20.5,22.5),(-22.0,21.0),(-22.5,20.5)],*sorted((s*21.0,s*23.2)),r=.3)
+    else: prism(L+" dashboard end",[(-30.7,20.5),(-30.7,29.8),(-22.3,29.8),(-20.5,28.0),(-20.5,22.5),(-22.0,21.0),(-22.5,20.5)],*sorted((s*21.0,s*23.2)),r=.3)
 def bonnet_front0(v):   # the lip's thickening is measured from here, so it stays where the lens clearances were set
     x=-70.0
     for _ in range(14):
@@ -2843,6 +2970,7 @@ head_in=lambda x,y,z: lens_in(x,y,z)-XIN_A/FIN*xin_w(y)
 ind_in=lens_in
 # c28 2A-4: lamp28_relief on the dense clear-lens faces only (perimeter and first-hit outline as moved by d28). Finished mm; the
 # relief fades to 0 over the lens's top and bottom 8 %, so the edges stay where they are. Positive = into the lens.
+C29_DD=.35   # c29 2C-2 dish depth: fallback .35 taken (at .55 the dishes read as dark "eyes")
 C28_BOWL, C28_DISH = 1, 1   # fallback 1 (if the bowl reads as eyes): C28_DISH 0 keeps the rim ring and the lands
 def _lens_t(x,y,z):
     lo,hi=lamp_lo(x,y),HTOP_AT.get((x,y)) or LTF(x,y)
@@ -2853,6 +2981,13 @@ def head28_rel(x,y,z):
         rho=math.hypot(a-11.8,(t-.58)*H)
         if rho<2.2: r+=.35*(1-(rho/2.2)**2)**2*C28_DISH
         elif rho<2.6: r-=.10*math.sin(math.pi*(rho-2.2)/.4)
+    if C29_FACE2 and C29_REFL:   # c29 2C-2: two round reflectors (no compartment): dishes 0.55 deep, each with a 0.12 proud rim ring 0.40 wide
+        r=0.0; rim=0.0   # the outboard one at |y| 16.45, the cast of F (2015,1372)
+        for ac,rc in ((11.8,2.2),(16.45,1.9)):
+            rho=math.hypot(a-ac,(t-.58)*H)
+            if rho<rc: r+=C29_DD*(1-(rho/rc)**2)**2
+            elif rho<rc+.4: rim=min(rim,-.12*math.sin(math.pi*(rho-rc)/.4))
+        return f*(r+rim*ease((1-t)/.25)*ease(t/.15))/FIN   # the proud rim fades out towards the lens's top and foot, clear of the landing
     r+=.20*ease((a-14.85)/.15)*(1-ease((a-20.85)/.15))*ease((t-.05)/.08)*(1-ease((t-.77)/.08))
     return f*r/FIN
 def ind28_rel(x,y,z):
@@ -3703,6 +3838,8 @@ if C28_WHEEL:
     C5_WELL=[(-2.60,3.70),(-2.60,6.60),(1.978,6.60),(1.978,C5_DISC[1]),(C5_DISC[2]-C5_DISC[3],C5_DISC[1]),
              (C5_DISC[2]-C5_DISC[3],C5_DISC[0]),(C28_FLOOR,C5_DISC[0]),(C28_FLOOR,3.70)]
 # horizontal pin prints only where its chord is a bead wide, so 0.50 left 2 layers at some phases and 0.54 keeps >= 3.
+C29_SPK=1.49   # c29 2C-4 spoke half-width (fallback 1.55)
+C29_PH={'front':15.0,'rear':19.0}   # c29 2C-4 window phase, degrees anticlockwise seen from the L side (K04, measured +15/+21)
 C5_LUG=(1.78/FIN,.56/FIN,.27/FIN,.35/FIN,.45/FIN,.10/FIN)
 def c5_hw(r):
     """Window half-angle at radius r: monotone cubic (Fritsch-Carlson) through C5_WIN, so the sides are smooth and never
@@ -3714,6 +3851,7 @@ def c5_hw(r):
         return 0.0 if e*d0<=0 else (3*d0 if d0*d1<=0 and abs(e)>3*abs(d0) else e)
     m=[end(h[0],h[1],d[0],d[1])]+[0.0 if d0*d1<=0 else 3*(h0+h1)/((2*h1+h0)/d0+(h1+2*h0)/d1)
        for h0,h1,d0,d1 in zip(h,h[1:],d,d[1:])]+[end(h[-1],h[-2],d[-1],d[-2])]
+    if C29_FACE2: return pi/5-math.asin(C29_SPK/r)   # c29 2C-4: parallel-sided flat spokes 2*C29_SPK wide, straight window sides
     if r<=k[0][0]: return k[0][1]+(r-k[0][0])*m[0]   # the wedge keeps narrowing into the hub, as photographed
     if r>=k[-1][0]: return k[-1][1]
     for i,((a,u),(b,v)) in enumerate(zip(k,k[1:])):
@@ -3795,7 +3933,7 @@ def c5_wheel(x,n,s,L,g):
     circ=lambda c,r,m=32: [(c[0]+r*cos(t),c[1]+r*sin(t)) for t in [2*pi*q/m for q in range(m)]]
     lugs=[]
     for j in range(5):
-        a=-pi/2+2*pi*j/5
+        a=-pi/2+2*pi*j/5+(math.radians(C29_PH[n]) if C29_FACE2 else 0)
         if C28_WHEEL:   # the outline to o front-CH, then 45 deg out to outline+CH at the face front and on through it
             wp=[(p.x*cos(a)-p.y*sin(a),p.x*sin(a)+p.y*cos(a)) for p in win]
             loft([(wp,1.60),(wp,front-C28_CH),(c28_grow(wp,C28_CH),front),(c28_grow(wp,C28_CH+.134),front+.134)])
@@ -4115,8 +4253,8 @@ C22_I2_HIDE=("Dash vent","Gauge bezel","Gauge dial","Gear knob","Gear lever","Se
 C22_CLEAR={"Centre console stack":([("z",">=",8.08)],[]),
     "Transmission tunnel":([("z",">=",8.08)],[]),
     "Dashboard and toe board":([("x",">=",-30.12),("z",">=",8.08)],[[("x","<=",-29.07),("z",">=",29.13)]]),
-    "L dashboard end":([("x",">=",-30.12)],[[("x","<=",-28.43),("z",">=",29.13)]]),
-    "R dashboard end":([("x",">=",-30.12)],[[("x","<=",-28.43),("z",">=",29.13)]]),
+    "L dashboard end":([("x",">=",-30.12)],[] if C29_GLASS else [[("x","<=",-28.43),("z",">=",29.13)]]),   # c29 2A-8: the belt clip already takes the top below the old corner box
+    "R dashboard end":([("x",">=",-30.12)],[] if C29_GLASS else [[("x","<=",-28.43),("z",">=",29.13)]]),   # c29 2A-8: the belt clip already takes the top below the old corner box
     "Parcel shelf":([],[[("x",">=",44.80),("z",">=",29.65)]]),
     "Rear bench back":([],[[("y",">=",16.94),("z","<=",20.45)],[("y","<=",-16.94),("z","<=",20.45)]]),
     "Rear bench cushion":([("z",">=",8.08)],[[("x",">=",25.60),("y",">=",16.94)],[("x",">=",25.60),("y","<=",-16.94)]]),
