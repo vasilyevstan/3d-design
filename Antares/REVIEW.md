@@ -1684,3 +1684,25 @@ The study is now `Exterior-study.blend` sha256 `c5ee3db63f4b8bbf793c6812815e7935
 ![c15 (left) and c16 (right): the A-pillar, trim on the photo line with the pillar skin down to it](views/Closed-c16-a-pillar.png)
 
 The study is now `Exterior-study.blend` sha256 `08f9a0fd0d8efc2262de76cf9bff26f9cd67610effe612ee64ac4997b9e39b65`; `build.py` rebuilds it with all 412 object hashes equal.
+
+## Step 35: round 18, candidate c17, the front face (withdrawn; the study stays c16)
+
+**Why.** The c15 lead ruled three front-face items:
+- the nose's lamps, bumper top and chrome strip sit 1.1–1.4 mm too high;
+- the upper bumper stands 1.43 mm forward;
+- the last 3/9 indicator-return crossings.
+
+**What happened.**
+- **Indicator return:** the per-row lining clamp made the crossings worse (587/560). The remaining crossings run across rows at the shared join base.
+- **Bumper heights:** lowering them alone collapses the lamp surround, opens a body-colour band under the lamps, and leaves the plate standing 1.05 proud of the strip, where the photo has it flush.
+- **Lamp stack:** its sheared inner arc failed the R 4.0 self-check, fitting 3.50.
+- **C5 brow roll:** the lead ruled it as the only part to ship. It passed its scoped gate: max 0.356 against 0.50, with c16 at 1.43. But the before/after zoom showed the chrome strip jogging back beside the plate, where the roll fades in, and the bumper face reading as a ledge. The photo's strip is one continuous line, so the roll was withdrawn (`C17_C5=0`).
+- `build.py` reproduces c16 with all 412 object hashes equal.
+
+**c18** builds the front face as one coupled change, as the c17 dispute ruling requires:
+- bumper heights, plate and strip together (plate z only, flush with the strip);
+- the lamp stack with its arc rebuilt as an exact R 4.0 circle;
+- `clamp=True` on the surround bevel;
+- the brow roll;
+- a strip-continuity gate like c12's;
+- the indicator join base rebuilt as one shared set of vertices.

@@ -2134,6 +2134,12 @@ RBf=[(x-.25*(1-ease((y-16)/10)),y) for x,y in RB]
 # the lens's foot) and its rounded brow tucks in further, so the corner is one faired painted plane from the bumper face to the
 # lens: the notch to the recessed jamb landing behind (a ledge, a 2.7 mm hole and the wing's end wall) is gone. The climb fades
 # in over |y| 21.5-24.5 (where the frame leaves the bumper's ledge) and out before the wing's front end (x -67.2 finished).
+# c17 C5 (dispute ruling): outboard of the plate the bumper's brow and its rubbing strip stand back by c5 (x only; the side
+# photograph's bumper and strip sit 1.4 finished further aft at |y| 15). Heights stay c16's; C17_C5=0 keeps c16's.
+C17_C5=0   # c17 C5 brow roll: gate passed (0.356) but the strip jogs back beside the plate and the bumper face reads as a ledge; held for c18 with the plate, heights and lamps together
+C5_AMP=1.37 if C17_C5 else 0.0
+def c5_g(y): return ease((abs(y)-8.2)/2.0)*(1-ease((abs(y)-21.5)/3.0))
+def c5(y,z): return C5_AMP*c5_g(y)*ease((z-13.6)/1.6)
 FB_TOP, FB_TUCK = 17.0, .80
 def fb_w(x,y): return ease((abs(y)-21.5)/3.0)*(1-ease((x+65.0)/.7))
 def fb_top(x,y):
@@ -2141,12 +2147,12 @@ def fb_top(x,y):
     return FB_TOP if w<=0 else FB_TOP+w*max(0.0,surround_lo(x,y)+.05-FB_TOP)
 def bumper_brow(x,y,z):
     hi=fb_top(x,y); t=max(0,(z-14.58)/(hi-14.58))
-    return (.98+FB_TUCK*fb_w(x,y))*(1-sqrt(max(0,1-t*t)))
+    return (.98+FB_TUCK*fb_w(x,y))*(1-sqrt(max(0,1-t*t)))+c5(y,z)
 def front_bumper():   # built once the lamp's frame (surround_lo) is defined, below
     band("Front bumper",FBf,12.5,fb_top,2.0,c="green",inset=bumper_brow,
          zs=lambda x,y,lo,hi:[lo,13.2,14.58]+[14.58+(hi-14.58)*sin(a) for a in seq(pi/24,pi/2,12)])
 for s,L in SIDES:   # the strip ends at the plate's frame, which hides it in the photographs
-    band(L+" front bumper rubbing strip",[(xof(FB,8.2),s*8.2)]+[(x,s*y) for x,y in FB if y>8.2],14.75,15.3,.8,c="silver",out=.2,mirror=False)   # same level as the door and wing chrome
+    band(L+" front bumper rubbing strip",[(xof(FB,8.2),s*8.2)]+[(x,s*y) for x,y in FB if y>8.2],14.75,15.3,.8,c="silver",out=.2,mirror=False,inset=(lambda x,y,z: c5(y,z)) if C17_C5 else None)   # same level as the door and wing chrome
 # c13 N1: the chin bar stands .25 back to 11.0, then the air dam steps CH_D back over 11.0-9.8 and falls nearly plumb (.1 per mm)
 # to the lowered lip, as the side photograph's foot does. The step is 69 degrees off vertical at its steepest; it overhangs the
 # recessed dam, which prints from the wheels-down orientation's bridges like c12's chin underside did.
@@ -2396,6 +2402,25 @@ LSOFT=1.5   # mm of plan arc the face's lean direction is averaged over where th
 SB_LO=16.75
 surround_lo=lambda x,y: lamp_lo(x,y)-.3-(lamp_lo(x,y)-.3-SB_LO)*(1-ease((abs(y)-21.5)/3.0))
 front_bumper()
+if C17_C5:   # c17 C5 sampled self-check: |y| 0-26 every 0.1, z 12.5-top every 0.05 (x on the bumper plan FBf)
+    def _brow16(x,y,z):
+        hi=fb_top(x,y); t=max(0,(z-14.58)/(hi-14.58))
+        return (.98+FB_TUCK*fb_w(x,y))*(1-sqrt(max(0,1-t*t)))
+    _n=_neg=_mono=_fwd=_gap=0; _gmax=-9
+    for _y in [i*.1 for i in range(261)]:
+        _x=xof(FBf,_y); _hi=fb_top(_x,_y); _prev=None
+        for _z in [12.5+.05*i for i in range(int((_hi-12.5)/.05)+1)]+[_hi]:
+            _v=bumper_brow(_x,_y,_z); _n+=1
+            if _v<-1e-9: _neg+=1
+            if _z>13.2 and _prev is not None and _v<_prev-1e-9: _mono+=1
+            _prev=_v
+            if _v<_brow16(_x,_y,_z)-1e-9: _fwd+=1
+            if _y>8.2 and 14.75-1e-9<=_z<=15.3+1e-9:   # strip back (FB + .6 behind its front, which is .2 out and c5 in) vs the face
+                _g=.25*(1-ease((_y-16)/10))+_v-c5(_y,_z)-.6; _gmax=max(_gmax,_g)
+                if _g>.05: _gap+=1
+    assert all(c5_g(_y)==0 for _y in seq(0,8.2,83))
+    print("C17 C5 self-check: c5 %.2f; %d samples, inset<0 %d, non-monotone above 13.2 %d, forward of c16 %d; strip-to-face gap max %.3f (>0.05: %d); c5=0 at |y|<=8.2"%(C5_AMP,_n,_neg,_mono,_fwd,_gmax,_gap))
+    assert _neg==0 and _mono==0 and _fwd==0 and _gap==0, "C17 C5 self-check"
 # The wing's top (the brow) runs forward over the lamp's outer top corner and meets the bonnet's rounded corner: one painted
 # surface from the lip's end across the wing, cut by the bonnet's corner and its diagonal shut line (BROW_GAP clear all round).
 # Its front edge stands on the lip's face line and falls from the lip's height to the wing's; its inner edge follows the
@@ -3506,7 +3531,7 @@ def bake_scale():
     return T
 T_BAKE=bake_scale()
 for job in SPLITS: cut_part(*job,T_BAKE)
-if N2_RET:   # c14 C14-4 fail-closed: the surround and chin exist, within 15 % of c12's triangle counts
+if N2_RET or C17_C5:   # c14 C14-4 fail-closed (c17: also with C5, which re-cuts the bumper under the surround): the surround and chin exist, within 15 % of c12's triangle counts
     for n,k12 in (("L lamp surround",5444),("R lamp surround",5442),("L lamp chin",3078),("R lamp chin",3078)):
         me=bpy.data.objects[n].data; me.calc_loop_triangles(); k=len(me.loop_triangles)
         print("C14-4 %s: %d triangles (c12 %d, %+.1f %%)"%(n,k,k12,100*(k-k12)/k12))
