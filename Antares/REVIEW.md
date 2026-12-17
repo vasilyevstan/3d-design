@@ -1833,3 +1833,39 @@ The study is now `Exterior-study.blend` sha256 `af8d08f21a36f94d5c3f1c210d75697a
 ![c23 (left) and c27 (right), high front three-quarter](views/Closed-c27-cowl.png)
 
 The study is now `Exterior-study.blend` sha256 `1319a971de7b29ce201c012ff3fb50efee84542a36f0f220f366bb61ec5daa26`; `build.py` rebuilds it with all 412 object hashes equal.
+
+## Step 43: round 18, candidate c28, the face and wheels rebuilt as one region (likeness only)
+
+**Why.** The owner saw no change across c23 to c27 and asked for substantial changes. Four models answered one brief (`car-experts/PROCESS.md`, "Region rebuilds"). They agreed:
+- the outline is already close (side p95 about 0.9 mm);
+- the car reads as a toy because of its graphics and surfaces (white lamp slabs, a dim grille, a soft lip, dished wheels), not its outline.
+
+Three reviewers wrote detailed difference catalogues: 47, 22 and more items, each with matched crops, sizes in mm and fixes. c28 rebuilds the whole face and the wheels in one candidate, from curves traced on the registered front and side photographs.
+
+**What changed** (flags `C28_FACE`, `C28_WHEEL`; 60 objects, all inside the named write set):
+- **Headlamps:** the outer end is 1.0 mm lower, where the front and side photographs agree; the inner end moves at most 0.2. Each lens gets a recessed compartment and a reflector bowl in place of the flat white slab, and the corner indicator gets six bands.
+- **Bonnet lip:** it comes down over the lamps, narrowing the dark gap from 0.55 to 0.25 mm. The bonnet's V creases are sharpened and run to the edge.
+- **Grille:** two black openings, about twice as tall, with chamfered slats.
+- **Below the indicator:** a crisp shelf replaces the rounded hump.
+- **Front strip:** it drops 0.9 mm at the corner and fades out along the side; skin, black strip and silver insert move together.
+- **Wheels:** windows go from 0.59 to 1.47 mm deep with the brake disc showing, with sharper corners, chamfered spoke edges, a shadow ring between face and rim, and a cap 0.30 proud.
+
+**Hard gates (all pass):**
+- manifold, with no new intersections;
+- every object outside the write set hash-identical to c27;
+- outline outside the region unchanged, with the side outline p95 improving from 0.859 to 0.827 mm.
+
+**OPEN:**
+- The lamp compartment reads rectangular; the photographs show round reflectors.
+- A light blotch on the lip beside the grille.
+- The grille slats are still dim.
+- The wheel windows are smaller and rounder than photographed.
+- The "D" indicator outline and the lamp divider groove were not built.
+
+![c27 (top) and c28 (bottom), front three-quarter](views/Closed-c28-face-front34.png)
+
+![c27 (top) and c28 (bottom): the headlamps and grille](views/Closed-c28-lamps.png)
+
+![c27 (left) and c28 (right): the wheel](views/Closed-c28-wheel.png)
+
+The study is now `Exterior-study.blend` sha256 `d62b427f0dba6c2bdb21f9c8d95bc311827063f4c676628fb6cd1e5081d3e8a1`; `build.py` rebuilds it.

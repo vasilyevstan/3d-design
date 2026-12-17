@@ -27,6 +27,23 @@ surface or generator change, the defender a trim or detail change or anything th
 critic joins for surface candidates; validation is lead + defender + one other. Each agent phase is time-boxed to 30 min.
 Agents keep their context within one candidate; a new candidate may start fresh agents.
 
+## Region rebuilds (from c28, Phase A)
+After c23 to c27 each changed one or two items by under 1 mm and the owner saw no change, a four-model consilium
+(the owner asked for "substantial changes that affect the model and lead it to the right direction") replaced the
+per-item loop for Phase A:
+- **Catalogues, not single items.** Each round starts from detailed difference catalogues by several reviewers. Every
+  item has matched photo and model crops, its size in mm, visibility at whole-car distance and a fix.
+- **One region per candidate.** Each candidate rebuilds a coupled region (face and wheels, glasshouse and flank, tail)
+  from master curves traced on the registered photographs. One flag per region, and a named write set.
+- **Three hard gates only.**
+  1. manifold, with no new intersections;
+  2. objects outside the write set hash-identical;
+  3. the outline outside the region no worse than +0.25 mm.
+
+  No negative controls and no per-item millimetre gates in Phase A.
+- **Accepted by eye** from photo | before | after triptychs at the registered and owner cameras.
+- **Every candidate must show a change the owner can see at whole-car distance.**
+
 ## Evidence rules
 - No invented shapes. Every target comes from a named photograph (or factory dimension) and the view it is read in.
 - Compare at the same matched camera and crop: photo left, model right, in the print palette. State the camera's
