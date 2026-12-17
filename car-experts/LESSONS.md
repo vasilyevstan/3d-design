@@ -160,3 +160,4 @@ of the matching section, with the candidate and the evidence.
 - **Look at the zoom before shipping.** A build that passes every number can still read wrong, like the S-wave at the rear corner. The before/after zoom at the photo camera is part of the gate.
 - **No photo panels in committed views.** Photo panels show the badge and the plate, so committed views show only the model.
 - **Strip edits need a continuity gate.** A chrome strip moved by a faded roll jogs where the fade starts, even when every position row passes (c17 brow roll beside the plate). Any edit to a strip carries a plan/elevation curvature gate (c12 style), and the plate, lamps and strip move as one coupled set.
+- **Measure the bands next to a part before moving it.** Three candidates (c17–c19) lowered the lamp stack under a fixed bonnet lip. The black band between them, already 0.51 against the photo's 0.11, only grew. Measuring that band first would have shown the lip was the part to move.

@@ -1733,3 +1733,22 @@ The packet's lamp guards now also fail on the indicator hold and the lens/openin
 ![c16 (left) and c18 (right): the indicator from the front, its slanted end](views/Closed-c18-indicator-front.png)
 
 The study is now `Exterior-study.blend` sha256 `7477c61b2af32943652413ef3579182f38a4861c31a907a6b9d82ceba2e0cacd`; `build.py` rebuilds it with all 412 object hashes equal.
+
+## Step 37: round 18, candidate c19, the nose height (not shipped; the study stays c18)
+
+**Why.** The front face was ruled lower as one coupled set: the lamps, bumper top, strip and plate by 1.05 mm, with the indicator join base following the brow. c18 had found that its lens-height self-check failed.
+
+**What happened.** The c19 ruling dropped the lens stack as one rigid block (D 1.03 design), while the protected bonnet lip kept its c18 climb. Built as scratch probes:
+- **Passed:** the lens height (|dH| 0.00026), strip continuity (|d2| ≤ 0.043, plate step 0.463), and the scoped nose outline (0.472; c16 1.43).
+- **Lens-top gate: failed** at 0.509 at the inboard end, and c18 also fails it.
+- **No-slot gate: failed.** The jamb and gutter landings show at the lip: |y| 9.5–9.8 at photo-front, and |y| 20.4–20.8 at owner-front34-high.
+- **Indicator:** passed only with the wing-slab fallback (471/447).
+- **The black band between the bonnet lip and the lens top grew** (median mm, photo-front):
+
+| Region | Photo | c18 | c19 probe |
+|---|---|---|---|
+| Headlamp | 0.11 | 0.51 | 0.68 |
+| Indicator | 0.61 | 0.39 | 0.45 |
+| Inner end | 0.22 | 0.82 | 1.22 |
+
+**Finding.** The photo has the lamp lower and the band above it thinner, so the bonnet lip over the lamps is too high, not just the lens. A rigid lens drop cannot reach that. The next attempt at the nose has to move the lip over the lamps together with the lens, while keeping the level straight edge between the lamps (R4). Part A stays behind `C18_A=0`; `build.py` reproduces c18 with all 412 object hashes equal.

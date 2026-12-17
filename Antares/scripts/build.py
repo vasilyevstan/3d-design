@@ -342,14 +342,16 @@ T_KEYS=[(0,20.46),(0.5,20.46),(1,20.46),(1.5,20.46),(2,20.46),(2.5,20.46),(3,20.
         (20.5,23.5804),(21,23.6068),(21.5,23.6332),(22,23.6596),(22.5,23.686),(22.57,23.6897),(40,23.6897)]
 # c18 F3: the climb over the lamps is scaled by K18 about the protected level 20.46 (finished |y| <= 8.5 untouched), and the lamp
 # stack drops with it: D18T(a) is the drop at |y| a (design), 0.16 / 0.39 / 0.67 / 0.82 / 0.90 / 1.05 finished at 9.5 / 10 / 11 / 12 / 14 / 22.57.
-C18_A=0   # c18 Part A (F1 bumper/strip/plate D18 + brow c5, F3 lamp stack): ships whole or not at all
+C18_A=0   # c19 Part A OPEN (G3 headlamp top 0.509, no-slot); c19 Part A (A2 bumper/strip/plate D18 + brow c5; A1 lamp stack; the bonnet lip keeps c18's T16): ships whole or not at all
+C19=1 if C18_A else 0   # c19 A1: the lens stack is a rigid translation by d19 = D18 (lens-referenced consumers read c16 through ref16)
+EDGE16=0   # c19: 1 inside ref16 only, where edge_T and D18T read c16's
 D18=1.03 if C18_A else 0.0
 C18_F3=1
 K18=.675
 def D18T(a):
-    if not (C18_F3 and C18_A): return 0.0
+    if EDGE16 or not (C18_F3 and C18_A): return 0.0
     t=a*FIN; return 0.0 if t<=8.5 else (1-K18)*(curve(t,T_KEYS)-20.46)/FIN
-def edge_T(a): return (curve(a*FIN,T_KEYS)/FIN-D18T(a)) if (C18_F3 and C18_A) else curve(a*FIN,T_KEYS)/FIN   # the edge's top over |y| a, in design units
+def edge_T(a): return (curve(a*FIN,T_KEYS)/FIN-D18T(a)) if (C18_F3 and C18_A and not EDGE16) else curve(a*FIN,T_KEYS)/FIN   # the edge's top over |y| a, in design units
 if C18_F3 and C18_A:   # T16 at 0.01 over |y| 0-40 finished: never falls where c16's own curve does not (its Hermite keys overshoot by up to 1.2e-4), and equals c16's over 0-8.5
     _t16=[FIN*edge_T(i*.01/FIN) for i in range(4001)]; _t=[curve(i*.01,T_KEYS) for i in range(4001)]
     _d16=[b-a for a,b in zip(_t16,_t16[1:])]; _d=[b-a for a,b in zip(_t,_t[1:])]
@@ -2171,7 +2173,7 @@ def front_bumper():   # built once the lamp's frame (surround_lo) is defined, be
     band("Front bumper",FBf,12.5,fb_top,2.0,c="green",inset=bumper_brow,
          zs=lambda x,y,lo,hi:([lo]+[12.5+.1*i for i in range(1,7)]+[13.2]+[13.2+(FB_BEND-13.2)*i/4 for i in range(1,4)] if C18_A else [lo,13.2])+[FB_BEND]+[FB_BEND+(hi-FB_BEND)*sin(a) for a in seq(pi/24,pi/2,12)])   # c18: rows every 0.1 under the bend, where c5 starts
 for s,L in SIDES:   # the strip ends at the plate's frame, which hides it in the photographs
-    band(L+" front bumper rubbing strip",[(xof(FB,8.2),s*8.2)]+[(x,s*y) for x,y in FB if y>8.2],14.75-D18,15.3-D18,.8,c="silver",out=.2,mirror=False,inset=(lambda x,y,z: c5(y,z)) if (C17_C5 or C18_A) else None)   # same level as the door and wing chrome
+    band(L+" front bumper rubbing strip",[(xof(FB,8.2),s*8.2)]+[(x,s*y) for x,y in FB if y>8.2],14.75-D18,15.3-D18,.8,c="silver",out=.2,mirror=False,inset=(lambda x,y,z: c5(y,z)) if (C17_C5 or C18_A) else None,sub=12 if C18_A else 3)   # same level as the door and wing chrome; c19: plan sampled 4x finer, so the fade's curvature is not carried by 1.0-long facets
 # c13 N1: the chin bar stands .25 back to 11.0, then the air dam steps CH_D back over 11.0-9.8 and falls nearly plumb (.1 per mm)
 # to the lowered lip, as the side photograph's foot does. The step is 69 degrees off vertical at its steepest; it overhangs the
 # recessed dam, which prints from the wheels-down orientation's bridges like c12's chin underside did.
@@ -2271,7 +2273,7 @@ N2_RET=1   # c18 Part B (F4, dispute-c18 item 1): shipped with repair 1 and the 
 N2_LEAN=1
 N2_DX=1.55   # c16 R2 fallback 1: the lean's X (finished mm aft of c12's end); 1.20 moves the end face and TIP_X0 forward in proportion
 def x_end_d(z):   # design z -> design x of the end face
-    zf=z*FIN; return ((-64.03-(1.55-N2_DX)+.72*(ease5((20.45-zf)/1.05) if N2_LEAN else 0))-X_BAKE)/S_BAKE
+    zf=(z+(D18 if C19 else 0.0))*FIN; return ((-64.03-(1.55-N2_DX)+.72*(ease5((20.45-zf)/1.05) if N2_LEAN else 0))-X_BAKE)/S_BAKE
 XC_T=x_end_d(30.0)
 XC=XC_T if N2_RET else NX(-63.3)   # the indicator's aft end at its top, on the wing's side
 XC_LO=XC   # its foot's (set below from lamp_lo when N2_RET)
@@ -2300,8 +2302,23 @@ LTE=lambda x,y,g: edge_top(x,y)-LIP0-clear(x,y,CLR(y,g))-LDROP(y)   # the height
 YD0, YD1 = 21.6, 27.15
 GAP=.45   # the lip's clearance over the lens, square to the lip: the coupon's 0.4 plus 0.05 for the facets of the steep rise
 DOFF=cat(xof(LP,YD0),YD0)-LTE(xof(LP,YD0),YD0,GAP)
+if C19:   # c16's DOFF and edge memo caches, for ref16
+    EDGE16=1; _s19=(_NXE,_EDX); _NXE,_EDX={},{}
+    DOFF16=cat(xof(LP,YD0),YD0)-LTE(xof(LP,YD0),YD0,GAP); _NXE16,_EDX16=_NXE,_EDX; _NXE,_EDX=_s19; EDGE16=0
 LTD=lambda x,y: cat(x,y)-DOFF*(1-ease5((abs(y)-YD0)/(YD1-YD0)))
 LT=lambda x,y: min(LTE(x,y,GAP),cat(x,y)) if abs(y)<YD0 else LTD(x,y)   # the lamp tops' ceiling: GAP under the bonnet's lip, with a landing strip on top
+d19=lambda y: D18 if C19 else 0.0   # c19 A1: the one drop of the lens and bumper stack (design), every |y|
+_R16={}
+def ref16(f,x,y):   # c19 A1: f evaluated as c16 built it (c16 edge, c16 DOFF, c16 edge memo caches), memoised on (f, x, y)
+    global EDGE16,_NXE,_EDX,DOFF
+    if not C19: return f(x,y)
+    k=(f,round(x,6),round(y,6))
+    if k not in _R16:
+        sv=(_NXE,_EDX,DOFF); EDGE16=1; _NXE,_EDX,DOFF=_NXE16,_EDX16,DOFF16
+        try: _R16[k]=f(x,y)
+        finally: _NXE,_EDX,DOFF=sv; EDGE16=0
+    return _R16[k]
+LTc=lambda x,y: ref16(LT,x,y)-d19(y)   # c19 A1: the lens top, c16's translated down d19
 # The lens's inner end is not a wall: in the photographs it is an inclined, rounded arc that climbs from the lens's foot at the
 # grille to the lamp's full height over about 5 mm of |y|. ARC_YZ is that arc, (z, |y|) in finished-car mm; the lens's top at a
 # given |y| is the height where the arc stands there, and it meets the gap line under the lip in one rounded corner (smin).
@@ -2315,7 +2332,7 @@ ARC_YZ=[(18.242,9.367),(18.7641,9.4012),(19.2773,9.5033),(19.7727,9.6715),(20.24
         (21.4154,10.932),(21.7061,11.367),(21.9375,11.8363),(22.1057,12.3317),(22.2078,12.8449),(22.242,13.367)]
 ARC_YZ16=list(ARC_YZ)
 YARC=13.105   # past this the arc is above the gap line and the lens top is the gap line alone
-DARC=D18T(YARC)   # c18 F3: the whole circle drops by the edge's drop at YARC (design); ARC_YZ is regenerated from it, not offset per point
+DARC=d19(0) if C19 else D18T(YARC)   # c19 A1: the circle drops d19; c18 F3: the whole circle drops by the edge's drop at YARC (design); ARC_YZ is regenerated from it, not offset per point
 if DARC:
     ARC_YZ=[(18.242-FIN*DARC+4.0*math.sin(math.radians(7.5*k)),13.367-4.0*math.cos(math.radians(7.5*k))) for k in range(13)]
 ARC_DY=0.0   # registration allowance of the arc, finished-car mm of |y| (positive moves it outboard); set by the closed-loop comparison with the photographs
@@ -2332,35 +2349,53 @@ def arc_top(a):   # the arc's height at |y| a (design units), by bisection on th
     return _ARC[k]
 def LTF(x,y,am=None):   # am: the |y| the arc is read at (default the plan point's)
     a=abs(y) if am is None else am
-    return smin(LT(x,y),arc_top(a)) if a<YARC else LT(x,y)
+    return smin(LTc(x,y),arc_top(a)) if a<YARC else LTc(x,y)
 # c2 L2.5 item 3 (E3): over the lens's inner end the bonnet's underside came down 0.15 into the landing; the landing takes
 # E3C more clearance there (|y| 8.6-13.4 design), so it stands clear of the skin by +0.20 at every site.
 E3D=.12/FIN   # c2 L2.5-b: band() leans the face inboard, so the landing's top at finished |y| 11.4-12.2 is read at plan |y| 12.9-13.1; only a drop after the min, in plan |y|, reaches it
 wE3b=lambda a: ease((a-11.4)/.6)*(1-ease((a-13.3)/.6))
-LTL=lambda x,y: min(LTE(x,y,.28),cat(x,y)+.12)-E3D*wE3b(abs(y)) if abs(y)<YD0 else LTD(x,y)+.12
+LTL=lambda x,y: min(LTE(x,y,.28),ref16(cat,x,y)-d19(y)+.12)-E3D*wE3b(abs(y)) if abs(y)<YD0 else ref16(LTD,x,y)-d19(y)+.12   # c19 A1: the lip term follows the lip, the lens terms the lens
 # The lower edge sweeps up toward the corner, and its inner end rounds up on a quarter circle of LR (the real lamps' inner foot is a round corner).
 LR=0   # c2 L2.5 item 2: no round foot; the lens's inner end is the circle alone and its foot a square corner at (9.367, 18.10)
 def corner_lift(a):
     u=min(LR,max(0,a-YF))
     return LR-sqrt(max(0,LR*LR-(LR-u)**2))
-lamp_lo=lambda x,y: 17.75+LO_RISE*max(0,(abs(y)-17.5)/9.65)**1.7+corner_lift(abs(y))+TIP(x)-(max(DARC,D18T(abs(y))) if abs(y)<=YARC else D18T(abs(y)))
-if DARC:   # c18 F3 sampled self-check: the regenerated arc's 3-point radius, lamp_lo monotone in |y| as c16's, lens heights vs c16's
-    def _r3(p,q,r):
-        (x1,y1),(x2,y2),(x3,y3)=p,q,r; d=2*(x1*(y2-y3)+x2*(y3-y1)+x3*(y1-y2))
-        ux=((x1*x1+y1*y1)*(y2-y3)+(x2*x2+y2*y2)*(y3-y1)+(x3*x3+y3*y3)*(y1-y2))/d; uy=((x1*x1+y1*y1)*(x3-x2)+(x2*x2+y2*y2)*(x1-x3)+(x3*x3+y3*y3)*(x2-x1))/d
-        return sqrt((x1-ux)**2+(y1-uy)**2)
-    _ar=_r3(ARC_YZ[0],ARC_YZ[6],ARC_YZ[-1])
-    _xl=xof(LP,20/FIN); _lo=[lamp_lo(_xl,i*.01) for i in range(2716)]; _lo16=[a+(max(DARC,D18T(i*.01)) if i*.01<=YARC else D18T(i*.01)) for i,a in enumerate(_lo)]
-    _fall=lambda L: min(z-max(L[:i+1]) for i,z in enumerate(L)); _lm=0
-    print("C18 F3 lamp_lo over |y| 0-27.15 (plan x at 20): largest fall below its running max %.4f design (c16 %.4f); at |y| 13.1/22.1/27.15: %.4f / %.4f / %.4f (c16 %.4f / %.4f / %.4f)"
-          %(_fall(_lo),_fall(_lo16),_lo[1310],_lo[2210],_lo[2715],_lo16[1310],_lo16[2210],_lo16[2715]))
+lamp_lo=lambda x,y: 17.75+LO_RISE*max(0,(abs(y)-17.5)/9.65)**1.7+corner_lift(abs(y))+TIP(x)-(d19(y) if C19 else (max(DARC,D18T(abs(y))) if abs(y)<=YARC else D18T(abs(y))))
+def _r3(p,q,r):
+    (x1,y1),(x2,y2),(x3,y3)=p,q,r; d=2*(x1*(y2-y3)+x2*(y3-y1)+x3*(y1-y2))
+    ux=((x1*x1+y1*y1)*(y2-y3)+(x2*x2+y2*y2)*(y3-y1)+(x3*x3+y3*y3)*(y1-y2))/d; uy=((x1*x1+y1*y1)*(x3-x2)+(x2*x2+y2*y2)*(x1-x3)+(x3*x3+y3*y3)*(x2-x1))/d
+    return sqrt((x1-ux)**2+(y1-uy)**2)
+if C19:   # c19 gate G-H (lens rigidity), sampled every 0.01 finished |y| at plan x = xof(LP,|y|) and x -/+ 0.3
+    def _arc16(a):
+        y=a*FIN-ARC_DY; lo,hi=ARC_YZ16[0][0],ARC_YZ16[-1][0]
+        for _ in range(40):
+            m=(lo+hi)/2
+            if curve(m,ARC_YZ16)<y: lo=m
+            else: hi=m
+        return (lo+hi)/2/FIN
+    def _top16(x,a): t=ref16(LT,x,a); return smin(t,_arc16(a)) if a<YARC else t
+    _LTEG=lambda x,y: LTE(x,y,GAP)
+    _fall=lambda L: min(z-max(L[:i+1]) for i,z in enumerate(L))
+    _dh=_dhc=0.0; _lo={-.3:[],0:[],.3:[]}; _clr=(9,0)
+    for i in range(850,2716):
+        a=i*.01/FIN; x0=xof(LP,a)
+        for dx in (-.3,0,.3):
+            x=x0+dx; lo=lamp_lo(x,a); _lo[dx].append(lo)
+            if i>=937:
+                h16=_top16(x,a)-(lo+d19(a))
+                _dh=max(_dh,FIN*abs((LTF(x,a)-lo)-h16))
+                _ctl=smin(LT(x,a),arc_top(a)) if a<YARC else LT(x,a)   # negative control: LTF reading LT (c18 Part A's lens top)
+                _dhc=max(_dhc,FIN*abs((_ctl-lo)-h16))
+        _clr=min(_clr,(d19(a)-(ref16(_LTEG,x0,a)-_LTEG(x0,a)),i*.01))
+    _lf=min(_fall(L) for L in _lo.values())
     LH16={9.4:.6296,11.0:2.8295,14.0:4.1629,20.0:4.4400}   # c16's lens heights (finished |y|: height), frozen from the c16 read
     _LH={a:FIN*(LTF(xof(LP,a/FIN),a/FIN)-lamp_lo(xof(LP,a/FIN),a/FIN)) for a in LH16}
-    _dh=max(abs(_LH[a]-LH16[a]) for a in LH16)
-    print("C18 F3 self-check: arc drop %.4f design (%.3f finished), 3-point radius %.4f; foot %.3f top %.3f; lens heights %s (c16 %s) max |d| %.4f"
-          %(DARC,FIN*DARC,_ar,ARC_YZ[0][0],ARC_YZ[-1][0]," ".join("%.1f:%.4f"%(a,_LH[a]) for a in LH16)," ".join("%.4f"%LH16[a] for a in LH16),_dh))
-    assert abs(_ar-4.0)<=.05, "C18 F3 arc radius"
-    assert _dh<=.02, "C18 F3 lens height"
+    _dl=max(abs(_LH[a]-LH16[a]) for a in LH16); _ar=_r3(ARC_YZ[0],ARC_YZ[6],ARC_YZ[-1])
+    print("C19 G-H: (i) lens height |dH| vs c16 max %.5f fin over |y| 9.37-27.15 (x, x-/+0.3) [control LTF<-LT %.4f]; (ii) lamp_lo fall below running max %.6f; (iii) D - lip drop min %.4f design at |y| %.2f; LH16 %s (c16 %s) max |d| %.4f; arc drop %.4f design, 3-point R %.4f, foot %.4f top %.4f fin"
+          %(_dh,_dhc,_lf,_clr[0],_clr[1]," ".join("%.1f:%.4f"%(a,_LH[a]) for a in LH16)," ".join("%.4f"%LH16[a] for a in LH16),_dl,DARC,_ar,ARC_YZ[0][0],ARC_YZ[-1][0]))
+    assert abs(_ar-4.0)<=.05, "C19 arc radius"
+    assert _dh<=.02 and _lf>=-1e-6 and _clr[0]>=0 and _dl<=.02, "C19 G-H"
+    assert _dhc>.02, "C19 G-H negative control passed"
 if N2_RET:   # the lens's foot ends where the end face stands at the foot's own height
     for _ in range(30): XC_LO=x_end_d(lamp_lo(XC_LO,27.17))
     print("C14-4 end face: top x %.4f, foot x %.4f at z %.4f design; finished %.3f / %.3f"%(XC_T,XC_LO,lamp_lo(XC_LO,27.17),S_BAKE*XC_T+X_BAKE,S_BAKE*XC_LO+X_BAKE))
@@ -2439,7 +2474,7 @@ print("ITEM3 landing over lens: min %.4f at |y| %.2f"%min((d,y) for y,d in _e3f)
 # The divider between headlamp and indicator stands up the other way from the leaned face. In the photographs its top is about
 # 5 degrees further out than its foot in a front view, where the face's lean alone tilts it 6 degrees the other way (a
 # three-quarter view adds the lean's depth and reads about 17). The slide stands it up over |y| 17.5-26, clear of the lamp's ends.
-DIV_K, DIV_Z = .21, 20.0
+DIV_K, DIV_Z = .21, 20.0-d19(0)   # c19 A1: the divider's pivot moves with the lens, so the slide translates with it
 div_w=lambda y: ease((abs(y)-17.5)/4.2)*(1-ease((abs(y)-21.7)/4.3))
 lamp_slide=lambda x,y,z: DIV_K*div_w(y)*(z-DIV_Z)+end_slide(x,y,z)
 LSOFT=1.5   # mm of plan arc the face's lean direction is averaged over where the lamp turns on to the wing
@@ -3029,7 +3064,7 @@ for s,L in SIDES:
     SURR_CRISP=lambda i,j,m: j==m-1 and 3<=i<=6
     # c2 L2.5 item 2: under the lens the photographs show body paint, not black. The surround is black over the junction GY..YL0
     # (full height, surround_lo..LT) and above lamp_lo outboard of it; below lamp_lo a green chin of the same plan and face.
-    lands=[weld_slivers(band(L+" lamp surround",side_plan(JUN+HL+IND,EXT_S),surround_lo,LT,.5,c="black",lean=NOSE_LD,zl=18.2,mirror=False,out=.08,inset=surround_in,zq=corner_q,nz=6,slide=lamp_slide,soft=LSOFT,clamp=bool(C18_A),crisp=SURR_CRISP,split=(JC,lamp_lo,L+" lamp chin","green",3)))]   # one band surround_lo..LT, full tool radius; from YL0 (column JC) out, the part below lamp_lo is cut off as the green chin   # the brow stands on these; the surround fills the wedge between the lens's arc and the lip
+    lands=[weld_slivers(band(L+" lamp surround",side_plan(JUN+HL+IND,EXT_S),surround_lo,LTc if C19 else LT,.5,c="black",lean=NOSE_LD,zl=18.2,mirror=False,out=.08,inset=surround_in,zq=corner_q,nz=6,slide=lamp_slide,soft=LSOFT,clamp=bool(C18_A),crisp=SURR_CRISP,split=(JC,lamp_lo,L+" lamp chin","green",3)))]   # one band surround_lo..LT, full tool radius; from YL0 (column JC) out, the part below lamp_lo is cut off as the green chin   # the brow stands on these; the surround fills the wedge between the lens's arc and the lip
     for n,ys in (("headlamp",HL),("indicator",IND)):
         plan=side_plan(ys) if n=="indicator" else partys(LP,ys,s)
         hi_f,in_f,nzs=(head_hi,head_in,25) if n=="headlamp" else (LTF,ind_in,41)
