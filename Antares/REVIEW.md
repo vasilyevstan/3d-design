@@ -1752,3 +1752,17 @@ The study is now `Exterior-study.blend` sha256 `7477c61b2af32943652413ef3579182f
 | Inner end | 0.22 | 0.82 | 1.22 |
 
 **Finding.** The photo has the lamp lower and the band above it thinner, so the bonnet lip over the lamps is too high, not just the lens. A rigid lens drop cannot reach that. The next attempt at the nose has to move the lip over the lamps together with the lens, while keeping the level straight edge between the lamps (R4). Part A stays behind `C18_A=0`; `build.py` reproduces c18 with all 412 object hashes equal.
+
+## Step 38: round 18, candidate c20, the rear wheel arch's front edge (likeness only)
+
+**Why.** Since c7 the rear arch's visible lip had sat too far forward in front of the wheel (challenger 0.94 mm at photo-side). The c20 ruling also took the roof front with the pillar top, and the bonnet lip over the lamps lowered with the lens (Step 37's finding).
+
+**I3, the rear arch fore lip (DONE).** The lip's inner edge now follows the smaller of the current arch radius and a fitted circle (centre 40.688, 6.662 design; R 13.751), so it is convex by construction. Only the inner rows move, so the lip's outer edge stays under the skin. Errors against the photo-side lip are −0.001 / +0.100 / −0.064 / −0.161 mm (cap 0.60). The controls fail as required: c18 reads 0.943, and the inner rows moved 1.00 forward read 1.056. Tyre clearance is at least 1.66. Only `L/R rear rolled arch lip` changed.
+
+**I2 and I1 (OPEN).**
+- **I2:** the roof-front keys with the pillar-top lift failed the build's pillar check (0.880). Without the lift, the side photo reads the roof 0.68 high while the front photo still reads it low (1.05), so the two cameras disagree on the roof front.
+- **I1:** the bonnet lip lowered with the lens brought the black band to 0.53–0.57 (c18 0.51–0.82, photo 0.11–0.22). But it failed the lens-top gate (0.540) and the no-slot gate (gutter and jamb landings), and its taper hid the bumper band. Both are reverted.
+
+![c18 (left) and c20 (right): the rear wheel arch, its front edge on the photographed circle](views/Closed-c20-rear-arch.png)
+
+The study is now `Exterior-study.blend` sha256 `c90b6e4ffc6de92092495ddc5e1cefcfec3d91a83a8430d96cd2eb12f9e895c7`; `build.py` rebuilds it with all 412 object hashes equal.

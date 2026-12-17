@@ -81,6 +81,8 @@ HUB_Z = 9.45/1.02002
 # c7 O1: one axle datum for the wheels, their rig pivots and everything that follows the arch. The rear axle stands 87.300
 # finished behind the front one (audited side camera; it was 40.8, a wheelbase of 89.048).
 AX = (-46.5, 39.08623266232655)
+# c20: I1 bonnet lip lowered with the lens (C18_A on), I2 roof front keys + pillar top (R1_A), I3 rear arch fore lip; each ships alone
+C20_I1, C20_I2, C20_I3 = 0, 0, 1   # I1 OPEN (G3 top 0.540, no-slot, G2s v1200 after fallbacks XA .15/0, DL 1.10); I2 OPEN (G2 photo-side 0.779, photo-front 1.052; R1_A=1 fails _r1_pillar_check)
 poses = {"bonnet": ((-33.5, 0, 27), 1, 53), "boot": ((BOOT_X, 0, 27.6), 1, -52)}
 for s, label in ((-1, "L"), (1, "R")):
     for x, name in ((XF, "front"), (XR, "rear")):
@@ -271,10 +273,14 @@ def _w4_bitangent():
 W4_CB, W4_T1, W4_T2 = _w4_bitangent()
 W4_A1, W4_A2 = (math.atan2(p[1]-ARC_Z,p[0]-AX[0]) for p in (W4_T1,W4_T2))
 assert abs(math.degrees(W4_A1)-133.61)<.01 and abs(math.degrees(W4_A2)-145.19)<.01, (math.degrees(W4_A1),math.degrees(W4_A2))
-def _ray_circle(c,R,a):
-    ux,uz=cos(a),sin(a); wx,wz=AX[0]-c[0],ARC_Z-c[1]; b=ux*wx+uz*wz
+def _ray_circle(c,R,a,ax=None):   # c20 I3: the ray from (ax, ARC_Z), the front axle unless given
+    ux,uz=cos(a),sin(a); wx,wz=(AX[0] if ax is None else ax)-c[0],ARC_Z-c[1]; b=ux*wx+uz*wz
     return -b+sqrt(b*b-(wx*wx+wz*wz-R*R))
+# c20 I3: the rear arch's fore flank moves aft onto the photo's inner metal edge (C6): its edge is the intersection of the
+# AR-.53 disc and the least-squares circle C6 through the aft-moved lip points, so it stays convex by construction.
+C6_C, C6_R = (40.688, 6.662), 13.751
 def arch_edge(ax,a):
+    if ax==AX[1] and C20_I3: return min(AR-.53,_ray_circle(C6_C,C6_R,a,AX[1]))
     w=(math.degrees(a)-75)/30
     if ax!=AX[0] or w<=1e-9: return AR-.53
     w=min(1,w); w=w*w*(3-2*w)
@@ -342,15 +348,26 @@ T_KEYS=[(0,20.46),(0.5,20.46),(1,20.46),(1.5,20.46),(2,20.46),(2.5,20.46),(3,20.
         (20.5,23.5804),(21,23.6068),(21.5,23.6332),(22,23.6596),(22.5,23.686),(22.57,23.6897),(40,23.6897)]
 # c18 F3: the climb over the lamps is scaled by K18 about the protected level 20.46 (finished |y| <= 8.5 untouched), and the lamp
 # stack drops with it: D18T(a) is the drop at |y| a (design), 0.16 / 0.39 / 0.67 / 0.82 / 0.90 / 1.05 finished at 9.5 / 10 / 11 / 12 / 14 / 22.57.
-C18_A=0   # c19 Part A OPEN (G3 headlamp top 0.509, no-slot); c19 Part A (A2 bumper/strip/plate D18 + brow c5; A1 lamp stack; the bonnet lip keeps c18's T16): ships whole or not at all
+C18_A=1 if C20_I1 else 0   # c20 I1 (the lip lowered with the lens; c19 left it, G3 0.509 and no-slot); c19 Part A (A2 bumper/strip/plate D18 + brow c5; A1 lamp stack; the bonnet lip keeps c18's T16): ships whole or not at all
 C19=1 if C18_A else 0   # c19 A1: the lens stack is a rigid translation by d19 = D18 (lens-referenced consumers read c16 through ref16)
 EDGE16=0   # c19: 1 inside ref16 only, where edge_T and D18T read c16's
 D18=1.03 if C18_A else 0.0
 C18_F3=1
 K18=.675
+DL20,XA20=1.06,.20   # c20 I1: the lens group's drop (design) and the extra lip drop over the lens's inner end (finished)
+def smax20(a,b,k):
+    h=max(k-abs(a-b),0)/k
+    return max(a,b)+h*h*k/4
 def D18T(a):
     if EDGE16 or not (C18_F3 and C18_A): return 0.0
-    t=a*FIN; return 0.0 if t<=8.5 else (1-K18)*(curve(t,T_KEYS)-20.46)/FIN
+    t=a*FIN
+    if t<=8.5: return 0.0
+    if not C20_I1: return (1-K18)*(curve(t,T_KEYS)-20.46)/FIN
+    T=curve(t,T_KEYS); DLf=FIN*DL20   # c20 I1: the lip drops with the lens group, plus X over the lens's inner end
+    X=XA20*(1-ease((t-10.3)/2.4))
+    cap=20.46+.15*ease((t-8.637)/1.2)   # the edge's floor: leaves the level at y_f as the edge-plan assert needs
+    E=smax20(cap,T-DLf-X,.3)
+    return (T-E if t<22.0 else min(T-E,DLf*(1-ease5((t-22.0)/4.0))))/FIN
 def edge_T(a): return (curve(a*FIN,T_KEYS)/FIN-D18T(a)) if (C18_F3 and C18_A and not EDGE16) else curve(a*FIN,T_KEYS)/FIN   # the edge's top over |y| a, in design units
 if C18_F3 and C18_A:   # T16 at 0.01 over |y| 0-40 finished: never falls where c16's own curve does not (its Hermite keys overshoot by up to 1.2e-4), and equals c16's over 0-8.5
     _t16=[FIN*edge_T(i*.01/FIN) for i in range(4001)]; _t=[curve(i*.01,T_KEYS) for i in range(4001)]
@@ -695,7 +712,7 @@ def shell(name,grid,th,up,g="fixed",c="black",r=.08):
         top.append(tc); base.append(bc)
     return slab(name,top,base,g,c,r)
 # Roof crown fitted to the owner's side photograph (camera-corrected): front edge x -8, crest near x 10, then a steady fall to the C-pillar head.
-ZCR=[(-8.0,43.0),(-5,43.45),(-1,43.8),(3,44.05),(10,44.1),(17,43.9),(24,43.7),(29.2,43.35),(32.5,42.85)]
+ZCR=([(-8.0,43.80),(-5,44.00),(-1,44.20),(3,44.25)] if C20_I2 else [(-8.0,43.0),(-5,43.45),(-1,43.8),(3,44.05)])+[(10,44.1),(17,43.9),(24,43.7),(29.2,43.35),(32.5,42.85)]
 def zc(x): return curve(x,ZCR)            # never name a local variable zc
 def ry(x): return fy(zc(x)-1.2)-1.05      # about 20.7
 def roof_top(x,y): return zc(x)-1.2*(y/ry(x))**2
@@ -719,6 +736,7 @@ def a_lift(x): return a_line(x)-curve(x,A_KEYS0)
 # c16 R1 (a): the A-pillar's top (only the pillar band reads it; the frame and its trim keep a_line, see the c16 report).
 # R1_A=0: ruled fallback 2 -- (a) is OPEN: aft of x -14.2 the roof cap clips the lifted top, so the photo-side outline stays
 # 1.096 at u1588 (R A-pillar); read literally in f_hi/f_lo too it gives 0.802 and moves the R2 trim off the photo (p95 1.253).
+# c20 I2 fallback 2: with R1_A=1 _r1_pillar_check fails (band bottom - (trim top - 0.10) max 0.880 > 0; it reads a_line16, any ZCR keys)
 R1_ON=1; R1_A=0; R1_LA=.98; R1_B=.82
 def LA(x): return R1_LA*ease((x+19.8)/7.0) if R1_ON and R1_A else 0.
 def a_line16(x): return a_line(x)+LA(x)
@@ -2273,7 +2291,7 @@ N2_RET=1   # c18 Part B (F4, dispute-c18 item 1): shipped with repair 1 and the 
 N2_LEAN=1
 N2_DX=1.55   # c16 R2 fallback 1: the lean's X (finished mm aft of c12's end); 1.20 moves the end face and TIP_X0 forward in proportion
 def x_end_d(z):   # design z -> design x of the end face
-    zf=(z+(D18 if C19 else 0.0))*FIN; return ((-64.03-(1.55-N2_DX)+.72*(ease5((20.45-zf)/1.05) if N2_LEAN else 0))-X_BAKE)/S_BAKE
+    zf=(z+(D18 if C19 and not C20_I1 else 0.0))*FIN; return ((-64.03-(1.55-N2_DX)+.72*(ease5((20.45-zf)/1.05) if N2_LEAN else 0))-X_BAKE)/S_BAKE
 XC_T=x_end_d(30.0)
 XC=XC_T if N2_RET else NX(-63.3)   # the indicator's aft end at its top, on the wing's side
 XC_LO=XC   # its foot's (set below from lamp_lo when N2_RET)
@@ -2307,7 +2325,7 @@ if C19:   # c16's DOFF and edge memo caches, for ref16
     DOFF16=cat(xof(LP,YD0),YD0)-LTE(xof(LP,YD0),YD0,GAP); _NXE16,_EDX16=_NXE,_EDX; _NXE,_EDX=_s19; EDGE16=0
 LTD=lambda x,y: cat(x,y)-DOFF*(1-ease5((abs(y)-YD0)/(YD1-YD0)))
 LT=lambda x,y: min(LTE(x,y,GAP),cat(x,y)) if abs(y)<YD0 else LTD(x,y)   # the lamp tops' ceiling: GAP under the bonnet's lip, with a landing strip on top
-d19=lambda y: D18 if C19 else 0.0   # c19 A1: the one drop of the lens and bumper stack (design), every |y|
+d19=lambda y: (DL20*(1-ease5((FIN*abs(y)-22.0)/4.0)) if C20_I1 else D18) if C19 else 0.0   # c19 A1: the one drop of the lens and bumper stack (design), every |y|
 _R16={}
 def ref16(f,x,y):   # c19 A1: f evaluated as c16 built it (c16 edge, c16 DOFF, c16 edge memo caches), memoised on (f, x, y)
     global EDGE16,_NXE,_EDX,DOFF
@@ -2386,15 +2404,15 @@ if C19:   # c19 gate G-H (lens rigidity), sampled every 0.01 finished |y| at pla
                 _dh=max(_dh,FIN*abs((LTF(x,a)-lo)-h16))
                 _ctl=smin(LT(x,a),arc_top(a)) if a<YARC else LT(x,a)   # negative control: LTF reading LT (c18 Part A's lens top)
                 _dhc=max(_dhc,FIN*abs((_ctl-lo)-h16))
-        _clr=min(_clr,(d19(a)-(ref16(_LTEG,x0,a)-_LTEG(x0,a)),i*.01))
+        if i>=937: _clr=min(_clr,(FIN*(_LTEG(x0,a)-LTF(x0,a)+CLR(a,0.0)),i*.01))   # c20: the real lens-to-lip clearance above GAP
     _lf=min(_fall(L) for L in _lo.values())
     LH16={9.4:.6296,11.0:2.8295,14.0:4.1629,20.0:4.4400}   # c16's lens heights (finished |y|: height), frozen from the c16 read
     _LH={a:FIN*(LTF(xof(LP,a/FIN),a/FIN)-lamp_lo(xof(LP,a/FIN),a/FIN)) for a in LH16}
     _dl=max(abs(_LH[a]-LH16[a]) for a in LH16); _ar=_r3(ARC_YZ[0],ARC_YZ[6],ARC_YZ[-1])
-    print("C19 G-H: (i) lens height |dH| vs c16 max %.5f fin over |y| 9.37-27.15 (x, x-/+0.3) [control LTF<-LT %.4f]; (ii) lamp_lo fall below running max %.6f; (iii) D - lip drop min %.4f design at |y| %.2f; LH16 %s (c16 %s) max |d| %.4f; arc drop %.4f design, 3-point R %.4f, foot %.4f top %.4f fin"
+    print("C19 G-H: (i) lens height |dH| vs c16 max %.5f fin over |y| 9.37-27.15 (x, x-/+0.3) [control LTF<-LT %.4f]; (ii) lamp_lo fall below running max %.6f; (iii) clearance LTE(GAP) - lens top + extras min %.4f fin at |y| %.2f; LH16 %s (c16 %s) max |d| %.4f; arc drop %.4f design, 3-point R %.4f, foot %.4f top %.4f fin"
           %(_dh,_dhc,_lf,_clr[0],_clr[1]," ".join("%.1f:%.4f"%(a,_LH[a]) for a in LH16)," ".join("%.4f"%LH16[a] for a in LH16),_dl,DARC,_ar,ARC_YZ[0][0],ARC_YZ[-1][0]))
     assert abs(_ar-4.0)<=.05, "C19 arc radius"
-    assert _dh<=.02 and _lf>=-1e-6 and _clr[0]>=0 and _dl<=.02, "C19 G-H"
+    assert _dh<=.02 and _lf>=-1e-6 and _clr[0]>=-.002 and _dl<=.02, "C19 G-H"
     assert _dhc>.02, "C19 G-H negative control passed"
 if N2_RET:   # the lens's foot ends where the end face stands at the foot's own height
     for _ in range(30): XC_LO=x_end_d(lamp_lo(XC_LO,27.17))
@@ -3462,7 +3480,7 @@ for s,L in SIDES:
             row=[]
             for radius,stand in ((AR+.33,-.42),(AR+.26,.06),(AR-.06,.31),(AR-.30,.35),(AR-.50,.12),(AR-.53,-.55),(AR-.50,-1.18),(AR+.33,-1.18)):
                 if radius<AR: radius=AR-(AR-radius)*f
-                radius+=arch_d(x,a)   # c5 W4: the front roll follows the arch edge (0 on the rear and below 75 deg)
+                if n=="front" or radius<AR: radius+=arch_d(x,a)   # c5 W4: the front roll follows the arch edge (0 below 75 deg); c20 I3: on the rear only the rows inside AR, so the lip's outer edge stays under the door cut
                 if stand>0: stand*=f
                 xx,zz=x+radius*cos(a),ARC_Z+radius*sin(a)
                 row.append((xx,s*(Y(xx,zz)+stand),zz))
