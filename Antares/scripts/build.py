@@ -2078,33 +2078,44 @@ def front_bumper():   # built once the lamp's frame (surround_lo) is defined, be
          zs=lambda x,y,lo,hi:[lo,13.2,14.58]+[14.58+(hi-14.58)*sin(a) for a in seq(pi/24,pi/2,12)])
 for s,L in SIDES:   # the strip ends at the plate's frame, which hides it in the photographs
     band(L+" front bumper rubbing strip",[(xof(FB,8.2),s*8.2)]+[(x,s*y) for x,y in FB if y>8.2],14.75,15.3,.8,c="silver",out=.2,mirror=False)   # same level as the door and wing chrome
-def chin(x,y,z): return 3.0*(max(0,12.8-z)/4.8)**1.33 if z>=7.5 else 3.0*(5.3/4.8)**1.33+.858*(7.5-z)   # below 7.5 the curve goes on straight at its 40.6 degree slope (F4 lowered lip); undercut of the lower fascia: at most ~40 degrees off vertical, so it prints without support
+# c13 N1: the chin bar stands .25 back to 11.0, then the air dam steps CH_D back over 11.0-9.8 and falls nearly plumb (.1 per mm)
+# to the lowered lip, as the side photograph's foot does. The step is 69 degrees off vertical at its steepest; it overhangs the
+# recessed dam, which prints from the wheels-down orientation's bridges like c12's chin underside did.
+CH_D=3.2
+def chin(x,y,z): return .25*(1-ease5((z-11.8)/1.0))+CH_D*ease5((11.0-z)/1.2)+.1*max(0,9.8-z)
 # The intake and fog pockets are dished PKD into the lower bumper with soft walls (.4 below, .6 above, .5 at the sides), so
 # their green walls catch the light and the pockets read as recesses; the inserts lie on the dish floor, .08 proud of it.
-PKD=.5
+PKD,N1_DZ=.5,2.1
 def pocket(y,z):
     a=abs(y)
+    z=z+N1_DZ   # c13 N1: the pockets and their inserts drop 2.1 with the air dam
     wi=ease((11.5-a)/.5)*ease((z-8.9)/.4)*ease((11.0-z)/.6)   # the intake's
     wf=ease((a-13.8)/.5)*ease((20.2-a)/.5)*ease((z-8.5)/.4)*ease((12.0-z)/.6)   # the fog lamp's, taller: the photographed lamps are about twice as wide as high, where round 13's slits were four times
     return PKD*max(wi,wf)
 def lower_in(x,y,z): return chin(x,y,z)+pocket(y,z)
 LBP=[(xof(FBf,y),y) for y in seq(0,20.75,84)]+[(xof(FBf,21.4),21.4)]+[p for p in FBf if p[1]>22]   # dense across the pockets, then the plan's own corner
-LBZ=[8.0,8.3,8.5,8.6,8.7,8.8,8.9,9.0,9.1,9.2,9.3,9.6,10.0,10.4,10.5,10.6,10.7,10.8,10.9,11.0,11.2,11.4,11.5,11.6,11.7,11.8,11.9,12.0,12.4,12.8]
-weld_slivers(band("Front lower bumper",LBP,8.0,12.8,2.0,c="green",out=-.3,inset=lower_in,sub=1,zs=lambda x,y,lo,hi:LBZ))
-band("Front intake slot",part(FBf,0,11.15,1,46),9.2,10.5,.6,c="black",out=-.22,inset=lower_in,sub=1,nz=4)
+LBZ=[6.6,6.7,6.8,6.9,7.0,7.1,7.2,7.3,7.5,7.8,8.1,8.3,8.4,8.5,8.6,8.7,8.8,8.9,9.1,9.3,9.4,9.5,9.6,9.7]+[round(9.8+.1*i,1) for i in range(13)]+[11.2,11.4,11.6,11.8,12.0,12.2,12.4,12.6,12.8]
+assert sum(9.8-1e-9<=z<=11.0+1e-9 for z in LBZ)>=13 and all(b-a<=.1+1e-9 for a,b in zip(LBZ,LBZ[1:]) if 9.8-1e-9<=a and b<=11.0+1e-9)
+weld_slivers(band("Front lower bumper",LBP,6.6,12.8,2.0,c="green",out=-.3,inset=lower_in,sub=1,zs=lambda x,y,lo,hi:LBZ))
+band("Front intake slot",part(FBf,0,11.15,1,46),9.2-N1_DZ,10.5-N1_DZ,.6,c="black",out=-.22,inset=lower_in,sub=1,nz=4)
 # One rolled lip, fused to the chin: its face continues the chin's curve (.06 proud of the green face, so the colour change is a clean
 # line) and rolls under on a quarter circle of up to LIPR, which also leaves the underside no flat ledge at its front edge.
 # At the corners the lip rises towards the wheel arch, as the photographed valance does.
 # F4 (round 16): the lip hangs to 6.5 finished (6.37 design) across the nose and round the corner to |y| 25.5, as the side photograph
 # shows, and kicks up to its old 8.0 at the corner only over the plan's last 0.8 before the arch (finished x -62 to -61).
-LIPZ,LIPR,LIPT=6.37,.9,8.6
-def lip_lo(x,y): return LIPZ+(8.0-LIPZ)*ease((x+59.6)/.8)
-def lip_r(x,y): return min(LIPR,LIPT-lip_lo(x,y)-.2)
+# c13 N1: the lip hangs to 5.49 across the nose (1.18 tall) and kicks up to the c12 8.0/8.6 at the arch over the plan's last 1.6.
+LIPZ,LIPR=5.49,.5
+def lip_w(x,y): return ease((x+60.4)/1.6)
+def lip_lo(x,y): return LIPZ+(8.0-LIPZ)*lip_w(x,y)
+def lip_hi(x,y): return lip_lo(x,y)+1.18-.58*lip_w(x,y)
+def lip_r(x,y): return min(LIPR,lip_hi(x,y)-lip_lo(x,y)-.2)
+assert all(lip_r(x,0)>.35 for x in seq(-63,-58,101))
 def lip_in(x,y,z):
     z0=lip_lo(x,y); R=lip_r(x,y); t=(z0+R-z)/R
     return chin(x,y,z)+.24+(R*(1-sqrt(max(0,1-t*t))) if t>0 else 0)
-weld_slivers(band("Front spoiler lip",FBf,lip_lo,LIPT,2.0,r=.2,inset=lip_in,
-     zs=lambda x,y,lo,hi:[lo+lip_r(x,y)*(1-cos(a)) for a in seq(0,pi/2,9)]+[hi]))
+def lip_rows(x,y,lo,hi):
+    Z=[lo+lip_r(x,y)*(1-cos(a)) for a in seq(0,pi/2,9)]+[hi]; assert all(a<b for a,b in zip(Z,Z[1:])), Z; return Z
+weld_slivers(band("Front spoiler lip",FBf,lip_lo,lip_hi,2.0,r=.2,inset=lip_in,zs=lip_rows))
 PX=NX(-74.7)+74.7   # the plate keeps its 0.3 stand-off from the compressed bumper
 bx("Plate mounting pad",-74.64+PX,-73.25+PX,-8.45,8.45,11.7,15.1)
 band("Front plate blank",[(-75+PX,y) for y in seq(-8.2,8.2,5)],11.9,14.9,.8,c="silver",mirror=False,sub=1)  # top of the plate flush with the strip (1991 photo); the blank stands .15 proud of its black border
@@ -2123,11 +2134,13 @@ def clear(x,y,g):   # the vertical gap that leaves `g` square to the lip where t
     a=abs(y); s=(edge_top(x,a+.08)-edge_top(x,a-.08))/.16
     return g*sqrt(1+s*s)
 LDROP=lambda y: L_DROP*ease((abs(y)-19.0)/8.0)   # the lamp's top edge falls toward its outer end, as the cat-eye outline in the photographs does, and stays down to the tip: letting the drop end lifted the top by L_DROP just before it (an "ear")
-XC=NX(-63.3)   # the indicator's aft end, on the wing's side (c8 Item 3, +1.52, is OPEN: closed_return's fixed 29-column wing cannot follow a longer return)
+# c13 N2: N2_RET=1 moves the indicator's return 1.52 design aft (XC, TIP_X0, EXT); 0 keeps c12's.
+N2_RET=0
+XC=-60.940 if N2_RET else NX(-63.3)   # the indicator's aft end, on the wing's side (c8 Item 3, +1.52, is OPEN: closed_return's fixed 29-column wing cannot follow a longer return)
 # Past the plan's corner the lens's edges depend on |y| alone, so on the wing's side they stayed level for the last 1.3: a flat
 # tab with a square end. TIP closes both edges in from x -63.8 at the rate the corner was closing (0.1 each) and rounds the end
 # off over the last TIP_RL, so the lens ends as a tongue about 0.55 tall.
-TIP_X0, TIP_RL, TIP_RR = -63.8, .8, .8
+TIP_X0, TIP_RL, TIP_RR = (-62.28 if N2_RET else -63.8), .8, .8
 TIPT_RL, TIPT_RR = 2.1, 1.2   # the top edge rounds off over a longer run than the bottom: the photographed lens ends as a bullet whose top slopes into the wing, where round 13's ended in a near-vertical cut under a notched brow
 CAT_FALL, LO_RISE, L_DROP = .8, .45, .3   # how far the lens's top falls and its bottom rises toward the outer end: the photographed indicator ends nearly as tall as the lamp
 def tip(x,rl,rr):
@@ -2207,7 +2220,7 @@ HL=[YL0+d for d in (0,.1,.22,.36,.52,.7,.9,1.12,1.36,1.62,1.9,2.2,2.55,2.95,3.4)
 JUN=[GY]+[YL0-d for d in (.6,.25,.1) if YL0-d>GY+.05]; JC=3*len(JUN)   # JC: YL0's column in a band on JUN+HL+IND
 # The owner's side photographs show the indicator lens running about 2.5 round the corner on to the wing: past the plan's end
 # the lens, its surround and its top strip follow the wing's side (Y), each a constant step proud of it, and stop square at XC.
-EXT=[(-63.0,27.15),(XC,27.17)]
+EXT=[(-63.0+(XC+63.0)*k/6,27.15+.02*k/6) for k in range(7)] if N2_RET else [(-63.0,27.15),(XC,27.17)]
 def wing_wrap(x,y,z,proud,bow=0,tuck=0):
     w=ease5((x+64.9)/1.5)   # complete at the plan's last corner, so the lens does not stand proud of the wing there
     if w<=0: return bow
@@ -2347,6 +2360,22 @@ def brow_grid(s,tree):
     BROW_A[s]=A[0]
     return top,base
 
+# c13 N2.1: the port is found from geometry, not from c12's indices. J is the wing station whose tip-to-join x gap is nearest
+# N2_GAP (design); with none within N2_GAP_TOL an interpolated station is inserted at exactly N2_GAP. The seal-drop landmarks are
+# arc lengths back from the tip (c12's A[28]-A[20] and A[28]-A[25]); N2_TIPZ keeps the tip height the stitch's port starts at.
+N2_GAP, N2_GAP_TOL = 2.405, .10
+I3_D0, I3_D1 = 2.206162963088569, 1.3126237817434285
+N2_TIPZ, N2_PORT = {}, {}
+def n2_join(s,out,inside,tx):
+    gaps=[c[0][0]-tx for c in out]
+    J=min(range(len(out)),key=lambda j:abs(gaps[j]-N2_GAP))
+    if abs(gaps[J]-N2_GAP)>N2_GAP_TOL:
+        j=next(j for j in range(len(out)-1) if gaps[j]<N2_GAP<=gaps[j+1]); f=(N2_GAP-gaps[j])/(gaps[j+1]-gaps[j])
+        lerp=lambda A,B:[tuple(a+(b-a)*f for a,b in zip(p,q)) for p,q in zip(A,B)]
+        out.insert(j+1,lerp(out[j],out[j+1])); inside.insert(j+1,lerp(inside[j],inside[j+1])); J=j+1
+        print("N2 J side %d: station inserted at gap %.6f (between %.4f and %.4f)"%(s,out[J][0][0]-tx,gaps[j],gaps[j+1]))
+    print("N2 J side %d = %d, tip x %.6f, gap %.6f design"%(s,J,tx,out[J][0][0]-tx))
+    return J,out[J][0][0]
 def closed_return(s,L,lens,head,old,under):
     """Lay the painted skin out from the optical tooling edge, not from a second plan.
     The side starts on the lens foot/end, then shares its upper rail with the crown.
@@ -2381,7 +2410,7 @@ def closed_return(s,L,lens,head,old,under):
     # where the roll needs the depth, never below the lens top + I3_SEAT. Where the wing has no depth above the seal (its
     # outer tip) the rows keep the round-16 ramp (weight g).
     I3_R,I3_V,I3_SEAT,I3_E1=.48,.06,.04,.63
-    out,inside=wing_sections[s]; J=3; xj=out[J][0][0]
+    out,inside=wing_sections[s]; J,xj=n2_join(s,out,inside,upper[-1].x)
     # Below the optical cut, retain the actual original outside AND inside
     # columns. Above it the old extruded front wall ends behind the silver lens.
     j0=next(j for j,p in enumerate(out[0]) if p[2]>17.9)
@@ -2390,7 +2419,7 @@ def closed_return(s,L,lens,head,old,under):
         a=(j-j0)/(len(out[0])-1-j0); p=foot.lerp(upper[-1],a)
         p.x=foot.x+(upper[-1].x-foot.x)*ease(a/.42)
         p.y=s*Y(p.x,p.z); start.append(p)
-    tip=upper[-1]; zf=lambda x: ZB(x)+.35
+    tip=upper[-1]; zf=lambda x: ZB(x)+.35; N2_TIPZ[s]=tip.z
     print("BROW A %.2f ahead of the lens tip x %.2f"%(tip.x-BROW_A[s],tip.x))
     assert tip.x-BROW_A[s]>=.80, "lead L2.2 ruling: the brow's start A must stand at least 0.80 ahead of the lens tip"
     theta0=math.asin(1-(zf(tip.x)-tip.z)/shoulder_h(tip.x))
@@ -2587,13 +2616,15 @@ def closed_return(s,L,lens,head,old,under):
     # c3 3(a) (ruling-a5 1): at the lamp's outer tip the seal drop fell 0.22 -> 0.09 between seal points 21 and 22
     # (a V-step in the seal line). From I3_TIP on, the drop is a Hermite fade in arc length that leaves point 20 with its
     # own drop and slope and reaches 0 with zero slope at point 25, so the seal line descends monotonically into the c2 tip.
-    I3_TIP=(21,25); assert len(front)==29, len(front)
-    a0,a1=I3_TIP[0]-1,I3_TIP[1]
+    pick=lambda d: next(i for i,a in enumerate(arcfront) if a>=arcfront[-1]-d-1e-8)
+    a0,a1=pick(I3_D0),pick(I3_D1); I3_TIP=(a0+1,a1)
+    print("N2.1 landmarks side %d: %d columns, ramp start %d, first changed %d, zero end %d"%(s,len(front),a0,I3_TIP[0],a1))
     D=[q.z-z for q,z in zip(front,seat)]
     D0=D[a0]; S0=(D[a0]-D[a0-1])/max(1e-6,arcfront[a0]-arcfront[a0-1]); Lh=arcfront[a1]-arcfront[a0]
     for i in range(I3_TIP[0],a1):
         t_=(arcfront[i]-arcfront[a0])/Lh
         seat[i]=front[i].z-(D0*(2*t_**3-3*t_**2+1)+Lh*S0*(t_**3-2*t_**2+t_))
+    print("N2 seal line side %d: z %s monotone %s"%(s," ".join("%.3f"%z for z in seat[a0:]),all(seat[i+1]<=seat[i]+1e-9 for i in range(a0,len(seat)-1))))
     print("I3 roll: dT "+" ".join("%.2f"%(t-w(q)) for t,q in zip(T0,front))+" | K "+" ".join("%.2f"%k for k in K))
     print("I3 roll: R "+" ".join("%.2f"%R for R in Rr)+" | g "+" ".join("%.2f"%g for g in gg))
     sealed=[Vector((q.x,q.y,z)) for q,z in zip(front,seat)]
@@ -2706,8 +2737,8 @@ def swap_mesh(dst,src):   # dst takes src's mesh (and keeps its own name, group 
     bpy.data.objects.remove(src); bpy.data.meshes.remove(old)
 for s,L in SIDES:
     weld_slivers(band(L+" nose panel jamb landing",part(LP,GY,27.15,s,14),16.8,GT,2.0,c="green",lean=NOSE_LD,mirror=False),4e-4)   # the beak's landing: it sits 0.24 above
-    band(L+" fog lamp",part(FBf,14.6,19.4,s,23),9.1,11.1,.5,c="silver",mirror=False,out=-.22,inset=lower_in,sub=1,nz=4)
-    band(L+" fog lamp frame",part(FBf,14.2,19.8,s,25),8.8,11.4,.5,c="black",mirror=False,out=-.26,inset=lower_in,sub=1,nz=4)   # the lens stands .04 proud of its frame
+    band(L+" fog lamp",part(FBf,14.6,19.4,s,23),9.1-N1_DZ,11.1-N1_DZ,.5,c="silver",mirror=False,out=-.22,inset=lower_in,sub=1,nz=4)
+    band(L+" fog lamp frame",part(FBf,14.2,19.8,s,25),8.8-N1_DZ,11.4-N1_DZ,.5,c="black",mirror=False,out=-.26,inset=lower_in,sub=1,nz=4)   # the lens stands .04 proud of its frame
     band(L+" nose panel",part(LP,YN,27.15,s,12),lambda x,y: min(GT-.2,land(x,y)-.4),land,2.0,c="green",lean=NOSE_LD,zl=18.2,mirror=False)
     # The black surround shows as a thin outline and as the divide between headlamp and indicator (|y| 21.6-21.9).
     side_plan=lambda ys: partys(LP,ys,s)+[(x,s*y) for x,y in EXT]
@@ -3364,25 +3395,44 @@ def stitch_closed_wing(label):
     dg=bpy.context.evaluated_depsgraph_get();ev=[o.evaluated_get(dg) for o in objects]
     meshes=[o.to_mesh() for o in ev];points=[[v.co[:] for v in m.vertices] for m in meshes]
     def edge(a,b): return tuple(sorted((a,b)))
+    # c13 N2.1: the port is the run of coincident opposed quads (sheet 0 facing +x, sheet 1 -x) in the end wall, inside the
+    # return's swept window, from the first row at or over the lens tip's seal height up to the first row where the sheets part.
+    side_=next(s for s,L in SIDES if L==label); zlo=S_BAKE*N2_TIPZ[side_]-1e-6
+    win=lambda q: all(S_BAKE*-64.9+X_BAKE<=x and abs(y)>=S_BAKE*24.0 for x,y,z in q)
+    wall=[{},{}]
+    for k,m in enumerate(meshes):
+        for p in m.polygons:
+            q=tuple(points[k][v] for v in p.vertices)
+            if p.normal.x*(1-2*k)>.999999 and win(q): wall[k].setdefault(frozenset(q),p)
+    col=sorted(((min(c[2] for c in q),max(c[2] for c in q),q) for q,p in wall[0].items() if len(q)==4),key=lambda t:(t[0],t[1]))
+    xs={round(c[0],6) for t in col for c in t[2]}; assert len(xs)==1, xs
+    run=[]
+    for z0,z1,q in col:
+        if z0<zlo: continue
+        if run and abs(z0-run[-1][1])>1e-6: break
+        if q not in wall[1]:
+            if run: break
+            continue
+        run.append((z0,z1,q))
     disks=[];loops=[];keys=[]
     for k,m in enumerate(meshes):
         disk={};boundary={}
-        for p in m.polygons:
-            if len(p.vertices)!=4 or p.normal.x*(1-2*k)<.999999:continue
-            vs=p.vertices[:];q=[points[k][v] for v in vs]
-            if not all(abs(x+62.717342)<.000005 and 21.79827<=z<=24.05707 for x,y,z in q):continue
-            disk[p.index]=tuple(q)
+        for z0,z1,q in run:
+            p=wall[k][q]; vs=p.vertices[:]; disk[p.index]=tuple(points[k][v] for v in vs)
             for a,b in zip(vs,vs[1:]+vs[:1]):
                 e=edge(a,b)
                 if e in boundary:del boundary[e]
                 else:boundary[e]=(a,b)
-        assert len(disk)==10 and len(boundary)==22
-        assert abs(sum(m.polygons[i].area for i in disk)-2.99521)<.00003
+        area=sum(m.polygons[i].area for i in disk)
+        assert len(disk)>=1 and len(boundary)==2*len(disk)+2 and area>0, (len(disk),len(boundary),area)
+        if not N2_RET: assert len(disk)==10 and len(boundary)==22 and abs(area-2.99521)<.00003, (len(disk),len(boundary),area)
         disks.append(disk);loops.append(boundary);keys.append({frozenset(q) for q in disk.values()})
+    xport=next(iter(run[0][2]))[0]; N2_PORT[label]=(xport,run[-1][1])
+    print("N2.1 port %s: x %.6f, %d opposed quads, %d boundary edges, area %.5f, z %.6f..%.6f"%(label,xport,len(disks[0]),len(loops[0]),area,run[0][0],run[-1][1]))
     directed=[{(points[k][a],points[k][b]) for a,b in loop.values()} for k,loop in enumerate(loops)]
     assert keys[0]==keys[1] and directed[0]=={(b,a) for a,b in directed[1]}
     port={points[0][v]:v for pair in loops[0] for v in pair}
-    aftport={v for pair in loops[1] for v in pair};assert len(port)==len(aftport)==22
+    aftport={v for pair in loops[1] for v in pair};assert len(port)==len(aftport)==len(loops[0])
     # C09: the port is frozen at round 16's (vertex count, index order and position within 5e-6 on both sheets), so the
     # donor faces extend_closed_port names stay valid; a nose change that moves it must rewrite the seam, not drift it.
     got=[[k,len(points[k])]+[[i]+list(points[k][i]) for i in sorted({v for pair in loops[k] for v in pair})] for k in (0,1)]
@@ -3390,9 +3440,12 @@ def stitch_closed_wing(label):
     if os.environ.get("ANTARES_C09_RECORD"):
         rec=json.loads(ref_path.read_text()) if ref_path.exists() else {}
         rec[label]=got; ref_path.write_text(json.dumps(rec,indent=0))
+    if os.environ.get("ANTARES_C13_RECORD"):   # c13 N2.1: the port as the geometric finder finds it
+        p13=HERE.parent/"data"/"c13_port.json"; rec=json.loads(p13.read_text()) if p13.exists() else {}
+        rec[label]=got; p13.write_text(json.dumps(rec,indent=0))
     ref=json.loads(ref_path.read_text())[label]
-    assert [[g[0],g[1]]+[q[0] for q in g[2:]] for g in got]==[[r[0],r[1]]+[q[0] for q in r[2:]] for r in ref], f"C09 {label}: port vertex count or order changed"
-    assert all(abs(a-b)<5e-6 for g,r in zip(got,ref) for p,q in zip(g[2:],r[2:]) for a,b in zip(p[1:],q[1:])), f"C09 {label}: port moved"
+    if not N2_RET: assert [[g[0],g[1]]+[q[0] for q in g[2:]] for g in got]==[[r[0],r[1]]+[q[0] for q in r[2:]] for r in ref], f"C09 {label}: port vertex count or order changed"
+    if not N2_RET: assert all(abs(a-b)<5e-6 for g,r in zip(got,ref) for p,q in zip(g[2:],r[2:]) for a,b in zip(p[1:],q[1:])), f"C09 {label}: port moved"
     verts=points[0][:];aft={}
     for i,p in enumerate(points[1]):
         if i in aftport:aft[i]=port[p]
@@ -3407,7 +3460,7 @@ def stitch_closed_wing(label):
             faces.append([ids[j] for j in p.vertices]);origin.append((1 if not k else -1)*(p.index+1))
             smooth.append(p.use_smooth);norm.extend(cn[i] for i in p.loop_indices)
     m=bpy.data.meshes.new(label+" wing, joined port");m.from_pydata(verts,[],faces);m.update()
-    nv=len(points[0])+len(points[1])-22; nf=sum(len(q.polygons) for q in meshes)-20
+    nv=len(points[0])+len(points[1])-len(port); nf=sum(len(q.polygons) for q in meshes)-len(disks[0])-len(disks[1])
     assert (len(m.vertices),len(m.polygons))==(nv,nf), (len(m.vertices),len(m.edges),len(m.polygons),nv,nf)   # the joined sheet: both stock sheets less the shared port
     # Materials on evaluated mesh copies are transient IDs, not saveable links.
     paint=objects[0].data.materials[0]
@@ -3432,7 +3485,24 @@ def extend_closed_port(side,label):
     o=bpy.data.objects[label+" wing front top"];m=o.data;m.calc_loop_triangles()
     pos=[v.co[:] for v in m.vertices];cn=[v.vector[:] for v in m.attributes["custom_normal"].data]
     src=[a.value for a in m.attributes["wing_source_face"].data]
-    donor=((2683,-3321),(2684,-3324),(2685,-2363))  # signed (source face + 1)
+    # c13 N2.1: the donors are the three sheet-0 end-wall caps stacked on the port's top and, for each, the sheet-1 cap facing it
+    # over the same z interval and the same outer (largest |y|) points; signed (source face + 1).
+    xq,ztop=N2_PORT[label]
+    def wallcap(f):
+        q=[pos[i] for i in f.vertices]
+        if abs(f.normal.x)<.999 or any(abs(c[0]-xq)>1e-6 for c in q): return None
+        zs=[c[2] for c in q]; ym=max(abs(c[1]) for c in q)
+        return min(zs),max(zs),ym,sorted(c for c in q if abs(abs(c[1])-ym)<1e-7)
+    caps0=sorted((wc,src[f.index]) for f in m.polygons if src[f.index]>0 and f.normal.x>0 for wc in [wallcap(f)] if wc)
+    donor=[];zc=ztop
+    for wc,s0 in caps0:
+        if len(donor)==3: break
+        if wc[0]<ztop-1e-6: continue
+        assert abs(wc[0]-zc)<1e-6, ("caps not stacked",wc[0],zc); zc=wc[1]
+        mate=[src[f.index] for f in m.polygons if src[f.index]<0 and f.normal.x<0 for w2 in [wallcap(f)] if w2 and abs(w2[0]-wc[0])<1e-6 and abs(w2[1]-wc[1])<1e-6 and abs(w2[2]-wc[2])<1e-7]
+        assert len(mate)==1, (s0,mate); donor.append((s0,mate[0]))
+    donor=tuple(donor); assert len(donor)==3
+    print("N2.1 donors",label,donor)
     level={s:j for j,row in enumerate(donor) for s in row}
     sub=lambda a,b:(a[0]-b[0],a[1]-b[1])
     cross=lambda a,b:a[0]*b[1]-a[1]*b[0]
@@ -3454,7 +3524,8 @@ def extend_closed_port(side,label):
             alias=dict(zip(rows[1:],outer[1:]))
     xp=pos[outer[0]][0];assert all(pos[i][0]==xp for ids in cap.values() for i in ids)
     O=list(map(yz,outer));P=[(y-(Q(1,10) if i<3 else 0),z) for i,(y,z) in enumerate(O)]
-    assert abs(float(P[3][1])-24.299921)<1e-6
+    assert all(P[i][1]<P[i+1][1] for i in range(len(P)-1)), P
+    if not N2_RET: assert abs(float(P[3][1])-24.299921)<1e-6
     knots=[{a,b} for a,b in zip(P,P[1:])];frags=defaultdict(list)
     for tri in m.loop_triangles:
         fi=tri.polygon_index
@@ -3468,7 +3539,9 @@ def extend_closed_port(side,label):
         if len(keep)<3:continue
         knots[j].update(t for t in keep if not cross(u,sub(t,a)))
         frags[fi].append((tri.index,tri.vertices[:],tri.loops[:],q,keep))
-    assert [len(k)-2 for k in knots]==([3,2,1] if side>0 else [2,1,1])
+    print("N2.1 knots",label,[len(k)-2 for k in knots])
+    assert all(len(k)>=2 for k in knots)
+    if not N2_RET: assert [len(k)-2 for k in knots]==([3,2,1] if side>0 else [2,1,1])
     # P0 lies on the formerly shared cap-cap end edge; O0-P0 disappears.
     # The only identified old vertices are the coincident O1/O2/O3 pairs.
     cut={P[-1]:outer[-1]}

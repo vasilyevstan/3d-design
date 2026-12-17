@@ -1559,3 +1559,42 @@ The study is now `Exterior-study.blend` sha256 `5fe775db451a3a39bc08df43f877db8e
 ![c10 (left) and c12 (right): the tail in the side view, bumper end, lower corner and tailpipe forward](views/Closed-c12-tail-side.png)
 
 The study is now `Exterior-study.blend` sha256 `4a41f0ed23fd8d77935b2b65dae25bf61df534e05498ad7b0b214e5d88711da3`.
+
+## Step 31: round 18, candidate c13, the chin: bumper bar, recessed air dam and lip (likeness only)
+
+**Why.** The owner's screenshots R26 and R28 named a proud chin. In the photo-side rows, the photo shows a bumper bar, then a black air dam set in about 3.5 mm, then a separate flat lip below it. c12 had one swollen vertical slab, 2.2–4.2 mm too far forward under the strip.
+
+**N1, the chin (DONE).**
+- The `chin` profile is now a stepped function (`ease5` steps, a dense `LBZ`).
+- The lip's top rises with the arch kick-up: 5.49/6.67 at the nose, 8.00/8.60 at the arch, radius ≥ 0.40.
+- The fog lamps, their frames and the intake slot drop with the dam.
+- 7 objects changed, all in the frozen roster; length 150.000.
+
+**N2, the front indicator return.**
+- **N2.1, the seam port (DONE, no shape change):** `closed_return` now finds its wing seam by arc length and by a spatial port finder, not a fixed 29-column assert. The rewrite reproduced c12 hash for hash.
+- **N2.2, the return +1.55 (OPEN):** the gates showed the ruled tip parameters cannot lean the end face, so the slant read −1.0 px against 13.8. The surround and chin meshes also came out empty. Reverted.
+
+**N3, headlamp depth: dropped.** A 0.20 mm reveal is 0.6 px at the owner's front camera (R31). A visible reveal would need about 1.0 mm, and the 0.61 mm lens has no room behind it, so R14 stays OPEN.
+
+| Gate | c12 | c13 | Rule |
+|---|---|---|---|
+| Chin rows at photo-side v1290–1420 (27 rows), max / p95 | 10.25 / 9.95 | **0.209 / 0.203** | ≤ 0.50 / 0.40 |
+| Controls: c12 lip on the new chin; a steep step | — | 10.08 / 8.45; 1.44 / 0.53 FAIL | must fail |
+| Seam port no-op | — | 0 objects changed | hash-equal |
+| Objects changed | — | 7, all in the roster | regression guard |
+
+The shape critic and the defender validated it: ACCEPT WITH FIXES, no veto. The separate recessed dam is what the photo shows.
+
+**OPEN for c14:**
+- a flat bright ledge under the bumper where the photo has a soft roll of about 0.4 mm;
+- a chamfered tab at the dam's aft end;
+- the dam is about 0.8 mm too deep and the dam plus lip 1–2 mm short;
+- the lip band's top 14–19 px from the photo;
+- self-intersections in the front lower bumper 107 → 445 (spoiler lip 966 → 506);
+- the indicator return and the headlamps.
+
+![c12 (left) and c13 (right): the chin in the side view, bumper bar, recessed dam and lip](views/Closed-c13-chin-side.png)
+
+![c12 (left) and c13 (right): the front, fog lamps and intake in the lower dam](views/Closed-c13-chin-front.png)
+
+The study is now `Exterior-study.blend` sha256 `8b36df7e033ab5ca2e71c9a433f9d88ee11dab995bfb1bdd9ad1b72f972889fe`.
