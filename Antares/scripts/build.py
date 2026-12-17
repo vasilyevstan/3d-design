@@ -1051,6 +1051,8 @@ def front_arch_col(x):   # c5 W4: the wing's fore cut follows arch_edge; samples
     return (xmap,xmap,zmap,zhi,None)
 # The wing's front end (wing_end) steps back to the lamp's corner between z 17 and 17.9 and forward on to the lip's face line over
 # z 21.9-22.3. ROWS has a single row in each step, which cut it into facets; these extra rows let each step round off as one smooth S.
+R4_ON=1   # c15 R4: B-post, its inner return and the rear arch flange stop at the rocker's line
+R4_Z=7.14; R4_DZ=R4_Z-6.5 if R4_ON else 0.
 FW_Z0, FW_ZT = 13, ZB(NX(-66))   # foot and top of the front end's column
 FWROWS=sorted(set(ROWS)|{round((z-FW_Z0)/(FW_ZT-FW_Z0),4) for z in (17.1,17.25,17.4,17.55,17.7,21.9,21.96,22.07,22.13,22.23)})
 for s,L in SIDES:
@@ -1080,8 +1082,10 @@ for s,L in SIDES:
     bx(L+" rocker",-34.5,AX[1]-11.8,s*21,s*23.85,7.0,7.9,c="green")   # c8 Item 2: the side line under the doors at the photographed 7.0 (was 5.9)   # c7: its end follows the rear axle, 0.20 inside the arch's fore edge
     # The post starts inside the rocker with its face 0.25 behind the rocker's and steps out at the rocker's top line, so the sill band
     # runs unbroken under the shut gap (its foot used to stand 0.48 proud of the rocker as a block).
-    zs=[6.5,6.78,6.82]+seq(8.0,31.5,6)
-    pout=lambda z: YP-.31-.42*(z-4.6)/26.9 if z>6.8 else 23.6
+    # c15 R4: the post's foot stands on the rocker's line (design 7.14) instead of hanging 0.5 below it as a tab in the sill line;
+    # the step-out rows keep their spacing, 0.64 higher (still behind the rocker's face).
+    zs=[z+R4_DZ for z in (6.5,6.78,6.82)]+seq(8.0,31.5,6)
+    pout=lambda z: YP-.31-.42*(z-4.6)/26.9 if z>6.8+R4_DZ else 23.6
     slab(L+" B-post",[[(x,s*pout(z),z) for z in zs] for x in (2.35,4.05)],
          [[(x,s*(YP-3.2),z) for z in zs] for x in (2.35,4.05)],"fixed","green",.1)
     # G3: the fixed post behind the B band's 0.40 shut gap (design 5.10-5.49), 0.6 inside the door frames' cores and 0.2 clear
@@ -1092,7 +1096,7 @@ for s,L in SIDES:
     fslab(L+" B-pillar",[[(x,z) for z in seq(ZB(x)+.3,zc(x)-1.6,12)] for x in (5.0,5.6)],"fixed",s,"black",lo=lambda x,z: bp_hi(x,z)-.75,hi=bp_hi)
     # Backers behind the three shut gaps, so the gaps read as dark lines instead of see-through slots.
     bx(L+" kick panel",XF-3.3,XF-.7,s*14.6,s*21.7,7.7,27.9,c="green")
-    bx(L+" B-post inner return",4.0,6.0,s*21.45,s*21.8,5.9,29.8,c="green")
+    bx(L+" B-post inner return",4.0,6.0,s*21.45,s*21.8,R4_Z if R4_ON else 5.9,29.8,c="green")   # c15 R4: visible under the sill at x 3 (0.81 EXCESS)
     bx(L+" rear shut face",37.2,40.2,s*22.5,s*24.0,21.5,29.9,c="green")
     zf=seq(21.5,30.05,6)
     slab(L+" rear shut flange",[[(x,s*(inner_y(x,z)+.3),z) for z in zf] for x in (39.4,40.2)],
@@ -1129,7 +1133,11 @@ for s,L in SIDES:
     slab(L+" rear quarter",top,base)
     th=[math.radians(a) for a in seq(104,195,24)]
     def ap(R,t,face,dd=0):   # face 0: the inner y 20.5; 1: just under the skin; 2 (c7 X3): SKIN+0.40 behind it, and dd deeper
-        x,z=AX[1]+R*cos(t),ARC_Z+R*sin(t); return (x,s*(20.5 if face==0 else Y(x,z)-(.05 if face==1 else SKIN+.40+dd)),z)
+        x,z=AX[1]+R*cos(t),ARC_Z+R*sin(t)
+        # c15 R4: the flange's aft foot (to 6.15) stops at the rocker's line. A hard clamp folded the flattened rings (2 degenerate
+        # faces, 2 crossings), so z in [6.0, R4_Z+.3] is compressed linearly into [R4_Z, R4_Z+.3]: one monotone map of z, no folds.
+        if R4_ON and z<R4_Z+.3: assert z>6.0, z; z=R4_Z+.3*(z-6.0)/(R4_Z+.3-6.0)
+        return (x,s*(20.5 if face==0 else Y(x,z)-(.05 if face==1 else SKIN+.40+dd)),z)
     # c7 X3: beyond the lip's outer edge (AR+.33) the flange stands back behind the skin, so it backs the door's kerf without
     # showing as a second band; inside that edge it is as before
     RL=AR+.33
@@ -1183,6 +1191,29 @@ FILLER_R=5.1/2/1.02002
 cut_groove("R rear quarter",FILLER_R-.40/1.02002,FILLER_R,.20/1.02002)
 
 # ---------------------------------------------------------------- C. four opening doors
+# c15 R2 (ruling-c15): the A-pillar bright trim comes down to the photographed ridge. Finished-z offset
+# t(x) = -1.80 (1 - ease((x - x1255)/(x1610 - x1255)))^p between the ten ridge stations u1255...1610 (design x of the c14 ray
+# hits on `L front frame trim`), p fitted by least squares in [0.9, 1.6] to the stations' re-read residuals (R1 is OPEN, so
+# the re-read is c14's). Y is not moved; the A-foot sweep refits its tangents to both limbs.
+R2_X=[(x-X_BAKE)/S_BAKE for x in (-27.093,-25.441,-23.546,-21.642,-19.826,-18.29,-15.882,-13.463,-11.516,-10.047)]
+R2_R=[1.7955,1.6746,1.6400,1.5187,1.2609,1.0641,.7558,.5086,.2856,.1615]   # model high, finished mm (c15gates.py on c14)
+R2_ON=0   # c15 R2 built and gated (p95 0.256) but held: the lowered trim and front frame open a see-through slot under the A-pillar skin; ships with the A-pillar/header lift (c16)
+def _r2_raw(x,p):
+    u=max(0.,min(1.,(x-R2_X[0])/(R2_X[-1]-R2_X[0]))); return -1.80*(1-ease(u))**p
+def _r2_fit():
+    best=None
+    for i in range(701):
+        p=.9+.001*i; e=sum((_r2_raw(x,p)+r)**2 for x,r in zip(R2_X,R2_R))
+        if best is None or e<best[1]: best=(p,e)
+    return best[0]
+R2_P=_r2_fit()
+def r2_t(x): return _r2_raw(x,R2_P) if R2_ON else 0.
+def _r2_check():
+    xs=[R2_X[0]-3+.01*i for i in range(int((R2_X[-1]-R2_X[0]+6)/.01))]; d=[r2_t(b)-r2_t(a) for a,b in zip(xs,xs[1:])]
+    print("C15 R2 self-check: p %.3f; t at the stations"%R2_P,[round(r2_t(x),3) for x in R2_X],"seeds",[-r for r in R2_R],
+          "; monotone %s; t(x1610) %.4f; gap at the header join (x -9) %.4f"%(min(d)>=0,r2_t(R2_X[-1]),abs(r2_t(-9.0))))
+    assert min(d)>=0 and r2_t(R2_X[-1])==0 and abs(r2_t(-9.0))<=.05
+if R2_ON: _r2_check()
 for s,L in SIDES:
     g=L+"_front_door"; tin=door_tin(XF)
     xs=[XF-1.75,XF-1.4,XF-.9,XF-.3,XF+.4,XF+1.4,XF+2.9,-22,-18,-14,-10,-6,-2,.5,2.1,3.0]
@@ -1196,7 +1227,7 @@ for s,L in SIDES:
     # One continuous window frame: a slim band up the A-pillar that eases into the header running back to the B-pillar.
     # Round 16 (G5): the opening's top (the header's underside) stands WT_UP higher and the header rail is 0.8 deep.
     def f_hi(x):
-        a=a_line(x)-1.15; h=wt(x)+HD_UP; return a+(h-a)*ease((x+9.0)/3.0)
+        a=a_line(x)-1.15; h=wt(x)+HD_UP; return a+(h-a)*ease((x+9.0)/3.0)+r2_t(x)/S_BAKE
     def f_lo(x):
         a=max(a_line(x)-3.1-.5*a_lift(x),ZB(x)+.5); h=wt(x)+WT_UP; return a+(h-a)*ease((x+12.5)/5.5)   # the opening's edge follows half the pillar's lift: the photographed glass corner sits between the two
     # The frame stops 0.12 under the trim's top edge: coplanar tops z-fought along the whole bead.

@@ -1632,3 +1632,24 @@ The fog-lamp witness is now measured against the photo rather than against the r
 ![c13 (left) and c14 (right): the front, lip band and fog lamps](views/Closed-c14-chin-front.png)
 
 The study is now `Exterior-study.blend` sha256 `25ed8505ac2041bd1adbb28235f4863ddf900aa11acc4f3953da023bfe476bfa`; `build.py` rebuilds it with all 412 object hashes equal.
+
+## Step 33: round 18, candidate c15, the sill line cleaned (likeness only)
+
+**Why.** A fresh whole-car panel ranked the roof front (0.8–1.3 mm low), the A-pillar bright trim (up to 1.8 mm high), the front indicator return, and two dark tabs below the sill. In the side view the rear arch flange hung 1.0 mm and the B-post foot 0.5 mm below the sill line (c8 OPEN).
+
+**R4, the sill tabs (DONE).** The rear arch flange is compressed into z 7.14–7.44 design instead of clipped, because a hard clamp folded two faces. The B-post and its inner return stop at the rocker line. Overhang 0.000 / 0.000 mm (c14 0.809 / 0.992). The six objects have no non-manifold edges, degenerate faces or self-intersections. The photo-side outline p95 drops 0.844 → 0.811.
+
+**R1, R2, R3 (OPEN, all carried to c16).**
+- **R1 roof front.** The ruled curve failed its own self-check (the A-line is not monotone over x −8…−6.5). The builder found the roof panel already on the photo at u1628–1660; the miss is the A-pillar and the windscreen seal's back edge.
+- **R2 A-pillar trim.** It was built and gated (p95 0.256, max 0.273 on the eight columns the mirror does not hide; c14 1.64). But the lowered trim and front frame left a see-through slot under the A-pillar skin, so the trim is right and the pillar is too high. It is held to ship with the A-pillar lift (`R2_ON=0`).
+- **R3 indicator return.** A common re-spacing of the stitch made it worse (538/511 against 499/466). The crossings are now located: fade rows 53–56 against the wing slab and end walls at (−61.5, 24/25); fade rows 48–54 against the join lining at (−62, 23/24); and the tongue seal against the wall.
+
+| Gate | c14 | c15 | Rule |
+|---|---|---|---|
+| Sill overhang L / R | 0.809 / 0.992 | **0.000 / 0.000** | < 0.10 |
+| Photo-side outline p95 | 0.844 | 0.811 | no worse |
+| Objects changed | — | 6, all in the roster; tail hash-equal | regression guard |
+
+![c14 (left) and c15 (right): the sill line in the side view, the tabs gone](views/Closed-c15-sill.png)
+
+The study is now `Exterior-study.blend` sha256 `c5ee3db63f4b8bbf793c6812815e793568b5f03984802fb406f15c4d8d77031b`; `build.py` rebuilds it with all 412 object hashes equal.
