@@ -468,7 +468,8 @@ def _w_world(bpy, kind):
 GLANCE_PALETTE = [
     ("red", r"tail_?lamp|red|garnet", (0.45, 0.02, 0.02), 0.0, 0.35),
     ("black", r"tyre|tire|grille|lip|mirror|wiper|smoked|graphite|black", (0.02, 0.02, 0.02), 0.0, 0.5),
-    ("silver", r"wheel_rim|chrome|lens|lamp|silver|alumin", (0.72, 0.72, 0.72), 0.6, 0.3),
+    # c21 item 1: silver PLA is a pigmented plastic, not a mirror (metallic 0.6 mirrored the dark studio and read mid-grey)
+    ("silver", r"wheel_rim|chrome|lens|lamp|silver|alumin", (1.0, 1.0, 1.0), 0.0, 0.5),
     ("green", r"body|green|pine", (0.035, 0.075, 0.05), 0.0, 0.32),
 ]
 
@@ -528,7 +529,7 @@ def _w_glance_lights(bpy, sc, cam):
     R = quat_to_mat(cam["rotation_quat_wxyz"])
     X, Y, Z = R[:, 0], R[:, 1], R[:, 2]  # image right, image up, toward the camera
     up = np.array([0.0, 0.0, 1.0])
-    for nm, d, e, ang in (("glance key", Z * 0.9 + up * 0.9 - X * 0.6, 0.8, 25), ("glance fill", Z * 0.8 + X * 0.9 + up * 0.2, 0.15, 40),
+    for nm, d, e, ang in (("glance key", Z * 0.9 + up * 0.9 - X * 0.6, 1.0, 25), ("glance fill", Z * 0.8 + X * 0.9 + up * 0.2, 0.15, 40),
                           ("glance top", up + 0.2 * Z, 0.25, 60)):
         lo = bpy.data.objects.get(nm)
         if lo is None:

@@ -1766,3 +1766,25 @@ The study is now `Exterior-study.blend` sha256 `7477c61b2af32943652413ef3579182f
 ![c18 (left) and c20 (right): the rear wheel arch, its front edge on the photographed circle](views/Closed-c20-rear-arch.png)
 
 The study is now `Exterior-study.blend` sha256 `c90b6e4ffc6de92092495ddc5e1cefcfec3d91a83a8430d96cd2eb12f9e895c7`; `build.py` rebuilds it with all 412 object hashes equal.
+
+## Step 39: round 18, candidate c21, light silver and the rear bumper's lower edge (likeness only)
+
+**Why.** A fresh panel found the side outline within p95 0.88 mm of the photo, so shape was no longer the largest gap at whole-car distance. Every silver part rendered mid-grey because its metallic finish mirrored the dark studio: wheel face 93 against the photo's 201 (0–255), headlamp 119 against 206, while the door matched (40 against 39). The body keeps the owner's dark green: the door match does not justify darkening it, and neutral black was rejected.
+
+**Item 1, silver (DONE on the ruled fallback).**
+- "03 • Satin aluminium" goes from metallic .70 to .08 and roughness .29 to .45, base unchanged. It is used by 78 objects: lamps, alloys, strips and plate.
+- The review palette's silver goes to light matte, and the glance key light from 0.8 to 1.0.
+- Silver/door ratio 3.49 (fallback limit ≥ 3.4; ruled 4.3), door 42.1, headlamp 147 (ruled 175). Controls: c20 (2.32 / 118) and the key-only change (3.46 / 139) both fail.
+- No geometry changed.
+
+**Item 3, the rear bumper's lower cover (DONE).** `rear_cover` moves back smoothly through the measured points (+0.63 at z 13.49, +1.04 at z 11.80, tapering to zero), with a smooth cap so the cover stays ahead of the strip's 75.000 length datum. Gate: v1300 −0.073, v1330 +0.003 (≤ 0.50); upper rows no worse. Control: c20 (+0.617 / +1.027) fails. Only `Rear bumper cover` changed.
+
+**OPEN:**
+- **Item 2, the cabin seen through the open windows:** showing the hidden seats and dashboard cut the exposed wheel tubs only to 16.1 % (needs half). The full roster passes, but 9 interior objects intersect the body.
+- **Item 4, A-pillar depth on the door side:** it fixed the front-view gaps (2.04 → 0.335), but the bright trim reads jagged in the close-up and the side view got worse at u1220. It is held (`C21_I4=0`).
+
+![c20 (left) and c21 (right) from the front: lamps, alloys, strips and plate lighter](views/Closed-c21-silver-front.png)
+
+![c20 (left) and c21 (right): the rear bumper's lower edge](views/Closed-c21-rear-bumper.png)
+
+The study is now `Exterior-study.blend` sha256 `880020c7e6e4178ad31a8bac723e35cefc744c7d2d960a84bde5fb191c119787`; `build.py` rebuilds it with all 412 object hashes equal.

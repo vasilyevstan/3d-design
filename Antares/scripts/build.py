@@ -59,7 +59,7 @@ def mat(name, rgb, metallic, roughness):
 
 MATS = {"green": mat("01 • Midnight pine satin", (.0056, .0185, .0116), .16, .37),
         "black": mat("02 • Graphite / rubber", (.023, .026, .03), .03, .62),
-        "silver": mat("03 • Satin aluminium", (.49, .54, .58), .70, .29),
+        "silver": mat("03 • Satin aluminium", (.49, .54, .58), .08, .45),   # c21 item 1: satin pigmented plastic, not a mirror
         "red": mat("04 • Garnet lens", (.092, .007, .011), .09, .32)}
 MATS["red"].node_tree.nodes.get("Principled BSDF").inputs["Specular IOR Level"].default_value=.22
 # Render-only finish for black-PLA glazing (the slicer still takes these parts as "black").
@@ -83,6 +83,11 @@ HUB_Z = 9.45/1.02002
 AX = (-46.5, 39.08623266232655)
 # c20: I1 bonnet lip lowered with the lens (C18_A on), I2 roof front keys + pillar top (R1_A), I3 rear arch fore lip; each ships alone
 C20_I1, C20_I2, C20_I3 = 0, 0, 1   # I1 OPEN (G3 top 0.540, no-slot, G2s v1200 after fallbacks XA .15/0, DL 1.10); I2 OPEN (G2 photo-side 0.779, photo-front 1.052; R1_A=1 fails _r1_pillar_check)
+# c21: I1 silver read (MATS + compare palette/key; F2, G1 OPEN); I2 cabin roster OPEN (not built: self-check keeps the bench,
+# bulkhead, shelf, tunnel, console and dash hidden and G2 then fails); I3 rear lower cover aft (cover-only field after r1_shift), I4 A-pillar surround inboard (y only); each ships alone
+C21_I3, C21_I4 = 1, 0   # I4 OPEN: bA fixed the front gaps (0.335) but the trim reads jagged in the close-up and the side u1220 got worse; c22
+C21_I3_ZLO = 10.0   # ruled F1: 9.5
+C21_I3_CAP = (74.80, 74.99)   # finished x: smooth cap knee / limit, so the cover stays ahead of the strip's 75.000 (bake length datum)
 poses = {"bonnet": ((-33.5, 0, 27), 1, 53), "boot": ((BOOT_X, 0, 27.6), 1, -52)}
 for s, label in ((-1, "L"), (1, "R")):
     for x, name in ((XF, "front"), (XR, "rear")):
@@ -844,6 +849,24 @@ def _pchip(X,Y):
         i=max(0,min(len(h)-1,next((k for k in range(len(h)) if x<=X[k+1]),len(h)-1))); t=(x-X[i])/h[i]
         return (2*t**3-3*t*t+1)*Y[i]+(t**3-2*t*t+t)*h[i]*m[i]+(-2*t**3+3*t*t)*Y[i+1]+(t**3-t*t)*h[i]*m[i+1]
     return f,m[-1]
+# c21 I4 (defender D1): the A-pillar surround's section depth. Inboard move P(x) w(x) (finished mm, finished x, near side; the
+# fslab sign mirrors it) through the six photo-front seeds, PCHIP held flat beyond them, cosine-tapered to 0 over 3 mm beyond
+# each end (header join aft of -12.67, belt/foot join ahead of -29.017). y only: x and z of every vertex stay.
+C21_P=[(-26.017,2.299),(-24.127,2.327),(-22.242,2.255),(-20.202,2.010),(-18.010,1.830),(-15.670,1.573)]
+C21_PK=1.0   # ruled F1: 1.15
+_c21p,_=_pchip([x for x,_ in C21_P],[y for _,y in C21_P])
+def c21_dyf(xf):   # finished in, finished out (the inboard magnitude, >= 0)
+    x0,x1=C21_P[0][0],C21_P[-1][0]
+    if xf<=x0-3 or xf>=x1+3: return 0.
+    w=1. if x0<=xf<=x1 else .5*(1+math.cos(math.pi*min(abs(xf-x0),abs(xf-x1))/3))
+    return C21_PK*_c21p(min(max(xf,x0),x1))*w
+def c21_a(x):   # design x in, design inboard offset out (0 with the item off)
+    return c21_dyf(x*S_BAKE+X_BAKE)/S_BAKE if C21_I4 else 0.
+C21_ZS=[]   # design z of the A-foot sweep's pillar-end / belt-end columns (set in the front-door loop)
+def c21_az(x,z): return c21_a(x)*ease((z-C21_ZS[1])/(C21_ZS[0]-C21_ZS[1]))
+if C21_I4:   # ruled self-checks: the seeds are met (x PK), and nothing moves at the header and belt/foot joins
+    for _x,_p in C21_P: assert abs(c21_dyf(_x)-C21_PK*_p)<=.02,(_x,c21_dyf(_x))
+    assert c21_dyf(-12.67)==0. and c21_dyf(-29.017)==0. and c21_dyf(-10.)==0. and c21_dyf(-31.)==0.
 def _r1_plan():
     S,X=S_BAKE,X_BAKE
     ya=[0,1.0,4,8,13,16.5,20,24.5,26.5]; xa=[75.0,75.0,74.85,74.40,73.75,73.15,72.70,72.30,72.25]
@@ -1336,9 +1359,15 @@ for s,L in SIDES:
     sweep.append([(xb,zBl(xb)+.275),(xb,zBl(xb)-.275)])
     print(L,"A-foot sweep: A tangent x %.2f, belt tangent x %.2f, front extreme x %.2f"%(xa,xb,C.x-RS-.275))
     assert C.x-RS-.275>=FRONT_MIN-1e-6, "A-foot sweep: front extreme %.3f is within 0.20 of the door shut line"%(C.x-RS-.275)
-    fslab(L+" front frame",[[(x,z) for z in seq(f_lo(x),f_hi(x)-.12,3)] for x in seq(min(XF+.4,xa-.2),4.6,25)],g,s)   # c8 Item 1: backs the bead's new lower run
-    fslab(L+" front frame trim",[[(x,z) for z in seq(f_hi(x)-.55,f_hi(x),2)] for x in seq(xa,5.10,27)],g,s,"silver",lo=.3,hi=.85,tuck=belt_tuck)
-    weld_slivers(fslab(L+" A-foot trim sweep",sweep,g,s,"silver",lo=.3,hi=.85,tuck=belt_tuck))
+    # c21 I4: along the A-foot sweep the move also fades in z, from its pillar-end column (which matches the frame trim's first
+    # column) to 0 at its belt-end column, so the belt join keeps c20's y
+    C21_ZS[:]=[zA(xa)-.275,zBl(xb)+.275]
+    fslab(L+" front frame",[[(x,z) for z in seq(f_lo(x),f_hi(x)-.12,3)] for x in seq(min(XF+.4,xa-.2),4.6,25)],g,s,
+          tuck=(lambda x,z: c21_a(x)) if C21_I4 else None)   # c8 Item 1: backs the bead's new lower run
+    fslab(L+" front frame trim",[[(x,z) for z in seq(f_hi(x)-.55,f_hi(x),2)] for x in seq(xa,5.10,27)],g,s,"silver",lo=.3,hi=.85,
+          tuck=(lambda x,z: belt_tuck(x,z)+c21_a(x)) if C21_I4 else belt_tuck)
+    weld_slivers(fslab(L+" A-foot trim sweep",sweep,g,s,"silver",lo=.3,hi=.85,
+                       tuck=(lambda x,z: belt_tuck(x,z)+c21_az(x,z)) if C21_I4 else belt_tuck))
     fslab(L+" front belt trim",[[(x,z) for z in seq(ZB(x)-.05,ZB(x)+.5,2)] for x in seq(xb,4.75,18)],g,s,"silver",lo=.3,hi=.85,tuck=belt_tuck)
     if not no_glass:   # G1: a 0.7 pane, 0.40 inside the beads, fused 0.35 into the frame, header and belt bead
         def pane_lo(top):
@@ -1491,7 +1520,8 @@ for s,L in SIDES:
     for x in seq(-31.0,-5.0,24):   # runs on under the roof's front edge, so the pillar flows into the roof line
         RW=roof_rw(x)
         zt=a_top(x); zs=seq(a_bot(x),zt,4)
-        top.append([(x,s*a_out(x,z),z) for z in zs]); base.append([(x,s*min(fy(z)-3.0,a_out(x,z)-.65),z) for z in zs])
+        bl=[c21_a(x)*(len(zs)-1-j)/(len(zs)-1) for j in range(len(zs))]   # c21 I4: full move on the door-side row, 0 on the windscreen-side row
+        top.append([(x,s*(a_out(x,z)-d),z) for z,d in zip(zs,bl)]); base.append([(x,s*(min(fy(z)-3.0,a_out(x,z)-.65)-d),z) for z,d in zip(zs,bl)])
     slab(L+" A-pillar",top,base,"fixed","green",.1)
     # G3 roof slot: the 0.44 running gap between the eave and the door headers is backed by a fixed black skirt that hangs
     # from inside the eave to 1.7 below the window top, 0.40 inside the panes' inner face and 0.57 inside the frames' core.
@@ -3215,6 +3245,32 @@ def r1_inner_corner():
     for g in groups.values(): g[:]=[(o,c) for o,c in g if o!=ref]
     me=ref.data; bpy.data.objects.remove(ref,do_unlink=True); bpy.data.meshes.remove(me)
 r1_inner_corner()
+def c21_i3_dx(xf,zf):   # finished in, finished out: the ruled lower-cover field dx = A(z) s(x)
+    zlo=C21_I3_ZLO
+    if zf>=15.5 or zf<=zlo: A=0.
+    elif zf>=13.49: A=.63*(1+math.cos(math.pi*(zf-13.49)/(15.5-13.49)))/2
+    elif zf<=11.80: A=1.04*(1-math.cos(math.pi*(zf-zlo)/(11.80-zlo)))/2
+    else: A=1.04+(zf-11.80)*(.63-1.04)/(13.49-11.80)
+    return A*ease((xf-67)/(72.3-67))
+def c21_i3_cap(xf):   # identity below the knee, smooth (C1) and monotone above it, never past the limit
+    k,L=C21_I3_CAP
+    return xf if xf<=k else k+(L-k)*math.tanh((xf-k)/(L-k))
+if C21_I3:
+    _o=bpy.data.objects["Rear bumper cover"]; _me=_o.data
+    _n0=[p.normal.copy() for p in _me.polygons]; _dmax=0.; _ncap=0
+    for v in _me.vertices:
+        xf,zf=v.co.x*S_BAKE+X_BAKE,v.co.z*S_BAKE
+        xn=xf+c21_i3_dx(xf,zf); xc=c21_i3_cap(xn); _ncap+=xc!=xn
+        v.co.x=(xc-X_BAKE)/S_BAKE; _dmax=max(_dmax,xc-xf)
+    _me.update()
+    for X0,Z0,D in ((72.90,13.49,.63),(72.32,11.80,1.04)): assert abs(c21_i3_dx(X0,Z0)-D)<=.02,(X0,Z0,c21_i3_dx(X0,Z0))
+    for z in seq(C21_I3_ZLO-1,16.5,111):
+        assert c21_i3_dx(66.9,z)==0.
+        xs=[c21_i3_cap(x+c21_i3_dx(x,z)) for x in seq(60,75,301)]; assert all(b>=a for a,b in zip(xs,xs[1:])),("not monotone",z)
+    for x in seq(60,75,31): assert c21_i3_dx(x,15.5)==0. and c21_i3_dx(x,C21_I3_ZLO)==0.
+    _flip=sum(1 for p,n in zip(_me.polygons,_n0) if n.length>.5 and p.normal.dot(n)<=0); assert _flip==0,("face flips",_flip)
+    print("C21 I3 Rear bumper cover: max dx %.3f finished, %d vertices capped, max x %.4f finished, 0 face flips"%(
+        _dmax,_ncap,max(v.co.x for v in _me.vertices)*S_BAKE+X_BAKE))
 # R3: a dark web 0.20 behind the cover's face closes the groove between the cover and the quarters (and the slot under the lid).
 end_at_arch(band("Rear groove web",[(58.6,27.8),(55.5,27.8),(53.15,27.65)],RB_TOP-.25,QF+.25,.6,c="black",C=(40,0),out=-.2-.196,inset=rinset,mirror=False))
 end_at_arch(band("Rear groove web",[(58.6,-27.8),(55.5,-27.8),(53.15,-27.65)],RB_TOP-.25,QF+.25,.6,c="black",C=(40,0),out=-.2-.196,inset=rinset,mirror=False))
