@@ -202,6 +202,10 @@ def column(i):
     ui = float(np.interp(xl, [-62, -56, 47, 53], [P['under_end'], P['under_in'], P['under_in'], P['under_end']]))
     tr = float(np.clip((xl - 60.0)/6.0, 0, 1))    # rear bumper bottom lifted and rolled in (photo-side, photo-rear-right)
     sb += P['tail_lift']*tr; ui += P['tail_roll']*tr
+    if 49.0 < xl < 66.3:   # straight bumper bottom from the arch to the corner (photo-side: z 8.5 at x 50.7, 9.3 at 64.7)
+        sb = SB(49.0) + (SB(66.3) + P['tail_lift'] - SB(49.0))*(xl - 49.0)/17.3
+    if xl > 0:      # bumper underside tucks under its corner row (row 0 stood 0.1 mm outside row 1: a bulging lip)
+        ui = max(ui, P['corner_in'] + 0.7*(1 + 0.5*P['tail_roll']*tr))
     R[0] = (xl, hb - ui, sb); R[1] = (xl, hb - P['corner_in'] - 0.5*P['tail_roll']*tr, sb + 0.7)
     R[2] = (xl, hb - 0.15, z2); R[3] = (xl, hb, rs); R[4] = (xl, hb, z4); R[5] = (xl, hb, z5)
     for j, f in ((6, 0.5), (7, 0.85)):
