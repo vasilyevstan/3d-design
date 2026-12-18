@@ -38,7 +38,7 @@ P = dict(
     # photo-side silhouette envelope (the nose is pointed in plan: 1.0 mm back at y 8, 1.7 at y 14, 2.2 at y 18)
     camber_pow=2.2, cap_p=(4.5, 2.5), cap_s=[1.0, 0.93, 0.8, 0.6, 0.4, 0.2, 0.0], cap_f=[0.3, 0.56, 0.78],
     under_in=2.5, under_end=0.6, lip_drop=-0.5, corner_in=0.8, shell_t=1.0, tub_in=1.6, tub_top=0.6,
-    disc_y=2.0, tail_lift=0.8, tail_roll=1.2, crease=dict(bonnet=0.55, shoulder=0.9, edge=0.9, front=1.0, bumper=0.85, sill=0.5, hole=1.0),
+    disc_y=2.0, wheel_rot=(-19.8, -15.8), tail_lift=0.8, tail_roll=1.2, crease=dict(bonnet=0.55, shoulder=0.9, edge=0.9, front=1.0, bumper=0.85, sill=0.5, hole=1.0),
     fit_iters=6, corner_deg=40.0,
 )
 if os.environ.get('SHELL_P'):                  # experiment overrides, e.g. SHELL_P='{"fit_iters": 0}'

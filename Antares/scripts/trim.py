@@ -61,20 +61,21 @@ def tyre_mesh(name, width=6.4, r_in=7.1):
     me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free(); return me
 
 
-def disc_mesh(name, r=7.1):
+def disc_mesh(name, r=7.1, rot=0.0):
     """Dished five-spoke alloy (photo-side crop, 40.8 px/mm, radial and circular samples): windows from r 3.9 to
     5.8, about 30 deg wide inside and 39 outside, a plain silver ring from 5.8 to the rim; flat hub to r 2.4 with a
     small centre cap (r 1.0). The face is dished inward (+y here, the disc sits on the left wheel): hub 1.2 mm
-    behind the rim plane, spokes rising to it at r 6.35."""
+    behind the rim plane, spokes rising to it at r 6.35. Polar unwrap of photo-side (iter 21): windows 34-36 deg
+    wide at r 4.2-5.2, and (half-angle +1.8 deg); the parked wheels sit turned by rot degrees (front -19.8, rear -15.8)."""
     radii = [1.0, 1.1, 2.3, 2.4, 3.9, 4.8, 5.8, 6.35, r]
     dish = dict(zip(radii, [0.85, 1.25, 1.2, 1.15, 0.6, 0.35, 0.1, 0.0, 0.0]))
     m = 10; bm = bmesh.new()
-    half = lambda rr: 15.0 + 4.5*float(np.clip((rr - 3.9)/1.9, 0, 1))
+    half = lambda rr: 16.8 + 4.5*float(np.clip((rr - 3.9)/1.9, 0, 1))
     ctr = bm.verts.new((0, 0.85, 0)); R = []
     for rr in radii:
         ring = []
         for k in range(5):
-            for a in np.linspace(90 + 72*k + half(rr), 90 + 72*(k + 1) - half(rr), m):
+            for a in np.linspace(90 + rot + 72*k + half(rr), 90 + rot + 72*(k + 1) - half(rr), m):
                 ring.append(bm.verts.new((rr*math.cos(math.radians(a)), dish[rr], rr*math.sin(math.radians(a)))))
         R.append(ring)
     n = 5*m
@@ -148,13 +149,21 @@ def wheels(coll, mats):
             v.co.x += x; v.co.y += yc; v.co.z = max(v.co.z + WZ, 0.0)
         ob = add_obj('tyre_' + tag, me, mats['tyre'], coll); mirror_mod(ob, merge=False)
         sm = ob.modifiers.new('Smooth', 'WEIGHTED_NORMAL')
-        me = disc_mesh('disc_' + tag)
+        rot = P['wheel_rot'][0 if tag == 'F' else 1]; me = disc_mesh('disc_' + tag, rot=rot)
         for v in me.vertices:
             v.co.x += x; v.co.y += yc - P['disc_y']; v.co.z += WZ
         ob = add_obj('disc_' + tag, me, mats['disc'], coll); mirror_mod(ob, merge=False)
         s = ob.modifiers.new('Solidify', 'SOLIDIFY'); s.thickness = 0.5; s.offset = 1.0
         bv = ob.modifiers.new('Bevel', 'BEVEL'); bv.width = 0.15; bv.segments = 2; bv.limit_method = 'ANGLE'
         smooth(me)
+        # five wheel nuts in dark recesses on the spokes at r 1.75 (photo-side unwrap: rings r 0.45, nut r 0.25)
+        for k in range(5):
+            a = math.radians(126 + rot + 72*k); cx, cz = x + 1.75*math.cos(a), WZ + 1.75*math.sin(a)
+            yh = yc - P['disc_y'] + 1.2 - 0.5           # hub face (dish 1.2, solidified 0.5 outward)
+            for nm, rr, y0, y1, mm in (('nut_well', 0.45, yh - 0.06, yh + 0.3, 'tub'), ('nut', 0.25, yh - 0.3, yh, 'disc')):
+                secs = [[(cx + rr*math.cos(2*math.pi*j/12), yy, cz + rr*math.sin(2*math.pi*j/12)) for j in range(12)]
+                        for yy in (y0, y1)]
+                sweep(f'{nm}_{tag}{k}', secs, mats[mm], coll)
         n = 48; ca = [(math.cos(2*math.pi*k/n), math.sin(2*math.pi*k/n)) for k in range(n + 1)]
         sweep('rim_' + tag, [[(x + rr*c, yc + yy, WZ + rr*sn) for rr, yy in
                               ((6.45, -3.05), (7.1, -3.2), (7.1, -P['disc_y'] + 0.2), (6.45, -P['disc_y'] + 0.2))]
@@ -333,17 +342,18 @@ def flank(bvh, coll, cuts, mats):
 
 def mirror_head(coll, mats):
     """Door mirror from photo-side (head x -28.3..-20.0, z 28.4..32.6, top rising rearward, rounded nose) and
-    photo-front (head out to about y -32.4); the root sits on the sail at the A-pillar foot."""
+    photo-front; the root sits on the sail at the A-pillar foot. Iter 21: both mirrors in photo-front project
+    outside the photographed heads (near 17 px inboard, far 35 px outboard), so the head ends at y -30.4, not -32.4."""
     prof = [(-28.3, 29.6), (-27.9, 28.7), (-27.0, 28.4), (-21.0, 28.4), (-20.1, 28.8), (-20.0, 31.0), (-20.4, 32.3),
             (-21.4, 32.6), (-25.0, 32.2), (-27.3, 31.3), (-28.1, 30.5)]
     secs = []
-    for y, sc, ax, az in ((-25.6, 0.45, -28.3, 29.6), (-26.8, 0.8, -28.3, 29.6), (-28.0, 1.0, 0, 0), (-31.2, 1.0, 0, 0),
-                          (-32.4, 0.8, -24.2, 30.5)):
+    for y, sc, ax, az in ((-25.6, 0.45, -28.3, 29.6), (-26.6, 0.8, -28.3, 29.6), (-27.5, 1.0, 0, 0), (-29.4, 1.0, 0, 0),
+                          (-30.4, 0.8, -24.2, 30.5)):
         secs.append([(ax + (x - ax)*sc if sc != 1 else x, y, az + (z - az)*sc if sc != 1 else z) for x, z in prof])
     m = sweep('mirror', secs, mats['body'], coll); m.modifiers.new('Subsurf', 'SUBSURF').levels = 2
     m.modifiers['Subsurf'].render_levels = 2
-    glass = [[(-20.15, y, z) for y, z in sec] for sec in ([(-28.4, 28.9), (-28.4, 32.1), (-31.0, 32.1), (-31.0, 28.9)],
-                                                         [(-28.4, 28.9), (-28.4, 32.1), (-31.0, 32.1), (-31.0, 28.9)])]
+    glass = [[(-20.15, y, z) for y, z in sec] for sec in ([(-27.6, 28.9), (-27.6, 32.1), (-29.4, 32.1), (-29.4, 28.9)],
+                                                         [(-27.6, 28.9), (-27.6, 32.1), (-29.4, 32.1), (-29.4, 28.9)])]
     glass[1] = [(-19.95, y, z) for _, y, z in glass[1]]
     sweep('mirror_glass', glass, mats['grille'], coll)
 
@@ -398,7 +408,8 @@ def blockouts(body, coll, cuts, mats):
     secs = secs[::-1]
     sweep('spoiler', secs, mats['body'], coll)
     mirror_head(coll, mats)
-    bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=0.75, depth=5.5, location=(69.05, -16.0, 8.9),
+    # owner's photo-side: a chrome tip 2.6 mm across, centre z 9.8, ending at x 71.4 under the bumper
+    bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=1.3, depth=5.5, location=(68.65, -16.0, 9.8),
                                         rotation=(0, math.pi/2, 0))
     e = bpy.context.active_object; e.name = 'exhaust'
     for c in e.users_collection:
