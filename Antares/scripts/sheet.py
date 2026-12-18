@@ -29,7 +29,7 @@ def render_all(outdir):
     sc = bpy.context.scene
     sc.render.engine = 'BLENDER_WORKBENCH'; sh = sc.display.shading
     sh.light = 'STUDIO'; sh.color_type = 'MATERIAL'; sh.show_shadows = False
-    sh.show_cavity = True; sh.cavity_type = 'BOTH'; sh.show_object_outline = False
+    sh.show_cavity = True; sh.cavity_type = 'SCREEN'   # world cavity sampling mottled the clay; sh.show_object_outline = False
     sc.render.film_transparent = True; sc.render.image_settings.file_format = 'PNG'
     sc.render.image_settings.color_mode = 'RGBA'; sc.render.resolution_percentage = 100
     sc.display.render_aa = '8'

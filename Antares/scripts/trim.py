@@ -203,6 +203,10 @@ def tail(bvh, coll, mats):
     for nm, z0, z1 in (('top', 26.0, 27.6), ('low', 20.7, 22.7)):
         patch('tail_strip_' + nm, bvh, [(73.0, -10.5), (73.0, -17.6)], z0, z1, 8, 1, 0.12, 0.3, red, coll)
     patch('tail_strip_mid', bvh, [(73.0, -10.5), (73.0, -17.6)], 22.9, 25.8, 8, 1, 0.1, 0.3, smoke, coll)
+    # owner's photo-rear-left: a bright horizontal bar across the whole lamp unit between the red top band and the
+    # smoked middle, running inward to the plate pocket
+    patch('tail_bar', bvh, wrap[::-1][:-1] + [(73.0, -18.0), (73.0, -10.5)], 25.78, 26.02, 48, 1, 0.3, 0.1,
+          mats['chrome'], coll)
     # pocket floor (dark, on the flat Boolean floor at x 71.9) and a blank 16 x 3.6 plate standing 0.1 off it
     box('plate_pocket', (71.91, -yp + 0.02, zp0 + 0.02), (71.95, yp - 0.02, zp1 - 0.02), dark, coll, mirror=False)
     box('plate_rear', (71.97, -8.0, 23.2), (72.12, 8.0, 26.8), mats['plate'], coll, mirror=False)
