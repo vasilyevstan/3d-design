@@ -1,6 +1,6 @@
 # §25.17d full-kit slice N: P1-P3 (C21 slice.py on C21 objects minus the 4 main Gear_*), P4 (4 legs = 8 objects), P5 (Run333 trucks)
 cd /Users/stanvasilyev/.copilot/session-state/4f1c09cc-558f-47e7-9537-aceb94ff9c82/files
-K=/Volumes/BigMac_Ext/antares_tmp/c25-kit; PY=$PWD/c25-env/bin/python; S=c25-pilot/Boeing747/scripts; C21=/Users/stanvasilyev/projects/pet/3d_design/Boeing747
+K=/Volumes/BigMac_Ext/copilot_tmp/antares_tmp/c25-kit; PY=$PWD/c25-env/bin/python; S=c25-pilot/Boeing747/scripts; C21=/Users/stanvasilyev/projects/pet/3d_design/Boeing747
 R=$K/kit-run$1; mkdir -p $R/p123 || exit 1
 ln -s $C21/stl $R/p123/stl
 $PY -c "

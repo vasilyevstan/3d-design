@@ -10,7 +10,7 @@ Sources (final mm frame: x -75 nose .. +75 tail, y + = car right, z up from grou
 Writes agents/ref/stations.json, views/r19/blueprint-{side,top,front,rear}.png and,
 on the drive only, photo overlays and the drawing-vs-photo side comparison.
 
-    python3 Antares/scripts/blueprint.py [--drive /Volumes/BigMac_Ext/antares_r19]
+    python3 Antares/scripts/blueprint.py [--drive /Volumes/BigMac_Ext/copilot_tmp/antares_r19]
 """
 import argparse, json, os
 import numpy as np
@@ -20,7 +20,7 @@ from scipy.ndimage import map_coordinates, median_filter
 ANT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REF = os.path.join(ANT, 'agents', 'ref')
 ap = argparse.ArgumentParser()
-ap.add_argument('--drive', default='/Volumes/BigMac_Ext/antares_r19')
+ap.add_argument('--drive', default='/Volumes/BigMac_Ext/copilot_tmp/antares_r19')
 ARGS = ap.parse_args()
 OUT = os.path.join(ARGS.drive, 's1')
 os.makedirs(OUT, exist_ok=True)

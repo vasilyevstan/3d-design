@@ -493,7 +493,7 @@ def parity(kit, ref):
     return dict(ok=not why, why=why, relative_ok=not rel, absolute=[w for w in why if w not in rel])
 
 
-C21DIR = Path("/Volumes/BigMac_Ext/antares_tmp/c25-kit/c21g")
+C21DIR = Path("/Volumes/BigMac_Ext/copilot_tmp/antares_tmp/c25-kit/c21g")
 
 
 def c21_parity(r21, C21LAY, grid=None):
@@ -534,7 +534,7 @@ if __name__ == "__main__":
             del roads[j, z, s]
     report = {}; ok_all = True
     C21LAY = json.loads((C21 / "data/layout.json").read_text())
-    raw21, r21 = load_roads(Path("/Volumes/BigMac_Ext/antares_tmp/c25-kit/c21g")); grid21 = layer_grid(raw21); GRID = layer_grid(raw)
+    raw21, r21 = load_roads(Path("/Volumes/BigMac_Ext/copilot_tmp/antares_tmp/c25-kit/c21g")); grid21 = layer_grid(raw21); GRID = layer_grid(raw)
     # §25.13 weld fix: the eye object's independent support layers (.26 steps) add support-only plate layers (e.g. 1.50 h .10, then 1.52
     # h .02). Coverage is gated on MODEL courses: the grid is every z where any leg object on the plate prints model roads, with the model
     # step as height (a course missing from one leg still counts as 0 because the other leg prints it).

@@ -6,7 +6,7 @@ the table targets, then Solidify (1 mm reveal in the window and arch openings). 
 wheels, lamps, grille, mirrors, boot spoiler, exhaust (all in trim.py), dark cabin tub.
 
 Run: Blender -b --factory-startup -P Antares/scripts/shell.py -- NN [outdir]
-Writes <outdir or /Volumes/BigMac_Ext/antares_r19/iter>/NN/antares-NN.blend
+Writes <outdir or /Volumes/BigMac_Ext/copilot_tmp/antares_r19/iter>/NN/antares-NN.blend
 """
 import bpy, bmesh, json, os, sys, math
 import numpy as np
@@ -467,7 +467,7 @@ def surface(ob):
 def main():
     argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
     nn = argv[0] if argv else '01'
-    base = argv[1] if len(argv) > 1 else '/Volumes/BigMac_Ext/antares_r19/iter'
+    base = argv[1] if len(argv) > 1 else '/Volumes/BigMac_Ext/copilot_tmp/antares_r19/iter'
     out = os.path.join(base, nn); os.makedirs(out, exist_ok=True)
     bpy.ops.wm.read_factory_settings(use_empty=True)
     sc = bpy.context.scene; sc.unit_settings.system = 'METRIC'; sc.unit_settings.scale_length = 0.001

@@ -19,7 +19,7 @@ import numpy as np
 HERE = Path(__file__).resolve()
 SRC = HERE.with_name("paths.py").read_text().split("def to_bed")[0].replace("sweep)*r/.25", "sweep)*r/.005")
 D = Path(sys.argv[1]).resolve(); a = sys.argv[2:]
-K = Path("/Volumes/BigMac_Ext/antares_tmp/c25-kit")
+K = Path("/Volumes/BigMac_Ext/copilot_tmp/antares_tmp/c25-kit")
 R7 = Path(a[a.index("--ref7") + 1]) if "--ref7" in a else K / "p4-pilot7"
 C21 = Path(a[a.index("--c21") + 1]) if "--c21" in a else K / "c21g"
 P4c = K / "p4-pilot4"

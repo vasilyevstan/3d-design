@@ -1,6 +1,6 @@
 """Round 19 contact sheet: the same whole-car views every iteration.
 
-python3 Antares/scripts/sheet.py /Volumes/BigMac_Ext/antares_r19/iter/NN/antares-NN.blend [--commit-views]
+python3 Antares/scripts/sheet.py /Volumes/BigMac_Ext/copilot_tmp/antares_r19/iter/NN/antares-NN.blend [--commit-views]
   1. runs Blender headless on the blend (this file in render mode) -> r_<view>.png (Workbench clay, alpha)
   2. composes with PIL: photo | model pairs with the model silhouette in red on the photo, ortho views with the
      S1 blueprint polylines, the 8 owner cameras -> <iter dir>/sheet.png and the single images.
@@ -175,7 +175,7 @@ if __name__ == '__main__':
         render_all(sys.argv[sys.argv.index('--') + 1])
     except ImportError:
         blend = os.path.abspath(sys.argv[1]); out = os.path.dirname(blend)
-        env = dict(os.environ, TMPDIR='/Volumes/BigMac_Ext/antares_r19/tmp')
+        env = dict(os.environ, TMPDIR='/Volumes/BigMac_Ext/copilot_tmp/antares_r19/tmp')
         subprocess.run(['/Applications/Blender.app/Contents/MacOS/Blender', '-b', blend, '-P', os.path.abspath(__file__),
                         '--', out], check=True, env=env, stdout=subprocess.DEVNULL)
         cdir = None
