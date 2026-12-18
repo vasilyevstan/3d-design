@@ -2,6 +2,32 @@
 
 The rules below were ruled binding by the lead in round 18 (P1-P10) and apply to every candidate.
 
+## Round 19 loop (Phase A; supersedes the round-18 loop and region rebuilds below)
+Adopted after five models deliberated the owner's "more skewed and way worse" (Antares REVIEW.md, Step 50). It is the
+aircraft method applied to a car:
+1. **Orthographic truth first.** A blueprint at final scale in side, top, front and rear views:
+   - from the factory dimensions, free period drawings of the same body, and the photographs projected through
+     their registered cameras;
+   - plus a **station table**: for each x, the heights of sill, belt, shoulder, window line, roof, bonnet and deck,
+     their half-widths, and the crease lines as 3D polylines.
+2. **One shell.**
+   - One continuous, mirrored quad subdivision surface, with no separate body pieces.
+   - Feature lines are edge loops with crease supports, placed from the table by script. Tweaks happen inside the
+     table, not by hand.
+   - Trim, lamps and wheels are separate objects only where the real part is separate.
+3. **Each iteration:**
+   - automatic checks: exact symmetry, dimensions within 0.3 mm, wheel axis, manifold;
+   - one fixed whole-car contact sheet: the photo pairs with outline overlays, the ortho views against the
+     blueprint, and the owner's viewpoints;
+   - **one** rotating vision reviewer, who says better or worse than the best so far and names up to three
+     differences.
+
+   Worse means revert. Better means commit, push to main and reload the owner's Blender.
+4. **Stage exits** (blueprint, clay, surfaces, details, polish): a short three-model look. The owner is told but not
+   waited for (R36).
+
+Dropped: crop millimetre gates, negative controls, per-candidate gate scripts and long rulings.
+
 ## Panel (P1)
 - Four reviewer contexts from two model lineages: lead, challenger, defender, shape critic. The main session is the
   builder. Independence is per context, not per model family.

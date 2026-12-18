@@ -4,9 +4,9 @@ These lessons come from the first car (`Antares/`, rounds 1-18). Each one cost a
 of the matching section, with the candidate and the evidence.
 
 ## Process
-- **Never restart from scratch when a model already resembles the car.** Round 17 rebuilt the exterior with a new loft; the
-  owner: "you were closer before you started from scratch". Fix region by region on the closest model, with a regression
-  guard (the defender's protected list).
+- **Never restart from scratch when a model already resembles the car,** unless its architecture is what stops it
+  improving. Round 17 rebuilt the exterior with a new loft; the owner said: "you were closer before you started from
+  scratch". Round 19 did restart (see the end), because 400+ separate objects could not converge.
 - **Rulings, not scores.** Six judges with 1-10 scores, medians, caps and a calibration gate argued about how bad the model
   was; nobody wrote a binding fix. One lead's numbered ruling, challenged once, then built, is faster.
 - **One builder, no relays.** Coordinator -> analysts -> work order -> designer -> judges lost context at every hop. The
@@ -162,3 +162,15 @@ of the matching section, with the candidate and the evidence.
 - **Strip edits need a continuity gate.** A chrome strip moved by a faded roll jogs where the fade starts, even when every position row passes (c17 brow roll beside the plate). Any edit to a strip carries a plan/elevation curvature gate (c12 style), and the plate, lamps and strip move as one coupled set.
 - **Measure the bands next to a part before moving it.** Three candidates (c17–c19) lowered the lamp stack under a fixed bonnet lip. The black band between them, already 0.51 against the photo's 0.11, only grew. Measuring that band first would have shown the lip was the part to move.
 - **Make changes the owner can see.** Five candidates (c23-c27) tuned one or two items by 0.2-1.5 mm each, and four shipped nothing because their gates failed by 0.1-0.2 mm. The outline was already close; the car read as a toy because of lamps, grille, lip and wheels. Rebuild whole regions from detailed catalogues, judge them by eye, and keep millimetre gates for Phase B (c28).
+
+## Round 19: why the aircraft converged and the car did not
+- **Find orthographic data before modelling.** The 747 and A380 had the manufacturer's side, plan and front drawings
+  with numbers. The car had perspective photos and six overall dimensions for 18 rounds. Free period drawings of the
+  same body existed all along, and a two-minute search found them. Search drawing sites (blueprint and outline
+  catalogues) first, and check the generation by comparing the drawing's lamps and grille with the owner's photo.
+  The 1995 drawings filed under the same name show the later oval-lamp face.
+- **Drive one skin from a table.** The 747 body is a station table and one `section(x)`. The car was 400+ objects tuned
+  by 290 functions, and every fix moved its neighbours into skew (R34). A car also needs its creases, so the table
+  carries crease polylines that the shell keeps as edge loops (round 17's loft smoothed them away).
+- **Judge the whole car, every view at once.** Crop gates at one camera passed while the whole car drifted. Use a
+  fixed contact sheet of photo pairs and ortho views against the blueprint every iteration.

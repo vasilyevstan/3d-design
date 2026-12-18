@@ -39,6 +39,10 @@ numbers look.
 | R30 | "Still keep on looping without asking me until you get the 100% similarity." The loop runs autonomously; the owner is not asked between candidates. | exit rule |
 | R31 | "If you are working in an open blender - I do not see any marginal even improvement." (Round 18, during c7, a 1.75 mm axle move that ran seven disputes.) Every candidate must make a change the owner can see at his cameras. | every candidate |
 | R32 | "Indeed there is not much change, we agreed that first we make the model, then we figure out opening doors, trunk, hood and the printing." Until he says the likeness is 10/10, the closed study is judged on likeness only; print, stock, clearance, slice and opening gates belong to Phase B (R24). | process, gates |
+| R33 | "Make substantial changes that affect the model and lead it to the right direction, if you will be changing small minor items we will work forever." (Round 18, after c23–c27.) Candidates c28–c34 rebuilt whole regions. | every candidate |
+| R34 | "I see changes in the model, but it becomes more skewed and way worse." (Round 18, after c34.) The multi-object generator is retired. | whole car |
+| R35 | "Would it be better if the analyst first will iterate over a sketch … deliberate the options with different models, create a plan that would loop in the cycle. Will erase the current 3d model and create it from scratch." Round 19 rebuilds the body from scratch as one shell over a blueprint (REVIEW.md, Step 50). | process, base |
+| R36 | "Do not stop for my look, iterate, I will be providing my inputs on the way, make sure files are on the drive and also being committed to the repo." "You had no problems drawing boeing 747 and aerobus a380, learn from those sessions." | exit rule, process |
 
 **Trim sheet (owner, round 17):** master photograph = the black sedan in a yard, front three-quarter; rear boot spoiler: yes;
 headlamp wipers: no; windows: open (no glass); free sources only (no bought drawing).
@@ -51,3 +55,8 @@ ruled, challenged, built and validated by the four-model panel in `car-experts/`
 critic); the loop ends only when the owner says the likeness is 10/10.
 
 Open question for the owner (not a loop item): glass. He said it can be skipped; it can be offered as an optional add-on.
+
+**Round 19 (R34–R36):** the body is rebuilt from scratch as one mirrored subdivision shell over an orthographic
+blueprint and a numeric station table, as the aircraft were built. The round-18 generator, tools and print files are
+kept only at the git tag `antares-r18-final`. The loop runs without stopping for the owner's look; he gives input as it
+comes.

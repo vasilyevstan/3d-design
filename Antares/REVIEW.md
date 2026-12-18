@@ -2081,3 +2081,58 @@ The study is now `Exterior-study.blend` sha256 `f15b7acf4d1c1ceccb63a8e85a865ba8
 ![c33 (top) and c34 (bottom): under the rear bumper](views/Closed-c34-rear-bumper.png)
 
 The study is now `Exterior-study.blend` sha256 `852c6e5d4a90b44f816cd495c55998784540685c83163edf134e8bf7de46b83b`; `build.py` rebuilds it.
+
+## Step 50: round 19, the reset (rebuild from scratch)
+
+**Why.** After c34 the owner said: "I see changes in the model, but it becomes more skewed and way worse" (R34). He asked for a better approach, deliberated by several models, and decided to erase the model and start again (R35).
+
+**Consilium.** Five models reviewed one brief: claude-opus-5.5, gpt-6.3-astra, gemini-4-neon, grok-4.7 and gpt-6.2-sol. All five chose the same method:
+- one continuous, mirrored quad subdivision shell, modelled over a blueprint locked to the dimensions and the photographs;
+- the feature lines as edge loops with crease supports;
+- no lofts, and no AI image-to-3D meshes.
+
+They diagnosed the round-18 failure the same way:
+- **Pieces, not a skin.** `build.py` grew to about 4,700 lines and about 290 functions, building 412–425 separate objects. The joints between them read as seams, doubled lines and lumps, and region edits drifted into skew.
+- **Gates that could not see distortion.** Gates on crops of perspective photographs never saw whole-car distortion.
+- **The previous loft.** Round 17's loft averaged the creases into a beak, a wedge and a cushion.
+
+**What the aircraft did right (R36).** The 747 (`Boeing747/scripts/build.py`) builds its fuselage from one station table:
+- for each station, the half-breadth, lower contour, crown and hump;
+- read from Boeing's orthographic airport-planning drawings;
+- turned into rings by one `section(x)`, then lofted into one skin;
+- compared in side, plan and front views together ("fit every view, not one", aircraft LESSONS).
+
+The A380 worked the same way, with `c3_reference.py` and `c3_stations.py`. The car never had orthographic data, never had one skin, and was judged one perspective crop at a time.
+
+**Round 19 adopts all three.**
+- **Orthographic data:**
+  - a free period side drawing of this sedan, which stays outside the repository because its licence is unclear;
+  - the near-orthographic side photograph, rectified through its registered camera;
+  - the plan and end views back-projected from the registered three-quarter photographs, then sized to the factory dimensions.
+- **A station table** that also carries the crease lines.
+- **One shell** whose key loops are placed from that table.
+
+**The loop.** Each iteration:
+1. Automatic checks: symmetry, dimensions within 0.3 mm, wheel axis, and a manifold mesh.
+2. One fixed whole-car contact sheet: the four photo pairs with outline overlays, straight-on front, side, rear and top views, the owner's four viewpoints, in clay and later in dark green.
+3. One rotating vision reviewer, who says better or worse and names up to three differences.
+4. Worse is reverted. Better is published and reloaded in the owner's Blender.
+
+The full panel looks only at stage exits. The stages are:
+- S1: blueprint;
+- S2: clay shell;
+- S3: surfaces and cuts;
+- S4: details and paint;
+- S5: polish to 10/10, then Phase B.
+
+**Reset.**
+- **Tag:** `antares-r18-final` marks c34 (`4b93697`).
+- **Removed** from the working tree:
+  - the generator, the review and gate tools, and the gate receipts and masks;
+  - `data/` and `stl/`;
+  - both 3MFs, `Antares.blend` and `Exterior-study.blend`.
+- **Kept:**
+  - the factory dimensions, the 12 registered cameras, the photo line traces and the wheel circles;
+  - the owner's remarks;
+  - the earlier renders in `views/`, which this log refers to.
+- **Working files:** they live on the external drive and every improvement is committed here.
