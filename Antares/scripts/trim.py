@@ -62,22 +62,26 @@ def tyre_mesh(name, width=6.4, r_in=7.1):
 
 
 def disc_mesh(name, r=7.1):
-    """Flat five-spoke disc. Photo-side wheel: the windows between the broad spokes run from r 3.3 out to the
-    rim (6.35) and widen outward (about 19 deg inner, 34 deg outer)."""
-    radii = [0.0, 1.5, 2.4, 3.3, 4.3, 5.3, 6.35, r]; m = 10; bm = bmesh.new()
-    half = lambda rr: 9.5 + 7.5*float(np.clip((rr - 3.3)/3.05, 0, 1))
-    ctr = bm.verts.new((0, 0, 0)); R = []
-    for rr in radii[1:]:
+    """Dished five-spoke alloy (photo-side crop, 40.8 px/mm, radial and circular samples): windows from r 3.9 to
+    5.8, about 30 deg wide inside and 39 outside, a plain silver ring from 5.8 to the rim; flat hub to r 2.4 with a
+    small centre cap (r 1.0). The face is dished inward (+y here, the disc sits on the left wheel): hub 1.2 mm
+    behind the rim plane, spokes rising to it at r 6.35."""
+    radii = [1.0, 1.1, 2.3, 2.4, 3.9, 4.8, 5.8, 6.35, r]
+    dish = dict(zip(radii, [0.85, 1.25, 1.2, 1.15, 0.6, 0.35, 0.1, 0.0, 0.0]))
+    m = 10; bm = bmesh.new()
+    half = lambda rr: 15.0 + 4.5*float(np.clip((rr - 3.9)/1.9, 0, 1))
+    ctr = bm.verts.new((0, 0.85, 0)); R = []
+    for rr in radii:
         ring = []
         for k in range(5):
             for a in np.linspace(90 + 72*k + half(rr), 90 + 72*(k + 1) - half(rr), m):
-                ring.append(bm.verts.new((rr*math.cos(math.radians(a)), 0, rr*math.sin(math.radians(a)))))
+                ring.append(bm.verts.new((rr*math.cos(math.radians(a)), dish[rr], rr*math.sin(math.radians(a)))))
         R.append(ring)
     n = 5*m
     for k in range(n):
         bm.faces.new((ctr, R[0][k], R[0][(k + 1) % n]))
     for i in range(len(R) - 1):
-        win = 3.3 <= radii[i + 1] and radii[i + 2] <= 6.35
+        win = 3.9 <= radii[i] and radii[i + 1] <= 5.8
         for k in range(n):
             if win and k % m == m - 1:
                 continue
@@ -147,12 +151,14 @@ def wheels(coll, mats):
             v.co.x += x; v.co.y += yc - P['disc_y']; v.co.z += WZ
         ob = add_obj('disc_' + tag, me, mats['disc'], coll); mirror_mod(ob, merge=False)
         s = ob.modifiers.new('Solidify', 'SOLIDIFY'); s.thickness = 0.5; s.offset = 1.0
+        bv = ob.modifiers.new('Bevel', 'BEVEL'); bv.width = 0.15; bv.segments = 2; bv.limit_method = 'ANGLE'
+        smooth(me)
         n = 48; ca = [(math.cos(2*math.pi*k/n), math.sin(2*math.pi*k/n)) for k in range(n + 1)]
         sweep('rim_' + tag, [[(x + rr*c, yc + yy, WZ + rr*sn) for rr, yy in
                               ((6.45, -3.05), (7.1, -3.2), (7.1, -P['disc_y'] + 0.2), (6.45, -P['disc_y'] + 0.2))]
                              for c, sn in ca], mats['disc'], coll)        # silver rim lip, disc recessed behind it
         bm = bmesh.new()
-        for yy in (yc - 1.35, yc - 1.05):
+        for yy in (yc - 0.2, yc + 0.1):
             ring = [bm.verts.new((x + 6.9*math.cos(2*math.pi*k/n), yy, WZ + 6.9*math.sin(2*math.pi*k/n)))
                     for k in range(n)]
             bm.faces.new(ring)

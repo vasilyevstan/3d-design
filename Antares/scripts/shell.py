@@ -38,7 +38,7 @@ P = dict(
     # photo-side silhouette envelope (the nose is pointed in plan: 1.0 mm back at y 8, 1.7 at y 14, 2.2 at y 18)
     camber_pow=2.2, cap_p=(4.5, 2.5), cap_s=[1.0, 0.93, 0.8, 0.6, 0.4, 0.2, 0.0], cap_f=[0.3, 0.56, 0.78],
     under_in=2.5, under_end=0.6, lip_drop=-0.5, corner_in=0.8, shell_t=1.0, tub_in=1.6,
-    disc_y=2.0, crease=dict(bonnet=0.55, shoulder=0.9, edge=0.9, front=1.0, bumper=0.85, sill=0.5, hole=1.0),
+    disc_y=2.0, tail_lift=0.8, tail_roll=1.2, crease=dict(bonnet=0.55, shoulder=0.9, edge=0.9, front=1.0, bumper=0.85, sill=0.5, hole=1.0),
     fit_iters=6, corner_deg=40.0,
 )
 if os.environ.get('SHELL_P'):                  # experiment overrides, e.g. SHELL_P='{"fit_iters": 0}'
@@ -124,7 +124,7 @@ TUMB = lambda z: lin(z, TUMBLE[:, 1], TUMBLE[:, 0])
 BFT = poly('bumper_front_top'); BRT = poly('bumper_rear_top')
 NOSE = poly('nose_face_y0'); NOSE[:, 0] += -74.8 - NOSE[:, 0].min()   # fit overshoot ~0.2 at the bumper
 TAIL = poly('tail_face_y0'); TAIL[:, 0] += 75.0 - TAIL[:, 0].max()
-TAIL = np.vstack([[(70.0, 0.0, 9.3), (73.4, 0.0, 9.8), (74.6, 0.0, 10.5)], TAIL[TAIL[:, 2] > 10.6]])  # bumper underside
+TAIL = np.vstack([[(70.0, 0.0, 10.1), (73.2, 0.0, 10.6), (74.5, 0.0, 11.3)], TAIL[TAIL[:, 2] > 11.4]])  # bumper underside
 # tucked up ~1.7 mm (photo-rear-right: square lower edge)
 BFE = np.array([(0, -71.7, 20.3), (3.5, -71.6, 20.3), (7.5, -70.3, 20.6), (11.5, -68.6, 21.6),
                 (15.5, -67.6, 22.4), (19.0, -66.9, 22.6), (21.5, -66.5, 22.8)])   # bonnet front edge (y, x, z), set
@@ -200,7 +200,9 @@ def column(i):
     z5 = float(np.clip(SH(xl), z4 + 0.3*(z8l - z4), z4 + 0.6*(z8l - z4)))
     R = [None]*NR
     ui = float(np.interp(xl, [-62, -56, 47, 53], [P['under_end'], P['under_in'], P['under_in'], P['under_end']]))
-    R[0] = (xl, hb - ui, sb); R[1] = (xl, hb - P['corner_in'], sb + 0.7)
+    tr = float(np.clip((xl - 60.0)/6.0, 0, 1))    # rear bumper bottom lifted and rolled in (photo-side, photo-rear-right)
+    sb += P['tail_lift']*tr; ui += P['tail_roll']*tr
+    R[0] = (xl, hb - ui, sb); R[1] = (xl, hb - P['corner_in'] - 0.5*P['tail_roll']*tr, sb + 0.7)
     R[2] = (xl, hb - 0.15, z2); R[3] = (xl, hb, rs); R[4] = (xl, hb, z4); R[5] = (xl, hb, z5)
     for j, f in ((6, 0.5), (7, 0.85)):
         R[j] = (xl, hb - (hb - y8l)*f**1.4, z5 + (z8l - z5)*f)
