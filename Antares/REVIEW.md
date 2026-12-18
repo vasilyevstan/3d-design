@@ -2013,3 +2013,44 @@ The study is now `Exterior-study.blend` sha256 `a1f5a994bda75f695e062828d68d0d47
 ![c31 (left) and c32 (right), rear three-quarter](views/Closed-c32-rear34.png)
 
 The study is now `Exterior-study.blend` sha256 `7900997932949ca7e17615d63d571e71f062f9906e664d0b57126e56a31f2d85`; `build.py` rebuilds it.
+
+## Step 48: round 18, candidate c33, the face rebuilt again and the body darker (likeness only)
+
+**Why.** A fresh panel wrote catalogues on c32. The verdict was "recognisable, not yet convincing", with 3–4 substantial regional candidates left. Its top gestalt problems were:
+- **Colour:** the body read mid-green, with the bright parts looking like decals.
+- **The face:** torn bonnet corners, a front edge undulating by about ±0.9 mm, and headlamps reading as white tablets.
+- **The cabin:** a "hat on stalks".
+
+c33 takes the face and the colour.
+
+**What changed** (flags `C33_FACE`, `C33_VALUE`, `C33_CLEAN`, `C33_LENSCUT`, `C33_CORNER`; 29 objects in geometry, 86 in material only):
+- **Body colour:** measured on the photographs, the doors read 0.08–0.13 against the model's 0.17–0.20. The green is now 40 percent darker (base colour and viewport display colour). The hue is still green, within the owner's "dark green (almost black)".
+- **Bonnet lip:** runs as a thin even seam over the lamps, with no bump or torn flaps, and the bonnet corner no longer drops below the wing top.
+- **Headlamps:** the black lower band and the reflector rings are gone; each is one clear lens with a thin frame and a clean straight bottom edge.
+- **Front:**
+  - a framed grille with three openings;
+  - a lower front bumper that is one smooth roll with no steps;
+  - fog lamps with a silver surround and a light lens;
+  - a front plate with a border;
+  - the front strip dropping to the corners again, at the photographed height.
+- **Tail:** the tail-lamp bridge no longer has zero-area triangles.
+
+The bright parts keep their brightness, because the lens, strip and plate are as bright in the photographs.
+
+**Hard gates (all pass):**
+- manifold, with 0 new intersections and 0 zero-area triangles on rewritten objects;
+- nothing outside the write set changed;
+- outline +0.000 mm.
+
+**OPEN:**
+- the body is still lighter than the photographs (0.185 against 0.13–0.16), so whether to go darker is the owner's call;
+- the lip's top edge (levelling it creased the bonnet);
+- the boot floor showing under the rear bumper (held);
+- the inboard top edge of the lens by the grille is slightly uneven;
+- the cabin ("hat on stalks") and the A-pillar width, which are next.
+
+![c32 (left) and c33 (right), high front three-quarter](views/Closed-c33-front34.png)
+
+![c32 (top) and c33 (bottom), the face](views/Closed-c33-face.png)
+
+The study is now `Exterior-study.blend` sha256 `f15b7acf4d1c1ceccb63a8e85a865ba8b258c69aa642dad2c10b5ac6792300a8`; `build.py` rebuilds it.
