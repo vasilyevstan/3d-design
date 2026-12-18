@@ -190,26 +190,26 @@ def box(name, lo, hi, mat, coll, bevel=0.0, mirror=True):
 
 
 def tail(bvh, coll, mats):
-    """Tail band (photo-rear-right, back-projected onto the shell): dark full-width band z 20..27.9, outer lamps
+    """Tail band (photo-rear-right, back-projected onto the shell): dark full-width band z 19.2..27.1 (owner's photo-side lamp return z 19.1..27.1), outer lamps
     divided red / smoked / red wrapping the corner, red strips running inward to a recessed plate pocket."""
     dark, red, smoke = mats['grille'], mats['tail'], mats['smoke']
     wrap = [(73.0, -18.0), (72.2, -21.0), (71.0, -23.6), (69.0, -25.4), (66.4, -26.2)]
-    zp0, zp1, yp = 22.4, 27.6, 9.7
-    patch('tail_band', bvh, [(73.0, -yp)] + wrap, 20.0, 27.9, 50, 6, 0.04, 0.3, dark, coll)
-    patch('tail_band_lo', bvh, [(73.0, 0.0), (73.0, -yp)], 20.0, zp0, 8, 2, 0.04, 0.3, dark, coll)
-    patch('tail_band_hi', bvh, [(73.0, 0.0), (73.0, -yp)], zp1, 27.9, 8, 1, 0.04, 0.3, dark, coll)
-    for nm, z0, z1, m in (('top', 25.9, 27.7, red), ('mid', 23.1, 25.9, smoke), ('low', 20.3, 23.1, red)):
+    zp0, zp1, yp = 21.6, 26.8, 9.7
+    patch('tail_band', bvh, [(73.0, -yp)] + wrap, 19.2, 27.1, 50, 6, 0.04, 0.3, dark, coll)
+    patch('tail_band_lo', bvh, [(73.0, 0.0), (73.0, -yp)], 19.2, zp0, 8, 2, 0.04, 0.3, dark, coll)
+    patch('tail_band_hi', bvh, [(73.0, 0.0), (73.0, -yp)], zp1, 27.1, 8, 1, 0.04, 0.3, dark, coll)
+    for nm, z0, z1, m in (('top', 25.1, 26.9, red), ('mid', 22.3, 25.1, smoke), ('low', 19.5, 22.3, red)):
         patch('tail_lamp_' + nm, bvh, wrap, z0 + 0.08, z1 - 0.08, 40, 2, 0.14, 0.3, m, coll)
-    for nm, z0, z1 in (('top', 26.0, 27.6), ('low', 20.7, 22.7)):
+    for nm, z0, z1 in (('top', 25.2, 26.8), ('low', 19.9, 21.9)):
         patch('tail_strip_' + nm, bvh, [(73.0, -10.5), (73.0, -17.6)], z0, z1, 8, 1, 0.12, 0.3, red, coll)
-    patch('tail_strip_mid', bvh, [(73.0, -10.5), (73.0, -17.6)], 22.9, 25.8, 8, 1, 0.1, 0.3, smoke, coll)
+    patch('tail_strip_mid', bvh, [(73.0, -10.5), (73.0, -17.6)], 22.1, 25.0, 8, 1, 0.1, 0.3, smoke, coll)
     # owner's photo-rear-left: a bright horizontal bar across the whole lamp unit between the red top band and the
     # smoked middle, running inward to the plate pocket
-    patch('tail_bar', bvh, wrap[::-1][:-1] + [(73.0, -18.0), (73.0, -10.5)], 25.78, 26.02, 48, 1, 0.3, 0.1,
+    patch('tail_bar', bvh, wrap[::-1][:-1] + [(73.0, -18.0), (73.0, -10.5)], 24.98, 25.22, 48, 1, 0.3, 0.1,
           mats['chrome'], coll)
     # pocket floor (dark, on the flat Boolean floor at x 71.9) and a blank 16 x 3.6 plate standing 0.1 off it
     box('plate_pocket', (71.91, -yp + 0.02, zp0 + 0.02), (71.95, yp - 0.02, zp1 - 0.02), dark, coll, mirror=False)
-    box('plate_rear', (71.97, -8.0, 23.2), (72.12, 8.0, 26.8), mats['plate'], coll, mirror=False)
+    box('plate_rear', (71.97, -8.0, 22.4), (72.12, 8.0, 26.0), mats['plate'], coll, mirror=False)
     return box('cut_plate', (71.9, -yp, zp0), (78.0, yp, zp1), mats['grille'], coll, mirror=False)
 
 
