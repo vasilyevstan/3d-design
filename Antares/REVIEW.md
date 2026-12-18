@@ -2234,3 +2234,11 @@ Iteration 06 measures L 150.06, W 55.68 and H 45.14. Against the traced photo-si
 - The end faces are too rounded in side view. The bumpers sit 1.5 to 2.5 mm proud of the photo outline, and the face under the lid edge sits about 2.4 mm behind it. This is partly camera registration.
 - Behind the rear wheel, the tail's lower edge is 3 to 6 mm higher than in the photo.
 - In photo-front, the headlamps are lower and the grille is wider than on the real car.
+
+## Step 53: round 19, S3 face and tail
+
+An independent review of iteration 06 scored recognisability at side 6.5, front 4, rear-left 5 and rear-right 4.5 (out of 10). Iterations 07 to 14 work through its ranked list. Each feature is first measured on the photos by back-projecting through the registered cameras onto the shell. The contact sheet now has a dark-green row (satin body RGB 0.012/0.03/0.02, black trim, silver wheels) next to the clay rows.
+
+| Iter | Change | Checks |
+| --- | --- | --- |
+| 07 | Tail rebuilt from photo-rear-right: dark band z 20 to 27.9; outer lamps divided red, smoked, red and wrapping the corner; red strips running inward to a plate pocket (19.4 x 5.2 mm, 0.7 mm deep, Boolean cut). Lid corner raised 1 mm to z 31 with a vertical lid face (photo-side). Rear bumper underside tucked up 1.7 mm. Dark wheelhouse liners and 0.7 mm arch lips; wheel discs recessed 1.2 mm behind a silver rim. Front lower lip droop removed. Both mirrors present. Exhaust tucked up. | 10/10 |

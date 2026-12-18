@@ -47,6 +47,27 @@ def render_all(outdir):
         co.location = J['location']; co.rotation_quaternion = J['rotation_quat_wxyz']
         k = (DRIVE_W if c in PHOTO else 900)/J['width']
         shoot(c, round(J['width']*k), round(J['height']*k))
+    # dark-green satin paint row (photo cameras): body almost-black green, black trim, silver brightwork
+    sh.show_specular_highlight = True; sh.show_cavity = False
+    GREEN = dict(clay_body=((0.012, 0.03, 0.02), 0.0, 0.3), clay_dark=((0.01, 0.01, 0.01), 0.0, 0.8),
+                 clay_tyre=((0.015, 0.015, 0.015), 0.0, 0.9), clay_grille=((0.01, 0.01, 0.01), 0.0, 0.5),
+                 clay_disc=((0.72, 0.72, 0.74), 0.0, 0.25), clay_exhaust=((0.6, 0.6, 0.6), 0.0, 0.3),
+                 clay_chrome=((0.85, 0.85, 0.86), 0.0, 0.15), clay_lamp=((0.85, 0.87, 0.9), 0.3, 0.1),
+                 clay_tail=((0.45, 0.02, 0.02), 0.0, 0.2), clay_smoke=((0.06, 0.03, 0.03), 0.0, 0.2))
+    keep = {m.name: (tuple(m.diffuse_color), m.metallic, m.roughness) for m in bpy.data.materials}
+    for m in bpy.data.materials:
+        if m.name in GREEN:
+            c, mt, r = GREEN[m.name]; m.diffuse_color = (*c, 1.0); m.metallic = mt; m.roughness = r
+    co.rotation_mode = 'QUATERNION'
+    for c in PHOTO:
+        J = json.load(open(os.path.join(REF, 'cameras', c + '.json')))
+        cd.type = 'PERSP'; cd.lens = J['lens_mm']; cd.shift_x = J['shift_x']; cd.shift_y = J['shift_y']
+        co.location = J['location']; co.rotation_quaternion = J['rotation_quat_wxyz']
+        k = DRIVE_W/J['width']; shoot('g_' + c, round(J['width']*k), round(J['height']*k))
+    for m in bpy.data.materials:
+        if m.name in keep:
+            m.diffuse_color, m.metallic, m.roughness = keep[m.name]
+    sh.show_specular_highlight = False; sh.show_cavity = True
     co.rotation_mode = 'XYZ'
     for n, (rot, loc, w, h, _) in ORTHO.items():
         cd.type = 'ORTHO'; cd.ortho_scale = w/PXMM; cd.shift_x = cd.shift_y = 0.0
@@ -113,6 +134,11 @@ def compose(outdir, commit_dir=None):
         im.save(os.path.join(outdir, 'ortho-' + n + '.png')); tiles[n] = im
         if commit_dir:
             im.save(os.path.join(commit_dir, 'clay-ortho-' + n + '.png'))
+    for c in PHOTO:
+        im = label(flat(Image.open(os.path.join(outdir, 'r_g_' + c + '.png'))), c + ' dark green')
+        tiles['g_' + c] = im
+        if commit_dir:
+            im.save(os.path.join(commit_dir, 'green-' + c.replace('photo-', 'cam-') + '.png'))
     for c in OWNER:
         im = label(flat(Image.open(os.path.join(outdir, 'r_' + c + '.png'))), c)
         tiles[c] = im
@@ -130,9 +156,10 @@ def compose(outdir, commit_dir=None):
             r = r.resize((W, round(r.height*W/r.width)), Image.LANCZOS)
         return r
     rows = [row(PHOTO[:2], 470), row(PHOTO[2:], 420), row(['side', 'front', 'rear'], 380), row(['top'], 420),
-            row(OWNER[:4], 330), row(OWNER[4:], 330)]
+            row(OWNER[:4], 330), row(OWNER[4:], 330),
+            row(['g_' + c for c in PHOTO], 330)]
     it = os.path.basename(outdir.rstrip('/'))
-    head = Image.new('RGB', (W, 44), (255, 255, 255)); label(head, f'Round 19 S2 clay, iteration {it}')
+    head = Image.new('RGB', (W, 44), (255, 255, 255)); label(head, f'Round 19 S3 clay + dark green, iteration {it}')
     sheet = Image.new('RGB', (W, 44 + sum(r.height + 12 for r in rows)), (255, 255, 255))
     sheet.paste(head, (0, 0)); y = 44
     for r in rows:
