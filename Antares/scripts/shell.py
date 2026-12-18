@@ -30,12 +30,13 @@ P = dict(
     arch_r=(38.73, 11.0, 10.32),
     arch_theta=(144.0, 36.0),          # row-4 lip angles at the arch boundary columns
     s_top=[0.9, 0.72, 0.52, 0.32, 0.15],   # bonnet/deck rows 9..13 as fractions of the edge half-breadth
+    bon_crease=(0.47, 0.62), bon_valley=0.0,  # bonnet creases (row 11) from the lamp inner ends to the scuttle; centre dip
     s_roof=[0.62, 0.36, 0.15],         # roof/screen rows 11..13 as fractions of the rail half-breadth
     glass_g=0.458,                     # side glass tumblehome: half-breadth lost per mm of height (belt -> DLO top)
     ws_base_dy=0.5, ws_base_dz=0.6, ws_top_drop=1.0, rs_y=19.5, rs_z_base=33.2, rail_dz=0.8, rail_dy=1.0, ws_bow=1.3, rs_bow=1.1,
     camber_pow=2.2, cap_p=(4.5, 2.5), cap_s=[1.0, 0.93, 0.8, 0.6, 0.4, 0.2, 0.0], cap_f=[0.3, 0.56, 0.78],
     under_in=2.5, under_end=0.6, lip_drop=0.0, corner_in=0.8, shell_t=1.0, tub_in=1.6,
-    disc_y=2.0, crease=dict(shoulder=0.7, edge=0.9, front=1.0, bumper=0.85, sill=0.5, hole=1.0),
+    disc_y=2.0, crease=dict(bonnet=0.55, shoulder=0.7, edge=0.9, front=1.0, bumper=0.85, sill=0.5, hole=1.0),
     fit_iters=6, corner_deg=40.0,
 )
 if os.environ.get('SHELL_P'):                  # experiment overrides, e.g. SHELL_P='{"fit_iters": 0}'
@@ -200,10 +201,15 @@ def column(i):
     for j, f in ((6, 0.5), (7, 0.85)):
         R[j] = (xl, hb - (hb - y8l)*f**1.4, z5 + (z8l - z5)*f)
     R[8] = (x, y8, z8)
-    cz = crown(x); zone = ZONE(x)
+    cz = crown(x); zone = ZONE(x); dip = 0.0
     if zone != 'cabin':
-        for j, s in zip(range(9, 14), P['s_top']):
-            R[j] = (x, y8*s, cz - (cz - z8)*s**P['camber_pow'])
+        st = list(P['s_top'])
+        if zone == 'bonnet':          # two creases converging from the scuttle to the lamp inner ends, centre dips
+            s11 = float(np.interp(x, [-71.0, XWB], P['bon_crease'])); st[2:] = [s11, 0.62*s11, 0.3*s11]
+            st[1] = max(st[1], s11 + 0.13)
+        dip = P['bon_valley']*float(np.clip((-60.0 - x)/8.0, 0.0, 1.0))**1.3 if zone == 'bonnet' else 0.0
+        for j, s in zip(range(9, 14), st):
+            R[j] = (x, y8*s, cz - (cz - z8)*s**P['camber_pow'] - dip*(j >= 12)*(1 - s/st[2]*0.5))
     else:
         if x < XAF - 0.01:            # windscreen base corner: just ahead of the A-pillar foot
             y10, z10 = pillar(XAF)[2:]; y10 -= P['ws_base_dy']; z10 += P['ws_base_dz']
@@ -217,7 +223,7 @@ def column(i):
         R[9] = (x, y9, z9); R[10] = (x, y10, z10)
         for j, s in zip(range(11, 14), P['s_roof']):
             R[j] = (x, y10*s, cz - (cz - z10)*s**2)
-    R[14] = (x, 0.0, cz)
+    R[14] = (x, 0.0, cz - (dip if zone == 'bonnet' else 0.0))
     R = [list(p) for p in R]
     # screen ends warped in plan (corners of the windscreen base aft, rear screen base forward)
     for idx, x0, dx in ((I_WB, XWB, 1.5), (I_WT, XWT, 0.8), (I_RT, XRT, -0.8), (I_RB, XRB, -1.9)):
@@ -362,6 +368,8 @@ def set_creases(me, order, idx):
     for i in range(NC - 1):
         for j, w in ((5, cw['shoulder']), (8, cw['edge']), (2, cw['sill'])):
             mark(idx[('m', i, j)], idx[('m', i + 1, j)], w)
+        if 0 < i and COLS[i + 1] < XWB:
+            mark(idx[('m', i, 11)], idx[('m', i + 1, 11)], cw['bonnet'])
         if COLS[i + 1] <= P['arch_f'][0] - P['arch_f'][2] or COLS[i] >= P['arch_r'][0] + P['arch_r'][2]:
             mark(idx[('m', i, 4)], idx[('m', i + 1, 4)], cw['bumper'])     # bumper top, side part
     for ring in (0, NC - 1):
@@ -607,26 +615,58 @@ def tail(bvh, coll, mats):
         patch('tail_strip_' + nm, bvh, [(73.0, -10.5), (73.0, -17.6)], z0, z1, 8, 1, 0.12, 0.3, red, coll)
     patch('plate_pocket', bvh, [(73.0, 0.0), (73.0, -yp + 0.05)], zp0 + 0.05, zp1 - 0.05, 8, 2, -0.66, 0.15, dark, coll)
     patch('plate_rear', bvh, [(73.0, 0.0), (73.0, -8.6)], 23.0, 27.0, 8, 2, -0.4, 0.15, mats['lamp'], coll)
-    cut = box('cut_plate', (71.9, -yp, zp0), (78.0, yp, zp1), mats['grille'], coll, mirror=False)
-    cut.display_type = 'WIRE'; cut.hide_render = True
-    return cut
+    return box('cut_plate', (71.9, -yp, zp0), (78.0, yp, zp1), mats['grille'], coll, mirror=False)
 
 
-def blockouts(body, coll, mats):
+def cutter(ob, cuts):
+    for c in ob.users_collection:
+        c.objects.unlink(ob)
+    cuts.objects.link(ob); ob.display_type = 'WIRE'; ob.hide_render = True
+    return ob
+
+
+def face(bvh, coll, cuts, mats):
+    """Front from photo-front traces back-projected onto the shell: headlamps with rounded inner ends, separate
+    wraparound indicators, recessed grille with two slats, plate, fog lamps and intake recessed in the bumper,
+    chrome bumper strip and a dark lower lip."""
+    lamp, dark, tub = mats['lamp'], mats['grille'], mats['tub']
+    hl = [(-72.3, -9.8), (-72.25, -10.3), (-72.1, -11.2), (-71.9, -12.6), (-71.6, -14.5), (-71.2, -17.5), (-70.7, -20.9)]
+    unit = hl + [(-70.0, -22.4), (-68.6, -24.4), (-66.6, -25.5), (-64.4, -25.9)]
+    patch('lamp_frame', bvh, unit, [17.9, 17.7, 17.6, 17.5, 17.5, 17.4, 17.3, 17.3, 17.3, 17.5, 17.9],
+          [20.6, 21.4, 21.9, 22.1, 22.3, 22.4, 22.3, 22.1, 21.6, 20.6, 19.4], 30, 6, 0.03, 0.3, dark, coll)
+    patch('headlamp', bvh, hl, [18.1, 17.85, 17.75, 17.7, 17.65, 17.6, 17.55],
+          [20.5, 21.3, 21.75, 21.95, 22.1, 22.15, 22.05], 24, 6, 0.1, 0.3, lamp, coll)
+    patch('indicator', bvh, unit[7:], [17.6, 17.6, 17.8, 18.2], [21.85, 21.4, 20.45, 19.2], 10, 4, 0.1, 0.3,
+          mats['ind'], coll)
+    cutter(patch('cut_grille', bvh, [(-72.4, 9.3), (-72.4, -9.3)], 17.1, 20.1, 8, 3, -0.8, 3.0, tub, coll,
+                 mirror=False), cuts)
+    patch('grille_floor', bvh, [(-72.4, 9.4), (-72.4, -9.4)], 17.0, 20.2, 8, 3, -0.74, 0.1, tub, coll, mirror=False)
+    for z0 in (17.9, 18.9):
+        patch('grille_slat', bvh, [(-72.4, 9.3), (-72.4, -9.3)], z0, z0 + 0.4, 8, 1, -0.55, 0.3, mats['trim'], coll,
+              mirror=False)
+    cutter(patch('cut_fog', bvh, [(-74.2, -14.5), (-73.6, -20.5)], 9.0, 11.0, 6, 2, -0.6, 3.0, tub, coll), cuts)
+    patch('foglamp', bvh, [(-74.2, -14.6), (-73.6, -20.4)], 9.1, 10.9, 6, 2, -0.5, 0.15, lamp, coll)
+    cutter(patch('cut_intake', bvh, [(-74.8, 12.0), (-74.8, -12.0)], 8.8, 10.5, 10, 2, -0.6, 3.0, tub, coll,
+                 mirror=False), cuts)
+    patch('intake_floor', bvh, [(-74.8, 12.1), (-74.8, -12.1)], 8.7, 10.6, 10, 2, -0.55, 0.1, tub, coll, mirror=False)
+    patch('plate_front', bvh, [(-74.8, 8.6), (-74.8, -8.6)], 11.7, 15.1, 8, 2, 0.12, 0.2, mats['plate'], coll,
+          mirror=False)
+    wrapf = [(-74.6, 0.0), (-74.4, -16.0), (-73.4, -21.0), (-71.2, -24.6), (-68.0, -26.6), (-62.5, -27.3)]
+    patch('lip_front', bvh, wrapf, 7.9, [8.55, 8.55, 8.55, 8.6, 8.7, 8.8], 24, 2, 0.06, 0.5, dark, coll)
+    patch('strip_front', bvh, wrapf[:-1] + [(-59.3, -27.6)], [14.5, 14.5, 14.6, 14.7, 14.7, 14.2],
+          [15.3, 15.3, 15.4, 15.5, 15.5, 15.0], 26, 2, 0.05, 0.4, mats['chrome'], coll)
+
+
+def blockouts(body, coll, cuts, mats):
     bvh = surface(body)
     lamp, dark = mats['lamp'], mats['grille']
-    patch('headlamp', bvh, [(-72.0, -9.4), (-72.0, -20.5), (-70.6, -23.6), (-68.0, -25.0), (-63.7, -25.6)],
-          [17.55, 17.6, 17.6, 17.5, 17.9], [20.9, 21.9, 22.1, 21.8, 19.5], 24, 6, 0.08, 0.35, lamp, coll)
-    patch('grille', bvh, [(-72.0, -9.4), (-72.0, 9.4)], 16.9, 20.0, 12, 4, 0.05, 0.3, dark, coll, mirror=False)
-    patch('indicator_front', bvh, [(-71.0, -9.6), (-72.0, -16.0)], 14.9, 16.4, 6, 2, 0.05, 0.25, lamp, coll)
-    # black rubbing strips: front bumper, doors, rear bumper (photo-side traces, all around at the same heights)
-    patch('strip_front', bvh, [(-74.0, 0.0), (-74.0, -18.0), (-72.5, -24.0), (-69.0, -27.0), (-59.3, -27.6)],
-          [14.3, 14.4, 14.6, 14.6, 14.0], [15.5, 15.6, 15.8, 15.8, 15.2], 26, 2, 0.05, 0.45, dark, coll)
+    face(bvh, coll, cuts, mats)
+    # rubbing strips: doors and rear bumper (photo-side traces)
     patch('strip_side', bvh, [(-38.9, -28.0), (27.8, -28.0)], [14.6, 15.2], [15.7, 16.3], 30, 2, 0.05, 0.45,
           dark, coll)
     patch('strip_rear', bvh, [(49.3, -27.6), (69.0, -27.2), (72.5, -24.0), (74.5, -18.0), (74.5, 0.0)],
           [16.0, 16.4, 16.5, 16.5, 16.5], [17.1, 17.4, 17.5, 17.5, 17.5], 26, 2, 0.05, 0.45, dark, coll)
-    cut = tail(bvh, coll, mats)
+    cutter(tail(bvh, coll, mats), cuts)
     arches(bvh, coll, mats)
     # boot spoiler (trim sheet): a uniform wedge lip just ahead of the lid corner, across the lid
     secs = []
@@ -643,7 +683,6 @@ def blockouts(body, coll, mats):
     for c in e.users_collection:
         c.objects.unlink(e)
     coll.objects.link(e); e.data.materials.append(mats['exhaust'])
-    return cut
 
 
 # ------------------------------------------------------------------ main
@@ -658,7 +697,9 @@ def main():
     mats = dict(body=material('clay_body', (0.55, 0.55, 0.53)), tub=material('clay_dark', (0.10, 0.10, 0.11)),
                 tyre=material('clay_tyre', (0.07, 0.07, 0.07)), disc=material('clay_disc', (0.80, 0.80, 0.80)),
                 lamp=material('clay_lamp', (0.82, 0.84, 0.86)), grille=material('clay_grille', (0.12, 0.12, 0.12)),
-                tail=material('clay_tail', (0.35, 0.14, 0.13)), smoke=material('clay_smoke', (0.16, 0.12, 0.12)), exhaust=material('clay_exhaust', (0.6, 0.6, 0.6)))
+                tail=material('clay_tail', (0.35, 0.14, 0.13)), smoke=material('clay_smoke', (0.16, 0.12, 0.12)),
+                ind=material('clay_ind', (0.9, 0.84, 0.72)), trim=material('clay_trim', (0.3, 0.3, 0.3)),
+                chrome=material('clay_chrome', (0.78, 0.78, 0.78)), plate=material('clay_plate', (0.92, 0.92, 0.9)), exhaust=material('clay_exhaust', (0.6, 0.6, 0.6)))
     verts, faces, idx = build_targets()
     obs = {}
     tub_v = verts.copy(); ti = P['tub_in']        # tub: the same cage moved inward/down (no window holes)
@@ -678,10 +719,13 @@ def main():
         ob['targets'] = V_[order].ravel().tolist()
     body, tub = obs['body'], obs['tub']
     tub.modifiers['Subsurf'].levels = 1
-    cut = blockouts(body, coll, mats)
+    cuts = bpy.data.collections.new('Cutters'); sc.collection.children.link(cuts)
+    blockouts(body, coll, cuts, mats)
     so = body.modifiers.new('Solidify', 'SOLIDIFY'); so.thickness = P['shell_t']; so.offset = -1.0
     so.use_even_offset = False; so.use_rim = True; so.use_quality_normals = False   # even offset spikes at rims
-    bo = body.modifiers.new('Recesses', 'BOOLEAN'); bo.operation = 'DIFFERENCE'; bo.solver = 'EXACT'; bo.object = cut
+    for c in cuts.objects:   # one Boolean per cutter: the collection operand leaves non-manifold edges
+        bo = body.modifiers.new('Recess_' + c.name[4:], 'BOOLEAN'); bo.operation = 'DIFFERENCE'
+        bo.solver = 'EXACT'; bo.object = c
     sy = mirror_mod(body); sy.name = 'Symmetry'; sy.use_bisect_axis[1] = True   # exact symmetry after solidify
     wheels(coll, mats)
     sc['iteration'] = nn
