@@ -2136,3 +2136,73 @@ The full panel looks only at stage exits. The stages are:
   - the owner's remarks;
   - the earlier renders in `views/`, which this log refers to.
 - **Working files:** they live on the external drive and every improvement is committed here.
+
+## Step 51: round 19, S1 blueprint and station table
+
+Round 19 starts from a numeric blueprint. The new script is `scripts/blueprint.py`; it runs with plain python3 (numpy, PIL and scipy) in about 2 s.
+
+**Outputs**
+- `agents/ref/stations.json` (written by the script):
+  - 80 stations every 2.5 mm, plus 21 named landmarks;
+  - 25 3D crease polylines;
+  - 8 end sections.
+  - Every value carries its source (photo, drawing, hatch, factory or derived) and a confidence.
+- Blueprints at 10 px/mm: `views/r19/blueprint-{side,top,front,rear}.png`.
+- Photo overlays, the drawing-vs-photo side comparison and `blueprint.blend` stay on the external drive.
+
+**Sources**
+- The registered side photo of the owner's car, back-projected per line to its own plane:
+  - centreline crown at y 0;
+  - belt at -25.5;
+  - DLO at -23;
+  - sill at -26;
+  - arches and shuts at -27;
+  - strips at -27.5 to -28.
+- An orthographic side line drawing of the 1990-94 sedan.
+- A hatchback 4-view of the same platform. Only its plan, belt and roof widths and its front-view tumblehome are used.
+- The three 3/4 photos, for the end edges (bonnet front edge, grille, lamps, tail band, boot lid, rear bumper).
+- Factory dimensions.
+
+**Drawing registration**
+- The drawing was fitted by least squares to:
+  - the two wheel centres;
+  - the tyre bottoms at the ground;
+  - the body ends at -75 and +75.
+- Fit: 0.33373 mm/px, rotation -0.495 deg, residuals ≤0.23 mm.
+- Resulting dimensions:
+
+  | Measure | Drawing | Factory |
+  |---|---|---|
+  | Wheelbase | 87.11 | 87.30 |
+  | Roof | 45.01 | 45.18 |
+  | Nose and tail | -75.21 / 74.94 | -75 / +75 |
+
+- The photo-side camera puts the hub centres within 0.16 mm and the ground contacts within 0.5 mm.
+
+**Drawing against photo (drawing minus photo)**
+- Crown:
+  - bonnet +0.39 mean;
+  - windscreen and roof -0.05;
+  - rear screen +0.53;
+  - deck -1.42.
+- Belt -0.96. The drawing's belt is flat at about 28.5; the photo's belt rises from 27.7 at the A pillar to 30.7 at the C pillar.
+- Deck side crease -1.75.
+- Sill bottom -0.86.
+- Rubbing strip +0.31.
+- Front lamp: its front is 3.1 mm further forward in the drawing (pre-production face); its top is +0.46.
+- Shut lines: the front-door front and B-pillar shuts agree within 0.1 mm. The rear door's rear shut is ambiguous in the drawing (two lines).
+
+**Decision:** wherever they disagree, the photo of the owner's car wins. The drawing is used only where the photo has no line, mainly the shoulder and sill creases.
+
+**Plan and ends**
+- Body half-width comes from the hatchback plan, normalised to the factory 27.82. The hatch tail beyond x 60 does not apply to the sedan.
+- Belt is the body width minus 2.78 mm. Check: belt from the hatchback 24.52 against the photo-front back-projection 24.68.
+- Bonnet front edge: x -71.7, z 20.3, across y -9..9.
+- Tail band top: x 73.0, z 27.9.
+- Boot lid rear edge: x ≈72, z ≈29.8. Low confidence: only 4 traced points.
+- The 3/4 cameras show 1-4 deg of cross-car tilt (camera roll). It was removed from the level edges, which are symmetric.
+- The rear-right photo is a different car of the same model. It reads about 1.8 mm high and was shifted down to the side tail-lamp top.
+
+**Open points for S2**
+- Sections are chords between known points. Bonnet and deck camber, and the curvature of the end plans, are not measured.
+- Near z 29.5 at x -20 to 15, the hatch tumblehome envelope sits about 0.6 mm outside the plan belt.
