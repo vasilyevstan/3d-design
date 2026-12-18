@@ -414,6 +414,8 @@ for k in ('bonnet_front_edge', 'grille_opening', 'lamp_R', 'boot_lid_rear_edge',
     P = P3[k]; POLY[k + '_3d'] = (P[np.isfinite(P[:, 0])], '3/4 photo rays on a plane from the side view',
                                   'low' if k in ('boot_lid_rear_edge', 'tail_band_top', 'tail_lamp_R') else 'med')
 POLY['crown_y0'] = (np.c_[PH['crown'][:, 0], np.zeros(len(PH['crown'])), PH['crown'][:, 1]], 'photo-side outline top', 'high')
+for k in ('nose_face', 'tail_face'):
+    POLY[k + '_y0'] = (np.c_[PH[k][:, 0], np.zeros(len(PH[k])), PH[k][:, 1]], 'photo-side outline end (bumper/grille profile, z 6-24)', 'med')
 
 
 def sec(x):

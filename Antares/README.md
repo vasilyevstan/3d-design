@@ -45,9 +45,11 @@ Round 19 starts again with the method that made the [747](../Boeing747/) and the
 | --- | --- |
 | `agents/ref/` | `dimensions.json` (factory dimensions at scale), the registered cameras of the owner's photographs (`cameras/`), the feature lines traced on them (`lines/`) and the measured wheel circles. The photographs themselves are not included. |
 | `agents/OWNER_REMARKS.md` | Every remark the owner has made, R1–R36, and the trim sheet. |
-| `REVIEW.md` | The review log, Steps 0–50. |
+| `REVIEW.md` | The review log, Steps 0–52. |
+| `scripts/` | Round 19: `blueprint.py` (S1 station table and blueprints), `shell.py` (S2 clay shell from the table), `checks.py`, `sheet.py`, `iter.sh`. |
+| `Exterior-study.blend` | The current clay shell (round 19 S2, best iteration). |
 | `views/` | Renders of the earlier rounds, which the REVIEW.md history refers to. Round-19 views go in `views/r19/`. |
 
 ## Status
 
-**Round 19, stage S0 (reset) is done.** The old model, generator, tools and print files are removed from the working tree; the tag keeps them. Next is stage S1, the blueprint and station table, followed by the clay shell (S2).
+**Round 19, stage S2 (clay shell) is done.** One mirrored subdivision shell is built by script from the S1 station table (`agents/ref/stations.json`), with simple block-outs. See REVIEW.md Steps 51 and 52.

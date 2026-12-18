@@ -2206,3 +2206,31 @@ Round 19 starts from a numeric blueprint. The new script is `scripts/blueprint.p
 **Open points for S2**
 - Sections are chords between known points. Bonnet and deck camber, and the curvature of the end plans, are not measured.
 - Near z 29.5 at x -20 to 15, the hatch tumblehome envelope sits about 0.6 mm outside the plan belt.
+
+## Step 52: round 19, S2 clay shell
+
+The body is one half cage of quads, 15 rows per column, built by `scripts/shell.py` from `agents/ref/stations.json`.
+- The edge loops follow the table's feature lines: sill bottom and crease, rubbing strip, bumper top and arch lip, shoulder, belt and lid edges, DLO, roof rail and crowns.
+- End caps have 9 levels and close the nose and tail.
+- It is mirrored exactly at y 0, with Subdivision Surface 2/3. Six fitting passes move the cage so the limit surface passes through the table targets (max error 0.12 mm).
+- The sharp lines carry edge creases. The window and arch rims are fully creased, with vertex creases at their corners.
+- A 1 mm Solidify gives the window and arch reveals, and a dark tub sits behind the open windows.
+- Block-outs are separate: wheels (tyre r 9.666, five-window disc r 7.1), lamps, grille, rubbing strips, spoiler, mirrors and exhaust.
+
+`scripts/checks.py` runs on every build: symmetry, bbox, wheel axes, manifold and ground. `scripts/sheet.py` makes the fixed contact sheet. Model-only views are in `views/r19/clay-*.png`.
+
+| Iter | Change | Checks |
+| --- | --- | --- |
+| 01 | First cage from the table | 10/10 |
+| 02 | Glasshouse rebuilt on a glass plane: straight windscreen edges, rear screen from its own columns, corner creases. Pillar lumps gone. | 10/10 |
+| 03 | Smooth bonnet and deck crowns, end-cap levels, squarer bumper bottoms, rubbing strips, split tail panel and lamps | 10/10 |
+| 04 | Rounder nose and tail plan (cap exponent 8 to 4.5) | 10/10 |
+| 05 | Face under the lid edge spaced like the side profile, which removed the fins. Front lower lip down to z 4.6 (photo-front). | 10/10 |
+| 06 | Windscreen and rear screen bowed (1.3 and 1.1 mm; the table's screens were chords). Tub is an inward copy of the cage, so it no longer shows through. | 10/10, best |
+
+Iteration 06 measures L 150.06, W 55.68 and H 45.14. Against the traced photo-side outline, the side silhouette IoU is 0.819 (iteration 03 was 0.810).
+
+**Remaining differences**
+- The end faces are too rounded in side view. The bumpers sit 1.5 to 2.5 mm proud of the photo outline, and the face under the lid edge sits about 2.4 mm behind it. This is partly camera registration.
+- Behind the rear wheel, the tail's lower edge is 3 to 6 mm higher than in the photo.
+- In photo-front, the headlamps are lower and the grille is wider than on the real car.
