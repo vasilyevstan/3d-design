@@ -84,6 +84,30 @@ COMPONENTS = {
 }
 if STRUT_ON_HULL:
     COMPONENTS["Hull_lower"] = ([("Lower_blue_strut", BLUE)]+COMPONENTS["Hull_lower"][0][1:],)+COMPONENTS["Hull_lower"][1:]
+# rev 29: one-piece hull (build with MARGARET_ONEPIECE=solid): printed deck-up on plate 1; the closed cavity is three
+# colour-band modifier volumes (no walls or shells, lightning infill) so the slicer carries the deck; keel, bulb and rudder
+# move to plate 2 on their own
+ONE_PIECE = json.load(open(os.path.join(OUT, "stats.json"))).get("one_piece", "")
+MODIFIERS = {}
+if ONE_PIECE:
+    PLATES[0] = ("Margaret 1 - hull (one piece)", ["Hull"])
+    PLATES[1] = ("Margaret 2 - keel, bulb, rudder", ["Fin_cap", "Ballast_cup", "Rudder"])
+    COMPONENTS["Hull"] = ([("Lower_blue_strut" if STRUT_ON_HULL else "Lower_blue", BLUE), ("Lower_white", WHITE),
+                           ("Lower_ink", INK), ("Upper_white", WHITE), ("Upper_ink", INK), ("Window_ink", INK),
+                           ("Upper_teak", TEAK)], Matrix.Identity(4), (128.0, 150.0))
+    MAIN["Hull"] = WHITE
+    # r1 review: 3 interface layers at 0.25 mm (the blue bottom now prints on supports), 3 mm brim round the keel flat
+    # and the strut boss, the only two bed contacts
+    SETTINGS["Hull"] = {"enable_support": "1", "support_type": "tree(auto)", "support_on_build_plate_only": "1",
+                        "support_interface_top_layers": "3", "support_interface_spacing": "0.25",
+                        "support_interface_pattern": "rectilinear", "brim_type": "outer_only", "brim_width": "3",
+                        "bridge_flow": "0.85"}
+    # lightning only holds up the ceilings (deck, soles, benches); 0.30 mm lines and 0.85 bridge flow take 2.3 g out of
+    # the hull above the waterline (sliced 46.47 -> 44.14 g, same bridge spans), which goes back in as lead
+    CAVITY_SETTINGS = {"wall_loops": "0", "top_shell_layers": "0", "bottom_shell_layers": "0", "top_shell_thickness": "0",
+                       "bottom_shell_thickness": "0", "sparse_infill_pattern": "lightning", "sparse_infill_density": "10%",
+                       "sparse_infill_line_width": "0.3"}
+    MODIFIERS["Hull"] = [("_Cavity_%d" % f, f) for f in (BLUE, WHITE, INK)]
 COMPONENTS.update(json.loads(os.environ.get("PLATE_OVERRIDE", "{}")))
 SEAM = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "hull_params_v7.json")))["seam"]
 
@@ -137,6 +161,10 @@ _st = json.load(open(os.path.join(os.environ["MARGARET_OUT"], "stats.json")))
 _rx = _st["rudder_x"]
 BLOCKERS["Hull_lower"].append((_rx-2.0, _rx+2.0, -2.0, 2.0, SEAM-15.0, SEAM+1.0))
 BLOCKERS["Hull_upper"].append((_rx-2.0, _rx+2.0, -2.0, 2.0, SEAM-1.0, SEAM+12.0))
+if ONE_PIECE:   # the fin slot and the rudder bore open downwards onto the support field
+    _fs = _st["fin_slot"]
+    BLOCKERS["Hull"] = [(_fs["x"][0]-0.6, _fs["x"][1]+0.6, -_fs["hw"]-0.7, _fs["hw"]+0.7, -20.0, _fs["top_z"]+0.5),
+                        (_rx-2.0, _rx+2.0, -2.0, 2.0, -20.0, 12.0)]
 plates, layout, objects, idx = [], {}, {}, 0
 for pname, comps in PLATES:
   recipe = []
@@ -164,10 +192,12 @@ for pname, comps in PLATES:
     if box[2] > 212.0 and box[1] < 64.0:
         raise RuntimeError("%s on the prime tower: %s" % (comp, [round(v, 1) for v in box]))
     vols = sorted(data.items())
+    for mname, mfil in MODIFIERS.get(comp, []):
+        vols.append((("mod", mfil, mname), [tuple(rot @ p for p in t) for t in tris_of(mname)]))
     for k, b in enumerate(BLOCKERS.get(comp, [])):
         vols.append(("blk%d" % k, [tuple(rot @ p for p in t) for t in box_tris(*b)]))
     for fil, ts in vols:
-        path = os.path.join(PLATE, "%s-%s.stl" % (comp, fil))
+        path = os.path.join(PLATE, "%s-%s.stl" % (comp, ("mod%d" % fil[1]) if isinstance(fil, tuple) else fil))
         with open(path, "wb") as f:
             f.write(bytes(80)+struct.pack("<I", len(ts)))
             for t in ts:
@@ -175,7 +205,11 @@ for pname, comps in PLATES:
                 n = (b-a).cross(c-a)
                 n = n.normalized() if n.length > 0 else n
                 f.write(struct.pack("<12fH", *n, *a, *b, *c, 0))
-        if isinstance(fil, str):
+        if isinstance(fil, tuple):
+            recipe.append({"path": path, "count": 1, "filaments": [fil[1]], "assemble_index": [idx], "subtype": "modifier_part"})
+            objects[str(idx)].setdefault("parts", {})[os.path.basename(path)] = dict(CAVITY_SETTINGS, extruder=str(fil[1]))
+            print("MODIFIER", comp, os.path.basename(path), "filament", fil[1], len(ts), "tris")
+        elif isinstance(fil, str):
             zs = [p.z+off.z for t in ts for p in t]
             print("BLOCKER", comp, "bed z %.2f .. %.2f" % (min(zs), max(zs)))
             recipe.append({"path": path, "count": 1, "filaments": [1], "assemble_index": [idx],

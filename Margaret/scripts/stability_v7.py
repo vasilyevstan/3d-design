@@ -44,7 +44,8 @@ for p in parts.values():
     p["m"] = p["print_vol"]*RHO_PLA*PLA_G/raw
 SLICE = os.environ.get("SLICE_MASS")            # mass.json from gcode_mass.py: same per-object split as hydro_check.py
 if SLICE:
-    GROUPS = {"Hull_lower": ["Lower_blue", "Lower_white", "Lower_ink"],
+    GROUPS = {"Hull": ["Lower_blue", "Lower_white", "Lower_ink", "Upper_white", "Upper_ink", "Upper_teak", "Window_ink"],
+              "Hull_lower": ["Lower_blue", "Lower_white", "Lower_ink"],
               "Hull_upper": ["Upper_white", "Upper_ink", "Upper_teak", "Window_ink"],
               "Mast": ["Mast", "Shrouds"], "Furler": ["Furler", "Furler_ink"],
               "Rails": ["Rail_Port", "Rail_Starboard", "RailAft_Port", "RailAft_Starboard"],
@@ -55,6 +56,16 @@ if SLICE:
         tot = sum(parts[n]["print_vol"] for n in mem)
         for n in mem:
             parts[n]["m"] = d["total_g"]*parts[n]["print_vol"]/tot if tot else 0.0
+    # rev 29: the hull objects' sliced centre of mass (gcode_com.py) replaces the STL estimate: a solid one-piece hull's
+    # volume centroid is not where its walls and lightning infill are
+    COM = os.environ.get("SLICE_COM")
+    if COM:
+        for obj, d in json.load(open(COM))["objects"].items():
+            mem = [n for n in GROUPS.get(obj, []) if n in parts]
+            if obj.startswith("Hull") and mem:
+                for n in mem:
+                    parts[n]["m"] = 0.0
+                parts[mem[0]]["m"] = d["total_g"]; parts[mem[0]]["c"] = Vector(d["com"])
 
 sail = ST["sail"]
 SAILS = {k: (v["luff_mm"], v["foot_mm"]) for k, v in ST["sails"].items()}
@@ -70,7 +81,8 @@ extras = []
 area_full, ce_full = sail_geom(*SAILS["full"])
 extras.append(("paper sail 80 g/m2 (full)", area_full*0.008, ce_full))
 extras.append(("sail ties (printed rig, paper main)", 0.05, Vector((-15.0, 0.0, 110.0))))
-extras.append(("deck seam CA/epoxy", 0.8, Vector((-5.0, 0.0, 2.5))))
+if not ST.get("one_piece"):                    # rev 29: a one-piece hull has no glued seam
+    extras.append(("deck seam CA/epoxy", 0.8, Vector((-5.0, 0.0, 2.5))))
 extras.append(("bulb joint + shot glue", 0.4, Vector((ST["bulb"]["x_center"], 0.0, -47.0))))
 if SLICE:                                       # rev 21: glue-on strut + prop + spinner (not in stats.json parts)
     _o = json.load(open(SLICE))["objects"]
@@ -214,7 +226,9 @@ else:
     fill = dict(cont, capacity_g=len(BALLS)*BALL_G)
 # Lead x needed so the loaded LCG sits over the upright LCB (zero trim).
 x_lead_need = (cb0.x*DISP_G-m_known.x)/lead
-G = (m_known+Vector((x_lead_need, 0.0, fill["level_centroid"][1]))*lead)/DISP_G
+# rev 29: LEAD_Z = the lead's centroid height as hydro_check pours it (the cup propped nose-down sits the lead higher)
+lead_z = float(os.environ.get("LEAD_Z", fill["level_centroid"][1]))
+G = (m_known+Vector((x_lead_need, 0.0, lead_z))*lead)/DISP_G
 
 # Lateral-plane centroid (CLR proxy) of the upright immersed body, by ray-casting the XZ silhouette.
 bm = env.copy()

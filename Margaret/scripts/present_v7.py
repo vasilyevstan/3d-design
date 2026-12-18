@@ -32,7 +32,7 @@ for title, names in GROUPS.items():
             uc.objects.unlink(ob)
         c.objects.link(ob)
 # paper main preview carries the same marks as the PDF/display sail (sail number per face, insignia): reuse the
-# display sail's navy marks, thinned from the 0.52 mm print to the 0.24 mm paper preview (render-only decals)
+# display sail's black marks, thinned from the 0.52 mm print to the 0.24 mm paper preview (render-only decals)
 _ink = os.path.join(OUT, "dsail", "Display_sail_ink.stl")
 if os.path.exists(_ink) and bpy.data.objects.get("Preview_PaperSail") and not bpy.data.objects.get("Preview_PaperSail_marks"):
     bpy.ops.wm.stl_import(filepath=_ink)

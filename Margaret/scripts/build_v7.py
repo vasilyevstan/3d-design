@@ -17,6 +17,7 @@ for o in list(bpy.data.objects):
 H = G.hull_tables(P)
 T0 = time.time()
 
+ONE_PIECE = os.environ.get("MARGARET_ONEPIECE", "")   # rev 29 study: "solid" / "hollow" = no seam split
 SEAM = P["seam"]; WALL = 0.85; DECK = 1.12   # rev 26: 7 layers of 0.16 (was 0.8: a thumb press could crack the foredeck)
 SOLE = 1.12   # rev 26: cockpit soles (keep-box floors), walls stay 0.9
 BOTTOM_WALL = 1.2   # underwater hull shell (rev 13): 0.85 printed thin and flexible; 1.2 = three 0.4 mm beads
@@ -1290,6 +1291,8 @@ BUMPS = [(LAND-0.95, (-300, 300, 1.0), (SEAM-1.2, SEAM+1.2, 0.9)),
          (BOTTOM_WALL-WALL, (-300, 300, 1.0), (-100.0, SEAM-2.1, 0.9)),   # fades out as the seam land fades in
          (0.6, (-15.0, 17.0, 2.0), (9.1, 12.1, 0.8)),
          (0.6, (55.0, 86.0, 2.0), (7.0, 12.4, 0.8))]
+if ONE_PIECE:   # rev 29: no seam, no glue land; the 1.2 mm underwater wall runs up to the top of the boot stripe
+    BUMPS = [(BOTTOM_WALL-WALL, (-300, 300, 1.0), (-100.0, SEAM, 0.9))]+BUMPS[2:]
 cav = loft_deck("Cavity", stations(P["x_aft"], 80.0, 150), 80, WALL, 0.8, bumps=BUMPS)   # loft kept at 0.8 so the
 G.cut_plane(cav, *G.transom_plane(P, WALL))                                                # lower hull is unchanged
 stats(cav); log("cav selfx", len(selfx(cav)))
@@ -1425,7 +1428,8 @@ _rx1 = (RING_XF[1]+RING_CLR+RING_RIB)/SX_EST+_XC_EST
 ring_fill = box_xy("RingFill", _rx0, _rx1, -60.0, 60.0, RING_ZB-RING_SEAT+0.05, SEAM+RING_DU+3.4)
 G.boolean(ring_fill, ring_loft("RingFillHole", [(RING_ZB-RING_SEAT-0.05, -RING_SEAT-0.1), (RING_ZB, -0.05),
                                                 (SEAM+RING_DU+0.05, -0.05), (SEAM+RING_DU+3.55, 3.45)]), "DIFFERENCE")
-keep.append(ring_fill)
+if not ONE_PIECE:
+    keep.append(ring_fill)
 _wt = window_solids("WinThick", -0.3, 1.6, 0.8)     # side-wall glazing backing; the crown strip is clipped out
 _crown = [(x, cr_w(x)-6.5) for x in [-36.0+i*0.5 for i in range(129)]]
 for _i, _t in enumerate(_wt):
@@ -1437,7 +1441,8 @@ stats(cav); log("cav selfx", len(selfx(cav)))
 
 log("hollow")
 shell = outer
-G.boolean(shell, cav, "DIFFERENCE")
+if ONE_PIECE != "solid":
+    G.boolean(shell, cav, "DIFFERENCE")
 stats(shell)
 
 # rev 17: 0.25 mm/side (0.15 measured ~0.16/side as sliced over ~30 mm of engagement through a glued seam: too tight)
@@ -1447,7 +1452,8 @@ bores = [prism("MastBore", mast_section(MAST_D0, MAST_W0, MAST_CLR), "z", MAST_H
          rbox("FinSlot", X_FIN-9.1, X_FIN+9.1, -1.7, 1.7, -30, -6.8, 0.3),
          # free-running r1.25 both halves (a printed r1.05 grip did not fit on the real print); seam-face mouths chamfered
          # against elephant foot like the lug holes; trim and retention come from tape wound on the stock
-         lathe("RudBore", X_RUD, 0, [(1.25, -30), (1.25, SEAM-0.35), (1.55, SEAM), (1.25, SEAM+0.35), (1.25, 11.0)])]
+         lathe("RudBore", X_RUD, 0, [(1.25, -30), (1.25, 11.0)] if ONE_PIECE else
+               [(1.25, -30), (1.25, SEAM-0.35), (1.55, SEAM), (1.25, SEAM+0.35), (1.25, 11.0)])]
 for s in (1, -1):
     bores.append(prism_x("AxleBore%d" % s, [(s*WHEEL_Y+a, WHEEL_Z+b) for a, b in teardrop(0.0, 0.0, 1.0, 24)],
                          BINNACLE_AFT-0.5, BINNACLE_AFT+2.7))
@@ -1467,11 +1473,12 @@ bores.append(axis_solid("FurlerPocket", [(-_fd, _fa, _fy0, _fy1), (-0.5, _fa, _f
                                          (0.3, _fa+0.3, _fy0-0.2, _fy1+0.2)]))
 _v0 = stats(shell)["vol_cm3"]
 bores.remove(_ring_cut)
-G.boolean(shell, _ring_cut, "DIFFERENCE")
-_dv = _v0-stats(shell)["vol_cm3"]
-log("seam ring socket cut removed %.3f cm3" % _dv)
-if not 0.1 < _dv < 2.5:
-    raise SystemExit("RING SOCKET CUT FAILED: removed %.3f cm3" % _dv)
+if not ONE_PIECE:
+    G.boolean(shell, _ring_cut, "DIFFERENCE")
+    _dv = _v0-stats(shell)["vol_cm3"]
+    log("seam ring socket cut removed %.3f cm3" % _dv)
+    if not 0.1 < _dv < 2.5:
+        raise SystemExit("RING SOCKET CUT FAILED: removed %.3f cm3" % _dv)
 for _b in bores:
     _bn = _b.name
     G.boolean(shell, _b, "DIFFERENCE")
@@ -1490,7 +1497,7 @@ lw = dup(shell, "Lower_white"); G.boolean(lw, half_space("cw", 0.8, 1.7), "INTER
 li = dup(shell, "Lower_ink"); G.boolean(li, half_space("ci", 1.7, SEAM), "INTERSECT")
 upper = shell; upper.name = "Upper"
 G.boolean(upper, half_space("hs", SEAM, 100), "INTERSECT")
-for _o in (li, upper):
+for _o in (() if ONE_PIECE else (li, upper)):
     G.boolean(_o, prism("MastMouth", mast_section(MAST_D0, MAST_W0, MAST_CLR+0.2), "z", SEAM-0.3, SEAM+0.3), "DIFFERENCE")
 stats(lower); stats(upper)
 for _o in (lb, lw, li, lower, upper):           # rev 17 gate: the exact solver can silently return an empty band
@@ -1506,7 +1513,10 @@ c_, t_ = RING_CH, RING_T
 seam_ring = ring_tube("Seam_ring", [(RING_Z0, -RING_CLR-c_), (RING_Z0+c_, -RING_CLR), (RING_Z1, -RING_CLR),
                                     (RING_Z1, -RING_CLR-t_), (RING_Z0, -RING_CLR-t_)])
 stats(seam_ring)
-parts["Seam_ring"] = seam_ring
+if ONE_PIECE:
+    bpy.data.objects.remove(seam_ring, do_unlink=True)
+else:
+    parts["Seam_ring"] = seam_ring
 
 log("ink zones")
 NAME_X, NAME_Z, NAME_SIZE = 70.0, 8.5, 4.2
@@ -2198,6 +2208,8 @@ parts.update({"Mast": mast, "Shrouds": shrouds, "Furler": furler, "Furler_ink": 
               "WheelSpokes_Port": spokes_p, "WheelSpokes_Starboard": spokes_s})
 
 aux = {"HydroEnvelope": hydro_probe}
+if ONE_PIECE == "solid":
+    aux["Cavity"] = cav
 for o in list(bpy.data.objects):
     if o.name not in parts and o.name not in aux:
         bpy.data.objects.remove(o)
@@ -2400,7 +2412,8 @@ PELLET_COUNT = int(BALLAST_CAVITY_CM3*0.64/PELLET_VOL_CM3)
 log("ballast usable cm3", round(BALLAST_CAVITY_CM3, 3),
     "3mm lead balls at 64% packing", PELLET_COUNT, "mass g", round(PELLET_COUNT*0.160, 2))
 tot = {}
-for nmn, ob in parts.items():
+def export_clean(nmn, ob):
+    """dissolve EXACT-boolean slivers, triangulate, gate manifoldness, export OUT/<nmn>.stl"""
     bm = bmesh.new(); bm.from_mesh(ob.data)
     bmesh.ops.dissolve_degenerate(bm, dist=1e-3, edges=bm.edges[:])   # sub-micron keyhole bridges from EXACT
     bmesh.ops.delete(bm, geom=[e for e in bm.edges if not e.link_faces], context="EDGES")
@@ -2451,15 +2464,33 @@ for nmn, ob in parts.items():
     me = bpy.data.meshes.new(nmn+"_tri")
     bm.to_mesh(me); bm.free()
     old = ob.data; ob.data = me; bpy.data.meshes.remove(old)
-    s = G.mesh_stats(ob); tot[nmn] = s
+    s = G.mesh_stats(ob)
     log("triangulated part stats", nmn, s)
     for o in bpy.data.objects:
         o.select_set(o is ob)
     bpy.ops.wm.stl_export(filepath=os.path.join(OUT, nmn+".stl"), export_selected_objects=True)
+    return s
+
+
+for nmn, ob in parts.items():
+    tot[nmn] = export_clean(nmn, ob)
 for o in bpy.data.objects:
     o.select_set(o is aux["HydroEnvelope"])
 bpy.ops.wm.stl_export(filepath=os.path.join(OUT, "_HydroEnvelope.stl"), export_selected_objects=True)
 bpy.data.objects.remove(aux["HydroEnvelope"], do_unlink=True)
+if "Cavity" in aux:                              # rev 29 study: cavity as a slicer modifier for the solid one-piece hull
+    for o in bpy.data.objects:
+        o.select_set(o is aux["Cavity"])
+    log("cavity modifier", export_clean("_Cavity", aux["Cavity"]))
+    # one modifier per hull colour band, so the infill in each band is printed in that band's filament (no extra swaps)
+    for _fil, _bands in ((2, [(-100.0, 0.8)]), (1, [(0.8, 1.7), (SEAM, 100.0)]), (3, [(1.7, SEAM)])):
+        _pc = []
+        for _z0, _z1 in _bands:
+            _c = dup(aux["Cavity"], "CavBand"); G.boolean(_c, half_space("cb", _z0, _z1), "INTERSECT"); _pc.append(_c)
+        bool_many(_pc[0], _pc[1:], "UNION")
+        for o in bpy.data.objects:
+            o.select_set(o is _pc[0])
+        log("cavity band", _fil, export_clean("_Cavity_%d" % _fil, _pc[0]))
 json.dump({"parts": tot, "canoe_cm3": vol*SX/1000, "LCB": (LCB-X_CENTER)*SX,
            "x_scale": SX, "hull_length_mm": (HULL_X1-HULL_X0)*SX,
            "overall_length_mm": (X_MAX-X_MIN)*SX,
@@ -2500,9 +2531,10 @@ json.dump({"parts": tot, "canoe_cm3": vol*SX/1000, "LCB": (LCB-X_CENTER)*SX,
            "gooseneck": {"neck_xc": fx(NECK_XC), "neck_r": NECK_R, "neck_z": NECK_Z, "collar_h": COLLAR_H,
                          "jaw_r": JAW_R, "jaw_mouth": JAW_MOUTH, "jaw_t": JAW_T},
            "marks": {"home_bar_z": HOME_Z, "luff_ticks_z": LUFF_TICKS, "deck_collar_top": MAST_COLLAR_TOP},
-           "display_only_parts": ["Furler", "Furler_ink"],
+           "display_only_parts": ["Furler", "Furler_ink"], "one_piece": ONE_PIECE,
            "wheel": {"x": fx(WHEEL_X), "y": WHEEL_Y, "z": WHEEL_Z, "r": WHEEL_R},
-           "rudder_x": fx(X_RUD)}, open(os.path.join(OUT, "stats.json"), "w"), indent=1)
+           "rudder_x": fx(X_RUD),
+           "fin_slot": {"x": [fx(X_FIN-9.1), fx(X_FIN+9.1)], "hw": 1.7, "top_z": -6.8}}, open(os.path.join(OUT, "stats.json"), "w"), indent=1)
 
 def material(name, color, roughness=0.4):
     mat = bpy.data.materials.new(name)

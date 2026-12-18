@@ -19,13 +19,17 @@ python3 "$F/patch3mf.py" assembled.3mf patched.3mf objects.json
 $BS --slice 0 --export-3mf "$PWD/Margaret-P2S.3mf" "$PWD/patched.3mf" > slice.log 2>&1
 rm -rf x && mkdir x && (cd x && unzip -q ../Margaret-P2S.3mf)
 python3 "$F/gcode_mass.py" x > mass.json
+python3 "$F/gcode_com.py" x layout.json > com.json   # rev 29: sliced centre of mass per object (model coordinates)
 python3 "$F/plate_times.py" x > times.json
 cat times.json
 cd "$F"
 PLA=$(python3 -c "import json;d=json.load(open('$V/plate/mass.json'));print(round(sum(o['total_g'] for k, o in d['objects'].items() if k not in ('Stand', 'Display_sail', 'Propeller_spare', 'Prop_cap_spare', 'Prop_unit_spare', 'Propeller_kit', 'Prop_cap_kit', 'Windex_spare', 'Windex_spare2')),2))")
 echo "== hydro (PLA $PLA g)"
-MARGARET_OUT="$V" SLICE_MASS="$V/plate/mass.json" POUR_TILT=0 HYDRO_JSON="$V/hydro_check.json" python3 hydro_check.py > "$V/hydro.log" 2>&1
-echo "== stability"; MARGARET_OUT="$V" PLA_G="$PLA" SLICE_MASS="$V/plate/mass.json" $B -b --factory-startup -P stability_v7.py > "$V/stab.log" 2>&1
+MARGARET_OUT="$V" SLICE_MASS="$V/plate/mass.json" SLICE_COM="$V/plate/com.json" POUR_TILT="${POUR_TILT:-0}" HYDRO_JSON="$V/hydro_check.json" python3 hydro_check.py > "$V/hydro.log" 2>&1
+# rev 29: POUR_TILT < 0 = the cup propped nose-down while the lead is locked; stability uses that lead height
+LEAD_Z=$(python3 -c "import json;print(json.load(open('$V/hydro_check.json'))['lead_centroid'][2])")
+echo "== stability"; MARGARET_OUT="$V" PLA_G="$PLA" SLICE_MASS="$V/plate/mass.json" SLICE_COM="$V/plate/com.json" LEAD_Z="$LEAD_Z" $B -b --factory-startup -P stability_v7.py > "$V/stab.log" 2>&1
+[ "${CHAIN_STOP:-}" = stability ] && { echo "CHAIN STOPPED after stability $T"; exit 0; }
 echo "== present"; MARGARET_OUT="$V" MARGARET_DELIVER="$S" MARGARET_WORK="$S/render" $B -b "$V/Margaret.blend" -P present_v7.py > "$S/present.log" 2>&1
 echo "== float"; MARGARET_OUT="$V" FLOAT_OUT="$S/float" $B -b "$S/Margaret.blend" -P float_v7.py > "$S/float.log" 2>&1
 ln -sfn ../float "$S/render/float"

@@ -1,0 +1,7 @@
+FLOATING non-bridge runs > 1 mm: 2237 ; > 3 mm: 559 worst: [(35.98, 'Overhang wall', 9.26, 38.6, 92.9), (35.96, 'Overhang wall', 9.26, 38.2, 92.9), (31.12, 'Overhang wall', 3.66, 15.3, 92.8), (30.92, 'Overhang wall', 9.26, 23.2, 90.2), (30.9, 'Overhang wall', 9.26, 23.6, 90.2), (30.62, 'Overhang wall', 3.66, 14.9, 92.8), (23.12, 'Overhang wall', 15.18, 50.5, 111.4), (23.04, 'Overhang wall', 15.18, 50.5, 111.0), (23.01, 'Overhang wall', 15.18, 50.4, 74.2), (22.97, 'Overhang wall', 15.18, 50.5, 74.6), (22.55, 'Overhang wall', 9.42, 50.3, 103.5), (22.55, 'Overhang wall', 9.42, 50.3, 82.1)]
+BRIDGE moves 5820 unanchored run max 46.59 mm; >12: 341, >20: 220, >30: 54
+worst (run, move length, z model, x bed, y bed): [(46.59, 47.59, 15.5, 97.0, 117.3), (46.58, 47.59, 15.5, 97.0, 68.3), (44.85, 44.65, 15.34, 71.0, 115.7), (44.85, 44.65, 15.34, 71.0, 69.9), (42.1, 41.9, 9.26, 34.7, 92.8), (42.1, 41.9, 9.26, 34.4, 92.8), (42.1, 41.9, 9.26, 34.0, 92.8), (42.1, 41.9, 9.26, 33.6, 92.8), (42.1, 41.9, 9.26, 33.2, 92.8), (42.1, 41.9, 9.26, 32.8, 92.8)]
+mass by feature: {'Outer wall': 13.09, 'Internal solid infill': 6.59, 'Inner wall': 5.32, 'Bridge': 2.3, 'Top surface': 0.65, 'Brim': 0.65, 'Overhang wall': 0.52, 'Sparse infill': 0.36, 'Floating vertical shell': 0.18, 'Bottom surface': 0.05, 'Gap infill': 0.01}
+Sparse infill by model z band: {4: 0.06, 8: 0.07, 12: 0.08, 16: 0.13}
+Bridge by model z band: {8: 0.24, 12: 0.69, 16: 0.78, 20: 0.55}
+Internal solid infill by model z band: {0: 0.38, 4: 0.29, 8: 0.61, 12: 1.28, 16: 1.91, 20: 2.11}

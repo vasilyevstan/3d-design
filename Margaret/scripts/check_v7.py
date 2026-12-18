@@ -335,6 +335,86 @@ if os.path.exists(os.path.join(OUT, "Seam_ring.stl")):
         band["z%.2f" % z] = {"min_wall_new": worst, "min_wall_v7u": worst_ref}
     res["socket_band_wall"] = band
 
+if st.get("one_piece"):
+    # rev 29: one-piece hull. The colour parts are solids and the cavity is a slicer modifier, so the designed wall is the
+    # run from the skin to the cavity. Compared ray by ray with the two-piece reference (v7w): the skin must not move, and
+    # no wall may get thinner than the reference except where the reference carried the old seam land / ring fill.
+    REF = os.environ.get("REF_OUT", os.path.join(os.path.dirname(os.path.abspath(OUT)), "v7w"))
+    ref_trees = {}
+    for n in hull_names:
+        bpy.ops.wm.stl_import(filepath=os.path.join(REF, n+".stl"))
+        o = bpy.context.selected_objects[0]; ref_trees[n] = tree(bm_of(o)); bpy.data.objects.remove(o)
+    bpy.ops.wm.stl_import(filepath=os.path.join(OUT, "_Cavity.stl"))
+    _co = bpy.context.selected_objects[0]; cav_tree = {"Cavity": tree(bm_of(_co))}
+
+    def first(trees, org, d, far=250.0):
+        best = None
+        for t in trees.values():
+            loc, nor, _, dist = t.ray_cast(org, d, far)
+            if loc is not None and (best is None or dist < best[0]):
+                best = (dist, nor.copy())
+        return best
+
+    def ref_wall(org, d, far=250.0):
+        """two-piece reference: first solid run (all colour parts) from the first hit."""
+        hs = []
+        for t in ref_trees.values():
+            o = org.copy(); tr = 0.0
+            while tr < far:
+                loc, nor, _, dist = t.ray_cast(o, d, far-tr)
+                if loc is None:
+                    break
+                tr += dist; hs.append((tr, nor.dot(d) < 0)); o = loc+d*1e-4; tr += 1e-4
+        hs.sort()
+        depth = 0
+        for k, (t, enter) in enumerate(hs):
+            depth += 1 if enter else -1
+            if depth <= 0 and not (k+1 < len(hs) and hs[k+1][0]-t < 2e-3):
+                return hs[0][0], t-hs[0][0]
+        return (hs[0][0], None) if hs else None
+
+    drift = {"max_mm": 0.0, "at": None, "rays": 0, "missed_changed": 0}
+    bands = {}; thin_out = []
+    rays = [(Vector((x, s*80.0, z)), Vector((0, -s, 0)), "side") for x in range(-98, 100, 2)
+            for z in [k*0.5+0.01 for k in range(-24, 46)] for s in (1, -1)]
+    rays += [(Vector((x, y, 120.0)), Vector((0, 0, -1)), "top") for x in range(-98, 100, 2) for y in range(-32, 34, 2)]
+    rays += [(Vector((x, y, -120.0)), Vector((0, 0, 1)), "bottom") for x in range(-98, 100, 2) for y in range(-32, 34, 2)]
+    for org, d, kind in rays:
+        a, b = ref_wall(org, d), first(hull_trees, org, d)
+        if bool(a) != bool(b):
+            drift["missed_changed"] += 1; continue
+        if not a:
+            continue
+        drift["rays"] += 1
+        e = abs(a[0]-b[0])
+        if e > drift["max_mm"]:
+            drift["max_mm"] = round(e, 4); drift["at"] = [round(c, 1) for c in (org+d*b[0])]
+        c = first(cav_tree, org, d)
+        if c is None or a[1] is None or c[0] < b[0]:
+            continue
+        nrm = b[1]; cos = abs(nrm.dot(d))
+        w_new, w_ref = (c[0]-b[0])*cos, a[1]*cos      # wall measured along the skin normal
+        if w_new > 6.0 or w_ref > 6.0:                 # bosses, keels and solid fills: not a shell wall
+            continue
+        z = (org+d*b[0]).z
+        key = kind if kind != "side" else ("side z<0.8" if z < 0.8 else "side z0.8-2.5" if z < 2.5 else "side z2.5-4" if z < 4.0 else "side z>4")
+        B = bands.setdefault(key, {"n": 0, "min_new": (9.0, None), "min_ref": (9.0, None), "thinner_than_ref_by": (0.0, None)})
+        B["n"] += 1
+        at = [round(v, 1) for v in (org+d*b[0])]
+        if w_new < B["min_new"][0]:
+            B["min_new"] = (round(w_new, 3), at)
+        if w_ref < B["min_ref"][0]:
+            B["min_ref"] = (round(w_ref, 3), at)
+        if w_ref-w_new > B["thinner_than_ref_by"][0]:
+            B["thinner_than_ref_by"] = (round(w_ref-w_new, 3), at)
+        # gate: away from the old seam zone (glue land z 1.3..3.7, ring fill up to z 7.5) no wall may lose more than 0.05
+        if w_ref-w_new > 0.05 and not -0.6 < z < 7.6:
+            thin_out.append((round(w_ref-w_new, 3), at, kind, round(w_new, 3), round(w_ref, 3)))
+    res["outer_skin_vs_ref"] = drift
+    res["one_piece_walls"] = bands
+    res["one_piece_thinner_outside_seam_zone"] = {"count": len(thin_out), "worst": sorted(thin_out, reverse=True)[:8]}
+    res["one_piece_ref"] = os.path.basename(REF)
+
 if os.path.exists(os.path.join(OUT, "Windex.stl")):
     mh = st["masthead"]; wx = mh["windex"]; ax, ay = mh["pin_xc"], mh["pin_furler"][0]
     wob = load("Windex"); wm = bm_of(wob)

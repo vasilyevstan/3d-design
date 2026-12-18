@@ -145,7 +145,8 @@ for p in parts.values():
     p["m"] = p["print_vol"]*RHO_PLA*PLA_G/raw
 SLICE = os.environ.get("SLICE_MASS")            # mass.json from gcode_mass.py: distribute sliced grams per printed object
 if SLICE:
-    GROUPS = {"Hull_lower": ["Lower_blue", "Lower_white", "Lower_ink"],
+    GROUPS = {"Hull": ["Lower_blue", "Lower_white", "Lower_ink", "Upper_white", "Upper_ink", "Upper_teak", "Window_ink"],
+              "Hull_lower": ["Lower_blue", "Lower_white", "Lower_ink"],
               "Hull_upper": ["Upper_white", "Upper_ink", "Upper_teak", "Window_ink"],
               "Mast": ["Mast", "Shrouds"], "Furler": ["Furler", "Furler_ink"],
               "Rails": ["Rail_Port", "Rail_Starboard", "RailAft_Port", "RailAft_Starboard"],
@@ -156,13 +157,24 @@ if SLICE:
         tot = sum(parts[n]["print_vol"] for n in mem)
         for n in mem:
             parts[n]["m"] = d["total_g"]*parts[n]["print_vol"]/tot if tot else 0.0
+    # rev 29: the hull objects' sliced centre of mass (gcode_com.py) replaces the STL estimate: a solid one-piece hull's
+    # volume centroid is not where its walls and lightning infill are
+    COM = os.environ.get("SLICE_COM")
+    if COM:
+        for obj, d in json.load(open(COM))["objects"].items():
+            mem = [n for n in GROUPS.get(obj, []) if n in parts]
+            if obj.startswith("Hull") and mem:
+                for n in mem:
+                    parts[n]["m"] = 0.0
+                parts[mem[0]]["m"] = d["total_g"]; parts[mem[0]]["c"] = np.array(d["com"])
 
 sail = ST["sail"]; b = ST["bulb"]; rig = ST["rig"]
 full = ST["sails"]["full"]
 EXTRAS = [("paper sail 80 g/m2 (full)", full["area_cm2"]*0.008, np.array([sail["luff_x"]-full["foot_mm"]/3, 0, sail["tack_z"]+full["luff_mm"]/3])),
           ("sail ties (printed rig, paper main)", 0.05, np.array([-15.0, 0, 110.0])),
-          ("deck seam glue", 0.8, np.array([-5.0, 0, 2.5])),
           ("bulb joint + lead glue", 0.4, np.array([b["x_center"], 0, -47.0]))]
+if not ST.get("one_piece"):                    # rev 29: a one-piece hull has no glued seam
+    EXTRAS.insert(2, ("deck seam glue", 0.8, np.array([-5.0, 0, 2.5])))
 if SLICE:                                       # rev 21: glue-on strut + prop + spinner (not in stats.json parts)
     _o = json.load(open(SLICE))["objects"]
     _g = sum(_o[k]["total_g"] for k in (("Prop_strut", "Prop_unit") if "Prop_unit" in _o else ("Prop_strut", "Propeller", "Prop_cap")) if k in _o)
@@ -243,7 +255,7 @@ upr = equilibrium(0.0, M, G)
 x_zero_trim = (DISP0*RHO_W*float_state(0.0, 0.0, 0.0)[1][0]-mom_known[0])/lead if lead > 0 else None
 
 pour_scan = []
-for deg in (0, 10, 20, 30, 40, 50, 60, 70, 80, 90):
+for deg in range(-90, 91, 10):   # negative: cup propped nose-down, the lead runs forward (rev 29)
     c_, top_, front_ = lead_centroid(lead, deg)
     Gd = (mom_known+lead*c_)/M
     e_ = equilibrium(0.0, M, Gd)
@@ -276,7 +288,9 @@ for a_, b_ in zip(curve, curve[1:]):
         avs = a_["phi"]+(b_["phi"]-a_["phi"])*a_["GZ_mm"]/(a_["GZ_mm"]-b_["GZ_mm"])
         break
 gz_max = max(curve, key=lambda c: c["GZ_mm"])
-gm = curve[1]["GZ_mm"]/math.sin(math.radians(5))
+# rev 29: subtract the upright GZ so a few hundredths of a mm of sideways G (port/starboard asymmetry in the sliced
+# masses) does not read as a GM change (0.02 mm of offset moved GM by 0.26 mm)
+gm = (curve[1]["GZ_mm"]-curve[0]["GZ_mm"])/math.sin(math.radians(5))
 
 xs_ = ST["x_scale"]
 L_half = 98.0

@@ -370,8 +370,12 @@ rows = [
     ("Upright, sail up, %d x 3 mm lead (%.1f g)" % (HY["mass_g"]["lead_balls"], HY["mass_g"]["lead"]),
      "all-up %.1f g = %.1f g printed PLA (sliced) + %.1f g paper/ties/glue + lead.  Waterline sits on the boot stripe:"
      % (HY["mass_g"]["total"], HY["mass_g"]["pla_on_board"], HY["mass_g"]["extras"])),
-    ("", "the hull sits %.2f mm deeper than designed, trim %.1f deg bow-down (bow %.1f mm deeper) with the lead poured level."
-     % (u["sinkage_below_DWL_mm"], u["trim_deg_bow_down"], u["waterline_shift_bow_mm"])),
+    ("", "the hull sits %.2f mm %s than designed, trim %.2f deg %s (bow %.1f mm %s) with the lead %s."
+     % (abs(u["sinkage_below_DWL_mm"]), "deeper" if u["sinkage_below_DWL_mm"] >= 0 else "higher",
+        abs(u["trim_deg_bow_down"]), "bow-down" if u["trim_deg_bow_down"] >= 0 else "stern-down",
+        abs(u["waterline_shift_bow_mm"]), "deeper" if u["waterline_shift_bow_mm"] >= 0 else "higher",
+        "poured level" if not HY.get("pour_tilt_deg") else "locked with the cup %.0f deg nose-%s"
+        % (abs(HY["pour_tilt_deg"]), "down" if HY["pour_tilt_deg"] < 0 else "up"))),
     ("15 deg heel (gust)", "righting lever GZ %.1f mm; deck edge stays dry until %.0f deg; water reaches the cockpit only past %.0f deg."
      % (c15["GZ_mm"], HY["immersion_heel_deg"]["deck edge amidships"],
         HY["immersion_heel_deg"]["cockpit sill at the walk-through (water into cockpit)"])),

@@ -64,20 +64,23 @@
    "vol_mm3": 20.978
   },
   "Prop_strut_hull": {
-   "faces": 7366,
+   "faces": 7388,
    "nonmanifold": 0,
-   "vol_mm3": 103.377
+   "vol_mm3": 103.304
   },
   "Lower_blue_strut": {
-   "faces": 75882,
+   "faces": 46360,
    "nonmanifold": 0,
-   "vol_mm3": 11622.292
+   "vol_mm3": 59930.803
   }
  },
  "strut_on_hull": {
   "sink_into_wall": 0.6,
   "file": "Lower_blue_strut.stl",
-  "volume_added_mm3": 94.007
+  "keel_flat_z": -12.314,
+  "bed_trim": true,
+  "min_z": -12.314,
+  "volume_added_mm3": 93.934
  },
  "clearance": {
   "prop_tip_to_hull_mm": 1.361,

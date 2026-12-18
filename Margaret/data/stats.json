@@ -1,38 +1,32 @@
 {
  "parts": {
   "Lower_blue": {
-   "verts": 34547,
-   "faces": 69102,
+   "verts": 19779,
+   "faces": 39558,
    "nonmanifold": 0,
-   "vol_cm3": 11.528
+   "vol_cm3": 59.837
   },
   "Lower_white": {
-   "verts": 5917,
-   "faces": 11842,
+   "verts": 3605,
+   "faces": 7214,
    "nonmanifold": 0,
-   "vol_cm3": 0.772
+   "vol_cm3": 7.388
   },
   "Lower_ink": {
-   "verts": 4973,
-   "faces": 9954,
+   "verts": 2297,
+   "faces": 4598,
    "nonmanifold": 0,
-   "vol_cm3": 0.757
-  },
-  "Seam_ring": {
-   "verts": 1390,
-   "faces": 2780,
-   "nonmanifold": 0,
-   "vol_cm3": 0.901
+   "vol_cm3": 6.814
   },
   "Upper_white": {
-   "verts": 64473,
-   "faces": 128990,
+   "verts": 45937,
+   "faces": 91894,
    "nonmanifold": 0,
-   "vol_cm3": 22.229
+   "vol_cm3": 141.207
   },
   "Upper_ink": {
-   "verts": 40225,
-   "faces": 80138,
+   "verts": 40224,
+   "faces": 80136,
    "nonmanifold": 0,
    "vol_cm3": 0.9
   },
@@ -40,7 +34,7 @@
    "verts": 35047,
    "faces": 69858,
    "nonmanifold": 0,
-   "vol_cm3": 2.229
+   "vol_cm3": 2.23
   },
   "Window_ink": {
    "verts": 3533,
@@ -158,7 +152,7 @@
  "ballast_cavity_cm3": 4.697749983930342,
  "lead_3mm_balls_64pct": 212,
  "lead_mass_g_64pct": 33.92,
- "total_parts_cm3": 49.671,
+ "total_parts_cm3": 228.731,
  "seam_ring": {
   "x_faces": [
    -73.0,
@@ -476,6 +470,7 @@
   "Furler",
   "Furler_ink"
  ],
+ "one_piece": "solid",
  "wheel": {
   "x": -73.87750875247283,
   "y": 13.0,
@@ -483,6 +478,14 @@
   "r": 7.25
  },
  "rudder_x": -77.75708666052142,
+ "fin_slot": {
+  "x": [
+   -13.71818732499938,
+   5.110697455396437
+  ],
+  "hw": 1.7,
+  "top_z": -6.8
+ },
  "paper_sail_area_cm2": 66.4,
  "sail": {
   "luff_x": 21.456652374641163,

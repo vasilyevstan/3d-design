@@ -476,6 +476,15 @@ def weld(ob):                                          # float32 STL welds what 
 
 # rev 25: lower hull with the strut printed on (plate 2 uses Lower_blue_strut.stl instead of Lower_blue.stl)
 hull2 = load_stl(HULL_STL, "Lower_blue_strut")
+ONE_PIECE = json.load(open(os.path.join(OUT, "stats.json"))).get("one_piece", "")
+KEEL_FLAT_Z = min(v.co.z for v in hull2.data.vertices)
+if ONE_PIECE:   # rev 29: the hull prints deck-up; the boss bottom is trimmed to the keel flat so both land on the bed
+    _cut = G.box("StrutBedCut", -200.0, 200.0, -50.0, 50.0, KEEL_FLAT_Z-20.0, KEEL_FLAT_Z)
+    G.boolean(hstrut, _cut, "DIFFERENCE")
+    _zmin = min(v.co.z for v in hstrut.data.vertices)
+    log("strut boss trimmed to the keel flat", round(KEEL_FLAT_Z, 3), "strut min z", round(_zmin, 3))
+    if abs(_zmin-KEEL_FLAT_Z) > 0.01:
+        raise SystemExit("STRUT BED TRIM FAILED: strut min z %.3f vs keel flat %.3f" % (_zmin, KEEL_FLAT_Z))
 hs2 = hstrut.copy(); hs2.data = hstrut.data.copy(); bpy.context.scene.collection.objects.link(hs2)
 G.boolean(hull2, hs2, "UNION")
 PARTS = [strut, prop, cp, hstrut, hull2]+([unit] if UNIT else [])
@@ -509,7 +518,8 @@ info = {"colour": COLOUR, "hex": HEX, "shaft_angle_deg": math.degrees(ALPHA), "h
                  "in_cap": round(AXLE_L-AX_DEPTH-2*GAP-HUB_L, 2), "end_play": 2*GAP},
         "mesh": {"Prop_strut": st_strut, "Propeller": stats(prop), "Prop_cap": stats(cp), "Prop_strut_hull": stats(hstrut),
                  "Lower_blue_strut": stats(hull2)},
-        "strut_on_hull": {"sink_into_wall": HULL_SINK, "file": "Lower_blue_strut.stl",
+        "strut_on_hull": {"sink_into_wall": HULL_SINK, "file": "Lower_blue_strut.stl", "keel_flat_z": round(KEEL_FLAT_Z, 3),
+                          "bed_trim": bool(ONE_PIECE), "min_z": round(min(v.co.z for v in hstrut.data.vertices), 3),
                           "volume_added_mm3": round(stats(hull2)["vol_mm3"]-lower_vol, 3)},
         "clearance": clear, "bed": bed_check}
 if UNIT:

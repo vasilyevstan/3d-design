@@ -1805,3 +1805,87 @@ Result: 0 non-manifold edges.
 - Reprint plate 5 for the Windex. The new Windex also fits a v7v mast.
 - Reprint the display sail on plate 4 if you use it.
 - Hull, furler, boom and stand are unchanged.
+
+## Step 29 — one-piece hull (v7x)
+
+Owner: "can we think of printing the yacht body as one piece without the bottom and upper part? the kiel, propeller and the rudder can be attached later in assembly, we would need supports, but we ill need them anyway"
+
+Up to v7w the hull printed as two halves split 2.5 mm above the waterline: the lower half upside down, the upper half deck-up, each with bed-only supports taken out through the open seam, then glued round a seam ring. The keel (fin with bulb cap, ballast cup) and the rudder were already separate parts.
+
+**The constraint.** In a closed hull the bed supports can hold the bottom up from outside, but nothing from the bed reaches inside, and the deck, the cockpit soles and the benches still have to be held up while they print. Whatever holds them stays inside for good, high above the lead. Every gram there takes a gram of lead out of the bulb: at about z 10–17 one gram moves G about 1 mm.
+
+**Measuring method (new).** v7x takes each printed object's centre of mass from the sliced toolpaths (`gcode_com.py`: every extrusion's mass at its midpoint, mapped back to model coordinates through `layout.json`), not from the STL volume centroid. A solid STL's centroid is wrong for an infilled part, and so was the old assumption for the hull halves. Re-measured this way, the shipped v7w has GM 13.3 mm (published 12.7) and floats **0.73° stern-down** with the lead poured level (published 0.17° bow-down): the printed upper half carries more of its mass aft than its STL volume suggests.
+
+**Study** (hull only, same outer skin, Bambu CLI, bed-only tree supports; `scripts/review29/op_test.py`):
+
+| Variant | Hull on board | Notes |
+|---|---:|---|
+| A: solid hull, slicer walls 3, top 7, lightning infill | 52.3 g | 9 h 01 |
+| B: solid hull + cavity modifier (0 walls/shells, lightning) | 47.2 g | one white modifier: 226 colour changes; split into the hull's colour bands (blue below z 0.8, black 1.7–2.5, white elsewhere): 166 |
+| B, lightning at 5 / 10 / 25 / 50 % | 47.2 g each | density has no effect on lightning |
+| B with gyroid, grid, honeycomb or crosshatch at 4–5 % | 52–56 g | |
+| C: hollow hull, supports allowed on the model | 42.9 g + ≈ 19 g of support sealed inside | |
+| B2: B without the 0.95 g seam glue land | 46.2 g | bottom wall 1.2 mm up to z 2.5 |
+
+**Round 1** (`review29/BRIEF.md`): FIX from all three.
+- **Stability blocking** (all): B would cost about 10 lead balls; GM ≥ 12 and AVS ≥ 120° stay the gates.
+- GPT: unanchored bridges up to 24.6 mm, wants under 20 mm; leak test before ballast; check elephant foot, the mast stop, stand and sled.
+- Opus: 3 interface layers at 0.2 spacing; 3 mm brim and a blocker near the strut; gates for the stand and sled, the mast stop and the fin-slot and rudder-bore roofs. It called the colour-banded modifiers unnecessary: **rejected**, without them the cavity bottom prints solid and the lightning roots reach the bottom.
+- Grok: deck bridges of 45–73 mm and designed beams instead of lightning. **The 45–73 mm was disproved:** it measured whole moves, not the unanchored part of each move (`bridge_spans.py`).
+
+**Built (v7x).** `MARGARET_ONEPIECE=solid` in `build_v7.py`: no seam split, no ring, ring sockets or fill, no seam chamfers on the mast and rudder bores, no glue land (the 1.2 mm bottom runs up to z 2.5). The hull's colour bodies export solid and the cavity exports as the three colour-band modifiers (`export_clean`, 0 non-manifold edges). `plate_v7.py`: plate 1 is the hull, with the modifiers, blockers over the fin slot and the rudder bore, tree supports from the bed only, 3 interface layers at 0.25 spacing (rectilinear, top gap 0.16) and a 3 mm brim; plate 2 the fin, cup and rudder. `prop_v7.py` trims the strut boss 0.17 mm flat to the keel flat (it was the lowest point), so both stand on the bed.
+
+First full chain: hull 46.48 g, 49 balls, **GM 10.76 mm, AVS 114.0°: fails both gates.**
+
+**Fixes tried.**
+- **Designed transverse frames in a hollow hull (Grok's beams), rejected.** 15 frames, 0.6 mm thick, 12 mm apart, each a 45° pointed arch from the hull sides up to 1.5 mm under the lowest ceiling point: hull **47.46 g**, heavier than lightning. The slicer still bridged *across* the frames (cockpit sole 41.7 mm), and ceiling steps parallel to the frames left 33.7 mm floating perimeters. Lattice frames, extra frames under every step and a forced bridge angle might save 2 g; too much machinery. The code is removed.
+- **Slicer tuning, adopted:**
+
+  | Run | Change | Hull | Lightning | Bridge layers | Longest bridge |
+  |---|---|---:|---:|---:|---:|
+  | L0 | round-1 settings | 46.47 g | 6.15 g | 4.08 g | 24.8 mm |
+  | L1 | lightning lines 0.30 mm; no loops under internal bridges | 44.64 g | 4.31 g | 4.07 g | 24.4 mm |
+  | L2 | L1 + bridge flow 0.85 | 44.14 g | 4.31 g | 3.29 g | 24.9 mm |
+
+  The loops under internal bridges saved nothing, so they stay at the default. Shipped: 0.30 mm lightning lines in the modifiers and bridge flow 0.85 on the hull.
+
+**Trim.** With the lead poured level, v7x floats 0.65° stern-down; level trim needs the lead's centroid at x +7.6, and level-poured balls sit at x −9.1. `hydro_check.py` now scans nose-down pours too: propped 20° nose-down 0.22°, 30° 0.17°, 40–90° 0.14–0.15° stern-down. Adopted: lock the lead with the cup propped **30° nose-down** (`POUR_TILT=-30`; `stability_v7.py` takes the matching lead height, `LEAD_Z`). The same applies to a v7w boat.
+
+**GM formula.** GM was GZ(5°)/sin 5°. Two slices of the same model gave 12.64 and 12.90 mm with G within 0.01 mm in height: 0.02 mm of sideways offset (port/starboard asymmetry in the sliced masses) put 0.022 mm into GZ(5°). Now (GZ(5°) − GZ(0°))/sin 5°: both slices read 13.06. Re-stated: v7w published 12.58 (was 12.71), v7w by G-code 13.33 (13.44), v7x level pour 13.77 (13.61).
+
+**Round 2** (`review29/BRIEF2.md`, `review29/v7x_tuned_sections.png`): **GO from GPT, Opus and Grok** on all three questions (nothing blocks shipping v7x with v7w tagged; 0.30 mm lightning and 0.85 bridge flow; accept the 20–25 mm internal bridges).
+- GPT found the span checker counted a sample as anchored when a previous-layer bead was in a neighbouring 0.6 mm cell, which reaches further than 0.6 mm. `bridge_spans.py` now uses the exact point-to-segment distance. Grok re-ran it and got the same figures.
+- Opus: 0.85 bridge flow also helps the short fin-slot (3.4 mm) and rudder-bore (2.5 mm) roofs; the deck loses well under 0.03 mm.
+
+**Checks** (`data/checks.json`, `data/bridge_spans_v7x.txt`, `data/bridge_spans_v7w.txt`):
+- Outer skin against v7w: 0.0015 mm over 16,412 rays. No wall thinner than in v7w outside the old seam band (0 rays).
+- Mast heel 0.249 mm above the socket floor; keel–hull intersection 0 mm³; rudder blade 0.679 mm from the hull.
+- No support inside the fin slot. In the rudder bore's footprint the supports run z −12.1 to −3.5 and the hull starts at −3.0, so none enters the bore. Closest support to the strut wall: 0.576 mm bead centre to bead centre (Grok's 0.04 mm came from the harness without blockers).
+- Bridges and floating perimeters on the hull plate, exact distance:
+
+  | | Longest unanchored bridge | Over 20 mm | Over 30 mm | Worst floating perimeter |
+  |---|---:|---:|---:|---:|
+  | v7w upper half (shipped) | 46.6 mm | 220 | 54 | 36.0 mm |
+  | v7x one piece | 25.7 mm | 31 | 0 | 15.1 mm |
+
+- Stand rebuilt from the README command: **byte-identical** to v7w. Tipping (any direction): sailing 29.1°, no lead 26.6°, display sail 26.7°, sail and furler 25.3°, cup full 28.9°. Neck safety factor 19.5 (paper sail), 18.3 (display sail), 12.8 (cup full).
+- Sled: hull skin unchanged and the strut only trimmed, so its saddles and clearances stand.
+- All five plates sliced; the afloat sheet now states the pour.
+
+**Results.**
+
+| | v7w as published | v7w by G-code | v7x | Gate |
+|---|---:|---:|---:|---|
+| Hull printed (G-code) | 44.72 g (27.99 + 15.64 + ring 1.09) | same | 44.14 g | |
+| Support and interface (thrown away) | 43.6 g | same | 15.3 g | |
+| PLA on board / extras | 53.27 / 1.86 g | same | 52.69 / 1.06 g | |
+| Lead | 55 balls | 55 | 64 balls (10.24 g) | |
+| GM | 12.58 mm | 13.33 mm | 13.05 mm | ≥ 12 |
+| AVS | 121.6° | 120.7° | 122.1° | ≥ 120° |
+| Trim | 0.17° bow-down (level pour) | 0.73° stern-down (level pour) | 0.17° stern-down (30° nose-down pour) | |
+| GZ 10 / 20 / 30° | 2.16 / 3.93 / 5.21 mm | | 2.19 / 4.02 / 5.36 mm | |
+| Heel at 2 m/s, full sail | 17.4° | | 17.3° | |
+| Plate 1 / boat (plates 1–3, 5) | 7 h 13 / 11 h 02 | | 9 h 17 / 11 h 19 | |
+| Filament for the boat | 184.1 g | | 174.9 g | |
+
+**Upgrade.** Nothing must be reprinted: a glued v7w hull is the same boat outside. To switch, print plate 1 (9 h 17). Lock the lead in the front of the cup on any version. The two-piece files are at the tag `margaret-v7w-two-piece`.

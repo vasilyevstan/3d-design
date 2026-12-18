@@ -1,25 +1,12 @@
 {
  "objects": {
-  "Hull_upper": {
-   "total_g": 27.99,
+  "Hull": {
+   "total_g": 44.14,
    "by_tool": {
-    "1": 23.89,
-    "3": 1.39,
-    "4": 2.71
-   }
-  },
-  "Seam_ring": {
-   "total_g": 1.09,
-   "by_tool": {
-    "1": 1.09
-   }
-  },
-  "Hull_lower": {
-   "total_g": 15.64,
-   "by_tool": {
-    "1": 0.77,
-    "2": 13.94,
-    "3": 0.93
+    "1": 26.65,
+    "2": 12.67,
+    "3": 2.12,
+    "4": 2.7
    }
   },
   "Fin_cap": {
@@ -132,11 +119,11 @@
   }
  },
  "off_board": {
-  "Prime tower": 16.13,
-  "Brim": 0.65,
-  "Support": 36.68,
-  "Support interface": 5.32,
-  "Support transition": 1.59
+  "Prime tower": 19.34,
+  "Support interface": 0.84,
+  "Support": 14.39,
+  "Brim": 0.04,
+  "Support transition": 0.03
  },
- "on_board_g": 71.97
+ "on_board_g": 71.39
 }
