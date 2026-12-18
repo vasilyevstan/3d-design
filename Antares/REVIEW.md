@@ -1939,3 +1939,46 @@ The study is now `Exterior-study.blend` sha256 `c36504d157213c3123a4abe049bcda1b
 ![c29 (top) and c30 (bottom), side](views/Closed-c30-side.png)
 
 The study is now `Exterior-study.blend` sha256 `b0c1b9ee783b0755287eae085d2f2d5bce5474e47e05c194cfcc4085ae04c6cc`; `build.py` rebuilds it.
+
+## Step 46: round 18, candidate c31, the nose, screen header and A-section (likeness only)
+
+**Why.** A fresh panel wrote whole-car catalogues on c30: 28, 27 and 32 items, plus a regression check. Their verdict was "accept with fixes, no restart". They named three regressions from c28 to c30:
+- folds and a hooked flap where the bonnet meets the lamps, and a broken-up indicator;
+- the mirror further out;
+- a scallop under the rear bumper that lost 1.4 mm of outline.
+
+c31 fixes them and rebuilds the nose, the screen header and the A-section.
+
+**What changed** (flags `C31_HEADER`, `C31_NOSE`, `C31_FIX`; 53 objects):
+- **A-section:** the frame and bright trim move 2.3–2.7 mm inboard, fading to nothing at the cant rail, so the roof crown is unchanged. The trim is one straight line through the photographed points, and the see-through gap at the pillar is closed.
+- **Screen header:** the black block at the end of the roof seal is gone.
+- **Scuttle:** the dark scuttle band narrows from 4.7 to 2.3 mm.
+- **Mirror:** the head moves 1.25 mm inboard.
+- **Nose:**
+  - The bonnet lip at each lamp end goes back to its pre-c28 height in a smooth turn, with no hook or fold.
+  - The indicator is one smooth clear lens.
+  - The headlamp's box recess is gone. Instead it has a bright top, a dark lower band and two faint satin reflector circles.
+  - The front chrome strip is straight and thinner, as photographed.
+  - The fog lamps are taller and have a bright surround.
+- **Rear:** a smooth return under the bumper restores the outline lost at c30 while keeping the exhaust visible, and the black band under the rear strip is gone.
+
+**Hard gates (all pass):**
+- manifold, with no new intersections; six old intersecting pairs are gone;
+- nothing outside the write set changed;
+- the side outline moved by p95 +0.06 mm, all of it inside the header region.
+
+**OPEN:**
+- the green A-pillar still reads a little wide, because its foot is held;
+- a plain step between bonnet and wing at the lamp corners, seen close up;
+- the indicator's outer end;
+- the square end of the clipped header web, seen from inside.
+
+![c30 (left) and c31 (right), front three-quarter](views/Closed-c31-front34.png)
+
+![c30 (left) and c31 (right), the face](views/Closed-c31-face.png)
+
+![c30 (left) and c31 (right): the A-pillar and header](views/Closed-c31-apillar.png)
+
+![c30 (left) and c31 (right): under the rear bumper](views/Closed-c31-rear-bumper.png)
+
+The study is now `Exterior-study.blend` sha256 `a1f5a994bda75f695e062828d68d0d4776e253707d9da2188aa5c7cb846d2cc2`; `build.py` rebuilds it.
