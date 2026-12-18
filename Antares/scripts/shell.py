@@ -185,8 +185,9 @@ def pillar(x):
     if x <= XWT + 0.01:               # straight windscreen side edge from the A-pillar foot to the screen top corner
         za = max(DLO_UP(XAF), edge8(XAF)[1] + 1.4) + P['rail_dz']; zt = crown(XWT) - P['ws_top_drop']
         f = (x - XAF)/(XWT - XAF); z10 = za + f*(zt - za)
-    else:
-        z10 = min(z9 + P['rail_dz'], crown(x) - 0.35)
+    else:                             # the rail never dips below the windscreen top corner (it made a peak there)
+        zt = crown(XWT) - P['ws_top_drop'] if x < XB1 else 0.0
+        z10 = min(max(z9 + P['rail_dz'], zt), crown(x) - 0.35)
     y10 = y8 - g*(z10 - z8) - P['rail_dy']
     return y9, z9, y10, z10
 

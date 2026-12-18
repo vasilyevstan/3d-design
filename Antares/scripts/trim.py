@@ -243,8 +243,10 @@ def face(bvh, coll, cuts, mats):
     for yb in (-4.2, 4.2):          # photo-front: two vertical grille bars either side of the centre
         patch('grille_bar', bvh, [(-72.4, yb + 0.25), (-72.4, yb - 0.25)], 17.2, 19.9, 1, 3, -0.55, 0.3, mats['trim'],
               coll, mirror=False)
-    cutter(patch('cut_fog', bvh, [(-74.3, -13.5), (-73.8, -19.5)], 10.2, 12.0, 6, 2, -0.6, 3.0, tub, coll), cuts)
-    patch('foglamp', bvh, [(-74.3, -13.6), (-73.8, -19.4)], 10.3, 11.9, 6, 2, -0.5, 0.15, lamp, coll)
+    # fog lamps: photo-front corners ray-cast onto the shell (near y 16.1-21.9, z 8.6-11.0; far, grazing, y 13.5-18.8,
+    # z 10.8-12.2) -> 1 mm further out and 0.5 mm lower than before
+    cutter(patch('cut_fog', bvh, [(-74.1, -14.5), (-73.4, -20.5)], 9.7, 11.5, 6, 2, -0.6, 3.0, tub, coll), cuts)
+    patch('foglamp', bvh, [(-74.1, -14.6), (-73.4, -20.4)], 9.8, 11.4, 6, 2, -0.5, 0.15, lamp, coll)
     cutter(patch('cut_intake', bvh, [(-74.8, 12.0), (-74.8, -12.0)], 9.1, 10.6, 10, 2, -0.6, 3.0, tub, coll,
                  mirror=False), cuts)
     patch('intake_floor', bvh, [(-74.8, 12.1), (-74.8, -12.1)], 9.0, 10.7, 10, 2, -0.55, 0.1, tub, coll, mirror=False)
