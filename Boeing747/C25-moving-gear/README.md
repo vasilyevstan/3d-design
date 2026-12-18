@@ -18,13 +18,20 @@ single-colour plates.
 | P5 | 12 trucks: B/C/D for each of the 4 legs | slot 4 blue-black `#243542` | 17m08s | 0.72 g | 0 |
 | **Kit** | | | **16h19m21s** (cap 17h45m) | **219.25 g** (cap 251.05 g) | |
 
-**Print each 3MF exactly as sliced.** Do not re-slice, auto-arrange, rotate, or switch to by-object sequence. The fits
-and gates were measured on this G-code.
+**Print from the one sliced file.** [`Boeing747-C25-all-plates.gcode.3mf`](Boeing747-C25-all-plates.gcode.3mf) holds the
+checked G-code of all five plates, byte for byte: plates 1–3 airframe and stand, plate 4 legs, plate 5 trucks. Open it in Bambu
+Studio. It opens in Preview with the five plates already sliced; select a plate and press **Print plate**. To try the gear first,
+print only plates 4 and 5: 27 minutes and 0.91 g. Don't auto-arrange, rotate or switch to by-object sequence.
+
+Why a sliced file:
+- Bambu Studio re-slices any 3MF that contains model objects when it opens it. It keeps stored G-code only for a sliced file with no objects (`Plater.cpp`, `load_gcode_files`).
+- Re-slicing the separate projects below gives the same trucks; the extrusion matches on every layer.
+- On the legs, it changes the supports under the four pivot eyes by up to 0.29 mm of filament (R Wing). Those supports weren't re-checked.
+- One editable project can't hold the whole kit either. Bambu ignores `resolution` set on an object, and the trucks need 0.002 while the rest uses 0.012. At 0.012 the trucks lose 1.5% of their material, fit walls included.
 
 Files:
-- `C25-P1-P3-airframe-stand.3mf`
-- `C25-P4-legs.3mf`
-- `C25-P5-trucks.3mf`
+- `Boeing747-C25-all-plates.gcode.3mf`: the print file with all five plates. The plate 5 picture is drawn from its toolpaths, because the sliced trucks project's own picture is blank.
+- `C25-P1-P3-airframe-stand.3mf`, `C25-P4-legs.3mf`, `C25-P5-trucks.3mf`: the editable projects the G-code came from.
 
 The final full-kit slice (run 3) agrees with run 2 within 1 s and 0.00 g. The P4 G-code is identical to the accepted §25.18 V1 trial. P5 is the frozen file from run 1; the run 3 re-slice has identical extrusion roads (G8 24/24).
 
@@ -100,7 +107,7 @@ on the sliced G-code and the CAD meshes only.
 - `views/g9/`: matched C21-vs-kit gear views (front, side, ¾) for Wing and Body.
 - `views/brace/`: the drag brace (red) at its run262 position in the kit leg, in side and ¾ views.
 - `SHA256SUMS`: hashes of the print files, blend, map and pre-test plate.
-- `scripts/`: the as-run kit, fit, motion, weld and gate scripts. They read the session's local pilot inputs (absolute paths), so they document the method rather than rebuild the kit standalone.
+- `scripts/`: the as-run kit, fit, motion, weld and gate scripts. They read the session's local pilot inputs (absolute paths), so they document the method rather than rebuild the kit standalone. The exception is `sliced25.py`, which rebuilds the print file from this folder: first `python3 scripts/thumb25.py C25-P5-trucks.3mf 1 p5.png 512` and the same with `p5s.png 128`, then `python3 scripts/sliced25.py . out.gcode.3mf --thumb 5 p5.png p5s.png`. The result is byte-identical to the published file.
 
 ## Optional joint pre-test
 [`pre-test/C25-MOD-NOT-R7.3mf`](pre-test/C25-MOD-NOT-R7.3mf) is a separate 27-minute, 1.47 g single-colour plate: 20 hand-held joints in fit sizes A–E for each gear position. The grips don't fit the aircraft. Print it first if you want to see how the pin fit behaves on your printer before the 16-hour kit. Use [Pairing.png](pre-test/Pairing.png), [Assembly.png](pre-test/Assembly.png), [print-sheet24.txt](pre-test/print-sheet24.txt) and [results24.csv](pre-test/results24.csv).

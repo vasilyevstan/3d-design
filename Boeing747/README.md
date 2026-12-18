@@ -219,7 +219,7 @@ Evidence: [assembly](data/assembly.json), [G-code paths and gates](data/paths.js
 | --- | --- |
 | [Boeing747.blend](Boeing747.blend) | Editable assembled model with named part collections, print colors and presentation cameras |
 | [Boeing747-P2S.3mf](Boeing747-P2S.3mf) | Ready-to-open three-plate project, sliced; the preferred print input |
-| [C25-moving-gear/](C25-moving-gear/) | Candidate 25: five sliced plates with moving main gear (legs P4, B/C/D trucks P5), assembly guide, two-pose blend and gate log |
+| [C25-moving-gear/](C25-moving-gear/) | Candidate 25: five sliced plates with moving main gear (legs P4, B/C/D trucks P5). Print from `Boeing747-C25-all-plates.gcode.3mf`. Also: assembly guide, two-pose blend, gate log |
 | [stl/](stl/) | The 103 colored meshes in assembled aircraft coordinates (mm). They are not pre-oriented for the bed; use the 3MF to print |
 | [data/](data/) | Geometry, joints, plate transforms, slice times and masses, G-code gates, stand estimates and assembly evidence |
 | [views/](views/) / [REVIEW.md](REVIEW.md) | Original renders and the multi-model challenge, defence and deliberation decisions |

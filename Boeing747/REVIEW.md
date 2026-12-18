@@ -17,6 +17,7 @@
   - P1–P3: `c5ea7eae2bc1a2c5d1d594d687a0b250493b7ef585d8d3bfd44b565fba4e7ad5`
   - P4 legs: `ab0acb284eee8045bad001282cdb02d99d4097fb5edd94c97e964f7d5636f4d0`
   - P5 trucks: `90dc27aa24229b4a16bc15d74510c2e6d432766a9ef42888ab97c11dfe59396b`
+  - All five plates as one sliced print file, `Boeing747-C25-all-plates.gcode.3mf` (added later): `6cdfd326c64f4977dc8cdb4e2c6cc0ac6bf38ac40d49db59c8c81c5015d7b67f`. Each plate's G-code is byte-identical to the kit 3MFs above. Bambu Studio re-slices a project 3MF when it opens it, so this file is the one that prints the checked G-code.
 - **Panel.** Lead ACCEPT (§25.21), shape critic ACCEPT, challenger and defender AMEND → resolved. Their amendments covered the bore fit, the full motion suite, the restated likeness gate and the README.
 - **Lessons.**
   1. Set Bambu wall generators per object; for a mixed part, use welded objects.
