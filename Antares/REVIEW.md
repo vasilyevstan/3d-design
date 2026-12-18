@@ -2249,3 +2249,11 @@ An independent review of iteration 06 scored recognisability at side 6.5, front 
 | 12 | Bonnet front edge corners set back a further 0.7 mm to the photo-side envelope; lamps lowered under the edge (no visor). Chrome bumper strip stops at the plate and sits 0.5 mm higher, fog lamps moved to their back-projected place (y 13.5 to 19.5, z 10.2 to 12), two black wiper arms parked along the windscreen base. | 10/10 |
 | 13 | Boot lid rear edge lowered 1.2 mm to z 29.8 (photo-rear-right lid edge trace; photo-side outline at y 0 to -25): iteration 12 stood 1 to 2.8 mm above the photo outline over x 66 to 72, now within 0.7 mm. Green row headlamps clear-white. | 10/10 |
 | 14 | Wheel discs rebuilt to the photographed alloy: five broad spokes with tapered windows from r 3.3 to the rim (about 19 degrees inside, 34 at the rim) in place of small square slots. Stage closed here: all checks pass, best iteration 14. | 10/10 |
+
+## Step 54: round 19, S3 artefacts, wheels and ends
+
+A second review of iteration 14 scored side 6.5, front 5.5, rear-left 6.0, rear-right 5.0 and the dark-green row 5.5. Iterations 15 to 24 first clean up the artefacts that the dark paint shows, then rework the wheels and both ends. The trim parts moved from shell.py to trim.py.
+
+| Iter | Change | Checks |
+| --- | --- | --- |
+| 15 | Artefacts. The wing top now ends at the bonnet front corner; it stood 1.8 mm ahead and 0.6 mm above it, which made the V-notch and dent over the outer lamps. The bonnet shut line is smooth from the corner. Patches and sweeps are smooth-shaded: tail lamps in 40 segments, round mirror heads. A blank 16 x 3.6 mm rear plate sits in a dark pocket 1.1 mm deep; before, it sat behind the Boolean floor and only a 4 mm corner showed. Smoked inner lamp sections. Liner tabs removed. The chrome window surround is 0.12 mm proud. The B-pillar is flush with no chrome stripes; its width stays 4.2 mm because photo-side shows about 4.4. Roof step at the windscreen halved. Narrower shut inlays and a rounded lid kick-up. Wipers are 0.9 mm (printable). Exhaust is r 0.75 and 1.5 mm shorter. | 10/10 |

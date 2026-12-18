@@ -3,7 +3,7 @@
 One continuous half cage (y <= 0) of quads whose edge loops follow the feature lines of the station table,
 mirrored exactly at y = 0, Subdivision Surface (2 view / 3 render), fitted so the limit surface passes through
 the table targets, then Solidify (1 mm reveal in the window and arch openings). Separate simple block-outs:
-wheels, lamps, grille, mirrors, boot spoiler, exhaust, dark cabin tub.
+wheels, lamps, grille, mirrors, boot spoiler, exhaust (all in trim.py), dark cabin tub.
 
 Run: Blender -b --factory-startup -P Antares/scripts/shell.py -- NN [outdir]
 Writes <outdir or /Volumes/BigMac_Ext/antares_r19/iter>/NN/antares-NN.blend
@@ -33,7 +33,7 @@ P = dict(
     bon_crease=(0.47, 0.62), bon_valley=0.0,  # bonnet creases (row 11) from the lamp inner ends to the scuttle; centre dip
     s_roof=[0.62, 0.36, 0.15],         # roof/screen rows 11..13 as fractions of the rail half-breadth
     glass_g=0.458,                     # side glass tumblehome: half-breadth lost per mm of height (belt -> DLO top)
-    ws_base_dy=0.5, ws_base_dz=0.6, ws_top_drop=1.0, rs_y=19.5, rs_z_base=33.2, rail_dz=0.8, rail_dy=1.0, ws_bow=1.3, rs_bow=1.1,
+    ws_base_dy=0.5, ws_base_dz=0.6, ws_top_drop=0.5, rs_y=19.5, rs_z_base=33.2, rail_dz=0.8, rail_dy=1.0, ws_bow=1.3, rs_bow=1.1,
     nose_g=[0.0, 0.08, 0.19, 0.30, 0.40, 0.62, 1.0],   # front cap plan set-back (fraction, at cap_s) below the bumper top:
     # photo-side silhouette envelope (the nose is pointed in plan: 1.0 mm back at y 8, 1.7 at y 14, 2.2 at y 18)
     camber_pow=2.2, cap_p=(4.5, 2.5), cap_s=[1.0, 0.93, 0.8, 0.6, 0.4, 0.2, 0.0], cap_f=[0.3, 0.56, 0.78],
@@ -292,6 +292,8 @@ def cap(ring, front):
 def top_edge(ring, front):
     """Overwrite rows 9..14 of the end ring with the bonnet front / boot lid rear edge."""
     E = BFE if front else BLE; y8 = -ring[8][1]
+    if front:       # wing top meets the bonnet corner (no notch where it poked ahead of and above it)
+        ring[8] = [E[-1, 1] - 0.2, ring[8][1], min(ring[8][2], E[-1, 2] + 0.2)]
     for j, s in zip(range(9, 15), P['cap_s'][1:]):
         yy = y8*s; ring[j] = [lin(yy, E[:, 0], E[:, 1]), -yy, lin(yy, E[:, 0], E[:, 2])]
     ring[14][1] = 0.0
@@ -435,12 +437,14 @@ def fit(ob, T_, n):
     """Move cage vertices so the limit surface passes through the targets (centreline kept at y 0)."""
     me = ob.data; V = np.array([v.co for v in me.vertices], float)
     tgt = np.array(T_, float); cl = np.abs(tgt[:, 1]) < 1e-9
+    # the bonnet/wing corner over the lamp ends is too tight for the fit (it rippled into a fold): left unfitted
+    w = np.where((tgt[:, 0] < -64.0) & (tgt[:, 2] > 21.0) & (np.abs(tgt[:, 1]) > 15.0), 0.0, 1.0)[:, None]
     for it in range(n):
         dg = bpy.context.evaluated_depsgraph_get(); ev = ob.evaluated_get(dg); em = ev.to_mesh()
         L = np.array([v.co for v in em.vertices[:len(V)]], float); ev.to_mesh_clear()
         err = np.linalg.norm(L - tgt, axis=1)
         print(f'fit {it}: max {err.max():.3f} mean {err.mean():.3f} mm')
-        V += 0.9*(tgt - L); V[cl, 1] = 0.0; V[:, 1] = np.minimum(V[:, 1], 0.0)
+        V += 0.9*w*(tgt - L); V[cl, 1] = 0.0; V[:, 1] = np.minimum(V[:, 1], 0.0)
         for v, p in zip(me.vertices, V):
             v.co = p
         me.update()
@@ -450,377 +454,6 @@ def fit(ob, T_, n):
 # ------------------------------------------------------------------ block-outs
 def surface(ob):
     dg = bpy.context.evaluated_depsgraph_get(); return BVHTree.FromObject(ob, dg)
-
-
-def patch(name, bvh, path_xy, z0, z1, nu, nv, off, thick, mat, coll, mirror=True, hub=None):
-    """A grid laid on the shell: path in plan (x, y) x heights z0..z1 (scalars or one per path point), projected
-    onto the surface along horizontal rays (from a plan hub point, or along the path normal when hub is None),
-    then solidified. A ray that slips past an edge (hit much deeper than the row below) keeps the row-below depth."""
-    path = np.array(path_xy, float); seg = np.r_[0, np.cumsum(np.linalg.norm(np.diff(path, axis=0), axis=1))]
-    z0 = np.broadcast_to(np.asarray(z0, float), len(path)); z1 = np.broadcast_to(np.asarray(z1, float), len(path))
-    tg = np.gradient(path, axis=0); nrm2 = np.c_[tg[:, 1], -tg[:, 0]]       # path normals, interpolated along it
-    nrm2 *= np.where((nrm2*path).sum(1) < 0, -1.0, 1.0)[:, None]
-    bm = bmesh.new(); G = []; depth = {}
-    for a in range(nv + 1):
-        row = []
-        for b in range(nu + 1):
-            t = seg[-1]*b/nu; x, y = np.interp(t, seg, path[:, 0]), np.interp(t, seg, path[:, 1])
-            zb, zt = np.interp(t, seg, z0), np.interp(t, seg, z1); z = zb + (zt - zb)*a/nv
-            if hub is None:
-                d = Vector((np.interp(t, seg, nrm2[:, 0]), np.interp(t, seg, nrm2[:, 1]), 0.0)).normalized()
-            else:
-                d = Vector((x - hub[0], y - hub[1], 0.0)).normalized()
-            o = Vector((x, y, z)) + d*40.0; loc, nrm, _, dist = bvh.ray_cast(o, -d)
-            if loc is None or (b in depth and dist > depth[b] + 1.2):
-                dist = depth.get(b, 40.0); loc = o - d*dist; nrm = d
-            depth[b] = dist
-            row.append(bm.verts.new(loc + nrm*off))
-        G.append(row)
-    for a in range(nv):
-        for b in range(nu):
-            bm.faces.new((G[a][b], G[a][b + 1], G[a + 1][b + 1], G[a + 1][b]))
-    bm.normal_update()
-    if sum(f.normal.dot(Vector((f.calc_center_median().x, f.calc_center_median().y, 0))) for f in bm.faces) < 0:
-        bmesh.ops.reverse_faces(bm, faces=bm.faces[:])
-    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
-    ob = add_obj(name, me, mat, coll)
-    if mirror:
-        mirror_mod(ob, merge=False)
-    s = ob.modifiers.new('Solidify', 'SOLIDIFY'); s.thickness = thick; s.offset = 1.0
-    return ob
-
-
-def tyre_mesh(name, width=6.4, r_in=7.1):
-    prof = [(r_in, -width/2), (8.7, -width/2 - 0.15), (9.45, -width/2 + 0.35), (TYRE_R, -width/2 + 1.0),
-            (TYRE_R, width/2 - 1.0), (9.45, width/2 - 0.35), (8.7, width/2 + 0.15), (r_in, width/2),
-            (r_in - 0.3, 0.0)]
-    n = 64; bm = bmesh.new(); rings = []
-    for k in range(n):
-        a = 2*math.pi*k/n
-        rings.append([bm.verts.new((r*math.cos(a), w, r*math.sin(a))) for r, w in prof])
-    m = len(prof)
-    for k in range(n):
-        A, B = rings[k], rings[(k + 1) % n]
-        for i in range(m):
-            bm.faces.new((A[i], A[(i + 1) % m], B[(i + 1) % m], B[i]))
-    bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
-    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free(); return me
-
-
-def disc_mesh(name, r=7.1):
-    """Flat five-spoke disc. Photo-side wheel: the windows between the broad spokes run from r 3.3 out to the
-    rim (6.35) and widen outward (about 19 deg inner, 34 deg outer)."""
-    radii = [0.0, 1.5, 2.4, 3.3, 4.3, 5.3, 6.35, r]; m = 10; bm = bmesh.new()
-    half = lambda rr: 9.5 + 7.5*float(np.clip((rr - 3.3)/3.05, 0, 1))
-    ctr = bm.verts.new((0, 0, 0)); R = []
-    for rr in radii[1:]:
-        ring = []
-        for k in range(5):
-            for a in np.linspace(90 + 72*k + half(rr), 90 + 72*(k + 1) - half(rr), m):
-                ring.append(bm.verts.new((rr*math.cos(math.radians(a)), 0, rr*math.sin(math.radians(a)))))
-        R.append(ring)
-    n = 5*m
-    for k in range(n):
-        bm.faces.new((ctr, R[0][k], R[0][(k + 1) % n]))
-    for i in range(len(R) - 1):
-        win = 3.3 <= radii[i + 1] and radii[i + 2] <= 6.35
-        for k in range(n):
-            if win and k % m == m - 1:
-                continue
-            bm.faces.new((R[i][k], R[i + 1][k], R[i + 1][(k + 1) % n], R[i][(k + 1) % n]))
-    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free(); return me
-
-
-def sweep(name, secs, mat, coll, mirror=True, cap=True):
-    """A tube through closed cross-sections (lists of equal-length point lists), ends capped."""
-    bm = bmesh.new(); R = [[bm.verts.new(p) for p in sec] for sec in secs]; m = len(secs[0])
-    for A, B in zip(R[:-1], R[1:]):
-        for k in range(m):
-            bm.faces.new((A[k], A[(k + 1) % m], B[(k + 1) % m], B[k]))
-    if cap:
-        bm.faces.new(R[0][::-1]); bm.faces.new(R[-1])
-    bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
-    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
-    ob = add_obj(name, me, mat, coll)
-    if mirror:
-        mirror_mod(ob, merge=False)
-    return ob
-
-
-def side_y(bvh, x, z, y0=-45.0):
-    """Body side surface half-breadth at (x, z) (ray along +y), None when the ray misses."""
-    loc = bvh.ray_cast(Vector((x, y0, z)), Vector((0, 1, 0)))[0]
-    return None if loc is None else loc.y
-
-
-def arches(bvh, coll, mats):
-    """Dark wheelhouse liners (no daylight through the arch) and a 0.7 mm body-colour lip round each opening."""
-    for tag, (xc, zc, r) in (('F', P['arch_f']), ('R', P['arch_r'])):
-        n = 40; angs = [math.radians(-25 + 230*k/n) for k in range(n + 1)]
-        yo = -HBM(xc) + 0.6; yi = -15.5; R = r + 0.25
-        sweep('liner_' + tag, [[(xc + rr*math.cos(a), yy, zc + rr*math.sin(a)) for rr, yy in
-                                ((R, yo), (R + 0.3, yo), (R + 0.3, yi), (R, yi))] for a in angs], mats['tub'], coll)
-        wall = [(xc + R*math.cos(a), yi, zc + R*math.sin(a)) for a in angs]
-        bm = bmesh.new(); bm.faces.new([bm.verts.new(p) for p in wall])
-        me = bpy.data.meshes.new('liner_wall_' + tag); bm.to_mesh(me); bm.free()
-        mirror_mod(add_obj('liner_wall_' + tag, me, mats['tub'], coll), merge=False)
-        secs = []
-        ys = {}
-        for a in [math.radians(4 + 172*k/n) for k in range(n + 1)]:
-            sec = []
-            for dr, dy in ((0.0, -0.05), (0.7, -0.05), (0.7, 0.45), (0.0, 0.45)):
-                x, z = xc + (r + dr)*math.cos(a), zc + (r + dr)*math.sin(a)
-                y = side_y(bvh, x, z); ys[dr] = y if y is not None and abs(y + HBM(xc)) < 2.5 else ys.get(dr, -HBM(xc))
-                sec.append((x, ys[dr] - 0.35 + dy if dy < 0 else ys[dr] + dy, z))
-            secs.append(sec)
-        sweep('arch_lip_' + tag, secs, mats['body'], coll)
-
-
-def wheels(coll, mats):
-    for tag, x, tr in (('F', AXF, TRACK_F), ('R', AXR, TRACK_R)):
-        yc = -tr/2
-        me = tyre_mesh('tyre_' + tag)
-        for v in me.vertices:
-            v.co.x += x; v.co.y += yc; v.co.z = max(v.co.z + WZ, 0.0)
-        ob = add_obj('tyre_' + tag, me, mats['tyre'], coll); mirror_mod(ob, merge=False)
-        sm = ob.modifiers.new('Smooth', 'WEIGHTED_NORMAL')
-        me = disc_mesh('disc_' + tag)
-        for v in me.vertices:
-            v.co.x += x; v.co.y += yc - P['disc_y']; v.co.z += WZ
-        ob = add_obj('disc_' + tag, me, mats['disc'], coll); mirror_mod(ob, merge=False)
-        s = ob.modifiers.new('Solidify', 'SOLIDIFY'); s.thickness = 0.5; s.offset = 1.0
-        n = 48; ca = [(math.cos(2*math.pi*k/n), math.sin(2*math.pi*k/n)) for k in range(n + 1)]
-        sweep('rim_' + tag, [[(x + rr*c, yc + yy, WZ + rr*sn) for rr, yy in
-                              ((6.45, -3.05), (7.1, -3.2), (7.1, -P['disc_y'] + 0.2), (6.45, -P['disc_y'] + 0.2))]
-                             for c, sn in ca], mats['disc'], coll)        # silver rim lip, disc recessed behind it
-        bm = bmesh.new()
-        for yy in (yc - 1.35, yc - 1.05):
-            ring = [bm.verts.new((x + 6.9*math.cos(2*math.pi*k/n), yy, WZ + 6.9*math.sin(2*math.pi*k/n)))
-                    for k in range(n)]
-            bm.faces.new(ring)
-        me = bpy.data.meshes.new('wheel_back_' + tag); bm.to_mesh(me); bm.free()
-        mirror_mod(add_obj('wheel_back_' + tag, me, mats['tub'], coll), merge=False)
-
-
-def box(name, lo, hi, mat, coll, bevel=0.0, mirror=True):
-    bm = bmesh.new(); bmesh.ops.create_cube(bm, size=1.0)
-    for v in bm.verts:
-        v.co = Vector([(a + b)/2 + c*(b - a) for a, b, c in zip(lo, hi, v.co)])
-    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free(); ob = add_obj(name, me, mat, coll)
-    if bevel:
-        bv = ob.modifiers.new('Bevel', 'BEVEL'); bv.width = bevel; bv.segments = 3
-    if mirror:
-        mirror_mod(ob, merge=False)
-    return ob
-
-
-def tail(bvh, coll, mats):
-    """Tail band (photo-rear-right, back-projected onto the shell): dark full-width band z 20..27.9, outer lamps
-    divided red / smoked / red wrapping the corner, red strips running inward to a recessed plate pocket."""
-    dark, red, smoke = mats['grille'], mats['tail'], mats['smoke']
-    wrap = [(73.0, -18.0), (72.2, -21.0), (71.0, -23.6), (69.0, -25.4), (66.4, -26.2)]
-    zp0, zp1, yp = 22.4, 27.6, 9.7
-    patch('tail_band', bvh, [(73.0, -yp)] + wrap, 20.0, 27.9, 22, 6, 0.04, 0.3, dark, coll)
-    patch('tail_band_lo', bvh, [(73.0, 0.0), (73.0, -yp)], 20.0, zp0, 8, 2, 0.04, 0.3, dark, coll)
-    patch('tail_band_hi', bvh, [(73.0, 0.0), (73.0, -yp)], zp1, 27.9, 8, 1, 0.04, 0.3, dark, coll)
-    for nm, z0, z1, m in (('top', 25.9, 27.7, red), ('mid', 23.1, 25.9, smoke), ('low', 20.3, 23.1, red)):
-        patch('tail_lamp_' + nm, bvh, wrap, z0 + 0.08, z1 - 0.08, 16, 2, 0.14, 0.3, m, coll)
-    for nm, z0, z1 in (('top', 26.0, 27.6), ('low', 20.7, 22.7)):
-        patch('tail_strip_' + nm, bvh, [(73.0, -10.5), (73.0, -17.6)], z0, z1, 8, 1, 0.12, 0.3, red, coll)
-    patch('plate_pocket', bvh, [(73.0, 0.0), (73.0, -yp + 0.05)], zp0 + 0.05, zp1 - 0.05, 8, 2, -0.66, 0.15, dark, coll)
-    patch('plate_rear', bvh, [(73.0, 0.0), (73.0, -8.6)], 23.0, 27.0, 8, 2, -0.4, 0.15, mats['lamp'], coll)
-    return box('cut_plate', (71.9, -yp, zp0), (78.0, yp, zp1), mats['grille'], coll, mirror=False)
-
-
-def cutter(ob, cuts):
-    for c in ob.users_collection:
-        c.objects.unlink(ob)
-    cuts.objects.link(ob); ob.display_type = 'WIRE'; ob.hide_render = True
-    return ob
-
-
-def face(bvh, coll, cuts, mats):
-    """Front from photo-front traces back-projected onto the shell: headlamps with rounded inner ends, separate
-    wraparound indicators, recessed grille with two slats, plate, fog lamps and intake recessed in the bumper,
-    chrome bumper strip and a dark lower lip."""
-    lamp, dark, tub = mats['lamp'], mats['grille'], mats['tub']
-    hl = [(-72.3, -9.8), (-72.25, -10.3), (-72.1, -11.2), (-71.9, -12.6), (-71.6, -14.5), (-71.2, -17.5), (-70.7, -20.9)]
-    unit = hl + [(-70.0, -22.4), (-68.6, -24.4), (-66.6, -25.5), (-64.4, -25.9)]
-    patch('lamp_frame', bvh, unit, [17.9, 17.7, 17.6, 17.5, 17.5, 17.4, 17.3, 17.3, 17.3, 17.5, 17.9],
-          [20.6, 21.0, 21.3, 21.5, 21.8, 21.9, 21.9, 21.8, 21.4, 20.5, 19.4], 30, 6, 0.03, 0.3, dark, coll)
-    patch('headlamp', bvh, hl, [18.1, 17.85, 17.75, 17.7, 17.65, 17.6, 17.55],
-          [20.5, 20.9, 21.15, 21.35, 21.6, 21.7, 21.7], 24, 6, 0.1, 0.3, lamp, coll)
-    patch('indicator', bvh, unit[7:], [17.6, 17.6, 17.8, 18.2], [21.65, 21.25, 20.4, 19.2], 10, 4, 0.1, 0.3,
-          mats['ind'], coll)
-    cutter(patch('cut_grille', bvh, [(-72.4, 9.3), (-72.4, -9.3)], 17.1, 20.0, 8, 3, -0.8, 1.6, tub, coll,
-                 mirror=False), cuts)
-    patch('grille_floor', bvh, [(-72.4, 9.4), (-72.4, -9.4)], 17.0, 20.2, 8, 3, -0.74, 0.1, tub, coll, mirror=False)
-    for z0 in (17.9, 18.9):
-        patch('grille_slat', bvh, [(-72.4, 9.3), (-72.4, -9.3)], z0, z0 + 0.4, 8, 1, -0.55, 0.3, mats['trim'], coll,
-              mirror=False)
-    cutter(patch('cut_fog', bvh, [(-74.3, -13.5), (-73.8, -19.5)], 10.2, 12.0, 6, 2, -0.6, 3.0, tub, coll), cuts)
-    patch('foglamp', bvh, [(-74.3, -13.6), (-73.8, -19.4)], 10.3, 11.9, 6, 2, -0.5, 0.15, lamp, coll)
-    cutter(patch('cut_intake', bvh, [(-74.8, 12.0), (-74.8, -12.0)], 9.1, 10.6, 10, 2, -0.6, 3.0, tub, coll,
-                 mirror=False), cuts)
-    patch('intake_floor', bvh, [(-74.8, 12.1), (-74.8, -12.1)], 9.0, 10.7, 10, 2, -0.55, 0.1, tub, coll, mirror=False)
-    patch('plate_front', bvh, [(-74.8, 8.6), (-74.8, -8.6)], 11.7, 15.1, 8, 2, 0.12, 0.2, mats['plate'], coll,
-          mirror=False)
-    wrapf = [(-74.6, 0.0), (-74.4, -16.0), (-73.4, -21.0), (-71.2, -24.6), (-68.0, -26.6), (-62.5, -27.3)]
-    # black lower spoiler (separate part): photo-side outline steps back under the bumper face to x -71.3 (y 0) /
-    # -68.4 (y -25) and runs back to the arch with its bottom at z 5.5 to 6
-    lip = [(-71.3, 0.0, 6.0), (-71.0, -8.0, 5.95), (-70.4, -14.0, 5.9), (-69.5, -19.0, 5.8), (-68.6, -23.0, 5.7),
-           (-67.4, -25.6, 5.6), (-64.5, -26.6, 5.55), (-61.0, -26.9, 5.6)]
-    L = resample(np.array(lip), 0.6); secs = []
-    for k, (x, y, zb) in enumerate(L):
-        t = L[min(k + 1, len(L) - 1), :2] - L[max(k - 1, 0), :2]; t /= np.linalg.norm(t); nx, ny = t[1], -t[0]
-        if nx > 0 and abs(ny) < abs(nx):
-            nx, ny = -nx, -ny
-        if nx*x + ny*y < 0:
-            nx, ny = -nx, -ny
-        secs.append([(x + nx*a, y + ny*a, z) for a, z in ((0.0, zb), (0.0, 8.6), (-1.6, 8.6), (-1.6, zb))])
-    secs = secs[::-1] + [[(x, -y, z) for x, y, z in sec] for sec in secs[1:]]
-    sweep('spoiler_front', secs, dark, coll, mirror=False)
-    # chrome strip only outboard of the plate (photo-front), top at plate-top height rising to the corners
-    patch('strip_front', bvh, [(-74.6, -9.4)] + wrapf[1:-1] + [(-59.3, -27.6)], [15.0, 15.3, 15.4, 15.5, 15.4, 14.9],
-          [15.75, 16.05, 16.15, 16.25, 16.15, 15.65], 26, 2, 0.05, 0.4, mats['chrome'], coll)
-
-
-def resample(pts, step):
-    pts = np.array(pts, float); seg = np.r_[0, np.cumsum(np.linalg.norm(np.diff(pts, axis=0), axis=1))]
-    t = np.linspace(0, seg[-1], max(2, int(seg[-1]/step) + 1))
-    return np.c_[[np.interp(t, seg, pts[:, k]) for k in range(pts.shape[1])]].T
-
-
-def side_rib(name, bvh, xz, w, d_out, d_in, mat, coll, yfun=None, push=0.0, centre=None):
-    """Tube along a side path (x, z), w wide in the side plane, from d_out outside to d_in inside the body side
-    (horizontal ray), or around the plane yfun(x, z) where the side is open (windows). push moves the path away
-    from a centre point (x, z) in the side plane (to sit on the frame round an opening)."""
-    Q = resample(xz, 0.5); rows = []
-    for k, (x, z) in enumerate(Q):
-        t = Q[min(k + 1, len(Q) - 1)] - Q[max(k - 1, 0)]; t /= np.linalg.norm(t); nx, nz = -t[1], t[0]
-        if centre is not None:
-            if (x - centre[0])*nx + (z - centre[1])*nz < 0:
-                nx, nz = -nx, -nz
-            x, z = x + push*nx, z + push*nz
-        rows.append([x, z, nx, nz, yfun(x, z) if yfun else side_y(bvh, x, z)])
-    ok = [r[4] for r in rows if r[4] is not None]; prev = ok[0]; secs = []
-    for x, z, nx, nz, y in rows:
-        y = prev if y is None else y; prev = y
-        secs.append([(x + a*nx*w/2, y + d, z + a*nz*w/2) for a, d in ((-1, -d_out), (1, -d_out), (1, d_in), (-1, d_in))])
-    return sweep(name, secs, mat, coll)
-
-
-def top_shuts(bvh, coll, cuts, mats):
-    """Bonnet and boot lid shut lines along the wing / quarter tops (S1 bonnet_edge and boot_deck_edge, smoothed):
-    dark 0.4 mm inlay lines laid with vertical rays. Cut as Booleans they empty the mesh (the shell self-overlaps
-    under these creases), so they stay inlays until the panels are split."""
-    for name, path in (('bonnet', [(-69.9, -21.3), (-64.0, -23.5), (-58.0, -24.2), (-48.0, -24.0), (-33.6, -24.0)]),
-                       ('boot', [(48.6, -24.4), (54.0, -24.5), (60.0, -24.2), (66.0, -23.4), (69.8, -22.0)])):
-        Q = resample(np.array(path)[:, :2], 0.5); secs = []
-        for k, (x, y) in enumerate(Q):
-            t = Q[min(k + 1, len(Q) - 1)] - Q[max(k - 1, 0)]; t /= np.linalg.norm(t); nx, ny = -t[1], t[0]
-            hit = bvh.ray_cast(Vector((x, y, 70.0)), Vector((0, 0, -1)))[0]; z = hit.z if hit else secs[-1][0][2] + 1.0
-            secs.append([(x + a*nx*0.2, y + a*ny*0.2, z + d) for a, d in ((-1, 0.04), (1, 0.04), (1, -0.4), (-1, -0.4))])
-        sweep('shut_' + name, secs, mats['grille'], coll)
-
-
-def flank(bvh, coll, cuts, mats):
-    """Side detail measured on photo-side: chrome window surround on the DLO, black B-pillar (x 1.5..5.7) and
-    rear-door divider with the fixed quarter-light, door shut grooves (cut 0.5 mm into the shell), handles and
-    the side repeater."""
-    D = poly('dlo')
-    zb = lambda x: float(np.interp(x, [-29.6, 4.0, 26.0, 39.2], [27.7, 28.7, 29.7, 33.3]))
-    ybelt = lambda x: float(np.interp(x, [-29.6, 4.0, 26.0, 39.2], [-25.9, -24.6, -24.5, -22.9]))
-    ytop = -18.0; ztop = 42.6
-    yplane = lambda x, z: ybelt(x) + (ytop - ybelt(x))*float(np.clip((z - zb(x))/(ztop - zb(x)), 0, 1))
-    cen = (D[:, 0].mean(), D[:, 2].mean())
-    frame = lambda x, z: min(side_y(bvh, x, z) or 0.0, yplane(x, z) - 0.3)
-    side_rib('dlo_chrome', bvh, D[:, [0, 2]], 0.6, 0.3, 0.2, mats['chrome'], coll, yfun=frame, push=0.35, centre=cen)
-    side_rib('b_pillar', bvh, [(3.6, zb(3.6) - 0.2), (3.6, 42.8)], 4.2, 0.2, 0.6, mats['trim'], coll, yfun=yplane)
-    side_rib('divider', bvh, [(23.6, 42.6), (28.6, zb(28.6))], 1.2, 0.2, 0.6, mats['trim'], coll, yfun=yplane)
-    for k, x in (('f', 1.4), ('r', 5.8)):
-        side_rib('b_chrome_' + k, bvh, [(x, zb(x)), (x, 42.6)], 0.4, 0.3, 0.1, mats['chrome'], coll, yfun=yplane)
-    shuts = dict(front=[(-32.1, 28.6), (-32.1, 9.6)], mid=[(3.2, 28.9), (3.2, 18.1), (3.5, 9.6)],
-                 rear=[(34.6, 30.4), (35.6, 28.1), (35.9, 26.6), (35.8, 23.6), (35.8, 21.6), (34.7, 20.7),
-                       (31.8, 20.1), (29.8, 18.5), (28.1, 16.0), (27.4, 14.8), (27.3, 9.6)])   # the door bottoms sit on the sill crease (a groove there empties the Boolean)
-    for k, path in shuts.items():
-        cutter(side_rib('cut_shut_' + k, bvh, path, 0.4, 1.0, 0.5, mats['tub'], coll), cuts)
-    for k, (x0, x1, z0, z1) in dict(front=(-5.3, -1.0, 23.3, 25.0), rear=(27.3, 31.5, 24.1, 25.8)).items():
-        patch('handle_' + k, bvh, [(x0, -28.0), (x1, -28.0)], z0, z1, 4, 2, 0.05, 0.35, mats['grille'], coll)
-    patch('repeater', bvh, [(-39.6, -28.0), (-38.2, -28.0)], 20.6, 21.5, 2, 1, 0.05, 0.25, mats['rep'], coll)
-
-
-def mirror_head(coll, mats):
-    """Door mirror from photo-side (head x -28.3..-20.0, z 28.4..32.6, top rising rearward, rounded nose) and
-    photo-front (head out to about y -32.4); the root sits on the sail at the A-pillar foot."""
-    prof = [(-28.3, 29.6), (-27.9, 28.7), (-27.0, 28.4), (-21.0, 28.4), (-20.1, 28.8), (-20.0, 31.0), (-20.4, 32.3),
-            (-21.4, 32.6), (-25.0, 32.2), (-27.3, 31.3), (-28.1, 30.5)]
-    secs = []
-    for y, sc, ax, az in ((-25.6, 0.45, -28.3, 29.6), (-26.8, 0.8, -28.3, 29.6), (-28.0, 1.0, 0, 0), (-31.2, 1.0, 0, 0),
-                          (-32.4, 0.8, -24.2, 30.5)):
-        secs.append([(ax + (x - ax)*sc if sc != 1 else x, y, az + (z - az)*sc if sc != 1 else z) for x, z in prof])
-    sweep('mirror', secs, mats['body'], coll)
-    glass = [[(-20.15, y, z) for y, z in sec] for sec in ([(-28.4, 28.9), (-28.4, 32.1), (-31.0, 32.1), (-31.0, 28.9)],
-                                                         [(-28.4, 28.9), (-28.4, 32.1), (-31.0, 32.1), (-31.0, 28.9)])]
-    glass[1] = [(-19.95, y, z) for _, y, z in glass[1]]
-    sweep('mirror_glass', glass, mats['grille'], coll)
-
-
-def wipers(bvh, coll, mats):
-    """Two black wiper arms parked along the windscreen base (photo-front: blades from the centre to near each
-    A-pillar), resting on the lower screen frame."""
-    def edge(y):
-        prev = None
-        for x in np.arange(-37.0, -24.0, 0.1):
-            h = bvh.ray_cast(Vector((x, y, 70.0)), Vector((0, 0, -1)))[0]
-            if h is None or (prev is not None and h.z < prev[1] - 2.0):
-                return prev
-            prev = (x, h.z)
-        return prev
-    for name, y0, y1 in (('wiper_l', -2.0, -21.0), ('wiper_r', 16.0, -1.0)):
-        secs = []
-        for y in np.linspace(y0, y1, 12):
-            x, z = edge(y); x, z = x + 0.7, z + 0.15
-            secs.append([(x - 0.3, y, z), (x + 0.3, y, z + 0.25), (x + 0.3, y, z + 0.65), (x - 0.3, y, z + 0.4)])
-        sweep(name, secs, mats['grille'], coll, mirror=False)
-
-
-def blockouts(body, coll, cuts, mats):
-    bvh = surface(body)
-    lamp, dark = mats['lamp'], mats['grille']
-    face(bvh, coll, cuts, mats)
-    flank(bvh, coll, cuts, mats)
-    wipers(bvh, coll, mats)
-    # rubbing strips: doors and rear bumper (photo-side traces)
-    patch('strip_side', bvh, [(-38.9, -28.0), (27.8, -28.0)], [14.6, 15.2], [15.7, 16.3], 30, 2, 0.05, 0.45,
-          dark, coll)
-    patch('strip_rear', bvh, [(49.3, -27.6), (69.0, -27.2), (72.5, -24.0), (74.5, -18.0), (74.5, 0.0)],
-          [16.0, 16.4, 16.5, 16.5, 16.5], [17.1, 17.4, 17.5, 17.5, 17.5], 26, 2, 0.05, 0.45, dark, coll)
-    patch('strip_side_chrome', bvh, [(-38.9, -28.0), (27.8, -28.0)], [15.4, 16.0], [15.75, 16.35], 30, 1, 0.5, 0.08,
-          mats['chrome'], coll)
-    patch('strip_rear_chrome', bvh, [(49.3, -27.6), (69.0, -27.2), (72.5, -24.0), (74.5, -18.0), (74.5, 0.0)],
-          [16.75, 17.05, 17.15, 17.15, 17.15], [17.1, 17.4, 17.5, 17.5, 17.5], 26, 1, 0.5, 0.08, mats['chrome'], coll)
-    top_shuts(bvh, coll, cuts, mats)
-    cutter(tail(bvh, coll, mats), cuts)
-    arches(bvh, coll, mats)
-    # boot spoiler (trim sheet): photo-rear-left shows a soft kick-up formed in the lid edge, not a wedge; it fades
-    # out round the lid corners
-    secs = []
-    for k in range(15):
-        yy = -22.0*k/14; xe = lin(-yy, BLE[:, 0], BLE[:, 1]) - 0.3
-        h = 0.55*float(np.clip((22.0 + yy)/6.0, 0.15, 1.0))
-        zs = bvh.ray_cast(Vector((xe - 1.2, yy, 60.0)), Vector((0, 0, -1)))[0].z
-        secs.append([(xe - 3.0, yy, zs - 0.3), (xe - 0.1, yy, zs - 0.3), (xe, yy, zs + h*0.8), (xe - 0.6, yy, zs + h),
-                     (xe - 1.6, yy, zs + h*0.6)])
-    secs = secs[::-1]
-    sweep('spoiler', secs, mats['body'], coll)
-    mirror_head(coll, mats)
-    bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=1.0, depth=7.0, location=(69.8, -16.0, 8.4),
-                                        rotation=(0, math.pi/2, 0))
-    e = bpy.context.active_object; e.name = 'exhaust'
-    for c in e.users_collection:
-        c.objects.unlink(e)
-    coll.objects.link(e); e.data.materials.append(mats['exhaust'])
 
 
 # ------------------------------------------------------------------ main
@@ -859,14 +492,15 @@ def main():
     body, tub = obs['body'], obs['tub']
     tub.modifiers['Subsurf'].levels = 1
     cuts = bpy.data.collections.new('Cutters'); sc.collection.children.link(cuts)
-    blockouts(body, coll, cuts, mats)
+    sys.path.insert(0, HERE); import trim
+    trim.blockouts(body, coll, cuts, mats)
     so = body.modifiers.new('Solidify', 'SOLIDIFY'); so.thickness = P['shell_t']; so.offset = -1.0
     so.use_even_offset = False; so.use_rim = True; so.use_quality_normals = False   # even offset spikes at rims
     for c in cuts.objects:   # one Boolean per cutter: the collection operand leaves non-manifold edges
         bo = body.modifiers.new('Recess_' + c.name[4:], 'BOOLEAN'); bo.operation = 'DIFFERENCE'
         bo.solver = 'EXACT'; bo.object = c
     sy = mirror_mod(body); sy.name = 'Symmetry'; sy.use_bisect_axis[1] = True   # exact symmetry after solidify
-    wheels(coll, mats)
+    trim.wheels(coll, mats)
     sc['iteration'] = nn
     sc.render.engine = 'BLENDER_WORKBENCH'
     path = os.path.join(out, f'antares-{nn}.blend')
