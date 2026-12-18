@@ -36,7 +36,7 @@ P = dict(
     ws_base_dy=0.5, ws_base_dz=0.6, ws_top_drop=1.0, rs_y=19.5, rs_z_base=33.2, rail_dz=0.8, rail_dy=1.0, ws_bow=1.3, rs_bow=1.1,
     camber_pow=2.2, cap_p=(4.5, 2.5), cap_s=[1.0, 0.93, 0.8, 0.6, 0.4, 0.2, 0.0], cap_f=[0.3, 0.56, 0.78],
     under_in=2.5, under_end=0.6, lip_drop=0.0, corner_in=0.8, shell_t=1.0, tub_in=1.6,
-    disc_y=2.0, crease=dict(bonnet=0.55, shoulder=0.7, edge=0.9, front=1.0, bumper=0.85, sill=0.5, hole=1.0),
+    disc_y=2.0, crease=dict(bonnet=0.55, shoulder=0.9, edge=0.9, front=1.0, bumper=0.85, sill=0.5, hole=1.0),
     fit_iters=6, corner_deg=40.0,
 )
 if os.environ.get('SHELL_P'):                  # experiment overrides, e.g. SHELL_P='{"fit_iters": 0}'
@@ -657,10 +657,62 @@ def face(bvh, coll, cuts, mats):
           [15.3, 15.3, 15.4, 15.5, 15.5, 15.0], 26, 2, 0.05, 0.4, mats['chrome'], coll)
 
 
+def resample(pts, step):
+    pts = np.array(pts, float); seg = np.r_[0, np.cumsum(np.linalg.norm(np.diff(pts, axis=0), axis=1))]
+    t = np.linspace(0, seg[-1], max(2, int(seg[-1]/step) + 1))
+    return np.c_[[np.interp(t, seg, pts[:, k]) for k in range(pts.shape[1])]].T
+
+
+def side_rib(name, bvh, xz, w, d_out, d_in, mat, coll, yfun=None, push=0.0, centre=None):
+    """Tube along a side path (x, z), w wide in the side plane, from d_out outside to d_in inside the body side
+    (horizontal ray), or around the plane yfun(x, z) where the side is open (windows). push moves the path away
+    from a centre point (x, z) in the side plane (to sit on the frame round an opening)."""
+    Q = resample(xz, 0.5); rows = []
+    for k, (x, z) in enumerate(Q):
+        t = Q[min(k + 1, len(Q) - 1)] - Q[max(k - 1, 0)]; t /= np.linalg.norm(t); nx, nz = -t[1], t[0]
+        if centre is not None:
+            if (x - centre[0])*nx + (z - centre[1])*nz < 0:
+                nx, nz = -nx, -nz
+            x, z = x + push*nx, z + push*nz
+        rows.append([x, z, nx, nz, yfun(x, z) if yfun else side_y(bvh, x, z)])
+    ok = [r[4] for r in rows if r[4] is not None]; prev = ok[0]; secs = []
+    for x, z, nx, nz, y in rows:
+        y = prev if y is None else y; prev = y
+        secs.append([(x + a*nx*w/2, y + d, z + a*nz*w/2) for a, d in ((-1, -d_out), (1, -d_out), (1, d_in), (-1, d_in))])
+    return sweep(name, secs, mat, coll)
+
+
+def flank(bvh, coll, cuts, mats):
+    """Side detail measured on photo-side: chrome window surround on the DLO, black B-pillar (x 1.5..5.7) and
+    rear-door divider with the fixed quarter-light, door shut grooves (cut 0.5 mm into the shell), handles and
+    the side repeater."""
+    D = poly('dlo')
+    zb = lambda x: float(np.interp(x, [-29.6, 4.0, 26.0, 39.2], [27.7, 28.7, 29.7, 33.3]))
+    ybelt = lambda x: float(np.interp(x, [-29.6, 4.0, 26.0, 39.2], [-25.9, -24.6, -24.5, -22.9]))
+    ytop = -18.0; ztop = 42.6
+    yplane = lambda x, z: ybelt(x) + (ytop - ybelt(x))*float(np.clip((z - zb(x))/(ztop - zb(x)), 0, 1))
+    cen = (D[:, 0].mean(), D[:, 2].mean())
+    frame = lambda x, z: min(side_y(bvh, x, z) or 0.0, yplane(x, z) - 0.3)
+    side_rib('dlo_chrome', bvh, D[:, [0, 2]], 0.6, 0.3, 0.2, mats['chrome'], coll, yfun=frame, push=0.35, centre=cen)
+    side_rib('b_pillar', bvh, [(3.6, zb(3.6) - 0.2), (3.6, 42.8)], 4.2, 0.2, 0.6, mats['trim'], coll, yfun=yplane)
+    side_rib('divider', bvh, [(23.6, 42.6), (28.6, zb(28.6))], 1.2, 0.2, 0.6, mats['trim'], coll, yfun=yplane)
+    for k, x in (('f', 1.4), ('r', 5.8)):
+        side_rib('b_chrome_' + k, bvh, [(x, zb(x)), (x, 42.6)], 0.4, 0.3, 0.1, mats['chrome'], coll, yfun=yplane)
+    shuts = dict(front=[(-32.1, 28.6), (-32.1, 9.6)], mid=[(3.2, 28.9), (3.2, 18.1), (3.5, 9.6)],
+                 rear=[(34.6, 30.4), (35.6, 28.1), (35.9, 26.6), (35.8, 23.6), (35.8, 21.6), (34.7, 20.7),
+                       (31.8, 20.1), (29.8, 18.5), (28.1, 16.0), (27.4, 14.8), (27.3, 9.6)])   # the door bottoms sit on the sill crease (a groove there empties the Boolean)
+    for k, path in shuts.items():
+        cutter(side_rib('cut_shut_' + k, bvh, path, 0.4, 1.0, 0.5, mats['tub'], coll), cuts)
+    for k, (x0, x1, z0, z1) in dict(front=(-5.3, -1.0, 23.3, 25.0), rear=(27.3, 31.5, 24.1, 25.8)).items():
+        patch('handle_' + k, bvh, [(x0, -28.0), (x1, -28.0)], z0, z1, 4, 2, 0.05, 0.35, mats['grille'], coll)
+    patch('repeater', bvh, [(-39.6, -28.0), (-38.2, -28.0)], 20.6, 21.5, 2, 1, 0.05, 0.25, mats['rep'], coll)
+
+
 def blockouts(body, coll, cuts, mats):
     bvh = surface(body)
     lamp, dark = mats['lamp'], mats['grille']
     face(bvh, coll, cuts, mats)
+    flank(bvh, coll, cuts, mats)
     # rubbing strips: doors and rear bumper (photo-side traces)
     patch('strip_side', bvh, [(-38.9, -28.0), (27.8, -28.0)], [14.6, 15.2], [15.7, 16.3], 30, 2, 0.05, 0.45,
           dark, coll)
@@ -699,7 +751,8 @@ def main():
                 lamp=material('clay_lamp', (0.82, 0.84, 0.86)), grille=material('clay_grille', (0.12, 0.12, 0.12)),
                 tail=material('clay_tail', (0.35, 0.14, 0.13)), smoke=material('clay_smoke', (0.16, 0.12, 0.12)),
                 ind=material('clay_ind', (0.9, 0.84, 0.72)), trim=material('clay_trim', (0.3, 0.3, 0.3)),
-                chrome=material('clay_chrome', (0.78, 0.78, 0.78)), plate=material('clay_plate', (0.92, 0.92, 0.9)), exhaust=material('clay_exhaust', (0.6, 0.6, 0.6)))
+                chrome=material('clay_chrome', (0.78, 0.78, 0.78)), plate=material('clay_plate', (0.92, 0.92, 0.9)),
+                rep=material('clay_rep', (0.9, 0.45, 0.1)), exhaust=material('clay_exhaust', (0.6, 0.6, 0.6)))
     verts, faces, idx = build_targets()
     obs = {}
     tub_v = verts.copy(); ti = P['tub_in']        # tub: the same cage moved inward/down (no window holes)
