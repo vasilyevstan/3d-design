@@ -129,8 +129,9 @@ TAIL = np.vstack([[(70.0, 0.0, 9.3), (73.4, 0.0, 9.8), (74.6, 0.0, 10.5)], TAIL[
 BFE = np.array([(0, -71.7, 20.3), (3.5, -71.6, 20.3), (7.5, -70.3, 20.6), (11.5, -68.6, 21.6),
                 (15.5, -67.6, 22.4), (19.0, -66.9, 22.6), (21.5, -66.5, 22.8)])   # bonnet front edge (y, x, z), set
 # back at the corners to the photo-side silhouette envelope (raked lamp faces)
-BLE = np.array([(0, 72.3, 31.0), (8.7, 71.8, 31.0), (14.2, 70.9, 31.0), (19.0, 70.1, 31.1),
-                (22.0, 69.5, 31.2)])        # boot lid rear edge (y, x, z): crisp corner z ~31.3 (photo-side crop)
+BLE = np.array([(0, 72.3, 29.8), (8.7, 71.8, 29.8), (14.2, 70.9, 29.8), (19.0, 70.1, 29.9),
+                (22.0, 69.5, 30.0)])        # boot lid rear edge (y, x, z): photo-rear-right lid edge trace z 29.7-29.9;
+# the photo-side outline (back-projected at y 0..-25) puts the deck top incl. the kick-up at z 30.4 by x 71.3
 _CD = _smooth_span(lambda x: CROWN(x) if x <= 66.0 else CROWN(66.0) + (BLE[0, 2] - CROWN(66.0))*(x - 66.0)/(BLE[0, 1] - 66.0),
                   LM['rear_screen_base'], 72.0)      # deck runs flat to the lid corner, then a vertical lid face
 XWB, XWT, XAF = LM['windscreen_base'], LM['windscreen_top'], LM['A_pillar_foot']
