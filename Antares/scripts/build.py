@@ -119,6 +119,7 @@ C31_HEADER,C31_NOSE,C31_FIX=(int(os.environ.get("ANTARES_C31_"+k,"1")) for k in 
 C32_FLANK,C32_TAIL,C32_AFOOT=(int(os.environ.get("ANTARES_C32_"+k,d)) for k,d in (("FLANK","1"),("TAIL","1"),("AFOOT","0")))   # c32 region flags (spec-c32); 0 gives back 1126194. AFOOT defaults 0 (F: b3 gave 6 new H1 pairs, trim d2 0.133)
 C33_FACE,C33_VALUE,C33_CLEAN=(int(os.environ.get("ANTARES_C33_"+k,"1")) for k in ("FACE","VALUE","CLEAN"))   # c33 region flags (spec-c33); 0 gives back 0ed4167
 C33_LENSCUT,C33_CORNER=(int(os.environ.get("ANTARES_C33_"+k,"1")) for k in ("LENSCUT","CORNER"))   # c33 eye fixes: the lens line cut clean (no staircase); the lip33 drop fades out at the bonnet corner (no stub at the wing end)
+C34_LID,C34_TAIL,C34_CABIN=(int(os.environ.get("ANTARES_C34_"+k,"1")) for k in ("LID","TAIL","CABIN"))   # c34 region flags (spec-c34); 0 gives back 4b3f781
 C33_FLOOR=int(os.environ.get("ANTARES_C33_FLOOR","0"))   # c33 2.12 held (F3): the photo-rear-right u660 rays hit the floor's top and outboard face (x 61.7-66.9, |y| 14.7-17.6) through the cover scallop at |y| ~20, not its rear end, so the ruled polygon (and F1/F2) leave them; it also moved the S underside outline 0.46
 if C33_VALUE:   # c33 2.9/2.10 (display only; the filaments are unchanged): the body x0.60 linear (hue 148 held), the lens glassy
     for _m,_c,_r in ((MATS["green"],(.0034,.0111,.0070),None),(MATS["lens"],(.62,.66,.70),.06)):
@@ -2129,6 +2130,17 @@ if R1_ON: _r1_screen_check()
 wb=[WB(v) for v in seq(-1,1,33)]
 slab("Screen base",[[(x,b.y,b.z+.57*(x-b.x)-.45) for x in (-30.4,b.x+2.6)] for b in wb],
      [[(x,b.y,28.6) for x in (-30.4,b.x+2.6)] for b in wb],"fixed","black",.1)
+def u0_34(v): return .944+(.9836-.944)*ease5((abs(v)-.70)/.16)   # c34 M3: c31's outer taper, the start 0.024 u higher
+SEAL34=float(os.environ.get("ANTARES_C34_SEAL",".022"))   # visible seal 0.022 u (about 0.53 along the rake); ruled F1 .030
+def bisect34(f,a,b):   # f(a)>0>=f(b): the root
+    for _ in range(60):
+        m=(a+b)/2
+        if f(m)>0: a=m
+        else: b=m
+    return a
+if C34_LID:
+    for _v,_a,_b in ((0,.944,.966),(.70,.944,.966),(.78,.9638,.9858),(.86,.9836,1.)):
+        assert abs(u0_34(_v)-_a)<.0005 and abs(min(1.,u0_34(_v)+SEAL34)-_b)<.0005 or SEAL34!=.022,(_v,u0_34(_v))
 def screen_seal(name,surface,base_at_end):
     # Rubber perimeter only. A wider front scuttle supports the wipers without a solid panel across the opening.
     for label,u0,u1,v0,v1 in (
@@ -2137,6 +2149,15 @@ def screen_seal(name,surface,base_at_end):
         ("left edge",.045,.99 if C31_HEADER else .965,-SEAL_V,-.948),   # c31 N9: runs on to the tapered back edge's start (u .98 out here), no notch
         ("right edge",.045,.99 if C31_HEADER else .965,.948,SEAL_V),
     ):
+        if C34_LID and label=="back edge":   # c34 M3: the seal starts 0.024 u higher and stops SEAL34 later; a green header fills the rest
+            vs=seq(v0,v1,49)
+            shell(name+" "+label,[[surface(u0_34(v)+(min(1.,u0_34(v)+SEAL34)-u0_34(v))*k/3,v) for v in vs] for k in range(4)],1.0,(0,0,1))
+            vh=bisect34(lambda v: 1-(u0_34(v)+SEAL34)-.002,0.,.86)
+            vs=seq(-vh,vh,49)
+            shell("Roof front header",[[surface(u0_34(v)+SEAL34+(1-u0_34(v)-SEAL34)*k/3,v) for v in vs] for k in range(4)],1.0,(0,0,1),"fixed","green")
+            print("C34 M3 header: |v| <= %.4f, seal depth at v 0/.5/.8 %s finished"%(vh,[round((surface(min(1.,u0_34(v)+SEAL34),v)-surface(u0_34(v),v)).length*S_BAKE,3) for v in (0,.5,.8)]))
+            assert all((surface(min(1.,u0_34(v)+SEAL34),v)-surface(u0_34(v),v)).length*S_BAKE>=.45 for v in (0,.5,.8)), "c34 M3 seal under 0.45"
+            continue
         if C31_HEADER and label=="back edge":   # c31 N9: over its outer 4 mm the back edge tapers to 0.45 visible depth (u .92 -> .9836 over |v| .70-.86)
             u0v=lambda v: .92+.0636*ease5((abs(v)-.70)/.16)
             vs=seq(v0,v1,49)
@@ -2812,7 +2833,12 @@ prism("Parcel shelf",[(30.5,28.3),(45.9,28.3),(46.7,25.8),(48.3,25.8),(48.3,27.0
 for y0,y1 in ((-9.4,9.4),(14.6,21),(-21,-14.6)):
     prism("Parcel shelf rear",[(48.1,25.8),(49.1,25.8),(49.8,28.3),(51.6,28.3),(51.6,29.5),
                                (49.8,29.5),(48.75,27.0),(48.1,27.0)],y0,y1)
-prism("Boot floor",[(41.6,5.9),(49.2,8.35),(64.0,8.70),(68.3,9.60),(68.3,10.2),(41.6,10.2)] if C33_CLEAN and C33_FLOOR else [(41.6,5.9),(49.2,8.35),(70.6,8.95),(70.6,10.2),(41.6,10.2)],-17.3,17.3)   # c33 2.12: the rear edge behind the closers, 0.55 above the cover's bottom
+if C34_TAIL:   # c34 M5: the rear bottom tucks 0.30 above the cover's centre bottom; beyond the flutes (|y| 14) the rear end
+    # sweeps forward to x 64 at |y| 17.3, since there the cover's underside lifts to 10.6-11.5 and the floor's corners would show beneath it
+    _p5=[(41.6,5.9),(49.2,8.35),(64.0,8.75),(70.6,9.35),(70.6,10.2),(41.6,10.2)]; _p5o=[(41.6,5.9),(49.2,8.35),(62.0,8.73),(64.0,8.75),(64.0,10.2),(41.6,10.2)]
+    rings("Boot floor",[[(x,y,z) for x,z in p] for p,y in ((_p5o,-17.3),(_p5,-14.0),(_p5,14.0),(_p5o,17.3))],"fixed","black",.15)
+else: prism("Boot floor",
+      [(41.6,5.9),(49.2,8.35),(64.0,8.70),(68.3,9.60),(68.3,10.2),(41.6,10.2)] if C33_CLEAN and C33_FLOOR else [(41.6,5.9),(49.2,8.35),(70.6,8.95),(70.6,10.2),(41.6,10.2)],-17.3,17.3)   # c33 2.12: the rear edge behind the closers, 0.55 above the cover's bottom
 bx("Rear seat bulkhead",40.5,42,-17.4,17.4,4.6,28.5)
 prism("Tail panel inner",[(69.8,8.95),(71.5,8.95),(72.65,10.8),(73.3,RB_TOP-.05),(72.1,RB_TOP-.05),(71.35,11.0)],-16.3,16.3)
 # beyond |y| 16.3 the cover's underside lifts, so only the part of the panel above its lifted lower edge continues to the corners.
@@ -3974,8 +4000,16 @@ def c30_zb(x,y):   # design plan point -> (c29 bottom, new bottom, moulding foot
         if C31_FIX: w*=1-ease5((yf-21.6)/2.4)   # c31 FIX1: outboard of the pipe the edge returns to c27's z by |y| 24 (starting at 21.6, clear of the tail panel corner's tidy ray at 20.4) (no scallop at the corners)
         zt=ncurve(min(x*S_BAKE+X_BAKE,72.4),ZUS30)/S_BAKE
         zb=min(zb0+max(0.,zt-zb0)*w,zm-.45/S_BAKE)   # a 0.45 bead of cover stays under the moulding
-        _C30ZB[k]=(zb0,max(zb0,zb),zm)
+        zb=max(zb0,zb)
+        if CAP34[0]:   # c34 M4: the tail cap only ever lowers the bottom, never below c29's zb0
+            xf,ys=x*S_BAKE+X_BAKE,y*S_BAKE
+            zb=zb-(zb-max(zb0,min(zb,zcap34(ys)/S_BAKE)))*ease5((xf-67.6)/1.0)*(1-ease5((abs(ys)-23.2)/1.2))
+        _C30ZB[k]=(zb0,zb,zm)
     return _C30ZB[k]
+CAP34=[False]
+def zcap34(yf):   # finished: the pipe side arches to 11.32 over the pipe
+    if yf<0: return 10.40+.92*(1-ease5((abs(yf+19.7)-2.0)/1.0))
+    return 10.40
 def c30_map(x,y,z):
     zb0,zb,zm=c30_zb(x,y)
     return z if zb<=zb0+1e-9 or z>=zm else zb+(z-zb0)*(zm-zb)/(zm-zb0)
@@ -4076,8 +4110,8 @@ def c21_i3_dx(xf,zf):   # finished in, finished out: the ruled lower-cover field
 def c21_i3_cap(xf):   # identity below the knee, smooth (C1) and monotone above it, never past the limit
     k,L=C21_I3_CAP
     return xf if xf<=k else k+(L-k)*math.tanh((xf-k)/(L-k))
-if C21_I3:
-    _o=bpy.data.objects["Rear bumper cover"]; _me=_o.data
+def c21_i3_apply(_o):
+    _me=_o.data
     _n0=[p.normal.copy() for p in _me.polygons]; _dmax=0.; _ncap=0
     for v in _me.vertices:
         xf,zf=v.co.x*S_BAKE+X_BAKE,v.co.z*S_BAKE
@@ -4090,8 +4124,9 @@ if C21_I3:
         xs=[c21_i3_cap(x+c21_i3_dx(x,z)) for x in seq(60,75,301)]; assert all(b>=a for a,b in zip(xs,xs[1:])),("not monotone",z)
     for x in seq(60,75,31): assert c21_i3_dx(x,15.5)==0. and c21_i3_dx(x,C21_I3_ZLO)==0.
     _flip=sum(1 for p,n in zip(_me.polygons,_n0) if n.length>.5 and p.normal.dot(n)<=0); assert _flip==0,("face flips",_flip)
-    print("C21 I3 Rear bumper cover: max dx %.3f finished, %d vertices capped, max x %.4f finished, 0 face flips"%(
-        _dmax,_ncap,max(v.co.x for v in _me.vertices)*S_BAKE+X_BAKE))
+    print("C21 I3 %s: max dx %.3f finished, %d vertices capped, max x %.4f finished, 0 face flips"%(
+        _o.name,_dmax,_ncap,max(v.co.x for v in _me.vertices)*S_BAKE+X_BAKE))
+if C21_I3: c21_i3_apply(bpy.data.objects["Rear bumper cover"])
 # R3: a dark web 0.20 behind the cover's face closes the groove between the cover and the quarters (and the slot under the lid).
 end_at_arch(band("Rear groove web",[(58.6,27.8),(55.5,27.8),(53.15,27.65)],RB_TOP-.25,QF+.25,.6,c="black",C=(40,0),out=-.2-.196,inset=rinset,mirror=False))
 end_at_arch(band("Rear groove web",[(58.6,-27.8),(55.5,-27.8),(53.15,-27.65)],RB_TOP-.25,QF+.25,.6,c="black",C=(40,0),out=-.2-.196,inset=rinset,mirror=False))
@@ -4180,6 +4215,7 @@ def c30_tidy():
         print("c30 tidy: %s closer |y| %.2f-%.2f, top %.2f-%.2f finished"%(L,ys[0]*S_BAKE,ys[-1]*S_BAKE,min(tops)*S_BAKE,max(tops)*S_BAKE))
     return XA+.03/S_BAKE
 if C30_TIDY: PIPE_IN=c30_tidy()
+if C34_TAIL: PIPE_X-=1.00/S_BAKE; PIPE_IN-=1.00/S_BAKE   # c34 M6: the pipe rigidly 1.00 forward (finished), inlet with it
 P32_DX,P32_K=(.65/S_BAKE,.70/(2*PIPE_R*S_BAKE)) if C32_TAIL else (0.,0.)   # c32 2.11: the tip 0.65 further out at its centre, cut so its top stands +1.0 and its foot +0.3
 PIPE_X+=P32_DX
 def p32(rows):   # c32 2.11: every ring past the inlet leans about y (top aft), so the tube ends in a slanted cut
@@ -4193,6 +4229,22 @@ if C30_TAIL:   # c30 T8: the tip rolls over on a 0.45 lip (quarter round, r .22)
 else:
     rings("Tailpipe",pipe_rows([(PIPE_IN,PIPE_R),(PIPE_X-.25,PIPE_R),(PIPE_X,PIPE_R-.1),(PIPE_X,.7),(PIPE_X-.2,.5),(PIPE_X-1.1,.5),(PIPE_X-1.2,.3)],PIPE_Y,PIPE_Z),"fixed","silver",.04)   # the bore is .5, so the wall is 0.7
 rings("Tailpipe core",pipe_rows([(PIPE_X-1.25,.53),(PIPE_X-.6,.53)],PIPE_Y,PIPE_Z) if not P32_K else [[(x+P32_K*(z-PIPE_Z),y,z) for x,y,z in r] for r in pipe_rows([(PIPE_X-1.25,.53),(PIPE_X-.6,.53)],PIPE_Y,PIPE_Z)],"fixed","black")   # .03 into the wall, so their surfaces never share a plane
+if C34_TAIL:   # c34 M4: the capped cover is built last, so everything that read the c33 cover (inner corners, closers, cuts) is unchanged
+    CAP34[0]=True; _C30ZB.clear()
+    _t=r1_shift(rear_cover("c34 capped cover",RBf))
+    if C21_I3: c21_i3_apply(_t)
+    _c=bpy.data.objects["Rear bumper cover"]
+    _z0=min(v.co.z for v in _c.data.vertices)
+    _on=[c30_zb((_xf-X_BAKE)/S_BAKE,_yf/S_BAKE) for _xf in seq(60,75,31) for _yf in seq(-26,26,105)]
+    CAP34[0]=False; _C30ZB.clear()
+    _off=[c30_zb((_xf-X_BAKE)/S_BAKE,_yf/S_BAKE) for _xf in seq(60,75,31) for _yf in seq(-26,26,105)]
+    assert all(a[1]<=b[1]+1e-12 and a[1]>=a[0]-1e-12 for a,b in zip(_on,_off)), "c34 M4 cap out of [zb0, zb]"
+    assert 10.40+.92>=9.97+1.2*S_BAKE+.12, "c34 M4 arch under the pipe top + 0.12"
+    _bm=bmesh.new(); _bm.from_mesh(_t.data); _bm.to_mesh(_c.data); _bm.free(); _c.data.update()
+    for g in groups.values(): g[:]=[(o,c) for o,c in g if o!=_t]
+    _me=_t.data; bpy.data.objects.remove(_t,do_unlink=True); bpy.data.meshes.remove(_me)
+    CAP34[0]=False; _C30ZB.clear()
+    print("C34 M4 cover capped: lowest z %.3f -> %.3f finished, zcap at y -23/-21.7/-19.7/-17.7/-16.7/0/19.7 %s"%(_z0*S_BAKE,min(v.co.z for v in _c.data.vertices)*S_BAKE,[round(zcap34(y),2) for y in (-23,-21.7,-19.7,-17.7,-16.7,0,19.7)]))
 
 # ---------------------------------------------------------------- G. wheels, interior, engine bay
 # c5 (round 18, ruling-c5-final): the exterior study's wheels, built only with --shell-only; Phase B keeps the c4 wheel
@@ -4816,11 +4868,11 @@ def c31_move():
             for v in me.vertices:
                 w=M@v.co; xf,zf,a=w.x*S+X,w.z*S,abs(w.y)*S; zc=max(zf,30.8)
                 f=max(0.,min(1.,(a-yin(zc))/max(.5,yout(zc)-yin(zc))))
-                d=(dYi31(zf)+f*(dYo31(zf)-dYi31(zf)))*wfoot31(zf)*fade31(xf)
+                d=(dYi31(zf)+f*(dYo34(zf)-dYi31(zf)))*fade31(xf) if C34_LID else (dYi31(zf)+f*(dYo31(zf)-dYi31(zf)))*wfoot31(zf)*fade31(xf)
                 if d>0:
                     w.y-=math.copysign(d/S,w.y); v.co=Mi@w; dm=max(dm,d)
             me.update(); print("C31 N1 %s: max inboard move %.2f"%(o.name,dm))
-        dfoot=dYo31(30.8)*wfoot31(30.8)
+        dfoot=dYo34(30.8) if C34_LID else dYo31(30.8)*wfoot31(30.8)
         o=bpy.data.objects[f"{L} front belt trim"]; M=o.matrix_world; Mi=M.inverted(); dm=0.
         for v in o.data.vertices:   # its forward end follows the foot, faded out over 6 mm aft of x -24
             w=M@v.co; d=dfoot*(1-ease5((w.x*S+X+24.0)/6.0))
@@ -4831,6 +4883,7 @@ def c31_move():
             for v in o.data.vertices:
                 w=M@v.co; d=mir31_dy(w.x*S+X); w.y-=math.copysign(abs(d)/S,w.y); v.co=Mi@w
             o.data.update()
+        if C34_LID: continue   # c34: the arm is seated last, after the followers (c34_foot)
         tp=[]
         for n in ("front frame trim","front frame","A-pillar"):
             ob=bpy.data.objects[f"{L} {n}"]; tp+=[(ob.matrix_world@v.co)*S for v in ob.data.vertices]
@@ -4867,11 +4920,89 @@ def c32_foot():   # c32 2.13: the followers take the outer section's field dYo31
         c=[sum((q for q in bins[k]),Vector())/len(bins[k]) for k in sorted(bins)]
         ys=[abs(q.y) for q in c]; d2=[abs(ys[i+1]-2*ys[i]+ys[i-1]) for i in range(1,len(ys)-1)]; d1=[abs(b-a) for a,b in zip(ys,ys[1:])]
         print("C32 AFOOT %s trim sweep: %d bins z 28-40, max|d2| %.3f (limit 0.10), max step %.3f"%(L,len(c),max(d2) if d2 else -1,max(d1) if d1 else -1))
+def dYo34(z): return 2.21+.0835*(min(max(z,30.0),43.0)-35.45)   # c34 M1: the A-section outer field, least squares through the four F targets; the foot released (w = 1)
+def c34_foot():   # c34 M2: the followers take d = dYo34(zf) fade31(xf) g, no z ramp; then the arm is re-seated on the union
+    S,X=S_BAKE,X_BAKE
+    def mv(o,g):
+        M=o.matrix_world; Mi=M.inverted(); dm=0.
+        for v in o.data.vertices:
+            w=M@v.co; xf,zf,a=w.x*S+X,w.z*S,abs(w.y)*S
+            d=dYo34(zf)*fade31(xf)*g(xf,zf,a)
+            if d>1e-9: w.y-=math.copysign(d/S,w.y); v.co=Mi@w; dm=max(dm,d)
+        o.data.update(); print("C34 foot %s: max inboard move %.2f"%(o.name,dm))
+    def tree(o):
+        return BVHTree.FromPolygons([o.matrix_world@v.co for v in o.data.vertices],[p.vertices[:] for p in o.data.polygons])
+    # Screen base: the outer wedge moves whole; the ramp runs in over |y| 19.5-22.0 so no column (1.5 pitch) passes its inboard neighbour and the wiper seat (|y| < 19.47) stays
+    # (a 0.5 ramp at 21.97 folds the 1.5-pitch slab), and beside the dash's outer end the moved columns stop 0.10 outboard of it
+    o=bpy.data.objects["Screen base"]; A0=[abs((o.matrix_world@v.co).y)*S for v in o.data.vertices]; mv(o,lambda xf,zf,a: ease5((a-19.5)/2.5))
+    dp=[(bpy.data.objects["Dashboard and toe board"].matrix_world@v.co)*S for v in bpy.data.objects["Dashboard and toe board"].data.vertices]
+    dp=[p for p in dp if abs(p.y)>18.0 and 28.0<=p.z<=33.0]; dx0,dy1=min(p.x for p in dp)+X,max(abs(p.y) for p in dp)
+    M=o.matrix_world; Mi=M.inverted(); nc=0
+    for v,a0 in zip(o.data.vertices,A0):
+        w=M@v.co
+        if a0>18.0 and w.x*S+X>=dx0-.10 and abs(w.y)*S<dy1+.10: w.y=math.copysign((dy1+.10)/S,w.y); v.co=Mi@w; nc+=1
+    o.data.update(); print("C34 foot Screen base: %d vertices aft of x %.2f held 0.10 outboard of the dash end (|y| %.2f)"%(nc,dx0-.10,dy1))
+    # the seal's front edge runs out to |y| 23.96 under the released foot; it follows the Screen base ramp so its end stays under the pillar
+    mv(bpy.data.objects["Windscreen seal front edge"],lambda xf,zf,a: ease5((a-19.5)/2.5))
+    for L,side in (("L","left"),("R","right")):
+        o=bpy.data.objects[f"{L} cowl"]; am=max(abs((o.matrix_world@v.co).y) for v in o.data.vertices)*S
+        mv(o,lambda xf,zf,a,am=am: ease5((a-(am-C34_CW))/C34_CW))
+        mv(bpy.data.objects[f"{L} front door skin"],lambda xf,zf,a: (1-ease5((xf+31.2)/6.0))*ease5((zf-27.5)/1.5))
+        # the mirror: g = 1, scaled back (k, one factor for the three parts) only as far as it must to stay clear of the door skin and belt trim
+        ms=[bpy.data.objects[f"{L} {n}"] for n in ("mirror housing","mirror face","mirror arm")]
+        W0={o.name:[o.matrix_world@v.co for v in o.data.vertices] for o in ms}
+        c=sum(W0[ms[0].name],Vector())/len(W0[ms[0].name]); dc=dYo34(c.z*S)*fade31(c.x*S+X)   # rigid: one d at the housing's centre (per vertex, the z slope shears the face's ngons into zero-area triangles)
+        D0={o.name:[dc for w in W0[o.name]] for o in ms}
+        def put(k):
+            for o in ms:
+                Mi=o.matrix_world.inverted()
+                for v,w,d in zip(o.data.vertices,W0[o.name],D0[o.name]): v.co=Mi@Vector((w.x,w.y-math.copysign(k*d/S,w.y),w.z))
+                o.data.update()
+        fx=[tree(bpy.data.objects[f"{L} {n}"]) for n in ("front door skin","front belt trim")]
+        def hit(): return any(tree(o).overlap(t) for o in ms[:2] for t in fx)
+        k=1.; put(k)
+        if hit():
+            lo,hi=0.,1.
+            for _ in range(14):
+                k=(lo+hi)/2; put(k)
+                if hit(): hi=k
+                else: lo=k
+            k=lo; put(k)
+        print("C34 foot %s mirror: g 1 scaled by k %.3f (inboard move %.2f at the root)"%(L,k,k*max(D0[ms[0].name])))
+    for L,side in (("L","left"),("R","right")):
+        tp=[]
+        for n in ("front frame trim","front frame","A-pillar"):
+            ob=bpy.data.objects[f"{L} {n}"]; tp+=[(ob.matrix_world@v.co)*S for v in ob.data.vertices]
+        ob=bpy.data.objects[f"Windscreen side web {side}"]; tp+=[(ob.matrix_world@v.co)*S for v in ob.data.vertices]
+        o=bpy.data.objects[f"{L} mirror arm"]; M=o.matrix_world; Mi=M.inverted(); W_=[M@v.co for v in o.data.vertices]
+        ym=sum(abs(w.y) for w in W_)/len(W_); gaps=[]
+        x0,x1=min(w.x for w in W_)*S,max(w.x for w in W_)*S; z0,z1=min(w.z for w in W_)*S,max(w.z for w in W_)*S
+        near=[abs(p.y) for p in tp if x0-.7<=p.x<=x1+.7 and z0-.7<=p.z<=z1+.7]
+        if near:
+            t=max(near)+C34_ARM
+            for v,w in zip(o.data.vertices,W_):
+                if abs(w.y)<ym:
+                    gaps.append(abs(w.y)*S-max(near)); w.y=math.copysign(t/S,w.y); v.co=Mi@w
+            o.data.update()
+        o=bpy.data.objects[f"{L} A-foot trim sweep"]; P=[(o.matrix_world@v.co)*S for v in o.data.vertices]
+        bins={}
+        for p in P:
+            if 28.0<=p.z<=43.0: bins.setdefault(int(p.z/.5),[]).append(p)
+        c=[sum((q for q in bins[k]),Vector())/len(bins[k]) for k in sorted(bins)]
+        ys=[abs(q.y) for q in c]; d2=[abs(ys[i+1]-2*ys[i]+ys[i-1]) for i in range(1,len(ys)-1)]
+        print("C34 foot %s: trim max|d2| %.3f (limit .10), arm gap min %s -> %.2f"%(L,max(d2) if d2 else -1,"%.2f"%min(gaps) if gaps else "none",C34_ARM))
+C34_CW,C34_ARM=(4.0,.10) if int(os.environ.get("ANTARES_C34_F1","1")) else (3.0,.05)   # ruled F1: the cowl's g over 4 mm, the arm at +0.10
+if C34_LID:
+    _z=[i*.5 for i in range(56,87)]; _d=[dYo34(z) for z in _z]; _d2=max(abs(_d[i+1]-2*_d[i]+_d[i-1]) for i in range(1,len(_d)-1))
+    _r=[dYo34(z)-t for z,t in ((31.8,2.28),(33.8,1.69),(36.6,2.07),(39.6,2.80))]
+    print("C34 M1 dYo34 at 31.8/33.8/36.6/39.6: %s; residuals %s; max|d2| %.3f"%([round(dYo34(z),3) for z in (31.8,33.8,36.6,39.6)],[round(r,2) for r in _r],_d2))
+    assert all(abs(r)<=.40 for r in _r) and _d2<=.10 and fade31(-8)==0
 if C31_HEADER:
     assert abs(dYo31(30.8)-2.69)<.02 and abs(dYo31(39.6)-2.26)<.02 and abs(dYi31(32.5)-.65)<.02 and abs(dYi31(39.7)-1.64)<.02 and fade31(-8)==0
     print("C31 dY31 OK (fade 0 at x -8, foot held, weight z 33.4-38.4, %.2f); C31 mir31 F3 %.2f"%(C31_FOOT,mir31_dy(-20.45)))
     c31_move()
-    if C32_AFOOT: c32_foot()
+    if C34_LID: c34_foot()
+    elif C32_AFOOT: c32_foot()
 if os.environ.get("ANTARES_SELFCHECK"): print("SELFCHECK: in-build self-checks passed; stopping before the bake (nothing saved)"); sys.exit(0)
 T_BAKE=bake_scale()
 for job in SPLITS: cut_part(*job,T_BAKE)
@@ -5475,6 +5606,13 @@ if not show_interior:
     if C22_I2 or C23_I1:   # the ruled shown roster: 43 cabin forms in view, 11 small parts still hidden
         _sh=[o.name for o in SCENE.objects if o.type=="MESH" and o.name not in hid.objects and any(o.name.startswith(k) or o.name[2:].startswith(k) for k in INTERIOR)]
         assert len(_sh)==43 and len(hid.objects)==11, (len(_sh),len(hid.objects))
+        if C34_CABIN:   # c34 item 4 (display only; the print filament stays 02): the shown cabin matte, no satin highlights
+            CABIN=mat("02 • Graphite / cabin",(.023,.026,.03),.03,.95); CABIN.node_tree.nodes.get("Principled BSDF").inputs["Specular IOR Level"].default_value=.05
+            _n=0
+            for _o in (bpy.data.objects[n] for n in _sh):
+                for _i,_m in enumerate(_o.data.materials):
+                    if _m==MATS["black"]: _o.data.materials[_i]=CABIN; _n+=1
+            print("C34 cabin: %d of the %d shown cabin objects take the matte display (the silver ones keep 03)"%(_n,len(_sh)))
     for lc in bpy.context.view_layer.layer_collection.children:
         if lc.collection==hid: lc.exclude=True
 bpy.ops.object.select_all(action="DESELECT")

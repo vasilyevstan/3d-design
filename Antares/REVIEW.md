@@ -2054,3 +2054,30 @@ The bright parts keep their brightness, because the lens, strip and plate are as
 ![c32 (top) and c33 (bottom), the face](views/Closed-c33-face.png)
 
 The study is now `Exterior-study.blend` sha256 `f15b7acf4d1c1ceccb63a8e85a865ba8b258c69aa642dad2c10b5ac6792300a8`; `build.py` rebuilds it.
+
+## Step 49: round 18, candidate c34, the A-pillar foot, roof front and tail underside (likeness only)
+
+**Why.** These items come from the c33 catalogues: the "hat on stalks" cabin, the A-pillar band, the roof-front slab, and the clutter under the rear bumper.
+
+**What changed** (flags `C34_LID`, `C34_TAIL`, `C34_CABIN`; 32 objects in geometry, 39 cabin objects in material only):
+- **A-pillar foot:** released at last. One straight-line move field puts the foot's bright trim on the four photographed rows within 0.40 mm, with no height ramp, so the trim cannot jog. The cowl, screen base, door skin, belt trim, mirror and windscreen seal end all follow the same field, which removes the overlaps that blocked c32. The trim now runs straight down onto the mirror.
+- **Roof front:** the black slab under the roof's front edge is now body green, leaving a thin seal.
+- **Rear bumper:** its bottom edge is capped at z 10.40 and arches to 11.32 over the pipe. That closes the corner coves where the closers and boot floor showed, and the bumper reads as one deep band. The boot floor's outer rear corners are swept forward, and the pipe moves 1.0 mm forward, showing about 3.5 mm of chrome as photographed.
+- **Interior:** made matte rather than satin. It reads as calm silhouettes through the open windows.
+
+**Hard gates (all pass):**
+- manifold, with 0 zero-area triangles on rewritten objects;
+- nothing outside the write set changed, apart from the windscreen seal end that follows the screen base;
+- side outline p95 0.789 to 0.797 mm.
+
+**OPEN:**
+- the roof-front paint stops a little short of the photographed line;
+- a small shadowed tab under the near rear corner;
+- the lower window edge (0.55–0.6 mm high);
+- body width (+1.63 mm, one source only).
+
+![c33 (top) and c34 (bottom): the A-pillar and header](views/Closed-c34-apillar.png)
+
+![c33 (top) and c34 (bottom): under the rear bumper](views/Closed-c34-rear-bumper.png)
+
+The study is now `Exterior-study.blend` sha256 `852c6e5d4a90b44f816cd495c55998784540685c83163edf134e8bf7de46b83b`; `build.py` rebuilds it.
