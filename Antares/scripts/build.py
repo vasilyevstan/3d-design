@@ -117,6 +117,13 @@ C30_TAIL,C30_SAIL,C30_FIX=(int(os.environ.get("ANTARES_C30_"+k,"1")) for k in ("
 C30_TIDY=C30_TAIL and int(os.environ.get("ANTARES_C30_TIDY","1"))   # c30 owner fixes: dark lamp frames, short pipe stub, underbody closed
 C31_HEADER,C31_NOSE,C31_FIX=(int(os.environ.get("ANTARES_C31_"+k,"1")) for k in ("HEADER","NOSE","FIX"))   # c31 region flags (spec-c31); 0 gives back 30b9d32
 C32_FLANK,C32_TAIL,C32_AFOOT=(int(os.environ.get("ANTARES_C32_"+k,d)) for k,d in (("FLANK","1"),("TAIL","1"),("AFOOT","0")))   # c32 region flags (spec-c32); 0 gives back 1126194. AFOOT defaults 0 (F: b3 gave 6 new H1 pairs, trim d2 0.133)
+C33_FACE,C33_VALUE,C33_CLEAN=(int(os.environ.get("ANTARES_C33_"+k,"1")) for k in ("FACE","VALUE","CLEAN"))   # c33 region flags (spec-c33); 0 gives back 0ed4167
+C33_LENSCUT,C33_CORNER=(int(os.environ.get("ANTARES_C33_"+k,"1")) for k in ("LENSCUT","CORNER"))   # c33 eye fixes: the lens line cut clean (no staircase); the lip33 drop fades out at the bonnet corner (no stub at the wing end)
+C33_FLOOR=int(os.environ.get("ANTARES_C33_FLOOR","0"))   # c33 2.12 held (F3): the photo-rear-right u660 rays hit the floor's top and outboard face (x 61.7-66.9, |y| 14.7-17.6) through the cover scallop at |y| ~20, not its rear end, so the ruled polygon (and F1/F2) leave them; it also moved the S underside outline 0.46
+if C33_VALUE:   # c33 2.9/2.10 (display only; the filaments are unchanged): the body x0.60 linear (hue 148 held), the lens glassy
+    for _m,_c,_r in ((MATS["green"],(.0034,.0111,.0070),None),(MATS["lens"],(.62,.66,.70),.06)):
+        _m.diffuse_color=(*_c,1); _sp=_m.node_tree.nodes.get("Principled BSDF"); _sp.inputs["Base Color"].default_value=(*_c,1)
+        if _r is not None: _sp.inputs["Roughness"].default_value=_r; _sp.inputs["Coat Weight"].default_value=.5
 if C32_TAIL:   # c32 M5: the smoked middle tier reads grey and translucent (display only; the filament stays 02 graphite)
     SMOKE.diffuse_color=(SM32:=(.07,.07,.075,1)); _sp=SMOKE.node_tree.nodes.get("Principled BSDF")   # c32 eye fix: .16 read pale grey beside the photo's dark smoked tier
     _sp.inputs["Base Color"].default_value=SM32; _sp.inputs["Roughness"].default_value=.25
@@ -640,6 +647,7 @@ def _pchip28(K,x):
             t=(x-K[i][0])/h[i]; t2,t3=t*t,t*t*t
             return (2*t3-3*t2+1)*K[i][1]+(t3-2*t2+t)*h[i]*m[i]+(-2*t3+3*t2)*K[i+1][1]+(t3-t2)*h[i]*m[i+1]
 def strip31_dz(x,y):   # c31 N6: level (0) right across the face and round the wrap (the strip ends at x -61.4, ahead of the arch, inside the wing strip's z band)
+    if C33_FACE: return -.90*ease5((FIN*abs(y)-12)/12)/FIN   # c33 M3: c30's drop back on the c31 section (photo S u430 v1252, F u1800 v1598)
     return 0.0
 S29=[z/FIN for z in (16.30,15.95,15.40,14.45,.45)]   # c29 M7 (design): top, insert top, centre top, lip bottom; lip height
 def strip28_dz(x,y=None):
@@ -2491,7 +2499,10 @@ band("Tail shut web",[(rx(y),y) for y in seq(0,LS_FIXED,24)],RB_TOP-.6,LID_FOOT+
 def pl32(y):   # c32 M6 (finished in and out): the recess over the plate, 1.30 at the centre, 0 outside |y| 10.3
     return 1.30*(1-ease5((abs(y)-8.8)/1.5))
 if C32_TAIL:   # c32 M6: the bridge's top rises into a recess over the plate (dense columns, so the ease is resolved)
-    band("Tail lamp bridge",[(rx(y),y) for y in seq(0,LS-.1,18)],LZ[0],lambda x,y: LZ[3]+pl32(y*S_BAKE)/FIN,.6,"boot","black",C=(40,0),lean=LD,zl=18,out=.12,sub=8)
+    if C33_CLEAN:   # c33 2.11: dense columns only over the recess (|y| < 11.3 finished), sub=2 beyond, so the end column carries no zero-area triangles
+        _yb=[y for y in seq(0,LS-.1,18)]; _yd=11.3/FIN; _ys=[y for y in seq(0,_yd,int(_yd/(_yb[1]-_yb[0])*4)+1)]+[y for y in _yb if y>_yd+.05]
+        band("Tail lamp bridge",[(rx(y),y) for y in _ys],LZ[0],lambda x,y: LZ[3]+pl32(y*S_BAKE)/FIN,.6,"boot","black",C=(40,0),lean=LD,zl=18,out=.12,sub=2)
+    else: band("Tail lamp bridge",[(rx(y),y) for y in seq(0,LS-.1,18)],LZ[0],lambda x,y: LZ[3]+pl32(y*S_BAKE)/FIN,.6,"boot","black",C=(40,0),lean=LD,zl=18,out=.12,sub=8)
     _p=[pl32(.01*i) for i in range(1201)]
     print("C32 M6 pl32: 0 at 0 %.3f, at 8.8 %.3f, at 10.3 %.4f; C1 max|dp| %.5f, max|d2p|/h2 %.3f"%(_p[0],pl32(8.8),pl32(10.3),
           max(abs(a-b) for a,b in zip(_p,_p[1:])),max(abs(_p[i+1]-2*_p[i]+_p[i-1])/1e-4 for i in range(1,1200))))
@@ -2801,7 +2812,7 @@ prism("Parcel shelf",[(30.5,28.3),(45.9,28.3),(46.7,25.8),(48.3,25.8),(48.3,27.0
 for y0,y1 in ((-9.4,9.4),(14.6,21),(-21,-14.6)):
     prism("Parcel shelf rear",[(48.1,25.8),(49.1,25.8),(49.8,28.3),(51.6,28.3),(51.6,29.5),
                                (49.8,29.5),(48.75,27.0),(48.1,27.0)],y0,y1)
-prism("Boot floor",[(41.6,5.9),(49.2,8.35),(70.6,8.95),(70.6,10.2),(41.6,10.2)],-17.3,17.3)
+prism("Boot floor",[(41.6,5.9),(49.2,8.35),(64.0,8.70),(68.3,9.60),(68.3,10.2),(41.6,10.2)] if C33_CLEAN and C33_FLOOR else [(41.6,5.9),(49.2,8.35),(70.6,8.95),(70.6,10.2),(41.6,10.2)],-17.3,17.3)   # c33 2.12: the rear edge behind the closers, 0.55 above the cover's bottom
 bx("Rear seat bulkhead",40.5,42,-17.4,17.4,4.6,28.5)
 prism("Tail panel inner",[(69.8,8.95),(71.5,8.95),(72.65,10.8),(73.3,RB_TOP-.05),(72.1,RB_TOP-.05),(71.35,11.0)],-16.3,16.3)
 # beyond |y| 16.3 the cover's underside lifts, so only the part of the panel above its lifted lower edge continues to the corners.
@@ -2845,6 +2856,19 @@ def bumper_brow(x,y,z):
     if C28_FACE: return (.98+FB_TUCK*fb_w(x,y))*t*t+c5(y,z)
     return (.98+FB_TUCK*fb_w(x,y))*(1-sqrt(max(0,1-t*t)))+c5(y,z)
 def front_bumper():   # built once the lamp's frame (surround_lo) is defined, below
+    if C33_FACE:   # c33 M5: below the strip's foot the face is va33 back from the face at 15.10 (rows every 0.2 for the roll)
+        def fb33_in(x,y,z):
+            b=bumper_brow(x,y,z)
+            if z>=Z15: return b
+            return b+wa33(x)*(bumper_brow(x,y,Z15)+VA(z)-b)
+        _fz=[12.5+.01*i for i in range(int((Z15-12.5)/.01)+1)]
+        _fw=max(fb33_in(xof(FBf,_y),_y,_z)-bumper_brow(xof(FBf,_y),_y,_z) for _y in [i*.25 for i in range(111)] for _z in _fz if _z*FIN>13)
+        _fwd=min(fb33_in(xof(FBf,_y),_y,_z)-bumper_brow(xof(FBf,_y),_y,_z) for _y in [i*.25 for i in range(111)] for _z in _fz if _z*FIN>13)
+        print("C33 M5 front bumper: setback added above z 13 finished max %.3f, most forward of c32 %.3f (limit -0.05)"%(_fw*FIN,_fwd*FIN))
+        assert _fwd*FIN>=-.05
+        band("Front bumper",FBf,12.5,fb_top,2.0,c="green",inset=fb33_in,
+             zs=lambda x,y,lo,hi:[lo+(FB_BEND-lo)*i/10 for i in range(10)]+[FB_BEND]+[FB_BEND+(hi-FB_BEND)*sin(a) for a in seq(pi/24,pi/2,12)])
+        return
     band("Front bumper",FBf,12.5,fb_top,2.0,c="green",inset=bumper_brow,
          zs=lambda x,y,lo,hi:([lo]+[12.5+.1*i for i in range(1,7)]+[13.2]+[13.2+(FB_BEND-13.2)*i/4 for i in range(1,4)] if C18_A else [lo,13.2])+[FB_BEND]+[FB_BEND+(hi-FB_BEND)*sin(a) for a in seq(pi/24,pi/2,12)])   # c18: rows every 0.1 under the bend, where c5 starts
 for s,L in SIDES:   # the strip ends at the plate's frame, which hides it in the photographs
@@ -2885,14 +2909,43 @@ def pocket(y,z):
     wf=ease((a-13.8)/.5)*ease((20.2-a)/.5)*ease((z-fb-8.5)/.4)*ease(((12.5 if C31_NOSE else 12.0)-(z-ft))/.6)   # c31 N7: 0.5 taller for the taller frame   # the fog lamp's, taller: the photographed lamps are about twice as wide as high, where round 13's slits were four times
     return PKD*max(wi,wf)
 def lower_in(x,y,z): return chin(x,y,z)+pocket(y,z)
+if C33_FACE:   # c33 M5 va33: one convex roll from the strip's foot (15.10 finished) to the black lip (7.57), as a setback from the
+    # bumper face at 15.10; the chin bar's 3.2 step and the 0.3 bumper-to-lower step go. Hermite on the ruled knots; the knot slopes
+    # are taken inside the convexity bounds (plain pchip gives d2 < 0 on 8.6-10.0), so d2 keeps one sign. The fog and intake pockets
+    # ride on it; the nose and the arch ends are held (faded back to c32 over plan x -62.5..-60.0 design).
+    VA_K=[(7.57,2.10),(8.60,1.55),(10.00,.85),(12.50,.25),(15.10,0.0)]; VA_M=[-.55,-.52,-.475,-.11,-.075]
+    def va33(zf):
+        zf=min(max(zf,VA_K[0][0]),VA_K[-1][0])
+        for i in range(len(VA_K)-1):
+            if zf<=VA_K[i+1][0]: break
+        (x0,y0),(x1,y1)=VA_K[i],VA_K[i+1]; h=x1-x0; t=(zf-x0)/h; t2,t3=t*t,t*t*t
+        return (2*t3-3*t2+1)*y0+(t3-2*t2+t)*h*VA_M[i]+(-2*t3+3*t2)*y1+(t3-t2)*h*VA_M[i+1]
+    Z15=15.10/FIN
+    def VA(z): return va33(z*FIN)/FIN
+    def wa33(x): return 1-ease5((x+62.5)/2.5)
+    # the lower parts are built before the lamp (and so the shelf) exists: their reference is the brow at 15.10 under the centre
+    # shelf height (16.65 finished); it differs from the bumper's own by < 0.01 and only sets the 0.3 step's top, which the bumper hides
+    def brow15(x,y):
+        t=(Z15-FB_BEND)/(16.65/FIN-FB_BEND); return (.98+FB_TUCK*fb_w(x,y))*t*t+c5(y,Z15)
+    def lower33(x,y,z):
+        w=wa33(x); o=lower_in(x,y,z)
+        if w<=0: return o
+        n=brow15(x,y)+VA(z)-.3+.05*ease((z-12.2)/.3)+pocket(y,z)
+        return o+w*(n-o)
+    _vz=[7.57+.01*i for i in range(754)]; _vv=[va33(z) for z in _vz]; _d2=[_vv[i-1]-2*_vv[i]+_vv[i+1] for i in range(1,len(_vv)-1)]
+    _mono=sum(1 for a,b in zip(_vv,_vv[1:]) if b>a+1e-12); _neg=sum(1 for d in _d2 if d<-1e-12)
+    print("C33 M5 va33 self-check: monotone (rises %d), d2 single sign (negative %d of %d, min %.2e /0.01mm2), va33(15.10)=%.4f, va33(7.57)=%.3f, va33(10)=%.3f"%(_mono,_neg,len(_d2),min(_d2),va33(15.10),va33(7.57),va33(10.0)))
+    assert _mono==0 and _neg==0 and abs(va33(15.10))<1e-9 and abs(va33(7.57)-2.10)<1e-9
+else:
+    lower33=lower_in
 LBP=[(xof(FBf,y),y) for y in seq(0,20.75,84)]+[(xof(FBf,21.4),21.4)]+[p for p in FBf if p[1]>22]   # dense across the pockets, then the plan's own corner
 # c14 C14-1/2: the dam's bottom is LB_Z0 (the lip's top hides 0.07 behind it); rows every 0.15 to 9.6, every 0.05 over the rolls (9.6-11.3)
 LB_Z0=7.35 if C14_2 else 6.6
 LBZ=([round(LB_Z0+.15*i,2) for i in range(16)] if C14_2 else [6.6,6.7,6.8,6.9,7.0,7.1,7.2,7.3,7.5,7.8,8.1,8.3,8.4,8.5,8.6,8.7,8.8,8.9,9.1,9.3,9.4,9.5,9.6])+[round(9.65+.05*i,2) for i in range(34)]+[round(11.4+.2*i,1) for i in range(8)]
 _k=LBZ.index(9.6)
 assert LBZ[_k+1]==9.65 and LBZ[_k+34]==11.3 and LBZ[-1]==12.8 and sum(9.6-1e-9<=z<=11.3+1e-9 for z in LBZ)==35 and all(a<b for a,b in zip(LBZ,LBZ[1:])), LBZ
-weld_slivers(band("Front lower bumper",LBP,LB_Z0,12.8,1.5,c="green",out=-.3,inset=lower_in,sub=1,zs=lambda x,y,lo,hi:LBZ,soft=6.0))   # c14: depth 1.5 and a 6 mm soft offset, so the inset+depth offset no longer folds at the plan corner (SI 341 -> 0)
-band("Front intake slot",part(FBf,0,11.15,1,46),*((7.45,8.75) if C14_2 else (9.2-N1_DZ,10.5-N1_DZ)),.6,c="black",out=-.22,inset=lower_in,sub=1,nz=4)
+weld_slivers(band("Front lower bumper",LBP,LB_Z0,12.8,1.5,c="green",out=-.3,inset=lower33,sub=1,zs=lambda x,y,lo,hi:LBZ,soft=6.0))   # c14: depth 1.5 and a 6 mm soft offset, so the inset+depth offset no longer folds at the plan corner (SI 341 -> 0)
+band("Front intake slot",part(FBf,0,11.15,1,46),*((7.45,8.75) if C14_2 else (9.2-N1_DZ,10.5-N1_DZ)),.6,c="black",out=-.22,inset=lower33,sub=1,nz=4)
 # One rolled lip, fused to the chin: its face continues the chin's curve (.06 proud of the green face, so the colour change is a clean
 # line) and rolls under on a quarter circle of up to LIPR, which also leaves the underside no flat ledge at its front edge.
 # At the corners the lip rises towards the wheel arch, as the photographed valance does.
@@ -2913,6 +2966,14 @@ print("C14-3 lip end x %.3f finished, tyre clearance %.3f"%(_lip_end,-58.41-_lip
 def lip_in(x,y,z):
     z0=lip_lo(x,y); R=lip_r(x,y); t=(z0+R-z)/R
     return chin(x,y,z)+.24+(R*(1-sqrt(max(0,1-t*t))) if t>0 else 0)
+if C33_FACE:   # c33 M5: the lip keeps its z and moves in x to meet va33(7.57), still 0.06 proud of the lower bumper's face
+    _lip_in32=lip_in
+    def lip_in(x,y,z):
+        o=_lip_in32(x,y,z); w=wa33(x)
+        if w<=0: return o
+        R=lip_r(x,y); t=(lip_lo(x,y)+R-z)/R
+        n=brow15(x,y)+VA(LIP_HI)-.06+(R*(1-sqrt(max(0,1-t*t))) if t>0 else 0)
+        return o+w*(n-o)
 def lip_rows(x,y,lo,hi):
     Z=[lo+lip_r(x,y)*(1-cos(a)) for a in seq(0,pi/2,9)]+[hi]; assert all(a<b for a,b in zip(Z,Z[1:])), Z; return Z
 weld_slivers(band("Front spoiler lip",FBf,lip_lo,lip_hi,2.0,r=.2,inset=lip_in,zs=lip_rows))
@@ -2925,7 +2986,8 @@ def plate_depth(x0):
     return lambda x,y,z: .8 if c5(y,z)<=0 else max(.8,plate_face_x(y,z)+.05-x0)
 PLATE_NZ=dict(nz=41) if C18_A else {}
 band("Front plate blank",[(-75+PX,y) for y in seq(-8.2,8.2,5)],11.9-D18,14.9-D18,plate_depth(-75+PX),c="silver",mirror=False,sub=1,**PLATE_NZ)  # top of the plate flush with the strip (1991 photo); the blank stands .15 proud of its black border
-band("Front plate frame",[(-75+PX+.15,y) for y in seq(-8.6,8.6,5)],11.5-D18,15.3-D18,plate_depth(-75+PX+.15),c="black",mirror=False,sub=1,**PLATE_NZ)   # 17.2 x 3.8 outside: the photographed plate is 4.3-4.5 times as wide as it is tall
+_PF33=.45/FIN if C33_FACE else .4   # c33 M8: an even 0.45 black border all round the held blank (c32: 0.41)
+band("Front plate frame",[(-75+PX+.15,y) for y in seq(-8.2-_PF33,8.2+_PF33,5)],11.9-_PF33-D18,14.9+_PF33-D18,plate_depth(-75+PX+.15),c="black",mirror=False,sub=1,**PLATE_NZ)   # 17.2 x 3.8 outside: the photographed plate is 4.3-4.5 times as wide as it is tall
 # Early-1990s sedan nose (reference photographs): one lamp unit per side runs right up under the bonnet's thin
 # leading edge, and between the lamps that same edge runs level over a low black grille: the lip and the beak are one surface.
 YN=GY+1.05   # the fixed nose panel steps back from under the flank inboard of this
@@ -2943,8 +3005,28 @@ if C28_FACE:   # c28 M5 grille28: two black openings (19.15-18.10 and 17.65 to t
             d=min(D,XL28-x); _dl28.append((d,z*FIN,y)); return max(.12,d)
         return f
     band("Nose panel landing",[(xof(LP,y),y) for y in seq(-GY,GY,7)],19.10/FIN,GT,2.0,c="green",lean=NOSE_LD,zl=16.8,mirror=False,out=GRILLE_BACK-.1)
-    band("Grille",[(xof(LP,y),y) for y in seq(-GY,GY,7)],16.65/FIN,19.15/FIN,_dep28(.6),lean=NOSE_LD,zl=18.2,mirror=False,out=GRILLE_OUT+.4-1.5,sub=2)
-    for z0,z1,ch,D in ((17.65,18.10,.15,1.6),(19.15,19.55,.20,1.2)):   # slat first (`Grille bar`), then the top bar (`Grille bar.001`)
+    if C33_FACE:   # c33 M4 gr33: three openings (16.65-17.18, 17.63-18.17, 18.62-19.15) between two 0.45 black bars with 45 x 0.20
+        # chamfered upper front edges; the black floor 0.60 behind the bar faces; the top bar held; a 0.45 black frame 0.30 proud on the
+        # aperture's sides, over the grille's ends. New parts stop 0.03 short of the floor and the bars, so no new pair opens.
+        band("Grille",[(xof(LP,y),y) for y in seq(-GY,GY,7)],16.68/FIN,19.12/FIN,_dep28(.6),lean=NOSE_LD,zl=18.2,mirror=False,out=GRILLE_OUT+.4-.60/FIN,sub=2)   # 0.03 off the bumper's shelf and the held top bar
+        _gb=[]
+        for z0,z1,ch,D,yh in ((17.18,17.63,.20,.57,GY+.1),(19.15,19.55,.20,1.2,GY+.1),(18.17,18.62,.20,.57,7.70)):   # the new bar ends behind the frame post, short of the lamp surround   # `Grille bar`, `Grille bar.001` (held), `Grille bar.002`
+            z0,z1,ch=z0/FIN,z1/FIN,ch/FIN; D=D if D>1 else D/FIN
+            _gb.append(band("Grille bar",[(xof(LP,y),y) for y in seq(-yh,yh,7)],z0,z1,_dep28(D) if D>1 else (lambda x,y,z,D=D,z1=z1,ch=ch: D-max(0.0,z-(z1-ch))),c="black",lean=NOSE_LD,zl=18.2,mirror=False,out=GRILLE_OUT+.4,sub=2,
+                 inset=lambda x,y,z,z1=z1,ch=ch: max(0.0,z-(z1-ch)),zs=lambda x,y,lo,hi,ch=ch: [lo,lo+(hi-ch-lo)/2,hi-ch,hi]))
+        assert [o.name for o in _gb]==["Grille bar","Grille bar.001","Grille bar.002"], [o.name for o in _gb]
+        _fr=[]
+        for sg in (-1,1):
+            _fr.append(band("Grille frame",[(xof(LP,y),sg*y) for y in seq(GY-.45/FIN,GY,4)],16.68/FIN,19.15/FIN,(.30-.03)/FIN,c="black",lean=NOSE_LD,zl=18.2,mirror=False,out=GRILLE_OUT+.4+.30/FIN,sub=2,r=.06))
+        groups["fixed"][:]=[(o,c) for o,c in groups["fixed"] if o!=_fr[1]]
+        with bpy.context.temp_override(active_object=_fr[0],object=_fr[0],selected_objects=_fr,selected_editable_objects=_fr): bpy.ops.object.join()
+        _fr=_fr[:1]; assert _fr[0].name=="Grille frame" and "Grille frame.001" not in bpy.data.objects
+        _gz=[(17.18-16.65),(18.17-17.63),(19.15-18.62)]; _gbw=[17.63-17.18,18.62-18.17]
+        print("C33 M4 gr33 self-check: openings %s (0.53 +-0.03), bars %s (0.45 +-0.01), floor 0.60 behind the bar faces, chamfer 0.20, frame 0.45 wide x 0.30 proud, over the grille ends by 0.45, top bar held"%(["%.2f"%v for v in _gz],["%.2f"%v for v in _gbw]))
+        assert all(abs(v-.53)<=.03 for v in _gz) and all(abs(v-.45)<=.01 for v in _gbw)
+    else:
+      band("Grille",[(xof(LP,y),y) for y in seq(-GY,GY,7)],16.65/FIN,19.15/FIN,_dep28(.6),lean=NOSE_LD,zl=18.2,mirror=False,out=GRILLE_OUT+.4-1.5,sub=2)
+      for z0,z1,ch,D in ((17.65,18.10,.15,1.6),(19.15,19.55,.20,1.2)):   # slat first (`Grille bar`), then the top bar (`Grille bar.001`)
         z0,z1,ch=z0/FIN,z1/FIN,ch/FIN
         band("Grille bar",[(xof(LP,y),y) for y in seq(-GY-.1,GY+.1,7)],z0,z1,_dep28(D),c="black",lean=NOSE_LD,zl=18.2,mirror=False,out=GRILLE_OUT+.4,sub=2,
              inset=lambda x,y,z,z1=z1,ch=ch: max(0.0,z-(z1-ch)),zs=lambda x,y,lo,hi,ch=ch: [lo,lo+(hi-ch-lo)/2,hi-ch,hi])
@@ -3786,7 +3868,23 @@ def swap_mesh(dst,src):   # dst takes src's mesh (and keeps its own name, group 
     bpy.data.objects.remove(src); bpy.data.meshes.remove(old)
 for s,L in SIDES:
     weld_slivers(band(L+" nose panel jamb landing",part(LP,GY,27.15,s,14),(lambda x,y: shelf28(x,y)-.10) if C28_FACE else 16.8-D18,GT,2.0,c="green",lean=NOSE_LD,zl=16.8,mirror=False),4e-4)   # the beak's landing: it sits 0.24 above
-    if C28_FACE:   # c28 2A-8: 1.0 further outboard (z frozen) and 3 horizontal V flutes (0.30 wide, 0.10 deep) on the lens
+    if C33_FACE:   # c33 M7 fg33: a 4.4 x 1.7 lens centred at the c32 centre (|y| 16.97, z 8.90 finished), recessed 0.30 behind a 0.45
+        # satin frame (outer 5.3 x 2.6) on the va33 face. Grooves: ruled fallback F1 (4 x 0.45 grooves do not fit a 1.7 lens).
+        # Plan y (design) are set so the faces land on the finished targets after the inward offset; the window is a step in the
+        # frame's own face at exact columns and rows (the valance is one surface, so the frame is built up 0.36 proud of it and the
+        # window floor is 0.04 proud), and the lens fills it 0.02 proud of the window floor.
+        FG33=dict(f0=14.36,f1=19.84,w0=14.81,w1=19.38,z0=7.60/FIN,z1=10.20/FIN,wz0=8.05/FIN,wz1=9.75/FIN)
+        def _ny(y):
+            d=(xof(FBf,y+.05)-xof(FBf,y-.05))/.1; return abs(d)/sqrt(1+d*d)
+        _t0=FG33["w0"]-.26*_ny(FG33["w0"]); _t1=FG33["w1"]-.26*_ny(FG33["w1"])
+        def _win(y,z): return _t0-.005<=abs(y)<=_t1+.005 and FG33["wz0"]-1e-6<=z<=FG33["wz1"]+1e-6
+        _fys=sorted(set([round(v,4) for v in seq(FG33["f0"],FG33["w0"]-.03,5)+seq(FG33["w0"],FG33["w1"],41)+seq(FG33["w1"]+.03,FG33["f1"],5)]))
+        _fzs=lambda x,y,lo,hi: [lo,(lo+FG33["wz0"]-.03)/2,FG33["wz0"]-.03]+seq(FG33["wz0"],FG33["wz1"],7)+[FG33["wz1"]+.03,(FG33["wz1"]+.03+hi)/2,hi]
+        band(L+" fog lamp",partys(FBf,seq(FG33["w0"],FG33["w1"],41),s),FG33["wz0"],FG33["wz1"],.5,c="silver",mirror=False,out=-.26,inset=lambda x,y,z: lower33(x,y,z)-.02/FIN,sub=1,nz=8,r=.06)
+        band(L+" fog lamp frame",partys(FBf,_fys,s),FG33["z0"],FG33["z1"],.5,c="silver",mirror=False,out=-.26,sub=1,zs=_fzs,r=0,
+             inset=lambda x,y,z: lower33(x,y,z)+(0.0 if _win(y,z) else -.32/FIN))
+        if s>0: print("C33 M7 fg33: frame plan %.2f-%.2f, window %.2f-%.2f (design), z %.3f-%.3f / window %.3f-%.3f; the frame stands 0.36 proud of the valance, the lens 0.30 behind its face (the valance is one surface, so the recess is built up, not cut), grooves F1 (none)"%(FG33["f0"],FG33["f1"],FG33["w0"],FG33["w1"],FG33["z0"],FG33["z1"],FG33["wz0"],FG33["wz1"]))
+    elif C28_FACE:   # c28 2A-8: 1.0 further outboard (z frozen) and 3 horizontal V flutes (0.30 wide, 0.10 deep) on the lens
         C28_FOGFL=0   # §6 fallback: the 3 flutes (0.30 V, 0.10 deep) cut behind the frame's face and read as black slats, so they are omitted
         if C28_FOGFL:
             _fc=[7.65+1.65*k/4 for k in (1,2,3)]
@@ -3796,7 +3894,8 @@ for s,L in SIDES:
         elif C31_NOSE: band(L+" fog lamp",part(FBf,14.6,19.4+1.0/FIN,s,27),7.85,9.60,.5,c="silver",mirror=False,out=-.22,inset=lower_in,sub=1,nz=4)   # c31 N7 (fix: the lens back in c30's satin silver) in a bright 0.45 ring (the frame is a solid plate, so the lens stays 0.04 proud of it)
         else: band(L+" fog lamp",part(FBf,14.6,19.4+1.0/FIN,s,27),7.65,9.30,.5,c="silver",mirror=False,out=-.22,inset=lower_in,sub=1,nz=4)
     else: band(L+" fog lamp",part(FBf,14.6,19.4,s,23),*((7.65,9.30) if C14_2 else (9.1-N1_DZ,11.1-N1_DZ)),.5,c="silver",mirror=False,out=-.22,inset=lower_in,sub=1,nz=4)
-    if C31_NOSE: band(L+" fog lamp frame",part(FBf,14.15,19.85+1.0/FIN,s,29),7.40,10.05,.5,c="silver",mirror=False,out=-.26,inset=lower_in,sub=1,nz=4)   # c31 N7: a bright 0.45 ring, 0.5 taller (the dam's bottom 7.35 holds its foot)
+    if C33_FACE: pass
+    elif C31_NOSE: band(L+" fog lamp frame",part(FBf,14.15,19.85+1.0/FIN,s,29),7.40,10.05,.5,c="silver",mirror=False,out=-.26,inset=lower_in,sub=1,nz=4)   # c31 N7: a bright 0.45 ring, 0.5 taller (the dam's bottom 7.35 holds its foot)
     else: band(L+" fog lamp frame",part(FBf,14.2,19.8+(1.0/FIN if C28_FACE else 0),s,25+(4 if C28_FACE else 0)),*((7.40,9.55) if C14_2 else (8.8-N1_DZ,11.4-N1_DZ)),.5,c="black",mirror=False,out=-.26,inset=lower_in,sub=1,nz=4)   # the lens stands .04 proud of its frame
     _OLD31[0]=1
     if C28_FACE:   # c28: the wing brow follows the dropped lamp tops, so the panel stops at |y| 26.0 under it (no new crossing)
@@ -5076,6 +5175,125 @@ for sc in bpy.data.screens:
             area.spaces.active.region_3d.view_perspective="CAMERA"
 SCENE.render.image_settings.file_format="PNG"
 SCENE.view_settings.view_transform="AgX"
+if C33_FACE:   # c33 M1 lip33 + M2 landings, on the finished mesh: the bonnet's lower visible lip is laid 0.40 over the lens top
+    # (LT, read from the built lenses by 0.5 bins) and over the indicator top (IT); only the lip's lower skin moves (its top surface and
+    # the bonnet's crown are untouched), faded back from the leading edge over 3 mm. The lamp top landings and the surround take
+    # their tops to lip33 - 0.15 (black), so the seam reads as one thin dark line and nothing behind it shows.
+    def c33_lip():
+        dg=bpy.context.evaluated_depsgraph_get()
+        def wverts(n):
+            o=bpy.data.objects[n]; e=o.evaluated_get(dg); me=e.to_mesh(); V=[o.matrix_world@v.co for v in me.vertices]; e.to_mesh_clear(); return V
+        def topbins(names,lo,hi):
+            B={}
+            for n in names:
+                for v in wverts(n):
+                    k=round(abs(v.y)*2)/2
+                    if lo<=k<=hi: B[k]=max(B.get(k,-1e9),v.z)
+            return B
+        LTb=topbins(("L headlamp","R headlamp"),11.5,22.0); ITb=topbins(("L indicator","R indicator"),22.0,27.5)
+        T=[i*.5 for i in range(0,60)]
+        raw={}
+        for t in T:
+            if 11.5<=t<=22.0: raw[t]=LTb[t]+.40
+            elif 22.0<t<=27.5: raw[t]=ITb[t]+.40
+        # fair: the taut curve inside the seam band (0.36-0.44 over the lens top / indicator top): (1,2,1)/4 smoothing with a level
+        # start at 11.5 (where the ease5 ramp ends flat), projected back into the band each pass
+        K=sorted(raw); F=dict(raw); it=4000
+        lo={t:raw[t]-.04 for t in K}; hi={t:raw[t]+.04 for t in K}
+        for _ in range(it):
+            P=[F[K[1]]]+[F[t] for t in K]+[2*F[K[-1]]-F[K[-2]]]
+            F={t:min(hi[t],max(lo[t],(P[i]+2*P[i+1]+P[i+2])/4)) for i,t in enumerate(K)}
+        def d2(F): return [2*(F[K[1]]-F[K[0]])/.25]+[(F[K[i-1]]-2*F[K[i]]+F[K[i+1]])/.25 for i in range(1,len(K)-1)]
+        seam=[F[t]-LTb[t] for t in K if t<=22.0]
+        def lip33(t):
+            t=abs(t)
+            if t<=9.0: return 19.963
+            if t<=11.5: return 19.963+(F[11.5]-19.963)*ease5((t-9.0)/2.5)
+            if t>=27.5: return F[27.5]
+            i=int(t*2)/2; j=i+.5; u=(t-i)/.5
+            return F[i]*(1-u)+F[j]*u
+        dd=d2(F); sg=[1 if v>1e-4 else -1 if v<-1e-4 else 0 for v in dd]; sg=[v for v in sg if v]; flips=sum(1 for a,b in zip(sg,sg[1:]) if a!=b)
+        print("C33 M1 lip33 self-check: LT %.2f-%.2f over 11.5-22, IT %.2f-%.2f over 22-27.5; taut %d passes; seam lip33-LT %.3f-%.3f (0.35-0.45); max |d2| %.3f /mm2 over 11.5-27.5 (<=0.25), d2 sign changes %d (<=2); centre %.3f; ramp 9-11.5 to %.3f"%(
+            min(LTb[t] for t in K if t<=22),max(LTb[t] for t in K if t<=22),min(ITb[t] for t in K if t>22),max(ITb[t] for t in K if t>22),it,min(seam),max(seam),max(abs(v) for v in dd),flips,lip33(0),F[11.5]))
+        assert .35-1e-6<=min(seam) and max(seam)<=.45+1e-6 and max(abs(v) for v in dd)<=.25+1e-9 and flips<=2 and abs(lip33(0)-19.963)<1e-3
+        globals()["lip33"]=lip33
+        def prep(n):
+            o=bpy.data.objects[n]
+            if o.modifiers and o.modifiers[0].type=="BEVEL":
+                with bpy.context.temp_override(object=o,active_object=o): bpy.ops.object.modifier_apply(modifier=o.modifiers[0].name)
+            assert o.matrix_world==Matrix.Identity(4); return o
+        # bonnet: the lip line (frontmost x and lowest z within 1 mm behind it) per 0.25 bin, then the lower skin moves by lip33 - lip
+        o=prep("Bonnet skin"); me=o.data; V=[v.co.copy() for v in me.vertices]
+        XE={}; 
+        for v in V:
+            k=round(abs(v.y)*4)/4; XE[k]=min(XE.get(k,1e9),v.x)
+        LB={}
+        for v in V:
+            k=round(abs(v.y)*4)/4
+            if v.x<=XE[k]+1.0: LB[k]=min(LB.get(k,1e9),v.z)
+        ks=sorted(XE)
+        def at(D,t):
+            t=min(max(t,ks[0]),ks[-1]); i=max(0,min(len(ks)-2,bisect.bisect_right(ks,t)-1)); a,b=ks[i],ks[i+1]; u=(t-a)/(b-a); return D[a]*(1-u)+D[b]*u
+        C={}
+        for v in V:
+            c=(round(abs(v.y)*4),round(v.x*4)); lo,hi=C.get(c,(1e9,-1e9)); C[c]=(min(lo,v.z),max(hi,v.z))
+        TE={}
+        for v in V:
+            k=round(abs(v.y)*4)/4
+            if v.x<=XE[k]+.25: TE[k]=max(TE.get(k,-1e9),v.z)
+        H33=sorted(TE[k]-LB[k] for k in TE if 13.0<=k<=18.0)[len([k for k in TE if 13.0<=k<=18.0])//2]   # the lip face's own height over the lamps (median)
+        TMAX=22.0; dzs=[]; nmv=0; ncl=0
+        _xm=bpy.data.objects["Radiator crossmember landing"].evaluated_get(dg); _xmm=_xm.to_mesh(); _xmm.calc_loop_triangles()
+        XM=BVHTree.FromPolygons([bpy.data.objects["Radiator crossmember landing"].matrix_world@v.co for v in _xmm.vertices],[tuple(t.vertices) for t in _xmm.loop_triangles]); _xm.to_mesh_clear()
+        _DTM=os.environ.get("ANTARES_C33_DT","0")   # c33 eye fix: levelling the lip face's top edge (raw b6, or smoothed: s) folded the crown over the lamps, so it is off: the top edge stays c32's
+        DT0={k:(min(0.0,lip33(min(k,TMAX))+H33-TE[k]) if _DTM!="0" else 0.0) for k in TE}
+        DTS={k:sum(DT0[j]*math.exp(-.5*((j-k)/2.0)**2) for j in DT0 if abs(j-k)<=6.0)/sum(math.exp(-.5*((j-k)/2.0)**2) for j in DT0 if abs(j-k)<=6.0) for k in DT0}
+        for i,v in enumerate(V):
+            t=abs(v.y)
+            if t<=9.0: continue
+            tt=min(t,TMAX); D=(lip33(tt)-at(LB,tt))*((1-ease5((t-19.75)/1.25)) if C33_CORNER else 1.0); Dt=min(0.0,at(DTS,tt))*(1-ease5((t-22.0)/1.5))   # the face's top edge comes down level with it (never up), tapering out over the corner
+            dx=v.x-at(XE,tt); wx=1.0 if dx<=.6 else 1-ease5((dx-.6)/1.4); wt=1.0 if dx<=.3 else 1-ease5((dx-.3)/15.7)   # a long fade, so the crown takes it as a gentle slope, not a dent
+            if (wx<=0 or abs(D)<1e-6) and (wt<=0 or Dt>-1e-6): continue
+            lo,hi=C[(round(t*4),round(v.x*4))]; sz=min(1.0,max(0.0,(hi-v.z)/max(.05,hi-lo)))
+            dz=D*max(0.0,wx)*sz+Dt*max(0.0,wt)*(1-sz)
+            if dz<0:   # never down on to the (frozen) crossmember: 0.08 over it
+                h=XM.ray_cast(Vector((v.x,v.y,v.z+.01)),Vector((0,0,-1)),3.0)
+                if h[0] is not None and h[0].z+.08>v.z+dz: dz=min(0.0,h[0].z+.08-v.z); ncl+=1
+            if dz: me.vertices[i].co.z+=dz; nmv+=1; dzs.append(dz)
+        me.update()
+        V2=[v.co for v in me.vertices]; LB2={}
+        for v in V2:
+            k=round(abs(v.y)*4)/4
+            if v.x<=XE[k]+1.0: LB2[k]=min(LB2.get(k,1e9),v.z)
+        err=[(k,LB2[k]-lip33(k)) for k in sorted(LB2) if 11.5<=k<=21.0]
+        TE2={}
+        for v in me.vertices:
+            k=round(abs(v.co.y)*4)/4
+            if v.co.x<=XE[k]+.25: TE2[k]=max(TE2.get(k,-1e9),v.co.z)
+        _te=[TE2[k]-lip33(k) for k in sorted(TE2) if 11.5<=k<=22.0]
+        print("C33 M1 Bonnet skin: %d held 0.08 over the crossmember; lip face height H33 %.3f; top edge - lip33 over 11.5-22: %.3f..%.3f (c32 %.3f..%.3f)"%(ncl,H33,min(_te),max(_te),
+              min(TE[k]-lip33(k) for k in TE if 11.5<=k<=22.0),max(TE[k]-lip33(k) for k in TE if 11.5<=k<=22.0)))
+        print("C33 M1 Bonnet skin: %d vertices moved, dz %.3f..%.3f; lip after - lip33 over 11.5-21.0: %.3f..%.3f; centre lip %.3f"%(nmv,min(dzs),max(dzs),min(e for _,e in err),max(e for _,e in err),LB2[0.0]))
+        # landings and surround: the top to lip33 - 0.15, the top 0.4 mm stretched
+        for L in "LR":
+            for n in (L+" headlamp top landing",L+" indicator top landing",L+" lamp surround"):
+                o=prep(n); me=o.data; TB={}
+                for v in me.vertices:
+                    k=round(abs(v.co.y)*4)/4; TB[k]=max(TB.get(k,-1e9),v.co.z)
+                nm=0
+                for v in me.vertices:
+                    t=abs(v.co.y); k=round(t*4)/4
+                    if t<9.0 or t>27.5: continue
+                    D=((lip33(t)-.15)-TB[k])*ease5((t-9.4)/.8); w=max(0.0,1-(TB[k]-v.co.z)/.4)   # inboard of 9.4 (the jamb landing) the landing keeps c32's
+                    if w>0: v.co.z+=D*w; nm+=1
+                me.update()
+                TB2={}
+                for v in me.vertices:
+                    k=round(abs(v.co.y)*4)/4
+                    if 11.5<=k<=27.5: TB2[k]=max(TB2.get(k,-1e9),v.co.z)
+                e=[TB2[k]-(lip33(k)-.15) for k in TB2]
+                print("C33 M2 %s: %d vertices; top - (lip33-0.15) %.3f..%.3f over %d bins"%(n,nm,min(e),max(e),len(e)))
+    c33_lip()
 bpy.context.preferences.filepaths.save_version=0
 if not shell_only: export()
 if C22_I1:   # c22 I1: the headlamps' lens faces take the clear lens material; the print part stays silver (4 filament colours)
@@ -5084,11 +5302,117 @@ if C22_I1:   # c22 I1: the headlamps' lens faces take the clear lens material; t
         for sl in o.material_slots:
             if sl.material==MATS["silver"]: sl.material=MATS["lens"]; k+=1
         assert k==1 and [c for ob,c in groups["fixed"] if ob==o]==["silver"], (n,k)
+    C33_FOGLENS=1   # c33 2.10: 0 keeps c32's satin display on the fog lenses (2.7 fallback "c32 lens")
+    if C33_VALUE and C33_FOGLENS:   # c33 2.10: the fog lenses take the same display lens; their print colour stays silver
+        for n in ("L fog lamp","R fog lamp"):
+            o=bpy.data.objects[n]; k=0
+            for sl in o.material_slots:
+                if sl.material==MATS["silver"]: sl.material=MATS["lens"]; k+=1
+            assert k==1 and [c for ob,c in groups["fixed"] if ob==o]==["silver"], (n,k)
     assert not any(c=="lens" for items in groups.values() for _,c in items)
     assert {c for items in groups.values() for _,c in items}<={"green","black","silver","red"}
     assert [m.name for m in bpy.data.materials if "lamp lens" in m.name]==["05 • Clear lamp lens"]
-    assert sorted(o.name for o in bpy.data.objects if any(sl.material==MATS["lens"] for sl in o.material_slots))==["L headlamp","R headlamp"]
-if C31_NOSE:   # c31 N5/N4: the lamp read as colour on the existing faces (no dents). 'lens dark' is not a filament: it maps to the black.
+    assert sorted(o.name for o in bpy.data.objects if any(sl.material==MATS["lens"] for sl in o.material_slots))==(["L fog lamp","L headlamp","R fog lamp","R headlamp"] if C33_VALUE and C33_FOGLENS else ["L headlamp","R headlamp"])
+if C33_FACE:   # c33 M6 le33: no crescent, no rings; the lens is one clear field with a 0.45 graphite perimeter line, and the
+    # indicator's body-colour outer end is an exact bisected curve (ends at xe - 2.0, rounded r 1.2), so its edge is smooth, not torn
+    PER33=.45
+    def c33_lamp_graphic():
+        from mathutils.kdtree import KDTree
+        for L in "LR":
+            o=bpy.data.objects[L+" headlamp"]; me=o.data; M=o.matrix_world; R3=M.to_3x3()
+            me.materials.append(MATS["black"]); kd=len(me.materials)-1
+            W=[M@v.co for v in me.vertices]
+            fr=[(R3@p.normal).normalized().x<-.35 for p in me.polygons]
+            ef={}
+            for p in me.polygons:
+                for ek in p.edge_keys: ef.setdefault(ek,[]).append(fr[p.index])
+            B=[]
+            for (a,b),fl in ef.items():
+                if any(fl) and not all(fl):
+                    va,vb=W[a],W[b]; n=max(1,int((vb-va).length/.02))
+                    B+=[va.lerp(vb,i/n) for i in range(n+1)]
+            T=KDTree(len(B))
+            for i,v in enumerate(B): T.insert(v,i)
+            T.balance()
+            nd=0; dmax=0.0; nfr=0
+            if C33_LENSCUT:   # c33 fix: the line's inner edge is cut exactly on the 0.45 offset (edges split, faces split), not picked face by face, so it is one clean edge, not a staircase
+                bm=bmesh.new(); bm.from_mesh(me); bm.verts.ensure_lookup_table(); bm.faces.ensure_lookup_table()
+                frb={f:fr[f.index] for f in bm.faces}
+                # the boundary samples smoothed over 0.8 mm (the front/side split steps along the inboard curve), and the bottom is one straight
+                # line in the front view: through the outboard and inboard (|y| 10) bottom corners + 0.45, raised until it clears the bottom + 0.45 everywhere
+                Bs=[sum((B[j] for _,j,_ in T.find_range(v,.8)),Vector())/len(T.find_range(v,.8)) for v in B]
+                Ts=KDTree(len(Bs))
+                for i,v in enumerate(Bs): Ts.insert(v,i)
+                Ts.balance()
+                ZL={}
+                for v in B:
+                    k=round(abs(v.y)*2)/2; ZL[k]=min(ZL.get(k,1e9),v.z)
+                to,ti=max(ZL),10.0; zo,zi=ZL[to]+PER33,ZL[ti]+PER33
+                zline=lambda t:zo+(zi-zo)*(to-t)/(to-ti)
+                rz=max(0.0,max(ZL[k]+PER33-zline(k) for k in ZL if ti<=k<=to)); zline0=zline; zline=lambda t:zline0(t)+rz
+                FV={}
+                for f in bm.faces:
+                    if frb[f]:
+                        for v in f.verts:
+                            if v not in FV:
+                                w=M@v.co; d=min(Ts.find(w)[2]-PER33,w.z-zline(abs(w.y))); FV[v]=0.0 if abs(d)<.03 else d
+                for e in [e for e in bm.edges if e.link_faces and all(frb[f] for f in e.link_faces)]:
+                    a,b=e.verts; fa,fb=FV[a],FV[b]
+                    if fa*fb<0:
+                        ne,nv=bmesh.utils.edge_split(e,a,fa/(fa-fb)); FV[nv]=0.0
+                ns=0
+                for f in [f for f in bm.faces if frb.get(f)]:
+                    vs=list(f.verts); z=[i for i,v in enumerate(vs) if FV[v]==0.0]
+                    if len(z)==2 and (z[1]-z[0]) not in (1,len(vs)-1) and any(FV[v]<0 for v in vs) and any(FV[v]>0 for v in vs):
+                        r=bmesh.utils.face_split(f,vs[z[0]],vs[z[1]])
+                        frb[f]=True; frb[r[0]]=True; ns+=1
+                for f in bm.faces:
+                    if not frb.get(f): continue
+                    nfr+=1
+                    if sum(FV[v] for v in f.verts)/len(f.verts)<0:
+                        f.material_index=kd; nd+=1
+                        if all((M@v.co).z>zline(abs((M@v.co).y))+.03 for v in f.verts): dmax=max(dmax,max(Ts.find(M@v.co)[2] for v in f.verts))
+                bm.to_mesh(me); bm.free(); me.update()
+                bw=[zline(k)-ZL[k] for k in ZL if ti<=k<=to]
+                print("C33 fix %s headlamp: graphite line cut on the %.2f offset of the boundary smoothed over 0.8, %d faces split; bottom one straight line z %.2f (|y| %.1f) to %.2f (|y| %.1f), band %.2f-%.2f"%(L,PER33,ns,zline(to),to,zline(ti),ti,min(bw),max(bw)))
+            else:
+                for p in me.polygons:
+                    if not fr[p.index]: continue
+                    nfr+=1
+                    if T.find(M@p.center)[2]<PER33-.05:
+                        p.material_index=kd; nd+=1; dmax=max(dmax,max(T.find(W[i])[2] for i in p.vertices))
+            assert dmax<=.50, dmax
+            print("C33 M6 %s headlamp: %d front faces, %d graphite perimeter faces (line %.2f), max graphite vertex distance %.3f <= 0.50, 0 ring faces, 0 crescent"%(L,nfr,nd,PER33,dmax))
+            o=bpy.data.objects[L+" indicator"]; me=o.data; M=o.matrix_world; Mi=M.inverted()
+            me.materials.append(MATS["green"]); kg=len(me.materials)-1
+            V=[M@v.co for v in me.vertices]; xe=max(v.x for v in V); z0=min(v.z for v in V); z1=max(v.z for v in V); R=1.2
+            def xb(z):   # the boundary: x = xe-2.0 on the straight, rounded r 1.2 into the top and bottom edges
+                d=min(R,z-z0,z1-z); return xe-2.0-(R-math.sqrt(max(0.,R*R-(R-d)**2)))
+            K=8; P=[]   # chord points, top and bottom arcs, as (x,z)
+            for k in range(K+1):
+                th=.5*math.pi*k/K; P.append((xe-2.0-(R-R*math.sin(th)),z0+R-R*math.cos(th)))
+            Pb=sorted(P,key=lambda q:q[1]); Pt=[(x,z0+z1-z) for x,z in Pb][::-1]
+            chords=list(zip(Pb,Pb[1:]))+[((xe-2.0,z0+R),(xe-2.0,z1-R))]+list(zip(Pt,Pt[1:]))
+            bm=bmesh.new(); bm.from_mesh(me); bm.transform(M)
+            for (xa,za),(xb_,zb) in chords:
+                if abs(zb-za)<1e-6: continue
+                t=Vector((xb_-xa,0,zb-za)).normalized(); nrm=Vector((t.z,0,-t.x))
+                bmesh.ops.bisect_plane(bm,geom=bm.verts[:]+bm.edges[:]+bm.faces[:],plane_co=Vector((xa,0,za)),plane_no=nrm,dist=1e-5)
+            def xpoly(z):
+                for (xa,za),(xb_,zb) in chords:
+                    if za-1e-9<=z<=zb+1e-9 and zb>za: return xa+(xb_-xa)*(z-za)/(zb-za)
+                return xe-2.0-R
+            ng=0
+            for f in bm.faces:
+                c=f.calc_center_median()
+                if c.x>xpoly(c.z): f.material_index=kg; ng+=1
+            bmesh.ops.dissolve_degenerate(bm,dist=1e-5,edges=bm.edges[:])
+            bm.transform(Mi); bm.to_mesh(me); bm.free(); me.update()
+            dev=max(abs(xpoly(z)-xb(z)) for z in [z0+.25*i for i in range(int((z1-z0)/.25)+1)])
+            stp=max(abs(xpoly(z0+.25*(i+1))-xpoly(z0+.25*i)) for i in range(int((z1-z0)/.25)))
+            print("C33 M6 %s indicator: outer end x %.2f (wrap end %.2f), %d faces body colour, exact bisect on %d chords; chord-to-arc deviation %.3f, largest 0.25 mm sample step %.3f"%(L,xe-2.0,xe,ng,len(chords),dev,stp))
+    c33_lamp_graphic()
+elif C31_NOSE:   # c31 N5/N4: the lamp read as colour on the existing faces (no dents). 'lens dark' is not a filament: it maps to the black.
     R31I,R31O=1.725,1.975   # c31 fix: the rings half as wide (0.25, was 1.6-2.1) and satin silver
     def c31_lamp_graphic():
         for L in "LR":
