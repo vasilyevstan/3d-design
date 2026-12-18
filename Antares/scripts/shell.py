@@ -126,8 +126,8 @@ NOSE = poly('nose_face_y0'); NOSE[:, 0] += -74.8 - NOSE[:, 0].min()   # fit over
 TAIL = poly('tail_face_y0'); TAIL[:, 0] += 75.0 - TAIL[:, 0].max()
 TAIL = np.vstack([[(70.0, 0.0, 9.3), (73.4, 0.0, 9.8), (74.6, 0.0, 10.5)], TAIL[TAIL[:, 2] > 10.6]])  # bumper underside
 # tucked up ~1.7 mm (photo-rear-right: square lower edge)
-BFE = np.array([(0, -71.7, 20.3), (3.5, -71.6, 20.3), (7.5, -70.3, 20.6), (11.5, -69.2, 21.6),
-                (15.5, -68.3, 22.4), (19.0, -67.7, 22.6), (21.5, -67.3, 22.8)])   # bonnet front edge (y, x, z), set
+BFE = np.array([(0, -71.7, 20.3), (3.5, -71.6, 20.3), (7.5, -70.3, 20.6), (11.5, -68.6, 21.6),
+                (15.5, -67.6, 22.4), (19.0, -66.9, 22.6), (21.5, -66.5, 22.8)])   # bonnet front edge (y, x, z), set
 # back at the corners to the photo-side silhouette envelope (raked lamp faces)
 BLE = np.array([(0, 72.3, 31.0), (8.7, 71.8, 31.0), (14.2, 70.9, 31.0), (19.0, 70.1, 31.1),
                 (22.0, 69.5, 31.2)])        # boot lid rear edge (y, x, z): crisp corner z ~31.3 (photo-side crop)
@@ -637,10 +637,10 @@ def face(bvh, coll, cuts, mats):
     hl = [(-72.3, -9.8), (-72.25, -10.3), (-72.1, -11.2), (-71.9, -12.6), (-71.6, -14.5), (-71.2, -17.5), (-70.7, -20.9)]
     unit = hl + [(-70.0, -22.4), (-68.6, -24.4), (-66.6, -25.5), (-64.4, -25.9)]
     patch('lamp_frame', bvh, unit, [17.9, 17.7, 17.6, 17.5, 17.5, 17.4, 17.3, 17.3, 17.3, 17.5, 17.9],
-          [20.6, 21.4, 21.9, 22.1, 22.3, 22.4, 22.3, 22.1, 21.6, 20.6, 19.4], 30, 6, 0.03, 0.3, dark, coll)
+          [20.6, 21.0, 21.3, 21.5, 21.8, 21.9, 21.9, 21.8, 21.4, 20.5, 19.4], 30, 6, 0.03, 0.3, dark, coll)
     patch('headlamp', bvh, hl, [18.1, 17.85, 17.75, 17.7, 17.65, 17.6, 17.55],
-          [20.5, 21.3, 21.75, 21.95, 22.1, 22.15, 22.05], 24, 6, 0.1, 0.3, lamp, coll)
-    patch('indicator', bvh, unit[7:], [17.6, 17.6, 17.8, 18.2], [21.85, 21.4, 20.45, 19.2], 10, 4, 0.1, 0.3,
+          [20.5, 20.9, 21.15, 21.35, 21.6, 21.7, 21.7], 24, 6, 0.1, 0.3, lamp, coll)
+    patch('indicator', bvh, unit[7:], [17.6, 17.6, 17.8, 18.2], [21.65, 21.25, 20.4, 19.2], 10, 4, 0.1, 0.3,
           mats['ind'], coll)
     cutter(patch('cut_grille', bvh, [(-72.4, 9.3), (-72.4, -9.3)], 17.1, 20.0, 8, 3, -0.8, 1.6, tub, coll,
                  mirror=False), cuts)
@@ -648,8 +648,8 @@ def face(bvh, coll, cuts, mats):
     for z0 in (17.9, 18.9):
         patch('grille_slat', bvh, [(-72.4, 9.3), (-72.4, -9.3)], z0, z0 + 0.4, 8, 1, -0.55, 0.3, mats['trim'], coll,
               mirror=False)
-    cutter(patch('cut_fog', bvh, [(-74.2, -14.5), (-73.6, -20.5)], 9.0, 11.0, 6, 2, -0.6, 3.0, tub, coll), cuts)
-    patch('foglamp', bvh, [(-74.2, -14.6), (-73.6, -20.4)], 9.1, 10.9, 6, 2, -0.5, 0.15, lamp, coll)
+    cutter(patch('cut_fog', bvh, [(-74.3, -13.5), (-73.8, -19.5)], 10.2, 12.0, 6, 2, -0.6, 3.0, tub, coll), cuts)
+    patch('foglamp', bvh, [(-74.3, -13.6), (-73.8, -19.4)], 10.3, 11.9, 6, 2, -0.5, 0.15, lamp, coll)
     cutter(patch('cut_intake', bvh, [(-74.8, 12.0), (-74.8, -12.0)], 9.1, 10.6, 10, 2, -0.6, 3.0, tub, coll,
                  mirror=False), cuts)
     patch('intake_floor', bvh, [(-74.8, 12.1), (-74.8, -12.1)], 9.0, 10.7, 10, 2, -0.55, 0.1, tub, coll, mirror=False)
@@ -670,8 +670,9 @@ def face(bvh, coll, cuts, mats):
         secs.append([(x + nx*a, y + ny*a, z) for a, z in ((0.0, zb), (0.0, 8.6), (-1.6, 8.6), (-1.6, zb))])
     secs = secs[::-1] + [[(x, -y, z) for x, y, z in sec] for sec in secs[1:]]
     sweep('spoiler_front', secs, dark, coll, mirror=False)
-    patch('strip_front', bvh, wrapf[:-1] + [(-59.3, -27.6)], [14.5, 14.5, 14.6, 14.7, 14.7, 14.2],
-          [15.3, 15.3, 15.4, 15.5, 15.5, 15.0], 26, 2, 0.05, 0.4, mats['chrome'], coll)
+    # chrome strip only outboard of the plate (photo-front), top at plate-top height rising to the corners
+    patch('strip_front', bvh, [(-74.6, -9.4)] + wrapf[1:-1] + [(-59.3, -27.6)], [15.0, 15.3, 15.4, 15.5, 15.4, 14.9],
+          [15.75, 16.05, 16.15, 16.25, 16.15, 15.65], 26, 2, 0.05, 0.4, mats['chrome'], coll)
 
 
 def resample(pts, step):
@@ -755,11 +756,31 @@ def mirror_head(coll, mats):
     sweep('mirror_glass', glass, mats['grille'], coll)
 
 
+def wipers(bvh, coll, mats):
+    """Two black wiper arms parked along the windscreen base (photo-front: blades from the centre to near each
+    A-pillar), resting on the lower screen frame."""
+    def edge(y):
+        prev = None
+        for x in np.arange(-37.0, -24.0, 0.1):
+            h = bvh.ray_cast(Vector((x, y, 70.0)), Vector((0, 0, -1)))[0]
+            if h is None or (prev is not None and h.z < prev[1] - 2.0):
+                return prev
+            prev = (x, h.z)
+        return prev
+    for name, y0, y1 in (('wiper_l', -2.0, -21.0), ('wiper_r', 16.0, -1.0)):
+        secs = []
+        for y in np.linspace(y0, y1, 12):
+            x, z = edge(y); x, z = x + 0.7, z + 0.15
+            secs.append([(x - 0.3, y, z), (x + 0.3, y, z + 0.25), (x + 0.3, y, z + 0.65), (x - 0.3, y, z + 0.4)])
+        sweep(name, secs, mats['grille'], coll, mirror=False)
+
+
 def blockouts(body, coll, cuts, mats):
     bvh = surface(body)
     lamp, dark = mats['lamp'], mats['grille']
     face(bvh, coll, cuts, mats)
     flank(bvh, coll, cuts, mats)
+    wipers(bvh, coll, mats)
     # rubbing strips: doors and rear bumper (photo-side traces)
     patch('strip_side', bvh, [(-38.9, -28.0), (27.8, -28.0)], [14.6, 15.2], [15.7, 16.3], 30, 2, 0.05, 0.45,
           dark, coll)
