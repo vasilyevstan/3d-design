@@ -1982,3 +1982,34 @@ c31 fixes them and rebuilds the nose, the screen header and the A-section.
 ![c30 (left) and c31 (right): under the rear bumper](views/Closed-c31-rear-bumper.png)
 
 The study is now `Exterior-study.blend` sha256 `a1f5a994bda75f695e062828d68d0d4776e253707d9da2188aa5c7cb846d2cc2`; `build.py` rebuilds it.
+
+## Step 47: round 18, candidate c32, flank detail and tail finish (likeness only)
+
+**Why.** These are the remaining flank and tail items from the c31 catalogues (the critic, challenger and defender).
+
+**What changed** (flags `C32_FLANK`, `C32_TAIL`; 55 objects):
+- **Rubbing strip:** the side photograph shows one bright line on a body-colour moulding with a crease above it. The two silver bars on black are replaced by that, along the same path; this replaces c29's double bright line.
+- **Sill line:** the body break at the photographed sill line (z 9.85) becomes a 0.45 mm groove and step, so it reads as a line.
+- **B-post:** narrowed to 3.2 mm (photographed 3.3) by moving both of its edges.
+- **Roof rear:** eased down where it meets the C-pillar, so it reads less like a visor.
+- **Tail lamps:** the middle tier is a smooth dark smoke lens without ribs. The colour is for display only; it prints in graphite.
+- **Number plate:** the plate and lock sit 1.4 mm higher, in a recess under a lid edge that steps up 1.3 mm. Both rear photographs show this.
+- **Exhaust and boot:** the underbody closers are tucked behind the bumper cover, and the tailpipe gets a cut end. The boot-deck facet is softened.
+
+**Hard gates (all pass):**
+- every changed object is manifold, with no new intersections;
+- nothing outside the write set changed, apart from the boot-deck neighbours, the rear screen seal and the lamp frames, which follow the moved parts;
+- photo-side outline +0.006 mm, with roof excess down from 0.468 to 0.300.
+
+**OPEN:**
+- **Roof rear:** its square end still stands 0.6–0.75 mm above the C-pillar top.
+- **A-pillar foot:** releasing it was tried but gave new intersections and a trim jog, so it is held (`C32_AFOOT=0`) and the green A-pillar still reads a little wide.
+- **Held for later:** narrower door shuts and the arch lip.
+
+![c31 (top) and c32 (bottom), side](views/Closed-c32-side.png)
+
+![c31 (left) and c32 (right): the flank strip and sill](views/Closed-c32-flank.png)
+
+![c31 (left) and c32 (right), rear three-quarter](views/Closed-c32-rear34.png)
+
+The study is now `Exterior-study.blend` sha256 `7900997932949ca7e17615d63d571e71f062f9906e664d0b57126e56a31f2d85`; `build.py` rebuilds it.

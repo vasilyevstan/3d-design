@@ -116,6 +116,10 @@ C29_REFL=int(os.environ.get("ANTARES_C29_REFL","0"))   # c29 2C-2 reflector bowl
 C30_TAIL,C30_SAIL,C30_FIX=(int(os.environ.get("ANTARES_C30_"+k,"1")) for k in ("TAIL","SAIL","FIX"))   # c30 region flags (spec-c30); 0 gives back 7f5fbc0
 C30_TIDY=C30_TAIL and int(os.environ.get("ANTARES_C30_TIDY","1"))   # c30 owner fixes: dark lamp frames, short pipe stub, underbody closed
 C31_HEADER,C31_NOSE,C31_FIX=(int(os.environ.get("ANTARES_C31_"+k,"1")) for k in ("HEADER","NOSE","FIX"))   # c31 region flags (spec-c31); 0 gives back 30b9d32
+C32_FLANK,C32_TAIL,C32_AFOOT=(int(os.environ.get("ANTARES_C32_"+k,d)) for k,d in (("FLANK","1"),("TAIL","1"),("AFOOT","0")))   # c32 region flags (spec-c32); 0 gives back 1126194. AFOOT defaults 0 (F: b3 gave 6 new H1 pairs, trim d2 0.133)
+if C32_TAIL:   # c32 M5: the smoked middle tier reads grey and translucent (display only; the filament stays 02 graphite)
+    SMOKE.diffuse_color=(SM32:=(.07,.07,.075,1)); _sp=SMOKE.node_tree.nodes.get("Principled BSDF")   # c32 eye fix: .16 read pale grey beside the photo's dark smoked tier
+    _sp.inputs["Base Color"].default_value=SM32; _sp.inputs["Roughness"].default_value=.25
 poses = {"bonnet": ((-33.5, 0, 27), 1, 53), "boot": ((BOOT_X, 0, 27.6), 1, -52)}
 for s, label in ((-1, "L"), (1, "R")):
     for x, name in ((XF, "front"), (XR, "rear")):
@@ -141,7 +145,7 @@ def add(obj, group="fixed", colour="green"):
     cols[group].objects.link(obj)
     obj.data.materials.clear()
     glazed = colour == "black" and any(k in obj.name for k in GLAZED) and "trim" not in obj.name
-    smoked=colour=="black" and any(k in obj.name.lower() for k in ("lamp lens","lamp bridge","plate plinth"))
+    smoked=colour=="black" and any(k in obj.name.lower() for k in ("lamp lens","lamp bridge","plate plinth")) and not (C32_TAIL and "lamp bridge" in obj.name.lower())   # c32 eye fix: the plate panel stays dark (glazing black), only the lamp tier is smoked
     obj.data.materials.append(SMOKE if smoked else GLAZING if glazed else MATS[colour])
     groups[group].append((obj, colour))
     if group in rigs:
@@ -282,8 +286,14 @@ def shoulder_h(x): return 3.55-1.65*ease((x-29)/27)   # the rear quarter's shoul
 # skin runs 0.30 outward over a 1.0-tall ramp, then straight down to the bottom.
 K29_Z, K29_H, K29_D = 9.85/1.02002, 1.0/1.02002, .30/1.02002   # finished/FIN (FIN is defined later)
 _KICK=[0]
+_C32F=[C32_FLANK]   # c32 M2 switch
+K32_G,K32_V,K32_D,K32_R=.225/1.02002,.25/1.02002,.45/1.02002,.30/1.02002   # c32 M2 (design): groove half width, groove depth, ledge, ramp
+XB32=(5.67+1.5017904043197632)/1.0200238725679893   # c32 M3: the rear frame B-side's aft edge, finished 6.87 -> 5.67 (design 7.031)
 def Y(x,z):
     h=shoulder_h(x); start=ZB(x)+.35-h
+    if _KICK[0] and _C32F[0] and z<K29_Z+K32_G:   # c32 M2: a 0.45 groove at the break, then the skin steps out 0.45 over 0.30
+        if z<K29_Z-K32_G: return W(x)+curve(K29_Z,LOW)+K32_D*min(1.0,(K29_Z-K32_G-z)/K32_R)
+        return W(x)+curve(max(z,K29_Z),LOW)-K32_V*sin(pi*(z-K29_Z+K32_G)/(2*K32_G))
     if _KICK[0] and z<K29_Z: return W(x)+curve(K29_Z,LOW)+K29_D*min(1.0,(K29_Z-z)/K29_H)
     if z<=16.8: return W(x)+curve(z,LOW)
     if z<start: return W(x)-.54*ease((z-16.8)/(start-16.8))
@@ -334,7 +344,11 @@ def solve(xc,z,yf):
     return x
 def k29_lo(z0):   # a row map that puts rows 2 and 3 on the kick's foot and break, so the break runs level
     if not (C29_FLANK and z0==Z_SILL): return z0
+    if _C32F[0]:   # c32 M2: rows on the ledge's foot and top, three across the groove and its upper edge
+        m={ROWS32[1]:K29_Z-K32_G-K32_R,ROWS32[2]:K29_Z-K32_G,ROWS32[3]:K29_Z-K32_G/2,ROWS32[4]:K29_Z,ROWS32[5]:K29_Z+K32_G/2,ROWS32[6]:K29_Z+K32_G}
+        return lambda f,zhi: m[f] if f in m else z0+(zhi-z0)*f
     return lambda f,zhi: K29_Z-K29_H if f==ROWS[2] else K29_Z if f==ROWS[3] else z0+(zhi-z0)*f
+ROWS32=sorted(set(ROWS)|{.09,.105,.15})   # c32 M2: the door skins' rows (three more low down for the groove)
 def door_tin(xp): return lambda x,z: max(inner_y(x,z)-YP, min(1.58-.16*(x-xp), Y(x,z)-YP-.9))
 def glass_y(z): return 25.8-.33*(z-30.5)
 def fy(z): return glass_y(z)-.35
@@ -921,6 +935,7 @@ ZBC=[(51,32.2),(56,32.0),(62,31.6),(68,31.1),(73.8,30.4)]
 TAIL_CROWN=.55   # round 15: at the trailing edge the lid's centre line stands about .55 above its corners (the first model had none); the lower edge is not touched
 def dz_deck(xf):   # c30 T2 (D12): the deck centre line's raise, finished x in, finished mm out
     s_=lambda t: (lambda u: u*u*(3-2*u))(max(0.,min(1.,t)))
+    if C32_TAIL and xf<=58: return .40*ease5((xf-50)/8)   # c32 2.12 (D16): the rise eases over 8 mm, so no facet at x 52
     if xf<=52: return .40*s_((xf-50)/2)
     if xf<=64: return .40
     return .40*(1-s_((xf-64)/5))
@@ -928,6 +943,8 @@ if C30_TAIL:
     _xs=[48+.01*i for i in range(2301)]; _d=[dz_deck(x) for x in _xs]
     print("T2 keys ok dz(50,52,64,69)=%s max|f''|=%.3f /mm2 (self-check 0.10) C1=%s"%([round(dz_deck(x),3) for x in (50,52,64,69)],
           max(abs(_d[i+1]-2*_d[i]+_d[i-1])/1e-4 for i in range(1,len(_d)-1)),max(abs(_d[i+1]-_d[i]) for i in range(len(_d)-1))<.01))
+    if C32_TAIL: print("C32 2.12 deck: ramp 50-58 max|f''|=%.4f /mm2 (spec 0.03), fall 64-69 max|f''|=%.4f (unchanged)"%(
+          max(abs(_d[i+1]-2*_d[i]+_d[i-1])/1e-4 for i in range(1,len(_d)-1) if _xs[i]<=58.5),max(abs(_d[i+1]-2*_d[i]+_d[i-1])/1e-4 for i in range(1,len(_d)-1) if _xs[i]>=63.5)))
 def boot_top(x,y):
     zs=ZB(x)+.35; cf=1-min(1,(y/(W(x)-2.9))**2); z=zs+(curve(x,ZBC)-zs)*cf
     if C30_TAIL: z+=dz_deck(x*S_BAKE+X_BAKE)/S_BAKE*cf   # c30 T2: scaled by the crown's own factor, so the shoulder holds
@@ -1568,7 +1585,26 @@ for s,L in SIDES:
     rings(L+" rear arch flange",[[ap(AR,t,0),ap(12.9,t,0),ap(12.9,t,2),ap(RC_CUT,t,2),ap(RL,t,2),ap(RL,t,1),ap(AR-li,t,1),ap(AR-li,t,2),
           ap(AR-li,t,2,d1),ap(AR,t,2,d2)] for k,t in enumerate(th) for li,d1,d2 in [leg(k)]],"fixed","green",.08)
     _sd=strip28_dz if C28_FACE else None
-    if C29_FLANK:   # c29 2B-5 (M7): the door moulding's section, level along both doors: silver top edge, black insert, silver centre,
+    if C32_FLANK:   # c32 M1: one body-green moulding (14.45-15.95, 0.30 proud) with the crease ledge above it (15.95-16.30, 0.12 proud) in
+        # the same object, and one 0.45 chrome insert (14.60-15.05, 0.36 proud); the wing takes the same section with c29's ease
+        Z32=[z/FIN for z in (16.30,15.95,15.05,14.60,14.45)]
+        def _sw32(x): return strip28_dz(x)*(1-ease((S_BAKE*x+X_BAKE+38.4)/6))
+        def strip32(name,x0,x1,g_,xb=None,dz=None):
+            xb=xb or (x0,x1); n=max(int(abs(x1-x0)/.5)+2,3); D=dz or (lambda x: 0.)
+            prof=[(Z32[4],.30),(Z32[4]+.5,.30),(Z32[4]+1.0,.30),(Z32[1],.30),(Z32[1]+.04,.12),(Z32[0],.12)]
+            top=[[(x,s*(Y(x,z+D(x))+o),z+D(x)) for z,o in prof] for x in seq(x0,x1,n)]
+            base=[[(x,s*(Y(x,z+D(x))-.4),z+D(x)) for z,o in prof] for x in seq(xb[0],xb[1],n)]
+            return slab(name,top,base,g_,"green",.06)
+        strip32(L+" front door rubbing strip",XF-1.0,4.3,L+"_front_door",xb=(XF-1.0,3.95))
+        strip32(L+" rear door rubbing strip",6.0,RDS_END,L+"_rear_door")
+        strip32(L+" wing rubbing strip",-36.0,XF-2.7,"fixed",xb=(-36.0,XF-3.0),dz=_sw32)
+        strip(L+" wing strip chrome",-35.1,XF-2.8,Z32[3],Z32[2],s,c="silver",out=.36,inn=.1,xb=(-35.1,XF-3.0),dz=_sw32)   # 0.4 further aft: 0.15 lower, its nose met the arch lip
+        for nm,x0,x1 in (("front door",XF-1.0,4.3),("rear door",6.0,RDS_END+.6-.350234)):
+            strip(f"{L} {nm} strip chrome",x0+.6,x1-.6,Z32[3],Z32[2],s,f"{L}_{nm.split()[0]}_door","silver",out=.36,inn=.1)
+        print("C32 M1 %s strip: chrome %.2f-%.2f (%.3f tall), moulding %.2f-%.2f green 0.30, crease to %.2f green 0.12; wing ease to 0 by x -32.4"%(
+              L,Z32[3]*FIN,Z32[2]*FIN,(Z32[2]-Z32[3])*FIN,Z32[4]*FIN,Z32[1]*FIN,Z32[0]*FIN))
+    if C32_FLANK: pass
+    elif C29_FLANK:   # c29 2B-5 (M7): the door moulding's section, level along both doors: silver top edge, black insert, silver centre,
         # black lip (finished 16.30-15.95-15.40-14.90-14.45). The 6 mm ease sits on the wing strip, whose aft end rises onto the doors'
         # centre band: eased on the door's front end it read as a hook, and the photo's door moulding is straight
         _sh29=None
@@ -1579,10 +1615,11 @@ for s,L in SIDES:
     else:
         strip(L+" front door rubbing strip",XF-1.0,4.3,13.7,15.2,s,L+"_front_door",out=.3,xb=(XF-1.0,3.95),dz=_sd)   # the black stops 0.1 under the chrome insert's top, so the two tops are not coplanar
         strip(L+" rear door rubbing strip",6.0,RDS_END,13.7,15.2,s,L+"_rear_door",out=.3)   # R6: ends 0.40 from the arch lip
-    strip(L+" wing rubbing strip",-36.0,XF-2.7,13.7,15.2,s,out=.3,xb=(-36.0,XF-3.0),dz=_sd)   # like the door strips: the black stops 0.1 under the chrome cap's top
-    strip(L+" wing strip chrome",-35.9+(.4 if C28_FACE else 0),XF-2.8,14.75,15.3,s,c="silver",out=.36,inn=.1,xb=(-35.9+(.4 if C28_FACE else 0),XF-3.0),dz=_sd)
+    if not C32_FLANK:
+        strip(L+" wing rubbing strip",-36.0,XF-2.7,13.7,15.2,s,out=.3,xb=(-36.0,XF-3.0),dz=_sd)   # like the door strips: the black stops 0.1 under the chrome cap's top
+        strip(L+" wing strip chrome",-35.9+(.4 if C28_FACE else 0),XF-2.8,14.75,15.3,s,c="silver",out=.36,inn=.1,xb=(-35.9+(.4 if C28_FACE else 0),XF-3.0),dz=_sd)
     strip(L+" side repeater",XF-4.95,XF-3.45,17.05,18.05,s,c="silver",out=.1,inn=.3)   # the wing's indicator repeater, 1.5 ahead of the door's shut line and 1.75 above the chrome (photographs); silver like the front indicator lens
-    for nm,x0,x1 in (("front door",XF-1.0,4.3),("rear door",6.0,RDS_END+.6-.350234)):   # chrome insert along the top of each moulding; on the rear door it stops 0.35 short of the black, as before
+    for nm,x0,x1 in (() if C32_FLANK else (("front door",XF-1.0,4.3),("rear door",6.0,RDS_END+.6-.350234))):   # chrome insert along the top of each moulding; on the rear door it stops 0.35 short of the black, as before
         if C29_FLANK:
             d29=_sh29 if nm=="front door" else None
             # the silver top edge and the silver centre band are one object (two closed slabs), so the moulding adds no new part
@@ -1652,7 +1689,7 @@ for s,L in SIDES:
     g=L+"_front_door"; tin=door_tin(XF)
     xs=[XF-1.75,XF-1.4,XF-.9,XF-.3,XF+.4,XF+1.4,XF+2.9,-22,-18,-14,-10,-6,-2,.5,2.1,3.0]
     _KICK[0]=C29_FLANK
-    side(L+" front door skin",[(x,x,k29_lo(Z_SILL),None,tin) for x in xs]+[(arc(XR),arc(XR),k29_lo(Z_SILL),None,tin)],s,g)
+    side(L+" front door skin",[(x,x,k29_lo(Z_SILL),None,tin) for x in xs]+[(arc(XR),arc(XR),k29_lo(Z_SILL),None,tin)],s,g,rows=ROWS32 if C32_FLANK else ROWS)
     _KICK[0]=0
     bx(L+" front door hinge pad",XF+2,XF+4.4,s*(YP+.8),s*(YP+2),14.2,19.8,g,"green")
     xs=seq(XF+4.6,2.1,14)
@@ -1674,7 +1711,8 @@ for s,L in SIDES:
     # G3 B band (final x 3.1-6.9): the front upright 4.46-5.10 (design), a 0.40 shut gap backed by the fixed B-pillar, then the
     # rear door's upright 5.49-8.24. Below the belt bead's top + 0.4 the front upright stops at 4.75, 0.45 ahead of the rear door skin.
     zb_cut=lambda x: ZB(x)+.9
-    fslab(L+" front frame B-side",[[(x,z) for z in seq(ZB(x)-.35,wt(x)+HD_UP-.12,9)] for x in (4.46,4.6,4.75)]+
+    fslab(L+" front frame B-side",[[(x,z) for z in seq(ZB(x)-.35,wt(x)+HD_UP-.12,9)] for x in ((4.46-.6/S_BAKE if C32_FLANK else 4.46),4.6,4.75)]+   # c32 M3: the front edge 0.6 forward (finished 3.06 -> 2.46)
+         
           [[(x,z) for z in seq(zb_cut(x),wt(x)+HD_UP-.12,9)] for x in (4.77,5.10)],g,s,tuck=belt_tuck)
     # Small radiused returns join the upright to the header; the cabin opening is empty, not black PLA.
     def window_return(name,x,z,sign,r):
@@ -1791,16 +1829,17 @@ for s,L in SIDES:
     xs=([x for x in kn if x<=RC_X0]+seq(RC_X0,RC_T0[0],math.ceil((RC_T0[0]-RC_X0)/.03-1e-9)+1)[1:]
         +[x for a,b in zip(kn,kn[1:]) if a>=RC_T0[0] for x in chord_xs(rear_lo,a,b,err=KERF_ERR,mn=.03)[1:]])
     _KICK[0]=C29_FLANK
-    top6,base6=side(None,[(x,x,k29_lo(rear_lo6(x)),None,tin) for x in XS6],s,grids=True)
+    RW32=ROWS32 if C32_FLANK else ROWS; i6=RW32.index(.33)   # c32 M2: the rear skin takes the same rows; c6's sixth row is .33's index
+    top6,base6=side(None,[(x,x,k29_lo(rear_lo6(x)),None,tin) for x in XS6],s,grids=True,rows=RW32)
     top,base=[],[]
     for x in xs:
         i=max(k for k in range(len(XS6)-1) if XS6[k]<=x+1e-9); t=(x-XS6[i])/(XS6[i+1]-XS6[i])
         o_,i_=([tuple(a[q]+(b[q]-a[q])*t for q in range(3)) for a,b in zip(G[i],G[i+1])] for G in (top6,base6))
         if rear_lo(x)!=rear_lo6(x):
             # one row index for every column (c6's sixth row, f .33), so the rows under it stay continuous from column to column
-            lo=rear_lo(x); zk=o_[6][2]; assert zk-lo>1, (x,lo,zk)
-            for j in range(6):
-                z=lo+(zk-lo)*ROWS[j]/ROWS[6]; o_[j]=(x,s*Y(x,z),z); i_[j]=(x,s*(YP+tin(x,z)),z)
+            lo=rear_lo(x); zk=o_[i6][2]; assert zk-lo>1, (x,lo,zk)
+            for j in range(i6):
+                z=lo+(zk-lo)*RW32[j]/RW32[i6]; o_[j]=(x,s*Y(x,z),z); i_[j]=(x,s*(YP+tin(x,z)),z)
         top.append(o_); base.append(i_)
     _KICK[0]=0
     if C29_FLANK:   # c29 2B-1: above the corner the aft columns lean forward onto the seam (shear eased over 7 ahead of the end)
@@ -1821,7 +1860,7 @@ for s,L in SIDES:
         handle(L+" rear door handle",30.04,24.9,s,g,k=1.4)
     else: handle(L+" rear door handle",31.85,24.9,s,g)
     # below the belt bead the upright's inner face stands 0.3 further in, clear of the door skin's own inner face
-    fslab(L+" rear frame B-side",[[(x,z) for z in seq(ZB(x)-.35,wt(x)+HD_UP-.12,9)] for x in (5.49,6.87,8.24)],g,s,tuck=belt_tuck,
+    fslab(L+" rear frame B-side",[[(x,z) for z in seq(ZB(x)-.35,wt(x)+HD_UP-.12,9)] for x in ((5.49,(5.49+XB32)/2,XB32) if C32_FLANK else (5.49,6.87,8.24))],g,s,tuck=belt_tuck,
           lo=lambda x,z: -.9 if z<ZB(x)+.6 else max(-.6,.01-.61*(1-gh_r(x,z))))
     header_x=25.4; header_z0=wt(header_x)+WT_UP; header_z1=header_z0+HD_UP-WT_UP   # the header ends ahead of the divider's lowest point
     # c9 R3: the rail's fixed columns end before x 24.8 and before the divider's own columns, so x rises strictly
@@ -1838,7 +1877,8 @@ for s,L in SIDES:
     dxf=0. if R3_FB>=1 else xd(ZB(38)-.05)-xd_c8(ZB(38)-.05)   # c9 R3: the cheek follows the divider's foot (fallback 1: c8 x)
     CHEEK_X0,CHEEK_X1=35.49+dxf,38.43+dxf; cheek_top=ZB(38)+.5+.8   # ends 0.2 ahead of the belt bead's end
     if not C29_GLASS: fslab(L+" quarter cheek",[[(x,z) for z in seq(ZB(x)+.3,cheek_top,4)] for x in seq(CHEEK_X0,CHEEK_X1,9)],g,s,tuck=belt_tuck)   # c29 2A-3: deleted, the divider's foot meets the shut   # tucked like the frames: the belt bead stays proud of it
-    window_return("rear header return",8.24,wt(8.24)+WT_UP,1,2.4)
+    xr32=XB32 if C32_FLANK else 8.24   # c32 M3: the return starts at the B-side's new aft edge, as it did at the old one (0.05 inside it overlaps the upright)
+    window_return("rear header return",xr32,wt(xr32)+WT_UP,1,2.4)
     tx1=min(24.8,min(xd(z)-.85 for z in (header_z1-.55,header_z1))-.1)
     trim_cols=[[(x,z) for z in seq(wt(x)+HD_UP-.55,wt(x)+HD_UP,2)] for x in seq(5.49,tx1,14)]
     trim_cols.append([(xd(z)-.85,z) for z in (header_z1-.55,header_z1)])
@@ -1849,9 +1889,9 @@ for s,L in SIDES:
     if not no_glass:   # G1: the rear door's pane, up to the divider (0.35 into it, square to its lean)
         zdiv=lambda x: 29.4+(xd(29.4)-1.175+.47-x)/XDS
         top=lambda x: min(wt(x)+WT_UP,zdiv(x)-.35)
-        xe=8.24-.35
+        xg=(XB32 if C32_FLANK else 8.24)-.35; xe=xg
         while top(xe+.2)+.35-(ZB(xe+.2)+.15)>=.7: xe+=.2
-        fslab(L+" rear door glass",[[(x,z) for z in seq(ZB(x)+.15,top(x),9)+[top(x)+.35]] for x in seq(7.89,xe,40)],
+        fslab(L+" rear door glass",[[(x,z) for z in seq(ZB(x)+.15,top(x),9)+[top(x)+.35]] for x in seq(xg,xe,40)],
               g,s,"black",lo=pane_lo(top),hi=.45,tuck=belt_tuck)
 
 # ---------------------------------------------------------------- D. roof, rails, pillars
@@ -1866,8 +1906,11 @@ def x_end(y):
 def roof_fix(x): return ease((x-26.8)/1.7)    # 0 over the doors, 1 behind the rear door's shut line
 def roof_rw(x):
     d=gy(x,wt(x)+HD_UP)-1.24; f=roof_fix(x); return d*(1-f)+(gh_out(x)-.1)*f
+RR32_A,RR32_X0,RR32_L=.95,27.0,6.0   # c32 M4 (finished): the roof-rear return's amplitude, start and length (F1: .85, 26, 7)
+def rr32(x):   # c32 M4: the roof top falls into the C-pillar head over x 27 -> 33 (finished); 0 ahead of 27, so the crown is untouched
+    return -RR32_A*ease5(((S_BAKE*x+X_BAKE)-RR32_X0)/RR32_L)/FIN if C32_TAIL else 0.
 def roof_sec(x):
-    RW=roof_rw(x); R=ROLL_R; c=1.2*crown(x); r2=ry2(x)**2; z0=zc2(x)-roll_off(x)
+    RW=roof_rw(x); R=ROLL_R; c=1.2*crown(x); r2=ry2(x)**2; z0=zc2(x)-roll_off(x)+rr32(x)
     th=.3
     for _ in range(30):
         y0=RW-R+R*sin(th); th=math.atan(2*c*y0/r2)
@@ -2445,21 +2488,29 @@ for s_ in (-1,1):   # R3: a web 0.40 behind the lid's inner face backs the lid's
     band("Lid side shut web",[(rx(y),s_*y) for y in seq(LS-.6,LID_END+(0. if C30_TAIL else .3),12)],LID_FOOT-.40/1.02002,LZ[3]+1.6,.6,"fixed","black",C=(40,0),lean=LD,zl=18,sub=2,out=-1.62/1.02002,mirror=False)
 band("Tail shut web",[(rx(y),y) for y in seq(0,LS_FIXED,24)],RB_TOP-.6,LID_FOOT+.5,.6,"fixed","black",C=(40,0),lean=LD,zl=18,sub=2,out=-1.62/1.02002)
 # Black tail panel across the lid between the outer units, carrying the inner units; it follows the lid face.
-band("Tail lamp bridge",[(rx(y),y) for y in seq(0,LS-.1,18)],LZ[0],LZ[3],.6,"boot","black",C=(40,0),lean=LD,zl=18,out=.12,sub=2)
+def pl32(y):   # c32 M6 (finished in and out): the recess over the plate, 1.30 at the centre, 0 outside |y| 10.3
+    return 1.30*(1-ease5((abs(y)-8.8)/1.5))
+if C32_TAIL:   # c32 M6: the bridge's top rises into a recess over the plate (dense columns, so the ease is resolved)
+    band("Tail lamp bridge",[(rx(y),y) for y in seq(0,LS-.1,18)],LZ[0],lambda x,y: LZ[3]+pl32(y*S_BAKE)/FIN,.6,"boot","black",C=(40,0),lean=LD,zl=18,out=.12,sub=8)
+    _p=[pl32(.01*i) for i in range(1201)]
+    print("C32 M6 pl32: 0 at 0 %.3f, at 8.8 %.3f, at 10.3 %.4f; C1 max|dp| %.5f, max|d2p|/h2 %.3f"%(_p[0],pl32(8.8),pl32(10.3),
+          max(abs(a-b) for a,b in zip(_p,_p[1:])),max(abs(_p[i+1]-2*_p[i]+_p[i-1])/1e-4 for i in range(1,1200))))
+else: band("Tail lamp bridge",[(rx(y),y) for y in seq(0,LS-.1,18)],LZ[0],LZ[3],.6,"boot","black",C=(40,0),lean=LD,zl=18,out=.12,sub=2)
+PL32=1.40/FIN if C32_TAIL else 0.   # c32 M6: plate, bezels and lock up 1.40 finished
 # The plate sits 1 mm lower than first drawn: in the straight rear photograph its frame top is 2.3 below the lamp tops, its foot 6.1.
 # Round 15: 17.2 x 4.0 outside (the photographed plate is 4.3 times as wide as it is tall) and its face sits .5 inside the frame.
 for y0,y1,z0,z1 in ((-8.6,-8.1,20.1,24.1),(8.1,8.6,20.1,24.1),
                      (-8.2,8.2,20.1,20.6),(-8.2,8.2,23.6,24.1)):
-    weld_slivers(band("Rear plate bezel",[(rx(y),y) for y in seq(y0,y1,8)],z0,z1,.82,"boot","black",C=(40,0),
+    weld_slivers(band("Rear plate bezel",[(rx(y),y) for y in seq(y0,y1,8)],z0+PL32,z1+PL32,.82,"boot","black",C=(40,0),
                       lean=LD,zl=18,mirror=False,out=.74,r=.16,sub=1))   # the frame stands .5 proud of the plate blank, so the plate sits recessed in it
-band("Rear plate blank",[(rx(y),y) for y in seq(-8.1,8.1,7)],20.6,23.6,.6,"boot","silver",C=(40,0),lean=LD,zl=18,mirror=False,out=.24,sub=2)   # fills the bezel's aperture exactly (overlapping it by 0.1 left a ragged fringe where the blank's face crossed the bezel's rounded edge) and stands 0.12 off the panel behind, so no pixel of it z-fights
+band("Rear plate blank",[(rx(y),y) for y in seq(-8.1,8.1,7)],20.6+PL32,23.6+PL32,.6,"boot","silver",C=(40,0),lean=LD,zl=18,mirror=False,out=.24,sub=2)   # fills the bezel's aperture exactly (overlapping it by 0.1 left a ragged fringe where the blank's face crossed the bezel's rounded edge) and stands 0.12 off the panel behind, so no pixel of it z-fights
 def badge(name,yc,zc,a,b,out,n=28):
     # A low oval relief on the tail panel: a buried base, the outline at the face, a rounded shoulder and a flat top.
     rows=[[(rxz(yc+a*k*cos(t),zc+b*k*sin(t))+o,yc+a*k*cos(t),zc+b*k*sin(t)) for t in seq(0,2*pi,n+1)[:-1]]
           for k,o in ((1,-.5),(1,0),(.92,out*.6),(.8,out))]
     return rings(name,rows,"boot","silver")
 # c6 Item 0: no badges on the tail panel (the rear oval is removed; the boot lock stays)
-badge("Boot lock",0,25.3,.45,.45,.3)           # the lock cylinder above the plate, level with the inner units' upper bands
+badge("Boot lock",0,25.3+PL32,.45,.45,.3)           # the lock cylinder above the plate, level with the inner units' upper bands
 for s,L in SIDES:
     xs=jx(54.6,68.0,2,10)
     slab(L+" boot lid side rail",[[(x,s*y,boot_top(x,s*y)-1.0) for y in seq(lid_rs(x)-1.3,lid_rs(x),3)] for x in xs],
@@ -2675,7 +2726,7 @@ def c30_lamp_trims(L,s,group,near,far,tree,ulift):
     ende=lambda length: [j for j,l in enumerate(length) if l>=length[-1]-C30_W-1e-6]
     mids=lambda length: [j for j,l in enumerate(length) if C30_W+.03<l<length[-1]-C30_W-.03]   # dividers stop 0.03 short of the end members
     plan=lamp_plan(group,near,far)
-    tplan=lamp_plan("boot",.01,far) if group=="boot" else plan   # the inner frame's top line runs on across the plate panel to the centre
+    tplan=lamp_plan("boot",(10.3/FIN if C32_TAIL else .01),far) if group=="boot" else plan   # the inner frame's top line runs on across the plate panel to the centre; c32 M6: it stops at the plate recess's edge
     ztop=LZ[3] if group=="fixed" else IZ[3]
     grids=[bar(tplan,LZ[3]+.03,C30_TOP,C30_FP,ext=True),bar(plan,LZ[0],LZ[0]+C30_W,C30_FP),
            bar(plan,LZ[0],ztop,C30_FP,js=ends),bar(plan,LZ[0],ztop,C30_FP,js=ende)]
@@ -2706,7 +2757,7 @@ for s,L in SIDES:
                 drop_hi=max(0 if group=="fixed" else rcorner(l,.52), 0 if group=="boot" else rcorner(length[-1]-l,1.2))
                 lo=z0+(drop_lo if z0==LZ[0] else 0); hi=z1-(drop_hi if z1==LZ[3] else 0)
                 tc,bc=[],[]
-                rib=C30_TAIL and name=="smoked lamp lens"
+                rib=C30_TAIL and not C32_TAIL and name=="smoked lamp lens"   # c32 M5: the smoked tier runs smooth
                 for z in (c30_rib_zs(lo,hi) if rib else seq(lo,hi,7)):
                     px,y,nx,ny,corner=closed_lamp_station(l,length[-1],z,raw) if shell_only and group=="fixed" else raw
                     u=(z-LZ[0])/(LZ[3]-LZ[0])
@@ -4016,18 +4067,33 @@ def c30_tidy():
         tops=[min(min([z for z in (up_hit(x,s_*y) for x in (XA,XF)) if z is not None]+[17.1/S_BAKE])-.10/S_BAKE,17.0/S_BAKE) for y in ys]
         # outboard of the pipe (|y| 21) the lower edge climbs to 1.5 under the lifted lip, so no flap hangs at the corner
         bots=[zlo+(max(zlo,zt_-1.5/S_BAKE)-zlo)*ease((y*S_BAKE-21.0)/(yo*S_BAKE-21.0)) for y,zt_ in zip(ys,tops)]
+        if C32_TAIL:   # c32 2.10: the closer's foot rises to 0.3 above the cover's lower edge at its |y|, so it hides behind the cover
+            def low32(y):
+                hs=[h[0].z for x in seq(XF,75.0,60) for h in [ctree.ray_cast(Vector((x,s_*y,0)),Vector((0,0,1)))] if h[0] is not None]
+                return min(hs) if hs else None
+            lows=[low32(y) for y in ys]
+            bots=[max(b,(lw+.30/S_BAKE) if lw is not None else b) for b,lw in zip(bots,lows)]
+            bots=[min(b,t-.45/S_BAKE) for b,t in zip(bots,tops)]
+            print("C32 2.10 %s closer: cover lower edge %.2f-%.2f, foot %.2f-%.2f, top %.2f-%.2f finished"%(L,min(l for l in lows if l)*S_BAKE,
+                  max(l for l in lows if l)*S_BAKE,min(bots)*S_BAKE,max(bots)*S_BAKE,min(tops)*S_BAKE,max(tops)*S_BAKE))
         grid=lambda x:[[(x,s_*y,zb_+(zt_-zb_)*k/8) for k in range(9)] for y,zt_,zb_ in zip(ys,tops,bots)]
         slab(L+" tail underbody closer",grid(XA),grid(XF),"fixed","black",.05)
         print("c30 tidy: %s closer |y| %.2f-%.2f, top %.2f-%.2f finished"%(L,ys[0]*S_BAKE,ys[-1]*S_BAKE,min(tops)*S_BAKE,max(tops)*S_BAKE))
     return XA+.03/S_BAKE
 if C30_TIDY: PIPE_IN=c30_tidy()
+P32_DX,P32_K=(.65/S_BAKE,.70/(2*PIPE_R*S_BAKE)) if C32_TAIL else (0.,0.)   # c32 2.11: the tip 0.65 further out at its centre, cut so its top stands +1.0 and its foot +0.3
+PIPE_X+=P32_DX
+def p32(rows):   # c32 2.11: every ring past the inlet leans about y (top aft), so the tube ends in a slanted cut
+    return [rows[0]]+[[(x+P32_K*(z-PIPE_Z),y,z) for x,y,z in r] for r in rows[1:]] if P32_K else rows
+if C32_TAIL: print("C32 2.11 pipe: tip centre x %.3f finished (top %.3f, foot %.3f), cut %.1f deg, inlet %.3f"%(PIPE_X*S_BAKE+X_BAKE,
+      (PIPE_X+P32_K*PIPE_R)*S_BAKE+X_BAKE,(PIPE_X-P32_K*PIPE_R)*S_BAKE+X_BAKE,math.degrees(math.atan(P32_K)),PIPE_IN*S_BAKE+X_BAKE))
 if C30_TAIL:   # c30 T8: the tip rolls over on a 0.45 lip (quarter round, r .22) into the 0.5 bore
     _lr=.45/2/S_BAKE
-    rings("Tailpipe",pipe_rows([(PIPE_IN,PIPE_R)]+[(PIPE_X-_lr+_lr*sin(a),PIPE_R-_lr+_lr*cos(a)) for a in seq(0,pi/2,6)]+
-                               [(PIPE_X,.7),(PIPE_X-.2,.5),(PIPE_X-1.1,.5),(PIPE_X-1.2,.3)],PIPE_Y,PIPE_Z),"fixed","silver",.04)
+    rings("Tailpipe",p32(pipe_rows([(PIPE_IN,PIPE_R)]+[(PIPE_X-_lr+_lr*sin(a),PIPE_R-_lr+_lr*cos(a)) for a in seq(0,pi/2,6)]+
+                               [(PIPE_X,.7),(PIPE_X-.2,.5),(PIPE_X-1.1,.5),(PIPE_X-1.2,.3)],PIPE_Y,PIPE_Z)),"fixed","silver",.04)
 else:
     rings("Tailpipe",pipe_rows([(PIPE_IN,PIPE_R),(PIPE_X-.25,PIPE_R),(PIPE_X,PIPE_R-.1),(PIPE_X,.7),(PIPE_X-.2,.5),(PIPE_X-1.1,.5),(PIPE_X-1.2,.3)],PIPE_Y,PIPE_Z),"fixed","silver",.04)   # the bore is .5, so the wall is 0.7
-rings("Tailpipe core",pipe_rows([(PIPE_X-1.25,.53),(PIPE_X-.6,.53)],PIPE_Y,PIPE_Z),"fixed","black")   # .03 into the wall, so their surfaces never share a plane
+rings("Tailpipe core",pipe_rows([(PIPE_X-1.25,.53),(PIPE_X-.6,.53)],PIPE_Y,PIPE_Z) if not P32_K else [[(x+P32_K*(z-PIPE_Z),y,z) for x,y,z in r] for r in pipe_rows([(PIPE_X-1.25,.53),(PIPE_X-.6,.53)],PIPE_Y,PIPE_Z)],"fixed","black")   # .03 into the wall, so their surfaces never share a plane
 
 # ---------------------------------------------------------------- G. wheels, interior, engine bay
 # c5 (round 18, ruling-c5-final): the exterior study's wheels, built only with --shell-only; Phase B keeps the c4 wheel
@@ -4626,7 +4692,8 @@ def dYo31(z): return 2.69-.0486*(max(z,30.8)-30.8)
 def dYi31(z): return .65+.137*(max(z,30.8)-32.5)
 def mir31_dy(xf): return -1.25*max(0.,min(1.,(xf+28.67)/8.22))   # c31 N10 fallback F3 (head -1.25 only, root held): with the foot held, any root move drives the housing into the frame foot and the door skin's top (H1)
 C31_FOOT=0   # c31 N1 deviation: the foot stays (the fixed Screen base's outer wedge, |y| 22.47-23.97 up to z 32.9, and the cowl end show beside any moved foot)
-def wfoot31(zf): return 1.0 if C31_FOOT else ease5((zf-33.4)/5.0)   # c31 N1 deviation: the section move is weighted in over z 33.4-38.4 (a product, so no kink where a cap would take over), above the fixed Screen base's outer wedge (top z 32.84 plus its bevel), behind the mirror head in F
+A32_Z0,A32_L=28.8,4.0   # c32 2.13 (AFOOT): the foot's weight runs in over z 28.8-32.8 (F1: 28.8-31.8)
+def wfoot31(zf): return 1.0 if C31_FOOT else ease5((zf-A32_Z0)/A32_L) if C32_AFOOT else ease5((zf-33.4)/5.0)   # c31 N1 deviation: the section move is weighted in over z 33.4-38.4 (a product, so no kink where a cap would take over), above the fixed Screen base's outer wedge (top z 32.84 plus its bevel), behind the mirror head in F
 def fade31(xf): return 1-ease5((xf+16.0)/8.0)   # c31 N1 deviation: 0 at x >= -8, so the header corner and the cant rail stay on the roof edge (H1)
 C31_ROSTER=("A-pillar","front frame","front frame trim","A-foot trim sweep")
 def c31_move():
@@ -4679,10 +4746,33 @@ def c31_move():
                     gaps.append(abs(w.y)*S-max(near)); w.y=math.copysign(t/S,w.y); v.co=Mi@w
             o.data.update()
         print("C31 N10 %s: head dy %.2f, root 0 (F3); arm inboard gap before seating %s -> 0.05"%(L,mir31_dy(-20.45),"%.2f..%.2f"%(min(gaps),max(gaps)) if gaps else "none"))
+def c32_foot():   # c32 2.13: the followers take the outer section's field dYo31*wfoot31*fade31, so nothing fixed shows beside the foot
+    S,X=S_BAKE,X_BAKE
+    def mv(o,g):
+        M=o.matrix_world; Mi=M.inverted(); dm=0.
+        for v in o.data.vertices:
+            w=M@v.co; xf,zf,a=w.x*S+X,w.z*S,abs(w.y)*S
+            d=dYo31(zf)*wfoot31(zf)*fade31(xf)*g(xf,zf,a)
+            if d>1e-9: w.y-=math.copysign(d/S,w.y); v.co=Mi@w; dm=max(dm,d)
+        o.data.update(); print("C32 AFOOT %s: max inboard move %.2f"%(o.name,dm))
+    mv(bpy.data.objects["Screen base"],lambda xf,zf,a: ease5((a-21.97)/.5))   # the outer wedge (|y| 22.47-23.97) moves whole
+    for L in ("L","R"):
+        mv(bpy.data.objects[f"{L} front door skin"],lambda xf,zf,a: 1-ease5((xf+31.2)/6.0))   # the skin's top front 6 mm
+        for n in ("mirror housing","mirror face","mirror arm"): mv(bpy.data.objects[f"{L} {n}"],lambda xf,zf,a: 1.)
+    # trim smoothness (c12 style): the A-foot trim sweep's centre line, |d2 y| between 0.5 mm samples over z 28-40
+    for L in ("L","R"):
+        o=bpy.data.objects[f"{L} A-foot trim sweep"]; P=[(o.matrix_world@v.co)*S for v in o.data.vertices]
+        bins={}
+        for p in P:
+            if 28.0<=p.z<=40.0: bins.setdefault(int(p.z/.5),[]).append(p)
+        c=[sum((q for q in bins[k]),Vector())/len(bins[k]) for k in sorted(bins)]
+        ys=[abs(q.y) for q in c]; d2=[abs(ys[i+1]-2*ys[i]+ys[i-1]) for i in range(1,len(ys)-1)]; d1=[abs(b-a) for a,b in zip(ys,ys[1:])]
+        print("C32 AFOOT %s trim sweep: %d bins z 28-40, max|d2| %.3f (limit 0.10), max step %.3f"%(L,len(c),max(d2) if d2 else -1,max(d1) if d1 else -1))
 if C31_HEADER:
     assert abs(dYo31(30.8)-2.69)<.02 and abs(dYo31(39.6)-2.26)<.02 and abs(dYi31(32.5)-.65)<.02 and abs(dYi31(39.7)-1.64)<.02 and fade31(-8)==0
     print("C31 dY31 OK (fade 0 at x -8, foot held, weight z 33.4-38.4, %.2f); C31 mir31 F3 %.2f"%(C31_FOOT,mir31_dy(-20.45)))
     c31_move()
+    if C32_AFOOT: c32_foot()
 if os.environ.get("ANTARES_SELFCHECK"): print("SELFCHECK: in-build self-checks passed; stopping before the bake (nothing saved)"); sys.exit(0)
 T_BAKE=bake_scale()
 for job in SPLITS: cut_part(*job,T_BAKE)
