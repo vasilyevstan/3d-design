@@ -54,7 +54,7 @@ def render_all(outdir):
                  clay_disc=((0.72, 0.72, 0.74), 0.0, 0.25), clay_exhaust=((0.6, 0.6, 0.6), 0.0, 0.3),
                  clay_chrome=((0.85, 0.85, 0.86), 0.0, 0.15), clay_lamp=((0.9, 0.92, 0.95), 0.0, 0.1),
                  clay_tail=((0.45, 0.02, 0.02), 0.0, 0.2), clay_smoke=((0.06, 0.03, 0.03), 0.0, 0.2),
-                 clay_trim=((0.012, 0.012, 0.012), 0.0, 0.5))
+                 clay_trim=((0.012, 0.012, 0.012), 0.0, 0.5), clay_ind=((0.86, 0.85, 0.82), 0.0, 0.1))
     keep = {m.name: (tuple(m.diffuse_color), m.metallic, m.roughness) for m in bpy.data.materials}
     for m in bpy.data.materials:
         if m.name in GREEN:

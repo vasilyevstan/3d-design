@@ -216,14 +216,18 @@ def face(bvh, coll, cuts, mats):
           [20.6, 21.0, 21.3, 21.5, 21.8, 21.9, 21.9, 21.8, 21.4, 20.5, 19.4], 30, 6, 0.03, 0.3, dark, coll)
     patch('headlamp', bvh, hl, [18.1, 17.85, 17.75, 17.7, 17.65, 17.6, 17.55],
           [20.5, 20.9, 21.15, 21.35, 21.6, 21.7, 21.7], 24, 6, 0.1, 0.3, lamp, coll)
-    patch('indicator', bvh, unit[7:], [17.6, 17.6, 17.8, 18.2], [21.65, 21.25, 20.4, 19.2], 20, 8, 0.1, 0.3,
-          mats['ind'], coll)
+    # photo-front: lamp and indicator read as one clear unit, only a thin seam between them (no dark frame gap)
+    patch('indicator', bvh, [(-70.62, -21.15)] + unit[7:], [17.55, 17.6, 17.6, 17.8, 18.2],
+          [21.7, 21.65, 21.25, 20.4, 19.2], 20, 8, 0.1, 0.3, mats['ind'], coll)
     cutter(patch('cut_grille', bvh, [(-72.4, 9.3), (-72.4, -9.3)], 17.1, 20.0, 8, 3, -0.8, 1.6, tub, coll,
                  mirror=False), cuts)
     patch('grille_floor', bvh, [(-72.4, 9.4), (-72.4, -9.4)], 17.0, 20.2, 8, 3, -0.74, 0.1, tub, coll, mirror=False)
     for z0 in (17.9, 18.9):
         patch('grille_slat', bvh, [(-72.4, 9.3), (-72.4, -9.3)], z0, z0 + 0.4, 8, 1, -0.55, 0.3, mats['trim'], coll,
               mirror=False)
+    for yb in (-4.2, 4.2):          # photo-front: two vertical grille bars either side of the centre
+        patch('grille_bar', bvh, [(-72.4, yb + 0.25), (-72.4, yb - 0.25)], 17.2, 19.9, 1, 3, -0.55, 0.3, mats['trim'],
+              coll, mirror=False)
     cutter(patch('cut_fog', bvh, [(-74.3, -13.5), (-73.8, -19.5)], 10.2, 12.0, 6, 2, -0.6, 3.0, tub, coll), cuts)
     patch('foglamp', bvh, [(-74.3, -13.6), (-73.8, -19.4)], 10.3, 11.9, 6, 2, -0.5, 0.15, lamp, coll)
     cutter(patch('cut_intake', bvh, [(-74.8, 12.0), (-74.8, -12.0)], 9.1, 10.6, 10, 2, -0.6, 3.0, tub, coll,
