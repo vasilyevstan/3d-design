@@ -234,8 +234,8 @@ def face(bvh, coll, cuts, mats):
     wrapf = [(-74.6, 0.0), (-74.4, -16.0), (-73.4, -21.0), (-71.2, -24.6), (-68.0, -26.6), (-62.5, -27.3)]
     # black lower spoiler (separate part): photo-side outline steps back under the bumper face to x -71.3 (y 0) /
     # -68.4 (y -25) and runs back to the arch with its bottom at z 5.5 to 6
-    lip = [(-71.3, 0.0, 6.0), (-71.0, -8.0, 5.95), (-70.4, -14.0, 5.9), (-69.5, -19.0, 5.8), (-68.6, -23.0, 5.7),
-           (-67.4, -25.6, 5.6), (-64.5, -26.6, 5.55), (-61.0, -26.9, 5.6)]
+    lip = [(-71.3, 0.0, 6.0), (-71.0, -8.0, 5.95), (-70.4, -14.0, 5.9), (-69.5, -19.0, 5.8), (-68.6, -22.4, 5.7),
+           (-67.2, -24.6, 5.6), (-64.5, -25.6, 5.55), (-61.0, -25.9, 5.6)]   # corners 1 mm inside the bumper return
     L = resample(np.array(lip), 0.6); secs = []
     for k, (x, y, zb) in enumerate(L):
         t = L[min(k + 1, len(L) - 1), :2] - L[max(k - 1, 0), :2]; t /= np.linalg.norm(t); nx, ny = t[1], -t[0]

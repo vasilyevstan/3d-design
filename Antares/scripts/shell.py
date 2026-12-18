@@ -295,7 +295,7 @@ def top_edge(ring, front):
     """Overwrite rows 9..14 of the end ring with the bonnet front / boot lid rear edge."""
     E = BFE if front else BLE; y8 = -ring[8][1]
     if front:       # wing top meets the bonnet corner (no notch where it poked ahead of and above it)
-        ring[8] = [E[-1, 1] - 0.2, ring[8][1], min(ring[8][2], E[-1, 2] + 0.2)]
+        ring[8] = [E[-1, 1] - 0.2, ring[8][1], min(ring[8][2], E[-1, 2] - 0.15)]
     for j, s in zip(range(9, 15), P['cap_s'][1:]):
         yy = y8*s; ring[j] = [lin(yy, E[:, 0], E[:, 1]), -yy, lin(yy, E[:, 0], E[:, 2])]
     ring[14][1] = 0.0
