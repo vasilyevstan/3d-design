@@ -33,11 +33,11 @@ P = dict(
     bon_crease=(0.47, 0.62), bon_valley=0.0,  # bonnet creases (row 11) from the lamp inner ends to the scuttle; centre dip
     s_roof=[0.62, 0.36, 0.15],         # roof/screen rows 11..13 as fractions of the rail half-breadth
     glass_g=0.458,                     # side glass tumblehome: half-breadth lost per mm of height (belt -> DLO top)
-    ws_base_dy=0.5, ws_base_dz=0.6, ws_top_drop=0.5, rs_y=19.5, rs_z_base=33.2, rail_dz=0.8, rail_dy=1.0, ws_bow=1.3, rs_bow=1.1,
+    ws_base_dy=0.5, ws_base_dz=0.6, ws_top_drop=0.15, rs_y=19.5, rs_z_base=33.2, rail_dz=0.8, rail_dy=1.0, ws_bow=1.3, rs_bow=1.1,
     nose_g=[0.0, 0.08, 0.19, 0.30, 0.40, 0.62, 1.0],   # front cap plan set-back (fraction, at cap_s) below the bumper top:
     # photo-side silhouette envelope (the nose is pointed in plan: 1.0 mm back at y 8, 1.7 at y 14, 2.2 at y 18)
     camber_pow=2.2, cap_p=(4.5, 2.5), cap_s=[1.0, 0.93, 0.8, 0.6, 0.4, 0.2, 0.0], cap_f=[0.3, 0.56, 0.78],
-    under_in=2.5, under_end=0.6, lip_drop=-0.5, corner_in=0.8, shell_t=1.0, tub_in=1.6,
+    under_in=2.5, under_end=0.6, lip_drop=-0.5, corner_in=0.8, shell_t=1.0, tub_in=1.6, tub_top=0.6,
     disc_y=2.0, tail_lift=0.8, tail_roll=1.2, crease=dict(bonnet=0.55, shoulder=0.9, edge=0.9, front=1.0, bumper=0.85, sill=0.5, hole=1.0),
     fit_iters=6, corner_deg=40.0,
 )
@@ -482,7 +482,7 @@ def main():
     obs = {}
     tub_v = verts.copy(); ti = P['tub_in']        # tub: the same cage moved inward/down (no window holes)
     tub_v[:, 1] = np.sign(tub_v[:, 1])*np.maximum(np.abs(tub_v[:, 1]) - ti, 0.0)
-    tub_v[:, 2] -= ti*np.clip((tub_v[:, 2] - 18.0)/4.0, 0.0, 1.0)
+    tub_v[:, 2] -= P['tub_top']*np.clip((tub_v[:, 2] - 18.0)/4.0, 0.0, 1.0)   # screens: dark fill 0.6 below the skin
     tub_v[:, 2] += 2*ti*np.clip((14.0 - tub_v[:, 2])/4.0, 0.0, 1.0)
     tub_v[:, 0] -= np.sign(tub_v[:, 0])*2*ti*np.clip((np.abs(tub_v[:, 0]) - 55.0)/5.0, 0.0, 1.0)
     for name, win, mat, V_ in (('body', True, 'body', verts), ('tub', False, 'tub', tub_v)):

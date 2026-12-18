@@ -126,15 +126,17 @@ def arches(bvh, coll, mats):
         bm = bmesh.new(); bm.faces.new([bm.verts.new(p) for p in wall])
         me = bpy.data.meshes.new('liner_wall_' + tag); bm.to_mesh(me); bm.free()
         mirror_mod(add_obj('liner_wall_' + tag, me, mats['tub'], coll), merge=False)
+        angs = [math.radians(4 + 172*k/n) for k in range(n + 1)]; Y = {}
+        for dr in (0.0, 0.7):       # side half-breadth along the lip, median-filtered (grazing rays jump: saw-tooth)
+            prev = -HBM(xc); col = []
+            for a in angs:
+                y = side_y(bvh, xc + (r + dr)*math.cos(a), zc + (r + dr)*math.sin(a))
+                prev = y if y is not None and abs(y + HBM(xc)) < 2.5 else prev; col.append(prev)
+            col = np.array(col); Y[dr] = [float(np.median(col[max(0, k - 3):k + 4])) for k in range(len(col))]
         secs = []
-        ys = {}
-        for a in [math.radians(4 + 172*k/n) for k in range(n + 1)]:
-            sec = []
-            for dr, dy in ((0.0, -0.05), (0.7, -0.05), (0.7, 0.45), (0.0, 0.45)):
-                x, z = xc + (r + dr)*math.cos(a), zc + (r + dr)*math.sin(a)
-                y = side_y(bvh, x, z); ys[dr] = y if y is not None and abs(y + HBM(xc)) < 2.5 else ys.get(dr, -HBM(xc))
-                sec.append((x, ys[dr] - 0.35 + dy if dy < 0 else ys[dr] + dy, z))
-            secs.append(sec)
+        for k, a in enumerate(angs):
+            secs.append([(xc + (r + dr)*math.cos(a), Y[dr][k] - 0.4 if dy < 0 else Y[dr][k] + dy, zc + (r + dr)*math.sin(a))
+                         for dr, dy in ((0.0, -0.05), (0.7, -0.05), (0.7, 0.45), (0.0, 0.45))])
         sweep('arch_lip_' + tag, secs, mats['body'], coll)
 
 
@@ -261,7 +263,7 @@ def resample(pts, step):
     return np.c_[[np.interp(t, seg, pts[:, k]) for k in range(pts.shape[1])]].T
 
 
-def side_rib(name, bvh, xz, w, d_out, d_in, mat, coll, yfun=None, push=0.0, centre=None):
+def side_rib(name, bvh, xz, w, d_out, d_in, mat, coll, yfun=None, push=0.0, centre=None, smooth_y=0):
     """Tube along a side path (x, z), w wide in the side plane, from d_out outside to d_in inside the body side
     (horizontal ray), or around the plane yfun(x, z) where the side is open (windows). push moves the path away
     from a centre point (x, z) in the side plane (to sit on the frame round an opening)."""
@@ -274,8 +276,13 @@ def side_rib(name, bvh, xz, w, d_out, d_in, mat, coll, yfun=None, push=0.0, cent
             x, z = x + push*nx, z + push*nz
         rows.append([x, z, nx, nz, yfun(x, z) if yfun else side_y(bvh, x, z)])
     ok = [r[4] for r in rows if r[4] is not None]; prev = ok[0]; secs = []
+    for r in rows:
+        r[4] = prev if r[4] is None else r[4]; prev = r[4]
+    if smooth_y:        # running median: a ray grazing the arch flare jumps in y (saw-tooth Boolean edge)
+        Y = np.array([r[4] for r in rows]); k = smooth_y
+        for n, r in enumerate(rows):
+            r[4] = float(np.median(Y[max(0, n - k):n + k + 1]))
     for x, z, nx, nz, y in rows:
-        y = prev if y is None else y; prev = y
         secs.append([(x + a*nx*w/2, y + d, z + a*nz*w/2) for a, d in ((-1, -d_out), (1, -d_out), (1, d_in), (-1, d_in))])
     return sweep(name, secs, mat, coll)
 
@@ -310,13 +317,15 @@ def flank(bvh, coll, cuts, mats):
     cen = (D[:, 0].mean(), D[:, 2].mean())
     frame = lambda x, z: min(side_y(bvh, x, z) or 0.0, yplane(x, z) - 0.3)
     side_rib('dlo_chrome', bvh, D[:, [0, 2]], 0.6, 0.12, 0.2, mats['chrome'], coll, yfun=frame, push=0.35, centre=cen)
-    side_rib('b_pillar', bvh, [(3.6, zb(3.6) - 0.2), (3.6, 42.8)], 4.2, 0.05, 0.6, mats['trim'], coll, yfun=yplane)
+    side_rib('b_pillar', bvh, [(3.6, zb(3.6) - 0.2), (3.6, 42.8)], 4.2, 0.15, 0.6, mats['trim'], coll, yfun=yplane)
     side_rib('divider', bvh, [(23.6, 42.6), (28.6, zb(28.6))], 1.2, 0.2, 0.6, mats['trim'], coll, yfun=yplane)
     shuts = dict(front=[(-32.1, 28.6), (-32.1, 9.6)], mid=[(3.2, 28.9), (3.2, 18.1), (3.5, 9.6)],
-                 rear=[(34.6, 30.4), (35.6, 28.1), (35.9, 26.6), (35.8, 23.6), (35.8, 21.6), (34.7, 20.7),
-                       (31.8, 20.1), (29.8, 18.5), (28.1, 16.0), (27.4, 14.8), (27.3, 9.6)])   # the door bottoms sit on the sill crease (a groove there empties the Boolean)
+                 rear=[(34.6, 30.4), (35.6, 28.1), (35.9, 26.6), (35.8, 23.6), (35.8, 21.6)])   # the door bottoms sit on the sill crease (a groove there empties the Boolean)
     for k, path in shuts.items():
         cutter(side_rib('cut_shut_' + k, bvh, path, 0.4, 1.0, 0.5, mats['tub'], coll), cuts)
+    # rear door edge round the arch: a dark inlay (as a Boolean it tore a saw-tooth edge into the arch flare)
+    side_rib('shut_arch', bvh, [(35.8, 22.0), (34.7, 20.7), (31.8, 20.1), (29.8, 18.5), (28.1, 16.0), (27.4, 14.8),
+                                (27.3, 9.6)], 0.3, 0.03, 0.3, mats['grille'], coll, smooth_y=4)
     for k, (x0, x1, z0, z1) in dict(front=(-5.3, -1.0, 23.3, 25.0), rear=(27.3, 31.5, 24.1, 25.8)).items():
         patch('handle_' + k, bvh, [(x0, -28.0), (x1, -28.0)], z0, z1, 4, 2, 0.05, 0.35, mats['grille'], coll)
     patch('repeater', bvh, [(-39.6, -28.0), (-38.2, -28.0)], 20.6, 21.5, 2, 1, 0.05, 0.25, mats['rep'], coll)
