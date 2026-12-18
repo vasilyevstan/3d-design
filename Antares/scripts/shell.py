@@ -682,6 +682,20 @@ def side_rib(name, bvh, xz, w, d_out, d_in, mat, coll, yfun=None, push=0.0, cent
     return sweep(name, secs, mat, coll)
 
 
+def top_shuts(bvh, coll, cuts, mats):
+    """Bonnet and boot lid shut lines along the wing / quarter tops (S1 bonnet_edge and boot_deck_edge, smoothed):
+    dark 0.4 mm inlay lines laid with vertical rays. Cut as Booleans they empty the mesh (the shell self-overlaps
+    under these creases), so they stay inlays until the panels are split."""
+    for name, path in (('bonnet', [(-69.9, -21.3), (-64.0, -23.5), (-58.0, -24.2), (-48.0, -24.0), (-33.6, -24.0)]),
+                       ('boot', [(48.6, -24.4), (54.0, -24.5), (60.0, -24.2), (66.0, -23.4), (69.8, -22.0)])):
+        Q = resample(np.array(path)[:, :2], 0.5); secs = []
+        for k, (x, y) in enumerate(Q):
+            t = Q[min(k + 1, len(Q) - 1)] - Q[max(k - 1, 0)]; t /= np.linalg.norm(t); nx, ny = -t[1], t[0]
+            hit = bvh.ray_cast(Vector((x, y, 70.0)), Vector((0, 0, -1)))[0]; z = hit.z if hit else secs[-1][0][2] + 1.0
+            secs.append([(x + a*nx*0.2, y + a*ny*0.2, z + d) for a, d in ((-1, 0.04), (1, 0.04), (1, -0.4), (-1, -0.4))])
+        sweep('shut_' + name, secs, mats['grille'], coll)
+
+
 def flank(bvh, coll, cuts, mats):
     """Side detail measured on photo-side: chrome window surround on the DLO, black B-pillar (x 1.5..5.7) and
     rear-door divider with the fixed quarter-light, door shut grooves (cut 0.5 mm into the shell), handles and
@@ -718,14 +732,22 @@ def blockouts(body, coll, cuts, mats):
           dark, coll)
     patch('strip_rear', bvh, [(49.3, -27.6), (69.0, -27.2), (72.5, -24.0), (74.5, -18.0), (74.5, 0.0)],
           [16.0, 16.4, 16.5, 16.5, 16.5], [17.1, 17.4, 17.5, 17.5, 17.5], 26, 2, 0.05, 0.45, dark, coll)
+    patch('strip_side_chrome', bvh, [(-38.9, -28.0), (27.8, -28.0)], [15.4, 16.0], [15.75, 16.35], 30, 1, 0.5, 0.08,
+          mats['chrome'], coll)
+    patch('strip_rear_chrome', bvh, [(49.3, -27.6), (69.0, -27.2), (72.5, -24.0), (74.5, -18.0), (74.5, 0.0)],
+          [16.75, 17.05, 17.15, 17.15, 17.15], [17.1, 17.4, 17.5, 17.5, 17.5], 26, 1, 0.5, 0.08, mats['chrome'], coll)
+    top_shuts(bvh, coll, cuts, mats)
     cutter(tail(bvh, coll, mats), cuts)
     arches(bvh, coll, mats)
-    # boot spoiler (trim sheet): a uniform wedge lip just ahead of the lid corner, across the lid
+    # boot spoiler (trim sheet): photo-rear-left shows a soft kick-up formed in the lid edge, not a wedge; it fades
+    # out round the lid corners
     secs = []
-    for k in range(13):
-        yy = -21.0*k/12; xe = lin(-yy, BLE[:, 0], BLE[:, 1]) - 0.4
+    for k in range(15):
+        yy = -22.0*k/14; xe = lin(-yy, BLE[:, 0], BLE[:, 1]) - 0.3
+        h = 0.55*float(np.clip((22.0 + yy)/6.0, 0.15, 1.0))
         zs = bvh.ray_cast(Vector((xe - 1.2, yy, 60.0)), Vector((0, 0, -1)))[0].z
-        secs.append([(xe - 2.6, yy, zs - 0.3), (xe - 0.2, yy, zs - 0.3), (xe, yy, zs + 0.7), (xe - 0.8, yy, zs + 0.8)])
+        secs.append([(xe - 3.0, yy, zs - 0.3), (xe - 0.1, yy, zs - 0.3), (xe, yy, zs + h*0.8), (xe - 0.6, yy, zs + h),
+                     (xe - 1.6, yy, zs + h*0.6)])
     secs = secs[::-1]
     sweep('spoiler', secs, mats['body'], coll)
     box('mirror', (-28.4, -28.8, 29.7), (-25.4, -23.2, 33.1), mats['body'], coll, bevel=0.9)
