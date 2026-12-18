@@ -508,17 +508,26 @@ def tyre_mesh(name, width=6.4, r_in=7.1):
 
 
 def disc_mesh(name, r=7.1):
-    radii = [0.0, 1.5, 2.6, 4.2, 6.35, r]; n = 40; bm = bmesh.new()
-    ctr = bm.verts.new((0, 0, 0)); R = [[ctr]*n]
+    """Flat five-spoke disc. Photo-side wheel: the windows between the broad spokes run from r 3.3 out to the
+    rim (6.35) and widen outward (about 19 deg inner, 34 deg outer)."""
+    radii = [0.0, 1.5, 2.4, 3.3, 4.3, 5.3, 6.35, r]; m = 10; bm = bmesh.new()
+    half = lambda rr: 9.5 + 7.5*float(np.clip((rr - 3.3)/3.05, 0, 1))
+    ctr = bm.verts.new((0, 0, 0)); R = []
     for rr in radii[1:]:
-        R.append([bm.verts.new((rr*math.cos(2*math.pi*k/n), 0, rr*math.sin(2*math.pi*k/n))) for k in range(n)])
+        ring = []
+        for k in range(5):
+            for a in np.linspace(90 + 72*k + half(rr), 90 + 72*(k + 1) - half(rr), m):
+                ring.append(bm.verts.new((rr*math.cos(math.radians(a)), 0, rr*math.sin(math.radians(a)))))
+        R.append(ring)
+    n = 5*m
     for k in range(n):
-        bm.faces.new((ctr, R[1][k], R[1][(k + 1) % n]))
-    for i in range(1, len(radii) - 1):
+        bm.faces.new((ctr, R[0][k], R[0][(k + 1) % n]))
+    for i in range(len(R) - 1):
+        win = 3.3 <= radii[i + 1] and radii[i + 2] <= 6.35
         for k in range(n):
-            ang = (k + 0.5)*360.0/n; win = i == 3 and min((ang - 90) % 72, 72 - (ang - 90) % 72) < 15
-            if not win:
-                bm.faces.new((R[i][k], R[i + 1][k], R[i + 1][(k + 1) % n], R[i][(k + 1) % n]))
+            if win and k % m == m - 1:
+                continue
+            bm.faces.new((R[i][k], R[i + 1][k], R[i + 1][(k + 1) % n], R[i][(k + 1) % n]))
     me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free(); return me
 
 
