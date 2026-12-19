@@ -2266,3 +2266,24 @@ A second review of iteration 14 scored side 6.5, front 5.5, rear-left 6.0, rear-
 | 22 | Clay renders were mottled: Workbench world-space cavity painted a crumpled texture on every panel, though the surface is smooth (bonnet ray-profile second difference about 0.0003 mm). Screen-space cavity only. Tail lamps gain the thin bright bar across the unit, from the corner wrap to the plate pocket, as in the owner's rear-left photo. | 10/10 |
 | 23 | The roof rail dropped 0.45 mm just behind the windscreen top corner, a small peak at the A-pillar top in side views; it now runs level to the B-pillar. Fog lamps 1 mm further out and 0.5 mm lower, from photo-front corners ray-cast onto the shell. | 10/10 |
 | 24 | Tail lamp assembly 0.8 mm lower (band z 19.2-27.1), from the owner's side-photo lamp trace back-projected onto the body side; plate pocket, plate and chrome bar follow. More body-colour boot edge above the lamps, as in the photos. | 10/10 |
+
+## Step 55: round 19, S4 under the lead ruling (iterations 25 to 33)
+
+This step follows the binding ruling of the review panel on iteration 24 (owner 4/10). Every iteration passes the fail-closed checks (`iter.sh`) and then one blind A/B reviewer, a different model each time. The reviewer judges the candidate against iteration 24 remapped to the frozen S4 materials and look.
+
+Iterations 25 to 32 were reverted: worse in five reviews, a 2-2 tie in two, and 31 was not reviewed.
+- **25 (P0).** Satin dark-green paint, black trim, silver brightwork, the courtyard look, the lamp ring, seated mirrors and 30-degree sharp shading are all kept.
+- **26 to 29 (P1).** The face and lamp revisions lost. Under the 30-degree rule the lenses and strips read as flat decals.
+- **30.** Rounded rims on all trim parts and boot-lid end shut lines.
+- **32.** Wheels per P5: dish 0.6 mm (new `wheel_dish` gate, with control 1.2 failing), tyre shoulder R 0.8 with a sidewall relief ring, and the indicator's rear "D" as an elliptical arc instead of three straight segments.
+
+**Iteration 33 is the new best.** The reviewer preferred it in all four views (side 6 vs 5, front 5 vs 4, rear-left 5 vs 4, rear-right 5 vs 4).
+- It keeps 30 to 32 and adds the black rear-door frame panel between the door glass and the fixed quarter-light. The photo-side shut line was back-projected through the registered camera (x 23.9 at the top to 34.5 at the belt).
+- The quarter-light is now about 6 mm at its base, not about 13.
+- M1 is within its bounds (0.9109 weighted). Of the M2 lines, the belt and lamp lines move inside their packets.
+
+Open items:
+- Body self-crossings are 94/234, not the target 0. Raising the grille cut above z 19.3 breaks the limit.
+- A small bright wall remains at the grille top.
+
+Scripts now take the drive root from `ANTARES_DRIVE` (default `/Volumes/BigMac_Ext/copilot_tmp/antares_r19`).

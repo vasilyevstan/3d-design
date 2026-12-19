@@ -6,7 +6,8 @@ the table targets, then Solidify (1 mm reveal in the window and arch openings). 
 wheels, lamps, grille, mirrors, boot spoiler, exhaust (all in trim.py), dark cabin tub.
 
 Run: Blender -b --factory-startup -P Antares/scripts/shell.py -- NN [outdir]
-Writes <outdir or /Volumes/BigMac_Ext/copilot_tmp/antares_r19/iter>/NN/antares-NN.blend
+Writes <outdir or $ANTARES_DRIVE/iter>/NN/antares-NN.blend (ANTARES_DRIVE defaults to
+/Volumes/BigMac_Ext/copilot_tmp/antares_r19)
 """
 import bpy, bmesh, json, os, sys, math
 import numpy as np
@@ -49,7 +50,7 @@ if os.environ.get('SHELL_P'):                  # experiment overrides, e.g. SHEL
 def series(key, field='z', sigma=0.0):
     xs, vs = [], []
     for s in T['stations']:
-        e = s[field].get(key)
+        e = s[field].get(key + '_build') or s[field].get(key)    # struck values frozen as build input (S4)
         if e is not None and e['v'] is not None and np.isfinite(e['v']):
             xs.append(s['x']); vs.append(e['v'])
     xs, vs = np.array(xs), np.array(vs)
@@ -126,12 +127,41 @@ NOSE = poly('nose_face_y0'); NOSE[:, 0] += -74.8 - NOSE[:, 0].min()   # fit over
 TAIL = poly('tail_face_y0'); TAIL[:, 0] += 75.0 - TAIL[:, 0].max()
 TAIL = np.vstack([[(70.0, 0.0, 10.1), (73.2, 0.0, 10.6), (74.5, 0.0, 11.3)], TAIL[TAIL[:, 2] > 11.4]])  # bumper underside
 # tucked up ~1.7 mm (photo-rear-right: square lower edge)
-BFE = np.array([(0, -71.7, 20.3), (3.5, -71.6, 20.3), (7.5, -70.3, 20.6), (11.5, -68.6, 21.6),
-                (15.5, -67.6, 22.4), (19.0, -66.9, 22.6), (21.5, -66.5, 22.8)])   # bonnet front edge (y, x, z), set
-# back at the corners to the photo-side silhouette envelope (raked lamp faces)
-BLE = np.array([(0, 72.3, 29.8), (8.7, 71.8, 29.8), (14.2, 70.9, 29.8), (19.0, 70.1, 29.9),
-                (22.0, 69.5, 30.0)])        # boot lid rear edge (y, x, z): photo-rear-right lid edge trace z 29.7-29.9;
-# the photo-side outline (back-projected at y 0..-25) puts the deck top incl. the kick-up at z 30.4 by x 71.3
+# lamp unit in plan (x, y; left side) with bottom/top heights per point: headlamp HL then the wraparound indicator
+HL = [(-72.3, -9.8), (-72.25, -10.3), (-72.1, -11.2), (-71.9, -12.6), (-71.6, -14.5), (-71.2, -17.5), (-70.7, -20.9)]
+# indicator ends in the photo-side "D" (lamp_opening trace): top corner x -65.2, convex rear edge widest at
+# (-63.63, 19.4), bottom corner (-64.67, 17.56)
+IND = [(-70.0, -22.4), (-68.6, -24.4), (-66.6, -25.5), (-65.2, -25.8), (-64.67, -25.88), (-63.9, -25.95),
+       (-63.63, -25.97)]
+ZLO = [17.7, 17.65, 17.62, 17.6, 17.6, 17.6, 17.55, 17.6, 17.6, 17.6, 17.56, 17.56, 17.87, 19.0]
+ZHI = [20.5, 20.9, 21.3, 21.9, 22.15, 22.2, 22.2, 22.0, 21.8, 21.65, 21.5, 20.8, 19.74, 19.4]   # lamp_R_3d tops (iter 28)
+
+
+
+
+def _bfe():
+    """Bonnet front edge (y, x, z), ruling P1: level x -71.70, z 20.30 for |y| <= 9.6; then on the lamp tops
+    (outline x + 1.6 for the photo's 1.6 mm face lean (three-model look, iter 26; + 0.9 on the indicator so
+    the wing corner does not fold), top z + 0.15) with a C1 blend over y 9.6-12.6; then the indicator top to the wing corner,
+    the corner kept at x >= -66.5."""
+    L = np.array(HL + IND); ly, lx, lz = -L[:, 1], L[:, 0] + np.where(-L[:, 1] <= 21.0, 1.6, 0.9), np.array(ZHI) + 0.15
+    z0 = lz.copy()              # iter 31: relax the top kinks, never below the lamp tops (x kept: bfe_shelf)
+    for _ in range(4):
+        lz[1:-1] = np.maximum(z0[1:-1], 0.25*lz[:-2] + 0.5*lz[1:-1] + 0.25*lz[2:])
+    rows = [(0.0, -71.7, 20.3), (4.7, -71.7, 20.3), (9.6, -71.7, 20.3)]
+    for y in (10.6, 11.6, 12.6):
+        w = (y - 9.6)/3.0; w = w*w*(3 - 2*w)
+        rows.append((y, -71.7 + w*(lin(y, ly, lx) + 71.7), 20.3 + w*(lin(y, ly, lz) - 20.3)))
+    rows += [(y, x, z) for y, x, z in zip(ly, lx, lz) if 12.6 < y < 23.0]
+    rows.append((23.86, -66.5, lin(23.86, ly, lz)))
+    return np.array(rows)
+
+
+BFE = _bfe()
+BLE = np.array([(0, 72.3, 30.1), (8.7, 71.8, 30.1), (14.2, 70.9, 30.1), (19.0, 70.1, 30.1),
+                (22.0, 69.5, 30.1)])        # boot lid rear edge (y, x, z): photo-rear-right lid edge trace z 29.7-29.9;
+# the photo-side outline (back-projected at y 0..-25) puts the deck top incl. the kick-up at z 30.4 by x 71.3;
+# iter 28: edge raised to 30.1 and the spoiler made flush with the lid face (no step/trough behind it)
 _CD = _smooth_span(lambda x: CROWN(x) if x <= 66.0 else CROWN(66.0) + (BLE[0, 2] - CROWN(66.0))*(x - 66.0)/(BLE[0, 1] - 66.0),
                   LM['rear_screen_base'], 72.0)      # deck runs flat to the lid corner, then a vertical lid face
 XWB, XWT, XAF = LM['windscreen_base'], LM['windscreen_top'], LM['A_pillar_foot']
@@ -417,9 +447,63 @@ def set_creases(me, order, idx):
     return len(want), n_rim
 
 
-def material(name, rgb, rough=0.6):
+def material(name, rgb, rough=0.6, metal=0.0, coat=0.0, coat_rough=0.03):
+    """Principled material (S4 ruling P0e); the viewport/Workbench colour equals the base colour."""
     m = bpy.data.materials.get(name) or bpy.data.materials.new(name)
-    m.diffuse_color = (*rgb, 1.0); m.roughness = rough
+    m.diffuse_color = (*rgb, 1.0); m.roughness = rough; m.metallic = metal
+    m.use_nodes = True; b = m.node_tree.nodes.get('Principled BSDF')
+    for k, v in (('Base Color', (*rgb, 1.0)), ('Roughness', rough), ('Metallic', metal), ('Coat Weight', coat),
+                 ('Coat Roughness', coat_rough)):
+        b.inputs[k].default_value = v
+    return m
+
+
+def materials():
+    lens = material('lens', (0.85, 0.87, 0.88), 0.08, coat=1.0)
+    black = material('trim_black', (0.012, 0.012, 0.012), 0.55)
+    bright = material('brightwork', (0.80, 0.80, 0.80), 0.20, metal=1.0)
+    return dict(body=material('paint', (0.012, 0.030, 0.020), 0.36, coat=0.20, coat_rough=0.25), tub=black,
+                grille=black, trim=black, tyre=material('tyre', (0.015, 0.015, 0.015), 0.85),
+                disc=material('wheel_silver', (0.75, 0.75, 0.75), 0.30, metal=0.9), lamp=lens, ind=lens,
+                tail=material('tail_red', (0.30, 0.01, 0.01), 0.15, coat=0.5), smoke=material('smoked', (0.03, 0.03, 0.03), 0.15),
+                chrome=bright, exhaust=bright, plate=material('plate', (0.85, 0.85, 0.83), 0.4),
+                rep=material('repeater', (0.6, 0.25, 0.02), 0.15, coat=0.5))
+
+
+def smooth_by_angle_group(deg=30.0):
+    """Geometry Nodes 'Smooth by Angle' (P0a): faces smooth, edges sharper than deg marked sharp."""
+    g = bpy.data.node_groups.get('SmoothByAngle')
+    if g:
+        return g
+    g = bpy.data.node_groups.new('SmoothByAngle', 'GeometryNodeTree')
+    g.interface.new_socket('Geometry', in_out='INPUT', socket_type='NodeSocketGeometry')
+    g.interface.new_socket('Geometry', in_out='OUTPUT', socket_type='NodeSocketGeometry')
+    N, L = g.nodes, g.links
+    gi, go = N.new('NodeGroupInput'), N.new('NodeGroupOutput')
+    f = N.new('GeometryNodeSetShadeSmooth'); f.domain = 'FACE'; f.inputs['Shade Smooth'].default_value = True
+    e = N.new('GeometryNodeSetShadeSmooth'); e.domain = 'EDGE'
+    ang = N.new('GeometryNodeInputMeshEdgeAngle'); cmp = N.new('FunctionNodeCompare')
+    cmp.data_type = 'FLOAT'; cmp.operation = 'LESS_EQUAL'; cmp.inputs[1].default_value = math.radians(deg)
+    L.new(gi.outputs[0], f.inputs['Geometry']); L.new(f.outputs[0], e.inputs['Geometry'])
+    L.new(ang.outputs['Unsigned Angle'], cmp.inputs[0]); L.new(cmp.outputs[0], e.inputs['Shade Smooth'])
+    L.new(e.outputs[0], go.inputs[0])
+    return g
+
+
+# every solidified trim part gets a rounded rim (iter 29-30: flat 90 deg rims under the 30 deg rule read as
+# decals; the blind reviewers preferred iter 24's rounded glossy lenses, handles and strips); recess floors plug
+# their holes and stay square
+def round_rim(ob):
+    s = ob.modifiers.get('Solidify'); t = s.thickness if s else 0.2
+    b = ob.modifiers.new('Bevel', 'BEVEL'); b.width = min(0.12, 0.45*t); b.segments = 5
+    b.limit_method = 'ANGLE'; b.angle_limit = math.radians(30.0)
+    return b
+
+
+def smooth_by_angle(ob):
+    for m in [m for m in ob.modifiers if m.type == 'WEIGHTED_NORMAL']:
+        ob.modifiers.remove(m)
+    m = ob.modifiers.new('SmoothByAngle', 'NODES'); m.node_group = smooth_by_angle_group()
     return m
 
 
@@ -464,26 +548,42 @@ def surface(ob):
 
 
 # ------------------------------------------------------------------ main
+WORLD = '/Applications/Blender.app/Contents/Resources/5.2/datafiles/studiolights/world/courtyard.exr'
+
+
+def look(sc):
+    """Frozen S4 render setup (ruling P0e): EEVEE, AgX, exposure 0, courtyard world at strength 1, rotation 0;
+    every 3D view in Material Preview with the same HDRI."""
+    sc.render.engine = 'BLENDER_EEVEE'
+    sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'None'; sc.view_settings.exposure = 0.0
+    w = bpy.data.worlds.new('courtyard'); sc.world = w; w.use_nodes = True; nt = w.node_tree
+    env = nt.nodes.new('ShaderNodeTexEnvironment'); env.image = bpy.data.images.load(WORLD, check_existing=True)
+    bg = nt.nodes['Background']; bg.inputs['Strength'].default_value = 1.0; nt.links.new(env.outputs[0], bg.inputs[0])
+    for scr in bpy.data.screens:
+        for a in scr.areas:
+            for sp in a.spaces:
+                if sp.type == 'VIEW_3D':
+                    sh = sp.shading; sh.type = 'MATERIAL'; sh.studio_light = 'courtyard.exr'
+                    sh.use_scene_world = False; sh.studiolight_intensity = 1.0; sh.studiolight_rotate_z = 0.0
+                    sp.clip_start = 1.0; sp.clip_end = 20000.0
+
+
 def main():
     argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
     nn = argv[0] if argv else '01'
-    base = argv[1] if len(argv) > 1 else '/Volumes/BigMac_Ext/copilot_tmp/antares_r19/iter'
+    base = argv[1] if len(argv) > 1 else os.path.join(os.environ.get('ANTARES_DRIVE', '/Volumes/BigMac_Ext/copilot_tmp/antares_r19'), 'iter')
     out = os.path.join(base, nn); os.makedirs(out, exist_ok=True)
     bpy.ops.wm.read_factory_settings(use_empty=True)
     sc = bpy.context.scene; sc.unit_settings.system = 'METRIC'; sc.unit_settings.scale_length = 0.001
     coll = bpy.data.collections.new('Sedan'); sc.collection.children.link(coll)
-    mats = dict(body=material('clay_body', (0.55, 0.55, 0.53)), tub=material('clay_dark', (0.10, 0.10, 0.11)),
-                tyre=material('clay_tyre', (0.07, 0.07, 0.07)), disc=material('clay_disc', (0.80, 0.80, 0.80)),
-                lamp=material('clay_lamp', (0.82, 0.84, 0.86)), grille=material('clay_grille', (0.12, 0.12, 0.12)),
-                tail=material('clay_tail', (0.35, 0.14, 0.13)), smoke=material('clay_smoke', (0.16, 0.12, 0.12)),
-                ind=material('clay_ind', (0.9, 0.84, 0.72)), trim=material('clay_trim', (0.3, 0.3, 0.3)),
-                chrome=material('clay_chrome', (0.78, 0.78, 0.78)), plate=material('clay_plate', (0.92, 0.92, 0.9)),
-                rep=material('clay_rep', (0.9, 0.45, 0.1)), exhaust=material('clay_exhaust', (0.6, 0.6, 0.6)))
+    mats = materials()
     verts, faces, idx = build_targets()
     obs = {}
-    tub_v = verts.copy(); ti = P['tub_in']        # tub: the same cage moved inward/down (no window holes)
+    # dark closed tub (P0f fallback, iter 25 A/B: an open light cabin read as an empty shell): the same cage
+    # moved inward/down with no window holes, so the openings read as dark tinted glass 1-2 mm behind the skin
+    tub_v = verts.copy(); ti = P['tub_in']
     tub_v[:, 1] = np.sign(tub_v[:, 1])*np.maximum(np.abs(tub_v[:, 1]) - ti, 0.0)
-    tub_v[:, 2] -= P['tub_top']*np.clip((tub_v[:, 2] - 18.0)/4.0, 0.0, 1.0)   # screens: dark fill 0.6 below the skin
+    tub_v[:, 2] -= P['tub_top']*np.clip((tub_v[:, 2] - 18.0)/4.0, 0.0, 1.0)
     tub_v[:, 2] += 2*ti*np.clip((14.0 - tub_v[:, 2])/4.0, 0.0, 1.0)
     tub_v[:, 0] -= np.sign(tub_v[:, 0])*2*ti*np.clip((np.abs(tub_v[:, 0]) - 55.0)/5.0, 0.0, 1.0)
     for name, win, mat, V_ in (('body', True, 'body', verts), ('tub', False, 'tub', tub_v)):
@@ -501,15 +601,31 @@ def main():
     cuts = bpy.data.collections.new('Cutters'); sc.collection.children.link(cuts)
     sys.path.insert(0, HERE); import trim
     trim.blockouts(body, coll, cuts, mats)
-    so = body.modifiers.new('Solidify', 'SOLIDIFY'); so.thickness = P['shell_t']; so.offset = -1.0
-    so.use_even_offset = False; so.use_rim = True; so.use_quality_normals = False   # even offset spikes at rims
+    # shell thickness (S4 P0b): solidify the cage before subdivision (outer and rim edges creased, so the outer
+    # limit surface and the opening edges keep their shape) and relax the inner cage, which otherwise folds
+    # through itself at tightly spaced concave crease loops. Measured strict crossings (viewport/render):
+    # iter 24 1290/4154; end-thinning to 0.3 as ruled 874/3364; this 94/239 (zero not reached, see notes)
+    sw = body.modifiers.new('Solidify', 'SOLIDIFY'); sw.thickness = P['shell_t']; sw.offset = -1.0
+    sw.use_even_offset = False; sw.use_rim = True; sw.use_quality_normals = False
+    sw.edge_crease_outer = 1.0; sw.edge_crease_rim = 1.0; sw.edge_crease_inner = 0.0
+    body.vertex_groups.new(name='inner'); sw.shell_vertex_group = 'inner'
+    sm = body.modifiers.new('InnerSmooth', 'SMOOTH'); sm.vertex_group = 'inner'; sm.factor = 0.5; sm.iterations = 3
+    bpy.context.view_layer.objects.active = body
+    for name in ('Solidify', 'InnerSmooth'):
+        while body.modifiers.find(name) > body.modifiers.find('Subsurf'):
+            bpy.ops.object.modifier_move_up(modifier=name)
     for c in cuts.objects:   # one Boolean per cutter: the collection operand leaves non-manifold edges
         bo = body.modifiers.new('Recess_' + c.name[4:], 'BOOLEAN'); bo.operation = 'DIFFERENCE'
         bo.solver = 'EXACT'; bo.object = c
     sy = mirror_mod(body); sy.name = 'Symmetry'; sy.use_bisect_axis[1] = True   # exact symmetry after solidify
     trim.wheels(coll, mats)
+    for ob in bpy.data.objects:
+        if ob.type == 'MESH' and not ob.hide_render:
+            if ob.name != 'body' and 'floor' not in ob.name and 'Solidify' in ob.modifiers and 'Bevel' not in ob.modifiers:
+                round_rim(ob)
+            smooth_by_angle(ob)
     sc['iteration'] = nn
-    sc.render.engine = 'BLENDER_WORKBENCH'
+    look(sc)
     path = os.path.join(out, f'antares-{nn}.blend')
     bpy.ops.wm.save_as_mainfile(filepath=path, compress=True)
     print('saved', path)

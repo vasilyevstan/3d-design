@@ -10,7 +10,7 @@ Sources (final mm frame: x -75 nose .. +75 tail, y + = car right, z up from grou
 Writes agents/ref/stations.json, views/r19/blueprint-{side,top,front,rear}.png and,
 on the drive only, photo overlays and the drawing-vs-photo side comparison.
 
-    python3 Antares/scripts/blueprint.py [--drive /Volumes/BigMac_Ext/copilot_tmp/antares_r19]
+    python3 Antares/scripts/blueprint.py [--drive $ANTARES_DRIVE, default /Volumes/BigMac_Ext/copilot_tmp/antares_r19]
 """
 import argparse, json, os
 import numpy as np
@@ -20,7 +20,7 @@ from scipy.ndimage import map_coordinates, median_filter
 ANT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REF = os.path.join(ANT, 'agents', 'ref')
 ap = argparse.ArgumentParser()
-ap.add_argument('--drive', default='/Volumes/BigMac_Ext/copilot_tmp/antares_r19')
+ap.add_argument('--drive', default=os.environ.get('ANTARES_DRIVE', '/Volumes/BigMac_Ext/copilot_tmp/antares_r19'))
 ARGS = ap.parse_args()
 OUT = os.path.join(ARGS.drive, 's1')
 os.makedirs(OUT, exist_ok=True)
@@ -389,6 +389,15 @@ for x in sorted(set(np.round(np.arange(-75, 75.01, 2.5), 3)) | set(names)):
     rec['z'] = {k: {'v': round(float(f(xa1)[0]), 2), 's': s, 'c': c} for k, (f, s, c) in Z.items() if np.isfinite(f(xa1)[0])}
     rec['hb'] = {k: {'v': round(float(f(xa1)[0]), 2), 's': s, 'c': c} for k, (f, s, c) in HB.items() if np.isfinite(f(xa1)[0])}
     ST.append(rec)
+# S4 ruling (contested point 1): the hatch tail widths are struck; the sedan values are the iteration 24 shell's
+# half-widths probed at z 17. The struck values stay only as the frozen S4 build input (no geometry move in S4).
+SEDAN_TAIL = ([60.0, 62.5, 65.0, 67.5, 70.0, 72.0], [27.11, 26.81, 26.31, 25.67, 23.75, 20.67])
+for rec in ST:
+    mb = rec['hb'].get('max_body')
+    if mb and rec['x'] >= 60.0:
+        rec['hb']['max_body_build'] = dict(mb, s='hatch tail value struck by the S4 ruling; frozen S4 shell build input only')
+        rec['hb']['max_body'] = {'v': round(float(np.interp(rec['x'], *SEDAN_TAIL)), 2),
+                                 's': 'sedan, derived, iter24, provisional (iter-24 shell half-width at z 17)', 'c': 'low'}
 
 
 def poly(xs_, zf, yf):

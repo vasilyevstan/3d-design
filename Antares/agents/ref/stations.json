@@ -3833,14 +3833,19 @@
    },
    "hb": {
     "max_body": {
-     "v": 26.78,
-     "s": "hatchback top view normalised to factory width (x > 60 is the hatch tail)",
-     "c": "med"
+     "v": 27.11,
+     "s": "sedan, derived, iter24, provisional (iter-24 shell half-width at z 17)",
+     "c": "low"
     },
     "bumper": {
      "v": 26.45,
      "s": "hatchback plan, capped by photo-front bumper strip half-width",
      "c": "low"
+    },
+    "max_body_build": {
+     "v": 26.78,
+     "s": "hatch tail value struck by the S4 ruling; frozen S4 shell build input only",
+     "c": "med"
     }
    }
   },
@@ -3876,14 +3881,19 @@
    },
    "hb": {
     "max_body": {
-     "v": 27.65,
-     "s": "hatchback top view normalised to factory width (x > 60 is the hatch tail)",
-     "c": "med"
+     "v": 26.81,
+     "s": "sedan, derived, iter24, provisional (iter-24 shell half-width at z 17)",
+     "c": "low"
     },
     "bumper": {
      "v": 26.45,
      "s": "hatchback plan, capped by photo-front bumper strip half-width",
      "c": "low"
+    },
+    "max_body_build": {
+     "v": 27.65,
+     "s": "hatch tail value struck by the S4 ruling; frozen S4 shell build input only",
+     "c": "med"
     }
    }
   },
@@ -3919,14 +3929,19 @@
    },
    "hb": {
     "max_body": {
-     "v": 26.11,
-     "s": "hatchback top view normalised to factory width (x > 60 is the hatch tail)",
-     "c": "med"
+     "v": 26.31,
+     "s": "sedan, derived, iter24, provisional (iter-24 shell half-width at z 17)",
+     "c": "low"
     },
     "bumper": {
      "v": 26.11,
      "s": "hatchback plan, capped by photo-front bumper strip half-width",
      "c": "low"
+    },
+    "max_body_build": {
+     "v": 26.11,
+     "s": "hatch tail value struck by the S4 ruling; frozen S4 shell build input only",
+     "c": "med"
     }
    }
   },
@@ -3963,14 +3978,19 @@
    },
    "hb": {
     "max_body": {
-     "v": 26.07,
-     "s": "hatchback top view normalised to factory width (x > 60 is the hatch tail)",
-     "c": "med"
+     "v": 26.02,
+     "s": "sedan, derived, iter24, provisional (iter-24 shell half-width at z 17)",
+     "c": "low"
     },
     "bumper": {
      "v": 26.07,
      "s": "hatchback plan, capped by photo-front bumper strip half-width",
      "c": "low"
+    },
+    "max_body_build": {
+     "v": 26.07,
+     "s": "hatch tail value struck by the S4 ruling; frozen S4 shell build input only",
+     "c": "med"
     }
    }
   },
@@ -4001,14 +4021,19 @@
    },
    "hb": {
     "max_body": {
-     "v": 25.74,
-     "s": "hatchback top view normalised to factory width (x > 60 is the hatch tail)",
-     "c": "med"
+     "v": 25.67,
+     "s": "sedan, derived, iter24, provisional (iter-24 shell half-width at z 17)",
+     "c": "low"
     },
     "bumper": {
      "v": 25.74,
      "s": "hatchback plan, capped by photo-front bumper strip half-width",
      "c": "low"
+    },
+    "max_body_build": {
+     "v": 25.74,
+     "s": "hatch tail value struck by the S4 ruling; frozen S4 shell build input only",
+     "c": "med"
     }
    }
   },
@@ -4039,14 +4064,19 @@
    },
    "hb": {
     "max_body": {
-     "v": 25.01,
-     "s": "hatchback top view normalised to factory width (x > 60 is the hatch tail)",
-     "c": "med"
+     "v": 23.75,
+     "s": "sedan, derived, iter24, provisional (iter-24 shell half-width at z 17)",
+     "c": "low"
     },
     "bumper": {
      "v": 25.01,
      "s": "hatchback plan, capped by photo-front bumper strip half-width",
      "c": "low"
+    },
+    "max_body_build": {
+     "v": 25.01,
+     "s": "hatch tail value struck by the S4 ruling; frozen S4 shell build input only",
+     "c": "med"
     }
    }
   },
@@ -4078,14 +4108,19 @@
    },
    "hb": {
     "max_body": {
-     "v": 21.88,
-     "s": "hatchback top view normalised to factory width (x > 60 is the hatch tail)",
-     "c": "med"
+     "v": 21.72,
+     "s": "sedan, derived, iter24, provisional (iter-24 shell half-width at z 17)",
+     "c": "low"
     },
     "bumper": {
      "v": 21.88,
      "s": "hatchback plan, capped by photo-front bumper strip half-width",
      "c": "low"
+    },
+    "max_body_build": {
+     "v": 21.88,
+     "s": "hatch tail value struck by the S4 ruling; frozen S4 shell build input only",
+     "c": "med"
     }
    }
   },

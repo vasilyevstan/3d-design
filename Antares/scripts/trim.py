@@ -44,10 +44,15 @@ def patch(name, bvh, path_xy, z0, z1, nu, nv, off, thick, mat, coll, mirror=True
     return ob
 
 
+DISH = 0.6      # ruling P5: hub 0.6 behind the rim plane (was 1.2); every dish depth scales with it
+
+
 def tyre_mesh(name, width=6.4, r_in=7.1):
-    prof = [(r_in, -width/2), (8.7, -width/2 - 0.15), (9.45, -width/2 + 0.35), (TYRE_R, -width/2 + 1.0),
-            (TYRE_R, width/2 - 1.0), (9.45, width/2 - 0.35), (8.7, width/2 + 0.15), (r_in, width/2),
-            (r_in - 0.3, 0.0)]
+    """Ruling P5: tread shoulder R 0.8 and one sidewall relief ring 0.45 wide (r 8.0-8.45, 0.08 deep)."""
+    side = [(TYRE_R - 0.8 + 0.8*math.cos(f), width/2 - 1.0 + 0.8*math.sin(f)) for f in np.radians([0, 30, 60, 90])]
+    side += [(8.7, width/2 + 0.15), (8.45, width/2 + 0.14), (8.42, width/2 + 0.06), (8.03, width/2 + 0.06),
+             (8.0, width/2 + 0.13), (r_in, width/2)]
+    prof = [(r, -w) for r, w in side[::-1]] + side + [(r_in - 0.3, 0.0)]
     n = 64; bm = bmesh.new(); rings = []
     for k in range(n):
         a = 2*math.pi*k/n
@@ -68,10 +73,10 @@ def disc_mesh(name, r=7.1, rot=0.0):
     behind the rim plane, spokes rising to it at r 6.35. Polar unwrap of photo-side (iter 21): windows 34-36 deg
     wide at r 4.2-5.2, and (half-angle +1.8 deg); the parked wheels sit turned by rot degrees (front -19.8, rear -15.8)."""
     radii = [1.0, 1.1, 2.3, 2.4, 3.9, 4.8, 5.8, 6.35, r]
-    dish = dict(zip(radii, [0.85, 1.25, 1.2, 1.15, 0.6, 0.35, 0.1, 0.0, 0.0]))
+    dish = dict(zip(radii, [d*DISH/1.2 for d in (0.85, 1.25, 1.2, 1.15, 0.6, 0.35, 0.1, 0.0, 0.0)]))
     m = 10; bm = bmesh.new()
     half = lambda rr: 16.8 + 4.5*float(np.clip((rr - 3.9)/1.9, 0, 1))
-    ctr = bm.verts.new((0, 0.85, 0)); R = []
+    ctr = bm.verts.new((0, 0.85*DISH/1.2, 0)); R = []
     for rr in radii:
         ring = []
         for k in range(5):
@@ -119,8 +124,9 @@ def side_y(bvh, x, z, y0=-45.0):
 def arches(bvh, coll, mats):
     """Dark wheelhouse liners (no daylight through the arch) and a 0.7 mm body-colour lip round each opening."""
     for tag, (xc, zc, r) in (('F', P['arch_f']), ('R', P['arch_r'])):
-        n = 40; angs = [math.radians(-8 + 196*k/n) for k in range(n + 1)]
         yo = -HBM(xc) + 0.6; yi = -15.5; R = r + 0.25
+        a0 = math.degrees(math.asin(max(-1.0, (7.6 - zc)/R)))     # liner runs down to z 7.6 (no daylight at its ends)
+        n = 40; angs = [math.radians(a0 + (180 - 2*a0)*k/n) for k in range(n + 1)]
         sweep('liner_' + tag, [[(xc + rr*math.cos(a), yy, zc + rr*math.sin(a)) for rr, yy in
                                 ((R, yo), (R + 0.3, yo), (R + 0.3, yi), (R, yi))] for a in angs], mats['tub'], coll)
         wall = [(xc + R*math.cos(a), yi, zc + R*math.sin(a)) for a in angs]
@@ -148,7 +154,6 @@ def wheels(coll, mats):
         for v in me.vertices:
             v.co.x += x; v.co.y += yc; v.co.z = max(v.co.z + WZ, 0.0)
         ob = add_obj('tyre_' + tag, me, mats['tyre'], coll); mirror_mod(ob, merge=False)
-        sm = ob.modifiers.new('Smooth', 'WEIGHTED_NORMAL')
         rot = P['wheel_rot'][0 if tag == 'F' else 1]; me = disc_mesh('disc_' + tag, rot=rot)
         for v in me.vertices:
             v.co.x += x; v.co.y += yc - P['disc_y']; v.co.z += WZ
@@ -159,7 +164,7 @@ def wheels(coll, mats):
         # five wheel nuts in dark recesses on the spokes at r 1.75 (photo-side unwrap: rings r 0.45, nut r 0.25)
         for k in range(5):
             a = math.radians(126 + rot + 72*k); cx, cz = x + 1.75*math.cos(a), WZ + 1.75*math.sin(a)
-            yh = yc - P['disc_y'] + 1.2 - 0.5           # hub face (dish 1.2, solidified 0.5 outward)
+            yh = yc - P['disc_y'] + DISH - 0.5          # hub face (dish, solidified 0.5 outward)
             for nm, rr, y0, y1, mm in (('nut_well', 0.45, yh - 0.06, yh + 0.3, 'tub'), ('nut', 0.25, yh - 0.3, yh, 'disc')):
                 secs = [[(cx + rr*math.cos(2*math.pi*j/12), yy, cz + rr*math.sin(2*math.pi*j/12)) for j in range(12)]
                         for yy in (y0, y1)]
@@ -198,14 +203,16 @@ def tail(bvh, coll, mats):
     patch('tail_band', bvh, [(73.0, -yp)] + wrap, 19.2, 27.1, 50, 6, 0.04, 0.3, dark, coll)
     patch('tail_band_lo', bvh, [(73.0, 0.0), (73.0, -yp)], 19.2, zp0, 8, 2, 0.04, 0.3, dark, coll)
     patch('tail_band_hi', bvh, [(73.0, 0.0), (73.0, -yp)], zp1, 27.1, 8, 1, 0.04, 0.3, dark, coll)
-    for nm, z0, z1, m in (('top', 25.1, 26.9, red), ('mid', 22.3, 25.1, smoke), ('low', 19.5, 22.3, red)):
-        patch('tail_lamp_' + nm, bvh, wrap, z0 + 0.08, z1 - 0.08, 40, 2, 0.14, 0.3, m, coll)
-    for nm, z0, z1 in (('top', 25.2, 26.8), ('low', 19.9, 21.9)):
-        patch('tail_strip_' + nm, bvh, [(73.0, -10.5), (73.0, -17.6)], z0, z1, 8, 1, 0.12, 0.3, red, coll)
-    patch('tail_strip_mid', bvh, [(73.0, -10.5), (73.0, -17.6)], 22.1, 25.0, 8, 1, 0.1, 0.3, smoke, coll)
+    # dark 0.3 gaps between tiers and a 0.7 split between the corner lamp and the inner strips (iter 29)
+    # tiers 32/37/31 % of the lamp height (photo-rear-right outer lamp, iter 28; was 24/38/38)
+    for nm, z0, z1, m in (('top', 24.5, 26.9, red), ('mid', 21.8, 24.5, smoke), ('low', 19.5, 21.8, red)):
+        patch('tail_lamp_' + nm, bvh, wrap, z0 + 0.15, z1 - 0.15, 40, 2, 0.14, 0.3, m, coll)
+    for nm, z0, z1 in (('top', 24.6, 26.8), ('low', 19.9, 21.4)):
+        patch('tail_strip_' + nm, bvh, [(73.0, -10.5), (73.0, -17.3)], z0 + 0.07, z1 - 0.07, 8, 1, 0.12, 0.3, red, coll)
+    patch('tail_strip_mid', bvh, [(73.0, -10.5), (73.0, -17.3)], 21.75, 24.35, 8, 1, 0.1, 0.3, smoke, coll)
     # owner's photo-rear-left: a bright horizontal bar across the whole lamp unit between the red top band and the
     # smoked middle, running inward to the plate pocket
-    patch('tail_bar', bvh, wrap[::-1][:-1] + [(73.0, -18.0), (73.0, -10.5)], 24.98, 25.22, 48, 1, 0.3, 0.1,
+    patch('tail_bar', bvh, wrap[::-1][:-1] + [(73.0, -18.0), (73.0, -10.5)], 24.38, 24.62, 48, 1, 0.3, 0.1,
           mats['chrome'], coll)
     # pocket floor (dark, on the flat Boolean floor at x 71.9) and a blank 16 x 3.6 plate standing 0.1 off it
     box('plate_pocket', (71.91, -yp + 0.02, zp0 + 0.02), (71.95, yp - 0.02, zp1 - 0.02), dark, coll, mirror=False)
@@ -220,23 +227,61 @@ def cutter(ob, cuts):
     return ob
 
 
+def soften(path, lo, hi, n=48, passes=6):
+    """Resample an outline (plan path + bottom/top z) at n arc-length steps and relax it with a 3-tap average
+    (ends fixed): the measured polylines have 7-14 points and their kinks rendered as faceted lamp corners under the
+    30 deg sharp-shading rule (iter 30 review: octagonal lamp ends)."""
+    P = np.array(path, float); s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]
+    t = np.linspace(0, s[-1], n); A = np.c_[[np.interp(t, s, c) for c in (P[:, 0], P[:, 1], lo, hi)]].T
+    for _ in range(passes):
+        A[1:-1] = 0.25*A[:-2] + 0.5*A[1:-1] + 0.25*A[2:]
+    return [tuple(p) for p in A[:, :2]], A[:, 2], A[:, 3]
+
+
+def lamp_outline(path, zlo, zhi, r_up=2.2, r_lo=0.8, step=0.25):
+    """Resample a lamp path at step mm from its inner end; round the inner-upper corner with r_up and the
+    inner-lower corner with r_lo (photo-front lamp trace: large upper-inner sweep, nearly square lower corner)."""
+    P = np.array(path, float); s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]
+    t = np.unique(np.r_[np.arange(0, r_up, step), np.linspace(r_up, s[-1], 12), s[-1] - 0.5])
+    pts = np.c_[np.interp(t, s, P[:, 0]), np.interp(t, s, P[:, 1])]
+    lo, hi = np.interp(t, s, zlo), np.interp(t, s, zhi)
+    for r, sg, z in ((r_lo, 1.0, lo), (r_up, -1.0, hi)):
+        zr = np.interp(r, t, z); d = np.clip(r - t, 0, None); k = t < r
+        z[k] = zr + sg*(r - np.sqrt(np.clip(r**2 - d[k]**2, 0, None)))
+    return [tuple(p) for p in pts], np.minimum(lo, hi - 0.3), hi, t
+
+
 def face(bvh, coll, cuts, mats):
-    """Front from photo-front traces back-projected onto the shell: headlamps with rounded inner ends, separate
-    wraparound indicators, recessed grille with two slats, plate, fog lamps and intake recessed in the bumper,
+    """Front from photo-front traces back-projected onto the shell: headlamps (opaque glossy lens, rounded rim,
+    large upper-inner sweep) and wraparound indicators in the same lens, recessed grille with two slats, plate, fog lamps and intake recessed in the bumper,
     chrome bumper strip and a dark lower lip."""
     lamp, dark, tub = mats['lamp'], mats['grille'], mats['tub']
-    hl = [(-72.3, -9.8), (-72.25, -10.3), (-72.1, -11.2), (-71.9, -12.6), (-71.6, -14.5), (-71.2, -17.5), (-70.7, -20.9)]
-    unit = hl + [(-70.0, -22.4), (-68.6, -24.4), (-66.6, -25.5), (-64.4, -25.9)]
-    patch('lamp_frame', bvh, unit, [17.9, 17.7, 17.6, 17.5, 17.5, 17.4, 17.3, 17.3, 17.3, 17.5, 17.9],
-          [20.6, 21.0, 21.3, 21.5, 21.8, 21.9, 21.9, 21.8, 21.4, 20.5, 19.4], 30, 6, 0.03, 0.3, dark, coll)
-    patch('headlamp', bvh, hl, [18.1, 17.85, 17.75, 17.7, 17.65, 17.6, 17.55],
-          [20.5, 20.9, 21.15, 21.35, 21.6, 21.7, 21.7], 24, 6, 0.1, 0.3, lamp, coll)
-    # photo-front: lamp and indicator read as one clear unit, only a thin seam between them (no dark frame gap)
-    patch('indicator', bvh, [(-70.62, -21.15)] + unit[7:], [17.55, 17.6, 17.6, 17.8, 18.2],
-          [21.7, 21.65, 21.25, 20.4, 19.2], 20, 8, 0.1, 0.3, mats['ind'], coll)
-    cutter(patch('cut_grille', bvh, [(-72.4, 9.3), (-72.4, -9.3)], 17.1, 20.0, 8, 3, -0.8, 1.6, tub, coll,
+    # P1 (three-model look, iter 26): headlamp outline with a large inner-upper sweep R 2.2 and a near-square
+    # inner-lower corner R 0.8; an opaque glossy lens 0.1 proud (iter 29: the clear lens over
+    # a silver bowl read milky beige; blind reviewers preferred iter 24's white lens); a dark hairline ring 0.3 wide
+    # round the whole unit (P0c: a ring, never a full frame under the lens); indicator in the same lens ending
+    # in the photo-side "D"
+    pth, lo, hi, _ = lamp_outline(HL, ZLO[:len(HL)], ZHI[:len(HL)])
+    # indicator: traced points to x -66.6, then the photo-side "D" rear end as an elliptical arc (top corner
+    # (-65.2, 21.5), widest x -63.63 at z 19.4, bottom 17.56) instead of three straight segments (iter 30: octagon)
+    th = np.radians(np.linspace(90, 8, 10)); ex = -65.2 + 1.57*np.cos(th)
+    iy = [float(np.interp(x, [p[0] for p in IND], [p[1] for p in IND])) for x in ex]
+    ip, ilo, ihi = soften([(-70.62, -21.15)] + IND[:3] + list(zip(ex, iy)),
+                          ZLO[6:10] + list(19.4 - 1.84*np.sin(th)), ZHI[6:10] + list(19.4 + 2.1*np.sin(th)), passes=2)
+    g, w = 0.08, 0.3
+    for nm, P_, L_, H_ in (('lamp', pth, lo, hi), ('ind', ip, ilo, ihi)):
+        patch(nm + '_frame_top', bvh, P_, [z + g for z in H_], [z + w for z in H_], 30, 1, 0.03, 0.05, dark, coll)
+        patch(nm + '_frame_low', bvh, P_, [z - w for z in L_], [z - g for z in L_], 30, 1, 0.03, 0.05, dark, coll)
+    patch('lamp_frame_in', bvh, [(-72.33, -9.39 - 0.1), (-72.3, -9.8 + g)], lo[0] - w, hi[0] + w, 1, 4, 0.03, 0.05,
+          dark, coll)
+    patch('headlamp', bvh, pth, lo, hi, 40, 6, 0.1, 0.2, mats['lamp'], coll)
+    patch('indicator', bvh, ip, ilo, ihi, 24, 8, 0.1, 0.2, mats['ind'], coll)
+    cutter(patch('cut_grille', bvh, [(-72.4, 9.3), (-72.4, -9.3)], 17.15, 19.3, 8, 3, -0.6, 1.4, tub, coll,
                  mirror=False), cuts)
-    patch('grille_floor', bvh, [(-72.4, 9.4), (-72.4, -9.4)], 17.0, 20.2, 8, 3, -0.74, 0.1, tub, coll, mirror=False)
+    # stations grille_opening_3d top z 20.06-20.12: the opening's upper 0.65 mm is a dark inlay, not cut (an exact
+    # Boolean edge on the curling nose band leaves sliver crossings above z 19.3)
+    patch('grille_top', bvh, [(-72.4, 9.3), (-72.4, -9.3)], 19.2, 19.95, 8, 1, 0.03, 0.15, tub, coll, mirror=False)
+    patch('grille_floor', bvh, [(-72.4, 9.4), (-72.4, -9.4)], 17.0, 20.2, 8, 3, -0.55, 0.1, tub, coll, mirror=False)
     for z0 in (17.9, 18.9):
         patch('grille_slat', bvh, [(-72.4, 9.3), (-72.4, -9.3)], z0, z0 + 0.4, 8, 1, -0.55, 0.3, mats['trim'], coll,
               mirror=False)
@@ -249,7 +294,7 @@ def face(bvh, coll, cuts, mats):
     patch('foglamp', bvh, [(-74.1, -14.6), (-73.4, -20.4)], 9.8, 11.4, 6, 2, -0.5, 0.15, lamp, coll)
     cutter(patch('cut_intake', bvh, [(-74.8, 12.0), (-74.8, -12.0)], 9.1, 10.6, 10, 2, -0.6, 3.0, tub, coll,
                  mirror=False), cuts)
-    patch('intake_floor', bvh, [(-74.8, 12.1), (-74.8, -12.1)], 9.0, 10.7, 10, 2, -0.55, 0.1, tub, coll, mirror=False)
+    patch('intake_floor', bvh, [(-74.8, 12.1), (-74.8, -12.1)], 9.0, 10.7, 10, 2, -1.3, 0.85, tub, coll, mirror=False)
     patch('plate_front', bvh, [(-74.8, 8.6), (-74.8, -8.6)], 11.7, 15.1, 8, 2, 0.12, 0.2, mats['plate'], coll,
           mirror=False)
     wrapf = [(-74.6, 0.0), (-74.4, -16.0), (-73.4, -21.0), (-71.2, -24.6), (-68.0, -26.6), (-62.5, -27.3)]
@@ -318,6 +363,9 @@ def top_shuts(bvh, coll, cuts, mats):
             t = Q[min(k + 1, len(Q) - 1)] - Q[max(k - 1, 0)]; t /= np.linalg.norm(t); nx, ny = -t[1], t[0]; z = Z[k]
             secs.append([(x + a*nx*0.13, y + a*ny*0.13, z + d) for a, d in ((-1, 0.03), (1, 0.03), (1, -0.25), (-1, -0.25))])
         sweep('shut_' + name, secs, mats['grille'], coll)
+    # boot lid shut running down the rear face at each lid corner to the lamp tops (photo-rear-right: the lid
+    # face is a separate panel, ~2.6 mm of vertical seam above each outer lamp)
+    patch('shut_boot_end', bvh, [(70.15, -21.7), (69.95, -22.1)], 27.25, 29.85, 1, 4, 0.03, 0.12, mats['grille'], coll)
 
 
 def flank(bvh, coll, cuts, mats):
@@ -333,7 +381,16 @@ def flank(bvh, coll, cuts, mats):
     frame = lambda x, z: min(side_y(bvh, x, z) or 0.0, yplane(x, z) - 0.3)
     side_rib('dlo_chrome', bvh, D[:, [0, 2]], 0.6, 0.12, 0.2, mats['chrome'], coll, yfun=frame, push=0.35, centre=cen)
     side_rib('b_pillar', bvh, [(3.6, zb(3.6) - 0.2), (3.6, 42.8)], 4.2, 0.15, 0.6, mats['trim'], coll, yfun=yplane)
-    side_rib('divider', bvh, [(23.6, 42.6), (28.6, zb(28.6))], 1.2, 0.2, 0.6, mats['trim'], coll, yfun=yplane)
+    side_rib('divider', bvh, [(23.6, 42.6), (28.7, zb(28.7) - 0.5)], 1.2, 0.2, 0.6, mats['trim'], coll, yfun=yplane)
+    # black rear-door frame panel between the door glass (divider) and the fixed quarter-light: photo-side px
+    # (2300,725)-(2505,975) back-projected through the registered camera -> x 23.9 at the top, 34.5 at the belt;
+    # the quarter-light glass is then ~6 mm at its base, not ~13 (iter 32 review: quarter-light oversized)
+    A0, A1, B0, B1 = np.array([(23.6, 42.6), (28.7, zb(28.7) - 0.5), (24.1, 42.5), (34.5, zb(34.5) - 0.5)])
+    secs = []
+    for t in np.linspace(0, 1, 16):
+        a_, b_ = A0 + (A1 - A0)*t, B0 + (B1 - B0)*t
+        secs.append([(q[0], yplane(*q) + dy, q[1]) for q, dy in ((a_, -0.15), (b_, -0.15), (b_, 0.6), (a_, 0.6))])
+    sweep('quarter_panel', secs, mats['trim'], coll)
     shuts = dict(front=[(-32.1, 28.6), (-32.1, 9.6)], mid=[(3.2, 28.9), (3.2, 18.1), (3.5, 9.6)],
                  rear=[(34.6, 30.4), (35.6, 28.1), (35.9, 26.6), (35.8, 23.6), (35.8, 21.6)])   # the door bottoms sit on the sill crease (a groove there empties the Boolean)
     for k, path in shuts.items():
@@ -346,22 +403,28 @@ def flank(bvh, coll, cuts, mats):
     patch('repeater', bvh, [(-39.6, -28.0), (-38.2, -28.0)], 20.6, 21.5, 2, 1, 0.05, 0.25, mats['rep'], coll)
 
 
-def mirror_head(coll, mats):
-    """Door mirror from photo-side (head x -28.3..-20.0, z 28.4..32.6, top rising rearward, rounded nose) and
-    photo-front; the root sits on the sail at the A-pillar foot. Iter 21: both mirrors in photo-front project
-    outside the photographed heads (near 17 px inboard, far 35 px outboard), so the head ends at y -30.4, not -32.4."""
-    prof = [(-28.3, 29.6), (-27.9, 28.7), (-27.0, 28.4), (-21.0, 28.4), (-20.1, 28.8), (-20.0, 31.0), (-20.4, 32.3),
-            (-21.4, 32.6), (-25.0, 32.2), (-27.3, 31.3), (-28.1, 30.5)]
+def mirror_head(bvh, coll, mats):
+    """Door mirror from photo-side (head x -28.3..-19.2, z 28.0..32.2, top rising rearward, rounded nose) and
+    photo-front, seated on a black sail base 6.0 x 2.6 (x -28.6..-22.6, z 26.0..28.6, 0.8 thick) laid on the door
+    frame; the head's inner section sinks 0.3 into the base (P0d)."""
+    base = patch('sail_base', bvh, [(-28.6, -28.0), (-22.6, -28.0)], 26.0, 28.6, 6, 3, 0.0, 0.8, mats['trim'], coll)
+    yb = min(side_y(bvh, x, 27.0) for x in (-28.0, -25.6, -23.2)) - 0.8        # base outer face
+    k = 9.1/8.3
+    prof = [(-28.3 + (x + 28.3)*k, z + 0.1) for x, z in      # bottom on the belt chrome top (photo-side crop)
+            [(-28.3, 29.6), (-27.9, 28.7), (-27.0, 28.4), (-21.0, 28.4), (-20.1, 28.8), (-20.0, 31.0), (-20.4, 32.3),
+             (-21.4, 32.6), (-25.0, 32.2), (-27.3, 31.3), (-28.1, 30.5)]]
+    yr, yt = yb + 0.45, -30.4        # root mid-base so it sinks >= 0.3 into the base; tip where photo-front puts it (iter 21)
+    Y = lambda t: yr + (yt - yr)*t
     secs = []
-    for y, sc, ax, az in ((-25.6, 0.45, -28.3, 29.6), (-26.6, 0.8, -28.3, 29.6), (-27.5, 1.0, 0, 0), (-29.4, 1.0, 0, 0),
-                          (-30.4, 0.8, -24.2, 30.5)):
-        secs.append([(ax + (x - ax)*sc if sc != 1 else x, y, az + (z - az)*sc if sc != 1 else z) for x, z in prof])
+    for t, sc, ax, az in ((0.0, 0.3, -25.6, 25.6), (0.21, 0.7, -26.0, 28.5), (0.4, 1.0, 0, 0), (0.79, 1.0, 0, 0),
+                          (1.0, 0.8, -23.6, 30.1)):
+        secs.append([(ax + (x - ax)*sc if sc != 1 else x, Y(t), az + (z - az)*sc if sc != 1 else z) for x, z in prof])
     m = sweep('mirror', secs, mats['body'], coll); m.modifiers.new('Subsurf', 'SUBSURF').levels = 2
     m.modifiers['Subsurf'].render_levels = 2
-    glass = [[(-20.15, y, z) for y, z in sec] for sec in ([(-27.6, 28.9), (-27.6, 32.1), (-29.4, 32.1), (-29.4, 28.9)],
-                                                         [(-27.6, 28.9), (-27.6, 32.1), (-29.4, 32.1), (-29.4, 28.9)])]
-    glass[1] = [(-19.95, y, z) for _, y, z in glass[1]]
+    glass = [[(-19.35, y, z) for y, z in ((Y(0.42), 28.5), (Y(0.42), 31.7), (Y(0.79), 31.7), (Y(0.79), 28.5))]]
+    glass.append([(-19.15, y, z) for _, y, z in glass[0]])
     sweep('mirror_glass', glass, mats['grille'], coll)
+    return base
 
 
 def wipers(bvh, coll, mats):
@@ -405,15 +468,18 @@ def blockouts(body, coll, cuts, mats):
     # out round the lid corners
     secs = []
     for k in range(15):
-        yy = -22.0*k/14; xe = lin(-yy, BLE[:, 0], BLE[:, 1]) - 0.3
-        h = 0.55*float(np.clip((22.0 + yy)/6.0, 0.15, 1.0))
-        zs = bvh.ray_cast(Vector((xe - 1.2, yy, 60.0)), Vector((0, 0, -1)))[0].z
-        secs.append([(xe - 3.0, yy, zs - 0.3), (xe - 0.1, yy, zs - 0.3), (xe + 0.05, yy, zs + h*0.45),
-                     (xe - 0.15, yy, zs + h*0.9), (xe - 0.6, yy, zs + h), (xe - 1.2, yy, zs + h*0.85),
-                     (xe - 2.0, yy, zs + h*0.45)])
+        yy = -22.0*k/14; xe = lin(-yy, BLE[:, 0], BLE[:, 1])
+        ze = lin(-yy, BLE[:, 0], BLE[:, 2])
+        hit = bvh.ray_cast(Vector((xe + 10.0, yy, ze - 0.6)), Vector((-1, 0, 0)))[0]
+        xf = hit.x if hit else xe                       # lid face: the spoiler's rear face is flush with it
+        h = 0.45*float(np.clip((22.0 + yy)/6.0, 0.15, 1.0))
+        dz = lambda x: bvh.ray_cast(Vector((x, yy, 60.0)), Vector((0, 0, -1)))[0].z
+        z1, z2 = dz(xf - 0.4), dz(xf - 2.6)
+        secs.append([(xf - 2.6, yy, z2 - 0.25), (xf - 0.03, yy, ze - 0.6), (xf - 0.03, yy, z1 + h),
+                     (xf - 0.5, yy, z1 + h), (xf - 1.4, yy, z1 + 0.6*h + 0.5*(z2 - z1)), (xf - 2.6, yy, z2 + 0.02)])
     secs = secs[::-1]
     sweep('spoiler', secs, mats['body'], coll)
-    mirror_head(coll, mats)
+    mirror_head(bvh, coll, mats)
     # owner's photo-side: a chrome tip 2.6 mm across, centre z 9.8, ending at x 71.4 under the bumper
     bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=1.3, depth=5.5, location=(68.65, -16.0, 9.8),
                                         rotation=(0, math.pi/2, 0))
