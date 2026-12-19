@@ -2344,3 +2344,25 @@ rear-right 4.5 / 3.0; worst view L 4.0 / I 3.0) and the lead's binding ruling pu
   37) tied 13/13 for both; the bad control (37 with the boot shut lifted 2 mm) was judged worse 11/13 and 12/13
   (one inverted vote, none prefer it in the majority).
 - PROCESS.md and LESSONS.md carry the new score and acceptance rules (ruling §§3-6).
+
+## Step 58: round 19, packet A (tail and arches) withdrawn; rig kept
+
+Packet A used its 2 builds and 1 dispute (`review37/disputeA/RULING-A.md`); iteration 37 stays the model of record
+(antares-37.blend sha256 2b6c746531125767...).
+- **Build 1 (38)** failed its gates. **Build 2 (39**, 7e25347fd31536da...) passed 25/25 in scope A but the lead ruled
+  it not better: the C-pillar foot crest sagged up to 0.58 mm at x 44.5-47 and the quarter crease folded 17-26 deg at
+  x 42-43 (both reviewers preferred 37 on the A3 crops). A2 (lid corner) exhausted its fallbacks (0.300-0.359 mm sag
+  against 0.25) and stays OPEN at 37.
+- **Build 2b (40**, 263dbce98eeea034...) = 39 with shell.py back at 9cb0e8f: 25/25, but not better. A4 (rear arch lip
+  concentric, liner ends trimmed) is a crop-scale gain: the 0.54 mm liner flap at x 48.7-49.4, z 7.5-9.6 is gone
+  (gemini 4/4 A4 crops). A1 (boot shut as one L path) lost visible length: the vertical seam shows z 27.30-29.30
+  instead of 27.30-29.85 because its corner vertex sits at z 29.29 with a 1.25 mm chord buried in the lid round.
+  Blind A/B: gemini-4-neon null 5/5 tie, bad 7/7, A1 crops 4/4 base; grok-4.7 null 5/5, bad 4/7 (3 ties), 2 cand /
+  4 base on the packet views. Whole-car views tie.
+- The A1/A4 code is parked on branch `antares/parked-40` (trim diff sha256 a3008946...) for the tail packet T, which
+  re-rules A1 with a corner window (x 69.50-69.65, z 30.03-30.27), a ray-visibility row and a buried-chord row.
+- **Rig kept**: S4 counts adjacent jumps in full at ds <= 0.6 and fails on more than 2 legs per side (controls: the
+  +0.4 vertical-leg shift 0.408, +0.4 y step after x 60 0.370, +1.0 y step 4 legs, all FAIL); S2 inner-visible rows,
+  ridge control, a folds-based skin row and its control; A1, A3 and A4 rows keyed OPEN at their 37 values; crop-only
+  rig boxes for the boot shut and rear arch. Next: packet B (B2 rear header 0.457, B3 shoulders 0.452 / 0.501; B1 held
+  because 37 now passes it at 0.221).

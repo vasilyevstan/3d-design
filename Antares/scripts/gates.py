@@ -27,8 +27,8 @@ SCOPE = os.environ.get('GATES_SCOPE', 'all')
 OBJ = bpy.data.objects
 # packet boxes: (packet, x0, x1, |y|0, |y|1, z0, z1, S2 limit, named-crease exclusion mm)
 BOX = {
-    'A2_deck_corner': ('A', 64, 70, 18, 26, 28, 32, 0.25, 0.6),
-    'A3_C_foot': ('A', 38, 50, 15, 25, 30, 36, 0.25, 0.5),
+    'A2_deck_corner': ('A2', 64, 70, 18, 26, 28, 32, 0.25, 0.6),
+    'A3_C_foot': ('A3', 38, 50, 15, 25, 30, 36, 0.25, 0.5),
     'A3_x25_49': ('A', 25, 49, 0, 40, -5, 60, None, None),
     'B1_front_header': ('B', -17, -11, 14, 20, 40, 44, 0.25, 0.5),
     'B2_rear_header': ('B', 24, 30, 14, 20, 40, 44, 0.25, 0.5),
@@ -53,7 +53,7 @@ def evmesh(ob, dg):
     grp = {}
     names = [g.name for g in ob.vertex_groups]
     if names and len(me.vertices):
-        for nm in ('g_feat', 'g_rim'):
+        for nm in ('g_feat', 'g_rim', 'inner'):
             if nm in names:
                 gi = names.index(nm)
                 grp[nm] = np.array([max((g.weight for g in vx.groups if g.group == gi), default=0.0) for vx in me.vertices])
@@ -88,6 +88,15 @@ def cross_mid(a, b=None):
         return np.zeros((0, 3))
     P, Q = a['v'][a['t'][O[:, 0]]], b['v'][b['t'][O[:, 1]]]; k = segtri(P, Q) | segtri(Q, P)
     return (P[k].mean(1) + Q[k].mean(1))/2
+
+
+def folds(a, b):
+    """Centroids of edge-adjacent triangle pairs folded back on each other (normal turn > 120 deg) in box b."""
+    t = a['t']; E = np.sort(np.r_[t[:, [0, 1]], t[:, [1, 2]], t[:, [2, 0]]], axis=1); f = np.tile(np.arange(len(t)), 3)
+    o = np.lexsort(E.T[::-1]); E, f = E[o], f[o]; same = (E[1:] == E[:-1]).all(1)
+    i, j = f[:-1][same], f[1:][same]; k = (a['fn'][i]*a['fn'][j]).sum(1) < -0.5
+    c = (a['v'][t[i[k]]].mean(1) + a['v'][t[j[k]]].mean(1))/2
+    return c[inbox(c, b)] if len(c) else c
 
 
 def inbox(p, b):
@@ -135,7 +144,8 @@ def s2_box(B, b, ex_named, cut_tree):
     tree, t = B['tree'], B['t']
     cn = B['vn'][t].sum(1); cn /= np.maximum(1e-12, np.linalg.norm(cn, axis=1))[:, None]
     v = np.r_[B['v'], B['v'][t].mean(1)]; vn = np.r_[B['vn'], cn]       # vertices and triangle centroids
-    idx = np.flatnonzero(inbox(v, b) & (v[:, 1] <= 0))
+    inn = B['grp'].get('inner', np.zeros(len(B['v']))); inn = np.r_[inn, inn[t].mean(1)]
+    idx = np.flatnonzero(inbox(v, b) & (v[:, 1] <= 0) & (inn < 0.5))   # Solidify inner skin is never visible
     F = KDTree(max(1, int((B['grp']['g_feat'] > 0.99).sum()))); fp = B['v'][B['grp']['g_feat'] > 0.99]
     for i, p in enumerate(fp):
         F.insert(p, i)
@@ -151,7 +161,13 @@ def s2_box(B, b, ex_named, cut_tree):
         if len(rp) and R.find(q)[2] < 0.5:
             return True
         return cut_tree is not None and cut_tree.find_nearest(Vector(q))[3] < CUT_EX
-    best, where, ns = 0.0, None, 0
+    def crosses(p, n, t):
+        for f in np.arange(-1.0, 1.01, 0.0625):
+            q = first_hit(tree, p + f*t + 3*n, -n, 6.0)[0]
+            if q is not None and F.find(q)[2] < 0.3:      # crease vertices lie <= 0.5 apart at render level
+                return True
+        return False
+    best, where, ns, nk = 0.0, None, 0, 0
     for i in idx:
         p, n = v[i], vn[i]
         h, hn, _ = first_hit(tree, p + 5*n, -n)
@@ -171,10 +187,49 @@ def s2_box(B, b, ex_named, cut_tree):
                 E.append(q)
             if len(E) < 2:
                 continue
+            if ex_named > 0 and crosses(p, n, t):
+                nk += 1; continue                           # chord runs over a named crease: a feature, not a departure
             ns += 1; sag = abs(np.dot((E[0] + E[1])/2 - p, n))
             if sag > best:
                 best, where = sag, p
-    return best, where, ns
+    return best, where, ns, nk
+
+
+def inner_visible(B, Bo, b):
+    """Solidify inner-shell samples in box b poking out of the Solidify-off skin by > 0.02 and seen from outside."""
+    t = B['t']; cn = B['vn'][t].sum(1); cn /= np.maximum(1e-12, np.linalg.norm(cn, axis=1))[:, None]
+    v = np.r_[B['v'], B['v'][t].mean(1)]; inn = B['grp']['inner']; inn = np.r_[inn, inn[t].mean(1)]
+    n = 0
+    for p in v[inbox(v, b) & (v[:, 1] <= 0) & (inn >= 0.5)]:
+        q, nq, _, _ = Bo['tree'].find_nearest(Vector(p)); nq = np.array(nq)
+        if np.dot(p - np.array(q), nq) > 0.02:
+            h = first_hit(B['tree'], p + 5*nq, -nq)[0]
+            n += h is not None and np.linalg.norm(h - p) < 0.02
+    return int(n)
+
+
+def ridge_control(B, cut_tree):
+    """Permanent control (lead ruling A, 1b): a crease-parallel ridge 0.30 high (sigma 0.35) at 0.8/1.0/1.2 mm above
+    the row-8 crease, x 42..47, must still read >= 0.30 in the A3 box with the crease-crossing skip on."""
+    fp = B['v'][B['grp']['g_feat'] > 0.99]
+    cr = fp[(fp[:, 0] > 41) & (fp[:, 0] < 48) & (fp[:, 1] < -20) & (fp[:, 2] > 30) & (fp[:, 2] < 36)]
+    if not len(cr):
+        return 0.0
+    K = KDTree(len(cr))
+    for i, p in enumerate(cr):
+        K.insert(p, i)
+    K.balance(); b = BOX['A3_C_foot']; out = []
+    for off in (0.8, 1.0, 1.2):
+        v2 = B['v'].copy(); inn = B['grp']['inner']
+        for i, p in enumerate(B['v']):
+            if inn[i] >= 0.5 or p[1] > -15 or not (42 <= p[0] <= 47):
+                continue
+            _, j, d = K.find(p)
+            if d < 2.5 and p[2] > cr[j][2]:
+                v2[i] = p + B['vn'][i]*0.30*math.exp(-((d - off)**2)/(2*0.35**2))
+        B2 = dict(B, v=v2, tree=BVHTree.FromPolygons(v2.tolist(), B['t'].tolist(), all_triangles=True))
+        out.append(s2_box(B2, b, b[8], cut_tree)[0])
+    return min(out)
 
 
 def seat_rays(F, H, axis, sign, u_rng, v_rng, du=1.0, dv=0.25, start=-45.0, extra=()):
@@ -220,9 +275,24 @@ def centreline(ob, m):
     return v[:len(v)//m*m].reshape(-1, m, 3).mean(1)
 
 
-def legs(C, corner_deg=45.0):
-    d = np.diff(C, axis=0); d /= np.maximum(1e-12, np.linalg.norm(d, axis=1))[:, None]
-    cut = [0] + [k + 1 for k in range(len(d) - 1) if math.degrees(math.acos(np.clip(d[k] @ d[k + 1], -1, 1))) > corner_deg] + [len(C) - 1]
+def legs(C, corner_deg=45.0, win=1.5):
+    """Split a path into straight legs at corners: a turn > corner_deg between segment directions at most win mm
+    apart along the path (a fold rounded within 1.5 mm is still a corner); the cut goes at the sharpest vertex."""
+    d = np.diff(C, axis=0); ln = np.linalg.norm(d, axis=1); d /= np.maximum(1e-12, ln)[:, None]
+    s = np.r_[0.0, np.cumsum(ln)]; cut = [0]; k = 0
+    while k < len(d) - 1:
+        m = k + 1
+        while m < len(d) and s[m] - s[k + 1] <= win and math.degrees(math.acos(np.clip(d[k] @ d[m], -1, 1))) <= corner_deg:
+            m += 1
+        if m < len(d) and s[m] - s[k + 1] <= win:
+            tw = [math.acos(np.clip(d[j] @ d[j + 1], -1, 1)) for j in range(k, m)]
+            c = k + 1 + int(np.argmax(tw))
+            if c > cut[-1]:
+                cut.append(c)
+            k = m
+        else:
+            k += 1
+    cut.append(len(C) - 1)
     return [C[a:b + 1] for a, b in zip(cut[:-1], cut[1:]) if b > a]
 
 
@@ -238,10 +308,10 @@ def leg_step(L, h=0.25):
     q = np.arange(s[0], s[-1] + 1e-9, h)
     pp = np.c_[[np.interp(q, s, perp[:, k]) for k in range(3)]].T
     st = np.linalg.norm(np.diff(pp, axis=0), axis=1)
-    # a jump between two stored sections closer than h counts in full
+    # a jump between adjacent stored sections (the paths are sampled every ~0.5 mm, so ds <= 0.6) counts in full
     raw = np.linalg.norm(np.diff(perp, axis=0), axis=1)*np.maximum(1.0, h/np.maximum(np.diff(s), 1e-9))
     j = int(np.argmax(st)) if len(st) else 0
-    val = max(float(st.max()) if len(st) else 0.0, float((raw*(np.diff(s) < h)).max()) if len(raw) else 0.0)
+    val = max(float(st.max()) if len(st) else 0.0, float((raw*(np.diff(s) <= 0.6)).max()) if len(raw) else 0.0)
     return val, P[min(j, len(P) - 1)]
 
 
@@ -270,7 +340,23 @@ def run(dg, line_fn, ctrl=''):
          'may only go down)')
     for k, b in BOX.items():
         n = int(inbox(X, b).sum()) if len(X) else 0
-        gate('S1_' + k, b[0], n, (None, 0), f'{n} in box x {b[1]}..{b[2]} |y| {b[3]}..{b[4]} z {b[5]}..{b[6]}')
+        gate('S1_' + k, b[0], n, (None, 128 if k == 'A3_x25_49' else 0), f'{n} in box x {b[1]}..{b[2]} |y| {b[3]}..'
+             f'{b[4]} z {b[5]}..{b[6]}' + (' (ruling A3: inner-offset crossings deferred to E, max 128)' if k == 'A3_x25_49' else ''))
+    sm = body.modifiers.get('Solidify'); n = nc = -1; Bo = None; b = BOX['A3_x25_49']
+    if sm:
+        sm.show_viewport = False; dg.update(); Bo = evmesh(body, dg)
+        sm.show_viewport = True; dg.update()
+        Xo = cross_mid(Bo); n = (int(inbox(Xo, b).sum()) if len(Xo) else 0) + len(folds(Bo, b))
+        # control (lead ruling A, 1c): the skin vertex nearest (40, -24.5, 32) folded (+2, 0, 0) - 1.0 n must cross
+        k = int(np.argmin(np.linalg.norm(Bo['v'] - (40.0, -24.5, 32.0), axis=1))); vc = Bo['v'].copy()
+        vc[k] += np.array((2.0, 0, 0)) - Bo['vn'][k]
+        e1, e2 = vc[Bo['t'][:, 1]] - vc[Bo['t'][:, 0]], vc[Bo['t'][:, 2]] - vc[Bo['t'][:, 0]]; fc = np.cross(e1, e2)
+        Bc = dict(Bo, v=vc, fn=fc/np.maximum(1e-12, np.linalg.norm(fc, axis=1))[:, None],
+                  tree=BVHTree.FromPolygons(vc.tolist(), Bo['t'].tolist(), all_triangles=True))
+        Xc = cross_mid(Bc); nc = (int(inbox(Xc, b).sum()) if len(Xc) else 0) + len(folds(Bc, b))
+    gate('S1_A3_x25_49_skin', 'A', n, (0, 0), f'{n} crossings + folds (> 120 deg) in box x 25..49 with the Solidify off (the deferral to E '
+         'holds only when the inner offset causes them all)')
+    gate('CTRL_S1_skin', '*', nc, (1, None), f'control: one skin vertex folded at (40, -24.5, 32) -> {nc} crossings (>= 1)')
     # ---- S2
     cuts = [evmesh(OBJ[c], dg) for c in CUTTERS if c in OBJ]
     cut_tree = None
@@ -282,10 +368,25 @@ def run(dg, line_fn, ctrl=''):
     for k, b in BOX.items():
         if b[7] is None:
             continue
-        val, p, ns = s2_box(B, b, b[8], cut_tree)
+        val, p, ns, nk = s2_box(B, b, b[8], cut_tree)
         at = f' at ({p[0]:.2f}, {p[1]:.2f}, {p[2]:.2f})' if p is not None else ''
         gate('S2_' + k, b[0], round(val, 3) if ns else float('inf'), (None, b[7]),
-             f'max chord sag {val:.3f}{at} over {ns} chords (<= {b[7]}; crease excl {b[8]}, rim 0.5, groove {CUT_EX})')
+             f'max chord sag {val:.3f}{at} over {ns} chords, {nk} skipped as crease-crossing (<= {b[7]}; crease excl '
+             f'{b[8]}, rim 0.5, groove {CUT_EX})')
+        if Bo is not None:
+            nv = inner_visible(B, Bo, b)
+            gate('S2_inner_visible_' + k, b[0], nv, (None, 0), f'{nv} inner-shell samples proud of the skin and visible')
+    rc = ridge_control(B, cut_tree)
+    gate('CTRL_S2_A3_ridge', '*', round(rc, 3), (0.30, None), f'control: 0.30 ridge 0.8/1.0/1.2 off the row-8 crease in '
+         f'box A3 reads min {rc:.3f} (>= 0.30)')
+    t_ = B['t']; c_ = B['v'][t_].mean(1); nzmin, nzp = 1.0, None
+    for i in np.flatnonzero((c_[:, 0] >= 67.5) & (c_[:, 0] <= 70.5) & (c_[:, 1] <= -21) & (c_[:, 1] >= -26)
+                            & (c_[:, 2] >= 28.0) & (c_[:, 2] <= 29.5) & (B['grp']['inner'][t_].mean(1) < 0.5)):
+        h = first_hit(B['tree'], c_[i] + 5*B['fn'][i], -B['fn'][i])[0]
+        if h is not None and np.linalg.norm(h - c_[i]) < 0.02 and B['fn'][i][2] < nzmin:
+            nzmin, nzp = float(B['fn'][i][2]), c_[i]
+    gate('A2_corner_nz', 'A2', round(nzmin, 3), (-0.05, None), f'tail plan corner under the lid: lowest outer normal z '
+         f'{nzmin:.3f}' + (f' at ({nzp[0]:.2f}, {nzp[1]:.2f}, {nzp[2]:.2f})' if nzp is not None else '') + ' (>= -0.05, no undercut)')
     # ---- S3
     def s3(gid, pk, feat, host, how):
         F, H = M(feat), M(host)
@@ -314,10 +415,10 @@ def run(dg, line_fn, ctrl=''):
                                                  0.25, 0.25, -95.0))
         else:
             gate('S3_' + lamp, 'C', float('inf'), (None, 0.10), f'{lamp} missing')
-    s3('S3_boot_shut_top', 'A', 'shut_boot', 'body', ('near', lambda v: v[:, 0]))
+    s3('S3_boot_shut_top', 'A1', 'shut_boot', 'body', ('near', lambda v: v[:, 0] + np.maximum(0.0, 30.6 - v[:, 2])))  # path parameter round the L
     if 'shut_boot_end' in OBJ:
-        s3('S3_boot_shut_leg', 'A', 'shut_boot_end', 'body', ('near', lambda v: v[:, 2]))
-    s3('S3_arch_lip_R', 'A', 'arch_lip_R', 'body', ('near', lambda v: np.degrees(np.arctan2(v[:, 2] - 9.264, v[:, 0] - 38.322))/2.0))
+        s3('S3_boot_shut_leg', 'A1', 'shut_boot_end', 'body', ('near', lambda v: v[:, 2]))
+    s3('S3_arch_lip_R', 'A4', 'arch_lip_R', 'body', ('near', lambda v: np.degrees(np.arctan2(v[:, 2] - 9.264, v[:, 0] - 38.322))/2.0))
     # ---- S4: boot shut, one side
     parts = [(n, 4 if n == 'shut_boot' else 2) for n in ('shut_boot', 'shut_boot_end') if n in OBJ]
     if parts:
@@ -325,32 +426,41 @@ def run(dg, line_fn, ctrl=''):
         Cs = [c[c[:, 1] <= 0] if (c[:, 1] <= 0).any() else c for c in Cs]
         if len(Cs) == 2 and Cs[1][0, 2] < Cs[1][-1, 2]:
             Cs[1] = Cs[1][::-1]                             # the vertical leg runs down from the lid corner
-        step, sp, joints = 0.0, None, []
+        step, sp, joints, nleg, extra = 0.0, None, [], 0, []
         for C in Cs:
-            for L in legs(C):
+            Ls = legs(C); nleg += len(Ls); extra += [tuple(round(float(c), 2) for c in L[0]) for L in Ls[1:]]
+            for L in Ls:
                 s_, p_ = leg_step(L)
                 if s_ > step:
                     step, sp = s_, p_
+            if len(Ls) > 1 and abs(Ls[-1][-1, 2] - Ls[-1][0, 2]) > 1.0:   # A1: the vertical leg drops at the corner's y
+                c0 = len(C) - len(Ls[-1]); yr = C[max(c0 - 1, 0), 1]       # the station before the drop
+                k = int(np.argmax(abs(Ls[-1][:, 1] - yr))); s_ = float(abs(Ls[-1][k, 1] - yr))
+                if s_ > step:
+                    step, sp = s_, Ls[-1][k]
         for a, b in zip(Cs[:-1], Cs[1:]):
             joints.append(float(np.linalg.norm(a[-1] - b[0])))
-        gate('S4_boot_shut_step', 'A', round(step, 3), (None, 0.30),
-             f'max deviation step {step:.3f} per 0.25 mm at ({sp[0]:.2f}, {sp[1]:.2f}, {sp[2]:.2f}); top z '
+        if nleg > 2:    # the designed L has 2 legs per side (top, vertical); any further corner is a fault
+            step, sp = 99.0, np.array(extra[-1])
+        gate('S4_boot_shut_step', 'A1', round(step, 3), (None, 0.30),
+             f'{nleg} legs' + (f' (> 2: corners at {extra})' if nleg > 2 else '') +
+             f'; max deviation step {step:.3f} per 0.25 mm at ({sp[0]:.2f}, {sp[1]:.2f}, {sp[2]:.2f}); top z '
              f'{Cs[0][0, 2]:.2f} -> {Cs[0][-1, 2]:.2f} over x {Cs[0][0, 0]:.1f}..{Cs[0][-1, 0]:.1f}')
         gap = 0.0
         if len(parts) == 2:
             A_, B_ = M(parts[0][0]), M(parts[1][0])
             gap = min(A_['tree'].find_nearest(Vector(p))[3] for p in B_['v'])
         jm = max(joints) if joints else 0.0
-        gate('S4_boot_shut_joint', 'A', round(max(gap, jm if len(parts) == 2 else 0.0), 3), (None, 0.02),
+        gate('S4_boot_shut_joint', 'A1', round(max(gap, jm if len(parts) == 2 else 0.0), 3), (None, 0.02),
              f'{len(parts)} object(s); centreline end-to-start {", ".join(f"{j:.3f}" for j in joints) or "-"}; '
              f'surface gap {gap:.3f} (shared endpoint <= 0.02)')
     else:
-        gate('S4_boot_shut_step', 'A', float('inf'), (None, 0.30), 'boot shut missing')
+        gate('S4_boot_shut_step', 'A1', float('inf'), (None, 0.30), 'boot shut missing')
     # ---- S5
     for gid, pk, a, b in (('S5_front_strip', 'D', 'strip_front', 'bumper_front_skin'),
                           ('S5_divider_applique', 'D', 'divider', 'quarter_panel'),
                           ('S5_headlamp_body', 'C', 'headlamp', 'body'), ('S5_indicator_body', 'C', 'indicator', 'body'),
-                          ('S5_arch_lip_inlay', 'A', 'arch_lip_R', 'shut_arch')):
+                          ('S5_arch_lip_inlay', 'A4', 'arch_lip_R', 'shut_arch')):
         if M(a) is None or M(b) is None:
             gate(gid, pk, float('inf'), (None, 0), f'{a} or {b} missing'); continue
         Xc = cross_mid(M(a), M(b))
@@ -371,6 +481,67 @@ def run(dg, line_fn, ctrl=''):
             if d < 0.01 and abs(np.dot(fn, nn)) > 0.999:
                 cop += 1
         gate(gid, pk, cop, (None, 0), f'{cop} near-coplanar {a}/body triangles (< 0.01 mm, |dot| > 0.999)')
+    # ---- packet A item gates (ruling A2, A3, A4)
+    def topz_b(x, y, z0=60.0):
+        h = first_hit(B['tree'], (x, y, z0), (0, 0, -1))[0]; return None if h is None else float(h[2])
+    rise, rp = 0.0, None
+    for x in (66.0, 67.0, 68.0, 68.6, 69.0):
+        zmin = None
+        for y in np.arange(0.0, 26.0 + 1e-6, 0.1):     # transverse section until it falls down the quarter
+            z = topz_b(x, -y)
+            if z is None or z < 28.0:
+                break
+            zmin = z if zmin is None else min(zmin, z)
+            if z - zmin > rise:
+                rise, rp = z - zmin, (x, round(float(y), 2))
+    gate('A2_lid_rise', 'A2', round(rise, 3), (None, 0.05), f'lid top section z(y) reversal (rise above the running '
+         f'minimum, |y| 0 outward) at x 66..69: '
+         f'max {rise:.3f}' + (f' at x {rp[0]}, |y| {rp[1]:.2f}' if rp else '') + ' (<= 0.05)')
+    b = BOX['A3_C_foot']; t = B['t']; v = B['v']; c = v[t].mean(1)
+    sel = np.flatnonzero(inbox(c, b) & (c[:, 1] <= 0) & (B['grp']['inner'][t].mean(1) < 0.5))
+    outer = [i for i in sel if (lambda h: h is not None and np.linalg.norm(h - c[i]) < 0.02)(
+        first_hit(B['tree'], c[i] + 5*B['fn'][i], -B['fn'][i])[0])]
+    ed = {}
+    for i in outer:
+        for k in range(3):
+            ed.setdefault(tuple(sorted((t[i][k], t[i][(k + 1) % 3]))), []).append(i)
+    ex = B['v'][(B['grp']['g_feat'] > 0.99) | (B['grp']['g_rim'] > 0.99)]
+    K = KDTree(max(1, len(ex)))
+    for i, q in enumerate(ex):
+        K.insert(q, i)
+    K.balance()
+    turn, tp = 0.0, None
+    for e, fs in ed.items():
+        if len(fs) != 2:
+            continue
+        m = (v[e[0]] + v[e[1]])/2
+        if len(ex) and K.find(m)[2] < 0.5:
+            continue
+        a = math.degrees(math.acos(float(np.clip(np.dot(B['fn'][fs[0]], B['fn'][fs[1]]), -1, 1))))
+        if a > turn:
+            turn, tp = a, m
+    gate('A3_normal_turn', 'A3', round(turn, 2), (None, 20.0), f'max normal turn between adjacent outer render faces in '
+         f'box A3 (rim/creases +-0.5 excluded) {turn:.2f} deg' + (f' at ({tp[0]:.2f}, {tp[1]:.2f}, {tp[2]:.2f})' if tp is not None else '') + ' (<= 20)')
+    xc, zc = 38.73, 11.0        # rear arch lip circle (shell P['arch_r'])
+    rr = None
+    if 'arch_lip_R' in OBJ:
+        L_ = M('arch_lip_R')['v']; L_ = L_[L_[:, 1] < 0]
+        rr = float(np.min(np.hypot(L_[:, 0] - xc, L_[:, 2] - zc)))     # opening radius at the lip's inner edge
+    worst, wp = 0.0, None
+    for nm in ('liner_R', 'liner_wall_R'):
+        Lv = M(nm)
+        if Lv is None or rr is None:
+            continue
+        for q in Lv['v'][Lv['v'][:, 1] < 0]:
+            d = (math.hypot(q[0] - xc, q[2] - zc) if q[2] >= zc else abs(q[0] - xc)) - rr   # round top, straight legs
+            if d <= 0.05:
+                continue                                    # inside the opening: seen through the arch, by design
+            h = first_hit(B['tree'], (q[0], -45.0, q[2]), (0, 1, 0))[0]
+            if h is None or h[1] > q[1] - 1e-3:            # nothing of the body in front of it: visible from the side
+                if d > worst:
+                    worst, wp = d, q
+    gate('A4_liner_ends', 'A4', round(worst, 3), (None, 0.05), f'rear liner vertices visible outside the arch opening '
+         f'(r {rr if rr is None else round(rr, 2)}): max {worst:.3f}' + (f' at ({wp[0]:.1f}, {wp[1]:.1f}, {wp[2]:.1f})' if wp is not None else '') + ' (<= 0.05)')
     # ---- standing protected P03 / P10 and the C21 two-sided BFE scan
     bt = B['tree']
 

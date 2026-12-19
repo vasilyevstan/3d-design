@@ -188,3 +188,10 @@ of the matching section, with the candidate and the evidence.
   control caught) before any A/B counts.
 - **One blind reviewer is noise.** Use two lineages, counterbalanced order, full-resolution triptychs and 1:1 crops,
   a neutral grey geometry pass (no paint, no tub) so colour cannot hide a kink.
+
+## Round 19, packet A: gates that pass a buried line
+- **A path gate that measures step, joint and air passes a buried corner.** Every ruled vertex gets a position row,
+  every visible line gets a ray-visibility row from the target view, and the previous shape is the negative control.
+- **Write relief as "outer face N mm proud, M mm wide"**, never as a bare pair of numbers.
+- **Score a change from the pictures, not from gate deltas.** The lead checks each ruled coordinate before freezing
+  rows; a gate improvement (joint 0.344 -> 0) hid a visible loss (seam 2.55 -> 2.0 mm).
