@@ -2287,3 +2287,5 @@ Open items:
 - A small bright wall remains at the grille top.
 
 Scripts now take the drive root from `ANTARES_DRIVE` (default `/Volumes/BigMac_Ext/copilot_tmp/antares_r19`).
+
+**Iteration 34 was reverted (2-2).** It replaced the side rubbing strip with separate wing and door pieces on a datum fitted through the photo trace: a black strip 1.7 mm tall with a proud chrome insert. A new `side_strip` gate checks it; iteration 33 fails that gate at 1.03 mm. The patch is kept on the drive. Both reviewers still name the nose (bonnet ridges, lamp shape) and the boot lip as the largest differences.
