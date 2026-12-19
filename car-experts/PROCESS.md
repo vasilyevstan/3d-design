@@ -26,7 +26,44 @@ aircraft method applied to a car:
 4. **Stage exits** (blueprint, clay, surfaces, details, polish): a short three-model look. The owner is told but not
    waited for (R36).
 
-Dropped: crop millimetre gates, negative controls, per-candidate gate scripts and long rulings.
+~~Dropped: crop millimetre gates, negative controls, per-candidate gate scripts and long rulings.~~ Superseded for
+Phase A by the review37 lead ruling (Antares REVIEW.md, Step 57): see "Round 19 gates, scores and acceptance" below.
+
+## Round 19 gates, scores and acceptance (review37 ruling §§3-6, binding for Phase A)
+- **Gates with negative controls.** `Antares/scripts/checks.py` + `gates.py`, run by `iter.sh` (fail-closed: fresh
+  folder, `--python-exit-code 1` on every Blender call, hashes). S1 strict render self-crossings (whole <= 234, may
+  only go down; 0 in each packet box), S2 non-feature chord departure (two orthogonal 2 mm chords, <= 0.25), S3 seat
+  air at designed attachments (<= 0.10), S4 path continuity (step <= 0.30, shared endpoints <= 0.02), S5 trim/host
+  crossings (0), S6 near-coplanar visible pairs (0), plus the item gates of each packet. Each gate's first negative
+  control is iteration 37, which fails it; the C21 controls (`CHECKS_CONTROL=noskins|axle1y|nolens|allflat|proxy|
+  bfenotch`) each fail their own row. `GATES_SCOPE=<packet>` makes that packet hard; other failing rows are OPEN and
+  fail only when worse than `agents/ref/gates-37.json`.
+- **Evidence.** `Antares/scripts/rig.py`: photo | previous | candidate at >= 2000 px per panel, 1:1 crops of each
+  packet box, a neutral geometry pass (one grey gloss, no cabin tub), a flat-normal pass, zebra and rake per box.
+  Thumbnails are not scored.
+- **Scores (two axes, per view).** Likeness L and integrity I separately, in each of the 4 photo views and each
+  affected owner camera. Anchor: the owner scored iteration 24 at 4/10. Scale: 0 unusable; 3 a car of this class with
+  many cracks, kinks and floating parts; 4 = iteration 24 as the owner sees it; 5 recognisably the owner's car with
+  obvious wrong features or joins at whole-car distance; 7 convincing, differences visible on inspection; 9
+  differences only in close-ups or deliberate choices; 10 indistinguishable at whole-car distance and in 1:1 crops and
+  free of surface and interface defects.
+  - Every score above 4 lists the concrete misses (with locations) holding it below the next point; a score with no
+    misses is void. A move of more than +1.0 in one candidate must cite a measured change, else it is void.
+  - No means: report the per-view table and the worst view.
+  - A critical gate (S1-S6) failing in a region visible in a view caps I in that view at 4. L above 6 needs the
+    outline within the registration residual in that view.
+  - Reviewers state registration residuals, other-car or reference limits and what they did not inspect.
+- **A/B is separate from scores.** Blind, randomised and counterbalanced X/Y pairs (whole views and box crops) by at
+  least two reviewers of two lineages, never shown their own earlier scores. A null pair (two renders of the same
+  blend) must tie and a bad control (iteration 37 with the boot shut path lifted 2 mm) must be judged worse, else the
+  run is void. A/B is never converted into a score.
+- **Iteration BETTER** (commit, push, reload) needs all five: in-scope gates PASS (S1-S6 in its boxes); no inherited
+  OPEN row worse; no protected-cue (P01-P12) regression in before/after pairs; the blind A/B above prefers the
+  candidate in the packet's views and is not worse elsewhere; the lead names the visible change in mm. SAME is not
+  shipped; WORSE reverts. Scores never decide acceptance.
+- **Only the owner declares 10/10 or a finished exterior.** While any critical gate fails anywhere, no report calls the
+  model near-final, 7+ or finished. The round-19 scores 7.3-8.3 (iterations 35-37) are void as absolute likeness: they
+  were relative A/B thumbnail scores.
 
 ## Panel (P1)
 - Four reviewer contexts from two model lineages: lead, challenger, defender, shape critic. The main session is the
@@ -75,7 +112,8 @@ per-item loop for Phase A:
 - Compare at the same matched camera and crop: photo left, model right, in the print palette. State the camera's
   registration residual before blaming the model; a difference smaller than the residual is not a finding.
 - Separate artefacts from geometry: render shadows, palette mapping, lens, crop, pane state and stale files.
-- No scores, medians or votes on likeness: disputes are settled on the image by the lead's ruling.
+- ~~No scores, medians or votes on likeness~~ (superseded for Phase A: scores follow the round-19 protocol above, as
+  evidence only; disputes are still settled on the image by the lead's ruling).
 - Do not round up. "Accept" next to a named, visible open difference is not allowed.
 
 ## Gates (P5-P7)

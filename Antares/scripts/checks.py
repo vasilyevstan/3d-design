@@ -2,8 +2,12 @@
 Prints PASS/FAIL lines and exits non-zero on any FAIL: exact mirror symmetry, bbox L/W/H, wheel axes, body
 manifold, nothing below the ground; S4 ruling P0: smooth shading, strict self-crossings, lamp ring/lens overlap,
 mirror seating, no daylight under the sill, render-only parts out of the export set, protected values (D01).
-Negative controls: CHECKS_CONTROL=nosmooth|tris|fullframe|mirrorlift|notub|fail (each must turn its gate FAIL).
-CHECKS_WRITE_REF=1 writes the protected reference (agents/ref/protected-24.json) from the open blend."""
+Review37 ruling P0/C21: export manifest (agents/ref/manifest.json, missing and unexpected objects), axle centring,
+smooth-face fraction, then the S1-S6 gates of gates.py (GATES_SCOPE, see there).
+Negative controls: CHECKS_CONTROL=nosmooth|tris|fullframe|mirrorlift|notub|noskins|axle1y|nolens|allflat|proxy|
+bfenotch|fail (each must turn its own row FAIL).
+CHECKS_WRITE_REF=1 writes the protected reference (agents/ref/protected-24.json), CHECKS_WRITE_MANIFEST=1 the
+export manifest, both from the open blend."""
 import bpy, bmesh, json, math, os, sys
 import numpy as np
 from mathutils import Vector
@@ -29,6 +33,31 @@ elif CTRL == 'mirrorlift':    # head moved 1 mm off its base
         v.co.z += 1.0; v.co.y -= 1.0
 elif CTRL == 'notub':
     bpy.data.objects.remove(OBJ['tub'])
+elif CTRL == 'noskins':       # review37 C21 controls, each must FAIL its own row
+    for n in ('bumper_front_skin', 'bumper_rear_skin'):
+        bpy.data.objects.remove(OBJ[n])
+elif CTRL == 'axle1y':
+    for n in ('tyre_F', 'rim_F', 'disc_F'):
+        if n in OBJ:
+            OBJ[n].location.y += 1.0
+elif CTRL == 'nolens':
+    for ob in [o for o in OBJ if o.name.startswith(('tail_lamp_', 'tail_strip_'))]:
+        bpy.data.objects.remove(ob)
+elif CTRL == 'allflat':       # GN Set Shade Smooth = False on the body
+    ng = bpy.data.node_groups.new('ctrl_flat', 'GeometryNodeTree')
+    ng.interface.new_socket('Geometry', in_out='INPUT', socket_type='NodeSocketGeometry')
+    ng.interface.new_socket('Geometry', in_out='OUTPUT', socket_type='NodeSocketGeometry')
+    gi, go, ss = (ng.nodes.new(t) for t in ('NodeGroupInput', 'NodeGroupOutput', 'GeometryNodeSetShadeSmooth'))
+    ss.inputs['Shade Smooth'].default_value = False
+    ng.links.new(gi.outputs[0], ss.inputs['Geometry']); ng.links.new(ss.outputs[0], go.inputs[0])
+    OBJ['body'].modifiers.new('ctrl_flat', 'NODES').node_group = ng
+elif CTRL == 'proxy':         # an untagged stand-in in the export collection
+    me = bpy.data.meshes.new('proxy'); me.from_pydata([(0, 0, 30), (1, 0, 30), (0, 1, 30)], [], [(0, 1, 2)])
+    bpy.data.collections['Sedan'].objects.link(bpy.data.objects.new('proxy_ctrl', me))
+elif CTRL == 'bfenotch':      # 0.3 mm notch in the bonnet front edge, right side only (after the Symmetry)
+    bpy.ops.mesh.primitive_cube_add(size=1.0, location=(-71.7, 7.0, 20.45)); c = bpy.context.object
+    c.scale = (1.0, 0.25, 0.3); c.hide_render = True; c.display_type = 'WIRE'
+    m = OBJ['body'].modifiers.new('ctrl_notch', 'BOOLEAN'); m.object = c; m.operation = 'DIFFERENCE'
 dg = bpy.context.evaluated_depsgraph_get()
 res = []
 
@@ -78,9 +107,10 @@ for t, (x, track) in AX.items():
         S = W[W[:, 1]*s > 0]
         out.append(((S[:, 0].min() + S[:, 0].max())/2, S[:, 2].max() - TR, (S[:, 1].min() + S[:, 1].max())/2))
     (xl, zl, yl), (xr, zr, yr) = out
-    ok = max(abs(xl - x), abs(xr - x), abs(zl - WZ), abs(zr - WZ)) < 0.02 and abs(yr - yl - track) < 0.05
+    ok = max(abs(xl - x), abs(xr - x), abs(zl - WZ), abs(zr - WZ)) < 0.02 and abs(yr - yl - track) < 0.05 \
+        and abs(yr + yl)/2 <= 0.05
     line(ok, f'wheel_axis_{t}', f'L ({xl:.3f}, {yl:.3f}, {zl:.3f}) R ({xr:.3f}, {yr:.3f}, {zr:.3f}); '
-         f'target x {x}, z {WZ}, track {track} (got {yr-yl:.3f})')
+         f'target x {x}, z {WZ}, track {track} (got {yr-yl:.3f}), centred {(yr+yl)/2:+.3f} (+-0.05)')
 low = []
 for ob in bpy.data.objects:
     if ob.type == 'MESH':
@@ -277,6 +307,22 @@ ref = json.load(open(REFP)); dev = {k: PROT[k] - ref[k] for k in ref if PROT.get
 badp = {k: round(d, 3) for k, d in dev.items() if abs(d) > 0.3}
 line(not badp and len(dev) == len(ref), 'protected_D01', f'{len(dev)}/{len(ref)} values within 0.3 of iter 24' +
      (f'; off: {badp}' if badp else '') + f'; max |d| {max(abs(d) for d in dev.values()):.3f}')
+# C21: export manifest, every listed part present with faces and nothing unexpected; smooth body faces
+MANF = os.path.join(HERE, '..', 'agents', 'ref', 'manifest.json')
+exp = {o.name: o for o in bpy.data.collections['Sedan'].all_objects}
+if os.environ.get('CHECKS_WRITE_MANIFEST'):
+    json.dump(sorted(exp), open(MANF, 'w'), indent=0); print('wrote', MANF)
+man = json.load(open(MANF))
+miss = [n for n in man if n not in exp or (exp[n].type == 'MESH' and not len(exp[n].evaluated_get(dg).data.polygons))]
+extra = sorted(set(exp) - set(man))
+line(not miss and not extra, 'manifest', f'{len(exp)} export objects vs {len(man)} listed; missing/empty {miss[:8]}, '
+     f'unexpected {extra[:8]}')
+bme = body.evaluated_get(dg).data; sm = np.zeros(len(bme.polygons), bool); bme.polygons.foreach_get('use_smooth', sm)
+line(sm.mean() >= 0.95, 'body_smooth', f'{sm.mean()*100:.1f} % of evaluated body faces smooth-shaded (>= 95)')
+sys.path.insert(0, HERE)
+import gates
+_, gok = gates.run(dg, lambda st, n, m: print(f'{st} {n}: {m}'))
+res.append(gok)
 if CTRL == 'fail':
     line(False, 'forced', 'control: forced FAIL')
 print(f"CHECKS {'ALL PASS' if all(res) else 'FAILED'} ({sum(res)}/{len(res)})")

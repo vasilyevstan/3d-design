@@ -174,3 +174,17 @@ of the matching section, with the candidate and the evidence.
   carries crease polylines that the shell keeps as edge loops (round 17's loft smoothed them away).
 - **Judge the whole car, every view at once.** Crop gates at one camera passed while the whole car drifted. Use a
   fixed contact sheet of photo pairs and ortho views against the blueprint every iteration.
+
+## Round 19, review37: honest scores (owner)
+- **The owner's score is the anchor.** The owner scored iteration 24 at 4/10 and called iteration 37 "not 10/10".
+  The panel's 7.3-8.3 for iterations 35-37 were relative A/B thumbnail scores, inflated beside a weaker neighbour, and
+  are void as absolute likeness. The panel re-read 37 at L 4.0-5.5 / I 3.0-4.5, worst view L 4.0 / I 3.0.
+- **Score likeness and integrity separately, per view, with named misses.** Kinks, floating trim and crossing parts
+  read as "toy" to the owner even when the outline matches; one blended number hid them. No means; the worst view is
+  the headline.
+- **Gates need negative controls that fail.** 22/22 checks passed on a model with 234 self-crossings, 0.8 mm of air
+  under a bumper skin and a broken boot shut: deleting the skins, an untagged proxy, an all-flat body or an offset axle
+  all passed. Each gate now has a control that must fail it, and the rig itself is validated (null pair ties, bad
+  control caught) before any A/B counts.
+- **One blind reviewer is noise.** Use two lineages, counterbalanced order, full-resolution triptychs and 1:1 crops,
+  a neutral grey geometry pass (no paint, no tub) so colour cannot hide a kink.

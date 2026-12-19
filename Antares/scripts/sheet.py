@@ -188,8 +188,11 @@ if __name__ == '__main__':
     except ImportError:
         blend = os.path.abspath(sys.argv[1]); out = os.path.dirname(blend)
         env = dict(os.environ, TMPDIR=os.path.join(os.environ.get('ANTARES_DRIVE', '/Volumes/BigMac_Ext/copilot_tmp/antares_r19'), 'tmp'))
-        subprocess.run(['/Applications/Blender.app/Contents/MacOS/Blender', '-b', blend, '-P', os.path.abspath(__file__),
-                        '--', out], check=True, env=env, stdout=subprocess.DEVNULL)
+        for f in os.listdir(out):           # fail closed: no stale render can stand in for a missing one
+            if f.endswith('.png') and f.startswith(('r_', 'g_', 'notub')):
+                os.remove(os.path.join(out, f))
+        subprocess.run(['/Applications/Blender.app/Contents/MacOS/Blender', '-b', blend, '--python-exit-code', '1',
+                        '-P', os.path.abspath(__file__), '--', out], check=True, env=env, stdout=subprocess.DEVNULL)
         cdir = None
         if '--commit-views' in sys.argv:
             cdir = os.path.join(HERE, '..', 'views', 'r19'); os.makedirs(cdir, exist_ok=True)

@@ -2318,3 +2318,29 @@ The ship rule changed. An iteration now ships when three things hold:
 - Both bumpers now read as separate bands. A body-colour skin, 0.9 mm thick, is laid over each bumper zone (front z 11.8 to the strip top, rear z 10.6 to 17.7). It stands 0.9 mm proud along the sides, so its top edge is a ledge with a shadow line, and tapers to flush at the nose and tail faces, so the length stays 150 mm. `patch()` now takes a per-point offset; the strips and chrome sit on the skin.
 - Not done: wrapping the tail lamps 4 mm further round (the photo-side lamp trace already matches the model) and raising the boot lip 1 mm (the side outline puts the deck kick-up at z 30.4; the model is on the trace).
 - Reviewer (gemini-4-neon): all four region crops better; side 8.2, front 7.3, rear-left 8.0, rear-right 7.8 (previous 8.0/7.0/7.8/7.5); no protected cue regressed. Checks 22/22.
+
+## Step 57: round 19, review37 ruling, P0 measurement rig (no geometry change)
+
+The owner rejected the 7.3-8.3 scores of iterations 35-37: they were relative A/B thumbnail scores and are void as
+absolute likeness. A full panel re-read iteration 37 (lead: front L 4.0 / I 3.0, side 5.0 / 4.0, rear-left 4.5 / 3.5,
+rear-right 4.5 / 3.0; worst view L 4.0 / I 3.0) and the lead's binding ruling put a measurement rig first.
+- **Gates** (`scripts/gates.py`, called by `checks.py`): S1-S6 per packet box, the lamp-ring self-crossings, a
+  two-sided 0.5 mm bonnet-edge scan, the P03 and P10 witnesses. On iteration 37, 26 of the 41 gate rows fail, as
+  the ruling's controls require (the base checks pass 24/24): S1 128 crossings in x 25-49 (whole 234, frozen as the maximum); S2 chord departure
+  0.63 deck corner, 0.65 C-foot, 0.33 / 0.46 front / rear header, 0.45 / 0.50 A / B shoulder, 0.93 wing; S3 seat air
+  1.19 rear skin, 1.89 front skin, 0.60 side strip, 1.20 indicator; S4 boot shut step 0.45 per 0.25 mm and a 0.34 gap
+  between its two objects; S5 58 / 328 / 208 / 64 crossings (front strip, divider, headlamp, arch lip); S6 102 / 115
+  coplanar pairs; lamp rings 54 self-crossings. Rows outside a packet's scope are OPEN and fail only when worse than
+  iteration 37 (`agents/ref/gates-37.json`).
+- **C21 false positives closed**, each control failing its own row: export manifest (`agents/ref/manifest.json`;
+  deleted skins, deleted tail lenses, an untagged proxy), axle centring +-0.05 (front axle +1 mm in y), smooth-face
+  fraction (an all-flat body), the bonnet-edge scan (a one-sided 0.3 mm notch).
+- **Metrics** moved into the repository (`scripts/raymap.py`, `metrics.py`): a missing line fails; M1 full and
+  region-gated (rear-left 0.8291 full, 0.8373 gated); a two-sided outline p90 per camera. `iter.sh` is fail-closed
+  (fresh folder, `--python-exit-code 1` on every Blender call including the sheet's nested render, hashes).
+- **Review rig** (`scripts/rig.py`): photo | previous | candidate at 2000 px per panel, 1:1 crops per packet box, a
+  neutral grey geometry pass without the tub, a flat-normal pass, zebra and rake per box, blind counterbalanced X/Y
+  pairs. Validated with two lineages (gpt-6.3-astra, gemini-4-neon) on 26 blind pairs: the null pairs (two renders of
+  37) tied 13/13 for both; the bad control (37 with the boot shut lifted 2 mm) was judged worse 11/13 and 12/13
+  (one inverted vote, none prefer it in the majority).
+- PROCESS.md and LESSONS.md carry the new score and acceptance rules (ruling §§3-6).
