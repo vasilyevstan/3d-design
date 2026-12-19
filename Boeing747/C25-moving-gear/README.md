@@ -1,6 +1,8 @@
 # Boeing 747: C25 moving main gear kit
 
-> **Failed on the owner's physical print (2026-12-19):** too small and fragile, and the pivots did not work. Superseded by the robust fixed gear in [C27-gear-proof](../C27-gear-proof/README.md). The measured causes: 0.008 mm pivot clearance per side, a single-road eye and a 0.03–0.08 mm² eye bond per layer.
+> **PHYSICALLY FAILED on the owner's print (2026-12-19):** the gear was too small and fragile, and the pivots did not work. Do not print this kit.
+> The measured causes: 0.008 mm pivot clearance per side, a single-road eye, and a 0.03–0.08 mm² eye bond per layer.
+> Superseded by the fixed gear in [C27](../C27/README.md). Print its [gear proof v2](../C27-gear-proof/README.md) first. C21 remains the default kit.
 
 | On the stand: Wing 47°, Body 9° | On a table: all trucks level |
 |---|---|

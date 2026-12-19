@@ -19,6 +19,58 @@ work=out/"slice"
 work.mkdir(exist_ok=True)
 geo=json.loads((out/"geometry.json").read_text())
 dtype=np.dtype([("n","<f4",3),("v","<f4",(3,3)),("attr","<u2")])
+AXLE_MOD={} if "--no-axle-mod" in sys.argv[2:] else dict(wall_loops="3",inner_wall_line_width="0.42")
+# C27 D-3 fallback (1): whole gear-object Arachne fix, applied IDENTICALLY by slice.py (kit) and proof.py (proof v2).
+GEAR_FIX = {0: {},
+            1: dict(wall_generator="arachne", wall_loops="6", min_bead_width="25%", min_feature_size="5%",
+                    wall_transition_length="50%"),
+            2: dict(wall_generator="arachne", wall_loops="8", min_bead_width="15%", min_feature_size="5%",
+                    wall_transition_length="50%"),
+            3: dict(wall_generator="arachne", wall_loops="10", min_bead_width="15%", min_feature_size="5%",
+                    wall_transition_length="50%")}
+GEAR_FIX_N = next((int(a.split("=")[1]) for a in sys.argv[2:] if a.startswith("--gear-fix=")), 0)
+# C27 D-3 G-R10 control only: --gear-wall-loops=N slices the kit with the gear objects' wall_loops changed (must fail G-R10).
+GEAR_WALLS=next((a.split("=")[1] for a in sys.argv[2:] if a.startswith("--gear-wall-loops=")),None)
+
+
+# C27 S6 (stand CG on the peg axis): the R5 aft keel/tail cone took 0.72 g per fuselage half out of the tail and moved the
+# deposited CG 1.59 forward of the peg axis (qx -1.55 > 0.5). The stand socket is a ruled joint (STOP 2), so the mass goes
+# back where R5 removed it: a hidden sparse-infill modifier over the aft fuselage, X0 <= x <= 188, density D (slicer only;
+# walls, skins and livery unchanged). --tail-infill=X0:D (default below); --tail-infill=0 disables (S6 control).
+_ti=next((a.split("=",1)[1] for a in sys.argv[2:] if a.startswith("--tail-infill=")),"130:100%")
+TAIL_INFILL=None if _ti=="0" else (float(_ti.split(":")[0]),_ti.split(":")[1])
+
+
+def box_tris(lo,hi):
+    (x0,y0,z0),(x1,y1,z1)=lo,hi
+    c=[(x,y,z) for x in (x0,x1) for y in (y0,y1) for z in (z0,z1)]
+    q=[(0,1,3,2),(4,6,7,5),(0,4,5,1),(2,3,7,6),(0,2,6,4),(1,5,7,3)]
+    tris=[t for a,b,c_,d in q for t in ((c[a],c[b],c[c_]),(c[a],c[c_],c[d]))]
+    a=np.zeros(len(tris),dtype)
+    a["v"]=np.array(tris,np.float32)
+    return a
+
+
+def axle_mods(g):
+    # Same cylinders as proof.py axle_mods (aircraft frame; axis along aircraft y).
+    res=[]
+    for f in geo["gear_features"]:
+        if f["group"]!=g or f.get("member")!="transverse":
+            continue
+        ys=[q[0] for q in f["rows"]]
+        y0,y1=min(ys)-.06,max(ys)+.06
+        cx,cz=f["c"]
+        n=40
+        ring=[(cx+.75*np.cos(a),cz+.75*np.sin(a)) for a in np.linspace(0,2*np.pi,n,endpoint=False)]
+        P=lambda i,y:(ring[i%n][0],y,ring[i%n][1])
+        tris=[]
+        for i in range(n):
+            a0,a1,b0,b1=P(i,y0),P(i+1,y0),P(i,y1),P(i+1,y1)
+            tris+=[(a0,b0,a1),(a1,b0,b1),((cx,y0,cz),a0,a1),((cx,y1,cz),b1,b0)]
+        a=np.zeros(len(tris),dtype)
+        a["v"]=np.array(tris,np.float32)
+        res.append((f["feature"],a))
+    return res
 
 
 def preset(kind,name):
@@ -68,8 +120,13 @@ places={"Fuselage_L":(1,111,85),"Fuselage_R":(1,111,172),
 plates=[{"plate_name":title,"need_arrange":False,"objects":[]} for title in
         ("Classic 747 - fuselage, tail and gear","Classic 747 - wings and powerplants",
          "Classic 747 - takeoff stand")]
+# C27 D-3 fallback (4): --gear-plate=proof drops the gear units from plate 1; the kit's gear plate is the published proof
+# plate (D-5: proof v2, all white, OUT/proof/Boeing747-C27-gear-proof.gcode.3mf) and its time/grams count in the kit caps below.
+ROUTE4=next((a.split("=",1)[1] for a in sys.argv[2:] if a.startswith("--gear-plate=")),None)
+if ROUTE4:
+    plates[0]["plate_name"]="Classic 747 - fuselage and tail"
 spec,layout={},{}
-for idx,(group,parts) in enumerate(geo["parts"].items(),1):
+for idx,(group,parts) in enumerate([(g,p) for g,p in geo["parts"].items() if not (ROUTE4 and g.startswith("Gear_"))],1):
     plate,cx,cy=places[group]
     r=np.array(geo["rotations"][group])[:3,:3]
     bodies={}
@@ -100,6 +157,30 @@ for idx,(group,parts) in enumerate(geo["parts"].items(),1):
             f.write(bytes(80)+len(arr).to_bytes(4,"little"))
             arr.tofile(f)
         plates[plate-1]["objects"].append(dict(path=str(path),count=1,filaments=[slot],assemble_index=[idx]))
+    parts_cfg={}
+    if group.startswith("Gear_") and AXLE_MOD:
+        # C27 D-1(b): the proof plate's D-1(a) axle-root modifiers on the kit gear (r 0.75 about each axle over the
+        # transverse feature rows +-0.06; wall_loops 3, inner wall 0.42). No extruder override (the tyres stay black).
+        for k,(_,a) in enumerate(axle_mods(group),1):
+            a["v"]=np.einsum("...i,ji->...j",a["v"],r)+offset
+            path=work/f"{group}-axlemod{k}.stl"
+            with path.open("wb") as f:
+                f.write(bytes(80)+len(a).to_bytes(4,"little"))
+                a.tofile(f)
+            plates[plate-1]["objects"].append(dict(path=str(path),count=1,filaments=[1],assemble_index=[idx],
+                                                   subtype="modifier_part"))
+            parts_cfg[path.name]=dict(AXLE_MOD)
+    if group.startswith("Fuselage_") and TAIL_INFILL:
+        sg=-1 if group.endswith("_L") else 1
+        a=box_tris((TAIL_INFILL[0],min(0,sg*40)-.5,-20),(188,max(0,sg*40)+.5,70))  # aft end 188: clear of the APU/tail-end gates
+        a["v"]=np.einsum("...i,ji->...j",a["v"],r)+offset
+        path=work/f"{group}-tailinfill.stl"
+        with path.open("wb") as f:
+            f.write(bytes(80)+len(a).to_bytes(4,"little"))
+            a.tofile(f)
+        plates[plate-1]["objects"].append(dict(path=str(path),count=1,filaments=[1],assemble_index=[idx],
+                                               subtype="modifier_part"))
+        parts_cfg[path.name]=dict(sparse_infill_density=TAIL_INFILL[1])
     settings={"wall_loops":"3"}
     # Stand: 3 walls, 15% infill. The c19 cost ruling allows the third wall only
     # with headroom (<= 17:42 at 2 walls, <= 17:44 at 3); else set wall_loops "2".
@@ -107,18 +188,40 @@ for idx,(group,parts) in enumerate(geo["parts"].items(),1):
         # Arachne overhang-wall detection in this BambuStudio build emits a
         # 0.026 mm bead on the gear frames and aborts with "negative spacing"
         # (bisected to detect_overhang_wall). Gears are supported, so plain walls do.
-        settings.update(enable_support="1",support_type="normal(auto)",support_on_build_plate_only="1",
-                        support_threshold_angle="28",sparse_infill_density="100%",detect_overhang_wall="0",
-                        outer_wall_line_width="0.46")
+        # C27 (R1f): fixed one-piece units print supportless on the outboard face.
+        # C27 run4: Arachne min_bead_width 50 % / min_feature_size 10 % close the axle-root centre pinholes
+        # (G-R3 slab void 0.38-0.55 -> <=0.15 on the proof slice).
+        settings.update(enable_support="0",sparse_infill_density="100%",detect_overhang_wall="0",
+                        outer_wall_line_width="0.46",min_bead_width="50%",min_feature_size="10%")
+        settings.update(GEAR_FIX[GEAR_FIX_N])
+        if GEAR_WALLS:
+            settings.update(wall_loops=GEAR_WALLS)
     if group.startswith("Engine_"):
         settings.update(brim_type="outer_only",brim_width="2")
-    spec[str(idx)]=dict(name=group,extruder=max(parts,key=lambda p:p["volume_mm3"])["slot"],settings=settings)
+    spec[str(idx)]=dict(name=group,extruder=max(parts,key=lambda p:p["volume_mm3"])["slot"],settings=settings,
+                        **({"parts":parts_cfg} if parts_cfg else {}))
 save("plates.json",dict(plates=plates))
 save("objects.json",spec)
 save("layout.json",layout)
 run("assemble",[BS,"--load-settings","machine.json;process.json","--load-filaments","f1.json;f2.json;f3.json;f4.json",
                 "--load-assemble-list","plates.json","--arrange","0","--orient","0","--export-3mf",str(work/"assembled.3mf")])
 run("name",[sys.executable,str(TOOLS/"patch3mf.py"),"assembled.3mf","named.3mf","objects.json"])
+if TAIL_INFILL:
+    # The assembler gives every modifier part extruder 1, which would repaint the livery inside the box porcelain.
+    # Extruder 0 = "default": the tail-infill modifier changes infill density only.
+    _src=work/"named.3mf"
+    _tmp=work/"named-ti.3mf"
+    with zipfile.ZipFile(_src) as zi, zipfile.ZipFile(_tmp,"w",zipfile.ZIP_DEFLATED) as zo:
+        for it in zi.infolist():
+            data=zi.read(it.filename)
+            if it.filename=="Metadata/model_settings.config":
+                cfg_,n_=re.subn(r'(<metadata key="source_file" value="Fuselage_[LR]-tailinfill\.stl"/>(?:\n\s*<metadata key="[^"]*" value="[^"]*"/>)*?\n\s*<metadata key="extruder" value=")1("/>)',
+                                r"\g<1>0\2",data.decode())
+                if n_!=2:
+                    raise ValueError(f"tail-infill extruder patch: {n_} parts")
+                data=cfg_.encode()
+            zo.writestr(it,data)
+    _tmp.replace(_src)
 project=out/"Boeing747-P2S.3mf"
 run("slice",[BS,"--slice","0","--export-3mf",str(project),str(work/"named.3mf")])
 with zipfile.ZipFile(project) as z:
@@ -149,5 +252,21 @@ t=json.loads((out/"times.json").read_text())
 sec=lambda s:sum(int(v)*{"h":3600,"m":60,"s":1}[u] for v,u in re.findall(r"(\d+)([hms])",s))
 total,grams=sum(sec(p["total"]) for p in t.values()),sum(sum(p["grams"]) for p in t.values())
 print(f"COST {total}s {grams:.2f} g")
+if ROUTE4:
+    import zipfile
+    with zipfile.ZipFile(ROUTE4) as z:
+        g4=z.read("Metadata/plate_1.gcode").decode()
+    T4=re.findall(r"(?m)^\s*T([0-3])\s*$",g4)
+    n4=sum(a!=b for a,b in zip(T4,T4[1:]))
+    t4=sum(int(v)*{"d":86400,"h":3600,"m":60,"s":1}[u] for v,u in re.findall(r"(\d+)([dhms])",re.search(r"total estimated time: ([^;\n]+)",g4).group(1)))
+    w4=sum(float(v) for v in re.search(r"total filament weight \[g\] : ([\d.,]+)",g4).group(1).split(","))
+    import hashlib
+    (out/"slice"/"gearplate.json").write_text(json.dumps(dict(path=str(Path(ROUTE4).resolve()),
+        sha256=hashlib.sha256(Path(ROUTE4).read_bytes()).hexdigest(),seconds=t4,grams=round(w4,2),transitions=n4)))
+    print(f"GEAR PLATE (route 4, proof v2 file) {t4}s {w4:.2f} g transitions {n4}")
+    if n4>0:
+        raise ValueError(f"gear plate transitions {n4} > 0")
+    total,grams=total+t4,grams+w4
+    print(f"COST kit+gear plate {total}s {grams:.2f} g")
 if total>17*3600+45*60 or grams>251.05:
     raise ValueError(f"print cost {total}s / {grams:.2f} g exceeds the c17 allowance")

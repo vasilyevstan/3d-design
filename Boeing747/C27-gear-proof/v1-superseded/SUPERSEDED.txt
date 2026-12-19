@@ -1,0 +1,2 @@
+SUPERSEDED: key/shoulder bed faces print over air (D-5). Do not print.
+Kept only for traceability (published 835e148, gcode.3mf SHA-256 925353e6baf2380c8d8cdbcbfda9c25a51a87f1d71a588c04ada09959dccc80a). Print ../proof-gear-v2.gcode.3mf.

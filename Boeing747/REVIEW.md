@@ -1,21 +1,110 @@
 # N473EV — review decisions
 
-## Candidate 27 — robust fixed gear (proof plate) and proportion audit
+## Candidate 27 — opt-in kit: corrected airframe + proof v2 fixed gear
 
-**In progress: the proof plate is released, the full kit follows.** The owner printed the C25 moving gear and reported: "it does not work, it is too small and fragile ... check all the proportions and sizes". Four models reviewed it (lead, challenger, defender, shape critic), with a plan challenge and binding rulings (base, A1, A2, D-1).
+**Verdict: ACCEPT WITH FIXES, as an opt-in release. Digitally validated; physical proof pending.** Ruling: base + A1 + A2 + D-1 … D-5.
+- C21 stays the default kit.
+- C25 is physically failed (owner print, 2026-12-19).
+- C27 becomes the default only after the owner confirms the [A1.4 checklist](C27-gear-proof/README.md#owner-test-a14-checklist) on the proof v2 print: fit, no rocking on 18 tyres, about 1 N per unit, 3 reseats, and the hub-floor look. Record that evidence here.
 
-![The five C27 gear units](C27-gear-proof/views/units.png)
+![C21 (default) vs C27 (opt-in), same cameras](C27/views/before-after.png)
 
-- **Scale audit.** The model is exactly 1:353 against Boeing's D6-58326 planning document: length, span, gear track (31.13 and 10.87 mm), wheelbase and 46 × 16 in tyres (3.31 × 1.15 mm) are all within ±0.05 mm. The gear read small and broke because it was true-scale and thin, not because it was mis-scaled. 1:300 and 1:250 versions are deferred as the owner's choice (1:250 overflows the bed in one piece).
-- **Why C25 failed (measured).** The loosest pivot had 0.008 mm clearance per side; the eye was a single road in places, with a 0.03–0.08 mm² bond per layer; the pistons were Ø0.84–0.90; each leg weighed 0.03–0.05 g.
-- **C27 gear (route G1+).** Five fixed one-piece units in a static ground stance (trucks level). Struts are Ø1.80/1.65, the beam is 1.30 mm square, axles are Ø1.40, and doors are ≥0.90 mm and fused on, with the nose aft doors restored and bonded by a gusset. Hubs are small and recessed. The positioner, brace rod, steering lugs and taxi light are left off. The units print side-down with no supports. A filament-pin pivot was rejected (its eye would be larger than the tyre), as were fattened tyres (toy look).
-- **Gates.** Each gate is on the deposited G-code and has a negative control; the C25 parts fail the strength gates.
-  - Struts and beams: at least 3 roads in every layer, chord ≥1.297.
-  - Axle slabs: area ≥1.539 mm², no void. The axle roots needed a 3-wall slicer modifier; without it, 0.15 mm single-layer pinholes appeared.
-  - Supports and bed contact: no supports, tyre pads ≥6.81 mm².
-  - Fit: key fit 0.216 per side, and the gauge seats are identical to the host seats.
-- **Proof plate.** 24 min 38 s, 2.31 g, 0 colour changes, against caps of 75 min / 4.0 g. `Boeing747-C27-gear-proof.gcode.3mf` SHA-256 `925353e6baf2380c8d8cdbcbfda9c25a51a87f1d71a588c04ada09959dccc80a`. **Not yet physically printed.**
-- **Airframe errors, to be fixed in the full kit.** The aft keel upsweep and tail cone are 2.8–3.7 mm low; the mid-wing trailing edge is short (node to 122.4); the tailplane root is 3–5 mm short. The wingtip-height difference was rejected: lowering the dihedral would put the outboard nacelle below the ACAP ground clearance.
+### Airframe (R5–R7)
+- **R5: aft keel, tail cone, fin root, APU.**
+  - Raised to the ACAP line: `S01 keel X 125-190 vs R5 targets: max |dev| 0.124 (<=0.60)`. The control (origin/main, 3.246) fails.
+  - The livery at the tailplane root follows the skin (D-4.1): `G-L1 livery max(|y| - w_fuse) +0.052 (<=0.12); stabiliser root top alloy 100.0%; livery beside APU 0 -> PASS`. The control, the constant 2.35 slab (+4.559, alloy 66.9 %, APU livery 1214), fails.
+- **R6:** the wing trailing-edge node is at 122.4.
+- **R7:** the tailplane root is re-registered to ACAP (TE +4.6 / LE +3.0 at y 9.5; net chord +1.6). The elevator split is at 191.25–193.20. `D1-gcode: split recess min 0.155 (>=0.15)`.
+- **Retained:** tip lower surface 18.50 vs ACAP M max 16.54 (+1.97). A dihedral cut would put the outboard nacelle below ACAP N.
+
+### Gear: proof v2 (D-5) = kit plate 4
+- **Why v2.** The units print side-down. In v1 (835e148, `925353e6…`), the bed-side faces of the key and shoulder printed over air. v1 is SUPERSEDED: do not print.
+- **What changed in v2.**
+  - A 45° web on the bed side under the shoulder. The nose web top is at 7.077 (F1, 0.10 below the host).
+  - A 45° taper on the main keys' bed-side wall.
+  - 35° flares and top hub plugs, the wing slot fill, and a Ø0.80 hub recess on the nose bed side.
+  - The nose keeps the v1 key, with one painted slicer support (F2: solid interface, expansion 0) and a 0.45 bed-side shoulder chamfer (F1).
+- **Mating faces, keys and seats.**
+  - `G-K1/G-K2: mating faces identical to v1, v2 key subset of v1, E' >= 1.00; new material clear of host and gauge (>=0.10)`.
+  - Measured: E′ is 1.285–2.670. G-K2 dmin is Nose .124, wing .150, body .102.
+  - Result: `NEGATIVE CONTROL OK: 8 G-K controls fail` (key +.10, M1 chamfer .30, E′ .80, seat web raised to the seat ×5).
+- **No section printed over air.** `G-R4 [proof]`: 0 unanchored runs on all five v2 units.
+  - Allowed: the hub-floor cosmetic bridges, ≤ 0.80 span and ≥ 0.15 landing.
+  - Control: v1 `925353e6` with the same tool gives unanchored 43/37/29/35/29 and fails.
+  - F2 control: deleting the nose support interface gives 9 failing runs, which fails.
+  - The five allowance controls fail.
+- **Strength.**
+  - `G-R3 roads min 3, chord min 1.297`; `G-R2 section min 1.667 (beam) / 2.100 (piston)`; axle slabs ≥ 1.539.
+  - Controls: severed band, 0.35 rail, C25 piston and slab void all fail.
+- **Fit.** `G-R8 key vs gauge socket per side 0.217–0.219 (>=0.12); roof spare 0.061`. The controls fail. The gauge seats are byte-identical, and the 0.10 shrunk-seat control fails.
+- **Totals.** `NEGATIVE CONTROL OK: 23 gear27 [proof] controls fail`; `GEAR27 [proof]: all deposited gear gates pass`.
+- **Proof v2 plate.** 24 min 5 s, 2.37 g for the plate (gear + gauge). The gear alone is 0.57 g. 0 colour changes, against caps of 75 min / 4.0 g / 0.
+  - `proof-gear-v2.gcode.3mf` SHA-256 `4a1f2749e7e20382bf84c03ad476e796aa1d79fcfc88b13dad5473d84c0d26f4`.
+- **Tyres.** The tyres are white and can be painted. The next step, only if the owner wants dark tyres, is C28: a surface-only dark tyre skin on plate 4, about +10 min and 6–8 colour changes. Its structure stays G-R10 byte-identical.
+
+### Kit (run29; second slice run30)
+- **Gear plate and colour changes.**
+  - `ROUTE-4 kit plate 1 gear objects none; gear plate 4a1f2749e7e2 == proof v2 (plate_1.gcode cb1e704dbc9d)`.
+  - `NEGATIVE CONTROL OK: ROUTE-4 identity controls fail` (the run13 kit carries gear; v1 differs).
+  - `P7 plate 1 holds 0 Gear_ units; transitions {1: 248, 2: 113, 3: 0} within {281, 141, 0}`.
+- **Pins.** Three 1.75 mm filament pins, 5.0 mm total, six holes (three per half).
+  - `PN-gcode: 6/6 holes, void radius 0.968-0.999 (0.95-1.05)`, axial 0.2, engagement 2.4. Controls 0.818 / −0.1 fail.
+- **Stand.** `S6 stand: CG offset 0.302 (<=0.5), margin 43.68 (>=25), tip 36.27 deg (>=35), Stand 13.28 g (<=18)`. Controls b40 33.69 and 18.10 g fail.
+  - The belly socket drops onto the peg at 15°.
+- **Negative controls.** `paths.py --suppress-features: NEGATIVE CONTROL OK`. `gear27 kit --suppress-gear27` exits 1.
+- **Views.** `G-V1`: every view is listed in `C27/views/MANIFEST.json` with the release SHAs. units.png has 0 % dark-slot pixels. The control, the old dark-tyre units.png `d167d7dd`, fails.
+- **Docs.** `G-D1` passes on the C27 README and this entry; the old staged README fails.
+- **Second slice (run30, fresh).**
+  - P2 and P3 are byte-identical.
+  - P1 differs only in travel order: 58038 s vs 58035 s, same grams.
+  - The proof plate differs in the fill order of one layer: same time and grams, and all 23 gates pass again.
+  - paths passes again.
+- **Costs.**
+
+  | Plate | Time | Filament | Colour changes |
+  |---|---|---|---|
+  | P1 | 10h50m54s | 147.22 g | 248 |
+  | P2 | 4h18m06s | 57.97 g | 113 |
+  | P3 | 58m15s | 13.28 g | 0 |
+  | P4 | 24m05s | 2.37 g | 0 |
+  | **Kit** | **16h31m20s** | **220.84 g** | |
+
+  Caps: 17h45m / 251.05 g / 281-141-0.
+- **Files.** `C27/Boeing747-C27-all-plates.gcode.3mf` SHA-256 `cd6fef3e08af49b092e9c2bdeb582c8654657af5d35ccd12324ec68ccd8ee02c` (object-less; all 4 plate SHAs match).
+
+### Deviations (all disclosed)
+- **Slicer**
+  - Shoulder modifier.
+  - `detect_narrow_internal_solid_infill` 0.
+  - R_Wing concentric bottom and a 30 % overlap box.
+  - Layer ranges.
+  - EFC 0.
+  - Nose F2 painted support.
+  - Tail infill 100 % at x 130–188, which keeps the CG.
+- **Geometry**
+  - The v2 webs, flares and plugs described above.
+  - Nose F1 web top 7.077 and 0.45 chamfer.
+  - Aft pin z 20.
+  - Hidden aft pin collar (colour only).
+- **Gate tools**
+  - G-R3 slab: falls back to a layer-overlap selection when no layer mid lies in the row band.
+  - G-R4: counts support-interface backing, with an F2 control.
+  - G-R7: F2 key-region gate.
+  - paths: the v2 male fit probe is at seat + 0.30, because the 45° taper shortens the key on its centreline layers.
+  - Route-4 identity is checked against proof v2.
+  - D1 stations re-registered.
+- **Accepted deviations**
+  - DEV-1: residue shells are deleted at export; G-R1 stays strict.
+  - DEV-2: the gauge has 0.279 door clearance; owner note in the README.
+  - DEV-3: S9 controls Ø10/Ø7.
+- **Hub floors:** cosmetic bridges (D-4.3).
+
+### Remaining differences
+1. **White tyres:** the tyres print white (paintable; C28 option).
+2. **Gear struts and stance:** the struts are about 1.5× scale, and the trucks sit level on the stand. C21 is the takeoff-look alternative.
+3. **Wingtip:** +1.97 above ACAP M.
+
+**Status:** Digitally validated; physical proof pending. No part of C27 has been physically printed.
 
 ## Candidate 25 — moving main gear kit
 

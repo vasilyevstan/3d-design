@@ -140,16 +140,123 @@ if prof:
            font=font(16),fill="#d9e3e3")
     d.text((20,H-30),"x: mm aft of the nose; z: mm above the datum. Chin gap x 20.5-23.6 = nose-gear seat (dot: pre-cut chin at x 23).",font=font(15),fill="#9fb3bd")
     im.save(views/"nose-profile.png")
-if (views/"before-nose-side.png").exists():
+if (views/"after-gear-side.png").exists():
+    Image.open(views/"after-gear-side.png").save(views/"gear-side.png")
+if (views/"before-side.png").exists():
+    # C27 D-4.5(4): C21 (default) vs C27 (opt-in) at matched cameras
     rows=[]
-    for k,label in (("nose-owner","nose, owner angle"),("nose-context","nose, context"),("nose-side","nose side"),
-                    ("gear-side","main gear side, x 80-104")):
-        panels(f"row-{k}",((f"before-{k}",f"c20: {label}"),(f"after-{k}",f"c21: {label}")))
+    for k,label in (("side","side"),("plan","plan"),("tail-cone","tail cone"),("gear-side","main gear side, x 79-105")):
+        panels(f"row-{k}",((f"before-{k}",f"C21 (default): {label}"),(f"after-{k}",f"C27 (opt-in): {label}")))
         rows.append(Image.open(views/f"row-{k}.png"))
         (views/f"row-{k}.png").unlink()
-    fig=Image.new("RGB",(max(r.width for r in rows),sum(r.height for r in rows)+6*(len(rows)-1)),"#263342")
+    W=max(r.width for r in rows)
+    fig=Image.new("RGB",(W,sum(r.height for r in rows)+6*(len(rows)-1)),"#263342")
     y=0
     for r in rows:
         fig.paste(r,(0,y))
         y+=r.height+6
     fig.save(views/"before-after.png")
+
+
+# ---- C27 gate S01 (R5 5f): model keel at X 125-190 on the p028 side registration, +-0.6 of the R5 keel targets ----
+import glob
+import numpy as np
+
+S01_KEEL={125:6.3,130:6.8,135:7.55,140:8.5,145:9.4,150:10.6,160:12.9,170:15.2,180:17.6,185:18.75,190:19.95}
+SHAPE=Path("/Volumes/BigMac_Ext/copilot_tmp/boeing747_c27/shape")
+
+
+def stl_tris(paths):
+    out_=[]
+    for p in paths:
+        with open(p,"rb") as f:
+            f.seek(84)
+            out_.append(np.fromfile(f,np.dtype([("n","<f4",3),("v","<f4",(3,3)),("a","<u2")]))["v"].astype(float))
+    return np.concatenate(out_)
+
+
+def keel_at(tris,xs,ys=(-.05,.05)):
+    # Section the fuselage mesh at y = +-0.05; the lowest section z spanning each X.
+    res={}
+    for yc in ys:
+        d=tris[:,:,1]-yc
+        cross=(d.min(1)<0)&(d.max(1)>0)
+        T,D=tris[cross],d[cross]
+        segs=[]
+        for k in range(3):
+            a,b=T[:,k],T[:,(k+1)%3]
+            da,db=D[:,k],D[:,(k+1)%3]
+            m=(da*db)<0
+            t=np.where(m,da/np.where(m,da-db,1),0)
+            segs.append(np.where(m[:,None],a+(b-a)*t[:,None],np.nan))
+        S=np.stack(segs,1)                                    # n x 3 x 3, two valid points per triangle
+        P=[S[i][~np.isnan(S[i][:,0])][:2] for i in range(len(S))]
+        P=np.array([p for p in P if len(p)==2])
+        for x in xs:
+            x0,x1=P[:,0,0],P[:,1,0]
+            m=(np.minimum(x0,x1)<=x)&(np.maximum(x0,x1)>=x)&(np.abs(x1-x0)>1e-9)
+            t=(x-x0[m])/(x1[m]-x0[m])
+            z=P[m,0,2]+(P[m,1,2]-P[m,0,2])*t
+            if len(z):
+                res[x]=min(res.get(x,9e9),float(z.min()))
+    return res
+
+
+def s01(stl_dir):
+    tris=stl_tris(sorted(glob.glob(str(Path(stl_dir)/"Fuselage_*.stl"))))
+    k=keel_at(tris,list(S01_KEEL))
+    dev={x:round(k[x]-t,3) for x,t in S01_KEEL.items() if x in k}
+    return tris,k,dev
+
+
+out=Path(sys.argv[1])
+tris,keel,dev=s01(out/"stl")
+_,_,dev0=s01(SHAPE/"origin_main/Boeing747/stl")
+ok=len(dev)==len(S01_KEEL) and max(map(abs,dev.values()))<=.6
+ctl=max(abs(v) for x,v in dev0.items() if 150<=x<=190)
+print(f"S01 keel X 125-190 vs R5 targets: max |dev| {max(map(abs,dev.values())):.3f} (<=0.60) {dev}")
+print(f"S01 control origin/main: X 150-190 max |dev| {ctl:.3f} {dev0} -> {'fails' if ctl>.6 else 'PASSES'}")
+if ctl<=.6:
+    raise SystemExit("S01 CONTROL PASSES (must fail)")
+print("NEGATIVE CONTROL OK: S01 origin/main keel fails")
+(out/"s01.json").write_text(json.dumps(dict(dev=dev,control=dev0,keel=keel),indent=1))
+# Overlay image: p028 side crop, same registration as make_acap_overlays.py (sx 9.2835, sz 0.990385 sx, nose X 584.5,
+# ground Y 2189.5), model airframe outline red, keel targets teal, measured keel white.
+pg=SHAPE/"acap_pages/p028_deskewed.png"
+if pg.exists():
+    sx=(2441.2-584.5)/200.0
+    sz=sx*.990385
+    x0,y0,x1,y1=520,1620,2520,2260
+    bg=np.array(Image.open(pg).convert("L"))[y0:y1,x0:x1].astype(float)
+    rgb=np.clip(np.stack([bg]*3,-1)*.85+38,0,255).astype(np.uint8)
+    im=Image.fromarray(rgb)
+    mask=Image.new("L",im.size,0)
+    md=ImageDraw.Draw(mask)
+    air=[p for k in ("Fuselage","Wing","Engine") for p in glob.glob(str(out/"stl"/f"{k}_*.stl"))]
+    A=stl_tris(air)
+    U=584.5+A[:,:,0]*sx-x0
+    V=2189.5-A[:,:,2]*sz-y0
+    for i in range(len(A)):
+        md.polygon([(U[i,j],V[i,j]) for j in range(3)],fill=255)
+    from scipy.ndimage import binary_dilation,binary_erosion
+    m=np.array(mask)>127
+    o=binary_dilation(m,iterations=2)&~binary_erosion(m)
+    arr=np.array(im)
+    arr[m]=(arr[m]*.82+np.array([255,50,50])*.18).astype(np.uint8)
+    arr[o]=(235,10,10)
+    im=Image.fromarray(arr)
+    d=ImageDraw.Draw(im)
+    for x,t in S01_KEEL.items():
+        u,v=584.5+x*sx-x0,2189.5-t*sz-y0
+        d.line([(u,v-.6*sz),(u,v+.6*sz)],fill=(40,200,180),width=3)
+        d.ellipse((u-6,v-6,u+6,v+6),outline=(40,200,180),width=3)
+        if x in keel:
+            v2=2189.5-keel[x]*sz-y0
+            d.ellipse((u-3,v2-3,u+3,v2+3),fill=(255,255,255))
+    d.rectangle([8,8,1500,38],fill=(255,255,255))
+    d.text((14,15),f"S01: ACAP 2.2.1 side vs C27 airframe (red). Teal: R5 keel targets +-0.6 mm; white: model keel. "
+                   f"max |dev| {max(map(abs,dev.values())):.2f} mm",fill=(0,0,0))
+    im.save(views/"overlay-p028-side.png")
+if not ok:
+    raise SystemExit(f"S01 FAILED: {dev}")
+print("S01 PASS")

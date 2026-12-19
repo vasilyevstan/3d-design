@@ -1,0 +1,16 @@
+{
+ "report": {
+  "route": 4,
+  "gear_plate": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_c27/build/run29/proof/Boeing747-C27-gear-proof.gcode.3mf",
+  "gear_plate_sha": "4a1f2749e7e20382bf84c03ad476e796aa1d79fcfc88b13dad5473d84c0d26f4",
+  "plate_gcode_sha": "cb1e704dbc9d4790a1dacdd35891a11a88b79d24775c5e734f68a3c00fb8ce1c",
+  "proof_gates": "proof v2 pass"
+ },
+ "fails": [],
+ "controls": [
+  [
+   "route4 identity",
+   true
+  ]
+ ]
+}

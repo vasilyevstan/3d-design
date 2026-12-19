@@ -39,6 +39,17 @@ def physical_color(m):
 for material in bpy.data.materials:
     if material.name in ("Porcelain","Evergreen","Alloy","Blue black"):
         physical_color(material)
+# C27 D-3 route 4: the kit ships the all-white published proof plate as its gear plate; render the gear as printed.
+_lay=out/"slice"/"layout.json"
+if _lay.exists() and not any(k.startswith("Gear_") for k in json.loads(_lay.read_text())):
+    _white=bpy.data.materials["Porcelain"]
+    for col in s.collection.children:
+        if col.name.startswith("Gear_"):
+            for o in col.all_objects:
+                if o.type=="MESH":
+                    o.data.materials.clear()
+                    o.data.materials.append(_white)
+    print("PRESENT: route 4, gear rendered all white (published proof plate)")
 cam=bpy.data.objects.get("Camera - assembled")
 if cam is None:
     cam=bpy.data.objects.new("Camera - assembled",bpy.data.cameras.new("Product orthographic"))
@@ -112,9 +123,10 @@ centre,size=bounds()
 # c20 vs c21 comparison: one camera for both builds (c20 rendered with --before
 # from its own saved blend, after this run has written the cameras). The owner
 # pair is perspective (90 mm lens at 55 mm; context 50 mm lens).
-compare={"nose-owner":[False,(6,0,18),(-.25,-1,-.05),55,(1100,470),90],
-         "nose-context":[False,(10,0,18),(-.25,-1,-.05),55,(1100,470),50],
-         "nose-side":[False,(16,0,17),(0,-1,0),36,(1200,700),None],
+# C27 D-4.5(4): C21 (default) vs C27 matched cameras: side, plan, tail cone, gear (level, no stand).
+compare={"side":[False,(100,0,27),(0,-1,0),214,(1350,505),None],
+         "plan":[False,(100,0,12),(0,0,1),214,(1200,1020),None],
+         "tail-cone":[False,(188,0,19),(0,-1,0),32,(1200,820),None],
          "gear-side":[False,(92,0,5.5),(0,-1,0),26,(1200,700),None]}
 if "--before" in sys.argv:
     compare=json.loads((out/"before-after.json").read_text())
@@ -175,7 +187,7 @@ if "--draft" not in sys.argv:
     # Tail cone: APU exhaust bore and the converging band ends (level, no stand).
     shot("tail-side",(188,0,19),(0,-1,0),32)
     shot("tail-rear34",(188,0,19),(1,-.8,.25),32)
-    shot("tail-rear",(194,0,19.7),(1,0,0),16,(820,820))
+    shot("tail-rear",(194,0,21.9),(1,0,0),16,(820,820))
     shot("tail-below34",(188,0,18),(.6,-.6,-.55),32)
     if stand:
         stand.hide_render=False
