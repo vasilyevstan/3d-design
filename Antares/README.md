@@ -10,23 +10,24 @@ The work runs in two phases:
 - **Phase A:** the closed exterior, judged on likeness only until the owner says it is 10/10.
 - **Phase B:** opening doors, bonnet and boot, printed already assembled on a Bambu Lab P2S with no glue.
 
-## Round 19: rebuilt from scratch
+## Round 20: design first
 
-Rounds 1–18 (REVIEW.md, Steps 0–49) built the car from a large script: about 4,700 lines making more than 400 separate objects, tuned against crops of perspective photographs. It became recognisable but never convincing. At the end the owner said it was getting "more skewed and way worse". That model, its print files and its tools are kept at the git tag [`antares-r18-final`](https://github.com/vasilyevstan/3d-design/tree/antares-r18-final/Antares).
+Rounds 1–18 built the car from a 400-object generator (tag [`antares-r18-final`](https://github.com/vasilyevstan/3d-design/tree/antares-r18-final/Antares)). Round 19 rebuilt it as one subdivision shell fitted to a station table (tag [`antares-r19-final`](https://github.com/vasilyevstan/3d-design/tree/antares-r19-final/Antares)). It became recognisable, about 4/10 in the owner's eye, but its surfaces were lumpy and its parts did not meet. The reason, after a five-model review ([REVIEW.md](REVIEW.md), Step 60): the shape was guessed through Blender builds, never finished on a drawing, and the cage was dragged onto noisy traces with trim stuck on top.
 
-Round 19 starts again with the method that made the [747](../Boeing747/) and the A380 accurate. Those aircraft have one skin driven by a numeric station table, read from the manufacturer's orthographic drawings and checked in every view at once. Five review models agreed on the car's version of that ([REVIEW.md](REVIEW.md), Step 50):
-
-1. **Blueprint and station table.**
-   - The car is drawn at 150 mm from the factory dimensions, a free period side drawing of this sedan, and the owner's photographs projected through their registered cameras.
-   - The drawing has side, top, front and rear views.
-   - For each station along the car, the table gives the heights of the sill, belt, shoulder, window line, roof, bonnet and deck, and their half-widths.
-2. **One shell.** The body is one continuous, mirrored subdivision surface. The belt, shoulder, roof, sills and arch lines are edge loops in that surface, placed from the table. It is not hundreds of separate pieces.
-3. **One loop.** Each iteration runs:
-   - automatic checks: symmetry, dimensions, wheel axis and a closed mesh;
-   - a fixed whole-car contact sheet: the photo pairs, straight-on views and the owner's viewpoints;
-   - one reviewer, who says better or worse.
-
-   A worse iteration is reverted; a better one is published here and reloaded in the owner's Blender.
+Round 20 separates the two jobs:
+1. **Design in 2D (plain Python, no Blender).**
+   - About 13 smooth master curves, each typed (crease, shut, step, inset, proud) and sourced.
+   - They are drawn over the registered photographs, the factory dimension drawings and points triangulated from several photographs of the same body.
+   - Four sheets (body curves, line layout, face, tail) must each pass one number before any 3D starts.
+   - The sheets are published as a short design book.
+2. **Build in 3D once, from the curves.**
+   - One mirrored, regular subdivision cage.
+   - Shut lines, strips, lenses and grille pressed into that skin: no Booleans, no decals.
+   - Wheels, mirrors, handles and the exhaust as separate keyed parts.
+   - A fault seen in 3D is fixed in its sheet.
+3. **Loop until the owner says 10/10.**
+   - Every cycle must make a change he can see.
+   - Each cycle ends with a "still wrong" line: the worst view and the three largest residuals in mm.
 
 ## Dimensions (target)
 
@@ -37,19 +38,19 @@ Round 19 starts again with the method that made the [747](../Boeing747/) and the
 | Wheelbase | 87.3 mm | 2,761 mm |
 | Width (body) | 55.6 mm | 1,760 mm |
 | Height | 45.2 mm | 1,429 mm |
-| Front / rear track | 46.7 / 46.7 mm | 1,477 / 1,476 mm |
+| Front / rear track | 46.7 / 47.4 mm | 1,477 / 1,500 mm |
 
 ## Files
 
 | File | Use |
 | --- | --- |
-| `agents/ref/` | `dimensions.json` (factory dimensions at scale), the registered cameras of the owner's photographs (`cameras/`), the feature lines traced on them (`lines/`) and the measured wheel circles. The photographs themselves are not included. |
-| `agents/OWNER_REMARKS.md` | Every remark the owner has made, R1–R36, and the trim sheet. |
-| `REVIEW.md` | The review log, Steps 0–53. |
-| `scripts/` | Round 19: `blueprint.py` (S1 station table and blueprints), `shell.py` (S2 clay shell from the table), `checks.py`, `sheet.py`, `iter.sh`. |
-| `Exterior-study.blend` | The current clay model (round 19 S3, best iteration). |
-| `views/` | Renders of the earlier rounds, which the REVIEW.md history refers to. Round-19 views go in `views/r19/`. |
+| `agents/ref/` | `dimensions.json` (factory dimensions at scale), the registered cameras of the photographs (`cameras/`), the feature lines traced on them (`lines/`), the wheel circles and the protected cues. The photographs and brochure pages themselves are never committed. |
+| `agents/OWNER_REMARKS.md` | Every remark the owner has made, R1–R39, and the trim sheet. |
+| `REVIEW.md` | The review log, Steps 0–60 onwards. |
+| `scripts/blueprint.py` | The round-19 station table generator, kept to seed the first round-20 design. |
+| `Exterior-study.blend` | Round 19, iteration 37: the comparison and fallback until round 20 ships a body. |
+| `views/` | Renders of the earlier rounds, which the REVIEW.md history refers to (`views/r19/`); round 20 goes in `views/r20/`. |
 
 ## Status
 
-**Round 19, stage S3 (face and tail) is in progress.** One mirrored subdivision shell is built by script from the S1 station table (`agents/ref/stations.json`), with simple block-outs. See REVIEW.md Steps 51 to 53.
+**Round 20, design stage.** The references are being upgraded (new cameras, triangulated points) and the first design sheets drawn. See REVIEW.md, Step 60 onwards.

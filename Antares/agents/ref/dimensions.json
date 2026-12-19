@@ -5,7 +5,7 @@
   "formula": "150 / 4744",
   "length_final_mm": 150.0
  },
- "version": 2,
+ "version": 3,
  "length": {
   "real_mm": 4744,
   "final_mm": 150.0
@@ -19,8 +19,9 @@
   "final_mm": 46.701
  },
  "track_rear": {
-  "real_mm": 1476,
-  "final_mm": 46.669
+  "real_mm": 1500,
+  "final_mm": 47.428,
+  "source": "factory brochure dimension table, four-door (was 1476 from a secondary listing; 1465 is the estate)"
  },
  "width": {
   "real_mm": 1760,

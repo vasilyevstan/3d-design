@@ -2378,3 +2378,90 @@ Packet B used no build (0 of 2) and its one dispute (`s10/lead/DECISION-B.md`); 
   instead. B1 closes as PASS (0.221). The six B rows stay OPEN at their 37 maxima (S2_B2 0.457, S1_B3_A 22,
   S2_B3_A 0.452, inner B3_A 27, S2_B3_B 0.501, inner B3_B 9) and may never get worse. B comes back only through a new
   ruling (the A-pillar-foot step, or B2 if a reviewer measures the fold at >= 3 px). Next: the tail packet T.
+
+## Step 60: round 20, design first (reset of the method, not of the evidence)
+
+**Why.** After iteration 24 the owner scored the car 4/10 ("there is some resemblance"). After iteration 37 he wrote: "there are too many inconsistencies on the body - not smooth surfaces, cracks, parts not matching each other; ... you really think that this is similarity 10/10? ... the challenger did not challenge that?" (R37, R38). Round 19 had spent 37 iterations, and its last four commits (Steps 57–59) changed no geometry. The owner asked for a gentle review of rounds 1–19, a deliberation with several models, and a new loop that iterates over the design first and only then builds the 3D model (R39).
+
+**Deliberation.** Four car-panel reviewers (lead, challenger, defender, shape critic) and a reference researcher worked independently. Then the lead ruled on their disagreements. They agreed on five causes:
+1. **The shape was never designed before 3D.** The station table's sections were chords; bonnet and deck camber were never measured; the plan widths came from the hatchback (Step 51). Each design guess cost a Blender build.
+2. **The construction made the defects.**
+   - `fit()` pulled an irregular 15 × 46 cage (spacing up to 3.2:1) onto noisy traces, so the trace noise became surface. The belt half-width is a 0.52 mm staircase.
+   - The wing/lamp corner was left unfitted, about 0.25–0.5 mm inside its target.
+   - Trim and lamps were ray-cast decals on a different subdivision level.
+   - Booleans and Solidify added seams.
+   - Results: 234 crossings, 1.9 mm of air under the bumper skins, crumpled lenses.
+3. **The feedback measured what was already right.**
+   - The silhouette was close early (side IoU 0.96).
+   - The 2 mm chord gates cannot see the 10–30 mm waves the owner sees as lumps.
+   - Relative thumbnail A/B scored 7.3–8.3 while the owner saw 4.
+4. **The process grew while the shape stopped.**
+   - The gate, rig and metrics code (≈1,640 lines) reached the size of the modelling code (≈1,740).
+   - Disputes argued over 0.25 vs 0.30 mm sags that no camera or nozzle shows.
+   - No rule turned "no visible gain" into a change of approach.
+5. **The owner had nothing cheap to correct.** Every remark cost a build.
+
+The defender's list of what already reads right is kept as the protected cues:
+- the side composition;
+- wheels and stance;
+- the tail tiers;
+- mirrors and palette.
+
+**Better references (kept outside the repository).**
+- **A period factory sales brochure of the four-door:**
+  - the factory's four-view dimension drawings (small: proportions only);
+  - a long-lens studio side profile (glasshouse, C-pillar, deck and tail at ≈0.12 mm/px at model scale);
+  - a studio view straight down the bonnet from the front.
+- **Free-licence photographs of the same body:**
+  - five 4608 px views of one white four-door, which allows multi-view triangulation of real 3D points;
+  - a 5.2–5.5k px front/rear pair of a silver four-door.
+- **Not found:** no free, accurate four-view blueprint of this body exists.
+- **The factory table corrects the rear track** to 1500 mm (47.43 at scale; it was 1476). `agents/ref/dimensions.json` is now version 3.
+
+**Round 20 (binding ruling of the lead; owner choices: open-ended loop, design book published without a hold, Phase A only).**
+- **Design stage, 2D only, plain Python, no Blender.**
+  - `design.json` holds about 13 B-splines (at most 10 control points each). Every line is typed (crease, shut, step, inset, proud) and has a source.
+  - Four sheets, each with one pass mark (M2 = two-sided p90 line distance; iteration 37 reads 1.05 side and 1.03 front):
+    - S1, the body curves (side profile, plan, six sections, the end stacks): ≤ 0.5 mm.
+    - S2, the typed line layout (shuts, creases, the 2.2 mm A-pillar-foot step, the bumper shelf, strips split at the shuts): ≤ 0.5 mm.
+    - S3, the face at 4:1: ≤ 0.4 mm.
+    - S4, the tail at 4:1: ≤ 0.5 mm.
+  - Triangulated points count only with a residual of ≤ 0.3 mm.
+  - No 3D until all four sheets pass.
+- **Build stage.**
+  - **The body:** one mirrored, regular subdivision cage lofted from the curves (about 28 stations × 14 half-points, spacing ≤ 1.3:1).
+  - **No fitting to traces, no Booleans, no decals.**
+  - **Insets in the same skin:**
+    - shut lines 0.45 × 0.25 mm;
+    - strips +0.30, split at the shuts;
+    - lens −0.25;
+    - grille −0.6.
+  - **Holes and separate parts:**
+    - Wheel arches and the open windows are holes in the cage.
+    - Wheels, mirrors, handles and the exhaust are separate parts keyed 0.2 mm into sockets.
+  - **Fallback:** a region that fails twice becomes a panel lofted from the same curves, with its joint inside a shut groove.
+  - **A fault seen in 3D is fixed in its sheet, never by moving mesh points.**
+- **Each round shows:**
+  - photo | best | candidate pairs;
+  - a zebra crop of the worst join;
+  - one numbers line;
+  - a STILL-WRONG line: the worst view, the three largest residuals in mm (never "none"), what was NOT JUDGED, and which owner remarks are still visible.
+
+  No ratings. Only the owner says 10/10.
+- **Against growth.**
+  - Every cycle must make a change the owner can see.
+  - Two cycles without a visible gain change the approach (back to the sheet, or the region fallback), never with a new gate or a dispute under 0.3 mm.
+  - One builder and one challenger per round. The full panel only at the first design-book exit, the first build, each owner remark and every fifth cycle.
+
+**Reset.**
+- **Tag:** `antares-r19-final` marks iteration 37 and its tooling (`bc13e10`).
+- **Retired from the working tree:**
+  - `shell.py` and its `fit()` cage;
+  - `trim.py`'s decals and Booleans;
+  - the gate suite (`checks.py`, `gates.py`, `agents/ref/gates-37.json`, `manifest.json`);
+  - the blind A/B rig (`rig.py`);
+  - `iter.sh`, `raymap.py`, `metrics.py` and `sheet.py`.
+- **Kept:**
+  - `Exterior-study.blend` (iteration 37) as the comparison and fallback;
+  - `blueprint.py` and `stations.json` to seed the first design round;
+  - the 12 cameras, the photo traces, the wheel circles and the protected cues.

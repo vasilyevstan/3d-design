@@ -2,7 +2,57 @@
 
 The rules below were ruled binding by the lead in round 18 (P1-P10) and apply to every candidate.
 
-## Round 19 loop (Phase A; supersedes the round-18 loop and region rebuilds below)
+## Round 20 loop: design first (Phase A; supersedes the round-19 loop, gates and scores below)
+Adopted after a five-model review of round 19 (Antares REVIEW.md, Step 60). Round 19 drew a station table, then
+designed the shape through 37 Blender builds on a cage fitted to traces. Round 20 finishes the design in 2D first and
+builds it once.
+1. **References.**
+   - Registered cameras for every usable photograph (residual stated).
+   - Points triangulated from several photographs of the same body (kept only at a residual of ≤ 0.3 mm).
+   - The factory dimension drawings and studio views.
+   - Photographs, brochures and drawings stay outside the repository.
+2. **Design stage (2D, plain Python, no Blender).**
+   - About 13 B-splines (≤ 10 control points each) in one design file, every line typed (crease, shut, step, inset,
+     proud) and sourced.
+   - Four sheets with one pass mark each (M2 = two-sided p90 line distance on the registered views):
+     - body curves ≤ 0.5 mm;
+     - line layout ≤ 0.5 mm;
+     - face at 4:1 ≤ 0.4 mm;
+     - tail at 4:1 ≤ 0.5 mm.
+   - The previous model's curves must fail each sheet (the sheet's control).
+   - No 3D until all four pass. The sheets are published as a design book without waiting for the owner; his word
+     reopens a sheet.
+3. **Build stage.**
+   - **The body:** one mirrored, regular subdivision cage lofted from the curves (spacing ≤ 1.3:1). No fitting to
+     traces, no Booleans, no decals.
+   - **Insets in the same skin:** shut lines 0.45 × 0.25 mm, strips +0.30, lenses −0.25, grille −0.6.
+   - **Holes:** arches and the open windows are holes in the cage.
+   - **Separate parts** (keyed 0.2 mm): wheels, mirrors, handles, exhaust.
+   - **Fallback:** a region that fails twice becomes a panel from the same curves, jointed inside a shut groove.
+   - **A 3D fault is fixed in its sheet.**
+4. **Checks (fixed list).**
+   - M2 to the design;
+   - third difference along grid lines ≤ 0.03 mm;
+   - zebra continuity across joins;
+   - 0 crossings and 0 open edges;
+   - dimensions and track per axle;
+   - trim-to-host gap ≤ 0.05 mm.
+   - Print gates wait for Phase B.
+5. **Evidence per cycle and STILL-WRONG.**
+   - Photo | best | candidate at side and front three-quarter (neutral grey, then dark green), a zebra crop of the
+     worst join and one numbers line.
+   - The challenger ends every round with STILL-WRONG: the worst view, the three largest residuals in mm (never
+     "none"), what was NOT JUDGED, and which owner remarks are still visible.
+   - No ratings. Only the owner says 10/10 or done.
+6. **Ship and growth rules.**
+   - Ship only a change visible at whole-car distance with no protected cue lost: commit, push to `main`,
+     fast-forward the owner's checkout, reload his Blender. Otherwise revert.
+   - Two cycles without a visible gain change the approach (back to the sheet, or the region fallback). Never answer
+     with a new gate, a new metric or a dispute under 0.3 mm.
+   - One builder and one challenger per round. The full panel only at the first design-book exit, the first build,
+     each owner remark and every fifth cycle.
+
+## Round 19 loop (Phase A; superseded by round 20; it superseded the round-18 loop and region rebuilds below)
 Adopted after five models deliberated the owner's "more skewed and way worse" (Antares REVIEW.md, Step 50). It is the
 aircraft method applied to a car:
 1. **Orthographic truth first.** A blueprint at final scale in side, top, front and rear views:
@@ -29,7 +79,7 @@ aircraft method applied to a car:
 ~~Dropped: crop millimetre gates, negative controls, per-candidate gate scripts and long rulings.~~ Superseded for
 Phase A by the review37 lead ruling (Antares REVIEW.md, Step 57): see "Round 19 gates, scores and acceptance" below.
 
-## Round 19 gates, scores and acceptance (review37 ruling §§3-6, binding for Phase A)
+## Round 19 gates, scores and acceptance (review37 ruling §§3-6; superseded by round 20)
 - **Gates with negative controls.** `Antares/scripts/checks.py` + `gates.py`, run by `iter.sh` (fail-closed: fresh
   folder, `--python-exit-code 1` on every Blender call, hashes). S1 strict render self-crossings (whole <= 234, may
   only go down; 0 in each packet box), S2 non-feature chord departure (two orthogonal 2 mm chords, <= 0.25), S3 seat

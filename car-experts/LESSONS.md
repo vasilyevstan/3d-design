@@ -195,3 +195,38 @@ of the matching section, with the candidate and the evidence.
 - **Write relief as "outer face N mm proud, M mm wide"**, never as a bare pair of numbers.
 - **Score a change from the pictures, not from gate deltas.** The lead checks each ruled coordinate before freezing
   rows; a gate improvement (joint 0.344 -> 0) hid a visible loss (seam 2.55 -> 2.0 mm).
+
+## Round 20: why round 19 stalled at 4/10 (five-model review, Antares REVIEW.md Step 60)
+- **Design before 3D.**
+  - The station table's sections were chords, and bonnet and deck camber were never measured.
+  - Every design question was answered by a Blender build (37 of them).
+  - Finish the curves in 2D against the registered photographs and the factory drawings, then build once.
+- **Never fit a cage to traces.**
+  - Least-squares passes pulled a 15 × 46 irregular cage (spacing up to 3.2:1) onto hand traces, and the trace noise
+    became surface: the belt half-width is a 0.52 mm staircase, with a second difference 0.165 mm rms against
+    ≤ 0.03 for a near-straight line.
+  - Design low-parameter curves (≤ 10 control points) and loft a regular cage from them.
+- **Trim is part of the skin.**
+  - Ray-cast strips and lamp patches on another subdivision level, plus Booleans and Solidify, gave 234 crossings,
+    1.9 mm of air under the bumper skins and crumpled lenses.
+  - Shut lines, strips, lenses and grille are insets of the same skin.
+- **Measure at the scale the eye sees.**
+  - A 2 mm chord-sag gate passed a bonnet whose 10–30 mm waves read as lumps (0.05 mm over 20 mm is a 0.9° wobble).
+  - Use a third difference along grid lines plus a zebra pass, and know that both are render-only at a 0.4 mm nozzle.
+- **The silhouette was already right.**
+  - From iteration 6 on, the side IoU was 0.96. The owner's 4/10 came from the ends, the surfaces and the joins.
+  - Rank work by what the owner sees, not by the metric that is easiest to compute.
+- **Relative scores inflate.**
+  - Thumbnail A/B against the previous candidate gave 7.3–8.3 while the owner saw 4.
+  - The challenger's job includes naming what is still wrong, in mm, on every round, even when the candidate is
+    better.
+- **Process must not replace shape.**
+  - By the end the gate, rig and metrics code matched the modelling code in size, and four commits changed no
+    geometry.
+  - Two cycles without a visible gain must change the approach, not add a gate.
+- **Look for factory material.**
+  - A period sales brochure had the factory's four-view dimension drawings and a long-lens studio side profile.
+  - Free-licence galleries had five high-resolution views of one car of the same body, enough to triangulate real 3D
+    points.
+  - The brochure also corrected the rear track (1500 against the 1476 used for 19 rounds).
+
