@@ -24,9 +24,9 @@ ORTHO = {  # name: (rotation euler deg, location, width px, height px, centre (u
     'top': ((0, 0, 0), (0, 0, 300), 1700, 700, (0.0, 0.0)),
 }
 DRIVE_W = 1400
-# frozen S4 look (ruling P0e): world and colour management are saved in the blend by shell.look()
-RENDER = dict(engine='BLENDER_EEVEE', view='AgX', exposure=0.0, world='courtyard.exr', strength=1.0, rot=0.0,
-              key=('AREA', 300.0, (-0.5, -0.5, 0.707), 800.0, 7.7e6), ground=(0.6, -0.01), samples=64)
+# look: world (courtyard, desaturated to neutral grey) and colour management are saved in the blend by shell.look()
+RENDER = dict(engine='BLENDER_EEVEE', view='AgX', exposure=0.0, world='courtyard.exr grey', strength=1.0, rot=0.0,
+              key=('AREA', 300.0, (-0.5, -0.5, 0.707), 800.0, 2.0e6), ground=(0.3, -0.01), samples=64)
 RHASH = __import__('hashlib').sha256(repr(sorted(RENDER.items())).encode()).hexdigest()[:10]
 
 

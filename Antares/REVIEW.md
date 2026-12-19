@@ -2289,3 +2289,21 @@ Open items:
 Scripts now take the drive root from `ANTARES_DRIVE` (default `/Volumes/BigMac_Ext/copilot_tmp/antares_r19`).
 
 **Iteration 34 was reverted (2-2).** It replaced the side rubbing strip with separate wing and door pieces on a datum fitted through the photo trace: a black strip 1.7 mm tall with a proud chrome insert. A new `side_strip` gate checks it; iteration 33 fails that gate at 1.03 mm. The patch is kept on the drive. Both reviewers still name the nose (bonnet ridges, lamp shape) and the boot lip as the largest differences.
+
+## Step 56: round 19, conductor review of iteration 33 and region packets
+
+The ship rule changed. An iteration now ships when three things hold:
+- I and the reviewer both judge the targeted region clearly better in a photo | previous best | candidate triptych.
+- No protected cue regresses and no whole-car view gets worse.
+- The automatic checks pass.
+
+**Iteration 35 (shipped): finish and restored cues.**
+- Iteration 33 had two regressions, now fixed:
+  - The grille had vanished. Its slats sat level with the floor; they now stand 0.25 mm proud, in a separate dark-grey slat material.
+  - The tail lamps' smoked middle tier read as a void. It is now glossy charcoal.
+- The warm courtyard light had turned the paint olive, the silver bronze and the chrome copper. The light is now neutral grey: the world image is desaturated, the key light is 2e6 W instead of 7.7e6 and the ground is grey 0.3. The viewport uses the scene world in Material Preview.
+- New materials:
+  - paint: very dark green 0.008/0.022/0.014, roughness 0.35, coat 0.3, specular 0.3;
+  - chrome: neutral 0.9 at roughness 0.10;
+  - trim: black 0.006.
+- Reviewer (gpt-6.3-astra), candidate against iteration 33: finish clearly better in front and side; grille clearly better. Their first draft made the middle tier burgundy; it was fixed to charcoal. Scores: side 8.3 vs 7.6, front 7.8 vs 7.1, rear-left 7.8 vs 7.2, rear-right 7.5 vs 7.5.

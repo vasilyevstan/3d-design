@@ -447,25 +447,27 @@ def set_creases(me, order, idx):
     return len(want), n_rim
 
 
-def material(name, rgb, rough=0.6, metal=0.0, coat=0.0, coat_rough=0.03):
+def material(name, rgb, rough=0.6, metal=0.0, coat=0.0, coat_rough=0.03, spec=0.5):
     """Principled material (S4 ruling P0e); the viewport/Workbench colour equals the base colour."""
     m = bpy.data.materials.get(name) or bpy.data.materials.new(name)
     m.diffuse_color = (*rgb, 1.0); m.roughness = rough; m.metallic = metal
     m.use_nodes = True; b = m.node_tree.nodes.get('Principled BSDF')
     for k, v in (('Base Color', (*rgb, 1.0)), ('Roughness', rough), ('Metallic', metal), ('Coat Weight', coat),
-                 ('Coat Roughness', coat_rough)):
+                 ('Coat Roughness', coat_rough), ('Specular IOR Level', spec)):
         b.inputs[k].default_value = v
     return m
 
 
 def materials():
     lens = material('lens', (0.85, 0.87, 0.88), 0.08, coat=1.0)
-    black = material('trim_black', (0.012, 0.012, 0.012), 0.55)
-    bright = material('brightwork', (0.80, 0.80, 0.80), 0.20, metal=1.0)
-    return dict(body=material('paint', (0.012, 0.030, 0.020), 0.36, coat=0.20, coat_rough=0.25), tub=black,
+    black = material('trim_black', (0.006, 0.006, 0.006), 0.55)
+    bright = material('brightwork', (0.90, 0.90, 0.90), 0.10, metal=1.0)
+    # very dark green satin, reads near black; the coat carries the shape highlights (conductor review, iter 35)
+    return dict(body=material('paint', (0.008, 0.022, 0.014), 0.35, coat=0.3, coat_rough=0.3, spec=0.3), tub=black,
+                slat=material('grille_slat', (0.035, 0.035, 0.035), 0.3),
                 grille=black, trim=black, tyre=material('tyre', (0.015, 0.015, 0.015), 0.85),
-                disc=material('wheel_silver', (0.75, 0.75, 0.75), 0.30, metal=0.9), lamp=lens, ind=lens,
-                tail=material('tail_red', (0.30, 0.01, 0.01), 0.15, coat=0.5), smoke=material('smoked', (0.03, 0.03, 0.03), 0.15),
+                disc=material('wheel_silver', (0.75, 0.75, 0.75), 0.35, metal=0.9), lamp=lens, ind=lens,
+                tail=material('tail_red', (0.30, 0.01, 0.01), 0.15, coat=0.5), smoke=material('smoked', (0.025, 0.022, 0.022), 0.08, coat=1.0),
                 chrome=bright, exhaust=bright, plate=material('plate', (0.85, 0.85, 0.83), 0.4),
                 rep=material('repeater', (0.6, 0.25, 0.02), 0.15, coat=0.5))
 
@@ -552,19 +554,21 @@ WORLD = '/Applications/Blender.app/Contents/Resources/5.2/datafiles/studiolights
 
 
 def look(sc):
-    """Frozen S4 render setup (ruling P0e): EEVEE, AgX, exposure 0, courtyard world at strength 1, rotation 0;
-    every 3D view in Material Preview with the same HDRI."""
+    """Render setup: EEVEE, AgX, exposure 0, courtyard world at strength 1, rotation 0, DESATURATED to neutral
+    grey (round-19 conductor review of iter 33: the warm HDRI turned the paint olive, silver bronze, chrome copper;
+    the real car is black with grey reflections); every 3D view in Material Preview with this scene world."""
     sc.render.engine = 'BLENDER_EEVEE'
     sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'None'; sc.view_settings.exposure = 0.0
     w = bpy.data.worlds.new('courtyard'); sc.world = w; w.use_nodes = True; nt = w.node_tree
     env = nt.nodes.new('ShaderNodeTexEnvironment'); env.image = bpy.data.images.load(WORLD, check_existing=True)
-    bg = nt.nodes['Background']; bg.inputs['Strength'].default_value = 1.0; nt.links.new(env.outputs[0], bg.inputs[0])
+    hs = nt.nodes.new('ShaderNodeHueSaturation'); hs.inputs['Saturation'].default_value = 0.0
+    bg = nt.nodes['Background']; bg.inputs['Strength'].default_value = 1.0
+    nt.links.new(env.outputs[0], hs.inputs['Color']); nt.links.new(hs.outputs[0], bg.inputs[0])
     for scr in bpy.data.screens:
         for a in scr.areas:
             for sp in a.spaces:
                 if sp.type == 'VIEW_3D':
-                    sh = sp.shading; sh.type = 'MATERIAL'; sh.studio_light = 'courtyard.exr'
-                    sh.use_scene_world = False; sh.studiolight_intensity = 1.0; sh.studiolight_rotate_z = 0.0
+                    sh = sp.shading; sh.type = 'MATERIAL'; sh.use_scene_world = True
                     sp.clip_start = 1.0; sp.clip_end = 20000.0
 
 
