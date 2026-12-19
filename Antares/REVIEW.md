@@ -2366,3 +2366,15 @@ Packet A used its 2 builds and 1 dispute (`review37/disputeA/RULING-A.md`); iter
   ridge control, a folds-based skin row and its control; A1, A3 and A4 rows keyed OPEN at their 37 values; crop-only
   rig boxes for the boot shut and rear arch. Next: packet B (B2 rear header 0.457, B3 shoulders 0.452 / 0.501; B1 held
   because 37 now passes it at 0.221).
+
+## Step 59: round 19, packet B held (dispute ruling DECISION-B)
+
+Packet B used no build (0 of 2) and its one dispute (`s10/lead/DECISION-B.md`); 37 stays the model of record.
+- Scratch only (diff kept on the drive, `s10/packetB-scratch.diff`): the ruled B2 warp spread moved the rear-header sag
+  0.457 -> 0.439 and the C1 belt moved B3_B 0.501 -> 0.463 (both invisible at every camera); the B3_A A-pillar foot
+  got worse (0.66-0.72) and the ruled support columns broke the booleans or raised S1 to 982.
+- Lead: B3_A cannot pass as a smooth blend. Both ends are photo-defined (wing top z 30.17 at x -33, belt z 27.73 at
+  x -29.56), and any C1 blend over 3.44 mm sags at least 0.36 mm; photo-side shows a ~2.2 mm step at the front shut
+  instead. B1 closes as PASS (0.221). The six B rows stay OPEN at their 37 maxima (S2_B2 0.457, S1_B3_A 22,
+  S2_B3_A 0.452, inner B3_A 27, S2_B3_B 0.501, inner B3_B 9) and may never get worse. B comes back only through a new
+  ruling (the A-pillar-foot step, or B2 if a reviewer measures the fold at >= 3 px). Next: the tail packet T.
