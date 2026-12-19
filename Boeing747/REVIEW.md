@@ -1,5 +1,22 @@
 # N473EV — review decisions
 
+## Candidate 27 — robust fixed gear (proof plate) and proportion audit
+
+**In progress: the proof plate is released, the full kit follows.** The owner printed the C25 moving gear and reported: "it does not work, it is too small and fragile ... check all the proportions and sizes". Four models reviewed it (lead, challenger, defender, shape critic), with a plan challenge and binding rulings (base, A1, A2, D-1).
+
+![The five C27 gear units](C27-gear-proof/views/units.png)
+
+- **Scale audit.** The model is exactly 1:353 against Boeing's D6-58326 planning document: length, span, gear track (31.13 and 10.87 mm), wheelbase and 46 × 16 in tyres (3.31 × 1.15 mm) are all within ±0.05 mm. The gear read small and broke because it was true-scale and thin, not because it was mis-scaled. 1:300 and 1:250 versions are deferred as the owner's choice (1:250 overflows the bed in one piece).
+- **Why C25 failed (measured).** The loosest pivot had 0.008 mm clearance per side; the eye was a single road in places, with a 0.03–0.08 mm² bond per layer; the pistons were Ø0.84–0.90; each leg weighed 0.03–0.05 g.
+- **C27 gear (route G1+).** Five fixed one-piece units in a static ground stance (trucks level). Struts are Ø1.80/1.65, the beam is 1.30 mm square, axles are Ø1.40, and doors are ≥0.90 mm and fused on, with the nose aft doors restored and bonded by a gusset. Hubs are small and recessed. The positioner, brace rod, steering lugs and taxi light are left off. The units print side-down with no supports. A filament-pin pivot was rejected (its eye would be larger than the tyre), as were fattened tyres (toy look).
+- **Gates.** Each gate is on the deposited G-code and has a negative control; the C25 parts fail the strength gates.
+  - Struts and beams: at least 3 roads in every layer, chord ≥1.297.
+  - Axle slabs: area ≥1.539 mm², no void. The axle roots needed a 3-wall slicer modifier; without it, 0.15 mm single-layer pinholes appeared.
+  - Supports and bed contact: no supports, tyre pads ≥6.81 mm².
+  - Fit: key fit 0.216 per side, and the gauge seats are identical to the host seats.
+- **Proof plate.** 24 min 38 s, 2.31 g, 0 colour changes, against caps of 75 min / 4.0 g. `Boeing747-C27-gear-proof.gcode.3mf` SHA-256 `925353e6baf2380c8d8cdbcbfda9c25a51a87f1d71a588c04ada09959dccc80a`. **Not yet physically printed.**
+- **Airframe errors, to be fixed in the full kit.** The aft keel upsweep and tail cone are 2.8–3.7 mm low; the mid-wing trailing edge is short (node to 122.4); the tailplane root is 3–5 mm short. The wingtip-height difference was rejected: lowering the dihedral would put the outboard nacelle below the ACAP ground clearance.
+
 ## Candidate 25 — moving main gear kit
 
 **Accepted by the lead.** The [C25 kit](C25-moving-gear/README.md) adds four main gears whose four-wheel trucks pivot by hand. Wing 47° and Body 9° give the stand pose; 0° sets every tyre on a table. The C21 airframe, nose gear and stand are reused unchanged, and the published fixed-gear [C21 kit](Boeing747-P2S.3mf) stays as the alternative. Everything was checked digitally on the sliced G-code; nothing has been physically printed.

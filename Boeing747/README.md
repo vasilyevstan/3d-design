@@ -18,7 +18,9 @@ This is the **getaway aircraft from *Die Hard 2***: Evergreen's 747-121(A/SF) N4
 
 **Use the stand for display.** In this kit the four main bogies are fixed at their takeoff angles. They do not pivot flat for tabletop use. Neither the [original pivot](REVIEW.md#candidate-22--rejected-moving-gear-trial) nor the [slimmer pivots and fixed tabletop study](REVIEW.md#candidate-23--slim-pivot-trials) passed the print checks.
 
-**Moving main gear: [C25-moving-gear/](C25-moving-gear/).** Candidate 25 is a separate five-plate kit. It reuses this airframe, nose gear and stand, and replaces the four fixed main gear units with two parts each: a one-piece leg and a four-wheel truck with a built-in pivot peg. You turn the trucks by hand to Wing 47° / Body 9° for the stand, or to 0° so all 18 tyres stand on a table. It prints in 16h19m21s and uses 219.25 g. The fit, motion and print checks pass digitally; the parts have **not been physically printed**. See its [README](C25-moving-gear/README.md) and [review](REVIEW.md#candidate-25--moving-main-gear-kit).
+**Robust fixed gear: [C27-gear-proof/](C27-gear-proof/).** The owner printed the C25 moving gear and it **failed**: too small, fragile, and the pivots did not work. C27 replaces it with five fixed one-piece gear units: no pivots, struts Ø1.80/1.65, 1.30 mm beam and Ø1.40 axles. Each unit weighs 2–3 times a C25 leg and stands level on all 18 tyres. Print the 25-minute proof plate first. It holds the five units and a white gauge with the five real keyed seats. The full C27 kit, with airframe proportion fixes, follows after the proof print.
+
+**Moving main gear (failed on the owner's print): [C25-moving-gear/](C25-moving-gear/).** Candidate 25 is a separate five-plate kit. Its four main gears are a one-piece leg plus a four-wheel truck with a built-in pivot peg. The digital checks passed, but the owner's physical print failed: too small and fragile, and the pivots did not work. Do not use it. See [C27](C27-gear-proof/README.md).
 
 **To print, open [Boeing747-P2S.3mf](Boeing747-P2S.3mf) as a project in Bambu Studio.** All three plates are already arranged and sliced. There are 14 named print objects, including the five complete gear units and stand, plus 3 pins cut from 1.75 mm filament. The slicer generates small, bed-linked supports under the gear assemblies; remove them from the open slots after printing. Supports are not separate parts. This kit has been checked **digitally only and has not been physically printed**. Print a test plate before committing a full spool.
 
@@ -219,6 +221,7 @@ Evidence: [assembly](data/assembly.json), [G-code paths and gates](data/paths.js
 | --- | --- |
 | [Boeing747.blend](Boeing747.blend) | Editable assembled model with named part collections, print colors and presentation cameras |
 | [Boeing747-P2S.3mf](Boeing747-P2S.3mf) | Ready-to-open three-plate project, sliced; the preferred print input |
+| [C27-gear-proof/](C27-gear-proof/) | Candidate 27 proof plate: five robust fixed gear units and a socket gauge, `Boeing747-C27-gear-proof.gcode.3mf` (25 min, 2.31 g). Owner test sheet in its README |
 | [C25-moving-gear/](C25-moving-gear/) | Candidate 25: five sliced plates with moving main gear (legs P4, B/C/D trucks P5). Print from `Boeing747-C25-all-plates.gcode.3mf`. Also: assembly guide, two-pose blend, gate log |
 | [stl/](stl/) | The 103 colored meshes in assembled aircraft coordinates (mm). They are not pre-oriented for the bed; use the 3MF to print |
 | [data/](data/) | Geometry, joints, plate transforms, slice times and masses, G-code gates, stand estimates and assembly evidence |

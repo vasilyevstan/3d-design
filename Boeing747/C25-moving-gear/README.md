@@ -1,5 +1,7 @@
 # Boeing 747: C25 moving main gear kit
 
+> **Failed on the owner's physical print (2026-12-19):** too small and fragile, and the pivots did not work. Superseded by the robust fixed gear in [C27-gear-proof](../C27-gear-proof/README.md). The measured causes: 0.008 mm pivot clearance per side, a single-road eye and a 0.03–0.08 mm² eye bond per layer.
+
 | On the stand: Wing 47°, Body 9° | On a table: all trucks level |
 |---|---|
 | ![Main gear in the takeoff pose on the stand](views/stand-gear-closeup.png) | ![Main gear level for tabletop display](views/table-gear-closeup.png) |
