@@ -6,12 +6,15 @@ import numpy as np
 from mathutils import Vector
 from shell import *                 # frame, station series, P and the mesh helpers
 
+BT = 0.9                            # bumper skin thickness (ledge height)
+
+
 def patch(name, bvh, path_xy, z0, z1, nu, nv, off, thick, mat, coll, mirror=True, hub=None):
-    """A grid laid on the shell: path in plan (x, y) x heights z0..z1 (scalars or one per path point), projected
+    """A grid laid on the shell: path in plan (x, y) x heights z0..z1 and offset (scalars or one per path point), projected
     onto the surface along horizontal rays (from a plan hub point, or along the path normal when hub is None),
     then solidified. A ray that slips past an edge (hit much deeper than the row below) keeps the row-below depth."""
     path = np.array(path_xy, float); seg = np.r_[0, np.cumsum(np.linalg.norm(np.diff(path, axis=0), axis=1))]
-    z0 = np.broadcast_to(np.asarray(z0, float), len(path)); z1 = np.broadcast_to(np.asarray(z1, float), len(path))
+    z0, z1, off = (np.broadcast_to(np.asarray(v, float), len(path)) for v in (z0, z1, off))
     tg = np.gradient(path, axis=0); nrm2 = np.c_[tg[:, 1], -tg[:, 0]]       # path normals, interpolated along it
     nrm2 *= np.where((nrm2*path).sum(1) < 0, -1.0, 1.0)[:, None]
     bm = bmesh.new(); G = []; depth = {}
@@ -19,7 +22,7 @@ def patch(name, bvh, path_xy, z0, z1, nu, nv, off, thick, mat, coll, mirror=True
         row = []
         for b in range(nu + 1):
             t = seg[-1]*b/nu; x, y = np.interp(t, seg, path[:, 0]), np.interp(t, seg, path[:, 1])
-            zb, zt = np.interp(t, seg, z0), np.interp(t, seg, z1); z = zb + (zt - zb)*a/nv
+            zb, zt = np.interp(t, seg, z0), np.interp(t, seg, z1); z = zb + (zt - zb)*a/nv; ob_ = np.interp(t, seg, off)
             if hub is None:
                 d = Vector((np.interp(t, seg, nrm2[:, 0]), np.interp(t, seg, nrm2[:, 1]), 0.0)).normalized()
             else:
@@ -28,7 +31,7 @@ def patch(name, bvh, path_xy, z0, z1, nu, nv, off, thick, mat, coll, mirror=True
             if loc is None or (b in depth and dist > depth[b] + 1.2):
                 dist = depth.get(b, 40.0); loc = o - d*dist; nrm = d
             depth[b] = dist
-            row.append(bm.verts.new(loc + nrm*off))
+            row.append(bm.verts.new(loc + nrm*ob_))
         G.append(row)
     for a in range(nv):
         for b in range(nu):
@@ -314,8 +317,15 @@ def face(bvh, coll, cuts, mats):
     secs = secs[::-1] + [[(x, -y, z) for x, y, z in sec] for sec in secs[1:]]
     sweep('spoiler_front', secs, dark, coll, mirror=False)
     # chrome strip only outboard of the plate (photo-front), top at plate-top height rising to the corners
+    # bumper as a separate-looking band (conductor review, packet C): a body-colour skin BT proud of the shell from
+    # above the fog lamps to the strip top, ending at the arch, so its top edge reads as a ledge with a shadow line
+    fz = [16.5, 16.8, 16.9, 17.0, 16.9, 16.4, 16.0]
+    full = [(-59.3, -27.6)] + wrapf[::-1] + [(x, -y) for x, y in wrapf[1:]] + [(-59.3, 27.6)]
+    lf = [0.0, 0.0, 0.3, 0.8, BT, BT, BT]        # ledge along wrapf + arch end: the nose face stays at the length limit
+    patch('bumper_front_skin', bvh, full, 11.8, fz[::-1] + fz[1:], 80, 4, [0.02 + v - BT for v in lf[::-1] + lf[1:]], BT,
+          mats['body'], coll, mirror=False)
     patch('strip_front', bvh, [(-74.6, -9.4)] + wrapf[1:-1] + [(-59.3, -27.6)], [15.0, 15.3, 15.4, 15.5, 15.4, 14.9],
-          [15.75, 16.05, 16.15, 16.25, 16.15, 15.65], 26, 2, 0.05, 0.4, mats['chrome'], coll)
+          [15.75, 16.05, 16.15, 16.25, 16.15, 15.65], 26, 2, [0.05 + v for v in [0.0] + lf[1:-2] + [BT]], 0.4, mats['chrome'], coll)
 
 
 def resample(pts, step):
@@ -456,12 +466,17 @@ def blockouts(body, coll, cuts, mats):
     # rubbing strips: doors and rear bumper (photo-side traces)
     patch('strip_side', bvh, [(-38.9, -28.0), (27.8, -28.0)], [14.6, 15.2], [15.7, 16.3], 30, 2, 0.05, 0.45,
           dark, coll)
+    lr = [BT, BT, 0.45, 0.0, 0.0]          # ledge along the rear strip path: the tail face stays at the length limit
+    rp = [(49.3, -27.6), (69.0, -27.2), (72.5, -24.0), (74.5, -18.0)]
+    patch('bumper_rear_skin', bvh, rp + [(x, -y) for x, y in rp[::-1]], [10.6, 11.6, 11.8, 11.9] * 1 + [11.9, 11.8, 11.6, 10.6],
+          [17.3, 17.6, 17.7, 17.7, 17.7, 17.7, 17.6, 17.3], 80, 4, [0.02 + v - BT for v in lr[:4] + lr[3::-1]], BT,
+          mats['body'], coll, mirror=False)
     patch('strip_rear', bvh, [(49.3, -27.6), (69.0, -27.2), (72.5, -24.0), (74.5, -18.0), (74.5, 0.0)],
-          [16.0, 16.4, 16.5, 16.5, 16.5], [17.1, 17.4, 17.5, 17.5, 17.5], 26, 2, 0.05, 0.45, dark, coll)
+          [16.0, 16.4, 16.5, 16.5, 16.5], [17.1, 17.4, 17.5, 17.5, 17.5], 26, 2, [0.05 + v for v in lr], 0.45, dark, coll)
     patch('strip_side_chrome', bvh, [(-38.9, -28.0), (27.8, -28.0)], [15.4, 16.0], [15.75, 16.35], 30, 1, 0.5, 0.08,
           mats['chrome'], coll)
     patch('strip_rear_chrome', bvh, [(49.3, -27.6), (69.0, -27.2), (72.5, -24.0), (74.5, -18.0), (74.5, 0.0)],
-          [16.75, 17.05, 17.15, 17.15, 17.15], [17.1, 17.4, 17.5, 17.5, 17.5], 26, 1, 0.5, 0.08, mats['chrome'], coll)
+          [16.75, 17.05, 17.15, 17.15, 17.15], [17.1, 17.4, 17.5, 17.5, 17.5], 26, 1, [0.5 + v for v in lr], 0.08, mats['chrome'], coll)
     top_shuts(bvh, coll, cuts, mats)
     cutter(tail(bvh, coll, mats), cuts)
     arches(bvh, coll, mats)

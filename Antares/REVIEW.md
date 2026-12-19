@@ -2313,3 +2313,8 @@ The ship rule changed. An iteration now ships when three things hold:
 - The headlamp lens is now grey metallic glass over a bowl, no longer an opaque white slab.
 - Reviewer (claude-opus-5.5): bonnet better, lamps slightly better, front 7.0 vs 6.5, other views the same, no cue regressions.
 - Two of the conductor's targets were left alone because the traced photo-front outlines already fit the model: grille height −1.5 mm, and lamps taller and lower.
+
+**Iteration 37 (shipped): bumpers as bands, packets B and C.**
+- Both bumpers now read as separate bands. A body-colour skin, 0.9 mm thick, is laid over each bumper zone (front z 11.8 to the strip top, rear z 10.6 to 17.7). It stands 0.9 mm proud along the sides, so its top edge is a ledge with a shadow line, and tapers to flush at the nose and tail faces, so the length stays 150 mm. `patch()` now takes a per-point offset; the strips and chrome sit on the skin.
+- Not done: wrapping the tail lamps 4 mm further round (the photo-side lamp trace already matches the model) and raising the boot lip 1 mm (the side outline puts the deck kick-up at z 30.4; the model is on the trace).
+- Reviewer (gemini-4-neon): all four region crops better; side 8.2, front 7.3, rear-left 8.0, rear-right 7.8 (previous 8.0/7.0/7.8/7.5); no protected cue regressed. Checks 22/22.
