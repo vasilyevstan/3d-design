@@ -31,7 +31,7 @@ P = dict(
     arch_r=(38.73, 11.0, 10.32),
     arch_theta=(144.0, 36.0),          # row-4 lip angles at the arch boundary columns
     s_top=[0.9, 0.72, 0.52, 0.32, 0.15],   # bonnet/deck rows 9..13 as fractions of the edge half-breadth
-    bon_crease=(0.47, 0.62), bon_valley=0.0,  # bonnet creases (row 11) from the lamp inner ends to the scuttle; centre dip
+    bon_crease=(0.47, 0.62), bon_valley=0.0, bon_ridge=(0.6, 0.6),  # bonnet creases (row 11) from the lamp inner ends to the scuttle; centre dip
     s_roof=[0.62, 0.36, 0.15],         # roof/screen rows 11..13 as fractions of the rail half-breadth
     glass_g=0.458,                     # side glass tumblehome: half-breadth lost per mm of height (belt -> DLO top)
     ws_base_dy=0.5, ws_base_dz=0.6, ws_top_drop=0.15, rs_y=19.5, rs_z_base=33.2, rail_dz=0.8, rail_dy=1.0, ws_bow=1.3, rs_bow=1.1,
@@ -39,7 +39,7 @@ P = dict(
     # photo-side silhouette envelope (the nose is pointed in plan: 1.0 mm back at y 8, 1.7 at y 14, 2.2 at y 18)
     camber_pow=2.2, cap_p=(4.5, 2.5), cap_s=[1.0, 0.93, 0.8, 0.6, 0.4, 0.2, 0.0], cap_f=[0.3, 0.56, 0.78],
     under_in=2.5, under_end=0.6, lip_drop=-0.5, corner_in=0.8, shell_t=1.0, tub_in=1.6, tub_top=0.6,
-    disc_y=2.0, wheel_rot=(-19.8, -15.8), tail_lift=0.8, tail_roll=1.2, crease=dict(bonnet=0.55, shoulder=0.9, edge=0.9, front=1.0, bumper=0.85, sill=0.5, hole=1.0),
+    disc_y=2.0, wheel_rot=(-19.8, -15.8), tail_lift=0.8, tail_roll=1.2, crease=dict(bonnet=0.8, shoulder=0.9, edge=0.9, front=1.0, bumper=0.85, sill=0.5, hole=1.0),
     fit_iters=6, corner_deg=40.0,
 )
 if os.environ.get('SHELL_P'):                  # experiment overrides, e.g. SHELL_P='{"fit_iters": 0}'
@@ -249,8 +249,12 @@ def column(i):
             s11 = float(np.interp(x, [-71.0, XWB], P['bon_crease'])); st[2:] = [s11, 0.62*s11, 0.3*s11]
             st[1] = max(st[1], s11 + 0.13)
         dip = P['bon_valley']*float(np.clip((-60.0 - x)/8.0, 0.0, 1.0))**1.3 if zone == 'bonnet' else 0.0
+        # photo-front: the bonnet centre stands as a raised panel; the surface between its creases (row 11) and
+        # the wing edge (row 8) is a shallow valley (scuttle depth h0 -> h1 at the front edge)
+        rg = float(np.interp(x, [-71.0, XWB - 12.0, XWB], [P['bon_ridge'][1], P['bon_ridge'][0], 0.15])) if zone == 'bonnet' else 0.0
         for j, s in zip(range(9, 14), st):
-            R[j] = (x, y8*s, cz - (cz - z8)*s**P['camber_pow'] - dip*(j >= 12)*(1 - s/st[2]*0.5))
+            R[j] = (x, y8*s, cz - (cz - z8)*s**P['camber_pow'] - dip*(j >= 12)*(1 - s/st[2]*0.5)
+                    - rg*{9: 0.45, 10: 0.8}.get(j, 0.0))
     else:
         if x < XAF - 0.01:            # windscreen base corner: just ahead of the A-pillar foot
             y10, z10 = pillar(XAF)[2:]; y10 -= P['ws_base_dy']; z10 += P['ws_base_dz']
@@ -459,7 +463,8 @@ def material(name, rgb, rough=0.6, metal=0.0, coat=0.0, coat_rough=0.03, spec=0.
 
 
 def materials():
-    lens = material('lens', (0.85, 0.87, 0.88), 0.08, coat=1.0)
+    # glass over a chrome bowl, faked opaque (a clear lens over a bowl read milky under the warm look, iter 29)
+    lens = material('lens', (0.62, 0.64, 0.66), 0.12, metal=0.6, coat=1.0)
     black = material('trim_black', (0.006, 0.006, 0.006), 0.55)
     bright = material('brightwork', (0.90, 0.90, 0.90), 0.10, metal=1.0)
     # very dark green satin, reads near black; the coat carries the shape highlights (conductor review, iter 35)

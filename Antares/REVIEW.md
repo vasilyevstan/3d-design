@@ -2307,3 +2307,9 @@ The ship rule changed. An iteration now ships when three things hold:
   - chrome: neutral 0.9 at roughness 0.10;
   - trim: black 0.006.
 - Reviewer (gpt-6.3-astra), candidate against iteration 33: finish clearly better in front and side; grille clearly better. Their first draft made the middle tier burgundy; it was fixed to charcoal. Scores: side 8.3 vs 7.6, front 7.8 vs 7.1, rear-left 7.8 vs 7.2, rear-right 7.5 vs 7.5.
+
+**Iteration 36 (shipped): nose, packet A.**
+- The bonnet now has a raised centre panel between two longitudinal creases. The surface outboard of them, rows 9 and 10, is lowered by 0.6 mm, tapering to 0.15 mm at the scuttle (`bon_ridge`), and the bonnet crease weight goes from 0.55 to 0.8.
+- The headlamp lens is now grey metallic glass over a bowl, no longer an opaque white slab.
+- Reviewer (claude-opus-5.5): bonnet better, lamps slightly better, front 7.0 vs 6.5, other views the same, no cue regressions.
+- Two of the conductor's targets were left alone because the traced photo-front outlines already fit the model: grille height −1.5 mm, and lamps taller and lower.
