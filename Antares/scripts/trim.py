@@ -130,8 +130,16 @@ def arches(bvh, coll, mats):
         yo = -HBM(xc) + 0.6; yi = -15.5; R = r + 0.25
         a0 = math.degrees(math.asin(max(-1.0, (7.6 - zc)/R)))     # liner runs down to z 7.6 (no daylight at its ends)
         n = 40; angs = [math.radians(a0 + (180 - 2*a0)*k/n) for k in range(n + 1)]
+        yof = [yo]*len(angs)
+        if tag == 'R':      # ruling A4: liner ends trimmed to the arch edge, its outer face behind the body skin
+            angs = [math.radians(a0 + (180 - 2*a0)*k/160) for k in range(161)]; keep = []
+            for a in angs:
+                sy = [side_y(bvh, xc + q*math.cos(a), zc + q*math.sin(a)) for q in (R, R + 0.3)]
+                if all(v is not None and v < yo + 2.0 for v in sy):
+                    keep.append((a, max(yo, max(sy) + 0.15)))
+            angs, yof = [a for a, _ in keep], [v for _, v in keep]
         sweep('liner_' + tag, [[(xc + rr*math.cos(a), yy, zc + rr*math.sin(a)) for rr, yy in
-                                ((R, yo), (R + 0.3, yo), (R + 0.3, yi), (R, yi))] for a in angs], mats['tub'], coll)
+                                ((R, yf), (R + 0.3, yf), (R + 0.3, yi), (R, yi))] for a, yf in zip(angs, yof)], mats['tub'], coll)
         wall = [(xc + R*math.cos(a), yi, zc + R*math.sin(a)) for a in angs]
         bm = bmesh.new(); bm.faces.new([bm.verts.new(p) for p in wall])
         me = bpy.data.meshes.new('liner_wall_' + tag); bm.to_mesh(me); bm.free()
@@ -143,6 +151,13 @@ def arches(bvh, coll, mats):
                 y = side_y(bvh, xc + (r + dr)*math.cos(a), zc + (r + dr)*math.sin(a))
                 prev = y if y is not None and abs(y + HBM(xc)) < 2.5 else prev; col.append(prev)
             col = np.array(col); Y[dr] = [float(np.median(col[max(0, k - 3):k + 4])) for k in range(len(col))]
+            if tag == 'R':  # ruling A4: constant-radius attachment (mid-lip ray, flank ray behind it as the fallback)
+                Y[dr] = []
+                for a in angs:
+                    y = side_y(bvh, xc + (r + 0.35)*math.cos(a), zc + (r + 0.35)*math.sin(a))
+                    if y is None or abs(y + HBM(xc)) >= 2.5:
+                        y = side_y(bvh, xc + (r + 1.2)*math.cos(a), zc + (r + 1.2)*math.sin(a))
+                    Y[dr].append(-HBM(xc) if y is None else y)
         secs = []
         for k, a in enumerate(angs):
             secs.append([(xc + (r + dr)*math.cos(a), Y[dr][k] - 0.4 if dy < 0 else Y[dr][k] + dy, zc + (r + dr)*math.sin(a))
@@ -209,7 +224,7 @@ def tail(bvh, coll, mats):
     # dark 0.3 gaps between tiers and a 0.7 split between the corner lamp and the inner strips (iter 29)
     # tiers 32/37/31 % of the lamp height (photo-rear-right outer lamp, iter 28; was 24/38/38)
     for nm, z0, z1, m in (('top', 24.5, 26.9, red), ('mid', 21.8, 24.5, smoke), ('low', 19.5, 21.8, red)):
-        patch('tail_lamp_' + nm, bvh, wrap, z0 + 0.15, z1 - 0.15, 40, 2, 0.14, 0.3, m, coll)
+        patch('tail_lamp_' + nm, bvh, wrap, z0 + 0.15, z1 - 0.15, 48, 2, 0.14, 0.3, m, coll)
     for nm, z0, z1 in (('top', 24.6, 26.8), ('low', 19.9, 21.4)):
         patch('tail_strip_' + nm, bvh, [(73.0, -10.5), (73.0, -17.3)], z0 + 0.07, z1 - 0.07, 8, 1, 0.12, 0.3, red, coll)
     patch('tail_strip_mid', bvh, [(73.0, -10.5), (73.0, -17.3)], 21.75, 24.35, 8, 1, 0.1, 0.3, smoke, coll)
@@ -362,21 +377,54 @@ def top_shuts(bvh, coll, cuts, mats):
     """Bonnet and boot lid shut lines along the wing / quarter tops (S1 bonnet_edge and boot_deck_edge, smoothed):
     dark 0.4 mm inlay lines laid with vertical rays. Cut as Booleans they empty the mesh (the shell self-overlaps
     under these creases), so they stay inlays until the panels are split."""
-    for name, path in (('bonnet', [(-66.4, -21.9), (-64.0, -23.4), (-58.0, -24.2), (-48.0, -24.0), (-33.6, -24.0)]),
-                       ('boot', [(48.6, -24.4), (54.0, -24.5), (60.0, -24.2), (66.0, -23.4), (69.8, -22.0)])):
-        Q = resample(np.array(path)[:, :2], 0.5); secs = []; Z = []
-        for x, y in Q:
-            hit = bvh.ray_cast(Vector((x, y, 70.0)), Vector((0, 0, -1)))[0]; Z.append(hit.z if hit else Z[-1])
-        Z = np.array(Z)
-        for _ in range(3):
-            Z[1:-1] = 0.25*Z[:-2] + 0.5*Z[1:-1] + 0.25*Z[2:]
-        for k, (x, y) in enumerate(Q):
-            t = Q[min(k + 1, len(Q) - 1)] - Q[max(k - 1, 0)]; t /= np.linalg.norm(t); nx, ny = -t[1], t[0]; z = Z[k]
-            secs.append([(x + a*nx*0.13, y + a*ny*0.13, z + d) for a, d in ((-1, 0.03), (1, 0.03), (1, -0.25), (-1, -0.25))])
-        sweep('shut_' + name, secs, mats['grille'], coll)
-    # boot lid shut running down the rear face at each lid corner to the lamp tops (photo-rear-right: the lid
-    # face is a separate panel, ~2.6 mm of vertical seam above each outer lamp)
-    patch('shut_boot_end', bvh, [(70.15, -21.7), (69.95, -22.1)], 27.25, 29.85, 1, 4, 0.03, 0.12, mats['grille'], coll)
+    path = [(-66.4, -21.9), (-64.0, -23.4), (-58.0, -24.2), (-48.0, -24.0), (-33.6, -24.0)]
+    Q = resample(np.array(path)[:, :2], 0.5); secs = []; Z = []
+    for x, y in Q:
+        hit = bvh.ray_cast(Vector((x, y, 70.0)), Vector((0, 0, -1)))[0]; Z.append(hit.z if hit else Z[-1])
+    Z = np.array(Z)
+    for _ in range(3):
+        Z[1:-1] = 0.25*Z[:-2] + 0.5*Z[1:-1] + 0.25*Z[2:]
+    for k, (x, y) in enumerate(Q):
+        t = Q[min(k + 1, len(Q) - 1)] - Q[max(k - 1, 0)]; t /= np.linalg.norm(t); nx, ny = -t[1], t[0]; z = Z[k]
+        secs.append([(x + a*nx*0.13, y + a*ny*0.13, z + d) for a, d in ((-1, 0.03), (1, 0.03), (1, -0.25), (-1, -0.25))])
+    sweep('shut_bonnet', secs, mats['grille'], coll)
+    boot_shut(bvh, coll, mats)
+
+
+def boot_shut(bvh, coll, mats):
+    """Ruling A1: the boot lid shut as one L path per side. Top leg on the deck (vertical rays; a hit counts only on
+    the deck host, normal z >= 0.6 and |dz| <= 0.30 from the previous station; misses are reported, not carried),
+    a corner vertex on the lid rear-edge fold at |y| 22 (45 deg ray), then the vertical leg projected along x onto
+    the rear face down to z 27.25 (above the tail band top 27.143). Proud 0.03, depth 0.12, 0.26 wide."""
+    yc = -22.0; xc = lin(22.0, BLE[:, 0], BLE[:, 1])
+    Q = resample(np.array([(48.6, -24.4), (54.0, -24.5), (60.0, -24.2), (66.0, -23.4), (xc - 0.6, yc)]), 0.5)
+    pts, miss = [], []
+    for x, y in Q:
+        loc, nrm = bvh.ray_cast(Vector((x, y, 70.0)), Vector((0, 0, -1)))[:2]
+        if loc is None or nrm.z < 0.6 or (pts and abs(loc.z - pts[-1][0].z) > 0.30):
+            miss.append((round(x, 2), round(y, 2))); continue
+        pts.append((loc, nrm))
+    top = pts[-1][0]
+    c0 = Vector((top.x + 0.6, yc, top.z - 1.2)); d = Vector((1, 0, 1)).normalized()     # inside the corner
+    loc, nrm = bvh.ray_cast(c0 + d*4.0, -d)[:2]
+    if loc is not None:
+        pts.append((loc, nrm))
+    else:
+        miss.append('corner')
+    zc = pts[-1][0].z
+    for z in np.arange(zc - 0.4, 27.25 + 0.15, -0.25).tolist() + [27.25]:     # no stub section near the end
+        loc, nrm = bvh.ray_cast(Vector((80.0, yc, z)), Vector((-1, 0, 0)))[:2]
+        if loc is None or nrm.x < 0.6:
+            miss.append(('leg', round(z, 2))); continue
+        pts.append((loc, nrm))
+    if miss:
+        print('boot_shut misses (not carried):', miss)
+    P_ = [np.array(p) for p, _ in pts]; secs = []
+    for k, (p, n) in enumerate(pts):
+        t = P_[min(k + 1, len(P_) - 1)] - P_[max(k - 1, 0)]; t /= np.linalg.norm(t)
+        n = np.array(n); b = np.cross(n, t); b /= np.linalg.norm(b)
+        secs.append([tuple(P_[k] + a*b*0.13 + dd*n) for a, dd in ((-1, 0.03), (1, 0.03), (1, -0.12), (-1, -0.12))])
+    sweep('shut_boot', secs, mats['grille'], coll)
 
 
 def flank(bvh, coll, cuts, mats):
@@ -407,8 +455,12 @@ def flank(bvh, coll, cuts, mats):
     for k, path in shuts.items():
         cutter(side_rib('cut_shut_' + k, bvh, path, 0.4, 1.0, 0.5, mats['tub'], coll), cuts)
     # rear door edge round the arch: a dark inlay (as a Boolean it tore a saw-tooth edge into the arch flare)
-    side_rib('shut_arch', bvh, [(35.8, 22.0), (34.7, 20.7), (31.8, 20.1), (29.8, 18.5), (28.1, 16.0), (27.4, 14.8),
-                                (27.3, 9.6)], 0.3, 0.03, 0.3, mats['grille'], coll, smooth_y=4)
+    # ruling A4: the dogleg runs concentric with the rear arch lip (lip outer edge r + 0.7, inlay 0.3 wide, 0.05 clear),
+    # from the rear door shut at x 35.8 round to z 9.6 (photo-side dogleg trace within 0.5 mm)
+    xa, za, ra = P['arch_r']; rho = ra + 0.7 + 0.05 + 0.15
+    a1 = math.degrees(math.atan2(math.sqrt(rho**2 - (35.8 - xa)**2), 35.8 - xa)); a2 = 180 + math.degrees(math.asin((za - 9.6)/rho))
+    arc = [(xa + rho*math.cos(math.radians(a)), za + rho*math.sin(math.radians(a))) for a in np.linspace(a1, a2, 40)]
+    side_rib('shut_arch', bvh, [(35.8, 22.3)] + arc, 0.3, 0.03, 0.3, mats['grille'], coll, smooth_y=4)
     for k, (x0, x1, z0, z1) in dict(front=(-5.3, -1.0, 23.3, 25.0), rear=(27.3, 31.5, 24.1, 25.8)).items():
         patch('handle_' + k, bvh, [(x0, -28.0), (x1, -28.0)], z0, z1, 4, 2, 0.05, 0.35, mats['grille'], coll)
     patch('repeater', bvh, [(-39.6, -28.0), (-38.2, -28.0)], 20.6, 21.5, 2, 1, 0.05, 0.25, mats['rep'], coll)

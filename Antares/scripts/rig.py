@@ -28,6 +28,9 @@ OWNER = [c for c in CAMS if c.startswith('owner-')]
 WPX = 2000
 BOX = next(ast.literal_eval(n.value) for n in ast.parse(open(os.path.join(HERE, 'gates.py')).read()).body
            if isinstance(n, ast.Assign) and getattr(n.targets[0], 'id', '') == 'BOX')
+# crop-only regions (no gate row; b[7] None skips the zebra/rake pass)
+BOX.update({'A1_boot_shut': ('A1', 58, 72, 16, 27, 26, 33, None, None),
+            'A4_rear_arch': ('A4', 26, 51, 24, 29, 3, 22, None, None)})
 
 
 # ------------------------------------------------------------------ Blender side

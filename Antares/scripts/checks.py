@@ -58,6 +58,14 @@ elif CTRL == 'bfenotch':      # 0.3 mm notch in the bonnet front edge, right sid
     bpy.ops.mesh.primitive_cube_add(size=1.0, location=(-71.7, 7.0, 20.45)); c = bpy.context.object
     c.scale = (1.0, 0.25, 0.3); c.hide_render = True; c.display_type = 'WIRE'
     m = OBJ['body'].modifiers.new('ctrl_notch', 'BOOLEAN'); m.object = c; m.operation = 'DIFFERENCE'
+elif CTRL == 'shutleg':       # ruling A1 control: vertical boot-shut leg (below the corner vertex, x > 69.3) shifted +0.4 mm in y (S4 must FAIL), left side
+    for v in OBJ['shut_boot'].data.vertices:
+        if v.co.y < 0 and v.co.x > 69.3:
+            v.co.y += 0.4
+elif CTRL in ('shutstep04', 'shutstep10'):   # lead decision 39: y step after x 60 on the boot shut, must FAIL S4
+    for v in OBJ['shut_boot'].data.vertices:
+        if v.co.y < 0 and v.co.x > 60.0:
+            v.co.y += 0.4 if CTRL == 'shutstep04' else 1.0
 dg = bpy.context.evaluated_depsgraph_get()
 res = []
 
