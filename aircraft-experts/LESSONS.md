@@ -129,7 +129,14 @@ model, the candidate and the evidence.
   spinner tips or the canoe tail (12 starts remained), and they would have marked the visible wing. A local ramp or pin is cheaper.
 - **Put hidden backing in a colour already printing on those layers.** In charcoal, the A380 engine core backing cost 26 extra
   colour changes and 10.6 g of purge; in alloy, 15 changes and 4.2 g. In the white nacelle colour it cost nothing and saved 0.9 g.
+- **At 1:350 a moving gear is below what the nozzle can make.** The owner's 747 C25 print failed: too small, too fragile and not
+  moving. It had 0.008 mm pivot clearance per side, single-road eyes and about 0.05 mm² of bond per layer. Before ruling any joint,
+  multiply the true-scale part by the 0.4 mm bead. If a strut is only 1–2 beads wide, use a one-piece fixed unit with chunkier struts
+  and keep realistic tyre size and track (747 C27).
 ## Gates
+- **Gate overhangs against the bed, not only against the part.** The 747 C27 proof v1 passed the per-unit gates. The repaired
+  support-aware gate then found bed-side overhangs under the key and shoulder, so v1 was superseded before the owner printed it.
+  Gate every downward-facing face of a gear unit in its print pose, including faces that are only reachable from the bed side.
 - **Check the printed opening, not just the pin diameter.** In the 747 c23 snap fork, the slicer left a 0.821 mm
   opening for a 0.785 mm axle. Project the actual bearing layers together and sweep the axle through the mouth.
   A clear exit even with all layers superimposed disproves capture by those lips; a blocked projection alone
@@ -276,5 +283,12 @@ model, the candidate and the evidence.
   and re-slice. A ridge needs one cut along its length; columns only march along it.
 - **Give every cap a numeric resolution.** Two release rejections were nanometre ties at designed clearances (Ø0.15000590 against
   0.150). Compare caps at 0.001 mm; the negative controls still have to fail by a wide margin.
+- **Prove a new mechanism with a 30-minute plate before the kit.** The owner prints a small proof plate first: the gear units plus
+  a socket gauge, with a test sheet for fit, rocking, handling and reseats. Ship the full kit opt-in, as "digitally validated;
+  physical proof pending", and keep the last printed kit as the default until the proof passes (747 C27).
+- **Rule only numbers the slicer can reach.** The raft gap is quantised to the 0.12 mm layer grid, so a 0.18 mm ruling can only
+  print as 0.12 or 0.24. Wall counts are whole numbers, so a strut whose width falls between two counts gets a centre void. Several
+  747 C26 loops chased numbers like these. Rule the nearest safe grid value with ordered fallbacks, and stop only on caps, fit or a
+  real risk.
 - **Re-slice only what changed.** `c3_kit.py` takes an earlier kit and carries forward any project whose part bytes, slots and settings
   are identical. The A380's final gear fix re-sliced one small project in minutes and kept the verified airframe SHA.
