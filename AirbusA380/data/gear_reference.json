@@ -1,0 +1,104 @@
+{
+  "base": "reference.json",
+  "base_sha256": "a48346b34b08ec022970ea307d2a8c8aba3fb75e04d9704e8d058dbdb7d3c540",
+  "units": "Airbus dimensions in metres; model coordinates in mm. PDF pages are one-based. +x aft, +y starboard, +z up.",
+  "airframe": {
+    "page_35": {
+      "registration": "Use the nose, centreline and span between the outer fence strokes in r10_sections.json, never scale the plan length to 200 mm. Independent dimension endpoints: [name, PDF x or y pt, label m, zero-based drawing path].",
+      "x_holdouts": [["plan length", 476.571167, 72.57, 9], ["tailplane leading corner", 457.702240, 68.85, 12]],
+      "y_holdouts": [["outer lateral datum", 536.460449, 25.97, 336], ["next lateral datum", 515.301208, 21.87, 352]],
+      "engine_arrow_x": [["inner", 222.012421, 22.23, 326], ["outer", 261.270142, 29.94, 20]],
+      "limits": "The lip dimension arrows read +0.618/+0.680 mm aft at this scale. Use the written 22.23/29.94 m for engine stations, not the arrow coordinates. The 17.67 m callout spans the two root extensions on drawing path 321; it is not a station from the nose."
+    },
+    "pages_98_100": "APU between frames 112 and 117, section 19.1. The service-door STA values are not distances from the radome.",
+    "sections": "Use the external profiles on pp.34-35 and 304; pp.49-50 show the interior."
+  },
+  "gear_bays": {
+    "source_limits": "Door clearance sheets, not manufacturing drawings. Plan spans are envelopes, not cutter paths. Cross sections are broken or locally distorted. Use printed dimension arrows, not a common raster scale. The pit outlines on pp.86-89 do not describe the aircraft.",
+    "retraction": "See p.71 and loaded_footprint in the base record. Pp.74/77/81 identify W/B/N leg and door components, not dimensioned pivot axes.",
+    "nose": {
+      "photo_seams_x_mm": {"forward": 3.44, "forward_uncertainty": 0.28, "split": 9.60},
+      "seam_source": "Approach photo C, visible forward seam and split. Not Airbus manufacturing tolerances.",
+      "forward": {
+        "page": 62, "swing_deg": 62, "radius_m": 1.89, "open_abs_y_m": [0.94, 1.36],
+        "ground_clearance_m_weight_dependent": 2.50,
+        "pdf_pt": {"cl": 254.881, "outer": 457.135, "inner": 387.943, "hinge": [411.84, 247.48], "arc_end": [387.766, 534.092]}
+      },
+      "aft": {
+        "page": 63, "swing_deg": 69.2, "radius_m": 1.89, "open_abs_y_m": [0.50, 0.75],
+        "pdf_pt": {"cl": 184.28, "outer": 433.94, "inner": 348.229, "hinge": [414.16, 274.85], "arc_end": [355.822, 536.071]}
+      },
+      "registration": "Scale (outer - CL) to the outer lateral dimension only. Inner y and hinge-to-tip radius residuals (model mm) are -0.124/+0.121 on p.62 and -0.021/-2.986 on p.63. Reject p.63 as a scaled swing template. Neither open y pair defines a closed aperture."
+    },
+    "wing": {
+      "page": 64, "main_x_m": [30.91, 34.86], "section_abs_y_m": [1.71, 4.28],
+      "open_low_corner_abs_y_m": 3.23, "max_swing_deg": 79, "radius_m": 2.30,
+      "other_doors": "Main and auxiliary closed after deployment; fairing and leg-attached doors allow the extended leg. No dimensioned auxiliary footprint on p.74."
+    },
+    "body": {
+      "outer": {
+        "page": 65, "x_m": [35.67, 40.84], "split_abs_y_m": 2.25,
+        "hinge_estimate_abs_y_m": [3.15, 3.65], "open_abs_y_m": [4.72, 5.02], "max_swing_deg": 99, "radius_m": 2.90
+      },
+      "inner": {
+        "page": 66, "open_abs_y_m": [1.18, 1.23], "max_swing_deg": 94, "radius_m": 1.32,
+        "limit": "1.18 is an open edge, not a dimensioned closed seam. The outer door only bounds the inner door longitudinally."
+      },
+      "state": "Closed when deployed and stowed; opens for passage."
+    }
+  },
+  "leg_profiles": {
+    "use": "Envelope only. Each main view has one cross-check, not two independent held-out dimensions. Do not use any of these profiles to set pivots, travel, or hard stops.",
+    "source": "Airbus pp.127-129 jacking details, not a new ground attitude. Register W and B about p.287 axle tracks and 1.880 mm axle height. Side contours include linkages. Front-view cant on p.34 approximately 0 +/- 0.5 deg; do not assume zero side rake.",
+    "nose": {"page": 127, "piston_edge_pdf_pt": [[197.515, 214.397], [198.537, 181.884]], "opposite_edge_pdf_pt": [[209.195, 216.687], [210.284, 182.255]]},
+    "columns": "Rows are [z, min, max] in model mm for x (side) or |y| (front), in 0.15 mm height bands. Registration [centre horizontal pt, axle vertical pt, pt/m, cross-check residual mm].",
+    "wing": {
+      "page": 128, "side_registration": [212.4625, 174.45, 59.1206, 0.04], "front_registration": [421.12, 175.87, 65.4519, 0.09],
+      "side": [[3.075, 91.3173, 93.5953], [3.225, 91.0943, 93.367], [3.375, 91.138, 93.5169], [3.525, 91.0962, 93.6066], [3.675, 91.4228, 93.5878], [3.825, 91.0745, 93.1546], [3.975, 91.2618, 93.0109], [4.125, 91.7464, 92.9832], [4.275, 91.7464, 92.9824]],
+      "front": [[3.075, 16.3608, 17.9286], [3.225, 16.3608, 17.8113], [3.375, 16.4618, 17.6909], [3.525, 16.4447, 17.7916], [3.675, 16.4447, 17.7916]]
+    },
+    "body": {
+      "page": 129, "side_registration": [221.485, 185.4, 51.2603, 0.06], "front_registration": [429.05, 179.9, 49.2549, 0.01],
+      "side": [[3.075, 101.2053, 102.9625], [3.225, 101.1164, 102.1584], [3.375, 100.8856, 102.8099], [3.525, 100.0323, 102.6397], [3.675, 100.4194, 102.2527], [3.825, 100.633, 102.1562], [3.975, 100.645, 102.1812], [4.125, 100.7372, 102.2062], [4.275, 101.2133, 102.2188], [4.425, 101.2381, 102.2438]],
+      "front": [[3.075, 6.2714, 8.2513], [3.225, 6.2714, 8.2513], [3.375, 6.2618, 8.261], [3.525, 6.2426, 8.2802], [3.675, 6.2329, 8.2899], [3.825, 6.2137, 8.3092], [3.975, 6.2041, 8.3188], [4.125, 6.1945, 8.3284], [4.275, 6.205, 8.3114], [4.425, 6.2404, 8.2818], [4.575, 6.3059, 8.2116], [4.725, 6.4085, 8.1123], [4.875, 6.5378, 7.9861], [5.025, 6.5858, 7.9381], [5.175, 6.5858, 7.9381], [5.325, 6.5858, 7.9381], [5.475, 6.5858, 7.9381]]
+    }
+  },
+  "photo_c": {
+    "source": "extended_unloaded_bogies_on_approach_not_takeoff_2011_12_19",
+    "sha256": "1766c4980bc88749f211cc06621a06840eef65b2f0edecd360d21b75575686a4",
+    "size_px": [1200, 810],
+    "use": "Approach proxy for unloaded gear only. No takeoff flap, slat, wing-flex or hard-stop data. Hubs are the original manual centres in the base record; aft body hub x=675, checked at x=674.56 by opposite-ring symmetry.",
+    "registration": "Rows are independent of the moving gear: [label, XYZ model mm, photo column/row px]. Pp.34-35/37/56. Door y from the uncut registered pressure loft; cockpit y from elliptical sections at the original traced corners, before print offsets. Only the two near lips have a visible full opening. Port side is negative y.",
+    "fit": [
+      ["RD1", [0, 0, 13.034511], [10.6, 435.5]],
+      ["inner lip", [61.130208, -40.698474, 8.117392], [446.8, 447.5]],
+      ["outer lip", [82.331913, -70.672350, 10.454804], [633.1, 403.5]],
+      ["VT", [200, 0, 66.465008], [1189.5, 179.6]],
+      ["APU", [193.592740, 0, 22.713840], [1158, 424.7]],
+      ["M4 sill", [123.0304, -9.3829, 14.2445], [775, 449.7]],
+      ["M1 head", [17.3793, -7.6742, 19.8213], [126.5, 392.3]],
+      ["M1 sill", [17.3793, -7.8588, 14.0245], [125.6, 426.8]],
+      ["M5 head", [147.477, -9.0653, 19.9449], [917.9, 422.2]],
+      ["M5 sill", [147.477, -7.7179, 14.2995], [916, 456.5]],
+      ["pane2.4", [8.50968, -5.258455, 18.45495], [67, 398.7]],
+      ["pane2.5", [8.4285, -3.714297, 20.37621], [67, 389.2]],
+      ["pane3.0", [8.83981, -5.357848, 18.57401], [69, 398]],
+      ["pane3.3", [10.30647, -5.907471, 18.85003], [79, 396.5]]
+    ],
+    "holdout": [
+      ["M2", [45.3733, -9.8189, 16.9022], [303.3, 414.2]],
+      ["U1", [57.5828, -8.0815, 24.4294], [377.7, 371.8]]
+    ],
+    "struts": {
+      "measurement": "Original pixel edges, crop [left, top, right exclusive, bottom exclusive]. Per row, take the centroid of luminance above the row minimum at pixel centres. These short visible highlights are proxies for each strut, not full-length surveyed axes.",
+      "wing": {
+        "crop": [603, 493, 606, 509],
+        "x_px": [604.636364, 604.844828, 604.766667, 604.944444, 605.12963, 605.230769, 604.0, 604.375, 604.027778, 604.0, 604.243119, 604.565789, 604.708589, 604.656463, 604.147619, 604.892857]
+      },
+      "body": {
+        "crop": [641, 502, 645, 515],
+        "x_px": [643.74, 643.263158, 642.783784, 643.431818, 642.961538, 642.72766, 642.953172, 643.376623, 643.519737, 643.478193, 643.392473, 643.493485, 643.614796]
+      }
+    }
+  }
+}

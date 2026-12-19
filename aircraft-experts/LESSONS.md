@@ -20,6 +20,32 @@ model, the candidate and the evidence.
   1:353 was obvious (747 c16).
 - **Tail cone and APU.** A flat pipe face reads as a toy. Taper to a short, real nozzle (747 c20).
 - **Engines.** Model the fan as an integral disc with relief ribs and a spinner, anchored to the lip. Never print a loose fan.
+- **Separate the projected pose from joint travel.** On the A380 the approach photo showed different wing and body bogie angles. Using the
+  wing stop for both missed the body angle by 7.16°. Register the camera on the airframe with held-out landmarks, then project the actual
+  hubs at the CAD stop and at first contact in the slice. A short strut highlight is not a precision stop datum.
+- **Measure exposed hardware, not just the bore.** The A380 Run 39 bearing caps were 78% wider than the tyre pair and hid the rim.
+  Compare the complete installed leg including keepers and links. Mark door-obscured rows as unknown instead of tracing the door as a strut.
+- **Spin the visible hub about the shaft.** The A380 Run 165 main recess passed static diameter checks, but its centre
+  moved 0.36 mm over half a turn. Compare 0°, 90° and 180° at fixed scale without recentering each crop.
+- **Take recess depths from each printed rim.** The A380 Run 171 main wheels appeared to clear 1.55 mm from
+  the CAD plane but measured 1.545–1.547 mm from the actual face. Exclude the curved shoulder and measure
+  centring at the first closed contour, separately from width at a fixed depth.
+- **Exclude hidden outlines before fitting, not just when scoring.** In the first A380 C3 build the side drawing's
+  engine outline pulled the belly down 1.64 mm at X62.30. The mesh matched the faulty spline and the single BF1
+  check still passed. Vary the hidden drawing samples: the fitted body must not move. Check extrema between landmarks.
+- **Check the whole skin at several spacings.** On the A380, three crown turns below 0.4° coexisted with a 12.3°
+  nose-flank crease. Compare the same longitudinal and transverse runs on both halves, keeping intentional cuts
+  separate. Check the ruler on a known arc: an edge's length is not the distance over which its two faces turn.
+- **Compare the same surface.** At X47/Y4 the A380 fairing alone predicted Z10.86 but the actual pressure body
+  was at Z6.91. Test the joined envelope through the transition; do not clamp an out-of-range ellipse to its rim.
+  A fair curve can have a necessary inflection. Look for extra reversals against the measured end positions and slopes.
+- **Check across each patch as well as along it.** Fitting the A380 belly one row at a time reduced longitudinal
+  excess turn from 19.29° to 11.63° but increased the transverse turn at X54.05/Y3 from 1.17° to 6.18°.
+  Classify hits at cutouts in the cutter's frame: rays through the stand socket measure its roof and wall, not the skin.
+- **Locate the defect in the actual assembly.** Cast rays through the suspect pixels before blaming nearby mesh
+  failures. The A380 cockpit shadow was on the right; both new intersections were on the left. At an inlay rim,
+  identify the exposed neighbour by cancelling only exact reverse pairs across colours. Keep the individual
+  meshes' topology checks: a valid exterior angle cannot prove a valid joint.
 
 ## Printing (Bambu P2S, 0.4 mm nozzle, AMS)
 - Walls and rods must be ≥ 0.45 mm in the print orientation, and engraving ≥ 0.3 mm wide and deep. Thinner features vanish in slicing.
@@ -28,8 +54,81 @@ model, the candidate and the evidence.
 - Bambu CLI 3MFs need object-level extruder and print settings. With volume-only settings, the file reloads with wrong colours or ignores the supports
   (see `Margaret/scripts/patch3mf.py`).
 - Keep the caps explicit: time, grams, colour transitions per plate, stand mass. Count colour transitions; they cost time and purge.
-- Gear prints on its side with build-plate-only supports and 100% infill. Each gear unit is one piece, including its tyres, hubs, brakes and door. A single tyre is never a print of its own (747 c21).
+- The **fixed** 747 c21 gear prints on its side with build-plate-only supports and 100% infill. Each unit includes tyres, hubs, brakes and door.
+  A single tyre is never a print of its own. For rolling gear, prove the rotating pairs and their retention in the actual print orientation.
+- **Check the entire exterior after an internal infill change.** On the A380, a 65% modifier starting at FS 27.5 changed the
+  outer wall at FS 3.046 by 0.083 mm. Identical meshes and tool changes were not enough. Compare layer, tool, feature, flow
+  and seams against an unchanged repeat. At a short reversal match the directed endpoints, not just the nearest midpoint.
+- **Keep slicer variation local.** Unchanged A380 Run 85 repeats produced 13 and 14 nose runs. Match geometry and flow to the
+  same reference locally; never let a noisy nose relax a tail check. Compare active archived settings to active settings,
+  not to the input project: Bambu changed prime volumes on export. Check the actual preceding course for combined infill.
+- **Weld before and after export.** Run 85's 48 four-valent edges per half were present on welding the native vertices.
+  The lip and the cut began at the same station. Give the lip a real root, not an epsilon offset or a duplicate-vertex purge.
+- **Subtract only from stock that exists.** The A380 Run 115b negative cutter did not create the proposed 0.48 mm jacket
+  where the original receiver was already hollow. Measure surviving parent stock, not just the cutter's offset.
+- **Check remote seams and new bridges separately.** Adding an A380 socket negative moved a white seam 107 mm with
+  byte-identical positive volumes. Even painting all 4,271 starts left a zero-backed bridge. Match moves to the original
+  deposits, not just feature counts. A missing old bridge can conceal an unrelated new one.
+- **Match the archived plate index, not list order.** An A380 plate-2-only export retains index 2 at position zero.
+  Require one matching metadata entry before assigning object labels, slot masses or debits.
+- **Undo the whole print transform.** The A380 F4 positive leg printed with bed Z along installed X. Subtracting
+  translation alone turned 0.249 mm² of material into an empty wheel-side section. Compare the projected beads
+  against a cut of the independently transformed solid on both sides, including rotated parts.
+- **Read warnings even after a successful slice.** The A380 Run 146d retainer was connected at the end but
+  began at Z 0.32, not 0.20. Check the first real extrusion and every island against its own previous layer.
+  A CAD foot, a stationary prime or stock two layers down cannot support an isolated start.
+- **Check the corners at actual speed.** A380 Run 147 tyre islands had over 59% backing, yet a curved road
+  had none near its end. Measure width overlap along the turn, feed and fan. Conversely the first axle bridge
+  was tagged as an outer wall: identify spans geometrically and check both feet.
+- **Measure the break section, not the drawn neck.** The A380 Run 156 support control deposited at least
+  0.201 mm² through a nominal 0.096 mm² neck. Compare real load-bearing sections on both sides of the break.
+  A post with an air gap cannot launch an unsupported part. Check missing CAD islands separately from floating roads.
+- **Check whether a local speed setting actually acts locally.** On the A380 Run 156 wing plate, changing
+  the tyre's first-layer setting from 25 to 10 mm/s survived reopening but left the same F2701. Changing
+  the tyre footprint also altered the untouched truck. Compare the complete emitted paths, including feed.
+- **Prove that a height range changes its intended roads.** In the A380 wheel trials, Studio needed an
+  explicit layer height in each range and the one-based object order, not the mesh ID. The Classic wall
+  generator survived as range metadata but left the G-code byte-identical. Check the output before tuning it.
+- **Measure every repeated part after slicing.** Two A380 wheelsets in one object had the right mask roles
+  and transforms, but only one got the cut. One object per axle pair with its own masks cut both.
+  Check every tread edge, not a representative wheel or a project setting.
+- **Check the start and the edge, not just projected contact.** A round extrusion end suggested 0.308 mm of
+  axle backing where only 0.005 mm of the starting centreline was supported. Measure the full edge step
+  against the immediately preceding layer. At a planned air gap, touching faces can bond at zero common volume.
+- **Compare layer grids in the assembled pose.** The A380 inverted nose leg and upright wheel had a half-layer
+  mismatch: the two nearest axle seats were 0.060 mm early and 0.060 mm late. Check the split height and
+  the wall around its key before changing the bore. For breakaway supports, follow every layer from bed to
+  head, then check the retained tips on the actual deposits, not a fresh slice with the supports deleted.
+- **Trace a gap in three dimensions.** Eight apparent closed loops per A380 Run 165 wheel pair opened onto
+  the bed. Check both end faces and follow connected empty space through adjacent layers. After bridge sag,
+  count all openings again: the main hub passed its central diameter check while a second hole appeared.
+- **Distinguish a short stroke from a turn.** On the A380 Run 168 replay all 48 exposed tread gaps were at
+  free ends, but 1,511 main-wheel gaps were at inner turns between outer walls. Compare mirrored sections
+  before changing the profile: the opposite nose tyre covered all four gaps at essentially the same CAD width.
+- **Prove support by material and contact.** Two presets with one mapped slot issued no second-tool paths
+  on A380 Run 170. After mapping both slots, the interface backed three starts but ordinary PLA still touched
+  the leg elsewhere. Check each contact, withdrawal and residue, not just the material name or warning count.
+- **A one-layer miss need not be a layer error.** The A380 Run 170 leg and Run 166 axle had matching seat
+  heights, but 0.00053 mm of lateral interference stopped travel 0.120 mm early. Check the first overlapping
+  pair of deposited sections before shifting a seat. Measure the clearance over the whole slab, not its midpoint.
+- **Mesh symmetry does not guarantee toolpath symmetry.** The A380 Run 172 tyres matched under a half-turn,
+  including vertex order. All 28 layers still differed away from their seams. Compare both deposited sides.
+- **Check precision in the frame that owns the surface.** On the A380 Run 175 nose, converting the uncut
+  hull to bed-coordinate float32 alone moved the right cheek by up to 0.00000587 mm. Check the native
+  surface in its local frame and independently verify placement, exported topology and sliced coverage.
+  Check the signed area of every neighbouring triangle, too. In Run 180 a vertex moved less than the
+  allowed distance but crossed the opposite edge of a much thinner triangle and reversed its winding.
+  If four faces still meet at an edge, section the two original solids on both sides. In Run 182 each
+  solid alone had two faces there. Locally they touched only along a line; float32 hid the adjacent gaps.
+- **Re-slice a changed bearing before trusting a rolling prediction.** Clipping the old A380 paths predicted
+  0.19151 mm of rise. The Run 177 slice widened the seat and gave 0.20346–0.20355 mm with the same axle.
+  Re-seat at every angle using the new paths; a good contact patch at rest can hide the error.
 
+- **Back a floating start with a feature the nozzle can draw.** A Ø0.5 pin under the A380 spinner deposited intermittently
+  and created new isolated starts. A Ø0.8 snip-off pin from the bed printed continuously. Tree supports did not reach the
+  spinner tips or the canoe tail (12 starts remained), and they would have marked the visible wing. A local ramp or pin is cheaper.
+- **Put hidden backing in a colour already printing on those layers.** In charcoal, the A380 engine core backing cost 26 extra
+  colour changes and 10.6 g of purge; in alloy, 15 changes and 4.2 g. In the white nacelle colour it cost nothing and saved 0.9 g.
 ## Gates
 - **Check the printed opening, not just the pin diameter.** In the 747 c23 snap fork, the slicer left a 0.821 mm
   opening for a 0.785 mm axle. Project the actual bearing layers together and sweep the axle through the mouth.
@@ -44,20 +143,138 @@ model, the candidate and the evidence.
 - A rib or spoke gate that samples prescribed points passes on a filled annulus. Add separation and gap checks (747 c20 RB-sep).
 - Wire gates to the live inputs (the current skin and current stations), not to copied constants (747 c20, NO/NS gates).
 - Every gate needs a negative control that fails. Prove "no geometry change" with per-STL SHA-256 after gate- or doc-only fixes.
+- **Check imported poses against independent coordinates.** An unevaluated Blender scene put the stowed A380
+  nose wheel 13.572 mm too low. Use the installation matrices and reopen against original part vertices.
+  A comparison to the same cached transform used for placement can miss the entire error.
+- **Separate the bearing poses.** Measure clearance concentric, seat under load for the table roll, then hang under gravity for the extended
+  display. A faceted A380 journal passed static balance but lifted the axle 0.577 mm; the round one varied by 0.059 mm.
+  Do not make a free wheel resist its own spin statically. Check journal pressure, local contact stress and shaft bending separately.
+- **Check the actual swept skin.** A380 C67 found a point crossed in transit but outside the panel when stowed. Removing the obstruction
+  would leave a hole. Endpoint sections alone cannot prove the doors close or the mechanism travels.
+- **Replay old loads to check the solver, not the new part.** The A380 archived reactions included a retired 95° body-truck command.
+  Regenerate from the installed contacts, stops and mass. Check the configuration list and all load families, not a fixed vertex count.
+  Use the same limits for support checks. On Run 178 a fork hit a web at 80° but cleared it by at least 0.399 mm
+  throughout the current travel including stop reserve. The wheel clearance still failed independently.
+- **Check linkage stock against the uncut airframe.** In A380 Run 102b, a whole 6.47 mm³ shaft was outside the aircraft
+  during retraction despite the registered wheel poses. A larger pocket cannot hide exposed mechanism.
+- **Sweep independent controls independently, with bearing play.** The A380's synchronized wing/body path showed
+  3.158 mm where staged operation left 0.024 mm. In Run 111 two permitted journal shifts consumed 0.275 mm of clearance.
+  In Run 113 even 0.001 mm of drawer travel defeated a centred pass. Use real guides to bound motion.
+- **A level truck does not mean a level axle.** On the A380, the same translations left 0.842 mm with straight
+  shafts and 0.114 mm with reachable inclination. Bound spin, lean and shift together using the closed length of
+  the journal, not the widest isolated stop. A low clearance bound alone is not a collision witness.
+- **Test radial fit, side clearance and thrust separately.** A380 Run 139 cleared the bore but left a 0.368 mm
+  eye and too little thrust area. Check pressure on deposited stock at first contact, not the nominal annulus.
+  A fork outside the thrust band can still hit a rotating tyre at the end of axial travel.
+- **Check the remote end of a short guide.** On the A380 nose drawer a 0.002 mm pin movement lost clearance at
+  the panel. Opposing cheeks can restrain side play without restraining pitch or in-plane drift.
+- **Use local roof height and independent hands.** A380 Run 148 cleared one roof column but missed the
+  next by 0.030 mm. Run 147c gave 552 collisions in 6,084 left/right combinations. Check the real pivot
+  and the first physical stop, not the contact patch obtained by forcing a truck to its target angle.
+- **Separate a mounting joint from a running surface.** In A380 Run 150, 0.184 mm³ was shared fixed stock,
+  while a real 0.226 mm³ strike involved moving skin. Measure free and seated spring reach against the
+  working face alone throughout the turn. Opposed normals do not prove contact or a closing force.
+- **Locate the shaft from its journals.** The A380 Run 156 nose shaft was 0.030 mm above the tread centre.
+  Turning about the tyre instead moved a bed tangency by 4.18° and overstated the allowable support stub by
+  0.030 mm. Check the shaft section in both free and loaded poses before measuring rolling or support clearance.
+- **Check for inherited holes.** The A380 Run 10.12a retained the old skin but also the old bay cut through
+  the upper nose. Compare each cheek with the uncut hull, then test line of sight in the packed toolpaths.
+  A pin inside the bay can block a ray without restoring the skin.
+- **Follow the same sheet through both poses.** Trimming the A380 Run 96 door for the table would recess
+  at least 7.99 mm² of stowed belly. Check the lowest non-rolling part as well as all tyres.
+- **Separate slot travel from table rise.** At each angle subtract seated axle displacement from tread
+  support height, then take the range. A380 Run 174 needed 0.117 mm of stroke but lifted the nose 0.240 mm.
+- **Extend a sweep tool past an open boundary.** The A380 Run 175 wheel clearance stopped just inside
+  the clipping box, leaving a sealed cavity and zero clearance at 117.25° despite less than 0.000000001 mm³
+  of overlap. Count local void shells and check minimum distance as well as volume.
+- **Check both sides of the aircraft envelope.** The A380 C2 wing crank reached 5.719 mm above the
+  wing root when deployed. An upward ray alone missed the stowed jaw 5.681 mm below the belly.
+  Test against the intact outer skin, then check travel in the cut bay. A ray that misses both cheeks
+  where the uncut nose had two hits is a hole, even when the backface count is zero.
 
+- **Compare re-slices by deposits, not moves or bead counts.** Bambu re-plans moves and re-splits identical paths when a
+  project is reopened. Gate the delivered G-code, then require equal time and grams and the same per-layer deposits. An area
+  cap alone does not scale with bead length: an 11 µm shift along 20 mm of A380 shell gave 0.25 mm². Accept a layer within
+  0.01 mm² or within 0.02 mm two-way Hausdorff per feature with equal lengths. A deleted bead or a support moved 0.2 mm must still fail.
+- **A control that cannot act is N/A, not a pass.** Moving a support bead on a plate without supports moves nothing. Record it as
+  N/A and keep the controls that do apply.
 ## Rendering
 - Blender Workbench shadows paint streaks that look like surface defects. Render with `show_shadows=False` and prove the cause with a probe
   before changing geometry (747 c20).
 - Match the owner's camera when answering a screenshot, and show the before and after from that angle.
+- **Read the physical mesh, not just its display normals.** A380 C2 Run 1 smoothed the highlights
+  while all 27 print meshes retained their original hashes and the crown still turned 11.2° at X16.
+  Measure the flat mesh between stations and check the corresponding outer wall in the slice.
 
 ## Stand
 - Use one leg, white, a large thin base and a slim curved swan-neck. Hold the model by a keyed belly peg in a takeoff-climb pitch. It must not
   hide the aircraft head-on (747 c19/c20).
 - Check the CG offset over the base, the tipping angle, peg clearance per side, and lift-off along the peg axis. Stand mass ≤ 18 g for a 200 mm model.
 - Cradles that wrap the fuselage hide the shape. A pole into the body is acceptable when it is keyed and hidden at the belly.
+- The A380 partial kit consumed 177.09 g but only 51.43 g was airframe. Exclude stand, purge and supports from gear loads. Include the stand
+  in display balance and test every base edge with the actual installed XYZ mass distribution in each gear state.
+- **Repeatability is not support.** The A380's identical stand slices repeated a completely unsupported shell at Z 10.04. Run 46
+  fixed the lip, but even 100% infill left unsupported gap fill. Measure backing along the whole bead, not just at its midpoint.
+  At 100% aligned infill, changing only the small-area promotion threshold from 15 mm² to zero removed eight unsupported
+  moves in the neck. Check the emitted features and the printed pad tops; the slicer dropped the tips of the sloping lands.
+- **Check two balances.** The partial A380 with the flat peg would tip at 50.22° as a rigid unit, yet the aircraft alone
+  could not balance on the peg. Verify the aircraft-only load on simultaneous deposited contacts before using the combined CG.
+  A clearance-fit shank cannot supply opposing forces until it rocks far enough to touch both sides. Use the actual wall heights,
+  not the full peg length; exclude seam risers, shoulders and gapped faces. Then check gravity return against friction.
+- **Charge each installed part once.** The A380 Run 72 inspection host included wing roots but cropped the fin. Replacing whole
+  fuselage halves with it corrupts both mass and moments. Debit deposited paths only inside the cuts, exclude sacrificial posts
+  and shared bond stock, then move the same mass between poses. Transform uncertain positions into the display frame before
+  bounding them: a low forward part of the aircraft can sit above the CG when the nose is up.
+- **Test diagonal travel on the deposited pair.** A380 Run 85 cleared the axial checks at one height but offered at most
+  0.269 mm across opposite diagonals, short of 2 × 0.15 mm even after recentering. Include the stair steps of a sideways
+  socket and short positive extrusion moves. For fit, check extrusion quantization before treating a tiny move as a bulge.
+- **Identify the first obstruction.** Run 95 had 0.170 mm travel but hit the thin entry lip before the working flats.
+  Measure the local underside, wall courses and entry rounding. Never credit the lip or union all heights as a contact plane.
+- **Check the bearing surface as well as the layer beneath.** Run 127d backed every road, yet a section
+  across the opposed wall strands exposed a 0.47 mm void. Measure the uninterrupted loaded edge and the
+  transverse material behind it. Recompute first contact with the entire stand, not just the peg.
+- **Use one rigid pose and one height frame.** Intersect free positions across all peg heights at the same axial shift.
+  A380 Run 110d then had only 0.285 mm opposite travel. Compare seated CG to seated roof: subtracting the Run 73
+  lowering twice understates height by 0.084 mm.
+- **Separate insertion from loaded travel.** An entry chamfer can guide a peg without being a bearing. A380 Run 139
+  printed both rear lands but left less than 0.011 mm against thin skin at full lateral travel, even after allowing
+  recentering. Bound the lip from connected wall courses, then check all seated positions and the actual rock.
+- **Load the tips unevenly.** In the A380 Run 150 stand trial a single high tip twisted the shank. The straight
+  face was short by at least 0.02289 mm at level. Measure the available lever at the actual stop, without
+  borrowing the rounded corner, centre seam or friction.
 
 ## Process
+- **Preserve the working feature inputs, not just the source surface.** A380 C11 run 2 cleaned up the chin but used the
+  generic brow instead of H7's fitted panes. That narrowed the land between panes by 0.100 mm and moved the crown
+  0.196 mm against 0.150 mm allowed. Compare the actual cutter inputs and matched views before tuning the loft again.
 - Four model families review independently. The lead's ruling binds, and the challenger and the shape critic must attack it.
 - When a gate cannot pass, find the root cause by probing and rule a buildable fix. Never hold the old shape silently.
 - Use a fresh output folder per run. Never publish from a stale export.
 - Answer each owner remark with an image from the owner's angle and a measured number.
+- A trial pivot box or door reservation is not an aircraft dimension. When a layout fails, preserve the source datums and functional gates,
+  but let the designer change hidden geometry. Carry a result forward only while the affected parts, mating parts and poses still match.
+- **Lock the physical seam, not a nearby sampled ray.** In A380 H7 the actual seam vertices sat near Y=0.000023 mm while the transverse chart sampled Y=0.0001 mm. Treat the seam vertices as the invariant, keep the sampled ray in the measured rows, and replay the infeasibility certificate with exact arithmetic before making a global claim.
+- **Scope an infeasibility certificate to its net, windows, stock and gates.** An exact separating dual proves the tested linearised problem is infeasible; it does not prove every possible redesign is impossible. Do not turn phase-specific primal vectors into a shared deformation field.
+- **A lip gauge pass is not a closed section.** In A380 H8, a Z13 gauge-only profile met its local rate target but missed the frozen tip by 0.627 mm and 33.2°. Check both endpoint position and heading, finite stock, wall thickness and C1 taper; a target-only curve is not an installable blend.
+- **Bound short transitions by total heading change.** Before fitting a spline, compare the section's required tangent rotation with the available free length and rate cap. The A380 H8 forward lip needed at least 13.2°/mm in about 3.08 mm against a 4°/mm gate, so no profile in that stock could pass.
+- **Check a cap against the measured envelope before ruling it.** The A380 R1 cap put the nose-door hinge at |y| ≤ 2.40, but the
+  wheel envelope needed ≥ 2.97, so no build could pass. Once the ordered fallbacks are exhausted, apply the pre-ruled fallback and
+  disclose it rather than opening another design loop.
+- **The conductor keeps work moving.** Use a watchdog table (owner, objective, output folder, first-file and done deadlines, last
+  output time, misses) checked every 10 minutes. Give each owner one status line. Time-box rulings to about 10 minutes and builders
+  to a first file in 15 minutes. Nudge on the first miss and take the scope over on the second. While waiting, pre-run the downstream
+  integration (the A380 kit-06a found two gate-logic bugs before the final run), and take small scopes directly instead of handing them off.
+- **A stall can be the machine, not the agent.** In the A380 R5e, a builder sat in disk-wait at load 100+ because the internal disk
+  had 132 MB free. Bambu Studio CLI leaves its unpacked projects in `$TMPDIR/bamboo_model` (6.3 GB over three days of slicing), and
+  old session run folders added 4.6 GB. Check free space on every watchdog pass, delete dead-PID `bamboo_model` folders, and keep
+  scratch on the external drive.
+- **Survey every well from below before the release gate.** The A380's kit-06 passed every per-unit gate but failed the challenger's
+  upward-ray survey: 0.28–0.35 mm wing-door seams, a Ø1.93 mm hole aft of the nose bay (the strut's fold slot) and 0.55–0.77 mm nose
+  seams. Run the all-wells survey in the builder's gates, with seam and non-seam caps ruled up front.
+- **Drive island removal from the slicer, not from hand probes.** Hand-placed cut boxes missed the A380 nose fill wedge twice: the probe
+  window was clipped, and a variant created a new island. Read every isolated start from the G-code, cut a full-depth column over each,
+  and re-slice. A ridge needs one cut along its length; columns only march along it.
+- **Give every cap a numeric resolution.** Two release rejections were nanometre ties at designed clearances (Ø0.15000590 against
+  0.150). Compare caps at 0.001 mm; the negative controls still have to fail by a wide margin.
+- **Re-slice only what changed.** `c3_kit.py` takes an earlier kit and carries forward any project whose part bytes, slots and settings
+  are identical. The A380's final gear fix re-sliced one small project in minutes and kept the verified airframe SHA.

@@ -1,0 +1,1710 @@
+{
+  "scope": "Two P2S projects (airframe settings; gear settings); physical print not performed.",
+  "projects": {
+    "AirbusA380-P2S": {
+      "project": [
+        "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/kit-06/AirbusA380-P2S/reopened.3mf",
+        "574417193a2c027513245a464bf475baff71642dd449fc8ea47a5a1463e58d57"
+      ],
+      "fixpoint": [
+        "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/kit-06/AirbusA380-P2S/fixpoint.3mf",
+        "e7ef32c4574f7058f6ca202fd53c13ad79b0e8d7c2ed6ae9d0b430b646552a6b"
+      ],
+      "plates": [
+        1,
+        2,
+        3,
+        6,
+        7
+      ],
+      "rows": {
+        "1": {
+          "time": "9h 48m 22s",
+          "seconds": 35302,
+          "grams": 137.61,
+          "transitions": 192,
+          "gcode_sha256": "ddac72b90753be7009e76fdcb7d2183f9ebc577cac07c9289e8c9281e6d221e2",
+          "spool_grams": [
+            92.64,
+            9.29,
+            15.36,
+            20.32
+          ],
+          "T65535": [
+            [
+              981209,
+              "after object printing; pull back filament to AMS; M620/M621 S65535"
+            ]
+          ],
+          "objects": {
+            "462": "Fuselage"
+          },
+          "flush_intervals": 193,
+          "first_explicit_select": [
+            3
+          ],
+          "firmware_flush_E_mm": 27285.329100000075,
+          "flush_grams": 82.69242351133958,
+          "flush_g_by_destination_slot": {
+            "3": 10.965973533601014,
+            "1": 52.84084565386644,
+            "2": 6.676228137135897,
+            "4": 12.209376186735936
+          },
+          "spool_map": {
+            "1": 92.64,
+            "2": 9.29,
+            "3": 15.36,
+            "4": 20.32
+          }
+        },
+        "2": {
+          "time": "1h 45m 15s",
+          "seconds": 6315,
+          "grams": 16.01,
+          "transitions": 0,
+          "gcode_sha256": "8b2284a81585e8aa65538f250ba34ca01c038652508a6db0457a990d4b0fb7a0",
+          "spool_grams": [
+            16.01
+          ],
+          "T65535": [
+            [
+              537097,
+              "after object printing; pull back filament to AMS; M620/M621 S65535"
+            ]
+          ],
+          "objects": {
+            "463": "Forward-spar",
+            "464": "Aft-spar",
+            "465": "Tail-spar",
+            "466": "Wing-L",
+            "467": "Stabilizer-L",
+            "468": "Wing-R",
+            "469": "Stabilizer-R"
+          },
+          "flush_intervals": 0,
+          "first_explicit_select": [],
+          "firmware_flush_E_mm": 0.0,
+          "flush_grams": 0.0,
+          "flush_g_by_destination_slot": {},
+          "spool_map": {
+            "3": 16.01
+          }
+        },
+        "3": {
+          "time": "3h 58m 47s",
+          "seconds": 14327,
+          "grams": 54.27,
+          "transitions": 114,
+          "gcode_sha256": "37f674af2cb2c684eca3b41076f11a8830740a3b677fe0daa6870f0b8bb598e3",
+          "spool_grams": [
+            34.86,
+            3.43,
+            15.98
+          ],
+          "T65535": [
+            [
+              286953,
+              "after object printing; pull back filament to AMS; M620/M621 S65535"
+            ]
+          ],
+          "objects": {
+            "470": "GP7270-InL",
+            "471": "GP7270-OutL",
+            "472": "GP7270-InR",
+            "473": "GP7270-OutR"
+          },
+          "flush_intervals": 115,
+          "first_explicit_select": [
+            1
+          ],
+          "firmware_flush_E_mm": 13113.210300000004,
+          "flush_grams": 39.741618499329654,
+          "flush_g_by_destination_slot": {
+            "1": 25.83877494206563,
+            "3": 11.467262081493823,
+            "2": 2.435581475770164
+          },
+          "spool_map": {
+            "1": 34.86,
+            "2": 3.43,
+            "3": 15.98
+          }
+        },
+        "6": {
+          "time": "12m 6s",
+          "seconds": 726,
+          "grams": 0.29,
+          "transitions": 0,
+          "gcode_sha256": "403031a5a1d6907004e18e3bc6dc788228c0e4ffad139b0b12f17d9ea38ef304",
+          "spool_grams": [
+            0.29
+          ],
+          "T65535": [
+            [
+              34930,
+              "after object printing; pull back filament to AMS; M620/M621 S65535"
+            ]
+          ],
+          "objects": {
+            "474": "N1",
+            "475": "WL1",
+            "476": "WL2",
+            "477": "WR1",
+            "478": "WR2",
+            "479": "BL1",
+            "480": "BL2",
+            "481": "BL3",
+            "482": "BR1",
+            "483": "BR2",
+            "484": "BR3"
+          },
+          "flush_intervals": 0,
+          "first_explicit_select": [],
+          "firmware_flush_E_mm": 0.0,
+          "flush_grams": 0.0,
+          "flush_g_by_destination_slot": {},
+          "spool_map": {
+            "2": 0.29
+          }
+        },
+        "7": {
+          "time": "46m 17s",
+          "seconds": 2777,
+          "grams": 12.28,
+          "transitions": 0,
+          "gcode_sha256": "f88830ba864e2c62f8c41e98e9e1a8eed6ee5d9f3eafc1ab8ce215329c4186c9",
+          "spool_grams": [
+            12.28
+          ],
+          "T65535": [
+            [
+              81751,
+              "after object printing; pull back filament to AMS; M620/M621 S65535"
+            ]
+          ],
+          "objects": {
+            "485": "Stand"
+          },
+          "flush_intervals": 0,
+          "first_explicit_select": [],
+          "firmware_flush_E_mm": 0.0,
+          "flush_grams": 0.0,
+          "flush_g_by_destination_slot": {},
+          "spool_map": {
+            "1": 12.28
+          }
+        }
+      },
+      "reopen_identical": false,
+      "gates": {
+        "1": {
+          "verified_moves": 790428,
+          "kit_moves": 790428,
+          "identical_moves": 748870,
+          "y_shift_mm": -2.495,
+          "verified": [
+            35303,
+            137.61
+          ],
+          "kit": [
+            35302,
+            137.61
+          ],
+          "pass": true
+        },
+        "2": {
+          "isolated": [],
+          "components": {
+            "Forward-spar": 1,
+            "Aft-spar": 1,
+            "Tail-spar": 1,
+            "Wing-L": 1,
+            "Stabilizer-L": 1,
+            "Wing-R": 1,
+            "Stabilizer-R": 1
+          },
+          "support_contact": [],
+          "layers": 813,
+          "pass": true
+        },
+        "3": {
+          "isolated": [],
+          "components": {
+            "GP7270-InL": 1,
+            "GP7270-OutL": 1,
+            "GP7270-InR": 1,
+            "GP7270-OutR": 1
+          },
+          "support_contact": [],
+          "layers": 189,
+          "pass": true
+        },
+        "6": {
+          "verified_moves": 23829,
+          "kit_moves": 23830,
+          "identical_moves": 679,
+          "y_shift_mm": -9.041,
+          "verified": [
+            727,
+            0.29
+          ],
+          "kit": [
+            726,
+            0.29
+          ],
+          "pass": true
+        },
+        "7": {
+          "verified_moves": 64226,
+          "kit_moves": 64226,
+          "identical_moves": 63758,
+          "y_shift_mm": 0.001,
+          "verified": [
+            2777,
+            12.28
+          ],
+          "kit": [
+            2777,
+            12.28
+          ],
+          "pass": true
+        }
+      },
+      "reproducibility": {
+        "1": {
+          "cost_identical": true,
+          "moves_identical": false,
+          "deposits": {
+            "same_layers": true,
+            "max_symdiff_mm2": 0.00544240759941273,
+            "worst_layer": 106,
+            "max_feature_length_diff_mm": 0.002664725873174234,
+            "max_shift_mm": 0.0,
+            "max_break_offset_mm": 0.0,
+            "failed_layers": [],
+            "pass_": true
+          },
+          "controls": {
+            "deleted_bead": {
+              "same_layers": true,
+              "max_symdiff_mm2": 16.164564783899195,
+              "worst_layer": 1,
+              "max_feature_length_diff_mm": 35.0,
+              "max_shift_mm": 0.5,
+              "max_break_offset_mm": 0.0,
+              "failed_layers": [
+                1
+              ],
+              "pass_": false
+            },
+            "moved_support_02": {
+              "same_layers": true,
+              "max_symdiff_mm2": 5.613340632403828,
+              "worst_layer": 1,
+              "max_feature_length_diff_mm": 0.0,
+              "max_shift_mm": 0.19999999999998863,
+              "max_break_offset_mm": 0.19999999999998863,
+              "failed_layers": [
+                1
+              ],
+              "pass_": false
+            }
+          },
+          "fixpoint_gate": {
+            "isolated": 0,
+            "components": {
+              "Fuselage": 1
+            },
+            "support_contact": [],
+            "same_as_delivered": true
+          },
+          "pass": true
+        },
+        "2": {
+          "cost_identical": true,
+          "moves_identical": true,
+          "deposits": {
+            "same_layers": true,
+            "max_symdiff_mm2": 0.0,
+            "worst_layer": 0,
+            "max_feature_length_diff_mm": 0.0,
+            "max_shift_mm": 0.0,
+            "max_break_offset_mm": 0.0,
+            "failed_layers": [],
+            "pass_": true
+          },
+          "controls": {
+            "deleted_bead": {
+              "same_layers": true,
+              "max_symdiff_mm2": 1.4653320636277238,
+              "worst_layer": 1,
+              "max_feature_length_diff_mm": 4.12048019046324,
+              "max_shift_mm": 1.5241157812347623,
+              "max_break_offset_mm": 0.0,
+              "failed_layers": [
+                1
+              ],
+              "pass_": false
+            },
+            "moved_support_02": "N/A: no support beads"
+          },
+          "pass": true
+        },
+        "3": {
+          "cost_identical": true,
+          "moves_identical": true,
+          "deposits": {
+            "same_layers": true,
+            "max_symdiff_mm2": 0.0,
+            "worst_layer": 0,
+            "max_feature_length_diff_mm": 0.0,
+            "max_shift_mm": 0.0,
+            "max_break_offset_mm": 0.0,
+            "failed_layers": [],
+            "pass_": true
+          },
+          "controls": {
+            "deleted_bead": {
+              "same_layers": true,
+              "max_symdiff_mm2": 17.278479246305995,
+              "worst_layer": 1,
+              "max_feature_length_diff_mm": 35.0,
+              "max_shift_mm": 0.75,
+              "max_break_offset_mm": 0.0,
+              "failed_layers": [
+                1
+              ],
+              "pass_": false
+            },
+            "moved_support_02": "N/A: no support beads"
+          },
+          "pass": true
+        },
+        "6": {
+          "cost_identical": true,
+          "moves_identical": true,
+          "deposits": {
+            "same_layers": true,
+            "max_symdiff_mm2": 0.0,
+            "worst_layer": 0,
+            "max_feature_length_diff_mm": 0.0,
+            "max_shift_mm": 0.0,
+            "max_break_offset_mm": 0.0,
+            "failed_layers": [],
+            "pass_": true
+          },
+          "controls": {
+            "deleted_bead": {
+              "same_layers": true,
+              "max_symdiff_mm2": 0.008014793092995057,
+              "worst_layer": 1,
+              "max_feature_length_diff_mm": 0.2802034974799632,
+              "max_shift_mm": 0.0,
+              "max_break_offset_mm": 0.0,
+              "failed_layers": [],
+              "pass_": false
+            },
+            "moved_support_02": "N/A: no support beads"
+          },
+          "pass": true
+        },
+        "7": {
+          "cost_identical": true,
+          "moves_identical": true,
+          "deposits": {
+            "same_layers": true,
+            "max_symdiff_mm2": 0.0,
+            "worst_layer": 0,
+            "max_feature_length_diff_mm": 0.0,
+            "max_shift_mm": 0.0,
+            "max_break_offset_mm": 0.0,
+            "failed_layers": [],
+            "pass_": true
+          },
+          "controls": {
+            "deleted_bead": {
+              "same_layers": true,
+              "max_symdiff_mm2": 0.13003626568151963,
+              "worst_layer": 1,
+              "max_feature_length_diff_mm": 0.6850905049699527,
+              "max_shift_mm": 0.342545252484962,
+              "max_break_offset_mm": 0.0,
+              "failed_layers": [
+                1
+              ],
+              "pass_": false
+            },
+            "moved_support_02": "N/A: no support beads"
+          },
+          "pass": true
+        }
+      },
+      "placed": {
+        "Fuselage": [
+          28.0,
+          120.0,
+          -4.5511956214904785
+        ],
+        "Forward-spar": [
+          307.2,
+          0.0,
+          0.0
+        ],
+        "Aft-spar": [
+          307.2,
+          0.0,
+          0.0
+        ],
+        "Tail-spar": [
+          307.2,
+          0.0,
+          0.0
+        ],
+        "Wing-L": [
+          195.2,
+          168.0,
+          0.0
+        ],
+        "Stabilizer-L": [
+          307.2,
+          0.0,
+          0.0
+        ],
+        "Wing-R": [
+          307.2,
+          0.0,
+          0.0
+        ],
+        "Stabilizer-R": [
+          307.2,
+          0.0,
+          0.0
+        ],
+        "GP7270-InL": [
+          614.4,
+          0.0,
+          0.0
+        ],
+        "GP7270-OutL": [
+          614.4,
+          0.0,
+          0.0
+        ],
+        "GP7270-InR": [
+          614.4,
+          0.0,
+          0.0
+        ],
+        "GP7270-OutR": [
+          614.4,
+          0.0,
+          0.0
+        ],
+        "N1": [
+          0.0,
+          -307.2,
+          0.0
+        ],
+        "WL1": [
+          0.0,
+          -307.2,
+          0.0
+        ],
+        "WL2": [
+          0.0,
+          -307.2,
+          0.0
+        ],
+        "WR1": [
+          0.0,
+          -307.2,
+          0.0
+        ],
+        "WR2": [
+          0.0,
+          -307.2,
+          0.0
+        ],
+        "BL1": [
+          0.0,
+          -307.2,
+          0.0
+        ],
+        "BL2": [
+          0.0,
+          -307.2,
+          0.0
+        ],
+        "BL3": [
+          0.0,
+          -307.2,
+          0.0
+        ],
+        "BR1": [
+          0.0,
+          -307.2,
+          0.0
+        ],
+        "BR2": [
+          0.0,
+          -307.2,
+          0.0
+        ],
+        "BR3": [
+          0.0,
+          -307.2,
+          0.0
+        ],
+        "Stand": [
+          307.2,
+          -307.2,
+          0.0
+        ]
+      },
+      "process": {},
+      "objects": [
+        {
+          "name": "Fuselage",
+          "plate": 1,
+          "mirror": false,
+          "files": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/kit-06/Fuselage-1.stl",
+              1
+            ],
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/kit-06/Fuselage-2.stl",
+              2
+            ],
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/kit-06/Fuselage-3.stl",
+              3
+            ],
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/kit-06/Fuselage-4.stl",
+              4
+            ]
+          ],
+          "sources": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/fair-07b/body-plate/Fuselage-1.stl",
+              "cd932f5b9d4892d73e1efbf39e4a034eb87af46a14c3c4d03cdf5307d8ab9540"
+            ],
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/fair-07b/body-plate/Fuselage-2.stl",
+              "bf478bfaf3077863ec9593e56931d751b812b97630117aacab132c1a79a1400f"
+            ],
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/fair-07b/body-plate/Fuselage-3.stl",
+              "7629b0091ab606951b4f6cee6343dbebf31173fef4765c87abc2dd7953a47ba8"
+            ],
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/fair-07b/body-plate/Fuselage-4.stl",
+              "ba8b07a5a5ca3cf064493652e77cbb41e240066354228623d980a0d158ed092c"
+            ]
+          ]
+        },
+        {
+          "name": "Forward-spar",
+          "plate": 2,
+          "mirror": false,
+          "files": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/kit-06/Forward-spar-3.stl",
+              3
+            ]
+          ],
+          "sources": [
+            [
+              "/Users/stanvasilyev/.copilot/session-state/12735012-4491-402b-80f4-5fe130e0a430/files/A380-c2-build/run2g-topology1/slice/airframe/Forward-spar-3.stl",
+              "24a920d10c1abc9c4e8b6197990a964f2075c110f239c9e2ca31c6f29e766b37"
+            ]
+          ]
+        },
+        {
+          "name": "Aft-spar",
+          "plate": 2,
+          "mirror": false,
+          "files": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/kit-06/Aft-spar-3.stl",
+              3
+            ]
+          ],
+          "sources": [
+            [
+              "/Users/stanvasilyev/.copilot/session-state/12735012-4491-402b-80f4-5fe130e0a430/files/A380-c2-build/run2g-topology1/slice/airframe/Aft-spar-3.stl",
+              "28e53591e26b94f2822041c5d6076cef27d9dd98718c5901c39bea4986cad953"
+            ]
+          ]
+        },
+        {
+          "name": "Tail-spar",
+          "plate": 2,
+          "mirror": false,
+          "files": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/kit-06/Tail-spar-3.stl",
+              3
+            ]
+          ],
+          "sources": [
+            [
+              "/Users/stanvasilyev/.copilot/session-state/12735012-4491-402b-80f4-5fe130e0a430/files/A380-c2-build/run2g-topology1/slice/airframe/Tail-spar-3.stl",
+              "5610a2f0ff85d6eaf6ff9709fad10a2620d108414eb8cdcec2cbef5b25d3f41d"
+            ]
+          ]
+        },
+        {
+          "name": "Wing-L",
+          "plate": 2,
+          "mirror": true,
+          "files": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/kit-06/Wing-L-3.stl",
+              3
+            ]
+          ],
+          "sources": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/sg01-wing/run8/parts/Wing-R-3-sg01.stl",
+              "cac21a881dc9200877a36b149c77a89464c3973c7ac32533274e6647e5062ea3"
+            ]
+          ]
+        },
+        {
+          "name": "Stabilizer-L",
+          "plate": 2,
+          "mirror": false,
+          "files": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/kit-06/Stabilizer-L-3.stl",
+              3
+            ]
+          ],
+          "sources": [
+            [
+              "/Users/stanvasilyev/.copilot/session-state/12735012-4491-402b-80f4-5fe130e0a430/files/A380-c2-build/run2g-topology1/slice/airframe/Stabilizer-L-3.stl",
+              "c7173cbaef07d720e3c7f9d867dc66b7969ecc078d707fcbcf9411a6738ab476"
+            ]
+          ]
+        },
+        {
+          "name": "Wing-R",
+          "plate": 2,
+          "mirror": false,
+          "files": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/kit-06/Wing-R-3.stl",
+              3
+            ]
+          ],
+          "sources": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/sg01-wing/run8/parts/Wing-R-3-sg01.stl",
+              "cac21a881dc9200877a36b149c77a89464c3973c7ac32533274e6647e5062ea3"
+            ]
+          ]
+        },
+        {
+          "name": "Stabilizer-R",
+          "plate": 2,
+          "mirror": false,
+          "files": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/kit-06/Stabilizer-R-3.stl",
+              3
+            ]
+          ],
+          "sources": [
+            [
+              "/Users/stanvasilyev/.copilot/session-state/12735012-4491-402b-80f4-5fe130e0a430/files/A380-c2-build/run2g-topology1/slice/airframe/Stabilizer-R-3.stl",
+              "95803ad9cb4f31367255d0358c87e42a7b0c20f9ed244581ef144c56f31d12bf"
+            ]
+          ]
+        },
+        {
+          "name": "GP7270-InL",
+          "plate": 3,
+          "mirror": false,
+          "files": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/kit-06/GP7270-InL-1.stl",
+              1
+            ],
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/kit-06/GP7270-InL-2.stl",
+              2
+            ],
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/kit-06/GP7270-InL-3.stl",
+              3
+            ]
+          ],
+          "sources": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/engines-10/GP7270-InL-1.stl",
+              "4a8cd4d6e4f7c85400e83aee812fe50a9527162cbb6d42355c6289992019dd84"
+            ],
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/engines-10/GP7270-InL-2.stl",
+              "a393be6da166adbc5961ebfd1dde8dc2f1a1b40edf569b535fa16d7cc4cd6193"
+            ],
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/engines-10/GP7270-InL-3.stl",
+              "6927c75092a3de575ae39ddfa12ee50cead1ce4155bee68c61f92e84924f3a16"
+            ]
+          ]
+        },
+        {
+          "name": "GP7270-OutL",
+          "plate": 3,
+          "mirror": false,
+          "files": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/kit-06/GP7270-OutL-1.stl",
+              1
+            ],
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/kit-06/GP7270-OutL-2.stl",
+              2
+            ],
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/kit-06/GP7270-OutL-3.stl",
+              3
+            ]
+          ],
+          "sources": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/engines-10/GP7270-OutL-1.stl",
+              "b4af38505a063c824c9095b542a6d6952c30c51df6ccd11865a07a529e5fd555"
+            ],
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/engines-10/GP7270-OutL-2.stl",
+              "899652567dced577cbd0ed649d381bbab19fb445214afc27cc8a7747b5ad7976"
+            ],
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/engines-10/GP7270-OutL-3.stl",
+              "2f2cc8e0b235ad7e819430f96813abc29947664a24028c05eaab053ebf3dde8f"
+            ]
+          ]
+        },
+        {
+          "name": "GP7270-InR",
+          "plate": 3,
+          "mirror": false,
+          "files": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/kit-06/GP7270-InR-1.stl",
+              1
+            ],
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/kit-06/GP7270-InR-2.stl",
+              2
+            ],
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/kit-06/GP7270-InR-3.stl",
+              3
+            ]
+          ],
+          "sources": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/engines-10/GP7270-InR-1.stl",
+              "890ddaf9dd3e74a52ad3dc2f8d48ba387b123509f79645ea7025d6d5c07dc22b"
+            ],
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/engines-10/GP7270-InR-2.stl",
+              "d410ce1cb9f3cd05087cf3025de43d78427b8236bb586b5c7e0d959dac681b2c"
+            ],
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/engines-10/GP7270-InR-3.stl",
+              "ae2abb2149f8ea64d8bbb6df8f006131d0bad878cf05cdf387983f7c28c23370"
+            ]
+          ]
+        },
+        {
+          "name": "GP7270-OutR",
+          "plate": 3,
+          "mirror": false,
+          "files": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/kit-06/GP7270-OutR-1.stl",
+              1
+            ],
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/kit-06/GP7270-OutR-2.stl",
+              2
+            ],
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/kit-06/GP7270-OutR-3.stl",
+              3
+            ]
+          ],
+          "sources": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/engines-10/GP7270-OutR-1.stl",
+              "872b7d0fe2e67f1815eefef1219eb5fa7a214244ef6306e92ebfd36f5d80a2aa"
+            ],
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/engines-10/GP7270-OutR-2.stl",
+              "debf378651c3e9fc8cb39e0ccfb4d2fb53d12ac754a9e7c57ceaeedc1e704c8b"
+            ],
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/engines-10/GP7270-OutR-3.stl",
+              "b5e5106822935251d49ad35126885859fea107cd2ff4e97f3eac5a8b4582d837"
+            ]
+          ]
+        },
+        {
+          "name": "N1",
+          "plate": 6,
+          "mirror": false,
+          "files": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/kit-06/N1-2.stl",
+              2
+            ]
+          ],
+          "sources": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/paired-04/N1.stl",
+              "ddad00844271d98243b5e4b54f6eb0cdd2d43ffcd1b95d579cc0cc1304c28a79"
+            ]
+          ]
+        },
+        {
+          "name": "WL1",
+          "plate": 6,
+          "mirror": false,
+          "files": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/kit-06/WL1-2.stl",
+              2
+            ]
+          ],
+          "sources": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/paired-04/WL1.stl",
+              "cd05ded9aac7d25a1845018bc6227b763b1a0d0d3a34afb54f85385e9a918083"
+            ]
+          ]
+        },
+        {
+          "name": "WL2",
+          "plate": 6,
+          "mirror": false,
+          "files": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/kit-06/WL2-2.stl",
+              2
+            ]
+          ],
+          "sources": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/paired-04/WL2.stl",
+              "e5ae0031a1b7556eaa1d8e2d72365316c6d0f6ee51de7b554cff1f75047f309d"
+            ]
+          ]
+        },
+        {
+          "name": "WR1",
+          "plate": 6,
+          "mirror": false,
+          "files": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/kit-06/WR1-2.stl",
+              2
+            ]
+          ],
+          "sources": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/paired-04/WR1.stl",
+              "e003b67cdf2cbff23031654a868214da0f51f326107464065282b515095145c1"
+            ]
+          ]
+        },
+        {
+          "name": "WR2",
+          "plate": 6,
+          "mirror": false,
+          "files": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/kit-06/WR2-2.stl",
+              2
+            ]
+          ],
+          "sources": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/paired-04/WR2.stl",
+              "54a041e38d3d91eb4206e51aabfdd351dd141300995e43f3973441425f69b80d"
+            ]
+          ]
+        },
+        {
+          "name": "BL1",
+          "plate": 6,
+          "mirror": false,
+          "files": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/kit-06/BL1-2.stl",
+              2
+            ]
+          ],
+          "sources": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/paired-04/BL1.stl",
+              "0df050fa36955704e4e78a379c2540c0db912781df27bcd8d1c68de39ca62ee1"
+            ]
+          ]
+        },
+        {
+          "name": "BL2",
+          "plate": 6,
+          "mirror": false,
+          "files": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/kit-06/BL2-2.stl",
+              2
+            ]
+          ],
+          "sources": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/paired-04/BL2.stl",
+              "38adcb810034b56e6ed731ceb3886f4fa02d76e0b419a3f8ca212b86ecfeada4"
+            ]
+          ]
+        },
+        {
+          "name": "BL3",
+          "plate": 6,
+          "mirror": false,
+          "files": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/kit-06/BL3-2.stl",
+              2
+            ]
+          ],
+          "sources": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/paired-04/BL3.stl",
+              "cb764a4b67116a857e1e9eb6d42f38e32a72d91a9b6655fad12412760ef5d609"
+            ]
+          ]
+        },
+        {
+          "name": "BR1",
+          "plate": 6,
+          "mirror": false,
+          "files": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/kit-06/BR1-2.stl",
+              2
+            ]
+          ],
+          "sources": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/paired-04/BR1.stl",
+              "8299c2bc8746c759a144e7b231d24a4a391a042fb69bf681633c92861a372232"
+            ]
+          ]
+        },
+        {
+          "name": "BR2",
+          "plate": 6,
+          "mirror": false,
+          "files": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/kit-06/BR2-2.stl",
+              2
+            ]
+          ],
+          "sources": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/paired-04/BR2.stl",
+              "069981abc9b420bf24932598502ae00fb7eeedb9c1dddc9513081f2910af2d42"
+            ]
+          ]
+        },
+        {
+          "name": "BR3",
+          "plate": 6,
+          "mirror": false,
+          "files": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/kit-06/BR3-2.stl",
+              2
+            ]
+          ],
+          "sources": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/paired-04/BR3.stl",
+              "36a5c9fa33a41e1eb3c9b017a38567c342c7ca87d650ad48d46b8568b95bdbdd"
+            ]
+          ]
+        },
+        {
+          "name": "Stand",
+          "plate": 7,
+          "mirror": false,
+          "files": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/kit-06/Stand-1.stl",
+              1
+            ]
+          ],
+          "sources": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/roof-stand-05/Stand-1.stl",
+              "df9698a2b42399e1c2f299936c4a133d71c8c0bc2936291035849a0be7d6f752"
+            ]
+          ]
+        }
+      ],
+      "pass": true,
+      "reused_from": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/kit-06/AirbusA380-P2S"
+    },
+    "AirbusA380-gear-P2S": {
+      "project": [
+        "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/kit-07g/AirbusA380-gear-P2S/reopened.3mf",
+        "a4a288e0f51b8e7f896535cf667fdf072e8f5660a5d0329b6ee5cbc16151d588"
+      ],
+      "fixpoint": [
+        "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/kit-07g/AirbusA380-gear-P2S/fixpoint.3mf",
+        "3dd4de3441ad26995a841af189fabbb9a75b470f5c4fc589c098c019cf59c8ef"
+      ],
+      "plates": [
+        4,
+        5
+      ],
+      "rows": {
+        "4": {
+          "time": "28m 8s",
+          "seconds": 1688,
+          "grams": 2.3,
+          "transitions": 0,
+          "gcode_sha256": "e4ed57799b3a4357ff1d2395f63f4ac9c1cf668bdd8409b53ffafbcf14e8f7c8",
+          "spool_grams": [
+            2.3
+          ],
+          "T65535": [
+            [
+              114157,
+              "after object printing; pull back filament to AMS; M620/M621 S65535"
+            ]
+          ],
+          "objects": {
+            "229": "N-host",
+            "230": "N-door-R",
+            "231": "N-door-L",
+            "232": "BR-bracket",
+            "233": "BR-door_inboard",
+            "234": "BR-door_outboard",
+            "235": "WR-door",
+            "236": "BL-bracket",
+            "237": "BL-door_inboard",
+            "238": "BL-door_outboard",
+            "239": "WL-door"
+          },
+          "flush_intervals": 0,
+          "first_explicit_select": [],
+          "firmware_flush_E_mm": 0.0,
+          "flush_grams": 0.0,
+          "flush_g_by_destination_slot": {},
+          "spool_map": {
+            "1": 2.3
+          }
+        },
+        "5": {
+          "time": "14m 9s",
+          "seconds": 849,
+          "grams": 0.46,
+          "transitions": 0,
+          "gcode_sha256": "5f5a89b812618adc008cc8840e00c109577d2f427f391f829bf80ed763005d99",
+          "spool_grams": [
+            0.46
+          ],
+          "T65535": [
+            [
+              45938,
+              "after object printing; pull back filament to AMS; M620/M621 S65535"
+            ]
+          ],
+          "objects": {
+            "240": "N-leg",
+            "241": "BR-leg",
+            "242": "WR-leg",
+            "243": "BL-leg",
+            "244": "WL-leg"
+          },
+          "flush_intervals": 0,
+          "first_explicit_select": [],
+          "firmware_flush_E_mm": 0.0,
+          "flush_grams": 0.0,
+          "flush_g_by_destination_slot": {},
+          "spool_map": {
+            "3": 0.46
+          }
+        }
+      },
+      "reopen_identical": false,
+      "gates": {
+        "4": {
+          "isolated": [],
+          "components": {
+            "N-host": 1,
+            "N-door-R": 1,
+            "N-door-L": 1,
+            "BR-bracket": 1,
+            "BR-door_inboard": 1,
+            "BR-door_outboard": 1,
+            "WR-door": 1,
+            "BL-bracket": 1,
+            "BL-door_inboard": 1,
+            "BL-door_outboard": 1,
+            "WL-door": 1
+          },
+          "support_contact": [
+            [
+              15,
+              0.010977242537803019
+            ]
+          ],
+          "layers": 89,
+          "pass": true
+        },
+        "5": {
+          "isolated": [],
+          "components": {
+            "N-leg": 1,
+            "BR-leg": 1,
+            "WR-leg": 1,
+            "BL-leg": 1,
+            "WL-leg": 1
+          },
+          "support_contact": [
+            [
+              25,
+              0.003064424996163581
+            ],
+            [
+              28,
+              4.440801726723861e-05
+            ]
+          ],
+          "layers": 41,
+          "pass": true
+        }
+      },
+      "reproducibility": {
+        "4": {
+          "cost_identical": true,
+          "moves_identical": false,
+          "deposits": {
+            "same_layers": true,
+            "max_symdiff_mm2": 0.0010203550972973459,
+            "worst_layer": 30,
+            "max_feature_length_diff_mm": 0.00031053449916385034,
+            "max_shift_mm": 0.0,
+            "max_break_offset_mm": 0.0,
+            "failed_layers": [],
+            "pass_": true
+          },
+          "controls": {
+            "deleted_bead": {
+              "same_layers": true,
+              "max_symdiff_mm2": 5.010697357482319,
+              "worst_layer": 1,
+              "max_feature_length_diff_mm": 12.314,
+              "max_shift_mm": 1.3390000000000004,
+              "max_break_offset_mm": 0.19734487578855445,
+              "failed_layers": [
+                1
+              ],
+              "pass_": false
+            },
+            "moved_support_02": {
+              "same_layers": true,
+              "max_symdiff_mm2": 0.0865998435842956,
+              "worst_layer": 1,
+              "max_feature_length_diff_mm": 0.0,
+              "max_shift_mm": 0.19999999999998863,
+              "max_break_offset_mm": 0.19999999999998863,
+              "failed_layers": [
+                1
+              ],
+              "pass_": false
+            }
+          },
+          "fixpoint_gate": {
+            "isolated": 0,
+            "components": {
+              "N-host": 1,
+              "N-door-R": 1,
+              "N-door-L": 1,
+              "BR-bracket": 1,
+              "BR-door_inboard": 1,
+              "BR-door_outboard": 1,
+              "WR-door": 1,
+              "BL-bracket": 1,
+              "BL-door_inboard": 1,
+              "BL-door_outboard": 1,
+              "WL-door": 1
+            },
+            "support_contact": [
+              [
+                15,
+                0.010977242537803019
+              ]
+            ],
+            "same_as_delivered": true
+          },
+          "pass": true
+        },
+        "5": {
+          "cost_identical": true,
+          "moves_identical": true,
+          "deposits": {
+            "same_layers": true,
+            "max_symdiff_mm2": 0.0,
+            "worst_layer": 0,
+            "max_feature_length_diff_mm": 0.0,
+            "max_shift_mm": 0.0,
+            "max_break_offset_mm": 0.0,
+            "failed_layers": [],
+            "pass_": true
+          },
+          "controls": {
+            "deleted_bead": {
+              "same_layers": true,
+              "max_symdiff_mm2": 2.637606959525063,
+              "worst_layer": 1,
+              "max_feature_length_diff_mm": 7.070999999999998,
+              "max_shift_mm": 15.238801030824302,
+              "max_break_offset_mm": 15.238801030824302,
+              "failed_layers": [
+                1
+              ],
+              "pass_": false
+            },
+            "moved_support_02": {
+              "same_layers": true,
+              "max_symdiff_mm2": 2.873433772204744,
+              "worst_layer": 1,
+              "max_feature_length_diff_mm": 0.0,
+              "max_shift_mm": 0.20000000000000284,
+              "max_break_offset_mm": 0.13094078311149873,
+              "failed_layers": [
+                1
+              ],
+              "pass_": false
+            }
+          },
+          "pass": true
+        }
+      },
+      "placed": {
+        "N-host": [
+          -85.74445343017578,
+          -110.26000213623047,
+          0.0
+        ],
+        "N-door-R": [
+          -89.96284484863281,
+          -112.76350402832031,
+          0.0
+        ],
+        "N-door-L": [
+          -85.91072082519531,
+          -112.76350402832031,
+          0.0
+        ],
+        "N-leg": [
+          218.90005798339843,
+          -110.27748107910156,
+          0.0
+        ],
+        "BR-bracket": [
+          101.07246398925781,
+          -76.29972839355469,
+          0.0
+        ],
+        "BR-door_inboard": [
+          72.1953125,
+          -105.49344635009766,
+          0.0
+        ],
+        "BR-door_outboard": [
+          82.51029968261719,
+          -106.1038589477539,
+          0.0
+        ],
+        "BR-leg": [
+          245.22320098876952,
+          -71.33439636230469,
+          0.0
+        ],
+        "WR-door": [
+          -43.40966796875,
+          -113.06214141845703,
+          0.0
+        ],
+        "WR-leg": [
+          261.1947052001953,
+          -110.52388000488281,
+          0.0
+        ],
+        "BL-bracket": [
+          112.82679748535156,
+          -152.2997283935547,
+          0.0
+        ],
+        "BL-door_inboard": [
+          47.675323486328125,
+          -121.49343872070312,
+          0.0
+        ],
+        "BL-door_outboard": [
+          57.14030456542969,
+          -122.10385131835938,
+          0.0
+        ],
+        "BL-leg": [
+          264.2696029663086,
+          -147.3343963623047,
+          0.0
+        ],
+        "WL-door": [
+          -61.059661865234375,
+          -113.06214904785156,
+          0.0
+        ],
+        "WL-leg": [
+          275.5694915771484,
+          -110.52388000488281,
+          0.0
+        ]
+      },
+      "process": {
+        "independent_support_layer_height": "0",
+        "support_type": "normal(auto)",
+        "support_style": "snug",
+        "support_on_build_plate_only": "0",
+        "support_remove_small_overhang": "0",
+        "support_threshold_angle": "40",
+        "support_top_z_distance": "0.24",
+        "support_object_xy_distance": "0.22",
+        "support_interface_spacing": "0.2"
+      },
+      "objects": [
+        {
+          "name": "N-host",
+          "plate": 4,
+          "mirror": false,
+          "files": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/kit-07g/N-host-1.stl",
+              1
+            ]
+          ],
+          "sources": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/sg01-nose/doors8-try3g/slice-doors/host.stl",
+              "2941a3aa24c60809357fb18afcc8d309a362ab84dcc0cb162bd101cf0ccc341b"
+            ]
+          ]
+        },
+        {
+          "name": "N-door-R",
+          "plate": 4,
+          "mirror": false,
+          "files": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/kit-07g/N-door-R-1.stl",
+              1
+            ]
+          ],
+          "sources": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/sg01-nose/doors8-try3g/slice-doors/door-stbd.stl",
+              "8dbb63fd049675d800a958bc47f308cd57a0f899cb37cb21ed6664fbdfb1640f"
+            ]
+          ]
+        },
+        {
+          "name": "N-door-L",
+          "plate": 4,
+          "mirror": false,
+          "files": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/kit-07g/N-door-L-1.stl",
+              1
+            ]
+          ],
+          "sources": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/sg01-nose/doors8-try3g/slice-doors/door-port.stl",
+              "5cc3a38450dde338f17511534992c81c091084465fda47b26c1b60d1a822a0a8"
+            ]
+          ]
+        },
+        {
+          "name": "N-leg",
+          "plate": 5,
+          "mirror": false,
+          "files": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/kit-07g/N-leg-3.stl",
+              3
+            ]
+          ],
+          "sources": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/sg01-nose/v5r3/slice/leg.stl",
+              "ce2c037af1fb22094520ed567773ae96ba393af4ae71f47dbafe576113b8a3b5"
+            ]
+          ]
+        },
+        {
+          "name": "BR-bracket",
+          "plate": 4,
+          "mirror": false,
+          "files": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/kit-07g/BR-bracket-1.stl",
+              1
+            ]
+          ],
+          "sources": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/sg01-main/run10/slice/bracket.stl",
+              "4041c9b3b992b06c2300ea3d07b25b9c3e97cfbe51942fb67a239d14901f96b6"
+            ]
+          ]
+        },
+        {
+          "name": "BR-door_inboard",
+          "plate": 4,
+          "mirror": false,
+          "files": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/kit-07g/BR-door_inboard-1.stl",
+              1
+            ]
+          ],
+          "sources": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/sg01-main/run10/slice/door_inboard.stl",
+              "0a568bd3008cc580e4650e598181f3ef55f378202df587b44dd2066cd807b6e8"
+            ]
+          ]
+        },
+        {
+          "name": "BR-door_outboard",
+          "plate": 4,
+          "mirror": false,
+          "files": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/kit-07g/BR-door_outboard-1.stl",
+              1
+            ]
+          ],
+          "sources": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/sg01-main/run10/slice/door_outboard.stl",
+              "d162ab6e85a9651aaa65e22bdab317ff3a18bc0566cdd5001a3a9b47ec8ad3cc"
+            ]
+          ]
+        },
+        {
+          "name": "BR-leg",
+          "plate": 5,
+          "mirror": false,
+          "files": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/kit-07g/BR-leg-3.stl",
+              3
+            ]
+          ],
+          "sources": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/sg01-main/run10/slice/leg.stl",
+              "a05d611b4ae404830581e81a66929e97ed7476356bc909b60ffeb182a0234710"
+            ]
+          ]
+        },
+        {
+          "name": "WR-door",
+          "plate": 4,
+          "mirror": false,
+          "files": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/kit-07g/WR-door-1.stl",
+              1
+            ]
+          ],
+          "sources": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/sg01-wing/run9/slice/door.stl",
+              "4c5a19743651ce2004ac37f4cb2aa1561dc5be6e9266e2522a504f1da06dd672"
+            ]
+          ]
+        },
+        {
+          "name": "WR-leg",
+          "plate": 5,
+          "mirror": false,
+          "files": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/kit-07g/WR-leg-3.stl",
+              3
+            ]
+          ],
+          "sources": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/sg01-wing/run9/slice/leg.stl",
+              "e4cf7fb1bd234cdb937ff81fa92a08fc4588e952b6a1fb11541bef88e25ed85c"
+            ]
+          ]
+        },
+        {
+          "name": "BL-bracket",
+          "plate": 4,
+          "mirror": true,
+          "files": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/kit-07g/BL-bracket-1.stl",
+              1
+            ]
+          ],
+          "sources": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/sg01-main/run10/slice/bracket.stl",
+              "4041c9b3b992b06c2300ea3d07b25b9c3e97cfbe51942fb67a239d14901f96b6"
+            ]
+          ]
+        },
+        {
+          "name": "BL-door_inboard",
+          "plate": 4,
+          "mirror": true,
+          "files": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/kit-07g/BL-door_inboard-1.stl",
+              1
+            ]
+          ],
+          "sources": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/sg01-main/run10/slice/door_inboard.stl",
+              "0a568bd3008cc580e4650e598181f3ef55f378202df587b44dd2066cd807b6e8"
+            ]
+          ]
+        },
+        {
+          "name": "BL-door_outboard",
+          "plate": 4,
+          "mirror": true,
+          "files": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/kit-07g/BL-door_outboard-1.stl",
+              1
+            ]
+          ],
+          "sources": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/sg01-main/run10/slice/door_outboard.stl",
+              "d162ab6e85a9651aaa65e22bdab317ff3a18bc0566cdd5001a3a9b47ec8ad3cc"
+            ]
+          ]
+        },
+        {
+          "name": "BL-leg",
+          "plate": 5,
+          "mirror": true,
+          "files": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/kit-07g/BL-leg-3.stl",
+              3
+            ]
+          ],
+          "sources": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/sg01-main/run10/slice/leg.stl",
+              "a05d611b4ae404830581e81a66929e97ed7476356bc909b60ffeb182a0234710"
+            ]
+          ]
+        },
+        {
+          "name": "WL-door",
+          "plate": 4,
+          "mirror": true,
+          "files": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/kit-07g/WL-door-1.stl",
+              1
+            ]
+          ],
+          "sources": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/sg01-wing/run9/slice/door.stl",
+              "4c5a19743651ce2004ac37f4cb2aa1561dc5be6e9266e2522a504f1da06dd672"
+            ]
+          ]
+        },
+        {
+          "name": "WL-leg",
+          "plate": 5,
+          "mirror": true,
+          "files": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/kit-07g/WL-leg-3.stl",
+              3
+            ]
+          ],
+          "sources": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/sg01-wing/run9/slice/leg.stl",
+              "e4cf7fb1bd234cdb937ff81fa92a08fc4588e952b6a1fb11541bef88e25ed85c"
+            ]
+          ]
+        }
+      ],
+      "pass": true
+    }
+  },
+  "totals": {
+    "airframe_stand": [
+      58721,
+      220.17
+    ],
+    "gear": [
+      3263,
+      3.05
+    ],
+    "total": [
+      61984,
+      223.22
+    ]
+  },
+  "caps": {
+    "airframe_stand": [
+      63900,
+      251.05
+    ],
+    "gear": [
+      10800,
+      20.0
+    ],
+    "total": [
+      74700,
+      271.0
+    ]
+  },
+  "within_caps": {
+    "airframe_stand": true,
+    "gear": true,
+    "total": true
+  },
+  "pass_": true
+}

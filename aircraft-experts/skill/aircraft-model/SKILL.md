@@ -30,6 +30,15 @@ Follow `PROCESS.md`:
 - fixes;
 - publish.
 
+This is the candidate loop, not a loop for each fix. On a correction or restart, resume the existing builder and last
+verified model. Do not restart the panel, poll workers or relay each vote and wait. Announce related checks together.
+Report the changed model with a matched comparison, or a measured blocker and the smallest next action.
+
+**Track every agent.** Before dispatching, create the tracker rows and start the recurring 10-minute check from
+`PROCESS.md` ("Conductor watchdog"). Act on each check: read finished agents and assign the next step, chase a silent
+agent once, stop it on the second miss and take the work over, and stop off-scope work. Never wait on an agent that
+has not reported.
+
 If a custom agent cannot be called directly, start a general-purpose agent with the agent file's text as its prompt and the model from its frontmatter. The owner requires different models.
 
 Keep the session files outside the repo: briefs, reviews, rulings and run folders. Write each review and ruling to a file, and reply in a few lines.

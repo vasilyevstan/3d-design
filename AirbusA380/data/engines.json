@@ -1,0 +1,201 @@
+{
+ "source": "/Users/stanvasilyev/.copilot/session-state/12735012-4491-402b-80f4-5fe130e0a430/files/A380-c2-build/run2g-topology1/slice/airframe",
+ "report": {
+  "InL": {
+   "core_centre": [
+    76.7165,
+    82.0
+   ],
+   "core_radius": 2.6859,
+   "fan_top": 3.889995574951172,
+   "tube": {
+    "slot": 1,
+    "z": [
+     3.6899955749511717,
+     9.0
+    ],
+    "wall": 0.5
+   },
+   "tube_mm3": 37.4605,
+   "tip": [
+    76.6538,
+    81.969,
+    1.03
+   ],
+   "spinner_flat": {
+    "z": 1.43,
+    "d": 0.6,
+    "removed_mm3": 0.04966
+   },
+   "pin": {
+    "d": 0.8,
+    "slot": 1,
+    "z": [
+     0.0,
+     1.43
+    ],
+    "contact_mm2": 0.2914
+   },
+   "clash_mm3": {
+    "tube_vs_white": 0.0,
+    "tube_vs_fan": 0.0,
+    "tube_vs_alloy": 1.6653345369377348e-15,
+    "pin_vs_white": 0.0,
+    "pin_vs_fan": 0.0,
+    "pin_vs_alloy": 0.0
+   },
+   "bodies": {
+    "alloy": 3,
+    "fan": 1,
+    "white": 3
+   }
+  },
+  "OutL": {
+   "core_centre": [
+    75.6138,
+    156.0
+   ],
+   "core_radius": 2.6859,
+   "fan_top": 3.8899993896484375,
+   "tube": {
+    "slot": 1,
+    "z": [
+     3.6899993896484373,
+     9.0
+    ],
+    "wall": 0.5
+   },
+   "tube_mm3": 37.4604,
+   "tip": [
+    75.551,
+    155.969,
+    1.03
+   ],
+   "spinner_flat": {
+    "z": 1.43,
+    "d": 0.6,
+    "removed_mm3": 0.04966
+   },
+   "pin": {
+    "d": 0.8,
+    "slot": 1,
+    "z": [
+     0.0,
+     1.43
+    ],
+    "contact_mm2": 0.2914
+   },
+   "clash_mm3": {
+    "tube_vs_white": 0.0,
+    "tube_vs_fan": 0.0,
+    "tube_vs_alloy": -9.713646784170228e-16,
+    "pin_vs_white": 0.0,
+    "pin_vs_fan": 0.0,
+    "pin_vs_alloy": 0.0
+   },
+   "bodies": {
+    "alloy": 3,
+    "fan": 1,
+    "white": 3
+   }
+  },
+  "InR": {
+   "core_centre": [
+    166.7165,
+    82.0
+   ],
+   "core_radius": 2.6859,
+   "fan_top": 3.889995574951172,
+   "tube": {
+    "slot": 1,
+    "z": [
+     3.6899955749511717,
+     9.0
+    ],
+    "wall": 0.5
+   },
+   "tube_mm3": 37.4605,
+   "tip": [
+    166.6537,
+    81.969,
+    1.03
+   ],
+   "spinner_flat": {
+    "z": 1.43,
+    "d": 0.6,
+    "removed_mm3": 0.04966
+   },
+   "pin": {
+    "d": 0.8,
+    "slot": 1,
+    "z": [
+     0.0,
+     1.43
+    ],
+    "contact_mm2": 0.2914
+   },
+   "clash_mm3": {
+    "tube_vs_white": 0.0,
+    "tube_vs_fan": 0.0,
+    "tube_vs_alloy": -1.680808270343448e-13,
+    "pin_vs_white": 0.0,
+    "pin_vs_fan": 0.0,
+    "pin_vs_alloy": 0.0
+   },
+   "bodies": {
+    "alloy": 3,
+    "fan": 1,
+    "white": 3
+   }
+  },
+  "OutR": {
+   "core_centre": [
+    165.6138,
+    156.0
+   ],
+   "core_radius": 2.6859,
+   "fan_top": 3.8899993896484375,
+   "tube": {
+    "slot": 1,
+    "z": [
+     3.6899993896484373,
+     9.0
+    ],
+    "wall": 0.5
+   },
+   "tube_mm3": 37.4604,
+   "tip": [
+    165.551,
+    155.969,
+    1.03
+   ],
+   "spinner_flat": {
+    "z": 1.43,
+    "d": 0.6,
+    "removed_mm3": 0.04966
+   },
+   "pin": {
+    "d": 0.8,
+    "slot": 1,
+    "z": [
+     0.0,
+     1.43
+    ],
+    "contact_mm2": 0.2914
+   },
+   "clash_mm3": {
+    "tube_vs_white": 0.0,
+    "tube_vs_fan": 0.0,
+    "tube_vs_alloy": -2.0405208860758365e-13,
+    "pin_vs_white": 0.0,
+    "pin_vs_fan": 0.0,
+    "pin_vs_alloy": 0.0
+   },
+   "bodies": {
+    "alloy": 3,
+    "fan": 1,
+    "white": 3
+   }
+  }
+ }
+}

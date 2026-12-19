@@ -6,6 +6,7 @@
 | --- | --- |
 | [Margaret](Margaret/) | A 200 mm free-sailing model yacht in the style of a Jeanneau Sun Odyssey 43. It prints in four colours (white, blue, black, teak) on five plates in one Bambu project, has a detachable lead-ballast bulb and paper sails, and comes with a minimalist table stand. |
 | [Boeing 747 — N473EV](Boeing747/) | The 200 mm classic 747 freighter from *Die Hard 2*, with extended landing gear, a removable display stand and a four-colour, two-plate P2S project. |
+| [Airbus A380 — MERIDIAN 380](AirbusA380/) | A 200 mm, four-colour A380-861 in an original livery. It has a one-piece double-deck fuselage, five hand-retractable gear units on 22 rolling tyres, and a removable white stand. It comes as two P2S projects, 17 h 12 min and 223 g. Digitally validated; not physically printed. |
 | [Aircraft experts](aircraft-experts/) | Reusable multi-model agents (lead, challenger, defender, shape critic, builder) and an `aircraft-model` skill for designing printable aircraft that look real, learned from the 747. |
 | [Car experts](car-experts/) | Reusable four-reviewer panel (lead, challenger, defender, shape critic) and the binding process for printable car models, learned from the 747 and the first car. |
 | [Antares](Antares/) | A 150 mm unbranded look-alike of the owner's first car, an early-1990s executive four-door sedan, in near-black green. Round 19 rebuilds the body from scratch as one shell over an orthographic blueprint. The opening, print-in-place version (doors, bonnet and boot, no glue) comes after the likeness is signed off. |

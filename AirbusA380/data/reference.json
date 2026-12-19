@@ -1,0 +1,151 @@
+{
+  "airframe": "A6-EDA, A380-861, MSN 011, GP7270, delivery configuration",
+  "model_length_mm": 200,
+  "dimensions_unit": "m at full size unless explicitly labelled",
+  "datum": "nose origin, x aft, y starboard, z up from ground plane for loaded stance",
+  "airbus_ac": {
+    "revision": "2026-12-01",
+    "url": "https://mediaassets.airbus.com/pm_38_947_947448-2ahmdopq8d.pdf?fileName=airbus-commercial-aircraft-ac-a380-dec-2026.pdf",
+    "sha256": "b61344e6893965992e9c3894c07980aff4bfdf8d10b0cc7679f86a83d05fd617",
+    "pages_one_based": {
+      "general_arrangement": [34, 35],
+      "ground_clearances": 37,
+      "fuselage_sections": [34, 35, 304],
+      "interior_seating_sections_only": [49, 50],
+      "passenger_doors": [55, 56, 57, 58, 59],
+      "gear_doors": [62, 63, 64, 65, 66],
+      "gear_operation": 71,
+      "wing_body_nose_gear_details": [74, 77, 81],
+      "maintenance_pit_clearances_not_airframe_bay_dimensions": [86, 87, 88, 89],
+      "apu": [98, 99, 100],
+      "gp7200_engine_and_nacelle": [106, 107],
+      "inboard_only_thrust_reversers": 102,
+      "nose_wing_body_tyres": [127, 128, 129],
+      "tyre_footprint": 287,
+      "scaled_drawing": 304
+    }
+  },
+  "general_arrangement": {
+    "length": 72.73,
+    "fuselage_length": 70.40,
+    "fin_above_crown": 14.59,
+    "plan_projected_length_page_35": 72.57,
+    "span": 79.75,
+    "body_width": 7.14,
+    "forward_body_height_at_page_34_dimension": 8.41,
+    "tailplane_span": 30.37,
+    "inboard_engine_pair_spacing": 29.6,
+    "outboard_engine_pair_spacing": 51.4
+  },
+  "door_stations": {
+    "source": "Airbus PDF 55 labels and PDF 56 dimension arrows, metres from the nose",
+    "main_deck_M1_to_M5": [6.32, 16.50, 32.68, 44.74, 53.63],
+    "upper_deck_U1_to_U3": [20.94, 40.30, 49.19],
+    "starboard_lower_forward_aft_bulk": [11.73, 48.07, 51.09]
+  },
+  "gp7270_nacelle": {
+    "source": "Airbus PDF 107, consecutive bottom dimension arrows",
+    "lip_to_plug_length": 7.98,
+    "successive_axial_lengths": [1.17, 2.18, 2.52, 2.11],
+    "front_view_width": 3.80,
+    "front_view_height": 3.90,
+    "inboard_only_thrust_reversers": true
+  },
+  "ground_clearances": {
+    "case": "Airbus PDF 37, MRW, forward CG 37.8%, metres above ground; never mix columns to fit the model",
+    "landmarks": {
+      "M1": 5.10, "M2": 5.12, "M3": 5.15, "M4": 5.18, "M5": 5.20,
+      "U1": 7.87, "U2": 7.91, "U3": 7.94,
+      "C1": 3.05, "C2": 3.11, "C3": 3.24,
+      "F1": 2.34, "F2": 10.75, "F3": 10.83,
+      "BF1": 1.66, "BF2": 2.27, "CP1": 7.13, "RD1": 4.74,
+      "W1": 7.55, "W2": 5.27, "HT": 9.20, "HT1": 7.65,
+      "VT": 24.17, "N1": 1.05, "N2": 1.90
+    }
+  },
+  "plan_304": {
+    "outline_path_zero_based": 61,
+    "registration": "Filled contour, centred between its span extremes. PDF horizontal axis is model y, vertical axis is aft. Use the same scale for both directions. The length from the drawing fill is not a second length datum.",
+    "bounds_pdf_pt": [105.513344, 149.612976, 506.828522, 516.713501],
+    "metric_bars_20m_pdf_pt": [100.95498, 100.96447],
+    "sections": "Rows [x, port and starboard half-widths] measured in model mm before averaging and rounding in forward_stations_model_mm. End before the wing obscures the fuselage.",
+    "sections_mm": [
+      [2, 3.182566, 3.185780], [4, 4.423746, 4.419369],
+      [8, 5.995997, 5.999961], [12, 7.091379, 7.103812],
+      [16, 7.927930, 7.936173], [24, 9.079285, 9.084470],
+      [36, 9.811678, 9.831074], [44, 9.829867, 9.848313]
+    ]
+  },
+  "forward_stations_model_mm": {
+    "columns": ["x_aft_of_radome", "crown_above_radome", "chin_above_radome", "plan_half_width"],
+    "measurement": "Intersect the filled aircraft contour in PDF 34 with vertical station lines; register the leftmost radome point to x=z=0, scale the full side extent to 200 mm. Intersect PDF 304 perpendicular to the body axis, scale by 79.75 m span and take half the outer contour width. Ground view, not a loaded-to-airborne deformation model.",
+    "rows": [
+      [2, 3.49, -3.09, 3.18],
+      [4, 5.07, -4.11, 4.42],
+      [8, 8.49, -5.23, 6.00],
+      [12, 11.28, -5.91, 7.10],
+      [16, 13.12, -6.32, 7.93],
+      [24, 15.04, -6.84, 9.08],
+      [36, 16.31, -7.13, 9.82],
+      [44, 16.38, -7.14, 9.84]
+    ]
+  },
+  "outer_wing_stations_model_mm": {
+    "columns": ["y_from_centre", "leading_edge_x_from_radome", "trailing_edge_x_from_radome"],
+    "measurement": "Aft-positive x, PDF 304 starboard outline, same span scale as forward-station plan. Stations selected clear of engine projections and canoe tips.",
+    "rows": [
+      [55, 89.11, 117.16],
+      [85, 111.17, 129.59],
+      [93, 117.05, 133.07],
+      [99, 121.46, 135.67],
+      [104, 125.13, 137.85],
+      [107, 127.67, 139.15]
+    ]
+  },
+  "gear_bays": {
+    "source": "gear_reference.json#gear_bays",
+    "leg_envelopes_only": "gear_reference.json#leg_profiles",
+    "pivot_axes": "Not dimensioned on pp.74/77/81. Internal model pivots are engineering choices, not full-size measurements. Loaded axle positions below govern."
+  },
+  "loaded_footprint": {
+    "nose": {
+      "station": 4.97,
+      "wheel_centre_spacing": 1.05,
+      "nominal_tyre_od_width": [1.27, 0.455],
+      "stows": "forward"
+    },
+    "wing": {
+      "centre_station_from_nose_axle": 28.605,
+      "gear_pair_spacing": 12.456,
+      "axle_pitch": 1.7,
+      "wheel_centre_spacing": 1.35,
+      "nominal_tyre_od_width": [1.4, 0.53],
+      "stows": "inboard"
+    },
+    "body": {
+      "centre_station_from_nose_axle": 31.881,
+      "gear_pair_spacing": 5.264,
+      "axle_pitch": 1.7,
+      "wheel_centre_spacing_front_middle_rear": [1.53, 1.55, 1.53],
+      "nominal_tyre_od_width": [1.4, 0.53],
+      "stows": "aft"
+    }
+  },
+  "photographs": {
+    "delivery_identity": "https://www.jetphotos.com/photo/6311767",
+    "port_ground_profile_2008_07_29": "https://commons.wikimedia.org/wiki/File:A6-EDA_(2714425290).jpg",
+    "closed_belly_and_wings_2008_07_29": "https://commons.wikimedia.org/wiki/File:A6-EDA_(2713671233).jpg",
+    "closed_belly_forward_quarter_2008_07_29": "https://commons.wikimedia.org/wiki/File:A6-EDA_(2714485710).jpg",
+    "extended_unloaded_bogies_on_approach_not_takeoff_2011_12_19": "https://commons.wikimedia.org/wiki/File:Airbus_A380-861,_Emirates_JP7279278.jpg"
+  },
+  "unloaded_trucks_photo_estimate": {
+    "source": "extended_unloaded_bogies_on_approach_not_takeoff_2011_12_19",
+    "calibration": "gear_reference.json#photo_c",
+    "measurement": "Original 1200 x 810 photo; coordinates in pixels from upper left. Manual visible hub centres. Nose faces left. Angles below are projected above image horizontal toward the aft axle, NOT calibrated 3D articulation or takeoff settings.",
+    "wing_two_axle_centres_px": [[594, 523], [621, 515]],
+    "body_three_axle_centres_px": [[619, 531], [647, 526], [675, 522]],
+    "wing_projected_degrees": 16.5,
+    "body_projected_degrees": 9.1,
+    "uncertainty": "About two original pixels per centre; perspective and aircraft pitch are additional systematic uncertainties. Compare using a matched projected camera, not an angle relative to the table."
+  }
+}

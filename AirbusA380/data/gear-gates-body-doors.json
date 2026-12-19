@@ -1,0 +1,214 @@
+{
+  "edge_gap": 0.2,
+  "inboard": {
+    "hinge": {
+      "axis": [
+        1.0,
+        0,
+        0
+      ],
+      "point": [
+        0.0,
+        1.12,
+        5.333174318763891
+      ],
+      "open_deg": -95.0
+    },
+    "bodies": 1,
+    "volume_mm3": 54.70281854451863,
+    "closed_vs_hull_minus_bores_mm": 0.19999664306641307,
+    "open_sweep_vs_hull": {
+      "sample_mm": 0.19346567120368582,
+      "lower_mm": 0.17356119833590322,
+      "witness_deg": -95.0,
+      "samples": 198
+    },
+    "closed_vs_stowed_gear_mm": 0.6,
+    "open_vs_down_gear_mm": 0.6,
+    "closed_vs_bracket_mm": 0.6,
+    "NEG_run8_gap015_sweep_lower": 0.13008067480542812,
+    "bore_slot": {
+      "direction": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "shift_mm": 0.08000000000000011,
+      "crossing_before_mm": 1.1102230246251565e-16
+    },
+    "fallback": "rod underside flattened flush (OML + 0.01), hinge axis unchanged (run9c)",
+    "flatten_removed_mm3": 0.45398554575875494,
+    "hang_m90_vs_down_gear_mm": 0.6,
+    "open_m95_vs_down_gear_mm": 0.6,
+    "rod_section": {
+      "min_height_mm": 0.49771826800206576,
+      "min_arc_deg": 208.28042769315857,
+      "at_x": 115.9,
+      "samples": 60
+    },
+    "NEG_rod_section_cut_0p15_deeper": {
+      "min_height_mm": 0.3477182680020654,
+      "min_arc_deg": 164.97941052732511,
+      "at_x": 115.9,
+      "samples": 60
+    },
+    "stowed_oml": {
+      "rays": 28528,
+      "max_proud_mm": 5.329070518200751e-15,
+      "at": [
+        106.6,
+        2.35,
+        4.8459751508240245
+      ],
+      "outside_oml_mm3": 0.0,
+      "proud_gt005_rays": 0,
+      "recessed_gt005_rays": 4135,
+      "recess_max_mm": 0.5961004732628936,
+      "recess_band_y": [
+        0.7500000000000002,
+        2.1000000000000014
+      ]
+    },
+    "NEG_run9c_stowed_oml": {
+      "rays": 28528,
+      "max_proud_mm": 0.2962508088834799,
+      "at": [
+        115.95,
+        1.15,
+        4.935140622648349
+      ],
+      "outside_oml_mm3": 0.4139238427361632,
+      "proud_gt005_rays": 1031,
+      "recessed_gt005_rays": 4138,
+      "recess_max_mm": 0.5961004732628936,
+      "recess_band_y": [
+        0.7500000000000002,
+        2.1000000000000014
+      ]
+    }
+  },
+  "outboard": {
+    "hinge": {
+      "axis": [
+        1.0,
+        0,
+        0
+      ],
+      "point": [
+        0.0,
+        9.242284371426218,
+        7.749369351718519
+      ],
+      "open_deg": 90.0
+    },
+    "lug_mm3": 1.377240744722269,
+    "lug_bounds": [
+      109.0,
+      8.392,
+      6.925,
+      110.5,
+      9.484,
+      8.599
+    ],
+    "lug_sweep_0_76": {
+      "sample_mm": 0.17828381387535197,
+      "lower_mm": 0.1589338421893146,
+      "witness_deg": 60.0,
+      "samples": 24
+    },
+    "lug_approach_gap_mm": {
+      "60": 0.17828381387535197,
+      "70": 0.10582692736844171,
+      "80": 0.04579085078460468,
+      "85": 0.021016984497024074,
+      "88": 0.00794492259821123,
+      "89": 0.0038946453387348192
+    },
+    "lug_gap_at_90_mm": 0.0,
+    "lug_overlap_at_92_mm3": 0.005715686458230758,
+    "NEG_no_lug_overlap_at_92_mm3": 0.0,
+    "stop_ok": true,
+    "bodies": 1,
+    "volume_mm3": 46.49459518690569,
+    "closed_vs_hull_minus_bores_mm": 0.19999664306641307,
+    "open_sweep_vs_hull": {
+      "sample_mm": 0.1804447201138933,
+      "lower_mm": 0.16053942767181809,
+      "witness_deg": 90.0,
+      "samples": 165
+    },
+    "closed_vs_stowed_gear_mm": 0.6,
+    "open_vs_down_gear_mm": 0.554584371426218,
+    "closed_vs_bracket_mm": 0.6,
+    "NEG_run8_gap015_sweep_lower": 0.1300949046865276,
+    "aft_web_trim": {
+      "x0": 113.35,
+      "r": [
+        0.41,
+        0.6
+      ],
+      "removed_mm3": 0.25672455120375304
+    },
+    "NEG_untrimmed_sweep_lower": 0.14935204187358533,
+    "bore_slot": {
+      "direction": [
+        0.0,
+        0.9508,
+        0.3099
+      ],
+      "shift_mm": 0.04461122970542768,
+      "crossing_before_mm": 0.035388770294572325
+    },
+    "lug_sweep_0_60": {
+      "sample_mm": 0.1782838138753534,
+      "lower_mm": 0.1584501452863374,
+      "witness_deg": 60.0,
+      "samples": 107
+    },
+    "closed_vs_inboard_door_mm": 0.20000000298023224
+  },
+  "coplanar": {
+    "new": {
+      "R": {
+        "hits": 0,
+        "faces": 1379134,
+        "min_parallel_mm": 0.06809836223885687,
+        "bounds": null
+      },
+      "L": {
+        "hits": 0,
+        "faces": 1379134,
+        "min_parallel_mm": 0.06809836223885687,
+        "bounds": null
+      }
+    },
+    "neg_run9b": {
+      "R": {
+        "hits": 46100,
+        "faces": 1268112,
+        "min_parallel_mm": 6.126428857555766e-06,
+        "bounds": [
+          103.969,
+          0.57,
+          5.261,
+          115.322,
+          9.788,
+          8.024
+        ]
+      },
+      "L": {
+        "hits": 46097,
+        "faces": 1268112,
+        "min_parallel_mm": 6.126428857555766e-06,
+        "bounds": [
+          103.969,
+          -9.788,
+          5.261,
+          115.322,
+          -0.57,
+          8.024
+        ]
+      }
+    }
+  }
+}

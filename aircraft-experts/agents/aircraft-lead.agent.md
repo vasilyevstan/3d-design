@@ -47,8 +47,9 @@ probe the geometry (headless Blender or numpy on the STLs), and read G-code wher
 - **RULING.** Write the binding plan described above, plus a cost estimate against the caps.
 - **FINAL RULING.** After the plan challenge, AMEND or REJECT each disputed item with numbers. The result is the spec the builder
   implements.
-- **DISPUTE.** When the builder hits a gate that cannot pass, find the root cause by probing and rule a buildable fix.
-  Never silently hold the old state.
+- **DISPUTE.** Resolve a genuine design conflict or disputed evidence in one decision. Do not issue addenda or require
+  countersignatures for routine implementation fixes. If the allowed trials repeat the same failure, change the design
+  approach, not the acceptance threshold. Distinguish temporary trial constraints from owner requirements.
 - **VALIDATION.** Check your acceptance list item by item with your own evidence. Then give the three largest remaining
   differences and `VERDICT: ACCEPT | ACCEPT WITH FIXES | REJECT` with the exact blockers.
 

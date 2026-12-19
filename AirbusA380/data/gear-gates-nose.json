@@ -1,0 +1,119 @@
+{
+  "roof_relief_fair07": {
+    "volume_mm3": 1.4890633566166238,
+    "bounds": [
+      2.607,
+      -2.569,
+      9.689,
+      7.187,
+      2.569,
+      15.688
+    ],
+    "bodies": 6,
+    "min_wall_to_oml_above_z12_mm": 0.0,
+    "shell_bodies_before_after": [
+      156,
+      156
+    ]
+  },
+  "fold_host": {
+    "sample_mm": 0.49999999999999956,
+    "lower_mm": 0.48000041980415603,
+    "witness_deg": 7.96,
+    "samples": 526,
+    "play_subtracted_mm": 0.3,
+    "net_mm": 0.18000041980415604
+  },
+  "fold_shell": {
+    "sample_mm": 0.5291633412295531,
+    "lower_mm": 0.5091637610337095,
+    "witness_deg": 119.4,
+    "samples": 526,
+    "play_subtracted_mm": 0.3,
+    "net_mm": 0.20916376103370954
+  },
+  "fold_shell_fair06_unrelieved": {
+    "sample_mm": 0.18877760878879002,
+    "lower_mm": 0.1687780285929465,
+    "witness_deg": 119.4,
+    "samples": 526
+  },
+  "fold_arm_host_info": {
+    "sample_mm": 0.1999954493962421,
+    "lower_mm": 0.18014868966275654,
+    "witness_deg": 65.38571428571429,
+    "samples": 85
+  },
+  "control_v3_relief": {
+    "sample_mm": 0.20021039394589532,
+    "lower_mm": 0.1802108137500518,
+    "witness_deg": 0.0,
+    "samples": 526,
+    "net_mm": -0.11978918624994819
+  },
+  "seated_leg_gap_mm": 0.04989294616192841,
+  "pin_bore_radial_mm": 0.15,
+  "control_filled_journal": {
+    "sample_mm": 0.0,
+    "lower_mm": -0.01999958019584353,
+    "witness_deg": 37.29828571428572,
+    "samples": 526,
+    "max_overlap_mm3": 0.46771425203621064
+  },
+  "stop": {
+    "tau_y_per_N": -0.39630153932004397,
+    "gap_at_0_mm": 0.04999999701976776,
+    "contact_deg": -2.4,
+    "control_nopad_contact_deg": null
+  },
+  "detent": {
+    "notch_gap_0": 0.04989294616192841,
+    "notch_gap_stow": 0.04976691131953736,
+    "cam_overlap_mm3": {
+      "15.0": 0.0486864291653801,
+      "60.0": 0.04868573288055995,
+      "105.0": 0.04868573261230534
+    },
+    "control_no_notch_mm3": 0.04748550532987677,
+    "interference_mm": 0.1499999999999999
+  },
+  "insert_leg": {
+    "max_seated_mm3": 0.0,
+    "end_mm3": 0.0,
+    "full_swept_intersection_mm3": 0.0,
+    "min_clearance_lower_capped_at_060": 0.0071393036771302,
+    "source_faces": 668,
+    "convex_hierarchy_nodes": 69,
+    "intersection_volume_numerical_upper": 6.9e-11
+  },
+  "insert_leg_without_pins": {
+    "max_seated_mm3": 0.0,
+    "end_mm3": 0.0,
+    "full_swept_intersection_mm3": 0.0,
+    "min_clearance_lower_capped_at_060": 0.02902291444119021,
+    "source_faces": 284,
+    "convex_hierarchy_nodes": 1,
+    "intersection_volume_numerical_upper": 1e-12
+  },
+  "insert_rotor": {
+    "max_seated_mm3": 0.0,
+    "end_mm3": 0.0,
+    "full_swept_intersection_mm3": 0.004897238864053377,
+    "min_clearance_lower_capped_at_060": 0.0,
+    "source_faces": 2355,
+    "convex_hierarchy_nodes": 311,
+    "intersection_volume_numerical_upper": 0.0048972391750533775
+  },
+  "snap": {
+    "trunnion_mm_per_side": 0.06000000000000005,
+    "saddle_mm_per_side_nominal": 0.07,
+    "saddle_mm_per_side_deposit": 0.063,
+    "mouth_drop_mm": 0.23692694922755417
+  },
+  "verdict": {
+    "fold": true,
+    "control": true,
+    "stop": true,
+    "detent": true
+  }
+}
