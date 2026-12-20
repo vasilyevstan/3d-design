@@ -143,6 +143,12 @@ model, the candidate and the evidence.
   on the 2⁻¹⁶ mm export grid, all where the two nose-bay openings meet. Collapse only the short edges of faces that flip or cross,
   with bounded travel inside the cut region, and pack again. Accept any residue only as a ruled micro-fold box (here 3 × 8 × 19 µm,
   cap 0.05 mm) with a negative control, and carry the same allowance into the reopened-3MF audit.
+- **Ship the gated slice, not a re-slice.** Studio 02.09.01.70 gave different results from identical A380 P1 inputs: one T65535
+  export error, then a 0.26 mm² miss at layer 14. Gate one slice and ship those bytes. For printing, pack all plates into an
+  object-less `.gcode.3mf` (`c3_sliced.py`); Studio shows it as sliced and does not re-slice it. "Retry until it passes" is not a gate.
+- **Engraved lines: print a coupon first, then gate both packed wings.** The A380 N3 lines (0.40 × 0.35 mm) passed on a single right
+  wing but closed to 0.207 mm on the packed left wing at the hinge. A mirror or single-wing trial cannot qualify the other wing.
+  Gate the lines in the packed plate G-code, mapping each wing into one stencil frame (left: X+112, 168−Y, Z).
 ## Gates
 - **Gate overhangs against the bed, not only against the part.** The 747 C27 proof v1 passed the per-unit gates. The repaired
   support-aware gate then found bed-side overhangs under the key and shoulder, so v1 was superseded before the owner printed it.
@@ -221,6 +227,12 @@ model, the candidate and the evidence.
   wrong-tool bead must still fail.
 - **A control that cannot act is N/A, not a pass.** Moving a support bead on a plate without supports moves nothing. Record it as
   N/A and keep the controls that do apply.
+- **Write gate targets the physics allows.** A click lever of 4.3–4.5 mm inside the A380 wing tyres can give only asin(c/L) ≈ ±1.9–2.6°
+  of detent, and the model's weight sets the stow energy budget (about 0.009). Derive the target from the geometry before ruling.
+  A target the lever cannot reach is not a fix list.
+- **Each gate exemption needs a narrow predicate and an attacking control.** The A380 N3 branch-window and prime-tower exemptions
+  first let real defects through (C02, C07). Allow only the exact case, for example a stationary prime of length ≤ 1e-9 and volume
+  ≤ 0.001, and add controls that fail just outside it.
 ## Rendering
 - Blender Workbench shadows paint streaks that look like surface defects. Render with `show_shadows=False` and prove the cause with a probe
   before changing geometry (747 c20).
@@ -341,3 +353,12 @@ model, the candidate and the evidence.
   the current model: one sliced print file with all plates (`<Model>.gcode.3mf`), one `.blend`, README and REVIEW, plus `data/`,
   `stl/`, `views/` and `scripts/`. Earlier versions live in git history; REVIEW.md links to them by commit SHA. A new candidate
   replaces the files in place, and the README says which plate to print and check first.
+- **Sweep a new moving part against the frozen body before tuning it.** The A380 N3 take-off body bogie met its click targets, then the
+  fold sweep found its head 1.75 mm³ inside the frozen one-piece fuselage in the down pose, and three fixes failed. Run the full fold
+  against the printed body first, then tune clicks, angles and detents.
+- **Time-box every try and announce the fallback first.** Name the number of tries, the floor that ships and the fallback before the
+  builder starts (A380 N3: one extra variant, then all four bogies level). Report the request as partly delivered, with the measured
+  blocker and the smallest next step.
+- **Pair "before" with the last published release and "after" with the shipped bytes.** The A380 N3 pairs first used an intermediate
+  candidate as "before", which hid the wing change; others framed the wrong part. View every pair before publishing it, and caption
+  what the image actually shows.
