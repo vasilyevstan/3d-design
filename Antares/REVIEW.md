@@ -2604,3 +2604,97 @@ Build 1 must also show:
 
 **Next:** build 1, the first body from `design.json`.
 
+
+## Step 63: round 20, builds 1 to 3 and design round d7 (no build shipped; iteration 37 stays)
+
+Three 3D bodies were built from the design curves (`scripts/body.py`), each judged by the panel on matched photo pairs against iteration 37. None was better at whole-car distance, so none was published, and iteration 37 (`Exterior-study.blend`) remains the model. The ruled stop applied after the third: no further build without the owner's word.
+
+**Build 1: the curves interpolated.**
+- **Method:** the cage was solved so that its limit surface passes exactly through targets generated from the curves (sections through the rails). Lamps, grille and strips were displaced masks on the dense skin.
+- **Better than 37:** the side composition, glasshouse and roof.
+- **Worse:**
+  - a crumpled nose, with saw-toothed lamp and grille edges and a slab bumper;
+  - the tail-lamp tiers lost;
+  - a lumpy rear quarter;
+  - a fin at the A-pillar foot;
+  - see-through windows.
+- **Numbers:** fairness 0.71 (limit 0.03); 1,646 crossing face pairs.
+- **Panel verdict (challenger, defender, shape critic, lead):** unanimous no-ship. The causes measured:
+  - the generated targets themselves jump (the bonnet edge 1.25 mm across 0.002 mm of width; the A-foot row 2.7 mm within 1 mm);
+  - masks that do not follow the mesh give teeth;
+  - the inner wall was offset from the bare skin and smoothed, adding 1,065 crossings;
+  - the strip check passed with every strip deleted. It is replaced by a gate that names each segment and fails on a deletion or a bridge across a shut.
+
+**Build 2: outlines as mesh edges.**
+- **Method:**
+  - the front end rebuilt on shared stations, with a continuous bonnet edge;
+  - lamp, grille, plate and strip outlines cut as edge loops;
+  - a black tub behind the windows;
+  - every gate run with a negative control.
+- **Gates:** outer crossings 0 on the bare, inset and closed skins; the strip gate passes, and fails on all four of its controls; the upper body is identical to build 1.
+- **Verdict:** better than build 1, still clearly worse than 37 at the nose. The bare skin was already unfair before any detail was cut (fairness 0.75).
+- **Two cycles without a gain:** so the lead changed the approach.
+
+**Build 3, first try: approximate instead of interpolate.**
+- **Method:** `fit_cage` fits a regular cage (adjacent spacing ≤ 1.3:1) to the design curves only. It uses no generated in-between targets, and adds a bending penalty that is switched off across the declared creases, the A-pillar step and the shut lines.
+- **One-hour rejection test on the bare skin (posted at 10 minutes):** failed.
+  - The rear-door shut ran 0.13–0.35 mm above the rear arch rim but 0.5–0.6 mm inboard of the arch lip. No smooth surface can do both.
+  - The front shelf was inverted: the bumper's top plan sat 0.8 mm above the face band's bottom, giving 108 crossings.
+
+  The fit had found two contradictions in the design itself.
+
+**Design round d7** (the two contradictions, nothing else; the face and tail curves were not touched):
+
+| Item | Change | Gate | Control (must fail) |
+| --- | --- | --- | --- |
+| Rear-door shut along the arch | its lower run's lateral position now follows the skin, a monotone blend from the arch lip plane to the shoulder; the side-view path is unchanged | within 0.05 of the skin; ≥ 0.13 above the rim everywhere; side photo 0.118; no lumps | d6: a 0.5–0.6 step against the lip |
+| Front shelf | the bumper's top plan and the face band's bottom are both level at z 17.02; the face band's centre moves back to x −71.95, matching the grille-face profile | depth 2.03 at the centre, ≥ 0.61 out to the front arch | d6: 17.40 over 16.60, inverted; 0.56 at the corner |
+
+- **Ending the shut on the arch rim was tried and rejected:** it failed the side photo (0.58, limit 0.50) and dipped 0.07 mm into the arch opening. The photograph shows the shut ending 0.98 mm ahead of the rim.
+- **Side effect:** the face band's centre tie in the side photo fell from 0.54 to 0.15, which ends one of the carried S3 fails.
+- **Book d7:** S2 passes (0.118) and S4 passes (0.451). S1 (0.621) and S3 (1.496) fail only on the rows carried from d6. The seed reproduces all 113 rows.
+
+**Build 3 on d7.**
+- **Bare-skin check:**
+  - The body from x −56 to +64.7 fits fair: 0.096, under the 0.10 threshold.
+  - 0 crossings anywhere.
+  - Every protected row is inside its limit: rear-door shut 0.072, rear arch 0.047.
+  - The fold down the wing at the A-pillar foot is gone.
+  - Only face and tail curves still miss.
+- **Graft check (failed):** by the lead's ruling, the full build was to graft 37's face, bumpers and tail onto this body at the bonnet and boot-lid edges and on the bumper shelves. Measured before any graft code was written, 37's parts do not meet the d7 skin:
+
+  | Joint | Median step (mm) | Largest step (mm) |
+  | --- | ---: | ---: |
+  | Front bumper | 0.51 | 2.68 |
+  | Face, top | 0.61 | 1.78 |
+  | Rear bumper | 0.52 | 1.49 |
+  | Tail panel | 0.38–0.50 | 0.85 |
+
+  The limit is 0.20 mm. The step changes sign along each joint, so the two surfaces differ in shape, not position. Bending 37's parts by up to 2.7 mm would leave a visible ramp and a face that is neither 37 nor the design. The lead ruled the stop.
+
+**Length 148.2 vs 150.0** (a sheet question; the design was not changed):
+- In the side photograph, the bumper ends seen are the near-side corners, not the centreline. Perspective enlarges the near side by about 0.12 mm of length per mm of width. The camera fit's "centreline at ±75" and the design's 148.2 therefore lie on the same lines of sight.
+- The front number plate, located in seven views from its known width, stands 1.0–1.1 mm ahead of the designed bumper face. That suggests the design's front is about 0.5 ± 0.3 mm short.
+- Nothing in the photographs marks the rear bumper's tip.
+- Best estimate: about 148.7 ± 0.4. Carried.
+
+**STILL-WRONG.**
+- **Worst view:** the silver front three-quarter at the nose. No body from the curves beats 37's face.
+- **Three largest residuals:**
+  - 37's face and front bumper against the d7 body, up to 2.68 mm;
+  - the far headlamp's top edge in the owner's front photo, 1.50 mm (S3);
+  - the tail upper outline in the side photo, 0.62 mm (S1).
+- **NOT JUDGED:**
+  - a full build on d7: no shell, no detail and no renders exist beyond the bare skin;
+  - the twist at the base of the A-pillar strip;
+  - the closed shell's inner wall (1,053 crossings, a Phase B matter);
+  - tail-lamp tiers on any new body.
+- **Owner remarks still visible:** R37 and R38 (lumps and mismatched joins) remain on iteration 37. The new body fixes them on the sides and quarter, but not yet at the face and tail.
+
+**Proposal for the owner (option A; no further build without his word):**
+- Keep the d7 side and quarter, which the fit has shown to be smooth.
+- Build the face and the tail as surface patches bounded by the design curves (a curve network), instead of one cage pulled over them.
+- Make the inner wall a true offset of the bare skin.
+- Expect several days of work, with the same design book and the same gates and controls.
+
+The alternative is to keep iteration 37 as it is.

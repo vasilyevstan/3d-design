@@ -896,12 +896,12 @@
      "cam": "white-1",
      "line": "lid_shut_near",
      "side": "L",
-     "note": "declared span: lid shut up to the trace corner (65 deg) where it turns down the tail face",
      "trace": [
       0.0,
       0.791
      ],
-     "declared": true
+     "declared": true,
+     "note": "declared span: lid shut up to the trace corner (65 deg) where it turns down the tail face"
     },
     {
      "cam": "white-2",
@@ -979,12 +979,12 @@
      "cam": "silver-front-left",
      "line": "bonnet_front_edge",
      "side": "LR",
-     "note": "declared span: over the grille, between the two lamp inner corners (80 / 77 deg turns); the trace runs on along both lamp tops",
      "trace": [
       0.216,
       0.531
      ],
-     "declared": true
+     "declared": true,
+     "note": "declared span: over the grille, between the two lamp inner corners (80 / 77 deg turns); the trace runs on along both lamp tops"
     },
     {
      "cam": "white-4",
@@ -1192,7 +1192,7 @@
   "shut_C": {
    "sheet": "S2",
    "type": "shut",
-   "src": "photo-side shut_door_RL_rear (d6 retrace on the black seam: belt break, straight down, corner, along the arch)",
+   "src": "photo-side shut_door_RL_rear (d6 retrace on the black seam: belt break, straight down, corner, along the arch; a fresh seed starts from the old stations line, so seed with --keep)",
    "cp": [
     [
      34.614,
@@ -1211,22 +1211,22 @@
     ],
     [
      35.81,
-     -26.41,
+     -27.088,
      20.594
     ],
     [
      33.423,
-     -26.546,
+     -27.027,
      20.62
     ],
     [
      30.698,
-     -26.54,
+     -27.067,
      18.874
     ],
     [
      28.882,
-     -26.587,
+     -26.866,
      16.918
     ]
    ],
@@ -1886,6 +1886,15 @@
      "side": "R"
     },
     {
+     "cam": "photo-front",
+     "line": "lamp_top_far",
+     "t": [
+      0.819,
+      0.181
+     ],
+     "note": "far lamp top edge (in_top -> out_top across the loop start): visible, judged (final ruling C04)"
+    },
+    {
      "cam": "silver-front-left",
      "line": "lamp_opening_near",
      "side": "L",
@@ -1912,15 +1921,6 @@
      "line": "lamp_opening_far",
      "side": "R",
      "info": true
-    },
-    {
-     "cam": "photo-front",
-     "line": "lamp_top_far",
-     "t": [
-      0.819,
-      0.181
-     ],
-     "note": "far lamp top edge (in_top -> out_top across the loop start): visible, judged (final ruling C04)"
     }
    ],
    "points": [
@@ -2646,46 +2646,46 @@
   "nose_plan_lo": {
    "sheet": "S3",
    "type": "plan",
-   "src": "face band bottom at the bumper shelf (centre on the nose profile): triangulated lamp bottoms, grille",
+   "src": "face band bottom at the bumper shelf (d7: level with the bumper top, grille bottom = bumper top 17.02): triangulated lamp bottoms, grille",
    "cp": [
     [
-     -72.585,
+     -71.95,
      0.0,
-     16.6
+     17.02
     ],
     [
-     -72.585,
+     -71.95,
      -6.357,
-     16.6
+     17.02
     ],
     [
      -71.548,
      -9.873,
-     16.6
+     17.02
     ],
     [
      -69.437,
      -17.369,
-     16.6
+     17.02
     ],
     [
      -67.595,
      -24.283,
-     16.6
+     17.02
     ],
     [
      -63.375,
      -26.48,
-     16.6
+     17.02
     ],
     [
      -56.684,
      -26.884,
-     16.6
+     17.02
     ]
    ],
    "fixed": {
-    "z": 16.6
+    "z": 17.02
    },
    "lock": [],
    "points": [
@@ -2920,46 +2920,46 @@
   "fb_plan_hi": {
    "sheet": "S3",
    "type": "plan",
-   "src": "front bumper top edge in plan (covers the bumper top line): nose profile at y 0, side traces, triangulated bumper corner",
+   "src": "front bumper top edge in plan (d7: level shelf with the face band bottom, never above it): nose profile at y 0, side traces, triangulated bumper corner",
    "cp": [
     [
      -73.98,
      0.0,
-     17.4
+     17.02
     ],
     [
      -73.98,
      -7.944,
-     17.4
+     17.02
     ],
     [
      -73.365,
      -15.527,
-     17.4
+     17.02
     ],
     [
      -72.404,
      -21.9,
-     17.4
+     17.02
     ],
     [
      -68.975,
      -25.082,
-     17.4
+     17.02
     ],
     [
      -62.235,
-     -27.176,
-     17.4
+     -27.25,
+     17.02
     ],
     [
      -54.629,
      -27.69,
-     17.4
+     17.02
     ]
    ],
    "fixed": {
-    "z": 17.4
+    "z": 17.02
    },
    "lock": [],
    "points": [
@@ -3451,107 +3451,12 @@
  },
  "log": [
   {
-   "seed_keep": "design-d5d.json",
+   "seed_keep": "design-d7-installed.json",
    "fresh": []
   },
   {
-   "round": "d5",
-   "tune_group": [
-    "nose_bumper_y0",
-    "fb_plan_hi",
-    "fb_plan_lo",
-    "bumper_front_strip",
-    "bumper_front_top"
-   ],
-   "smooth": 0.02
-  },
-  {
-   "round": "d5",
-   "tune_group": [
-    "tail_bumper_y0",
-    "rb_plan_hi",
-    "rb_plan_lo",
-    "bumper_rear_strip",
-    "bumper_rear_top"
-   ],
-   "smooth": 0.02
-  },
-  {
-   "round": "d5",
-   "tune": [
-    "bumper_front_top",
-    "bumper_rear_top"
-   ],
-   "smooth": 0.02
-  },
-  {
-   "round": "d6",
-   "tune": [
-    "nose_bumper_y0"
-   ],
-   "smooth": 0.02
-  },
-  {
-   "round": "d6",
-   "tune_group": [
-    "nose_upper_y0",
-    "nose_plan_hi",
-    "nose_plan_lo",
-    "headlamp",
-    "grille"
-   ],
-   "smooth": 0.02
-  },
-  {
-   "round": "d6",
-   "tune": [
-    "shut_C"
-   ],
-   "smooth": 0.02
-  },
-  {
-   "round": "d6",
-   "tune_group": [
-    "nose_upper_y0",
-    "nose_plan_hi",
-    "nose_plan_lo",
-    "headlamp",
-    "grille"
-   ],
-   "smooth": 0.02
-  },
-  {
-   "round": "d6",
-   "tune": [
-    "headlamp",
-    "nose_plan_hi"
-   ],
-   "smooth": 0.02
-  },
-  {
-   "round": "d6",
-   "tune_group": [
-    "nose_upper_y0",
-    "nose_plan_hi",
-    "nose_plan_lo",
-    "headlamp",
-    "grille"
-   ],
-   "smooth": 0.02
-  },
-  {
-   "round": "d6",
-   "tune": [
-    "bumper_rear_strip"
-   ],
-   "smooth": 0.02
-  },
-  {
-   "round": "d6",
-   "tune": [
-    "bumper_rear_top"
-   ],
-   "smooth": 0.02
+   "round": "d7",
+   "note": "build-3 checkpoint ruling: shut_C lower run follows the skin between the rear arch lip plane and the shoulder (end kept 0.98 ahead of the rim, as photographed); front shelf level at z 17.02 (fb_plan_hi 17.40, nose_plan_lo 16.60 before), face band centre x -71.95, corner depth >= 0.61"
   }
  ]
 }

@@ -234,13 +234,13 @@ def seed_face_tail(D):
     plan('nose_plan_hi', 'S3', [[-72.3, 0.0], [-72.2, -6.0], [-71.7, -13.0], [-70.2, -19.5], [-67.6, -23.8], [-64.0, -26.0], [-59.0, -27.0]],
          21.8, 'face band top (above the lamp tops): triangulated lamp corners', ['lamp_in_top', 'lamp_seam_top', 'lamp_out_top', 'bonnet_corner'])
     plan('nose_plan_lo', 'S3', [[-72.45, 0.0], [-72.35, -7.0], [-71.7, -15.0], [-70.3, -21.5], [-67.8, -25.0], [-64.3, -26.6], [-59.0, -27.3]],
-         16.6, 'face band bottom at the bumper shelf (centre on the nose profile): triangulated lamp bottoms, grille', ['lamp_in_bot', 'lamp_out_bot', 'grille_bot_out'])
+         17.02, 'face band bottom at the bumper shelf (d7: level with the bumper top, grille bottom = bumper top 17.02): triangulated lamp bottoms, grille', ['lamp_in_bot', 'lamp_out_bot', 'grille_bot_out'])
     plan('tail_plan_hi', 'S4', [[72.6, 0.0], [72.6, -8.0], [72.4, -16.0], [71.8, -22.5], [70.2, -26.0], [67.0, -27.4], [63.0, -27.7]],
          28.2, 'tail band top (above the lamp tops): triangulated tail-lamp corners', ['tl_in_top', 'tl_out_top', 'plate_R_top_out'])
     plan('tail_plan_lo', 'S4', [[74.0, 0.0], [74.0, -8.0], [73.8, -16.0], [73.2, -22.5], [71.6, -26.2], [68.0, -27.6], [63.0, -27.8]],
          18.6, 'tail band bottom (below the lamp bottoms): triangulated lamp bottoms, plate', ['tl_in_bot', 'tl_out_bot', 'plate_R_bot_out', 'rb_top_corner'])
     plan('fb_plan_hi', 'S3', [[-74.7, 0.0], [-74.5, -8.0], [-73.6, -16.0], [-72.0, -22.0], [-69.6, -25.6], [-66.0, -27.3], [-58.5, -27.6]],
-         17.4, 'front bumper top edge in plan (covers the bumper top line): nose profile at y 0, side traces, triangulated bumper corner', ['fb_top_corner'])
+         17.02, 'front bumper top edge in plan (d7: level shelf with the face band bottom, never above it): nose profile at y 0, side traces, triangulated bumper corner', ['fb_top_corner'])
     plan('fb_plan_lo', 'S3', [[-73.9, 0.0], [-73.7, -8.0], [-72.9, -16.0], [-71.3, -22.0], [-68.8, -25.5], [-65.3, -27.1], [-58.5, -27.4]],
          8.0, 'front bumper lower face in plan', ['fog_out_bot'])
     plan('rb_plan_hi', 'S4', [[75.2, 0.0], [75.1, -8.0], [74.6, -16.0], [73.4, -22.0], [71.0, -25.8], [67.0, -27.4], [49.5, -27.7]],

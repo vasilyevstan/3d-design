@@ -28,12 +28,20 @@ builds it once.
    - No 3D until all four pass. The sheets are published as a design book without waiting for the owner; his word
      reopens a sheet.
 3. **Build stage.**
-   - **The body:** one mirrored, regular subdivision cage lofted from the curves (spacing ≤ 1.3:1). No fitting to
-     traces, no Booleans, no decals.
-   - **Insets in the same skin:** shut lines 0.45 × 0.25 mm, strips +0.30, lenses −0.25, grille −0.6.
+   - **The body:** one mirrored, regular subdivision cage (spacing ≤ 1.3:1), fitted to the design curves themselves.
+     - A least-squares fit with a bending penalty, switched off across declared creases, steps and shuts.
+     - Never interpolated through targets generated between the curves.
+     - No fitting to traces, no Booleans, no decals.
+   - **Rejection test first:** before any full build, fit the bare skin alone (minutes, not hours).
+     - It must be fair, keep every curve and protected row, and have 0 crossings.
+     - A curve the fit cannot honour is a contradiction in the sheet: fix it there.
+   - **Insets in the same skin:** shut lines 0.45 × 0.25 mm, strips +0.30, lenses −0.25, grille −0.6, all cut as edge
+     loops of the mesh.
    - **Holes:** arches and the open windows are holes in the cage.
    - **Separate parts** (keyed 0.2 mm): wheels, mirrors, handles, exhaust.
    - **Fallback:** a region that fails twice becomes a panel from the same curves, jointed inside a shut groove.
+     - Grafting another model's panel is allowed only after the joint step has been measured at ≤ 0.20 mm along the
+       whole joint, before any graft code is written.
    - **A 3D fault is fixed in its sheet.**
 4. **Checks (fixed list).**
    - M2 to the design;

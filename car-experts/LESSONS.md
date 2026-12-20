@@ -256,3 +256,34 @@ of the matching section, with the candidate and the evidence.
   - A judge-only `sheets` run returned success on failing sheets and rewrote the receipt.
   - Now it exits non-zero on a failing sheet, and only the run that draws the book writes the receipt.
 
+
+## Round 20: three builds from the design curves, none shipped (Antares REVIEW.md Step 63)
+- **Never interpolate a subdivision cage through generated targets.**
+  - Sections built between the design curves jumped at rail ends (1.25 mm across 0.002 mm of width; 2.7 mm within 1 mm).
+  - Forcing the limit surface through them amplified every jump: fairness was 0.70 on the bare skin, 25× the limit,
+    before any detail was cut.
+  - Fit the cage to the designed curves only, with a bending penalty switched off across the declared creases, steps
+    and shuts. Let the energy, not invented points, define the surface between the curves.
+- **The fair fit is also the sheet's consistency test.**
+  - Two contradictions in a design that passed every 2D sheet were invisible on paper: a shut 0.2 mm above the arch
+    rim but 0.5 mm inboard of its lip, and an inverted bumper shelf.
+  - The fit could not honour them at any bending weight, and it located them in minutes.
+  - Run that fit before any full build, and send what it cannot honour back to the sheet.
+- **A cheap rejection test before every expensive build.**
+  - A one-hour bare-skin test, with pass numbers fixed in advance, rejected an approach in 10 minutes and then
+    confirmed the corrected design, instead of burning two more 3-hour builds.
+- **Measure a graft's joint before writing graft code.**
+  - The old model's face differed from the new body by up to 2.7 mm along the joints, with the sign changing along
+    each one: the surfaces differ in shape, not position.
+  - No rigid move or groove relocation closes that.
+- **Masks are not edges.**
+  - Lamp, grille and strip outlines painted as displacement masks on a mesh that does not follow them give saw teeth
+    and folds.
+  - Cut them as edge loops of the mesh.
+- **A gate that passes on an empty set is not a gate.**
+  - The strip-split check passed with every strip deleted, and a fairness check returned 0 on an empty sample set.
+  - Each gate now names its expected items and fails when one is missing.
+- **Perspective hides the length in a side photo.**
+  - The bumper ends seen in a long-lens side view are the near-side corners, not the centreline.
+  - A camera fitted with "centreline at ±75" and a design ending at 148.2 lie on the same lines of sight.
+  - Settle length from features with known size (number plates) or several views, never by scaling.

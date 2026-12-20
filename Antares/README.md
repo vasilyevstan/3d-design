@@ -51,10 +51,15 @@ Round 20 separates the two jobs:
 | `scripts/design.py`, `scripts/design_seed.py` | The round-20 design stage: `seed [--keep design.json]`, `tune <curves> [--group]`, `sheets` (the design book in `views/r20/`, photo overlays outside the repository; exits 1 if a sheet fails; `--no-images` writes nothing), `roster`. |
 | `agents/ref/design.json` | The design: 37 typed curves (profiles, band plans, lines drawn on the bands, lamps, grille, plate) with their evidence and rules. |
 | `agents/ref/design-roster.json` | The required rows of each sheet, frozen by `design.py roster`; a sheet fails when one is missing or demoted to shown-only. |
+| `scripts/body.py` | The round-20 body builder (builds 1–3, none shipped). `fit_cage` fits a regular subdivision cage to the design curves with a bending penalty. `Blender -b --factory-startup -P scripts/body.py -- OUTDIR 4 --bare` gives the fitted bare skin and its rejection test; without `--bare` it runs the full build with checks and renders. |
 | `scripts/blueprint.py` | The round-19 station table generator, kept to seed the first round-20 design. |
 | `Exterior-study.blend` | Round 19, iteration 37: the comparison and fallback until round 20 ships a body. |
 | `views/` | Renders of the earlier rounds, which the REVIEW.md history refers to (`views/r19/`); round 20 goes in `views/r20/`. |
 
 ## Status
 
-**Round 20, design stage closed at round d6; the 3D build starts next.** S2 and S4 pass. The panel caught a rear-door shut drawn 5 mm too far forward; it is redrawn on the real seam, and every sheet now has a frozen list of required rows. S1 (tail outline 0.62) and S3 (far headlamp top 1.50, side-photo lamp 0.74) carry to build 1 by the lead's ruling, with the STILL-WRONG list in REVIEW.md Step 62.
+**Round 20 stopped at the panel's ruled limit: iteration 37 (`Exterior-study.blend`) stays the model, and the next step is the owner's decision.**
+- **Design:** round d7 is the current design book. S2 and S4 pass. S1 (tail outline 0.62) and S3 (far headlamp top 1.50, side-photo lamp 0.74) carry their rows from d6.
+- **Builds:** three bodies were built from the curves (`scripts/body.py`), and none beat 37 at the face. The last one, a fair fit of the d7 curves, proves the sides and rear quarter smooth with no crossings.
+- **Why it stopped:** neither that fit's face and tail nor 37's (which do not meet the new body: steps up to 2.7 mm) gave a shippable car.
+- **Proposed next:** build the face and tail as patches bounded by the design curves. The details are in REVIEW.md Step 63.

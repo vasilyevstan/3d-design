@@ -1,16 +1,20 @@
-"""Round 20 build 1: the body of the 150 mm saloon as one mirrored, design-driven Catmull-Clark skin.
+"""Round 20 builds 1-3 (none shipped): the body of the 150 mm saloon as one mirrored, design-driven Catmull-Clark skin.
 
-Every cage target comes from agents/ref/design.json through design.py (sections from the rails in ZONES, ends from the
-band plans and the y = 0 profiles); the cage is solved so that its LIMIT surface interpolates the targets
-(Jacobi: cage += target - limit(cage)). Insets (shuts, strips, lenses, grille, plate) are displacements along the
-surface normal on the dense limit skin; arches and windows are holes in the cage; a 1.2 mm inner wall closes the
-body (window returns 1.2 mm); separate parts are keyed 0.2 mm into the skin.
+Build 1 interpolated generated cage targets (sections from the rails in ZONES; Jacobi on the limit surface) and
+displaced masked insets: lumpy and saw-toothed. Build 2 cut the lamp, grille, plate and strip outlines as conforming
+edge loops on a shared-station front cap and added the window tub; the base skin was still unfair. Build 3 replaces
+the interpolation with fit_cage: a regularised least-squares fit of a regular cage (adjacent column ratio <= 1.3:1) to
+dense samples of the design curves only, lam * |D2 P|^2 on the control net, dropped across the declared creases, the
+A step and the shut columns. On design d7 at lam 0.1 the body (x -56..+64.7) fits fair with 0 crossings; the face
+and tail do not, and 37's face and tail do not meet the d7 skin (joint steps up to 2.7 mm). See REVIEW.md Step 63.
 
-Two halves, one file:
     python3 body.py targets OUT.json           # design -> cage targets and check samples (needs scipy; design.py)
-    Blender -b --factory-startup -P Antares/scripts/body.py -- OUTDIR    # the build, checks, renders, .blend, STL
+    python3 body.py fit NPZ TARGETS LAM OUT    # the regularised fit (called by the Blender half)
+    Blender -b --factory-startup -P Antares/scripts/body.py -- OUTDIR [LEVEL] [--lam L] [--bare]
+                                               # --bare: fitted bare skin and the R1-R3 rejection test only;
+                                               # otherwise the build, checks, renders, .blend, STL
 """
-import json, math, os, re, subprocess, sys
+import json, math, os, re, subprocess, sys, time
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -20,7 +24,8 @@ R37_BLEND = os.path.join(ANT, 'Exterior-study.blend')
 
 NR = 15                                  # half-points per side column: 0 tuck .. 14 crown
 NK = 7                                   # cap columns: 0 = end ring .. 6 = centreline
-CAP_F = [1.0, 0.92, 0.78, 0.6, 0.4, 0.2, 0.0]     # cap columns as fractions of the ring's distance from y 0
+CAP_F = [1.0, 0.885, 0.745, 0.575, 0.385, 0.19, 0.0]   # cap columns as fractions of the ring's distance from y 0 (adjacent gaps <= 1.3:1)
+COL_HMAX, COL_GRAD = 4.5, 0.22           # regular cage: largest column gap (mm) and the gap growth per mm away from a small gap
 LAND = dict(WB=-32.55, WT=-14.65, AF=-29.56, B1=2.79, B2=4.27, CF=40.9, RT=27.41, RB=48.37)   # opening ends (no design curve)
 X_RING_F, X_RING_R = -67.0, 69.0
 SHUT_W, SHUT_D, STRIP_H, LENS_D, GRILLE_D, PLATE_D = 0.45, 0.25, 0.30, 0.25, 0.60, 0.30
@@ -42,6 +47,63 @@ GRILLE_S1, LAMP_S0, BONNET_Z = 8.64, 9.31, 20.22   # grille outer end / lamp inn
 
 
 # ====================================================================== part 1: targets (system python3 + scipy)
+FIT_DAMP = 1e-2                          # numerical guard: damp * |cage move| (rms) so cage directions no sample sees (under a sharp crease) stay put
+FIT_LAM = 0.1                            # build 3: the knee of the sweep on d6 and d7 (no lambda reached bare G3 max <= 0.03)
+FIT_SHUTS = ('shut_C', 'bonnet_shut', 'lid_shut')   # shut_C is protected; the other two lie on the creased cage row 8
+PROT_ROWS = ('crown_glass', 'dlo_top', 'belt', 'arch_front', 'arch_rear', 'shut_C')
+P_LIMITS = dict(crown_glass=0.10, dlo_top=0.109, belt=0.054, arch_front=0.088, arch_rear=0.055, shut_C=0.10)   # build-2 ruling 3
+
+
+def graded_cols(xaf, xar, x_step):
+    """Regular cage columns: the arch columns (named), the end rings and the opening landmarks are fixed; every free
+    span is filled from a size field h(x) = min(HMAX, g_s + GRAD * distance to each small gap s), equal steps in
+    integral(1/h), so adjacent gaps stay within 1.3:1 outside the arch columns."""
+    fixed = {X_RING_F: ('ring', X_RING_F), X_RING_R: ('ring', X_RING_R)}
+    for i, x in enumerate(xaf): fixed[float(x)] = ('archF', i)
+    for i, x in enumerate(xar): fixed[float(x)] = ('archR', i)
+    for k in ('WB', 'AF', 'WT', 'B1', 'B2', 'RT'): fixed[LAND[k]] = ('x', LAND[k])
+    fixed[x_step + 0.55] = ('x', x_step + 0.55)
+    src = [(LAND['WB'], LAND['AF'], 1.0), (LAND['B1'], LAND['B2'], LAND['B2'] - LAND['B1']),
+           (xaf[0], xaf[0], 1.69), (xaf[-1], xaf[-1], 1.73), (xar[0], xar[0], 1.3), (xar[-1], xar[-1], 1.74),
+           (X_RING_F, X_RING_F, 3.0), (X_RING_R, X_RING_R, 3.0)]
+
+    def h(x):
+        return min([COL_HMAX] + [g + COL_GRAD * max(a - x, x - b, 0.0) for a, b, g in src])
+    fx = sorted(fixed); out = [fixed[fx[0]]]
+    for a, b in zip(fx[:-1], fx[1:]):
+        if fixed[a][0] == fixed[b][0] and fixed[a][0] in ('archF', 'archR'): out.append(fixed[b]); continue
+        xx = np.linspace(a, b, 401); xm = 0.5 * (xx[1:] + xx[:-1])
+        f = np.r_[0, np.cumsum(np.diff(xx) / np.array([h(x) for x in xm]))]; n = max(1, int(round(f[-1])))
+        out += [('x', float(np.interp(k * f[-1] / n, f, xx))) for k in range(1, n)] + [fixed[b]]
+    return out
+
+
+def fit_data(dz, D, C):
+    """Build 3 data: dense 0.5 mm samples of the on-skin design curves (the 27 judged by G2, plus shut_C, a protected
+    row) and the design sections (design.py SECTION_X), folded to the left side. Weight 4 on the protected rows."""
+    out = []; L = LAND
+    for name, cv in C.items():
+        if cv.get('type') == 'section' or (name in SHUT_NAMES and name not in FIT_SHUTS): continue
+        P = resample3(dz.evaluate(cv, 3000), 0.5); P[:, 1] = -np.abs(P[:, 1]); x = P[:, 0]
+        keep = np.abs(x) <= D['fixed']['L'] / 2 + 0.05
+        if name == 'crown_glass': keep &= ~(((x > L['WB']) & (x < L['WT'])) | ((x > L['RT']) & (x < L['RB'])))
+        if name == 'shoulder':                         # the side's widest line ends where the band plans take the corner;
+            ends = [dz.evaluate(C[k], 400) for k in ('nose_plan_hi', 'tail_plan_hi')]     # beyond, it lies off the body
+            keep &= (x >= ends[0][np.argmin(ends[0][:, 1]), 0]) & (x <= ends[1][np.argmin(ends[1][:, 1]), 0])
+        P = P[keep]
+        if name == 'rubbing_strip': P[:, 1] += dz.STRIP_PROUD          # the strip face is proud; the skin is under it
+        out.append(dict(name=name, w=4.0 if name in PROT_ROWS else 1.0, pts=P.round(5).tolist()))
+    for x in dz.SECTION_X:
+        P, _ = dz.section_at(D, x, 400)
+        if P is None: continue
+        P = resample3(P, 0.5); P[:, 1] = -np.abs(P[:, 1])
+        zb = {n_: float(np.interp(x, *np.array(sorted((q[0], q[2]) for q in dz.evaluate(C[n_], 2000))).T)) for n_ in ('belt', 'dlo_top')}
+        dlo = L['AF'] <= x <= L['B1'] or L['B2'] <= x <= L['CF']; scr = L['WB'] <= x <= L['WT'] or L['RT'] <= x <= L['RB']
+        P = P[~((dlo & (P[:, 2] > zb['belt'] + 0.3) & (P[:, 2] < zb['dlo_top'] - 0.3)) | (scr & (P[:, 2] > zb['dlo_top'] + 0.3)))]
+        out.append(dict(name=f'section_{x:g}', w=1.0, pts=P.round(5).tolist()))
+    return out
+
+
 def targets_main(out):
     sys.path.insert(0, HERE)
     import design as dz
@@ -49,6 +111,8 @@ def targets_main(out):
 
     def ev(name, m=400):
         return dz.evaluate(C[name], m)
+
+    fit = fit_data(dz, D, C)                             # build 3: design curves and design sections (before ZONES changes)
 
     # ---- composite rails for the side sections: edge = bonnet_shut | A step | belt | C pillar | lid_shut; crown
     bs, be, ls = ev('bonnet_shut', 300), ev('belt', 300), ev('lid_shut', 300)
@@ -166,14 +230,7 @@ def targets_main(out):
 
     AF_top, AR_top = arch_cols(AFc, 9), arch_cols(ARc, 11)
     # columns (x of the station; arch columns carry their own row-4 point)
-    cols = [('ring', X_RING_F), ('x', -64.0), ('x', -61.0)]
-    cols += [('archF', i) for i in range(len(AF_top))]
-    cols += [('x', -34.6), ('x', LAND['WB']), ('x', x_step + 0.55), ('x', LAND['AF']), ('x', -26.0), ('x', -22.0),
-             ('x', -18.3), ('x', LAND['WT']), ('x', -10.0), ('x', -5.0), ('x', -0.5), ('x', LAND['B1']), ('x', LAND['B2']),
-             ('x', 8.5), ('x', 13.0), ('x', 17.5), ('x', 22.0), ('x', 25.2)]
-    cols += [('archR', i) for i in range(len(AR_top))]
-    cols += [('x', 53.0), ('x', 56.5), ('x', 60.0), ('x', 63.0), ('x', 66.0), ('ring', X_RING_R)]
-
+    cols = graded_cols(AF_top[:, 0], AR_top[:, 0], x_step)
     def col_x(c):
         k, v = c
         if k == 'archF': return float(AF_top[v, 0])
@@ -347,18 +404,22 @@ def targets_main(out):
                 q = [idx[(tag, a, k)], idx[(tag, a + 1, k)], idx[(tag, a + 1, k + 1)], idx[(tag, a, k + 1)]]
                 faces.append(q[::-1] if flip else q)
     creases = []
+    shelf_x = (ev('nose_plan_lo')[:, 0].max(), ev('tail_plan_lo')[:, 0].min())
 
     def cr(ka, kb, w=1.0): creases.append([idx[ka], idx[kb], w])
     for i in range(NC - 1):
         x0, x1 = XC[i], XC[i + 1]
-        cr(('m', i, 8), ('m', i + 1, 8))                                    # bonnet shut / belt / lid shut
+        if not (x0 >= be[-1, 0] - 0.01 and x1 <= ls[0, 0] + 0.01):          # bonnet shut / belt / lid shut; none in
+            cr(('m', i, 8), ('m', i + 1, 8))                                # the C-pillar gap (no designed line there)
         if LAND['AF'] - 0.1 <= x0 and x1 <= LAND['CF'] + 0.1: cr(('m', i, 9), ('m', i + 1, 9))   # dlo_top
         if not (iAF0 <= i < iAF1 or iAR0 <= i < iAR1):
             bump = i < iAF0 or i >= iAR1
             cr(('m', i, 1), ('m', i + 1, 1))                                # sill / bumper bottom
             cr(('m', i, 3), ('m', i + 1, 3), 0.0 if bump else 1.0)         # rubbing strip line (strip inset carries it)
             if bump:
-                cr(('m', i, 4), ('m', i + 1, 4)); cr(('m', i, 5), ('m', i + 1, 5))   # bumper top + shelf back
+                cr(('m', i, 4), ('m', i + 1, 4))                            # bumper top (step curve)
+                if x1 <= shelf_x[0] + 0.01 or x0 >= shelf_x[1] - 0.01:      # shelf back only where a band bottom
+                    cr(('m', i, 5), ('m', i + 1, 5))                        # (nose/tail_plan_lo) declares it
     for tag in 'fr':
         for k in range(NK - 1):
             for a, w in ((1, 1.0), (4, 1.0), (5, 1.0), (7, 0.0), (8, 1.0)):
@@ -367,6 +428,11 @@ def targets_main(out):
     iS = I['WB']
     for j in range(1, 8):
         pass
+    # columns where the along-x smoothing term is dropped: the A step (WB and the column behind it) and the shut lines
+    def near_col(x): return int(np.argmin(np.abs(np.array(XC) - x)))
+    shut_cols = dict(A_step=[I['WB'], cols.index(('x', x_step + 0.55))])
+    for nm in ('shut_B', 'shut_C'):
+        P_ = ev(nm, 400); shut_cols[nm] = [near_col(float(P_[np.argmax(P_[:, 2]), 0]))]
     # check samples: every designed curve that lies on the skin
     samples = {}
     for name, cv in C.items():
@@ -388,7 +454,7 @@ def targets_main(out):
     # projected traces for the carried rows (camera, trace polyline) are judged in the Blender half via lines/
     T = dict(verts=verts, faces=faces, holes=holes, creases=creases, NC=NC, NR=NR, XC=XC,
              cols=[list(map(str, c)) for c in cols], I=I, arch=dict(F=[iAF0, iAF1], R=[iAR0, iAR1]),
-             x_step=x_step, samples=samples, bands=bands, insets=insets, fixed=D['fixed'],
+             x_step=x_step, samples=samples, fit=fit, shut_cols=shut_cols, bands=bands, insets=insets, fixed=D['fixed'],
              arch_curves=dict(F=AFc[::10].tolist(), R=ARc[::10].tolist()),
              idx_side=[[idx[('m', i, j)] for j in range(NR)] for i in range(NC)],
              idx_cap={t: [[idx[(t, a, k)] for k in range(NK)] for a in range(9)] for t in 'fr'})
@@ -480,21 +546,71 @@ def build_cage(T, log):
     return ob, H, cen, full
 
 
-def solve_cage(ob, H, cen, full, log, iters=120):
-    """Jacobi: cage += target - limit(cage), so the Catmull-Clark limit surface interpolates the design targets."""
+def limit_stencils(ob, level, log):
+    """The Catmull-Clark limit points at `level` are a fixed linear map of the cage: S (n_limit x n_cage). Cage vertices
+    more than 4 face-steps apart share no limit point, so one evaluation per colour gives every stencil: x = 1 on the
+    colour's vertices, y = their index + 1 (the owner of each limit point is y / x - 1)."""
+    import bpy
+    from collections import deque
+    ss = ob.modifiers['ss']; me = ob.data; n = len(me.vertices); co_save = np.empty(n * 3); me.vertices.foreach_get('co', co_save)
+    nb = [set() for _ in range(n)]
+    for p in me.polygons:
+        vs = list(p.vertices)
+        for a in vs: nb[a].update(vs)
+    color = np.full(n, -1)
+    for v in range(n):
+        B, fr = {v}, {v}
+        for _ in range(4): fr = set().union(*(nb[u] for u in fr)) - B; B |= fr
+        used = {int(color[u]) for u in B if color[u] >= 0}; c = 0
+        while c in used: c += 1
+        color[v] = c
+    ss.levels = ss.render_levels = level
+    rows, cols, vals = [], [], []; bad = 0
+    for c in range(int(color.max()) + 1):
+        sel = color == c; X = np.zeros((n, 3)); X[sel, 0] = 1.0; X[sel, 1] = np.flatnonzero(sel) + 1
+        me.vertices.foreach_set('co', X.ravel()); me.update()
+        dg = bpy.context.evaluated_depsgraph_get(); m = ob.evaluated_get(dg).to_mesh()
+        L = np.empty(len(m.vertices) * 3); m.vertices.foreach_get('co', L); ob.evaluated_get(dg).to_mesh_clear(); L = L.reshape(-1, 3)
+        nz = np.abs(L[:, 0]) > 1e-7; j = np.rint(L[nz, 1] / L[nz, 0]).astype(int) - 1
+        ok = (j >= 0) & (j < n); ok[ok] &= color[j[ok]] == c; bad += int((~ok).sum())
+        rows.append(np.flatnonzero(nz)[ok]); cols.append(j[ok]); vals.append(L[nz, 0][ok])
+    me.vertices.foreach_set('co', co_save); me.update()
+    dg = bpy.context.evaluated_depsgraph_get(); m = ob.evaluated_get(dg).to_mesh(); Lc, fv = mesh_arrays(m); ob.evaluated_get(dg).to_mesh_clear()
+    ss.levels = ss.render_levels = 1
+    r, cc, vv = np.concatenate(rows), np.concatenate(cols), np.concatenate(vals); C0 = co_save.reshape(-1, 3)
+    pred = np.zeros_like(Lc)
+    for k in range(3): np.add.at(pred[:, k], r, vv * C0[cc, k])
+    rs = np.bincount(r, vv, len(Lc))
+    log(f'stencils level {level}: {int(color.max()) + 1} colours, {len(vv)} entries for {len(Lc)} limit points, undecoded {bad};'
+        f' row sums {rs.min():.6f}..{rs.max():.6f}; S @ cage vs Blender limit max {np.abs(pred - Lc).max():.2e} mm')
+    return r, cc, vv, Lc, fv
+
+
+def fit_cage(ob, H, cen, full, T, lam, work, log, level=3):
+    """Build 3 (ruling B): regularised least-squares fit of the cage to the design curves only. The limit stencils come
+    from Blender; the solve (scipy lsqr) runs in python3 (`body.py fit`)."""
     import bpy
     ss = ob.modifiers.new('ss', 'SUBSURF'); ss.levels = ss.render_levels = 1; ss.quality = 3; ss.use_limit_surface = True
     ss.boundary_smooth = 'PRESERVE_CORNERS'; ss.use_creases = True; ss.use_custom_normals = False
-    Tf = full(H); N = len(Tf); Vh = H.copy(); n = len(H); hist = []
-    for it in range(iters + 1):
-        dg = bpy.context.evaluated_depsgraph_get(); ev = ob.evaluated_get(dg); m = ev.to_mesh()
-        L = np.empty(len(m.vertices) * 3); m.vertices.foreach_get('co', L); ev.to_mesh_clear(); L = L.reshape(-1, 3)[:N]
-        R = Tf - L; r = np.linalg.norm(R[:n], axis=1); hist.append(float(r.max()))
-        if it % 20 == 0 or it == iters: log(f'jacobi {it}: max {r.max():.4f} p90 {np.quantile(r, 0.9):.4f} mean {r.mean():.4f} mm')
-        if it == iters: break
-        Vh += 0.9 * R[:n]; Vh[cen, 1] = 0.0; Vh[:, 1] = np.minimum(Vh[:, 1], 0.0)
-        ob.data.vertices.foreach_set('co', full(Vh).ravel()); ob.data.update()
-    return hist
+    r, c, v, Lc, fvL = limit_stencils(ob, level, log)
+    me = ob.data; ev_ = np.array([e.vertices[:] for e in me.edges]); cw = np.empty(len(me.edges)); me.attributes['crease_edge'].data.foreach_get('value', cw)
+    Fc = np.array([p.vertices[:] for p in me.polygons]); n = len(H)
+    used = sorted({i for f in T['faces'] for i in f}); rm = np.full(len(T['verts']), -1); rm[used] = np.arange(len(used))
+    skipv = np.array(sorted({int(rm[T['idx_side'][i][j]]) for k_, cs in T['shut_cols'].items() for i in cs
+                             for j in (range(5, NR) if k_ == 'A_step' else range(1, 9)) if rm[T['idx_side'][i][j]] >= 0}), int)
+    tuck = [(int(rm[T['idx_side'][i][0]]), int(rm[T['idx_side'][i][1]])) for i in range(T['NC'])]
+    tuck += [(int(rm[T['idx_cap'][t][0][k]]), int(rm[T['idx_cap'][t][1][k]])) for t in 'fr' for k in range(NK)]
+    tuck = np.array([p for p in tuck if min(p) >= 0], int)
+    npz = os.path.join(work, 'fit_in.npz'); outp = os.path.join(work, f'fit_out_{lam:g}.npz')
+    np.savez(npz, r=r, c=c, v=v, Lc=Lc, fvL=fvL, co=full(H), n=n, cen=cen, edges=ev_, cw=cw, faces=Fc, skipv=skipv, tuck=tuck)
+    t0 = time.time()
+    res = subprocess.run(['/usr/bin/python3', os.path.abspath(__file__), 'fit', npz, os.path.join(work, 'targets.json'), repr(lam), outp],
+                         capture_output=True, text=True)
+    for ln in (res.stdout + res.stderr).splitlines(): log('fit|', ln)
+    if res.returncode: raise RuntimeError('fit failed')
+    Hn = np.load(outp)['H']; me.vertices.foreach_set('co', full(Hn).ravel()); me.update()
+    log(f'fit_cage lambda {lam:g}: {time.time() - t0:.1f} s, cage moved max {np.abs(Hn - H).max():.3f} mm')
+    return dict(json.load(open(outp.replace('.npz', '.json'))))
 
 
 def dense_skin(ob, level, log):
@@ -1027,7 +1143,7 @@ def fairness(bvh, feat_kd, planes=None, step=1.0, lim=0.03, near=2.0, region=Non
     from mathutils import Vector
     if planes is None:
         planes = [('z', z) for z in np.arange(9.0, 44.1, 2.0)] + [('x', x) for x in np.arange(-70.0, 72.1, 4.0)]
-    worst, rows, n_ok, n_bad = (0.0, None), [], 0, 0
+    worst, rows, n_ok, n_bad, hot = (0.0, None), [], 0, 0, []
     for ax, v in planes:
         if ax == 'z': O = Vector((0, 0, v)); th = np.linspace(-np.pi, np.pi, 6000, endpoint=False); D = [Vector((math.cos(t), math.sin(t), 0)) for t in th]
         else: O = Vector((v, 0, 18.0)); th = np.linspace(-np.pi, np.pi, 3000, endpoint=False); D = [Vector((0, math.cos(t), math.sin(t))) for t in th]
@@ -1056,8 +1172,16 @@ def fairness(bvh, feat_kd, planes=None, step=1.0, lim=0.03, near=2.0, region=Non
             if region is not None: ok &= np.linalg.norm(Q[1:-2] - region[0], axis=1) < region[1]
             if not ok.any(): continue
             n_ok += int(ok.sum()); n_bad += int((v3[ok] > lim).sum()); k = int(np.argmax(np.where(ok, v3, 0)))
+            hot += [(float(v3[i]), Q[i + 1]) for i in np.flatnonzero(ok & (v3 > lim))]
             if v3[k] * ok[k] > worst[0]: worst = (float(v3[k]), Q[k + 1].round(2).tolist(), f'{ax}={v:g}')
-    return dict(max=round(worst[0], 4), at=worst[1], plane=worst[2] if worst[1] else None, samples=n_ok, over=n_bad)
+    top = []
+    for v, q in sorted(hot, key=lambda t: -t[0]):
+        if all(np.linalg.norm(np.abs(q) - np.abs(np.array(t[1]))) > 4.0 for t in top): top.append((round(v, 3), q.round(1).tolist()))
+        if len(top) == 10: break
+    hb = [(v, q) for v, q in hot if -56 <= q[0] <= 64.7]
+    body = dict(over=len(hb), max=round(max((v for v, _ in hb), default=0.0), 4),
+                at=max(hb, key=lambda t: t[0])[1].round(2).tolist() if hb else None)
+    return dict(max=round(worst[0], 4), at=worst[1], plane=worst[2] if worst[1] else None, samples=n_ok, over=n_bad, hot=top, body=body)
 
 
 def feature_points(T, co, fv, proj):
@@ -1317,11 +1441,11 @@ def tub_rays(objs, tub_name, loops, co1, cob, nouter, log, reach=15.0):
     n_all = sum(tot[k] for k in CL); return tot['black'], n_all, tot, worst
 
 
-def build_body(T, outdir, level, log):
-    """cage -> solved limit skin (dense) -> insets -> closed 1.2 mm body. Returns a dict of arrays/objects."""
+def build_body(T, outdir, level, log, lam):
+    """cage -> fitted limit skin (dense) -> insets -> closed 1.2 mm body. Returns a dict of arrays/objects."""
     import bpy
     ob, H, cen, full = build_cage(T, log)
-    hist = solve_cage(ob, H, cen, full, log)
+    hist = fit_cage(ob, H, cen, full, T, lam, os.path.join(outdir, 'work'), log)
     co0, fv = dense_skin(ob, level, log)
     sk = Skin(co0, fv); log('skin trees built')
     cobare = co0.copy(); disp, label, proj, info, nrm, fover = insets(T, sk, log)
@@ -1360,10 +1484,67 @@ def zebra_crop(outdir, P, n, log, name='zebra_worst.png'):
     log('zebra crop', name, 'at', list(np.round(P, 2)), 'normal', list(np.round(n, 2)))
 
 
+def design_mask(T, co, fv):
+    """Frozen design feature mask for the bare-skin fairness (R1): the designed feature lines (not the profiles, the soft
+    shoulder or construction lines), the designed inset outlines, and the designed openings (open boundaries)."""
+    from mathutils.kdtree import KDTree
+    pts = []
+    for n, sm in T['samples'].items():
+        if sm['type'] in ('profile', 'radius', 'section') or n in CONSTRUCTION: continue
+        P = resample3(np.array(sm['pts']), 0.25); pts += [P, P * [1, -1, 1]]
+    for n, ins in T['insets'].items():
+        P = resample3(np.array(ins['xyz']), 0.25); pts += [P, P * [1, -1, 1]]
+    E, cnt, _, _ = edge_table(fv); pts.append(co[np.unique(E[cnt == 1])])
+    A = np.vstack(pts); kd = KDTree(len(A))
+    for i, p in enumerate(A): kd.insert(p, i)
+    kd.balance(); return kd
+
+
+def bare_main(T, outdir, level, lam, log):
+    """Build 3 rejection test (ruling 4) on the bare fitted skin: R1 fairness, R2 fidelity + protected rows, R3 crossings."""
+    import bpy
+    from mathutils.bvhtree import BVHTree
+    ob, H, cen, full = build_cage(T, log)
+    fr = fit_cage(ob, H, cen, full, T, lam, os.path.join(outdir, 'work'), log)
+    co, fv = dense_skin(ob, level, log); bvh = BVHTree.FromPolygons(co.tolist(), fv.tolist(), all_triangles=False)
+    N = dict(lam=lam, level=level, fit={k: v for k, v in fr.items() if k != 'per'})
+    FA = fairness(bvh, design_mask(T, co, fv)); lim_n = FA['samples'] * 115 / 2290
+    r1 = FA['max'] <= 0.10 and FA['over'] <= lim_n
+    log('R1 G3 bare (frozen design mask)', json.dumps(FA), f'| limit max 0.10 and over <= {lim_n:.0f} (115/2290 of samples):', 'PASS' if r1 else 'FAIL',
+        '| G3 0.03:', 'PASS' if FA['max'] <= 0.03 else 'FAIL')
+    Sm = dict(T['samples']); rs = np.array(Sm['rubbing_strip']['pts']); rs[:, 1] = np.sign(rs[:, 1]) * (np.abs(rs[:, 1]) - 0.30)
+    Sm['rubbing_strip'] = dict(Sm['rubbing_strip'], pts=rs.tolist())     # bare skin: the strip's section line (0.30 under its face)
+    F = fidelity(dict(T, samples=Sm), bvh, bvh)
+    for k, v in sorted(F.items(), key=lambda kv: -kv[1]['p90']): log('fid', k, v)
+    g = {k: v for k, v in F.items() if not v['guide']}; worst = max(g.values(), key=lambda v: v['p90'])
+    over = {k: v['p90'] for k, v in g.items() if v['p90'] > 0.20}; pbad = {k: (F[k]['p90'], P_LIMITS[k]) for k in PROT_ROWS if F[k]['p90'] > P_LIMITS[k]}
+    r2 = not over and not pbad
+    log('R2 G2 bare: worst p90', worst['p90'], 'curves > 0.20:', over, '| protected', {k: (F[k]['p90'], P_LIMITS[k]) for k in PROT_ROWS},
+        'over limit:', pbad, 'PASS' if r2 else 'FAIL', '| G2 0.10 count', sum(v['p90'] <= 0.10 for v in g.values()), '/', len(g))
+    nx, w = crossings(co, fv, log); r3 = nx == 0
+    cx = co[fv[crossings.pairs[:, 0]]].mean(1) if nx else np.zeros((0, 3)); inb = (cx[:, 0] >= -56) & (cx[:, 0] <= 64.7)
+    reg3 = dict(body=int(inb.sum()), face=int((cx[:, 0] < -56).sum()), tail=int((cx[:, 0] > 64.7).sum()),
+                where_body=cx[inb][:5].round(2).tolist())
+    log('R3 by region (body x -56..64.7 / face / tail):', reg3)
+    f0 = fv[len(fv) // 3]; c0 = co[f0].mean(0); loc = np.flatnonzero(np.linalg.norm(co[fv].mean(1) - c0, axis=1) < 4)
+    from mathutils import Matrix, Vector
+    Rm = np.array(Matrix.Rotation(math.radians(50), 3, Vector(co[f0[1]] - co[f0[0]]).normalized()))
+    patch = (co[f0] - c0) * 3 @ Rm.T + c0; nx_c, _ = crossings(np.vstack([co, patch]), np.vstack([fv[loc], [len(co) + np.arange(4)]]), log)
+    log('R3 G1 bare crossings', nx, w, 'PASS' if r3 else 'FAIL', '| CONTROL tilted duplicate patch -> crossings', nx_c, 'FAIL' if nx_c else 'PASSES (control broken)')
+    N.update(R1=dict(FA, pass_=r1), R2=dict(worst=worst['p90'], over=over, prot={k: F[k]['p90'] for k in PROT_ROWS}, pbad=pbad, pass_=r2,
+             per={k: v['p90'] for k, v in F.items()}), R3=dict(cross=nx, ctrl=nx_c, pass_=r3, region=reg3))
+    json.dump(N, open(os.path.join(outdir, 'work', f'bare_{lam:g}.json'), 'w'), default=str)
+    me = mesh_from_arrays('bare', co, fv); bo = bpy.data.objects.new('bare', me); bpy.context.scene.collection.objects.link(bo)
+    ob.hide_render = True
+    bpy.ops.wm.save_as_mainfile(filepath=os.path.join(outdir, f'bare_{lam:g}.blend'), compress=True)
+    log('BARE DONE', json.dumps({k: N[k] for k in ('lam', 'R3')}, default=str), 'R1', r1, 'R2', r2, 'R3', r3)
+
+
 def blender_main(argv):
     import bpy
     if argv and argv[0] == '--r37': return r37_main(argv[1:])
     outdir = argv[0]; level = int(argv[1]) if len(argv) > 1 else 5
+    lam = float(argv[argv.index('--lam') + 1]) if '--lam' in argv else FIT_LAM
     work = os.path.join(outdir, 'work'); os.makedirs(work, exist_ok=True)
     log = _log_to(os.path.join(outdir, 'build.log')); log('==== body.py build, level', level)
     tj = os.path.join(work, 'targets.json')
@@ -1371,7 +1552,8 @@ def blender_main(argv):
     T = json.load(open(tj))
     bpy.ops.wm.read_factory_settings(use_empty=True)
     sc = bpy.context.scene; sc.unit_settings.system = 'METRIC'; sc.unit_settings.scale_length = 0.001
-    B = build_body(T, outdir, level, log)
+    if '--bare' in argv: return bare_main(T, outdir, level, lam, log)
+    B = build_body(T, outdir, level, log, lam)
     co0, co1, fv = B['co0'], B['co1'], B['fv']
     E, cnt, _, _ = edge_table(fv); el = np.linalg.norm(co1[E[:, 0]] - co1[E[:, 1]], axis=1)
     near_ins = np.isin(E[:, 0], np.flatnonzero(B['disp'] != 0))
@@ -1827,6 +2009,106 @@ def rows_main(outdir):
     open(os.path.join(outdir, 'rows.log'), 'w').write('\n'.join(lines) + '\n')
 
 
+def closest_on_tris(P, A, B, C):
+    """Closest points of P on triangles (A, B, C) (row-wise): barycentric (u, v, w) and squared distance."""
+    ab, ac, ap = B - A, C - A, P - A
+    d1, d2 = (ab * ap).sum(1), (ac * ap).sum(1); bp = P - B; d3, d4 = (ab * bp).sum(1), (ac * bp).sum(1)
+    cp = P - C; d5, d6 = (ab * cp).sum(1), (ac * cp).sum(1)
+    va = d3 * d6 - d5 * d4; vb = d5 * d2 - d1 * d6; vc = d1 * d4 - d3 * d2
+    den = va + vb + vc; den = np.where(np.abs(den) < 1e-30, 1e-30, den)
+    v = vb / den; w = vc / den; bary = np.c_[1 - v - w, v, w]
+    cases = [(d1 <= 0) & (d2 <= 0), (d3 >= 0) & (d4 <= d3), (d6 >= 0) & (d5 <= d6)]
+    for k, m in enumerate(cases): bary[m] = np.eye(3)[k]
+    m = (vc <= 0) & (d1 >= 0) & (d3 <= 0) & ~(cases[0] | cases[1] | cases[2])
+    t = d1[m] / np.where(d1[m] - d3[m] == 0, 1e-30, d1[m] - d3[m]); bary[m] = np.c_[1 - t, t, 0 * t]
+    m2 = (vb <= 0) & (d2 >= 0) & (d6 <= 0) & ~(cases[0] | cases[1] | cases[2] | m)
+    t = d2[m2] / np.where(d2[m2] - d6[m2] == 0, 1e-30, d2[m2] - d6[m2]); bary[m2] = np.c_[1 - t, 0 * t, t]
+    m3 = (va <= 0) & ((d4 - d3) >= 0) & ((d5 - d6) >= 0) & ~(cases[0] | cases[1] | cases[2] | m | m2)
+    t = (d4[m3] - d3[m3]) / np.where((d4[m3] - d3[m3]) + (d5[m3] - d6[m3]) == 0, 1e-30, (d4[m3] - d3[m3]) + (d5[m3] - d6[m3]))
+    bary[m3] = np.c_[0 * t, 1 - t, t]
+    Q = bary[:, :1] * A + bary[:, 1:2] * B + bary[:, 2:] * C
+    return bary, ((P - Q) ** 2).sum(1)
+
+
+def fit_main(argv):
+    """python3 + scipy: min sum w_i |S(u_i) - d_i|^2 / sum w + lam * sum |D2 P|^2 / n_D2 over the half cage (mirrored,
+    centre line y = 0). S(u_i) = limit point at the sample's closest-point parameter (refreshed twice); D2 along the
+    rows and columns of the control net, dropped across creases, the A step and the shut columns."""
+    import scipy.sparse as sp
+    from scipy.sparse.linalg import lsqr
+    from scipy.spatial import cKDTree
+    npz, tj, lam, outp = argv[0], argv[1], float(argv[2]), argv[3]
+    Z = np.load(npz); T = json.load(open(tj)); n = int(Z['n']); cen = Z['cen']; co = Z['co']; Nc = len(co); nonc = np.flatnonzero(~cen)
+    S = sp.csr_matrix((Z['v'], (Z['r'], Z['c'])), shape=(len(Z['Lc']), Nc))
+    hidx = np.r_[np.arange(n), nonc]; ysg = np.r_[np.ones(n), -np.ones(len(nonc))]
+    Mx = sp.csr_matrix((np.ones(Nc), (np.arange(Nc), hidx)), shape=(Nc, n))
+    My = sp.csr_matrix((ysg, (np.arange(Nc), hidx)), shape=(Nc, n))[:, nonc]
+    # ---- D2 rows on the control net
+    E = Z['edges']; cw = Z['cw']; Fc = Z['faces']
+    ekey = {tuple(sorted(map(int, e))): k for k, e in enumerate(E)}
+    efaces = [[] for _ in range(len(E))]
+    for fi, f in enumerate(Fc):
+        for k in range(len(f)): efaces[ekey[tuple(sorted((int(f[k]), int(f[(k + 1) % len(f)]))))]].append(fi)
+    vnb = [[] for _ in range(Nc)]
+    for k, (a, b) in enumerate(E): vnb[a].append((int(b), k)); vnb[b].append((int(a), k))
+    crease = cw > 0; cv = np.zeros(Nc, bool); cv[E[crease].ravel()] = True; skip = set(map(int, Z['skipv']))
+    R_r, R_c, R_v = [], [], []; nr = 0; dropped = dict(crease=0, step_shut=0, irregular=0)
+    for v in range(n):
+        nbs = vnb[v]; pairs = [(a, b) for i, a in enumerate(nbs) for b in nbs[i + 1:] if not set(efaces[a[1]]) & set(efaces[b[1]])]
+        bnd = sum(len(efaces[k]) == 1 for _, k in nbs)
+        if not ((len(nbs) == 4 and bnd == 0 and len(pairs) == 2) or (len(nbs) == 3 and bnd == 2 and len(pairs) == 1)):
+            dropped['irregular'] += 1; continue
+        for (a, ka), (b, kb) in pairs:
+            if cv[v] and not (crease[ka] and crease[kb]): dropped['crease'] += 1; continue
+            if v in skip:
+                d = co[a] - co[b]
+                if abs(d[0]) > abs(d[2]): dropped['step_shut'] += 1; continue
+            R_r += [nr] * 3; R_c += [a, v, b]; R_v += [1.0, -2.0, 1.0]; nr += 1
+    tk = Z['tuck']; nt = len(tk)                       # the underside tuck holds its designed offset from row 1 (no sample sees it)
+    for a, b in tk: R_r += [nr, nr]; R_c += [int(a), int(b)]; R_v += [1.0, -1.0]; nr += 1
+    R = sp.csr_matrix((R_v, (R_r, R_c)), shape=(nr, Nc)); r0 = np.zeros((nr, 3)); r0[nr - nt:] = co[tk[:, 0]] - co[tk[:, 1]]
+    # ---- data
+    names, D, W = [], [], []
+    for f in T['fit']:
+        P = np.array(f['pts']); names += [f['name']] * len(P); D.append(P); W.append(np.full(len(P), f['w']))
+    D = np.vstack(D); W = np.concatenate(W); names = np.array(names); sd = np.sqrt(W / W.sum()); sr = math.sqrt(lam / nr) if nr else 0.0
+    fvL = Z['fvL']; tri = np.vstack([fvL[:, [0, 1, 2]], fvL[:, [0, 2, 3]]])
+    X = co[:n].copy(); log_ = []
+
+    def limit(Xh):
+        return np.c_[S @ (Mx @ Xh[:, 0]), S @ (My @ Xh[nonc, 1]), S @ (Mx @ Xh[:, 2])]
+
+    def project(Xh):
+        L = limit(Xh); cent = L[tri].mean(1); left = cent[:, 1] <= 0.02; ti = np.flatnonzero(left)
+        kd = cKDTree(cent[ti]); _, cand = kd.query(D, k=16); best = np.full(len(D), np.inf); bb = np.zeros((len(D), 3)); bt = np.zeros(len(D), int)
+        for j in range(cand.shape[1]):
+            t = tri[ti[cand[:, j]]]; bary, d2 = closest_on_tris(D, L[t[:, 0]], L[t[:, 1]], L[t[:, 2]])
+            m = d2 < best; best[m] = d2[m]; bb[m] = bary[m]; bt[m] = ti[cand[m, j]]
+        Bm = sp.csr_matrix((bb.ravel(), (np.repeat(np.arange(len(D)), 3), tri[bt].ravel())), shape=(len(D), len(L)))
+        return Bm @ S, np.sqrt(best)
+    t0 = time.time()
+    for it in range(3):
+        A, dist = project(X)
+        print(f'iter {it}: data distance before solve p50 {np.median(dist):.4f} p90 {np.quantile(dist, .9):.4f} max {dist.max():.4f}')
+        for k, M in ((0, Mx), (1, My), (2, Mx)):
+            K = sp.vstack([sp.diags(sd) @ (A @ M), sr * (R @ M)]).tocsr(); rhs = np.r_[sd * D[:, k], sr * r0[:, k]]
+            x0 = X[:, k] if k != 1 else X[nonc, 1]
+            sol = lsqr(K, rhs - K @ x0, damp=FIT_DAMP / math.sqrt(len(x0)), atol=1e-12, btol=1e-12, iter_lim=200000); x1 = x0 + sol[0]
+            if k == 1: X[nonc, 1] = x1; X[cen, 1] = 0.0
+            else: X[:, k] = x1
+            print(f'  lsqr coord {k}: istop {sol[1]} iters {sol[2]} residual {sol[3]:.3e}')
+    A, dist = project(X); L = limit(X)
+    d2 = (np.c_[R @ (Mx @ X[:, 0]), R @ (My @ X[nonc, 1]), R @ (Mx @ X[:, 2])] - r0)[:nr - nt]; e2 = np.linalg.norm(d2, axis=1)
+    per = {nm: dict(p90=round(float(np.quantile(dist[names == nm], .9)), 4), max=round(float(dist[names == nm].max()), 4),
+                    at=D[names == nm][int(np.argmax(dist[names == nm]))].round(1).tolist()) for nm in dict.fromkeys(names)}
+    rep = dict(lam=lam, n_data=int(len(D)), n_D2=nr, dropped=dropped, data_p90=round(float(np.quantile(dist, .9)), 4),
+               data_max=round(float(dist.max()), 4), data_rms_w=round(float(np.sqrt((W * dist ** 2).sum() / W.sum())), 4),
+               D2_rms=round(float(np.sqrt((e2 ** 2).mean())), 4), D2_max=round(float(e2.max()), 4), per=per, secs=round(time.time() - t0, 1))
+    print('fit', json.dumps({k: v for k, v in rep.items() if k != 'per'}))
+    for nm, v in sorted(per.items(), key=lambda kv: -kv[1]['p90']): print('  data', nm, v)
+    np.savez(outp, H=X); json.dump(rep, open(outp.replace('.npz', '.json'), 'w'))
+
+
 if __name__ == '__main__' and 'bpy' in sys.modules:
     blender_main(sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else [])
 
@@ -1837,6 +2119,10 @@ if __name__ == '__main__' and len(sys.argv) > 2 and sys.argv[1] == 'targets':
 
 if __name__ == '__main__' and len(sys.argv) > 2 and sys.argv[1] == 'composite':
     composite_main(sys.argv[2]); sys.exit(0)
+
+
+if __name__ == '__main__' and len(sys.argv) > 2 and sys.argv[1] == 'fit':
+    fit_main(sys.argv[2:]); sys.exit(0)
 
 
 if __name__ == '__main__' and len(sys.argv) > 2 and sys.argv[1] == 'rows':
