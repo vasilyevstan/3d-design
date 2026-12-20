@@ -20,6 +20,11 @@ builds it once.
      - face at 4:1 ≤ 0.4 mm;
      - tail at 4:1 ≤ 0.5 mm.
    - The previous model's curves must fail each sheet (the sheet's control).
+   - Each sheet's required rows are frozen in a roster outside the candidate. A sheet fails when one is missing, not
+     finite or demoted to "shown only".
+   - Judged traces are checked once on a raw crop, and tied to an independent witness, such as a triangulated point,
+     where one exists. A trace that runs on past its line is judged on a declared span, both ways, with no distance
+     cut-off.
    - No 3D until all four pass. The sheets are published as a design book without waiting for the owner; his word
      reopens a sheet.
 3. **Build stage.**

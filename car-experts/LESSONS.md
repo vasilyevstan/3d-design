@@ -230,3 +230,29 @@ of the matching section, with the candidate and the evidence.
     points.
   - The brochure also corrected the rear track (1500 against the 1476 used for 19 rounds).
 
+## Round 20: the first design book's false pass (Antares REVIEW.md Step 62)
+- **A pass is only as good as the trace it is measured on.**
+  - The rear-door shut was traced along a reflection through the door handle, 5 mm ahead of the real black seam,
+    and the line sheet passed at 0.11 mm.
+  - The independent challenger found it by re-picking the raw photo pixels, not by re-running the gate.
+  - Check every judged trace on a raw crop once, and re-pick it when a reviewer disputes it.
+- **Give every judged line a second, independent witness where one exists.**
+  - A point triangulated from eight photographs sat 0.46 mm from the corrected shut and 5.6 mm from the wrong one,
+    but it had only been judged against the belt.
+  - Tie triangulated points to the lines they belong to.
+- **Freeze the list of required rows outside the candidate.**
+  - The line sheet still passed with the shut curve deleted, its row demoted to "shown only", or its trace missing,
+    because the summary took its rows from the candidate.
+  - A frozen roster makes each of those fail and names the lost row.
+- **No distance cut-off in a score.**
+  - The one-sided rule for traces that run on past a model line also dropped model points 3 mm or more off the trace,
+    so a 4 mm spur scored 0.0.
+  - Cut such a trace at its own corners (a declared span), then score both ways with no censoring.
+- **Some misses are the camera, not the shape.**
+  - The far headlamp in the owner's front photo sits about 1.4 mm low against a mirror-symmetric model, while the
+    near lamp fits at 0.2 mm and the lamp corners triangulated from other cameras fit at ≤ 0.17.
+  - Carry such a row to the built surface instead of distorting a mirrored part to one view.
+- **A diagnostic command must not change the evidence.**
+  - A judge-only `sheets` run returned success on failing sheets and rewrote the receipt.
+  - Now it exits non-zero on a failing sheet, and only the run that draws the book writes the receipt.
+
