@@ -162,7 +162,7 @@ def standcut(f):
     tool=md.CrossSection([section]).extrude(11).translate((95.5,0,26))
     return align(tool,np.linalg.inv(d["display_matrix"])),ref(st)
 
-def shared_float32(meshes,grid=None):
+def shared_float32(meshes,grid=None,bad=None):
     """Round a shared colour boundary once, keeping thin cut faces facing out.
 
     With ``grid`` every coordinate is a multiple of it. A 2**-16 mm grid keeps
@@ -217,14 +217,53 @@ def shared_float32(meshes,grid=None):
                 packed[k]=before
             if choice is not None:packed[choice[0]]=choice[1]
     invalid=np.flatnonzero(agreement(slice(None))<=0)
-    if len(invalid):
+    if len(invalid) and bad is not None:
+        bad.extend(native[triangles[invalid]].reshape(-1,3))  # report instead of raising (n2_pack_repair)
+    elif len(invalid):
         raise ValueError(("one-piece export inverted or collapsed faces",len(invalid),native[triangles[invalid[0]]]))
     result=packed[index].astype("f4")
     return np.split(result,offsets[1:-1]),dict(
         nearest_flips=int((cosine<=0).sum()),adjusted_points=int(np.any(packed!=nearest,axis=1).sum()),
         max_error_mm=float(np.linalg.norm(result-raw,axis=1).max()))
 
-def run(o,source,name,edge=.045,partition_mode="conditioned",*,one_piece=False,fit_nose=False,open_mains=False,cradle=None,fair_shoulder=False,fair_crown=False,fair_skin=False,gear_cuts=()):
+def n2_pack_repair(meshes,inside,rounds=4,cap=.01):
+    """Float32 packing can flip a needle or make two nearly touching faces cross. Collapse the short edges of exactly
+    those faces (<= cap, their own vertices only, inside the N2 nose box) and pack again; at most `rounds` times."""
+    import igl.copyleft.cgal as cg
+    from scipy.spatial import cKDTree
+    from c3_h2_partition import make
+    log=[]
+    for k in range(rounds+1):
+        bad=[];packed,_=shared_float32(meshes,grid=2.**-16,bad=bad);crossed=0
+        for (v,ff),pv in zip(meshes,packed):
+            pairs=cg.remesh_self_intersections(np.ascontiguousarray(pv,float),np.ascontiguousarray(ff,"i8"),detect_only=True,cutoff=1000)[2]
+            if len(pairs):crossed+=len(pairs);bad.extend(v[ff[np.unique(pairs)]].reshape(-1,3))
+        log.append(dict(flipped_or_crossing_points=len(bad),crossing_pairs=crossed))
+        if not bad or k==rounds:break
+        tree=cKDTree(np.array(bad))
+        near=lambda V:(tree.query(V)[0]<1e-9)&inside(V)
+        V,F=zip(*meshes)
+        _,indexed,c=make(V,F,[np.zeros(len(t),bool) for t in F],np.zeros(3),1,cap=.000025,local=(near,cap))
+        meshes=[(x[0],x[1]) for x in indexed.values()];log[-1]["largest_travel_mm"]=c["largest_travel_mm"]
+    return meshes,log
+
+def n2_micro_fold(p,ff,inside,limit=.05):
+    """Faces still crossing after packing plus welded bowtie vertices, as one box. Accepted (03:45 ruling) only
+    if the box is <= limit on every axis and inside the N2 nose box."""
+    import igl,igl.copyleft.cgal as cg
+    from c3_audit import weld
+    pairs=cg.remesh_self_intersections(np.ascontiguousarray(p,float),np.ascontiguousarray(ff,"i8"),detect_only=True,cutoff=1000)[2]
+    pts=[p[ff[np.unique(pairs)]].reshape(-1,3)] if len(pairs) else []
+    wv,wf=weld(p,ff);bow=~np.ravel(igl.is_vertex_manifold(np.ascontiguousarray(wf,"i8")))
+    if bow.any():pts.append(wv[np.flatnonzero(bow)])
+    if not pts:return None
+    P=np.vstack(pts).astype(float);lo,hi=P.min(0),P.max(0)
+    return dict(crossing_pairs=len(pairs),bowties=int(bow.sum()),box_mm=[lo.round(5).tolist(),hi.round(5).tolist()],
+                ok=bool(np.all(hi-lo<=limit) and inside(((lo+hi)/2)[None])[0]),limit_mm=limit)
+
+def run(o,source,name,edge=.045,partition_mode="conditioned",*,one_piece=False,fit_nose=False,open_mains=False,cradle=None,fair_shoulder=False,fair_crown=False,fair_skin=False,gear_cuts=(),n2_nose=False):
+    if n2_nose and not (fit_nose and cradle and gear_cuts):
+        raise ValueError("the N2 nose replaces the fitted bay and cradle opening with gear cuts")
     if gear_cuts and not (one_piece and open_mains):
         raise ValueError("gear cuts need the one-piece body with open main wells")
     if fit_nose and not one_piece:
@@ -319,7 +358,8 @@ def run(o,source,name,edge=.045,partition_mode="conditioned",*,one_piece=False,f
     scut,stref=standcut(f);sp=union([socket(*r) for r in [(68,10.38,2.25,.78,15.8,.52),(78,10.38,1.9,.68,15.8,.38),(172.75,21.66,1.35,.39,7.8,.23)]])
     # Generate all cosmetic tools in ordered stages for auditable recuts.
     tools={};doors=[door(T,g) for g in w["doors"]];Dcut=union(doors);tools["doors"]=save_mesh(G/"door-tools.npz",Dcut)
-    host=s-active
+    # N2: the nose skin stays whole; the gear cutters carve the belly-only bay.
+    host=s if n2_nose else s-active
     if not fit_nose:host+=lip
     host=(host-scut)-sp;uncutvol=host.volume();host=host-Dcut
     if H2:
@@ -448,7 +488,7 @@ def run(o,source,name,edge=.045,partition_mode="conditioned",*,one_piece=False,f
         digits,red=(fin-host).split(union(numbers))
         alloy=union(roots)
         if open_mains:alloy-=die
-        if cradle:
+        if cradle and not n2_nose:
             seat=read(o/cradle/"cradle.json")
             original=read(ref(*seat["body"])[0])
             if (original["source_G"][1]!=H["selected_stock"][1] or original["nose"]["source"]!=nose["source"]
@@ -479,7 +519,12 @@ def run(o,source,name,edge=.045,partition_mode="conditioned",*,one_piece=False,f
             walls={k:cut.min_gap(t,3.) for k,t in (("stand",scut),("spars",sp))}
             if min(walls.values())<.8:raise ValueError(("gear cut thins the stand socket or spar wall",walls))
             before=white.volume()+alloy.volume();white-=cut;alloy-=cut
-            gear=dict(cuts=used,removed_mm3=before-white.volume()-alloy.volume(),walls_mm=walls)
+            # Boolean crumbs where two openings meet (< 0.001 mm3, far below one bead) cannot print.
+            # Only positive islands; internal void shells (negative volume) are kept as they are.
+            pieces=white.decompose();crumbs=[c.volume() for c in pieces if 0<c.volume()<1e-3]
+            if crumbs:white=md.Manifold.compose([c for c in pieces if not 0<c.volume()<1e-3])
+            gear=dict(cuts=used,removed_mm3=before-white.volume()-alloy.volume(),walls_mm=walls,
+                      crumbs=dict(count=len(crumbs),mm3=sum(crumbs)))
             print("C3 GEAR CUTS",gear,flush=True)
         solids=[white+digits,glass+apu,alloy,red]
         conditioning={}
@@ -487,7 +532,15 @@ def run(o,source,name,edge=.045,partition_mode="conditioned",*,one_piece=False,f
             from c3_h2_partition import make
             vertices,faces=zip(*(arr(m) for m in solids))
             tags=[np.zeros(len(t),bool) for t in faces]
+            # N2 cutter needles (64 nm edges) need an 80 nm contraction; still under the 100 nm G1d match.
             _,indexed,conditioning=make(vertices,faces,tags,np.zeros(3),1,cap=.000025)
+            if n2_nose:
+                # make() stops after 10 rounds; repeat while the last round still contracted (at most 3 more passes).
+                extra=[];busy=conditioning["rounds"][-1]["contracted"]
+                while busy and len(extra)<3:
+                    _,indexed,more=make(*zip(*indexed.values()),np.zeros(3),1,cap=.000025)
+                    extra.append(more);busy=more["rounds"][-1]["contracted"]
+                conditioning["extra_passes"]=extra
             solids=[mm(v,t) for v,t,_ in indexed.values()]
         if any(m.status()!=md.Error.NoError or m.is_empty() for m in solids):
             raise ValueError("failed one-piece colour")
@@ -516,13 +569,28 @@ def run(o,source,name,edge=.045,partition_mode="conditioned",*,one_piece=False,f
                 while changed:=triangulate_patch(v,ff,on_post):
                     count+=changed
                 conditioning["post_diagonals"].append(count)
+            if n2_nose:
+                # T-junction slivers where the N2 bay cutter meets the skin: flip until none is left.
+                v,ff=meshes[0];inbox=(v[:,0]<=26.7)&(np.abs(v[:,1])<=7.)&(v[:,2]<=17.);count=0
+                while changed:=triangulate_patch(v,ff,inbox):
+                    count+=changed
+                conditioning["n2_diagonals"]=count
+        if n2_nose:  # scratch copy of the export input for offline diagnosis
+            np.savez(G/"export-input.npz",**{f"{k}{i}":x for i,(v,ff) in enumerate(meshes) for k,x in (("v",v),("f",ff))})
+        if n2_nose:
+            meshes,conditioning["n2_pack_repair"]=n2_pack_repair(meshes,lambda V:(V[:,0]<=26.7)&(np.abs(V[:,1])<=7.)&(V[:,2]<=17.))
         packed,rounding=shared_float32(meshes,grid=2.**-16)
         for slot,((v,ff),p,m) in enumerate(zip(meshes,packed,solids),1):
             stats=topo(p,ff)
             tests={"indexed":stats}
             if fit_nose:tests["merged"]=topo(*weld(p,ff))
+            allowed=set()
+            if n2_nose and slot==1 and any(r["crossings"] or r["bowties"] for r in tests.values()):
+                fold=n2_micro_fold(p,ff,lambda V:(V[:,0]<=26.7)&(np.abs(V[:,1])<=7.)&(V[:,2]<=17.))
+                conditioning["n2_micro_fold"]=fold;print("N2 MICRO-FOLD",fold,flush=True)
+                if fold and fold["ok"]:allowed={"bowties","crossings"}
             for mode,result in tests.items():
-                if any(result[k] for k in ("open","three","four","higher","duplicates","zero","bowties","crossings")):
+                if any(result[k] for k in ("open","three","four","higher","duplicates","zero","bowties","crossings") if k not in allowed):
                     raise ValueError(("one-piece export topology",slot,mode,result))
             rows[str(slot)]=dict(native64=stored(ROOT/f"Fuselage-{slot}-fs64.npz",v,ff),
                                  mesh=stored(ROOT/f"Fuselage-{slot}.npz",p,ff.astype("i4")),
@@ -537,6 +605,7 @@ def run(o,source,name,edge=.045,partition_mode="conditioned",*,one_piece=False,f
             source_G=shaped,slots=rows,checks=checks["Fuselage"],socket=stref,mechanical=mechs,brow=br,tools=tools,
             **({"mains":mains} if open_mains else {}),
             **({"gear_cuts":gear} if gear_cuts else {}),
+            **({"n2_nose":"fitted bay and cradle opening not cut; nose bay from gear cuts only"} if n2_nose else {}),
             **({"nose":nose,"conditioning":conditioning} if fit_nose else {})))
         print("C3 ONE-PIECE CAD",checks["Fuselage"],flush=True)
         return
@@ -559,6 +628,7 @@ if __name__=="__main__":
     parser.add_argument("--fair-shoulder",action="store_true",help="Round the upper wing-body junction before all cuts")
     parser.add_argument("--fair-crown",action="store_true",help="Fair longitudinal highlights around the fixed windshield")
     parser.add_argument("--fair-skin",action="store_true",help="Blend cheek and lower fairing transitions before cutting the glazing")
+    parser.add_argument("--n2-nose",action="store_true",help="Keep the nose skin whole: skip the fitted-bay and cradle-opening cuts; the nose bay comes from --gear-cuts")
     parser.add_argument("--gear-cuts",nargs="+",default=(),metavar="NPZ[:mirror]",help="Subtract landing-gear cutters (sockets, slots, well reliefs) before colour partitioning")
     args=parser.parse_args()
-    run(args.root.resolve(),args.source,args.name,args.edge,args.partition_mode,one_piece=args.one_piece,fit_nose=args.fit_nose,open_mains=args.open_mains,cradle=args.cradle,fair_shoulder=args.fair_shoulder,fair_crown=args.fair_crown,fair_skin=args.fair_skin,gear_cuts=args.gear_cuts)
+    run(args.root.resolve(),args.source,args.name,args.edge,args.partition_mode,one_piece=args.one_piece,fit_nose=args.fit_nose,open_mains=args.open_mains,cradle=args.cradle,fair_shoulder=args.fair_shoulder,fair_crown=args.fair_crown,fair_skin=args.fair_skin,gear_cuts=args.gear_cuts,n2_nose=args.n2_nose)

@@ -5,7 +5,8 @@
 POSE_DIR is c3_gear_pose.py output (aircraft coordinates). Builds collections Airframe,
 Gear down, Gear stowed, Table (resting plane from stance.json) and Stand (stand.json seat),
 checks every object against its NPZ, renders grey and AMS views of the table, stand and
-liftoff states, and saves OUT_DIR/AirbusA380.blend (table state shown)."""
+liftoff states, animates the rear gear folding on the stand (motion.json) and saves
+OUT_DIR/AirbusA380.blend on the stand with the gear down."""
 import sys
 from pathlib import Path
 
@@ -70,6 +71,60 @@ def camera(coll, name, loc, target, scale=None, lens=85, frame=None, res=(1600, 
         c.matrix_world = Matrix(frame) @ c.matrix_world
     c["res"] = list(res)
     return c
+
+
+def ease(t):
+    return t*t*(3.-2.*t)
+
+
+def track_deg(track, f):
+    """Hinge angle at frame f; eased between the track's keys, held outside them."""
+    if f <= track[0][0]:
+        return track[0][1]
+    for (f0, d0), (f1, d1) in zip(track, track[1:]):
+        if f0 <= f <= f1:
+            return d0 if f1 == f0 else d0+(d1-d0)*ease((f-f0)/(f1-f0))
+    return track[-1][1]
+
+
+def hinge_matrix(point, axis, deg):
+    p = Vector(point)
+    return Matrix.Translation(p) @ Matrix.Rotation(np.deg2rad(deg), 4, Vector(axis)) @ Matrix.Translation(-p)
+
+
+def world(o):
+    v = np.empty(len(o.data.vertices)*3, "f4"); o.data.vertices.foreach_get("co", v)
+    m = np.array(o.matrix_world)
+    return v.reshape(-1, 3)@m[:3, :3].T+m[:3, 3]
+
+
+def animate(s, mo, parts):
+    """Bake the rear-gear hand retraction and deployment (pose motion.json) onto the gear-down objects.
+    The retracted frame must reproduce the stowed pose and the first and last frames the gear-down pose."""
+    f0, f1 = mo["frames"]
+    s.frame_start, s.frame_end, s.render.fps = f0, f1, mo["fps"]
+    objs = {}
+    for name, row in mo["parts"].items():
+        o = s.objects[f"{name} | down"]
+        o.rotation_mode = "QUATERNION"
+        for f in range(f0, f1+1):
+            m = hinge_matrix(row["point"], row["axis"], track_deg(row["track"], f))
+            o.location, o.rotation_quaternion = m.to_translation(), m.to_quaternion()
+            o.keyframe_insert("location", frame=f)
+            o.keyframe_insert("rotation_quaternion", frame=f)
+        objs[name] = o
+    err = {}
+    for f, key in ((f0, "down"), (mo["retracted_at"], "stowed"), (f1, "down")):
+        s.frame_set(f)
+        for name, o in objs.items():
+            v, _ = load(parts[name][key])
+            err[(f, name)] = float(abs(world(o)-v).max())
+    worst = max(err.items(), key=lambda t: t[1])
+    if worst[1] > 2e-3:
+        raise ValueError(("animated pose differs from the posed NPZ", worst))
+    s.frame_set(f0)
+    print("ANIMATION rear gear", len(objs), "parts, frames", f0, f1, "| retracted frame", mo["retracted_at"],
+          "matches stowed; ends match gear down; max error %.1e mm" % worst[1], flush=True)
 
 
 def main(pose, stand_dir, out):
@@ -158,15 +213,34 @@ def main(pose, stand_dir, out):
             s.view_settings.exposure = 0. if mode == "ams" else .65
             s.render.filepath = str(views/f"{name}-{mode}.png")
             bpy.ops.render.render(write_still=True)
+    # Rear gear folded and unfolded by hand on the stand (pose motion.json, gated in c3_gear_pose).
+    animate(s, read(pose/"motion.json"), parts["parts"])
+    for k, coll in C.items():
+        coll.hide_render = k != "Cameras" and k not in states["liftoff"]
+    sh.color_type = "MATERIAL"; sh.studio_light = "paint.sl"; s.view_settings.exposure = 0.
+    gear_cam = camera(cam, "stand-gear", (30, -150, 34), (100, 0, 30), lens=60, frame=inv)
+    s.camera = gear_cam
+    s.render.resolution_x, s.render.resolution_y = gear_cam["res"]
+    for name, f in (("stand-folding-body", 45), ("stand-folding-wing", 130)):
+        s.frame_set(f)
+        s.render.filepath = str(views/f"{name}-ams.png")
+        bpy.ops.render.render(write_still=True)
+    frames = out/"motion-frames"; frames.mkdir()
+    s.render.resolution_x, s.render.resolution_y = 800, 500
+    for f in range(s.frame_start, s.frame_end+1, 4):
+        s.frame_set(f)
+        s.render.filepath = str(frames/f"{f:04d}.png")
+        bpy.ops.render.render(write_still=True)
+    s.frame_set(s.frame_start)
     for k, coll in C.items():
         coll.hide_render = False
-        coll.hide_viewport = k in ("Gear stowed | stand", "Stand | display seat")
-    sh.color_type = "MATERIAL"; sh.studio_light = "paint.sl"; s.view_settings.exposure = 0.
-    s.camera = shots["q34-low"][0]
+        coll.hide_viewport = k in ("Gear stowed | stand", "Table | resting plane")
+    s.camera = shots["stand"][0]
     note = bpy.data.texts.new("READ FIRST")
-    note.write("MERIDIAN 380 (A380-861 shape), 200 mm, SG01 gear. Table state shown: gear down on the resting plane.\n"
-               "Show 'Gear stowed | stand' and 'Stand | display seat' (hide 'Gear down' and 'Table') for the stand display.\n"
-               "Inspection scene only; print from AirbusA380-P2S.3mf.")
+    note.write("MERIDIAN 380 (A380-861 shape), 200 mm, SG01 gear. Shown on the stand with the gear down.\n"
+               "Press Space to play: the rear (body and wing) gear folds and unfolds by hand on the stand (frames 1-379).\n"
+               "Show 'Gear stowed | stand' (hide 'Gear down') for the stowed display; show 'Table' for the table stance.\n"
+               "Inspection scene only; print from AirbusA380-P2S.3mf and AirbusA380-gear-P2S.3mf.")
     bpy.context.preferences.filepaths.save_version = 0
     bpy.ops.wm.save_as_mainfile(filepath=str(out/"AirbusA380.blend"), compress=True)
     print("SCENE saved", out/"AirbusA380.blend", flush=True)

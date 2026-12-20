@@ -21,7 +21,7 @@ def source_faces(m,origin):
 def shared_keys(F,L):
     K=np.sort(F,axis=1);_,i,inv,n=np.unique(K,axis=0,return_index=True,return_inverse=True,return_counts=True)
     return int(np.sum(n==2)),i,inv,n
-def make(v0,f0,q0,off,sg,cap=.0016):
+def make(v0,f0,q0,off,sg,cap=.0016,local=None):
     # Build unique indices across owners ONLY for choosing operations.
     # Face IDs survive, so smooth-sheet provenance is never inferred by
     # normal angle. No welding tolerance is a topology acceptance gate.
@@ -31,10 +31,12 @@ def make(v0,f0,q0,off,sg,cap=.0016):
     F=np.vstack(polys);L=np.repeat(np.arange(len(f0)),[len(f) for f in f0]);Q=np.concatenate(q0)
     original=F.copy();org_owner=L.copy();org_tags=Q.copy()
     initial_shared=shared_keys(F,L)[0];steps=[];worsttravel=0.;root=np.arange(len(V));radius=np.zeros(len(V))
+    # local=(inside(V)->bool mask, larger cap): a larger travel allowed only for those vertices.
+    capv=np.where(local[0](V),local[1],cap) if local else np.full(len(V),cap)
     for itr in range(10):
         a=alt(bp,F);sidx=np.flatnonzero(a<.020);T=F[sidx]
         eall=np.sort(np.stack((T,np.roll(T,1,axis=1)),axis=2),axis=2);length=np.linalg.norm(V[eall[:,:,0]]-V[eall[:,:,1]],axis=2)
-        i=np.arange(len(T));e=eall[i,length.argmin(1)];d=length.min(1);E=np.unique(e[(d<=cap)&(e[:,0]!=e[:,1])],axis=0)
+        i=np.arange(len(T));e=eall[i,length.argmin(1)];d=length.min(1);E=np.unique(e[(d<=np.minimum(capv[e[:,0]],capv[e[:,1]]))&(e[:,0]!=e[:,1])],axis=0)
         if len(E)==0:break
         E=E[np.argsort(np.linalg.norm(V[E[:,1]]-V[E[:,0]],axis=1))]
         incident={int(n):[] for n in np.unique(E)}
@@ -59,7 +61,7 @@ def make(v0,f0,q0,off,sg,cap=.0016):
                 if len(common)!=2 or first&second!=set(common.ravel())-{v1,v2}:alive=False;break
             if not alive:reject("nonmanifold link");continue
             vector=np.linalg.norm(V[v2]-V[v1]);span=max(radius[v2],radius[v1]+vector)
-            if span>cap:reject("total vertex travel");continue
+            if span>min(capv[v1],capv[v2]):reject("total vertex travel");continue
             f=F[aa];keep=~(f==v2).any(1);f=f[keep];new=np.where(f==v1,v2,f)
             if not len(new):continue
             def normal(tr):return np.cross(tr[:,1]-tr[:,0],tr[:,2]-tr[:,0])
@@ -94,7 +96,7 @@ def make(v0,f0,q0,off,sg,cap=.0016):
         i,first=np.unique(idx,return_index=True);vv=V[to[first]];f=idx[ff];keep=np.all(f!=np.roll(f,1,axis=1),axis=1)
         indexed[j+1]=(vv,f[keep],q0[j][keep])
     return out,indexed,dict(initial_shared_faces=initial_shared,constructed_shared_faces=ncommon,rounds=steps,largest_travel_mm=worsttravel,
-                    gate_mm=.020,most_restrictive_feature_travel_mm=cap)
+                    gate_mm=.020,most_restrictive_feature_travel_mm=cap,local_travel_mm=local[1] if local else None)
 def construct(solids,origin,off,sg,G,tag,h3=False):
     items=[solids[k] for k in range(1,5)];v0,f0=zip(*[arr(m) for m in items]);q0=[source_faces(m,origin) for m in items]
     h3log=None

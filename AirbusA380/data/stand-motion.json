@@ -1,0 +1,195 @@
+{
+  "stand": "roof-stand-05",
+  "required_mm": 0.15,
+  "peg_play_mm": 0.174,
+  "search_mm": 1.0,
+  "parts": {
+    "BR-leg": {
+      "gap_mm": 1.0,
+      "deg": -90.0,
+      "offset": [
+        0.0,
+        0.0
+      ]
+    },
+    "BL-leg": {
+      "gap_mm": 1.0,
+      "deg": 0.0,
+      "offset": [
+        0.0,
+        0.0
+      ]
+    },
+    "BR1": {
+      "gap_mm": 1.0,
+      "deg": -90.0,
+      "offset": [
+        0.0,
+        0.0
+      ]
+    },
+    "BL1": {
+      "gap_mm": 1.0,
+      "deg": 0.0,
+      "offset": [
+        0.0,
+        0.0
+      ]
+    },
+    "BR2": {
+      "gap_mm": 1.0,
+      "deg": -90.0,
+      "offset": [
+        0.0,
+        0.0
+      ]
+    },
+    "BL2": {
+      "gap_mm": 1.0,
+      "deg": 0.0,
+      "offset": [
+        0.0,
+        0.0
+      ]
+    },
+    "BR3": {
+      "gap_mm": 1.0,
+      "deg": -90.0,
+      "offset": [
+        0.0,
+        0.0
+      ]
+    },
+    "BL3": {
+      "gap_mm": 1.0,
+      "deg": 0.0,
+      "offset": [
+        0.0,
+        0.0
+      ]
+    },
+    "BR-door-inboard": {
+      "gap_mm": 0.17025995145602474,
+      "deg": -5.0,
+      "offset": [
+        0.174,
+        0.174
+      ]
+    },
+    "BL-door-inboard": {
+      "gap_mm": 0.17025995145602474,
+      "deg": 5.0,
+      "offset": [
+        0.174,
+        -0.174
+      ]
+    },
+    "BR-door-outboard": {
+      "gap_mm": 1.0,
+      "deg": -90.0,
+      "offset": [
+        0.0,
+        0.0
+      ]
+    },
+    "BL-door-outboard": {
+      "gap_mm": 1.0,
+      "deg": 0.0,
+      "offset": [
+        0.0,
+        0.0
+      ]
+    },
+    "WR-door": {
+      "gap_mm": 1.0,
+      "deg": -70.0,
+      "offset": [
+        0.0,
+        0.0
+      ]
+    },
+    "WL-door": {
+      "gap_mm": 1.0,
+      "deg": 0.0,
+      "offset": [
+        0.0,
+        0.0
+      ]
+    },
+    "WR-leg": {
+      "gap_mm": 1.0,
+      "deg": -90.0,
+      "offset": [
+        0.0,
+        0.0
+      ]
+    },
+    "WL-leg": {
+      "gap_mm": 1.0,
+      "deg": 0.0,
+      "offset": [
+        0.0,
+        0.0
+      ]
+    },
+    "WR1": {
+      "gap_mm": 1.0,
+      "deg": -90.0,
+      "offset": [
+        0.0,
+        0.0
+      ]
+    },
+    "WL1": {
+      "gap_mm": 1.0,
+      "deg": 0.0,
+      "offset": [
+        0.0,
+        0.0
+      ]
+    },
+    "WR2": {
+      "gap_mm": 1.0,
+      "deg": -90.0,
+      "offset": [
+        0.0,
+        0.0
+      ]
+    },
+    "WL2": {
+      "gap_mm": 1.0,
+      "deg": 0.0,
+      "offset": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "worst": [
+    "BR-door-inboard",
+    {
+      "gap_mm": 0.17025995145602474,
+      "deg": -5.0,
+      "offset": [
+        0.174,
+        0.174
+      ]
+    }
+  ],
+  "control": {
+    "stand": "roof-stand-04",
+    "worst": [
+      "BR-door-inboard",
+      {
+        "gap_mm": 0.0,
+        "deg": -5.0,
+        "offset": [
+          -0.174,
+          0.174
+        ]
+      }
+    ],
+    "fails": true
+  },
+  "pass_": true
+}

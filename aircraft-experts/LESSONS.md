@@ -133,6 +133,16 @@ model, the candidate and the evidence.
   moving. It had 0.008 mm pivot clearance per side, single-road eyes and about 0.05 mm² of bond per layer. Before ruling any joint,
   multiply the true-scale part by the 0.4 mm bead. If a strut is only 1–2 beads wide, use a one-piece fixed unit with chunkier struts
   and keep realistic tyre size and track (747 C27).
+- **Build swept cutters from convex hulls, then gate the saved file.** For the A380 N2 nose bay, unions of gear and door copies
+  at 1° steps gave meshes of up to 4.8M triangles that crossed themselves: 129k and 213k crossings in the door cutters. Every
+  body cut with them inherited about 10k crossings and could not be exported. `simplify()` does not repair a crossing mesh, and
+  above 1e-4 it creates new crossings. Hulls of consecutive poses, growth with a hull of the piece and an icosphere, an exact
+  union and then simplify(1e-4) gave 174k valid triangles. Run `topo` (crossings, bowties, zero faces) on the saved file: one
+  cutter that passed in memory showed 18 crossings after its float32 save.
+- **Float32 packing can break a valid body where cut surfaces nearly touch.** The A380 fair-08 body had 0 crossings natively and 131
+  on the 2⁻¹⁶ mm export grid, all where the two nose-bay openings meet. Collapse only the short edges of faces that flip or cross,
+  with bounded travel inside the cut region, and pack again. Accept any residue only as a ruled micro-fold box (here 3 × 8 × 19 µm,
+  cap 0.05 mm) with a negative control, and carry the same allowance into the reopened-3MF audit.
 ## Gates
 - **Gate overhangs against the bed, not only against the part.** The 747 C27 proof v1 passed the per-unit gates. The repaired
   support-aware gate then found bed-side overhangs under the key and shoulder, so v1 was superseded before the owner printed it.
@@ -203,6 +213,12 @@ model, the candidate and the evidence.
   project is reopened. Gate the delivered G-code, then require equal time and grams and the same per-layer deposits. An area
   cap alone does not scale with bead length: an 11 µm shift along 20 mm of A380 shell gave 0.25 mm². Accept a layer within
   0.01 mm² or within 0.02 mm two-way Hausdorff per feature with equal lengths. A deleted bead or a support moved 0.2 mm must still fail.
+- **Compare per feature and tool, and always compare deposits.** A move-count proxy let a count-preserving deletion through, and
+  a per-layer check missed a half-width bead and a bead on the wrong tool. A380 kit-09 compares each (feature, tool) by length,
+  volume and footprint width; move count is diagnostic only. Align only the prime tower and stationary primes inside it: a
+  multi-plate project places the tower elsewhere (P1 y −2.495). Bambu re-slice noise reached 0.0213 mm on a seam (P1 layer 41),
+  so the path tolerance is 0.025 mm when length, volume and width all match; a 0.03 mm wall shift, a half-width bead and a
+  wrong-tool bead must still fail.
 - **A control that cannot act is N/A, not a pass.** Moving a support bead on a plate without supports moves nothing. Record it as
   N/A and keep the controls that do apply.
 ## Rendering
@@ -249,6 +265,10 @@ model, the candidate and the evidence.
 - **Load the tips unevenly.** In the A380 Run 150 stand trial a single high tip twisted the shank. The straight
   face was short by at least 0.02289 mm at level. Measure the available lever at the actual stop, without
   borrowing the rounded corner, centre seam or friction.
+- **Pose free rotors tread-down and state the frame of every part.** The A380 N2 stance put the nose rotor's 0.10 mm print
+  flat on the table, lifting the nose pair 0.104 mm and leaving 0.92 mm of CG margin. Roll free rotors tread-down in the
+  digital pose, and record the flat-down gap as a disclosure. Hand gear parts to the pose in the installed (loaded) frame and gate
+  the fold in the hanging frame (pins down by the pin fit, 0.15 mm): mixing them placed the nose leg 0.15 mm low.
 
 ## Process
 - **Preserve the working feature inputs, not just the source surface.** A380 C11 run 2 cleaned up the chin but used the
@@ -290,6 +310,13 @@ model, the candidate and the evidence.
   print as 0.12 or 0.24. Wall counts are whole numbers, so a strut whose width falls between two counts gets a centre void. Several
   747 C26 loops chased numbers like these. Rule the nearest safe grid value with ordered fallbacks, and stop only on caps, fit or a
   real risk.
+- **Dump the failing input once and diagnose offline.** The A380 N2 body export failed five times in a row, each in-pipeline retry
+  costing 4–9 minutes, while symptoms were tuned (crumbs, contraction caps, flips). One saved export input showed in seconds that the
+  cause was upstream: the cutter itself crossed. Check the inputs' validity before conditioning the output.
+- **Read a gate's window before trading geometry against it.** The A380 nose-wheel piston failed G2(b) at 1.20 mm fore-aft, but
+  the gate window lay inside the tyre silhouette, where the side view cannot see that width. Judging the visible width (front view)
+  kept the likeness and let the printable 1.20 × 0.54 piston through. At a time box, choose the measured smallest fix; a pre-ruled
+  fallback that defeats the brief, such as fixed forward doors that block retraction, is not one.
 - **Re-slice only what changed.** `c3_kit.py` takes an earlier kit and carries forward any project whose part bytes, slots and settings
   are identical. The A380's final gear fix re-sliced one small project in minutes and kept the verified airframe SHA.
 - **Match the gear pose to the display.** A kit shown on a climb stand needs the airborne pose: trucks tilted (747 wing +53°, body

@@ -4,7 +4,7 @@ and the table stance of the whole printed aircraft.
     c3_gear_pose.py ROOT BODY_DIR DEST
 
 Writes DEST/{down,stowed}/<part>.npz, DEST/parts.json and DEST/stance.json.
-Rotors are the printed paired-04 wheelsets (not clearance envelopes); left units are
+Rotors are the printed RUNS["rotors"] wheelsets (not clearance envelopes); left units are
 mirror images of the right units. Mass is uniform-density volume, which is what a
 single-material slice measures up to the infill ratio.
 """
@@ -24,8 +24,8 @@ from c3_detail import arr
 WHITE, CHARCOAL, ALLOY, RED = 1, 2, 3, 4
 MIRROR = np.diag([1., -1., 1.])
 # Builder runs (under ROOT) that make up the kit; c3_kit uses the same table.
-RUNS = dict(nose="sg01-nose/doors8-try3g", nose_leg="sg01-nose/v5r3", main="sg01-main/run10", wing="sg01-wing/run9",
-            stand="roof-stand-05", engines="engines-10")
+RUNS = dict(nose="sg01-nose/n2-final", nose_leg="sg01-nose/n2-final", main="sg01-main/run10", wing="sg01-wing/run9",
+            stand="roof-stand-05", engines="engines-10", rotors="paired-06")
 PLAY, DOOR_ANGLES, NECK_GAP = .174, (-85., -90., -95.), .15   # lead ruling R3: peg play per side, hanging range, gap
 
 
@@ -72,6 +72,80 @@ def neck_gate(root, run):
     return min(rows)
 
 
+def rear_motion(root, fps=24):
+    """Hand retraction of the rear gear on the stand, then deployment in reverse (README steps 5-6).
+    Every moving part turns about one hinge line from its gear-down pose; a track is [(frame, deg)].
+    Port parts mirror the starboard ones: point and axis mirrored in y, angle negated."""
+    hinge = read(root/RUNS["main"]/"doors-BR.json")
+    _, pivot, axis, _ = stations("B")
+    wd = read(root/RUNS["wing"]/"door-WR.json")["hinge"]
+    wpivot = read(root/RUNS["wing"]/"gates-WR.json")["pivot"]
+    _, _, waxis, _ = stations("W")
+    # Retract: body legs fold (21-70), body doors close (71-90), wing doors open (91-105),
+    # wing legs fold (106-155), wing doors close (156-170), hold stowed (171-190).
+    leg = [(1, 0.), (21, 0.), (70, -90.), (190, -90.)]
+    rows = {
+        "BR-leg": (pivot, axis, leg), **{f"BR{i}": (pivot, axis, leg) for i in (1, 2, 3)},
+        "BR-door-inboard": (hinge["inboard"]["hinge"]["point"], hinge["inboard"]["hinge"]["axis"],
+                            [(1, 0.), (71, 0.), (90, 90.), (190, 90.)]),
+        "BR-door-outboard": (hinge["outboard"]["hinge"]["point"], hinge["outboard"]["hinge"]["axis"],
+                             [(1, 0.), (71, 0.), (90, -90.), (190, -90.)]),
+        "WR-door": (wd["point"], wd["axis"], [(1, 0.), (91, 0.), (105, wd["open_deg"]), (156, wd["open_deg"]), (170, 0.), (190, 0.)]),
+        **{k: (wpivot, waxis, [(1, 0.), (106, 0.), (155, -90.), (190, -90.)]) for k in ("WR-leg", "WR1", "WR2")},
+    }
+    end = 190
+    parts = {}
+    for name, (p, a, track) in rows.items():
+        full = track+[(2*end-f, d) for f, d in reversed(track[:-1])]
+        p, a = np.asarray(p, float), np.asarray(a, float)/np.linalg.norm(a)
+        parts[name] = dict(point=p.tolist(), axis=a.tolist(), track=full)
+        parts[name[0]+"L"+name[2:]] = dict(point=(p*[1, -1, 1]).tolist(), axis=(a*[1, -1, 1]).tolist(),
+                                           track=[(f, -d) for f, d in full])
+    return dict(fps=fps, frames=[1, 2*end-1], retracted_at=end, parts=parts,
+                hang_deg={"BR-door-inboard": [-5., 5.], "BL-door-inboard": [-5., 5.]},
+                scope="Rear (body and wing) gear folded by hand on the stand; angles relative to the gear-down pose.")
+
+
+def stand_motion_gate(root, pose_dir, run, control_run="roof-stand-04"):
+    """Every rear-gear part, swept through its whole hand-retraction range in 1 deg steps (inboard doors
+    including their free hang), keeps >= NECK_GAP from the stand at every peg-play offset."""
+    mo = rear_motion(root)
+    write(pose_dir/"motion.json", mo)
+    offsets = [(dx, dy) for dx in (-PLAY, 0., PLAY) for dy in (-PLAY, 0., PLAY)]
+    reach = NECK_GAP+np.hypot(PLAY, PLAY)+.01
+
+    def sweep(stand_run):
+        stands = {o: stand_at(root, stand_run, *o) for o in offsets}
+        worst = {}
+        for name, row in mo["parts"].items():
+            m = array_mesh(pose_dir/"down"/f"{name}.npz")
+            degs = [d for _, d in row["track"]]
+            lo, hi = min(degs), max(degs)
+            if name in mo["hang_deg"]:
+                lo, hi = lo+mo["hang_deg"][name][0], hi+mo["hang_deg"][name][1]
+            best = (np.inf, None, None)
+            for d in np.linspace(lo, hi, int(np.ceil(hi-lo))+1):
+                moved = about(m, row["point"], row["axis"], d)
+                g0 = float(stands[(0., 0.)].min_gap(moved, 1.))
+                gaps = [(g0, (0., 0.))] if g0 >= reach else [(float(stands[o].min_gap(moved, 1.)), o) for o in offsets]
+                g, o = min(gaps)
+                if g < best[0]:
+                    best = (g, float(d), o)
+            worst[name] = dict(gap_mm=best[0], deg=best[1], offset=best[2])
+        return worst
+
+    res, ctl = sweep(run), sweep(control_run)
+    low = min(res.items(), key=lambda t: t[1]["gap_mm"])
+    clow = min(ctl.items(), key=lambda t: t[1]["gap_mm"])
+    ok, ctl_fails = low[1]["gap_mm"] >= NECK_GAP, clow[1]["gap_mm"] < NECK_GAP
+    write(pose_dir/"stand-motion.json", dict(stand=run, required_mm=NECK_GAP, peg_play_mm=PLAY, search_mm=1., parts=res, worst=low,
+                                             control=dict(stand=control_run, worst=clow, fails=ctl_fails), pass_=ok and ctl_fails))
+    print("GATE rear gear moving on the stand", "PASS" if ok else "FAIL", low[0], round(low[1]["gap_mm"], 3), "mm at", low[1]["deg"], "deg",
+          "| NEGATIVE CONTROL", "OK" if ctl_fails else "FAILED", control_run, clow[0], round(clow[1]["gap_mm"], 3), flush=True)
+    if not (ok and ctl_fails):
+        raise ValueError(("rear gear on the stand", low, clow))
+
+
 def stl_solid(path):
     m = trimesh.load(path)
     return md.Manifold(md.Mesh64(m.vertices.copy(), m.faces.astype(np.uint64)))
@@ -89,9 +163,12 @@ def about(m, point, axis, deg):
 
 def rotors(root):
     """Printed paired wheelsets centred on their axle, axis along aircraft y (c3_axles.envelopes rule)."""
-    rec = read(root/"paired-04/axles.json")["layout"]
+    rec = read(root/RUNS["rotors"]/"axles.json")["layout"]
     out = {}
     for name, spec in rec.items():
+        if "mesh" in spec:   # N2 nose pair is already in the aircraft frame
+            out[name] = array_mesh(ref(*spec["mesh"])[0])
+            continue
         m = stl_solid(ref(*spec["stl"])[0])
         out[name] = m.translate((-spec["xy"][0], -spec["xy"][1], -(spec["pitch"]+spec["width"])/2)).rotate((-90, 0, 0))
     return out
@@ -116,19 +193,37 @@ def pose(root, body, dst):
     # Nose: host fixed; leg + N1 fold FOLD about J (y); doors open 90 deg with the gear down.
     _, J, _, _, B = N.datum()
     n = root/RUNS["nose"]
-    host, leg = array_mesh(n/"host.npz"), array_mesh(root/RUNS["nose_leg"]/"leg.npz")
+    n2 = not (n/"host.npz").exists()   # N2: bay carved in the body; forward doors closed with the gear down (photo C)
+    drop = np.zeros(3)   # loaded leg minus hanging leg (pivot pin fit); the bay was gated on the hanging fold
+    if n2:
+        pj = read(n/"parts.json")
+        J, B = (np.array(pj[k]) for k in ("J", "axle_installed"))
+        drop = np.array(pj.get("leg_to_installed", np.eye(4)))[:3, 3]
+    host, leg = None if n2 else array_mesh(n/"host.npz"), array_mesh(root/RUNS["nose_leg"]/"leg.npz")
     ds, dp = array_mesh(n/"door-stbd.npz"), array_mesh(n/"door-port.npz")
     ax, g = read(n/"door-axis.json"), read(n/"door-gates.json")
     P0, a, sgn = np.array(ax["P0"]), np.array(ax["a"]), g["open_sign"]
     nose_open = g.get("open_deg", N.DOOR_OPEN)
-    n1 = wheels["N1"].translate(B)
+    n1 = n1_flat = wheels["N1"].translate(B)
+    if n2:   # free-rolling pair: show the round tread down (the 0.10 print flat spans ~39 deg of roll)
+        n1 = about(n1_flat, B, (0, 1, 0), 180.)
+    aft = None
+    if (n/"door-aft-axis.json").exists():   # N2 hand-hinged aft doors: open along the leg with the gear down
+        xa = read(n/"door-aft-axis.json")
+        aft = (array_mesh(n/"door-aft-stbd.npz"), array_mesh(n/"door-aft-port.npz"),
+               np.array(xa["P0"]), np.array(xa["a"]), xa["open_sign"]*xa["open_deg"])
     for p in parts:
-        put(p, "N-host", WHITE, host)
-        down = p == "down"
-        put(p, "N-leg", ALLOY, leg if down else about(leg, J, (0, 1, 0), N.FOLD))
-        put(p, "N1", CHARCOAL, n1 if down else about(n1, J, (0, 1, 0), N.FOLD))
+        if host is not None:
+            put(p, "N-host", WHITE, host)
+        down = p == "down" and not n2
+        put(p, "N-leg", ALLOY, leg if p == "down" else about(leg.translate(tuple(-drop)), J-drop, (0, 1, 0), N.FOLD))
+        put(p, "N1", CHARCOAL, n1 if p == "down" else about(n1.translate(tuple(-drop)), J-drop, (0, 1, 0), N.FOLD))
         put(p, "N-door-R", WHITE, about(ds, P0, a, sgn*nose_open) if down else ds)
         put(p, "N-door-L", WHITE, about(dp, P0*[1, -1, 1], a*[1, -1, 1], -sgn*nose_open) if down else dp)
+        if aft:
+            s_, p_, Q, q, ang = aft
+            put(p, "N-door-aft-R", WHITE, about(s_, Q, q, ang) if p == "down" else s_)
+            put(p, "N-door-aft-L", WHITE, about(p_, Q*[1, -1, 1], q*[1, -1, 1], -ang) if p == "down" else p_)
 
     # Body trucks: leg + 3 rotors fold -90 deg about the B axis; doors open with the gear down.
     b = root/RUNS["main"]
@@ -239,6 +334,8 @@ def pose(root, body, dst):
                   cg=cg.tolist(), cg_margin_inside_contact_polygon_mm=float(margin),
                   min_height_above_table_mm=dict(sorted(heights.items(), key=lambda t: t[1])[:6]),
                   volume_mm3=float(total), scope="Uniform density, gear down, printed parts only.")
+    if n1_flat is not n1:
+        stance["N1_print_flat_down_gap_mm"] = float(((arr(n1_flat)[0]-p0)@nrm).min())
     write(dst/"stance.json", stance)
     print("STANCE pitch %.2f deg roll %.3f; tyre gaps" % (stance["pitch_deg"], stance["roll_deg"]),
           {k: round(v, 3) for k, v in stance["tyre_gap_to_resting_plane_mm"].items()},
@@ -267,10 +364,13 @@ def pose(root, body, dst):
     print("STAND CLEARANCE", {p: (k, round(g, 3)) for p, (k, g) in worst.items()},
           "NEGATIVE CONTROL OK" if control > 0 else "CONTROL FAILED", nm, "pushed onto the neck overlaps %.2f mm3" % control,
           "| NECK over play/angles", neck, "unrelieved control", old, flush=True)
+    stand_motion_gate(root, dst, RUNS["stand"])
 
 
 if __name__ == "__main__":
     if sys.argv[1] == "relief":
         relief(Path(sys.argv[2]).resolve(), Path(sys.argv[3]).resolve())
+    elif sys.argv[1] == "motion":  # re-run only the rear-gear-on-stand gate on an existing pose
+        stand_motion_gate(Path(sys.argv[2]).resolve(), Path(sys.argv[3]).resolve(), RUNS["stand"])
     else:
         pose(*(Path(a).resolve() for a in sys.argv[1:4]))

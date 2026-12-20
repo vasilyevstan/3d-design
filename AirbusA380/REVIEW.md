@@ -8,6 +8,48 @@ Four independent reviewers judge each candidate on the same artifacts:
 
 A builder implements each binding correction with a gate and a negative control. The process is described in [aircraft-experts/PROCESS.md](../aircraft-experts/PROCESS.md). Newest candidate first.
 
+## Release candidate N2 / kit-09: nose, nose gear, and the gear moving on the stand
+
+Owner's request: "the nose and the front gear are not what they should be, also the model is not on the stand, it should be on a stand with rear gear moving."
+
+| Artifact | SHA-256 |
+| --- | --- |
+| [AirbusA380-P2S.3mf](AirbusA380-P2S.3mf): P1 body, P2 flying surfaces, P3 powerplants, P6 rotors, P7 stand | `3d498d6cea60256b9aac84c2b6558a71f18ee7c99d529d020be2a54b489cfa3b` |
+| [AirbusA380-gear-P2S.3mf](AirbusA380-gear-P2S.3mf): P4 white gear and doors, P5 gear legs | `1f9e34738e10607a65cbd291f6a9dd027f18a72b6a6b298595fe80ff7878f411` |
+| [AirbusA380.blend](AirbusA380.blend), the inspection scene | `885100092ff340b83398b3aaf6d70525d3bb77a8201b77bc959afd88ecdb072b` |
+
+Totals: 16:59:30 and 223.81 g including purge (caps 20:45 and 271 g). Airframe and stand take 16:16:56 / 222.40 g; gear and rotors 0:42:34 / 1.41 g. Kit-09 re-sliced both projects. Body P1: 9:46:37, 139.84 g, 197 colour changes, 0 isolated starts.
+
+### What changed
+
+| | Before (kit-07) | Now (kit-09) | Evidence |
+| --- | --- | --- | --- |
+| Nose skin | A separate nose host cut the radome and cheeks, leaving cheek scars, black socket cavities and wide belly seams (critic N02); 19,034 skin samples were more than 0.10 mm off. | The bay is cut from the belly only, at X 2.94–14.60 mm and \|Y\| ≤ 3.11 mm. The host part is gone; the leg's pivot pins snap into sockets in the body. | 58,342 samples within 0.076 mm. The export has 0 crossings, bowties and zero-area faces in all four colour volumes. |
+| Nose leg and wheels | A flat rectangular slab leg (critic N03), and 0.438 mm treads on 45° cones with solid hubs (N04). | Leg try1w: 1.8° rake, round main fitting, steering collar, stepped piston, open torque links, a twin-wheel rotor with 3.49 mm tyres. The block is 2.50 mm long and trimmed to R ≤ 1.60 mm. | Block R 1.511 mm, 0.235 mm inside the tyre. Tyre-to-leg clearance over 360° of roll: 0.160 mm, ≥ 0.222 mm at the piston step with ±0.15 mm float, 0 penetrations. |
+| Nose doors | Two large clamshell doors hung open like mandibles with the gear down (critic N01). | Two forward doors (open 62° for the fold, closed with the gear down) and two aft doors (open 69.2° beside the leg). | Open doors clear the whole gear sweep by 0.302 / 0.304 mm (0.152 / 0.154 mm after 0.15 mm hinge play). Closed doors clear the stowed gear by 1.637 / 0.817 mm. With the gear down, the aft doors clear it by 0.460 mm. Control: doors open only 45° fail (−0.252 mm). |
+| On the stand | No evidence that the rear gear could move with the aircraft on the stand. | The body gear folds and unfolds by hand with the aircraft on the stand ([GIF](views/stand-gear-motion.gif)). | Over the whole arc, with ±0.174 mm peg play and the inboard doors at −85…−95°: ≥ 0.153 mm to the stand. Control: roof-stand-04 gives 0.000 mm. |
+| Table stance | The nose rotor's 0.10 mm print flat faced down, so the nose pair floated 0.104 mm. | Rotors are posed tread-down; the flat-down case is disclosed. | 11 pairs within 0.05 mm, tread-down digital pose (largest gap 0.004 mm); centre of gravity 13.61 mm inside the contact polygon. |
+| Kit gate | Reference plates were compared by move count. | Deposits are always compared per feature and tool (length, volume, width); move count is only a diagnostic. | Controls fail on every plate: deleted bead, half-width bead, wrong-tool bead, layer-41 walls shifted 0.03 mm, support moved 0.2 mm (N/A where a plate has no supports). |
+
+### Final validation
+
+| Reviewer | Verdict | Basis |
+| --- | --- | --- |
+| Shape critic | ACCEPT N02, N03, N04 | N03 on try1w: block R 1.511 mm, crisp 0.484 mm piston, open torque-link triangle, clean stowed fold 1.430 mm above the belly line. N02 and N04 accepted (pair width 3.260 mm). N01 (chin seam) and the aft-door hang are disclosed (E1, E2). |
+| Challenger | Doors, stance and stand PASS; body and kit gate FAIL, resolved | The body findings (rim drops, pins starting on supports) were ruled by the lead as exceptions E3 and E4. Its kit-gate finding (a count-preserving deletion could pass; half-width and wrong-tool beads were missed) is fixed in `c3_kit.py` with the controls above. |
+| Defender | ACCEPT after documentation fix | The geometry earns release: rounded tyres, recessed hubs, a stepped, raked leg and no clamshell doors; the cheeks within 0.076 mm against 19,034 samples over 0.10 mm before; 13:34 faster than kit-07 for +0.59 g. Its only objection was documentation (E1 0.42 mm², E3 1.12 mm printed seam, E4 wording), now fixed. |
+| Lead | **ACCEPT** (binding), with exceptions E1–E6 | All three release conditions hold on the SHAs above: kit.json records the fair-08n body, the c3a/c3h doors and the try1w leg, and every gate passes on them; the challenger's fix is in place with its controls failing; README discloses E1–E5 below. |
+
+**Exceptions accepted by the lead and disclosed in [README.md](README.md):**
+- **E1:** with the forward doors closed, a chin gap 0.54 mm tall at X 2.90–3.60 mm (0.18–0.42 mm² of side daylight, depending on the sight-line band; 0.42 mm² is the larger) and a 0.56 mm slit at X 9.60 mm.
+- **E2:** aft doors open to \|Y\| 2.288 mm exposed / 2.365 mm overall against 2.25 mm; they hang 0.55–0.71 mm against the real 1.9–2.1 mm.
+- **E3:** the slicer drops 0.20 mm of the hinge rim at X 4.90 mm (layer 45) and 0.38 mm at X 4.43 mm (layer 48); the rim is 0.064 mm. The printed hinge seam therefore reaches up to 1.12 mm (0.739 + 0.38) locally, on one layer over a 0.2 mm band. Pins, webs and bores keep walls ≥ 0.448 mm over ≥ 274° (body pin/web and the door-side bore, c3h CAD).
+- **E4:** support-anchored sacrificial pins; physical snip access unverified. Five Ø0.8 mm pins in the nose bay start on the tree supports across the normal 0.24 mm support interface, at (6.89, ±2.07), (7.44, ±1.21) and (2.71, 0); 0 isolated starts, and each connects to the body above. Four deposit 0.458 mm², the fifth 0.128 mm² at layer 42.
+- **E5:** the leg block is 2.50 mm long against the ruled 2.10 mm, because at 2.10 mm the slicer drops the fork walls.
+- **E6:** the reproducibility path tolerance is 0.025 mm when length, volume and width all match. Bambu re-plans one charcoal outer-wall seam on P1 layer 41 by 0.0213 mm on each slice; a 0.03 mm wall shift still fails.
+
+Other disclosures: hinge seams 0.739 / 0.733 mm; nose tyre pair 3.260 mm wide against 4.139 mm, with a 0.860 mm gap against 1.488 mm; piston 1.20 × 0.54 mm; charcoal hubs. N05 (crown and brow dents) and N06 (window 1–2 pillar) are deferred. The lead's next candidates: the chin seam (E1), then the aft-door hang, the tyre-pair width, and N05/N06.
+
 ## Release candidate C3-SG01 / kit-07
 
 | Artifact | SHA-256 |

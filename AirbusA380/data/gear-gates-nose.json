@@ -1,119 +1,480 @@
 {
-  "roof_relief_fair07": {
-    "volume_mm3": 1.4890633566166238,
-    "bounds": [
-      2.607,
-      -2.569,
-      9.689,
-      7.187,
-      2.569,
-      15.688
+ "candidate": "N2: leg try1w (installed frame), forward doors c3a, aft doors c3h, belly-only bay cutter h6h, body fair-08n",
+ "leg": {
+  "G2": {
+   "a": {
+    "max_dX_dY": 0.0005529224872589111,
+    "dia": [
+     1.1200000047683716,
+     1.1200000047683716
     ],
-    "bodies": 6,
-    "min_wall_to_oml_above_z12_mm": 0.0,
-    "shell_bodies_before_after": [
-      156,
-      156
+    "roundness": [
+     0.9971466508508762,
+     0.9971466576902523
+    ],
+    "pass": true
+   },
+   "b": {
+    "piston_dia": 0.5400000065565109,
+    "piston_dX_window": 1.1965904459357262,
+    "step": 0.5799999982118607,
+    "piston_len": 1.23,
+    "piston_z": [
+     2.65,
+     3.88
+    ],
+    "pass_": true
+   },
+   "c": {
+    "aft_projection": 1.3678885045647622,
+    "pass_": true
+   },
+   "d": {
+    "collar_dY": 1.5999999940395355,
+    "pass_": true
+   },
+   "rake_deg": 1.7999999999999903,
+   "rake_measured_deg": 1.799999964425219
+  },
+  "G2_control_pose09g": {
+   "a": {
+    "max_dX_dY": 0.0013858824968338013,
+    "dia": [
+     1.0999999940395355,
+     1.0999999940395355
+    ],
+    "roundness": [
+     1.2732395447351623,
+     1.2732395447351632
+    ],
+    "pass": false
+   },
+   "b": {
+    "piston_dia": 1.0999999940395355,
+    "piston_dX_window": 2.1321439296007156,
+    "step": 0.0,
+    "piston_len": 0.0,
+    "piston_z": null,
+    "pass_": false
+   },
+   "c": {
+    "aft_projection": 0.4618316818541359,
+    "pass_": false
+   },
+   "d": {
+    "collar_dY": 1.0999999940395355,
+    "pass_": false
+   }
+  },
+  "G2b_control_dY090": {
+   "piston_dia": 0.9000000059604645,
+   "piston_dX_window": 1.1965904459357262,
+   "step": 0.2199999988079071,
+   "piston_len": 0.33,
+   "piston_z": [
+    3.55,
+    3.88
+   ],
+   "pass_": false
+  },
+  "G2e": {
+   "faces": 1633,
+   "thin": 0,
+   "min_t": 0.47879070132871576,
+   "witness": null
+  },
+  "G2e_control_rod030": {
+   "faces": 1693,
+   "thin": 27,
+   "min_t": 0.29989999999999917,
+   "witness": [
+    [
+     15.256,
+     0.05,
+     3.3
+    ],
+    0.29989999999999917
+   ]
+  },
+  "G3": {
+   "W": [
+    1.1799999999999748,
+    1.1799999999999748
+   ],
+   "gap": 0.8799999999999812,
+   "total": 3.239999999999931,
+   "r_at_y060": 0.3750000041188605,
+   "pass_": true
+  },
+  "G3_control_pose09g_N1": {
+   "W": [
+    0.5599999999999881,
+    0.5599999999999881
+   ],
+   "gap": 2.5999999999999446,
+   "total": 3.7199999999999207,
+   "r_at_y060": 0.5000023334814733,
+   "pass_": false
+  },
+  "G3roll_gap": 0.15999999970197676,
+  "G3roll_control_block150": 0.0,
+  "leg_bodies": 1,
+  "rotor_bodies": 1,
+  "G3roll_float015": 0.15999999970197676,
+  "BLK": {
+   "R_installed": 1.5105745880881585,
+   "R_pose": 1.6000002783440699,
+   "zmin_installed": 0.5850000381469727,
+   "zmin_pose": 0.4350000023841858,
+   "x": [
+    12.420000076293945,
+    14.920000076293945
+   ],
+   "pass_": true
+  },
+  "G3roll_float015_control_old": 0.04055113834534892,
+  "BLK_control_old": {
+   "R_installed": 1.8001088610186726,
+   "R_pose": 1.8808245957725342,
+   "zmin_installed": 0.5846360921859741,
+   "zmin_pose": 0.43463605642318726,
+   "x": [
+    12.119999885559082,
+    15.220000267028809
+   ],
+   "pass_": false
+  },
+  "subset_new_minus_old_mm3": 1.4628868217602912e-16,
+  "old_minus_new_mm3": 0.4585736576333255
+ },
+ "parts": {
+  "parts": {
+   "leg": {
+    "volume_mm3": 17.258102681899334,
+    "bounds": [
+     11.671,
+     -1.95,
+     0.585,
+     15.09,
+     1.95,
+     11.565
     ]
+   },
+   "rotor": {
+    "volume_mm3": 20.846064084691097,
+    "bounds": [
+     -1.746,
+     -1.63,
+     -1.646,
+     1.746,
+     1.63,
+     1.746
+    ]
+   }
   },
-  "fold_host": {
-    "sample_mm": 0.49999999999999956,
-    "lower_mm": 0.48000041980415603,
-    "witness_deg": 7.96,
-    "samples": 526,
-    "play_subtracted_mm": 0.3,
-    "net_mm": 0.18000041980415604
+  "J": [
+   13.270698349328299,
+   0.0,
+   9.754334981805055
+  ],
+  "Bj": [
+   13.67,
+   0.0,
+   1.55
+  ],
+  "axle_installed": [
+   13.67,
+   0.0,
+   1.75
+  ],
+  "rake_deg": 1.8,
+  "bore_R": 0.575,
+  "mouth_hw": 0.255,
+  "tyre": {
+   "R": 1.746,
+   "yi": 0.43,
+   "yo": 1.63,
+   "sh": 0.25,
+   "flat": 0.1,
+   "dish_r": 0.8,
+   "dish_d": 0.4,
+   "bevel": 0.2,
+   "cap_r": 0.3,
+   "cap_h": 0.15
   },
-  "fold_shell": {
-    "sample_mm": 0.5291633412295531,
-    "lower_mm": 0.5091637610337095,
-    "witness_deg": 119.4,
-    "samples": 526,
-    "play_subtracted_mm": 0.3,
-    "net_mm": 0.20916376103370954
+  "block_hy": 0.27,
+  "J_leg": [
+   13.270698349328299,
+   0.0,
+   9.604334981805055
+  ],
+  "Bj_leg": [
+   13.67,
+   0.0,
+   1.4000000000000001
+  ],
+  "leg_to_installed": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0,
+    0.15
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "frame": "leg.npz is INSTALLED (loaded): leg frame (try folder, gates, gear sweep) + PIN_FIT 0.15 z, exact (n2_leg builds the strut installed and translates it by -PIN_FIT; the hub/pins are datum-J based). J, Bj, axle_installed are installed. Axle seated on the bore top: axle_installed - Bj = 0.20 z. The cutter/door gates used the leg-frame (unloaded, pins hanging) sweep = this leg folded about J minus 0.15 z."
+ },
+ "bay_cutter": {
+  "GA5": {
+   "ext": {
+    "x": [
+     2.85,
+     14.802
+    ],
+    "y": 3.194,
+    "z": 10.487
+   },
+   "outside_vol": 0.0,
+   "pass_": true
   },
-  "fold_shell_fair06_unrelieved": {
-    "sample_mm": 0.18877760878879002,
-    "lower_mm": 0.1687780285929465,
-    "witness_deg": 119.4,
-    "samples": 526
+  "G1b": false,
+  "wall_removed": 0.4357445302667295,
+  "control": {
+   "ext": {
+    "x": [
+     2.55,
+     14.826
+    ],
+    "y": 3.61,
+    "z": 10.836
+   },
+   "wall": 2.2682090281103076,
+   "ok": true
   },
-  "fold_arm_host_info": {
-    "sample_mm": 0.1999954493962421,
-    "lower_mm": 0.18014868966275654,
-    "witness_deg": 65.38571428571429,
-    "samples": 85
+  "topo": {
+   "final": {
+    "triangles": 175808,
+    "open": 0,
+    "three": 0,
+    "bowties": 0,
+    "duplicates": 0,
+    "zero": 0,
+    "crossings": 0
+   },
+   "door-cutter-stbd": {
+    "triangles": 197016,
+    "open": 0,
+    "three": 0,
+    "bowties": 0,
+    "duplicates": 0,
+    "zero": 0,
+    "crossings": 0
+   },
+   "door-cutter-port": {
+    "triangles": 197016,
+    "open": 0,
+    "three": 0,
+    "bowties": 0,
+    "duplicates": 0,
+    "zero": 0,
+    "crossings": 0
+   },
+   "carrier": {
+    "triangles": 57604,
+    "open": 0,
+    "three": 0,
+    "bowties": 0,
+    "duplicates": 0,
+    "zero": 0,
+    "crossings": 0
+   },
+   "pocket": {
+    "triangles": 60054,
+    "open": 0,
+    "three": 0,
+    "bowties": 0,
+    "duplicates": 0,
+    "zero": 0,
+    "crossings": 0
+   },
+   "aft": {
+    "triangles": 311984,
+    "open": 0,
+    "three": 0,
+    "bowties": 0,
+    "duplicates": 0,
+    "zero": 0,
+    "crossings": 0
+   },
+   "keep": {
+    "triangles": 6108,
+    "open": 0,
+    "three": 0,
+    "bowties": 0,
+    "duplicates": 0,
+    "zero": 0,
+    "crossings": 0
+   }
   },
-  "control_v3_relief": {
-    "sample_mm": 0.20021039394589532,
-    "lower_mm": 0.1802108137500518,
-    "witness_deg": 0.0,
-    "samples": 526,
-    "net_mm": -0.11978918624994819
+  "topo_pass": true
+ },
+ "snip_pins": {
+  "diameter": 0.8,
+  "pins": [
+   [
+    6.89,
+    2.07,
+    8.91,
+    9.31
+   ],
+   [
+    6.89,
+    -2.07,
+    8.91,
+    9.31
+   ],
+   [
+    7.44,
+    1.21,
+    9.64,
+    10.04
+   ],
+   [
+    7.44,
+    -1.21,
+    9.64,
+    10.04
+   ],
+   [
+    2.71,
+    0.0,
+    9.26,
+    9.66
+   ]
+  ],
+  "note": "aircraft frame; print z = z - 4.551; snip after printing"
+ },
+ "aft_door_snap_path": {
+  "candidate": {
+   "rows": [
+    [
+     0.0,
+     0.1,
+     0.0
+    ],
+    [
+     -2.6,
+     0.0999,
+     0.0
+    ],
+    [
+     -5.2,
+     0.0999,
+     0.0
+    ],
+    [
+     -7.8,
+     0.0998,
+     0.0
+    ],
+    [
+     -10.4,
+     0.0997,
+     0.0
+    ],
+    [
+     -13.0,
+     0.0997,
+     0.0
+    ],
+    [
+     -15.6,
+     0.0997,
+     0.0
+    ],
+    [
+     -18.2,
+     0.0997,
+     0.0
+    ],
+    [
+     -20.8,
+     0.0997,
+     0.0
+    ]
+   ],
+   "min_gap": 0.0997,
+   "cutter": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/sg01-nose/n2-try1/cut-h6h/n2-bay-cutter-nopins.npz",
+   "doors": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/sg01-nose/n2-try1/doors-c3h"
   },
-  "seated_leg_gap_mm": 0.04989294616192841,
-  "pin_bore_radial_mm": 0.15,
-  "control_filled_journal": {
-    "sample_mm": 0.0,
-    "lower_mm": -0.01999958019584353,
-    "witness_deg": 37.29828571428572,
-    "samples": 526,
-    "max_overlap_mm3": 0.46771425203621064
-  },
-  "stop": {
-    "tau_y_per_N": -0.39630153932004397,
-    "gap_at_0_mm": 0.04999999701976776,
-    "contact_deg": -2.4,
-    "control_nopad_contact_deg": null
-  },
-  "detent": {
-    "notch_gap_0": 0.04989294616192841,
-    "notch_gap_stow": 0.04976691131953736,
-    "cam_overlap_mm3": {
-      "15.0": 0.0486864291653801,
-      "60.0": 0.04868573288055995,
-      "105.0": 0.04868573261230534
-    },
-    "control_no_notch_mm3": 0.04748550532987677,
-    "interference_mm": 0.1499999999999999
-  },
-  "insert_leg": {
-    "max_seated_mm3": 0.0,
-    "end_mm3": 0.0,
-    "full_swept_intersection_mm3": 0.0,
-    "min_clearance_lower_capped_at_060": 0.0071393036771302,
-    "source_faces": 668,
-    "convex_hierarchy_nodes": 69,
-    "intersection_volume_numerical_upper": 6.9e-11
-  },
-  "insert_leg_without_pins": {
-    "max_seated_mm3": 0.0,
-    "end_mm3": 0.0,
-    "full_swept_intersection_mm3": 0.0,
-    "min_clearance_lower_capped_at_060": 0.02902291444119021,
-    "source_faces": 284,
-    "convex_hierarchy_nodes": 1,
-    "intersection_volume_numerical_upper": 1e-12
-  },
-  "insert_rotor": {
-    "max_seated_mm3": 0.0,
-    "end_mm3": 0.0,
-    "full_swept_intersection_mm3": 0.004897238864053377,
-    "min_clearance_lower_capped_at_060": 0.0,
-    "source_faces": 2355,
-    "convex_hierarchy_nodes": 311,
-    "intersection_volume_numerical_upper": 0.0048972391750533775
-  },
-  "snap": {
-    "trunnion_mm_per_side": 0.06000000000000005,
-    "saddle_mm_per_side_nominal": 0.07,
-    "saddle_mm_per_side_deposit": 0.063,
-    "mouth_drop_mm": 0.23692694922755417
-  },
-  "verdict": {
-    "fold": true,
-    "control": true,
-    "stop": true,
-    "detent": true
+  "control_c3e_h6d": {
+   "rows": [
+    [
+     0.0,
+     0.0371,
+     0.0
+    ],
+    [
+     -2.6,
+     0.0371,
+     0.0
+    ],
+    [
+     -5.2,
+     0.0371,
+     0.0
+    ],
+    [
+     -7.8,
+     0.0371,
+     0.0
+    ],
+    [
+     -10.4,
+     0.0371,
+     0.0
+    ],
+    [
+     -13.0,
+     0.0371,
+     0.0
+    ],
+    [
+     -15.6,
+     0.0371,
+     0.0
+    ],
+    [
+     -18.2,
+     0.0371,
+     0.0
+    ],
+    [
+     -20.8,
+     0.0371,
+     0.0
+    ]
+   ],
+   "min_gap": 0.0371,
+   "cutter": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/sg01-nose/n2-try1/cut-h6d/n2-bay-cutter-nopins.npz",
+   "doors": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/sg01-nose/n2-try1/doors-c3e"
   }
+ }
 }

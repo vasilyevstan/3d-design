@@ -63,6 +63,8 @@ def rotor(radius, width, pitch, shaft):
 def measure(layers, layout):
     rows = {}
     for name, spec in layout.items():
+        if "mesh" in spec:   # N2 nose pair: horizontal axle, gated in its nose run
+            continue
         centre = np.array(spec["xy"])
         start = sh.Point(*centre)
         bed = None
@@ -243,12 +245,18 @@ def clearance(body, plate, reference_plate, previous):
     print("NEGATIVE CONTROL OK", {k: v["sample_mm"] for k, v in failed.items()})
 
 
-def build(dst):
+def build(dst, nose=None):
+    """nose: N2 wheel pair (aircraft frame, axle along y through the origin, ground flat down). It replaces
+    the parametric N1, prints standing on its treads and is gated by its own nose-run slice (G3-print)."""
     dst.mkdir(exist_ok=False)
     layout, objects, spec = {}, [], {}
     for i, (name, params) in enumerate(axles()):
         xy = [113 + 10*(i % 4), 118 + 10*(i // 4)]
-        pair = rotor(**params).translate((*xy, 0))
+        if name == "N1" and nose:
+            m = array_mesh(nose)
+            pair, params = m.translate((*xy, -m.bounding_box()[2])), dict(mesh=ref(nose))
+        else:
+            pair = rotor(**params).translate((*xy, 0))
         stl = encode(dst/(name+".stl"), *arr(pair))
         objects.append(dict(path=stl[0], count=1, filaments=[2], assemble_index=[i+1]))
         spec[str(i+1)] = dict(name=name, extruder=2, settings={"wall_loops": "3"})
@@ -294,4 +302,4 @@ if __name__ == "__main__":
     if sys.argv[1] == "clearance":
         clearance(*(Path(p).resolve() for p in sys.argv[2:]))
     else:
-        build(Path(sys.argv[1]).resolve())
+        build(Path(sys.argv[1]).resolve(), *(Path(p).resolve() for p in sys.argv[2:3]))

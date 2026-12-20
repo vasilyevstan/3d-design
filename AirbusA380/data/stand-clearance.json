@@ -1,11 +1,12 @@
 {
   "min_gap_mm": {
     "down": {
-      "N-host": 3.0,
       "N-leg": 3.0,
       "N1": 3.0,
       "N-door-R": 3.0,
       "N-door-L": 3.0,
+      "N-door-aft-R": 3.0,
+      "N-door-aft-L": 3.0,
       "BR-bracket": 2.72102896185665,
       "BR-leg": 3.0,
       "BR1": 2.630585307555643,
@@ -30,11 +31,12 @@
       "WL-door": 2.8700000047683716
     },
     "stowed": {
-      "N-host": 3.0,
       "N-leg": 3.0,
       "N1": 3.0,
       "N-door-R": 3.0,
       "N-door-L": 3.0,
+      "N-door-aft-R": 3.0,
+      "N-door-aft-L": 3.0,
       "BR-bracket": 2.72102896185665,
       "BR-leg": 3.0,
       "BR1": 3.0,

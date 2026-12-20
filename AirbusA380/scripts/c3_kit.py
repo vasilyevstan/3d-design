@@ -142,57 +142,91 @@ def deposit_layers(raw):
     return [(round(l.z, 3), l.beads) for l in parse_gcode(io.TextIOWrapper(io.BytesIO(raw)))[0]]
 
 
-def compare_deposits(a, b):
+def compare_deposits(a, b, align=False):
     """Order-insensitive deposits of two parsed plates (lead reproducibility rule 2b with addendum Repro-b): per
     layer, the bead-width footprints differ by <= 0.01 mm2, or every feature type's paths lie within 0.02 mm of each
     other (two-way Hausdorff) with every bead end of either plate on the other's same-feature path within 0.02 mm.
-    In both cases every feature type lays the same length (<= 0.01 mm). Bead counts are not compared: Bambu
-    re-splits identical paths when it re-plans."""
+    In both cases every feature type of every tool lays the same length (<= 0.01 mm + 0.001 mm per bead for the
+    G-code's 0.001 mm coordinate rounding) and volume (<= 0.001 mm3 + 0.1 %), so a narrowed bead or a bead on the
+    wrong tool fails. Bead counts are not compared: Bambu re-splits identical paths when it re-plans; a feature/tool
+    on one side only (e.g. a zero-length prime) is listed and judged by those length and volume limits.
+    align: b is the same plate in another project (a kit plate), whose prime tower sits elsewhere on the bed; the
+    prime-tower beads are moved by the difference of the towers' bounding-box corners first. Model deposits are
+    compared in place."""
     if [z for z, _ in a] != [z for z, _ in b]:
         return dict(same_layers=False, pass_=False)
-    worst, at, length, shift, breaks, failed = 0., 0, 0., 0., 0., []
+    shift_xy = (0., 0.)
+    if align and any(q.feature == "Prime tower" for _, s in b for q in s):
+        from dataclasses import replace
+        from shapely.affinity import translate
+
+        def towered(p):   # tower beads and the stationary primes made on the tower
+            box = np.array([q.path.bounds for _, s in p for q in s if q.feature == "Prime tower"])
+            lo, hi = box[:, :2].min(0)-1., box[:, 2:].max(0)+1.
+            inside = lambda q: q.feature == "Prime tower" or (
+                q.feature == "Stationary prime" and np.all(lo <= q.path.bounds[:2]) and np.all(q.path.bounds[2:] <= hi))
+            return inside, lo
+        (ta, la), (tb, lb) = towered(a), towered(b)
+        shift_xy = tuple(round(float(v), 4) for v in lb-la)
+        b = [(z, [replace(q, path=translate(q.path, -shift_xy[0], -shift_xy[1])) if tb(q) else q for q in s]) for z, s in b]
+    worst, at, length, excess, shift, breaks, failed, missing = 0., 0, 0., 0., 0., 0., [], []
     for i, ((_, x), (_, y)) in enumerate(zip(a, b), 1):
         fx, fy = (sh.union_all(sh.buffer([q.path for q in s], [q.radius for q in s], quad_segs=8)) if s else sh.Polygon()
                   for s in (x, y))
         d = fx.symmetric_difference(fy).area
         if d > worst:
             worst, at = d, i
-        lx, ly = {}, {}
-        for s, out in ((x, lx), (y, ly)):
+        lx, ly, vx, vy, nx, ny, ax, ay = {}, {}, {}, {}, {}, {}, {}, {}
+        for s, out, vol, cnt, area in ((x, lx, vx, nx, ax), (y, ly, vy, ny, ay)):
             for q in s:
-                out[q.feature] = out.get(q.feature, 0.)+q.path.length
-        dl = max([0.]+[abs(lx.get(f, 0.)-ly.get(f, 0.)) for f in set(lx) | set(ly)])
-        length = max(length, dl)
-        if d <= .01:
+                k = q.feature, q.tool
+                out[k], vol[k], cnt[k] = out.get(k, 0.)+q.path.length, vol.get(k, 0.)+q.volume, cnt.get(k, 0)+1
+                area[k] = area.get(k, 0.)+2*q.radius*q.path.length
+        keys = set(lx) | set(ly)
+        dl = max([0.]+[abs(lx.get(f, 0.)-ly.get(f, 0.))-.001*max(nx.get(f, 0), ny.get(f, 0)) for f in keys])
+        dv = max([0.]+[abs(vx.get(f, 0.)-vy.get(f, 0.))-(.001+.001*max(vx.get(f, 0.), vy.get(f, 0.))) for f in keys])
+        da = max([0.]+[abs(ax.get(f, 0.)-ay.get(f, 0.))-(.005+.001*max(ax.get(f, 0.), ay.get(f, 0.))) for f in keys])
+        length, excess = max(length, dl), max(excess, dv, da)
+        one_sided = sorted(f"{f}/T{t}" for f, t in keys ^ (set(lx) & set(ly)))
+        if one_sided:
+            missing.append((i, one_sided))
+        if d <= .01 and dl <= .01 and dv <= 0 and da <= 0:
             continue
         hs, bs = 0., 0.
-        for f in set(lx) | set(ly):
-            gx, gy = (sh.GeometryCollection([q.path for q in s if q.feature == f]) for s in (x, y))
-            if gx.is_empty or gy.is_empty:
-                hs = float("inf")
-                continue
+        for f in set(lx) & set(ly):
+            gx, gy = (sh.GeometryCollection([q.path for q in s if (q.feature, q.tool) == f]) for s in (x, y))
             hs = max(hs, sh.hausdorff_distance(gx, gy, densify=.25))
             for s, g in ((x, gy), (y, gx)):
-                ends = [p for q in s if q.feature == f for p in sh.get_coordinates(q.path)[[0, -1]]]
+                ends = [p for q in s if (q.feature, q.tool) == f for p in sh.get_coordinates(q.path)[[0, -1]]]
                 bs = max(bs, float(sh.distance(sh.points(ends), g).max()))
         shift, breaks = max(shift, hs), max(breaks, bs)
-        if not (hs <= .02 and bs <= .02 and dl <= .01):
+        # Amendment E6: paths may differ by 0.025 (not 0.02) because length, volume and width are all equal here.
+        if dl > .01 or dv > 0 or da > 0 or (d > .01 and not (hs <= .025 and bs <= .02)):
             failed.append(i)
-    return dict(same_layers=True, max_symdiff_mm2=worst, worst_layer=at, max_feature_length_diff_mm=length,
-                max_shift_mm=shift, max_break_offset_mm=breaks, failed_layers=failed[:20],
-                pass_=not failed and length <= .01)
+    return dict(same_layers=True, aligned_shift_mm=shift_xy, max_symdiff_mm2=worst, worst_layer=at,
+                max_feature_length_excess_mm=length, max_volume_or_width_excess=excess, max_shift_mm=float(shift),
+                max_break_offset_mm=float(breaks), failed_layers=failed[:20], one_sided_features=missing[:20],
+                pass_=not failed)
 
 
 def deposit_controls(a):
     """Rule 2b negative controls on a delivered plate (compared on the changed layer): the longest bead of the
-    middle layer deleted; the longest support bead moved 0.2 mm. A plate without support has no support control
-    (a model bead moved inside solid infill can stay covered by its neighbours, so it is not a support control)."""
+    middle layer deleted, halved in width, or moved to another tool; the outer walls of layer 41 (or the middle
+    layer) moved 0.03 mm (amendment E6); the longest support bead moved 0.2 mm. A plate without support has no
+    support control (a model bead moved inside solid infill can stay covered by its neighbours)."""
     from dataclasses import replace
     from shapely.affinity import translate
     mid = len(a)//2
     z, beads = a[mid]
     k = max(range(len(beads)), key=lambda i: beads[i].path.length)
     out = dict(deleted_bead=compare_deposits([a[mid]], [(z, beads[:k]+beads[k+1:])]))
+    q = beads[k]
+    out["half_width"] = compare_deposits([a[mid]], [(z, beads[:k]+[replace(q, radius=q.radius/2, volume=q.volume/2)]+beads[k+1:])])
+    out["wrong_tool"] = compare_deposits([a[mid]], [(z, beads[:k]+[replace(q, tool=q.tool % 4+1)]+beads[k+1:])])
+    w = 40 if len(a) > 40 and any(q.feature == "Outer wall" for q in a[40][1]) else mid
+    zw, sw = a[w]
+    out["wall_shift_003"] = compare_deposits([a[w]], [(zw, [replace(q, path=translate(q.path, .03)) if q.feature == "Outer wall" else q
+                                                            for q in sw])])
     sup = [(q.path.length, i, j) for i, (_, s) in enumerate(a) for j, q in enumerate(s) if "support" in q.feature.lower()]
     if sup:
         _, i, j = max(sup)
@@ -208,7 +242,7 @@ def kit(root, body, dst, reuse=None):
     kit's is carried forward unchanged (same 3MF and gates) instead of being re-sliced."""
     dst.mkdir(parents=True, exist_ok=False)
     objs = layout(root, body, dst)
-    reference = {1: body/"reopened.3mf", 6: root/"paired-04/reopened.3mf", 7: root/RUNS["stand"]/"reopened.3mf"}
+    reference = {1: body/"reopened.3mf", 6: root/RUNS["rotors"]/"reopened.3mf", 7: root/RUNS["stand"]/"reopened.3mf"}
     kit_projects(objs, dst, reference, reuse)
 
 
@@ -261,9 +295,13 @@ def layout(root, body, dst):
     nose, legs = verified(root/RUNS["nose"]/"slice-doors"), verified(root/RUNS["nose_leg"]/"slice")
     br, wr = verified(root/RUNS["main"]/"slice"), verified(root/RUNS["wing"]/"slice")
     for src, tag in ((nose, "N"),):
-        add("N-host", 4, [(src["host"][0][0][0], WHITE)], dict(src["host"][1], **GEAR))
+        if "host" in src:   # kit-07g only; N2 carves the bay in the body
+            add("N-host", 4, [(src["host"][0][0][0], WHITE)], dict(src["host"][1], **GEAR))
         add("N-door-R", 4, [(src["door-stbd"][0][0][0], WHITE)], dict(src["door-stbd"][1], **GEAR))
         add("N-door-L", 4, [(src["door-port"][0][0][0], WHITE)], dict(src["door-port"][1], **GEAR))
+        for part, name in (("door-aft-stbd", "N-door-aft-R"), ("door-aft-port", "N-door-aft-L")):
+            if part in src:   # N2 hand-hinged aft doors
+                add(name, 4, [(src[part][0][0][0], WHITE)], dict(src[part][1], **GEAR))
     add("N-leg", 5, [(legs["leg"][0][0][0], ALLOY)], dict(legs["leg"][1], **GEAR))
     for side, mirror in (("R", False), ("L", True)):
         for part, colour in (("bracket", WHITE), ("door_inboard", WHITE), ("door_outboard", WHITE), ("leg", ALLOY)):
@@ -271,7 +309,7 @@ def layout(root, body, dst):
         for part, colour in (("door", WHITE), ("leg", ALLOY)):
             add(f"W{side}-{part}", 4 if colour == WHITE else 5, [(wr[part][0][0][0], colour)], dict(wr[part][1]), mirror=mirror)
     # P6 rotors, P7 stand: their verified plates as they are (Bambu reproduces their verified placement).
-    for name, (parts, settings) in verified(root/"paired-04").items():
+    for name, (parts, settings) in verified(root/RUNS["rotors"]).items():
         add(name, 6, parts, settings)
     for name, (parts, settings) in verified(root/RUNS["stand"]).items():
         add(name, 7, parts, settings)
@@ -388,13 +426,15 @@ def project(dst, objs, spec_, reference):
             g = compare_moves(plate_gcode(reference[j], 1), plate_gcode(final, k))
             row = rows_[k-1]
             g.update(verified=(r["seconds"], r["grams"]), kit=(row["seconds"], row["grams"]))
-            g["pass"] = (abs(row["seconds"]-r["seconds"]) <= .002*r["seconds"] and abs(row["grams"]-r["grams"]) <= .002*r["grams"]
-                         and abs(g["kit_moves"]-g["verified_moves"]) <= 1e-4*g["verified_moves"])
+            # Move counts are diagnostic only: the print is the same if cost and deposits are (rule 2b).
+            cost = abs(row["seconds"]-r["seconds"]) <= .002*r["seconds"] and abs(row["grams"]-r["grams"]) <= .002*r["grams"]
+            g["deposits"] = compare_deposits(deposit_layers(plate_gcode(reference[j], 1)), deposit_layers(plate_gcode(final, k)), align=True)
+            g["pass"] = cost and g["deposits"]["pass_"]
         else:
             g = starts(plate_gcode(final, k), {o["name"]: o["centre"] for o in objs if o["plate"] == j})
             g["pass"] = not g["isolated"] and all(v == 1 for v in g["components"].values())
         gates[j] = g
-        print(f"P{j} GATE", "PASS" if g["pass"] else "FAIL", {k_: v for k_, v in g.items() if k_ in ("verified", "kit", "verified_moves", "kit_moves", "identical_moves", "y_shift_mm", "new_isolated")},
+        print(f"P{j} GATE", "PASS" if g["pass"] else "FAIL", {k_: v for k_, v in g.items() if k_ in ("verified", "kit", "verified_moves", "kit_moves", "identical_moves", "y_shift_mm", "new_isolated", "deposits")},
               "isolated", len(g.get("isolated", [])), "bodies", {n: v for n, v in g.get("components", {}).items() if v != 1} or "all 1",
               "support contact", g.get("support_contact", [])[:3], flush=True)
     # Lead reproducibility rule: re-slicing the delivered project must give the same print. Same time and

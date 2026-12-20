@@ -292,10 +292,17 @@ def one_piece(root, name, plate):
     with zipfile.ZipFile(project[0]) as archive:
         volumes = packed_hull(archive, body, rec["offset"])
         write(dst/"reopened-topology.json", dict(project=project, volumes=volumes))
+        # N2 micro-fold (conductor 03:45): c3_detail accepted a bounded fold in the white slot; the packed white
+        # volume may carry at most the crossings/bowties it recorded, nothing else.
+        fold = (body.get("conditioning") or {}).get("n2_micro_fold") or {}
         for name, record in volumes.items():
             for mode in ("indexed", "merged"):
                 result = record[mode]
-                if any(result[k] for k in ("open","three","four","higher","duplicates","zero","bowties","crossings")):
+                allowed = set()
+                if fold.get("ok") and name.startswith("Fuselage-1") and result["crossings"] <= fold["crossing_pairs"] \
+                        and result["bowties"] <= fold["bowties"]:
+                    allowed = {"bowties", "crossings"}
+                if any(result[k] for k in ("open","three","four","higher","duplicates","zero","bowties","crossings") if k not in allowed):
                     raise ValueError(("packed topology", name, mode, result))
         print("Packed hull", sum(r["indexed"]["triangles"] for r in volumes.values()),
               "triangles; max axis error", max(r["worst_axis_mm"] for r in volumes.values()), flush=True)
@@ -320,6 +327,50 @@ def one_piece(root, name, plate):
         raise ValueError("missing window, glyph or closed counter in deposited paths")
 
 
+def skin_gaps(G, sel):
+    """Nearest-vertex distance from uncut OML samples to the cut body (all four colours)."""
+    U = np.load(G/"uncut-detailed-support.npz")["v"]
+    B = np.vstack([np.load(G/"parts"/f"Fuselage-{k}.npz")["v"] for k in (1, 2, 3, 4)])
+    P = U[sel(U)]
+    return P, cKDTree(B).query(P)[0]
+
+
+def outside_changes(A, B, box):
+    out = lambda V: V[~((V[:, 0] <= box[0]) & (np.abs(V[:, 1]) <= box[1]) & (V[:, 2] <= box[2]))]
+    a, b = out(A), out(B)
+    return int((cKDTree(b).query(a)[0] > 1e-4).sum() + (cKDTree(a).query(b)[0] > 1e-4).sum())
+
+
+def nose_skin(root, name, base):
+    """N2 G1a/G1d: cheeks keep the uncut skin outside the belly bay; nothing changes outside the retired
+    cradle aperture. Controls: the fair-07b base must fail G1a; a 0.01 mm shift at x 100 must fail G1d."""
+    # Cheeks above the belly bay up to the glazing (z 14.02), and the radome ahead of the bay. The bay front
+    # sits on the chin (AC door front x 3.44), so there the belly band rises to z 10.6 (N2 ruling 00:58).
+    chin = lambda V: (V[:, 0] < 5.) & (np.abs(V[:, 1]) <= 3.2) & (V[:, 2] < 10.6)
+    cheeks = lambda V: ((((V[:, 0] <= 16) & (V[:, 2] >= 9.8) & (V[:, 2] < 14)) | (V[:, 0] < 2.85)) & ~chin(V)) | (V[:, 0] < 2.5)
+    box = (26.7, 7., 17.)  # retired nose sources: nose-cradle-05 aperture (x<=26.7, |y|<=5.89) and doors6 cutter (|y|<=7.0)
+    rec = {}
+    for tag, G in (("candidate", root/name), ("control", root/base)):
+        P, d = skin_gaps(G, cheeks)
+        rec[tag] = dict(samples=len(P), max_mm=float(d.max()), p99_mm=float(np.percentile(d, 99)),
+                        over_010=int((d > .10).sum()), worst=P[np.argmax(d)].round(3).tolist())
+    g1a = rec["candidate"]["over_010"] == 0 and rec["control"]["over_010"] > 0
+    changes, control = {}, None
+    for k in (1, 2, 3, 4):
+        A = np.load(root/name/"parts"/f"Fuselage-{k}.npz")["v"]; B = np.load(root/base/"parts"/f"Fuselage-{k}.npz")["v"]
+        changes[k] = outside_changes(A, B, box)
+        if k == 1:
+            S = B.copy(); S[(S[:, 0] > 100) & (S[:, 0] < 101), 2] += .01
+            control = outside_changes(S, B, box)
+    g1d = not any(changes.values()) and control > 0
+    write(root/name/"nose-skin.json", dict(G1a=rec, G1d=dict(box=box, changed_vertices=changes, control_changed=control),
+                                          passed=dict(G1a=g1a, G1d=g1d)))
+    print("G1a cheeks", "PASS" if g1a else "FAIL", rec["candidate"], "| control", rec["control"]["over_010"], ">0.10", flush=True)
+    print("G1d outside", box, "PASS" if g1d else "FAIL", changes, "| control", control, flush=True)
+    if not (g1a and g1d):
+        raise ValueError("N2 nose skin gate failed")
+
+
 if __name__=="__main__":
     mode,o,s,g=sys.argv[1:];{"topology":audit,"marking":marking,"one-piece":one_piece,
-                              "withdrawal":check_withdrawal}[mode](Path(o).resolve(),s,g)
+                              "withdrawal":check_withdrawal,"nose-skin":nose_skin}[mode](Path(o).resolve(),s,g)
