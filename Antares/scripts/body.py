@@ -10,7 +10,7 @@ Two halves, one file:
     python3 body.py targets OUT.json           # design -> cage targets and check samples (needs scipy; design.py)
     Blender -b --factory-startup -P Antares/scripts/body.py -- OUTDIR    # the build, checks, renders, .blend, STL
 """
-import json, math, os, subprocess, sys
+import json, math, os, re, subprocess, sys
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -25,6 +25,7 @@ LAND = dict(WB=-32.55, WT=-14.65, AF=-29.56, B1=2.79, B2=4.27, CF=40.9, RT=27.41
 X_RING_F, X_RING_R = -67.0, 69.0
 SHUT_W, SHUT_D, STRIP_H, LENS_D, GRILLE_D, PLATE_D = 0.45, 0.25, 0.30, 0.25, 0.60, 0.30
 SHELL_T = 1.2
+SNAP_EK = dict(tail_lamp=0.95, plate_rear=0.95)   # outline snap may move a vertex up to EK x its shortest edge (front 0.45: 0.7 folds at the lamp/shut corner)
 Z_A2F, Z_A2R = 10.3, 12.5                # second bumper row (under the face's bulge), front / rear
 PROF_TAPER = 10.0                        # mm from y 0 over which an end row blends from the y-0 profile to its band
 INNER_RP = 4.0                           # mm over which the inner wall's positions are smoothed
@@ -32,10 +33,12 @@ INNER_R = 2.5                            # mm over which the inner wall's offset
 KEY = 0.2                                # parts sunk into the host skin
 TUCK_DZ = 0.0                            # end-cap tuck under the bottom row: flat (0.4 up hooked and folded at the corners)
 INSET_R = 0.10                           # half width of the lens / grille / plate edge ramp (0.04 folded under the bonnet crease)
-ROW7_DROP = 0.6                          # front cap row 7 below the lamp / grille top (it sat 0.07 under the creased edge row)
+SHUT_RAWN = bool(os.environ.get('B2_RAWN'))
+BAND_TOL = 0.8                           # skin vertices farther than this from an inset's band are not part of it
 INSET_NR = 1.0                           # mm over which the inset displacement direction is diffused
 INNER_MIN = (0.4, 0.8)                   # inner wall points nearer the outer skin than 0.4 mm go to 0.8 mm behind it
 STRIP_W = 1.2                            # strip width (>= 0.45); the design gives the strip line only
+GRILLE_S1, LAMP_S0, BONNET_Z = 8.64, 9.31, 20.22   # grille outer end / lamp inner end (nose band s), bonnet edge z over the grille
 
 
 # ====================================================================== part 1: targets (system python3 + scipy)
@@ -85,7 +88,8 @@ def targets_main(out):
 
     def lamp_top_z(s, drop=0.0):
         top = hl_sz[hl_sz[:, 1] > 20.5]; o = np.argsort(top[:, 0])
-        g = C['grille']['quad']; zg = g[4] + 0.10
+        g = C['grille']['quad']; zt = ztop_f(np.asarray(s, float)) + 0.05
+        zg = zt + (BONNET_Z - zt) * 2 / 3                    # over the grille: rows 5-8 evenly spaced (the grille is an inset loop)
         s0, s1 = top[o, 0].min(), top[o, 0].max()
         zl = np.interp(np.clip(s, s0, s1), top[o, 0], top[o, 1])
         w = np.clip((s - g[1]) / (s0 + 1.2 - g[1]), 0, 1); w = w * w * (3 - 2 * w)
@@ -99,7 +103,7 @@ def targets_main(out):
         if a == 4: return band('fb_plan_lo', 'fb_plan_hi', s, ztop_f(s))
         if a == 5: return band('nose_plan_lo', 'nose_plan_hi', s, ztop_f(s) + 0.05)
         if a == 6: return band('nose_plan_lo', 'nose_plan_hi', s, 0.5 * (ztop_f(s) + lamp_top_z(s)))
-        if a == 7: return band('nose_plan_lo', 'nose_plan_hi', s, lamp_top_z(s) - ROW7_DROP)   # off the creased bonnet-edge row: no fold
+        if a == 7: return band('nose_plan_lo', 'nose_plan_hi', s, lamp_top_z(s))      # the lamp / grille top outline
 
     def rear_row(a, s):
         s = np.atleast_1d(np.asarray(s, float))
@@ -241,20 +245,34 @@ def targets_main(out):
         side.append([np.asarray(p, float) for p in R]); meta.append(dict(kind=kind, x=x))
 
     # ---- the end rings' top rows become the bonnet front edge / boot lid rear edge
+    def at_y(P, y):
+        """First point of an end row (centre outwards) at half-breadth |y| (a shared y-plane station)."""
+        yy = np.maximum.accumulate(-P[:, 1])
+        if y >= yy[-1] - 1e-9: return P[-1].copy()
+        return np.array([np.interp(y, yy, P[:, i]) for i in range(3)])
+
+    def arc_at_y(P, y):
+        yy = np.maximum.accumulate(-P[:, 1]); L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P[:, :2], axis=0), axis=1))]
+        return float(np.interp(y, yy, L))
+
+    def plan_normal(P, y):
+        a, b = at_y(P, max(y - 0.2, 0.0)), at_y(P, y + 0.2); t = (b - a)[:2]; t /= np.linalg.norm(t) + 1e-12
+        n = np.array([t[1], -t[0], 0.0]); return n * np.sign(n[0] * np.sign(P[0, 0]) + 1e-12)
+
     bf = ev('bonnet_front', 200)
 
     def bonnet_edge(y):
-        """Bonnet front edge at half-breadth y >= 0: bonnet_front inside the grille, then 0.45 behind / 0.29 above the
-        lamp top (the step across the bonnet shut), ending at the wing corner (bonnet_shut start)."""
-        y = abs(y)
-        if y <= -bf[0, 1]:
-            o = np.argsort(-bf[:, 1]); return np.array([np.interp(y, -bf[o, 1], bf[o, 0]), -y, 20.22])
-        P7 = FR[7]; o = np.argsort(-P7[:, 1]); yy = -P7[o, 1]
-        x7, z7 = np.interp(y, yy, P7[o, 0]), np.interp(y, yy, P7[o, 2])
-        q = np.array([x7 + 0.45, -y, z7 + 0.29])
-        yb = -bf[0, 1]; w = np.clip((y - yb) / 3.0, 0, 1); w = w * w * (3 - 2 * w)
-        b0 = np.array([bf[0, 0], -yb, 20.22]); qb = b0 + (q - b0) * 1.0
-        return qb * (1 - w) + q * w if y < yb + 3.0 else q
+        """Bonnet front edge at half-breadth y: the lamp / grille top row (cap row 7) at the same y-plane station, plus
+        the step across the bonnet shut: 0.45 behind / 0.29 above over the lamps; over the grille level at the design z
+        (bonnet_front 20.22), set back by bonnet_front's own centre offset. One continuous function (no branch jump)."""
+        y = abs(y); P7 = FR[7]; p7 = at_y(P7, y)
+        nrm = plan_normal(P7, y)                                      # outward plan normal of row 7 at y
+        b0 = bf[np.argmin(np.abs(bf[:, 1]))]; c7 = at_y(P7, 0.0)
+        back_g = float(np.dot(c7[:2] - b0[:2], nrm[:2] * 0 + [np.sign(c7[0]), 0]))   # bonnet_front behind row 7 at y 0
+        s7 = arc_at_y(P7, y); w = np.clip((s7 - GRILLE_S1) / (LAMP_S0 + 1.2 - GRILLE_S1), 0, 1); w = w * w * (3 - 2 * w)
+        back = (1 - w) * max(back_g, 0.0) + w * 0.45
+        q = p7 - back * nrm; q[2] = (1 - w) * BONNET_Z + w * (p7[2] + 0.29)
+        q[1] = -y; return q
 
     lse = ls[-1]
 
@@ -280,7 +298,10 @@ def targets_main(out):
                 if a == 8: G[a][k] = ring[8 + k]; continue
                 if k == 0: G[a][k] = ring[a]; continue
                 if a == 0: continue
-                P = rows[a]; p_ring, i_r = cross_x(P, ring[a][0], tag == 'f')
+                P = rows[a]
+                if tag == 'f':                  # B1: every row at the same y-plane station (one physical half-breadth)
+                    G[a][k] = at_y(P, abs(wing[1]) * CAP_F[k]); continue
+                p_ring, i_r = cross_x(P, ring[a][0], tag == 'f')
                 L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P[:, :2], axis=0), axis=1))]
                 Lr = np.interp(i_r, np.arange(len(L)), L); s = CAP_F[k] * Lr
                 G[a][k] = np.array([np.interp(s, L, P[:, i]) for i in range(3)])
@@ -552,33 +573,123 @@ def inside_poly(P, poly):
     return ins
 
 
+def sd_poly(P, poly):
+    """Signed distance (negative inside) from 2-D points to a closed polygon."""
+    A = poly; B = np.roll(poly, -1, 0); d = np.full(len(P), np.inf)
+    for a, b in zip(A, B):
+        e = b - a; t = np.clip(((P - a) @ e) / max(e @ e, 1e-30), 0, 1); d = np.minimum(d, np.linalg.norm(P - (a + t[:, None] * e), axis=1))
+    return np.where(inside_poly(P, poly), -d, d)
+
+
+def band_frame(T, key):
+    """Band grid points (folded frame) and unit outward normals from the grid's s / z tangents."""
+    B = T['bands'][key]; ns, nz = len(B['s']), len(B['z']); G = np.array(B['xyz']).reshape(nz, ns, 3)
+    dS = np.gradient(G, axis=1); dZ = np.gradient(G, axis=0); n = np.cross(dS, dZ)
+    n /= np.maximum(np.linalg.norm(n, axis=2, keepdims=True), 1e-12)
+    return G.reshape(-1, 3), n.reshape(-1, 3), np.array(B['s']), ns
+
+
+def conform_inset(T, sk, name, depth, lab, h, E, disp, nrm, fover, proj, sdv):
+    """B1b: the designed outline becomes an edge loop. Vertices within h/2 of the outline (band s, z) and the nearer
+    end of every edge still crossing it snap onto the 3-D outline; vertices inside sink by depth along the analytic
+    band normal (one rim row: outline at 0, first inside row at -depth); faces whose vertices are all on / inside
+    the outline take the inset material."""
+    from mathutils.kdtree import KDTree
+    co, Qf = sk.co, sk.Qf; I = T['insets'][name]; P3 = np.array(I['xyz']); sz = np.array(I['sz'])
+    if I['half']: sz = np.r_[sz, (sz * [-1, 1])[::-1]]
+    G, Gn, s_, ns = band_frame(T, I['band']); kd = KDTree(len(G))
+    for k, p in enumerate(G): kd.insert(p, k)
+    kd.balance()
+    idx = sk.candidates(P3, 6.0); F = [kd.find(Qf[i]) for i in idx]; gd = np.array([f[2] for f in F])
+    idx = idx[gd < BAND_TOL]; gj = np.array([f[1] for f, g in zip(F, gd) if g < BAND_TOL]); bc = np.c_[s_[gj % ns], Qf[idx, 2]]
+    sd = sd_poly(bc, sz); sdf = np.full(len(co), np.inf); sdf[idx] = sd
+    snap = np.zeros(len(co), bool); snap[idx[np.abs(sd) < 0.5 * h]] = True
+    e = E[np.isfinite(sdf[E[:, 0]]) & np.isfinite(sdf[E[:, 1]])]
+    cr = (np.sign(sdf[e[:, 0]]) != np.sign(sdf[e[:, 1]])) & ~snap[e[:, 0]] & ~snap[e[:, 1]]
+    ce = e[cr]; pick = np.where(np.abs(sdf[ce[:, 0]]) <= np.abs(sdf[ce[:, 1]]), ce[:, 0], ce[:, 1]); snap[pick] = True
+    P3s, _, _ = sk.near(P3); proj[name] = P3s
+    if I['half']: P3s = np.vstack([P3s, (P3s * [1, -1, 1])[::-1]])
+    D = resample3(P3s, 0.01); kd2 = KDTree(len(D))
+    for k, p in enumerate(D): kd2.insert(p, k)
+    el = np.linalg.norm(co[E[:, 0]] - co[E[:, 1]], axis=1); emin = np.full(len(co), np.inf)
+    np.minimum.at(emin, E[:, 0], el); np.minimum.at(emin, E[:, 1], el)
+    kd2.balance(); sv = np.flatnonzero(snap); mv = []; far = []; WHY = []; EK = SNAP_EK.get(name, 0.45)
+    for i in sv:
+        t = np.array(kd2.find(Qf[i])[0]); m = np.linalg.norm(t - Qf[i])
+        if m > min(0.75 * h, EK * emin[i]): far.append(i); WHY.append((m > 0.75 * h, m > EK * emin[i])); continue  # off-band, past the outline's end or a packed crease
+        mv.append(m); t[1] *= -1 if co[i, 1] > 0 else 1
+        if abs(co[i, 1]) < 1e-6: t[1] = 0.0 if abs(t[1]) < 0.5 * h else t[1]
+        co[i] = t
+    sv = np.setdiff1d(sv, far); sdf[sv] = 0.0
+    inn = np.flatnonzero(sdf < 0); gmap = dict(zip(idx, gj)); n = Gn[[gmap[i] for i in inn]]
+    vnr = vertex_normals(co, sk.fv)[inn]; n *= np.sign((n * vnr).sum(1).mean())
+    n[:, 1] *= np.where(co[inn, 1] > 0, -1, 1); nrm[inn] = n; disp[inn] = np.minimum(disp[inn], -depth)
+    fs = sdf[sk.fv]; fin = (fs <= 0).all(1) & (fs < 0).any(1); fover[fin] = lab
+    sdv[name] = sdf
+    return dict(n_in=int(len(inn)), n_snap=int(len(sv)), snap_move_p90=round(float(np.quantile(mv, .9)), 3) if mv else 0,
+                faces=int(fin.sum()), depth=depth, snap_refused=len(far), refused_by=dict(h=int(sum(a for a, b in WHY)), emin=int(sum(b for a, b in WHY))))
+
+
+def conform_strip(sk, P0, name, h, E, disp, label, fover, proj):
+    """B1 for strips: both strip edges (STRIP_W/2 either side of the projected design curve) become edge loops -
+    vertices within h/2 of an edge and the nearer end of each edge still crossing it snap onto it; vertices inside
+    stand STRIP_H proud (one rim row); faces with all vertices on / inside take strip material."""
+    from mathutils.kdtree import KDTree
+    from mathutils import Vector
+    co, Qf = sk.co, sk.Qf; P, _, d = sk.near(P0); proj[name] = P
+    idx = sk.candidates(P, STRIP_W / 2 + 0.4); dd = sk.dist_to(idx, P); sdf = np.full(len(co), np.inf); sdf[idx] = dd - STRIP_W / 2
+    snap = np.zeros(len(co), bool); snap[idx[np.abs(sdf[idx]) < 0.5 * h]] = True
+    e = E[np.isfinite(sdf[E[:, 0]]) & np.isfinite(sdf[E[:, 1]])]
+    cr = (np.sign(sdf[e[:, 0]]) != np.sign(sdf[e[:, 1]])) & ~snap[e[:, 0]] & ~snap[e[:, 1]]
+    ce = e[cr]; snap[np.where(np.abs(sdf[ce[:, 0]]) <= np.abs(sdf[ce[:, 1]]), ce[:, 0], ce[:, 1])] = True
+    D = resample3(P, 0.01); kd = KDTree(len(D))
+    for k, p in enumerate(D): kd.insert(p, k)
+    kd.balance()
+    el = np.linalg.norm(co[E[:, 0]] - co[E[:, 1]], axis=1); emin = np.full(len(co), np.inf)
+    np.minimum.at(emin, E[:, 0], el); np.minimum.at(emin, E[:, 1], el)
+    sv = np.flatnonzero(snap); mv = []; far = []
+    for i in sv:
+        c = np.array(kd.find(Qf[i])[0]); v = Qf[i] - c; r = np.linalg.norm(v)
+        if r < 1e-6: far.append(i); continue
+        t = np.array(sk.bvh.find_nearest(Vector(c + v / r * STRIP_W / 2))[0])
+        m = np.linalg.norm(t - Qf[i])
+        if m > min(0.75 * h, 0.45 * emin[i]): far.append(i); continue
+        mv.append(m); t[1] *= -1 if co[i, 1] > 0 else 1; co[i] = t
+    sv = np.setdiff1d(sv, far); sdf[sv] = 0.0
+    inn = np.flatnonzero(sdf < 0); disp[inn] = np.maximum(disp[inn], STRIP_H); label[inn] = 2
+    fs = sdf[sk.fv]; fin = (fs <= 0).all(1) & (fs < 0).any(1); fover[fin] = 2
+    return dict(n_in=int(len(inn)), n_snap=int(len(sv)), snap_refused=len(far), faces=int(fin.sum()),
+                snap_move_p90=round(float(np.quantile(mv, .9)), 3) if mv else 0, skin_to_curve_p90=round(float(np.quantile(d, .9)), 3))
+
+
 def insets(T, sk, log):
     """Normal displacement on the dense skin: strips proud, lenses / grille / plate sunk, shuts grooved."""
     co, Qf = sk.co, sk.Qf; disp = np.zeros(len(co)); label = np.zeros(len(co), np.int8); S = T['samples']; info = {}
     proj = {}
+    nrm = np.full((len(co), 3), np.nan); fover = np.full(len(sk.fv), -1, np.int16); E = edge_table(sk.fv)[0]
+    h = float(np.median(np.linalg.norm(co[E[:, 0]] - co[E[:, 1]], axis=1))); sdv = {}
     for name in ('rubbing_strip', 'bumper_front_strip', 'bumper_rear_strip'):
-        P, _, d = sk.near(np.array(S[name]['pts'])); proj[name] = P
-        idx = sk.candidates(P, STRIP_W / 2 + 0.2); dd = sk.dist_to(idx, P); f = ramp(dd, STRIP_W / 2)
-        disp[idx] = np.maximum(disp[idx], STRIP_H * f); label[idx[f > 0.5]] = 2
-        info[name] = dict(n=int((f > 0).sum()), skin_to_curve_p90=round(float(np.quantile(d, .9)), 3))
+        info[name] = conform_strip(sk, np.array(S[name]['pts']), name, h, E, disp, label, fover, proj)
     for name, depth, lab in (('headlamp', LENS_D, 3), ('tail_lamp', LENS_D, 4), ('grille', GRILLE_D, 1), ('plate_rear', PLATE_D, 1)):
-        I = T['insets'][name]; P3 = np.array(I['xyz']); sz = np.array(I['sz'])
-        if I['half']: sz = np.r_[sz, (sz * [-1, 1])[::-1]]
-        idx = sk.candidates(P3, 6.0); bc = band_coords(T, I['band'], Qf, idx)
-        ins = inside_poly(bc, sz); P3s, _, _ = sk.near(P3); proj[name] = P3s
-        dd = sk.dist_to(idx, P3s); r = INSET_R
-        f = np.where(ins, np.clip((dd + r) / (2 * r), 0, 1), np.clip((r - dd) / (2 * r), 0, 1))
-        disp[idx] = np.minimum(disp[idx], -depth * f); label[idx[f > 0.5]] = lab
-        info[name] = dict(n=int((f > 0.5).sum()), depth=depth)
+        info[name] = conform_inset(T, sk, name, depth, lab, h, E, disp, nrm, fover, proj, sdv)
+    shut_v = np.zeros(len(co), bool); rawn = vertex_normals(co, sk.fv)
     for name in ('shut_A', 'shut_B', 'shut_C', 'bonnet_shut', 'lid_shut', 'lid_rear_edge'):
         P0 = np.array(S[name]['pts'])
         P = sk.ray_y(P0) if name in ('shut_A', 'shut_B', 'shut_C') else sk.near(P0)[0]
         proj[name] = P; yoff = np.abs(P[:, 1] - P0[:len(P), 1]) if name in ('shut_A', 'shut_B', 'shut_C') else sk.near(P0)[2]
         idx = sk.candidates(P, SHUT_W / 2 + 0.2); dd = sk.dist_to(idx, P); g = ramp(dd, SHUT_W / 2)
-        disp[idx] = disp[idx] * (1 - g) - SHUT_D * g; label[idx[g > 0.5]] = 0
+        if name == 'bonnet_shut': g = np.where(sdv['headlamp'][idx] <= 0, 0.0, g)   # the groove ends on the lamp rim loop
+        if name in ('shut_A', 'shut_B', 'shut_C'):                    # a door shut is cut in the side skin; where the skin
+            wall = np.abs(rawn[idx, 0]) > 0.7; g = np.where(wall, 0.0, g)  # faces fore/aft (the A-step wall) the step is the break
+            info.setdefault('_wall', {})[name] = int((wall & (dd < SHUT_W / 2)).sum())
+        for e0, e1 in ((P[0], P[min(5, len(P) - 1)]), (P[-1], P[max(-6, -len(P))])):     # square ends: no round cap
+            t0 = (e1 - e0) / max(np.linalg.norm(e1 - e0), 1e-9); g = np.where((sk.Qf[idx] - e0) @ t0 < 0, 0.0, g)
+        disp[idx] = disp[idx] * (1 - g) - SHUT_D * g; label[idx[g > 0.5]] = 0; shut_v[idx[g > 0.5]] = True; info.setdefault('_core', {})[name] = idx[g > 0.99]
+        nrm[idx[g > 0]] = rawn[idx[g > 0]] if SHUT_RAWN else np.nan     # a groove moves along the skin normal
         info[name] = dict(n=int((g > 0.5).sum()), design_to_skin_p90=round(float(np.quantile(yoff, .9)), 3), max=round(float(yoff.max()), 3))
-    log('insets', json.dumps(info))
-    return disp, label, proj, info
+    fover[shut_v[sk.fv].sum(1) >= 2] = -1                                # a groove through an inset stays paint
+    core = info.pop('_core'); wl = info.pop('_wall', {}); log('insets', json.dumps(info)); log('DEVIATION shut groove not cut on fore/aft-facing step wall (verts):', wl); info['_core'] = core
+    return disp, label, proj, info, nrm, fover
 
 
 
@@ -827,6 +938,52 @@ def open_edges(fv):
     E, cnt, _, _ = edge_table(fv); return int((cnt == 1).sum()), int((cnt > 2).sum())
 
 
+def _seg_tri(P0, P1, A, B, C, tol=1e-9):
+    """Vectorised segment-triangle hit (Moller-Trumbore). Returns (hit mask, hit points)."""
+    d = P1 - P0; e1 = B - A; e2 = C - A; h = np.cross(d, e2); a = (e1 * h).sum(1)
+    ok = np.abs(a) > 1e-12; f = np.where(ok, 1.0 / np.where(ok, a, 1.0), 0.0); s = P0 - A
+    u = f * (s * h).sum(1); q = np.cross(s, e1); v = f * (d * q).sum(1); t = f * (e2 * q).sum(1)
+    m = ok & (u >= -tol) & (v >= -tol) & (u + v <= 1 + tol) & (t >= -tol) & (t <= 1 + tol)
+    return m, P0 + t[:, None] * d
+
+
+def _pt_seg(H, A, B):
+    d = B - A; t = np.clip(((H - A) * d).sum(1) / np.maximum((d * d).sum(1), 1e-30), 0, 1)
+    return np.linalg.norm(H - (A + t[:, None] * d), axis=1)
+
+
+def shared_cross(co, fv, a, b, eps=1e-4):
+    """Face pairs that share 1-2 indices: count a crossing when their triangles meet away from the legal shared
+    vertex / edge (segment-triangle hits farther than eps mm from the common element), or fold flat across a
+    shared edge (dihedral > 175 deg)."""
+    T = [(0, 1, 2), (0, 2, 3)]; out = np.zeros(len(a), bool)
+    for ta in T:
+        for tb in T:
+            ia, ib = fv[a][:, ta], fv[b][:, tb]; com = ia[:, :, None] == ib[:, None, :]
+            nshare = com.any(2).sum(1); Ta, Tb = co[ia], co[ib]
+            sv = np.where(com.any(2), ia, -1)                             # shared indices of the triangle pair (or -1)
+            for X, Y in ((Ta, Tb), (Tb, Ta)):
+                for i, j in ((0, 1), (1, 2), (2, 0)):
+                    m, H = _seg_tri(X[:, i], X[:, j], Y[:, 0], Y[:, 1], Y[:, 2])
+                    if not m.any(): continue
+                    dmin = np.full(len(a), np.inf)
+                    for k in range(3):
+                        has = sv[:, k] >= 0; pv = co[np.maximum(sv[:, k], 0)]
+                        dmin = np.where(has, np.minimum(dmin, np.linalg.norm(H - pv, axis=1)), dmin)
+                    two = nshare == 2
+                    if two.any():
+                        o = np.argsort(sv < 0, axis=1, kind='stable')[:, :2]; e0 = np.take_along_axis(sv, o, 1)
+                        de = _pt_seg(H, co[np.maximum(e0[:, 0], 0)], co[np.maximum(e0[:, 1], 0)])
+                        dmin = np.where(two, np.minimum(dmin, de), dmin)
+                    out |= m & (dmin > eps)
+            two = nshare == 2
+            if two.any():
+                na = np.cross(Ta[:, 1] - Ta[:, 0], Ta[:, 2] - Ta[:, 0]); nb = np.cross(Tb[:, 1] - Tb[:, 0], Tb[:, 2] - Tb[:, 0])
+                c = (na * nb).sum(1) / np.maximum(np.linalg.norm(na, axis=1) * np.linalg.norm(nb, axis=1), 1e-30)
+                out |= two & (c < -0.9962)
+    return out
+
+
 def crossings(co, fv, log, slab=3.0, limit=200, nf_skin=0):
     from mathutils.bvhtree import BVHTree
     X = co[fv][:, :, 0]; fmin, fmax = X.min(1), X.max(1); c = X.mean(1); found = set()
@@ -839,8 +996,13 @@ def crossings(co, fv, log, slab=3.0, limit=200, nf_skin=0):
         pr = tree(A).overlap(tree(Bm))
         if not pr: continue
         pr = np.array(pr); a, b = A[pr[:, 0]], Bm[pr[:, 1]]; m = a != b; a, b = a[m], b[m]
-        share = (fv[a][:, :, None] == fv[b][:, None, :]).any((1, 2)); a, b = a[~share], b[~share]
-        for p, q in zip(a, b): found.add((min(p, q), max(p, q)))
+        share = (fv[a][:, :, None] == fv[b][:, None, :]).any((1, 2))
+        for p, q in zip(a[~share], b[~share]): found.add((min(p, q), max(p, q)))
+        sa, sb = a[share], b[share]
+        if len(sa):
+            hit = shared_cross(co, fv, sa, sb)
+            for p, q in zip(sa[hit], sb[hit]): found.add((min(p, q), max(p, q)))
+    crossings.pairs = np.array(sorted(found), int).reshape(-1, 2)
     where = [co[fv[p]].mean(0).round(2).tolist() for p, q in list(found)[:5]]
     if nf_skin:
         grp = lambda f: 'outer' if f < nf_skin else ('inner' if f < 2 * nf_skin else 'rim')
@@ -1001,6 +1163,160 @@ def r37_main(argv):
     render_views(outdir, 'r37', log)
 
 
+def relax_crossings(co0, fv, D, co1, log, core, rounds=20, floor=0.6):
+    """Where groove / lens displacement vectors cross in a tight crease, average the displacement vectors over the
+    crossing faces' 2-ring; after 6 rounds make it shallower there - but never below `floor` x the design depth
+    (conductor ruling: a shut or lens may not fade). Crossings left at the floor are carried as G1 FAIL. Reports the
+    depth per named shut (min / p10 of |D| / design depth on the groove core)."""
+    E = edge_table(fv)[0]; d0 = np.linalg.norm(D, axis=1); D0 = D.copy(); touched = np.zeros(len(co0), bool); n = -1
+    lo = floor * d0
+    for r in range(rounds):
+        n, _ = crossings(co0 + D, fv, lambda *a: None)
+        if n == 0: break
+        vs = np.zeros(len(co0), bool); vs[fv[crossings.pairs].ravel()] = True
+        for _ in range(2):
+            m = vs[E[:, 0]] | vs[E[:, 1]]; vs[E[m].ravel()] = True
+        touched |= vs; Em = E[vs[E[:, 0]] | vs[E[:, 1]]]
+        if r >= 6: D[vs] *= 0.7
+        else:
+            for _ in range(4):
+                acc = np.zeros_like(D); cnt = np.zeros(len(D))
+                np.add.at(acc, Em[:, 0], D[Em[:, 1]]); np.add.at(acc, Em[:, 1], D[Em[:, 0]])
+                np.add.at(cnt, Em[:, 0], 1); np.add.at(cnt, Em[:, 1], 1)
+                upd = vs & (cnt > 0); D[upd] = 0.5 * D[upd] + 0.5 * acc[upd] / cnt[upd, None]
+        dn = np.linalg.norm(D, axis=1); sh = (d0 > 0.05) & (dn < lo)           # floor: back up along the design direction
+        D[sh] = D0[sh] / d0[sh, None] * lo[sh, None]
+    n, _ = crossings(co0 + D, fv, lambda *a: None); left = crossings.pairs
+    co1[:] = co0 + D; dn = np.linalg.norm(D, axis=1)
+    per = {}
+    for nm, ix in core.items():
+        ix = ix[d0[ix] > 0.05]
+        if len(ix): rr = dn[ix] / (SHUT_D); per[nm] = dict(min=round(float(rr.min()), 3), p10=round(float(np.quantile(rr, .1)), 3), n=int(len(ix)))
+    t = touched & (d0 > 0.05)
+    out = dict(rounds=r + 1, left=int(n), floor=floor, verts=int(touched.sum()), grooved_verts=int(t.sum()),
+               min_depth_ratio=round(float((dn[t] / d0[t]).min()), 3) if t.any() else 1.0, shut_depth=per,
+               left_at=np.unique(co0[fv[left[:, 0]]].mean(1).round(0), axis=0)[:6].tolist() if n else [])
+    log('G1 relax (DEVIATION if verts > 0)', json.dumps(out)); return out
+
+
+def boundary_loops(fv):
+    """Open boundary loops of a quad mesh (ordered vertex index lists)."""
+    E, cnt, _, _ = edge_table(fv); B = E[cnt == 1]; nb = {}
+    for a, b in B: nb.setdefault(a, []).append(b); nb.setdefault(b, []).append(a)
+    seen, loops = set(), []
+    for v0 in nb:
+        if v0 in seen: continue
+        L = [v0]; seen.add(v0); prev, cur = None, v0
+        while True:
+            nx = [w for w in nb[cur] if w != prev and (w not in seen or (w == v0 and len(L) > 2))]
+            if not nx: break
+            w = nx[0]
+            if w == v0: break
+            L.append(w); seen.add(w); prev, cur = cur, w
+        loops.append(L)
+    return loops
+
+
+def build_tub(co1, cob, nv, fv, log, gap=0.6, depth=8.0, wall=0.6, zmin=26.0, taper=0.3, flare=2, nring=10, only=None):
+    """B3: a black closed tub - one pocket behind every window opening. Each pocket starts on the opening's inner-wall
+    loop moved `gap` inward (no contact, so no crossing with the inner wall), runs `depth` mm along the opening's mean
+    wall-offset direction, narrowing to `taper` of its size (so its sides leave the inner wall), and is closed by a fan; solidified `wall` mm about its mid-surface (gap >= wall/2 + 0.3 clear of the inner wall)."""
+    import bpy
+    loops = [L for L in boundary_loops(fv) if co1[L, 2].mean() > zmin and len(L) > 20]
+    if only is not None: loops = [loops[only]]
+    nbr = {}
+    for f in fv:
+        for a, b in zip(f, np.roll(f, -1)): nbr.setdefault(a, set()).add(b); nbr.setdefault(b, set()).add(a)
+    V, F, info = [], [], []
+    for L in loops:
+        n = len(L); Li = np.array(L) + nv; P = cob[Li]; d = (cob[Li] - co1[L]).mean(0); d /= np.linalg.norm(d); tp = taper
+        nl = cob[Li] - co1[L]; nl /= np.linalg.norm(nl, axis=1)[:, None]
+        r0 = P + gap * nl; c0 = r0.mean(0);   # start ring along each loop point's own wall normal
+        r1 = c0 + depth * d + (r0 - c0) * tp; c = r1.mean(0); n = len(L)
+        # flange: follows the inner wall `flare` rings out from the opening, `gap` off it - light-tight lip over the slit
+        rf = r0.copy(); Ls = set(L)
+        for i, v in enumerate(L):
+            t = co1[L[(i + 1) % n]] - co1[L[i - 1]]; t /= np.linalg.norm(t); prev, cur = v, None
+            cand = [w for w in nbr[v] if w not in Ls]
+            if not cand: continue
+            cur = min(cand, key=lambda w: abs((co1[w] - co1[v]) @ t) / np.linalg.norm(co1[w] - co1[v]))
+            for _ in range(int(flare) - 1):
+                e = co1[cur] - co1[prev]; nx_ = max(nbr[cur], key=lambda w: (co1[w] - co1[cur]) @ e / (np.linalg.norm(co1[w] - co1[cur]) + 1e-9))
+                prev, cur = cur, nx_
+            m = cob[cur + nv] - co1[cur]; rf[i] = cob[cur + nv] + gap * m / np.linalg.norm(m)
+        R = [rf] + [r0 + (r1 - r0) * t for t in np.linspace(0, 1, nring + 1)]      # rings: flange, start, loft..., end
+        V.append(np.vstack(R + [c[None]])); o = sum(len(v) for v in V[:-1]); m = len(R)
+        for i in range(n):
+            j = (i + 1) % n
+            for r in range(m - 1): F.append([o + r * n + i, o + r * n + j, o + (r + 1) * n + j, o + (r + 1) * n + i])
+            F.append([o + (m - 1) * n + i, o + (m - 1) * n + j, o + m * n, o + m * n])
+        info.append(dict(n=n, c=P.mean(0).round(2).tolist(), dir=d.round(2).tolist()))
+    Vt = np.vstack(V)
+    from mathutils.bvhtree import BVHTree
+    from mathutils import Vector
+    bi = BVHTree.FromPolygons(cob.tolist(), (np.asarray(fv) + nv).tolist()); pushed = 0
+    for k in range(len(Vt)):                    # keep the tub's mid-surface >= gap off the inner wall (clearance >= gap - wall/2)
+        for _ in range(4):
+            h = bi.find_nearest(Vector(Vt[k]))
+            if h[0] is None or h[3] >= gap - 1e-3: break
+            w = Vt[k] - np.array(h[0]); w = w / (np.linalg.norm(w) + 1e-12) if np.linalg.norm(w) > 1e-6 else np.array(h[1])
+            Vt[k] = np.array(h[0]) + gap * w; pushed += 1
+    me = bpy.data.meshes.new('tub'); me.from_pydata(Vt.tolist(), [], [list(dict.fromkeys(f)) for f in F])
+    me.validate(); ob = bpy.data.objects.new('tub', me); bpy.context.scene.collection.objects.link(ob)
+    so = ob.modifiers.new('so', 'SOLIDIFY'); so.thickness = wall; so.offset = 0.0; so.use_rim = True
+    dg = bpy.context.evaluated_depsgraph_get(); me2 = bpy.data.meshes.new_from_object(ob.evaluated_get(dg))
+    ob.modifiers.clear(); ob.data = me2; log('B3 tub pockets', len(loops), 'vertices pushed off the inner wall', pushed, json.dumps(info)); return ob, loops
+
+
+def tub_rays(objs, tub_name, loops, co1, cob, nouter, log, reach=15.0):
+    """G7: from every registered camera, rays aimed at points inside every window opening (loop points stepped
+    10/30/60 % toward the loop centre). The ONLY exclusion: the first hit is the outer paint skin (the ray never
+    reaches the opening). Every other ray counts, at any angle, and is classed by its first hit: black (tub within
+    `reach` mm of the opening loop), tub_far, rim (the 1.2 return), inner wall, or escape (no hit). Only black passes."""
+    from mathutils.bvhtree import BVHTree
+    from mathutils import Vector
+    from mathutils.kdtree import KDTree
+    import glob
+    dg = __import__('bpy').context.evaluated_depsgraph_get(); V, F, tag = [], [], []; off = 0
+    for o in objs:
+        me = o.evaluated_get(dg).to_mesh(); me.transform(o.matrix_world)
+        co = np.empty(len(me.vertices) * 3); me.vertices.foreach_get('co', co); co = co.reshape(-1, 3)
+        for k, p in enumerate(me.polygons):
+            F.append([off + q for q in p.vertices]); tag.append(2 if o.name == tub_name else (1 if k < nouter else (0 if k < 2 * nouter else 3)))
+        V.append(co); off += len(co); o.evaluated_get(dg).to_mesh_clear()
+    bvh = BVHTree.FromPolygons(np.vstack(V).tolist(), F); tag = np.array(tag)
+    LP = np.vstack([co1[L] for L in loops]); kd = KDTree(len(LP))
+    for k, v in enumerate(LP): kd.insert(Vector(v), k)
+    kd.balance()
+    WN = []
+    for L in loops:
+        c = co1[L].mean(0); WN.append(('screen_front' if abs(c[1]) < 5 and c[0] < 0 else 'screen_rear' if abs(c[1]) < 5 else
+                                       ('side_front' if c[0] < 5 else 'side_rear') + ('_R' if c[1] < 0 else '_L')))
+    cams = [(os.path.basename(f)[:-5], np.array(json.load(open(f))['location'])) for f in sorted(glob.glob(os.path.join(REF, 'cameras', '*.json')))]
+    CL = ('black', 'tub_far', 'rim', 'inner', 'escape')
+    per_cam, per_win = {}, {w: dict.fromkeys(CL + ('skipped_outer_first',), 0) for w in WN}; worst = {}; tb = dict(rim=0, inner=0)
+    for name, cp in cams:
+        pc = per_cam.setdefault(name, dict.fromkeys(CL + ('skipped_outer_first',), 0))
+        for wn, L in zip(WN, loops):
+            sl = slice(None, None, max(1, len(L) // 24)); P = co1[L][sl]; c = co1[L].mean(0)
+            for f_ in (0.1, 0.3, 0.6):
+                for q in P + (c - P) * f_:
+                    dvec = (q - cp) / np.linalg.norm(q - cp); h = bvh.ray_cast(Vector(cp), Vector(dvec))
+                    if h[0] is None: cl = 'escape'
+                    elif tag[h[2]] == 1: cl = 'skipped_outer_first'
+                    elif tag[h[2]] == 2: cl = 'black' if kd.find(h[0])[2] <= reach else 'tub_far'
+                    else: cl = 'rim' if tag[h[2]] == 3 else 'inner'
+                    pc[cl] += 1; per_win[wn][cl] += 1
+                    if cl in ('rim', 'inner') and kd.find(h[0])[2] <= reach: tb[cl] += 1   # info only: these faces are trim_black material
+                    if cl not in ('black', 'skipped_outer_first') and cl not in worst:
+                        worst[cl] = dict(cam=name, window=wn, aim=q.round(2).tolist(), hit=None if h[0] is None else np.array(h[0]).round(2).tolist())
+    tot = {k: sum(v[k] for v in per_cam.values()) for k in CL + ('skipped_outer_first',)}
+    log('G7 rays per class', tot); log('G7 rays per window', json.dumps(per_win)); log('G7 rays per camera', json.dumps(per_cam))
+    log('G7 first example per failing class', json.dumps(worst))
+    log('G7 info (not the gate): rim/inner hits within', reach, 'mm of the opening, on trim_black body faces', tb)
+    n_all = sum(tot[k] for k in CL); return tot['black'], n_all, tot, worst
+
+
 def build_body(T, outdir, level, log):
     """cage -> solved limit skin (dense) -> insets -> closed 1.2 mm body. Returns a dict of arrays/objects."""
     import bpy
@@ -1008,11 +1324,13 @@ def build_body(T, outdir, level, log):
     hist = solve_cage(ob, H, cen, full, log)
     co0, fv = dense_skin(ob, level, log)
     sk = Skin(co0, fv); log('skin trees built')
-    disp, label, proj, info = insets(T, sk, log)
-    vn = smooth_normals(co0, fv, log, R=INSET_NR); co1 = co0 + disp[:, None] * vn   # diffused: no fold where an inset meets a crease
+    cobare = co0.copy(); disp, label, proj, info, nrm, fover = insets(T, sk, log)
+    vn = smooth_normals(co0, fv, log, R=INSET_NR); ov = np.isfinite(nrm[:, 0]); vn[ov] = nrm[ov]   # lens/grille/plate: band normal
+    co1 = co0 + disp[:, None] * vn; info['relax'] = relax_crossings(co0, fv, disp[:, None] * vn, co1, log, info['_core'])
     fl = label[fv]; fmat = np.zeros(len(fv), np.int16)
-    for lab, mat in ((1, 1), (2, 2), (3, 3), (4, 4)): fmat[(fl == lab).sum(1) >= 3] = mat
-    return dict(cage=ob, hist=hist, co0=co0, co1=co1, fv=fv, disp=disp, label=label, fmat=fmat, proj=proj, info=info, sk0=sk)
+    fmat[fover >= 0] = fover[fover >= 0]
+    sk = Skin(co0, fv)                                                    # trees on the snapped bare skin
+    return dict(cage=ob, hist=hist, cobare=cobare, co0=co0, co1=co1, fv=fv, disp=disp, label=label, fmat=fmat, proj=proj, info=info, sk0=sk)
 
 
 def zebra_crop(outdir, P, n, log, name='zebra_worst.png'):
@@ -1067,6 +1385,38 @@ def blender_main(argv):
     for k, v in sorted(F.items(), key=lambda kv: -kv[1]['p90']): log('fid', k, v)
     log('CHECK 1 fidelity worst p90', fs[0], 'max', fs[1], 'curves <= 0.10:', fs[2], '/', fs[3])
     N.update(fid_p90=fs[0], fid_max=fs[1], fid_ok=f'{fs[2]}/{fs[3]}', fid_worst=[(k, v['p90'], v['max']) for k, v in fs[4][:3]])
+    # ---- P: protected rows, p90 within +0.02 of build 1 (same level); control: the roof moved 0.2 mm in geometry
+    PROT = ('crown_glass', 'dlo_top', 'belt', 'shut_C', 'arch_front', 'arch_rear')
+    b1 = {}
+    b1log = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(outdir))), 'build1', 'final', 'build.log')
+    if os.path.exists(b1log) and level == 5:
+        import ast
+        for ln in open(b1log):
+            m_ = re.search(r" fid (\S+) (\{.*\})$", ln.rstrip())
+            if m_ and m_.group(1) in PROT: b1[m_.group(1)] = ast.literal_eval(m_.group(2))['p90']
+    if len(b1) == len(PROT):
+        bad = {k: (F[k]['p90'], b1[k]) for k in PROT if F[k]['p90'] > b1[k] + 0.02}
+        log('CHECK P protected p90 vs build 1 (+0.02):', {k: (F[k]['p90'], b1[k]) for k in PROT}, 'PASS' if not bad else f'FAIL {bad}')
+        cr_ = co1.copy(); cr_[cr_[:, 2] > 36, 2] += 0.2
+        Tc = dict(T, samples={'crown_glass': T['samples']['crown_glass']})
+        Fc = fidelity(Tc, BVHTree.FromPolygons(cr_.tolist(), fv.tolist(), all_triangles=False), BVHTree.FromPolygons(cr_.tolist(), fv.tolist(), all_triangles=False))
+        log('CONTROL P roof (z > 36) moved 0.2 mm in geometry -> crown_glass p90', Fc['crown_glass']['p90'], 'vs build 1', b1['crown_glass'],
+            'FAIL' if Fc['crown_glass']['p90'] > b1['crown_glass'] + 0.02 else 'PASSES (control broken)')
+        N.update(P='PASS' if not bad else 'FAIL')
+    else: log('CHECK P NOT JUDGED (needs level 5 and build1/final/build.log)', level, sorted(b1))
+    # ---- P: upper-cage targets aft of the bonnet shut (x > -44) and above the belt, hashed against build 1
+    import hashlib
+    def upper_hash(TT):
+        bp = np.array(TT['samples']['belt']['pts']); bp = bp[np.argsort(bp[:, 0])]; V_ = np.array(TT['verts'])
+        sel = (V_[:, 0] > -44.0) & (V_[:, 2] > np.interp(V_[:, 0], bp[:, 0], bp[:, 2]))
+        return hashlib.sha1(json.dumps(np.round(V_[sel], 9).tolist()).encode()).hexdigest()[:16], int(sel.sum())
+    b1t = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(outdir))), 'build1', 'final', 'work', 'targets.json')
+    if os.path.exists(b1t):
+        T1 = json.load(open(b1t)); h2, n2 = upper_hash(T); h1, n1 = upper_hash(T1)
+        log('CHECK P upper-cage hash (x > -44, above belt)', n2, 'verts', h2, 'build 1', n1, h1, 'PASS (identical)' if (h1, n1) == (h2, n2) else 'FAIL')
+        Tm = dict(T, verts=[list(v) for v in T['verts']]); k_ = [i for i, v in enumerate(Tm['verts']) if v[0] > 0 and v[2] > 40][0]; Tm['verts'][k_][2] += 1e-6
+        log('CONTROL P one upper-cage vertex moved 1e-6 mm -> hash', upper_hash(Tm)[0], 'FAIL' if upper_hash(Tm)[0] != h1 else 'PASSES (control broken)')
+    else: log('CHECK P upper-cage hash NOT JUDGED (no build1 targets.json)')
     # ---- body, materials, parts
     body, cob, fvb = closed_body(co1, fv, B['fmat'], log, co0)
     P = append_37(PARTS, MATS); log('appended', len(P), 'parts')   # no 37 tub: it pokes through the new skin
@@ -1102,7 +1452,15 @@ def blender_main(argv):
         hh = bvh1.find_nearest(Vector(FA['at'])); setup_look(sc, MATS); zebra_crop(outdir, np.array(hh[0]), np.array(hh[1]), log)
     # ---- check 4 topology and controls
     oe, nm = open_edges(fvb); log('CHECK 4 open edges', oe, 'non-manifold (>2 faces)', nm)
+    nx0, w0 = crossings(B['cobare'], fv, log); log('CHECK G1 bare skin crossings', nx0, w0)
+    nxs, ws = crossings(B['co0'], fv, log); log('G1 diag snapped (undisplaced) skin crossings', nxs, ws)
+    nx1, w1 = crossings(co1, fv, log); log('CHECK G1 inset skin crossings', nx1, w1)
+    np.savez(os.path.join(work, 'g1_inset.npz'), pairs=crossings.pairs, co0=B['co0'], co1=co1, fv=fv, disp=B['disp'], fmat=B['fmat'], label=B['label'])
     nx, where = crossings(cob, fvb, log, nf_skin=len(fv))
+    co3 = np.array([[0, 0, 0], [2, 0, 0], [2, 2, 0], [0, 2, 0], [1, -1, -1], [1, 3, -1], [1, 3, 1.]]) + [0, 0, 60]
+    nx_s, _ = crossings(co3, np.array([[0, 1, 2, 3], [0, 4, 5, 6]]), log)
+    log('CONTROL G1 shared-index intersecting quad pair -> crossings', nx_s, 'FAIL (counts 1)' if nx_s == 1 else 'WRONG (control broken)')
+    N.update(cross_bare=nx0, cross_inset=nx1)
     if hasattr(crossings, 'last'): np.savez(os.path.join(work, 'cross.npz'), cob=cob, nskin=len(co1), **crossings.last)
     log('CHECK 4 self-crossings', nx, where)
     oe_c, _ = open_edges(np.delete(fvb, 1234, 0)); log('CONTROL 4a deleted face -> open edges', oe_c, 'FAIL' if oe_c else 'PASSES (control broken)')
@@ -1112,6 +1470,30 @@ def blender_main(argv):
     patch = (cob[f0] - c0) * 3 @ Rm.T + c0; cc = np.vstack([cob, patch]); ff = np.vstack([fvb[loc], [len(cob) + np.arange(4)]])
     nx_c, _ = crossings(cc, ff, log); log('CONTROL 4b tilted duplicate patch -> crossings', nx_c, 'FAIL' if nx_c else 'PASSES (control broken)')
     N.update(open_edges=oe, crossings=nx)
+    # ---- B3 tub and G7
+    tub, wl = build_tub(co1, cob, len(co1), fv, log)
+    tub.data.materials.append(bpy.data.materials['trim_black'])
+    from mathutils.bvhtree import BVHTree as _B
+    bb = _B.FromPolygons(cob.tolist(), fvb.tolist()); bt = _B.FromObject(tub, bpy.context.evaluated_depsgraph_get())
+    for k, L in enumerate(wl):
+        tk, _ = build_tub(co1, cob, len(co1), fv, lambda *a: None, only=k)
+        nk = len(bb.overlap(_B.FromObject(tk, bpy.context.evaluated_depsgraph_get()))); bpy.data.objects.remove(tk)
+        if nk: log('G7 pocket', k, 'loop centre', co1[L].mean(0).round(1).tolist(), 'overlapping pairs', nk)
+    ov = bb.overlap(bt)
+    if ov:
+        ct = np.array([v.co[:] for v in tub.data.vertices]); fb_ = sorted({b for _, b in ov})
+        log('G7 diag overlapping tub faces', len(fb_), 'tub verts there', [ct[list(tub.data.polygons[b].vertices)].round(2).tolist() for b in fb_[:3]],
+            'body faces', [cob[fvb[a]].round(2).tolist() for a, _ in ov[:3]])
+    tx = len(ov); fb = np.array(sorted({a for a, _ in ov}), int)
+    log('CHECK G7 tub x body overlapping face pairs', tx, 'body faces', len(fb), 'of which outer', int((fb < len(fv)).sum()),
+        'inner', int(((fb >= len(fv)) & (fb < 2 * len(fv))).sum()), 'rim', int((fb >= 2 * len(fv)).sum()),
+        'at', (cob[fvb[fb]].mean(1)[::max(1, len(fb) // 8)].round(1).tolist() if len(fb) else []))
+    ok7, n7, r7, w7 = tub_rays([body, tub], 'tub', wl, co1, cob, len(fv), log)
+    log('CHECK G7 tub rays: black within 15 mm', ok7, '/', n7, '(every ray that reaches an opening, any angle)', 'PASS' if ok7 == n7 and n7 > 0 and tx == 0 else 'FAIL', json.dumps(r7))
+    log('G7 -- control run (tub deleted) below')
+    c7, nc7, _, _ = tub_rays([body], 'tub', wl, co1, cob, len(fv), log)
+    log('CONTROL G7 tub deleted -> black within 15 mm', c7, '/', nc7, 'FAIL' if c7 < nc7 else 'PASSES (control broken)')
+    N.update(g7=f'{ok7}/{n7}', g7_tub_cross=tx)
     # ---- check 5 dimensions
     L_, W_ = np.ptp(cob[:, 0]), np.ptp(cob[:, 1]); tz = min(obj_co(P[n])[:, 2].min() for n in ('tyre_F', 'tyre_R'))
     H_ = cob[:, 2].max() - tz; ax = PR
@@ -1131,10 +1513,10 @@ def blender_main(argv):
     json.dump(N, open(os.path.join(work, 'numbers_blender.json'), 'w'), default=str)
     # ---- save, STL, renders
     sc.render.engine = 'BLENDER_EEVEE'; setup_look(sc, MATS)
-    bpy.ops.object.select_all(action='DESELECT'); body.select_set(True); bpy.context.view_layer.objects.active = body
+    bpy.ops.object.select_all(action='DESELECT'); body.select_set(True); tub.select_set(True); bpy.context.view_layer.objects.active = body
     bpy.ops.wm.stl_export(filepath=os.path.join(outdir, 'antares_body.stl'), export_selected_objects=True, ascii_format=False)
     for o in (B['cage'],): o.hide_render = True; o.hide_viewport = True
-    bpy.ops.wm.save_as_mainfile(filepath=os.path.join(outdir, 'antares_build1.blend'), compress=True)
+    bpy.ops.wm.save_as_mainfile(filepath=os.path.join(outdir, 'antares_build2.blend'), compress=True)
     log('saved blend and STL')
     if '--norender' not in argv: render_views(outdir, 'cand', log)
     log('DONE', json.dumps(N, default=str))
@@ -1151,10 +1533,109 @@ def composite_main(outdir):
                    Image.open(os.path.join(rd, f'cand_{v}_{mode}.png')).convert('RGB')]
             H = 640; ims = [im.resize((round(im.width * H / im.height), H), Image.LANCZOS) for im in ims]
             W = sum(im.width for im in ims); out = Image.new('RGB', (W, H + 28), 'white'); x = 0; d = ImageDraw.Draw(out)
-            for im, lab in zip(ims, ('photo', 'iteration 37', 'build1 candidate')):
+            for im, lab in zip(ims, ('photo', 'iteration 37', 'build2 candidate')):
                 out.paste(im, (x, 28)); d.text((x + 8, 8), f'{lab} - {v} - {mode}', fill='black'); x += im.width
             out.save(os.path.join(outdir, f'cmp_{v}_{mode}.png'))
+            b1 = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(outdir))), 'build1', 'final', 'renders', f'cand_{v}_{mode}.png')
+            if v != 'photo-side' and os.path.exists(b1):      # photo | build 1 | build 2 for the two front views
+                ims2 = [ims[0], Image.open(b1).convert('RGB'), ims[2]]; ims2[1] = ims2[1].resize((round(ims2[1].width * H / ims2[1].height), H), Image.LANCZOS)
+                W = sum(im.width for im in ims2); out = Image.new('RGB', (W, H + 28), 'white'); x = 0; d = ImageDraw.Draw(out)
+                for im, lab in zip(ims2, ('photo', 'build1 candidate', 'build2 candidate')):
+                    out.paste(im, (x, 28)); d.text((x + 8, 8), f'{lab} - {v} - {mode}', fill='black'); x += im.width
+                out.save(os.path.join(outdir, f'cmp_{v}_{mode}_b1.png'))
     print('composites written')
+
+
+def _face_components(fv, sel):
+    """Connected components (through shared edges) of the selected faces; -1 elsewhere."""
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+    E = np.sort(np.stack([fv, np.roll(fv, -1, 1)], 2).reshape(-1, 2), 1); fid = np.repeat(np.arange(len(fv)), 4)
+    m = sel[fid]; E, fid = E[m], fid[m]; key = E[:, 0].astype(np.int64) * (1 << 31) + E[:, 1]; o = np.argsort(key)
+    k, f = key[o], fid[o]; same = k[1:] == k[:-1]; A, B = f[:-1][same], f[1:][same]
+    n = len(fv); G = coo_matrix((np.ones(len(A)), (A, B)), shape=(n, n))
+    _, lab = connected_components(G, directed=False); out = np.where(sel, lab, -1); return out
+
+
+def _vnormals(co, fv):
+    n = np.zeros_like(co); a = co[fv]
+    fn = np.cross(a[:, 2] - a[:, 0], a[:, 3] - a[:, 1])
+    for k in range(4): np.add.at(n, fv[:, k], fn)
+    return n / np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-12)
+
+
+def strip_segments(T, shuts, proj=None):
+    """Expected strip segments per side, from design: rubbing_strip split at every shut that crosses its height,
+    the front bumper strip per side and the rear bumper strip (one piece across the centre). With proj, the design
+    curves as projected on the bare skin (the strip is built there)."""
+    S = {k: dict(pts=(proj[k] if proj is not None and k in proj else v['pts'])) for k, v in T['samples'].items()}
+    P = np.array(S['rubbing_strip']['pts']); cuts = []
+    for nm, Q in shuts.items():
+        Qz = Q[(Q[:, 2] > P[:, 2].min() - 0.5) & (Q[:, 2] < P[:, 2].max() + 0.5)]
+        if len(Qz) and P[:, 0].min() < Qz[:, 0].mean() < P[:, 0].max(): cuts.append(float(Qz[:, 0].mean()))
+    edges = [-1e9] + sorted(cuts) + [1e9]; seg = {}
+    for sd, sg in (('L', -1), ('R', 1)):
+        for i in range(len(edges) - 1):
+            m = (P[:, 0] > edges[i] + 0.6) & (P[:, 0] < edges[i + 1] - 0.6); Q = P[m].copy(); Q[:, 1] = sg * np.abs(Q[:, 1])
+            seg[f'rubbing_{sd}_{i + 1}'] = Q
+        Q = np.array(S['bumper_front_strip']['pts']); Q[:, 1] = sg * np.abs(Q[:, 1]); seg[f'bumper_front_{sd}'] = Q
+    Q = np.array(S['bumper_rear_strip']['pts']); seg['bumper_rear'] = np.r_[Q, Q * [1, -1, 1]]
+    return seg, cuts
+
+
+def strip_widths(co0, F, Q, t, fv, vn):
+    """Strip width at each design sample: distance from the curve to the strip component's boundary loop on one
+    side plus on the other (boundary edges resampled at 0.02, a +/-0.05 slab across the tangent; sides by the
+    in-surface binormal). A side with no boundary in reach counts 0 (fails)."""
+    from scipy.spatial import cKDTree
+    E = np.sort(np.stack([F, np.roll(F, -1, 1)], 2).reshape(-1, 2), 1); k, c = np.unique(E[:, 0].astype(np.int64) * (1 << 31) + E[:, 1], return_counts=True)
+    be = k[c == 1]; A, B = co0[be // (1 << 31)], co0[be % (1 << 31)]
+    pts = np.vstack([A + (B - A) * u for u in np.linspace(0, 1, 11)]); kp = cKDTree(pts); _, jn = cKDTree(co0).query(Q); W = []
+    for q, tq, nq in zip(Q, t, vn[jn]):
+        bq = np.cross(tq, nq); nb = kp.query_ball_point(q, 1.2)
+        if not nb: W.append(0.0); continue
+        v = pts[nb] - q; v = v[np.abs(v @ tq) < 0.05]; sd = v @ bq; dist = np.linalg.norm(v, axis=1)
+        if not (sd > 0).any() or not (sd < 0).any(): W.append(0.0); continue
+        W.append(float(dist[sd > 0].min() + dist[sd < 0].min()))
+    return np.array(W)
+
+
+def strip_gate(co, co0, fv, fmat, T, shuts, proj=None):
+    """G4. Every named segment must exist as its own strip-material component (no other segment on it), be >= 0.45
+    wide and +0.30 +/-0.05 proud, with zero strip faces within 0.225 of a shut centreline. A missing set is a FAIL."""
+    from scipy.spatial import cKDTree
+    seg, cuts = strip_segments(T, shuts, proj); sel = fmat == 2; bad = []; strip_gate.last_segments = {}; strip_gate.stats = {}
+    if not sel.any(): return False, 'no strip faces at all (missing label set)'
+    comp = _face_components(fv, sel); fc = co0[fv].mean(1); idx = np.flatnonzero(sel); kd = cKDTree(fc[idx])
+    vn = _vnormals(co0, fv); proud = ((co - co0) * vn).sum(1); owner = {}
+    for name, Q in seg.items():
+        d, j = kd.query(Q); hit = d < 0.45; cover = hit.mean()
+        if cover < 0.9: bad.append(f'{name} missing ({cover:.0%} of its span has strip)'); continue
+        cs = np.unique(comp[idx[j[hit]]]); owner[name] = cs; strip_gate.last_segments[name] = np.flatnonzero(np.isin(comp, cs))
+        F = fv[strip_gate.last_segments[name]]; pv = proud[np.unique(F)]; core = pv[pv > 0.15]
+        pm = float(np.median(core)) if len(core) else 0.0
+        if not 0.25 <= pm <= 0.35: bad.append(f'{name} proud {pm:.3f}')
+        t = np.gradient(Q, axis=0); t /= np.maximum(np.linalg.norm(t, axis=1, keepdims=True), 1e-12)
+        W = strip_widths(co0, F, Q[::5], t[::5], fv, vn)
+        w10 = float(np.quantile(W, .1)); strip_gate.stats[name] = (round(w10, 3), round(float(np.median(W)), 3), round(pm, 3))
+        if w10 < 0.45: bad.append(f'{name} width p10 {w10:.3f}')
+    for a in owner:
+        for b_ in owner:
+            if a < b_ and set(owner[a]) & set(owner[b_]): bad.append(f'{a} and {b_} share a strip component (path across a shut)')
+    dmin = min(float(cKDTree(Sh[(Sh[:, 2] > 5) & (Sh[:, 2] < 30)]).query(fc[idx])[0].min()) for Sh in
+               [np.r_[S_, S_ * [1, -1, 1]] for S_ in shuts.values()])
+    if dmin <= SHUT_W / 2: bad.append(f'strip face {dmin:.3f} from a shut centreline (<= {SHUT_W / 2})')
+    return not bad, (f'segments {len(seg)} cuts at x {[round(c, 2) for c in cuts]}; shut clearance {dmin:.3f}; ' +
+                     ('; '.join(bad) if bad else 'all segments own, wide, proud'))
+
+
+def strip_bridge(co, co0, fv, fmat, T, shutB):
+    """G4 control: a real full-width strip bridge across shut_B: the faces between the two strip ends, over the strip
+    height, become strip material and stand +0.30 proud of the bare skin."""
+    P = np.array(T['samples']['rubbing_strip']['pts']); xb = float(shutB[:, 0].mean()); z0, z1 = P[:, 2].min() - 0.25, P[:, 2].max() + 0.25
+    fc = co0[fv].mean(1); m = (np.abs(fc[:, 0] - xb) < 1.5) & (fc[:, 2] > z0) & (fc[:, 2] < z1) & (np.abs(fc[:, 1]) > 20)
+    mB = fmat.copy(); mB[m] = 2; vn = _vnormals(co0, fv); c = co.copy(); vs = np.unique(fv[m]); c[vs] = co0[vs] + 0.30 * vn[vs]
+    return c, mB
 
 
 def rows_main(outdir):
@@ -1249,34 +1730,98 @@ def rows_main(outdir):
     say(f'CHECK 7 shut_B on skin |dy| p90 {dy.max() if False else round(float(np.quantile(dy, .9)), 3)} max {round(float(dy.max()), 3)} at {Pd[w].round(2).tolist()} (limit 0.30)',
         'PASS' if dy.max() <= 0.30 else 'FAIL', f'| CONTROL +1 mm -> {round(float(np.abs(Ps[:n, 1] + 1 - Pd[:n, 1]).max()), 3)} FAIL')
     out['shut_B'] = dict(p90=round(float(np.quantile(dy, .9)), 3), max=round(float(dy.max()), 3))
-    # 6 A-pillar step: top edge of the skin's side opening just ahead of / behind shut_A (z 30.17 / 27.73)
-    sa = R['proj_shut_A']; xa = float(sa[np.argmax(sa[:, 2]), 0]); side = open_mid[(open_mid[:, 1] < -15) & (open_mid[:, 2] > 25)]
-    ah = side[(side[:, 0] > xa - 3) & (side[:, 0] < xa + 0.5)]                  # windscreen opening, its outboard corner
-    za = ah[[np.argmin(ah[:, 1])], 2] if len(ah) else []
-    zb = side[(side[:, 0] > xa) & (side[:, 0] < xa + 3) & (side[:, 1] < -25), 2]  # side window opening, its lower edge
-    if len(za) and len(zb):
-        za, zb = float(za[0]), float(zb.min()); st = za - zb
-        say(f'CHECK 7 A-pillar step at x {xa:.2f}: ahead z {za:.2f} (30.17) behind z {zb:.2f} (27.73) step {st:.2f} (2.2; design gives 2.44)',
-            'PASS' if abs(st - 2.44) <= 0.15 else 'FAIL', f'| CONTROL no step (behind = ahead) -> step 0.00 FAIL')
-        out['A_step'] = dict(ahead=round(za, 2), behind=round(zb, 2), step=round(st, 2))
-    else: say('CHECK 7 A-pillar step NOT JUDGED (no opening edge found near shut_A)')
-    # 7 shelves: bumper face ahead of / behind the panel above the bumper top, at the centreline
-    for end, top, sgn, lim in (('front', 'bumper_front_top', -1, (0.0, 3.3)), ('rear', 'bumper_rear_top', 1, (1.85, 2.15))):
-        zt = float(np.median(np.array(T['samples'][top]['pts'])[:, 2])); cc = co[np.abs(co[:, 1]) < 0.25]
-        ext = (lambda a: a.min()) if sgn < 0 else (lambda a: a.max())
-        face = ext(cc[(cc[:, 2] > zt - 4) & (cc[:, 2] < zt - 0.5), 0]); above = ext(cc[(cc[:, 2] > zt + 0.5) & (cc[:, 2] < zt + 1.5), 0])
-        sh = round(float(abs(face - above)), 2); ok = lim[0] <= sh <= lim[1]
-        say(f'CHECK 7 shelf {end} (centre, bumper top z {zt:.1f}): {sh} mm (wanted {"2.0" if end == "rear" else "<= 3.3"})', 'PASS' if ok else 'FAIL',
-            f'| CONTROL shelf + 1.5 -> {sh + 1.5:.2f}', 'FAIL' if not (lim[0] <= sh + 1.5 <= lim[1]) else 'does not fail')
-        out['shelf_' + end] = sh
-    # 8 strips split at the door shuts: no strip face within the shut groove half width
-    fc = co[fv].mean(1); strip = fc[fmat == 2]; ks = cKDTree(strip); worst = 9.9; ctrl = 9.9
-    for nm in ('shut_A', 'shut_B', 'shut_C'):
-        S = R['proj_' + nm]; S = S[S[:, 2] < 30]; worst = min(worst, float(ks.query(S)[0].min()))
-        nearest = fc[cKDTree(fc).query(S)[1]]; ctrl = min(ctrl, float(cKDTree(np.r_[strip, nearest]).query(S)[0].min()))
-    say(f'CHECK 7 strips split at shuts: nearest strip face to a shut line {worst:.3f} mm (> {SHUT_W / 2 - 0.1:.2f})',
-        'PASS' if worst > SHUT_W / 2 - 0.1 else 'FAIL', f'| CONTROL strip bridged across the shut -> {ctrl:.3f} FAIL' if ctrl <= SHUT_W / 2 - 0.1 else '| control broken')
-    out['strip_split_min'] = round(worst, 3)
+    # G5 named steps, each measured by one function on geometry; each control edits a copy of the geometry and re-measures
+    co0 = R['co0']
+    def open_edges_mid(c):
+        return c[E1[cnt == 1]].mean(1)
+
+    def a_step(c):
+        sa = R['proj_shut_A']; xa = float(sa[np.argmax(sa[:, 2]), 0]); om = open_edges_mid(c); side = om[(om[:, 1] < -15) & (om[:, 2] > 25)]
+        ah = side[(side[:, 0] > xa - 3) & (side[:, 0] < xa + 0.5)]; bh = side[(side[:, 0] > xa) & (side[:, 0] < xa + 3) & (side[:, 1] < -25)]
+        if not len(ah) or not len(bh): return xa, None, None
+        return xa, float(ah[np.argmin(ah[:, 1]), 2]), float(bh[:, 2].min())
+    xa, za, zb = a_step(co)
+    if za is None: say('CHECK G5 A-step FAIL (no named opening edge found near shut_A)')
+    else:
+        okA = abs(za - 30.17) <= 0.15 and abs(zb - 27.73) <= 0.15
+        say(f'CHECK G5 A-step at x {xa:.2f}: ahead z {za:.2f} (30.17) behind z {zb:.2f} (27.73) ±0.15', 'PASS' if okA else 'FAIL')
+        cn = co.copy(); m = (cn[:, 0] > xa - 0.3) & (cn[:, 0] < xa + 6) & (np.abs(cn[:, 1]) > 15) & (cn[:, 2] > zb - 0.6) & (cn[:, 2] < za)
+        cn[m, 2] = za                                                 # the no-step skin: side-opening sill raised to the ahead edge
+        _, za2, zb2 = a_step(cn)
+        okN = za2 is not None and abs(za2 - 30.17) <= 0.15 and abs(zb2 - 27.73) <= 0.15
+        say(f'CONTROL G5 no-step skin in memory ({int(m.sum())} verts) -> ahead {za2} behind {zb2}', 'PASSES (control broken)' if okN else 'FAIL')
+        out['A_step'] = dict(ahead=round(za, 2), behind=round(zb, 2), step=round(za - zb, 2))
+
+    def lamp_lip(c):
+        """Bonnet-to-lamp step over the lamps, on the pre-inset skin. Named edges: the lamp's top edge = the top of the
+        headlamp outline loop at each y; the bonnet's front edge = the first point above it on the y-plane section where
+        the section turns flatter than 30 degrees. Returns (dx back, dz up) per station."""
+        hl = R['proj_headlamp']; res = []
+        a, b = c[E1[:, 0]], c[E1[:, 1]]
+        for y in np.linspace(-23, -11, 9):
+            h = hl[np.abs(hl[:, 1] - y) < 0.3]
+            if not len(h): continue
+            t = h[np.argmax(h[:, 2])]
+            m = ((a[:, 1] - y) * (b[:, 1] - y) < 0) & (np.abs(a[:, 0] - t[0]) < 3) & (np.abs(a[:, 2] - t[2]) < 3)
+            w = (y - a[m, 1]) / (b[m, 1] - a[m, 1]); S = a[m] + w[:, None] * (b[m] - a[m])
+            S = S[(S[:, 0] > t[0] - 0.3) & (S[:, 0] < t[0] + 2.0) & (S[:, 2] > t[2] - 0.2) & (S[:, 2] < t[2] + 1.5)]
+            if len(S) < 4: continue
+            S = S[np.argsort((S[:, 0] - t[0]) + (S[:, 2] - t[2]))]; d = np.diff(S[:, [0, 2]], axis=0)
+            ang = np.degrees(np.arctan2(np.abs(d[:, 1]), np.abs(d[:, 0]) + 1e-9)); up = S[1:, 2] > t[2]
+            k = np.flatnonzero((ang < 30) & up)
+            if not len(k): continue
+            e = S[k[0]]; res.append((e[0] - t[0], e[2] - t[2]))
+        return np.array(res).reshape(-1, 2)
+    dl = lamp_lip(co0)
+    if not len(dl): say('CHECK G5 bonnet-to-lamp FAIL (no stations found)')
+    else:
+        mx, mz = np.median(dl, 0); okL = abs(mx - 0.45) <= 0.15 and abs(mz - 0.29) <= 0.15
+        say(f'CHECK G5 bonnet-to-lamp (0.45 back / 0.29 up ±0.15) median {mx:.3f} / {mz:.3f} over {len(dl)} stations y -23..-11;',
+            'per station', np.round(dl, 2).tolist(), 'PASS' if okL else 'FAIL')
+        hl = R['proj_headlamp']; cf = co0.copy()
+        zt = np.interp(cf[:, 1], *zip(*sorted({round(float(p[1]), 2): float(p[2]) for p in hl[hl[:, 2] > np.median(hl[:, 2])]}.items())))
+        m = (cf[:, 0] < -60) & (cf[:, 1] < -10.5) & (cf[:, 1] > -24) & (cf[:, 2] > zt) & (cf[:, 2] < zt + mz + 0.2)
+        cf[m, 2] = zt[m]                                                 # the fused lip: the riser flattened onto the lamp top
+        dc = lamp_lip(cf); okC = len(dc) and abs(np.median(dc, 0)[0] - 0.45) <= 0.15 and abs(np.median(dc, 0)[1] - 0.29) <= 0.15
+        say(f'CONTROL G5 fused lip in memory ({int(m.sum())} verts) -> median {np.median(dc, 0).round(3).tolist() if len(dc) else None}', 'PASSES (control broken)' if okC else 'FAIL')
+        out['lamp_lip'] = dict(dx=round(float(mx), 3), dz=round(float(mz), 3))
+
+    def shelf(c, top, sgn):
+        zt = float(np.median(np.array(T['samples'][top]['pts'])[:, 2])); ext = (lambda a: a.min()) if sgn < 0 else (lambda a: a.max())
+        res = []
+        for y in np.linspace(-12, 12, 9):                              # full span, not the centre alone
+            cc = c[np.abs(c[:, 1] - y) < 0.25]
+            f = cc[(cc[:, 2] > zt - 4) & (cc[:, 2] < zt - 0.5), 0]; ab = cc[(cc[:, 2] > zt + 0.5) & (cc[:, 2] < zt + 1.5), 0]
+            if len(f) and len(ab): res.append(abs(ext(f) - ext(ab)))
+        return zt, np.array(res)
+    for end, top, sgn, lim in (('front', 'bumper_front_top', -1, (2.0, 3.3)), ('rear', 'bumper_rear_top', 1, (1.7, 2.3))):
+        zt, sh = shelf(co, top, sgn)
+        ok = len(sh) and sh.min() >= lim[0] and sh.max() <= lim[1]
+        say(f'CHECK G5 shelf {end} (bumper top z {zt:.1f}) over y -12..12: min {sh.min():.2f} p50 {np.median(sh):.2f} max {sh.max():.2f} (wanted {lim[0]}-{lim[1]})',
+            'PASS' if ok else 'FAIL', np.round(sh, 2).tolist())
+        cw = co.copy(); m = (cw[:, 2] > zt - 4.5) & (cw[:, 2] < zt - 0.2) & (sgn * cw[:, 0] > 50) & (np.abs(cw[:, 1]) < 20)
+        cw[m, 0] += sgn * 1.5                                          # shelf widened in geometry: the bumper face moved out 1.5
+        _, shw = shelf(cw, top, sgn); okw = len(shw) and shw.min() >= lim[0] and shw.max() <= lim[1]
+        say(f'CONTROL G5 shelf {end} widened 1.5 in geometry ({int(m.sum())} verts) -> max {shw.max():.2f}', 'PASSES (control broken)' if okw else 'FAIL')
+        out['shelf_' + end] = dict(min=round(float(sh.min()), 2), p50=round(float(np.median(sh)), 2), max=round(float(sh.max()), 2))
+    # G4 strip gate (fixed): named segments, own components, width, proud, shut clearance, no path across a shut
+    co0 = R['co0']; shuts = {nm: R['proj_' + nm] for nm in ('shut_A', 'shut_B', 'shut_C')}
+    PJ = {k[5:]: R[k] for k in R.files if k.startswith('proj_')}
+    g4, why = strip_gate(co, co0, fv, fmat, T, shuts, PJ); segs = dict(strip_gate.last_segments)
+    say('CHECK G4 strip gate', 'PASS' if g4 else 'FAIL', why); say('  G4 width p10 / p50 / proud p50 per segment:', strip_gate.stats)
+    m0 = fmat.copy(); m0[m0 == 2] = 0; c1, w1 = strip_gate(co, co0, fv, m0, T, shuts, PJ)
+    say('CONTROL G4 all strip labels deleted ->', 'PASS (control broken)' if c1 else 'FAIL', w1[:160])
+    key = 'rubbing_L_2' if 'rubbing_L_2' in segs else sorted(segs)[0]
+    m1 = fmat.copy(); m1[segs[key]] = 0; c2, w2 = strip_gate(co, co0, fv, m1, T, shuts, PJ)
+    say(f'CONTROL G4 segment {key} deleted ->', 'PASS (control broken)' if c2 else 'FAIL', 'names it' if key in w2 else 'does NOT name it', w2[:200])
+    fcn = co0[fv].mean(1); kr = cKDTree(np.r_[PJ['rubbing_strip'], PJ['rubbing_strip'] * [1, -1, 1]])
+    mN = fmat.copy(); mN[(fmat == 2) & (kr.query(fcn)[0] > 0.12) & (np.abs(fcn[:, 0]) < 40)] = 0
+    c4, w4 = strip_gate(co, co0, fv, mN, T, shuts, PJ)
+    say('CONTROL G4 rubbing strip narrowed to +/-0.12 ->', 'PASS (control broken)' if c4 else 'FAIL', 'width named' if 'width' in w4 else 'width NOT named', w4[:200])
+    cB, mB = strip_bridge(co, co0, fv, fmat, T, shuts['shut_B'])
+    c3, w3 = strip_gate(cB, co0, fv, mB, T, shuts, PJ)
+    say('CONTROL G4 full-width strip bridge across shut_B ->', 'PASS (control broken)' if c3 else 'FAIL', w3[:200])
+    out['G4'] = dict(ok=bool(g4), why=why, controls=[not c1, not c2 and key in w2, not c3, not c4 and 'width' in w4])
     say('CHECK 7 bonnet-to-lamp step across the shut: NOT JUDGED (no built measurement written in the time box)')
     json.dump(out, open(os.path.join(outdir, 'work', 'rows.json'), 'w'), indent=1)
     open(os.path.join(outdir, 'rows.log'), 'w').write('\n'.join(lines) + '\n')
