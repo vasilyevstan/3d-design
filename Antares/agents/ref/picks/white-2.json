@@ -1,0 +1,121 @@
+{
+ "photo": "white-2.jpg",
+ "photo_path": "photos/white-2.jpg",
+ "width": 4608,
+ "height": 3456,
+ "points": {
+  "rs_top_L": {
+   "uv": [
+    1959.0,
+    1028.0
+   ],
+   "conf": "high"
+  },
+  "rs_base_L": {
+   "uv": [
+    2196.0,
+    1374.0
+   ],
+   "conf": "high"
+  },
+  "dlo_rear_L": {
+   "uv": [
+    1940.0,
+    1452.0
+   ],
+   "conf": "med"
+  },
+  "shut_C_belt_L": {
+   "uv": [
+    1741.0,
+    1490.0
+   ],
+   "conf": "high"
+  },
+  "lid_rear_corner_L": {
+   "uv": [
+    2898.0,
+    1445.0
+   ],
+   "conf": "med"
+  },
+  "tl_out_top_L": {
+   "uv": [
+    2581.0,
+    1657.0
+   ],
+   "conf": "med"
+  },
+  "tl_out_bot_L": {
+   "uv": [
+    2522.0,
+    2048.0
+   ],
+   "conf": "high"
+  },
+  "rb_side_end_top_L": {
+   "uv": [
+    1904.0,
+    2030.0
+   ],
+   "conf": "med"
+  },
+  "handle_R_L": {
+   "uv": [
+    1545.0,
+    1649.0
+   ],
+   "conf": "high"
+  },
+  "handle_F_L": {
+   "uv": [
+    1075.0,
+    1636.0
+   ],
+   "conf": "high"
+  },
+  "plate_R_top_out_L": {
+   "uv": [
+    3357.0,
+    1710.0
+   ],
+   "conf": "high"
+  },
+  "plate_R_bot_out_L": {
+   "uv": [
+    3367.0,
+    1911.0
+   ],
+   "conf": "high"
+  },
+  "plate_R_top_out_R": {
+   "uv": [
+    3778.0,
+    1684.0
+   ],
+   "conf": "med"
+  },
+  "plate_R_bot_out_R": {
+   "uv": [
+    3780.0,
+    1851.0
+   ],
+   "conf": "med"
+  },
+  "wheel_R_L": {
+   "uv": [
+    1761.0,
+    2331.0
+   ],
+   "conf": "med"
+  },
+  "arch_R_top_L": {
+   "uv": [
+    1715.0,
+    1795.0
+   ],
+   "conf": "med"
+  }
+ },
+ "notes": "Left-rear three-quarter view (nose to image left), so the car LEFT side is visible; in the rear face the image-left lamp/plate corners are _L, image-right _R. Conventions: arch tops = outer edge of the dark arch moulding where white paint ends; plate corners = outer corners of the light-grey plate HOLDER frame; handles = centre of cover+recess box; belt shut points = door gap meets the top of the white body under the window seal; a_foot = foot of the black A-pillar trim on the belt seal just behind the mirror housing; rounded corners taken at the apex of the curve; wheel centre = centre of the centre-cap ellipse. tl_in skipped everywhere (dark garnish between lamp and plate recess, edge not resolvable). Skipped here: shut_B (lamp-post shadow over the gap), right tail-lamp outer corners and right rear-screen corners (on the silhouette / too dark)."
+}

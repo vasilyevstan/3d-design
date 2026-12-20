@@ -1,0 +1,114 @@
+{
+ "photo": "silver-rear-left.jpg",
+ "photo_path": "photos/silver-rear-left.jpg",
+ "width": 5472,
+ "height": 3648,
+ "points": {
+  "tl_out_top_L": {
+   "uv": [
+    4134.0,
+    1835.0
+   ],
+   "conf": "med"
+  },
+  "tl_out_bot_L": {
+   "uv": [
+    4076.0,
+    2188.0
+   ],
+   "conf": "med"
+  },
+  "plate_R_top_out_L": {
+   "uv": [
+    4727.0,
+    1800.0
+   ],
+   "conf": "med"
+  },
+  "plate_R_bot_out_L": {
+   "uv": [
+    4728.0,
+    1993.0
+   ],
+   "conf": "med"
+  },
+  "plate_R_top_out_R": {
+   "uv": [
+    5013.0,
+    1696.0
+   ],
+   "conf": "med"
+  },
+  "plate_R_bot_out_R": {
+   "uv": [
+    5014.0,
+    1880.0
+   ],
+   "conf": "med"
+  },
+  "wheel_F_L": {
+   "uv": [
+    531.0,
+    2064.0
+   ],
+   "conf": "high"
+  },
+  "arch_F_top_L": {
+   "uv": [
+    445.0,
+    1668.0
+   ],
+   "conf": "med"
+  },
+  "wheel_R_L": {
+   "uv": [
+    2953.0,
+    2493.0
+   ],
+   "conf": "high"
+  },
+  "arch_R_top_L": {
+   "uv": [
+    2850.0,
+    1982.0
+   ],
+   "conf": "med"
+  },
+  "rb_side_end_top_L": {
+   "uv": [
+    3240.0,
+    2181.0
+   ],
+   "conf": "med"
+  },
+  "b_top_L": {
+   "uv": [
+    1956.0,
+    976.0
+   ],
+   "conf": "med"
+  },
+  "shut_B_belt_L": {
+   "uv": [
+    1818.0,
+    1509.0
+   ],
+   "conf": "med"
+  },
+  "shut_C_belt_L": {
+   "uv": [
+    2850.0,
+    1557.0
+   ],
+   "conf": "high"
+  },
+  "dlo_rear_L": {
+   "uv": [
+    3108.0,
+    1525.0
+   ],
+   "conf": "med"
+  }
+ },
+ "notes": "Rear-left three-quarter; nose to image left = car LEFT side; at the rear, car left = image left. Rear face is dark/noisy: plate corners = outer edge of the light plate holder, picked on a blurred contrast-stretched copy (med). Tail-lamp corners = outer edge of the black lamp frame; tl_out_top_L is a rounded corner (45-degree point). Arch tops = boundary of the dark wheel opening at the lip apex. dlo_rear_L = inner edge of the chrome trim at the quarter-window tip. Skipped: right tail lamp (too dark), rb_top_corner_L (soft wrap, ambiguous between under-lamp strip and bumper), a_foot_L (behind mirror), rs_*/lid_* and handles (not finished in time box)."
+}

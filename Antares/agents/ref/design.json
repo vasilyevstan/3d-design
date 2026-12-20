@@ -1,0 +1,2898 @@
+{
+ "_doc": "Round 20 design curves (final mm; x -75 nose .. +75 tail, y + car right, z up). Left side (y <= 0) or centreline; mirror for the right. cp = clamped cubic B-spline control points; type = crease | shut | step | inset | proud | edge | profile | hole | section; checks = traced photo lines (agents/ref/lines), points = triangulated landmarks (points-solved.json). Seeded from stations.json (round d0); every later change is a design round logged in REVIEW.md.",
+ "fixed": {
+  "L": 150.0,
+  "W": 55.64,
+  "H": 45.18,
+  "WB": 87.29,
+  "track_front": 46.7,
+  "track_rear": 47.42
+ },
+ "curves": {
+  "crown_bonnet": {
+   "sheet": "S1",
+   "type": "profile",
+   "src": "photo-side outline top at y 0 (owner car)",
+   "cp": [
+    [
+     -71.5,
+     0.0,
+     20.45
+    ],
+    [
+     -68.222,
+     0.0,
+     23.919
+    ],
+    [
+     -62.861,
+     0.0,
+     25.381
+    ],
+    [
+     -53.359,
+     0.0,
+     28.176
+    ],
+    [
+     -43.514,
+     0.0,
+     29.93
+    ],
+    [
+     -36.894,
+     0.0,
+     31.234
+    ],
+    [
+     -33.0,
+     0.0,
+     32.02
+    ]
+   ],
+   "checks": [
+    {
+     "cam": "photo-side",
+     "line": "outline",
+     "box": [
+      409.4,
+      856.7,
+      1142.4,
+      1093.4
+     ]
+    }
+   ],
+   "points": [],
+   "fixed": {
+    "y": 0.0
+   },
+   "lock": [
+    0,
+    6
+   ]
+  },
+  "crown_glass": {
+   "sheet": "S1",
+   "type": "profile",
+   "src": "photo-side roof and outline at y 0",
+   "cp": [
+    [
+     -32.5,
+     0.0,
+     32.36
+    ],
+    [
+     -24.593,
+     0.0,
+     36.832
+    ],
+    [
+     -15.946,
+     0.0,
+     42.366
+    ],
+    [
+     -8.869,
+     0.0,
+     44.42
+    ],
+    [
+     7.334,
+     0.0,
+     45.091
+    ],
+    [
+     24.027,
+     0.0,
+     44.938
+    ],
+    [
+     31.014,
+     0.0,
+     43.107
+    ],
+    [
+     41.046,
+     0.0,
+     37.705
+    ],
+    [
+     48.0,
+     0.0,
+     34.29
+    ]
+   ],
+   "checks": [
+    {
+     "cam": "photo-side",
+     "line": "roof"
+    },
+    {
+     "cam": "photo-side",
+     "line": "outline",
+     "box": [
+      1201.4,
+      618.6,
+      2726.7,
+      931.0
+     ]
+    }
+   ],
+   "points": [],
+   "fixed": {
+    "y": 0.0
+   },
+   "lock": [
+    0,
+    8
+   ]
+  },
+  "crown_deck": {
+   "sheet": "S1",
+   "type": "profile",
+   "src": "photo-side outline top at y 0",
+   "cp": [
+    [
+     48.5,
+     0.0,
+     34.04
+    ],
+    [
+     54.493,
+     0.0,
+     33.451
+    ],
+    [
+     60.459,
+     0.0,
+     33.051
+    ],
+    [
+     65.825,
+     0.0,
+     32.089
+    ],
+    [
+     71.0,
+     0.0,
+     30.62
+    ]
+   ],
+   "checks": [
+    {
+     "cam": "photo-side",
+     "line": "outline",
+     "box": [
+      2767.8,
+      884.0,
+      3169.9,
+      987.4
+     ]
+    }
+   ],
+   "points": [],
+   "fixed": {
+    "y": 0.0
+   },
+   "lock": [
+    0,
+    4
+   ]
+  },
+  "nose_bumper_y0": {
+   "sheet": "S1",
+   "type": "profile",
+   "src": "photo-side outline: front bumper face at y 0 (chin to shelf edge)",
+   "cp": [
+    [
+     -72.337,
+     0.0,
+     7.961
+    ],
+    [
+     -73.713,
+     0.0,
+     7.894
+    ],
+    [
+     -74.344,
+     0.0,
+     9.207
+    ],
+    [
+     -74.937,
+     0.0,
+     11.41
+    ],
+    [
+     -74.792,
+     0.0,
+     13.828
+    ],
+    [
+     -74.428,
+     0.0,
+     15.373
+    ],
+    [
+     -73.152,
+     0.0,
+     16.096
+    ]
+   ],
+   "checks": [
+    {
+     "cam": "photo-side",
+     "line": "outline",
+     "box": [
+      294.8,
+      1188.9,
+      369.6,
+      1351.1
+     ]
+    }
+   ],
+   "points": [],
+   "fixed": {
+    "y": 0.0
+   },
+   "fair": {
+    "sign": -1
+   }
+  },
+  "nose_upper_y0": {
+   "sheet": "S1",
+   "type": "profile",
+   "src": "photo-side outline: grille face at y 0 (shelf to bonnet front edge)",
+   "cp": [
+    [
+     -72.602,
+     0.0,
+     17.663
+    ],
+    [
+     -72.306,
+     0.0,
+     16.725
+    ],
+    [
+     -72.388,
+     0.0,
+     16.51
+    ],
+    [
+     -72.54,
+     0.0,
+     17.258
+    ],
+    [
+     -71.69,
+     0.0,
+     20.25
+    ]
+   ],
+   "checks": [
+    {
+     "cam": "photo-side",
+     "line": "outline",
+     "box": [
+      357.7,
+      1107.4,
+      390.9,
+      1176.7
+     ]
+    }
+   ],
+   "points": [],
+   "fixed": {
+    "y": 0.0
+   },
+   "lock": [
+    4
+   ],
+   "fair": {
+    "sign": -1
+   }
+  },
+  "tail_bumper_y0": {
+   "sheet": "S1",
+   "type": "profile",
+   "src": "photo-side outline: rear bumper face at y 0 (bottom to shelf edge)",
+   "cp": [
+    [
+     69.18,
+     0.0,
+     8.086
+    ],
+    [
+     70.957,
+     0.0,
+     8.257
+    ],
+    [
+     73.592,
+     0.0,
+     8.452
+    ],
+    [
+     74.804,
+     0.0,
+     10.503
+    ],
+    [
+     75.546,
+     0.0,
+     13.431
+    ],
+    [
+     75.13,
+     0.0,
+     15.997
+    ],
+    [
+     74.323,
+     0.0,
+     17.12
+    ]
+   ],
+   "checks": [
+    {
+     "cam": "photo-side",
+     "line": "outline",
+     "box": [
+      3140.1,
+      1215.8,
+      3266.9,
+      1388.9
+     ]
+    }
+   ],
+   "points": [],
+   "fixed": {
+    "y": 0.0
+   },
+   "fair": {
+    "sign": 1
+   }
+  },
+  "tail_upper_y0": {
+   "sheet": "S1",
+   "type": "profile",
+   "src": "photo-side outline: tail panel and lid lip at y 0 (shelf to deck end)",
+   "cp": [
+    [
+     72.347,
+     0.0,
+     18.369
+    ],
+    [
+     72.422,
+     0.0,
+     19.973
+    ],
+    [
+     72.562,
+     0.0,
+     22.672
+    ],
+    [
+     72.745,
+     0.0,
+     26.437
+    ],
+    [
+     71.829,
+     0.0,
+     29.283
+    ],
+    [
+     71.32,
+     0.0,
+     30.45
+    ]
+   ],
+   "checks": [
+    {
+     "cam": "photo-side",
+     "line": "outline",
+     "box": [
+      3173.0,
+      968.5,
+      3221.3,
+      1182.7
+     ]
+    }
+   ],
+   "points": [],
+   "fixed": {
+    "y": 0.0
+   },
+   "lock": [
+    5
+   ],
+   "fair": {
+    "sign": 1
+   }
+  },
+  "belt": {
+   "sheet": "S1",
+   "type": "crease",
+   "src": "z photo-side belt_L; y photo-front belt_R and triangulated points",
+   "cp": [
+    [
+     -29.733,
+     -27.588,
+     27.758
+    ],
+    [
+     -23.103,
+     -26.923,
+     27.99
+    ],
+    [
+     -13.951,
+     -26.123,
+     28.376
+    ],
+    [
+     -1.247,
+     -25.252,
+     28.593
+    ],
+    [
+     13.134,
+     -24.614,
+     29.008
+    ],
+    [
+     27.086,
+     -24.354,
+     29.723
+    ],
+    [
+     36.254,
+     -24.394,
+     30.187
+    ],
+    [
+     41.41,
+     -24.475,
+     30.676
+    ]
+   ],
+   "checks": [
+    {
+     "cam": "photo-side",
+     "line": "belt_L"
+    },
+    {
+     "cam": "photo-front",
+     "line": "belt_R",
+     "side": "R"
+    }
+   ],
+   "points": [
+    {
+     "name": "shut_B_belt",
+     "side": "L",
+     "axes": "y"
+    },
+    {
+     "name": "shut_C_belt",
+     "side": "L",
+     "axes": "y"
+    },
+    {
+     "name": "dlo_rear",
+     "side": "L"
+    }
+   ]
+  },
+  "dlo_top": {
+   "sheet": "S1",
+   "type": "edge",
+   "src": "photo-side dlo_L (closed with the belt); photo-front dlo_R",
+   "cp": [
+    [
+     41.49,
+     -24.418,
+     30.862
+    ],
+    [
+     39.412,
+     -22.818,
+     32.854
+    ],
+    [
+     33.479,
+     -18.79,
+     40.416
+    ],
+    [
+     25.005,
+     -17.726,
+     43.212
+    ],
+    [
+     11.297,
+     -17.201,
+     42.805
+    ],
+    [
+     -0.521,
+     -17.542,
+     42.608
+    ],
+    [
+     -11.728,
+     -18.997,
+     42.018
+    ],
+    [
+     -21.299,
+     -21.334,
+     34.833
+    ],
+    [
+     -28.376,
+     -23.619,
+     29.857
+    ],
+    [
+     -29.35,
+     -25.723,
+     28.472
+    ]
+   ],
+   "checks": [
+    {
+     "cam": "photo-side",
+     "line": "dlo_L",
+     "union": true
+    },
+    {
+     "cam": "photo-front",
+     "line": "dlo_R",
+     "side": "R",
+     "box": [
+      251.5,
+      345.3,
+      1275.8,
+      960.5
+     ],
+     "note": "A-pillar foot hidden by the mirror"
+    }
+   ],
+   "points": [
+    {
+     "name": "b_top",
+     "side": "L"
+    },
+    {
+     "name": "dlo_rear",
+     "side": "L"
+    }
+   ],
+   "with": [
+    "belt"
+   ],
+   "fair": {
+    "except": [
+     [
+      0.0,
+      0.06
+     ],
+     [
+      0.95,
+      1.0
+     ]
+    ],
+    "note": "rear tip and A-foot corners"
+   }
+  },
+  "shoulder": {
+   "sheet": "S1",
+   "type": "radius",
+   "src": "widest line of the side (soft shoulder, not a crease); y from the triangulated handles",
+   "cp": [
+    [
+     -66.997,
+     -26.399,
+     23.22
+    ],
+    [
+     -47.079,
+     -26.837,
+     23.883
+    ],
+    [
+     -23.902,
+     -26.955,
+     24.543
+    ],
+    [
+     5.261,
+     -27.402,
+     25.192
+    ],
+    [
+     34.425,
+     -27.511,
+     25.829
+    ],
+    [
+     58.0,
+     -27.21,
+     26.453
+    ],
+    [
+     76.0,
+     -24.671,
+     27.068
+    ]
+   ],
+   "checks": [],
+   "points": [
+    {
+     "name": "lamp_out_top",
+     "side": "L"
+    },
+    {
+     "name": "tl_out_top",
+     "side": "L"
+    },
+    {
+     "name": "handle_F",
+     "side": "L",
+     "w": 1.0,
+     "axes": "y"
+    },
+    {
+     "name": "handle_R",
+     "side": "L",
+     "w": 1.0,
+     "axes": "y"
+    }
+   ]
+  },
+  "sill": {
+   "sheet": "S1",
+   "type": "edge",
+   "src": "photo-side sill_L (lower body edge between the arches)",
+   "cp": [
+    [
+     -37.19,
+     -25.992,
+     6.802
+    ],
+    [
+     -30.629,
+     -26.072,
+     6.864
+    ],
+    [
+     -15.548,
+     -26.325,
+     7.14
+    ],
+    [
+     5.433,
+     -26.664,
+     7.102
+    ],
+    [
+     20.139,
+     -26.737,
+     7.24
+    ],
+    [
+     28.048,
+     -26.701,
+     7.316
+    ]
+   ],
+   "checks": [
+    {
+     "cam": "photo-side",
+     "line": "sill_L"
+    }
+   ],
+   "points": []
+  },
+  "bonnet_shut": {
+   "sheet": "S1",
+   "type": "shut",
+   "src": "photo-front shut_bonnet_R",
+   "cp": [
+    [
+     -67.386,
+     -21.707,
+     21.946
+    ],
+    [
+     -60.843,
+     -22.719,
+     25.259
+    ],
+    [
+     -53.176,
+     -24.135,
+     26.896
+    ],
+    [
+     -45.717,
+     -24.335,
+     28.561
+    ],
+    [
+     -39.017,
+     -24.406,
+     29.418
+    ],
+    [
+     -32.986,
+     -23.673,
+     29.773
+    ]
+   ],
+   "checks": [
+    {
+     "cam": "photo-front",
+     "line": "shut_bonnet_R",
+     "side": "R"
+    }
+   ],
+   "points": [
+    {
+     "name": "bonnet_corner",
+     "side": "L"
+    }
+   ]
+  },
+  "lid_shut": {
+   "sheet": "S1",
+   "type": "shut",
+   "src": "side ridge; triangulated lid corners",
+   "cp": [
+    [
+     46.887,
+     -24.663,
+     32.444
+    ],
+    [
+     52.261,
+     -25.502,
+     32.163
+    ],
+    [
+     57.348,
+     -25.538,
+     31.885
+    ],
+    [
+     62.333,
+     -25.67,
+     31.611
+    ],
+    [
+     68.111,
+     -23.639,
+     31.339
+    ]
+   ],
+   "checks": [],
+   "points": [
+    {
+     "name": "lid_front_corner",
+     "side": "L"
+    },
+    {
+     "name": "lid_rear_corner",
+     "side": "L"
+    }
+   ]
+  },
+  "bonnet_front": {
+   "sheet": "S1",
+   "type": "edge",
+   "src": "photo-front bonnet_front_edge (both halves)",
+   "cp": [
+    [
+     -71.684,
+     -9.012,
+     20.281
+    ],
+    [
+     -71.698,
+     -7.959,
+     20.256
+    ],
+    [
+     -71.695,
+     -5.99,
+     20.267
+    ],
+    [
+     -71.694,
+     -3.189,
+     20.269
+    ],
+    [
+     -71.692,
+     -1.269,
+     20.264
+    ],
+    [
+     -71.686,
+     -0.135,
+     20.264
+    ]
+   ],
+   "checks": [
+    {
+     "cam": "photo-front",
+     "line": "bonnet_front_edge",
+     "side": "LR"
+    }
+   ],
+   "points": []
+  },
+  "arch_front": {
+   "sheet": "S1",
+   "type": "hole",
+   "src": "photo-side arch_FL; photo-front arch_FR",
+   "cp": [
+    [
+     -58.38,
+     -26.602,
+     10.192
+    ],
+    [
+     -56.786,
+     -26.602,
+     17.015
+    ],
+    [
+     -53.421,
+     -26.602,
+     19.387
+    ],
+    [
+     -49.88,
+     -26.602,
+     20.487
+    ],
+    [
+     -44.265,
+     -26.602,
+     21.041
+    ],
+    [
+     -39.304,
+     -26.602,
+     17.616
+    ],
+    [
+     -37.84,
+     -26.602,
+     10.489
+    ]
+   ],
+   "checks": [
+    {
+     "cam": "photo-side",
+     "line": "arch_FL"
+    },
+    {
+     "cam": "photo-front",
+     "line": "arch_FR",
+     "side": "R"
+    }
+   ],
+   "points": [
+    {
+     "name": "arch_F_top",
+     "side": "L"
+    }
+   ],
+   "plane_y": true
+  },
+  "arch_rear": {
+   "sheet": "S1",
+   "type": "hole",
+   "src": "photo-side arch_RL; photo-front arch_RR",
+   "cp": [
+    [
+     28.924,
+     -27.052,
+     9.553
+    ],
+    [
+     28.512,
+     -27.052,
+     15.272
+    ],
+    [
+     31.459,
+     -27.052,
+     19.673
+    ],
+    [
+     36.204,
+     -27.052,
+     21.143
+    ],
+    [
+     41.354,
+     -27.052,
+     21.049
+    ],
+    [
+     47.315,
+     -27.052,
+     18.229
+    ],
+    [
+     49.636,
+     -27.052,
+     10.872
+    ]
+   ],
+   "checks": [
+    {
+     "cam": "photo-side",
+     "line": "arch_RL"
+    },
+    {
+     "cam": "photo-front",
+     "line": "arch_RR",
+     "side": "R"
+    }
+   ],
+   "points": [
+    {
+     "name": "arch_R_top",
+     "side": "L"
+    }
+   ],
+   "plane_y": true
+  },
+  "shut_A": {
+   "sheet": "S2",
+   "type": "shut",
+   "src": "photo-side shut_door_FL",
+   "cp": [
+    [
+     -31.979,
+     -27.003,
+     29.31
+    ],
+    [
+     -32.105,
+     -27.002,
+     21.766
+    ],
+    [
+     -32.116,
+     -27.001,
+     14.229
+    ],
+    [
+     -32.056,
+     -27.002,
+     6.695
+    ]
+   ],
+   "checks": [
+    {
+     "cam": "photo-side",
+     "line": "shut_door_FL"
+    }
+   ],
+   "points": []
+  },
+  "shut_B": {
+   "sheet": "S2",
+   "type": "shut",
+   "src": "photo-side shut_door_RL",
+   "cp": [
+    [
+     3.258,
+     -27.0,
+     28.706
+    ],
+    [
+     3.079,
+     -27.0,
+     21.516
+    ],
+    [
+     3.223,
+     -27.0,
+     14.37
+    ],
+    [
+     3.646,
+     -27.0,
+     7.21
+    ]
+   ],
+   "checks": [
+    {
+     "cam": "photo-side",
+     "line": "shut_door_RL"
+    }
+   ],
+   "points": []
+  },
+  "shut_C": {
+   "sheet": "S2",
+   "type": "shut",
+   "src": "photo-side shut_door_RL_rear",
+   "cp": [
+    [
+     29.578,
+     -26.998,
+     29.43
+    ],
+    [
+     31.314,
+     -26.999,
+     24.786
+    ],
+    [
+     32.27,
+     -27.008,
+     20.071
+    ],
+    [
+     29.487,
+     -26.996,
+     18.629
+    ]
+   ],
+   "checks": [
+    {
+     "cam": "photo-side",
+     "line": "shut_door_RL_rear"
+    }
+   ],
+   "points": []
+  },
+  "rubbing_strip": {
+   "sheet": "S2",
+   "type": "proud",
+   "src": "photo-side rubbing_strip_L",
+   "cp": [
+    [
+     -39.0,
+     -27.992,
+     15.117
+    ],
+    [
+     -27.842,
+     -28.014,
+     14.388
+    ],
+    [
+     -5.62,
+     -27.986,
+     15.574
+    ],
+    [
+     16.645,
+     -28.009,
+     15.307
+    ],
+    [
+     28.411,
+     -27.995,
+     15.824
+    ]
+   ],
+   "checks": [
+    {
+     "cam": "photo-side",
+     "line": "rubbing_strip_L"
+    }
+   ],
+   "points": []
+  },
+  "bumper_front_strip": {
+   "sheet": "S3",
+   "type": "proud",
+   "on": [
+    "fb_plan_lo",
+    "fb_plan_hi"
+   ],
+   "src": "photo-side bumper_front_strip (side part only); wrapped on fb bumper surface",
+   "cp": [
+    [
+     1.572,
+     13.628
+    ],
+    [
+     7.018,
+     14.922
+    ],
+    [
+     22.708,
+     14.91
+    ],
+    [
+     27.041,
+     15.048
+    ],
+    [
+     29.537,
+     14.846
+    ],
+    [
+     31.771,
+     14.628
+    ],
+    [
+     33.71,
+     14.449
+    ],
+    [
+     36.432,
+     14.064
+    ]
+   ],
+   "checks": [
+    {
+     "cam": "photo-side",
+     "line": "bumper_front_strip"
+    },
+    {
+     "cam": "photo-front",
+     "line": "bumper_front_strip",
+     "side": "R"
+    }
+   ],
+   "points": []
+  },
+  "bumper_rear_strip": {
+   "sheet": "S4",
+   "type": "proud",
+   "on": [
+    "rb_plan_lo",
+    "rb_plan_hi"
+   ],
+   "src": "photo-side bumper_rear_strip (side part only); wrapped on rb bumper surface",
+   "cp": [
+    [
+     21.924,
+     16.757
+    ],
+    [
+     26.209,
+     16.994
+    ],
+    [
+     30.597,
+     16.906
+    ],
+    [
+     36.111,
+     16.777
+    ],
+    [
+     41.832,
+     16.613
+    ],
+    [
+     45.916,
+     16.485
+    ],
+    [
+     48.094,
+     16.421
+    ]
+   ],
+   "checks": [
+    {
+     "cam": "photo-side",
+     "line": "bumper_rear_strip"
+    }
+   ],
+   "points": []
+  },
+  "bumper_front_top": {
+   "sheet": "S3",
+   "type": "step",
+   "on": [
+    "fb_plan_lo",
+    "fb_plan_hi"
+   ],
+   "src": "photo-side bumper_front_top (side part only); wrapped on fb bumper surface",
+   "cp": [
+    [
+     -3.466,
+     14.823
+    ],
+    [
+     0.983,
+     14.686
+    ],
+    [
+     6.227,
+     15.163
+    ],
+    [
+     17.681,
+     16.08
+    ],
+    [
+     28.794,
+     16.753
+    ],
+    [
+     35.568,
+     17.033
+    ],
+    [
+     38.639,
+     17.138
+    ]
+   ],
+   "checks": [
+    {
+     "cam": "photo-side",
+     "line": "bumper_front_top"
+    }
+   ],
+   "points": []
+  },
+  "bumper_rear_top": {
+   "sheet": "S4",
+   "type": "step",
+   "on": [
+    "rb_plan_lo",
+    "rb_plan_hi"
+   ],
+   "src": "photo-side bumper_rear_top (side part only); wrapped on rb bumper surface",
+   "cp": [
+    [
+     -9.663,
+     17.747
+    ],
+    [
+     -8.075,
+     17.281
+    ],
+    [
+     16.442,
+     18.763
+    ],
+    [
+     40.446,
+     18.204
+    ],
+    [
+     45.245,
+     17.947
+    ],
+    [
+     49.867,
+     17.76
+    ]
+   ],
+   "checks": [
+    {
+     "cam": "photo-side",
+     "line": "bumper_rear_top"
+    }
+   ],
+   "points": []
+  },
+  "headlamp": {
+   "sheet": "S3",
+   "type": "inset",
+   "on": [
+    "nose_plan_lo",
+    "nose_plan_hi"
+   ],
+   "closed": true,
+   "src": "photo-front lamp_opening_R back-projected onto the nose plan surface; rounded quad",
+   "cp": [
+    [
+     19.154,
+     21.905
+    ],
+    [
+     20.316,
+     21.857
+    ],
+    [
+     21.477,
+     21.808
+    ],
+    [
+     22.638,
+     21.759
+    ],
+    [
+     23.8,
+     21.711
+    ],
+    [
+     24.961,
+     21.662
+    ],
+    [
+     26.122,
+     21.614
+    ],
+    [
+     27.284,
+     21.565
+    ],
+    [
+     28.308,
+     21.331
+    ],
+    [
+     28.308,
+     20.169
+    ],
+    [
+     28.308,
+     19.006
+    ],
+    [
+     28.308,
+     17.844
+    ],
+    [
+     27.601,
+     17.34
+    ],
+    [
+     26.439,
+     17.354
+    ],
+    [
+     25.277,
+     17.368
+    ],
+    [
+     24.114,
+     17.382
+    ],
+    [
+     22.952,
+     17.396
+    ],
+    [
+     21.79,
+     17.41
+    ],
+    [
+     20.628,
+     17.424
+    ],
+    [
+     19.465,
+     17.438
+    ],
+    [
+     18.303,
+     17.452
+    ],
+    [
+     17.141,
+     17.466
+    ],
+    [
+     15.978,
+     17.481
+    ],
+    [
+     14.816,
+     17.495
+    ],
+    [
+     13.654,
+     17.509
+    ],
+    [
+     12.492,
+     17.523
+    ],
+    [
+     11.329,
+     17.537
+    ],
+    [
+     10.167,
+     17.551
+    ],
+    [
+     10.0,
+     18.605
+    ],
+    [
+     10.0,
+     19.767
+    ],
+    [
+     10.0,
+     20.929
+    ],
+    [
+     10.0,
+     22.092
+    ],
+    [
+     11.025,
+     22.245
+    ],
+    [
+     12.186,
+     22.197
+    ],
+    [
+     13.347,
+     22.148
+    ],
+    [
+     14.509,
+     22.1
+    ],
+    [
+     15.67,
+     22.051
+    ],
+    [
+     16.832,
+     22.002
+    ],
+    [
+     17.993,
+     21.954
+    ],
+    [
+     19.154,
+     21.905
+    ]
+   ],
+   "checks": [
+    {
+     "cam": "photo-side",
+     "line": "lamp_opening_L",
+     "box": [
+      386.5,
+      1059.2,
+      579.9,
+      1252.7
+     ],
+     "note": "side part only (the front is the nose silhouette)"
+    },
+    {
+     "cam": "photo-front",
+     "line": "lamp_opening_L",
+     "box": [
+      2688.0,
+      1124.6,
+      3254.5,
+      1514.0
+     ],
+     "note": "inner part only (the outer end turns away)"
+    },
+    {
+     "cam": "photo-front",
+     "line": "lamp_opening_R",
+     "side": "R"
+    }
+   ],
+   "points": [
+    {
+     "name": "lamp_out_top",
+     "side": "L"
+    },
+    {
+     "name": "lamp_out_bot",
+     "side": "L"
+    },
+    {
+     "name": "lamp_in_top",
+     "side": "L"
+    },
+    {
+     "name": "lamp_in_bot",
+     "side": "L"
+    },
+    {
+     "name": "lamp_seam_top",
+     "side": "L"
+    }
+   ],
+   "quad": [
+    10.0,
+    28.308,
+    17.553,
+    17.331,
+    22.288,
+    21.522,
+    -0.041
+   ],
+   "half": false
+  },
+  "grille": {
+   "sheet": "S3",
+   "type": "inset",
+   "on": [
+    "nose_plan_lo",
+    "nose_plan_hi"
+   ],
+   "closed": false,
+   "src": "photo-front grille_opening back-projected onto the nose plan surface; rounded quad",
+   "cp": [
+    [
+     0.0,
+     20.354
+    ],
+    [
+     0.553,
+     20.336
+    ],
+    [
+     1.107,
+     20.317
+    ],
+    [
+     1.66,
+     20.299
+    ],
+    [
+     2.214,
+     20.281
+    ],
+    [
+     2.767,
+     20.262
+    ],
+    [
+     3.321,
+     20.244
+    ],
+    [
+     3.874,
+     20.226
+    ],
+    [
+     4.428,
+     20.207
+    ],
+    [
+     4.981,
+     20.189
+    ],
+    [
+     5.534,
+     20.171
+    ],
+    [
+     6.088,
+     20.152
+    ],
+    [
+     6.641,
+     20.134
+    ],
+    [
+     7.195,
+     20.116
+    ],
+    [
+     7.748,
+     20.097
+    ],
+    [
+     8.302,
+     20.079
+    ],
+    [
+     8.855,
+     20.061
+    ],
+    [
+     9.353,
+     19.938
+    ],
+    [
+     9.357,
+     19.384
+    ],
+    [
+     9.357,
+     18.831
+    ],
+    [
+     9.357,
+     18.277
+    ],
+    [
+     9.357,
+     17.723
+    ],
+    [
+     9.355,
+     17.17
+    ],
+    [
+     8.859,
+     17.061
+    ],
+    [
+     8.306,
+     17.067
+    ],
+    [
+     7.752,
+     17.072
+    ],
+    [
+     7.198,
+     17.078
+    ],
+    [
+     6.645,
+     17.083
+    ],
+    [
+     6.091,
+     17.089
+    ],
+    [
+     5.537,
+     17.095
+    ],
+    [
+     4.983,
+     17.1
+    ],
+    [
+     4.43,
+     17.106
+    ],
+    [
+     3.876,
+     17.111
+    ],
+    [
+     3.322,
+     17.117
+    ],
+    [
+     2.769,
+     17.122
+    ],
+    [
+     2.215,
+     17.128
+    ],
+    [
+     1.661,
+     17.134
+    ],
+    [
+     1.107,
+     17.139
+    ],
+    [
+     0.554,
+     17.145
+    ],
+    [
+     0.0,
+     17.15
+    ]
+   ],
+   "checks": [
+    {
+     "cam": "photo-front",
+     "line": "grille_opening",
+     "side": "LR"
+    }
+   ],
+   "points": [
+    {
+     "name": "grille_bot_out",
+     "side": "L"
+    }
+   ],
+   "quad": [
+    0.0,
+    9.357,
+    17.15,
+    17.056,
+    20.354,
+    20.044,
+    0.105
+   ],
+   "half": true
+  },
+  "tail_lamp": {
+   "sheet": "S4",
+   "type": "inset",
+   "on": [
+    "tail_plan_lo",
+    "tail_plan_hi"
+   ],
+   "closed": true,
+   "src": "photo-rear-left tail_lamp_L back-projected onto the tail plan surface; rounded quad",
+   "cp": [
+    [
+     23.265,
+     27.581
+    ],
+    [
+     24.292,
+     27.505
+    ],
+    [
+     25.319,
+     27.428
+    ],
+    [
+     26.345,
+     27.351
+    ],
+    [
+     27.372,
+     27.275
+    ],
+    [
+     28.398,
+     27.198
+    ],
+    [
+     29.139,
+     26.804
+    ],
+    [
+     29.139,
+     25.775
+    ],
+    [
+     29.139,
+     24.745
+    ],
+    [
+     29.139,
+     23.716
+    ],
+    [
+     29.139,
+     22.686
+    ],
+    [
+     29.139,
+     21.657
+    ],
+    [
+     29.139,
+     20.628
+    ],
+    [
+     29.13,
+     19.599
+    ],
+    [
+     28.142,
+     19.456
+    ],
+    [
+     27.114,
+     19.395
+    ],
+    [
+     26.086,
+     19.335
+    ],
+    [
+     25.059,
+     19.274
+    ],
+    [
+     24.031,
+     19.213
+    ],
+    [
+     23.003,
+     19.152
+    ],
+    [
+     21.976,
+     19.092
+    ],
+    [
+     20.948,
+     19.031
+    ],
+    [
+     19.92,
+     18.97
+    ],
+    [
+     18.893,
+     18.909
+    ],
+    [
+     17.865,
+     18.849
+    ],
+    [
+     17.391,
+     19.436
+    ],
+    [
+     17.391,
+     20.466
+    ],
+    [
+     17.391,
+     21.495
+    ],
+    [
+     17.391,
+     22.525
+    ],
+    [
+     17.391,
+     23.554
+    ],
+    [
+     17.391,
+     24.584
+    ],
+    [
+     17.391,
+     25.613
+    ],
+    [
+     17.391,
+     26.642
+    ],
+    [
+     17.391,
+     27.672
+    ],
+    [
+     18.132,
+     27.965
+    ],
+    [
+     19.159,
+     27.888
+    ],
+    [
+     20.186,
+     27.811
+    ],
+    [
+     21.212,
+     27.735
+    ],
+    [
+     22.239,
+     27.658
+    ],
+    [
+     23.265,
+     27.581
+    ]
+   ],
+   "checks": [
+    {
+     "cam": "photo-side",
+     "line": "tail_lamp_L",
+     "box": [
+      3094.9,
+      1009.7,
+      3223.3,
+      1234.6
+     ],
+     "note": "side part only (the rear is the tail-corner silhouette)"
+    },
+    {
+     "cam": "photo-rear-left",
+     "line": "tail_lamp_L"
+    }
+   ],
+   "points": [
+    {
+     "name": "tl_out_top",
+     "side": "L"
+    },
+    {
+     "name": "tl_out_bot",
+     "side": "L"
+    },
+    {
+     "name": "tl_in_top",
+     "side": "L"
+    },
+    {
+     "name": "tl_in_bot",
+     "side": "L"
+    }
+   ],
+   "quad": [
+    17.391,
+    29.139,
+    18.821,
+    19.515,
+    28.02,
+    27.143,
+    -0.297
+   ],
+   "half": false
+  },
+  "lid_rear_edge": {
+   "sheet": "S4",
+   "type": "edge",
+   "src": "photo-rear-left boot_lid_rear_edge (low)",
+   "cp": [
+    [
+     71.0,
+     0.0,
+     30.62
+    ],
+    [
+     80.107,
+     -0.523,
+     34.473
+    ],
+    [
+     79.348,
+     -2.424,
+     36.307
+    ],
+    [
+     69.095,
+     -14.22,
+     29.083
+    ]
+   ],
+   "checks": [
+    {
+     "cam": "photo-rear-left",
+     "line": "boot_lid_rear_edge",
+     "side": "LR"
+    }
+   ],
+   "points": [
+    {
+     "name": "lid_rear_corner",
+     "side": "L"
+    }
+   ],
+   "lock": [
+    0
+   ]
+  },
+  "nose_plan_hi": {
+   "sheet": "S3",
+   "type": "plan",
+   "src": "face band top (above the lamp tops): triangulated lamp corners",
+   "cp": [
+    [
+     -72.3,
+     0.0,
+     21.8
+    ],
+    [
+     -73.133,
+     -5.512,
+     21.8
+    ],
+    [
+     -71.272,
+     -11.813,
+     21.8
+    ],
+    [
+     -69.143,
+     -18.67,
+     21.8
+    ],
+    [
+     -67.257,
+     -25.019,
+     21.8
+    ],
+    [
+     -67.031,
+     -25.522,
+     21.8
+    ],
+    [
+     -60.19,
+     -25.485,
+     21.8
+    ]
+   ],
+   "fixed": {
+    "z": 21.8
+   },
+   "lock": [
+    0
+   ],
+   "points": [
+    {
+     "name": "lamp_in_top",
+     "side": "L",
+     "xy": true
+    },
+    {
+     "name": "lamp_seam_top",
+     "side": "L",
+     "xy": true
+    },
+    {
+     "name": "lamp_out_top",
+     "side": "L",
+     "xy": true
+    },
+    {
+     "name": "bonnet_corner",
+     "side": "L",
+     "xy": true
+    }
+   ],
+   "fair": {
+    "plane": "xy"
+   },
+   "band": [
+    "nose_plan_lo",
+    "nose_plan_hi"
+   ],
+   "surf_points": [
+    {
+     "name": "lamp_out_bot",
+     "w": 2.0
+    },
+    {
+     "name": "lamp_in_bot",
+     "w": 2.0
+    },
+    {
+     "name": "lamp_seam_top",
+     "w": 2.0
+    }
+   ]
+  },
+  "nose_plan_lo": {
+   "sheet": "S3",
+   "type": "plan",
+   "src": "face band bottom at the bumper shelf (centre on the nose profile): triangulated lamp bottoms, grille",
+   "cp": [
+    [
+     -72.45,
+     0.0,
+     16.6
+    ],
+    [
+     -73.269,
+     -7.557,
+     16.6
+    ],
+    [
+     -70.873,
+     -15.038,
+     16.6
+    ],
+    [
+     -68.908,
+     -21.601,
+     16.6
+    ],
+    [
+     -67.776,
+     -24.355,
+     16.6
+    ],
+    [
+     -65.478,
+     -25.282,
+     16.6
+    ],
+    [
+     -62.839,
+     -25.865,
+     16.6
+    ]
+   ],
+   "fixed": {
+    "z": 16.6
+   },
+   "lock": [
+    0
+   ],
+   "points": [
+    {
+     "name": "lamp_in_bot",
+     "side": "L",
+     "xy": true
+    },
+    {
+     "name": "lamp_out_bot",
+     "side": "L",
+     "xy": true
+    },
+    {
+     "name": "grille_bot_out",
+     "side": "L",
+     "xy": true
+    }
+   ],
+   "fair": {
+    "plane": "xy"
+   },
+   "band": [
+    "nose_plan_lo",
+    "nose_plan_hi"
+   ],
+   "surf_points": [
+    {
+     "name": "lamp_out_bot",
+     "w": 2.0
+    },
+    {
+     "name": "lamp_in_bot",
+     "w": 2.0
+    },
+    {
+     "name": "lamp_seam_top",
+     "w": 2.0
+    }
+   ]
+  },
+  "tail_plan_hi": {
+   "sheet": "S4",
+   "type": "plan",
+   "src": "tail band top (above the lamp tops): triangulated tail-lamp corners",
+   "cp": [
+    [
+     70.027,
+     0.0,
+     28.2
+    ],
+    [
+     71.338,
+     -6.237,
+     28.2
+    ],
+    [
+     72.427,
+     -12.105,
+     28.2
+    ],
+    [
+     72.644,
+     -17.264,
+     28.2
+    ],
+    [
+     70.566,
+     -21.477,
+     28.2
+    ],
+    [
+     67.514,
+     -25.15,
+     28.2
+    ],
+    [
+     64.237,
+     -28.663,
+     28.2
+    ]
+   ],
+   "fixed": {
+    "z": 28.2
+   },
+   "lock": [],
+   "points": [
+    {
+     "name": "tl_in_top",
+     "side": "L",
+     "xy": true
+    },
+    {
+     "name": "tl_out_top",
+     "side": "L",
+     "xy": true
+    },
+    {
+     "name": "plate_R_top_out",
+     "side": "L",
+     "xy": true
+    }
+   ],
+   "fair": {
+    "plane": "xy"
+   },
+   "surface_only": true,
+   "sil": {
+    "profile": "tail_upper_y0",
+    "z": [
+     19.0,
+     28.0
+    ],
+    "side": "max"
+   },
+   "band": [
+    "tail_plan_lo",
+    "tail_plan_hi"
+   ],
+   "surf_points": [
+    {
+     "name": "tl_out_top",
+     "w": 2.0
+    },
+    {
+     "name": "plate_R_top_out@white",
+     "w": 1.0
+    },
+    {
+     "name": "plate_R_bot_out@white",
+     "w": 1.0
+    },
+    {
+     "name": "plate_R_top_out@silver",
+     "w": 1.0
+    },
+    {
+     "name": "plate_R_bot_out@silver",
+     "w": 1.0
+    }
+   ]
+  },
+  "tail_plan_lo": {
+   "sheet": "S4",
+   "type": "plan",
+   "src": "tail band bottom (below the lamp bottoms): triangulated lamp bottoms, plate",
+   "cp": [
+    [
+     71.219,
+     0.0,
+     18.6
+    ],
+    [
+     71.973,
+     -8.078,
+     18.6
+    ],
+    [
+     72.575,
+     -15.952,
+     18.6
+    ],
+    [
+     72.831,
+     -22.469,
+     18.6
+    ],
+    [
+     70.691,
+     -26.119,
+     18.6
+    ],
+    [
+     67.57,
+     -27.498,
+     18.6
+    ],
+    [
+     64.224,
+     -27.864,
+     18.6
+    ]
+   ],
+   "fixed": {
+    "z": 18.6
+   },
+   "lock": [],
+   "points": [
+    {
+     "name": "tl_in_bot",
+     "side": "L",
+     "xy": true
+    },
+    {
+     "name": "tl_out_bot",
+     "side": "L",
+     "xy": true
+    },
+    {
+     "name": "plate_R_bot_out",
+     "side": "L",
+     "xy": true
+    },
+    {
+     "name": "rb_top_corner",
+     "side": "L",
+     "xy": true
+    }
+   ],
+   "fair": {
+    "plane": "xy"
+   },
+   "surface_only": true,
+   "sil": {
+    "profile": "tail_upper_y0",
+    "z": [
+     19.0,
+     28.0
+    ],
+    "side": "max"
+   },
+   "band": [
+    "tail_plan_lo",
+    "tail_plan_hi"
+   ],
+   "surf_points": [
+    {
+     "name": "tl_out_top",
+     "w": 2.0
+    },
+    {
+     "name": "plate_R_top_out@white",
+     "w": 1.0
+    },
+    {
+     "name": "plate_R_bot_out@white",
+     "w": 1.0
+    },
+    {
+     "name": "plate_R_top_out@silver",
+     "w": 1.0
+    },
+    {
+     "name": "plate_R_bot_out@silver",
+     "w": 1.0
+    }
+   ]
+  },
+  "fb_plan_hi": {
+   "sheet": "S3",
+   "type": "plan",
+   "src": "front bumper shelf edge in plan: nose profile at y 0, side traces, triangulated bumper corner",
+   "cp": [
+    [
+     -74.7,
+     0.0,
+     16.0
+    ],
+    [
+     -73.756,
+     -8.053,
+     16.0
+    ],
+    [
+     -73.052,
+     -15.92,
+     16.0
+    ],
+    [
+     -72.282,
+     -22.068,
+     16.0
+    ],
+    [
+     -69.95,
+     -25.501,
+     16.0
+    ],
+    [
+     -64.964,
+     -26.916,
+     16.0
+    ],
+    [
+     -60.102,
+     -27.821,
+     16.0
+    ]
+   ],
+   "fixed": {
+    "z": 16.0
+   },
+   "lock": [
+    0
+   ],
+   "points": [
+    {
+     "name": "fb_top_corner",
+     "side": "L",
+     "xy": true
+    }
+   ],
+   "fair": {
+    "plane": "xy"
+   },
+   "band": [
+    "fb_plan_lo",
+    "fb_plan_hi"
+   ],
+   "surf_points": [
+    {
+     "name": "fog_out_bot",
+     "w": 2.0
+    }
+   ]
+  },
+  "fb_plan_lo": {
+   "sheet": "S3",
+   "type": "plan",
+   "src": "front bumper lower face in plan",
+   "cp": [
+    [
+     -73.9,
+     0.0,
+     8.0
+    ],
+    [
+     -72.357,
+     -7.407,
+     8.0
+    ],
+    [
+     -71.136,
+     -14.315,
+     8.0
+    ],
+    [
+     -69.646,
+     -20.401,
+     8.0
+    ],
+    [
+     -67.735,
+     -25.191,
+     8.0
+    ],
+    [
+     -65.665,
+     -27.386,
+     8.0
+    ],
+    [
+     -63.837,
+     -26.289,
+     8.0
+    ]
+   ],
+   "fixed": {
+    "z": 8.0
+   },
+   "lock": [
+    0
+   ],
+   "points": [
+    {
+     "name": "fog_out_bot",
+     "side": "L",
+     "xy": true
+    }
+   ],
+   "fair": {
+    "plane": "xy"
+   },
+   "band": [
+    "fb_plan_lo",
+    "fb_plan_hi"
+   ],
+   "surf_points": [
+    {
+     "name": "fog_out_bot",
+     "w": 2.0
+    }
+   ]
+  },
+  "rb_plan_hi": {
+   "sheet": "S4",
+   "type": "plan",
+   "src": "rear bumper shelf edge in plan: tail profile at y 0, side traces, triangulated bumper corner",
+   "cp": [
+    [
+     75.2,
+     0.0,
+     18.0
+    ],
+    [
+     74.003,
+     -8.034,
+     18.0
+    ],
+    [
+     72.95,
+     -15.776,
+     18.0
+    ],
+    [
+     72.202,
+     -21.761,
+     18.0
+    ],
+    [
+     71.697,
+     -25.973,
+     18.0
+    ],
+    [
+     65.263,
+     -26.945,
+     18.0
+    ],
+    [
+     55.126,
+     -29.004,
+     18.0
+    ]
+   ],
+   "fixed": {
+    "z": 18.0
+   },
+   "lock": [
+    0
+   ],
+   "points": [
+    {
+     "name": "rb_top_corner",
+     "side": "L",
+     "xy": true
+    },
+    {
+     "name": "rb_side_end_top",
+     "side": "L",
+     "xy": true
+    }
+   ],
+   "fair": {
+    "plane": "xy"
+   }
+  },
+  "rb_plan_lo": {
+   "sheet": "S4",
+   "type": "plan",
+   "src": "rear bumper lower face in plan",
+   "cp": [
+    [
+     74.3,
+     0.0,
+     9.0
+    ],
+    [
+     73.818,
+     -8.075,
+     9.0
+    ],
+    [
+     73.515,
+     -15.939,
+     9.0
+    ],
+    [
+     73.213,
+     -22.08,
+     9.0
+    ],
+    [
+     70.941,
+     -25.683,
+     9.0
+    ],
+    [
+     65.261,
+     -27.2,
+     9.0
+    ],
+    [
+     58.828,
+     -27.462,
+     9.0
+    ]
+   ],
+   "fixed": {
+    "z": 9.0
+   },
+   "lock": [
+    0
+   ],
+   "points": [],
+   "fair": {
+    "plane": "xy"
+   }
+  },
+  "plate_rear": {
+   "sheet": "S4",
+   "type": "inset",
+   "on": [
+    "tail_plan_lo",
+    "tail_plan_hi"
+   ],
+   "closed": false,
+   "src": "photo-rear-left plate_rear back-projected onto the tail plan surface; rounded quad",
+   "cp": [
+    [
+     0.0,
+     18.193
+    ],
+    [
+     0.808,
+     18.319
+    ],
+    [
+     1.616,
+     18.445
+    ],
+    [
+     2.425,
+     18.571
+    ],
+    [
+     3.233,
+     18.697
+    ],
+    [
+     4.041,
+     18.822
+    ],
+    [
+     4.849,
+     18.948
+    ],
+    [
+     5.658,
+     19.074
+    ],
+    [
+     6.466,
+     19.2
+    ],
+    [
+     7.274,
+     19.326
+    ],
+    [
+     8.082,
+     19.452
+    ],
+    [
+     8.891,
+     19.578
+    ],
+    [
+     9.699,
+     19.704
+    ],
+    [
+     10.507,
+     19.83
+    ],
+    [
+     11.315,
+     19.956
+    ],
+    [
+     12.124,
+     20.081
+    ],
+    [
+     12.932,
+     20.207
+    ],
+    [
+     13.746,
+     20.239
+    ],
+    [
+     14.416,
+     19.813
+    ],
+    [
+     14.619,
+     19.03
+    ],
+    [
+     14.605,
+     18.213
+    ],
+    [
+     14.33,
+     17.452
+    ],
+    [
+     13.713,
+     16.933
+    ],
+    [
+     12.926,
+     16.721
+    ],
+    [
+     12.119,
+     16.592
+    ],
+    [
+     11.311,
+     16.464
+    ],
+    [
+     10.503,
+     16.336
+    ],
+    [
+     9.695,
+     16.208
+    ],
+    [
+     8.887,
+     16.08
+    ],
+    [
+     8.079,
+     15.952
+    ],
+    [
+     7.271,
+     15.824
+    ],
+    [
+     6.463,
+     15.696
+    ],
+    [
+     5.655,
+     15.568
+    ],
+    [
+     4.847,
+     15.44
+    ],
+    [
+     4.04,
+     15.312
+    ],
+    [
+     3.232,
+     15.184
+    ],
+    [
+     2.424,
+     15.056
+    ],
+    [
+     1.616,
+     14.928
+    ],
+    [
+     0.808,
+     14.8
+    ],
+    [
+     0.0,
+     14.672
+    ]
+   ],
+   "checks": [
+    {
+     "cam": "photo-rear-left",
+     "line": "plate_rear",
+     "side": "LR"
+    }
+   ],
+   "points": [],
+   "quad": [
+    0.0,
+    14.627,
+    14.672,
+    16.99,
+    18.193,
+    20.471,
+    2.319
+   ],
+   "half": true
+  }
+ },
+ "log": [
+  {
+   "round": "d1",
+   "tune": [
+    "crown_bonnet",
+    "crown_glass",
+    "crown_deck",
+    "nose_bumper_y0",
+    "nose_upper_y0",
+    "tail_bumper_y0",
+    "tail_upper_y0",
+    "belt",
+    "dlo_top",
+    "sill",
+    "bonnet_front",
+    "bonnet_shut",
+    "arch_front",
+    "arch_rear",
+    "shoulder",
+    "lid_shut",
+    "shut_A",
+    "shut_B",
+    "shut_C",
+    "rubbing_strip"
+   ],
+   "smooth": 0.02
+  },
+  {
+   "round": "d1",
+   "tune": [
+    "nose_plan_hi",
+    "nose_plan_lo",
+    "headlamp",
+    "grille",
+    "fb_plan_hi",
+    "fb_plan_lo",
+    "bumper_front_strip",
+    "bumper_front_top",
+    "tail_plan_hi",
+    "tail_plan_lo",
+    "tail_lamp",
+    "plate_rear",
+    "rb_plan_hi",
+    "rb_plan_lo",
+    "bumper_rear_strip",
+    "bumper_rear_top",
+    "lid_rear_edge"
+   ],
+   "smooth": 0.02
+  },
+  {
+   "round": "d1",
+   "tune": [
+    "nose_plan_hi",
+    "nose_plan_lo",
+    "headlamp",
+    "grille",
+    "fb_plan_hi",
+    "fb_plan_lo",
+    "bumper_front_strip",
+    "bumper_front_top",
+    "tail_plan_hi",
+    "tail_plan_lo",
+    "tail_lamp",
+    "plate_rear",
+    "rb_plan_hi",
+    "rb_plan_lo",
+    "bumper_rear_strip",
+    "bumper_rear_top",
+    "lid_rear_edge"
+   ],
+   "smooth": 0.02
+  }
+ ]
+}

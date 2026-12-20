@@ -1,0 +1,803 @@
+{
+ "round": "d1",
+ "sheets": {
+  "S1": {
+   "n": 24,
+   "limit": 0.5,
+   "mean": 0.13,
+   "max": 0.359,
+   "fails": [],
+   "missing": [],
+   "worst": [
+    "arch_rear@photo-front:arch_RR 0.36 mm",
+    "arch_front@photo-front:arch_FR 0.30 mm",
+    "bonnet_front@photo-front:bonnet_front_edge 0.29 mm"
+   ],
+   "lumps": [],
+   "not_judged": [
+    "lid_shut"
+   ],
+   "passed": false
+  },
+  "S2": {
+   "n": 4,
+   "limit": 0.5,
+   "mean": 0.058,
+   "max": 0.109,
+   "fails": [],
+   "missing": [],
+   "worst": [
+    "shut_C@photo-side:shut_door_RL_rear 0.11 mm",
+    "rubbing_strip@photo-side:rubbing_strip_L 0.07 mm",
+    "shut_B@photo-side:shut_door_RL 0.03 mm"
+   ],
+   "lumps": [],
+   "not_judged": [],
+   "passed": true
+  },
+  "S3": {
+   "n": 19,
+   "limit": 0.4,
+   "mean": 0.505,
+   "max": 1.525,
+   "fails": [
+    "headlamp@photo-side:lamp_opening_L 0.90",
+    "headlamp@photo-front:lamp_opening_L 1.52",
+    "headlamp@photo-front:lamp_opening_R 0.56",
+    "headlamp@3d:lamp_in_bot_L 1.03",
+    "nose_plan_hi@3d:lamp_in_bot_on_band 0.91",
+    "nose_plan_hi@3d:bonnet_corner_L 0.86",
+    "nose_plan_lo@3d:lamp_in_bot_L 1.00"
+   ],
+   "missing": [],
+   "worst": [
+    "headlamp@photo-front:lamp_opening_L 1.52 mm",
+    "headlamp@3d:lamp_in_bot_L 1.03 mm",
+    "nose_plan_lo@3d:lamp_in_bot_L 1.00 mm"
+   ],
+   "lumps": [],
+   "not_judged": [],
+   "passed": false
+  },
+  "S4": {
+   "n": 14,
+   "limit": 0.5,
+   "mean": 0.762,
+   "max": 3.537,
+   "fails": [
+    "bumper_rear_top@photo-side:bumper_rear_top 0.51",
+    "tail_lamp@photo-side:tail_lamp_L 1.82",
+    "tail_lamp@photo-rear-left:tail_lamp_L 0.78",
+    "tail_lamp@3d:tl_out_top_L 0.52",
+    "lid_rear_edge@photo-rear-left:boot_lid_rear_edge 1.40",
+    "tail_plan_hi@3d:plate_R_top_out@silver_on_band 0.52",
+    "tail_plan_hi@3d:plate_R_bot_out@silver_on_band 0.66",
+    "plate_rear@photo-rear-left:plate_rear 3.54"
+   ],
+   "missing": [],
+   "worst": [
+    "plate_rear@photo-rear-left:plate_rear 3.54 mm",
+    "tail_lamp@photo-side:tail_lamp_L 1.82 mm",
+    "lid_rear_edge@photo-rear-left:boot_lid_rear_edge 1.40 mm"
+   ],
+   "lumps": [],
+   "not_judged": [
+    "rb_plan_hi",
+    "rb_plan_lo"
+   ],
+   "passed": false
+  }
+ },
+ "checks": [
+  {
+   "sheet": "S1",
+   "curve": "crown_bonnet",
+   "kind": "line",
+   "cam": "photo-side",
+   "line": "outline",
+   "m2": 0.15416699604276948,
+   "t2m": 0.15416699604276948,
+   "m2t": 0.12947975471305684
+  },
+  {
+   "sheet": "S1",
+   "curve": "crown_glass",
+   "kind": "line",
+   "cam": "photo-side",
+   "line": "roof",
+   "m2": 0.09739559411819926,
+   "t2m": 0.09739559411819926,
+   "m2t": 0.09302272440632256
+  },
+  {
+   "sheet": "S1",
+   "curve": "crown_glass",
+   "kind": "line",
+   "cam": "photo-side",
+   "line": "outline",
+   "m2": 0.13426802818472378,
+   "t2m": 0.13426802818472378,
+   "m2t": 0.11366819263162434
+  },
+  {
+   "sheet": "S1",
+   "curve": "crown_deck",
+   "kind": "line",
+   "cam": "photo-side",
+   "line": "outline",
+   "m2": 0.1411448753556304,
+   "t2m": 0.1411448753556304,
+   "m2t": 0.11848083462676783
+  },
+  {
+   "sheet": "S1",
+   "curve": "nose_bumper_y0",
+   "kind": "line",
+   "cam": "photo-side",
+   "line": "outline",
+   "m2": 0.06300453316261073,
+   "t2m": 0.06153379628218054,
+   "m2t": 0.06300453316261073
+  },
+  {
+   "sheet": "S1",
+   "curve": "nose_upper_y0",
+   "kind": "line",
+   "cam": "photo-side",
+   "line": "outline",
+   "m2": 0.23881292492283135,
+   "t2m": 0.23881292492283135,
+   "m2t": 0.1858146220658377
+  },
+  {
+   "sheet": "S1",
+   "curve": "tail_bumper_y0",
+   "kind": "line",
+   "cam": "photo-side",
+   "line": "outline",
+   "m2": 0.1102294064252506,
+   "t2m": 0.1102294064252506,
+   "m2t": 0.1093422266052583
+  },
+  {
+   "sheet": "S1",
+   "curve": "tail_upper_y0",
+   "kind": "line",
+   "cam": "photo-side",
+   "line": "outline",
+   "m2": 0.11018631949348535,
+   "t2m": 0.1086039407329662,
+   "m2t": 0.11018631949348535
+  },
+  {
+   "sheet": "S1",
+   "curve": "belt",
+   "kind": "line",
+   "cam": "photo-side",
+   "line": "belt_L",
+   "m2": 0.07240609082998371,
+   "t2m": 0.07034149479157695,
+   "m2t": 0.07240609082998371
+  },
+  {
+   "sheet": "S1",
+   "curve": "belt",
+   "kind": "line",
+   "cam": "photo-front",
+   "line": "belt_R",
+   "m2": 0.1819173175418155,
+   "t2m": 0.1819173175418155,
+   "m2t": 0.1331522183532569
+  },
+  {
+   "sheet": "S1",
+   "curve": "belt",
+   "kind": "point",
+   "cam": "3d",
+   "line": "shut_B_belt_L",
+   "m2": 0.015691749960563328
+  },
+  {
+   "sheet": "S1",
+   "curve": "belt",
+   "kind": "point",
+   "cam": "3d",
+   "line": "shut_C_belt_L",
+   "m2": 0.019631306988710406
+  },
+  {
+   "sheet": "S1",
+   "curve": "dlo_top",
+   "kind": "line",
+   "cam": "photo-side",
+   "line": "dlo_L",
+   "m2": 0.09949484365068889,
+   "t2m": 0.09655335066220314,
+   "m2t": 0.09949484365068889
+  },
+  {
+   "sheet": "S1",
+   "curve": "dlo_top",
+   "kind": "line",
+   "cam": "photo-front",
+   "line": "dlo_R",
+   "m2": 0.1578394055270088,
+   "t2m": 0.14127137972127318,
+   "m2t": 0.1578394055270088
+  },
+  {
+   "sheet": "S1",
+   "curve": "shoulder",
+   "kind": "point",
+   "cam": "3d",
+   "line": "tl_out_top_L",
+   "m2": 0.02300436903946397
+  },
+  {
+   "sheet": "S1",
+   "curve": "shoulder",
+   "kind": "point",
+   "cam": "3d",
+   "line": "handle_F_L",
+   "m2": 0.0108955260139183
+  },
+  {
+   "sheet": "S1",
+   "curve": "sill",
+   "kind": "line",
+   "cam": "photo-side",
+   "line": "sill_L",
+   "m2": 0.02250345039197491,
+   "t2m": 0.010621331181878987,
+   "m2t": 0.02250345039197491
+  },
+  {
+   "sheet": "S1",
+   "curve": "bonnet_shut",
+   "kind": "line",
+   "cam": "photo-front",
+   "line": "shut_bonnet_R",
+   "m2": 0.0757473169468156,
+   "t2m": 0.0757473169468156,
+   "m2t": 0.0682312818991887
+  },
+  {
+   "sheet": "S1",
+   "curve": "bonnet_shut",
+   "kind": "point",
+   "cam": "3d",
+   "line": "bonnet_corner_L",
+   "m2": 0.016362671909842218
+  },
+  {
+   "sheet": "S1",
+   "curve": "bonnet_front",
+   "kind": "line",
+   "cam": "photo-front",
+   "line": "bonnet_front_edge",
+   "m2": 0.2884140653580999,
+   "t2m": 0.2884140653580999,
+   "m2t": 0.2785414692801524
+  },
+  {
+   "sheet": "S1",
+   "curve": "arch_front",
+   "kind": "line",
+   "cam": "photo-side",
+   "line": "arch_FL",
+   "m2": 0.20076878662255637,
+   "t2m": 0.20076878662255637,
+   "m2t": 0.1894586877496361
+  },
+  {
+   "sheet": "S1",
+   "curve": "arch_front",
+   "kind": "line",
+   "cam": "photo-front",
+   "line": "arch_FR",
+   "m2": 0.29547066775280106,
+   "t2m": 0.29547066775280106,
+   "m2t": 0.2142110420416795
+  },
+  {
+   "sheet": "S1",
+   "curve": "arch_rear",
+   "kind": "line",
+   "cam": "photo-side",
+   "line": "arch_RL",
+   "m2": 0.22867239296226388,
+   "t2m": 0.22867239296226388,
+   "m2t": 0.2106061639268915
+  },
+  {
+   "sheet": "S1",
+   "curve": "arch_rear",
+   "kind": "line",
+   "cam": "photo-front",
+   "line": "arch_RR",
+   "m2": 0.3585170004643202,
+   "t2m": 0.3585170004643202,
+   "m2t": 0.3230595646128105
+  },
+  {
+   "sheet": "S2",
+   "curve": "shut_A",
+   "kind": "line",
+   "cam": "photo-side",
+   "line": "shut_door_FL",
+   "m2": 0.022105561003580014,
+   "t2m": 0.007143027162835539,
+   "m2t": 0.022105561003580014
+  },
+  {
+   "sheet": "S2",
+   "curve": "shut_B",
+   "kind": "line",
+   "cam": "photo-side",
+   "line": "shut_door_RL",
+   "m2": 0.030594326080330646,
+   "t2m": 0.02717677099813119,
+   "m2t": 0.030594326080330646
+  },
+  {
+   "sheet": "S2",
+   "curve": "shut_C",
+   "kind": "line",
+   "cam": "photo-side",
+   "line": "shut_door_RL_rear",
+   "m2": 0.10854281538042294,
+   "t2m": 0.10854281538042294,
+   "m2t": 0.10842406658106618
+  },
+  {
+   "sheet": "S2",
+   "curve": "rubbing_strip",
+   "kind": "line",
+   "cam": "photo-side",
+   "line": "rubbing_strip_L",
+   "m2": 0.07162753489553775,
+   "t2m": 0.06899429464410303,
+   "m2t": 0.07162753489553775
+  },
+  {
+   "sheet": "S3",
+   "curve": "bumper_front_strip",
+   "kind": "line",
+   "cam": "photo-side",
+   "line": "bumper_front_strip",
+   "m2": 0.21575958387298702,
+   "t2m": 0.21405611413199102,
+   "m2t": 0.21575958387298702
+  },
+  {
+   "sheet": "S3",
+   "curve": "bumper_front_strip",
+   "kind": "line",
+   "cam": "photo-front",
+   "line": "bumper_front_strip",
+   "m2": 0.16683507339292458,
+   "t2m": 0.1600665044915112,
+   "m2t": 0.16683507339292458
+  },
+  {
+   "sheet": "S4",
+   "curve": "bumper_rear_strip",
+   "kind": "line",
+   "cam": "photo-side",
+   "line": "bumper_rear_strip",
+   "m2": 0.09578329483988747,
+   "t2m": 0.09578329483988747,
+   "m2t": 0.09081136788055828
+  },
+  {
+   "sheet": "S3",
+   "curve": "bumper_front_top",
+   "kind": "line",
+   "cam": "photo-side",
+   "line": "bumper_front_top",
+   "m2": 0.2775268984340455,
+   "t2m": 0.2775268984340455,
+   "m2t": 0.27370983956595984
+  },
+  {
+   "sheet": "S4",
+   "curve": "bumper_rear_top",
+   "kind": "line",
+   "cam": "photo-side",
+   "line": "bumper_rear_top",
+   "m2": 0.5135520139229729,
+   "t2m": 0.5135520139229729,
+   "m2t": 0.4581570976510205
+  },
+  {
+   "sheet": "S3",
+   "curve": "headlamp",
+   "kind": "line",
+   "cam": "photo-side",
+   "line": "lamp_opening_L",
+   "m2": 0.8994227055001905,
+   "t2m": 0.888352886688997,
+   "m2t": 0.8994227055001905
+  },
+  {
+   "sheet": "S3",
+   "curve": "headlamp",
+   "kind": "line",
+   "cam": "photo-front",
+   "line": "lamp_opening_L",
+   "m2": 1.5248997337900048,
+   "t2m": 1.5248997337900048,
+   "m2t": 1.429632363403951
+  },
+  {
+   "sheet": "S3",
+   "curve": "headlamp",
+   "kind": "line",
+   "cam": "photo-front",
+   "line": "lamp_opening_R",
+   "m2": 0.5609009226181162,
+   "t2m": 0.30998413995462554,
+   "m2t": 0.5609009226181162
+  },
+  {
+   "sheet": "S3",
+   "curve": "headlamp",
+   "kind": "point",
+   "cam": "3d",
+   "line": "lamp_out_bot_L",
+   "m2": 0.357557463617463
+  },
+  {
+   "sheet": "S3",
+   "curve": "headlamp",
+   "kind": "point",
+   "cam": "3d",
+   "line": "lamp_in_bot_L",
+   "m2": 1.0312336529897588
+  },
+  {
+   "sheet": "S3",
+   "curve": "headlamp",
+   "kind": "point",
+   "cam": "3d",
+   "line": "lamp_seam_top_L",
+   "m2": 0.37080588138128384
+  },
+  {
+   "sheet": "S3",
+   "curve": "grille",
+   "kind": "line",
+   "cam": "photo-front",
+   "line": "grille_opening",
+   "m2": 0.245576962291749,
+   "t2m": 0.24435654134459128,
+   "m2t": 0.245576962291749
+  },
+  {
+   "sheet": "S4",
+   "curve": "tail_lamp",
+   "kind": "line",
+   "cam": "photo-side",
+   "line": "tail_lamp_L",
+   "m2": 1.8203872703989534,
+   "t2m": 1.767112892055854,
+   "m2t": 1.8203872703989534
+  },
+  {
+   "sheet": "S4",
+   "curve": "tail_lamp",
+   "kind": "line",
+   "cam": "photo-rear-left",
+   "line": "tail_lamp_L",
+   "m2": 0.7761156944688399,
+   "t2m": 0.5348182158383417,
+   "m2t": 0.7761156944688399
+  },
+  {
+   "sheet": "S4",
+   "curve": "tail_lamp",
+   "kind": "point",
+   "cam": "3d",
+   "line": "tl_out_top_L",
+   "m2": 0.5158576871743218
+  },
+  {
+   "sheet": "S4",
+   "curve": "lid_rear_edge",
+   "kind": "line",
+   "cam": "photo-rear-left",
+   "line": "boot_lid_rear_edge",
+   "m2": 1.3976923221163258,
+   "t2m": 0.20367350367948503,
+   "m2t": 1.3976923221163258
+  },
+  {
+   "sheet": "S3",
+   "curve": "nose_plan_hi",
+   "kind": "point",
+   "cam": "3d",
+   "line": "lamp_out_bot_on_band",
+   "m2": 0.1471286410174096
+  },
+  {
+   "sheet": "S3",
+   "curve": "nose_plan_hi",
+   "kind": "point",
+   "cam": "3d",
+   "line": "lamp_in_bot_on_band",
+   "m2": 0.911346532877786
+  },
+  {
+   "sheet": "S3",
+   "curve": "nose_plan_hi",
+   "kind": "point",
+   "cam": "3d",
+   "line": "lamp_seam_top_on_band",
+   "m2": 0.37078231748916896
+  },
+  {
+   "sheet": "S3",
+   "curve": "nose_plan_hi",
+   "kind": "point",
+   "cam": "3d",
+   "line": "lamp_seam_top_L",
+   "m2": 0.3594537439637525
+  },
+  {
+   "sheet": "S3",
+   "curve": "nose_plan_hi",
+   "kind": "point",
+   "cam": "3d",
+   "line": "bonnet_corner_L",
+   "m2": 0.8588993863045984
+  },
+  {
+   "sheet": "S3",
+   "curve": "nose_plan_lo",
+   "kind": "point",
+   "cam": "3d",
+   "line": "lamp_in_bot_L",
+   "m2": 1.0036956428016033
+  },
+  {
+   "sheet": "S3",
+   "curve": "nose_plan_lo",
+   "kind": "point",
+   "cam": "3d",
+   "line": "lamp_out_bot_L",
+   "m2": 0.14758671768175943
+  },
+  {
+   "sheet": "S4",
+   "curve": "tail_plan_hi",
+   "kind": "line",
+   "cam": "photo-side",
+   "line": "band_silhouette",
+   "m2": 0.2450026019126511
+  },
+  {
+   "sheet": "S4",
+   "curve": "tail_plan_hi",
+   "kind": "point",
+   "cam": "3d",
+   "line": "tl_out_top_on_band",
+   "m2": 0.3315528074135178
+  },
+  {
+   "sheet": "S4",
+   "curve": "tail_plan_hi",
+   "kind": "point",
+   "cam": "3d",
+   "line": "plate_R_top_out@white_on_band",
+   "m2": 0.12960200086642532
+  },
+  {
+   "sheet": "S4",
+   "curve": "tail_plan_hi",
+   "kind": "point",
+   "cam": "3d",
+   "line": "plate_R_bot_out@white_on_band",
+   "m2": 0.11390961847266723
+  },
+  {
+   "sheet": "S4",
+   "curve": "tail_plan_hi",
+   "kind": "point",
+   "cam": "3d",
+   "line": "plate_R_top_out@silver_on_band",
+   "m2": 0.5215820756578542
+  },
+  {
+   "sheet": "S4",
+   "curve": "tail_plan_hi",
+   "kind": "point",
+   "cam": "3d",
+   "line": "plate_R_bot_out@silver_on_band",
+   "m2": 0.6641477069507925
+  },
+  {
+   "sheet": "S4",
+   "curve": "tail_plan_hi",
+   "kind": "point",
+   "cam": "3d",
+   "line": "tl_out_top_L",
+   "m2": 0.007168213286088462
+  },
+  {
+   "sheet": "S3",
+   "curve": "fb_plan_hi",
+   "kind": "point",
+   "cam": "3d",
+   "line": "fog_out_bot_on_band",
+   "m2": 0.12187346960465792
+  },
+  {
+   "sheet": "S3",
+   "curve": "fb_plan_lo",
+   "kind": "point",
+   "cam": "3d",
+   "line": "fog_out_bot_L",
+   "m2": 0.03190656364928388
+  },
+  {
+   "sheet": "S4",
+   "curve": "plate_rear",
+   "kind": "line",
+   "cam": "photo-rear-left",
+   "line": "plate_rear",
+   "m2": 3.536691349333564,
+   "t2m": 3.536691349333564,
+   "m2t": 2.3313548143003935
+  }
+ ],
+ "fairness": {
+  "crown_bonnet": [
+   0,
+   null
+  ],
+  "crown_glass": [
+   0,
+   null
+  ],
+  "crown_deck": [
+   0,
+   null
+  ],
+  "nose_bumper_y0": [
+   0,
+   null
+  ],
+  "nose_upper_y0": [
+   0,
+   null
+  ],
+  "tail_bumper_y0": [
+   0,
+   null
+  ],
+  "tail_upper_y0": [
+   0,
+   null
+  ],
+  "belt": [
+   0,
+   null
+  ],
+  "dlo_top": [
+   0,
+   null
+  ],
+  "shoulder": [
+   0,
+   null
+  ],
+  "sill": [
+   0,
+   null
+  ],
+  "bonnet_shut": [
+   0,
+   null
+  ],
+  "lid_shut": [
+   0,
+   null
+  ],
+  "bonnet_front": [
+   0,
+   null
+  ],
+  "arch_front": [
+   0,
+   null
+  ],
+  "arch_rear": [
+   0,
+   null
+  ],
+  "shut_A": [
+   0,
+   null
+  ],
+  "shut_B": [
+   0,
+   null
+  ],
+  "shut_C": [
+   0,
+   null
+  ],
+  "rubbing_strip": [
+   0,
+   null
+  ],
+  "bumper_front_strip": [
+   0,
+   null
+  ],
+  "bumper_rear_strip": [
+   0,
+   null
+  ],
+  "bumper_front_top": [
+   0,
+   null
+  ],
+  "bumper_rear_top": [
+   0,
+   null
+  ],
+  "headlamp": [
+   0,
+   null
+  ],
+  "grille": [
+   0,
+   null
+  ],
+  "tail_lamp": [
+   0,
+   null
+  ],
+  "lid_rear_edge": [
+   0,
+   null
+  ],
+  "nose_plan_hi": [
+   0,
+   null
+  ],
+  "nose_plan_lo": [
+   0,
+   null
+  ],
+  "tail_plan_hi": [
+   0,
+   null
+  ],
+  "tail_plan_lo": [
+   0,
+   null
+  ],
+  "fb_plan_hi": [
+   0,
+   null
+  ],
+  "fb_plan_lo": [
+   0,
+   null
+  ],
+  "rb_plan_hi": [
+   0,
+   null
+  ],
+  "rb_plan_lo": [
+   0,
+   null
+  ],
+  "plate_rear": [
+   0,
+   null
+  ]
+ }
+}

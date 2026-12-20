@@ -1,0 +1,177 @@
+{
+ "photo": "white-4.jpg",
+ "photo_path": "photos/white-4.jpg",
+ "width": 4608,
+ "height": 3456,
+ "points": {
+  "wheel_F_L": {
+   "uv": [
+    2093,
+    2266
+   ],
+   "conf": "high"
+  },
+  "wheel_R_L": {
+   "uv": [
+    3548,
+    1887
+   ],
+   "conf": "high"
+  },
+  "bonnet_corner_L": {
+   "uv": [
+    1381,
+    1789
+   ],
+   "conf": "high"
+  },
+  "lamp_seam_top_L": {
+   "uv": [
+    1369,
+    1808
+   ],
+   "conf": "high"
+  },
+  "lamp_out_bot_L": {
+   "uv": [
+    1650,
+    1980
+   ],
+   "conf": "med"
+  },
+  "lamp_in_bot_L": {
+   "uv": [
+    869,
+    1956
+   ],
+   "conf": "med"
+  },
+  "lamp_in_top_R": {
+   "uv": [
+    474,
+    1675
+   ],
+   "conf": "med"
+  },
+  "lamp_in_bot_R": {
+   "uv": [
+    452,
+    1872
+   ],
+   "conf": "med"
+  },
+  "plate_F_top_out_L": {
+   "uv": [
+    681.5,
+    2117
+   ],
+   "conf": "high"
+  },
+  "plate_F_bot_out_L": {
+   "uv": [
+    694,
+    2266
+   ],
+   "conf": "high"
+  },
+  "plate_F_top_out_R": {
+   "uv": [
+    339,
+    2028
+   ],
+   "conf": "high"
+  },
+  "plate_F_bot_out_R": {
+   "uv": [
+    350,
+    2172
+   ],
+   "conf": "med"
+  },
+  "fog_out_bot_L": {
+   "uv": [
+    1283,
+    2450
+   ],
+   "conf": "med"
+  },
+  "grille_bot_out_L": {
+   "uv": [
+    818,
+    1985
+   ],
+   "conf": "med"
+  },
+  "ws_base_L": {
+   "uv": [
+    2488,
+    1397
+   ],
+   "conf": "med"
+  },
+  "ws_top_L": {
+   "uv": [
+    2697,
+    1025
+   ],
+   "conf": "med"
+  },
+  "a_foot_L": {
+   "uv": [
+    2603,
+    1459
+   ],
+   "conf": "med"
+  },
+  "b_top_L": {
+   "uv": [
+    2987,
+    1052
+   ],
+   "conf": "high"
+  },
+  "shut_B_belt_L": {
+   "uv": [
+    3162,
+    1437
+   ],
+   "conf": "high"
+  },
+  "shut_C_belt_L": {
+   "uv": [
+    3497,
+    1399
+   ],
+   "conf": "high"
+  },
+  "dlo_rear_L": {
+   "uv": [
+    3539,
+    1379
+   ],
+   "conf": "high"
+  },
+  "handle_F_L": {
+   "uv": [
+    3123,
+    1591
+   ],
+   "conf": "high"
+  },
+  "handle_R_L": {
+   "uv": [
+    3494,
+    1527
+   ],
+   "conf": "high"
+  },
+  "rb_side_end_top_L": {
+   "uv": [
+    3650,
+    1675
+   ],
+   "conf": "med"
+  }
+ },
+ "notes": "Front-left 3/4 view (car LEFT side + front). Arch tops skipped: both arches carry add-on flares (chrome front, dark rear) hiding the body lip. Car-right headlamp seen only at its inner end (lamp_in_*_R med). Plate is a holder-mounted yellow plate."
+}

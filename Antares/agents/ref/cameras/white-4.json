@@ -1,0 +1,36 @@
+{
+ "view": "white-4",
+ "image": "white-4.jpg",
+ "width": 4608,
+ "height": 3456,
+ "type": "PERSP",
+ "location": [
+  -114.4893,
+  -86.5698,
+  32.1518
+ ],
+ "rotation_quat_wxyz": [
+  0.6712780012466066,
+  0.5736715185638185,
+  -0.3149210407746221,
+  -0.348010879008792
+ ],
+ "lens_mm": 29.1633,
+ "sensor_width_mm": 36.0,
+ "sensor_fit": "HORIZONTAL",
+ "shift_x": -0.094328,
+ "shift_y": 0.028369,
+ "ortho_scale": null,
+ "fit": {
+  "points": 18,
+  "rms_px": 3.7,
+  "rms_mm": 0.135,
+  "max_mm": 0.407,
+  "status": "R20-BUNDLE",
+  "solver": "refs.py",
+  "fixed_cameras": [
+   "photo-front",
+   "photo-side"
+  ]
+ }
+}

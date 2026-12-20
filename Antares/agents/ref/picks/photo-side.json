@@ -1,0 +1,135 @@
+{
+ "photo": "photo-side.png",
+ "photo_path": "photos/photo-side.png",
+ "width": 3500,
+ "height": 1971,
+ "points": {
+  "wheel_F_L": {
+   "uv": [
+    794.0,
+    1365.5
+   ],
+   "conf": "high"
+  },
+  "wheel_R_L": {
+   "uv": [
+    2574.0,
+    1390.0
+   ],
+   "conf": "high"
+  },
+  "arch_F_top_L": {
+   "uv": [
+    804.0,
+    1126.5
+   ],
+   "conf": "high"
+  },
+  "arch_R_top_L": {
+   "uv": [
+    2587.0,
+    1151.0
+   ],
+   "conf": "high"
+  },
+  "lamp_out_top_L": {
+   "uv": [
+    476.0,
+    1117.0
+   ],
+   "conf": "med"
+  },
+  "lamp_out_bot_L": {
+   "uv": [
+    487.0,
+    1180.0
+   ],
+   "conf": "med"
+  },
+  "bonnet_corner_L": {
+   "uv": [
+    423.0,
+    1091.0
+   ],
+   "conf": "med"
+  },
+  "a_foot_L": {
+   "uv": [
+    1219.0,
+    986.0
+   ],
+   "conf": "high"
+  },
+  "b_top_L": {
+   "uv": [
+    1873.5,
+    723.0
+   ],
+   "conf": "high"
+  },
+  "shut_B_belt_L": {
+   "uv": [
+    1876.0,
+    992.0
+   ],
+   "conf": "high"
+  },
+  "dlo_rear_L": {
+   "uv": [
+    2638.0,
+    947.5
+   ],
+   "conf": "med"
+  },
+  "shut_C_belt_L": {
+   "uv": [
+    2513.5,
+    976.0
+   ],
+   "conf": "high"
+  },
+  "handle_F_L": {
+   "uv": [
+    1744.5,
+    1070.5
+   ],
+   "conf": "high"
+  },
+  "handle_R_L": {
+   "uv": [
+    2404.0,
+    1060.0
+   ],
+   "conf": "high"
+  },
+  "tl_out_top_L": {
+   "uv": [
+    3150.0,
+    1050.0
+   ],
+   "conf": "med"
+  },
+  "tl_out_bot_L": {
+   "uv": [
+    3129.0,
+    1194.0
+   ],
+   "conf": "med"
+  },
+  "rb_side_end_top_L": {
+   "uv": [
+    2759.0,
+    1236.0
+   ],
+   "conf": "med"
+  },
+  "rs_base_L": {
+   "uv": [
+    2776.0,
+    921.0
+   ],
+   "conf": "med"
+  }
+ },
+ "notes": "Car left side. Window-opening corners (a_foot, b_top) = intersection of the opening's edge lines (glass/seal edge). dlo_rear = rearmost point of the rounded tip of the quarter-window opening (med). Rounded lamp corners (lamp_out_top/bot) = 45-degree tangent point of the indicator glass outline. Tail lamp corners = outer edge of the lamp bezel. rb_side_end_top = front end of the bumper top-edge highlight at the arch. Wheel centres = centre of the centre cap."
+}

@@ -1,0 +1,226 @@
+{
+ "photo": "silver-front-left.jpg",
+ "photo_path": "photos/silver-front-left.jpg",
+ "width": 5218,
+ "height": 2880,
+ "points": {
+  "wheel_F_L": {
+   "uv": [
+    2107,
+    2135
+   ],
+   "conf": "high"
+  },
+  "arch_F_top_L": {
+   "uv": [
+    2165,
+    1621
+   ],
+   "conf": "med"
+  },
+  "a_foot_L": {
+   "uv": [
+    2660,
+    1205
+   ],
+   "conf": "med"
+  },
+  "ws_base_L": {
+   "uv": [
+    2547,
+    1143
+   ],
+   "conf": "med"
+  },
+  "ws_top_L": {
+   "uv": [
+    2924,
+    607
+   ],
+   "conf": "med"
+  },
+  "b_top_L": {
+   "uv": [
+    3394,
+    581
+   ],
+   "conf": "med"
+  },
+  "shut_B_belt_L": {
+   "uv": [
+    3608,
+    1086
+   ],
+   "conf": "high"
+  },
+  "shut_C_belt_L": {
+   "uv": [
+    4333,
+    951
+   ],
+   "conf": "high"
+  },
+  "dlo_rear_L": {
+   "uv": [
+    4448,
+    894
+   ],
+   "conf": "med"
+  },
+  "handle_F_L": {
+   "uv": [
+    3497,
+    1269
+   ],
+   "conf": "high"
+  },
+  "handle_R_L": {
+   "uv": [
+    4284,
+    1125
+   ],
+   "conf": "high"
+  },
+  "wheel_R_L": {
+   "uv": [
+    4463,
+    1645
+   ],
+   "conf": "med"
+  },
+  "arch_R_top_L": {
+   "uv": [
+    4502,
+    1252
+   ],
+   "conf": "med"
+  },
+  "tl_out_top_L": {
+   "uv": [
+    5004,
+    966
+   ],
+   "conf": "med"
+  },
+  "tl_out_bot_L": {
+   "uv": [
+    5004,
+    1197
+   ],
+   "conf": "med"
+  },
+  "rb_side_end_top_L": {
+   "uv": [
+    4643,
+    1330
+   ],
+   "conf": "med"
+  },
+  "lamp_in_top_L": {
+   "uv": [
+    836,
+    1631
+   ],
+   "conf": "med"
+  },
+  "lamp_in_bot_L": {
+   "uv": [
+    770,
+    1780
+   ],
+   "conf": "high"
+  },
+  "lamp_seam_top_L": {
+   "uv": [
+    1251,
+    1648
+   ],
+   "conf": "high"
+  },
+  "bonnet_corner_L": {
+   "uv": [
+    1255,
+    1634
+   ],
+   "conf": "high"
+  },
+  "lamp_out_top_L": {
+   "uv": [
+    1490,
+    1641
+   ],
+   "conf": "med"
+  },
+  "lamp_out_bot_L": {
+   "uv": [
+    1452,
+    1830
+   ],
+   "conf": "high"
+  },
+  "grille_bot_out_L": {
+   "uv": [
+    741,
+    1791
+   ],
+   "conf": "med"
+  },
+  "fog_out_bot_L": {
+   "uv": [
+    1193,
+    2245
+   ],
+   "conf": "med"
+  },
+  "plate_F_top_out_L": {
+   "uv": [
+    672,
+    1931
+   ],
+   "conf": "med"
+  },
+  "plate_F_bot_out_L": {
+   "uv": [
+    680,
+    2108
+   ],
+   "conf": "med"
+  },
+  "plate_F_top_out_R": {
+   "uv": [
+    291,
+    1848
+   ],
+   "conf": "med"
+  },
+  "plate_F_bot_out_R": {
+   "uv": [
+    310,
+    2004
+   ],
+   "conf": "med"
+  },
+  "lamp_in_top_R": {
+   "uv": [
+    434,
+    1519
+   ],
+   "conf": "med"
+  },
+  "lamp_in_bot_R": {
+   "uv": [
+    408,
+    1700
+   ],
+   "conf": "med"
+  },
+  "bonnet_corner_R": {
+   "uv": [
+    304,
+    1471
+   ],
+   "conf": "med"
+  }
+ },
+ "notes": "Front-left three-quarter; nose to image left = car LEFT side (car right = image-left end of the front). Lamp corners on the outer edge of the black lamp seal; lamp_in_top_L/R are rounded corners - picked the 45-degree point of the curve. Front plate corners = outer edge of the chrome plate HOLDER (not the white plate). bonnet_corner_R = where the bonnet front-edge gap ends at the far wing (silhouette, med). Skipped: grille_bot_out_R (grille end hidden by headlamp glare), lamp_seam_top_R, lamp_out_*_R, rb_top_corner_L (bumper corner is a soft silhouette), lid corners, rs_*, fb_top_corner (smooth wrap, no defined corner)."
+}

@@ -1,0 +1,121 @@
+{
+ "photo": "white-5.jpg",
+ "photo_path": "photos/white-5.jpg",
+ "width": 4608,
+ "height": 3456,
+ "points": {
+  "tl_out_top_L": {
+   "uv": [
+    905,
+    1320
+   ],
+   "conf": "med"
+  },
+  "tl_out_bot_L": {
+   "uv": [
+    899,
+    2260
+   ],
+   "conf": "high"
+  },
+  "tl_in_top_L": {
+   "uv": [
+    2084,
+    1204
+   ],
+   "conf": "med"
+  },
+  "tl_in_bot_L": {
+   "uv": [
+    2124,
+    2142
+   ],
+   "conf": "med"
+  },
+  "lid_rear_corner_L": {
+   "uv": [
+    1745,
+    1230
+   ],
+   "conf": "med"
+  },
+  "lid_front_corner_L": {
+   "uv": [
+    1603,
+    698
+   ],
+   "conf": "med"
+  },
+  "rs_top_L": {
+   "uv": [
+    592,
+    145
+   ],
+   "conf": "med"
+  },
+  "rs_base_L": {
+   "uv": [
+    672,
+    720
+   ],
+   "conf": "med"
+  },
+  "rs_base_R": {
+   "uv": [
+    2790,
+    597
+   ],
+   "conf": "med"
+  },
+  "rs_top_R": {
+   "uv": [
+    2233,
+    292
+   ],
+   "conf": "med"
+  },
+  "plate_R_top_out_L": {
+   "uv": [
+    2986,
+    1362
+   ],
+   "conf": "high"
+  },
+  "plate_R_bot_out_L": {
+   "uv": [
+    2988,
+    1662
+   ],
+   "conf": "high"
+  },
+  "plate_R_top_out_R": {
+   "uv": [
+    3838,
+    1208
+   ],
+   "conf": "high"
+  },
+  "plate_R_bot_out_R": {
+   "uv": [
+    3831,
+    1446
+   ],
+   "conf": "high"
+  },
+  "rb_top_corner_L": {
+   "uv": [
+    898,
+    2402
+   ],
+   "conf": "med"
+  },
+  "rb_side_end_top_L": {
+   "uv": [
+    235,
+    2050
+   ],
+   "conf": "med"
+  }
+ },
+ "notes": "Close rear-left view. tl_in_* taken at the seam between the left lamp unit and the dark centre reflector panel (not at the plate recess). Plate corners = plate itself (holder bar below excluded). rs_top_R at the trim-strip joint (corner rounded, med). lid_front_corner_L = where the lid side gap turns inboard, ~55 px below the screen base. Car-right side beyond the plate is occluded/foreshortened: skipped. Quarter-window rear corner rounded: skipped."
+}

@@ -1,0 +1,163 @@
+{
+ "photo": "green-side.jpg",
+ "photo_path": "photos/green-side.jpg",
+ "width": 4288,
+ "height": 2848,
+ "points": {
+  "wheel_F_L": {
+   "uv": [
+    1778,
+    2131
+   ],
+   "conf": "high"
+  },
+  "wheel_R_L": {
+   "uv": [
+    3518,
+    1667
+   ],
+   "conf": "high"
+  },
+  "handle_F_L": {
+   "uv": [
+    2809,
+    1456
+   ],
+   "conf": "high"
+  },
+  "handle_R_L": {
+   "uv": [
+    3365,
+    1336
+   ],
+   "conf": "high"
+  },
+  "b_top_L": {
+   "uv": [
+    2745,
+    973
+   ],
+   "conf": "med"
+  },
+  "shut_B_belt_L": {
+   "uv": [
+    2893,
+    1309
+   ],
+   "conf": "med"
+  },
+  "shut_C_belt_L": {
+   "uv": [
+    3398,
+    1211
+   ],
+   "conf": "med"
+  },
+  "dlo_rear_L": {
+   "uv": [
+    3468,
+    1186
+   ],
+   "conf": "med"
+  },
+  "lamp_seam_top_L": {
+   "uv": [
+    1059,
+    1806
+   ],
+   "conf": "med"
+  },
+  "bonnet_corner_L": {
+   "uv": [
+    1077,
+    1795
+   ],
+   "conf": "med"
+  },
+  "lamp_out_bot_L": {
+   "uv": [
+    1250,
+    1936
+   ],
+   "conf": "med"
+  },
+  "lamp_in_bot_L": {
+   "uv": [
+    800,
+    1955
+   ],
+   "conf": "med"
+  },
+  "plate_F_top_out_L": {
+   "uv": [
+    673,
+    2073
+   ],
+   "conf": "high"
+  },
+  "plate_F_bot_out_L": {
+   "uv": [
+    680,
+    2182
+   ],
+   "conf": "high"
+  },
+  "plate_F_top_out_R": {
+   "uv": [
+    490,
+    2031
+   ],
+   "conf": "high"
+  },
+  "plate_F_bot_out_R": {
+   "uv": [
+    500,
+    2133
+   ],
+   "conf": "med"
+  },
+  "tl_out_top_L": {
+   "uv": [
+    3854,
+    1221
+   ],
+   "conf": "med"
+  },
+  "tl_out_bot_L": {
+   "uv": [
+    3879,
+    1391
+   ],
+   "conf": "med"
+  },
+  "lid_rear_corner_L": {
+   "uv": [
+    3843,
+    1210
+   ],
+   "conf": "med"
+  },
+  "rb_side_end_top_L": {
+   "uv": [
+    3647,
+    1474
+   ],
+   "conf": "med"
+  },
+  "rb_top_corner_L": {
+   "uv": [
+    3923,
+    1423
+   ],
+   "conf": "med"
+  },
+  "ws_base_R": {
+   "uv": [
+    1431,
+    1396
+   ],
+   "conf": "med"
+  }
+ },
+ "notes": "Side view, nose to image left: car LEFT side. Wheel picks at hub-cap centre. A second car is parked behind at image right (x>3800); ignored. Tail lamp seen near edge-on; tl_out_* on its outer side edge. Lamp outer-bottom corner is rounded (med). a_foot, ws_top, rs_*, arch tops not picked (time). ws_base_R is the FAR (car right) windscreen base corner at image left; near ws_base_L omitted (mirror/A-pillar trim make it ambiguous)."
+}

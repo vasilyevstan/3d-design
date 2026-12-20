@@ -1,0 +1,107 @@
+{
+ "photo": "photo-front.png",
+ "photo_path": "photos/photo-front.png",
+ "width": 3410,
+ "height": 2274,
+ "points": {
+  "lamp_seam_top_R": {
+   "uv": [
+    1812.0,
+    1307.0
+   ],
+   "conf": "high"
+  },
+  "wheel_F_R": {
+   "uv": [
+    1362.5,
+    1655.5
+   ],
+   "conf": "high"
+  },
+  "wheel_R_R": {
+   "uv": [
+    381.0,
+    1266.0
+   ],
+   "conf": "med"
+  },
+  "plate_F_top_out_R": {
+   "uv": [
+    2397.5,
+    1541.0
+   ],
+   "conf": "high"
+  },
+  "plate_F_bot_out_R": {
+   "uv": [
+    2397.5,
+    1669.0
+   ],
+   "conf": "high"
+  },
+  "plate_F_top_out_L": {
+   "uv": [
+    2879.5,
+    1463.5
+   ],
+   "conf": "high"
+  },
+  "plate_F_bot_out_L": {
+   "uv": [
+    2879.5,
+    1589.0
+   ],
+   "conf": "high"
+  },
+  "fog_out_bot_R": {
+   "uv": [
+    1884.0,
+    1801.0
+   ],
+   "conf": "med"
+  },
+  "fog_out_bot_L": {
+   "uv": [
+    3108.0,
+    1587.0
+   ],
+   "conf": "med"
+  },
+  "lamp_out_top_R": {
+   "uv": [
+    1663.0,
+    1332.0
+   ],
+   "conf": "med"
+  },
+  "lamp_out_bot_R": {
+   "uv": [
+    1637.0,
+    1451.0
+   ],
+   "conf": "med"
+  },
+  "lamp_in_bot_R": {
+   "uv": [
+    2277.0,
+    1432.0
+   ],
+   "conf": "med"
+  },
+  "lamp_in_bot_L": {
+   "uv": [
+    2854.0,
+    1345.0
+   ],
+   "conf": "med"
+  },
+  "lamp_seam_top_L": {
+   "uv": [
+    3087.0,
+    1137.0
+   ],
+   "conf": "med"
+  }
+ },
+ "notes": "Front-right three-quarter view (car right on image left). Rounded indicator corners (lamp_out_*_R) = 45-degree tangent points (med). lamp_in_bot = bottom inner corner of the headlamp glass outline (rounded, med); lamp_in_top skipped (no defined corner). Plate corners = white plate outline (no separate holder visible). fog_out_bot = outer bottom corner of the lens including its smooth end band (med). wheel_R_R hub partly hidden (med). Greenhouse points (B/C pillars, windscreen corners, A-foot behind mirror) skipped: reflections and occlusion make them ambiguous."
+}

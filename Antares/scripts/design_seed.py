@@ -1,0 +1,223 @@
+"""Seed for design.json (round 20, design round d0): cubic B-splines through the round-19 station polylines
+(stations.json), typed, with their checks. Run once through `design.py seed`; later rounds edit design.json."""
+import json, os
+import numpy as np
+
+ANT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+REF = os.path.join(ANT, 'agents', 'ref')
+
+
+def seed():
+    from design import fit_spline, cameras, project
+    S = json.load(open(os.path.join(REF, 'stations.json'))); PL = {k: np.asarray(v['pts'], float) for k, v in S['polylines'].items()}
+    side = cameras()['photo-side']
+
+    def box(xs, zs, y=0.0):
+        P = np.array([[x, y, z] for x in xs for z in zs]); uv = project(side, P)[0]
+        return [round(float(v), 1) for v in (*uv.min(0), *uv.max(0))]
+
+    def cut(P, x0, x1): return P[(P[:, 0] >= x0 - 1e-6) & (P[:, 0] <= x1 + 1e-6)]
+    C = {}
+
+    def add(name, sheet, typ, pts, n, src, checks=(), points=(), fixed=None, **kw):
+        C[name] = dict(sheet=sheet, type=typ, src=src, cp=fit_spline(pts, n, fixed).tolist(), checks=list(checks),
+                       points=[dict(name=p, side='L') if isinstance(p, str) else p for p in points], **({'fixed': fixed} if fixed else {}), **{('with' if k == 'with_' else k): v for k, v in kw.items()})
+    cr = PL['crown_y0']
+    # ---------------- S1 body curves
+    add('crown_bonnet', 'S1', 'profile', cut(cr, -71.69, -32.55), 7, 'photo-side outline top at y 0 (owner car)', fixed={'y': 0.0}, lock=[0, 6],
+        checks=[dict(cam='photo-side', line='outline', box=box([-70.5, -34.0], [21.6, 33.0]))])
+    add('crown_glass', 'S1', 'profile', cut(cr, -32.55, 48.37), 9, 'photo-side roof and outline at y 0', fixed={'y': 0.0}, lock=[0, 8],
+        checks=[dict(cam='photo-side', line='roof'), dict(cam='photo-side', line='outline', box=box([-31.0, 47.0], [31.5, 46.0]))])
+    add('crown_deck', 'S1', 'profile', cut(cr, 48.37, 71.32), 5, 'photo-side outline top at y 0', fixed={'y': 0.0}, lock=[0, 4],
+        checks=[dict(cam='photo-side', line='outline', box=box([49.5, 70.5], [29.0, 34.0]))])
+    nz = PL['nose_face_y0']; tz = PL['tail_face_y0']
+    nb = nz[(nz[:, 2] >= 7.5) & (nz[:, 2] <= 16.1)]; nu = np.r_[nz[(nz[:, 2] >= 16.5) & (nz[:, 2] <= 19.6)], [[-71.69, 0.0, 20.25]]]
+    tb = tz[(tz[:, 2] <= 17.1)]; tu = np.r_[tz[(tz[:, 2] >= 18.5)], [[72.1, 0.0, 28.0], [71.32, 0.0, 30.45]]]
+    add('nose_bumper_y0', 'S1', 'profile', nb, 7, 'photo-side outline: front bumper face at y 0 (chin to shelf edge)', fixed={'y': 0.0},
+        checks=[dict(cam='photo-side', line='outline', box=box([-76.0, -72.4], [7.8, 16.0]))], fair={'sign': -1})
+    add('nose_upper_y0', 'S1', 'profile', nu, 5, 'photo-side outline: grille face at y 0 (shelf to bonnet front edge)', fixed={'y': 0.0}, lock=[4],
+        checks=[dict(cam='photo-side', line='outline', box=box([-73.0, -71.4], [16.7, 20.2]))], fair={'sign': -1})
+    add('tail_bumper_y0', 'S1', 'profile', tb, 7, 'photo-side outline: rear bumper face at y 0 (bottom to shelf edge)', fixed={'y': 0.0},
+        checks=[dict(cam='photo-side', line='outline', box=box([69.5, 76.0], [8.0, 17.0]))], fair={'sign': 1})
+    add('tail_upper_y0', 'S1', 'profile', tu, 6, 'photo-side outline: tail panel and lid lip at y 0 (shelf to deck end)', fixed={'y': 0.0}, lock=[5],
+        checks=[dict(cam='photo-side', line='outline', box=box([71.0, 73.3], [18.8, 30.0]))], fair={'sign': 1})
+    add('belt', 'S1', 'crease', PL['belt'], 8, 'z photo-side belt_L; y photo-front belt_R and triangulated points',
+        checks=[dict(cam='photo-side', line='belt_L'), dict(cam='photo-front', line='belt_R', side='R')],
+        points=[dict(name='shut_B_belt', side='L', axes='y'), dict(name='shut_C_belt', side='L', axes='y'), 'dlo_rear'])   # shut ends are on the door-top crease under the belt moulding (0.5 lower): y only
+    d = PL['dlo']; i0 = int(np.argmax(d[:, 0]))
+    add('dlo_top', 'S1', 'edge', d[i0:], 10, 'photo-side dlo_L (closed with the belt); photo-front dlo_R', with_=['belt'], checks=[
+        dict(cam='photo-side', line='dlo_L', union=True), dict(cam='photo-front', line='dlo_R', side='R')],
+        points=['b_top', 'dlo_rear'])     # a_foot is the glass corner behind the mirror base, inboard of the frame: not on this line
+    add('shoulder', 'S1', 'radius', PL['shoulder_crease'], 7, 'widest line of the side (soft shoulder, not a crease); y from the triangulated handles',
+        points=['lamp_out_top', 'tl_out_top', dict(name='handle_F', side='L', w=1.0, axes='y'), dict(name='handle_R', side='L', w=1.0, axes='y')])
+    sb = np.array([[st['x'], -st['hb'].get('max_body', {'v': 26.6})['v'] + 0.6, st['z']['sill_bottom']['v']] for st in S['stations']
+                   if 'sill_bottom' in st['z'] and -38.5 <= st['x'] <= 28.5])
+    add('sill', 'S1', 'edge', sb, 6, 'photo-side sill_L (lower body edge between the arches)', checks=[dict(cam='photo-side', line='sill_L')])
+    add('bonnet_shut', 'S1', 'shut', PL['bonnet_edge'], 6, 'photo-front shut_bonnet_R', checks=[dict(cam='photo-front', line='shut_bonnet_R', side='R')],
+        points=['bonnet_corner'])
+    add('lid_shut', 'S1', 'shut', PL['boot_deck_edge'], 5, 'side ridge; triangulated lid corners', points=['lid_front_corner', 'lid_rear_corner'])
+    bf = PL['bonnet_front_edge_3d']; bf = bf[bf[:, 1] <= 0][::-1]
+    add('bonnet_front', 'S1', 'edge', bf, 6, 'photo-front bonnet_front_edge (both halves)', checks=[dict(cam='photo-front', line='bonnet_front_edge', side='LR')])
+    for nm, pl, ln, pt in (('arch_front', 'arch_front', 'FL', 'arch_F_top'), ('arch_rear', 'arch_rear', 'RL', 'arch_R_top')):
+        add(nm, 'S1', 'hole', PL[pl], 7, f'photo-side arch_{ln}; photo-front arch_{ln[0]}R', checks=[
+            dict(cam='photo-side', line=f'arch_{ln}'), dict(cam='photo-front', line=f'arch_{ln[0]}R', side='R')], points=[pt])
+        C[nm]['plane_y'] = True
+    for x, sec in ([] if True else S['sections'].items()):      # sections are generated from the rails (design.section_at)
+        s = np.asarray(sec, float); P = np.c_[np.full(len(s), float(x)), -s[:, 0], s[:, 1]]
+        P = P[np.r_[True, np.linalg.norm(np.diff(P, axis=0), axis=1) > 1e-6]]
+        add(f'section_{x}', 'S1', 'section', P, min(8, max(4, len(P))), 'stations.json section (chords; to re-design)', fixed={'x': float(x)})
+    # ---------------- S2 typed layout
+    for nm, pl, ln in (('shut_A', 'shut_door_front', 'shut_door_FL'), ('shut_B', 'shut_door_rear', 'shut_door_RL'),
+                       ('shut_C', 'shut_door_rear_rear', 'shut_door_RL_rear')):
+        add(nm, 'S2', 'shut', PL[pl], 4, f'photo-side {ln}', checks=[dict(cam='photo-side', line=ln)])
+    add('rubbing_strip', 'S2', 'proud', PL['rubbing_strip'], 5, 'photo-side rubbing_strip_L', checks=[dict(cam='photo-side', line='rubbing_strip_L')])
+    for nm, pl, ln in (('bumper_front_strip', 'bumper_front_strip', 'bumper_front_strip'), ('bumper_rear_strip', 'bumper_rear_strip', 'bumper_rear_strip'),
+                       ('bumper_front_top', 'bumper_front_top', 'bumper_front_top'), ('bumper_rear_top', 'bumper_rear_top', 'bumper_rear_top')):
+        add(nm, 'S2', 'proud' if 'strip' in nm else 'step', PL[pl], 4, f'photo-side {ln} (side part only)', checks=[dict(cam='photo-side', line=ln)])
+    # ---------------- S3 face, S4 tail (closed outlines: first point repeated)
+    lo = PL['lamp_opening']
+    add('headlamp', 'S3', 'inset', lo, 9, 'photo-side lamp_opening_L; photo-front lamp_opening_L/R', closed=True, checks=[
+        dict(cam='photo-side', line='lamp_opening_L'), dict(cam='photo-front', line='lamp_opening_L'), dict(cam='photo-front', line='lamp_opening_R', side='R')],
+        points=['lamp_out_top', 'lamp_out_bot', 'lamp_in_top', 'lamp_in_bot', 'lamp_seam_top'])
+    g = PL['grille_opening_3d']; g = np.r_[g, g[:1]]
+    add('grille', 'S3', 'inset', g, 9, 'photo-front grille_opening', closed=True, checks=[dict(cam='photo-front', line='grille_opening', side='LR')],
+        points=['grille_bot_out'])
+    tl = PL['tail_lamp']
+    add('tail_lamp', 'S4', 'inset', tl, 8, 'photo-side tail_lamp_L; photo-rear-left tail_lamp_L', closed=True, checks=[
+        dict(cam='photo-side', line='tail_lamp_L'), dict(cam='photo-rear-left', line='tail_lamp_L')],
+        points=['tl_out_top', 'tl_out_bot', 'tl_in_top', 'tl_in_bot'])
+    lr = PL['boot_lid_rear_edge_3d']; lr = lr[lr[:, 1] <= 0.5][::-1]
+    if len(lr) >= 2:
+        add('lid_rear_edge', 'S4', 'edge', lr, 4, 'photo-rear-left boot_lid_rear_edge (low)', checks=[
+            dict(cam='photo-rear-left', line='boot_lid_rear_edge', side='LR')], points=['lid_rear_corner'], lock=[0])
+        C['lid_rear_edge']['cp'][0] = C['crown_deck']['cp'][-1]
+    C['dlo_top']['fair'] = {'except': [[0.0, 0.06], [0.95, 1.0]], 'note': 'rear tip and A-foot corners'}
+    D = dict(curves=C); seed_face_tail(D)
+    return dict(_doc='Round 20 design curves (final mm; x -75 nose .. +75 tail, y + car right, z up). Left side (y <= 0) '
+                     'or centreline; mirror for the right. cp = clamped cubic B-spline control points; type = crease | shut | '
+                     'step | inset | proud | edge | profile | hole | section; checks = traced photo lines (agents/ref/lines), '
+                     'points = triangulated landmarks (points-solved.json). Seeded from stations.json (round d0); every '
+                     'later change is a design round logged in REVIEW.md.',
+                fixed=dict(L=150.0, W=55.64, H=45.18, WB=87.29, track_front=46.70, track_rear=47.42), curves=C)
+
+
+def backproject_onto(D, cam, uv, lo, hi, side, s_max=40.0, zr=(4.0, 32.0)):
+    """Trace pixels -> (s, z) on the surface blended between plan curves lo and hi (nearest projected grid point)."""
+    from design import plan_at, project, cameras, CURVES
+    from scipy.spatial import cKDTree
+    CURVES.update(D['curves']); c = cameras()[cam]
+    S, Z = np.meshgrid(np.linspace(0, s_max, 801), np.linspace(zr[0], zr[1], 561)); S, Z = S.ravel(), Z.ravel()
+    zl, zh = D['curves'][lo]['cp'][0][2], D['curves'][hi]['cp'][0][2]; w = ((Z - zl) / (zh - zl))[:, None]
+    P = plan_at(lo, S) * (1 - w) + plan_at(hi, S) * w; P[:, 2] = Z
+    if side == 'R': P = P * [1, -1, 1]
+    q, d = project(c, P); keep = d > 0
+    # keep only the grid points facing the camera (nearest along each pixel): drop points hidden behind nearer ones
+    t = cKDTree(q[keep]); dist, i = t.query(np.asarray(uv, float))
+    sz = np.c_[S[keep][i], Z[keep][i]]; return sz, dist
+
+
+def fit2(sz, n, closed=False):
+    from design import fit_spline
+    P = np.c_[sz, np.zeros(len(sz))]
+    if closed: P = np.r_[P, P[:1]]
+    return fit_spline(P, n)[:, :2]
+
+
+def seed_face_tail(D):
+    """Plan curves from the landmark guesses; elevation outlines back-projected from the round-19 traces."""
+    F = json.load(open(os.path.join(REF, 'points.json')))['features']; C = D['curves']
+    def plan(name, sheet, pts, z, src, points):
+        P = np.c_[np.asarray(pts, float), np.full(len(pts), z)]
+        C[name] = dict(sheet=sheet, type='plan', src=src, cp=np.round(P, 3).tolist(), fixed={'z': z}, lock=[0],
+                       points=[dict(name=p, side='L', xy=True) for p in points], fair={'plane': 'xy'})
+    plan('nose_plan_hi', 'S3', [[-72.3, 0.0], [-72.2, -6.0], [-71.7, -13.0], [-70.2, -19.5], [-67.6, -23.8], [-64.0, -26.0], [-59.0, -27.0]],
+         21.8, 'face band top (above the lamp tops): triangulated lamp corners', ['lamp_in_top', 'lamp_seam_top', 'lamp_out_top', 'bonnet_corner'])
+    plan('nose_plan_lo', 'S3', [[-72.45, 0.0], [-72.35, -7.0], [-71.7, -15.0], [-70.3, -21.5], [-67.8, -25.0], [-64.3, -26.6], [-59.0, -27.3]],
+         16.6, 'face band bottom at the bumper shelf (centre on the nose profile): triangulated lamp bottoms, grille', ['lamp_in_bot', 'lamp_out_bot', 'grille_bot_out'])
+    plan('tail_plan_hi', 'S4', [[72.6, 0.0], [72.6, -8.0], [72.4, -16.0], [71.8, -22.5], [70.2, -26.0], [67.0, -27.4], [63.0, -27.7]],
+         28.2, 'tail band top (above the lamp tops): triangulated tail-lamp corners', ['tl_in_top', 'tl_out_top', 'plate_R_top_out'])
+    plan('tail_plan_lo', 'S4', [[74.0, 0.0], [74.0, -8.0], [73.8, -16.0], [73.2, -22.5], [71.6, -26.2], [68.0, -27.6], [63.0, -27.8]],
+         18.6, 'tail band bottom (below the lamp bottoms): triangulated lamp bottoms, plate', ['tl_in_bot', 'tl_out_bot', 'plate_R_bot_out', 'rb_top_corner'])
+    plan('fb_plan_hi', 'S3', [[-74.7, 0.0], [-74.5, -8.0], [-73.6, -16.0], [-72.0, -22.0], [-69.6, -25.6], [-66.0, -27.3], [-58.5, -27.6]],
+         16.0, 'front bumper shelf edge in plan: nose profile at y 0, side traces, triangulated bumper corner', ['fb_top_corner'])
+    plan('fb_plan_lo', 'S3', [[-73.9, 0.0], [-73.7, -8.0], [-72.9, -16.0], [-71.3, -22.0], [-68.8, -25.5], [-65.3, -27.1], [-58.5, -27.4]],
+         8.0, 'front bumper lower face in plan', ['fog_out_bot'])
+    plan('rb_plan_hi', 'S4', [[75.2, 0.0], [75.1, -8.0], [74.6, -16.0], [73.4, -22.0], [71.0, -25.8], [67.0, -27.4], [49.5, -27.7]],
+         18.0, 'rear bumper shelf edge in plan: tail profile at y 0, side traces, triangulated bumper corner', ['rb_top_corner', 'rb_side_end_top'])
+    plan('rb_plan_lo', 'S4', [[74.3, 0.0], [74.2, -8.0], [73.7, -16.0], [72.5, -22.0], [70.2, -25.6], [66.3, -27.2], [49.5, -27.5]],
+         9.0, 'rear bumper lower face in plan', [])
+    L = {c: json.load(open(os.path.join(REF, 'lines', c + '.json')))['lines'] for c in ('photo-front', 'photo-side', 'photo-rear-left')}
+    out = {}
+    for name, cam, line, lo, hi, side, n, closed in (
+            ('headlamp', 'photo-front', 'lamp_opening_R', 'nose_plan_lo', 'nose_plan_hi', 'R', 12, True),
+            ('grille', 'photo-front', 'grille_opening', 'nose_plan_lo', 'nose_plan_hi', 'R', 8, False),
+            ('tail_lamp', 'photo-rear-left', 'tail_lamp_L', 'tail_plan_lo', 'tail_plan_hi', 'L', 12, True),
+            ('plate_rear', 'photo-rear-left', 'plate_rear', 'tail_plan_lo', 'tail_plan_hi', 'L', 8, True)):
+        uv = np.asarray(L[cam][line]['pts'], float)
+        from design import resample2
+        uv = resample2(uv, 2.0, closed)
+        sz, dist = backproject_onto(D, cam, uv, lo, hi, side)
+        if name in ('grille', 'plate_rear'):     # one half: top centre -> outer corners -> bottom centre (open)
+            sz = sz[(dist < 3.0) & (sz[:, 0] > 0.05)]; zm = sz[:, 1].mean()
+            sz = sz[np.argsort(-np.arctan2(sz[:, 1] - zm, sz[:, 0] - 0.0))]
+            sz = np.r_[[[0.0, sz[0, 1]]], sz, [[0.0, sz[-1, 1]]]]; closed = False
+        out[name] = (sz, dist)
+        prev = C.get(name, {})
+        C[name] = dict(sheet=prev.get('sheet', 'S3' if lo.startswith('nose') else 'S4'), type='inset', on=[lo, hi], closed=closed,
+                       src=f'{cam} {line} back-projected onto the {lo[:4]} plan surface', cp=np.round(fit2(sz, n, closed), 3).tolist(),
+                       checks=prev.get('checks', []), points=prev.get('points', []))
+    # bumper lines wrapped on the bumper surfaces: side part from photo-side, front part from photo-front (strip only)
+    from design import resample2
+    for name, parts, lo, hi, n in (
+            ('bumper_front_strip', [('photo-side', 'bumper_front_strip', 'L'), ('photo-front', 'bumper_front_strip', 'R')], 'fb_plan_lo', 'fb_plan_hi', 8),
+            ('bumper_front_top', [('photo-side', 'bumper_front_top', 'L')], 'fb_plan_lo', 'fb_plan_hi', 7),
+            ('bumper_rear_strip', [('photo-side', 'bumper_rear_strip', 'L')], 'rb_plan_lo', 'rb_plan_hi', 7),
+            ('bumper_rear_top', [('photo-side', 'bumper_rear_top', 'L')], 'rb_plan_lo', 'rb_plan_hi', 6)):
+        pts = []
+        for cam, line, side in parts:
+            uv = resample2(np.asarray(L[cam][line]['pts'], float), 2.0)
+            sz, dist = backproject_onto(D, cam, uv, lo, hi, side, s_max=60.0); pts.append(sz[dist < 3.0])
+        sz = np.vstack(pts); sz = sz[np.argsort(sz[:, 0])]
+        if name.endswith('_top'):       # carry the shelf edge across the face to the centreline at its front height
+            sz = np.r_[[[0.0, sz[0, 1]]], sz]
+        prev = C[name]; ck = list(prev.get('checks', []))
+        if name == 'bumper_front_strip': ck = [dict(cam='photo-side', line='bumper_front_strip'), dict(cam='photo-front', line='bumper_front_strip', side='R')]
+        C[name] = dict(sheet='S3' if lo.startswith('fb') else 'S4', type=prev['type'], on=[lo, hi], src=f'{prev["src"]}; wrapped on {lo[:2]} bumper surface',
+                       cp=np.round(fit2(sz, n), 3).tolist(), checks=ck, points=prev.get('points', []))
+    C['plate_rear']['checks'] = [dict(cam='photo-rear-left', line='plate_rear', side='LR')]
+    SURF = {('nose_plan_lo', 'nose_plan_hi'): ['lamp_out_bot', 'lamp_in_bot', 'lamp_seam_top'],
+            ('tail_plan_lo', 'tail_plan_hi'): ['tl_out_top', 'plate_R_top_out@white', 'plate_R_bot_out@white', 'plate_R_top_out@silver',
+                                               'plate_R_bot_out@silver'],
+            ('fb_plan_lo', 'fb_plan_hi'): ['fog_out_bot']}       # front plates stand on per-car holders: not body surface
+    for k in ('tail_plan_lo', 'tail_plan_hi'):      # the side-view tail profile is the band's rearmost line (the lamps), not the centre panel
+        C[k].update(lock=[], surface_only=True, sil=dict(profile='tail_upper_y0', z=[19.0, 28.0], side='max'))
+    for band, names in SURF.items():        # landmarks on a band surface judge both of its plan curves
+        for k in band: C[k].update(band=list(band), surf_points=[dict(name=n, w=2.0 if 'plate' not in n else 1.0) for n in names])
+    from design import cameras as _cams, project as _proj
+    CM = _cams()
+
+    def wbox(cam, xs, ys, zs):
+        P = np.array([[x, y, z] for x in xs for y in ys for z in zs]); uv = _proj(CM[cam], P)[0]
+        return [round(float(v), 1) for v in (*uv.min(0), *uv.max(0))]
+    C['headlamp']['checks'] = [dict(cam='photo-side', line='lamp_opening_L', box=wbox('photo-side', [-68.3, -60.0], [-27.5, -20.0], [14.5, 23.5]),
+                                    note='side part only (the front is the nose silhouette)'),
+                               dict(cam='photo-front', line='lamp_opening_L', box=wbox('photo-front', [-76.0, -67.0], [-21.0, -8.0], [14.5, 23.5]),
+                                    note='inner part only (the outer end turns away)'),
+                               dict(cam='photo-front', line='lamp_opening_R', side='R')]
+    C['tail_lamp']['checks'] = [dict(cam='photo-side', line='tail_lamp_L', box=wbox('photo-side', [64.5, 70.2], [-28.0, -23.0], [17.5, 28.5]),
+                                     note='side part only (the rear is the tail-corner silhouette)'),
+                                dict(cam='photo-rear-left', line='tail_lamp_L')]
+    C['grille']['checks'] = [dict(cam='photo-front', line='grille_opening', side='LR')]
+    for ck in C['dlo_top']['checks']:       # the mirror hides the A-pillar foot in the front view: judge the rest only
+        if ck['cam'] == 'photo-front':
+            ck['box'] = wbox('photo-front', [-22.0, 46.0], [27.5, 15.0], [27.0, 46.0]); ck['note'] = 'A-pillar foot hidden by the mirror'
+    for k in ('grille', 'plate_rear'): C[k]['lock'] = [0, len(C[k]['cp']) - 1]; C[k]['fixed_s0'] = True
+    # lamps, grille and plate are rounded quads in (s, z): 7 numbers each, corners at the triangulated landmarks
+    from design import quad_to_cp, bspline
+    for k, half in (('headlamp', False), ('tail_lamp', False), ('grille', True), ('plate_rear', True)):
+        sz = bspline(C[k]['cp'], np.linspace(0, 1, 400)); s_, z_ = sz[:, 0], sz[:, 1]
+        q = [0.0 if half else float(np.percentile(s_, 3)), float(np.percentile(s_, 97)),
+             float(np.percentile(z_, 3)), float(np.percentile(z_, 3)), float(np.percentile(z_, 97)), float(np.percentile(z_, 97)), 1.0]
+        C[k].update(quad=np.round(q, 3).tolist(), half=half, cp=np.round(quad_to_cp(q, half), 3).tolist(), closed=not half,
+                    src=C[k]['src'] + '; rounded quad'); C[k].pop('lock', None); C[k].pop('fixed_s0', None)
+    return out

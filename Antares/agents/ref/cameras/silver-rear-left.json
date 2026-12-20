@@ -1,0 +1,36 @@
+{
+ "view": "silver-rear-left",
+ "image": "silver-rear-left.jpg",
+ "width": 5472,
+ "height": 3648,
+ "type": "PERSP",
+ "location": [
+  142.8751,
+  -176.992,
+  58.4754
+ ],
+ "rotation_quat_wxyz": [
+  0.6884721064343196,
+  0.6181231730327899,
+  0.2696294513718805,
+  0.26688922903456674
+ ],
+ "lens_mm": 53.4526,
+ "sensor_width_mm": 36.0,
+ "sensor_fit": "HORIZONTAL",
+ "shift_x": 0.227781,
+ "shift_y": -0.134565,
+ "ortho_scale": null,
+ "fit": {
+  "points": 13,
+  "rms_px": 3.13,
+  "rms_mm": 0.068,
+  "max_mm": 0.16,
+  "status": "R20-BUNDLE",
+  "solver": "refs.py",
+  "fixed_cameras": [
+   "photo-front",
+   "photo-side"
+  ]
+ }
+}

@@ -1,0 +1,301 @@
+{
+ "_doc": "Round 20 landmark dictionary (final mm: nose -x, +y car right, z up). Each feature exists on both sides: append _L (car left, y<0) or _R (car right, y>0). guess = rough start for the solver only, from the round-19 table; known = coordinates held fixed (factory axle x and wheel-centre height).",
+ "features": {
+  "wheel_F": {
+   "guess": [
+    -48.978,
+    25.0,
+    9.264
+   ],
+   "desc": "centre of the front wheel (middle of the hub / centre cap)",
+   "known": [
+    "x",
+    "z"
+   ]
+  },
+  "wheel_R": {
+   "guess": [
+    38.322,
+    25.0,
+    9.264
+   ],
+   "desc": "centre of the rear wheel (middle of the hub / centre cap)",
+   "known": [
+    "x",
+    "z"
+   ]
+  },
+  "arch_F_top": {
+   "guess": [
+    -49.2,
+    27.6,
+    20.7
+   ],
+   "desc": "highest point of the front wheel-arch lip (body edge of the arch, not the tyre)"
+  },
+  "arch_R_top": {
+   "guess": [
+    38.2,
+    27.6,
+    21.1
+   ],
+   "desc": "highest point of the rear wheel-arch lip"
+  },
+  "lamp_in_top": {
+   "guess": [
+    -72.0,
+    10.5,
+    20.0
+   ],
+   "desc": "headlamp glass: top INNER corner, next to the grille"
+  },
+  "lamp_in_bot": {
+   "guess": [
+    -72.5,
+    10.5,
+    15.8
+   ],
+   "desc": "headlamp glass: bottom INNER corner, next to the grille"
+  },
+  "lamp_seam_top": {
+   "guess": [
+    -69.0,
+    22.5,
+    20.2
+   ],
+   "desc": "top end of the vertical seam between the headlamp glass and the corner indicator glass"
+  },
+  "lamp_out_top": {
+   "guess": [
+    -63.5,
+    26.0,
+    20.5
+   ],
+   "desc": "corner indicator glass: top REAR corner, where it ends on the side of the wing"
+  },
+  "lamp_out_bot": {
+   "guess": [
+    -62.5,
+    26.5,
+    16.0
+   ],
+   "desc": "corner indicator glass: bottom REAR corner on the side of the wing"
+  },
+  "bonnet_corner": {
+   "guess": [
+    -68.0,
+    24.0,
+    21.0
+   ],
+   "desc": "outer front corner of the bonnet (where the bonnet front edge meets the wing shut line)"
+  },
+  "grille_bot_out": {
+   "guess": [
+    -73.0,
+    9.0,
+    15.8
+   ],
+   "desc": "grille opening: bottom OUTER corner"
+  },
+  "fb_top_corner": {
+   "guess": [
+    -72.5,
+    25.5,
+    13.5
+   ],
+   "desc": "front bumper: where its top edge turns from the front face round to the side"
+  },
+  "plate_F_top_out": {
+   "guess": [
+    -75.0,
+    8.2,
+    12.5
+   ],
+   "desc": "front number plate (or its holder): top OUTER corner"
+  },
+  "plate_F_bot_out": {
+   "guess": [
+    -75.0,
+    8.2,
+    8.7
+   ],
+   "desc": "front number plate (or its holder): bottom OUTER corner"
+  },
+  "fog_out_bot": {
+   "guess": [
+    -74.0,
+    21.0,
+    6.5
+   ],
+   "desc": "front fog lamp glass: bottom OUTER corner"
+  },
+  "a_foot": {
+   "guess": [
+    -29.56,
+    24.3,
+    27.72
+   ],
+   "desc": "front door window opening: bottom FRONT corner (at the A-pillar foot, on the belt line)"
+  },
+  "ws_base": {
+   "guess": [
+    -32.0,
+    21.0,
+    31.0
+   ],
+   "desc": "windscreen glass: bottom OUTER corner"
+  },
+  "ws_top": {
+   "guess": [
+    -14.6,
+    19.5,
+    42.6
+   ],
+   "desc": "windscreen glass: top OUTER corner"
+  },
+  "b_top": {
+   "guess": [
+    2.8,
+    20.5,
+    42.6
+   ],
+   "desc": "side window opening top line at the B-pillar: top FRONT corner of the B-pillar"
+  },
+  "rs_top": {
+   "guess": [
+    27.4,
+    19.5,
+    43.5
+   ],
+   "desc": "rear screen glass: top OUTER corner"
+  },
+  "rs_base": {
+   "guess": [
+    48.4,
+    21.0,
+    33.2
+   ],
+   "desc": "rear screen glass: bottom OUTER corner"
+  },
+  "dlo_rear": {
+   "guess": [
+    41.5,
+    24.0,
+    30.8
+   ],
+   "desc": "rearmost corner of the side window opening (rear quarter window, bottom rear tip at the C-pillar)"
+  },
+  "shut_B_belt": {
+   "guess": [
+    3.2,
+    25.6,
+    28.6
+   ],
+   "desc": "B-pillar door gap (between front and rear door) where it meets the belt line under the windows"
+  },
+  "shut_C_belt": {
+   "guess": [
+    34.5,
+    25.5,
+    29.8
+   ],
+   "desc": "rear door REAR gap where it meets the belt line under the windows"
+  },
+  "handle_F": {
+   "guess": [
+    -10.0,
+    27.3,
+    26.0
+   ],
+   "desc": "front door handle: middle of the handle"
+  },
+  "handle_R": {
+   "guess": [
+    25.0,
+    27.3,
+    26.5
+   ],
+   "desc": "rear door handle: middle of the handle"
+  },
+  "lid_front_corner": {
+   "guess": [
+    49.5,
+    23.0,
+    32.5
+   ],
+   "desc": "boot lid: front OUTER corner (lid gap meets the rear-screen base / C-pillar)"
+  },
+  "lid_rear_corner": {
+   "guess": [
+    71.5,
+    24.0,
+    30.3
+   ],
+   "desc": "boot lid: rear OUTER corner (top edge of the tail at the corner)"
+  },
+  "tl_out_top": {
+   "guess": [
+    72.0,
+    26.5,
+    27.1
+   ],
+   "desc": "tail lamp: top OUTER corner (at the rear corner of the car)"
+  },
+  "tl_out_bot": {
+   "guess": [
+    72.5,
+    26.5,
+    19.2
+   ],
+   "desc": "tail lamp: bottom OUTER corner"
+  },
+  "tl_in_top": {
+   "guess": [
+    73.8,
+    10.0,
+    27.1
+   ],
+   "desc": "tail lamp: top INNER corner (next to the number-plate panel)"
+  },
+  "tl_in_bot": {
+   "guess": [
+    74.0,
+    10.0,
+    19.5
+   ],
+   "desc": "tail lamp: bottom INNER corner (next to the number-plate panel)"
+  },
+  "plate_R_top_out": {
+   "guess": [
+    73.8,
+    8.2,
+    26.5
+   ],
+   "desc": "rear number plate: top OUTER corner"
+  },
+  "plate_R_bot_out": {
+   "guess": [
+    74.0,
+    8.2,
+    20.5
+   ],
+   "desc": "rear number plate: bottom OUTER corner"
+  },
+  "rb_top_corner": {
+   "guess": [
+    73.0,
+    26.0,
+    17.7
+   ],
+   "desc": "rear bumper: where its top edge turns from the rear face round to the side"
+  },
+  "rb_side_end_top": {
+   "guess": [
+    50.5,
+    27.7,
+    17.5
+   ],
+   "desc": "rear bumper: front end of its top edge on the side, at the rear wheel arch"
+  }
+ }
+}
