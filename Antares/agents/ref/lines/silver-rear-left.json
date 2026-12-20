@@ -702,6 +702,62 @@
    "straight": false,
    "confidence": "high",
    "note": "lower edge of the dark belt seal below the chrome window trim, against the silver body, from just behind the mirror to where the quarter-window lower-rear corner curves up; edge-snapped"
+  },
+  "tail_tier_1_near": {
+   "pts": [
+    [
+     4125.0,
+     1938.0
+    ],
+    [
+     4200.0,
+     1937.0
+    ],
+    [
+     4250.0,
+     1936.0
+    ],
+    [
+     4300.0,
+     1936.5
+    ],
+    [
+     4367.0,
+     1937.0
+    ]
+   ],
+   "closed": false,
+   "straight": false,
+   "confidence": "high",
+   "note": "d8 D3: centre of the upper dark divider band (~23 px) between the top and middle amber tiers; amber part only (the red part fades into the panel)"
+  },
+  "tail_tier_2_near": {
+   "pts": [
+    [
+     4125.0,
+     2069.5
+    ],
+    [
+     4200.0,
+     2068.5
+    ],
+    [
+     4250.0,
+     2068.0
+    ],
+    [
+     4300.0,
+     2067.0
+    ],
+    [
+     4367.0,
+     2065.0
+    ]
+   ],
+   "closed": false,
+   "straight": false,
+   "confidence": "high",
+   "note": "d8 D3: centre of the lower dark divider band (~25 px) between the middle amber tier and the amber/clear bottom tier; amber part only"
   }
  }
 }

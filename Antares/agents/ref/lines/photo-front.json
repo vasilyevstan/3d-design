@@ -833,6 +833,122 @@
    "straight": false,
    "confidence": "high",
    "note": "far headlamp: visible top bezel edge under the bonnet edge (not the wiper, not the outer wrap); d6, challenger picks checked on the crop"
+  },
+  "indicator_split_R": {
+   "pts": [
+    [
+     1815.6,
+     1311.0
+    ],
+    [
+     1822.0,
+     1330.0
+    ],
+    [
+     1830.0,
+     1351.0
+    ],
+    [
+     1836.0,
+     1371.0
+    ],
+    [
+     1841.0,
+     1390.0
+    ],
+    [
+     1845.5,
+     1410.0
+    ],
+    [
+     1850.0,
+     1429.0
+    ],
+    [
+     1855.0,
+     1445.0
+    ],
+    [
+     1859.6,
+     1476.5
+    ]
+   ],
+   "closed": false,
+   "straight": false,
+   "confidence": "high",
+   "note": "d8 D1: near (car right) lamp unit, the dark divider between the clear corner indicator and the headlamp glass, top to the bottom step"
+  },
+  "grille_slat_1": {
+   "pts": [
+    [
+     2320,
+     1362
+    ],
+    [
+     2360,
+     1357
+    ],
+    [
+     2420,
+     1350
+    ],
+    [
+     2480,
+     1342
+    ],
+    [
+     2700,
+     1311
+    ],
+    [
+     2760,
+     1301
+    ],
+    [
+     2820,
+     1291
+    ]
+   ],
+   "closed": false,
+   "straight": false,
+   "confidence": "med",
+   "note": "d8/C1 G2: upper bright grille bar (brightness peak inside grille_opening, columns either side of the badge); straight across the badge"
+  },
+  "grille_slat_2": {
+   "pts": [
+    [
+     2320,
+     1412
+    ],
+    [
+     2360,
+     1412
+    ],
+    [
+     2420,
+     1404
+    ],
+    [
+     2480,
+     1396
+    ],
+    [
+     2700,
+     1365
+    ],
+    [
+     2760,
+     1355
+    ],
+    [
+     2820,
+     1344
+    ]
+   ],
+   "closed": false,
+   "straight": false,
+   "confidence": "med",
+   "note": "d8/C1 G2: lower bright grille bar at about 55 % of the opening height; straight across the badge"
   }
  }
 }

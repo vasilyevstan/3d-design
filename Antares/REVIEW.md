@@ -2698,3 +2698,44 @@ Three 3D bodies were built from the design curves (`scripts/body.py`), each judg
 - Expect several days of work, with the same design book and the same gates and controls.
 
 The alternative is to keep iteration 37 as it is.
+
+## Step 64: round 20, option A (face and tail as patches; stopped, iteration 37 stays)
+
+The owner's word (R40) started option A: keep the fitted d7 body for the sides and quarters, and build the face and the tail as patches meshed directly on the designed surface, so that every lamp, grille, plate and tier outline is exact. Then join (stitch) the patches to a refit of the body. The lead's ruling fixed the gates and their negative controls (GA1 outlines on the surface, GA2 joints, GA3 body fit and protected rows, GA4 every curve ≤ 0.20 mm, GA5 crossings, GA7 inset depth and walls) and a 5-hour time box. Nothing shipped: iteration 37 (`Exterior-study.blend`) stays the model.
+
+**Design rounds d8 to d8U** (the book is in `agents/ref/design.json`, `views/r20/design-S1..S4.png`):
+
+| Round | Change | Evidence |
+| --- | --- | --- |
+| d8 | indicator split, two tail-lamp tier lines (level, z 24.47 / 21.71), fog lamps, black tail panel between the lamps | tiers 0.13 / 0.10 mm on the silver rear three-quarter; indicator 0.02 |
+| d8S | the designed surface S = ruled band + the centreline profile's offset along the plan normal, so the face and tail carry their real fore-and-aft curvature | the outline rows judge S itself; the control (ruled bands only) fails at 1.37 and 4.31 mm |
+| d8T | two level grille slats; an off-centre front plate (17.1 × 3.52 mm, 1.4 mm to the car's left, crossing the centreline); the bumper face below the fog lamps made forward-facing (tilt ≤ 9.5° over z 8.8–11.0, was 55°) with a crease and a chin lip | slats 0.24 / 0.36, plate 0.24, bumper outline 0.47 |
+| d8U | the bumper top and the wing bottom both end on the front arch rim at z 17.02; the shelf is ≥ 0.62 deep to x −58 and tapers to 0 over 2.16 mm | ends 0.000 from the rim point (control: 1.66 / 0.91) |
+
+- **Rejected tunes:** three single re-tunes improved the tuner's own residual but worsened a sheet row or broke a ruled gate (the tuner judges the raw profile, the sheets judge the surface's silhouette). Each time the pre-tune design was kept.
+- **Grille widening not applied:** the silver car shows a body-colour grille frame from lamp to lamp around a narrower dark opening. Widening the opening to the lamps worsened both front photos (0.17 → 0.39 and 0.37 → 0.39). The lead accepted.
+
+**Build checkpoints (`scripts/body.py patch`, `--refit`, `--stitch`):**
+- **C1 (front patch alone):** outlines exact on the surface (≤ 0.002 mm) and inset depths within 0.0013 mm, every control failing as required. The lamps read clearly better than 37's.
+- **C2 (both patches stitched):** joint steps 0.42 / 0.43 mm at the two corners, the front arch dragged 0.40 mm, 64 crossings, and a torn wedge at the rear bumper centre (two mirrored halves not welded on the centreline, plus body skin never cut behind the bumper). No ship.
+- **C3 (on d8U, with mesh refinement at the corners):**
+  - Corner steps 0.023 / 0.039 mm, rear bumper profile 1.34 → 0.063 mm, centre seams welded, patch-to-patch crossings 0.
+  - Still failing: 4 open edges at the rear arch top; 34 crossings where the front patch is zipped to the body, which show as a crumple on the front wing; the body fit's fairness 0.193 against 0.10. The refinement that fixed the tail corner caused that last failure; without it the fit is 0.109 and the corner step 0.384.
+  - At whole-car distance C3 reads worse than 37 from the side and the front.
+- **Lead's verdict:** stop at the box, with no C4. The failures sit at the joints, and every weighting of the body fit had a measured cost (front arch 0.588, corner steps 0.42, or fairness 0.193).
+
+**Kept as proven:** the d8U design book and the patch code. They give exact lamps, tiers, plate, slats and fog lamps, and the tail patch beats 37's tail.
+
+**STILL-WRONG.**
+- **Worst view:** the side photograph, where the C3 front wing crumples; on iteration 37, the face and tail details.
+- **Three largest residuals:**
+  - the fog lamp's lower outer corner against its triangulated point, 2.02 mm;
+  - the far headlamp's top edge, 1.56 mm;
+  - the bonnet front edge, 0.70 mm off the designed surface. The surface lies up to 0.875 mm behind the edge off-centre, a design conflict.
+- **NOT JUDGED:** fairness (GA6), the strip gate (GA8) and the sheet gate (GA9) on the stitched shell; the rear strip's side runs and the front strip cut at the plate.
+- **Not in the design yet:**
+  - the grille's vertical bars (about 4 per side);
+  - the tail lamp's amber/red split, which runs vertically on every tier (amber outer), not by tier.
+- **Owner remarks still visible:** R37 and R38 on iteration 37 at the face and tail.
+
+**Next (lead's proposal P-1, started as the next cycle):** keep iteration 37's body. Put the exact face and tail details from the design book on 37's own surface as insets, so nothing is stitched. The alternative (P-2) is a true curve-network surface that can meet corners, which is days of work.

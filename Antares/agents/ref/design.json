@@ -202,42 +202,52 @@
   "nose_bumper_y0": {
    "sheet": "S1",
    "type": "profile",
-   "src": "photo-side outline: front bumper face at y 0 (chin to shelf edge)",
+   "src": "photo-side outline: front bumper face at y 0 (chin to shelf edge); C1 G1: face held to z 8.7, chin-lip tuck below (trim_black)",
    "cp": [
     [
-     -71.655,
+     -71.66,
      0.0,
-     8.6
+     8.5
     ],
     [
-     -72.978,
+     -73.36,
      0.0,
-     8.709
+     8.58
     ],
     [
-     -73.383,
+     -73.42,
      0.0,
-     9.739
+     8.62
     ],
     [
-     -73.989,
+     -73.45,
      0.0,
-     11.586
+     8.68
     ],
     [
-     -73.856,
+     -73.62,
      0.0,
-     13.793
+     9.9
     ],
     [
-     -73.637,
+     -73.651,
      0.0,
-     15.837
+     11.61
     ],
     [
-     -72.11,
+     -73.601,
      0.0,
-     16.932
+     13.888
+    ],
+    [
+     -73.265,
+     0.0,
+     15.556
+    ],
+    [
+     -72.79,
+     0.0,
+     16.22
     ]
    ],
    "checks": [
@@ -263,7 +273,14 @@
    },
    "fair": {
     "sign": -1
-   }
+   },
+   "lock": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
   },
   "nose_upper_y0": {
    "sheet": "S1",
@@ -2212,164 +2229,164 @@
    "src": "photo-rear-left tail_lamp_L: seeded from the triangulated corners; rounded quad",
    "cp": [
     [
-     22.921,
-     27.061
+     22.831,
+     27.028
     ],
     [
-     23.857,
-     27.058
+     23.791,
+     27.027
     ],
     [
-     24.793,
-     27.054
+     24.752,
+     27.026
     ],
     [
-     25.728,
-     27.051
+     25.713,
+     27.024
     ],
     [
-     26.664,
-     27.047
+     26.673,
+     27.023
     ],
     [
-     27.599,
-     27.044
+     27.634,
+     27.022
     ],
     [
-     28.163,
-     26.613
+     28.305,
+     26.674
     ],
     [
-     28.163,
-     25.677
+     28.305,
+     25.713
     ],
     [
-     28.163,
-     24.742
+     28.305,
+     24.753
     ],
     [
-     28.163,
-     23.806
+     28.305,
+     23.792
     ],
     [
-     28.163,
-     22.87
+     28.305,
+     22.831
     ],
     [
-     28.163,
-     21.935
+     28.305,
+     21.871
     ],
     [
-     28.163,
-     20.999
+     28.305,
+     20.91
     ],
     [
-     28.163,
-     20.064
+     28.305,
+     19.949
     ],
     [
-     28.012,
-     19.221
+     28.062,
+     19.173
     ],
     [
-     27.076,
-     19.215
+     27.101,
+     19.165
     ],
     [
      26.141,
-     19.208
+     19.157
     ],
     [
-     25.205,
-     19.201
+     25.18,
+     19.149
     ],
     [
-     24.27,
-     19.195
+     24.219,
+     19.141
     ],
     [
-     23.334,
-     19.188
+     23.259,
+     19.133
     ],
     [
-     22.398,
-     19.182
+     22.298,
+     19.125
     ],
     [
-     21.463,
-     19.175
+     21.338,
+     19.117
     ],
     [
-     20.527,
-     19.169
+     20.377,
+     19.109
     ],
     [
-     19.592,
-     19.162
+     19.416,
+     19.101
     ],
     [
-     18.656,
-     19.156
+     18.456,
+     19.093
     ],
     [
-     17.727,
-     19.179
+     17.495,
+     19.086
     ],
     [
-     17.68,
-     20.101
+     17.357,
+     19.964
     ],
     [
-     17.68,
-     21.037
+     17.357,
+     20.924
     ],
     [
-     17.68,
-     21.972
+     17.357,
+     21.885
     ],
     [
-     17.68,
-     22.908
+     17.357,
+     22.846
     ],
     [
-     17.68,
-     23.844
+     17.357,
+     23.806
     ],
     [
-     17.68,
-     24.779
+     17.357,
+     24.767
     ],
     [
-     17.68,
-     25.715
+     17.357,
+     25.728
     ],
     [
-     17.68,
-     26.651
+     17.357,
+     26.688
     ],
     [
-     18.243,
-     27.078
+     18.028,
+     27.034
     ],
     [
-     19.179,
-     27.075
+     18.988,
+     27.033
     ],
     [
-     20.114,
-     27.071
+     19.949,
+     27.032
     ],
     [
-     21.05,
-     27.068
+     20.909,
+     27.031
     ],
     [
-     21.986,
-     27.064
+     21.87,
+     27.029
     ],
     [
-     22.921,
-     27.061
+     22.831,
+     27.028
     ]
    ],
    "checks": [
@@ -2461,12 +2478,12 @@
     }
    ],
    "quad": [
-    17.68,
-    28.163,
-    19.149,
-    19.222,
-    27.08,
-    27.042,
+    17.357,
+    28.305,
+    19.084,
+    19.175,
+    27.035,
+    27.021,
     -0.203
    ],
    "half": false,
@@ -2646,7 +2663,7 @@
   "nose_plan_lo": {
    "sheet": "S3",
    "type": "plan",
-   "src": "face band bottom at the bumper shelf (d7: level with the bumper top, grille bottom = bumper top 17.02): triangulated lamp bottoms, grille",
+   "src": "face band bottom at the bumper shelf (d7: level with the bumper top, grille bottom = bumper top 17.02): triangulated lamp bottoms, grille; optA C2 Q1: ends at P_F, the front arch rim at z 17.02 (shelf >= 0.60 to x -58, then tapers to 0)",
    "cp": [
     [
      -71.95,
@@ -2679,15 +2696,17 @@
      17.02
     ],
     [
-     -56.684,
-     -26.884,
+     -55.838,
+     -26.556,
      17.02
     ]
    ],
    "fixed": {
     "z": 17.02
    },
-   "lock": [],
+   "lock": [
+    6
+   ],
    "points": [
     {
      "name": "lamp_in_bot",
@@ -2709,7 +2728,6 @@
     "plane": "xy",
     "sign": 1
    },
-   "side_cap": "shoulder",
    "sil": {
     "w": 10.0,
     "profile": "nose_upper_y0",
@@ -2920,7 +2938,7 @@
   "fb_plan_hi": {
    "sheet": "S3",
    "type": "plan",
-   "src": "front bumper top edge in plan (d7: level shelf with the face band bottom, never above it): nose profile at y 0, side traces, triangulated bumper corner",
+   "src": "front bumper top edge in plan (d7: level shelf with the face band bottom, never above it): nose profile at y 0, side traces, triangulated bumper corner; optA C2 Q1: ends at P_F, the front arch rim at z 17.02 (shelf >= 0.60 to x -58, then tapers to 0)",
    "cp": [
     [
      -73.98,
@@ -2949,19 +2967,28 @@
     ],
     [
      -62.235,
-     -27.25,
+     -27.3,
      17.02
     ],
     [
-     -54.629,
-     -27.69,
+     -58.6,
+     -27.5,
+     17.02
+    ],
+    [
+     -55.838,
+     -26.556,
      17.02
     ]
    ],
    "fixed": {
     "z": 17.02
    },
-   "lock": [],
+   "lock": [
+    5,
+    6,
+    7
+   ],
    "points": [
     {
      "name": "fb_top_corner",
@@ -2973,8 +3000,6 @@
     "plane": "xy",
     "sign": 1
    },
-   "end_along_side": true,
-   "end_y": -27.7,
    "sil": {
     "w": 10.0,
     "profile": "nose_bumper_y0",
@@ -3228,163 +3253,163 @@
    "cp": [
     [
      0.0,
-     24.954
+     24.89
     ],
     [
-     0.52,
-     24.954
+     0.513,
+     24.89
     ],
     [
-     1.04,
-     24.954
+     1.026,
+     24.89
     ],
     [
-     1.56,
-     24.954
+     1.539,
+     24.89
     ],
     [
-     2.08,
-     24.954
+     2.053,
+     24.89
     ],
     [
-     2.6,
-     24.954
+     2.566,
+     24.89
     ],
     [
-     3.119,
-     24.954
+     3.079,
+     24.89
     ],
     [
-     3.639,
-     24.954
+     3.592,
+     24.89
     ],
     [
-     4.159,
-     24.954
+     4.105,
+     24.89
     ],
     [
-     4.679,
-     24.954
+     4.618,
+     24.89
     ],
     [
-     5.199,
-     24.954
+     5.132,
+     24.89
     ],
     [
-     5.719,
-     24.954
+     5.645,
+     24.89
     ],
     [
-     6.239,
-     24.954
+     6.158,
+     24.89
     ],
     [
-     6.759,
-     24.954
+     6.671,
+     24.89
     ],
     [
-     7.279,
-     24.954
+     7.184,
+     24.89
     ],
     [
-     7.799,
-     24.954
+     7.697,
+     24.89
     ],
     [
-     8.137,
-     24.716
+     7.993,
+     24.615
     ],
     [
-     8.137,
-     24.196
+     7.993,
+     24.102
     ],
     [
-     8.137,
-     23.676
+     7.993,
+     23.589
     ],
     [
-     8.137,
-     23.156
+     7.993,
+     23.076
     ],
     [
-     8.137,
-     22.636
+     7.993,
+     22.562
     ],
     [
-     8.137,
-     22.116
+     7.993,
+     22.049
     ],
     [
-     8.137,
-     21.596
+     7.993,
+     21.536
     ],
     [
-     8.137,
-     21.076
+     7.993,
+     21.023
     ],
     [
-     7.799,
-     20.838
+     7.697,
+     20.748
     ],
     [
-     7.279,
-     20.838
+     7.184,
+     20.748
     ],
     [
-     6.759,
-     20.838
+     6.671,
+     20.748
     ],
     [
-     6.239,
-     20.838
+     6.158,
+     20.748
     ],
     [
-     5.719,
-     20.838
+     5.645,
+     20.748
     ],
     [
-     5.199,
-     20.838
+     5.132,
+     20.748
     ],
     [
-     4.679,
-     20.838
+     4.618,
+     20.748
     ],
     [
-     4.159,
-     20.838
+     4.105,
+     20.748
     ],
     [
-     3.639,
-     20.838
+     3.592,
+     20.748
     ],
     [
-     3.119,
-     20.838
+     3.079,
+     20.748
     ],
     [
-     2.6,
-     20.838
+     2.566,
+     20.748
     ],
     [
-     2.08,
-     20.838
+     2.053,
+     20.748
     ],
     [
-     1.56,
-     20.838
+     1.539,
+     20.748
     ],
     [
-     1.04,
-     20.838
+     1.026,
+     20.748
     ],
     [
-     0.52,
-     20.838
+     0.513,
+     20.748
     ],
     [
      0.0,
-     20.838
+     20.748
     ]
    ],
    "checks": [
@@ -3438,25 +3463,708 @@
    ],
    "quad": [
     0.0,
-    8.137,
-    20.838,
-    20.838,
-    24.954,
-    24.954,
+    7.993,
+    20.748,
+    20.748,
+    24.89,
+    24.89,
     -0.578
    ],
    "half": true,
    "rect": true
+  },
+  "indicator_split": {
+   "sheet": "S3",
+   "type": "edge",
+   "on": [
+    "nose_plan_lo",
+    "nose_plan_hi"
+   ],
+   "src": "d8 D1: divider between the corner indicator and the headlamp glass (photo-front, near lamp)",
+   "cp": [
+    [
+     21.223,
+     17.092
+    ],
+    [
+     21.502,
+     19.54
+    ],
+    [
+     22.152,
+     21.562
+    ]
+   ],
+   "checks": [
+    {
+     "cam": "photo-front",
+     "line": "indicator_split_R",
+     "side": "R"
+    }
+   ],
+   "points": [],
+   "fair": {
+    "skip": true
+   }
+  },
+  "tail_tier_1": {
+   "sheet": "S4",
+   "type": "edge",
+   "on": [
+    "tail_plan_lo",
+    "tail_plan_hi"
+   ],
+   "src": "d8 D3: tail-lamp tier divider 1 of 2 (three tiers; silver-rear-left near lamp), across the lamp; level line at z 24.470 across the whole lamp (s_in..s_out), height fitted to the trace",
+   "cp": [
+    [
+     17.68,
+     24.47
+    ],
+    [
+     22.922,
+     24.47
+    ],
+    [
+     28.163,
+     24.47
+    ]
+   ],
+   "checks": [
+    {
+     "cam": "silver-rear-left",
+     "line": "tail_tier_1_near",
+     "side": "L"
+    }
+   ],
+   "points": [],
+   "fair": {
+    "skip": true
+   },
+   "lock": [
+    0,
+    1,
+    2
+   ]
+  },
+  "tail_tier_2": {
+   "sheet": "S4",
+   "type": "edge",
+   "on": [
+    "tail_plan_lo",
+    "tail_plan_hi"
+   ],
+   "src": "d8 D3: tail-lamp tier divider 2 of 2 (three tiers; silver-rear-left near lamp), across the lamp; level line at z 21.710 across the whole lamp (s_in..s_out), height fitted to the trace",
+   "cp": [
+    [
+     17.68,
+     21.71
+    ],
+    [
+     22.922,
+     21.71
+    ],
+    [
+     28.163,
+     21.71
+    ]
+   ],
+   "checks": [
+    {
+     "cam": "silver-rear-left",
+     "line": "tail_tier_2_near",
+     "side": "L"
+    }
+   ],
+   "points": [],
+   "fair": {
+    "skip": true
+   },
+   "lock": [
+    0,
+    1,
+    2
+   ]
+  },
+  "foglamp": {
+   "sheet": "S3",
+   "type": "inset",
+   "on": [
+    "fb_plan_lo",
+    "fb_plan_hi"
+   ],
+   "closed": true,
+   "half": false,
+   "rect": false,
+   "quad": [
+    16.073,
+    21.452,
+    8.895,
+    8.865,
+    10.654,
+    11.04,
+    -2.377
+   ],
+   "cp": [
+    [
+     18.763,
+     10.847
+    ],
+    [
+     19.133,
+     10.874
+    ],
+    [
+     19.503,
+     10.9
+    ],
+    [
+     19.874,
+     10.927
+    ],
+    [
+     20.244,
+     10.953
+    ],
+    [
+     20.614,
+     10.98
+    ],
+    [
+     20.985,
+     11.006
+    ],
+    [
+     21.355,
+     11.027
+    ],
+    [
+     21.452,
+     10.705
+    ],
+    [
+     21.452,
+     10.333
+    ],
+    [
+     21.452,
+     9.962
+    ],
+    [
+     21.452,
+     9.591
+    ],
+    [
+     21.452,
+     9.219
+    ],
+    [
+     21.377,
+     8.878
+    ],
+    [
+     21.007,
+     8.867
+    ],
+    [
+     20.636,
+     8.869
+    ],
+    [
+     20.265,
+     8.871
+    ],
+    [
+     19.893,
+     8.873
+    ],
+    [
+     19.522,
+     8.875
+    ],
+    [
+     19.151,
+     8.878
+    ],
+    [
+     18.78,
+     8.88
+    ],
+    [
+     18.408,
+     8.882
+    ],
+    [
+     18.037,
+     8.884
+    ],
+    [
+     17.666,
+     8.886
+    ],
+    [
+     17.295,
+     8.888
+    ],
+    [
+     16.923,
+     8.89
+    ],
+    [
+     16.552,
+     8.892
+    ],
+    [
+     16.181,
+     8.898
+    ],
+    [
+     16.073,
+     9.215
+    ],
+    [
+     16.073,
+     9.586
+    ],
+    [
+     16.073,
+     9.957
+    ],
+    [
+     16.073,
+     10.329
+    ],
+    [
+     16.171,
+     10.655
+    ],
+    [
+     16.541,
+     10.688
+    ],
+    [
+     16.911,
+     10.714
+    ],
+    [
+     17.281,
+     10.741
+    ],
+    [
+     17.652,
+     10.768
+    ],
+    [
+     18.022,
+     10.794
+    ],
+    [
+     18.392,
+     10.821
+    ],
+    [
+     18.763,
+     10.847
+    ]
+   ],
+   "src": "d8: fog lamp, a separate lens in the lower bumper (photo-front foglamp_R near, foglamp_L far); rounded quad",
+   "checks": [
+    {
+     "cam": "photo-front",
+     "line": "foglamp_R",
+     "side": "R"
+    },
+    {
+     "cam": "photo-front",
+     "line": "foglamp_L",
+     "side": "L",
+     "info": true,
+     "note": "far fog lamp: the far side of photo-front misses by 12-29 px even with the camera refined (grazing view; book-1 ruling for the far lamp_opening_L); shown, not judged. Near lamp judged 0.23"
+    }
+   ],
+   "points": [
+    {
+     "name": "fog_out_bot",
+     "side": "L",
+     "w": 1.0
+    }
+   ]
+  },
+  "grille_slat_1": {
+   "sheet": "S3",
+   "type": "edge",
+   "on": [
+    "nose_plan_lo",
+    "nose_plan_hi"
+   ],
+   "half": true,
+   "lock": [
+    0,
+    1,
+    2
+   ],
+   "src": "C1 G2: grille slat 1 of 2, a level line across the grille (photo-front grille_slat_1, both halves)",
+   "cp": [
+    [
+     0.0,
+     19.65
+    ],
+    [
+     4.454,
+     19.65
+    ],
+    [
+     8.907,
+     19.65
+    ]
+   ],
+   "checks": [
+    {
+     "cam": "photo-front",
+     "line": "grille_slat_1",
+     "side": "LR"
+    }
+   ],
+   "points": [],
+   "fair": {
+    "skip": true
+   }
+  },
+  "grille_slat_2": {
+   "sheet": "S3",
+   "type": "edge",
+   "on": [
+    "nose_plan_lo",
+    "nose_plan_hi"
+   ],
+   "half": true,
+   "lock": [
+    0,
+    1,
+    2
+   ],
+   "src": "C1 G2: grille slat 2 of 2, a level line across the grille (photo-front grille_slat_2, both halves)",
+   "cp": [
+    [
+     0.0,
+     18.4
+    ],
+    [
+     4.454,
+     18.4
+    ],
+    [
+     8.907,
+     18.4
+    ]
+   ],
+   "checks": [
+    {
+     "cam": "photo-front",
+     "line": "grille_slat_2",
+     "side": "LR"
+    }
+   ],
+   "points": [],
+   "fair": {
+    "skip": true
+   }
+  },
+  "plate_front": {
+   "sheet": "S3",
+   "type": "proud",
+   "on": [
+    "fb_plan_lo",
+    "fb_plan_hi"
+   ],
+   "closed": true,
+   "half": false,
+   "rect": true,
+   "quad": [
+    -7.118,
+    9.983,
+    11.423,
+    11.423,
+    14.945,
+    14.945,
+    0.15
+   ],
+   "cp": [
+    [
+     1.432,
+     14.945
+    ],
+    [
+     2.484,
+     14.945
+    ],
+    [
+     3.536,
+     14.945
+    ],
+    [
+     4.588,
+     14.945
+    ],
+    [
+     5.64,
+     14.945
+    ],
+    [
+     6.691,
+     14.945
+    ],
+    [
+     7.743,
+     14.945
+    ],
+    [
+     8.795,
+     14.945
+    ],
+    [
+     9.846,
+     14.944
+    ],
+    [
+     9.983,
+     13.973
+    ],
+    [
+     9.983,
+     12.921
+    ],
+    [
+     9.983,
+     11.869
+    ],
+    [
+     9.321,
+     11.423
+    ],
+    [
+     8.269,
+     11.423
+    ],
+    [
+     7.217,
+     11.423
+    ],
+    [
+     6.165,
+     11.423
+    ],
+    [
+     5.114,
+     11.423
+    ],
+    [
+     4.062,
+     11.423
+    ],
+    [
+     3.01,
+     11.423
+    ],
+    [
+     1.958,
+     11.423
+    ],
+    [
+     0.907,
+     11.423
+    ],
+    [
+     -0.145,
+     11.423
+    ],
+    [
+     -1.197,
+     11.423
+    ],
+    [
+     -2.249,
+     11.423
+    ],
+    [
+     -3.3,
+     11.423
+    ],
+    [
+     -4.352,
+     11.423
+    ],
+    [
+     -5.404,
+     11.423
+    ],
+    [
+     -6.456,
+     11.423
+    ],
+    [
+     -7.118,
+     11.869
+    ],
+    [
+     -7.118,
+     12.921
+    ],
+    [
+     -7.118,
+     13.973
+    ],
+    [
+     -6.981,
+     14.944
+    ],
+    [
+     -5.93,
+     14.945
+    ],
+    [
+     -4.878,
+     14.945
+    ],
+    [
+     -3.826,
+     14.945
+    ],
+    [
+     -2.775,
+     14.945
+    ],
+    [
+     -1.723,
+     14.945
+    ],
+    [
+     -0.671,
+     14.945
+    ],
+    [
+     0.381,
+     14.945
+    ],
+    [
+     1.432,
+     14.945
+    ]
+   ],
+   "src": "C1 G3: front number plate (photo-front plate_front, 4 border corners), blank, 0.30 proud; off-centre to the car left",
+   "checks": [
+    {
+     "cam": "photo-front",
+     "line": "plate_front",
+     "side": "L"
+    }
+   ],
+   "points": [],
+   "fair": {
+    "skip": true
+   },
+   "cross_centre": true
+  }
+ },
+ "palette": {
+  "tail_panel": {
+   "colour": "trim_black",
+   "band": [
+    "tail_plan_lo",
+    "tail_plan_hi"
+   ],
+   "half": true,
+   "bounds": {
+    "s": [
+     0.0,
+     "tail_lamp inner side (quad s_in)"
+    ],
+    "z": [
+     "tail_plan_lo (band bottom)",
+     "lid_rear_edge"
+    ]
+   },
+   "src": "d8 D4: silver-rear-left shows a black panel between the tail lamps, from the lid rear edge down to the bumper, with the plate on it. No new line: its edges are lid_rear_edge, tail_lamp and the band bottom, each judged on that photo"
   }
  },
  "log": [
   {
-   "seed_keep": "design-d7-installed.json",
-   "fresh": []
+   "seed_keep": "design-d7.json",
+   "fresh": [
+    "indicator_split",
+    "tail_tier_1",
+    "tail_tier_2",
+    "foglamp"
+   ]
   },
   {
-   "round": "d7",
-   "note": "build-3 checkpoint ruling: shut_C lower run follows the skin between the rear arch lip plane and the shoulder (end kept 0.98 ahead of the rim, as photographed); front shelf level at z 17.02 (fb_plan_hi 17.40, nose_plan_lo 16.60 before), face band centre x -71.95, corner depth >= 0.61"
+   "round": "d8",
+   "tune": [
+    "indicator_split",
+    "tail_tier_1",
+    "tail_tier_2",
+    "foglamp"
+   ],
+   "smooth": 0.02
+  },
+  {
+   "round": "d8",
+   "tune": [
+    "headlamp"
+   ],
+   "smooth": 0.02
+  },
+  {
+   "round": "d8",
+   "note": "tail tiers: level lines across the lamp, z fitted (scan) to silver-rear-left"
+  },
+  {
+   "round": "d8",
+   "tune": [
+    "headlamp"
+   ],
+   "smooth": 0.005
+  },
+  {
+   "round": "d8",
+   "note": "D6 dropped after two tunes (lamp_top_far 1.43, photo-side lamp_opening_L 0.75; limit 0.50): headlamp restored to d7; far fog lamp shown, not judged (far-lamp precedent)"
+  },
+  {
+   "round": "d8S",
+   "tune": [
+    "nose_bumper_y0",
+    "foglamp",
+    "tail_lamp",
+    "plate_rear"
+   ],
+   "smooth": 0.02
+  },
+  {
+   "round": "d8S",
+   "note": "optA amendment 1: on-band curves live on S(s,z) = ruled band + y0-profile offset along the plan normal (design.band_xyz; smoothstep fades fb z 15.5-17.02, rb 17.5-18.3). Re-tuned once (M5): nose_bumper_y0, foglamp, tail_lamp, plate_rear. STILL-WRONG after one re-tune: foglamp@3d fog_out_bot 1.36, tail_lamp@photo-side 0.58, plate_rear@white-1 0.55, plate_R_bot_out 0.52 (the tail band moved 0.28 forward with tail_upper_y0, inside the photo-side length uncertainty); front bumper top roll above z 16 dropped (no photo row)."
+  },
+  {
+   "seed_keep": "design-d8S-preC1.json",
+   "fresh": [
+    "nose_bumper_y0",
+    "grille_slat_1",
+    "grille_slat_2",
+    "plate_front"
+   ]
+  },
+  {
+   "round": "d8T",
+   "tune": [
+    "plate_front"
+   ],
+   "smooth": 0.02
+  },
+  {
+   "round": "d8T",
+   "note": "optA C1 fixes (lead G1-G3). G2: grille_slat_1/2 level lines across the grille at z 19.65 / 18.4 (photo-front 0.24 / 0.36). G3: plate_front, a level quad crossing the centreline (s -7.12 car right .. 9.98 car left, z 11.42-14.95, 17.1 x 3.52, 0.30 proud, blank; cross_centre lifts the never-past-centre rule for it only), photo-front 0.24. G1: nose_bumper_y0 face forward-facing to the fog-lamp floor (tilt <= 9.5 deg over z 8.8-11.0; d8S control 55.4 deg FAILS), crease at z 8.62, chin lip to (-71.66, 8.5) (0.10 from the old point); a literal vertical hold under the bulge is an inflection (lump), and the single tune flattened the bulge (outline 1.10) because it judges the raw profile, not S's silhouette: upper cps kept from d8S, outline 0.47. STILL-WRONG: foglamp@3d fog_out_bot 2.02 (was 1.36), tail_upper_y0 outline 0.62, headlamp lamp_top_far 1.56."
+  },
+  {
+   "round": "d8U",
+   "note": "optA C2 rulings (lead). Q1: fb_plan_hi and nose_plan_lo end at P_F = the arch_front rim point at z 17.02 (-55.838, -26.556) (d8T ends 1.657 / 0.908 away -> control FAIL); fb_plan_hi gets one more cp so the shelf stays >= 0.620 deep to x -58 and tapers monotonically to 0 over 2.16 mm; its last 4 mm blend inboard monotonically; fairness 0 on both; taper cps and ends locked; end_y / end_along_side (fb) and side_cap (nose_lo) dropped (P_F is 0.35 inboard of the shoulder). Re-tuned once: S3 mean 0.327 -> 0.314 but it broke two Q1 gates (fb last 4 mm not monotone, nose_plan_lo 4 wrong-sign samples) -> rejected, the pre-tune ends kept (no row worse than d8T). Look item grille NOT applied: widened to the headlamp (s_out 9.074, 0.30 divider) photo-front grille_opening 0.174 -> 0.389 and silver-front-left 0.367 -> 0.393; silver-front-left shows a body-colour grille frame from lamp to lamp around a narrower dark opening, so the body colour between opening and lamp is that frame (black on the owner's black car). d8T opening kept. STILL-WRONG: foglamp@3d fog_out_bot 2.02, headlamp lamp_top_far 1.56, tail_upper_y0 outline 0.62, tail_lamp@photo-side 0.58, plate_rear@white-1 0.55."
   }
  ]
 }

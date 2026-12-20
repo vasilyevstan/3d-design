@@ -46,6 +46,7 @@ numbers look.
 | R37 | (Round 19, iteration 24) "This is not 10/10, but there is some resemblance, I would say it is 4/10, review the details, discuss with models how to ensure we move in the right direction with the design." The owner's number is the anchor. | whole car |
 | R38 | (Round 19, iteration 37) "I think you are getting there ... there are too many inconsistencies on the body - not smooth surfaces, cracks, parts not matching each other; the similarity is getting there - you really think that this is similarity 10/10? the models really judged so? really? the challenger did not challenge that?" Smooth surfaces, no cracks, parts that meet; the challenger must say what is still wrong. | every surface and join |
 | R39 | (Round 20) Review the earlier work gently, deliberate with models why it could not produce a good result, plan a looped implementation that iterates over the **design** first and then creates the 3D model; "if you can find better sources to draw the design of a car - go ahead". Choices: loop until he says 10/10; the design book is published without waiting for him; this round ends at the closed exterior (Phase A). | process, references |
+| R40 | (Round 20, option A) "The sketches are very basic but maybe they can be a basis for drawing a model, if the face and tail still a miss - you need to correct it." Taken as the go-ahead for option A (face and tail as patches bounded by the design curves). | face, tail, process |
 
 **Trim sheet (owner, round 17):** master photograph = the black sedan in a yard, front three-quarter; rear boot spoiler: yes;
 headlamp wipers: no; windows: open (no glass); free sources only (no bought drawing).
@@ -64,6 +65,6 @@ blueprint and a numeric station table, as the aircraft were built. The round-18 
 kept only at the git tag `antares-r18-final`. The loop runs without stopping for the owner's look; he gives input as it
 comes.
 
-**Round 20 (R37–R39):** design first. The shape is settled in 2D sheets drawn over the registered photographs and the
+**Round 20 (R37–R40):** design first. The shape is settled in 2D sheets drawn over the registered photographs and the
 factory drawings, and only then built once as one designed skin (REVIEW.md, Step 60). Round 19 is kept at the git tag
 `antares-r19-final`.

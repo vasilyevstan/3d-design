@@ -100,7 +100,7 @@ def seed():
             dict(cam='photo-rear-left', line='boot_lid_rear_edge', side='LR')], points=['lid_rear_corner'], lock=[0])
         C['lid_rear_edge']['cp'][0] = C['crown_deck']['cp'][-1]
     C['dlo_top']['fair'] = {'except': [[0.0, 0.06], [0.95, 1.0]], 'note': 'rear tip and A-foot corners'}
-    D = dict(curves=C); seed_face_tail(D); add_traces(C)
+    D = dict(curves=C); seed_face_tail(D); add_traces(C); seed_d8(D)
     for cv in C.values():       # the round-19 rear-left camera misses its own hold-outs by 0.87 mm: shown, not judged
         for ck in cv.get('checks', []):
             if ck['cam'] == 'photo-rear-left': ck['info'] = True
@@ -109,7 +109,77 @@ def seed():
                      'step | inset | proud | edge | profile | hole | section; checks = traced photo lines (agents/ref/lines), '
                      'points = triangulated landmarks (points-solved.json). Seeded from stations.json (round d0); every '
                      'later change is a design round logged in REVIEW.md.',
-                fixed=dict(L=150.0, W=55.64, H=45.18, WB=87.29, track_front=46.70, track_rear=47.42), curves=C)
+                fixed=dict(L=150.0, W=55.64, H=45.18, WB=87.29, track_front=46.70, track_rear=47.42), curves=C, palette=D['palette'])
+
+
+def seed_d8(D):
+    """Design round d8 (option-A lead ruling section 3): the face and tail lines the first book left out, each seeded by
+    back-projecting its trace onto its band and judged against that trace. D1 indicator split, D3 tail-lamp tiers, the
+    fog lamp (photo-front shows a separate lens), D4 the dark tail panel (a palette region bounded by judged lines)."""
+    C = D['curves']; Lf = lambda cam: json.load(open(os.path.join(REF, 'lines', cam + '.json')))['lines']
+    from design import resample2, quad_to_cp, CURVES
+    CURVES.update(C)
+
+    def line_on_band(name, sheet, cam, ln, lo, hi, side, s_span, src, n=3):
+        uv = resample2(np.asarray(Lf(cam)[ln]['pts'], float), 2.0)
+        sz, dist = backproject_onto(D, cam, uv, lo, hi, side); sz = sz[dist < 3.0]
+        a, b = np.polyfit(sz[:, 0], sz[:, 1], 1) if np.ptp(sz[:, 0]) > np.ptp(sz[:, 1]) else (None, None)
+        if a is not None:       # a lengthwise line across the lamp: z(s) carried over the lamp's whole width
+            s = np.linspace(*s_span, n); cp = np.c_[s, a * s + b]
+        else:                   # an upright line: s(z), between its traced ends
+            a2, b2 = np.polyfit(sz[:, 1], sz[:, 0], 1); z = np.linspace(sz[:, 1].min(), sz[:, 1].max(), n); cp = np.c_[a2 * z + b2, z]
+        C[name] = dict(sheet=sheet, type='edge', on=[lo, hi], src=src, cp=np.round(cp, 3).tolist(),
+                       checks=[dict(cam=cam, line=ln, side=side)], points=[], fair={'skip': True})
+    s_in, s_out = C['tail_lamp']['quad'][0], C['tail_lamp']['quad'][1]
+    line_on_band('indicator_split', 'S3', 'photo-front', 'indicator_split_R', 'nose_plan_lo', 'nose_plan_hi', 'R', None,
+                 'd8 D1: divider between the corner indicator and the headlamp glass (photo-front, near lamp)')
+    for k in (1, 2):
+        line_on_band(f'tail_tier_{k}', 'S4', 'silver-rear-left', f'tail_tier_{k}_near', 'tail_plan_lo', 'tail_plan_hi', 'L',
+                     (s_in, s_out), f'd8 D3: tail-lamp tier divider {k} of 2 (three tiers; silver-rear-left near lamp), across the lamp')
+    # fog lamp: a rounded quad on the front bumper band from its four traced corners (near lamp, car right)
+    uv = np.asarray(Lf('photo-front')['foglamp_R']['pts'], float)
+    sz, _ = backproject_onto(D, 'photo-front', uv, 'fb_plan_lo', 'fb_plan_hi', 'R', zr=(4.0, 17.0))
+    q = [float(sz[:, 0].min()), float(sz[:, 0].max()), float(np.min(sz[:, 1])), float(np.min(sz[:, 1])),
+         float(np.max(sz[:, 1])), float(np.max(sz[:, 1])), 0.3]
+    C['foglamp'] = dict(sheet='S3', type='inset', on=['fb_plan_lo', 'fb_plan_hi'], closed=True, half=False, rect=False,
+                        quad=np.round(q, 3).tolist(), cp=np.round(quad_to_cp(q, False), 3).tolist(),
+                        src='d8: fog lamp, a separate lens in the lower bumper (photo-front foglamp_R near, foglamp_L far); rounded quad',
+                        checks=[dict(cam='photo-front', line='foglamp_R', side='R'), dict(cam='photo-front', line='foglamp_L', side='L')],
+                        points=[dict(name='fog_out_bot', side='L', w=1.0)])
+    # C1 G2 (lead, optA C1 fixes): two level grille slats across the grille half-quad, traced on photo-front (both halves)
+    gq = C['grille']['quad']
+    for k, z in ((1, 19.65), (2, 18.4)):
+        C[f'grille_slat_{k}'] = dict(sheet='S3', type='edge', on=['nose_plan_lo', 'nose_plan_hi'], half=True, lock=[0, 1, 2],
+                                     src=f'C1 G2: grille slat {k} of 2, a level line across the grille (photo-front grille_slat_{k}, both halves)',
+                                     cp=[[0.0, z], [round(gq[1] / 2, 3), z], [gq[1], z]], checks=[dict(cam='photo-front', line=f'grille_slat_{k}', side='LR')],
+                                     points=[], fair={'skip': True})
+    # C1 G3: the front plate, off-centre on the owner's car (near edge 6.9 right of the centreline, far edge 9.9 left): a
+    # quad that crosses the centreline (s < 0 = car right), standing 0.30 proud of S, blank
+    pq = [-6.9, 9.9, 11.0, 11.0, 14.9, 14.9, 0.15]
+    C['plate_front'] = dict(sheet='S3', type='proud', on=['fb_plan_lo', 'fb_plan_hi'], closed=True, half=False, rect=True, cross_centre=True,
+                            quad=pq, cp=np.round(quad_to_cp(pq, False), 3).tolist(), fair={'skip': True},
+                            src='C1 G3: front number plate (photo-front plate_front, 4 border corners), blank, 0.30 proud; off-centre to the car left',
+                            checks=[dict(cam='photo-front', line='plate_front', side='L')], points=[])
+    # C1 G1: the body-colour bumper face stands forward-facing (tilt <= 10 deg) down to the fog-lamp floor (z 8.7), creases
+    # there and tucks under as the black chin lip to the old bottom point; the face stays concave under the d8S bulge (a
+    # truly vertical hold under it is an inflection, a lump). The five lower control points are held in its tune
+    C['nose_bumper_y0']['cp'] = [[-71.66, 0.0, 8.5], [-73.36, 0.0, 8.58], [-73.42, 0.0, 8.62], [-73.45, 0.0, 8.68], [-73.62, 0.0, 9.9],
+                                 [-73.651, 0.0, 11.61], [-73.601, 0.0, 13.888], [-73.265, 0.0, 15.556], [-72.79, 0.0, 16.22]]
+    C['nose_bumper_y0']['lock'] = [0, 1, 2, 3, 4]
+    C['nose_bumper_y0']['src'] += '; C1 G1: forward-facing face to z 8.7, crease, chin-lip tuck below (trim_black)'
+    # optA C2 Q1 (lead): the bumper top edge and the wing bottom edge both end at P_F, the front arch rim at z 17.02; the shelf
+    # stays >= 0.60 deep to x -58 and tapers to 0 at P_F (one more cp on fb_plan_hi); taper cps and ends held
+    PF = [-55.838, -26.556, 17.02]
+    f, n = C['fb_plan_hi'], C['nose_plan_lo']
+    f['cp'] = f['cp'][:5] + [[-62.235, -27.3, 17.02], [-58.6, -27.5, 17.02], PF]; f['lock'] = [5, 6, 7]
+    f.pop('end_y', None); f.pop('end_along_side', None)
+    n['cp'] = n['cp'][:6] + [PF]; n['lock'] = [6]; n.pop('side_cap', None)
+    for c in (f, n): c['src'] += '; optA C2 Q1: ends at P_F, the front arch rim at z 17.02 (shelf >= 0.60 to x -58, then tapers to 0)'
+    D['palette'] = dict(tail_panel=dict(
+        colour='trim_black', band=['tail_plan_lo', 'tail_plan_hi'], half=True,
+        bounds=dict(s=[0.0, 'tail_lamp inner side (quad s_in)'], z=['tail_plan_lo (band bottom)', 'lid_rear_edge']),
+        src='d8 D4: silver-rear-left shows a black panel between the tail lamps, from the lid rear edge down to the bumper, with '
+            'the plate on it. No new line: its edges are lid_rear_edge, tail_lamp and the band bottom, each judged on that photo'))
 
 
 def backproject_onto(D, cam, uv, lo, hi, side, s_max=40.0, zr=(4.0, 32.0)):

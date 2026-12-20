@@ -287,3 +287,33 @@ of the matching section, with the candidate and the evidence.
   - The bumper ends seen in a long-lens side view are the near-side corners, not the centreline.
   - A camera fitted with "centreline at ±75" and a design ending at 148.2 lie on the same lines of sight.
   - Settle length from features with known size (number plates) or several views, never by scaling.
+
+## Round 20: option A, exact face and tail patches stitched to a refit body (Antares REVIEW.md Step 64)
+- **Exact patches do not join a smoothed fit at a corner.**
+  - The patches were exact on the designed surface. The body was a fair cage fit.
+  - Where a joint turned 90° into a level shelf, every weighting of the fit had a measured cost:
+    - joint weight 50 dragged a protected arch row to 0.59 mm;
+    - weight 20 left 0.42 mm steps;
+    - cage refinement at the corner closed the step but put a 0.19 mm lump in the flank.
+  - Prefer methods that cut details into one surface over methods that stitch two surfaces.
+- **Measure the stitch before the look.** C2 and C3 passed every patch gate (outlines 0.000, insets within 0.0013 mm)
+  and still read worse than the old model at whole-car distance, because of crumples at the zip. Judge whole-car pairs
+  at every checkpoint, not only at the end.
+- **The tuner and the sheet must judge the same thing.**
+  - After the designed surface replaced the ruled bands, the tuner still fitted the raw profile, while the sheet judged
+    the surface's silhouette.
+  - Three tunes improved their own residual and worsened the sheet (0.56 → 1.10, 0.39 → 0.41) or broke a ruled gate.
+  - Always re-judge on the sheet and keep the pre-tune design when it is worse.
+- **Rule the gate, not the shape.** "Hold the bumper face vertical to z 8.7" under a forward bulge is an inflection (a
+  lump). The gate the ruling actually needed, a fog-lamp face within 20° of forward, was met by a concave face (9.5°)
+  with a crease.
+- **Hidden generic constraints block legitimate shapes.** A "never past the centreline" penalty pinned an off-centre
+  front plate at 4.27 mm. Make such constraints explicit per curve (`cross_centre`), so that a ruled exception is
+  visible.
+- **A dark car hides frames.** On a black car the grille frame and the opening read as one black area. A silver car
+  showed a body-colour frame from lamp to lamp around a narrower opening, and the photo rows confirmed it (0.17 against
+  0.39). Check a light-coloured example before a "make it wider" look item.
+- **Weld the centreline.** Mirrored halves whose centre column sat 0.0005 mm off y 0 were never merged. That gave 31
+  crossings and a torn wedge. Build a band that crosses the centre as one mesh with an exact shared column.
+- **Read the colour layout before ruling it.** "Amber top tier" was wrong: the tail lamp splits vertically, amber
+  outboard on every tier. A crop of the photo settles it in a minute.

@@ -1,19 +1,19 @@
 {
- "round": "d7",
+ "round": "d8U",
  "sheets": {
   "S1": {
    "n": 31,
    "limit": 0.5,
-   "mean": 0.184,
-   "max": 0.621,
+   "mean": 0.197,
+   "max": 0.619,
    "fails": [
     "tail_upper_y0@photo-side:outline 0.62"
    ],
    "missing": [],
    "worst": [
     "tail_upper_y0@photo-side:outline 0.62 mm",
-    "nose_upper_y0@photo-side:outline 0.37 mm",
-    "arch_rear@photo-front:arch_RR 0.37 mm"
+    "nose_bumper_y0@photo-side:outline 0.47 mm",
+    "nose_upper_y0@photo-side:outline 0.37 mm"
    ],
    "lumps": [],
    "not_judged": [],
@@ -50,66 +50,72 @@
    "passed": true
   },
   "S3": {
-   "n": 20,
+   "n": 26,
    "limit": 0.4,
-   "mean": 0.213,
-   "max": 1.496,
+   "mean": 0.327,
+   "max": 2.022,
    "fails": [
-    "headlamp@photo-side:lamp_opening_L 0.74",
-    "headlamp@photo-front:lamp_top_far 1.50"
+    "headlamp@photo-side:lamp_opening_L 0.86",
+    "headlamp@photo-front:lamp_top_far 1.56",
+    "foglamp@3d:fog_out_bot_L 2.02"
    ],
    "missing": [],
    "worst": [
-    "headlamp@photo-front:lamp_top_far 1.50 mm",
-    "headlamp@photo-side:lamp_opening_L 0.74 mm",
-    "headlamp@photo-front:lamp_opening_R 0.22 mm"
+    "foglamp@3d:fog_out_bot_L 2.02 mm",
+    "headlamp@photo-front:lamp_top_far 1.56 mm",
+    "headlamp@photo-side:lamp_opening_L 0.86 mm"
    ],
    "lumps": [],
    "not_judged": [],
    "info": [
-    "bumper_front_top@silver-front-left:bumper_front_top 0.31 mm",
-    "bumper_front_top@white-4:bumper_front_top 0.95 mm",
-    "headlamp@photo-front:lamp_opening_L 1.70 mm",
-    "headlamp@silver-front-left:lamp_opening_near 0.94 mm",
-    "headlamp@silver-front-left:lamp_opening_far 0.38 mm",
-    "headlamp@white-4:lamp_opening_near 0.98 mm",
-    "headlamp@white-4:lamp_opening_far 1.46 mm",
-    "grille@silver-front-left:grille_opening 0.39 mm",
-    "grille@white-4:grille_opening 1.18 mm",
-    "nose_plan_hi@3d:bonnet_corner_L 0.49 mm"
+    "bumper_front_top@silver-front-left:bumper_front_top 0.30 mm",
+    "bumper_front_top@white-4:bumper_front_top 0.94 mm",
+    "headlamp@photo-front:lamp_opening_L 1.75 mm",
+    "headlamp@silver-front-left:lamp_opening_near 0.87 mm",
+    "headlamp@silver-front-left:lamp_opening_far 0.60 mm",
+    "headlamp@white-4:lamp_opening_near 0.99 mm",
+    "headlamp@white-4:lamp_opening_far 1.39 mm",
+    "grille@silver-front-left:grille_opening 0.37 mm",
+    "grille@white-4:grille_opening 1.20 mm",
+    "nose_plan_hi@3d:bonnet_corner_L 0.49 mm",
+    "foglamp@photo-front:foglamp_L 1.46 mm"
    ],
    "lost": [],
    "passed": false
   },
   "S4": {
-   "n": 26,
+   "n": 28,
    "limit": 0.5,
-   "mean": 0.198,
-   "max": 0.451,
-   "fails": [],
+   "mean": 0.252,
+   "max": 0.58,
+   "fails": [
+    "tail_lamp@photo-side:tail_lamp_L 0.58",
+    "plate_rear@white-1:plate_rear 0.55",
+    "plate_rear@3d:plate_R_bot_out@white_L 0.52"
+   ],
    "missing": [],
    "worst": [
-    "plate_rear@silver-rear-left:plate_rear 0.45 mm",
-    "tail_lamp@photo-side:tail_lamp_L 0.42 mm",
-    "lid_rear_edge@white-3:boot_lid_rear_edge 0.37 mm"
+    "tail_lamp@photo-side:tail_lamp_L 0.58 mm",
+    "plate_rear@white-1:plate_rear 0.55 mm",
+    "plate_rear@3d:plate_R_bot_out@white_L 0.52 mm"
    ],
    "lumps": [],
    "not_judged": [],
    "info": [
     "bumper_rear_top@white-5:bumper_rear_top 0.51 mm",
-    "tail_lamp@photo-rear-left:tail_lamp_L 1.86 mm",
-    "tail_lamp@silver-rear-left:tail_lamp_far 0.99 mm",
-    "tail_lamp@white-2:tail_lamp_far 0.56 mm",
-    "tail_lamp@white-3:tail_lamp_far 0.79 mm",
-    "tail_lamp@white-5:tail_lamp_near 0.40 mm",
-    "tail_lamp@white-5:tail_lamp_far 0.96 mm",
-    "lid_rear_edge@photo-rear-left:boot_lid_rear_edge 5.89 mm",
-    "lid_rear_edge@white-5:boot_lid_rear_edge 0.28 mm",
-    "plate_rear@photo-rear-left:plate_rear 4.93 mm",
+    "tail_lamp@photo-rear-left:tail_lamp_L 2.03 mm",
+    "tail_lamp@silver-rear-left:tail_lamp_far 0.60 mm",
+    "tail_lamp@white-2:tail_lamp_far 0.93 mm",
+    "tail_lamp@white-3:tail_lamp_far 0.94 mm",
+    "tail_lamp@white-5:tail_lamp_near 0.53 mm",
+    "tail_lamp@white-5:tail_lamp_far 1.36 mm",
+    "lid_rear_edge@photo-rear-left:boot_lid_rear_edge 6.17 mm",
+    "lid_rear_edge@white-5:boot_lid_rear_edge 0.26 mm",
+    "plate_rear@photo-rear-left:plate_rear 5.25 mm",
     "plate_rear@white-5:plate_rear 0.96 mm"
    ],
    "lost": [],
-   "passed": true
+   "passed": false
   }
  },
  "checks": [
@@ -163,9 +169,9 @@
    "kind": "line",
    "cam": "photo-side",
    "line": "outline",
-   "m2": 0.05548150656610028,
-   "t2m": 0.05530932386547885,
-   "m2t": 0.05548150656610028,
+   "m2": 0.4716195115685656,
+   "t2m": 0.42032881669945715,
+   "m2t": 0.4716195115685656,
    "info": false
   },
   {
@@ -174,9 +180,9 @@
    "kind": "line",
    "cam": "photo-side",
    "line": "outline",
-   "m2": 0.37159058022327984,
-   "t2m": 0.37159058022327984,
-   "m2t": 0.3197977215029654,
+   "m2": 0.37258838211228484,
+   "t2m": 0.37258838211228484,
+   "m2t": 0.32041075277779935,
    "info": false
   },
   {
@@ -185,9 +191,9 @@
    "kind": "line",
    "cam": "photo-side",
    "line": "outline",
-   "m2": 0.10480945524576586,
-   "t2m": 0.10480945524576586,
-   "m2t": 0.09892675183470152,
+   "m2": 0.10465916743179843,
+   "t2m": 0.10465916743179843,
+   "m2t": 0.10015291115383308,
    "info": false
   },
   {
@@ -196,9 +202,9 @@
    "kind": "line",
    "cam": "photo-side",
    "line": "outline",
-   "m2": 0.6211503143357866,
-   "t2m": 0.6211503143357866,
-   "m2t": 0.5364769253677422,
+   "m2": 0.6194391502828651,
+   "t2m": 0.6194391502828651,
+   "m2t": 0.5349289813922127,
    "info": false
   },
   {
@@ -609,9 +615,9 @@
    "kind": "line",
    "cam": "photo-side",
    "line": "bumper_front_strip",
-   "m2": 0.19090799839972575,
-   "t2m": 0.19029405750616768,
-   "m2t": 0.19090799839972575,
+   "m2": 0.1853360883251405,
+   "t2m": 0.18443580967333728,
+   "m2t": 0.1853360883251405,
    "info": false
   },
   {
@@ -620,9 +626,9 @@
    "kind": "line",
    "cam": "photo-front",
    "line": "bumper_front_strip",
-   "m2": 0.13317795484318135,
-   "t2m": 0.1308966540320091,
-   "m2t": 0.13317795484318135,
+   "m2": 0.1767507751143674,
+   "t2m": 0.1665209233076651,
+   "m2t": 0.1767507751143674,
    "info": false
   },
   {
@@ -631,9 +637,9 @@
    "kind": "line",
    "cam": "photo-side",
    "line": "bumper_rear_strip",
-   "m2": 0.03309231563566288,
-   "t2m": 0.030534311421578038,
-   "m2t": 0.03309231563566288,
+   "m2": 0.03982512055591051,
+   "t2m": 0.03840412580142005,
+   "m2t": 0.03982512055591051,
    "info": false
   },
   {
@@ -642,9 +648,9 @@
    "kind": "line",
    "cam": "photo-side",
    "line": "bumper_front_top",
-   "m2": 0.17693743515322538,
-   "t2m": 0.17611534458832362,
-   "m2t": 0.17693743515322538,
+   "m2": 0.17780639949717747,
+   "t2m": 0.17780639949717747,
+   "m2t": 0.17593806284534047,
    "info": false
   },
   {
@@ -653,9 +659,9 @@
    "kind": "line",
    "cam": "silver-front-left",
    "line": "bumper_front_top",
-   "m2": 0.3104733870902423,
-   "t2m": 0.3104733870902423,
-   "m2t": 0.3099394209172831,
+   "m2": 0.2965486368673939,
+   "t2m": 0.2965486368673939,
+   "m2t": 0.295201441549794,
    "info": true
   },
   {
@@ -664,9 +670,9 @@
    "kind": "line",
    "cam": "white-4",
    "line": "bumper_front_top",
-   "m2": 0.9512955670674502,
-   "t2m": 0.9512955670674502,
-   "m2t": 0.9502041321969861,
+   "m2": 0.9393423717417031,
+   "t2m": 0.9373584818362373,
+   "m2t": 0.9393423717417031,
    "info": true
   },
   {
@@ -675,9 +681,9 @@
    "kind": "line",
    "cam": "photo-side",
    "line": "bumper_rear_top",
-   "m2": 0.3480461862639579,
-   "t2m": 0.34752272477370705,
-   "m2t": 0.3480461862639579,
+   "m2": 0.3517460201091174,
+   "t2m": 0.35125381346150936,
+   "m2t": 0.3517460201091174,
    "info": false
   },
   {
@@ -686,9 +692,9 @@
    "kind": "line",
    "cam": "silver-rear-left",
    "line": "bumper_rear_top",
-   "m2": 0.15419628124714665,
-   "t2m": 0.15419628124714665,
-   "m2t": 0.15353336585737037,
+   "m2": 0.16168245075670176,
+   "t2m": 0.16168245075670176,
+   "m2t": 0.16116418628819804,
    "info": false
   },
   {
@@ -697,9 +703,9 @@
    "kind": "line",
    "cam": "white-1",
    "line": "bumper_rear_top",
-   "m2": 0.15634134933957058,
-   "t2m": 0.15634134933957058,
-   "m2t": 0.15479769874259325,
+   "m2": 0.15868987186687117,
+   "t2m": 0.15868987186687117,
+   "m2t": 0.15750014317028285,
    "info": false
   },
   {
@@ -708,9 +714,9 @@
    "kind": "line",
    "cam": "white-2",
    "line": "bumper_rear_top",
-   "m2": 0.06225704218423331,
-   "t2m": 0.06225704218423331,
-   "m2t": 0.0614549959473648,
+   "m2": 0.06567543126799925,
+   "t2m": 0.06567543126799925,
+   "m2t": 0.06299850997116967,
    "info": false
   },
   {
@@ -719,9 +725,9 @@
    "kind": "line",
    "cam": "white-3",
    "line": "bumper_rear_top",
-   "m2": 0.127038371274924,
-   "t2m": 0.127038371274924,
-   "m2t": 0.12274265520902232,
+   "m2": 0.12608446157860848,
+   "t2m": 0.12608446157860848,
+   "m2t": 0.12277216164446804,
    "info": false
   },
   {
@@ -730,9 +736,9 @@
    "kind": "line",
    "cam": "white-5",
    "line": "bumper_rear_top",
-   "m2": 0.5094262873900971,
-   "t2m": 0.5094262873900971,
-   "m2t": 0.5092830809362957,
+   "m2": 0.5085037406690274,
+   "t2m": 0.5085037406690274,
+   "m2t": 0.5084980053630629,
    "info": true
   },
   {
@@ -741,9 +747,9 @@
    "kind": "line",
    "cam": "photo-side",
    "line": "lamp_opening_L",
-   "m2": 0.7436678888102459,
-   "t2m": 0.4299313124106939,
-   "m2t": 0.7436678888102459,
+   "m2": 0.8641829275983542,
+   "t2m": 0.43958139527931284,
+   "m2t": 0.8641829275983542,
    "info": false
   },
   {
@@ -752,9 +758,9 @@
    "kind": "line",
    "cam": "photo-front",
    "line": "lamp_opening_L",
-   "m2": 1.696603968252097,
-   "t2m": 1.696603968252097,
-   "m2t": 1.469749281401515,
+   "m2": 1.7460927285092789,
+   "t2m": 1.7460927285092789,
+   "m2t": 1.5181992502574204,
    "info": true
   },
   {
@@ -763,9 +769,9 @@
    "kind": "line",
    "cam": "photo-front",
    "line": "lamp_opening_R",
-   "m2": 0.2247883097513171,
-   "t2m": 0.22449903945037833,
-   "m2t": 0.2247883097513171,
+   "m2": 0.22815682216691288,
+   "t2m": 0.2210993624964285,
+   "m2t": 0.22815682216691288,
    "info": false
   },
   {
@@ -774,9 +780,9 @@
    "kind": "line",
    "cam": "photo-front",
    "line": "lamp_top_far",
-   "m2": 1.4959910384135822,
-   "t2m": 1.4906393106874753,
-   "m2t": 1.4959910384135822,
+   "m2": 1.5636517213674164,
+   "t2m": 1.558980937394387,
+   "m2t": 1.5636517213674164,
    "info": false
   },
   {
@@ -785,9 +791,9 @@
    "kind": "line",
    "cam": "silver-front-left",
    "line": "lamp_opening_near",
-   "m2": 0.9368373304581096,
-   "t2m": 0.9368373304581096,
-   "m2t": 0.7839903647364352,
+   "m2": 0.8700792751839598,
+   "t2m": 0.8700792751839598,
+   "m2t": 0.7399625592867016,
    "info": true
   },
   {
@@ -796,9 +802,9 @@
    "kind": "line",
    "cam": "silver-front-left",
    "line": "lamp_opening_far",
-   "m2": 0.3802359342495976,
-   "t2m": 1.8005687859422326,
-   "m2t": 0.3802359342495976,
+   "m2": 0.5961069032671117,
+   "t2m": 1.7762834905297402,
+   "m2t": 0.5961069032671117,
    "info": true
   },
   {
@@ -807,9 +813,9 @@
    "kind": "line",
    "cam": "white-4",
    "line": "lamp_opening_near",
-   "m2": 0.9803314726808994,
-   "t2m": 0.9803314726808994,
-   "m2t": 0.9728286557626378,
+   "m2": 0.9855516883789688,
+   "t2m": 0.9855516883789688,
+   "m2t": 0.9784715125504766,
    "info": true
   },
   {
@@ -818,9 +824,9 @@
    "kind": "line",
    "cam": "white-4",
    "line": "lamp_opening_far",
-   "m2": 1.4571599311161372,
-   "t2m": 1.4571599311161372,
-   "m2t": 0.562151507622604,
+   "m2": 1.390449932018861,
+   "t2m": 1.390449932018861,
+   "m2t": 0.7507972554092699,
    "info": true
   },
   {
@@ -829,7 +835,7 @@
    "kind": "point",
    "cam": "3d",
    "line": "lamp_out_bot_L",
-   "m2": 0.09620114413334216,
+   "m2": 0.07835082011344743,
    "info": false
   },
   {
@@ -838,7 +844,7 @@
    "kind": "point",
    "cam": "3d",
    "line": "lamp_in_bot_L",
-   "m2": 0.16831473663170216,
+   "m2": 0.16247573078392485,
    "info": false
   },
   {
@@ -847,7 +853,7 @@
    "kind": "point",
    "cam": "3d",
    "line": "lamp_seam_top_L",
-   "m2": 0.0163896298172203,
+   "m2": 0.3628032756050193,
    "info": false
   },
   {
@@ -856,9 +862,9 @@
    "kind": "line",
    "cam": "photo-front",
    "line": "grille_opening",
-   "m2": 0.1752456775074221,
-   "t2m": 0.1747680899894291,
-   "m2t": 0.1752456775074221,
+   "m2": 0.17423178031617104,
+   "t2m": 0.17423178031617104,
+   "m2t": 0.17229155944903937,
    "info": false
   },
   {
@@ -867,9 +873,9 @@
    "kind": "line",
    "cam": "silver-front-left",
    "line": "grille_opening",
-   "m2": 0.39367061215784793,
-   "t2m": 0.39367061215784793,
-   "m2t": 0.38380696403295794,
+   "m2": 0.367209666340525,
+   "t2m": 0.367209666340525,
+   "m2t": 0.3639246040241207,
    "info": true
   },
   {
@@ -878,9 +884,9 @@
    "kind": "line",
    "cam": "white-4",
    "line": "grille_opening",
-   "m2": 1.1820794521253821,
-   "t2m": 1.1820794521253821,
-   "m2t": 1.1740403803438768,
+   "m2": 1.1962252115668899,
+   "t2m": 1.1962252115668899,
+   "m2t": 1.188231142619287,
    "info": true
   },
   {
@@ -889,9 +895,9 @@
    "kind": "line",
    "cam": "photo-side",
    "line": "tail_lamp_L",
-   "m2": 0.4162240215814872,
-   "t2m": 0.4162240215814872,
-   "m2t": 0.3913176354942689,
+   "m2": 0.5800941060599809,
+   "t2m": 0.5679610267399035,
+   "m2t": 0.5800941060599809,
    "info": false
   },
   {
@@ -900,9 +906,9 @@
    "kind": "line",
    "cam": "photo-rear-left",
    "line": "tail_lamp_L",
-   "m2": 1.8620542253179413,
-   "t2m": 1.8620542253179413,
-   "m2t": 1.8013722585529415,
+   "m2": 2.032402352604067,
+   "t2m": 2.032402352604067,
+   "m2t": 1.9146715849824083,
    "info": true
   },
   {
@@ -911,9 +917,9 @@
    "kind": "line",
    "cam": "silver-rear-left",
    "line": "tail_lamp_near",
-   "m2": 0.1477493282579603,
-   "t2m": 0.1477493282579603,
-   "m2t": 0.1473255135226643,
+   "m2": 0.14851472780119895,
+   "t2m": 0.14851472780119895,
+   "m2t": 0.14748131522378385,
    "info": false
   },
   {
@@ -922,9 +928,9 @@
    "kind": "line",
    "cam": "silver-rear-left",
    "line": "tail_lamp_far",
-   "m2": 0.9882859019185473,
-   "t2m": 0.9879254535600337,
-   "m2t": 0.9882859019185473,
+   "m2": 0.6032492892926214,
+   "t2m": 0.6025330050605522,
+   "m2t": 0.6032492892926214,
    "info": true
   },
   {
@@ -933,9 +939,9 @@
    "kind": "line",
    "cam": "white-1",
    "line": "tail_lamp_near",
-   "m2": 0.31025291443241015,
-   "t2m": 0.31025291443241015,
-   "m2t": 0.30877617394067586,
+   "m2": 0.4737980193608299,
+   "t2m": 0.4737980193608299,
+   "m2t": 0.46954628092966955,
    "info": false
   },
   {
@@ -944,9 +950,9 @@
    "kind": "line",
    "cam": "white-2",
    "line": "tail_lamp_near",
-   "m2": 0.09328081801604293,
-   "t2m": 0.09328081801604293,
-   "m2t": 0.09084434581518,
+   "m2": 0.16780183603848964,
+   "t2m": 0.16780183603848964,
+   "m2t": 0.16612630570179554,
    "info": false
   },
   {
@@ -955,9 +961,9 @@
    "kind": "line",
    "cam": "white-2",
    "line": "tail_lamp_far",
-   "m2": 0.5592997617954911,
-   "t2m": 0.5592997617954911,
-   "m2t": 0.5428189334163519,
+   "m2": 0.9349510636161049,
+   "t2m": 0.9323571238472828,
+   "m2t": 0.9349510636161049,
    "info": true
   },
   {
@@ -966,9 +972,9 @@
    "kind": "line",
    "cam": "white-3",
    "line": "tail_lamp_near",
-   "m2": 0.1685083527536644,
-   "t2m": 0.1685083527536644,
-   "m2t": 0.16371335654727662,
+   "m2": 0.2505890632942035,
+   "t2m": 0.2505890632942035,
+   "m2t": 0.25025627422681573,
    "info": false
   },
   {
@@ -977,9 +983,9 @@
    "kind": "line",
    "cam": "white-3",
    "line": "tail_lamp_far",
-   "m2": 0.7939259024989058,
-   "t2m": 0.7939259024989058,
-   "m2t": 0.7925700988984185,
+   "m2": 0.9373935930770283,
+   "t2m": 0.9271819513937413,
+   "m2t": 0.9373935930770283,
    "info": true
   },
   {
@@ -988,9 +994,9 @@
    "kind": "line",
    "cam": "white-5",
    "line": "tail_lamp_near",
-   "m2": 0.39553457499182065,
-   "t2m": 0.39553457499182065,
-   "m2t": 0.37538425903650124,
+   "m2": 0.5288140431430143,
+   "t2m": 0.5288140431430143,
+   "m2t": 0.5208244592360579,
    "info": true
   },
   {
@@ -999,9 +1005,9 @@
    "kind": "line",
    "cam": "white-5",
    "line": "tail_lamp_far",
-   "m2": 0.9626602782642236,
-   "t2m": 0.9626602782642236,
-   "m2t": 0.9618500408832952,
+   "m2": 1.355752880911799,
+   "t2m": 1.355752880911799,
+   "m2t": 1.3532969672107817,
    "info": true
   },
   {
@@ -1010,7 +1016,7 @@
    "kind": "point",
    "cam": "3d",
    "line": "tl_out_top_L",
-   "m2": 0.2591297080020597,
+   "m2": 0.4056425787693197,
    "info": false
   },
   {
@@ -1019,9 +1025,9 @@
    "kind": "line",
    "cam": "photo-rear-left",
    "line": "boot_lid_rear_edge",
-   "m2": 5.888177340928498,
-   "t2m": 5.888177340928498,
-   "m2t": 2.762226192019772,
+   "m2": 6.171649551321699,
+   "t2m": 6.171649551321699,
+   "m2t": 2.819401784936392,
    "info": true
   },
   {
@@ -1030,9 +1036,9 @@
    "kind": "line",
    "cam": "silver-rear-left",
    "line": "boot_lid_rear_edge",
-   "m2": 0.08710514303001807,
-   "t2m": 0.08710514303001807,
-   "m2t": 0.08706947728146021,
+   "m2": 0.11214139402445933,
+   "t2m": 0.11214139402445933,
+   "m2t": 0.11203203257539135,
    "info": false
   },
   {
@@ -1041,9 +1047,9 @@
    "kind": "line",
    "cam": "white-1",
    "line": "boot_lid_rear_edge",
-   "m2": 0.2534413128160625,
-   "t2m": 0.21883996416871834,
-   "m2t": 0.2534413128160625,
+   "m2": 0.3439528733267534,
+   "t2m": 0.3128143321514525,
+   "m2t": 0.3439528733267534,
    "info": false
   },
   {
@@ -1052,9 +1058,9 @@
    "kind": "line",
    "cam": "white-2",
    "line": "boot_lid_rear_edge",
-   "m2": 0.1701956764439402,
-   "t2m": 0.1701956764439402,
-   "m2t": 0.1330698493022981,
+   "m2": 0.2071384003443866,
+   "t2m": 0.2071384003443866,
+   "m2t": 0.17104098781525373,
    "info": false
   },
   {
@@ -1063,9 +1069,9 @@
    "kind": "line",
    "cam": "white-3",
    "line": "boot_lid_rear_edge",
-   "m2": 0.3733405853956341,
-   "t2m": 0.3733405853956341,
-   "m2t": 0.333872755845845,
+   "m2": 0.42152700310714736,
+   "t2m": 0.42152700310714736,
+   "m2t": 0.3753984375154407,
    "info": false
   },
   {
@@ -1074,9 +1080,9 @@
    "kind": "line",
    "cam": "white-5",
    "line": "boot_lid_rear_edge",
-   "m2": 0.2815753338889285,
-   "t2m": 0.2815753338889285,
-   "m2t": 0.2809112343323029,
+   "m2": 0.25920789471309746,
+   "t2m": 0.25920789471309746,
+   "m2t": 0.2581172551942576,
    "info": true
   },
   {
@@ -1093,7 +1099,7 @@
    "kind": "point",
    "cam": "3d",
    "line": "lamp_out_bot_on_band",
-   "m2": 0.0669603258787138
+   "m2": 0.02390845088251498
   },
   {
    "sheet": "S3",
@@ -1101,7 +1107,7 @@
    "kind": "point",
    "cam": "3d",
    "line": "lamp_in_bot_on_band",
-   "m2": 0.09055973307314974
+   "m2": 0.08828893820185049
   },
   {
    "sheet": "S3",
@@ -1109,7 +1115,7 @@
    "kind": "point",
    "cam": "3d",
    "line": "lamp_seam_top_on_band",
-   "m2": 0.004974569648011475
+   "m2": 0.36404137072080395
   },
   {
    "sheet": "S3",
@@ -1144,7 +1150,7 @@
    "kind": "point",
    "cam": "3d",
    "line": "lamp_out_bot_L",
-   "m2": 0.16092368133999604,
+   "m2": 0.11747050268332336,
    "info": false
   },
   {
@@ -1161,7 +1167,7 @@
    "kind": "point",
    "cam": "3d",
    "line": "tl_out_top_on_band",
-   "m2": 0.03908756693979816
+   "m2": 0.2452291969815424
   },
   {
    "sheet": "S4",
@@ -1178,7 +1184,7 @@
    "kind": "line",
    "cam": "photo-side",
    "line": "band_centre_tie",
-   "m2": 0.10863928048858469
+   "m2": 0.3479815068464546
   },
   {
    "sheet": "S3",
@@ -1186,7 +1192,7 @@
    "kind": "point",
    "cam": "3d",
    "line": "fog_out_bot_on_band",
-   "m2": 0.015147167973227646
+   "m2": 0.0549158122616994
   },
   {
    "sheet": "S3",
@@ -1211,9 +1217,9 @@
    "kind": "line",
    "cam": "photo-rear-left",
    "line": "plate_rear",
-   "m2": 4.925795666834276,
-   "t2m": 4.925795666834276,
-   "m2t": 2.663258092427255,
+   "m2": 5.2534991978855645,
+   "t2m": 5.2534991978855645,
+   "m2t": 2.8971491874633513,
    "info": true
   },
   {
@@ -1222,9 +1228,9 @@
    "kind": "line",
    "cam": "silver-rear-left",
    "line": "plate_rear",
-   "m2": 0.45054034232300294,
-   "t2m": 0.44909577923371197,
-   "m2t": 0.45054034232300294,
+   "m2": 0.10846287190263387,
+   "t2m": 0.10835461265198794,
+   "m2t": 0.10846287190263387,
    "info": false
   },
   {
@@ -1233,9 +1239,9 @@
    "kind": "line",
    "cam": "white-1",
    "line": "plate_rear",
-   "m2": 0.28015903166328876,
-   "t2m": 0.28015903166328876,
-   "m2t": 0.2737650347202141,
+   "m2": 0.5502367604783397,
+   "t2m": 0.5502367604783397,
+   "m2t": 0.54823444902122,
    "info": false
   },
   {
@@ -1244,9 +1250,9 @@
    "kind": "line",
    "cam": "white-2",
    "line": "plate_rear",
-   "m2": 0.127842915104078,
-   "t2m": 0.127842915104078,
-   "m2t": 0.12284819593653976,
+   "m2": 0.3857148251744286,
+   "t2m": 0.38224314079386346,
+   "m2t": 0.3857148251744286,
    "info": false
   },
   {
@@ -1255,9 +1261,9 @@
    "kind": "line",
    "cam": "white-3",
    "line": "plate_rear",
-   "m2": 0.1576637014269791,
-   "t2m": 0.15414110836249992,
-   "m2t": 0.1576637014269791,
+   "m2": 0.3897781102987154,
+   "t2m": 0.3897781102987154,
+   "m2t": 0.3882093098972678,
    "info": false
   },
   {
@@ -1266,9 +1272,9 @@
    "kind": "line",
    "cam": "white-5",
    "line": "plate_rear",
-   "m2": 0.960854165499528,
-   "t2m": 0.9605686990979381,
-   "m2t": 0.960854165499528,
+   "m2": 0.9584079752614576,
+   "t2m": 0.9572610139460483,
+   "m2t": 0.9584079752614576,
    "info": true
   },
   {
@@ -1277,7 +1283,7 @@
    "kind": "point",
    "cam": "3d",
    "line": "plate_R_top_out@white_L",
-   "m2": 0.26022075098900227,
+   "m2": 0.10804706579913205,
    "info": false
   },
   {
@@ -1286,7 +1292,104 @@
    "kind": "point",
    "cam": "3d",
    "line": "plate_R_bot_out@white_L",
-   "m2": 0.34186061225476994,
+   "m2": 0.5151300909156262,
+   "info": false
+  },
+  {
+   "sheet": "S3",
+   "curve": "indicator_split",
+   "kind": "line",
+   "cam": "photo-front",
+   "line": "indicator_split_R",
+   "m2": 0.07612991963684707,
+   "t2m": 0.07612991963684707,
+   "m2t": 0.07503278892490481,
+   "info": false
+  },
+  {
+   "sheet": "S4",
+   "curve": "tail_tier_1",
+   "kind": "line",
+   "cam": "silver-rear-left",
+   "line": "tail_tier_1_near",
+   "m2": 0.21299367333511424,
+   "t2m": 0.21299367333511424,
+   "m2t": 0.2128525634764265,
+   "info": false
+  },
+  {
+   "sheet": "S4",
+   "curve": "tail_tier_2",
+   "kind": "line",
+   "cam": "silver-rear-left",
+   "line": "tail_tier_2_near",
+   "m2": 0.17841048770724768,
+   "t2m": 0.17841048770724768,
+   "m2t": 0.1756006067857867,
+   "info": false
+  },
+  {
+   "sheet": "S3",
+   "curve": "foglamp",
+   "kind": "line",
+   "cam": "photo-front",
+   "line": "foglamp_R",
+   "m2": 0.20722227635957902,
+   "t2m": 0.20692248488564194,
+   "m2t": 0.20722227635957902,
+   "info": false
+  },
+  {
+   "sheet": "S3",
+   "curve": "foglamp",
+   "kind": "line",
+   "cam": "photo-front",
+   "line": "foglamp_L",
+   "m2": 1.4609653463335568,
+   "t2m": 1.0205505502306391,
+   "m2t": 1.4609653463335568,
+   "info": true
+  },
+  {
+   "sheet": "S3",
+   "curve": "foglamp",
+   "kind": "point",
+   "cam": "3d",
+   "line": "fog_out_bot_L",
+   "m2": 2.022016380841372,
+   "info": false
+  },
+  {
+   "sheet": "S3",
+   "curve": "grille_slat_1",
+   "kind": "line",
+   "cam": "photo-front",
+   "line": "grille_slat_1",
+   "m2": 0.23814408133675555,
+   "t2m": 0.23814408133675555,
+   "m2t": 0.22743416012585044,
+   "info": false
+  },
+  {
+   "sheet": "S3",
+   "curve": "grille_slat_2",
+   "kind": "line",
+   "cam": "photo-front",
+   "line": "grille_slat_2",
+   "m2": 0.3567213279086775,
+   "t2m": 0.3567213279086775,
+   "m2t": 0.3541487647599281,
+   "info": false
+  },
+  {
+   "sheet": "S3",
+   "curve": "plate_front",
+   "kind": "line",
+   "cam": "photo-front",
+   "line": "plate_front",
+   "m2": 0.2435204504815373,
+   "t2m": 0.2435204504815373,
+   "m2t": 0.22280355701991014,
    "info": false
   }
  ],
@@ -1436,6 +1539,34 @@
    null
   ],
   "plate_rear": [
+   0,
+   null
+  ],
+  "indicator_split": [
+   0,
+   null
+  ],
+  "tail_tier_1": [
+   0,
+   null
+  ],
+  "tail_tier_2": [
+   0,
+   null
+  ],
+  "foglamp": [
+   0,
+   null
+  ],
+  "grille_slat_1": [
+   0,
+   null
+  ],
+  "grille_slat_2": [
+   0,
+   null
+  ],
+  "plate_front": [
    0,
    null
   ]

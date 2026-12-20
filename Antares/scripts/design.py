@@ -130,9 +130,42 @@ def quad_to_poly(q, s_seam=None):
     return [[s0, zt0, r], [s1, zt1, r], [s1, zb1, r], [sj, zb1, 0.15], [sj - 0.05, zb0, 0.15], [s0, zb0, r]]
 
 
+PROFILE_OFFSET = not os.environ.get('ANTARES_RULED_BANDS')     # 1 -> delta = 0 (the ruled band: GA1/GA4 negative control)
+DELTA_FADE = {'fb_plan_hi': (15.5, 17.02), 'rb_plan_hi': (17.5, 18.3)}  # optA amendment 1 M1: smoothstep to 0 at the shelf edge
+
+
+def band_delta(lo, hi, z):
+    """Outward offset (mm) of the band's y-0 profile from the ruled band's centre at heights z (optA amendment 1): the
+    profile is read from the typed curve itself, held at its end values outside its z range, and faded by a smoothstep
+    to 0 at a bumper's top edge so the shelf edge stays the plan curve."""
+    z = np.atleast_1d(np.asarray(z, float))
+    sil = CURVES[hi].get('sil') or CURVES[lo].get('sil')
+    if not PROFILE_OFFSET or not sil: return np.zeros_like(z)
+    P = evaluate(CURVES[sil['profile']], 600); o = np.argsort(P[:, 2]); zl, zh = CURVES[lo]['cp'][0][2], CURVES[hi]['cp'][0][2]
+    w = np.clip((z - zl) / (zh - zl), 0.0, 1.0); bx = plan_at(lo, [0.0])[0, 0] * (1 - w) + plan_at(hi, [0.0])[0, 0] * w
+    d = np.interp(z, P[o, 2], P[o, 0]) - bx; d = -d if sil.get('side', 'max') == 'min' else d
+    if hi in DELTA_FADE:
+        a, b = DELTA_FADE[hi]; t = np.clip((z - a) / (b - a), 0.0, 1.0); d = d * (1 - (3 * t * t - 2 * t ** 3))
+    return d
+
+
+def band_xyz(lo, hi, s, z, cv=None):
+    """The band surface S(s, z) = ruled blend of the two plan curves + band_delta(z) along the unit outward horizontal
+    normal of the blended plan curve at s (optA amendment 1: one surface for the design and the model). Outside the band's
+    heights the nearer plan curve is used (the under-roll below a bumper is its lower plan moved by the profile)."""
+    cv = cv or {}; s = np.atleast_1d(np.asarray(s, float)); z = np.atleast_1d(np.asarray(z, float))
+    zl, zh = CURVES[lo]['cp'][0][2], CURVES[hi]['cp'][0][2]; w = np.clip((z - zl) / (zh - zl), 0.0, 1.0)[:, None]
+    P = on_plan(lo, s, cv) * (1 - w) + on_plan(hi, s, cv) * w; P[:, 2] = z
+    d = band_delta(lo, hi, z)
+    if np.any(d != 0):
+        e = 0.05; T = (on_plan(lo, s + e, cv) - on_plan(lo, s - e, cv)) * (1 - w) + (on_plan(hi, s + e, cv) - on_plan(hi, s - e, cv)) * w
+        n = np.c_[-T[:, 1], T[:, 0]]; n /= np.linalg.norm(n, axis=1)[:, None] + 1e-12
+        n *= np.where((n * P[:, :2]).sum(1) < 0, -1.0, 1.0)[:, None]; P[:, :2] += n * d[:, None]
+    return P
+
+
 def band_point(cv, s, z):
-    lo, hi = cv['on']; zl, zh = CURVES[lo]['cp'][0][2], CURVES[hi]['cp'][0][2]; w = (z - zl) / (zh - zl)
-    P = on_plan(lo, [s], cv) * (1 - w) + on_plan(hi, [s], cv) * w; P[0, 2] = z; return P[0]
+    lo, hi = cv['on']; return band_xyz(lo, hi, [s], [z], cv)[0]
 
 
 def poly_corner_xyz(cv, V, tag):
@@ -157,9 +190,11 @@ def plan_len(name):
 
 def on_plan(name, s, cv):
     """plan_at for an outline drawn on a band: s from the centreline, or ('from_end') back from the band's side end, so a
-    line that runs mostly along the side keeps its place there when the centre moves."""
+    line that runs mostly along the side keeps its place there when the centre moves. s < 0 is the mirrored (car-right)
+    side, for an outline that crosses the centreline off-centre (the front plate)."""
     s = np.asarray(s, float)
-    return plan_at(name, plan_len(name) - s if cv.get('from_end') else s)
+    s = plan_len(name) - s if cv.get('from_end') else s
+    P = plan_at(name, np.abs(s)); P[s < 0, 1] *= -1.0; return P
 
 
 def quad_corner(name):
@@ -179,8 +214,7 @@ def quad_corner_xyz(cv, q, which):
     rr = max(0.15, min(r, 0.45 * abs(s1 - s0), 0.45 * abs((zt0 if which.startswith('in') else zt1) - (zb0 if which.startswith('in') else zb1))))
     d = rr * (1 - 1 / np.sqrt(2)) if not (cv.get('half') and which.startswith('in')) else 0.0
     s += d if which.startswith('in') else -d; z += -d if which.endswith('top') else d
-    lo, hi = cv['on']; zl, zh = CURVES[lo]['cp'][0][2], CURVES[hi]['cp'][0][2]; w = (z - zl) / (zh - zl)
-    P = on_plan(lo, [s], cv) * (1 - w) + on_plan(hi, [s], cv) * w; P[0, 2] = z; return P[0]
+    return band_point(cv, s, z)
 
 
 def tspan(t0, t1, m):
@@ -191,9 +225,7 @@ def tspan(t0, t1, m):
 def evaluate(cv, m=200, t0=0.0, t1=1.0):
     t = tspan(t0, t1, m)
     if 'on' not in cv: return bspline(cv['cp'], t)
-    sz = bspline(cv['cp'], t); lo, hi = cv['on']; zl, zh = CURVES[lo]['cp'][0][2], CURVES[hi]['cp'][0][2]
-    w = ((sz[:, 1] - zl) / (zh - zl))[:, None]; P = on_plan(lo, sz[:, 0], cv) * (1 - w) + on_plan(hi, sz[:, 0], cv) * w
-    P[:, 2] = sz[:, 1]; return P
+    sz = bspline(cv['cp'], t); lo, hi = cv['on']; return band_xyz(lo, hi, sz[:, 0], sz[:, 1], cv)
 
 
 def band_visible(cv, m, t0, t1, side, cam):
@@ -204,7 +236,7 @@ def band_visible(cv, m, t0, t1, side, cam):
     t = tspan(t0, t1, m); sz = bspline(cv['cp'], t); lo, hi = cv['on']
     zl, zh = CURVES[lo]['cp'][0][2], CURVES[hi]['cp'][0][2]; w = ((sz[:, 1] - zl) / (zh - zl))[:, None]
     e = 0.05; T = (on_plan(lo, sz[:, 0] + e, cv) - on_plan(lo, sz[:, 0] - e, cv)) * (1 - w) + (on_plan(hi, sz[:, 0] + e, cv) - on_plan(hi, sz[:, 0] - e, cv)) * w
-    P = on_plan(lo, sz[:, 0], cv) * (1 - w) + on_plan(hi, sz[:, 0], cv) * w
+    P = band_xyz(lo, hi, sz[:, 0], sz[:, 1], cv)
     n = np.c_[-T[:, 1], T[:, 0]]; n *= np.where((n * P[:, :2]).sum(1) < 0, -1.0, 1.0)[:, None]
     O = np.asarray(cam['location'], float)
     def vis(Pn, nn): return (nn * (Pn[:, :2] - O[:2])).sum(1) < 0
@@ -218,12 +250,8 @@ def band_visible(cv, m, t0, t1, side, cam):
 def sil_points(P, band, cam):
     """Profile points at y 0 -> the band points that make the side-view outline at the same heights (perspective: the
     outline of a rounded end is drawn by points nearer the camera, which look longer). band = [lo, hi, 'max'|'min']."""
-    lo, hi, side = band; zl, zh = CURVES[lo]['cp'][0][2], CURVES[hi]['cp'][0][2]; s = np.linspace(0.0, 45.0, 90)
-    Lo, Hi = plan_at(lo, s), plan_at(hi, s)
-    w = np.clip((P[:, 2] - zl) / (zh - zl), 0.0, 1.0)[:, None, None]
-    B = Lo[None] * (1 - w) + Hi[None] * w                      # (m, s, 3) band plan sections at each profile height
-    G = np.empty((len(P), len(s), 3)); G[..., 0] = P[:, None, 0] + B[..., 0] - B[:, :1, 0]; G[..., 1] = B[..., 1]
-    G[..., 2] = P[:, None, 2]
+    lo, hi, side = band; s = np.linspace(0.0, 45.0, 90); m = len(P)
+    G = band_xyz(lo, hi, np.tile(s, m), np.repeat(P[:, 2], len(s))).reshape(m, len(s), 3)   # the surface S at the profile heights
     u = project(cam, G.reshape(-1, 3))[0][:, 0].reshape(len(P), len(s))
     j = np.argmax(u, 1) if side == 'max' else np.argmin(u, 1)
     return G[np.arange(len(P)), j]
@@ -490,9 +518,8 @@ class Ctx:
 
 
 def surf_dist(lo, hi, X):
-    """Plan distance (mm) from landmark X to the band surface blended between plan curves lo and hi at X's height."""
-    zl, zh = CURVES[lo]['cp'][0][2], CURVES[hi]['cp'][0][2]; w = (X[2] - zl) / (zh - zl)
-    s = np.linspace(-1.0, 90.0, 1800); P = plan_at(lo, s) * (1 - w) + plan_at(hi, s) * w
+    """Plan distance (mm) from landmark X to the band surface S at X's height."""
+    s = np.linspace(-1.0, 90.0, 1800); P = band_xyz(lo, hi, s, np.full(len(s), X[2]))
     return float(np.min(np.linalg.norm(P[:, :2] - X[:2], axis=1)))
 
 
@@ -689,9 +716,9 @@ def _problem(D, ctx, name, smooth=0.02, prior=0.02, lock_ends=False, fairw=1.0):
     pts = [(dict(pk, curve=rn), mirror(np.asarray(ctx.P[pk['name']]['xyz_L'], float)[None], pk.get('side', 'L'))[0])
            for rn, rc in [(name, cv)] + riders for pk in rc.get('points', []) if pk['name'] in ctx.P and not pk.get('info')]   # riders' points judge a plan curve too
 
-    if 'quad' in cv:        # a rounded quad is tuned through its 7 numbers (the centreline side fixed for a half)
+    if 'quad' in cv:        # a rounded quad is tuned through its 7 numbers (the centreline side fixed for a half; 'lock' = held numbers)
         Q0 = np.asarray(cv['quad'], float)
-        var = [(i, 'q') for i in range(7) if not (cv.get('half') and i == 0) and not (cv.get('rect') and i in (3, 5))]
+        var = [(i, 'q') for i in range(7) if not (cv.get('half') and i == 0) and not (cv.get('rect') and i in (3, 5)) and i not in cv.get('lock', [])]
     if 'poly' in cv:        # a rounded polygon: every corner's s, z and radius
         Q0 = np.asarray(cv['poly'], float).ravel(); var = [(i, 'q') for i in range(len(Q0))]
 
@@ -764,7 +791,8 @@ def _problem(D, ctx, name, smooth=0.02, prior=0.02, lock_ends=False, fairw=1.0):
             r.append([point_dist(Q, X, pk) * pk.get('w', 2.0)])
         if 'on' in cv:              # an outline drawn on a band stays inside it (no extrapolation above, below or past the centre)
             zl_, zh_ = CURVES[cv['on'][0]]['cp'][0][2], CURVES[cv['on'][1]]['cp'][0][2]
-            past = np.maximum(0.0, P[:, 0] - plan_len(cv['on'][1])) if cv.get('from_end') else np.maximum(0.0, -P[:, 0])   # never past the centre
+            past = (np.maximum(0.0, P[:, 0] - plan_len(cv['on'][1])) if cv.get('from_end')
+                    else np.zeros(len(P)) if cv.get('cross_centre') else np.maximum(0.0, -P[:, 0]))   # never past the centre (unless ruled across it)
             r.append(30.0 * np.r_[np.maximum(0.0, P[:, 1] - zh_ - 0.05), np.maximum(0.0, zl_ - 0.05 - P[:, 1]), past])
         if cv.get('zmono'):         # a centreline end profile climbs: no hook at its top
             r.append(30.0 * np.maximum(0.0, -cv['zmono'] * np.diff(P[:, 2])))
@@ -912,7 +940,7 @@ def draw_book(D, S, out, rnd):
                     dr.line([tuple(p) for p in tf(P * [1, sd, 1])], fill=TYPE_COL['section'], width=2)
         for n in names:
             cv = D['curves'][n]; P = polys[n]; col = TYPE_COL.get(cv.get('type'), (0, 0, 0))
-            for sd in ((1, -1) if both and cv.get('fixed', {}).get('y') != 0.0 else (1,)):
+            for sd in ((1, -1) if both and cv.get('fixed', {}).get('y') != 0.0 and not cv.get('cross_centre') else (1,)):
                 q = tf(P * [1, sd, 1]); dr.line([tuple(p) for p in q], fill=col, width=3 if view != 'front' else 2)
         img.paste(sub, (x0, y0)); dr = ImageDraw.Draw(img); dr.rectangle(box, outline=(200, 200, 200))
         dr.text((x0 + 8, y0 + 6), title, fill=(0, 0, 0), font=Fs)

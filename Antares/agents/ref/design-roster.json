@@ -49,20 +49,26 @@
    "fb_plan_hi@3d:fog_out_bot_on_band",
    "fb_plan_hi@photo-side:band_centre_tie",
    "fb_plan_lo@3d:fog_out_bot_L",
+   "foglamp@3d:fog_out_bot_L",
+   "foglamp@photo-front:foglamp_R",
    "grille@photo-front:grille_opening",
+   "grille_slat_1@photo-front:grille_slat_1",
+   "grille_slat_2@photo-front:grille_slat_2",
    "headlamp@3d:lamp_in_bot_L",
    "headlamp@3d:lamp_out_bot_L",
    "headlamp@3d:lamp_seam_top_L",
    "headlamp@photo-front:lamp_opening_R",
    "headlamp@photo-front:lamp_top_far",
    "headlamp@photo-side:lamp_opening_L",
+   "indicator_split@photo-front:indicator_split_R",
    "nose_plan_hi@3d:lamp_in_bot_on_band",
    "nose_plan_hi@3d:lamp_out_bot_on_band",
    "nose_plan_hi@3d:lamp_seam_top_L",
    "nose_plan_hi@3d:lamp_seam_top_on_band",
    "nose_plan_hi@photo-side:band_centre_tie",
    "nose_plan_lo@3d:lamp_in_bot_L",
-   "nose_plan_lo@3d:lamp_out_bot_L"
+   "nose_plan_lo@3d:lamp_out_bot_L",
+   "plate_front@photo-front:plate_front"
   ],
   "S4": [
    "bumper_rear_strip@photo-side:bumper_rear_strip",
@@ -90,7 +96,9 @@
    "tail_lamp@white-3:tail_lamp_near",
    "tail_plan_hi@3d:tl_out_top_L",
    "tail_plan_hi@3d:tl_out_top_on_band",
-   "tail_plan_hi@photo-side:band_centre_tie"
+   "tail_plan_hi@photo-side:band_centre_tie",
+   "tail_tier_1@silver-rear-left:tail_tier_1_near",
+   "tail_tier_2@silver-rear-left:tail_tier_2_near"
   ]
  },
  "shown": {
@@ -123,6 +131,7 @@
   "lid_rear_edge@white-5:boot_lid_rear_edge": "weak registration: 3 accepted points (< 6)",
   "nose_plan_hi@3d:bonnet_corner_L": "bonnet edge, 0.45 behind and 0.29 above the lamp-top seam across the shut; judged on bonnet_shut",
   "plate_rear@photo-rear-left:plate_rear": "info",
-  "plate_rear@white-5:plate_rear": "weak registration: 3 accepted points (< 6)"
+  "plate_rear@white-5:plate_rear": "weak registration: 3 accepted points (< 6)",
+  "foglamp@photo-front:foglamp_L": "far fog lamp: the far side of photo-front misses by 12-29 px even with the camera refined (grazing view; book-1 ruling for the far lamp_opening_L); shown, not judged. Near lamp judged 0.23"
  }
 }

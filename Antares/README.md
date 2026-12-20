@@ -58,8 +58,7 @@ Round 20 separates the two jobs:
 
 ## Status
 
-**Round 20 stopped at the panel's ruled limit: iteration 37 (`Exterior-study.blend`) stays the model, and the next step is the owner's decision.**
-- **Design:** round d7 is the current design book. S2 and S4 pass. S1 (tail outline 0.62) and S3 (far headlamp top 1.50, side-photo lamp 0.74) carry their rows from d6.
-- **Builds:** three bodies were built from the curves (`scripts/body.py`), and none beat 37 at the face. The last one, a fair fit of the d7 curves, proves the sides and rear quarter smooth with no crossings.
-- **Why it stopped:** neither that fit's face and tail nor 37's (which do not meet the new body: steps up to 2.7 mm) gave a shippable car.
-- **Proposed next:** build the face and tail as patches bounded by the design curves. The details are in REVIEW.md Step 63.
+**Round 20, option A stopped at its time box: iteration 37 (`Exterior-study.blend`) stays the model.**
+- **Design:** round d8U is the current design book (REVIEW.md Step 64). S2 passes; S1, S3 and S4 fail only on rows carried from earlier rounds.
+- **Option A:** the face and tail were built as patches exactly on the designed surface (lamps, tiers, plate, grille slats and fog lamps exact). Joining them to a refit of the body failed at the corners (open edges, crossings and a fairness loss), so no build was published.
+- **Next (P-1):** put the exact face and tail details on iteration 37's own surface as insets, with nothing stitched.
