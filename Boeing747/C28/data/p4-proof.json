@@ -1,0 +1,68 @@
+{
+ "minutes": 57.67,
+ "grams": 13.57,
+ "changes": 19,
+ "grid": "g1",
+ "objects": {
+  "objects": {
+   "Gear_Nose": {
+    "total_g": 0.07,
+    "by_tool": {
+     "1": 0.05,
+     "4": 0.02
+    }
+   },
+   "Gear_L_Body": {
+    "total_g": 0.09,
+    "by_tool": {
+     "1": 0.06,
+     "4": 0.03
+    }
+   },
+   "Gear_R_Body": {
+    "total_g": 0.09,
+    "by_tool": {
+     "1": 0.06,
+     "4": 0.03
+    }
+   },
+   "Gear_L_Wing": {
+    "total_g": 0.13,
+    "by_tool": {
+     "1": 0.1,
+     "4": 0.04
+    }
+   },
+   "Gear_R_Wing": {
+    "total_g": 0.13,
+    "by_tool": {
+     "1": 0.1,
+     "4": 0.04
+    }
+   },
+   "Gear_Gauge": {
+    "total_g": 1.8,
+    "by_tool": {
+     "1": 1.8
+    }
+   }
+  },
+  "off_board": {
+   "Prime tower": 1.68,
+   "Support": 0.03,
+   "Support transition": 0.01,
+   "Support interface": 0.02
+  },
+  "on_board_g": 2.32
+ },
+ "controls": {
+  "min_6501": false,
+  "g_1801": false,
+  "ch_25": false
+ },
+ "gcode_sha256": "0bf04937803a3b108ebf4b4b1979780db945d7da1b263f688b90795f6facd3dc",
+ "project": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_c28/build/run29/proof/Boeing747-C28-P4-gear.3mf",
+ "gcode3mf": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_c28/build/run29/proof/Boeing747-C28-P4-gear.gcode.3mf",
+ "project_sha256": "a380bda908751a40015357d33336a0661ba4cee49fa0eb8a9c7bb6406dfb44d5",
+ "gcode3mf_sha256": "43fa0d890a56f7206efda2671279dc8caac4b9d0f27917aff4f6afc125d8c361"
+}

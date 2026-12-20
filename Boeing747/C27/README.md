@@ -1,5 +1,7 @@
 # Boeing 747-121 N473EV: C27 kit (corrected airframe + robust fixed gear)
 
+> **Newer: [C28](../C28/README.md).** C28 gives the gear the airborne look for the stand, with black tyres. Only the gear plate changes, and it is an opt-in experimental proof. Print its gear plate if you want that look; this C27 plate is still a valid fit and strength test of the static white gear.
+
 **Status: opt-in. Digitally validated; physical proof pending.** The default kit stays C21 (`Boeing747/Boeing747-P2S.3mf`). C27 becomes the default only after you print the [gear proof v2](../C27-gear-proof/README.md) and confirm its [A1.4 checklist](../C27-gear-proof/README.md#owner-test-a14-checklist).
 
 | On the stand | Tail cone and APU |

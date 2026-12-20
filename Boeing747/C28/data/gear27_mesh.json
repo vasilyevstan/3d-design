@@ -1,0 +1,530 @@
+{
+ "units": {
+  "Gear_Nose": {
+   "G_R1": {
+    "shells": 1,
+    "watertight": true,
+    "volume": 59.00410812859462,
+    "shell_volumes": [
+     59.00410812859462
+    ],
+    "export_removed": []
+   },
+   "G_R2": {
+    "Strut": {
+     "member": "vertical",
+     "floor": 1.75,
+     "min": [
+      2.1295,
+      4.7
+     ],
+     "n": 27
+    },
+    "Piston block": {
+     "member": "vertical",
+     "floor": 1.75,
+     "min": [
+      2.9043,
+      3.105
+     ],
+     "n": 16
+    },
+    "Axle root bed": {
+     "member": "transverse",
+     "floor": 1.2,
+     "min": [
+      10.4342,
+      0.84
+     ],
+     "n": 2
+    },
+    "Axle root top": {
+     "member": "transverse",
+     "floor": 1.2,
+     "min": [
+      4.8747,
+      -0.78
+     ],
+     "n": 2
+    }
+   }
+  },
+  "Gear_L_Wing": {
+   "G_R1": {
+    "shells": 1,
+    "watertight": true,
+    "volume": 112.69009023211778,
+    "shell_volumes": [
+     112.69009023211778
+    ],
+    "export_removed": []
+   },
+   "G_R2": {
+    "Strut": {
+     "member": "vertical",
+     "floor": 1.75,
+     "min": [
+      2.8321,
+      3.75
+     ],
+     "n": 64
+    },
+    "Piston": {
+     "member": "vertical",
+     "floor": 1.75,
+     "min": [
+      10.2102,
+      1.355
+     ],
+     "n": 18
+    },
+    "Beam": {
+     "member": "horizontal",
+     "floor": 1.1,
+     "min": [
+      32.596,
+      90.445
+     ],
+     "n": 11
+    },
+    "Axle root fwd bed": {
+     "member": "transverse",
+     "floor": 1.2,
+     "min": [
+      6.8219,
+      -16.567
+     ],
+     "n": 4
+    },
+    "Axle root fwd top": {
+     "member": "transverse",
+     "floor": 1.2,
+     "min": [
+      4.7007,
+      -14.807
+     ],
+     "n": 4
+    },
+    "Axle root aft bed": {
+     "member": "transverse",
+     "floor": 1.2,
+     "min": [
+      2.9449,
+      -16.567
+     ],
+     "n": 4
+    },
+    "Axle root aft top": {
+     "member": "transverse",
+     "floor": 1.2,
+     "min": [
+      3.1821,
+      -14.907
+     ],
+     "n": 4
+    }
+   }
+  },
+  "Gear_L_Body": {
+   "G_R1": {
+    "shells": 1,
+    "watertight": true,
+    "volume": 78.91396899789972,
+    "shell_volumes": [
+     78.91396899789972
+    ],
+    "export_removed": [
+     {
+      "volume": -2.7657620083054724e-09,
+      "obb_min": 2.7314276991319275e-06
+     }
+    ]
+   },
+   "G_R2": {
+    "Strut": {
+     "member": "vertical",
+     "floor": 1.75,
+     "min": [
+      2.5197,
+      3.7
+     ],
+     "n": 25
+    },
+    "Piston": {
+     "member": "vertical",
+     "floor": 1.75,
+     "min": [
+      3.0183,
+      1.355
+     ],
+     "n": 17
+    },
+    "Beam": {
+     "member": "horizontal",
+     "floor": 1.1,
+     "min": [
+      4.6792,
+      99.63
+     ],
+     "n": 27
+    },
+    "Axle root fwd bed": {
+     "member": "transverse",
+     "floor": 1.2,
+     "min": [
+      2.9448,
+      -6.435
+     ],
+     "n": 4
+    },
+    "Axle root fwd top": {
+     "member": "transverse",
+     "floor": 1.2,
+     "min": [
+      3.1821,
+      -4.775
+     ],
+     "n": 4
+    },
+    "Axle root aft bed": {
+     "member": "transverse",
+     "floor": 1.2,
+     "min": [
+      2.9448,
+      -6.435
+     ],
+     "n": 4
+    },
+    "Axle root aft top": {
+     "member": "transverse",
+     "floor": 1.2,
+     "min": [
+      3.1821,
+      -4.775
+     ],
+     "n": 4
+    }
+   }
+  },
+  "Gear_R_Wing": {
+   "G_R1": {
+    "shells": 1,
+    "watertight": true,
+    "volume": 112.70485624063717,
+    "shell_volumes": [
+     112.70485624063717
+    ],
+    "export_removed": []
+   },
+   "G_R2": {
+    "Strut": {
+     "member": "vertical",
+     "floor": 1.75,
+     "min": [
+      2.8321,
+      3.75
+     ],
+     "n": 64
+    },
+    "Piston": {
+     "member": "vertical",
+     "floor": 1.75,
+     "min": [
+      10.2102,
+      1.355
+     ],
+     "n": 18
+    },
+    "Beam": {
+     "member": "horizontal",
+     "floor": 1.1,
+     "min": [
+      32.596,
+      90.445
+     ],
+     "n": 11
+    },
+    "Axle root fwd bed": {
+     "member": "transverse",
+     "floor": 1.2,
+     "min": [
+      6.978,
+      16.527
+     ],
+     "n": 4
+    },
+    "Axle root fwd top": {
+     "member": "transverse",
+     "floor": 1.2,
+     "min": [
+      4.8302,
+      14.767
+     ],
+     "n": 4
+    },
+    "Axle root aft bed": {
+     "member": "transverse",
+     "floor": 1.2,
+     "min": [
+      2.0024,
+      16.227
+     ],
+     "n": 4
+    },
+    "Axle root aft top": {
+     "member": "transverse",
+     "floor": 1.2,
+     "min": [
+      3.3613,
+      14.867
+     ],
+     "n": 4
+    }
+   }
+  },
+  "Gear_R_Body": {
+   "G_R1": {
+    "shells": 1,
+    "watertight": true,
+    "volume": 78.91394633987895,
+    "shell_volumes": [
+     78.91394633987895
+    ],
+    "export_removed": []
+   },
+   "G_R2": {
+    "Strut": {
+     "member": "vertical",
+     "floor": 1.75,
+     "min": [
+      2.5197,
+      3.7
+     ],
+     "n": 25
+    },
+    "Piston": {
+     "member": "vertical",
+     "floor": 1.75,
+     "min": [
+      3.0183,
+      1.355
+     ],
+     "n": 17
+    },
+    "Beam": {
+     "member": "horizontal",
+     "floor": 1.1,
+     "min": [
+      4.6792,
+      99.63
+     ],
+     "n": 27
+    },
+    "Axle root fwd bed": {
+     "member": "transverse",
+     "floor": 1.2,
+     "min": [
+      2.0024,
+      6.095
+     ],
+     "n": 4
+    },
+    "Axle root fwd top": {
+     "member": "transverse",
+     "floor": 1.2,
+     "min": [
+      3.3613,
+      4.735
+     ],
+     "n": 4
+    },
+    "Axle root aft bed": {
+     "member": "transverse",
+     "floor": 1.2,
+     "min": [
+      2.0024,
+      6.095
+     ],
+     "n": 4
+    },
+    "Axle root aft top": {
+     "member": "transverse",
+     "floor": 1.2,
+     "min": [
+      3.3612,
+      4.735
+     ],
+     "n": 4
+    }
+   }
+  },
+  "G-R1v": {
+   "units": {
+    "Gear_Nose": {
+     "before": [],
+     "after": []
+    },
+    "Gear_L_Wing": {
+     "before": [],
+     "after": []
+    },
+    "Gear_L_Body": {
+     "before": [],
+     "after": []
+    },
+    "Gear_R_Wing": {
+     "before": [],
+     "after": []
+    },
+    "Gear_R_Body": {
+     "before": [],
+     "after": []
+    }
+   },
+   "control": [
+    -0.00800018692024255
+   ],
+   "parts": {
+    "Gear_Nose_1_Porcelain.stl": {
+     "before": [
+      -0.024
+     ],
+     "after": []
+    },
+    "Gear_Nose_2_Blue black.stl": {
+     "before": [],
+     "after": []
+    },
+    "Gear_L_Wing_1_Porcelain.stl": {
+     "before": [
+      -0.0594
+     ],
+     "after": []
+    },
+    "Gear_L_Wing_2_Blue black.stl": {
+     "before": [],
+     "after": []
+    },
+    "Gear_L_Wing_3_Blue black.stl": {
+     "before": [],
+     "after": []
+    },
+    "Gear_L_Body_1_Porcelain.stl": {
+     "before": [
+      -0.0075
+     ],
+     "after": []
+    },
+    "Gear_L_Body_2_Blue black.stl": {
+     "before": [],
+     "after": []
+    },
+    "Gear_L_Body_3_Blue black.stl": {
+     "before": [],
+     "after": []
+    },
+    "Gear_R_Wing_1_Porcelain.stl": {
+     "before": [
+      -0.0595
+     ],
+     "after": []
+    },
+    "Gear_R_Wing_2_Blue black.stl": {
+     "before": [],
+     "after": []
+    },
+    "Gear_R_Wing_3_Blue black.stl": {
+     "before": [],
+     "after": []
+    },
+    "Gear_R_Body_1_Porcelain.stl": {
+     "before": [
+      -0.0075
+     ],
+     "after": []
+    },
+    "Gear_R_Body_2_Blue black.stl": {
+     "before": [],
+     "after": []
+    },
+    "Gear_R_Body_3_Blue black.stl": {
+     "before": [],
+     "after": []
+    }
+   }
+  }
+ },
+ "controls": {
+  "c25_piston_main": 0.42885670918985863,
+  "c25_piston_nose": 0.42885684490667575,
+  "c25_beam": 0.6400003051758177,
+  "severed": 0.0,
+  "severed_shells": 2,
+  "tiny_body_shells": 2,
+  "residue_ctl_shells": 2,
+  "G-PU": {
+   "Gear_Nose": {
+    "vertex_diff": 1.1582093199567678,
+    "symdiff_volume": 15.6176066308029,
+    "volume_kit": 63.29566588595001,
+    "volume_proof": 59.00410812859462
+   },
+   "Gear_L_Wing": {
+    "vertex_diff": 2.810879744932672,
+    "symdiff_volume": 76.5950908463183,
+    "volume_kit": 113.94209010543312,
+    "volume_proof": 112.69009023211778
+   },
+   "Gear_L_Body": {
+    "vertex_diff": 1.3530902862548828,
+    "symdiff_volume": 55.489442237674936,
+    "volume_kit": 79.26218016826965,
+    "volume_proof": 78.91396899789972
+   },
+   "Gear_R_Wing": {
+    "vertex_diff": 2.810879744932672,
+    "symdiff_volume": 76.58035318029252,
+    "volume_kit": 113.94212975669619,
+    "volume_proof": 112.70485624063717
+   },
+   "Gear_R_Body": {
+    "vertex_diff": 1.3530902862548828,
+    "symdiff_volume": 55.48950709893156,
+    "volume_kit": 79.26223229920858,
+    "volume_proof": 78.91394633987895
+   }
+  }
+ },
+ "G_PU": {
+  "Gear_Nose": {
+   "vertex_diff": 4.681804381636919e-12,
+   "symdiff_volume": 0.0,
+   "volume_kit": 59.00410812859462,
+   "volume_proof": 59.00410812859462
+  },
+  "Gear_L_Wing": {
+   "vertex_diff": 1.0555286924673354e-11,
+   "symdiff_volume": 0.0,
+   "volume_kit": 112.69009023211778,
+   "volume_proof": 112.69009023211778
+  },
+  "Gear_L_Body": {
+   "vertex_diff": 1.841687373171173e-12,
+   "symdiff_volume": 0.0,
+   "volume_kit": 78.91396899789972,
+   "volume_proof": 78.91396899789972
+  },
+  "Gear_R_Wing": {
+   "vertex_diff": 5.7778298216158055e-11,
+   "symdiff_volume": 0.0,
+   "volume_kit": 112.70485624063717,
+   "volume_proof": 112.70485624063717
+  },
+  "Gear_R_Body": {
+   "vertex_diff": 2.7889164436226525e-12,
+   "symdiff_volume": 0.0,
+   "volume_kit": 78.91394633987895,
+   "volume_proof": 78.91394633987895
+  }
+ }
+}

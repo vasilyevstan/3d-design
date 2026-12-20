@@ -1,5 +1,41 @@
 # N473EV — review decisions
 
+## Candidate 28 — airborne gear and black tyres: experimental gear proof (opt-in)
+
+**Status:** opt-in experiment only. C21 remains the default kit; C27 (0134ba8) stays the static-ground alternative; C25 moving gear
+physically FAILED on the owner's print and is superseded. Only plate 4 (gear) changes; P1–P3 are the C27 plates byte for byte.
+
+**Panel verdicts (run29)**
+- Lead — FINAL (A): AUTHORISE an opt-in experimental proof release of P4; no further geometry loop before the owner's physical evidence.
+  Authorisation bound to raw plate G-code 0bf04937…d3dc only; any re-slice voids it.
+- Challenger — HOLD: D-3 item 7 limits (.35/.60, ≤2 per unit) exceeded and H4-U fails; keep those gates FAILED (they stay FAILED).
+- Defender — RELEASE-as-experiment: P4 only, opt-in, not kit/default acceptance; wording adopted verbatim in the README.
+- Shape critic — ACCEPT (shape/likeness; run21 nose-fin toy cue resolved).
+
+**Gates that FAILED (not passes):** G-R4 — L wing 7 / R wing 5 load-side runs (max OH 0.459, L 0.68), R body 1 other-class run
+0.285/0.28; H4-U — nose 0.00243 mm² vs 0.0015. **Authorised exceptions:** E1 (wing S/M ≤7/≤5, OH ≤0.46, L ≤0.70, x 90.20–90.60 at
+Z 1.32/1.48/1.64 + Z 3.24 nicks; disclosed: one Z 1.32 x 89.753 .075/.065 nick per wing, lines 26194/25713, counted in 7/5 but not
+named in E1's location text), E2 (R body C .285/.28, line 26546), E3 (nose speck ≤0.0025 mm², one spot), E4 (body bar AB4f 1.382, G-BY 2.150).
+
+**Release check (release28.py via stage28.py):** REL-1 kit plate_4 = proof plate_1 = 0bf04937…d3dc pass; REL-2 P1–P3 = C27
+(a85daa50 / 8774ba4e / 93ffd251) pass; REL-3 residuals = E1–E4 pass; controls fail as required (8th L wing run, run at x 90.65, nose S
+run, nose speck 0.0026, second speck, container-hash-as-plate-hash) — NEGATIVE CONTROL OK; RELEASE28 PASS.
+
+**Cost:** P4 57:40 / 13.57 g / 19 colour changes (caps 65 min / 18 g / 24). Kit 17:04:55 / 232.04 g (caps 17:45 / 251.05 g).
+
+**Owner checks:** C1 print P4 only and report its SHA-256; C2 macro photos of both wing struts, plate-side face, 0.5–0.7 mm up where
+the piston enters; C3 T1 fit + 3 reseats, T2 pose; C4 100 g × 10 s from each of 9 axles, then ~1 N fore-aft/sideways at the wing axles;
+C5 colour. Any defect → C21 stays default. All pass → lead reviews promotion (nothing automatic).
+
+**SHA-256**
+- Raw P4 plate G-code (authorised): 0bf04937803a3b108ebf4b4b1979780db945d7da1b263f688b90795f6facd3dc
+- proof/Boeing747-C28-P4-gear.gcode.3mf: 43fa0d890a56f7206efda2671279dc8caac4b9d0f27917aff4f6afc125d8c361
+- proof/Boeing747-C28-P4-gear.3mf: a380bda908751a40015357d33336a0661ba4cee49fa0eb8a9c7bb6406dfb44d5
+- Boeing747-C28-all-plates.gcode.3mf: 7617d1cf6084a3e697c33ad78288aed2d1cc1b7e16fc907a90f5c76edeb56b22
+- C28-P1-P3-airframe-stand.3mf (= C27): e44398519d1fdeb3fda58a90c44d91653458fe1c0c7a38e47bea3612b07b9255
+- Boeing747-C28-kit.blend: 73a324ae53bad6053b8da69fa7805a236eca7260d0200873e0223c55c82f2a9f
+- SHA256SUMS (136 files, shasum -c all OK): 1910fe983d3251c1c8712b023b04b83701c4644c0a69c99a448b10b57f606286
+
 ## Candidate 27 — opt-in kit: corrected airframe + proof v2 fixed gear
 
 **Verdict: ACCEPT WITH FIXES, as an opt-in release. Digitally validated; physical proof pending.** Ruling: base + A1 + A2 + D-1 … D-5.

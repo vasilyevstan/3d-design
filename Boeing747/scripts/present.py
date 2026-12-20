@@ -41,7 +41,8 @@ for material in bpy.data.materials:
         physical_color(material)
 # C27 D-3 route 4: the kit ships the all-white published proof plate as its gear plate; render the gear as printed.
 _lay=out/"slice"/"layout.json"
-if _lay.exists() and not any(k.startswith("Gear_") for k in json.loads(_lay.read_text())):
+# C28: the gear plate (P4) prints black tyres with white hubs; the gear keeps its build materials. --c27-white for C27.
+if "--c27-white" in sys.argv and _lay.exists() and not any(k.startswith("Gear_") for k in json.loads(_lay.read_text())):
     _white=bpy.data.materials["Porcelain"]
     for col in s.collection.children:
         if col.name.startswith("Gear_"):
@@ -125,9 +126,14 @@ centre,size=bounds()
 # pair is perspective (90 mm lens at 55 mm; context 50 mm lens).
 # C27 D-4.5(4): C21 (default) vs C27 matched cameras: side, plan, tail cone, gear (level, no stand).
 compare={"side":[False,(100,0,27),(0,-1,0),214,(1350,505),None],
-         "plan":[False,(100,0,12),(0,0,1),214,(1200,1020),None],
-         "tail-cone":[False,(188,0,19),(0,-1,0),32,(1200,820),None],
          "gear-side":[False,(92,0,5.5),(0,-1,0),26,(1200,700),None]}
+# C28: C27 vs C28 at the owner's angle (on the 15 deg stand, gear visible: front-left, slightly below), the 3/4 underside on
+# the stand, and the mandatory front gear close-up (level, from ahead and a little below). Posed targets are world points.
+_tk=lambda v:list(takeoff@Vector(v))
+compare.update({"owner":[True,_tk((92,0,8)),(-.62,-1.0,-.30),165,(1400,900),50],
+                "underside":[True,_tk((95,0,8)),(-.55,-.80,-.95),190,(1400,900),50],
+                "front-gear":[False,(60,0,4.0),(-1,0,-.10),120,(1400,620),50],
+                "nose-gear":[False,(22.0,0,4.0),(-.80,-.45,-.25),26,(1000,900),50]})
 if "--before" in sys.argv:
     compare=json.loads((out/"before-after.json").read_text())
 (out/"before-after.json").write_text(json.dumps(compare))

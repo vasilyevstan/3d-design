@@ -1,5 +1,7 @@
 # Boeing 747: C27 gear proof plate v2 (fixed, robust landing gear)
 
+> **Newer: [C28](../C28/README.md).** C28 gives the gear the airborne look for the stand, with black tyres. Only the gear plate changes, and it is an opt-in experimental proof. Print its gear plate if you want that look; this C27 plate is still a valid fit and strength test of the static white gear.
+
 **Status: digitally validated; physical proof pending.** Print **v2**: `proof-gear-v2.gcode.3mf`.
 
 > **v1 SUPERSEDED: key/shoulder bed faces print over air (D-5). Do not print.**

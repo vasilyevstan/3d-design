@@ -68,7 +68,10 @@ def panels(name,parts):
         x+=i.width+6
     fig.save(views/f"{name}.png")
     for p,_ in parts:
-        (views/f"{p}.png").unlink()
+        if p.startswith("after-"):        # C28: keep the C28 singles (owner, underside, front/nose gear) for the README
+            (views/f"{p}.png").replace(views/f"{p[6:]}.png")
+        else:
+            (views/f"{p}.png").unlink()
 
 
 pts=views.parent/"nose-plan-points.json"
@@ -142,11 +145,13 @@ if prof:
     im.save(views/"nose-profile.png")
 if (views/"after-gear-side.png").exists():
     Image.open(views/"after-gear-side.png").save(views/"gear-side.png")
-if (views/"before-side.png").exists():
+if (views/"before-owner.png").exists():
     # C27 D-4.5(4): C21 (default) vs C27 (opt-in) at matched cameras
     rows=[]
-    for k,label in (("side","side"),("plan","plan"),("tail-cone","tail cone"),("gear-side","main gear side, x 79-105")):
-        panels(f"row-{k}",((f"before-{k}",f"C21 (default): {label}"),(f"after-{k}",f"C27 (opt-in): {label}")))
+    # C28: C27 (white, parked pose) vs C28 (airborne pose, black tyres) at matched cameras; owner's angle first.
+    for k,label in (("owner","owner's angle, on the stand"),("underside","3/4 underside, on the stand"),
+                    ("front-gear","gear from ahead"),("nose-gear","nose gear close-up"),("gear-side","main gear side, x 79-105")):
+        panels(f"row-{k}",((f"before-{k}",f"C27 (static, white tyres): {label}"),(f"after-{k}",f"C28 (airborne, black tyres): {label}")))
         rows.append(Image.open(views/f"row-{k}.png"))
         (views/f"row-{k}.png").unlink()
     W=max(r.width for r in rows)

@@ -18,6 +18,13 @@ This is the **getaway aircraft from *Die Hard 2***: Evergreen's 747-121(A/SF) N4
 
 **Use the stand for display.** In this kit the four main bogies are fixed at their takeoff angles. They do not pivot flat for tabletop use. Neither the [original pivot](REVIEW.md#candidate-22--rejected-moving-gear-trial) nor the [slimmer pivots and fixed tabletop study](REVIEW.md#candidate-23--slim-pivot-trials) passed the print checks.
 
+**C28, opt-in experimental gear proof: [C28/](C28/README.md).** This answers the owner's remark that the C27 wheels are white and the gear looks parked even though the aircraft sits on the stand.
+- **Airborne gear:** C28 has the in-flight gear pose. The wing trucks tilt 53° nose-up and the body trucks 7°, and the nose gear is straight. The oleos are extended 1.10 mm on the mains and 0.60 mm on the nose, and the tyres are round.
+- **Black tyres:** the tyres print black with white Ø1.40 hubs.
+- **What changes:** only the gear plate. Plates 1–3 are the C27 plates byte for byte.
+- **Print first:** `C28/proof/Boeing747-C28-P4-gear.gcode.3mf` (58 min, 13.6 g, 19 colour changes). Then do the five checks in the C28 README.
+- **Caveat:** a few small bed-side overhangs on the wing struts still fail a print check. The lead authorised them for this exact plate only, and they are disclosed. Your physical tests decide.
+
 **C27, opt-in: [C27/](C27/README.md). Digitally validated; physical proof pending.** The owner printed the C25 moving gear and it **failed**: it was too small and fragile, and the pivots did not work.
 
 C27 makes two changes:
@@ -28,7 +35,7 @@ Print order:
 1. Print the 24-minute [gear proof v2](C27-gear-proof/README.md) plate first. It holds the five units and a white gauge with the five real keyed seats. Proof v1 is superseded; do not print it.
 2. Report the A1.4 checks.
 
-**The default kit stays C21** (`Boeing747-P2S.3mf`, below). C27 becomes the default only after the proof passes.
+**The default kit stays C21** (`Boeing747-P2S.3mf`, below). C27 or C28 becomes the default only after its physical proof passes.
 
 **Moving main gear (failed on the owner's print): [C25-moving-gear/](C25-moving-gear/).** Candidate 25 is a separate five-plate kit. Its four main gears are a one-piece leg plus a four-wheel truck with a built-in pivot peg. The digital checks passed, but the owner's physical print failed: too small and fragile, and the pivots did not work. Do not use it. See [C27](C27/README.md) and its [gear proof v2](C27-gear-proof/README.md).
 
@@ -231,6 +238,7 @@ Evidence: [assembly](data/assembly.json), [G-code paths and gates](data/paths.js
 | --- | --- |
 | [Boeing747.blend](Boeing747.blend) | Editable assembled model with named part collections, print colors and presentation cameras |
 | [Boeing747-P2S.3mf](Boeing747-P2S.3mf) | Ready-to-open three-plate project, sliced; the preferred print input |
+| [C28/](C28/) | Candidate 28, OPT-IN **experimental gear proof**: airborne gear (wing trucks 53°, body 7°, oleos extended) with black tyres. Only the gear plate changes; plates 1–3 are C27. Print `proof/Boeing747-C28-P4-gear.gcode.3mf` first (58 min, 13.6 g, 19 colour changes); the full kit `Boeing747-C28-all-plates.gcode.3mf` (17h05m, 232.0 g) waits for the proof. The disclosed failed print checks are in its README. C21 stays the default |
 | [C27/](C27/) | Candidate 27, OPT-IN ("digitally validated; physical proof pending"): corrected airframe + fixed gear. Print from `Boeing747-C27-all-plates.gcode.3mf` (4 plates, 16h31m, 220.8 g). C21 stays the default |
 | [C27-gear-proof/](C27-gear-proof/) | Candidate 27 gear proof **v2**: five fixed gear units + socket gauge, `proof-gear-v2.gcode.3mf` (24 min, 2.37 g plate / 0.57 g gear). Owner test sheet in its README. v1 superseded (in `v1-superseded/`) |
 | [C25-moving-gear/](C25-moving-gear/) | Candidate 25: five sliced plates with moving main gear (legs P4, B/C/D trucks P5). Print from `Boeing747-C25-all-plates.gcode.3mf`. Also: assembly guide, two-pose blend, gate log |
@@ -238,7 +246,7 @@ Evidence: [assembly](data/assembly.json), [G-code paths and gates](data/paths.js
 | [data/](data/) | Geometry, joints, plate transforms, slice times and masses, G-code gates, stand estimates and assembly evidence |
 | [views/](views/) / [REVIEW.md](REVIEW.md) | Original renders and the multi-model challenge, defence and deliberation decisions |
 
-**Which candidate the scripts build.** `Boeing747/scripts/` now builds candidate 27: the corrected airframe and the fixed gear. The C27 gear and proof steps are listed in [C27/README.md](C27/README.md#rebuild). To rebuild the C21 default kit byte-for-byte, check out the scripts from commit `2bd6acd`, for example `git worktree add <dir> 2bd6acd`. The C21 files in this folder were produced by that commit.
+**Which candidate the scripts build.** `Boeing747/scripts/` now builds candidate 28: the C27 airframe with the airborne, black-tyre gear plate. The C28 steps are in [C28/README.md](C28/README.md#rebuild), and `stage28.py` runs the release check `release28.py`. To rebuild C27 exactly, use the scripts from commit `76707f9`. To rebuild the C21 default kit byte-for-byte, use commit `2bd6acd`, for example `git worktree add <dir> 2bd6acd`. The C21 files in this folder were produced by that commit.
 
 **Requirements.** Run from the repository root on macOS, with Blender 5.2, Bambu Studio (tested with 2.9.1.70) and Python 3 with NumPy, SciPy, Shapely and Matplotlib. Use a fresh output directory, so no previous export is mistaken for a deliverable. Every Blender command below runs a **separate background process** and does not touch an open scene.
 

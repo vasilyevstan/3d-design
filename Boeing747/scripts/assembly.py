@@ -193,11 +193,8 @@ def ga3(dz=0.):
                 if h[0] is not None:
                     hits.append(h[0].z)
         shift[s["part"]]=round(min(hits)-s["seat"],4) if hits else None
-    lows=[]
-    for t in geo["tire_contacts"]:
-        V=groups[t[0]].v
-        m=np.hypot(V[:,0]-t[1],V[:,1]-t[2])<=1.70
-        lows.append(round(float(V[m,2].min())+(shift[t[0]] or 0),4))
+    # C28 A1 V: airborne gear hangs free in the gauge - no tyre lows; the seat shift is the gate (all 5 |shift| <= 0.05).
+    lows=[v for v in shift.values()]
     frame=float(GAUGE.lo[2])+dz
     # Gauge-to-gear clearance outside the seats (A1.1 seat = shoulder recess x+-1.80, y+-1.44 and the socket):
     # gear points inside that footprint within 0.30 below the seat plane are the seat itself.
@@ -222,18 +219,18 @@ def ga3(dz=0.):
         clear.append((round(best[0],3),g,best[1]))
     return shift,lows,frame,min(clear),clear
 sh,lows,frame,cmin,clist=ga3()
-ok3=lambda lows_,frame_,c_: max(abs(z) for z in lows_)<=.05 and frame_>=1.0 and c_>=.30
+ok3=lambda lows_,frame_,c_: len(lows_)==5 and all(z is not None and abs(z)<=.05 for z in lows_) and frame_>=1.0 and c_>=.30
 csh,clows,cframe,ccmin,_=ga3(.20)
-print(f"G-GA3 seated in gauge: seat shift {sh}; 18 tyre lows {min(lows):.4f}..{max(lows):.4f} (0 +/-0.05); gauge frame low z {frame:.3f} (>=1.0); "
-      f"gauge-to-gear outside seats min {cmin[0]:.3f} at {cmin[1]} {cmin[2]} (>=0.30) {[c[:2] for c in clist]}; "
-      f"control gauge +0.20: lows {min(clows):.3f}..{max(clows):.3f} -> {'pass' if ok3(clows,cframe,ccmin[0]) else 'fails'}")
+print(f"G-GA3 seated in gauge: seat shift {sh} (all 5 |shift|<=0.05); gauge frame low z {frame:.3f} (>=1.0); "
+      f"gauge-to-gear (incl. 18 tyres) outside seats min {cmin[0]:.3f} at {cmin[1]} {cmin[2]} (>=0.30) {[c[:2] for c in clist]}; "
+      f"control gauge intruding 0.20: shifts {csh} clearance {ccmin[0]:.3f} -> {'pass' if ok3(clows,cframe,ccmin[0]) else 'fails'}")
 if not ok3(lows,frame,cmin[0]):
     raise ValueError(f"G-GA3: lows {lows}, frame {frame}, clearance {cmin}")
 if ok3(clows,cframe,ccmin[0]):
     raise ValueError("G-GA3 control passes")
 print("NEGATIVE CONTROL OK: G-S2 (C25 table, fairing -0.25, belly -0.80) and G-GA3 (gauge +0.20) controls fail")
 GS_REP=dict(G_S2=dict(values=gs2v,controls=dict(c25_table=[c_tab,c_tabbad],fairing_m025=[c_fair,c_fairbad],belly_m080=[c_bel,c_belbad])),
-            G_GA3=dict(seat_shift=sh,tyre_lows=lows,frame_low=round(frame,3),clearance=clist,control_up020_lows=clows))
+            G_GA3=dict(seat_shift=sh,frame_low=round(frame,3),clearance=clist,control_intrude020=dict(shift=csh,clear=ccmin[0])))
 
 
 def near_box(lo,hi,names,pad=0.):

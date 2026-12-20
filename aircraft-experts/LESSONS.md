@@ -292,3 +292,20 @@ model, the candidate and the evidence.
   real risk.
 - **Re-slice only what changed.** `c3_kit.py` takes an earlier kit and carries forward any project whose part bytes, slots and settings
   are identical. The A380's final gear fix re-sliced one small project in minutes and kept the verified airframe SHA.
+- **Match the gear pose to the display.** A kit shown on a climb stand needs the airborne pose: trucks tilted (747 wing +53°, body
+  +7°, front axle up), oleos extended and round tyres. A ground stance with compressed oleos and flat-spotted tyres reads as parked
+  even when the model is on the stand. Fix the display pose in the brief (747 C28).
+- **An airborne pose makes new bed-side ledges.** Tilted trucks and extended pistons leave short overhangs on the plate-side face of
+  each strut. Run the first-course overhang gate (G-R4) on the very first build of a new pose, not after the shape has been
+  accepted.
+- **Black tyres: keep the hub floor on the bed.** Splitting a tyre into a black tread and a white hub left the hub floor printing in
+  the air. Make the hub flush with the bed-side face (and both faces on the nose), and keep the tread 100 % black.
+- **End slicer whack-a-mole with a terminal rule.** After two fix rounds that move a residual from one spot to another (Arachne pockets
+  between wall loops, support islands around a key), the lead sets a terminal limit. Either the build meets it, or the plate ships as
+  an opt-in experimental proof. The exceptions are named, disclosed in the README and bound to the plate G-code SHA-256, so any
+  re-slice voids them. The owner's physical test is the arbiter, and the default kit does not change (747 C28).
+- **Put every layer-critical height on the layer grid.** Use one shared variable-layer grid (747 C28: 0.12 to 0.68, 0.16 to 2.60, then
+  0.24) and design key tops and seat steps to land exactly on layer tops. A height between layers moves by up to a layer when sliced.
+- **Another session can fill the disk.** A concurrent session's 90 GB of memory pushed swap to 52 GB and took the internal disk from
+  56 to 23 GiB. Do not kill another session's processes. Report it, keep scratch on the external drive, and recheck free space before
+  slicing.

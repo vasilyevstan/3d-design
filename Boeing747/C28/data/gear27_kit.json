@@ -1,0 +1,26 @@
+{
+ "report": {
+  "route": 4,
+  "gear_plate": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_c28/build/run29/proof/Boeing747-C28-P4-gear.gcode.3mf",
+  "gear_plate_sha": "43fa0d890a56f7206efda2671279dc8caac4b9d0f27917aff4f6afc125d8c361",
+  "plate_gcode_sha": "0bf04937803a3b108ebf4b4b1979780db945d7da1b263f688b90795f6facd3dc",
+  "proof_fails": [
+   "G-R4 Gear_L_Wing",
+   "G-R4 Gear_R_Wing",
+   "G-R4 Gear_R_Body",
+   "H4-U unique white tread area max 0.00243 mm2 (<=0.0015) {'Nose#0'"
+  ]
+ },
+ "fails": [
+  "G-R4 Gear_L_Wing",
+  "G-R4 Gear_R_Wing",
+  "G-R4 Gear_R_Body",
+  "H4-U unique white tread area max 0.00243 mm2 (<=0.0015) {'Nose#0'"
+ ],
+ "controls": [
+  [
+   "G-R10 identity",
+   true
+  ]
+ ]
+}

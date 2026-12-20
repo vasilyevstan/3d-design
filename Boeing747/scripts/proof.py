@@ -1,4 +1,4 @@
-"""C27 Phase-1 proof plate (R3 + A1 + A2.5): the five fixed gear units (the kit STLs, identical) and the white Gear_Gauge,
+"""C28 P4 (owner proof plate = kit gear plate; was the C27 Phase-1 proof plate (R3 + A1 + A2.5): the five fixed gear units (the kit STLs, identical) and the white Gear_Gauge,
 one colour (slot 1, white), plate-1 process, no prime tower, sliced on the Bambu Studio CLI.
 usage: python3 proof.py OUT [--axle-mod=1|2|3|0]  (D-1(a) axle-root modifier variant; 1 = selected, 0 = none)
 Writes OUT/proof/: Boeing747-C27-gear-proof.3mf (editable, sliced project), Boeing747-C27-gear-proof.gcode.3mf (object-less,
@@ -48,8 +48,16 @@ AXLE_VARIANT = next((int(a.split("=")[1]) for a in sys.argv[2:] if a.startswith(
 # 30% infill/wall overlap box at the door/strut slot; nose F2 painted key support (normal, build plate only, top Z 0.20,
 # 2 rectilinear interface layers, solid interface, no expansion).
 V2 = os.environ.get("C27_PROOF_V2", "1") == "1"
-GEAR_LH = os.environ.get("C27_GEAR_LH", "0.16" if V2 else "")
-GEAR_LH_RANGES = {k: float(v) for k, v in (q.split(":") for q in os.environ.get("C27_GEAR_RANGES", "Nose:0.44,*:0.68" if V2 else "").split(",") if q)}
+# C28 A1 G1: one shared grid for every P4 object INCLUDING the gauge (prime tower): first layer 0.20; 0.12 to 0.68; 0.16 to
+# 2.60; 0.24 -> 2.84; 0.24 -> 3.08; then 0.16. Process layer 0.16, height-range modifiers on every object. Fallback grids
+# (A1 G1, only on a G-R4 fail at 2.60-3.08) via C28_GRID: "a" 0.12/0.12/0.24, "b" 0.24/0.12/0.12, "c" 0.12 x4.
+GRIDS = {"g1": [(0.20, 0.68, 0.12), (2.60, 3.08, 0.24)],
+         "a": [(0.20, 0.68, 0.12), (2.60, 2.84, 0.12), (2.84, 3.08, 0.24)],
+         "b": [(0.20, 0.68, 0.12), (2.60, 2.84, 0.24), (2.84, 3.08, 0.12)],
+         "c": [(0.20, 0.68, 0.12), (2.60, 3.08, 0.12)]}
+GRID = os.environ.get("C28_GRID", "g1")
+GEAR_LH = ""
+GEAR_LH_RANGES = GRIDS[GRID]
 GEAR_EFC = os.environ.get("C27_GEAR_EFC", "0" if V2 else None)
 GEAR_EXTRA = json.loads(os.environ.get("C27_GEAR_EXTRA", '{"detect_narrow_internal_solid_infill": "0"}' if V2 else "{}"))
 GEAR_EXTRA_OBJ = {"R_Wing": {"bottom_surface_pattern": "concentric"}} if V2 else {}
@@ -67,11 +75,11 @@ def add_layer_ranges(path, ranges):
     order = re.findall(r'<item objectid="(\d+)"', items["3D/3dmodel.model"].decode())
     for oid, mid in enumerate(order, 1):                # Bambu keys ranges by 1-based build-item index
         name = names[mid]
-        top = ranges.get(name[5:], ranges.get("*")) if name.startswith("Gear_") and name != "Gear_Gauge" else None
-        if top:
-            xml += [f' <object id="{oid}">', f'  <range min_z="0" max_z="{top}">',
-                    '   <option opt_key="extruder">0</option>', '   <option opt_key="layer_height">0.12</option>',
-                    "  </range>", " </object>"]
+        xml.append(f' <object id="{oid}">')
+        for z0_, z1_, h_ in ranges:
+            xml += [f'  <range min_z="{z0_}" max_z="{z1_}">',
+                    '   <option opt_key="extruder">0</option>', f'   <option opt_key="layer_height">{h_}</option>', "  </range>"]
+        xml.append(" </object>")
     xml.append("</objects>")
     items["Metadata/layer_config_ranges.xml"] = ("\n".join(xml) + "\n").encode()
     with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as zo:
@@ -92,9 +100,12 @@ LOCAL_MODS = json.loads(os.environ.get("C27_LOCAL_MODS", json.dumps(
 
 
 ENFORCERS = json.loads(os.environ.get("C27_ENFORCERS", json.dumps(
-    [{"g": "Nose", "box": [20.905, 22.965, 0.60, 1.95, 7.70, 10.37]}] if V2 else [])))   # x +-1.03 of the key, seat..seat+E
-F2_SUPPORT = dict(enable_support="1", support_type="normal(manual)", support_on_build_plate_only="1",
-                  support_top_z_distance="0.2", support_interface_top_layers="2", support_interface_pattern="rectilinear",
+    [{"g": "Nose", "box": [20.905, 22.965, 0.92, 1.95, 7.70, 10.37]},
+     {"g": "Nose", "box": [20.4, 23.0, 0.55, 1.87, 2.70, 5.80]}] if V2 else [])))   # D-3 N-2 enforcer (bed-side strut faces)   # C28 A1 S: key x +-1.03, offset >= 0.96 (print Z <= 0.91)
+# C28 D-1 (1) fallback 1: Bambu support blockers (model frame boxes like ENFORCERS) on the nose below the seat.
+BLOCKERS = json.loads(os.environ.get("C28_BLOCKERS", "[]"))
+F2_SUPPORT = dict(enable_support="1", support_type=os.environ.get("C28_SUP_TYPE", "normal(manual)"), support_on_build_plate_only="1",
+                  support_top_z_distance=os.environ.get("C28_SUP_TOPZ", "0.20"), support_interface_top_layers="2", support_interface_pattern="rectilinear",
                   support_expansion="0", support_interface_spacing="0")
 
 
@@ -133,7 +144,7 @@ def axle_mods(g):
         cx, cz = f["c"]
         n = 40
         ang = np.linspace(0, 2 * np.pi, n, endpoint=False)
-        ring = [(cx + .75 * np.cos(a), cz + .75 * np.sin(a)) for a in ang]
+        ring = [(cx + AXLE_R * np.cos(a), cz + AXLE_R * np.sin(a)) for a in ang]
         P = lambda i, y: (ring[i % n][0], y, ring[i % n][1])
         tris = []
         for i in range(n):
@@ -145,7 +156,9 @@ def axle_mods(g):
     return out_
 
 
-CAP = dict(minutes=75, grams=4.0, changes=0, gear_minutes=30, gear_grams=1.5)
+# C28-6b: P4 caps (gear + gauge, whole plate, two colours with a prime tower). Controls 65:01, 18.01 g, 25 changes fail.
+CAP = dict(minutes=65, grams=18.0, changes=24)
+AXLE_R = .70                     # C28-5a: AXLE_MOD forced-white radius = HUB_R
 
 
 def run(work, name, cmd):
@@ -167,18 +180,20 @@ def rot_stl(path, r):
 
 def build(work, names, project):
     work.mkdir(parents=True, exist_ok=True)
-    for f in ("machine.json", "process.json", "f1.json"):
+    for f in ("machine.json", "process.json", "f1.json", "f2.json", "f3.json", "f4.json"):
         d = json.loads((kit / f).read_text())
         if f == "process.json":
-            d.update(enable_prime_tower="0")
+            # C28: two colours (white slot 1, black slot 4) with a prime tower; shared 0.16 grid (A1 G1 ranges below)
+            d.update(enable_prime_tower="1", layer_height="0.16", initial_layer_print_height="0.20",
+                     prime_tower_width=os.environ.get("C28_TOWER_W", "32"), wipe_tower_x=["205"], wipe_tower_y=["120"])
             d.update(json.loads(os.environ.get("C27_PROC_EXTRA", "{}")))
         (work / f).write_text(json.dumps(d, indent=1) + "\n")
-    plates = [{"plate_name": "C27 gear proof - five units and socket gauge (white)", "need_arrange": False, "objects": []}]
+    plates = [{"plate_name": "C28 P4 - five airborne gear units (black tyres) and socket gauge", "need_arrange": False, "objects": []}]
     spec, layout = {}, {}
     for idx, g in enumerate(names, 1):
         if g == "Gear_Gauge":
             r = np.array(geo["gauge"]["rotation"])[:3, :3]
-            parts = [dict(stl=geo["gauge"]["stl"])]
+            parts = [dict(stl=geo["gauge"]["stl"], slot=1)]
         else:
             r = np.array(geo["rotations"][g])[:3, :3]
             parts = geo["parts"][g]
@@ -189,13 +204,13 @@ def build(work, names, project):
         off = np.array([cx - (lo[0] + hi[0]) / 2, cy - (lo[1] + hi[1]) / 2, -lo[2]])
         layout[g] = dict(plate=1, bounds=[float(lo[0] + off[0]), float(lo[1] + off[1]), float(hi[0] + off[0]), float(hi[1] + off[1])],
                          rot=r.tolist(), offset=off.tolist())
-        for k, a in enumerate(arrs, 1):
+        for k, (a, prt) in enumerate(zip(arrs, parts), 1):
             a["v"] += off
             p = work / f"{g}-{k}.stl"
             with p.open("wb") as f:
                 f.write(bytes(80) + len(a).to_bytes(4, "little"))
                 a.tofile(f)
-            plates[0]["objects"].append(dict(path=str(p), count=1, filaments=[1], assemble_index=[idx]))
+            plates[0]["objects"].append(dict(path=str(p), count=1, filaments=[prt["slot"]], assemble_index=[idx]))
         if g.startswith("Gear_") and g != "Gear_Gauge" and AXLE_VARIANT:
             parts_cfg = {}
             for k, (fname, a) in enumerate(axle_mods(g), 1):
@@ -235,6 +250,14 @@ def build(work, names, project):
                 f.write(bytes(80) + len(a).to_bytes(4, "little"))
                 a.tofile(f)
             plates[0]["objects"].append(dict(path=str(p), count=1, filaments=[1], assemble_index=[idx], subtype="support_enforcer"))
+        for k_, mdef in enumerate(m_ for m_ in BLOCKERS if "Gear_" + m_["g"] == g):
+            a = box_mod(g, *mdef["box"])
+            a["v"] = np.einsum("...i,ji->...j", a["v"], r) + off
+            p = work / f"{g}-blocker{k_}.stl"
+            with p.open("wb") as f:
+                f.write(bytes(80) + len(a).to_bytes(4, "little"))
+                a.tofile(f)
+            plates[0]["objects"].append(dict(path=str(p), count=1, filaments=[1], assemble_index=[idx], subtype="support_blocker"))
         st = {"wall_loops": "3"}
         if g.startswith("Gear_") and g != "Gear_Gauge":
             st.update(enable_support="0", sparse_infill_density="100%", detect_overhang_wall="0", outer_wall_line_width="0.46",
@@ -259,7 +282,7 @@ def build(work, names, project):
     (work / "plates.json").write_text(json.dumps(dict(plates=plates), indent=1))
     (work / "objects.json").write_text(json.dumps(spec, indent=1))
     (work / "layout.json").write_text(json.dumps(layout, indent=1))
-    run(work, "assemble", [BS, "--load-settings", "machine.json;process.json", "--load-filaments", "f1.json",
+    run(work, "assemble", [BS, "--load-settings", "machine.json;process.json", "--load-filaments", "f1.json;f2.json;f3.json;f4.json",
                            "--load-assemble-list", "plates.json", "--arrange", "0", "--orient", "0", "--export-3mf",
                            str(work / "assembled.3mf")])
     run(work, "name", [sys.executable, str(TOOLS / "patch3mf.py"), "assembled.3mf", "named.3mf", "objects.json"])
@@ -284,34 +307,28 @@ def changes(gcode):
     return sum(a != b for a, b in zip(T, T[1:]))
 
 
-def caps_ok(minutes, grams, n, gmin, gg):
-    return minutes <= CAP["minutes"] and grams <= CAP["grams"] and n <= CAP["changes"] and gmin <= CAP["gear_minutes"] \
-        and gg <= CAP["gear_grams"]
+def caps_ok(minutes, grams, n):
+    return minutes <= CAP["minutes"] and grams <= CAP["grams"] and n <= CAP["changes"]
 
 
 pw = out / "proof"
-project = pw / "Boeing747-C27-gear-proof.3mf"
+NAME = "Boeing747-C28-P4-gear"
+project = pw / f"{NAME}.3mf"
 g, t, grams, mass = build(pw, GEAR + ["Gear_Gauge"], project)
-gw = pw / "gear-only"
-gg_code, gt, ggrams, _ = build(gw, GEAR, gw / "gear-only.3mf")
 n = changes(g)
-res = dict(minutes=round(t / 60, 2), grams=round(grams, 3), changes=n, gear_only_minutes=round(gt / 60, 2),
-           gear_only_grams=round(ggrams, 3), objects=mass)
-print(f"PROOF plate: {res['minutes']} min (<=75), {res['grams']} g (<=4.0), colour changes {n} (0); gear-only sub-check "
-      f"{res['gear_only_minutes']} min (<=30), {res['gear_only_grams']} g (<=1.5)")
-if not caps_ok(t / 60, grams, n, gt / 60, ggrams):
-    raise ValueError(f"PROOF caps exceeded (STOP SR (1)): {res}")
-# Controls (A2.5): each must fail the same cap check.
-inj = g.replace("; FEATURE: Outer wall", "T1\n; FEATURE: Outer wall", 1).replace("; FEATURE: Inner wall", "T0\n; FEATURE: Inner wall", 1)
-ctl = dict(slot_change=changes(inj), gear_160g=caps_ok(t / 60, grams, n, gt / 60, 1.60),
-           plate_76min=caps_ok(76, grams, n, gt / 60, ggrams), slot_change_pass=caps_ok(t / 60, grams, changes(inj), gt / 60, ggrams))
-print(f"PROOF cap controls: injected slot change -> {ctl['slot_change']} changes, caps pass {ctl['slot_change_pass']}; 1.60 g gear "
-      f"-> pass {ctl['gear_160g']}; 76 min plate -> pass {ctl['plate_76min']}")
-if ctl["slot_change_pass"] or ctl["gear_160g"] or ctl["plate_76min"]:
-    raise ValueError(f"PROOF cap control passes: {ctl}")
+res = dict(minutes=round(t / 60, 2), grams=round(grams, 3), changes=n, grid=GRID, objects=mass)
+print(f"P4 plate (proof = kit gear plate): {res['minutes']} min (<=65:00), {res['grams']} g (<=18.0), colour changes {n} (<=24); "
+      f"grid {GRID} {GEAR_LH_RANGES}")
+if not caps_ok(t / 60, grams, n):
+    raise ValueError(f"P4 caps exceeded (C08 SR-2 gauge fixes, then STOP): {res}")
+# Controls (C28-6b): 65:01, 18.01 g and 25 changes each FAIL the same cap check.
+ctl = dict(min_6501=caps_ok(65 + 1 / 60, grams, n), g_1801=caps_ok(t / 60, 18.01, n), ch_25=caps_ok(t / 60, grams, 25))
+print(f"P4 cap controls: 65:01 -> pass {ctl['min_6501']}; 18.01 g -> pass {ctl['g_1801']}; 25 changes -> pass {ctl['ch_25']}")
+if any(ctl.values()):
+    raise ValueError(f"P4 cap control passes: {ctl}")
 
 # Object-less sliced file (Bambu restores plate G-code only from a 3MF without objects; see C25 sliced25.py).
-gz = pw / "Boeing747-C27-gear-proof.gcode.3mf"
+gz = pw / f"{NAME}.gcode.3mf"
 z0 = zipfile.ZipFile(project)
 m0 = z0.read("3D/3dmodel.model").decode()
 model = m0.split("<resources>")[0] + "<resources>\n </resources>\n " + re.search(r"<build[^>]*>", m0).group(0) + "\n </build>\n</model>\n"
@@ -354,7 +371,7 @@ if sha != fresh or objs or md5ok is False:
     raise ValueError("PROOF gcode.3mf payload check failed")
 if fresh in stale:
     raise ValueError("PROOF stale-payload control passes")
-print("NEGATIVE CONTROL OK: proof caps (slot change, 1.60 g gear, 76 min) and stale C25 payload controls fail")
+print("NEGATIVE CONTROL OK: P4 caps (65:01, 18.01 g, 25 changes) and stale C25 payload controls fail")
 res.update(controls=ctl, gcode_sha256=sha, project=str(project), gcode3mf=str(gz),
            project_sha256=hashlib.sha256(project.read_bytes()).hexdigest(), gcode3mf_sha256=hashlib.sha256(gz.read_bytes()).hexdigest())
 (pw / "proof.json").write_text(json.dumps(res, indent=1) + "\n")

@@ -1,5 +1,5 @@
 """C27 D-4.2: gear unit, gauge-seated and proof-plate views rendered from the release geometry, gear and tyres Porcelain
-white as printed (route 4: the kit's gear plate is the all-white published proof plate).
+white as printed (C28: tyres black, hubs white, as P4 prints; C27 route 4: the kit's gear plate is the all-white published proof plate).
 usage: Blender -b --factory-startup -P render27.py -- OUT PROOF_DIR
   OUT/stl/Gear_*.stl + OUT/stl/Gear_Gauge.stl (aircraft frame; the gauge seats are at the aircraft seat positions),
   PROOF_DIR/Gear_*-N.stl (plate frame, the published proof plate objects; axle-root modifiers skipped).
@@ -30,6 +30,8 @@ s.view_settings.view_transform = "Standard"
 s.render.resolution_percentage = 100
 WHITE = bpy.data.materials.new("Porcelain")
 WHITE.diffuse_color = (.86, .855, .83, 1)
+BLACK = bpy.data.materials.new("Blue black")          # C28: P4 tyres print in slot 4 (#243542), hubs white
+BLACK.diffuse_color = (.018, .036, .052, 1)
 GAUGE = bpy.data.materials.new("Gauge")
 GAUGE.diffuse_color = (.80, .80, .78, 1)
 cam = bpy.data.objects.new("Camera", bpy.data.cameras.new("Camera"))
@@ -38,6 +40,8 @@ s.camera = cam
 
 
 def load(path, mat, offset=(0, 0, 0)):
+    if mat is WHITE and ("Blue black" in path.name or path.name.endswith(("-2.stl", "-3.stl"))):
+        mat = BLACK
     bpy.ops.wm.stl_import(filepath=str(path))
     ob = bpy.context.selected_objects[0]
     ob.data.materials.clear()

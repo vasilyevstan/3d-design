@@ -611,6 +611,8 @@ print(r27.stdout.rstrip())
 if r27.returncode:
     raise ValueError(f"C27 gear gates (gear27_gcode.py kit) failed: {r27.stderr.strip()[-600:]}")
 gear_detail["gear27"]=json.loads((out/"gear27_kit.json").read_text())["report"]
+# C28: P4 proof-gate fails (gear28_proof.log) are carried to the end so the kit gates still run; paths.py exits 1 on them.
+P4_FAILS=gear_detail["gear27"].get("proof_fails",[])
 if "--c21-gear" in sys.argv[2:]:
     # ---- c21 gear gates P0-P7 on the deposited paths (bed frame, 0.015 mm raster) ----
     # Each extrusion is rasterised at its own width (EDT from the sampled
@@ -1874,12 +1876,12 @@ ctl_per={k:[n for n in v if not n.startswith("Gear_")] for k,v in per.items()}
 if "--p7-baseline" in sys.argv[2:]:
     ctl_per=plate_gear(Path(sys.argv[sys.argv.index("--p7-baseline")+1]))
 elif ROUTE4:
-    ctl_per=plate_gear(out.parent/"run13"/"Boeing747-P2S.3mf")
+    ctl_per=plate_gear(out/"proof"/"Boeing747-C28-P4-gear.3mf")   # C28: the P4 project (5 gear units on its plate 1)
 c20n=len([n for n in ctl_per.get(1,[]) if n.startswith("Gear_")])
 if c20n==NG:
     raise ValueError("P7 control passes")
 print(f"P7 plate 1 holds {len(on1)} Gear_ units {on1}; transitions {trans} within {caps}; control "
-      f"{'baseline 3MF' if '--p7-baseline' in sys.argv[2:] else 'run13 (2b) kit 3MF' if ROUTE4 else 'gear removed'}: {c20n} gear -> fails")
+      f"{'baseline 3MF' if '--p7-baseline' in sys.argv[2:] else 'P4 project 3MF' if ROUTE4 else 'gear removed'}: {c20n} gear -> fails")
 gear_detail["P7"]=dict(plate1_gear=on1,transitions=trans,c20_control_gear=c20n)
 detail["gear_gcode"]=gear_detail
 # ---- c19 G-code gates on the fuselage halves (aircraft frame) and first layers ----
@@ -2911,3 +2913,5 @@ print("DETAILS:",{g:(w["windows"],w["runs"]) for g,w in detail["windows"].items(
       sum(d["with_walls"] for d in detail["grooves"]),"/",sum(d["probes"] for d in detail["grooves"]),"groove probes")
 print("STAND:",{k:v for k,v in metrics.items() if k not in ("print","leg_print","fit")})
 print("STRIP:",strip_report)
+if P4_FAILS:
+    raise SystemExit(f"PATHS: kit gates done; P4 proof gate fails carried from gear28_proof.log: {P4_FAILS}")

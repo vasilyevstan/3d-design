@@ -9,7 +9,7 @@ C27 D-3 (2b) G-PU: each kit unit union equals the published proof unit (835e148 
       max nearest-vertex distance both ways and |symmetric-difference volume| <= 1e-4 (prints 0.000). Control: the run8
       (D-1(b) Ø2.20 collar) unions must fail. --proof=DIR (default OUT/../run4), --proof-ctl=DIR (default OUT/../run8).
 Writes OUT/union/<unit>.stl and OUT/gear27_mesh.json (CAD union volumes for the G-R6 mass ratio)."""
-import sys, json, hashlib
+import sys, json, hashlib, os
 from pathlib import Path
 from scipy.spatial import cKDTree
 import numpy as np
@@ -142,10 +142,63 @@ def sever_vertical(m, f):
 
 
 rep, ctl = {}, {}
+def inverted(t):
+    # C28 D-1 G-R1v: internal inverted shells (enclosed cavities: face-connected components with negative volume)
+    return [float(c.volume) for c in t.split(only_watertight=False) if c.volume < 0]
+
+
+def reunion(m):
+    # C28 D-1 G-R1v fix: manifold3d re-union of the positive (outer) shells only; enclosed cavities are filled solid.
+    t = to_tri(m)
+    pos = [c for c in t.split(only_watertight=False) if c.volume > 0]
+    return m3.Manifold.batch_boolean([to_man(c) for c in pos], m3.OpType.Add) if len(pos) else m
+
+
+R1V = os.environ.get("C28_R1V_FIX", "1") == "1"
+r1v = {}
+# C28 D-1 G-R1v on the SLICED part STLs (stl/<unit>_k_<colour>.stl, the files proof.py / slice.py feed Bambu): Blender's
+# boolean leaves enclosed inverted cavity shells inside the white parts (run18 L/R_Wing -0.059, Nose -0.024, bodies -0.0075
+# mm3). Bambu slices them as holes (run18: the 0.25 x 0.35 triangle void at the beam/piston junction, beam section 1.178).
+# Fix (re-union precedent): delete the inverted shells, filling the cavity solid; the outer surface is byte-for-byte the same
+# triangles. Gate: every gear part STL <= 0.001 mm3 inverted after the fix. Control: a 0.2 mm cube void in the L_Wing white
+# part FAILS.
+r1p = {}
+if R1V:
+    for g in GEAR:
+        for p in geo["parts"][g]:
+            fp = out / "stl" / p["stl"]
+            t = trimesh.load(fp, force="mesh")
+            cs = t.split(only_watertight=False)
+            neg = [float(c.volume) for c in cs if c.volume < 0]
+            if neg:
+                trimesh.util.concatenate([c for c in cs if c.volume >= 0]).export(fp)
+            after = inverted(trimesh.load(fp, force="mesh"))
+            r1p[p["stl"]] = dict(before=[round(v, 4) for v in neg], after=[round(v, 6) for v in after])
+            if -sum(after) > .001:
+                raise ValueError(f"G-R1v part {p['stl']}: inverted shells {after}")
+    _pw = out / "stl" / geo["parts"]["Gear_L_Wing"][0]["stl"]
+    _cv = to_man(trimesh.load(_pw, force="mesh"))
+    _fs = next(f for f in geo["gear_features"] if f["group"] == "Gear_L_Wing" and f["feature"] == "Strut")
+    _a = _fs["axis"][0]
+    inv_p = inverted(to_tri(_cv - m3.Manifold.cube([.2, .2, .2], True).translate([(_a[1] + _a[3]) / 2, _fs["y0"], (_a[2] + _a[4]) / 2])))
+    print("G-R1v sliced part STLs (<=0.001 mm3 inverted): " + "; ".join(f"{k} {sum(v['before']):.4f} -> {-sum(v['after']):.6f}"
+                                                                         for k, v in r1p.items() if v["before"]) +
+          f"; all {len(r1p)} parts clean; control 0.2 mm cube void in {_pw.name} -> {-sum(inv_p):.4f} -> "
+          f"{'fails' if -sum(inv_p) > .001 else 'PASSES'}")
+    if not -sum(inv_p) > .001:
+        raise ValueError("G-R1v part control passes")
+    print("NEGATIVE CONTROL OK: G-R1v part cube void fails")
 (out / "union").mkdir(exist_ok=True)
 for g in GEAR:
     m, gone = export_clean(union(g))
+    inv0 = inverted(to_tri(m))
+    if R1V:
+        m = reunion(m)
     to_tri(m).export(out / "union" / f"{g}.stl")
+    inv1 = inverted(trimesh.load(out / "union" / f"{g}.stl", force="mesh"))
+    r1v[g] = dict(before=[round(v, 4) for v in inv0], after=[round(v, 6) for v in inv1])
+    if -sum(inv1) > .001:
+        raise ValueError(f"G-R1v {g}: internal inverted shells {inv1} (> 0.001 mm3)")
     m = to_man(trimesh.load(out / "union" / f"{g}.stl", force="mesh"))   # G-R1 strict on the exported union STL
     r1 = g_r1(m)
     r1["export_removed"] = gone
@@ -161,6 +214,19 @@ for g in GEAR:
         raise ValueError(f"G-R1 {g}: {r1}")
     if bad:
         raise ValueError(f"G-R2 {g}: below floor {bad}")
+# G-R1v control: a 0.2 mm cube void injected inside the L_Wing strut (exported union, no re-union) must FAIL.
+fsw = next(f for f in geo["gear_features"] if f["group"] == "Gear_L_Wing" and f["feature"] == "Strut")
+_ax = fsw["axis"][0]
+_c = [(_ax[1] + _ax[3]) / 2, fsw["y0"], (_ax[2] + _ax[4]) / 2]
+mv = to_man(trimesh.load(out / "union" / "Gear_L_Wing.stl", force="mesh")) - m3.Manifold.cube([.2, .2, .2], True).translate(_c)
+inv_c = inverted(to_tri(mv))
+print(f"G-R1v internal inverted shells after re-union (<=0.001 mm3 per unit): " +
+      "; ".join(f"{g[5:]} {-sum(v['after']):.6f} (export before re-union {-sum(v['before']):.4f})" for g, v in r1v.items()) +
+      f"; control 0.2 mm cube void in the L_Wing strut -> {-sum(inv_c):.4f} -> {'fails' if -sum(inv_c) > .001 else 'PASSES'}")
+if not -sum(inv_c) > .001:
+    raise ValueError(f"G-R1v control passes: {inv_c}")
+print("NEGATIVE CONTROL OK: G-R1v (0.2 mm cube void) fails")
+rep["G-R1v"] = dict(units=r1v, control=inv_c, parts=r1p)
 # Controls on Gear_L_Wing (mains) and Gear_Nose.
 fw = {f["feature"]: f for f in geo["gear_features"] if f["group"] == "Gear_L_Wing"}
 fn = {f["feature"]: f for f in geo["gear_features"] if f["group"] == "Gear_Nose"}
