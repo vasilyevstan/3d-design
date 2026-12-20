@@ -3534,6 +3534,13 @@
      "cam": "silver-rear-left",
      "line": "tail_tier_1_near",
      "side": "L"
+    },
+    {
+     "cam": "photo-rear-right",
+     "line": "tail_tier_1_R",
+     "side": "R",
+     "info": true,
+     "note": "photo-rear-right: the grey car sits about 1.5 mm higher at the tail (ride height); judged in the lamp frame (R41 C-A), the absolute row is info"
     }
    ],
    "points": [],
@@ -3573,6 +3580,13 @@
      "cam": "silver-rear-left",
      "line": "tail_tier_2_near",
      "side": "L"
+    },
+    {
+     "cam": "photo-rear-right",
+     "line": "tail_tier_2_R",
+     "side": "R",
+     "info": true,
+     "note": "photo-rear-right: the grey car sits about 1.5 mm higher at the tail (ride height); judged in the lamp frame (R41 C-A), the absolute row is info"
     }
    ],
    "points": [],
@@ -4090,7 +4104,9 @@
     {
      "cam": "silver-rear-left",
      "line": "tail_split_near",
-     "side": "L"
+     "side": "L",
+     "info": true,
+     "note": "silver car (amber generation): shown, not built on the master car"
     }
    ],
    "points": [],
@@ -4101,7 +4117,8 @@
     0,
     1,
     2
-   ]
+   ],
+   "variant": "silver"
   },
   "tail_reverse_split": {
    "sheet": "S4",
@@ -4134,13 +4151,408 @@
     {
      "cam": "silver-rear-left",
      "line": "tail_reverse_split_near",
-     "side": "L"
+     "side": "L",
+     "info": true,
+     "note": "silver car (amber generation): shown, not built on the master car"
     }
    ],
    "points": [],
    "fair": {
     "skip": true
-   }
+   },
+   "variant": "silver"
+  },
+  "tail_inboard_top": {
+   "sheet": "S4",
+   "type": "edge",
+   "on": [
+    "tail_plan_lo",
+    "tail_plan_hi"
+   ],
+   "closed": true,
+   "half": false,
+   "rect": true,
+   "quad": [
+    10.4,
+    17.007,
+    24.47,
+    24.47,
+    26.832,
+    26.905,
+    0.15
+   ],
+   "cp": [
+    [
+     13.704,
+     26.868
+    ],
+    [
+     14.159,
+     26.874
+    ],
+    [
+     14.615,
+     26.879
+    ],
+    [
+     15.071,
+     26.884
+    ],
+    [
+     15.527,
+     26.889
+    ],
+    [
+     15.983,
+     26.894
+    ],
+    [
+     16.439,
+     26.899
+    ],
+    [
+     16.895,
+     26.901
+    ],
+    [
+     17.007,
+     26.503
+    ],
+    [
+     17.007,
+     26.047
+    ],
+    [
+     17.007,
+     25.591
+    ],
+    [
+     17.007,
+     25.135
+    ],
+    [
+     17.007,
+     24.679
+    ],
+    [
+     16.703,
+     24.47
+    ],
+    [
+     16.247,
+     24.47
+    ],
+    [
+     15.791,
+     24.47
+    ],
+    [
+     15.335,
+     24.47
+    ],
+    [
+     14.879,
+     24.47
+    ],
+    [
+     14.423,
+     24.47
+    ],
+    [
+     13.967,
+     24.47
+    ],
+    [
+     13.511,
+     24.47
+    ],
+    [
+     13.055,
+     24.47
+    ],
+    [
+     12.599,
+     24.47
+    ],
+    [
+     12.143,
+     24.47
+    ],
+    [
+     11.687,
+     24.47
+    ],
+    [
+     11.231,
+     24.47
+    ],
+    [
+     10.775,
+     24.47
+    ],
+    [
+     10.401,
+     24.608
+    ],
+    [
+     10.4,
+     25.064
+    ],
+    [
+     10.4,
+     25.52
+    ],
+    [
+     10.4,
+     25.976
+    ],
+    [
+     10.4,
+     26.432
+    ],
+    [
+     10.512,
+     26.83
+    ],
+    [
+     10.968,
+     26.838
+    ],
+    [
+     11.424,
+     26.843
+    ],
+    [
+     11.88,
+     26.848
+    ],
+    [
+     12.336,
+     26.853
+    ],
+    [
+     12.792,
+     26.858
+    ],
+    [
+     13.248,
+     26.863
+    ],
+    [
+     13.704,
+     26.868
+    ]
+   ],
+   "fair": {
+    "skip": true
+   },
+   "points": [],
+   "src": "d8W (R41 C-A): red inboard band on the lid, top tier level, up to lid_rear_edge; photo-rear-right tail_inboard_top_R mapped in the lamp frame (s_in 10.4)",
+   "checks": [
+    {
+     "cam": "photo-rear-right",
+     "line": "tail_inboard_top_R",
+     "side": "R",
+     "info": true,
+     "note": "photo-rear-right: the grey car sits about 1.5 mm higher at the tail (ride height); judged in the lamp frame (R41 C-A), the absolute row is info"
+    }
+   ]
+  },
+  "tail_inboard_bot": {
+   "sheet": "S4",
+   "type": "edge",
+   "on": [
+    "tail_plan_lo",
+    "tail_plan_hi"
+   ],
+   "closed": true,
+   "half": false,
+   "rect": true,
+   "quad": [
+    10.4,
+    17.007,
+    19.084,
+    19.084,
+    21.71,
+    21.71,
+    0.3
+   ],
+   "cp": [
+    [
+     13.704,
+     21.71
+    ],
+    [
+     14.165,
+     21.71
+    ],
+    [
+     14.627,
+     21.71
+    ],
+    [
+     15.089,
+     21.71
+    ],
+    [
+     15.551,
+     21.71
+    ],
+    [
+     16.013,
+     21.71
+    ],
+    [
+     16.474,
+     21.71
+    ],
+    [
+     16.921,
+     21.644
+    ],
+    [
+     17.007,
+     21.205
+    ],
+    [
+     17.007,
+     20.743
+    ],
+    [
+     17.007,
+     20.282
+    ],
+    [
+     17.007,
+     19.82
+    ],
+    [
+     17.005,
+     19.358
+    ],
+    [
+     16.705,
+     19.084
+    ],
+    [
+     16.243,
+     19.084
+    ],
+    [
+     15.782,
+     19.084
+    ],
+    [
+     15.32,
+     19.084
+    ],
+    [
+     14.858,
+     19.084
+    ],
+    [
+     14.396,
+     19.084
+    ],
+    [
+     13.934,
+     19.084
+    ],
+    [
+     13.473,
+     19.084
+    ],
+    [
+     13.011,
+     19.084
+    ],
+    [
+     12.549,
+     19.084
+    ],
+    [
+     12.087,
+     19.084
+    ],
+    [
+     11.625,
+     19.084
+    ],
+    [
+     11.164,
+     19.084
+    ],
+    [
+     10.702,
+     19.084
+    ],
+    [
+     10.402,
+     19.358
+    ],
+    [
+     10.4,
+     19.82
+    ],
+    [
+     10.4,
+     20.282
+    ],
+    [
+     10.4,
+     20.743
+    ],
+    [
+     10.4,
+     21.205
+    ],
+    [
+     10.486,
+     21.644
+    ],
+    [
+     10.933,
+     21.71
+    ],
+    [
+     11.394,
+     21.71
+    ],
+    [
+     11.856,
+     21.71
+    ],
+    [
+     12.318,
+     21.71
+    ],
+    [
+     12.78,
+     21.71
+    ],
+    [
+     13.242,
+     21.71
+    ],
+    [
+     13.704,
+     21.71
+    ]
+   ],
+   "fair": {
+    "skip": true
+   },
+   "points": [],
+   "src": "d8W (R41 C-A): red inboard band on the lid, bottom tier level, from the lamp bottom to tail_tier_2; photo-rear-right tail_inboard_bot_R mapped in the lamp frame (s_in 10.4)",
+   "checks": [
+    {
+     "cam": "photo-rear-right",
+     "line": "tail_inboard_bot_R",
+     "side": "R",
+     "info": true,
+     "note": "photo-rear-right: the grey car sits about 1.5 mm higher at the tail (ride height); judged in the lamp frame (R41 C-A), the absolute row is info"
+    }
+   ]
   }
  },
  "palette": {
@@ -4247,6 +4659,30 @@
   {
    "round": "d8V",
    "note": "P-1 ruling \u00a74: tail_split, the tail lamp's colour split (amber outboard, red inboard on every tier), an upright edge on the tail band back-projected from silver-rear-left tail_split_near, s 21.63 -> 22.30 over z 19.12 -> 27.03 (58 % of the lamp amber from the outer end), 3 cps, locked. tail_reverse_split (lead addendum): bottom tier amber | clear reversing lamp, s 24.339 -> 24.594 over z 19.12 -> 21.71, clear cell >= 2.71 wide (floor 0.60), 3 cps locked."
+  },
+  {
+   "round": "d8W",
+   "note": "R41 C-A master tail: tail_inboard_top/bot added (photo-rear-right, lamp frame); tail_split/tail_reverse_split -> variant silver (rows info); tier rows on photo-rear-right (info)",
+   "quads": {
+    "tail_inboard_top": [
+     10.4,
+     17.007,
+     24.47,
+     24.47,
+     26.832,
+     26.905,
+     0.15
+    ],
+    "tail_inboard_bot": [
+     10.4,
+     17.007,
+     19.084,
+     19.084,
+     21.71,
+     21.71,
+     0.3
+    ]
+   }
   }
  ]
 }

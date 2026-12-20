@@ -141,6 +141,28 @@ def seed_d8(D):
                  'd8V: tail-lamp colour split (amber outboard, red inboard, every tier; silver-rear-left near lamp), top to bottom of the lamp')
     line_on_band('tail_reverse_split', 'S4', 'silver-rear-left', 'tail_reverse_split_near', 'tail_plan_lo', 'tail_plan_hi', 'L', None,
                  'd8V (lead P-1 addendum): bottom tier only, amber outboard | clear reversing lamp, from tail_tier_2 to the lamp bottom')
+    # d8W (R41 ruling C-A): the owner's master car has red / smoked / red lamps and no amber. The amber split lines stay as
+    # the silver car's variant, shown only. Its red inboard bands on the lid, level with the lamp's top and bottom tiers,
+    # run from the lamp's inner edge (less the lid shut, 0.35) to s_in, traced on photo-rear-right (the grey car of the
+    # master generation). That camera sees the whole tail about 1.5 mm higher than the design (lamp, tiers, plate and
+    # panel top alike: ride height), so the traces are mapped in the lamp's own frame, where the tiers agree within 0.08.
+    VAR = 'silver car (amber generation): shown, not built on the master car'
+    for k in ('tail_split', 'tail_reverse_split'):
+        C[k]['variant'] = 'silver'
+        for ck in C[k]['checks']: ck.update(info=True, note=VAR)
+    REL = 'photo-rear-right: the grey car sits about 1.5 mm higher at the tail (ride height); judged in the lamp frame (R41 C-A), the absolute row is info'
+    for k in (1, 2):
+        C[f'tail_tier_{k}']['checks'].append(dict(cam='photo-rear-right', line=f'tail_tier_{k}_R', side='R', info=True, note=REL))
+    # quads from the accepted d8V design (lamp quad s_in 17.357, tiers 24.47 / 21.71, lamp bottom 19.084, lid_rear_edge
+    # z 26.832 / 26.905 at s 10.4 / 17.007), not from this seed's raw refit
+    for name, q, ln, what in (
+            ('tail_inboard_top', [10.4, 17.007, 24.47, 24.47, 26.832, 26.905, 0.15], 'tail_inboard_top_R', 'top tier level, up to lid_rear_edge'),
+            ('tail_inboard_bot', [10.4, 17.007, 19.084, 19.084, 21.71, 21.71, 0.3], 'tail_inboard_bot_R', 'bottom tier level, from the lamp bottom to tail_tier_2')):
+        q = np.round(q, 3).tolist()
+        C[name] = dict(sheet='S4', type='edge', on=['tail_plan_lo', 'tail_plan_hi'], closed=True, half=False, rect=True, quad=q,
+                       cp=np.round(quad_to_cp(q, False), 3).tolist(), fair={'skip': True}, points=[],
+                       src=f'd8W (R41 C-A): red inboard band on the lid, {what}; photo-rear-right {ln} mapped in the lamp frame (s_in 10.4)',
+                       checks=[dict(cam='photo-rear-right', line=ln, side='R', info=True, note=REL)])
     # fog lamp: a rounded quad on the front bumper band from its four traced corners (near lamp, car right)
     uv = np.asarray(Lf('photo-front')['foglamp_R']['pts'], float)
     sz, _ = backproject_onto(D, 'photo-front', uv, 'fb_plan_lo', 'fb_plan_hi', 'R', zr=(4.0, 17.0))

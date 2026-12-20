@@ -2779,3 +2779,70 @@ P-1 keeps iteration 37's body unchanged and moves the exact details from the des
 - **Kept from 37:** the chrome bar across the top tier of the tail lamp (the photograph has none there).
 
 **Next:** the remaining front gains need 37's nose and bumper skin itself corrected (headlamp crease, fog recess), not a detail swap.
+
+## Step 66: round 20, C-A (the owner's own tail: red / smoked / red; shipped)
+
+The owner (R41) asked for the rear lamps to be correct. P-1 had copied the amber split from the silver car, which is an earlier lamp generation. The owner's own black car shows red / smoked / red lamps with no amber, and so do the grey and white cars of the same generation. The lead ruled that the owner's car governs the tail colours and layout, and that the silver car is a shape check only.
+
+**Design round d8W** (`agents/ref/design.json`):
+- **Traces:** the red inboard bands on the boot lid (top and bottom tier), the lid shut line, the tier lines and the plate box, traced on the grey car's rear three-quarter (`agents/ref/lines/`).
+- **Lamp frame:** that camera fits the wheels to 0.35 mm but sees the whole tail about 1.5 mm higher (ride height). The bands are therefore judged relative to the lamp outline, with fail-closed frame limits: scale within 10 %, height scale within 5 %, fit ≤ 0.60 mm. The absolute rows are kept as info.
+- **Rows:** bands 0.31 / 0.34 mm, tiers 0.33 / 0.27 mm; moving the band 1 mm outboard fails them.
+- **Gap:** the band starts 0.7 mm from the plate pocket, matching the black gap in the photograph (gate 0.5–2.0 mm).
+- **Demoted:** the amber split lines are now a "silver" variant, shown only. The roster is re-frozen.
+
+**Items** (code: `scripts/details_p1.py`, gates in `scripts/ca_gates.py`):
+
+| Item | Result |
+| --- | --- |
+| Lenses by tier: red / smoked / red | **Shipped.** Red lens linear (0.12, 0.002, 0.005), smoked 0.003, both roughness 0.8 and specular 0. |
+| Red inboard bands on the lid | **Shipped.** Square ends at the lid shut. |
+| Chrome bar across the top tier | **Deleted** (the photographs have none). |
+| Plate pocket rim | **Shipped.** Black trim. |
+| Boot shut line through the top tier | **Trimmed** to end at the lamp top. |
+| Tail panel | **Kept.** Specular 0.01; brightness ratio 0.226 / 0.210 against the 0.066–0.264 gate. |
+
+**Gates** (each with a negative control that fails):
+- **Colour per lamp cell (GC1), on the owner's car and the same-generation cars:**
+  - 20 of 25 rows pass;
+  - every face-on red cell has S 0.65–0.96, V 0.48–0.55 and hue 0–6°;
+  - amber is 0 px everywhere;
+  - the glossy finish fails 10 of 11 rows.
+  - The 5 failing rows are flat bands and the near smoked tier seen at grazing angles, where they mirror the studio sky (logged open).
+- **No bar:** 0 faces.
+- **Crossings:** 5 in the viewport and 2 at render, against 26 and 7 in P-1. The count is guarded by an unchanged body outside the lamp box: 41,690 vertices, the same as P-1.
+- **Other objects unchanged:** 96 → 96, with only the boot shut line added to the write set.
+- **Lamp cells visible:** each cell of the grey car's rear view is ≥ 200 px.
+
+**Photo match (M2, mm):**
+
+| View | P-1 | C-A | Limit |
+| --- | ---: | ---: | ---: |
+| Silver car, rear three-quarter | 1.966 | **1.771** | ≤ 1.986 |
+| Owner's photograph, rear three-quarter | 2.502 | 2.503 | ≤ 2.522 |
+| Grey car, rear three-quarter | 1.280 | 1.280 | ≤ 1.280 |
+| Owner's photograph, front | 1.239 | 1.239 | ≤ 1.249 |
+| Owner's photograph, side | 1.057 | 1.057 | ≤ 1.067 |
+| Silver car, front three-quarter | 1.326 | 1.326 | ≤ 1.336 |
+
+The silver rear gain comes from the shut line no longer crossing the lamp (the near tail lamp row drops from 1.37 to 0.76 mm).
+
+- **Model of record:** `Exterior-study.blend` is now C-A (101 objects). P-1 is at commit 2a7b9df.
+- **View:** P-1 | C-A at the owner's rear three-quarter and the white car's close-up, `views/r20/ca-rear.png`.
+
+**STILL-WRONG / OPEN (next: C-C, tail corner):**
+- **Lamp:** about 0.7 mm too far inboard at the inner edge on the grey car's view (lamp width and inner edge).
+- **Plate pocket:** iteration 37's pocket is about 0.8 mm too wide per side.
+- **Lens rim:** 5 / 2 crossings at its bottom against 37's skin.
+- **Owner's rear three-quarter:** the outline gain (about 0.10 mm) waits for the lamp width fix.
+- **Lens sheen:** grazing-angle sheen on the flat bands.
+
+**Next: C-B, the roof and glasshouse** (lead's ruling):
+- continuous window chrome;
+- flush black B-pillar;
+- thin quarter-light divider;
+- body-colour C-pillar band;
+- rear-screen header at the roof line;
+- a local re-fair of the windscreen-header and rear-screen-edge kinks.
+
+The roof crown is protected.

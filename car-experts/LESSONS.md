@@ -325,3 +325,25 @@ of the matching section, with the candidate and the evidence.
 - **Confine an exception by measurement.** The tail lamp's 8.27° faces were accepted only because every one lay within 0.27 mm of the old skin's corner wrap, with 5.20° elsewhere, and moving the wrap 3 mm failed the check.
 - **Photograph colours are not material colours.** A colour sampled from a garage-lit photo rendered brown (amber) and grey (red). Set lamp colours by saturation, with the sampled colour as the negative control.
 - **Dark trim must be judged for reflection, not base colour.** A near-black panel (linear 0.015) rendered nearly as bright as the paint because its specular reflection mirrored the studio light. Measure the rendered luminance against the photo (panel ÷ adjacent paint) before accepting a black part.
+
+## Round 20: C-A, the owner's own tail (Antares REVIEW.md Step 66)
+- **Judge colours on the owner's car, not the best-registered one.** P-1 gave the tail the silver car's amber split,
+  because silver was the only judged rear view. The owner's black car, and the grey and white cars of the same
+  generation, have red / smoked / red lamps. Before ruling a colour, put the owner's photograph of that part next to
+  every other car's.
+- **A camera locked on the wheels can be wrong on the body.** The grey car's rear camera fitted its rims to 0.35 mm,
+  yet saw the whole tail 1.5 mm higher than the design: lamp, tiers, plate and panel alike. That is ride height.
+  Judge lines relative to a nearby feature (the lamp outline) with fail-closed frame limits (scale within 10%, fit
+  ≤ 0.60 mm), and keep the absolute rows as info.
+- **A fallback can pass by deleting geometry.** An exact Boolean with self-intersection reported 0 crossings because
+  it had removed almost the whole body at viewport level. Guard every crossing count with "the geometry outside the
+  box is unchanged" (vertex count ±1% and a hash), or the count is INVALID.
+- **A seed rebuild loses hand edits and history.** `design.py seed --keep` kept the control points but dropped the
+  log and the post-seed edits, and new curves read the seed's raw values. Patch the accepted design directly, and
+  hardcode the accepted numbers in the seed block.
+- **Do not widen a correct line to fit a wrong part.** The red bands start where the photograph shows them; the 0.7 mm
+  gap to the old plate pocket is the pocket's fault (0.8 mm too wide per side), logged for the next cycle.
+- **Glossy lenses read light in a bright studio.** Deep red and smoked lenses need low specular and higher roughness
+  to read like the photographs; judge them by hue, saturation and value on the owner's views. Even at roughness 0.8
+  and specular 0, flat lenses seen at a grazing angle still mirror the studio sky and go pale; face-on cells are the
+  real colour check, and grazing rows are logged as open rather than chased with more finish tries.

@@ -1,5 +1,5 @@
 {
- "round": "d8V",
+ "round": "d1",
  "sheets": {
   "S1": {
    "n": 31,
@@ -84,9 +84,9 @@
    "passed": false
   },
   "S4": {
-   "n": 30,
+   "n": 28,
    "limit": 0.5,
-   "mean": 0.248,
+   "mean": 0.252,
    "max": 0.58,
    "fails": [
     "tail_lamp@photo-side:tail_lamp_L 0.58",
@@ -112,7 +112,13 @@
     "lid_rear_edge@photo-rear-left:boot_lid_rear_edge 6.17 mm",
     "lid_rear_edge@white-5:boot_lid_rear_edge 0.26 mm",
     "plate_rear@photo-rear-left:plate_rear 5.25 mm",
-    "plate_rear@white-5:plate_rear 0.96 mm"
+    "plate_rear@white-5:plate_rear 0.96 mm",
+    "tail_tier_1@photo-rear-right:tail_tier_1_R 1.33 mm",
+    "tail_tier_2@photo-rear-right:tail_tier_2_R 1.47 mm",
+    "tail_split@silver-rear-left:tail_split_near 0.24 mm",
+    "tail_reverse_split@silver-rear-left:tail_reverse_split_near 0.14 mm",
+    "tail_inboard_top@photo-rear-right:tail_inboard_top_R 1.49 mm",
+    "tail_inboard_bot@photo-rear-right:tail_inboard_bot_R 1.66 mm"
    ],
    "lost": [],
    "passed": false
@@ -1319,6 +1325,17 @@
   },
   {
    "sheet": "S4",
+   "curve": "tail_tier_1",
+   "kind": "line",
+   "cam": "photo-rear-right",
+   "line": "tail_tier_1_R",
+   "m2": 1.3259772380237227,
+   "t2m": 1.3259772380237227,
+   "m2t": 1.325347206874405,
+   "info": true
+  },
+  {
+   "sheet": "S4",
    "curve": "tail_tier_2",
    "kind": "line",
    "cam": "silver-rear-left",
@@ -1327,6 +1344,17 @@
    "t2m": 0.17841048770724768,
    "m2t": 0.1756006067857867,
    "info": false
+  },
+  {
+   "sheet": "S4",
+   "curve": "tail_tier_2",
+   "kind": "line",
+   "cam": "photo-rear-right",
+   "line": "tail_tier_2_R",
+   "m2": 1.4733527964495714,
+   "t2m": 1.4733527964495714,
+   "m2t": 1.4720808494352988,
+   "info": true
   },
   {
    "sheet": "S3",
@@ -1401,7 +1429,7 @@
    "m2": 0.2371489879260042,
    "t2m": 0.23702778267860544,
    "m2t": 0.2371489879260042,
-   "info": false
+   "info": true
   },
   {
    "sheet": "S4",
@@ -1412,7 +1440,29 @@
    "m2": 0.14021233092463334,
    "t2m": 0.14020444847910457,
    "m2t": 0.14021233092463334,
-   "info": false
+   "info": true
+  },
+  {
+   "sheet": "S4",
+   "curve": "tail_inboard_top",
+   "kind": "line",
+   "cam": "photo-rear-right",
+   "line": "tail_inboard_top_R",
+   "m2": 1.4894335938028285,
+   "t2m": 1.1688024638575945,
+   "m2t": 1.4894335938028285,
+   "info": true
+  },
+  {
+   "sheet": "S4",
+   "curve": "tail_inboard_bot",
+   "kind": "line",
+   "cam": "photo-rear-right",
+   "line": "tail_inboard_bot_R",
+   "m2": 1.6633949366401755,
+   "t2m": 1.6408761661672788,
+   "m2t": 1.6633949366401755,
+   "info": true
   }
  ],
  "fairness": {
@@ -1597,6 +1647,14 @@
    null
   ],
   "tail_reverse_split": [
+   0,
+   null
+  ],
+  "tail_inboard_top": [
+   0,
+   null
+  ],
+  "tail_inboard_bot": [
    0,
    null
   ]

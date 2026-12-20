@@ -54,13 +54,15 @@ Round 20 separates the two jobs:
 | `scripts/body.py` | The round-20 body builder (builds 1–3, none shipped). `fit_cage` fits a regular subdivision cage to the design curves with a bending penalty. `Blender -b --factory-startup -P scripts/body.py -- OUTDIR 4 --bare` gives the fitted bare skin and its rejection test; without `--bare` it runs the full build with checks and renders. |
 | `scripts/blueprint.py` | The round-19 station table generator, kept to seed the first round-20 design. |
 | `scripts/details_p1.py` | P-1: moves exact lamp, plate and panel outlines from the design onto iteration 37's own surface and builds them with gates. `python3 details_p1.py export OUT`, then `Blender -b COPY.blend -P details_p1.py -- build OUT ITEMS --save X.blend`, then `python3 details_p1.py g2 OUT` for the photo rows. |
-| `Exterior-study.blend` | Round 20 P-1: iteration 37 (commit e8aba70) with exact tail lamps, tail panel and front plate. |
+| `scripts/ca_gates.py` | C-A gates on rendered ray maps: lamp-cell colour (GC1), no bar (GC2), cell visibility (GC3), other objects unchanged (GC6), the band-to-pocket gap and the tail-panel brightness (G8). |
+| `scripts/rear_spans.py`, `scripts/rear_metrics.py`, `scripts/landmarks.py` | Rear-view measurements on ray maps: frozen homologous rear spans (lamp, plate, chrome), the per-view photo-match metrics (`rear_metrics.py` loads the legacy `m2views.py` from `$ANTARES_TOOLS`, outside the repository) and photo/render landmark crops. |
+| `Exterior-study.blend` | Round 20 C-A: iteration 37 (commit e8aba70) with the owner's red / smoked / red tail lamps, red inboard bands, tail panel and front plate. |
 | `views/` | Renders of the earlier rounds, which the REVIEW.md history refers to (`views/r19/`); round 20 goes in `views/r20/`. |
 
 ## Status
 
-**Round 20, P-1 shipped: `Exterior-study.blend` is iteration 37 with exact tail lamps, a black tail panel and the front plate** (REVIEW.md Step 65).
-- **Tail:** the lamps now split amber outboard and red inboard on every tier, with a clear reversing lamp in the bottom tier, and a black panel runs from each lamp to the plate. The silver rear three-quarter improves from 2.289 to 1.966 mm; the other three views stay within 0.02 mm of 37.
+**Round 20, C-A shipped: `Exterior-study.blend` is iteration 37 with the owner's own tail lamps, a black tail panel and the front plate** (REVIEW.md Steps 65–66).
+- **Tail:** the lamps are red / smoked / red by tier, as on the owner's black car, with red bands inboard on the boot lid up to the plate and no chrome bar. The silver rear three-quarter improves from 1.966 to 1.771 mm; the other views stay within 0.01 mm of P-1. Open: the lamp's inner edge, the plate pocket width and grazing-angle lens sheen (Step 66).
 - **Face:** the headlamps, fog lamps and rear plate stay 37's. Their exact outlines do not sit on 37's nose, bumper and tail surfaces (Step 65, STILL-WRONG).
-- **Design:** round d8V is the current design book. Iteration 37 alone is at commit e8aba70.
-- **Next:** correct 37's nose and bumper skin itself (headlamp crease, fog recess), then repeat the detail transfer at the front.
+- **Design:** round d8W is the current design book. P-1 is at commit 2a7b9df; iteration 37 alone is at commit e8aba70.
+- **Next:** C-B, the roof and glasshouse: continuous window chrome, a flush black B-pillar, a thin quarter-light divider, the body-colour C-pillar band and the rear-screen header at the roof line. Then C-C (tail corner), C-D (nose skin) and C-E (small parts).

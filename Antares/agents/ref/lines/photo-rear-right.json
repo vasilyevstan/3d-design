@@ -176,6 +176,138 @@
    "confidence": "medium",
    "note": "top edge of the rear bumper below the lamp band",
    "coverage": "partial"
+  },
+  "tail_inboard_top_R": {
+   "pts": [
+    [
+     489,
+     447
+    ],
+    [
+     607,
+     444
+    ],
+    [
+     607,
+     481
+    ],
+    [
+     489,
+     481
+    ]
+   ],
+   "closed": true,
+   "straight": true,
+   "confidence": "medium",
+   "note": "R41 master-tail trace (grey car of the master lamp generation), 4x zoom crop: red top band on the lid, inboard of the near lamp, level with the lamp top tier"
+  },
+  "tail_inboard_bot_R": {
+   "pts": [
+    [
+     495,
+     525
+    ],
+    [
+     607,
+     527
+    ],
+    [
+     607,
+     572
+    ],
+    [
+     489,
+     569
+    ]
+   ],
+   "closed": true,
+   "straight": true,
+   "confidence": "medium",
+   "note": "R41 master-tail trace (grey car of the master lamp generation), 4x zoom crop: red bottom band on the lid, inboard of the near lamp, level with the lamp bottom tier"
+  },
+  "tail_lid_shut_R": {
+   "pts": [
+    [
+     610,
+     440
+    ],
+    [
+     611,
+     506
+    ],
+    [
+     612,
+     572
+    ]
+   ],
+   "closed": false,
+   "straight": true,
+   "confidence": "high",
+   "note": "R41 master-tail trace (grey car of the master lamp generation), 4x zoom crop: vertical lid shut gap between the near lamp and the lid section"
+  },
+  "plate_box": {
+   "pts": [
+    [
+     213,
+     437.5
+    ],
+    [
+     466,
+     459
+    ],
+    [
+     468,
+     548
+    ],
+    [
+     214,
+     528
+    ]
+   ],
+   "closed": true,
+   "straight": true,
+   "confidence": "low",
+   "note": "R41 master-tail trace (grey car of the master lamp generation), 4x zoom crop: dark recess around the plate; lower edge uncertain"
+  },
+  "tail_tier_1_R": {
+   "pts": [
+    [
+     614,
+     484.5
+    ],
+    [
+     690,
+     485
+    ],
+    [
+     765,
+     485.5
+    ]
+   ],
+   "closed": false,
+   "straight": true,
+   "confidence": "high",
+   "note": "R41 C-A tier trace, near lamp (4x zoom crop of photo-rear-right): red top tier | smoked middle"
+  },
+  "tail_tier_2_R": {
+   "pts": [
+    [
+     614,
+     530
+    ],
+    [
+     690,
+     531
+    ],
+    [
+     765,
+     532
+    ]
+   ],
+   "closed": false,
+   "straight": true,
+   "confidence": "medium",
+   "note": "R41 C-A tier trace, near lamp (4x zoom crop of photo-rear-right): smoked middle | red bottom tier (on the light ridge)"
   }
  }
 }

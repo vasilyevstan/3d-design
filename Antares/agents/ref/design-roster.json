@@ -97,8 +97,6 @@
    "tail_plan_hi@3d:tl_out_top_L",
    "tail_plan_hi@3d:tl_out_top_on_band",
    "tail_plan_hi@photo-side:band_centre_tie",
-   "tail_reverse_split@silver-rear-left:tail_reverse_split_near",
-   "tail_split@silver-rear-left:tail_split_near",
    "tail_tier_1@silver-rear-left:tail_tier_1_near",
    "tail_tier_2@silver-rear-left:tail_tier_2_near"
   ]
@@ -134,6 +132,12 @@
   "nose_plan_hi@3d:bonnet_corner_L": "bonnet edge, 0.45 behind and 0.29 above the lamp-top seam across the shut; judged on bonnet_shut",
   "plate_rear@photo-rear-left:plate_rear": "info",
   "plate_rear@white-5:plate_rear": "weak registration: 3 accepted points (< 6)",
-  "foglamp@photo-front:foglamp_L": "far fog lamp: the far side of photo-front misses by 12-29 px even with the camera refined (grazing view; book-1 ruling for the far lamp_opening_L); shown, not judged. Near lamp judged 0.23"
+  "tail_tier_1@photo-rear-right:tail_tier_1_R": "photo-rear-right: the grey car sits about 1.5 mm higher at the tail (ride height); judged in the lamp frame (R41 C-A), the absolute row is info",
+  "tail_tier_2@photo-rear-right:tail_tier_2_R": "photo-rear-right: the grey car sits about 1.5 mm higher at the tail (ride height); judged in the lamp frame (R41 C-A), the absolute row is info",
+  "foglamp@photo-front:foglamp_L": "far fog lamp: the far side of photo-front misses by 12-29 px even with the camera refined (grazing view; book-1 ruling for the far lamp_opening_L); shown, not judged. Near lamp judged 0.23",
+  "tail_split@silver-rear-left:tail_split_near": "silver car (amber generation): shown, not built on the master car",
+  "tail_reverse_split@silver-rear-left:tail_reverse_split_near": "silver car (amber generation): shown, not built on the master car",
+  "tail_inboard_top@photo-rear-right:tail_inboard_top_R": "photo-rear-right: the grey car sits about 1.5 mm higher at the tail (ride height); judged in the lamp frame (R41 C-A), the absolute row is info",
+  "tail_inboard_bot@photo-rear-right:tail_inboard_bot_R": "photo-rear-right: the grey car sits about 1.5 mm higher at the tail (ride height); judged in the lamp frame (R41 C-A), the absolute row is info"
  }
 }

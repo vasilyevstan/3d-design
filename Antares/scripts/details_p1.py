@@ -39,6 +39,16 @@ ITEMS = {
     'tail_panel': dict(curve=None, band=TAIL, mirror=True, face=0.05, cut=None, mat='tail_panel_black', dividers=[],
                        panel=True, thick=0.03, lines=['lid_rear_edge'], taubin=0),   # raw: Taubin made 1068 body crossings
 }
+# R41 C-A (binding R41-ruling.md): the master black car governs the tail. 'master' = red / smoked / red by tier, split
+# only by tail_tier_1 / tail_tier_2; 'silver' = P-1's amber / red / clear cells with tail_split / tail_reverse_split.
+VARIANT = os.environ.get('P1_VARIANT', 'master')
+if VARIANT == 'master':
+    ITEMS['tail_lamp'] = dict(ITEMS['tail_lamp'], mat='lens_red', dividers=['tail_tier_1', 'tail_tier_2'])
+TIER_Z = (21.71, 24.47)
+INBOARD = ('tail_inboard_top', 'tail_inboard_bot')      # R41 A2 (d8W)      # tail_tier_2, tail_tier_1
+# A5 lower-rim fallbacks, applied in the ruling's order (env P1_A5 = comma list of 1 / 2 / 3)
+A5 = set(x for x in os.environ.get('P1_A5', '').split(',') if x)
+A5_RIM = 0.30                # (s, z) band above the lamp's lowest outline z that counts as the lower rim
 if os.environ.get('P1_FOG_SEAT') == '1':
     # K1 verdict 2: no P-1 cutter; the lens sits on the evaluated host after 37's kept cuts (Recess_fog stays), as 37
     # seats its own, with a dark 0.05 edge band
@@ -126,6 +136,10 @@ def export(out):
             pr = dz.bspline(np.asarray(C['plate_rear']['cp'], float), np.linspace(0, 1, 2000)); pr = np.r_[pr, pr[::-1] * [-1, 1]]
             if os.environ.get('P1_PLATE37', '1') == '1':     # plate_rear reverted to 37: leave 37's pocket open (cut_plate y +-9.7, z 21.6-26.8)
                 pr = np.array([[-9.70, 21.60], [9.70, 21.60], [9.70, 26.80], [-9.70, 26.80]])
+                # R41 Add.3 fallback: the panel overhangs the pocket's painted cut wall by POCKET_IN (band does not move)
+                piy, piz = (float(q) for q in (os.environ.get('P1_POCKET_IN', '0') + ',' + os.environ.get('P1_POCKET_IN', '0')).split(',')[:2]) \
+                    if ',' not in os.environ.get('P1_POCKET_IN', '0') else (float(q) for q in os.environ['P1_POCKET_IN'].split(','))
+                pr = pr + np.array([[piy, piz], [-piy, piz], [-piy, -piz], [piy, -piz]])
             cut = Polygon(sz).buffer(0).difference(lampc).difference(Polygon(pr).buffer(0))
             cut = shapely.simplify(cut, 0.01); cp = np.r_[sz, sz[:1]]; clip = None
             print(f'{name}: panel s 0..{s_in:.3f}, z {zb}..lid_rear_edge, area {cut.area:.2f}')
@@ -180,6 +194,17 @@ def export(out):
             D = ring if D is None else unary_union([D, ring])
         pieces = []
         rest = lens.difference(D) if D is not None else lens
+        if it.get('panel') and VARIANT == 'master' and all(k in C for k in INBOARD):
+            # R41 A2 (d8W): the red inboard bands are material regions of the panel sheet (one mesh, shared edges)
+            bands = [Polygon(dz.bspline(np.asarray(C[k]['cp'], float), np.linspace(0, 1, 800))).buffer(0) for k in INBOARD]
+            if os.environ.get('P1_BAND_SQ') == '1':     # Addendum 6.6: square ends (corner radius 0) on the design's extents
+                bands = [shapely.box(*b.bounds) for b in bands]
+            bands = unary_union(bands)
+            red = rest.intersection(bands); rest = rest.difference(bands)
+            for k, g in enumerate(sorted(list(red.geoms) if hasattr(red, 'geoms') else [red], key=lambda g: g.centroid.y)):
+                if g.area < 0.05: continue
+                pieces.append(dict(role='lens', name=f'{name}_p1_band{k}', poly=g, mat='lens_red'))
+                print(f'{name}: A2 band {k} s {g.bounds[0]:.3f}..{g.bounds[2]:.3f} z {g.bounds[1]:.3f}..{g.bounds[3]:.3f} area {g.area:.2f}')
         geoms = list(rest.geoms) if hasattr(rest, 'geoms') else [rest]
         for k, g in enumerate(sorted(geoms, key=lambda g: (g.centroid.y, g.centroid.x))):
             if g.area < 0.05: continue
@@ -190,6 +215,12 @@ def export(out):
                 if g.area < 1e-3: continue
                 pieces.append(dict(role='divider', name=f'{name}_p1_div{k}', poly=g, mat='trim_black'))
         if it['cut'] is not None:
+            if name == 'tail_lamp' and '1' in A5:      # R41 A5 fallback 1: lower rim of the cutter 0.15 below the lamp's
+                zlo = cut.bounds[1]                   # lower edge (the lens keeps its own edge)
+                low = cut.intersection(shapely.box(-99, -99, 99, zlo + A5_RIM))
+                from shapely import affinity
+                cut = unary_union([cut, affinity.translate(low, 0, -0.15)]).buffer(0)
+                print(f'{name}: A5-1 cutter lower rim {zlo:.3f} -> {cut.bounds[1]:.3f}')
             pieces.append(dict(role='cut', name=f'cut_{name}_p1', poly=cut, mat='trim_black'))
             pieces.append(dict(role='seat', name=f'cut_{name}_p1_seat', poly=lens.buffer(0.005, join_style='mitre'),
                                mat='trim_black'))     # 0.005 clear of the lens walls: no coincident faces
@@ -233,6 +264,8 @@ def piece_mat(dz, item, g, default):
     """Section 4 palette per lens piece, by its (s, z) centroid."""
     if item != 'tail_lamp': return default
     C = dz.CURVES; s, z = g.centroid.x, g.centroid.y
+    if VARIANT == 'master':       # A1: red above tail_tier_1, smoked between the tiers, red below tail_tier_2
+        return 'lens_smoked' if TIER_Z[0] < z < TIER_Z[1] else 'lens_red'
 
     def s_at(name, z):
         q = dz.bspline(np.asarray(C[name]['cp'], float), np.linspace(0, 1, 400)); o = np.argsort(q[:, 1])
@@ -310,8 +343,14 @@ def _lin(c): return tuple(round(((x + 0.055) / 1.055) ** 2.4, 4) for x in c)
 SAMPLED = {'tail_amber': _lin((0.353, 0.192, 0.083)), 'tail_red': _lin((0.136, 0.061, 0.074)), 'lens_clear': _lin((0.250, 0.250, 0.250))}
 # K3 verdict material fix (lead, binding): Principled linear RGB and roughness; hue within 15 deg of the sample (G7)
 PALETTE = {'tail_amber': (0.85, 0.30, 0.02), 'tail_red': (0.45, 0.010, 0.020), 'lens_clear': (0.55, 0.55, 0.55),
-           'tail_panel_black': (0.015, 0.015, 0.015)}
-ROUGH = {'tail_amber': 0.15, 'tail_red': 0.15, 'lens_clear': 0.10, 'tail_panel_black': 0.35}
+           'tail_panel_black': (0.015, 0.015, 0.015),
+           'lens_red': (0.45, 0.01, 0.02), 'lens_smoked': (0.035, 0.032, 0.035)}         # R41 A1 (master)
+ROUGH = {'tail_amber': 0.15, 'tail_red': 0.15, 'lens_clear': 0.10, 'tail_panel_black': 0.35, 'lens_red': 0.25, 'lens_smoked': 0.25}
+SPEC = {'tail_panel_black': 0.02, 'lens_smoked': 0.2}     # Specular IOR Level: P-1 G8 finish; R41 A1 smoked
+if os.environ.get('P1_FINISH', 'vc') == 'vc':     # R41 Addendum 6.1 / 6.2: matte 'vc' lens finish, panel specular 0.01
+    PALETTE['lens_smoked'] = (0.005, 0.005, 0.005); PALETTE['lens_red'] = (0.12, 0.002, 0.005)   # vc as rendered at K1
+    ROUGH.update(lens_red=0.5, lens_smoked=0.6); SPEC.update(lens_red=0.05, lens_smoked=0.0, tail_panel_black=0.01)
+    ROUGH['tail_panel_black'] = float(os.environ.get('P1_PANEL_ROUGH', ROUGH['tail_panel_black']))
 SAT_FLOOR = {'tail_amber': 0.85, 'tail_red': 0.85}      # (max - min) / max, linear
 HUE_SAMPLED = {'tail_amber': 24.0, 'tail_red': -12.0}   # degrees, from silver-rear-left
 
@@ -439,6 +478,7 @@ def get_mat(name):
         m = bpy.data.materials.new(name); m.use_nodes = True
     c = PALETTE[name]; b = m.node_tree.nodes.get('Principled BSDF')
     b.inputs['Base Color'].default_value = (*c, 1.0); b.inputs['Roughness'].default_value = ROUGH[name]
+    if name in SPEC: b.inputs['Specular IOR Level'].default_value = SPEC[name]
     m.diffuse_color = (*c, 1.0); return m
 
 
@@ -565,6 +605,7 @@ def build(out, items, save=None):
             else:
                 if p['role'] == 'cut': top, bot = 0.30, -it['cut']
                 else: top, bot = -it['cut'] + 0.05, it['face'] - LENS_T - 0.02
+                if name == 'tail_lamp' and p['role'] == 'seat' and '3' in A5: bot -= 0.10     # R41 A5 fallback 3
                 V, Fs = solid_from_sheet(H, HN, F, top, bot)
                 ob = new_mesh_obj(p['name'], V, Fs, None, coll)
                 bm = bmesh.new(); bm.from_mesh(ob.data); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(ob.data); bm.free()
@@ -572,6 +613,7 @@ def build(out, items, save=None):
                 if it['mirror']:
                     mm = ob.modifiers.new('Mirror', 'MIRROR'); mm.use_axis = (False, True, False); mm.use_mirror_merge = False
                 bm_ = body.modifiers.new(f"P1_{p['name']}", 'BOOLEAN'); bm_.object = ob; bm_.operation = 'DIFFERENCE'; bm_.solver = 'EXACT'
+                if name == 'tail_lamp' and p['role'] == 'cut' and '2' in A5: bm_.use_self = True    # R41 A5 fallback 2
                 k = list(body.modifiers).index(body.modifiers['Symmetry']); body.modifiers.move(len(body.modifiers) - 1, k)
             ob['p1_item'] = name; ob['p1_role'] = p['role']; ob['p1_face'] = it['face']; ob['p1_cut'] = it['cut'] or 0.0
             rec['pieces'].append(dict(name=p['name'], role=p['role'], mat=p['mat'], H=H.round(6).tolist(), HN=HN.round(6).tolist(),
@@ -1069,6 +1111,237 @@ def run_gates(out, items, save_json=True):
     return rows
 
 
+# ====================================================================== R41 C-A (master tail) - Blender side
+CA_BOX = (64.0, 73.5, 27.5, 18.5, 27.6)          # x0, x1, |y| max, z0, z1
+CA_WRITE = ('tail_lamp_p1_lens', 'tail_panel_p1_lens', 'tail_bar', 'cut_tail_lamp_p1', 'cut_tail_lamp_p1_seat')
+CA_WRITE_EXACT = ('shut_boot',)     # Addendum 6.5: exactly this object (not shut_boot_end)
+SHUT_END_Z = 27.2           # Addendum 6.5: shut_boot ends at the lamp top
+
+
+def ca_rebuild(out, items, save):
+    """C-A on a copy of 2a7b9df: remove the items' P-1 objects and body Booleans, delete tail_bar (A3), rebuild the
+    items with the master variant, and set plate_pocket's rim trim_black (A4) if it is not."""
+    bpy = _bl()[0]; body = bpy.data.objects['body']
+    for o in list(bpy.data.objects):
+        if o.get('p1_item') in items:
+            for m in list(body.modifiers):
+                if m.type == 'BOOLEAN' and m.object == o: body.modifiers.remove(m)
+            bpy.data.objects.remove(o, do_unlink=True)
+    if 'tail_bar' in bpy.data.objects: bpy.data.objects.remove(bpy.data.objects['tail_bar'], do_unlink=True)
+    pp = bpy.data.objects.get('plate_pocket')
+    if pp is not None: print('A4 plate_pocket slots', [m.name if m else None for m in pp.data.materials])
+    build(out, items, None)
+    if pp is not None and any(m is not None and m.name != 'trim_black' for m in pp.data.materials):
+        for k in range(len(pp.data.materials)): pp.data.materials[k] = bpy.data.materials['trim_black']
+        print('A4 plate_pocket -> trim_black')
+    if os.environ.get('CA_SHUT', '1') == '1': trim_shut_boot()
+    bpy.ops.wm.save_as_mainfile(filepath=save)
+
+
+def trim_shut_boot(zend=SHUT_END_Z):
+    """Addendum 6.5: shorten shut_boot's last (downward) segment so its end ring's lowest point is at the lamp top.
+    The end ring slides along the segment axis (no other vertex moves)."""
+    bpy = _bl()[0]; o = bpy.data.objects['shut_boot']; me = o.data; mw = np.array(o.matrix_world); mi = np.linalg.inv(mw)
+    V = np.array([mw[:3, :3] @ np.array(v.co) + mw[:3, 3] for v in me.vertices])
+    reg = (np.abs(V[:, 1]) > 21.5) & (np.abs(V[:, 1]) < 22.8) & (V[:, 2] < 28.0)
+    zs = np.unique(np.round(V[reg, 2], 3)); end = reg & (V[:, 2] < zs.min() + 0.5); prev = reg & ~end
+    if not end.any() or not prev.any() or V[end, 2].min() >= zend: print('SHUT nothing to trim'); return
+    ax = V[prev].mean(0) - V[end].mean(0); t = (zend - V[end, 2].min()) / ax[2]
+    for k in np.nonzero(end)[0]:
+        w = V[k] + t * ax; me.vertices[k].co = (mi[:3, :3] @ w + mi[:3, 3]).tolist()
+    me.update(); print(f'SHUT end ring {int(end.sum())} verts: z {V[end, 2].min():.3f} -> {zend:.3f} (t {t:.3f})')
+
+
+def _set_levels(level):
+    bpy = _bl()[0]; saved = []
+    for o in bpy.data.objects:
+        for m in o.modifiers:
+            if m.type == 'SUBSURF':
+                saved.append((m, m.levels))
+                if level == 'render': m.levels = m.render_levels
+    bpy.context.evaluated_depsgraph_get().update(); return saved
+
+
+def _in_box(P, box=CA_BOX, pad=0.0):
+    x0, x1, ym, z0, z1 = box
+    return (P[:, 0] >= x0 - pad) & (P[:, 0] <= x1 + pad) & (np.abs(P[:, 1]) <= ym + pad) & (P[:, 2] >= z0 - pad) & (P[:, 2] <= z1 + pad)
+
+
+def _pierce_vec(T, S, eps=1e-4):
+    """The challenger's test (R41): an edge of S strictly straddles T's plane (1e-4) and pierces T's interior (1e-3)."""
+    dot = lambda a, b: np.einsum('...i,...i->...', a, b)
+    v0 = T[:, 1] - T[:, 0]; v1 = T[:, 2] - T[:, 0]; n = np.cross(v0, v1)
+    n /= np.maximum(np.linalg.norm(n, axis=1), 1e-15)[:, None]
+    d = dot(S - T[:, 0, None, :], n[:, None, :]); dd = np.roll(d, -1, axis=1)
+    sg = (d > eps) & (dd < -eps) | (d < -eps) & (dd > eps); ii, jj = np.nonzero(sg)
+    p = S[ii, jj] + (S[ii, (jj + 1) % 3] - S[ii, jj]) * (d[ii, jj] / (d[ii, jj] - dd[ii, jj]))[:, None]
+    a, b, c = v0[ii], v1[ii], p - T[ii, 0]
+    A, B, C, U, W = dot(a, a), dot(a, b), dot(b, b), dot(c, a), dot(c, b); D = np.maximum(A * C - B * B, 1e-28)
+    u, w = (C * U - B * W) / D, (A * W - B * U) / D
+    m = np.zeros(len(T), bool); m[ii[(u > 1e-3) & (w > 1e-3) & (u + w < 1 - 1e-3)]] = True
+    return m
+
+
+def _cross_pairs(Va, Ta, Vb, Tb, same):
+    """Proper crossings (no cap) between triangle sets; same: self test without shared-vertex pairs."""
+    if not len(Ta) or not len(Tb): return np.zeros((0, 3))
+    ba = _bvh(Va, Ta); pairs = np.asarray(ba.overlap(ba if same else _bvh(Vb, Tb)), int).reshape(-1, 2)
+    if same:
+        pairs = pairs[pairs[:, 0] < pairs[:, 1]]
+        q, r = Ta[pairs[:, 0]], Tb[pairs[:, 1]]; pairs = pairs[~(q[:, :, None] == r[:, None, :]).any((1, 2))]
+    if not len(pairs): return np.zeros((0, 3))
+    A = Va[Ta[pairs[:, 0]]]; B = Vb[Tb[pairs[:, 1]]]; m = _pierce_vec(A, B) | _pierce_vec(B, A)
+    return .5 * (A[m].mean(1) + B[m].mean(1))
+
+
+def _boxed(name, box=CA_BOX):
+    """World triangles of an evaluated object, with centroids in the box (padded 1 mm so crossing partners are kept)."""
+    bpy = _bl()[0]; o = bpy.data.objects.get(name)
+    if o is None or o.type != 'MESH': return None
+    V, T, _ = eval_world(o); k = _in_box(V[T].mean(1), box, pad=1.0); return V, T[k]
+
+
+def gc4_counts(new=('tail_lamp_p1_lens', 'tail_panel_p1_lens'), levels=('viewport', 'render'), box=CA_BOX):
+    """GC4: proper self-crossings of body, new-vs-body and new-vs-new, in the tail box, at both evaluation levels."""
+    bpy = _bl()[0]; res = {}
+    for lv in levels:
+        saved = _set_levels(lv); M = {n: _boxed(n, box) for n in ('body',) + tuple(new)}; M = {k: v for k, v in M.items() if v}
+        names = list(M); cnt = {}; locs = []
+        for i, a in enumerate(names):
+            for b in names[i:]:
+                if a != 'body' and b != 'body' and a != b and False: pass
+                L = _cross_pairs(*M[a], *M[b], a == b); L = L[_in_box(L, box)] if len(L) else L
+                cnt[f'{a}x{b}'] = int(len(L)); locs += [np.round(x, 3).tolist() for x in L]
+        bv = eval_world(bpy.data.objects['body'])[0]; nout = int((~_in_box(bv, box)).sum())   # GC4a: whole body seen
+        for m, v in saved: m.levels = v
+        bpy.context.evaluated_depsgraph_get().update()
+        res[lv] = dict(total=int(sum(cnt.values())), pairs=cnt, locs=locs, body_out=nout)
+        print('GC4', lv, res[lv]['total'], cnt, 'body verts outside box', nout)
+    return res
+
+
+GC4_CAP = {'viewport': 5, 'render': 2}     # R41 Addendum 4: per level, ratcheted from c3
+
+
+def gc4_judge(res, ref, hash_ok):
+    """GC4 with guard GC4a: INVALID unless body verts outside the box are within 1% of 2a7b9df's at each level and GC6
+    passes; else PASS iff each level <= its cap."""
+    out = {}
+    for lv, cap in GC4_CAP.items():
+        r0 = ref[lv]['body_out']; r = res[lv]['body_out']; ok_a = abs(r - r0) <= 0.01 * r0 and hash_ok
+        v = 'INVALID' if not ok_a else ('PASS' if res[lv]['total'] <= cap else 'FAIL')
+        out[lv] = v; print(f'GC4a {lv} body_out {r} vs 2a7b9df {r0} (+-1%) GC6 {"PASS" if hash_ok else "FAIL"} -> '
+                           f'GC4 {lv} {res[lv]["total"]} (cap {cap}) {v}')
+    allv = 'INVALID' if 'INVALID' in out.values() else ('PASS' if set(out.values()) == {'PASS'} else 'FAIL')
+    print('GC4', allv); return allv
+
+
+def ca_raymap(out, cams):
+    """optA raymap.py's per-pixel ray cast (1000 px wide, render levels, render-visible meshes) plus a material label
+    per pixel (mat index into mats), so GC1/GC3 judge lens cells by what is first hit. Never saved afterwards."""
+    bpy, _, Vector, BVHTree = _bl(); from mathutils import Quaternion
+    REF = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'agents', 'ref'); os.makedirs(out, exist_ok=True)
+    _set_levels('render'); dg = bpy.context.evaluated_depsgraph_get()
+    V, F, OI, MI, names, mats = [], [], [], [], [], []; n0 = 0
+    for ob in bpy.data.objects:
+        if ob.type != 'MESH' or ob.hide_render or ob.get('render_only_cutter'): continue
+        ev = ob.evaluated_get(dg); me = ev.to_mesh(); me.calc_loop_triangles(); mw = np.array(ob.matrix_world)
+        v = np.empty(len(me.vertices) * 3, np.float32); me.vertices.foreach_get('co', v); v = v.reshape(-1, 3) @ mw[:3, :3].T + mw[:3, 3]
+        t = np.empty(len(me.loop_triangles) * 3, np.int32); me.loop_triangles.foreach_get('vertices', t); t = t.reshape(-1, 3)
+        mi = np.empty(len(me.loop_triangles), np.int32); me.loop_triangles.foreach_get('material_index', mi)
+        slot = [(sl.material.name if sl.material else '') for sl in ev.material_slots] or ['']
+        for nm in slot:
+            if nm not in mats: mats.append(nm)
+        lut = np.array([mats.index(nm) for nm in slot]); ev.to_mesh_clear()
+        if not len(t): continue
+        V.append(v); F.append(t + n0); OI.append(np.full(len(t), len(names), np.int16)); MI.append(lut[np.clip(mi, 0, len(lut) - 1)])
+        names.append(ob.name); n0 += len(v)
+    V = np.concatenate(V); F = np.concatenate(F); OI = np.concatenate(OI); MI = np.concatenate(MI).astype(np.int16)
+    bvh = BVHTree.FromPolygons(V.tolist(), F.tolist(), all_triangles=True)
+    for cam in cams:
+        C = json.load(open(f'{REF}/cameras/{cam}.json')); W, H = C['width'], C['height']; sc = 1000 / W; w, h = 1000, round(H * sc)
+        Fp = W * C['lens_mm'] / C['sensor_width_mm'] * sc; ppx, ppy = (W / 2 - W * C['shift_x']) * sc, (H / 2 + W * C['shift_y']) * sc
+        R = np.array(Quaternion(C['rotation_quat_wxyz']).to_matrix()); eye = Vector(C['location'])
+        obj = np.full((h, w), -1, np.int16); mat = np.full((h, w), -1, np.int16); xyz = np.full((h, w, 3), np.nan, np.float32)
+        for j in range(h):
+            for i in range(w):
+                loc, nrm, k, dist = bvh.ray_cast(eye, Vector(R @ np.array(((i + 0.5 - ppx) / Fp, -(j + 0.5 - ppy) / Fp, -1.0))))
+                if loc is not None: obj[j, i] = OI[k]; mat[j, i] = MI[k]; xyz[j, i] = loc
+        np.savez_compressed(f'{out}/ray-{cam}.npz', obj=obj, xyz=xyz, names=np.array(names), F=Fp, pp=(ppx, ppy),
+                            eye=np.array(C['location']), mat=mat, mats=np.array(mats))
+        print('RAY', cam, w, h, 'hit', int((obj >= 0).sum()))
+
+
+def ca_hash(out, ctrl=None):
+    """GC6 receipt: per object outside the C-A write set, hashes of evaluated positions and faces (viewport and render
+    level), visibility and material slots; body as the sorted vertex set outside the tail box (padded 0.5)."""
+    import hashlib
+    bpy = _bl()[0]
+    if ctrl == 'exhaust_hide': bpy.data.objects['exhaust'].hide_render = True
+    if ctrl == 'delete': bpy.data.objects.remove(bpy.data.objects['exhaust'], do_unlink=True)
+    H = {}
+    for lv in ('viewport', 'render'):
+        saved = _set_levels(lv); dg = bpy.context.evaluated_depsgraph_get()
+        for o in bpy.data.objects:
+            if o.name.startswith(CA_WRITE) or o.name in CA_WRITE_EXACT or o.type == 'CAMERA': continue
+            r = H.setdefault(o.name, dict(type=o.type, hide_render=o.hide_render, hide_viewport=o.hide_viewport, hide=o.hide_get(),
+                                          mats=[(m.name if m else None) for m in getattr(o.data, 'materials', [])] if o.data else [],
+                                          parent=o.parent.name if o.parent else None, mw=np.round(np.array(o.matrix_world), 6).tolist()))
+            if o.type != 'MESH': continue
+            V, T, P = eval_world(o)
+            if o.name == 'body':
+                k = ~_in_box(V, CA_BOX, pad=0.5); W = np.round(V[k], 4); W = W[np.lexsort(W.T[::-1])]
+                r[lv] = dict(n_out=int(k.sum()), pos=hashlib.sha1(W.tobytes()).hexdigest()[:16])
+            else:
+                r[lv] = dict(pos=mesh_hash(V), faces=hashlib.sha1(np.asarray(T, np.int64).tobytes()).hexdigest()[:16], nv=len(V))
+        for m, v in saved: m.levels = v
+    json.dump(H, open(out, 'w'), indent=0); print('HASH', len(H), 'objects ->', out)
+
+
+BRIGHT = ('brightwork', 'wheel_silver', 'strip_front_p1', 'grille_slat', 'chrome')
+
+
+def ca_bright(out):
+    """GC2 faces: render-visible faces with a bright material (name containing a BRIGHT key) whose centroid is in
+    x > 64, z 18.5-27.6, |y| <= 27.5, excluding strip_rear_chrome."""
+    bpy = _bl()[0]; _set_levels('render'); dg = bpy.context.evaluated_depsgraph_get(); R = {}
+    for o in bpy.data.objects:
+        if o.type != 'MESH' or o.hide_render or o.name == 'strip_rear_chrome': continue
+        ev = o.evaluated_get(dg); me = ev.to_mesh(); mw = np.array(o.matrix_world)
+        slot = [(sl.material.name if sl.material else '') for sl in ev.material_slots]
+        br = [k for k, nm in enumerate(slot) if any(b in nm for b in BRIGHT)]
+        if br and len(me.polygons):
+            c = np.empty(len(me.polygons) * 3); me.polygons.foreach_get('center', c); c = c.reshape(-1, 3) @ mw[:3, :3].T + mw[:3, 3]
+            mi = np.empty(len(me.polygons), np.int32); me.polygons.foreach_get('material_index', mi)
+            n = int((np.isin(mi, br) & (c[:, 0] > 64) & (np.abs(c[:, 1]) <= 27.5) & (c[:, 2] >= 18.5) & (c[:, 2] <= 27.6)).sum())
+            if n: R[o.name] = n
+        ev.to_mesh_clear()
+    json.dump(R, open(out, 'w')); print('BRIGHT', sum(R.values()), R)
+
+
+def ca_ctrl(src, kind, save):
+    """GC1 / GC3 control blends: the middle tier set to lens_red, or the middle tier's faces deleted."""
+    bpy, bmesh = _bl()[:2]; o = bpy.data.objects['tail_lamp_p1_lens']; names = [m.name for m in o.data.materials]
+    k = names.index('lens_smoked')
+    if kind == 'midred':
+        mi = np.empty(len(o.data.polygons), np.int32); o.data.polygons.foreach_get('material_index', mi)
+        mi[mi == k] = names.index('lens_red'); o.data.polygons.foreach_set('material_index', mi)
+    else:
+        bm = bmesh.new(); bm.from_mesh(o.data)
+        bmesh.ops.delete(bm, geom=[f for f in bm.faces if f.material_index == k], context='FACES'); bm.to_mesh(o.data); bm.free()
+    bpy.ops.wm.save_as_mainfile(filepath=save); print('CTRL', kind, save)
+
+
+def ca_diag(out):
+    """A5 diagnosis on 2a7b9df: GC4 with the tail cut / seat Booleans toggled."""
+    bpy = _bl()[0]; body = bpy.data.objects['body']; R = {}
+    for off in ((), ('P1_cut_tail_lamp_p1',), ('P1_cut_tail_lamp_p1_seat',), ('P1_cut_tail_lamp_p1', 'P1_cut_tail_lamp_p1_seat')):
+        for m in body.modifiers:
+            if m.type == 'BOOLEAN' and m.name.startswith('P1_cut_tail'): m.show_viewport = m.show_render = m.name not in off
+        print('DIAG off', off); R['|'.join(off) or 'none'] = gc4_counts(levels=('render',))
+    json.dump(R, open(os.path.join(out, 'diag.json'), 'w'), indent=1)
+
+
 if __name__ == '__main__':
     if '--' in sys.argv:
         a = sys.argv[sys.argv.index('--') + 1:]
@@ -1078,6 +1351,15 @@ if __name__ == '__main__':
         elif a[0] == 'baseline': baseline(a[1])
         elif a[0] == 'probe': probe(a[1], a[2])
         elif a[0] == 'gates': run_gates(a[1], a[2].split(','))
+        elif a[0] == 'ca_rebuild': ca_rebuild(a[1], a[2].split(','), a[3])
+        elif a[0] == 'ca_diag': ca_diag(a[1])
+        elif a[0] == 'ca_hash': ca_hash(a[1], a[2] if len(a) > 2 else None)
+        elif a[0] == 'ca_bright': ca_bright(a[1])
+        elif a[0] == 'ca_ctrl': ca_ctrl(a[1], a[2], a[3])
+        elif a[0] == 'ca_raymap': ca_raymap(a[1], a[2].split(','))
+        elif a[0] == 'gc4': json.dump(gc4_counts(), open(a[1], 'w'), indent=1)
+        elif a[0] == 'gc4j':      # gc4j CAND.json REF.json GC6(PASS|FAIL): judge only, system python is fine
+            v = gc4_judge(json.load(open(a[1])), json.load(open(a[2])), a[3] == 'PASS'); sys.exit(0 if v == 'PASS' else 1)
     else:
         cmd, out = sys.argv[1], sys.argv[2]
         if cmd == 'export': export(out)
