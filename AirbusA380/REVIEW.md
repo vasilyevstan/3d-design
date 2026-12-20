@@ -16,9 +16,9 @@ Owner's request: "can we have more detail on the wings? can we have the rear gea
 
 | Artifact | SHA-256 |
 | --- | --- |
-| [AirbusA380-all-plates.gcode.3mf](AirbusA380-all-plates.gcode.3mf): the seven checked plates, byte for byte, no model objects | `309fc5764c5bee310a50dffb69985f2f8baed721649192fef81f2ee648790348` |
-| [AirbusA380-P2S.3mf](AirbusA380-P2S.3mf): P1 body, P2 flying surfaces, P3 powerplants, P6 rotors, P7 stand | `1e4b527acaeb2600a199c4dd6d89e72d1a69cc9450ba19c802351f8546afd099` |
-| [AirbusA380-gear-P2S.3mf](AirbusA380-gear-P2S.3mf): P4 white gear and doors, P5 gear legs (unchanged from N2) | `1f9e34738e10607a65cbd291f6a9dd027f18a72b6a6b298595fe80ff7878f411` |
+| [AirbusA380.gcode.3mf](AirbusA380.gcode.3mf): the seven checked plates, byte for byte, no model objects | `309fc5764c5bee310a50dffb69985f2f8baed721649192fef81f2ee648790348` |
+| [AirbusA380-P2S.3mf](editable-3mf/AirbusA380-P2S.3mf): P1 body, P2 flying surfaces, P3 powerplants, P6 rotors, P7 stand | `1e4b527acaeb2600a199c4dd6d89e72d1a69cc9450ba19c802351f8546afd099` |
+| [AirbusA380-gear-P2S.3mf](editable-3mf/AirbusA380-gear-P2S.3mf): P4 white gear and doors, P5 gear legs (unchanged from N2) | `1f9e34738e10607a65cbd291f6a9dd027f18a72b6a6b298595fe80ff7878f411` |
 | [AirbusA380.blend](AirbusA380.blend), the inspection scene | `245dbb17c7e287361180a1c298e6240f362cd587dafbff34a6aad7673ae9c32b` |
 
 Totals: 17:07:18 and 223.87 g including purge (caps 20:45 and 271 g). P2 is 1:56:13 / 16.76 g (+10:58 / +0.75 g), and P3 is 3:55:38 / 53.58 g (−3:09 / −0.69 g). 48 of the 52 printed parts are byte-identical to N2; only Wing-R/L-3 and GP7270-OutR/L-3 changed. The P1 body plate is the verified slice; with A5 off, it passes the strict deposit comparison at 0.0017 mm².
@@ -33,7 +33,7 @@ Totals: 17:07:18 and 223.87 g including purge (caps 20:45 and 271 g). P2 is 1:56
 | Flap-track canoes (W04) | Uniform needles. | They taper from 1.80 to 1.15 mm wide, with 1.50 → 0.95 mm drops and rounded tips. | Tips deposit 0.56–0.62 × 0.48–0.60 mm, 0 isolated starts. Control: a canoe with no ramp starts isolated. |
 | Engraved lines (W03) | None. | Seven upper-skin lines, 0.40 × 0.35 mm: the slat seam, the flap/aileron hinge line and chordwise breaks at Y32.5, 53.5, 71.5, 80.5 and 88.8. The hinge has a local 0.45 mm-deep trough at \|Y\| 93.6–95.1. | Gated on both wings in the packed P2 G-code: 100 % of every route, ≥ 0.30 mm clear and ≥ 0.25 mm deep. In the repaired band, the left hinge is ≥ 0.404 / 0.390 mm and the right ≥ 0.399 / 0.449 mm. Only the true crossings are exempt from the 0.50 mm cap. Controls: a filled hinge, a 0.70 mm trench, a trench on the non-branch flank, and the kit-10b left wing (0.210 mm) all fail. |
 | Outer pylons (P3) | Ended 1.8 mm below the new wing. | Necks lengthened 1.89 mm with a straight 18.1° leading edge and a 46.7° upper trailing edge. The cowl is unchanged and the wing sockets are re-cut. | Engagement in the wing 0.228–0.885 mm. Socket clearance 0.180–0.415 mm, skin over the pylon ≥ 0.542 mm. Max leading-edge kink 0.02°. Control: the kit-10b gooseneck (13.5° kink, 80.6° trailing edge) fails. |
-| Print file | Projects only; Bambu re-slices them on open. | Also `AirbusA380-all-plates.gcode.3mf` (`scripts/c3_sliced.py`). | The seven plates' G-code is byte-identical to the checked plates. Control: a flipped byte in plate 1 is detected. The file rebuilds byte-identically and has 0 model objects. |
+| Print file | Projects only; Bambu re-slices them on open. | Also `AirbusA380.gcode.3mf` (`scripts/c3_sliced.py`). | The seven plates' G-code is byte-identical to the checked plates. Control: a flipped byte in plate 1 is detected. The file rebuilds byte-identically and has 0 model objects. |
 
 ### What was not delivered: take-off bogies
 
@@ -76,8 +76,8 @@ Owner's request: "the nose and the front gear are not what they should be, also 
 
 | Artifact | SHA-256 |
 | --- | --- |
-| [AirbusA380-P2S.3mf](AirbusA380-P2S.3mf): P1 body, P2 flying surfaces, P3 powerplants, P6 rotors, P7 stand | `3d498d6cea60256b9aac84c2b6558a71f18ee7c99d529d020be2a54b489cfa3b` |
-| [AirbusA380-gear-P2S.3mf](AirbusA380-gear-P2S.3mf): P4 white gear and doors, P5 gear legs | `1f9e34738e10607a65cbd291f6a9dd027f18a72b6a6b298595fe80ff7878f411` |
+| [AirbusA380-P2S.3mf](https://github.com/vasilyevstan/3d-design/blob/ef5dcc0/AirbusA380/AirbusA380-P2S.3mf): P1 body, P2 flying surfaces, P3 powerplants, P6 rotors, P7 stand | `3d498d6cea60256b9aac84c2b6558a71f18ee7c99d529d020be2a54b489cfa3b` |
+| [AirbusA380-gear-P2S.3mf](https://github.com/vasilyevstan/3d-design/blob/ef5dcc0/AirbusA380/AirbusA380-gear-P2S.3mf): P4 white gear and doors, P5 gear legs | `1f9e34738e10607a65cbd291f6a9dd027f18a72b6a6b298595fe80ff7878f411` |
 | [AirbusA380.blend](AirbusA380.blend), the inspection scene | `885100092ff340b83398b3aaf6d70525d3bb77a8201b77bc959afd88ecdb072b` |
 
 Totals: 16:59:30 and 223.81 g including purge (caps 20:45 and 271 g). Airframe and stand take 16:16:56 / 222.40 g; gear and rotors 0:42:34 / 1.41 g. Kit-09 re-sliced both projects. Body P1: 9:46:37, 139.84 g, 197 colour changes, 0 isolated starts.
@@ -116,8 +116,8 @@ Other disclosures: hinge seams 0.739 / 0.733 mm; nose tyre pair 3.260 mm wide ag
 
 | Artifact | SHA-256 |
 | --- | --- |
-| [AirbusA380-P2S.3mf](AirbusA380-P2S.3mf): P1 body, P2 flying surfaces, P3 powerplants, P6 rotors, P7 stand | `574417193a2c027513245a464bf475baff71642dd449fc8ea47a5a1463e58d57` |
-| [AirbusA380-gear-P2S.3mf](AirbusA380-gear-P2S.3mf): P4 white gear and doors, P5 gear legs | `a4a288e0f51b8e7f896535cf667fdf072e8f5660a5d0329b6ee5cbc16151d588` |
+| [AirbusA380-P2S.3mf](https://github.com/vasilyevstan/3d-design/blob/626d075/AirbusA380/AirbusA380-P2S.3mf): P1 body, P2 flying surfaces, P3 powerplants, P6 rotors, P7 stand | `574417193a2c027513245a464bf475baff71642dd449fc8ea47a5a1463e58d57` |
+| [AirbusA380-gear-P2S.3mf](https://github.com/vasilyevstan/3d-design/blob/626d075/AirbusA380/AirbusA380-gear-P2S.3mf): P4 white gear and doors, P5 gear legs | `a4a288e0f51b8e7f896535cf667fdf072e8f5660a5d0329b6ee5cbc16151d588` |
 | [AirbusA380.blend](AirbusA380.blend), the inspection scene | `9319e70e8cce1ea28b1b09f87e3f8cc09495f0accb09af8cab3ead4470b483b6` |
 
 Totals: 17:13:04 and 223.22 g including purge. Airframe and stand take 16:18:41 / 220.17 g; gear and rotors 0:54:23 / 3.05 g. The caps are 20:45 and 271 g. Kit-07 re-sliced only the gear project: the airframe project's inputs (every part file, slot and setting) were byte-identical to kit-06, so its 3MF and gates were carried forward unchanged.

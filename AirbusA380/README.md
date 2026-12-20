@@ -49,7 +49,7 @@ These are Blender renders of the printable geometry in the four print colours, n
 
 ## Print it
 
-**To print, open [AirbusA380-all-plates.gcode.3mf](AirbusA380-all-plates.gcode.3mf) in Bambu Studio.** It holds the checked G-code of all seven plates, byte for byte, and no model objects, so Bambu shows each plate as sliced and does not re-slice it. To change settings or parts, open the two projects instead. Every plate in them is arranged and sliced, and each object already has its AMS slot and settings; Bambu applies support settings per project, so the gear has its own project. Bambu Studio re-slices a project when you open it, and the body plate does not always re-slice identically (see Reproducibility below).
+**To print, open [AirbusA380.gcode.3mf](AirbusA380.gcode.3mf) in Bambu Studio.** It holds the checked G-code of all seven plates, byte for byte, and no model objects, so Bambu shows each plate as sliced and does not re-slice it. To change settings or parts, open the two projects in `editable-3mf/` instead. Every plate in them is arranged and sliced, and each object already has its AMS slot and settings; Bambu applies support settings per project, so the gear has its own project. Bambu Studio re-slices a project when you open it, and the body plate does not always re-slice identically (see Reproducibility below).
 
 | AMS slot | Colour | Used for |
 | --- | --- | --- |
@@ -62,16 +62,16 @@ Settings: Bambu PLA Basic, 0.4 mm nozzle, Textured PEI plate, 0.20 mm first laye
 
 | Project | Plate | Parts | Time | PLA incl. purge | Colour changes |
 | --- | --- | --- | ---: | ---: | ---: |
-| [AirbusA380-P2S.3mf](AirbusA380-P2S.3mf) | P1 body | one-piece fuselage with tree supports | 9:46:36 | 139.84 g | 197 |
+| [AirbusA380-P2S.3mf](editable-3mf/AirbusA380-P2S.3mf) | P1 body | one-piece fuselage with tree supports | 9:46:36 | 139.84 g | 197 |
 | | P2 flying surfaces | wings, stabilizers, forward/aft/tail spars | 1:56:13 | 16.76 g | 0 |
 | | P3 powerplants | four GP7270 engines with pylons | 3:55:38 | 53.58 g | 112 |
 | | P6 rotors | eleven twin-wheel rotors (22 tyres) | 0:12:17 | 0.30 g | 0 |
 | | P7 stand | stand | 0:46:17 | 12.28 g | 0 |
-| [AirbusA380-gear-P2S.3mf](AirbusA380-gear-P2S.3mf) | P4 white gear | four nose doors, body brackets and doors, wing doors | 0:15:39 | 0.67 g | 0 |
+| [AirbusA380-gear-P2S.3mf](editable-3mf/AirbusA380-gear-P2S.3mf) | P4 white gear | four nose doors, body brackets and doors, wing doors | 0:15:39 | 0.67 g | 0 |
 | | P5 gear legs | five legs | 0:14:38 | 0.44 g | 0 |
 | **Total** | | 41 printed parts | **17:07:18** | **223.87 g** | |
 
-SHA-256: `AirbusA380-all-plates.gcode.3mf` `309fc5764c5bee310a50dffb69985f2f8baed721649192fef81f2ee648790348`; `AirbusA380-P2S.3mf` `1e4b527acaeb2600a199c4dd6d89e72d1a69cc9450ba19c802351f8546afd099`; `AirbusA380-gear-P2S.3mf` `1f9e34738e10607a65cbd291f6a9dd027f18a72b6a6b298595fe80ff7878f411`.
+SHA-256: `AirbusA380.gcode.3mf` `309fc5764c5bee310a50dffb69985f2f8baed721649192fef81f2ee648790348`; `AirbusA380-P2S.3mf` `1e4b527acaeb2600a199c4dd6d89e72d1a69cc9450ba19c802351f8546afd099`; `AirbusA380-gear-P2S.3mf` `1f9e34738e10607a65cbd291f6a9dd027f18a72b6a6b298595fe80ff7878f411`.
 
 **Supports on the body.** On the body, separate the shared aft support footing first, then pull the well supports straight down. The chin supports drop straight down. Remove the socket supports along the 15° key axis before you fit the stand. In the nose-gear bay, five 0.8 mm white pins carry the bay's lowest points on the tree supports, two pairs in the bay and one under the chin; snip them off flush. They are support-anchored sacrificial pins, not grown from the body; physical snip access is unverified. The gear plates use small snug supports; take them out of the open slots. Each aft nose door has one 0.8 mm snip pin at its tip.
 
@@ -177,8 +177,8 @@ Scale: the 72.73 m overall length gives 1:363.65 at 200 mm, a 219.30 mm span and
 
 ## Files and rebuild
 
-- `AirbusA380-all-plates.gcode.3mf` is the sliced print file: the seven checked plates, no model objects.
-- `AirbusA380-P2S.3mf` and `AirbusA380-gear-P2S.3mf` are the sliced projects.
+- `AirbusA380.gcode.3mf` is the sliced print file: the seven checked plates, no model objects.
+- `editable-3mf/AirbusA380-P2S.3mf` and `editable-3mf/AirbusA380-gear-P2S.3mf` are the editable sliced projects (Bambu re-slices them on open).
 - `AirbusA380.blend` is the inspection scene: gear down and stowed, stand, grey and print-colour materials.
 - `stl/` holds every printed part. The suffix is the AMS slot, so the body is `Fuselage-1…4` and each engine is `GP7270-*-1…3`.
 - `views/` holds the renders.
@@ -213,7 +213,7 @@ python $S/c3_gear_pose.py ROOT ROOT/fair-08n ROOT/pose-12c                      
 python $S/c3_gear_pose.py n3-fold ROOT ROOT/pose-12c                             # gear fold sweeps against the N3 wing and body
 python $S/c3_kit.py ROOT ROOT/fair-08n/body-plate ROOT/kit-10c ROOT/kit-10b                           # both projects, gates, P1 strict, reproducibility
 python $S/c3_gear_wing.py n3-packed-w03 ROOT/kit-10c/AirbusA380-P2S/reopened.3mf ROOT/n3/step6-c01/run5 ROOT/n3/step6-c01/packed-w03-chord   # grooves on both packed wings
-python $S/c3_sliced.py ROOT/kit-10c/AirbusA380-P2S/reopened.3mf AirbusA380/AirbusA380-gear-P2S.3mf AirbusA380/AirbusA380-all-plates.gcode.3mf   # sliced print file
+python $S/c3_sliced.py ROOT/kit-10c/AirbusA380-P2S/reopened.3mf AirbusA380/editable-3mf/AirbusA380-gear-P2S.3mf AirbusA380/AirbusA380.gcode.3mf   # sliced print file
 blender -b --factory-startup -P $S/c3_gear_scene.py -- ROOT/pose-12c ROOT/roof-stand-05 ROOT/scene-13c
 python $S/c3_motion_gif.py ROOT/scene-13c AirbusA380/views/stand-gear-motion.gif   # body gear moving on the stand
 ```
