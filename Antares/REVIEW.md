@@ -2517,7 +2517,8 @@ Iteration 37 still fails, as it must: 1.05 on the side and 1.03 on the front.
   - headlamp outer bottom corner 0.72 mm (S3);
   - headlamp inner bottom corner 0.70 mm (S3);
   - tail upper outline 0.62 mm (S1), with the rear bumper top in the side photo 0.62 mm (S4, a three-point trace).
-- **Also over the limit:** the side-photo lamp 0.61, the front-photo grille 0.60, the silver rear plate 0.45, the side-photo tail lamp 0.42, and one 188 mm-radius sample on the front-end profile.
+- **Also over the limit:** the side-photo lamp 0.61, the front-photo grille 0.60, and one 188 mm-radius sample on the front-end profile.
+- **Open but under the limit** (corrected in Step 62; first listed above as over it): the silver rear plate 0.45 and the side-photo tail lamp 0.42.
 - **NOT JUDGED:**
   - the other cars' face traces (layout only);
   - the white car's front bumper and grille;
@@ -2529,3 +2530,77 @@ Iteration 37 still fails, as it must: 1.05 on the side and 1.03 on the front.
 - **Owner remarks still visible:** R37/R38, smoothness and parts that meet, can only be seen once the body is built. There is no 3D yet.
 
 **Next:** the full panel at this first design-book exit. The ruling's stop rule applies (a sheet failed more than twice: deliver the best plus STILL-WRONG). The lead rules how the remaining S1/S3/S4 rows are closed and when the build starts.
+
+## Step 62: round 20, panel at the first design book and design round d6
+
+**Panel at the first book exit** (lead, challenger, defender, shape critic; reviews and rulings kept outside the repository):
+- **Challenger: reject the build start.** The rear-door rear shut was traced through the door handle, a reflection. The black seam is about 100 px (5 mm) further back, so S2's 0.109 was a false pass. S2 also still passed with that shut deleted, demoted to info, or moved 1.8 mm. The one-sided and 3 mm-cut-off scoring hid a 4 mm spur entirely.
+- **Defender: accept with fixes.** Protect what already reads right (P01–P07): the side composition, the glasshouse and chrome window line, the four-door layout, the arches and stance, the near headlamp, the strips and tail envelope, and the mirrors and palette. Carry the remaining misses with their numbers.
+- **Shape critic: accept with fixes.** Two of its findings were rendering artefacts of the book pages, fixed here: panels now clip to their box, and the overlays draw only the visible parts of a curve. Its tail-corner and C-pillar pushes were rejected (P01/P02 protected).
+- **Lead, final ruling:** one bounded round d6 with exactly two build blockers, the front-end lump and the rear-door shut. Everything else carries to build 1 with its number, as the lead's stated exception to "no 3D until all sheets pass", under the stop rule.
+
+**Round d6: what changed, with gates and negative controls**
+
+| Item | Change | Result | Control (must fail) |
+| --- | --- | --- | --- |
+| Front-end lump | front bumper profile retuned | 0 lump samples on every curve; outline 0.060 | d5: 1 sample, r 188 mm |
+| Rear-door shut (blocker) | retraced on the black seam: a dark-ridge search along the picks, 56 points; shut redrawn with 7 points, its one inflexion (corner, then along the arch) declared | 0.092 on the new trace; the triangulated shut end (8 views) 0.052 in x,z | d5 shut 5.17 (end 5.0); moved 1 mm forward 1.03 |
+| Required rows | a frozen roster per sheet (`agents/ref/design-roster.json`); a sheet fails when a required row is missing, not finite or demoted to info | S1 31, S2 6, S3 20, S4 26 required; 30 shown with reasons | shut deleted, its row made info, the front-door shut trace dropped: each fails S2 and names the row |
+| Headlamp corners | the three triangulated corners pinned on the lamp outline and the nose band | outer bottom 0.011, inner bottom 0.166, seam top 0.017; near lamp (front photo) 0.214 | — |
+| Grille | the judged crop crosses the centreline: both halves scored on the same crop (the grille itself not moved) | 0.165 (iteration 37: 0.42) | lowered 1.1 mm: 1.28; top raised 0.5 mm: 0.63 |
+| Far headlamp top | its visible top edge in the owner's front photo is now a judged row | 1.50, carried (see below) | lamp lowered 1 mm: 2.50 |
+| Rear bumper strip | starts on the centreline and crosses it level; the side photo judges its side return only | centre to corner drop 0.28 (limit 0.30); side 0.033 | d5's V: 2.06 |
+| Longer traces | the one-sided rule with its 3 mm cut-off is replaced by declared spans, cut at the trace's own corners and scored both ways | white lid shut 0.245; silver bonnet edge 0.333; silver bonnet shut 0.095 | 80% of the model span deleted: 10.0 / 1.07 / 5.44; a 4 mm spur: 4.0 (the old scoring gave 0.0) |
+| Rear bumper top, side photo | retraced on the bumper's top edge (14 sub-pixel points; the old 3 points climbed to the shelf's inner edge at the corner) | 0.348; the four rear views 0.06–0.16 | trace moved 1 mm in z: 0.74 |
+| Tool | `sheets` exits non-zero on a failing sheet; a judge-only run writes nothing | | |
+
+**New rules:**
+13. A shut line is judged against its triangulated end as well as its trace. The rear shut's end point had been judged only against the belt section, which is how a 5 mm miss passed.
+14. A landmark that belongs to another edge is shown, not judged. The bonnet corner sits 0.45 behind and 0.29 above the lamp-top seam, across the shut, so it is judged on the bonnet shut (0.193; moved 1 mm: 0.87) and not on the lamp band.
+15. A trace that runs on past the model line is judged only on a declared span between its own corners, both ways, with no distance cut-off. The one-sided rule remains only on shown rows.
+
+**Design book, round d6** (`views/r20/design-S1.png` to `design-S4.png`):
+
+| Sheet | Result | Mean | Max | Limit |
+| --- | --- | ---: | ---: | ---: |
+| S1 body curves | fail | 0.184 | 0.621 | 0.5 |
+| S2 line layout | pass | 0.053 | 0.092 | 0.5 |
+| S3 face | fail | 0.228 | 1.496 | 0.4 |
+| S4 tail | pass | 0.198 | 0.451 | 0.5 |
+
+The seed reproduces this design row for row (`seed --keep`, 113 rows identical).
+
+**Carried to build 1, each judged there on the rendered surface at the same camera and limit:**
+- tail upper outline in the side photo, 0.62;
+- the far headlamp's top edge in the front photo, 1.50: the near lamp fits at 0.21 and the corners at ≤ 0.17, so this is not a lamp-shape change from one view;
+- the side-photo headlamp, 0.74 (0.64 before the corner pins);
+- the nose band against the front profile at the centre, 0.54 (0.56 at d5).
+
+Build 1 must also show:
+- the shut lines lying on the skin: the rear-door front shut's line runs flat at y −27, 1.9 mm outside the skin at the belt; required |y| ≤ 0.30;
+- the bonnet-to-lamp step across the shut (0.45 x, 0.29 z, ±0.15);
+- the A-pillar 2.2 mm step;
+- the bumper shelves (2.0 / ≤ 3.3);
+- the strips split at the shuts.
+
+**STILL-WRONG.**
+- **Worst view:** the owner's front photograph, far headlamp.
+- **Three largest residuals:**
+  - far headlamp top 1.50 mm (S3);
+  - side-photo headlamp 0.74 mm (S3);
+  - tail upper outline 0.62 mm (S1).
+- **NOT JUDGED IN 2D:**
+  - tail-lamp tiers and the centre panel;
+  - the boot spoiler;
+  - the A-pillar step and bumper shelves;
+  - strip splits at the shuts;
+  - the other cars' face traces (layout only);
+  - the white car's front bumper and grille;
+  - the belt seals;
+  - the weak rear three-quarter;
+  - the rear-left photo;
+  - the far tail lamps.
+- **Owner remarks still visible:** R37/R38, smoothness, cracks and parts that meet, can only be judged on the built body.
+
+**Next:** build 1, the first body from `design.json`.
+

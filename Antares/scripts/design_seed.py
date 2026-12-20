@@ -71,7 +71,13 @@ def seed():
     # ---------------- S2 typed layout
     for nm, pl, ln in (('shut_A', 'shut_door_front', 'shut_door_FL'), ('shut_B', 'shut_door_rear', 'shut_door_RL'),
                        ('shut_C', 'shut_door_rear_rear', 'shut_door_RL_rear')):
-        add(nm, 'S2', 'shut', PL[pl], 4, f'photo-side {ln}', checks=[dict(cam='photo-side', line=ln)])
+        add(nm, 'S2', 'shut', PL[pl], 7 if nm == 'shut_C' else 4, f'photo-side {ln}', checks=[dict(cam='photo-side', line=ln)])
+    for nm in ('shut_B', 'shut_C'):     # final ruling Q2: the triangulated shut ends judge the shut (x, z; the skin gives y)
+        C[nm]['points'] = [dict(name=nm + '_belt', axes='xz', note='triangulated shut end at the belt (all views)')]
+    C['shut_C']['fair'] = {'plane': 'xz', 'except': [[0.59, 1.0]], 'note': 'one inflexion: the seam turns down at the C-pillar foot, '
+                           'corners, then follows the rear arch (opposite bend)'}
+    C['shut_C']['src'] = ('photo-side shut_door_RL_rear (d6 retrace on the black seam: belt break, straight down, corner, along the arch; '
+                          'a fresh seed starts from the old stations line, so seed with --keep)')
     add('rubbing_strip', 'S2', 'proud', PL['rubbing_strip'], 5, 'photo-side rubbing_strip_L', checks=[dict(cam='photo-side', line='rubbing_strip_L')])
     for nm, pl, ln in (('bumper_front_strip', 'bumper_front_strip', 'bumper_front_strip'), ('bumper_rear_strip', 'bumper_rear_strip', 'bumper_rear_strip'),
                        ('bumper_front_top', 'bumper_front_top', 'bumper_front_top'), ('bumper_rear_top', 'bumper_rear_top', 'bumper_rear_top')):
@@ -144,9 +150,13 @@ TRACE_UPTO = {     # (photo, line): (u px where the clear edge ends, why), from 
     ('silver-front-left', 'shut_bonnet_near'): (1720.0, 'front half only (thin dark gap to u 1720); the rear half is a shade step on the shoulder')}
 
 
-RUNS_ON = {        # (photo, line): the trace runs on past the model curve's end, so only model->trace is judged
-    ('white-1', 'lid_shut_near'): 'trace runs on down the tail face to the lamp top: model->trace only',
+RUNS_ON = {        # (photo, line): the trace runs on past the model curve's end, so only model->trace is judged (shown rows only)
     ('white-5', 'lid_shut_near'): 'trace runs on down the tail face to the lamp top: model->trace only'}
+TRACE_SPAN = {     # (photo, line): ([f0, f1], why): the homologous part of a trace that runs on past the model curve, cut at the
+    # trace's own corners (fixed photo endpoints, not the candidate); judged two-sided with no distance cut-off (final ruling C02)
+    ('white-1', 'lid_shut_near'): ([0.0, 0.791], 'declared span: lid shut up to the trace corner (65 deg) where it turns down the tail face'),
+    ('silver-front-left', 'bonnet_front_edge'): ([0.216, 0.531], 'declared span: over the grille, between the two lamp inner corners '
+                                                 '(80 / 77 deg turns); the trace runs on along both lamp tops')}
 MIN_VIEW_POINTS = 6   # a photo registered on fewer accepted points is shown, not judged (white-5: 3 -> plate 0.95 where 4 views fit 0.16-0.37)
 
 
@@ -197,12 +207,14 @@ def add_traces(C):
                 ck.update(info=True, note='other trim: black seal band, not the chrome waist strip')
             if OTHER_CAR.get((stem.split('-')[0], ln)):     # measured differences between that car and the owner's car
                 ck.update(info=True, note=OTHER_CAR[(stem.split('-')[0], ln)])
+            if (stem, ln) in TRACE_SPAN and not ck.get('info'):
+                ck.update(trace=TRACE_SPAN[(stem, ln)][0], declared=True, note=TRACE_SPAN[(stem, ln)][1])
             if ln == 'lamp_opening_far' and not ck.get('info'):   # the far lamp's outer side is the car's silhouette (occlusion)
                 ck.update(one_sided='mt', note='outer side is the body silhouette: model->trace only')
-            if ln == 'bonnet_front_edge' and not ck.get('info'):   # the trace runs on along both lamp tops, the curve is the part
+            if ln == 'bonnet_front_edge' and not ck.get('info') and not ck.get('declared'):   # the trace runs on along both lamp tops, the curve is the part
                 ck.update(one_sided='mt', note='trace runs on along the lamp tops: model->trace only')   # over the grille
             if (stem, ln) in TRACE_UPTO:       # the tracer's own split: only the part read on a clear edge is judged
-                u1, why = TRACE_UPTO[(stem, ln)]; ck.update(trace=trace_upto(stem, ln, u1), note=why)
+                u1, why = TRACE_UPTO[(stem, ln)]; ck.update(trace=trace_upto(stem, ln, u1), note=why, declared=True)
             if (stem, ln) in RUNS_ON and not ck.get('info'):   # the trace runs on past the model curve's end
                 ck.update(one_sided='mt', note=RUNS_ON[(stem, ln)])
             if C[cv].get('sheet') == 'S3' and not ck.get('info'):   # ruling 2: the face is judged on the owner's photos; the other
@@ -316,12 +328,14 @@ def seed_face_tail(D):
                                     note='side part only (the front is the nose silhouette)'),
                                dict(cam='photo-front', line='lamp_opening_L', box=wbox('photo-front', [-76.0, -67.0], [-21.0, -8.0], [14.5, 23.5]),
                                     note='far lamp: its picks miss 12-29 px even with the camera refined (grazing view); shown, not judged', info=True),
-                               dict(cam='photo-front', line='lamp_opening_R', side='R')]
+                               dict(cam='photo-front', line='lamp_opening_R', side='R'),
+                               dict(cam='photo-front', line='lamp_top_far', t=[0.819, 0.181],
+                                    note='far lamp top edge (in_top -> out_top across the loop start): visible, judged (final ruling C04)')]
     C['tail_lamp']['checks'] = [dict(cam='photo-side', line='tail_lamp_L', box=wbox('photo-side', [64.5, 70.2], [-28.0, -23.0], [17.5, 28.5]),
                                      note='side part only (the rear is the tail-corner silhouette)'),
                                 dict(cam='photo-rear-left', line='tail_lamp_L')]
-    C['grille']['checks'] = [dict(cam='photo-front', line='grille_opening', side='R', box=wbox('photo-front', [-74.5, -70.0], [0.0, 12.5], [15.5, 22.0]),
-                                  note='near half; the far half is the unreliable far side')]
+    C['grille']['checks'] = [dict(cam='photo-front', line='grille_opening', side='LR', box=wbox('photo-front', [-74.5, -70.0], [0.0, 12.5], [15.5, 22.0]),
+                                  note='near half and the piece across the centreline in the same crop (both halves scored, ruling C04)')]
     for ck in C['dlo_top']['checks']:       # the mirror hides the A-pillar foot in the front view: judge the rest only
         if ck['cam'] == 'photo-front':
             ck['box'] = wbox('photo-front', [-22.0, 46.0], [27.5, 15.0], [27.0, 46.0]); ck['note'] = 'A-pillar foot hidden by the mirror'
@@ -340,7 +354,9 @@ def seed_face_tail(D):
     C['plate_rear']['points'] = [dict(name=n, side='L', w=1.0, axes='yz') for n in ('plate_R_top_out@white', 'plate_R_bot_out@white')]   # holder stands proud: layout only
     # bumper tops are drawn across the ends: they start on the centreline and cross it level; the front one meets the grille
     # bottom there (the owner's front photo: the grille's bottom edge is the top of the body-colour bumper bar)
-    for k in ('bumper_front_top', 'bumper_rear_top'): C[k]['centre_start'] = True
+    for k in ('bumper_front_top', 'bumper_rear_top', 'bumper_rear_strip'): C[k]['centre_start'] = True    # final ruling L6: the rear strip too
+    for ck in C['bumper_rear_strip']['checks']:
+        if ck['cam'] == 'photo-side': ck.update(t=[0.51, 1.0], note='side return only: the end part is edge-on in the side photo')
     C['bumper_front_top']['meets'] = dict(curve='grille', quad_i=2, w=5.0, note='grille bottom = bumper bar top (photo-front)')
     for k in ('bumper_front_top', 'bumper_rear_top'):     # the side photo sees the end part edge-on (6-7 deg): its height there
         for ck in C[k]['checks']:                         # is not seen, so the side return trace judges the corner and side only
@@ -353,6 +369,14 @@ def seed_face_tail(D):
     s_seam = float(Ls[np.argmin(np.linalg.norm(Q[:, :2] - np.asarray(seam['xyz_L'][:2]), axis=1))]) if seam else None
     hl = C['headlamp']; hl['poly'] = quad_to_poly(hl.pop('quad'), s_seam); hl['s_seam'] = round(s_seam, 3) if s_seam else None
     hl['cp'] = np.round(poly_to_cp(hl['poly'], POLY_N), 3).tolist(); hl['src'] = hl['src'].replace('rounded quad', 'six-corner rounded polygon')
+    for pk in hl.get('points', []):      # lead ruling book1 L2: the bottom corners are the owner's car (photo-front R in both);
+        if pk['name'] in ('lamp_out_bot', 'lamp_in_bot', 'lamp_seam_top'): pk['w'] = 20.0     # an exact penalty pins the corner arc middle
+    for k in ('nose_plan_hi', 'nose_plan_lo'):      # final ruling L2: the seam top is pinned on the band and on the upper plan curve too
+        for pk in C[k].get('points', []) + C[k].get('surf_points', []):
+            if pk['name'] == 'lamp_seam_top': pk['w'] = 20.0
+    for pk in C['nose_plan_hi'].get('points', []):  # final ruling Q1: the bonnet corner is the bonnet edge, behind the lamp-top seam by the shut
+        if pk['name'] == 'bonnet_corner': pk.update(info=True, note='bonnet edge, 0.45 behind and 0.29 above the lamp-top seam across the '
+                                                                  'shut; judged on bonnet_shut')
     lre = C['lid_rear_edge']
     C['lid_rear_edge'] = dict(sheet='S4', type='shut', on=['tail_plan_lo', 'tail_plan_hi'], half=True,
                               src='boot-lid lower edge (gap) across the tail above the lamps, on the tail band; traced on the new photos',

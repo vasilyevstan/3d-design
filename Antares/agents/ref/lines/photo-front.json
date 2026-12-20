@@ -793,6 +793,46 @@
    "confidence": "low",
    "note": "rear-right wheel-opening lip, front half; dark on dark",
    "coverage": "partial"
+  },
+  "lamp_top_far": {
+   "pts": [
+    [
+     2890,
+     1178
+    ],
+    [
+     2920,
+     1166
+    ],
+    [
+     2950,
+     1159
+    ],
+    [
+     2980,
+     1152
+    ],
+    [
+     3010,
+     1147
+    ],
+    [
+     3040,
+     1143
+    ],
+    [
+     3070,
+     1137
+    ],
+    [
+     3085,
+     1134
+    ]
+   ],
+   "closed": false,
+   "straight": false,
+   "confidence": "high",
+   "note": "far headlamp: visible top bezel edge under the bonnet edge (not the wiper, not the outer wrap); d6, challenger picks checked on the crop"
   }
  }
 }

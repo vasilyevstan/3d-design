@@ -48,12 +48,13 @@ Round 20 separates the two jobs:
 | `agents/OWNER_REMARKS.md` | Every remark the owner has made, R1–R39, and the trim sheet. |
 | `REVIEW.md` | The review log, Steps 0–61 onwards. |
 | `scripts/refs.py` | Registers the photographs' cameras and triangulates 3D points from several photographs (bundle adjustment); writes `agents/ref/points-solved.json`. |
-| `scripts/design.py`, `scripts/design_seed.py` | The round-20 design stage: `seed [--keep design.json]`, `tune <curves> [--group]`, `sheets` (the design book in `views/r20/`, photo overlays outside the repository). |
+| `scripts/design.py`, `scripts/design_seed.py` | The round-20 design stage: `seed [--keep design.json]`, `tune <curves> [--group]`, `sheets` (the design book in `views/r20/`, photo overlays outside the repository; exits 1 if a sheet fails; `--no-images` writes nothing), `roster`. |
 | `agents/ref/design.json` | The design: 37 typed curves (profiles, band plans, lines drawn on the bands, lamps, grille, plate) with their evidence and rules. |
+| `agents/ref/design-roster.json` | The required rows of each sheet, frozen by `design.py roster`; a sheet fails when one is missing or demoted to shown-only. |
 | `scripts/blueprint.py` | The round-19 station table generator, kept to seed the first round-20 design. |
 | `Exterior-study.blend` | Round 19, iteration 37: the comparison and fallback until round 20 ships a body. |
 | `views/` | Renders of the earlier rounds, which the REVIEW.md history refers to (`views/r19/`); round 20 goes in `views/r20/`. |
 
 ## Status
 
-**Round 20, design stage: first design book published (round d5).** S2 passes. S1 (0.62), S3 (0.72) and S4 (0.62) are within about 0.3 mm of their limits, each on a few rows, with the STILL-WRONG list in REVIEW.md Step 61. The panel reviews the book next and rules when the 3D build starts.
+**Round 20, design stage closed at round d6; the 3D build starts next.** S2 and S4 pass. The panel caught a rear-door shut drawn 5 mm too far forward; it is redrawn on the real seam, and every sheet now has a frozen list of required rows. S1 (tail outline 0.62) and S3 (far headlamp top 1.50, side-photo lamp 0.74) carry to build 1 by the lead's ruling, with the STILL-WRONG list in REVIEW.md Step 62.

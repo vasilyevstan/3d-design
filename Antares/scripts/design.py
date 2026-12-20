@@ -183,8 +183,13 @@ def quad_corner_xyz(cv, q, which):
     P = on_plan(lo, [s], cv) * (1 - w) + on_plan(hi, [s], cv) * w; P[0, 2] = z; return P[0]
 
 
+def tspan(t0, t1, m):
+    """m parameters from t0 to t1; t1 < t0 on a closed outline runs through t = 1 -> 0 (a span across the loop start)."""
+    return np.mod(np.linspace(t0, t1 + 1.0, m), 1.0) if t1 < t0 else np.linspace(t0, t1, m)
+
+
 def evaluate(cv, m=200, t0=0.0, t1=1.0):
-    t = np.linspace(t0, t1, m)
+    t = tspan(t0, t1, m)
     if 'on' not in cv: return bspline(cv['cp'], t)
     sz = bspline(cv['cp'], t); lo, hi = cv['on']; zl, zh = CURVES[lo]['cp'][0][2], CURVES[hi]['cp'][0][2]
     w = ((sz[:, 1] - zl) / (zh - zl))[:, None]; P = on_plan(lo, sz[:, 0], cv) * (1 - w) + on_plan(hi, sz[:, 0], cv) * w
@@ -196,7 +201,7 @@ def band_visible(cv, m, t0, t1, side, cam):
     against the view ray). Hidden parts (round a corner, on the far side) are not seen, so they are not judged.
     None for other curves."""
     if 'on' not in cv: return None
-    t = np.linspace(t0, t1, m); sz = bspline(cv['cp'], t); lo, hi = cv['on']
+    t = tspan(t0, t1, m); sz = bspline(cv['cp'], t); lo, hi = cv['on']
     zl, zh = CURVES[lo]['cp'][0][2], CURVES[hi]['cp'][0][2]; w = ((sz[:, 1] - zl) / (zh - zl))[:, None]
     e = 0.05; T = (on_plan(lo, sz[:, 0] + e, cv) - on_plan(lo, sz[:, 0] - e, cv)) * (1 - w) + (on_plan(hi, sz[:, 0] + e, cv) - on_plan(hi, sz[:, 0] - e, cv)) * w
     P = on_plan(lo, sz[:, 0], cv) * (1 - w) + on_plan(hi, sz[:, 0], cv) * w
@@ -434,14 +439,15 @@ def trace_part(L, rng, box=None):
     return a
 
 
-def m2(trace, q, mmpx_q, mmpx_t, closed=False, one_sided=None):
+def m2(trace, q, mmpx_q, mmpx_t, closed=False, one_sided=None, censor=True):
     """trace (px, resampled 1 px), q model line px with mm/px each; -> (value, p90 T>M, p90 M>T). one_sided 'mt': the
-    trace is partly an occlusion/silhouette edge with no counterpart on the model line, so only M>T is judged."""
+    trace is partly an occlusion/silhouette edge with no counterpart on the model line, so only M>T is judged.
+    censor=False (a declared homologous span): model samples 3 mm or more off the trace still count."""
     if not len(q): return None, None, None
     tq = cKDTree(q); d1, i1 = tq.query(trace); d1 = d1 * mmpx_t
     d2, ia = cKDTree(trace).query(q); d2 = d2 * mmpx_q
     ok = np.ones(len(q), bool) if closed else (ia >= max(2, int(0.03*len(trace)))) & (ia < len(trace) - max(2, int(0.03*len(trace))))
-    d2 = d2[ok & (d2 < 3.0)]
+    d2 = d2[ok & (d2 < 3.0)] if censor else d2[ok]
     p1 = float(np.quantile(d1, 0.9)); p2 = float(np.quantile(d2, 0.9)) if len(d2) else p1
     return (p2 if one_sided == 'mt' else max(p1, p2)), p1, p2
 
@@ -472,7 +478,7 @@ class Ctx:
         mm_q = q[:, 2] / c['_k']
         mm_t = np.full(len(tr), np.median(d) / c['_k']); i = cKDTree(q[:, :2]).query(tr)[1]; mm_t = q[i, 2] / c['_k']
         return m2(tr, q[:, :2], mm_q, mm_t, closed=L.get('closed', False) and not ck.get('trace') and not ck.get('box'),
-                  one_sided=ck.get('one_sided'))
+                  one_sided=ck.get('one_sided'), censor=not ck.get('declared'))
 
     def check_point(self, cv, pk):
         p = self.P.get(pk['name'])
@@ -589,12 +595,25 @@ def run_checks(D, ctx):
                 res.append(dict(sheet=cv['sheet'], curve=name, kind='point', cam='3d', line=pk['name'] + '_on_section', m2=v))
         for pk in cv.get('points', []):
             v = ctx.check_point(cv, pk)
-            if v is not None: res.append(dict(sheet=cv['sheet'], curve=name, kind='point', cam='3d', line=pk['name'] + '_' + pk.get('side', 'L'), m2=v))
+            if v is not None: res.append(dict(sheet=cv['sheet'], curve=name, kind='point', cam='3d', line=pk['name'] + '_' + pk.get('side', 'L'), m2=v,
+                                              info=bool(pk.get('info'))))
     return res
 
 
+ROSTER = os.path.join(REF, 'design-roster.json')
+
+
+def row_key(x): return f"{x['curve']}@{x['cam']}:{x['line']}"
+
+
+def roster():
+    """Frozen required rows per sheet (curve@cam:line), independent of the candidate: a sheet fails when one is
+    missing, not finite or demoted to info. Rows shown on purpose are listed under 'shown' with their reason."""
+    return jload(ROSTER) if os.path.exists(ROSTER) else {}
+
+
 def summary(res, D=None):
-    out = {}
+    out = {}; RO = roster().get('required', {})
     lumps = {n: fairness(cv) for n, cv in (D or {}).get('curves', {}).items()}
     judged = {x['curve'] for x in res if x['m2'] is not None}
     for s, lim in LIMIT.items():
@@ -610,14 +629,16 @@ def summary(res, D=None):
         r = [x for x in res if x['sheet'] == s and x['m2'] is not None and not x.get('info')]   # info rows: shown, not judged
         inf = [x for x in res if x['sheet'] == s and x['m2'] is not None and x.get('info')]
         miss = [x for x in res if x['sheet'] == s and x['m2'] is None]
+        got = {row_key(x): x for x in res if x['sheet'] == s}
+        lost = [k for k in RO.get(s, []) if k not in got or got[k]['m2'] is None or not np.isfinite(got[k]['m2']) or got[k].get('info')]
         worst = sorted(r, key=lambda x: -x['m2'])[:3]
         out[s] = dict(n=len(r), limit=lim, mean=round(float(np.mean([x['m2'] for x in r])), 3) if r else None,
                       max=round(float(max([x['m2'] for x in r])), 3) if r else None,
                       fails=[f"{x['curve']}@{x['cam']}:{x['line']} {x['m2']:.2f}" for x in r if x['m2'] > lim],
                       missing=[f"{x['curve']}@{x['cam']}:{x['line']}" for x in miss],
                       worst=[f"{x['curve']}@{x['cam']}:{x['line']} {x['m2']:.2f} mm" for x in worst],
-                      lumps=lp, not_judged=nj, info=[f"{x['curve']}@{x['cam']}:{x['line']} {x['m2']:.2f} mm" for x in inf],
-                      passed=bool(r) and not miss and not lp and not nj and all(x['m2'] <= lim for x in r))
+                      lumps=lp, not_judged=nj, info=[f"{x['curve']}@{x['cam']}:{x['line']} {x['m2']:.2f} mm" for x in inf], lost=lost,
+                      passed=bool(r) and not miss and not lp and not nj and not lost and all(x['m2'] <= lim for x in r))
     return out
 
 
@@ -666,7 +687,7 @@ def _problem(D, ctx, name, smooth=0.02, prior=0.02, lock_ends=False, fairw=1.0):
                 obs.append((dict(ck, rider=prof), c, tr, []))
     secp = [np.asarray(ctx.P[pk['name']]['xyz_L'], float) for pk in cv.get('sec_points', []) if pk['name'] in ctx.P]
     pts = [(dict(pk, curve=rn), mirror(np.asarray(ctx.P[pk['name']]['xyz_L'], float)[None], pk.get('side', 'L'))[0])
-           for rn, rc in [(name, cv)] + riders for pk in rc.get('points', []) if pk['name'] in ctx.P]   # riders' points judge a plan curve too
+           for rn, rc in [(name, cv)] + riders for pk in rc.get('points', []) if pk['name'] in ctx.P and not pk.get('info')]   # riders' points judge a plan curve too
 
     if 'quad' in cv:        # a rounded quad is tuned through its 7 numbers (the centreline side fixed for a half)
         Q0 = np.asarray(cv['quad'], float)
@@ -840,7 +861,11 @@ def draw_overlays(D, ctx, res, out, r37=True):
             key = (name, ck.get('side', 'L'))
             if key in drawn: continue
             drawn.add(key); uv, d = project(c, mirror(evaluate(cv, 600), ck.get('side', 'L')))
-            dr.line([tuple(p) for p in uv[d > 0]], fill=(40, 255, 40), width=lw)
+            vm = band_visible(cv, 600, 0, 1, ck.get('side', 'L'), c)      # parts facing away are not drawn (no false loops)
+            ok = (d > 0) & (vm if vm is not None else True)
+            e = np.flatnonzero(np.diff(np.r_[0, ok.astype(int), 0]))
+            for a_, b_ in zip(e[::2], e[1::2]):
+                if b_ - a_ >= 2: dr.line([tuple(p) for p in uv[a_:b_]], fill=(40, 255, 40), width=lw)
         for p in ctx.P.values():
             for side in ('L', 'R'):
                 uv, d = project(c, mirror(np.asarray(p['xyz_L'])[None], side))
@@ -871,9 +896,9 @@ def draw_book(D, S, out, rnd):
     secs = [section_at(D, x)[0] for x in SECTION_X]
 
     def panel(img, box, view, scale, centre, names, both=True, sections=False, title=''):
-        x0, y0, x1, y1 = box; dr = ImageDraw.Draw(img); dr.rectangle(box, outline=(200, 200, 200))
-        dr.text((x0 + 8, y0 + 6), title, fill=(0, 0, 0), font=Fs)
-        cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+        x0, y0, x1, y1 = box
+        sub = Image.new('RGB', (x1 - x0, y1 - y0), 'white'); dr = ImageDraw.Draw(sub)     # clipped to the panel's box
+        cx, cy = (x1 - x0) / 2, (y1 - y0) / 2
         def tf(P):
             if view == 'side': u, v = P[:, 0], P[:, 2]
             elif view == 'plan': u, v = P[:, 0], -P[:, 1]
@@ -889,6 +914,8 @@ def draw_book(D, S, out, rnd):
             cv = D['curves'][n]; P = polys[n]; col = TYPE_COL.get(cv.get('type'), (0, 0, 0))
             for sd in ((1, -1) if both and cv.get('fixed', {}).get('y') != 0.0 else (1,)):
                 q = tf(P * [1, sd, 1]); dr.line([tuple(p) for p in q], fill=col, width=3 if view != 'front' else 2)
+        img.paste(sub, (x0, y0)); dr = ImageDraw.Draw(img); dr.rectangle(box, outline=(200, 200, 200))
+        dr.text((x0 + 8, y0 + 6), title, fill=(0, 0, 0), font=Fs)
     def frame_numbers(img, sheet, y):
         v = S[sheet]; dr = ImageDraw.Draw(img)
         dr.text((30, y), f"{sheet} {'PASS' if v['passed'] else 'FAIL'}: {v['n']} checks, mean {v['mean']} mm, max {v['max']} mm "
@@ -896,7 +923,8 @@ def draw_book(D, S, out, rnd):
         wrong = ['STILL-WRONG: ' + ('; '.join(v['worst']) or 'no checks')] + \
                 ([f"lumps: {'; '.join(v['lumps'])}"] if v['lumps'] else []) + \
                 ([f"NOT JUDGED: {', '.join(v['not_judged'])}"] if v['not_judged'] else []) + \
-                ([f"INFO (shown, not judged: layout, other car or weak view): {', '.join(v['info'])}"] if v.get('info') else [])
+                ([f"INFO (shown, not judged: layout, other car or weak view): {', '.join(v['info'])}"] if v.get('info') else []) + \
+                ([f"LOST (required row missing): {', '.join(v['lost'])}"] if v.get('lost') else [])
         for i, w in enumerate(wrong): dr.text((30, y + 32 + 26 * i), w[:230], fill=(170, 0, 0), font=Fs)
     def legend(img, y):
         dr = ImageDraw.Draw(img); x = 30
@@ -930,7 +958,7 @@ R37L = r37_lines()
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('cmd', choices=['seed', 'tune', 'sheets'])
+    ap = argparse.ArgumentParser(); ap.add_argument('cmd', choices=['seed', 'tune', 'sheets', 'roster'])
     ap.add_argument('curves', nargs='*'); ap.add_argument('--round', default='d1'); ap.add_argument('--force', action='store_true')
     ap.add_argument('--smooth', type=float, default=0.02); ap.add_argument('--no-images', action='store_true')
     ap.add_argument('--group', action='store_true', help='tune the listed curves jointly')
@@ -969,7 +997,16 @@ def main():
             after, before = tune(D, ctx, n, smooth=a.smooth); print(f'{n}: residual rms {before:.3f} -> {after:.3f}, lumps {fairness(D["curves"][n])}')
         D.setdefault('log', []).append(dict(round=a.round, tune=a.curves, smooth=a.smooth))
         json.dump(D, open(DESIGN, 'w'), indent=1)
-    res = run_checks(D, ctx); S = summary(res, D)
+    res = run_checks(D, ctx)
+    if a.cmd == 'roster':       # freeze the required rows (a deliberate, reviewed act): judged rows now -> required
+        RO = dict(_doc=roster.__doc__.split(':')[0] + '. Frozen by `design.py roster`; change it only by a ruling.',
+                  required={s: sorted(row_key(x) for x in res if x['sheet'] == s and x['m2'] is not None and not x.get('info')) for s in LIMIT},
+                  shown={row_key(x): next((ck.get('note', 'info') for ck in D['curves'][x['curve']].get('checks', []) + D['curves'][x['curve']].get('points', [])
+                                           if (ck.get('cam', '3d') == x['cam'] and ck.get('line') == x['line']) or
+                                           (x['cam'] == '3d' and ck.get('name', '') + '_' + ck.get('side', 'L') == x['line'])), 'info')
+                         for x in res if x.get('info')})
+        json.dump(RO, open(ROSTER, 'w'), indent=1); print('roster ->', ROSTER, {s: len(v) for s, v in RO['required'].items()}); return
+    S = summary(res, D)
     for x in sorted(res, key=lambda r: (r['sheet'], r['curve'])):
         k = (x['cam'], x['line']); c37 = f"   37: {R37L[k]:.2f}" if k in R37L else ''
         print(f"  {x['sheet']} {x['curve']:18s} {x['cam']:18s} {x['line']:22s} {('%.3f' % x['m2']) if x['m2'] is not None else 'MISSING':>8s}{c37}")
@@ -978,13 +1015,15 @@ def main():
         if v['lumps']: print(f"    lumps: {v['lumps']}")
         if v['not_judged']: print(f"    NOT JUDGED (no check): {v['not_judged']}")
         if v.get('info'): print(f"    INFO (shown, not judged): {v['info']}")
+        if v.get('lost'): print(f"    LOST (required by the roster: missing, not finite or demoted to info): {v['lost']}")
     print('iteration 37 control (round-19 metrics): side', np.mean([v for (c, _), v in R37L.items() if c == 'photo-side']).round(3) if R37L else 'n/a',
           'front', np.mean([v for (c, _), v in R37L.items() if c == 'photo-front']).round(3) if R37L else 'n/a', '-> must FAIL (> limits)')
-    json.dump(dict(round=a.round, sheets=S, checks=res, fairness={n: fairness(cv) for n, cv in D['curves'].items()}),
-              open(os.path.join(REF, 'design-m2.json'), 'w'), indent=1)
-    if a.cmd == 'sheets' and not a.no_images:
+    if a.cmd == 'sheets' and not a.no_images:      # the receipt goes with the book pages; judge-only runs write nothing
+        json.dump(dict(round=a.round, sheets=S, checks=res, fairness={n: fairness(cv) for n, cv in D['curves'].items()}),
+                  open(os.path.join(REF, 'design-m2.json'), 'w'), indent=1)
         draw_overlays(D, ctx, res, os.path.join(DRIVE, 'design', a.round)); print('overlays ->', os.path.join(DRIVE, 'design', a.round))
         draw_book(D, S, os.path.join(ANT, 'views', 'r20'), a.round); print('design book ->', os.path.join(ANT, 'views', 'r20'))
+    if a.cmd == 'sheets' and not all(v['passed'] for v in S.values()): sys.exit(1)
 
 
 if __name__ == '__main__':
