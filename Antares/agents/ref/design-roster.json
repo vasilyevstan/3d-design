@@ -97,6 +97,8 @@
    "tail_plan_hi@3d:tl_out_top_L",
    "tail_plan_hi@3d:tl_out_top_on_band",
    "tail_plan_hi@photo-side:band_centre_tie",
+   "tail_reverse_split@silver-rear-left:tail_reverse_split_near",
+   "tail_split@silver-rear-left:tail_split_near",
    "tail_tier_1@silver-rear-left:tail_tier_1_near",
    "tail_tier_2@silver-rear-left:tail_tier_2_near"
   ]

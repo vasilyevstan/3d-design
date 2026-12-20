@@ -758,6 +758,54 @@
    "straight": false,
    "confidence": "high",
    "note": "d8 D3: centre of the lower dark divider band (~25 px) between the middle amber tier and the amber/clear bottom tier; amber part only"
+  },
+  "tail_split_near": {
+   "pts": [
+    [
+     4375.0,
+     1828.0
+    ],
+    [
+     4374.5,
+     1900.0
+    ],
+    [
+     4374.0,
+     1990.0
+    ],
+    [
+     4373.5,
+     2080.0
+    ],
+    [
+     4373.0,
+     2174.0
+    ]
+   ],
+   "closed": false,
+   "straight": true,
+   "confidence": "medium",
+   "note": "d8V: colour split of the near tail lamp, amber outboard | red inboard, through all three tiers (the bottom tier: clear reversing lamp | red); top and bottom on the lamp edge"
+  },
+  "tail_reverse_split_near": {
+   "pts": [
+    [
+     4262.0,
+     2080.0
+    ],
+    [
+     4260.0,
+     2126.0
+    ],
+    [
+     4258.0,
+     2172.0
+    ]
+   ],
+   "closed": false,
+   "straight": true,
+   "confidence": "medium",
+   "note": "d8V (not ruled yet): bottom tier only, amber outboard | clear reversing lamp inboard; from tail_tier_2 to the lamp bottom edge"
   }
  }
 }

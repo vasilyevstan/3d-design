@@ -136,6 +136,11 @@ def seed_d8(D):
     for k in (1, 2):
         line_on_band(f'tail_tier_{k}', 'S4', 'silver-rear-left', f'tail_tier_{k}_near', 'tail_plan_lo', 'tail_plan_hi', 'L',
                      (s_in, s_out), f'd8 D3: tail-lamp tier divider {k} of 2 (three tiers; silver-rear-left near lamp), across the lamp')
+    # d8V (P-1 ruling §4): the tail lamp's colour split, amber outboard | red inboard on every tier, an upright line
+    line_on_band('tail_split', 'S4', 'silver-rear-left', 'tail_split_near', 'tail_plan_lo', 'tail_plan_hi', 'L', None,
+                 'd8V: tail-lamp colour split (amber outboard, red inboard, every tier; silver-rear-left near lamp), top to bottom of the lamp')
+    line_on_band('tail_reverse_split', 'S4', 'silver-rear-left', 'tail_reverse_split_near', 'tail_plan_lo', 'tail_plan_hi', 'L', None,
+                 'd8V (lead P-1 addendum): bottom tier only, amber outboard | clear reversing lamp, from tail_tier_2 to the lamp bottom')
     # fog lamp: a rounded quad on the front bumper band from its four traced corners (near lamp, car right)
     uv = np.asarray(Lf('photo-front')['foglamp_R']['pts'], float)
     sz, _ = backproject_onto(D, 'photo-front', uv, 'fb_plan_lo', 'fb_plan_hi', 'R', zr=(4.0, 17.0))

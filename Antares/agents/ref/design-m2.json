@@ -1,5 +1,5 @@
 {
- "round": "d8U",
+ "round": "d8V",
  "sheets": {
   "S1": {
    "n": 31,
@@ -84,9 +84,9 @@
    "passed": false
   },
   "S4": {
-   "n": 28,
+   "n": 30,
    "limit": 0.5,
-   "mean": 0.252,
+   "mean": 0.248,
    "max": 0.58,
    "fails": [
     "tail_lamp@photo-side:tail_lamp_L 0.58",
@@ -1391,6 +1391,28 @@
    "t2m": 0.2435204504815373,
    "m2t": 0.22280355701991014,
    "info": false
+  },
+  {
+   "sheet": "S4",
+   "curve": "tail_split",
+   "kind": "line",
+   "cam": "silver-rear-left",
+   "line": "tail_split_near",
+   "m2": 0.2371489879260042,
+   "t2m": 0.23702778267860544,
+   "m2t": 0.2371489879260042,
+   "info": false
+  },
+  {
+   "sheet": "S4",
+   "curve": "tail_reverse_split",
+   "kind": "line",
+   "cam": "silver-rear-left",
+   "line": "tail_reverse_split_near",
+   "m2": 0.14021233092463334,
+   "t2m": 0.14020444847910457,
+   "m2t": 0.14021233092463334,
+   "info": false
   }
  ],
  "fairness": {
@@ -1567,6 +1589,14 @@
    null
   ],
   "plate_front": [
+   0,
+   null
+  ],
+  "tail_split": [
+   0,
+   null
+  ],
+  "tail_reverse_split": [
    0,
    null
   ]

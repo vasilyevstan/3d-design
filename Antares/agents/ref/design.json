@@ -4063,6 +4063,84 @@
     "skip": true
    },
    "cross_centre": true
+  },
+  "tail_split": {
+   "sheet": "S4",
+   "type": "edge",
+   "on": [
+    "tail_plan_lo",
+    "tail_plan_hi"
+   ],
+   "cp": [
+    [
+     21.626,
+     19.12
+    ],
+    [
+     21.965,
+     23.075
+    ],
+    [
+     22.303,
+     27.03
+    ]
+   ],
+   "src": "d8V: tail-lamp colour split (amber outboard, red inboard, every tier; silver-rear-left near lamp), top to bottom of the lamp; ends extended along the fitted line to the lamp edges (z 19.12 / 27.03)",
+   "checks": [
+    {
+     "cam": "silver-rear-left",
+     "line": "tail_split_near",
+     "side": "L"
+    }
+   ],
+   "points": [],
+   "fair": {
+    "skip": true
+   },
+   "lock": [
+    0,
+    1,
+    2
+   ]
+  },
+  "tail_reverse_split": {
+   "sheet": "S4",
+   "type": "edge",
+   "on": [
+    "tail_plan_lo",
+    "tail_plan_hi"
+   ],
+   "cp": [
+    [
+     24.339,
+     19.12
+    ],
+    [
+     24.467,
+     20.415
+    ],
+    [
+     24.594,
+     21.71
+    ]
+   ],
+   "lock": [
+    0,
+    1,
+    2
+   ],
+   "src": "d8V (lead P-1 addendum): bottom tier only, amber outboard | clear reversing lamp inboard (between it and tail_split), from tail_tier_2 to the lamp bottom; back-projected from silver-rear-left",
+   "checks": [
+    {
+     "cam": "silver-rear-left",
+     "line": "tail_reverse_split_near",
+     "side": "L"
+    }
+   ],
+   "points": [],
+   "fair": {
+    "skip": true
+   }
   }
  },
  "palette": {
@@ -4165,6 +4243,10 @@
   {
    "round": "d8U",
    "note": "optA C2 rulings (lead). Q1: fb_plan_hi and nose_plan_lo end at P_F = the arch_front rim point at z 17.02 (-55.838, -26.556) (d8T ends 1.657 / 0.908 away -> control FAIL); fb_plan_hi gets one more cp so the shelf stays >= 0.620 deep to x -58 and tapers monotonically to 0 over 2.16 mm; its last 4 mm blend inboard monotonically; fairness 0 on both; taper cps and ends locked; end_y / end_along_side (fb) and side_cap (nose_lo) dropped (P_F is 0.35 inboard of the shoulder). Re-tuned once: S3 mean 0.327 -> 0.314 but it broke two Q1 gates (fb last 4 mm not monotone, nose_plan_lo 4 wrong-sign samples) -> rejected, the pre-tune ends kept (no row worse than d8T). Look item grille NOT applied: widened to the headlamp (s_out 9.074, 0.30 divider) photo-front grille_opening 0.174 -> 0.389 and silver-front-left 0.367 -> 0.393; silver-front-left shows a body-colour grille frame from lamp to lamp around a narrower dark opening, so the body colour between opening and lamp is that frame (black on the owner's black car). d8T opening kept. STILL-WRONG: foglamp@3d fog_out_bot 2.02, headlamp lamp_top_far 1.56, tail_upper_y0 outline 0.62, tail_lamp@photo-side 0.58, plate_rear@white-1 0.55."
+  },
+  {
+   "round": "d8V",
+   "note": "P-1 ruling \u00a74: tail_split, the tail lamp's colour split (amber outboard, red inboard on every tier), an upright edge on the tail band back-projected from silver-rear-left tail_split_near, s 21.63 -> 22.30 over z 19.12 -> 27.03 (58 % of the lamp amber from the outer end), 3 cps, locked. tail_reverse_split (lead addendum): bottom tier amber | clear reversing lamp, s 24.339 -> 24.594 over z 19.12 -> 21.71, clear cell >= 2.71 wide (floor 0.60), 3 cps locked."
   }
  ]
 }

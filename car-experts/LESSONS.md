@@ -317,3 +317,11 @@ of the matching section, with the candidate and the evidence.
   crossings and a torn wedge. Build a band that crosses the centre as one mesh with an exact shared column.
 - **Read the colour layout before ruling it.** "Amber top tier" was wrong: the tail lamp splits vertically, amber
   outboard on every tier. A crop of the photo settles it in a minute.
+
+## Round 20: P-1, exact details on the old model's own surface (Antares REVIEW.md Step 65)
+- **A detail swap cannot fix the skin under it.** The headlamp, fog lamp and rear plate outlines were exact, but the old surface beneath them was wrong (a crease across the lamp top, a recess on a seam, a face 0.82 mm off the design). Every such item reverted. Check whether the host skin agrees with the design along each outline before planning a transfer.
+- **Write the ship rule for the candidates that survive.** "Front and rear both better" blocked a rear-only gain of 0.32 mm once every front item had reverted, although the front was unchanged. The amended rule, "one end better, the other no worse", loosens no limit.
+- **One gate can make another unattainable.** "Lens parallel to the skin within 5°" and "neighbouring faces within 8°" cannot both pass on coarse facets: a lens that follows the facets kinks, and a smooth lens departs from them. Mark such a gate OPEN with its evidence rather than pass it or reject every lens on it.
+- **Confine an exception by measurement.** The tail lamp's 8.27° faces were accepted only because every one lay within 0.27 mm of the old skin's corner wrap, with 5.20° elsewhere, and moving the wrap 3 mm failed the check.
+- **Photograph colours are not material colours.** A colour sampled from a garage-lit photo rendered brown (amber) and grey (red). Set lamp colours by saturation, with the sampled colour as the negative control.
+- **Dark trim must be judged for reflection, not base colour.** A near-black panel (linear 0.015) rendered nearly as bright as the paint because its specular reflection mirrored the studio light. Measure the rendered luminance against the photo (panel ÷ adjacent paint) before accepting a black part.

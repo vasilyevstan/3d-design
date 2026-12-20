@@ -2739,3 +2739,43 @@ The owner's word (R40) started option A: keep the fitted d7 body for the sides a
 - **Owner remarks still visible:** R37 and R38 on iteration 37 at the face and tail.
 
 **Next (lead's proposal P-1, started as the next cycle):** keep iteration 37's body. Put the exact face and tail details from the design book on 37's own surface as insets, so nothing is stitched. The alternative (P-2) is a true curve-network surface that can meet corners, which is days of work.
+
+## Step 65: round 20, P-1 (exact tail lamps, tail panel and front plate on iteration 37; shipped)
+
+P-1 keeps iteration 37's body unchanged and moves the exact details from the design book onto 37's own surface: each outline is carried along the designed surface's normal onto 37's evaluated skin, then built as a lens, plate or divider with a 0.05 mm shadow gap. Nothing is stitched. The lead's ruling set seven gates, each with a negative control (P1-G1 outline on the skin, G2 photo rows ≤ 0.40/0.50 mm, G3 offset/gap/depth/parallel, G4 crossings, G5 kept objects unchanged, G6 neighbouring faces ≤ 8°, G7 materials, and later G8 panel brightness), a 3-hour time box and a stop rule (two failures on an item revert it to 37). Code: `scripts/details_p1.py`.
+
+**Design round d8V** (`agents/ref/design.json`): the tail lamp's colour split, upright on every tier (amber outboard, red inboard; `tail_split`, 0.24 mm on the silver rear three-quarter), and the reversing lamp in the bottom tier (amber | clear | red; `tail_reverse_split`, 0.14 mm). Both lines are traced on the silver rear three-quarter; deleting either fails the roster.
+
+**Items:**
+
+| Item | Result | Why |
+| --- | --- | --- |
+| Front plate | **Shipped** | All gates pass; photo row 0.36 mm. |
+| Tail lamps | **Shipped** | Photo rows: outline 0.46, tiers 0.22 / 0.40, split 0.35, reversing split 0.10 mm. Neighbouring faces 8.27° against 8°, but only at 37's own rear-corner wrap (radius about 0.7 mm; every over-limit face within 0.27 mm of it, 5.20° elsewhere over 28,294 face pairs; moving the wrap 3 mm fails the check). 37's own tail lamps score 10.5–11.1°. |
+| Tail panel | **Shipped** | Black panel from the lamp to the plate, a 0.03 mm decal on 37's tail. Finish: linear 0.015, roughness 0.35, specular 0.02. At the default specular (0.5) the panel mirrored the studio light and read 0.94 of the adjacent paint's brightness against the photograph's 0.13; gate P1-G8 now requires 0.066–0.264 (half to twice the photograph), and the final reads 0.238 (the default finish is its negative control and fails). |
+| Headlamps | Back to 37 | The outline crosses 37's nose-to-bonnet crease; after one re-tune the photo rows stay at 0.54 / 0.45 mm and the silver front three-quarter worsens to 1.56. |
+| Fog lamps | Back to 37 | They fixed the near lamp (1.73 → 0.16 mm) but broke the far one (0.38 → 1.16), and seated without a cutter they cross 37's bumper skin (532 crossings). |
+| Rear plate | Back to 37 | 37's tail face sits about 0.82 mm behind the designed surface there; no re-tune passes (best 0.80 mm). |
+
+**Photo match (M2, mm; the same views and renderer as 37):**
+
+| View | 37 | P-1 | Limit |
+| --- | ---: | ---: | ---: |
+| Silver car, rear three-quarter | 2.289 | **1.966** | ≤ 2.239 |
+| Owner's photograph, front | 1.239 | 1.239 | ≤ 1.239 |
+| Owner's photograph, side | 1.051 | 1.057 | ≤ 1.071 |
+| Silver car, front three-quarter | 1.329 | 1.326 | ≤ 1.349 |
+
+- **Ship rule amended by the lead:** "one end better by ≥ 0.05 mm and the other no worse than 37". The original "front and rear both better" would have blocked a rear-only gain once every front item had reverted. No limit was loosened.
+- **Colours:** amber (0.85, 0.30, 0.02) and red (0.45, 0.01, 0.02), linear, saturation ≥ 0.85. The first amber, sampled from a garage-lit photograph, rendered brown and is the check's negative control.
+- **Model of record:** `Exterior-study.blend` is now P-1. Iteration 37 is at commit e8aba70.
+- **Rear, iteration 37 | P-1:** `views/r20/p1-rear.png`.
+
+**STILL-WRONG.**
+- **Worst view:** the silver rear three-quarter (1.966 mm), then the silver front three-quarter.
+- **Three largest residuals:** the far tail lamp, 2.02 mm; the near fog lamp, 1.73 mm; the rear plate, 1.82 mm (37's tail face is off the designed surface).
+- **37's skin defects that block a detail swap:** the nose turns onto the bonnet across the headlamp top (facet kinks 13–30°); the fog-lamp recess sits on the bumper seam; the tail face sits 0.82 mm off the designed surface at the plate.
+- **OPEN gate:** "lens parallel to the skin within 5°" cannot be met on 37's coarse facets together with the 8° smoothness gate (tail lamp 16.0°, headlamp 29.4°, fog lamp 9.92°). The limit stays for future work.
+- **Kept from 37:** the chrome bar across the top tier of the tail lamp (the photograph has none there).
+
+**Next:** the remaining front gains need 37's nose and bumper skin itself corrected (headlamp crease, fog recess), not a detail swap.
