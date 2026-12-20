@@ -127,6 +127,50 @@ def animate(s, mo, parts):
           "matches stowed; ends match gear down; max error %.1e mm" % worst[1], flush=True)
 
 
+def click_frames(s, C, states, out, names, parts, pose):
+    """N3: BR/BL beam + rotors moving between the level click (gear-down pose) and the take-off click about the
+    pitch axis (with the deposited play shift interpolated), rendered at the body gear and on the stand.
+    The end frame must reproduce the posed take-off NPZ."""
+    st = read(pose/"n3-state.json")
+    (p0, d0), (p1, d1) = st["table"], st["takeoff"]
+    O = Vector(st["axis_point"])
+    objs = [s.objects[f"{n} | down"] for n in names]
+    def m_at(t):
+        phi, du, dw = p0+(p1-p0)*t, d0[0]+(d1[0]-d0[0])*t, d0[1]+(d1[1]-d0[1])*t
+        # relative to the gear-down pose: undo (rot p0 + d0), apply (rot phi + d); +phi about -y. The y mirror commutes
+        # with a rotation about a y-parallel line and keeps (du, 0, dw), so port and starboard share the matrix.
+        ax = Vector((0., -1., 0.))
+        R0 = Matrix.Translation(O) @ Matrix.Rotation(np.deg2rad(p0), 4, ax) @ Matrix.Translation(-O)
+        R1 = Matrix.Translation(O) @ Matrix.Rotation(np.deg2rad(phi), 4, ax) @ Matrix.Translation(-O)
+        T0 = Matrix.Translation(Vector((d0[0], 0., d0[1]))); T1 = Matrix.Translation(Vector((du, 0., dw)))
+        return T1 @ R1 @ R0.inverted() @ T0.inverted()
+    def place(t):
+        for o in objs:
+            o.matrix_world = m_at(t)
+    place(1.)
+    bpy.context.view_layer.update()
+    err = max(float(abs(world(o)-load(parts[o.name.split(" | ")[0]]["takeoff"])[0]).max()) for o in objs)
+    if err > 2e-3:
+        raise ValueError(("click end pose differs from the take-off NPZ", err))
+    print("CLICK frames: BR/BL level %.2f -> take-off %.2f deg; end frame matches the take-off NPZ, max error %.1e mm" % (p0, p1, err), flush=True)
+    for k, coll in C.items():
+        coll.hide_render = k != "Cameras" and k not in states["takeoff-nostand"][:2]
+    sh = s.display.shading
+    sh.color_type = "MATERIAL"; sh.studio_light = "paint.sl"; s.view_settings.exposure = 0.
+    s.camera = s.objects["gear-body"]
+    s.render.resolution_x, s.render.resolution_y = 1000, 625
+    d = out/"click-frames"; d.mkdir()
+    seq = [0.]*6+[ease(i/18) for i in range(1, 19)]+[1.]*8+[ease(1-i/18) for i in range(1, 19)]+[0.]*2
+    for i, t in enumerate(seq):
+        place(t)
+        s.render.filepath = str(d/f"{i:04d}.png")
+        bpy.ops.render.render(write_still=True)
+    place(0.)
+    for o in objs:
+        o.matrix_world = Matrix.Identity(4)
+    bpy.context.view_layer.update()
+
+
 def main(pose, stand_dir, out):
     out.mkdir(parents=True, exist_ok=False)
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -138,12 +182,18 @@ def main(pose, stand_dir, out):
 
     C = {k: collection(k) for k in ("Airframe", "Gear down | table and liftoff", "Gear stowed | stand",
                                      "Table | resting plane", "Stand | display seat", "Cameras")}
+    # N3: BR/BL beams + rotors clicked to take-off (pose "takeoff" set); shown instead of their level twins.
+    takeoff = sorted(n for n, r in parts["parts"].items() if "takeoff" in r)
+    if takeoff:
+        C["Gear take-off | BR/BL"] = collection("Gear take-off | BR/BL")
     checks = []
     for name, row in parts["air"].items():
         v, f = load(row["air"])
         checks.append((obj(C["Airframe"], name, v, f, mats[row["slot"]]), v, f))
     for name, row in parts["parts"].items():
-        for p, key in (("down", "Gear down | table and liftoff"), ("stowed", "Gear stowed | stand")):
+        for p, key in (("down", "Gear down | table and liftoff"), ("stowed", "Gear stowed | stand"), ("takeoff", "Gear take-off | BR/BL")):
+            if p not in row:
+                continue
             v, f = load(row[p])
             checks.append((obj(C[key], f"{name} | {p}", v, f, mats[row["slot"]]), v, f))
     sv, sf = load(read(stand_dir/"stand.json")["mesh"][0])
@@ -188,12 +238,22 @@ def main(pose, stand_dir, out):
         "stand": (camera(cam, "stand", (-165, -285, 118), (95, 0, 37), lens=85, frame=inv), "stand"),
         "stand-side": (camera(cam, "stand-side", (100, -420, 45), (100, 0, 45), 250, frame=inv), "stand"),
         "liftoff": (camera(cam, "liftoff", (-150, -240, 20), (95, 0, 40), lens=70, frame=inv), "liftoff"),
+        # N3 wing views (matched before/after: the same cameras render the published pose)
+        "wingtip": (camera(cam, "wingtip", (150, -190, 30), (120, -88, 22), lens=60), "table"),
+        "wing-le": (camera(cam, "wing-le", (40, -95, 26), (110, -60, 20), lens=50), "table"),
+        "wing-te": (camera(cam, "wing-te", (190, -95, 30), (115, -55, 20), lens=50), "table"),
     }
+    if takeoff:   # N3: BR/BL clicked to take-off on the stand (extra labelled view) and at the body gear
+        shots["liftoff-takeoff"] = (s.objects["liftoff"], "liftoff-takeoff")
+        shots["gear-body-takeoff"] = (s.objects["gear-body"], "takeoff-nostand")
     states = {"table": ("Airframe", "Gear down | table and liftoff", "Table | resting plane"),
               "stand": ("Airframe", "Gear stowed | stand", "Stand | display seat"),
               "liftoff": ("Airframe", "Gear down | table and liftoff", "Stand | display seat"),
               "liftoff-nostand": ("Airframe", "Gear down | table and liftoff"),
-              "stowed-nostand": ("Airframe", "Gear stowed | stand")}
+              "stowed-nostand": ("Airframe", "Gear stowed | stand"),
+              "liftoff-takeoff": ("Airframe", "Gear down | table and liftoff", "Stand | display seat", "Gear take-off | BR/BL"),
+              "takeoff-nostand": ("Airframe", "Gear down | table and liftoff", "Gear take-off | BR/BL")}
+    level_twins = [s.objects[f"{n} | down"] for n in takeoff]
 
     s.render.engine = "BLENDER_WORKBENCH"
     s.display.render_aa = "16"
@@ -204,6 +264,8 @@ def main(pose, stand_dir, out):
     for name, (c, state) in shots.items():
         for k, coll in C.items():
             coll.hide_render = k != "Cameras" and k not in states[state]
+        for o in level_twins:
+            o.hide_render = "Gear take-off | BR/BL" in states[state]
         s.camera = c
         s.render.resolution_x, s.render.resolution_y = c["res"]
         for mode in ("ams", "grey"):
@@ -213,6 +275,10 @@ def main(pose, stand_dir, out):
             s.view_settings.exposure = 0. if mode == "ams" else .65
             s.render.filepath = str(views/f"{name}-{mode}.png")
             bpy.ops.render.render(write_still=True)
+    for o in level_twins:
+        o.hide_render = False
+    if takeoff:
+        click_frames(s, C, states, out, takeoff, parts["parts"], pose)
     # Rear gear folded and unfolded by hand on the stand (pose motion.json, gated in c3_gear_pose).
     animate(s, read(pose/"motion.json"), parts["parts"])
     for k, coll in C.items():
@@ -238,6 +304,8 @@ def main(pose, stand_dir, out):
     s.camera = shots["stand"][0]
     note = bpy.data.texts.new("READ FIRST")
     note.write("MERIDIAN 380 (A380-861 shape), 200 mm, SG01 gear. Shown on the stand with the gear down.\n"
+               "N3: the body bogies (BR/BL) click between level and +13.5 deg take-off; show 'Gear take-off | BR/BL' and hide their\n"
+               "'| down' twins for the take-off display. The wing bogies are fixed level.\n"
                "Press Space to play: the rear (body and wing) gear folds and unfolds by hand on the stand (frames 1-379).\n"
                "Show 'Gear stowed | stand' (hide 'Gear down') for the stowed display; show 'Table' for the table stance.\n"
                "Inspection scene only; print from AirbusA380-P2S.3mf and AirbusA380-gear-P2S.3mf.")

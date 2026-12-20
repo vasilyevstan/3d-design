@@ -12,7 +12,7 @@ Reproducibility (lead ruling): the fixpoint has identical time and grams and the
 layer by layer, and plates whose moves were re-ordered pass their gates again on the fixpoint.
 The gear project uses the gear slices' support process.
 """
-import hashlib, io, json, re, shutil, sys, zipfile
+import hashlib, io, json, os, re, shutil, sys, zipfile
 from pathlib import Path
 
 import numpy as np
@@ -142,7 +142,7 @@ def deposit_layers(raw):
     return [(round(l.z, 3), l.beads) for l in parse_gcode(io.TextIOWrapper(io.BytesIO(raw)))[0]]
 
 
-def compare_deposits(a, b, align=False):
+def compare_deposits(a, b, align=False, tower_expected=None, a5=False):
     """Order-insensitive deposits of two parsed plates (lead reproducibility rule 2b with addendum Repro-b): per
     layer, the bead-width footprints differ by <= 0.01 mm2, or every feature type's paths lie within 0.02 mm of each
     other (two-way Hausdorff) with every bead end of either plate on the other's same-feature path within 0.02 mm.
@@ -152,10 +152,16 @@ def compare_deposits(a, b, align=False):
     on one side only (e.g. a zero-length prime) is listed and judged by those length and volume limits.
     align: b is the same plate in another project (a kit plate), whose prime tower sits elsewhere on the bed; the
     prime-tower beads are moved by the difference of the towers' bounding-box corners first. Model deposits are
-    compared in place."""
+    compared in place.
+    a5 (N3-A5, narrowed after the N3 final challenge C07): off by default, so the release gate is strict. When on,
+    only beads of the exact classes Prime tower / Stationary prime / Wipe tower lying inside that layer's physical
+    prime-tower footprint (bbox of the layer's Prime tower beads + 0.5) in BOTH plates are waivable; each such class
+    keeps its own per-tool footprint XOR (<= 0.025 mm2), length and volume limits. Off-tower purge/prime and model
+    paths are always compared strictly."""
     if [z for z, _ in a] != [z for z, _ in b]:
         return dict(same_layers=False, pass_=False)
     shift_xy = (0., 0.)
+    tower_bbox_dev, tower_layers = np.inf, [None, None]   # A5: a plate expected to have a tower and without one fails
     if align and any(q.feature == "Prime tower" for _, s in b for q in s):
         from dataclasses import replace
         from shapely.affinity import translate
@@ -169,8 +175,30 @@ def compare_deposits(a, b, align=False):
         (ta, la), (tb, lb) = towered(a), towered(b)
         shift_xy = tuple(round(float(v), 4) for v in lb-la)
         b = [(z, [replace(q, path=translate(q.path, -shift_xy[0], -shift_xy[1])) if tb(q) else q for q in s]) for z, s in b]
+        if tower_expected is not None:
+            # N3-A5: the tower must sit where the project settings put it (wipe_tower_x/y difference), bbox +-0.02
+            tw = lambda p, d=(0., 0.): np.r_[np.array([q.path.bounds[:2] for _, s in p for q in s if q.feature == "Prime tower"]).min(0),
+                                               np.array([q.path.bounds[2:] for _, s in p for q in s if q.feature == "Prime tower"]).max(0)] - np.r_[d, d]
+            tower_bbox_dev = float(np.abs(tw(b, (tower_expected[0]-shift_xy[0], tower_expected[1]-shift_xy[1])) - tw(a)).max())
+            tower_layers = [sum(any(q.feature == "Prime tower" for q in s) for _, s in p) for p in (a, b)]
     worst, at, length, excess, shift, breaks, failed, missing = 0., 0, 0., 0., 0., 0., [], []
+    shift_w, breaks_w, waived, purge = 0., 0., [], 0.
+    def tower_mask(s):
+        tb = [q.path.bounds for q in s if q.feature == "Prime tower"]
+        if not tb:
+            return None
+        tb = np.array(tb)
+        return np.r_[tb[:, :2].min(0)-.5, tb[:, 2:].max(0)+.5]
+
+    def tag(s):   # A5: on-tower auxiliary beads of the exact classes get their own key "TOWER:<feature>"
+        if not a5:
+            return s
+        from dataclasses import replace
+        m = tower_mask(s)
+        on = lambda q: m is not None and q.feature in A5_CLASSES and np.all(m[:2] <= q.path.bounds[:2]) and np.all(q.path.bounds[2:] <= m[2:])
+        return [replace(q, feature="TOWER:"+q.feature) if on(q) else q for q in s]
     for i, ((_, x), (_, y)) in enumerate(zip(a, b), 1):
+        x, y = tag(x), tag(y)
         fx, fy = (sh.union_all(sh.buffer([q.path for q in s], [q.radius for q in s], quad_segs=8)) if s else sh.Polygon()
                   for s in (x, y))
         d = fx.symmetric_difference(fy).area
@@ -186,27 +214,156 @@ def compare_deposits(a, b, align=False):
         dl = max([0.]+[abs(lx.get(f, 0.)-ly.get(f, 0.))-.001*max(nx.get(f, 0), ny.get(f, 0)) for f in keys])
         dv = max([0.]+[abs(vx.get(f, 0.)-vy.get(f, 0.))-(.001+.001*max(vx.get(f, 0.), vy.get(f, 0.))) for f in keys])
         da = max([0.]+[abs(ax.get(f, 0.)-ay.get(f, 0.))-(.005+.001*max(ax.get(f, 0.), ay.get(f, 0.))) for f in keys])
+        # N3-A5: per-layer purge volume per tool (all whitelisted features of a tool together)
+        pt = {t for f, t in keys if waived_feature(f)}
+        pv = max([0.]+[abs(sum(v for (f, t_), v in vx.items() if t_ == t and waived_feature(f)) -
+                           sum(v for (f, t_), v in vy.items() if t_ == t and waived_feature(f))) for t in pt])
+        purge = max(purge, pv)
+        dv = max(dv, max([0.]+[pv-(.001+.001*sum(v for (f, t_), v in vx.items() if t_ == t and waived_feature(f))) for t in pt]))
         length, excess = max(length, dl), max(excess, dv, da)
         one_sided = sorted(f"{f}/T{t}" for f, t in keys ^ (set(lx) & set(ly)))
         if one_sided:
             missing.append((i, one_sided))
-        if d <= .01 and dl <= .01 and dv <= 0 and da <= 0:
+        # C07: untagged auxiliary classes (off-tower primes/purges, or every one with A5 off) are footprint-blind (a prime
+        # over the model hides in the model's own beads, a zero-length prime has no width), so their paths and bead ends
+        # are always compared, on every layer, at the strict limits (<= 0.025 path, <= 0.02 ends).
+        # C07 (re-check): the only beads left out of the path/end checks are untagged "Stationary prime" POINTS (path
+        # length <= 1e-9 mm) at or below the comparator's volume floor (AUX_VMIN = 0.001 mm3; P1's 1667 stationary primes
+        # are all zero-length, <= 0.0002 mm3, and Bambu re-places them freely). Any positive-length auxiliary path, however
+        # small its volume, is position-checked. Every bead still counts in the per-feature/tool/layer sums above.
+        dep = lambda q: not aux_point(q)
+        x, y = [q for q in x if dep(q)], [q for q in y if dep(q)]
+        aux = {(q.feature, q.tool) for q in x+y if q.feature in A5_CLASSES}
+        quiet = d <= .01 and dl <= .01 and dv <= 0 and da <= 0
+        if quiet and not aux:
             continue
-        hs, bs = 0., 0.
-        for f in set(lx) & set(ly):
+        hs, bs, hw, bw = 0., 0., 0., 0.
+        for f in (aux if quiet else ({(q.feature, q.tool) for q in x} & {(q.feature, q.tool) for q in y}) | aux):
+            if not any((q.feature, q.tool) == f for q in x) or not any((q.feature, q.tool) == f for q in y):
+                hs, bs = max(hs, np.inf), max(bs, np.inf)   # a depositing auxiliary path on one side only
+                continue
             gx, gy = (sh.GeometryCollection([q.path for q in s if (q.feature, q.tool) == f]) for s in (x, y))
-            hs = max(hs, sh.hausdorff_distance(gx, gy, densify=.25))
+            h_ = sh.hausdorff_distance(gx, gy, densify=.25)
+            b_ = 0.
             for s, g in ((x, gy), (y, gx)):
                 ends = [p for q in s if (q.feature, q.tool) == f for p in sh.get_coordinates(q.path)[[0, -1]]]
-                bs = max(bs, float(sh.distance(sh.points(ends), g).max()))
+                b_ = max(b_, float(sh.distance(sh.points(ends), g).max()))
+            if waived_feature(f[0]):
+                hw, bw = max(hw, h_), max(bw, b_)
+            else:
+                hs, bs = max(hs, h_), max(bs, b_)
         shift, breaks = max(shift, hs), max(breaks, bs)
+        shift_w, breaks_w = max(shift_w, hw), max(breaks_w, bw)
+        # N3-A5: a whitelisted (tower/purge) feature's break and path offset is waived when its bead count per tool is
+        # equal, its length and volume are equal (dl/dv/da above) and the layer symdiff is <= 0.025 (E6).
+        same_n = all(nx.get(f, 0) == ny.get(f, 0) for f in keys if waived_feature(f[0]))
+        # C07: each waived class/tool keeps its own footprint (XOR <= 0.025 mm2), besides the length/volume limits above
+        fw = max([0.]+[sh.union_all(sh.buffer([q.path for q in x if (q.feature, q.tool) == f], [q.radius for q in x if (q.feature, q.tool) == f], quad_segs=8)).symmetric_difference(
+                       sh.union_all(sh.buffer([q.path for q in y if (q.feature, q.tool) == f], [q.radius for q in y if (q.feature, q.tool) == f], quad_segs=8))).area
+                       for f in keys if waived_feature(f[0])])
+        w_ok = (hw <= .025 and bw <= .02) or (same_n and d <= .025 and fw <= .025)
+        if (hw > .025 or bw > .02) and w_ok:
+            waived.append((i, round(bw, 3)))
         # Amendment E6: paths may differ by 0.025 (not 0.02) because length, volume and width are all equal here.
-        if dl > .01 or dv > 0 or da > 0 or (d > .01 and not (hs <= .025 and bs <= .02)):
+        if dl > .01 or dv > 0 or da > 0 or (d > .01 and not (hs <= .025 and bs <= .02 and w_ok)) or (quiet and (hs > .025 or bs > .02)):
             failed.append(i)
-    return dict(same_layers=True, aligned_shift_mm=shift_xy, max_symdiff_mm2=worst, worst_layer=at,
-                max_feature_length_excess_mm=length, max_volume_or_width_excess=excess, max_shift_mm=float(shift),
-                max_break_offset_mm=float(breaks), failed_layers=failed[:20], one_sided_features=missing[:20],
-                pass_=not failed)
+    rec = dict(same_layers=True, aligned_shift_mm=shift_xy, max_symdiff_mm2=worst, worst_layer=at,
+               max_feature_length_excess_mm=length, max_volume_or_width_excess=excess, max_shift_mm=float(shift),
+               max_break_offset_mm=float(breaks), failed_layers=failed[:20], one_sided_features=missing[:20],
+               waived_layers_A5=waived[:20], max_waived_break_mm=float(breaks_w), max_waived_shift_mm=float(shift_w),
+               max_purge_volume_dev_mm3=float(purge), pass_=not failed)
+    if tower_expected is not None:
+        rec.update(tower_expected_shift_mm=list(tower_expected), tower_bbox_dev_mm=tower_bbox_dev, tower_layers=tower_layers,
+                   pass_=not failed and tower_bbox_dev <= .02 and tower_layers[0] == tower_layers[1])
+    return rec
+
+
+A5_CLASSES = ("Prime tower", "Stationary prime", "Wipe tower")   # N3-A5 (C07): exact classes, on the same-layer tower only
+AUX_VMIN = .001             # C07: stationary-prime points at or below the comparator's volume floor are not position-checked
+AUX_LMAX = 1e-9             # C07 (re-check): ... and only when the path is a point (length <= 1e-9 mm)
+
+
+def aux_point(q):
+    """C07 positional exemption: exactly an untagged "Stationary prime" bead that is a point and <= AUX_VMIN mm3."""
+    return q.feature == "Stationary prime" and q.path.length <= AUX_LMAX and q.volume <= AUX_VMIN
+BREAK_WAIVED = A5_CLASSES
+
+
+def waived_feature(f):
+    """only beads tagged on-tower by compare_deposits(a5=True) are waivable (exact class + same-layer tower mask)."""
+    return f.startswith("TOWER:")
+
+
+def tower_xy(path, k):
+    """Prime-tower position (wipe_tower_x/y) of plate k in a project's settings."""
+    with zipfile.ZipFile(path) as z:
+        s = json.loads(z.read(SET))
+    pick = lambda v: float(v[min(k, len(v))-1]) if isinstance(v, list) else float(v)
+    return np.array([pick(s["wipe_tower_x"]), pick(s["wipe_tower_y"])])
+
+
+def a5_controls(a, b, expected):
+    """N3-A5 negative controls on a kit plate (each must FAIL): a model bead moved 8 mm (its break and path, beads,
+    lengths and volumes equal), the prime tower moved +0.5 mm in X, the tower volume cut 5 % at one layer."""
+    from dataclasses import replace
+    from shapely.affinity import translate
+    L = next((i for i, (_, s) in enumerate(b) if len(b)//3 <= i and any(q.feature == "Prime tower" for q in s)
+              and any(q.feature == "Outer wall" and q.path.length >= .5 for q in s)), len(b)//2)
+    z, s = b[L]
+    k = min((j for j, q in enumerate(s) if q.feature == "Outer wall" and q.path.length >= .5), key=lambda j: s[j].path.length)
+    c1 = b[:L]+[(z, s[:k]+[replace(s[k], path=translate(s[k].path, 8.))]+s[k+1:])]+b[L+1:]
+    lo = np.array([q.path.bounds for _, s_ in b for q in s_ if q.feature == "Prime tower"])
+    lo, hi = lo[:, :2].min(0)-1., lo[:, 2:].max(0)+1.
+    on_tower = lambda q: q.feature == "Prime tower" or (q.feature == "Stationary prime" and np.all(lo <= q.path.bounds[:2]) and np.all(q.path.bounds[2:] <= hi))
+    c2 = [(z_, [replace(q, path=translate(q.path, .5)) if on_tower(q) else q for q in s_]) for z_, s_ in b]
+    c3 = b[:L]+[(z, [replace(q, volume=.95*q.volume) if q.feature == "Prime tower" else q for q in s])]+b[L+1:]
+    # C07 (challenger) controls, each must FAIL with A5 on:
+    # (1) an off-tower stationary prime made a real deposit (0.01 mm3, > AUX_VMIN) on both plates and moved 10 mm on the
+    #     kit plate (P1 has no depositing off-tower auxiliary bead: all are zero-length, <= 0.0002 mm3);
+    # (2) a same-tool tower purge bead (the longest Prime tower bead of the control layer) moved off the tower by the
+    #     tower depth + 10 mm: off-tower auxiliary paths are never waived.
+    off = lambda q: q.feature in A5_CLASSES and not on_tower(q)
+    ctl = [("model_bead_moved_8mm", c1), ("tower_moved_x_0.5", c2), ("tower_volume_minus_5pct", c3)]
+    A, Ls = {}, None
+    for i in list(range(len(b)//3, len(b)))+list(range(len(b)//3)):
+        cand = [(j, q) for j, q in enumerate(b[i][1]) if off(q)]
+        for j, q in cand:
+            c0 = sh.get_coordinates(q.path)[0]
+            m = [k for k, r in enumerate(a[i][1]) if r.feature == q.feature and r.tool == q.tool and np.linalg.norm(sh.get_coordinates(r.path)[0]-c0) < .005]
+            if m:
+                Ls, ks, ka = i, j, m[0]
+                break
+        if Ls is not None:
+            break
+    if Ls is not None:
+        zs, ss = b[Ls]
+        za_, sa = a[Ls]
+        aa = a[:Ls]+[(za_, sa[:ka]+[replace(sa[ka], volume=.01)]+sa[ka+1:])]+a[Ls+1:]
+        A["off_tower_prime_moved_10mm"] = aa
+        ctl.append(("off_tower_prime_moved_10mm", b[:Ls]+[(zs, ss[:ks]+[replace(ss[ks], volume=.01, path=translate(ss[ks].path, 0., 10.))]+ss[ks+1:])]+b[Ls+1:]))
+    # (3) C07 re-check: a synthetic OFF-tower positive-length "Stationary prime" line, 0.020 mm wide, 0.00095 mm3 (below
+    #     AUX_VMIN), added on both plates at the control layer beside the model bead and moved 10 mm on the kit plate:
+    #     only zero-length points are position-exempt, so this must fail.
+    from shapely.geometry import LineString
+    q0 = s[k]
+    c0 = sh.get_coordinates(q0.path)[0]+np.array([0., 3.])
+    ln = LineString([c0, c0+np.array([.5, 0.])])
+    sub = replace(q0, feature="Stationary prime", path=ln, radius=.010, volume=.00095)
+    assert not on_tower(sub) and not aux_point(sub) and sub.volume <= AUX_VMIN
+    za_, sa_ = a[L]
+    A["subfloor_offtower_line_moved_10mm"] = a[:L]+[(za_, sa_+[sub])]+a[L+1:]
+    ctl.append(("subfloor_offtower_line_moved_10mm", b[:L]+[(z, s+[replace(sub, path=translate(ln, 0., 10.))])]+b[L+1:]))
+    A["subfloor_offtower_line_moved_10mm_strict"] = A["subfloor_offtower_line_moved_10mm"]   # same control, release mode (A5 off)
+    ctl.append(("subfloor_offtower_line_moved_10mm_strict", ctl[-1][1]))
+    kp = max((j for j, q in enumerate(s) if q.feature == "Prime tower"), key=lambda j: s[j].path.length)
+    ctl.append(("tower_purge_moved_off_tower", b[:L]+[(z, s[:kp]+[replace(s[kp], path=translate(s[kp].path, 0., -(hi[1]-lo[1])-10.))]+s[kp+1:])]+b[L+1:]))
+    out = {}
+    for nm, bb in ctl:
+        r = compare_deposits(A.get(nm, a), bb, align=True, tower_expected=expected, a5=not nm.endswith("_strict"))
+        out[nm] = dict(layer=(Ls if nm.startswith("off_tower") else L)+1, pass_=r["pass_"], max_break_offset_mm=r["max_break_offset_mm"], max_shift_mm=r["max_shift_mm"],
+                       tower_bbox_dev_mm=r.get("tower_bbox_dev_mm"), max_volume_or_width_excess=r["max_volume_or_width_excess"],
+                       failed_layers=r["failed_layers"][:5])
+    return out
 
 
 def deposit_controls(a):
@@ -278,7 +435,7 @@ def layout(root, body, dst):
     # P2 flying surfaces and P3 powerplants: the frozen exterior, with the SG01 slotted wings.
     old = verified(OLD)
     names = {o["path"].rsplit("/", 1)[-1] for o in read(OLD/"plates.json")["plates"][1]["objects"]}
-    wing = root/RUNS["wing"]/"parts/Wing-R-3-sg01.stl"
+    wing = root/RUNS["wing_skin"] if RUNS.get("wing_skin") else root/RUNS["wing"]/"parts/Wing-R-3-sg01.stl"
     for name, (parts, settings) in old.items():
         if name.startswith("Fuselage-"):
             continue
@@ -294,6 +451,7 @@ def layout(root, body, dst):
     # P4 white gear, P5 alloy legs: packed; left-hand units mirror the right-hand parts.
     nose, legs = verified(root/RUNS["nose"]/"slice-doors"), verified(root/RUNS["nose_leg"]/"slice")
     br, wr = verified(root/RUNS["main"]/"slice"), verified(root/RUNS["wing"]/"slice")
+    n3 = verified(root/RUNS["main_n3"]/"slice") if RUNS.get("main_n3") else None   # N3: BR beam + its leg
     for src, tag in ((nose, "N"),):
         if "host" in src:   # kit-07g only; N2 carves the bay in the body
             add("N-host", 4, [(src["host"][0][0][0], WHITE)], dict(src["host"][1], **GEAR))
@@ -305,7 +463,10 @@ def layout(root, body, dst):
     add("N-leg", 5, [(legs["leg"][0][0][0], ALLOY)], dict(legs["leg"][1], **GEAR))
     for side, mirror in (("R", False), ("L", True)):
         for part, colour in (("bracket", WHITE), ("door_inboard", WHITE), ("door_outboard", WHITE), ("leg", ALLOY)):
-            add(f"B{side}-{part}", 4 if colour == WHITE else 5, [(br[part][0][0][0], colour)], dict(br[part][1]), mirror=mirror)
+            src = n3 if n3 and part == "leg" else br
+            add(f"B{side}-{part}", 4 if colour == WHITE else 5, [(src[part][0][0][0], colour)], dict(src[part][1]), mirror=mirror)
+        if n3:
+            add(f"B{side}-beam", 5, [(n3["beam"][0][0][0], ALLOY)], dict(n3["beam"][1]), mirror=mirror)
         for part, colour in (("door", WHITE), ("leg", ALLOY)):
             add(f"W{side}-{part}", 4 if colour == WHITE else 5, [(wr[part][0][0][0], colour)], dict(wr[part][1]), mirror=mirror)
     # P6 rotors, P7 stand: their verified plates as they are (Bambu reproduces their verified placement).
@@ -343,29 +504,78 @@ def layout(root, body, dst):
     return objs
 
 
+def _finite(o):
+    """kit.json: JSON has no inf/nan (C07 A5 controls report an absent tower as inf); write them as strings."""
+    if isinstance(o, dict):
+        return {k: _finite(v) for k, v in o.items()}
+    if isinstance(o, (list, tuple)):
+        return [_finite(v) for v in o]
+    if isinstance(o, float) and not np.isfinite(o):
+        return str(o)
+    if isinstance(o, np.generic):
+        return _finite(o.item())
+    return o
+
+
 def kit_projects(objs, dst, reference, reuse=None):
     results, prev = {}, (read(reuse/"kit.json")["projects"] if reuse else {})
     for label, spec_ in PROJECTS.items():
         mine = [o for o in objs if o["plate"] in spec_["plates"]]
-        if label in prev and same_inputs(mine, spec_, prev[label], reuse/label):
-            results[label] = dict(prev[label], reused_from=str(reuse/label))
+        pdir = Path(prev[label].get("reused_from", reuse/label)) if label in prev else None   # follow a chained reuse
+        if label in prev and same_inputs(mine, spec_, prev[label], pdir):
+            results[label] = dict(prev[label], reused_from=str(pdir))
             print(label, "REUSED unchanged inputs", ref(prev[label]["project"][0]), flush=True)
             continue
-        results[label] = project(dst/label, mine, spec_, reference)
+        rdir = Path(os.environ["C3_KIT_RESUME"])/label if os.environ.get("C3_KIT_RESUME") else None
+        results[label] = project(dst/label, mine, spec_, reference, rdir if rdir is not None and (rdir/"reopened.3mf").exists() else None)
+        if rdir is not None and (rdir/"reopened.3mf").exists():
+            results[label]["resumed_from"] = str(rdir)
     rows = {int(o_plate): r for res in results.values() for o_plate, r in res["rows"].items()}
     tot = lambda js: (sum(rows[j]["seconds"] for j in js), round(sum(rows[j]["grams"] for j in js), 2))
     totals = dict(airframe_stand=tot((1, 2, 3, 7)), gear=tot((4, 5, 6)), total=tot(range(1, 8)))
     within = {k: v[0] <= CAPS[k][0] and v[1] <= CAPS[k][1] for k, v in totals.items()}
     ok = all(r["pass"] for r in results.values()) and all(within.values())
-    write(dst/"kit.json", dict(scope="Two P2S projects (airframe settings; gear settings); physical print not performed.",
-                               projects=results, totals=totals, caps=CAPS, within_caps=within, pass_=ok))
+    write(dst/"kit.json", _finite(dict(scope="Two P2S projects (airframe settings; gear settings); physical print not performed.",
+                               projects=results, totals=totals, caps=CAPS, within_caps=within, pass_=ok)))
     print("TOTALS", {k: (f"{v[0]//3600}h{v[0]%3600//60:02d}m", v[1]) for k, v in totals.items()}, "WITHIN CAPS", within, flush=True)
     print("KIT", "PASS" if ok else "FAIL", {k: ref(v["project"][0]) for k, v in results.items()}, flush=True)
 
 
-def project(dst, objs, spec_, reference):
-    """Assemble, place, slice, reopen and gate one project. Plate numbers stay the kit's (P1..P7)."""
-    dst.mkdir()
+def resume_project(dst, objs, spec_, rdir):
+    """C06: carry a crashed kit's already-sliced project forward without re-slicing (the P1 re-slice is not
+    repeatable). Inputs must be identical: objects.json equal, plates.json equal modulo the kit root, every part file
+    byte-identical. The 3MFs are copied byte-for-byte; every gate is then re-run on them by project()."""
+    kit_old, kit_new = rdir.parent, dst.parent
+    plates_old, spec_old = read(rdir/"plates.json"), read(rdir/"objects.json")
+    order = spec_["plates"]
+    plates, spec = [], {}
+    for j in order:
+        entries = []
+        for i, o in enumerate(objs, 1):
+            if o["plate"] == j:
+                entries += [dict(path=str(Path(f).relative_to(kit_new)), count=1, filaments=[s], assemble_index=[i]) for f, s in o["files"]]
+                spec[str(i)] = dict(name=o["name"], extruder=o["files"][0][1], settings=o["settings"])
+        plates.append(dict(plate_name=f"MERIDIAN 380 P{j} {TITLES[j]}", need_arrange=False, objects=entries))
+    norm = [dict(p, objects=[dict(e, path=str(Path(e["path"]).relative_to(kit_new if Path(e["path"]).is_relative_to(kit_new) else kit_old)))
+                             for e in p["objects"]]) for p in plates_old["plates"]]
+    if json.loads(json.dumps(norm)) != json.loads(json.dumps(plates)) or json.loads(json.dumps(spec)) != spec_old:
+        raise ValueError(("resume: project inputs differ", rdir))
+    for o in objs:
+        for f, _ in o["files"]:
+            if Path(f).read_bytes() != (kit_old/Path(f).relative_to(kit_new)).read_bytes():
+                raise ValueError(("resume: part bytes differ", f))
+    shutil.copytree(rdir, dst)
+    print(dst.name, "RESUMED (no re-slice) from", rdir, {k: hashlib.sha256((dst/f"{k}.3mf").read_bytes()).hexdigest()
+                                                       for k in ("placed", "sliced", "reopened", "fixpoint")}, flush=True)
+
+
+def project(dst, objs, spec_, reference, resume=None):
+    """Assemble, place, slice, reopen and gate one project. Plate numbers stay the kit's (P1..P7).
+    resume: an earlier, interrupted kit's project folder with identical inputs; its 3MFs are gated, not re-sliced."""
+    if resume is not None:
+        resume_project(dst, objs, spec_, resume)
+    else:
+        dst.mkdir()
     order = spec_["plates"]
     plates, spec = [], {}
     for j in order:
@@ -375,9 +585,10 @@ def project(dst, objs, spec_, reference):
                 entries += [dict(path=str(f), count=1, filaments=[s], assemble_index=[i]) for f, s in o["files"]]
                 spec[str(i)] = dict(name=o["name"], extruder=o["files"][0][1], settings=o["settings"])
         plates.append(dict(plate_name=f"MERIDIAN 380 P{j} {TITLES[j]}", need_arrange=False, objects=entries))
-    write(dst/"plates.json", dict(plates=plates))
-    write(dst/"objects.json", spec)
-    assemble_plates(dst)
+    if resume is None:
+        write(dst/"plates.json", dict(plates=plates))
+        write(dst/"objects.json", spec)
+        assemble_plates(dst)
 
     # Place by build transform only (the packed meshes stay the verified ones); apply the project process.
     with zipfile.ZipFile(dst/"trial.3mf") as z:
@@ -393,11 +604,19 @@ def project(dst, objs, spec_, reference):
                 item.set("transform", "1 0 0 0 1 0 0 0 1 "+" ".join(repr(float(v)) for v in t[:3, 3]))
             placed[o["name"]] = t[:3, 3].tolist()
         process = dict(json.loads(z.read(SET)), **spec_["process"])
-        putzip(dst/"placed.3mf", z, {MAIN: xml(top), SET: json.dumps(process).encode()})
+        if resume is None:
+            putzip(dst/"placed.3mf", z, {MAIN: xml(top), SET: json.dumps(process).encode()})
+    if resume is not None:
+        with zipfile.ZipFile(dst/"placed.3mf") as z:
+            _, _, owners_p = groups(z)
+            bad = [o["name"] for o in objs if not np.allclose(tx(owners_p[o["name"]][2].get("transform"))[:3, 3], placed[o["name"]], atol=1e-9)]
+        if bad:
+            raise ValueError(("resume: placement differs", bad))
     passes, source = {}, dst/"placed.3mf"
     for label in ("sliced", "reopened", "fixpoint"):
         target = dst/f"{label}.3mf"
-        run(dst, label, [BS, "--slice", "0", "--export-3mf", target, source])
+        if resume is None:
+            run(dst, label, [BS, "--slice", "0", "--export-3mf", target, source])
         rows, _ = plate_costs(target)
         with zipfile.ZipFile(target) as z:
             _, _, owners = groups(z)
@@ -428,8 +647,24 @@ def project(dst, objs, spec_, reference):
             g.update(verified=(r["seconds"], r["grams"]), kit=(row["seconds"], row["grams"]))
             # Move counts are diagnostic only: the print is the same if cost and deposits are (rule 2b).
             cost = abs(row["seconds"]-r["seconds"]) <= .002*r["seconds"] and abs(row["grams"]-r["grams"]) <= .002*r["grams"]
-            g["deposits"] = compare_deposits(deposit_layers(plate_gcode(reference[j], 1)), deposit_layers(plate_gcode(final, k)), align=True)
-            g["pass"] = cost and g["deposits"]["pass_"]
+            # C07: the release gate is strict (A5 off); the tower must still sit where the settings put it. The narrowed
+            # A5 (exact on-tower classes, same-layer tower mask) is exercised by its controls only.
+            exp = (tower_xy(final, k)-tower_xy(reference[j], 1)).round(4).tolist()
+            da_, db_ = deposit_layers(plate_gcode(reference[j], 1)), deposit_layers(plate_gcode(final, k))
+            # A5 applies to plates with a prime tower (P1); towerless plates (P6, P7) keep the published deposit gate.
+            towered = any(q.feature == "Prime tower" for _, s in da_ for q in s)
+            g["deposits"] = compare_deposits(da_, db_, align=True, tower_expected=exp if towered else None)
+            g["A5_controls"] = a5_controls(da_, db_, exp) if towered else {}
+            ctl = all(not c["pass_"] for c in g["A5_controls"].values())
+            if towered: print(f"P{j} STRICT deposits (A5 off): failed layers {g['deposits']['failed_layers']}, max symdiff {g['deposits']['max_symdiff_mm2']:.5f} at L{g['deposits']['worst_layer']}; "
+                              f"narrowed-A5 classes {A5_CLASSES} on the same-layer tower; waived layers {g['deposits']['waived_layers_A5']}, model break "
+                  f"{g['deposits']['max_break_offset_mm']:.3f} (<= 0.02), tower bbox dev {g['deposits']['tower_bbox_dev_mm']:.3f} (<= 0.02), "
+                  f"tower layers {g['deposits']['tower_layers']}, purge volume dev {g['deposits']['max_purge_volume_dev_mm3']:.4f} mm3 | "
+                  + ("NEGATIVE CONTROL OK" if ctl else "NEGATIVE CONTROL FAILED") + ": " +
+                  "; ".join(f"{n} {'FAIL' if not c['pass_'] else 'PASS'} (layer {c['layer']}, break {c['max_break_offset_mm']:.2f}, "
+                            f"tower dev {c['tower_bbox_dev_mm']:.3f}, vol excess {c['max_volume_or_width_excess']:.4f})"
+                            for n, c in g["A5_controls"].items()), flush=True)
+            g["pass"] = cost and g["deposits"]["pass_"] and ctl
         else:
             g = starts(plate_gcode(final, k), {o["name"]: o["centre"] for o in objs if o["plate"] == j})
             g["pass"] = not g["isolated"] and all(v == 1 for v in g["components"].values())

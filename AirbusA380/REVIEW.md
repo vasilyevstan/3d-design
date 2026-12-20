@@ -8,6 +8,68 @@ Four independent reviewers judge each candidate on the same artifacts:
 
 A builder implements each binding correction with a gate and a negative control. The process is described in [aircraft-experts/PROCESS.md](../aircraft-experts/PROCESS.md). Newest candidate first.
 
+## Release candidate N3 / kit-10c: wing detail; take-off bogies not delivered
+
+Owner's request: "can we have more detail on the wings? can we have the rear gear in the take off position and also the rear gear moving so that I can place the model on the table".
+
+**Delivered: one of three requests.** The wing detail shipped. The rear gear in the take-off position and the bogies moving between take-off and level for the table did not: all four bogies are fixed level and nothing clicks.
+
+| Artifact | SHA-256 |
+| --- | --- |
+| [AirbusA380-all-plates.gcode.3mf](AirbusA380-all-plates.gcode.3mf): the seven checked plates, byte for byte, no model objects | `309fc5764c5bee310a50dffb69985f2f8baed721649192fef81f2ee648790348` |
+| [AirbusA380-P2S.3mf](AirbusA380-P2S.3mf): P1 body, P2 flying surfaces, P3 powerplants, P6 rotors, P7 stand | `1e4b527acaeb2600a199c4dd6d89e72d1a69cc9450ba19c802351f8546afd099` |
+| [AirbusA380-gear-P2S.3mf](AirbusA380-gear-P2S.3mf): P4 white gear and doors, P5 gear legs (unchanged from N2) | `1f9e34738e10607a65cbd291f6a9dd027f18a72b6a6b298595fe80ff7878f411` |
+| [AirbusA380.blend](AirbusA380.blend), the inspection scene | `245dbb17c7e287361180a1c298e6240f362cd587dafbff34a6aad7673ae9c32b` |
+
+Totals: 17:07:18 and 223.87 g including purge (caps 20:45 and 271 g). P2 is 1:56:13 / 16.76 g (+10:58 / +0.75 g), and P3 is 3:55:38 / 53.58 g (−3:09 / −0.69 g). 48 of the 52 printed parts are byte-identical to N2; only Wing-R/L-3 and GP7270-OutR/L-3 changed. The P1 body plate is the verified slice; with A5 off, it passes the strict deposit comparison at 0.0017 mm².
+
+### What changed
+
+| | Before (kit-09) | Now (kit-10c) | Evidence |
+| --- | --- | --- | --- |
+| Dihedral (W01) | The wing sagged 1.1 mm (−2.1°) between Y55 and Y85, and the tip drooped. | Re-lofted outboard of Y20 to the Airbus front view; it rises steadily to the tip. Y ≤ 20 is byte-identical. | Lower-surface dihedral 3.87–7.48°, mid-plane 2.73–6.24°; upper surface never descends (≥ 0.008 per 0.5 mm). Control: the kit-09 wing gives −11.93…6.79°. |
+| Tip fence (W02) | 4.2 mm low and inverted (2.91 up / 3.36 down). | 3.80 mm above the chord and 2.50 mm below (1.52:1), LE at X 130.30. | Five deposited layers, 0 isolated starts, first-layer reach 3.53 mm (limit 3.87). Control: a 5.50 mm blade fails. |
+| Trailing edge (W06) | A knife edge, 0.002–0.003 mm in CAD; no deposited path within 1.77 mm of it. | 0.484–0.486 mm thick. | 99.5 % of 419 layers deposit within 0.10 mm of the edge (≥ 95 %). Controls: kit-09 0 %, a 0.20 mm edge 0 %. |
+| Flap-track canoes (W04) | Uniform needles. | They taper from 1.80 to 1.15 mm wide, with 1.50 → 0.95 mm drops and rounded tips. | Tips deposit 0.56–0.62 × 0.48–0.60 mm, 0 isolated starts. Control: a canoe with no ramp starts isolated. |
+| Engraved lines (W03) | None. | Seven upper-skin lines, 0.40 × 0.35 mm: the slat seam, the flap/aileron hinge line and chordwise breaks at Y32.5, 53.5, 71.5, 80.5 and 88.8. The hinge has a local 0.45 mm-deep trough at \|Y\| 93.6–95.1. | Gated on both wings in the packed P2 G-code: 100 % of every route, ≥ 0.30 mm clear and ≥ 0.25 mm deep. In the repaired band, the left hinge is ≥ 0.404 / 0.390 mm and the right ≥ 0.399 / 0.449 mm. Only the true crossings are exempt from the 0.50 mm cap. Controls: a filled hinge, a 0.70 mm trench, a trench on the non-branch flank, and the kit-10b left wing (0.210 mm) all fail. |
+| Outer pylons (P3) | Ended 1.8 mm below the new wing. | Necks lengthened 1.89 mm with a straight 18.1° leading edge and a 46.7° upper trailing edge. The cowl is unchanged and the wing sockets are re-cut. | Engagement in the wing 0.228–0.885 mm. Socket clearance 0.180–0.415 mm, skin over the pylon ≥ 0.542 mm. Max leading-edge kink 0.02°. Control: the kit-10b gooseneck (13.5° kink, 80.6° trailing edge) fails. |
+| Print file | Projects only; Bambu re-slices them on open. | Also `AirbusA380-all-plates.gcode.3mf` (`scripts/c3_sliced.py`). | The seven plates' G-code is byte-identical to the checked plates. Control: a flipped byte in plate 1 is detected. The file rebuilds byte-identically and has 0 model objects. |
+
+### What was not delivered: take-off bogies
+
+All four main bogies ship fixed level, as in N2, so the table stance (11 pairs, largest gap 0.004 mm) and the gear folds are unchanged. No bogie takes the just-after-lift-off attitude, and nothing clicks between level and take-off.
+
+- **Body bogies (BR/BL).**
+  - The two-click beam v3 met the lead's floors on the sliced parts:
+    - take-off rest 12.76° (13.5 ± 1.0);
+    - take-off window 1.50°, retention 137–362×;
+    - table residual 0.023 mm;
+    - play envelope ±1.81° (shipping limit ±2.0).
+  - In the gear-down pose its pivot head overlaps the fuselage by 1.75 mm³, coming within 0.114 mm of the outer skin. Of that overlap, 1.105 mm³ lies within 0.45 mm of the skin.
+  - Fixes tried, all failed:
+    - trimming the head (v3b, v3c) broke the click on the sliced parts;
+    - a pocket in the bay that kept a 0.45 mm wall left 1.313 mm³;
+    - re-routing the link alone left 1.443 mm³ on the head.
+- **Wing bogies (WR/WL).**
+  - A one-sided stop can sit at most 4.3–4.5 mm from the pivot inside the tyre outline. With 0.15–0.20 mm of printed pivot play, that gives at least ±1.9–2.6°, against ±1.5°.
+  - The stowed bay allows only about 0.009 mm of upward shift.
+- **Smallest next step:** a new body-gear bay cut and body print, or a two-sided stop (a hook under the front of the beam plus a pad over the rear). Either is a new design round.
+
+### Final validation
+
+| Reviewer | Verdict | Basis |
+| --- | --- | --- |
+| Shape critic | ACCEPT WITH FIXES → **CLOSED** on kit-10c | W01/W02/W03/W04/W06 done: the lower surface matches the Airbus front view to 0.000 mm in CAD, the fence is 1.52:1, the canoes are stepped and the trailing edge is 0.485 mm. The groove crossings are only the true T-junctions. The kit-10b outer-pylon gooseneck (blocking) is fixed and closed. The C01 trough is invisible (≤ 4/255). Still open and disclosed: take-off bogies (B01), inboard thickness (W07). |
+| Challenger | REJECT kit-10b → ACCEPT WITH FIXES on kit-10c | C01: the packed left hinge was 0.207 mm at 8 layers; fixed and closed. C06: P1 re-slicing is not repeatable; disclosed, and the verified plate ships in the sliced file. C07: the A5 waiver was too broad; the release P1 passes strict with A5 off. C08: wing-gear fold 0.149 mm (the docs said 0.158 mm); corrected. C02/C07 gate-code fixes, from the re-check: the chord side of a crossing is now limited to its own branch (the 1.680 mm strip control fails), and the prime exemption is point-only (a 0.00095 mm³ line moved 10 mm fails, as do all 7 controls). The shipped P1 still passes strict at 0.0017 mm². |
+| Defender | ACCEPT WITH FIXES (documentation) | The visible wing gain is worth +10:40 / +0.76 g (kit-10b). 48/52 parts are unchanged, and N2, the body, the stand and the table are protected. It required explicit disclosure of 0/4 take-off bogies, the 0.129 → 0.149 mm wing-gear figure and the re-slice variability; all are now in README. |
+| Lead | **ACCEPT WITH FIXES** (binding); F1–F5 done | N3 releases as the wing-detail candidate on these SHAs. One of three requests is delivered; the take-off bogies are disclosed as not delivered. The wing-gear fold, 0.149 mm sampled with a 0.129 mm lower bound, is accepted as an inherited non-regression exception. F1–F5: README fold line, delivery wording, `c3_kit.py` point-only prime exemption, W03 crossing gate, A380-only commit. None of them changes the printed files. |
+
+**Rulings during N3 (lead):**
+- **A1–A3:** the bogie mechanism and gates.
+- **A4:** for a level click on the gravity side, the table check under load replaces the capture window; a disclosed v3 is allowed.
+- **A5:** the prime-tower break waiver. It was later narrowed to on-tower features and is not used by the shipped P1.
+- **A6:** a local bay pocket. It failed, so the all-level fallback applies.
+
 ## Release candidate N2 / kit-09: nose, nose gear, and the gear moving on the stand
 
 Owner's request: "the nose and the front gear are not what they should be, also the model is not on the stand, it should be on a stand with rear gear moving."

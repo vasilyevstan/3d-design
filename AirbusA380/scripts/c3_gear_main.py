@@ -1203,3 +1203,1781 @@ def run10_flat(out, src, sink=.01):
     reload_gate(out, out/"parts"/"door-inboard-BR.npz", "door-inboard")
     write(out/"doors-BR.json", G)
     return G
+
+
+# ================================================================ N3: BR captive snap-on bogie beam
+# Ruling N3 §1 with amendments A1 (two clicks, separate pitch axis, captivity, G3-G5) and A2
+# (against-gravity click: capture window >= 1.0 deg). Pitch axis O = (100, 7.2377, 4.60) along +Y
+# (A1-1, no shift); the published fold trunnion stays frozen. Profile frame (u, w) = (x-100, z-4.60);
+# beam angle phi > 0 = front axle down (CCW in u-right/w-up). Both new parts print with y vertical,
+# so every in-plane feature is a layer outline and the 2D gates read the deposited layers directly.
+import shapely.affinity as sa
+
+N3_O = np.array([100., 7.2377, 4.60])
+N3_DIR = np.array([0., 1., 0.])
+N3_E = (np.array([1., 0, 0]), np.array([0., 0, 1]), np.array([0., -1, 0]))   # u, w, -y
+BR_V = dict(
+    v1=dict(pin_r=.60, bore_r=.81, ring_r=1.36, mouth=1.00, head_r=1.55, seat=(-2.60, -.65), stop=(1.45, 2.60), to_deg=13.5,
+            cam_r=4.75, cam=(3., 24.), tip_min=4.92, tip_r=.12, arm=(5.20, 5.70), arm_deg=(-15., 23.5), tooth_deg=20.,
+            ridge=[(-1.0, .21), (0., .25), (1.0, .275), (1.3, .285), (1.5, .26), (1.8, .12), (2.05, 0.), (2.6, -.05)],
+            y_ring=(6.19, 7.79), y_box=(6.19, 8.29), y_slot=(6.07, 7.91), y_leg=(5.57, 8.40), notch=1.45, cut_z=6.30))
+# v2 (A3): ridges raised from the deposited play (c_dep 0.165: the tooth pushes the beam 0.94c along the seat at
+# level, 0.99c along the rod at take-off), arm moved out to keep 0.15 over the raised ridges, nose of the box trimmed
+# to the cam radius (try0b corner at r 4.89 left 0.100 to the tooth), head take-off flat relieved 0.40 and a
+# leg-integral stop rod with its pad over the beam's aft end (lever 7.0-7.45) as the only take-off stop.
+# Ridges are ramps (stop-side flank rising to a crest, then a short fall): with the bore play the beam slides
+# round its journal, so a short crest is passed by translation; the ramp keeps the tracked window >= 2 deg.
+# Sized in 2D with the quasi-static play model below (rest I_eff 0.10-0.11, zero by 2.7 deg from each stop).
+# Level: a shallow valley 0.25 deg past the seat holds the beam at the seat (the seat alone lets the beam roll
+# about it while the pin drops into the mouth). Take-off: the ramp keeps falling 2.6 deg past the stop, so the
+# detent always presses the beam onto the rod (the rod is the angular datum).
+# The v2 tooth is a printable finger (deposited try0b/v2a: the slicer drops the tooth where it is narrower than
+# about 0.40, tip r 5.12/5.50 instead of 4.92; a three-shape slice test printed R0.22 to r 4.927, R0.19 not at
+# all): tip R0.22 (0.44 wide), base 0.48; sharp-crested ridges (zero interference beyond 3 deg).
+BR_V["v2"] = dict(BR_V["v1"], bore_r=.78, arm=(5.55, 6.05), tooth_hw=2.5, tip_r=.22, trim=True,
+                  ridge=[(-1.0, .40), (.3, .40), (1.9, .48), (2.0, 0.), (2.5, -.05)],
+                  ridge_T=[(-2.15, .30), (.75, .47), (1.45, .57), (1.60, .57), (1.90, 0.), (2.40, -.05)],
+                  rod=dict(relief=.40, u0=1.9, u1=6.75, pad=(7.0, 7.70), under=-.25, top=.35, trim=-.2), y_rod=(7.0, 8.40))
+
+# v3 (third BR variant, deposit-driven): the slicer prints the thin ridge fins as R~0.21 humps (outer-wall bead),
+# so the fin inputs are placed from the deposits (14 probes, n3/step2-br/_dx): level fin +1.0 deg / -0.05,
+# take-off fin +1.6 deg / +0.06; the deposited clicks are binding, the CAD clicks are reported for reference.
+BR_V["v3"] = dict(BR_V["v2"], ridge=[(0., .35), (1.3, .35), (2.9, .43), (3.0, -.05), (3.5, -.10)],
+                  ridge_T=[(-.55, .36), (2.35, .53), (3.05, .63), (3.2, .63), (3.5, .06), (4.0, .01)])
+# v4 (N3-A4, one extra variant): bore R0.78 -> 0.76 (literal G3 envelope) and a local head-arc relief to R1.60 from
+# 200 deg onward (ramped over 200 -> 195 deg, atan2 angle in the profile plane), so the seat-flat end stays at
+# u0 -1.407 (R1.55 at 204.8 deg) and the level seat is unchanged (the full R1.60 trial in v3 moved it and broke the click).
+BR_V["v4"] = dict(BR_V["v3"], bore_r=.76, head_relief=(200., 195., 1.60))
+# v3b (kit-10 fold-sweep fix; v3 beam, clicks, pin, tines, rod and arm unchanged): the v3 head's upper-left corner and the
+# forward bar entered the frozen Fuselage-1 strip between the WR well and the BR bay (x 97.10-98.23, bottom z 5.27;
+# 1.75 mm3 in the DOWN pose, 0 gap over fold 0..-20 deg). body_relief = the strip swept over the whole fold
+# (0..-90 deg about the frozen trunnion, in the leg frame, sectioned at y 5.45-8.55 in 0.1 steps) grown 0.185 and
+# simplified (contains the sweep +0.18: fold gate 0.15 + its 0.02 sampling bound); it is cut from the head.
+# link = the bar rerouted under the strip: the region u -5.30..-2.40 (plus the v3 bar's forward end that roots the
+# arm) minus the relief, minus the beam (v3 CAD) grown 0.20 over the free arc 3..T-3 deg and 0.10 over 0..3 and
+# T-3..T+1.5 deg (concentric, hanging, both deposited seats), minus every head/rod-feasible beam pose -1.5..T+3 deg
+# with play <= 0.201 grown 0.05, and minus the arm grown 0.25 below w 1.15 (the arm root stays at the v3 bar).
+# Narrowest neck 0.46 (opening test) at u -2.94.
+BR_V["v3b"] = dict(BR_V["v3"], body_relief=[
+    (-6.055, 2.446), (-6.033, 2.499), (-5.982, 2.552), (-5.914, 2.581), (-5.877, 2.585), (-1.77, 2.585), (-1.699, 2.571),
+    (-1.639, 2.531), (-1.616, 2.503), (-1.599, 2.471), (-1.585, 2.4), (-1.585, .636), (-1.599, .565), (-1.639, .505),
+    (-1.667, .482), (-1.734, .455), (-1.77, .451), (-2.901, .455), (-2.937, .459), (-3.235, .557), (-3.543, .673),
+    (-3.69, .734), (-3.912, .832), (-4.162, .953), (-4.502, 1.135), (-4.858, 1.349), (-5.084, 1.499), (-5.265, 1.628),
+    (-5.544, 1.842), (-5.681, 1.956), (-6.022, 2.259), (-6.043, 2.289), (-6.066, 2.357), (-6.068, 2.394)],
+    link=[(-2.562, -.391), (-2.575, -.287), (-2.593, -.228), (-2.629, -.177), (-2.69, -.133), (-2.721, -.084), (-2.776, -.059),
+          (-2.896, -.064), (-2.945, -.049), (-4.46, -.128), (-4.842, -.14), (-4.867, -.149), (-4.883, -.168), (-4.945, -.173),
+          (-4.973, -.199), (-4.978, -.226), (-4.971, -.394), (-5.279, -.394), (-5.294, -.019), (-5.281, .369), (-5.24, .756),
+          (-5.167, 1.156), (-6.094, 1.156), (-6.094, 1.644), (-5.295, 1.644), (-5.087, 1.494), (-4.861, 1.344), (-4.505, 1.129),
+          (-4.165, .948), (-3.915, .827), (-3.545, .667), (-3.237, .551), (-2.938, .453), (-2.406, .447), (-2.406, -.394)])
+# v3c (kit-10 fold fix, try 2; v3 beam, clicks, pin, tines, rod and arm unchanged, bar = the v3b link): v3b's y-union relief
+# also thinned the v3 head-arc wall at 150-165 deg to 0.17-0.30 in every layer; the slicer printed it as one bead 0.06 inside
+# the arc (deposited R1.45 vs v3 1.51), so the ring met it (head pair 0.094, G3 early stops, level seat moved). The frozen
+# strip's bottom rises with y (w 0.636 at y 5.45 -> 1.851 at 8.55; per-y sections of the whole fold sweep), so v3c applies
+# the relief per 0.1-y slab: the v3b relief shifted up by wb(y0)-0.636, which contains K(y0) and K(y0+0.1) grown 0.17
+# (checked, 0 area outside). Where the remaining wall next to the arc is thinner than thin_min (opening, only within r 2.05,
+# u <= -0.9, w >= 0.25) it is removed: a clean window instead of a protruding single bead. The full v3 arc stays in every
+# layer whose wall is >= thin_min; elsewhere the head is the v3 head.
+BR_V["v3c"] = dict(BR_V["v3b"], thin_min=.45, relief_wb=[
+    (5.45, .636), (5.55, .663), (5.65, .691), (5.75, .719), (5.85, .749), (5.95, .779), (6.05, .809), (6.15, .84), (6.25, .872),
+    (6.35, .905), (6.45, .938), (6.55, .973), (6.65, 1.007), (6.75, 1.043), (6.85, 1.08), (6.95, 1.117), (7.05, 1.156),
+    (7.15, 1.195), (7.25, 1.235), (7.35, 1.276), (7.45, 1.318), (7.55, 1.361), (7.65, 1.405), (7.75, 1.449), (7.85, 1.496),
+    (7.95, 1.543), (8.05, 1.591), (8.15, 1.641), (8.25, 1.691), (8.35, 1.743), (8.45, 1.797), (8.55, 1.851)])
+
+
+def br_head_y(p, head):
+    """v3c: the head per 0.1-y slab, cut by the body relief shifted to that slab's strip bottom; any wall next to the
+    arc left thinner than thin_min is opened to a window. Returns [(y0, y1, head polygon)]."""
+    rel, w0 = sh.Polygon(p["body_relief"]), p["relief_wb"][0][1]
+    win = disc(2.05).intersection(sh.box(-9., .25, -.9, 9.))
+    r = p["thin_min"]/2
+    out = []
+    for (y0, wb), (y1, _) in zip(p["relief_wb"][:-1], p["relief_wb"][1:]):
+        h = head.difference(sa.translate(rel, 0., wb-w0)).buffer(0)
+        thin = h.difference(h.buffer(-r, quad_segs=32).buffer(r, quad_segs=32)).intersection(win)
+        h = h.difference(thin.buffer(.002)).buffer(0)
+        h = union_poly([g for g in getattr(h, "geoms", [h]) if g.area > .01])
+        out.append((y0, y1, h))
+    return out
+
+
+def n3_uv(m, y):
+    """Section of a 3D part at aircraft y in the (u, w) frame."""
+    s = xz(m, y)
+    return sa.translate(s, -100., -4.60)
+
+
+def pol(r, b):
+    """Point at radius r, beam/leg angle b (deg, measured downward from -u)."""
+    b = np.deg2rad(b)
+    return (-r*np.cos(b), -r*np.sin(b))
+
+
+def disc(r, c=(0., 0.)):
+    return sh.Point(*c).buffer(r, 64)
+
+
+def arc_band(r0, r1, b0, b1, n=120):
+    b = np.linspace(b0, b1, n)
+    return sh.Polygon([pol(r1, x) for x in b] + [pol(r0, x) for x in b[::-1]]).buffer(0)
+
+
+def ridge(p, b_stop, sgn, key="ridge"):
+    """Click ridge on the cam: radial height H(s) above cam_r, s = offset (deg) from the stop toward the other stop."""
+    if p.get(key+"_post"):
+        # v2: printable round-topped post (crest radius rho >= the outer-wall bead half-width), centre s_c deg
+        # from the stop, crest at cam_r + h; flanks tangent to the crest down to the cam
+        s_c, h, rho = p[key+"_post"]
+        C = pol(p["cam_r"]+h-rho, b_stop+sgn*s_c)
+        w = np.rad2deg(1.5*rho/p["cam_r"])
+        return sh.MultiPolygon([disc(rho, C), sh.Polygon([pol(p["cam_r"]-.4, b_stop+sgn*(s_c-w)), pol(p["cam_r"]-.4, b_stop+sgn*(s_c+w)),
+                                                            pol(p["cam_r"]-.4, b_stop+sgn*s_c)])]).convex_hull
+    s, h = np.array(p.get(key, p["ridge"])).T
+    f = np.linspace(s[0], s[-1], 200)
+    H = np.interp(f, s, h)
+    pts = [pol(p["cam_r"]+x, b_stop+sgn*a) for a, x in zip(f, H)]
+    pts += [pol(p["cam_r"]-.4, b_stop+sgn*f[-1]), pol(p["cam_r"]-.4, b_stop+sgn*f[0])]
+    return sh.Polygon(pts).buffer(0)
+
+
+def br_beam2d(p, lips=2, ridges=("L", "T")):
+    c = stations("B")[0]
+    wj = 1.925-4.60
+    box_ = sh.box(-4.60, -1.65, 7.45, -.65)
+    if p.get("trim"):   # v2: nothing but the ridges beyond the cam radius at the nose
+        box_ = box_.intersection(disc(p["cam_r"]).union(sh.box(-2.95, -9, 9, 9)))
+    jr = [disc(1.35, (x-100., wj)).difference(disc(.75, (x-100., wj))).difference(sh.box(x-100.5, wj-2, x-99.5, wj)) for x, _, _ in c]
+    cam = sh.Polygon([pol(p["cam_r"], b) for b in np.linspace(*p["cam"], 80)] + [pol(2.0, p["cam"][1]), pol(2.0, p["cam"][0])])
+    cam = cam.intersection(sh.box(-9, -9, -2.95, 9))
+    parts = [box_, disc(p["ring_r"]), cam] + jr
+    rp = []
+    if "T" in ridges:
+        rp.append(ridge(p, p["tooth_deg"]-p["to_deg"], +1, "ridge_T"))
+    if "L" in ridges:
+        rp.append(ridge(p, p["tooth_deg"], -1))
+    if rp and p.get("ridge_open"):
+        # as printed: the outer-wall bead cannot follow a crest sharper than its half-width (v2 deposits), so
+        # the ridges are modelled (and exported) as the morphological opening of cam + ridges by ridge_open
+        q, rho = disc(p["cam_r"]), p["ridge_open"]
+        rp = [union_poly([q, x]).buffer(-rho, quad_segs=32).buffer(rho, quad_segs=32).intersection(x.buffer(.02)) for x in rp]
+    parts += rp
+    m = union_poly(parts).difference(disc(p["bore_r"])).difference(sh.box(-p["mouth"]/2, 0., p["mouth"]/2, 3.))
+    if lips < 2:     # control: one jaw tip (lip) removed down to the bore centre line
+        m = m.difference(sh.box(0., 0., 3., 3.).intersection(disc(p["ring_r"]+.01)))
+    return m.buffer(0)
+
+
+def br_head2d(p):
+    """Leg head in the beam plane: level seat flat (w -0.65), clearance arc, take-off stop flat
+    (= the beam's aft box top turned to to_deg), forward bar, curved flexure arm and rounded tooth."""
+    rot = lambda q, d: sa.rotate(sh.Point(q), d, origin=(0, 0)).coords[0]
+    u0 = -np.sqrt(p["head_r"]**2-.65**2)
+    wf = -.65+(p["rod"]["relief"] if p.get("rod") else 0.)   # v2: take-off flat relieved, the rod is the stop
+    s0, s1 = rot((p["stop"][0], wf), p["to_deg"]), rot((p["stop"][1], wf), p["to_deg"])
+    a0, a1 = np.arctan2(-.65, u0), np.arctan2(s0[1], s0[0])
+    tt = np.linspace(a0, a1+2*np.pi*(a1 < a0)-2*np.pi, 80 if not p.get("head_relief") else 240)
+    rr = np.full(len(tt), p["head_r"])
+    if p.get("head_relief"):      # v4: inner arc radius ramps head_r -> r1 from d0 to d1 deg (decreasing angle), r1 beyond
+        d0, d1, r1 = p["head_relief"]
+        rr = p["head_r"]+(r1-p["head_r"])*np.clip((d0-np.degrees(tt) % 360.)/(d0-d1), 0., 1.)
+    arc = [(r_*np.cos(t), r_*np.sin(t)) for t, r_ in zip(tt, rr)]
+    head = sh.Polygon([(p["seat"][0], -.65)] + arc + [s0, s1, (s1[0], .45), (.95, 2.15), (-.95, 2.15), (p["seat"][0], 1.65)]).buffer(0)
+    bar = sh.box(-p["arm"][1]-.05, 1.15, p["seat"][0]+.2, 1.65)
+    head_y = None
+    if p.get("body_relief"):      # v3b: head clear of the swept frozen body strip; bar rerouted under it
+        bar = sh.Polygon(p["link"]).difference(sh.Polygon(p["body_relief"])).buffer(0)
+        if p.get("relief_wb"):    # v3c: the relief follows the strip per 0.1-y slab (br_head_y); 2D head = union over band A
+            head_y = br_head_y(p, head)
+            head = union_poly([h for a, b, h in head_y if b > p["y_ring"][0] and a < p["y_ring"][1]])
+        else:
+            head = head.difference(sh.Polygon(p["body_relief"])).buffer(0)
+    arm = arc_band(p["arm"][0], p["arm"][1], p["arm_deg"][0], p["arm_deg"][1])
+    tc = pol(p["tip_min"]+p["tip_r"], p["tooth_deg"])
+    hw = p.get("tooth_hw", 2.2)
+    tooth = sh.MultiPolygon([disc(p["tip_r"], tc), arc_band(p["arm"][0]-.02, p["arm"][0]+.05, p["tooth_deg"]-hw, p["tooth_deg"]+hw)]).convex_hull
+    H = dict(head=head, bar=bar, arm=arm, tooth=tooth, flats=sh.MultiLineString([[(p["seat"][0], -.65), (u0, -.65)], [s0, s1]]))
+    if head_y:
+        H["head_y"] = head_y
+    if p.get("rod"):
+        r = p["rod"]
+        poly = sh.Polygon([(r["u0"], r["under"]), (r["u1"], r["under"]), (r["pad"][0], -.65), (r["pad"][1], -.65),
+                           (r["pad"][1], r["top"]), (r["u0"], r["top"])])
+        rt = p["to_deg"]+r.get("trim", 0.)      # trim: the rod set so the literal play envelope is centred on T
+        H["rod"] = sa.rotate(poly, rt, origin=(0, 0))
+        H["pad"] = sa.rotate(sh.LineString([(r["pad"][0], -.65), (7.45, -.65)]), rt, origin=(0, 0))
+        H["flats"] = sh.MultiLineString([[(p["seat"][0], -.65), (u0, -.65)], list(H["pad"].coords)])
+    return H
+
+
+def n3_slab(poly, y0, y1):
+    return slab(poly, -y1, -y0, (100., 0., 4.60), N3_E)
+
+
+def br_parts(p, leg_src):
+    """3D beam and leg (aircraft frame, beam level)."""
+    beam2 = br_beam2d(p)
+    beam = n3_slab(beam2, *p["y_box"]) - n3_slab(disc(p["notch"]), p["y_ring"][1], p["y_box"][1]+.1)
+    H = br_head2d(p)
+    yl, ys = p["y_leg"], p["y_slot"]
+    neck = sh.box(-.65, 0., .65, 2.0)
+    if "head_y" in H:   # v3c: head per 0.1-y slab (relief follows the rising body strip)
+        hs = [n3_slab(union_poly([h, H["bar"]]), max(a, yl[0]), min(b, yl[1])) for a, b, h in H["head_y"] if min(b, yl[1]) > max(a, yl[0])+1e-6]
+    else:
+        hs = [n3_slab(union_poly([H["head"], H["bar"]]), *yl)]
+    parts = hs + [
+             n3_slab(union_poly([H["arm"], H["tooth"]]).union(H["bar"]), ys[0], yl[1]),
+             n3_slab(union_poly([disc(1.30), neck]), ys[1], yl[1]),                                  # bed-side tine
+             n3_slab(union_poly([disc(max(p["head_r"], p.get("head_relief", (0, 0, 0))[2])+.05).intersection(sh.box(-9, -.30, 9, 9)), neck]),
+                     yl[0], ys[0]),   # top tine (v4: overlaps the relieved head arc by the same 0.05)
+             n3_slab(disc(p["pin_r"]), *yl)]
+    if "rod" in H:
+        parts.append(n3_slab(H["rod"], *p["y_rod"]))
+    old = array_mesh(leg_src)
+    cut = old - box((92., 1., -2.), (110., 10., p["cut_z"]))
+    leg = clean(union([cut] + parts))
+    return dict(beam=clean(beam), leg=leg, beam2=beam2, head2=H)
+
+
+def n3_rotors():
+    from c3_gear_pose import rotors as prot
+    w = prot(R)
+    c = stations("B")[0]
+    return {k: w[k].translate(xyz) for k, xyz in zip(("BR1", "BR2", "BR3"), c)}
+
+
+def n3_mass(beam, rot):
+    from c3_gear_pose import centroid
+    vs = [centroid(m) for m in [beam] + list(rot.values())]
+    v = sum(a for a, _ in vs)
+    cg = sum(a*np.asarray(c) for a, c in vs)/v
+    return dict(volume_mm3=float(v), mass_g=float(v*1.24e-3), weight_N=float(v*1.24e-6*9.81), cg=cg.tolist(),
+                cg_uw=[float(cg[0]-100), float(cg[2]-4.60)])
+
+
+def interference(beam2, tooth, phi, base=0.):
+    """Radial outward shift (mm) of the tooth needed to clear the beam turned by phi (deg)."""
+    b = sa.rotate(beam2, phi, origin=(0, 0))
+    c = np.asarray(tooth.centroid.coords[0]); d = c/np.linalg.norm(c)
+    loc = b.intersection(tooth.buffer(.6))
+    if loc.intersection(tooth).area < 1e-9:
+        return 0.
+    lo, hi = 0., .6
+    for _ in range(30):
+        m = (lo+hi)/2
+        if loc.intersection(sa.translate(tooth, *(m*d))).area < 1e-9:
+            hi = m
+        else:
+            lo = m
+    return hi
+
+
+def click_curve(beam2, tooth, k, phis):
+    I = np.array([interference(beam2, tooth, f) for f in phis])
+    dI = np.gradient(I, np.deg2rad(phis))
+    return I, -k*I*dI          # torque on the beam, N.mm, + = toward larger phi
+
+
+def grav_moment(mass, g_air, phi):
+    """Gravity moment on the beam about the pitch axis (N.mm, + = toward larger phi)."""
+    u, w = mass["cg_uw"]
+    t = np.deg2rad(phi)
+    uu, ww = u*np.cos(t)-w*np.sin(t), u*np.sin(t)+w*np.cos(t)
+    F = mass["weight_N"]*np.asarray(g_air)
+    return uu*F[2]-ww*F[0]
+
+
+def settle(phis, tdet, mass, g_air, start, stops, det=True, steps=20000):
+    """Quasi-static overdamped walk: follow the net moment to rest or a hard stop."""
+    f = float(start)
+    for _ in range(steps):
+        t = (np.interp(f, phis, tdet) if det else 0.)+grav_moment(mass, g_air, f)
+        if abs(t) < 1e-7:
+            break
+        nf = min(max(f+np.sign(t)*.002, stops[0]), stops[1])
+        if nf == f:
+            break
+        f = nf
+    return f
+
+
+N3_LEG_SRC = R/"sg01-main/run10/parts/leg-BR.npz"
+N3_STAND = R/"roof-stand-05"
+
+
+def g_stand():
+    D = np.asarray(read(N3_STAND/"stand.json")["display"])[:3, :3]
+    return D.T @ np.array([0., 0., -1.])
+
+
+def arm_k(p, t=None, b=None):
+    """Cantilever rate of the curved flexure arm at the tooth (E 3.5 GPa)."""
+    rm = sum(p["arm"])/2
+    t = t or (p["arm"][1]-p["arm"][0])
+    b = b or (p["y_leg"][1]-p["y_slot"][0])
+    root = -np.rad2deg(np.arcsin(1.15/rm))
+    L = rm*np.deg2rad(p["tooth_deg"]-root)
+    I = b*t**3/12
+    return dict(k_N_per_mm=3*E_PLA*I/L**3, L=L, t=t, b=b, strain_at_0p10=1.5*t*.10/L**2)
+
+
+def click_report(p, beam2, tooth, k, mass, tag, out, g=None):
+    """Interference and moment curves, both stops: rest interference, crest, zero band, capture windows,
+    retention ratio (A1-1 / A1-4) and the settle tests (A1-1 / A2)."""
+    g = g_stand() if g is None else g
+    T = p["to_deg"]
+    phis = np.round(np.arange(-1.0, T+1.0001, .02), 4)
+    I, tq = click_curve(beam2, tooth, k, phis)
+    tg = np.array([grav_moment(mass, g, f) for f in phis])
+    at = lambda f: float(np.interp(f, phis, I))
+    # interference must be 0 for every angle > 3 deg from either stop (inside the travel)
+    far = (phis > 3.0) & (phis < T-3.0)
+    zero_far = float(I[far].max()) if far.any() else 0.
+    res = dict(phis=[float(phis[0]), float(phis[-1]), .02], k=k)
+    for name, stop, sgn in (("level", 0., -1), ("takeoff", T, +1)):
+        side = (phis >= min(stop, stop-sgn*3.0)) & (phis <= max(stop, stop-sgn*3.0))
+        Iside = I[side]; fs = phis[side]
+        icrest = int(np.argmax(Iside))
+        crest_off = float(abs(fs[icrest]-stop))
+        # moment toward the stop: sgn*tq ; gravity toward the stop: sgn*tg
+        net = sgn*(tq+tg)
+        win = 0.
+        for f in np.arange(0., 3.0, .02):
+            if np.interp(stop-sgn*f, phis, net) > 0 or f == 0.:
+                win = f
+            else:
+                break
+        rel = float(np.max(np.abs(tq[side][:icrest+1] if sgn < 0 else tq[side][icrest:]))) if len(Iside) else 0.
+        rel = float(np.max(np.abs(tq[(phis >= min(stop, fs[icrest])) & (phis <= max(stop, fs[icrest]))])))
+        grav_with = bool(sgn*grav_moment(mass, g, stop-sgn*1.0) > 0)
+        res[name] = dict(stop_deg=stop, rest_interference_mm=at(stop), crest_mm=float(Iside.max()), crest_offset_deg=crest_off,
+                         capture_window_deg=round(win, 3), release_torque_Nmm=rel, gravity_at_stop_Nmm=float(tg[np.argmin(abs(phis-stop))]),
+                         gravity_class="with" if grav_with else "against",
+                         zero_beyond_deg=float(max([abs(f-stop) for f, i in zip(phis, I) if i > 1e-4 and abs(f-stop) <= 6.] or [0.])))
+    res["max_interference_far_from_stops_mm"] = zero_far
+    res["max_gravity_moment_Nmm"] = mass["weight_N"]*float(np.hypot(*mass["cg_uw"]))
+    for name in ("level", "takeoff"):
+        r = res[name]
+        r["retention_ratio"] = r["release_torque_Nmm"]/res["max_gravity_moment_Nmm"]
+    # settle tests
+    st = {}
+    for name, stop, sgn in (("level", 0., -1), ("takeoff", T, +1)):
+        r = res[name]
+        if r["gravity_class"] == "with":
+            starts = dict(test=stop-sgn*3.5)
+            ctl = dict(start=stop-sgn*3.5)
+        else:
+            starts = dict(test=stop-sgn*max(r["capture_window_deg"]-.1, 0.))
+            ctl = dict(start=stop-sgn*(r["capture_window_deg"]+.5))
+        e = settle(phis, tq, mass, g, starts["test"], (0., T))
+        nd = settle(phis, tq, mass, g, starts["test"], (0., T), det=False)
+        out_ = settle(phis, tq, mass, g, ctl["start"], (0., T))
+        st[name] = dict(class_=r["gravity_class"], start=starts["test"], end=e, ok=abs(e-stop) <= .5,
+                        NEG_detent_deleted_end=nd, neg_detent_fails=abs(nd-stop) > .5,
+                        NEG_outside_start=ctl["start"], NEG_outside_end=out_, neg_outside_fails=abs(out_-stop) > .5 if r["gravity_class"] == "against" else None)
+    res["settle"] = st
+    write(out/f"clicks-{tag}.json", res)
+    np.savez(out/f"clicks-{tag}.npz", phis=phis, I=I, tq=tq, tg=tg)
+    return res
+
+
+def clearance_report(p, beam2, H, phis=None, contact=None):
+    """Beam vs leg head over the travel: overlap area, clearance of non-contact features."""
+    phis = np.arange(0., p["to_deg"]+.001, .25) if phis is None else phis
+    flats = H["flats"].buffer(.30)
+    nonc = union_poly([H["head"].difference(flats), H["bar"], H["arm"]])
+    worst = dict(overlap_mm2=0., nonc_gap=9., at=None)
+    for f in phis:
+        b = sa.rotate(beam2, f, origin=(0, 0))
+        ov = b.intersection(union_poly([H["head"], H["bar"], H["arm"]])).area
+        g = b.distance(nonc)
+        worst["overlap_mm2"] = max(worst["overlap_mm2"], ov)
+        if g < worst["nonc_gap"]:
+            worst["nonc_gap"], worst["at"] = g, float(f)
+    # tooth vs cam base between the clicks (no binding away from the clicks): > 3 deg from either stop
+    mid = [f for f in phis if 3.0 < f < p["to_deg"]-3.0]
+    worst["tooth_gap_between_clicks"] = min(sa.rotate(beam2, f, origin=(0, 0)).distance(H["tooth"]) for f in mid) if mid else None
+    return worst
+
+
+def stop_angles(beam2, head, pin_r, bore_r, play_steps=16):
+    """Angle at which the turning beam first touches the head flats, the bore centre anywhere on the
+    radial-play circle (G3 at worst play). Returns (min, max) of the level and take-off stop angles."""
+    c = max(bore_r-pin_r, 0.)
+    offs = [(0., 0.)]+[(c*np.cos(t), c*np.sin(t)) for t in np.linspace(0, 2*np.pi, play_steps, endpoint=False)]
+    res = {}
+    for name, f0, f1 in (("level", 3., -3.), ("takeoff", 10., 17.)):
+        vals = []
+        for o in offs:
+            lo, hi = f0, f1
+            hit = lambda f: sa.translate(sa.rotate(beam2, f, origin=(0, 0)), *o).intersection(head).area > 1e-6
+            if hit(f0):
+                vals.append(np.nan); continue
+            if not hit(f1):
+                vals.append(np.nan); continue
+            for _ in range(30):
+                m = (lo+hi)/2
+                if hit(m):
+                    hi = m
+                else:
+                    lo = m
+            vals.append(lo)
+        res[name] = dict(min=float(np.nanmin(vals)), max=float(np.nanmax(vals)), play_mm=c)
+    return res
+
+
+def n3_br_parts(out, v):
+    p = BR_V[v]
+    out.mkdir(parents=True, exist_ok=True)
+    (out/"parts").mkdir(exist_ok=True)
+    P = br_parts(p, N3_LEG_SRC)
+    rows = dict(variant=v, params=p, pitch_axis=dict(point=N3_O.tolist(), direction=N3_DIR.tolist(), shift_mm=[0., 0.]),
+                fold_axis=dict(point=[100., 7.2377, 13.0], direction=[0.1571, 0.9817, 0.1080], note="frozen (A1-1)"))
+    for k in ("beam", "leg"):
+        m = P[k]
+        save_mesh(out/"parts"/f"{k}-BR.npz", m)
+        _stl(out/"parts"/f"{k}-BR.stl", m)
+        rows[k] = dict(volume_mm3=m.volume(), bodies=len(m.decompose()), genus=m.genus(), bounds=np.asarray(m.bounding_box()).round(3).tolist())
+        reload_gate(out, out/"parts"/f"{k}-BR.npz", k)
+    rows["published_leg_volume_mm3"] = array_mesh(N3_LEG_SRC).volume()
+    rot = n3_rotors()
+    rows["moving"] = n3_mass(P["beam"], rot)
+    rows["k"] = arm_k(p)
+    log(out, "N3 BR %s parts: beam %.2f mm3 %d body, leg %.2f mm3 %d body (published leg %.2f); moving %.2f mm3 %.4f g CG u %.3f w %.3f" % (
+        v, rows["beam"]["volume_mm3"], rows["beam"]["bodies"], rows["leg"]["volume_mm3"], rows["leg"]["bodies"], rows["published_leg_volume_mm3"],
+        rows["moving"]["volume_mm3"], rows["moving"]["mass_g"], *rows["moving"]["cg_uw"]))
+    write(out/"parts.json", rows)
+    return P, rows
+
+
+def n3_br_cad(out, v):
+    """Parts plus the CAD-level 2D gates (the binding ones rerun on the deposited layers)."""
+    P, rows = n3_br_parts(out, v)
+    p = BR_V[v]
+    H = P["head2"]
+    beam2 = P["beam2"]
+    k = rows["k"]["k_N_per_mm"]
+    cl = clearance_report(p, beam2, H)
+    ck = click_report(p, beam2, H["tooth"], k, rows["moving"], "cad", out)
+    sa_ = stop_angles(beam2, H["head"], p["pin_r"], p["bore_r"])
+    rows.update(cad_clearance=cl, cad_stops=sa_)
+    write(out/"cad-2d.json", dict(clearance=cl, stops=sa_, clicks={k_: v_ for k_, v_ in ck.items() if k_ != "phis"}))
+    log(out, "CAD 2D: overlap %.2e mm2, non-contact gap %.3f @%s, tooth-cam gap between clicks %.3f; stops level %.3f..%.3f, TO %.3f..%.3f (play %.2f)" % (
+        cl["overlap_mm2"], cl["nonc_gap"], cl["at"], cl["tooth_gap_between_clicks"], sa_["level"]["min"], sa_["level"]["max"],
+        sa_["takeoff"]["min"], sa_["takeoff"]["max"], sa_["level"]["play_mm"]))
+    for n in ("level", "takeoff"):
+        r = ck[n]
+        log(out, "CAD click %s: rest I %.3f, crest %.3f at %.2f deg, nonzero to %.2f deg, window %.2f deg, release %.3f Nmm, gravity %.2e Nmm (%s), ratio %.0f; settle %s" % (
+            n, r["rest_interference_mm"], r["crest_mm"], r["crest_offset_deg"], r["zero_beyond_deg"], r["capture_window_deg"], r["release_torque_Nmm"],
+            r["gravity_at_stop_Nmm"], r["gravity_class"], r["retention_ratio"], ck["settle"][n]))
+    lay = [(sa.translate(H["head"].union(H["bar"]).union(H["arm"]).union(H["tooth"]), 100, 4.6), (220, 60, 60)),
+           (sa.translate(beam2, 100, 4.6), (90, 120, 230)),
+           (sa.translate(sa.rotate(beam2, p["to_deg"], origin=(0, 0)), 100, 4.6), (240, 170, 60)),
+           (sa.translate(disc(p["pin_r"]), 100, 4.6), (60, 60, 60))]
+    draw(out/"br-profile.png", lay, (93.5, -.5), (108.5, 7.5), px=80, title=f"BR {v}: leg head red, beam level blue / take-off orange")
+    draw(out/"br-clicks.png", lay, (94.0, 1.5), (97.0, 5.5), px=300, title=f"BR {v} clicks")
+    return P, rows
+
+
+# ---------------------------------------------------------------- N3 BR v2: play-aware 2D gates (A3)
+# The beam is free inside its journal play: the tooth pushes it until the bore meets the pin (or the seat / rod /
+# tine stops it), so the click works on the effective interference I_eff(phi) = min over admissible shifts d.
+DETENT_PAIR = dict(pair=["leg tooth (flexure arm tip)", "beam click ridges L (level) and T (take-off)"],
+                   note="predeclared detent-contact pair (A3): exempt from the 0.15 no-binding gap; every other pair is gated",
+                   stop_pairs=dict(level=["leg head seat flat (u -2.60..-1.41, w -0.65)", "beam box top"],
+                                   takeoff=["leg stop-rod pad (lever 7.0-7.45)", "beam aft box top"],
+                                   rule="angular datums: contact at their own stop; gated as a gap that opens monotonically "
+                                        "from that stop and is >= 0.15 from 6.5 deg on (the seat sits at r 1.41-2.60, so "
+                                        "r sin(3 deg) <= 0.136 < 0.15 is geometric); vs every other feature >= 0.15 from 3 deg"))
+
+
+def n3_obstacles(p, H):
+    """Leg features the beam may not enter (the tooth is the spring contact): zone A = ring y range,
+    zone B = notch y range (adds the bed-side tine)."""
+    A = union_poly([H["head"], H["bar"], H["arm"], disc(p["pin_r"])] + ([H["rod"]] if "rod" in H else []))
+    return A, A.union(union_poly([disc(1.30), sh.box(-.65, 0., .65, 2.0)]))
+
+
+def pose2(g, phi, d=(0., 0.)):
+    return sa.translate(sa.rotate(g, phi, origin=(0, 0)), *d)
+
+
+class Play2D:
+    """Beam (zones A/B) vs the leg in the profile plane, with the journal play as a free 2D shift."""
+    def __init__(self, p, beam2, H, rmax=.36, ray=10.):
+        win = sh.box(-6.5, -2.4, 8.2, 3.)
+        self.bA = beam2.intersection(win).simplify(.002)
+        self.bB = beam2.difference(disc(p["notch"])).intersection(win).simplify(.002)
+        self.oA, self.oB = n3_obstacles(p, H)
+        # touching is allowed: test against obstacles eroded by 1.5 um (prepared for speed)
+        self.eA, self.eB = self.oA.buffer(-.0015), self.oB.buffer(-.0015)
+        sh.prepare(self.eA); sh.prepare(self.eB)
+        self.tooth = H["tooth"]
+        c = np.asarray(self.tooth.centroid.coords[0]); self.td = c/np.linalg.norm(c)
+        self.rmax, self.th = rmax, np.deg2rad(np.arange(0., 360., ray))
+
+    def ok(self, phi, d, tol=2e-6):
+        return not (self.eA.intersects(pose2(self.bA, phi, d)) or self.eB.intersects(pose2(self.bB, phi, d)))
+
+    def reach(self, phi, t, step=.02):
+        """Largest admissible shift along direction t (contiguous from 0); None if d=0 itself is blocked."""
+        u = np.array([np.cos(t), np.sin(t)])
+        if not self.ok(phi, (0., 0.)):
+            return None
+        lo, hi = 0., self.rmax
+        if self.ok(phi, hi*u):
+            return hi
+        for _ in range(9):
+            m = (lo+hi)/2
+            lo, hi = (m, hi) if self.ok(phi, m*u) else (lo, m)
+        return lo
+
+    def interference(self, phi, d):
+        b = pose2(self.bA, phi, d)
+        loc = b.intersection(self.tooth.buffer(.7))
+        if loc.intersection(self.tooth).area < 1e-9:
+            return 0.
+        lo, hi = 0., .8
+        for _ in range(24):
+            m = (lo+hi)/2
+            lo, hi = (lo, m) if loc.intersection(sa.translate(self.tooth, *(m*self.td))).area < 1e-9 else (m, hi)
+        return hi
+
+    def eff(self, phi):
+        """(I_eff, d*) over the admissible play set; (nan, None) if no admissible pose at this angle."""
+        best = (np.inf, None)
+        if self.ok(phi, (0., 0.)):
+            best = (self.interference(phi, (0., 0.)), (0., 0.))
+            for t in self.th:
+                r = self.reach(phi, t)
+                d = (r*np.cos(t), r*np.sin(t))
+                i = self.interference(phi, d)
+                if i < best[0]:
+                    best = (i, d)
+            return best
+        # beyond the concentric stop: some shift may still admit the angle
+        for t in self.th:
+            for r in np.arange(.02, self.rmax+1e-9, .02):
+                d = (r*np.cos(t), r*np.sin(t))
+                if self.ok(phi, d):
+                    i = self.interference(phi, d)
+                    if i < best[0]:
+                        best = (i, d)
+        return (np.nan, None) if best[1] is None else best
+
+    def stop(self, d, lo, hi, n=26):
+        """Angle where the beam shifted by d first meets the leg, turning from lo (free) toward hi (blocked)."""
+        if not self.ok(lo, d) or self.ok(hi, d):
+            return np.nan
+        for _ in range(n):
+            m = (lo+hi)/2
+            lo, hi = (m, hi) if self.ok(m, d) else (lo, m)
+        return lo
+
+    def pin_reach(self, phi, t):
+        """Bore-on-pin (or tine) shift along t at angle phi, ignoring the head, seat and rod."""
+        u = np.array([np.cos(t), np.sin(t)])
+        pin = disc(BR_V_cur["pin_r"]); tine = union_poly([disc(1.30), sh.box(-.65, 0., .65, 2.0)])
+        okp = lambda r: pose2(self.bA, phi, r*u).intersection(pin).area < 2e-6 and pose2(self.bB, phi, r*u).intersection(tine).area < 2e-6
+        lo, hi = 0., self.rmax
+        if okp(hi):
+            return hi
+        for _ in range(12):
+            m = (lo+hi)/2
+            lo, hi = (m, hi) if okp(m) else (lo, m)
+        return lo
+
+
+BR_V_cur = {}
+
+
+def jsafe(o):
+    """JSON-safe copy: nan/inf -> None (the writer rejects them)."""
+    if isinstance(o, dict):
+        return {str(k): jsafe(v) for k, v in o.items()}
+    if isinstance(o, (list, tuple)):
+        return [jsafe(v) for v in o]
+    if isinstance(o, (np.floating, float)):
+        return None if not np.isfinite(o) else float(o)
+    if isinstance(o, np.integer):
+        return int(o)
+    if isinstance(o, np.bool_):
+        return bool(o)
+    if isinstance(o, np.ndarray):
+        return jsafe(o.tolist())
+    return o
+
+
+class Quasi:
+    """Quasi-static beam: E(phi, d) = 1/2 k I(phi, d)^2 + gravity potential; the journal shift d is free inside
+    the play and settles to the local minimum of E (contacts do no work), so the moment at an imposed angle is
+    -dE/dphi along the tracked path. Settling is a joint (phi, d) descent from a start state."""
+    def __init__(self, PL, k, mass, g, rlev=5.0):
+        self.PL, self.k, self.m, self.rl = PL, k, mass, rlev
+        self.gw = mass["weight_N"]*np.array([g[0], g[2]])
+        self.cg = np.asarray(mass["cg_uw"], float)
+        self.dirs2 = [np.array([np.cos(t), np.sin(t)]) for t in np.deg2rad(np.arange(0, 360, 45))]
+        self.dirs3 = [np.array(v, float) for v in np.stack(np.meshgrid([-1, 0, 1], [-1, 0, 1], [-1, 0, 1]), -1).reshape(-1, 3) if any(v)]
+
+    def U(self, phi, d):
+        t = np.deg2rad(phi)
+        u, w = self.cg
+        pos = np.array([u*np.cos(t)-w*np.sin(t), u*np.sin(t)+w*np.cos(t)])+np.asarray(d)
+        return -float(self.gw @ pos)
+
+    def E(self, phi, d, k=None):
+        k = self.k if k is None else k
+        if not self.PL.ok(phi, d):
+            return np.inf
+        I = self.PL.interference(phi, d) if k > 0 else 0.
+        return .5*k*I*I+self.U(phi, d)
+
+    def project(self, phi, d, k=None):
+        if self.PL.ok(phi, d):
+            return np.asarray(d, float)
+        best = (np.inf, None)
+        for r in (.005, .01, .02, .04, .07, .10):
+            for t in np.deg2rad(np.arange(0, 360, 22.5)):
+                q = np.asarray(d)+r*np.array([np.cos(t), np.sin(t)])
+                if np.hypot(*q) <= self.PL.rmax:
+                    e = self.E(phi, q, k)
+                    if e < best[0]:
+                        best = (e, q)
+            if best[1] is not None:
+                return best[1]
+        return None
+
+    def descend_d(self, phi, d, k=None, steps=(.02, .01, .005, .0025)):
+        d = self.project(phi, d, k)
+        if d is None:
+            return None, np.inf
+        e = self.E(phi, d, k)
+        for st in steps:
+            for _ in range(60):
+                cand = [(self.E(phi, d+st*v, k), d+st*v) for v in self.dirs2 if np.hypot(*(d+st*v)) <= self.PL.rmax]
+                ce, cd = min(cand, key=lambda c: c[0])
+                if ce < e-1e-12:
+                    e, d = ce, cd
+                else:
+                    break
+        return d, e
+
+    def track(self, phis, d0, k=None):
+        """Imposed angles in order; d follows its local minimum. Stops at the first inadmissible angle."""
+        k = self.k if k is None else k
+        d = np.asarray(d0, float)
+        rows = []
+        for f in phis:
+            d, e = self.descend_d(f, d, k)
+            if d is None:
+                break
+            I = self.PL.interference(f, d) if k > 0 else 0.
+            rows.append((float(f), float(I), float(e), float(d[0]), float(d[1])))
+        return np.array(rows)
+
+    def settle(self, phi, d, k=None, steps=(.10, .05, .02, .01), it=1500):
+        """Quasi-static settle: descend E over phi, the journal shift d relaxing to its local minimum at every
+        candidate angle (translation is stiff and fast; rotation is the slow mode)."""
+        k = self.k if k is None else k
+        d, e = self.descend_d(phi, d, k)
+        if d is None:
+            return float(phi), None, 0
+        f, n = float(phi), 0
+        for st in steps:
+            while n < it:
+                n += 1
+                cand = []
+                for sg in (-1., 1.):
+                    dd, ee = self.descend_d(f+sg*st, d, k)
+                    if dd is not None:
+                        cand.append((ee, f+sg*st, dd))
+                if not cand:
+                    break
+                ce, cf, cd = min(cand, key=lambda c: c[0])
+                if ce < e-1e-13:
+                    e, f, d = ce, cf, cd
+                else:
+                    break
+        return f, [float(d[0]), float(d[1])], n
+
+
+def click_track(Q, stop, sgn, span=4.0, dphi=.05):
+    """Outbound (release) and inbound (capture) tracks for the click at `stop`; sgn -1 = level (free side is
+    phi > stop), +1 = take-off (free side is phi < stop). Moments are toward the stop (+) / away (-)."""
+    out_ph = np.round(stop-sgn*np.arange(0., span+1e-9, dphi), 4)
+    d0, _ = Q.descend_d(stop, (0., 0.))
+    tr_out = Q.track(out_ph, d0)
+    tr_in = Q.track(out_ph[::-1], Q.descend_d(out_ph[-1], (0., 0.))[0])
+    res = {}
+    for nm, tr in (("out", tr_out), ("in", tr_in)):
+        f, I, E = tr[:, 0], tr[:, 1], tr[:, 2]
+        M = -np.gradient(E, np.deg2rad(f))*sgn          # net moment toward the stop (detent + gravity)
+        Es = .5*Q.k*I*I
+        Md = -np.gradient(Es, np.deg2rad(f))*sgn          # detent only
+        res[nm] = dict(phi=f, I=I, M=M, Md=Md, d=tr[:, 3:5])
+    # the capture window is measured with the bogie in the click (outbound track, stop-side): the arc from the
+    # stop over which the net (detent + gravity) moment points to the stop at every step
+    o = res["out"]
+    off = np.abs(o["phi"]-stop)
+    ic = int(np.argmax(o["I"]))
+    rel = float(np.max(o["Md"][:ic+1])) if ic > 0 else 0.
+    # window at the ruling's 0.1 deg steps (A2-3): net moment from the energy difference over each 0.1 deg step
+    E = tr_out[:, 2]
+    k2 = max(int(round(.1/dphi)), 1)
+    win = 0.
+    for j in range(0, len(off)-k2, k2):
+        if E[j+k2]-E[j] <= 0:      # net (detent + gravity) energy does not rise away from the stop: no restoring moment
+            break
+        win = float(off[j+k2])
+    jw = int(np.argmin(np.abs(off-max(win-.1, 0.))))
+    return dict(rest_I=float(o["I"][0]), rest_d=o["d"][0].tolist(), crest_I=float(o["I"][ic]), crest_off=float(off[ic]),
+                release_Nmm=rel, window_deg=win, zero_from=float(max([a for a, i in zip(off, o["I"]) if i > 2e-3] or [0.])),
+                tracks={nm: dict(phi=r["phi"].tolist(), I=r["I"].tolist(), M=r["M"].tolist(), d=r["d"].tolist()) for nm, r in res.items()},
+                d_in_at_start=o["d"][jw].tolist())
+
+
+def play_envelope(PL, T, dirs=np.arange(0., 360., 10.), fr=np.arange(0., 1.0001, .125)):
+    """Literal G3 play envelope: for every play direction and every admissible shift along it (fractions of the
+    bore-on-pin reach), the angle where the beam meets its take-off stop turning from T-3 (or the nearest free angle
+    above T-6). Shifts not admissible at any angle in T-6..T are not reachable in the take-off band (bore jammed in
+    the mouth) and are listed as such."""
+    rows = []
+    for td in dirs:
+        t = np.deg2rad(td)
+        r = PL.pin_reach(T, t)
+        for f in fr:
+            d = (f*r*np.cos(t), f*r*np.sin(t))
+            lo = next((a for a in np.arange(T-3., T-6.01, -.25) if PL.ok(a, d)), np.nan)
+            s = PL.stop(d, lo, T+5.) if lo == lo else np.nan
+            rows.append(dict(dir_deg=float(td), frac=float(f), r=float(f*r), stop=float(s), admissible=bool(s == s)))
+    st = np.array([x["stop"] for x in rows if x["admissible"]])
+    return dict(rows=rows, env=[float(st.min()), float(st.max())], halfwidth=float(np.max(np.abs(st-T))),
+                n_inadmissible=int(sum(not x["admissible"] for x in rows)))
+
+
+def pair_gaps(p, beam2, H, phis, shifts):
+    """No binding (A1-2/A3): every leg/beam pair except the declared detent pair, over the travel away from the
+    clicks, at each listed journal shift. The detent pair (tooth vs ridges) is reported, not gated."""
+    base = br_beam2d(p, ridges=())
+    ridges = beam2.difference(base)
+    zA, zB = beam2, beam2.difference(disc(p["notch"]))
+    feats = dict(head=H["head"], bar=H["bar"], arm=H["arm"], tooth_vs_cam_base=H["tooth"])
+    if "rod" in H:
+        feats["rod"] = H["rod"]
+    rows = {}
+    for nm, F in feats.items():
+        w = (9., None, None)
+        for f in phis:
+            for d in shifts:
+                tgt = pose2(base if nm == "tooth_vs_cam_base" else zA, f, d)
+                g_ = tgt.distance(F)
+                if nm != "tooth_vs_cam_base" and nm != "arm":
+                    g_ = min(g_, pose2(zB, f, d).distance(F))
+                if g_ < w[0]:
+                    w = (g_, float(f), [float(x) for x in d])
+        rows[nm] = dict(gap=w[0], at_deg=w[1], shift=w[2])
+    tine = union_poly([disc(1.30), sh.box(-.65, 0., .65, 2.0)])
+    rows["tine"] = min((dict(gap=pose2(zB, f, d).distance(tine), at_deg=float(f), shift=[float(x) for x in d]) for f in phis for d in shifts), key=lambda r: r["gap"])
+    det = [(pose2(ridges, f, d).distance(H["tooth"]), float(f)) for f in phis for d in shifts]
+    rows["DECLARED_detent_pair_tooth_vs_ridges"] = dict(gap=min(det)[0], at_deg=min(det)[1], gated=False)
+    return rows
+
+
+def n3_br_gates2d(out, v, P, rows, tag="cad", c_note="CAD", mk=None, pairs_fn=None):
+    """v2 2D gates: effective clicks, settle (A2/A3), G3 equilibrium and literal envelope with controls, pairs.
+    mk(arm=True, rod=0.) builds the play model (CAD by default; the deposited layers in n3_br_dep)."""
+    global BR_V_cur
+    p = BR_V[v]; BR_V_cur = p
+    H, beam2 = P["head2"], P["beam2"]
+    k = rows["k"]["k_N_per_mm"]
+    g = g_stand()
+    if mk is None:
+        def mk(arm=True, rod=0.):
+            H_ = dict(H) if arm else dict(H, arm=sh.Polygon())
+            if rod:
+                H_["rod"] = sa.rotate(H["rod"], rod, origin=(0, 0))
+            return Play2D(p, beam2, H_)
+    if not (out/"detent-pair-declared.json").exists():
+        write(out/"detent-pair-declared.json", dict(DETENT_PAIR, written_before_measuring=time.strftime("%H:%M:%S")))
+    PL = mk()
+    T = p["to_deg"]
+    Q = Quasi(PL, k, rows["moving"], g)
+    gmax = rows["moving"]["weight_N"]*float(np.hypot(*rows["moving"]["cg_uw"]))
+    t0 = time.time()
+    lvl_stop = PL.stop((0., 0.), 2.5, -5.)
+    to_stop = PL.stop((0., 0.), T-3., T+3.)
+    ck = dict(k=k, gravity_max_Nmm=gmax, concentric_stops=[lvl_stop, to_stop])
+    for nm, stop, sgn in (("level", lvl_stop, -1), ("takeoff", to_stop, +1)):
+        c = click_track(Q, stop, sgn, span=5.5)      # A4-2: zone measured to 5.5 deg so "zero beyond 4.0" is observable
+        gcls = "with" if sgn*grav_moment(rows["moving"], g, stop-sgn*1.0) > 0 else "against"
+        c.update(gravity_class=gcls, retention_ratio=c["release_Nmm"]/gmax)
+        # A4-2 control: the leg tooth turned 1.2 deg toward the free side (same stop) must break "zero beyond 4.0"
+        PLc = mk(); PLc.tooth = sa.rotate(PLc.tooth, -sgn*1.2, origin=(0, 0))
+        cc_ = np.asarray(PLc.tooth.centroid.coords[0]); PLc.td = cc_/np.linalg.norm(cc_)
+        c.update(zone_ok=bool(c["zero_from"] <= 4.0+1e-6),      # track steps are 0.05; 1e-6 absorbs the float offset only
+                 NEG_tooth_turned_1p2_zero_from=click_track(Quasi(PLc, k, rows["moving"], g), stop, sgn, span=5.5)["zero_from"])
+        c["neg_zone_fails"] = bool(c["NEG_tooth_turned_1p2_zero_from"] > 4.0)
+        w = c["window_deg"]
+        st = stop-sgn*max(w-.1, 0.)
+        dst = c["d_in_at_start"]
+        # the reference is the seated pose: the bogie pressed fully into the click (settled from the concentric
+        # stop under detent + gravity with the journal free); under play it rolls about its stop contact
+        seat, seat_d, _ = Q.settle(stop, (0., 0.))
+        e, de, n = Q.settle(st, dst)
+        e0, _, _ = Q.settle(st, dst, k=0.)
+        co = stop-sgn*(w+.5)
+        dco = Q.descend_d(co, dst)[0]
+        eo, _, _ = Q.settle(co, dco)
+        c["settle"] = dict(seated=seat, seated_d=seat_d, seated_minus_concentric=seat-stop,
+                           start=st, end=e, end_d=de, iters=n, ok=bool(abs(e-seat) <= .5 and (w >= 1.0 or gcls == "with")),   # A4-1: window n/a with gravity
+                           NEG_detent_deleted_end=e0, neg_detent_fails=bool(abs(e0-seat) > .5),
+                           NEG_outside_start=co, NEG_outside_end=eo, neg_outside_fails=bool(abs(eo-seat) > .5))
+        ck[nm] = c
+    zl, zt = ck["level"]["zero_from"], ck["takeoff"]["zero_from"]
+    ck["zones"] = dict(level=zl, takeoff=zt, stop_separation=to_stop-lvl_stop, overlap=bool(zl+zt >= to_stop-lvl_stop),
+                       ok=bool(zl <= 4.0+1e-6 and zt <= 4.0+1e-6 and zl+zt < to_stop-lvl_stop))
+    log(out, "%s GATE click zones (A4-2): interference zero beyond %.2f (level) / %.2f (take-off) deg (<=4.0), free arc %.2f of %.2f, zones overlap %s -> %s | NEGATIVE CONTROL tooth turned 1.2 deg: %.2f / %.2f %s" % (
+        tag, zl, zt, to_stop-lvl_stop-zl-zt, to_stop-lvl_stop, ck["zones"]["overlap"], "PASS" if ck["zones"]["ok"] else "FAIL",
+        ck["level"]["NEG_tooth_turned_1p2_zero_from"], ck["takeoff"]["NEG_tooth_turned_1p2_zero_from"],
+        "OK" if ck["level"]["neg_zone_fails"] and ck["takeoff"]["neg_zone_fails"] else "FAILED"))
+    log(out, "quasi-static click tracks + settles in %.0f s" % (time.time()-t0))
+    # G3: rest pose at take-off under click + gravity (joint settle from the stop itself and from the window start)
+    eqa, eqd = ck["takeoff"]["settle"]["seated"], ck["takeoff"]["settle"]["seated_d"]
+    eq = min([eqa, ck["takeoff"]["settle"]["end"]], key=lambda x: -abs(x-T))
+    PLs = mk(arm=False)     # envelope: stop features only (the flexure arm is not a stop)
+    E = play_envelope(PLs, T)
+    lvs = np.array([PLs.stop((x["r"]*np.cos(np.deg2rad(x["dir_deg"])), x["r"]*np.sin(np.deg2rad(x["dir_deg"]))), 2.5, -6.)
+                    for x in E["rows"] if x["frac"] == 1.], float)
+    g3 = dict(rest_from_stop=eqa, rest_from_stop_d=eqd, rest_from_window=ck["takeoff"]["settle"]["end"], eq_deg=eq, eq_ok=bool(abs(eq-T) <= 1.0),
+              env=E["env"], env_halfwidth=E["halfwidth"], env_ok=bool(E["halfwidth"] <= 1.5), env_inadmissible=E["n_inadmissible"],
+              level_env=[float(np.nanmin(lvs)), float(np.nanmax(lvs))], play_dirs=E["rows"], gravity_stand=list(map(float, g)),
+              peg_play_note="peg play (+-0.174) translates the stand; the gravity direction in the body frame is unchanged")
+    # controls: (1) the try0b head stop (v1 head, no rod) over the same play directions; (2) the rod turned +2.0
+    PLc = Play2D(BR_V["v1"], beam2, br_head2d(BR_V["v1"]))
+    # (the control is a geometry comparison: the v1 head on the CAD beam with the CAD bore-on-pin reach, so it is
+    # the same object in the CAD and the deposited runs)
+    c_env = np.array([PLc.stop((PLc.pin_reach(T, t)*np.cos(t), PLc.pin_reach(T, t)*np.sin(t)), 5., T+6.) for t in np.deg2rad(np.arange(0., 360., 10.))], float)
+    PL2 = mk(rod=2.0)
+    Q2 = Quasi(PL2, k, rows["moving"], g)
+    eq2, _, _ = Q2.settle(PL2.stop((0., 0.), T-3., T+5.), (0., 0.))
+    E2 = play_envelope(mk(arm=False, rod=2.0), T)
+    g3.update(NEG_try0b_head_stop_env=[float(np.nanmin(c_env)), float(np.nanmax(c_env))],
+              NEG_try0b_fails=bool(np.isnan(c_env).any() or np.nanmax(np.abs(c_env-T)) > 1.5),
+              NEG_rod_plus2_eq=eq2, NEG_rod_plus2_env=E2["env"], NEG_rod_plus2_halfwidth=E2["halfwidth"],
+              NEG_rod_plus2_fails=bool(abs(eq2-T) > 1.0 or E2["halfwidth"] > 1.5))
+    if pairs_fn is not None:
+        pg, pg_ok, hang = pairs_fn(PL, g)
+        res = dict(clicks=ck, G3=g3, pairs=pg, pairs_ok=pg_ok, note=c_note, Q=Q)
+        _log_clicks_g3(out, tag, ck, g3, eq2, E2)
+        log(out, "%s GATE no-binding pairs (3.0..%.1f deg, concentric + hanging %.3f, max-material deposits): %s -> %s" % (
+            tag, T-3., hang, {k_: round(v_["gap"], 3) for k_, v_ in pg.items() if isinstance(v_, dict) and "gap" in v_}, "PASS" if pg_ok else "FAIL"))
+        write(out/f"gates2d-{tag}.json", jsafe({k_: v_ for k_, v_ in res.items() if k_ != "Q"}))
+        return res
+    # no-binding pairs, concentric and hanging under gravity (bore on the pin along g)
+    gt = np.arctan2(g[2], g[0])
+    hang = PL.pin_reach(8., gt)
+    shifts = [(0., 0.), (hang*np.cos(gt), hang*np.sin(gt))]
+    alld = [(PL.pin_reach(8., t)*np.cos(t), PL.pin_reach(8., t)*np.sin(t)) for t in np.deg2rad(np.arange(0., 360., 45.))]
+    mid = np.round(np.arange(3.0, T-3.0+1e-9, .05), 3)
+    pg = pair_gaps(p, beam2, H, mid, shifts)
+    pg["INFO_all_play_directions"] = {k_: round(v_["gap"], 3) for k_, v_ in pair_gaps(p, beam2, H, mid[::5], alld).items()}
+    pg["INFO_note"] = ("gated at the nominal (concentric) journal and hanging under gravity (the tooth is off the cam "
+                       "between the clicks); the tine is a journal surface (G1 fit: notch-tine radial 0.15) and is not a pair")
+    hc = [(float(f), pose2(beam2, f).distance(H["head"])) for f in np.arange(0., T+1e-9, .25)]
+    seat = [g_ for f, g_ in hc if f <= 6.5]
+    pg["STOP_level_seat_curve"] = hc
+    pg["STOP_level_seat_ok"] = bool(all(b_ >= a_-1e-4 for a_, b_ in zip(seat, seat[1:])) and min(g_ for f, g_ in hc if f >= 6.5) >= .15)
+    hd = pg.pop("head")
+    pg["head_beyond_6.5"] = dict(pair_gaps(p, beam2, dict(H, arm=sh.Polygon(), bar=sh.Polygon(), rod=sh.box(90, 90, 91, 91)),
+                                           np.round(np.arange(6.5, T-3.+1e-9, .05), 3), shifts)["head"], head_3_to_6p5=hd)
+    gated = {k_: v_ for k_, v_ in pg.items() if not k_.startswith(("DECLARED", "INFO", "tine", "STOP"))}
+    pg_ok = min(r["gap"] for r in gated.values()) >= .15 and pg["STOP_level_seat_ok"]
+    res = dict(clicks=ck, G3=g3, pairs=pg, pairs_ok=pg_ok, note=c_note)
+    write(out/f"gates2d-{tag}.json", jsafe(res))
+    _log_clicks_g3(out, tag, ck, g3, eq2, E2)
+    log(out, "%s GATE no-binding pairs (%.1f..%.1f deg, concentric + hanging %.3f): %s -> %s; declared detent pair tooth-ridges min %.3f at %.2f (not gated)" % (
+        tag, 3.0, T-3., hang, {k_: round(v_["gap"], 3) for k_, v_ in gated.items()}, "PASS" if pg_ok else "FAIL",
+        pg["DECLARED_detent_pair_tooth_vs_ridges"]["gap"], pg["DECLARED_detent_pair_tooth_vs_ridges"]["at_deg"]))
+    res["Q"] = Q
+    return res
+
+
+def _log_clicks_g3(out, tag, ck, g3, eq2, E2):
+    eq = g3["eq_deg"]
+    for nm in ("level", "takeoff"):
+        c = ck[nm]; S = c["settle"]
+        wr_ = ">=1.0" if c["gravity_class"] == "against" else "A4: n/a with gravity, see G2/G5"
+        log(out, "%s CLICK %s (%s gravity): stop %.2f, rest I %.3f (d %.3f,%.3f), crest %.3f at %.2f deg, zero from %.2f (<=4.0), window %.2f deg (%s), release %.3f Nmm = %.0fx gravity (>=3); "
+            "seated %.2f; settle %.2f->%.2f (+-0.5 of seated) %s | NEGATIVE CONTROL detent deleted ->%.2f %s; start 0.5 outside %.2f->%.2f %s" % (
+                tag, nm, c["gravity_class"], ck["concentric_stops"][0 if nm == "level" else 1], c["rest_I"], *c["rest_d"], c["crest_I"], c["crest_off"], c["zero_from"],
+                c["window_deg"], wr_, c["release_Nmm"], c["retention_ratio"], S["seated"], S["start"], S["end"], "PASS" if S["ok"] and c["retention_ratio"] >= 3 and c["zone_ok"] else "FAIL",
+                S["NEG_detent_deleted_end"], "OK" if S["neg_detent_fails"] else ("n/a (with gravity)" if c["gravity_class"] == "with" else "FAILED"),
+                S["NEG_outside_start"], S["NEG_outside_end"], "OK" if S["neg_outside_fails"] else "FAILED"))
+    log(out, "%s GATE G3 take-off rest %.2f deg (from stop %.2f, from window %.2f; 13.5 +-1.0) %s; literal play envelope %.2f..%.2f (half-width %.2f, +-1.5; %d shifts not admissible in the band) %s; level envelope %.2f..%.2f | "
+        "NEGATIVE CONTROL try0b head stop %.2f..%.2f %s; rod +2.0 rest %.2f, envelope %.2f..%.2f (half-width %.2f) %s" % (
+            tag, eq, g3["rest_from_stop"], g3["rest_from_window"], "PASS" if g3["eq_ok"] else "FAIL", *g3["env"], g3["env_halfwidth"], g3["env_inadmissible"], "PASS" if g3["env_ok"] else "FAIL",
+            *g3["level_env"], *g3["NEG_try0b_head_stop_env"], "OK" if g3["NEG_try0b_fails"] else "FAILED", eq2, *E2["env"], E2["halfwidth"], "OK" if g3["NEG_rod_plus2_fails"] else "FAILED"))
+
+
+N3_POSE = dict(beam=(90, 0, 0), leg=(-90, 0, 0))     # both print with aircraft y vertical (beam z = y, leg z = -y)
+
+
+def n3_br_slice(out, tag="slice"):
+    """One P2S slice of the N3 BR beam and leg (published leg settings, slice_body pattern); strict deposits."""
+    from airframe_plates import assemble_plates, run
+    from c2_issue import plate_costs
+    from c2r_crown import encode
+    from c3_slice import SET, putzip
+    from coupon_slice import BS
+    from c3_cradle import conditioned
+    dst = out/tag
+    dst.mkdir(exist_ok=False)
+    supports = dict(support_type="normal(auto)", support_style="snug", support_on_build_plate_only="0",
+                    support_remove_small_overhang="0", support_threshold_angle="40", support_top_z_distance="0.24",
+                    support_object_xy_distance="0.22", support_interface_spacing="0.2")
+    objects, spec, layout = [], {}, {}
+    for i, (name, rot) in enumerate(N3_POSE.items()):
+        m = conditioned(array_mesh(out/"parts"/f"{name}-BR.npz")).rotate(rot)
+        b = np.array(m.bounding_box()).reshape(2, 3)
+        centre = np.array([90.+30*i, 100.])
+        off = np.r_[centre-b[:, :2].mean(0), -b[0, 2]]
+        stl = encode(dst/(name+".stl"), *arr(m.translate(off)))
+        layout[name] = dict(rotation=rot, offset=off.tolist(), centre=centre.tolist())
+        objects.append(dict(path=stl[0], count=1, filaments=[1], assemble_index=[i+1]))
+        spec[str(i+1)] = dict(name=name, extruder=1, settings=dict(wall_loops="3", brim_type="outer_only", brim_width="2",
+                                                                   enable_support="1", **supports))
+    write(dst/"plates.json", dict(plates=[dict(plate_name="A380 N3 BR", need_arrange=False, objects=objects)]))
+    write(dst/"objects.json", spec)
+    write(dst/"layout.json", layout)
+    assemble_plates(dst)
+    with zipfile.ZipFile(dst/"trial.3mf") as z:
+        process = json.loads(z.read(SET))
+        process.update(independent_support_layer_height="0", **supports)
+        putzip(dst/"registered.3mf", z, {SET: json.dumps(process).encode()})
+    run(dst, "sliced", [BS, "--slice", "1", "--export-3mf", dst/"sliced.3mf", dst/"registered.3mf"])
+    cost, = plate_costs(dst/"sliced.3mf")[0]
+    rows = deposit_gate(out, dst, "N3 BR")
+    rows["cost"] = cost
+    write(out/f"{tag}.json", rows)
+    return rows
+
+
+def n3_deposited(out, tag="slice", grow=True):
+    """Deposited layer stock of the beam and leg in the (u, w) frame, keyed by aircraft y of the layer middle.
+    grow=True: bead radius + error (max material, for clearances); False: radius - error (min material, sections)."""
+    from coupon_paths import parse_gcode
+    dst = out/tag
+    lay = read(dst/"layout.json")
+    with zipfile.ZipFile(dst/"sliced.3mf") as z, z.open("Metadata/plate_1.gcode") as stream:
+        layers, _ = parse_gcode(io.TextIOWrapper(stream))
+    res = {k: [] for k in lay}
+    for L in layers:
+        bs = [q for q in L.beads if not q.auxiliary and "support" not in q.feature.lower() and q.path.length > 0]
+        if not bs:
+            continue
+        st = sh.union_all(sh.buffer([q.path for q in bs], [(q.radius+q.error)/np.cos(np.pi/64) if grow else q.radius-q.error for q in bs], quad_segs=16))
+        for name, row in lay.items():
+            c = np.asarray(row["centre"])
+            part = sh.union_all([g for g in sh.get_parts(st) if np.linalg.norm(np.asarray(g.centroid.coords[0])-c) < 14.])
+            if part.is_empty:
+                continue
+            o = row["offset"]
+            zm = L.z-L.h/2-o[2]
+            if name == "beam":          # print (X, Y, Z) = (x, -z, y) + off
+                g = sa.affine_transform(part, [1, 0, 0, -1, -o[0]-100., o[1]-4.60])
+                y = zm
+            else:                       # print (X, Y, Z) = (x, z, -y) + off
+                g = sa.affine_transform(part, [1, 0, 0, 1, -o[0]-100., -o[1]-4.60])
+                y = -zm
+            res[name].append(dict(y=float(y), h=float(L.h), F=g.buffer(0)))
+    return res
+
+
+TINE2 = union_poly([disc(1.30), sh.box(-.65, 0., .65, 2.0)])
+
+
+def dep_bands(out, p, H, grow, D=None):
+    """Deposited layers of the beam and leg grouped in the two journal bands (A: ring y, B: notch y). The leg
+    in each band is split by CAD masks into tooth (spring contact), arm, rod and rest (head, bar, pin, tine)."""
+    D = D or n3_deposited(out, grow=grow)
+    yb0, yb1 = p["y_box"]
+    yr1 = p["y_ring"][1]
+    U = lambda rows, lo, hi: sh.union_all([r["F"] for r in rows if lo <= r["y"] <= hi] or [sh.Polygon()]).buffer(0).simplify(.002)
+    tm = H["tooth"].buffer(.15)
+    am = H["arm"].buffer(.15).difference(tm)
+    rm = H["rod"].buffer(.15).difference(tm).difference(am)
+    out_ = dict(D=D)
+    for nm, lo, hi in (("A", yb0, yr1), ("B", yr1, yb1)):
+        L = U(D["leg"], lo-.06, hi+.06)
+        out_["b"+nm] = U(D["beam"], lo, hi)
+        out_["L"+nm] = dict(tooth=L.intersection(tm), arm=L.intersection(am), rod=L.intersection(rm),
+                            rest=L.difference(tm).difference(am).difference(rm))
+    return out_
+
+
+class Play2Ddep(Play2D):
+    """Play2D on deposited bands (dep_bands): obstacles = rest + arm + rod; the tooth is the spring contact."""
+    def __init__(self, p, B, arm=True, rod=0., rmax=.36, ray=10.):
+        win = sh.box(-6.5, -2.4, 8.2, 3.)
+        self.bA, self.bB = B["bA"].intersection(win).simplify(.002), B["bB"].intersection(win).simplify(.002)
+        def obs(L):
+            r_ = sa.rotate(L["rod"], rod, origin=(0, 0)) if rod else L["rod"]
+            return union_poly([L["rest"], r_] + ([L["arm"]] if arm else []))
+        self.oA, self.oB = obs(B["LA"]), obs(B["LB"])
+        self.eA, self.eB = self.oA.buffer(-.0015), self.oB.buffer(-.0015)
+        sh.prepare(self.eA); sh.prepare(self.eB)
+        self.tooth = B["LA"]["tooth"]
+        c = np.asarray(self.tooth.centroid.coords[0]); self.td = c/np.linalg.norm(c)
+        self.rmax, self.th = rmax, np.deg2rad(np.arange(0., 360., ray))
+        self.jA = B["LA"]["rest"].intersection(disc(p["pin_r"]+.15))
+        self.jB = B["LB"]["rest"].intersection(TINE2.buffer(.15))
+
+    def pin_reach(self, phi, t):
+        u = np.array([np.cos(t), np.sin(t)])
+        okp = lambda r: pose2(self.bA, phi, r*u).intersection(self.jA).area < 2e-6 and pose2(self.bB, phi, r*u).intersection(self.jB).area < 2e-6
+        lo, hi = 0., self.rmax
+        if okp(hi):
+            return hi
+        for _ in range(12):
+            m = (lo+hi)/2
+            lo, hi = (m, hi) if okp(m) else (lo, m)
+        return lo
+
+
+def pairs_dep(p, Bx, T):
+    """No-binding pairs on the max-material deposits: head+bar (rest minus the journal), arm, rod, tooth vs the
+    cam base (ridges masked), over 3..T-3 deg at concentric and hanging; level seat opening monotone to 6.5 deg
+    and >= 0.15 beyond it (A1-2, A3)."""
+    rm = br_beam2d(p).difference(br_beam2d(p, ridges=())).buffer(.12)
+    jm = disc(p["pin_r"]+.15).union(TINE2.buffer(.15))
+    feats = dict(head=Bx["LA"]["rest"].difference(jm), arm=Bx["LA"]["arm"], rod=Bx["LA"]["rod"], tooth_vs_cam_base=Bx["LA"]["tooth"])
+    featsB = dict(head=Bx["LB"]["rest"].difference(jm), arm=Bx["LB"]["arm"], rod=Bx["LB"]["rod"])
+    bA, bB = Bx["bA"], Bx["bB"]
+
+    def run(PL, g):
+        gt = np.arctan2(g[2], g[0])
+        hang = PL.pin_reach(8., gt)
+        shifts = [(0., 0.), (hang*np.cos(gt), hang*np.sin(gt))]
+        phis = np.round(np.arange(3.0, T-3.0+1e-9, .1), 3)
+        rows = {}
+        for nm, F in feats.items():
+            w = (9., None, None)
+            for f_ in phis:
+                if nm == "head" and f_ < 6.5:
+                    continue
+                for d in shifts:
+                    g_ = pose2(bA.difference(rm) if nm == "tooth_vs_cam_base" else bA, f_, d).distance(F)
+                    if nm in featsB:
+                        g_ = min(g_, pose2(bB, f_, d).distance(featsB[nm]))
+                    if g_ < w[0]:
+                        w = (g_, float(f_), [float(x) for x in d])
+            rows[nm if nm != "head" else "head_beyond_6.5"] = dict(gap=w[0], at_deg=w[1], shift=w[2])
+        hc = [(float(f_), pose2(bA, f_).distance(feats["head"])) for f_ in np.arange(0., 6.5+1e-9, .25)]
+        rows["STOP_level_seat_curve"] = hc
+        rows["STOP_level_seat_ok"] = bool(all(b_ >= a_-2e-3 for (_, a_), (_, b_) in zip(hc, hc[1:])))
+        ok = min(r["gap"] for k_, r in rows.items() if isinstance(r, dict) and "gap" in r) >= .15 and rows["STOP_level_seat_ok"]
+        return rows, ok, hang
+    return run
+
+
+def feret_min(g):
+    c = np.asarray(g.convex_hull.exterior.coords)
+    return min(float(np.ptp(c @ np.array([np.cos(t), np.sin(t)]))) for t in np.deg2rad(np.arange(0, 180, 1.)))
+
+
+def n3_g1_dep(out, p, Bn, D, T):
+    """G1 captivity on min-material deposits (A1-2): two lips and the mouth vs the minimum deposited pin, axial
+    shoulders (radial overlap less the play, axial play), rigid escape search (0.02 steps, interference < 0.05
+    allowed) at every 1 deg of the arc, deposited sections >= 0.45; controls: one lip deleted, one shoulder deleted."""
+    yb0, yr1 = p["y_box"][0], p["y_ring"][1]
+    ys0, ys1 = p["y_slot"]
+    lipbox = sh.box(-1.6, 0., 1.6, 1.7)
+    lips, mouths, pins = [], [], []
+    for r in D["beam"]:
+        if yb0 <= r["y"] <= yr1:
+            c = [g for g in sh.get_parts(r["F"].intersection(lipbox)) if g.area > .01]
+            lips.append(len(c))
+            if len(c) == 2:
+                mouths.append(c[0].distance(c[1]))
+    for r in D["leg"]:
+        if yb0 <= r["y"] <= yr1:
+            pc = [g for g in sh.get_parts(r["F"].intersection(disc(p["pin_r"]+.12))) if g.area > .05]
+            if pc:
+                pins.append(feret_min(max(pc, key=lambda g: g.area)))
+    mouth, pin_min = max(mouths), min(pins)
+    lips_ok = bool(min(lips) == 2 and max(lips) == 2 and mouth <= pin_min-.10)
+    # axial shoulders: tine material over the ring annulus on each side of the ring layers
+    ann = disc(p["ring_r"]).difference(disc(p["bore_r"]+.02))
+    ring = [r for r in D["beam"] if yb0 <= r["y"] <= yr1 and r["F"].intersection(ann).area > .2]
+    b_lo, b_hi = min(r["y"]-r["h"]/2 for r in ring), max(r["y"]+r["h"]/2 for r in ring)
+    top = [r for r in D["leg"] if r["y"] < b_lo and r["F"].difference(disc(p["pin_r"]+.12)).intersection(ann).area > .05]
+    bed = [r for r in D["leg"] if r["y"] > b_hi and r["F"].difference(disc(p["pin_r"]+.12)).intersection(ann).area > .05]
+    # deposited bore and pin over the closed arc (lower half; the mouth faces +w): first ring hit along each ray
+    rays = [sh.LineString([(0, 0), (3*np.cos(t), 3*np.sin(t))]) for t in np.deg2rad(np.arange(-175., -4., 5.))]
+    U_ring = sh.union_all([r["F"] for r in ring])
+    U_pin = sh.union_all([r["F"] for r in D["leg"] if yb0 <= r["y"] <= yr1]).intersection(disc(p["pin_r"]+.12))
+    def first_hit(U_, ray):
+        c = sh.get_coordinates(ray.intersection(U_))
+        return float(np.hypot(*c.T).min()) if len(c) else np.nan
+    def last_hit(U_, ray):
+        c = sh.get_coordinates(ray.intersection(U_))
+        return float(np.hypot(*c.T).max()) if len(c) else np.nan
+    bore_max = float(np.nanmax([first_hit(U_ring, q) for q in rays]))
+    pin_rmin = float(np.nanmin([last_hit(U_pin, q) for q in rays]))
+    def tine_r(rows):     # smallest outer radius of the shoulder over the ring's closed arc (outside the mouth sector)
+        if not rows:
+            return 0.
+        U_ = sh.union_all([r["F"] for r in rows]).difference(disc(p["pin_r"]+.12))
+        rr = []
+        for t in np.deg2rad(np.arange(-180., 0.1, 5.)):     # lower half: the ring is closed there (mouth faces +w)
+            ray = sh.LineString([(0, 0), (3*np.cos(t), 3*np.sin(t))]).intersection(U_)
+            rr.append(max((np.hypot(*q) for q in np.asarray(sh.get_coordinates(ray))), default=0.))
+        return float(min(min(rr), p["ring_r"]))
+    play = bore_max-pin_rmin      # deposited radial play on the closed arc (the ring may shift this far)
+    def overlap_sector(rows):
+        """Radial overlap of the shoulder with the deposited ring wall along every 5 deg ray (full circle): the
+        shoulder blocks the ring axially where the overlap less the full radial play is >= 0.30 (the ring is rigid,
+        so one such sector blocks the axial path for any shift <= play); returns the widest contiguous sector (deg)
+        and the minimum overlap-play inside the best 30 deg sector (7 rays)."""
+        if not rows:
+            return 0., -9.
+        U_ = sh.union_all([r["F"] for r in rows]).difference(disc(p["pin_r"]+.12)).intersection(U_ring)
+        ov = []
+        for t in np.deg2rad(np.arange(0., 360., 5.)):
+            g_ = sh.LineString([(0, 0), (3*np.cos(t), 3*np.sin(t))]).intersection(U_)
+            ov.append(g_.length-play)
+        ov = np.array(ov)
+        good = np.r_[ov >= .30, ov >= .30]
+        run_, best = 0, 0
+        for b_ in good:
+            run_ = run_+1 if b_ else 0
+            best = max(best, run_)
+        m30 = max(np.r_[ov, ov][i:i+7].min() for i in range(len(ov)))
+        return float(min(best, len(ov))*5.), float(m30)
+    sec_top, sec_bed = overlap_sector(top), overlap_sector(bed)
+    sh_top, sh_bed = sec_top[1], sec_bed[1]
+    ax_top = b_lo-max((r["y"]+r["h"]/2 for r in top), default=-9.)
+    ax_bed = min((r["y"]-r["h"]/2 for r in bed), default=99.)-b_hi
+    ax_play = ax_top+ax_bed
+    sh_ok = bool(sh_top >= .30 and sh_bed >= .30 and ax_play <= .30)    # each side: >= 0.30 over a 30 deg sector
+    # rigid escape search
+    pinA = Bn["LA"]["rest"].intersection(disc(p["pin_r"]+.15)).buffer(-.05)
+    tineB = Bn["LB"]["rest"].intersection(TINE2.buffer(.15)).buffer(-.05)
+    sh.prepare(pinA); sh.prepare(tineB)
+    bA0 = Bn["bA"].intersection(disc(2.6)); bB0 = Bn["bB"].intersection(disc(2.6))
+    def escape(bA_, phis):
+        worst = None
+        for f_ in phis:
+            Rm = np.array([[np.cos(np.deg2rad(f_)), -np.sin(np.deg2rad(f_))], [np.sin(np.deg2rad(f_)), np.cos(np.deg2rad(f_))]])
+            A_, B_ = sa.rotate(bA_, f_, origin=(0, 0)), sa.rotate(bB0, f_, origin=(0, 0))
+            okd = lambda d: not pinA.intersects(sa.translate(A_, *d)) and not tineB.intersects(sa.translate(B_, *d))
+            seen, stack, out_ = {(0, 0)}, [(0, 0)], False
+            while stack:
+                i, j = stack.pop()
+                if j*.02 <= -2.2:
+                    out_ = True
+                    break
+                for di, dj in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                    q = (i+di, j+dj)
+                    if q in seen or abs(q[0]) > 30 or q[1] > 30:
+                        continue
+                    seen.add(q)
+                    if okd(Rm @ np.array([q[0]*.02, q[1]*.02])):
+                        stack.append(q)
+            if out_:
+                return dict(escape=True, at_deg=float(f_), states=len(seen))
+            worst = dict(escape=False, states=len(seen))
+        return worst
+    arc = np.arange(-1., T+1.0+1e-9, 1.)
+    esc = escape(bA0, arc)
+    one_lip = bA0.difference(sh.box(0., 0., 3., 3.).intersection(disc(p["ring_r"]+.05)))
+    esc_neg = escape(one_lip, arc[:3])
+    # one shoulder (top tine) deleted: the ring slides along -y over the bare pin end with no interference
+    top_dep = [r for r in D["leg"] if r["y"] < b_lo]
+    ring_U = sh.union_all([r["F"] for r in ring]).intersection(disc(p["ring_r"]+.05))
+    ax_block = any(r["F"].buffer(-.05).intersects(ring_U) for r in top_dep)
+    ax_block_neg = any(r["F"].intersection(disc(p["pin_r"]+.12)).buffer(-.05).intersects(ring_U) for r in top_dep)
+    # deposited sections >= 0.45 (ring wall, lips, flexure arm, stop rod): opening by 0.225 keeps every piece
+    def sect(rows, mask, lo, hi):
+        bad = []
+        for r in rows:
+            if lo <= r["y"] <= hi:
+                X = r["F"].intersection(mask)
+                n0 = len([g for g in sh.get_parts(X) if g.area > .02])
+                n1 = len([g for g in sh.get_parts(X.buffer(-.225)) if g.area > 1e-4])
+                if n0 and n1 < n0:
+                    bad.append([round(r["y"], 3), n0, n1])
+        return bad
+    H = br_head2d(p)
+    secs = dict(ring=sect(D["beam"], disc(p["ring_r"]+.05).difference(disc(p["bore_r"]-.05)), yb0, yr1),
+                arm=sect(D["leg"], H["arm"].buffer(.12).difference(H["tooth"].buffer(.12)), ys0, ys1),
+                rod=sect(D["leg"], H["rod"].buffer(.12).difference(br_head2d(dict(p, rod=None))["head"].buffer(.05)), *p["y_rod"]))
+    sec_ok = not any(secs.values())
+    res = dict(lips_per_layer=[min(lips), max(lips)], mouth_max=mouth, pin_min_dia=pin_min, lips_ok=lips_ok,
+               shoulder_radial_overlap_less_play=[sh_top, sh_bed], axial_play=ax_play, axial_gaps=[ax_top, ax_bed], bore_max_r=bore_max,
+               pin_min_r=pin_rmin, radial_play=play, tine_r=[tine_r(top), tine_r(bed)], shoulder_sector_deg=[sec_top[0], sec_bed[0]], shoulders_ok=sh_ok,
+               escape=esc, NEG_one_lip_deleted=esc_neg, axial_blocked=ax_block, NEG_shoulder_deleted_axial_blocked=ax_block_neg,
+               sections_lt_0p45=secs, sections_ok=sec_ok)
+    res["ok"] = bool(lips_ok and sh_ok and not esc["escape"] and ax_block and sec_ok)
+    res["neg_ok"] = bool(esc_neg["escape"] and not ax_block_neg)
+    log(out, "dep GATE G1 captivity: lips %s/layer, mouth %.3f <= pin %.3f-0.10 %s; shoulders radial overlap-play (min over the best 30 deg) %.3f/%.3f (>=0.30; sectors %.0f/%.0f deg, bore %.3f, radial play %.3f), axial play %.3f (<=0.30) %s; "
+        "rigid escape (0.02 steps, -1..%.0f deg, <0.05 interference) %s; axial path blocked %s; sections>=0.45 %s -> %s | NEGATIVE CONTROL one lip deleted: escape %s at %s deg %s; "
+        "top shoulder deleted: axial path blocked %s %s" % (
+            res["lips_per_layer"], mouth, pin_min, "ok" if lips_ok else "X", sh_top, sh_bed, *res["shoulder_sector_deg"], bore_max, play, ax_play, "ok" if sh_ok else "X", T+1,
+            "none" if not esc["escape"] else "FOUND", ax_block, "ok" if sec_ok else secs, "PASS" if res["ok"] else "FAIL",
+            esc_neg["escape"], esc_neg.get("at_deg"), "OK" if esc_neg["escape"] else "FAILED", ax_block_neg, "OK" if not ax_block_neg else "FAILED"))
+    return res
+
+
+def n3_g2_g5(out, p, Q, ck, rows, PLn):
+    """G2 (analytic, deposited play): each BR axle's height change from the published level pose at the seated
+    level click under the table load, all 11 within 0.05 of one plane (other 8 unchanged at the published stance);
+    controls: parked at the crest rest (start 0.5 outside the window), seat offset +0.5 deg.
+    G5 gravity retention: fold 0..-90 every 10 deg from +-0.5 seat error, resting within +-0.5, release >= 3x;
+    control: level click deleted."""
+    c = stations("B")[0]
+    ax = np.array([[x-100., 1.925-4.60] for x, _, _ in c])
+    n1 = .0039          # published stance N1 gap (pose-11 stance.json)
+    def dz(phi, d):
+        t = np.deg2rad(phi)
+        Rm = np.array([[np.cos(t), -np.sin(t)], [np.sin(t), np.cos(t)]])
+        return (ax @ Rm.T)[:, 1]+d[1]-ax[:, 1]
+    def resid(z):
+        z = np.r_[0., z]
+        return float(z.max()-z.min())+n1
+    seat, seat_d = ck["level"]["settle"]["seated"], ck["level"]["settle"]["seated_d"]
+    gt = np.array([0., 0., -1.])
+    park = ck["level"]["settle"]["NEG_outside_end"]
+    # N3-A4 item 1: the level stop is with gravity; G2 is measured under the aircraft load through the table
+    # plane (the body is pressed down onto the lowest axle: E = U_click+gravity - F*min_i w_i), from an
+    # UNCLICKED start at the crest rest and from the seated click. Control: the same crest-parked beam
+    # unloaded (F = 0) must fail. F = 0.15 N per bogie (as before; the airframe share is larger, so conservative).
+    def table_Q(F):
+        Qt = Quasi(PLn, Q.k, rows["moving"], gt)
+        base_U = Qt.U
+        def U(phi, d, F=F):
+            t = np.deg2rad(phi)
+            w = (ax @ np.array([[np.cos(t), -np.sin(t)], [np.sin(t), np.cos(t)]]).T)[:, 1]+d[1]
+            return base_U(phi, d)-F*float(w.min())
+        Qt.U = U
+        return Qt
+    G2 = {}
+    for F in (.15,):
+        Qt = table_Q(F)
+        e, de, _ = Qt.settle(seat, seat_d)
+        e1, de1, _ = Qt.settle(park, Qt.descend_d(park, seat_d)[0])
+        G2[f"table_{F:.2f}N"] = dict(from_seated=[e, list(map(float, de))], from_seated_dz=dz(e, de).tolist(), from_seated_residual=resid(dz(e, de)),
+                                    from_crest=[e1, list(map(float, de1))], from_crest_dz=dz(e1, de1).tolist(), from_crest_residual=resid(dz(e1, de1)),
+                                    NEG_offset_0p5_residual=resid(dz(e1+.5, de1)))
+    Q0 = Quasi(PLn, Q.k, rows["moving"], gt)
+    e2, de2, _ = Q0.settle(park, Q0.descend_d(park, seat_d)[0])
+    G2["NEG_crest_parked_unloaded"] = dict(pose=[e2, list(map(float, de2))], residual=resid(dz(e2, de2)), start=park)
+    tl = G2["table_0.15N"]
+    r_ = max(tl["from_seated_residual"], tl["from_crest_residual"])
+    n_ = G2["NEG_crest_parked_unloaded"]["residual"]
+    o_ = tl["NEG_offset_0p5_residual"]
+    G2.update(ok=bool(r_ <= .05), neg_parked_fails=bool(n_ > .05), neg_offset_fails=bool(o_ > .05))
+    log(out, "dep GATE G2 table under aircraft load (A4: 0.15 N/bogie through the table plane, analytic, deposited play): from unclicked crest rest %.2f deg -> %.2f deg residual %.3f, from seated -> %.2f deg residual %.3f (<=0.05, incl. N1 %.4f) %s | NEGATIVE CONTROL crest-parked unloaded %.2f deg: %.3f %s; seat +0.5 deg: %.3f %s" % (
+        park, tl["from_crest"][0], tl["from_crest_residual"], tl["from_seated"][0], tl["from_seated_residual"], n1, "PASS" if G2["ok"] else "FAIL",
+        e2, n_, "OK" if G2["neg_parked_fails"] else "FAILED", o_, "OK" if G2["neg_offset_fails"] else "FAILED"))
+    # G5 gravity retention along the fold (gravity turned into the leg frame about the frozen fold axis)
+    A_ = np.array([.1571, .9817, .1080]); A_ /= np.linalg.norm(A_)
+    G5 = []
+    gmax = 0.
+    for th in np.arange(0., -90.1, -10.):
+        g_leg = Rotation.from_rotvec(np.deg2rad(th)*A_).inv().apply([0., 0., -1.])
+        Qf = Quasi(PLn, Q.k, rows["moving"], g_leg)
+        Q0 = Quasi(PLn, 0., rows["moving"], g_leg)
+        gmax = max(gmax, rows["moving"]["weight_N"]*float(np.hypot(*rows["moving"]["cg_uw"])))
+        for s0 in (-.5, .5):
+            e, _, _ = Qf.settle(seat+s0, Qf.descend_d(seat+s0, seat_d)[0])
+            e0, _, _ = Q0.settle(seat+s0, Q0.descend_d(seat+s0, seat_d)[0])
+            G5.append(dict(fold_deg=float(th), start=seat+s0, end=e, NEG_no_click_end=e0))
+    dev = max(abs(r["end"]-seat) for r in G5)
+    ndev = max(abs(r["NEG_no_click_end"]-seat) for r in G5)
+    ratio = ck["level"]["release_Nmm"]/gmax
+    g5 = dict(rows=G5, max_dev=dev, ratio=ratio, ok=bool(dev <= .5 and ratio >= 3), NEG_no_click_max_dev=ndev, neg_fails=bool(ndev > .5))
+    log(out, "dep GATE G5 gravity retention fold 0..-90 (10 deg, +-0.5 seat error): max |rest-seated| %.2f deg (<=0.5), release/gravity %.0fx (>=3) %s | NEGATIVE CONTROL level click deleted: max %.2f deg %s" % (
+        dev, ratio, "PASS" if g5["ok"] else "FAIL", ndev, "OK" if g5["neg_fails"] else "FAILED"))
+    return G2, g5
+
+
+def n3_br_dep(out, v):
+    """Deposited BR gates: clicks/settle/G3 on the min-material layers (largest play), pairs on max material,
+    G1 captivity, G2 (analytic) and G5 gravity retention, each with its controls."""
+    global BR_V_cur
+    p = BR_V[v]; BR_V_cur = p
+    P = dict(head2=br_head2d(p), beam2=br_beam2d(p))
+    rows = read(out/"parts.json")
+    H = P["head2"]
+    Bn = dep_bands(out, p, H, grow=False)
+    Bx = dep_bands(out, p, H, grow=True)
+    T = p["to_deg"]
+    mk = lambda arm=True, rod=0.: Play2Ddep(p, Bn, arm=arm, rod=rod)
+    t0 = time.time()
+    r2 = n3_br_gates2d(out, v, P, rows, tag="dep", c_note="deposited, min material (largest play); pairs max material",
+                       mk=mk, pairs_fn=pairs_dep(p, Bx, T))
+    log(out, "dep clicks/G3 in %.0f s" % (time.time()-t0))
+    g1 = n3_g1_dep(out, p, Bn, Bn["D"], T)
+    G2, G5 = n3_g2_g5(out, p, r2["Q"], r2["clicks"], rows, mk())
+    write(out/"gates-dep.json", jsafe(dict(G1=g1, G2=G2, G5=G5)))
+    return r2, g1, G2, G5
+
+
+if __name__ == "__main__" and sys.argv[1].startswith("n3-br"):
+    _out = Path(sys.argv[2]); _v = sys.argv[3]
+    if sys.argv[1] == "n3-br-cad":
+        if BR_V[_v].get("rod"):
+            _P, _rows = n3_br_parts(_out, _v)
+            n3_br_gates2d(_out, _v, _P, _rows)
+        else:
+            n3_br_cad(_out, _v)
+    if sys.argv[1] == "n3-br-slice":
+        n3_br_slice(_out)
+    if sys.argv[1] == "n3-br-dep":
+        n3_br_dep(_out, _v)
+
+
+# ---- N3-A6: local P1 relief pockets for the BR v3 leg (and the mirrored BL) in Fuselage-1 ----------------------------
+A6_BOX = dict(x=(97.10, 98.23), y=(5.45, 8.55), z0=5.27, depth=.88)
+
+
+def a6_moving(root, configs=True):
+    """The BR fold moving set of c3_gear_pose.n3_fold: v3 leg minus the frozen hub (and fold detent tooth) and the
+    beam + BR1-3 at the deposited level seat, +-0.5 deg index and the deposited radial play in 8 directions."""
+    import c3_gear_pose as GP
+    _, P, A, _ = stations("B")
+    hub = (slab(sh.Point(0, 0).buffer(1.15, 64), -4.05, -.95, P, frame(A))
+           + slab(sh.Point(0, 0).buffer(1.50, 64), -2.65, -.95, P, frame(A)))
+    out = [array_mesh(root/GP.RUNS["main_n3"]/"parts/leg-BR.npz") - hub]
+    if configs:
+        S = GP.n3_state(root)
+        wheels = GP.rotors(root)
+        phi0, d0 = S["level"]
+        play = float(read(root/GP.RUNS["main_n3"]/"gates-dep.json")["G1"]["radial_play"])
+        cf = [(phi0+s, d0) for s in (0., -.5, .5)] + [(phi0+s, (play*np.cos(np.deg2rad(t)), play*np.sin(np.deg2rad(t))))
+                                                     for t in np.arange(0., 360., 45.) for s in (-.5, .5)]
+        for phi, d in cf:
+            out.append(union(list(GP.n3_truck(root, wheels, phi, d).values())))
+    return out, np.asarray(P, float), np.asarray(A, float)
+
+
+def a6_sweep_dist(grid, moving, P, A, c, step=.25, s=.02):
+    """min over fold angle 0..-90 (step deg) of the distance from body-frame grid points to the moving surfaces
+    (dense samples, edge <= s); +inf beyond c+0.1."""
+    import trimesh
+    from scipy.spatial import cKDTree
+    E = frame(A)
+    def lf(X):
+        Y = X-P
+        return np.c_[Y@E[0], Y@E[1], Y@E[2]]
+    G = lf(grid)
+    ra, aa = np.hypot(G[:, 0], G[:, 1]), G[:, 2]
+    lim = c+.1
+    samples = []
+    for m in moving:
+        v, f = arr(m)
+        L = lf(v)
+        r, a = np.hypot(L[:, 0], L[:, 1]), L[:, 2]
+        keep = ((r > ra.min()-lim-.3) & (r < ra.max()+lim+.3) & (a > aa.min()-lim-.3) & (a < aa.max()+lim+.3))
+        ff = f[keep[f].any(1)]
+        print("A6 part faces %d of %d" % (len(ff), len(f)), flush=True)
+        if not len(ff):
+            continue
+        tm = trimesh.Trimesh(v, ff, process=False)
+        vv, f2 = trimesh.remesh.subdivide_to_size(tm.vertices, tm.faces, max_edge=s, max_iter=40)
+        samples.append(np.vstack([vv, vv[f2].mean(1)]))
+    print("A6 samples %d" % sum(map(len, samples)), flush=True)
+    if not samples:
+        return np.full(len(grid), np.inf), 0
+    S = lf(np.vstack(samples))
+    rs, as_ = np.hypot(S[:, 0], S[:, 1]), S[:, 2]
+    # Keep the samples whose fold arc (body angle phi_s + th, th in [-90, 0]) passes the grid's angular range.
+    pg = np.arctan2(G[:, 1], G[:, 0]); pc = np.angle(np.exp(1j*pg).mean())
+    wg = np.angle(np.exp(1j*(pg-pc)))
+    dl = lim/max(ra.min(), 1.)
+    ws = np.angle(np.exp(1j*(np.arctan2(S[:, 1], S[:, 0])-pc)))
+    arc = (ws >= wg.min()-dl) & (ws-np.pi/2 <= wg.max()+dl)
+    S = S[(rs > ra.min()-lim) & (rs < ra.max()+lim) & (as_ > aa.min()-lim) & (as_ < aa.max()+lim) & arc]
+    if not len(S):
+        return np.full(len(grid), np.inf), 0
+    tree = cKDTree(S)
+    d = np.full(len(grid), np.inf)
+    n = int(round(90./step))
+    for i in range(n+1):
+        th = -np.deg2rad(i*step)
+        # leg at angle th: x_leg' = R(th) x_leg; point q seen in the leg frame at angle th: R(-th) q (rotation about e3).
+        c_, s_ = np.cos(-th), np.sin(-th)
+        Q = np.c_[c_*G[:, 0]-s_*G[:, 1], s_*G[:, 0]+c_*G[:, 1], G[:, 2]]
+        dd, _ = tree.query(Q, distance_upper_bound=lim, workers=-1)
+        np.minimum(d, dd, out=d)
+    return d, len(S)
+
+
+BODY_A6 = R/"fair-08n"
+
+
+def a6_pocket_solid(root, h=.02, c=.20, step=.25, zmax=None, configs=False, wall=.55):
+    """Pocket = {q in A6 box : swept distance < c}, meshed by level set and clipped to the box (BR side, +y)."""
+    b = A6_BOX
+    zmax = zmax or b["z0"]+3.
+    t0 = time.time()
+    moving, P, A = a6_moving(root, configs=configs)
+    print("A6 moving set %d parts [%.0f s]" % (len(moving), time.time()-t0), flush=True)
+    xs = np.arange(b["x"][0]-2*h, b["x"][1]+2*h+1e-9, h)
+    ys = np.arange(b["y"][0]-2*h, b["y"][1]+2*h+1e-9, h)
+    zs = np.arange(b["z0"]-2*h, zmax+2*h+1e-9, h)
+    X, Y, Z = np.meshgrid(xs, ys, zs, indexing="ij")
+    grid = np.c_[X.ravel(), Y.ravel(), Z.ravel()]
+    d, ns = a6_sweep_dist(grid, moving, P, A, c, step=step)
+    print("A6 sweep distance: %d grid points, %d samples [%.0f s]" % (len(grid), ns, time.time()-t0), flush=True)
+    D = (c-np.minimum(d, c+.1))   # >0 inside the pocket
+    if wall:
+        # Keep >= wall of CAD material under the uncut OML: D <= signed depth below U (positive inside) - wall.
+        import trimesh
+        from scipy.spatial import cKDTree
+        U = np.load(BODY_A6/"uncut-detailed-support.npz")
+        uv, uf = U["v"].astype("d"), U["f"].astype("i8")
+        lo, hi = grid.min(0)-1.5, grid.max(0)+1.5
+        lo[1], hi[1] = -hi[1], hi[1]
+        cen = uv[uf].mean(1)
+        sel = uf[((cen > lo) & (cen < hi)).all(1)]
+        tm = trimesh.Trimesh(uv, sel, process=False)
+        vv, ff = trimesh.remesh.subdivide_to_size(tm.vertices, tm.faces, max_edge=.03, max_iter=40)
+        T = vv[ff]; n = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]); n /= np.maximum(np.linalg.norm(n, axis=1)[:, None], 1e-30)
+        pts = T.mean(1)
+        dd, ii = cKDTree(pts).query(grid, workers=-1)
+        sd = -np.sign(np.einsum("ij,ij->i", n[ii], grid-pts[ii]))*dd
+        D = np.minimum(D, sd-wall)
+        print("A6 OML keep-out: %d U samples, %d grid points limited by the %.2f wall" % (len(pts), int(((sd-wall) < c-np.minimum(d, c+.1)).sum()), wall), flush=True)
+    # Close the pocket inside the box (no clip-plane faces in the body): D <= depth inside the box - h/2.
+    inb = np.minimum.reduce([grid[:, 0]-b["x"][0], b["x"][1]-grid[:, 0], grid[:, 1]-b["y"][0], b["y"][1]-grid[:, 1], grid[:, 2]-b["z0"]])
+    D = np.minimum(D, inb-h/2)
+    D = D.reshape(X.shape)
+    from scipy.interpolate import RegularGridInterpolator
+    f = RegularGridInterpolator((xs, ys, zs), D, bounds_error=False, fill_value=-1.)
+    lo, hi = [xs[0], ys[0], zs[0]], [xs[-1], ys[-1], zs[-1]]
+    m = md.Manifold.level_set(lambda x, y, z: float(f((x, y, z))), lo+hi, h)
+    clip = box((b["x"][0], b["y"][0], b["z0"]), (b["x"][1], b["y"][1], zmax+1))
+    return m ^ clip, dict(grid=len(grid), samples=ns, h=h, c=c, step=step, inside_grid=int((D > 0).sum()))
+
+
+def a6_faces(v, f, keep):
+    """Face set as sorted vertex-coordinate byte keys, for faces whose three vertices satisfy keep."""
+    sel = f[keep[f].all(1)]
+    T = v[sel]
+    T = T[np.lexsort(T.reshape(len(T), -1).T[::-1])] if False else T
+    k = np.sort(np.ascontiguousarray(T.reshape(len(T), 3, 3)).view(f"V{3*T.itemsize}").reshape(len(T), 3), axis=1)
+    return set(map(bytes, np.ascontiguousarray(k).view(f"V{9*T.itemsize}").ravel()))
+
+
+def a6_inbox(V, eps=1e-9):
+    b = A6_BOX
+    return (V[:, 0] >= b["x"][0]-eps) & (V[:, 0] <= b["x"][1]+eps) & (np.abs(V[:, 1]) >= b["y"][0]-eps) & \
+        (np.abs(V[:, 1]) <= b["y"][1]+eps) & (V[:, 2] >= b["z0"]-eps)
+
+
+def a6_surface_dist(pts, v, f, roi_lo, roi_hi):
+    import trimesh
+    c = v[f].mean(1)
+    sel = f[((c >= roi_lo) & (c <= roi_hi)).all(1)]
+    tm = trimesh.Trimesh(v, sel, process=False)
+    return trimesh.proximity.closest_point(tm, pts)[1]
+
+
+def a6_cut(v, f, pocket, grid=2.**-16):
+    """Subtract the pocket; vertices off the old mesh are rounded to the export grid (float32 like c3_detail)."""
+    m = md.Manifold(md.Mesh64(np.asarray(v, "d"), np.asarray(f, "u8"))) - pocket
+    a = m.to_mesh64()
+    nv, nf = a.vert_properties[:, :3].copy(), a.tri_verts.astype("i8")
+    return m, nv, nf
+
+
+def a6_unpinch(pk, r=.03):
+    """Level-set pinches (two pocket lobes touching at one point -> coincident vertices that an STL weld merges into a
+    non-manifold vertex): bridge each with a ball of radius r (adds <= r to depth, removes <= r of CAD wall)."""
+    for it in range(4):
+        z = pk.to_mesh64(); v = z.vert_properties[:, :3]
+        u, cnt = np.unique(v, axis=0, return_counts=True)
+        pts = u[cnt > 1]
+        print("A6 unpinch pass %d: %d coincident positions" % (it, len(pts)), flush=True)
+        if not len(pts):
+            return pk
+        for q in pts:
+            pk = pk + md.Manifold.sphere(r, 16).translate(tuple(map(float, q)))
+    raise ValueError("A6 pocket pinches persist")
+
+
+def n3_pocket(src, dst, h=.025, c=.21, step=.5, zmax=6.95, control=None, wall=.55, cached=None):
+    """N3-A6 named P1 mesh step after the published body chain: fair-08n Fuselage-1 minus the BR pocket and its BL
+    mirror (swept v3 BR leg fold envelope + c, clipped to the A6 box). Writes dst (fair-08p) with links to every
+    other fair-08n input."""
+    import os
+    import shutil
+    from c3_audit import topo
+    t0 = time.time()
+    dst.mkdir()
+    (dst/"parts").mkdir()
+    if cached:   # the a6_pocket_solid output saved by an earlier run with the same arguments
+        pk, info = array_mesh(cached), dict(cached=str(cached), h=h, c=c, step=step, wall=wall)
+    else:
+        pk, info = a6_pocket_solid(R, h=h, c=c, step=step, zmax=zmax, wall=wall)
+    pk = a6_unpinch(pk)
+    print("A6 pocket BR %.4f mm3 %s [%.0f s]" % (pk.volume(), info, time.time()-t0), flush=True)
+    save_mesh(dst/"pocket-BR.npz", pk)
+    res, ok, cut = a6_check(src, pk, info)
+    if not ok:
+        raise ValueError(("A6 CAD gates", res))
+    return a6_write(src, dst, res, ok, cut)
+
+
+def a6_check(src, pk, info, bl=True):
+    from c3_audit import topo
+    t0 = time.time()
+    pocket = pk + pk.transform(np.c_[np.diag([1., -1., 1.]), np.zeros(3)]) if bl else pk
+    from c3_detail import n2_pack_repair, shared_float32
+    old32 = np.load(src/"parts/Fuselage-1.npz"); old64 = np.load(src/"parts/Fuselage-1-fs64.npz")
+    m64, v64, f64 = a6_cut(old64["v"], old64["f"], pocket)
+    # Same export packing as c3_detail one-piece: local needle repair (inside the A6 boxes only) + shared 2**-16 grid.
+    meshes = [(v64, f64)] + [(np.load(src/f"parts/Fuselage-{k}-fs64.npz")["v"], np.load(src/f"parts/Fuselage-{k}-fs64.npz")["f"].astype("i8")) for k in (2, 3, 4)]
+    meshes, repair = n2_pack_repair(meshes, lambda V: a6_inbox(V, 1e-6))
+    packed, rounding = shared_float32(meshes, grid=2.**-16)
+    v64, f64 = meshes[0]; p32, f32 = packed[0].copy(), meshes[0][1]
+    # Vertices kept from fair-08n keep their published float32 values exactly (the exterior is unchanged by construction).
+    key64 = np.ascontiguousarray(old64["v"]).view("V24").ravel()
+    srt = np.argsort(key64)
+    kv = np.ascontiguousarray(v64).view("V24").ravel()
+    pos = np.clip(np.searchsorted(key64[srt], kv), 0, len(srt)-1)
+    hit = key64[srt][pos] == kv
+    p32[hit] = old32["v"][srt[pos[hit]]]
+    same = {k: bool(packed[k-1].shape == np.load(src/f"parts/Fuselage-{k}.npz")["v"].shape and (packed[k-1] == np.load(src/f"parts/Fuselage-{k}.npz")["v"]).all()) for k in (2, 3, 4)}
+    if not all(same.values()):
+        raise ValueError(("A6 packing changed slots 2-4", same))
+    m32 = md.Manifold(md.Mesh64(p32.astype("d"), f32.astype("u8")))
+    o64 = np.ascontiguousarray(old64["v"]).view("V24").ravel()
+    new = ~np.isin(np.ascontiguousarray(v64).view("V24").ravel(), o64)
+    v32 = v64
+    st = topo(p32.astype("d"), f32)
+    st["duplicate_positions"] = int(len(p32)-len(np.unique(p32, axis=0)))
+    print("A6 packing: repair %s rounding %s slots 2-4 identical %s" % (repair, rounding, same), flush=True)
+    print("A6 cut: %d new vertices (all in box: %s), topology %s [%.0f s]" % (new.sum(), bool(a6_inbox(v32[new]).all()), st, time.time()-t0), flush=True)
+    # Gate 1 exterior: zero vertex/face delta outside the box, float32 and native64.
+    g1 = {}
+    for tag, (ov, of_, nv, nf) in (("f32", (old32["v"], old32["f"], p32, f32)), ("fs64", (old64["v"], old64["f"], v64, f64))):
+        oo, no = ~a6_inbox(ov.astype("d"), 1e-6), ~a6_inbox(nv.astype("d"), 1e-6)
+        A, B = a6_faces(ov, of_, oo), a6_faces(nv.astype(ov.dtype), nf, no)
+        VA = set(map(bytes, np.ascontiguousarray(ov[oo]).view(f"V{3*ov.itemsize}").ravel()))
+        VB = set(map(bytes, np.ascontiguousarray(nv.astype(ov.dtype)[no]).view(f"V{3*ov.itemsize}").ravel()))
+        g1[tag] = dict(faces_out=len(A), face_delta=len(A ^ B), vertex_delta=len(VA ^ VB))
+    # Depth below the old bay wall and CAD wall to the uncut OML for every new vertex.
+    U = np.load(src/"uncut-detailed-support.npz")
+    lo, hi = np.array([96.6, -9.1, 4.4]), np.array([98.8, 9.1, 9.0])
+    nvv = v32[new]
+    depth = a6_surface_dist(nvv, old32["v"].astype("d"), old32["f"], lo, hi)
+    wall = a6_surface_dist(nvv, U["v"].astype("d"), U["f"], lo, hi)
+    # OML unchanged: old faces in the box ROI lying on U (<= 0.005) all survive.
+    V0 = old32["v"].astype("d")
+    roi = ((V0 >= lo) & (V0 <= hi)).all(1)
+    du = np.full(len(V0), np.inf)
+    du[roi] = a6_surface_dist(V0[roi], U["v"].astype("d"), U["f"], lo-.5, hi+.5)
+    oml = du <= .005
+    OA, OB = a6_faces(old32["v"], old32["f"], oml), a6_faces(p32, f32, np.ones(len(p32), bool))
+    oml_lost = len(OA-OB)
+    others = {k: float((array_mesh(src/f"parts/Fuselage-{k}.npz") ^ pocket).volume()) for k in (2, 3, 4)}
+    removed = float(md.Manifold(md.Mesh64(old32["v"].astype("d"), old32["f"].astype("u8"))).volume()-m32.volume())
+    res = dict(info=info, pocket_BR_mm3=pk.volume(), removed_mm3=removed, new_vertices=int(new.sum()), topology=st,
+               exterior=g1, oml_faces=len(OA), oml_faces_lost=oml_lost, depth_max=float(depth.max()), depth_at=nvv[np.argmax(depth)].tolist(),
+               cad_wall_min=float(wall.min()), wall_at=nvv[np.argmin(wall)].tolist(), others_overlap=others, packing=dict(repair=repair, rounding=rounding),
+               pocket_bbox=np.array(pocket.bounding_box()).tolist())
+    ok = all(r["face_delta"] == 0 and r["vertex_delta"] == 0 for r in g1.values()) and oml_lost == 0 and res["depth_max"] <= A6_BOX["depth"] \
+        and res["cad_wall_min"] >= .45 and max(others.values()) < 1e-9 and a6_inbox(v32[new]).all() \
+        and st["duplicate_positions"] == 0 and not any(st[k] for k in ("open", "three", "four", "higher", "duplicates", "zero", "bowties", "crossings"))
+    print("A6 CAD: removed %.4f mm3 (both pockets), depth max %.3f at %s (<= 0.88), CAD wall to uncut OML min %.3f at %s, OML faces %d lost %d, "
+          "exterior delta %s, slots 2-4 overlap %s -> %s" % (removed, res["depth_max"], np.round(res["depth_at"], 2).tolist(), res["cad_wall_min"],
+                                                          np.round(res["wall_at"], 2).tolist(), len(OA), oml_lost, g1, others, "PASS" if ok else "FAIL"), flush=True)
+    return res, ok, (m32, p32, f32, v64, f64, st)
+
+
+def a6_write(src, dst, res, ok, cut):
+    import os
+    m32, p32, f32, v64, f64, st = cut
+    t0 = time.time()
+    rec = read(src/"one-piece.json")
+    def stored(p, v, f):
+        with p.open("xb") as fh:
+            np.savez(fh, v=v, f=f)
+        return ref(p)
+    slot = dict(rec["slots"]["1"])
+    slot["native64"] = stored(dst/"parts/Fuselage-1-fs64.npz", v64, f64.astype("i4"))
+    slot["mesh"] = stored(dst/"parts/Fuselage-1.npz", p32, f32.astype("i4"))
+    slot.update(topology=st, triangles=len(f32), vol_mm3=m32.volume())
+    from c3_audit import topo, weld
+    slot["merged"] = topo(*weld(p32.astype("d"), f32))
+    rec["slots"]["1"] = slot
+    rec["a6_pocket"] = dict(res, ok=bool(ok), source=ref(src/"one-piece.json"), box=A6_BOX, method="swept v3 BR leg fold envelope (0..-90 about the frozen trunnion, hub excluded as n3_fold) + c, level set, clipped to the box; BL mirrored in y")
+    for k in (2, 3, 4):
+        for sfx in ("", "-fs64"):
+            os.symlink(src/f"parts/Fuselage-{k}{sfx}.npz", dst/f"parts/Fuselage-{k}{sfx}.npz")
+    for p in src.iterdir():
+        if p.name not in ("parts", "body-plate", "one-piece.json"):
+            os.symlink(p, dst/p.name)
+    write(dst/"one-piece.json", jsafe(rec))
+    write(dst/"a6-pocket.json", jsafe(dict(res, ok=bool(ok))))
+    print("A6 wrote %s Fuselage-1 sha %s [%.0f s]" % (dst, slot["mesh"][1], time.time()-t0), flush=True)
+    return res, ok
+
+
+def a6_oml_control(src, dst):
+    """A6 control: the pocket pushed through the OML (along the minimum-wall normal by wall + 0.30, clipped to the
+    box) must fail the exterior diff."""
+    pk = array_mesh(dst/"pocket-BR.npz")
+    res = read(dst/"a6-pocket.json")
+    U = np.load(src/"uncut-detailed-support.npz")
+    import trimesh
+    p = np.array(res["wall_at"])
+    c = U["v"][U["f"]].mean(1)
+    sel = U["f"][((c > p-3) & (c < p+3)).all(1)]
+    q = trimesh.proximity.closest_point(trimesh.Trimesh(U["v"].astype("d"), sel, process=False), p[None])[0][0]
+    n = (q-p)/np.linalg.norm(q-p)
+    b = A6_BOX
+    clip = box((b["x"][0], b["y"][0], b["z0"]), (b["x"][1], b["y"][1], 20.))
+    pc = (pk + pk.translate(tuple(n*(res["cad_wall_min"]+.3)))) ^ clip
+    r, ok, _ = a6_check(src, pc, dict(control="pushed through OML"))
+    print("A6 NEGATIVE CONTROL pocket pushed %.3f mm along %s through the OML: OML faces lost %d, CAD wall min %.3f -> gate %s %s" % (
+        res["cad_wall_min"]+.3, np.round(n, 3).tolist(), r["oml_faces_lost"], r["cad_wall_min"], "PASS" if ok else "FAIL",
+        "NEGATIVE CONTROL OK" if not ok else "NEGATIVE CONTROL FAILED"), flush=True)
+    write(dst/"a6-control-oml.json", jsafe(dict(r, ok=bool(ok), shift=(n*(res["cad_wall_min"]+.3)).tolist())))
+    return ok
+
+
+if __name__ == "__main__" and sys.argv[1] == "n3-pocket-oml":
+    a6_oml_control(Path(sys.argv[2]), Path(sys.argv[3]))
+
+
+if __name__ == "__main__" and sys.argv[1] == "n3-pocket":
+    n3_pocket(Path(sys.argv[2]), Path(sys.argv[3]), cached=Path(sys.argv[4]) if len(sys.argv) > 4 else None)
+
+
+def a6_dep_wall(body, base, shrink=None):
+    """N3-A6 gate 2: deposited wall >= 0.45 at every layer through the pocket on the re-sliced P1. Per layer (mid
+    height), the min-material model footprint (bead radius - error) near the A6 boxes; cavity-side boundary points
+    within 0.10 of the CAD pocket section (and >= 0.20 from the uncut OML section) are measured to the deposited
+    OML-side boundary (boundary points within 0.20 of the uncut OML section). base: the same measure on fair-08n.
+    shrink: control, the pocket section grown by this into the footprint (a deeper pocket) must fail."""
+    import c3_kit as K
+    t0 = time.time()
+    b = A6_BOX
+    pk = array_mesh(body/"pocket-BR.npz")
+    pk = pk + pk.transform(np.c_[np.diag([1., -1., 1.]), np.zeros(3)])
+    zlo, zhi = np.array(pk.bounding_box())[[2, 5]]
+    U = np.load(body/"uncut-detailed-support.npz")
+    Um = md.Manifold(md.Mesh64(U["v"].astype("d"), U["f"].astype("u8")))
+    roi = box((b["x"][0]-.6, -b["y"][1]-.6, zlo-.3), (b["x"][1]+.6, b["y"][1]+.6, zhi+.3))
+    Um = Um ^ roi
+    out = {}
+    for tag, G in (("candidate", body), ("fair-08n", base)):
+        rec = read(G/"body-plate/slices.json")
+        off = np.array(rec["offset"])
+        layers = K.deposit_layers(K.plate_gcode(ref(*rec["passes"][-1]["project"])[0], 1))
+        zs = [z for z, _ in layers]
+        rows = []
+        for i, (z, beads) in enumerate(layers):
+            lh = z-(zs[i-1] if i else 0.)
+            zm = z-lh/2-off[2]
+            if zm < zlo or zm > zhi:
+                continue
+            q = [x for x in beads if not x.auxiliary]
+            win = sh.box(b["x"][0]-.6+off[0], -b["y"][1]-.6+off[1], b["x"][1]+.6+off[0], b["y"][1]+.6+off[1])
+            q = [x for x in q if x.path.intersects(win)]
+            if not q:
+                continue
+            Dp = sh.union_all(sh.buffer([x.path for x in q], [x.radius-x.error for x in q], quad_segs=12))
+            from shapely.affinity import translate as _tr
+            Dp = _tr(Dp, -off[0], -off[1])
+            PK = sh.union_all([sh.Polygon(p) for p in pk.slice(zm).to_polygons() if len(p) > 2])
+            if PK.is_empty:
+                continue
+            if shrink:
+                Dp = Dp.difference(PK.buffer(shrink))
+            Us = sh.union_all([sh.Polygon(p) for p in Um.slice(zm).to_polygons() if len(p) > 2]).boundary
+            bd = Dp.boundary.segmentize(.01)
+            P = sh.points(sh.get_coordinates(bd))
+            dU = sh.distance(P, Us)
+            inK = (sh.distance(P, PK) <= .10)
+            cav = P[inK & (dU >= .20)]
+            oml = P[dU < .20]
+            if not len(cav) or not len(oml):
+                continue
+            omlg = sh.MultiPoint(sh.get_coordinates(oml))
+            d = sh.distance(cav, omlg)
+            j = int(np.argmin(d))
+            c = sh.get_coordinates(cav[j])[0]
+            rows.append(dict(layer=i+1, z=round(float(zm), 3), wall=float(d[j]), at=[float(c[0]), float(c[1])], cavity_points=int(len(cav))))
+        w = min(rows, key=lambda r: r["wall"]) if rows else None
+        out[tag] = dict(layers=len(rows), min=w, rows=rows)
+        print("A6 deposited wall %s: %d layers through the pocket, min %.3f at layer %s z %.3f xy %s" % (
+            tag, len(rows), w["wall"] if w else -1, w and w["layer"], w and w["z"], w and np.round(w["at"], 2).tolist()), flush=True)
+    return out
+
+
+if __name__ == "__main__" and sys.argv[1] == "n3-pocket-wall":
+    _b, _o = Path(sys.argv[2]), Path(sys.argv[3])
+    _r = a6_dep_wall(_b, _o)
+    _c = a6_dep_wall(_b, _o, shrink=float(_r["candidate"]["min"]["wall"])-.30)
+    ok = _r["candidate"]["min"]["wall"] >= .45
+    nok = _c["candidate"]["min"]["wall"] < .45
+    print("GATE N3-A6 deposited wall >= 0.45 at every layer through the pocket: %d layers, min %.3f (fair-08n same points %.3f) %s"
+          " | NEGATIVE CONTROL pocket section grown %.3f into the deposit: min %.3f %s" % (
+              _r["candidate"]["layers"], _r["candidate"]["min"]["wall"], _r["fair-08n"]["min"]["wall"] if _r["fair-08n"]["min"] else -1,
+              "PASS" if ok else "FAIL", _r["candidate"]["min"]["wall"]-.30, _c["candidate"]["min"]["wall"], "NEGATIVE CONTROL OK" if nok else "NEGATIVE CONTROL FAILED"), flush=True)
+    write(_b/"a6-dep-wall.json", jsafe(dict(gate=_r, control=_c, ok=bool(ok), neg_fails=bool(nok))))
+
+
+def a6_body(root, name, base, pose):
+    """N3-A6 gate 5 (G1a/G1d with the A6 boxes) and gate 3 (stowed closure unchanged): c3_audit nose_skin's G1a cheeks
+    and its G1d vertex diff vs base, with the nose box and the two A6 boxes excluded; controls as nose_skin (base must
+    fail G1a; a 0.01 shift at x 100 must fail G1d) plus the A6 control (the pockets counted: G1d without the A6 boxes
+    must see them). Gate 3: the new pocket vertices' distance to every stowed BR/BL part and door in pose."""
+    from c3_audit import outside_changes, skin_gaps
+    from scipy.spatial import cKDTree
+    chin = lambda V: (V[:, 0] < 5.) & (np.abs(V[:, 1]) <= 3.2) & (V[:, 2] < 10.6)
+    cheeks = lambda V: ((((V[:, 0] <= 16) & (V[:, 2] >= 9.8) & (V[:, 2] < 14)) | (V[:, 0] < 2.85)) & ~chin(V)) | (V[:, 0] < 2.5)
+    rec = {}
+    for tag, G in (("candidate", root/name), ("control", root/base)):
+        P, d = skin_gaps(G, cheeks)
+        rec[tag] = dict(samples=len(P), max_mm=float(d.max()), over_010=int((d > .10).sum()))
+    g1a = rec["candidate"]["over_010"] == 0 and rec["control"]["over_010"] > 0
+    nose = (26.7, 7., 17.)
+    def changes(A, B, a6=True):
+        keep = lambda V: V[~(a6_inbox(V.astype("d"), 1e-6))] if a6 else V
+        return outside_changes(keep(A), keep(B), nose)
+    ch, ch_noa6 = {}, {}
+    for k in (1, 2, 3, 4):
+        A = np.load(root/name/"parts"/f"Fuselage-{k}.npz")["v"]; B = np.load(root/base/"parts"/f"Fuselage-{k}.npz")["v"]
+        ch[k] = changes(A, B)
+        if k == 1:
+            ch_noa6[k] = changes(A, B, a6=False)
+            S = B.copy(); S[(S[:, 0] > 100) & (S[:, 0] < 101), 2] += .01
+            ctl = changes(S, B)
+    g1d = not any(ch.values()) and ctl > 0 and ch_noa6[1] > 0
+    print("A6 G1a cheeks %s %s | control %s %d > 0.10" % ("PASS" if g1a else "FAIL", rec["candidate"], base, rec["control"]["over_010"]), flush=True)
+    print("A6 G1d outside nose box + A6 boxes vs %s: %s %s | NEGATIVE CONTROL 0.01 shift at x100: %d changed %s; A6 boxes not excluded: %d changed (pockets seen) %s" % (
+        base, "PASS" if not any(ch.values()) else "FAIL", ch, ctl, "OK" if ctl > 0 else "FAILED", ch_noa6[1], "OK" if ch_noa6[1] > 0 else "FAILED"), flush=True)
+    # Gate 3: pocket vertices vs the stowed BR/BL parts and doors.
+    new = np.load(root/name/"parts/Fuselage-1.npz")["v"].astype("d")
+    old = np.load(root/base/"parts/Fuselage-1.npz")["v"].astype("d")
+    nv = new[cKDTree(old).query(new)[0] > 1e-9]
+    dist = {}
+    for nm in ("BR-leg", "BR-beam", "BR1", "BR2", "BR3", "BR-door-inboard", "BR-door-outboard", "BL-leg", "BL-beam", "BL1", "BL2", "BL3", "BL-door-inboard", "BL-door-outboard"):
+        p = pose/"stowed"/f"{nm}.npz"
+        if p.exists():
+            m = array_mesh(p)
+            v = arr(m)[0]
+            sel = v[(v[:, 0] > 95) & (v[:, 0] < 100) & (np.abs(v[:, 1]) > 4.5) & (np.abs(v[:, 1]) < 9.5)]
+            dist[nm] = float(cKDTree(sel).query(nv)[0].min()) if len(sel) else None
+    print("A6 gate 3 stowed closure: %d new (pocket) vertices; nearest stowed part vertex %s mm; OML faces in the boxes all kept (exterior gate)" % (
+        len(nv), {k: (round(v, 3) if v is not None else None) for k, v in dist.items()}), flush=True)
+    write(root/name/"a6-body.json", jsafe(dict(G1a=rec, G1d=dict(changed=ch, control=ctl, a6_not_excluded=ch_noa6), pass_G1a=g1a, pass_G1d=g1d, gate3_stowed_vertex_dist=dist)))
+    return g1a and g1d
+
+
+if __name__ == "__main__" and sys.argv[1] == "n3-pocket-body":
+    a6_body(Path(sys.argv[2]), sys.argv[3], sys.argv[4], Path(sys.argv[5]))

@@ -1,190 +1,216 @@
 {
-  "pivot": [
-    92.3278,
-    16.0,
-    11.31
-  ],
-  "pivot_drop_mm": 0.09,
-  "upper_leg_deg": 21.0,
-  "slot_clearance": 0.18,
-  "fold_WR": {
-    "sample_mm": 0.1782218597647029,
-    "lower_mm": 0.15822940034344063,
-    "witness_deg": -90.0,
-    "samples": 468
-  },
-  "fold_leg_vs_wing_host": {
-    "sample_mm": 0.17997495084974086,
-    "lower_mm": 0.15999534562761106,
-    "witness_deg": -0.0,
-    "samples": 426
-  },
-  "fold_leg_vs_hull_cut": {
-    "sample_mm": 0.17997590247235984,
-    "lower_mm": 0.15999629725023004,
-    "witness_deg": -90.0,
-    "samples": 426
-  },
-  "NEG_wrong_order_BR_down": {
-    "sample_mm": 0.0,
-    "lower_mm": -0.01999245942126225,
-    "witness_deg": -23.704496788008566,
-    "samples": 468
-  },
-  "c3_axles_fold_WR_rotors_new_pivot": {
-    "sample_mm": 0.1782218597647029,
-    "lower_mm": 0.15822940034344063,
-    "witness_deg": -90.0,
-    "samples": 468
-  },
-  "pin_socket_gap_mm": {
-    "0.0": 0.14967883848578645,
-    "-45.0": 0.14967883848578412,
-    "-90.0": 0.14967883848578645
-  },
-  "bump_wall_overlap_mm3": {
-    "at_0": 0.0,
-    "at_90": 0.0,
-    "max": 0.028132698327964237,
-    "argmax_deg": 46,
-    "note": "intended ride, depth 0.13"
-  },
-  "stop": {
-    "pad_gap_down_mm": 0.0,
-    "overlap_at_plus2deg_mm3": 0.030948532997655105,
-    "pad_sweep_from_minus3": {
-      "sample_mm": 0.06359801453648171,
-      "lower_mm": 0.043602358884742266,
-      "witness_deg": -0.0,
-      "samples": 71
-    }
-  },
-  "skin_above_slot_min": [
-    93.193,
-    15.8,
-    0.5033
-  ],
-  "NEG_skin_straight_leg_pivot11.4": [
-    92.76,
-    14.0,
-    0.0054
-  ],
-  "sockets_to_outside_mm": 0.4567927333123826,
-  "notches_to_outside_mm": 0.6881098018874261,
-  "detent": {
-    "tine_t": 0.55,
-    "tine_b": 0.68,
-    "tine_L": 4.0,
-    "bump_s": 1.15,
-    "bump": 0.13,
-    "k_at_bump": 4.276322539188848,
-    "radial_N_per_tine": 0.5559219300945503,
-    "release_Nmm_two_tines_mu0": 2.214635564320683,
-    "static_Nmm": 0.6755999999999999,
-    "ratio": 3.278027774305334,
-    "strain_bump": 0.013204062788550323,
-    "pin_insert_deflection": 0.33,
-    "strain_pin_insert": 0.017015625000000003,
-    "pin_retract_midfold": 0.20868421052631578,
-    "pin_engagement_midfold": 0.11131578947368423,
-    "moment_sign": "+1.126 N mm/N: table load presses the leg into the down-stop pad"
-  },
-  "insertion": {
-    "leg_into_wing": {
-      "max_seated_mm3": 0.0,
-      "end_mm3": 6.172736766174593e-10,
-      "full_swept_intersection_mm3": 0.5751367938101247,
-      "min_clearance_lower_capped_at_060": 0.0,
-      "source_faces": 4684,
-      "convex_hierarchy_nodes": 375,
-      "intersection_volume_numerical_upper": 0.5751367941851248
-    },
-    "leg_into_hull": {
-      "max_seated_mm3": 0.0,
-      "end_mm3": 0.0,
-      "full_swept_intersection_mm3": 0.0,
-      "min_clearance_lower_capped_at_060": 0.6,
-      "source_faces": 0,
-      "convex_hierarchy_nodes": 0,
-      "intersection_volume_numerical_upper": 0.0
-    },
-    "legcore_into_wing": {
-      "max_seated_mm3": 0.0,
-      "end_mm3": 0.0,
-      "full_swept_intersection_mm3": 0.0,
-      "min_clearance_lower_capped_at_060": 0.1799749508497402,
-      "source_faces": 4540,
-      "convex_hierarchy_nodes": 63,
-      "intersection_volume_numerical_upper": 6.3e-11
-    },
-    "pins_bumps_into_wing": {
-      "max_seated_mm3": 0.0,
-      "end_mm3": 0.0,
-      "full_swept_intersection_mm3": 0.5751367931928504,
-      "min_clearance_lower_capped_at_060": 0.0,
-      "source_faces": 132,
-      "convex_hierarchy_nodes": 263,
-      "intersection_volume_numerical_upper": 0.5751367934558503
-    },
-    "WR1_into_journal": {
-      "max_seated_mm3": 0.0,
-      "end_mm3": 0.0,
-      "full_swept_intersection_mm3": 0.2167658390063494,
-      "min_clearance_lower_capped_at_060": 0.0,
-      "source_faces": 2933,
-      "convex_hierarchy_nodes": 1073,
-      "intersection_volume_numerical_upper": 0.2167658400793494
-    },
-    "NEG_WR1_into_filled_journal": {
-      "max_seated_mm3": 0.0,
-      "end_mm3": 1.7711701856156274,
-      "full_swept_intersection_mm3": 3.3757041438430906,
-      "min_clearance_lower_capped_at_060": 0.0,
-      "source_faces": 2933,
-      "convex_hierarchy_nodes": 2229,
-      "intersection_volume_numerical_upper": 3.3757041460720907
-    }
-  },
-  "door": {
-    "volume_mm3": 10.621444972438368,
-    "stowed_gap_to_host": 0.1799999999999926,
-    "down_gap_to_rotors": 0.6,
-    "residual_opening_mm2_x0": 1.6412667712237692,
-    "residual_bounds_uw": [
-      -1.405,
-      -2.187,
-      1.162,
-      -0.787
-    ]
-  },
-  "oml": {
-    "leg": {
-      "min_inside_mm": 0.064635020077068,
-      "at": [
-        92.251,
-        11.732,
-        8.121
-      ],
-      "measure": "vertical depth above the lower OML (uncut fairing+Wing-R-3, first hit from below), outside the closed W well-door footprint",
-      "face_points": 7032,
-      "section_min_mm": 0.8304436701915847,
-      "section_p01_mm": 0.8318868013479396,
-      "section_min_at": [
-        92.976,
-        12.226,
-        8.332
-      ],
-      "trim_removed_mm3": 0.19695480995681436
-    },
-    "NEG_run7_leg": {
-      "min_inside_mm": -0.0032670223187381,
-      "at": [
-        93.274,
-        12.912,
-        8.508
-      ],
-      "measure": "vertical depth above the lower OML (uncut fairing+Wing-R-3, first hit from below), outside the closed W well-door footprint"
-    },
-    "ok": true
+ "pivot": [
+  92.3278,
+  16.0,
+  11.31
+ ],
+ "pivot_drop_mm": 0.09,
+ "upper_leg_deg": 21.0,
+ "slot_clearance": 0.18,
+ "fold_WR": {
+  "sample_mm": 0.1782218597647029,
+  "lower_mm": 0.15822940034344063,
+  "witness_deg": -90.0,
+  "samples": 468
+ },
+ "fold_leg_vs_wing_host": {
+  "sample_mm": 0.17997495084974086,
+  "lower_mm": 0.15999534562761106,
+  "witness_deg": -0.0,
+  "samples": 426
+ },
+ "fold_leg_vs_hull_cut": {
+  "sample_mm": 0.17997590247235984,
+  "lower_mm": 0.15999629725023004,
+  "witness_deg": -90.0,
+  "samples": 426
+ },
+ "NEG_wrong_order_BR_down": {
+  "sample_mm": 0.0,
+  "lower_mm": -0.01999245942126225,
+  "witness_deg": -23.704496788008566,
+  "samples": 468
+ },
+ "c3_axles_fold_WR_rotors_new_pivot": {
+  "sample_mm": 0.1782218597647029,
+  "lower_mm": 0.15822940034344063,
+  "witness_deg": -90.0,
+  "samples": 468
+ },
+ "pin_socket_gap_mm": {
+  "0.0": 0.14967883848578645,
+  "-45.0": 0.14967883848578412,
+  "-90.0": 0.14967883848578645
+ },
+ "bump_wall_overlap_mm3": {
+  "at_0": 0.0,
+  "at_90": 0.0,
+  "max": 0.028132698327964237,
+  "argmax_deg": 46,
+  "note": "intended ride, depth 0.13"
+ },
+ "stop": {
+  "pad_gap_down_mm": 0.0,
+  "overlap_at_plus2deg_mm3": 0.030948532997655105,
+  "pad_sweep_from_minus3": {
+   "sample_mm": 0.06359801453648171,
+   "lower_mm": 0.043602358884742266,
+   "witness_deg": -0.0,
+   "samples": 71
   }
+ },
+ "skin_above_slot_min": [
+  93.193,
+  15.8,
+  0.5033
+ ],
+ "NEG_skin_straight_leg_pivot11.4": [
+  92.76,
+  14.0,
+  0.0054
+ ],
+ "sockets_to_outside_mm": 0.4567927333123826,
+ "notches_to_outside_mm": 0.6881098018874261,
+ "detent": {
+  "tine_t": 0.55,
+  "tine_b": 0.68,
+  "tine_L": 4.0,
+  "bump_s": 1.15,
+  "bump": 0.13,
+  "k_at_bump": 4.276322539188848,
+  "radial_N_per_tine": 0.5559219300945503,
+  "release_Nmm_two_tines_mu0": 2.214635564320683,
+  "static_Nmm": 0.6755999999999999,
+  "ratio": 3.278027774305334,
+  "strain_bump": 0.013204062788550323,
+  "pin_insert_deflection": 0.33,
+  "strain_pin_insert": 0.017015625000000003,
+  "pin_retract_midfold": 0.20868421052631578,
+  "pin_engagement_midfold": 0.11131578947368423,
+  "moment_sign": "+1.126 N mm/N: table load presses the leg into the down-stop pad"
+ },
+ "insertion": {
+  "leg_into_wing": {
+   "max_seated_mm3": 0.0,
+   "end_mm3": 6.172736766174593e-10,
+   "full_swept_intersection_mm3": 0.5751367938101247,
+   "min_clearance_lower_capped_at_060": 0.0,
+   "source_faces": 4684,
+   "convex_hierarchy_nodes": 375,
+   "intersection_volume_numerical_upper": 0.5751367941851248
+  },
+  "leg_into_hull": {
+   "max_seated_mm3": 0.0,
+   "end_mm3": 0.0,
+   "full_swept_intersection_mm3": 0.0,
+   "min_clearance_lower_capped_at_060": 0.6,
+   "source_faces": 0,
+   "convex_hierarchy_nodes": 0,
+   "intersection_volume_numerical_upper": 0.0
+  },
+  "legcore_into_wing": {
+   "max_seated_mm3": 0.0,
+   "end_mm3": 0.0,
+   "full_swept_intersection_mm3": 0.0,
+   "min_clearance_lower_capped_at_060": 0.1799749508497402,
+   "source_faces": 4540,
+   "convex_hierarchy_nodes": 63,
+   "intersection_volume_numerical_upper": 6.3e-11
+  },
+  "pins_bumps_into_wing": {
+   "max_seated_mm3": 0.0,
+   "end_mm3": 0.0,
+   "full_swept_intersection_mm3": 0.5751367931928504,
+   "min_clearance_lower_capped_at_060": 0.0,
+   "source_faces": 132,
+   "convex_hierarchy_nodes": 263,
+   "intersection_volume_numerical_upper": 0.5751367934558503
+  },
+  "WR1_into_journal": {
+   "max_seated_mm3": 0.0,
+   "end_mm3": 0.0,
+   "full_swept_intersection_mm3": 0.2167658390063494,
+   "min_clearance_lower_capped_at_060": 0.0,
+   "source_faces": 2933,
+   "convex_hierarchy_nodes": 1073,
+   "intersection_volume_numerical_upper": 0.2167658400793494
+  },
+  "NEG_WR1_into_filled_journal": {
+   "max_seated_mm3": 0.0,
+   "end_mm3": 1.7711701856156274,
+   "full_swept_intersection_mm3": 3.3757041438430906,
+   "min_clearance_lower_capped_at_060": 0.0,
+   "source_faces": 2933,
+   "convex_hierarchy_nodes": 2229,
+   "intersection_volume_numerical_upper": 3.3757041460720907
+  }
+ },
+ "door": {
+  "volume_mm3": 10.621444972438368,
+  "stowed_gap_to_host": 0.1799999999999926,
+  "down_gap_to_rotors": 0.6,
+  "residual_opening_mm2_x0": 1.6412667712237692,
+  "residual_bounds_uw": [
+   -1.405,
+   -2.187,
+   1.162,
+   -0.787
+  ]
+ },
+ "oml": {
+  "leg": {
+   "min_inside_mm": 0.064635020077068,
+   "at": [
+    92.251,
+    11.732,
+    8.121
+   ],
+   "measure": "vertical depth above the lower OML (uncut fairing+Wing-R-3, first hit from below), outside the closed W well-door footprint",
+   "face_points": 7032,
+   "section_min_mm": 0.8304436701915847,
+   "section_p01_mm": 0.8318868013479396,
+   "section_min_at": [
+    92.976,
+    12.226,
+    8.332
+   ],
+   "trim_removed_mm3": 0.19695480995681436
+  },
+  "NEG_run7_leg": {
+   "min_inside_mm": -0.0032670223187381,
+   "at": [
+    93.274,
+    12.912,
+    8.508
+   ],
+   "measure": "vertical depth above the lower OML (uncut fairing+Wing-R-3, first hit from below), outside the closed W well-door footprint"
+  },
+  "ok": true
+ },
+ "fold_WR_N3": {
+  "sample_mm": 0.14903421170827222,
+  "lower_mm": 0.12903630643918226,
+  "witness_deg": -78.75,
+  "samples": 465,
+  "definition": "published fixed level truck (WR legcore = leg - pins - bumps - stop pad, minus the hub journal R1.95 over x 90.80-93.50: the hub turns in the wing in line contact R1.844 about the pivot at every angle, excluded as the BR trunnion hub is) folded 0..-90 deg about the published pivot against Fuselage-1..4 + N3 Wing-R-3 + BR stowed (leg, beam, rotors) + WR door open, ROI x84-101 y8-26",
+  "kit09_same_sweep": {
+   "sample_mm": 0.14903421170827222,
+   "lower_mm": 0.12903630643918226,
+   "witness_deg": -78.75,
+   "samples": 465
+  },
+  "non_regression": {
+   "rule": "lower >= min(0.15, kit-09 - 0.005)",
+   "delta_vs_kit09_mm": 0.0,
+   "ok": true
+  },
+  "NEG_bogie_plus5": {
+   "sample_mm": 0.0,
+   "lower_mm": -0.01997680471255887,
+   "witness_deg": -58.347457627118644,
+   "samples": 473
+  },
+  "neg_fails": true,
+  "note": "supersedes no published entry: fold_WR (0.178 / 0.158) is run9's sweep against its wing host only; the N3 sweep adds the body, the BR stowed and the open door, and reads 0.149 / 0.129 on kit-09 and kit-10c alike (WR/WL are the published gear, A1-5)"
+ }
 }
