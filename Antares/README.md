@@ -46,11 +46,14 @@ Round 20 separates the two jobs:
 | --- | --- |
 | `agents/ref/` | `dimensions.json` (factory dimensions at scale), the registered cameras of the photographs (`cameras/`), the feature lines traced on them (`lines/`), the wheel circles and the protected cues. The photographs and brochure pages themselves are never committed. |
 | `agents/OWNER_REMARKS.md` | Every remark the owner has made, R1–R39, and the trim sheet. |
-| `REVIEW.md` | The review log, Steps 0–60 onwards. |
+| `REVIEW.md` | The review log, Steps 0–61 onwards. |
+| `scripts/refs.py` | Registers the photographs' cameras and triangulates 3D points from several photographs (bundle adjustment); writes `agents/ref/points-solved.json`. |
+| `scripts/design.py`, `scripts/design_seed.py` | The round-20 design stage: `seed [--keep design.json]`, `tune <curves> [--group]`, `sheets` (the design book in `views/r20/`, photo overlays outside the repository). |
+| `agents/ref/design.json` | The design: 37 typed curves (profiles, band plans, lines drawn on the bands, lamps, grille, plate) with their evidence and rules. |
 | `scripts/blueprint.py` | The round-19 station table generator, kept to seed the first round-20 design. |
 | `Exterior-study.blend` | Round 19, iteration 37: the comparison and fallback until round 20 ships a body. |
 | `views/` | Renders of the earlier rounds, which the REVIEW.md history refers to (`views/r19/`); round 20 goes in `views/r20/`. |
 
 ## Status
 
-**Round 20, design stage.** The references are being upgraded (new cameras, triangulated points) and the first design sheets drawn. See REVIEW.md, Step 60 onwards.
+**Round 20, design stage: first design book published (round d5).** S2 passes. S1 (0.62), S3 (0.72) and S4 (0.62) are within about 0.3 mm of their limits, each on a few rows, with the STILL-WRONG list in REVIEW.md Step 61. The panel reviews the book next and rules when the 3D build starts.

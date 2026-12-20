@@ -2465,3 +2465,67 @@ The defender's list of what already reads right is kept as the protected cues:
   - `Exterior-study.blend` (iteration 37) as the comparison and fallback;
   - `blueprint.py` and `stations.json` to seed the first design round;
   - the 12 cameras, the photo traces, the wheel circles and the protected cues.
+
+## Step 61: round 20, references solved and the first design book (design rounds d1 to d5)
+
+**References.**
+- **Cameras:** eight more photographs registered with `scripts/refs.py`: five views of one white four-door, a silver front-left and rear-left, and a second green side. The solver is a bundle adjustment with a focal prior from the photo metadata.
+- **Points:** 29 points triangulated and kept at ≤ 0.3 mm. Each camera sees 3 to 15 accepted points.
+- **Traces:** 48 feature lines traced on the seven new views, each with a confidence and a note. Lines the tracer rated low are shown, not judged.
+
+**Design tool.**
+- `scripts/design.py` covers the sheets, the overlays, the tune and the joint group solves.
+- `scripts/design_seed.py` seeds the design.
+- `agents/ref/design.json` holds 37 typed curves.
+
+**What the rounds found, and the rule each produced:**
+1. **End profiles read off the side photo were too long by 0.9 to 3.0 mm.** The camera stands 621 mm away, so the outline at each height is formed by a point off the centreline. The profile checks now use the band point that actually forms the outline.
+2. **All eight band plans had a centre notch of up to 2.9 mm.** Plan curves now cross the centreline square.
+3. **Curves poked out of the body by up to 4.72 mm.** A width bound applies: the nose and tail bands end on the shoulder, and the bumpers end flush with the side.
+4. **Tuning one curve at a time oscillated.** Joint solves now run per region: nose, front bumper, tail, rear bumper, body.
+5. **Lamp and plate corners are judged at the middle of the rounded corner**, which is where a picker clicks (lamp outer bottom: 1.07 → 0.47 mm).
+6. **The other cars are not the owner's car in their trim.** Their traces of these parts are shown, not judged:
+   - Their black belt seal is not his chrome waist strip; it sits about 0.3 mm lower.
+   - The white car's front bumper bar sits about 1.1 mm lower: side return dz −1.0, grille bottom −1.15, while its lamps agree within 0.3.
+   - The rear bumpers of all three cars agree within 0.3 mm, so they stay judged.
+7. **Some traces are longer than the model line; these are judged model→trace only:**
+   - the far lamp, whose outer side is the car's silhouette;
+   - the bonnet front edge, traced on along the lamp tops;
+   - a boot-lid shut traced on down the tail face.
+
+   The silver bonnet shut is judged on its clear front half only. Its rear half is a shading step, and it had pulled the shut line 1.8 mm inboard.
+8. **Weak registration:** a photo with fewer than 6 accepted points is shown, not judged. This is the white car's rear three-quarter: its plate misses by 0.95 mm, while the same plate fits 0.16–0.37 in four other views.
+9. **Reseeding from scratch lost the better fit of the earlier rounds** (tail lamp 0.40 → 0.73). Each round now starts from the previous design (`design.py seed --keep`), and the seed only brings new settings and evidence.
+10. **S3 follows the ruling again.** The face is judged on the owner's photographs; the other cars' front views give layout only. Their lamp traces had pulled the nose band 0.6 mm off his side profile; restoring the rule moved S3's mean from 0.383 to 0.273.
+11. **The headlamp is a six-corner rounded polygon:** a raked inner end, plus the step on the bottom where the corner indicator meets the headlamp glass. One rounded quad could not follow it.
+12. **The bumper tops start on the centreline and cross it level.** The front one meets the grille bottom, which in the owner's front photo is the top of the bumper bar. The side photo judges only their side return, because it sees the end part edge-on. This removed a 3.4 mm V across the face.
+
+**Design book, round d5** (`views/r20/design-S1.png` to `design-S4.png`; the photo overlays stay outside the repository):
+
+| Sheet | Result | Mean | Max | Limit |
+| --- | --- | ---: | ---: | ---: |
+| S1 body curves | fail | 0.184 | 0.621 | 0.5 |
+| S2 line layout | pass | 0.058 | 0.109 | 0.5 |
+| S3 face | fail | 0.278 | 0.719 | 0.4 |
+| S4 tail | fail | 0.208 | 0.621 | 0.5 |
+
+Iteration 37 still fails, as it must: 1.05 on the side and 1.03 on the front.
+
+**STILL-WRONG.**
+- **Worst view:** the owner's side photograph, at the lamps and the tail.
+- **Three largest residuals:**
+  - headlamp outer bottom corner 0.72 mm (S3);
+  - headlamp inner bottom corner 0.70 mm (S3);
+  - tail upper outline 0.62 mm (S1), with the rear bumper top in the side photo 0.62 mm (S4, a three-point trace).
+- **Also over the limit:** the side-photo lamp 0.61, the front-photo grille 0.60, the silver rear plate 0.45, the side-photo tail lamp 0.42, and one 188 mm-radius sample on the front-end profile.
+- **NOT JUDGED:**
+  - the other cars' face traces (layout only);
+  - the white car's front bumper and grille;
+  - the belt seals;
+  - the weak rear three-quarter;
+  - the rear-left photo;
+  - the far side of the front photo;
+  - the far tail lamps.
+- **Owner remarks still visible:** R37/R38, smoothness and parts that meet, can only be seen once the body is built. There is no 3D yet.
+
+**Next:** the full panel at this first design-book exit. The ruling's stop rule applies (a sheet failed more than twice: deliver the best plus STILL-WRONG). The lead rules how the remaining S1/S3/S4 rows are closed and when the build starts.

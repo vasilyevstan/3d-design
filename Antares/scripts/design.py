@@ -90,23 +90,138 @@ def quad_to_cp(q, half=False, n=QUAD_N):
     if half: s0 = 0.0
     TI, TO, BO, BI = np.array([s0, zt0]), np.array([s1, zt1]), np.array([s1, zb1]), np.array([s0, zb0])
     poly = [TI, TO, BO, BI] if half else [0.5 * (TI + TO), TO, BO, BI, TI, 0.5 * (TI + TO)]
+    return _round_path(poly, [r] * len(poly), n)
+
+
+def _corner(A, C, B, r):
+    """Quadratic rounded corner at C between A and C, C and B: (P1, C, P2), r clamped to [0.15, 0.45 * each edge]."""
+    rr = max(0.15, min(r, 0.45 * np.linalg.norm(A - C), 0.45 * np.linalg.norm(B - C)))
+    return C + rr * (A - C) / (np.linalg.norm(A - C) + 1e-9), C, C + rr * (B - C) / (np.linalg.norm(B - C) + 1e-9)
+
+
+def _round_path(poly, radii, n):
     rounded = [poly[0]]
     for i in range(1, len(poly) - 1):
-        A, C, B = poly[i - 1], poly[i], poly[i + 1]
-        rr = max(0.15, min(r, 0.45 * np.linalg.norm(A - C), 0.45 * np.linalg.norm(B - C)))
-        P1 = C + rr * (A - C) / (np.linalg.norm(A - C) + 1e-9); P2 = C + rr * (B - C) / (np.linalg.norm(B - C) + 1e-9)
+        P1, C, P2 = _corner(poly[i - 1], poly[i], poly[i + 1], radii[i])
         u = np.linspace(0, 1, 9)[:, None]; rounded += list((1 - u) ** 2 * P1 + 2 * u * (1 - u) * C + u ** 2 * P2)
     rounded.append(poly[-1]); R = np.array(rounded)
     L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(R, axis=0), axis=1))]; t = np.linspace(0, L[-1], n)
     return np.c_[np.interp(t, L, R[:, 0]), np.interp(t, L, R[:, 1])]
 
 
+POLY_N = 60
+
+
+def poly_to_cp(V, n=POLY_N):
+    """Closed rounded polygon in (s, z) on a band: V = [[s, z, r], ...] in loop order, each corner with its own radius (a
+    lamp with a raked end and a stepped bottom). Starts mid first edge. -> (n, 2) dense polyline used as control points."""
+    V = np.asarray(V, float).reshape(-1, 3); P = [V[i, :2] for i in range(len(V))]; k = len(P); m = 0.5 * (P[0] + P[1])
+    return _round_path([m] + [P[i % k] for i in range(1, k + 1)] + [m], [0.0] + [V[i % k, 2] for i in range(1, k + 1)] + [0.0], n)
+
+
+POLY_TAGS = ['in_top', 'out_top', 'out_bot', 'seam_bot', 'seam_bot_hi', 'in_bot']
+
+
+def quad_to_poly(q, s_seam=None):
+    """The six-corner lamp outline started from a rounded quad: inner top, outer top, outer bottom, the seam step on the
+    bottom (indicator bottom, then the headlamp glass bottom) and inner bottom; tags POLY_TAGS."""
+    s0, s1, zb0, zb1, zt0, zt1, r = [float(v) for v in q[:7]]; sj = s_seam if s_seam is not None else s0 + 0.7 * (s1 - s0)
+    r = min(r, 1.5)
+    return [[s0, zt0, r], [s1, zt1, r], [s1, zb1, r], [sj, zb1, 0.15], [sj - 0.05, zb0, 0.15], [s0, zb0, r]]
+
+
+def band_point(cv, s, z):
+    lo, hi = cv['on']; zl, zh = CURVES[lo]['cp'][0][2], CURVES[hi]['cp'][0][2]; w = (z - zl) / (zh - zl)
+    P = on_plan(lo, [s], cv) * (1 - w) + on_plan(hi, [s], cv) * w; P[0, 2] = z; return P[0]
+
+
+def poly_corner_xyz(cv, V, tag):
+    """3D middle of a poly corner's rounded arc (what a picker clicks as the corner)."""
+    V = np.asarray(V, float).reshape(-1, 3); i = cv.get('poly_tags', POLY_TAGS).index(tag); k = len(V)
+    P1, C, P2 = _corner(V[(i - 1) % k, :2], V[i, :2], V[(i + 1) % k, :2], V[i, 2])
+    s, z = 0.25 * P1 + 0.5 * C + 0.25 * P2; return band_point(cv, s, z)
+
+
+def shape_corner_xyz(cv, vec, name):
+    """Corner landmark on a quad or poly outline, or None (then the nearest outline point judges it)."""
+    tag = quad_corner(name)
+    if tag is None: return None
+    if 'poly' in cv: return poly_corner_xyz(cv, vec, tag) if tag in cv.get('poly_tags', POLY_TAGS) else None
+    if 'quad' in cv: return quad_corner_xyz(cv, vec, tag)
+    return None
+
+
+def plan_len(name):
+    Q = bspline(CURVES[name]['cp'], np.linspace(0, 1, 800)); return float(np.linalg.norm(np.diff(Q, axis=0), axis=1).sum())
+
+
+def on_plan(name, s, cv):
+    """plan_at for an outline drawn on a band: s from the centreline, or ('from_end') back from the band's side end, so a
+    line that runs mostly along the side keeps its place there when the centre moves."""
+    s = np.asarray(s, float)
+    return plan_at(name, plan_len(name) - s if cv.get('from_end') else s)
+
+
+def quad_corner(name):
+    """'in_top' / 'out_bot' ... for a landmark named after a lamp, plate or grille corner (tl_out_top, plate_R_bot_out@white),
+    else None (then the nearest outline point is used)."""
+    tk = set(name.split('@')[0].split('_'))
+    io = 'out' if 'out' in tk else 'in' if 'in' in tk else None; tb = 'top' if 'top' in tk else 'bot' if 'bot' in tk else None
+    return f'{io}_{tb}' if io and tb else None
+
+
+def quad_corner_xyz(cv, q, which):
+    """3D point of a quad's corner on its band (q = the 7 quad numbers): the middle of the rounded corner arc, which is
+    what a picker clicks as the corner (r (1 - 1/sqrt 2) in from the sharp vertex in s and z)."""
+    s0, s1, zb0, zb1, zt0, zt1, r = [float(v) for v in q[:7]]
+    if cv.get('half'): s0 = 0.0
+    s = s0 if which.startswith('in') else s1; z = dict(in_top=zt0, out_top=zt1, in_bot=zb0, out_bot=zb1)[which]
+    rr = max(0.15, min(r, 0.45 * abs(s1 - s0), 0.45 * abs((zt0 if which.startswith('in') else zt1) - (zb0 if which.startswith('in') else zb1))))
+    d = rr * (1 - 1 / np.sqrt(2)) if not (cv.get('half') and which.startswith('in')) else 0.0
+    s += d if which.startswith('in') else -d; z += -d if which.endswith('top') else d
+    lo, hi = cv['on']; zl, zh = CURVES[lo]['cp'][0][2], CURVES[hi]['cp'][0][2]; w = (z - zl) / (zh - zl)
+    P = on_plan(lo, [s], cv) * (1 - w) + on_plan(hi, [s], cv) * w; P[0, 2] = z; return P[0]
+
+
 def evaluate(cv, m=200, t0=0.0, t1=1.0):
     t = np.linspace(t0, t1, m)
     if 'on' not in cv: return bspline(cv['cp'], t)
     sz = bspline(cv['cp'], t); lo, hi = cv['on']; zl, zh = CURVES[lo]['cp'][0][2], CURVES[hi]['cp'][0][2]
-    w = ((sz[:, 1] - zl) / (zh - zl))[:, None]; P = plan_at(lo, sz[:, 0]) * (1 - w) + plan_at(hi, sz[:, 0]) * w
+    w = ((sz[:, 1] - zl) / (zh - zl))[:, None]; P = on_plan(lo, sz[:, 0], cv) * (1 - w) + on_plan(hi, sz[:, 0], cv) * w
     P[:, 2] = sz[:, 1]; return P
+
+
+def band_visible(cv, m, t0, t1, side, cam):
+    """For a curve drawn on a band ('on'): mask of samples whose band surface faces the camera (outward plan normal
+    against the view ray). Hidden parts (round a corner, on the far side) are not seen, so they are not judged.
+    None for other curves."""
+    if 'on' not in cv: return None
+    t = np.linspace(t0, t1, m); sz = bspline(cv['cp'], t); lo, hi = cv['on']
+    zl, zh = CURVES[lo]['cp'][0][2], CURVES[hi]['cp'][0][2]; w = ((sz[:, 1] - zl) / (zh - zl))[:, None]
+    e = 0.05; T = (on_plan(lo, sz[:, 0] + e, cv) - on_plan(lo, sz[:, 0] - e, cv)) * (1 - w) + (on_plan(hi, sz[:, 0] + e, cv) - on_plan(hi, sz[:, 0] - e, cv)) * w
+    P = on_plan(lo, sz[:, 0], cv) * (1 - w) + on_plan(hi, sz[:, 0], cv) * w
+    n = np.c_[-T[:, 1], T[:, 0]]; n *= np.where((n * P[:, :2]).sum(1) < 0, -1.0, 1.0)[:, None]
+    O = np.asarray(cam['location'], float)
+    def vis(Pn, nn): return (nn * (Pn[:, :2] - O[:2])).sum(1) < 0
+    if side == 'LR':
+        Pm, nm = P[::-1] * [1, -1, 1], n[::-1] * [1, -1]
+        return np.r_[vis(Pm, nm), vis(P, n)]
+    if side == 'R': return vis(P * [1, -1, 1], n * [1, -1])
+    return vis(P, n)
+
+
+def sil_points(P, band, cam):
+    """Profile points at y 0 -> the band points that make the side-view outline at the same heights (perspective: the
+    outline of a rounded end is drawn by points nearer the camera, which look longer). band = [lo, hi, 'max'|'min']."""
+    lo, hi, side = band; zl, zh = CURVES[lo]['cp'][0][2], CURVES[hi]['cp'][0][2]; s = np.linspace(0.0, 45.0, 90)
+    Lo, Hi = plan_at(lo, s), plan_at(hi, s)
+    w = np.clip((P[:, 2] - zl) / (zh - zl), 0.0, 1.0)[:, None, None]
+    B = Lo[None] * (1 - w) + Hi[None] * w                      # (m, s, 3) band plan sections at each profile height
+    G = np.empty((len(P), len(s), 3)); G[..., 0] = P[:, None, 0] + B[..., 0] - B[:, :1, 0]; G[..., 1] = B[..., 1]
+    G[..., 2] = P[:, None, 2]
+    u = project(cam, G.reshape(-1, 3))[0][:, 0].reshape(len(P), len(s))
+    j = np.argmax(u, 1) if side == 'max' else np.argmin(u, 1)
+    return G[np.arange(len(P)), j]
 
 
 def mirror(P, side):
@@ -249,6 +364,32 @@ SECTION_X = [-55.0, -20.0, 0.0, 20.0, 35.0, 60.0]
 HALF_W = 55.64 / 2
 
 
+def side_limit(D, cv, P):
+    """Largest |y| a curve may reach at each sample P: the half-width (strips may stand proud of it); a face or tail band
+    and everything drawn on it stay inside the widest line of the side (the shoulder)."""
+    lim = np.full(len(P), HALF_W + (STRIP_PROUD if cv.get('type') == 'proud' else 0.0) + 0.05)
+    band = cv.get('band') or cv.get('on')
+    if (cv.get('side_cap') or (band and D['curves'].get(band[1], {}).get('side_cap'))) and 'shoulder' in D['curves']:
+        S = evaluate(D['curves']['shoulder'], 400); lim = np.minimum(lim, -np.interp(P[:, 0], S[:, 0], S[:, 1]) + 0.05)
+    return lim
+
+
+def width_excess(D, cv):
+    """How far (mm) the curve pokes out of the body (0 if inside)."""
+    if cv.get('type') == 'section': return 0.0
+    P = evaluate(cv, 400); return float(max(0.0, (np.abs(P[:, 1]) - side_limit(D, cv, P)).max()))
+
+
+def section_point_dist(D, X):
+    """Distance (mm) in the station plane from a landmark on the body (e.g. a shut end on the door-top crease) to the
+    designed section through it."""
+    P, _ = section_at(D, float(X[0]))
+    if P is None: return 9.9
+    L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P[:, 1:], axis=0), axis=1))]; t = np.linspace(0, L[-1], 800)
+    Q = np.c_[np.interp(t, L, P[:, 1]), np.interp(t, L, P[:, 2])]
+    return float(np.min(np.hypot(Q[:, 0] - X[1], Q[:, 1] - X[2])))
+
+
 def section_checks(D):
     """Per station: widest |y| (must not pass the factory half-width) and lumps between creases."""
     out = []
@@ -293,15 +434,16 @@ def trace_part(L, rng, box=None):
     return a
 
 
-def m2(trace, q, mmpx_q, mmpx_t, closed=False):
-    """trace (px, resampled 1 px), q model line px with mm/px each; -> (value, p90 T>M, p90 M>T)."""
+def m2(trace, q, mmpx_q, mmpx_t, closed=False, one_sided=None):
+    """trace (px, resampled 1 px), q model line px with mm/px each; -> (value, p90 T>M, p90 M>T). one_sided 'mt': the
+    trace is partly an occlusion/silhouette edge with no counterpart on the model line, so only M>T is judged."""
     if not len(q): return None, None, None
     tq = cKDTree(q); d1, i1 = tq.query(trace); d1 = d1 * mmpx_t
     d2, ia = cKDTree(trace).query(q); d2 = d2 * mmpx_q
     ok = np.ones(len(q), bool) if closed else (ia >= max(2, int(0.03*len(trace)))) & (ia < len(trace) - max(2, int(0.03*len(trace))))
     d2 = d2[ok & (d2 < 3.0)]
     p1 = float(np.quantile(d1, 0.9)); p2 = float(np.quantile(d2, 0.9)) if len(d2) else p1
-    return max(p1, p2), p1, p2
+    return (p2 if one_sided == 'mt' else max(p1, p2)), p1, p2
 
 
 class Ctx:
@@ -316,16 +458,28 @@ class Ctx:
     def check_line(self, cvs, ck, dense=1500):
         c = self.C[ck['cam']]; L = self.L[ck['cam']][ck['line']]
         tr = resample2(trace_part(L, ck.get('trace'), ck.get('box')), 1.0)
-        P = np.vstack([mirror(evaluate(cv, dense, *ck.get('t', (0, 1))), ck.get('side', 'L')) for cv in cvs])
-        uv, d = project(c, P); q = resample_poly_px(uv, d)
+        runs = []
+        for cv in cvs:
+            P = evaluate(cv, dense if not ck.get('sil_band') else 300, *ck.get('t', (0, 1)))
+            if ck.get('sil_band'): P = sil_points(P, ck['sil_band'], c)
+            P = mirror(P, ck.get('side', 'L'))
+            vm = band_visible(cv, dense, *ck.get('t', (0, 1)), ck.get('side', 'L'), c)
+            if vm is None: runs.append(P); continue
+            e = np.flatnonzero(np.diff(np.r_[0, vm.astype(int), 0]))       # visible runs only (no bridging across hidden parts)
+            runs += [P[a:b] for a, b in zip(e[::2], e[1::2]) if b - a >= 2]
+        if not runs: return 9.9, 9.9, 9.9
+        q = np.vstack([resample_poly_px(*project(c, R)) for R in runs]); uv, d = q[:, :2], q[:, 2]
         mm_q = q[:, 2] / c['_k']
         mm_t = np.full(len(tr), np.median(d) / c['_k']); i = cKDTree(q[:, :2]).query(tr)[1]; mm_t = q[i, 2] / c['_k']
-        return m2(tr, q[:, :2], mm_q, mm_t, closed=L.get('closed', False) and not ck.get('trace') and not ck.get('box'))
+        return m2(tr, q[:, :2], mm_q, mm_t, closed=L.get('closed', False) and not ck.get('trace') and not ck.get('box'),
+                  one_sided=ck.get('one_sided'))
 
     def check_point(self, cv, pk):
         p = self.P.get(pk['name'])
         if p is None: return None
         X = np.asarray(p['xyz_L'], float); X = mirror(X[None], pk.get('side', 'L'))[0]
+        Xc = shape_corner_xyz(cv, cv.get('poly', cv.get('quad')), pk['name'])     # a corner landmark judges the outline's corner
+        if Xc is not None: return point_dist(mirror(Xc[None], pk.get('side', 'L')), X, pk)
         return point_dist(evaluate(cv, 4000), X, pk)
 
 
@@ -336,14 +490,14 @@ def surf_dist(lo, hi, X):
     return float(np.min(np.linalg.norm(P[:, :2] - X[:2], axis=1)))
 
 
-def band_silhouette(lo, hi, prof, z0, z1, n=8, side='max'):
-    """Rearmost (max) or foremost (min) x of the band at each height vs the side-view profile curve there (mm)."""
-    zl, zh = CURVES[lo]['cp'][0][2], CURVES[hi]['cp'][0][2]; s = np.linspace(0.0, 45.0, 300)
-    Lo, Hi = plan_at(lo, s), plan_at(hi, s); Pr = evaluate(CURVES[prof], 600); o = np.argsort(Pr[:, 2])
-    out = []
+def band_silhouette(lo, hi, prof, z0, z1, n=2, side='max'):
+    """Band centre (y 0) x vs the centreline profile x at the two heights z0, z1 (mm). The outline itself is judged on
+    the profile through sil_points, so the band and the profile describe one surface."""
+    zl, zh = CURVES[lo]['cp'][0][2], CURVES[hi]['cp'][0][2]
+    c0 = plan_at(lo, np.array([0.0]))[0, 0], plan_at(hi, np.array([0.0]))[0, 0]
+    Pr = evaluate(CURVES[prof], 600); out = []
     for z in np.linspace(z0, z1, n):
-        w = (z - zl) / (zh - zl); xb = (Lo[:, 0] * (1 - w) + Hi[:, 0] * w)
-        out.append((xb.max() if side == 'max' else xb.min()) - np.interp(z, Pr[o, 2], Pr[o, 0]))
+        w = (z - zl) / (zh - zl); i = np.argmin(np.abs(Pr[:, 2] - z)); out.append(c0[0] * (1 - w) + c0[1] * w - Pr[i, 0])
     return np.array(out)
 
 
@@ -420,14 +574,19 @@ def run_checks(D, ctx):
         for ck in cv.get('checks', []):
             if ck['cam'] not in ctx.C or ck['line'] not in ctx.L.get(ck['cam'], {}): continue
             v, p1, p2 = ctx.check_line(group if ck.get('union') else [cv], ck)
-            res.append(dict(sheet=cv['sheet'], curve=name, kind='line', cam=ck['cam'], line=ck['line'], m2=v, t2m=p1, m2t=p2))
+            res.append(dict(sheet=cv['sheet'], curve=name, kind='line', cam=ck['cam'], line=ck['line'], m2=v, t2m=p1, m2t=p2,
+                            info=bool(ck.get('info'))))
         if cv.get('sil') and cv.get('band', [None, None])[1] == name:
             e = np.abs(band_silhouette(*cv['band'], cv['sil']['profile'], *cv['sil']['z'], side=cv['sil'].get('side', 'max')))
-            res.append(dict(sheet=cv['sheet'], curve=name, kind='line', cam='photo-side', line='band_silhouette', m2=float(np.percentile(e, 90))))
+            res.append(dict(sheet=cv['sheet'], curve=name, kind='line', cam='photo-side', line='band_centre_tie', m2=float(np.percentile(e, 90))))
         for pk in (cv.get('surf_points', []) if cv.get('band', [None, None])[1] == name else []):   # reported once per band
             if pk['name'] in ctx.P:
                 v = surf_dist(*cv['band'], np.asarray(ctx.P[pk['name']]['xyz_L'], float))
                 res.append(dict(sheet=cv['sheet'], curve=name, kind='point', cam='3d', line=pk['name'] + '_on_band', m2=v))
+        for pk in cv.get('sec_points', []):
+            if pk['name'] in ctx.P:
+                v = section_point_dist(D, np.asarray(ctx.P[pk['name']]['xyz_L'], float))
+                res.append(dict(sheet=cv['sheet'], curve=name, kind='point', cam='3d', line=pk['name'] + '_on_section', m2=v))
         for pk in cv.get('points', []):
             v = ctx.check_point(cv, pk)
             if v is not None: res.append(dict(sheet=cv['sheet'], curve=name, kind='point', cam='3d', line=pk['name'] + '_' + pk.get('side', 'L'), m2=v))
@@ -440,12 +599,16 @@ def summary(res, D=None):
     judged = {x['curve'] for x in res if x['m2'] is not None}
     for s, lim in LIMIT.items():
         lp = [f'{n} ({c} samples, r {r} mm)' for n, (c, r) in lumps.items() if c and D['curves'][n]['sheet'] == s]
+        for n, cv in (D or {}).get('curves', {}).items():
+            e = width_excess(D, cv) if cv['sheet'] == s else 0.0
+            if e > 0.05: lp.append(f'{n} outside the body by {e:.2f} mm')
         if s == 'S1' and D:
             for sc in section_checks(D):
                 if not sc['ok']: lp.append(f"section x {sc['x']}: " + (sc.get('why') or f"widest {sc['widest']} (limit {HALF_W + 0.05:.2f}), lumps {sc['lumps']}"))
         nj = [n for n, cv in (D or {}).get('curves', {}).items() if cv['sheet'] == s and n not in judged
               and not (cv.get('band') and set(cv['band']) & judged)]        # a band is judged through either plan curve
-        r = [x for x in res if x['sheet'] == s and x['m2'] is not None]
+        r = [x for x in res if x['sheet'] == s and x['m2'] is not None and not x.get('info')]   # info rows: shown, not judged
+        inf = [x for x in res if x['sheet'] == s and x['m2'] is not None and x.get('info')]
         miss = [x for x in res if x['sheet'] == s and x['m2'] is None]
         worst = sorted(r, key=lambda x: -x['m2'])[:3]
         out[s] = dict(n=len(r), limit=lim, mean=round(float(np.mean([x['m2'] for x in r])), 3) if r else None,
@@ -453,26 +616,31 @@ def summary(res, D=None):
                       fails=[f"{x['curve']}@{x['cam']}:{x['line']} {x['m2']:.2f}" for x in r if x['m2'] > lim],
                       missing=[f"{x['curve']}@{x['cam']}:{x['line']}" for x in miss],
                       worst=[f"{x['curve']}@{x['cam']}:{x['line']} {x['m2']:.2f} mm" for x in worst],
-                      lumps=lp, not_judged=nj,
+                      lumps=lp, not_judged=nj, info=[f"{x['curve']}@{x['cam']}:{x['line']} {x['m2']:.2f} mm" for x in inf],
                       passed=bool(r) and not miss and not lp and not nj and all(x['m2'] <= lim for x in r))
     return out
 
 
 # ---------------------------------------------------------------- tune one curve against its checks
-def tune(D, ctx, name, smooth=0.02, prior=0.02, lock_ends=False, fairw=1.0):
+def _problem(D, ctx, name, smooth=0.02, prior=0.02, lock_ends=False, fairw=1.0):
+    """One curve's tuning problem: start vector, residual function (all of its evidence and rules), and writers."""
     cv = D['curves'][name]; P0 = np.asarray(cv['cp'], float); n = len(P0)
     PL = planes(cv); SG = {}
     for pl in PL:
         _, k0, _ = curvature(dict(cv, fair=dict(cv.get('fair', {}), plane=pl)))
         SG[pl] = (cv.get('fair', {}).get('sign') if len(PL) == 1 and cv.get('fair', {}).get('sign') else (1 if (k0 * np.abs(k0)).sum() >= 0 else -1))
     fixed = cv.get('fixed', {}); free_ax = [0, 1] if 'on' in cv else [i for i, a in enumerate('xyz') if a not in fixed]
+    if cv.get('zgrid'): free_ax = [0]       # an end-face profile is x(z): heights fixed on a grid, no hook or loop
     cams = {ck['cam'] for ck in cv.get('checks', [])}
     ypinned = bool([p for p in cv.get('points', []) if p['name'] in ctx.P])
     along_x = int(np.argmax(np.ptp(evaluate(cv, 100), axis=0))) == 0   # in both cameras y of a lengthwise line is seen at ~1/4 scale
     ywt = 0.0 if ('on' in cv or 1 not in free_ax) else (0.3 if along_x else 0.0) if ypinned else (1.0 if (cams <= {'photo-side'} or along_x) else 0.3)
     lockidx = set(cv.get('lock', [])) | ({0, n - 1} if lock_ends else set())
     var = [(i, a) for i in range(n) if i not in lockidx for a in free_ax if not (cv.get('plane_y') and a == 1)
-           and not (cv.get('type') == 'plan' and i == 0 and a == 1)]        # a plan curve starts on the centreline
+           and not (cv.get('type') == 'plan' and i == 0 and a == 1)        # a plan curve starts on the centreline
+           and not (cv.get('type') == 'plan' and i == 1 and a == 0)        # ... square to it (mirror-smooth): x1 = x0
+           and not ('on' in cv and cv.get('half') and i == 0 and a == 0)  # so does a half outline on a band (s = 0)
+           and not (cv.get('centre_start') and ((i == 0 and a == 0) or (i == 1 and a == 1)))]   # a rider crossing the centre
     if cv.get('plane_y') and 1 in free_ax: var.append((-1, 1))   # an arch lip lies in one y plane on the body side
     obs = []
     riders = [(rn, rc) for rn, rc in D['curves'].items() if name in rc.get('on', [])] if cv.get('type') == 'plan' else []
@@ -480,51 +648,105 @@ def tune(D, ctx, name, smooth=0.02, prior=0.02, lock_ends=False, fairw=1.0):
     if cv.get('surface_only'): riders = []      # the band is set by surface evidence; its riders are fitted inside it
     for rn, rc in riders:         # a plan curve is judged through the outlines drawn on it (held)
         for ck in rc.get('checks', []):
+            if ck.get('info'): continue        # unreliable evidence never steers the design
             if ck['cam'] in ctx.C and ck['line'] in ctx.L.get(ck['cam'], {}):
                 c = ctx.C[ck['cam']]; tr = resample2(trace_part(ctx.L[ck['cam']][ck['line']], ck.get('trace'), ck.get('box')), 3.0)
                 obs.append((dict(ck, rider=rn), c, tr, []))
     for ck in cv.get('checks', []):
+        if ck.get('info'): continue        # unreliable evidence never steers the design
         if ck['cam'] in ctx.C and ck['line'] in ctx.L.get(ck['cam'], {}):
             c = ctx.C[ck['cam']]; tr = resample2(trace_part(ctx.L[ck['cam']][ck['line']], ck.get('trace'), ck.get('box')), 3.0)
             other = [project(c, mirror(evaluate(D['curves'][g], 600), ck.get('side', 'L'))) for g in cv.get('with', [])] if ck.get('union') else []
             obs.append((ck, c, tr, other))
+    if cv.get('sil'):           # a band's plan shape draws the end outline: judge it there too (through the profile)
+        prof = cv['sil']['profile']
+        for ck in D['curves'][prof].get('checks', []):
+            if ck.get('sil_band') and name in ck['sil_band'][:2] and ck['cam'] in ctx.C and ck['line'] in ctx.L.get(ck['cam'], {}):
+                c = ctx.C[ck['cam']]; tr = resample2(trace_part(ctx.L[ck['cam']][ck['line']], ck.get('trace'), ck.get('box')), 3.0)
+                obs.append((dict(ck, rider=prof), c, tr, []))
+    secp = [np.asarray(ctx.P[pk['name']]['xyz_L'], float) for pk in cv.get('sec_points', []) if pk['name'] in ctx.P]
     pts = [(dict(pk, curve=rn), mirror(np.asarray(ctx.P[pk['name']]['xyz_L'], float)[None], pk.get('side', 'L'))[0])
            for rn, rc in [(name, cv)] + riders for pk in rc.get('points', []) if pk['name'] in ctx.P]   # riders' points judge a plan curve too
 
     if 'quad' in cv:        # a rounded quad is tuned through its 7 numbers (the centreline side fixed for a half)
-        Q0 = np.asarray(cv['quad'], float); var = [(i, 'q') for i in range(7) if not (cv.get('half') and i == 0)]
+        Q0 = np.asarray(cv['quad'], float)
+        var = [(i, 'q') for i in range(7) if not (cv.get('half') and i == 0) and not (cv.get('rect') and i in (3, 5))]
+    if 'poly' in cv:        # a rounded polygon: every corner's s, z and radius
+        Q0 = np.asarray(cv['poly'], float).ravel(); var = [(i, 'q') for i in range(len(Q0))]
 
     spts = [(pk, mirror(np.asarray(ctx.P[pk['name']]['xyz_L'], float)[None], 'L')[0])
             for pk in cv.get('surf_points', []) if pk['name'] in ctx.P]      # landmarks that lie on this band surface
-    if spts or sil: CURVES[name] = cv
+    allriders = [D['curves'][rn] for rn, rc in D['curves'].items() if name in rc.get('on', [])] if cv.get('type') == 'plan' else []
+    if spts or sil or allriders: CURVES[name] = cv
+    endcap = None
+    if (cv.get('side_cap') or cv.get('end_along_side')) and cv.get('type') == 'plan' and 'shoulder' in D['curves']:   # ends on/along the side
+        S = evaluate(D['curves']['shoulder'], 400); endcap = (S[:, 0], S[:, 1], np.gradient(S[:, 1], S[:, 0]))
+
+    def qnow(p):
+        q = Q0.copy()
+        for j, (i, _) in enumerate(var): q[i] = p[j]
+        if cv.get('rect'): q[3], q[5] = q[2], q[4]
+        return q
 
     def build(p):
+        if 'poly' in cv: return poly_to_cp(qnow(p), cv.get('poly_n', POLY_N))
         if 'quad' in cv:
             q = Q0.copy()
             for j, (i, _) in enumerate(var): q[i] = p[j]
+            if cv.get('rect'): q[3], q[5] = q[2], q[4]        # plates and grille: level top and bottom edges
             return quad_to_cp(q, cv.get('half', False))
         P = P0.copy()
         for j, (i, a) in enumerate(var):
             if i < 0: P[:, a] = p[j]
             else: P[i, a] = p[j]
+        if cv.get('type') == 'plan': P[1, 0] = P[0, 0]
+        if cv.get('centre_start'):      # a line drawn across an end starts on the centreline and crosses it level
+            P[0, 0] = plan_len(cv['on'][1]) if cv.get('from_end') else 0.0; P[1, 1] = P[0, 1]
         return P
 
-    def res(p):
+    def res(p, blocks=False):
         P = build(p); c2 = dict(cv, cp=P); r = []
-        if riders or spts or sil: CURVES[name] = c2
+        if riders or spts or sil or allriders: CURVES[name] = c2
+        Pw = evaluate(c2, 300); r.append(100.0 * np.maximum(0.0, np.abs(Pw[:, 1]) - side_limit(D, c2, Pw)))   # nothing pokes out
+        if endcap is not None:      # riders run on past the end along its tangent: so the end runs along the side
+            sx, sy, sg = endcap; d_ = P[-1] - P[-2]
+            if cv.get('side_cap'): r.append([5.0 * (abs(P[-1, 1]) + np.interp(P[-1, 0], sx, sy))])
+            if cv.get('end_y') is not None: r.append([3.0 * (P[-1, 1] - cv['end_y'])])   # flush with the side below
+            r.append([5.0 * (d_[1] - np.interp(P[-1, 0], sx, sg) * d_[0]) / (np.hypot(d_[0], d_[1]) + 1e-9)])
         for ck, c, tr, other in obs:
             src = D['curves'][ck['rider']] if ck.get('rider') else c2
-            Q = mirror(evaluate(src, 600, *ck.get('t', (0, 1))), ck.get('side', 'L')); uv, d = project(c, Q)
-            UV = np.vstack([uv] + [o[0] for o in other]); DD = np.concatenate([d] + [o[1] for o in other])
-            tq = cKDTree(UV); dd, ii = tq.query(tr); r.append(dd * DD[ii] / c['_k'] * ck.get('w', 1.0))
-            dd2 = cKDTree(tr).query(uv)[0] * d / c['_k']; dd2 = np.where(dd2 < 3.0, dd2, 3.0 + 0.1 * (dd2 - 3.0))
+            Q = evaluate(src, 600 if not ck.get('sil_band') else 200, *ck.get('t', (0, 1)))
+            if ck.get('sil_band'): Q = sil_points(Q, ck['sil_band'], c)
+            Q = mirror(Q, ck.get('side', 'L'))
+            vm = band_visible(src, 600, *ck.get('t', (0, 1)), ck.get('side', 'L'), c)
+            if vm is None or vm.sum() < 2: vm = np.ones(len(Q), bool)       # hidden samples: no weight (fixed length)
+            uv, d = project(c, Q)
+            UV = np.vstack([uv[vm]] + [o[0] for o in other]); DD = np.concatenate([d[vm]] + [o[1] for o in other])
+            tq = cKDTree(UV); dd, ii = tq.query(tr)
+            r.append(dd * DD[ii] / c['_k'] * ck.get('w', 1.0) * (0.0 if ck.get('one_sided') == 'mt' else 1.0))   # occlusion-bounded
+            dd2 = cKDTree(tr).query(uv)[0] * d / c['_k']; dd2 = np.where(dd2 < 3.0, dd2, 3.0 + 0.1 * (dd2 - 3.0)) * vm
             r.append(0.5 * dd2[::4] * ck.get('w', 1.0))
+        if cv.get('meets'):         # meets another outline's edge at the centre (bumper bar top = grille bottom)
+            m_ = cv['meets']; g_ = CURVES.get(m_['curve'], D['curves'][m_['curve']])
+            r.append([m_.get('w', 5.0) * (P[0, 1] - float(np.asarray(g_['quad'], float)[m_['quad_i']]))])
         for pk, X in spts:
             r.append([surf_dist(*cv['band'], X) * pk.get('w', 2.0)])
+        if secp:
+            D2 = dict(D, curves=dict(D['curves'], **{name: c2}))
+            r.append([section_point_dist(D2, X) * 2.0 for X in secp])
         if sil: r.append(band_silhouette(*cv['band'], sil['profile'], *sil['z'], side=sil.get('side', 'max')) * sil.get('w', 2.0))
         for pk, X in pts:
-            Q = evaluate(dict(cv, cp=P) if pk['curve'] == name else D['curves'][pk['curve']], 1500)
+            rc_ = cv if pk['curve'] == name else D['curves'][pk['curve']]
+            Xc = shape_corner_xyz(rc_, (qnow(p) if rc_ is cv else rc_.get('poly', rc_.get('quad'))), pk['name']) if ('poly' in rc_ or 'quad' in rc_) else None
+            if Xc is not None: Q = mirror(Xc[None], pk.get('side', 'L'))
+            else: Q = evaluate(dict(cv, cp=P) if pk['curve'] == name else D['curves'][pk['curve']], 1500)
             r.append([point_dist(Q, X, pk) * pk.get('w', 2.0)])
+        if 'on' in cv:              # an outline drawn on a band stays inside it (no extrapolation above, below or past the centre)
+            zl_, zh_ = CURVES[cv['on'][0]]['cp'][0][2], CURVES[cv['on'][1]]['cp'][0][2]
+            past = np.maximum(0.0, P[:, 0] - plan_len(cv['on'][1])) if cv.get('from_end') else np.maximum(0.0, -P[:, 0])   # never past the centre
+            r.append(30.0 * np.r_[np.maximum(0.0, P[:, 1] - zh_ - 0.05), np.maximum(0.0, zl_ - 0.05 - P[:, 1]), past])
+        if cv.get('zmono'):         # a centreline end profile climbs: no hook at its top
+            r.append(30.0 * np.maximum(0.0, -cv['zmono'] * np.diff(P[:, 2])))
         if fairw and cv.get('type') not in ('inset', 'hole') and not cv.get('fair', {}).get('skip'):
             for pl in PL:
                 t, k, _ = curvature(dict(cv, cp=P, fair=dict(cv.get('fair', {}), plane=pl)), 200); ok = np.ones_like(t, bool)
@@ -534,16 +756,59 @@ def tune(D, ctx, name, smooth=0.02, prior=0.02, lock_ends=False, fairw=1.0):
         r.append(smooth * np.diff(P, 2, axis=0).ravel() * 10)
         r.append(prior * (P - P0).ravel())
         if ywt: r.append(ywt * (P[:, 1] - P0[:, 1]))      # y without a 3D point is weakly seen: it moves mainly to remove a lump
+        if blocks: return r
         return np.concatenate([np.atleast_1d(x) for x in r])
     p0 = np.array([Q0[i] if a == 'q' else P0[:, a].mean() if i < 0 else P0[i, a] for i, a in var])
+
+    def finish(x):
+        if 'quad' in cv: cv['quad'] = np.round(qnow(x), 3).tolist()
+        if 'poly' in cv: cv['poly'] = np.round(qnow(x), 3).reshape(-1, 3).tolist()
+        cv['cp'] = np.round(build(x), 3).tolist(); CURVES[name] = cv
+
+    def state(x):       # the curve at x, as the other curves of a joint solve see it
+        c2 = dict(cv, cp=build(x))
+        if 'quad' in cv: c2['quad'] = qnow(x).tolist()
+        if 'poly' in cv: c2['poly'] = qnow(x).reshape(-1, 3).tolist()
+        return c2
+    return dict(name=name, cv=cv, p0=p0, res=res, finish=finish, state=state,
+                desc=lambda: (name, 'obs', [(o[0].get('rider', name), o[0]['cam'], o[0]['line']) for o in obs], 'spts', len(spts), 'sil', bool(sil), 'pts', len(pts)))
+
+
+def tune(D, ctx, name, **kw):
+    pr = _problem(D, ctx, name, **kw); p0, res = pr['p0'], pr['res']
     s = least_squares(res, p0, loss='soft_l1', f_scale=0.3, diff_step=1e-4, max_nfev=300,
                       bounds=(p0 - STEP_MM, p0 + STEP_MM))       # a design round moves a control point <= STEP_MM
-    if 'quad' in cv:
-        q = Q0.copy()
-        for j, (i, _) in enumerate(var): q[i] = s.x[j]
-        cv['quad'] = np.round(q, 3).tolist()
-    cv['cp'] = np.round(build(s.x), 3).tolist(); CURVES[name] = cv
-    return float(np.sqrt(np.mean(res(s.x) ** 2))), float(np.sqrt(np.mean(res(p0) ** 2)))
+    if os.environ.get('TUNE_DEBUG'):
+        print(*pr['desc']())
+        for k, (b0, b1) in enumerate(zip(res(p0, True), res(s.x, True))):
+            print(f'  block {k:2d} n {np.size(b1):4d}  ss {np.sum(np.square(b0)):9.3f} -> {np.sum(np.square(b1)):9.3f}')
+    before = float(np.sqrt(np.mean(res(p0) ** 2))); after = float(np.sqrt(np.mean(res(s.x) ** 2)))
+    pr['finish'](s.x)
+    return after, before
+
+
+def tune_group(D, ctx, names, **kw):
+    """Joint solve of coupled curves (a band, the outlines drawn on it, its end profile, the next band): all of their
+    evidence at once, so they stop trading residuals pass after pass. -> (after, before) rms, per-curve rms after."""
+    prs = [_problem(D, ctx, n, **kw) for n in names]; cut = np.cumsum([0] + [len(p['p0']) for p in prs])
+    orig = {p['name']: p['cv'] for p in prs}; sl = list(zip(prs, cut[:-1], cut[1:]))
+
+    def put(x):
+        for p, a, b in sl:
+            c2 = p['state'](x[a:b]); D['curves'][p['name']] = c2; CURVES[p['name']] = c2
+
+    def res(x):
+        put(x); return np.concatenate([p['res'](x[a:b]) for p, a, b in sl])
+    p0 = np.concatenate([p['p0'] for p in prs])
+    try:
+        before = float(np.sqrt(np.mean(res(p0) ** 2)))
+        s = least_squares(res, p0, loss='soft_l1', f_scale=0.3, diff_step=1e-4, max_nfev=150, bounds=(p0 - STEP_MM, p0 + STEP_MM))
+        put(s.x); after = float(np.sqrt(np.mean(res(s.x) ** 2)))
+        each = {p['name']: round(float(np.sqrt(np.mean(p['res'](s.x[a:b]) ** 2))), 3) for p, a, b in sl}
+    finally:
+        for n, cv in orig.items(): D['curves'][n] = cv; CURVES[n] = cv
+    for p, a, b in sl: p['finish'](s.x[a:b])
+    return after, before, each
 
 
 # ---------------------------------------------------------------- drawing
@@ -630,7 +895,8 @@ def draw_book(D, S, out, rnd):
                 f"(limit {v['limit']}); round {rnd}", fill=(0, 0, 0), font=F)
         wrong = ['STILL-WRONG: ' + ('; '.join(v['worst']) or 'no checks')] + \
                 ([f"lumps: {'; '.join(v['lumps'])}"] if v['lumps'] else []) + \
-                ([f"NOT JUDGED: {', '.join(v['not_judged'])}"] if v['not_judged'] else [])
+                ([f"NOT JUDGED: {', '.join(v['not_judged'])}"] if v['not_judged'] else []) + \
+                ([f"INFO (shown, not judged: layout, other car or weak view): {', '.join(v['info'])}"] if v.get('info') else [])
         for i, w in enumerate(wrong): dr.text((30, y + 32 + 26 * i), w[:230], fill=(170, 0, 0), font=Fs)
     def legend(img, y):
         dr = ImageDraw.Draw(img); x = 30
@@ -667,13 +933,38 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument('cmd', choices=['seed', 'tune', 'sheets'])
     ap.add_argument('curves', nargs='*'); ap.add_argument('--round', default='d1'); ap.add_argument('--force', action='store_true')
     ap.add_argument('--smooth', type=float, default=0.02); ap.add_argument('--no-images', action='store_true')
+    ap.add_argument('--group', action='store_true', help='tune the listed curves jointly')
+    ap.add_argument('--keep', help='seed: rebuild settings and checks, keep the control points of this design where they fit')
     a = ap.parse_args()
     if a.cmd == 'seed':
         if os.path.exists(DESIGN) and not a.force: sys.exit('design.json exists; use --force')
         from design_seed import seed
-        json.dump(seed(), open(DESIGN, 'w'), indent=1); print('wrote', DESIGN); return
+        D = seed()
+        if a.keep:          # a round starts from the previous accepted design; the seed only brings new settings and evidence
+            K = jload(a.keep)['curves']; kept, fresh = [], []
+            for n, cv in D['curves'].items():
+                k = K.get(n)
+                if k and 'poly' in cv and 'quad' in k:     # a kept quad seeds the new poly outline
+                    CURVES.update(D['curves']); CURVES.update({kk: vv for kk, vv in K.items() if kk in cv.get('on', [])})
+                    cv['poly'] = quad_to_poly(k['quad'], cv.get('s_seam')); cv['cp'] = np.round(poly_to_cp(cv['poly'], cv.get('poly_n', POLY_N)), 3).tolist()
+                    kept.append(n + ' (quad->poly)'); continue
+                if k and np.shape(k.get('cp')) == np.shape(cv.get('cp')) and ('quad' in k) == ('quad' in cv) and ('poly' in k) == ('poly' in cv):
+                    cv['cp'] = k['cp']
+                    if 'quad' in k: cv['quad'] = k['quad']
+                    if 'poly' in k: cv['poly'] = k['poly']
+                    kept.append(n)
+                else: fresh.append(n)
+            D.setdefault('log', []).append(dict(seed_keep=os.path.basename(a.keep), fresh=fresh))
+            print(f'kept {len(kept)} curves from {a.keep}; fresh from the seed: {fresh}')
+        json.dump(D, open(DESIGN, 'w'), indent=1); print('wrote', DESIGN); return
     D = jload(DESIGN); CURVES.update(D['curves']); ctx = Ctx()
-    if a.cmd == 'tune':
+    if a.cmd == 'tune' and a.group:
+        after, before, each = tune_group(D, ctx, a.curves, smooth=a.smooth)
+        print(f'group {a.curves}: residual rms {before:.3f} -> {after:.3f}; {each}')
+        for n in a.curves: print(f'  {n}: lumps {fairness(D["curves"][n])}')
+        D.setdefault('log', []).append(dict(round=a.round, tune_group=a.curves, smooth=a.smooth))
+        json.dump(D, open(DESIGN, 'w'), indent=1)
+    elif a.cmd == 'tune':
         for n in a.curves:
             after, before = tune(D, ctx, n, smooth=a.smooth); print(f'{n}: residual rms {before:.3f} -> {after:.3f}, lumps {fairness(D["curves"][n])}')
         D.setdefault('log', []).append(dict(round=a.round, tune=a.curves, smooth=a.smooth))
@@ -686,6 +977,7 @@ def main():
         print(f"{s}: {'PASS' if v['passed'] else 'FAIL'} n={v['n']} mean {v['mean']} max {v['max']} (limit {v['limit']}); worst {v['worst']}")
         if v['lumps']: print(f"    lumps: {v['lumps']}")
         if v['not_judged']: print(f"    NOT JUDGED (no check): {v['not_judged']}")
+        if v.get('info'): print(f"    INFO (shown, not judged): {v['info']}")
     print('iteration 37 control (round-19 metrics): side', np.mean([v for (c, _), v in R37L.items() if c == 'photo-side']).round(3) if R37L else 'n/a',
           'front', np.mean([v for (c, _), v in R37L.items() if c == 'photo-front']).round(3) if R37L else 'n/a', '-> must FAIL (> limits)')
     json.dump(dict(round=a.round, sheets=S, checks=res, fairness={n: fairness(cv) for n, cv in D['curves'].items()}),

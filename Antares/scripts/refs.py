@@ -25,7 +25,8 @@ from scipy.spatial.transform import Rotation
 ANT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ap = argparse.ArgumentParser()
 ap.add_argument('--ref', default=os.path.join(ANT, 'agents', 'ref'))
-ap.add_argument('--fixed', default='photo-side,photo-front')
+ap.add_argument('--fixed', default='photo-side')
+ap.add_argument('--soft', default='', help='registered cameras refined under a prior to their pose')
 ap.add_argument('--drive', default=os.environ.get('ANTARES_DRIVE', '/Volumes/BigMac_Ext/copilot_tmp/antares_r20'))
 ap.add_argument('--no-images', action='store_true')
 ap.add_argument('--accept-mm', type=float, default=0.3)
@@ -33,6 +34,7 @@ ap.add_argument('--pick-px', type=float, default=1.5)
 ARGS = ap.parse_args()
 REF = ARGS.ref
 FIXED = [s for s in ARGS.fixed.split(',') if s]
+SOFT = [s for s in ARGS.soft.split(',') if s]      # photo-front was registered from near-side wheels only: its far side drifts
 FEAT = json.load(open(os.path.join(REF, 'points.json')))['features']
 DIM = json.load(open(os.path.join(REF, 'dimensions.json')))
 ZC = DIM['wheel_centre_height']['final_mm']
@@ -179,6 +181,7 @@ for cam in CAMS:
         if d is None: print(f'  {cam}: too few picks for a start, skipped'); continue
         if F0.get(cam): d = d[:2] + (F0[cam],) + d[3:]
         START[cam] = cam_only(cam, d)
+START0 = dict(START)
 MIN_OBS = 10
 PRIOR_MM = 10.0
 for c in [c for c in START if c not in FIXED]:
@@ -229,8 +232,12 @@ def residuals(p):
         pri += [(p[o + j] - g[k]) / PRIOR_MM for j, k in enumerate(free)]
     for c in FREE:      # weak principal-point prior (crops allowed); EXIF focal prior (else depth trades for width)
         W, H = CAMS[c]['W'], CAMS[c]['H']; _, _, f, cx, cy = cams[c]
-        pri += [(cx - W / 2) / (0.08 * W), (cy - H / 2) / (0.08 * W)]
+        pcx, pcy, sg = (START0[c][3], START0[c][4], 0.01) if c in SOFT else (W / 2, H / 2, 0.08)
+        pri += [(cx - pcx) / (sg * W), (cy - pcy) / (sg * W)]
         if F0.get(c): pri += [(f - F0[c]) / (F_PRIOR * F0[c]) * 3.0]
+        if c in SOFT:       # stay near the registered pose: 0.3 deg, 2 mm, 2% focal
+            R0, C0, f0, _, _ = START0[c]; Rc, Cc = cams[c][0], cams[c][1]
+            pri += list(Rotation.from_matrix(Rc @ R0.T).as_rotvec() / np.radians(0.3) * 3.0) + list((Cc - C0) / 2.0 * 3.0) + [(f - f0) / (0.02 * f0) * 3.0]
     return np.r_[out, pri]
 
 
