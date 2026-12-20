@@ -1,7 +1,7 @@
-"""G-V28 stale-view gate (C28-8 c) on the staged Boeing747/C28 folder.
+"""G-V28 stale-view gate (C28-8 c) on a staged or published Boeing747 folder (flat layout).
 Pass: every PNG listed in views/MANIFEST.json with matching image SHA; every source SHA equals the staged file; required
-views present; units.png shows black tyres (slot-4 #243542 pixels >= 1.0 %). Control: the published C27 units.png
-(white tyres) substituted must fail the manifest SHA and the black-tyre check. Prints NEGATIVE CONTROL OK."""
+views present; units.png shows black tyres (slot-4 #243542 pixels >= 1.0 %). Control: the C27 units.png
+(white tyres; git show 31262d2:Boeing747/C27-gear-proof/views/units.png) substituted must fail the manifest SHA and the black-tyre check. Prints NEGATIVE CONTROL OK."""
 import hashlib, json, sys
 from pathlib import Path
 import numpy as np

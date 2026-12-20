@@ -151,31 +151,6 @@
       3,
       4
     ],
-    "Gear_R_Wing": [
-      1,
-      3,
-      4
-    ],
-    "Gear_L_Wing": [
-      1,
-      3,
-      4
-    ],
-    "Gear_R_Body": [
-      1,
-      3,
-      4
-    ],
-    "Gear_L_Body": [
-      1,
-      3,
-      4
-    ],
-    "Gear_Nose": [
-      1,
-      3,
-      4
-    ],
     "Wing_R": [
       3
     ],
@@ -326,9 +301,9 @@
             -2.118,
             -0.32
           ],
-          "segments": 95,
+          "segments": 96,
           "layers": 16,
-          "centerline_segments": 14,
+          "centerline_segments": 15,
           "centerline_layers": 2,
           "centerline_min_abs_y_mm": 0.44,
           "max_line_width_mm": 0.613
@@ -473,18 +448,18 @@
             0.079,
             192.5,
             14.78,
-            19.45
+            22.0
           ],
           "y_bounds_mm": [
             -9.198,
             0.0
           ],
-          "segments": 11224,
+          "segments": 59520,
           "layers": 76,
           "centerline_segments": 0,
           "centerline_layers": 0,
           "centerline_min_abs_y_mm": null,
-          "max_line_width_mm": 0.761
+          "max_line_width_mm": 0.796
         }
       ],
       "Dark upper band": [
@@ -496,13 +471,13 @@
             0.0,
             192.45,
             15.45,
-            20.4
+            22.85
           ],
           "y_bounds_mm": [
             -9.197,
             0.0
           ],
-          "segments": 26217,
+          "segments": 28832,
           "layers": 76,
           "centerline_segments": 0,
           "centerline_layers": 0,
@@ -546,7 +521,7 @@
             -1.754,
             -0.3
           ],
-          "segments": 326,
+          "segments": 336,
           "layers": 12,
           "centerline_segments": 0,
           "centerline_layers": 0,
@@ -588,7 +563,7 @@
             -1.499,
             -0.3
           ],
-          "segments": 246,
+          "segments": 251,
           "layers": 10,
           "centerline_segments": 0,
           "centerline_layers": 0,
@@ -708,7 +683,7 @@
         },
         {
           "mesh_gap_mm": 0.55,
-          "porcelain_wall_segments": 108,
+          "porcelain_wall_segments": 109,
           "layers": 16
         }
       ],
@@ -857,12 +832,12 @@
             0.0,
             4.516
           ],
-          "segments": 349,
+          "segments": 352,
           "layers": 37,
-          "centerline_segments": 44,
+          "centerline_segments": 46,
           "centerline_layers": 4,
           "centerline_min_abs_y_mm": 0.2,
-          "max_line_width_mm": 0.52
+          "max_line_width_mm": 0.521
         }
       ],
       "White cheatline": [
@@ -874,18 +849,18 @@
             0.079,
             192.5,
             14.78,
-            19.45
+            22.0
           ],
           "y_bounds_mm": [
             0.0,
             9.198
           ],
-          "segments": 10257,
+          "segments": 59095,
           "layers": 76,
           "centerline_segments": 0,
           "centerline_layers": 0,
           "centerline_min_abs_y_mm": null,
-          "max_line_width_mm": 0.76
+          "max_line_width_mm": 0.789
         }
       ],
       "Dark upper band": [
@@ -897,13 +872,13 @@
             0.0,
             192.45,
             15.45,
-            20.4
+            22.85
           ],
           "y_bounds_mm": [
             0.0,
             9.197
           ],
-          "segments": 28054,
+          "segments": 31450,
           "layers": 76,
           "centerline_segments": 0,
           "centerline_layers": 0,
@@ -926,7 +901,7 @@
             0.3,
             1.839
           ],
-          "segments": 1036,
+          "segments": 1034,
           "layers": 13,
           "centerline_segments": 0,
           "centerline_layers": 0,
@@ -947,7 +922,7 @@
             0.3,
             1.754
           ],
-          "segments": 321,
+          "segments": 316,
           "layers": 12,
           "centerline_segments": 0,
           "centerline_layers": 0,
@@ -968,7 +943,7 @@
             0.3,
             1.65
           ],
-          "segments": 981,
+          "segments": 979,
           "layers": 11,
           "centerline_segments": 0,
           "centerline_layers": 0,
@@ -989,7 +964,7 @@
             0.3,
             1.498
           ],
-          "segments": 251,
+          "segments": 245,
           "layers": 10,
           "centerline_segments": 0,
           "centerline_layers": 0,
@@ -1012,7 +987,7 @@
             0.37,
             1.669
           ],
-          "segments": 884,
+          "segments": 882,
           "layers": 11,
           "centerline_segments": 0,
           "centerline_layers": 0,
@@ -1137,7 +1112,7 @@
       },
       "socket": {
         "edges_mm": [
-          -1.109,
+          -1.11,
           1.086
         ],
         "plate_dir": [
@@ -1174,17 +1149,6 @@
       "section_clearance_per_side_mm": 0.375
     },
     "Gear_Nose": {
-      "male": {
-        "edges_mm": [
-          -1.03,
-          1.03
-        ],
-        "plate_dir": [
-          1.0,
-          0.0
-        ],
-        "layer_mm": 1.88
-      },
       "socket": {
         "edges_mm": [
           -1.25,
@@ -1196,20 +1160,20 @@
         ],
         "layer_mm": 0.56
       },
+      "male": {
+        "edges_mm": [
+          -1.03,
+          1.03
+        ],
+        "plate_dir": [
+          1.0,
+          0.0
+        ],
+        "layer_mm": 1.8
+      },
       "section_clearance_per_side_mm": 0.22
     },
     "Gear_L_Wing": {
-      "male": {
-        "edges_mm": [
-          -1.03,
-          1.03
-        ],
-        "plate_dir": [
-          1.0,
-          0.0
-        ],
-        "layer_mm": 2.12
-      },
       "socket": {
         "edges_mm": [
           -1.25,
@@ -1221,20 +1185,20 @@
         ],
         "layer_mm": 15.56
       },
-      "section_clearance_per_side_mm": 0.22
+      "male": {
+        "edges_mm": [
+          -1.0330000000000001,
+          1.0350000000000001
+        ],
+        "plate_dir": [
+          1.0,
+          0.0
+        ],
+        "layer_mm": 2.12
+      },
+      "section_clearance_per_side_mm": 0.216
     },
     "Gear_L_Body": {
-      "male": {
-        "edges_mm": [
-          -1.03,
-          1.03
-        ],
-        "plate_dir": [
-          1.0,
-          0.0
-        ],
-        "layer_mm": 2.12
-      },
       "socket": {
         "edges_mm": [
           -1.25,
@@ -1246,13 +1210,10 @@
         ],
         "layer_mm": 5.48
       },
-      "section_clearance_per_side_mm": 0.22
-    },
-    "Gear_R_Wing": {
       "male": {
         "edges_mm": [
-          -1.032,
-          1.03
+          -1.034,
+          1.0350000000000001
         ],
         "plate_dir": [
           1.0,
@@ -1260,6 +1221,9 @@
         ],
         "layer_mm": 2.12
       },
+      "section_clearance_per_side_mm": 0.216
+    },
+    "Gear_R_Wing": {
       "socket": {
         "edges_mm": [
           -1.25,
@@ -1271,13 +1235,10 @@
         ],
         "layer_mm": 15.56
       },
-      "section_clearance_per_side_mm": 0.219
-    },
-    "Gear_R_Body": {
       "male": {
         "edges_mm": [
-          -1.03,
-          1.03
+          -1.0330000000000001,
+          1.0350000000000001
         ],
         "plate_dir": [
           1.0,
@@ -1285,6 +1246,9 @@
         ],
         "layer_mm": 2.12
       },
+      "section_clearance_per_side_mm": 0.216
+    },
+    "Gear_R_Body": {
       "socket": {
         "edges_mm": [
           -1.25,
@@ -1296,7 +1260,18 @@
         ],
         "layer_mm": 5.48
       },
-      "section_clearance_per_side_mm": 0.22
+      "male": {
+        "edges_mm": [
+          -1.0330000000000001,
+          1.0350000000000001
+        ],
+        "plate_dir": [
+          1.0,
+          0.0
+        ],
+        "layer_mm": 2.12
+      },
+      "section_clearance_per_side_mm": 0.216
     },
     "Stand": {
       "male": {
@@ -1312,7 +1287,7 @@
       },
       "socket": {
         "edges_mm": [
-          -1.7999999999999998,
+          -1.799,
           1.7999999999999998
         ],
         "plate_dir": [
@@ -1337,7 +1312,7 @@
       },
       "socket": {
         "edges_mm": [
-          -1.7999999999999998,
+          -1.799,
           1.7999999999999998
         ],
         "plate_dir": [
@@ -1362,7 +1337,7 @@
       },
       "socket": {
         "edges_mm": [
-          -1.7999999999999998,
+          -1.799,
           1.7999999999999998
         ],
         "plate_dir": [
@@ -1374,41 +1349,35 @@
       "section_clearance_per_side_mm": 0.2
     }
   },
-  "support_segments": {
-    "Gear_R_Wing": 836,
-    "Gear_L_Wing": 794,
-    "Gear_R_Body": 1318,
-    "Gear_L_Body": 1318,
-    "Gear_Nose": 561
-  },
+  "support_segments": {},
   "stand": {
-    "aircraft_g": 56.51,
+    "aircraft_g": 56.99,
     "stand_g": 13.28,
     "pitch_deg": 15.0,
     "aircraft_cg_mm": [
-      94.67,
-      -0.003,
-      15.711
+      94.297,
+      0.008,
+      15.904
     ],
     "combined_cg_mm": [
-      98.192,
-      -0.002,
-      3.34
+      97.867,
+      0.007,
+      3.58
     ],
-    "aircraft_cg_offset_from_peg_axis_mm": 0.017,
+    "aircraft_cg_offset_from_peg_axis_mm": 0.327,
     "base_edge_margin_mm": 43.68,
-    "combined_cg_height_mm": 59.22,
-    "tip_angle_deg": 36.42,
-    "tip_control_b40_deg": 33.83,
-    "leg_stress_MPa": 0.5054,
-    "leg_bending_MPa": 0.4752,
+    "combined_cg_height_mm": 59.53,
+    "tip_angle_deg": 36.27,
+    "tip_control_b40_deg": 33.69,
+    "leg_stress_MPa": 0.5097,
+    "leg_bending_MPa": 0.4792,
     "leg_stress_q_z": -50.89,
-    "leg_stress_control_MPa": 2.7842,
+    "leg_stress_control_MPa": 2.8079,
     "wall_mm": 1.268,
-    "load_N": 0.5544,
+    "load_N": 0.5591,
     "nose_nudge_advisory": {
       "force_N": 0.12,
-      "von_mises_MPa": 1.3189,
+      "von_mises_MPa": 1.3191,
       "bending_MPa": 0.4835,
       "torsion_MPa": 0.6978,
       "q_z": -7.39
@@ -1518,3000 +1487,26 @@
   },
   "details": {
     "gear_gcode": {
-      "P0": {
-        "units": {
-          "Gear_L_Body": {
-            "components": 1,
-            "largest_nodes": [
-              89
-            ],
-            "tyres_in_key": "4/4",
-            "ends_joined": "2/2",
-            "first_layer_mm2": 19.16,
-            "land_min": 13,
-            "unsupported_starts": []
-          },
-          "Gear_L_Wing": {
-            "components": 1,
-            "largest_nodes": [
-              90
-            ],
-            "tyres_in_key": "4/4",
-            "ends_joined": "2/2",
-            "first_layer_mm2": 30.35,
-            "land_min": 27,
-            "unsupported_starts": []
-          },
-          "Gear_Nose": {
-            "components": 1,
-            "largest_nodes": [
-              64
-            ],
-            "tyres_in_key": "2/2",
-            "ends_joined": "0/0",
-            "first_layer_mm2": 7.64,
-            "land_min": 6,
-            "unsupported_starts": []
-          },
-          "Gear_R_Body": {
-            "components": 1,
-            "largest_nodes": [
-              89
-            ],
-            "tyres_in_key": "4/4",
-            "ends_joined": "2/2",
-            "first_layer_mm2": 19.11,
-            "land_min": 13,
-            "unsupported_starts": []
-          },
-          "Gear_R_Wing": {
-            "components": 1,
-            "largest_nodes": [
-              89
-            ],
-            "tyres_in_key": "4/4",
-            "ends_joined": "2/2",
-            "first_layer_mm2": 30.36,
-            "land_min": 27,
-            "unsupported_starts": []
-          }
-        },
-        "control": {
-          "axle_severed_components": 3,
-          "nose axle neck severed (aft panels dropped)": 3
-        }
-      },
-      "P1": {
-        "features": [
-          {
-            "group": "Gear_Nose",
-            "feature": "Torque link upper arm",
-            "slot": 3,
-            "samples": 24,
-            "coverage": 1.0,
-            "layers": [
-              1.76,
-              1.88,
-              2.0,
-              2.12
-            ]
-          },
-          {
-            "group": "Gear_Nose",
-            "feature": "Torque link lower arm",
-            "slot": 3,
-            "samples": 24,
-            "coverage": 1.0,
-            "layers": [
-              1.76,
-              1.88,
-              2.0,
-              2.12
-            ]
-          },
-          {
-            "group": "Gear_Nose",
-            "feature": "Steering lug starboard",
-            "slot": 1,
-            "samples": 36,
-            "coverage": 1.0,
-            "layers": [
-              2.72,
-              2.84,
-              2.96,
-              3.08,
-              3.2
-            ]
-          },
-          {
-            "group": "Gear_Nose",
-            "feature": "Steering lug port",
-            "slot": 1,
-            "samples": 32,
-            "coverage": 1.0,
-            "layers": [
-              0.68,
-              0.8,
-              0.92,
-              1.04
-            ]
-          },
-          {
-            "group": "Gear_Nose",
-            "feature": "Piston",
-            "slot": 3,
-            "samples": 36,
-            "coverage": 1.0,
-            "layers": [
-              1.64,
-              1.76,
-              1.88,
-              2.0,
-              2.12
-            ]
-          },
-          {
-            "group": "Gear_Nose",
-            "feature": "Drag brace",
-            "slot": 1,
-            "samples": 36,
-            "coverage": 1.0,
-            "layers": [
-              1.64,
-              1.76,
-              1.88,
-              2.0,
-              2.12
-            ]
-          },
-          {
-            "group": "Gear_Nose",
-            "feature": "Taxi light housing",
-            "slot": 1,
-            "samples": 44,
-            "coverage": 1.0,
-            "layers": [
-              1.64,
-              1.76,
-              1.88,
-              2.0,
-              2.12,
-              2.24
-            ]
-          },
-          {
-            "group": "Gear_L_Wing",
-            "feature": "Torque link upper arm",
-            "slot": 3,
-            "samples": 15,
-            "coverage": 1.0,
-            "layers": [
-              2.0,
-              2.12,
-              2.24,
-              2.36,
-              2.48
-            ]
-          },
-          {
-            "group": "Gear_L_Wing",
-            "feature": "Torque link lower arm",
-            "slot": 3,
-            "samples": 15,
-            "coverage": 1.0,
-            "layers": [
-              2.0,
-              2.12,
-              2.24,
-              2.36,
-              2.48
-            ]
-          },
-          {
-            "group": "Gear_L_Wing",
-            "feature": "Side brace",
-            "slot": 1,
-            "samples": 17,
-            "coverage": 1.0,
-            "layers": [
-              2.96,
-              3.08
-            ]
-          },
-          {
-            "group": "Gear_L_Wing",
-            "feature": "Torque link pin boss",
-            "slot": 3,
-            "samples": 24,
-            "coverage": 1.0,
-            "layers": [
-              2.6,
-              2.72,
-              2.84
-            ]
-          },
-          {
-            "group": "Gear_L_Wing",
-            "feature": "Piston",
-            "slot": 3,
-            "samples": 25,
-            "coverage": 0.88,
-            "layers": [
-              2.0,
-              2.12,
-              2.24,
-              2.36,
-              2.48
-            ]
-          },
-          {
-            "group": "Gear_L_Wing",
-            "feature": "Tilt positioner",
-            "slot": 1,
-            "samples": 12,
-            "coverage": 0.917,
-            "layers": [
-              1.64,
-              1.76,
-              1.88
-            ]
-          },
-          {
-            "group": "Gear_L_Wing",
-            "feature": "Drag brace",
-            "slot": 1,
-            "samples": 20,
-            "coverage": 1.0,
-            "layers": [
-              1.64,
-              1.76,
-              1.88,
-              2.0,
-              2.12
-            ]
-          },
-          {
-            "group": "Gear_L_Body",
-            "feature": "Torque link upper arm",
-            "slot": 3,
-            "samples": 15,
-            "coverage": 1.0,
-            "layers": [
-              2.0,
-              2.12,
-              2.24,
-              2.36,
-              2.48
-            ]
-          },
-          {
-            "group": "Gear_L_Body",
-            "feature": "Torque link lower arm",
-            "slot": 3,
-            "samples": 15,
-            "coverage": 1.0,
-            "layers": [
-              2.0,
-              2.12,
-              2.24,
-              2.36,
-              2.48
-            ]
-          },
-          {
-            "group": "Gear_L_Body",
-            "feature": "Side brace",
-            "slot": 1,
-            "samples": 1,
-            "coverage": 1.0,
-            "layers": [
-              2.96
-            ]
-          },
-          {
-            "group": "Gear_L_Body",
-            "feature": "Torque link pin boss",
-            "slot": 3,
-            "samples": 24,
-            "coverage": 1.0,
-            "layers": [
-              2.6,
-              2.72,
-              2.84
-            ]
-          },
-          {
-            "group": "Gear_L_Body",
-            "feature": "Piston",
-            "slot": 3,
-            "samples": 25,
-            "coverage": 1.0,
-            "layers": [
-              2.0,
-              2.12,
-              2.24,
-              2.36,
-              2.48
-            ]
-          },
-          {
-            "group": "Gear_L_Body",
-            "feature": "Tilt positioner",
-            "slot": 1,
-            "samples": 12,
-            "coverage": 1.0,
-            "layers": [
-              1.64,
-              1.76,
-              1.88
-            ]
-          },
-          {
-            "group": "Gear_L_Body",
-            "feature": "Drag brace",
-            "slot": 1,
-            "samples": 20,
-            "coverage": 1.0,
-            "layers": [
-              1.64,
-              1.76,
-              1.88,
-              2.0,
-              2.12
-            ]
-          },
-          {
-            "group": "Gear_L_Body",
-            "feature": "Steering collar",
-            "slot": 1,
-            "samples": 3,
-            "coverage": 1.0,
-            "layers": [
-              1.52
-            ]
-          },
-          {
-            "group": "Gear_R_Wing",
-            "feature": "Torque link upper arm",
-            "slot": 3,
-            "samples": 15,
-            "coverage": 1.0,
-            "layers": [
-              2.0,
-              2.12,
-              2.24,
-              2.36,
-              2.48
-            ]
-          },
-          {
-            "group": "Gear_R_Wing",
-            "feature": "Torque link lower arm",
-            "slot": 3,
-            "samples": 15,
-            "coverage": 1.0,
-            "layers": [
-              2.0,
-              2.12,
-              2.24,
-              2.36,
-              2.48
-            ]
-          },
-          {
-            "group": "Gear_R_Wing",
-            "feature": "Side brace",
-            "slot": 1,
-            "samples": 17,
-            "coverage": 1.0,
-            "layers": [
-              2.96,
-              3.08
-            ]
-          },
-          {
-            "group": "Gear_R_Wing",
-            "feature": "Torque link pin boss",
-            "slot": 3,
-            "samples": 24,
-            "coverage": 1.0,
-            "layers": [
-              2.6,
-              2.72,
-              2.84
-            ]
-          },
-          {
-            "group": "Gear_R_Wing",
-            "feature": "Piston",
-            "slot": 3,
-            "samples": 25,
-            "coverage": 0.88,
-            "layers": [
-              2.0,
-              2.12,
-              2.24,
-              2.36,
-              2.48
-            ]
-          },
-          {
-            "group": "Gear_R_Wing",
-            "feature": "Tilt positioner",
-            "slot": 1,
-            "samples": 12,
-            "coverage": 0.917,
-            "layers": [
-              1.64,
-              1.76,
-              1.88
-            ]
-          },
-          {
-            "group": "Gear_R_Wing",
-            "feature": "Drag brace",
-            "slot": 1,
-            "samples": 20,
-            "coverage": 1.0,
-            "layers": [
-              1.64,
-              1.76,
-              1.88,
-              2.0,
-              2.12
-            ]
-          },
-          {
-            "group": "Gear_R_Body",
-            "feature": "Torque link upper arm",
-            "slot": 3,
-            "samples": 15,
-            "coverage": 1.0,
-            "layers": [
-              2.0,
-              2.12,
-              2.24,
-              2.36,
-              2.48
-            ]
-          },
-          {
-            "group": "Gear_R_Body",
-            "feature": "Torque link lower arm",
-            "slot": 3,
-            "samples": 15,
-            "coverage": 1.0,
-            "layers": [
-              2.0,
-              2.12,
-              2.24,
-              2.36,
-              2.48
-            ]
-          },
-          {
-            "group": "Gear_R_Body",
-            "feature": "Side brace",
-            "slot": 1,
-            "samples": 1,
-            "coverage": 1.0,
-            "layers": [
-              2.96
-            ]
-          },
-          {
-            "group": "Gear_R_Body",
-            "feature": "Torque link pin boss",
-            "slot": 3,
-            "samples": 24,
-            "coverage": 1.0,
-            "layers": [
-              2.6,
-              2.72,
-              2.84
-            ]
-          },
-          {
-            "group": "Gear_R_Body",
-            "feature": "Piston",
-            "slot": 3,
-            "samples": 25,
-            "coverage": 1.0,
-            "layers": [
-              2.0,
-              2.12,
-              2.24,
-              2.36,
-              2.48
-            ]
-          },
-          {
-            "group": "Gear_R_Body",
-            "feature": "Tilt positioner",
-            "slot": 1,
-            "samples": 12,
-            "coverage": 1.0,
-            "layers": [
-              1.64,
-              1.76,
-              1.88
-            ]
-          },
-          {
-            "group": "Gear_R_Body",
-            "feature": "Drag brace",
-            "slot": 1,
-            "samples": 20,
-            "coverage": 1.0,
-            "layers": [
-              1.64,
-              1.76,
-              1.88,
-              2.0,
-              2.12
-            ]
-          },
-          {
-            "group": "Gear_R_Body",
-            "feature": "Steering collar",
-            "slot": 1,
-            "samples": 3,
-            "coverage": 1.0,
-            "layers": [
-              1.52
-            ]
-          }
-        ],
-        "chord": [
-          {
-            "group": "Gear_Nose",
-            "feature": "Torque link upper arm",
-            "kind": "prismatic",
-            "core_samples": 320,
-            "layers": [
-              1.76,
-              1.88,
-              2.0,
-              2.12
-            ],
-            "free": true,
-            "shoulder_min": null,
-            "join_caps": [],
-            "min": 0.46,
-            "median": 1.36,
-            "n_thin": 0,
-            "worst": {
-              "bed": [
-                33.078,
-                26.361,
-                1.94
-              ],
-              "aircraft": [
-                21.013,
-                0.07,
-                3.573
-              ],
-              "line": 164110
-            }
-          },
-          {
-            "group": "Gear_Nose",
-            "feature": "Torque link lower arm",
-            "kind": "prismatic",
-            "core_samples": 368,
-            "layers": [
-              1.76,
-              1.88,
-              2.0,
-              2.12
-            ],
-            "free": true,
-            "shoulder_min": null,
-            "join_caps": [],
-            "min": 0.46,
-            "median": 1.347,
-            "n_thin": 0,
-            "worst": {
-              "bed": [
-                33.688,
-                27.381,
-                1.82
-              ],
-              "aircraft": [
-                21.623,
-                -0.05,
-                2.554
-              ],
-              "line": 158798
-            }
-          },
-          {
-            "group": "Gear_Nose",
-            "feature": "Steering lug starboard",
-            "kind": "prismatic",
-            "core_samples": 275,
-            "layers": [
-              2.72,
-              2.84,
-              2.96,
-              3.08,
-              3.2
-            ],
-            "free": true,
-            "shoulder_min": null,
-            "join_caps": [],
-            "min": 0.5264,
-            "median": 0.6,
-            "n_thin": 0,
-            "worst": {
-              "bed": [
-                33.73,
-                23.984,
-                3.14
-              ],
-              "aircraft": [
-                21.665,
-                1.27,
-                5.95
-              ],
-              "line": 244704
-            }
-          },
-          {
-            "group": "Gear_Nose",
-            "feature": "Steering lug port",
-            "kind": "prismatic",
-            "core_samples": 220,
-            "layers": [
-              0.68,
-              0.8,
-              0.92,
-              1.04
-            ],
-            "free": true,
-            "shoulder_min": null,
-            "join_caps": [],
-            "min": 0.5368,
-            "median": 0.6,
-            "n_thin": 0,
-            "worst": {
-              "bed": [
-                33.73,
-                23.984,
-                0.62
-              ],
-              "aircraft": [
-                21.665,
-                -1.25,
-                5.95
-              ],
-              "line": 51867
-            }
-          },
-          {
-            "group": "Gear_Nose",
-            "feature": "Piston",
-            "kind": "round",
-            "core_samples": 180,
-            "layers": [
-              1.88,
-              2.0
-            ],
-            "free": true,
-            "shoulder_min": 0.46,
-            "join_caps": [],
-            "min": 0.46,
-            "median": 1.606,
-            "n_thin": 0,
-            "worst": {
-              "bed": [
-                34.0,
-                26.07,
-                1.82
-              ],
-              "aircraft": [
-                21.935,
-                -0.05,
-                3.864
-              ],
-              "line": 158793
-            }
-          },
-          {
-            "group": "Gear_Nose",
-            "feature": "Drag brace",
-            "kind": "round",
-            "core_samples": 128,
-            "layers": [
-              1.88,
-              2.0
-            ],
-            "free": true,
-            "shoulder_min": 0.576,
-            "join_caps": [],
-            "min": 1.8184,
-            "median": 2.868,
-            "n_thin": 0,
-            "worst": {
-              "bed": [
-                33.309,
-                23.676,
-                1.94
-              ],
-              "aircraft": [
-                21.244,
-                0.07,
-                6.258
-              ],
-              "line": 169118
-            }
-          },
-          {
-            "group": "Gear_Nose",
-            "feature": "Taxi light housing",
-            "kind": "prismatic",
-            "core_samples": 330,
-            "layers": [
-              1.64,
-              1.76,
-              1.88,
-              2.0,
-              2.12,
-              2.24
-            ],
-            "free": true,
-            "shoulder_min": null,
-            "join_caps": [],
-            "min": 0.48,
-            "median": 0.509,
-            "n_thin": 0,
-            "worst": {
-              "bed": [
-                32.93,
-                24.959,
-                1.58
-              ],
-              "aircraft": [
-                20.865,
-                -0.29,
-                4.975
-              ],
-              "line": 139752
-            }
-          },
-          {
-            "group": "Gear_L_Wing",
-            "feature": "Torque link upper arm",
-            "kind": "prismatic",
-            "core_samples": 480,
-            "layers": [
-              2.0,
-              2.12,
-              2.24,
-              2.36,
-              2.48
-            ],
-            "free": true,
-            "shoulder_min": null,
-            "join_caps": [],
-            "min": 0.46,
-            "median": 2.378,
-            "n_thin": 0,
-            "worst": {
-              "bed": [
-                89.332,
-                27.101,
-                2.18
-              ],
-              "aircraft": [
-                90.953,
-                -15.542,
-                2.692
-              ],
-              "line": 179418
-            }
-          },
-          {
-            "group": "Gear_L_Wing",
-            "feature": "Torque link lower arm",
-            "kind": "prismatic",
-            "core_samples": 480,
-            "layers": [
-              2.0,
-              2.12,
-              2.24,
-              2.36,
-              2.48
-            ],
-            "free": true,
-            "shoulder_min": null,
-            "join_caps": [],
-            "min": 0.46,
-            "median": 1.574,
-            "n_thin": 0,
-            "worst": {
-              "bed": [
-                89.332,
-                27.48,
-                2.18
-              ],
-              "aircraft": [
-                90.953,
-                -15.542,
-                2.313
-              ],
-              "line": 179417
-            }
-          },
-          {
-            "group": "Gear_L_Wing",
-            "feature": "Side brace",
-            "kind": "oblique",
-            "core_samples": 52,
-            "layers": [
-              2.96,
-              3.08
-            ],
-            "free": true,
-            "shoulder_min": null,
-            "join_caps": [],
-            "min": 0.7704,
-            "median": 0.777,
-            "n_thin": 0,
-            "worst": {
-              "bed": [
-                88.429,
-                20.529,
-                3.02
-              ],
-              "aircraft": [
-                90.05,
-                -14.702,
-                9.265
-              ],
-              "line": 234740
-            }
-          },
-          {
-            "group": "Gear_L_Wing",
-            "feature": "Torque link pin boss",
-            "kind": "prismatic",
-            "core_samples": 156,
-            "layers": [
-              2.6,
-              2.72,
-              2.84
-            ],
-            "free": true,
-            "shoulder_min": null,
-            "join_caps": [],
-            "min": 0.5404,
-            "median": 0.77,
-            "n_thin": 0,
-            "worst": {
-              "bed": [
-                89.321,
-                27.291,
-                2.54
-              ],
-              "aircraft": [
-                90.942,
-                -15.182,
-                2.502
-              ],
-              "line": 204634
-            }
-          },
-          {
-            "group": "Gear_L_Wing",
-            "feature": "Piston",
-            "kind": "round",
-            "core_samples": 180,
-            "layers": [
-              2.12,
-              2.24
-            ],
-            "free": true,
-            "shoulder_min": 0.46,
-            "join_caps": [],
-            "min": 0.46,
-            "median": 1.836,
-            "n_thin": 0,
-            "worst": {
-              "bed": [
-                88.429,
-                26.929,
-                2.06
-              ],
-              "aircraft": [
-                90.05,
-                -15.662,
-                2.864
-              ],
-              "line": 174588
-            }
-          },
-          {
-            "group": "Gear_L_Wing",
-            "feature": "Tilt positioner",
-            "kind": "round",
-            "core_samples": 161,
-            "layers": [
-              1.64,
-              1.76,
-              1.88
-            ],
-            "free": true,
-            "shoulder_min": null,
-            "join_caps": [
-              {
-                "chord": 0.4489,
-                "layer": 1.64,
-                "bed": [
-                  87.632,
-                  26.296,
-                  1.58
-                ],
-                "caps": [
-                  {
-                    "line": 139225,
-                    "end": "start",
-                    "tip": [
-                      87.6,
-                      26.462
-                    ],
-                    "foreign": 0.031,
-                    "adjacent": -0.051,
-                    "t": 0.244,
-                    "w": 0.4668
-                  }
-                ]
-              }
-            ],
-            "min": 0.4541,
-            "median": 1.203,
-            "n_thin": 0,
-            "worst": {
-              "bed": [
-                87.634,
-                26.286,
-                1.58
-              ],
-              "aircraft": [
-                89.255,
-                -16.142,
-                3.507
-              ],
-              "line": 139225
-            }
-          },
-          {
-            "group": "Gear_L_Wing",
-            "feature": "Drag brace",
-            "kind": "round",
-            "core_samples": 292,
-            "layers": [
-              1.88,
-              2.0
-            ],
-            "free": true,
-            "shoulder_min": 0.46,
-            "join_caps": [],
-            "min": 0.46,
-            "median": 1.886,
-            "n_thin": 0,
-            "worst": {
-              "bed": [
-                87.414,
-                20.978,
-                1.82
-              ],
-              "aircraft": [
-                89.034,
-                -15.902,
-                8.815
-              ],
-              "line": 156585
-            }
-          },
-          {
-            "group": "Gear_L_Body",
-            "feature": "Torque link upper arm",
-            "kind": "prismatic",
-            "core_samples": 465,
-            "layers": [
-              2.0,
-              2.12,
-              2.24,
-              2.36,
-              2.48
-            ],
-            "free": true,
-            "shoulder_min": null,
-            "join_caps": [],
-            "min": 0.46,
-            "median": 1.679,
-            "n_thin": 0,
-            "worst": {
-              "bed": [
-                52.841,
-                26.364,
-                2.06
-              ],
-              "aircraft": [
-                99.591,
-                -5.53,
-                2.64
-              ],
-              "line": 174870
-            }
-          },
-          {
-            "group": "Gear_L_Body",
-            "feature": "Torque link lower arm",
-            "kind": "prismatic",
-            "core_samples": 465,
-            "layers": [
-              2.0,
-              2.12,
-              2.24,
-              2.36,
-              2.48
-            ],
-            "free": true,
-            "shoulder_min": null,
-            "join_caps": [],
-            "min": 0.46,
-            "median": 1.439,
-            "n_thin": 0,
-            "worst": {
-              "bed": [
-                52.39,
-                27.153,
-                2.18
-              ],
-              "aircraft": [
-                99.14,
-                -5.41,
-                1.85
-              ],
-              "line": 179701
-            }
-          },
-          {
-            "group": "Gear_L_Body",
-            "feature": "Side brace",
-            "kind": "oblique",
-            "core_samples": 0,
-            "layers": [],
-            "free": false,
-            "shoulder_min": null,
-            "join_caps": [],
-            "min": 0.0,
-            "median": 0.0,
-            "worst": null
-          },
-          {
-            "group": "Gear_L_Body",
-            "feature": "Torque link pin boss",
-            "kind": "prismatic",
-            "core_samples": 156,
-            "layers": [
-              2.6,
-              2.72,
-              2.84
-            ],
-            "free": true,
-            "shoulder_min": null,
-            "join_caps": [],
-            "min": 0.5445,
-            "median": 0.769,
-            "n_thin": 0,
-            "worst": {
-              "bed": [
-                52.892,
-                26.576,
-                2.54
-              ],
-              "aircraft": [
-                99.642,
-                -5.05,
-                2.427
-              ],
-              "line": 205058
-            }
-          },
-          {
-            "group": "Gear_L_Body",
-            "feature": "Piston",
-            "kind": "round",
-            "core_samples": 162,
-            "layers": [
-              2.12,
-              2.24
-            ],
-            "free": true,
-            "shoulder_min": 0.46,
-            "join_caps": [],
-            "min": 0.46,
-            "median": 1.632,
-            "n_thin": 0,
-            "worst": {
-              "bed": [
-                52.0,
-                26.899,
-                2.18
-              ],
-              "aircraft": [
-                98.75,
-                -5.41,
-                2.104
-              ],
-              "line": 179705
-            }
-          },
-          {
-            "group": "Gear_L_Body",
-            "feature": "Tilt positioner",
-            "kind": "round",
-            "core_samples": 402,
-            "layers": [
-              1.64,
-              1.76,
-              1.88
-            ],
-            "free": true,
-            "shoulder_min": null,
-            "join_caps": [],
-            "min": 0.4669,
-            "median": 0.474,
-            "n_thin": 0,
-            "worst": {
-              "bed": [
-                50.472,
-                26.441,
-                1.58
-              ],
-              "aircraft": [
-                97.222,
-                -6.01,
-                2.562
-              ],
-              "line": 139559
-            }
-          },
-          {
-            "group": "Gear_L_Body",
-            "feature": "Drag brace",
-            "kind": "round",
-            "core_samples": 64,
-            "layers": [
-              1.88,
-              2.0
-            ],
-            "free": true,
-            "shoulder_min": 2.885,
-            "join_caps": [],
-            "min": 2.9652,
-            "median": 3.139,
-            "n_thin": 0,
-            "worst": {
-              "bed": [
-                51.298,
-                23.741,
-                1.94
-              ],
-              "aircraft": [
-                98.048,
-                -5.65,
-                5.262
-              ],
-              "line": 168966
-            }
-          },
-          {
-            "group": "Gear_L_Body",
-            "feature": "Steering collar",
-            "kind": "prismatic",
-            "core_samples": 25,
-            "layers": [
-              1.52
-            ],
-            "free": true,
-            "shoulder_min": null,
-            "join_caps": [],
-            "min": 0.7807,
-            "median": 0.87,
-            "n_thin": 0,
-            "worst": {
-              "bed": [
-                52.0,
-                24.313,
-                1.46
-              ],
-              "aircraft": [
-                98.75,
-                -6.13,
-                4.69
-              ],
-              "line": 133469
-            }
-          },
-          {
-            "group": "Gear_R_Wing",
-            "feature": "Torque link upper arm",
-            "kind": "prismatic",
-            "core_samples": 480,
-            "layers": [
-              2.0,
-              2.12,
-              2.24,
-              2.36,
-              2.48
-            ],
-            "free": true,
-            "shoulder_min": null,
-            "join_caps": [],
-            "min": 0.46,
-            "median": 2.373,
-            "n_thin": 0,
-            "worst": {
-              "bed": [
-                107.34,
-                22.892,
-                2.3
-              ],
-              "aircraft": [
-                90.96,
-                15.422,
-                2.685
-              ],
-              "line": 189522
-            }
-          },
-          {
-            "group": "Gear_R_Wing",
-            "feature": "Torque link lower arm",
-            "kind": "prismatic",
-            "core_samples": 480,
-            "layers": [
-              2.0,
-              2.12,
-              2.24,
-              2.36,
-              2.48
-            ],
-            "free": true,
-            "shoulder_min": null,
-            "join_caps": [],
-            "min": 0.46,
-            "median": 1.568,
-            "n_thin": 0,
-            "worst": {
-              "bed": [
-                106.865,
-                22.112,
-                1.94
-              ],
-              "aircraft": [
-                90.486,
-                15.782,
-                1.905
-              ],
-              "line": 163472
-            }
-          },
-          {
-            "group": "Gear_R_Wing",
-            "feature": "Side brace",
-            "kind": "oblique",
-            "core_samples": 52,
-            "layers": [
-              2.96,
-              3.08
-            ],
-            "free": true,
-            "shoulder_min": null,
-            "join_caps": [],
-            "min": 0.7704,
-            "median": 0.778,
-            "n_thin": 0,
-            "worst": {
-              "bed": [
-                106.429,
-                29.471,
-                3.02
-              ],
-              "aircraft": [
-                90.05,
-                14.702,
-                9.265
-              ],
-              "line": 234682
-            }
-          },
-          {
-            "group": "Gear_R_Wing",
-            "feature": "Torque link pin boss",
-            "kind": "prismatic",
-            "core_samples": 156,
-            "layers": [
-              2.6,
-              2.72,
-              2.84
-            ],
-            "free": true,
-            "shoulder_min": null,
-            "join_caps": [],
-            "min": 0.5394,
-            "median": 0.771,
-            "n_thin": 0,
-            "worst": {
-              "bed": [
-                107.321,
-                22.709,
-                2.54
-              ],
-              "aircraft": [
-                90.942,
-                15.182,
-                2.503
-              ],
-              "line": 204433
-            }
-          },
-          {
-            "group": "Gear_R_Wing",
-            "feature": "Piston",
-            "kind": "round",
-            "core_samples": 180,
-            "layers": [
-              2.12,
-              2.24
-            ],
-            "free": true,
-            "shoulder_min": 0.46,
-            "join_caps": [],
-            "min": 0.46,
-            "median": 1.839,
-            "n_thin": 0,
-            "worst": {
-              "bed": [
-                106.429,
-                23.031,
-                2.18
-              ],
-              "aircraft": [
-                90.05,
-                15.542,
-                2.824
-              ],
-              "line": 179081
-            }
-          },
-          {
-            "group": "Gear_R_Wing",
-            "feature": "Tilt positioner",
-            "kind": "round",
-            "core_samples": 162,
-            "layers": [
-              1.64,
-              1.76,
-              1.88
-            ],
-            "free": true,
-            "shoulder_min": null,
-            "join_caps": [],
-            "min": 0.4556,
-            "median": 1.027,
-            "n_thin": 0,
-            "worst": {
-              "bed": [
-                105.632,
-                23.704,
-                1.58
-              ],
-              "aircraft": [
-                89.253,
-                16.142,
-                3.497
-              ],
-              "line": 139016
-            }
-          },
-          {
-            "group": "Gear_R_Wing",
-            "feature": "Drag brace",
-            "kind": "round",
-            "core_samples": 292,
-            "layers": [
-              1.88,
-              2.0
-            ],
-            "free": true,
-            "shoulder_min": 0.425,
-            "join_caps": [],
-            "min": 0.4601,
-            "median": 1.885,
-            "n_thin": 0,
-            "worst": {
-              "bed": [
-                105.411,
-                29.031,
-                1.82
-              ],
-              "aircraft": [
-                89.032,
-                15.902,
-                8.825
-              ],
-              "line": 156375
-            }
-          },
-          {
-            "group": "Gear_R_Body",
-            "feature": "Torque link upper arm",
-            "kind": "prismatic",
-            "core_samples": 465,
-            "layers": [
-              2.0,
-              2.12,
-              2.24,
-              2.36,
-              2.48
-            ],
-            "free": true,
-            "shoulder_min": null,
-            "join_caps": [],
-            "min": 0.46,
-            "median": 1.698,
-            "n_thin": 0,
-            "worst": {
-              "bed": [
-                70.841,
-                23.636,
-                2.3
-              ],
-              "aircraft": [
-                99.591,
-                5.29,
-                2.64
-              ],
-              "line": 189873
-            }
-          },
-          {
-            "group": "Gear_R_Body",
-            "feature": "Torque link lower arm",
-            "kind": "prismatic",
-            "core_samples": 465,
-            "layers": [
-              2.0,
-              2.12,
-              2.24,
-              2.36,
-              2.48
-            ],
-            "free": true,
-            "shoulder_min": null,
-            "join_caps": [],
-            "min": 0.46,
-            "median": 1.437,
-            "n_thin": 0,
-            "worst": {
-              "bed": [
-                70.383,
-                22.84,
-                2.06
-              ],
-              "aircraft": [
-                99.133,
-                5.53,
-                1.844
-              ],
-              "line": 174689
-            }
-          },
-          {
-            "group": "Gear_R_Body",
-            "feature": "Side brace",
-            "kind": "oblique",
-            "core_samples": 0,
-            "layers": [],
-            "free": false,
-            "shoulder_min": null,
-            "join_caps": [],
-            "min": 0.0,
-            "median": 0.0,
-            "worst": null
-          },
-          {
-            "group": "Gear_R_Body",
-            "feature": "Torque link pin boss",
-            "kind": "prismatic",
-            "core_samples": 156,
-            "layers": [
-              2.6,
-              2.72,
-              2.84
-            ],
-            "free": true,
-            "shoulder_min": null,
-            "join_caps": [],
-            "min": 0.506,
-            "median": 0.77,
-            "n_thin": 0,
-            "worst": {
-              "bed": [
-                70.892,
-                23.424,
-                2.54
-              ],
-              "aircraft": [
-                99.642,
-                5.05,
-                2.428
-              ],
-              "line": 204841
-            }
-          },
-          {
-            "group": "Gear_R_Body",
-            "feature": "Piston",
-            "kind": "round",
-            "core_samples": 162,
-            "layers": [
-              2.12,
-              2.24
-            ],
-            "free": true,
-            "shoulder_min": 0.46,
-            "join_caps": [],
-            "min": 0.46,
-            "median": 1.632,
-            "n_thin": 0,
-            "worst": {
-              "bed": [
-                70.0,
-                23.081,
-                2.06
-              ],
-              "aircraft": [
-                98.75,
-                5.53,
-                2.084
-              ],
-              "line": 174685
-            }
-          },
-          {
-            "group": "Gear_R_Body",
-            "feature": "Tilt positioner",
-            "kind": "round",
-            "core_samples": 414,
-            "layers": [
-              1.64,
-              1.76,
-              1.88
-            ],
-            "free": true,
-            "shoulder_min": null,
-            "join_caps": [],
-            "min": 0.4667,
-            "median": 0.474,
-            "n_thin": 0,
-            "worst": {
-              "bed": [
-                68.478,
-                23.571,
-                1.58
-              ],
-              "aircraft": [
-                97.228,
-                6.01,
-                2.574
-              ],
-              "line": 139409
-            }
-          },
-          {
-            "group": "Gear_R_Body",
-            "feature": "Drag brace",
-            "kind": "round",
-            "core_samples": 64,
-            "layers": [
-              1.88,
-              2.0
-            ],
-            "free": true,
-            "shoulder_min": 2.881,
-            "join_caps": [],
-            "min": 2.9793,
-            "median": 3.149,
-            "n_thin": 0,
-            "worst": {
-              "bed": [
-                69.298,
-                26.259,
-                1.94
-              ],
-              "aircraft": [
-                98.048,
-                5.65,
-                5.262
-              ],
-              "line": 168794
-            }
-          },
-          {
-            "group": "Gear_R_Body",
-            "feature": "Steering collar",
-            "kind": "prismatic",
-            "core_samples": 25,
-            "layers": [
-              1.52
-            ],
-            "free": true,
-            "shoulder_min": null,
-            "join_caps": [],
-            "min": 0.806,
-            "median": 0.885,
-            "n_thin": 0,
-            "worst": {
-              "bed": [
-                70.0,
-                25.707,
-                1.46
-              ],
-              "aircraft": [
-                98.75,
-                6.13,
-                4.71
-              ],
-              "line": 133297
-            }
-          }
-        ],
-        "controls": {
-          "rail": 0.35,
-          "foreign": 0.35,
-          "patch": 0.4263,
-          "join_cap": {
-            "neck": 0.35000000000000003,
-            "J1": {
-              "min": 0.0,
-              "join_caps": 0,
-              "line": 139225
-            },
-            "J2": {
-              "min": 0.0,
-              "join_caps": 0,
-              "line": 139225
-            },
-            "J3": {
-              "min": 0.2653,
-              "join_caps": 0,
-              "line": 0
-            }
-          }
-        }
-      },
-      "C2w": {
-        "tags": 4107,
-        "mode": 0.459992,
-        "mode_n": 596,
-        "nominal_042": 0,
-        "arachne_lt045": 1938,
-        "arachne_min": 0.347872,
-        "baseline": null
-      },
-      "P1h": [
-        [
-          "Gear_Nose",
-          1.72,
-          3.8,
-          0.994,
-          0.162
-        ],
-        [
-          "Gear_L_Wing",
-          -13.562,
-          4.28,
-          0.932,
-          0.141
-        ],
-        [
-          "Gear_L_Wing",
-          -13.562,
-          4.28,
-          0.945,
-          0.145
-        ],
-        [
-          "Gear_L_Body",
-          -3.43,
-          4.28,
-          0.936,
-          0.145
-        ],
-        [
-          "Gear_L_Body",
-          -3.43,
-          4.28,
-          0.837,
-          0.002
-        ],
-        [
-          "Gear_R_Wing",
-          13.562,
-          4.28,
-          0.836,
-          0.003
-        ],
-        [
-          "Gear_R_Wing",
-          13.562,
-          4.28,
-          0.935,
-          0.141
-        ],
-        [
-          "Gear_R_Body",
-          3.43,
-          4.28,
-          0.842,
-          0.006
-        ],
-        [
-          "Gear_R_Body",
-          3.43,
-          4.28,
-          0.922,
-          0.141
+      "gear27": {
+        "route": 4,
+        "gear_plate": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_c28/build/run29/proof/Boeing747-C28-P4-gear.gcode.3mf",
+        "gear_plate_sha": "43fa0d890a56f7206efda2671279dc8caac4b9d0f27917aff4f6afc125d8c361",
+        "plate_gcode_sha": "0bf04937803a3b108ebf4b4b1979780db945d7da1b263f688b90795f6facd3dc",
+        "proof_fails": [
+          "G-R4 Gear_L_Wing",
+          "G-R4 Gear_R_Wing",
+          "G-R4 Gear_R_Body",
+          "H4-U unique white tread area max 0.00243 mm2 (<=0.0015) {'Nose#0'"
         ]
-      ],
-      "P2": {
-        "Gear_L_Wing": {
-          "piston_layers": 5,
-          "clear_layers": 5,
-          "mask_px": [
-            26478,
-            26657,
-            26576,
-            26814,
-            27443
-          ],
-          "tyre_edge_mm": {
-            "(88.7098, 2.7022)": 1.667,
-            "(91.3902, -0.4922)": 1.665
-          },
-          "keel_control_hit_layers": 5,
-          "one_tyre_deleted": {
-            "edge": 0.0,
-            "p0_tyre_joined": false
-          }
-        },
-        "Gear_R_Wing": {
-          "piston_layers": 5,
-          "clear_layers": 5,
-          "mask_px": [
-            26476,
-            26656,
-            26577,
-            26812,
-            27432
-          ],
-          "tyre_edge_mm": {
-            "(88.7098, 2.7022)": 1.666,
-            "(91.3902, -0.4922)": 1.666
-          },
-          "keel_control_hit_layers": 5,
-          "one_tyre_deleted": {
-            "edge": 0.0,
-            "p0_tyre_joined": false
-          }
-        },
-        "Gear_L_Body": {
-          "piston_layers": 5,
-          "clear_layers": 5,
-          "mask_px": [
-            29104,
-            30527,
-            30420,
-            30687,
-            31352
-          ],
-          "tyre_edge_mm": {
-            "(96.6907, 1.4312)": 1.667,
-            "(100.8093, 0.7788)": 1.665
-          },
-          "keel_control_hit_layers": 5,
-          "one_tyre_deleted": {
-            "edge": 0.0,
-            "p0_tyre_joined": false
-          }
-        },
-        "Gear_R_Body": {
-          "piston_layers": 5,
-          "clear_layers": 5,
-          "mask_px": [
-            29122,
-            30543,
-            30435,
-            30701,
-            31370
-          ],
-          "tyre_edge_mm": {
-            "(96.6907, 1.4312)": 1.666,
-            "(100.8093, 0.7788)": 1.666
-          },
-          "keel_control_hit_layers": 5,
-          "one_tyre_deleted": {
-            "edge": 0.0,
-            "p0_tyre_joined": false
-          }
-        }
-      },
-      "P4": {
-        "Gear_L_Body": {
-          "components": 1,
-          "floating": [],
-          "under_tyre_px": 0,
-          "lateral_mm": 0.142,
-          "rest_mm2": 0.038,
-          "rest_far_px": 0,
-          "column_blocked_px": 6614,
-          "bond_dk1_px": 0,
-          "bond_dk2_mm2": 0.023,
-          "bond_dk2_depth": 0.03,
-          "bond_dk2_at": [
-            [
-              0.74,
-              0.023,
-              [
-                97.35,
-                -6.85,
-                5.61
-              ]
-            ]
-          ],
-          "top_interface_mm2": {
-            "1": 4.53,
-            "3": 1.84,
-            "4": 0.0
-          },
-          "support_g": 0.0712,
-          "peel": {
-            "beads": 327,
-            "released": 327,
-            "max_shift": 0.195,
-            "fails": []
-          },
-          "gates": {
-            "a": true,
-            "b": true,
-            "c": true,
-            "d": true,
-            "e1": true,
-            "mass": true,
-            "e2": true
-          },
-          "controls": {
-            "a": {
-              "floating": [
-                [
-                  2.24,
-                  1
-                ]
-              ],
-              "under_tyre_px": 0,
-              "lateral_mm": 0.142,
-              "rest_mm2": 0.038,
-              "column_blocked_px": 6614,
-              "bond_dk1_px": 0,
-              "bond_dk2_mm2": 0.023,
-              "bond_dk2_depth": 0.03
-            },
-            "b": {
-              "floating": [
-                [
-                  3.08,
-                  1
-                ]
-              ],
-              "under_tyre_px": 2095,
-              "lateral_mm": 0.142,
-              "rest_mm2": 0.038,
-              "column_blocked_px": 8709,
-              "bond_dk1_px": 426,
-              "bond_dk2_mm2": 0.023,
-              "bond_dk2_depth": 0.03
-            },
-            "c": {
-              "floating": [
-                [
-                  0.68,
-                  1
-                ]
-              ],
-              "under_tyre_px": 0,
-              "lateral_mm": 0.054,
-              "rest_mm2": 0.038,
-              "column_blocked_px": 6614,
-              "bond_dk1_px": 0,
-              "bond_dk2_mm2": 0.023,
-              "bond_dk2_depth": 0.03
-            },
-            "d": {
-              "floating": [
-                [
-                  1.4,
-                  1
-                ]
-              ],
-              "under_tyre_px": 0,
-              "lateral_mm": 0.142,
-              "rest_mm2": 0.539,
-              "column_blocked_px": 6614,
-              "bond_dk1_px": 0,
-              "bond_dk2_mm2": 0.023,
-              "bond_dk2_depth": 0.03
-            },
-            "e3": {
-              "floating": [],
-              "under_tyre_px": 0,
-              "lateral_mm": 0.142,
-              "rest_mm2": 0.038,
-              "column_blocked_px": 13949,
-              "bond_dk1_px": 1005,
-              "bond_dk2_mm2": 0.249,
-              "bond_dk2_depth": 0.51
-            },
-            "e3dk1": {
-              "floating": [],
-              "under_tyre_px": 0,
-              "lateral_mm": 0.142,
-              "rest_mm2": 0.038,
-              "column_blocked_px": 12944,
-              "bond_dk1_px": 1005,
-              "bond_dk2_mm2": 0.249,
-              "bond_dk2_depth": 0.51
-            },
-            "e3cap": {
-              "floating": [],
-              "under_tyre_px": 0,
-              "lateral_mm": 0.142,
-              "rest_mm2": 0.038,
-              "column_blocked_px": 68513,
-              "bond_dk1_px": 8973,
-              "bond_dk2_mm2": 2.069,
-              "bond_dk2_depth": 0.225
-            },
-            "e1trap": {
-              "beads": 1,
-              "released": 0
-            },
-            "e2ledge": {
-              "beads": 1,
-              "released": 0
-            }
-          }
-        },
-        "Gear_L_Wing": {
-          "components": 1,
-          "floating": [],
-          "under_tyre_px": 0,
-          "lateral_mm": 0.162,
-          "rest_mm2": 0.2,
-          "rest_far_px": 0,
-          "column_blocked_px": 4976,
-          "bond_dk1_px": 0,
-          "bond_dk2_mm2": 0.021,
-          "bond_dk2_depth": 0.03,
-          "bond_dk2_at": [
-            [
-              0.74,
-              0.021,
-              [
-                86.64,
-                -16.98,
-                4.65
-              ]
-            ]
-          ],
-          "top_interface_mm2": {
-            "1": 3.3,
-            "3": 0.49,
-            "4": 0.0
-          },
-          "support_g": 0.0709,
-          "peel": {
-            "beads": 116,
-            "released": 116,
-            "max_shift": 0.36,
-            "fails": []
-          },
-          "gates": {
-            "a": true,
-            "b": true,
-            "c": true,
-            "d": true,
-            "e1": true,
-            "mass": true,
-            "e2": true
-          },
-          "controls": {
-            "a": {
-              "floating": [
-                [
-                  2.24,
-                  1
-                ]
-              ],
-              "under_tyre_px": 0,
-              "lateral_mm": 0.162,
-              "rest_mm2": 0.2,
-              "column_blocked_px": 4976,
-              "bond_dk1_px": 0,
-              "bond_dk2_mm2": 0.021,
-              "bond_dk2_depth": 0.03
-            },
-            "b": {
-              "floating": [
-                [
-                  3.08,
-                  1
-                ]
-              ],
-              "under_tyre_px": 2160,
-              "lateral_mm": 0.162,
-              "rest_mm2": 0.2,
-              "column_blocked_px": 7136,
-              "bond_dk1_px": 468,
-              "bond_dk2_mm2": 0.021,
-              "bond_dk2_depth": 0.03
-            },
-            "c": {
-              "floating": [
-                [
-                  0.68,
-                  1
-                ]
-              ],
-              "under_tyre_px": 0,
-              "lateral_mm": 0.054,
-              "rest_mm2": 0.2,
-              "column_blocked_px": 4976,
-              "bond_dk1_px": 0,
-              "bond_dk2_mm2": 0.021,
-              "bond_dk2_depth": 0.03
-            },
-            "d": {
-              "floating": [
-                [
-                  1.4,
-                  1
-                ]
-              ],
-              "under_tyre_px": 0,
-              "lateral_mm": 0.162,
-              "rest_mm2": 0.701,
-              "column_blocked_px": 4976,
-              "bond_dk1_px": 0,
-              "bond_dk2_mm2": 0.021,
-              "bond_dk2_depth": 0.03
-            },
-            "e3": {
-              "floating": [],
-              "under_tyre_px": 0,
-              "lateral_mm": 0.162,
-              "rest_mm2": 0.2,
-              "column_blocked_px": 21984,
-              "bond_dk1_px": 1402,
-              "bond_dk2_mm2": 0.337,
-              "bond_dk2_depth": 0.51
-            },
-            "e3dk1": {
-              "floating": [],
-              "under_tyre_px": 0,
-              "lateral_mm": 0.162,
-              "rest_mm2": 0.2,
-              "column_blocked_px": 20582,
-              "bond_dk1_px": 1402,
-              "bond_dk2_mm2": 0.337,
-              "bond_dk2_depth": 0.51
-            },
-            "e3cap": {
-              "floating": [],
-              "under_tyre_px": 0,
-              "lateral_mm": 0.162,
-              "rest_mm2": 0.2,
-              "column_blocked_px": 126623,
-              "bond_dk1_px": 19085,
-              "bond_dk2_mm2": 4.334,
-              "bond_dk2_depth": 0.229
-            },
-            "e1trap": {
-              "beads": 1,
-              "released": 0
-            },
-            "e2ledge": {
-              "beads": 1,
-              "released": 0
-            }
-          }
-        },
-        "Gear_Nose": {
-          "components": 1,
-          "floating": [],
-          "under_tyre_px": 0,
-          "lateral_mm": 0.148,
-          "rest_mm2": 0.018,
-          "rest_far_px": 0,
-          "column_blocked_px": 564,
-          "bond_dk1_px": 0,
-          "bond_dk2_mm2": 0.0,
-          "bond_dk2_depth": 0.0,
-          "bond_dk2_at": [],
-          "top_interface_mm2": {
-            "1": 5.46,
-            "3": 0.92,
-            "4": 0.0
-          },
-          "support_g": 0.0554,
-          "peel": {
-            "beads": 22,
-            "released": 22,
-            "max_shift": 0.21,
-            "fails": []
-          },
-          "gates": {
-            "a": true,
-            "b": true,
-            "c": true,
-            "d": true,
-            "e1": true,
-            "mass": true,
-            "e2": true
-          },
-          "controls": {
-            "a": {
-              "floating": [
-                [
-                  2.0,
-                  1
-                ]
-              ],
-              "under_tyre_px": 0,
-              "lateral_mm": 0.148,
-              "rest_mm2": 0.018,
-              "column_blocked_px": 564,
-              "bond_dk1_px": 0,
-              "bond_dk2_mm2": 0.0,
-              "bond_dk2_depth": 0.0
-            },
-            "b": {
-              "floating": [
-                [
-                  2.48,
-                  1
-                ]
-              ],
-              "under_tyre_px": 3920,
-              "lateral_mm": 0.148,
-              "rest_mm2": 0.018,
-              "column_blocked_px": 4484,
-              "bond_dk1_px": 2972,
-              "bond_dk2_mm2": 0.0,
-              "bond_dk2_depth": 1.276
-            },
-            "c": {
-              "floating": [
-                [
-                  0.68,
-                  1
-                ]
-              ],
-              "under_tyre_px": 0,
-              "lateral_mm": 0.054,
-              "rest_mm2": 0.018,
-              "column_blocked_px": 564,
-              "bond_dk1_px": 0,
-              "bond_dk2_mm2": 0.0,
-              "bond_dk2_depth": 0.0
-            },
-            "d": {
-              "floating": [
-                [
-                  1.4,
-                  1
-                ]
-              ],
-              "under_tyre_px": 0,
-              "lateral_mm": 0.148,
-              "rest_mm2": 0.519,
-              "column_blocked_px": 564,
-              "bond_dk1_px": 0,
-              "bond_dk2_mm2": 0.0,
-              "bond_dk2_depth": 0.0
-            },
-            "e3": {
-              "floating": [],
-              "under_tyre_px": 0,
-              "lateral_mm": 0.148,
-              "rest_mm2": 0.018,
-              "column_blocked_px": 6996,
-              "bond_dk1_px": 2672,
-              "bond_dk2_mm2": 0.57,
-              "bond_dk2_depth": 0.51
-            },
-            "e3dk1": {
-              "floating": [],
-              "under_tyre_px": 0,
-              "lateral_mm": 0.148,
-              "rest_mm2": 0.018,
-              "column_blocked_px": 4324,
-              "bond_dk1_px": 2532,
-              "bond_dk2_mm2": 0.138,
-              "bond_dk2_depth": 0.21
-            },
-            "e3cap": {
-              "floating": [],
-              "under_tyre_px": 0,
-              "lateral_mm": 0.148,
-              "rest_mm2": 0.018,
-              "column_blocked_px": 17130,
-              "bond_dk1_px": 7957,
-              "bond_dk2_mm2": 1.892,
-              "bond_dk2_depth": 0.258
-            },
-            "e1trap": {
-              "beads": 1,
-              "released": 0
-            },
-            "e2ledge": {
-              "beads": 1,
-              "released": 0
-            }
-          }
-        },
-        "Gear_R_Body": {
-          "components": 1,
-          "floating": [],
-          "under_tyre_px": 0,
-          "lateral_mm": 0.148,
-          "rest_mm2": 0.062,
-          "rest_far_px": 0,
-          "column_blocked_px": 5724,
-          "bond_dk1_px": 0,
-          "bond_dk2_mm2": 0.034,
-          "bond_dk2_depth": 0.03,
-          "bond_dk2_at": [
-            [
-              0.74,
-              0.034,
-              [
-                97.35,
-                6.85,
-                4.69
-              ]
-            ]
-          ],
-          "top_interface_mm2": {
-            "1": 4.53,
-            "3": 1.55,
-            "4": 0.0
-          },
-          "support_g": 0.071,
-          "peel": {
-            "beads": 318,
-            "released": 318,
-            "max_shift": 0.27,
-            "fails": []
-          },
-          "gates": {
-            "a": true,
-            "b": true,
-            "c": true,
-            "d": true,
-            "e1": true,
-            "mass": true,
-            "e2": true
-          },
-          "controls": {
-            "a": {
-              "floating": [
-                [
-                  2.24,
-                  1
-                ]
-              ],
-              "under_tyre_px": 0,
-              "lateral_mm": 0.148,
-              "rest_mm2": 0.062,
-              "column_blocked_px": 5724,
-              "bond_dk1_px": 0,
-              "bond_dk2_mm2": 0.034,
-              "bond_dk2_depth": 0.03
-            },
-            "b": {
-              "floating": [
-                [
-                  3.08,
-                  1
-                ]
-              ],
-              "under_tyre_px": 2181,
-              "lateral_mm": 0.148,
-              "rest_mm2": 0.062,
-              "column_blocked_px": 7905,
-              "bond_dk1_px": 478,
-              "bond_dk2_mm2": 0.034,
-              "bond_dk2_depth": 0.03
-            },
-            "c": {
-              "floating": [
-                [
-                  0.68,
-                  1
-                ]
-              ],
-              "under_tyre_px": 0,
-              "lateral_mm": 0.054,
-              "rest_mm2": 0.062,
-              "column_blocked_px": 5724,
-              "bond_dk1_px": 0,
-              "bond_dk2_mm2": 0.034,
-              "bond_dk2_depth": 0.03
-            },
-            "d": {
-              "floating": [
-                [
-                  1.4,
-                  1
-                ]
-              ],
-              "under_tyre_px": 0,
-              "lateral_mm": 0.148,
-              "rest_mm2": 0.563,
-              "column_blocked_px": 5724,
-              "bond_dk1_px": 0,
-              "bond_dk2_mm2": 0.034,
-              "bond_dk2_depth": 0.03
-            },
-            "e3": {
-              "floating": [],
-              "under_tyre_px": 0,
-              "lateral_mm": 0.148,
-              "rest_mm2": 0.062,
-              "column_blocked_px": 13680,
-              "bond_dk1_px": 1005,
-              "bond_dk2_mm2": 0.26,
-              "bond_dk2_depth": 0.51
-            },
-            "e3dk1": {
-              "floating": [],
-              "under_tyre_px": 0,
-              "lateral_mm": 0.148,
-              "rest_mm2": 0.062,
-              "column_blocked_px": 12675,
-              "bond_dk1_px": 1005,
-              "bond_dk2_mm2": 0.26,
-              "bond_dk2_depth": 0.51
-            },
-            "e3cap": {
-              "floating": [],
-              "under_tyre_px": 0,
-              "lateral_mm": 0.148,
-              "rest_mm2": 0.062,
-              "column_blocked_px": 66324,
-              "bond_dk1_px": 9320,
-              "bond_dk2_mm2": 2.159,
-              "bond_dk2_depth": 0.225
-            },
-            "e1trap": {
-              "beads": 1,
-              "released": 0
-            },
-            "e2ledge": {
-              "beads": 1,
-              "released": 0
-            }
-          }
-        },
-        "Gear_R_Wing": {
-          "components": 1,
-          "floating": [],
-          "under_tyre_px": 0,
-          "lateral_mm": 0.148,
-          "rest_mm2": 0.078,
-          "rest_far_px": 0,
-          "column_blocked_px": 5006,
-          "bond_dk1_px": 0,
-          "bond_dk2_mm2": 0.041,
-          "bond_dk2_depth": 0.03,
-          "bond_dk2_at": [
-            [
-              0.74,
-              0.041,
-              [
-                86.61,
-                16.98,
-                4.64
-              ]
-            ]
-          ],
-          "top_interface_mm2": {
-            "1": 2.96,
-            "3": 0.74,
-            "4": 0.0
-          },
-          "support_g": 0.0708,
-          "peel": {
-            "beads": 152,
-            "released": 152,
-            "max_shift": 0.21,
-            "fails": []
-          },
-          "gates": {
-            "a": true,
-            "b": true,
-            "c": true,
-            "d": true,
-            "e1": true,
-            "mass": true,
-            "e2": true
-          },
-          "controls": {
-            "a": {
-              "floating": [
-                [
-                  2.24,
-                  1
-                ]
-              ],
-              "under_tyre_px": 0,
-              "lateral_mm": 0.148,
-              "rest_mm2": 0.078,
-              "column_blocked_px": 5006,
-              "bond_dk1_px": 0,
-              "bond_dk2_mm2": 0.041,
-              "bond_dk2_depth": 0.03
-            },
-            "b": {
-              "floating": [
-                [
-                  3.08,
-                  1
-                ]
-              ],
-              "under_tyre_px": 2124,
-              "lateral_mm": 0.148,
-              "rest_mm2": 0.078,
-              "column_blocked_px": 7130,
-              "bond_dk1_px": 428,
-              "bond_dk2_mm2": 0.048,
-              "bond_dk2_depth": 0.851
-            },
-            "c": {
-              "floating": [
-                [
-                  0.68,
-                  1
-                ]
-              ],
-              "under_tyre_px": 0,
-              "lateral_mm": 0.054,
-              "rest_mm2": 0.078,
-              "column_blocked_px": 5006,
-              "bond_dk1_px": 0,
-              "bond_dk2_mm2": 0.041,
-              "bond_dk2_depth": 0.03
-            },
-            "d": {
-              "floating": [
-                [
-                  1.4,
-                  1
-                ]
-              ],
-              "under_tyre_px": 0,
-              "lateral_mm": 0.148,
-              "rest_mm2": 0.579,
-              "column_blocked_px": 5006,
-              "bond_dk1_px": 0,
-              "bond_dk2_mm2": 0.041,
-              "bond_dk2_depth": 0.03
-            },
-            "e3": {
-              "floating": [],
-              "under_tyre_px": 0,
-              "lateral_mm": 0.148,
-              "rest_mm2": 0.078,
-              "column_blocked_px": 29557,
-              "bond_dk1_px": 1943,
-              "bond_dk2_mm2": 0.478,
-              "bond_dk2_depth": 0.51
-            },
-            "e3dk1": {
-              "floating": [],
-              "under_tyre_px": 0,
-              "lateral_mm": 0.148,
-              "rest_mm2": 0.078,
-              "column_blocked_px": 27614,
-              "bond_dk1_px": 1943,
-              "bond_dk2_mm2": 0.478,
-              "bond_dk2_depth": 0.51
-            },
-            "e3cap": {
-              "floating": [],
-              "under_tyre_px": 0,
-              "lateral_mm": 0.148,
-              "rest_mm2": 0.078,
-              "column_blocked_px": 120817,
-              "bond_dk1_px": 19147,
-              "bond_dk2_mm2": 4.379,
-              "bond_dk2_depth": 0.225
-            },
-            "e1trap": {
-              "beads": 1,
-              "released": 0
-            },
-            "e2ledge": {
-              "beads": 1,
-              "released": 0
-            }
-          }
-        }
-      },
-      "P3": {
-        "cones": [
-          [
-            "Gear_Nose",
-            0.2,
-            0.326
-          ],
-          [
-            "Gear_L_Wing",
-            0.2,
-            0.317
-          ],
-          [
-            "Gear_L_Wing",
-            0.32,
-            0.159
-          ],
-          [
-            "Gear_L_Wing",
-            0.2,
-            0.324
-          ],
-          [
-            "Gear_L_Wing",
-            0.32,
-            0.159
-          ],
-          [
-            "Gear_L_Body",
-            0.2,
-            0.324
-          ],
-          [
-            "Gear_L_Body",
-            0.32,
-            0.153
-          ],
-          [
-            "Gear_L_Body",
-            0.2,
-            0.324
-          ],
-          [
-            "Gear_L_Body",
-            0.32,
-            0.16
-          ],
-          [
-            "Gear_R_Wing",
-            0.2,
-            0.322
-          ],
-          [
-            "Gear_R_Wing",
-            0.32,
-            0.154
-          ],
-          [
-            "Gear_R_Wing",
-            0.2,
-            0.322
-          ],
-          [
-            "Gear_R_Wing",
-            0.32,
-            0.159
-          ],
-          [
-            "Gear_R_Body",
-            0.2,
-            0.323
-          ],
-          [
-            "Gear_R_Body",
-            0.32,
-            0.15
-          ],
-          [
-            "Gear_R_Body",
-            0.2,
-            0.322
-          ],
-          [
-            "Gear_R_Body",
-            0.32,
-            0.153
-          ]
-        ],
-        "inlay_segments": [
-          26,
-          67,
-          26,
-          45,
-          26,
-          44,
-          27,
-          45,
-          26,
-          40,
-          40,
-          24,
-          45,
-          25,
-          40,
-          27,
-          47,
-          27
-        ],
-        "control": -0.0
-      },
-      "P5": "retired (trial failed, \u00a77 item 1)",
-      "P6": {
-        "Gear_L_Body": {
-          "bodies": {
-            "Gear_L_Body_1_Porcelain.stl": {
-              "mm2": 51.082,
-              "own": 1.0,
-              "overlap_mm2": 0.031,
-              "overlap_tool": {
-                "1": 0.002,
-                "3": 0.029
-              }
-            },
-            "Gear_L_Body_2_Porcelain.stl": {
-              "mm2": 4.428,
-              "own": 1.0,
-              "overlap_mm2": 0.0,
-              "overlap_tool": {}
-            },
-            "Gear_L_Body_3_Alloy.stl": {
-              "mm2": 28.807,
-              "own": 1.0,
-              "overlap_mm2": 7.452,
-              "overlap_tool": {
-                "3": 0.357,
-                "4": 7.094
-              }
-            },
-            "Gear_L_Body_4_Blue black.stl": {
-              "mm2": 44.66,
-              "own": 1.0,
-              "overlap_mm2": 8.463,
-              "overlap_tool": {
-                "4": 8.463
-              }
-            },
-            "Gear_L_Body_5_Blue black.stl": {
-              "mm2": 44.708,
-              "own": 1.0,
-              "overlap_mm2": 8.528,
-              "overlap_tool": {
-                "4": 8.528
-              }
-            },
-            "hub 1 (bed, x 96.69 y -7.44)": {
-              "mm2": 1.44,
-              "own": 1.0,
-              "overlap_mm2": 0.0,
-              "overlap_tool": {}
-            },
-            "hub 2 (top, x 96.69 y -3.43)": {
-              "mm2": 1.718,
-              "own": 1.0,
-              "overlap_mm2": 0.0,
-              "overlap_tool": {}
-            },
-            "hub 3 (bed, x 100.81 y -7.44)": {
-              "mm2": 1.435,
-              "own": 1.0,
-              "overlap_mm2": 0.0,
-              "overlap_tool": {}
-            },
-            "hub 4 (top, x 100.81 y -3.43)": {
-              "mm2": 1.544,
-              "own": 1.0,
-              "overlap_mm2": 0.0,
-              "overlap_tool": {}
-            }
-          },
-          "tool4_outside_tyres_px": 0
-        },
-        "Gear_L_Wing": {
-          "bodies": {
-            "Gear_L_Wing_1_Porcelain.stl": {
-              "mm2": 54.565,
-              "own": 1.0,
-              "overlap_mm2": 0.033,
-              "overlap_tool": {
-                "1": 0.003,
-                "3": 0.03
-              }
-            },
-            "Gear_L_Wing_2_Porcelain.stl": {
-              "mm2": 24.686,
-              "own": 1.0,
-              "overlap_mm2": 0.0,
-              "overlap_tool": {}
-            },
-            "Gear_L_Wing_3_Alloy.stl": {
-              "mm2": 29.608,
-              "own": 1.0,
-              "overlap_mm2": 7.647,
-              "overlap_tool": {
-                "3": 0.363,
-                "4": 7.284
-              }
-            },
-            "Gear_L_Wing_4_Blue black.stl": {
-              "mm2": 44.687,
-              "own": 1.0,
-              "overlap_mm2": 8.636,
-              "overlap_tool": {
-                "4": 8.636
-              }
-            },
-            "Gear_L_Wing_5_Blue black.stl": {
-              "mm2": 44.696,
-              "own": 1.0,
-              "overlap_mm2": 8.527,
-              "overlap_tool": {
-                "4": 8.527
-              }
-            },
-            "hub 1 (bed, x 88.71 y -17.57)": {
-              "mm2": 1.441,
-              "own": 1.0,
-              "overlap_mm2": 0.0,
-              "overlap_tool": {}
-            },
-            "hub 2 (top, x 88.71 y -13.56)": {
-              "mm2": 1.713,
-              "own": 1.0,
-              "overlap_mm2": 0.0,
-              "overlap_tool": {}
-            },
-            "hub 3 (bed, x 91.39 y -17.57)": {
-              "mm2": 1.437,
-              "own": 1.0,
-              "overlap_mm2": 0.0,
-              "overlap_tool": {}
-            },
-            "hub 4 (top, x 91.39 y -13.56)": {
-              "mm2": 1.736,
-              "own": 1.0,
-              "overlap_mm2": 0.0,
-              "overlap_tool": {}
-            }
-          },
-          "tool4_outside_tyres_px": 0
-        },
-        "Gear_Nose": {
-          "bodies": {
-            "Gear_Nose_1_Porcelain.stl": {
-              "mm2": 48.379,
-              "own": 1.0,
-              "overlap_mm2": 0.0,
-              "overlap_tool": {}
-            },
-            "Gear_Nose_2_Porcelain.stl": {
-              "mm2": 0.713,
-              "own": 1.0,
-              "overlap_mm2": 0.0,
-              "overlap_tool": {}
-            },
-            "Gear_Nose_3_Alloy.stl": {
-              "mm2": 13.181,
-              "own": 1.0,
-              "overlap_mm2": 2.248,
-              "overlap_tool": {
-                "4": 2.248
-              }
-            },
-            "Gear_Nose_4_Blue black.stl": {
-              "mm2": 43.39,
-              "own": 1.0,
-              "overlap_mm2": 6.055,
-              "overlap_tool": {
-                "4": 6.055
-              }
-            },
-            "hub 1 (bed, x 21.93 y -1.72)": {
-              "mm2": 1.432,
-              "own": 1.0,
-              "overlap_mm2": 0.0,
-              "overlap_tool": {}
-            },
-            "hub 2 (top, x 21.93 y 1.72)": {
-              "mm2": 2.721,
-              "own": 1.0,
-              "overlap_mm2": 0.0,
-              "overlap_tool": {}
-            }
-          },
-          "tool4_outside_tyres_px": 0
-        },
-        "Gear_R_Body": {
-          "bodies": {
-            "Gear_R_Body_1_Porcelain.stl": {
-              "mm2": 51.178,
-              "own": 1.0,
-              "overlap_mm2": 0.037,
-              "overlap_tool": {
-                "1": 0.01,
-                "3": 0.027
-              }
-            },
-            "Gear_R_Body_2_Porcelain.stl": {
-              "mm2": 4.472,
-              "own": 1.0,
-              "overlap_mm2": 0.0,
-              "overlap_tool": {}
-            },
-            "Gear_R_Body_3_Alloy.stl": {
-              "mm2": 28.801,
-              "own": 1.0,
-              "overlap_mm2": 7.753,
-              "overlap_tool": {
-                "3": 0.355,
-                "4": 7.398
-              }
-            },
-            "Gear_R_Body_4_Blue black.stl": {
-              "mm2": 44.678,
-              "own": 1.0,
-              "overlap_mm2": 8.633,
-              "overlap_tool": {
-                "4": 8.633
-              }
-            },
-            "Gear_R_Body_5_Blue black.stl": {
-              "mm2": 44.706,
-              "own": 1.0,
-              "overlap_mm2": 8.647,
-              "overlap_tool": {
-                "4": 8.647
-              }
-            },
-            "hub 1 (top, x 96.69 y 3.43)": {
-              "mm2": 1.552,
-              "own": 1.0,
-              "overlap_mm2": 0.0,
-              "overlap_tool": {}
-            },
-            "hub 2 (bed, x 96.69 y 7.44)": {
-              "mm2": 1.433,
-              "own": 1.0,
-              "overlap_mm2": 0.0,
-              "overlap_tool": {}
-            },
-            "hub 3 (top, x 100.81 y 3.43)": {
-              "mm2": 1.695,
-              "own": 1.0,
-              "overlap_mm2": 0.0,
-              "overlap_tool": {}
-            },
-            "hub 4 (bed, x 100.81 y 7.44)": {
-              "mm2": 1.438,
-              "own": 1.0,
-              "overlap_mm2": 0.0,
-              "overlap_tool": {}
-            }
-          },
-          "tool4_outside_tyres_px": 0
-        },
-        "Gear_R_Wing": {
-          "bodies": {
-            "Gear_R_Wing_1_Porcelain.stl": {
-              "mm2": 54.322,
-              "own": 1.0,
-              "overlap_mm2": 0.04,
-              "overlap_tool": {
-                "1": 0.009,
-                "3": 0.031
-              }
-            },
-            "Gear_R_Wing_2_Porcelain.stl": {
-              "mm2": 24.739,
-              "own": 1.0,
-              "overlap_mm2": 0.0,
-              "overlap_tool": {}
-            },
-            "Gear_R_Wing_3_Alloy.stl": {
-              "mm2": 29.312,
-              "own": 1.0,
-              "overlap_mm2": 7.451,
-              "overlap_tool": {
-                "3": 0.361,
-                "4": 7.09
-              }
-            },
-            "Gear_R_Wing_4_Blue black.stl": {
-              "mm2": 44.755,
-              "own": 1.0,
-              "overlap_mm2": 8.646,
-              "overlap_tool": {
-                "4": 8.646
-              }
-            },
-            "Gear_R_Wing_5_Blue black.stl": {
-              "mm2": 44.723,
-              "own": 1.0,
-              "overlap_mm2": 8.352,
-              "overlap_tool": {
-                "4": 8.352
-              }
-            },
-            "hub 1 (top, x 88.71 y 13.56)": {
-              "mm2": 1.545,
-              "own": 1.0,
-              "overlap_mm2": 0.0,
-              "overlap_tool": {}
-            },
-            "hub 2 (bed, x 88.71 y 17.57)": {
-              "mm2": 1.444,
-              "own": 1.0,
-              "overlap_mm2": 0.0,
-              "overlap_tool": {}
-            },
-            "hub 3 (top, x 91.39 y 13.56)": {
-              "mm2": 1.715,
-              "own": 1.0,
-              "overlap_mm2": 0.0,
-              "overlap_tool": {}
-            },
-            "hub 4 (bed, x 91.39 y 17.57)": {
-              "mm2": 1.438,
-              "own": 1.0,
-              "overlap_mm2": 0.0,
-              "overlap_tool": {}
-            }
-          },
-          "tool4_outside_tyres_px": 0
-        }
       },
       "P7": {
-        "plate1_gear": [
-          "Gear_L_Body",
-          "Gear_L_Wing",
-          "Gear_Nose",
-          "Gear_R_Body",
-          "Gear_R_Wing"
-        ],
+        "plate1_gear": [],
         "transitions": {
           "1": 248,
           "2": 113,
           "3": 0
         },
-        "c20_control_gear": 0
+        "c20_control_gear": 6
       }
     },
     "tail_gcode": {
@@ -4519,64 +1514,64 @@
         "void_mm": {
           "Fuselage_R": {
             "0.1": {
-              "193.4": 0.8381514341210412,
-              "193.5": 0.8380237917800883,
-              "193.6": 0.8601858695723621,
-              "193.7": 0.8822199247374662,
-              "193.8": 0.904250068139806,
-              "193.9": 0.9264485646300997
+              "193.4": 0.8342455872562056,
+              "193.5": 0.8316639908140893,
+              "193.6": 0.850968699995196,
+              "193.7": 0.8713735100924502,
+              "193.8": 0.8918289806612805,
+              "193.9": 0.9123355713542622
             },
             "0.26": {
-              "193.4": 0.6833616743531366,
-              "193.5": 0.6664055058111522,
-              "193.6": 0.6646971522517084,
-              "193.7": 0.6651793964217596,
-              "193.8": 0.6636360836185702,
-              "193.9": 0.6621265117877968,
-              "194.0": 0.6606506555686451,
-              "194.1": 0.6733340065575639
+              "193.4": 0.6857443169909523,
+              "193.5": 0.6673907749048524,
+              "193.6": 0.6664075409747028,
+              "193.7": 0.6653588215226414,
+              "193.8": 0.6642635511552619,
+              "193.9": 0.6632075409747031,
+              "194.0": 0.6621907749048539,
+              "194.1": 0.6797443169909343
             }
           },
           "Fuselage_L": {
             "0.1": {
-              "193.4": 0.8327303042683418,
-              "193.5": 0.8389757388248142,
-              "193.6": 0.8708004010098733,
-              "193.7": 0.9047305729016948,
-              "193.8": 0.9388507962087189,
-              "193.9": 0.9727435440765007
+              "193.4": 0.833854312546201,
+              "193.5": 0.8371465820918687,
+              "193.6": 0.86965078767874,
+              "193.7": 0.9037721212592409,
+              "193.8": 0.937966554516521,
+              "193.9": 0.9722908946666067
             },
             "0.26": {
-              "193.4": 0.6836955361473294,
-              "193.5": 0.6685133976552358,
-              "193.6": 0.668280310888612,
-              "193.7": 0.668083130958621,
-              "193.8": 0.6679218406360405,
-              "193.9": 0.6677964399208705,
-              "194.0": 0.6677069460423226,
-              "194.1": 0.6826955361473068
+              "193.4": 0.6863202709972249,
+              "193.5": 0.667350414987105,
+              "193.6": 0.6663315574933364,
+              "193.7": 0.6653411269932441,
+              "193.8": 0.6643791217521091,
+              "193.9": 0.6634373979402142,
+              "194.0": 0.6624043604790337,
+              "194.1": 0.6781462784998062
             }
           }
         },
         "rim_reach": {
           "Fuselage_R": {
             "0.1": {
-              "above": 193.946,
-              "below": 193.922
+              "above": 193.943,
+              "below": 193.916
             },
             "0.26": {
-              "above": 194.059,
-              "below": 194.038
+              "above": 194.044,
+              "below": 194.034
             }
           },
           "Fuselage_L": {
             "0.1": {
-              "above": 193.931,
-              "below": 193.921
+              "above": 193.925,
+              "below": 193.915
             },
             "0.26": {
-              "above": 194.052,
-              "below": 194.038
+              "above": 194.05,
+              "below": 194.034
             }
           }
         },
@@ -4594,7 +1589,7 @@
           "Fuselage_L": {
             "0.1": [
               4,
-              193.224
+              193.225
             ],
             "0.26": [
               4,
@@ -4604,14 +1599,14 @@
         },
         "plane_038_report": {
           "Fuselage_R": {
-            "193.5": 0.37515363493636755,
-            "193.8": 0.3707818715262654,
-            "194.1": 0.3946409581529835
+            "193.5": 0.37201645566412367,
+            "193.8": 0.3703831682231993,
+            "194.1": 0.4029217889114527
           },
           "Fuselage_L": {
-            "193.5": 0.37892827600043333,
-            "193.8": 0.3772500875144651,
-            "194.1": 0.4040570031739712
+            "193.5": 0.3720382340009678,
+            "193.8": 0.37039749481672146,
+            "194.1": 0.4006752190993019
           }
         }
       },
@@ -4629,103 +1624,78 @@
         "aft": []
       },
       "D1": {
-        "Fuselage_R 16.34 189.2": 0.194,
-        "Fuselage_R 16.46 189.2": 0.208,
-        "Fuselage_R 16.58 189.2": 0.211,
-        "Fuselage_R 16.7 189.2": 0.216,
-        "Fuselage_R 16.34 189.8": 0.145,
-        "Fuselage_R 16.46 189.8": 0.161,
-        "Fuselage_R 16.58 189.8": 0.211,
-        "Fuselage_R 16.7 189.8": 0.194,
-        "Fuselage_R 16.34 190.6": 0.143,
-        "Fuselage_R 16.46 190.6": 0.159,
-        "Fuselage_R 16.58 190.6": 0.277,
-        "Fuselage_R 16.7 190.6": 0.191,
-        "Fuselage_L 16.34 189.2": 0.2,
-        "Fuselage_L 16.46 189.2": 0.213,
-        "Fuselage_L 16.58 189.2": 0.216,
-        "Fuselage_L 16.7 189.2": 0.19,
-        "Fuselage_L 16.34 189.8": 0.146,
-        "Fuselage_L 16.46 189.8": 0.163,
-        "Fuselage_L 16.58 189.8": 0.169,
-        "Fuselage_L 16.7 189.8": 0.192,
-        "Fuselage_L 16.34 190.6": 0.143,
-        "Fuselage_L 16.46 190.6": 0.158,
-        "Fuselage_L 16.58 190.6": 0.171,
-        "Fuselage_L 16.7 190.6": 0.19
+        "Fuselage_R 16.34 192.0": 0.143,
+        "Fuselage_R 16.46 192.0": 0.165,
+        "Fuselage_R 16.58 192.0": 0.175,
+        "Fuselage_R 16.7 192.0": 0.201,
+        "Fuselage_R 16.34 192.3": 0.139,
+        "Fuselage_R 16.46 192.3": 0.16,
+        "Fuselage_R 16.58 192.3": 0.17,
+        "Fuselage_R 16.7 192.3": 0.186,
+        "Fuselage_R 16.34 192.6": 0.14,
+        "Fuselage_R 16.46 192.6": 0.158,
+        "Fuselage_R 16.58 192.6": 0.171,
+        "Fuselage_R 16.7 192.6": 0.185,
+        "Fuselage_L 16.34 192.0": 0.145,
+        "Fuselage_L 16.46 192.0": 0.159,
+        "Fuselage_L 16.58 192.0": 0.179,
+        "Fuselage_L 16.7 192.0": 0.208,
+        "Fuselage_L 16.34 192.3": 0.141,
+        "Fuselage_L 16.46 192.3": 0.157,
+        "Fuselage_L 16.58 192.3": 0.172,
+        "Fuselage_L 16.7 192.3": 0.188,
+        "Fuselage_L 16.34 192.6": 0.14,
+        "Fuselage_L 16.46 192.6": 0.155,
+        "Fuselage_L 16.58 192.6": 0.171,
+        "Fuselage_L 16.7 192.6": 0.186
       }
     },
     "first_layer": {
       "objects": {
-        "Engine_R_In": {
+        "Fuselage_R": {
+          "first_mm2": 4021.1,
+          "max_mm2": 4021.1,
+          "ratio": 1.0
+        },
+        "Engine_R_Out": {
           "first_mm2": 10.0,
           "max_mm2": 16.6,
-          "ratio": 0.6
-        },
-        "Fuselage_L": {
-          "first_mm2": 4187.7,
-          "max_mm2": 4187.7,
-          "ratio": 1.0
-        },
-        "Gear_L_Body": {
-          "first_mm2": 19.2,
-          "max_mm2": 21.8,
-          "ratio": 0.877
-        },
-        "Fuselage_R": {
-          "first_mm2": 4189.3,
-          "max_mm2": 4189.3,
-          "ratio": 1.0
+          "ratio": 0.601
         },
         "Stand": {
           "first_mm2": 7759.6,
           "max_mm2": 7759.6,
           "ratio": 1.0
         },
-        "Gear_L_Wing": {
-          "first_mm2": 30.3,
-          "max_mm2": 34.7,
-          "ratio": 0.874
-        },
         "Wing_L": {
-          "first_mm2": 1268.8,
-          "max_mm2": 1422.3,
-          "ratio": 0.892
+          "first_mm2": 1351.9,
+          "max_mm2": 1512.0,
+          "ratio": 0.894
         },
-        "Engine_R_Out": {
+        "Engine_L_Out": {
           "first_mm2": 10.0,
           "max_mm2": 16.6,
-          "ratio": 0.599
-        },
-        "Wing_R": {
-          "first_mm2": 1264.5,
-          "max_mm2": 1422.7,
-          "ratio": 0.889
+          "ratio": 0.6
         },
         "Engine_L_In": {
           "first_mm2": 10.0,
           "max_mm2": 16.6,
           "ratio": 0.6
         },
-        "Gear_R_Body": {
-          "first_mm2": 19.1,
-          "max_mm2": 21.9,
-          "ratio": 0.875
+        "Fuselage_L": {
+          "first_mm2": 4023.1,
+          "max_mm2": 4023.1,
+          "ratio": 1.0
         },
-        "Gear_R_Wing": {
-          "first_mm2": 30.4,
-          "max_mm2": 34.7,
-          "ratio": 0.874
-        },
-        "Gear_Nose": {
-          "first_mm2": 7.6,
-          "max_mm2": 16.1,
-          "ratio": 0.475
-        },
-        "Engine_L_Out": {
+        "Engine_R_In": {
           "first_mm2": 10.0,
           "max_mm2": 16.6,
           "ratio": 0.6
+        },
+        "Wing_R": {
+          "first_mm2": 1350.1,
+          "max_mm2": 1511.8,
+          "ratio": 0.893
         }
       },
       "float_baseline": null
@@ -4754,7 +1724,7 @@
           "column_planes": 23,
           "column_ok": true,
           "foot_mm2": 1.061,
-          "face": 0.983,
+          "face": 0.987,
           "loops": [
             2.55,
             2.5,
@@ -4814,7 +1784,7 @@
     "canoe_tabs": {
       "Wing_L 19.3 0.1": [
         [
-          1.15,
+          1.18,
           1.04,
           0.64
         ],
@@ -4830,9 +1800,9 @@
       ],
       "Wing_L 27 0.1": [
         [
-          1.12,
-          1.05,
-          0.64
+          1.14,
+          1.04,
+          0.63
         ],
         true
       ],
@@ -4846,8 +1816,8 @@
       ],
       "Wing_L 43 0.1": [
         [
-          1.13,
-          1.01,
+          1.14,
+          1.02,
           0.63
         ],
         true
@@ -4862,7 +1832,7 @@
       ],
       "Wing_L 54.5 0.1": [
         [
-          1.05,
+          1.07,
           0.97,
           0.61
         ],
@@ -4870,16 +1840,16 @@
       ],
       "Wing_L 54.5 0.26": [
         [
-          1.28,
-          0.89,
+          1.29,
+          0.88,
           0.79
         ],
         true
       ],
       "Wing_R 19.3 0.1": [
         [
-          1.15,
-          1.02,
+          1.18,
+          1.04,
           0.64
         ],
         true
@@ -4894,8 +1864,8 @@
       ],
       "Wing_R 27 0.1": [
         [
-          1.17,
-          1.05,
+          1.16,
+          1.04,
           0.64
         ],
         true
@@ -4910,8 +1880,8 @@
       ],
       "Wing_R 43 0.1": [
         [
-          1.13,
-          1.02,
+          1.15,
+          1.03,
           0.63
         ],
         true
@@ -4926,7 +1896,7 @@
       ],
       "Wing_R 54.5 0.1": [
         [
-          1.05,
+          1.06,
           0.97,
           0.61
         ],
@@ -4948,7 +1918,7 @@
           0.998,
           0.998,
           0.998,
-          0.994,
+          0.998,
           0.998,
           0.998,
           0.995,
@@ -4969,42 +1939,42 @@
           0.998,
           0.998,
           0.998,
+          0.992,
           0.998,
           0.998,
           0.998,
-          0.999,
           0.998,
-          0.999,
+          0.998,
           0.998,
           0.993,
           0.994,
-          0.995,
+          0.994,
           0.998
         ],
         "Fuselage_R 173": [
-          0.995,
-          0.995,
-          0.995,
-          0.995,
-          0.995,
-          0.995,
-          0.995,
-          0.995,
-          0.995,
-          0.995,
-          0.995,
-          0.995,
-          0.995,
-          0.995,
-          0.995,
-          0.995,
-          0.995
+          0.973,
+          0.974,
+          0.974,
+          0.974,
+          0.974,
+          0.973,
+          0.974,
+          0.973,
+          0.973,
+          0.981,
+          0.981,
+          0.981,
+          0.981,
+          0.977,
+          0.981,
+          0.981,
+          0.972
         ],
         "Fuselage_L 31": [
-          0.994,
-          0.998,
-          0.998,
           0.995,
+          0.996,
+          0.998,
+          0.994,
           0.996,
           0.998,
           0.998,
@@ -5016,17 +1986,18 @@
           0.998,
           0.998,
           0.998,
-          0.996,
+          0.995,
           0.996
         ],
         "Fuselage_L 124": [
           0.995,
           0.998,
-          0.996,
-          0.995,
           0.998,
           0.994,
           0.998,
+          0.994,
+          0.998,
+          0.991,
           0.998,
           0.998,
           0.998,
@@ -5034,28 +2005,27 @@
           0.998,
           0.998,
           0.998,
-          0.998,
-          0.996,
+          0.995,
           0.996
         ],
         "Fuselage_L 173": [
-          1.0,
-          0.995,
-          0.995,
-          0.995,
-          0.995,
-          0.995,
-          0.998,
-          0.993,
-          0.995,
-          0.995,
-          0.995,
-          0.994,
-          0.995,
-          0.995,
-          1.0,
-          1.0,
-          1.0
+          0.972,
+          0.973,
+          0.972,
+          0.97,
+          0.969,
+          0.973,
+          0.97,
+          0.969,
+          0.973,
+          0.973,
+          0.975,
+          0.968,
+          0.975,
+          0.975,
+          0.975,
+          0.975,
+          0.975
         ]
       },
       "roof_depth": {
@@ -5079,29 +2049,29 @@
     },
     "gear_doors": {
       "Nose gear door outline 16.8 Fuselage_L 0.26 14.84": 0.46,
-      "Nose gear door outline 16.8 Fuselage_L 0.26 18.76": 0.445,
+      "Nose gear door outline 16.8 Fuselage_L 0.26 18.76": 0.444,
       "Nose gear door outline 16.8 Fuselage_L 0.38 14.84": 0.461,
       "Nose gear door outline 16.8 Fuselage_L 0.38 18.76": 0.437,
       "Nose gear door outline 16.8 Fuselage_L 0.5 14.84": 0.462,
       "Nose gear door outline 16.8 Fuselage_L 0.5 18.76": 0.439,
       "Nose gear door outline 16.8 Fuselage_R 0.26 14.84": 0.464,
       "Nose gear door outline 16.8 Fuselage_R 0.26 18.76": 0.447,
-      "Nose gear door outline 16.8 Fuselage_R 0.38 14.84": 0.464,
+      "Nose gear door outline 16.8 Fuselage_R 0.38 14.84": 0.465,
       "Nose gear door outline 16.8 Fuselage_R 0.38 18.76": 0.45,
       "Nose gear door outline 16.8 Fuselage_R 0.5 14.84": 0.467,
-      "Nose gear door outline 16.8 Fuselage_R 0.5 18.76": 0.451,
-      "Body gear door outline 98.85 Fuselage_L 3.74 94.49": 0.298,
-      "Body gear door outline 98.85 Fuselage_L 3.74 103.21": 0.334,
+      "Nose gear door outline 16.8 Fuselage_R 0.5 18.76": 0.452,
+      "Body gear door outline 98.85 Fuselage_L 3.74 94.49": 0.299,
+      "Body gear door outline 98.85 Fuselage_L 3.74 103.21": 0.298,
       "Body gear door outline 98.85 Fuselage_L 4.46 94.49": 0.287,
       "Body gear door outline 98.85 Fuselage_L 4.46 103.21": 0.334,
-      "Body gear door outline 98.85 Fuselage_L 5.18 94.49": 0.303,
-      "Body gear door outline 98.85 Fuselage_L 5.18 103.21": 0.329,
+      "Body gear door outline 98.85 Fuselage_L 5.18 94.49": 0.302,
+      "Body gear door outline 98.85 Fuselage_L 5.18 103.21": 0.334,
       "Body gear door outline 98.85 Fuselage_R 3.74 94.49": 0.297,
       "Body gear door outline 98.85 Fuselage_R 3.74 103.21": 0.327,
-      "Body gear door outline 98.85 Fuselage_R 4.46 94.49": 0.3,
+      "Body gear door outline 98.85 Fuselage_R 4.46 94.49": 0.299,
       "Body gear door outline 98.85 Fuselage_R 4.46 103.21": 0.33,
       "Body gear door outline 98.85 Fuselage_R 5.18 94.49": 0.299,
-      "Body gear door outline 98.85 Fuselage_R 5.18 103.21": 0.333,
+      "Body gear door outline 98.85 Fuselage_R 5.18 103.21": 0.334,
       "Wing gear door outline 89.45 Fuselage_L 7.82 85.69": 0.31,
       "Wing gear door outline 89.45 Fuselage_L 7.82 93.21": 0.3,
       "Wing gear door outline 89.45 Fuselage_L 8.54 85.69": 0.311,
@@ -5117,7 +2087,7 @@
     },
     "door_windows": {
       "seen": 10,
-      "edge_mm": 0.764
+      "edge_mm": 0.792
     },
     "windows": {
       "Fuselage_L": {
@@ -5390,20 +2360,20 @@
       {
         "feature": "Door outline",
         "group": "Fuselage_L",
-        "probes": 14,
-        "with_walls": 14
+        "probes": 8,
+        "with_walls": 8
       },
       {
         "feature": "Door outline",
         "group": "Fuselage_R",
-        "probes": 14,
-        "with_walls": 14
+        "probes": 8,
+        "with_walls": 8
       },
       {
         "feature": "Cargo door outline",
         "group": "Fuselage_L",
-        "probes": 22,
-        "with_walls": 22
+        "probes": 18,
+        "with_walls": 18
       }
     ]
   }

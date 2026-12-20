@@ -44,11 +44,16 @@ If a custom agent cannot be called directly, start a general-purpose agent with 
 Keep the session files outside the repo: briefs, reviews, rulings and run folders. Write each review and ruling to a file, and reply in a few lines.
 
 ## Deliverables per model folder
+The folder holds **only the current model**. Never add candidate or version subfolders (`C27/`, `C28/`, ...) or keep an older
+"default" kit beside a new one: a new candidate replaces the files in place, and earlier versions stay in git history, linked from
+`REVIEW.md` by commit SHA.
 - `scripts/`;
 - `README.md` (what it is, how to print, AMS slots, plates, rebuild steps);
 - `REVIEW.md` (newest candidate on top, with the panel verdicts and the 3MF SHA-256);
 - `data/` (geometry, mass, times, paths, layout JSON);
-- `stl/`, `views/` (photo-style renders and comparison figures), the packed `.3mf` and the `.blend`.
+- `stl/`, `views/` (photo-style renders and comparison figures);
+- one print file, `<Model>.gcode.3mf`, holding every plate sliced; editable projects, if any, in `editable-3mf/`;
+- one `<Model>.blend`.
 
 ## Publish
 1. Update the docs.

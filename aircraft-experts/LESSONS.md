@@ -304,8 +304,8 @@ model, the candidate and the evidence.
 - **Give every cap a numeric resolution.** Two release rejections were nanometre ties at designed clearances (Ø0.15000590 against
   0.150). Compare caps at 0.001 mm; the negative controls still have to fail by a wide margin.
 - **Prove a new mechanism with a 30-minute plate before the kit.** The owner prints a small proof plate first: the gear units plus
-  a socket gauge, with a test sheet for fit, rocking, handling and reseats. Ship the full kit opt-in, as "digitally validated;
-  physical proof pending", and keep the last printed kit as the default until the proof passes (747 C27).
+  a socket gauge, with a test sheet for fit, rocking, handling and reseats. The README tells the owner to print and check that plate
+  first; publish it in the model folder itself, never as a separate candidate folder (747 C27).
 - **Rule only numbers the slicer can reach.** The raft gap is quantised to the 0.12 mm layer grid, so a 0.18 mm ruling can only
   print as 0.12 or 0.24. Wall counts are whole numbers, so a strut whose width falls between two counts gets a centre void. Several
   747 C26 loops chased numbers like these. Rule the nearest safe grid value with ordered fallbacks, and stop only on caps, fit or a
@@ -328,11 +328,16 @@ model, the candidate and the evidence.
 - **Black tyres: keep the hub floor on the bed.** Splitting a tyre into a black tread and a white hub left the hub floor printing in
   the air. Make the hub flush with the bed-side face (and both faces on the nose), and keep the tread 100 % black.
 - **End slicer whack-a-mole with a terminal rule.** After two fix rounds that move a residual from one spot to another (Arachne pockets
-  between wall loops, support islands around a key), the lead sets a terminal limit. Either the build meets it, or the plate ships as
-  an opt-in experimental proof. The exceptions are named, disclosed in the README and bound to the plate G-code SHA-256, so any
-  re-slice voids them. The owner's physical test is the arbiter, and the default kit does not change (747 C28).
+  between wall loops, support islands around a key), the lead sets a terminal limit. Either the build meets it, or the plate ships with
+  named exceptions. The exceptions are named, disclosed in the README and bound to the plate G-code SHA-256, so any
+  re-slice voids them. The owner's physical test is the arbiter (747 C28).
 - **Put every layer-critical height on the layer grid.** Use one shared variable-layer grid (747 C28: 0.12 to 0.68, 0.16 to 2.60, then
   0.24) and design key tops and seat steps to land exactly on layer tops. A height between layers moves by up to a layer when sliced.
 - **Another session can fill the disk.** A concurrent session's 90 GB of memory pushed swap to 52 GB and took the internal disk from
   56 to 23 GiB. Do not kill another session's processes. Report it, keep scratch on the external drive, and recheck free space before
   slicing.
+- **One model folder, current model only.** The owner never asked for candidate folders. `Boeing747/C25-moving-gear/`, `C27/`,
+  `C27-gear-proof/` and `C28/` beside an older top-level "default" kit made him hunt for the model. Each model folder holds only
+  the current model: one sliced print file with all plates (`<Model>.gcode.3mf`), one `.blend`, README and REVIEW, plus `data/`,
+  `stl/`, `views/` and `scripts/`. Earlier versions live in git history; REVIEW.md links to them by commit SHA. A new candidate
+  replaces the files in place, and the README says which plate to print and check first.

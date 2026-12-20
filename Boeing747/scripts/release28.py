@@ -1,5 +1,5 @@
 """C28 FINAL item 4: release check for the opt-in EXPERIMENTAL gear proof (P4 run29). No geometry or slice change.
-usage: python release28.py RUN [C27_ALL_PLATES]   (also called by stage28.py; exits 1 on failure)
+usage: python release28.py RUN [BASELINE_ALL_PLATES, default Boeing747/Boeing747.gcode.3mf]   (also called by stage28.py; exits 1 on failure)
 
 The authorisation is bound to the RAW PLATE G-CODE hash (Metadata/plate_1.gcode inside the P4 .gcode.3mf, = plate_4.gcode in the
 kit all-plates file), SHA-256 0bf04937803a3b10...d3dc. It is NOT the .gcode.3mf container hash (43fa0d89...c361, run29).
@@ -116,7 +116,7 @@ def main(run, c27, kit=None, proof=None):
 
 
 if __name__ == "__main__":
-    c27 = sys.argv[2] if len(sys.argv) > 2 else Path(__file__).resolve().parents[1] / "C27" / "Boeing747-C27-all-plates.gcode.3mf"
+    c27 = sys.argv[2] if len(sys.argv) > 2 else Path(__file__).resolve().parents[1] / "Boeing747.gcode.3mf"
     ok, out = main(sys.argv[1], c27)
     print("\n".join(out))
     sys.exit(0 if ok else 1)

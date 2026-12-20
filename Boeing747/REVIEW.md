@@ -1,5 +1,7 @@
 # N473EV — review decisions
 
+> **Folder layout.** `Boeing747/` holds only the current model. Earlier candidates were published as subfolders (`C25-moving-gear/`, `C27/`, `C27-gear-proof/`, `C28/`) and the C21 kit at the top level; they are kept in git history. File links below point to commit [`31262d2`](https://github.com/vasilyevstan/3d-design/tree/31262d2/Boeing747), the last commit with those folders. The current model is Candidate 28.
+
 ## Candidate 28 — airborne gear and black tyres: experimental gear proof (opt-in)
 
 **Status:** opt-in experiment only. C21 remains the default kit; C27 (0134ba8) stays the static-ground alternative; C25 moving gear
@@ -41,9 +43,9 @@ C5 colour. Any defect → C21 stays default. All pass → lead reviews promotion
 **Verdict: ACCEPT WITH FIXES, as an opt-in release. Digitally validated; physical proof pending.** Ruling: base + A1 + A2 + D-1 … D-5.
 - C21 stays the default kit.
 - C25 is physically failed (owner print, 2026-12-19).
-- C27 becomes the default only after the owner confirms the [A1.4 checklist](C27-gear-proof/README.md#owner-test-a14-checklist) on the proof v2 print: fit, no rocking on 18 tyres, about 1 N per unit, 3 reseats, and the hub-floor look. Record that evidence here.
+- C27 becomes the default only after the owner confirms the [A1.4 checklist](https://github.com/vasilyevstan/3d-design/blob/31262d2/Boeing747/C27-gear-proof/README.md#owner-test-a14-checklist) on the proof v2 print: fit, no rocking on 18 tyres, about 1 N per unit, 3 reseats, and the hub-floor look. Record that evidence here.
 
-![C21 (default) vs C27 (opt-in), same cameras](C27/views/before-after.png)
+![C21 (default) vs C27 (opt-in), same cameras](https://github.com/vasilyevstan/3d-design/raw/31262d2/Boeing747/C27/views/before-after.png)
 
 ### Airframe (R5–R7)
 - **R5: aft keel, tail cone, fin root, APU.**
@@ -144,9 +146,9 @@ C5 colour. Any defect → C21 stays default. All pass → lead reviews promotion
 
 ## Candidate 25 — moving main gear kit
 
-**Accepted by the lead.** The [C25 kit](C25-moving-gear/README.md) adds four main gears whose four-wheel trucks pivot by hand. Wing 47° and Body 9° give the stand pose; 0° sets every tyre on a table. The C21 airframe, nose gear and stand are reused unchanged, and the published fixed-gear [C21 kit](Boeing747-P2S.3mf) stays as the alternative. Everything was checked digitally on the sliced G-code; nothing has been physically printed.
+**Accepted by the lead.** The [C25 kit](https://github.com/vasilyevstan/3d-design/blob/31262d2/Boeing747/C25-moving-gear/README.md) adds four main gears whose four-wheel trucks pivot by hand. Wing 47° and Body 9° give the stand pose; 0° sets every tyre on a table. The C21 airframe, nose gear and stand are reused unchanged, and the published fixed-gear [C21 kit](https://github.com/vasilyevstan/3d-design/blob/31262d2/Boeing747/Boeing747-P2S.3mf) stays as the alternative. Everything was checked digitally on the sliced G-code; nothing has been physically printed.
 
-![Stand pose and table pose, main gear close-ups](C25-moving-gear/views/stand-gear-closeup.png)
+![Stand pose and table pose, main gear close-ups](https://github.com/vasilyevstan/3d-design/raw/31262d2/Boeing747/C25-moving-gear/views/stand-gear-closeup.png)
 
 - **Route (F7).** Each main gear is a one-piece white leg plus a blue-black four-wheel truck with an integral peg, with no loose pins or clips. The leg keeps the round strut, braces, door and C21 key. It prints door-face-down like the C21 gear. A built-in pivot-pin column carries the eye to the bed, so the bore needs no support; its flush end shows between the outboard tyres. Flattening the leg (F1/F2) was rejected because it lost 27–44% of the front-view area. A glued two-piece leg (F3) was rejected because it added four load-bearing glue joints.
 - **Printing the eye.** Bambu applies the Classic/Arachne wall generator per object only; part and modifier settings are ignored, as the G-code shows. Each leg is therefore two welded objects: the eye and pedestal with Classic walls (bore ovality .022), and the rest with C21's Arachne settings for C21-level strut cores. A designed conical relief below the bore keeps every pedestal course a single filled ring.
@@ -170,9 +172,9 @@ C5 colour. Any defect → C21 stays default. All pass → lead reviews promotion
 
 ## Candidate 23 — slim pivot trials
 
-**Rejected for printing.** Neither slim joint retained a working four-wheel bogie, and the [separate fixed level set](#separate-fixed-level-pose) failed a right-wing print check. The [candidate 21 stand kit](Boeing747-P2S.3mf) is unchanged. These were digital trials for the P2S with a 0.4 mm nozzle, not physical prints.
+**Rejected for printing.** Neither slim joint retained a working four-wheel bogie, and the [separate fixed level set](#separate-fixed-level-pose) failed a right-wing print check. The [candidate 21 stand kit](https://github.com/vasilyevstan/3d-design/blob/31262d2/Boeing747/Boeing747-P2S.3mf) is unchanged. These were digital trials for the P2S with a 0.4 mm nozzle, not physical prints.
 
-![Left wing gear, fourth snap-fork slice: the pin fits through the open jaws and the beam ends before its landing](views/c23-fork.png)
+![Left wing gear, fourth snap-fork slice: the pin fits through the open jaws and the beam ends before its landing](https://github.com/vasilyevstan/3d-design/raw/31262d2/Boeing747/views/c23-fork.png)
 
 - **One-piece gear (1P).** The truck carried the pin through a central eye on the leg. At the proposed level print angle, 0.210 mm radial play and 15° stand pitch, the forward body axle moves just 0.147 mm from the print position to the 9° hanging position. A stop touching that axle would violate the 0.200 mm print gap. The pilot slice also left runs of about 1.45 and 2.76 mm without adequate backing at the two web starts.
 - **Snap fork (2F).** The leg was intended to clip over a four-wheel truck with an integral axle. The baseline and three adjustments all missed the required 0.040 mm capture on each side. In the last left wing slice, the projected pin was 0.785 mm wide and the opening was at least 0.821 mm. From 0.05 to 1.00 mm below centre, the pin's swept outline cleared the jaws by at least 0.012 mm. This is a local retention failure, not a simulation of the whole aircraft.
@@ -185,17 +187,17 @@ The final single-colour trial contained the left wing and body pairs only (11 mi
 
 **Design study only, not a second print plate.** Four complete fixed main units would replace the takeoff units, keeping the nose gear, doors, hubs, brakes, links and all 18 tyres. Simply levelling the bogies would leave the nose wheels 0.050 mm above the mains. Raising the main axle centres by 0.050 mm to 1.155 mm puts all 18 tyre bottoms at −0.500 mm in CAD. The piston, torque link and positioner follow the new geometry. The struts still show about 1.0–1.2 mm more exposed chrome than on a loaded aircraft at this scale.
 
-![Digital study only: N473EV with the four level main units and original nose gear](views/c23-ground.png)
+![Digital study only: N473EV with the four level main units and original nose gear](https://github.com/vasilyevstan/3d-design/raw/31262d2/Boeing747/views/c23-ground.png)
 
-![Close-up of the rejected level-gear study, with the integrated four-wheel trucks and doors](views/c23-detail.png)
+![Close-up of the rejected level-gear study, with the integrated four-wheel trucks and doors](https://github.com/vasilyevstan/3d-design/raw/31262d2/Boeing747/views/c23-detail.png)
 
-![Stand and level left wing units at the same scale, showing the blocked support in trial 12](views/c23-level.png)
+![Stand and level left wing units at the same scale, showing the blocked support in trial 12](https://github.com/vasilyevstan/3d-design/raw/31262d2/Boeing747/views/c23-level.png)
 
 Trial 12 still had one support strand trapped between the front tyre and the door on each wing unit. In the final layout (T90) the left and right wing units turn +90° and −90° on the bed, respectively, retaining the outboard face down. Both use a 25° support threshold. The body units keep their 28° setting. Changing the wing placement changed the body support paths too, even with identical input meshes and body settings.
 
 **Why T90 failed.** The supports could come out in simulation, but they did not back the start of the right wing gear's outer wall. At Z = 0.92 mm, line 14059 starts after travel, not as a continuation of an anchored extrusion. The first **3.812 mm** of the 4.449 mm centreline have no backing or earlier adjacent wall. Support overlaps part of the bead edge. The landings are **0.000 / 0.637 mm** against a minimum of 0.200 mm at each end. The longest comparable one-ended run on either c21 wing unit is 1.674 mm. Checking only paths marked `Bridge` missed this line because the slicer called it `Outer wall`.
 
-![Plan view of the 0.60 mm bead, underlying support, unsupported start and far landing](views/c23-backing.png)
+![Plan view of the 0.60 mm bead, underlying support, unsupported start and far landing](https://github.com/vasilyevstan/3d-design/raw/31262d2/Boeing747/views/c23-backing.png)
 
 The shape critic accepted the 20 meshes. The defender accepted the nominal stance with the fit and load limitations below. The print challenger confirmed the support-removal result only. The lead rejected the plate on the missing landing. Passing the other checks does not make the part printable.
 
@@ -217,7 +219,7 @@ Rejected T90 archive only: 3MF SHA-256 `8398240844afef2abfc1a778e2d7e67417f57b08
 
 **Candidate 21 remains the print project.** The lead, print challenger, defender and shape critic all rejected the articulated left wing unit (run 17). This was a full-size trial at model scale, not a physical print. No body gear, mirrored set or complete aircraft was qualified with this joint.
 
-![Fixed left wing gear and rejected moving version forced to 50 degrees, with the shoulder intersecting the axle flare in red](views/c22-interference.png)
+![Fixed left wing gear and rejected moving version forced to 50 degrees, with the shoulder intersecting the axle flare in red](https://github.com/vasilyevstan/3d-design/raw/31262d2/Boeing747/views/c22-interference.png)
 
 The trial kept all four tyres on one bogie. A closed eye on the bogie surrounded a two-headed pin integral to the strut. The unit was sliced on its side at a 22° bogie angle for a P2S with a 0.4 mm nozzle and 0.12 mm layers. Reconstructed toolpaths showed 0.224 mm minimum in-plane clearance and 0.240 mm axial clearance. The two heads extended 0.163 and 0.165 mm beyond the throat. These measurements do not prove release or retention under load.
 
@@ -869,7 +871,7 @@ The original model published at `cc3edb7` failed the likeness review below. Cand
 
 Candidate 8 initially appeared to close the panel-to-windshield gap, but both reviewers found that the crown patch overlapped and visually merged with the first cockpit pane. Candidate 10 moves the patch forward of the glazing. Its exported bounds are x=8.398–9.897 mm; the first pane begins at x=10.549–10.552 mm. The independent mesh review measured a 1.255 mm minimum 3D separation. The slice-aware gate records a 0.652–0.655 mm projected gap filled by 65/67 porcelain outer-wall segments across 22/24 layers. Each half retains four slot-4 centerline paths over four layers, with the nearest segment 0.20 mm from the seam. The adjacent cockpit mullions retain 0.797 and 0.750 mm mesh gaps and actual porcelain paths.
 
-The final project remains 200.0 × 168.802 × 54.3 mm, with 17 named print objects, 65 color-body STL meshes and four filament slots. All 37 non-fuselage meshes, the joint definitions and palette match the previously validated candidate. The final 3MF SHA-256 is `b227d0317c33fc78c8a0f3de27cad6987c2af37581cc676b1ef5772dc7cf4514`. See the [repaired cockpit renders](views/glazing-validation.png), [final deposited-path evidence](data/paths.json), [print instructions](README.md) and source.
+The final project remains 200.0 × 168.802 × 54.3 mm, with 17 named print objects, 65 color-body STL meshes and four filament slots. All 37 non-fuselage meshes, the joint definitions and palette match the previously validated candidate. The final 3MF SHA-256 is `b227d0317c33fc78c8a0f3de27cad6987c2af37581cc676b1ef5772dc7cf4514`. See the [repaired cockpit renders](https://github.com/vasilyevstan/3d-design/blob/31262d2/Boeing747/views/glazing-validation.png), [final deposited-path evidence](https://github.com/vasilyevstan/3d-design/blob/31262d2/Boeing747/data/paths.json), [print instructions](https://github.com/vasilyevstan/3d-design/blob/31262d2/Boeing747/README.md) and source.
 
 All three reviews concern the exported meshes, renders and digital slice only. Physical color bleed, seam appearance, adhesion, fit and stand strength remain untested.
 
@@ -877,7 +879,7 @@ All three reviews concern the exported meshes, renders and digital slice only. P
 
 The model and P2S project published at `cc3edb7` did **not** meet the requested likeness of the *Die Hard 2* getaway aircraft. The earlier fit, plate and material-presence results below were not evidence of visual accuracy. This finding applies to that original revision; the repair and final approval are recorded above.
 
-![Original failed cockpit geometry and slice evidence](views/glazing-failure-before.png)
+![Original failed cockpit geometry and slice evidence](https://github.com/vasilyevstan/3d-design/raw/31262d2/Boeing747/views/glazing-failure-before.png)
 
 | Priority | Finding | Correction and release check |
 | --- | --- | --- |
@@ -900,12 +902,12 @@ Scope: a 200 mm N473EV display kit for a P2S/0.4 mm nozzle, maximum four filamen
 | Checkpoint | Challenge and defence | Resolution |
 | --- | --- | --- |
 | Plan | Fewer pieces can weaken a root or pylon, a clean CAD socket can receive slicer support, and a round fuselage can roll in a saddle. Opus defended low part count only as a tie-breaker, conceding that load-bearing splits need representative slices before detailing. Its initial broad run timed out; only its subsequent scoped rebuttal counted. | Deliberation accepted early structural slices, one ordered cleanup/assembly simulation, a deposited-detail gate including 18 tires, and positive anti-roll geometry without a friction assumption. Physical testing is separate. |
-| Shape and structure | The challenger identified a dorsal fin root too far aft and an abrupt wing/belly transition. The defender agreed on moving the visible crown intersection, not simply shifting a buried station; taper the correction to preserve tip and trailing edge. Both supported the sagittal body split and separate wings, pylons and gear. | Extended and faired the low fin stations, blended the belly, retained the split and 4.2 mm engagement. The exported fin first rises above the crown threshold at 150.2 mm (75.1% of length). See the [station comparison](views/reference-stations.png). |
+| Shape and structure | The challenger identified a dorsal fin root too far aft and an abrupt wing/belly transition. The defender agreed on moving the visible crown intersection, not simply shifting a buried station; taper the correction to preserve tip and trailing edge. Both supported the sagittal body split and separate wings, pylons and gear. | Extended and faired the low fin stations, blended the belly, retained the split and 4.2 mm engagement. The exported fin first rises above the crown threshold at 150.2 mm (75.1% of length). See the [station comparison](https://github.com/vasilyevstan/3d-design/blob/31262d2/Boeing747/views/reference-stations.png). |
 | Actual fitting | A pylon pocket initially cut into the leading-edge skin; moving it aft resolved the mesh defect. Then the ordered sweeps found a pylon-front interference before seating and a wing tongue occupying part of a wing-gear socket. | Cut a longer pylon lead-in, supported the shallow outer socket with a small underside fairing, and moved each wing tongue/mortise 2.4 mm forward without shortening it. All 16 nominal placement paths now clear to the documented stop distance. |
-| Final digital kit | The challenger accepted the digital evidence but required that sectional tolerance checks not be described as worst-case full-path sweeps, that sampled gaps not be described as guaranteed minimums, and that support removal, exact names and glue order be explicit. The defender concurred. | The deliberator accepted those qualifications and froze the printable geometry and two-plate slice. The [instructions](README.md#dry-fit-and-assembly) give the mapping and sequence. |
+| Final digital kit | The challenger accepted the digital evidence but required that sectional tolerance checks not be described as worst-case full-path sweeps, that sampled gaps not be described as guaranteed minimums, and that support removal, exact names and glue order be explicit. The defender concurred. | The deliberator accepted those qualifications and froze the printable geometry and two-plate slice. The [instructions](https://github.com/vasilyevstan/3d-design/blob/31262d2/Boeing747/README.md#dry-fit-and-assembly) give the mapping and sequence. |
 
 The structural sections cross 3 wing-tongue, 4 inboard-pylon, 4 outboard-pylon, 6 main-oleo and 5 nose-oleo wall paths. These counts establish deposited material at the probes, not a breaking load. G-code support occurs on the five gear groups only. Six direct saddle probes close at nominal seat height; the 17.93 mm stand margin after uncertainty is calculated rather than measured on a print.
 
-Evidence: [mesh/path assembly checks](data/assembly.json), [sliced sections, fit and stand estimates](data/paths.json), [per-object mass](data/mass.json), [plate estimates](data/times.json). The exact delivered 3MF was reopened and re-sliced with matching named objects and filament assignments/grams on both plates.
+Evidence: [mesh/path assembly checks](https://github.com/vasilyevstan/3d-design/blob/31262d2/Boeing747/data/assembly.json), [sliced sections, fit and stand estimates](https://github.com/vasilyevstan/3d-design/blob/31262d2/Boeing747/data/paths.json), [per-object mass](https://github.com/vasilyevstan/3d-design/blob/31262d2/Boeing747/data/mass.json), [plate estimates](https://github.com/vasilyevstan/3d-design/blob/31262d2/Boeing747/data/times.json). The exact delivered 3MF was reopened and re-sliced with matching named objects and filament assignments/grams on both plates.
 
 `Boeing747-P2S.3mf` SHA-256: `439c259d88f9f7944811f27d7884ef5a2bf822502b216b6b13707f23e4e1a146`.

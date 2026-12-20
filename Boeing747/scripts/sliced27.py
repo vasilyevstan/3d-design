@@ -2,7 +2,7 @@
 usage: sliced27.py KIT_PROJECT.3mf GEAR_PLATE.gcode.3mf OUT.gcode.3mf
 Plates 1-3: airframe, wings/powerplants, stand (kit project, sliced by slice.py). Plate 4: the gear units and socket gauge,
 taken from the published C27 proof plate (D-3 route 4; G-code unchanged). Bambu Studio restores plate G-code only from a
-3MF without model objects (see C25-moving-gear/scripts/sliced25.py), so this file carries no objects."""
+3MF without model objects (see C25-moving-gear/scripts/sliced25.py at commit 31262d2), so this file carries no objects."""
 import hashlib
 import json
 import re

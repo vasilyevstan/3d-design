@@ -363,7 +363,9 @@ md5ok = hashlib.md5(gb).hexdigest().upper() == zr.read("Metadata/plate_1.gcode.m
     if "Metadata/plate_1.gcode.md5" in zr.namelist() else None
 objs = re.findall(r"<object ", zr.read("3D/3dmodel.model").decode())
 # Stale-payload control: the C25 all-plates sliced file must not match the fresh proof G-code.
-c25 = zipfile.ZipFile(ROOT / "Boeing747/C25-moving-gear/Boeing747-C25-all-plates.gcode.3mf")
+import io
+c25 = zipfile.ZipFile(io.BytesIO(subprocess.run(["git", "-C", str(ROOT), "show",
+    "31262d2:Boeing747/C25-moving-gear/Boeing747-C25-all-plates.gcode.3mf"], capture_output=True, check=True).stdout))
 stale = [hashlib.sha256(c25.read(n_)).hexdigest() for n_ in c25.namelist() if re.fullmatch(r"Metadata/plate_\d+\.gcode", n_)]
 print(f"PROOF gcode.3mf: plate_1 sha {sha[:12]} {'MATCH' if sha == fresh else 'MISMATCH'} fresh slice, md5 {md5ok}, objects {len(objs)}; "
       f"control stale C25 payload ({len(stale)} plates) matches fresh: {fresh in stale}")

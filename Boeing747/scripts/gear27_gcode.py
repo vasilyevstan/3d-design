@@ -14,6 +14,14 @@ from pathlib import Path
 import numpy as np
 from scipy import ndimage
 
+
+def _hist(rel):
+    """Bytes of a file removed from the tree, read from git history (the last commit with the candidate folders)."""
+    import subprocess
+    return subprocess.run(["git", "-C", str(Path(__file__).resolve().parent), "show", f"31262d2:Boeing747/{rel}"],
+                          capture_output=True, check=True).stdout
+
+
 out = Path(sys.argv[1]).resolve()
 mode = sys.argv[2]
 SUPPRESS = "--suppress-gear27" in sys.argv[3:]
@@ -24,7 +32,7 @@ SUPPRESS = "--suppress-gear27" in sys.argv[3:]
 # superseded v1 published file (835e148, 925353e6) differs from proof v2.
 PUB = dict(gcode3mf="925353e6baf2380c8d8cdbcbfda9c25a51a87f1d71a588c04ada09959dccc80a", plate="2db86eec3958")   # v1, superseded
 if mode == "kit" and "--route4" in sys.argv[3:]:
-    import hashlib, subprocess, zipfile
+    import hashlib, io, subprocess, zipfile
     pdir = Path(next((q.split("=", 1)[1] for q in sys.argv[3:] if q.startswith("--proof-slice=")), out / "proof"))
     sha = lambda b: hashlib.sha256(b).hexdigest()
 
@@ -43,7 +51,7 @@ if mode == "kit" and "--route4" in sys.argv[3:]:
     allp = out / "Boeing747-C28-all-plates.gcode.3mf"
     with zipfile.ZipFile(allp) as z_:
         kit4 = sha(z_.read("Metadata/plate_4.gcode"))
-    stale = Path("/Volumes/BigMac_Ext/copilot_tmp/boeing747_c27/build/run29/proof/Boeing747-C27-gear-proof.gcode.3mf")
+    stale = io.BytesIO(_hist("C27-gear-proof/proof-gear-v2.gcode.3mf"))   # published C27 P4 (white gear)
     s_st = plate_sha(stale)
     ok4 = not gk and used["sha256"] == s3 and kit4 == sp
     ctl_k = gear_objs(pdir)                    # control: a plate-1 slice that carries the five gear units (the P4 slice)
@@ -1705,7 +1713,7 @@ def c25_eye_local():
     # The C25 eye/strut weld measured locally on the published C25 P4 G-code: best successive cross-object overlap
     # (eye course under strut course or strut under eye) inside the eye window (eye footprint radius + 0.30).
     import io, zipfile
-    zf = zipfile.ZipFile(Path(__file__).resolve().parents[1] / "C25-moving-gear/Boeing747-C25-all-plates.gcode.3mf")
+    zf = zipfile.ZipFile(io.BytesIO(_hist("C25-moving-gear/Boeing747-C25-all-plates.gcode.3mf")))
     ids = {o.get("identify_id"): o.get("name") for o in ET.parse(zf.open("Metadata/slice_info.config")).findall(".//object")}
     mv = re.compile(r"([XYZE])(-?(?:\d+(?:\.\d*)?|\.\d+))")
     S = {}
