@@ -1317,6 +1317,278 @@
    "closed": false,
    "confidence": "medium",
    "note": "C-B d8X: windscreen top edge (roof against the dark header band), near A-pillar corner to the far one; hand-read, checked at 6x"
+  },
+  "foglamp_near": {
+   "pts": [
+    [
+     1015.0,
+     2154.5
+    ],
+    [
+     1040.0,
+     2156.0
+    ],
+    [
+     1069.8,
+     2159.4
+    ],
+    [
+     1123.7,
+     2163.5
+    ],
+    [
+     1177.8,
+     2165.9
+    ],
+    [
+     1185.4,
+     2168.3
+    ],
+    [
+     1191.9,
+     2172.4
+    ],
+    [
+     1196.5,
+     2180.4
+    ],
+    [
+     1197.6,
+     2190.2
+    ],
+    [
+     1199.4,
+     2220.2
+    ],
+    [
+     1199.0,
+     2232.1
+    ],
+    [
+     1197.6,
+     2237.9
+    ],
+    [
+     1194.9,
+     2242.8
+    ],
+    [
+     1190.4,
+     2245.9
+    ],
+    [
+     1183.0,
+     2245.7
+    ],
+    [
+     1167.2,
+     2242.5
+    ],
+    [
+     1060.3,
+     2226.9
+    ],
+    [
+     1034.4,
+     2223.9
+    ],
+    [
+     1026.6,
+     2222.7
+    ],
+    [
+     1019.2,
+     2220.4
+    ],
+    [
+     1015.1,
+     2216.7
+    ],
+    [
+     1012.7,
+     2211.6
+    ],
+    [
+     1011.9,
+     2205.9
+    ],
+    [
+     1010.3,
+     2176.0
+    ],
+    [
+     1008.6,
+     2163.7
+    ],
+    [
+     1008.5,
+     2158.8
+    ],
+    [
+     1009.5,
+     2155.5
+    ]
+   ],
+   "closed": true,
+   "straight": false,
+   "confidence": "high",
+   "note": "d8Z T1: near (car left) fog lamp, full outline, closed: the thin dark gap line between the lamp unit (ribbed lens plus its light border) and the bumper, all round. Dark-snapped (R 4, |off|<=1.4 px on kept samples); the samples on the right-side screw and the clamped ones at the corners were dropped and the side interpolated. Extent u 1007-1200, v 2154-2247 (top v2155->2166, bottom v2224->2247, it tilts down to the right). Bottom-right corner (u1180-1198) is medium: a light lip just outside the line could be the housing rim (+-4 px)."
+  },
+  "indicator_split_near": {
+   "pts": [
+    [
+     1251.8,
+     1646.0
+    ],
+    [
+     1245.5,
+     1664.0
+    ],
+    [
+     1237.5,
+     1682.0
+    ],
+    [
+     1219.9,
+     1730.0
+    ],
+    [
+     1201.6,
+     1784.0
+    ],
+    [
+     1191.8,
+     1820.0
+    ],
+    [
+     1190.7,
+     1826.0
+    ],
+    [
+     1189.9,
+     1838.0
+    ]
+   ],
+   "closed": false,
+   "straight": false,
+   "confidence": "high",
+   "note": "d8Z T2: near (car left) lamp unit, the split between the clear headlamp glass (inboard) and the amber corner indicator (outboard), from the top gasket (u~1252, v1646) to the bottom rim (u~1190, v1838). Placed on the clear->amber colour step (R-B crosses 60) on 5-row averages every 6 px; it coincides with the thin dark joint line visible at the top. Straight-ish, leaning ~18 deg (u falls 62 px over 192 px)."
+  },
+  "bumper_seam_near": {
+   "pts": [
+    [
+     920.0,
+     2236.2
+    ],
+    [
+     985.0,
+     2248.4
+    ],
+    [
+     1035.0,
+     2256.8
+    ],
+    [
+     1165.0,
+     2277.0
+    ],
+    [
+     1215.0,
+     2284.0
+    ],
+    [
+     1245.0,
+     2286.2
+    ],
+    [
+     1275.0,
+     2287.1
+    ],
+    [
+     1315.0,
+     2286.8
+    ],
+    [
+     1350.0,
+     2285.3
+    ]
+   ],
+   "closed": false,
+   "straight": false,
+   "confidence": "high",
+   "note": "d8Z T4 second view: near (L) bumper-to-lower-spoiler seam under foglamp_near: thin dark joint between the light bumper face and the darker grey lower spoiler, ~20-35 px below the fog lens bottom. Column dark-minimum tracking (sub-pixel), smoothed. Spans u920-1350 (~|y| 13.5-25 by the fog-lens scale ~35 px/mm); the line continues inboard (to u860+) and is lost in shadow outboard of u~1355 at the corner."
+  },
+  "lamp_top_near": {
+   "pts": [
+    [
+     900.0,
+     1602.4
+    ],
+    [
+     920.0,
+     1602.2
+    ],
+    [
+     936.0,
+     1603.0
+    ],
+    [
+     976.0,
+     1605.8
+    ],
+    [
+     1008.0,
+     1608.6
+    ],
+    [
+     1064.0,
+     1614.6
+    ],
+    [
+     1136.0,
+     1623.2
+    ],
+    [
+     1160.0,
+     1626.8
+    ],
+    [
+     1216.0,
+     1631.4
+    ],
+    [
+     1244.0,
+     1634.7
+    ]
+   ],
+   "closed": false,
+   "straight": false,
+   "confidence": "medium",
+   "note": "d8Z T5 second view: near (L) lamp-to-bonnet seam across the headlamp top, centre of the thin gap under the bonnet lip (same definition as photo-front lamp_top_R), from just outboard of the lamp's inner corner (u900) to the near bonnet corner where shut_bonnet_near comes down (u1244). Column dark-minimum tracking, smoothed; runs 2-3 px below bonnet_front_edge (which follows the gap's upper edge here). Medium: the gap is faint over u970-1200 (min ~140 vs 230 on the bonnet), +-2 px."
+  },
+  "bumper_corner_near": {
+   "pts": [
+    [
+     1187.0,
+     2028.0
+    ],
+    [
+     1220.0,
+     2075.0
+    ],
+    [
+     1225.0,
+     2140.0
+    ],
+    [
+     1265.0,
+     2287.0
+    ]
+   ],
+   "closed": false,
+   "straight": false,
+   "confidence": "low",
+   "note": "d8Z T3 (LOW, +-40 px along u): near (L) bumper front-to-side turn. No crisp crease: the corner is a soft radius, so the line joins indirect witnesses: (1187,2028) = turn of the rub-strip lower edge (point where its image slope is midway between the front run +0.08 and side run -0.12; tangent vertex u1195); (1220,2075)/(1225,2140) = max horizontal shading gradient on the bumper face between strip and fog lamp (rows 2040-2150 give u1207-1232); (1265,2287) = turn of bumper_seam_near (slope-midway point; z~8, lower face). Not placed: the shelf (z~17) end - the shelf-top band vanishes at u1320-1350 and the bumper-top line's vertex is u~1297, which do not line up with the face witnesses (the shelf is set back of the face), so the line starts at strip level. Other face witnesses scatter +50 px outboard (face shading below the fog lamp peaks/falls off at u1307-1334). Not visible on photo-front (only a <=5-grey-level step within ~60 px of the silhouette against the tyre)."
   }
  }
 }

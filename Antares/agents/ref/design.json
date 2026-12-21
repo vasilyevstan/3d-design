@@ -1930,7 +1930,8 @@
       0.819,
       0.181
      ],
-     "note": "far lamp top edge (in_top -> out_top across the loop start): visible, judged (final ruling C04)"
+     "note": "photo-front far half: the K0 self-check reads 1.25-1.75 on three features there (lamp opening, lamp top, fog) against 0.18-0.25 on the near half, so it is info (C-D K0, as photo-rear-left at the tail); it also follows the bezel bottom, 4-6 px below the seam (d8Z)",
+     "info": true
     },
     {
      "cam": "silver-front-left",
@@ -2678,6 +2679,27 @@
     {
      "name": "lamp_seam_top",
      "w": 20.0
+    }
+   ],
+   "checks": [
+    {
+     "cam": "photo-front",
+     "line": "lamp_top_R",
+     "side": "R",
+     "note": "T5 (d8Z): lamp-to-bonnet seam, centre of the gap"
+    },
+    {
+     "cam": "silver-front-left",
+     "line": "lamp_top_near",
+     "side": "L",
+     "note": "T5 (d8Z): second view, medium"
+    },
+    {
+     "cam": "photo-front",
+     "line": "lamp_top_L",
+     "side": "L",
+     "info": true,
+     "note": "photo-front far half: the K0 self-check reads 1.25-1.75 on three features there (lamp opening, lamp top, fog) against 0.18-0.25 on the near half, so it is info (C-D K0, as photo-rear-left at the tail)"
     }
    ]
   },
@@ -3504,16 +3526,16 @@
    "src": "d8 D1: divider between the corner indicator and the headlamp glass (photo-front, near lamp)",
    "cp": [
     [
-     21.223,
-     17.092
+     21.045,
+     17.28
     ],
     [
-     21.502,
-     19.54
+     21.433,
+     19.968
     ],
     [
-     22.152,
-     21.562
+     22.547,
+     21.672
     ]
    ],
    "checks": [
@@ -3521,6 +3543,12 @@
      "cam": "photo-front",
      "line": "indicator_split_R",
      "side": "R"
+    },
+    {
+     "cam": "silver-front-left",
+     "line": "indicator_split_near",
+     "side": "L",
+     "note": "T2 (d8Z): second binding view"
     }
    ],
    "points": [],
@@ -3801,7 +3829,7 @@
      10.847
     ]
    ],
-   "src": "d8: fog lamp, a separate lens in the lower bumper (photo-front foglamp_R near, foglamp_L far); rounded quad",
+   "src": "d8: fog lamp, a separate lens in the lower bumper (photo-front foglamp_R near, foglamp_L far); rounded quad; C-D Addendum 1: the lens frame only (photo-front foglamp_R); fog_out_bot and T1 belong to fog_unit",
    "checks": [
     {
      "cam": "photo-front",
@@ -3816,13 +3844,7 @@
      "note": "far fog lamp: the far side of photo-front misses by 12-29 px even with the camera refined (grazing view; book-1 ruling for the far lamp_opening_L); shown, not judged. Near lamp judged 0.23"
     }
    ],
-   "points": [
-    {
-     "name": "fog_out_bot",
-     "side": "L",
-     "w": 1.0
-    }
-   ]
+   "points": []
   },
   "grille_slat_1": {
    "sheet": "S3",
@@ -4899,6 +4921,258 @@
      "side": "L"
     }
    ]
+  },
+  "bumper_seam_front": {
+   "sheet": "S3",
+   "type": "edge",
+   "on": [
+    "fb_plan_lo",
+    "fb_plan_hi"
+   ],
+   "src": "d8Z T4: bumper-to-lower-spoiler seam under the fog lamps (photo-front near, silver-front-left near); C-D D2 seam position",
+   "cp": [
+    [
+     11.63,
+     7.755
+    ],
+    [
+     16.429,
+     7.778
+    ],
+    [
+     21.485,
+     7.852
+    ],
+    [
+     23.681,
+     7.898
+    ],
+    [
+     24.93,
+     7.926
+    ]
+   ],
+   "points": [],
+   "checks": [
+    {
+     "cam": "photo-front",
+     "line": "bumper_seam_R",
+     "side": "R",
+     "note": "T4 (d8Z)"
+    },
+    {
+     "cam": "silver-front-left",
+     "line": "bumper_seam_near",
+     "side": "L",
+     "note": "T4 (d8Z): second view"
+    },
+    {
+     "cam": "photo-front",
+     "line": "bumper_seam_L",
+     "side": "L",
+     "info": true,
+     "note": "photo-front far half: the K0 self-check reads 1.25-1.75 on three features there (lamp opening, lamp top, fog) against 0.18-0.25 on the near half, so it is info (C-D K0, as photo-rear-left at the tail)"
+    }
+   ]
+  },
+  "fog_unit": {
+   "sheet": "S3",
+   "type": "inset",
+   "on": [
+    "fb_plan_lo",
+    "fb_plan_hi"
+   ],
+   "closed": true,
+   "half": false,
+   "rect": false,
+   "src": "C-D Addendum 1 fallback: the fog recess opening = the lens outline (foglamp) offset 0.30 all round (painted border 0.30). T1 is info: back-projected on the band its top (z 10.80) lies below the lens frame top (11.02) and its outer end (s 22.98) is 2.1 outboard of fog_out_bot (20.84), so it cannot be a unit that holds the lens",
+   "quad": [
+    15.773,
+    21.752,
+    8.595,
+    8.565,
+    10.954,
+    11.34,
+    -2.377
+   ],
+   "points": [
+    {
+     "name": "fog_out_bot",
+     "side": "L",
+     "w": 1.0
+    }
+   ],
+   "checks": [
+    {
+     "cam": "silver-front-left",
+     "line": "foglamp_near",
+     "side": "L",
+     "note": "T1 (d8Z): info under the Addendum 1 fallback (inconsistent with the lens frame and fog_out_bot)",
+     "info": true
+    }
+   ],
+   "cp": [
+    [
+     18.762,
+     11.147
+    ],
+    [
+     19.194,
+     11.175
+    ],
+    [
+     19.626,
+     11.203
+    ],
+    [
+     20.058,
+     11.231
+    ],
+    [
+     20.49,
+     11.259
+    ],
+    [
+     20.922,
+     11.286
+    ],
+    [
+     21.354,
+     11.314
+    ],
+    [
+     21.745,
+     11.245
+    ],
+    [
+     21.752,
+     10.813
+    ],
+    [
+     21.752,
+     10.38
+    ],
+    [
+     21.752,
+     9.947
+    ],
+    [
+     21.752,
+     9.514
+    ],
+    [
+     21.752,
+     9.082
+    ],
+    [
+     21.743,
+     8.65
+    ],
+    [
+     21.346,
+     8.567
+    ],
+    [
+     20.913,
+     8.569
+    ],
+    [
+     20.481,
+     8.571
+    ],
+    [
+     20.048,
+     8.574
+    ],
+    [
+     19.615,
+     8.576
+    ],
+    [
+     19.182,
+     8.578
+    ],
+    [
+     18.75,
+     8.58
+    ],
+    [
+     18.317,
+     8.582
+    ],
+    [
+     17.884,
+     8.584
+    ],
+    [
+     17.451,
+     8.587
+    ],
+    [
+     17.019,
+     8.589
+    ],
+    [
+     16.586,
+     8.591
+    ],
+    [
+     16.153,
+     8.593
+    ],
+    [
+     15.777,
+     8.704
+    ],
+    [
+     15.773,
+     9.137
+    ],
+    [
+     15.773,
+     9.57
+    ],
+    [
+     15.773,
+     10.002
+    ],
+    [
+     15.773,
+     10.435
+    ],
+    [
+     15.782,
+     10.867
+    ],
+    [
+     16.171,
+     10.98
+    ],
+    [
+     16.603,
+     11.008
+    ],
+    [
+     17.035,
+     11.035
+    ],
+    [
+     17.467,
+     11.063
+    ],
+    [
+     17.899,
+     11.091
+    ],
+    [
+     18.331,
+     11.119
+    ],
+    [
+     18.762,
+     11.147
+    ]
+   ]
   }
  },
  "palette": {
@@ -5098,6 +5372,41 @@
     "divider"
    ],
    "smooth": 0.02
+  },
+  {
+   "round": "d8Z",
+   "tune": [
+    "bumper_seam_front",
+    "indicator_split"
+   ],
+   "smooth": 0.02
+  },
+  {
+   "round": "d8Z",
+   "added": [
+    "bumper_seam_front (T4)",
+    "indicator_split T2",
+    "nose_plan_hi T5",
+    "foglamp T1 info"
+   ],
+   "info": [
+    "headlamp lamp_top_far (photo-front far half, K0)"
+   ],
+   "tune": [
+    "bumper_seam_front",
+    "indicator_split"
+   ]
+  },
+  {
+   "round": "d8Z",
+   "tune": [
+    "fog_unit"
+   ],
+   "smooth": 0.02
+  },
+  {
+   "round": "d8Z",
+   "fog_unit": "Addendum 1 fallback: lens +0.30; T1 info; fog_out_bot binding, OPEN (2.0 since d8X)"
   }
  ]
 }

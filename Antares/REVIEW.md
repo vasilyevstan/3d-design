@@ -2920,3 +2920,79 @@ The second build re-runs only the chrome (the A-pillar-top arc); passing `CB_REF
 - **Solidify rim:** the 1.0 mm body rim round each opening is the visible glass edge; C-E.
 
 **Next: C-C, the tail corner** (lead's ruling): the lid-corner roll, the spoiler as a soft lip, the boot shut-line end, the rear chrome strip as one sweep, the plate pocket width and the lens bezel step.
+
+## Step 68: round 20, C-C (tail corner; shipped)
+
+C-C worked on the corner where the boot lid, rear quarter and tail panel meet, plus the trim below it. The lamps
+(C-A), the glasshouse (C-B) and the roof crown are protected.
+
+**Camera finding.** The owner's rear three-quarter camera fits well on the near side, but at the far tail it is
+100–150 px off. The design's own curves scored 5.2–6.2 mm there, against 0.1–0.5 mm on every well-registered view.
+- From now on, the binding rows for the tail come from the silver car's rear three-quarter and white views 1–3. The
+  owner's view counts for the look and the near spans only.
+- The owner's front camera has the same fault on its far half: 1.0–1.75 mm on every feature, against 0.18–0.33 on the
+  near half. C-D (the nose) is ruled with that in mind.
+
+**Design round d8Y** (`agents/ref/lines/`): the rear chrome strip edges, plate recess, boot-lid corner shut line and
+lamp bezel, traced on the silver car and white view 3. No spoiler lip is visible on any reference car.
+
+**Items** (code: `scripts/details_cc.py`):
+
+| Item | Result |
+| --- | --- |
+| Lid-corner roll (CC1) | **Open.** The V-notch at the corner is real geometry (cage 577/576 twisted). A rebuilt corner removed the notch, but it left an S-shaped highlight under the corner (roll ripple 0.40, then 0.27 with a 3-row collar, against the ≤ 0.15 limit). The ripple is visible, so the corner stays as C-B and the best skin is kept by name. |
+| Spoiler lip (CC2) | **Shipped.** 0.88–0.90 mm lip (was 1.73), tapering to the deck over 3.25 mm, with no end block and no sag below the lid edge. |
+| Boot-lid corner shut line (CC3) | **Shipped.** Dark shut line from the lid edge to the lamp top. It is judged on white view 3, where the two traces agree; the silver car is shown only. |
+| Rear chrome strip (CC4) | **Shipped.** One fair sweep, 0.92 mm section (dark 0.24 below, chrome 0.44, dark 0.22 above, as the photographs show it), seated on its backing, 0.20–0.30 proud, with its top ledge sloped back 45°. The corner turn is 11.6° (was 26.3°). |
+| Plate pocket (CC5) | **Shipped.** Narrowed to 8.8 mm half-width (was 9.70), so the black gap beside the plate reads 1.6–2.0 mm. The rim uses the tail panel's own material and stops cleanly at the pocket edge. |
+| Lens bezel step (CC6) | **Dropped.** The owner's lamp generation has no separate bezel. |
+
+**Gates** (each with a negative control that fails):
+- **Strip:**
+  - section height 0.963 / 0.946 on white view 3 and the silver car (0.92 ± 0.05; the visible top ledge, 1.06, fails);
+  - dark edges above and below the chrome over 99.8% / 87.5% of columns (≥ 80%; the all-chrome strip fails);
+  - seated on its backing, with seat 0.050–0.061 and relief 0.20–0.30, along every station of the three lower lanes (the detached strip, a top-lane release and an end lifted 0.15 fail);
+  - corner turn 11.6° (≤ 12°; C-B 26.3°).
+- **Spoiler lip:** 0.85–0.88 across the deck (0.9 ± 0.1; C-B 1.73). Taper descent 3.25 mm (≥ 3; a 1.75 mm taper fails). Lowest point at the end −0.029 relative to the lid edge (≥ −0.05; the sagging end fails).
+- **Boot-lid corner shut line:**
+  - white view 3 row 0.214 (≤ 0.30; C-B 1.356 fails);
+  - top end 0.278 from the traced end (≤ 0.30; the shortened line fails);
+  - foot seated, with no gap (an outward foot fails).
+- **Plate pocket:**
+  - black gap 1.65–1.72 mm on four near views, all rows covered (1.0–2.0; C-B 0.77–0.85, an empty gap and dropped rows fail);
+  - rim to pocket: one clean crossing per height slice, no wander (cc2's 0.255 fails);
+  - rim colour within 0.03 of the tail panel (the satin rim fails).
+- **Protected parts:** unchanged apart from the plate cut in the body, checked by mesh, materials, visibility and scene membership (a hidden lamp, a missing or unlinked plate and a swapped face material each fail).
+- **Crown:** 45.14 peak, unchanged. **Crossings:** 5 / 2, equal to C-B. **No self-crossings** in any changed part.
+
+**Photo match (mm), boot-lid edge with the lip hidden** (each ≤ C-B + 0.05):
+
+| View | C-B | C-C |
+| --- | ---: | ---: |
+| Silver car, rear three-quarter | 0.407 | 0.398 |
+| White view 1 | 0.247 | 0.226 |
+| White view 2 | 0.243 | 0.258 |
+| White view 3, near half | 0.193 | 0.190 |
+
+**Validation:** three candidates.
+- **cc:** rejected. The strip was detached (0.1–0.6 mm of air, with a raised toe), the ripple and a light rim remained, and the protected-parts check could not see a hidden lamp.
+- **cc2:** held. The lip end sagged, the strip ledge showed from above, the rim seam was stitched, and the shut-line ends had air.
+- **cc3: shipped.** The lead ruled SHIP (CC2–CC5, CC1 OPEN; no new toy cue). The challenger accepted it with fixes: it re-measured every geometry fix independently and asked only for gate fixes, none of which fails on this file (below).
+
+**Rebuild:** `Blender -b <C-B Exterior-study.blend, commit 1a1438e> -P scripts/details_cc.py -- build cc2,cc3,cc4,cc5 OUT.blend` with `CC2_PULL=0.3 CC2_SINK=0.05 CC3_EXT=0.20 CC3_EXTSTEP=0.10 CC3_FOOTFIT=1 CC4_BANDS=0.24,0.44,0.22 CC4_DCLIP=0.026 CC4_DSMOOTH=10 CC4_H=0.90 CC4_SEAT=0.05 CC4_STEP=0.25 CC4_TOPSLOPE=45 CC4_TRIM=1.0 CC5_LIFT=0.05 CC5_POCKET_BACK=71.70 CC5_RIM_IN=0 CC5_RIM_MAT=tail_panel_black CC5_RIM_PAD=0.07`; cc1 is not built (the body skin stays C-B's). Then the cameras are removed before saving.
+
+- **Model of record:** `Exterior-study.blend` is now C-C (102 objects). C-B is at commit 1a1438e.
+- **View:** C-B | C-C at the owner's rear three-quarter and the white car's rear view, renders only, `views/r20/cc-tail.png`.
+
+**STILL-WRONG / OPEN:**
+- **Lid corner:** square where the photographs show a rounded corner. The notch and ripple are OPEN.
+- **Plate pocket:** reads mid-grey; the photographs' tail panel is all black (C-A palette).
+- **White view 3, far half of the lid edge:** 0.566 mm, driven by the C-A lens tops; for the lamp cycle.
+- **Strip centre seam:** the protected backing rounds down at the mirror seam, so over |y| ≤ 0.04 the strip's sloped upper lanes stand up to 0.73 mm off it. In the white car's rear close-up this shows as a 0.11 × 0.14 mm dark tick. Phase B.
+- **Shut-line top:** in the 4× crop its end reads as a 1 px bar; not visible at whole-car distance.
+- **Gate fixes, carried into C-D:** the gap check must fail if its frozen row list is missing; the protected-parts check must follow effective visibility (a hidden collection now passes); the strip needs a continuity witness through the middle and both ends. The lid-row and strip coverage controls (challenger C04 (c)/(d), C07) are still to do.
+
+**Next: C-D, the nose** (lead's ruling and Addendum 1): the lamp-top and wing re-fair, the bumper corner and the area
+round the fog lamps, with the seam on the traced line, then the headlamps and fog lamps moved onto the new skin.
+Design round d8Z added the bumper seam curve, a second view for the indicator split, the lamp-top seam and the fog
+recess (`fog_unit`). Every row judged on the owner's front photograph uses its near half only.

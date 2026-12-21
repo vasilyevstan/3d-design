@@ -2563,6 +2563,158 @@
    "closed": false,
    "confidence": "high",
    "note": "C-B d8X: windscreen top edge (roof/glass line), A-pillar top to A-pillar top; snapped (far half, from the centre)"
+  },
+  "bumper_seam_R": {
+   "pts": [
+    [
+     1760.0,
+     1837.6
+    ],
+    [
+     1815.0,
+     1840.8
+    ],
+    [
+     1845.0,
+     1840.6
+    ],
+    [
+     1925.0,
+     1832.1
+    ],
+    [
+     1965.0,
+     1826.3
+    ],
+    [
+     2095.0,
+     1810.2
+    ],
+    [
+     2125.0,
+     1808.8
+    ],
+    [
+     2175.0,
+     1801.2
+    ],
+    [
+     2200.0,
+     1795.9
+    ]
+   ],
+   "closed": false,
+   "straight": false,
+   "confidence": "high",
+   "note": "d8Z T4: near (R, image left) bumper-to-lower-spoiler seam under foglamp_R: the crisp step from the dark bumper face (grey ~33) down to the lighter lower-spoiler band (~60-85). Sub-pixel max +dv gradient per 10-px column, smoothed. Spans u1760-2200 (~|y| 13-25 by the fog-lens scale ~37 px/mm); the line continues outboard to the corner at (1597,1809) and inboard past u2240. Seam sits 35-45 px (~1 mm) below the fog lens bottom; slight jog at u1720-1730 (outside span)."
+  },
+  "bumper_seam_L": {
+   "pts": [
+    [
+     2930.0,
+     1662.0
+    ],
+    [
+     2955.0,
+     1656.8
+    ],
+    [
+     3015.0,
+     1642.0
+    ],
+    [
+     3065.0,
+     1627.4
+    ],
+    [
+     3110.0,
+     1616.5
+    ]
+   ],
+   "closed": false,
+   "straight": false,
+   "confidence": "high",
+   "note": "d8Z T4: far (L, image right) bumper-to-lower-spoiler seam under foglamp_L: same dark-face to light-spoiler step, sub-pixel column gradient. Spans u2930-3110 (~|y| 13-21.4 by the fog-lens scale ~22 px/mm); outboard of u3110 the bumper turns away (background beyond u~3120), inboard it continues under the face toward the plate. ~25-30 px below the fog lens bottom."
+  },
+  "lamp_top_R": {
+   "pts": [
+    [
+     1815.0,
+     1301.5
+    ],
+    [
+     1835.0,
+     1300.4
+    ],
+    [
+     1859.0,
+     1296.6
+    ],
+    [
+     1939.0,
+     1287.4
+    ],
+    [
+     1995.0,
+     1282.2
+    ],
+    [
+     2051.0,
+     1277.9
+    ],
+    [
+     2099.0,
+     1275.6
+    ],
+    [
+     2123.0,
+     1275.4
+    ],
+    [
+     2147.0,
+     1277.6
+    ],
+    [
+     2159.0,
+     1279.8
+    ]
+   ],
+   "closed": false,
+   "straight": false,
+   "confidence": "high",
+   "note": "d8Z T5: near (R) lamp-to-bonnet seam across the headlamp top: centre of the thin dark gap between the bonnet's lower edge and the lamp bezel top, from the bonnet/wing shut corner (u1815, meets shut_bonnet_R) to where the line starts to turn down at the inner corner by the grille (u2160). Column dark-minimum tracking, sub-pixel, smoothed. The gap is ~6 px wide: the bonnet edge is ~3 px above this line, the bezel top (lamp_opening_R top run) ~3 px below."
+  },
+  "lamp_top_L": {
+   "pts": [
+    [
+     2900.0,
+     1168.0
+    ],
+    [
+     2928.0,
+     1160.3
+    ],
+    [
+     2960.0,
+     1153.0
+    ],
+    [
+     3016.0,
+     1141.4
+    ],
+    [
+     3064.0,
+     1133.6
+    ],
+    [
+     3084.0,
+     1131.3
+    ]
+   ],
+   "closed": false,
+   "straight": false,
+   "confidence": "high",
+   "note": "d8Z T5 info half: far (L) lamp-to-bonnet seam, same definition and method as lamp_top_R (centre of the thin dark gap under the bonnet edge), u2900-3084. NB the older lamp_top_far follows the lower edge of the grey bezel band and sits 4-6 px below this line."
   }
  }
 }

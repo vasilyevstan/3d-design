@@ -373,3 +373,27 @@ of the matching section, with the candidate and the evidence.
   build, so a trade-off is not decided after the result is known.
 - **Look at 4× crops of every join before shipping.** The A-pillar top and the C-pillar foot passed every number but
   showed a hook, specks and a knob that the owner would see.
+
+## Round 20: C-C, the tail corner (Antares REVIEW.md Step 68)
+- **Check that a camera is right in the region you judge, not just overall.** The owner's rear three-quarter camera
+  fits well on the near side but misses by 100–150 px at the far tail. There the design's own curves scored
+  5.2–6.2 mm, against 0.1–0.5 on the other views. Before a cycle, score the design curves through each binding
+  camera. A curve whose own score is over 1 mm makes that view information only for that curve. The front camera has
+  the same fault on its far half, 1.0–1.75 mm on every feature, which is why the earlier far fog lamp break could
+  never be fixed.
+- **Limit kinks per crease, not with one number for the whole region.** A flat 12° limit would have rounded off the
+  real lid and quarter creases. Measure each crease against itself just outside the region, add 3°, and judge any
+  other peak against the same smooth area on the original model.
+- **"Better than before" is not a pass.** The lid corner went from a notch to an S-shaped dent: it measured better,
+  but the owner would still see it. A visible defect must meet its own limit, or the region goes back to the original
+  model and stays open.
+- **No crossings does not mean seated.** The new chrome strip had zero crossings but floated 0.1–0.6 mm off its
+  backing, with a raised toe at its end. Check the gap to the part underneath at every station, and look at a crop of
+  each end, not only the corner.
+- **Dropping an item can leave a check unable to see parts.** When the lamp bezel item was dropped, the lamp lens
+  stayed out of the protected-parts check, so a hidden lamp still passed. When an item is dropped, put its parts back
+  under protection, then confirm the check fails on a hidden part.
+- **Two tracings with the same name can follow different edges.** The silver car's fog-lamp line follows the gap
+  round the whole unit; the owner's front photo was traced on the lens frame. No single curve fitted both, and when
+  mapped onto the bumper the unit tracing's top fell below the lens top. Say which edge every tracing follows before
+  it binds.
