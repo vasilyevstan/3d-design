@@ -53,6 +53,12 @@ if os.environ.get('P1_FOG_SEAT') == '1':
     # K1 verdict 2: no P-1 cutter; the lens sits on the evaluated host after 37's kept cuts (Recess_fog stays), as 37
     # seats its own, with a dark 0.05 edge band
     ITEMS['foglamp'] = dict(curve='foglamp', band=FB, mirror=True, face=0.02, cut=None, mat='lens', dividers=[], edge=0.05)
+if os.environ.get('P1_FOG_D4') == '1':
+    # R41 C-D D4 (Addendum 1 fallback): lens = foglamp, recess = fog_unit (lens + 0.30, a painted border), 37's Recess_fog
+    # replaced; the lens face sits P1_FOG_FACE below the skin, inside the 0.25 recess
+    ITEMS['foglamp'] = dict(curve='foglamp', band=FB, mirror=True, face=float(os.environ.get('P1_FOG_FACE', '-0.10')), cut=0.25,
+                            mat='lens', dividers=[], unit='fog_unit', gap=0.30,
+                            pitch=0.06)     # the fog_unit bottom crosses the bumper shelf: band->skin stretch up to 2.5x
 
 
 # section 2.4 one-time (s, z) re-tunes on 37's surface, each against its silver-rear-left row (searched on the
@@ -173,7 +179,11 @@ def export(out):
             gs, gz = np.meshgrid(np.arange(x0 - 0.3, x1 + 0.3, 0.1), np.arange(z0 - 0.3, z1 + 1.0, 0.05))
             Pp, Np = band_frame(dz, band, cv, gs.ravel(), gz.ravel())
             probe = dict(s=gs.ravel().round(4).tolist(), z=gz.ravel().round(4).tolist(), P=Pp.round(6).tolist(), N=Np.round(6).tolist())
-        lens = cut.buffer(-GAP, join_style='mitre') if it['cut'] is not None else cut
+        if it.get('unit'):     # R41 C-D D4: the lens is the curve itself, the recess a separate design curve (fog_unit)
+            lens = cut
+            cut = shapely.simplify(Polygon(dz.bspline(np.asarray(C[it['unit']]['cp'], float), np.linspace(0, 1, 2000))).buffer(0), 0.01)
+        else:
+            lens = cut.buffer(-GAP, join_style='mitre') if it['cut'] is not None else cut
         lens = shapely.simplify(lens, 0.004)      # no sub-0.05 ring steps (they made CDT slivers)
         divs, dl = {}, []
         for dn in it['dividers']:
@@ -225,11 +235,16 @@ def export(out):
             pieces.append(dict(role='seat', name=f'cut_{name}_p1_seat', poly=lens.buffer(0.005, join_style='mitre'),
                                mat='trim_black'))     # 0.005 clear of the lens walls: no coincident faces
         R = dict(band=list(band), mirror=it['mirror'], face=it['face'], cut=it['cut'], pieces=[], thick=it.get('thick', LENS_T),
-                 panel=bool(it.get('panel')), taubin=it.get('taubin', TAUBIN_IT))
+                 panel=bool(it.get('panel')), taubin=it.get('taubin', TAUBIN_IT), gap=it.get('gap', GAP))
         for p in pieces:
-            poly = shapely.segmentize(p['poly'], PITCH) if p['role'] in ('cut', 'seat') else p['poly']
-            V, rings = mesh_region(poly, grid=it.get('grid', GRID))
+            pt = it.get('pitch', PITCH) if p['role'] == 'cut' else PITCH
+            poly = shapely.segmentize(p['poly'], pt) if p['role'] in ('cut', 'seat') else p['poly']
+            V, rings = mesh_region(poly, pitch=pt, grid=it.get('grid', GRID))
             P, N = band_frame(dz, band, cv, V[:, 0], V[:, 1])
+            if it.get('unit'):
+                # C-D D4: fog_unit's bottom (z 8.57) lies at the band's lower edge, where the band normal turns near-vertical
+                # and the ray lands 0.3 lower on the skin (0.35 ring chords); lens, unit and outline go along the plan normal
+                N = N * [1, 1, 0]; N /= np.linalg.norm(N, axis=1)[:, None]
             R['pieces'].append(dict(role=p['role'], name=p['name'], mat=p['mat'], sz=V.round(6).tolist(), rings=rings,
                                     P=P.round(6).tolist(), N=N.round(6).tolist()))
         # the outline itself (dense, in curve parameter t) for P1-G1 / P1-G2, and the s-shifted G2 control
@@ -244,6 +259,7 @@ def export(out):
                 q[:, 1] = np.minimum(q[:, 1], np.interp(q[:, 0], line[:, 0], line[:, 1]))
             q[:, 0] += ds
             P, N = band_frame(dz, band, cv, q[:, 0], q[:, 1])
+            if it.get('unit'): N = N * [1, 1, 0]; N /= np.linalg.norm(N, axis=1)[:, None]
             R[tag] = dict(sz=q.round(6).tolist(), P=P.round(6).tolist(), N=N.round(6).tolist())
         R['lines'] = {}
         for dn in it['dividers'] + it.get('lines', []):
@@ -331,6 +347,7 @@ REPLACED = {
     'plate_rear': ['plate_rear', 'plate_pocket'],
 }
 REPLACED_CUTTERS = {'plate_rear': 'Recess_plate'}       # only where the outline moves (section 1)
+if os.environ.get('P1_FOG_D4') == '1': REPLACED_CUTTERS['foglamp'] = 'Recess_fog'      # C-D D4: replaced, not stacked
 HOSTS = {NOSE: ['body'], FB: ['bumper_front_skin', 'body'], TAIL: ['body']}
 SKINS = ('body', 'bumper_front_skin', 'bumper_rear_skin', 'spoiler_front')
 # section 4 colours; amber / red / clear sampled from the photos (see the report)
@@ -614,7 +631,10 @@ def build(out, items, save=None):
                     mm = ob.modifiers.new('Mirror', 'MIRROR'); mm.use_axis = (False, True, False); mm.use_mirror_merge = False
                 bm_ = body.modifiers.new(f"P1_{p['name']}", 'BOOLEAN'); bm_.object = ob; bm_.operation = 'DIFFERENCE'; bm_.solver = 'EXACT'
                 if name == 'tail_lamp' and p['role'] == 'cut' and '2' in A5: bm_.use_self = True    # R41 A5 fallback 2
-                k = list(body.modifiers).index(body.modifiers['Symmetry']); body.modifiers.move(len(body.modifiers) - 1, k)
+                # a replaced cutter's slot keeps the later Exact Booleans' input unchanged (C-D D4: cutting after the tail
+                # lamp's Booleans moved its rim vertices up to 0.016)
+                at = REPLACED_CUTTERS.get(name) if os.environ.get('P1_FOG_D4') == '1' else None
+                k = list(body.modifiers).index(body.modifiers[at or 'Symmetry']); body.modifiers.move(len(body.modifiers) - 1, k)
             ob['p1_item'] = name; ob['p1_role'] = p['role']; ob['p1_face'] = it['face']; ob['p1_cut'] = it['cut'] or 0.0
             rec['pieces'].append(dict(name=p['name'], role=p['role'], mat=p['mat'], H=H.round(6).tolist(), HN=HN.round(6).tolist(),
                                       F=F.tolist(), raw=P.tolist()))
@@ -684,7 +704,7 @@ def build(out, items, save=None):
         if name in REPLACED_CUTTERS: body.modifiers[REPLACED_CUTTERS[name]].show_viewport = False; body.modifiers[REPLACED_CUTTERS[name]].show_render = False
         log['items'][name] = rec
         print(f'built {name}: methods {rec["methods"]}')
-    if any(i in items for i in ('headlamp', 'foglamp', 'plate_front')): material_changes()
+    if any(i in items for i in ('headlamp', 'foglamp', 'plate_front')) and os.environ.get('P1_FOG_D4') != '1': material_changes()   # C-D: done in 37
     json.dump(T, open(os.path.join(out, 'transferred.json'), 'w'))
     json.dump(log, open(os.path.join(out, 'build.json'), 'w'))
     if save: bpy.ops.wm.save_as_mainfile(filepath=save)
@@ -928,10 +948,11 @@ def gates(out, items, controls=True):
                         a_, b_ = CBe[k_]; ab = b_ - a_; t_ = np.clip((x - a_) @ ab / (ab @ ab + 1e-15), 0, 1)
                         best = min(best, float(np.linalg.norm(x - a_ - t_ * ab)))
                 return best
-            gap = np.array([dseg(x) for x in LB])
+            gap = np.array([dseg(x) for x in LB]); print('   gap max at', np.round(LB[int(np.argmax(gap))], 2))
             print(f'   gap to nearest ring vertex (old measure) mean/max {gap_v.mean():.3f}/{gap_v.max():.3f}')
-            row(g3, name, 'shadow gap mean / max', f'{gap.mean():.3f} / {gap.max():.3f}', '0.05 / 0.10',
-                abs(gap.mean() - 0.05) <= 0.015 and gap.max() <= 0.10)
+            gx = r.get('gap', GAP)     # the designed lens-to-wall gap (0.05 shadow gap; C-D fog: the 0.30 painted border)
+            row(g3, name, 'shadow gap mean / max', f'{gap.mean():.3f} / {gap.max():.3f}', f'{gx:.2f} / {gx + 0.05:.2f}',
+                abs(gap.mean() - gx) <= 0.015 and gap.max() <= gx + 0.05)
             # cut depth in the gap ring: from the skin point midway between the lens edge and the cut wall
             dep = []; dloc = []
             for x, n in zip(LB[::3], LN[::3]):
@@ -1236,6 +1257,20 @@ def gc4_judge(res, ref, hash_ok):
     print('GC4', allv); return allv
 
 
+def eff_visible(ob, scene=None, render=True):
+    """C-D step 0 (C09): effective render (or viewport) visibility = the object's own flag, scene membership, and at least
+    one view-layer collection path from the scene root to the object with no collection hidden (hide_render /
+    hide_viewport) and no layer collection excluded or hidden."""
+    bpy = _bl()[0]; scene = scene or bpy.context.scene; vl = bpy.context.view_layer if scene == bpy.context.scene else scene.view_layers[0]
+    if (ob.hide_render if render else (ob.hide_viewport or ob.hide_get())) or ob.name not in scene.objects: return False
+    def walk(lc):
+        c = lc.collection
+        if lc.exclude or (c.hide_render if render else (c.hide_viewport or lc.hide_viewport)): return False
+        if ob.name in c.objects: return True
+        return any(walk(ch) for ch in lc.children)
+    return walk(vl.layer_collection)
+
+
 def ca_raymap(out, cams):
     """optA raymap.py's per-pixel ray cast (1000 px wide, render levels, render-visible meshes) plus a material label
     per pixel (mat index into mats), so GC1/GC3 judge lens cells by what is first hit. Never saved afterwards."""
@@ -1244,7 +1279,7 @@ def ca_raymap(out, cams):
     _set_levels('render'); dg = bpy.context.evaluated_depsgraph_get()
     V, F, OI, MI, names, mats = [], [], [], [], [], []; n0 = 0
     for ob in bpy.data.objects:
-        if ob.type != 'MESH' or ob.hide_render or ob.get('render_only_cutter'): continue
+        if ob.type != 'MESH' or not eff_visible(ob) or ob.get('render_only_cutter'): continue
         ev = ob.evaluated_get(dg); me = ev.to_mesh(); me.calc_loop_triangles(); mw = np.array(ob.matrix_world)
         v = np.empty(len(me.vertices) * 3, np.float32); me.vertices.foreach_get('co', v); v = v.reshape(-1, 3) @ mw[:3, :3].T + mw[:3, 3]
         t = np.empty(len(me.loop_triangles) * 3, np.int32); me.loop_triangles.foreach_get('vertices', t); t = t.reshape(-1, 3)

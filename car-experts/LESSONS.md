@@ -397,3 +397,27 @@ of the matching section, with the candidate and the evidence.
   round the whole unit; the owner's front photo was traced on the lens frame. No single curve fitted both, and when
   mapped onto the bumper the unit tracing's top fell below the lens top. Say which edge every tracing follows before
   it binds.
+
+## Round 20: C-D, the nose (Antares REVIEW.md Step 69)
+- **Check that the design curves agree with each other before fitting to them.** The wing-top line ran straight to
+  the front, past where the nose plan had already turned in by 3 mm. Every fit variant, and the old model, failed the
+  fit gate's worst point there. Before a cycle, check that each curve lies inside every plan and profile it meets.
+- **Count the cage intervals across each turn before asking for a smoothness limit.** One cage interval spanned the
+  70° turn over the lamp top, so 13 fits all traded the photo fit against the kink limit. Two or more rows per turn
+  are needed; with fewer, rule a construction change first, not after a day of variants.
+- **Switch off whole-body smoothing before editing one region.** A Smooth modifier on the inner shell carried any nose
+  edit back to the bonnet centre, so the protected-parts check rejected every lamp-top edit before it was built. Zero
+  that smoothing over the edit region (plus a margin) as the first step of the cycle.
+- **Define "unchanged" in the numbers the file stores.** Blender keeps float32 positions; at 64–128 mm one step is
+  7.6e-6 mm, so a 1e-6 limit could never pass. Use a few float steps, and keep controls well above it.
+- **A kink finder cannot judge a part thinner than its probe.** On a 1.6 mm spoiler lip the 1 mm-ball finder read 160°
+  even on a 6 mm taper. Judge thin ends with a section rule: the height falls to zero over at least 3 mm with no
+  vertical face.
+- **A falling total can hide a rising pair.** Crossings at the nose fell overall while three grille contacts rose.
+  Freeze every visible part in the box and check each pair, including the ones expected to be zero.
+- **A construction value is not a gate.** The fog recess was built as the lens outline plus 0.30, and the builder then
+  judged it against exactly 0.30; the ruled band was 0.2–1.0. Gates come from the ruling, not from how a part was made.
+- **Register every crop to the half being judged.** The fog crop script flipped a sign and showed the far lamp and the
+  plate, which hid the near lamp's curled end until the challenger re-cut it.
+- **Look at the join a fix creates, not only the fix.** Sinking the spoiler ends passed the section rule, but it
+  stopped the dark trim short of the wheel arch and showed a pale strip of body underside.

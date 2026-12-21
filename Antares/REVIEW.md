@@ -2996,3 +2996,75 @@ lamp bezel, traced on the silver car and white view 3. No spoiler lip is visible
 round the fog lamps, with the seam on the traced line, then the headlamps and fog lamps moved onto the new skin.
 Design round d8Z added the bumper seam curve, a second view for the indicator split, the lamp-top seam and the fog
 recess (`fog_unit`). Every row judged on the owner's front photograph uses its near half only.
+
+## Step 69: round 20, C-D (nose; shipped)
+
+C-D worked on the nose: the lamp tops and wing, the bumper seam and corner, the fog lamps and the headlamps. The tail
+(C-A, C-C), the glasshouse (C-B) and everything behind the front wheel arch are protected.
+
+**Cameras.** Every row on the owner's front photograph is judged on its near half only; its far half is tagged
+`INVALID-CAM` and shown, and a far-half row may only move if the same feature on a valid camera is no worse than before.
+
+**Design round d8Z** (`agents/ref/lines/`): the seam under the front bumper (a new on-band curve), the lamp-top seam,
+a second view of the indicator split and the fog recess (`fog_unit`, the lens outline 0.30 all round).
+
+**Items** (code: `scripts/details_cd.py`, with the fog transfer in `scripts/details_p1.py`):
+
+| Item | Result |
+| --- | --- |
+| Lamp tops and wing (D1) | **Open.** Iteration 37's cage spans the 70° turn over each lamp top with about one cage interval, so no fit (13 variants) could follow the photographs and meet the kink limits at once; the best still poked a tooth at the lamp corner. A cage loop was blocked because the inner shell's smoothing carries any nose edit back to the bonnet centre. C-E §1 zeroes that smoothing over the nose and tries again. |
+| Bumper seam (D2) | **Shipped.** The seam under the bumper follows the body lip: one lip cage point lowered 0.6 mm and the spoiler top lowered 0.5 mm outboard. |
+| Spoiler ends (§4) | **Open, reverted.** Sinking each end section into the skin over its last 3.5 mm passed the section rule (the height fell to 0 over 3.25 mm, with no vertical face over 0.10; the square end failed). But it stopped the dark trim further short of the wheel arch and exposed a pale strip of body underside. The square end is closer to the photographs, which show the trim running to the arch. That becomes C-E §5. |
+| Bumper outer-corner flap (D2e) | **Deferred to C-E.** The pale flap is a 125.8° body fold below the fog lamp; no construction fix fitted the 30-minute cap. |
+| Headlamps (D3) | **Open**, reverted with D1: they would have been seated on a skin that is about to change. |
+| Fog lamps (D4) | **Shipped.** The fog lens moved onto the design outline on the bumper and set into a 0.25 mm recess cut to `fog_unit`, both sides, replacing iteration 37's recess. |
+
+**Gates** (each with a negative control that fails):
+- **Fog lamps:**
+  - photo-front near row 0.111 (≤ 0.40; iteration 37 1.734; the trace moved 1.0 across its line, 0.892, fails);
+  - lens seat offset 0.012 (≤ 0.03; a lens lifted on paper, 0.312, fails), lens parallel to the bumper 3.85° (≤ 5°), recess depth 0.24–0.27 (0.25 ± 0.03), outline chord 0.160 (≤ 0.20; the untransferred outline, 0.269, fails);
+  - border between lens and recess edge 0.28–0.41 all round (0.2–1.0);
+  - 0 crossings between the new fog parts and the skins.
+- **Bumper seam:** photo-front near 0.294 and silver near 0.275 (≤ 0.40; iteration 37 0.527 / 0.514; the trace moved 1.0 across its line, 1.300 / 1.277, fails).
+- **Smoothness with the recesses cut:** fog-zone off-crease 16.53° (≤ 25.45°; iteration 37 20.04°; cutters moved 1 mm outboard, 93.43°, fail).
+- **Crossings at the nose:** 2,348 / 2,996 at viewport / render, down from 2,449 / 3,146, and no new pair (a lens tilted 5° and the bumper moved 0.3 mm each add a new pair and fail). Three grille contacts gained 4–6 crossing triangles each, with the same contact length; C-E §1 must bring them back.
+- **Protected parts:** unchanged outside the nose zone within two float32 steps of each vertex's largest coordinate (1.53e-5 mm here), and within 1e-4 in the 4 mm band next to the zone. Moves of 5e-5, 0.01 and 0.001 mm fail, and so do a hidden collection and a hidden fog or tail lens. The reverted headlamp parts are not yet in the parts list, so hiding them still passes (C-E §0).
+
+**Photo match (mm)** (each ≤ C-C + 0.05):
+
+| View | C-C | C-D |
+| --- | ---: | ---: |
+| Owner's front, near half | 1.475 | 1.204 |
+| Owner's front, whole | 1.239 | 1.150 |
+| Silver car, front three-quarter | 1.329 | 1.329 |
+| Silver car, near fog lens (shown) | 2.845 | 1.126 |
+
+**Validation.**
+- The lead ruled SHIP (Addenda 5–7b) after looking at the photo-front, silver and white-4 pairs and finding no new toy cue.
+- The challenger rejected the first candidate on two gate failures, but found no visible regression and no change over 1e-5 mm behind x −55:
+  - points beyond the protected band moved up to 8.4e-6 mm. That is about one float32 step, so the lead defined "unchanged" as two steps;
+  - three grille contacts gained crossing triangles with the same contact length (logged above).
+- The challenger also flagged a kink at the spoiler end. Its 4× crops showed the sunk end exposing a pale underside, so the lead reverted the spoiler ends.
+- The shipped file is that candidate without the sunk ends. Its rows, photo match, smoothness guard and crops were re-shown on the final file, with no sliver.
+- The challenger's gate-hardening list is C-E §0: frozen rosters that fail on a missing row, gates bound to the live geometry, and a guard that proves the cutters are active.
+
+**Rebuild:** two stages from the C-C `Exterior-study.blend` (commit 9d3c8e9), with `CD_CURVES` pointing at the output of `python3 scripts/details_cd.py curves cd_curves.json`.
+1. Bumper seam: `CD_D2_TAPER=0 CD_D2_LIP='{"0":[0,0,-0.6]}' CD_D2_TOPUP=-0.5 CD_D2_FWDY=20,23 CD_D2_FWD=0.0001 Blender -b <C-C blend> -P scripts/details_cd.py -- build d2l,d2s M4.blend`.
+2. Fog lamps: with `P1_FOG_D4=1` on every step, and a copy of `M4.blend` saved as `D/src.blend`, run `python3 scripts/details_p1.py export D`, then `Blender -b D/src.blend -P scripts/details_p1.py -- baseline D`, then `Blender -b D/src.blend -P scripts/details_p1.py -- build D foglamp --save OUT.blend`.
+
+The cameras are then removed before saving. On replay, stage 2 is bit-identical. Stage 1's file bytes differ from run to run, but its geometry does not, so reproduction is judged by the evaluated mesh hashes from `details_p1.py -- baseline`, not by the file hash.
+
+- **Model of record:** `Exterior-study.blend` is now C-D (105 objects). C-C is at commit 9d3c8e9.
+- **View:** C-C | C-D at the owner's front and the silver car's front three-quarter, renders only, `views/r20/cd-nose.png`.
+
+**STILL-WRONG / OPEN:**
+- **Lamp tops:** a bulb folds down over each headlamp corner where the photographs show a crisp rounded shoulder (D1, C-E §1).
+- **Headlamps:** still iteration 37's, with crumpled-looking glass (D3, C-E §1 and §3).
+- **Bonnet:** a raised centre panel and a hump behind each lamp; the photographs show one smooth panel with two faint swage lines (C-E §2).
+- **Fog lamps:** in the silver car's view the lens's inner end curls and its bottom edge scoops up; the photograph shows a crisp rectangle (C-E §4).
+- **Bumper outer corner:** the pale flap (D2e, C-E).
+- **Spoiler ends:** square, about one trim height short of the wheel arch, where the photographs show the dark trim reaching it (C-E §5).
+- **Indicator split and the lamp outline on the side view:** unchanged from iteration 37.
+
+**Next: C-E** (lead's ruling): gate hardening (§0), the lamp tops and headlamps with the inner-shell smoothing zeroed
+over the nose (§1), the bonnet with its two swage lines (§2), the headlamp glass (§3), the fog-lamp shape (§4) and the spoiler ends running to the wheel arch (§5).

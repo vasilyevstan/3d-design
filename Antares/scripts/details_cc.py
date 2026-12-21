@@ -304,7 +304,8 @@ def gc6_receipt(collar=()):
                                           mods=[(m.name, m.type, m.show_viewport, m.show_render) for m in o.modifiers],
                                           mw=np.round(np.array(o.matrix_world), 6).tolist(),
                                           colls=sorted(c.name for c in o.users_collection),           # C09 (cc3): membership
-                                          in_scene=o.name in bpy.context.scene.objects))
+                                          in_scene=o.name in bpy.context.scene.objects,
+                                          eff_vis=P1.eff_visible(o)))   # C-D step 0: view-layer collection paths
             if o.type != 'MESH': continue
             if 'fmat' not in r:                       # C09: per-face material assignment
                 fm = np.zeros(len(o.data.polygons), np.int32); o.data.polygons.foreach_get('material_index', fm)
@@ -342,6 +343,8 @@ def probe(out, ctrl=None):
         ob = bpy.data.objects['plate_rear']
         for c in list(ob.users_collection): c.objects.unlink(ob)
         ob.use_fake_user = True; R['gc6_ctrl'] = 'plate_rear unlinked (datablock kept)'
+    if ctrl == 'sedan_hide':   # C-D step 0 NC: the Sedan collection hidden from render (objects untouched)
+        bpy.data.collections['Sedan'].hide_render = True; R['gc6_ctrl'] = 'Sedan collection hide_render True'
     if ctrl == 'notch':        # CC1 NC (Addendum 2): a 2 mm notch re-injected at cage 576
         body.data.vertices[576].co.z -= 2.0; body.data.update(); R['notch_ctrl'] = '576 z -2.0'
     collar = json.loads(os.environ.get('CC_COLLAR', '[]'))
