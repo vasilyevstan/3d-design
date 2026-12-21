@@ -242,6 +242,9 @@ def main(pose, stand_dir, out):
         "wingtip": (camera(cam, "wingtip", (150, -190, 30), (120, -88, 22), lens=60), "table"),
         "wing-le": (camera(cam, "wing-le", (40, -95, 26), (110, -60, 20), lens=50), "table"),
         "wing-te": (camera(cam, "wing-te", (190, -95, 30), (115, -55, 20), lens=50), "table"),
+        # N4 cockpit views (matched before/after: rendered for the published and the N4 pose with this script)
+        "cockpit-front": (camera(cam, "cockpit-front", (-300, 0, 18), (0, 0, 18), 36), "table"),
+        "cockpit-side": (camera(cam, "cockpit-side", (12, -300, 19), (12, 0, 19), 30), "table"),
     }
     if takeoff:   # N3: BR/BL clicked to take-off on the stand (extra labelled view) and at the body gear
         shots["liftoff-takeoff"] = (s.objects["liftoff"], "liftoff-takeoff")
@@ -304,8 +307,9 @@ def main(pose, stand_dir, out):
     s.camera = shots["stand"][0]
     note = bpy.data.texts.new("READ FIRST")
     note.write("MERIDIAN 380 (A380-861 shape), 200 mm, SG01 gear. Shown on the stand with the gear down.\n"
-               "N3: the body bogies (BR/BL) click between level and +13.5 deg take-off; show 'Gear take-off | BR/BL' and hide their\n"
-               "'| down' twins for the take-off display. The wing bogies are fixed level.\n"
+               + ("N3: the body bogies (BR/BL) click between level and +13.5 deg take-off; show 'Gear take-off | BR/BL' and hide their\n"
+                  "'| down' twins for the take-off display. The wing bogies are fixed level.\n" if takeoff else
+                  "The body (BR/BL) and wing (WR/WL) bogies are fixed level.\n") +
                "Press Space to play: the rear (body and wing) gear folds and unfolds by hand on the stand (frames 1-379).\n"
                "Show 'Gear stowed | stand' (hide 'Gear down') for the stowed display; show 'Table' for the table stance.\n"
                "Inspection scene only; print from AirbusA380-P2S.3mf and AirbusA380-gear-P2S.3mf.")

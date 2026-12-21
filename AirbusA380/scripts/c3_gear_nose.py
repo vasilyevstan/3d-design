@@ -1213,7 +1213,24 @@ def n2_cyl(z0, z1, r, n=48, sx=1., sy=1.):
     return c.translate((N2_AXLE[0], 0, zc))
 
 
-def n2_strut(blk_hy=N2_BLK_HY, boss=False, links=True, brace=None):  # 23:42: faired boss still drew support (try1g 0.0144 mm2) -> deleted, disclosed
+# N4 ruling N-2/N-3/N-7 (02:15): piston 1.00 x 0.54 (Y 0.80 impossible at track 2.06: tyre gap 0.86, float stop 0.16),
+# boss = block inside R1.25 of the installed axle (bottom 0.585 kept: snap lip 0.45 below the bore/mouth junction z 1.035),
+# open aft torque link "<" apex x 15.25 z 3.10 arms 0.58 (y 0.54), forward steering bar 0.55 at 46 deg to x 12.195,
+# drag brace 0.55 (13.40,4.60)->(12.00,6.60) with a 51 deg knee back to the upper fitting (print root; no free start).
+N4_NOSE = dict(pist=dict(r=.27, rx=.50, bx=.50, z1=3.40, zt=2.64), boss_r=1.25,
+               link=[(14.15, 4.25), (14.95, 3.10), (14.30, 2.10)], link_r=.29, link_hy=.27,  # 02:50 v7: apex centre 14.95 (xmax 15.24 >= 15.20), arms 55/57 deg (v5 46 deg: support 0.0094; v6 root in the collar shoulder: 0.0378)
+               bar=[(13.10, 4.68), (12.47, 4.03)], bar_r=.275,
+               brace=[(13.40, 4.60), (12.00, 6.60)], knee=[(12.00, 6.60), (12.85, 7.65)], brace_r=.275)
+
+
+def n4_feature(n4, k, r=None, hy=None):
+    """one N4 strut feature (installed frame): hull of circles in x-z along the polyline, extruded |y| <= hy."""
+    pts, r = n4[k], r or n4.get(k+"_r", n4.get("brace_r"))
+    hy = hy or n4.get(k+"_hy", r)
+    return union([slab(md.CrossSection.batch_hull([circ(a, r, 48), circ(b, r, 48)]), -hy, hy) for a, b in zip(pts[:-1], pts[1:])])
+
+
+def n2_strut(blk_hy=N2_BLK_HY, boss=False, links=True, brace=None, n4=None):  # 23:42: faired boss still drew support (try1g 0.0144 mm2) -> deleted, disclosed
     """N2-2 strut in the INSTALLED loaded frame (trunnion seated up, axle on top of its bore)."""
     zc = N2_AXLE[2]-N2_CLR                       # journal centre 1.55
     J = datum()[1]+np.array([0, 0, PIN_FIT])     # installed (loaded) pivot
@@ -1221,7 +1238,7 @@ def n2_strut(blk_hy=N2_BLK_HY, boss=False, links=True, brace=None):  # 23:42: fa
     # steering collar 1.50 x 1.60, 0.10 chamfer below, 45 deg shoulder to the fitting above (print-underside inverted)
     parts.append(md.Manifold.batch_hull([n2_cyl(3.90, 3.901, .65, 64, 1.50/1.60*.75/.65*1.6/1.5, 1.), n2_cyl(4.00, 4.71, .5, 64, 1.50, 1.60)]))
     parts.append(md.Manifold.batch_hull([n2_cyl(4.70, 4.71, .5, 64, 1.50, 1.60), n2_cyl(4.99, 5.00, .56)]))  # N2-2 fallback 3: shoulders >= 50 deg
-    pl = N2_PIST_LO  # 02:00: piston R0.36 above the tyres, R0.27 between them (0.16 to the tyre inner faces), 45 deg step
+    pl = n4["pist"] if n4 else N2_PIST_LO  # 02:00: piston R0.36 above the tyres, R0.27 between them (0.16 to the tyre inner faces), 45 deg step
     # 02:15: between the tyres a 0.78 x 0.54 rectangle (coupon-thin: Bambu Arachne drops 0.54-minor ellipses/circles in most
     # layers; the 1.20 x 0.54 rectangle printed every layer). n2_cyl with n=4 rotated 45 deg = a box along the raked axis.
     ell = dict(r=pl["rx"]*np.sqrt(2.), sy=pl["r"]/pl["rx"])
@@ -1243,15 +1260,18 @@ def n2_strut(blk_hy=N2_BLK_HY, boss=False, links=True, brace=None):  # 23:42: fa
     zb = max(zb, N2_ZB_MIN)  # 05:21 N03: ruled z >= 0.585 (formula 0.5846)
     k = (N2_BORE+.45)*np.sqrt(2.)                # 45 deg shoulder tangent to the bore + 0.45 wall: |dx| + dz = k
     top, zt = zc+k-hx, zc+k-.36
-    if "zt" in N2_PIST_LO:  # 02:50: 45 deg shoulder from the rect corner (x +-bx at zt, below the G2b window): thicker fork walls
-        zt = N2_PIST_LO["zt"]
-        k = zt-zc+N2_PIST_LO["bx"]
+    if "zt" in pl:  # 02:50: 45 deg shoulder from the rect corner (x +-bx at zt, below the G2b window): thicker fork walls
+        zt = pl["zt"]
+        k = zt-zc+pl["bx"]
         top = zc+k-hx
     blk = md.Manifold.batch_hull([box((bx0, -blk_hy, zb+.25), (bx1, blk_hy, top)), box((bx0+.25, -blk_hy, zb), (bx1-.25, blk_hy, zb+.3)),
-                                  box((N2_AXLE[0]-N2_PIST_LO["bx"], -min(blk_hy, N2_PIST_LO["r"]), zt-.01), (N2_AXLE[0]+N2_PIST_LO["bx"], min(blk_hy, N2_PIST_LO["r"]), zt))])  # x +-0.39 keeps the 0.45 shoulder wall
+                                  box((N2_AXLE[0]-pl["bx"], -min(blk_hy, pl["r"]), zt-.01), (N2_AXLE[0]+pl["bx"], min(blk_hy, pl["r"]), zt))])  # x +-0.39 keeps the 0.45 shoulder wall
     rd = float(__import__("os").environ.get("N2_BLK_DISC", "0"))  # 05:21 N03 variant: block inside R rd of the axle, installed AND pose (+0.15) frames
     if rd:
         blk = blk ^ slab(circ((N2_AXLE[0], N2_AXLE[2]), rd, 128), -2., 2.) ^ slab(circ((N2_AXLE[0], N2_AXLE[2]+PIN_FIT), rd, 128), -2., 2.)
+    if n4 and n4.get("boss_r"):  # N-2 boss: block inside R boss_r of the installed axle centre
+        bz = zc if n4.get("boss_at_bore") else N2_AXLE[2]  # 02:50 v4: concentric with the bore (v3 at the axle: fork wall 0.65, Bambu dropped L86)
+        blk = blk ^ slab(circ((N2_AXLE[0], bz), n4["boss_r"], 128), -2., 2.)
     jr = md.CrossSection.circle(N2_BORE, 64).translate((N2_AXLE[0], zc))+md.CrossSection.square((2*N2_MOUTH, 5.)).translate((N2_AXLE[0]-N2_MOUTH, zc-5.))
     parts.append(blk-slab(jr, -2., 2.))
     if boss == "fair":  # 23:42 decision: boss faired into the collar, one convex hull (no valley lines) of the boss
@@ -1262,6 +1282,11 @@ def n2_strut(blk_hy=N2_BLK_HY, boss=False, links=True, brace=None):  # 23:42: fa
                                              n2_cyl(4.99, 5.00, .56)]))
     elif boss:  # lamp/tow boss x 12.25-12.90, z 4.10-4.60, |y| <= .65; 45 deg fairing on its print-underside (aircraft top)
         parts.append(md.Manifold.batch_hull([box((12.25, -.65, 4.10), (13.30, .65, 4.15)), box((13.10, -.30, 5.29), (13.30, .30, 5.30))]))  # 53.5 deg wedge
+    if n4:
+        for k in ("link", "bar", "brace", "knee"):
+            if n4.get(k):
+                parts.append(n4_feature(n4, k))
+        links = False
     if links:  # torque links: (14.15,4.05)->(14.85,3.05)->(14.05,2.05), arm 0.48 in-plane x 0.50 in y, open triangle
         pts = [(14.15, 4.05), (14.85, 3.05), (14.20, 2.05)]  # 02:50: lower end 14.05 -> 14.20 so the lower arm clears the
                                                               # 1.20 rect in the G2b window (z 2.65: 0.07 gap), still joins below

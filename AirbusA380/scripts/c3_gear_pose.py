@@ -26,7 +26,8 @@ MIRROR = np.diag([1., -1., 1.])
 # Builder runs (under ROOT) that make up the kit; c3_kit uses the same table.
 # N3: BR/BL two-click captive beams (main_n3: beam + leg, the bracket and doors stay run10), the N3 wing skin
 # (W01-W06, gear cutters re-applied; the WR/WL gear stays the published level run9 gear, A1-5) and the N3 engines.
-RUNS = dict(nose="sg01-nose/n2-final", nose_leg="sg01-nose/n2-final", main="sg01-main/run10", wing="sg01-wing/run9",
+RUNS = dict(nose="sg01-nose/n2-final", nose_leg="sg01-nose/n4-v7",   # N4 kit-11: N-2 v7 leg (piston + open torque link)
+            main="sg01-main/run10", wing="sg01-wing/run9",
             stand="roof-stand-05", engines="n3/step6-c01/engines-n3c3", engines_pub="engines-10", rotors="paired-06",
             main_n3="n3/step2-br/v3", wing_skin="n3/step6-c01/run5/parts/Wing-R-3-n3.stl")
 # N3-A6 fallback (shipped): the v3 BR leg head/bar keeps 1.313 mm3 in Fuselage-1 DOWN even after the A6 pocket, and

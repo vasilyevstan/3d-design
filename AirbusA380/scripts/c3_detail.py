@@ -632,3 +632,270 @@ if __name__=="__main__":
     parser.add_argument("--gear-cuts",nargs="+",default=(),metavar="NPZ[:mirror]",help="Subtract landing-gear cutters (sockets, slots, well reliefs) before colour partitioning")
     args=parser.parse_args()
     run(args.root.resolve(),args.source,args.name,args.edge,args.partition_mode,one_piece=args.one_piece,fit_nose=args.fit_nose,open_mains=args.open_mains,cradle=args.cradle,fair_shoulder=args.fair_shoulder,fair_crown=args.fair_crown,fair_skin=args.fair_skin,gear_cuts=args.gear_cuts,n2_nose=args.n2_nose)
+
+
+# ---------------------------------------------------------------- N4 C: cockpit recolour (fair-09)
+COCKPIT_BOX=dict(x_max=11.5,z_min=17.6)
+
+def _oml_section(T,z,sg,x0=3.5,x1=11.6,dx=.004):
+    """Side-ray section of the OML at height z on side sg: x, |y| and arc length s from the nose centreline."""
+    xs=np.arange(x0,x1,dx);a=np.c_[xs,np.full(len(xs),sg*20.),np.full(len(xs),z)];b=a.copy();b[:,1]=0
+    fr,i=T.rays(a,b);ok=i>=0;xs=xs[ok];y=20*(1-fr[ok])
+    # Nose tip: the first hit is at |y| > 0; join the centreline with the front ray at y=0.
+    q0=np.array([[-1.,0.,z]]);q1=q0.copy();q1[0,0]=16;f0,j=T.rays(q0,q1);xt=-1+17*f0[0]
+    X=np.r_[xt,xs];Y=np.r_[0.,y];s=np.r_[0,np.cumsum(np.hypot(np.diff(X),np.diff(Y)))]
+    return X,Y,s
+
+def _pane_spec(spec,T,sg):
+    """Edges per z on side sg. Posts are measured as horizontal arc length on the OML (the per-layer
+    deposited width), so equal arc offsets give parallel-sided posts on every layer."""
+    sill,brow,post=spec["sill"],spec["brow"],spec["post"];rk=math.tan(math.radians(spec["rake_deg"]))
+    zs=np.linspace(sill-.06,brow+.06,int(round((brow-sill+.12)/spec.get("dz",.04)))+1)
+    lines={k:np.array(spec[k]) for k in ("pane2_front","pane2_aft","pane3_aft")}
+    def xline(L,z):  # (x at sill, x at brow) straight in side view
+        return L[0]+(L[1]-L[0])*(z-sill)/(brow-sill)
+    rows=[]
+    for z in zs:
+        X,Y,s=_oml_section(T,z,sg)
+        sx=lambda x:np.interp(x,X,s);xs_=lambda v:np.interp(v,s,X)
+        f2=xline(lines["pane2_front"],z);a2=xline(lines["pane2_aft"],z)
+        x1=xs_(sx(f2)-post);x3=xs_(sx(a2)+post)
+        rows.append((z,x1,f2,a2,x3,xline(lines["pane3_aft"],z)))
+    return np.array(rows)
+
+def _round_top(poly,r,ztop):
+    import shapely.geometry as sg_
+    P=sh.Polygon(poly);Rr=P.buffer(-r,join_style="round").buffer(r,join_style="round",quad_segs=16)
+    lo=P.intersection(sg_.box(-50,-50,50,ztop-2.05*r))
+    return lo.union(Rr).buffer(0)
+
+def _oml_polar(T,z,sg,dth=.05):
+    """Horizontal OML section at z on side sg from polar rays toward (12,0,z): ordered points from the nose
+    centreline outwards, arc s and the in-plane outward normal."""
+    th=np.deg2rad(np.arange(0.,100.0001,dth));c=np.array([12.,0.,z])
+    a=c+30*np.c_[-np.cos(th),sg*np.sin(th),np.zeros(len(th))];b=np.repeat(c[None],len(th),0)
+    fr,i=T.rays(a,b);ok=i>=0;P=(a+fr[:,None]*(b-a))[ok][:,:2]
+    P=P[np.r_[True,np.linalg.norm(np.diff(P,axis=0),axis=1)>1e-7]]
+    s=np.r_[0,np.cumsum(np.linalg.norm(np.diff(P,axis=0),axis=1))]
+    t=np.gradient(P,s,axis=0);t/=np.linalg.norm(t,axis=1)[:,None];n=np.c_[t[:,1],-t[:,0]]
+    n*=np.sign(((P-c[:2])*n).sum(1))[:,None];return P,s,n
+
+def cockpit_tools_normal(spec,T,sg):
+    """N4 C t2 (03:5x): pane tools whose side walls follow the in-plane OML normal on every horizontal row, so the
+    colour boundary is perpendicular to the skin in each printed layer. t1's Y-projection walls met the side skin
+    at ~40 deg and shifted every deposited boundary ~0.2 along the skin (C-G2 FAIL: posts 0.56-0.73, voids at the
+    acute pane-1 corner). Rows every dz; each pane = ruled loft of ribbons [OML+0.3 n, OML-D n] between arc limits."""
+    sill,brow,post,ch=spec["sill"],spec["brow"],spec["post"],spec["centre_half"];D=spec.get("depth_h",1.4);dz=spec.get("dz",.04)
+    xl=lambda L,z:L[0]+(L[1]-L[0])*(z-sill)/(brow-sill)
+    zs=np.unique(np.round(np.r_[np.arange(sill,brow,dz),np.arange(brow-.08,brow,.01),brow],5))
+    rows={1:[],2:[],3:[]};prof=[]
+    for z in zs:
+        P,s,n=_oml_polar(T,z,sg);X=np.maximum.accumulate(P[:,0]);Y=np.maximum.accumulate(np.abs(P[:,1]))
+        sx=lambda x:float(np.interp(x,X,s));sy=lambda y:float(np.interp(y,Y,s))
+        f2,a2=sx(xl(spec["pane2_front"],z)),sx(xl(spec["pane2_aft"],z));a3=sx(xl(spec["pane3_aft"],z))
+        prof.append((z,P,s,n,f2-post/2,a2+post/2));rows[1].append((z,sy(ch),f2-post));rows[2].append((z,f2,a2))
+        rows[3].append((z,float(np.interp(a2+post,s,X)),xl(spec["pane3_aft"],z),X.copy(),s.copy()))
+    # pane 3 top corners R0.30 in the SIDE VIEW (x, z) as t1 (arc-space rounding ate the top: the aft edge leans
+    # 61 deg in arc-z near the brow), then each row's x limits back to arc on that row
+    r=spec["pane3_top_r"];p3=sh.Polygon([(a,z) for z,a,b,_,_ in rows[3]]+[(b,z) for z,a,b,_,_ in rows[3][::-1]])
+    p3=_round_top(np.array(p3.exterior.coords)[:-1],r,brow);lim3=[]
+    for z,a,b,X,s in rows[3]:
+        seg=p3.intersection(sh.LineString([(a-1,z),(b+1,z)]))
+        if seg.is_empty or seg.length<.05:continue
+        xa,xb=np.array(seg.bounds)[[0,2]];lim3.append((z,float(np.interp(xa,X,s)),float(np.interp(xb,X,s))))
+    rows[3]=lim3
+    tools={};info={}
+    Z={round(z,5):(P,s,n,c12,c23) for z,P,s,n,c12,c23 in prof}
+    for k,R in rows.items():
+        N=40;V=[];nd=[]
+        for z,sa,sb in R:
+            P,s,n,c12,c23=Z[round(z,5)];ss=np.linspace(sa,sb,N)
+            at=lambda u:np.c_[np.interp(u,s,P[:,0]),np.interp(u,s,P[:,1])];p=at(ss)
+            def nrm(u):
+                # chord tangent over +/-0.15 mm: facet-to-facet normal jitter folded the 1.4 inner offset
+                u=np.atleast_1d(u);t=at(u+.15)-at(u-.15);t/=np.linalg.norm(t,axis=1)[:,None];q=np.c_[t[:,1],-t[:,0]]
+                return q*np.sign(((at(u)-np.array([12.,0.]))*q).sum(1))[:,None]
+            q=nrm(ss)
+            # 03:5x: both walls of a post run along the normal at the POST CENTRE (parallel walls: constant 0.50 strip
+            # to depth D, white post stays joined to the white body; per-edge normals converged under the windshield
+            # corner and merged panes 1+2 under the post). Centre post: walls parallel to the centreline.
+            # centre post (04:0x): the in-plane normal at |y| 0.25 leans 13-17 deg from -x; x-parallel walls deposited the
+            # centre post 0.66-0.67. Walls follow the edge normal; the tool is clipped at |y| >= 0.10 below (~0.58 deep).
+            d0={1:nrm(sa)[0],2:nrm(c12)[0],3:nrm(c23)[0]}[k]
+            d1={1:nrm(c12)[0],2:nrm(c23)[0],3:q[-1]}[k]
+            q[0],q[-1]=d0,d1
+            # floor: the chord between the two wall feet (the 1.4 offset curve folds at the windshield corner; the
+            # chord is deeper than D everywhere on a convex skin)
+            inner=np.linspace(p[0]-D*q[0],p[-1]-D*q[-1],N);ring=np.r_[p+.3*q,inner[::-1]]
+            if not sh.Polygon(ring).is_valid:
+                # narrow rows (pane-3 rounded top): the two wall directions cross inside D; use one mean direction
+                m_=d0+d1;m_/=np.linalg.norm(m_);q[0]=q[-1]=m_
+                inner=np.linspace(p[0]-D*q[0],p[-1]-D*q[-1],N);ring=np.r_[p+.3*q,inner[::-1]];info.setdefault("mean_wall_rows",[]).append((k,round(float(z),3)))
+            if not sh.LinearRing(ring).is_ccw:ring=np.r_[(p+.3*q)[::-1],inner]  # caps assume CCW; reversed = same faces
+            if not sh.Polygon(ring).is_valid:raise ValueError(("pane ribbon folds",sg,k,z))
+            if not sh.LinearRing(ring).is_ccw:raise ValueError(("pane ring not CCW",sg,k,z))
+            V.append(np.c_[ring,np.full(2*N,z)])
+        V=np.array(V);nr=len(V);M=2*N;idx=lambda i,j:i*M+(j%M);F=[]
+        for i in range(nr-1):
+            for j in range(M):F+=[(idx(i,j),idx(i,j+1),idx(i+1,j+1)),(idx(i,j),idx(i+1,j+1),idx(i+1,j))]
+        for j in range(N-1):
+            o,o1,i1,i0=j,j+1,M-2-j,M-1-j
+            F+=[(idx(0,o),idx(0,i0),idx(0,i1)),(idx(0,o),idx(0,i1),idx(0,o1))]
+            F+=[(idx(nr-1,o),idx(nr-1,i1),idx(nr-1,i0)),(idx(nr-1,o),idx(nr-1,o1),idx(nr-1,i1))]
+        v=V.reshape(-1,3);f=np.array(F,dtype=np.int64);Tt=v[f]
+        if np.einsum("ij,ij->i",Tt[:,0],np.cross(Tt[:,1],Tt[:,2])).sum()<0:f=f[:,::-1]
+        tools[k]=mm(v,f) if k!=1 else mm(v,f).trim_by_plane((0.,float(sg),0.),.10)
+        info[k]=dict(rows=nr,z=[float(R[0][0]),float(R[-1][0])],arc_sill=[round(R[0][1],4),round(R[0][2],4)],
+                     arc_top=[round(R[-1][1],4),round(R[-1][2],4)],depth_h=D)
+    return tools,info,np.array([(z,a,b) for z,a,b in rows[2]])
+
+def cockpit_tools(spec,T,U,sg):
+    """Six charcoal tools: prisms of the pane outlines, limited to a skin of depth >= spec['depth'] by the
+    OML translated inward along each pane's mean normal."""
+    sill,brow=spec["sill"],spec["brow"];E=_pane_spec(spec,T,sg);z=E[:,0]
+    band=(z>=sill)&(z<=brow);zb=z[band];e=E[band]
+    p1=[(2.5,sill)]+[(x,zz) for zz,x in zip(zb,e[:,1])]+[(2.5,brow)]
+    p2=[(spec["pane2_front"][0],sill),(spec["pane2_aft"][0],sill),(spec["pane2_aft"][1],brow),(spec["pane2_front"][1],brow)]
+    p3=[(x,zz) for zz,x in zip(zb,e[:,4])]+[(spec["pane3_aft"][1],brow),(spec["pane3_aft"][0],sill)]
+    p3=list(np.array(sh.Polygon(p3).buffer(0).exterior.coords)[:-1])
+    p3=_round_top(p3,spec["pane3_top_r"],brow)
+    polys={1:sh.Polygon(p1).buffer(0),2:sh.Polygon(p2).buffer(0),3:p3}
+    tools={};info={}
+    for k,P in polys.items():
+        from shapely.geometry.polygon import orient as _or;P=_or(P,1.0);xz=np.array(P.exterior.coords)[:-1]
+        # t1: near-duplicate outline vertices (5e-7 apart) made 1.18-long needle strips that flip in float32
+        keep=[0]
+        for j in range(1,len(xz)):
+            if np.linalg.norm(xz[j]-xz[keep[-1]])>=2e-3:keep.append(j)
+        if np.linalg.norm(xz[keep[-1]]-xz[0])<2e-3:keep.pop()
+        xz=xz[keep];P=sh.Polygon(xz)
+        tool=prism([xz]).trim_by_plane((0,sg,0),0)
+        if k==1:
+            yz=np.array([(sg*spec["centre_half"],sill),(sg*12.,sill),(sg*12.,brow),(sg*spec["centre_half"],brow)])
+            if sg<0:yz=yz[::-1]
+            px=md.CrossSection([yz]).extrude(14.).transform(np.array([[0,0,1,-1.],[1,0,0,0],[0,1,0,0.]]))
+            tool=tool^px
+        # mean outward normal over the pane (rays along the pane's view direction)
+        c=np.array(P.representative_point().coords[0]);bx=P.bounds
+        g=np.array([(x,zz) for x in np.linspace(bx[0],bx[2],15) for zz in np.linspace(bx[1],bx[3],9) if P.contains(sh.Point(x,zz))])
+        if k==1:
+            # pane 1 front: rays along +x at |y| from the centre post outwards
+            ys=np.linspace(spec["centre_half"]+.05,3.6,14);zz=np.linspace(sill+.05,brow-.05,7)
+            a=np.array([(-1.,sg*yy,z0) for yy in ys for z0 in zz]);b=a.copy();b[:,0]=16
+        else:
+            a=np.c_[g[:,0],np.full(len(g),sg*20.),g[:,1]];b=a.copy();b[:,1]=0
+        fr,i=T.rays(a,b);hit=a+fr[:,None]*(b-a);n=T.n[i[i>=0]];hit=hit[i>=0]
+        if k==1:
+            keep=[(sh.Polygon(xz).buffer(1e-6).contains(sh.Point(h[0],h[2]))) for h in hit];n=n[keep]
+        n=n/np.linalg.norm(n,axis=1)[:,None];m=n.mean(0);m/=np.linalg.norm(m);cmin=float((n@m).min())
+        d=spec["depth"]/max(cmin,.3)
+        if spec.get("floor","plane")=="plane":
+            # 03:3x: a flat floor per pane (normal m) at depth >= spec depth under every sampled pane point; a translated OML
+            # floor made thousands of sub-1e-5 slivers in the exact split that cross after float32 packing.
+            # every OML point of the pane (side rays over the XZ outline, plus the front rays for pane 1), inside the outline
+            gg=np.array([(x,zz) for x in np.linspace(bx[0],bx[2],60) for zz in np.linspace(bx[1],bx[3],25)])
+            a2=np.c_[gg[:,0],np.full(len(gg),sg*20.),gg[:,1]];b2=a2.copy();b2[:,1]=0
+            f2,i2=T.rays(a2,b2);h2=(a2+f2[:,None]*(b2-a2))[i2>=0]
+            H=np.vstack([hit,h2]);Pb=sh.Polygon(xz).buffer(.02)
+            H=H[[Pb.contains(sh.Point(h[0],h[2])) and abs(h[1])>=(spec["centre_half"] if k==1 else 0)-.02 for h in H]]
+            sv=H@m;c0=float(sv.min()-d-spec.get("floor_margin",.2))
+            tools[k]=tool.trim_by_plane(tuple(m),c0)
+            info[k]=dict(polygon_xz=np.round(xz,4).tolist(),mean_normal=np.round(m,4).tolist(),min_cos=cmin,floor_offset=c0,
+                         floor_depth_min=float((sv.min()-c0)*cmin),floor_depth_max=float(sv.max()-c0))
+        else:
+            crop=U^box([1.,-9,15.5],[13.5,9,23.])
+            tools[k]=tool-crop.translate(tuple(-d*m))
+            info[k]=dict(polygon_xz=np.round(xz,4).tolist(),mean_normal=np.round(m,4).tolist(),min_cos=cmin,translate_mm=d)
+    return tools,info,E
+
+def recolour_cockpit(src,dst,spec=None,pocket=None,tag="fair-09"):
+    """Re-partition Fuselage-1 (white) / Fuselage-2 (charcoal) inside X<11.5, Z>17.6 only (N4 C).
+    The union of the four slots and every vertex outside the box are unchanged. Optional `pocket`
+    (manifold, interior nose-bay roof relief, N4 A4) is subtracted from Fuselage-1 only."""
+    import shutil,json
+    src=Path(src);dst=Path(dst)
+    if spec is None:spec=read(Path(__file__).with_name("r10_sections.json"))["pane_n4"]
+    g=read(src/"one-piece.json");dst.mkdir(exist_ok=False);(dst/"parts").mkdir()
+    V={};Fc={}
+    for k,r in g["slots"].items():
+        with np.load(ref(*r["mesh"])[0]) as z:V[k]=z["v"].copy();Fc[k]=z["f"].copy()
+    # t1 (03:2x): Manifold's mesh constructor collapses CGAL's near-degenerate faces into 342 self-intersections and the
+    # manifold union leaves back-to-back sheets that cross in float32. All three cuts are CGAL exact booleans on arrays;
+    # Manifold is used only to build the tools.
+    import igl.copyleft.cgal as cg
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+    def comps(v,f):
+        _,inv=np.unique(v,axis=0,return_inverse=True);inv=inv.ravel();Fi=inv[f];n=inv.max()+1;e=np.r_[Fi[:,[0,1]],Fi[:,[1,2]]]
+        return connected_components(coo_matrix((np.ones(len(e)),(e[:,0],e[:,1])),shape=(n,n)),directed=False)[1][Fi[:,0]]
+    def svol(v,f):T=v[f];return float(np.einsum("ij,ij->i",T[:,0],np.cross(T[:,1],T[:,2])).sum()/6)
+    v1,f1=V["1"].astype(float),Fc["1"].astype("i8");v2,f2=V["2"].astype(float),Fc["2"].astype("i8")
+    lab=comps(v2,f2);T2=v2[f2];inb=np.array([((T2[lab==c][:,:,0].max()<COCKPIT_BOX["x_max"]) and (T2[lab==c][:,:,2].min()>COCKPIT_BOX["z_min"])) for c in range(lab.max()+1)])
+    oldf=inb[lab]
+    if inb.sum()!=6:raise ValueError(("expected six published cockpit panes",int(inb.sum())))
+    used,PF=np.unique(f2[oldf],return_inverse=True);PV=v2[used];PF=PF.reshape(-1,3)
+    # t1 (03:45): a CGAL union keeps sub-micron cracks where the float32-packed interface triangulations differ (old
+    # pane walls x 8.40 / 9.22 / 10.25, old sill 18.46); packing folds them into four-edges and crossings. The published
+    # interfaces are vertex-identical, so cancel every face whose three vertices are shared and whose centroid lies on
+    # the other body's surface (1e-5), weld by exact position, and require a closed 2-manifold.
+    import igl
+    allv=np.vstack([v1,PV]);uv,inv=np.unique(allv,axis=0,return_inverse=True);inv=inv.ravel();A=inv[f1];B=inv[PF+len(v1)]
+    sa=np.zeros(len(uv),bool);sa[np.unique(A)]=True;sb=np.zeros(len(uv),bool);sb[np.unique(B)]=True;sv=sa&sb
+    cA=np.where(sv[A].all(1))[0];cB=np.where(sv[B].all(1))[0];lo=PV.min(0)-.5;hi=PV.max(0)+.5
+    near=((uv[A]>=lo)&(uv[A]<=hi)).all(2).all(1)
+    dA=igl.point_mesh_squared_distance(uv[A[cA]].mean(1),uv,B)[0]**.5;dB=igl.point_mesh_squared_distance(uv[B[cB]].mean(1),uv,A[near])[0]**.5
+    kA=np.ones(len(A),bool);kA[cA[dA<1e-5]]=False;kB=np.ones(len(B),bool);kB[cB[dB<1e-5]]=False
+    Ff=np.vstack([A[kA],B[kB]]);e=np.r_[Ff[:,[0,1]],Ff[:,[1,2]],Ff[:,[2,0]]]
+    _,cnt=np.unique(np.sort(e,1),axis=0,return_counts=True)
+    if (cnt!=2).any() or len(np.unique(e,axis=0))!=len(e):raise ValueError(("pane re-merge not a closed 2-manifold",np.bincount(cnt).tolist()))
+    usedu,uf=np.unique(Ff,return_inverse=True);uv=uv[usedu];uf=uf.reshape(-1,3).astype("i8")
+    dv=svol(uv,uf)-svol(v1,f1)-svol(PV,PF);print("re-merge face-cancel union tri",len(uf),"cancelled",int((~kA).sum()),int((~kB).sum()),"dvol",dv,flush=True)
+    if abs(dv)>1e-3:raise ValueError(("pane re-merge changed volume",dv))  # C-G1 union gate is 0.001
+    U=mm(uv,uf)  # tools only (crop for the depth floor)
+    T=Mesh(uv[uf],"cockpit OML")
+    tools={};info={};edges={}
+    for sg,side in ((-1,"L"),(1,"R")):
+        t,i,E=(cockpit_tools_normal(spec,T,sg) if spec.get("walls")=="normal" else cockpit_tools(spec,T,U,sg));info[side]=i;edges[side]=np.round(E,4).tolist()
+        for k,m in t.items():tools[side+str(k)]=m
+    cut=union(list(tools.values()))
+    bb=cut.bounding_box()
+    if bb[3]>=COCKPIT_BOX["x_max"] or bb[2]<=COCKPIT_BOX["z_min"]:raise ValueError(("cockpit tool leaves the recolour box",bb))
+    cv,cf=arr(cut);cf=cf.astype("i8")
+    Cv,Cf,_=cg.mesh_boolean(uv,uf,cv,cf,"intersection");Wv,Wf,_=cg.mesh_boolean(uv,uf,cv,cf,"minus")
+    if pocket is not None:
+        pv_,pf_=arr(pocket);Wv,Wf,_=cg.mesh_boolean(Wv,Wf,pv_,pf_.astype("i8"),"minus")
+    nC=int(comps(Cv,Cf).max()+1);volC=svol(Cv,Cf)
+    print("split C tri",len(Cf),"bodies",nC,"vol",round(volC,4),"W tri",len(Wf),"dvol",svol(Cv,Cf)+svol(Wv,Wf)-svol(uv,uf),flush=True)
+    keep=~oldf;usedr,RF=np.unique(f2[keep],return_inverse=True);RV=v2[usedr];RF=RF.reshape(-1,3)
+    meshes=[(Wv,Wf),(np.vstack([RV,Cv]),np.vstack([RF,Cf+len(RV)]))]
+    meshes=[(a,b.astype("u8")) for a,b in meshes]
+    inbox_v=lambda V:(V[:,0]<COCKPIT_BOX["x_max"])&(V[:,2]>COCKPIT_BOX["z_min"])
+    if pocket is not None:
+        pb=np.array(pocket.bounding_box());lo,hi=pb[:3]-.2,pb[3:]+.2
+        inbox_v=lambda V,f=inbox_v:f(V)|np.all((V>=lo)&(V<=hi),axis=1)
+    np.savez(dst/"pre-pack.npz",v0=meshes[0][0],f0=meshes[0][1],v1=meshes[1][0],f1=meshes[1][1])
+    bad=[];shared_float32(meshes,grid=2.**-16,bad=bad);bad=np.array(bad).reshape(-1,3)
+    if len(bad):print("pre-pack flips",len(bad),"inbox",int(inbox_v(bad).sum()),"bbox",np.round(bad.min(0),3),np.round(bad.max(0),3),flush=True)
+    meshes,repair=n2_pack_repair(meshes,inbox_v,rounds=6,cap=spec.get("repair_cap",.05));print("pack repair",repair,flush=True)
+    packed,rounding=shared_float32(meshes,grid=2.**-16)
+    from c3_audit import topo,weld
+    rows=dict(g["slots"])
+    for slot,((v6,ff),p) in zip(("1","2"),zip(meshes,packed)):
+        st=topo(p,ff);mg=topo(*weld(p,ff))
+        for mode,res in (("indexed",st),("merged",mg)):
+            if any(res[k] for k in ("open","three","four","higher","duplicates","zero","bowties","crossings")):
+                raise ValueError(("recolour topology",slot,mode,{k:res[k] for k in ("open","three","four","higher","duplicates","zero","bowties","crossings")}))
+        rows[slot]=dict(native64=stored(dst/"parts"/f"Fuselage-{slot}-fs64.npz",v6,ff),
+                        mesh=stored(dst/"parts"/f"Fuselage-{slot}.npz",p,ff.astype("i4")),
+                        topology=st,triangles=len(ff),vol_mm3=svol(v6,ff),merged=mg)
+    for slot in ("3","4"):
+        for key in ("native64","mesh"):
+            pth=Path(g["slots"][slot][key][0]);shutil.copyfile(pth,dst/"parts"/pth.name)
+            rows[slot]=dict(rows[slot]);rows[slot][key]=ref(dst/"parts"/pth.name,g["slots"][slot][key][1])
+    out=dict(g);out["slots"]=rows;out["source_fair"]=ref(src/"one-piece.json")
+    out["cockpit_n4"]=dict(spec=spec,box=COCKPIT_BOX,tools=info,edges_z_x1_f2_a2_x3_a3=edges,rounding=rounding,
+        pack_repair=repair,charcoal_bodies=nC,charcoal_mm3=volC,old_charcoal_mm3=svol(PV,PF),
+        pocket=None if pocket is None else dict(bounds=pocket.bounding_box()))
+    write(dst/"one-piece.json",out)
+    print("RECOLOUR",tag,"charcoal bodies",nC,"vol",round(volC,4),"old",round(svol(PV,PF),4),flush=True)
+    return out

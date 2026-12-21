@@ -38,11 +38,11 @@
   "pitch_deg": 1.7417258459285093e-13,
   "roll_deg": 0.0,
   "cg": [
-    91.14669637833235,
-    -4.7280925534275415e-05,
-    17.271458160905848
+    91.14664499059822,
+    -4.728099829945502e-05,
+    17.271449663625123
   ],
-  "cg_margin_inside_contact_polygon_mm": 13.45898575047011,
+  "cg_margin_inside_contact_polygon_mm": 13.459019836957475,
   "min_height_above_table_mm": {
     "GP7270-InL-1": 2.755018255394499,
     "GP7270-InR-1": 2.7550258847890303,
@@ -51,7 +51,7 @@
     "GP7270-InR-2": 4.117315313499978,
     "GP7270-InL-2": 4.117315313499978
   },
-  "volume_mm3": 73844.49762179612,
+  "volume_mm3": 73844.54983433108,
   "scope": "Uniform density, gear down, printed parts only.",
   "N1_print_flat_down_gap_mm": 0.10392675781273318
 }

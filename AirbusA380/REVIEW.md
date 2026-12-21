@@ -8,6 +8,91 @@ Four independent reviewers judge each candidate on the same artifacts:
 
 A builder implements each binding correction with a gate and a negative control. The process is described in [aircraft-experts/PROCESS.md](../aircraft-experts/PROCESS.md). Newest candidate first.
 
+## Release candidate N4 / kit-11: cockpit glazing and nose-leg link; take-off bogies still not delivered
+
+Owner's requests:
+- "we talked about rear gear being in the takeoff configuration and moving when I put the model on the table";
+- "also the cockpit windows does not seem to be correct and the front landing gear";
+- "just to check and repeat myself - goal is to print the plane body as a single piece, the landing gear - check proportions, the mechanism to move them does not have to be complicayed, validate sizes and proportions".
+
+**An interim release, not a completed request.** Kit-11 improves cockpit glazing and makes a small nose-leg change. All four main bogies remain fixed level. The requested take-off pitch and movement that levels the bogies when placed on the table are not delivered. The body is still one piece. The gear sizes were validated against the Airbus data, and the size table is in the README.
+
+| Artifact | SHA-256 |
+| --- | --- |
+| [AirbusA380.gcode.3mf](AirbusA380.gcode.3mf): the seven checked plates, byte for byte, no model objects | `1145c5dfd531978848e39fe6e93612bb53f989ca2f0052afc6ee5d4a192027a6` |
+| [AirbusA380-P2S.3mf](editable-3mf/AirbusA380-P2S.3mf): P1 body, P2 flying surfaces, P3 powerplants, P6 rotors, P7 stand | `8a7e65acd91e7cd39375fd577d1ccade1aa6a869709e4ba69fb6acd929826c8e` |
+| [AirbusA380-gear-P2S.3mf](editable-3mf/AirbusA380-gear-P2S.3mf): P4 white gear and doors, P5 gear legs | `79f34bbb97072b56942215024d350cda7a47ab634bd25ba01f13c20eb60f7362` |
+| [AirbusA380.blend](AirbusA380.blend), the inspection scene | `920a2d2eb5fed1e434a6699ff39d8acd754a81062adc9446ce0a79e89a97040f` |
+
+Totals: 17:01:27 and 221.97 g including purge (caps 20:45 and 271 g). P1 is 9:40:41 / 137.94 g with 193 colour changes, the verified slice: with A5 off it passes the strict deposit comparison against the gated slice (worst layer 0.0181 mm², shift 0.0213 mm). The P1 FIXPOINT re-slice check fails by 0.0047 mm, and that is disclosed (F2).
+
+### What changed
+
+| | Before (kit-10c) | Now (kit-11) | Evidence |
+| --- | --- | --- | --- |
+| Flight deck (C) | Separate charcoal patches. The windscreen sill sat 0.50 mm above the side windows' sill (18.89 against 18.39 mm), and the pillar between panes 1 and 2 was 1.28 mm wide. | Six panes on one sill (Z 18.77) and one brow (Z 20.37), with 0.50 mm posts. The pane walls are cut normal to the skin, so the posts deposit as one bead pair. The outer skin is bit-identical; only the colour volumes change. | C-G1 (CAD): sill step 0.01 mm, brow 20.36–20.37, posts 0.479–0.514 mm. C-G2 (packed P1 G-code, 13 layers, edge allowance 0.010 mm, width = the contiguous exposed-white run): posts C 0.507–0.526, L12 0.469–0.631, L23 0.517–0.567, R12 0.465–0.631, R23 0.516–0.571 mm; 6 panes on 13/13 layers; 0 bridges; 9 of 9 controls fail. Grey before/after: no pixel changes by more than 24 of 255. |
+| Nose leg (N) | Piston 1.197 mm wide; the torque link vanished in the sliced leg. | Piston 1.000 × 0.540 mm; an open aft torque link prints as 23 courses (minimum section 0.524 mm, opening up to 0.454 mm). | N-G1/N-G2/N-G3 PASS, with the fold 0.180 mm after play. Controls: the published leg (window 0.336), a 0.30 mm link (11/23 courses break), the missing link and the v3 slice that dropped layer 86 all fail. |
+| Cost | 17:07:18 / 223.87 g | 17:01:27 / 221.97 g | P1 9:40:41 / 137.94 g / 193 colour changes (was 9:46:36 / 139.84 g / 197); P5 +4 s. |
+
+49 of the 52 printed parts are byte-identical to kit-10c; only `Fuselage-1`, `Fuselage-2` and `N-leg-3` changed. Every pose-13 stance, stand and fold gate line equals pose-12c.
+
+### What was not delivered
+
+- **R, take-off bogies that level on the table: 0 of 4.** The lead ruled a free pivot aft of the body bogie's centre of gravity with one take-off stop, so that gravity holds 13.5° and the table levels the bogie. Gravity does hold the beam on the stop from −35.5° of fold, with a holding ratio of 4.4–6.6 on the stand. But each variant failed the fold through the bay:
+  - A1 (inboard-door relief 0.10 mm, rear-down limit 3°): R-G2 passed, but R-G1 gave 0.104 mm at +2°, only 0.047 mm after play.
+  - A2 (beam resting on its limit): fails at the deepest seat, −12.4°.
+  - A3 (finger limit at lever 6.60): the printed pin's play into the bay mouth is up to 0.294 mm, and the truck reaches P1 at −64.66° of fold (0.004 mm, −0.123 mm after play). No seat angle from −10° to −1° passes; the best is 0.150 mm at −2° (0.023 mm after play).
+  - The wing bogies stay level by ruling: their stow bound is 0.102 mm against 0.15 mm.
+  - Smallest next step: a lower-play pitch bearing, or a body-bay relief with a new P1. This is a new round.
+- **N, nose-gear likeness: partial.**
+  - Wheel spacing stays 2.06 mm against 2.887 mm (2.50 mm: −0.064 mm against the open forward door; 2.887 mm: outside the hinge line when stowed).
+  - The steering bar was reverted (its pocket needs 0.655 mm against a 0.50 mm cap), and the brace was omitted (it needs a 1.07 mm relief).
+  - The axle boss was reverted, because the slicer drops layer 86.
+  - A deeper aft door was not attempted, because its outline is the P1 bay cut.
+  - At the published nose camera only 894 pixels change.
+- **Gear sizes:** the body-gear strut is 1.68 mm forward of its AC station, and the wing-gear strut is a 1.90 × 0.81 mm blade. These two and the nose spacing are the scope of the next gear round.
+
+### Final validation
+
+| Reviewer | Verdict | Basis |
+| --- | --- | --- |
+| Challenger | ACCEPT WITH FIXES | Replayed the packed P1 cockpit layers independently. The C-G2 0.030 mm seam allowance falsely passes a 0.020 mm strip and a 0.014 mm slot, so it must be 0.010 mm, measuring the white run itself. Under that rule the candidate passes (posts 0.465–0.631 mm), and all seven controls fail. Found that the published BR2/BR3 rotors cut the open outboard door during the fold (peak 0.2945 mm³ at −29.5°). This is inherited from kit-10c: the N3 fold gate left the doors out. Confirmed the nose link in packed P5, the totals and the file hash. The editable P1 re-slice fails FIXPOINT at layer 50 (0.0247 > 0.020); the packed P1 passes strict. |
+| Shape critic | REJECT for N4 completion; C acceptable as an interim release | C is a major likeness gain at display distance. N still reads toy-like: the link apex hides inside the tyre outline, and no visible fix exists without changing P1. R is 0 % delivered. Disclose the pane-1 sill (\|Y\| 3.71 against 2.85, Post 1–2 bowing 0.284 mm). Found the body-gear strut 1.68 mm forward of its AC station. |
+| Defender | ACCEPT WITH FIXES | Measured C independently: 6 cockpit bodies, Z 18.77–20.37. N is subtle (894 pixels). R is 0 of 4: every main-gear STL is unchanged. Confirmed the door intersections independently (BR2 at −45°, BR3 at −25°). Totals −5:51 / −1.90 g. Required the delivery wording, the door disclosure and the lead's explicit FIXPOINT exception. Do not add clicks, cams, keepers, ballast, hubs or braces. |
+| Lead | **ACCEPT WITH FIXES** (binding), interim | Kit-11 strictly dominates kit-10c: 49 of 52 STLs identical, cheaper, and the largest likeness gain since N2. N4 is not complete: R and N are open and named first in the README. It withdrew its earlier "main gear exact" claim and issued the final all-gear size table. F1: C-G2 at 0.010 mm. F2: the reproducibility row. F3: one try at the door clash (an inner door relief or a door stop up to 99°; trimming the rotors is denied). F4: README and REVIEW. |
+
+**Fixes:**
+- **F1 (C-G2 at 0.010 mm):** PASS on the packed P1 of `1145c5df…`. Posts are 0.465–0.631 mm, with 6 panes on 13/13 layers and 0 bridges. All nine controls fail:
+  - deleted, buried, clipped and widened posts;
+  - a 0.060 mm edge void, a 0.020 mm interior void and a 0.020 mm edge void;
+  - a 0.020 mm strip and a 0.014 mm slot at the R12 edge, Z 19.571.
+
+  The 0.030 mm rule is kept only as `cg2-v030-withdrawn`.
+- **F2:** the README reproducibility row. Packed P1 passes strict: worst XOR 0.0181 mm², shift 0.0213 mm, 515 layers. The editable re-slice FIXPOINT fails at L50 (0.0247 > 0.020) and stays recorded.
+- **F3 (outboard door in the fold): FALLBACK; kit-11 ships unchanged, with the lead's warning in the README.**
+  - **Step 0:** the rotors reach depth d = 0.489 mm into a door of thickness t = 1.248 mm, so option 1 qualified by the ruled formula (0.639 ≤ 0.798).
+  - **Relief r020e** (the door minus the grown rotor sweep, margin 0.20 mm) passed the clearance part of F3-G on both hands:
+    - 0.000 mm³ intersection at every 0.5° sample;
+    - minimum 0.152 mm at ∓29.0°;
+    - hull 0.209 mm, inboard door 0.184 mm;
+    - outer skin unchanged.
+  - **It failed the wall condition:** 0.466 mm to the outer skin, but only 0.194 mm to the stop-lug edge face (0.45 mm required). The rotor passes about 0.5 mm from that face, so 0.15 mm of clearance and a 0.45 mm wall cannot both fit. A notch through the lug split the door into 8 bodies.
+  - **Option 2 is impossible:** the lug already touches the hull at 90°, and the door overlaps it from 91°.
+  - **Controls all fail:**
+    - the published door, 0.2945 mm³ at −29.5°;
+    - the right-only relief, tested on the left, 0.2945;
+    - a relief 0.10 mm shallower, 0.067 mm at −32.9°.
+  - The re-sliced gear project was kept only as evidence; it passed its P4 GATE and FIXPOINT, but it is not shipped.
+  - **Next step (lead ruling needed):** reshape or move the door's stop lug out of the rear rotors' path.
+- **F4:** README and REVIEW.
+
+**Rulings during N4 (lead):**
+- **A1:** a 0.10 mm inner relief on the inboard door, plus a rear-down limit at 3°, with play measured per direction.
+- **A2:** the fold band is the beam resting on its limit.
+- **A3:** a C-finger limit at lever ≥ 6.5.
+- **A4:** a steering-bar roof pocket up to 0.50 mm. It failed, needing 0.655 mm.
+- **Withdrawn:** the 0.030 mm C-G2 seam allowance (replaced by F1), and the lead's earlier "main gear exact" claim (replaced by the final size table).
+
 ## Release candidate N3 / kit-10c: wing detail; take-off bogies not delivered
 
 Owner's request: "can we have more detail on the wings? can we have the rear gear in the take off position and also the rear gear moving so that I can place the model on the table".

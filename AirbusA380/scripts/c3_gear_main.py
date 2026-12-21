@@ -503,8 +503,29 @@ def doors_body(out, U):
                         for r, q in [(0., 0.)] + [(.22, q) for q in np.linspace(0, 2*np.pi, 9)[:-1]]])
             pnl = clean(pnl - union([turn(ga, (0, yh, zh), (1., 0, 0), sgn*a) for a in np.arange(0., 101., 1.)]))
         panels[k] = clean(pnl + pins)
+        if k in DOOR_RELIEF:
+            rl = DOOR_RELIEF[k]
+            panels[k] = relief_door_inner(panels[k], rl["box"], rl["depth"], (0., yh, zh), hinge[k]["axis"], rl["angle"])[0]
         cutters.append(md.Manifold.cylinder(xb+.8-xp+2*FIT, .40+FIT, .40+FIT, 48).rotate((0, 90, 0)).translate((xp-FIT, yh, zh)))
     return panels, hinge, union(cutters)
+
+
+# N4-A1 1b-1: inner-face relief of the BR inboard door (BL is the mirror), box in the fold-witness frame (door hanging
+# at its gear-down angle), depth along the inner-face normal there (+y); the outer skin is untouched.
+DOOR_RELIEF = {}    # e.g. dict(inboard=dict(box=((109.3, 5.2), (111.2, 6.1)), depth=.10, angle=-95.))
+
+
+def relief_door_inner(door, box_xz, depth, hinge_point, hinge_axis, angle, normal=(0., 1., 0.), wall=.45):
+    """Remove a `depth` layer from the door's inner face inside the x-z box, evaluated with the door turned to `angle`
+    about its hinge (the frame the witness was measured in); the result is returned in the door's own (closed) frame."""
+    from c3_gear_pose import about
+    (x0, z0), (x1, z1) = box_xz
+    hang = about(door, hinge_point, hinge_axis, angle)
+    n = np.asarray(normal, float)
+    layer = hang - hang.translate(tuple(-depth*n))
+    # wall: keep the relief only where >= `wall` of door material remains under its floor along -n
+    pocket = layer ^ box((x0, -20., z0), (x1, 20., z1)) ^ hang.translate(tuple((depth+wall)*n))
+    return clean(door - about(pocket, hinge_point, hinge_axis, -angle)), about(pocket, hinge_point, hinge_axis, -angle)
 
 
 def run_doors(out, U):
@@ -2981,3 +3002,626 @@ def a6_body(root, name, base, pose):
 
 if __name__ == "__main__" and sys.argv[1] == "n3-pocket-body":
     a6_body(Path(sys.argv[2]), sys.argv[3], sys.argv[4], Path(sys.argv[5]))
+
+
+# =====================================================================================================================
+# N4 (lead ruling N4 R): BR/BL free pitch pivot plus one leg-integral take-off stop; no clicks, no detent.
+# The published run10 leg (trunnion, post, fold detent) is kept above cut_z; below it a bridge carries two cheeks and an
+# integral pin at the pitch axis O (aircraft x, z; y along the axle line).  The beam (level box + the three published
+# rotor journals, extended aft to x 108.25 for the stop pad) hangs on the pin by an upward-opening C-journal.  One rod,
+# leg-integral, parallel to the beam top at the take-off angle, carries the pad that meets the beam's aft end.
+# Profiles are (u, w) = (x - Ox, z - Oz); +phi = front axle down (CCW in (u, w)); parts are y-extrusions.
+# =====================================================================================================================
+N4_V = dict(a=dict(O=(102.40, 4.60), pin_r=.60, bore_r=.75, ring_r=1.36, mouth=1.00, to_deg=13.5,
+                   y_ring=(6.19, 7.79), y_box=(6.19, 8.29), y_in=(5.59, 6.04), y_out=(7.94, 8.39), notch=.95,
+                   cheek_r=1.05, cheek_floor=-.09, pin_floor_in=-.30, bridge_z=(6.30, 7.30), post_x0=99.35, cut_z=6.30,
+                   box_x=(94.85, 108.25), box_z=(2.95, 3.95),
+                   rod=dict(u0=1.70, root=.50, gap=.35, t=.60, pad=(5.50, 5.95)), y_rod=(7.84, 8.39)))
+N4_V["b"] = dict(N4_V["a"], O=(102.30, 4.10))   # R-8 fallback 1 (single extra variant)
+# variant a, run 2: deposited bore fit (sector relief), mouth 0.98 (deposited mouth <= 1.013), pin R0.605 (deposited >= 1.152)
+N4_V["a2"] = dict(N4_V["a"], bore_rel=str(R/"n4/R/bore-rel-a.json"), mouth=.98, pin_r=.605, pin_grow=.005)
+# R-8 fallback 1 on the a2 fit (pivot X102.30 Z4.10; no other change)
+N4_V["b2"] = dict(N4_V["a2"], O=(102.30, 4.10))
+# N4-A1 fallback 1b (one try): a2 + a leg-integral rear-down travel limit (plain contact face hanging from the bridge
+# front over the beam top; the beam's front end rises onto it when the truck turns rear-down), gap set so the
+# worst-direction deposited play meets it at -3.0 deg.
+N4_V["a1"] = dict(N4_V["a2"], limit=dict(u=(-3.05, -2.45), y=(6.40, 7.60), gap=.3599))   # gap: _t/a1prep.py (worst dir = 3.00 deg)
+# N4-A3 (one try): the rear-down limit moves to the take-off stop rod as a C around the beam's aft end; short pad deleted.
+# The as-built beam ends at x 108.25 (aft-bottom corner lever u 5.85, radius 6.08 < the ruled 6.5), so the beam box is
+# extended aft to x 109.00 (corner lever u 6.60) - deviation, the smallest change that meets lever >= 6.5.  C (leg, y = the
+# rod's outboard band clipped to the beam edge 7.84-8.29): top bar from the rod over the tail, back behind the tail sweep
+# (corner radius 6.80 + play + 0.15), lower finger under the corner; finger gap from _t/a3seat.py (shallowest seat 2.0 deg).
+N4_V["a3"] = dict(N4_V["a2"], box_x=(94.85, 109.00),
+                  cfin=dict(gap=.524, t=.55, u_front=6.10, back=(7.30, 7.85), top=(1.45, 2.00), u_top0=5.40, y=(7.84, 8.29)))
+
+
+def n4_slab(poly, y0, y1, O):
+    return slab(poly, -y1, -y0, (O[0], 0., O[1]), N3_E)
+
+
+def n4_beam2d(p, mouth=None, lip_cut=False, bore=None):
+    Ox, Oz = p["O"]
+    box_ = sh.box(p["box_x"][0]-Ox, p["box_z"][0]-Oz, p["box_x"][1]-Ox, p["box_z"][1]-Oz)
+    wj = 1.925-Oz
+    jr = [disc(1.35, (x-Ox, wj)).difference(disc(.75, (x-Ox, wj))).difference(sh.box(x-Ox-.5, wj-2, x-Ox+.5, wj)) for x, _, _ in stations("B")[0]]
+    m = union_poly([box_, disc(p["ring_r"])] + jr)
+    m = m.difference(disc(p["bore_r"] if bore is None else bore))
+    if p.get("bore_rel") and bore is None:
+        # R-1 bore fit: sector-only relief from the deposited transects (5-deg radii; the rest of the bore unchanged)
+        rel = read(Path(p["bore_rel"]))
+        th = np.deg2rad(np.arange(0., 360., 1.))
+        ex = np.interp(np.arange(0., 360., 1.), rel["theta_deg"]+[360.], rel["extra_mm"]+rel["extra_mm"][:1])
+        r_ = p["bore_r"]+ex+p.get("pin_grow", 0.)*(ex > 0)
+        m = m.difference(sh.Polygon(np.c_[r_*np.cos(th), r_*np.sin(th)]).buffer(0))
+    mo = p["mouth"] if mouth is None else mouth
+    m = m.difference(sh.box(-mo/2, 0., mo/2, 3.))
+    if lip_cut:   # control: one jaw lip cut away down to the bore centre line
+        m = m.difference(sh.box(0., 0., 3., 3.).intersection(disc(p["ring_r"]+.01)))
+    return m.buffer(0)
+
+
+def n4_leg2d(p):
+    """Leg-side profiles: cheek (outboard), cheek (inboard, floored), bridge, pin, rod, rod root."""
+    Ox, Oz = p["O"]
+    zb0, zb1 = p["bridge_z"]
+    cr = p["cheek_r"]
+    col = sh.box(-cr, 0., cr, zb1-Oz)
+    cheek = union_poly([disc(cr), col]).intersection(sh.box(-9, p["cheek_floor"], 9, 9))
+    bridge = sh.box(p["post_x0"]-Ox, zb0-Oz, cr, zb1-Oz)
+    r = p["rod"]
+    wt = p["box_z"][1]-Oz
+    g = wt+r["gap"]
+    rod = sh.Polygon([(r["u0"], g), (r["pad"][0], g), (r["pad"][0], wt), (r["pad"][1], wt), (r["pad"][1], g+r["t"]), (r["u0"], g+r["t"])])
+    root = sh.box(r["root"], g, r["u0"]+.10, g+r["t"])
+    rot = lambda q: sa.rotate(q, p["to_deg"], origin=(0, 0))
+    rod, root = rot(rod), rot(root)
+    pad = rot(sh.LineString([(r["pad"][0], wt), (p["box_x"][1]-Ox, wt)]))
+    if p.get("cfin"):   # N4-A3 C: top bar + back + lower finger (level beam frame; leg-fixed)
+        c, wb = p["cfin"], p["box_z"][0]-Oz
+        wf = wb-c["gap"]
+        cfin = union_poly([sh.box(c["u_top0"], c["top"][0], c["back"][1], c["top"][1]),
+                           sh.box(c["back"][0], wf-c["t"], c["back"][1], c["top"][1]),
+                           sh.box(c["u_front"], wf-c["t"], c["back"][1], wf)])
+        return dict(cheek=cheek, cheek_in=cheek, bridge=bridge, pin=disc(p["pin_r"]),
+                    pin_in=disc(p["pin_r"]).intersection(sh.box(-9, p["pin_floor_in"], 9, 9)), rod=rod, root=root, pad=pad, cfin=cfin)
+    return dict(cheek=cheek, cheek_in=cheek, bridge=bridge, pin=disc(p["pin_r"]),
+                pin_in=disc(p["pin_r"]).intersection(sh.box(-9, p["pin_floor_in"], 9, 9)), rod=rod, root=root, pad=pad)
+
+
+def n4_br_parts(p, leg_src=None, controls=()):
+    """3D beam and leg, aircraft frame, beam level (phi 0)."""
+    O = p["O"]
+    beam2 = n4_beam2d(p, lip_cut="lip" in controls, bore=.30 if "neck" in controls else None)
+    beam = n4_slab(beam2, *p["y_box"], O)
+    ys = p["y_ring"][1], p["y_box"][1]+.10
+    wt = p["box_z"][1]-O[1]
+    notch = union_poly([disc(p["notch"]), disc(p["ring_r"]+.09).intersection(sh.box(-9, wt, 9, 9))])
+    beam = beam - n4_slab(notch, ys[0], ys[1], O)       # outboard of the ring: pin clearance + no ring under the cheek
+    L = n4_leg2d(p)
+    yi, yo = p["y_in"], p["y_out"]
+    parts = [n4_slab(L["bridge"], yi[0], yo[1], O),
+             n4_slab(union_poly([L["cheek"], L["root"]]), *yo, O),
+             n4_slab(L["pin"], yi[1], yo[1], O),
+             n4_slab(L["rod"], *p["y_rod"], O)]
+    if "shoulder" not in controls:     # control: inboard shoulder (cheek) cut away
+        parts += [n4_slab(L["cheek_in"], *yi, O), n4_slab(L["pin_in"], *yi, O)]
+    if p.get("cfin") and "nofinger" not in controls:
+        cf = L["cfin"]
+        if "fingerlevel" in controls:   # control: finger raised to the level beam (gap 0 -> seat at level)
+            c, wb = p["cfin"], p["box_z"][0]-O[1]
+            cf = cf.difference(sh.box(c["u_front"]-.01, wb-c["gap"]-c["t"]-.01, c["back"][0], wb)).union(sh.box(c["u_front"], wb-c["t"], c["back"][1], wb))
+        if "copenclosed" in controls:   # control: C opening closed (front wall at the finger front, finger to top bar)
+            c = p["cfin"]
+            cf = cf.union(sh.box(c["u_front"], p["box_z"][0]-O[1]-c["gap"]-c["t"], c["u_front"]+.55, c["top"][1]))
+        parts.append(n4_slab(cf, *p["cfin"]["y"], O))
+    if "shortpad" in controls:          # control: A1 short pad restored
+        lm = N4_V["a1"]["limit"]
+        parts.append(n4_slab(sh.box(lm["u"][0], wt+lm["gap"], lm["u"][1], p["bridge_z"][0]-O[1]+.10), *lm["y"], O))
+    if p.get("limit") and "nolimit" not in controls:
+        # N4-A1 1b-2: rear-down limit pad, from the bridge underside down to beam top + gap (plain contact face)
+        lm = p["limit"]
+        u0, u1 = lm["u"]
+        top = p["bridge_z"][0]-O[1]+.10
+        parts.append(n4_slab(sh.box(u0, wt+lm["gap"], u1, top), *lm["y"], O))
+    old = array_mesh(leg_src or N3_LEG_SRC)
+    cut = old - box((92., 1., -2.), (110., 10., p["cut_z"]))
+    leg = clean(union([cut] + parts))
+    return dict(beam=clean(beam), leg=leg, beam2=beam2, leg2=L)
+
+
+def n4_rotors():
+    return n3_rotors()
+
+
+def n4_pitch(m, p, phi, d=(0., 0.)):
+    from c3_gear_pose import about
+    O = np.array([p["O"][0], 7.2377, p["O"][1]])
+    return about(m, O, (0., -1., 0.), phi).translate((d[0], 0., d[1]))
+
+
+def fold_step(moving, fixed, pivot, axis, angle, step=.02, search=.6):
+    """c3_axles.fold with a chosen chord step: no point moves more than `step` between samples; the lower bound
+    subtracts half the chord (Lipschitz: the gap changes no faster than the point travel)."""
+    radius = np.linalg.norm(np.cross(arr(moving)[0]-pivot, axis), axis=1).max()
+    steps = int(np.ceil(radius*abs(np.deg2rad(angle))/step))
+    delta = np.deg2rad(angle)/steps
+    turns = Rotation.from_rotvec(np.arange(steps+1)[:, None]*delta*axis).as_matrix()
+    base = moving.translate(-pivot)
+    gaps = np.array([base.transform(np.c_[t, pivot]).min_gap(fixed, search) for t in turns])
+    i = int(np.argmin(gaps))
+    return dict(sample_mm=float(gaps[i]), lower_mm=float(gaps[i]-2*radius*np.sin(abs(delta)/4)), witness_deg=float(i*angle/steps),
+                samples=steps+1, radius=float(radius), chord_mm=float(radius*abs(delta)))
+
+
+_N4_CACHE = {}
+
+
+def n4_stock(side, pose_dir, doors="down"):
+    """R-G1 fixed set: frozen P1 hull (Fuselage-1..4 in the gear ROI), the side's bracket and wing rotors down, its body
+    doors (pose `doors`) and the stand (zero peg offset; peg play is added as a Lipschitz term).  BL side is y-mirrored
+    onto the BR side so the BR moving set sweeps against it."""
+    key = (side, str(pose_dir), doors)
+    if key in _N4_CACHE:
+        return _N4_CACHE[key]
+    from c3_gear_pose import RUNS, mirror, stand_at
+    roi = box((80, -13, -1), (122, 13, 24))
+    hull = union([array_mesh(pose_dir/"air"/f"Fuselage-{k}.npz") ^ roi for k in (1, 2, 3, 4)])
+    h = "R" if side == "BR" else "L"
+    body = union([hull, array_mesh(pose_dir/f"down/B{h}-bracket.npz"), array_mesh(pose_dir/f"down/W{h}1.npz"), array_mesh(pose_dir/f"down/W{h}2.npz")])
+    di = array_mesh(pose_dir/doors/f"B{h}-door-inboard.npz")
+    do = array_mesh(pose_dir/doors/f"B{h}-door-outboard.npz")
+    st = stand_at(R, RUNS["stand"]) ^ box((80, -13, -10), (122, 13, 24))
+    if side == "BL":
+        body, di, do, st = mirror(body), mirror(di), mirror(do), mirror(st)
+    # "gate": everything except the open outboard door, which the unchanged (published) BR2/BR3 rotor stations reach
+    # in the published fold as well (pre-existing, reported separately with its calibration)
+    _N4_CACHE[key] = dict(body=body, door_in=di, door_out=do, doors=union([di, do]), stand=st, all=union([body, di, do, st]),
+                          gate=union([body, di, st]))
+    return _N4_CACHE[key]
+
+
+def _n4_hub():
+    _, P, A, _ = stations("B")
+    return (slab(sh.Point(0, 0).buffer(1.15, 64), -4.05, -.95, P, frame(A))
+            + slab(sh.Point(0, 0).buffer(1.50, 64), -2.65, -.95, P, frame(A)))
+
+
+def _n4_fold_job(job):
+    """One fold sweep (worker): job = dict(side, pose_dir, parts_dir, variant, what ('leg' | 'truck'), phi, d, sense, leg_npz)."""
+    _, P, A, _ = stations("B")
+    stock = n4_stock(job["side"], Path(job["pose_dir"]), job.get("doors", "down"))
+    p = N4_V[job["variant"]]
+    if job["what"] == "leg":
+        mov = array_mesh(job["leg_npz"]) - _n4_hub()
+    else:
+        rot = n4_rotors()
+        beam = array_mesh(Path(job["parts_dir"])/"beam-BR.npz")
+        sel = {"truck": [beam] + list(rot.values()), "beam": [beam], "rotors": list(rot.values())}[job["what"]]
+        if job.get("published_rotors"):
+            from c3_gear_pose import rotors as _rt
+            w_ = _rt(R)
+            sel = [w_[f"BR{i}"].translate(x) for i, x in zip((1, 2, 3), stations("B")[0])]
+        mov = union([n4_pitch(m, p, job["phi"], job["d"]) for m in sel]) if not job.get("published_rotors") else union(sel)
+    ag = job.get("against", "all")
+    f = fold_step(mov, stock[ag], P, A, job.get("sense", -90.), step=job.get("step", .02), search=job.get("search", .6))
+    # witness attribution: gaps of the moving set at the witness angle to each obstacle group
+    t = Rotation.from_rotvec(np.deg2rad(f["witness_deg"])*A).as_matrix()
+    mw = mov.translate(-P).transform(np.c_[t, P])
+    f["by_group"] = {k: float(mw.min_gap(stock[k], 3.)) for k in ("body", "door_in", "door_out", "stand")}
+    f["against"] = ag
+    return dict(job, **f)
+
+
+def n4_pool(jobs, workers=9):
+    import concurrent.futures as cf
+    import multiprocessing as mp
+    with cf.ProcessPoolExecutor(workers, mp_context=mp.get_context("spawn")) as ex:
+        return list(ex.map(_n4_fold_job, jobs))
+
+
+def n4_parts_out(out, v, controls=()):
+    p = N4_V[v]
+    out.mkdir(parents=True, exist_ok=True)
+    (out/"parts").mkdir(exist_ok=True)
+    P = n4_br_parts(p, controls=controls)
+    O = [p["O"][0], 7.2377, p["O"][1]]
+    rows = dict(variant=v, params=p, pitch_axis=dict(point=O, direction=[0., 1., 0.]),
+                fold_axis=dict(point=[100., 7.2377, 13.0], direction=[0.1571, 0.9817, 0.1080], note="frozen"))
+    for k in ("beam", "leg"):
+        m = P[k]
+        save_mesh(out/"parts"/f"{k}-BR.npz", m)
+        _stl(out/"parts"/f"{k}-BR.stl", m)
+        rows[k] = dict(volume_mm3=m.volume(), bodies=len(m.decompose()), genus=m.genus(), bounds=np.asarray(m.bounding_box()).round(3).tolist())
+        if not controls:
+            rows[k]["reload"] = reload_gate(out, out/"parts"/f"{k}-BR.npz", k)
+    rows["published_leg_volume_mm3"] = array_mesh(N3_LEG_SRC).volume()
+    rot = n4_rotors()
+    mv = n3_mass(P["beam"], rot)
+    rows["moving_cad"] = mv
+    log(out, "N4 BR %s parts: beam %.2f mm3 %d body, leg %.2f mm3 %d body (published leg %.2f); moving CAD %s" % (
+        v, rows["beam"]["volume_mm3"], rows["beam"]["bodies"], rows["leg"]["volume_mm3"], rows["leg"]["bodies"], rows["published_leg_volume_mm3"],
+        {k: (np.round(x, 4).tolist() if isinstance(x, (list, tuple, np.ndarray)) else x) for k, x in mv.items()}))
+    write(out/"parts.json", jsafe(rows))
+    return P, rows
+
+
+def n4_rg1(out, v, pose_dir, pitch=np.arange(-2., 2.0001, .5), play=.15, peg=.246):
+    """R-G1 fold gate, every sweep 0 -> -90 at <= 0.020 chord per step + Lipschitz (half chord):
+    - leg (published trunnion hub excluded as in fold_BR_first) vs frozen P1 + bracket + WR rotors + both body doors (down) + stand;
+    - truck (beam + BR1-3) at every pitch of the 0.5-deg grid over [-2, +2] vs P1 + bracket + WR + inboard door + stand;
+      bounds: pitch half-step 0.25 deg x truck radius about O; play |d| <= 0.15 as a rigid shift (else 16 directions +
+      the residual 2 play sin 5.625 deg);
+    - beam alone (the only N4 truck change) at pitch -2/0/+2 vs the open outboard door (pitch half-step 1 deg x beam radius);
+    - stand with peg play: leg and truck (-2/0/+2) vs the stand alone >= 0.15 + 0.246 (0.174 per axis);
+    - the unchanged rotors vs the open outboard door: reported with the published-rotor calibration (pre-existing).
+    BR and BL (mirrored stock).  Controls: N3 v3 leg (head enters Fuselage-1), beam held at the stop."""
+    t0 = time.time()
+    p = N4_V[v]
+    pd = out/"parts"
+    rot = n4_rotors()
+    beam = array_mesh(pd/"beam-BR.npz")
+    O = np.array([p["O"][0], 7.2377, p["O"][1]])
+    truck = union([beam] + list(rot.values()))
+    rt = float(np.linalg.norm((arr(truck)[0]-O)[:, [0, 2]], axis=1).max())
+    rb = float(np.linalg.norm((arr(beam)[0]-O)[:, [0, 2]], axis=1).max())
+    lip_pitch, lip_beam = rt*np.deg2rad(.25), rb*np.deg2rad(1.)
+    base = dict(pose_dir=str(pose_dir), parts_dir=str(pd), variant=v)
+    jobs = []
+    for side in ("BR", "BL"):
+        jobs.append(dict(base, side=side, what="leg", leg_npz=str(pd/"leg-BR.npz"), tag="leg"))
+        for ph in pitch:
+            jobs.append(dict(base, side=side, what="truck", phi=float(ph), d=(0., 0.), against="gate", tag="truck %.1f" % ph))
+        for ph in (-2., 0., 2.):
+            jobs.append(dict(base, side=side, what="beam", phi=ph, d=(0., 0.), against="door_out", tag="beam-door_out %.1f" % ph))
+            jobs.append(dict(base, side=side, what="truck", phi=ph, d=(0., 0.), against="stand", search=1., tag="truck-stand %.1f" % ph))
+        jobs.append(dict(base, side=side, what="leg", leg_npz=str(pd/"leg-BR.npz"), against="stand", search=1., tag="leg-stand"))
+    jobs.append(dict(base, side="BR", what="rotors", phi=0., d=(0., 0.), against="door_out", tag="PRE n4 rotors-door_out"))
+    jobs.append(dict(base, side="BR", what="rotors", phi=0., d=(0., 0.), against="door_out", published_rotors=True, tag="PRE published rotors-door_out"))
+    jobs.append(dict(base, side="BR", what="leg", leg_npz=str(R/"n3/step2-br/v3/parts/leg-BR.npz"), tag="CONTROL N3 v3 leg"))
+    jobs.append(dict(base, side="BR", what="truck", phi=float(p["to_deg"]), d=(0., 0.), against="gate", tag="CONTROL beam held at the stop"))
+    res = n4_pool(jobs)
+    log(out, "R-G1 pass 1: %d sweeps in %.0f s" % (len(jobs), time.time()-t0))
+    for r in res:
+        log(out, "  %s %s vs %s: lower %.3f sample %.3f at %.1f deg (chord %.4f) groups %s" % (
+            r["side"], r["tag"], r["against"], r["lower_mm"], r["sample_mm"], r["witness_deg"], r["chord_mm"], {k: round(x, 3) for k, x in r["by_group"].items()}))
+    G = lambda side, tag: [r for r in res if r["side"] == side and r["tag"].startswith(tag)]
+    pdir = play if isinstance(play, dict) else {float(a): play for a in np.arange(0., 360., 22.5)}
+    play = max(pdir.values())       # N4-A1 datum: per-direction deposited play (sector max); scalar = its max
+    need = [r for r in res if r["tag"].startswith("truck ") and r["lower_mm"]-lip_pitch-play < .15]
+    jobs2 = []
+    for r in need:
+        for a in np.arange(0., 360., 22.5):
+            pa = pdir[min(pdir, key=lambda k: abs((k-a+180.) % 360.-180.))]
+            d = (pa*np.cos(np.deg2rad(a)), pa*np.sin(np.deg2rad(a)))
+            jobs2.append(dict(base, side=r["side"], what="truck", phi=r["phi"], d=d, against="gate", tag="truck %.1f play %.1f" % (r["phi"], a)))
+    res2 = n4_pool(jobs2) if jobs2 else []
+    lip_dir = 2*play*np.sin(np.deg2rad(22.5/4))
+    rows = {}
+    for side in ("BR", "BL"):
+        leg = G(side, "leg")[0]
+        b = []
+        for r in G(side, "truck "):
+            dd = [x for x in res2 if x["side"] == side and x["phi"] == r["phi"]]
+            if dd:
+                w = min(dd, key=lambda x: x["lower_mm"])
+                b.append((w["lower_mm"]-lip_pitch-lip_dir, w))
+            else:
+                b.append((r["lower_mm"]-lip_pitch-play, r))
+        tb = min(b, key=lambda t: t[0])
+        bo = min(G(side, "beam-door_out"), key=lambda r: r["lower_mm"])
+        stn = min(G(side, "truck-stand")+G(side, "leg-stand"), key=lambda r: r["lower_mm"])
+        rows[side] = dict(leg=leg, truck_bound=tb[0], truck_witness=tb[1], beam_door_out_bound=bo["lower_mm"]-lip_beam-play, beam_door_out=bo,
+                          stand_bound=stn["lower_mm"]-peg-lip_pitch-play, stand=stn)
+    pre_n4, pre_pub = G("BR", "PRE n4")[0], G("BR", "PRE published")[0]
+    c1, c2 = G("BR", "CONTROL N3 v3 leg")[0], G("BR", "CONTROL beam held")[0]
+    gate = min(min(rows[s]["leg"]["lower_mm"], rows[s]["truck_bound"], rows[s]["beam_door_out_bound"]) for s in rows)
+    stand_gate = min(rows[s]["stand_bound"] for s in rows)
+    ok = gate >= .15 and stand_gate >= .15
+    c1f, c2f = c1["lower_mm"] < .15, c2["lower_mm"] < .15
+    line = ("GATE R-G1 fold 0..-90 (chord <= 0.020 + Lipschitz; pitch -2..+2 grid 0.5 (+%.3f); play %.2f): BR leg %.3f at %.1f, truck %.3f, beam vs open outboard door %.3f;"
+            " BL leg %.3f at %.1f, truck %.3f, beam vs outboard door %.3f; stand with peg play %.3f -> min %.3f (>= 0.15) %s"
+            " | NEGATIVE CONTROL N3 v3 leg: lower %.3f %s | NEGATIVE CONTROL beam held at the stop %.1f deg: lower %.3f %s"
+            " | PRE-EXISTING unchanged BR2/BR3 rotors vs the open outboard door: N4 %.3f at %.1f, published %.3f at %.1f [%.0f s]" % (
+                lip_pitch, play, rows["BR"]["leg"]["lower_mm"], rows["BR"]["leg"]["witness_deg"], rows["BR"]["truck_bound"], rows["BR"]["beam_door_out_bound"],
+                rows["BL"]["leg"]["lower_mm"], rows["BL"]["leg"]["witness_deg"], rows["BL"]["truck_bound"], rows["BL"]["beam_door_out_bound"], stand_gate,
+                min(gate, stand_gate), "PASS" if ok else "FAIL", c1["lower_mm"], "OK" if c1f else "FAILED", p["to_deg"], c2["lower_mm"], "OK" if c2f else "FAILED",
+                pre_n4["lower_mm"], pre_n4["witness_deg"], pre_pub["lower_mm"], pre_pub["witness_deg"], time.time()-t0))
+    log(out, line)
+    write(out/"R-G1.json", jsafe(dict(rows=rows, pass1=res, play_sweeps=res2, lip_pitch=lip_pitch, lip_beam=lip_beam, lip_dir=lip_dir, peg=peg, gate_mm=gate,
+                                      stand_gate_mm=stand_gate, pass_=bool(ok), pre_existing=dict(n4_rotors=pre_n4, published_rotors=pre_pub),
+                                      controls=dict(v3_leg=c1, held_at_stop=c2, fail=[bool(c1f), bool(c2f)]), line=line)))
+    return ok and c1f and c2f, rows
+
+
+def n4_fold_pose(m, deg=-90.):
+    _, P, A, _ = stations("B")
+    t = Rotation.from_rotvec(np.deg2rad(deg)*np.asarray(A, float)).as_matrix()
+    return m.translate(-np.asarray(P, float)).transform(np.c_[t, np.asarray(P, float)])
+
+
+def n4_stow_stock(pose_dir):
+    """R-G2 fixed set at full stow: P1 hull (ROI) + BR bracket + WR1/WR2 stowed (bay walls: contact allowed) and the
+    BR doors closed (stowed pose; contact not allowed)."""
+    key = ("stow", str(pose_dir))
+    if key in _N4_CACHE:
+        return _N4_CACHE[key]
+    roi = box((80, -13, -1), (122, 13, 24))
+    hull = union([array_mesh(pose_dir/"air"/f"Fuselage-{k}.npz") ^ roi for k in (1, 2, 3, 4)])
+    p1 = union([hull, array_mesh(pose_dir/"stowed/BR-bracket.npz"), array_mesh(pose_dir/"stowed/WR1.npz"), array_mesh(pose_dir/"stowed/WR2.npz")])
+    dr = union([array_mesh(pose_dir/"stowed"/f"BR-door-{k}.npz") for k in ("inboard", "outboard")])
+    _N4_CACHE[key] = dict(p1=p1, doors=dr)
+    return _N4_CACHE[key]
+
+
+def n4_torque_axis(p, phi, folded=True):
+    """Unit pitch axis (+phi = front axle down) and its point, in the aircraft frame, at full stow or down."""
+    O = np.array([p["O"][0], 7.2377, p["O"][1]])
+    ax = np.array([0., -1., 0.])
+    if folded:
+        _, P, A, _ = stations("B")
+        t = Rotation.from_rotvec(np.deg2rad(-90.)*np.asarray(A, float)).as_matrix()
+        O, ax = t@(O-np.asarray(P, float))+np.asarray(P, float), t@ax
+    return O, ax
+
+
+def n4_rg2(out, v, pose_dir, beam=None, step=.1, lim=40., play=.15, tag=""):
+    """R-G2 released stow.  At full stow (leg folded -90 about the frozen trunnion) the beam (+ BR1-3) is released about
+    its pin: scan the pitch from the finger-held level (0) in both senses in `step` increments (chord <= rt*step) until
+    the first contact that cannot be excluded (gap - half chord <= 0) with P1 bay walls / bracket / WR rotors or the
+    own leg (stop rod, column) -> contact angles; a closed-door gap below 0.15 + play before that is a door contact (FAIL).
+    Gravity (aircraft level) selects the released angle: follow the torque from 0 to a contact or an equilibrium.
+    Then the unfold path (+90 back to down) at the released angle: P1 overlap-free after leaving the resting contact,
+    >= 0.15 to the inboard door (down) and stand; the beam alone >= 0.15 to the open outboard door."""
+    t0 = time.time()
+    p = N4_V[v]
+    pd = out/"parts"
+    rot = n4_rotors()
+    beam = array_mesh(pd/"beam-BR.npz") if beam is None else beam
+    leg = array_mesh(pd/"leg-BR.npz")
+    S = n4_stow_stock(pose_dir)
+    legF = n4_fold_pose(leg)
+    O = np.array([p["O"][0], 7.2377, p["O"][1]])
+    truck = union([beam] + list(rot.values()))
+    rt = float(np.linalg.norm((arr(truck)[0]-O)[:, [0, 2]], axis=1).max())
+    half = rt*np.deg2rad(step)/2
+    mv = n3_mass(beam, rot)
+    cg = np.array(mv["cg"])
+    leg_doors = float(legF.min_gap(S["doors"], 1.))
+    scans = {}
+    for sg in (1., -1.):
+        rows = []
+        phi = 0.
+        while abs(phi) <= lim+1e-9:
+            m = n4_fold_pose(n4_pitch(truck, p, phi))
+            g = dict(p1=float(m.min_gap(S["p1"], 1.)), leg=float(m.min_gap(legF, 1.)), doors=float(m.min_gap(S["doors"], 1.)))
+            rows.append(dict(phi=phi, **g))
+            if min(g["p1"], g["leg"], g["doors"]) - half <= 0:
+                break
+            phi += sg*step
+        last = rows[-1]
+        by = min(("p1", "leg", "doors"), key=lambda k: last[k])
+        scans["+" if sg > 0 else "-"] = dict(contact_deg=last["phi"], contact_with=by, rows=rows,
+                                             door_min=min(r["doors"] for r in rows)-half, p1_min_before=min([r["p1"] for r in rows[:-1]] or [np.nan])-half)
+    lo, hi = scans["-"]["contact_deg"], scans["+"]["contact_deg"]
+    door_min = min(scans["+"]["door_min"], scans["-"]["door_min"])
+    door_ok = door_min - play >= .15 and scans["+"]["contact_with"] != "doors" and scans["-"]["contact_with"] != "doors"
+    # gravity at full stow: torque about the folded pitch axis, sign along +phi
+    def torque(phi):
+        Os, ax = n4_torque_axis(p, phi)
+        R_ = Rotation.from_rotvec(np.deg2rad(phi)*np.array([0., -1., 0.])).as_matrix()
+        c0 = R_@(cg-O)+O
+        _, P, A, _ = stations("B")
+        tf = Rotation.from_rotvec(np.deg2rad(-90.)*np.asarray(A, float)).as_matrix()
+        c1 = tf@(c0-np.asarray(P, float))+np.asarray(P, float)
+        return float(np.dot(np.cross(c1-Os, [0., 0., -mv["weight_N"]]), ax))
+    tq0 = torque(0.)
+    sgn = "+" if tq0 > 0 else "-"
+    path = [r["phi"] for r in scans[sgn]["rows"]]
+    eq = next((a for a in path if np.sign(torque(a)) != np.sign(tq0)), None)
+    rel = eq if eq is not None else scans[sgn]["contact_deg"]
+    # unfold path at the released angle: fold angle -90 -> 0 (same chord rule as R-G1)
+    _, P, A, _ = stations("B")
+    st = n4_stock("BR", pose_dir)
+    mov = n4_pitch(truck, p, rel)
+    f_gate = fold_step(mov, union([st["door_in"], st["stand"]]), P, A, -90., step=.02)
+    f_out = fold_step(n4_pitch(beam, p, rel), st["door_out"], P, A, -90., step=.02)
+    # P1 profile along the unfold (from stow, -90 -> 0): resting contact must be left monotonically, then >= 0.15
+    radius = np.linalg.norm(np.cross(arr(mov)[0]-P, A), axis=1).max()
+    n = int(np.ceil(radius*np.pi/2/.02))
+    prof = []
+    for k in range(n+1):
+        a = -90.+90.*k/n
+        t = Rotation.from_rotvec(np.deg2rad(a)*np.asarray(A, float)).as_matrix()
+        prof.append((a, float(mov.translate(-np.asarray(P, float)).transform(np.c_[t, np.asarray(P, float)]).min_gap(st["body"], .6))))
+    ch = radius*np.deg2rad(90./n)/2
+    k0 = 0
+    while k0 < len(prof)-1 and prof[k0][1] < .15+ch and prof[k0+1][1] >= prof[k0][1]-1e-6:
+        k0 += 1
+    after = min(g for _, g in prof[k0:])-ch
+    mono = all(prof[i+1][1] >= prof[i][1]-1e-6 for i in range(k0))
+    unfold_ok = mono and after >= .15 and f_gate["lower_mm"] >= .15 and f_out["lower_mm"] >= .15
+    ok = door_ok and leg_doors >= .15 and unfold_ok
+    line = ("GATE R-G2%s released stow: first contact %+.1f deg (%s) / %+.1f deg (%s), 0 P1 overlap between (chord %.3f); closed doors min %.3f - play %.2f"
+            " = %.3f, folded leg vs doors %.3f (>= 0.15); gravity torque at 0 %+.2e N.mm -> released at %+.1f deg (%s); unfold path at it: resting P1 contact left"
+            " monotonically by %.1f deg %s, then P1 >= %.3f, inboard door + stand %.3f, beam vs open outboard door %.3f (>= 0.15) -> %s [%.0f s]" % (
+                tag, hi, scans["+"]["contact_with"], lo, scans["-"]["contact_with"], half, door_min, play, door_min-play, leg_doors, tq0, rel,
+                "equilibrium" if eq is not None else "contact", prof[k0][0], "yes" if mono else "NO", after, f_gate["lower_mm"], f_out["lower_mm"],
+                "PASS" if ok else "FAIL", time.time()-t0))
+    log(out, line)
+    return dict(ok=bool(ok), line=line, scans=scans, released_deg=rel, equilibrium=eq, torque0=tq0, door_min=door_min, leg_doors=leg_doors,
+                unfold=dict(gate=f_gate, beam_door_out=f_out, profile=prof, leave_deg=prof[k0][0], after_mm=after, monotone=mono))
+
+
+def n4_rg3(out, v, pose_dir, beam=None, hi=None, step=.25, play=.15, tag="", tilt=None):
+    """R-G3 down pose: beam + BR1-3 at every pitch 0 .. stop+1 deg (step `step`, chord bound rt*step/2), +-0.15 radial play
+    (rigid shift), against P1 (hull + bracket + WR down) >= 0.15, the body doors (inboard door at its hanging angles
+    -85/-90/-95, outboard at its stop) >= 0.15 and the stand neck at the 9 peg-play offsets (+-0.174) >= 0.15; the leg
+    alone (down) the same (trunnion hub excluded).  `tilt` = (axis, deg[, shift]) places a tilted (and shifted) truck (control)."""
+    from c3_gear_pose import RUNS, stand_at, PLAY, inboard_doors
+    t0 = time.time()
+    p = N4_V[v]
+    pd = out/"parts"
+    rot = n4_rotors()
+    beam = array_mesh(pd/"beam-BR.npz") if beam is None else beam
+    leg = array_mesh(pd/"leg-BR.npz")
+    st = n4_stock("BR", pose_dir)
+    O = np.array([p["O"][0], 7.2377, p["O"][1]])
+    truck = union([beam] + list(rot.values()))
+    rt = float(np.linalg.norm((arr(truck)[0]-O)[:, [0, 2]], axis=1).max())
+    half = rt*np.deg2rad(step)/2
+    hi = p["to_deg"]+1. if hi is None else hi
+    doors = [inboard_doors(R, a)["BR-door-inboard"] for a in (-85., -90., -95.)] + [st["door_out"]]
+    dset = union(doors)
+    offs = [(dx, dy) for dx in (-PLAY, 0., PLAY) for dy in (-PLAY, 0., PLAY)]
+    stands = {o: stand_at(R, RUNS["stand"], *o) ^ box((80, -13, -10), (122, 13, 24)) for o in offs}
+    from c3_gear_pose import about
+    rows = []
+    for phi in np.arange(0., hi+1e-9, step):
+        m = n4_pitch(truck, p, float(phi))
+        if tilt is not None:
+            m = about(m, O, tilt[0], tilt[1])
+            if len(tilt) > 2:
+                m = m.translate(np.asarray(tilt[2], float))
+        g = dict(p1=float(m.min_gap(st["body"], 1.)), doors=float(m.min_gap(dset, 1.)),
+                 stand=min(float(s.min_gap(m, 1.)) for s in stands.values()))
+        rows.append(dict(phi=float(phi), **g))
+    legh = leg - _n4_hub()   # trunnion hub inside the frozen bracket bore excluded (published hub-exclusion definition)
+    legg = dict(p1=float(legh.min_gap(st["body"], 1.)), doors=float(leg.min_gap(dset, 1.)), stand=min(float(s.min_gap(leg, 1.)) for s in stands.values()))
+    w = {k: min(rows, key=lambda r: r[k]) for k in ("p1", "doors", "stand")}
+    b = {k: w[k][k]-half-play for k in w}
+    ok = min(b.values()) >= .15 and min(legg.values()) >= .15
+    line = ("GATE R-G3%s down pose, pitch 0..%.1f deg step %.2f (chord %.3f), play %.2f: truck P1 %.3f at %.2f, doors (inboard hang -85/-90/-95 + outboard stop) %.3f at %.2f,"
+            " stand neck (9 peg offsets +-%.3f) %.3f at %.2f; leg P1 %.3f doors %.3f stand %.3f (>= 0.15) -> %s [%.0f s]" % (
+                tag, hi, step, half, play, b["p1"], w["p1"]["phi"], b["doors"], w["doors"]["phi"], PLAY, b["stand"], w["stand"]["phi"],
+                legg["p1"], legg["doors"], legg["stand"], "PASS" if ok else "FAIL", time.time()-t0))
+    log(out, line)
+    return dict(ok=bool(ok), line=line, rows=rows, bounds=b, leg=legg, half=half)
+
+
+def n4_layers(out, tag="slice"):
+    from coupon_paths import parse_gcode
+    dst = out/tag
+    with zipfile.ZipFile(dst/"sliced.3mf") as z, z.open("Metadata/plate_1.gcode") as stream:
+        layers, _ = parse_gcode(io.TextIOWrapper(stream))
+    return read(dst/"layout.json"), layers
+
+
+def n4_unmap(name, o, X, Y, Z):
+    """Print coordinates -> aircraft (x, y, z): beam print = (x, -z, y) + off, leg print = (x, z, -y) + off."""
+    if name == "beam":
+        return X-o[0], Z-o[2], -(Y-o[1])
+    return X-o[0], -(Z-o[2]), Y-o[1]
+
+
+def n4_dep_mass(out, tag="slice", rho=1.26e-3, rotor_g=(0.02741, 0.02807, 0.02755)):
+    """Deposited moving mass (challenger C01 method): extrusion volume of every non-auxiliary bead of the beam,
+    weighted at its path centroid and layer middle, mapped back to the aircraft frame; rotors at their measured
+    packed masses and CAD centroids (pose-12c / level)."""
+    from c3_gear_pose import centroid
+    lay, layers = n4_layers(out, tag)
+    acc = {k: [0., np.zeros(3)] for k in lay}
+    for L in layers:
+        for q in L.beads:
+            if q.auxiliary or q.volume <= 0:
+                continue
+            c = np.asarray(q.path.centroid.coords[0]) if q.path.length > 0 else np.asarray(q.path.coords[0])
+            name = min(lay, key=lambda n: np.linalg.norm(np.asarray(lay[n]["centre"])-c[:2]))
+            x, y, z = n4_unmap(name, lay[name]["offset"], c[0], c[1], L.z-L.h/2)
+            acc[name][0] += q.volume
+            acc[name][1] += q.volume*np.array([x, y, z])
+    rows = {k: dict(volume_mm3=float(v), mass_g=float(v*rho), cg=(m/v).tolist()) for k, (v, m) in acc.items() if v > 0}
+    rot = n4_rotors()
+    parts = [(rows["beam"]["mass_g"], np.array(rows["beam"]["cg"]))]
+    for (k, m), g in zip(sorted(rot.items()), rotor_g):
+        parts.append((g, np.asarray(centroid(m)[1])))
+    M = sum(a for a, _ in parts)
+    cg = sum(a*c for a, c in parts)/M
+    rows["moving"] = dict(mass_g=float(M), weight_N=float(M*9.81e-3), cg=cg.tolist(), rotor_g=list(rotor_g), rho_g_mm3=rho)
+    return rows
+
+
+def n4_dep_sections(out, p, tag="slice", grow=True):
+    """Deposited layer sections in the pitch frame (u, w) = (x - Ox, z - Oz), keyed by aircraft y (layer middle)."""
+    lay, layers = n4_layers(out, tag)
+    O = p["O"]
+    res = {k: [] for k in lay}
+    for L in layers:
+        bs = [q for q in L.beads if not q.auxiliary and q.path.length > 0]
+        if not bs:
+            continue
+        st = sh.union_all(sh.buffer([q.path for q in bs], [(q.radius+q.error)/np.cos(np.pi/64) if grow else q.radius-q.error for q in bs], quad_segs=16))
+        for name, row in lay.items():
+            c = np.asarray(row["centre"])
+            part = sh.union_all([g for g in sh.get_parts(st) if np.linalg.norm(np.asarray(g.centroid.coords[0])-c) < 14.])
+            if part.is_empty:
+                continue
+            o = row["offset"]
+            zm = L.z-L.h/2-o[2]
+            if name == "beam":      # X = x + o0, Y = -z + o1  -> u = X - o0 - Ox, w = -(Y - o1) - Oz
+                g = sa.affine_transform(part, [1, 0, 0, -1, -o[0]-O[0], o[1]-O[1]])
+                y = zm
+            else:                   # X = x + o0, Y = z + o1
+                g = sa.affine_transform(part, [1, 0, 0, 1, -o[0]-O[0], -o[1]-O[1]])
+                y = -zm
+            res[name].append(dict(y=float(y), h=float(L.h), F=g.buffer(0)))
+    return res
+
+
+def n4_bore(p, Dx, Dn):
+    """Deposited bore fit over the ring band: per 5-deg transect, the running clearance between the max-material bore
+    (beam, grow) and the max-material pin (leg) with the pin centred; the worst-direction play (rigid pin shift until
+    contact, 16 directions, all ring layers at once); the min-material mouth and pin diameter (snap)."""
+    y0, y1 = p["y_ring"]
+    ring = [r["F"] for r in Dx["beam"] if y0-.01 <= r["y"] <= y1+.01]
+    pinx = [r["F"].intersection(disc(p["pin_r"]+.14)) for r in Dx["leg"] if y0-.01 <= r["y"] <= y1+.01]
+    Ub = sh.union_all(ring).intersection(disc(p["ring_r"]+.3))
+    Up = sh.union_all(pinx)
+    tr = []
+    for t in np.arange(0., 360., 5.):
+        ray = sh.LineString([(0, 0), (3*np.cos(np.deg2rad(t)), 3*np.sin(np.deg2rad(t)))])
+        cb = sh.get_coordinates(ray.intersection(Ub))
+        cp = sh.get_coordinates(ray.intersection(Up))
+        if len(cb) and len(cp):
+            tr.append((float(np.hypot(*cb.T).min()-np.hypot(*cp.T).max()), float(t)))
+    run_min = min(tr)
+    # rigid shift of the pin (union of its ring-band layers) vs every ring-band beam layer
+    E = Ub.buffer(-.0015)
+    def ok(d):
+        return not Up.intersects(E) if d is None else not sa.translate(Up, *d).intersects(E)
+    plays = []
+    for t in np.arange(0., 360., 22.5):
+        u = np.array([np.cos(np.deg2rad(t)), np.sin(np.deg2rad(t))])
+        lo, hi = 0., .6
+        for _ in range(14):
+            m = (lo+hi)/2
+            lo, hi = (m, hi) if ok(m*u) else (lo, m)
+        plays.append((lo, float(t)))
+    # min-material snap: mouth (upper half, w > 0.3) chord between the two lip faces, pin min diameter
+    mouths, pins = [], []
+    for r in Dn["beam"]:
+        if y0 <= r["y"] <= y1:
+            c = [g for g in sh.get_parts(r["F"].intersection(sh.box(-1.6, .30, 1.6, 1.7))) if g.area > .01]
+            if len(c) >= 2:
+                c = sorted(c, key=lambda g: g.centroid.x)
+                mouths.append(c[0].distance(c[-1]))
+    for r in Dn["leg"]:
+        if y0 <= r["y"] <= y1:
+            pc = [g for g in sh.get_parts(r["F"].intersection(disc(p["pin_r"]+.12))) if g.area > .05]
+            if pc:
+                pins.append(feret_min(max(pc, key=lambda g: g.area)))
+    return dict(running_min=run_min, transects=tr, play_worst=max(plays), plays=plays, start_ok=ok(None),
+                mouth_max=max(mouths) if mouths else None, pin_min=min(pins) if pins else None, n_ring=len(ring), n_pin=len(pinx))
+
+
+def n4_ratio(p, cg, phi, beta, play, mu=.20, r=.572):
+    d = p["O"][0]-cg[0]
+    h = p["O"][1]-cg[2]
+    a = np.deg2rad(phi-beta)
+    return ((d-play)*np.cos(a)-h*np.sin(a))/(mu*r)
+
+
+if __name__ == "__main__" and sys.argv[1] == "n4-r":
+    _out, _v = Path(sys.argv[2]), sys.argv[3]
+    _P, _rows = n4_parts_out(_out, _v)
+    if "parts" not in sys.argv[4:]:
+        n4_rg1(_out, _v, R/"pose-12c")
