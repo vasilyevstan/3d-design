@@ -601,54 +601,54 @@
    "src": "photo-side dlo_L (closed with the belt); photo-front dlo_R",
    "cp": [
     [
-     41.514,
-     -24.492,
-     30.783
+     41.906,
+     -24.271,
+     30.606
     ],
     [
-     39.274,
-     -22.77,
-     33.027
+     39.122,
+     -22.106,
+     33.738
     ],
     [
-     33.478,
-     -18.608,
-     40.426
+     33.101,
+     -19.853,
+     39.446
     ],
     [
-     24.922,
-     -18.052,
-     43.211
+     27.399,
+     -17.521,
+     43.172
     ],
     [
-     11.406,
-     -16.794,
-     42.794
+     11.949,
+     -15.382,
+     42.792
     ],
     [
-     -0.867,
-     -17.182,
-     42.604
+     -1.598,
+     -17.267,
+     42.536
     ],
     [
-     -11.917,
-     -19.206,
-     41.871
+     -11.855,
+     -19.228,
+     41.857
     ],
     [
-     -20.888,
-     -21.138,
-     35.155
+     -20.751,
+     -21.085,
+     35.251
     ],
     [
-     -26.428,
-     -23.033,
-     31.259
+     -26.215,
+     -22.957,
+     31.429
     ],
     [
-     -29.482,
-     -24.808,
-     28.523
+     -29.309,
+     -24.731,
+     28.686
     ]
    ],
    "checks": [
@@ -668,6 +668,27 @@
       960.5
      ],
      "note": "A-pillar foot hidden by the mirror"
+    },
+    {
+     "cam": "photo-rear-left",
+     "line": "c_outer_L",
+     "side": "L",
+     "t": [
+      0.0,
+      0.32
+     ],
+     "note": "d8X (R41 C-B T4): quarter-light chrome outer edge"
+    },
+    {
+     "cam": "photo-rear-right",
+     "line": "c_outer_R",
+     "side": "R",
+     "t": [
+      0.0,
+      0.32
+     ],
+     "info": true,
+     "note": "grey car: translation-only frame; absolute row info"
     }
    ],
    "points": [
@@ -4553,6 +4574,331 @@
      "note": "photo-rear-right: the grey car sits about 1.5 mm higher at the tail (ride height); judged in the lamp frame (R41 C-A), the absolute row is info"
     }
    ]
+  },
+  "ws_header": {
+   "sheet": "S2",
+   "type": "edge",
+   "src": "d8X (R41 C-B T1): windscreen top edge; photo-front ws_header, near (R) half mirrored, centre to the A-pillar top",
+   "cp": [
+    [
+     -13.55,
+     0.0,
+     42.841
+    ],
+    [
+     -13.6,
+     -3.578,
+     42.822
+    ],
+    [
+     -13.75,
+     -7.591,
+     42.811
+    ],
+    [
+     -14.0,
+     -11.948,
+     42.843
+    ],
+    [
+     -14.23,
+     -16.72,
+     41.891
+    ]
+   ],
+   "points": [],
+   "checks": [
+    {
+     "cam": "photo-front",
+     "line": "ws_header",
+     "side": "R"
+    },
+    {
+     "cam": "photo-front",
+     "line": "ws_header_far",
+     "side": "L",
+     "note": "far half (A-pillar side away from the camera): 0.67 mm with the header centre held on the design crown (x -13.55); moving it to x -16 fits (0.55) only by lifting it 1.2 mm above the roof. Shown only (lead to rule)",
+     "info": true
+    },
+    {
+     "cam": "silver-front-left",
+     "line": "ws_header",
+     "side": "L",
+     "trace": [
+      0.0,
+      0.451
+     ],
+     "info": true,
+     "note": "silver car (earlier generation; camera fitted on the lower body) reads the header about 3 mm lower than photo-front: shown only"
+    },
+    {
+     "cam": "silver-front-left",
+     "line": "ws_header",
+     "side": "R",
+     "trace": [
+      0.451,
+      1.0
+     ],
+     "info": true,
+     "note": "silver car (earlier generation; camera fitted on the lower body) reads the header about 3 mm lower than photo-front: shown only"
+    }
+   ],
+   "fixed": {
+    "x": "the centre ray of photo-front meets the design crown at x -13.55, z 42.86 (a front view does not see depth)"
+   }
+  },
+  "rs_header": {
+   "sheet": "S2",
+   "type": "edge",
+   "src": "d8X (R41 C-B T2): rear-screen top edge; photo-rear-left rs_header (master car), centre to the near corner",
+   "cp": [
+    [
+     29.2,
+     0.0,
+     43.1
+    ],
+    [
+     29.097,
+     -1.259,
+     43.031
+    ],
+    [
+     28.985,
+     -6.506,
+     42.752
+    ],
+    [
+     28.947,
+     -11.349,
+     42.561
+    ],
+    [
+     28.929,
+     -15.689,
+     42.262
+    ]
+   ],
+   "points": [],
+   "checks": [
+    {
+     "cam": "photo-rear-left",
+     "line": "rs_header",
+     "side": "L"
+    },
+    {
+     "cam": "photo-rear-left",
+     "line": "rs_header_far",
+     "side": "R",
+     "info": true,
+     "note": "far half (mirrored): 2.3 mm (photo-rear-left) and 2.8 mm (white-3) off a curve that fits both near halves; registration or occlusion of the far roof side, shown only (lead to rule)"
+    },
+    {
+     "cam": "white-3",
+     "line": "rs_header",
+     "side": "L"
+    },
+    {
+     "cam": "white-3",
+     "line": "rs_header_far",
+     "side": "R",
+     "info": true,
+     "note": "far half (mirrored): 2.3 mm (photo-rear-left) and 2.8 mm (white-3) off a curve that fits both near halves; registration or occlusion of the far roof side, shown only (lead to rule)"
+    },
+    {
+     "cam": "photo-rear-right",
+     "line": "rs_header_R",
+     "side": "R",
+     "info": true,
+     "note": "grey car, about 1.5 mm higher at the rear (ride height): judged in the translation-only frame (C-B ruling section 1); the absolute row is info"
+    }
+   ],
+   "lock": [
+    0
+   ],
+   "centre_note": "centre on crown_glass at x 29.2 (z 43.351), the C-B ruling B5 target"
+  },
+  "c_inner": {
+   "sheet": "S2",
+   "type": "edge",
+   "src": "d8X (R41 C-B T3): C-pillar inner edge = rear-screen side edge; photo-rear-left c_inner_L, white-3 c_inner_L",
+   "cp": [
+    [
+     27.892,
+     -13.928,
+     42.217
+    ],
+    [
+     29.53,
+     -14.263,
+     41.654
+    ],
+    [
+     32.488,
+     -15.262,
+     40.382
+    ],
+    [
+     36.379,
+     -16.735,
+     38.441
+    ],
+    [
+     40.103,
+     -18.14,
+     36.61
+    ],
+    [
+     43.879,
+     -19.537,
+     34.786
+    ],
+    [
+     46.834,
+     -20.608,
+     33.381
+    ],
+    [
+     48.631,
+     -21.249,
+     32.539
+    ]
+   ],
+   "points": [],
+   "checks": [
+    {
+     "cam": "photo-rear-left",
+     "line": "c_inner_L",
+     "side": "L",
+     "w": 2.0,
+     "note": "master car: weighted 2 against white-3 (the two views disagree by about 0.5 mm)"
+    },
+    {
+     "cam": "white-3",
+     "line": "c_inner_L",
+     "side": "L",
+     "info": true,
+     "note": "white car: 0.83 mm with the master car weighted (0.36); unweighted the two trade 0.55 / 0.46. The master car governs (R41 ruling); shown only"
+    },
+    {
+     "cam": "photo-rear-right",
+     "line": "c_inner_R",
+     "side": "R",
+     "info": true,
+     "note": "grey car: translation-only frame (C-B ruling section 1); absolute row info"
+    }
+   ]
+  },
+  "divider": {
+   "sheet": "S2",
+   "type": "edge",
+   "src": "d8X (R41 C-B T5): quarter-light divider centreline; photo-side qdiv_f / qdiv_r (half-max width 5.0 px = 0.25 mm; door-glass channel line 0.65 mm forward)",
+   "cp": [
+    [
+     24.388,
+     -17.744,
+     42.186
+    ],
+    [
+     27.941,
+     -19.718,
+     38.554
+    ],
+    [
+     31.316,
+     -22.162,
+     34.296
+    ],
+    [
+     34.137,
+     -24.313,
+     30.454
+    ]
+   ],
+   "width_photo_mm": 0.25,
+   "points": [],
+   "checks": [
+    {
+     "cam": "photo-side",
+     "line": "qdiv_f",
+     "side": "L"
+    },
+    {
+     "cam": "photo-side",
+     "line": "qdiv_r",
+     "side": "L"
+    }
+   ],
+   "fixed": {
+    "y": "on the quarter-glass plane y = 0.5611 z + -41.384 (ray hits, rms 0.61); a side view does not see y"
+   }
+  },
+  "b_top": {
+   "sheet": "S2",
+   "type": "edge",
+   "src": "d8X (R41 C-B T6): B-pillar top outline (front-glass edge, chrome lower edge, rear-glass edge); photo-side b_top",
+   "cp": [
+    [
+     2.95,
+     -18.614,
+     41.611
+    ],
+    [
+     2.956,
+     -18.511,
+     41.892
+    ],
+    [
+     2.902,
+     -18.419,
+     42.069
+    ],
+    [
+     3.029,
+     -18.41,
+     42.049
+    ],
+    [
+     3.69,
+     -18.404,
+     42.063
+    ],
+    [
+     4.584,
+     -18.395,
+     42.08
+    ],
+    [
+     5.213,
+     -18.386,
+     42.107
+    ],
+    [
+     5.373,
+     -18.395,
+     42.069
+    ],
+    [
+     5.332,
+     -18.504,
+     41.873
+    ],
+    [
+     5.339,
+     -18.625,
+     41.587
+    ]
+   ],
+   "fair": {
+    "skip": true
+   },
+   "points": [],
+   "checks": [
+    {
+     "cam": "photo-side",
+     "line": "b_top",
+     "side": "L"
+    }
+   ]
   }
  },
  "palette": {
@@ -4683,6 +5029,75 @@
      0.3
     ]
    }
+  },
+  {
+   "round": "d8X",
+   "tune": [
+    "ws_header",
+    "rs_header",
+    "c_inner",
+    "divider",
+    "b_top",
+    "dlo_top"
+   ],
+   "smooth": 0.02
+  },
+  {
+   "round": "d8X",
+   "tune": [
+    "ws_header",
+    "rs_header"
+   ],
+   "smooth": 0.1
+  },
+  {
+   "round": "d8X",
+   "tune": [
+    "ws_header",
+    "rs_header",
+    "c_inner"
+   ],
+   "smooth": 0.1
+  },
+  {
+   "round": "d8X",
+   "tune": [
+    "rs_header"
+   ],
+   "smooth": 0.1
+  },
+  {
+   "round": "sweep",
+   "tune": [
+    "rs_header"
+   ],
+   "smooth": 0.1
+  },
+  {
+   "round": "d8X",
+   "tune": [
+    "ws_header",
+    "c_inner"
+   ],
+   "smooth": 0.05
+  },
+  {
+   "round": "d8X",
+   "tune": [
+    "c_inner"
+   ],
+   "smooth": 0.05
+  },
+  {
+   "round": "d8X",
+   "note": "R41 C-B design round: traces ws_header (photo-front, silver-front-left info), rs_header (photo-rear-left, white-3, grey info), c_inner (photo-rear-left; white-3 and grey info), c_outer as dlo_top checks (photo-rear-left; grey info), qdiv_f/qdiv_r and b_top (photo-side). New curves ws_header, rs_header, c_inner, divider, b_top seeded by ray casts on ed0c724 and tuned. ws_header depth held where the photo-front centre ray meets the design crown (x -13.55); rs_header centre locked at x 29.2, z 43.10 (0.25 under the crown, the best balance of the two views). Far halves of both headers shown only (2.1-2.4 mm, structural; lead to rule). Divider photographed 0.25 mm wide."
+  },
+  {
+   "round": "d8X",
+   "tune": [
+    "divider"
+   ],
+   "smooth": 0.02
   }
  ]
 }

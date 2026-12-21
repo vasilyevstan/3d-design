@@ -308,6 +308,191 @@
    "straight": true,
    "confidence": "medium",
    "note": "R41 C-A tier trace, near lamp (4x zoom crop of photo-rear-right): smoked middle | red bottom tier (on the light ridge)"
+  },
+  "rs_header_R": {
+   "pts": [
+    [
+     867.5,
+     120
+    ],
+    [
+     865,
+     116.9
+    ],
+    [
+     855,
+     115
+    ],
+    [
+     835,
+     113.8
+    ],
+    [
+     810,
+     112.8
+    ],
+    [
+     785,
+     112.5
+    ],
+    [
+     760,
+     112.8
+    ]
+   ],
+   "closed": false,
+   "confidence": "low",
+   "note": "C-B d8X: rear-screen top edge, near corner (R) only, read at 8x; further left the roof lip and the frit band merge"
+  },
+  "c_inner_R": {
+   "pts": [
+    [
+     867.9,
+     115.3
+    ],
+    [
+     864.7,
+     122.8
+    ],
+    [
+     862.3,
+     130.5
+    ],
+    [
+     860.2,
+     138.3
+    ],
+    [
+     858.7,
+     146.1
+    ],
+    [
+     857.0,
+     153.9
+    ],
+    [
+     855.2,
+     161.7
+    ],
+    [
+     853.9,
+     169.6
+    ],
+    [
+     852.3,
+     177.5
+    ],
+    [
+     850.9,
+     185.3
+    ],
+    [
+     849.5,
+     193.2
+    ],
+    [
+     848.0,
+     201.1
+    ],
+    [
+     846.2,
+     208.9
+    ],
+    [
+     844.8,
+     216.8
+    ],
+    [
+     843.0,
+     224.6
+    ],
+    [
+     841.5,
+     232.4
+    ],
+    [
+     839.9,
+     240.3
+    ],
+    [
+     838.2,
+     248.1
+    ],
+    [
+     836.7,
+     255.9
+    ],
+    [
+     834.8,
+     263.7
+    ],
+    [
+     833.1,
+     271.5
+    ],
+    [
+     831.3,
+     279.3
+    ],
+    [
+     829.4,
+     286.9
+    ],
+    [
+     821.2,
+     295.9
+    ]
+   ],
+   "closed": false,
+   "confidence": "high",
+   "note": "C-B d8X: rear-screen side edge = C-pillar inner edge, near side R; snapped"
+  },
+  "c_outer_R": {
+   "pts": [
+    [
+     922.5,
+     111.2
+    ],
+    [
+     915,
+     120
+    ],
+    [
+     910.5,
+     140
+    ],
+    [
+     908.8,
+     165
+    ],
+    [
+     908.8,
+     190
+    ],
+    [
+     909.5,
+     215
+    ],
+    [
+     910.5,
+     240
+    ],
+    [
+     912.5,
+     265
+    ],
+    [
+     915.8,
+     290
+    ],
+    [
+     918.8,
+     302.5
+    ]
+   ],
+   "closed": false,
+   "confidence": "medium",
+   "note": "C-B d8X: quarter-light chrome outer (body-side) edge, near side R; hand-read at 4x"
   }
  }
 }

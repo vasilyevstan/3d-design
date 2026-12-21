@@ -21,6 +21,7 @@
    "crown_glass@photo-side:outline",
    "crown_glass@photo-side:roof",
    "dlo_top@photo-front:dlo_R",
+   "dlo_top@photo-rear-left:c_outer_L",
    "dlo_top@photo-side:dlo_L",
    "lid_shut@silver-rear-left:lid_shut_near",
    "lid_shut@white-1:lid_shut_near",
@@ -35,12 +36,19 @@
    "tail_upper_y0@photo-side:outline"
   ],
   "S2": [
+   "b_top@photo-side:b_top",
+   "c_inner@photo-rear-left:c_inner_L",
+   "divider@photo-side:qdiv_f",
+   "divider@photo-side:qdiv_r",
+   "rs_header@photo-rear-left:rs_header",
+   "rs_header@white-3:rs_header",
    "rubbing_strip@photo-side:rubbing_strip_L",
    "shut_A@photo-side:shut_door_FL",
    "shut_B@3d:shut_B_belt_L",
    "shut_B@photo-side:shut_door_RL",
    "shut_C@3d:shut_C_belt_L",
-   "shut_C@photo-side:shut_door_RL_rear"
+   "shut_C@photo-side:shut_door_RL_rear",
+   "ws_header@photo-front:ws_header"
   ],
   "S3": [
    "bumper_front_strip@photo-front:bumper_front_strip",
@@ -109,6 +117,7 @@
   "belt@white-3:belt_near": "other trim: black seal band, not the chrome waist strip",
   "belt@white-4:belt_near": "other trim: black seal band, not the chrome waist strip",
   "belt@white-5:belt_near": "weak registration: 3 accepted points (< 6)",
+  "dlo_top@photo-rear-right:c_outer_R": "grey car: translation-only frame; absolute row info",
   "lid_shut@white-5:lid_shut_near": "weak registration: 3 accepted points (< 6)",
   "bonnet_front@white-4:bonnet_front_edge": "info",
   "bumper_front_top@silver-front-left:bumper_front_top": "layout only: S3 is judged on the owner photos (ruling 2)",
@@ -138,6 +147,13 @@
   "tail_split@silver-rear-left:tail_split_near": "silver car (amber generation): shown, not built on the master car",
   "tail_reverse_split@silver-rear-left:tail_reverse_split_near": "silver car (amber generation): shown, not built on the master car",
   "tail_inboard_top@photo-rear-right:tail_inboard_top_R": "photo-rear-right: the grey car sits about 1.5 mm higher at the tail (ride height); judged in the lamp frame (R41 C-A), the absolute row is info",
-  "tail_inboard_bot@photo-rear-right:tail_inboard_bot_R": "photo-rear-right: the grey car sits about 1.5 mm higher at the tail (ride height); judged in the lamp frame (R41 C-A), the absolute row is info"
+  "tail_inboard_bot@photo-rear-right:tail_inboard_bot_R": "photo-rear-right: the grey car sits about 1.5 mm higher at the tail (ride height); judged in the lamp frame (R41 C-A), the absolute row is info",
+  "ws_header@photo-front:ws_header_far": "far half (A-pillar side away from the camera): 0.67 mm with the header centre held on the design crown (x -13.55); moving it to x -16 fits (0.55) only by lifting it 1.2 mm above the roof. Shown only (lead to rule)",
+  "ws_header@silver-front-left:ws_header": "silver car (earlier generation; camera fitted on the lower body) reads the header about 3 mm lower than photo-front: shown only",
+  "rs_header@photo-rear-left:rs_header_far": "far half (mirrored): 2.3 mm (photo-rear-left) and 2.8 mm (white-3) off a curve that fits both near halves; registration or occlusion of the far roof side, shown only (lead to rule)",
+  "rs_header@white-3:rs_header_far": "far half (mirrored): 2.3 mm (photo-rear-left) and 2.8 mm (white-3) off a curve that fits both near halves; registration or occlusion of the far roof side, shown only (lead to rule)",
+  "rs_header@photo-rear-right:rs_header_R": "grey car, about 1.5 mm higher at the rear (ride height): judged in the translation-only frame (C-B ruling section 1); the absolute row is info",
+  "c_inner@white-3:c_inner_L": "white car: 0.83 mm with the master car weighted (0.36); unweighted the two trade 0.55 / 0.46. The master car governs (R41 ruling); shown only",
+  "c_inner@photo-rear-right:c_inner_R": "grey car: translation-only frame (C-B ruling section 1); absolute row info"
  }
 }

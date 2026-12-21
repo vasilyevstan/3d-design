@@ -347,3 +347,29 @@ of the matching section, with the candidate and the evidence.
   to read like the photographs; judge them by hue, saturation and value on the owner's views. Even at roughness 0.8
   and specular 0, flat lenses seen at a grazing angle still mirror the studio sky and go pale; face-on cells are the
   real colour check, and grazing rows are logged as open rather than chased with more finish tries.
+
+## Round 20: C-B, the glasshouse (Antares REVIEW.md Step 67)
+- **A curve traced in one view has no depth.** Tuning moved the windscreen and rear-screen headers along the camera
+  ray and bent them into hooks. Pin each single-view curve to a known surface (the crown, the glass plane) or a fixed
+  coordinate before tuning.
+- **A judged and a shown-only check must not share a roster key.** The near and far halves of a trace on one line made
+  the roster report the judged row as lost. Split them into separate traced lines.
+- **Rebuilding a part can delete a cue the old part had.** The new chrome bead dropped the lower rail along the belt,
+  about 57 mm of bright line on the owner's side view, and every chrome gate still passed because they measured only
+  the new upper bead. Before rebuilding a part, list the cues it carries in the photographs and give each a presence
+  count (here: rail columns ≥ 310 of 326).
+- **Sum-of-crossings gates hide new defects.** The total fell while the new chrome had 273 self-crossings, because
+  hundreds of old embedding hits went away. Count crossings per part and per region, and require zero self-crossings
+  in a replaced part.
+- **Check what a gate tests, not what it is named.** The B-pillar gate checked the object name, so repainting the post
+  body colour still passed. Check the material actually rendered.
+- **A flood-fill extractor can fail on a correct model.** Three pixels at the A-pillar foot switched from chrome to
+  the (excluded) wiper and the window fill leaked, so a view scored 4.4 mm instead of 1.8. Prove it with the
+  three-pixel restore and report both values; never fix the geometry to suit the extractor.
+- **A gate set on the old part's size may be unreachable.** "440 of 550 divider pixels" was counted on a 1.34 mm bar;
+  the 0.30 mm bar is only about 180 px wide. State visibility as a share of the same part with its occluder hidden.
+- **When two reference cars disagree, the owner's car governs.** The white car's C-pillar band is about 1 mm narrower,
+  so a no-regression row on the white car fought the owner's band. Say which car governs each feature before the
+  build, so a trade-off is not decided after the result is known.
+- **Look at 4× crops of every join before shipping.** The A-pillar top and the C-pillar foot passed every number but
+  showed a hook, specks and a knob that the owner would see.
