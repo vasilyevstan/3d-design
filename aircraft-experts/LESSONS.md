@@ -245,6 +245,21 @@ model, the candidate and the evidence.
   defects (wing-gear horn, door depth, panel-line depth, socket supports). The conductor checks the gate list against the ruling.
 - **Gates exit nonzero and face wrong-reason controls.** C29 G-FIN passed an all-white or wrong-tool stripe, and G-COST exited 0 on an
   over-cap archive. Add those controls and count tool changes from `first_extruder`.
+- **A fold sweep includes everything in the path, both hands.** That means every door at its open stop, the brackets, the hull and the
+  neighbouring gear. The A380 N3 body-gear fold gate left out the outboard doors, and N4 validation found rotors 2 and 3 cutting the
+  open door (up to 0.29 mm³) in a published kit. Keep the doors in every future mechanism sweep, and include the current part as the
+  negative control.
+- **Measure printed play per direction before ruling a clearance band.** In the A380 N4 bogie pivot, the deposited pin play into the
+  bay mouth was 0.294 mm, against the 0.16–0.20 mm assumed. That alone ruled out every seat angle (A3). Rule the band from the measured
+  pose and play.
+- **A tolerance added after a failed try needs an attacker.** The A380 N4 cockpit seam allowance (0.030 mm) appeared after the second
+  failure. It passed a 0.020 mm strip and a 0.014 mm slot cut through a post. The fix: 0.010 mm, measuring the exposed run itself, with
+  the counterexamples kept as controls.
+- **Check a relief's wall to every face, not only the skin.** The A380 N4 door relief kept 0.466 mm to the outer skin but only 0.194 mm
+  to the stop-lug face behind it (0.45 mm required).
+- **A size claim covers only what was measured.** The A380 N4 lead's "main gear exact" covered tyres, wheelbase and track, but not the
+  strut station (1.68 mm off) or the strut section. Validate proportions as one table: every row with model, manufacturer value, delta
+  and verdict.
 ## Rendering
 - Blender Workbench shadows paint streaks that look like surface defects. Render with `show_shadows=False` and prove the cause with a probe
   before changing geometry (747 c20).
@@ -374,3 +389,11 @@ model, the candidate and the evidence.
 - **Pair "before" with the last published release and "after" with the shipped bytes.** The A380 N3 pairs first used an intermediate
   candidate as "before", which hid the wing change; others framed the wrong part. View every pair before publishing it, and caption
   what the image actually shows.
+- **Check visibility at the owner's camera before calling a likeness fix done.** The A380 N4 nose-gear change moved 894 pixels at the
+  published camera, against 38,832 for the cockpit. Report a change that small as partial, and name what would be visible.
+- **Take a fallback only after the ruled fix is tried against the changed neighbours.** In A380 N4 the builder twice reached for the
+  fallback after testing against unchanged parts (the bogie door relief, the nose door). Both times the conductor's challenge produced
+  the real measurement.
+- **A restriction on one gear unit changes the others' operating rules.** Once the A380 body gear had to stay DOWN or STOWED, the
+  wing gear could fold only with the body gear stowed (the wrong-order control: 0.000 mm at −23.7°). Check the fold-order controls
+  before writing new operating steps.
