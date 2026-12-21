@@ -149,6 +149,11 @@ model, the candidate and the evidence.
 - **Engraved lines: print a coupon first, then gate both packed wings.** The A380 N3 lines (0.40 × 0.35 mm) passed on a single right
   wing but closed to 0.207 mm on the packed left wing at the hinge. A mirror or single-wing trial cannot qualify the other wing.
   Gate the lines in the packed plate G-code, mapping each wing into one stencil frame (left: X+112, 168−Y, Z).
+- **A one-piece upright body costs colour changes, not fin strength.** The upright 747 fin has no thin neck; the C26 holes came from a
+  separate fin printed on its leading edge. C29's one-piece plate 1 measured 15:57 / 236.65 g / 460 changes, against 10:51 / 147 g /
+  248 for the C28 halves, because every fin layer carries three colours. Slice the real plate first, before any other work.
+- **Prove a slicer setting took effect.** In a height range, Bambu ignored min bead width (byte-identical G-code) and the 0.65 mm
+  socket support blockers. Compare the G-code bytes or measure the roads after every settings fix.
 ## Gates
 - **Gate overhangs against the bed, not only against the part.** The 747 C27 proof v1 passed the per-unit gates. The repaired
   support-aware gate then found bed-side overhangs under the key and shoulder, so v1 was superseded before the owner printed it.
@@ -233,6 +238,13 @@ model, the candidate and the evidence.
 - **Each gate exemption needs a narrow predicate and an attacking control.** The A380 N3 branch-window and prime-tower exemptions
   first let real defects through (C02, C07). Allow only the exact case, for example a stationary prime of length ≤ 1e-9 and volume
   ≤ 0.001, and add controls that fail just outside it.
+- **Run a new gate on the last published plate before trusting it.** The 747 C29 fin connectivity gate (≥ 0.03 overlap) failed every
+  colour layer, and it failed the published C28 fin too: AMS colour regions abut. Use full bead width + 0.005 and a road-narrowing
+  control. Measure socket contact from the local rim edge, not the rim average, which spread 1.04 mm on a tilted mouth.
+- **Every ruled gate runs before the build report.** C29 run33 arrived with six ruled gates missing; once run, four found real
+  defects (wing-gear horn, door depth, panel-line depth, socket supports). The conductor checks the gate list against the ruling.
+- **Gates exit nonzero and face wrong-reason controls.** C29 G-FIN passed an all-white or wrong-tool stripe, and G-COST exited 0 on an
+  over-cap archive. Add those controls and count tool changes from `first_extruder`.
 ## Rendering
 - Blender Workbench shadows paint streaks that look like surface defects. Render with `show_shadows=False` and prove the cause with a probe
   before changing geometry (747 c20).

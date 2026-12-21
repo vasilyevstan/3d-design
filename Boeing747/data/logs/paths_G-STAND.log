@@ -1,0 +1,28 @@
+P1 G-code SHA-256 a8fd45fa6a4db849426bd2c8b26722d75d0098c3e514e1849e281709cf8bcc05
+  P1 Fuselage: 25.44 g, CG air (99.154, -0.005, 17.316), raft lift 0.620
+P2 G-code SHA-256 96903afe187baa2a437050f31fd236d9e9155106e776bac7504a3440edfc1222
+  P2 Wing_R: 2.69 g, CG air (97.100, +39.871, 14.189), raft lift 0.000
+  P2 Wing_L: 2.68 g, CG air (97.087, -39.877, 14.192), raft lift 0.000
+  P2 Engine_R_Out: 0.51 g, CG air (100.155, +60.286, 10.341), raft lift 0.000
+  P2 Engine_R_In: 0.48 g, CG air (75.319, +34.251, 7.780), raft lift 0.000
+  P2 Engine_L_Out: 0.51 g, CG air (100.160, -60.286, 10.342), raft lift 0.000
+  P2 Engine_L_In: 0.48 g, CG air (75.319, -34.243, 7.779), raft lift 0.000
+P3 G-code SHA-256 44b7b0eec8fa41876b67f4e7aed480f03dae7076d16370956de5236bf35c20c9
+  P3 Stand: 13.07 g, CG air (116.607, +0.001, -49.348), raft lift 0.000
+P4 G-code SHA-256 4c1b3a959cf931b35f400a837eee5c4750ee724c4863332ad427d93ee90ca435
+  P4 Gear_R_Wing: 0.09 g, CG air (90.063, +15.609, 2.950), raft lift 0.000
+  P4 Gear_L_Wing: 0.09 g, CG air (90.062, -15.609, 2.955), raft lift 0.000
+  P4 Gear_R_Body: 0.08 g, CG air (98.751, +5.486, 1.700), raft lift 0.000
+  P4 Gear_L_Body: 0.08 g, CG air (98.752, -5.485, 1.701), raft lift 0.000
+  P4 Gear_Nose: 0.06 g, CG air (21.934, +0.025, 4.372), raft lift 0.000
+G-STAND PASS: aircraft 33.21 g deposited, CG air (97.975, +0.008, 16.139); pivot [100.861, 0.0, 5.4] axis [0.2588, 0.0, -0.9659]: CG offset -0.008 mm (<= 0.50); stand 13.07 g (<= 18)
+NEGATIVE CONTROL OK: G-STAND run33 pivot X97.45 -> CG offset +3.287 mm
+NEGATIVE CONTROL OK: G-STAND pivot +1.00 X -> CG offset -0.974 mm
+NEGATIVE CONTROL OK: G-STAND pivot -1.00 X -> CG offset +0.958 mm
+G-STAND PASS; controls 3/3 fail as required
+/Volumes/BigMac_Ext/copilot_tmp/boeing747_c29/wt/Boeing747/scripts/gstand_k5.py:43: RuntimeWarning: divide by zero encountered in matmul
+  A = (P - o) @ Ro
+/Volumes/BigMac_Ext/copilot_tmp/boeing747_c29/wt/Boeing747/scripts/gstand_k5.py:43: RuntimeWarning: overflow encountered in matmul
+  A = (P - o) @ Ro
+/Volumes/BigMac_Ext/copilot_tmp/boeing747_c29/wt/Boeing747/scripts/gstand_k5.py:43: RuntimeWarning: invalid value encountered in matmul
+  A = (P - o) @ Ro

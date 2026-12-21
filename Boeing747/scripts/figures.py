@@ -165,6 +165,7 @@ if (views/"before-owner.png").exists():
 
 # ---- C27 gate S01 (R5 5f): model keel at X 125-190 on the p028 side registration, +-0.6 of the R5 keel targets ----
 import glob
+import os
 import numpy as np
 
 S01_KEEL={125:6.3,130:6.8,135:7.55,140:8.5,145:9.4,150:10.6,160:12.9,170:15.2,180:17.6,185:18.75,190:19.95}
@@ -216,7 +217,10 @@ def s01(stl_dir):
 
 out=Path(sys.argv[1])
 tris,keel,dev=s01(out/"stl")
-_,_,dev0=s01(SHAPE/"origin_main/Boeing747/stl")
+# C29: the C27 shape folder is gone; the control is the same pre-C27 origin/main body (git 0134ba8^ = 626d075, Fuselage STLs
+# extracted unchanged), path overridable with C29_S01_CTL.
+_s01c=Path(os.environ.get("C29_S01_CTL","/Volumes/BigMac_Ext/copilot_tmp/boeing747_c29/ref_s01/stl"))
+_,_,dev0=s01(_s01c if _s01c.exists() else SHAPE/"origin_main/Boeing747/stl")
 ok=len(dev)==len(S01_KEEL) and max(map(abs,dev.values()))<=.6
 ctl=max(abs(v) for x,v in dev0.items() if 150<=x<=190)
 print(f"S01 keel X 125-190 vs R5 targets: max |dev| {max(map(abs,dev.values())):.3f} (<=0.60) {dev}")

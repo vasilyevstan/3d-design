@@ -1,0 +1,50 @@
+P1 G-code SHA-256 a8fd45fa6a4db849426bd2c8b26722d75d0098c3e514e1849e281709cf8bcc05
+frame: aircraft z = bed z +4.6801 (part bottom 0.620 on the bed, STL zmin 5.3001); x,y = R^T(bed - offset)
+  envelope Wing_L: mouth s -2.000, floor s +2.550 (mouth+depth +2.550) from the joint centre
+  envelope Wing_R: mouth s -2.000, floor s +2.550 (mouth+depth +2.550) from the joint centre
+  envelope Gear_Nose: mouth s -1.484, floor s +1.495 (mouth+depth +1.346) from the joint centre
+  envelope Gear_L_Wing: mouth s -0.839, floor s +0.886 (mouth+depth +0.772) from the joint centre
+  envelope Gear_L_Body: mouth s -1.498, floor s +1.495 (mouth+depth +1.332) from the joint centre
+  envelope Gear_R_Wing: mouth s -0.839, floor s +0.886 (mouth+depth +0.772) from the joint centre
+  envelope Gear_R_Body: mouth s -1.498, floor s +1.495 (mouth+depth +1.332) from the joint centre
+  envelope Stand: mouth s -3.404, floor s +3.500 (mouth+depth +3.596) from the joint centre
+G-SOCKET contact FAIL: support contact inside the swept insertion envelopes (mouth -0.60 .. depth, +0.005/side): Wing_L 0.0000 mm2 (approach 0.50-0.60 excluded 0.0000; inside the mouth 0.0000); Wing_R 0.0000 mm2 (approach 0.50-0.60 excluded 0.0000; inside the mouth 0.0000); Gear_Nose 5.8894 mm2 (approach 0.50-0.60 excluded 3.4868; inside the mouth 0.0000) at x,z [(23.27, 7.04), (23.31, 7.04), (23.11, 7.04)]; Gear_L_Wing 0.0000 mm2 (approach 0.50-0.60 excluded 0.0000; inside the mouth 0.0000); Gear_L_Body 4.1772 mm2 (approach 0.50-0.60 excluded 3.3568; inside the mouth 0.0000) at x,z [(99.19, 5.48), (97.31, 5.48), (97.39, 5.48)]; Gear_R_Wing 0.0000 mm2 (approach 0.50-0.60 excluded 0.0000; inside the mouth 0.0000); Gear_R_Body 4.8817 mm2 (approach 0.50-0.60 excluded 3.5774; inside the mouth 0.0000) at x,z [(99.91, 5.48), (99.08, 5.48), (99.08, 5.48)]; Stand 19.2847 mm2 (approach 0.50-0.60 excluded 15.9322; inside the mouth 1.4386) at x,z [(100.17, 4.78), (99.75, 4.78), (99.33, 4.78)] [bridge direction / landing / overlap clauses: deviation D-GM4]
+NEGATIVE CONTROL OK: G-SOCKET injected 2.0 x 0.42 support cap in the gear socket (Gear_L_Body) -> contact 5.0372 mm2
+NEGATIVE CONTROL OK: G-SOCKET injected 2.0 x 0.42 support cap in the wing socket (Wing_L) -> contact 0.8600 mm2
+NEGATIVE CONTROL OK: G-SOCKET injected 2.0 x 0.42 support cap in the stand socket (Stand) -> contact 20.1154 mm2
+stand mouth rim t [16.059, 17.097, 16.613, 16.613]
+G-SOCKET stand seat FAIL: stand stop at q 6.904 (rays 6.904, 6.904, 6.904, 6.904, 6.904) vs 7.0+-0.05
+NEGATIVE CONTROL OK: G-SOCKET stand seat shrunk 0.10 -> q 6.804
+G-SOCKET FAIL G-SOCKET contact,G-SOCKET stand seat; controls 4/4 fail as required
+  K4a key envelope Wing_L: 84/92 sections, in-bore union 8.500 x 1.800 (opening 8.94 x 2.32), area 15.300 mm2
+  K4a key envelope Wing_R: 84/92 sections, in-bore union 8.500 x 1.800 (opening 8.94 x 2.32), area 15.300 mm2
+  K4a key envelope Gear_Nose: 57/57 sections, in-bore union 3.160 x 2.180 (opening 2.50 x 2.36), area 6.867 mm2
+  K4a key envelope Gear_L_Wing: 29/33 sections, in-bore union 3.160 x 2.440 (opening 2.50 x 2.36), area 7.710 mm2
+  K4a key envelope Gear_L_Body: 29/57 sections, in-bore union 3.160 x 2.440 (opening 2.50 x 2.36), area 7.710 mm2
+  K4a key envelope Gear_R_Wing: 29/33 sections, in-bore union 3.160 x 2.440 (opening 2.50 x 2.36), area 7.710 mm2
+  K4a key envelope Gear_R_Body: 29/57 sections, in-bore union 3.160 x 2.440 (opening 2.50 x 2.36), area 7.710 mm2
+  K4a key envelope Stand: 139/139 sections, in-bore union 3.200 x 2.400 (opening 3.60 x 2.80), area 7.680 mm2
+G-SOCKET L1 in-bore (local-skin datum) PASS: 8 bores, support beyond the local skin at the nearest opening edge inside the key-STL envelope +0.005/side: Wing_L 0.0000 mm2; Wing_R 0.0000 mm2; Gear_Nose 0.0000 mm2; Gear_L_Wing 0.0000 mm2; Gear_L_Body 0.0000 mm2; Gear_R_Wing 0.0000 mm2; Gear_R_Body 0.0000 mm2; Stand 0.0000 mm2
+G-SOCKET K4a contact FAIL: support (all Support* ;TYPE) inside the actual key-STL swept envelope +0.005/side, mouth -0.60 .. floor, <=0.005 mm2 and 0 inside the bore: Wing_L 0.0000 mm2 (inside the bore 0.0000); Wing_R 0.0000 mm2 (inside the bore 0.0000); Gear_Nose 5.9074 mm2 (inside the bore 0.0000) at x,z [(20.27, 7.04), (20.15, 7.04), (20.15, 7.04)]; Gear_L_Wing 0.0000 mm2 (inside the bore 0.0000); Gear_L_Body 10.1373 mm2 (inside the bore 0.0000) at x,z [(100.53, 5.48), (100.53, 5.48), (100.38, 5.48)]; Gear_R_Wing 0.0000 mm2 (inside the bore 0.0000); Gear_R_Body 10.6113 mm2 (inside the bore 0.0000) at x,z [(100.53, 5.48), (100.25, 5.48), (100.31, 5.48)]; Stand 13.8906 mm2 (inside the bore 0.0792) at x,z [(100.17, 4.78), (99.75, 4.78), (99.33, 4.78)]
+NEGATIVE CONTROL OK: G-SOCKET K4a injected 2.0 x 0.42 support cap in the gear socket (Gear_L_Body) -> contact 10.1373 mm2
+NEGATIVE CONTROL OK: G-SOCKET K4a injected 2.0 x 0.42 support cap in the wing socket (Wing_L) -> contact 0.8400 mm2
+NEGATIVE CONTROL OK: G-SOCKET K4a injected 2.0 x 0.42 support cap in the stand socket (Stand) -> contact 14.7020 mm2
+NEGATIVE CONTROL OK: G-SOCKET L1 in-bore cap mid-span s +0.075 (Wing_L; local skin -2.000, key tip +2.150) -> in-bore 0.8400 mm2
+NEGATIVE CONTROL OK: G-SOCKET L1 in-bore cap 0.05 beyond the local skin s -1.890 (Wing_L; local skin -2.000, key tip +2.150) -> in-bore 0.8400 mm2
+NEGATIVE CONTROL OK: G-SOCKET L1 in-bore cap mid-span s +0.075 (Wing_R; local skin -2.000, key tip +2.150) -> in-bore 0.8400 mm2
+NEGATIVE CONTROL OK: G-SOCKET L1 in-bore cap 0.05 beyond the local skin s -1.890 (Wing_R; local skin -2.000, key tip +2.150) -> in-bore 0.8400 mm2
+NEGATIVE CONTROL OK: G-SOCKET L1 in-bore cap mid-span s -0.009 (Gear_Nose; local skin -1.335, key tip +1.316) -> in-bore 0.8400 mm2
+NEGATIVE CONTROL OK: G-SOCKET L1 in-bore cap 0.05 beyond the local skin s -1.225 (Gear_Nose; local skin -1.335, key tip +1.316) -> in-bore 0.8400 mm2
+NEGATIVE CONTROL OK: G-SOCKET L1 in-bore cap mid-span s -0.082 (Gear_L_Wing; local skin -0.726, key tip +0.561) -> in-bore 0.8400 mm2
+NEGATIVE CONTROL OK: G-SOCKET L1 in-bore cap 0.05 beyond the local skin s -0.616 (Gear_L_Wing; local skin -0.726, key tip +0.561) -> in-bore 0.8400 mm2
+NEGATIVE CONTROL OK: G-SOCKET L1 in-bore cap mid-span s -0.716 (Gear_L_Body; local skin -1.335, key tip -0.098) -> in-bore 0.8400 mm2
+NEGATIVE CONTROL OK: G-SOCKET L1 in-bore cap 0.05 beyond the local skin s -1.225 (Gear_L_Body; local skin -1.335, key tip -0.098) -> in-bore 0.8400 mm2
+NEGATIVE CONTROL OK: G-SOCKET L1 in-bore cap mid-span s -0.082 (Gear_R_Wing; local skin -0.726, key tip +0.561) -> in-bore 0.8400 mm2
+NEGATIVE CONTROL OK: G-SOCKET L1 in-bore cap 0.05 beyond the local skin s -0.616 (Gear_R_Wing; local skin -0.726, key tip +0.561) -> in-bore 0.8400 mm2
+NEGATIVE CONTROL OK: G-SOCKET L1 in-bore cap mid-span s -0.716 (Gear_R_Body; local skin -1.335, key tip -0.098) -> in-bore 0.8400 mm2
+NEGATIVE CONTROL OK: G-SOCKET L1 in-bore cap 0.05 beyond the local skin s -1.225 (Gear_R_Body; local skin -1.335, key tip -0.098) -> in-bore 0.8400 mm2
+NEGATIVE CONTROL OK: G-SOCKET L1 in-bore cap mid-span s +0.185 (Stand; local skin -3.125, key tip +3.496) -> in-bore 0.8114 mm2
+NEGATIVE CONTROL OK: G-SOCKET L1 in-bore cap 0.05 beyond the local skin s -3.015 (Stand; local skin -3.125, key tip +3.496) -> in-bore 0.5855 mm2
+NEGATIVE CONTROL OK: G-SOCKET K4a run33 P1 bytes -> contact 43.5478 mm2 summed over the sockets
+REPORT-ONLY: G-SOCKET L1 local-skin in-bore on the run33 P1 bytes -> 0.0000 mm2 (run33's 43.548 is approach-band contact too, so it is not an in-bore control; the K4a run33 control above still fails)
+G-SOCKET(K4a) FAIL G-SOCKET stand seat,G-SOCKET K4a contact; controls 24/24 fail as required

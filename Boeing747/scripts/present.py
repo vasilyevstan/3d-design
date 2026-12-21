@@ -104,6 +104,17 @@ def bounds(cols=None):
     return (lo+hi)/2,hi-lo
 
 
+def fit_clip(c):
+    # FINAL-K K7 / B12 D44: per-camera near = max(0.1, d_min - 5), far = d_max + 5 from the view-space bounds of the rendered
+    # geometry (bounding-box corners of every render-visible mesh), so no intended object is clipped.
+    bpy.context.view_layer.update()
+    Mi=c.matrix_world.inverted()
+    ds=[-(Mi@(ob.matrix_world@Vector(v))).z for ob in bpy.context.scene.objects
+        if ob.type=="MESH" and not ob.hide_render and ob.visible_get() for v in ob.bound_box]
+    c.data.clip_start=max(.1,min(ds)-5)
+    c.data.clip_end=max(ds)+5
+
+
 def shot(name,target,eye,width,aspect=(1200,820),up=None,lens=None):
     # lens: perspective camera at distance `width` (mm lens), else orthographic.
     s.render.resolution_x,s.render.resolution_y=aspect
@@ -116,6 +127,7 @@ def shot(name,target,eye,width,aspect=(1200,820),up=None,lens=None):
         cam.rotation_euler.rotate_axis("Z",math.radians(up))
     camera_data.ortho_scale=width
     s.render.filepath=str(views/(name+".png"))
+    fit_clip(cam)
     bpy.ops.render.render(write_still=True)
 
 
@@ -271,6 +283,7 @@ if "--draft" not in sys.argv:
         floor.hide_render=not ground
         s.render.resolution_x,s.render.resolution_y=aspect
         s.render.filepath=str(views/(name+".png"))
+        fit_clip(photo_cam)
         bpy.ops.render.render(write_still=True)
         s.camera=cam
 
@@ -309,7 +322,9 @@ if "--draft" not in sys.argv:
         stand.hide_render=True
     shot("assembly",(95,0,8),(-1.05,-1.5,.87),260,(1360,960))
     labels=[]
-    for text,group,point in (("1  Fuselage halves on three filament pins","Fuselage_L",(47,-5,18)),
+    one="Fuselage" in offsets
+    for text,group,point in (("1  One-piece fuselage, fin and tailplane" if one else "1  Fuselage halves on three filament pins",
+                              "Fuselage" if one else "Fuselage_L",(47,-5,18)),
                              ("2  Wing panel with flap-track canoe tabs","Wing_L",(90,-39,15)),
                              ("3  Engine and pylon, integral fan face","Engine_L_Out",(98,-60,10)),
                              ("4  Five keyed gear units, CA-glued","Gear_L_Body",(98.75,-5.4,3))):

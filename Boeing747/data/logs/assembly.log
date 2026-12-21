@@ -1,0 +1,31 @@
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:31:22)
+ASSEMBLY FAIL: W1-fit ['Engine_L_Out', 'Engine_R_Out']; S9 controls 1
+G-S2 ground clearances {'fairing': 5.3, 'belly': 6.0, 'inboard': 3.58, 'outboard': 5.88} (fairing 5.25-5.89, belly 5.70-6.40, inboard 3.23-3.88, outboard 5.15-6.03); controls: C25 table +0.50 {'fairing': 5.8, 'belly': 6.5, 'inboard': 4.08, 'outboard': 6.38} fails ['belly', 'inboard', 'outboard']; fairing -0.25 5.05 fails ['fairing']; belly -0.80 5.2 fails ['belly']
+G-GA3 seated in gauge: seat shift {'Gear_Nose': -0.0, 'Gear_L_Wing': -0.0, 'Gear_L_Body': -0.0, 'Gear_R_Wing': -0.0, 'Gear_R_Body': -0.0} (all 5 |shift|<=0.05); gauge frame low z 6.213 (>=1.0); gauge-to-gear (incl. 18 tyres) outside seats min 0.320 at Gear_Nose [20.63, 1.09, 7.38] (>=0.30) [(0.32, 'Gear_Nose'), (0.335, 'Gear_L_Wing'), (0.335, 'Gear_L_Body'), (0.335, 'Gear_R_Wing'), (0.335, 'Gear_R_Body')]; control gauge intruding 0.20: shifts {'Gear_Nose': 0.2, 'Gear_L_Wing': 0.2, 'Gear_L_Body': 0.2, 'Gear_R_Wing': 0.2, 'Gear_R_Body': 0.2} clearance 0.320 -> fails
+NEGATIVE CONTROL OK: G-S2 (C25 table, fairing -0.25, belly -0.80) and G-GA3 (gauge +0.20) controls fail
+S8 mesh {'components': 1, 'non_two_face_edges': 0, 'min_face_area_mm2': 0.007918230472074298, 'zero_area_faces': 0}
+S4 overhang 31.91 deg (control ledge 90.0 deg)
+S3 neck-belly 0.661, hardware 1.079 (Gear_L_Body), socket-pin hole 99.000, socket-door groove 1.293; control untrimmed neck interferes (1s)
+S2 free tilt {'+qx': 2.0, '-qx': 2.0, '+qy': 2.0, '-qy': 2.0} (max 2.0), d10 6.3 (fuselage only 4.8), sweep hardware 1.079, outside socket 0.216, peg tip to roof -0.000; control 2 mm peg tilt {'+qx': 8.2, '-qx': 8.2, '+qy': 8.4, '-qy': 8.4} d10 0.4; off-axis 10 deg at d 12 (overlap, hardware) {'+qx': (False, 0.819), '-qx': (False, 0.819), '+qy': (False, 2.0), '-qy': (False, 2.0)}, control d 2 {'+qx': (True, 0.0), '-qx': (True, 0.0), '+qy': (True, 1.079), '-qy': (True, 1.186)} (3s)
+S9 head-on: stand (full %, core %, width mm) per phase [(1.661, 3.207, 4.5), (1.66, 3.206, 4.5)], analytic leg 4.504 at q_z -8.2; controls Ø10 [(3.077, 5.938, 10.0), (3.049, 5.887, 10.0)], Ø7 untapered [(1.401, 2.704, 5.125), (1.39, 2.684, 5.125)], none [(0.0, 0.0, 0.0), (0.0, 0.0, 0.0)]; informational C21 Ø8.6 [(2.657, 5.128, 8.625), (2.636, 5.089, 8.625)], Ø6 untapered [(1.392, 2.687, 4.875), (1.384, 2.672, 4.875)]
+NEGATIVE CONTROL FAILED: S9 head-on controls do not fail by the margin: Ø10 [(3.077, 5.938, 10.0), (3.049, 5.887, 10.0)], Ø7 [(1.401, 2.704, 5.125), (1.39, 2.684, 5.125)], none [(0.0, 0.0, 0.0), (0.0, 0.0, 0.0)]
+S9 camera-stbd: stand (full %, core %, width mm) per phase [(1.976, 4.384, 5.25), (1.983, 4.402, 5.25)], analytic leg 5.184 at q_z -24.0; controls Ø10 [(3.896, 8.645, 10.125), (3.916, 8.693, 10.125)], Ø7 untapered [(2.196, 4.873, 6.875), (2.203, 4.89, 6.875)], none [(0.0, 0.0, 0.0), (0.0, 0.0, 0.0)]; informational C21 Ø8.6 [(3.336, 7.403, 8.625), (3.326, 7.383, 8.75)], Ø6 untapered [(2.005, 4.449, 6.125), (2.015, 4.473, 6.125)]
+S9 camera-port: stand (full %, core %, width mm) per phase [(1.976, 4.388, 5.25), (1.998, 4.435, 5.25)], analytic leg 5.184 at q_z -24.0; controls Ø10 [(3.919, 8.702, 10.125), (3.908, 8.673, 10.125)], Ø7 untapered [(2.191, 4.865, 6.875), (2.218, 4.922, 6.875)], none [(0.0, 0.0, 0.0), (0.0, 0.0, 0.0)]; informational C21 Ø8.6 [(3.329, 7.393, 8.625), (3.311, 7.349, 8.625)], Ø6 untapered [(2.009, 4.461, 6.125), (2.031, 4.508, 6.125)]
+S9 done (26s)
+G11b control trail: ['tilt d12 0.819', '1.0 inboard 1.127', 'tilt d10 0.819', 'tilt d8 0.819', 'tilt d6 0.000']
+G11a: straight withdrawal 0-15 mm min 1.079 at d 0.0 to Gear_L_Body (>=0.85); G11b: d 15 x 24 bearings x 0/5/10 deg min 1.572 (bearing 15, 10 deg, Gear_R_Body) (>=0.80); controls: G11a body gear 0.5 inboard 0.579 (<0.85), G11b SR-1 tilt at d 6 0.000 (bearing 0, 10 deg, Gear_R_Body) (<0.80)
+G12 head-on: gear-hides-stand 0 px, stand-hides-gear 0 px (=0); control body gear at |y| 4.0 8581 px (>=50)
+NEGATIVE CONTROL OK: G11 and G12 controls fail
+W1-fit Engine_L_Out: 165 flat samples (10.31 mm2), gap min 0.051 max 0.215, <=0.15 95.2%; whole pad top 253 rays min -0.017 -> FAIL
+W1-fit FAIL Engine_L_Out: {'samples': 165, 'min_mm': 0.051, 'max_mm': 0.215, 'share_le_015': 0.952, 'all_samples': 253, 'all_min_mm': -0.017, 'ok': False}
+W1-fit Engine_R_Out: 165 flat samples (10.31 mm2), gap min 0.051 max 0.215, <=0.15 95.2%; whole pad top 253 rays min -0.017 -> FAIL
+W1-fit FAIL Engine_R_Out: {'samples': 165, 'min_mm': 0.051, 'max_mm': 0.215, 'share_le_015': 0.952, 'all_samples': 253, 'all_min_mm': -0.017, 'ok': False}
+NEGATIVE CONTROL OK: W1-fit run30 pads Engine_L_Out -> 85 flat, min 0.059, share 0.929, whole min -0.017
+NEGATIVE CONTROL OK: W1-fit run30 pads Engine_R_Out -> 85 flat, min 0.059, share 0.929, whole min -0.017
+NEGATIVE CONTROL OK: W1-fit engine +0.10 Engine_L_Out -> 165 flat, min -0.049, share 1.0, whole min -0.117
+NEGATIVE CONTROL OK: W1-fit engine +0.10 Engine_R_Out -> 165 flat, min -0.049, share 1.0, whole min -0.117
+NEGATIVE CONTROL OK: W1-fit pad +0.06 Engine_L_Out -> 165 flat, min -0.009, share 0.994, whole min -0.077
+NEGATIVE CONTROL OK: W1-fit pad +0.06 Engine_R_Out -> 165 flat, min -0.009, share 0.994, whole min -0.077
+FIN 149.4 74.7 %
+ASSEMBLY: 12 paths; 12 fit sections; 0 x 0 x 0 mm filament pins; nearest gear/engine/wing to stand 1.079 mm; stand gates S2 S3 S4 S8 G11 G12 pass with controls; S9 candidate pass, S9 controls FAIL; W1-fit FAIL Engine_L_Out,Engine_R_Out
+ASSEMBLY FAIL: S9 head-on controls do not fail by the margin: Ø10 [(3.077, 5.938, 10.0), (3.049, 5.887, 10.0)], Ø7 [(1.401, 2.704, 5.125), (1.39, 2.684, 5.125)], none [(0.0, 0.0, 0.0), (0.0, 0.0, 0.0)]

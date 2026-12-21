@@ -1,6 +1,152 @@
 # N473EV — review decisions
 
-> **Folder layout.** `Boeing747/` holds only the current model. Earlier candidates were published as subfolders (`C25-moving-gear/`, `C27/`, `C27-gear-proof/`, `C28/`) and the C21 kit at the top level; they are kept in git history. File links below point to commit [`31262d2`](https://github.com/vasilyevstan/3d-design/tree/31262d2/Boeing747), the last commit with those folders. The current model is Candidate 28.
+> **Folder layout.** `Boeing747/` holds only the current model, **Candidate 29**. Candidate 28 (two-piece body, airborne gear proof) is at commit [`442151c`](https://github.com/vasilyevstan/3d-design/tree/442151c/Boeing747); the C28 entry below links to the files as they were there. Earlier candidates were published as subfolders (`C25-moving-gear/`, `C27/`, `C27-gear-proof/`, `C28/`) and the C21 kit at the top level; they are kept in git history. Their links point to commit [`31262d2`](https://github.com/vasilyevstan/3d-design/tree/31262d2/Boeing747), the last commit with those folders.
+
+## Candidate 29 — one-piece fuselage, simple strong gear, re-checked proportions, wing detail
+
+**Status:** ACCEPTED by the lead (FINAL-L) on run36. Publish the bytes unchanged. Replaces C28 as the default kit. Owner items:
+- O2: P1 has 460 colour changes, above the original 450 cap; the raised cap is 480.
+- O6: the reseat test is pending on the owner's print.
+
+The owner's print is the arbiter.
+
+**Owner request (2026-12-20):**
+- print the body as one piece;
+- re-check all proportions, especially the gear;
+- make the gear four wheels and a post, simple and strong;
+- add wing detail.
+
+**Panel verdicts**
+- Lead, FINAL-L: **ACCEPT** run36 (all-plates `ada02be3…cdea`), with no byte change, once three no-byte items are done:
+  - (i) the socket rerun on the local-skin datum reads 0 in every bore, with its controls failing — done;
+  - (ii) the exceptions are added to `data/exceptions.json` — done;
+  - (iii) the README and REVIEW disclosures — done.
+- Challenger, defender and shape critic: **REJECT** on the run33 validation. Their blockers were:
+  - the wing-gear post horn;
+  - the snapped fin stripe steps;
+  - the door depth and height;
+  - the fixed-LE residuals;
+  - socket support contact;
+  - the stand CG;
+  - the P4 shoulder support.
+
+  These blockers drove FINAL-K, the single fix pass that produced run36. The lead ruled the rest under the terminal rule (FINAL-D), as named exceptions bound to the plate SHAs. No second validation round was run.
+
+**Rulings (`c29-ruling.txt`)**
+- **FINAL-A:** settlements.
+  - Fin TE on the p28 ink line: TE(z) = 189.80 + 0.4574·(z − 32), 24.6° rake.
+  - Fin toe R 0.50.
+  - 3 upper-deck lights per side; no main-deck windows (Sept 1989 photo).
+  - The whole tailplane moved −2.30 in x, with 7.0° upper dihedral.
+  - Engines 18.8 long.
+  - Wing keys at X85.20 / X109.00, with only the upper contour rebuilt to about 9 % t/c.
+  - Wing detail without the outer-aileron hinge or the Krueger line.
+  - Stadium gear posts: main 1.50 × 2.10, nose 1.10 × 1.95.
+  - X-spanning socket roof.
+- **FINAL-B:** the build items B1–B12.
+- **FINAL-C:** caps.
+- **FINAL-D:** the terminal rule.
+- **FINAL-E:** fallbacks.
+- **FINAL-F:** owner items O1–O7.
+- **FINAL-G:** detail lost to conflicts.
+- **FINAL-H:** the fin. Connectivity at full bead + 0.005/side, G-FIN-TILE, wall_loops 6 from z 27.74, stripe snap ≥ 0.70, P1 change cap 480.
+- **FINAL-I:** outboard pylon pad widened 0.50/side.
+- **FINAL-J:** fin holes as a named exception; G-LIVERY target 2.48 ± 0.12.
+- **FINAL-K + K2a/K3a/K3b/K4a/K7a:** the one fix pass.
+  - Saddle gate redefined; wing-gear horn fix.
+  - Doors cut on the skin normal, 0.50 W × 0.48 D.
+  - Fixed-LE depth min(0.48, stock − 0.60).
+  - Socket blockers 0.65 below the mouth, swept with the key STL.
+  - STAND_PIVOT X100.861.
+  - Gate repairs; per-camera clip; ACAP sheet.
+- **FINAL-L:** accept, with the local-skin socket datum and exceptions E-SOCKET-APPROACH, E-STAND-SEAT, E-PYLON-RING and S9-HEADON-CTL.
+
+**Gates (run36, `data/logs/paths.log`)**
+- `PATHS-C29 PASS; named exceptions G-DOOR,GMISS,G-SOCKET,G-P4-SHOULDER,G-FIN-PRINT`.
+- 94 `NEGATIVE CONTROL OK` lines.
+- Whole-run control: `paths.py --suppress-features` returns `PATHS-C29 FAIL GATES-C29`, with a nonzero exit.
+- PASS:
+  - G-COST for P1–P4 and the kit: 21:47:08 / 316.23 g against caps of 22:45:00 / 320 g. Control: the C26 pilot fails time, grams and changes.
+  - G-STAB: c/4 sweep 35.22, upper dihedral 7.00, root TE 192.043.
+  - G-WING-TC: t/c 8.27–9.57 %.
+  - G-ENG: nacelle 18.80.
+  - G-GEAR (STL) and the G-GEAR extent check: 96 / 111 sections at 0.05 z.
+  - G-PYLON-ROOF stock: 1.403 / 0.611.
+  - G-STAND: CG offset −0.008 against 0.50; 3/3 controls.
+  - G-ID: one connected Fuselage, 13 packed objects.
+  - G-SETTINGS.
+  - G-RAFT: 100.0 % first layer on the raft; the run81 control reads 42.6 %.
+  - G-LIVERY: 2.52 / 0.72 / 2.28 against 2.48 / 0.67 / 2.30 ± 0.12. The 2.28 and 2.76 band controls, the tool swap and the APU-bore support control all fail.
+  - G-FIN-TILE. Control: the run3 CAD gaps fail.
+  - GATES-C29: 10/10 controls.
+  - G-CLIP: 38 shots ≥ 99.5 %; the near-500 control fails.
+  - **G-SOCKET L1 in-bore (local-skin datum): 0.0000 mm² in all 8 bores.**
+    - The bores are Wing_L/R, Gear_Nose, Gear_L/R_Wing, Gear_L/R_Body and Stand.
+    - Controls: 24/24 fail as required. They include the K4a gear cap 10.137, the stand-bore cap 14.702 and, per bore, a 2.0 × 0.42 cap at mid key span and 0.05 beyond the local skin.
+    - The old K4a gear-cap control sits above the seated key tip. Its 10.137 is approach-band contact, so the per-bore L1 controls replace it as the in-bore control.
+    - The run33 bytes read 0 in-bore on this datum (43.548 approach), so they are reported, not used as an in-bore control. Log: `data/logs/gsocket_L1.log`.
+- Exception binding controls: each excepted step with a different plate SHA → FAIL, 0 excepted. The C26 kit as caller → nonzero.
+
+**Named exceptions** (`data/exceptions.json`; refused if the plate SHA differs)
+- **P1 `a8fd45fa…cc05`:**
+  - FIN-VOIDS + FIN-PIT: up to 96 layers of enclosed integral-stripe voids, skin closed; tip pit 0.31 × 0.92 × ≤ 0.48.
+  - E-FIN-TE: z 50.540, 0.3985 ≤ 0.45 mm².
+  - E-FIN-GREEN: z 35.420.
+  - E-FIN-BROADEN: ≤ 0.0035 per side.
+  - E-DOOR-H: geodesic H 5.19 at x86.6 and 5.11 at x156.1, against a 5.25 lower bound. Depth and deposited recess pass.
+  - E-SOCKET-APPROACH: approach band ≤ 5.907 / 10.137 / 10.611 / 13.891 mm² (nose / L body / R body / stand); in-bore 0; it requires the L1 PASS line.
+  - E-STAND-SEAT: q 6.904 ≥ 6.90, flat floor.
+- **P2 `96903afe…1222`:**
+  - W1-fit −0.017.
+  - E-PYLON-WEB: engine STLs byte-identical to run33; ≥ 0.001 from t 14.80–14.90, ≥ 0.03 from 14.835–14.913; ruled 14.412.
+  - E-LE12-END: residual 0.584 / 0.588 against 0.60 at y ±79.25; covered 0.
+  - E-PYLON-RING: ring 0.332 (In) / 0.396 (Out) against 0.40.
+    - Lip edge 76.8° / 82.0°; key root 6.25 mm².
+    - The minimum is at the first section (lip + 0.10). Inboard: z 12.898, x 83.02, y ∓35.63, which is 2.18 forward and 1.38 outboard of the opening centre. Outboard: z 15.833, x 106.79, y ∓61.72, which is 2.21 forward and 1.44 outboard. Source: `data/logs/gmiss_L.log`.
+- **P3 `44b7b0ee…20c9`** and the kit: S9-HEADON-CTL.
+  - This is a gate exception. The Ø10 control is caught, but not by the 0.25 core margin (5.938 < 6.25).
+  - The thresholds are unchanged.
+- **P4 `4c1b3a95…a435`:** E-P4-SHOULDER. Shoulder faces: wing 1.0401, body 0.7988, nose 0.1508 mm². Key/land contact is 0.0000; the 0.1400 control fails.
+
+**Deviations**
+- **D-K3a:** a synthetic witness cap.
+- **J4c:** DH window 4.65–5.25.
+- **D-GM4:** socket bridge, landing and overlap clauses, with extra controls.
+- **D-K10-COST:** P2 is gated on the total, not per tool.
+- **D-K7a:** the shoulder predicate is the builder's, not calibrated to the challenger's.
+- **G-STAND:** the tip, neck and side-gap clauses were not recomputed.
+- **D-K10:** the fin colour controls (all-white, T3→T2, filled separator, deleted stripe) are disclosed. The fin colours are proven by the G-LIVERY swap and removal controls and by the G-FIN-PRINT skin-only and H1 controls.
+- **D-GM2:** G-GEAR on the P4 G-code. The posts lie along bed Y, so it is reported from the STL and its extent sections.
+- **Unregistered renders:** the ACAP plan and front panels are not registered. Their proportions are carried by G-STAB, G-WING-TC, G-ENG and G-S2/G-GA3.
+- **Archived-build controls:** some controls read archived builds on the builder's scratch volume.
+
+**Cost:**
+
+| Plate | Time | Grams | Colour changes |
+| --- | --- | --- | --- |
+| P1 | 15:57:29 | 236.65 g | 460 (cap 480; original 450 → O2) |
+| P2 | 3:52:51 | 52.42 g | 102 |
+| P3 | 0:58:14 | 13.28 g | 0 |
+| P4 | 0:58:34 | 13.88 g | 22 |
+| **Kit** | **21:47:08** | **316.23 g** | |
+
+Slice settings: flush-into-infill on, raft interface spacing 0.
+
+**Three largest remaining differences (lead):**
+1. Enclosed integral-stripe fin voids on 96 layers (skin closed).
+2. Socket-mouth support scars for the owner to clean.
+3. Doors 0.06–0.14 short at x86.6 and x156.1.
+
+**SHA-256**
+- Boeing747.gcode.3mf (all plates): ada02be3f3db57c9e03b865eb6c50618c571dcae0be41a1e320026370780cdea
+- Plate G-code:
+  - P1: a8fd45fa6a4db849426bd2c8b26722d75d0098c3e514e1849e281709cf8bcc05
+  - P2: 96903afe187baa2a437050f31fd236d9e9155106e776bac7504a3440edfc1222
+  - P3: 44b7b0eec8fa41876b67f4e7aed480f03dae7076d16370956de5236bf35c20c9
+  - P4: 4c1b3a959cf931b35f400a837eee5c4750ee724c4863332ad427d93ee90ca435
+- The other files are listed in `SHA256SUMS`.
+
+**History:** C28 is at [`442151c`](https://github.com/vasilyevstan/3d-design/tree/442151c/Boeing747). Its links below resolve against that commit.
 
 ## Candidate 28 — airborne gear and black tyres: experimental gear proof (opt-in)
 

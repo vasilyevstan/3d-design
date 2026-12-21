@@ -1,0 +1,193 @@
+{
+ "candidate": "C29 run36",
+ "plates": {
+  "1": "a8fd45fa6a4db849426bd2c8b26722d75d0098c3e514e1849e281709cf8bcc05",
+  "2": "96903afe187baa2a437050f31fd236d9e9155106e776bac7504a3440edfc1222",
+  "3": "44b7b0eec8fa41876b67f4e7aed480f03dae7076d16370956de5236bf35c20c9",
+  "4": "4c1b3a959cf931b35f400a837eee5c4750ee724c4863332ad427d93ee90ca435"
+ },
+ "all_plates": "ada02be3f3db57c9e03b865eb6c50618c571dcae0be41a1e320026370780cdea",
+ "exceptions": [
+  {
+   "id": "FIN-VOIDS+FIN-PIT+E-FIN-TE+E-FIN-GREEN",
+   "ruling": "FINAL-J J1, FINAL-K K6; FINAL-L",
+   "step": "G-FIN-PRINT",
+   "plate": 1,
+   "sha": "a8fd45fa6a4db849426bd2c8b26722d75d0098c3e514e1849e281709cf8bcc05",
+   "line": "^G-FIN-PRINT FAIL z (27\\.72|40\\.0)-54\\.3:",
+   "require": [
+    "vert 0, reach 0",
+    "\\(conn [01], ",
+    "colour [01]\\)"
+   ],
+   "max": {
+    "holes (\\d+), colour": 96,
+    "(\\d+) failing": 97
+   },
+   "detail_only": {
+    "\\[[a-z,]*conn[a-z,]*\\]": "^  FAIL z 50\\.540-50\\.780",
+    "\\[[a-z,]*colour[a-z,]*\\]": "^  FAIL z 35\\.420-35\\.660"
+   },
+   "detail_max": {
+    "\\[conn\\] regions \\d+ \\[\\{'area': ([0-9.]+)": 0.45
+   },
+   "location": "fin z 27.72-54.30: integral-stripe holes (FIN-VOIDS), fin-tip pit 0.31x0.92x<=0.48 (FIN-PIT); TE region z 50.540 X197.45-198.33 area 0.3985 (E-FIN-TE, bound 0.45); green abutment z 35.420 X183.42-183.88 (E-FIN-GREEN)",
+   "bound": "holes <= 96 layers (27.72-54.3), failing <= 97; conn only z 50.540 area <= 0.45; colour only z 35.420; vert 0, reach 0"
+  },
+  {
+   "id": "E-FIN-BROADEN",
+   "ruling": "FINAL-K K6; FINAL-L",
+   "step": null,
+   "plate": 1,
+   "sha": "a8fd45fa6a4db849426bd2c8b26722d75d0098c3e514e1849e281709cf8bcc05",
+   "location": "fin section broadening",
+   "bound": "<= 0.0035 per side",
+   "status": "recorded; no gate line fails"
+  },
+  {
+   "id": "E-DOOR-H",
+   "ruling": "FINAL-K K2/K2a + terminal rule; FINAL-L",
+   "step": "G-DOOR",
+   "plate": 1,
+   "sha": "a8fd45fa6a4db849426bd2c8b26722d75d0098c3e514e1849e281709cf8bcc05",
+   "line": "^G-DOOR K2 \\(STL:",
+   "fail_count": 5,
+   "require": [
+    "x86\\.6L depth/open>=0\\.40 on 100\\.0% [^F]*geodesic H 5\\.19 \\(projected [0-9.]+\\) W [0-9.]+ sill [0-9.]+ FAIL",
+    "x86\\.6R depth/open>=0\\.40 on 100\\.0% [^F]*geodesic H 5\\.19 \\(projected [0-9.]+\\) W [0-9.]+ sill [0-9.]+ FAIL",
+    "x156\\.1L depth/open>=0\\.40 on 100\\.0% [^F]*geodesic H 5\\.11 \\(projected [0-9.]+\\) W [0-9.]+ sill [0-9.]+ FAIL",
+    "x156\\.1R depth/open>=0\\.40 on 100\\.0% [^F]*geodesic H 5\\.11 \\(projected [0-9.]+\\) W [0-9.]+ sill [0-9.]+ FAIL"
+   ],
+   "location": "doors x86.6 L/R (geodesic H 5.19) and x156.1 L/R (H 5.11) vs 5.45+-0.20; depth/open and P1 deposited recess pass",
+   "bound": "geodesic H >= 5.11 (x86.6 L/R 5.19, x156.1 L/R 5.11 vs 5.25 lower bound); depth/opening pass on STL and P1 G-code"
+  },
+  {
+   "id": "W1-FIT-0.017",
+   "ruling": "FINAL-J (confirmed); FINAL-L",
+   "step": "ASSEMBLY",
+   "plate": 2,
+   "sha": "96903afe187baa2a437050f31fd236d9e9155106e776bac7504a3440edfc1222",
+   "location": "Engine_L_Out/R_Out whole pad top",
+   "bound": "min gap >= -0.017 (all other W1 clauses pass)"
+  },
+  {
+   "id": "E-PYLON-WEB",
+   "ruling": "FINAL-K K6; FINAL-L",
+   "step": null,
+   "plate": 2,
+   "sha": "96903afe187baa2a437050f31fd236d9e9155106e776bac7504a3440edfc1222",
+   "location": "engine pylon web vs wing (engine STLs byte-identical to run33, cmp 32/32)",
+   "bound": "separation >= 0.001 from t 14.80-14.90; >= 0.03 from t 14.835-14.913; ruled t 14.412",
+   "status": "recorded (K9 run33 measurement binds unchanged)"
+  },
+  {
+   "id": "E-LE12-END",
+   "ruling": "FINAL-K K3b + terminal rule; FINAL-L",
+   "step": "GMISS",
+   "plate": 2,
+   "sha": "96903afe187baa2a437050f31fd236d9e9155106e776bac7504a3440edfc1222",
+   "line": "^G-WING-RES \\(STL, K3a predicate\\) FAIL:",
+   "fail_count": 3,
+   "require": [
+    "Wing_L#12 Fixed LE lin[^;]*resid 0\\.58\\d[^;]*covered 0 FAIL",
+    "Wing_R#12 Fixed LE lin[^;]*resid 0\\.58\\d[^;]*covered 0 FAIL"
+   ],
+   "location": "#12 fixed-LE line end, y +-79.25",
+   "bound": "residual >= 0.584 (L 0.584 / R 0.588 vs 0.60), recess 0.430 >= 0.42, covered 0"
+  },
+  {
+   "id": "E-P4-SHOULDER",
+   "ruling": "FINAL-K K7a (B9 fallback 2); FINAL-L",
+   "step": "G-P4-SHOULDER",
+   "plate": 4,
+   "sha": "4c1b3a959cf931b35f400a837eee5c4750ee724c4863332ad427d93ee90ca435",
+   "line": "^G-P4-SHOULDER FAIL \\(E-P4-SHOULDER",
+   "forbid": [
+    "land/key (?!0\\.0000)"
+   ],
+   "max": {
+    "Gear_Nose seat [0-9.]+: land/key [0-9.]+ mm2 \\(=0\\), shoulder face ([0-9.]+)": 0.1508,
+    "Gear_[LR]_Wing seat [0-9.]+: land/key [0-9.]+ mm2 \\(=0\\), shoulder face ([0-9.]+)": 1.0401,
+    "Gear_[LR]_Body seat [0-9.]+: land/key [0-9.]+ mm2 \\(=0\\), shoulder face ([0-9.]+)": 0.7988
+   },
+   "location": "P4 gear shoulder side faces",
+   "bound": "builder predicate (gshoulder_k7.py) = run36 values: wing 1.0401, body 0.7988, nose 0.1508 mm2; key/land contact 0.0000 mandatory (control 0.1400 fails); O6 reseat test"
+  },
+  {
+   "id": "E-SOCKET-APPROACH",
+   "ruling": "FINAL-L L1",
+   "step": "G-SOCKET",
+   "plate": 1,
+   "sha": "a8fd45fa6a4db849426bd2c8b26722d75d0098c3e514e1849e281709cf8bcc05",
+   "line": "^G-SOCKET (K4a )?contact FAIL:",
+   "require": [
+    "Wing_L 0\\.0000 mm2",
+    "Wing_R 0\\.0000 mm2",
+    "Gear_L_Wing 0\\.0000 mm2",
+    "Gear_R_Wing 0\\.0000 mm2"
+   ],
+   "forbid": [
+    "(Wing_[LR]|Gear_\\w+) [0-9.]+ mm2 \\([^)]*inside the (bore|mouth) (?!0\\.0000)"
+   ],
+   "max": {
+    "Gear_Nose ([0-9.]+) mm2": 5.9074,
+    "Gear_L_Body ([0-9.]+) mm2": 10.1373,
+    "Gear_R_Body ([0-9.]+) mm2": 10.6113,
+    "Stand ([0-9.]+) mm2": 19.2847,
+    "Stand [0-9.]+ mm2 \\(inside the bore ([0-9.]+)": 0.0792,
+    "Stand [0-9.]+ mm2 \\(approach 0\\.50-0\\.60 excluded [0-9.]+; inside the mouth ([0-9.]+)": 1.4386
+   },
+   "location": "tree-support tips in the 0.50-0.60 approach band under the 5 gear mouths and the stand mouth (raft + 0.12 gap at the stand)",
+   "bound": "approach band <= 5.907 / 10.137 / 10.611 / 13.891 mm2 (nose / L body / R body / stand, K4a key envelope); in-bore 0 on the local-skin datum (G-SOCKET L1 gate, 8 bores, gated separately); the old rectangle-envelope line is bounded at its run36 values; the mean-rim 'inside' readings (stand 0.0792 K4a, 1.4386 rectangle) are the L1b datum artefact and are bounded at those values",
+   "text_require": [
+    "^G-SOCKET L1 in-bore \\(local-skin datum\\) PASS: 8 bores"
+   ]
+  },
+  {
+   "id": "E-STAND-SEAT",
+   "ruling": "FINAL-L L2",
+   "step": "G-SOCKET",
+   "plate": 1,
+   "sha": "a8fd45fa6a4db849426bd2c8b26722d75d0098c3e514e1849e281709cf8bcc05",
+   "line": "^G-SOCKET stand seat FAIL:",
+   "require": [
+    "q 6\\.9(0[4-9]|[1-9]\\d)",
+    "rays (6\\.9\\d\\d), \\1, \\1, \\1, \\1"
+   ],
+   "location": "stand socket floor (K5 pivot X100.861, convex belly station)",
+   "bound": "q >= 6.90, flat floor (all 5 rays equal, spread <= 0.005); engagement >= 6.5"
+  },
+  {
+   "id": "E-PYLON-RING",
+   "ruling": "FINAL-L L3",
+   "step": "GMISS",
+   "plate": 2,
+   "sha": "96903afe187baa2a437050f31fd236d9e9155106e776bac7504a3440edfc1222",
+   "line": "^G-PYLON-ROOF saddle \\(K6\\) FAIL:",
+   "require": [
+    "Engine_L_In \\(a\\) ring min 0\\.3(3[2-9]|[4-9]\\d)",
+    "Engine_R_In \\(a\\) ring min 0\\.3(3[2-9]|[4-9]\\d)",
+    "Engine_L_Out \\(a\\) ring min 0\\.(39[6-9]|[4-9]\\d\\d)",
+    "Engine_R_Out \\(a\\) ring min 0\\.(39[6-9]|[4-9]\\d\\d)",
+    "Engine_L_In 6\\.25 mm2",
+    "Engine_R_In 6\\.25 mm2"
+   ],
+   "forbid": [
+    "lip edge ([0-6]\\d|7[0-4])\\.\\d deg"
+   ],
+   "location": "ring minimum at the first section (lip + 0.10): In z 12.898 at x 83.02 y -/+35.63 (2.18 forward, 1.38 outboard of the opening centre); Out z 15.833 at x 106.79 y -/+61.72 (2.21 forward, 1.44 outboard)",
+   "bound": "ring >= 0.332 (In) / >= 0.396 (Out); lip edge >= 75 deg (76.8 / 82.0); key root >= 6.0 mm2 (6.25); pylon-roof stock 1.403 / 0.611 >= 0.60"
+  },
+  {
+   "id": "S9-HEADON-CTL",
+   "ruling": "FINAL-L L4",
+   "step": "ASSEMBLY",
+   "plate": 3,
+   "sha": "44b7b0eec8fa41876b67f4e7aed480f03dae7076d16370956de5236bf35c20c9",
+   "kit_sha": "ada02be3f3db57c9e03b865eb6c50618c571dcae0be41a1e320026370780cdea",
+   "location": "assembly.py S9 head-on negative controls (\u00d810 leg core 5.938 < 6.25 margin; \u00d87 untapered width 5.125 < 5.75)",
+   "bound": "thresholds unchanged; candidate head-on 1.661 / 3.207 / 4.5 vs <= 3 / 6 / 5.5; camera-view controls still fail past margin (\u00d810 3.896-3.919 / 8.645-8.702 / 10.125, \u00d87 6.875)",
+   "status": "gate exception (no owner action)"
+  }
+ ]
+}

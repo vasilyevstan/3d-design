@@ -1,0 +1,10 @@
+P4 G-code SHA-256 4c1b3a959cf931b35f400a837eee5c4750ee724c4863332ad427d93ee90ca435
+  Gear_Nose: contact samples 698; z>=seat-0.05 band incl. the shoulder side face 0.0000 mm2 (report)
+  Gear_L_Wing: contact samples 1230; z>=seat-0.05 band incl. the shoulder side face 0.0000 mm2 (report)
+  Gear_L_Body: contact samples 849; z>=seat-0.05 band incl. the shoulder side face 0.2184 mm2 (report)
+  Gear_R_Wing: contact samples 1230; z>=seat-0.05 band incl. the shoulder side face 0.0000 mm2 (report)
+  Gear_R_Body: contact samples 849; z>=seat-0.05 band incl. the shoulder side face 0.2184 mm2 (report)
+G-P4-SHOULDER FAIL (E-P4-SHOULDER bounds, P4 sha 4c1b3a959cf931b3): Gear_Nose seat 7.699: land/key 0.0000 mm2 (=0), shoulder face 0.1508 mm2 (<= 0.15); Gear_L_Wing seat 10.278: land/key 0.0000 mm2 (=0), shoulder face 1.0401 mm2 (<= 0.7); Gear_L_Body seat 6.213: land/key 0.0000 mm2 (=0), shoulder face 1.0172 mm2 (<= 0.7); Gear_R_Wing seat 10.278: land/key 0.0000 mm2 (=0), shoulder face 1.0401 mm2 (<= 0.7); Gear_R_Body seat 6.213: land/key 0.0000 mm2 (=0), shoulder face 1.0172 mm2 (<= 0.7)
+  Gear_L_Body: contact samples 900; z>=seat-0.05 band incl. the shoulder side face 0.3584 mm2 (report)
+NEGATIVE CONTROL OK: G-P4-SHOULDER support road planted under the Gear_L_Body seat land (aircraft z seat+0.40) -> land/key contact 0.1400 mm2
+G-P4-SHOULDER FAIL; controls 1/1 fail as required

@@ -1,0 +1,7 @@
+G-STAB PASS: R: tip TE 197.700, LE sweep 40.42, c/4 sweep 35.22, root TE 192.043, dihedral upper 7.00 (lower 9.78), tip th 1.119; L: tip TE 197.700, LE sweep 40.42, c/4 sweep 35.22, root TE 192.043, dihedral upper 7.00 (lower 9.78), tip th 1.119; span 62.749; fin TE 200.000 vs stab 197.700
+G-WING-TC PASS: Wing_L: t/c 8.27-9.57 % over y 42-84 (y 60: 8.88), out of window [], bed land 1060 mm2; Wing_R: t/c 8.27-9.57 % over y 42-84 (y 60: 8.88), out of window [], bed land 1060 mm2
+G-ENG PASS: Engine_L_In nacelle 18.80 dia 7.14; Engine_L_Out nacelle 18.80 dia 7.14; Engine_R_In nacelle 18.80 dia 7.14; Engine_R_Out nacelle 18.80 dia 7.14
+  control C28 G-STAB: fails: R: tip TE 200.000, LE sweep 40.42, c/4 sweep 35.22, root TE 194.343, dihedral upper 4.48 (lower 7.30), tip th 1.119; L: tip TE 200.000, LE sweep 40.42, c/4 sweep 35.22, root TE 194.343, dihedral upper 4.48 (lower 7.30), tip th 1.119; span 62.749; fin TE 199.400 vs stab 200.000
+  control C28 G-WING-TC: fails: Wing_L: t/c 11.27-12.93 % over y 42-84 (y 60: 12.93), out of window [(42.0, 12.59), (44.0, 12.5), (46.0, 12.54), (48.0, 12.59)], bed land 1032 mm2; Wing_R: t/c 11.27-12.93 % over y 42-84 (y 60: 12.93), out of window [(42.0, 12.59), (44.0, 12.5), (46.0, 12.54), (48.0, 12.59)], bed land 1032 mm2
+  control C28 G-ENG: fails: Engine_L_In nacelle 21.00 dia 7.14; Engine_L_Out nacelle 21.00 dia 7.14; Engine_R_In nacelle 21.00 dia 7.14; Engine_R_Out nacelle 21.00 dia 7.14
+NEGATIVE CONTROL OK: the C28 build fails G-STAB, G-WING-TC and G-ENG

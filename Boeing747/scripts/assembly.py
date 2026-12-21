@@ -2,6 +2,7 @@
 the outboard pylon pads (W1-fit) and the swan-neck peg stand (S2, S3, S4, S8, S9 with negative controls)."""
 import json
 import math
+import os
 import sys
 import time
 from pathlib import Path
@@ -64,7 +65,13 @@ def load(root,meta,only=None):
 
 
 individual,groups=load(out,geo)
-fixed=["Fuselage_L"]
+ONE=("Fuselage" in groups)      # C29: one-piece Fuselage (halves fused, no seam pins)
+FUS=["Fuselage"] if ONE else ["Fuselage_L","Fuselage_R"]
+fixed=[FUS[0]]
+if ONE:
+    for j_ in geo["joints"]:
+        if j_["host"].startswith("Fuselage_"):
+            j_["host"]="Fuselage"          # the wing roots key into the one-piece Fuselage
 results=[]
 
 
@@ -88,8 +95,9 @@ def insert(group,axis,travel):
 
 
 # The halves align on three filament pins (1.75 mm PLA offcuts, glued).
-PINS=dict(count=len(geo["pins"]["holes"]),d=geo["pins"]["pin_d"],length=geo["pins"]["pin_len"])
-insert("Fuselage_R",[0,1,0],8)
+PINS=dict(count=0,d=0,length=0) if ONE else dict(count=len(geo["pins"]["holes"]),d=geo["pins"]["pin_d"],length=geo["pins"]["pin_len"])
+if not ONE:
+    insert("Fuselage_R",[0,1,0],8)
 # Host first: engines follow their wing; the five gear units go in last.
 pending=[j for c in ("Wing_","Engine_","Gear_") for j in geo["joints"] if j["part"].startswith(c)]
 while pending:
@@ -104,9 +112,10 @@ for j in geo["joints"]:
 
 # Test expanded key cross-sections *inside* the actual cavity at the seated
 # position, not just contacts between surfaces. .08 mm on each partner.
+S9_CTL_FAIL=[]
 fits=[]
 for j in geo["joints"]:
-    host=[j["host"]] if j["host"]!="Fuselage" else ["Fuselage_L","Fuselage_R"]
+    host=[j["host"]] if j["host"]!="Fuselage" else FUS
     center=np.array(j["center"],dtype=float)
     axis=np.array(j["axis"])
     if "probes" in j:
@@ -148,7 +157,7 @@ span=v.max(axis=0)-v.min(axis=0)
 if max(abs(span[0]-200),abs(span[1]-168.802))>.1:
     raise ValueError(span)
 
-SKIN=["Fuselage_L","Fuselage_R"]
+SKIN=FUS
 HARDWARE=[g for g in plane if g.startswith(("Gear_","Engine_","Wing_"))]
 
 # ---- C27 G-S2 ground clearances (ACAP p030), table pose: tyres on z 0 ----
@@ -666,7 +675,7 @@ def stand_gates():
         neck=-neck
     sv=np.vstack([V for V,F,T in socket])
     pd=geo["pins"]
-    pin=min(np.min(np.linalg.norm(np.c_[sv[:,0]-x,np.maximum(np.abs(sv[:,1])-pd["depth"],0),sv[:,2]-z],axis=1))-pd["d"]/2
+    pin=99.0 if ONE else min(np.min(np.linalg.norm(np.c_[sv[:,0]-x,np.maximum(np.abs(sv[:,1])-pd["depth"],0),sv[:,2]-z],axis=1))-pd["d"]/2
             for x,z in pd["holes"])
     door=min(np.min(np.linalg.norm(sv[:,None,:]-np.array(d["points"])[None],axis=2))-.24 for d in geo["gear_doors"])
     if neck<.5 or hw[0]<.8 or pin<3 or door<.8:
@@ -768,6 +777,7 @@ def stand_gates():
           f"control d 2 {off2} ({time.time()-t0:.0f}s)")
 
     # S9: front occlusion, candidate and runtime controls.
+    global S9_CTL_FAIL
     views=[("head-on",(1,0,0)),("camera-stbd",(1,-.25,.18)),("camera-port",(1,.25,.18))]
     occ=front_occlusion(fr,{"stand":(SV,SF),"leg_d86":fr.tube(lambda z:4.3),
                             "leg_d6_untapered":fr.tube(lambda z:fr.radius(z,neck=3.0)),
@@ -795,7 +805,9 @@ def stand_gates():
         # the Ø6 untapered control is width-only (its shares are informational).
         if not (all(p[0]>=3.25 and p[1]>=6.25 and p[2]>=5.75 for p in c10) and all(p[2]>=5.75 for p in c65)
                 and all(p==(0,0,0) for p in c0)):
-            raise ValueError(f"S9 {name} controls: Ø10 {c10}, Ø7 {c65}, none {c0}")
+            # K7 nonzero-exit repair: record, finish the remaining gates, then exit nonzero at the end
+            S9_CTL_FAIL.append(f"S9 {name} controls do not fail by the margin: Ø10 {c10}, Ø7 {c65}, none {c0}")
+            print("NEGATIVE CONTROL FAILED:", S9_CTL_FAIL[-1])
     rep["S9"]=s9
     print(f"S9 done ({time.time()-t0:.0f}s)")
 
@@ -881,44 +893,64 @@ def stand_gates():
     return rep,clear
 
 
-def pad_gaps(dz=0.):
-    """W1-fit: vertical gap from each outboard pylon pad's flat top to the bare wing land."""
+def pad_gaps(dz=0.,engines=None):
+    """W1-fit: vertical gap from each outboard pylon pad's flat top to the bare wing land (flat: engine normal z >= 0.99),
+    plus FINAL-I I4 'all': the same rays over the whole pad top (no normal filter) -> min gap >= 0.03."""
     res={}
     for j in geo["joints"]:
         if not (j["part"].endswith("_Out") and j["part"].startswith("Engine_")):
             continue
         keyx,yc=j["center"][0],j["center"][1]
-        E,W=groups[j["part"]],groups[j["host"]]
-        gaps=[]
+        E,W=(engines or groups)[j["part"]],groups[j["host"]]
+        gaps,allg=[],[]
         for x in np.arange(keyx-3.745,keyx+3.677+1e-6,.25):
             for y in np.arange(yc-2.5,yc+2.5001,.25):
                 if abs(x-keyx)<=2.15 and abs(y-yc)<=1.25:
                     continue
                 e=E.tree.ray_cast(Vector((x,y,30)),Vector((0,0,-1)))
                 w=W.tree.ray_cast(Vector((x,y,0)),Vector((0,0,1)))
-                if e[0] is None or w[0] is None or e[1].z<.99:
+                if e[0] is None or w[0] is None:
                     continue
                 if abs(e[0].z+dz-w[0].z)>1.5:
                     continue
+                allg.append(w[0].z-(e[0].z+dz))
+                if e[1].z<.99:
+                    continue
                 gaps.append(w[0].z-(e[0].z+dz))
-        g=np.array(gaps)
-        res[j["part"]]=dict(samples=len(g),min_mm=round(float(g.min()),3),max_mm=round(float(g.max()),3),
-                            share_le_015=round(float((g<=.15).mean()),3))
+        g,ga=np.array(gaps),np.array(allg)
+        r=dict(samples=len(g),min_mm=round(float(g.min()),3) if len(g) else None,max_mm=round(float(g.max()),3) if len(g) else None,
+               share_le_015=round(float((g<=.15).mean()),3) if len(g) else 0.,all_samples=len(ga),
+               all_min_mm=round(float(ga.min()),3) if len(ga) else None)
+        r["ok"]=bool(len(g)>=100 and r["min_mm"]>=.05 and r["share_le_015"]>=.9 and len(ga) and r["all_min_mm"]>=.03)
+        res[j["part"]]=r
     return res
 
 
 stand_rep,clear=stand_gates() if "Stand" in groups else (None,{})
-# W1-fit: pad top to bare wing land; raising the engine 0.10 must close the gap.
-pads,pads_ctrl=pad_gaps(),pad_gaps(.10)
+# W1-fit (FINAL-I I4): flat >= 100 samples, min >= 0.05, <= 0.15 share >= 90 %; whole pad top min >= 0.03.
+pads=pad_gaps()
+W1_FAIL=[]
 for k,r in pads.items():
-    print(f"W1-fit {k}: {r['samples']} samples, gap min {r['min_mm']} max {r['max_mm']}, <=0.15 {100*r['share_le_015']:.1f}% "
-          f"(control +0.10 min {pads_ctrl[k]['min_mm']})")
-    if r["min_mm"]<.05 or r["share_le_015"]<.9 or r["samples"]<100:
-        raise ValueError(f"W1-fit {k}: {r}")
-    if pads_ctrl[k]["min_mm"]>=.05:
-        raise ValueError(f"W1-fit control passed {k}: {pads_ctrl[k]}")
+    print(f"W1-fit {k}: {r['samples']} flat samples ({r['samples']*.0625:.2f} mm2), gap min {r['min_mm']} max {r['max_mm']}, "
+          f"<=0.15 {100*r['share_le_015']:.1f}%; whole pad top {r['all_samples']} rays min {r['all_min_mm']} -> "
+          f"{'PASS' if r['ok'] else 'FAIL'}")
+    if not r["ok"]:
+        # C29: reported, not waived: the run continues so the remaining gates are measured; assembly.py exits 1 at the end.
+        print(f"W1-fit FAIL {k}: {r}")
+        W1_FAIL.append(k)
+# Controls (must FAIL): the run30 pads; the engine raised +0.10; the widened pad raised +0.06.
+W1_REF=Path(os.environ.get("C29_W1_REF","/Volumes/BigMac_Ext/copilot_tmp/boeing747_c29/build/run30"))
+_,ref_groups=load(W1_REF,json.loads((W1_REF/"geometry.json").read_text()),only=[k for k in pads])
+pads_ctrl={}
+for name,res_c in (("run30 pads",pad_gaps(engines=ref_groups)),("engine +0.10",pad_gaps(.10)),("pad +0.06",pad_gaps(.06))):
+    for k,r in res_c.items():
+        print(f"NEGATIVE CONTROL {'OK' if not r['ok'] else 'FAILED'}: W1-fit {name} {k} -> {r['samples']} flat, min {r['min_mm']}, "
+              f"share {r['share_le_015']}, whole min {r['all_min_mm']}")
+        if r["ok"]:
+            raise ValueError(f"W1-fit control passed: {name} {k} {r}")
+    pads_ctrl[name]=res_c
 for x in np.arange(144,157,.1):
-    z=max((h[0].z for s in individual["Fuselage_R"] if
+    z=max((h[0].z for s in individual[FUS[-1]] if
            (h:=s.tree.ray_cast(Vector((x,.035,60)),Vector((0,0,-1))))[0] is not None),default=0.)
     if z>24.95:
         break
@@ -929,8 +961,13 @@ if not 147<=x<=152:
     raise ValueError(f"Fin root outside reference range: {x}")
 report=dict(aircraft_xyz_mm=span.round(3).tolist(),fin_crown_station_mm=round(x,2),
             assembly=results,combined_fit_sections=fits,stand_to_hardware_mm=clear,
-            stand_gates=stand_rep,c27_gear=GS_REP,pylon_pads=dict(gaps=pads,control_engine_up_010=pads_ctrl),pins=PINS)
+            stand_gates=stand_rep,c27_gear=GS_REP,pylon_pads=dict(gaps=pads,controls=pads_ctrl),pins=PINS)
 (out/"assembly.json").write_text(json.dumps(report,indent=2,default=lambda o:o.tolist() if hasattr(o,"tolist") else str(o))+"\n")
 print("ASSEMBLY:",len(results),"paths;",len(fits),"fit sections;",PINS["count"],"x",PINS["d"],"x",PINS["length"],
       "mm filament pins;","nearest gear/engine/wing to stand",min(clear.values(),default=None),"mm;",
-      "stand gates S2 S3 S4 S8 S9 G11 G12 and W1-fit pass with controls" if stand_rep else "no stand")
+      (("stand gates S2 S3 S4 S8 G11 G12 pass with controls; S9 candidate pass, S9 controls "+("FAIL" if S9_CTL_FAIL else "pass")+"; W1-fit ")+("FAIL "+",".join(W1_FAIL) if W1_FAIL else "pass"))
+      if stand_rep else "no stand")
+if S9_CTL_FAIL:
+    print("ASSEMBLY FAIL:", "; ".join(S9_CTL_FAIL))
+if W1_FAIL or S9_CTL_FAIL:
+    raise SystemExit(f"ASSEMBLY FAIL: W1-fit {W1_FAIL}; S9 controls {len(S9_CTL_FAIL)}")

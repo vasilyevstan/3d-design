@@ -1,0 +1,47 @@
+00:00.292  blend            | Read blend: "/Volumes/BigMac_Ext/copilot_tmp/boeing747_c29/build/run36/Boeing747.blend"
+/Volumes/BigMac_Ext/copilot_tmp/boeing747_c29/wt/Boeing747/scripts/present.py:33: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes=True
+00:00.629  render           | Saved: '/Volumes/BigMac_Ext/copilot_tmp/boeing747_c29/build/run36/views/after-side.png'
+00:00.698  render           | Saved: '/Volumes/BigMac_Ext/copilot_tmp/boeing747_c29/build/run36/views/after-gear-side.png'
+00:00.809  render           | Saved: '/Volumes/BigMac_Ext/copilot_tmp/boeing747_c29/build/run36/views/after-owner.png'
+00:00.903  render           | Saved: '/Volumes/BigMac_Ext/copilot_tmp/boeing747_c29/build/run36/views/after-underside.png'
+00:00.959  render           | Saved: '/Volumes/BigMac_Ext/copilot_tmp/boeing747_c29/build/run36/views/after-front-gear.png'
+00:01.047  render           | Saved: '/Volumes/BigMac_Ext/copilot_tmp/boeing747_c29/build/run36/views/after-nose-gear.png'
+00:01.134  render           | Saved: '/Volumes/BigMac_Ext/copilot_tmp/boeing747_c29/build/run36/views/assembled.png'
+00:01.213  render           | Saved: '/Volumes/BigMac_Ext/copilot_tmp/boeing747_c29/build/run36/views/profile.png'
+00:01.273  render           | Saved: '/Volumes/BigMac_Ext/copilot_tmp/boeing747_c29/build/run36/views/plan.png'
+00:01.309  render           | Saved: '/Volumes/BigMac_Ext/copilot_tmp/boeing747_c29/build/run36/views/front.png'
+00:01.363  render           | Saved: '/Volumes/BigMac_Ext/copilot_tmp/boeing747_c29/build/run36/views/nose-plan.png'
+00:01.435  render           | Saved: '/Volumes/BigMac_Ext/copilot_tmp/boeing747_c29/build/run36/views/belly-doors.png'
+00:01.489  render           | Saved: '/Volumes/BigMac_Ext/copilot_tmp/boeing747_c29/build/run36/views/flight-deck.png'
+00:01.545  render           | Saved: '/Volumes/BigMac_Ext/copilot_tmp/boeing747_c29/build/run36/views/flight-deck-starboard.png'
+00:01.602  render           | Saved: '/Volumes/BigMac_Ext/copilot_tmp/boeing747_c29/build/run36/views/powerplants.png'
+00:01.664  render           | Saved: '/Volumes/BigMac_Ext/copilot_tmp/boeing747_c29/build/run36/views/running-gear.png'
+00:01.703  render           | Saved: '/Volumes/BigMac_Ext/copilot_tmp/boeing747_c29/build/run36/views/gear-mechanism-body.png'
+00:01.743  render           | Saved: '/Volumes/BigMac_Ext/copilot_tmp/boeing747_c29/build/run36/views/gear-mechanism-wing.png'
+00:01.802  render           | Saved: '/Volumes/BigMac_Ext/copilot_tmp/boeing747_c29/build/run36/views/gear-mechanism-nose.png'
+00:01.856  render           | Saved: '/Volumes/BigMac_Ext/copilot_tmp/boeing747_c29/build/run36/views/tail-side.png'
+00:01.914  render           | Saved: '/Volumes/BigMac_Ext/copilot_tmp/boeing747_c29/build/run36/views/tail-rear34.png'
+00:01.968  render           | Saved: '/Volumes/BigMac_Ext/copilot_tmp/boeing747_c29/build/run36/views/tail-rear.png'
+00:02.026  render           | Saved: '/Volumes/BigMac_Ext/copilot_tmp/boeing747_c29/build/run36/views/tail-below34.png'
+00:02.128  render           | Saved: '/Volumes/BigMac_Ext/copilot_tmp/boeing747_c29/build/run36/views/stand-front-head.png'
+00:02.248  render           | Saved: '/Volumes/BigMac_Ext/copilot_tmp/boeing747_c29/build/run36/views/stand-front-port.png'
+00:02.324  render           | Saved: '/Volumes/BigMac_Ext/copilot_tmp/boeing747_c29/build/run36/views/stand-front-stbd.png'
+00:02.388  render           | Saved: '/Volumes/BigMac_Ext/copilot_tmp/boeing747_c29/build/run36/views/stand-side.png'
+00:02.437  render           | Saved: '/Volumes/BigMac_Ext/copilot_tmp/boeing747_c29/build/run36/views/stand-peg.png'
+00:02.500  render           | Saved: '/Volumes/BigMac_Ext/copilot_tmp/boeing747_c29/build/run36/views/takeoff-stand.png'
+00:02.553  render           | Saved: '/Volumes/BigMac_Ext/copilot_tmp/boeing747_c29/build/run36/views/takeoff-stand-full.png'
+00:02.602  render           | Saved: '/Volumes/BigMac_Ext/copilot_tmp/boeing747_c29/build/run36/views/stand.png'
+00:16.126  render           | Saved: '/Volumes/BigMac_Ext/copilot_tmp/boeing747_c29/build/run36/views/cover.png'
+00:36.912  render           | Saved: '/Volumes/BigMac_Ext/copilot_tmp/boeing747_c29/build/run36/views/photo-gear.png'
+00:54.396  render           | Saved: '/Volumes/BigMac_Ext/copilot_tmp/boeing747_c29/build/run36/views/photo-engine.png'
+01:04.963  render           | Saved: '/Volumes/BigMac_Ext/copilot_tmp/boeing747_c29/build/run36/views/photo-wing-underside.png'
+01:17.164  render           | Saved: '/Volumes/BigMac_Ext/copilot_tmp/boeing747_c29/build/run36/views/photo-cabin.png'
+01:32.275  render           | Saved: '/Volumes/BigMac_Ext/copilot_tmp/boeing747_c29/build/run36/views/photo-tail.png'
+01:32.355  render           | Saved: '/Volumes/BigMac_Ext/copilot_tmp/boeing747_c29/build/run36/views/assembly.png'
+BlenderMCP addon registered
+Info: Saved as "Boeing747.blend"
+BlenderMCP addon unregistered
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:31:22)
+
+Blender quit
