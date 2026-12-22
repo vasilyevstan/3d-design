@@ -154,6 +154,14 @@ model, the candidate and the evidence.
   248 for the C28 halves, because every fin layer carries three colours. Slice the real plate first, before any other work.
 - **Prove a slicer setting took effect.** In a height range, Bambu ignored min bead width (byte-identical G-code) and the 0.65 mm
   socket support blockers. Compare the G-code bytes or measure the roads after every settings fix.
+- **Archived print bytes sliced on a stand-in shape do not transfer.** The 747 C31 P3 recipe had been archived on scaled C30
+  surrogate meshes. On the real C31 wing the engine-key mortise roofs sat lower, and the curl gate failed there. Re-slice on the
+  shipped meshes and re-run every plate gate before packing.
+- **A Bambu support enforcer supports the whole overhang island it touches.** In normal(manual) mode, none of the C31 P3 support
+  lay inside the 8–11 mm² enforcer. It spread under the leading edge and into the key socket. Confine it with a blocker, or accept a
+  bounded residual.
+- **Gap windows scale with the layer height.** The 0.21 mm backing window came from the 0.20 mm grid and failed every one-layer gap
+  at 0.24 mm. Rule it as max(0.21, h + 0.01), with controls showing a one-layer gap passes and a two-layer gap fails.
 ## Gates
 - **Gate overhangs against the bed, not only against the part.** The 747 C27 proof v1 passed the per-unit gates. The repaired
   support-aware gate then found bed-side overhangs under the key and shoulder, so v1 was superseded before the owner printed it.
@@ -260,6 +268,17 @@ model, the candidate and the evidence.
 - **A size claim covers only what was measured.** The A380 N4 lead's "main gear exact" covered tyres, wheelbase and track, but not the
   strut station (1.68 mm off) or the strut section. Validate proportions as one table: every row with model, manufacturer value, delta
   and verdict.
+- **rc 0 must mean PASS.** Two C31 gate scripts exited 0 even when a gate failed, so the case wrapper's return codes proved nothing.
+  Make every gate exit non-zero on failure, and have the release gate require the expected result files, each with its own
+  success verdict.
+- **Bind docs claims about bytes and caps to sealed data.** A C31 REVIEW line said every plate was unchanged after P3 had been
+  re-sliced. Wrong cap numbers ("1200 changes", a plate cap quoted as the kit cap) also passed the docs gate. Gate each such
+  sentence against the sealed pack values, and use a control for each wrong claim.
+- **Check shipped scripts against the sealed code hashes, not a staging folder.** The C31 publish set first shipped a c31case.py
+  staged before its last edit, so it was not the code the seal ran. Check every shipped .py against the case's code hashes. Every
+  other shipped file must be a sealed input or identical to main.
+- **Replay the bed-edge rim on the packed plates.** The C31 P3 brim reached 1.84 mm from the bed edge against the 4 mm rule. The rim
+  gate had not been part of the sealed case.
 ## Rendering
 - Blender Workbench shadows paint streaks that look like surface defects. Render with `show_shadows=False` and prove the cause with a probe
   before changing geometry (747 c20).
@@ -437,3 +456,9 @@ model, the candidate and the evidence.
   ruled method before triggering a fallback, and send the method change to the challenger.
 - **Clean up only after the accept.** A builder's mid-round cleanup deleted the slice an existing negative control read, so the control
   had to be replaced. Keep every file a gate or control reads until the lead accepts the release.
+- **Publish from current origin/main and replace the model folder whole.** C31's staged root README was built on an old base and
+  would have reverted another model's row. An overlay copy would have left 114 C29 files behind. Change only this model's README
+  row, `git rm -r` the folder before copying in, and check the staged index before committing (paths, one row, exact file set).
+- **Unanswered owner decisions: proceed digitally, never physically.** With OD1 open for about 18 h under autopilot, the conductor
+  assumed the lead's recommended answers for digital work only. The docs say so, and the decision stays blocking before any print.
+  The case manifest records the assumption, so a veto voids the archives by hash.
