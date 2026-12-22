@@ -1,0 +1,2228 @@
+{
+  "scope": "N5 kit-12: two P2S projects; physical print not performed.",
+  "projects": {
+    "MERIDIAN380-N5-P2S": {
+      "project": [
+        "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n5/kit/k13/MERIDIAN380-N5-P2S/reopened.3mf",
+        "12f5de88bc218db737bbb2aae25c65a99065dc4245ab8f5f21fcedbccb0af7ae"
+      ],
+      "fixpoint": [
+        "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n5/kit/k13/MERIDIAN380-N5-P2S/fixpoint.3mf",
+        "2f084ef0896b5c6a8e5d32f044b8b9cf4954f89068846915806475f74668ac52"
+      ],
+      "plates": [
+        1,
+        2,
+        3,
+        6
+      ],
+      "rows": {
+        "1": {
+          "time": "16h 28m 46s",
+          "seconds": 59326,
+          "grams": 230.73,
+          "transitions": 279,
+          "gcode_sha256": "db98090076dfd7a7adfdf283191c4de1fdf6429b239308ce5da2e4368730c1f9",
+          "spool_grams": [
+            161.15,
+            13.17,
+            24.36,
+            32.05
+          ],
+          "T65535": [
+            [
+              2169542,
+              "after object printing; pull back filament to AMS; M620/M621 S65535"
+            ]
+          ],
+          "objects": {
+            "355": "Fuselage"
+          },
+          "flush_intervals": 280,
+          "first_explicit_select": [
+            3
+          ],
+          "firmware_flush_E_mm": 39590.786500000075,
+          "flush_grams": 119.986021513848,
+          "flush_g_by_destination_slot": {
+            "3": 16.587734000315745,
+            "1": 76.14733849054835,
+            "2": 9.295984042489755,
+            "4": 17.954964980494005
+          },
+          "spool_map": {
+            "1": 161.15,
+            "2": 13.17,
+            "3": 24.36,
+            "4": 32.05
+          }
+        },
+        "2": {
+          "time": "3h 44m 38s",
+          "seconds": 13478,
+          "grams": 43.76,
+          "transitions": 0,
+          "gcode_sha256": "eb4d13c3d9524e73094ad9e0bb91f866b3216d8f6201b2a166e773c8abdae435",
+          "spool_grams": [
+            43.76
+          ],
+          "T65535": [
+            [
+              1095050,
+              "after object printing; pull back filament to AMS; M620/M621 S65535"
+            ]
+          ],
+          "objects": {
+            "356": "Forward-spar",
+            "357": "Aft-spar",
+            "358": "Tail-spar",
+            "359": "Wing-L",
+            "360": "Stabilizer-L",
+            "361": "Wing-R",
+            "362": "Stabilizer-R"
+          },
+          "flush_intervals": 0,
+          "first_explicit_select": [],
+          "firmware_flush_E_mm": 0.0,
+          "flush_grams": 0.0,
+          "flush_g_by_destination_slot": {},
+          "spool_map": {
+            "3": 43.76
+          }
+        },
+        "3": {
+          "time": "6h 5m 53s",
+          "seconds": 21953,
+          "grams": 83.95,
+          "transitions": 168,
+          "gcode_sha256": "106e8fd7e89ba0dcfee924453f582db31765e21dc8f4af40402f06f2a36c807f",
+          "spool_grams": [
+            54.94,
+            4.91,
+            24.1
+          ],
+          "T65535": [
+            [
+              600477,
+              "after object printing; pull back filament to AMS; M620/M621 S65535"
+            ]
+          ],
+          "objects": {
+            "363": "GP7270-InL",
+            "364": "GP7270-OutL",
+            "365": "GP7270-InR",
+            "366": "GP7270-OutR"
+          },
+          "flush_intervals": 169,
+          "first_explicit_select": [
+            1
+          ],
+          "firmware_flush_E_mm": 19148.25530000003,
+          "flush_grams": 58.03175878757683,
+          "flush_g_by_destination_slot": {
+            "1": 38.11367389342589,
+            "3": 16.608063029018197,
+            "2": 3.310021865132705
+          },
+          "spool_map": {
+            "1": 54.94,
+            "2": 4.91,
+            "3": 24.1
+          }
+        },
+        "6": {
+          "time": "1h 38m 25s",
+          "seconds": 5905,
+          "grams": 28.85,
+          "transitions": 0,
+          "gcode_sha256": "f65c4a995277dd88e58e2857bde8c274b8a3053451138195d362ea04c53e68f6",
+          "spool_grams": [
+            28.85
+          ],
+          "T65535": [
+            [
+              216178,
+              "after object printing; pull back filament to AMS; M620/M621 S65535"
+            ]
+          ],
+          "objects": {
+            "367": "Stand",
+            "368": "N-doors"
+          },
+          "flush_intervals": 0,
+          "first_explicit_select": [],
+          "firmware_flush_E_mm": 0.0,
+          "flush_grams": 0.0,
+          "flush_g_by_destination_slot": {},
+          "spool_map": {
+            "1": 28.85
+          }
+        }
+      },
+      "reopen_identical": false,
+      "gates": {
+        "1": {
+          "isolated": [
+            [
+              "Fuselage",
+              36,
+              0.14637951813550637,
+              [
+                35.4019193467926,
+                35.406919346792606,
+                35.844992166984255,
+                35.8410806532074
+              ]
+            ],
+            [
+              "Fuselage",
+              502,
+              0.24328628798007249,
+              [
+                204.82795414276245,
+                203.45795414276245,
+                205.41404585723757,
+                204.04404585723756
+              ]
+            ]
+          ],
+          "components": {
+            "Fuselage": 1
+          },
+          "support_contact": [],
+          "layers": 750,
+          "pass": false
+        },
+        "2": {
+          "isolated": [
+            [
+              "Wing-R",
+              159,
+              2.3552884376478715,
+              [
+                76.40548907136967,
+                30.508109081045067,
+                80.86089091895494,
+                31.372510928630334
+              ]
+            ],
+            [
+              "Wing-L",
+              159,
+              2.3550514463940426,
+              [
+                76.40548907136967,
+                51.808489071369664,
+                80.86091919310364,
+                52.67291919310363
+              ]
+            ],
+            [
+              "Wing-R",
+              431,
+              1.4136633920397548,
+              [
+                93.69981808481054,
+                24.753805843833188,
+                97.0641941561668,
+                25.555181915189443
+              ]
+            ],
+            [
+              "Wing-L",
+              431,
+              1.4091833862613912,
+              [
+                93.73196794617618,
+                57.625967946176175,
+                97.07058229946136,
+                58.42758229946136
+              ]
+            ],
+            [
+              "Wing-R",
+              715,
+              1.3642021519089762,
+              [
+                109.03830143560738,
+                21.77132925176052,
+                112.38267074823949,
+                22.468127238485323
+              ]
+            ],
+            [
+              "Forward-spar",
+              715,
+              1.3644175510740777,
+              [
+                109.03782497136017,
+                60.71282497136016,
+                112.38267074823949,
+                61.41067074823948
+              ]
+            ]
+          ],
+          "components": {
+            "Forward-spar": 3,
+            "Aft-spar": 2,
+            "Tail-spar": 1,
+            "Wing-L": 2,
+            "Stabilizer-L": 2,
+            "Wing-R": 1,
+            "Stabilizer-R": 1
+          },
+          "support_contact": [],
+          "layers": 1183,
+          "pass": false
+        },
+        "3": {
+          "isolated": [],
+          "components": {
+            "GP7270-InL": 1,
+            "GP7270-OutL": 1,
+            "GP7270-InR": 1,
+            "GP7270-OutR": 1
+          },
+          "support_contact": [],
+          "layers": 278,
+          "pass": true
+        },
+        "6": {
+          "verified_moves": 185447,
+          "kit_moves": 185447,
+          "identical_moves": 183714,
+          "y_shift_mm": 0.001,
+          "verified": [
+            5905,
+            28.85
+          ],
+          "kit": [
+            5905,
+            28.85
+          ],
+          "deposits": {
+            "same_layers": true,
+            "aligned_shift_mm": [
+              0.0,
+              0.0
+            ],
+            "max_symdiff_mm2": 0.8045200547346486,
+            "worst_layer": 20,
+            "max_feature_length_excess_mm": 0.0,
+            "max_volume_or_width_excess": 0.0,
+            "max_shift_mm": 0.0010000000000047748,
+            "max_break_offset_mm": 0.0010000000000047748,
+            "failed_layers": [],
+            "one_sided_features": [],
+            "waived_layers_A5": [],
+            "max_waived_break_mm": 0.0,
+            "max_waived_shift_mm": 0.0,
+            "max_purge_volume_dev_mm3": 0.0,
+            "pass_": true
+          },
+          "A5_controls": {},
+          "pass": true
+        }
+      },
+      "reproducibility": {
+        "1": {
+          "cost_identical": false,
+          "moves_identical": false,
+          "deposits": {
+            "same_layers": true,
+            "aligned_shift_mm": [
+              0.0,
+              0.0
+            ],
+            "max_symdiff_mm2": 0.902451592008071,
+            "worst_layer": 284,
+            "max_feature_length_excess_mm": 0.0,
+            "max_volume_or_width_excess": 0.028669453069676276,
+            "max_shift_mm": 0.012179676114414763,
+            "max_break_offset_mm": 0.012179676114417119,
+            "failed_layers": [
+              284
+            ],
+            "one_sided_features": [],
+            "waived_layers_A5": [],
+            "max_waived_break_mm": 0.0,
+            "max_waived_shift_mm": 0.0,
+            "max_purge_volume_dev_mm3": 0.0,
+            "pass_": false
+          },
+          "controls": {
+            "deleted_bead": {
+              "same_layers": true,
+              "aligned_shift_mm": [
+                0.0,
+                0.0
+              ],
+              "max_symdiff_mm2": 16.16456542771923,
+              "worst_layer": 1,
+              "max_feature_length_excess_mm": 34.944,
+              "max_volume_or_width_excess": 17.266409581866085,
+              "max_shift_mm": 0.5,
+              "max_break_offset_mm": 0.0,
+              "failed_layers": [
+                1
+              ],
+              "one_sided_features": [],
+              "waived_layers_A5": [],
+              "max_waived_break_mm": 0.0,
+              "max_waived_shift_mm": 0.0,
+              "max_purge_volume_dev_mm3": 0.0,
+              "pass_": false
+            },
+            "half_width": {
+              "same_layers": true,
+              "aligned_shift_mm": [
+                0.0,
+                0.0
+              ],
+              "max_symdiff_mm2": 8.147080391293557,
+              "worst_layer": 1,
+              "max_feature_length_excess_mm": 0.0,
+              "max_volume_or_width_excess": 8.516521054073122,
+              "max_shift_mm": 2.842170943040401e-14,
+              "max_break_offset_mm": 0.0,
+              "failed_layers": [
+                1
+              ],
+              "one_sided_features": [],
+              "waived_layers_A5": [],
+              "max_waived_break_mm": 0.0,
+              "max_waived_shift_mm": 0.0,
+              "max_purge_volume_dev_mm3": 0.0,
+              "pass_": false
+            },
+            "wrong_tool": {
+              "same_layers": true,
+              "aligned_shift_mm": [
+                0.0,
+                0.0
+              ],
+              "max_symdiff_mm2": 0.0,
+              "worst_layer": 0,
+              "max_feature_length_excess_mm": 34.999,
+              "max_volume_or_width_excess": 17.477277278530295,
+              "max_shift_mm": "inf",
+              "max_break_offset_mm": "inf",
+              "failed_layers": [
+                1
+              ],
+              "one_sided_features": [
+                [
+                  1,
+                  [
+                    "Prime tower/T4"
+                  ]
+                ]
+              ],
+              "waived_layers_A5": [],
+              "max_waived_break_mm": 0.0,
+              "max_waived_shift_mm": 0.0,
+              "max_purge_volume_dev_mm3": 0.0,
+              "pass_": false
+            },
+            "wall_shift_003": {
+              "same_layers": true,
+              "aligned_shift_mm": [
+                0.0,
+                0.0
+              ],
+              "max_symdiff_mm2": 13.708810446051892,
+              "worst_layer": 1,
+              "max_feature_length_excess_mm": 0.0,
+              "max_volume_or_width_excess": 0.0,
+              "max_shift_mm": 0.030000000000001137,
+              "max_break_offset_mm": 0.030000000000001137,
+              "failed_layers": [
+                1
+              ],
+              "one_sided_features": [],
+              "waived_layers_A5": [],
+              "max_waived_break_mm": 0.0,
+              "max_waived_shift_mm": 0.0,
+              "max_purge_volume_dev_mm3": 0.0,
+              "pass_": false
+            },
+            "moved_support_02": {
+              "same_layers": true,
+              "aligned_shift_mm": [
+                0.0,
+                0.0
+              ],
+              "max_symdiff_mm2": 8.362826946678808,
+              "worst_layer": 1,
+              "max_feature_length_excess_mm": 0.0,
+              "max_volume_or_width_excess": 0.0,
+              "max_shift_mm": 0.19999999999998863,
+              "max_break_offset_mm": 0.19999999999998863,
+              "failed_layers": [
+                1
+              ],
+              "one_sided_features": [],
+              "waived_layers_A5": [],
+              "max_waived_break_mm": 0.0,
+              "max_waived_shift_mm": 0.0,
+              "max_purge_volume_dev_mm3": 0.0,
+              "pass_": false
+            }
+          },
+          "fixpoint_gate": {
+            "isolated": 2,
+            "components": {
+              "Fuselage": 1
+            },
+            "support_contact": [],
+            "same_as_delivered": true
+          },
+          "pass": false
+        },
+        "2": {
+          "cost_identical": true,
+          "moves_identical": true,
+          "deposits": {
+            "same_layers": true,
+            "aligned_shift_mm": [
+              0.0,
+              0.0
+            ],
+            "max_symdiff_mm2": 0.0,
+            "worst_layer": 0,
+            "max_feature_length_excess_mm": 0.0,
+            "max_volume_or_width_excess": 0.0,
+            "max_shift_mm": 0.0,
+            "max_break_offset_mm": 0.0,
+            "failed_layers": [],
+            "one_sided_features": [],
+            "waived_layers_A5": [],
+            "max_waived_break_mm": 0.0,
+            "max_waived_shift_mm": 0.0,
+            "max_purge_volume_dev_mm3": 0.0,
+            "pass_": true
+          },
+          "controls": {
+            "deleted_bead": {
+              "same_layers": true,
+              "aligned_shift_mm": [
+                0.0,
+                0.0
+              ],
+              "max_symdiff_mm2": 2.130134273899726,
+              "worst_layer": 1,
+              "max_feature_length_excess_mm": 5.570394819699536,
+              "max_volume_or_width_excess": 2.29143158648033,
+              "max_shift_mm": 2.2083964790209154,
+              "max_break_offset_mm": 0.0,
+              "failed_layers": [
+                1
+              ],
+              "one_sided_features": [],
+              "waived_layers_A5": [],
+              "max_waived_break_mm": 0.0,
+              "max_waived_shift_mm": 0.0,
+              "max_purge_volume_dev_mm3": 0.0,
+              "pass_": false
+            },
+            "half_width": {
+              "same_layers": true,
+              "aligned_shift_mm": [
+                0.0,
+                0.0
+              ],
+              "max_symdiff_mm2": 1.030589563504845,
+              "worst_layer": 1,
+              "max_feature_length_excess_mm": 0.0,
+              "max_volume_or_width_excess": 1.1109547677624376,
+              "max_shift_mm": 1.4210854715202004e-14,
+              "max_break_offset_mm": 0.0,
+              "failed_layers": [
+                1
+              ],
+              "one_sided_features": [],
+              "waived_layers_A5": [],
+              "max_waived_break_mm": 0.0,
+              "max_waived_shift_mm": 0.0,
+              "max_purge_volume_dev_mm3": 0.0,
+              "pass_": false
+            },
+            "wrong_tool": {
+              "same_layers": true,
+              "aligned_shift_mm": [
+                0.0,
+                0.0
+              ],
+              "max_symdiff_mm2": 0.0,
+              "worst_layer": 0,
+              "max_feature_length_excess_mm": 5.728394819699541,
+              "max_volume_or_width_excess": 2.353592683798351,
+              "max_shift_mm": 2.2083964790209154,
+              "max_break_offset_mm": 0.0,
+              "failed_layers": [
+                1
+              ],
+              "one_sided_features": [
+                [
+                  1,
+                  [
+                    "Outer wall/T3"
+                  ]
+                ]
+              ],
+              "waived_layers_A5": [],
+              "max_waived_break_mm": 0.0,
+              "max_waived_shift_mm": 0.0,
+              "max_purge_volume_dev_mm3": 0.0,
+              "pass_": false
+            },
+            "wall_shift_003": {
+              "same_layers": true,
+              "aligned_shift_mm": [
+                0.0,
+                0.0
+              ],
+              "max_symdiff_mm2": 2.0238468183898246,
+              "worst_layer": 1,
+              "max_feature_length_excess_mm": 0.0,
+              "max_volume_or_width_excess": 0.0,
+              "max_shift_mm": 0.030000000000001137,
+              "max_break_offset_mm": 0.030000000000001137,
+              "failed_layers": [
+                1
+              ],
+              "one_sided_features": [],
+              "waived_layers_A5": [],
+              "max_waived_break_mm": 0.0,
+              "max_waived_shift_mm": 0.0,
+              "max_purge_volume_dev_mm3": 0.0,
+              "pass_": false
+            },
+            "moved_support_02": "N/A: no support beads"
+          },
+          "pass": true
+        },
+        "3": {
+          "cost_identical": true,
+          "moves_identical": true,
+          "deposits": {
+            "same_layers": true,
+            "aligned_shift_mm": [
+              0.0,
+              0.0
+            ],
+            "max_symdiff_mm2": 0.0,
+            "worst_layer": 0,
+            "max_feature_length_excess_mm": 0.0,
+            "max_volume_or_width_excess": 0.0,
+            "max_shift_mm": 2.842170943040401e-14,
+            "max_break_offset_mm": 0.0,
+            "failed_layers": [],
+            "one_sided_features": [],
+            "waived_layers_A5": [],
+            "max_waived_break_mm": 0.0,
+            "max_waived_shift_mm": 0.0,
+            "max_purge_volume_dev_mm3": 0.0,
+            "pass_": true
+          },
+          "controls": {
+            "deleted_bead": {
+              "same_layers": true,
+              "aligned_shift_mm": [
+                0.0,
+                0.0
+              ],
+              "max_symdiff_mm2": 17.2784792460754,
+              "worst_layer": 1,
+              "max_feature_length_excess_mm": 34.892,
+              "max_volume_or_width_excess": 16.996496339434618,
+              "max_shift_mm": 0.75,
+              "max_break_offset_mm": 0.0,
+              "failed_layers": [
+                1
+              ],
+              "one_sided_features": [],
+              "waived_layers_A5": [],
+              "max_waived_break_mm": 0.0,
+              "max_waived_shift_mm": 0.0,
+              "max_purge_volume_dev_mm3": 0.0,
+              "pass_": false
+            },
+            "half_width": {
+              "same_layers": true,
+              "aligned_shift_mm": [
+                0.0,
+                0.0
+              ],
+              "max_symdiff_mm2": 8.650352040937182,
+              "worst_layer": 1,
+              "max_feature_length_excess_mm": 0.0,
+              "max_volume_or_width_excess": 8.246607811641711,
+              "max_shift_mm": 2.842170943040401e-14,
+              "max_break_offset_mm": 0.0,
+              "failed_layers": [
+                1
+              ],
+              "one_sided_features": [],
+              "waived_layers_A5": [],
+              "max_waived_break_mm": 0.0,
+              "max_waived_shift_mm": 0.0,
+              "max_purge_volume_dev_mm3": 0.0,
+              "pass_": false
+            },
+            "wrong_tool": {
+              "same_layers": true,
+              "aligned_shift_mm": [
+                0.0,
+                0.0
+              ],
+              "max_symdiff_mm2": 0.0,
+              "worst_layer": 0,
+              "max_feature_length_excess_mm": 34.999,
+              "max_volume_or_width_excess": 17.477277278530295,
+              "max_shift_mm": "inf",
+              "max_break_offset_mm": "inf",
+              "failed_layers": [
+                1
+              ],
+              "one_sided_features": [
+                [
+                  1,
+                  [
+                    "Prime tower/T1"
+                  ]
+                ]
+              ],
+              "waived_layers_A5": [],
+              "max_waived_break_mm": 0.0,
+              "max_waived_shift_mm": 0.0,
+              "max_purge_volume_dev_mm3": 0.0,
+              "pass_": false
+            },
+            "wall_shift_003": {
+              "same_layers": true,
+              "aligned_shift_mm": [
+                0.0,
+                0.0
+              ],
+              "max_symdiff_mm2": 6.945102949158524,
+              "worst_layer": 1,
+              "max_feature_length_excess_mm": 0.0,
+              "max_volume_or_width_excess": 0.0,
+              "max_shift_mm": 0.030000000000001137,
+              "max_break_offset_mm": 0.030000000000001137,
+              "failed_layers": [
+                1
+              ],
+              "one_sided_features": [],
+              "waived_layers_A5": [],
+              "max_waived_break_mm": 0.0,
+              "max_waived_shift_mm": 0.0,
+              "max_purge_volume_dev_mm3": 0.0,
+              "pass_": false
+            },
+            "moved_support_02": "N/A: no support beads"
+          },
+          "pass": true
+        },
+        "6": {
+          "cost_identical": true,
+          "moves_identical": true,
+          "deposits": {
+            "same_layers": true,
+            "aligned_shift_mm": [
+              0.0,
+              0.0
+            ],
+            "max_symdiff_mm2": 0.0,
+            "worst_layer": 0,
+            "max_feature_length_excess_mm": 0.0,
+            "max_volume_or_width_excess": 0.0,
+            "max_shift_mm": 0.0,
+            "max_break_offset_mm": 0.0,
+            "failed_layers": [],
+            "one_sided_features": [],
+            "waived_layers_A5": [],
+            "max_waived_break_mm": 0.0,
+            "max_waived_shift_mm": 0.0,
+            "max_purge_volume_dev_mm3": 0.0,
+            "pass_": true
+          },
+          "controls": {
+            "deleted_bead": {
+              "same_layers": true,
+              "aligned_shift_mm": [
+                0.0,
+                0.0
+              ],
+              "max_symdiff_mm2": 0.16969689821708842,
+              "worst_layer": 1,
+              "max_feature_length_excess_mm": 0.7275437932011599,
+              "max_volume_or_width_excess": 0.3056481061236061,
+              "max_shift_mm": 0.3867718966005625,
+              "max_break_offset_mm": 0.0,
+              "failed_layers": [
+                1
+              ],
+              "one_sided_features": [],
+              "waived_layers_A5": [],
+              "max_waived_break_mm": 0.0,
+              "max_waived_shift_mm": 0.0,
+              "max_purge_volume_dev_mm3": 0.0,
+              "pass_": false
+            },
+            "half_width": {
+              "same_layers": true,
+              "aligned_shift_mm": [
+                0.0,
+                0.0
+              ],
+              "max_symdiff_mm2": 0.09129074354779951,
+              "worst_layer": 1,
+              "max_feature_length_excess_mm": 0.0,
+              "max_volume_or_width_excess": 0.14626089671341674,
+              "max_shift_mm": 2.842170943040401e-14,
+              "max_break_offset_mm": 0.0,
+              "failed_layers": [
+                1
+              ],
+              "one_sided_features": [],
+              "waived_layers_A5": [],
+              "max_waived_break_mm": 0.0,
+              "max_waived_shift_mm": 0.0,
+              "max_purge_volume_dev_mm3": 0.0,
+              "pass_": false
+            },
+            "wrong_tool": {
+              "same_layers": true,
+              "aligned_shift_mm": [
+                0.0,
+                0.0
+              ],
+              "max_symdiff_mm2": 0.0,
+              "worst_layer": 0,
+              "max_feature_length_excess_mm": 0.7725437932011566,
+              "max_volume_or_width_excess": 0.3134556444015591,
+              "max_shift_mm": 0.3867718966005625,
+              "max_break_offset_mm": 0.0,
+              "failed_layers": [
+                1
+              ],
+              "one_sided_features": [
+                [
+                  1,
+                  [
+                    "Outer wall/T1"
+                  ]
+                ]
+              ],
+              "waived_layers_A5": [],
+              "max_waived_break_mm": 0.0,
+              "max_waived_shift_mm": 0.0,
+              "max_purge_volume_dev_mm3": 0.0,
+              "pass_": false
+            },
+            "wall_shift_003": {
+              "same_layers": true,
+              "aligned_shift_mm": [
+                0.0,
+                0.0
+              ],
+              "max_symdiff_mm2": 1.1591628599816952,
+              "worst_layer": 1,
+              "max_feature_length_excess_mm": 0.0,
+              "max_volume_or_width_excess": 0.0,
+              "max_shift_mm": 0.030000000000001137,
+              "max_break_offset_mm": 0.030000000000001137,
+              "failed_layers": [
+                1
+              ],
+              "one_sided_features": [],
+              "waived_layers_A5": [],
+              "max_waived_break_mm": 0.0,
+              "max_waived_shift_mm": 0.0,
+              "max_purge_volume_dev_mm3": 0.0,
+              "pass_": false
+            },
+            "moved_support_02": {
+              "same_layers": true,
+              "aligned_shift_mm": [
+                0.0,
+                0.0
+              ],
+              "max_symdiff_mm2": 0.834896671746321,
+              "worst_layer": 1,
+              "max_feature_length_excess_mm": 0.0,
+              "max_volume_or_width_excess": 0.0,
+              "max_shift_mm": 0.20000000000000284,
+              "max_break_offset_mm": 0.20000000000000284,
+              "failed_layers": [
+                1
+              ],
+              "one_sided_features": [],
+              "waived_layers_A5": [],
+              "max_waived_break_mm": 0.0,
+              "max_waived_shift_mm": 0.0,
+              "max_purge_volume_dev_mm3": 0.0,
+              "pass_": false
+            }
+          },
+          "pass": true
+        }
+      },
+      "placed": {
+        "Fuselage": [
+          25.794969070022574,
+          25.794969070022574,
+          -6.6201653448901325
+        ],
+        "Forward-spar": [
+          301.5398318782226,
+          -161.46400476460937,
+          0.0
+        ],
+        "Aft-spar": [
+          252.68320778203125,
+          -161.9731060316797,
+          0.0
+        ],
+        "Tail-spar": [
+          235.82776910078124,
+          -162.77312433222656,
+          0.0
+        ],
+        "Wing-L": [
+          125.30182939941403,
+          177.12846766171876,
+          0.0
+        ],
+        "Stabilizer-L": [
+          384.4179874638672,
+          -130.15832519871094,
+          0.0
+        ],
+        "Wing-R": [
+          125.30182939941403,
+          -93.94711253710938,
+          0.0
+        ],
+        "Stabilizer-R": [
+          90.27996331347654,
+          -97.06764979871093,
+          0.0
+        ],
+        "GP7270-InL": [
+          -86.79813032070312,
+          -406.8771924879883,
+          0.0
+        ],
+        "GP7270-OutL": [
+          -58.05720966019531,
+          -514.5175955355469,
+          0.0
+        ],
+        "GP7270-InR": [
+          -162.98156704433592,
+          -406.8771924879883,
+          0.0
+        ],
+        "GP7270-OutR": [
+          -134.24068473382812,
+          -514.5175955355469,
+          0.0
+        ],
+        "Stand": [
+          307.2000017773926,
+          -307.2000000408203,
+          0.0
+        ],
+        "N-doors": [
+          307.200001860332,
+          -307.19999999730464,
+          0.0
+        ]
+      },
+      "process": {
+        "wipe_tower_x": [
+          "16",
+          "16",
+          "16",
+          "15"
+        ],
+        "wipe_tower_y": [
+          "194",
+          "194",
+          "194",
+          "220"
+        ],
+        "layer_height": "0.12"
+      },
+      "objects": [
+        {
+          "name": "Fuselage",
+          "plate": 1,
+          "mirror": false,
+          "files": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n5/kit/k13/P1-Fuselage-1.stl",
+              1
+            ],
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n5/kit/k13/P1-Fuselage-2.stl",
+              2
+            ],
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n5/kit/k13/P1-Fuselage-3.stl",
+              3
+            ],
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n5/kit/k13/P1-Fuselage-4.stl",
+              4
+            ],
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n5/kit/k13/P1-Blocker-BR.stl",
+              1
+            ],
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n5/kit/k13/P1-Blocker-BL.stl",
+              1
+            ],
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n5/kit/k13/P1-Blocker-N.stl",
+              1
+            ]
+          ],
+          "sources": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n5/p1-c02/body-n5-0.12/Fuselage-1.stl",
+              "1bfcb2bd7d3cbe805a6004d8d286911f36cfafcafd51819f5edb69155255adbb"
+            ],
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n5/p1-c02/body-n5-0.12/Fuselage-2.stl",
+              "105ac1755bcd499f74a8c8ab586ac1d199880b55ac121bfb926e452a7d12a704"
+            ],
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n5/p1-c02/body-n5-0.12/Fuselage-3.stl",
+              "4dabf1631b8cdd21abb3124a09e022aa5a0b6b1257a0556a4b8f210f08ef6557"
+            ],
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n5/p1-c02/body-n5-0.12/Fuselage-4.stl",
+              "0daebea3de8a56588daa130aa275e6fe8dadca6f1f82571526b9bf64b1efdac9"
+            ],
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n5/p1-c02/body-n5-0.12/Blocker-BR.stl",
+              "a7b4b1c8c0d53b3c620c2fe3fd82f5fcd98d648ffe76aa864fddf808b2d16c9b"
+            ],
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n5/p1-c02/body-n5-0.12/Blocker-BL.stl",
+              "4bb40db0e88ef16d135ccfa386488603e816577c61d4e951d71768b2ea6dee35"
+            ],
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n5/p1-c02/body-n5-0.12/Blocker-N.stl",
+              "c04f7cd29d68402ad1af0896e73e22bcd9409d1b37c9ccd04860caf8a58aac7a"
+            ]
+          ]
+        },
+        {
+          "name": "Forward-spar",
+          "plate": 2,
+          "mirror": false,
+          "files": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n5/kit/k13/P2-Forward-spar-3.stl",
+              3
+            ]
+          ],
+          "sources": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n5/surf/s1/surfaces-1.45460-0.12/Forward-spar-3.stl",
+              "6afafa15dffbf61ccf0804752a4ff6047f074c8fac809944a0de2b851e301504"
+            ]
+          ]
+        },
+        {
+          "name": "Aft-spar",
+          "plate": 2,
+          "mirror": false,
+          "files": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n5/kit/k13/P2-Aft-spar-3.stl",
+              3
+            ]
+          ],
+          "sources": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n5/surf/s1/surfaces-1.45460-0.12/Aft-spar-3.stl",
+              "b5b787e0d363cd2181c3e06d7e2d6ee7e02d17febd401357174bccafc3ba1fc4"
+            ]
+          ]
+        },
+        {
+          "name": "Tail-spar",
+          "plate": 2,
+          "mirror": false,
+          "files": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n5/kit/k13/P2-Tail-spar-3.stl",
+              3
+            ]
+          ],
+          "sources": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n5/surf/s1/surfaces-1.45460-0.12/Tail-spar-3.stl",
+              "9b725132f9ca15e30bf7077df840dd3b5ca7afcf085a9f146b27bb95520be953"
+            ]
+          ]
+        },
+        {
+          "name": "Wing-L",
+          "plate": 2,
+          "mirror": false,
+          "files": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n5/kit/k13/P2-Wing-L-3.stl",
+              3
+            ]
+          ],
+          "sources": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n5/surf/s1/surfaces-1.45460-0.12/Wing-L-3.stl",
+              "63d72b3a55be424a0f6c908bce572154389ab1cea96ae97117d65891c77c7e04"
+            ]
+          ]
+        },
+        {
+          "name": "Stabilizer-L",
+          "plate": 2,
+          "mirror": false,
+          "files": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n5/kit/k13/P2-Stabilizer-L-3.stl",
+              3
+            ]
+          ],
+          "sources": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n5/surf/s1/surfaces-1.45460-0.12/Stabilizer-L-3.stl",
+              "1bf5e390c3c1b0b8ed29329d58b12900ae8301f4975213a9870438d5af30aacd"
+            ]
+          ]
+        },
+        {
+          "name": "Wing-R",
+          "plate": 2,
+          "mirror": false,
+          "files": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n5/kit/k13/P2-Wing-R-3.stl",
+              3
+            ]
+          ],
+          "sources": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n5/surf/s1/surfaces-1.45460-0.12/Wing-R-3.stl",
+              "0cc850b87cf4b3f62fc14b727d845ae80c0d8ed67cb01106d6ddbb55eee20e18"
+            ]
+          ]
+        },
+        {
+          "name": "Stabilizer-R",
+          "plate": 2,
+          "mirror": false,
+          "files": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n5/kit/k13/P2-Stabilizer-R-3.stl",
+              3
+            ]
+          ],
+          "sources": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n5/surf/s1/surfaces-1.45460-0.12/Stabilizer-R-3.stl",
+              "b0acd5f788293131c99fa09bb293bcad97d7672b9c92a2dc96b26d94142b103a"
+            ]
+          ]
+        },
+        {
+          "name": "GP7270-InL",
+          "plate": 3,
+          "mirror": false,
+          "files": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n5/kit/k13/P3-GP7270-InL-1.stl",
+              1
+            ],
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n5/kit/k13/P3-GP7270-InL-2.stl",
+              2
+            ],
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n5/kit/k13/P3-GP7270-InL-3.stl",
+              3
+            ]
+          ],
+          "sources": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n5/p0/engines-1.45460-0.12/GP7270-InL-1.stl",
+              "0b300e8edb165c9c6bb3d064e4c56ac1327258469e9eb700175477ce9d3e8e05"
+            ],
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n5/p0/engines-1.45460-0.12/GP7270-InL-2.stl",
+              "8e87ca73934df27cace8045c40a9500897c1443fe6ce6dab27b00d71e640acbd"
+            ],
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n5/p0/engines-1.45460-0.12/GP7270-InL-3.stl",
+              "89a67c99ca3cbac7dc1c9bda25ae2eb29cbb41157173bf74a098d28a3419f1fb"
+            ]
+          ]
+        },
+        {
+          "name": "GP7270-OutL",
+          "plate": 3,
+          "mirror": false,
+          "files": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n5/kit/k13/P3-GP7270-OutL-1.stl",
+              1
+            ],
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n5/kit/k13/P3-GP7270-OutL-2.stl",
+              2
+            ],
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n5/kit/k13/P3-GP7270-OutL-3.stl",
+              3
+            ]
+          ],
+          "sources": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n5/p0/engines-1.45460-0.12/GP7270-OutL-1.stl",
+              "4e996d3a5dc3e052d8e7e0a28494fa7701176da92c602a80bca8cd7b370465c4"
+            ],
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n5/p0/engines-1.45460-0.12/GP7270-OutL-2.stl",
+              "6cc2d815519722a16897b1964bedcbb5170dbca44201bda2cb481bacd16fd91f"
+            ],
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n5/p0/engines-1.45460-0.12/GP7270-OutL-3.stl",
+              "5b4f69fa0ecc771abd6e8cc66050c9ca110076275b7dab9af2f7cb9ba33c992b"
+            ]
+          ]
+        },
+        {
+          "name": "GP7270-InR",
+          "plate": 3,
+          "mirror": false,
+          "files": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n5/kit/k13/P3-GP7270-InR-1.stl",
+              1
+            ],
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n5/kit/k13/P3-GP7270-InR-2.stl",
+              2
+            ],
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n5/kit/k13/P3-GP7270-InR-3.stl",
+              3
+            ]
+          ],
+          "sources": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n5/p0/engines-1.45460-0.12/GP7270-InR-1.stl",
+              "c8e4c183b2b18a19409bd21e0b57b798341ad4f1c0c124c9ba759ecda6a0a67c"
+            ],
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n5/p0/engines-1.45460-0.12/GP7270-InR-2.stl",
+              "f0ab141488f624d18b368c4e0d46426dc4daedd54d1fd29d977d3fe986a40a1f"
+            ],
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n5/p0/engines-1.45460-0.12/GP7270-InR-3.stl",
+              "77319a6a697455d6b6104f0cd988d4dc674927fb317935c1f6fa6fe563227873"
+            ]
+          ]
+        },
+        {
+          "name": "GP7270-OutR",
+          "plate": 3,
+          "mirror": false,
+          "files": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n5/kit/k13/P3-GP7270-OutR-1.stl",
+              1
+            ],
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n5/kit/k13/P3-GP7270-OutR-2.stl",
+              2
+            ],
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n5/kit/k13/P3-GP7270-OutR-3.stl",
+              3
+            ]
+          ],
+          "sources": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n5/p0/engines-1.45460-0.12/GP7270-OutR-1.stl",
+              "a0b4bef33645e67d530789d765c218cf1a557b937e48f5841022a301a4ebafd7"
+            ],
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n5/p0/engines-1.45460-0.12/GP7270-OutR-2.stl",
+              "a029f71e4c340a84d225bdbe33cf9b9ded351defcf89e06887234eab44fd3b5f"
+            ],
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n5/p0/engines-1.45460-0.12/GP7270-OutR-3.stl",
+              "1896f82508c1e08970e07247d60ded635d4c3b508968a107ff0a42f87615158f"
+            ]
+          ]
+        },
+        {
+          "name": "Stand",
+          "plate": 6,
+          "mirror": false,
+          "files": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n5/kit/k13/P6-Stand-1.stl",
+              1
+            ]
+          ],
+          "sources": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n5/stand/s9/Stand-1.stl",
+              "010c4eec6a6220826ed0b6d585dab807a08993aaf54cf4693e4fdb7b40a69214"
+            ]
+          ]
+        },
+        {
+          "name": "N-doors",
+          "plate": 6,
+          "mirror": false,
+          "files": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n5/kit/k13/P6-N-doors-1.stl",
+              1
+            ]
+          ],
+          "sources": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n5/stand/s9/N-doors-1.stl",
+              "db3ef1c5db8c44cb7eef30bcbe733fe902c0857f5e5e5882d99107ede23dab42"
+            ]
+          ]
+        }
+      ],
+      "pass": false
+    },
+    "MERIDIAN380-N5-gear-P2S": {
+      "project": [
+        "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n5/kit/k13/MERIDIAN380-N5-gear-P2S/reopened.3mf",
+        "55007f40b02e79886989a03966d6a29f8ae6ff6a6a0ed6fe266028e954317e38"
+      ],
+      "fixpoint": [
+        "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n5/kit/k13/MERIDIAN380-N5-gear-P2S/fixpoint.3mf",
+        "fc7cb2521ecae7220061eb16a62cf6372b2107213cc979d9df7268ba6b248a31"
+      ],
+      "plates": [
+        4,
+        5
+      ],
+      "rows": {
+        "4": {
+          "time": "26m 14s",
+          "seconds": 1574,
+          "grams": 1.66,
+          "transitions": 0,
+          "gcode_sha256": "e95045d7829a2904b1ca693e511f8fe671e76005251f9ec2eec811e354d303a0",
+          "spool_grams": [
+            1.66
+          ],
+          "T65535": [
+            [
+              98975,
+              "after object printing; pull back filament to AMS; M620/M621 S65535"
+            ]
+          ],
+          "objects": {
+            "145": "WR-bogie",
+            "146": "WL-bogie",
+            "147": "BR-bogie",
+            "148": "BL-bogie",
+            "149": "N-wheels"
+          },
+          "flush_intervals": 0,
+          "first_explicit_select": [],
+          "firmware_flush_E_mm": 0.0,
+          "flush_grams": 0.0,
+          "flush_g_by_destination_slot": {},
+          "spool_map": {
+            "2": 1.66
+          }
+        },
+        "5": {
+          "time": "12m 9s",
+          "seconds": 729,
+          "grams": 0.37,
+          "transitions": 0,
+          "gcode_sha256": "7aaa3abac6d277d723aa30045ad63a170cdee2a37c6d2a3f159a96805ad6e7dc",
+          "spool_grams": [
+            0.37
+          ],
+          "T65535": [
+            [
+              30639,
+              "after object printing; pull back filament to AMS; M620/M621 S65535"
+            ]
+          ],
+          "objects": {
+            "150": "WR-leg",
+            "151": "WL-leg",
+            "152": "BR-leg",
+            "153": "BL-leg",
+            "154": "N-leg"
+          },
+          "flush_intervals": 0,
+          "first_explicit_select": [],
+          "firmware_flush_E_mm": 0.0,
+          "flush_grams": 0.0,
+          "flush_g_by_destination_slot": {},
+          "spool_map": {
+            "3": 0.37
+          }
+        }
+      },
+      "reopen_identical": false,
+      "gates": {
+        "4": {
+          "verified_moves": 69327,
+          "kit_moves": 69341,
+          "identical_moves": 13221,
+          "y_shift_mm": -0.011,
+          "verified": [
+            1573,
+            1.66
+          ],
+          "kit": [
+            1574,
+            1.66
+          ],
+          "deposits": {
+            "same_layers": true,
+            "aligned_shift_mm": [
+              0.0,
+              0.0
+            ],
+            "max_symdiff_mm2": 0.0003985469373241039,
+            "worst_layer": 35,
+            "max_feature_length_excess_mm": 0.0,
+            "max_volume_or_width_excess": 0.0,
+            "max_shift_mm": 0.0,
+            "max_break_offset_mm": 0.0,
+            "failed_layers": [],
+            "one_sided_features": [],
+            "waived_layers_A5": [],
+            "max_waived_break_mm": 0.0,
+            "max_waived_shift_mm": 0.0,
+            "max_purge_volume_dev_mm3": 0.0,
+            "pass_": true
+          },
+          "A5_controls": {},
+          "pass": true
+        },
+        "5": {
+          "verified_moves": 18618,
+          "kit_moves": 18618,
+          "identical_moves": 18557,
+          "y_shift_mm": 0.0,
+          "verified": [
+            729,
+            0.37
+          ],
+          "kit": [
+            729,
+            0.37
+          ],
+          "deposits": {
+            "same_layers": true,
+            "aligned_shift_mm": [
+              0.0,
+              0.0
+            ],
+            "max_symdiff_mm2": 0.005278207558225963,
+            "worst_layer": 3,
+            "max_feature_length_excess_mm": 0.0,
+            "max_volume_or_width_excess": 0.0,
+            "max_shift_mm": 0.0,
+            "max_break_offset_mm": 0.0,
+            "failed_layers": [],
+            "one_sided_features": [],
+            "waived_layers_A5": [],
+            "max_waived_break_mm": 0.0,
+            "max_waived_shift_mm": 0.0,
+            "max_purge_volume_dev_mm3": 0.0,
+            "pass_": true
+          },
+          "A5_controls": {},
+          "pass": true
+        }
+      },
+      "reproducibility": {
+        "4": {
+          "cost_identical": false,
+          "moves_identical": false,
+          "deposits": {
+            "same_layers": true,
+            "aligned_shift_mm": [
+              0.0,
+              0.0
+            ],
+            "max_symdiff_mm2": 0.00039854693732410375,
+            "worst_layer": 35,
+            "max_feature_length_excess_mm": 0.0,
+            "max_volume_or_width_excess": 0.0,
+            "max_shift_mm": 0.0,
+            "max_break_offset_mm": 0.0,
+            "failed_layers": [],
+            "one_sided_features": [],
+            "waived_layers_A5": [],
+            "max_waived_break_mm": 0.0,
+            "max_waived_shift_mm": 0.0,
+            "max_purge_volume_dev_mm3": 0.0,
+            "pass_": true
+          },
+          "controls": {
+            "deleted_bead": {
+              "same_layers": true,
+              "aligned_shift_mm": [
+                0.0,
+                0.0
+              ],
+              "max_symdiff_mm2": 2.592566436763039,
+              "worst_layer": 1,
+              "max_feature_length_excess_mm": 4.702000000000028,
+              "max_volume_or_width_excess": 2.6879941975709025,
+              "max_shift_mm": 0.48799999999999955,
+              "max_break_offset_mm": 0.0,
+              "failed_layers": [
+                1
+              ],
+              "one_sided_features": [],
+              "waived_layers_A5": [],
+              "max_waived_break_mm": 0.0,
+              "max_waived_shift_mm": 0.0,
+              "max_purge_volume_dev_mm3": 0.0,
+              "pass_": false
+            },
+            "half_width": {
+              "same_layers": true,
+              "aligned_shift_mm": [
+                0.0,
+                0.0
+              ],
+              "max_symdiff_mm2": 1.2723789191695507,
+              "worst_layer": 1,
+              "max_feature_length_excess_mm": 0.0,
+              "max_volume_or_width_excess": 1.2428227114672559,
+              "max_shift_mm": 2.842170943040401e-14,
+              "max_break_offset_mm": 0.0,
+              "failed_layers": [
+                1
+              ],
+              "one_sided_features": [],
+              "waived_layers_A5": [],
+              "max_waived_break_mm": 0.0,
+              "max_waived_shift_mm": 0.0,
+              "max_purge_volume_dev_mm3": 0.0,
+              "pass_": false
+            },
+            "wrong_tool": {
+              "same_layers": true,
+              "aligned_shift_mm": [
+                0.0,
+                0.0
+              ],
+              "max_symdiff_mm2": 0.0,
+              "worst_layer": 0,
+              "max_feature_length_excess_mm": 5.742999999999999,
+              "max_volume_or_width_excess": 2.8824526292351083,
+              "max_shift_mm": 0.48799999999999955,
+              "max_break_offset_mm": 0.0,
+              "failed_layers": [
+                1
+              ],
+              "one_sided_features": [
+                [
+                  1,
+                  [
+                    "Outer wall/T2"
+                  ]
+                ]
+              ],
+              "waived_layers_A5": [],
+              "max_waived_break_mm": 0.0,
+              "max_waived_shift_mm": 0.0,
+              "max_purge_volume_dev_mm3": 0.0,
+              "pass_": false
+            },
+            "wall_shift_003": {
+              "same_layers": true,
+              "aligned_shift_mm": [
+                0.0,
+                0.0
+              ],
+              "max_symdiff_mm2": 3.981868353308602,
+              "worst_layer": 1,
+              "max_feature_length_excess_mm": 0.0,
+              "max_volume_or_width_excess": 0.0,
+              "max_shift_mm": 0.030000000000001137,
+              "max_break_offset_mm": 0.030000000000001137,
+              "failed_layers": [
+                1
+              ],
+              "one_sided_features": [],
+              "waived_layers_A5": [],
+              "max_waived_break_mm": 0.0,
+              "max_waived_shift_mm": 0.0,
+              "max_purge_volume_dev_mm3": 0.0,
+              "pass_": false
+            },
+            "moved_support_02": {
+              "same_layers": true,
+              "aligned_shift_mm": [
+                0.0,
+                0.0
+              ],
+              "max_symdiff_mm2": 0.0656038831370937,
+              "worst_layer": 1,
+              "max_feature_length_excess_mm": 0.0,
+              "max_volume_or_width_excess": 0.0,
+              "max_shift_mm": 0.19999999999998863,
+              "max_break_offset_mm": 0.19999999999998863,
+              "failed_layers": [
+                1
+              ],
+              "one_sided_features": [],
+              "waived_layers_A5": [],
+              "max_waived_break_mm": 0.0,
+              "max_waived_shift_mm": 0.0,
+              "max_purge_volume_dev_mm3": 0.0,
+              "pass_": false
+            }
+          },
+          "fixpoint_gate": {
+            "isolated": 0,
+            "components": {
+              "WR-bogie": 1,
+              "WL-bogie": 1,
+              "BR-bogie": 1,
+              "BL-bogie": 1,
+              "N-wheels": 1
+            },
+            "support_contact": [],
+            "same_as_delivered": true
+          },
+          "pass": false
+        },
+        "5": {
+          "cost_identical": true,
+          "moves_identical": true,
+          "deposits": {
+            "same_layers": true,
+            "aligned_shift_mm": [
+              0.0,
+              0.0
+            ],
+            "max_symdiff_mm2": 0.0,
+            "worst_layer": 0,
+            "max_feature_length_excess_mm": 0.0,
+            "max_volume_or_width_excess": 0.0,
+            "max_shift_mm": 0.0,
+            "max_break_offset_mm": 0.0,
+            "failed_layers": [],
+            "one_sided_features": [],
+            "waived_layers_A5": [],
+            "max_waived_break_mm": 0.0,
+            "max_waived_shift_mm": 0.0,
+            "max_purge_volume_dev_mm3": 0.0,
+            "pass_": true
+          },
+          "controls": {
+            "deleted_bead": {
+              "same_layers": true,
+              "aligned_shift_mm": [
+                0.0,
+                0.0
+              ],
+              "max_symdiff_mm2": 0.002811977613002022,
+              "worst_layer": 1,
+              "max_feature_length_excess_mm": 0.19002192877001514,
+              "max_volume_or_width_excess": 0.09062922947879624,
+              "max_shift_mm": 0.11401096438500762,
+              "max_break_offset_mm": 0.0,
+              "failed_layers": [
+                1
+              ],
+              "one_sided_features": [],
+              "waived_layers_A5": [],
+              "max_waived_break_mm": 0.0,
+              "max_waived_shift_mm": 0.0,
+              "max_purge_volume_dev_mm3": 0.0,
+              "pass_": false
+            },
+            "half_width": {
+              "same_layers": true,
+              "aligned_shift_mm": [
+                0.0,
+                0.0
+              ],
+              "max_symdiff_mm2": 0.00281197761300136,
+              "worst_layer": 1,
+              "max_feature_length_excess_mm": 0.0,
+              "max_volume_or_width_excess": 0.042093058442266955,
+              "max_shift_mm": 2.842170943040401e-14,
+              "max_break_offset_mm": 0.0,
+              "failed_layers": [
+                1
+              ],
+              "one_sided_features": [],
+              "waived_layers_A5": [],
+              "max_waived_break_mm": 0.0,
+              "max_waived_shift_mm": 0.0,
+              "max_purge_volume_dev_mm3": 0.0,
+              "pass_": false
+            },
+            "wrong_tool": {
+              "same_layers": true,
+              "aligned_shift_mm": [
+                0.0,
+                0.0
+              ],
+              "max_symdiff_mm2": 0.0,
+              "worst_layer": 0,
+              "max_feature_length_excess_mm": 0.22702192877001523,
+              "max_volume_or_width_excess": 0.09197526973098544,
+              "max_shift_mm": 0.11401096438500762,
+              "max_break_offset_mm": 0.0,
+              "failed_layers": [
+                1
+              ],
+              "one_sided_features": [
+                [
+                  1,
+                  [
+                    "Outer wall/T3"
+                  ]
+                ]
+              ],
+              "waived_layers_A5": [],
+              "max_waived_break_mm": 0.0,
+              "max_waived_shift_mm": 0.0,
+              "max_purge_volume_dev_mm3": 0.0,
+              "pass_": false
+            },
+            "wall_shift_003": {
+              "same_layers": true,
+              "aligned_shift_mm": [
+                0.0,
+                0.0
+              ],
+              "max_symdiff_mm2": 0.13587885888533105,
+              "worst_layer": 1,
+              "max_feature_length_excess_mm": 0.0,
+              "max_volume_or_width_excess": 0.0,
+              "max_shift_mm": 0.030000000000001137,
+              "max_break_offset_mm": 0.030000000000001137,
+              "failed_layers": [
+                1
+              ],
+              "one_sided_features": [],
+              "waived_layers_A5": [],
+              "max_waived_break_mm": 0.0,
+              "max_waived_shift_mm": 0.0,
+              "max_purge_volume_dev_mm3": 0.0,
+              "pass_": false
+            },
+            "moved_support_02": {
+              "same_layers": true,
+              "aligned_shift_mm": [
+                0.0,
+                0.0
+              ],
+              "max_symdiff_mm2": 1.5052880493262843,
+              "worst_layer": 1,
+              "max_feature_length_excess_mm": 0.0,
+              "max_volume_or_width_excess": 0.0,
+              "max_shift_mm": 0.19999999999998863,
+              "max_break_offset_mm": 0.19999999999998863,
+              "failed_layers": [
+                1
+              ],
+              "one_sided_features": [],
+              "waived_layers_A5": [],
+              "max_waived_break_mm": 0.0,
+              "max_waived_shift_mm": 0.0,
+              "max_purge_volume_dev_mm3": 0.0,
+              "pass_": false
+            }
+          },
+          "pass": true
+        }
+      },
+      "placed": {
+        "WR-bogie": [
+          -1.7578116739969118e-09,
+          -3.769528689190338e-09,
+          0.0
+        ],
+        "WL-bogie": [
+          -1.7578116739969118e-09,
+          -3.1640752240491565e-09,
+          0.0
+        ],
+        "BR-bogie": [
+          3.5156233479938237e-09,
+          2.1093740087962942e-09,
+          0.0
+        ],
+        "BL-bogie": [
+          3.5156233479938237e-09,
+          2.1093740087962942e-09,
+          0.0
+        ],
+        "N-wheels": [
+          -3.867199893647921e-09,
+          -3.769528689190338e-09,
+          0.0
+        ],
+        "WR-leg": [
+          307.1999999973242,
+          4.12109102398972e-09,
+          0.0
+        ],
+        "WL-leg": [
+          307.2000041873242,
+          4.12109102398972e-09,
+          0.0
+        ],
+        "BR-leg": [
+          307.1999999960742,
+          3.71093733519956e-09,
+          0.0
+        ],
+        "BL-leg": [
+          307.20000418607424,
+          3.71093733519956e-09,
+          0.0
+        ],
+        "N-leg": [
+          307.2,
+          4.277339371583366e-09,
+          0.0
+        ]
+      },
+      "process": {
+        "independent_support_layer_height": "0",
+        "support_interface_spacing": "0.2",
+        "support_object_xy_distance": "0.22",
+        "support_on_build_plate_only": "1",
+        "support_remove_small_overhang": "0",
+        "support_style": "snug",
+        "support_threshold_angle": "40",
+        "support_top_z_distance": "0.24",
+        "support_type": "normal(auto)",
+        "layer_height": "0.12",
+        "wipe_tower_x": [
+          "15",
+          "15"
+        ],
+        "wipe_tower_y": [
+          "220",
+          "220"
+        ]
+      },
+      "objects": [
+        {
+          "name": "WR-bogie",
+          "plate": 4,
+          "mirror": false,
+          "files": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n5/kit/k13/P4-WR-bogie-2.stl",
+              2
+            ]
+          ],
+          "sources": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n5/gear/plates4/bogies/WR-bogie.stl",
+              "4b1e7ee2bb9b88f50d87b05e33ad5e0f389a134297d09354067ec3f6051b49ea"
+            ]
+          ]
+        },
+        {
+          "name": "WL-bogie",
+          "plate": 4,
+          "mirror": false,
+          "files": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n5/kit/k13/P4-WL-bogie-2.stl",
+              2
+            ]
+          ],
+          "sources": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n5/gear/plates4/bogies/WL-bogie.stl",
+              "237b721de460feec583e9997bd58c9cbec987097bff7128fdca4b6a86b13312f"
+            ]
+          ]
+        },
+        {
+          "name": "BR-bogie",
+          "plate": 4,
+          "mirror": false,
+          "files": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n5/kit/k13/P4-BR-bogie-2.stl",
+              2
+            ]
+          ],
+          "sources": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n5/gear/plates4/bogies/BR-bogie.stl",
+              "62374ac514f3e0a05e9172200c606b6822fcc0b7dfc52385e9151c1d727527c5"
+            ]
+          ]
+        },
+        {
+          "name": "BL-bogie",
+          "plate": 4,
+          "mirror": false,
+          "files": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n5/kit/k13/P4-BL-bogie-2.stl",
+              2
+            ]
+          ],
+          "sources": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n5/gear/plates4/bogies/BL-bogie.stl",
+              "5f56940979f183166e7b80ed8ebff854ae901509dfb5209a53a1a7445153e23f"
+            ]
+          ]
+        },
+        {
+          "name": "N-wheels",
+          "plate": 4,
+          "mirror": false,
+          "files": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n5/kit/k13/P4-N-wheels-2.stl",
+              2
+            ]
+          ],
+          "sources": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n5/gear/plates4/bogies/N-wheels.stl",
+              "f783afe435749e6c9ad34b2befaa9dac2b99e6f62234327a63ffb4240c3b1a64"
+            ]
+          ]
+        },
+        {
+          "name": "WR-leg",
+          "plate": 5,
+          "mirror": false,
+          "files": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n5/kit/k13/P5-WR-leg-3.stl",
+              3
+            ]
+          ],
+          "sources": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n5/gear/plates5/legs/WR-leg.stl",
+              "1bb2702ac26421b660d08a10a2e62d8c8f4911b8f6d6584ef3d1a04088c35330"
+            ]
+          ]
+        },
+        {
+          "name": "WL-leg",
+          "plate": 5,
+          "mirror": false,
+          "files": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n5/kit/k13/P5-WL-leg-3.stl",
+              3
+            ]
+          ],
+          "sources": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n5/gear/plates5/legs/WL-leg.stl",
+              "4e4f938d45e4227ee2b2e2715f04416ae471e68c1ffdd8eff527308d9179245d"
+            ]
+          ]
+        },
+        {
+          "name": "BR-leg",
+          "plate": 5,
+          "mirror": false,
+          "files": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n5/kit/k13/P5-BR-leg-3.stl",
+              3
+            ]
+          ],
+          "sources": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n5/gear/plates5/legs/BR-leg.stl",
+              "d4d6102758432d48562bc187ae7d4acf86e15beaf4ea4655a1cd6c138f165e46"
+            ]
+          ]
+        },
+        {
+          "name": "BL-leg",
+          "plate": 5,
+          "mirror": false,
+          "files": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n5/kit/k13/P5-BL-leg-3.stl",
+              3
+            ]
+          ],
+          "sources": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n5/gear/plates5/legs/BL-leg.stl",
+              "1c2b8c0dec92af8093527fb794b2881db69c94bbba652656e18416e33ccebaf1"
+            ]
+          ]
+        },
+        {
+          "name": "N-leg",
+          "plate": 5,
+          "mirror": false,
+          "files": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n5/kit/k13/P5-N-leg-3.stl",
+              3
+            ]
+          ],
+          "sources": [
+            [
+              "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n5/gear/plates5/legs/N-leg.stl",
+              "44e775f93c8297fccb427045cefc53e85eb8e64d785502d066f8d421f5c21719"
+            ]
+          ]
+        }
+      ],
+      "pass": false
+    }
+  },
+  "caps_ok": {
+    "total": true,
+    "P1": true,
+    "P3": true,
+    "gear plates": true,
+    "stand": true
+  },
+  "rows": {
+    "1": {
+      "time": "16h 28m 46s",
+      "seconds": 59326,
+      "grams": 230.73,
+      "transitions": 279,
+      "gcode_sha256": "db98090076dfd7a7adfdf283191c4de1fdf6429b239308ce5da2e4368730c1f9",
+      "spool_grams": [
+        161.15,
+        13.17,
+        24.36,
+        32.05
+      ],
+      "T65535": [
+        [
+          2169542,
+          "after object printing; pull back filament to AMS; M620/M621 S65535"
+        ]
+      ],
+      "objects": {
+        "355": "Fuselage"
+      },
+      "flush_intervals": 280,
+      "first_explicit_select": [
+        3
+      ],
+      "firmware_flush_E_mm": 39590.786500000075,
+      "flush_grams": 119.986021513848,
+      "flush_g_by_destination_slot": {
+        "3": 16.587734000315745,
+        "1": 76.14733849054835,
+        "2": 9.295984042489755,
+        "4": 17.954964980494005
+      },
+      "spool_map": {
+        "1": 161.15,
+        "2": 13.17,
+        "3": 24.36,
+        "4": 32.05
+      }
+    },
+    "2": {
+      "time": "3h 44m 38s",
+      "seconds": 13478,
+      "grams": 43.76,
+      "transitions": 0,
+      "gcode_sha256": "eb4d13c3d9524e73094ad9e0bb91f866b3216d8f6201b2a166e773c8abdae435",
+      "spool_grams": [
+        43.76
+      ],
+      "T65535": [
+        [
+          1095050,
+          "after object printing; pull back filament to AMS; M620/M621 S65535"
+        ]
+      ],
+      "objects": {
+        "356": "Forward-spar",
+        "357": "Aft-spar",
+        "358": "Tail-spar",
+        "359": "Wing-L",
+        "360": "Stabilizer-L",
+        "361": "Wing-R",
+        "362": "Stabilizer-R"
+      },
+      "flush_intervals": 0,
+      "first_explicit_select": [],
+      "firmware_flush_E_mm": 0.0,
+      "flush_grams": 0.0,
+      "flush_g_by_destination_slot": {},
+      "spool_map": {
+        "3": 43.76
+      }
+    },
+    "3": {
+      "time": "6h 5m 53s",
+      "seconds": 21953,
+      "grams": 83.95,
+      "transitions": 168,
+      "gcode_sha256": "106e8fd7e89ba0dcfee924453f582db31765e21dc8f4af40402f06f2a36c807f",
+      "spool_grams": [
+        54.94,
+        4.91,
+        24.1
+      ],
+      "T65535": [
+        [
+          600477,
+          "after object printing; pull back filament to AMS; M620/M621 S65535"
+        ]
+      ],
+      "objects": {
+        "363": "GP7270-InL",
+        "364": "GP7270-OutL",
+        "365": "GP7270-InR",
+        "366": "GP7270-OutR"
+      },
+      "flush_intervals": 169,
+      "first_explicit_select": [
+        1
+      ],
+      "firmware_flush_E_mm": 19148.25530000003,
+      "flush_grams": 58.03175878757683,
+      "flush_g_by_destination_slot": {
+        "1": 38.11367389342589,
+        "3": 16.608063029018197,
+        "2": 3.310021865132705
+      },
+      "spool_map": {
+        "1": 54.94,
+        "2": 4.91,
+        "3": 24.1
+      }
+    },
+    "6": {
+      "time": "1h 38m 25s",
+      "seconds": 5905,
+      "grams": 28.85,
+      "transitions": 0,
+      "gcode_sha256": "f65c4a995277dd88e58e2857bde8c274b8a3053451138195d362ea04c53e68f6",
+      "spool_grams": [
+        28.85
+      ],
+      "T65535": [
+        [
+          216178,
+          "after object printing; pull back filament to AMS; M620/M621 S65535"
+        ]
+      ],
+      "objects": {
+        "367": "Stand",
+        "368": "N-doors"
+      },
+      "flush_intervals": 0,
+      "first_explicit_select": [],
+      "firmware_flush_E_mm": 0.0,
+      "flush_grams": 0.0,
+      "flush_g_by_destination_slot": {},
+      "spool_map": {
+        "1": 28.85
+      }
+    },
+    "4": {
+      "time": "26m 14s",
+      "seconds": 1574,
+      "grams": 1.66,
+      "transitions": 0,
+      "gcode_sha256": "e95045d7829a2904b1ca693e511f8fe671e76005251f9ec2eec811e354d303a0",
+      "spool_grams": [
+        1.66
+      ],
+      "T65535": [
+        [
+          98975,
+          "after object printing; pull back filament to AMS; M620/M621 S65535"
+        ]
+      ],
+      "objects": {
+        "145": "WR-bogie",
+        "146": "WL-bogie",
+        "147": "BR-bogie",
+        "148": "BL-bogie",
+        "149": "N-wheels"
+      },
+      "flush_intervals": 0,
+      "first_explicit_select": [],
+      "firmware_flush_E_mm": 0.0,
+      "flush_grams": 0.0,
+      "flush_g_by_destination_slot": {},
+      "spool_map": {
+        "2": 1.66
+      }
+    },
+    "5": {
+      "time": "12m 9s",
+      "seconds": 729,
+      "grams": 0.37,
+      "transitions": 0,
+      "gcode_sha256": "7aaa3abac6d277d723aa30045ad63a170cdee2a37c6d2a3f159a96805ad6e7dc",
+      "spool_grams": [
+        0.37
+      ],
+      "T65535": [
+        [
+          30639,
+          "after object printing; pull back filament to AMS; M620/M621 S65535"
+        ]
+      ],
+      "objects": {
+        "150": "WR-leg",
+        "151": "WL-leg",
+        "152": "BR-leg",
+        "153": "BL-leg",
+        "154": "N-leg"
+      },
+      "flush_intervals": 0,
+      "first_explicit_select": [],
+      "firmware_flush_E_mm": 0.0,
+      "flush_grams": 0.0,
+      "flush_g_by_destination_slot": {},
+      "spool_map": {
+        "3": 0.37
+      }
+    }
+  },
+  "pass_": false
+}

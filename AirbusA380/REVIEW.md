@@ -8,6 +8,97 @@ Four independent reviewers judge each candidate on the same artifacts:
 
 A builder implements each binding correction with a gate and a negative control. The process is described in [aircraft-experts/PROCESS.md](../aircraft-experts/PROCESS.md). Newest candidate first.
 
+## Release candidate N5 / kit-14: 1:250 rescale, one-piece body, gear fixed down; take-off bogie tilt not delivered
+
+Owner's requests:
+- "maybe we need to make our model bigger - then the parts will be bigger including the gears and easier to make them moving? then we can aldo consider printing from two parts but ensure that they can be firmly and sharply attached to eachother";
+- "you can choose the optimal size considering the printer dimensions and what would make the [gear work] as we intended. the gear should be in a takeoff/landing state when the nose is lifted up and I can put the model on the table and the model would look normal on the table".
+
+**Conductor's decisions** (the owner delegated the size):
+- **Scale:** 1:250 (×1.45460 over kit-11), giving 290.9 mm long and 319.0 mm span.
+- **Body:** ONE piece, diagonal on the P2S bed, with a 10.7 mm minimum margin to the prime tower.
+- **Gear:** fixed down; no retraction.
+- **Bogies:** gravity bogies that hang at the take-off tilt on the stand and level on the table.
+
+**Outcome:** the larger model, the one-piece body and the fixed-down gear are delivered. The gear has corrected Airbus sizes and a rebuilt nose gear, and the table stance passes on the as-printed seats.
+
+**The bogie tilt is not delivered:**
+- The pivot screen failed G4 (deposited play and capture) and G6.
+- The one bounded retry (amendment A1: a single-blade leg with an in-plane journal Ø1.60/1.65) failed G4 on all four variants (play 0.00–0.04 mm against the 0.06 minimum) and partial G8.
+- The ruled floor ships: **bogies glued level** (never fixed at the take-off tilt, which could not stand normally on a table).
+
+| Artifact | SHA-256 |
+| --- | --- |
+| [AirbusA380.gcode.3mf](AirbusA380.gcode.3mf): six checked plates, byte for byte, no model objects | `512102a697097ab319508c9ee671f2e05874d96785eb8dc59132dad84f12d1f0` |
+| [AirbusA380-P2S.3mf](editable-3mf/AirbusA380-P2S.3mf): P1 body, P2 flying surfaces, P3 powerplants, P6 stand and nose aft doors | `12f5de88bc218db737bbb2aae25c65a99065dc4245ab8f5f21fcedbccb0af7ae` |
+| [AirbusA380-gear-P2S.3mf](editable-3mf/AirbusA380-gear-P2S.3mf): P4 bogies and nose wheels, P5 legs | `8426080d4d1b84f781d5860deec94c52a451cb1481123f387e3f1f788b2b5f46` |
+| [AirbusA380.blend](AirbusA380.blend), the inspection scene | `e7aa278f807b5668c3080437ea9dc06669e8edb0052b1e5d7d5821dacfd9fb71` |
+
+**Totals:** 28:36:05 and 389.32 g, with 447 colour changes and 4 colours. The caps are 36 h and 450 g.
+- P1 is 16:28:46 / 230.73 g with 279 colour changes.
+- P1–P4 and P6 are byte-equal to kit-13. Only P5 (the legs) changed in kit-14.
+- C07 passes: 6 plates, 0 objects, and a flipped byte fails.
+
+### Path to release
+1. **Phase 0:** the kit-11 airframe ×K, sliced. The body fits the bed diagonally.
+2. **Panel reviews and lead ruling:**
+   - challenger, defender and shape critic AMEND;
+   - binding lead ruling with gates G1–G15;
+   - fallback for the bogies: fixed level.
+3. **Pivot:** the screen failed, the A1 retry failed, and the floor was applied.
+4. **Body:** the re-tuned windows and grooves produced 186k needle triangles that would not pack (b5–b8), and one run reached 355 GB of memory before the conductor stopped it.
+   - The fallback was the kit-11 body ×K with box fills for the bays, the three sockets and the open aft nose bay.
+   - The window and groove re-tune (G11) was dropped and is disclosed.
+   - Six crossing faces remain, and are disclosed.
+5. **Gear:**
+   - all five legs and the four bogies;
+   - nose wheel spacing 4.20;
+   - steering collar, torque link and drag brace;
+   - BR strut moved to X 147.90 and the WLG strut made round;
+   - amendment A2 settled the leg yaw: 1.5° with the leg pressed aft.
+6. **Stand:** the roof-stand ×K with a re-tuned peg.
+7. **Validation, first pass:**
+   - **Challenger: REJECT.**
+     - C01: the nose-door connector started in mid-air.
+     - C02: support inside the body sockets, and the wing sockets were not gated.
+     - C03: the stance was checked on CAD, not on the printed seats.
+     - C04/C05: gate holes.
+   - **Defender: ACCEPT WITH FIXES.** F1: disclosures. F2: the main-gear views had a camera below the table.
+   - **Shape critic: ACCEPT WITH FIXES.** The nose aft doors were splayed 19.8° and must hang 0–3° from vertical; the gear views; three disclosures.
+8. **Fixes:**
+   - C01 plus the door tuck: PASS, with 0.586 mm² of backing at each end.
+   - C02 support blockers: PASS, with 0.003–0.004 mm³ left in each socket.
+   - C03 stance on the printed seats: PASS after the BR/BL land moved 0.14 mm.
+   - C04/C05 gates rewritten, with their raw results disclosed.
+   - F2 views re-rendered with the table hidden.
+9. **Challenger re-check of kit-13:**
+   - C01 CLOSED; C02 body sockets CLOSED.
+   - OPEN: the wing tenon tips met the socket roof first.
+   - OPEN: at the packed-mass CG (X 140.52) the nose floated 0.139 mm.
+   - OPEN: gate-code holes.
+10. **Lead final: ACCEPT WITH FIXES.**
+    - **F-A:** wing tenon tips shortened 0.15 mm. G9-W2 PASS; the k13 legs and a roof-only obstruction fail as they should.
+    - **F-B:** nose leg 0.14 mm longer. G7-L PASS at both CG estimates: the largest tyre gap is 0.017 mm, pitch 0.071°, nose share 10–16 %. The early-stop, grazing, short-nose and k13-leg controls all fail as they should.
+    - The C04/C05 gate-code fixes are a recorded follow-up. The shipped bytes are unaffected, and the challenger replayed them independently.
+
+### Panel verdicts (final)
+
+| Reviewer | Verdict | Report |
+| --- | --- | --- |
+| Lead | ACCEPT WITH FIXES (F-A, F-B applied in kit-14; 13 disclosures) | `review-N5/N5-lead-final.md` |
+| Challenger | REJECT; then on kit-13: C01/C02 CLOSED, F-A/F-B ruled by the lead | `review-N5/N5-final-challenger.md` |
+| Defender | ACCEPT WITH FIXES (F1 disclosures, F2 views: both done) | `review-N5/N5-final-defender.md` |
+| Shape critic | ACCEPT WITH FIXES (door tuck, views, disclosures: all done) | `review-N5/N5-final-shape-critic.md` |
+
+The reports are kept in the conductor's session files. The disclosures are listed in full in [README.md](README.md#disclosures).
+
+**Recorded follow-ups for the next round:**
+- **C04:** scope the integrated G12 slot/freshness selector to P1 with normalized names, and add an old-mesh/current-payload control.
+- **C05:** bind the G14 waivers to witness identity, not to gap value alone.
+- Re-tune the windows and grooves at 1:250.
+- Remove the six new P2 fairing starts.
+- A bogie pivot with deposited play of at least 0.06 mm.
+
 ## Release candidate N4 / kit-11: cockpit glazing and nose-leg link; take-off bogies still not delivered
 
 Owner's requests:
@@ -174,7 +265,7 @@ Totals: 16:59:30 and 223.81 g including purge (caps 20:45 and 271 g). Airframe a
 | Nose skin | A separate nose host cut the radome and cheeks, leaving cheek scars, black socket cavities and wide belly seams (critic N02); 19,034 skin samples were more than 0.10 mm off. | The bay is cut from the belly only, at X 2.94–14.60 mm and \|Y\| ≤ 3.11 mm. The host part is gone; the leg's pivot pins snap into sockets in the body. | 58,342 samples within 0.076 mm. The export has 0 crossings, bowties and zero-area faces in all four colour volumes. |
 | Nose leg and wheels | A flat rectangular slab leg (critic N03), and 0.438 mm treads on 45° cones with solid hubs (N04). | Leg try1w: 1.8° rake, round main fitting, steering collar, stepped piston, open torque links, a twin-wheel rotor with 3.49 mm tyres. The block is 2.50 mm long and trimmed to R ≤ 1.60 mm. | Block R 1.511 mm, 0.235 mm inside the tyre. Tyre-to-leg clearance over 360° of roll: 0.160 mm, ≥ 0.222 mm at the piston step with ±0.15 mm float, 0 penetrations. |
 | Nose doors | Two large clamshell doors hung open like mandibles with the gear down (critic N01). | Two forward doors (open 62° for the fold, closed with the gear down) and two aft doors (open 69.2° beside the leg). | Open doors clear the whole gear sweep by 0.302 / 0.304 mm (0.152 / 0.154 mm after 0.15 mm hinge play). Closed doors clear the stowed gear by 1.637 / 0.817 mm. With the gear down, the aft doors clear it by 0.460 mm. Control: doors open only 45° fail (−0.252 mm). |
-| On the stand | No evidence that the rear gear could move with the aircraft on the stand. | The body gear folds and unfolds by hand with the aircraft on the stand ([GIF](views/stand-gear-motion.gif)). | Over the whole arc, with ±0.174 mm peg play and the inboard doors at −85…−95°: ≥ 0.153 mm to the stand. Control: roof-stand-04 gives 0.000 mm. |
+| On the stand | No evidence that the rear gear could move with the aircraft on the stand. | The body gear folds and unfolds by hand with the aircraft on the stand ([GIF](https://github.com/vasilyevstan/3d-design/blob/93d92b5/AirbusA380/views/stand-gear-motion.gif)). | Over the whole arc, with ±0.174 mm peg play and the inboard doors at −85…−95°: ≥ 0.153 mm to the stand. Control: roof-stand-04 gives 0.000 mm. |
 | Table stance | The nose rotor's 0.10 mm print flat faced down, so the nose pair floated 0.104 mm. | Rotors are posed tread-down; the flat-down case is disclosed. | 11 pairs within 0.05 mm, tread-down digital pose (largest gap 0.004 mm); centre of gravity 13.61 mm inside the contact polygon. |
 | Kit gate | Reference plates were compared by move count. | Deposits are always compared per feature and tool (length, volume, width); move count is only a diagnostic. | Controls fail on every plate: deleted bead, half-width bead, wrong-tool bead, layer-41 walls shifted 0.03 mm, support moved 0.2 mm (N/A where a plate has no supports). |
 

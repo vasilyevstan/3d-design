@@ -1,0 +1,168 @@
+{
+ "result": {
+  "BR": {
+   "support_mm3": 7.691,
+   "roof": {
+    "z_aircraft": 11.92,
+    "coverage": 1.0,
+    "crossing": 6,
+    "unanchored": 0,
+    "beads": [
+     [
+      1.809,
+      0.301,
+      0.309,
+      false,
+      "Bridge"
+     ],
+     [
+      1.809,
+      0.309,
+      0.303,
+      false,
+      "Bridge"
+     ],
+     [
+      1.809,
+      0.303,
+      0.308,
+      false,
+      "Bridge"
+     ],
+     [
+      1.809,
+      0.303,
+      0.303,
+      false,
+      "Bridge"
+     ],
+     [
+      1.802,
+      0.303,
+      0.302,
+      false,
+      "Bridge"
+     ],
+     [
+      1.432,
+      0.301,
+      0.303,
+      false,
+      "Bridge"
+     ]
+    ]
+   },
+   "ok": false
+  },
+  "BL": {
+   "support_mm3": 7.2997,
+   "roof": {
+    "z_aircraft": 11.92,
+    "coverage": 1.0,
+    "crossing": 6,
+    "unanchored": 0,
+    "beads": [
+     [
+      1.809,
+      0.309,
+      0.309,
+      false,
+      "Bridge"
+     ],
+     [
+      1.809,
+      0.309,
+      0.308,
+      false,
+      "Bridge"
+     ],
+     [
+      1.809,
+      0.303,
+      0.309,
+      false,
+      "Bridge"
+     ],
+     [
+      1.809,
+      0.309,
+      0.303,
+      false,
+      "Bridge"
+     ],
+     [
+      1.801,
+      0.303,
+      0.304,
+      false,
+      "Bridge"
+     ],
+     [
+      1.431,
+      0.302,
+      0.303,
+      false,
+      "Bridge"
+     ]
+    ]
+   },
+   "ok": false
+  },
+  "N": {
+   "support_mm3": 8.0538,
+   "roof": {
+    "z_aircraft": 19.6,
+    "coverage": 1.0,
+    "crossing": 6,
+    "unanchored": 0,
+    "beads": [
+     [
+      1.488,
+      0.17,
+      0.296,
+      false,
+      "Bridge"
+     ],
+     [
+      1.486,
+      0.296,
+      0.171,
+      false,
+      "Bridge"
+     ],
+     [
+      1.486,
+      0.202,
+      0.297,
+      false,
+      "Bridge"
+     ],
+     [
+      1.487,
+      0.298,
+      0.305,
+      false,
+      "Bridge"
+     ],
+     [
+      1.487,
+      0.305,
+      0.296,
+      false,
+      "Bridge"
+     ],
+     [
+      1.137,
+      0.296,
+      0.305,
+      false,
+      "Bridge"
+     ]
+    ]
+   },
+   "ok": false
+  }
+ },
+ "pass_": false,
+ "controls_ok": true
+}

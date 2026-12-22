@@ -1,0 +1,47 @@
+{
+ "new": {
+  "max_abs_y_below_10_5": 3.6,
+  "outer_span_z8_8_5": 7.2,
+  "lean_deg": 0.0,
+  "clear_below_10_5": {
+   "N-leg": 2.0,
+   "N-wheels": 2.0,
+   "Fuselage_below_10_0": 0.439
+  },
+  "clear_below_11_0": {
+   "N-leg": 2.0,
+   "N-wheels": 2.0
+  },
+  "fuselage_below_10_5_reported": 0.137,
+  "bodies": 1,
+  "volume": 43.842,
+  "pass_": true,
+  "crossbar_clearance": {
+   "N-leg": 0.906,
+   "N-wheels": 2.0
+  }
+ },
+ "control": {
+  "max_abs_y_below_10_5": 4.8117,
+  "outer_span_z8_8_5": 9.5849,
+  "lean_deg": 21.0,
+  "clear_below_10_5": {
+   "N-leg": 2.0,
+   "N-wheels": 2.0,
+   "Fuselage_below_10_0": 0.553
+  },
+  "clear_below_11_0": {
+   "N-leg": 2.0,
+   "N-wheels": 2.0
+  },
+  "fuselage_below_10_5_reported": 0.137,
+  "bodies": 1,
+  "volume": 42.921,
+  "pass_": false
+ },
+ "upper_symdiff_mm3": 7.823408059077532e-18,
+ "z115_symdiff_mm3": 0.8113904390014182,
+ "bridge_floor_z": 11.809210001924535,
+ "open_deg": 90.0,
+ "pass_": true
+}

@@ -1,0 +1,157 @@
+{
+ "commit": "93d92b5",
+ "pairs": {
+  "liftoff-ams": {
+   "changed_px": 9780,
+   "bbox": [
+    115,
+    153,
+    1412,
+    665
+   ],
+   "size": [
+    1600,
+    1000
+   ],
+   "before_sha256": "d3e24a0f9ffec56a1bbcc69cabd222774fddf3d70d3c9db1af3e2136f3bc55b9",
+   "after_sha256": "d7f195e00bf1d4f940a9cdaecf714d95f67bb90ef30d38da340046c19ff0aa63"
+  },
+  "liftoff-grey": {
+   "changed_px": 12036,
+   "bbox": [
+    125,
+    236,
+    1412,
+    665
+   ],
+   "size": [
+    1600,
+    1000
+   ],
+   "before_sha256": "efe2cf7e0cc855b09dccf41f68550297e7d7255156006e62348c07f74957a188",
+   "after_sha256": "2033ca1be4c9f9fdc6990cf3b3f62250ed7cf371a857283f30a74d85b8f8c788"
+  },
+  "q34-low-ams": {
+   "changed_px": 6578,
+   "bbox": [
+    207,
+    191,
+    1332,
+    628
+   ],
+   "size": [
+    1600,
+    1000
+   ],
+   "before_sha256": "f2d078c217a9103d53f9485a4436240b0e43c7fa9ee89160a44be1a64783564e",
+   "after_sha256": "e5b35d1aec48beca02396ac538c4ab2fe0a7dffae4ab31e179462bf94573f0ab"
+  },
+  "q34-low-grey": {
+   "changed_px": 5466,
+   "bbox": [
+    211,
+    428,
+    1331,
+    627
+   ],
+   "size": [
+    1600,
+    1000
+   ],
+   "before_sha256": "4a363d14b85bc7941e457c0e6aef2560ff43f49be9b5331d61c324d2de23b0b1",
+   "after_sha256": "23af0cc02421058667f578beb8d783165ffac0e4526eb74a83dd91301fcb61bf"
+  },
+  "gear-nose-ams": {
+   "changed_px": 71318,
+   "bbox": [
+    0,
+    0,
+    1020,
+    871
+   ],
+   "size": [
+    1600,
+    1000
+   ],
+   "before_sha256": "eff08bc821ed840b664421f1418f253a5cb9fdbcf26208c0421f07e9d11b1824",
+   "after_sha256": "f1a39861ca7b78295e2a3820c029f56a399bf41f7b80b574c1e9edcbfdbf5851"
+  },
+  "gear-nose-grey": {
+   "changed_px": 131518,
+   "bbox": [
+    1,
+    0,
+    1417,
+    870
+   ],
+   "size": [
+    1600,
+    1000
+   ],
+   "before_sha256": "c1ec6a3231ad50c54b1e5158ec6469516f004bb1e73d4027ff008acb5cb782e5",
+   "after_sha256": "6e17fb44e7de6429f193ebc246a9b7717080f8151ed3d80a3450ebe8fe962f25"
+  },
+  "gear-body-ams": {
+   "changed_px": 338208,
+   "bbox": [
+    0,
+    0,
+    1599,
+    311
+   ],
+   "size": [
+    1600,
+    1000
+   ],
+   "before_sha256": "6f91dc3e7e6f302235210d7858bffe04f481d4448155f71aa9f30f7721acf696",
+   "after_sha256": "a5d940e28f074ecc32508745a4db969bf13bdf89f2241f6ee3d3f10b8d757eac"
+  },
+  "gear-body-grey": {
+   "changed_px": 174555,
+   "bbox": [
+    226,
+    0,
+    1599,
+    311
+   ],
+   "size": [
+    1600,
+    1000
+   ],
+   "before_sha256": "fcbd830933676d4b5c47b30578ab4fe2dae635eeeaf51f436d1b8dba3fa11791",
+   "after_sha256": "e6f63ffdb0f6c3ff744f0df424f75438071957986120241b651642d8018548e1"
+  },
+  "gear-wing-ams": {
+   "changed_px": 161895,
+   "bbox": [
+    0,
+    53,
+    1599,
+    329
+   ],
+   "size": [
+    1600,
+    1000
+   ],
+   "before_sha256": "70b0a610afd137b6d14a04e1be9e1f207d2aac03e6d860a04f39369f471b47a7",
+   "after_sha256": "4cc87eb70c0ab8aa16f920e1ee9dc7f200ab2526db25683be408eafc26ff45af"
+  },
+  "gear-wing-grey": {
+   "changed_px": 138161,
+   "bbox": [
+    363,
+    56,
+    1599,
+    329
+   ],
+   "size": [
+    1600,
+    1000
+   ],
+   "before_sha256": "dc5cf9daf65be1808130c277de8a2b62b1efe03f050022a7ce4c9ec07028179c",
+   "after_sha256": "8f29a4eb3a5a3e044c7a7479cf81745de49ddc58092230a445f8dd22eb2fb14c"
+  }
+ },
+ "pass_": true,
+ "control_caught": true
+}

@@ -1,0 +1,10 @@
+{
+  "legs": {
+    "time": "12m 9s",
+    "seconds": 729,
+    "grams": 0.37,
+    "transitions": 0,
+    "gcode_sha256": "5b7b2304ca473cfd1c509f34beddcfe2cf0d2beb14e75670e47df457f9ab8f54",
+    "cap_ok": true
+  }
+}
