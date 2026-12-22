@@ -1,6 +1,457 @@
-# N473EV — review decisions
+# Boeing 747 — review decisions
 
-> **Folder layout.** `Boeing747/` holds only the current model, **Candidate 29**. Candidate 28 (two-piece body, airborne gear proof) is at commit [`442151c`](https://github.com/vasilyevstan/3d-design/tree/442151c/Boeing747); the C28 entry below links to the files as they were there. Earlier candidates were published as subfolders (`C25-moving-gear/`, `C27/`, `C27-gear-proof/`, `C28/`) and the C21 kit at the top level; they are kept in git history. Their links point to commit [`31262d2`](https://github.com/vasilyevstan/3d-design/tree/31262d2/Boeing747), the last commit with those folders.
+> **Folder layout.** `Boeing747/` holds the **Candidate 31** candidate (digitally gated, 1:160; C30 `1adec4f` is the named alternative); the current print, **Candidate 29**, is at commit [`5cfbe2a`](https://github.com/vasilyevstan/3d-design/tree/5cfbe2a/Boeing747). Candidate 28 (two-piece body, airborne gear proof) is at commit [`442151c`](https://github.com/vasilyevstan/3d-design/tree/442151c/Boeing747); the C28 entry below links to the files as they were there. Earlier candidates were published as subfolders (`C25-moving-gear/`, `C27/`, `C27-gear-proof/`, `C28/`) and the C21 kit at the top level; they are kept in git history. Their links point to commit [`31262d2`](https://github.com/vasilyevstan/3d-design/tree/31262d2/Boeing747), the last commit with those folders.
+
+## Candidate 31 — 1:160, Ø1.0 wire pins, gravity-set main trucks
+
+**Status:** C31 candidate — digital, built on the OD1 = yes assumption (route A, Ø1.0 wire); nothing printed; print PJ-T31 first, then PJ-S31, then the kit.
+C29, the previous design, is at commit [`5cfbe2a`](https://github.com/vasilyevstan/3d-design/tree/5cfbe2a/Boeing747); C30 `1adec4f`
+is the named alternative; C31 is proof-first. This is not a release.
+- OD1 stays OPEN and BLOCKING BEFORE ANY PRINT: assumed yes by the conductor; the owner may veto before printing (F8-LIFT; the
+  case manifest records route A and pin_d 1.0, and a manifest with Ø1.75 pins fails G-MAN). OD2–OD7: lead recommendation,
+  assumed. No physical item is PASS.
+- Route A (FINAL A1): 1:160 with Ø1.0 steel wire pins. Size 441.6 × 372.8 × 120.8 (G-SC measured 441.644 × 372.752 × 120.835).
+- F8-LIFT (digital only): the P2 z_crown binding, the P3 archive, the Z12 stand peg, the PJ-S31 slice and the Z14 kit slices are
+  done, in one packed `Boeing747.gcode.3mf` (scratch build/run79pack, SHA-256
+  `1052ee991dfbc9655f9ec005f30eb3147ad1a1e074ad7186489caaf1817b86c3`).
+
+**Measured slices (shipped bytes).**
+- P5 gear `C31_P5_gear.gcode.3mf` (scratch build/run65p5; a plate of `Boeing747.gcode.3mf`): 2:00:18 / 28.85 g / 44 colour changes by the J-7 rule
+  (cap 2:10 / 33 / 50), 0.16 mm layers (0.20 first course), prime tower; Charcoal brake drums (J-11 A), nose oleo Ø1.90 / 2.25
+  (J-12a fallback 1); SHA-256 `18276528d646d6431aaa84b8acc233d0fcd3a505a8478f1e915131e1a301142a`. The time is 0:00:49 over the
+  J-1 forecast 1:59:29 ± 0:02 (the forecast predates J-12a); it is inside the cap.
+- PJ-T31 `C31_PJT31.gcode.3mf` (scratch build/run61j/pjt3; a plate of `Boeing747.gcode.3mf`): 0:53:48 / 8.37 g / 0 (cap 1:15 / 15 / 0), no prime tower;
+  balanced T4 control truck (J-1), jig chamfers (J-2); SHA-256
+  `2397569c7d345a372c02aac7fae29f45189420a4eec6427fcd3dc84f2dac4900`.
+- Superseded: P5 `bc7b8602…290a` (1:59:29 / 28.87 g / 44 by the J-7 rule; white drums) and PJ-T31 `2769d689…6163`.
+- P3 1:160 brim prototype history (FINAL-I: brim 8 mm, outer only, gap 0, wings only; on the surrogate meshes), build/run55p3i
+  `5025afa0…7475`: 5:26:45 / 114.36 g / 114 against the surrogate 5:20:47 / 112.52 / 114 (+0:05:58 / +1.84 g / 0). The lead's
+  forecast was met exactly. F8-LIFT (3) closes the 90 g flag by the route A cap 6:15 / 128 / 125 (R19), with no cap change.
+- **Z14 kit (F8-LIFT), packed `Boeing747.gcode.3mf` `1052ee99…86c3`.** Plate G-codes are the gated bytes, transplanted into one
+  CLI-sliced container (D-C31-F8-2). Time / grams / J-7 changes / seeded changes against the route A cap:
+
+  | Plate | Source (scratch) | Time | Grams | J-7 / seeded | Cap | Plate G-code SHA-256 |
+  | --- | --- | ---: | ---: | ---: | --- | --- |
+  | P1 `Fuselage_Fore` | run78kitv2/p1 | 8:58:41 | 245.92 | 170 / 171 | 9:50 / 270 / 185 | `97e17677…9775` |
+  | P2 `Fuselage_Aft` (R14 0.24 / 0.28) | run78kitv1/p2 | 19:34:14 | 363.62 | 584 / 585 | 23:00 / 420 / 700 | `e0b95615…557d` |
+  | P3 wings + engines (FINAL-I recipe, C31 meshes, +2.50 y) | run79p3y `e5171378…2879` (the 05186e19 frame +2.50 y) | 5:25:50 | 114.09 | 114 / 115 | 6:15 / 128 / 125 | `0ba9eb54…8131` |
+  | P4 stand31 | run78kitv2/p4 | 1:40:59 | 69.78 | 0 / 0 | 2:00 / 85 / 0 | `3a3e9b37…aa46` |
+  | P5 gear | run65p5 `18276528…142a` | 2:00:18 | 28.85 | 44 / 45 | 2:10 / 33 / 50 | `ac482bfb…c64d` |
+  | PJ-T31 | run61j/pjt3 `2397569c…4900` | 0:53:48 | 8.37 | 0 / 0 | 1:15 / 15 / 0 | `ad470ac1…427c` |
+  | PJ-S31 | run78kitv2/p7 | 0:50:51 | 24.67 | 0 / 0 | 1:15 / 30 / 0 | `0d765809…1b7b` |
+  | **Kit P1–P5** | | **37:40:02** | **822.26** | **912 / 916** | 43:30 / 930 / 1050 | |
+
+  All seven plates: 39:24:41 / 855.30 g. The F8-LIFT forecast was ≈ 39:45 / 860 / 980 for the kit plus P3 +1.84 g.
+
+**Verdicts (builder evidence). Every listed control fails as required.**
+- Z1/Z2 PASS: G-SC size (441.6 ± 0.5) and G-SC-T tip-exact fin (tip aftmost, cone 428.94 ± 0.5, gap 12.70 ± 0.25; 9 controls
+  fail); belly F5 (H/W 1.0638, keel E 12.978, fairing 11.983, fin K 120.835); KP x32 +0.140; G-KF median 0.055.
+- Z3–Z5 PASS on the shipped gear (38 controls OK): wing oleo section modulus 0.7512 ≥ 0.710 mm³ (FINAL-E), leaf floor 3.58, door
+  gap 0.245, nose track 5.715.
+- Stops committed: wing (PBW level stop, oleo-front climb plane) and body (FB1: PBW + forward tongue, floor_v 1.56); C4 nominal
+  7.066; G-T3L; G-HID-base CAD removal 0.3440 mm³; G-HID-base-px S0 736 ≤ 760, S1 0, S2a 130 ≤ 150, S2b stand 29 ≤ 32, S2c 17 ≤ 24
+  per truck.
+- R4 sweep, wing and body: PASS (body CTL1r FAILS as required).
+- Z10 P5 (FINAL-H1): 16 gates PASS, 32 controls OK; T3-GAP 0.1171, INTGAP clean, AX 0 free roads, TIPS 0.
+- Z6 deposited lever: PJ-T31 wing 1.4328 / body 1.8061; kit P5 wing 1.4264 / body 1.7908; shipped CAD G-T1m wing 1.7301 / 1.4282,
+  body 1.7641 (minimum 1.41).
+- P3 brim (FINAL-I, `c31p3brim.py`, build/run55p3i): 14 gates PASS, 14 controls fail as required, 0 broken.
+  - OVL: the archive lines lie on the 0.44-course band z_under (0.10, 0.32] (1.000; 0.127–0.168), d_first ≤ 2.45 ≤ 7.82.
+  - FIX: the brim is 8178 / 8179 mm at z 0.20 only, in the wing tool.
+  - SITE: 1.000, min bite 0.210.
+  - ANCHOR course 0.44: worst 0.28, 0 long, 0 floating, 0 tips.
+  - CURL 0.68 / 0.92: equal to the archive in every number (14 / 140.85 / 1 / 9.89 / 0 / 1.617; 16 / 136.77 / 1 / 3.45 / 0 / 1.711).
+  - MARK: vertical 0.1176 / 0.1172, lateral 0.01.
+  - EVID: bound to the slice.
+  - Controls: archive, brim L / R deleted, interior 12.459, Z3.32, subdivision, points, exit-only, MARK lateral 0.45 and
+    vertical 0.3534 / 0.3542, OVL inboard 3.0 and outward 1.75, CURL fb2 (0.68 floating 9, tips 2) and synthetic (hang 1.917).
+  - Every member of the gcode.3mf is byte-identical to the lead's b8 trial.
+  - fb1 and fb2 are retired. The earlier F6 trials (brim 3 mm, fb1, fb2) failed and went to the lead as one dispute.
+- **F8-LIFT kit verdicts** (Z14, scratch run78*; every gate with its controls failing as required):
+  - R14 (P2 crown binding, `c31r14.py`): PASS, 227 courses at 0.28 above object z 44.40 (target + 0.1855), KEY_Z 33.16 vs mid
+    33.1566; 5 controls fail (surrogate 0171a29a, wrong object id, 0.32 band, shifted band, synthetic 0.32 layer).
+  - G4b (0.24, yaw-rotated P1): PASS worst 0.0009; controls aft + 0.10 and E3 (untrimmed fore, 0.0355) fail.
+  - Kit seam (`c31kitseam.py`, FINAL-L): 13 gates PASS, 55 controls fail, 0 broken. G5 key bottom course 0.2294 (KIT) / 0.1573
+    (PJ-S31) under the backing window max(0.21, h + 0.01) = 0.25 (G5-WIN; windows 0.49 / 0.21 fail); C-E2 0.73 fails, 0.49 INFO;
+    the inventory is 6 × 68 courses from the plate's own 0.24 grid (67 and the C30 81 fail).
+  - G-STAND (`c31standg.py`, stand31): 6 gates PASS (peg 0.012 from the deposited CG, neck 6.735, tip 36.69°, socket 0.20 / side,
+    seat 15.78, rock 1.45°, P4 69.78 g, clearance worst 1.115); 6 controls fail.
+  - CG (`c31cg.py`): deposited aircraft 290.41 g at x 210.252, y 0.003, z 35.724 (P3 mapped through its own CAD translation
+    +2.50 y, D-C31-F8-5; the unshifted mapping reads y 0.406); nose share 4.35 % (G-Q3 ≥ 2.0 % PASS; the CAD figure
+    was 3.73 %).
+  - PACK (`c31pack.py`): PACK-PLATES / BYTES / SEED / CAPS / IDS PASS; 9 controls fail (a one-byte change in plate 1, P4 removed,
+    the C30 run4 archive, a prior P5 plate with its own good md5, P2 bytes in the P5 slot over the cap, the dropped seed; C30: plate 1
+    pointing at plate_2.gcode, one wrong identify_id, and the prior pack a979a63f with 26 disagreeing identify_ids).
+  - G1 / G14 (`c31g1g14.py`, C29; the c30g1g14 rules replayed on all seven packed plates, bed layout from the pack's own CAD):
+    G1 PASS, edge margins beyond the 4 mm rim P1 4.047 / P2 4.058 / P3 0.338 / P4 3.004 / P5 15.296 / PJ-T31 19.571 / PJ-S31 58.043,
+    P3 prime tower rear y 219.28 ≤ 219.54; G14 PASS (first bed layer 0.20; first model course per plate). 12 controls fail,
+    including the prior P3 slice (brim y 1.838, −2.162 inside the rim) and a container whose P3 CAD was not moved.
+  - P3 (`c31p3brim.py`, FINAL-K + FINAL-M on the run78p3k bytes `05186e19…0cb8`, gate stage build/run78p3m; re-run on the C29
+    +2.50 y bytes `e5171378…2879`, build/run79p3y, with identical gate and control lines, plus P3B-PREP-DY and P3B-REG): every P3B gate
+    PASSES, including CURL v2 / CURL-LEN, ZONE Z-a..Z-e with **Z-dR** (max distance 0.668 ≤ 0.70; outside length L 3.822 / R
+    3.665 ≤ 4.00; outside hang ≤ 1.592 strand, 2.390 LE), MARK and EVID (path verdict bound to the SHA). Controls c1–c14 fail
+    (c11 1.166 out; c12 4.165 and c12b 5.004 outside length; c13 and c14), 0 broken. Z14 label: **P3 PASS (R-P3-ZD)**
+    (digital; physical NOT PASS).
+  - G-MAN: the manifest pins route A and pin_d 1.0; control (h), a manifest with Ø1.75 pins, fails.
+- **FINAL-N verdicts** (one builder pass, no mesh edit, sealed case build/run82case; all STLs and the other six plate G-codes byte-identical; P3 re-sliced after the +2.50 mm y shift: archive 05186e19 → e5171378, plate G-code 41b0db5f → 0ba9eb54, 5:25:51 → 5:25:50, 114.09 g, 114 changes):
+  - N-1 (P3 e5171378): P3B-REG registers the deposited roads after removing the 2.50 shift (max 0.000); the ruled control,
+    registration off by 0.50, fails (max 0.255 / 0.292 > 0.25). P3B-REG-DY measures the shift itself: least-squares y offset
+    of the z 0.20 outer walls +2.5009 / +2.4961 (2.50 ± 0.05); declared 2.00 and 3.00 fail (D-C31-N1-1).
+  - N-3: Z-e classifies by leading-edge identity (the LE wall is the LE row, any length); every other anchored zone row has
+    ≤ 9.0 mm in the zone. Worst 8.552 PASS. Controls fail: ZE-c1 a 25.0 non-LE wall, ZE-c2 the 20.01 and 30.00 runs, ZE-c3 a
+    real 58.3 mm wall moved rigidly to 10.048 in the zone (translation alone reaches 9.650, also run as ZE-c3t; D-C31-N3-1),
+    ZE-c4 an LE spoof (the true LE counted non-LE, 11.118).
+  - N-4: G-MAN M6 (every expected result row) and M7 (each result JSON stamped with this manifest, newer than the seal, gate
+    rc 0, verdict PASS, no broken control, no stray stamped JSON). `c31hostfit.py`, `c31p5g.py` and `c31rf1pair_render.py` exit
+    non-zero on a failed gate or a broken control, and the wrapper returns 5 when the log verdict is not PASS. Controls GM-c1..c7
+    fail: no result JSONs, the stance JSON deleted, gate rc 9, rc 0 with ok False, the hostfit run on the run4a host (exit 1),
+    a broken control, an extra stamped JSON. The P5 INTGAP-N1 control is the ruled run40p5 plate (D-C31-N4-1).
+  - N-6: J8-ZSCHED checks the first (0.20) and the last course of every gear object: trucks 6.92, legs 3.40, nose 27.56;
+    9/9 PASS. Deleting a last course or adding a course above it fails (J8-c6..c9).
+  - N-5 / N-11 / N-14 / N-15: the docs gate runs in two modes, DOCS-PRE on this tree and DOCS-PUB on the staged publish tree
+    (one pack, one blend, data / stl / views equal to the sealed bytes, no C-numbered folder, no pre-publish wording). It adds
+    the sealed-number rows (N-7 / N-8 / N-9 / N-12), BRAND, STALE, the link policy, the claim lexicon, the cap rule
+    (README; D-C31-N5-1) and the trailing-"and" rule, each with controls that fail.
+  - N-10: the cover is re-rendered with the trucks at 68° (wing) / 22° (body) and the whole stand in frame; G-COVER PASS
+    (margins 24–29 px, border 0, tyre drop 3.896), CV-c1..c4 fail; the other eight Z9 views are byte-identical.
+
+**Named residual R-F1 (owner text, FINAL-G with the G1 front correction).** Body trucks: the fork is open above the pivot so that
+the leg can be lowered in.
+- From the front (within ±30°): a 1.6 × 1.2 mm window at the end of the slot between the front wheels shows the leg's lug, with two
+  0.16 mm slits beside it. On the stand, seen from low in front (about 5° up), light shows through the slits over at most 0.15 mm².
+- From the rear quarter (mainly 15–30° above): the aft end of that opening, beside the leg, sits up to 0.27 mm further aft than a
+  closed fork would, over at most 0.75 × 0.80 mm.
+- On the stand, seen from within 15° of straight behind: the existing gap between the inner front tyre and the leg is up to
+  0.3 × 0.5 mm larger.
+- Straight side views (45–90° off the nose) show nothing; the tyres hide it.
+
+Assembly text: "Lower the body leg straight down with its lug 0.35 mm forward of its seat, slide it 0.35 mm aft, then push the Ø1.0
+wire through both cheeks."
+
+**R-F1 matched pairs** (`c31rf1pair.py` + `c31rf1pair_render.py`, re-run in the sealed case, `gates/rf1`; left body truck, 20 mm
+crop, 0.025 mm px, orthographic, full airframe as occluder; before = the shipped FB1 truck without the channel, after = the shipped
+truck). Panels: before | after | depth gain (magenta deeper, red see-through) | marked.
+
+| View | RGB changed | Depth gain > 0.01 mm | See-through | G-HID-base (0.05 mm px) | Sheet |
+| --- | ---: | ---: | ---: | ---: | --- |
+| table az 15 el 5 (J-13, FINAL-F worst front; cyan 421 px = 0.263 mm² of cut faces, G-HID cut-face count 20) | 0.592 mm² | 1.666 mm² | 0 | 20 cut-face px | [sheet](views/c31-rf1-table-az015-el05.png) |
+| table az 240 el 30 (worst rear quarter) | 0.381 mm² | 0.346 mm² | 0 | 130 px = 0.325 mm² | [sheet](views/c31-rf1-table-az240-el30.png) |
+| stand az 195 el 10 (see-through) | 0.089 mm² | 0.031 mm² | 0.044 mm² | 29 px = 0.073 mm² | [sheet](views/c31-rf1-stand-az195-el10.png) |
+| INFO table az 0 el 5 (front) | 0.610 mm² | 1.880 mm² | 0 | 736 px = 1.840 mm² | [sheet](views/c31-rf1-table-az000-el05.png) |
+
+- J-13: the sheets include the C31 nose (Gear_Nose from c31geo.nose31) and mark CUT faces in cyan with the G-HID-b ray-parity
+  classifier. In the sealed case RF1-SHEET passes on all three gate sheets (gear-visible 152090 / 238685 / 142863 px ≥ 6667; cyan
+  > 0 exactly where the G-HID cut-face count > 0). Control A (table az 0 el 10: gear-visible 0) fails as required. Control B2
+  (FINAL-J3 D5: a 0.40 box glued to the cheek, addition only) fails on both fixtures (the old marker paints 434 / 352 px while the
+  G-HID cut count reads 0); the design classifier reads cyan 0 on the same fixtures. The retired control B (old marker on the real
+  pair) is replaced by B2. The after == before identity reads cyan 0 on all three sheets.
+- The former ruled front view (table az 0 el 10) sees no gear past the radome, so it is replaced by az 15 el 5 (J-13).
+- Flat Workbench shading colours a face by its normal, so a deeper face with the same normal does not change RGB; the depth-gain
+  panel shows the window.
+- A no-stop pair (raw → channelled twin, the G-HID-base datum) gives identical counts: the stops do not change what is seen.
+
+**Other named residuals.**
+- Main oleo (FINAL-E): reads 1.79 wide, not 2.30, in front and rear view on the door-leaf side; T6 is the physical proof; fallback
+  Ø2.40.
+- Front H/W 1.0638 (ring +0.37; J-9d gate 1.055 ± 0.012 PASS on the deskewed ACAP p.28 front sheet, C30 control 1.0219 FAILS);
+  tips +5.7…+8.0 (OD5, 7° wing); nose / hump 1.87 / 1.78; pivot 0.45 (1.217:1); lug paddle z_os 3.28 (J-12b: the blend is
+  rejected, INFO); wing-leg κ 0.25 float; nose share 4.35 % deposited (Z14 CG v2; CAD 3.73 % at u 0.45).
+- J-10 nacelles, with the ACAP source: N 13.884 vs 11.38–13.31 → +0.57 and P 8.806 vs 7.13–8.56 → +0.24 (ACAP §2.3.1 p.30–31);
+  R-NAC nacelle OD 16.822 vs JT9D 16.40 → +0.42 (2.6 %). No pylon change in C31.
+- J-9 tail and fin (FINAL-J3 / FINAL-J4): the tail is unchanged (root-z 0, dihedral 7.0°); R10-S is recorded as built, lower
+  edge median 2.134 / p90 3.99, upper 0.67 / 1.429 (both hands; guard + 0.05; control root-z −1.20 fails). The fin sits
+  +0.80 aft (C31_FIN_DX 0.64 in the C30 build frame) with the upper ramp −0.80, so the tip is exact: length 441.644
+  (231'10"), cone 428.947, gap 12.697 (G-SC-T). FF4d LE 0.124 / 0.350, TE 0.418 / 0.830. ref2 rows 150 / 175 / 200 / 225 /
+  250 = 3.94 / 4.74 / 4.99 / 5.70 / 8.55 px on the crown registration pinned to run70case: row 150 passes; R11-U row 175 4.74 px
+  = 1.46 image-plane mm at 0.309 mm/px (≈ 2.76 mm of fin x; guard ≤ 4.99 px); R11-L rows 200 / 225 / 250 = 1.54 / 1.76 / 2.64
+  image-plane mm at 0.309 mm/px (≈ 2.90 / 3.31 / 4.97 mm of fin x; no shear; guards + 0.25 px). R10-X INFO: tailplane tip TE 439.877 vs 436.56 (+3.32), a C32
+  item. Tip chord 26.538 unchanged.
+- J-3 roll rock (no fix in C31): each wing truck rests on its four tyres; its pin keeps 0.05–0.45 mm of upward float in the slot
+  (design intent). A push at a wingtip rolls the airframe about the body-tyre line (y 12.0017) until that wing pin reaches its slot
+  stop: 0.64° nominal (G-Q3 0.6394°), tip drop about 1.95 mm (1.9461 at y 186.3759, lever 174.374); worst ±0.05 vertex 1.152° /
+  3.507 mm (T-Q limit 4.0 mm; physical NOT PASS). The ε ±0.06 row is INFO: 8/32 vertices below the 0.03 buffer (min 0.0127 measured; lead 0.01296).
+  Owner check T-Q; remedy: one 0.16 course off the wing-leg seat shoulder top face (installed z 22.70, x 198.85, y ±34.375).
+- J-12a nose oleo Ø1.90 / 2.25 (fallback 1: the ruled Ø1.75 / 2.05 deposited section read 0.9363 < 0.95 at z 13.0); owner T6-N.
+- J-5 wording: "≥ 5×" holds on the nominal ranges only (P5 wing 1.4264 / 0.2814 = 5.07×); at the broad-disk extreme (70.27° world)
+  4.87× on P5 (L 1.3711; the lead's 4.88× was on bc7b8602) and 4.89× on PJ-T31 (L 1.3769).
+- J-6 / N-7: the full-span 9.52 pin (pin mass on the axis, L × 0.6441 / 0.6767) gives P5 L 1.3577 / 1.3231 / 1.3050 at θ_end 68 /
+  69.5 / 70.27°, below the 1.41 G-T1m minimum but ≥ 1.30; it is the FINAL-J D01 physical-T3-only fallback (δ ≤ 7.26 / 7.06 /
+  6.95°, ρ_U ≤ 0.2715 / 0.2646 / 0.2610), never an automatic T7 response. T3 owner limits δ ≤ asin(L_end / (5 (R + 0.02))) − 0.5°,
+  floored to 0.01 (kit guarantee = min(P5, PJ-T31) L_end): wing 7.65 / 7.44 / 7.33° at θ_end 68 / 69.5 / 70.27° (L 1.4264 /
+  1.3901 / 1.3711, R 1.9906); body 10.03° (L 1.7908; sealed R 1.9379 gives 10.04, the ruled 10.03 at R 1.9383 is kept,
+  D-C31-N7-1); ρ_B ≤ 0.349.
+- P3 wing leading-edge underside (FINAL-I I-0): courses 0.68 / 0.92 overhang the course below by up to 1.62 / 1.71 mm, with both
+  ends anchored. This is a bounded cosmetic overhang, not the zero-bite bridge class. Expect droop or roughness on the lower
+  leading edge; it is unproven until printed (no P3 wing plate of any candidate has been printed).
+- ACAP p.28 draws the keel at 13.69 at 1:160 while the §2.3.1 table gives E max 13.00 (0.69 mm). E 11.75–13.00 stays the
+  ground-registered gate; the ground-registered p.28 side-keel read −0.708 is INFO only.
+
+**Named residual R-P3-ZD (FINAL-M; evidence review/lead/finalm/).** P3 keeps the primary recipe and frame of `05186e19…0cb8` (FINAL-I recipe on
+the C31 meshes), re-sliced only to move the whole arrangement +2.50 mm in y for the 4 mm bed rim (C29, D-C31-F8-5, `e5171378…2879`;
+every K/M number below is unchanged). At each inboard pylon-nose seat, course 0.92 prints the ceiling perimeter of the triangular seat in
+the lower skin as one unanchored strand; the outboard station is clean. The surrogate's bed stub (K-0) filled this seat, so the
+archive had no strand there. Lead-measured (M-0; footprint = `pylon_root_footprints()` 'fine', 52.443 / 52.440 mm²):
+
+| Item | Samples outside / total | Outside length | Max / p50 distance outside | Hang of the outside samples | Min distance to the mortise |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Wing_L 7.548 strand | 57/153 | 2.773 mm | 0.668 / 0.329 | ≤ 1.592 | 0.594 |
+| Wing_L LE wall, hang > 1.761 | 22/32 | 1.049 mm | 0.360 / 0.171 | 2.390 | 2.126 |
+| Wing_R 7.510 strand | 54/152 | 2.615 mm | 0.663 / 0.334 | ≤ 1.514 | 0.593 |
+| Wing_R LE wall, hang > 1.761 | 22/33 | 1.050 mm | 0.362 / 0.183 | 2.378 | 2.111 |
+
+- Outside length per wing L 3.822 / R 3.665 mm (about 1.6 mm² at the 0.42 bead); the 2.577 / 2.558 strands and the 0.68 dabs have
+  nothing outside. The strand's peak hang (2.168 / 2.176) is inside the root; the outside samples hang ≤ 1.592, below the FINAL-I
+  archive-accepted 1.617.
+- Visibility (ray probe, 24 azimuths × 9 elevations): hidden from every view 30° or more above the wing; seen only from about
+  wing level or below (el +5: 0.375 visible fraction; el −30: 0.078).
+- Gate Z-dR (course 0.92 only): distance ≤ 0.70; outside length ≤ 4.00 per wing; outside hang ≤ 1.667 strand / 2.44 LE. Controls
+  c11–c14 fail. The strict Z-d count is INFO.
+- Owner text (README, Clean the parts): "C31 meshes; FINAL-I recipe. At each inboard pylon-nose seat, course 0.92 prints one
+  unanchored strand (≤ 7.6 mm). Up to 2.8 mm of it, and 1.05 mm of the LE wall, lies ≤ 0.67 mm outside the pylon fairing edge on
+  the down-facing LE underside, not visible from 30° above. Trim flush before gluing the pylon."
+- K-6 owner photo check: both inboard seats and mortise mouths, plus the LE band, before gluing. Fallback fb1-R for the next print
+  if a strand crosses a mortise mouth, stands proud > 0.2 after trimming, or a droop is visible > 0.7 mm from the pylon side (or if
+  a later P3 re-slice fails Z-dR); then a dispute. fb1 (K-5) is not used: it put support inside the mortise and a scar on the LE
+  outside the root (M-0 item 4).
+
+**Physical status: all NOT PASS** (PJ-T31 T1–T7, T3-B, T6-N, T-Q, PJ-S31 with its male-bottom-flat check (L-6), R7-K, T-L, T-L2,
+T6, the K-6 P3 seat photo, and the FINAL-I P3 leading-edge
+photo: both wings' LE underside, front-low at about 20°, x 14–106 of the plate frame, after brim removal; see the README owner
+proof sheet). OD8 (wing first rebound 10–13°) is a pending owner exception. The C30 proofs (proof6 PJ-S, proof9 PJ-G / PJ-G2)
+are superseded; history only.
+
+**Builder deviations** (each with its reason in `files/c31-build-log.md`).
+- D1 Z2 fairing call site; D2 GD-mesh depth threshold at K ≠ 1; D4 p.28 side-keel read crown-registered; D5 groove depth by rule
+  replay (confirmed by the lead).
+- D-C31-G-1 (PBW bonded; confirmed); D-C31-gt2-1 (door gap measured on the leaf solid; confirmed).
+- D-C31-SW-1..4 (sweep masks, derived Part B windows, CTL1 bar, body CTL1 N/A with CTL1x detector; SW-4 accepted in FINAL-G2).
+- D-C31-P5-1 (keel-floor aid, one 0.16 course).
+- D-C31-PJT-1 (J1 deck jig and J2 15° stand interpretation of Z13 / R20).
+- Z6 notes: the control plate is sliced without gear_aid; no-pin ΔL 0.059; brake-omitted control 1.2655.
+- The thin wing lever margin: 1.4282 CAD / 1.4328 PJ-T31 / 1.4264 P5 against 1.41.
+- T3-GAP 0.1171 (gate ≥ 0.05). P5 1:59:29 against the lead's forecast of about 1:59:10.
+- D-C31-P3-1..6 (OVL-RULED label, gate site courses, MARK metric, fb1 locality, line backing, fb2 MARK vertical control).
+  D-C31-P3-2 is amended by FINAL-I: courses 0.68 / 0.92 are not under the ≤ 4.0 rule; P3B-CURL gates them.
+- D-C31-P3-7: the run55p3i gcode.3mf SHA is `5025afa0…7475`, not the lead's `5e6169c5…9774`. Every member is byte-identical
+  (plate_3.gcode included); only the zip entry order of `3D/Objects/*.model` differs. The project differs only in zip timestamps.
+- D-C31-P3-8: CURL synthetic control. "Worst" is read as the Outer wall run with the largest hang (Wing_R 45.42, own hang 1.617),
+  offset as a parallel curve; it reads 1.917, the lead's ≈ 1.92. The longest run (Wing_L 140.85) moved per point reads 1.754,
+  which also fails.
+- D-C31-P3-9: OVL outward control. The ruling gives no distance, so the lines move to the offset that puts the most samples in
+  (0.32, 0.56]: 1.75 mm, 1.000 of samples. The inboard control is the ruled 3.0 (0.971 on z_under ≤ 0.10).
+- D-C31-DOC-1: the INFO front pair at el 5 and the depth-gain panel in the R-F1 sheets.
+- FINAL-J deviations: D-C31-J2-1 (PJ-T datum metric); D-C31-J9-1 (ref2 x registration on the pinned nose frame); J-12a fallback 1
+  (Ø1.90 / 2.25); RF1 cyan counted on the object-ID render (control B replaced by B2, FINAL-J3 D5); Z9 registration tolerance 1.5 px; G-Q3:
+  tyre-only threshold 0.20 (c31gt2 Z3), T_W,min = T_cad − 0.06, CG surrogate x 211.30, tyres found by their TW / TR extents, the
+  T-Q seat face = the largest upward face below the key top; J-5 witness set = {own c, 0.125} × dv {±0.04, ±0.08, ±0.12} plus
+  (0.125, own dv), control bump replaced by the FINAL-J3 D6 bump (D-C31-J3-6); P5 time 2:00:18 vs the J-1
+  forecast; J-5 broad-disk ratio 4.87× recomputed on the shipped P5.
+- FINAL-J3 / J4 deviations:
+  - D-C31-J3-1: the ruling's build units are the C30 build frame (0.64 = 0.3623 in the C29 frame = +0.80 installed).
+  - D-C31-J3-3: G-SC size read on the kit bbox at 1:160 (accepted).
+  - D-C31-J3-4: the belly kit-table sanity assert recovers the table z with the recorded scale.
+  - D-C31-J3-5: RF1 ctl B2 (0.40 box glued to the cheek): the candidate positions are widened to r 1.55 / 1.80 on the same face.
+  - D-C31-J3-6: WIT-CTL3 bump h = d − 0.010 modelled as a sphere cap of base radius 0.15, present only at dv −0.08.
+  - D-C31-J4-1: the G-SC-T fin-removed control reads the remaining tip at z 54.933 (the ruling quotes 55.48; the argmax is a
+    different tailplane-tip vertex). It still fails on z and y.
+  - D-C31-J4-2: the Z8 "fin +1.25" control is judged in c31z8 on G-SC length + FF4d at the J4 fin; its built-kit twin
+    (dx 2.05 / ramp −0.80) runs as a G-SC-T control.
+  - D-C31-J4-3: at dx 0.64 the fin union re-tessellates Fuselage_Fore_5 / 18 / 19 / 21 / 22 (Hausdorff ≤ 0.021 mm; the dx 0
+    control kit is identical to run70case). G-HOSTFIT is re-run on the new host.
+- F8-LIFT / FINAL-K..M deviations:
+  - D-C31-F8-1: P3 is re-sliced with the FINAL-I recipe on the C31 wing and engine meshes at the surrogate poses (`--meshes`;
+    the archive 5025afa0 is surrogate geometry; pose probe bbox delta 0); the P3 gates read the C31 meshes.
+  - D-C31-F8-2: the packed `Boeing747.gcode.3mf` carries the gated per-plate G-codes transplanted into one CLI-sliced container;
+    the CLI multi-plate bytes differ (for example P4 `; enable_prime_tower = 0`), so PACK-BYTES binds each plate to its gated
+    source.
+  - D-C31-F8-3: FINAL-L rebind of the kit seam: the backing window max(0.21, h + 0.01), C-E2 0.73 (0.49 INFO) and the inventory
+    rescaled from the C30 0.20 grid (6 × 81) to the plate's own 0.24 grid (6 × 68); the receiver control interpolates the walls
+    at each male course.
+  - D-C31-F8-4: the stand kit run78kitS is a post-stage of run76kit (c31stand: Stand + Fore socket booleans) and has no
+    `kit_gates.json`, so Z11 quotes the run76kit construction G4 (`--g4-from`) only when the grooves and the seam sections (fore,
+    male, aft with the receiver) equal the base's (symmetric difference 0 / 0 / 0 mm²). Controls that must fail: run59kit as the
+    base (grooves differ) and its seam sections alone (23.87 / 24.21 mm²). The belly gate reads the FD1 fin-trim record the same
+    way (`--fd1-log run76kit.log`, only when the aft bodies that carry the fin are byte-identical); control: run65kit (7 aft
+    bodies differ) must fail.
+  - D-C31-F8-5 (C29): the whole P3 arrangement (wings, engines, brims, prime tower) is moved +2.50 mm in y and re-sliced with the
+    recipe unchanged (`c31p3brim.py --dy=2.50`, P3B-PREP-DY), so the brim starts at y 4.338. The P3 gates read the new bytes in the
+    run78p3k frame shifted +2.50 (P3B-REG; a wrong frame fails). The pack moves the container's plate-3 CAD items and its wipe tower
+    (183.5 → 186.0) with the bytes, and `c31cg.py` reads each source file's own CAD translation against the slice layout.
+  - D-C31-F8-6 (C30): `c31pack.py` rewrites the container's identify_id values (26 objects on P3, P5 and PJ-T31) to the source
+    G-code labels and slice_info; PACK-IDS checks that every plate pointer and per-name ID agrees across model_settings, slice_info
+    and the G-code.
+  - Stand31: the neck is sized from the measured belly; peg root −2.5 S; the clearance check runs without the peg; the
+    interference control is injected. P7 `Fuselage_Fore` re-mesh by the socket booleans; z9 views, G-HID and RF1 on stand31
+    (stand-pose META from stand31); G-MAN pins route A and pin_d 1.0.
+  - D-C31-M-1: the ruled c12 extension (the Wing_R 7.510 strand + 1.00 at its outside end) is a closed seat-perimeter loop, so
+    both polyline ends lie inside the footprint. c12 takes the end whose extension has the most samples outside (11/20 → 4.165,
+    FAILS narrowly); c12b continues the outside section 1.00 beyond sample 142 along the footprint offset ring at 0.35 (5.004,
+    clear margin).
+- FINAL-N deviations:
+  - D-C31-N1-1: the ruled "registration off by 0.50" control fails by a thin margin (0.255 / 0.292 against 0.25; the Wing_L
+    margin is less than one 0.05 cell), so P3B-REG-DY measures the shift directly (2.50 ± 0.05; declared 2.00 / 3.00 fail).
+  - D-C31-N3-1: ZE-c3 places the real wall rigidly (rotation + shift, 10.048 in the zone): a pure translation reaches only
+    9.650, which is kept as ZE-c3t.
+  - D-C31-N4-1: the run78case P5 gate carried an invalid INTGAP-N1 re-slice while it exited 0. The ruled FINAL-H1 H1-5 plate
+    (run40p5 design) is now the control, supplied through `--axctl` (valid; fails BEAD-INTGAP at 0.6036 × 0.9564); the
+    re-slice is INFO.
+  - D-C31-N5-1: the cap-number rule reads README only; the REVIEW C31 section uses "cap" or "limit" for 10 non-cap numbers (a
+    sphere cap, control counts, the T-Q limit sentence).
+  - D-C31-N7-1: the body T3 limit stays 10.03° (ruled, R 1.9383); the sealed R 1.9379 gives 10.04, admitted one-sided by 0.01.
+  - D-C31-N11-1: the publish set drops the C29 extras (editable-3mf/, SHA256SUMS, data/logs and the C29 view PNGs; all kept at
+    commit 5cfbe2a).
+  - The case is build/run82case, as ruled (N-16, FINAL-N2 N2-5, FINAL-N3 N3-4); the run80case seal 2545c4dd… is superseded by this docs-only re-seal. DOCS-PUB runs inside the sealed gate list, so G-MAN reads its result.
+  - D-C31-N4-2: the first run80case seal failed G-MAN M7 on its own inventory: the p3 row required two FINAL-K / FINAL-M probe
+    files (kfb1geo, zd_probe) that the run78case p3 step had copied in from run78p3k; the P3 gate stage never writes them. The
+    row now lists the four files the p3 step leaves; the case was re-sealed and every gate re-run.
+- **FINAL-N2 verdicts** (docs-only re-seal into build/run82case; print cost 0; no re-slice, no re-pack, no mesh edit; pack
+  1052ee99…86c3):
+  - N2-1 BYTES-CLAIM: the changed members (the run78 pack against the sealed pack; the run78case STL SHAs against the staged
+    stl/) are the P3 plate G-code only and 0 of 80 STLs. BC-c1 (the old FINAL-N verdict text) and BC-c2 fail; the N2-1
+    sentence passes.
+  - N2-2 CAP-SUBJ replaces the N-5 cap-number rule and closes D-C31-N5-1: in the README and in this section every cap number is
+    bound to its subject's sealed actual or R19 cap. CS-c1, CS-c2 and CS-c3 fail; the sphere-cap sentence, the T-Q limit
+    sentence and both cap tables pass.
+  - N2-3: this file's title is "Boeing 747 — review decisions" and joins the BRAND scope (BR-c7 fails); the README belly line
+    reads "the fin raised +0.75 (Z2)".
+  - N2-5 DIFF-SCOPE (pinned, FINAL-N3 N3-1): build/run82pub differs from build/run80pub in exactly these paths:
+    `Boeing747/README.md` (l.38, l.227, l.246), `Boeing747/REVIEW.md` (l.1, l.96, l.303 and the C31 section),
+    `Boeing747/scripts/c31docs.py`, `Boeing747/scripts/c31case.py` (run80pub had staged a pre-seal copy, D-C31-N2-5) and
+    the removed run log `Boeing747/scripts/truck/c31gt2_truck_leg_nose.log` (FINAL-N3a). Every other file is byte-equal,
+    every scripts/*.py equals the run82case code hash, and DS-c1..c12 fail.
+- FINAL-N2 deviations:
+  - D-C31-N2-1: two README sentences besides the belly line are reworded because the ruled gates fail them as written. The
+    SHA-256 note (staged l.37–38) did not name P3 (BYTES-CLAIM) and now adds "P3 was re-sliced after the +2.50 mm y shift (G1)".
+    The plate 5 time bullet (staged l.227) carried the J-1 forecast inside its cap clause (CAP-SUBJ); the cap clause is now
+    its own sentence naming plate 5. DIFF-SCOPE admits these README lines by name; an edit anywhere else fails.
+  - D-C31-N2-2: BR-c7 is the ruled REVIEW-title control; the FINAL-N alt-text control that carried that name is now BR-c8.
+  - D-C31-N2-3: CAP-SUBJ reads a table row under a header with a Cap column as a cap claim. The cell kinds come from that
+    header (Time, Filament or Grams, the changes column), and a bare first cell 1–5 means plate n. REVIEW sentences with no
+    subject are listed as INFO.
+  - D-C31-N2-4: DIFF-SCOPE runs outside the J-4 wrapper, because a new script in scripts/ would itself change the staged tree;
+    its script and log are in build/run82case/diffscope/.
+  - D-C31-N2-5: run80pub was staged at 19:24:11, before the D-C31-N4-2 edit to c31case.py at 19:48:20, and its text-only
+    refresh did not copy scripts, so it carried a c31case.py (73308733) that the sealed case never ran (b9488466). The
+    publish set ships the sealed copy; DIFF-SCOPE and PUB-GIT (d) now compare every shipped script with the sealed code
+    hashes. The case moved to build/run82case (FINAL-N3); run81case e5b21527 was stopped unfinished.
+
+**LESSONS candidates.**
+- Support XY distance limits how far support reaches; check it against the part, not the enforcer.
+- Narrow internal solid infill leaves holes in small parts; turn it off per object.
+- Re-justify any part added for one gate (the gusset) when that gate's fix changes.
+- Check a ruled fallback's predicted effect against the slice before relying on it.
+- The gate environment needs C31_K and manifold3d; record it with the gate.
+- Record shipped and no-stop CAD rows separately; a lever gate read the no-stop rows once.
+- Verify a band-to-course mapping from the deposits, and verify a reviewer's band labels with their own method on the shipped mesh.
+- Support interface grows beyond the enforcers.
+- A matched render pair at one ruled view can read 0 even when the residual is real; check the gate's per-view table first.
+- A layer prints the CAD between slice planes, not up to its top: label a site by its slice-plane band (course 0.44 ↔ z_under
+  (0.10, 0.32]).
+- Size a brim from the measured reach of the unbacked samples, plus the bite.
+- A fused sacrificial lip can re-route the walls above it: gate the next courses against the base slice.
+- "Already printed" needs a print record. Check REVIEW for one before calling archive behaviour proven.
+
+## Candidate 30 — 1:200 two-part body, glued J1 key, pitching main trucks
+
+**Status:** C30 candidate — digitally gated; physical proof G13 pending; C29 remains the current print (O7). C29 is at commit [`5cfbe2a`](https://github.com/vasilyevstan/3d-design/tree/5cfbe2a/Boeing747).
+**Lead verdict, FINAL-H: ACCEPT as a digitally gated candidate under O7.**
+In short: digitally gated candidate; C29 current until the owner's G13 proof passes. This is not a release: C30 takes C29's place in this folder only after the owner's G13 (Z14) proof passes
+on the three proof prints below and the lead accepts the report.
+- Kit: `Boeing747_v5.gcode.3mf` (C30 fix pass, run9), SHA-256 `6874802633588cb53fa01ab1d6954b88cf2fb7762bb13bb3dfb28229a4617f1a`.
+- Totals: 31:36:20 / 610.30 g / 813 seeded colour changes, under the kit caps of 38:30 / 640 / 860.
+  - P1 7:28:30 / 168.35 g / 163;
+  - P2 16:12:39 / 286.69 g / 495;
+  - P3 4:36:07 / 82.84 g / 109;
+  - P4 1:22:37 / 44.13 g / 0;
+  - P5 1:56:27 / 28.29 g / 46.
+- Proof job PJ-G (gear, rebuilt for the tyre-only stance): 0:35:00 / 2.31 g / 0 changes. PJ-S (seam) is unchanged from C30 run4.
+
+**History.** The run4 kit (`Boeing747_v4w`) got 4 × REJECT from the lead, challenger, defender and shape critic. FINAL-F set the fix list:
+- tyre-only stance;
+- tailplane station and fin leading edge;
+- pylon pad;
+- cargo-corner cutter;
+- G10 registration;
+- docs.
+
+FINAL-G then ruled the groove-cutter classes (FG1), the end-tip anchoring rule (FG2), the fuselage-band residual (FG3) and G7_CLEAR 0.195 (FG4).
+
+**Verdicts (builder evidence, run9). Every listed control fails as required.**
+- PASS:
+  - G1/G14;
+  - G2 fin height 96.868;
+  - G4b;
+  - G5 seam key (972/972 sides, minimum 0.105) and engagement 18.695;
+  - G5-sup;
+  - G6/G12 on the kit legs;
+  - G7, all four gears (wing 0.195, body 0.242, stance 0.0);
+  - G7b;
+  - G8 (CG x 169.33, peg 0.15);
+  - G9b cargo corner 0.42;
+  - G9c/d/e/f;
+  - G11/G11b;
+  - G12-key;
+  - FF5 truck support;
+  - FF2-1/3/5;
+  - FB4;
+  - S01 keel 0.124;
+  - manifest binding.
+- FAIL, accepted as named exceptions H1–H5 (FINAL-H (b)). No threshold was changed and each gate output stays FAIL. The ruled
+  fallbacks ran and did not move the failing samples, or the item is tied to the C31 belly re-loft.
+  - **H1 G9a groove depth.**
+    - Run9 with FG1 fallbacks 1 and 2 (0.62 top / 0.46 side): 7730 samples; 220 under 0.300; 23 E1 and 18 E2 ruled exceptions;
+      179 FAIL.
+    - The 179 are:
+      - control-surface break 121, in 53 patches of ≤ 0.70 mm (one 1.10), every 4.1–8.8 mm; p50 0.15–0.27, min 0.11, plus 4
+        T-junction points at −0.27 to −0.14, each ≤ 0.25 mm;
+      - rudder 19 hard, in 5 patches ≤ 2.01 mm (min 0.133);
+      - elevator hinge 4 (min 0.241);
+      - elevator split 5 (0.179);
+      - rudder E2 under 0.20: 12;
+      - 18 unclassified grazing rays at the fin-motif colour boundary.
+    - Not depth-fixable: the same samples fail at CAD 0.35 / 0.55 / 0.62 and at 0.20 / 0.16 layers. FB3 (P3 at 0.16) breached
+      P3 at 95.33 g > 90 and cleared nothing; the cap is not raised.
+    - 30 mm of 438 mm (6.9 %) of the control-surface line, 2.3 % of all groove samples. The 0.42–0.43 mouth is unchanged (G9b
+      PASS).
+    - Control C-G1a (v4w) still FAILS.
+  - **H2 G9b elevator-hinge residual 0.598 < 0.600.**
+    - The CAD is clamped at exactly 0.600 (FG1-b audit: 3110 points, 0 below 0.60).
+    - The 0.002 is the ray-origin bias of the STL probe (dev #52), on 22 hinge samples.
+    - C31: start the ray on the surface; its control is a 0.59 clamp, which must FAIL.
+  - **H3 G9g outboard pylon mortise.**
+    - FF2-1 pad 3.710 ≤ 4.00, FF2-3 fit 0.2200 on all 80 gaps and FF2-5 4 roads / cover 0.982 PASS.
+    - FF2-2 cover 0.149 at the mortise aft end (x 195.86, z rel 0.3; the pad tapers 3.074 → 2.479). This can leave an opening of
+      ≤ 0.30 × 0.30 mm.
+    - FF2-4 wall 0.376 at the 0.20 land-recess step only (8 course-sides); the wall is 1.22 above it.
+    - Glued slip fit, 0.22 per side. The README asks you to glue the male and fill the mortise. C31: shorten the mortise aft end
+      to the pad station ≥ 3.18 wide.
+  - **H4 G5 floating tips.**
+    - Kit P5: 8 tips of 0.03 mm per truck on 0.291 inner-wall fragments at z 3.92 (bite 0.017, worst run 3.3736 ≤ 4.0); nose 4
+      (worst run 0.3299). The FG2 d fallback (0.42 inner walls) did not change them; STOP.
+    - PJ-G proof9: trucks 6, nose 6; the slim wing-leg variants (not shipped) have 1 each.
+    - PJ-S proof6: one 0.12 gap-infill tip at z 18.00, X +18.20 (run 3.3744).
+    - G13 Z14 decides.
+  - **H5 G10 likeness, 13 of 22; items go to C31.**
+    - FF7a free-fit +5 px (≈ 1.2 mm): the shallow belly (FD2), not registration; C31 #1.
+    - FF7b side nose 1.494, hump 1.423, tied to the belly.
+    - FD2-X passes at 2.033 / 1.982 ≤ 2.20.
+    - FF3c tailplane: plan LE median 0.311, p90 0.946 (limit 0.90); hand asymmetry 0.475; side median 0.608 (lower −1.007).
+    - FF4d fin: LE 0.552 / 0.976 and TE 0.587 / 0.85 (limits 0.45 / 0.80); ref2 LE up to 9.6 px at row 250.
+    - FG3 band: a declared residual (detector 11/13).
+    - Controls 18/18 fail.
+- Caps hold (H6). The FB3 run10 variant is rejected and not shipped.
+
+**Proof prints (owner, print first; mono white; 1:29:22 / 20.26 g in total).**
+- PJ-S: `build/proof6/PJ-S/C30_PJ-S_seam.gcode.3mf`, 0:45:29 / 17.79 g, SHA-256 `c967e81acead3771…`.
+- PJ-G: `build/proof9/PJ-G/C30_PJ-G_gear.gcode.3mf`, 0:35:00 / 2.31 g, SHA-256 `6613ae929f7f6c77…`.
+- PJ-G2: `build/proof9/PJ-G2/C30_PJ-G2_wingleg.gcode.3mf`, 0:08:53 / 0.16 g, SHA-256 `0492147492e46615…`.
+- All three are under `/Volumes/BigMac_Ext/copilot_tmp/boeing747_c30/`. PJ-G-ctl is a control; do not print it.
+
+**FD2 exception (verbatim):** "Belly depth: model keel +1.62 mm (wing-root LE) to +1.78 mm (body gear) above ACAP p.28 at 1:200 (0.32–0.36 m full size); crown within −0.28/+0.12 mm; main-barrel section 32.50 W × 33.21 H mm (H/W 1.022). Inherited from C29; scheduled for C31."
+
+**Removed:**
+- the dead `TAIL_INFILL` lines in slice.py and the C29 tail-infill claim (C30 uses a forebody CG modifier instead);
+- airline titles, wordmarks and logo artwork. The simplified fin motif stays.
 
 ## Candidate 29 — one-piece fuselage, simple strong gear, re-checked proportions, wing detail
 
@@ -264,7 +715,7 @@ C5 colour. Any defect → C21 stays default. All pass → lead reviews promotion
   - Layer ranges.
   - EFC 0.
   - Nose F2 painted support.
-  - Tail infill 100 % at x 130–188, which keeps the CG.
+  - (C29) aft-fuselage infill modifier for the CG — removed in C30.
 - **Geometry**
   - The v2 webs, flares and plugs described above.
   - Nose F1 web top 7.077 and 0.45 chamfer.

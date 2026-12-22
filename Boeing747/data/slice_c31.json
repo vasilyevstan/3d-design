@@ -1,0 +1,1305 @@
+{
+ "argv": [
+  "/Volumes/BigMac_Ext/copilot_tmp/boeing747_c31/build/run78kitS",
+  "/Volumes/BigMac_Ext/copilot_tmp/boeing747_c31/build/run78kitv2",
+  "--slice=1,4,7"
+ ],
+ "kit": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_c31/build/run78kitS",
+ "p3": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_c31/build/run78p3b/input_brim.3mf",
+ "p5": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_c31/build/run65p5/design",
+ "pjt": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_c31/build/run61j/pjt3/pjt",
+ "p2_mode": "r14",
+ "p1_blockers": {
+  "gear_socket_bbox": {
+   "Gear_Nose": [
+    45.5428,
+    -2.7399,
+    7.0634,
+    51.3318,
+    2.7399,
+    26.5287
+   ],
+   "Gear_L_Wing": [
+    194.6911,
+    -37.2894,
+    12.7593,
+    202.1091,
+    -33.5153,
+    26.2548
+   ],
+   "Gear_R_Wing": [
+    194.6911,
+    33.5153,
+    12.7593,
+    202.1091,
+    37.2894,
+    26.2548
+   ],
+   "Gear_L_Body": [
+    213.9026,
+    -14.9157,
+    2.7517,
+    221.3206,
+    -11.1417,
+    18.9379
+   ],
+   "Gear_R_Body": [
+    213.9026,
+    11.1417,
+    2.7517,
+    221.3206,
+    14.9157,
+    18.9379
+   ]
+  },
+  "stand_socket": "stand31",
+  "zb": 17.66575
+ },
+ "cg_mod": {
+  "x": [
+   37.5,
+   137.5
+  ],
+  "density": "28%",
+  "z0": 11.390210914611817,
+  "cad_vol": 140404.93
+ },
+ "p2_profile": {
+  "mode": "r14",
+  "object_id": 2,
+  "aft_obj": 2,
+  "crown_aircraft_z": 54.76382,
+  "keel_aft": 11.549312591552734,
+  "target_object_z": 44.21451,
+  "switch_object_z": 44.4,
+  "switch_aircraft_z": 55.94931,
+  "pts": [
+   [
+    0.0,
+    0.24
+   ],
+   [
+    44.387499999999996,
+    0.24
+   ],
+   [
+    44.4,
+    0.28
+   ],
+   [
+    107.85696029663086,
+    0.28
+   ]
+  ],
+  "key_z": 33.16,
+  "bound_to": "Fuselage_Aft"
+ },
+ "p3_objects": {
+  "Wing_L": {
+   "yaw": 45,
+   "bbmax_err": 0.0,
+   "settings": {
+    "brim_object_gap": "0",
+    "brim_width": "8",
+    "brim_type": "outer_only",
+    "ensure_vertical_shell_thickness": "partial",
+    "wall_loops": "3"
+   }
+  },
+  "Wing_R": {
+   "yaw": -45,
+   "bbmax_err": 0.0,
+   "settings": {
+    "brim_object_gap": "0",
+    "brim_width": "8",
+    "brim_type": "outer_only",
+    "ensure_vertical_shell_thickness": "partial",
+    "wall_loops": "3"
+   }
+  },
+  "Engine_L_In": {
+   "yaw": 0,
+   "bbmax_err": 0.0,
+   "settings": {
+    "brim_type": "outer_only",
+    "brim_width": "2",
+    "wall_loops": "3"
+   }
+  },
+  "Engine_L_Out": {
+   "yaw": 0,
+   "bbmax_err": 0.0,
+   "settings": {
+    "brim_type": "outer_only",
+    "brim_width": "2",
+    "wall_loops": "3"
+   }
+  },
+  "Engine_R_In": {
+   "yaw": 0,
+   "bbmax_err": 0.0,
+   "settings": {
+    "brim_type": "outer_only",
+    "brim_width": "2",
+    "wall_loops": "3"
+   }
+  },
+  "Engine_R_Out": {
+   "yaw": 0,
+   "bbmax_err": 0.0,
+   "settings": {
+    "brim_type": "outer_only",
+    "brim_width": "2",
+    "wall_loops": "3"
+   }
+  }
+ },
+ "pjs": {
+  "fore_bbox": [
+   257.882140625,
+   -20.312299728393555,
+   11.549312591552734,
+   282.68212890625,
+   20.312299728393555,
+   54.763824462890625
+  ],
+  "aft_bbox": [
+   263.882140625,
+   -20.312299728393555,
+   11.549312591552734,
+   286.882140625,
+   20.312299728393555,
+   54.763824462890625
+  ],
+  "keel_fore_stub": 11.549312591552734,
+  "keel_aft_stub": 11.549312591552734,
+  "phase_fore_stub_vs_P1": -0.0009,
+  "fore_vol": 11301.06,
+  "aft_vol": 27979.46,
+  "male_mod_vol": 3400.93,
+  "sleeve_mod_vol": 2224.51
+ },
+ "modifier_extruder0": 5,
+ "object_ids": {
+  "Fuselage_Fore": 1,
+  "Fuselage_Aft": 2,
+  "Wing_L": 3,
+  "Wing_R": 4,
+  "Engine_L_In": 5,
+  "Engine_L_Out": 6,
+  "Engine_R_In": 7,
+  "Engine_R_Out": 8,
+  "Stand": 9,
+  "truck_Gear_L_Body": 10,
+  "leg_Gear_L_Body": 11,
+  "truck_Gear_R_Body": 12,
+  "leg_Gear_R_Body": 13,
+  "truck_Gear_L_Wing": 14,
+  "leg_Gear_L_Wing": 15,
+  "truck_Gear_R_Wing": 16,
+  "leg_Gear_R_Wing": 17,
+  "nose_Gear_Nose": 18,
+  "truck_wing": 19,
+  "truck_body": 20,
+  "truck_ctl": 21,
+  "leg_wing": 22,
+  "leg_body": 23,
+  "leg_ctl": 24,
+  "leg_kappa": 25,
+  "J1_deck_jig": 26,
+  "J2_stand15": 27,
+  "J3_coin_ring": 28,
+  "angle_card": 29,
+  "PJS_fore": 30,
+  "PJS_aft": 31
+ },
+ "settings_diff_vs_surrogate": {
+  "wipe_tower_x": [
+   [
+    "11.5",
+    "11.5",
+    "200.5",
+    "200",
+    "11.5"
+   ],
+   [
+    "11.5",
+    "11.5",
+    "200.5",
+    "200",
+    "205",
+    "205",
+    "11.5"
+   ]
+  ],
+  "wipe_tower_y": [
+   [
+    "11.5",
+    "11.5",
+    "183.5",
+    "200",
+    "11.5"
+   ],
+   [
+    "11.5",
+    "11.5",
+    "183.5",
+    "200",
+    "20",
+    "20",
+    "11.5"
+   ]
+  ]
+ },
+ "layout": {
+  "Fuselage_Fore": {
+   "plate": 1,
+   "obj": 1,
+   "bounds": [
+    10.0,
+    10.0,
+    215.40043597520628,
+    215.40043597520625
+   ],
+   "top": 50.56188488006592,
+   "rot": [
+    [
+     0.7071067811865476,
+     0.7071067811865475,
+     0.0
+    ],
+    [
+     -0.7071067811865475,
+     0.7071067811865476,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "offset": [
+    11.129915030315951,
+    214.2705209448903,
+    -10.590210914611816
+   ]
+  },
+  "Fuselage_Aft": {
+   "plate": 2,
+   "obj": 2,
+   "bounds": [
+    45.0,
+    70.0,
+    222.76162719726562,
+    208.5635223388672
+   ],
+   "top": 107.85696029663086,
+   "rot": [
+    [
+     1.0,
+     -0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "offset": [
+    -218.88214111328125,
+    139.2817611694336,
+    -11.549312591552734
+   ]
+  },
+  "Wing_L": {
+   "plate": 3,
+   "obj": 3,
+   "bounds": [
+    6.999999999580837,
+    6.999999999834074,
+    222.69007838709342,
+    76.10860260082902
+   ],
+   "top": 10.0820960125,
+   "rot": [
+    [
+     0.7071067811865476,
+     -0.7018361070460176,
+     0.08617465291891255
+    ],
+    [
+     0.7071067811865475,
+     0.7018361070460177,
+     -0.08617465291891256
+    ],
+    [
+     0.0,
+     0.12186936289072037,
+     0.9925461411476135
+    ]
+   ],
+   "offset": [
+    -126.21914317900132,
+    -55.19162910667554,
+    -17.840645833041265
+   ],
+   "archive": true
+  },
+  "Wing_R": {
+   "plate": 3,
+   "obj": 4,
+   "bounds": [
+    6.999999999625629,
+    94.00000003531639,
+    222.69007838713821,
+    163.10860264515017
+   ],
+   "top": 10.0820960125,
+   "rot": [
+    [
+     0.7071067811865476,
+     0.7018361070460176,
+     0.08617465291891255
+    ],
+    [
+     -0.7071067811865475,
+     0.7018361070460177,
+     0.08617465291891256
+    ],
+    [
+     0.0,
+     -0.12186936289072037,
+     0.9925461411476135
+    ]
+   ],
+   "offset": [
+    -126.21914317895653,
+    225.30023176240348,
+    -17.840645833041265
+   ],
+   "archive": true
+  },
+  "Engine_L_In": {
+   "plate": 3,
+   "obj": 5,
+   "bounds": [
+    9.000000000000114,
+    183.0,
+    30.31909046250007,
+    199.82462311250003
+   ],
+   "top": 45.599716,
+   "rot": [
+    [
+     -4.371138828673793e-08,
+     0.0,
+     -1.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     1.0,
+     0.0,
+     -4.371138828673793e-08
+    ]
+   ],
+   "offset": [
+    37.69554787210235,
+    267.0371780395508,
+    -148.1714772661522
+   ],
+   "archive": true
+  },
+  "Engine_L_Out": {
+   "plate": 3,
+   "obj": 6,
+   "bounds": [
+    40.99999999950012,
+    183.0,
+    64.30027438700006,
+    199.82464600000003
+   ],
+   "top": 46.321822875,
+   "rot": [
+    [
+     -4.371138828673793e-08,
+     0.0,
+     -1.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     1.0,
+     0.0,
+     -4.371138828673793e-08
+    ]
+   ],
+   "offset": [
+    76.75563737286022,
+    324.53700256347656,
+    -202.4936511164119
+   ],
+   "archive": true
+  },
+  "Engine_R_In": {
+   "plate": 3,
+   "obj": 7,
+   "bounds": [
+    73.0000000005,
+    183.0,
+    94.31909046300007,
+    199.82462311250003
+   ],
+   "top": 45.599716,
+   "rot": [
+    [
+     -4.371138828673793e-08,
+     0.0,
+     -1.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     1.0,
+     0.0,
+     -4.371138828673793e-08
+    ]
+   ],
+   "offset": [
+    101.69554787260223,
+    115.78744506835938,
+    -148.1714772661522
+   ],
+   "archive": true
+  },
+  "Engine_R_Out": {
+   "plate": 3,
+   "obj": 8,
+   "bounds": [
+    105.00000000000011,
+    183.0,
+    128.30027438750005,
+    199.82464600000003
+   ],
+   "top": 46.321822875,
+   "rot": [
+    [
+     -4.371138828673793e-08,
+     0.0,
+     -1.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     1.0,
+     0.0,
+     -4.371138828673793e-08
+    ]
+   ],
+   "offset": [
+    140.75563737336023,
+    58.28764343261719,
+    -202.4936511164119
+   ],
+   "archive": true
+  },
+  "Stand": {
+   "plate": 4,
+   "obj": 9,
+   "bounds": [
+    7.0,
+    7.0,
+    219.6997698245745,
+    219.69976982457453
+   ],
+   "top": 149.35066538385877,
+   "rot": [
+    [
+     0.6830126922983247,
+     0.7071067811865475,
+     0.18301265870861175
+    ],
+    [
+     -0.6830126922983246,
+     0.7071067811865476,
+     -0.18301265870861172
+    ],
+    [
+     -0.25881898403167725,
+     0.0,
+     0.9659258127212524
+    ]
+   ],
+   "offset": [
+    -36.800959831634714,
+    263.5007296562092,
+    178.44585984044897
+   ]
+  },
+  "truck_Gear_L_Body": {
+   "plate": 5,
+   "obj": 10,
+   "archive": true,
+   "rot": [
+    [
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "offset": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "leg_Gear_L_Body": {
+   "plate": 5,
+   "obj": 11,
+   "archive": true,
+   "rot": [
+    [
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "offset": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "truck_Gear_R_Body": {
+   "plate": 5,
+   "obj": 12,
+   "archive": true,
+   "rot": [
+    [
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "offset": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "leg_Gear_R_Body": {
+   "plate": 5,
+   "obj": 13,
+   "archive": true,
+   "rot": [
+    [
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "offset": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "truck_Gear_L_Wing": {
+   "plate": 5,
+   "obj": 14,
+   "archive": true,
+   "rot": [
+    [
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "offset": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "leg_Gear_L_Wing": {
+   "plate": 5,
+   "obj": 15,
+   "archive": true,
+   "rot": [
+    [
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "offset": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "truck_Gear_R_Wing": {
+   "plate": 5,
+   "obj": 16,
+   "archive": true,
+   "rot": [
+    [
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "offset": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "leg_Gear_R_Wing": {
+   "plate": 5,
+   "obj": 17,
+   "archive": true,
+   "rot": [
+    [
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "offset": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "nose_Gear_Nose": {
+   "plate": 5,
+   "obj": 18,
+   "archive": true,
+   "rot": [
+    [
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "offset": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "truck_wing": {
+   "plate": 6,
+   "obj": 19,
+   "archive": true,
+   "rot": [
+    [
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "offset": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "truck_body": {
+   "plate": 6,
+   "obj": 20,
+   "archive": true,
+   "rot": [
+    [
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "offset": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "truck_ctl": {
+   "plate": 6,
+   "obj": 21,
+   "archive": true,
+   "rot": [
+    [
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "offset": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "leg_wing": {
+   "plate": 6,
+   "obj": 22,
+   "archive": true,
+   "rot": [
+    [
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "offset": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "leg_body": {
+   "plate": 6,
+   "obj": 23,
+   "archive": true,
+   "rot": [
+    [
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "offset": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "leg_ctl": {
+   "plate": 6,
+   "obj": 24,
+   "archive": true,
+   "rot": [
+    [
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "offset": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "leg_kappa": {
+   "plate": 6,
+   "obj": 25,
+   "archive": true,
+   "rot": [
+    [
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "offset": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "J1_deck_jig": {
+   "plate": 6,
+   "obj": 26,
+   "archive": true,
+   "rot": [
+    [
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "offset": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "J2_stand15": {
+   "plate": 6,
+   "obj": 27,
+   "archive": true,
+   "rot": [
+    [
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "offset": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "J3_coin_ring": {
+   "plate": 6,
+   "obj": 28,
+   "archive": true,
+   "rot": [
+    [
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "offset": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "angle_card": {
+   "plate": 6,
+   "obj": 29,
+   "archive": true,
+   "rot": [
+    [
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "offset": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "PJS_fore": {
+   "plate": 7,
+   "obj": 30,
+   "bounds": [
+    61.938419210522824,
+    109.93841921052282,
+    98.06158078947718,
+    146.06158078947718
+   ],
+   "top": 43.21451187133789,
+   "rot": [
+    [
+     0.7071067811865476,
+     0.7071067811865475,
+     0.0
+    ],
+    [
+     -0.7071067811865475,
+     0.7071067811865476,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "offset": [
+    -106.20894015541316,
+    314.20894015541313,
+    -11.549312591552734
+   ]
+  },
+  "PJS_aft": {
+   "plate": 7,
+   "obj": 31,
+   "bounds": [
+    168.5,
+    107.68770027160645,
+    191.5,
+    148.31229972839355
+   ],
+   "top": 43.21451187133789,
+   "rot": [
+    [
+     1.0,
+     -0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "offset": [
+    -95.38214111328125,
+    128.0,
+    -11.549312591552734
+   ]
+  }
+ },
+ "keel_fore": 10.590210914611816,
+ "keel_aft": 11.549312591552734,
+ "process": {
+  "layer_height": "0.24",
+  "initial_layer_print_height": "0.2",
+  "enable_prime_tower": "1",
+  "prime_tower_width": "32",
+  "wipe_tower_x": [
+   "11.5",
+   "11.5",
+   "200.5",
+   "200",
+   "205",
+   "205",
+   "11.5"
+  ],
+  "wipe_tower_y": [
+   "11.5",
+   "11.5",
+   "183.5",
+   "200",
+   "20",
+   "20",
+   "11.5"
+  ]
+ },
+ "inputs": {
+  "Fuselage_Aft-1.stl": "35a0d1d9e8447c45331185bd13bd204264f6a0ef2b1d56361f4ed31e140ab7d0",
+  "Fuselage_Aft-2.stl": "7fc5a0fecf54503cd31923415f838e87526609c6e9a9d76b4308175d3041b0ca",
+  "Fuselage_Aft-3.stl": "e2ec2115711eacf8c2af01745f277bd24b6ca523685498745f1dd1502ea7bfc5",
+  "Fuselage_Aft-4.stl": "2b28096a13a6d77496f26c80298a2b7bca87be54ab20d15863c6fc6a91130b02",
+  "Fuselage_Aft-blocker.stl": "2f5bf5fb416001fd5fd108f10fcfda5c0458e1ee5bb64627a7d7467f65ec2b3a",
+  "Fuselage_Aft-sleeve_mod.stl": "169c5af5963294c9b79a7f3df391b9562e2463648b91fcb1e70a73a2f6e9f7df",
+  "Fuselage_Fore-1.stl": "594dfd6c9eafee1f1f368cdf162ec51c7de46ad150e2ac00a41cb84c6a295900",
+  "Fuselage_Fore-2.stl": "60096394504c0a4b2d690b22e387c8e37146284301755a09d0491b64db0ed4c0",
+  "Fuselage_Fore-3.stl": "1496b9330fd25cdecf43e9070b7ef96585988f6c79d8c79e6a2aa45c05a714d2",
+  "Fuselage_Fore-4.stl": "41dab4173338c709c593f6966fabf0aa00213ccf6a1192e50a4227aa1df5eaaf",
+  "Fuselage_Fore-blocker.stl": "8959426edf3207c95893b694f699ebaac266b7fc76ef94bd59491d30e1dcd20a",
+  "Fuselage_Fore-cg_mod.stl": "41f8428327728210a620a3e2dcbab4cca143390b21a79d1b0289f2cdacb0253c",
+  "Fuselage_Fore-enforcer.stl": "24699e28a51961833ddc0648d6714bc7a42a8c680d2cf4fb12ec3cf5d029b7ea",
+  "Fuselage_Fore-male_mod.stl": "7c6358d9fe631916ea12c3556d520cfb6624ba905c5dd7981cd7614ca2be2513",
+  "P3_Engine_L_In-1_1.stl": "7e6be38648592af7a9859b6d095352bfe9ce799f6fd8d44d04872501edb94b2b",
+  "P3_Engine_L_In-3_1.stl": "9c5f41ecab7c5cbc9f4a0d28ea0c113a38692f584b7142ca05445fc677ac7b55",
+  "P3_Engine_L_In-4_1.stl": "1c607273367fffd4e17b09da83fef21c84963ca12a3c8a54897c5e40c19115f7",
+  "P3_Engine_L_Out-1_1.stl": "cc0fe68a2c8951fc24e221c222d7b423ef495aa66a5682c06b6ee340cf280b5a",
+  "P3_Engine_L_Out-3_1.stl": "05e2fa7ed3e3329e5c9a3abaf66bc845264a78d78442fd9588e97249c7faf277",
+  "P3_Engine_L_Out-4_1.stl": "73d62f473a00ca966ea93e8cd5c0c2fde92b0f1fec48fa98b5b4f9f8e9724224",
+  "P3_Engine_R_In-1_1.stl": "f8fcea34ff1b78dbbfaa83039cb4fff3d673093fc6b4243f935ee82981666501",
+  "P3_Engine_R_In-3_1.stl": "dd8ed5992be05bf08272c847c0fe5060e337a81ead6fc351e9d2d6d0981dee12",
+  "P3_Engine_R_In-4_1.stl": "6e2b00b236ae6cf27c64d18189607535e7aeb602ac46fbb57b8a82af95e23dee",
+  "P3_Engine_R_Out-1_1.stl": "2ca1e52157ac1c4b5d7737e32a4c382361c2fefcde833ddb5874f165946612e7",
+  "P3_Engine_R_Out-3_1.stl": "c813259c39a5489814e91aad9278683aaf2c1eaff31892a3a19e4357a9665094",
+  "P3_Engine_R_Out-4_1.stl": "6984a5046450292192b894d433d4c632489bac2ecec8c4691b29670a5dafd7ff",
+  "P3_Wing_L-3_1.stl": "fe04204161843fca3f8d69c39f3dffe805e07171b826f405d22ba33fe246d1fd",
+  "P3_Wing_R-3_1.stl": "60e7f4b72fd3e6d3625f0a5f9cb38c610bba0562882c49b5519b4b9a48ae397f",
+  "P5_p1_leg_Gear_L_Body-1.stl": "e078d84b6f7effb6a3bd24ebf3e989b56465a6d96b4e687c036b0636aacb1db2",
+  "P5_p1_leg_Gear_L_Wing-1.stl": "f8db3c8a4cf101d9e25570125898cfb649e486355130a3bf05918f4b01e0516e",
+  "P5_p1_leg_Gear_R_Body-1.stl": "3f87ca3c778b225c948fc8e057f5359f2681e3473a74741efb6ea7f0f9bce912",
+  "P5_p1_leg_Gear_R_Wing-1.stl": "e7662fd3d4f691ad1ebd7217cdc5efb33eb180e1b49cbde4dadc2b9c9bac57d3",
+  "P5_p1_nose_Gear_Nose-1.stl": "e631347bca2e51151d4c45f83e0b3d5ab8a16c6a066610a2f32ef2bf391f7859",
+  "P5_p1_nose_Gear_Nose-4.stl": "9b7c5a4ed598b193890cbd93f4969e3b0ae35b9373490633bdeeb0b096b03f61",
+  "P5_p1_nose_Gear_Nose-aid_blk.stl": "603df6631fc2a6b2d2e81e180f2074f955416269f708ed911addfa974b10918f",
+  "P5_p1_nose_Gear_Nose-aid_enf.stl": "b259a93c37d31f45d83200f448eb9b7d9344937018ee6424deb88d4b3f3c9679",
+  "P5_p1_truck_Gear_L_Body-1.stl": "6e94ba87d25883146905942c4cc3081956c426d28bcd0a61ab0a84fe78c6d624",
+  "P5_p1_truck_Gear_L_Body-4.stl": "bc4a887a1d420f35c9b77e2ea63ca59e3c8a9b4af704146fe754f0611ead951a",
+  "P5_p1_truck_Gear_L_Body-aid_blk.stl": "e3f087d20198a84d40dc98f09fc959634e936054c056ac6ba5895b75b011525e",
+  "P5_p1_truck_Gear_L_Body-aid_enf.stl": "2976cf516ae676c9fd8ddb9c9ae960f41766e477cb17111ec8defec596d4091a",
+  "P5_p1_truck_Gear_L_Wing-1.stl": "c2a0ff274e1894466b4fcd539264274d2a71df7c1c79b6d1c1c00d7b0905685a",
+  "P5_p1_truck_Gear_L_Wing-4.stl": "95b38dfbdd91a5e9fd9ebca7b75e0ef1d54e83cadab0be0ac82f631f31983207",
+  "P5_p1_truck_Gear_L_Wing-aid_blk.stl": "903f91193a09e8e41336da8167c5d1989b8b0b5d6bf04fb26642a8c2a28e2f13",
+  "P5_p1_truck_Gear_L_Wing-aid_enf.stl": "5ff676a2398166e473046d8b176da2fad75fa997d5d7c40f59f07ecb9c25f14f",
+  "P5_p1_truck_Gear_R_Body-1.stl": "95523494066dc072ca8378c2d74c6785c636f9d7e0a2a660755a65fa9eebaa17",
+  "P5_p1_truck_Gear_R_Body-4.stl": "dcc74b9f5c6b3421f09cddfc6f2b33a140c17d8be600332e78f7cf7a57e4816c",
+  "P5_p1_truck_Gear_R_Body-aid_blk.stl": "5834252bab67e59d3a8bf793f562cbebc20a7a25920c5d3db177e5bed9bc3c07",
+  "P5_p1_truck_Gear_R_Body-aid_enf.stl": "d2fb2d67e745236a6117ff7c77cf7b49319bc5db3b170dd1ff011554908dea91",
+  "P5_p1_truck_Gear_R_Wing-1.stl": "a10a9d1494845ce94699909ee1a7387aa8fad8992c436b7e39c46de31c512248",
+  "P5_p1_truck_Gear_R_Wing-4.stl": "cacb0a9000226188a123eca8d39df2bb63d9a58daad4d90833457fc795727dce",
+  "P5_p1_truck_Gear_R_Wing-aid_blk.stl": "709378269486da793a584422df9beb223a54e589bbeed0014f7f7ef58ad0bba4",
+  "P5_p1_truck_Gear_R_Wing-aid_enf.stl": "cce6c9bfc769b3e3bc1d406770fee9d482b1f023ef4d3c2d695a0d4b61fd5f5a",
+  "PJS_aft-1.stl": "12c2ce25da05634a9f272e697da613a0b5a9f1c1f95080abb82ddd599945897d",
+  "PJS_aft-blocker.stl": "eb22a28ad577a72dffc8bfd760c8533609aa479d6346eaf5c6ffecdef47e28f1",
+  "PJS_aft-sleeve_mod.stl": "1da165480f1dc85046c3f6ccb53f0d556fc4b633a1a0081e8c5a8a1ae409dcd3",
+  "PJS_fore-1.stl": "aa75314cb63915830c007bf674446b00ea36dc6a7f1af40ac77c01dea005091d",
+  "PJS_fore-blocker.stl": "d413f86370033caad50663836b392ccb74427a68b2e0019007bd814d894a116f",
+  "PJS_fore-enforcer.stl": "68a9e3c6e205cae036f459950f11a91658f00f0f19c41949d1719fe93184d929",
+  "PJS_fore-male_mod.stl": "7c582790383570b769c8e7e07b5416a35a17f5164fb0971db74a19070851c6a6",
+  "PJT_p1_J1_deck_jig-1.stl": "719ed51d3c5af8d85f6986131b63d02e68d6d3acfeebca3286f4e8d287eb9048",
+  "PJT_p1_J2_stand15-1.stl": "d116319a904077c712e5958136e922acfd16e6e50785179fe24048350d2c2a54",
+  "PJT_p1_J3_coin_ring-1.stl": "91cc9200892b6358f02ef0032f0ffa62df1ab9a81ce5cd22dc155580c62239a0",
+  "PJT_p1_angle_card-1.stl": "49761388d003836498e37574474daa9570d75ba36ea55c6528a364decbc1f93f",
+  "PJT_p1_leg_body-1.stl": "5a924198998e6cd06c6aa722e52a34b519dc0258ee876ad648907d3ce8bf2483",
+  "PJT_p1_leg_ctl-1.stl": "4beb912f715cba92e0bbbb1151a3cf801c397a2b7370e1bdd0199dc06346241f",
+  "PJT_p1_leg_kappa-1.stl": "f29276456606555376dd2a2f012bea364a1cfb94683fc777a2e14ffe9d2150a5",
+  "PJT_p1_leg_wing-1.stl": "1037afc23dbd8a8cfeaf7dc3135fdef75666b4d6d322962fa532ef5afaf364a1",
+  "PJT_p1_truck_body-1.stl": "35dfcbec29d247c38109d554a2f9b280d9af047b015a90a3dd989121cea25846",
+  "PJT_p1_truck_body-aid_blk.stl": "a1d6812fb499533700651a08d12a94b0b6de80803cd2046e638b4001b86f8388",
+  "PJT_p1_truck_body-aid_enf.stl": "c6d87551a59d7efdb7660f5b2bc76d92566dcbe463cf1dca9bff136ba675a1bb",
+  "PJT_p1_truck_ctl-1.stl": "be46702a72fbb182d1401b491b12c69d12168e02fc87f5de930ad46f406895e9",
+  "PJT_p1_truck_ctl-aid_blk.stl": "e3cc3c0a082c71386f1aa45565d2ecd1c0c72995a1b7f3a24472e599e4793ea3",
+  "PJT_p1_truck_ctl-aid_enf.stl": "b8a2783c898e305ff4f5f1ef827943d64790319c3b4f51e392f5d107506659c0",
+  "PJT_p1_truck_wing-1.stl": "83367f4818edc5c5c5957071de34a6d928c6e33f12141328e145a3f8b2b9a598",
+  "PJT_p1_truck_wing-aid_blk.stl": "ea603ce64d50e8ac7a595b9497372e63ea27d9daa4b19ce02d7f555fe54694a6",
+  "PJT_p1_truck_wing-aid_enf.stl": "256548ad0a4c2cac5a0e9ccaac7fbcda9e511ddfc851a6d08c748b900c1ae6b0",
+  "Stand-1.stl": "fce80f83de561f57542230e35ae9713f0b610014ceab23c6bb0043b6227f8ef1"
+ },
+ "slices": {
+  "1": {
+   "code": 0,
+   "wall_s": 7.1,
+   "hms": "8:58:41",
+   "seconds": 32321,
+   "grams": 245.92,
+   "changes": 170,
+   "layers": 215,
+   "max_z": 51.38,
+   "sha256": "97e176779106b8e986cccba41037fda0e6a28b57c0ece7674e24246452bd9775"
+  },
+  "4": {
+   "code": 0,
+   "wall_s": 7.5,
+   "hms": "1:40:59",
+   "seconds": 6059,
+   "grams": 69.78,
+   "changes": 0,
+   "layers": 622,
+   "max_z": 149.24,
+   "sha256": "3a3e9b377ea04fc2142629df38b1ba9a803dc5a6b40b3af859728ada499daa46"
+  },
+  "7": {
+   "code": 0,
+   "wall_s": 7.5,
+   "hms": "0:50:51",
+   "seconds": 3051,
+   "grams": 24.67,
+   "changes": 0,
+   "layers": 183,
+   "max_z": 43.9,
+   "sha256": "0d76580967cbdc4074f226a8b74ab3eeb0cd8efd32d944805f15ee7ffaa71b7b"
+  }
+ }
+}

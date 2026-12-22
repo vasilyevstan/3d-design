@@ -1,0 +1,2111 @@
+{
+ "truck": {
+  "wing": {
+   "label": "design",
+   "fam": "wing",
+   "cheek_bottom": 0.8,
+   "nontyre_min": 0.8,
+   "stack": 3.4,
+   "stack_limit": 3.845,
+   "boss_half": 2.12,
+   "boss_to_tyre_face": 0.1025,
+   "eye_to_hub": 0.912,
+   "insertion": 0.0848,
+   "mass_g": 0.6461,
+   "cg": [
+    -1.8855,
+    -0.0,
+    0.8476
+   ],
+   "lever": {
+    "m": 0.6722,
+    "e": 1.8123,
+    "w": 0.8147,
+    "L": {
+     "0-53": 1.7413,
+     "15-68": 1.4342
+    }
+   },
+   "L_min": 1.4342,
+   "checks": {
+    "cheek_bottom>=0.80": true,
+    "nontyre_min>=0.80": true,
+    "eye_to_hub>=0.20": true,
+    "stack<=3.845": true,
+    "insertion>=0.05": true,
+    "L>=1.30 (F1)": "True",
+    "L>=1.41 (G-T1m)": "True"
+   },
+   "passed": true
+  },
+  "body": {
+   "label": "design",
+   "fam": "body",
+   "cheek_bottom": 0.8,
+   "nontyre_min": 0.8,
+   "stack": 3.4,
+   "stack_limit": 3.845,
+   "boss_half": 2.12,
+   "boss_to_tyre_face": 0.1025,
+   "eye_to_hub": 0.996,
+   "insertion": 0.067,
+   "mass_g": 0.6503,
+   "cg": [
+    -1.8696,
+    0.0,
+    0.7385
+   ],
+   "lever": {
+    "m": 0.6764,
+    "e": 1.7974,
+    "w": 0.71,
+    "L": {
+     "0-22": 1.7974
+    }
+   },
+   "L_min": 1.7974,
+   "checks": {
+    "cheek_bottom>=0.80": true,
+    "nontyre_min>=0.80": true,
+    "eye_to_hub>=0.20": true,
+    "stack<=3.845": true,
+    "insertion>=0.05": true,
+    "L>=1.30 (F1)": "True",
+    "L>=1.41 (G-T1m)": "True"
+   },
+   "passed": true
+  },
+  "body_brake_omitted_info": {
+   "label": "",
+   "fam": "body",
+   "cheek_bottom": 0.8,
+   "nontyre_min": 0.8,
+   "stack": 3.4,
+   "stack_limit": 3.845,
+   "boss_half": 2.12,
+   "boss_to_tyre_face": 0.1025,
+   "eye_to_hub": 1.1974,
+   "insertion": 0.067,
+   "mass_g": 0.594,
+   "cg": [
+    -1.4932,
+    -0.0,
+    0.7134
+   ],
+   "lever": {
+    "m": 0.6201,
+    "e": 1.4304,
+    "w": 0.6834,
+    "L": {
+     "0-22": 1.4304
+    }
+   },
+   "L_min": 1.4304,
+   "checks": {
+    "cheek_bottom>=0.80": true,
+    "nontyre_min>=0.80": true,
+    "eye_to_hub>=0.20": true,
+    "stack<=3.845": true,
+    "insertion>=0.05": true,
+    "L>=1.30 (F1)": "True",
+    "L>=1.41 (G-T1m)": "True"
+   },
+   "passed": true
+  }
+ },
+ "leg": {
+  "wing": {
+   "label": "",
+   "fam": "wing",
+   "eye_bottom_w": -1.8241,
+   "floor_nominal": 0.6696,
+   "floor_worst": 0.4116,
+   "floor_txt": "eye floor nominal 0.6696 (>= 0.60) worst 0.4116 (>= 0.35)",
+   "eye_wall": 0.9745,
+   "eye_net": 2.496,
+   "bore": [
+    1.25,
+    1.5993
+   ],
+   "bore_design": [
+    1.25,
+    1.6
+   ],
+   "oleo_Oeq_min": 2.1048,
+   "oleo_Oeq_at_w": 4.78,
+   "oleo_caliper_min": 2.3164,
+   "oleo_u_centroid_max": 0.0,
+   "oleo_Zmin": 0.7512,
+   "oleo_Zmin_at_w": 3.3,
+   "sigma3x": 21.01,
+   "oleo_round_cad": 2.3,
+   "door_gap": 0.4086,
+   "leaf_col": 0.2444,
+   "leaf_floor": 3.58,
+   "door_w0": 3.58,
+   "checks": {
+    "eye_floor": true,
+    "eye_wall>=0.90": true,
+    "eye_net>=2.0": true,
+    "bore=design+-0.02": true,
+    "oleo_Zmin>=0.710": true,
+    "sigma3x<=22.2": true,
+    "oleo_u_centroid<=0.05": true,
+    "door_gap>=0.185": true,
+    "leaf_column_clear>=0.185": true
+   },
+   "passed": true,
+   "info": {
+    "fam": "wing",
+    "eye_od": 3.2,
+    "bore": [
+     1.25,
+     1.6
+    ],
+    "kappa": 0.25,
+    "eye_centre_w": -0.05,
+    "eye_bottom_w": -1.8241,
+    "oleo": [
+     2.3,
+     2.85
+    ],
+    "z_os": 3.28,
+    "z_trans": 5.2,
+    "z_sh": 20.1521,
+    "H": 21.6316,
+    "key_top": 24.8368,
+    "leaf": "solid",
+    "leaf_floor": 3.58,
+    "leaf_t": 0.55,
+    "door_w0": 3.58,
+    "lug": 1.28,
+    "leg_stops": null,
+    "torque_link": true
+   }
+  },
+  "body": {
+   "label": "",
+   "fam": "body",
+   "eye_bottom_w": -1.725,
+   "floor_nominal": 0.8687,
+   "floor_worst": 0.8087,
+   "floor_txt": "eye floor CAD 0.8687 worst(c 0.155) 0.8087 (>= 0.70)",
+   "eye_wall": 0.9745,
+   "eye_net": 2.496,
+   "bore": [
+    1.25,
+    1.25
+   ],
+   "bore_design": [
+    1.25,
+    1.25
+   ],
+   "oleo_Oeq_min": 2.1011,
+   "oleo_Oeq_at_w": 4.28,
+   "oleo_caliper_min": 2.3,
+   "oleo_u_centroid_max": 0.0,
+   "oleo_Zmin": 0.7512,
+   "oleo_Zmin_at_w": 3.3,
+   "sigma3x": 21.01,
+   "oleo_round_cad": 2.3,
+   "door_gap": null,
+   "leaf_col": null,
+   "leaf_floor": null,
+   "door_w0": null,
+   "checks": {
+    "eye_floor": true,
+    "eye_wall>=0.90": true,
+    "eye_net>=2.0": true,
+    "bore=design+-0.02": true,
+    "oleo_Zmin>=0.710": true,
+    "sigma3x<=22.2": true,
+    "oleo_u_centroid<=0.05": true
+   },
+   "passed": true,
+   "info": {
+    "fam": "body",
+    "eye_od": 3.2,
+    "bore": 1.25,
+    "kappa": null,
+    "eye_centre_w": -0.125,
+    "eye_bottom_w": -1.725,
+    "oleo": [
+     2.3,
+     2.85
+    ],
+    "z_os": 3.28,
+    "z_trans": 5.2,
+    "z_sh": 10.0444,
+    "H": 11.5239,
+    "key_top": 17.4199,
+    "leaf": null,
+    "leaf_floor": null,
+    "leaf_t": null,
+    "door_w0": null,
+    "lug": 1.28,
+    "leg_stops": null,
+    "torque_link": true
+   }
+  }
+ },
+ "nose": {
+  "label": "design",
+  "track": 5.715,
+  "tyre_v_centres": [
+   -2.8575,
+   2.8575
+  ],
+  "shoulder_half": [
+   2.6745,
+   2.5199
+  ],
+  "shoulder_wall": [
+   0.4,
+   0.4
+  ],
+  "exposed_u": 0.0,
+  "exposed_v": 0.0,
+  "skin_rms": 0.0221,
+  "skin_rays": 685,
+  "nontyre_min": 1.6875,
+  "tyre_min": 0.0,
+  "checks": {
+   "track 5.715+-0.15": true,
+   "shoulder-KEY_M>=0.40": true,
+   "exposed<=0.60/side": true,
+   "nontyre>=0.20 above table": true,
+   "tyre flats on table +-0.02": true
+  },
+  "passed": true,
+  "info": {
+   "track": 5.715,
+   "dual": 2.8575,
+   "oleo": [
+    1.9,
+    2.25
+   ],
+   "H": 15.0857,
+   "seat_rel": 15.0857,
+   "chamfer_w": 15.0857,
+   "shoulder_bottom_w": 16.8852,
+   "bearing_w": 18.3647,
+   "shoulder": [
+    2.6745,
+    2.5199
+   ],
+   "key_m": [
+    2.2745,
+    2.1199
+   ],
+   "recessed": true,
+   "table_w": -3.3438,
+   "oleo_floor_w": -1.6562,
+   "foot": 0.0,
+   "oleo_chamfer": 0.0
+  }
+ },
+ "controls": {
+  "truck wing run9 x1.25 balanced truck": {
+   "label": "run9",
+   "fam": "wing",
+   "cheek_bottom": 0.8,
+   "nontyre_min": 0.8,
+   "stack": 3.4,
+   "stack_limit": 3.845,
+   "boss_half": 2.12,
+   "boss_to_tyre_face": 0.1025,
+   "eye_to_hub": 0.8696,
+   "insertion": 0.4729,
+   "mass_g": 0.673,
+   "cg": [
+    -0.013,
+    0.0,
+    -0.0911
+   ],
+   "lever": {
+    "m": 0.6991,
+    "e": 0.0125,
+    "w": -0.0877,
+    "L": {
+     "0-53": -0.0625,
+     "15-68": -0.0767
+    }
+   },
+   "L_min": -0.0767,
+   "checks": {
+    "cheek_bottom>=0.80": true,
+    "nontyre_min>=0.80": true,
+    "eye_to_hub>=0.20": true,
+    "stack<=3.845": true,
+    "insertion>=0.05": true,
+    "L>=1.30 (F1)": "False",
+    "L>=1.41 (G-T1m)": "False"
+   },
+   "passed": false,
+   "fails_on": [
+    "L>=1.30 (F1)",
+    "L>=1.41 (G-T1m)"
+   ]
+  },
+  "truck wing MS1 + MS3 only (u 0, no full brake)": {
+   "label": "",
+   "fam": "wing",
+   "cheek_bottom": 0.8,
+   "nontyre_min": 0.8,
+   "stack": 4.24,
+   "stack_limit": 3.845,
+   "boss_half": 2.12,
+   "boss_to_tyre_face": 0.1025,
+   "eye_to_hub": 0.9883,
+   "insertion": 0.5273,
+   "mass_g": 0.5835,
+   "cg": [
+    -1.0686,
+    -0.0,
+    0.8283
+   ],
+   "lever": {
+    "m": 0.6096,
+    "e": 1.0228,
+    "w": 0.7929,
+    "L": {
+     "0-53": 1.0228,
+     "15-68": 1.1183
+    }
+   },
+   "L_min": 1.0228,
+   "checks": {
+    "cheek_bottom>=0.80": true,
+    "nontyre_min>=0.80": true,
+    "eye_to_hub>=0.20": true,
+    "stack<=3.845": false,
+    "insertion>=0.05": true,
+    "L>=1.30 (F1)": "False",
+    "L>=1.41 (G-T1m)": "False"
+   },
+   "passed": false,
+   "fails_on": [
+    "stack<=3.845",
+    "L>=1.30 (F1)",
+    "L>=1.41 (G-T1m)"
+   ]
+  },
+  "truck wing brake omitted": {
+   "label": "",
+   "fam": "wing",
+   "cheek_bottom": 0.8,
+   "nontyre_min": 0.8,
+   "stack": 3.4,
+   "stack_limit": 3.845,
+   "boss_half": 2.12,
+   "boss_to_tyre_face": 0.1025,
+   "eye_to_hub": 1.0318,
+   "insertion": 0.0848,
+   "mass_g": 0.5898,
+   "cg": [
+    -1.5079,
+    -0.0,
+    0.8232
+   ],
+   "lever": {
+    "m": 0.6159,
+    "e": 1.444,
+    "w": 0.7883,
+    "L": {
+     "0-53": 1.444,
+     "15-68": 1.2719
+    }
+   },
+   "L_min": 1.2719,
+   "checks": {
+    "cheek_bottom>=0.80": true,
+    "nontyre_min>=0.80": true,
+    "eye_to_hub>=0.20": true,
+    "stack<=3.845": true,
+    "insertion>=0.05": true,
+    "L>=1.30 (F1)": "False",
+    "L>=1.41 (G-T1m)": "False"
+   },
+   "passed": false,
+   "fails_on": [
+    "L>=1.30 (F1)",
+    "L>=1.41 (G-T1m)"
+   ]
+  },
+  "truck wing u 0.70 without a notch": {
+   "label": "",
+   "fam": "wing",
+   "cheek_bottom": 0.8,
+   "nontyre_min": 0.8,
+   "stack": 3.4,
+   "stack_limit": 3.845,
+   "boss_half": 2.12,
+   "boss_to_tyre_face": 0.1025,
+   "eye_to_hub": 0.9322,
+   "insertion": -0.3856,
+   "mass_g": 0.6492,
+   "cg": [
+    -2.1271,
+    -0.0,
+    0.8455
+   ],
+   "lever": {
+    "m": 0.6753,
+    "e": 2.0449,
+    "w": 0.8128,
+    "L": {
+     "0-53": 1.8798,
+     "15-68": 1.5197
+    }
+   },
+   "L_min": 1.5197,
+   "checks": {
+    "cheek_bottom>=0.80": true,
+    "nontyre_min>=0.80": true,
+    "eye_to_hub>=0.20": true,
+    "stack<=3.845": true,
+    "insertion>=0.05": false,
+    "L>=1.30 (F1)": "True",
+    "L>=1.41 (G-T1m)": "True"
+   },
+   "passed": false,
+   "fails_on": [
+    "insertion>=0.05"
+   ]
+  },
+  "truck wing cheek R 1.95 (cheek bottom)": {
+   "label": "",
+   "fam": "wing",
+   "cheek_bottom": 0.5437,
+   "nontyre_min": 0.5437,
+   "stack": 3.4,
+   "stack_limit": 3.845,
+   "boss_half": 2.12,
+   "boss_to_tyre_face": 0.1025,
+   "eye_to_hub": 0.912,
+   "insertion": 0.0848,
+   "mass_g": 0.6471,
+   "cg": [
+    -1.8816,
+    -0.0,
+    0.8441
+   ],
+   "lever": {
+    "m": 0.6732,
+    "e": 1.8086,
+    "w": 0.8114,
+    "L": {
+     "0-53": 1.7365,
+     "15-68": 1.4299
+    }
+   },
+   "L_min": 1.4299,
+   "checks": {
+    "cheek_bottom>=0.80": false,
+    "nontyre_min>=0.80": false,
+    "eye_to_hub>=0.20": true,
+    "stack<=3.845": true,
+    "insertion>=0.05": true,
+    "L>=1.30 (F1)": "True",
+    "L>=1.41 (G-T1m)": "True"
+   },
+   "passed": false,
+   "fails_on": [
+    "cheek_bottom>=0.80",
+    "nontyre_min>=0.80"
+   ]
+  },
+  "truck wing cheek 1.22 thick (stack)": {
+   "label": "",
+   "fam": "wing",
+   "cheek_bottom": 0.8,
+   "nontyre_min": 0.8,
+   "stack": 4.04,
+   "stack_limit": 3.845,
+   "boss_half": 2.12,
+   "boss_to_tyre_face": 0.1025,
+   "eye_to_hub": 0.912,
+   "insertion": 0.0848,
+   "mass_g": 0.6553,
+   "cg": [
+    -1.8647,
+    -0.0,
+    0.8419
+   ],
+   "lever": {
+    "m": 0.6814,
+    "e": 1.7933,
+    "w": 0.8096,
+    "L": {
+     "0-53": 1.7258,
+     "15-68": 1.4224
+    }
+   },
+   "L_min": 1.4224,
+   "checks": {
+    "cheek_bottom>=0.80": true,
+    "nontyre_min>=0.80": true,
+    "eye_to_hub>=0.20": true,
+    "stack<=3.845": false,
+    "insertion>=0.05": true,
+    "L>=1.30 (F1)": "True",
+    "L>=1.41 (G-T1m)": "True"
+   },
+   "passed": false,
+   "fails_on": [
+    "stack<=3.845"
+   ]
+  },
+  "truck wing pivot u 2.60 + solid front axle (eye-to-hub)": {
+   "label": "",
+   "fam": "wing",
+   "cheek_bottom": 0.8,
+   "nontyre_min": 0.8,
+   "stack": 8.46,
+   "stack_limit": 3.845,
+   "boss_half": 2.12,
+   "boss_to_tyre_face": 0.1025,
+   "eye_to_hub": 0.16,
+   "insertion": -0.69,
+   "mass_g": 0.6988,
+   "cg": [
+    -3.6926,
+    0.0,
+    0.8309
+   ],
+   "lever": {
+    "m": 0.7249,
+    "e": 3.5596,
+    "w": 0.8009,
+    "L": {
+     "0-53": 2.7819,
+     "15-68": 2.0761
+    }
+   },
+   "L_min": 2.0761,
+   "checks": {
+    "cheek_bottom>=0.80": true,
+    "nontyre_min>=0.80": true,
+    "eye_to_hub>=0.20": false,
+    "stack<=3.845": false,
+    "insertion>=0.05": false,
+    "L>=1.30 (F1)": "True",
+    "L>=1.41 (G-T1m)": "True"
+   },
+   "passed": false,
+   "fails_on": [
+    "eye_to_hub>=0.20",
+    "stack<=3.845",
+    "insertion>=0.05"
+   ]
+  },
+  "truck body run9 x1.25 balanced truck": {
+   "label": "run9",
+   "fam": "body",
+   "cheek_bottom": 0.8,
+   "nontyre_min": 0.8,
+   "stack": 3.4,
+   "stack_limit": 3.845,
+   "boss_half": 2.12,
+   "boss_to_tyre_face": 0.1025,
+   "eye_to_hub": 1.1658,
+   "insertion": 0.4729,
+   "mass_g": 0.6768,
+   "cg": [
+    -0.0007,
+    -0.0,
+    -0.0821
+   ],
+   "lever": {
+    "m": 0.7029,
+    "e": 0.0006,
+    "w": -0.0791,
+    "L": {
+     "0-22": -0.029
+    }
+   },
+   "L_min": -0.029,
+   "checks": {
+    "cheek_bottom>=0.80": true,
+    "nontyre_min>=0.80": true,
+    "eye_to_hub>=0.20": true,
+    "stack<=3.845": true,
+    "insertion>=0.05": true,
+    "L>=1.30 (F1)": "False",
+    "L>=1.41 (G-T1m)": "False"
+   },
+   "passed": false,
+   "fails_on": [
+    "L>=1.30 (F1)",
+    "L>=1.41 (G-T1m)"
+   ]
+  },
+  "truck body MS1 + MS3 only (u 0, no full brake)": {
+   "label": "",
+   "fam": "body",
+   "cheek_bottom": 0.8,
+   "nontyre_min": 0.8,
+   "stack": 4.24,
+   "stack_limit": 3.845,
+   "boss_half": 2.12,
+   "boss_to_tyre_face": 0.1025,
+   "eye_to_hub": 1.2168,
+   "insertion": 0.511,
+   "mass_g": 0.5878,
+   "cg": [
+    -1.0555,
+    -0.0,
+    0.7182
+   ],
+   "lever": {
+    "m": 0.6139,
+    "e": 1.0106,
+    "w": 0.6877,
+    "L": {
+     "0-22": 1.0106
+    }
+   },
+   "L_min": 1.0106,
+   "checks": {
+    "cheek_bottom>=0.80": true,
+    "nontyre_min>=0.80": true,
+    "eye_to_hub>=0.20": true,
+    "stack<=3.845": false,
+    "insertion>=0.05": true,
+    "L>=1.30 (F1)": "False",
+    "L>=1.41 (G-T1m)": "False"
+   },
+   "passed": false,
+   "fails_on": [
+    "stack<=3.845",
+    "L>=1.30 (F1)",
+    "L>=1.41 (G-T1m)"
+   ]
+  },
+  "truck body u 0.70 without a notch": {
+   "label": "",
+   "fam": "body",
+   "cheek_bottom": 0.8,
+   "nontyre_min": 0.8,
+   "stack": 3.4,
+   "stack_limit": 3.845,
+   "boss_half": 2.12,
+   "boss_to_tyre_face": 0.1025,
+   "eye_to_hub": 1.0172,
+   "insertion": -0.4585,
+   "mass_g": 0.6533,
+   "cg": [
+    -2.1112,
+    -0.0,
+    0.737
+   ],
+   "lever": {
+    "m": 0.6794,
+    "e": 2.0301,
+    "w": 0.7087,
+    "L": {
+     "0-22": 2.0301
+    }
+   },
+   "L_min": 2.0301,
+   "checks": {
+    "cheek_bottom>=0.80": true,
+    "nontyre_min>=0.80": true,
+    "eye_to_hub>=0.20": true,
+    "stack<=3.845": true,
+    "insertion>=0.05": false,
+    "L>=1.30 (F1)": "True",
+    "L>=1.41 (G-T1m)": "True"
+   },
+   "passed": false,
+   "fails_on": [
+    "insertion>=0.05"
+   ]
+  },
+  "truck body cheek R 1.95 (cheek bottom)": {
+   "label": "",
+   "fam": "body",
+   "cheek_bottom": 0.6438,
+   "nontyre_min": 0.6438,
+   "stack": 3.4,
+   "stack_limit": 3.845,
+   "boss_half": 2.12,
+   "boss_to_tyre_face": 0.1025,
+   "eye_to_hub": 0.996,
+   "insertion": 0.067,
+   "mass_g": 0.651,
+   "cg": [
+    -1.8669,
+    0.0,
+    0.7367
+   ],
+   "lever": {
+    "m": 0.6771,
+    "e": 1.7949,
+    "w": 0.7083,
+    "L": {
+     "0-22": 1.7949
+    }
+   },
+   "L_min": 1.7949,
+   "checks": {
+    "cheek_bottom>=0.80": false,
+    "nontyre_min>=0.80": false,
+    "eye_to_hub>=0.20": true,
+    "stack<=3.845": true,
+    "insertion>=0.05": true,
+    "L>=1.30 (F1)": "True",
+    "L>=1.41 (G-T1m)": "True"
+   },
+   "passed": false,
+   "fails_on": [
+    "cheek_bottom>=0.80",
+    "nontyre_min>=0.80"
+   ]
+  },
+  "truck body cheek 1.22 thick (stack)": {
+   "label": "",
+   "fam": "body",
+   "cheek_bottom": 0.8,
+   "nontyre_min": 0.8,
+   "stack": 4.04,
+   "stack_limit": 3.845,
+   "boss_half": 2.12,
+   "boss_to_tyre_face": 0.1025,
+   "eye_to_hub": 0.996,
+   "insertion": 0.067,
+   "mass_g": 0.6596,
+   "cg": [
+    -1.8491,
+    -0.0,
+    0.7325
+   ],
+   "lever": {
+    "m": 0.6857,
+    "e": 1.7788,
+    "w": 0.7047,
+    "L": {
+     "0-22": 1.7788
+    }
+   },
+   "L_min": 1.7788,
+   "checks": {
+    "cheek_bottom>=0.80": true,
+    "nontyre_min>=0.80": true,
+    "eye_to_hub>=0.20": true,
+    "stack<=3.845": false,
+    "insertion>=0.05": true,
+    "L>=1.30 (F1)": "True",
+    "L>=1.41 (G-T1m)": "True"
+   },
+   "passed": false,
+   "fails_on": [
+    "stack<=3.845"
+   ]
+  },
+  "truck body pivot u 2.60 + solid front axle (eye-to-hub)": {
+   "label": "",
+   "fam": "body",
+   "cheek_bottom": 0.8,
+   "nontyre_min": 0.8,
+   "stack": 8.46,
+   "stack_limit": 3.845,
+   "boss_half": 2.12,
+   "boss_to_tyre_face": 0.1025,
+   "eye_to_hub": 0.16,
+   "insertion": -0.69,
+   "mass_g": 0.7082,
+   "cg": [
+    -3.6243,
+    0.0,
+    0.7273
+   ],
+   "lever": {
+    "m": 0.7343,
+    "e": 3.4955,
+    "w": 0.7015,
+    "L": {
+     "0-22": 3.4955
+    }
+   },
+   "L_min": 3.4955,
+   "checks": {
+    "cheek_bottom>=0.80": true,
+    "nontyre_min>=0.80": true,
+    "eye_to_hub>=0.20": false,
+    "stack<=3.845": false,
+    "insertion>=0.05": false,
+    "L>=1.30 (F1)": "True",
+    "L>=1.41 (G-T1m)": "True"
+   },
+   "passed": false,
+   "fails_on": [
+    "eye_to_hub>=0.20",
+    "stack<=3.845",
+    "insertion>=0.05"
+   ]
+  },
+  "leg wing pivot v 1.20": {
+   "label": "",
+   "fam": "wing",
+   "eye_bottom_w": -1.8241,
+   "floor_nominal": 0.3196,
+   "floor_worst": 0.0616,
+   "floor_txt": "eye floor nominal 0.3196 (>= 0.60) worst 0.0616 (>= 0.35)",
+   "eye_wall": 0.9745,
+   "eye_net": 2.496,
+   "bore": [
+    1.25,
+    1.5993
+   ],
+   "bore_design": [
+    1.25,
+    1.6
+   ],
+   "oleo_Oeq_min": 2.1048,
+   "oleo_Oeq_at_w": 4.78,
+   "oleo_caliper_min": 2.3164,
+   "oleo_u_centroid_max": 0.0,
+   "oleo_Zmin": 0.7512,
+   "oleo_Zmin_at_w": 3.3,
+   "sigma3x": 21.01,
+   "oleo_round_cad": 2.3,
+   "door_gap": 0.4086,
+   "leaf_col": 0.2444,
+   "leaf_floor": 3.58,
+   "door_w0": 3.58,
+   "checks": {
+    "eye_floor": false,
+    "eye_wall>=0.90": true,
+    "eye_net>=2.0": true,
+    "bore=design+-0.02": true,
+    "oleo_Zmin>=0.710": true,
+    "sigma3x<=22.2": true,
+    "oleo_u_centroid<=0.05": true,
+    "door_gap>=0.185": true,
+    "leaf_column_clear>=0.185": true
+   },
+   "passed": false,
+   "fails_on": [
+    "eye_floor"
+   ],
+   "new_fails": [
+    "eye_floor"
+   ]
+  },
+  "leg wing eye O3.6": {
+   "label": "",
+   "fam": "wing",
+   "eye_bottom_w": -2.024,
+   "floor_nominal": 0.4698,
+   "floor_worst": 0.2118,
+   "floor_txt": "eye floor nominal 0.4698 (>= 0.60) worst 0.2118 (>= 0.35)",
+   "eye_wall": 1.1743,
+   "eye_net": 3.008,
+   "bore": [
+    1.25,
+    1.5993
+   ],
+   "bore_design": [
+    1.25,
+    1.6
+   ],
+   "oleo_Oeq_min": 2.1048,
+   "oleo_Oeq_at_w": 4.78,
+   "oleo_caliper_min": 2.3164,
+   "oleo_u_centroid_max": 0.0,
+   "oleo_Zmin": 0.7512,
+   "oleo_Zmin_at_w": 3.3,
+   "sigma3x": 21.01,
+   "oleo_round_cad": 2.3,
+   "door_gap": 0.4086,
+   "leaf_col": 0.2444,
+   "leaf_floor": 3.58,
+   "door_w0": 3.58,
+   "checks": {
+    "eye_floor": false,
+    "eye_wall>=0.90": true,
+    "eye_net>=2.0": true,
+    "bore=design+-0.02": true,
+    "oleo_Zmin>=0.710": true,
+    "sigma3x<=22.2": true,
+    "oleo_u_centroid<=0.05": true,
+    "door_gap>=0.185": true,
+    "leaf_column_clear>=0.185": true
+   },
+   "passed": false,
+   "fails_on": [
+    "eye_floor"
+   ],
+   "new_fails": [
+    "eye_floor"
+   ]
+  },
+  "leg wing slot kappa 0 (wing loaded)": {
+   "label": "",
+   "fam": "wing",
+   "eye_bottom_w": -2.0741,
+   "floor_nominal": 0.4196,
+   "floor_worst": 0.1616,
+   "floor_txt": "eye floor nominal 0.4196 (>= 0.60) worst 0.1616 (>= 0.35)",
+   "eye_wall": 0.9745,
+   "eye_net": 2.496,
+   "bore": [
+    1.25,
+    1.5993
+   ],
+   "bore_design": [
+    1.25,
+    1.6
+   ],
+   "oleo_Oeq_min": 2.1048,
+   "oleo_Oeq_at_w": 4.78,
+   "oleo_caliper_min": 2.3164,
+   "oleo_u_centroid_max": 0.0,
+   "oleo_Zmin": 0.7512,
+   "oleo_Zmin_at_w": 3.3,
+   "sigma3x": 21.01,
+   "oleo_round_cad": 2.3,
+   "door_gap": 0.4086,
+   "leaf_col": 0.2444,
+   "leaf_floor": 3.58,
+   "door_w0": 3.58,
+   "checks": {
+    "eye_floor": false,
+    "eye_wall>=0.90": true,
+    "eye_net>=2.0": true,
+    "bore=design+-0.02": true,
+    "oleo_Zmin>=0.710": true,
+    "sigma3x<=22.2": true,
+    "oleo_u_centroid<=0.05": true,
+    "door_gap>=0.185": true,
+    "leaf_column_clear>=0.185": true
+   },
+   "passed": false,
+   "fails_on": [
+    "eye_floor"
+   ],
+   "new_fails": [
+    "eye_floor"
+   ]
+  },
+  "leg wing one-road eye": {
+   "label": "",
+   "fam": "wing",
+   "eye_bottom_w": -1.2997,
+   "floor_nominal": 1.1941,
+   "floor_worst": 0.9361,
+   "floor_txt": "eye floor nominal 1.1941 (>= 0.60) worst 0.9361 (>= 0.35)",
+   "eye_wall": 0.4499,
+   "eye_net": 1.152,
+   "bore": [
+    1.25,
+    1.5993
+   ],
+   "bore_design": [
+    1.25,
+    1.6
+   ],
+   "oleo_Oeq_min": 2.1048,
+   "oleo_Oeq_at_w": 4.78,
+   "oleo_caliper_min": 2.3164,
+   "oleo_u_centroid_max": 0.0,
+   "oleo_Zmin": 0.7512,
+   "oleo_Zmin_at_w": 3.3,
+   "sigma3x": 21.01,
+   "oleo_round_cad": 2.3,
+   "door_gap": 0.4086,
+   "leaf_col": 0.2444,
+   "leaf_floor": 3.58,
+   "door_w0": 3.58,
+   "checks": {
+    "eye_floor": true,
+    "eye_wall>=0.90": false,
+    "eye_net>=2.0": false,
+    "bore=design+-0.02": true,
+    "oleo_Zmin>=0.710": true,
+    "sigma3x<=22.2": true,
+    "oleo_u_centroid<=0.05": true,
+    "door_gap>=0.185": true,
+    "leaf_column_clear>=0.185": true
+   },
+   "passed": false,
+   "fails_on": [
+    "eye_wall>=0.90",
+    "eye_net>=2.0"
+   ],
+   "new_fails": [
+    "eye_wall>=0.90",
+    "eye_net>=2.0"
+   ]
+  },
+  "leg wing waist -0.60": {
+   "label": "",
+   "fam": "wing",
+   "eye_bottom_w": -1.8241,
+   "floor_nominal": 0.6696,
+   "floor_worst": 0.4116,
+   "floor_txt": "eye floor nominal 0.6696 (>= 0.60) worst 0.4116 (>= 0.35)",
+   "eye_wall": 0.9745,
+   "eye_net": 2.496,
+   "bore": [
+    1.25,
+    1.5993
+   ],
+   "bore_design": [
+    1.25,
+    1.6
+   ],
+   "oleo_Oeq_min": 1.7118,
+   "oleo_Oeq_at_w": 4.38,
+   "oleo_caliper_min": 2.0164,
+   "oleo_u_centroid_max": 0.0,
+   "oleo_Zmin": 0.356,
+   "oleo_Zmin_at_w": 4.26,
+   "sigma3x": 44.33,
+   "oleo_round_cad": 2.3,
+   "door_gap": 0.3279,
+   "leaf_col": 0.2444,
+   "leaf_floor": 3.58,
+   "door_w0": 3.58,
+   "checks": {
+    "eye_floor": true,
+    "eye_wall>=0.90": true,
+    "eye_net>=2.0": true,
+    "bore=design+-0.02": true,
+    "oleo_Zmin>=0.710": false,
+    "sigma3x<=22.2": false,
+    "oleo_u_centroid<=0.05": true,
+    "door_gap>=0.185": true,
+    "leaf_column_clear>=0.185": true
+   },
+   "passed": false,
+   "fails_on": [
+    "oleo_Zmin>=0.710",
+    "sigma3x<=22.2"
+   ],
+   "new_fails": [
+    "oleo_Zmin>=0.710",
+    "sigma3x<=22.2"
+   ]
+  },
+  "leg wing bore oval +0.05": {
+   "label": "",
+   "fam": "wing",
+   "eye_bottom_w": -1.8241,
+   "floor_nominal": 0.6696,
+   "floor_worst": 0.4116,
+   "floor_txt": "eye floor nominal 0.6696 (>= 0.60) worst 0.4116 (>= 0.35)",
+   "eye_wall": 0.9495,
+   "eye_net": 2.432,
+   "bore": [
+    1.3,
+    1.5993
+   ],
+   "bore_design": [
+    1.25,
+    1.6
+   ],
+   "oleo_Oeq_min": 2.1048,
+   "oleo_Oeq_at_w": 4.78,
+   "oleo_caliper_min": 2.3164,
+   "oleo_u_centroid_max": 0.0,
+   "oleo_Zmin": 0.7512,
+   "oleo_Zmin_at_w": 3.3,
+   "sigma3x": 21.01,
+   "oleo_round_cad": 2.3,
+   "door_gap": 0.4086,
+   "leaf_col": 0.2444,
+   "leaf_floor": 3.58,
+   "door_w0": 3.58,
+   "checks": {
+    "eye_floor": true,
+    "eye_wall>=0.90": true,
+    "eye_net>=2.0": true,
+    "bore=design+-0.02": false,
+    "oleo_Zmin>=0.710": true,
+    "sigma3x<=22.2": true,
+    "oleo_u_centroid<=0.05": true,
+    "door_gap>=0.185": true,
+    "leaf_column_clear>=0.185": true
+   },
+   "passed": false,
+   "fails_on": [
+    "bore=design+-0.02"
+   ],
+   "new_fails": [
+    "bore=design+-0.02"
+   ]
+  },
+  "leg wing eccentric tip (0.15)": {
+   "label": "",
+   "fam": "wing",
+   "eye_bottom_w": -1.8241,
+   "floor_nominal": 0.6696,
+   "floor_worst": 0.4116,
+   "floor_txt": "eye floor nominal 0.6696 (>= 0.60) worst 0.4116 (>= 0.35)",
+   "eye_wall": 0.9745,
+   "eye_net": 2.496,
+   "bore": [
+    1.25,
+    1.5993
+   ],
+   "bore_design": [
+    1.25,
+    1.6
+   ],
+   "oleo_Oeq_min": 2.0332,
+   "oleo_Oeq_at_w": 4.18,
+   "oleo_caliper_min": 2.17,
+   "oleo_u_centroid_max": 0.15,
+   "oleo_Zmin": 0.6821,
+   "oleo_Zmin_at_w": 4.22,
+   "sigma3x": 23.14,
+   "oleo_round_cad": 2.3,
+   "door_gap": 0.4086,
+   "leaf_col": 0.2444,
+   "leaf_floor": 3.58,
+   "door_w0": 3.58,
+   "checks": {
+    "eye_floor": true,
+    "eye_wall>=0.90": true,
+    "eye_net>=2.0": true,
+    "bore=design+-0.02": true,
+    "oleo_Zmin>=0.710": false,
+    "sigma3x<=22.2": false,
+    "oleo_u_centroid<=0.05": false,
+    "door_gap>=0.185": true,
+    "leaf_column_clear>=0.185": true
+   },
+   "passed": false,
+   "fails_on": [
+    "oleo_Zmin>=0.710",
+    "sigma3x<=22.2",
+    "oleo_u_centroid<=0.05"
+   ],
+   "new_fails": [
+    "oleo_Zmin>=0.710",
+    "sigma3x<=22.2",
+    "oleo_u_centroid<=0.05"
+   ]
+  },
+  "leg wing flat spot 0.20 deep +u": {
+   "label": "",
+   "fam": "wing",
+   "eye_bottom_w": -1.8241,
+   "floor_nominal": 0.6696,
+   "floor_worst": 0.4116,
+   "floor_txt": "eye floor nominal 0.6696 (>= 0.60) worst 0.4116 (>= 0.35)",
+   "eye_wall": 0.9745,
+   "eye_net": 2.496,
+   "bore": [
+    1.25,
+    1.5993
+   ],
+   "bore_design": [
+    1.25,
+    1.6
+   ],
+   "oleo_Oeq_min": 2.0473,
+   "oleo_Oeq_at_w": 4.78,
+   "oleo_caliper_min": 2.1,
+   "oleo_u_centroid_max": 0.0501,
+   "oleo_Zmin": 0.6551,
+   "oleo_Zmin_at_w": 4.5,
+   "sigma3x": 24.09,
+   "oleo_round_cad": 2.3,
+   "door_gap": 0.4086,
+   "leaf_col": 0.2444,
+   "leaf_floor": 3.58,
+   "door_w0": 3.58,
+   "checks": {
+    "eye_floor": true,
+    "eye_wall>=0.90": true,
+    "eye_net>=2.0": true,
+    "bore=design+-0.02": true,
+    "oleo_Zmin>=0.710": false,
+    "sigma3x<=22.2": false,
+    "oleo_u_centroid<=0.05": false,
+    "door_gap>=0.185": true,
+    "leaf_column_clear>=0.185": true
+   },
+   "passed": false,
+   "fails_on": [
+    "oleo_Zmin>=0.710",
+    "sigma3x<=22.2",
+    "oleo_u_centroid<=0.05"
+   ],
+   "new_fails": [
+    "oleo_Zmin>=0.710",
+    "sigma3x<=22.2",
+    "oleo_u_centroid<=0.05"
+   ]
+  },
+  "leg wing flat spot 0.20 deep +v": {
+   "label": "",
+   "fam": "wing",
+   "eye_bottom_w": -1.8241,
+   "floor_nominal": 0.6696,
+   "floor_worst": 0.4116,
+   "floor_txt": "eye floor nominal 0.6696 (>= 0.60) worst 0.4116 (>= 0.35)",
+   "eye_wall": 0.9745,
+   "eye_net": 2.496,
+   "bore": [
+    1.25,
+    1.5993
+   ],
+   "bore_design": [
+    1.25,
+    1.6
+   ],
+   "oleo_Oeq_min": 2.051,
+   "oleo_Oeq_at_w": 4.98,
+   "oleo_caliper_min": 2.3164,
+   "oleo_u_centroid_max": 0.0,
+   "oleo_Zmin": 0.6725,
+   "oleo_Zmin_at_w": 4.9,
+   "sigma3x": 23.47,
+   "oleo_round_cad": 2.3,
+   "door_gap": 0.4086,
+   "leaf_col": 0.2444,
+   "leaf_floor": 3.58,
+   "door_w0": 3.58,
+   "checks": {
+    "eye_floor": true,
+    "eye_wall>=0.90": true,
+    "eye_net>=2.0": true,
+    "bore=design+-0.02": true,
+    "oleo_Zmin>=0.710": false,
+    "sigma3x<=22.2": false,
+    "oleo_u_centroid<=0.05": true,
+    "door_gap>=0.185": true,
+    "leaf_column_clear>=0.185": true
+   },
+   "passed": false,
+   "fails_on": [
+    "oleo_Zmin>=0.710",
+    "sigma3x<=22.2"
+   ],
+   "new_fails": [
+    "oleo_Zmin>=0.710",
+    "sigma3x<=22.2"
+   ]
+  },
+  "leg wing oleo O2.20 with the bed flat": {
+   "label": "",
+   "fam": "wing",
+   "eye_bottom_w": -1.8241,
+   "floor_nominal": 0.6696,
+   "floor_worst": 0.4116,
+   "floor_txt": "eye floor nominal 0.6696 (>= 0.60) worst 0.4116 (>= 0.35)",
+   "eye_wall": 0.9745,
+   "eye_net": 2.496,
+   "bore": [
+    1.25,
+    1.5993
+   ],
+   "bore_design": [
+    1.25,
+    1.6
+   ],
+   "oleo_Oeq_min": 2.0386,
+   "oleo_Oeq_at_w": 4.28,
+   "oleo_caliper_min": 2.2664,
+   "oleo_u_centroid_max": 0.0,
+   "oleo_Zmin": 0.6788,
+   "oleo_Zmin_at_w": 3.3,
+   "sigma3x": 23.25,
+   "oleo_round_cad": 2.3,
+   "door_gap": 0.3933,
+   "leaf_col": 0.2444,
+   "leaf_floor": 3.58,
+   "door_w0": 3.58,
+   "checks": {
+    "eye_floor": true,
+    "eye_wall>=0.90": true,
+    "eye_net>=2.0": true,
+    "bore=design+-0.02": true,
+    "oleo_Zmin>=0.710": false,
+    "sigma3x<=22.2": false,
+    "oleo_u_centroid<=0.05": true,
+    "door_gap>=0.185": true,
+    "leaf_column_clear>=0.185": true
+   },
+   "passed": false,
+   "fails_on": [
+    "oleo_Zmin>=0.710",
+    "sigma3x<=22.2"
+   ],
+   "new_fails": [
+    "oleo_Zmin>=0.710",
+    "sigma3x<=22.2"
+   ]
+  },
+  "leg wing unslotted door collision": {
+   "label": "",
+   "fam": "wing",
+   "eye_bottom_w": -1.8241,
+   "floor_nominal": 0.6696,
+   "floor_worst": 0.4116,
+   "floor_txt": "eye floor nominal 0.6696 (>= 0.60) worst 0.4116 (>= 0.35)",
+   "eye_wall": 0.9745,
+   "eye_net": 2.496,
+   "bore": [
+    1.25,
+    1.5993
+   ],
+   "bore_design": [
+    1.25,
+    1.6
+   ],
+   "oleo_Oeq_min": 2.1048,
+   "oleo_Oeq_at_w": 4.78,
+   "oleo_caliper_min": 2.3164,
+   "oleo_u_centroid_max": 0.0,
+   "oleo_Zmin": 0.7512,
+   "oleo_Zmin_at_w": 3.3,
+   "sigma3x": 21.01,
+   "oleo_round_cad": 2.3,
+   "door_gap": 0.16,
+   "leaf_col": -1.0294,
+   "leaf_floor": 3.58,
+   "door_w0": 2.3062,
+   "checks": {
+    "eye_floor": true,
+    "eye_wall>=0.90": true,
+    "eye_net>=2.0": true,
+    "bore=design+-0.02": true,
+    "oleo_Zmin>=0.710": true,
+    "sigma3x<=22.2": true,
+    "oleo_u_centroid<=0.05": true,
+    "door_gap>=0.185": false,
+    "leaf_column_clear>=0.185": false
+   },
+   "passed": false,
+   "fails_on": [
+    "door_gap>=0.185",
+    "leaf_column_clear>=0.185"
+   ],
+   "new_fails": [
+    "door_gap>=0.185",
+    "leaf_column_clear>=0.185"
+   ]
+  },
+  "leg wing leaf floor dz0 - 0.10 (F2 threshold)": {
+   "label": "",
+   "fam": "wing",
+   "eye_bottom_w": -1.8241,
+   "floor_nominal": 0.6696,
+   "floor_worst": 0.4116,
+   "floor_txt": "eye floor nominal 0.6696 (>= 0.60) worst 0.4116 (>= 0.35)",
+   "eye_wall": 0.9745,
+   "eye_net": 2.496,
+   "bore": [
+    1.25,
+    1.5993
+   ],
+   "bore_design": [
+    1.25,
+    1.6
+   ],
+   "oleo_Oeq_min": 2.1048,
+   "oleo_Oeq_at_w": 4.78,
+   "oleo_caliper_min": 2.3164,
+   "oleo_u_centroid_max": 0.0,
+   "oleo_Zmin": 0.7512,
+   "oleo_Zmin_at_w": 3.3,
+   "sigma3x": 21.01,
+   "oleo_round_cad": 2.3,
+   "door_gap": 0.3226,
+   "leaf_col": 0.1444,
+   "leaf_floor": 3.58,
+   "door_w0": 3.48,
+   "checks": {
+    "eye_floor": true,
+    "eye_wall>=0.90": true,
+    "eye_net>=2.0": true,
+    "bore=design+-0.02": true,
+    "oleo_Zmin>=0.710": true,
+    "sigma3x<=22.2": true,
+    "oleo_u_centroid<=0.05": true,
+    "door_gap>=0.185": true,
+    "leaf_column_clear>=0.185": false
+   },
+   "passed": false,
+   "fails_on": [
+    "leaf_column_clear>=0.185"
+   ],
+   "new_fails": [
+    "leaf_column_clear>=0.185"
+   ]
+  },
+  "leg body pivot v 1.20": {
+   "label": "",
+   "fam": "body",
+   "eye_bottom_w": -1.725,
+   "floor_nominal": 0.4187,
+   "floor_worst": 0.3587,
+   "floor_txt": "eye floor CAD 0.4187 worst(c 0.155) 0.3587 (>= 0.70)",
+   "eye_wall": 0.9745,
+   "eye_net": 2.496,
+   "bore": [
+    1.25,
+    1.25
+   ],
+   "bore_design": [
+    1.25,
+    1.25
+   ],
+   "oleo_Oeq_min": 2.1011,
+   "oleo_Oeq_at_w": 4.28,
+   "oleo_caliper_min": 2.3,
+   "oleo_u_centroid_max": 0.0,
+   "oleo_Zmin": 0.7512,
+   "oleo_Zmin_at_w": 3.3,
+   "sigma3x": 21.01,
+   "oleo_round_cad": 2.3,
+   "door_gap": null,
+   "leaf_col": null,
+   "leaf_floor": null,
+   "door_w0": null,
+   "checks": {
+    "eye_floor": false,
+    "eye_wall>=0.90": true,
+    "eye_net>=2.0": true,
+    "bore=design+-0.02": true,
+    "oleo_Zmin>=0.710": true,
+    "sigma3x<=22.2": true,
+    "oleo_u_centroid<=0.05": true
+   },
+   "passed": false,
+   "fails_on": [
+    "eye_floor"
+   ],
+   "new_fails": [
+    "eye_floor"
+   ]
+  },
+  "leg body eye O3.6": {
+   "label": "",
+   "fam": "body",
+   "eye_bottom_w": -1.925,
+   "floor_nominal": 0.6687,
+   "floor_worst": 0.6087,
+   "floor_txt": "eye floor CAD 0.6687 worst(c 0.155) 0.6087 (>= 0.70)",
+   "eye_wall": 1.1744,
+   "eye_net": 3.008,
+   "bore": [
+    1.25,
+    1.25
+   ],
+   "bore_design": [
+    1.25,
+    1.25
+   ],
+   "oleo_Oeq_min": 2.1011,
+   "oleo_Oeq_at_w": 4.28,
+   "oleo_caliper_min": 2.3,
+   "oleo_u_centroid_max": 0.0,
+   "oleo_Zmin": 0.7512,
+   "oleo_Zmin_at_w": 3.3,
+   "sigma3x": 21.01,
+   "oleo_round_cad": 2.3,
+   "door_gap": null,
+   "leaf_col": null,
+   "leaf_floor": null,
+   "door_w0": null,
+   "checks": {
+    "eye_floor": false,
+    "eye_wall>=0.90": true,
+    "eye_net>=2.0": true,
+    "bore=design+-0.02": true,
+    "oleo_Zmin>=0.710": true,
+    "sigma3x<=22.2": true,
+    "oleo_u_centroid<=0.05": true
+   },
+   "passed": false,
+   "fails_on": [
+    "eye_floor"
+   ],
+   "new_fails": [
+    "eye_floor"
+   ]
+  },
+  "leg body one-road eye": {
+   "label": "",
+   "fam": "body",
+   "eye_bottom_w": -1.2,
+   "floor_nominal": 1.3938,
+   "floor_worst": 1.3338,
+   "floor_txt": "eye floor CAD 1.3938 worst(c 0.155) 1.3338 (>= 0.70)",
+   "eye_wall": 0.45,
+   "eye_net": 1.1526,
+   "bore": [
+    1.25,
+    1.25
+   ],
+   "bore_design": [
+    1.25,
+    1.25
+   ],
+   "oleo_Oeq_min": 2.1011,
+   "oleo_Oeq_at_w": 4.28,
+   "oleo_caliper_min": 2.3,
+   "oleo_u_centroid_max": 0.0,
+   "oleo_Zmin": 0.7512,
+   "oleo_Zmin_at_w": 3.3,
+   "sigma3x": 21.01,
+   "oleo_round_cad": 2.3,
+   "door_gap": null,
+   "leaf_col": null,
+   "leaf_floor": null,
+   "door_w0": null,
+   "checks": {
+    "eye_floor": true,
+    "eye_wall>=0.90": false,
+    "eye_net>=2.0": false,
+    "bore=design+-0.02": true,
+    "oleo_Zmin>=0.710": true,
+    "sigma3x<=22.2": true,
+    "oleo_u_centroid<=0.05": true
+   },
+   "passed": false,
+   "fails_on": [
+    "eye_wall>=0.90",
+    "eye_net>=2.0"
+   ],
+   "new_fails": [
+    "eye_wall>=0.90",
+    "eye_net>=2.0"
+   ]
+  },
+  "leg body waist -0.60": {
+   "label": "",
+   "fam": "body",
+   "eye_bottom_w": -1.725,
+   "floor_nominal": 0.8687,
+   "floor_worst": 0.8087,
+   "floor_txt": "eye floor CAD 0.8687 worst(c 0.155) 0.8087 (>= 0.70)",
+   "eye_wall": 0.9745,
+   "eye_net": 2.496,
+   "bore": [
+    1.25,
+    1.25
+   ],
+   "bore_design": [
+    1.25,
+    1.25
+   ],
+   "oleo_Oeq_min": 1.6381,
+   "oleo_Oeq_at_w": 4.38,
+   "oleo_caliper_min": 1.7,
+   "oleo_u_centroid_max": 0.0,
+   "oleo_Zmin": 0.3368,
+   "oleo_Zmin_at_w": 4.3,
+   "sigma3x": 46.85,
+   "oleo_round_cad": 2.3,
+   "door_gap": null,
+   "leaf_col": null,
+   "leaf_floor": null,
+   "door_w0": null,
+   "checks": {
+    "eye_floor": true,
+    "eye_wall>=0.90": true,
+    "eye_net>=2.0": true,
+    "bore=design+-0.02": true,
+    "oleo_Zmin>=0.710": false,
+    "sigma3x<=22.2": false,
+    "oleo_u_centroid<=0.05": true
+   },
+   "passed": false,
+   "fails_on": [
+    "oleo_Zmin>=0.710",
+    "sigma3x<=22.2"
+   ],
+   "new_fails": [
+    "oleo_Zmin>=0.710",
+    "sigma3x<=22.2"
+   ]
+  },
+  "leg body bore oval +0.05": {
+   "label": "",
+   "fam": "body",
+   "eye_bottom_w": -1.725,
+   "floor_nominal": 0.8687,
+   "floor_worst": 0.8087,
+   "floor_txt": "eye floor CAD 0.8687 worst(c 0.155) 0.8087 (>= 0.70)",
+   "eye_wall": 0.9495,
+   "eye_net": 2.4321,
+   "bore": [
+    1.3,
+    1.25
+   ],
+   "bore_design": [
+    1.25,
+    1.25
+   ],
+   "oleo_Oeq_min": 2.1011,
+   "oleo_Oeq_at_w": 4.28,
+   "oleo_caliper_min": 2.3,
+   "oleo_u_centroid_max": 0.0,
+   "oleo_Zmin": 0.7512,
+   "oleo_Zmin_at_w": 3.3,
+   "sigma3x": 21.01,
+   "oleo_round_cad": 2.3,
+   "door_gap": null,
+   "leaf_col": null,
+   "leaf_floor": null,
+   "door_w0": null,
+   "checks": {
+    "eye_floor": true,
+    "eye_wall>=0.90": true,
+    "eye_net>=2.0": true,
+    "bore=design+-0.02": false,
+    "oleo_Zmin>=0.710": true,
+    "sigma3x<=22.2": true,
+    "oleo_u_centroid<=0.05": true
+   },
+   "passed": false,
+   "fails_on": [
+    "bore=design+-0.02"
+   ],
+   "new_fails": [
+    "bore=design+-0.02"
+   ]
+  },
+  "leg body eccentric tip (0.15)": {
+   "label": "",
+   "fam": "body",
+   "eye_bottom_w": -1.725,
+   "floor_nominal": 0.8687,
+   "floor_worst": 0.8087,
+   "floor_txt": "eye floor CAD 0.8687 worst(c 0.155) 0.8087 (>= 0.70)",
+   "eye_wall": 0.9745,
+   "eye_net": 2.496,
+   "bore": [
+    1.25,
+    1.25
+   ],
+   "bore_design": [
+    1.25,
+    1.25
+   ],
+   "oleo_Oeq_min": 2.0332,
+   "oleo_Oeq_at_w": 4.18,
+   "oleo_caliper_min": 2.17,
+   "oleo_u_centroid_max": 0.15,
+   "oleo_Zmin": 0.6821,
+   "oleo_Zmin_at_w": 4.46,
+   "sigma3x": 23.14,
+   "oleo_round_cad": 2.3,
+   "door_gap": null,
+   "leaf_col": null,
+   "leaf_floor": null,
+   "door_w0": null,
+   "checks": {
+    "eye_floor": true,
+    "eye_wall>=0.90": true,
+    "eye_net>=2.0": true,
+    "bore=design+-0.02": true,
+    "oleo_Zmin>=0.710": false,
+    "sigma3x<=22.2": false,
+    "oleo_u_centroid<=0.05": false
+   },
+   "passed": false,
+   "fails_on": [
+    "oleo_Zmin>=0.710",
+    "sigma3x<=22.2",
+    "oleo_u_centroid<=0.05"
+   ],
+   "new_fails": [
+    "oleo_Zmin>=0.710",
+    "sigma3x<=22.2",
+    "oleo_u_centroid<=0.05"
+   ]
+  },
+  "leg body flat spot 0.20 deep +u": {
+   "label": "",
+   "fam": "body",
+   "eye_bottom_w": -1.725,
+   "floor_nominal": 0.8687,
+   "floor_worst": 0.8087,
+   "floor_txt": "eye floor CAD 0.8687 worst(c 0.155) 0.8087 (>= 0.70)",
+   "eye_wall": 0.9745,
+   "eye_net": 2.496,
+   "bore": [
+    1.25,
+    1.25
+   ],
+   "bore_design": [
+    1.25,
+    1.25
+   ],
+   "oleo_Oeq_min": 2.0473,
+   "oleo_Oeq_at_w": 4.78,
+   "oleo_caliper_min": 2.1,
+   "oleo_u_centroid_max": 0.0501,
+   "oleo_Zmin": 0.6551,
+   "oleo_Zmin_at_w": 4.82,
+   "sigma3x": 24.09,
+   "oleo_round_cad": 2.3,
+   "door_gap": null,
+   "leaf_col": null,
+   "leaf_floor": null,
+   "door_w0": null,
+   "checks": {
+    "eye_floor": true,
+    "eye_wall>=0.90": true,
+    "eye_net>=2.0": true,
+    "bore=design+-0.02": true,
+    "oleo_Zmin>=0.710": false,
+    "sigma3x<=22.2": false,
+    "oleo_u_centroid<=0.05": false
+   },
+   "passed": false,
+   "fails_on": [
+    "oleo_Zmin>=0.710",
+    "sigma3x<=22.2",
+    "oleo_u_centroid<=0.05"
+   ],
+   "new_fails": [
+    "oleo_Zmin>=0.710",
+    "sigma3x<=22.2",
+    "oleo_u_centroid<=0.05"
+   ]
+  },
+  "leg body flat spot 0.20 deep +v": {
+   "label": "",
+   "fam": "body",
+   "eye_bottom_w": -1.725,
+   "floor_nominal": 0.8687,
+   "floor_worst": 0.8087,
+   "floor_txt": "eye floor CAD 0.8687 worst(c 0.155) 0.8087 (>= 0.70)",
+   "eye_wall": 0.9745,
+   "eye_net": 2.496,
+   "bore": [
+    1.25,
+    1.25
+   ],
+   "bore_design": [
+    1.25,
+    1.25
+   ],
+   "oleo_Oeq_min": 2.0473,
+   "oleo_Oeq_at_w": 4.18,
+   "oleo_caliper_min": 2.3,
+   "oleo_u_centroid_max": 0.0,
+   "oleo_Zmin": 0.6723,
+   "oleo_Zmin_at_w": 4.38,
+   "sigma3x": 23.47,
+   "oleo_round_cad": 2.3,
+   "door_gap": null,
+   "leaf_col": null,
+   "leaf_floor": null,
+   "door_w0": null,
+   "checks": {
+    "eye_floor": true,
+    "eye_wall>=0.90": true,
+    "eye_net>=2.0": true,
+    "bore=design+-0.02": true,
+    "oleo_Zmin>=0.710": false,
+    "sigma3x<=22.2": false,
+    "oleo_u_centroid<=0.05": true
+   },
+   "passed": false,
+   "fails_on": [
+    "oleo_Zmin>=0.710",
+    "sigma3x<=22.2"
+   ],
+   "new_fails": [
+    "oleo_Zmin>=0.710",
+    "sigma3x<=22.2"
+   ]
+  },
+  "leg body oleo O2.20 with the bed flat": {
+   "label": "",
+   "fam": "body",
+   "eye_bottom_w": -1.725,
+   "floor_nominal": 0.8687,
+   "floor_worst": 0.8087,
+   "floor_txt": "eye floor CAD 0.8687 worst(c 0.155) 0.8087 (>= 0.70)",
+   "eye_wall": 0.9745,
+   "eye_net": 2.496,
+   "bore": [
+    1.25,
+    1.25
+   ],
+   "bore_design": [
+    1.25,
+    1.25
+   ],
+   "oleo_Oeq_min": 2.0257,
+   "oleo_Oeq_at_w": 4.28,
+   "oleo_caliper_min": 2.2,
+   "oleo_u_centroid_max": 0.0,
+   "oleo_Zmin": 0.6788,
+   "oleo_Zmin_at_w": 3.3,
+   "sigma3x": 23.25,
+   "oleo_round_cad": 2.3,
+   "door_gap": null,
+   "leaf_col": null,
+   "leaf_floor": null,
+   "door_w0": null,
+   "checks": {
+    "eye_floor": true,
+    "eye_wall>=0.90": true,
+    "eye_net>=2.0": true,
+    "bore=design+-0.02": true,
+    "oleo_Zmin>=0.710": false,
+    "sigma3x<=22.2": false,
+    "oleo_u_centroid<=0.05": true
+   },
+   "passed": false,
+   "fails_on": [
+    "oleo_Zmin>=0.710",
+    "sigma3x<=22.2"
+   ],
+   "new_fails": [
+    "oleo_Zmin>=0.710",
+    "sigma3x<=22.2"
+   ]
+  },
+  "nose track 8.254": {
+   "label": "track 8.254",
+   "track": 8.254,
+   "tyre_v_centres": [
+    -4.127,
+    4.127
+   ],
+   "shoulder_half": [
+    2.6745,
+    2.5199
+   ],
+   "shoulder_wall": [
+    0.4,
+    0.4
+   ],
+   "exposed_u": 0.0,
+   "exposed_v": 0.0,
+   "skin_rms": 0.0221,
+   "skin_rays": 685,
+   "nontyre_min": 1.6875,
+   "tyre_min": 0.0,
+   "checks": {
+    "track 5.715+-0.15": false,
+    "shoulder-KEY_M>=0.40": true,
+    "exposed<=0.60/side": true,
+    "nontyre>=0.20 above table": true,
+    "tyre flats on table +-0.02": true
+   },
+   "passed": false,
+   "info": {
+    "track": 8.254,
+    "dual": 4.127,
+    "oleo": [
+     1.9,
+     2.25
+    ],
+    "H": 15.0857,
+    "seat_rel": 15.0857,
+    "chamfer_w": 15.0857,
+    "shoulder_bottom_w": 16.8852,
+    "bearing_w": 18.3647,
+    "shoulder": [
+     2.6745,
+     2.5199
+    ],
+    "key_m": [
+     2.2745,
+     2.1199
+    ],
+    "recessed": true,
+    "table_w": -3.3438,
+    "oleo_floor_w": -1.6562,
+    "foot": 0.0,
+    "oleo_chamfer": 0.0
+   },
+   "fails_on": [
+    "track 5.715+-0.15"
+   ]
+  },
+  "nose shoulder KEY_M + 0.30": {
+   "label": "shoulder KEY_M + 0.30",
+   "track": 5.715,
+   "tyre_v_centres": [
+    -2.8575,
+    2.8575
+   ],
+   "shoulder_half": [
+    2.5745,
+    2.4199
+   ],
+   "shoulder_wall": [
+    0.3,
+    0.3
+   ],
+   "exposed_u": 0.0,
+   "exposed_v": 0.0,
+   "skin_rms": 0.0221,
+   "skin_rays": 685,
+   "nontyre_min": 1.6875,
+   "tyre_min": 0.0,
+   "checks": {
+    "track 5.715+-0.15": true,
+    "shoulder-KEY_M>=0.40": false,
+    "exposed<=0.60/side": true,
+    "nontyre>=0.20 above table": true,
+    "tyre flats on table +-0.02": true
+   },
+   "passed": false,
+   "info": {
+    "track": 5.715,
+    "dual": 2.8575,
+    "oleo": [
+     1.9,
+     2.25
+    ],
+    "H": 15.0857,
+    "seat_rel": 15.0857,
+    "chamfer_w": 15.0857,
+    "shoulder_bottom_w": 16.7852,
+    "bearing_w": 18.2647,
+    "shoulder": [
+     2.5745,
+     2.4199
+    ],
+    "key_m": [
+     2.2745,
+     2.1199
+    ],
+    "recessed": true,
+    "table_w": -3.3438,
+    "oleo_floor_w": -1.6562,
+    "foot": 0.0,
+    "oleo_chamfer": 0.0
+   },
+   "fails_on": [
+    "shoulder-KEY_M>=0.40"
+   ]
+  },
+  "nose unrecessed collar": {
+   "label": "unrecessed collar",
+   "track": 5.715,
+   "tyre_v_centres": [
+    -2.8575,
+    2.8575
+   ],
+   "shoulder_half": [
+    2.6745,
+    2.5199
+   ],
+   "shoulder_wall": [
+    0.4,
+    0.4
+   ],
+   "exposed_u": 1.5495,
+   "exposed_v": 1.3949,
+   "skin_rms": 0.0221,
+   "skin_rays": 685,
+   "nontyre_min": 1.6875,
+   "tyre_min": 0.0,
+   "checks": {
+    "track 5.715+-0.15": true,
+    "shoulder-KEY_M>=0.40": true,
+    "exposed<=0.60/side": false,
+    "nontyre>=0.20 above table": true,
+    "tyre flats on table +-0.02": true
+   },
+   "passed": false,
+   "info": {
+    "track": 5.715,
+    "dual": 2.8575,
+    "oleo": [
+     1.9,
+     2.25
+    ],
+    "H": 15.0857,
+    "seat_rel": 15.0857,
+    "chamfer_w": 11.8067,
+    "shoulder_bottom_w": 13.6062,
+    "bearing_w": 15.0857,
+    "shoulder": [
+     2.6745,
+     2.5199
+    ],
+    "key_m": [
+     2.2745,
+     2.1199
+    ],
+    "recessed": false,
+    "table_w": -3.3438,
+    "oleo_floor_w": -1.6562,
+    "foot": 0.0,
+    "oleo_chamfer": 0.0
+   },
+   "fails_on": [
+    "exposed<=0.60/side"
+   ]
+  },
+  "nose white 0.30 foot": {
+   "label": "white 0.30 foot",
+   "track": 5.715,
+   "tyre_v_centres": [
+    -2.8575,
+    2.8575
+   ],
+   "shoulder_half": [
+    2.6745,
+    2.5199
+   ],
+   "shoulder_wall": [
+    0.4,
+    0.4
+   ],
+   "exposed_u": 0.0,
+   "exposed_v": 0.0,
+   "skin_rms": 0.0221,
+   "skin_rays": 685,
+   "nontyre_min": 0.0,
+   "tyre_min": 0.0,
+   "checks": {
+    "track 5.715+-0.15": true,
+    "shoulder-KEY_M>=0.40": true,
+    "exposed<=0.60/side": true,
+    "nontyre>=0.20 above table": false,
+    "tyre flats on table +-0.02": true
+   },
+   "passed": false,
+   "info": {
+    "track": 5.715,
+    "dual": 2.8575,
+    "oleo": [
+     1.9,
+     2.25
+    ],
+    "H": 15.0857,
+    "seat_rel": 15.0857,
+    "chamfer_w": 15.0857,
+    "shoulder_bottom_w": 16.8852,
+    "bearing_w": 18.3647,
+    "shoulder": [
+     2.6745,
+     2.5199
+    ],
+    "key_m": [
+     2.2745,
+     2.1199
+    ],
+    "recessed": true,
+    "table_w": -3.3438,
+    "oleo_floor_w": -3.3438,
+    "foot": 0.3,
+    "oleo_chamfer": 0.0
+   },
+   "fails_on": [
+    "nontyre>=0.20 above table"
+   ]
+  }
+ },
+ "fails": [],
+ "controls_broken": []
+}

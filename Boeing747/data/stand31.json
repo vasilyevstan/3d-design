@@ -1,0 +1,186 @@
+{
+ "stand31": {
+  "pivot": [
+   216.64096131383425,
+   0.0,
+   11.92438125
+  ],
+  "axis": [
+   -0.25881904510252074,
+   0.0,
+   0.9659258262890683
+  ],
+  "pitch_deg": 15.0,
+  "height": 132.493125,
+  "base_semi": [
+   114.82737499999999,
+   97.161625
+  ],
+  "base_t": 1.4,
+  "neck_r": 3.4,
+  "peg_half": [
+   2.5,
+   2.0
+  ],
+  "socket_half": [
+   2.7,
+   2.2
+  ],
+  "lead": 1.766575,
+  "socket_q": [
+   -6.624656249999999,
+   1.32493125,
+   15.457531249999999
+  ],
+  "peg_q": [
+   -5.520546875,
+   14.574243749999999,
+   15.457531249999999
+  ],
+  "neck_cut_z": 9.326743762446965,
+  "refill_host": "Fuselage_Fore_22_Porcelain.stl",
+  "refill_vol": 827.828,
+  "old_pivot": [
+   222.72315134375,
+   0.0,
+   11.92438125
+  ],
+  "cg_used": [
+   210.2654,
+   0.0022,
+   35.7183
+  ],
+  "cg_src": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_c31/build/run78kitv1/gates/cg_v1.json"
+ },
+ "volume": 64452.725820631305,
+ "stand_parts": 1,
+ "genus": null,
+ "belly_min_z": 10.726743762446965,
+ "belly_rays": [
+  1253,
+  1253
+ ],
+ "neck_cut_z": 9.3267,
+ "seat": 15.782,
+ "q_enclosed": -0.32465625000002163,
+ "rock_deg": 1.452,
+ "clear_per_side": [
+  0.2,
+  0.2
+ ],
+ "neck_d_cad": 6.8,
+ "walls_to_gear_sockets": {
+  "Gear_L_Body": 7.1751,
+  "Gear_R_Body": 7.1751,
+  "Gear_L_Wing": 20.0,
+  "Gear_R_Wing": 20.0,
+  "Gear_Nose": 20.0
+ },
+ "static_gap": 1.4208,
+ "swept_gap_minus_play": {
+  "Gear_L_Body": 3.4917,
+  "Gear_R_Body": 3.4917,
+  "Gear_L_Wing": 9.65,
+  "Gear_R_Wing": 9.65
+ },
+ "sweep": {
+  "Gear_L_Body": {
+   "pivot": [
+    217.6116015625,
+    -12.001668906249998,
+    1.1647093749999997
+   ],
+   "range_deg": [
+    -9.0,
+    9.0
+   ],
+   "step": 1.0,
+   "n": 19
+  },
+  "Gear_R_Body": {
+   "pivot": [
+    217.6116015625,
+    12.001668906249998,
+    1.1647093749999997
+   ],
+   "range_deg": [
+    -9.0,
+    9.0
+   ],
+   "step": 1.0,
+   "n": 19
+  },
+  "Gear_L_Wing": {
+   "pivot": [
+    198.4000984375,
+    -34.37534128125,
+    1.0647093749999996
+   ],
+   "range_deg": [
+    -55.0,
+    55.0
+   ],
+   "step": 1.0,
+   "n": 111
+  },
+  "Gear_R_Wing": {
+   "pivot": [
+    198.4000984375,
+    34.37534128125,
+    1.0647093749999996
+   ],
+   "range_deg": [
+    -55.0,
+    55.0
+   ],
+   "step": 1.0,
+   "n": 111
+  }
+ },
+ "play": 0.35,
+ "extraction": [
+  {
+   "tilt": "0",
+   "min_gap": 1.4208,
+   "at_d": 0.0,
+   "step": 0.05,
+   "bound": 1.3958
+  },
+  {
+   "tilt": "pitch+5",
+   "min_gap": 1.1398,
+   "at_d": 0.0,
+   "step": 0.05,
+   "bound": 1.1148
+  },
+  {
+   "tilt": "pitch-5",
+   "min_gap": 1.2109,
+   "at_d": 0.0,
+   "step": 0.05,
+   "bound": 1.1859
+  },
+  {
+   "tilt": "roll+5",
+   "min_gap": 1.2325,
+   "at_d": 0.0,
+   "step": 0.05,
+   "bound": 1.2075
+  },
+  {
+   "tilt": "roll-5",
+   "min_gap": 1.2325,
+   "at_d": 0.0,
+   "step": 0.05,
+   "bound": 1.2075
+  }
+ ],
+ "mouth_centre": [
+  216.96186731144934,
+  0.0,
+  10.726743762446965
+ ],
+ "refill_vol": 827.828,
+ "refill_host": "Fuselage_Fore_22_Porcelain.stl",
+ "old_socket_vol": 827.828
+}

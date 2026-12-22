@@ -5,7 +5,7 @@
 | Project | What it is |
 | --- | --- |
 | [Margaret](Margaret/) | A 200 mm free-sailing model yacht in the style of a Jeanneau Sun Odyssey 43. It prints in four colours (white, blue, black, teak) on five plates in one Bambu project, has a detachable lead-ballast bulb and paper sails, and comes with a minimalist table stand. |
-| [Boeing 747 — N473EV](Boeing747/) | The 200 mm (1:353) classic 747 freighter from *Die Hard 2*, in four colours, climbing on a removable takeoff stand with the gear down (airborne pose, black tyres). One-piece fuselage with fin and tailplanes, simple post-and-beam gear. One sliced print file with four plates. |
+| [Boeing 747](Boeing747/) | An unbranded 1:160 classic 747-121(A/SF) freighter, 441.6 mm, four colours, two-part glued body, gravity-set main trucks, table or 15° stand; digital candidate, proof prints pending. |
 | [Airbus A380 — MERIDIAN 380](AirbusA380/) | A 1:250 (290.9 mm), four-colour A380-861 in an original livery. It has a one-piece double-deck fuselage printed diagonally, five gear legs glued down in the take-off/landing state, two main-bogie sets (take-off tilt for the stand, level for the table; you glue one), a rebuilt nose gear, and a removable white stand. It comes as one sliced P2S print file plus two editable projects, 28 h 54 min and 391 g. Digitally validated; not physically printed. |
 | [Aircraft experts](aircraft-experts/) | Reusable multi-model agents (lead, challenger, defender, shape critic, builder) and an `aircraft-model` skill for designing printable aircraft that look real, learned from the 747. |
 | [Car experts](car-experts/) | Reusable four-reviewer panel (lead, challenger, defender, shape critic) and the binding process for printable car models, learned from the 747 and the first car. |

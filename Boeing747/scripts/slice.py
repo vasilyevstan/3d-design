@@ -37,14 +37,6 @@ GEAR_FIX_N = next((int(a.split("=")[1]) for a in sys.argv[2:] if a.startswith("-
 GEAR_WALLS=next((a.split("=")[1] for a in sys.argv[2:] if a.startswith("--gear-wall-loops=")),None)
 
 
-# C27 S6 (stand CG on the peg axis): the R5 aft keel/tail cone took 0.72 g per fuselage half out of the tail and moved the
-# deposited CG 1.59 forward of the peg axis (qx -1.55 > 0.5). The stand socket is a ruled joint (STOP 2), so the mass goes
-# back where R5 removed it: a hidden sparse-infill modifier over the aft fuselage, X0 <= x <= 188, density D (slicer only;
-# walls, skins and livery unchanged). --tail-infill=X0:D (default below); --tail-infill=0 disables (S6 control).
-_ti=next((a.split("=",1)[1] for a in sys.argv[2:] if a.startswith("--tail-infill=")),"130:100%")
-TAIL_INFILL=None if _ti=="0" else (float(_ti.split(":")[0]),_ti.split(":")[1])
-
-
 def box_tris(lo,hi):
     (x0,y0,z0),(x1,y1,z1)=lo,hi
     c=[(x,y,z) for x in (x0,x1) for y in (y0,y1) for z in (z0,z1)]

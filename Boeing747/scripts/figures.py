@@ -216,7 +216,8 @@ def s01(stl_dir):
 
 
 out=Path(sys.argv[1])
-tris,keel,dev=s01(out/"stl")
+# C30: kit STLs are the build frame x S; S01 targets are build-frame, so S01 reads the run base build (C30_S01_STL).
+tris,keel,dev=s01(Path(os.environ.get("C30_S01_STL",out/"stl")))
 # C29: the C27 shape folder is gone; the control is the same pre-C27 origin/main body (git 0134ba8^ = 626d075, Fuselage STLs
 # extracted unchanged), path overridable with C29_S01_CTL.
 _s01c=Path(os.environ.get("C29_S01_CTL","/Volumes/BigMac_Ext/copilot_tmp/boeing747_c29/ref_s01/stl"))

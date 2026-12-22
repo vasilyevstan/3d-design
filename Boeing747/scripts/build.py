@@ -317,9 +317,50 @@ def profile(x):
     return w, bottom, crown, hump
 
 
-def section(x):
+# C31 Z2 / FINAL F5 (R9 belly split): lower lobe only. For sin a < 0 the section half-height below zc grows by
+# BELLY_D(x) = -Delta(x)/scale (C29 units); zc = (bottom + crown)/2, the crown, the half breadth and its waterline are
+# unchanged. Delta = C31_BELLY physical (default -1.70 at C31_K != 1, 0 = C30 bytes) over x160 150.0 -> 270.0 with cosine
+# blends 80.0 -> 150.0 and 270.0 -> 307.5 (C31 FINAL-B B2: forward blend moved aft from 49.5 -> 87.0; KP x32 stays +-0.30;
+# C31_BELLY_X overrides the four x160 stations: premature-fade / G-KF / B4 fallback controls).
+# C31_BELLY_MODE=profile applies the same Delta to profile() bottom instead (control: the max-breadth waterline moves).
+_C31_KB=float(os.environ.get("C31_K","1.0"))
+_C31_SB=1.766575*_C31_KB
+C31_BELLY=float(os.environ.get("C31_BELLY","-1.70" if abs(_C31_KB-1.0)>1e-9 else "0"))
+C31_BELLY_X=[float(v) for v in os.environ.get("C31_BELLY_X","80.0,150.0,270.0,307.5").split(",")]
+C31_BELLY_MODE=os.environ.get("C31_BELLY_MODE","section")
+
+
+def belly_w(x,st=None):
+    # Blend weight 0..1 at C29 station x (x160 = x * scale); st = other x160 stations (controls only).
+    a,b,c,d=st or C31_BELLY_X
+    u=x*_C31_SB
+    if u<=a or u>=d:
+        return 0.
+    if u<b:
+        return (1-math.cos(math.pi*(u-a)/(b-a)))/2
+    if u<=c:
+        return 1.
+    return (1+math.cos(math.pi*(u-c)/(d-c)))/2
+
+
+def belly_d(x):
+    # Extra lower-lobe depth (C29 units, >= 0 for a deeper belly) of the ruled section() mode.
+    return 0. if C31_BELLY_MODE!="section" else -C31_BELLY/_C31_SB*belly_w(x)
+
+
+if C31_BELLY_MODE=="profile":
+    _profile_c30=profile
+    def profile(x):
+        w, bottom, crown, hump = _profile_c30(x)
+        return w, bottom+C31_BELLY/_C31_SB*belly_w(x), crown, hump
+
+
+def section(x, d=None):
+    # d: lower-lobe extra depth override (C31 c31_belly export of the no-belly reference loft only; None = the ruled belly_d)
     w, bottom, crown, hump = profile(x)
-    return [(x, w*math.cos(a)*m_sh(x,math.sin(a)), (bottom+crown)/2+(crown-bottom)/2*math.sin(a)+hump*max(0,math.sin(a))**HUMP_N)
+    d = belly_d(x) if d is None else d
+    return [(x, w*math.cos(a)*m_sh(x,math.sin(a)),
+             (bottom+crown)/2+((crown-bottom)/2+(d if math.sin(a)<0 else 0.))*math.sin(a)+hump*max(0,math.sin(a))**HUMP_N)
             for a in (math.tau*j/72 for j in range(72))]
 
 
@@ -426,13 +467,91 @@ def shells(name, pieces):
 groove_log=[]
 
 
-def groove_rings(pts,outs,depths,hw=.24,closed=False,log=None):
+def fg1_class_depth(nz):
+    # FINAL-G FG1 a: CAD depth (C30 mm) by the outward-normal class, linear blend over |nz| 0.65-0.75
+    a=min(1.0,max(0.0,(abs(nz)-.65)/.10))
+    return FG1_SIDE+(FG1_TOP-FG1_SIDE)*a
+
+
+def fg1_thickness(bvh,p,o):
+    # CAD skin thickness along -o at p (C29 units): first hit from 0.3 outside = the skin, second = the far face.
+    org=p+o*.3
+    h1=bvh.ray_cast(org,-o)
+    if h1[0] is None:
+        return None
+    h2=bvh.ray_cast(h1[0]-o*1e-4,-o)
+    return None if h2[0] is None else (h2[0]-h1[0]).length
+
+
+def groove_rings(pts,outs,depths,hw=.24,closed=False,log=None,target=None,share=1.0):
     # Engraved line: 0.48 mm wide, cut to the given depth along the local
     # outward direction and overshooting 0.6 mm into the air. log=(feature,
     # group) records sampled centreline points for the G-code groove gate.
+    round_nose=False
+    ext=None
+    if C30_Z6 and log:
+        hw=Z6_HW
+        if FG1:
+            # FINAL-G FG1: D_i = min(D_class(nz_i), t_i - 0.60) (C30 mm, /S into the C29 frame); the C29 "d+0.06" proxy is deleted.
+            bvh=BVHTree.FromPolygons([target.matrix_world@v.co for v in target.data.vertices],[tuple(q.vertices) for q in target.data.polygons]) if target is not None else None
+            nd=[]
+            m_=len(pts)
+            for i,p in enumerate(pts):
+                dc=fg1_class_depth(outs[i].z)/C30_S
+                # run7 fix (deviation #49): t_i = MIN of the ray-cast thickness at the centreline and at +-0.9 hw across the cutter, so
+                # the residual under the whole round-nose floor (not only its centre) is >= 0.60 (run6 G9b: opposed hinge 0.550-0.598)
+                a_,b_=(pts[i-1],pts[(i+1)%m_]) if closed else (pts[max(0,i-1)],pts[min(m_-1,i+1)])
+                tg_=b_-a_; tg_=(tg_-outs[i]*tg_.dot(outs[i]))
+                sdn_=tg_.cross(outs[i]).normalized() if tg_.length>1e-9 else Vector((0,0,0))
+                ts_=[fg1_thickness(bvh,p+sdn_*(k*.9*hw),outs[i]) for k in (0,-1,1)] if bvh is not None else [None]
+                ts_=[x for x in ts_ if x is not None]
+                t=min(ts_) if ts_ else None
+                # share=2: an opposed groove is cut later at the same station (elevator hinge upper/lower); the first one takes half of
+                # t - 0.60 so both reach the max-min fixed point of D = min(D_class, t_final - 0.60) (deviation #47)
+                lim=None if t is None else (t-FG1_RES/C30_S)/share
+                d=dc if lim is None else min(dc,lim)
+                tag="SKIN-LIMITED" if (lim is not None and lim<dc) else None
+                nd.append(max(d,0.0))
+                fg1_log.append(dict(feature=log[0],group=log[1],i=i,p=[round(c,4) for c in p],nz=round(outs[i].z,4),
+                                    d_class=round(dc*C30_S,4),t=None if t is None else round(t*C30_S,4),
+                                    d=round(max(d,0.0)*C30_S,4),tag=tag,share=share))
+            depths=nd
+            round_nose=True
+            # run7 (deviation #50): open-end overcut. The cutter runs FG1_OVERCUT (C30 mm) past each open end along the end tangent so
+            # the designed end sample is not read on the end wall (run6: 0.03-0.17 rounded at s = 0 / L; T-junction starts 0.4 mm short
+            # of the crossing groove left a filled sliver). The logged centreline (gate datum) is unchanged; the overcut points obey the
+            # same class depth and residual rule and are logged in fg1_log with overcut=True for the FG1-b residual audit.
+            if (not closed) and FG1_OVERCUT>0 and len(pts)>1:
+                e_=FG1_OVERCUT/C30_S; m_=len(pts); xp=[None,None]
+                for j,(i0,i1) in enumerate(((0,1),(m_-1,m_-2))):
+                    tv=pts[i0]-pts[i1]; tv=tv-outs[i0]*tv.dot(outs[i0])
+                    if tv.length<1e-9:
+                        continue
+                    q=pts[i0]+tv.normalized()*e_
+                    dc=fg1_class_depth(outs[i0].z)/C30_S
+                    tq=None
+                    if bvh is not None:
+                        ts_=[fg1_thickness(bvh,q+tv.normalized().cross(outs[i0]).normalized()*(k*.9*hw),outs[i0]) for k in (0,-1,1)]
+                        ts_=[x for x in ts_ if x is not None]; tq=min(ts_) if ts_ else None
+                    lim=None if tq is None else (tq-FG1_RES/C30_S)/share
+                    dq=max(dc if lim is None else min(dc,lim),0.0)
+                    xp[j]=(q,outs[i0],dq)
+                    fg1_log.append(dict(feature=log[0],group=log[1],i=(-1 if j==0 else m_),p=[round(c,4) for c in q],nz=round(outs[i0].z,4),
+                                        d_class=round(dc*C30_S,4),t=None if tq is None else round(tq*C30_S,4),d=round(dq*C30_S,4),
+                                        tag=("SKIN-LIMITED" if (lim is not None and lim<dc) else None),share=share,overcut=True))
+                ext=xp
+        else:
+            # Z6: CAD 0.425 W x 0.325 D physical; a skin-limited sample keeps its C29 residual (depth d+0.06 C29 = residual >= 0.60 phys)
+            depths=[min(Z6_D,d+.06) for d in depths]
     if log:
-        groove_log.append(dict(feature=log[0],group=log[1],points=[
-            [round(c,4) for c in (*pts[i],*outs[i],depths[i])] for i in range(0,len(pts),3)]))
+        # C30 FF1c: every cutter ring is logged (was every 3rd) so the gate datum is the swept centreline itself
+        stride=1 if (C30_Z6 and FG1) else 3
+        groove_log.append(dict(feature=log[0],group=log[1],closed=bool(closed),points=[
+            [round(c,4) for c in (*pts[i],*outs[i],depths[i])] for i in range(0,len(pts),stride)]))
+    if ext is not None:
+        pts=([ext[0][0]] if ext[0] else [])+list(pts)+([ext[1][0]] if ext[1] else [])
+        outs=([ext[0][1]] if ext[0] else [])+list(outs)+([ext[1][1]] if ext[1] else [])
+        depths=([ext[0][2]] if ext[0] else [])+list(depths)+([ext[1][2]] if ext[1] else [])
     rings=[]
     m=len(pts)
     for i,p in enumerate(pts):
@@ -441,7 +560,15 @@ def groove_rings(pts,outs,depths,hw=.24,closed=False,log=None):
         t=b-a
         t=(t-o*t.dot(o)).normalized()
         sd=t.cross(o)*hw
-        rings.append([p+sd-o*depths[i],p-sd-o*depths[i],p-sd+o*.6,p+sd+o*.6])
+        d=depths[i]
+        if round_nose:
+            # FINAL-G FG1 a / FF1c: one swept round-nose cutter (bottom = half-ellipse, horizontal semi-axis hw, vertical min(hw, d))
+            rv=min(hw,d) if d>1e-6 else 1e-4
+            sdn=t.cross(o)
+            ring=[p+sdn*hw*math.cos(math.pi*k/8)-o*(d-rv+rv*math.sin(math.pi*k/8)) for k in range(9)]
+            rings.append(ring+[p-sd+o*.6,p+sd+o*.6])
+        else:
+            rings.append([p+sd-o*d,p-sd-o*d,p-sd+o*.6,p+sd+o*.6])
     return rings
 
 
@@ -506,7 +633,25 @@ c26_wing_data = [(y,le,te,wbase(y),th) for y,le,te,_,th in c19_wing[:6]]+ \
             [(82.9,124.4,135.4,wbase(82.9),1.35),(84.401,126.6,137.4,wbase(84.401),1.18)]
 # C27 R6 + A2.13: mid-wing trailing-edge nodes onto the ACAP plan (y 34.247/43/60.286).
 C27_TE={34.247:107.8,43:113.2,60.286:122.4}
-PAD_WIDEN=float(os.environ.get("C29_PAD_WIDEN","0.50"))   # FINAL-I I3 (fallback (1) = 0.65)
+# C30 Part Z6 (FINAL-D): physical-size detail in the C29 frame (C30 = C29 x C30_S about the origin).
+C30_Z6=os.environ.get("C30_Z6","0")=="1"
+C31_K=float(os.environ.get("C31_K","1.0"))   # C31 Z1: model factor vs 1:200 (1.25 = 1:160); physical details stay absolute
+C30_S=1.766575*C31_K
+Z6_HW,Z6_D=.2125/C30_S,.35/C30_S           # grooves 0.425 W x 0.35 D at 1:200 (C30 G9 trial 2: D 0.325 -> 0.35, Z6 range 0.30-0.35)
+Z6_OD=1.0671 if C30_Z6 else 1.0            # nacelle cowl radius factor: OD 12.613 -> 13.46 (X8e)
+z6_log=dict(enabled=C30_Z6)
+CARGO_R_MM=float(os.environ.get("C30_CARGO_R","0.60"))   # C30 FINAL-F FF1c: cargo door groove-centreline corner radius 0.60 mm (was 0.6 C29 = 1.06)
+# C30 FINAL-G FG1: groove CAD depth by class on the outward normal (|nz| < 0.65 -> 0.42, > 0.75 -> 0.55, linear blend), residual
+# >= 0.60 wins (ray-cast skin thickness on the target), round-nose swept cutter, mouth Z6_HW. Env overrides are for the controls only.
+FG1=os.environ.get("C30_FG1","1")=="1"
+FG1_SIDE=float(os.environ.get("C30_FG1_SIDE","0.46"))   # FINAL-G FG1 fallback 2 (run9 shipped); ruled trial 0.42
+FG1_TOP=float(os.environ.get("C30_FG1_TOP","0.62"))     # FINAL-G FG1 fallback 1 (run9 shipped); ruled trial 0.55
+FG1_RES=0.60
+FG1_OVERCUT=float(os.environ.get("C30_FG1_OVERCUT","0.30"))   # run7 deviation #50: open-end overcut (C30 mm); 0 = run6 behaviour
+FG1_SHARE=os.environ.get("C30_FG1_SHARE","1")=="1"   # deviation #47: opposed elevator hinge grooves share t - 0.60 equally
+fg1_log=[]
+PAD_WIDEN=float(os.environ.get("C29_PAD_WIDEN","0.00"))   # C30 FINAL-F FF2 b: 0.50 -> 0.00 (FINAL-I I3 history)
+PAD_RIM=float(os.environ.get("C30_PAD_RIM","0.00"))        # C30 FINAL-F FF2 b: the +0.57 rim removed (control 0.57)
 PAD_CONFORM=os.environ.get("C29_PAD_CONFORM","0")=="1"     # FINAL-I I5 (2) conformal pad top over |dy| > 1.09 (run32: whole-top min -0.030 vs -0.017 without -> off)
 pad_conform_log=[]
 c28_wing_data = [(y,le,C27_TE.get(y,te),z,th) for y,le,te,z,th in c26_wing_data]
@@ -553,9 +698,10 @@ c28_tail_data = [(0,160.0,192.0,21.20,2.80),(5.5,169.4,193.2,21.85,2.35),(16.0,1
              (25.0,187.1,198.9,24.35,1.55),(29.9,190.5,199.9,24.98,1.25),(31.3745,192.1,200.0,25.16,1.08)]
 # FINAL-B B5: whole tailplane translated TAIL_DX in x (fallback -2.00 via C29_TAIL_DX); upper surface at f 0.27 (base + th) on a
 # 7.0 deg line through the fixed tip (upper 26.240 at |y| 31.3745); every row re-lofted in z, thickness and chords kept.
-TAIL_DX=float(os.environ.get("C29_TAIL_DX","-2.30"))
+TAIL_DX=float(os.environ.get("C29_TAIL_DX","-0.80"))   # C30 FINAL-F FF3 a: -2.30 -> -0.80 (+2.650 mm)
 TAIL_DIH=7.0
-_tip_up=c28_tail_data[-1][3]+c28_tail_data[-1][4]
+TAIL_TIP_DZ=float(os.environ.get("C30_TAIL_TIP_DZ","-0.283"))   # C30 FINAL-F FF3 b: tip -0.50 mm (-0.283 C29), dihedral kept
+_tip_up=c28_tail_data[-1][3]+c28_tail_data[-1][4]+TAIL_TIP_DZ
 tail_data=[(y_,le+TAIL_DX,te+TAIL_DX,round(_tip_up-math.tan(math.radians(TAIL_DIH))*(c28_tail_data[-1][0]-y_)-th,4),th)
            for y_,le,te,_,th in c28_tail_data]
 # Deviation (C27 A2.10 keel gate kept): the y 0 row is buried in the tail cone (half-breadth 2.6 at x185); it is held at
@@ -576,8 +722,11 @@ def _ra(rows,s_,k):
 
 _t_c=lambda z,le,te:_ra(c28_fin_rows,z,4)/(_ra(c28_fin_rows,z,2)-_ra(c28_fin_rows,z,1))*(te-le)
 # FINAL-B B2 (A1): TE on the p28 ink line pinned to the tip TE 200.00: TE(z) = 189.80 + 0.4574 (z - 32) for z 26.5-54.30.
-FIN_TE=lambda z:189.80+.4574*(z-32)
-_fr=[(26.5,152.2,round(FIN_TE(26.5),4)),(32,159.8,189.80),(50.8,183.8,round(FIN_TE(50.8),4))]
+# C30 FINAL-F FF4: TE(z) = 190.70 + 0.41704 (z - 32) pinned at the tip TE 200.00 (z 54.3); LE z 26.5 152.2 -> 153.70, z 32 159.8 -> 161.00.
+C30_FF4=os.environ.get("C30_FF4","1")=="1"
+FIN_TE=(lambda z:190.70+.41704*(z-32)) if C30_FF4 else (lambda z:189.80+.4574*(z-32))
+_fr=[(26.5,153.70 if C30_FF4 else 152.2,round(FIN_TE(26.5),4)),(32,161.00 if C30_FF4 else 159.8,round(FIN_TE(32),4)),
+     (50.8,183.8,round(FIN_TE(50.8),4))]
 fin_rows=[c28_fin_rows[0],c28_fin_rows[1]]+[(z,le,te,0,round(_t_c(z,le,te),4)) for z,le,te in _fr]+[(54.3,188.0,200.0,0,FIN_TIP_T)]
 _z0=27.72
 fin_rows.insert(3,(_z0,*(round(_ra(fin_rows,_z0,k),4) for k in (1,2)),0,round(_ra(fin_rows,_z0,4),4)))
@@ -589,6 +738,18 @@ if C29_FIN!="c29":
     fin_rows=list(c28_fin_rows)
     FIN_ZONE_Z=1e9
     print("C29 FIN HELD: C28 fin rows and section (B2/B3 await FINAL-H)")
+# C31 FINAL-J4 J4-1 (supersedes FINAL-J3 J3-2's 0.40): whole fin aft C31_FIN_DX (1:200 mm; 0.64 = +0.80 installed at K 1.25)
+# on LE and TE of EVERY fin row (root rows 21.5 / 24.5 and the z0 row included), after the row selection and before the
+# "Integral fin" union (which re-forms the root). Paired with c30kit C31_FIN_RAMP -0.80 (upper fin back to the C30 tip, the fin
+# tip TE pinned to ACAP 231'10" = 441.644). build.py works in the C29 frame, so the row shift is C31_FIN_DX / 1.766575.
+# c28_fin_rows is NOT moved: it is the livery source frame (_u28 / _x29), so the ring and stripes follow the fin in u, and it is
+# the R5c control. Control: C31_FIN_DX=0 = the built fin (run70case). K = 1 default 0 = C30 bytes.
+C31_FIN_DX=float(os.environ.get("C31_FIN_DX","0.64" if abs(_C31_KB-1.0)>1e-9 else "0"))
+_FIN_DX29=C31_FIN_DX/1.766575
+if _FIN_DX29:
+    fin_rows=[(z_,le+_FIN_DX29,te+_FIN_DX29,b_,t_) for z_,le,te,b_,t_ in fin_rows]
+print(f"C31 J3-2 fin dx {C31_FIN_DX:+.3f} (1:200) = {_FIN_DX29:+.5f} C29 = {C31_FIN_DX*_C31_KB:+.3f} installed; "
+      f"fin rows: "+"; ".join(str(r) for r in fin_rows))
 
 
 # FINAL-B B3 livery: C28 ring + four stripes re-defined in normalised fin coordinates u = (x - LE(z)) / chord(z) on the
@@ -598,6 +759,18 @@ if C29_FIN!="c29":
 FIN_LO_Z=5.3001                                   # Fuselage keel (object z 0); asserted at export
 FIN_GRID0=FIN_LO_Z+math.ceil(round((FIN_ZONE_Z-FIN_LO_Z)/.12,6))*.12
 FIN_SEG_MIN=.70
+FIN_STEP=.24
+if C30_Z6:
+    # Z6: FIN_SEG_MIN 0.70 physical; livery steps on the P2 0.28 fin layers AFTER the FD1 trim (c30kit fin_trim):
+    # C30 layer boundaries z = Z0 + 0.28 j (installed), trimmed z' = zr + k (z - zr) -> C29 z = (zr + (z' - zr)/k)/S
+    _g=[float(v) for v in os.environ["C30_FIN_GRID"].split(",")]     # "Z0,step,zr,k" (installed C30 mm)
+    _z0,_st,_zr,_k=_g
+    _c29=lambda zp:(_zr+(zp-_zr)/_k)/C30_S
+    _j=math.ceil((FIN_ZONE_Z*C30_S*_k+_zr*(1-_k)-_z0)/_st-1e-9)
+    FIN_GRID0=_c29(_z0+_st*_j)
+    FIN_STEP=_st/(_k*C30_S)
+    FIN_SEG_MIN=.70/C30_S
+    z6_log.update(fin_grid0=FIN_GRID0,fin_step=FIN_STEP,fin_seg_min=FIN_SEG_MIN,fin_grid_env=_g)
 
 
 def _u28(x,z):
@@ -625,7 +798,7 @@ def fin_livery_plan():
     stripes=[(6.0,7.1,4),(7.6,8.5,2),(9.0,10.1,4),(10.6,11.5,2)]
     layers=[]; zb=FIN_GRID0
     while zb<fin_rows[-1][0]-1e-6:
-        zt=min(zb+.24,fin_rows[-1][0]); zm=(zb+zt)/2
+        zt=min(zb+FIN_STEP,fin_rows[-1][0]); zm=(zb+zt)/2
         le,te=_x29(0,zm),_x29(1,zm)
         raw=[]
         # ring: mapped polygon crossed by z = zm (even-odd), z >= 27.5 (C28 clip)
@@ -665,7 +838,7 @@ def fin_livery_plan():
             segs[i][2],segs[i][3]=segs[j][2],segs[j][3]
         layers.append(dict(zb=round(zb,4),zt=round(zt,4),le=round(le,4),te=round(te,4),
                            segs=[[round(a,4),round(b,4),c,m] for a,b,c,m in segs],merged=merged))
-        zb+=.24
+        zb+=FIN_STEP
     # FINAL-H H1 (G-FIN-TILE): the colour volumes are a PARTITION of the one fin solid. Per colour, the layer intervals
     # (rectangles [a,b] x [zb,zt]; neighbours share the exact same x and z values) are unioned into rectilinear regions;
     # each connected region's boundary loop becomes one through-thickness prism, and all prisms of one colour form ONE
@@ -768,6 +941,12 @@ union(paint_form,box("Paint fin",PAINT_X0,202,-PAINT_YF,PAINT_YF,PAINT_ZB,70))
 (out/"paint_rings.json").write_text(json.dumps([[round(c,5) for p in section(x) for c in p] for x in xs if x>=150]))
 fairing_stations=[(52,.4,10.6),(59,5.8,8.4),(70,10.15,5.9),(82,11.1,5.3),
                   (98,11.35,5.4),(108,10.55,5.8),(119,8.2,7.1),(131,3.6,9.3),(138,.4,10.6)]
+# C31 Z2 / FINAL F5: wing-body fairing zlo -1.15 physical (C31_FAIR; default -1.15 at C31_K != 1, 0 = C30 bytes). The ruling
+# cites "the rounded_section() call l.1421"; at 1adec4f that call is the outboard pylon mounting pad, not the belly fairing.
+# The ruled number (fairing bottom 14.18 - 1.15 - 1.00 = 12.03) is this loft's bottom (run9 11.343 x 1.25 = 14.18 at x200 150),
+# so the zlo moves here (deviation logged). The fairing top (FAIR_TOP) and half breadths are unchanged; pylons/seats untouched.
+C31_FAIR=float(os.environ.get("C31_FAIR","-1.15" if abs(C31_K-1.0)>1e-9 else "0"))
+fairing_stations=[(x,w,b+C31_FAIR/C30_S) for x,w,b in fairing_stations]
 # Fairing crown lowered with the wing datum so it keeps the c19 relation to the root.
 FAIR_TOP=12.3
 
@@ -784,7 +963,7 @@ def fair_protrusion(root,top,x):
         if y>=w:
             break
         zf=c+h*math.sqrt(1-(y/w)**2)
-        q=(zf-(fb+fc)/2)/((fc-fb)/2)
+        q=(zf-(fb+fc)/2)/((fc-fb)/2+(belly_d(x) if zf<(fb+fc)/2 else 0.))   # C31 Z2 lower lobe
         if y<=fw*math.sqrt(max(0,1-q*q)):
             continue
         a,b=next(((a,b) for a,b in zip(root,root[1:]) if a[0]<=y<=b[0]),(None,None))
@@ -972,11 +1151,11 @@ for sign, side in ((-1,"L"),(1,"R")):
                 pts=[wing_top(q["y"],q["f"],sign)[0] for q in run]
                 ds=[q["depth"] for q in run]
                 nm="Control surface break" if st_["cls"]=="a" else "Fixed LE line"
-                boolean(wing,shells(nm,[(groove_rings(pts,[Vector((0,0,1))]*len(pts),ds,log=(nm,"Wing_"+side)),False)]),'DIFFERENCE')
+                boolean(wing,shells(nm,[(groove_rings(pts,[Vector((0,0,1))]*len(pts),ds,log=(nm,"Wing_"+side),target=wing),False)]),'DIFFERENCE')
                 if st_["cls"]=="b":
                     # FINAL-K K3: round R0.24 stroke-end caps (not flat end walls)
                     for p_,d_ in ((pts[0],ds[0]),(pts[-1],ds[-1])):
-                        boolean(wing,cylinder("Fixed LE cap",(p_.x,p_.y,p_.z-d_),(p_.x,p_.y,p_.z+.6),.24,32),'DIFFERENCE')
+                        boolean(wing,cylinder("Fixed LE cap",(p_.x,p_.y,p_.z-(min(Z6_D,d_+.06) if C30_Z6 else d_)),(p_.x,p_.y,p_.z+.6),Z6_HW if C30_Z6 else .24,32),'DIFFERENCE')
     # Flap-track canoe tabs: flat on the lower land (the bed), 3 mm aft of the TE.
     dihedral=math.atan(K_DH)
     e_span=Vector((0,sign*math.cos(dihedral),math.sin(dihedral)))
@@ -1116,11 +1295,11 @@ if not draft:
     # Elevator hinge lines (upper and flat lower face), rudder hinge line on both
     # fin faces and the upper/lower rudder split. Lines stop where the remaining
     # skin would drop under 0.4 mm (fin halves) or 0.6 mm (tailplane).
-    def tail_groove(name,samples,o):
+    def tail_groove(name,samples,o,share=1.0):
         pts=[p for p,d in samples if d>=.1]
         ds=[d for p,d in samples if d>=.1]
         if len(pts)>2:
-            boolean(body,shells(name,[(groove_rings(pts,[o]*len(pts),ds,log=(name,"Fuselage")),False)]),'DIFFERENCE')
+            boolean(body,shells(name,[(groove_rings(pts,[o]*len(pts),ds,log=(name,"Fuselage"),target=body,share=share),False)]),'DIFFERENCE')
     for sign in (-1,1):
         for up in (1,-1):
             samples=[]
@@ -1129,13 +1308,20 @@ if not draft:
                 le,te,base,th=[rows_at(tail_data,y,k) for k in (1,2,3,4)]
                 h=th*lerp(UPPER,.7)
                 samples.append((Vector((le+.7*(te-le),sign*y,base+(h if up>0 else 0))),min(.3,(h-.6)/2)))
-            tail_groove("Elevator hinge",samples,Vector((0,0,up)))
+            tail_groove("Elevator hinge",samples,Vector((0,0,up)),share=(2.0 if (up>0 and C30_Z6 and FG1 and FG1_SHARE) else 1.0))
         # Inboard/outboard elevator split at |y| 16.5, stopped where 0.6 of stab remains.
         tail_groove("Elevator split",elevator_split(sign,ELEV_X_END),Vector((0,0,1)))
+        # C30 G9b: below z 27.554 the fin LE rows kink (x 177.41 -> 176.91 -> 177.53), which folded the 0.7c hinge groove into a
+        # 0.48-0.52 wide, 0.20-0.30 deep stretch; under C30_Z6 the hinge line runs straight down (x(z) of the 0.7c line between
+        # z 27.554 and 30.607 extrapolated), as on the aircraft.
+        _xz=lambda z:(lambda r:r[0]+.7*(r[1]-r[0]))([rows_at(fin_rows,z,k) for k in (1,2)])
+        _za,_zb=24.5+28.5*6/56,24.5+28.5*12/56
         for path in ([(24.5+28.5*i/56,.7) for i in range(57)],[(38.5,.7+.25*i/12) for i in range(13)]):
             samples=[]
             for z,f in path:
                 le,te,th=[rows_at(fin_rows,z,k) for k in (1,2,4)]
+                if C30_Z6 and f==.7 and z<_za:
+                    f=(_xz(_za)+(_xz(_zb)-_xz(_za))*(z-_za)/(_zb-_za)-le)/(te-le)
                 h=fin_h(z,f)
                 samples.append((Vector((le+f*(te-le),sign*h,z)),min(.3,h-.4)))
             tail_groove("Rudder line",samples,Vector((0,sign,0)))
@@ -1183,6 +1369,7 @@ def rounded_section(x,y,hw,zlo,zhi):
 # and exhaust plug. The first ring is the integral fan face 2.86 mm deep.
 cowl_line=[(0,3.06),(.1,3.22),(.8,3.42),(2.2,3.53),(4.4,3.57),(5.6,3.55),(6.8,3.50),
            (7.6,3.42),(8.1,3.31),(8.5,3.18)]
+cowl_line=[(t,r*Z6_OD) for t,r in cowl_line]   # Z6 / X8e nacelle max OD 13.46 (radius x1.0671; inner lip, fan face, core unchanged)
 core_line=[(8.5,2.56),(10.5,2.50),(12.5,2.40),(14.5,2.25),(16.5,2.05)]
 c28_nacelle_line=[(2.86,2.68),(.38,2.70),(.1,2.74),(0,2.84)]+cowl_line+core_line+ \
              [(16.5,1.45),(17.6,1.2),(18.8,.85),(20.0,.45),(21.0,.2)]
@@ -1283,8 +1470,8 @@ for sign, side in ((-1,"L"),(1,"R")):
             # forward of dx -2.50 untouched; aft of x1 the same taper to the 0.60 end.
             hw_old=lambda xx:pylon_hw(xx)+.57 if xx<=x1 else \
                 pylon_hw(x1)+.57+(.6-pylon_hw(x1)-.57)*(xx-x1)/(keyx+4.8-x1)   # C29 run30 width (c18_rows unchanged, I3)
-            hw_at=lambda xx:pylon_hw(xx)+.57+PAD_WIDEN*min(1,max(0,(xx-(keyx-2.50))/.50)) if xx<=x1 else \
-                pylon_hw(x1)+.57+PAD_WIDEN+(.6-pylon_hw(x1)-.57-PAD_WIDEN)*(xx-x1)/(keyx+4.8-x1)
+            hw_at=lambda xx:pylon_hw(xx)+PAD_RIM+PAD_WIDEN*min(1,max(0,(xx-(keyx-2.50))/.50)) if xx<=x1 else \
+                pylon_hw(x1)+PAD_RIM+PAD_WIDEN+(.6-pylon_hw(x1)-PAD_RIM-PAD_WIDEN)*(xx-x1)/(keyx+4.8-x1)
             print(f"FINAL-I pad {side}: PAD_WIDEN {PAD_WIDEN:.2f}; half-width dx-3.0 {hw_at(keyx-3.0):.3f} dx-2.0 {hw_at(keyx-2.0):.3f} "
                   f"dx0 {hw_at(keyx):.3f} x1 {hw_at(x1):.3f} end {hw_at(keyx+4.8):.3f}")
             zlo_at=lambda xx:b0-.66+1.06*max(0,(keyx-3.1-xx)/1.9,(xx-keyx-3.1)/1.7)
@@ -1332,12 +1519,17 @@ for sign, side in ((-1,"L"),(1,"R")):
                               ((2.86,-.24),(3.12,-.24),(3.12,.24),(2.86,.24))])
             union(nac,loft("Fan rib",rings))
         fan_ribs.append(f"Engine_{side}_{label}")
-        ring=radial("Reverser seam",y,z,[(lip+ENG_MAP(6.30)-.24,3.9),(lip+ENG_MAP(6.30)+.24,3.9)])
-        boolean(ring,radial("Seam floor",y,z,[(lip+ENG_MAP(6.30)-.30,3.24),(lip+ENG_MAP(6.30)+.30,3.24)]),'DIFFERENCE')
+        if C30_Z6:
+            _rs=lerp(cowl_line_m,ENG_MAP(6.30))
+            ring=radial("Reverser seam",y,z,[(lip+ENG_MAP(6.30)-Z6_HW,_rs+.4),(lip+ENG_MAP(6.30)+Z6_HW,_rs+.4)])
+            boolean(ring,radial("Seam floor",y,z,[(lip+ENG_MAP(6.30)-.30,_rs-Z6_D),(lip+ENG_MAP(6.30)+.30,_rs-Z6_D)]),'DIFFERENCE')
+        else:
+            ring=radial("Reverser seam",y,z,[(lip+ENG_MAP(6.30)-.24,3.9),(lip+ENG_MAP(6.30)+.24,3.9)])
+            boolean(ring,radial("Seam floor",y,z,[(lip+ENG_MAP(6.30)-.30,3.24),(lip+ENG_MAP(6.30)+.30,3.24)]),'DIFFERENCE')
         boolean(nac,ring,'DIFFERENCE')
         trims=[(partition(nac,radial("Spinner",y,z,[(lip-.1,1.12),(lip+2.87,1.12),(lip+2.87,1.0),(lip+3.12,1.0)])),3,"Spinner"),
                (partition(nac,radial("Fan face",y,z,[(lip+2.86,2.75),(lip+3.4,2.75)])),4,"Fan face")]
-        trims+=[(partition(nac,radial("Inlet lip",y,z,[(lip-.3,3.6),(lip+.75,3.6)])),3,"Inlet lip"),
+        trims+=[(partition(nac,radial("Inlet lip",y,z,[(lip-.3,3.6*Z6_OD),(lip+.75,3.6*Z6_OD)])),3,"Inlet lip"),
                 (partition(nac,radial("Fan exit",y,z,[(lip+ENG_FAN-.30,3.0),(lip+ENG_FAN+.02,3.0),(lip+ENG_FAN+.02,2.62),
                                                        (lip+ENG_FAN+.50,2.62)])),4,"Fan exhaust"),
                 (None,4,"Primary nozzle"),(None,3,"Core cowl and plug")]
@@ -2875,7 +3067,36 @@ print(f"G-R8: gear joints byte-identical to origin/main {same}; seats {seats_sam
       f"(control: 2.20 key differs {json.dumps(key_c,sort_keys=True)!=json.dumps(REF['joints'],sort_keys=True)})")
 if not same:
     print("G-R8 DIFF: live "+json.dumps(gj,sort_keys=True)[:1500]+" | ref "+json.dumps(REF["joints"],sort_keys=True)[:1500])
-assert same and seats_same and json.dumps(key_c,sort_keys=True)!=json.dumps(REF["joints"],sort_keys=True)
+if C31_BELLY or C31_FAIR:
+    # C31 Z2 (FINAL F5 "re-derive the body seats and sockets"): the belly split moves the body seats with the fairing. G-R8 then
+    # holds the nose and wing joints byte-identical to C21, the body joints identical in every field except centre z, and each
+    # body seat change equal to the analytic fairing-underside change over the seat_from_skin footprint (+-0.02 C29).
+    # Control: the frozen C21 body seat (no re-derivation) against the analytic C31 change must FAIL.
+    def _fair_under(x,y,dz):
+        fw,fb=[surface_at(fairing_stations,x,k) for k in (1,2)]
+        fb-=dz
+        return None if abs(y)>=fw else (fb+FAIR_TOP)/2-(FAIR_TOP-fb)/2*math.sqrt(1-(y/fw)**2)
+    def _seat_an(x,y,dz):
+        return max(z for z in (_fair_under(x-1.8+3.6*i/8,y-1.44+2.88*j/6,dz) for i in range(9) for j in range(7)) if z is not None)
+    refj={j["part"]:j for j in REF["joints"]}
+    nw_same=all(json.dumps(j,sort_keys=True)==json.dumps(refj[j["part"]],sort_keys=True) for j in gj if "Body" not in j["part"])
+    body_rest=all(json.dumps(dict(j,center=j["center"][:2]),sort_keys=True)==json.dumps(dict(refj[j["part"]],center=refj[j["part"]]["center"][:2]),sort_keys=True)
+                  for j in gj if "Body" in j["part"])
+    r8b={}
+    for g in REF["seats"]:
+        if "Body" not in g:
+            continue
+        x_,y_=refj[g]["center"][:2]
+        an=_seat_an(x_,y_,0.)-_seat_an(x_,y_,C31_FAIR/C30_S)
+        r8b[g]=(gear_log[g]["seat"]-REF["seats"][g],an)
+    ok_b=all(abs(m-a)<=.02 for m,a in r8b.values())
+    ctl_b=all(abs(0.-a)<=.02 for _,a in r8b.values())
+    print("G-R8 C31: nose+wing joints byte-identical "+str(nw_same)+"; body joints identical except centre z "+str(body_rest)+"; body seat change "
+          +", ".join(f"{g[5:]} {m:+.4f} vs analytic fairing {a:+.4f} (C29; {m*C30_S:+.3f} mm)" for g,(m,a) in r8b.items())+f" -> {'PASS' if nw_same and body_rest and ok_b else 'FAIL'}")
+    print(f"G-R8 C31 control: frozen C21 body seat (change 0) vs analytic {'passes (BAD)' if ctl_b else 'FAILS'}"+("" if ctl_b else " NEGATIVE CONTROL OK"))
+    assert nw_same and body_rest and ok_b and not ctl_b and json.dumps(key_c,sort_keys=True)!=json.dumps(REF["joints"],sort_keys=True)
+else:
+    assert same and seats_same and json.dumps(key_c,sort_keys=True)!=json.dumps(REF["joints"],sort_keys=True)
 # G8/G9 on the cut body.
 def g9_wall(t,G):
     # Dense rays to within 0.0001 of the socket corners; wall = first roof exit (C9).
@@ -3386,8 +3607,8 @@ def skin(x,phi):
     # Point on the fuselage loft at section angle phi (0 = starboard, pi/2 = crown),
     # outward frame normal and arc-length rate d|P|/dphi.
     w,bot,crown,hump=skin_params(round(x,5))
-    R=(crown-bot)/2
     s,c=math.sin(phi),math.cos(phi)
+    R=(crown-bot)/2+(belly_d(round(x,5)) if s<0 else 0.)    # C31 Z2: the lower lobe of section()
     dz=R*c+HUMP_N*hump*max(0,s)**(HUMP_N-1)*c
     m=m_sh(x,s)
     dy=-w*s*m+w*c*c*dm_sh(x,s)
@@ -3479,7 +3700,7 @@ if not draft:
         for run in runs:
             p,n=zip(*run)
             boolean(body,shells(name,[(groove_rings(list(p),list(n),[depth]*len(p),hw=hw,closed=closed,
-                                                     log=(name,"Fuselage")),closed)]),'DIFFERENCE')
+                                                     log=(name,"Fuselage"),target=body),closed)]),'DIFFERENCE')
         return len(runs)
 
     # Door outlines (Boeing D6-58326 stations, 1.19 x 1.93 m passenger doors with
@@ -3506,7 +3727,7 @@ if not draft:
     hc=arc_between(137.5,14.95,22.3)/2
     doors=[("Door outline",*d) for d in doors]
     doors+=[("Upper deck door outline",22.4,22.00,hu,.82,hu,.3,1),
-            ("Cargo door outline",137.5,14.95,hc,5.55,hc,.6,-1)]
+            ("Cargo door outline",137.5,14.95,hc,5.55,hc,(CARGO_R_MM/C30_S if C30_Z6 else .6),-1)]
     # C29 B4 (X13): passenger doors 3.15 W x 5.45 H (ACAP p49 1.07-1.19 x 1.93 m), sill z 13.95 (ACAP p30 R-U), engraved
     # 0.45 W x 0.25 D. Arc offsets on each door's own frame (z_ref 13): centre = arc(13 -> 13.95) + H/2.
     C29_DOOR=dict(w=3.15,h=5.45,sill=13.95,hw=.25,depth=float(os.environ.get("C29_DOOR_D",".48")))   # FINAL-K K2: 0.50 W x 0.48 D, skin-normal
@@ -3543,7 +3764,7 @@ if not draft:
     def fair_z(x,y):
         # Analytic underside: fairing ellipse or fuselage section, whichever is lower.
         w,lo,cr,_=profile(x)
-        z=(lo+cr)/2-(cr-lo)/2*math.sqrt(max(0,1-(y/w)**2))
+        z=(lo+cr)/2-((cr-lo)/2+belly_d(x))*math.sqrt(max(0,1-(y/w)**2))    # C31 Z2 lower lobe
         if 52<x<138:
             fw,fb=[surface_at(fairing_stations,x,k) for k in (1,2)]
             if abs(y)<fw:
@@ -3589,12 +3810,15 @@ if not draft:
             lo,hi=(m,hi) if c+h*math.sqrt(max(0,1-(m/fw)**2))>root_lower(x,m) else (lo,m)
         return lo
     final=tree(body)
+    # C31 (K != 1): the recess-depth threshold and the narrow control groove keep their C30 PHYSICAL sizes (0.265 deep,
+    # 0.265 wide); in C29 units they would grow x K against the absolute 0.35-deep Z6 groove (0.15 C29 = 95 % of its depth).
+    GD_DEPTH=.15 if C31_K==1.0 else .15/C31_K
     def recess_width(x,y,along):
         n=0
         for i in range(-60,61):
             q=Vector((x+i*.01,y,-1)) if along=="x" else Vector((x,y+i*.01,-1))
             h0,h1=cover.ray_cast(q,Vector((0,0,1)))[0],final.ray_cast(q,Vector((0,0,1)))[0]
-            n+=h0 is not None and h1 is not None and h1.z-h0.z>.15
+            n+=h0 is not None and h1 is not None and h1.z-h0.z>GD_DEPTH
         return n*.01
     socket_gap=min(sock_gap(d["points"]) for d in gear_door_log)
     pairs=[min((Vector(p)-Vector(q)).length for p in a["points"] for q in b["points"])-.48
@@ -3608,16 +3832,22 @@ if not draft:
     ctl_gap=min(sock_gap([p for p,_ in door_pts(98.85,s*4.37,4.36,2.23,False)]) for s in (-1,1))
     tb=box("Groove control",-5,5,-5,5,-5,0)
     tt=tree(tb)
-    boolean(tb,shells("Narrow groove",[(groove_rings([Vector((0,y,0)) for y in (-3,0,3)],[Vector((0,0,1))]*3,[.3]*3,hw=.075),False)]),'DIFFERENCE')
+    boolean(tb,shells("Narrow groove",[(groove_rings([Vector((0,y,0)) for y in (-3,0,3)],[Vector((0,0,1))]*3,[.3]*3,hw=(.075 if C31_K==1.0 else .075/C31_K)),False)]),'DIFFERENCE')
     tn=tree(tb)
     ctl_w=sum(tn.ray_cast(Vector((i*.01,0,5)),Vector((0,0,-1)))[0].z<tt.ray_cast(Vector((i*.01,0,5)),Vector((0,0,-1)))[0].z-.15
-              for i in range(-60,61))*.01
+              for i in range(-60,61))*.01 if C31_K==1.0 else \
+        sum(tn.ray_cast(Vector((i*.01,0,5)),Vector((0,0,-1)))[0].z<tt.ray_cast(Vector((i*.01,0,5)),Vector((0,0,-1)))[0].z-GD_DEPTH for i in range(-60,61))*.01
     remove(tb)
+    W_MIN=.40/C30_S if C30_Z6 else .45   # Z6: groove width 0.40-0.45 physical supersedes the C29 0.45 (C29-unit) floor
     print(f"GD-mesh: socket mouth to groove {socket_gap:.3f} (>=0.8), groove-groove {min(pairs):.3f} (>=0.4), wing door to "
-          f"fairing/root junction {junc:.3f} (>=0.6), door-centre skin dev {skin_dz:.3f} (<=0.15), groove width {width:.2f} (>=0.45); "
+          f"fairing/root junction {junc:.3f} (>=0.6), door-centre skin dev {skin_dz:.3f} (<=0.15), groove width {width:.3f} (>={W_MIN:.3f}); "
           f"controls: body doors at |y| 2.14-6.60 socket {ctl_gap:.3f}, 0.15-wide groove width {ctl_w:.2f}")
-    assert socket_gap>=.8 and min(pairs)>=.4 and junc>=.6 and skin_dz<=.15 and width>=.45, "GD-mesh"
-    assert ctl_gap<=.8-.5 and ctl_w<.45, "GD-mesh controls"
+    _gd_ok=socket_gap>=.8 and min(pairs)>=.4 and junc>=.6 and skin_dz<=.15 and width>=W_MIN-1e-9
+    if os.environ.get("C30_FG1_CTL")=="1" and not _gd_ok:
+        print("FG1 CONTROL BUILD (C-G1b/c only, never shipped): GD-mesh FAILS and is reported, not asserted, so the control reaches G9a")
+    else:
+        assert _gd_ok, "GD-mesh"
+    assert ctl_gap<=.8-.5 and ctl_w<W_MIN-.05, "GD-mesh controls"
     # Gate G10: seat recess to any door groove (plan, groove half-width 0.24).
     def rect_d(px,py,x,y,hx,hy):
         dx,dy=abs(px-x)-hx,abs(py-y)-hy
@@ -4781,6 +5011,15 @@ if not draft:
     print("KP: chin-ACAP-M "+" ".join(f"x{x} {v:+.3f}" for x,v in dk.items())+
           f" (x23 on the pre-cut skin; control K1 reverted x32 {dk0[32]:+.3f})")
     assert okk and not okk0, (dk,dk0)
+    if C31_BELLY!=0.:
+        # C31 FINAL-B B3: KP control = the ruled-then-replaced forward blend 49.5 -> 87.0 (x160), applied analytically to the
+        # built keel (lower lobe at the centreline, sin a = -1: the keel drops by exactly -Delta/scale * w).
+        kel_r={x:v-(-C31_BELLY/_C31_SB)*(belly_w(x,(49.5,87.0,270.0,307.5))-belly_w(x)) for x,v in kel.items()}
+        dkr,okkr=kp(kel_r)
+        print(f"KP-C31: blend {C31_BELLY_X[0]:g}->{C31_BELLY_X[1]:g} x32 {dk[32]:+.4f} (+-0.30); control ruled blend 49.5->87.0 "
+              f"x32 {dkr[32]:+.4f} (w {belly_w(32.,(49.5,87.0,270.0,307.5)):.3f})")
+        assert not okkr, dkr
+        print("NEGATIVE CONTROL OK: KP 49.5->87.0 blend fails")
     HP_REF={16:26.25,23:27.35,32:27.60}
     nh,_=side_rows(c20_nose,lambda x:-surface_at(stations,x,4)+NOSE_DC(x),keel=k1)
     hp={x:crn[float(x)]-t for x,t in HP_REF.items()}
@@ -4794,6 +5033,26 @@ if not draft:
     sock=lambda x:abs(x-STAND_PIVOT.x)<=6.5 or 91<=x<=104.5
     # C27 R5: the aft body x > 121 is re-lofted by ruling; the freeze holds on the constant section x 69-121.
     frz=max([abs(crn[x]-c20c[x]) for x in NP_X if 69<=x<=121]+[abs(kel[x]-c20k[x]) for x in NP_X if 69<=x<=121 and not sock(x)])
+    if C31_BELLY!=0.:
+        # C31 Z2 (FINAL F5): the crown stays frozen; the keel must equal the frozen c20 keel moved by exactly the ruled
+        # analytic change of the lowest underside: min(barrel keel lowered Delta(x)/scale, fairing bottom lowered
+        # C31_FAIR/scale) - min(C30 barrel keel, C30 fairing bottom). Any other keel change still fails at 0.01.
+        # Control: the frozen keel fails.
+        def bex(x):
+            lo=profile(x)[1]-belly_d(x)
+            lo0=lo-C31_BELLY/_C31_SB*belly_w(x)
+            if 52<x<138:
+                fb=surface_at(fairing_stations,x,2)
+                return min(lo,fb)-min(lo0,fb-C31_FAIR/C30_S)
+            return lo-lo0
+        kx=[x for x in NP_X if 69<=x<=121 and not sock(x)]
+        frz=max([abs(crn[x]-c20c[x]) for x in NP_X if 69<=x<=121]+[abs(kel[x]-(c20k[x]+bex(x))) for x in kx])
+        frz_k0=max(abs(c20k[x]-(c20k[x]+bex(x))) for x in kx)
+        print("NO-C31 keel dev by x: "+" ".join(f"x{x:g} {kel[x]-(c20k[x]+bex(x)):+.3f}/{kel[x]-c20k[x]:+.3f}" for x in kx))
+        print(f"NO-C31: crown frozen, keel = c20 keel + belly Delta/scale on x 69-121: max dev {frz:.4f} (<=0.01); "
+              f"control frozen c20 keel {frz_k0:.4f}")
+        assert frz<=.01 and frz_k0>.01, (frz,frz_k0)
+        print("NEGATIVE CONTROL OK: NO-C31 frozen keel fails")
     run_ok=lambda r,f:all(RUN[x][0]<=r[x]<=RUN[x][1] for x in RUN) and all(abs(r[x])<=.03 for x in (16,16.25,16.5)) and f<=.01
     sh=dict(crn)
     sh[80.]+=.05
@@ -5180,8 +5439,23 @@ for group,parts in groups.items():
 # A1 gauge: its own STL outside the kit groups (white, printed top-plane down).
 gauge_info.update(stl="Gear_Gauge.stl",slot=1,volume_mm3=round(export_mesh(gauge,out/"stl"/"Gear_Gauge.stl"),4))
 remove(gauge)
+# C31 Z2 / FINAL-B B3: barrel loft export for c31belly.py (installed mm): section() H, W, crown, bottom, max-breadth waterline,
+# with the ruled belly and the no-belly reference (d = 0) of the SAME build, every 2.5 mm x160, plus the blend stations.
+def _c31_ring(x,d=None):
+    P=section(x,d)
+    ys=[abs(p[1]) for p in P]; zs=[p[2] for p in P]
+    i=max(range(len(P)),key=lambda j:(ys[j],-abs(zs[j]-(max(zs)+min(zs))/2)))
+    return [round(v*C30_S,5) for v in (2*ys[i],max(zs)-min(zs),max(zs),min(zs),zs[i])]
+c31_belly=dict(stations_x160=C31_BELLY_X,delta=C31_BELLY,mode=C31_BELLY_MODE,fair=C31_FAIR,scale=C30_S,
+               cols=["x160","w","W","H","crown","bottom","wl","W0","H0","crown0","bottom0","wl0"],
+               rings=[[round(k*2.5,3),round(belly_w(k*2.5/C30_S),6)]+_c31_ring(k*2.5/C30_S)+_c31_ring(k*2.5/C30_S,0.)
+                      for k in range(4,int(stations[-1][0]*C30_S/2.5)+1)])
 (out/"geometry.json").write_text(json.dumps(dict(colors=colors,parts=stats,joints=joints,rotations=layout,gauge=gauge_info,
-                                                stand=stand_info,grooves=groove_log,pins=PIN,d3=globals().get("geo_d3",{}),
+                                                c31_belly=c31_belly,
+                                                stand=stand_info,grooves=groove_log,z6=z6_log,
+                                                fg1=dict(enabled=bool(C30_Z6 and FG1),side=FG1_SIDE,top=FG1_TOP,residual=FG1_RES,blend=[.65,.75],
+                                                         cargo_r_mm=CARGO_R_MM,tail_dx=TAIL_DX,tail_tip_dz=TAIL_TIP_DZ,ff4=C30_FF4,
+                                                         pad_widen=PAD_WIDEN,pad_rim=PAD_RIM,samples=fg1_log),pins=PIN,d3=globals().get("geo_d3",{}),
                                                 gear_doors=gear_door_log if not draft else [],
                                                 door_windows={s:[[round(c,4) for c in (*c_,*n_)] for _,_,(c_,n_) in w]
                                                               for s,w in door_window_sites.items()},

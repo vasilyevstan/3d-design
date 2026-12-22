@@ -1,3 +1,0 @@
-G-COST PASS: header 58m 14s 13.28 g (13.28) 0 changes (seeded from first_extruder T0; unseeded 0); recount E-integral (G-code + VFLUSH purge) 13.28 g (13.28,0.00,0.00,0.00), slice_info 3494 s / 13.28 g; header==recount True (per tool True); P3 caps (None, 18.0, 0) exceeded: none
-NEGATIVE CONTROL OK: G-COST 481-swap fixture -> 481 changes, P1 caps exceeded ['changes']
-NEGATIVE CONTROL OK: C26 integral pilot 608 / 21:23:58 / 308.55 g fails P1 caps on ['time', 'grams', 'changes'] (by 4:38:58, 68.55 g, 128 changes)
