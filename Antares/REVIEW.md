@@ -3254,3 +3254,37 @@ read grey rather than black. The near rear view still shows the earlier 1.84 mm 
 1.48 mm upper chrome and 0.97 mm vertical shut discrepancies. No change to the rear window, roof,
 boot joint or bonnet. The front shoulder trials folded the surface, distorted the inner wall or lacked
 a continuous lamp-edge anchor; none replaced Step 72's front.
+
+## Step 74: round 20, C-AM (continuous rear lamp divider and darker lid inserts)
+
+[Before and after](views/r20/cam-lamps.png) · [Rebuild script](scripts/details_cam.py)
+
+The owner's photographs show a dark join above the smoked tier, but a reflective line below it.
+The first attempt stopped at x = 68 and left a visible 2.21 mm silver section around each corner.
+The accepted version follows shared edges from the 562 rear-facing step polygons through 168 more
+around the corner. The height, normal and original material limits keep the end caps, bright rim
+and all 725 lower-band polygons out of the selection. The boot-lid inserts use a separate copy
+of the earlier red with 75% of its base colour. Neither the lens outlines nor the body moved.
+
+The reviewer found one continuous upper join in all three rear views, both paints and both lights.
+All 72 upper samples passed. The rejected split failed the corner colour check in all 12 combinations.
+The lower line was unchanged at every sampled pixel. The rebuilt file matched the accepted file on
+all 105 mesh data sets, material slots, checked transforms and seven relevant shader graphs.
+
+The green front view differed from the rejected split at six pixels against a two-pixel limit;
+grey differed at one. The green comparison failed that limit. Both complete front frames matched
+existing unchanged C-AJ renders pixel for pixel. The tail edits are not visible from the front.
+
+**Rebuild** from the repository root with `OUT` pointing to an existing scratch directory:
+
+```sh
+git show 9aeef3b:Antares/Exterior-study.blend > "$OUT/CAJ.blend"
+blender -b "$OUT/CAJ.blend" -t 1 --python-exit-code 1 -P Antares/scripts/details_cam.py -- "$OUT/CAM.blend"
+```
+
+**STILL-WRONG:** In the near rear three-quarter view the lamp inner edge is off by 1.84 mm,
+the upper bumper metal is high by 1.44 mm and the vertical lid shut is outboard by 0.97 mm
+(projected absolute p90, not proposed moves). The smoked reflector looks rectangular and the
+painted bumper shoulder is too narrow. A rounded spoiler trial could not be judged reliably
+through the fade, and the first angled mirrors still looked boxy. Neither trial is in this file.
+Rear glass, windscreen and bonnet shapes were not changed.
