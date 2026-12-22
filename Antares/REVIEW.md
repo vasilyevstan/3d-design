@@ -3114,3 +3114,46 @@ projected p90 differences are 1.84 mm at the lamp's inner edge, 1.48 mm at the u
 the vertical shut. The last is close to the 0.868 mm soft holdout. None is a direct 3D correction distance.
 The pale lamp inserts, apparent rear-window size and roof remain open. No far-side fit, opening parts or print
 behaviour were judged here.
+
+## Step 71: round 20, C-AC (rear lamp finish and centre panel)
+
+The boot-lid inserts and adjacent corner lamps now read as red bands instead of pale pink rectangles beside
+bright red corners. The smoked tier, centre panel and plate rim share a dark finish. The blank plate, painted
+gap, boot shut and lamp outlines are unchanged. This is a material change, not a new lens shape.
+
+![C-AA left, C-AC right: whole car and rear-left detail in green, rear-right detail in grey. Renders only.](views/r20/cac-lamps.png)
+
+**Construction.** The old red had zero base specular but a sharp clear coat (weight 0.50, roughness 0.03).
+It reflected the bright sky across the lid. Copying the smoked lens finish to the centre also copied its coat
+and made the centre brighter. The new materials start without either reflection. The upper corner lens has a
+brighter red cell on its existing red faces above z 24.47 and within 19.41 mm of the centreline, mirrored on
+both sides. A strict comparison against the next float32 value (19.4100018) includes the boundary.
+The other red faces share the lid colour. No face was reassigned to another slot.
+
+**Comparison.** At the same rear-left image patches, the brightness difference between the centre panel and
+smoked tier fell from 75 to 9 under courtyard lighting and from 8 to 0 under neutral lighting (display levels
+out of 255). These are render comparisons, not measured colours of the real car. The red is still more saturated
+than the dark wine red in the owner's photographs and looks like matte paint in the rear-right view.
+
+The independent review found that the original rim sample mostly showed the unchanged plate pocket.
+Across 237 interior rim pixels the median fell from 96 to 20 in courtyard light and 35 to 4 in neutral light.
+The lighter return beside the plate remains. The rear-right comparison above uses the complete render:
+an initial crop used the preceding camera's aspect ratio and cut off part of the lower tier.
+
+The 0.030 mm lid sheet has only about 0.02 mm behind it near the proposed recess peaks. Both the 0.08 and
+0.05 mm recesses would cut into the body. A separate trial changed only the corner lens surfaces by up to
+0.08 mm. With identical materials it showed no visible gain at whole-car distance under either light. The
+published version keeps all 105 meshes at both viewport and render resolution.
+
+**Rebuild** from the repository root with `OUT` set to an existing scratch directory:
+
+```sh
+git show da15978:Antares/Exterior-study.blend > "$OUT/CAA.blend"
+blender -b "$OUT/CAA.blend" --python-exit-code 1 -P Antares/scripts/details_cac.py -- "$OUT/CAC.blend"
+```
+
+**STILL-WRONG:** In the owner's near rear-left view the Step 70 projected p90 differences remain: 1.84 mm
+at the inner lamp edge, 1.48 mm at the upper bumper chrome and 0.97 mm at the vertical shut. The narrow
+painted gap remains visible. The rear window still looks large; changing the backing alone did not resolve
+that impression, so the roof and opening are unchanged. No far-side fit, physical lens transmission,
+opening parts or print behaviour were judged.
