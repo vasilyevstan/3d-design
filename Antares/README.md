@@ -66,12 +66,14 @@ Round 20 separates the two jobs:
 | `scripts/details_cam.py` | C-AM: continue the upper divider around each rear corner and darken the boot-lid inserts on C-AJ (REVIEW.md Step 74). |
 | `scripts/details_cao.py` | C-AO: form a shallow scuttle and seat the two parked wiper assemblies on C-AM (REVIEW.md Step 75). |
 | `scripts/details_cap.py`, `agents/ref/frame-seat.json` | C-AP: roll the front corner of the side-window frame and seat the recessed mirrors on C-AO (REVIEW.md Step 76). |
-| `Exterior-study.blend` | Round 20 C-AP: the closed exterior study with the revised mirrors and window frame. Not a print file. |
+| `scripts/details_cau.py` | C-AU: roll the upper edges of the rear corner lamps and boot-lid inserts on C-AP (REVIEW.md Step 77). |
+| `Exterior-study.blend` | Round 20 C-AU: the closed exterior study with revised rear lenses. Not a print file. |
 | `views/` | Renders of the earlier rounds, which the REVIEW.md history refers to (`views/r19/`); round 20 goes in `views/r20/`. |
 
 ## Status
 
-**Round 20, C-AP:** the mirrors now sit inside the curved window trim instead of on blocks below it. The graphite housings have recessed silver panes. [Before and after](views/r20/cap-mirrors.png) (REVIEW.md Step 76).
+**Round 20, C-AU:** a curved dark edge now runs above the red lenses and onto the boot-lid inserts. The upper red band takes up 27.1% of the lamp height, down from 33.3%, against 25.9% in the owner's photograph. [Before and after](views/r20/cau-lamps.png) (REVIEW.md Step 77).
+- **Mirrors:** [C-AP](views/r20/cap-mirrors.png) seated the mirrors inside the curved window trim instead of on blocks below it. The graphite housings have recessed silver panes (Step 76).
 - **Windscreen:** [C-AO](views/r20/cao-wipers.png) replaced the two bars with curved blades, tapered arms and rounded pivot housings (Step 75). The far blade still drops too low towards the pillar.
 - **Front lamps:** [C-AF](views/r20/caf-divider.png) widened the headlamps and narrowed the corner indicators, with the lower trim joint under each sloping divider. The upper tip still misses the notch where the bonnet should meet the lamp.
 - **Nose:** the fog lamps sit on the traced outline, set into a shallow recess in the bumper (0.11 mm from the owner's front photograph, was 1.73); the seam under the bumper follows the lip. Open: the spoiler ends stop short of the wheel arch (a sunk end was tried and reverted), a bulb over each headlamp corner, the headlamps themselves, a lumpy bonnet where the photographs show one smooth panel with two faint swage lines, the fog lens's curled inner end in the silver car's view and a pale flap at the bumper's outer corner (Step 69).

@@ -3376,3 +3376,53 @@ by 0.49 mm at the 90th percentile over 54 adjacent rows; its hidden continuation
 was not judged. The windscreen surround, bonnet, roof, rear window, tail lamps,
 bumper and spoiler-to-boot joint still need work. This is a likeness study, not
 a print or strength assessment.
+
+## Step 77: round 20, C-AU (rear lamp upper edges)
+
+[Before and after](views/r20/cau-lamps.png) · [Rebuild script](scripts/details_cau.py)
+
+The owner's photographs show a narrow highlight above the upper red band. On
+C-AP the red filled that space. The new lenses turn back into the frame over
+0.55 mm at the corners and 0.82 mm on the boot lid. A narrow polished area
+catches the light; the underlying colour is constant. The lower silver divider,
+smoked tier, reflector cells and the frames have not moved.
+
+At eight columns in the owner's rear three-quarter view the upper red averaged
+33.26% of the exposed lamp height on C-AP, 27.08% here and 25.94% in the
+photograph. C-AP missed the 0.50 mm allowance at four columns. All eight now
+pass, with maximum errors of 0.146 mm for red and 0.219 mm for the top margin.
+This measures the division within the unit, not where the unit sits on the car.
+
+An earlier trial left 0.231 mm of each insert flat and split the frame, taking
+the outer rim from 2,460 to 2,464 triangles. Both checks rejected it. C-AU
+uses existing rows and turns two internal diagonals on the insert. The break
+now bends through all 107 corner and 43 insert edges per side, including both
+ends. Facet angles are 12.1 to 17.6 degrees, versus at most 4.3 degrees with
+the same colours on flat geometry. Deleting 1 mm loses three samples on each
+path. The original rim triangles and existing boot-shut contacts are unchanged.
+No new intersections were found. At 4x in five views no exposed lamp samples
+were lost to air or the liner. Rebuilding matched all 214 evaluated meshes
+across both levels, source objects, attributes, materials and world.
+
+**Render repeatability:** the immediate before/after/before comparison failed
+outside the fixed lamp area in three of ten frames: four pixels in front grey
+(peak 3 levels), eight in front green (8) and one in side green (1). Earlier
+renders of untouched C-AP with the same cameras and settings reproduced all
+13 RGB values at exactly those positions. Each group matched a single repeat,
+not a composite. That passes the unchanged-model repeat rule, not the immediate
+comparison alone. Neither the mask nor the threshold changed. Future builds
+will name the repeat images before rendering.
+
+**Rebuild** from the repository root with `OUT` pointing to an existing scratch directory:
+
+```sh
+git show 7901b54:Antares/Exterior-study.blend > "$OUT/CAP.blend"
+blender -b "$OUT/CAP.blend" -t 1 --python-exit-code 1 -P Antares/scripts/details_cau.py -- "$OUT/CAU.blend"
+```
+
+**STILL-WRONG:** In the owner's rear three-quarter view the inboard seam
+differs by 1.95 mm, the bumper brightwork by 1.44 mm and the outer lamp top
+by 1.31 mm. These are projected differences, not instructions to move the
+parts by those amounts. The painted shelf, flat-looking reflector, rear
+window, spoiler and boot corner remain open. This step did not judge absolute
+lamp position, optical output, printing or opening mechanisms.
