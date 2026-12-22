@@ -3205,3 +3205,52 @@ blender -b "$OUT/CAC.blend" --python-exit-code 1 -P Antares/scripts/details_caf.
 **STILL-WRONG:** The upper divider tip hooks slightly and the notch into the bonnet shut is absent.
 The full corner re-seat (F1) remains open. The painted kink below the old trim joint, the raised bonnet
 shoulder and the uneven lens reflections remain. No change to the window openings, roof or boot.
+
+## Step 73: round 20, C-AJ (rear lamp tiers and reflectors)
+
+[C-AF on the left, C-AJ on the right](views/r20/caj-lamps.png). The lid inserts are now a deeper claret
+than the corner lenses. Both corner lamps have a bright upper cell, a weaker lower cell and a warm grey
+reflector inside the smoked band. This is a material change on the existing lenses, not new glass or a
+change to the lamp outline. No emission, coat, photograph or change to the lighting.
+
+The red darkens near its perimeter using `caj_edge`, distance along the red mesh edges from their
+boundary, capped at 0.30 mm and shaded over the first 0.20 mm. The two cells grade towards the outside.
+The inboard reflector has vertical ribs at 0.15 mm pitch. Its material is separate from the dark carrier
+and plate rim so neither picks up the ribs. All three changed slots are on the two lens objects.
+
+**Whole-car comparison.** In grey and green, under the courtyard and neutral lighting, the darker lid
+and lower cell are visible without the pale rectangles seen in the earlier glossy trial. Independent
+5-by-5 pixel medians at the near rear three-quarter view gave these display lumas (0–255):
+
+| Courtyard view | Upper cell | Lower cell | Adjacent lower tier | Lid / corner, upper and lower |
+| --- | ---: | ---: | ---: | ---: |
+| C-AJ | 104.20 | 69.13 | 32.28 | 0.768 / 0.800 |
+
+C-AF's lower cell position and tier were nearly indistinguishable (28.22 / 29.07); its lid-to-corner
+ratios were 1.055 / 1.071. The old glossy trial turned 41% of the sampled reds pale, versus zero in
+C-AJ. The carrier-to-smoked difference remains 9 / 0 under courtyard / neutral light.
+
+**Isolation.** The challenger rejected a literal claim of zero changed pixels beyond the lamps.
+Two of twelve rear views each differed at one remote pixel by one code value. The front differed at
+up to eight pixels by up to five values, and the grey side had two remote one-value differences.
+The lead accepted the result after comparing each file with repeats of itself. Both rear differences
+disappeared on re-rendering C-AJ. The two side pixels changed on re-rendering C-AF. Every original
+remote difference was reproduced at the same coordinate by a repeat of one of the unchanged files,
+including the last grey front pixel in a fixed-order rerun. This is not evidence of reflected lamp
+light. The side-view changes next to the lenses extend up to two pixels across filtered edges.
+
+All 105 evaluated meshes, transforms and face material indices matched Step 72 at viewport and render
+levels. The independent rebuild matched the reviewed geometry, shader graphs, world and both edge fields.
+
+**Rebuild** from the repository root with `OUT` pointing to an existing scratch directory:
+
+```sh
+git show f6d500f:Antares/Exterior-study.blend > "$OUT/CAF.blend"
+blender -b "$OUT/CAF.blend" -t 1 --python-exit-code 1 -P Antares/scripts/details_caj.py -- "$OUT/CAJ.blend"
+```
+
+**STILL-WRONG:** The lid remains too bright, the reflector looks like a flat patch and the tier dividers
+read grey rather than black. The near rear view still shows the earlier 1.84 mm lamp inner-edge,
+1.48 mm upper chrome and 0.97 mm vertical shut discrepancies. No change to the rear window, roof,
+boot joint or bonnet. The front shoulder trials folded the surface, distorted the inner wall or lacked
+a continuous lamp-edge anchor; none replaced Step 72's front.

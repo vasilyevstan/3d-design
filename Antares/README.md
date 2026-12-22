@@ -62,16 +62,18 @@ Round 20 separates the two jobs:
 | `scripts/details_caa.py`, `agents/ref/boot-strip.json` | C-AA: round both boot shoulders and fit the upper shut strip to the deck. Rebuild from C-D as described in REVIEW.md Step 70. |
 | `scripts/details_cac.py` | C-AC: apply the rear lamp, centre panel and plate rim materials to C-AA (REVIEW.md Step 71). |
 | `scripts/details_caf.py`, `agents/ref/front-split.json` | C-AF: retrim the headlamp and indicator lenses and move the lower frame joint on C-AC (REVIEW.md Step 72). |
-| `Exterior-study.blend` | Round 20 C-AF: the closed exterior study with revised front lamp proportions. Not a print file. |
+| `scripts/details_caj.py` | C-AJ: add the rear lamp edge shading, reflector cells and smoked centre tier to C-AF (REVIEW.md Step 73). |
+| `Exterior-study.blend` | Round 20 C-AJ: the closed exterior study with revised rear lamp materials. Not a print file. |
 | `views/` | Renders of the earlier rounds, which the REVIEW.md history refers to (`views/r19/`); round 20 goes in `views/r20/`. |
 
 ## Status
 
-**Round 20, C-AF:** wider headlamps and narrower corner indicators, with the lower trim joint under each sloping divider. [Before and after](views/r20/caf-divider.png) (REVIEW.md Step 72). The upper tip still misses the notch where the bonnet should meet the lamp.
+**Round 20, C-AJ:** deeper claret boot-lid bands, graded upper and lower reflector cells and a ribbed section in each smoked rear lamp. [Before and after](views/r20/caj-lamps.png) (REVIEW.md Step 73). The lamp outlines have not moved.
+- **Front lamps:** [C-AF](views/r20/caf-divider.png) widened the headlamps and narrowed the corner indicators, with the lower trim joint under each sloping divider. The upper tip still misses the notch where the bonnet should meet the lamp.
 - **Nose:** the fog lamps sit on the traced outline, set into a shallow recess in the bumper (0.11 mm from the owner's front photograph, was 1.73); the seam under the bumper follows the lip. Open: the spoiler ends stop short of the wheel arch (a sunk end was tried and reverted), a bulb over each headlamp corner, the headlamps themselves, a lumpy bonnet where the photographs show one smooth panel with two faint swage lines, the fog lens's curled inner end in the silver car's view and a pale flap at the bumper's outer corner (Step 69).
 - **Tail corner:** [C-AA](views/r20/caa-boot.png) smoothed both boot shoulders. The upper shut line is a single thin strip but still stops about 1.4 mm before the deck edge and does not meet the vertical line above the lamp. There is a small mark at the chrome strip's centre seam.
 - **Glasshouse:** one continuous window-chrome loop with the lower rail along the belt, a flush black B-pillar, a thin quarter-light divider and a body-colour C-pillar band on the owner's car. Open: the C-pillar band top, the rear-screen header, the eave and rear-screen rim kinks, a lip at the A-pillar top and the chrome turn at the C-pillar foot (Step 67).
-- **Tail lamps:** [C-AC](views/r20/cac-lamps.png) matched the red bands across the boot lid and corner lamps and darkened the plate surround. The red still looks too flat and saturated beside the owner's photographs. The inner edge and the narrow painted gap beside it remain open.
+- **Tail lamps:** the [C-AC plate surround](views/r20/cac-lamps.png) stays dark. The new reflector still looks flat, the tier dividers look grey and the lid bands are brighter than in the reference. The inner edge and the narrow painted gap beside it remain open.
 - **Cameras:** the owner's rear three-quarter and front photographs fit well only on their near halves, so their far halves are shown, not judged (Steps 68–69).
 - **Design:** round d8Z is the current design (55 curves). C-AA is at da15978, C-D at 140e1b1, C-C at 9d3c8e9, C-B at 1a1438e, C-A at ed0c724, iteration 37 alone at e8aba70.
 - **Open:** the rear window still looks too large to the owner. Its header and lower edge, the roof, the rear lamps and the unfinished boot joint need further work.
