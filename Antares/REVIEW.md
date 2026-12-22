@@ -3157,3 +3157,51 @@ at the inner lamp edge, 1.48 mm at the upper bumper chrome and 0.97 mm at the ve
 painted gap remains visible. The rear window still looks large; changing the backing alone did not resolve
 that impression, so the roof and opening are unchanged. No far-side fit, physical lens transmission,
 opening parts or print behaviour were judged.
+
+## Step 72: round 20, C-AF (front lamp divider and lower frame joint)
+
+[C-AC on the left, C-AF on the right](views/r20/caf-divider.png). The near headlamp is wider and the
+corner indicator narrower in both views. Only the two lens meshes and their two lower frame strips change.
+The bonnet, lamp opening, upper frame and rear finish stay as in Step 71.
+
+**Why the split only.** The divider triangulated from two photographs ran 1.4–2.4 mm behind the existing
+lenses, inside the body. Moving the entire lamp to meet it made the opening worse in all three views.
+Instead, the divider follows a quadratic fit to corresponding positions on the existing lens surface.
+The table stores the 126 headlamp and 100 indicator control points that moved on the mirrored half.
+The evaluated surfaces are not identical to the old ones: the largest measured local depth change near
+the new seam was 0.22 mm. The first experiment used Step 70's geometry; the published build starts from
+Step 71 and retains its rear materials.
+
+**Independent comparison.** The table gives projected differences in model mm at the local visible depth.
+The two divider columns are separate 90th percentiles over the complete visible divider and the full
+photographic trace. The tip and foot columns compare the endpoints to the photographs.
+
+| View | Divider to trace | Trace to divider | Upper tip | Lower end |
+| --- | ---: | ---: | ---: | ---: |
+| Owner's front | 0.595 | 0.544 | 0.769 | 0.478 |
+| Opposite front three-quarter | 0.549 | 0.548 | 0.588 | 0.523 |
+
+The worst direction clears 0.60 by only 0.005 mm. The earlier calculation clipped the visible tip to the
+photo span and pooled the directions. With a single depth for the lamp box instead of local depths, the
+full owner-view result is 0.613 mm. The upper tip remains outside the target.
+
+**Lower trim.** Moving the divider alone left a second break in the lower frame, 1.440 / 1.054 mm from
+the divider foot in the two views. The corrected joint starts on an existing vertex rather than adding a
+thin face. It keeps all 124 outline vertices and the original 0.227 / 0.225 mm gap widths. The old break
+is filled with frame geometry. Independent quarter-pixel first hits put the new joint 0.013 / 0.101 mm
+from the divider foot, within the 0.072 / 0.147 limits. Both views show a single break.
+
+All seven lamp meshes have closed edges. No new intersection pairs were found: the extended front check
+still counts 646 viewport and 801 render triangle pairs, none involving either lower frame. A single-thread
+rebuild matched the reviewed geometry at both subdivision levels; 101 of 105 meshes match Step 71.
+
+**Rebuild** from the repository root with `OUT` pointing to an existing scratch directory:
+
+```sh
+git show 832952d:Antares/Exterior-study.blend > "$OUT/CAC.blend"
+blender -b "$OUT/CAC.blend" --python-exit-code 1 -P Antares/scripts/details_caf.py -- Antares/agents/ref/front-split.json "$OUT/CAF.blend"
+```
+
+**STILL-WRONG:** The upper divider tip hooks slightly and the notch into the bonnet shut is absent.
+The full corner re-seat (F1) remains open. The painted kink below the old trim joint, the raised bonnet
+shoulder and the uneven lens reflections remain. No change to the window openings, roof or boot.
