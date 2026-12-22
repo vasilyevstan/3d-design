@@ -65,12 +65,14 @@ Round 20 separates the two jobs:
 | `scripts/details_caj.py` | C-AJ: add the rear lamp edge shading, reflector cells and smoked centre tier to C-AF (REVIEW.md Step 73). |
 | `scripts/details_cam.py` | C-AM: continue the upper divider around each rear corner and darken the boot-lid inserts on C-AJ (REVIEW.md Step 74). |
 | `scripts/details_cao.py` | C-AO: form a shallow scuttle and seat the two parked wiper assemblies on C-AM (REVIEW.md Step 75). |
-| `Exterior-study.blend` | Round 20 C-AO: the closed exterior study with curved windscreen wipers. Not a print file. |
+| `scripts/details_cap.py`, `agents/ref/frame-seat.json` | C-AP: roll the front corner of the side-window frame and seat the recessed mirrors on C-AO (REVIEW.md Step 76). |
+| `Exterior-study.blend` | Round 20 C-AP: the closed exterior study with the revised mirrors and window frame. Not a print file. |
 | `views/` | Renders of the earlier rounds, which the REVIEW.md history refers to (`views/r19/`); round 20 goes in `views/r20/`. |
 
 ## Status
 
-**Round 20, C-AO:** curved blades, tapered arms and rounded pivot housings replace the two bars across the windscreen. [Before and after](views/r20/cao-wipers.png) (REVIEW.md Step 75). The far blade still drops too low towards the pillar.
+**Round 20, C-AP:** the mirrors now sit inside the curved window trim instead of on blocks below it. The graphite housings have recessed silver panes. [Before and after](views/r20/cap-mirrors.png) (REVIEW.md Step 76).
+- **Windscreen:** [C-AO](views/r20/cao-wipers.png) replaced the two bars with curved blades, tapered arms and rounded pivot housings (Step 75). The far blade still drops too low towards the pillar.
 - **Front lamps:** [C-AF](views/r20/caf-divider.png) widened the headlamps and narrowed the corner indicators, with the lower trim joint under each sloping divider. The upper tip still misses the notch where the bonnet should meet the lamp.
 - **Nose:** the fog lamps sit on the traced outline, set into a shallow recess in the bumper (0.11 mm from the owner's front photograph, was 1.73); the seam under the bumper follows the lip. Open: the spoiler ends stop short of the wheel arch (a sunk end was tried and reverted), a bulb over each headlamp corner, the headlamps themselves, a lumpy bonnet where the photographs show one smooth panel with two faint swage lines, the fog lens's curled inner end in the silver car's view and a pale flap at the bumper's outer corner (Step 69).
 - **Tail corner:** [C-AA](views/r20/caa-boot.png) smoothed both boot shoulders. The upper shut line is a single thin strip but still stops about 1.4 mm before the deck edge and does not meet the vertical line above the lamp. There is a small mark at the chrome strip's centre seam.

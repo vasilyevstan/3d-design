@@ -3330,3 +3330,49 @@ outline is 2.12 mm low at column 1165; the photograph does not establish which p
 makes that outline. The exact blade end behind the pillar and the scuttle reflections
 were not judged. The screen surround, uneven bonnet, mirrors and outstanding rear
 details remain open.
+
+## Step 76: round 20, C-AP (window frame and mirrors)
+
+[Before and after](views/r20/cap-mirrors.png) · [Rebuild script](scripts/details_cap.py) · [Fitted rails](agents/ref/frame-seat.json)
+
+In the owner's photographs the dark triangle below the window is a reflection, not
+a mounting block. The new mirror has a rounded graphite housing, a flat silver pane
+recessed 0.15 mm and a tapered cheek inside the frame. Its curved foot lands on the
+high edge of the window trim. The painted surface now rolls from the door to the
+underside of that trim, covering a gap the old body left at the bend. The gasket
+sits in a recessed channel between painted shoulders.
+
+In the side view the chrome centre was 0.68, 1.39 and 1.63 mm too far back at
+rows 945, 965 and 975. All three are now within 0.16 mm; the three front-view
+checks are within 0.08 mm. Neither the belt farther back nor the wipers moved.
+One gasket sample in a magnified opposite view showed on the isolated frame,
+but the mirror housing hides it at both 4x and 8x on the assembled car.
+
+The 2.31 mm foot clears the trim by 0.036 mm at 19 sections. Its upper bearing
+sits 0.006 to 0.015 mm below the housing. Raising it 0.05 mm made it intersect;
+lowering it 0.05 mm left a gap of at least 0.055 mm. These are separate closed
+surfaces, not a fused joint. Neither mounting piece crosses the body, the liner,
+the housing, the trim or the new painted return.
+
+Counting both mounting pieces together exposed a thin strip missed by checking
+the cheek alone. The first two trials left 95 and 92 front pixels and four rear
+pixels beyond the chrome. The final foot leaves none in front, side or rear
+three-quarter views, at native size or 4x. Removing it exposes chrome in 15 of
+the 24 front samples beneath the housing. Removing both pieces opens all 81
+side rows. The rear crops remain pixel-identical in both paints. The rebuild
+matched all 107 evaluated meshes at both levels, the materials and the world.
+
+**Rebuild** from the repository root with `OUT` pointing to an existing scratch directory:
+
+```sh
+git show e4ee744:Antares/Exterior-study.blend > "$OUT/CAO.blend"
+blender -b "$OUT/CAO.blend" -t 1 --python-exit-code 1 -P Antares/scripts/details_cap.py -- Antares/agents/ref/frame-seat.json "$OUT/CAP.blend"
+```
+
+**STILL-WRONG:** The rear three-quarter view is weakest. The upper and outer
+mirror rim differ by 0.78 and 0.65 mm at the 90th percentile on a soft outline.
+The side belt is still up to 0.58 mm low. The visible front housing joint differs
+by 0.49 mm at the 90th percentile over 54 adjacent rows; its hidden continuation
+was not judged. The windscreen surround, bonnet, roof, rear window, tail lamps,
+bumper and spoiler-to-boot joint still need work. This is a likeness study, not
+a print or strength assessment.
