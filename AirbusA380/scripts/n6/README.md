@@ -17,5 +17,6 @@ Run order for the shipped k16 (fallback 2, lead amendment A4):
 5. **Table check:** `n6_g7t16.py` checks the level-set table stance: all 22 treads, both centre-of-gravity estimates, nose share ≥ 5 %.
 6. **Kit:** `n6_kit16.py` builds the gear project, then run `n6_splice.py`, `n6_b0.py`, `n5_sliced_check.py` and `n5_g13.py`. The B0 byte-equality check proves P1/P2/P3/P5/P6 are unchanged.
 7. **Views:** `n6_scene16.py` renders the scene (stand views use the take-off set, table views the level set); `n6_closeups.py` renders the gear close-ups.
+8. **Blend pose:** `blender -b AirbusA380.blend --python n6_blend_pose.py -- OUT.blend` saves the inspection file in its display attitude. The scene **Stand (take-off)** has the stand base level and the aircraft 15° nose-up, and its cameras move with it, so the renders are unchanged. The scene **Table (level set)** rests the aircraft on the level set. The file opens through the camera in print colours.
 
 The snap-lug attempt (`n6sl_geo.py`, `n6sl_gx.py`) failed its fit check and is kept only as evidence.

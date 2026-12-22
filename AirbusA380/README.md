@@ -16,6 +16,14 @@ You **choose one set and glue it once**, or hold it with removable putty if you 
 Grey versions: [stand side](views/n6/gear-closeup-side-stand-set-grey.png) · [table side](views/n6/gear-closeup-side-table-set-grey.png) ·
 [stand three-quarter](views/n6/gear-closeup-q34-stand-set-grey.png) · [table three-quarter](views/n6/gear-closeup-q34-table-set-grey.png).
 
+**On the stand the aircraft is 15° nose-up, the stand base is level, and the take-off bogies hang close to level relative to the ground, as on a real A380 just after lift-off.** Before this fix, the blend opened with the aircraft level and the stand tilted under it, so the take-off bogies looked 18° toe-down under a level fuselage. The blend now opens on the scene **Stand (take-off)**, posed as the model stands on a desk. A second scene, **Table (level set)**, shows the table stance. The print files did not change.
+
+![Real A380 climbing after lift-off compared with the model on its stand](views/n6/stand-vs-climb-photo.png)
+
+| Blend scene "Stand (take-off)", seen level from the side | Blend scene "Table (level set)" |
+| --- | --- |
+| ![The model on its level stand, 15 degrees nose-up, take-off bogie set](views/n6/blend-stand-scene-ams.png) | ![The model resting level on the table set](views/n6/blend-table-scene-ams.png) |
+
 What N5 delivered, still true in N6:
 - The model is now **1:250**: 290.9 mm long, 319.0 mm span. It was 200 mm in N4.
 - The **body prints as one piece**, diagonally on the P2S bed.
@@ -105,7 +113,7 @@ SHA-256:
   - Only plate 4 changed (`c8bb753c`). Plates 1, 2, 3, 5 and 6 are byte-identical to N5.
 - `AirbusA380-P2S.3mf` `12f5de88bc218db737bbb2aae25c65a99065dc4245ab8f5f21fcedbccb0af7ae` (unchanged)
 - `AirbusA380-gear-P2S.3mf` `e57f9a2fae546f6bfd178bfa662104d70260525af9a6ae0a1de97ad14f25d4d4`
-- `AirbusA380.blend` `85fc01767d32d4ee3368bb27e828601bacf94c411254f1b3f5f8c8583e24bda8`
+- `AirbusA380.blend` `fb744ce705a1c0d07bd19969aaf659e6ddbbe46453ca2e3614744667f219936d` (inspection file only; posed by `scripts/n6/n6_blend_pose.py`)
 
 Per-file hashes are in [data/n6-publish-manifest.sha256](data/n6-publish-manifest.sha256).
 
@@ -249,7 +257,7 @@ Scale: the 72.73 m overall length gives 1:250 at 290.9 mm, a 319.0 mm span and a
 
 - `AirbusA380.gcode.3mf`: the sliced print file. Six checked plates, no model objects.
 - `editable-3mf/`: the two editable sliced projects (airframe and gear).
-- `AirbusA380.blend`: the inspection scene with the gear down, the stand, and grey and print-colour materials.
+- `AirbusA380.blend`: the inspection file, in print-colour and grey materials. It opens on the scene **Stand (take-off)**: the stand base level, the aircraft 15° nose-up with the take-off bogie set. The scene **Table (level set)** shows the aircraft on the table with the level set.
 - `stl/`: every printed part. The suffix is the AMS slot, so the body is `Fuselage-1…4`. The take-off bogies are `*-bogie-T-2.stl`.
 - `views/`: the renders. `views/n5/` holds the N4→N5 before/after pairs; `views/n6/` the stand-set and table-set gear close-ups.
 - `data/n6-*`: the N6 gate results and logs (A3 pivot test, G4F glue fit, G7-S stand seat, G7-T table stance, B0 byte equality, G13 costs, the publish manifest and the builder's report).

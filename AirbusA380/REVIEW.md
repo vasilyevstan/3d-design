@@ -8,6 +8,32 @@ Four independent reviewers judge each candidate on the same artifacts:
 
 A builder implements each binding correction with a gate and a negative control. The process is described in [aircraft-experts/PROCESS.md](../aircraft-experts/PROCESS.md). Newest candidate first.
 
+## N6 inspection-file fix: the blend opens in the stand attitude (no print change)
+
+Owner's remark: "I do not see the plane in the takeoff stand and gear in the proper position, befoer you moved the gear straight, the angle was correct".
+
+**Finding:** the `43f095d` blend kept the aircraft level in its body frame and tilted the stand −15° under it (object `Stand` rotated −15° about Y). The published renders hid this by rolling the camera. Opened in Blender, the file showed a level aircraft on a tilted stand, with the take-off bogies 18° toe-down under a level fuselage, which does not look like a take-off.
+
+**Bogie angle checked in the world frame:**
+- On the 15° stand, the take-off set (body frame 18.0° / 13.5° front axle low) is within 3° of level relative to the ground, measured in the posed blend: the wing bogies are 3.0° front-axle-low and the body bogies 1.5° front-axle-high. This matches the matched-length comparison with a climbing Qantas A380, VH-OQD ([photo](https://commons.wikimedia.org/wiki/File:Qantas_Airbus_A380_VH-OQD_(17046875649).jpg), CC BY 2.0): [views/n6/stand-vs-climb-photo.png](views/n6/stand-vs-climb-photo.png).
+- N5's level-glued bogies followed the fuselage and pointed 15° toe-up relative to the ground on the stand, which real climb photos do not show.
+
+**Fix:** [scripts/n6/n6_blend_pose.py](scripts/n6/n6_blend_pose.py) saves two scenes:
+- **Stand (take-off):** a rig turns the aircraft, legs, take-off set, stand and cameras together, so the stand base is level at z 0 and the aircraft sits 15° nose-up. The nose tip is at z 91.0 mm and the tail-cone tip at 35.6 mm. Renders from the existing cameras are unchanged.
+- **Table (level set):** the aircraft rests on the level set and the table plane.
+
+The file opens through the camera in the print-colour look (`paint.sl`, cavity, no shadows).
+
+**Checked by render from a level side camera** (not the rolled presentation camera): [stand scene](views/n6/blend-stand-scene-ams.png), [table scene](views/n6/blend-table-scene-ams.png).
+
+**Artifacts:**
+- [AirbusA380.blend](AirbusA380.blend) `fb744ce705a1c0d07bd19969aaf659e6ddbbe46453ca2e3614744667f219936d`.
+- `AirbusA380.gcode.3mf` is unchanged (`c50f00ab…`), as are the editable projects and the STLs.
+
+The manifest [data/n6-publish-manifest.sha256](data/n6-publish-manifest.sha256) is regenerated with 210 entries, all OK. It drops six untracked `__pycache__` files that the `43f095d` manifest had listed by mistake.
+
+**Panel:** no geometry, slice or gate changed, so no panel round was run. The conductor made the comparison and recorded it here.
+
 ## Release candidate N6 / kit-16: take-off bogie sets (P4 only)
 
 Owner's request: "the gear is still not in a takeoff position?" The earlier requests still apply: the take-off/landing state on the stand, a normal look on the table, and a simple mechanism.

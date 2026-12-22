@@ -267,6 +267,14 @@ model, the candidate and the evidence.
 - **Read the physical mesh, not just its display normals.** A380 C2 Run 1 smoothed the highlights
   while all 27 print meshes retained their original hashes and the crown still turned 11.2° at X16.
   Measure the flat mesh between stations and check the corresponding outer wall in the slice.
+- **Save the inspection blend in the display attitude.** The A380 N6 blend kept the aircraft level in its body frame and tilted the
+  stand −15° under it; the renders hid this by rolling the camera. Opened in Blender, it showed a level aircraft on a tilted stand with
+  the take-off bogies 18° toe-down under it, and the owner read it as "the gear is not in the take-off position". Pose the saved scene
+  as it stands on a desk (stand base level, aircraft nose-up), give the table stance its own scene, open through the camera in print
+  colours, and check one render from a level side camera that is not the rolled presentation camera.
+- **Judge an attitude-dependent part in the world frame.** "Bogie angle" means different things in the body frame (18° front axle low) and
+  on the 15° stand (3.0° front axle low on the wing gear, 1.5° front axle high on the body gear). Measure it in the posed scene, and compare
+  it with a climb photograph at the same attitude, not with a ground photograph.
 
 ## Stand
 - Use one leg, white, a large thin base and a slim curved swan-neck. Hold the model by a keyed belly peg in a takeoff-climb pitch. It must not
