@@ -397,3 +397,22 @@ model, the candidate and the evidence.
 - **A restriction on one gear unit changes the others' operating rules.** Once the A380 body gear had to stay DOWN or STOWED, the
   wing gear could fold only with the body gear stowed (the wrong-order control: 0.000 mm at −23.7°). Check the fold-order controls
   before writing new operating steps.
+- **Guard memory on whole-body mesh work.** In A380 N5 a builder's body run decomposed 4,700 boolean-dust shells and reached 355 GB of
+  memory. Swap took the internal disk from 60 GiB to 351 MiB in ten minutes. The conductor saw it on a watchdog tick and stopped that one
+  process. Since then, every heavy step runs under a memory guard (kill above 16 GB RSS or below 15 GiB free disk), and the dust is
+  labelled with array connectivity instead of a per-shell decompose.
+- **Cap repair loops on a frozen surface after the second miss.** The N5 window and groove re-tune left needle triangles, and b5–b8 each
+  "nearly" packed. The conductor made b8 the last try and named the fallback (the known-good body ×K with only the cuts the gear needs,
+  and the re-tune disclosed). The fallback's own crossings then needed one more hard stop. Name the last attempt and its fallback before
+  the third try, not after the sixth.
+- **A gate threshold changed after a failure needs an attacker.** The N5 builder redefined the seat-contact rule mid-check, and the stance
+  passed. The challenger then showed that the new rule passed a 0.10 mm early stop and that the nose floated 0.14 mm at the packed-mass
+  CG. Send every tolerance or definition change straight to the challenger with an early-stop and a grazing control.
+- **Stance needs the as-printed seats and two CG estimates.** CAD seats said 0.020 mm. The deposited lands, the bar/notch joints and the
+  packed-mass CG (7 mm aft of CAD) moved the result to a floating nose. Solve stance from the shipped G-code at both the CAD and
+  packed CG, and fix a single datum (here nose leg +0.14 mm, wing tenon tips −0.15 mm).
+- **Long-lived reviewer agents can die mid-round.** The N5 challenger and defender failed on a skill-reference error after about five
+  hours. Keep a self-contained validation packet file, so a fresh agent can take the same role and box in one message.
+- **Bigger alone does not make a pivot printable.** At 1:250 the bogie pivot still deposited 0.00–0.04 mm of play against the 0.06 minimum.
+  The pin's height quantises to the 0.12 mm layers, and its beads grow. A future pivot must be designed from deposited
+  bead geometry (pin axis vertical, or a clearance set by layer multiples), not from a CAD gap.
