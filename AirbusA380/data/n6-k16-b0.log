@@ -1,0 +1,8 @@
+  P1 published db980900 k15 db980900
+  P2 published eb4d13c3 k15 eb4d13c3
+  P3 published 106e8fd7 k15 106e8fd7
+  P4 published e95045d7 k15 c8bb753c
+  P5 published 5095ee85 k15 5095ee85
+  P6 published f65c4a99 k15 f65c4a99
+GATE B0 P1/P2/P3/P5/P6 byte-equal to 193ca60, P4 new: PASS
+NEGATIVE CONTROL OK one byte flipped in each kept plate -> FAIL each: [True, True, True, True, True]

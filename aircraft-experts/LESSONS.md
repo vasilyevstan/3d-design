@@ -416,3 +416,16 @@ model, the candidate and the evidence.
 - **Bigger alone does not make a pivot printable.** At 1:250 the bogie pivot still deposited 0.00–0.04 mm of play against the 0.06 minimum.
   The pin's height quantises to the 0.12 mm layers, and its beads grow. A future pivot must be designed from deposited
   bead geometry (pin axis vertical, or a clearance set by layer multiples), not from a CAD gap.
+- **Two gravity-pivot failures are enough: switch to sets.** The A380 N6 retry used the deposited A1 evidence (Ø1.75/1.80 journals,
+  narrowed throats), and its test plate still failed the play band on both journals (0.050 minimum, 0.237 maximum, against 0.06–0.20).
+  A 0.02 mm friction fit and a snap lug also failed on deposited bead rounding and layer staircases. What shipped was a glue-notch
+  clearance fit (0.09–0.11 mm), with a level set and a take-off set of bogies. The owner chooses one set; the joint needs no motion tolerance.
+- **A seat solve must cover the whole contact footprint.** The N6 stand gate seated the bar from nine rays at dx ±0.3 under a ±0.70 bar.
+  It missed the tilted floor's aft edge, and the gate failed by 0.0005 mm. Solve the contact over a grid of the full projected
+  footprint, re-seat at every sideways position, and require an actual contact. Controls: an off-ray floor bump the solver must
+  find, and a pose lowered off the seat.
+- **Check the method before accepting a gate verdict.** Twice in N6 a builder reported a FAIL that would have ended the round, from a
+  measurement that differed from the ruling: a blanket 0.073 mm allowance instead of the contact solve, then a partial seat. Re-run the
+  ruled method before triggering a fallback, and send the method change to the challenger.
+- **Clean up only after the accept.** A builder's mid-round cleanup deleted the slice an existing negative control read, so the control
+  had to be replaced. Keep every file a gate or control reads until the lead accepts the release.

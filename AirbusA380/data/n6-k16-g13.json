@@ -1,0 +1,129 @@
+{
+ "P1": {
+  "seconds": 59326,
+  "time": "16h 28m 46s",
+  "grams": 230.73,
+  "first": [
+   2
+  ],
+  "flush_g": 119.986021513848,
+  "feat_g": {
+   "Prime tower": 32.7554949614236,
+   "Support interface": 0.2614719259538446,
+   "Support": 6.307840546197765,
+   "Brim": 0.07784689353810222,
+   "Inner wall": 22.289837105094076,
+   "Outer wall": 12.298527454338199,
+   "Bottom surface": 0.004069806205302738,
+   "Overhang wall": 0.27900196277393363,
+   "Bridge": 0.5458997312792191,
+   "Internal solid infill": 3.867896321092036,
+   "Sparse infill": 28.864078756012475,
+   "Floating vertical shell": 3.0531637176794177,
+   "Gap infill": 0.004397692787388782,
+   "Top surface": 0.14355222482939609
+  }
+ },
+ "P2": {
+  "seconds": 13478,
+  "time": "3h 44m 38s",
+  "grams": 43.76,
+  "first": [
+   2
+  ],
+  "flush_g": 0.0,
+  "feat_g": {
+   "Inner wall": 23.693104999683467,
+   "Outer wall": 14.140624336596431,
+   "Bottom surface": 0.11823619244312172,
+   "Internal solid infill": 0.7941974901591051,
+   "Overhang wall": 0.030990782646251783,
+   "Sparse infill": 4.4638843569946225,
+   "Top surface": 0.11070631754476265,
+   "Floating vertical shell": 0.28397860161711264,
+   "Bridge": 0.12458962762030423,
+   "Gap infill": 0.0006639256265605791
+  }
+ },
+ "P3": {
+  "seconds": 21953,
+  "time": "6h 5m 53s",
+  "grams": 83.95,
+  "first": [
+   0
+  ],
+  "flush_g": 58.03175878757683,
+  "feat_g": {
+   "Outer wall": 6.21270506813399,
+   "Prime tower": 13.620560758743402,
+   "Inner wall": 5.776543057009444,
+   "Internal solid infill": 0.22948120894310972,
+   "Overhang wall": 0.031073458919098483,
+   "Gap infill": 0.0004562045216878807,
+   "Top surface": 0.0536272006570472
+  }
+ },
+ "P4": {
+  "seconds": 2664,
+  "time": "44m 24s",
+  "grams": 3.23,
+  "first": [
+   1
+  ],
+  "flush_g": 0.0,
+  "feat_g": {
+   "Support": 0.4302896621479465,
+   "Support interface": 0.07650552556295452,
+   "Outer wall": 1.4642956217836618,
+   "Inner wall": 1.213985204809942,
+   "Overhang wall": 0.02360840973467592,
+   "Support transition": 0.020455982847216315,
+   "Top surface": 7.973653733879055e-05,
+   "Gap infill": 2.4639226475270513e-05
+  }
+ },
+ "P5": {
+  "seconds": 729,
+  "time": "12m 9s",
+  "grams": 0.37,
+  "first": [
+   2
+  ],
+  "flush_g": 0.0,
+  "feat_g": {
+   "Support interface": 0.010604444254681438,
+   "Support": 0.044763928406618185,
+   "Outer wall": 0.19214747718654307,
+   "Inner wall": 0.10150727900882302,
+   "Support transition": 0.004321805182107012,
+   "Bottom surface": 0.002232713965141026,
+   "Overhang wall": 0.007521237531144942,
+   "Internal solid infill": 0.00897598231594132,
+   "Gap infill": 9.149547937126898e-05,
+   "Top surface": 0.002620213534283472
+  }
+ },
+ "P6": {
+  "seconds": 5905,
+  "time": "1h 38m 25s",
+  "grams": 28.85,
+  "first": [
+   0
+  ],
+  "flush_g": 0.0,
+  "feat_g": {
+   "Inner wall": 2.329482208671498,
+   "Outer wall": 1.265635296958341,
+   "Bottom surface": 2.901269735739998,
+   "Support": 0.018618890607054604,
+   "Internal solid infill": 12.503783484915013,
+   "Sparse infill": 3.9779757173125536,
+   "Floating vertical shell": 0.020054390731565872,
+   "Bridge": 4.078520763304321,
+   "Gap infill": 0.001003995442401921,
+   "Top surface": 1.7556613544409376,
+   "Support interface": 0.0006175262960148978,
+   "Overhang wall": 0.00044647611861461895
+  }
+ }
+}

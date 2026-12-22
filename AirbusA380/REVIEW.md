@@ -8,7 +8,86 @@ Four independent reviewers judge each candidate on the same artifacts:
 
 A builder implements each binding correction with a gate and a negative control. The process is described in [aircraft-experts/PROCESS.md](../aircraft-experts/PROCESS.md). Newest candidate first.
 
+## Release candidate N6 / kit-16: take-off bogie sets (P4 only)
+
+Owner's request: "the gear is still not in a takeoff position?" The earlier requests still apply: the take-off/landing state on the stand, a normal look on the table, and a simple mechanism.
+
+The owner did not answer the option question, so the conductor chose the path:
+1. one bounded gravity-pivot retry, designed from the deposited A1 evidence;
+2. if it failed, the announced fallback of a level set and a take-off set of main bogies.
+
+Only P4 could change. P1/P2/P3/P5/P6 had to stay byte-equal to N5 `193ca60`.
+
+**Outcome: ACCEPTED.**
+- P4 prints a level set for the table and a take-off set (`-T`) for the stand: wing gear 18°, body gear 13.5°, front axle low, hanging 0.2 mm lower.
+- The owner glues one set once, or uses removable putty to swap; putty is not gated.
+- The automatic tilt was not delivered.
+
+| Artifact | SHA-256 |
+| --- | --- |
+| [AirbusA380.gcode.3mf](AirbusA380.gcode.3mf): six checked plates, only plate 4 changed (`c8bb753c`) | `c50f00abb43f641a4c9ec27e091e0240faa8a7b10b5c775ef53916909fc8c32c` |
+| [AirbusA380-P2S.3mf](editable-3mf/AirbusA380-P2S.3mf) (unchanged) | `12f5de88bc218db737bbb2aae25c65a99065dc4245ab8f5f21fcedbccb0af7ae` |
+| [AirbusA380-gear-P2S.3mf](editable-3mf/AirbusA380-gear-P2S.3mf): P4 two bogie sets and nose wheels, P5 legs | `e57f9a2fae546f6bfd178bfa662104d70260525af9a6ae0a1de97ad14f25d4d4` |
+| [AirbusA380.blend](AirbusA380.blend) | `85fc01767d32d4ee3368bb27e828601bacf94c411254f1b3f5f8c8583e24bda8` |
+
+**Totals:** 28:54:15, 390.89 g, 447 colour changes. P4 is 0:44:24 / 3.23 g / 0 changes.
+
+**B0:** plates 1, 2, 3, 5 and 6 are byte-equal to `193ca60` (flip controls fail). C07, sliced_check and G13 pass with controls.
+
+**Path to release** (each step time-boxed; fallbacks announced before each try):
+
+1. **Lead amendment A3:** a pivot retry with Ø1.75 and Ø1.80 journals, narrowed throats, G8 clearance fixes and no bearing support.
+   - The challenger tightened five gates: G8 over the connected path, peak capture along insertion, a free-hinge table solve, release-and-settle on the stand, and signed levelling torque. All were adopted.
+   - **The test plate failed G4 on both journals:** WR-V1 minimum play 0.050, WR-V2 maximum 0.237, BR-V2 maximum 0.231 (band 0.06–0.20). The ruled fallback followed.
+2. **k15, friction-fit sets:**
+   - The shape critic **ACCEPTED** the tilt against A380 photographs (A6-EDA, A6-EDC, A6-EOC, D-AIMA).
+   - The challenger **REJECTED** it:
+     - the fit gate had been weakened to "≥ 50 % positive";
+     - the packed BR-T came within 0.437 mm of the belly, under the 0.50 minimum;
+     - the stand gate had not been checked on the as-printed seats.
+   - The lead **REJECTED** k15 and ruled a snap-lug fit, a 0.20 mm drop for the take-off set, seated-stock gates and nonzero exit codes.
+3. **Snap lug:** failed GX-SL after its one allowed correction (bead rounding at the lug corners; 0.12 mm staircases on the tilted notch). Fallback 2 followed: glue-notch sets.
+4. **Fallback 2, fb3:**
+   - The builder's G7-S used a blanket 0.073 mm allowance instead of the ruled contact solve. The conductor sent it back.
+   - Measured as ruled, BR/BL-T entered the printed fork cheeks: 142 / 139 samples, up to 0.063 mm deep. No sideways position cleared them.
+   - **Lead amendment A4:** a single correction, thinning the BR/BL-T lug from 1.40 to 1.10 mm above the bar.
+5. **fb4:**
+   - The builder's seat solve sampled the floor only to dx ±0.3 under a ±0.70 bar. It missed the aft floor edge, and the check failed by 0.0005 mm (0.0205 deep against the 0.02 limit).
+   - The conductor extended the seat to the full bar width. The challenger **ACCEPTED WITH FIXES**: the change corrects the datum rather than relaxing the gate. The required fixes:
+     - seat on the full printed floor footprint, re-seated at each sideways position, with floor contact required;
+     - sample the whole printed bogie;
+     - replace the obsolete centred control with a fixed +0.10 mm sideways error;
+     - add the nine-ray seat, an off-ray floor bump and a lowered pose as controls.
+   - The final `n6fb2_g7s2e.py` **PASSES** with all 8 controls failing as required (exit 0). Its values match the challenger's independent measurements.
+6. **Lead final: ACCEPT** k16 `c50f00ab`.
+
+**Gates on the shipped P4:**
+
+| Gate | Result |
+| --- | --- |
+| G4F glue clearance | 0.113 (level), 0.107 (WR/WL-T), 0.092 (BR/BL-T) mm; floor tilt ≤ 0.009°; 0 isolated starts |
+| G7-S stand seat | 18.009° / 13.504° (differential 4.505°); leg ≥ 0.174, belly ≥ 0.658 mm; 0 samples inside the leg; floor contact 0.000 |
+| G7-T table stance (level set) | all 22 treads within 0.0168 mm; pitch 0.071°; nose 15.5 % / 10.2 % at CG 133.42 / 140.52 |
+| Stand P6 clearance | ≥ 3.405 mm (challenger's independent box bound; not wired into the script) |
+
+**Panel verdicts:**
+
+| Reviewer | Verdict |
+| --- | --- |
+| Shape critic | ACCEPT (direction and magnitude of the tilt) |
+| Challenger | ACCEPT WITH FIXES on the A4 seat change; all fixes applied and passed |
+| Lead | ACCEPT |
+
+The defender was not consulted on this P4-only change; the likeness was unchanged except for the tilt.
+
+**Three largest remaining differences:**
+1. the tilt is a one-time glued choice, not a moving gear;
+2. no physical print, fit, swap or retention test;
+3. the stand clearance comes from the challenger's check, not the build script.
+
 ## Release candidate N5 / kit-14: 1:250 rescale, one-piece body, gear fixed down; take-off bogie tilt not delivered
+
+The N5 artifacts below are in git history at commit `193ca60`. N6 replaced only plate 4 and the gear project.
 
 Owner's requests:
 - "maybe we need to make our model bigger - then the parts will be bigger including the gears and easier to make them moving? then we can aldo consider printing from two parts but ensure that they can be firmly and sharply attached to eachother";

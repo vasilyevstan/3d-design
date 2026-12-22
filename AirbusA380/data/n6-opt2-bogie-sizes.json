@@ -1,0 +1,192 @@
+{
+  "WR-bogie": {
+    "hand": "WR",
+    "tilted": false,
+    "left": false,
+    "centre": [
+      70,
+      80
+    ],
+    "stop": 0.0,
+    "notch": 1.32,
+    "lug_t": 1.64,
+    "vol": 220.43893195129658,
+    "offset": [
+      -64.30000000000001,
+      55.088,
+      -2.9802320611338473e-09
+    ]
+  },
+  "WL-bogie": {
+    "hand": "WR",
+    "tilted": false,
+    "left": true,
+    "centre": [
+      70,
+      150
+    ],
+    "stop": 0.0,
+    "notch": 1.32,
+    "lug_t": 1.64,
+    "vol": 220.43893195129658,
+    "offset": [
+      -64.30000000000001,
+      174.912,
+      -2.9802320611338473e-09
+    ]
+  },
+  "BR-bogie": {
+    "hand": "BR",
+    "tilted": false,
+    "left": false,
+    "centre": [
+      140,
+      80
+    ],
+    "stop": 0.0,
+    "notch": 1.32,
+    "lug_t": 1.64,
+    "vol": 331.8298129873939,
+    "offset": [
+      -7.403999999999996,
+      69.472,
+      -2.9802320611338473e-09
+    ]
+  },
+  "BL-bogie": {
+    "hand": "BR",
+    "tilted": false,
+    "left": true,
+    "centre": [
+      140,
+      150
+    ],
+    "stop": 0.0,
+    "notch": 1.32,
+    "lug_t": 1.64,
+    "vol": 331.8298129873939,
+    "offset": [
+      -7.403999999999996,
+      160.528,
+      -2.9802320611338473e-09
+    ]
+  },
+  "WR-bogie-T": {
+    "hand": "WR",
+    "tilted": true,
+    "left": false,
+    "centre": [
+      60,
+      215
+    ],
+    "stop": 18.0,
+    "notch": 1.34,
+    "lug_t": 1.64,
+    "vol": 219.64420255766547,
+    "offset": [
+      -74.30000000000001,
+      190.088,
+      -2.9802320611338473e-09
+    ]
+  },
+  "WL-bogie-T": {
+    "hand": "WR",
+    "tilted": true,
+    "left": true,
+    "centre": [
+      105,
+      215
+    ],
+    "stop": 18.0,
+    "notch": 1.34,
+    "lug_t": 1.64,
+    "vol": 219.64420255766547,
+    "offset": [
+      -29.30000000000001,
+      239.912,
+      -2.9802320611338473e-09
+    ]
+  },
+  "BR-bogie-T": {
+    "hand": "BR",
+    "tilted": true,
+    "left": false,
+    "centre": [
+      155,
+      215
+    ],
+    "stop": 13.5,
+    "notch": 1.32,
+    "lug_t": 1.64,
+    "vol": 332.4638237652328,
+    "offset": [
+      7.596000000000004,
+      204.472,
+      -2.9802320611338473e-09
+    ]
+  },
+  "BL-bogie-T": {
+    "hand": "BR",
+    "tilted": true,
+    "left": true,
+    "centre": [
+      210,
+      215
+    ],
+    "stop": 13.5,
+    "notch": 1.32,
+    "lug_t": 1.64,
+    "vol": 332.4638237652328,
+    "offset": [
+      62.596000000000004,
+      225.528,
+      -2.9802320611338473e-09
+    ]
+  },
+  "N-wheels": {
+    "centre": [
+      200,
+      115
+    ],
+    "offset": [
+      180.12439823150635,
+      115.0,
+      0.09993091970682144
+    ]
+  },
+  "_cost": {
+    "time": "44m 39s",
+    "seconds": 2679,
+    "grams": 3.24,
+    "transitions": 0,
+    "gcode_sha256": "1352c18daa4346381bfa6daaab073e1fce7103b8c025108406f8a0af678d483e",
+    "spool_grams": [
+      3.24
+    ],
+    "T65535": [
+      [
+        194323,
+        "after object printing; pull back filament to AMS; M620/M621 S65535"
+      ]
+    ],
+    "objects": {
+      "131": "WR-bogie",
+      "132": "WL-bogie",
+      "133": "BR-bogie",
+      "134": "BL-bogie",
+      "135": "WR-bogie-T",
+      "136": "WL-bogie-T",
+      "137": "BR-bogie-T",
+      "138": "BL-bogie-T",
+      "139": "N-wheels"
+    },
+    "flush_intervals": 0,
+    "first_explicit_select": [],
+    "firmware_flush_E_mm": 0.0,
+    "flush_grams": 0.0,
+    "flush_g_by_destination_slot": {},
+    "spool_map": {
+      "2": 3.24
+    }
+  }
+}

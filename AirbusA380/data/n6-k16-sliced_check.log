@@ -1,0 +1,4 @@
+GATE all-plates gcode.3mf: 6 plates byte-equal to the gated projects (SHA-256 + stored md5): PASS | AirbusA380.gcode.3mf sha256 c50f00abb43f641a4c9ec27e091e0240faa8a7b10b5c775ef53916909fc8c32c
+GATE C07 release identity: {'plates': 6, 'objects': 0, 'items': 0, 'external': 0} errors [] -> PASS
+  control older P1 bytes (body-n5-0.12, md5 recomputed) -> [1]
+NEGATIVE CONTROL OK one byte flipped in plate 1 / plate 4 G-code (zip CRC valid) -> FAIL on [[1], [4], [1]]

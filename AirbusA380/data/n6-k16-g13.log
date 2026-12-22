@@ -1,0 +1,27 @@
+P1: 16h 28m 46s 230.73 g changes 279 (first selection T2)
+P2: 3h 44m 38s 43.76 g changes 0 (first selection T2)
+P3: 6h 5m 53s 83.95 g changes 168 (first selection T0)
+P4: 44m 24s 3.23 g changes 0 (first selection T1)
+P5: 12m 9s 0.37 g changes 0 (first selection T2)
+P6: 1h 38m 25s 28.85 g changes 0 (first selection T0)
+  P1 exact: 279 transitions (expect 279), 280 T0..T3 selections incl. the first
+  P3 exact: 168 transitions (expect 168), 169 T0..T3 selections incl. the first
+  fixture single selection T2: changes 0 (must be 0), first counted 1
+  P1 grams check: features 230.74 g (tower 32.76, flush 119.99) vs header 230.73 g dev 0.00% -> ok
+  P2 grams check: features 43.76 g (tower 0.00, flush 0.00) vs header 43.76 g dev 0.00% -> ok
+  P3 grams check: features 83.96 g (tower 13.62, flush 58.03) vs header 83.95 g dev 0.01% -> ok
+  P4 grams check: features 3.23 g (tower 0.00, flush 0.00) vs header 3.23 g dev 0.02% -> ok
+  P5 grams check: features 0.37 g (tower 0.00, flush 0.00) vs header 0.37 g dev 1.29% -> ok
+  P6 grams check: features 28.85 g (tower 0.00, flush 0.00) vs header 28.85 g dev 0.01% -> ok
+  P1    16h28m 230.73 g 279 changes (cap 19h/260.0 g/300) -> PASS
+  P3    6h05m 83.95 g 168 changes (cap 7h/95.0 g/190) -> PASS
+  P4    0h44m 3.23 g 0 changes (cap 3h/10.0 g/0) -> PASS
+  P5    0h12m 0.37 g 0 changes (cap 3h/10.0 g/0) -> PASS
+  P6    1h38m 28.85 g 0 changes (cap -h/35.0 g/-) -> PASS
+  total 28h54m 390.89 g 447 changes (cap 36h/450.0 g/-) -> PASS
+GATE G13 cost: PASS
+  control over-cap archive (P1 grams x1.2): gate FAIL
+  control first selection counted as a change: gate FAIL
+  control first selection counted, single-tool fixture vs 0-change cap: gate FAIL
+  control prime tower omitted: gate FAIL
+NEGATIVE CONTROL OK

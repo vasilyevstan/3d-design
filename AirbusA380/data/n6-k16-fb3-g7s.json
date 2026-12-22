@@ -1,0 +1,66 @@
+{
+ "angles": {
+  "WR-bogie": 0.0,
+  "WL-bogie": 0.0,
+  "BR-bogie": 0.0,
+  "BL-bogie": 0.0,
+  "WR-bogie-T": 18.009464061676205,
+  "WL-bogie-T": 18.009464061676223,
+  "BR-bogie-T": 13.504266719204223,
+  "BL-bogie-T": 13.504266719204223
+ },
+ "clear": {
+  "WR-bogie": {
+   "leg": 0.3564000129699707,
+   "air": 2.0,
+   "stand": null,
+   "ok": true
+  },
+  "WL-bogie": {
+   "leg": 0.3564000129699707,
+   "air": 2.0,
+   "stand": null,
+   "ok": true
+  },
+  "BR-bogie": {
+   "leg": 0.1616292463863848,
+   "air": 1.7336490581086053,
+   "stand": null,
+   "ok": true
+  },
+  "BL-bogie": {
+   "leg": 0.1616292463863848,
+   "air": 1.7336164900398792,
+   "stand": null,
+   "ok": true
+  },
+  "WR-bogie-T": {
+   "leg": 0.2263072498295473,
+   "air": 2.0,
+   "stand": 2.0,
+   "ok": true
+  },
+  "WL-bogie-T": {
+   "leg": 0.2263072498295473,
+   "air": 2.0,
+   "stand": 2.0,
+   "ok": true
+  },
+  "BR-bogie-T": {
+   "leg": 0.18755780352830612,
+   "air": 0.7549107673964517,
+   "stand": 2.0,
+   "ok": true
+  },
+  "BL-bogie-T": {
+   "leg": 0.18755780352830612,
+   "air": 0.7549064662516719,
+   "stand": 2.0,
+   "ok": true
+  },
+  "ok": true
+ },
+ "allow": 0.07300000000000001,
+ "ok": false,
+ "controls_ok": true
+}

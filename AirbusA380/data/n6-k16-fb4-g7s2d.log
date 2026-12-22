@@ -1,0 +1,21 @@
+G7-S2 WR-bogie-T bogie samples 3012962, window [127.84  20.15  -2.6 ]..[141.9   29.68   7.25]
+G7-S2c WR-bogie-T Y search dy -0.007: samples > 0.02 inside leg stock 0
+G7-S2 WR-bogie-T seat: angle 18.009, bar on deposited floor (27 rays) along-leg -0.0516, cheek-centred Y -0.0070 | deposited gaps: leg (outside key) 0.200 (>= 0.15), belly P1 9.000 (>= 0.50), wing P2 n/a (>= 0.50), samples > 0.02 inside leg stock 0, stand CAD 2.000 -> PASS
+G7-S2 WL-bogie-T bogie samples 3015687, window [127.84 -29.68  -2.6 ]..[141.9  -20.15   7.25]
+G7-S2c WL-bogie-T Y search dy +0.007: samples > 0.02 inside leg stock 0
+G7-S2 WL-bogie-T seat: angle 18.009, bar on deposited floor (27 rays) along-leg -0.0516, cheek-centred Y +0.0067 | deposited gaps: leg (outside key) 0.202 (>= 0.15), belly P1 9.000 (>= 0.50), wing P2 n/a (>= 0.50), samples > 0.02 inside leg stock 0, stand CAD 2.000 -> PASS
+G7-S2 BR-bogie-T bogie samples 3501461, window [140.35   5.36  -2.52]..[157.17  15.69   7.85]
+G7-S2c BR-bogie-T Y search dy +0.008: samples > 0.02 inside leg stock 0
+G7-S2 BR-bogie-T seat: angle 13.504, bar on deposited floor (27 rays) along-leg -0.0508, cheek-centred Y +0.0081 | deposited gaps: leg (outside key) 0.180 (>= 0.15), belly P1 0.660 (>= 0.50), wing P2 n/a (>= 0.50), samples > 0.02 inside leg stock 0, stand CAD 2.000 -> PASS
+G7-S2 BL-bogie-T bogie samples 3502408, window [140.35 -15.69  -2.52]..[157.17  -5.36   7.85]
+G7-S2c BL-bogie-T Y search dy +0.015: samples > 0.02 inside leg stock 0
+G7-S2 BL-bogie-T seat: angle 13.504, bar on deposited floor (27 rays) along-leg -0.0508, cheek-centred Y +0.0148 | deposited gaps: leg (outside key) 0.174 (>= 0.15), belly P1 0.655 (>= 0.50), wing P2 n/a (>= 0.50), samples > 0.02 inside leg stock 0, stand CAD 2.000 -> PASS
+G7-S2 seated angles R: WLG 18.009 BLG 13.504 diff 4.505 -> PASS
+G7-S2 seated angles L: WLG 18.009 BLG 13.504 diff 4.505 -> PASS
+CONTROL G7-S2d fb3 (pre-A4) BR-T, same full-floor seat + Y search +-0.15: min samples inside leg stock 12 -> NEGATIVE CONTROL OK
+CONTROL G7-S2 BR-T pressed 0.15 up (bar into the notch floor): leg 0.067 belly 0.515 bar pen 10837 -> NEGATIVE CONTROL OK
+CONTROL G7-S2 notch +4.70 on WR-T: angle 22.71 diff 9.21 leg 0.003 -> NEGATIVE CONTROL OK
+CONTROL G7-S2 WR set at the BR angle 13.50: diff 0.00 leg 0.262 -> NEGATIVE CONTROL OK
+CONTROL G7-S2c BR-bogie-T centred without the Y contact solve: samples inside leg stock 0 -> CONTROL PASSED (BAD)
+CONTROL G7-S2c BL-bogie-T centred without the Y contact solve: samples inside leg stock 0 -> CONTROL PASSED (BAD)
+GATE G7-S2 (glued stand set, deposited stock, ruled seat) PASS | NEGATIVE CONTROL FAILED

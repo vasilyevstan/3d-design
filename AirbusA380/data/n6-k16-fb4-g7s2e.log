@@ -1,0 +1,21 @@
+G7-S2e WR-bogie-T bogie samples 3028550 (whole printed bogie), window [127.8   20.15  -2.6 ]..[141.9   29.68   7.25]
+G7-S2e WR-bogie-T seat: angle 18.009, full-footprint floor (4200 cells) drop 0.0523 witness bar-frame [ 0.35 -0.49] contact gap +0.0000, Y -0.0070 (centred -0.0070, pen there 0) | leg (outside key) 0.201 (>= 0.15), belly P1 9.000 (>= 0.50), wing P2 n/a (>= 0.50), samples > 0.02 inside leg stock 0, stand CAD 2.000 -> PASS
+G7-S2e WL-bogie-T bogie samples 3030735 (whole printed bogie), window [127.8  -29.68  -2.6 ]..[141.9  -20.15   7.25]
+G7-S2e WL-bogie-T seat: angle 18.009, full-footprint floor (4200 cells) drop 0.0523 witness bar-frame [ 0.35 -0.49] contact gap +0.0000, Y +0.0067 (centred +0.0067, pen there 0) | leg (outside key) 0.202 (>= 0.15), belly P1 9.000 (>= 0.50), wing P2 n/a (>= 0.50), samples > 0.02 inside leg stock 0, stand CAD 2.000 -> PASS
+G7-S2e BR-bogie-T bogie samples 4579783 (whole printed bogie), window [137.38   5.36  -3.07]..[158.23  15.69   7.85]
+G7-S2e BR-bogie-T seat: angle 13.504, full-footprint floor (4200 cells) drop 0.0536 witness bar-frame [ 0.41 -0.49] contact gap +0.0000, Y +0.0070 (centred +0.0070, pen there 0) | leg (outside key) 0.179 (>= 0.15), belly P1 0.662 (>= 0.50), wing P2 n/a (>= 0.50), samples > 0.02 inside leg stock 0, stand CAD 2.000 -> PASS
+G7-S2e BL-bogie-T bogie samples 4580514 (whole printed bogie), window [137.38 -15.69  -3.07]..[158.23  -5.36   7.85]
+G7-S2e BL-bogie-T seat: angle 13.504, full-footprint floor (4200 cells) drop 0.0536 witness bar-frame [ 0.41 -0.47] contact gap +0.0000, Y +0.0136 (centred +0.0136, pen there 0) | leg (outside key) 0.174 (>= 0.15), belly P1 0.658 (>= 0.50), wing P2 n/a (>= 0.50), samples > 0.02 inside leg stock 0, stand CAD 2.000 -> PASS
+G7-S2e seated angles R: WLG 18.009 BLG 13.504 diff 4.505 -> PASS
+G7-S2e seated angles L: WLG 18.009 BLG 13.504 diff 4.505 -> PASS
+CONTROL G7-S2e pre-A4 fb3 BR-T (full seat, Y search +-0.15): min samples inside leg stock 9 -> NEGATIVE CONTROL OK
+CONTROL G7-S2e fb4 BR-T fixed +0.10 Y error: samples inside leg stock 71 -> NEGATIVE CONTROL OK
+CONTROL G7-S2e fb4 BR-T at the superseded nine-ray seat (drop 0.0358): samples inside leg stock 9 -> NEGATIVE CONTROL OK
+CONTROL G7-S2e off-ray floor boss 0.04x0.04x0.08 at bar X+0.375 Y+0.22: full solve gap -0.0762 at [0.35 0.21] (found=True); nine-ray seat gap +0.0178 leaves 150 boss samples inside leg stock -> NEGATIVE CONTROL OK
+CONTROL G7-S2e fb4 BR-T lowered 0.05 off the seat: contact gap +0.0500 -> NEGATIVE CONTROL OK
+CONTROL G7-S2e fb4 BR-T pressed 0.15 up: samples inside leg stock 10767 -> NEGATIVE CONTROL OK
+CONTROL G7-S2e notch +4.70 on WR-T: angle 22.71 diff 9.21 -> NEGATIVE CONTROL OK
+CONTROL G7-S2e WR set at the BR angle: angle 13.50 diff 0.00 -> NEGATIVE CONTROL OK
+INFO G7-S2e centred fb4 BR/BL-T (positive applicability): pen 0 / 0
+GATE G7-S2e (glued stand set, deposited stock, full-footprint seat) PASS | NEGATIVE CONTROL OK
+EXIT 0
