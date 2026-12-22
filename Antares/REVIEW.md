@@ -3068,3 +3068,49 @@ The cameras are then removed before saving. On replay, stage 2 is bit-identical.
 
 **Next: C-E** (lead's ruling): gate hardening (§0), the lamp tops and headlamps with the inner-shell smoothing zeroed
 over the nose (§1), the bonnet with its two swage lines (§2), the headlamp glass (§3), the fog-lamp shape (§4) and the spoiler ends running to the wheel arch (§5).
+
+## Step 70: round 20, C-AA (boot shoulders and upper shut strip)
+
+**Accepted for the closed exterior.** In the owner's rear three-quarter views the loose dark fragments at the corner
+are gone. The boot rolls into the quarter instead of turning up beside the shut. The difference is clearer in dark
+green than in grey. The reflection stripes show a smoother roll, with one small isolated patch still visible.
+The low right-quarter crop shows the wheel and flank, not the seam; it was not used to judge the strip.
+
+![C-D left, C-AA right: whole car and boot corner in green, then the shut line in grey. Renders only.](views/r20/caa-boot.png)
+
+**Construction.** One symmetric vertical displacement spreads the change down the shoulder above z 27.4.
+The body, spoiler, inner tub and vertical shut use the same field. The inboard spoiler profile and lamp outlines
+stay fixed. The upper strip follows the higher of the two evaluated deck surfaces at viewport and render resolution.
+Its x/y path, four low end vertices at z 27.2 and buried end are unchanged. The strip is 0.26 wide and 0.03 thick
+along the fitted run. It clears the surface by about 0.009–0.028 there, not a printable attachment.
+
+**Independent check** (model mm, C-D → C-AA). Body-only vertical rays, not the strip or spoiler:
+
+| Measurement | Viewport | Render |
+| --- | ---: | ---: |
+| Maximum local deviation from neighbouring deck plane | 0.1231 → 0.0764 | 0.1217 → 0.0836 |
+| Outward rises on the qualified 0.5 mm grid | 40 → 0 | 40 → 0 |
+| Height at x 68, abs(y) 24 relative to the 30.64 trend | +0.5221 → −0.0242 | +0.5259 → −0.0265 |
+| Rear-box body/strip intersecting triangle pairs | 248 → 136 | 290 → 170 |
+
+The 0.15 bump control still passed the plane check alone but produced two outward rises at each resolution.
+The denser scan still finds a small rise at the run-out (maximum 0.0124 viewport, 0.0055 render).
+All eight fitted spans per side are clear by triangle membership. The old bar on the new deck penetrates it.
+The transitions still intersect: counting pairs by centroid, the forward return (x 63.6–64.1) goes from 14 to 16
+in the viewport and 20 to 26 in render; the tuck (67.92–68.6) goes from 14 to 20 and 8 to 28 respectively.
+No scoped object pair increases overall. This is not a watertightness or print check.
+
+**Rebuild** from the repository root, with Blender on the path and `OUT` set to an existing scratch directory:
+
+```sh
+git show 140e1b1:Antares/Exterior-study.blend > "$OUT/CD.blend"
+blender -b "$OUT/CD.blend" --python-exit-code 1 -P Antares/scripts/details_caa.py -- caa \
+  Antares/agents/ref/boot-strip.json "$OUT/CAA.blend"
+```
+
+**STILL-WRONG:** The visible strip ends about 1.37 mm short of the deck edge and 2.66–2.95 mm outboard of the
+vertical stroke. These are model distances, not photo errors. In the owner's near rear-left view the remaining
+projected p90 differences are 1.84 mm at the lamp's inner edge, 1.48 mm at the upper bumper chrome and 0.97 mm at
+the vertical shut. The last is close to the 0.868 mm soft holdout. None is a direct 3D correction distance.
+The pale lamp inserts, apparent rear-window size and roof remain open. No far-side fit, opening parts or print
+behaviour were judged here.
