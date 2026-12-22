@@ -3288,3 +3288,45 @@ the upper bumper metal is high by 1.44 mm and the vertical lid shut is outboard 
 painted bumper shoulder is too narrow. A rounded spoiler trial could not be judged reliably
 through the fade, and the first angled mirrors still looked boxy. Neither trial is in this file.
 Rear glass, windscreen and bonnet shapes were not changed.
+
+## Step 75: round 20, C-AO (parked windscreen wipers)
+
+[Before and after](views/r20/cao-wipers.png) · [Rebuild script](scripts/details_cao.py)
+
+The owner's photographs distinguish the pivot housings from the blade ends. C-AM's two
+rectangular bars started at the pivots. Each replacement has a curved blade, a clip,
+a bent arm and a rounded foot in one closed mesh. The feet seat in the painted panel
+ahead of the scuttle. The blade soles follow the shallow dish at the windscreen base.
+The dish is 0.085 mm deep at most. Its dark finish follows four mirrored source faces
+after the body cuts, so it does not darken the door seams as the first trial did.
+
+In the owner's front view, the two wipers cover 16,373 pixels instead of 26,551.
+At column 1525 the near blade's upper edge went from 1.74 mm high to 0.05 mm high.
+Both grey and green whole-car views lose the two raised bars. In the rear views only
+the forward screen area visibly changes. The rear lamps, bumper, spoiler, rear window
+and mirrors retain their C-AM geometry.
+
+Each assembly has 992 vertices and 1,980 triangles, with no open edges or self-crossings.
+The rubber soles sit within 0.029 mm of the skin at both display levels. Only the feet
+enter the body, by at most 0.088 mm. Lifting the far assembly by 0.50 mm left even its
+lowest pivot point 0.412 mm clear. Surface stripes showed no new crease across the bonnet.
+On a 0.25 mm grid the scuttle's maximum third differences along and across the car were
+0.0164/0.0287 mm in the render and 0.0294/0.0401 mm in the viewport. The latter transverse
+maximum already exceeded 0.03 mm in C-AM, at an unchanged station. The rebuild matched
+all 105 evaluated meshes at both levels; only the body and two wipers differ from C-AM.
+
+**Rebuild** from the repository root with `OUT` pointing to an existing scratch directory:
+
+```sh
+git show 35c2967:Antares/Exterior-study.blend > "$OUT/CAM.blend"
+blender -b "$OUT/CAM.blend" -t 1 --python-exit-code 1 -P Antares/scripts/details_cao.py -- "$OUT/CAO.blend"
+```
+
+**STILL-WRONG:** In the front three-quarter view the far blade slopes down too early.
+Its upper edge is 0.83, 1.20, 1.31 and 1.38 mm low at columns 2225, 2275, 2300 and
+2325 respectively. The old bar was closer at that last column. These are projected
+differences on the less reliable far half, not vertical moves. In the side view the
+outline is 2.12 mm low at column 1165; the photograph does not establish which part
+makes that outline. The exact blade end behind the pillar and the scuttle reflections
+were not judged. The screen surround, uneven bonnet, mirrors and outstanding rear
+details remain open.
