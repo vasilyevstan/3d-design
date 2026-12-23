@@ -3426,3 +3426,50 @@ by 1.31 mm. These are projected differences, not instructions to move the
 parts by those amounts. The painted shelf, flat-looking reflector, rear
 window, spoiler and boot corner remain open. This step did not judge absolute
 lamp position, optical output, printing or opening mechanisms.
+
+## Step 78: round 20, C-LO2 (rear lamp finish)
+
+[Before and after, green and grey](views/r20/lo2-lamps.png). The black middle
+stripe and warm rectangle now read as one neutral smoked band. The red fields
+are darker, the lower reflector is redder and fades towards the boot shut,
+and the upper reflector remains brighter. Both reviewers accepted the change
+at whole-car scale. A trial with regular vertical fluting looked striped in
+close-up, so the red fields are smooth.
+
+We compared clear 9-by-9 patches within each image, avoiding glare and the
+watermark in the owner's photograph. These are ratios of linear luminance,
+not absolute brightness comparisons between different lighting conditions.
+
+| Near lamp | C-AU | C-LO2 | Owner's photographs |
+| --- | ---: | ---: | ---: |
+| Rear three-quarter: smoke / upper red | 0.22 | 0.91 | 1.00 |
+| Rear three-quarter: smoke / lower red | 0.24 | 1.32 | 1.55 |
+| Side: smoke / upper red | 0.20 | 1.41 | 1.62 |
+| Side: smoke / lower red | 0.18 | 1.27 | 1.18 |
+| Rear three-quarter: lower / upper reflector | 0.61 | 0.74 | 0.76 |
+
+**Scope:** Only three opaque materials changed. On reopening, all 214
+object and resolution pairs matched C-AU in geometry, material assignments,
+transforms, normals and UVs. In 14 direct-light Cycles images, all 710,485
+changed pixels were inside the lens footprint. We sampled visible surfaces
+on a 16-by-16 grid per pixel and included the 1.5 px reconstruction filter.
+Centre rays alone had missed thin slivers in the earlier trial. The separate
+colour control changed 4,869 pixels inside its own footprint and none outside;
+the displaced plate was detected in both paints. The EEVEE appearance views
+had no visible change elsewhere; four side-view pixels differed by one level
+from the available unchanged repeats.
+
+**Rebuild** from the repository root with `OUT` pointing to an existing scratch directory:
+
+```sh
+git show ee6c9a4:Antares/Exterior-study.blend > "$OUT/CAU.blend"
+blender -b "$OUT/CAU.blend" -t 1 --python-exit-code 1 -P Antares/scripts/details_lo2.py -- "$OUT/CLO2.blend"
+```
+
+**STILL-WRONG:** The owner's rear three-quarter view still shows the 1.95 mm
+inboard seam, 1.44 mm bumper brightwork and 1.31 mm outer lamp top differences
+from Step 77. The lower highlight remains narrow. The lower divider's 0.72 mm
+projected error falls to 0.13 mm relative to the lamp edges on the common
+span, so the dividers were not bent to compensate for the unit's position.
+The rear window, spoiler and boot corner remain open. This is a closed
+exterior study, not a print or a functioning light simulation.

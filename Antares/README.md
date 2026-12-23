@@ -67,19 +67,20 @@ Round 20 separates the two jobs:
 | `scripts/details_cao.py` | C-AO: form a shallow scuttle and seat the two parked wiper assemblies on C-AM (REVIEW.md Step 75). |
 | `scripts/details_cap.py`, `agents/ref/frame-seat.json` | C-AP: roll the front corner of the side-window frame and seat the recessed mirrors on C-AO (REVIEW.md Step 76). |
 | `scripts/details_cau.py` | C-AU: roll the upper edges of the rear corner lamps and boot-lid inserts on C-AP (REVIEW.md Step 77). |
-| `Exterior-study.blend` | Round 20 C-AU: the closed exterior study with revised rear lenses. Not a print file. |
+| `scripts/details_lo2.py` | C-LO2: revise the rear lamp colours and lower reflector on C-AU (REVIEW.md Step 78). |
+| `Exterior-study.blend` | Round 20 C-LO2: the closed exterior study with smoked rear lenses. Not a print file. |
 | `views/` | Renders of the earlier rounds, which the REVIEW.md history refers to (`views/r19/`); round 20 goes in `views/r20/`. |
 
 ## Status
 
-**Round 20, C-AU:** a curved dark edge now runs above the red lenses and onto the boot-lid inserts. The upper red band takes up 27.1% of the lamp height, down from 33.3%, against 25.9% in the owner's photograph. [Before and after](views/r20/cau-lamps.png) (REVIEW.md Step 77).
+**Round 20, C-LO2:** the rear lamps have deeper claret bands, a neutral smoked centre instead of a black stripe and a redder lower reflector. The finish changes, not the shape. [Before and after](views/r20/lo2-lamps.png) (REVIEW.md Step 78).
 - **Mirrors:** [C-AP](views/r20/cap-mirrors.png) seated the mirrors inside the curved window trim instead of on blocks below it. The graphite housings have recessed silver panes (Step 76).
 - **Windscreen:** [C-AO](views/r20/cao-wipers.png) replaced the two bars with curved blades, tapered arms and rounded pivot housings (Step 75). The far blade still drops too low towards the pillar.
 - **Front lamps:** [C-AF](views/r20/caf-divider.png) widened the headlamps and narrowed the corner indicators, with the lower trim joint under each sloping divider. The upper tip still misses the notch where the bonnet should meet the lamp.
 - **Nose:** the fog lamps sit on the traced outline, set into a shallow recess in the bumper (0.11 mm from the owner's front photograph, was 1.73); the seam under the bumper follows the lip. Open: the spoiler ends stop short of the wheel arch (a sunk end was tried and reverted), a bulb over each headlamp corner, the headlamps themselves, a lumpy bonnet where the photographs show one smooth panel with two faint swage lines, the fog lens's curled inner end in the silver car's view and a pale flap at the bumper's outer corner (Step 69).
 - **Tail corner:** [C-AA](views/r20/caa-boot.png) smoothed both boot shoulders. The upper shut line is a single thin strip but still stops about 1.4 mm before the deck edge and does not meet the vertical line above the lamp. There is a small mark at the chrome strip's centre seam.
 - **Glasshouse:** one continuous window-chrome loop with the lower rail along the belt, a flush black B-pillar, a thin quarter-light divider and a body-colour C-pillar band on the owner's car. Open: the C-pillar band top, the rear-screen header, the eave and rear-screen rim kinks, a lip at the A-pillar top and the chrome turn at the C-pillar foot (Step 67).
-- **Tail lamps:** [C-AM](views/r20/cam-lamps.png) darkened the upper divider around each corner and the boot-lid inserts, leaving the lower line silver. The [C-AC plate surround](views/r20/cac-lamps.png) and [C-AJ reflector cells](views/r20/caj-lamps.png) are unchanged. The reflector in the smoked tier still looks flat. The inner edge and the narrow painted gap beside it remain open.
+- **Tail lamps:** [C-AU](views/r20/cau-lamps.png) rolled the top edge onto the boot-lid inserts. The upper red band takes up 27.1% of the lamp height against 25.9% in the owner's photograph. C-LO2 keeps that edge, the [C-AM dividers](views/r20/cam-lamps.png) and the [C-AC plate surround](views/r20/cac-lamps.png). The inner edge, narrow painted gap and shape of the reflector highlights remain open.
 - **Cameras:** the owner's rear three-quarter and front photographs fit well only on their near halves, so their far halves are shown, not judged (Steps 68–69).
 - **Design:** round d8Z is the current design (55 curves). C-AA is at da15978, C-D at 140e1b1, C-C at 9d3c8e9, C-B at 1a1438e, C-A at ed0c724, iteration 37 alone at e8aba70.
 - **Open:** the rear window still looks too large to the owner. Its header and lower edge, the roof, the rear lamps and the unfinished boot joint need further work.
