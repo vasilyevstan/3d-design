@@ -323,6 +323,17 @@ model, the candidate and the evidence.
 - **Judge an attitude-dependent part in the world frame.** "Bogie angle" means different things in the body frame (18° front axle low) and
   on the 15° stand (3.0° front axle low on the wing gear, 1.5° front axle high on the body gear). Measure it in the posed scene, and compare
   it with a climb photograph at the same attitude, not with a ground photograph.
+- **Gate the saved display file, not the render.** The 747 C31 repeated A380 N6: only the cover render posed the stand, `--save-blend`
+  saved the table frame, and the owner had to say three times that the gear lay parallel to the body. Before publishing, open the
+  shipped `.blend` in a fresh process and measure in the world frame: stand base on z 0, aircraft pitch, each movable part on its stop
+  (tyre-line angle), no overlaps, every vertex inside the camera frame and the viewport looking through the camera.
+- **Pose pivots from the shipped meshes.** The C31 truck holes sit 0.05 mm (wing) and 0.125 mm (body) below the c31geo pin datum;
+  turning a truck about the datum moved the body stop to 8.68° instead of 7.02°. Fit the hole on the mesh, hang the pin on the bottom
+  of its eye in the world-down direction, then sweep with triangle overlap to the first contact.
+- **Evaluate a non-active scene before reading its matrices.** In background Blender, `matrix_world` of an object that lives only in
+  a non-active scene is stale; a framing check on the 747 Table camera read x −62868..33519. Call `scene.view_layers[0].update()`
+  before `world_to_camera_view` or any matrix read. Two builds of one blend saved different bytes, so check a `.blend` by mesh digest
+  and poses, not by its SHA.
 
 ## Stand
 - Use one leg, white, a large thin base and a slim curved swan-neck. Hold the model by a keyed belly peg in a takeoff-climb pitch. It must not
@@ -507,3 +518,6 @@ model, the candidate and the evidence.
   The tail shipped about two hours after the stop.
 - **Plate metadata is part of the release.** Restoring kit-21's plate records also restored "P1 body (published N6 P1)" on a new
   P1. When a plate is swapped, check its name. Fix it with a one-member rewrite and a byte-flip control.
+- **Fix a reported defect in the deliverable, do not only explain it.** Twice the conductor measured the 747 C31 blend, explained
+  that it was saved in the table pose and offered a fix; the owner had to ask a third time ("what did I tell you last time?"). When
+  the owner reports something visibly wrong in a shipped file, fix the file, check the saved result and publish in the same turn.

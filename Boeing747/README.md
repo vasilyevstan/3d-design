@@ -263,9 +263,11 @@ a 0.55 mm 45° V relief on each leg, and the side braces are simplified; louvres
 
 ## Files and rebuild
 
-The files in this folder are the C31 set: `Boeing747.gcode.3mf` (seven plates), `Boeing747.blend` (the Z9 scene), `stl/` (the
-sealed kit meshes), `data/` (geometry, stand, slice and view JSON) and `views/`; the C29 files are at commit `5cfbe2a`. The C31
-pipeline is in [scripts/](scripts/);
+The files in this folder are the C31 set: `Boeing747.gcode.3mf` (seven plates), `Boeing747.blend`, `stl/` (the sealed kit
+meshes), `data/` (geometry, stand, slice and view JSON) and `views/`; the C29 files are at commit `5cfbe2a`. `Boeing747.blend`
+opens in the scene **Stand**: the aircraft on its 15° stand, each main truck resting on its climb stop (wing trucks 67.6° and body
+trucks 22.0° to the ground), seen through the cover camera. The scene **Table** (scene selector, top right) holds the table pose
+with every truck level. The C31 pipeline is in [scripts/](scripts/);
 run it from `Boeing747/scripts` into fresh folders with `C31_K=1.25`, `C31_BASE_GEO=RUNbase/geometry.json` and `PYTHONPATH=.`.
 
 1. **Geometry:** `build.py` (Blender) into `RUNbase`, then the C30 kit stage into `RUNa`; `c31belly.py` (belly and front gates),
@@ -279,7 +281,9 @@ run it from `Boeing747/scripts` into fresh folders with `C31_K=1.25`, `C31_BASE_
    (FINAL-M), MARK and EVID).
 5. **Kit (Z14):** `c31stand.py` → `c31standg.py` (stand31 and G-STAND), `slice_c31.py` (plates 1, 2, 4 and PJ-S31), `c31r14.py`
    (P2 0.24 / 0.28 crown binding), `c31g4b.py`, `c31kitseam.py` (seam key, G5-WIN), `c31cg.py` (deposited CG and nose share),
-   `c31pack.py` (the packed `Boeing747.gcode.3mf`, J-7 and seeded counts, caps), `c31z9views.py` (views on the stand).
+   `c31pack.py` (the packed `Boeing747.gcode.3mf`, J-7 and seeded counts, caps), `c31z9views.py` (views on the stand;
+   `--save-blend PATH` saves the table-frame scene), then `c31stand_blend.py` (Blender, `-- data/geometry.json OUT.blend` on that
+   blend: the shipped `Boeing747.blend` with its Stand and Table scenes).
 6. **Docs and case:** `c31rf1pair.py` + `c31rf1pair_render.py` (the R-F1 sheets in `views/c31-rf1-*.png`),
    `c31proofsheet_render.py` + `c31proofsheet_label.py` (the proof-sheet figure), the doc gate `c31docs.py`, and `c31case.py`
    (sealed case manifest, route A, pin Ø1.0; every gate runs through it).

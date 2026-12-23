@@ -4,6 +4,30 @@
 
 ## Candidate 31 — 1:160, Ø1.0 wire pins, gravity-set main trucks
 
+**Display blend correction (2026-12-23).** The owner opened `Boeing747.blend` and wrote "the gear is parallel to the body": the
+aircraft sat level with its four main trucks flat, and the stand was drawn tilted under it.
+- Cause: `c31z9views.py --save-blend` saved the scene in the installed (table) frame; only the cover render used the stand pose.
+  The lesson "Save the inspection blend in the display attitude" (A380 N6) had not been applied to the 747.
+- Fix: the post-seal step `scripts/c31stand_blend.py` turns the sealed blend (SHA-256 `4aff5296…56bf`) into the shipped
+  `Boeing747.blend` (SHA-256 `a219e7ea…c6cb`). It opens in the scene "Stand": stand base on z 0, aircraft 15.000° nose up about
+  the stand31 pivot (the c31z9views TAKEOFF). Each main truck hangs on its pin at the bottom of its leg eye (wing: slot) and swings
+  front wheels up to its first leg contact: wing trucks 52.57° to the airframe (67.57° to the ground), body trucks 7.01° (22.01°).
+  The pin axis is the truck's cheek-hole centre measured on the mesh (wing z 1.0147, body z 1.0397), not the c31geo pin datum
+  (1.0647 / 1.1647). The scene "Table" holds the table pose (linked copies of the same meshes, trucks level, no stand) with its own
+  camera framing the whole aircraft. The 3D viewport opens through the scene camera.
+- Digital checks on the saved file (an independent script): the mesh-data digest of all 80 meshes equals the sealed blend's
+  (`e9e11282…e9a1`); tyre-line angles to the ground 67.570° (wing) and 22.008° (body), four tyres each; no triangle overlap of any
+  truck with its leg or any other part at its stop, and none between level and the stop (0.25° scan in the build); each camera
+  frames every vertex (Stand x 0.021–0.972, y 0.028–0.970; Table x 0.017–0.976, y 0.202–0.800); every Table object at identity,
+  its left wing and body trucks at 0.000°. The stops lie inside the sealed SWEEP-B ranges (wing θ_C 50.84–55.27°, body
+  2.38–7.46°).
+- Scope: only object transforms, the Table scene and the viewport changed. The print file `Boeing747.gcode.3mf` keeps SHA-256
+  `1052ee99…86c3`; no mesh, STL, G-code, data file or view was touched. Two builds from the same input differ in their saved bytes
+  (mesh digest and poses identical), so the blend is checked by content. The DOCS-PUB row "PUB blend SHA == sealed C31 blend" now
+  applies to the input of `c31stand_blend.py`; the shipped blend is its output.
+- Physical status: nothing printed; OD1 stays open. Whether the trucks reach these stops by gravity on the stand is test T1/T2 on
+  PJ-T31, NOT PASS.
+
 **Status:** C31 candidate — digital, built on the OD1 = yes assumption (route A, Ø1.0 wire); nothing printed; print PJ-T31 first, then PJ-S31, then the kit.
 C29, the previous design, is at commit [`5cfbe2a`](https://github.com/vasilyevstan/3d-design/tree/5cfbe2a/Boeing747); C30 `1adec4f`
 is the named alternative; C31 is proof-first. This is not a release.
