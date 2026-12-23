@@ -3473,3 +3473,37 @@ projected error falls to 0.13 mm relative to the lamp edges on the common
 span, so the dividers were not bent to compensate for the unit's position.
 The rear window, spoiler and boot corner remain open. This is a closed
 exterior study, not a print or a functioning light simulation.
+
+## Step 79: round 20, C-FXG (grille finish)
+
+[Before and after](views/r20/fxg-grille.png) · [Rebuild script](scripts/details_fxg.py) · [Model revision 8851419](https://github.com/vasilyevstan/3d-design/commit/885141938cfc26bf68be99f8482e4fe9436f8ac4)
+
+The grille looked like a grey panel with lines drawn on it. The backing and
+two uprights are now darker, and a narrow highlight follows the top of each
+existing slat. Both reviewers preferred the new grille at whole-car scale
+in three front views, in both green and grey. The difference is smallest at
+the steepest angle.
+
+An earlier trial also changed the lamps. The reviewers disagreed over its
+two round reflectors: one saw more detail, the other saw separate projectors
+instead of the single rectangular lens in the owner's photographs. This file
+keeps the C-LO2 lamps and indicators.
+
+Rebuilding reproduced the five grille finishes and all 107 meshes at both
+resolutions. Across 14 direct-light images, all 98,104 changed pixels lay
+inside the visible grille footprint including the reconstruction filter.
+In the separate EEVEE comparisons, seven pixels outside that footprint
+differed by one level in side and rear views.
+
+**Rebuild** from the repository root with `OUT` pointing to an existing scratch directory:
+
+```sh
+git show bb56bf3:Antares/Exterior-study.blend > "$OUT/CLO2.blend"
+blender -b "$OUT/CLO2.blend" -t 1 --python-exit-code 1 -P Antares/scripts/details_fxg.py -- "$OUT/CFXG.blend"
+```
+
+**STILL-WRONG:** The grille uprights look heavy, the headlamp reflections
+look crumpled and the bonnet edge above them is uneven. The rear three-quarter
+view still shows the Step 77 differences at the inboard lamp seam (1.95 mm),
+bumper brightwork (1.44 mm) and outer lamp top (1.31 mm). The mirrors, rear
+window, roof and spoiler remain open. No printing or opening parts were assessed.
