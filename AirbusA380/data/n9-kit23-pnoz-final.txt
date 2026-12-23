@@ -1,0 +1,9 @@
+P-NOZ final on packed P1 plate_1.gcode sha256 c4ae8e63d3b9dfe9af2e4ea29d44c255cc757726caedb8a99cfb0b05c3965308
+  ruled tube layers (|z-33.00|<=1.09): 18, z 31.96-34.00
+P-NOZ-W (barrel): PASS - min per-side deposited union across the CAD wall 0.41999 at z 31.96 side +1 X 282.025, window X 281.45-282.24 (exit-0.21), 18 layers x 2 sides (>=0.40)
+  control P-NOZ-W local barrel shrink (deposits X 281.85-282.05 cut to 0.300 per side) -> FAIL (expected FAIL) NEGATIVE CONTROL OK | min 0.00000 at z 31.96 side -1 X 281.855
+P-NOZ-E (exit reach): PASS - aft-most deposited stock in the CAD wall band, worst layer/side X 282.4496 at z 34.00 side -1 (tip stock at X 282.425: 0.719) (>= exit-0.05 = 282.40)
+  control P-NOZ-E stock behind X 282.30 removed -> FAIL (expected FAIL) NEGATIVE CONTROL OK | aft-most X 282.3000 at z 31.96 side -1, tip stock 0.000
+P-NOZ-G (open gap): PASS - open gaps O>0.10: 0; enclosed voids (disclosed): 1
+    enclosed: z 31.96 O0.580 area 0.421 mm2 bounds (281.45, -0.38, 282.03, 0.362), to skin 0.400 bore 9.000 exit 0.420, uncovered above 0.0000 below 0.0017 mm2
+  control P-NOZ-G +Y outer bead deleted at z 31.96 over X 281.60-281.90 -> FAIL (expected FAIL) NEGATIVE CONTROL OK | OPEN: z 31.96 O0.580 area 0.547 mm2 bounds (281.45, -0.38, 282.03, 0.78), to skin 0.000 bore 9.000 exit 0.420, uncovered above 0.0001 below 0.0437 mm2

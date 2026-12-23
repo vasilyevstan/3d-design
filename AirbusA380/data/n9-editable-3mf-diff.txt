@@ -1,0 +1,55 @@
+members only in repo: ['Metadata/plate_1.gcode', 'Metadata/plate_1.gcode.md5']
+members only in staged: []
+byte-identical members: 51 of 56
+changed members: ['3D/3dmodel.model', '3D/Objects/object_1.model', 'Metadata/model_settings.config']
+--- Metadata/model_settings.config (repo)
++++ Metadata/model_settings.config (staged)
+@@ -14,3 +14,3 @@
+     <metadata key="wall_loops" value="3"/>
+-    <metadata face_count="1819388"/>
++    <metadata face_count="1860356"/>
+     <part id="1" subtype="normal_part" uuid="f3433c3c-e42a-4354-8200-d00d7d10a4fb">
+@@ -25,3 +25,3 @@
+       <metadata key="extruder" value="1"/>
+-      <mesh_stat face_count="1587042" edges_fixed="0" degenerate_facets="0" facets_removed="0" facets_reversed="0" backwards_edges="0"/>
++      <mesh_stat face_count="1611956" edges_fixed="0" degenerate_facets="0" facets_removed="0" facets_reversed="0" backwards_edges="0"/>
+     </part>
+@@ -37,3 +37,3 @@
+       <metadata key="extruder" value="2"/>
+-      <mesh_stat face_count="93888" edges_fixed="0" degenerate_facets="0" facets_removed="0" facets_reversed="0" backwards_edges="0"/>
++      <mesh_stat face_count="93508" edges_fixed="0" degenerate_facets="0" facets_removed="0" facets_reversed="0" backwards_edges="0"/>
+     </part>
+@@ -49,3 +49,3 @@
+       <metadata key="extruder" value="3"/>
+-      <mesh_stat face_count="118556" edges_fixed="0" degenerate_facets="0" facets_removed="0" facets_reversed="0" backwards_edges="0"/>
++      <mesh_stat face_count="133754" edges_fixed="0" degenerate_facets="0" facets_removed="0" facets_reversed="0" backwards_edges="0"/>
+     </part>
+@@ -61,3 +61,3 @@
+       <metadata key="extruder" value="4"/>
+-      <mesh_stat face_count="19902" edges_fixed="0" degenerate_facets="0" facets_removed="0" facets_reversed="0" backwards_edges="0"/>
++      <mesh_stat face_count="21138" edges_fixed="0" degenerate_facets="0" facets_removed="0" facets_reversed="0" backwards_edges="0"/>
+     </part>
+@@ -96,2 +96,14 @@
+       <metadata key="source_offset_z" value="17.413000106811523"/>
++      <metadata key="extruder" value="1"/>
++      <mesh_stat face_count="12" edges_fixed="0" degenerate_facets="0" facets_removed="0" facets_reversed="0" backwards_edges="0"/>
++    </part>
++    <part id="99" subtype="support_blocker" uuid="5d1b8a0e-8e1f-4c55-9a3e-2b7f0a380c99">
++      <metadata key="name" value="P1-Blocker-APU"/>
++      <metadata key="matrix" value="1 0 0 598.106271 0 1 0 598.106271 0 0 1 98.85 0 0 0 1"/>
++      <metadata key="source_file" value="P1-Blocker-APU.stl"/>
++      <metadata key="source_object_id" value="99"/>
++      <metadata key="source_volume_id" value="0"/>
++      <metadata key="source_offset_x" value="199.368757"/>
++      <metadata key="source_offset_y" value="199.368757"/>
++      <metadata key="source_offset_z" value="32.95"/>
+       <metadata key="extruder" value="1"/>
+--- 3D/3dmodel.model (repo)
++++ 3D/3dmodel.model (staged)
+@@ -29,2 +29,3 @@
+     <component p:path="/3D/Objects/object_1.model" objectid="7" p:UUID="00010006-b206-40ff-9872-83e8017abed1" transform="1 0 0 0 1 0 0 0 1 14.3938666 14.3938666 17.4130001"/>
++    <component p:path="/3D/Objects/object_1.model" objectid="99" p:UUID="00010063-b206-40ff-9872-83e8017abed1" transform="1 0 0 0 1 0 0 0 1 199.368757 199.368757 32.95"/>
+    </components>
+object/part names repo  : ['Fuselage', 'P1-Fuselage-1_1', 'P1-Fuselage-2_1', 'P1-Fuselage-3_1', 'P1-Fuselage-4_1', 'P1-Blocker-BR_1', 'P1-Blocker-BL_1', 'P1-Blocker-N_1', 'Forward-spar', 'P2-Forward-spar-3_1', 'Aft-spar', 'P2-Aft-spar-3_1', 'Tail-spar', 'P2-Tail-spar-3_1', 'Wing-L', 'P2-Wing-L-3_1', 'Stabilizer-L', 'P2-Stabilizer-L-3_1', 'Wing-R', 'P2-Wing-R-3_1', 'Stabilizer-R', 'P2-Stabilizer-R-3_1', 'GP7270-InL', 'P3-GP7270-InL-1_1', 'P3-GP7270-InL-2_1', 'P3-GP7270-InL-3_1', 'GP7270-OutL', 'P3-GP7270-OutL-1_1', 'P3-GP7270-OutL-2_1', 'P3-GP7270-OutL-3_1', 'GP7270-InR', 'P3-GP7270-InR-1_1', 'P3-GP7270-InR-2_1', 'P3-GP7270-InR-3_1', 'GP7270-OutR', 'P3-GP7270-OutR-1_1', 'P3-GP7270-OutR-2_1', 'P3-GP7270-OutR-3_1', 'Stand', 'P6-Stand-1_1', 'N-doors', 'P6-N-doors-1_1']
+object/part names staged: ['Fuselage', 'P1-Fuselage-1_1', 'P1-Fuselage-2_1', 'P1-Fuselage-3_1', 'P1-Fuselage-4_1', 'P1-Blocker-BR_1', 'P1-Blocker-BL_1', 'P1-Blocker-N_1', 'P1-Blocker-APU', 'Forward-spar', 'P2-Forward-spar-3_1', 'Aft-spar', 'P2-Aft-spar-3_1', 'Tail-spar', 'P2-Tail-spar-3_1', 'Wing-L', 'P2-Wing-L-3_1', 'Stabilizer-L', 'P2-Stabilizer-L-3_1', 'Wing-R', 'P2-Wing-R-3_1', 'Stabilizer-R', 'P2-Stabilizer-R-3_1', 'GP7270-InL', 'P3-GP7270-InL-1_1', 'P3-GP7270-InL-2_1', 'P3-GP7270-InL-3_1', 'GP7270-OutL', 'P3-GP7270-OutL-1_1', 'P3-GP7270-OutL-2_1', 'P3-GP7270-OutL-3_1', 'GP7270-InR', 'P3-GP7270-InR-1_1', 'P3-GP7270-InR-2_1', 'P3-GP7270-InR-3_1', 'GP7270-OutR', 'P3-GP7270-OutR-1_1', 'P3-GP7270-OutR-2_1', 'P3-GP7270-OutR-3_1', 'Stand', 'P6-Stand-1_1', 'N-doors', 'P6-N-doors-1_1']
+object_1 ids staged: ['1', '2', '3', '4', '5', '6', '7', '99']

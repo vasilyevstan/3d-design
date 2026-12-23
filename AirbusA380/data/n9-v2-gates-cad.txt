@@ -1,0 +1,17 @@
+N9 CAD gates on v2
+Z0 pre-check t1r2d vs N6 X 268.50-270.50: PASS - max radial |d| -0.0000 at X 270.50 theta 275.6 (<=0.005)
+K1 cone is N6 X 269.50-279.00: PASS - max radial |d| -0.0000 at X 269.55 theta 2.8 (<=0.02)
+  control K1 N6 side +0.03 radial bump at X 272 -> FAIL (expected FAIL) NEGATIVE CONTROL OK | max radial |d| -0.0294 at X 271.15 theta 90.0 (<=0.02)
+K2 dome r_N9 (white+alloy): PASS - white+alloy max |r - r_N9| -0.0002 at X 281.375 theta 90.0 (<=0.02)
+  control K2 same dome built with r_end 1.33 -> FAIL (expected FAIL) NEGATIVE CONTROL OK | white+alloy max |r - r_N9| 0.0294 at X 281.375 theta 357.2 (<=0.02)
+K3 no creases (F1+F3 skin X 268.50-281.40): PASS - regions: X269.5 plane 0, X279 seam 0, dome X279.05-281.35 0, other 0; outer-skin edges 167626, max dihedral 3.52 deg at X 279.366 Y -0.276 Z 29.633; >5 deg: 0, >6 deg: 0 (<=5 deg, 0 edges)
+  control K3 R1-F1 dome (sigma 0) -> FAIL (expected FAIL) NEGATIVE CONTROL OK | regions: X269.5 plane 0, X279 seam 6, dome X279.05-281.35 103, other 0; outer-skin edges 136212, max dihedral 7.54 deg at X 278.998 Y -0.553 Z 36.016; >5 deg: 109, >6 deg: 11 (<=5 deg, 0 edges)
+  info K3 measure on N6 itself: regions: X269.5 plane 0, X279 seam 0, dome X279.05-281.35 0, other 0; outer-skin edges 131653, max dihedral 2.86 deg at X 281.289 Y 0.277 Z 35.806; >5 deg: 0, >6 deg: 0 (<=5 deg, 0 edges)
+  info K4 measure on N6 itself: exposed |nz|>0.98 area off r1.30 cyl outside bore 0.1300 mm2 (114 faces, e.g. X 280.817 Z 35.948) (=0.00)
+K4 no shelf: PASS - exposed |nz|>0.98 area off r1.30 cyl outside bore 0.0000 mm2 (0 faces) (=0.00)
+  control K4 t1r2d -> FAIL (expected FAIL) NEGATIVE CONTROL OK | exposed |nz|>0.98 area off r1.30 cyl outside bore 2.4711 mm2 (1146 faces, e.g. X 280.819 Z 29.985) (=0.00)
+G-ZONE: PASS - max vertex Hausdorff 0.00000 (Fuselage-3 231.90<=X<269.50 vs t1r2d) (<=0.005)
+  control G-ZONE bump 0.02 X 100 -> FAIL (expected FAIL) NEGATIVE CONTROL OK | max vertex Hausdorff 0.01994 (Fuselage-1 X<231.90 vs N6) (<=0.005)
+  control G-ZONE bump 0.02 X 268.5 -> FAIL (expected FAIL) NEGATIVE CONTROL OK | max vertex Hausdorff 0.01988 (Fuselage-1 231.90<=X<269.50 vs t1r2d) (<=0.005)
+  control G-ZONE bump 0.02 X 275 -> PASS (expected PASS) NEGATIVE CONTROL OK | max vertex Hausdorff 0.00000 (Fuselage-3 231.90<=X<269.50 vs t1r2d) (<=0.005)
+CAD GATES ALL PASS

@@ -291,6 +291,22 @@ model, the candidate and the evidence.
   0.22 window. The kit-19 control points lay 0.09–0.67 mm outside the ruled domain. Both passed for the wrong reason.
 - **Gate on the deposit, not the CAD.** Deposited stock sat 0.04–0.15 mm off CAD at braces, seats and lips. Every fit and overhang
   that decided N7 was measured on the shipped G-code.
+- **Check that some geometry can pass a gate before binding it.** N8 bound "no new isolated starts" on a tube sticking out sideways
+  with support blocked and no chin. That tube's bottom layer is an island over air at any protrusion, so N8 had to stop. If no
+  geometry in the allowed space passes, rule a bounded, disclosed exemption with a control instead.
+- **FDM walls end in rounded bead caps: exclude them by rule, never by a silent crop.**
+  - P-NOZ read 0.30 mm on every rung, while the barrel was ≥ 0.42. The 0.30 was the chord through a bead's round end at the exit.
+  - Later the gap gate read Ø 0.109 corners where the caps meet the exit face.
+  - Gate the barrel up to the exit minus one bead radius.
+  - Gate the exit band at the corner size of the widest bead (Ø ≤ 0.12 for 0.70 beads), with a missing-bead control.
+  - A builder's script that clipped the last 0.05 mm gave a false pass.
+- **An enclosed void is not an open gap.** A one-layer void (Ø 0.61) sealed above and below failed a ring-gap gate. Define
+  enclosed: distance to every surface, coverage above and below, and a single layer. Then disclose it.
+- **Bambu Studio 02.09 is not byte-deterministic.** Re-slicing an identical P1 changed 88 % of the G-code lines and moved the time
+  by 8 s. Coverage or area diffs between slices therefore measure noise. Gate fits on the nearest stock per direction, use the
+  seated-gap metric (host entry minus male exit), and check only stock the candidate adds.
+- **The owner's caps bind, not a ruler's estimate.** A P1 sub-cap of +5.50 g / +14 changes blocked the correct shape by 0.15 g and
+  2 changes. Bind the owner's kit caps (36 h, 450 g, 4 slots) plus a frozen count that stops further growth.
 
 ## Rendering
 - Blender Workbench shadows paint streaks that look like surface defects. Render with `show_shadows=False` and prove the cause with a probe
@@ -482,3 +498,12 @@ model, the candidate and the evidence.
   diagnostic sweep (0.22 / 0.23 / 0.24) found 0.23 passing both. Ask for the sweep after the first two-sided miss.
 - **Count the cost of gate churn.** N7 spent about ten hours across six amendments (A9–A14) on one 2 mm seat region. After the
   second rejection of the same region, the lead should rule the smallest visible fix and a single deposited gate, not a new method.
+- **A stop rule does not close the owner's request.** N8 stopped under its own rule, and N7 stayed live, but the owner's tail
+  complaint was still open. The conductor opened N9 straight away as a targeted pass on the measured failures:
+  - forensics on the failing deposits first;
+  - then one ruling with ordered fallbacks;
+  - then validators and publish staging in parallel on the same frozen bytes.
+
+  The tail shipped about two hours after the stop.
+- **Plate metadata is part of the release.** Restoring kit-21's plate records also restored "P1 body (published N6 P1)" on a new
+  P1. When a plate is swapped, check its name. Fix it with a one-member rewrite and a byte-flip control.

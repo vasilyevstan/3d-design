@@ -1,0 +1,17 @@
+GATE K-BYTES/B0 kit-23: P2-P7 byte-equal to kit-21 plates 2-7, P1 byte-equal to N9 V1b P1 slice: PASS
+  P1 sha256 c4ae8e63d3b9dfe9af2e4ea29d44c255cc757726caedb8a99cfb0b05c3965308
+  P2 sha256 eb4d13c3d9524e73094ad9e0bb91f866b3216d8f6201b2a166e773c8abdae435
+  P3 sha256 106e8fd7e89ba0dcfee924453f582db31765e21dc8f4af40402f06f2a36c807f
+  P4 sha256 f0eaf62ebf76a73f36fa2a84b58e741538bd7fc5f5fe4291c2dd0d9d23f2f983
+  P5 sha256 c8bb753ccf15809cd00f7fff78df32c9edfc16c363659161eb9498be6cae3a4a
+  P6 sha256 50516a364845de32815d035f579fe501f403530ea4c3b2b778ad8bd06027626a
+  P7 sha256 5095ee854cbd2789071e03b63e493f31f55732851c44452932f915e3069f3035
+NEGATIVE CONTROL OK K-BYTES: one byte flipped in each plate -> FAIL on [1, 2, 3, 4, 5, 6, 7]
+  P1 16h 55m 38s 236.38 g
+  P2 3h 44m 38s 43.76 g
+  P3 6h 5m 53s 83.95 g
+  P4 2h 10m 16s 26.28 g
+  P5 44m 24s 3.23 g
+  P6 1h 39m 39s 28.98 g
+  P7 12m 9s 0.37 g
+kit-23 total 31h 32m 37s 422.95 g (caps 36 h / 450 g / 4 slots)

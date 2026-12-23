@@ -8,6 +8,90 @@ Four independent reviewers judge each candidate on the same artifacts:
 
 A builder implements each binding correction with a gate and a negative control. The process is described in [aircraft-experts/PROCESS.md](../aircraft-experts/PROCESS.md). Newest candidate first.
 
+## Release candidate N9 / kit-23c: tail cone and APU nozzle (P1 only)
+
+Owner's request: "I think the end of a plane lacks detail too". The tail cone in N6 and N7 ended in a flat white plug with a dot.
+
+**Verdict: ACCEPTED for publish (lead final ruling N9-final2, 2026-12-23).**
+- Tail critic (shape): **ACCEPT V1b.** 0 of 4 cues (notch or shelf, rings or creases, alloy outside the tip, wedge under the nozzle) at the owner camera, r07, r05, r02, r01 and the rear-3/4 and under macros, AMS and grey. The colour step at X 281.00 is 0.0001 mm. It reads more like the photos than the 0.60 mm nozzle (R1-F1): 1.05 proud, inside the real 0.80–1.20.
+- Challenger: **ACCEPT kit-23b** (`75e00185…`) on independent runs of every final gate, after one REJECT (below).
+- Print file: `AirbusA380.gcode.3mf` SHA-256 `5842bf226f8984a9bc812bf2fa8819b432d35dcf6767da78a359673857c15454` (kit-23c). P1 G-code is `c4ae8e63…`.
+  - Kit-23c is kit-23b with only the P1 plate name corrected; the earlier name read "published N6 P1". Only one line of `model_settings.config` differs, and a one-byte flip in plate 2 is caught (NEGATIVE CONTROL OK).
+  - P2–P7 G-code, md5, JSON, thumbnails and plate records are byte-equal to N7 kit-21.
+- **Named alternative:** V2, the same tip with a 0.80 mm nozzle, already sliced. Under the corrected rule its nozzle gates pass (wall 0.500, reach 282.20, exit gap Ø 0.109); its kit and fit gates were not re-run. N7 (commit `7edf4d4`, kit-21 `eee1ed38…`) remains in history.
+
+**What changed (P1 only):**
+- **Zone at X 269.50:** the earlier tail work (t1r2d: stabilizer root fairing, strake, rub plate, fin and rudder hinge groove) forward of it. t1r2d equals N6 there within 0.0000.
+- **Cone:** N6 aft of the zone boundary, to its native ring at X 278.9985.
+- **Dome:** one quadratic per meridian onto the nozzle (r 1.30 at X 281.40), smoothed around the circumference (σ 3 meridians), with rings every 0.05.
+- **APU nozzle:** OD 2.60 / ID 1.60, X 281.40–282.45 (1.05 proud). The blind bore floor is at X 280.20. All material at X ≥ 281.00 is alloy, giving a 0.40 collar plus the tube.
+- **Side port:** Ø 0.85.
+- **Support blocker:** `P1-Blocker-APU` keeps tree support off the nozzle.
+
+**Candidates:**
+- **N8 R1 / R1-F1: STOP (N8 §5).** Four gates failed:
+  - K3: 29 edges at an X 266.50 step where K1 and G-ZONE contradicted each other, plus 103 at the dome end from noisy N6 slopes.
+  - P-NOZ: alloy dropped in the middle layers at 0.60.
+  - P-ISO: the tube's bottom-lip island.
+  - L2: 0.52 mm², later shown to be an endpoint-filter artefact.
+
+  The tail critic still passed R1-F1 on likeness and asked for a protruding nozzle.
+- **N9 V1b → V4: HOLD.**
+  - CAD gates all passed.
+  - P-NOZ failed on every rung at 0.297–0.316. The challenger's forensics show this is the rounded bead end at the exit face, while the barrel is ≥ 0.420.
+  - The ring gap is a sealed one-layer void at Z 31.96.
+  - P-COST was +5.65 g / +16 against the lead's estimate of +5.50 / +14.
+  - Re-slicing identical P1 bytes changes 88 % of the G-code lines (Bambu is not deterministic).
+- **N9 final (kit-23): challenger REJECT.**
+  - P-NOZ-G: four exit-face gaps of Ø 0.108–0.109 against 0.100, which the builder's window had clipped.
+  - P-NOZ-E: it false-passed on detached flecks.
+  - L2′(c′): its NLG control could not be run.
+  - Six plate names were renamed.
+  - V2 shows the same exit gaps.
+- **N9 final2 (kit-23b → kit-23c): PASS.**
+  - The lead ruled the exit gaps to be bead-cap corners of a 0.66 bead (geometry Ø 0.113, about 0.8 px at 1:250). The new limit is Ø ≤ 0.12 within 0.35 of the exit, with a missing-bead control; 0.10 holds elsewhere.
+  - The challenger's same-component E rule and the seated-gap L2′(c′) metric with its BR control were bound.
+  - The P2–P7 plate records were restored.
+
+**Gates on the final bytes.** Every negative control fails on its own predicate.
+
+CAD (V1b):
+- Z0 −0.0000.
+- K1 −0.0000 (≤ 0.02).
+- K2 −0.0002 (≤ 0.02).
+- K3: 0 edges over 5°, max 3.52°.
+- K4: 0.0000 mm².
+- G-ZONE: 0.00000.
+
+Deposited (P1 `c4ae8e63`):
+- P-COL″: 0 alloy segments forward of X 280.90; the forward-most is at 281.067.
+- P-BORE: 0 layers.
+- P-SUP: −1.24 mm² against N6, and 0 contacts at the nozzle.
+- P-ISO′: 0 new.
+- P-PORT: span 0.60 (≥ 0.59).
+- P-NOZ-W: 0.419989 (≥ 0.40). Control: 0.300005.
+- P-NOZ-E: 36/36, min 282.4496 (≥ 282.40). Controls: detached tip, fleck fixture and empty side.
+- P-NOZ-G:
+  - exit band max 0.1092 (≤ 0.12);
+  - barrel max 0.0913 (≤ 0.10);
+  - one enclosed void (Ø 0.6078, enclosure rules i–iv).
+
+  Controls: a cut outer bead gives Ø 0.2000 with W and E still passing; opening the void to the skin fails.
+- L2′(a)(b) pass. L2′(c′): 0 candidate-only lateral rays. Controls:
+  - BR +X fails by 0.030;
+  - the BR −X metric check fails by 0.117.
+
+Kit:
+- K-BYTES/B0: P2–P7 G-code and all plate records equal kit-21. Controls: kit-23's renamed plates and a one-byte flip on each plate.
+- P-COST: 31:32:37 / 422.95 g / 4 slots, P1 295 changes. Controls: 296 changes and 450.01 g.
+
+**Disclosed:** plan taper (N6 kept, 0.35–0.54 per side fuller than AC p.35), lower-lip overhang, metal tip from X 281.00, 0.50 rim, dome-end smoothing, exit rim (rounded bead caps), sealed internal void, P1 cost +0:26:36 / +5.65 g / +16, slicer drift, P1 plate name, and no physical print. See the README's Disclosures, item 1.
+
+**Process notes:**
+- Two consecutive STOP/HOLD rulings came from gates that could not be satisfied by any geometry: the P-ISO island under a protruding tube with blocked support, and a ring gap read at the bead caps.
+- Each was resolved only by forensics on the deposited stock.
+- See `aircraft-experts/LESSONS.md`.
+
 ## Release candidate N7 / kit-21: 5° landing stand with a plug-in stand gear set (P4, P6)
 
 Owner's requests: "that is not correct alignment of the gear for landing or takeoff and gear lacks detail" and "I think the end of a plane lacks detail too". N6 stood at 15° nose-up (lift-off) on glued take-off bogie sets.

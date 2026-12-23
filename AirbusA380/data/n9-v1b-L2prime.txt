@@ -1,0 +1,35 @@
+L2' N7 P1 db98090076dfd7a7 vs candidate P1 c4ae8e63d3b9dfe9
+  (a) NLG dir (-1, 0)  wall min N7 0.73360 cand 0.74032 delta +0.00672 (<=0.020) | rays N7 375 cand 375 one-sided 0 ok
+  (a) NLG dir (0, -1)  wall min N7 1.03621 cand 1.03992 delta +0.00371 (<=0.020) | rays N7 375 cand 375 one-sided 0 ok
+  (a) NLG dir (0, 1)   wall min N7 1.19283 cand 1.19997 delta +0.00715 (<=0.020) | rays N7 375 cand 375 one-sided 0 ok
+  (a) NLG dir (1, 0)   wall min N7 0.81124 cand 0.81124 delta +0.00000 (<=0.020) | rays N7 375 cand 375 one-sided 0 ok
+  (b) NLG first_stop N7 -0.02983 cand -0.02983 delta +0.00000 (<=0.005)
+  (b) NLG stop_0p020_mm2 N7 -0.02983 cand -0.02983 delta +0.00000 (<=0.005)
+  (c) NLG differing host coverage 5, wall one-sided 0, missing N7/cand 0/0
+  info NLG all-ray max |delta| 0.01381 (beyond 0.020: 0)
+  (a) BR  dir (-1, 0)  wall min N7 0.83128 cand 0.83364 delta +0.00236 (<=0.020) | rays N7 363 cand 363 one-sided 0 ok
+  (a) BR  dir (0, -1)  wall min N7 1.13222 cand 1.13222 delta +0.00000 (<=0.020) | rays N7 375 cand 375 one-sided 0 ok
+  (a) BR  dir (0, 1)   wall min N7 1.15368 cand 1.15368 delta +0.00000 (<=0.020) | rays N7 300 cand 300 one-sided 0 ok
+  (a) BR  dir (1, 0)   wall min N7 0.79080 cand 0.78871 delta -0.00209 (<=0.020) | rays N7 362 cand 362 one-sided 0 ok
+  (b) BR  first_stop N7 -0.10419 cand -0.10419 delta +0.00000 (<=0.005)
+  (b) BR  stop_0p020_mm2 N7 -0.08498 cand -0.08498 delta +0.00000 (<=0.005)
+  (c) BR  differing host coverage 6, wall one-sided 0, missing N7/cand 100/100
+  info BR  all-ray max |delta| 0.02128 (beyond 0.020: 3)
+  (a) BL  dir (-1, 0)  wall min N7 0.84029 cand 0.83614 delta -0.00415 (<=0.020) | rays N7 363 cand 363 one-sided 0 ok
+  (a) BL  dir (0, -1)  wall min N7 1.15545 cand 1.15545 delta +0.00000 (<=0.020) | rays N7 300 cand 300 one-sided 0 ok
+  (a) BL  dir (0, 1)   wall min N7 1.14099 cand 1.12909 delta -0.01190 (<=0.020) | rays N7 375 cand 375 one-sided 0 ok
+  (a) BL  dir (1, 0)   wall min N7 0.78977 cand 0.78977 delta +0.00000 (<=0.020) | rays N7 362 cand 362 one-sided 0 ok
+  (b) BL  first_stop N7 -0.10443 cand -0.10443 delta +0.00000 (<=0.005)
+  (b) BL  stop_0p020_mm2 N7 -0.08239 cand -0.08239 delta +0.00000 (<=0.005)
+  (c) BL  differing host coverage 0, wall one-sided 0, missing N7/cand 100/100
+  info BL  all-ray max |delta| 0.01411 (beyond 0.020: 0)
+  (a) peg dir (-0.966, 0.0, -0.259) wall min N7 4.49400 cand 4.49400 delta +0.00000 (<=0.020) | rays 189/189 one-sided 0
+  (a) peg dir (0.0, -1.0, 0.0) wall min N7 2.19591 cand 2.19591 delta +0.00000 (<=0.020) | rays 284/284 one-sided 0
+  (a) peg dir (0.0, 1.0, 0.0) wall min N7 2.18542 cand 2.18542 delta +0.00000 (<=0.020) | rays 284/284 one-sided 0
+  (a) peg dir (0.683, -0.707, 0.183) wall min N7 1.35051 cand 1.35671 delta +0.00620 (<=0.020) | rays 75/75 one-sided 0
+  (a) peg dir (0.966, 0.0, 0.259) wall min N7 4.47474 cand 4.48787 delta +0.01313 (<=0.020) | rays 225/225 one-sided 0
+  info peg land_offset_head_z max |delta| 0.00168 paired 1080 one-sided 0
+  info peg roof_offset_head_z max |delta| 0.00000 paired 405 one-sided 0
+  info peg all-ray wall max |delta| 0.01738 (beyond 0.020: 0)
+L2': FAIL - (a) per-direction wall minimum pass, (b) shoulder first stop/onset pass, (c) witness coverage FAIL
+  control L2' N7 NLG +X face encroached 0.050 over the whole engaged band (25 layers): +X wall min N7 0.81124 mutant 0.76124 delta -0.05000 -> FAIL (expected FAIL) NEGATIVE CONTROL OK

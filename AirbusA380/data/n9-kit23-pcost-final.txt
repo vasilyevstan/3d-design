@@ -1,0 +1,11 @@
+kit-22 vs kit-21 plates 2-7 plate_N.gcode byte-equal: [2, 3, 4, 5, 6, 7] -> kit-23 (kit-21 + V1b P1) == kit-22 with P1 swapped: YES
+  P1 16h 55m 38s 236.38 g, 295 colour changes
+  P2 3h 44m 38s 43.76 g, 0 colour changes
+  P3 6h 5m 53s 83.95 g, 168 colour changes
+  P4 2h 10m 16s 26.28 g, 53 colour changes
+  P5 44m 24s 3.23 g, 0 colour changes
+  P6 1h 39m 39s 28.98 g, 0 colour changes
+  P7 12m 9s 0.37 g, 0 colour changes
+P-COST: PASS - kit-23 31h 32m 37s / 422.95 g / 4 slots, P1 295 colour changes (caps 36:00:00 / 450.00 g / 4 slots, P1 <= 295); margins 4h 27m, 27.05 g
+  control P-COST P1 fixture 296 colour changes -> FAIL (expected FAIL) NEGATIVE CONTROL OK | kit-23 31h 32m 37s / 422.95 g / 4 slots, P1 296 colour changes (caps 36:00:00 / 450.00 g / 4 slots, P1 <= 295)
+  control P-COST kit +grams fixture (P1 +27.06 g -> kit 450.01 g) -> FAIL (expected FAIL) NEGATIVE CONTROL OK | kit-23 31h 32m 37s / 450.01 g / 4 slots, P1 295 colour changes (caps 36:00:00 / 450.00 g / 4 slots, P1 <= 295)

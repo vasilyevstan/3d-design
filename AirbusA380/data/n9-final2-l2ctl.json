@@ -1,0 +1,130 @@
+{
+ "lines": [
+  "NEGATIVE CONTROL OK L2'(c') BR +X binding control: layer z 8.560165, capsule 0.420x0.070 at (np.float64(148.949589), np.float64(10.785143)) on packed N7; 3 truly unpaired rays (N7 baseline empty: True), min seated gap 0.034437 < limit 0.064437 (N7_ref 0.084437 - 0.020) -> FAIL by 0.030000; paired minima drift 0.0; host-axis reading 0.739589 vs axis limit 0.770799 (axis metric fails)",
+  "NEGATIVE CONTROL OK L2'(c') BR -X metric check: layer z 8.560165, capsule 0.420x0.070 at (np.float64(146.975847), np.float64(11.299428)) on packed N7; 3 truly unpaired rays (N7 baseline empty: True), min seated gap -0.043525 < limit 0.073759 (N7_ref 0.093759 - 0.020) -> FAIL by 0.117284; paired minima drift 0.0; host-axis reading 0.814153 vs axis limit 0.811283 (axis metric passes)"
+ ],
+ "res": {
+  "BR +X binding control": {
+   "z": 8.56016534,
+   "unpaired": [
+    {
+     "layer": 15,
+     "origin": [
+      148.0,
+      10.65657141494751,
+      8.56016534
+     ],
+     "dir": [
+      1,
+      0
+     ],
+     "n7": null,
+     "male": 0.7051523095383938,
+     "candidate": 0.7616006390000507,
+     "gap": 0.0564483294616569,
+     "difference": -0.027988736444509277
+    },
+    {
+     "layer": 15,
+     "origin": [
+      148.0,
+      10.785142829895019,
+      8.56016534
+     ],
+     "dir": [
+      1,
+      0
+     ],
+     "n7": null,
+     "male": 0.7051523095383938,
+     "candidate": 0.7395889999999952,
+     "gap": 0.03443669046160136,
+     "difference": -0.050000375444564815
+    },
+    {
+     "layer": 15,
+     "origin": [
+      148.0,
+      10.913714244842529,
+      8.56016534
+     ],
+     "dir": [
+      1,
+      0
+     ],
+     "n7": null,
+     "male": 0.7051523095383938,
+     "candidate": 0.7616004642497103,
+     "gap": 0.05644815471131648,
+     "difference": -0.027988911194849697
+    }
+   ],
+   "limit": 0.06443706590616617,
+   "gap": 0.03443669046160136,
+   "axis": 0.7395889999999952,
+   "axislim": 0.7707986558574862,
+   "drift": 0.0
+  },
+  "BR -X metric check": {
+   "z": 8.56016534,
+   "unpaired": [
+    {
+     "layer": 15,
+     "origin": [
+      148.0,
+      11.42799990463257,
+      8.56016534
+     ],
+     "dir": [
+      -1,
+      0
+     ],
+     "n7": null,
+     "male": 0.5443458230641197,
+     "candidate": 0.8361648031537925,
+     "gap": 0.2918189800896728,
+     "difference": 0.19806028623408467
+    },
+    {
+     "layer": 15,
+     "origin": [
+      148.0,
+      11.29942848968506,
+      8.56016534
+     ],
+     "dir": [
+      -1,
+      0
+     ],
+     "n7": null,
+     "male": 0.7432637608139694,
+     "candidate": 0.8141530000000046,
+     "gap": 0.07088923918603518,
+     "difference": -0.022869454669552924
+    },
+    {
+     "layer": 15,
+     "origin": [
+      148.0,
+      11.17085707473755,
+      8.56016534
+     ],
+     "dir": [
+      -1,
+      0
+     ],
+     "n7": null,
+     "male": 0.8796897454820097,
+     "candidate": 0.8361643000959873,
+     "gap": -0.04352544538602243,
+     "difference": -0.13728413924161054
+    }
+   ],
+   "limit": 0.0737586938555881,
+   "gap": -0.04352544538602243,
+   "axis": 0.8141530000000046,
+   "axislim": 0.811282809415427,
+   "drift": 0.0
+  }
+ }
+}

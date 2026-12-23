@@ -2,14 +2,27 @@
 
 ![The A380 in its four print colours on the white stand, 5 degrees nose-up on the stand gear set](views/stand-ams.png)
 
-**N7 status: on the stand, the gear now sits as on a real A380 in the landing attitude.** The stand holds the aircraft **5° nose-up** on a level base, and a new **stand gear set** (plate P4) goes into the five belly sockets:
+**N9 status: the end of the plane is detailed.** N6 ended in a flat white plug. The tail cone now ends as on the real A380:
+- **APU exhaust:** a metal (alloy) nozzle, OD 2.60 / ID 1.60 mm and 1.05 mm proud of the cone, with a 2.25 mm deep blind bore and a 0.40 mm metal collar on the tip of the cone.
+- **Tail cone:** the N6 cone runs into a smooth rounded end on the nozzle (one curve per meridian, no ripples, no chin).
+- **Also kept from the tail work:** the stabilizer root fairing, strake and rub plate, the rudder hinge line and the APU side port (Ø 0.85 mm).
+
+Only the body (plate P1) changed. Plates P2–P7 are the N7 plates, byte for byte.
+
+![Tail from the owner's camera: N6 with its flat plug and N9 with the APU nozzle, AMS colours and grey](views/n9/board_owner.png)
+
+| Rear three-quarter: N6 and N9 | From below: N6 and N9 |
+| --- | --- |
+| ![Tail tip from the rear three-quarter, before and after](views/n9/board_macro_rear34.png) | ![Tail tip from below, before and after](views/n9/board_macro_under.png) |
+
+Photo comparisons at matched cameras: [r07](views/n9/board_r07.png) · [r05](views/n9/board_r05.png) · [r02](views/n9/board_r02.png) · [r01](views/n9/board_r01.png).
+
+**Gear and stand (N7, unchanged): on the stand, the gear sits as on a real A380 in the landing attitude.** The stand holds the aircraft **5° nose-up** on a level base, and a new **stand gear set** (plate P4) goes into the five belly sockets:
 - **Five one-piece units:** nose gear, two wing gears and two body gears. Each prints in three colours as one body: leg, piston, torque links, braces, door, bogie and wheels.
 - **Bogie angles:** the wing bogies sit at +14° and the body bogies at +5° to the ground, front wheels higher, with the oleos extended.
 - **More gear detail:** drag braces and side stays, torque links, bogie trim actuators, alloy pistons and wheel hubs, and the nose-gear steering collar and lamp.
 
 On the table the model uses the **N6 table set** (the level bogies on the N6 legs), unchanged. Both sets fit the same sockets: **choose one set and glue it once**, or hold it with removable putty if you want to swap later (putty is not gated).
-
-**Not in N7: the tail.** The rear fuselage, APU and tail cone are the N6 body, byte for byte. The tail detail you asked for (APU nozzle, tail-cone taper, cooling ports and the stabilizer fairing) failed its gates and moves to the next candidate, N8.
 
 ![Main gear from the owner's camera: N6 at 15 degrees on the left, N7 at 5 degrees on the right](views/n7/owner-cam-ams.png)
 
@@ -21,7 +34,7 @@ Grey versions: [owner camera](views/n7/owner-cam-grey.png) · [body gear](views/
 
 **Why 5° and not 15°.** N6 stood at 15°, the lift-off attitude: the gear hung behind the aircraft and its bogies looked wrong from the side. A real A380 is about 5° nose-up in the landing flare, with the gear extended under the aircraft, and that is the pose the photo datum for N7 was calibrated on. The blend opens on the scene **Stand (take-off)**, which now shows this 5° pose; the scene **Table (level set)** shows the table stance.
 
-What N5 delivered, still true in N7:
+What N5 delivered, still true in N9:
 - The model is now **1:250**: 290.9 mm long, 319.0 mm span. It was 200 mm in N4.
 - The **body prints as one piece**, diagonally on the P2S bed.
 - **All five gear legs are glued down** in the take-off/landing state, and the main-gear bays are closed as on the real aircraft.
@@ -33,7 +46,6 @@ What N5 delivered, still true in N7:
 **Not delivered:**
 - The gear does not move by itself. The stand and table states are two sets, and you glue one. See [Disclosures](#disclosures).
 - The gear does not retract, and the tyres do not spin.
-- The tail detail (held to N8).
 
 The previous retractable 200 mm version (N4, kit-11) is in git history at commit `93d92b5`.
 
@@ -81,9 +93,9 @@ Grey and wing-gear pairs: [lift-off](views/n5/g15/liftoff-grey-before-after.png)
 
 ## Print it
 
-**To print, open [AirbusA380.gcode.3mf](AirbusA380.gcode.3mf) in Bambu Studio.** It holds the checked G-code of all seven plates, byte for byte, and no model objects, so Bambu shows each plate as sliced and does not re-slice it. To change settings, open the two projects in `editable-3mf/` instead. Bambu re-slices them on open. The airframe re-slice is not byte-identical (P1 differs by up to 0.03 mm³ per layer); the gear project re-slices P4 to the shipped G-code.
+**To print, open [AirbusA380.gcode.3mf](AirbusA380.gcode.3mf) in Bambu Studio.** It holds the checked G-code of all seven plates, byte for byte, and no model objects, so Bambu shows each plate as sliced and does not re-slice it. To change settings, open the two projects in `editable-3mf/` instead. Bambu re-slices them on open. The airframe re-slice is not byte-identical: Bambu Studio 02.09.01.70 is not deterministic (re-slicing the identical P1 changed 88 % of its G-code lines and moved the time by 8 s), so the gates hold only for the shipped G-code. The gear project re-slices P4 to the shipped G-code.
 
-**Print the gear plates P4, P5 and P7 first** (3:06:49). Dry-fit the five stand units and the table set before committing 16.5 h to the body.
+**Print the gear plates P4, P5 and P7 first** (3:06:49). Dry-fit the five stand units and the table set before committing 16.9 h to the body.
 
 **Do not re-slice P4.** The shipped P4 G-code is the reopened fixpoint `f0eaf62e…`, which re-slices to itself. A fresh slice of the build output deposits differently on 20 layers (up to 0.104 mm²), and those deposits are not the gated ones. Print P4 from `AirbusA380.gcode.3mf` or from the gear project as saved.
 
@@ -98,30 +110,33 @@ Settings: Bambu PLA Basic, 0.4 mm nozzle, Textured PEI plate, 0.20 mm first laye
 
 | Project | Plate | Parts | Time | PLA incl. purge | Colour changes |
 | --- | --- | --- | ---: | ---: | ---: |
-| [AirbusA380-P2S.3mf](editable-3mf/AirbusA380-P2S.3mf) | P1 body | one-piece fuselage, diagonal on the bed, tree supports | 16:28:46 | 230.73 g | 279 |
+| [AirbusA380-P2S.3mf](editable-3mf/AirbusA380-P2S.3mf) | P1 body | one-piece fuselage with the N9 tail and APU nozzle, diagonal on the bed, tree supports | 16:55:38 | 236.38 g | 295 |
 | | P2 flying surfaces | wings, stabilizers, forward/aft/tail spars | 3:44:38 | 43.76 g | 0 |
 | | P3 powerplants | four GP7270 engines with pylons | 6:05:53 | 83.95 g | 168 |
 | | P6 stand | 5° stand and the nose aft-door pair | 1:39:39 | 28.98 g | 0 |
 | [AirbusA380-gear-P2S.3mf](editable-3mf/AirbusA380-gear-P2S.3mf) | P4 stand gear set | five stand units: N, WR, WL, BR, BL (`*-stand-1/2/3.stl`) | 2:10:16 | 26.28 g | 53 |
 | | P5 table bogies | N6 level and take-off bogies, nose wheel pair (unchanged) | 0:44:24 | 3.23 g | 0 |
 | | P7 table legs | five N6 legs (unchanged) | 0:12:09 | 0.37 g | 0 |
-| **Total** | | 7 plates | **31:05:45** | **417.30 g** | **500** |
+| **Total** | | 7 plates | **31:32:37** | **422.95 g** | **516** |
 
-These are within the ruled caps of 36 h, 450 g and 4 colours (margin 4:54:15 and 32.70 g). P4 is also within its own caps of 2:35, 31.0 g and 64 changes.
+These are within the ruled caps of 36 h, 450 g and 4 colours (margin 4:27:23 and 27.05 g). P4 is also within its own caps of 2:35, 31.0 g and 64 changes.
 
 SHA-256:
-- `AirbusA380.gcode.3mf` `eee1ed3838b8cad8e969ad8cb7109ed5d66ef618ce6062be9f5858eabb910af7`
-  - P1, P2 and P3 are the published N6 plates, byte for byte.
-  - P4 `f0eaf62e` is the new stand gear set; P6 `50516a36` is the 5° stand.
+- `AirbusA380.gcode.3mf` `5842bf226f8984a9bc812bf2fa8819b432d35dcf6767da78a359673857c15454` (kit-23c)
+  - P1 `c4ae8e63` is the N9 body (rung V1b: tail cone and APU nozzle).
+  - P2 and P3 are the published N6 plates, byte for byte.
+  - P4 `f0eaf62e` is the stand gear set; P6 `50516a36` is the 5° stand.
   - P5 is the N6 P4 bogies (`c8bb753c`) and P7 the N6 P5 legs.
-- `AirbusA380-P2S.3mf` `f83b3266d7c6b4993cffc8ab430d07a4ce229c98f9cad811809e9030afa8d3dd`
+  - P2–P7 G-code and plate records are byte-equal to N7 kit-21.
+- `AirbusA380-P2S.3mf` `a5d4eb7dffc8c89d31a6dcb044c6fe440314b49d2ed138fc9bbe087feb0d1072`
 - `AirbusA380-gear-P2S.3mf` `dcf03247e561220ca4c34244a49f5f98245ee7fd8a48afe770d4bdaece5520fb`
-- `AirbusA380.blend` `0887f36411be20042d64820f945a638dfa83518c1272eaecd879385cf6e7f6c8` (inspection file only; posed at 5° by `scripts/n7/n7_blend_pose.py`)
+- `AirbusA380.blend` `c33b70ed2a558907245c73b17e9d6bf1e0316bd5ec64206b8e1a520776f0e1b6` (inspection file only; posed at 5° by `scripts/n7/n7_blend_pose.py`, body swapped to N9 by `scripts/n9/n9_blend.py`)
 
-Per-file hashes are in [data/n7-publish-manifest.sha256](data/n7-publish-manifest.sha256).
+Per-file hashes are in [data/n9-publish-manifest.sha256](data/n9-publish-manifest.sha256).
 
 **Supports.**
 - **Body:** the body prints on tree supports. Support blockers keep the three leg sockets (BR, BL, nose) clear: only 0.003–0.004 mm³ remains in each, and the socket roofs print as anchored bridges. Pull the bay and belly supports straight down. Remove the stand-socket supports along the socket axis.
+- **APU nozzle:** a fourth blocker (`P1-Blocker-APU`) keeps support off the metal nozzle, so the tube's lowest one or two layers print as an unsupported overhang of up to 1.05 mm anchored to the tail cone. Expect at most a slight droop at the lower lip.
 - **Stand plate:** the nose aft doors print upright with a small door-only tree support under their connector. Snip it off.
 
 ## Assembly
@@ -186,9 +201,22 @@ On the table, the stance check takes the **as-printed** seats of all five legs. 
 
 ## Disclosures
 
-The lead's rulings list these as shipped exceptions. N5 was ACCEPTED WITH FIXES; N6 (the bogie sets) is ACCEPTED; N7 (kit-21: the 5° stand and the stand gear set) is ACCEPTED by the lead's final ruling.
+The lead's rulings list these as shipped exceptions. N5 was ACCEPTED WITH FIXES; N6 (the bogie sets) is ACCEPTED; N7 (kit-21: the 5° stand and the stand gear set) is ACCEPTED by the lead's final ruling; N9 (kit-23c: the tail cone and APU nozzle) is ACCEPTED by the lead's final ruling, with the challenger's and the tail critic's ACCEPT.
 
-1. **Stand gear set, 5° stand and kit-21 (N7):**
+1. **Tail cone and APU nozzle (N9, kit-23c):**
+   1. **Plan taper.** The N6 plan taper is kept. It is fuller than the Airbus drawing (AC p.35) by 0.36 / 0.36 / 0.41 / 0.54 / 0.35 mm per side at X 273 / 275 / 277 / 278 / 279. The re-lofted taper that matched the drawing rippled and was rejected.
+   2. **Lower lip.** The tube's first one or two layers are an unsupported overhang of up to 1.05 mm, because support is blocked to keep the metal clean. A slight droop at the lower lip is possible; it is not measured.
+   3. **Metal tip.** The tip is metal from X 281.00: a 0.40 mm collar and the 1.05 mm tube. The bore walls are white from the floor to X 281.00, then alloy. There is no charcoal in the bore (cost).
+   4. **Tube wall.** The 0.50 mm wall reads slightly thicker than the real rim. It is the printable floor for a 0.4 mm nozzle.
+   5. **Dome end.** It is smoothed around the circumference (σ 2.81°) and follows the N6 continuation within 0.02 mm.
+   6. **Kept from the earlier tail work forward of X 269.50:** the stabilizer root fairing, strake, rub plate and rudder hinge groove. The side port is Ø 0.85 mm.
+   7. **Exit rim.** The tube ends in the rounded caps of its wall beads (radius up to 0.33 mm). The rim corners are set back by up to 0.137 mm, with corner gaps up to Ø 0.109 mm. The last 0.05 mm of the rim reads 0.315–0.35 mm thick, against 0.42–0.69 mm in the barrel. It reads as a rolled lip.
+   8. **Internal void.** One sealed one-layer void (Ø 0.608 mm, 0.442 mm²) sits in the tube floor at print Z 31.96, X 281.42–282.03. It is covered above and below and is not visible.
+   9. **Cost.** P1 adds +0:26:36, +5.65 g and +16 colour changes over N6 (279 → 295, or 280 → 296 counting the first T0→T2). The lead's earlier P1 estimate (+5.50 g / +14) was replaced by the kit caps.
+   10. **Slicer drift.** Bambu Studio 02.09.01.70 is not byte-deterministic: re-slicing the identical P1 changed 88 % of its G-code lines. The shipped G-code is the gated one. Against N7, five nose-gear and six body-gear host columns above the gear shoulders differ by single lattice lines. The fit (nearest wall per direction, first stop, and new stock under the seated-gap metric) is unchanged.
+   11. **P1 plate name.** In the print file the P1 plate is named "P1 body (N9 V1b tail: APU nozzle and metal collar)". Nothing else differs from the gated kit-23b (`75e00185…`).
+   12. **No physical print** of the tail has been made.
+2. **Stand gear set, 5° stand and kit-21 (N7):**
    - **Gear:**
      1. **Brace ends do not touch the airframe.** The gaps are 0.20 mm (CAD) at the wing-gear stay and the body-gear braces, 0.23 at the body-gear aft brace and 0.25 at the wing-gear forward brace. A CAD gap of 0.20 deposits as about 0.03–0.04 mm. They read as attached at viewing distance.
      2. **Braces left out:** the nose-gear brace stops 1.60 mm inside the nose doors, hidden. The wing gear has no forward brace.
@@ -199,10 +227,10 @@ The lead's rulings list these as shipped exceptions. N5 was ACCEPTED WITH FIXES;
      7. **P4 is supplied pre-sliced. Do not re-slice it:** the gates are on the shipped G-code (see [Print it](#print-it)).
      8. **No physical print or fit test.** Every fit is proven on the sliced G-code only. The body-gear drag brace prints 0.452 / 0.455 mm wide against the 0.45 minimum.
    - **Tail:**
-     9. **Your tail request is not delivered in N7.** P1 is the N6 body, byte for byte. The tail work (APU nozzle and band, re-lofted tail-cone taper, cooling ports, stabilizer fairing) failed its gates and is held to N8.
+     9. **Tail:** in N7, P1 was the N6 body. The tail is delivered in N9 (item 1).
    - **Budget:**
-     10. **Kit totals:** 31:05:45, 417.30 g, 500 colour changes and 4 slots, against caps of 36:00:00, 450 g and 4.
-2. **Table set and the N6 bogies (now plates P5 and P7):**
+     10. **Kit totals (N9 kit-23c):** 31:32:37, 422.95 g, 516 colour changes and 4 slots, against caps of 36:00:00, 450 g and 4.
+3. **Table set and the N6 bogies (now plates P5 and P7):**
    - P5 (the N6 P4, byte for byte) has two main-bogie sets: the level set for the table and the N6 take-off set (`-T`, wing gear 18°, body gear 13.5°, front axle low). The N7 stand set replaces the take-off set; the notes on it below are kept for the record.
    - **The level bogies are glued once to the legs** with a small drop of CA on the notch floor. The joint is not hinged or automatic.
    - **Optional removable putty** lets you change sets by hand. This is **not gated**: the angle and retention with putty are unverified.
@@ -217,25 +245,25 @@ The lead's rulings list these as shipped exceptions. N5 was ACCEPTED WITH FIXES;
    - **Stand clearance** to the take-off set is bounded at ≥ 3.4 mm by the challenger's independent check, not by the build script.
    - **Gate history:** the obsolete "centred bogie" control was replaced by a full-footprint seated control, not waived.
    - The tyres do not spin, and the gear does not retract.
-3. **Windows and cockpit carry the 200 mm detail scaled ×1.4546, not re-tuned for 1:250** (G11 failed by the fallback):
+4. **Windows and cockpit carry the 200 mm detail scaled ×1.4546, not re-tuned for 1:250** (G11 failed by the fallback):
    - Cabin windows are 1.396 × 1.775 mm against the real-scale 1.04 × 1.48.
    - The cockpit pane-1 sill sits at |Y| 5.42 against 3.72–4.15.
    - Cockpit post 0 prints 0.390 mm wide (0.291 in CAD).
    - The closed belly and wing-bay doors have no seam lines.
-4. **Body mesh:**
+5. **Body mesh:**
    - 4 white and 2 alloy faces cross, at single sites under 0.15 mm.
    - The sliced G-code shows no new wall break at those sites, but there is one open 7.552 mm alloy wall run at bed Z 9.20.
-5. **Isolated starts and thin features** (from the sliced G-code):
+6. **Isolated starts and thin features** (from the sliced G-code):
    - **P1 (body):**
-     - 2 isolated starts: in the nose bay (L36, Z 4.40, 0.146 mm²) and on the fin (L502, Z 60.32, 0.243 mm²).
+     - 2 isolated starts: in the nose bay (L36, Z 4.40, 0.146 mm²) and on the fin (L502, Z 60.32, 0.243 mm²). The N9 tail adds none (P-ISO′: 0 new at X ≥ 266.5).
      - 1,351 narrow layer-region occurrences that persist across layers (787 more that do not).
      - 101 of 824 tagged bridges have less than 0.03 mm of landing at one end.
    - **P2 (flying surfaces):** 6 isolated starts on the flap-track fairings, 1.36–2.36 mm² each. They are **new at 1:250**: the published 200 mm P2 has none. Expect a small curl on the inboard side of those fairings.
    - **P7 (table legs, the N6 P5):** 46 narrow items. 44 are the same as in the k13 legs; 2 are new, on the nose leg at the inserted 0.14 mm slab.
    - **P6 (stand):** measured on the N6 15° stand: 20 narrow items, on the 0.38 mm door-leaf edge and the stand-neck top (≤ 0.19 mm²), and 3 unanchored bridges of 1.0–3.9 mm in the base. The 5° stand passes the deposit re-slice check.
    - **P4 (stand gear set):** every member prints at least 0.45 mm wide (G-WIDTH), each unit is one connected body in three colours, and the colour bands are gated (G-COLOUR).
-6. **Belly height at X 26** is 9.541 mm against 9.360 (+0.181). The body shape is frozen.
-7. **Leg fit:**
+7. **Belly height at X 26** is 9.541 mm against 9.360 (+0.181). The body shape is frozen.
+8. **Leg fit:**
    - The 0.40 mm chamfer keys are not mistake-proof: a wrong-hand leg collides by only 0.036 mm.
    - Three small offsets are built into the legs:
      - Each tenon is moved 0.10 mm aft, so the pressed-aft leg lands on its station.
@@ -243,21 +271,21 @@ The lead's rulings list these as shipped exceptions. N5 was ACCEPTED WITH FIXES;
      - The nose leg is 0.14 mm longer, so the nose tyres meet the table.
    - The wing-leg tenon tips are 0.15 mm shorter, so the shoulder seats before the tip reaches the socket roof.
    - Body-gear and nose yaw with the leg pressed aft: 0.22 / 0.50 / 0.56°. Unpressed: 5.41 / 5.40 / 4.95°.
-8. **Stand fit:**
+9. **Stand fit:**
    - 1,053 of 1,057 complete sample rays measure 0.15–0.25 mm. The four outliers are 0.095, 0.104, 0.257 and 0.257 mm, and all clear.
    - Two edge rays at the socket mouth are incomplete.
    - On the 5° stand, tipping needs at least a 46.3° tilt at both centre-of-gravity estimates (stand 29 g).
    - The peg fit is proven unchanged against N6; the 5° stand is the N6 stand head turned 10° about the socket shoulder.
    - The physical fit is not verified.
-9. **Table stance:** the passing stance above is a digital result for the as-printed seats at both centre-of-gravity estimates. It is not a physical test.
-10. **Wings:** the trailing edge is 0.77–0.81 mm thick and the tip fence 0.844 mm (the scaled N3 wing).
-11. **Release identity:**
+10. **Table stance:** the passing stance above is a digital result for the as-printed seats at both centre-of-gravity estimates. It is not a physical test.
+11. **Wings:** the trailing edge is 0.77–0.81 mm thick and the tip fence 0.844 mm (the scaled N3 wing).
+12. **Release identity:**
     - The print file above is the verified artifact. Re-slicing the editable projects may differ slightly.
-    - The colour-change counts are 279 (P1), 168 (P3), 53 (P4) and 500 in total.
-12. **Not verified:** a physical print, the physical fit of the stand units, legs, bogie sets and stand, gluing or swapping a gear set, and the physical stance. Every fit number is a G-code estimate.
+    - The colour-change counts are 295 (P1), 168 (P3), 53 (P4) and 516 in total.
+13. **Not verified:** a physical print, the physical fit of the stand units, legs, bogie sets and stand, gluing or swapping a gear set, and the physical stance. Every fit number is a G-code estimate.
 
 The three largest remaining differences from the real aircraft:
-1. the tail cone and APU are still the N6 shape (the tail detail is held to N8);
+1. the tail cone keeps the N6 plan taper, 0.35–0.54 mm per side fuller than the drawing, and the metal collar is 0.40 mm against about 1.0–1.4 mm on the real aircraft;
 2. the windows and cockpit carried over from the 200 mm model;
 3. the gear state is a glued choice of two sets, not a moving gear.
 
@@ -277,7 +305,8 @@ Scale: the 72.73 m overall length gives 1:250 at 290.9 mm, a 319.0 mm span and a
 - `editable-3mf/`: the two editable sliced projects (airframe and gear).
 - `AirbusA380.blend`: the inspection file, in print-colour and grey materials. It opens on the scene **Stand (take-off)**: the stand base level, the aircraft 5° nose-up (landing attitude) on the stand gear set. The scene **Table (level set)** shows the aircraft on the table with the level set.
 - `stl/`: every printed part. The suffix is the AMS slot, so the body is `Fuselage-1…4`. The stand units are `{N,WR,WL,BR,BL}-stand-{1,2,3}.stl`, and `Stand-1.stl` is the 5° stand. The N6 take-off bogies are `*-bogie-T-2.stl`.
-- `views/`: the renders. `views/n5/` holds the N4→N5 before/after pairs; `views/n6/` the N6 stand-set and table-set gear close-ups; `views/n7/` the N6→N7 boards at the owner's camera and the body gear, and the body-gear candidate boards.
+- `views/`: the renders. `views/n5/` holds the N4→N5 before/after pairs; `views/n6/` the N6 stand-set and table-set gear close-ups; `views/n7/` the N6→N7 boards at the owner's camera and the body gear, and the body-gear candidate boards; `views/n9/` the N6→N9 tail boards at the owner's camera, the four photo cameras and the rear-3/4 and under macros.
+- `data/n9-*`: the N9 tail gate results. `n9-report.md` is the full builder record (N8 R1 to N9 V1b, rungs V1b–V4, kit-23 to kit-23c); `n9-final2-*` holds the final gates on the shipped P1; `n9-challenger-final2.md` is the challenger's independent acceptance.
 - `data/n7-*`: the N7 gate results and logs. `n7-report.md` is the full builder record (stand, gear units u4–u11b); `n7-kit21-report.md` the kit checks; `n7-stand-d5-report.md` the 5° stand; `n7-r3s-v3-*` the lip-step evidence (the challenger's results, the builder's rerun and the gzipped result JSON).
 - `data/n6-*`: the N6 gate results and logs (A3 pivot test, G4F glue fit, G7-S stand seat, G7-T table stance, B0 byte equality, G13 costs, the publish manifest and the builder's report).
 - `data/n5-*.json`: the N5 gate results:
@@ -288,6 +317,7 @@ Scale: the 72.73 m overall length gives 1:250 at 290.9 mm, a 319.0 mm span and a
   - G12/G15;
   - kit costs;
   - the publish manifest.
+- `scripts/n9/`: the N9 tail build, gate, kit and view chain. See [scripts/n9/README.md](scripts/n9/README.md) for the run order. `l2_probe.py`, `pnoz_probe.py` and `n9_final_probe.py` are the challenger's.
 - `scripts/n7/`: the N7 stand, stand-unit, gate, kit and view chain. See [scripts/n7/README.md](scripts/n7/README.md) for the run order. The lip-step probe in `scripts/n7/challenger-r3/` is the challenger's.
 - `scripts/n6/`: the N6 bogie-set chain. See [scripts/n6/README.md](scripts/n6/README.md).
 - `scripts/n5/`: the N5 build and gate chain. See [scripts/n5/README.md](scripts/n5/README.md) for the run order.

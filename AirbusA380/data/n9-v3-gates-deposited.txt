@@ -1,0 +1,18 @@
+N9 deposited gates: candidate = /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n9/r1/slice/v3/P1-sliced.3mf (exit 282.20, floor 279.95, X_c 281.20), base N6 P1 own slice
+P-COL'': PASS - alloy-tool model extrusions with centreline X>=271.60, Z<=40: 297, forward-most centreline X 281.264, segments with centreline X<280.90: 0 (=0)
+  control P-COL'' t1r2d slice -> FAIL (expected FAIL) NEGATIVE CONTROL OK | alloy-tool model extrusions with centreline X>=271.60, Z<=40: 896, forward-most centreline X 279.983, segments with centreline X<280.90: 557 (=0)
+P-NOZ: FAIL - tube layers 18 (X 281.45-282.15): min side deposit 0.297 (>=0.40), max ring gap 0.080 (<=0.10), defects 22 [(32.44, 'side +1 0.333'), (32.44, 'side -1 0.333'), (32.56, 'side +1 0.315'), (32.56, 'side -1 0.336')]
+  control P-NOZ CAD wall 0.30 -> FAIL (expected FAIL) NEGATIVE CONTROL OK | tube layers 18 (X 281.45-282.15): min side deposit 0.300 (>=0.40), max ring gap 0.690 (<=0.10), defects 54 [(32.08, 'gap 0.690'), (32.2, 'gap 0.580'), (32.2, 'gap 0.580'), (32.32, 'side +1 0.375')]
+P-BORE: PASS - deposits of any tool incl. support inside D1.30 X 280.00-282.20: 0 layers [] (=0)
+  control P-BORE t1r2d slice -> FAIL (expected FAIL) NEGATIVE CONTROL OK | deposits of any tool incl. support inside D1.30 X 280.00-282.20: 11 layers [(32.44, ['Outer wall']), (32.56, ['Outer wall']), (32.68, ['Outer wall'])] (=0)
+P-SUP: PASS - support-contact cells X>=266.5: 871 vs N6 908 -> new-N6 -1.48 mm2 (<=2.0); contact cells X>=280.90 r<=1.40: 0 [] (=0)
+  control P-SUP candidate sliced without P1-Blocker-APU -> FAIL (expected FAIL) NEGATIVE CONTROL OK | support-contact cells X>=266.5: 904 vs N6 908 -> new-N6 -0.16 mm2 (<=2.0); contact cells X>=280.90 r<=1.40: 20 [(np.float64(282.1), np.float64(0.1), 31.84), (np.float64(281.5), np.float64(0.1), 31.72), (np.float64(281.5), np.float64(0.5), 31.84)] (=0)
+P-ISO': FAIL - isolated starts X>=266.5: candidate 1 vs N6 0; new non-exempt 1 [(31.72, 281.7, 0.0, np.float64(0.41))] (=0); exempt bottom-lip islands (z<=31.94, X 281.40-exit, |Y|<=0.60, width<=0.60): 0 []
+  control P-ISO' tube started 0.12 aft (deposits at X>=281.40 translated +0.12 in every layer, gap X 281.40-281.52) -> FAIL (expected FAIL) NEGATIVE CONTROL OK | isolated starts X>=266.5: candidate 2 vs N6 0; new non-exempt 2 [(31.72, 281.32, 0.0, np.float64(0.068)), (31.72, 281.9, 0.0, np.float64(0.342))] (=0); exempt bottom-lip islands (z<=31.94, X 281.40-exit, |Y|<=0.60, width<=0.60): 0 []
+P-PORT: PASS - port D0.85: layers with chord >=0.45: 5; open to >=0.30 (inset 0.10): 5, span 0.60 (>=0.59); floor at depth 0.50+-0.10 in 3/3 floor layers
+  control P-PORT N6 slice (no port) -> FAIL (expected FAIL) NEGATIVE CONTROL OK | port D0.85: layers with chord >=0.45: 5; open to >=0.30 (inset 0.10): 0, span 0.00 (>=0.59); floor at depth 0.50+-0.10 in 0/3 floor layers
+P-COST: PASS - P1 16h 53m 39s / 235.67 g / 293 changes vs N6 16h 29m 2s / 230.73 g / 279 -> +0:24:37, +4.94 g, +14 changes (caps +0:30:00, +5.50 g, +14)
+  control P-COST fixture +5.51 g -> FAIL (expected FAIL) NEGATIVE CONTROL OK | P1 16h 53m 39s / 236.24 g / 293 changes vs N6 16h 29m 2s / 230.73 g / 279 -> +0:24:37, +5.51 g, +14 changes (caps +0:30:00, +5.50 g, +14)
+  info no-blocker slice: 16h 53m 54s / 235.63 g / 293 changes
+DEPOSITED N9: FAIL P-NOZ, P-ISO'
+NEGATIVE CONTROL OK (all deposited controls)

@@ -1,0 +1,22 @@
+GATE K-BYTES/B0 full plate records kit-23b 75e00185: P1 gcode = V1b c4ae8e63; P2-P7 gcode+md5+json+slice_info plate XML+model_settings plate XML+filament_sequence+PNGs byte-equal kit-21; project_settings equal; model_settings.config byte-equal kit-21 True: PASS
+NEGATIVE CONTROL OK K-BYTES: current kit-23 3a8cd338 -> FAIL on model_settings plater_name of plates [2, 3, 4, 5, 6, 7]
+NEGATIVE CONTROL OK K-BYTES: one byte flipped per plate -> FAIL on all 7
+GATE P-COST kit-23b: 31:32:37 / 422.95 g / 4 slots (<= 36:00:00 / 450 / 4); P1 changes 279->295 between-T (+16), 280->296 with startup (+16), <= baseline+16: PASS
+NEGATIVE CONTROL OK P-COST: +17 fixture (296) -> FAIL; NEGATIVE CONTROL OK 450.01 g fixture -> FAIL
+GATE P-NOZ-W kit-23b P1: min deposited wall 0.419989 (z 31.96, side +1) over X 281.45-282.24, 36 layer-sides, >= 0.40: PASS
+GATE P-NOZ-E kit-23b P1: barrel-connected component (spans X 281.45 and 282.24) reach finite 36/36, min 282.4496 (z 34.00, side -1) >= 282.40: PASS
+GATE P-NOZ-G kit-23b P1: full section X 281.40-282.45 unclipped, MIC tol 0.00005; exit band (centre <= 0.35 from exit) max 0.1092 at z 33.64 (X 282.395, Y -1.077) <= 0.12; barrel max non-void 0.0913 <= 0.10; over-limit gaps 1, all enclosed (i)-(iv): [(np.float64(31.96), 0.6078, True)]: PASS
+NEGATIVE CONTROL OK P-NOZ-W: z 33.04 wall beads narrowed to 0.30 over X 281.85-282.05 -> 0.300005 < 0.40 FAIL
+NEGATIVE CONTROL OK P-NOZ-E detached tip: z 33.04 stock X 282.30-282.36 removed -> connected reach [282.3, 282.3] (raw [282.4555, 282.4557]) < 282.40 FAIL
+NEGATIVE CONTROL OK P-NOZ-E fleck fixture: clip 282.30 + two 0.02x0.02 flecks -> connected [282.3, 282.3] (raw [282.425, 282.425]) FAIL
+NEGATIVE CONTROL OK P-NOZ-E empty side: z 33.04 +Y stock deleted -> reach None -> finite 35/36 FAIL (not skipped)
+NEGATIVE CONTROL OK P-NOZ-G control G: z 32.32 outer -Y bead (w 0.356) cut at X >= 282.25 -> gap 0.2000 at X 282.350 (band True) > 0.12 FAIL; W 0.6862 (pass True), E [282.4501, 282.4501] (pass True) -> isolated to G
+NEGATIVE CONTROL OK P-NOZ-G enclosure branch (challenger skin-opening): z 31.96 stock X 281.60-281.90 +Y removed -> [(0.6079, False)] not enclosed FAIL
+GATE L2'(c') seated-gap kit-23b vs N7: lateral+shoulder+peg: PASS
+  NLG shoulder passes True
+  BR shoulder passes True
+  BL shoulder passes True
+NEGATIVE CONTROL OK L2'(c') BR +X binding control: layer z 8.560165, capsule 0.420x0.070 at (np.float64(148.949589), np.float64(10.785143)) on packed N7; 3 truly unpaired rays (N7 baseline empty: True), min seated gap 0.034437 < limit 0.064437 (N7_ref 0.084437 - 0.020) -> FAIL by 0.030000; paired minima drift 0.0; host-axis reading 0.739589 vs axis limit 0.770799 (axis metric fails)
+NEGATIVE CONTROL OK L2'(c') BR -X metric check: layer z 8.560165, capsule 0.420x0.070 at (np.float64(146.975847), np.float64(11.299428)) on packed N7; 3 truly unpaired rays (N7 baseline empty: True), min seated gap -0.043525 < limit 0.073759 (N7_ref 0.093759 - 0.020) -> FAIL by 0.117284; paired minima drift 0.0; host-axis reading 0.814153 vs axis limit 0.811283 (axis metric passes)
+INFO L2'(c') specimen: NLG +Z shoulder 5 candidate-only columns seated gap +0.115165 vs N7 min -0.004835 (limit -0.024835) PASS; BR 6 lost columns INFO (+0.302780); BL none; 1057/1057 peg IDs finite both; lateral rays NLG/BR/BL/peg: 0 candidate-only, 0 lost.
+INFO P-COL''/BORE/SUP/ISO'/PORT: kit-23b P1 member is byte-identical (sha256 c4ae8e63...) to slice/v1b P1 on which these gates passed (data/n9-v1b-gates-deposited.txt); not re-run.
