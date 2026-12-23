@@ -1,0 +1,169 @@
+{
+  "p4_sha256": "9160ed9de1640dd7fe32c30bc2d999db63dfb52597ddc5e5a50728588a63b8fc",
+  "p1_sha256": "db98090076dfd7a7adfdf283191c4de1fdf6429b239308ce5da2e4368730c1f9",
+  "cap_mm": 0.6,
+  "xy_step_mm": 0.005,
+  "outer_band_mm": 0.0,
+  "window_depth_mm": 0.22,
+  "a12_radius_mm": 0.025,
+  "units": {
+    "BR-stand": {
+      "shift_xy": [
+        -0.1,
+        -0.01
+      ],
+      "absolute_offset_z": -0.075,
+      "c01_c05_replay": {
+        "xy": [
+          147.65928,
+          9.3345
+        ],
+        "r3": 0.645674602153238,
+        "white_bottom": 7.854490737846761,
+        "host_bottom": 8.500165339999999,
+        "r3_original_z_sampling_mm": 0.646
+      },
+      "replay_neighbours": [
+        0.4056746021532396,
+        null
+      ],
+      "phases": [
+        {
+          "phase": [
+            0.0042799999999923516,
+            0.004500000000000047
+          ],
+          "valid_columns": 12191,
+          "paired_columns": 8748,
+          "host_missing": 76,
+          "window_bottom_crossings": 0,
+          "raw_over_cap": 19,
+          "counted_over_cap": 0,
+          "raw_max": {
+            "xy": [
+              147.65927999999914,
+              9.334500000000016
+            ],
+            "r3": 0.6456746021534014,
+            "white_bottom": 7.854490737846597,
+            "host_bottom": 8.500165339999999
+          },
+          "counted_max": null,
+          "strongest_filtered": {
+            "xy": [
+              147.65927999999914,
+              9.334500000000016
+            ],
+            "r3": 0.6456746021534014,
+            "white_bottom": 7.854490737846597,
+            "host_bottom": 8.500165339999999
+          },
+          "its_y_run_width": 0.0005
+        },
+        {
+          "phase": [
+            0.0017799999999900777,
+            0.00199999999999955
+          ],
+          "valid_columns": 12228,
+          "paired_columns": 8655,
+          "host_missing": 238,
+          "window_bottom_crossings": 0,
+          "raw_over_cap": 0,
+          "counted_over_cap": 0,
+          "raw_max": {
+            "xy": [
+              147.08677999999966,
+              9.957000000000113
+            ],
+            "r3": 0.5047706051826042,
+            "white_bottom": 7.875394734817395,
+            "host_bottom": 8.38016534
+          },
+          "counted_max": null,
+          "strongest_filtered": null,
+          "its_y_run_width": null
+        }
+      ]
+    },
+    "BL-stand": {
+      "shift_xy": [
+        -0.1,
+        0.02
+      ],
+      "absolute_offset_z": -0.075,
+      "c01_c05_replay": {
+        "xy": [
+          147.797,
+          -9.344
+        ],
+        "r3": 0.8613908503701024,
+        "white_bottom": 7.878774489629898,
+        "host_bottom": 8.74016534,
+        "r3_original_z_sampling_mm": 0.8615
+      },
+      "replay_neighbours": [
+        null,
+        0.381390850370102
+      ],
+      "phases": [
+        {
+          "phase": [
+            0.0019999999999939675,
+            0.0010000000000007772
+          ],
+          "valid_columns": 12746,
+          "paired_columns": 9258,
+          "host_missing": 72,
+          "window_bottom_crossings": 0,
+          "raw_over_cap": 30,
+          "counted_over_cap": 0,
+          "raw_max": {
+            "xy": [
+              147.796999999999,
+              -9.343999999999642
+            ],
+            "r3": 0.8613908503702667,
+            "white_bottom": 7.878774489629734,
+            "host_bottom": 8.74016534
+          },
+          "counted_max": null,
+          "strongest_filtered": {
+            "xy": [
+              147.796999999999,
+              -9.343999999999642
+            ],
+            "r3": 0.8613908503702667,
+            "white_bottom": 7.878774489629734,
+            "host_bottom": 8.74016534
+          },
+          "its_y_run_width": 0.0005
+        },
+        {
+          "phase": [
+            0.004499999999991694,
+            0.00350000000000028
+          ],
+          "valid_columns": 12766,
+          "paired_columns": 9164,
+          "host_missing": 240,
+          "window_bottom_crossings": 0,
+          "raw_over_cap": 0,
+          "counted_over_cap": 0,
+          "raw_max": {
+            "xy": [
+              147.08949999999965,
+              -9.96649999999974
+            ],
+            "r3": 0.5042909957950013,
+            "white_bottom": 7.875874344204998,
+            "host_bottom": 8.38016534
+          },
+          "counted_max": null,
+          "strongest_filtered": null,
+          "its_y_run_width": null
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+ "N-stand": -0.025,
+ "WR-stand": -0.005,
+ "WL-stand": -0.005,
+ "BR-stand": -0.075,
+ "BL-stand": -0.075,
+ "stand": {
+  "N": -0.025,
+  "WR": -0.005,
+  "WL": -0.005,
+  "BR": -0.075,
+  "BL": -0.075
+ },
+ "table": {},
+ "absolute_offset": {
+  "N-stand": -0.025,
+  "WR-stand": -0.005,
+  "WL-stand": -0.005,
+  "BR-stand": -0.075,
+  "BL-stand": -0.075
+ },
+ "deviation_from_design": {
+  "N-stand": 0.0,
+  "WR-stand": -0.005,
+  "WL-stand": -0.005,
+  "BR-stand": -0.022807072149072703,
+  "BL-stand": -0.022807072149072703
+ },
+ "design_datum": {
+  "N-stand": -0.025,
+  "WR-stand": 0.0,
+  "WL-stand": 0.0,
+  "BR-stand": -0.052192927850927294,
+  "BL-stand": -0.052192927850927294
+ },
+ "note": "A9 5.8: plain keys, 'stand' and 'table' = absolute_offset = the as-printed seat offset dz along body z vs the unit's CAD placement (+ = unit higher; use for placement, as n7_a6_seated.py does); deviation_from_design = absolute_offset - design_datum (the A6 delta-shifted design seat), the residual gated at +-0.03 (use for comparison)"
+}

@@ -1,0 +1,10 @@
+CMD /Users/stanvasilyev/.copilot/session-state/12735012-4491-402b-80f4-5fe130e0a430/files/stand-env/bin/python -u scripts/kit21_sliced.py out/AirbusA380.gcode.3mf
+plate 1 'P1 body (published N6 P1 = tail fallback N6-P1-TF5)' <- AirbusA380.gcode.3mf plate 1: sha MATCH db98090076df, md5 OK, time 16h 28m 46s, filament g 161.15,13.17,24.36,32.05
+plate 2 'P2 flying surfaces (published)' <- AirbusA380.gcode.3mf plate 2: sha MATCH eb4d13c3d952, md5 OK, time 3h 44m 38s, filament g 43.76
+plate 3 'P3 powerplants (published)' <- AirbusA380.gcode.3mf plate 3: sha MATCH 106e8fd7e89b, md5 OK, time 6h 5m 53s, filament g 54.94,4.91,24.10
+plate 4 'P4 stand gear set (N7 u11b final u11b/p4, reopened re-slice)' <- p4-reopened.3mf plate 1: sha MATCH f0eaf62ebf76, md5 OK, time 2h 10m 16s, filament g 4.50,6.81,14.97
+plate 5 'P5 table set: N6 fb4 level and take-off bogies, nose wheels (published N6 P4)' <- AirbusA380.gcode.3mf plate 4: sha MATCH c8bb753ccf15, md5 OK, time 44m 24s, filament g 3.23
+plate 6 'P6 stand 5 deg D5 and nose doors (run5)' <- sliced.3mf plate 1: sha MATCH 50516a364845, md5 OK, time 1h 39m 39s, filament g 28.98
+plate 7 'P7 table set: N6 gear legs (published N6 P5)' <- AirbusA380.gcode.3mf plate 5: sha MATCH 5095ee854cbd, md5 OK, time 12m 9s, filament g 0.37
+wrote out/AirbusA380.gcode.3mf (27170380 bytes, 7 plates, P1 = published N6 P1), xml/json parse OK, no model objects, zip CRC OK
+exit 0

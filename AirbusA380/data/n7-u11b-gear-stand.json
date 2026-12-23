@@ -1,0 +1,134 @@
+{
+ "stand": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n7/r1/stand/d5.json",
+ "label": "D5",
+ "units_json": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n7/r1/u11b/units/units.json",
+ "units": {
+  "BL-stand": {
+   "static": 3.9699824632696847,
+   "sweep_min": 0.6,
+   "swept_mm3": 0.0,
+   "world_front_low_deg": 5.000003178672321,
+   "angle_from": "units.json axle centres",
+   "body_trim": 10.0
+  },
+  "BR-stand": {
+   "static": 3.973421941279447,
+   "sweep_min": 0.6,
+   "swept_mm3": 0.0,
+   "world_front_low_deg": 5.000003178672321,
+   "angle_from": "units.json axle centres",
+   "body_trim": 10.0
+  },
+  "N-stand": {
+   "static": 10.0,
+   "sweep_min": 0.6,
+   "swept_mm3": 0.0,
+   "world_front_low_deg": 19.81840319630817,
+   "angle_from": "single axle: n/a",
+   "body_trim": null
+  },
+  "WL-stand": {
+   "static": 10.0,
+   "sweep_min": 0.6,
+   "swept_mm3": 0.0,
+   "world_front_low_deg": 14.00000317867224,
+   "angle_from": "units.json axle centres",
+   "body_trim": 18.99999999999999
+  },
+  "WR-stand": {
+   "static": 10.0,
+   "sweep_min": 0.6,
+   "swept_mm3": 0.0,
+   "world_front_low_deg": 14.00000317867224,
+   "angle_from": "units.json axle centres",
+   "body_trim": 18.99999999999999
+  }
+ },
+ "a1_world": {
+  "WR-stand": 14.00000317867224,
+  "WL-stand": 14.00000317867224,
+  "BR-stand": 5.000003178672321,
+  "BL-stand": 5.000003178672321
+ },
+ "a1_controls": {
+  "e: D8 matrix": {
+   "WR-stand": 11.000003178672314,
+   "WL-stand": 11.000003178672314,
+   "BR-stand": 2.0000031786723063,
+   "BL-stand": 2.0000031786723063
+  },
+  "e: D15 matrix": {
+   "WR-stand": 4.000003178672246,
+   "WL-stand": 4.000003178672246,
+   "BR-stand": -4.999996821327665,
+   "BL-stand": -4.999996821327665
+  },
+  "b: common trim 14.5 on both mains": {
+   "WR-stand": 9.500003178672388,
+   "WL-stand": 9.500003178672388,
+   "BR-stand": 9.50000317867227,
+   "BL-stand": 9.50000317867227
+  },
+  "c: trim sign reversed": {
+   "WR-stand": -23.999996821327585,
+   "WL-stand": -23.999996821327585,
+   "BR-stand": -14.99999682132769,
+   "BL-stand": -14.99999682132769
+  },
+  "A1(b) / G-STAND (b): table set on the D5 stand": {
+   "WR-table": -4.941015892662722,
+   "WL-table": -4.941015892662722,
+   "BR-table": -4.999996821327675,
+   "BL-table": -4.999996821327675
+  }
+ },
+ "table_on_stand": {
+  "BL-table": {
+   "world_front_low_deg": -4.999996821327675,
+   "angle_from": "units.json axle centres"
+  },
+  "BR-table": {
+   "world_front_low_deg": -4.999996821327675,
+   "angle_from": "units.json axle centres"
+  },
+  "N-table": {
+   "world_front_low_deg": -4.999996821327605,
+   "angle_from": "tyre bottoms"
+  },
+  "WL-table": {
+   "world_front_low_deg": -4.941015892662722,
+   "angle_from": "units.json axle centres"
+  },
+  "WR-table": {
+   "world_front_low_deg": -4.941015892662722,
+   "angle_from": "units.json axle centres"
+  }
+ },
+ "fails": [],
+ "log": [
+  "INPUT stand /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n7/r1/stand/d5.json (D5, pitch 5.0000 deg), units /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n7/r1/u11b/units/parts glob *-stand.npz, units.json /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n7/r1/u11b/units/units.json (10 entries)",
+  "GATE G-STAND gear BL-stand to neck/base static 3.970 (>= 0.50), insertion sweep along [-0.17365, 0.0, 0.98481] min >= 0.60 (cap) (>= 0.15), swept 0.00e+00 mm3 -> PASS",
+  "GATE G-STAND gear BR-stand to neck/base static 3.973 (>= 0.50), insertion sweep along [-0.17365, 0.0, 0.98481] min >= 0.60 (cap) (>= 0.15), swept 0.00e+00 mm3 -> PASS",
+  "GATE G-STAND gear N-stand to neck/base static >= 10 (cap) (>= 0.50), insertion sweep along [-0.17365, 0.0, 0.98481] min >= 0.60 (cap) (>= 0.15), swept 0.00e+00 mm3 -> PASS",
+  "GATE G-STAND gear WL-stand to neck/base static >= 10 (cap) (>= 0.50), insertion sweep along [-0.17365, 0.0, 0.98481] min >= 0.60 (cap) (>= 0.15), swept 0.00e+00 mm3 -> PASS",
+  "GATE G-STAND gear WR-stand to neck/base static >= 10 (cap) (>= 0.50), insertion sweep along [-0.17365, 0.0, 0.98481] min >= 0.60 (cap) (>= 0.15), swept 0.00e+00 mm3 -> PASS",
+  "CONTROL G-STAND gear (neck grown 0.10 into the nearest BLG unit BL-stand) gap 3.970 -> neck moved 5.391 in 3 re-aimed step(s), last step = remaining gap + 0.10: overlap 0.0115 mm3, gap 0.000 -> NEGATIVE CONTROL OK",
+  "CONTROL G-STAND gear sweep (0.03 obstruction in the insertion path on BL-stand) box 0.50 x 0.50 x 0.50, 0.03 inside the swept envelope (x_env 134.570 head frame), static gap 0.395: swept 7.50e-03 mm3, min 0.000 -> NEGATIVE CONTROL OK",
+  "WORLD D5 BL-stand front-low +5.00 deg (units.json axle centres), body trim 10.00",
+  "WORLD D5 BR-stand front-low +5.00 deg (units.json axle centres), body trim 10.00",
+  "WORLD D5 N-stand front-low n/a (single axle: n/a), body trim n/a",
+  "WORLD D5 WL-stand front-low +14.00 deg (units.json axle centres), body trim 19.00",
+  "WORLD D5 WR-stand front-low +14.00 deg (units.json axle centres), body trim 19.00",
+  "GATE G-STAND A1-world (D5, stand mains, from transformed axle centres) BL-stand +5.00 (exp +5.0 +- 0.5); BR-stand +5.00 (exp +5.0 +- 0.5); WL-stand +14.00 (exp +14.0 +- 0.5); WR-stand +14.00 (exp +14.0 +- 0.5) -> PASS",
+  "CONTROL G-STAND A1-world (e: D8 matrix) BL-stand +2.00; BR-stand +2.00; WL-stand +11.00; WR-stand +11.00 -> NEGATIVE CONTROL OK",
+  "CONTROL G-STAND A1-world (e: D15 matrix) BL-stand -5.00; BR-stand -5.00; WL-stand +4.00; WR-stand +4.00 -> NEGATIVE CONTROL OK",
+  "CONTROL G-STAND A1-world (b: common trim 14.5 on both mains) BL-stand +9.50; BR-stand +9.50; WL-stand +9.50; WR-stand +9.50 -> NEGATIVE CONTROL OK",
+  "CONTROL G-STAND A1-world (c: trim sign reversed) BL-stand -15.00; BR-stand -15.00; WL-stand -24.00; WR-stand -24.00 -> NEGATIVE CONTROL OK",
+  "CONTROL G-STAND A1-world (A1(b) / G-STAND (b): table set on the D5 stand) BL-table -5.00; BR-table -5.00; WL-table -4.94; WR-table -4.94 -> NEGATIVE CONTROL OK",
+  "A1-INPUT table set BL-table posed on the D5 stand: world front-low -5.00 deg (units.json axle centres) - A1 must FAIL this",
+  "A1-INPUT table set BR-table posed on the D5 stand: world front-low -5.00 deg (units.json axle centres) - A1 must FAIL this",
+  "A1-INPUT table set N-table posed on the D5 stand: world front-low -5.00 deg (tyre bottoms) - A1 must FAIL this",
+  "A1-INPUT table set WL-table posed on the D5 stand: world front-low -4.94 deg (units.json axle centres) - A1 must FAIL this",
+  "A1-INPUT table set WR-table posed on the D5 stand: world front-low -4.94 deg (units.json axle centres) - A1 must FAIL this"
+ ]
+}

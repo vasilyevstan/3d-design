@@ -1,0 +1,32 @@
+== p4-u11b-reopened: 44 faces (44 per set)
+  hub target 2.50: 4 faces, visible diameter 2.499..2.499, deposited hub body 2.498..2.498
+  hub target 2.70: 40 faces, visible diameter 2.694..2.694, deposited hub body 2.691..2.691
+  hub coverage min 99.3% | centre max 0.009 | visible diameter 2.499..2.694 (main 2.70 / nose 2.50) | ring charcoal min 100.0% alloy max 0.0% | tread charcoal min 100.0%
+  N-stand cylinder white (binding, horizontal disc): (1.0, (0.05164, 59), 'white')
+  INFO N-stand piston horizontal-disc alloy fraction 1.000 at (t, layer) (0.05882, 31) - not binding (A9 5.1): the disc denominator sums the alloy and white capsule unions, so their overlap (0.00000 mm2 here) is counted twice; white-only area 0.00000 mm2
+  N-stand piston probe: 125 binding stations t 0.000..0.954 (0.0200 mm apart), worst alloy 360/360 = 100.0% at t 0.00000, max unsampled 0/360 at t 0.00000 | report-only within 0.12 of gland: t 0.9615 alloy 360 white 0 mixed 0 uns 0, t 0.9692 alloy 360 white 0 mixed 0 uns 0, t 0.9769 alloy 360 white 0 mixed 0 uns 0, t 0.9846 alloy 209 white 151 mixed 0 uns 0, t 0.9923 alloy 185 white 175 mixed 0 uns 0, t 1.0000 alloy 135 white 225 mixed 0 uns 0
+  WR-stand cylinder white (binding, horizontal disc): (0.996, (0.08589, 64), 'white')
+  INFO WR-stand piston horizontal-disc alloy fraction 0.920 at (t, layer) (0.94737, 55) - not binding (A9 5.1): the disc denominator sums the alloy and white capsule unions, so their overlap (0.02010 mm2 here) is counted twice; white-only area 0.01748 mm2
+  WR-stand piston probe: 138 binding stations t 0.000..0.951 (0.0199 mm apart), worst alloy 360/360 = 100.0% at t 0.00000, max unsampled 0/360 at t 0.00000 | report-only within 0.12 of gland: t 0.9583 alloy 360 white 0 mixed 0 uns 0, t 0.9653 alloy 360 white 0 mixed 0 uns 0, t 0.9722 alloy 360 white 0 mixed 0 uns 0, t 0.9792 alloy 360 white 0 mixed 0 uns 0, t 0.9861 alloy 304 white 56 mixed 0 uns 0, t 0.9931 alloy 277 white 83 mixed 0 uns 0, t 1.0000 alloy 220 white 140 mixed 0 uns 0
+  WL-stand cylinder white (binding, horizontal disc): (0.995, (0.08589, 64), 'white')
+  INFO WL-stand piston horizontal-disc alloy fraction 0.921 at (t, layer) (0.94737, 55) - not binding (A9 5.1): the disc denominator sums the alloy and white capsule unions, so their overlap (0.01985 mm2 here) is counted twice; white-only area 0.01736 mm2
+  WL-stand piston probe: 138 binding stations t 0.000..0.951 (0.0199 mm apart), worst alloy 360/360 = 100.0% at t 0.00000, max unsampled 0/360 at t 0.00000 | report-only within 0.12 of gland: t 0.9583 alloy 360 white 0 mixed 0 uns 0, t 0.9653 alloy 360 white 0 mixed 0 uns 0, t 0.9722 alloy 360 white 0 mixed 0 uns 0, t 0.9792 alloy 360 white 0 mixed 0 uns 0, t 0.9861 alloy 306 white 53 mixed 1 uns 0, t 0.9931 alloy 276 white 84 mixed 0 uns 0, t 1.0000 alloy 220 white 140 mixed 0 uns 0
+  BR-stand cylinder white (binding, horizontal disc): (1.0, (0.05405, 67), 'white')
+  INFO BR-stand piston horizontal-disc alloy fraction 1.000 at (t, layer) (0.05634, 35) - not binding (A9 5.1): the disc denominator sums the alloy and white capsule unions, so their overlap (0.00000 mm2 here) is counted twice; white-only area 0.00000 mm2
+  BR-stand piston probe: 175 binding stations t 0.000..0.967 (0.0200 mm apart), worst alloy 360/360 = 100.0% at t 0.00000, max unsampled 0/360 at t 0.00000 | report-only within 0.12 of gland: t 0.9722 alloy 360 white 0 mixed 0 uns 0, t 0.9778 alloy 360 white 0 mixed 0 uns 0, t 0.9833 alloy 360 white 0 mixed 0 uns 0, t 0.9889 alloy 320 white 40 mixed 0 uns 0, t 0.9944 alloy 263 white 97 mixed 0 uns 0, t 1.0000 alloy 220 white 140 mixed 0 uns 0
+  BL-stand cylinder white (binding, horizontal disc): (1.0, (0.05405, 67), 'white')
+  INFO BL-stand piston horizontal-disc alloy fraction 1.000 at (t, layer) (0.05634, 35) - not binding (A9 5.1): the disc denominator sums the alloy and white capsule unions, so their overlap (0.00000 mm2 here) is counted twice; white-only area 0.00000 mm2
+  BL-stand piston probe: 175 binding stations t 0.000..0.967 (0.0200 mm apart), worst alloy 360/360 = 100.0% at t 0.00000, max unsampled 0/360 at t 0.00000 | report-only within 0.12 of gland: t 0.9722 alloy 360 white 0 mixed 0 uns 0, t 0.9778 alloy 360 white 0 mixed 0 uns 0, t 0.9833 alloy 360 white 0 mixed 0 uns 0, t 0.9889 alloy 320 white 40 mixed 0 uns 0, t 0.9944 alloy 250 white 110 mixed 0 uns 0, t 1.0000 alloy 202 white 158 mixed 0 uns 0
+GATE G-COLOUR p4-u11b-reopened PASS (0 fails)
+  control (a one hub suppressed): BR-stand ax0 w+ f+: cov 58.8% centre 9.000 tread 100.0% ring alloy 0.0% -> NEGATIVE CONTROL OK
+  control (b one hub on tool 2 (charcoal)): BR-stand ax0 w+ f+: cov 0.0% centre 9.000 tread 100.0% ring alloy 0.0% -> NEGATIVE CONTROL OK
+  control (c a hub 0.30 off axis): BR-stand ax0 w+ f+: cov 86.0% centre 0.300 tread 100.0% ring alloy 0.0% -> NEGATIVE CONTROL OK
+  control (d a tread band in alloy): BR-stand ax0 w+ f+: cov 99.7% centre 0.016 tread 0.0% ring alloy 31.6% -> NEGATIVE CONTROL OK
+  control (e 30 deg outer-bead colour swap at t 0.94) on N-stand: 6 failing binding stations t 0.915..0.954; N-stand piston probe t 0.91538 (0.220 from gland, z 5.981): alloy 330/360 sampled = 91.7% < 95% (white 30 mixed 0 other 0) -> NEGATIVE CONTROL OK
+  control (e 30 deg outer-bead colour swap at t 0.94) on WR-stand: 7 failing binding stations t 0.910..0.951; WR-stand piston probe t 0.90972 (0.259 from gland, z 6.463): alloy 336/360 sampled = 93.3% < 95% (white 24 mixed 0 other 0) -> NEGATIVE CONTROL OK
+  control (e 30 deg outer-bead colour swap at t 0.94) on WL-stand: 7 failing binding stations t 0.910..0.951; WL-stand piston probe t 0.90972 (0.259 from gland, z 6.463): alloy 336/360 sampled = 93.3% < 95% (white 24 mixed 0 other 0) -> NEGATIVE CONTROL OK
+  control (e 30 deg outer-bead colour swap at t 0.94) on BR-stand: 11 failing binding stations t 0.911..0.967; BR-stand piston probe t 0.91111 (0.320 from gland, z 7.293): alloy 335/360 sampled = 93.1% < 95% (white 25 mixed 0 other 0) -> NEGATIVE CONTROL OK
+  control (e 30 deg outer-bead colour swap at t 0.94) on BL-stand: 11 failing binding stations t 0.911..0.967; BL-stand piston probe t 0.91111 (0.320 from gland, z 7.293): alloy 335/360 sampled = 93.1% < 95% (white 25 mixed 0 other 0) -> NEGATIVE CONTROL OK
+G-COLOUR overall PASS
+MEMGUARD done rc 0 peak RSS 0.27 GB
+exit 0

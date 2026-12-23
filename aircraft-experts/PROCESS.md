@@ -43,7 +43,8 @@
   agents; read every finished agent at once and assign its next step; compare the newest file time in each output folder
   with the previous check.
 - Below 5 GiB free, delete only the Bambu CLI temp folders (`$TMPDIR/bamboo_model/<day>/<time>#<pid>#<n>`) whose PID has exited,
-  and keep all scratch on the external drive. A full disk shows up as a stalled agent, not as an error.
+  and keep all scratch on the external drive. A full disk shows up as a stalled agent, not as an error. Delete leaf folders one by
+  one after checking the PID, never a `<day>` folder: the owner's open Bambu Studio keeps its project in the same tree.
 - Nothing new since the last check, or no first output by its time → ask the agent for its current work and blocker.
   Second miss → stop the agent, then take the smallest remaining scope directly or reassign it. Waiting is never the action.
 - Work outside the assignment (new trials, tuning, extra reports or reviews) → stop it and restate the objective.

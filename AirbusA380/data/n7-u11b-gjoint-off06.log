@@ -1,0 +1,121 @@
+SOURCE P1/P2 k13 post-p1: {'Metadata/plate_4.gcode': 'f65c4a99', 'Metadata/plate_3.gcode': '106e8fd7', 'Metadata/plate_2.gcode': 'eb4d13c3', 'Metadata/plate_1.gcode': 'db980900'} | published AirbusA380.gcode.3mf c50f00ab {'Metadata/plate_1.gcode': 'db980900', 'Metadata/plate_2.gcode': 'eb4d13c3', 'Metadata/plate_3.gcode': '106e8fd7', 'Metadata/plate_4.gcode': 'c8bb753c', 'Metadata/plate_5.gcode': '5095ee85', 'Metadata/plate_6.gcode': 'f65c4a99'}
+SOURCE P1 (plate_1 db980900) and P2 (plate_2 eb4d13c3) byte-equal in published 3MF: True
+PLATE p4-off06 units ['N-stand', 'WR-stand', 'WL-stand', 'BR-stand', 'BL-stand'] layers 175
+INFO G-JOINT N-stand shoulder band first contact at raise -0.14: 3128 columns (1.251 mm2) at x 18.82..20.54 y -1.34..1.40, unit z 16.09..16.09 (CAD pose) meets host z 15.95..15.95 (body frame)
+INFO G-JOINT N-stand tip band first contact at raise +0.10: 817 columns (0.327 mm2) at x 21.00..21.18 y -0.82..0.86, unit z 19.32..19.32 (CAD pose) meets host z 19.43..19.43 (body frame)
+CONTROL G-JOINT N-stand (fx) C05 off-centre fixture (true 1.816) rows (fixture): yaw 1.82 rock 0.00 worst 1.82 deg (<=1.5); INFO old A3 rule 0.677 deg -> NEGATIVE CONTROL OK
+CONTROL G-JOINT N-stand (y1L+) literal 0.10 bead on the wall end (positive non-bearing case: deep recess, stays 0.452..0.452 above the support line) rows [0.9]: yaw 0.03 rock 0.00 worst 0.03 deg (<=1.5) -> POSITIVE NON-BEARING CASE (not counted; see yb*)
+CONTROL G-JOINT N-stand (y1L-) literal 0.10 bead on the wall end (positive non-bearing case: deep recess, stays 0.422..0.422 above the support line) rows [-0.9]: yaw 0.03 rock 0.00 worst 0.03 deg (<=1.5) -> POSITIVE NON-BEARING CASE (not counted; see yb*)
+CONTROL G-JOINT N-stand (yb0) real 0.10 bead on measured bearing contact y -0.643 rows [-0.771, -0.643, -0.514]: yaw 4.88 rock 0.00 worst 4.88 deg (<=1.5) -> NEGATIVE CONTROL OK
+CONTROL G-JOINT N-stand (yb1) real 0.10 bead on measured bearing contact y +0.643 rows [0.514, 0.643, 0.771]: yaw 4.95 rock 0.00 worst 4.95 deg (<=1.5) -> NEGATIVE CONTROL OK
+CONTROL G-JOINT N-stand (y1+) bearing-line comparator 0.10 at the wall end rows [0.9]: yaw 3.74 rock 0.00 worst 3.74 deg (<=1.5) -> NEGATIVE CONTROL OK
+CONTROL G-JOINT N-stand (y1-) bearing-line comparator 0.10 at the wall end rows [-0.9]: yaw 3.68 rock 0.00 worst 3.68 deg (<=1.5) -> NEGATIVE CONTROL OK
+CONTROL G-JOINT N-stand (y2) bearing-line comparator 0.10 at the centre rows [0.0]: yaw 8.87 rock 17.68 worst 8.87 deg (<=1.5) -> NEGATIVE CONTROL OK
+CONTROL G-JOINT N-stand (y3) 0.10 x 0.6 recess at the centre rows [-0.257, -0.129, 0.0, 0.129, 0.257]: yaw 0.03 rock 0.00 worst 0.03 deg (<=1.5) -> POSITIVE CONTROL OK
+CONTROL G-JOINT N-stand (a) key swollen 0.122/side: clearance X -0.016 Y -0.035 -> NEGATIVE CONTROL OK
+CONTROL G-JOINT N-stand (b) wrong hand (mirror Y) at nominal pose: sides {'X+': 0.005, 'X-': 0.043, 'Y+': 0.066, 'Y-': -0.02}, clearance X 0.024 Y 0.023 -> NEGATIVE CONTROL OK; INFO best escape (centred) min clearance 0.023 (insertable: NOT mistake-proof, README hand check)
+CONTROL G-JOINT N-stand (b) 180 deg at nominal pose: sides {'X+': 0.022, 'X-': 0.017, 'Y+': 0.066, 'Y-': 0.105}, clearance X 0.019 Y 0.085 -> NEGATIVE CONTROL OK; INFO best escape (centred) min clearance 0.019 (insertable: NOT mistake-proof, README hand check)
+CONTROL G-JOINT N-stand (c) roof ledge 0.04 before the shoulder: tip -0.040, seat dz -0.185 (dev -0.100) -> NEGATIVE CONTROL OK
+CONTROL G-JOINT N-stand (d) 0.11 early boss 0.16x0.16 (0.0256 mm2) at (19.36, 0.98): seat dz -0.255 (dev -0.170) -> NEGATIVE CONTROL OK
+INFO G-JOINT N-stand boss 0.11x0.11 (0.0121 mm2, INFO) at (19.34, 1.04): seat dz -0.145 (dev -0.060) -> detected
+CONTROL G-JOINT N-stand (e) Y shift 0.30: seat dz +0.455 (dev +0.540, blocked ['shoulder', 'tip']), Y offset 0.297, min side gap -0.210 -> NEGATIVE CONTROL OK
+INFO G-JOINT N-stand old (f) unit seated 0.05 low (A6: superseded, residual +-0.05 can only fail both ways when |r| < 0.020): seat dz -0.195 (dev -0.110) -> fails
+INFO G-JOINT N-stand old (f) unit seated 0.05 high (A6: superseded, residual +-0.05 can only fail both ways when |r| < 0.020): seat dz -0.095 (dev -0.010) -> passes (old control blind here)
+CONTROL G-JOINT N-stand (f) A6 corrected: measured seat shifted low by 0.110 (= 0.030 + |r| 0.060 + 0.020): seat dz -0.255 (dev -0.170, band +-0.03) -> NEGATIVE CONTROL OK
+CONTROL G-JOINT N-stand (f) A6 corrected: measured seat shifted high by 0.110 (= 0.030 + |r| 0.060 + 0.020): seat dz -0.035 (dev +0.050, band +-0.03) -> NEGATIVE CONTROL OK
+GATE G-JOINT N-stand  clearance X 0.102 Y 0.084 per side (0.06-0.12; sides X+ 0.004 X- 0.200 Y+ 0.103 Y- 0.065) | insertion free | seat dz -0.145 vs datum CAD placement -0.085 (residual -0.060, +-0.03; INFO land - CAD shoulder -0.160; shoulder stop -0.14 tip stop 0.1 pad stop None, start counts (0, 0, 0)) | tip 0.240 (>=0.10) | engagement 3.25 (>=2.0) | yaw (A9 support edges through the pushed point y 0) 0.03, rock range 0.00, worst 0.03 deg (<=1.5; support contacts (y, g) [[-0.6429, 0.0045], [0.6429, 0.0038]], edge angles [-0.0313]; INFO old A3 outer hull + asin(proud/1.10) 0.03, centre proud +0.000; INFO worst single level 0.24 at z 17.50, old L/R yaw 0.12, wall range 0.007) free 4.39 (report, cap 6) | station aft +0.004 Y 0.019 | (f) A6 +-(0.050+|r|) low/high both fail (OK) -> FAIL
+INFO G-JOINT WR-stand shoulder band first contact at raise +0.00: 67 columns (0.027 mm2) at x 132.80..133.30 y 24.71..25.70, unit z 14.32..14.47 (CAD pose) meets host z 14.32..14.47 (body frame)
+INFO G-JOINT WR-stand tip band first contact at raise +0.21: 162 columns (0.065 mm2) at x 133.72..134.90 y 23.86..25.09, unit z 17.28..17.28 (CAD pose) meets host z 17.49..17.49 (body frame)
+CONTROL G-JOINT WR-stand (fx) C05 off-centre fixture (true 1.816) rows (fixture): yaw 1.82 rock 0.00 worst 1.82 deg (<=1.5); INFO old A3 rule 0.677 deg -> NEGATIVE CONTROL OK
+CONTROL G-JOINT WR-stand (y1L+) literal 0.10 bead on the wall end rows [0.915]: yaw 2.53 rock 0.00 worst 2.53 deg (<=1.5) -> NEGATIVE CONTROL OK
+CONTROL G-JOINT WR-stand (y1L-) literal 0.10 bead on the wall end rows [-0.915]: yaw 3.37 rock 0.00 worst 3.37 deg (<=1.5) -> NEGATIVE CONTROL OK
+CONTROL G-JOINT WR-stand (yb0) real 0.10 bead on measured bearing contact y -0.915 rows [-0.915, -0.784]: yaw 3.65 rock 0.00 worst 3.65 deg (<=1.5) -> NEGATIVE CONTROL OK
+CONTROL G-JOINT WR-stand (yb1) real 0.10 bead on measured bearing contact y +0.784 rows [0.654, 0.784, 0.915]: yaw 3.65 rock 0.00 worst 3.65 deg (<=1.5) -> NEGATIVE CONTROL OK
+CONTROL G-JOINT WR-stand (y1+) bearing-line comparator 0.10 at the wall end rows [0.915]: yaw 3.13 rock 0.00 worst 3.13 deg (<=1.5) -> NEGATIVE CONTROL OK
+CONTROL G-JOINT WR-stand (y1-) bearing-line comparator 0.10 at the wall end rows [-0.915]: yaw 3.37 rock 0.00 worst 3.37 deg (<=1.5) -> NEGATIVE CONTROL OK
+CONTROL G-JOINT WR-stand (y2) bearing-line comparator 0.10 at the centre rows [0.0]: yaw 7.27 rock 13.50 worst 7.27 deg (<=1.5) -> NEGATIVE CONTROL OK
+CONTROL G-JOINT WR-stand (y3) 0.10 x 0.6 recess at the centre rows [-0.261, -0.131, 0.0, 0.131, 0.261]: yaw 0.00 rock 0.00 worst 0.00 deg (<=1.5) -> POSITIVE CONTROL OK
+CONTROL G-JOINT WR-stand (a) key swollen 0.110/side: clearance X -0.020 Y -0.024 -> NEGATIVE CONTROL OK
+CONTROL G-JOINT WR-stand (b) wrong hand (mirror Y) at nominal pose: sides {'X+': -0.01, 'X-': -0.01, 'Y+': -0.05, 'Y-': 0.106}, clearance X -0.010 Y 0.028 -> NEGATIVE CONTROL OK; INFO best escape (centred) min clearance -0.010 (blocked)
+CONTROL G-JOINT WR-stand (b) 180 deg at nominal pose: sides {'X+': -0.01, 'X-': -0.01, 'Y+': -0.05, 'Y-': 0.106}, clearance X -0.010 Y 0.028 -> NEGATIVE CONTROL OK; INFO best escape (centred) min clearance -0.010 (blocked)
+CONTROL G-JOINT WR-stand (c) roof ledge 0.04 before the shoulder: tip -0.040, seat dz -0.045 (dev -0.045) -> NEGATIVE CONTROL OK
+CONTROL G-JOINT WR-stand (d) 0.11 early boss 0.16x0.16 (0.0256 mm2) at (132.54, 26.22): seat dz -0.115 (dev -0.115) -> NEGATIVE CONTROL OK
+INFO G-JOINT WR-stand boss 0.11x0.11 (0.0121 mm2, INFO) at (132.50, 26.24): seat dz -0.015 (dev -0.015) -> NOT detected (below the 0.015 mm2 contact rule; disclosed)
+CONTROL G-JOINT WR-stand (e) Y shift 0.30: seat dz -0.035 (dev -0.035, blocked ['tip']), Y offset 0.299, min side gap -0.210 -> NEGATIVE CONTROL OK
+INFO G-JOINT WR-stand old (f) unit seated 0.05 low (A6: superseded, residual +-0.05 can only fail both ways when |r| < 0.020): seat dz -0.055 (dev -0.055) -> fails
+INFO G-JOINT WR-stand old (f) unit seated 0.05 high (A6: superseded, residual +-0.05 can only fail both ways when |r| < 0.020): seat dz +0.045 (dev +0.045) -> fails
+CONTROL G-JOINT WR-stand (f) A6 corrected: measured seat shifted low by 0.055 (= 0.030 + |r| 0.005 + 0.020): seat dz -0.060 (dev -0.060, band +-0.03) -> NEGATIVE CONTROL OK
+CONTROL G-JOINT WR-stand (f) A6 corrected: measured seat shifted high by 0.055 (= 0.030 + |r| 0.005 + 0.020): seat dz +0.050 (dev +0.050, band +-0.03) -> NEGATIVE CONTROL OK
+GATE G-JOINT WR-stand clearance X 0.090 Y 0.089 per side (0.06-0.12; sides X+ -0.010 X- 0.190 Y+ 0.112 Y- 0.065) | insertion free | seat dz -0.005 vs datum CAD placement +0.000 (residual -0.005, +-0.03; INFO land - CAD shoulder -0.120; shoulder stop 0.0 tip stop 0.21 pad stop 0.15, start counts (0, 0, 0)) | tip 0.210 (>=0.10) | engagement 2.55 (>=2.0) | yaw (A9 support edges through the pushed point y 0) 0.00, rock range 0.00, worst 0.00 deg (<=1.5; support contacts (y, g) [[-0.915, -0.01], [0.7843, -0.01]], edge angles [0.0]; INFO old A3 outer hull + asin(proud/1.10) 0.00, centre proud +0.000; INFO worst single level 0.00 at z 16.90, old L/R yaw 0.24, wall range 0.103) free 4.62 (report, cap 6) | station aft -0.010 Y 0.024 | (f) A6 +-(0.050+|r|) low/high both fail (OK) -> PASS
+INFO G-JOINT WL-stand shoulder band first contact at raise +0.00: 67 columns (0.027 mm2) at x 132.80..133.30 y -25.69..-24.69, unit z 14.33..14.47 (CAD pose) meets host z 14.33..14.47 (body frame)
+INFO G-JOINT WL-stand tip band first contact at raise +0.21: 198 columns (0.079 mm2) at x 133.72..134.90 y -25.09..-23.85, unit z 17.28..17.28 (CAD pose) meets host z 17.49..17.49 (body frame)
+CONTROL G-JOINT WL-stand (fx) C05 off-centre fixture (true 1.816) rows (fixture): yaw 1.82 rock 0.00 worst 1.82 deg (<=1.5); INFO old A3 rule 0.677 deg -> NEGATIVE CONTROL OK
+CONTROL G-JOINT WL-stand (y1L+) literal 0.10 bead on the wall end rows [0.915]: yaw 3.37 rock 0.00 worst 3.37 deg (<=1.5) -> NEGATIVE CONTROL OK
+CONTROL G-JOINT WL-stand (y1L-) literal 0.10 bead on the wall end rows [-0.915]: yaw 2.53 rock 0.00 worst 2.53 deg (<=1.5) -> NEGATIVE CONTROL OK
+CONTROL G-JOINT WL-stand (yb0) real 0.10 bead on measured bearing contact y -0.784 rows [-0.915, -0.784, -0.654]: yaw 3.65 rock 0.00 worst 3.65 deg (<=1.5) -> NEGATIVE CONTROL OK
+CONTROL G-JOINT WL-stand (yb1) real 0.10 bead on measured bearing contact y +0.915 rows [0.784, 0.915]: yaw 3.65 rock 0.00 worst 3.65 deg (<=1.5) -> NEGATIVE CONTROL OK
+CONTROL G-JOINT WL-stand (y1+) bearing-line comparator 0.10 at the wall end rows [0.915]: yaw 3.37 rock 0.00 worst 3.37 deg (<=1.5) -> NEGATIVE CONTROL OK
+CONTROL G-JOINT WL-stand (y1-) bearing-line comparator 0.10 at the wall end rows [-0.915]: yaw 3.13 rock 0.00 worst 3.13 deg (<=1.5) -> NEGATIVE CONTROL OK
+CONTROL G-JOINT WL-stand (y2) bearing-line comparator 0.10 at the centre rows [0.0]: yaw 7.27 rock 13.50 worst 7.27 deg (<=1.5) -> NEGATIVE CONTROL OK
+CONTROL G-JOINT WL-stand (y3) 0.10 x 0.6 recess at the centre rows [-0.261, -0.131, 0.0, 0.131, 0.261]: yaw 0.00 rock 0.00 worst 0.00 deg (<=1.5) -> POSITIVE CONTROL OK
+CONTROL G-JOINT WL-stand (a) key swollen 0.110/side: clearance X -0.020 Y -0.024 -> NEGATIVE CONTROL OK
+CONTROL G-JOINT WL-stand (b) wrong hand (mirror Y) at nominal pose: sides {'X+': -0.01, 'X-': -0.01, 'Y+': 0.106, 'Y-': -0.05}, clearance X -0.010 Y 0.028 -> NEGATIVE CONTROL OK; INFO best escape (centred) min clearance -0.010 (blocked)
+CONTROL G-JOINT WL-stand (b) 180 deg at nominal pose: sides {'X+': -0.01, 'X-': -0.01, 'Y+': 0.106, 'Y-': -0.05}, clearance X -0.010 Y 0.028 -> NEGATIVE CONTROL OK; INFO best escape (centred) min clearance -0.010 (blocked)
+CONTROL G-JOINT WL-stand (c) roof ledge 0.04 before the shoulder: tip -0.040, seat dz -0.045 (dev -0.045) -> NEGATIVE CONTROL OK
+CONTROL G-JOINT WL-stand (d) 0.11 early boss 0.16x0.16 (0.0256 mm2) at (132.54, -26.19): seat dz -0.115 (dev -0.115) -> NEGATIVE CONTROL OK
+INFO G-JOINT WL-stand boss 0.11x0.11 (0.0121 mm2, INFO) at (132.54, -26.23): seat dz -0.015 (dev -0.015) -> NOT detected (below the 0.015 mm2 contact rule; disclosed)
+CONTROL G-JOINT WL-stand (e) Y shift 0.30: seat dz +0.045 (dev +0.045, blocked ['shoulder', 'tip']), Y offset 0.299, min side gap -0.210 -> NEGATIVE CONTROL OK
+INFO G-JOINT WL-stand old (f) unit seated 0.05 low (A6: superseded, residual +-0.05 can only fail both ways when |r| < 0.020): seat dz -0.055 (dev -0.055) -> fails
+INFO G-JOINT WL-stand old (f) unit seated 0.05 high (A6: superseded, residual +-0.05 can only fail both ways when |r| < 0.020): seat dz +0.045 (dev +0.045) -> fails
+CONTROL G-JOINT WL-stand (f) A6 corrected: measured seat shifted low by 0.055 (= 0.030 + |r| 0.005 + 0.020): seat dz -0.060 (dev -0.060, band +-0.03) -> NEGATIVE CONTROL OK
+CONTROL G-JOINT WL-stand (f) A6 corrected: measured seat shifted high by 0.055 (= 0.030 + |r| 0.005 + 0.020): seat dz +0.050 (dev +0.050, band +-0.03) -> NEGATIVE CONTROL OK
+GATE G-JOINT WL-stand clearance X 0.090 Y 0.089 per side (0.06-0.12; sides X+ -0.010 X- 0.190 Y+ 0.065 Y- 0.112) | insertion free | seat dz -0.005 vs datum CAD placement +0.000 (residual -0.005, +-0.03; INFO land - CAD shoulder -0.120; shoulder stop 0.0 tip stop 0.21 pad stop 0.15, start counts (0, 0, 0)) | tip 0.210 (>=0.10) | engagement 2.55 (>=2.0) | yaw (A9 support edges through the pushed point y 0) 0.00, rock range 0.00, worst 0.00 deg (<=1.5; support contacts (y, g) [[-0.7843, -0.01], [0.915, -0.01]], edge angles [0.0]; INFO old A3 outer hull + asin(proud/1.10) 0.00, centre proud +0.000; INFO worst single level 0.01 at z 14.70, old L/R yaw 0.25, wall range 0.102) free 4.62 (report, cap 6) | station aft -0.010 Y 0.024 | (f) A6 +-(0.050+|r|) low/high both fail (OK) -> PASS
+INFO G-JOINT BR-stand shoulder band first contact at raise -0.16: 93 columns (0.037 mm2) at x 146.92..147.04 y 9.63..10.03, unit z 8.43..8.45 (CAD pose) meets host z 8.27..8.29 (body frame)
+INFO G-JOINT BR-stand tip band first contact at raise +0.11: 2505 columns (1.002 mm2) at x 147.18..148.68 y 9.45..11.65, unit z 11.76..11.76 (CAD pose) meets host z 11.87..11.87 (body frame)
+CONTROL G-JOINT BR-stand (fx) C05 off-centre fixture (true 1.816) rows (fixture): yaw 1.82 rock 0.00 worst 1.82 deg (<=1.5); INFO old A3 rule 0.677 deg -> NEGATIVE CONTROL OK
+CONTROL G-JOINT BR-stand (y1L+) literal 0.10 bead on the wall end rows [0.9]: yaw 3.11 rock 0.00 worst 3.11 deg (<=1.5) -> NEGATIVE CONTROL OK
+CONTROL G-JOINT BR-stand (y1L-) literal 0.10 bead on the wall end rows [-0.9]: yaw 3.25 rock 0.00 worst 3.25 deg (<=1.5) -> NEGATIVE CONTROL OK
+CONTROL G-JOINT BR-stand (yb0) real 0.10 bead on measured bearing contact y -0.129 rows [-0.257, -0.129, -0.0]: yaw 6.39 rock 3.33 worst 6.39 deg (<=1.5) -> NEGATIVE CONTROL OK
+CONTROL G-JOINT BR-stand (yb1) real 0.10 bead on measured bearing contact y +0.643 rows [0.514, 0.643, 0.771]: yaw 4.27 rock 0.00 worst 4.27 deg (<=1.5) -> NEGATIVE CONTROL OK
+CONTROL G-JOINT BR-stand (y1+) bearing-line comparator 0.10 at the wall end rows [0.9]: yaw 3.36 rock 0.00 worst 3.36 deg (<=1.5) -> NEGATIVE CONTROL OK
+CONTROL G-JOINT BR-stand (y1-) bearing-line comparator 0.10 at the wall end rows [-0.9]: yaw 3.43 rock 0.00 worst 3.43 deg (<=1.5) -> NEGATIVE CONTROL OK
+CONTROL G-JOINT BR-stand (y2) bearing-line comparator 0.10 at the centre rows [-0.0]: yaw 6.83 rock 13.52 worst 6.83 deg (<=1.5) -> NEGATIVE CONTROL OK
+CONTROL G-JOINT BR-stand (y3) 0.10 x 0.6 recess at the centre rows [-0.257, -0.129, -0.0, 0.129, 0.257]: yaw 0.23 rock 0.00 worst 0.23 deg (<=1.5) -> POSITIVE CONTROL OK
+CONTROL G-JOINT BR-stand (a) key swollen 0.112/side: clearance X -0.019 Y -0.035 -> NEGATIVE CONTROL OK
+CONTROL G-JOINT BR-stand (b) wrong hand (mirror Y) at nominal pose: sides {'X+': -0.01, 'X-': 0.042, 'Y+': 0.061, 'Y-': 0.042}, clearance X 0.016 Y 0.052 -> NEGATIVE CONTROL OK; INFO best escape (centred) min clearance 0.016 (insertable: NOT mistake-proof, README hand check)
+CONTROL G-JOINT BR-stand (b) 180 deg at nominal pose: sides {'X+': -0.01, 'X-': 0.041, 'Y+': 0.063, 'Y-': 0.042}, clearance X 0.016 Y 0.053 -> NEGATIVE CONTROL OK; INFO best escape (centred) min clearance 0.016 (insertable: NOT mistake-proof, README hand check)
+CONTROL G-JOINT BR-stand (c) roof ledge 0.04 before the shoulder: tip -0.040, seat dz -0.205 (dev -0.092) -> NEGATIVE CONTROL OK
+CONTROL G-JOINT BR-stand (d) 0.11 early boss 0.16x0.16 (0.0256 mm2) at (147.04, 9.61): seat dz -0.275 (dev -0.162) -> NEGATIVE CONTROL OK
+INFO G-JOINT BR-stand boss 0.11x0.11 (0.0121 mm2, INFO) at (147.04, 9.57): seat dz -0.175 (dev -0.062) -> detected
+CONTROL G-JOINT BR-stand (e) Y shift 0.30: seat dz -0.155 (dev -0.042, blocked ['tip']), Y offset 0.302, min side gap -0.230 -> NEGATIVE CONTROL OK
+INFO G-JOINT BR-stand old (f) unit seated 0.05 low (A6: superseded, residual +-0.05 can only fail both ways when |r| < 0.020): seat dz -0.215 (dev -0.102) -> fails
+INFO G-JOINT BR-stand old (f) unit seated 0.05 high (A6: superseded, residual +-0.05 can only fail both ways when |r| < 0.020): seat dz -0.115 (dev -0.002) -> passes (old control blind here)
+CONTROL G-JOINT BR-stand (f) A6 corrected: measured seat shifted low by 0.102 (= 0.030 + |r| 0.052 + 0.020): seat dz -0.267 (dev -0.154, band +-0.03) -> NEGATIVE CONTROL OK
+CONTROL G-JOINT BR-stand (f) A6 corrected: measured seat shifted high by 0.102 (= 0.030 + |r| 0.052 + 0.020): seat dz -0.063 (dev +0.050, band +-0.03) -> NEGATIVE CONTROL OK
+GATE G-JOINT BR-stand clearance X 0.092 Y 0.076 per side (0.06-0.12; sides X+ -0.010 X- 0.195 Y+ 0.060 Y- 0.092) | insertion free | seat dz -0.165 vs datum CAD placement -0.113 (residual -0.052, +-0.03; INFO land - CAD shoulder -0.115; shoulder stop -0.16 tip stop 0.11 pad stop None, start counts (0, 0, 0)) | tip 0.270 (>=0.10) | engagement 2.55 (>=2.0) | yaw (A9 support edges through the pushed point y 0) 0.00, rock range 0.00, worst 0.00 deg (<=1.5; support contacts (y, g) [[-0.1286, -0.01], [0.6429, -0.01]], edge angles [0.0]; INFO old A3 outer hull + asin(proud/1.10) 0.23, centre proud +0.003; INFO worst single level 0.08 at z 11.06, old L/R yaw 0.36, wall range 0.101) free 3.97 (report, cap 6) | station aft -0.010 Y 0.016 | (f) A6 +-(0.050+|r|) low/high both fail (OK) -> FAIL
+INFO G-JOINT BL-stand shoulder band first contact at raise -0.16: 75 columns (0.030 mm2) at x 146.92..147.02 y -10.02..-9.66, unit z 8.43..8.44 (CAD pose) meets host z 8.27..8.28 (body frame)
+INFO G-JOINT BL-stand tip band first contact at raise +0.11: 2586 columns (1.034 mm2) at x 147.16..148.68 y -11.66..-9.44, unit z 11.76..11.76 (CAD pose) meets host z 11.87..11.87 (body frame)
+CONTROL G-JOINT BL-stand (fx) C05 off-centre fixture (true 1.816) rows (fixture): yaw 1.82 rock 0.00 worst 1.82 deg (<=1.5); INFO old A3 rule 0.677 deg -> NEGATIVE CONTROL OK
+CONTROL G-JOINT BL-stand (y1L+) literal 0.10 bead on the wall end rows [0.9]: yaw 3.18 rock 0.00 worst 3.18 deg (<=1.5) -> NEGATIVE CONTROL OK
+CONTROL G-JOINT BL-stand (y1L-) literal 0.10 bead on the wall end rows [-0.9]: yaw 3.18 rock 0.00 worst 3.18 deg (<=1.5) -> NEGATIVE CONTROL OK
+CONTROL G-JOINT BL-stand (yb0) real 0.10 bead on measured bearing contact y -0.900 rows [-0.9, -0.771]: yaw 3.20 rock 0.00 worst 3.20 deg (<=1.5) -> NEGATIVE CONTROL OK
+CONTROL G-JOINT BL-stand (yb1) real 0.10 bead on measured bearing contact y +0.900 rows [0.771, 0.9]: yaw 3.42 rock 0.00 worst 3.42 deg (<=1.5) -> NEGATIVE CONTROL OK
+CONTROL G-JOINT BL-stand (y1+) bearing-line comparator 0.10 at the wall end rows [0.9]: yaw 3.18 rock 0.00 worst 3.18 deg (<=1.5) -> NEGATIVE CONTROL OK
+CONTROL G-JOINT BL-stand (y1-) bearing-line comparator 0.10 at the wall end rows [-0.9]: yaw 3.18 rock 0.00 worst 3.18 deg (<=1.5) -> NEGATIVE CONTROL OK
+CONTROL G-JOINT BL-stand (y2) bearing-line comparator 0.10 at the centre rows [-0.0]: yaw 6.34 rock 12.68 worst 6.34 deg (<=1.5) -> NEGATIVE CONTROL OK
+CONTROL G-JOINT BL-stand (y3) 0.10 x 0.6 recess at the centre rows [-0.257, -0.129, -0.0, 0.129, 0.257]: yaw 0.00 rock 0.00 worst 0.00 deg (<=1.5) -> POSITIVE CONTROL OK
+CONTROL G-JOINT BL-stand (a) key swollen 0.114/side: clearance X -0.018 Y -0.035 -> NEGATIVE CONTROL OK
+CONTROL G-JOINT BL-stand (b) wrong hand (mirror Y) at nominal pose: sides {'X+': -0.005, 'X-': 0.042, 'Y+': 0.051, 'Y-': 0.062}, clearance X 0.019 Y 0.056 -> NEGATIVE CONTROL OK; INFO best escape (centred) min clearance 0.019 (insertable: NOT mistake-proof, README hand check)
+CONTROL G-JOINT BL-stand (b) 180 deg at nominal pose: sides {'X+': -0.005, 'X-': 0.041, 'Y+': 0.043, 'Y-': 0.066}, clearance X 0.018 Y 0.054 -> NEGATIVE CONTROL OK; INFO best escape (centred) min clearance 0.018 (insertable: NOT mistake-proof, README hand check)
+CONTROL G-JOINT BL-stand (c) roof ledge 0.04 before the shoulder: tip -0.040, seat dz -0.205 (dev -0.092) -> NEGATIVE CONTROL OK
+CONTROL G-JOINT BL-stand (d) 0.11 early boss 0.16x0.16 (0.0256 mm2) at (147.00, -9.62): seat dz -0.275 (dev -0.162) -> NEGATIVE CONTROL OK
+INFO G-JOINT BL-stand boss 0.11x0.11 (0.0121 mm2, INFO) at (147.02, -9.56): seat dz -0.175 (dev -0.062) -> detected
+CONTROL G-JOINT BL-stand (e) Y shift 0.30: seat dz +0.455 (dev +0.568, blocked ['shoulder', 'tip']), Y offset 0.298, min side gap -0.220 -> NEGATIVE CONTROL OK
+INFO G-JOINT BL-stand old (f) unit seated 0.05 low (A6: superseded, residual +-0.05 can only fail both ways when |r| < 0.020): seat dz -0.215 (dev -0.102) -> fails
+INFO G-JOINT BL-stand old (f) unit seated 0.05 high (A6: superseded, residual +-0.05 can only fail both ways when |r| < 0.020): seat dz -0.115 (dev -0.002) -> passes (old control blind here)
+CONTROL G-JOINT BL-stand (f) A6 corrected: measured seat shifted low by 0.102 (= 0.030 + |r| 0.052 + 0.020): seat dz -0.267 (dev -0.154, band +-0.03) -> NEGATIVE CONTROL OK
+CONTROL G-JOINT BL-stand (f) A6 corrected: measured seat shifted high by 0.102 (= 0.030 + |r| 0.052 + 0.020): seat dz -0.063 (dev +0.050, band +-0.03) -> NEGATIVE CONTROL OK
+GATE G-JOINT BL-stand clearance X 0.094 Y 0.076 per side (0.06-0.12; sides X+ -0.010 X- 0.197 Y+ 0.096 Y- 0.056) | insertion free | seat dz -0.165 vs datum CAD placement -0.113 (residual -0.052, +-0.03; INFO land - CAD shoulder -0.115; shoulder stop -0.16 tip stop 0.11 pad stop None, start counts (0, 0, 0)) | tip 0.270 (>=0.10) | engagement 2.55 (>=2.0) | yaw (A9 support edges through the pushed point y 0) 0.00, rock range 0.00, worst 0.00 deg (<=1.5; support contacts (y, g) [[-0.9, -0.01], [0.9, -0.01]], edge angles [0.0]; INFO old A3 outer hull + asin(proud/1.10) 0.00, centre proud +0.000; INFO worst single level 0.53 at z 9.16, old L/R yaw 0.44, wall range 0.101) free 3.95 (report, cap 6) | station aft -0.010 Y 0.020 | (f) A6 +-(0.050+|r|) low/high both fail (OK) -> FAIL
+G-JOINT ALL FAIL; controls ALL NEGATIVE CONTROL OK
+MEMGUARD done rc 1 peak RSS 1.46 GB
+exit 1

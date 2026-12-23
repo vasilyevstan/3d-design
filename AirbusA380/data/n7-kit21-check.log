@@ -1,0 +1,36 @@
+CMD /Users/stanvasilyev/.copilot/session-state/12735012-4491-402b-80f4-5fe130e0a430/files/stand-env/bin/python -u scripts/kit21_check.py out/AirbusA380.gcode.3mf
+GATE K-BYTES AirbusA380.gcode.3mf: 7 plates byte-equal to their sources (SHA-256 + stored md5), release identity (N plates, 0 objects, 0 items, 0 external meshes): PASS | sha256 eee1ed3838b8cad8e969ad8cb7109ed5d66ef618ce6062be9f5858eabb910af7
+NEGATIVE CONTROL OK K-BYTES: one byte flipped in P1 / P4 (zip CRC valid), held t1r1 P1 / published N6 P4 / pre-reopen u11b/p4 P4 bytes swapped in with md5 recomputed -> FAIL on [((1,), [1]), ((4,), [4]), ('held t1r1 P1', [1]), ('u11b/p4 pre-reopen P4', [4]), ('old P4', [4])]
+  P1 kit db980900  published plate 1 db980900  (kept) P1 body (published N6 P1 = tail fallback N6-P1-TF5)
+  P2 kit eb4d13c3  published plate 2 eb4d13c3  (kept) P2 flying surfaces (published)
+  P3 kit 106e8fd7  published plate 3 106e8fd7  (kept) P3 powerplants (published)
+  P4 kit f0eaf62e  published plate 4 c8bb753c  (new) P4 stand gear set (N7 u11b final u11b/p4, reopened re-slice)
+  P5 kit c8bb753c  published plate 4 c8bb753c  (kept) P5 table set: N6 fb4 level and take-off bogies, nose wheels (published N6 P4)
+  P6 kit 50516a36  published plate 6 f65c4a99  (new) P6 stand 5 deg D5 and nose doors (run5)
+  P7 kit 5095ee85  published plate 5 5095ee85  (kept) P7 table set: N6 gear legs (published N6 P5)
+GATE B0 P1 (= N6-P1-TF5)/P2/P3 byte-equal to published c50f00ab, P5/P7 = published N6 P4/P5 (N6 table set), P4/P6 new, P4 = reopened u11b/p4 f0eaf62e, P6 = run5 50516a36 (peg proof = the A4/A5 run5-vs-N6 evidence on the same byte pair, not 'equal to N6 P6'): PASS
+NEGATIVE CONTROL OK B0: one byte flipped in each kept plate, published P4 or the pre-reopen u11b/p4 in place of the new P4, P6 off by one byte, held t1r1 in place of P1 -> FAIL each: [(1, True), (2, True), (3, True), (5, True), (7, True), ('P4 = published N6 P4', True), ('P4 = pre-reopen u11b/p4', True), ('P1 = held t1r1', True), ('P6 off by one byte', True)]
+SLOTS P1 metadata [1, 2, 3, 4] ['#F3F1E9', '#383C42', '#A9ADB2', '#CF263B'] | G-code header [1, 2, 3, 4] selects [1, 2, 3, 4] grams [161.15, 13.17, 24.36, 32.05] | project colours match: OK
+SLOTS P2 metadata [3] ['#A9ADB2'] | G-code header [3] selects none grams [43.76] | project colours match: OK
+SLOTS P3 metadata [1, 2, 3] ['#F3F1E9', '#383C42', '#A9ADB2'] | G-code header [1, 2, 3] selects [1, 2, 3] grams [54.94, 4.91, 24.1] | project colours match: OK
+SLOTS P4 metadata [1, 2, 3] ['#F3F1E9', '#383C42', '#A9ADB2'] | G-code header [1, 2, 3] selects [1, 2, 3] grams [4.5, 6.81, 14.97] | project colours match: OK
+SLOTS P5 metadata [2] ['#383C42'] | G-code header [2] selects none grams [3.23] | project colours match: OK
+SLOTS P6 metadata [1] ['#F3F1E9'] | G-code header [1] selects none grams [28.98] | project colours match: OK
+SLOTS P7 metadata [3] ['#A9ADB2'] | G-code header [3] selects none grams [0.37] | project colours match: OK
+GATE G-SLOTS (A9 5.7) metadata-based active slots, consistent with G-code and project on 7 plates: PASS
+PLATE P1 P1 body (published N6 P1 = tail fallback N6-P1-TF5): 16h 28m 46s 230.73 g 279 colour changes slots [1, 2, 3, 4]
+PLATE P2 P2 flying surfaces (published): 3h 44m 38s 43.76 g 0 colour changes slots [3]
+PLATE P3 P3 powerplants (published): 6h 5m 53s 83.95 g 168 colour changes slots [1, 2, 3]
+PLATE P4 P4 stand gear set (N7 u11b final u11b/p4, reopened re-slice): 2h 10m 16s 26.28 g 53 colour changes slots [1, 2, 3]
+PLATE P5 P5 table set: N6 fb4 level and take-off bogies, nose wheels (published N6 P4): 44m 24s 3.23 g 0 colour changes slots [2]
+PLATE P6 P6 stand 5 deg D5 and nose doors (run5): 1h 39m 39s 28.98 g 0 colour changes slots [1]
+PLATE P7 P7 table set: N6 gear legs (published N6 P5): 12m 9s 0.37 g 0 colour changes slots [3]
+GATE G-COST kit 31:05:45 417.30 g 500 colour changes 4 slots [1, 2, 3, 4] (caps 36:00:00 / 450.00 g / 4 slots; margin 4:54:15 / 32.70 g) -> PASS
+GATE G-COST P1 sub-cap (A5 2.3) vs published N6 P1 16h 28m 46s 230.73 g 279: +0:00:00 +0.00 g +0 changes (caps +0:30:00 / +5.50 g / +14) -> PASS
+GATE G-COST P4 cap (A9 s6): 2h 10m 16s 26.28 g 53 changes (caps 2:35:00 / 31.00 g / 64) -> PASS
+NEGATIVE CONTROL OK G-COST P4 cap: P4 with 65 colour changes -> FAIL; P4 at 31.01 g -> FAIL; P4 at 2:35:01 -> FAIL
+NEGATIVE CONTROL OK G-COST: [('+10 g phantom plate', 'PASS', 'margin > 10 g: not discriminating'), ('phantom plate to 450.01 g (+32.71 g)', 'FAIL', 'must FAIL'), ('phantom plate to 36:00:01', 'FAIL', 'must FAIL'), ('a fifth slot', 'FAIL', 'must FAIL')]
+NEGATIVE CONTROL OK G-COST P1 sub-cap: P1 + 5.51 g -> FAIL
+NEGATIVE CONTROL OK G-COST/G-SLOTS fifth-slot mutant (A9 5.7, actual packed metadata, four grams columns kept): [('P6 + slot 5 in packed metadata', [1, 2, 3, 4, 5], 'cap FAIL', 'G-SLOTS FAIL'), ('P6 + slot 5 in packed metadata and G-code header', [1, 2, 3, 4, 5], 'cap FAIL', 'G-SLOTS FAIL')]
+KIT19 PASS
+exit 0

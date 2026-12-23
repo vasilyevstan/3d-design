@@ -1,0 +1,18 @@
+CONTROL SEAT-D (ii) N-stand snap-off twin (u11b + flange/shoulder 0.06 off, real slice p4-off06): seat dz -0.145 vs FIXED production datum -0.025000 -> residual -0.120 (+-0.030) -> seat-residual predicate FAIL; clearance X 0.102 Y 0.084, insertion free, yaw 0.03 -> NEGATIVE CONTROL OK (fails on the seat residual only) | INFO own CAD datum -0.085 residual -0.060 -> fail
+CONTROL SEAT-D (ii) BR-stand snap-off twin (u11b + flange/shoulder 0.06 off, real slice p4-off06): seat dz -0.165 vs FIXED production datum -0.052193 -> residual -0.113 (+-0.030) -> seat-residual predicate FAIL; clearance X 0.092 Y 0.076, insertion free, yaw 0.00 -> NEGATIVE CONTROL OK (fails on the seat residual only) | INFO own CAD datum -0.113 residual -0.052 -> fail
+CONTROL SEAT-D (ii) BL-stand snap-off twin (u11b + flange/shoulder 0.06 off, real slice p4-off06): seat dz -0.165 vs FIXED production datum -0.052193 -> residual -0.113 (+-0.030) -> seat-residual predicate FAIL; clearance X 0.094 Y 0.076, insertion free, yaw 0.00 -> NEGATIVE CONTROL OK (fails on the seat residual only) | INFO own CAD datum -0.113 residual -0.052 -> fail
+GATE SEAT-MAP N-stand production units-seated installed dz -0.025000 (spread 1.8e-15, xy 0.0e+00) vs absolute_offset -0.025000 (|d| <= 0.001) -> PASS
+CONTROL SEAT-MAP N-stand swap (deviation_from_design used as the placement): installed dz +0.000000, moves +0.025000 (expected |0.025000|) vs absolute_offset -> NEGATIVE CONTROL OK
+GATE SEAT-MAP WR-stand production units-seated installed dz -0.005000 (spread 1.8e-15, xy 0.0e+00) vs absolute_offset -0.005000 (|d| <= 0.001) -> PASS
+INFO SEAT-MAP WR-stand swap moves +0.000000 (W design datum 0: absolute = deviation, the swap is invisible for W; A10 names B and N)
+GATE SEAT-MAP WL-stand production units-seated installed dz -0.005000 (spread 1.8e-15, xy 0.0e+00) vs absolute_offset -0.005000 (|d| <= 0.001) -> PASS
+INFO SEAT-MAP WL-stand swap moves +0.000000 (W design datum 0: absolute = deviation, the swap is invisible for W; A10 names B and N)
+GATE SEAT-MAP BR-stand production units-seated installed dz -0.075000 (spread 8.9e-16, xy 0.0e+00) vs absolute_offset -0.075000 (|d| <= 0.001) -> PASS
+CONTROL SEAT-MAP BR-stand swap (deviation_from_design used as the placement): installed dz -0.022807, moves +0.052193 (expected |0.052193|) vs absolute_offset -> NEGATIVE CONTROL OK
+GATE SEAT-MAP BL-stand production units-seated installed dz -0.075000 (spread 8.9e-16, xy 0.0e+00) vs absolute_offset -0.075000 (|d| <= 0.001) -> PASS
+CONTROL SEAT-MAP BL-stand swap (deviation_from_design used as the placement): installed dz -0.022807, moves +0.052193 (expected |0.052193|) vs absolute_offset -> NEGATIVE CONTROL OK
+CITED CONTROL G-JOINT-A6 N-stand (ii) snap-off 0.06 (own CAD datum -0.085, as u7): seat dz -0.145 residual -0.060 -> gate FAIL -> NEGATIVE CONTROL OK | INFO same deposit vs the u8 design seat -0.025: residual -0.120 -> FAIL; deposit moved -0.120 vs u8 (CAD moved -0.060)
+CITED CONTROL G-JOINT-A6 B-d1 BR-stand u7 delta print -0.0386 (P4 p4-r7): real, insertion-free wrong deposit: deposited residual -0.044 (seat dz -0.005 vs datum +0.039) vs band +-0.03 -> NEGATIVE CONTROL OK; log gjoint-u7.log sha256 82f2725ff2db77a04ed1f86dbb78c8d13bdc074febbf463dd72c30f3044139ed
+CITED CONTROL G-JOINT-A6 B-d1 BL-stand u7 delta print -0.0386 (P4 p4-r7): real, insertion-free wrong deposit: deposited residual -0.044 (seat dz -0.005 vs datum +0.039) vs band +-0.03 -> NEGATIVE CONTROL OK; log gjoint-u7.log sha256 82f2725ff2db77a04ed1f86dbb78c8d13bdc074febbf463dd72c30f3044139ed
+GATE SEAT-D production PASS; controls 0 PASSED (BAD)
+exit 0

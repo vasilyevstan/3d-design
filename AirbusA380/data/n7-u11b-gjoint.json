@@ -1,0 +1,1349 @@
+{
+ "res": {
+  "N-stand": {
+   "clear": {
+    "side": {
+     "X+": 0.0017187499999999911,
+     "X-": 0.20140625,
+     "Y+": 0.10312499999999947,
+     "Y-": 0.10382812499999972
+    },
+    "cx": 0.1015625,
+    "cy": 0.10347656249999959,
+    "flat_t": 0.0003906249999998668,
+    "flat_s": 0.004374999999999796,
+    "wall_range": 0.006562500000000027,
+    "yaw_b": 0.04525666041845188,
+    "yaw_rock": 0.0,
+    "yaw_tot": 0.04525666041845188,
+    "yaw_proud": 0.0,
+    "yaw_contacts": [
+     [
+      -0.6429,
+      0.0027
+     ],
+     [
+      0.6429,
+      0.0017
+     ]
+    ],
+    "yaw_b_old": 0.12411382399345483,
+    "yaw_a3": 0.04525666041845188,
+    "yaw_edges": [
+     -0.0453
+    ],
+    "yaw_level_worst": [
+     0.24371356323302626,
+     17.500000000000018,
+     0.24371356323302626,
+     0.0
+    ],
+    "yaw_f": 5.297638374909723,
+    "st_x": 0.0017187499999999911,
+    "st_y": 0.00035156250000012434
+   },
+   "g_env": [
+    [
+     -0.9,
+     -0.7714,
+     -0.6429,
+     -0.5143,
+     -0.3857,
+     -0.2571,
+     -0.1286,
+     0.0,
+     0.1286,
+     0.2571,
+     0.3857,
+     0.5143,
+     0.6429,
+     0.7714,
+     0.9
+    ],
+    [
+     0.5569531250000002,
+     0.042187500000000044,
+     0.0027343749999999556,
+     0.0032031249999999734,
+     0.003671874999999991,
+     0.004218749999999938,
+     0.0046874999999997335,
+     0.004453124999999947,
+     0.00390625,
+     0.0033593749999998312,
+     0.0028124999999998845,
+     0.002265624999999938,
+     0.0017187499999999911,
+     0.04109375000000015,
+     0.5560156250000001
+    ]
+   ],
+   "yaw_controls": {
+    "fx": {
+     "kind": "fail",
+     "rows": [
+      [
+       -0.9,
+       0.12
+      ],
+      [
+       -0.22,
+       0.0
+      ],
+      [
+       -0.19,
+       -0.013
+      ],
+      [
+       0.22,
+       0.0
+      ],
+      [
+       0.9,
+       0.12
+      ]
+     ],
+     "yaw": 1.8160870076338984,
+     "rock": 0.0,
+     "total": 1.8160870076338984,
+     "passed": false,
+     "label": "C05 off-centre fixture (true 1.816)",
+     "info": {
+      "a3_total": 0.6771477031285495
+     }
+    },
+    "y1L+": {
+     "kind": "nonbearing",
+     "rows": [
+      0.9
+     ],
+     "yaw": 0.04525666041845188,
+     "rock": 0.0,
+     "total": 0.04525666041845188,
+     "passed": true,
+     "label": "literal 0.10 bead on the wall end (positive non-bearing case: deep recess, stays 0.454..0.454 above the support line)",
+     "info": {
+      "on_contact": false
+     }
+    },
+    "y1L-": {
+     "kind": "nonbearing",
+     "rows": [
+      -0.9
+     ],
+     "yaw": 0.04525666041845188,
+     "rock": 0.0,
+     "total": 0.04525666041845188,
+     "passed": true,
+     "label": "literal 0.10 bead on the wall end (positive non-bearing case: deep recess, stays 0.454..0.454 above the support line)",
+     "info": {
+      "on_contact": false
+     }
+    },
+    "yb0": {
+     "kind": "fail",
+     "rows": [
+      -0.771,
+      -0.643,
+      -0.514
+     ],
+     "yaw": 4.866014619204914,
+     "rock": 0.0,
+     "total": 4.866014619204914,
+     "passed": false,
+     "label": "real 0.10 bead on measured bearing contact y -0.643",
+     "info": {}
+    },
+    "yb1": {
+     "kind": "fail",
+     "rows": [
+      0.514,
+      0.643,
+      0.771
+     ],
+     "yaw": 4.962008965541986,
+     "rock": 0.0,
+     "total": 4.962008965541986,
+     "passed": false,
+     "label": "real 0.10 bead on measured bearing contact y +0.643",
+     "info": {}
+    },
+    "y1+": {
+     "kind": "fail",
+     "rows": [
+      0.9
+     ],
+     "yaw": 3.7533904829983733,
+     "rock": 0.0,
+     "total": 3.7533904829983733,
+     "passed": false,
+     "info": {},
+     "label": "bearing-line comparator 0.10 at the wall end"
+    },
+    "y1-": {
+     "kind": "fail",
+     "rows": [
+      -0.9
+     ],
+     "yaw": 3.663255792980869,
+     "rock": 0.0,
+     "total": 3.663255792980869,
+     "passed": false,
+     "info": {},
+     "label": "bearing-line comparator 0.10 at the wall end"
+    },
+    "y2": {
+     "kind": "fail",
+     "rows": [
+      0.0
+     ],
+     "yaw": 8.885416730629398,
+     "rock": 17.682458313506373,
+     "total": 8.885416730629398,
+     "passed": false,
+     "info": {},
+     "label": "bearing-line comparator 0.10 at the centre"
+    },
+    "y3": {
+     "kind": "pass",
+     "rows": [
+      -0.257,
+      -0.129,
+      0.0,
+      0.129,
+      0.257
+     ],
+     "yaw": 0.04525666041845188,
+     "rock": 0.0,
+     "total": 0.04525666041845188,
+     "passed": true,
+     "info": {},
+     "label": "0.10 x 0.6 recess at the centre"
+    }
+   },
+   "seat": {
+    "shoulder": -0.019999999999999962,
+    "tip": 0.10000000000000003,
+    "pad": null,
+    "stop": -0.019999999999999962,
+    "dz": -0.025,
+    "start": [
+     0,
+     0,
+     0
+    ],
+    "block": {}
+   },
+   "datum": -0.025,
+   "cad_land": -0.1,
+   "dev": 0.0,
+   "tip": 0.12,
+   "eng": 3.399999999999996,
+   "ok": true,
+   "controls": {
+    "yaw fx": true,
+    "yaw yb0": true,
+    "yaw yb1": true,
+    "yaw y1+": true,
+    "yaw y1-": true,
+    "yaw y2": true,
+    "yaw y3": true,
+    "a": true,
+    "b wrong hand (mirror Y)": true,
+    "b 180 deg": true,
+    "c": true,
+    "d": true,
+    "e": true,
+    "f low": true,
+    "f high": true
+   },
+   "shoulder_cad": 15.999998474121092,
+   "top": 19.314999999999998,
+   "tenon": [
+    1.600790411233902,
+    2.200000047683716
+   ],
+   "recentre": [
+    -0.09984375000000001,
+    -0.00035156250000012434
+   ]
+  },
+  "WR-stand": {
+   "clear": {
+    "side": {
+     "X+": -0.01,
+     "X-": 0.1896874999999998,
+     "Y+": 0.11226562500000004,
+     "Y-": 0.06499999999999995
+    },
+    "cx": 0.08984374999999989,
+    "cy": 0.08863281249999999,
+    "flat_t": 0.0,
+    "flat_s": 0.009140625000000124,
+    "wall_range": 0.10296875000000005,
+    "yaw_b": 0.0,
+    "yaw_rock": 0.0,
+    "yaw_tot": 0.0,
+    "yaw_proud": 0.0,
+    "yaw_contacts": [
+     [
+      -0.915,
+      -0.01
+     ],
+     [
+      0.7843,
+      -0.01
+     ]
+    ],
+    "yaw_b_old": 0.2380548824621985,
+    "yaw_a3": 0.0,
+    "yaw_edges": [
+     0.0
+    ],
+    "yaw_level_worst": [
+     0.0,
+     16.89999999999999,
+     0.0,
+     0.0
+    ],
+    "yaw_f": 4.621633839236203,
+    "st_x": -0.01,
+    "st_y": 0.023632812500000044
+   },
+   "g_env": [
+    [
+     -0.915,
+     -0.7843,
+     -0.6536,
+     -0.5229,
+     -0.3921,
+     -0.2614,
+     -0.1307,
+     0.0,
+     0.1307,
+     0.2614,
+     0.3921,
+     0.5229,
+     0.6536,
+     0.7843,
+     0.915
+    ],
+    [
+     -0.01,
+     -0.01,
+     -0.01,
+     -0.01,
+     -0.01,
+     -0.01,
+     -0.01,
+     -0.01,
+     -0.01,
+     -0.01,
+     -0.01,
+     -0.01,
+     -0.01,
+     -0.01,
+     0.009218750000000053
+    ]
+   ],
+   "yaw_controls": {
+    "fx": {
+     "kind": "fail",
+     "rows": [
+      [
+       -0.9,
+       0.12
+      ],
+      [
+       -0.22,
+       0.0
+      ],
+      [
+       -0.19,
+       -0.013
+      ],
+      [
+       0.22,
+       0.0
+      ],
+      [
+       0.9,
+       0.12
+      ]
+     ],
+     "yaw": 1.8160870076338984,
+     "rock": 0.0,
+     "total": 1.8160870076338984,
+     "passed": false,
+     "label": "C05 off-centre fixture (true 1.816)",
+     "info": {
+      "a3_total": 0.6771477031285495
+     }
+    },
+    "y1L+": {
+     "kind": "fail",
+     "rows": [
+      0.915
+     ],
+     "yaw": 2.5275529554534737,
+     "rock": 0.0,
+     "total": 2.5275529554534737,
+     "passed": false,
+     "label": "literal 0.10 bead on the wall end",
+     "info": {
+      "on_contact": true
+     }
+    },
+    "y1L-": {
+     "kind": "fail",
+     "rows": [
+      -0.915
+     ],
+     "yaw": 3.367844232744498,
+     "rock": 0.0,
+     "total": 3.367844232744498,
+     "passed": false,
+     "label": "literal 0.10 bead on the wall end",
+     "info": {
+      "on_contact": true
+     }
+    },
+    "yb0": {
+     "kind": "fail",
+     "rows": [
+      -0.915,
+      -0.784
+     ],
+     "yaw": 3.6477334981459633,
+     "rock": 0.0,
+     "total": 3.6477334981459633,
+     "passed": false,
+     "label": "real 0.10 bead on measured bearing contact y -0.915",
+     "info": {}
+    },
+    "yb1": {
+     "kind": "fail",
+     "rows": [
+      0.654,
+      0.784,
+      0.915
+     ],
+     "yaw": 3.6477334981459633,
+     "rock": 0.0,
+     "total": 3.6477334981459633,
+     "passed": false,
+     "label": "real 0.10 bead on measured bearing contact y +0.784",
+     "info": {}
+    },
+    "y1+": {
+     "kind": "fail",
+     "rows": [
+      0.915
+     ],
+     "yaw": 3.1278061212861563,
+     "rock": 0.0,
+     "total": 3.1278061212861563,
+     "passed": false,
+     "info": {},
+     "label": "bearing-line comparator 0.10 at the wall end"
+    },
+    "y1-": {
+     "kind": "fail",
+     "rows": [
+      -0.915
+     ],
+     "yaw": 3.367844232744498,
+     "rock": 0.0,
+     "total": 3.367844232744498,
+     "passed": false,
+     "info": {},
+     "label": "bearing-line comparator 0.10 at the wall end"
+    },
+    "y2": {
+     "kind": "fail",
+     "rows": [
+      0.0
+     ],
+     "yaw": 7.2661342453952775,
+     "rock": 13.503214321853768,
+     "total": 7.2661342453952775,
+     "passed": false,
+     "info": {},
+     "label": "bearing-line comparator 0.10 at the centre"
+    },
+    "y3": {
+     "kind": "pass",
+     "rows": [
+      -0.261,
+      -0.131,
+      0.0,
+      0.131,
+      0.261
+     ],
+     "yaw": 0.0,
+     "rock": 0.0,
+     "total": 0.0,
+     "passed": true,
+     "info": {},
+     "label": "0.10 x 0.6 recess at the centre"
+    }
+   },
+   "seat": {
+    "shoulder": 0.0,
+    "tip": 0.21000000000000002,
+    "pad": 0.15000000000000002,
+    "stop": 0.0,
+    "dz": -0.005,
+    "start": [
+     0,
+     0,
+     0
+    ],
+    "block": {}
+   },
+   "datum": 0.0,
+   "cad_land": -0.12,
+   "dev": -0.005,
+   "tip": 0.21000000000000002,
+   "eng": 2.549999999999999,
+   "ok": true,
+   "controls": {
+    "yaw fx": true,
+    "yaw y1L+": true,
+    "yaw y1L-": true,
+    "yaw yb0": true,
+    "yaw yb1": true,
+    "yaw y1+": true,
+    "yaw y1-": true,
+    "yaw y2": true,
+    "yaw y3": true,
+    "a": true,
+    "b wrong hand (mirror Y)": true,
+    "b 180 deg": true,
+    "c": true,
+    "d": true,
+    "e": true,
+    "f low": true,
+    "f high": true
+   },
+   "shoulder_cad": 14.42000579833984,
+   "top": 17.25,
+   "tenon": [
+    1.5999908447265625,
+    2.230000004172325
+   ],
+   "recentre": [
+    -0.0998437499999999,
+    0.023632812500000044
+   ]
+  },
+  "WL-stand": {
+   "clear": {
+    "side": {
+     "X+": -0.01,
+     "X-": 0.18976562500000016,
+     "Y+": 0.06499999999999995,
+     "Y-": 0.11226562500000004
+    },
+    "cx": 0.08988281250000008,
+    "cy": 0.08863281249999999,
+    "flat_t": 0.00023437500000000888,
+    "flat_s": 0.009296874999999982,
+    "wall_range": 0.10242187499999988,
+    "yaw_b": 0.0,
+    "yaw_rock": 0.0,
+    "yaw_tot": 0.0,
+    "yaw_proud": 0.0,
+    "yaw_contacts": [
+     [
+      -0.7843,
+      -0.01
+     ],
+     [
+      0.915,
+      -0.01
+     ]
+    ],
+    "yaw_b_old": 0.24822823038344702,
+    "yaw_a3": 0.0,
+    "yaw_edges": [
+     0.0
+    ],
+    "yaw_level_worst": [
+     0.010273657852850093,
+     14.700000000000001,
+     0.010273657852850093,
+     0.0
+    ],
+    "yaw_f": 4.621633839236203,
+    "st_x": -0.01,
+    "st_y": 0.023632812500000044
+   },
+   "g_env": [
+    [
+     -0.915,
+     -0.7843,
+     -0.6536,
+     -0.5229,
+     -0.3921,
+     -0.2614,
+     -0.1307,
+     0.0,
+     0.1307,
+     0.2614,
+     0.3921,
+     0.5229,
+     0.6536,
+     0.7843,
+     0.915
+    ],
+    [
+     0.009218750000000053,
+     -0.01,
+     -0.01,
+     -0.01,
+     -0.01,
+     -0.01,
+     -0.01,
+     -0.01,
+     -0.01,
+     -0.01,
+     -0.01,
+     -0.01,
+     -0.01,
+     -0.01,
+     -0.01
+    ]
+   ],
+   "yaw_controls": {
+    "fx": {
+     "kind": "fail",
+     "rows": [
+      [
+       -0.9,
+       0.12
+      ],
+      [
+       -0.22,
+       0.0
+      ],
+      [
+       -0.19,
+       -0.013
+      ],
+      [
+       0.22,
+       0.0
+      ],
+      [
+       0.9,
+       0.12
+      ]
+     ],
+     "yaw": 1.8160870076338984,
+     "rock": 0.0,
+     "total": 1.8160870076338984,
+     "passed": false,
+     "label": "C05 off-centre fixture (true 1.816)",
+     "info": {
+      "a3_total": 0.6771477031285495
+     }
+    },
+    "y1L+": {
+     "kind": "fail",
+     "rows": [
+      0.915
+     ],
+     "yaw": 3.367844232744498,
+     "rock": 0.0,
+     "total": 3.367844232744498,
+     "passed": false,
+     "label": "literal 0.10 bead on the wall end",
+     "info": {
+      "on_contact": true
+     }
+    },
+    "y1L-": {
+     "kind": "fail",
+     "rows": [
+      -0.915
+     ],
+     "yaw": 2.5275529554534737,
+     "rock": 0.0,
+     "total": 2.5275529554534737,
+     "passed": false,
+     "label": "literal 0.10 bead on the wall end",
+     "info": {
+      "on_contact": true
+     }
+    },
+    "yb0": {
+     "kind": "fail",
+     "rows": [
+      -0.915,
+      -0.784,
+      -0.654
+     ],
+     "yaw": 3.6477334981459633,
+     "rock": 0.0,
+     "total": 3.6477334981459633,
+     "passed": false,
+     "label": "real 0.10 bead on measured bearing contact y -0.784",
+     "info": {}
+    },
+    "yb1": {
+     "kind": "fail",
+     "rows": [
+      0.784,
+      0.915
+     ],
+     "yaw": 3.6477334981459633,
+     "rock": 0.0,
+     "total": 3.6477334981459633,
+     "passed": false,
+     "label": "real 0.10 bead on measured bearing contact y +0.915",
+     "info": {}
+    },
+    "y1+": {
+     "kind": "fail",
+     "rows": [
+      0.915
+     ],
+     "yaw": 3.367844232744498,
+     "rock": 0.0,
+     "total": 3.367844232744498,
+     "passed": false,
+     "info": {},
+     "label": "bearing-line comparator 0.10 at the wall end"
+    },
+    "y1-": {
+     "kind": "fail",
+     "rows": [
+      -0.915
+     ],
+     "yaw": 3.1278061212861563,
+     "rock": 0.0,
+     "total": 3.1278061212861563,
+     "passed": false,
+     "info": {},
+     "label": "bearing-line comparator 0.10 at the wall end"
+    },
+    "y2": {
+     "kind": "fail",
+     "rows": [
+      0.0
+     ],
+     "yaw": 7.2661342453952775,
+     "rock": 13.503214321853768,
+     "total": 7.2661342453952775,
+     "passed": false,
+     "info": {},
+     "label": "bearing-line comparator 0.10 at the centre"
+    },
+    "y3": {
+     "kind": "pass",
+     "rows": [
+      -0.261,
+      -0.131,
+      0.0,
+      0.131,
+      0.261
+     ],
+     "yaw": 0.0,
+     "rock": 0.0,
+     "total": 0.0,
+     "passed": true,
+     "info": {},
+     "label": "0.10 x 0.6 recess at the centre"
+    }
+   },
+   "seat": {
+    "shoulder": 0.0,
+    "tip": 0.21000000000000002,
+    "pad": 0.15000000000000002,
+    "stop": 0.0,
+    "dz": -0.005,
+    "start": [
+     0,
+     0,
+     0
+    ],
+    "block": {}
+   },
+   "datum": 0.0,
+   "cad_land": -0.12,
+   "dev": -0.005,
+   "tip": 0.21000000000000002,
+   "eng": 2.549999999999999,
+   "ok": true,
+   "controls": {
+    "yaw fx": true,
+    "yaw y1L+": true,
+    "yaw y1L-": true,
+    "yaw yb0": true,
+    "yaw yb1": true,
+    "yaw y1+": true,
+    "yaw y1-": true,
+    "yaw y2": true,
+    "yaw y3": true,
+    "a": true,
+    "b wrong hand (mirror Y)": true,
+    "b 180 deg": true,
+    "c": true,
+    "d": true,
+    "e": true,
+    "f low": true,
+    "f high": true
+   },
+   "shoulder_cad": 14.42000579833984,
+   "top": 17.25,
+   "tenon": [
+    1.5999908447265625,
+    2.230000004172325
+   ],
+   "recentre": [
+    -0.09988281250000008,
+    -0.023632812500000044
+   ]
+  },
+  "BR-stand": {
+   "clear": {
+    "side": {
+     "X+": -0.01,
+     "X-": 0.19476562500000005,
+     "Y+": 0.061249999999999805,
+     "Y-": 0.09187499999999993
+    },
+    "cx": 0.09238281250000002,
+    "cy": 0.07656249999999987,
+    "flat_t": 0.00031249999999993783,
+    "flat_s": 0.007812500000000222,
+    "wall_range": 0.10093750000000012,
+    "yaw_b": 0.4308173177904821,
+    "yaw_rock": 0.0,
+    "yaw_tot": 0.4308173177904821,
+    "yaw_proud": 0.00643462092554618,
+    "yaw_contacts": [
+     [
+      -0.1286,
+      -0.01
+     ],
+     [
+      0.9,
+      -0.0023
+     ]
+    ],
+    "yaw_b_old": 0.21160421219065098,
+    "yaw_a3": 0.06013461888311559,
+    "yaw_edges": [
+     0.4308
+    ],
+    "yaw_level_worst": [
+     0.4308173177904821,
+     9.155999999999999,
+     0.4308173177904821,
+     0.0
+    ],
+    "yaw_f": 3.9911434060338786,
+    "st_x": -0.01,
+    "st_y": 0.015312500000000062
+   },
+   "g_env": [
+    [
+     -0.9,
+     -0.7714,
+     -0.6429,
+     -0.5143,
+     -0.3857,
+     -0.2571,
+     -0.1286,
+     -0.0,
+     0.1286,
+     0.2571,
+     0.3857,
+     0.5143,
+     0.6429,
+     0.7714,
+     0.9
+    ],
+    [
+     -0.004375000000000018,
+     -0.004218749999999938,
+     -0.00406250000000008,
+     -0.003828125000000071,
+     -0.003671874999999991,
+     -0.0035156250000001332,
+     -0.01,
+     -0.0031250000000000444,
+     -0.0028906250000000355,
+     -0.0027343750000001776,
+     -0.0026562500000000266,
+     -0.0028906250000000355,
+     -0.002187500000000009,
+     -0.0025781250000000977,
+     -0.00226562500000016
+    ]
+   ],
+   "yaw_controls": {
+    "fx": {
+     "kind": "fail",
+     "rows": [
+      [
+       -0.9,
+       0.12
+      ],
+      [
+       -0.22,
+       0.0
+      ],
+      [
+       -0.19,
+       -0.013
+      ],
+      [
+       0.22,
+       0.0
+      ],
+      [
+       0.9,
+       0.12
+      ]
+     ],
+     "yaw": 1.8160870076338984,
+     "rock": 0.0,
+     "total": 1.8160870076338984,
+     "passed": false,
+     "label": "C05 off-centre fixture (true 1.816)",
+     "info": {
+      "a3_total": 0.6771477031285495
+     }
+    },
+    "y1L+": {
+     "kind": "fail",
+     "rows": [
+      0.9
+     ],
+     "yaw": 3.112888909321073,
+     "rock": 0.0,
+     "total": 3.112888909321073,
+     "passed": false,
+     "label": "literal 0.10 bead on the wall end",
+     "info": {
+      "on_contact": true
+     }
+    },
+    "y1L-": {
+     "kind": "fail",
+     "rows": [
+      -0.9
+     ],
+     "yaw": 3.2467626414951853,
+     "rock": 0.0,
+     "total": 3.2467626414951853,
+     "passed": false,
+     "label": "literal 0.10 bead on the wall end",
+     "info": {
+      "on_contact": true
+     }
+    },
+    "yb0": {
+     "kind": "fail",
+     "rows": [
+      -0.257,
+      -0.129,
+      -0.0
+     ],
+     "yaw": 6.39422838926873,
+     "rock": 3.334089495098886,
+     "total": 6.39422838926873,
+     "passed": false,
+     "label": "real 0.10 bead on measured bearing contact y -0.129",
+     "info": {}
+    },
+    "yb1": {
+     "kind": "fail",
+     "rows": [
+      0.771,
+      0.9
+     ],
+     "yaw": 3.362548356038523,
+     "rock": 0.0,
+     "total": 3.362548356038523,
+     "passed": false,
+     "label": "real 0.10 bead on measured bearing contact y +0.900",
+     "info": {}
+    },
+    "y1+": {
+     "kind": "fail",
+     "rows": [
+      0.9
+     ],
+     "yaw": 3.112888909321073,
+     "rock": 0.0,
+     "total": 3.112888909321073,
+     "passed": false,
+     "info": {},
+     "label": "bearing-line comparator 0.10 at the wall end"
+    },
+    "y1-": {
+     "kind": "fail",
+     "rows": [
+      -0.9
+     ],
+     "yaw": 3.6091431128899,
+     "rock": 0.0,
+     "total": 3.6091431128899,
+     "passed": false,
+     "info": {},
+     "label": "bearing-line comparator 0.10 at the wall end"
+    },
+    "y2": {
+     "kind": "fail",
+     "rows": [
+      -0.0
+     ],
+     "yaw": 6.765404476847202,
+     "rock": 13.398349506278377,
+     "total": 6.765404476847202,
+     "passed": false,
+     "info": {},
+     "label": "bearing-line comparator 0.10 at the centre"
+    },
+    "y3": {
+     "kind": "pass",
+     "rows": [
+      -0.257,
+      -0.129,
+      -0.0,
+      0.129,
+      0.257
+     ],
+     "yaw": 0.06013461888311559,
+     "rock": 0.0,
+     "total": 0.06013461888311559,
+     "passed": true,
+     "info": {},
+     "label": "0.10 x 0.6 recess at the centre"
+    }
+   },
+   "seat": {
+    "shoulder": -0.06999999999999998,
+    "tip": 0.17000000000000004,
+    "pad": null,
+    "stop": -0.06999999999999998,
+    "dz": -0.075,
+    "start": [
+     0,
+     0,
+     0
+    ],
+    "block": {}
+   },
+   "datum": -0.052192927850927294,
+   "cad_land": -0.0547,
+   "dev": -0.022807072149072703,
+   "tip": 0.24000000000000002,
+   "eng": 2.499999999999999,
+   "ok": true,
+   "controls": {
+    "yaw fx": true,
+    "yaw y1L+": true,
+    "yaw y1L-": true,
+    "yaw yb0": true,
+    "yaw yb1": true,
+    "yaw y1+": true,
+    "yaw y1-": true,
+    "yaw y2": true,
+    "yaw y3": true,
+    "a": true,
+    "b wrong hand (mirror Y)": true,
+    "b 180 deg": true,
+    "c": true,
+    "d": true,
+    "e": true,
+    "f low": true,
+    "f high": true
+   },
+   "shoulder_cad": 8.310689025878904,
+   "top": 11.668192492975438,
+   "tenon": [
+    1.600006103515625,
+    2.1999998092651367
+   ],
+   "recentre": [
+    -0.10238281250000003,
+    -0.015312500000000062
+   ]
+  },
+  "BL-stand": {
+   "clear": {
+    "side": {
+     "X+": -0.01,
+     "X-": 0.19445312499999967,
+     "Y+": 0.09593749999999979,
+     "Y-": 0.05554687499999966
+    },
+    "cx": 0.09222656249999983,
+    "cy": 0.07574218749999972,
+    "flat_t": 0.0069531250000001155,
+    "flat_s": 0.009921874999999858,
+    "wall_range": 0.10054687500000004,
+    "yaw_b": 0.0,
+    "yaw_rock": 0.0,
+    "yaw_tot": 0.0,
+    "yaw_proud": 0.0,
+    "yaw_contacts": [
+     [
+      -0.9,
+      -0.01
+     ],
+     [
+      0.9,
+      -0.01
+     ]
+    ],
+    "yaw_b_old": 0.43948898209297826,
+    "yaw_a3": 0.0,
+    "yaw_edges": [
+     0.0
+    ],
+    "yaw_level_worst": [
+     0.53380193165556,
+     9.155999999999999,
+     0.53380193165556,
+     0.0
+    ],
+    "yaw_f": 3.9483129683284126,
+    "st_x": -0.01,
+    "st_y": 0.020195312500000062
+   },
+   "g_env": [
+    [
+     -0.9,
+     -0.7714,
+     -0.6429,
+     -0.5143,
+     -0.3857,
+     -0.2571,
+     -0.1286,
+     -0.0,
+     0.1286,
+     0.2571,
+     0.3857,
+     0.5143,
+     0.6429,
+     0.7714,
+     0.9
+    ],
+    [
+     -0.01,
+     -0.0034374999999999822,
+     -0.01,
+     -0.004687499999999956,
+     -0.005312500000000053,
+     -0.01,
+     -0.01,
+     -0.01,
+     -0.01,
+     -0.01,
+     -0.01,
+     -0.01,
+     -0.01,
+     -0.01,
+     -0.01
+    ]
+   ],
+   "yaw_controls": {
+    "fx": {
+     "kind": "fail",
+     "rows": [
+      [
+       -0.9,
+       0.12
+      ],
+      [
+       -0.22,
+       0.0
+      ],
+      [
+       -0.19,
+       -0.013
+      ],
+      [
+       0.22,
+       0.0
+      ],
+      [
+       0.9,
+       0.12
+      ]
+     ],
+     "yaw": 1.8160870076338984,
+     "rock": 0.0,
+     "total": 1.8160870076338984,
+     "passed": false,
+     "label": "C05 off-centre fixture (true 1.816)",
+     "info": {
+      "a3_total": 0.6771477031285495
+     }
+    },
+    "y1L+": {
+     "kind": "fail",
+     "rows": [
+      0.9
+     ],
+     "yaw": 3.179830119864235,
+     "rock": 0.0,
+     "total": 3.179830119864235,
+     "passed": false,
+     "label": "literal 0.10 bead on the wall end",
+     "info": {
+      "on_contact": true
+     }
+    },
+    "y1L-": {
+     "kind": "fail",
+     "rows": [
+      -0.9
+     ],
+     "yaw": 3.179830119864235,
+     "rock": 0.0,
+     "total": 3.179830119864235,
+     "passed": false,
+     "label": "literal 0.10 bead on the wall end",
+     "info": {
+      "on_contact": true
+     }
+    },
+    "yb0": {
+     "kind": "fail",
+     "rows": [
+      -0.9,
+      -0.771
+     ],
+     "yaw": 3.199717474497025,
+     "rock": 0.0,
+     "total": 3.199717474497025,
+     "passed": false,
+     "label": "real 0.10 bead on measured bearing contact y -0.900",
+     "info": {}
+    },
+    "yb1": {
+     "kind": "fail",
+     "rows": [
+      0.771,
+      0.9
+     ],
+     "yaw": 3.4239296344034065,
+     "rock": 0.0,
+     "total": 3.4239296344034065,
+     "passed": false,
+     "label": "real 0.10 bead on measured bearing contact y +0.900",
+     "info": {}
+    },
+    "y1+": {
+     "kind": "fail",
+     "rows": [
+      0.9
+     ],
+     "yaw": 3.179830119864235,
+     "rock": 0.0,
+     "total": 3.179830119864235,
+     "passed": false,
+     "info": {},
+     "label": "bearing-line comparator 0.10 at the wall end"
+    },
+    "y1-": {
+     "kind": "fail",
+     "rows": [
+      -0.9
+     ],
+     "yaw": 3.179830119864235,
+     "rock": 0.0,
+     "total": 3.179830119864235,
+     "passed": false,
+     "info": {},
+     "label": "bearing-line comparator 0.10 at the wall end"
+    },
+    "y2": {
+     "kind": "fail",
+     "rows": [
+      -0.0
+     ],
+     "yaw": 6.34019174590991,
+     "rock": 12.68038349181982,
+     "total": 6.34019174590991,
+     "passed": false,
+     "info": {},
+     "label": "bearing-line comparator 0.10 at the centre"
+    },
+    "y3": {
+     "kind": "pass",
+     "rows": [
+      -0.257,
+      -0.129,
+      -0.0,
+      0.129,
+      0.257
+     ],
+     "yaw": 0.0,
+     "rock": 0.0,
+     "total": 0.0,
+     "passed": true,
+     "info": {},
+     "label": "0.10 x 0.6 recess at the centre"
+    }
+   },
+   "seat": {
+    "shoulder": -0.06999999999999998,
+    "tip": 0.17000000000000004,
+    "pad": null,
+    "stop": -0.06999999999999998,
+    "dz": -0.075,
+    "start": [
+     0,
+     0,
+     0
+    ],
+    "block": {}
+   },
+   "datum": -0.052192927850927294,
+   "cad_land": -0.0547,
+   "dev": -0.022807072149072703,
+   "tip": 0.24000000000000002,
+   "eng": 2.499999999999999,
+   "ok": true,
+   "controls": {
+    "yaw fx": true,
+    "yaw y1L+": true,
+    "yaw y1L-": true,
+    "yaw yb0": true,
+    "yaw yb1": true,
+    "yaw y1+": true,
+    "yaw y1-": true,
+    "yaw y2": true,
+    "yaw y3": true,
+    "a": true,
+    "b wrong hand (mirror Y)": true,
+    "b 180 deg": true,
+    "c": true,
+    "d": true,
+    "e": true,
+    "f low": true,
+    "f high": true
+   },
+   "shoulder_cad": 8.310689025878904,
+   "top": 11.668192492975438,
+   "tenon": [
+    1.600006103515625,
+    2.1999998092651367
+   ],
+   "recentre": [
+    -0.10222656249999984,
+    0.020195312500000062
+   ]
+  }
+ },
+ "ok": true,
+ "controls_ok": true
+}

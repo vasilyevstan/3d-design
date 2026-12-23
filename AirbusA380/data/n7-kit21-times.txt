@@ -1,0 +1,36 @@
+reslice start 07:32:02
+reslice end 07:32:12 rc 0
+reslice-p4-fixpoint.log start 07:32:12
+reslice-p4-fixpoint.log end 07:32:49 exit 0
+reslice-p4-vs-u11b.log start 07:32:49
+reslice-p4-vs-u11b.log end 07:33:24 exit 1
+p4diff.log start 07:33:24
+p4diff.log end 07:34:09 exit 0
+sliced.log start 07:34:10
+p4gates/gwidth start 07:34:10
+p4gates/gjoint start 07:34:10
+sliced.log end 07:34:11 exit 1
+check.log start 07:34:11
+check.log end 07:34:12 exit 1
+gear.log start 07:34:12
+gear.log end 07:34:13 exit 0
+airframe.log start 07:34:13
+airframe.log end 07:34:26 exit 0
+projcheck.log start 07:34:26
+projcheck.log end 07:34:26 exit 1
+reslice-gear-slice.log start 07:34:26
+reslice-gear-slice.log end 07:34:37 exit 0
+reslice-gear.log start 07:34:37
+p4gates/gjoint end 07:35:33 exit 0
+reslice-gear.log end 07:35:37 exit 0
+sliced.log start 07:35:56 (rerun)
+sliced.log end 07:36:02 exit 0 (rerun)
+check.log start 07:36:02 (rerun)
+p4gates/gwidth end 07:36:04 exit 0
+p4gates/gcolour start 07:36:04
+p4gates/gcolour end 07:36:40 exit 0
+all done 07:36:40
+check.log end 07:36:55 exit 0 (rerun)
+projcheck.log start 07:36:55 (rerun)
+projcheck.log end 07:36:57 exit 0 (rerun)
+rerun done 07:36:57

@@ -1,0 +1,168 @@
+{
+ "convention": "4x4 row-major M, world = M @ [x, y, z, 1]. Maps the new (x K = 1.45460, 1:250) aircraft body frame [mm] to the stand/display world frame [mm] of stand.npz (stand base on z = 0). Same convention as roof-stand-05/stand.json 'display' with its translation already multiplied by K (display(Kp) = R Kp + K t). Plate/bed = world + stand_offset.",
+ "D": [
+  [
+   0.9961946741252146,
+   0.0,
+   0.08715568496064449,
+   -0.28179478103228384
+  ],
+  [
+   0.0,
+   1.0,
+   0.0,
+   0.0
+  ],
+  [
+   -0.0871556849606445,
+   0.0,
+   0.9961946741252146,
+   49.8147411313713
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "label": "D5",
+ "D15": [
+  [
+   0.9659258127212524,
+   0.0,
+   0.25881898403167725,
+   3.0053527033805847
+  ],
+  [
+   0.0,
+   1.0,
+   0.0,
+   0.0
+  ],
+  [
+   -0.25881898403167725,
+   0.0,
+   0.9659258127212524,
+   73.86984654235839
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "D15_label": "N5/N6 shipped display x K, 15.00 deg",
+ "Q": [
+  [
+   0.984807753012208,
+   0.0,
+   -0.17364817766693033,
+   9.585874812758647
+  ],
+  [
+   0.0,
+   1.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.17364817766693033,
+   0.0,
+   0.984807753012208,
+   -23.454730477553717
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "Q_label": "head rotation applied after D15: -10.00 deg about +Y through the pivot",
+ "pivot": [
+  138.83733545918412,
+  0.03543101265713654,
+  43.05616
+ ],
+ "rotation_deg_about_plus_Y": -10.0,
+ "pitch_deg": {
+  "D5": 4.999996821327703,
+  "D15": 14.999996821327704,
+  "D8": 7.999996821327703
+ },
+ "socket_axis_world": [
+  -0.17364817766693033,
+  0.0,
+  0.984807753012208
+ ],
+ "insertion": "aircraft lifted along +socket_axis_world (stand swept by -18 K along it)",
+ "shoulder_z_head": 43.05616,
+ "roof_z_head": 53.82019999999999,
+ "loft_start_z": 27.0,
+ "loft_fallback": false,
+ "rotated_shoulder_world_z": [
+  42.33449181091182,
+  43.80455769305906
+ ],
+ "stand_npz": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n7/r1/stand/run5/stand.npz",
+ "D5": [
+  [
+   0.9961946741252146,
+   0.0,
+   0.08715568496064449,
+   -0.28179478103228384
+  ],
+  [
+   0.0,
+   1.0,
+   0.0,
+   0.0
+  ],
+  [
+   -0.0871556849606445,
+   0.0,
+   0.9961946741252146,
+   49.8147411313713
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "D5_label": "N7 D5 display matrix, 5.00 deg nose-up",
+ "D8_control": [
+  [
+   0.9902680478322233,
+   0.0,
+   0.1391730419979355,
+   0.2625799582916546
+  ],
+  [
+   0.0,
+   1.0,
+   0.0,
+   0.0
+  ],
+  [
+   -0.13917304199793554,
+   0.0,
+   0.9902680478322232,
+   57.08641144363072
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "D8_control_label": "N7 R1 D8 (8.00 deg), control only: must fail A1",
+ "composition": {
+  "rule": "D5 = D15 then -10.00 deg about +Y through pivot = D8 then -3.00 deg about the same pivot",
+  "max_abs_diff": 1.4210854715202004e-14
+ }
+}

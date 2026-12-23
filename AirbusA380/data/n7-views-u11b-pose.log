@@ -1,0 +1,12 @@
+00:00.392  blend            | Read blend: "/Users/stanvasilyev/projects/pet/3d_design/AirbusA380/AirbusA380.blend"
+P1 Fuselage-1: Fuselage-1.stl, frame bed (plate frame, Rz -45 deg applied), y-mid 0.00000; control turned back +45 deg y-mid 198.46 -> NEGATIVE CONTROL OK; vs published mesh bbox dev 0.00001 centroid dev 0.00000 mm, 793513/793513 verts -> IDENTICAL; sha256 == published stl
+P1 Fuselage-2: Fuselage-2.stl, frame bed (plate frame, Rz -45 deg applied), y-mid 0.00002; control turned back +45 deg y-mid 202.33 -> NEGATIVE CONTROL OK; vs published mesh bbox dev 0.00001 centroid dev 0.00000 mm, 47454/47454 verts -> IDENTICAL; sha256 == published stl
+P1 Fuselage-3: Fuselage-3.stl, frame bed (plate frame, Rz -45 deg applied), y-mid 0.00000; control turned back +45 deg y-mid 241.88 -> NEGATIVE CONTROL OK; vs published mesh bbox dev 0.00001 centroid dev 0.00000 mm, 59274/59274 verts -> IDENTICAL; sha256 == published stl
+P1 Fuselage-4: Fuselage-4.stl, frame bed (plate frame, Rz -45 deg applied), y-mid 0.00000; control turned back +45 deg y-mid 355.80 -> NEGATIVE CONTROL OK; vs published mesh bbox dev 0.00002 centroid dev 0.00000 mm, 9953/9953 verts -> IDENTICAL; sha256 == published stl
+POSE rig pitch 5.0000 deg nose-up; nose tip z 68.08 tail-cone tip z 61.00; stand base z 0.00001..0.00001 (96 base verts)
+POSE GATE PASS: rig D5 (5.000 deg), stand run5 base level on z 0, stand/stand-side pinned, 15 unit meshes, owner-cam/z04-main/r04-full = D5 @ body, table scene unchanged
+Info: Saved as "AirbusA380-N7.blend"
+SAVED /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n7/r1/views-u11b/AirbusA380-N7.blend P1 /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n7/t1/handoff/N6-P1-TF5 | N6 P1 | units u11b-seated
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:31:22)
+
+Blender quit

@@ -1,0 +1,217 @@
+{
+  "p4_sha256": "f0eaf62ebf76a73f36fa2a84b58e741538bd7fc5f5fe4291c2dd0d9d23f2f983",
+  "p1_sha256": "db98090076dfd7a7adfdf283191c4de1fdf6429b239308ce5da2e4368730c1f9",
+  "cap_mm": 0.6,
+  "xy_step_mm": 0.005,
+  "outer_band_mm": 0.0,
+  "window_depth_mm": 0.22,
+  "a12_radius_mm": 0.025,
+  "units": {
+    "BR-stand": {
+      "shift_xy": [
+        -0.1,
+        -0.02
+      ],
+      "absolute_offset_z": -0.47500000000000003,
+      "c01_c05_replay": {
+        "xy": [
+          147.65928,
+          9.3345
+        ],
+        "r3": 0.6838234087269139,
+        "white_bottom": 7.576341931273086,
+        "host_bottom": 8.26016534,
+        "r3_original_z_sampling_mm": 0.684
+      },
+      "replay_neighbours": [
+        0.6838234087269139,
+        0.6838234087269139
+      ],
+      "phases": [
+        {
+          "phase": [
+            0.0042799999999923516,
+            0.004500000000000047
+          ],
+          "valid_columns": 12723,
+          "paired_columns": 9188,
+          "host_missing": 76,
+          "window_bottom_crossings": 0,
+          "raw_over_cap": 8184,
+          "counted_over_cap": 4530,
+          "raw_max": {
+            "xy": [
+              147.68927999999912,
+              9.344500000000018
+            ],
+            "r3": 1.040384792732132,
+            "white_bottom": 7.459780547267867,
+            "host_bottom": 8.500165339999999
+          },
+          "counted_max": {
+            "xy": [
+              147.00427999999974,
+              9.749500000000081
+            ],
+            "r3": 0.7993175810910431,
+            "white_bottom": 7.460847758908957,
+            "host_bottom": 8.26016534
+          },
+          "strongest_filtered": {
+            "xy": [
+              147.68927999999912,
+              9.344500000000018
+            ],
+            "r3": 1.040384792732132,
+            "white_bottom": 7.459780547267867,
+            "host_bottom": 8.500165339999999
+          },
+          "its_y_run_width": 0.0505
+        },
+        {
+          "phase": [
+            0.0017799999999900777,
+            0.00199999999999955
+          ],
+          "valid_columns": 12762,
+          "paired_columns": 9106,
+          "host_missing": 239,
+          "window_bottom_crossings": 0,
+          "raw_over_cap": 8113,
+          "counted_over_cap": 4456,
+          "raw_max": {
+            "xy": [
+              148.901779999998,
+              9.952000000000112
+            ],
+            "r3": 0.9484395220495703,
+            "white_bottom": 7.5517258179504285,
+            "host_bottom": 8.500165339999999
+          },
+          "counted_max": {
+            "xy": [
+              147.00677999999974,
+              9.737000000000078
+            ],
+            "r3": 0.7988767636392478,
+            "white_bottom": 7.461288576360753,
+            "host_bottom": 8.26016534
+          },
+          "strongest_filtered": {
+            "xy": [
+              148.901779999998,
+              9.952000000000112
+            ],
+            "r3": 0.9484395220495703,
+            "white_bottom": 7.5517258179504285,
+            "host_bottom": 8.500165339999999
+          },
+          "its_y_run_width": 0.06
+        }
+      ]
+    },
+    "BL-stand": {
+      "shift_xy": [
+        -0.1,
+        0.02
+      ],
+      "absolute_offset_z": -0.47500000000000003,
+      "c01_c05_replay": {
+        "xy": [
+          147.797,
+          -9.344
+        ],
+        "r3": 1.261390850370045,
+        "white_bottom": 7.478774489629956,
+        "host_bottom": 8.74016534,
+        "r3_original_z_sampling_mm": 1.2615
+      },
+      "replay_neighbours": [
+        null,
+        0.7813908503700446
+      ],
+      "phases": [
+        {
+          "phase": [
+            0.0019999999999939675,
+            0.0010000000000007772
+          ],
+          "valid_columns": 12746,
+          "paired_columns": 9794,
+          "host_missing": 75,
+          "window_bottom_crossings": 0,
+          "raw_over_cap": 8375,
+          "counted_over_cap": 4462,
+          "raw_max": {
+            "xy": [
+              147.796999999999,
+              -9.343999999999642
+            ],
+            "r3": 1.2613908503702085,
+            "white_bottom": 7.478774489629792,
+            "host_bottom": 8.74016534
+          },
+          "counted_max": {
+            "xy": [
+              146.99699999999973,
+              -9.803999999999714
+            ],
+            "r3": 0.8006012415105372,
+            "white_bottom": 7.459564098489463,
+            "host_bottom": 8.26016534
+          },
+          "strongest_filtered": {
+            "xy": [
+              147.796999999999,
+              -9.343999999999642
+            ],
+            "r3": 1.2613908503702085,
+            "white_bottom": 7.478774489629792,
+            "host_bottom": 8.74016534
+          },
+          "its_y_run_width": 0.0505
+        },
+        {
+          "phase": [
+            0.004499999999991694,
+            0.00350000000000028
+          ],
+          "valid_columns": 12766,
+          "paired_columns": 9695,
+          "host_missing": 241,
+          "window_bottom_crossings": 0,
+          "raw_over_cap": 8279,
+          "counted_over_cap": 4395,
+          "raw_max": {
+            "xy": [
+              147.08949999999965,
+              -9.96649999999974
+            ],
+            "r3": 0.9042909957951073,
+            "white_bottom": 7.475874344204892,
+            "host_bottom": 8.38016534
+          },
+          "counted_max": {
+            "xy": [
+              146.99949999999973,
+              -9.821499999999718
+            ],
+            "r3": 0.8001604240589062,
+            "white_bottom": 7.460004915941094,
+            "host_bottom": 8.26016534
+          },
+          "strongest_filtered": {
+            "xy": [
+              147.08949999999965,
+              -9.96649999999974
+            ],
+            "r3": 0.9042909957951073,
+            "white_bottom": 7.475874344204892,
+            "host_bottom": 8.38016534
+          },
+          "its_y_run_width": 0.084
+        }
+      ]
+    }
+  }
+}

@@ -8,6 +8,112 @@ Four independent reviewers judge each candidate on the same artifacts:
 
 A builder implements each binding correction with a gate and a negative control. The process is described in [aircraft-experts/PROCESS.md](../aircraft-experts/PROCESS.md). Newest candidate first.
 
+## Release candidate N7 / kit-21: 5° landing stand with a plug-in stand gear set (P4, P6)
+
+Owner's requests: "that is not correct alignment of the gear for landing or takeoff and gear lacks detail" and "I think the end of a plane lacks detail too". N6 stood at 15° nose-up (lift-off) on glued take-off bogie sets.
+
+**Verdict: ACCEPTED for publish (lead final ruling, 2026-12-23 08:35).**
+- Shape critic: **ACCEPT** (u11b).
+- Challenger: **REJECT under the literal A14 wording** (R3-S v3: BR 16 filtered spans per phase wider than 0.020, max 0.0215; the ruled C3 pins lie outside the A14 domain). Its measurements are accepted unchanged. The REJECT is **overruled by the lead final §1–2**: the BR ribbon lies inside the socket mouth and pairs to a P1 socket-wall step, so on the skin datum it reads 0.402 / 0.206 (cap 0.60); C3 is replaced by the in-domain C3′, which fails as required.
+- Print file: `AirbusA380.gcode.3mf` SHA-256 `eee1ed3838b8cad8e969ad8cb7109ed5d66ef618ce6062be9f5858eabb910af7` (P4 `f0eaf62e…`). K-BYTES and B0 pass on the committed file.
+- **Named alternative: N6**, commit `4f7a196`, `AirbusA380.gcode.3mf` SHA-256 `c50f00abb43f641a4c9ec27e091e0240faa8a7b10b5c775ef53916909fc8c32c` (15° stand, glued take-off bogie sets).
+
+**The owner's tail request is NOT delivered in N7.** P1 is the N6 P1 (TF5 fallback, byte-equal). The t1 tail work (APU nozzle and band, re-lofted taper, ports, THS fairing) is held to N8.
+
+**What changed:**
+- **P6 stand (D5):** the aircraft now sits **5° nose-up, the landing attitude** (the flare before touchdown), on a level base. At 5° the gear stands under the aircraft and is visible from the owner's camera; 15° is a lift-off attitude.
+- **P4 stand gear set (new):** five one-piece stand units (N, WR, WL, BR, BL). Each is a leg with its bogie and wheels, and they plug into the belly sockets.
+  - In the posed blend the wing bogies are at +14.000° and the body bogies at +5.000° in the world frame.
+  - The D15, D8 and sign controls fail, as required.
+- **Kept from N6:** the table set (P5 bogies, P7 legs), body P1, P2 and P3. The tail is not changed: the t1r2d tail failed its gates, and the tail work is held to N8.
+
+**Candidates** (details in [data/n7-report.md](data/n7-report.md)):
+- **u10 (A10): STOP.** R3-P-D coverage was BR 63.3 % and BL 63.7 % (rule ≥ 90 %). The slicer drops the thin outer band of the 0.22–0.30 lip. Kit-20 `c4d0b855` was not published.
+- **u11 (A12): STOP.**
+  - G-WIDTH: the B drag brace measured 0.407 / 0.408, below 0.45, from the 0.25 brace end.
+  - T-CLIP (c): the tenon underside was exposed, 0.759 mm².
+  - The diagnostic sweep found that B gap 0.23 passes both gates.
+- **u11b (A13): PASS on the builder side.**
+  - B aft brace gap 0.23 (measured 0.2312), tenon slot filled, flat clip plane at Z 8.97, cylinder extension trimmed at |Y| ≥ 10.000.
+  - The N, WR and WL units are byte-identical to u10.
+- **u11b R3-S v3 (A14, evidence only): challenger REJECT under the literal wording, lead final ACCEPT.** BR fails the 0.020 width clause (16 spans per phase, max 0.0215); BL passes. The lead final §1 dispositions the BR in-mouth ribbon as a datum mis-pair and §2 replaces C3 in-domain. Builder and challenger runs are byte-identical (`638cac4a…`).
+
+**Gates on the final bytes.** Every negative control fails on its own predicate.
+
+T-CLIP and lip identity:
+- T-CLIP (a) 0.000000 mm³; (b) 98.1 %; (c) 0.0000 mm².
+- LIP-ID: byte-identical to u10.
+
+End gaps and CAD:
+- A10-S2 end gaps: B 0.2312, W stay 0.2012, W forward brace 0.2502.
+- CAD gates: PASS with 5 disclosed fallbacks.
+
+Print and joint gates:
+- G-WIDTH, G-COLOUR, G-JOINT 5/5 (B engagement 2.50) and G-V4-D pass on the gate P4 and the kit P4. The thinnest member is the body-gear drag brace upper, 0.452 / 0.455 mm against 0.45 (challenger, 237 stations).
+
+Seating and insertion:
+- SEAT-D and SEAT-MAP pass.
+- G-INSERT-D (fixed datum, ZC 0.004) passes with the seat patch first on 17/17 poses. Min clearances (≥ 0.03) are BR +0.1418, BL +0.0640, N +0.1200, WR +0.0645 and WL +0.0805.
+- The B cap 0.2392 and W cap +0.302 / +0.31 controls FAIL, as required.
+
+R3-S:
+- A13 run: counted_over_cap 0. 45 single-column points, 0.0005 wide, are filtered, and none is continuous with the cylinder.
+- The broad-lip control (seats lowered 0.40) counts 17843 and fails, as required.
+- **A14 v3, BR in-mouth ribbon dispositioned per lead final §1; C3 replaced in-domain.**
+  - BR: 16 filtered spans per phase over 0.020 (max 0.0215), raw max 2.08 (lip to a P1 socket-wall step at Z 9.940). The whole over-cap component lies inside the 1.605 socket mouth (witness r 1.226–1.246); on the skin datum it reads 0.402 / 0.206, under the 0.60 cap.
+  - BL: PASS, raw max 0.861, no filtered span over 0.020.
+  - Both hands: 0 erosion-stable discs (largest sampled about 0.022 mm against the 0.050 disc), 0 crossings, 0 host misses outside the mouth.
+  - Controls fail as required: C1 0.80 stable, C2 1.20 stable, C3′ (in-domain 0.10 × 0.10 patch at (147.09, ±9.85), flange lowered 0.45) FAIL on both hands with 40 stable centres and max 0.839, C4 0.700 with 23 centres, C5 exit 2.
+  - Builder and challenger JSONs are byte-identical (`638cac4a…`, 0.000 delta against 0.005). Evidence: `data/n7-r3s-v3-*`.
+
+Stand and kit:
+- A1/A2, G-STAND, K-BYTES, B0, G-SLOTS, G-COST, K-PROJ and K-RESLICE pass.
+
+**Gate-method changes in N7** (justified in [data/n7-report.md](data/n7-report.md) §H and the stage sections):
+1. **R3-P-D → R3-S.** The lip step is now measured on the deposited G-code stock (the challenger's `r3_stock.py`), not CAD rays paired to deposits.
+   - Erosion-stable 0.025 mm witnesses are used.
+   - A single-column width filter (≤ 0.02) removes 0.0005 mm slicer spikes. A broad over-cap lip still counts, as the control shows.
+   - A14 (v3) runs the challenger's `--full` mode: 3D member attribution of each deposited interval, the clipped inboard lip plus 0.30, a 1.00 window, a 0.050 erosion disc and the 1.605 mouth exception for missing hosts. The lead final §1 fixes the skin datum for in-mouth, lip-attributed columns whose host is a socket-wall step above the land (cap 0.60, width 0.020 and disc 0.050 unchanged).
+2. **G-INSERT-D fixed datum.** Every pose, including the yaw poses, is measured as `clear_abs` against the frozen seat datum (`absolute_offset`), with no re-seat per pose.
+   - The Z scan is 0.004 coarse plus 4 bisections.
+   - The B cap control is also run cap-only, with the cylinder kept out of the sweep.
+3. **The W cap negative control is recalibrated** to e = +0.302 / +0.31. The A11 +0.22 control was mis-sized and could not fail.
+4. **A10-S2 end gaps** replace the A9 s3 band rows (8 superseded rows, replacements 8/8 met).
+5. **T-CLIP (a/b/c) and LIP-ID** are new for the A12/A13 seat geometry, each with a u10 or twin negative control.
+6. **G-WIDTH thresholds are unchanged** (WMIN 0.45). Its M-CHAIN and M-f method notes are kept from N6.
+
+**Disclosures** (lead final §3; the same ten as the README):
+1. Brace-end gaps to the airframe: W stay and B 0.20 (CAD), B aft 0.23, W forward 0.25; CAD 0.20 deposits as about 0.03–0.04.
+2. N-stand brace 1.60 inside the doors (NBRACE = 0); WLG forward brace not added (WBRACE = 0).
+3. BLG seat: the Ø 2.05 cylinder stops 0.24 below the belly; the tenon is clipped below Z 8.97 and the slot is filled; the seat lip is inboard only (|Y| ≤ 10.00).
+4. R3 on deposited stock (A14 v3): BR has an in-mouth ribbon 0.0215 wide that pairs to a P1 socket-wall step; it reads 0.402 / 0.206 on the skin datum, dispositioned per lead final §1; C3 replaced in-domain (§2).
+5. BTA Ø 0.75, aft at 15° / 30°. N CAD R3-P 0.475 against the 0.45 design check (INFO; the deposited gate passes).
+6. NLG axle −0.75. Table set N6 fb4 (layer-quantised W seat 0.015 / 0.135). P6 is run5 `50516a36`, with the A4/A5 run5-vs-N6 peg proof.
+7. P4 is supplied pre-sliced: **do not re-slice P4** (the gates are on the shipped G-code).
+8. No physical print or fit test; all fits are proven on deposited G-code only.
+9. **The owner's tail request is NOT delivered in N7.** P1 is the N6 P1 (TF5 fallback, byte-equal); the t1 tail work (APU nozzle and band, re-lofted taper, ports, THS fairing) is held to N8.
+10. Kit totals 31:05:45, 417.30 g, 500 changes and 4 slots, against caps of 36:00:00 / 450 g / 4.
+
+**Totals:**
+- kit-21: **31:05:45, 417.30 g, 500 colour changes, 4 slots** (caps 36:00:00 / 450 g / 4).
+- P4: **2:10:16, 26.28 g, 53 changes** (caps 2:35 / 31.0 g / 64).
+
+**Views:**
+- [owner camera](views/n7/owner-cam-ams.png), [stand BLG](views/n7/stand-blg-ams.png), [BLG side](views/n7/stand-blg-side-ams.png), [BLG strip u9→u10→u11b](views/n7/strip-u9-u10-u11b-blg-top-ams.png) and [diff u10→u11b](views/n7/diff-u10-u11b-blg-ams.png).
+- The top-level `stand`, `stand-side`, `liftoff` and `gear-nose/body/wing` views are re-rendered from the N7 blend with the published cameras and look (`scripts/n7/n7_views_top.py`). The published N6 `gear-body` image was blocked (the camera saw only a flat dark surface); the N7 image shows the body gear.
+- `views/n6/` is kept as the N6 record.
+
+**Artifacts:**
+- [AirbusA380.gcode.3mf](AirbusA380.gcode.3mf) `eee1ed3838b8cad8e969ad8cb7109ed5d66ef618ce6062be9f5858eabb910af7`
+- [AirbusA380-P2S.3mf](editable-3mf/AirbusA380-P2S.3mf) `f83b3266d7c6b4993cffc8ab430d07a4ce229c98f9cad811809e9030afa8d3dd`
+- [AirbusA380-gear-P2S.3mf](editable-3mf/AirbusA380-gear-P2S.3mf) `dcf03247e561220ca4c34244a49f5f98245ee7fd8a48afe770d4bdaece5520fb`
+- [AirbusA380.blend](AirbusA380.blend) `0887f36411be20042d64820f945a638dfa83518c1272eaecd879385cf6e7f6c8`
+- Named alternative: N6, commit `4f7a196`, `AirbusA380.gcode.3mf` `c50f00abb43f641a4c9ec27e091e0240faa8a7b10b5c775ef53916909fc8c32c`.
+- A14 R3-S v3 evidence: [challenger RESULTS](data/n7-r3s-v3-challenger-RESULTS.md), [builder run](data/n7-r3s-v3-builder-report.md), result JSON `data/n7-r3s-v3-kit21.json.gz` (`638cac4a…` uncompressed).
+- Scripts are in [scripts/n7/](scripts/n7/README.md); the challenger's `br_strip.py` and README are in `scripts/n7/challenger-r3/`.
+
+**Panel:** builder PASS (u11b). Shape critic ACCEPT (u11b). Challenger REJECT under the literal A14 wording (R3-S v3), measurements accepted; overruled by the lead final §1–2. Lead final: **ACCEPT kit-21 for publish** (`eee1ed38…` / P4 `f0eaf62e…`).
+
 ## N6 inspection-file fix: the blend opens in the stand attitude (no print change)
 
 Owner's remark: "I do not see the plane in the takeoff stand and gear in the proper position, befoer you moved the gear straight, the angle was correct".

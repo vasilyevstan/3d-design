@@ -1,0 +1,21 @@
+STEP seats rc 0
+STEP seated rc 0
+STEP pose rc 0
+STEP angles rc 0
+STEP render-before rc 0
+STEP render-after rc 0
+STEP compose rc 0
+STEP verify rc 0
+STEP iso-u11b rc 0
+STEP iso-mut rc 0
+STEP seats-u10 rc 0
+STEP pose-diff-u10 rc 0
+STEP render-diff-u10 rc 0
+STEP iso-diff-u10 rc 0
+STEP seated-u10-at-u11b rc 0
+STEP seats-u10-at-u11b rc 0
+STEP pose-diff-u10-at-u11b-seats rc 0
+STEP render-diff-u10-at-u11b-seats rc 0
+STEP diff rc 0
+0887f36411be20042d64820f945a638dfa83518c1272eaecd879385cf6e7f6c8  /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n7/r1/views-u11b/AirbusA380-N7.blend
+DONE

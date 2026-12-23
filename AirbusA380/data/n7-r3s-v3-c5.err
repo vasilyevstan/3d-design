@@ -1,0 +1,10 @@
+usage: r3_stock.py [-h] [--plate PLATE] --host HOST
+                   [--host-registration HOST_REGISTRATION] --units UNITS
+                   --layout LAYOUT --seats SEATS --gjoint-log GJOINT_LOG
+                   [--expect-p4 EXPECT_P4] [--xy-step XY_STEP] [--cap CAP]
+                   [--outer-band OUTER_BAND] [--window-depth WINDOW_DEPTH]
+                   [--a12] [--full] [--full-controls]
+                   [--historical-p4 HISTORICAL_P4] [--old-disc-audit]
+                   [--source-units SOURCE_UNITS] [--output OUTPUT] [--summary]
+                   p4
+r3_stock.py: error: A14 --full requires outer band exactly 0.30 mm, depth exactly 1.00 mm, cap exactly 0.600 mm

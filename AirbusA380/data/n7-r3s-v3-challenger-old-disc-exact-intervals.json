@@ -1,0 +1,302 @@
+{
+  "BR-stand": [
+    {
+      "phase": [
+        0.0042799999999923516,
+        0.004500000000000047
+      ],
+      "before_attribution": 1573,
+      "interval_replay_error_mm": 0.0,
+      "all": {
+        "n": 1573,
+        "in_domain": 1023,
+        "classes": {
+          "flange": 0,
+          "cylinder": 406,
+          "tenon_fill": 0,
+          "brace": 1167,
+          "bta": 0,
+          "unattributed": 0,
+          "mouth": 0
+        },
+        "in_domain_classes": {
+          "flange": 0,
+          "cylinder": 123,
+          "tenon_fill": 0,
+          "brace": 900,
+          "bta": 0,
+          "unattributed": 0,
+          "mouth": 0
+        }
+      },
+      "formerly_unknown": {
+        "n": 6,
+        "in_domain": 6,
+        "classes": {
+          "flange": 0,
+          "cylinder": 0,
+          "tenon_fill": 0,
+          "brace": 6,
+          "bta": 0,
+          "unattributed": 0,
+          "mouth": 0
+        },
+        "in_domain_classes": {
+          "flange": 0,
+          "cylinder": 0,
+          "tenon_fill": 0,
+          "brace": 6,
+          "bta": 0,
+          "unattributed": 0,
+          "mouth": 0
+        }
+      },
+      "formerly_unknown_abs_y_ge_10p1745": {
+        "n": 6,
+        "in_domain": 6,
+        "classes": {
+          "flange": 0,
+          "cylinder": 0,
+          "tenon_fill": 0,
+          "brace": 6,
+          "bta": 0,
+          "unattributed": 0,
+          "mouth": 0
+        },
+        "in_domain_classes": {
+          "flange": 0,
+          "cylinder": 0,
+          "tenon_fill": 0,
+          "brace": 6,
+          "bta": 0,
+          "unattributed": 0,
+          "mouth": 0
+        }
+      }
+    },
+    {
+      "phase": [
+        0.0017799999999900777,
+        0.00199999999999955
+      ],
+      "before_attribution": 1577,
+      "interval_replay_error_mm": 0.0,
+      "all": {
+        "n": 1577,
+        "in_domain": 1017,
+        "classes": {
+          "flange": 0,
+          "cylinder": 442,
+          "tenon_fill": 0,
+          "brace": 1135,
+          "bta": 0,
+          "unattributed": 0,
+          "mouth": 0
+        },
+        "in_domain_classes": {
+          "flange": 0,
+          "cylinder": 131,
+          "tenon_fill": 0,
+          "brace": 886,
+          "bta": 0,
+          "unattributed": 0,
+          "mouth": 0
+        }
+      },
+      "formerly_unknown": {
+        "n": 5,
+        "in_domain": 5,
+        "classes": {
+          "flange": 0,
+          "cylinder": 0,
+          "tenon_fill": 0,
+          "brace": 5,
+          "bta": 0,
+          "unattributed": 0,
+          "mouth": 0
+        },
+        "in_domain_classes": {
+          "flange": 0,
+          "cylinder": 0,
+          "tenon_fill": 0,
+          "brace": 5,
+          "bta": 0,
+          "unattributed": 0,
+          "mouth": 0
+        }
+      },
+      "formerly_unknown_abs_y_ge_10p1745": {
+        "n": 5,
+        "in_domain": 5,
+        "classes": {
+          "flange": 0,
+          "cylinder": 0,
+          "tenon_fill": 0,
+          "brace": 5,
+          "bta": 0,
+          "unattributed": 0,
+          "mouth": 0
+        },
+        "in_domain_classes": {
+          "flange": 0,
+          "cylinder": 0,
+          "tenon_fill": 0,
+          "brace": 5,
+          "bta": 0,
+          "unattributed": 0,
+          "mouth": 0
+        }
+      }
+    }
+  ],
+  "BL-stand": [
+    {
+      "phase": [
+        0.0019999999999939675,
+        0.0010000000000007772
+      ],
+      "before_attribution": 1596,
+      "interval_replay_error_mm": 0.0,
+      "all": {
+        "n": 1596,
+        "in_domain": 932,
+        "classes": {
+          "flange": 0,
+          "cylinder": 518,
+          "tenon_fill": 0,
+          "brace": 1078,
+          "bta": 0,
+          "unattributed": 0,
+          "mouth": 0
+        },
+        "in_domain_classes": {
+          "flange": 0,
+          "cylinder": 94,
+          "tenon_fill": 0,
+          "brace": 838,
+          "bta": 0,
+          "unattributed": 0,
+          "mouth": 0
+        }
+      },
+      "formerly_unknown": {
+        "n": 0,
+        "in_domain": 0,
+        "classes": {
+          "flange": 0,
+          "cylinder": 0,
+          "tenon_fill": 0,
+          "brace": 0,
+          "bta": 0,
+          "unattributed": 0,
+          "mouth": 0
+        },
+        "in_domain_classes": {
+          "flange": 0,
+          "cylinder": 0,
+          "tenon_fill": 0,
+          "brace": 0,
+          "bta": 0,
+          "unattributed": 0,
+          "mouth": 0
+        }
+      },
+      "formerly_unknown_abs_y_ge_10p1745": {
+        "n": 0,
+        "in_domain": 0,
+        "classes": {
+          "flange": 0,
+          "cylinder": 0,
+          "tenon_fill": 0,
+          "brace": 0,
+          "bta": 0,
+          "unattributed": 0,
+          "mouth": 0
+        },
+        "in_domain_classes": {
+          "flange": 0,
+          "cylinder": 0,
+          "tenon_fill": 0,
+          "brace": 0,
+          "bta": 0,
+          "unattributed": 0,
+          "mouth": 0
+        }
+      }
+    },
+    {
+      "phase": [
+        0.004499999999991694,
+        0.00350000000000028
+      ],
+      "before_attribution": 1625,
+      "interval_replay_error_mm": 0.0,
+      "all": {
+        "n": 1625,
+        "in_domain": 926,
+        "classes": {
+          "flange": 0,
+          "cylinder": 514,
+          "tenon_fill": 0,
+          "brace": 1111,
+          "bta": 0,
+          "unattributed": 0,
+          "mouth": 0
+        },
+        "in_domain_classes": {
+          "flange": 0,
+          "cylinder": 92,
+          "tenon_fill": 0,
+          "brace": 834,
+          "bta": 0,
+          "unattributed": 0,
+          "mouth": 0
+        }
+      },
+      "formerly_unknown": {
+        "n": 0,
+        "in_domain": 0,
+        "classes": {
+          "flange": 0,
+          "cylinder": 0,
+          "tenon_fill": 0,
+          "brace": 0,
+          "bta": 0,
+          "unattributed": 0,
+          "mouth": 0
+        },
+        "in_domain_classes": {
+          "flange": 0,
+          "cylinder": 0,
+          "tenon_fill": 0,
+          "brace": 0,
+          "bta": 0,
+          "unattributed": 0,
+          "mouth": 0
+        }
+      },
+      "formerly_unknown_abs_y_ge_10p1745": {
+        "n": 0,
+        "in_domain": 0,
+        "classes": {
+          "flange": 0,
+          "cylinder": 0,
+          "tenon_fill": 0,
+          "brace": 0,
+          "bta": 0,
+          "unattributed": 0,
+          "mouth": 0
+        },
+        "in_domain_classes": {
+          "flange": 0,
+          "cylinder": 0,
+          "tenon_fill": 0,
+          "brace": 0,
+          "bta": 0,
+          "unattributed": 0,
+          "mouth": 0
+        }
+      }
+    }
+  ]
+}

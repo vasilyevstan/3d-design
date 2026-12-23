@@ -1,0 +1,18 @@
+SOURCE /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n7/r1/u11b/gates/gjoint.log sha256 b62c933f36e931024e92734bb811b9310d5d5e3bf17f77618e86b29f4f7966d7
+GATE G-JOINT-A6 N-stand seat dz -0.025 vs design seat -0.025 residual +0.000 (+-0.03) -> PASS
+GATE G-JOINT-A6 WR-stand seat dz -0.005 vs design seat +0.000 residual -0.005 (+-0.03) -> PASS
+GATE G-JOINT-A6 WL-stand seat dz -0.005 vs design seat +0.000 residual -0.005 (+-0.03) -> PASS
+GATE G-JOINT-A6 BR-stand seat dz -0.075 vs design seat -0.052 residual -0.023 (+-0.03) -> PASS
+GATE G-JOINT-A6 BL-stand seat dz -0.075 vs design seat -0.052 residual -0.023 (+-0.03) -> PASS
+CONTROL G-JOINT-A6 in-script controls (corrected f, d, a, b, c, e, y): 85 lines, 0 PASSED (BAD) -> NEGATIVE CONTROL OK
+SOURCE (ii) /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n7/r1/u11b/gates/gjoint-off06.log sha256 c0c344488006894c9c4f92eca8162517acbe335f5a706f404b4e132bc6d4c02e
+CONTROL G-JOINT-A6 N-stand (ii) snap-off 0.06 (own CAD datum -0.085, as u7): seat dz -0.145 residual -0.060 -> gate FAIL -> NEGATIVE CONTROL OK | INFO same deposit vs the u8 design seat -0.025: residual -0.120 -> FAIL; deposit moved -0.120 vs u8 (CAD moved -0.060)
+CONTROL G-JOINT-A6 BR-stand (ii) snap-off 0.06 (own CAD datum -0.113, as u7): seat dz -0.165 residual -0.052 -> gate FAIL -> NEGATIVE CONTROL OK | INFO same deposit vs the u8 design seat -0.052: residual -0.113 -> FAIL; deposit moved -0.090 vs u8 (CAD moved -0.061)
+CONTROL G-JOINT-A6 BL-stand (ii) snap-off 0.06 (own CAD datum -0.113, as u7): seat dz -0.165 residual -0.052 -> gate FAIL -> NEGATIVE CONTROL OK | INFO same deposit vs the u8 design seat -0.052: residual -0.113 -> FAIL; deposit moved -0.090 vs u8 (CAD moved -0.061)
+CONTROL G-JOINT-A6 B-d1 BR-stand u7 delta print -0.0386 (P4 p4-r7): real, insertion-free wrong deposit: deposited residual -0.044 (seat dz -0.005 vs datum +0.039) vs band +-0.03 -> NEGATIVE CONTROL OK; log gjoint-u7.log sha256 82f2725ff2db77a04ed1f86dbb78c8d13bdc074febbf463dd72c30f3044139ed
+CONTROL G-JOINT-A6 B-d1 BL-stand u7 delta print -0.0386 (P4 p4-r7): real, insertion-free wrong deposit: deposited residual -0.044 (seat dz -0.005 vs datum +0.039) vs band +-0.03 -> NEGATIVE CONTROL OK; log gjoint-u7.log sha256 82f2725ff2db77a04ed1f86dbb78c8d13bdc074febbf463dd72c30f3044139ed
+CONTROL G-JOINT-A6 B-d2 BR-stand diagB delta print +0.0364 (coupon c-u7-diagB0.075): real deposit, shoulder BLOCKED and tip 0 - the residual is NOT a free seated configuration; BR only: deposited residual +0.212 (seat dz +0.175 vs datum -0.037) vs band +-0.03 -> NEGATIVE CONTROL OK; log gjoint-u7-diagB0.075.log sha256 3ce392c4221d93e43006684a5aa15098f07dace1835ea761e57f008e2721da31
+INFO G-JOINT-A6 B-d2 BL-stand: not deposited (declared BR-stand only; not a proof for this hand)
+INFO A6 record: u7 N-stand (delta -0.005, residual -0.030) was the case old (f) 0.05 could not see: 'CONTROL G-JOINT N-stand (f) unit seated 0.05 high: seat dz +0.025 (dev +0.020) -> CONTROL PASSED (BAD)' (gjoint-u7.log sha256 82f2725ff2db77a04ed1f86dbb78c8d13bdc074febbf463dd72c30f3044139ed)
+G-JOINT-A6 stand set PASS; controls 0 PASSED (BAD)
+exit 0

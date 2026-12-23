@@ -1,0 +1,153 @@
+{
+ "mut_dz_mm": 0.05,
+ "threshold": 8,
+ "units": {
+  "N": {
+   "files_sha256_identical": {
+    "N-stand-alloy.npz": true,
+    "N-stand-charcoal.npz": true,
+    "N-stand-white.npz": true,
+    "N-stand.npz": true,
+    "N-table-alloy.npz": true,
+    "N-table-charcoal.npz": true,
+    "N-table-white.npz": true,
+    "N-table.npz": true
+   },
+   "files_added_in_u11b": [],
+   "units_json_entries_identical": {
+    "N-stand": true,
+    "N-table": true
+   },
+   "seat_dz_u10": -0.025,
+   "seat_dz_u11b": -0.025,
+   "seat_identical": true,
+   "as_seated_v_f_identical": {
+    "white": true,
+    "alloy": true,
+    "charcoal": true
+   },
+   "result": "ZERO"
+  },
+  "WR": {
+   "files_sha256_identical": {
+    "WR-stand-alloy.npz": true,
+    "WR-stand-charcoal.npz": true,
+    "WR-stand-white.npz": true,
+    "WR-stand.npz": true,
+    "WR-table-alloy.npz": true,
+    "WR-table-charcoal.npz": true,
+    "WR-table-white.npz": true,
+    "WR-table.npz": true
+   },
+   "files_added_in_u11b": [],
+   "units_json_entries_identical": {
+    "WR-stand": true,
+    "WR-table": true
+   },
+   "seat_dz_u10": -0.005,
+   "seat_dz_u11b": -0.005,
+   "seat_identical": true,
+   "as_seated_v_f_identical": {
+    "white": true,
+    "alloy": true,
+    "charcoal": true
+   },
+   "result": "ZERO"
+  },
+  "WL": {
+   "files_sha256_identical": {
+    "WL-stand-alloy.npz": true,
+    "WL-stand-charcoal.npz": true,
+    "WL-stand-white.npz": true,
+    "WL-stand.npz": true,
+    "WL-table-alloy.npz": true,
+    "WL-table-charcoal.npz": true,
+    "WL-table-white.npz": true,
+    "WL-table.npz": true
+   },
+   "files_added_in_u11b": [],
+   "units_json_entries_identical": {
+    "WL-stand": true,
+    "WL-table": true
+   },
+   "seat_dz_u10": -0.005,
+   "seat_dz_u11b": -0.005,
+   "seat_identical": true,
+   "as_seated_v_f_identical": {
+    "white": true,
+    "alloy": true,
+    "charcoal": true
+   },
+   "result": "ZERO"
+  }
+ },
+ "units_gate": "PASS",
+ "units_control": {
+  "u9_vs_u11b": {
+   "WR": {
+    "white_npz_sha256_identical": false,
+    "white_v_f_identical": false
+   },
+   "WL": {
+    "white_npz_sha256_identical": false,
+    "white_v_f_identical": false
+   }
+  },
+  "result": "NEGATIVE CONTROL OK"
+ },
+ "blg_info": {
+  "BR": {
+   "changed_files": [
+    "BR-stand-alloy.npz",
+    "BR-stand-white.npz",
+    "BR-stand.npz"
+   ],
+   "files_added_in_u11b": [],
+   "units_json_stand_identical": false
+  },
+  "BL": {
+   "changed_files": [
+    "BL-stand-alloy.npz",
+    "BL-stand-white.npz",
+    "BL-stand.npz"
+   ],
+   "files_added_in_u11b": [],
+   "units_json_stand_identical": false
+  }
+ },
+ "pixels_blg_hidden_u10_vs_u11b": {
+  "stand-wlg-after-ams.png": 0,
+  "stand-wlg-after-grey.png": 0,
+  "stand-wlg-side-after-ams.png": 0,
+  "stand-wlg-side-after-grey.png": 0,
+  "stand-nlg-after-ams.png": 0,
+  "stand-nlg-after-grey.png": 0,
+  "stand-nlg-side-after-ams.png": 0,
+  "stand-nlg-side-after-grey.png": 0
+ },
+ "pixels_full_nlg_vs_views_u10": {
+  "stand-nlg-after-ams.png": 0,
+  "stand-nlg-after-grey.png": 0,
+  "stand-nlg-side-after-ams.png": 0,
+  "stand-nlg-side-after-grey.png": 0
+ },
+ "pixel_gate": "PASS",
+ "pixel_control": {
+  "mutation": "'N7 WL-stand white' and 'N7 N-stand white' +0.050 mm body z, BLG hidden, in memory",
+  "changed_px": {
+   "stand-wlg-after-ams.png": 8148,
+   "stand-wlg-after-grey.png": 7173,
+   "stand-wlg-side-after-ams.png": 1297,
+   "stand-wlg-side-after-grey.png": 1180,
+   "stand-nlg-after-ams.png": 5597,
+   "stand-nlg-after-grey.png": 5164,
+   "stand-nlg-side-after-ams.png": 2060,
+   "stand-nlg-side-after-grey.png": 1999
+  },
+  "result": "NEGATIVE CONTROL OK"
+ },
+ "info_full_vs_blg_hidden_stand_wlg": {
+  "ams": 62917,
+  "grey": 62683
+ }
+}

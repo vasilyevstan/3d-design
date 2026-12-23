@@ -1,0 +1,319 @@
+{
+ "source": "posed N7 blend /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n7/r1/views-u11b/AirbusA380-N7.blend, scene 'Stand (take-off)', rig = D5 (/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n7/r1/stand/d5.json); tyre-mesh axle centres in the world; + = front axle low",
+ "pitch_deg": 5.0,
+ "expected": {
+  "WLG": 14.0,
+  "BLG": 5.0,
+  "tol": 0.05
+ },
+ "bogies": {
+  "WR": {
+   "world_front_low_deg": 14.0,
+   "world_fit_deg": 14.0,
+   "design_world_deg": 14.0,
+   "body_trim_deg": 19.0,
+   "expected_deg": 14.0,
+   "delta_deg": 0.0,
+   "pass_": true,
+   "axles": [
+    {
+     "design_body": [
+      131.3689,
+      24.912,
+      0.0381
+     ],
+     "design_world": [
+      130.5905,
+      24.912,
+      38.4031
+     ],
+     "mesh_world": [
+      130.5905,
+      24.912,
+      38.4035
+     ],
+     "n_vertices": 5684,
+     "dia_x": 5.599,
+     "dia_z": 5.598,
+     "tyre_bottom_world_z": 35.6043
+    },
+    {
+     "design_body": [
+      137.7984,
+      24.912,
+      2.2519
+     ],
+     "design_world": [
+      137.1885,
+      24.912,
+      40.0482
+     ],
+     "mesh_world": [
+      137.1885,
+      24.912,
+      40.0486
+     ],
+     "n_vertices": 5684,
+     "dia_x": 5.599,
+     "dia_z": 5.598,
+     "tyre_bottom_world_z": 37.2494
+    }
+   ]
+  },
+  "WL": {
+   "world_front_low_deg": 14.0,
+   "world_fit_deg": 14.0,
+   "design_world_deg": 14.0,
+   "body_trim_deg": 19.0,
+   "expected_deg": 14.0,
+   "delta_deg": 0.0,
+   "pass_": true,
+   "axles": [
+    {
+     "design_body": [
+      131.3689,
+      -24.912,
+      0.0381
+     ],
+     "design_world": [
+      130.5905,
+      -24.912,
+      38.4031
+     ],
+     "mesh_world": [
+      130.5905,
+      -24.912,
+      38.4035
+     ],
+     "n_vertices": 5684,
+     "dia_x": 5.599,
+     "dia_z": 5.598,
+     "tyre_bottom_world_z": 35.6043
+    },
+    {
+     "design_body": [
+      137.7984,
+      -24.912,
+      2.2519
+     ],
+     "design_world": [
+      137.1885,
+      -24.912,
+      40.0482
+     ],
+     "mesh_world": [
+      137.1885,
+      -24.912,
+      40.0486
+     ],
+     "n_vertices": 5684,
+     "dia_x": 5.599,
+     "dia_z": 5.598,
+     "tyre_bottom_world_z": 37.2494
+    }
+   ]
+  },
+  "BR": {
+   "world_front_low_deg": 5.0,
+   "world_fit_deg": 5.0,
+   "design_world_deg": 5.0,
+   "body_trim_deg": 10.0,
+   "expected_deg": 5.0,
+   "delta_deg": 0.0,
+   "pass_": true,
+   "axles": [
+    {
+     "design_body": [
+      141.6644,
+      10.528,
+      -0.6558
+     ],
+     "design_world": [
+      140.7863,
+      10.528,
+      36.8146
+     ],
+     "mesh_world": [
+      140.7863,
+      10.528,
+      36.8371
+     ],
+     "n_vertices": 5684,
+     "dia_x": 5.599,
+     "dia_z": 5.554,
+     "tyre_bottom_world_z": 34.0604
+    },
+    {
+     "design_body": [
+      148.361,
+      10.528,
+      0.525
+     ],
+     "design_world": [
+      147.5604,
+      10.528,
+      37.4072
+     ],
+     "mesh_world": [
+      147.5604,
+      10.528,
+      37.4298
+     ],
+     "n_vertices": 5684,
+     "dia_x": 5.599,
+     "dia_z": 5.554,
+     "tyre_bottom_world_z": 34.653
+    },
+    {
+     "design_body": [
+      155.0577,
+      10.528,
+      1.7058
+     ],
+     "design_world": [
+      154.3346,
+      10.528,
+      37.9999
+     ],
+     "mesh_world": [
+      154.3346,
+      10.528,
+      38.0225
+     ],
+     "n_vertices": 5684,
+     "dia_x": 5.599,
+     "dia_z": 5.554,
+     "tyre_bottom_world_z": 35.2457
+    }
+   ]
+  },
+  "BL": {
+   "world_front_low_deg": 5.0,
+   "world_fit_deg": 5.0,
+   "design_world_deg": 5.0,
+   "body_trim_deg": 10.0,
+   "expected_deg": 5.0,
+   "delta_deg": 0.0,
+   "pass_": true,
+   "axles": [
+    {
+     "design_body": [
+      141.6644,
+      -10.528,
+      -0.6558
+     ],
+     "design_world": [
+      140.7863,
+      -10.528,
+      36.8146
+     ],
+     "mesh_world": [
+      140.7863,
+      -10.528,
+      36.8371
+     ],
+     "n_vertices": 5684,
+     "dia_x": 5.599,
+     "dia_z": 5.554,
+     "tyre_bottom_world_z": 34.0604
+    },
+    {
+     "design_body": [
+      148.361,
+      -10.528,
+      0.525
+     ],
+     "design_world": [
+      147.5604,
+      -10.528,
+      37.4072
+     ],
+     "mesh_world": [
+      147.5604,
+      -10.528,
+      37.4298
+     ],
+     "n_vertices": 5684,
+     "dia_x": 5.599,
+     "dia_z": 5.554,
+     "tyre_bottom_world_z": 34.653
+    },
+    {
+     "design_body": [
+      155.0577,
+      -10.528,
+      1.7058
+     ],
+     "design_world": [
+      154.3346,
+      -10.528,
+      37.9999
+     ],
+     "mesh_world": [
+      154.3346,
+      -10.528,
+      38.0225
+     ],
+     "n_vertices": 5684,
+     "dia_x": 5.599,
+     "dia_z": 5.554,
+     "tyre_bottom_world_z": 35.2457
+    }
+   ]
+  }
+ },
+ "NLG_axle": {
+  "design_body": [
+   18.1268,
+   0.0,
+   0.665
+  ],
+  "design_world": [
+   17.8339,
+   0.0,
+   48.8974
+  ],
+  "mesh_world": [
+   17.8339,
+   0.0021,
+   48.9211
+  ],
+  "n_vertices": 6384,
+  "dia_x": 5.079,
+  "dia_z": 5.031,
+  "tyre_bottom_world_z": 46.4055
+ },
+ "controls": {
+  "D15 re-pose (N6 pitch 15.0)": {
+   "readings": {
+    "WR": 4.0,
+    "WL": 4.0,
+    "BR": -5.0,
+    "BL": -5.0
+   },
+   "passed_expectation": [],
+   "result": "NEGATIVE CONTROL OK"
+  },
+  "D8 re-pose (N7 r1 pitch 8.0)": {
+   "readings": {
+    "WR": 11.0,
+    "WL": 11.0,
+    "BR": 2.0,
+    "BL": 2.0
+   },
+   "passed_expectation": [],
+   "result": "NEGATIVE CONTROL OK"
+  },
+  "sign reversed (aft-low)": {
+   "readings": {
+    "WR": -14.0,
+    "WL": -14.0,
+    "BR": -5.0,
+    "BL": -5.0
+   },
+   "passed_expectation": [],
+   "result": "NEGATIVE CONTROL OK"
+  }
+ },
+ "gate": "PASS"
+}

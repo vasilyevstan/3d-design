@@ -1,0 +1,5 @@
+start 07:29:32 n7_plates.py /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n7/r1/u11b/units stand /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n7/r1/u11b/p4
+BLOCKERS ['Blocker-BL-stand.stl', 'Blocker-BR-stand.stl', 'Blocker-N-stand.stl', 'Blocker-WL-stand.stl', 'Blocker-WR-stand.stl']
+PLATE stand [[{"time": "2h 10m 16s", "seconds": 7816, "grams": 26.28, "transitions": 53, "gcode_sha256": "1248b2eb809bdd44f4d6994bbd993e8614d0149084bb967fcd9fd68c4ff8d1f5", "spool_grams": [4.5, 6.81, 14.97], "T65535": [[182473, "after object printing; pull back filament to AMS; M620/M621 S65535"]], "objects": {"240": "N-stand", "241": "WR-stand", "242": "WL-stand", "243": "BR-stand", "244": "BL-stand"}, "flush_intervals": 54, "first_explicit_select": [3], "firmware_flush_E_mm": 6486.555799999999, "flush_grams": 19.658513825421828, "flush_g_by_destination_slot": {"3": 11.935981996742871, "2": 3.85560071064
+MEMGUARD done rc 0 peak RSS 0.27 GB
+rc 0 end 07:29:36

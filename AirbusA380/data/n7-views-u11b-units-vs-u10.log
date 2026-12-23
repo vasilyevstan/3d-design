@@ -1,0 +1,5 @@
+u11b vs u10 N-stand: white same; alloy same; charcoal same
+u11b vs u10 WR-stand: white same; alloy same; charcoal same
+u11b vs u10 WL-stand: white same; alloy same; charcoal same
+u11b vs u10 BR-stand: white CHANGED (1017->3131 verts; bbox z 5.516..11.668 -> 5.516..11.668, bbox dev 0.020; u10-only 60 verts in x 147.01..150.07 y 10.00..11.63 z 8.00..8.54; u11b-only 2153 verts in x 146.97..150.05 y 10.00..11.63 z 7.70..9.04); alloy same; charcoal same
+u11b vs u10 BL-stand: white CHANGED (1017->3131 verts; bbox z 5.516..11.668 -> 5.516..11.668, bbox dev 0.020; u10-only 60 verts in x 147.01..150.07 y -11.63..-10.00 z 8.00..8.54; u11b-only 2153 verts in x 146.97..150.05 y -11.63..-10.00 z 7.70..9.04); alloy same; charcoal same

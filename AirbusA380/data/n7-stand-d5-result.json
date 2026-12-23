@@ -1,0 +1,119 @@
+{
+    "error_string": "Success.",
+    "layer_height": 0.11999999731779099,
+    "peak_rss_mb": 290.046875,
+    "plate_index": 1,
+    "return_code": 0,
+    "sliced_plates": [
+        {
+            "feature_type_times": {
+                "Bottom surface": 301.8203125,
+                "Bridge": 527.1074829101563,
+                "Custom": 401.3176574707031,
+                "Flush": 26.0,
+                "Gap infill": 2.2040038108825684,
+                "Inner wall": 862.2695922851563,
+                "Internal solid infill": 1588.275634765625,
+                "Outer wall": 657.4635009765625,
+                "Overhang wall": 1.027363896369934,
+                "Sparse infill": 1200.164306640625,
+                "Support": 10.32090950012207,
+                "Support interface": 0.4218796491622925,
+                "Top surface": 209.56463623046875,
+                "Travel": 196.3683624267578,
+                "Undefined": 191.10040283203125
+            },
+            "filament_change_times": 0,
+            "filaments": [
+                {
+                    "filament_id": "GFA00",
+                    "id": 1,
+                    "main_used_g": 28.979854583740234,
+                    "total_used_g": 28.979854583740234
+                }
+            ],
+            "id": 1,
+            "layer_filament_change": 0,
+            "main_predication": 5531.2509765625,
+            "obj_cached_cnt": 0,
+            "objects": [
+                {
+                    "bbox": {
+                        "depth": 117.82260131835938,
+                        "height": 54.02614212036133,
+                        "width": 133.24136352539063,
+                        "x": 61.37931442260742,
+                        "y": 69.08869934082031,
+                        "z": 3.98193371609068e-08
+                    },
+                    "id": 5,
+                    "name": "Stand",
+                    "triangle_count": 2926
+                },
+                {
+                    "bbox": {
+                        "depth": 8.803863525390625,
+                        "height": 4.99141788482666,
+                        "width": 7.200002670288086,
+                        "x": 46.17931365966797,
+                        "y": 123.59806823730469,
+                        "z": -2.41332998029975e-09
+                    },
+                    "id": 9,
+                    "name": "N-doors",
+                    "triangle_count": 11146
+                }
+            ],
+            "times": {
+                "conflict_check_time": 28,
+                "detect_overhangs_time": 6,
+                "export_gcode_time": 434,
+                "flush_plan_time": 0,
+                "generate_support_material_time": 51,
+                "infill_generate_time": 29,
+                "infill_time": 74,
+                "ironing_time": 0,
+                "make_perimeters_time": 151,
+                "multifilament_segment_2d_time": 0,
+                "other_slice_time": 1,
+                "prepare_infill_time": 45,
+                "region_split_time": 1,
+                "skirt_brim_time": 0,
+                "slice_layers_time": 35,
+                "sliced_time": 751,
+                "sliced_time_with_cache": 434,
+                "support_detect_time": 2,
+                "support_interface_time": 0,
+                "support_normal_generate_time": 0,
+                "support_toolpath_time": 2,
+                "support_tree_generate_time": 12,
+                "toolpath_time": 4,
+                "wall_time": 115,
+                "wipe_tower_time": 1
+            },
+            "total_predication": 5979.30078125,
+            "triangle_count": 14072,
+            "warning_message": ""
+        }
+    ],
+    "sparse_infill_density": 15.0,
+    "times": {
+        "export_3mf_time": 197,
+        "export_slicedata_time": 0,
+        "export_time": 198,
+        "import_time": 17,
+        "load_slicedata_time": 0,
+        "prepare_time": 19
+    },
+    "upward_compatible_machine": [
+        "Bambu Lab A1 0.4 nozzle",
+        "Bambu Lab H2S 0.4 nozzle",
+        "Bambu Lab H2D 0.4 nozzle",
+        "Bambu Lab H2D Pro 0.4 nozzle",
+        "Bambu Lab H2C 0.4 nozzle",
+        "Bambu Lab X2D 0.4 nozzle",
+        "Bambu Lab A2L 0.4 nozzle",
+        "Bambu Lab H3C 0.4 nozzle"
+    ],
+    "wall_loops": 3
+}

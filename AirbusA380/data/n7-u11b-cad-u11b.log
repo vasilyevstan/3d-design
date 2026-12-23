@@ -1,0 +1,108 @@
+== G-V1
+GATE G-V1  WR-stand BTA |beam_pos| <= 2.21              -1.8                         PASS 
+GATE G-V1  WR-stand BTA length <= 6.0                   5.481                        PASS 
+GATE G-V1  WR-stand BTA print angle <= 44.0             29.71                        PASS 
+GATE G-V1  WR-stand stay print angle <= 44.0            43.5                         PASS 
+GATE G-V1  WR-stand forward drag brace (A9 s3 own-axis extension, flat end) reverted                     FAIL -> FALLBACK ruled flat-cut end not deposited (G-WIDTH: t 0.98 missing, isolated start L136) and the V3 fallback gap 0.125 also fails (t 0.98 missing, isolated L135; u9/fb/A/gwidth.log) -> A9 s7 revert, u8-fb2 brace shipped, disclosed
+GATE G-V1  WR-stand bta gap to tyres >= 0.30            1.0                          PASS 
+GATE G-V1  WR-stand bta torque links >= 0.30 or union   gap 1.000 overlap 0.0000 (full 0.605) PASS 
+GATE G-V1  WR-stand brace gap to tyres >= 0.30          1.0                          PASS 
+GATE G-V1  WR-stand brace torque links >= 0.30 or union gap 1.000 overlap 0.0000 (full 1.000) PASS 
+GATE G-V1  WR-stand stay gap to tyres >= 0.30           1.0                          PASS 
+GATE G-V1  WR-stand stay torque links >= 0.30 or union  gap 1.000 overlap 0.0000 (full 1.000) PASS 
+GATE G-V1  WL-stand BTA |beam_pos| <= 2.21              -1.8                         PASS 
+GATE G-V1  WL-stand BTA length <= 6.0                   5.481                        PASS 
+GATE G-V1  WL-stand BTA print angle <= 44.0             29.71                        PASS 
+GATE G-V1  WL-stand stay print angle <= 44.0            43.5                         PASS 
+GATE G-V1  WL-stand forward drag brace (A9 s3 own-axis extension, flat end) reverted                     FAIL -> FALLBACK ruled flat-cut end not deposited (G-WIDTH: t 0.98 missing, isolated start L136) and the V3 fallback gap 0.125 also fails (t 0.98 missing, isolated L135; u9/fb/A/gwidth.log) -> A9 s7 revert, u8-fb2 brace shipped, disclosed
+GATE G-V1  WL-stand bta gap to tyres >= 0.30            1.0                          PASS 
+GATE G-V1  WL-stand bta torque links >= 0.30 or union   gap 1.000 overlap 0.0000 (full 0.605) PASS 
+GATE G-V1  WL-stand brace gap to tyres >= 0.30          1.0                          PASS 
+GATE G-V1  WL-stand brace torque links >= 0.30 or union gap 1.000 overlap 0.0000 (full 1.000) PASS 
+GATE G-V1  WL-stand stay gap to tyres >= 0.30           1.0                          PASS 
+GATE G-V1  WL-stand stay torque links >= 0.30 or union  gap 1.000 overlap 0.0000 (full 1.000) PASS 
+GATE G-V1  BR-stand BTA |beam_pos| <= 4.42              2.8                          PASS 
+GATE G-V1  BR-stand BTA length <= 6.0                   5.917                        PASS 
+GATE G-V1  BR-stand BTA print angle <= 44.0             14.98                        PASS 
+GATE G-V1  BR-stand BTA centroid X > leg axis X         149.869 vs 148.212           PASS 
+GATE G-V1  BR-stand brace centroid X > leg axis X       148.895 vs 148.046           PASS 
+GATE G-V1  BR-stand brace print angle <= 44.0           42.75                        PASS 
+GATE G-V1  BR-stand brace end X <= 149.70               149.59                       PASS 
+NEGATIVE CONTROL G-V1 links near-miss BR-stand brace          exposed links moved to gap 0.150 overlap 0.0000 -> OK (fails as required)
+GATE G-V1  BR-stand bta gap to tyres >= 0.30            1.0                          PASS 
+GATE G-V1  BR-stand bta torque links >= 0.30 or union   gap 0.000 overlap 0.9478 (full 0.000) PASS 
+GATE G-V1  BR-stand brace gap to tyres >= 0.30          1.0                          PASS 
+GATE G-V1  BR-stand brace torque links >= 0.30 or union gap 0.849 overlap 0.0000 (full 0.112) PASS 
+GATE G-V1  BL-stand BTA |beam_pos| <= 4.42              2.8                          PASS 
+GATE G-V1  BL-stand BTA length <= 6.0                   5.917                        PASS 
+GATE G-V1  BL-stand BTA print angle <= 44.0             14.98                        PASS 
+GATE G-V1  BL-stand BTA centroid X > leg axis X         149.869 vs 148.212           PASS 
+GATE G-V1  BL-stand brace centroid X > leg axis X       148.895 vs 148.046           PASS 
+GATE G-V1  BL-stand brace print angle <= 44.0           42.75                        PASS 
+GATE G-V1  BL-stand brace end X <= 149.70               149.59                       PASS 
+GATE G-V1  BL-stand bta gap to tyres >= 0.30            1.0                          PASS 
+GATE G-V1  BL-stand bta torque links >= 0.30 or union   gap 0.000 overlap 0.9478 (full 0.000) PASS 
+GATE G-V1  BL-stand brace gap to tyres >= 0.30          1.0                          PASS 
+GATE G-V1  BL-stand brace torque links >= 0.30 or union gap 0.849 overlap 0.0000 (full 0.112) PASS 
+  G-V1 N-stand: drag brace is the u8-fb2 member (V3 fallback revert, see G-V3)
+NEGATIVE CONTROL G-V1 u8-fb2 BR                               BR-stand BTA |beam_pos| <= 4.42 -7.1; BR-stand BTA length <= 6.0 8.923; BR-stand BTA print angle <= 44.0 51.42; BR-stand BTA centroid X > leg axis X 144.260 vs 148.245; BR-stand brace centroid X > leg axis X 146.246 vs 148.046; BR-stand brace print angle <= 44.0 51.82 -> OK (fails as required)
+NEGATIVE CONTROL G-V1 brace end X 149.80                      BR-stand brace centroid X > leg axis X 149.000 vs 148.042; BR-stand brace print angle <= 44.0 44.43; BR-stand brace end X <= 149.70 149.8 -> OK (fails as required)
+== R3-P
+  R3-P N-stand seat mesh: A max 0.4750 at [19.85, -0.95] (outline 0.2312; n 2513 kept 1007 inside 696 tenon 1473 bore 769) B max 0.4750 spread 0.0000
+GATE R3-P  N-stand max(skin - underside) <= 0.60        0.475                        PASS 
+GATE R3-P  N-stand grid spread <= 0.010                 0.0                          PASS 
+  R3-P WR-stand seat mesh: A max 0.4347 at [133.4, 25.163] (outline 0.4347; n 2352 kept 36 inside 420 tenon 1510 bore 1715) B max 0.4347 spread 0.0000
+GATE R3-P  WR-stand max(skin - underside) <= 0.60       0.4347                       PASS 
+GATE R3-P  WR-stand grid spread <= 0.010                0.0                          PASS 
+  R3-P WL-stand seat mesh: A max 0.4332 at [133.398, -25.158] (outline 0.4332; n 2352 kept 36 inside 420 tenon 1509 bore 1714) B max 0.4332 spread 0.0000
+GATE R3-P  WL-stand max(skin - underside) <= 0.60       0.4332                       PASS 
+GATE R3-P  WL-stand grid spread <= 0.010                0.0                          PASS 
+  R3-P BR-stand seat mesh: A max 0.3831 at [147.0, 9.85] (outline 0.3715; n 1965 kept 238 inside 1264 tenon 1580 bore 1713) B max 0.3831 spread 0.0000 sheared top min 9.0000 (n 0) at None
+GATE R3-P  BR-stand max(skin - underside) <= 0.60       0.3831                       PASS 
+GATE R3-P  BR-stand grid spread <= 0.010                0.0                          PASS 
+GATE R3-P  BR-stand sheared top >= 0.03 below skin      9.0                          PASS 
+  R3-P BL-stand seat mesh: A max 0.3831 at [147.0, -9.75] (outline 0.3714; n 1965 kept 239 inside 1262 tenon 1579 bore 1713) B max 0.3831 spread 0.0000 sheared top min 9.0000 (n 0) at None
+GATE R3-P  BL-stand max(skin - underside) <= 0.60       0.3831                       PASS 
+GATE R3-P  BL-stand grid spread <= 0.010                0.0                          PASS 
+GATE R3-P  BL-stand sheared top >= 0.03 below skin      9.0                          PASS 
+NEGATIVE CONTROL R3-P u8-fb2 BR                               max 1.1940 (band) -> OK (fails as required)
+NEGATIVE CONTROL R3-P u9 beta 0                               max 1.1940 (seat mesh) -> OK (fails as required)
+NEGATIVE CONTROL R3-P u9 flange lowered -0.0635               max 0.6200 (seat mesh) -> OK (fails as required)
+NEGATIVE CONTROL R3-P u7 as-seated BR                         max 1.2154 (band) -> OK (fails as required)
+== G-V3
+SUPERSEDED by A10 s2: GATE G-V3 WR-stand stay end gap in [0.03,0.10] 0.1908 -> retired (A9 s3 superseded by A10 s2); replacement A10-S2 gate OK: GATE A10-S2 /WR-stand/u9/stay/u10        CAD vertical gap (as-seated, insertion direction, 14049 footprint columns) 0.2012 (>= 0.20) form flat cut parallel to the fitted skin (kept) -> PASS; /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n7/r1/u11b/gates/endgap.log [A10-S2 production PASS (0 fail); controls 0 PASSED (BAD), exit 0]
+SUPERSEDED by A10 s2: NEGATIVE CONTROL G-V3 +0.10 extension WR-stand stay (A9: must intersect) intersection 0.00000 -> retired (A9 s3 superseded by A10 s2); replacement A10-S2 controls OK: /WR-stand/u9/stay/u10        u9 end recorded gap 0.0631 (>= 0.20) -> FAIL -> OK; /WR-stand/u9/stay/u10        ctl-stay10: +0.10 along the own axis -> vgap 0.1034 (>= 0.20) -> FAIL -> OK; /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n7/r1/u11b/gates/endgap.log [A10-S2 production PASS (0 fail); controls 0 PASSED (BAD), exit 0]
+GATE G-V3  WR-stand stay intersection volume == 0       0.0                          PASS 
+GATE G-V3  WR-stand stay sweep end >= 0.03              0.1908                       PASS 
+GATE G-V3  WR-stand stay sweep rest >= 0.15             0.4908                       PASS 
+GATE G-V3  WR-stand drag brace (u8-fb2, reverted) end gap (as-seated) centre 0.6102 surface 0.2363 inter 0.000000 sweep 0.2363 FAIL -> FALLBACK disclosed 'drag brace unchanged from u8-fb2, 0.610 short of the wing' (end-cap centre; surface gap 0.236)
+SUPERSEDED by A10 s2: GATE G-V3 WL-stand stay end gap in [0.03,0.10] 0.1908 -> retired (A9 s3 superseded by A10 s2); replacement A10-S2 gate OK: GATE A10-S2 /WL-stand/u9/stay/u10        CAD vertical gap (as-seated, insertion direction, 14049 footprint columns) 0.2012 (>= 0.20) form flat cut parallel to the fitted skin (kept) -> PASS; /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n7/r1/u11b/gates/endgap.log [A10-S2 production PASS (0 fail); controls 0 PASSED (BAD), exit 0]
+SUPERSEDED by A10 s2: NEGATIVE CONTROL G-V3 +0.10 extension WL-stand stay (A9: must intersect) intersection 0.00000 -> retired (A9 s3 superseded by A10 s2); replacement A10-S2 controls OK: /WL-stand/u9/stay/u10        u9 end recorded gap 0.0631 (>= 0.20) -> FAIL -> OK; /WL-stand/u9/stay/u10        ctl-stay10: +0.10 along the own axis -> vgap 0.1034 (>= 0.20) -> FAIL -> OK; /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n7/r1/u11b/gates/endgap.log [A10-S2 production PASS (0 fail); controls 0 PASSED (BAD), exit 0]
+GATE G-V3  WL-stand stay intersection volume == 0       0.0                          PASS 
+GATE G-V3  WL-stand stay sweep end >= 0.03              0.1908                       PASS 
+GATE G-V3  WL-stand stay sweep rest >= 0.15             0.4908                       PASS 
+GATE G-V3  WL-stand drag brace (u8-fb2, reverted) end gap (as-seated) centre 0.6102 surface 0.2363 inter 0.000000 sweep 0.2363 FAIL -> FALLBACK disclosed 'drag brace unchanged from u8-fb2, 0.610 short of the wing' (end-cap centre; surface gap 0.236)
+  EVIDENCE ruled own-axis N-stand brace end gap in [0.03,0.10]         0.075        PASS
+  EVIDENCE ruled own-axis N-stand brace intersection volume == 0       0.0          PASS
+  EVIDENCE ruled own-axis N-stand brace sweep end >= 0.03              0.075        PASS
+  EVIDENCE ruled own-axis N-stand brace sweep rest >= 0.15             0.4646       PASS
+  EVIDENCE ruled own-axis N-stand brace gap to N doors >= 0.30         0.162        FAIL
+GATE G-V3  N-stand brace (A9 s3 own-axis extension)     N-stand brace gap to N doors >= 0.30 0.162 FAIL -> FALLBACK member reverted to u8-fb2 (likeness-item fallback), disclosed
+SUPERSEDED by A10 s2: GATE G-V3 BR-stand brace end gap in [0.03,0.10] 0.2151 -> retired (A9 s3 superseded by A10 s2); replacement A10-S2 gate OK: GATE A10-S2 /BR-stand/u9/brace/u10       CAD vertical gap (as-seated, insertion direction, 10294 footprint columns) 0.2312 (>= 0.23) form flat cut parallel to the fitted skin (kept) -> PASS; /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n7/r1/u11b/gates/endgap.log [A10-S2 production PASS (0 fail); controls 0 PASSED (BAD), exit 0]
+SUPERSEDED by A10 s2: NEGATIVE CONTROL G-V3 +0.10 extension BR-stand brace (A9: must intersect) intersection 0.00000 -> retired (A9 s3 superseded by A10 s2); replacement A10-S2 controls OK: /BR-stand/u9/brace/u10       u9 end recorded gap 0.0615 (>= 0.23) -> FAIL -> OK; /BR-stand/u9/brace/u10       ctl-ext10: +0.10 along the own axis -> vgap 0.1180 (>= 0.20) -> FAIL -> OK; /BR-stand/u9/brace/u10       ctl-bb10: +0.10 along the own axis -> vgap 0.1180 (>= 0.20) -> FAIL -> OK; /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n7/r1/u11b/gates/endgap.log [A10-S2 production PASS (0 fail); controls 0 PASSED (BAD), exit 0]
+GATE G-V3  BR-stand brace intersection volume == 0      0.0                          PASS 
+GATE G-V3  BR-stand brace sweep end >= 0.03             0.2151                       PASS 
+GATE G-V3  BR-stand brace sweep rest >= 0.15            0.5151                       PASS 
+SUPERSEDED by A10 s2: GATE G-V3 BL-stand brace end gap in [0.03,0.10] 0.2151 -> retired (A9 s3 superseded by A10 s2); replacement A10-S2 gate OK: GATE A10-S2 /BL-stand/u9/brace/u10       CAD vertical gap (as-seated, insertion direction, 10294 footprint columns) 0.2312 (>= 0.23) form flat cut parallel to the fitted skin (kept) -> PASS; /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n7/r1/u11b/gates/endgap.log [A10-S2 production PASS (0 fail); controls 0 PASSED (BAD), exit 0]
+SUPERSEDED by A10 s2: NEGATIVE CONTROL G-V3 +0.10 extension BL-stand brace (A9: must intersect) intersection 0.00000 -> retired (A9 s3 superseded by A10 s2); replacement A10-S2 controls OK: /BL-stand/u9/brace/u10       u9 end recorded gap 0.0615 (>= 0.23) -> FAIL -> OK; /BL-stand/u9/brace/u10       ctl-ext10: +0.10 along the own axis -> vgap 0.1180 (>= 0.20) -> FAIL -> OK; /BL-stand/u9/brace/u10       ctl-bb10: +0.10 along the own axis -> vgap 0.1180 (>= 0.20) -> FAIL -> OK; /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n7/r1/u11b/gates/endgap.log [A10-S2 production PASS (0 fail); controls 0 PASSED (BAD), exit 0]
+GATE G-V3  BL-stand brace intersection volume == 0      0.0                          PASS 
+GATE G-V3  BL-stand brace sweep end >= 0.03             0.2151                       PASS 
+GATE G-V3  BL-stand brace sweep rest >= 0.15            0.5151                       PASS 
+NEGATIVE CONTROL G-V3 u8-fb2 WR stay end gap                  gap 0.3901 -> OK (fails as required)
+== G-V4
+GATE G-V4  N white dY at s 4.2-5.2 >= 1.90              1.96                         PASS 
+GATE G-V4  N lamp forward of D1.50 >= 0.40              0.75                         PASS 
+NEGATIVE CONTROL G-V4 u8-fb2 N                                dY 1.5000 lamp 0.0000 -> OK (fails as required)
+SUMMARY rows 68 fail 0; controls 9 bad 0; fallbacks 5 (disclosed); superseded by A10 s2 8 (4 rows, 4 controls; replacement met 8/8) -> PASS with fallback
+MEMGUARD done rc 0 peak RSS 1.13 GB
+exit 0

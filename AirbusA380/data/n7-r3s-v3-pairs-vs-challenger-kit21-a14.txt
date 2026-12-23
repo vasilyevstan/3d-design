@@ -1,0 +1,1421 @@
+compared leaves 1667144 (numeric 1666912); mismatches (>0.005 or unequal) 0; max numeric delta 0 at None; only-ours 0; only-ref 0
+OK  /p4_sha256 ours 'f0eaf62ebf76a73f36fa2a84b58e741538bd7fc5f5fe4291c2dd0d9d23f2f983' ref 'f0eaf62ebf76a73f36fa2a84b58e741538bd7fc5f5fe4291c2dd0d9d23f2f983'
+OK  /p1_sha256 ours 'db98090076dfd7a7adfdf283191c4de1fdf6429b239308ce5da2e4368730c1f9' ref 'db98090076dfd7a7adfdf283191c4de1fdf6429b239308ce5da2e4368730c1f9'
+OK  /cap_mm ours 0.6 ref 0.6 delta 0
+OK  /xy_step_mm ours 0.005 ref 0.005 delta 0
+OK  /outer_band_mm ours 0.3 ref 0.3 delta 0
+OK  /window_depth_mm ours 1.0 ref 1.0 delta 0
+OK  /a12_radius_mm ours 0.025 ref 0.025 delta 0
+OK  /units/BR-stand/shift_xy[0] ours -0.1 ref -0.1 delta 0
+OK  /units/BR-stand/shift_xy[1] ours -0.02 ref -0.02 delta 0
+OK  /units/BR-stand/absolute_offset_z ours -0.075 ref -0.075 delta 0
+OK  /units/BR-stand/socket_xy[0] ours 147.9 ref 147.9 delta 0
+OK  /units/BR-stand/socket_xy[1] ours 10.528 ref 10.528 delta 0
+OK  /units/BR-stand/member_masks/seat/path ours 'u11b/units/u9members/BR-stand-seat.npz' ref 'u11b/units/u9members/BR-stand-seat.npz'
+OK  /units/BR-stand/member_masks/seat/sha256 ours 'e648dcbbf5bde6eda91fc4d26efbf2a6d76e9bf4b5e874d0106f1a2e1e00395e' ref 'e648dcbbf5bde6eda91fc4d26efbf2a6d76e9bf4b5e874d0106f1a2e1e00395e'
+OK  /units/BR-stand/member_masks/white/path ours 'u11b/units/parts/BR-stand-white.npz' ref 'u11b/units/parts/BR-stand-white.npz'
+OK  /units/BR-stand/member_masks/white/sha256 ours '554219e29c2bc135405ddcf3b1be2f7a7ebb4512f47292b10160052482e8ffdf' ref '554219e29c2bc135405ddcf3b1be2f7a7ebb4512f47292b10160052482e8ffdf'
+OK  /units/BR-stand/member_masks/cyltop/path ours 'u11b/units/u9members/BR-stand-cyltop.npz' ref 'u11b/units/u9members/BR-stand-cyltop.npz'
+OK  /units/BR-stand/member_masks/cyltop/sha256 ours 'b69a158a689419aa614067ebd696a4031f04ce95e1a911a4d623dba307cc29a0' ref 'b69a158a689419aa614067ebd696a4031f04ce95e1a911a4d623dba307cc29a0'
+OK  /units/BR-stand/member_masks/brace/path ours 'u11b/units/u9members/BR-stand-brace.npz' ref 'u11b/units/u9members/BR-stand-brace.npz'
+OK  /units/BR-stand/member_masks/brace/sha256 ours 'db2df8660e1c424aede49577fb1a562dae11523701901926a3e45f0e6f259fea' ref 'db2df8660e1c424aede49577fb1a562dae11523701901926a3e45f0e6f259fea'
+OK  /units/BR-stand/member_masks/bta/path ours 'u11b/units/u9members/BR-stand-bta.npz' ref 'u11b/units/u9members/BR-stand-bta.npz'
+OK  /units/BR-stand/member_masks/bta/sha256 ours '9d1907056f7c905cbe789a8991abf31eaf52917c56dd9289f34b651c053704e8' ref '9d1907056f7c905cbe789a8991abf31eaf52917c56dd9289f34b651c053704e8'
+OK  /units/BR-stand/cad_members_mm3/flange ours 0.45896500524413086 ref 0.45896500524413086 delta 0
+OK  /units/BR-stand/cad_members_mm3/cylinder ours 8.441735948784403 ref 8.441735948784403 delta 0
+OK  /units/BR-stand/cad_members_mm3/tenon_fill ours 12.458552881561305 ref 12.458552881561305 delta 0
+OK  /units/BR-stand/cad_members_mm3/brace ours 1.2151903929622978 ref 1.2151903929622978 delta 0
+OK  /units/BR-stand/cad_members_mm3/bta ours 2.768299334191384 ref 2.768299334191384 delta 0
+OK  /units/BR-stand/tenon_fill/reconstructed_mm3 ours 1.4709824242818448 ref 1.4709824242818448 delta 0
+OK  /units/BR-stand/tenon_fill/declared_mm3 ours 1.4709824242818446 ref 1.4709824242818446 delta 0
+OK  /units/BR-stand/lip_domain_bounds[0] ours 146.41288768810972 ref 146.41288768810972 delta 0
+OK  /units/BR-stand/lip_domain_bounds[1] ours 8.928004117428404 ref 8.928004117428404 delta 0
+OK  /units/BR-stand/lip_domain_bounds[2] ours 149.38719179926332 ref 149.38719179926332 delta 0
+OK  /units/BR-stand/lip_domain_bounds[3] ours 10.3 ref 10.3 delta 0
+OK  /units/BR-stand/phases[0]/phase[0] ours 0.0042799999999923516 ref 0.0042799999999923516 delta 0
+OK  /units/BR-stand/phases[0]/phase[1] ours 0.004500000000000047 ref 0.004500000000000047 delta 0
+OK  /units/BR-stand/phases[0]/verdict ours 'FAIL' ref 'FAIL'
+OK  /units/BR-stand/phases[0]/blockers/crossing ours 0 ref 0 delta 0
+OK  /units/BR-stand/phases[0]/blockers/missing ours 0 ref 0 delta 0
+OK  /units/BR-stand/phases[0]/blockers/stable_over_cap ours 0 ref 0 delta 0
+OK  /units/BR-stand/phases[0]/blockers/filtered_span_gt_0p02 ours 16 ref 16 delta 0
+OK  /units/BR-stand/phases[0]/classes/flange/intervals ours 20637 ref 20637 delta 0
+OK  /units/BR-stand/phases[0]/classes/flange/columns ours 19941 ref 19941 delta 0
+OK  /units/BR-stand/phases[0]/classes/flange/max_host_minus_bottom ours 2.0803847927321906 ref 2.0803847927321906 delta 0
+OK  /units/BR-stand/phases[0]/classes/cylinder/intervals ours 58454 ref 58454 delta 0
+OK  /units/BR-stand/phases[0]/classes/cylinder/columns ours 48978 ref 48978 delta 0
+OK  /units/BR-stand/phases[0]/classes/cylinder/max_host_minus_bottom ours 2.216972412149109 ref 2.216972412149109 delta 0
+OK  /units/BR-stand/phases[0]/classes/tenon_fill/intervals ours 21173 ref 21173 delta 0
+OK  /units/BR-stand/phases[0]/classes/tenon_fill/columns ours 9881 ref 9881 delta 0
+OK  /units/BR-stand/phases[0]/classes/tenon_fill/max_host_minus_bottom ours None ref None
+OK  /units/BR-stand/phases[0]/classes/brace/intervals ours 1908 ref 1908 delta 0
+OK  /units/BR-stand/phases[0]/classes/brace/columns ours 1410 ref 1410 delta 0
+OK  /units/BR-stand/phases[0]/classes/brace/max_host_minus_bottom ours 1.4982103983282684 ref 1.4982103983282684 delta 0
+OK  /units/BR-stand/phases[0]/classes/bta/intervals ours 0 ref 0 delta 0
+OK  /units/BR-stand/phases[0]/classes/bta/columns ours 0 ref 0 delta 0
+OK  /units/BR-stand/phases[0]/classes/bta/max_host_minus_bottom ours None ref None
+OK  /units/BR-stand/phases[0]/classes/unattributed/intervals ours 0 ref 0 delta 0
+OK  /units/BR-stand/phases[0]/classes/unattributed/columns ours 0 ref 0 delta 0
+OK  /units/BR-stand/phases[0]/classes/unattributed/max_host_minus_bottom ours None ref None
+OK  /units/BR-stand/phases[0]/classes/mouth/intervals ours 9940 ref 9940 delta 0
+OK  /units/BR-stand/phases[0]/classes/mouth/columns ours 9472 ref 9472 delta 0
+OK  /units/BR-stand/phases[0]/classes/mouth/max_host_minus_bottom ours None ref None
+OK  /units/BR-stand/phases[0]/paired ours 10469 ref 10469 delta 0
+OK  /units/BR-stand/phases[0]/domain_columns ours 130509 ref 130509 delta 0
+OK  /units/BR-stand/phases[0]/mouth_exclusions ours 9472 ref 9472 delta 0
+OK  /units/BR-stand/phases[0]/empty ours 55411 ref 55411 delta 0
+OK  /units/BR-stand/phases[0]/no_flange ours 110568 ref 110568 delta 0
+OK  /units/BR-stand/phases[0]/raw_over_cap ours 604 ref 604 delta 0
+OK  /units/BR-stand/phases[0]/max/xy[0] ours 147.68927999999883 ref 147.68927999999883 delta 0
+OK  /units/BR-stand/phases[0]/max/xy[1] ours 9.364500000000069 ref 9.364500000000069 delta 0
+OK  /units/BR-stand/phases[0]/max/r3 ours 2.0803847927321906 ref 2.0803847927321906 delta 0
+OK  /units/BR-stand/phases[0]/max/flange_bottom ours 7.8597805472678095 ref 7.8597805472678095 delta 0
+OK  /units/BR-stand/phases[0]/max/host_bottom ours 9.94016534 ref 9.94016534 delta 0
+OK  /units/BR-stand/phases[0]/stable_max ours None ref None
+OK  /units/BR-stand/phases[0]/filtered_y_sample_span_mm ours 0.021500000000000002 ref 0.021500000000000002 delta 0
+OK  /units/BR-stand/phases[0]/mutated ours 0 ref 0 delta 0
+OK  /units/BR-stand/phases[0]/plant_outside_all_grown_solids ours 0 ref 0 delta 0
+OK  /units/BR-stand/phases[0]/plant_own_stable ours 0 ref 0 delta 0
+OK  /units/BR-stand/phases[1]/phase[0] ours 0.0017799999999900777 ref 0.0017799999999900777 delta 0
+OK  /units/BR-stand/phases[1]/phase[1] ours 0.00199999999999955 ref 0.00199999999999955 delta 0
+OK  /units/BR-stand/phases[1]/verdict ours 'FAIL' ref 'FAIL'
+OK  /units/BR-stand/phases[1]/blockers/crossing ours 0 ref 0 delta 0
+OK  /units/BR-stand/phases[1]/blockers/missing ours 0 ref 0 delta 0
+OK  /units/BR-stand/phases[1]/blockers/stable_over_cap ours 0 ref 0 delta 0
+OK  /units/BR-stand/phases[1]/blockers/filtered_span_gt_0p02 ours 16 ref 16 delta 0
+OK  /units/BR-stand/phases[1]/classes/flange/intervals ours 20554 ref 20554 delta 0
+OK  /units/BR-stand/phases[1]/classes/flange/columns ours 19867 ref 19867 delta 0
+OK  /units/BR-stand/phases[1]/classes/flange/max_host_minus_bottom ours 2.0534949281741746 ref 2.0534949281741746 delta 0
+OK  /units/BR-stand/phases[1]/classes/cylinder/intervals ours 58167 ref 58167 delta 0
+OK  /units/BR-stand/phases[1]/classes/cylinder/columns ours 48781 ref 48781 delta 0
+OK  /units/BR-stand/phases[1]/classes/cylinder/max_host_minus_bottom ours 2.576972412149108 ref 2.576972412149108 delta 0
+OK  /units/BR-stand/phases[1]/classes/tenon_fill/intervals ours 21283 ref 21283 delta 0
+OK  /units/BR-stand/phases[1]/classes/tenon_fill/columns ours 9990 ref 9990 delta 0
+OK  /units/BR-stand/phases[1]/classes/tenon_fill/max_host_minus_bottom ours None ref None
+OK  /units/BR-stand/phases[1]/classes/brace/intervals ours 1871 ref 1871 delta 0
+OK  /units/BR-stand/phases[1]/classes/brace/columns ours 1389 ref 1389 delta 0
+OK  /units/BR-stand/phases[1]/classes/brace/max_host_minus_bottom ours 1.4986512157799812 ref 1.4986512157799812 delta 0
+OK  /units/BR-stand/phases[1]/classes/bta/intervals ours 0 ref 0 delta 0
+OK  /units/BR-stand/phases[1]/classes/bta/columns ours 0 ref 0 delta 0
+OK  /units/BR-stand/phases[1]/classes/bta/max_host_minus_bottom ours None ref None
+OK  /units/BR-stand/phases[1]/classes/unattributed/intervals ours 136 ref 136 delta 0
+OK  /units/BR-stand/phases[1]/classes/unattributed/columns ours 136 ref 136 delta 0
+OK  /units/BR-stand/phases[1]/classes/unattributed/max_host_minus_bottom ours None ref None
+OK  /units/BR-stand/phases[1]/classes/mouth/intervals ours 9976 ref 9976 delta 0
+OK  /units/BR-stand/phases[1]/classes/mouth/columns ours 9522 ref 9522 delta 0
+OK  /units/BR-stand/phases[1]/classes/mouth/max_host_minus_bottom ours None ref None
+OK  /units/BR-stand/phases[1]/paired ours 10477 ref 10477 delta 0
+OK  /units/BR-stand/phases[1]/domain_columns ours 130249 ref 130249 delta 0
+OK  /units/BR-stand/phases[1]/mouth_exclusions ours 9522 ref 9522 delta 0
+OK  /units/BR-stand/phases[1]/empty ours 55387 ref 55387 delta 0
+OK  /units/BR-stand/phases[1]/no_flange ours 110250 ref 110250 delta 0
+OK  /units/BR-stand/phases[1]/raw_over_cap ours 676 ref 676 delta 0
+OK  /units/BR-stand/phases[1]/max/xy[0] ours 147.8417799999987 ref 147.8417799999987 delta 0
+OK  /units/BR-stand/phases[1]/max/xy[1] ours 9.362000000000068 ref 9.362000000000068 delta 0
+OK  /units/BR-stand/phases[1]/max/r3 ours 2.0534949281741746 ref 2.0534949281741746 delta 0
+OK  /units/BR-stand/phases[1]/max/flange_bottom ours 7.8866704118258255 ref 7.8866704118258255 delta 0
+OK  /units/BR-stand/phases[1]/max/host_bottom ours 9.94016534 ref 9.94016534 delta 0
+OK  /units/BR-stand/phases[1]/stable_max ours None ref None
+OK  /units/BR-stand/phases[1]/filtered_y_sample_span_mm ours 0.021500000000000002 ref 0.021500000000000002 delta 0
+OK  /units/BR-stand/phases[1]/mutated ours 0 ref 0 delta 0
+OK  /units/BR-stand/phases[1]/plant_outside_all_grown_solids ours 0 ref 0 delta 0
+OK  /units/BR-stand/phases[1]/plant_own_stable ours 0 ref 0 delta 0
+OK  /units/BR-stand/legacy_disc_audit[0]/first_pass/n ours 1888 ref 1888 delta 0
+OK  /units/BR-stand/legacy_disc_audit[0]/first_pass/inside_a14_domain ours 1056 ref 1056 delta 0
+OK  /units/BR-stand/legacy_disc_audit[0]/first_pass/bounds[0][0] ours 147.03427999999943 ref 147.03427999999943 delta 0
+OK  /units/BR-stand/legacy_disc_audit[0]/first_pass/bounds[0][1] ours 10.029500000000173 ref 10.029500000000173 delta 0
+OK  /units/BR-stand/legacy_disc_audit[0]/first_pass/bounds[1][0] ours 149.28427999999738 ref 149.28427999999738 delta 0
+OK  /units/BR-stand/legacy_disc_audit[0]/first_pass/bounds[1][1] ours 11.069500000000335 ref 11.069500000000335 delta 0
+OK  /units/BR-stand/legacy_disc_audit[0]/first_pass/classes/flange ours 0 ref 0 delta 0
+OK  /units/BR-stand/legacy_disc_audit[0]/first_pass/classes/cylinder ours 841 ref 841 delta 0
+OK  /units/BR-stand/legacy_disc_audit[0]/first_pass/classes/tenon_fill ours 0 ref 0 delta 0
+OK  /units/BR-stand/legacy_disc_audit[0]/first_pass/classes/brace ours 1047 ref 1047 delta 0
+OK  /units/BR-stand/legacy_disc_audit[0]/first_pass/classes/bta ours 0 ref 0 delta 0
+OK  /units/BR-stand/legacy_disc_audit[0]/first_pass/classes/unattributed ours 0 ref 0 delta 0
+OK  /units/BR-stand/legacy_disc_audit[0]/first_pass/classes/mouth ours 0 ref 0 delta 0
+OK  /units/BR-stand/legacy_disc_audit[0]/first_pass/classes/no_match ours 0 ref 0 delta 0
+OK  /units/BR-stand/legacy_disc_audit[0]/first_pass/inside_a14_classes/flange ours 0 ref 0 delta 0
+OK  /units/BR-stand/legacy_disc_audit[0]/first_pass/inside_a14_classes/cylinder ours 227 ref 227 delta 0
+OK  /units/BR-stand/legacy_disc_audit[0]/first_pass/inside_a14_classes/tenon_fill ours 0 ref 0 delta 0
+OK  /units/BR-stand/legacy_disc_audit[0]/first_pass/inside_a14_classes/brace ours 829 ref 829 delta 0
+OK  /units/BR-stand/legacy_disc_audit[0]/first_pass/inside_a14_classes/bta ours 0 ref 0 delta 0
+OK  /units/BR-stand/legacy_disc_audit[0]/first_pass/inside_a14_classes/unattributed ours 0 ref 0 delta 0
+OK  /units/BR-stand/legacy_disc_audit[0]/first_pass/inside_a14_classes/mouth ours 0 ref 0 delta 0
+OK  /units/BR-stand/legacy_disc_audit[0]/half_pitch/n ours 1844 ref 1844 delta 0
+OK  /units/BR-stand/legacy_disc_audit[0]/half_pitch/inside_a14_domain ours 1051 ref 1051 delta 0
+OK  /units/BR-stand/legacy_disc_audit[0]/half_pitch/bounds[0][0] ours 147.03427999999943 ref 147.03427999999943 delta 0
+OK  /units/BR-stand/legacy_disc_audit[0]/half_pitch/bounds[0][1] ours 10.029500000000173 ref 10.029500000000173 delta 0
+OK  /units/BR-stand/legacy_disc_audit[0]/half_pitch/bounds[1][0] ours 149.28427999999738 ref 149.28427999999738 delta 0
+OK  /units/BR-stand/legacy_disc_audit[0]/half_pitch/bounds[1][1] ours 11.069500000000335 ref 11.069500000000335 delta 0
+OK  /units/BR-stand/legacy_disc_audit[0]/half_pitch/classes/flange ours 0 ref 0 delta 0
+OK  /units/BR-stand/legacy_disc_audit[0]/half_pitch/classes/cylinder ours 801 ref 801 delta 0
+OK  /units/BR-stand/legacy_disc_audit[0]/half_pitch/classes/tenon_fill ours 0 ref 0 delta 0
+OK  /units/BR-stand/legacy_disc_audit[0]/half_pitch/classes/brace ours 1043 ref 1043 delta 0
+OK  /units/BR-stand/legacy_disc_audit[0]/half_pitch/classes/bta ours 0 ref 0 delta 0
+OK  /units/BR-stand/legacy_disc_audit[0]/half_pitch/classes/unattributed ours 0 ref 0 delta 0
+OK  /units/BR-stand/legacy_disc_audit[0]/half_pitch/classes/mouth ours 0 ref 0 delta 0
+OK  /units/BR-stand/legacy_disc_audit[0]/half_pitch/classes/no_match ours 0 ref 0 delta 0
+OK  /units/BR-stand/legacy_disc_audit[0]/half_pitch/inside_a14_classes/flange ours 0 ref 0 delta 0
+OK  /units/BR-stand/legacy_disc_audit[0]/half_pitch/inside_a14_classes/cylinder ours 226 ref 226 delta 0
+OK  /units/BR-stand/legacy_disc_audit[0]/half_pitch/inside_a14_classes/tenon_fill ours 0 ref 0 delta 0
+OK  /units/BR-stand/legacy_disc_audit[0]/half_pitch/inside_a14_classes/brace ours 825 ref 825 delta 0
+OK  /units/BR-stand/legacy_disc_audit[0]/half_pitch/inside_a14_classes/bta ours 0 ref 0 delta 0
+OK  /units/BR-stand/legacy_disc_audit[0]/half_pitch/inside_a14_classes/unattributed ours 0 ref 0 delta 0
+OK  /units/BR-stand/legacy_disc_audit[0]/half_pitch/inside_a14_classes/mouth ours 0 ref 0 delta 0
+OK  /units/BR-stand/legacy_disc_audit[0]/formerly_unattributed/n ours 86 ref 86 delta 0
+OK  /units/BR-stand/legacy_disc_audit[0]/formerly_unattributed/inside_a14_domain ours 58 ref 58 delta 0
+OK  /units/BR-stand/legacy_disc_audit[0]/formerly_unattributed/bounds[0][0] ours 148.99427999999764 ref 148.99427999999764 delta 0
+OK  /units/BR-stand/legacy_disc_audit[0]/formerly_unattributed/bounds[0][1] ours 10.114500000000186 ref 10.114500000000186 delta 0
+OK  /units/BR-stand/legacy_disc_audit[0]/formerly_unattributed/bounds[1][0] ours 149.28427999999738 ref 149.28427999999738 delta 0
+OK  /units/BR-stand/legacy_disc_audit[0]/formerly_unattributed/bounds[1][1] ours 10.934500000000314 ref 10.934500000000314 delta 0
+OK  /units/BR-stand/legacy_disc_audit[0]/formerly_unattributed/classes/flange ours 0 ref 0 delta 0
+OK  /units/BR-stand/legacy_disc_audit[0]/formerly_unattributed/classes/cylinder ours 72 ref 72 delta 0
+OK  /units/BR-stand/legacy_disc_audit[0]/formerly_unattributed/classes/tenon_fill ours 0 ref 0 delta 0
+OK  /units/BR-stand/legacy_disc_audit[0]/formerly_unattributed/classes/brace ours 14 ref 14 delta 0
+OK  /units/BR-stand/legacy_disc_audit[0]/formerly_unattributed/classes/bta ours 0 ref 0 delta 0
+OK  /units/BR-stand/legacy_disc_audit[0]/formerly_unattributed/classes/unattributed ours 0 ref 0 delta 0
+OK  /units/BR-stand/legacy_disc_audit[0]/formerly_unattributed/classes/mouth ours 0 ref 0 delta 0
+OK  /units/BR-stand/legacy_disc_audit[0]/formerly_unattributed/classes/no_match ours 0 ref 0 delta 0
+OK  /units/BR-stand/legacy_disc_audit[0]/formerly_unattributed/inside_a14_classes/flange ours 0 ref 0 delta 0
+OK  /units/BR-stand/legacy_disc_audit[0]/formerly_unattributed/inside_a14_classes/cylinder ours 44 ref 44 delta 0
+OK  /units/BR-stand/legacy_disc_audit[0]/formerly_unattributed/inside_a14_classes/tenon_fill ours 0 ref 0 delta 0
+OK  /units/BR-stand/legacy_disc_audit[0]/formerly_unattributed/inside_a14_classes/brace ours 14 ref 14 delta 0
+OK  /units/BR-stand/legacy_disc_audit[0]/formerly_unattributed/inside_a14_classes/bta ours 0 ref 0 delta 0
+OK  /units/BR-stand/legacy_disc_audit[0]/formerly_unattributed/inside_a14_classes/unattributed ours 0 ref 0 delta 0
+OK  /units/BR-stand/legacy_disc_audit[0]/formerly_unattributed/inside_a14_classes/mouth ours 0 ref 0 delta 0
+OK  /units/BR-stand/legacy_disc_audit[0]/formerly_unattributed_half_pitch/n ours 86 ref 86 delta 0
+OK  /units/BR-stand/legacy_disc_audit[0]/formerly_unattributed_half_pitch/inside_a14_domain ours 58 ref 58 delta 0
+OK  /units/BR-stand/legacy_disc_audit[0]/formerly_unattributed_half_pitch/bounds[0][0] ours 148.99427999999764 ref 148.99427999999764 delta 0
+OK  /units/BR-stand/legacy_disc_audit[0]/formerly_unattributed_half_pitch/bounds[0][1] ours 10.114500000000186 ref 10.114500000000186 delta 0
+OK  /units/BR-stand/legacy_disc_audit[0]/formerly_unattributed_half_pitch/bounds[1][0] ours 149.28427999999738 ref 149.28427999999738 delta 0
+OK  /units/BR-stand/legacy_disc_audit[0]/formerly_unattributed_half_pitch/bounds[1][1] ours 10.934500000000314 ref 10.934500000000314 delta 0
+OK  /units/BR-stand/legacy_disc_audit[0]/formerly_unattributed_half_pitch/classes/flange ours 0 ref 0 delta 0
+OK  /units/BR-stand/legacy_disc_audit[0]/formerly_unattributed_half_pitch/classes/cylinder ours 72 ref 72 delta 0
+OK  /units/BR-stand/legacy_disc_audit[0]/formerly_unattributed_half_pitch/classes/tenon_fill ours 0 ref 0 delta 0
+OK  /units/BR-stand/legacy_disc_audit[0]/formerly_unattributed_half_pitch/classes/brace ours 14 ref 14 delta 0
+OK  /units/BR-stand/legacy_disc_audit[0]/formerly_unattributed_half_pitch/classes/bta ours 0 ref 0 delta 0
+OK  /units/BR-stand/legacy_disc_audit[0]/formerly_unattributed_half_pitch/classes/unattributed ours 0 ref 0 delta 0
+OK  /units/BR-stand/legacy_disc_audit[0]/formerly_unattributed_half_pitch/classes/mouth ours 0 ref 0 delta 0
+OK  /units/BR-stand/legacy_disc_audit[0]/formerly_unattributed_half_pitch/classes/no_match ours 0 ref 0 delta 0
+OK  /units/BR-stand/legacy_disc_audit[0]/formerly_unattributed_half_pitch/inside_a14_classes/flange ours 0 ref 0 delta 0
+OK  /units/BR-stand/legacy_disc_audit[0]/formerly_unattributed_half_pitch/inside_a14_classes/cylinder ours 44 ref 44 delta 0
+OK  /units/BR-stand/legacy_disc_audit[0]/formerly_unattributed_half_pitch/inside_a14_classes/tenon_fill ours 0 ref 0 delta 0
+OK  /units/BR-stand/legacy_disc_audit[0]/formerly_unattributed_half_pitch/inside_a14_classes/brace ours 14 ref 14 delta 0
+OK  /units/BR-stand/legacy_disc_audit[0]/formerly_unattributed_half_pitch/inside_a14_classes/bta ours 0 ref 0 delta 0
+OK  /units/BR-stand/legacy_disc_audit[0]/formerly_unattributed_half_pitch/inside_a14_classes/unattributed ours 0 ref 0 delta 0
+OK  /units/BR-stand/legacy_disc_audit[0]/formerly_unattributed_half_pitch/inside_a14_classes/mouth ours 0 ref 0 delta 0
+OK  /units/BR-stand/legacy_disc_audit[1]/first_pass/n ours 1944 ref 1944 delta 0
+OK  /units/BR-stand/legacy_disc_audit[1]/first_pass/inside_a14_domain ours 1070 ref 1070 delta 0
+OK  /units/BR-stand/legacy_disc_audit[1]/first_pass/bounds[0][0] ours 147.03177999999943 ref 147.03177999999943 delta 0
+OK  /units/BR-stand/legacy_disc_audit[1]/first_pass/bounds[0][1] ours 10.027000000000172 ref 10.027000000000172 delta 0
+OK  /units/BR-stand/legacy_disc_audit[1]/first_pass/bounds[1][0] ours 149.28177999999738 ref 149.28177999999738 delta 0
+OK  /units/BR-stand/legacy_disc_audit[1]/first_pass/bounds[1][1] ours 11.062000000000333 ref 11.062000000000333 delta 0
+OK  /units/BR-stand/legacy_disc_audit[1]/first_pass/classes/flange ours 0 ref 0 delta 0
+OK  /units/BR-stand/legacy_disc_audit[1]/first_pass/classes/cylinder ours 929 ref 929 delta 0
+OK  /units/BR-stand/legacy_disc_audit[1]/first_pass/classes/tenon_fill ours 0 ref 0 delta 0
+OK  /units/BR-stand/legacy_disc_audit[1]/first_pass/classes/brace ours 1015 ref 1015 delta 0
+OK  /units/BR-stand/legacy_disc_audit[1]/first_pass/classes/bta ours 0 ref 0 delta 0
+OK  /units/BR-stand/legacy_disc_audit[1]/first_pass/classes/unattributed ours 0 ref 0 delta 0
+OK  /units/BR-stand/legacy_disc_audit[1]/first_pass/classes/mouth ours 0 ref 0 delta 0
+OK  /units/BR-stand/legacy_disc_audit[1]/first_pass/classes/no_match ours 0 ref 0 delta 0
+OK  /units/BR-stand/legacy_disc_audit[1]/first_pass/inside_a14_classes/flange ours 0 ref 0 delta 0
+OK  /units/BR-stand/legacy_disc_audit[1]/first_pass/inside_a14_classes/cylinder ours 255 ref 255 delta 0
+OK  /units/BR-stand/legacy_disc_audit[1]/first_pass/inside_a14_classes/tenon_fill ours 0 ref 0 delta 0
+OK  /units/BR-stand/legacy_disc_audit[1]/first_pass/inside_a14_classes/brace ours 815 ref 815 delta 0
+OK  /units/BR-stand/legacy_disc_audit[1]/first_pass/inside_a14_classes/bta ours 0 ref 0 delta 0
+OK  /units/BR-stand/legacy_disc_audit[1]/first_pass/inside_a14_classes/unattributed ours 0 ref 0 delta 0
+OK  /units/BR-stand/legacy_disc_audit[1]/first_pass/inside_a14_classes/mouth ours 0 ref 0 delta 0
+OK  /units/BR-stand/legacy_disc_audit[1]/half_pitch/n ours 1857 ref 1857 delta 0
+OK  /units/BR-stand/legacy_disc_audit[1]/half_pitch/inside_a14_domain ours 1054 ref 1054 delta 0
+OK  /units/BR-stand/legacy_disc_audit[1]/half_pitch/bounds[0][0] ours 147.03177999999943 ref 147.03177999999943 delta 0
+OK  /units/BR-stand/legacy_disc_audit[1]/half_pitch/bounds[0][1] ours 10.027000000000172 ref 10.027000000000172 delta 0
+OK  /units/BR-stand/legacy_disc_audit[1]/half_pitch/bounds[1][0] ours 149.28177999999738 ref 149.28177999999738 delta 0
+OK  /units/BR-stand/legacy_disc_audit[1]/half_pitch/bounds[1][1] ours 11.062000000000333 ref 11.062000000000333 delta 0
+OK  /units/BR-stand/legacy_disc_audit[1]/half_pitch/classes/flange ours 0 ref 0 delta 0
+OK  /units/BR-stand/legacy_disc_audit[1]/half_pitch/classes/cylinder ours 846 ref 846 delta 0
+OK  /units/BR-stand/legacy_disc_audit[1]/half_pitch/classes/tenon_fill ours 0 ref 0 delta 0
+OK  /units/BR-stand/legacy_disc_audit[1]/half_pitch/classes/brace ours 1011 ref 1011 delta 0
+OK  /units/BR-stand/legacy_disc_audit[1]/half_pitch/classes/bta ours 0 ref 0 delta 0
+OK  /units/BR-stand/legacy_disc_audit[1]/half_pitch/classes/unattributed ours 0 ref 0 delta 0
+OK  /units/BR-stand/legacy_disc_audit[1]/half_pitch/classes/mouth ours 0 ref 0 delta 0
+OK  /units/BR-stand/legacy_disc_audit[1]/half_pitch/classes/no_match ours 0 ref 0 delta 0
+OK  /units/BR-stand/legacy_disc_audit[1]/half_pitch/inside_a14_classes/flange ours 0 ref 0 delta 0
+OK  /units/BR-stand/legacy_disc_audit[1]/half_pitch/inside_a14_classes/cylinder ours 241 ref 241 delta 0
+OK  /units/BR-stand/legacy_disc_audit[1]/half_pitch/inside_a14_classes/tenon_fill ours 0 ref 0 delta 0
+OK  /units/BR-stand/legacy_disc_audit[1]/half_pitch/inside_a14_classes/brace ours 813 ref 813 delta 0
+OK  /units/BR-stand/legacy_disc_audit[1]/half_pitch/inside_a14_classes/bta ours 0 ref 0 delta 0
+OK  /units/BR-stand/legacy_disc_audit[1]/half_pitch/inside_a14_classes/unattributed ours 0 ref 0 delta 0
+OK  /units/BR-stand/legacy_disc_audit[1]/half_pitch/inside_a14_classes/mouth ours 0 ref 0 delta 0
+OK  /units/BR-stand/legacy_disc_audit[1]/formerly_unattributed/n ours 85 ref 85 delta 0
+OK  /units/BR-stand/legacy_disc_audit[1]/formerly_unattributed/inside_a14_domain ours 58 ref 58 delta 0
+OK  /units/BR-stand/legacy_disc_audit[1]/formerly_unattributed/bounds[0][0] ours 148.99677999999764 ref 148.99677999999764 delta 0
+OK  /units/BR-stand/legacy_disc_audit[1]/formerly_unattributed/bounds[0][1] ours 10.117000000000186 ref 10.117000000000186 delta 0
+OK  /units/BR-stand/legacy_disc_audit[1]/formerly_unattributed/bounds[1][0] ours 149.2617799999974 ref 149.2617799999974 delta 0
+OK  /units/BR-stand/legacy_disc_audit[1]/formerly_unattributed/bounds[1][1] ours 10.932000000000313 ref 10.932000000000313 delta 0
+OK  /units/BR-stand/legacy_disc_audit[1]/formerly_unattributed/classes/flange ours 0 ref 0 delta 0
+OK  /units/BR-stand/legacy_disc_audit[1]/formerly_unattributed/classes/cylinder ours 73 ref 73 delta 0
+OK  /units/BR-stand/legacy_disc_audit[1]/formerly_unattributed/classes/tenon_fill ours 0 ref 0 delta 0
+OK  /units/BR-stand/legacy_disc_audit[1]/formerly_unattributed/classes/brace ours 12 ref 12 delta 0
+OK  /units/BR-stand/legacy_disc_audit[1]/formerly_unattributed/classes/bta ours 0 ref 0 delta 0
+OK  /units/BR-stand/legacy_disc_audit[1]/formerly_unattributed/classes/unattributed ours 0 ref 0 delta 0
+OK  /units/BR-stand/legacy_disc_audit[1]/formerly_unattributed/classes/mouth ours 0 ref 0 delta 0
+OK  /units/BR-stand/legacy_disc_audit[1]/formerly_unattributed/classes/no_match ours 0 ref 0 delta 0
+OK  /units/BR-stand/legacy_disc_audit[1]/formerly_unattributed/inside_a14_classes/flange ours 0 ref 0 delta 0
+OK  /units/BR-stand/legacy_disc_audit[1]/formerly_unattributed/inside_a14_classes/cylinder ours 46 ref 46 delta 0
+OK  /units/BR-stand/legacy_disc_audit[1]/formerly_unattributed/inside_a14_classes/tenon_fill ours 0 ref 0 delta 0
+OK  /units/BR-stand/legacy_disc_audit[1]/formerly_unattributed/inside_a14_classes/brace ours 12 ref 12 delta 0
+OK  /units/BR-stand/legacy_disc_audit[1]/formerly_unattributed/inside_a14_classes/bta ours 0 ref 0 delta 0
+OK  /units/BR-stand/legacy_disc_audit[1]/formerly_unattributed/inside_a14_classes/unattributed ours 0 ref 0 delta 0
+OK  /units/BR-stand/legacy_disc_audit[1]/formerly_unattributed/inside_a14_classes/mouth ours 0 ref 0 delta 0
+OK  /units/BR-stand/legacy_disc_audit[1]/formerly_unattributed_half_pitch/n ours 83 ref 83 delta 0
+OK  /units/BR-stand/legacy_disc_audit[1]/formerly_unattributed_half_pitch/inside_a14_domain ours 57 ref 57 delta 0
+OK  /units/BR-stand/legacy_disc_audit[1]/formerly_unattributed_half_pitch/bounds[0][0] ours 148.99677999999764 ref 148.99677999999764 delta 0
+OK  /units/BR-stand/legacy_disc_audit[1]/formerly_unattributed_half_pitch/bounds[0][1] ours 10.117000000000186 ref 10.117000000000186 delta 0
+OK  /units/BR-stand/legacy_disc_audit[1]/formerly_unattributed_half_pitch/bounds[1][0] ours 149.2617799999974 ref 149.2617799999974 delta 0
+OK  /units/BR-stand/legacy_disc_audit[1]/formerly_unattributed_half_pitch/bounds[1][1] ours 10.932000000000313 ref 10.932000000000313 delta 0
+OK  /units/BR-stand/legacy_disc_audit[1]/formerly_unattributed_half_pitch/classes/flange ours 0 ref 0 delta 0
+OK  /units/BR-stand/legacy_disc_audit[1]/formerly_unattributed_half_pitch/classes/cylinder ours 71 ref 71 delta 0
+OK  /units/BR-stand/legacy_disc_audit[1]/formerly_unattributed_half_pitch/classes/tenon_fill ours 0 ref 0 delta 0
+OK  /units/BR-stand/legacy_disc_audit[1]/formerly_unattributed_half_pitch/classes/brace ours 12 ref 12 delta 0
+OK  /units/BR-stand/legacy_disc_audit[1]/formerly_unattributed_half_pitch/classes/bta ours 0 ref 0 delta 0
+OK  /units/BR-stand/legacy_disc_audit[1]/formerly_unattributed_half_pitch/classes/unattributed ours 0 ref 0 delta 0
+OK  /units/BR-stand/legacy_disc_audit[1]/formerly_unattributed_half_pitch/classes/mouth ours 0 ref 0 delta 0
+OK  /units/BR-stand/legacy_disc_audit[1]/formerly_unattributed_half_pitch/classes/no_match ours 0 ref 0 delta 0
+OK  /units/BR-stand/legacy_disc_audit[1]/formerly_unattributed_half_pitch/inside_a14_classes/flange ours 0 ref 0 delta 0
+OK  /units/BR-stand/legacy_disc_audit[1]/formerly_unattributed_half_pitch/inside_a14_classes/cylinder ours 45 ref 45 delta 0
+OK  /units/BR-stand/legacy_disc_audit[1]/formerly_unattributed_half_pitch/inside_a14_classes/tenon_fill ours 0 ref 0 delta 0
+OK  /units/BR-stand/legacy_disc_audit[1]/formerly_unattributed_half_pitch/inside_a14_classes/brace ours 12 ref 12 delta 0
+OK  /units/BR-stand/legacy_disc_audit[1]/formerly_unattributed_half_pitch/inside_a14_classes/bta ours 0 ref 0 delta 0
+OK  /units/BR-stand/legacy_disc_audit[1]/formerly_unattributed_half_pitch/inside_a14_classes/unattributed ours 0 ref 0 delta 0
+OK  /units/BR-stand/legacy_disc_audit[1]/formerly_unattributed_half_pitch/inside_a14_classes/mouth ours 0 ref 0 delta 0
+OK  /units/BR-stand/verdict ours 'FAIL' ref 'FAIL'
+OK  /units/BR-stand/drop_controls/xy_center[0] ours 146.99 ref 146.99 delta 0
+OK  /units/BR-stand/drop_controls/xy_center[1] ours 9.83 ref 9.83 delta 0
+OK  /units/BR-stand/drop_controls/patch_mm ours 0.1 ref 0.1 delta 0
+OK  /units/BR-stand/drop_controls/nominal/verdict ours 'PASS' ref 'PASS'
+OK  /units/BR-stand/drop_controls/nominal/blockers/crossing ours 0 ref 0 delta 0
+OK  /units/BR-stand/drop_controls/nominal/blockers/missing ours 0 ref 0 delta 0
+OK  /units/BR-stand/drop_controls/nominal/blockers/stable_over_cap ours 0 ref 0 delta 0
+OK  /units/BR-stand/drop_controls/nominal/blockers/filtered_span_gt_0p02 ours 0 ref 0 delta 0
+OK  /units/BR-stand/drop_controls/nominal/classes/flange/intervals ours 441 ref 441 delta 0
+OK  /units/BR-stand/drop_controls/nominal/classes/flange/columns ours 441 ref 441 delta 0
+OK  /units/BR-stand/drop_controls/nominal/classes/flange/max_host_minus_bottom ours 0.39919062566490116 ref 0.39919062566490116 delta 0
+OK  /units/BR-stand/drop_controls/nominal/classes/cylinder/intervals ours 0 ref 0 delta 0
+OK  /units/BR-stand/drop_controls/nominal/classes/cylinder/columns ours 0 ref 0 delta 0
+OK  /units/BR-stand/drop_controls/nominal/classes/cylinder/max_host_minus_bottom ours None ref None
+OK  /units/BR-stand/drop_controls/nominal/classes/tenon_fill/intervals ours 0 ref 0 delta 0
+OK  /units/BR-stand/drop_controls/nominal/classes/tenon_fill/columns ours 0 ref 0 delta 0
+OK  /units/BR-stand/drop_controls/nominal/classes/tenon_fill/max_host_minus_bottom ours None ref None
+OK  /units/BR-stand/drop_controls/nominal/classes/brace/intervals ours 0 ref 0 delta 0
+OK  /units/BR-stand/drop_controls/nominal/classes/brace/columns ours 0 ref 0 delta 0
+OK  /units/BR-stand/drop_controls/nominal/classes/brace/max_host_minus_bottom ours None ref None
+OK  /units/BR-stand/drop_controls/nominal/classes/bta/intervals ours 0 ref 0 delta 0
+OK  /units/BR-stand/drop_controls/nominal/classes/bta/columns ours 0 ref 0 delta 0
+OK  /units/BR-stand/drop_controls/nominal/classes/bta/max_host_minus_bottom ours None ref None
+OK  /units/BR-stand/drop_controls/nominal/classes/unattributed/intervals ours 0 ref 0 delta 0
+OK  /units/BR-stand/drop_controls/nominal/classes/unattributed/columns ours 0 ref 0 delta 0
+OK  /units/BR-stand/drop_controls/nominal/classes/unattributed/max_host_minus_bottom ours None ref None
+OK  /units/BR-stand/drop_controls/nominal/classes/mouth/intervals ours 0 ref 0 delta 0
+OK  /units/BR-stand/drop_controls/nominal/classes/mouth/columns ours 0 ref 0 delta 0
+OK  /units/BR-stand/drop_controls/nominal/classes/mouth/max_host_minus_bottom ours None ref None
+OK  /units/BR-stand/drop_controls/nominal/paired ours 441 ref 441 delta 0
+OK  /units/BR-stand/drop_controls/nominal/domain_columns ours 441 ref 441 delta 0
+OK  /units/BR-stand/drop_controls/nominal/mouth_exclusions ours 0 ref 0 delta 0
+OK  /units/BR-stand/drop_controls/nominal/empty ours 0 ref 0 delta 0
+OK  /units/BR-stand/drop_controls/nominal/no_flange ours 0 ref 0 delta 0
+OK  /units/BR-stand/drop_controls/nominal/raw_over_cap ours 0 ref 0 delta 0
+OK  /units/BR-stand/drop_controls/nominal/max/xy[0] ours 147.005 ref 147.005 delta 0
+OK  /units/BR-stand/drop_controls/nominal/max/xy[1] ours 9.78 ref 9.78 delta 0
+OK  /units/BR-stand/drop_controls/nominal/max/r3 ours 0.39919062566490116 ref 0.39919062566490116 delta 0
+OK  /units/BR-stand/drop_controls/nominal/max/flange_bottom ours 7.860974714335099 ref 7.860974714335099 delta 0
+OK  /units/BR-stand/drop_controls/nominal/max/host_bottom ours 8.26016534 ref 8.26016534 delta 0
+OK  /units/BR-stand/drop_controls/nominal/stable_max ours None ref None
+OK  /units/BR-stand/drop_controls/nominal/filtered_y_sample_span_mm ours 0.0 ref 0.0 delta 0
+OK  /units/BR-stand/drop_controls/nominal/mutated ours 0 ref 0 delta 0
+OK  /units/BR-stand/drop_controls/nominal/plant_outside_all_grown_solids ours 0 ref 0 delta 0
+OK  /units/BR-stand/drop_controls/nominal/plant_own_stable ours 0 ref 0 delta 0
+OK  /units/BR-stand/drop_controls/0.4/verdict ours 'FAIL' ref 'FAIL'
+OK  /units/BR-stand/drop_controls/0.4/blockers/crossing ours 0 ref 0 delta 0
+OK  /units/BR-stand/drop_controls/0.4/blockers/missing ours 0 ref 0 delta 0
+OK  /units/BR-stand/drop_controls/0.4/blockers/stable_over_cap ours 121 ref 121 delta 0
+OK  /units/BR-stand/drop_controls/0.4/blockers/filtered_span_gt_0p02 ours 10 ref 10 delta 0
+OK  /units/BR-stand/drop_controls/0.4/classes/flange/intervals ours 0 ref 0 delta 0
+OK  /units/BR-stand/drop_controls/0.4/classes/flange/columns ours 0 ref 0 delta 0
+OK  /units/BR-stand/drop_controls/0.4/classes/flange/max_host_minus_bottom ours None ref None
+OK  /units/BR-stand/drop_controls/0.4/classes/cylinder/intervals ours 0 ref 0 delta 0
+OK  /units/BR-stand/drop_controls/0.4/classes/cylinder/columns ours 0 ref 0 delta 0
+OK  /units/BR-stand/drop_controls/0.4/classes/cylinder/max_host_minus_bottom ours None ref None
+OK  /units/BR-stand/drop_controls/0.4/classes/tenon_fill/intervals ours 0 ref 0 delta 0
+OK  /units/BR-stand/drop_controls/0.4/classes/tenon_fill/columns ours 0 ref 0 delta 0
+OK  /units/BR-stand/drop_controls/0.4/classes/tenon_fill/max_host_minus_bottom ours None ref None
+OK  /units/BR-stand/drop_controls/0.4/classes/brace/intervals ours 0 ref 0 delta 0
+OK  /units/BR-stand/drop_controls/0.4/classes/brace/columns ours 0 ref 0 delta 0
+OK  /units/BR-stand/drop_controls/0.4/classes/brace/max_host_minus_bottom ours None ref None
+OK  /units/BR-stand/drop_controls/0.4/classes/bta/intervals ours 0 ref 0 delta 0
+OK  /units/BR-stand/drop_controls/0.4/classes/bta/columns ours 0 ref 0 delta 0
+OK  /units/BR-stand/drop_controls/0.4/classes/bta/max_host_minus_bottom ours None ref None
+OK  /units/BR-stand/drop_controls/0.4/classes/unattributed/intervals ours 441 ref 441 delta 0
+OK  /units/BR-stand/drop_controls/0.4/classes/unattributed/columns ours 441 ref 441 delta 0
+OK  /units/BR-stand/drop_controls/0.4/classes/unattributed/max_host_minus_bottom ours 0.7991906256649015 ref 0.7991906256649015 delta 0
+OK  /units/BR-stand/drop_controls/0.4/classes/mouth/intervals ours 0 ref 0 delta 0
+OK  /units/BR-stand/drop_controls/0.4/classes/mouth/columns ours 0 ref 0 delta 0
+OK  /units/BR-stand/drop_controls/0.4/classes/mouth/max_host_minus_bottom ours None ref None
+OK  /units/BR-stand/drop_controls/0.4/paired ours 441 ref 441 delta 0
+OK  /units/BR-stand/drop_controls/0.4/domain_columns ours 441 ref 441 delta 0
+OK  /units/BR-stand/drop_controls/0.4/mouth_exclusions ours 0 ref 0 delta 0
+OK  /units/BR-stand/drop_controls/0.4/empty ours 0 ref 0 delta 0
+OK  /units/BR-stand/drop_controls/0.4/no_flange ours 0 ref 0 delta 0
+OK  /units/BR-stand/drop_controls/0.4/raw_over_cap ours 441 ref 441 delta 0
+OK  /units/BR-stand/drop_controls/0.4/max/xy[0] ours 147.005 ref 147.005 delta 0
+OK  /units/BR-stand/drop_controls/0.4/max/xy[1] ours 9.78 ref 9.78 delta 0
+OK  /units/BR-stand/drop_controls/0.4/max/r3 ours 0.7991906256649015 ref 0.7991906256649015 delta 0
+OK  /units/BR-stand/drop_controls/0.4/max/flange_bottom ours 7.460974714335099 ref 7.460974714335099 delta 0
+OK  /units/BR-stand/drop_controls/0.4/max/host_bottom ours 8.26016534 ref 8.26016534 delta 0
+OK  /units/BR-stand/drop_controls/0.4/stable_max/xy[0] ours 147.005 ref 147.005 delta 0
+OK  /units/BR-stand/drop_controls/0.4/stable_max/xy[1] ours 9.805 ref 9.805 delta 0
+OK  /units/BR-stand/drop_controls/0.4/stable_max/r3 ours 0.7991906256649015 ref 0.7991906256649015 delta 0
+OK  /units/BR-stand/drop_controls/0.4/stable_max/flange_bottom ours 7.460974714335099 ref 7.460974714335099 delta 0
+OK  /units/BR-stand/drop_controls/0.4/stable_max/host_bottom ours 8.26016534 ref 8.26016534 delta 0
+OK  /units/BR-stand/drop_controls/0.4/filtered_y_sample_span_mm ours 0.1 ref 0.1 delta 0
+OK  /units/BR-stand/drop_controls/0.4/mutated ours 441 ref 441 delta 0
+OK  /units/BR-stand/drop_controls/0.4/plant_outside_all_grown_solids ours 0 ref 0 delta 0
+OK  /units/BR-stand/drop_controls/0.4/plant_own_stable ours 0 ref 0 delta 0
+OK  /units/BR-stand/drop_controls/0.4/required_failure_observed ours True ref True
+OK  /units/BR-stand/drop_controls/0.8/verdict ours 'FAIL' ref 'FAIL'
+OK  /units/BR-stand/drop_controls/0.8/blockers/crossing ours 0 ref 0 delta 0
+OK  /units/BR-stand/drop_controls/0.8/blockers/missing ours 0 ref 0 delta 0
+OK  /units/BR-stand/drop_controls/0.8/blockers/stable_over_cap ours 121 ref 121 delta 0
+OK  /units/BR-stand/drop_controls/0.8/blockers/filtered_span_gt_0p02 ours 10 ref 10 delta 0
+OK  /units/BR-stand/drop_controls/0.8/classes/flange/intervals ours 0 ref 0 delta 0
+OK  /units/BR-stand/drop_controls/0.8/classes/flange/columns ours 0 ref 0 delta 0
+OK  /units/BR-stand/drop_controls/0.8/classes/flange/max_host_minus_bottom ours None ref None
+OK  /units/BR-stand/drop_controls/0.8/classes/cylinder/intervals ours 0 ref 0 delta 0
+OK  /units/BR-stand/drop_controls/0.8/classes/cylinder/columns ours 0 ref 0 delta 0
+OK  /units/BR-stand/drop_controls/0.8/classes/cylinder/max_host_minus_bottom ours None ref None
+OK  /units/BR-stand/drop_controls/0.8/classes/tenon_fill/intervals ours 0 ref 0 delta 0
+OK  /units/BR-stand/drop_controls/0.8/classes/tenon_fill/columns ours 0 ref 0 delta 0
+OK  /units/BR-stand/drop_controls/0.8/classes/tenon_fill/max_host_minus_bottom ours None ref None
+OK  /units/BR-stand/drop_controls/0.8/classes/brace/intervals ours 0 ref 0 delta 0
+OK  /units/BR-stand/drop_controls/0.8/classes/brace/columns ours 0 ref 0 delta 0
+OK  /units/BR-stand/drop_controls/0.8/classes/brace/max_host_minus_bottom ours None ref None
+OK  /units/BR-stand/drop_controls/0.8/classes/bta/intervals ours 0 ref 0 delta 0
+OK  /units/BR-stand/drop_controls/0.8/classes/bta/columns ours 0 ref 0 delta 0
+OK  /units/BR-stand/drop_controls/0.8/classes/bta/max_host_minus_bottom ours None ref None
+OK  /units/BR-stand/drop_controls/0.8/classes/unattributed/intervals ours 441 ref 441 delta 0
+OK  /units/BR-stand/drop_controls/0.8/classes/unattributed/columns ours 441 ref 441 delta 0
+OK  /units/BR-stand/drop_controls/0.8/classes/unattributed/max_host_minus_bottom ours 1.199190625664901 ref 1.199190625664901 delta 0
+OK  /units/BR-stand/drop_controls/0.8/classes/mouth/intervals ours 0 ref 0 delta 0
+OK  /units/BR-stand/drop_controls/0.8/classes/mouth/columns ours 0 ref 0 delta 0
+OK  /units/BR-stand/drop_controls/0.8/classes/mouth/max_host_minus_bottom ours None ref None
+OK  /units/BR-stand/drop_controls/0.8/paired ours 441 ref 441 delta 0
+OK  /units/BR-stand/drop_controls/0.8/domain_columns ours 441 ref 441 delta 0
+OK  /units/BR-stand/drop_controls/0.8/mouth_exclusions ours 0 ref 0 delta 0
+OK  /units/BR-stand/drop_controls/0.8/empty ours 0 ref 0 delta 0
+OK  /units/BR-stand/drop_controls/0.8/no_flange ours 0 ref 0 delta 0
+OK  /units/BR-stand/drop_controls/0.8/raw_over_cap ours 441 ref 441 delta 0
+OK  /units/BR-stand/drop_controls/0.8/max/xy[0] ours 147.005 ref 147.005 delta 0
+OK  /units/BR-stand/drop_controls/0.8/max/xy[1] ours 9.78 ref 9.78 delta 0
+OK  /units/BR-stand/drop_controls/0.8/max/r3 ours 1.199190625664901 ref 1.199190625664901 delta 0
+OK  /units/BR-stand/drop_controls/0.8/max/flange_bottom ours 7.060974714335099 ref 7.060974714335099 delta 0
+OK  /units/BR-stand/drop_controls/0.8/max/host_bottom ours 8.26016534 ref 8.26016534 delta 0
+OK  /units/BR-stand/drop_controls/0.8/stable_max/xy[0] ours 147.005 ref 147.005 delta 0
+OK  /units/BR-stand/drop_controls/0.8/stable_max/xy[1] ours 9.805 ref 9.805 delta 0
+OK  /units/BR-stand/drop_controls/0.8/stable_max/r3 ours 1.199190625664901 ref 1.199190625664901 delta 0
+OK  /units/BR-stand/drop_controls/0.8/stable_max/flange_bottom ours 7.060974714335099 ref 7.060974714335099 delta 0
+OK  /units/BR-stand/drop_controls/0.8/stable_max/host_bottom ours 8.26016534 ref 8.26016534 delta 0
+OK  /units/BR-stand/drop_controls/0.8/filtered_y_sample_span_mm ours 0.1 ref 0.1 delta 0
+OK  /units/BR-stand/drop_controls/0.8/mutated ours 441 ref 441 delta 0
+OK  /units/BR-stand/drop_controls/0.8/plant_outside_all_grown_solids ours 0 ref 0 delta 0
+OK  /units/BR-stand/drop_controls/0.8/plant_own_stable ours 0 ref 0 delta 0
+OK  /units/BR-stand/drop_controls/0.8/required_failure_observed ours True ref True
+OK  /units/BR-stand/planted_control/xy_center[0] ours 146.7 ref 146.7 delta 0
+OK  /units/BR-stand/planted_control/xy_center[1] ours 10.4 ref 10.4 delta 0
+OK  /units/BR-stand/planted_control/patch_mm ours 0.3 ref 0.3 delta 0
+OK  /units/BR-stand/planted_control/domain/verdict ours 'FAIL' ref 'FAIL'
+OK  /units/BR-stand/planted_control/domain/blockers/crossing ours 0 ref 0 delta 0
+OK  /units/BR-stand/planted_control/domain/blockers/missing ours 0 ref 0 delta 0
+OK  /units/BR-stand/planted_control/domain/blockers/stable_over_cap ours 23 ref 23 delta 0
+OK  /units/BR-stand/planted_control/domain/blockers/filtered_span_gt_0p02 ours 29 ref 29 delta 0
+OK  /units/BR-stand/planted_control/domain/classes/flange/intervals ours 0 ref 0 delta 0
+OK  /units/BR-stand/planted_control/domain/classes/flange/columns ours 0 ref 0 delta 0
+OK  /units/BR-stand/planted_control/domain/classes/flange/max_host_minus_bottom ours None ref None
+OK  /units/BR-stand/planted_control/domain/classes/cylinder/intervals ours 0 ref 0 delta 0
+OK  /units/BR-stand/planted_control/domain/classes/cylinder/columns ours 0 ref 0 delta 0
+OK  /units/BR-stand/planted_control/domain/classes/cylinder/max_host_minus_bottom ours None ref None
+OK  /units/BR-stand/planted_control/domain/classes/tenon_fill/intervals ours 0 ref 0 delta 0
+OK  /units/BR-stand/planted_control/domain/classes/tenon_fill/columns ours 0 ref 0 delta 0
+OK  /units/BR-stand/planted_control/domain/classes/tenon_fill/max_host_minus_bottom ours None ref None
+OK  /units/BR-stand/planted_control/domain/classes/brace/intervals ours 0 ref 0 delta 0
+OK  /units/BR-stand/planted_control/domain/classes/brace/columns ours 0 ref 0 delta 0
+OK  /units/BR-stand/planted_control/domain/classes/brace/max_host_minus_bottom ours None ref None
+OK  /units/BR-stand/planted_control/domain/classes/bta/intervals ours 0 ref 0 delta 0
+OK  /units/BR-stand/planted_control/domain/classes/bta/columns ours 0 ref 0 delta 0
+OK  /units/BR-stand/planted_control/domain/classes/bta/max_host_minus_bottom ours None ref None
+OK  /units/BR-stand/planted_control/domain/classes/unattributed/intervals ours 546 ref 546 delta 0
+OK  /units/BR-stand/planted_control/domain/classes/unattributed/columns ours 546 ref 546 delta 0
+OK  /units/BR-stand/planted_control/domain/classes/unattributed/max_host_minus_bottom ours 0.7000000000000002 ref 0.7000000000000002 delta 0
+OK  /units/BR-stand/planted_control/domain/classes/mouth/intervals ours 0 ref 0 delta 0
+OK  /units/BR-stand/planted_control/domain/classes/mouth/columns ours 0 ref 0 delta 0
+OK  /units/BR-stand/planted_control/domain/classes/mouth/max_host_minus_bottom ours None ref None
+OK  /units/BR-stand/planted_control/domain/paired ours 546 ref 546 delta 0
+OK  /units/BR-stand/planted_control/domain/domain_columns ours 546 ref 546 delta 0
+OK  /units/BR-stand/planted_control/domain/mouth_exclusions ours 0 ref 0 delta 0
+OK  /units/BR-stand/planted_control/domain/empty ours 0 ref 0 delta 0
+OK  /units/BR-stand/planted_control/domain/no_flange ours 0 ref 0 delta 0
+OK  /units/BR-stand/planted_control/domain/raw_over_cap ours 546 ref 546 delta 0
+OK  /units/BR-stand/planted_control/domain/max/xy[0] ours 146.54999999999998 ref 146.54999999999998 delta 0
+OK  /units/BR-stand/planted_control/domain/max/xy[1] ours 10.25 ref 10.25 delta 0
+OK  /units/BR-stand/planted_control/domain/max/r3 ours 0.7000000000000002 ref 0.7000000000000002 delta 0
+OK  /units/BR-stand/planted_control/domain/max/flange_bottom ours 7.680165339999999 ref 7.680165339999999 delta 0
+OK  /units/BR-stand/planted_control/domain/max/host_bottom ours 8.38016534 ref 8.38016534 delta 0
+OK  /units/BR-stand/planted_control/domain/stable_max/xy[0] ours 146.71499999999997 ref 146.71499999999997 delta 0
+OK  /units/BR-stand/planted_control/domain/stable_max/xy[1] ours 10.275 ref 10.275 delta 0
+OK  /units/BR-stand/planted_control/domain/stable_max/r3 ours 0.7000000000000002 ref 0.7000000000000002 delta 0
+OK  /units/BR-stand/planted_control/domain/stable_max/flange_bottom ours 7.680165339999999 ref 7.680165339999999 delta 0
+OK  /units/BR-stand/planted_control/domain/stable_max/host_bottom ours 8.38016534 ref 8.38016534 delta 0
+OK  /units/BR-stand/planted_control/domain/filtered_y_sample_span_mm ours 0.05 ref 0.05 delta 0
+OK  /units/BR-stand/planted_control/domain/mutated ours 546 ref 546 delta 0
+OK  /units/BR-stand/planted_control/domain/plant_outside_all_grown_solids ours 546 ref 546 delta 0
+OK  /units/BR-stand/planted_control/domain/plant_own_stable ours 23 ref 23 delta 0
+OK  /units/BR-stand/planted_control/domain/required_failure_observed ours True ref True
+OK  /units/BR-stand/planted_control/local_outside_domain_diagnostic/verdict ours 'FAIL' ref 'FAIL'
+OK  /units/BR-stand/planted_control/local_outside_domain_diagnostic/blockers/crossing ours 0 ref 0 delta 0
+OK  /units/BR-stand/planted_control/local_outside_domain_diagnostic/blockers/missing ours 0 ref 0 delta 0
+OK  /units/BR-stand/planted_control/local_outside_domain_diagnostic/blockers/stable_over_cap ours 2601 ref 2601 delta 0
+OK  /units/BR-stand/planted_control/local_outside_domain_diagnostic/blockers/filtered_span_gt_0p02 ours 10 ref 10 delta 0
+OK  /units/BR-stand/planted_control/local_outside_domain_diagnostic/classes/flange/intervals ours 0 ref 0 delta 0
+OK  /units/BR-stand/planted_control/local_outside_domain_diagnostic/classes/flange/columns ours 0 ref 0 delta 0
+OK  /units/BR-stand/planted_control/local_outside_domain_diagnostic/classes/flange/max_host_minus_bottom ours None ref None
+OK  /units/BR-stand/planted_control/local_outside_domain_diagnostic/classes/cylinder/intervals ours 0 ref 0 delta 0
+OK  /units/BR-stand/planted_control/local_outside_domain_diagnostic/classes/cylinder/columns ours 0 ref 0 delta 0
+OK  /units/BR-stand/planted_control/local_outside_domain_diagnostic/classes/cylinder/max_host_minus_bottom ours None ref None
+OK  /units/BR-stand/planted_control/local_outside_domain_diagnostic/classes/tenon_fill/intervals ours 0 ref 0 delta 0
+OK  /units/BR-stand/planted_control/local_outside_domain_diagnostic/classes/tenon_fill/columns ours 0 ref 0 delta 0
+OK  /units/BR-stand/planted_control/local_outside_domain_diagnostic/classes/tenon_fill/max_host_minus_bottom ours None ref None
+OK  /units/BR-stand/planted_control/local_outside_domain_diagnostic/classes/brace/intervals ours 0 ref 0 delta 0
+OK  /units/BR-stand/planted_control/local_outside_domain_diagnostic/classes/brace/columns ours 0 ref 0 delta 0
+OK  /units/BR-stand/planted_control/local_outside_domain_diagnostic/classes/brace/max_host_minus_bottom ours None ref None
+OK  /units/BR-stand/planted_control/local_outside_domain_diagnostic/classes/bta/intervals ours 0 ref 0 delta 0
+OK  /units/BR-stand/planted_control/local_outside_domain_diagnostic/classes/bta/columns ours 0 ref 0 delta 0
+OK  /units/BR-stand/planted_control/local_outside_domain_diagnostic/classes/bta/max_host_minus_bottom ours None ref None
+OK  /units/BR-stand/planted_control/local_outside_domain_diagnostic/classes/unattributed/intervals ours 3721 ref 3721 delta 0
+OK  /units/BR-stand/planted_control/local_outside_domain_diagnostic/classes/unattributed/columns ours 3721 ref 3721 delta 0
+OK  /units/BR-stand/planted_control/local_outside_domain_diagnostic/classes/unattributed/max_host_minus_bottom ours 0.7000000000000002 ref 0.7000000000000002 delta 0
+OK  /units/BR-stand/planted_control/local_outside_domain_diagnostic/classes/mouth/intervals ours 0 ref 0 delta 0
+OK  /units/BR-stand/planted_control/local_outside_domain_diagnostic/classes/mouth/columns ours 0 ref 0 delta 0
+OK  /units/BR-stand/planted_control/local_outside_domain_diagnostic/classes/mouth/max_host_minus_bottom ours None ref None
+OK  /units/BR-stand/planted_control/local_outside_domain_diagnostic/paired ours 3721 ref 3721 delta 0
+OK  /units/BR-stand/planted_control/local_outside_domain_diagnostic/domain_columns ours 546 ref 546 delta 0
+OK  /units/BR-stand/planted_control/local_outside_domain_diagnostic/mouth_exclusions ours 0 ref 0 delta 0
+OK  /units/BR-stand/planted_control/local_outside_domain_diagnostic/empty ours 0 ref 0 delta 0
+OK  /units/BR-stand/planted_control/local_outside_domain_diagnostic/no_flange ours 0 ref 0 delta 0
+OK  /units/BR-stand/planted_control/local_outside_domain_diagnostic/raw_over_cap ours 3721 ref 3721 delta 0
+OK  /units/BR-stand/planted_control/local_outside_domain_diagnostic/max/xy[0] ours 146.54999999999998 ref 146.54999999999998 delta 0
+OK  /units/BR-stand/planted_control/local_outside_domain_diagnostic/max/xy[1] ours 10.25 ref 10.25 delta 0
+OK  /units/BR-stand/planted_control/local_outside_domain_diagnostic/max/r3 ours 0.7000000000000002 ref 0.7000000000000002 delta 0
+OK  /units/BR-stand/planted_control/local_outside_domain_diagnostic/max/flange_bottom ours 7.680165339999999 ref 7.680165339999999 delta 0
+OK  /units/BR-stand/planted_control/local_outside_domain_diagnostic/max/host_bottom ours 8.38016534 ref 8.38016534 delta 0
+OK  /units/BR-stand/planted_control/local_outside_domain_diagnostic/stable_max/xy[0] ours 146.575 ref 146.575 delta 0
+OK  /units/BR-stand/planted_control/local_outside_domain_diagnostic/stable_max/xy[1] ours 10.275 ref 10.275 delta 0
+OK  /units/BR-stand/planted_control/local_outside_domain_diagnostic/stable_max/r3 ours 0.7000000000000002 ref 0.7000000000000002 delta 0
+OK  /units/BR-stand/planted_control/local_outside_domain_diagnostic/stable_max/flange_bottom ours 7.680165339999999 ref 7.680165339999999 delta 0
+OK  /units/BR-stand/planted_control/local_outside_domain_diagnostic/stable_max/host_bottom ours 8.38016534 ref 8.38016534 delta 0
+OK  /units/BR-stand/planted_control/local_outside_domain_diagnostic/filtered_y_sample_span_mm ours 0.3 ref 0.3 delta 0
+OK  /units/BR-stand/planted_control/local_outside_domain_diagnostic/mutated ours 3721 ref 3721 delta 0
+OK  /units/BR-stand/planted_control/local_outside_domain_diagnostic/plant_outside_all_grown_solids ours 3721 ref 3721 delta 0
+OK  /units/BR-stand/planted_control/local_outside_domain_diagnostic/plant_own_stable ours 2601 ref 2601 delta 0
+OK  /units/BR-stand/planted_control/local_outside_domain_diagnostic/required_failure_observed ours True ref True
+OK  /units/BR-stand/historical_control/xy_center[0] ours 148.93 ref 148.93 delta 0
+OK  /units/BR-stand/historical_control/xy_center[1] ours 10.97 ref 10.97 delta 0
+OK  /units/BR-stand/historical_control/center_in_production_domain ours False ref False
+OK  /units/BR-stand/historical_control/domain/verdict ours 'PASS' ref 'PASS'
+OK  /units/BR-stand/historical_control/domain/blockers/crossing ours 0 ref 0 delta 0
+OK  /units/BR-stand/historical_control/domain/blockers/missing ours 0 ref 0 delta 0
+OK  /units/BR-stand/historical_control/domain/blockers/stable_over_cap ours 0 ref 0 delta 0
+OK  /units/BR-stand/historical_control/domain/blockers/filtered_span_gt_0p02 ours 0 ref 0 delta 0
+OK  /units/BR-stand/historical_control/domain/classes/flange/intervals ours 0 ref 0 delta 0
+OK  /units/BR-stand/historical_control/domain/classes/flange/columns ours 0 ref 0 delta 0
+OK  /units/BR-stand/historical_control/domain/classes/flange/max_host_minus_bottom ours None ref None
+OK  /units/BR-stand/historical_control/domain/classes/cylinder/intervals ours 0 ref 0 delta 0
+OK  /units/BR-stand/historical_control/domain/classes/cylinder/columns ours 0 ref 0 delta 0
+OK  /units/BR-stand/historical_control/domain/classes/cylinder/max_host_minus_bottom ours None ref None
+OK  /units/BR-stand/historical_control/domain/classes/tenon_fill/intervals ours 0 ref 0 delta 0
+OK  /units/BR-stand/historical_control/domain/classes/tenon_fill/columns ours 0 ref 0 delta 0
+OK  /units/BR-stand/historical_control/domain/classes/tenon_fill/max_host_minus_bottom ours None ref None
+OK  /units/BR-stand/historical_control/domain/classes/brace/intervals ours 0 ref 0 delta 0
+OK  /units/BR-stand/historical_control/domain/classes/brace/columns ours 0 ref 0 delta 0
+OK  /units/BR-stand/historical_control/domain/classes/brace/max_host_minus_bottom ours None ref None
+OK  /units/BR-stand/historical_control/domain/classes/bta/intervals ours 0 ref 0 delta 0
+OK  /units/BR-stand/historical_control/domain/classes/bta/columns ours 0 ref 0 delta 0
+OK  /units/BR-stand/historical_control/domain/classes/bta/max_host_minus_bottom ours None ref None
+OK  /units/BR-stand/historical_control/domain/classes/unattributed/intervals ours 0 ref 0 delta 0
+OK  /units/BR-stand/historical_control/domain/classes/unattributed/columns ours 0 ref 0 delta 0
+OK  /units/BR-stand/historical_control/domain/classes/unattributed/max_host_minus_bottom ours None ref None
+OK  /units/BR-stand/historical_control/domain/classes/mouth/intervals ours 0 ref 0 delta 0
+OK  /units/BR-stand/historical_control/domain/classes/mouth/columns ours 0 ref 0 delta 0
+OK  /units/BR-stand/historical_control/domain/classes/mouth/max_host_minus_bottom ours None ref None
+OK  /units/BR-stand/historical_control/domain/paired ours 0 ref 0 delta 0
+OK  /units/BR-stand/historical_control/domain/domain_columns ours 0 ref 0 delta 0
+OK  /units/BR-stand/historical_control/domain/mouth_exclusions ours 0 ref 0 delta 0
+OK  /units/BR-stand/historical_control/domain/empty ours 0 ref 0 delta 0
+OK  /units/BR-stand/historical_control/domain/no_flange ours 0 ref 0 delta 0
+OK  /units/BR-stand/historical_control/domain/raw_over_cap ours 0 ref 0 delta 0
+OK  /units/BR-stand/historical_control/domain/max ours None ref None
+OK  /units/BR-stand/historical_control/domain/stable_max ours None ref None
+OK  /units/BR-stand/historical_control/domain/filtered_y_sample_span_mm ours 0.0 ref 0.0 delta 0
+OK  /units/BR-stand/historical_control/domain/mutated ours 0 ref 0 delta 0
+OK  /units/BR-stand/historical_control/domain/plant_outside_all_grown_solids ours 0 ref 0 delta 0
+OK  /units/BR-stand/historical_control/domain/plant_own_stable ours 0 ref 0 delta 0
+OK  /units/BR-stand/historical_control/domain/center_measurement ours None ref None
+OK  /units/BR-stand/historical_control/domain/required_failure_observed ours False ref False
+OK  /units/BR-stand/historical_control/local_outside_domain_diagnostic/verdict ours 'PASS' ref 'PASS'
+OK  /units/BR-stand/historical_control/local_outside_domain_diagnostic/blockers/crossing ours 0 ref 0 delta 0
+OK  /units/BR-stand/historical_control/local_outside_domain_diagnostic/blockers/missing ours 0 ref 0 delta 0
+OK  /units/BR-stand/historical_control/local_outside_domain_diagnostic/blockers/stable_over_cap ours 0 ref 0 delta 0
+OK  /units/BR-stand/historical_control/local_outside_domain_diagnostic/blockers/filtered_span_gt_0p02 ours 0 ref 0 delta 0
+OK  /units/BR-stand/historical_control/local_outside_domain_diagnostic/classes/flange/intervals ours 0 ref 0 delta 0
+OK  /units/BR-stand/historical_control/local_outside_domain_diagnostic/classes/flange/columns ours 0 ref 0 delta 0
+OK  /units/BR-stand/historical_control/local_outside_domain_diagnostic/classes/flange/max_host_minus_bottom ours None ref None
+OK  /units/BR-stand/historical_control/local_outside_domain_diagnostic/classes/cylinder/intervals ours 3317 ref 3317 delta 0
+OK  /units/BR-stand/historical_control/local_outside_domain_diagnostic/classes/cylinder/columns ours 1467 ref 1467 delta 0
+OK  /units/BR-stand/historical_control/local_outside_domain_diagnostic/classes/cylinder/max_host_minus_bottom ours 2.576972412149108 ref 2.576972412149108 delta 0
+OK  /units/BR-stand/historical_control/local_outside_domain_diagnostic/classes/tenon_fill/intervals ours 0 ref 0 delta 0
+OK  /units/BR-stand/historical_control/local_outside_domain_diagnostic/classes/tenon_fill/columns ours 0 ref 0 delta 0
+OK  /units/BR-stand/historical_control/local_outside_domain_diagnostic/classes/tenon_fill/max_host_minus_bottom ours None ref None
+OK  /units/BR-stand/historical_control/local_outside_domain_diagnostic/classes/brace/intervals ours 0 ref 0 delta 0
+OK  /units/BR-stand/historical_control/local_outside_domain_diagnostic/classes/brace/columns ours 0 ref 0 delta 0
+OK  /units/BR-stand/historical_control/local_outside_domain_diagnostic/classes/brace/max_host_minus_bottom ours None ref None
+OK  /units/BR-stand/historical_control/local_outside_domain_diagnostic/classes/bta/intervals ours 0 ref 0 delta 0
+OK  /units/BR-stand/historical_control/local_outside_domain_diagnostic/classes/bta/columns ours 0 ref 0 delta 0
+OK  /units/BR-stand/historical_control/local_outside_domain_diagnostic/classes/bta/max_host_minus_bottom ours None ref None
+OK  /units/BR-stand/historical_control/local_outside_domain_diagnostic/classes/unattributed/intervals ours 214 ref 214 delta 0
+OK  /units/BR-stand/historical_control/local_outside_domain_diagnostic/classes/unattributed/columns ours 214 ref 214 delta 0
+OK  /units/BR-stand/historical_control/local_outside_domain_diagnostic/classes/unattributed/max_host_minus_bottom ours 0.5318264736691702 ref 0.5318264736691702 delta 0
+OK  /units/BR-stand/historical_control/local_outside_domain_diagnostic/classes/mouth/intervals ours 0 ref 0 delta 0
+OK  /units/BR-stand/historical_control/local_outside_domain_diagnostic/classes/mouth/columns ours 0 ref 0 delta 0
+OK  /units/BR-stand/historical_control/local_outside_domain_diagnostic/classes/mouth/max_host_minus_bottom ours None ref None
+OK  /units/BR-stand/historical_control/local_outside_domain_diagnostic/paired ours 214 ref 214 delta 0
+OK  /units/BR-stand/historical_control/local_outside_domain_diagnostic/domain_columns ours 0 ref 0 delta 0
+OK  /units/BR-stand/historical_control/local_outside_domain_diagnostic/mouth_exclusions ours 0 ref 0 delta 0
+OK  /units/BR-stand/historical_control/local_outside_domain_diagnostic/empty ours 0 ref 0 delta 0
+OK  /units/BR-stand/historical_control/local_outside_domain_diagnostic/no_flange ours 1467 ref 1467 delta 0
+OK  /units/BR-stand/historical_control/local_outside_domain_diagnostic/raw_over_cap ours 0 ref 0 delta 0
+OK  /units/BR-stand/historical_control/local_outside_domain_diagnostic/max/xy[0] ours 148.975 ref 148.975 delta 0
+OK  /units/BR-stand/historical_control/local_outside_domain_diagnostic/max/xy[1] ours 11.065000000000001 ref 11.065000000000001 delta 0
+OK  /units/BR-stand/historical_control/local_outside_domain_diagnostic/max/r3 ours 0.5318264736691702 ref 0.5318264736691702 delta 0
+OK  /units/BR-stand/historical_control/local_outside_domain_diagnostic/max/flange_bottom ours 8.20833886633083 ref 8.20833886633083 delta 0
+OK  /units/BR-stand/historical_control/local_outside_domain_diagnostic/max/host_bottom ours 8.74016534 ref 8.74016534 delta 0
+OK  /units/BR-stand/historical_control/local_outside_domain_diagnostic/stable_max ours None ref None
+OK  /units/BR-stand/historical_control/local_outside_domain_diagnostic/filtered_y_sample_span_mm ours 0.0 ref 0.0 delta 0
+OK  /units/BR-stand/historical_control/local_outside_domain_diagnostic/mutated ours 0 ref 0 delta 0
+OK  /units/BR-stand/historical_control/local_outside_domain_diagnostic/plant_outside_all_grown_solids ours 0 ref 0 delta 0
+OK  /units/BR-stand/historical_control/local_outside_domain_diagnostic/plant_own_stable ours 0 ref 0 delta 0
+OK  /units/BR-stand/historical_control/local_outside_domain_diagnostic/center_measurement ours None ref None
+OK  /units/BR-stand/historical_control/local_outside_domain_diagnostic/required_failure_observed ours False ref False
+OK  /units/BR-stand/historical_control/whole_frozen_domain_supplement[0]/verdict ours 'FAIL' ref 'FAIL'
+OK  /units/BR-stand/historical_control/whole_frozen_domain_supplement[0]/blockers/crossing ours 1752 ref 1752 delta 0
+OK  /units/BR-stand/historical_control/whole_frozen_domain_supplement[0]/blockers/missing ours 0 ref 0 delta 0
+OK  /units/BR-stand/historical_control/whole_frozen_domain_supplement[0]/blockers/stable_over_cap ours 666 ref 666 delta 0
+OK  /units/BR-stand/historical_control/whole_frozen_domain_supplement[0]/blockers/filtered_span_gt_0p02 ours 201 ref 201 delta 0
+OK  /units/BR-stand/historical_control/whole_frozen_domain_supplement[0]/classes/flange/intervals ours 24736 ref 24736 delta 0
+OK  /units/BR-stand/historical_control/whole_frozen_domain_supplement[0]/classes/flange/columns ours 23642 ref 23642 delta 0
+OK  /units/BR-stand/historical_control/whole_frozen_domain_supplement[0]/classes/flange/max_host_minus_bottom ours 2.0803847927321906 ref 2.0803847927321906 delta 0
+OK  /units/BR-stand/historical_control/whole_frozen_domain_supplement[0]/classes/cylinder/intervals ours 61364 ref 61364 delta 0
+OK  /units/BR-stand/historical_control/whole_frozen_domain_supplement[0]/classes/cylinder/columns ours 50084 ref 50084 delta 0
+OK  /units/BR-stand/historical_control/whole_frozen_domain_supplement[0]/classes/cylinder/max_host_minus_bottom ours 2.216972412149109 ref 2.216972412149109 delta 0
+OK  /units/BR-stand/historical_control/whole_frozen_domain_supplement[0]/classes/tenon_fill/intervals ours 20271 ref 20271 delta 0
+OK  /units/BR-stand/historical_control/whole_frozen_domain_supplement[0]/classes/tenon_fill/columns ours 9023 ref 9023 delta 0
+OK  /units/BR-stand/historical_control/whole_frozen_domain_supplement[0]/classes/tenon_fill/max_host_minus_bottom ours None ref None
+OK  /units/BR-stand/historical_control/whole_frozen_domain_supplement[0]/classes/brace/intervals ours 554 ref 554 delta 0
+OK  /units/BR-stand/historical_control/whole_frozen_domain_supplement[0]/classes/brace/columns ours 427 ref 427 delta 0
+OK  /units/BR-stand/historical_control/whole_frozen_domain_supplement[0]/classes/brace/max_host_minus_bottom ours 0.5260457556285685 ref 0.5260457556285685 delta 0
+OK  /units/BR-stand/historical_control/whole_frozen_domain_supplement[0]/classes/bta/intervals ours 0 ref 0 delta 0
+OK  /units/BR-stand/historical_control/whole_frozen_domain_supplement[0]/classes/bta/columns ours 0 ref 0 delta 0
+OK  /units/BR-stand/historical_control/whole_frozen_domain_supplement[0]/classes/bta/max_host_minus_bottom ours None ref None
+OK  /units/BR-stand/historical_control/whole_frozen_domain_supplement[0]/classes/unattributed/intervals ours 4177 ref 4177 delta 0
+OK  /units/BR-stand/historical_control/whole_frozen_domain_supplement[0]/classes/unattributed/columns ours 3031 ref 3031 delta 0
+OK  /units/BR-stand/historical_control/whole_frozen_domain_supplement[0]/classes/unattributed/max_host_minus_bottom ours 1.8569724121491076 ref 1.8569724121491076 delta 0
+OK  /units/BR-stand/historical_control/whole_frozen_domain_supplement[0]/classes/mouth/intervals ours 9488 ref 9488 delta 0
+OK  /units/BR-stand/historical_control/whole_frozen_domain_supplement[0]/classes/mouth/columns ours 9184 ref 9184 delta 0
+OK  /units/BR-stand/historical_control/whole_frozen_domain_supplement[0]/classes/mouth/max_host_minus_bottom ours None ref None
+OK  /units/BR-stand/historical_control/whole_frozen_domain_supplement[0]/paired ours 17469 ref 17469 delta 0
+OK  /units/BR-stand/historical_control/whole_frozen_domain_supplement[0]/domain_columns ours 130509 ref 130509 delta 0
+OK  /units/BR-stand/historical_control/whole_frozen_domain_supplement[0]/mouth_exclusions ours 9184 ref 9184 delta 0
+OK  /units/BR-stand/historical_control/whole_frozen_domain_supplement[0]/empty ours 48647 ref 48647 delta 0
+OK  /units/BR-stand/historical_control/whole_frozen_domain_supplement[0]/no_flange ours 103856 ref 103856 delta 0
+OK  /units/BR-stand/historical_control/whole_frozen_domain_supplement[0]/raw_over_cap ours 2355 ref 2355 delta 0
+OK  /units/BR-stand/historical_control/whole_frozen_domain_supplement[0]/max/xy[0] ours 147.68927999999883 ref 147.68927999999883 delta 0
+OK  /units/BR-stand/historical_control/whole_frozen_domain_supplement[0]/max/xy[1] ours 9.364500000000069 ref 9.364500000000069 delta 0
+OK  /units/BR-stand/historical_control/whole_frozen_domain_supplement[0]/max/r3 ours 2.0803847927321906 ref 2.0803847927321906 delta 0
+OK  /units/BR-stand/historical_control/whole_frozen_domain_supplement[0]/max/flange_bottom ours 7.8597805472678095 ref 7.8597805472678095 delta 0
+OK  /units/BR-stand/historical_control/whole_frozen_domain_supplement[0]/max/host_bottom ours 9.94016534 ref 9.94016534 delta 0
+OK  /units/BR-stand/historical_control/whole_frozen_domain_supplement[0]/stable_max/xy[0] ours 146.7342799999997 ref 146.7342799999997 delta 0
+OK  /units/BR-stand/historical_control/whole_frozen_domain_supplement[0]/stable_max/xy[1] ours 10.229500000000204 ref 10.229500000000204 delta 0
+OK  /units/BR-stand/historical_control/whole_frozen_domain_supplement[0]/stable_max/r3 ours 1.8569724121491076 ref 1.8569724121491076 delta 0
+OK  /units/BR-stand/historical_control/whole_frozen_domain_supplement[0]/stable_max/flange_bottom ours 6.523192927850892 ref 6.523192927850892 delta 0
+OK  /units/BR-stand/historical_control/whole_frozen_domain_supplement[0]/stable_max/host_bottom ours 8.38016534 ref 8.38016534 delta 0
+OK  /units/BR-stand/historical_control/whole_frozen_domain_supplement[0]/filtered_y_sample_span_mm ours 0.11 ref 0.11 delta 0
+OK  /units/BR-stand/historical_control/whole_frozen_domain_supplement[0]/mutated ours 0 ref 0 delta 0
+OK  /units/BR-stand/historical_control/whole_frozen_domain_supplement[0]/plant_outside_all_grown_solids ours 0 ref 0 delta 0
+OK  /units/BR-stand/historical_control/whole_frozen_domain_supplement[0]/plant_own_stable ours 0 ref 0 delta 0
+OK  /units/BR-stand/historical_control/whole_frozen_domain_supplement[1]/verdict ours 'FAIL' ref 'FAIL'
+OK  /units/BR-stand/historical_control/whole_frozen_domain_supplement[1]/blockers/crossing ours 1738 ref 1738 delta 0
+OK  /units/BR-stand/historical_control/whole_frozen_domain_supplement[1]/blockers/missing ours 0 ref 0 delta 0
+OK  /units/BR-stand/historical_control/whole_frozen_domain_supplement[1]/blockers/stable_over_cap ours 642 ref 642 delta 0
+OK  /units/BR-stand/historical_control/whole_frozen_domain_supplement[1]/blockers/filtered_span_gt_0p02 ours 203 ref 203 delta 0
+OK  /units/BR-stand/historical_control/whole_frozen_domain_supplement[1]/classes/flange/intervals ours 24684 ref 24684 delta 0
+OK  /units/BR-stand/historical_control/whole_frozen_domain_supplement[1]/classes/flange/columns ours 23590 ref 23590 delta 0
+OK  /units/BR-stand/historical_control/whole_frozen_domain_supplement[1]/classes/flange/max_host_minus_bottom ours 2.0534949281741746 ref 2.0534949281741746 delta 0
+OK  /units/BR-stand/historical_control/whole_frozen_domain_supplement[1]/classes/cylinder/intervals ours 61112 ref 61112 delta 0
+OK  /units/BR-stand/historical_control/whole_frozen_domain_supplement[1]/classes/cylinder/columns ours 49882 ref 49882 delta 0
+OK  /units/BR-stand/historical_control/whole_frozen_domain_supplement[1]/classes/cylinder/max_host_minus_bottom ours 2.576972412149108 ref 2.576972412149108 delta 0
+OK  /units/BR-stand/historical_control/whole_frozen_domain_supplement[1]/classes/tenon_fill/intervals ours 20351 ref 20351 delta 0
+OK  /units/BR-stand/historical_control/whole_frozen_domain_supplement[1]/classes/tenon_fill/columns ours 9107 ref 9107 delta 0
+OK  /units/BR-stand/historical_control/whole_frozen_domain_supplement[1]/classes/tenon_fill/max_host_minus_bottom ours None ref None
+OK  /units/BR-stand/historical_control/whole_frozen_domain_supplement[1]/classes/brace/intervals ours 544 ref 544 delta 0
+OK  /units/BR-stand/historical_control/whole_frozen_domain_supplement[1]/classes/brace/columns ours 421 ref 421 delta 0
+OK  /units/BR-stand/historical_control/whole_frozen_domain_supplement[1]/classes/brace/max_host_minus_bottom ours 0.5256049381767722 ref 0.5256049381767722 delta 0
+OK  /units/BR-stand/historical_control/whole_frozen_domain_supplement[1]/classes/bta/intervals ours 0 ref 0 delta 0
+OK  /units/BR-stand/historical_control/whole_frozen_domain_supplement[1]/classes/bta/columns ours 0 ref 0 delta 0
+OK  /units/BR-stand/historical_control/whole_frozen_domain_supplement[1]/classes/bta/max_host_minus_bottom ours None ref None
+OK  /units/BR-stand/historical_control/whole_frozen_domain_supplement[1]/classes/unattributed/intervals ours 4276 ref 4276 delta 0
+OK  /units/BR-stand/historical_control/whole_frozen_domain_supplement[1]/classes/unattributed/columns ours 3148 ref 3148 delta 0
+OK  /units/BR-stand/historical_control/whole_frozen_domain_supplement[1]/classes/unattributed/max_host_minus_bottom ours 1.8569724121491076 ref 1.8569724121491076 delta 0
+OK  /units/BR-stand/historical_control/whole_frozen_domain_supplement[1]/classes/mouth/intervals ours 9547 ref 9547 delta 0
+OK  /units/BR-stand/historical_control/whole_frozen_domain_supplement[1]/classes/mouth/columns ours 9243 ref 9243 delta 0
+OK  /units/BR-stand/historical_control/whole_frozen_domain_supplement[1]/classes/mouth/max_host_minus_bottom ours None ref None
+OK  /units/BR-stand/historical_control/whole_frozen_domain_supplement[1]/paired ours 17471 ref 17471 delta 0
+OK  /units/BR-stand/historical_control/whole_frozen_domain_supplement[1]/domain_columns ours 130249 ref 130249 delta 0
+OK  /units/BR-stand/historical_control/whole_frozen_domain_supplement[1]/mouth_exclusions ours 9243 ref 9243 delta 0
+OK  /units/BR-stand/historical_control/whole_frozen_domain_supplement[1]/empty ours 48615 ref 48615 delta 0
+OK  /units/BR-stand/historical_control/whole_frozen_domain_supplement[1]/no_flange ours 103535 ref 103535 delta 0
+OK  /units/BR-stand/historical_control/whole_frozen_domain_supplement[1]/raw_over_cap ours 2408 ref 2408 delta 0
+OK  /units/BR-stand/historical_control/whole_frozen_domain_supplement[1]/max/xy[0] ours 147.8417799999987 ref 147.8417799999987 delta 0
+OK  /units/BR-stand/historical_control/whole_frozen_domain_supplement[1]/max/xy[1] ours 9.362000000000068 ref 9.362000000000068 delta 0
+OK  /units/BR-stand/historical_control/whole_frozen_domain_supplement[1]/max/r3 ours 2.0534949281741746 ref 2.0534949281741746 delta 0
+OK  /units/BR-stand/historical_control/whole_frozen_domain_supplement[1]/max/flange_bottom ours 7.8866704118258255 ref 7.8866704118258255 delta 0
+OK  /units/BR-stand/historical_control/whole_frozen_domain_supplement[1]/max/host_bottom ours 9.94016534 ref 9.94016534 delta 0
+OK  /units/BR-stand/historical_control/whole_frozen_domain_supplement[1]/stable_max/xy[0] ours 146.7267799999997 ref 146.7267799999997 delta 0
+OK  /units/BR-stand/historical_control/whole_frozen_domain_supplement[1]/stable_max/xy[1] ours 10.232000000000204 ref 10.232000000000204 delta 0
+OK  /units/BR-stand/historical_control/whole_frozen_domain_supplement[1]/stable_max/r3 ours 1.8569724121491076 ref 1.8569724121491076 delta 0
+OK  /units/BR-stand/historical_control/whole_frozen_domain_supplement[1]/stable_max/flange_bottom ours 6.523192927850892 ref 6.523192927850892 delta 0
+OK  /units/BR-stand/historical_control/whole_frozen_domain_supplement[1]/stable_max/host_bottom ours 8.38016534 ref 8.38016534 delta 0
+OK  /units/BR-stand/historical_control/whole_frozen_domain_supplement[1]/filtered_y_sample_span_mm ours 0.11 ref 0.11 delta 0
+OK  /units/BR-stand/historical_control/whole_frozen_domain_supplement[1]/mutated ours 0 ref 0 delta 0
+OK  /units/BR-stand/historical_control/whole_frozen_domain_supplement[1]/plant_outside_all_grown_solids ours 0 ref 0 delta 0
+OK  /units/BR-stand/historical_control/whole_frozen_domain_supplement[1]/plant_own_stable ours 0 ref 0 delta 0
+OK  /units/BR-stand/required_control_failures_observed/C1 ours True ref True
+OK  /units/BR-stand/required_control_failures_observed/C2 ours True ref True
+OK  /units/BR-stand/required_control_failures_observed/C3 ours False ref False
+OK  /units/BR-stand/required_control_failures_observed/C4 ours True ref True
+OK  /units/BR-stand/stock_and_C1_to_C4_verdict ours 'FAIL' ref 'FAIL'
+OK  /units/BL-stand/shift_xy[0] ours -0.1 ref -0.1 delta 0
+OK  /units/BL-stand/shift_xy[1] ours 0.02 ref 0.02 delta 0
+OK  /units/BL-stand/absolute_offset_z ours -0.075 ref -0.075 delta 0
+OK  /units/BL-stand/socket_xy[0] ours 147.9 ref 147.9 delta 0
+OK  /units/BL-stand/socket_xy[1] ours -10.528 ref -10.528 delta 0
+OK  /units/BL-stand/member_masks/seat/path ours 'u11b/units/u9members/BL-stand-seat.npz' ref 'u11b/units/u9members/BL-stand-seat.npz'
+OK  /units/BL-stand/member_masks/seat/sha256 ours 'a47db6fa2f6acdb77a2f5dce308bc5b45918708cba5818cc7d08f7b2c8f69a62' ref 'a47db6fa2f6acdb77a2f5dce308bc5b45918708cba5818cc7d08f7b2c8f69a62'
+OK  /units/BL-stand/member_masks/white/path ours 'u11b/units/parts/BL-stand-white.npz' ref 'u11b/units/parts/BL-stand-white.npz'
+OK  /units/BL-stand/member_masks/white/sha256 ours '143c148ad721f006b9296db869f5863358091e26f2d93ddfbc1228763ddbf602' ref '143c148ad721f006b9296db869f5863358091e26f2d93ddfbc1228763ddbf602'
+OK  /units/BL-stand/member_masks/cyltop/path ours 'u11b/units/u9members/BL-stand-cyltop.npz' ref 'u11b/units/u9members/BL-stand-cyltop.npz'
+OK  /units/BL-stand/member_masks/cyltop/sha256 ours '43d81100ffd017cb602b2be7017f02c338d22a539afaf725bce7adb6ad847750' ref '43d81100ffd017cb602b2be7017f02c338d22a539afaf725bce7adb6ad847750'
+OK  /units/BL-stand/member_masks/brace/path ours 'u11b/units/u9members/BL-stand-brace.npz' ref 'u11b/units/u9members/BL-stand-brace.npz'
+OK  /units/BL-stand/member_masks/brace/sha256 ours 'e117c3cee56fbb9f11e1701ed025248df7f7b27b5c8c014c69e0907d428b8f78' ref 'e117c3cee56fbb9f11e1701ed025248df7f7b27b5c8c014c69e0907d428b8f78'
+OK  /units/BL-stand/member_masks/bta/path ours 'u11b/units/u9members/BL-stand-bta.npz' ref 'u11b/units/u9members/BL-stand-bta.npz'
+OK  /units/BL-stand/member_masks/bta/sha256 ours '205ffe2303d56fb8f37d465c2c42e6d9e27652b7100dc2db073cbd74bac08214' ref '205ffe2303d56fb8f37d465c2c42e6d9e27652b7100dc2db073cbd74bac08214'
+OK  /units/BL-stand/cad_members_mm3/flange ours 0.4589650052441272 ref 0.4589650052441272 delta 0
+OK  /units/BL-stand/cad_members_mm3/cylinder ours 8.441735948784434 ref 8.441735948784434 delta 0
+OK  /units/BL-stand/cad_members_mm3/tenon_fill ours 12.458552881549483 ref 12.458552881549483 delta 0
+OK  /units/BL-stand/cad_members_mm3/brace ours 1.2151903929622978 ref 1.2151903929622978 delta 0
+OK  /units/BL-stand/cad_members_mm3/bta ours 2.7682993341913837 ref 2.7682993341913837 delta 0
+OK  /units/BL-stand/tenon_fill/reconstructed_mm3 ours 1.4709824242817728 ref 1.4709824242817728 delta 0
+OK  /units/BL-stand/tenon_fill/declared_mm3 ours 1.4709824242818446 ref 1.4709824242818446 delta 0
+OK  /units/BL-stand/lip_domain_bounds[0] ours 146.4129572728879 ref 146.4129572728879 delta 0
+OK  /units/BL-stand/lip_domain_bounds[1] ours -10.3 ref -10.3 delta 0
+OK  /units/BL-stand/lip_domain_bounds[2] ours 149.3871514655628 ref 149.3871514655628 delta 0
+OK  /units/BL-stand/lip_domain_bounds[3] ours -8.92800596324193 ref -8.92800596324193 delta 0
+OK  /units/BL-stand/phases[0]/phase[0] ours 0.0019999999999939675 ref 0.0019999999999939675 delta 0
+OK  /units/BL-stand/phases[0]/phase[1] ours 0.0010000000000007772 ref 0.0010000000000007772 delta 0
+OK  /units/BL-stand/phases[0]/verdict ours 'PASS' ref 'PASS'
+OK  /units/BL-stand/phases[0]/blockers/crossing ours 0 ref 0 delta 0
+OK  /units/BL-stand/phases[0]/blockers/missing ours 0 ref 0 delta 0
+OK  /units/BL-stand/phases[0]/blockers/stable_over_cap ours 0 ref 0 delta 0
+OK  /units/BL-stand/phases[0]/blockers/filtered_span_gt_0p02 ours 0 ref 0 delta 0
+OK  /units/BL-stand/phases[0]/classes/flange/intervals ours 21146 ref 21146 delta 0
+OK  /units/BL-stand/phases[0]/classes/flange/columns ours 20421 ref 20421 delta 0
+OK  /units/BL-stand/phases[0]/classes/flange/max_host_minus_bottom ours 0.8613908503702667 ref 0.8613908503702667 delta 0
+OK  /units/BL-stand/phases[0]/classes/cylinder/intervals ours 57598 ref 57598 delta 0
+OK  /units/BL-stand/phases[0]/classes/cylinder/columns ours 49044 ref 49044 delta 0
+OK  /units/BL-stand/phases[0]/classes/cylinder/max_host_minus_bottom ours 2.096972412149108 ref 2.096972412149108 delta 0
+OK  /units/BL-stand/phases[0]/classes/tenon_fill/intervals ours 21250 ref 21250 delta 0
+OK  /units/BL-stand/phases[0]/classes/tenon_fill/columns ours 10213 ref 10213 delta 0
+OK  /units/BL-stand/phases[0]/classes/tenon_fill/max_host_minus_bottom ours None ref None
+OK  /units/BL-stand/phases[0]/classes/brace/intervals ours 1817 ref 1817 delta 0
+OK  /units/BL-stand/phases[0]/classes/brace/columns ours 1392 ref 1392 delta 0
+OK  /units/BL-stand/phases[0]/classes/brace/max_host_minus_bottom ours 1.498612423844337 ref 1.498612423844337 delta 0
+OK  /units/BL-stand/phases[0]/classes/bta/intervals ours 0 ref 0 delta 0
+OK  /units/BL-stand/phases[0]/classes/bta/columns ours 0 ref 0 delta 0
+OK  /units/BL-stand/phases[0]/classes/bta/max_host_minus_bottom ours None ref None
+OK  /units/BL-stand/phases[0]/classes/unattributed/intervals ours 4 ref 4 delta 0
+OK  /units/BL-stand/phases[0]/classes/unattributed/columns ours 4 ref 4 delta 0
+OK  /units/BL-stand/phases[0]/classes/unattributed/max_host_minus_bottom ours None ref None
+OK  /units/BL-stand/phases[0]/classes/mouth/intervals ours 10541 ref 10541 delta 0
+OK  /units/BL-stand/phases[0]/classes/mouth/columns ours 9970 ref 9970 delta 0
+OK  /units/BL-stand/phases[0]/classes/mouth/max_host_minus_bottom ours None ref None
+OK  /units/BL-stand/phases[0]/paired ours 10455 ref 10455 delta 0
+OK  /units/BL-stand/phases[0]/domain_columns ours 130450 ref 130450 delta 0
+OK  /units/BL-stand/phases[0]/mouth_exclusions ours 9970 ref 9970 delta 0
+OK  /units/BL-stand/phases[0]/empty ours 54859 ref 54859 delta 0
+OK  /units/BL-stand/phases[0]/no_flange ours 110025 ref 110025 delta 0
+OK  /units/BL-stand/phases[0]/raw_over_cap ours 30 ref 30 delta 0
+OK  /units/BL-stand/phases[0]/max/xy[0] ours 147.79699999999872 ref 147.79699999999872 delta 0
+OK  /units/BL-stand/phases[0]/max/xy[1] ours -9.34399999999985 ref -9.34399999999985 delta 0
+OK  /units/BL-stand/phases[0]/max/r3 ours 0.8613908503702667 ref 0.8613908503702667 delta 0
+OK  /units/BL-stand/phases[0]/max/flange_bottom ours 7.878774489629734 ref 7.878774489629734 delta 0
+OK  /units/BL-stand/phases[0]/max/host_bottom ours 8.74016534 ref 8.74016534 delta 0
+OK  /units/BL-stand/phases[0]/stable_max ours None ref None
+OK  /units/BL-stand/phases[0]/filtered_y_sample_span_mm ours 0.0 ref 0.0 delta 0
+OK  /units/BL-stand/phases[0]/mutated ours 0 ref 0 delta 0
+OK  /units/BL-stand/phases[0]/plant_outside_all_grown_solids ours 0 ref 0 delta 0
+OK  /units/BL-stand/phases[0]/plant_own_stable ours 0 ref 0 delta 0
+OK  /units/BL-stand/phases[1]/phase[0] ours 0.004499999999991694 ref 0.004499999999991694 delta 0
+OK  /units/BL-stand/phases[1]/phase[1] ours 0.00350000000000028 ref 0.00350000000000028 delta 0
+OK  /units/BL-stand/phases[1]/verdict ours 'PASS' ref 'PASS'
+OK  /units/BL-stand/phases[1]/blockers/crossing ours 0 ref 0 delta 0
+OK  /units/BL-stand/phases[1]/blockers/missing ours 0 ref 0 delta 0
+OK  /units/BL-stand/phases[1]/blockers/stable_over_cap ours 0 ref 0 delta 0
+OK  /units/BL-stand/phases[1]/blockers/filtered_span_gt_0p02 ours 0 ref 0 delta 0
+OK  /units/BL-stand/phases[1]/classes/flange/intervals ours 21248 ref 21248 delta 0
+OK  /units/BL-stand/phases[1]/classes/flange/columns ours 20498 ref 20498 delta 0
+OK  /units/BL-stand/phases[1]/classes/flange/max_host_minus_bottom ours 0.52067715816999 ref 0.52067715816999 delta 0
+OK  /units/BL-stand/phases[1]/classes/cylinder/intervals ours 57380 ref 57380 delta 0
+OK  /units/BL-stand/phases[1]/classes/cylinder/columns ours 48844 ref 48844 delta 0
+OK  /units/BL-stand/phases[1]/classes/cylinder/max_host_minus_bottom ours 2.096972412149108 ref 2.096972412149108 delta 0
+OK  /units/BL-stand/phases[1]/classes/tenon_fill/intervals ours 21009 ref 21009 delta 0
+OK  /units/BL-stand/phases[1]/classes/tenon_fill/columns ours 10034 ref 10034 delta 0
+OK  /units/BL-stand/phases[1]/classes/tenon_fill/max_host_minus_bottom ours None ref None
+OK  /units/BL-stand/phases[1]/classes/brace/intervals ours 1807 ref 1807 delta 0
+OK  /units/BL-stand/phases[1]/classes/brace/columns ours 1377 ref 1377 delta 0
+OK  /units/BL-stand/phases[1]/classes/brace/max_host_minus_bottom ours 1.4981716063925408 ref 1.4981716063925408 delta 0
+OK  /units/BL-stand/phases[1]/classes/bta/intervals ours 0 ref 0 delta 0
+OK  /units/BL-stand/phases[1]/classes/bta/columns ours 0 ref 0 delta 0
+OK  /units/BL-stand/phases[1]/classes/bta/max_host_minus_bottom ours None ref None
+OK  /units/BL-stand/phases[1]/classes/unattributed/intervals ours 0 ref 0 delta 0
+OK  /units/BL-stand/phases[1]/classes/unattributed/columns ours 0 ref 0 delta 0
+OK  /units/BL-stand/phases[1]/classes/unattributed/max_host_minus_bottom ours None ref None
+OK  /units/BL-stand/phases[1]/classes/mouth/intervals ours 10718 ref 10718 delta 0
+OK  /units/BL-stand/phases[1]/classes/mouth/columns ours 10128 ref 10128 delta 0
+OK  /units/BL-stand/phases[1]/classes/mouth/max_host_minus_bottom ours None ref None
+OK  /units/BL-stand/phases[1]/paired ours 10370 ref 10370 delta 0
+OK  /units/BL-stand/phases[1]/domain_columns ours 130205 ref 130205 delta 0
+OK  /units/BL-stand/phases[1]/mouth_exclusions ours 10128 ref 10128 delta 0
+OK  /units/BL-stand/phases[1]/empty ours 54816 ref 54816 delta 0
+OK  /units/BL-stand/phases[1]/no_flange ours 109707 ref 109707 delta 0
+OK  /units/BL-stand/phases[1]/raw_over_cap ours 0 ref 0 delta 0
+OK  /units/BL-stand/phases[1]/max/xy[0] ours 147.57449999999892 ref 147.57449999999892 delta 0
+OK  /units/BL-stand/phases[1]/max/xy[1] ours -9.351499999999852 ref -9.351499999999852 delta 0
+OK  /units/BL-stand/phases[1]/max/r3 ours 0.52067715816999 ref 0.52067715816999 delta 0
+OK  /units/BL-stand/phases[1]/max/flange_bottom ours 7.8594881818300095 ref 7.8594881818300095 delta 0
+OK  /units/BL-stand/phases[1]/max/host_bottom ours 8.38016534 ref 8.38016534 delta 0
+OK  /units/BL-stand/phases[1]/stable_max ours None ref None
+OK  /units/BL-stand/phases[1]/filtered_y_sample_span_mm ours 0.0 ref 0.0 delta 0
+OK  /units/BL-stand/phases[1]/mutated ours 0 ref 0 delta 0
+OK  /units/BL-stand/phases[1]/plant_outside_all_grown_solids ours 0 ref 0 delta 0
+OK  /units/BL-stand/phases[1]/plant_own_stable ours 0 ref 0 delta 0
+OK  /units/BL-stand/legacy_disc_audit[0]/first_pass/n ours 1954 ref 1954 delta 0
+OK  /units/BL-stand/legacy_disc_audit[0]/first_pass/inside_a14_domain ours 1002 ref 1002 delta 0
+OK  /units/BL-stand/legacy_disc_audit[0]/first_pass/bounds[0][0] ours 147.02199999999942 ref 147.02199999999942 delta 0
+OK  /units/BL-stand/legacy_disc_audit[0]/first_pass/bounds[0][1] ours -11.063999999999863 ref -11.063999999999863 delta 0
+OK  /units/BL-stand/legacy_disc_audit[0]/first_pass/bounds[1][0] ours 149.28699999999736 ref 149.28699999999736 delta 0
+OK  /units/BL-stand/legacy_disc_audit[0]/first_pass/bounds[1][1] ours -10.028999999999701 ref -10.028999999999701 delta 0
+OK  /units/BL-stand/legacy_disc_audit[0]/first_pass/classes/flange ours 0 ref 0 delta 0
+OK  /units/BL-stand/legacy_disc_audit[0]/first_pass/classes/cylinder ours 974 ref 974 delta 0
+OK  /units/BL-stand/legacy_disc_audit[0]/first_pass/classes/tenon_fill ours 0 ref 0 delta 0
+OK  /units/BL-stand/legacy_disc_audit[0]/first_pass/classes/brace ours 980 ref 980 delta 0
+OK  /units/BL-stand/legacy_disc_audit[0]/first_pass/classes/bta ours 0 ref 0 delta 0
+OK  /units/BL-stand/legacy_disc_audit[0]/first_pass/classes/unattributed ours 0 ref 0 delta 0
+OK  /units/BL-stand/legacy_disc_audit[0]/first_pass/classes/mouth ours 0 ref 0 delta 0
+OK  /units/BL-stand/legacy_disc_audit[0]/first_pass/classes/no_match ours 0 ref 0 delta 0
+OK  /units/BL-stand/legacy_disc_audit[0]/first_pass/inside_a14_classes/flange ours 0 ref 0 delta 0
+OK  /units/BL-stand/legacy_disc_audit[0]/first_pass/inside_a14_classes/cylinder ours 243 ref 243 delta 0
+OK  /units/BL-stand/legacy_disc_audit[0]/first_pass/inside_a14_classes/tenon_fill ours 0 ref 0 delta 0
+OK  /units/BL-stand/legacy_disc_audit[0]/first_pass/inside_a14_classes/brace ours 759 ref 759 delta 0
+OK  /units/BL-stand/legacy_disc_audit[0]/first_pass/inside_a14_classes/bta ours 0 ref 0 delta 0
+OK  /units/BL-stand/legacy_disc_audit[0]/first_pass/inside_a14_classes/unattributed ours 0 ref 0 delta 0
+OK  /units/BL-stand/legacy_disc_audit[0]/first_pass/inside_a14_classes/mouth ours 0 ref 0 delta 0
+OK  /units/BL-stand/legacy_disc_audit[0]/half_pitch/n ours 1843 ref 1843 delta 0
+OK  /units/BL-stand/legacy_disc_audit[0]/half_pitch/inside_a14_domain ours 984 ref 984 delta 0
+OK  /units/BL-stand/legacy_disc_audit[0]/half_pitch/bounds[0][0] ours 147.02199999999942 ref 147.02199999999942 delta 0
+OK  /units/BL-stand/legacy_disc_audit[0]/half_pitch/bounds[0][1] ours -11.063999999999863 ref -11.063999999999863 delta 0
+OK  /units/BL-stand/legacy_disc_audit[0]/half_pitch/bounds[1][0] ours 149.28699999999736 ref 149.28699999999736 delta 0
+OK  /units/BL-stand/legacy_disc_audit[0]/half_pitch/bounds[1][1] ours -10.028999999999701 ref -10.028999999999701 delta 0
+OK  /units/BL-stand/legacy_disc_audit[0]/half_pitch/classes/flange ours 0 ref 0 delta 0
+OK  /units/BL-stand/legacy_disc_audit[0]/half_pitch/classes/cylinder ours 874 ref 874 delta 0
+OK  /units/BL-stand/legacy_disc_audit[0]/half_pitch/classes/tenon_fill ours 0 ref 0 delta 0
+OK  /units/BL-stand/legacy_disc_audit[0]/half_pitch/classes/brace ours 969 ref 969 delta 0
+OK  /units/BL-stand/legacy_disc_audit[0]/half_pitch/classes/bta ours 0 ref 0 delta 0
+OK  /units/BL-stand/legacy_disc_audit[0]/half_pitch/classes/unattributed ours 0 ref 0 delta 0
+OK  /units/BL-stand/legacy_disc_audit[0]/half_pitch/classes/mouth ours 0 ref 0 delta 0
+OK  /units/BL-stand/legacy_disc_audit[0]/half_pitch/classes/no_match ours 0 ref 0 delta 0
+OK  /units/BL-stand/legacy_disc_audit[0]/half_pitch/inside_a14_classes/flange ours 0 ref 0 delta 0
+OK  /units/BL-stand/legacy_disc_audit[0]/half_pitch/inside_a14_classes/cylinder ours 233 ref 233 delta 0
+OK  /units/BL-stand/legacy_disc_audit[0]/half_pitch/inside_a14_classes/tenon_fill ours 0 ref 0 delta 0
+OK  /units/BL-stand/legacy_disc_audit[0]/half_pitch/inside_a14_classes/brace ours 751 ref 751 delta 0
+OK  /units/BL-stand/legacy_disc_audit[0]/half_pitch/inside_a14_classes/bta ours 0 ref 0 delta 0
+OK  /units/BL-stand/legacy_disc_audit[0]/half_pitch/inside_a14_classes/unattributed ours 0 ref 0 delta 0
+OK  /units/BL-stand/legacy_disc_audit[0]/half_pitch/inside_a14_classes/mouth ours 0 ref 0 delta 0
+OK  /units/BL-stand/legacy_disc_audit[0]/formerly_unattributed/n ours 75 ref 75 delta 0
+OK  /units/BL-stand/legacy_disc_audit[0]/formerly_unattributed/inside_a14_domain ours 49 ref 49 delta 0
+OK  /units/BL-stand/legacy_disc_audit[0]/formerly_unattributed/bounds[0][0] ours 149.00199999999762 ref 149.00199999999762 delta 0
+OK  /units/BL-stand/legacy_disc_audit[0]/formerly_unattributed/bounds[0][1] ours -10.928999999999842 ref -10.928999999999842 delta 0
+OK  /units/BL-stand/legacy_disc_audit[0]/formerly_unattributed/bounds[1][0] ours 149.22199999999742 ref 149.22199999999742 delta 0
+OK  /units/BL-stand/legacy_disc_audit[0]/formerly_unattributed/bounds[1][1] ours -10.133999999999718 ref -10.133999999999718 delta 0
+OK  /units/BL-stand/legacy_disc_audit[0]/formerly_unattributed/classes/flange ours 0 ref 0 delta 0
+OK  /units/BL-stand/legacy_disc_audit[0]/formerly_unattributed/classes/cylinder ours 64 ref 64 delta 0
+OK  /units/BL-stand/legacy_disc_audit[0]/formerly_unattributed/classes/tenon_fill ours 0 ref 0 delta 0
+OK  /units/BL-stand/legacy_disc_audit[0]/formerly_unattributed/classes/brace ours 11 ref 11 delta 0
+OK  /units/BL-stand/legacy_disc_audit[0]/formerly_unattributed/classes/bta ours 0 ref 0 delta 0
+OK  /units/BL-stand/legacy_disc_audit[0]/formerly_unattributed/classes/unattributed ours 0 ref 0 delta 0
+OK  /units/BL-stand/legacy_disc_audit[0]/formerly_unattributed/classes/mouth ours 0 ref 0 delta 0
+OK  /units/BL-stand/legacy_disc_audit[0]/formerly_unattributed/classes/no_match ours 0 ref 0 delta 0
+OK  /units/BL-stand/legacy_disc_audit[0]/formerly_unattributed/inside_a14_classes/flange ours 0 ref 0 delta 0
+OK  /units/BL-stand/legacy_disc_audit[0]/formerly_unattributed/inside_a14_classes/cylinder ours 38 ref 38 delta 0
+OK  /units/BL-stand/legacy_disc_audit[0]/formerly_unattributed/inside_a14_classes/tenon_fill ours 0 ref 0 delta 0
+OK  /units/BL-stand/legacy_disc_audit[0]/formerly_unattributed/inside_a14_classes/brace ours 11 ref 11 delta 0
+OK  /units/BL-stand/legacy_disc_audit[0]/formerly_unattributed/inside_a14_classes/bta ours 0 ref 0 delta 0
+OK  /units/BL-stand/legacy_disc_audit[0]/formerly_unattributed/inside_a14_classes/unattributed ours 0 ref 0 delta 0
+OK  /units/BL-stand/legacy_disc_audit[0]/formerly_unattributed/inside_a14_classes/mouth ours 0 ref 0 delta 0
+OK  /units/BL-stand/legacy_disc_audit[0]/formerly_unattributed_half_pitch/n ours 74 ref 74 delta 0
+OK  /units/BL-stand/legacy_disc_audit[0]/formerly_unattributed_half_pitch/inside_a14_domain ours 48 ref 48 delta 0
+OK  /units/BL-stand/legacy_disc_audit[0]/formerly_unattributed_half_pitch/bounds[0][0] ours 149.00199999999762 ref 149.00199999999762 delta 0
+OK  /units/BL-stand/legacy_disc_audit[0]/formerly_unattributed_half_pitch/bounds[0][1] ours -10.928999999999842 ref -10.928999999999842 delta 0
+OK  /units/BL-stand/legacy_disc_audit[0]/formerly_unattributed_half_pitch/bounds[1][0] ours 149.22199999999742 ref 149.22199999999742 delta 0
+OK  /units/BL-stand/legacy_disc_audit[0]/formerly_unattributed_half_pitch/bounds[1][1] ours -10.133999999999718 ref -10.133999999999718 delta 0
+OK  /units/BL-stand/legacy_disc_audit[0]/formerly_unattributed_half_pitch/classes/flange ours 0 ref 0 delta 0
+OK  /units/BL-stand/legacy_disc_audit[0]/formerly_unattributed_half_pitch/classes/cylinder ours 63 ref 63 delta 0
+OK  /units/BL-stand/legacy_disc_audit[0]/formerly_unattributed_half_pitch/classes/tenon_fill ours 0 ref 0 delta 0
+OK  /units/BL-stand/legacy_disc_audit[0]/formerly_unattributed_half_pitch/classes/brace ours 11 ref 11 delta 0
+OK  /units/BL-stand/legacy_disc_audit[0]/formerly_unattributed_half_pitch/classes/bta ours 0 ref 0 delta 0
+OK  /units/BL-stand/legacy_disc_audit[0]/formerly_unattributed_half_pitch/classes/unattributed ours 0 ref 0 delta 0
+OK  /units/BL-stand/legacy_disc_audit[0]/formerly_unattributed_half_pitch/classes/mouth ours 0 ref 0 delta 0
+OK  /units/BL-stand/legacy_disc_audit[0]/formerly_unattributed_half_pitch/classes/no_match ours 0 ref 0 delta 0
+OK  /units/BL-stand/legacy_disc_audit[0]/formerly_unattributed_half_pitch/inside_a14_classes/flange ours 0 ref 0 delta 0
+OK  /units/BL-stand/legacy_disc_audit[0]/formerly_unattributed_half_pitch/inside_a14_classes/cylinder ours 37 ref 37 delta 0
+OK  /units/BL-stand/legacy_disc_audit[0]/formerly_unattributed_half_pitch/inside_a14_classes/tenon_fill ours 0 ref 0 delta 0
+OK  /units/BL-stand/legacy_disc_audit[0]/formerly_unattributed_half_pitch/inside_a14_classes/brace ours 11 ref 11 delta 0
+OK  /units/BL-stand/legacy_disc_audit[0]/formerly_unattributed_half_pitch/inside_a14_classes/bta ours 0 ref 0 delta 0
+OK  /units/BL-stand/legacy_disc_audit[0]/formerly_unattributed_half_pitch/inside_a14_classes/unattributed ours 0 ref 0 delta 0
+OK  /units/BL-stand/legacy_disc_audit[0]/formerly_unattributed_half_pitch/inside_a14_classes/mouth ours 0 ref 0 delta 0
+OK  /units/BL-stand/legacy_disc_audit[1]/first_pass/n ours 1912 ref 1912 delta 0
+OK  /units/BL-stand/legacy_disc_audit[1]/first_pass/inside_a14_domain ours 985 ref 985 delta 0
+OK  /units/BL-stand/legacy_disc_audit[1]/first_pass/bounds[0][0] ours 147.01949999999943 ref 147.01949999999943 delta 0
+OK  /units/BL-stand/legacy_disc_audit[1]/first_pass/bounds[0][1] ours -11.071499999999865 ref -11.071499999999865 delta 0
+OK  /units/BL-stand/legacy_disc_audit[1]/first_pass/bounds[1][0] ours 149.28949999999736 ref 149.28949999999736 delta 0
+OK  /units/BL-stand/legacy_disc_audit[1]/first_pass/bounds[1][1] ours -10.026499999999702 ref -10.026499999999702 delta 0
+OK  /units/BL-stand/legacy_disc_audit[1]/first_pass/classes/flange ours 0 ref 0 delta 0
+OK  /units/BL-stand/legacy_disc_audit[1]/first_pass/classes/cylinder ours 898 ref 898 delta 0
+OK  /units/BL-stand/legacy_disc_audit[1]/first_pass/classes/tenon_fill ours 0 ref 0 delta 0
+OK  /units/BL-stand/legacy_disc_audit[1]/first_pass/classes/brace ours 1014 ref 1014 delta 0
+OK  /units/BL-stand/legacy_disc_audit[1]/first_pass/classes/bta ours 0 ref 0 delta 0
+OK  /units/BL-stand/legacy_disc_audit[1]/first_pass/classes/unattributed ours 0 ref 0 delta 0
+OK  /units/BL-stand/legacy_disc_audit[1]/first_pass/classes/mouth ours 0 ref 0 delta 0
+OK  /units/BL-stand/legacy_disc_audit[1]/first_pass/classes/no_match ours 0 ref 0 delta 0
+OK  /units/BL-stand/legacy_disc_audit[1]/first_pass/inside_a14_classes/flange ours 0 ref 0 delta 0
+OK  /units/BL-stand/legacy_disc_audit[1]/first_pass/inside_a14_classes/cylinder ours 226 ref 226 delta 0
+OK  /units/BL-stand/legacy_disc_audit[1]/first_pass/inside_a14_classes/tenon_fill ours 0 ref 0 delta 0
+OK  /units/BL-stand/legacy_disc_audit[1]/first_pass/inside_a14_classes/brace ours 759 ref 759 delta 0
+OK  /units/BL-stand/legacy_disc_audit[1]/first_pass/inside_a14_classes/bta ours 0 ref 0 delta 0
+OK  /units/BL-stand/legacy_disc_audit[1]/first_pass/inside_a14_classes/unattributed ours 0 ref 0 delta 0
+OK  /units/BL-stand/legacy_disc_audit[1]/first_pass/inside_a14_classes/mouth ours 0 ref 0 delta 0
+OK  /units/BL-stand/legacy_disc_audit[1]/half_pitch/n ours 1855 ref 1855 delta 0
+OK  /units/BL-stand/legacy_disc_audit[1]/half_pitch/inside_a14_domain ours 968 ref 968 delta 0
+OK  /units/BL-stand/legacy_disc_audit[1]/half_pitch/bounds[0][0] ours 147.01949999999943 ref 147.01949999999943 delta 0
+OK  /units/BL-stand/legacy_disc_audit[1]/half_pitch/bounds[0][1] ours -11.071499999999865 ref -11.071499999999865 delta 0
+OK  /units/BL-stand/legacy_disc_audit[1]/half_pitch/bounds[1][0] ours 149.28449999999737 ref 149.28449999999737 delta 0
+OK  /units/BL-stand/legacy_disc_audit[1]/half_pitch/bounds[1][1] ours -10.026499999999702 ref -10.026499999999702 delta 0
+OK  /units/BL-stand/legacy_disc_audit[1]/half_pitch/classes/flange ours 0 ref 0 delta 0
+OK  /units/BL-stand/legacy_disc_audit[1]/half_pitch/classes/cylinder ours 853 ref 853 delta 0
+OK  /units/BL-stand/legacy_disc_audit[1]/half_pitch/classes/tenon_fill ours 0 ref 0 delta 0
+OK  /units/BL-stand/legacy_disc_audit[1]/half_pitch/classes/brace ours 1002 ref 1002 delta 0
+OK  /units/BL-stand/legacy_disc_audit[1]/half_pitch/classes/bta ours 0 ref 0 delta 0
+OK  /units/BL-stand/legacy_disc_audit[1]/half_pitch/classes/unattributed ours 0 ref 0 delta 0
+OK  /units/BL-stand/legacy_disc_audit[1]/half_pitch/classes/mouth ours 0 ref 0 delta 0
+OK  /units/BL-stand/legacy_disc_audit[1]/half_pitch/classes/no_match ours 0 ref 0 delta 0
+OK  /units/BL-stand/legacy_disc_audit[1]/half_pitch/inside_a14_classes/flange ours 0 ref 0 delta 0
+OK  /units/BL-stand/legacy_disc_audit[1]/half_pitch/inside_a14_classes/cylinder ours 219 ref 219 delta 0
+OK  /units/BL-stand/legacy_disc_audit[1]/half_pitch/inside_a14_classes/tenon_fill ours 0 ref 0 delta 0
+OK  /units/BL-stand/legacy_disc_audit[1]/half_pitch/inside_a14_classes/brace ours 749 ref 749 delta 0
+OK  /units/BL-stand/legacy_disc_audit[1]/half_pitch/inside_a14_classes/bta ours 0 ref 0 delta 0
+OK  /units/BL-stand/legacy_disc_audit[1]/half_pitch/inside_a14_classes/unattributed ours 0 ref 0 delta 0
+OK  /units/BL-stand/legacy_disc_audit[1]/half_pitch/inside_a14_classes/mouth ours 0 ref 0 delta 0
+OK  /units/BL-stand/legacy_disc_audit[1]/formerly_unattributed/n ours 72 ref 72 delta 0
+OK  /units/BL-stand/legacy_disc_audit[1]/formerly_unattributed/inside_a14_domain ours 43 ref 43 delta 0
+OK  /units/BL-stand/legacy_disc_audit[1]/formerly_unattributed/bounds[0][0] ours 148.99449999999763 ref 148.99449999999763 delta 0
+OK  /units/BL-stand/legacy_disc_audit[1]/formerly_unattributed/bounds[0][1] ours -10.941499999999845 ref -10.941499999999845 delta 0
+OK  /units/BL-stand/legacy_disc_audit[1]/formerly_unattributed/bounds[1][0] ours 149.21449999999743 ref 149.21449999999743 delta 0
+OK  /units/BL-stand/legacy_disc_audit[1]/formerly_unattributed/bounds[1][1] ours -10.131499999999718 ref -10.131499999999718 delta 0
+OK  /units/BL-stand/legacy_disc_audit[1]/formerly_unattributed/classes/flange ours 0 ref 0 delta 0
+OK  /units/BL-stand/legacy_disc_audit[1]/formerly_unattributed/classes/cylinder ours 64 ref 64 delta 0
+OK  /units/BL-stand/legacy_disc_audit[1]/formerly_unattributed/classes/tenon_fill ours 0 ref 0 delta 0
+OK  /units/BL-stand/legacy_disc_audit[1]/formerly_unattributed/classes/brace ours 8 ref 8 delta 0
+OK  /units/BL-stand/legacy_disc_audit[1]/formerly_unattributed/classes/bta ours 0 ref 0 delta 0
+OK  /units/BL-stand/legacy_disc_audit[1]/formerly_unattributed/classes/unattributed ours 0 ref 0 delta 0
+OK  /units/BL-stand/legacy_disc_audit[1]/formerly_unattributed/classes/mouth ours 0 ref 0 delta 0
+OK  /units/BL-stand/legacy_disc_audit[1]/formerly_unattributed/classes/no_match ours 0 ref 0 delta 0
+OK  /units/BL-stand/legacy_disc_audit[1]/formerly_unattributed/inside_a14_classes/flange ours 0 ref 0 delta 0
+OK  /units/BL-stand/legacy_disc_audit[1]/formerly_unattributed/inside_a14_classes/cylinder ours 35 ref 35 delta 0
+OK  /units/BL-stand/legacy_disc_audit[1]/formerly_unattributed/inside_a14_classes/tenon_fill ours 0 ref 0 delta 0
+OK  /units/BL-stand/legacy_disc_audit[1]/formerly_unattributed/inside_a14_classes/brace ours 8 ref 8 delta 0
+OK  /units/BL-stand/legacy_disc_audit[1]/formerly_unattributed/inside_a14_classes/bta ours 0 ref 0 delta 0
+OK  /units/BL-stand/legacy_disc_audit[1]/formerly_unattributed/inside_a14_classes/unattributed ours 0 ref 0 delta 0
+OK  /units/BL-stand/legacy_disc_audit[1]/formerly_unattributed/inside_a14_classes/mouth ours 0 ref 0 delta 0
+OK  /units/BL-stand/legacy_disc_audit[1]/formerly_unattributed_half_pitch/n ours 72 ref 72 delta 0
+OK  /units/BL-stand/legacy_disc_audit[1]/formerly_unattributed_half_pitch/inside_a14_domain ours 43 ref 43 delta 0
+OK  /units/BL-stand/legacy_disc_audit[1]/formerly_unattributed_half_pitch/bounds[0][0] ours 148.99449999999763 ref 148.99449999999763 delta 0
+OK  /units/BL-stand/legacy_disc_audit[1]/formerly_unattributed_half_pitch/bounds[0][1] ours -10.941499999999845 ref -10.941499999999845 delta 0
+OK  /units/BL-stand/legacy_disc_audit[1]/formerly_unattributed_half_pitch/bounds[1][0] ours 149.21449999999743 ref 149.21449999999743 delta 0
+OK  /units/BL-stand/legacy_disc_audit[1]/formerly_unattributed_half_pitch/bounds[1][1] ours -10.131499999999718 ref -10.131499999999718 delta 0
+OK  /units/BL-stand/legacy_disc_audit[1]/formerly_unattributed_half_pitch/classes/flange ours 0 ref 0 delta 0
+OK  /units/BL-stand/legacy_disc_audit[1]/formerly_unattributed_half_pitch/classes/cylinder ours 64 ref 64 delta 0
+OK  /units/BL-stand/legacy_disc_audit[1]/formerly_unattributed_half_pitch/classes/tenon_fill ours 0 ref 0 delta 0
+OK  /units/BL-stand/legacy_disc_audit[1]/formerly_unattributed_half_pitch/classes/brace ours 8 ref 8 delta 0
+OK  /units/BL-stand/legacy_disc_audit[1]/formerly_unattributed_half_pitch/classes/bta ours 0 ref 0 delta 0
+OK  /units/BL-stand/legacy_disc_audit[1]/formerly_unattributed_half_pitch/classes/unattributed ours 0 ref 0 delta 0
+OK  /units/BL-stand/legacy_disc_audit[1]/formerly_unattributed_half_pitch/classes/mouth ours 0 ref 0 delta 0
+OK  /units/BL-stand/legacy_disc_audit[1]/formerly_unattributed_half_pitch/classes/no_match ours 0 ref 0 delta 0
+OK  /units/BL-stand/legacy_disc_audit[1]/formerly_unattributed_half_pitch/inside_a14_classes/flange ours 0 ref 0 delta 0
+OK  /units/BL-stand/legacy_disc_audit[1]/formerly_unattributed_half_pitch/inside_a14_classes/cylinder ours 35 ref 35 delta 0
+OK  /units/BL-stand/legacy_disc_audit[1]/formerly_unattributed_half_pitch/inside_a14_classes/tenon_fill ours 0 ref 0 delta 0
+OK  /units/BL-stand/legacy_disc_audit[1]/formerly_unattributed_half_pitch/inside_a14_classes/brace ours 8 ref 8 delta 0
+OK  /units/BL-stand/legacy_disc_audit[1]/formerly_unattributed_half_pitch/inside_a14_classes/bta ours 0 ref 0 delta 0
+OK  /units/BL-stand/legacy_disc_audit[1]/formerly_unattributed_half_pitch/inside_a14_classes/unattributed ours 0 ref 0 delta 0
+OK  /units/BL-stand/legacy_disc_audit[1]/formerly_unattributed_half_pitch/inside_a14_classes/mouth ours 0 ref 0 delta 0
+OK  /units/BL-stand/verdict ours 'PASS' ref 'PASS'
+OK  /units/BL-stand/drop_controls/xy_center[0] ours 146.99 ref 146.99 delta 0
+OK  /units/BL-stand/drop_controls/xy_center[1] ours -9.83 ref -9.83 delta 0
+OK  /units/BL-stand/drop_controls/patch_mm ours 0.1 ref 0.1 delta 0
+OK  /units/BL-stand/drop_controls/nominal/verdict ours 'PASS' ref 'PASS'
+OK  /units/BL-stand/drop_controls/nominal/blockers/crossing ours 0 ref 0 delta 0
+OK  /units/BL-stand/drop_controls/nominal/blockers/missing ours 0 ref 0 delta 0
+OK  /units/BL-stand/drop_controls/nominal/blockers/stable_over_cap ours 0 ref 0 delta 0
+OK  /units/BL-stand/drop_controls/nominal/blockers/filtered_span_gt_0p02 ours 0 ref 0 delta 0
+OK  /units/BL-stand/drop_controls/nominal/classes/flange/intervals ours 441 ref 441 delta 0
+OK  /units/BL-stand/drop_controls/nominal/classes/flange/columns ours 441 ref 441 delta 0
+OK  /units/BL-stand/drop_controls/nominal/classes/flange/max_host_minus_bottom ours 0.4000722605684084 ref 0.4000722605684084 delta 0
+OK  /units/BL-stand/drop_controls/nominal/classes/cylinder/intervals ours 0 ref 0 delta 0
+OK  /units/BL-stand/drop_controls/nominal/classes/cylinder/columns ours 0 ref 0 delta 0
+OK  /units/BL-stand/drop_controls/nominal/classes/cylinder/max_host_minus_bottom ours None ref None
+OK  /units/BL-stand/drop_controls/nominal/classes/tenon_fill/intervals ours 0 ref 0 delta 0
+OK  /units/BL-stand/drop_controls/nominal/classes/tenon_fill/columns ours 0 ref 0 delta 0
+OK  /units/BL-stand/drop_controls/nominal/classes/tenon_fill/max_host_minus_bottom ours None ref None
+OK  /units/BL-stand/drop_controls/nominal/classes/brace/intervals ours 0 ref 0 delta 0
+OK  /units/BL-stand/drop_controls/nominal/classes/brace/columns ours 0 ref 0 delta 0
+OK  /units/BL-stand/drop_controls/nominal/classes/brace/max_host_minus_bottom ours None ref None
+OK  /units/BL-stand/drop_controls/nominal/classes/bta/intervals ours 0 ref 0 delta 0
+OK  /units/BL-stand/drop_controls/nominal/classes/bta/columns ours 0 ref 0 delta 0
+OK  /units/BL-stand/drop_controls/nominal/classes/bta/max_host_minus_bottom ours None ref None
+OK  /units/BL-stand/drop_controls/nominal/classes/unattributed/intervals ours 0 ref 0 delta 0
+OK  /units/BL-stand/drop_controls/nominal/classes/unattributed/columns ours 0 ref 0 delta 0
+OK  /units/BL-stand/drop_controls/nominal/classes/unattributed/max_host_minus_bottom ours None ref None
+OK  /units/BL-stand/drop_controls/nominal/classes/mouth/intervals ours 0 ref 0 delta 0
+OK  /units/BL-stand/drop_controls/nominal/classes/mouth/columns ours 0 ref 0 delta 0
+OK  /units/BL-stand/drop_controls/nominal/classes/mouth/max_host_minus_bottom ours None ref None
+OK  /units/BL-stand/drop_controls/nominal/paired ours 441 ref 441 delta 0
+OK  /units/BL-stand/drop_controls/nominal/domain_columns ours 441 ref 441 delta 0
+OK  /units/BL-stand/drop_controls/nominal/mouth_exclusions ours 0 ref 0 delta 0
+OK  /units/BL-stand/drop_controls/nominal/empty ours 0 ref 0 delta 0
+OK  /units/BL-stand/drop_controls/nominal/no_flange ours 0 ref 0 delta 0
+OK  /units/BL-stand/drop_controls/nominal/raw_over_cap ours 0 ref 0 delta 0
+OK  /units/BL-stand/drop_controls/nominal/max/xy[0] ours 147.0 ref 147.0 delta 0
+OK  /units/BL-stand/drop_controls/nominal/max/xy[1] ours -9.825 ref -9.825 delta 0
+OK  /units/BL-stand/drop_controls/nominal/max/r3 ours 0.4000722605684084 ref 0.4000722605684084 delta 0
+OK  /units/BL-stand/drop_controls/nominal/max/flange_bottom ours 7.860093079431592 ref 7.860093079431592 delta 0
+OK  /units/BL-stand/drop_controls/nominal/max/host_bottom ours 8.26016534 ref 8.26016534 delta 0
+OK  /units/BL-stand/drop_controls/nominal/stable_max ours None ref None
+OK  /units/BL-stand/drop_controls/nominal/filtered_y_sample_span_mm ours 0.0 ref 0.0 delta 0
+OK  /units/BL-stand/drop_controls/nominal/mutated ours 0 ref 0 delta 0
+OK  /units/BL-stand/drop_controls/nominal/plant_outside_all_grown_solids ours 0 ref 0 delta 0
+OK  /units/BL-stand/drop_controls/nominal/plant_own_stable ours 0 ref 0 delta 0
+OK  /units/BL-stand/drop_controls/0.4/verdict ours 'FAIL' ref 'FAIL'
+OK  /units/BL-stand/drop_controls/0.4/blockers/crossing ours 0 ref 0 delta 0
+OK  /units/BL-stand/drop_controls/0.4/blockers/missing ours 0 ref 0 delta 0
+OK  /units/BL-stand/drop_controls/0.4/blockers/stable_over_cap ours 116 ref 116 delta 0
+OK  /units/BL-stand/drop_controls/0.4/blockers/filtered_span_gt_0p02 ours 12 ref 12 delta 0
+OK  /units/BL-stand/drop_controls/0.4/classes/flange/intervals ours 0 ref 0 delta 0
+OK  /units/BL-stand/drop_controls/0.4/classes/flange/columns ours 0 ref 0 delta 0
+OK  /units/BL-stand/drop_controls/0.4/classes/flange/max_host_minus_bottom ours None ref None
+OK  /units/BL-stand/drop_controls/0.4/classes/cylinder/intervals ours 0 ref 0 delta 0
+OK  /units/BL-stand/drop_controls/0.4/classes/cylinder/columns ours 0 ref 0 delta 0
+OK  /units/BL-stand/drop_controls/0.4/classes/cylinder/max_host_minus_bottom ours None ref None
+OK  /units/BL-stand/drop_controls/0.4/classes/tenon_fill/intervals ours 0 ref 0 delta 0
+OK  /units/BL-stand/drop_controls/0.4/classes/tenon_fill/columns ours 0 ref 0 delta 0
+OK  /units/BL-stand/drop_controls/0.4/classes/tenon_fill/max_host_minus_bottom ours None ref None
+OK  /units/BL-stand/drop_controls/0.4/classes/brace/intervals ours 0 ref 0 delta 0
+OK  /units/BL-stand/drop_controls/0.4/classes/brace/columns ours 0 ref 0 delta 0
+OK  /units/BL-stand/drop_controls/0.4/classes/brace/max_host_minus_bottom ours None ref None
+OK  /units/BL-stand/drop_controls/0.4/classes/bta/intervals ours 0 ref 0 delta 0
+OK  /units/BL-stand/drop_controls/0.4/classes/bta/columns ours 0 ref 0 delta 0
+OK  /units/BL-stand/drop_controls/0.4/classes/bta/max_host_minus_bottom ours None ref None
+OK  /units/BL-stand/drop_controls/0.4/classes/unattributed/intervals ours 441 ref 441 delta 0
+OK  /units/BL-stand/drop_controls/0.4/classes/unattributed/columns ours 441 ref 441 delta 0
+OK  /units/BL-stand/drop_controls/0.4/classes/unattributed/max_host_minus_bottom ours 0.8000722605684087 ref 0.8000722605684087 delta 0
+OK  /units/BL-stand/drop_controls/0.4/classes/mouth/intervals ours 0 ref 0 delta 0
+OK  /units/BL-stand/drop_controls/0.4/classes/mouth/columns ours 0 ref 0 delta 0
+OK  /units/BL-stand/drop_controls/0.4/classes/mouth/max_host_minus_bottom ours None ref None
+OK  /units/BL-stand/drop_controls/0.4/paired ours 441 ref 441 delta 0
+OK  /units/BL-stand/drop_controls/0.4/domain_columns ours 441 ref 441 delta 0
+OK  /units/BL-stand/drop_controls/0.4/mouth_exclusions ours 0 ref 0 delta 0
+OK  /units/BL-stand/drop_controls/0.4/empty ours 0 ref 0 delta 0
+OK  /units/BL-stand/drop_controls/0.4/no_flange ours 0 ref 0 delta 0
+OK  /units/BL-stand/drop_controls/0.4/raw_over_cap ours 422 ref 422 delta 0
+OK  /units/BL-stand/drop_controls/0.4/max/xy[0] ours 147.0 ref 147.0 delta 0
+OK  /units/BL-stand/drop_controls/0.4/max/xy[1] ours -9.825 ref -9.825 delta 0
+OK  /units/BL-stand/drop_controls/0.4/max/r3 ours 0.8000722605684087 ref 0.8000722605684087 delta 0
+OK  /units/BL-stand/drop_controls/0.4/max/flange_bottom ours 7.460093079431592 ref 7.460093079431592 delta 0
+OK  /units/BL-stand/drop_controls/0.4/max/host_bottom ours 8.26016534 ref 8.26016534 delta 0
+OK  /units/BL-stand/drop_controls/0.4/stable_max/xy[0] ours 147.0 ref 147.0 delta 0
+OK  /units/BL-stand/drop_controls/0.4/stable_max/xy[1] ours -9.825 ref -9.825 delta 0
+OK  /units/BL-stand/drop_controls/0.4/stable_max/r3 ours 0.8000722605684087 ref 0.8000722605684087 delta 0
+OK  /units/BL-stand/drop_controls/0.4/stable_max/flange_bottom ours 7.460093079431592 ref 7.460093079431592 delta 0
+OK  /units/BL-stand/drop_controls/0.4/stable_max/host_bottom ours 8.26016534 ref 8.26016534 delta 0
+OK  /units/BL-stand/drop_controls/0.4/filtered_y_sample_span_mm ours 0.1 ref 0.1 delta 0
+OK  /units/BL-stand/drop_controls/0.4/mutated ours 441 ref 441 delta 0
+OK  /units/BL-stand/drop_controls/0.4/plant_outside_all_grown_solids ours 0 ref 0 delta 0
+OK  /units/BL-stand/drop_controls/0.4/plant_own_stable ours 0 ref 0 delta 0
+OK  /units/BL-stand/drop_controls/0.4/required_failure_observed ours True ref True
+OK  /units/BL-stand/drop_controls/0.8/verdict ours 'FAIL' ref 'FAIL'
+OK  /units/BL-stand/drop_controls/0.8/blockers/crossing ours 0 ref 0 delta 0
+OK  /units/BL-stand/drop_controls/0.8/blockers/missing ours 0 ref 0 delta 0
+OK  /units/BL-stand/drop_controls/0.8/blockers/stable_over_cap ours 121 ref 121 delta 0
+OK  /units/BL-stand/drop_controls/0.8/blockers/filtered_span_gt_0p02 ours 10 ref 10 delta 0
+OK  /units/BL-stand/drop_controls/0.8/classes/flange/intervals ours 0 ref 0 delta 0
+OK  /units/BL-stand/drop_controls/0.8/classes/flange/columns ours 0 ref 0 delta 0
+OK  /units/BL-stand/drop_controls/0.8/classes/flange/max_host_minus_bottom ours None ref None
+OK  /units/BL-stand/drop_controls/0.8/classes/cylinder/intervals ours 0 ref 0 delta 0
+OK  /units/BL-stand/drop_controls/0.8/classes/cylinder/columns ours 0 ref 0 delta 0
+OK  /units/BL-stand/drop_controls/0.8/classes/cylinder/max_host_minus_bottom ours None ref None
+OK  /units/BL-stand/drop_controls/0.8/classes/tenon_fill/intervals ours 0 ref 0 delta 0
+OK  /units/BL-stand/drop_controls/0.8/classes/tenon_fill/columns ours 0 ref 0 delta 0
+OK  /units/BL-stand/drop_controls/0.8/classes/tenon_fill/max_host_minus_bottom ours None ref None
+OK  /units/BL-stand/drop_controls/0.8/classes/brace/intervals ours 0 ref 0 delta 0
+OK  /units/BL-stand/drop_controls/0.8/classes/brace/columns ours 0 ref 0 delta 0
+OK  /units/BL-stand/drop_controls/0.8/classes/brace/max_host_minus_bottom ours None ref None
+OK  /units/BL-stand/drop_controls/0.8/classes/bta/intervals ours 0 ref 0 delta 0
+OK  /units/BL-stand/drop_controls/0.8/classes/bta/columns ours 0 ref 0 delta 0
+OK  /units/BL-stand/drop_controls/0.8/classes/bta/max_host_minus_bottom ours None ref None
+OK  /units/BL-stand/drop_controls/0.8/classes/unattributed/intervals ours 441 ref 441 delta 0
+OK  /units/BL-stand/drop_controls/0.8/classes/unattributed/columns ours 441 ref 441 delta 0
+OK  /units/BL-stand/drop_controls/0.8/classes/unattributed/max_host_minus_bottom ours 1.2000722605684082 ref 1.2000722605684082 delta 0
+OK  /units/BL-stand/drop_controls/0.8/classes/mouth/intervals ours 0 ref 0 delta 0
+OK  /units/BL-stand/drop_controls/0.8/classes/mouth/columns ours 0 ref 0 delta 0
+OK  /units/BL-stand/drop_controls/0.8/classes/mouth/max_host_minus_bottom ours None ref None
+OK  /units/BL-stand/drop_controls/0.8/paired ours 441 ref 441 delta 0
+OK  /units/BL-stand/drop_controls/0.8/domain_columns ours 441 ref 441 delta 0
+OK  /units/BL-stand/drop_controls/0.8/mouth_exclusions ours 0 ref 0 delta 0
+OK  /units/BL-stand/drop_controls/0.8/empty ours 0 ref 0 delta 0
+OK  /units/BL-stand/drop_controls/0.8/no_flange ours 0 ref 0 delta 0
+OK  /units/BL-stand/drop_controls/0.8/raw_over_cap ours 441 ref 441 delta 0
+OK  /units/BL-stand/drop_controls/0.8/max/xy[0] ours 147.0 ref 147.0 delta 0
+OK  /units/BL-stand/drop_controls/0.8/max/xy[1] ours -9.825 ref -9.825 delta 0
+OK  /units/BL-stand/drop_controls/0.8/max/r3 ours 1.2000722605684082 ref 1.2000722605684082 delta 0
+OK  /units/BL-stand/drop_controls/0.8/max/flange_bottom ours 7.060093079431592 ref 7.060093079431592 delta 0
+OK  /units/BL-stand/drop_controls/0.8/max/host_bottom ours 8.26016534 ref 8.26016534 delta 0
+OK  /units/BL-stand/drop_controls/0.8/stable_max/xy[0] ours 147.0 ref 147.0 delta 0
+OK  /units/BL-stand/drop_controls/0.8/stable_max/xy[1] ours -9.825 ref -9.825 delta 0
+OK  /units/BL-stand/drop_controls/0.8/stable_max/r3 ours 1.2000722605684082 ref 1.2000722605684082 delta 0
+OK  /units/BL-stand/drop_controls/0.8/stable_max/flange_bottom ours 7.060093079431592 ref 7.060093079431592 delta 0
+OK  /units/BL-stand/drop_controls/0.8/stable_max/host_bottom ours 8.26016534 ref 8.26016534 delta 0
+OK  /units/BL-stand/drop_controls/0.8/filtered_y_sample_span_mm ours 0.1 ref 0.1 delta 0
+OK  /units/BL-stand/drop_controls/0.8/mutated ours 441 ref 441 delta 0
+OK  /units/BL-stand/drop_controls/0.8/plant_outside_all_grown_solids ours 0 ref 0 delta 0
+OK  /units/BL-stand/drop_controls/0.8/plant_own_stable ours 0 ref 0 delta 0
+OK  /units/BL-stand/drop_controls/0.8/required_failure_observed ours True ref True
+OK  /units/BL-stand/planted_control/xy_center[0] ours 146.7 ref 146.7 delta 0
+OK  /units/BL-stand/planted_control/xy_center[1] ours -10.4 ref -10.4 delta 0
+OK  /units/BL-stand/planted_control/patch_mm ours 0.3 ref 0.3 delta 0
+OK  /units/BL-stand/planted_control/domain/verdict ours 'FAIL' ref 'FAIL'
+OK  /units/BL-stand/planted_control/domain/blockers/crossing ours 0 ref 0 delta 0
+OK  /units/BL-stand/planted_control/domain/blockers/missing ours 0 ref 0 delta 0
+OK  /units/BL-stand/planted_control/domain/blockers/stable_over_cap ours 23 ref 23 delta 0
+OK  /units/BL-stand/planted_control/domain/blockers/filtered_span_gt_0p02 ours 29 ref 29 delta 0
+OK  /units/BL-stand/planted_control/domain/classes/flange/intervals ours 0 ref 0 delta 0
+OK  /units/BL-stand/planted_control/domain/classes/flange/columns ours 0 ref 0 delta 0
+OK  /units/BL-stand/planted_control/domain/classes/flange/max_host_minus_bottom ours None ref None
+OK  /units/BL-stand/planted_control/domain/classes/cylinder/intervals ours 0 ref 0 delta 0
+OK  /units/BL-stand/planted_control/domain/classes/cylinder/columns ours 0 ref 0 delta 0
+OK  /units/BL-stand/planted_control/domain/classes/cylinder/max_host_minus_bottom ours None ref None
+OK  /units/BL-stand/planted_control/domain/classes/tenon_fill/intervals ours 0 ref 0 delta 0
+OK  /units/BL-stand/planted_control/domain/classes/tenon_fill/columns ours 0 ref 0 delta 0
+OK  /units/BL-stand/planted_control/domain/classes/tenon_fill/max_host_minus_bottom ours None ref None
+OK  /units/BL-stand/planted_control/domain/classes/brace/intervals ours 0 ref 0 delta 0
+OK  /units/BL-stand/planted_control/domain/classes/brace/columns ours 0 ref 0 delta 0
+OK  /units/BL-stand/planted_control/domain/classes/brace/max_host_minus_bottom ours None ref None
+OK  /units/BL-stand/planted_control/domain/classes/bta/intervals ours 0 ref 0 delta 0
+OK  /units/BL-stand/planted_control/domain/classes/bta/columns ours 0 ref 0 delta 0
+OK  /units/BL-stand/planted_control/domain/classes/bta/max_host_minus_bottom ours None ref None
+OK  /units/BL-stand/planted_control/domain/classes/unattributed/intervals ours 545 ref 545 delta 0
+OK  /units/BL-stand/planted_control/domain/classes/unattributed/columns ours 545 ref 545 delta 0
+OK  /units/BL-stand/planted_control/domain/classes/unattributed/max_host_minus_bottom ours 0.7000000000000002 ref 0.7000000000000002 delta 0
+OK  /units/BL-stand/planted_control/domain/classes/mouth/intervals ours 0 ref 0 delta 0
+OK  /units/BL-stand/planted_control/domain/classes/mouth/columns ours 0 ref 0 delta 0
+OK  /units/BL-stand/planted_control/domain/classes/mouth/max_host_minus_bottom ours None ref None
+OK  /units/BL-stand/planted_control/domain/paired ours 545 ref 545 delta 0
+OK  /units/BL-stand/planted_control/domain/domain_columns ours 545 ref 545 delta 0
+OK  /units/BL-stand/planted_control/domain/mouth_exclusions ours 0 ref 0 delta 0
+OK  /units/BL-stand/planted_control/domain/empty ours 0 ref 0 delta 0
+OK  /units/BL-stand/planted_control/domain/no_flange ours 0 ref 0 delta 0
+OK  /units/BL-stand/planted_control/domain/raw_over_cap ours 545 ref 545 delta 0
+OK  /units/BL-stand/planted_control/domain/max/xy[0] ours 146.71499999999997 ref 146.71499999999997 delta 0
+OK  /units/BL-stand/planted_control/domain/max/xy[1] ours -10.3 ref -10.3 delta 0
+OK  /units/BL-stand/planted_control/domain/max/r3 ours 0.7000000000000002 ref 0.7000000000000002 delta 0
+OK  /units/BL-stand/planted_control/domain/max/flange_bottom ours 7.680165339999999 ref 7.680165339999999 delta 0
+OK  /units/BL-stand/planted_control/domain/max/host_bottom ours 8.38016534 ref 8.38016534 delta 0
+OK  /units/BL-stand/planted_control/domain/stable_max/xy[0] ours 146.71499999999997 ref 146.71499999999997 delta 0
+OK  /units/BL-stand/planted_control/domain/stable_max/xy[1] ours -10.275 ref -10.275 delta 0
+OK  /units/BL-stand/planted_control/domain/stable_max/r3 ours 0.7000000000000002 ref 0.7000000000000002 delta 0
+OK  /units/BL-stand/planted_control/domain/stable_max/flange_bottom ours 7.680165339999999 ref 7.680165339999999 delta 0
+OK  /units/BL-stand/planted_control/domain/stable_max/host_bottom ours 8.38016534 ref 8.38016534 delta 0
+OK  /units/BL-stand/planted_control/domain/filtered_y_sample_span_mm ours 0.05 ref 0.05 delta 0
+OK  /units/BL-stand/planted_control/domain/mutated ours 545 ref 545 delta 0
+OK  /units/BL-stand/planted_control/domain/plant_outside_all_grown_solids ours 545 ref 545 delta 0
+OK  /units/BL-stand/planted_control/domain/plant_own_stable ours 23 ref 23 delta 0
+OK  /units/BL-stand/planted_control/domain/required_failure_observed ours True ref True
+OK  /units/BL-stand/planted_control/local_outside_domain_diagnostic/verdict ours 'FAIL' ref 'FAIL'
+OK  /units/BL-stand/planted_control/local_outside_domain_diagnostic/blockers/crossing ours 0 ref 0 delta 0
+OK  /units/BL-stand/planted_control/local_outside_domain_diagnostic/blockers/missing ours 0 ref 0 delta 0
+OK  /units/BL-stand/planted_control/local_outside_domain_diagnostic/blockers/stable_over_cap ours 2601 ref 2601 delta 0
+OK  /units/BL-stand/planted_control/local_outside_domain_diagnostic/blockers/filtered_span_gt_0p02 ours 10 ref 10 delta 0
+OK  /units/BL-stand/planted_control/local_outside_domain_diagnostic/classes/flange/intervals ours 0 ref 0 delta 0
+OK  /units/BL-stand/planted_control/local_outside_domain_diagnostic/classes/flange/columns ours 0 ref 0 delta 0
+OK  /units/BL-stand/planted_control/local_outside_domain_diagnostic/classes/flange/max_host_minus_bottom ours None ref None
+OK  /units/BL-stand/planted_control/local_outside_domain_diagnostic/classes/cylinder/intervals ours 0 ref 0 delta 0
+OK  /units/BL-stand/planted_control/local_outside_domain_diagnostic/classes/cylinder/columns ours 0 ref 0 delta 0
+OK  /units/BL-stand/planted_control/local_outside_domain_diagnostic/classes/cylinder/max_host_minus_bottom ours None ref None
+OK  /units/BL-stand/planted_control/local_outside_domain_diagnostic/classes/tenon_fill/intervals ours 0 ref 0 delta 0
+OK  /units/BL-stand/planted_control/local_outside_domain_diagnostic/classes/tenon_fill/columns ours 0 ref 0 delta 0
+OK  /units/BL-stand/planted_control/local_outside_domain_diagnostic/classes/tenon_fill/max_host_minus_bottom ours None ref None
+OK  /units/BL-stand/planted_control/local_outside_domain_diagnostic/classes/brace/intervals ours 0 ref 0 delta 0
+OK  /units/BL-stand/planted_control/local_outside_domain_diagnostic/classes/brace/columns ours 0 ref 0 delta 0
+OK  /units/BL-stand/planted_control/local_outside_domain_diagnostic/classes/brace/max_host_minus_bottom ours None ref None
+OK  /units/BL-stand/planted_control/local_outside_domain_diagnostic/classes/bta/intervals ours 0 ref 0 delta 0
+OK  /units/BL-stand/planted_control/local_outside_domain_diagnostic/classes/bta/columns ours 0 ref 0 delta 0
+OK  /units/BL-stand/planted_control/local_outside_domain_diagnostic/classes/bta/max_host_minus_bottom ours None ref None
+OK  /units/BL-stand/planted_control/local_outside_domain_diagnostic/classes/unattributed/intervals ours 3721 ref 3721 delta 0
+OK  /units/BL-stand/planted_control/local_outside_domain_diagnostic/classes/unattributed/columns ours 3721 ref 3721 delta 0
+OK  /units/BL-stand/planted_control/local_outside_domain_diagnostic/classes/unattributed/max_host_minus_bottom ours 0.7000000000000002 ref 0.7000000000000002 delta 0
+OK  /units/BL-stand/planted_control/local_outside_domain_diagnostic/classes/mouth/intervals ours 0 ref 0 delta 0
+OK  /units/BL-stand/planted_control/local_outside_domain_diagnostic/classes/mouth/columns ours 0 ref 0 delta 0
+OK  /units/BL-stand/planted_control/local_outside_domain_diagnostic/classes/mouth/max_host_minus_bottom ours None ref None
+OK  /units/BL-stand/planted_control/local_outside_domain_diagnostic/paired ours 3721 ref 3721 delta 0
+OK  /units/BL-stand/planted_control/local_outside_domain_diagnostic/domain_columns ours 545 ref 545 delta 0
+OK  /units/BL-stand/planted_control/local_outside_domain_diagnostic/mouth_exclusions ours 0 ref 0 delta 0
+OK  /units/BL-stand/planted_control/local_outside_domain_diagnostic/empty ours 0 ref 0 delta 0
+OK  /units/BL-stand/planted_control/local_outside_domain_diagnostic/no_flange ours 0 ref 0 delta 0
+OK  /units/BL-stand/planted_control/local_outside_domain_diagnostic/raw_over_cap ours 3721 ref 3721 delta 0
+OK  /units/BL-stand/planted_control/local_outside_domain_diagnostic/max/xy[0] ours 146.54999999999998 ref 146.54999999999998 delta 0
+OK  /units/BL-stand/planted_control/local_outside_domain_diagnostic/max/xy[1] ours -10.55 ref -10.55 delta 0
+OK  /units/BL-stand/planted_control/local_outside_domain_diagnostic/max/r3 ours 0.7000000000000002 ref 0.7000000000000002 delta 0
+OK  /units/BL-stand/planted_control/local_outside_domain_diagnostic/max/flange_bottom ours 7.800165339999999 ref 7.800165339999999 delta 0
+OK  /units/BL-stand/planted_control/local_outside_domain_diagnostic/max/host_bottom ours 8.500165339999999 ref 8.500165339999999 delta 0
+OK  /units/BL-stand/planted_control/local_outside_domain_diagnostic/stable_max/xy[0] ours 146.575 ref 146.575 delta 0
+OK  /units/BL-stand/planted_control/local_outside_domain_diagnostic/stable_max/xy[1] ours -10.525 ref -10.525 delta 0
+OK  /units/BL-stand/planted_control/local_outside_domain_diagnostic/stable_max/r3 ours 0.7000000000000002 ref 0.7000000000000002 delta 0
+OK  /units/BL-stand/planted_control/local_outside_domain_diagnostic/stable_max/flange_bottom ours 7.800165339999999 ref 7.800165339999999 delta 0
+OK  /units/BL-stand/planted_control/local_outside_domain_diagnostic/stable_max/host_bottom ours 8.500165339999999 ref 8.500165339999999 delta 0
+OK  /units/BL-stand/planted_control/local_outside_domain_diagnostic/filtered_y_sample_span_mm ours 0.3 ref 0.3 delta 0
+OK  /units/BL-stand/planted_control/local_outside_domain_diagnostic/mutated ours 3721 ref 3721 delta 0
+OK  /units/BL-stand/planted_control/local_outside_domain_diagnostic/plant_outside_all_grown_solids ours 3721 ref 3721 delta 0
+OK  /units/BL-stand/planted_control/local_outside_domain_diagnostic/plant_own_stable ours 2601 ref 2601 delta 0
+OK  /units/BL-stand/planted_control/local_outside_domain_diagnostic/required_failure_observed ours True ref True
+OK  /units/BL-stand/historical_control/xy_center[0] ours 149.03 ref 149.03 delta 0
+OK  /units/BL-stand/historical_control/xy_center[1] ours -10.39 ref -10.39 delta 0
+OK  /units/BL-stand/historical_control/center_in_production_domain ours False ref False
+OK  /units/BL-stand/historical_control/domain/verdict ours 'PASS' ref 'PASS'
+OK  /units/BL-stand/historical_control/domain/blockers/crossing ours 0 ref 0 delta 0
+OK  /units/BL-stand/historical_control/domain/blockers/missing ours 0 ref 0 delta 0
+OK  /units/BL-stand/historical_control/domain/blockers/stable_over_cap ours 0 ref 0 delta 0
+OK  /units/BL-stand/historical_control/domain/blockers/filtered_span_gt_0p02 ours 0 ref 0 delta 0
+OK  /units/BL-stand/historical_control/domain/classes/flange/intervals ours 0 ref 0 delta 0
+OK  /units/BL-stand/historical_control/domain/classes/flange/columns ours 0 ref 0 delta 0
+OK  /units/BL-stand/historical_control/domain/classes/flange/max_host_minus_bottom ours None ref None
+OK  /units/BL-stand/historical_control/domain/classes/cylinder/intervals ours 165 ref 165 delta 0
+OK  /units/BL-stand/historical_control/domain/classes/cylinder/columns ours 69 ref 69 delta 0
+OK  /units/BL-stand/historical_control/domain/classes/cylinder/max_host_minus_bottom ours 1.9769724121491068 ref 1.9769724121491068 delta 0
+OK  /units/BL-stand/historical_control/domain/classes/tenon_fill/intervals ours 0 ref 0 delta 0
+OK  /units/BL-stand/historical_control/domain/classes/tenon_fill/columns ours 0 ref 0 delta 0
+OK  /units/BL-stand/historical_control/domain/classes/tenon_fill/max_host_minus_bottom ours None ref None
+OK  /units/BL-stand/historical_control/domain/classes/brace/intervals ours 59 ref 59 delta 0
+OK  /units/BL-stand/historical_control/domain/classes/brace/columns ours 47 ref 47 delta 0
+OK  /units/BL-stand/historical_control/domain/classes/brace/max_host_minus_bottom ours 0.5259188002019579 ref 0.5259188002019579 delta 0
+OK  /units/BL-stand/historical_control/domain/classes/bta/intervals ours 0 ref 0 delta 0
+OK  /units/BL-stand/historical_control/domain/classes/bta/columns ours 0 ref 0 delta 0
+OK  /units/BL-stand/historical_control/domain/classes/bta/max_host_minus_bottom ours None ref None
+OK  /units/BL-stand/historical_control/domain/classes/unattributed/intervals ours 0 ref 0 delta 0
+OK  /units/BL-stand/historical_control/domain/classes/unattributed/columns ours 0 ref 0 delta 0
+OK  /units/BL-stand/historical_control/domain/classes/unattributed/max_host_minus_bottom ours None ref None
+OK  /units/BL-stand/historical_control/domain/classes/mouth/intervals ours 0 ref 0 delta 0
+OK  /units/BL-stand/historical_control/domain/classes/mouth/columns ours 0 ref 0 delta 0
+OK  /units/BL-stand/historical_control/domain/classes/mouth/max_host_minus_bottom ours None ref None
+OK  /units/BL-stand/historical_control/domain/paired ours 0 ref 0 delta 0
+OK  /units/BL-stand/historical_control/domain/domain_columns ours 114 ref 114 delta 0
+OK  /units/BL-stand/historical_control/domain/mouth_exclusions ours 0 ref 0 delta 0
+OK  /units/BL-stand/historical_control/domain/empty ours 0 ref 0 delta 0
+OK  /units/BL-stand/historical_control/domain/no_flange ours 114 ref 114 delta 0
+OK  /units/BL-stand/historical_control/domain/raw_over_cap ours 0 ref 0 delta 0
+OK  /units/BL-stand/historical_control/domain/max ours None ref None
+OK  /units/BL-stand/historical_control/domain/stable_max ours None ref None
+OK  /units/BL-stand/historical_control/domain/filtered_y_sample_span_mm ours 0.0 ref 0.0 delta 0
+OK  /units/BL-stand/historical_control/domain/mutated ours 0 ref 0 delta 0
+OK  /units/BL-stand/historical_control/domain/plant_outside_all_grown_solids ours 0 ref 0 delta 0
+OK  /units/BL-stand/historical_control/domain/plant_own_stable ours 0 ref 0 delta 0
+OK  /units/BL-stand/historical_control/domain/center_measurement ours None ref None
+OK  /units/BL-stand/historical_control/domain/required_failure_observed ours False ref False
+OK  /units/BL-stand/historical_control/local_outside_domain_diagnostic/verdict ours 'PASS' ref 'PASS'
+OK  /units/BL-stand/historical_control/local_outside_domain_diagnostic/blockers/crossing ours 0 ref 0 delta 0
+OK  /units/BL-stand/historical_control/local_outside_domain_diagnostic/blockers/missing ours 0 ref 0 delta 0
+OK  /units/BL-stand/historical_control/local_outside_domain_diagnostic/blockers/stable_over_cap ours 0 ref 0 delta 0
+OK  /units/BL-stand/historical_control/local_outside_domain_diagnostic/blockers/filtered_span_gt_0p02 ours 0 ref 0 delta 0
+OK  /units/BL-stand/historical_control/local_outside_domain_diagnostic/classes/flange/intervals ours 0 ref 0 delta 0
+OK  /units/BL-stand/historical_control/local_outside_domain_diagnostic/classes/flange/columns ours 0 ref 0 delta 0
+OK  /units/BL-stand/historical_control/local_outside_domain_diagnostic/classes/flange/max_host_minus_bottom ours None ref None
+OK  /units/BL-stand/historical_control/local_outside_domain_diagnostic/classes/cylinder/intervals ours 2463 ref 2463 delta 0
+OK  /units/BL-stand/historical_control/local_outside_domain_diagnostic/classes/cylinder/columns ours 1123 ref 1123 delta 0
+OK  /units/BL-stand/historical_control/local_outside_domain_diagnostic/classes/cylinder/max_host_minus_bottom ours 1.9769724121491068 ref 1.9769724121491068 delta 0
+OK  /units/BL-stand/historical_control/local_outside_domain_diagnostic/classes/tenon_fill/intervals ours 0 ref 0 delta 0
+OK  /units/BL-stand/historical_control/local_outside_domain_diagnostic/classes/tenon_fill/columns ours 0 ref 0 delta 0
+OK  /units/BL-stand/historical_control/local_outside_domain_diagnostic/classes/tenon_fill/max_host_minus_bottom ours None ref None
+OK  /units/BL-stand/historical_control/local_outside_domain_diagnostic/classes/brace/intervals ours 806 ref 806 delta 0
+OK  /units/BL-stand/historical_control/local_outside_domain_diagnostic/classes/brace/columns ours 733 ref 733 delta 0
+OK  /units/BL-stand/historical_control/local_outside_domain_diagnostic/classes/brace/max_host_minus_bottom ours 1.3717361513385162 ref 1.3717361513385162 delta 0
+OK  /units/BL-stand/historical_control/local_outside_domain_diagnostic/classes/bta/intervals ours 0 ref 0 delta 0
+OK  /units/BL-stand/historical_control/local_outside_domain_diagnostic/classes/bta/columns ours 0 ref 0 delta 0
+OK  /units/BL-stand/historical_control/local_outside_domain_diagnostic/classes/bta/max_host_minus_bottom ours None ref None
+OK  /units/BL-stand/historical_control/local_outside_domain_diagnostic/classes/unattributed/intervals ours 0 ref 0 delta 0
+OK  /units/BL-stand/historical_control/local_outside_domain_diagnostic/classes/unattributed/columns ours 0 ref 0 delta 0
+OK  /units/BL-stand/historical_control/local_outside_domain_diagnostic/classes/unattributed/max_host_minus_bottom ours None ref None
+OK  /units/BL-stand/historical_control/local_outside_domain_diagnostic/classes/mouth/intervals ours 0 ref 0 delta 0
+OK  /units/BL-stand/historical_control/local_outside_domain_diagnostic/classes/mouth/columns ours 0 ref 0 delta 0
+OK  /units/BL-stand/historical_control/local_outside_domain_diagnostic/classes/mouth/max_host_minus_bottom ours None ref None
+OK  /units/BL-stand/historical_control/local_outside_domain_diagnostic/paired ours 0 ref 0 delta 0
+OK  /units/BL-stand/historical_control/local_outside_domain_diagnostic/domain_columns ours 114 ref 114 delta 0
+OK  /units/BL-stand/historical_control/local_outside_domain_diagnostic/mouth_exclusions ours 0 ref 0 delta 0
+OK  /units/BL-stand/historical_control/local_outside_domain_diagnostic/empty ours 0 ref 0 delta 0
+OK  /units/BL-stand/historical_control/local_outside_domain_diagnostic/no_flange ours 1681 ref 1681 delta 0
+OK  /units/BL-stand/historical_control/local_outside_domain_diagnostic/raw_over_cap ours 0 ref 0 delta 0
+OK  /units/BL-stand/historical_control/local_outside_domain_diagnostic/max ours None ref None
+OK  /units/BL-stand/historical_control/local_outside_domain_diagnostic/stable_max ours None ref None
+OK  /units/BL-stand/historical_control/local_outside_domain_diagnostic/filtered_y_sample_span_mm ours 0.0 ref 0.0 delta 0
+OK  /units/BL-stand/historical_control/local_outside_domain_diagnostic/mutated ours 0 ref 0 delta 0
+OK  /units/BL-stand/historical_control/local_outside_domain_diagnostic/plant_outside_all_grown_solids ours 0 ref 0 delta 0
+OK  /units/BL-stand/historical_control/local_outside_domain_diagnostic/plant_own_stable ours 0 ref 0 delta 0
+OK  /units/BL-stand/historical_control/local_outside_domain_diagnostic/center_measurement ours None ref None
+OK  /units/BL-stand/historical_control/local_outside_domain_diagnostic/required_failure_observed ours False ref False
+OK  /units/BL-stand/historical_control/whole_frozen_domain_supplement[0]/verdict ours 'FAIL' ref 'FAIL'
+OK  /units/BL-stand/historical_control/whole_frozen_domain_supplement[0]/blockers/crossing ours 1786 ref 1786 delta 0
+OK  /units/BL-stand/historical_control/whole_frozen_domain_supplement[0]/blockers/missing ours 0 ref 0 delta 0
+OK  /units/BL-stand/historical_control/whole_frozen_domain_supplement[0]/blockers/stable_over_cap ours 688 ref 688 delta 0
+OK  /units/BL-stand/historical_control/whole_frozen_domain_supplement[0]/blockers/filtered_span_gt_0p02 ours 186 ref 186 delta 0
+OK  /units/BL-stand/historical_control/whole_frozen_domain_supplement[0]/classes/flange/intervals ours 25072 ref 25072 delta 0
+OK  /units/BL-stand/historical_control/whole_frozen_domain_supplement[0]/classes/flange/columns ours 23871 ref 23871 delta 0
+OK  /units/BL-stand/historical_control/whole_frozen_domain_supplement[0]/classes/flange/max_host_minus_bottom ours 0.8613908503702667 ref 0.8613908503702667 delta 0
+OK  /units/BL-stand/historical_control/whole_frozen_domain_supplement[0]/classes/cylinder/intervals ours 60905 ref 60905 delta 0
+OK  /units/BL-stand/historical_control/whole_frozen_domain_supplement[0]/classes/cylinder/columns ours 50000 ref 50000 delta 0
+OK  /units/BL-stand/historical_control/whole_frozen_domain_supplement[0]/classes/cylinder/max_host_minus_bottom ours 2.096972412149108 ref 2.096972412149108 delta 0
+OK  /units/BL-stand/historical_control/whole_frozen_domain_supplement[0]/classes/tenon_fill/intervals ours 21678 ref 21678 delta 0
+OK  /units/BL-stand/historical_control/whole_frozen_domain_supplement[0]/classes/tenon_fill/columns ours 10768 ref 10768 delta 0
+OK  /units/BL-stand/historical_control/whole_frozen_domain_supplement[0]/classes/tenon_fill/max_host_minus_bottom ours None ref None
+OK  /units/BL-stand/historical_control/whole_frozen_domain_supplement[0]/classes/brace/intervals ours 593 ref 593 delta 0
+OK  /units/BL-stand/historical_control/whole_frozen_domain_supplement[0]/classes/brace/columns ours 474 ref 474 delta 0
+OK  /units/BL-stand/historical_control/whole_frozen_domain_supplement[0]/classes/brace/max_host_minus_bottom ours 1.0209056340780984 ref 1.0209056340780984 delta 0
+OK  /units/BL-stand/historical_control/whole_frozen_domain_supplement[0]/classes/bta/intervals ours 0 ref 0 delta 0
+OK  /units/BL-stand/historical_control/whole_frozen_domain_supplement[0]/classes/bta/columns ours 0 ref 0 delta 0
+OK  /units/BL-stand/historical_control/whole_frozen_domain_supplement[0]/classes/bta/max_host_minus_bottom ours None ref None
+OK  /units/BL-stand/historical_control/whole_frozen_domain_supplement[0]/classes/unattributed/intervals ours 4208 ref 4208 delta 0
+OK  /units/BL-stand/historical_control/whole_frozen_domain_supplement[0]/classes/unattributed/columns ours 3112 ref 3112 delta 0
+OK  /units/BL-stand/historical_control/whole_frozen_domain_supplement[0]/classes/unattributed/max_host_minus_bottom ours 1.8569724121491076 ref 1.8569724121491076 delta 0
+OK  /units/BL-stand/historical_control/whole_frozen_domain_supplement[0]/classes/mouth/intervals ours 10023 ref 10023 delta 0
+OK  /units/BL-stand/historical_control/whole_frozen_domain_supplement[0]/classes/mouth/columns ours 9715 ref 9715 delta 0
+OK  /units/BL-stand/historical_control/whole_frozen_domain_supplement[0]/classes/mouth/max_host_minus_bottom ours None ref None
+OK  /units/BL-stand/historical_control/whole_frozen_domain_supplement[0]/paired ours 17264 ref 17264 delta 0
+OK  /units/BL-stand/historical_control/whole_frozen_domain_supplement[0]/domain_columns ours 130450 ref 130450 delta 0
+OK  /units/BL-stand/historical_control/whole_frozen_domain_supplement[0]/mouth_exclusions ours 9715 ref 9715 delta 0
+OK  /units/BL-stand/historical_control/whole_frozen_domain_supplement[0]/empty ours 48266 ref 48266 delta 0
+OK  /units/BL-stand/historical_control/whole_frozen_domain_supplement[0]/no_flange ours 103471 ref 103471 delta 0
+OK  /units/BL-stand/historical_control/whole_frozen_domain_supplement[0]/raw_over_cap ours 1817 ref 1817 delta 0
+OK  /units/BL-stand/historical_control/whole_frozen_domain_supplement[0]/max/xy[0] ours 146.69199999999972 ref 146.69199999999972 delta 0
+OK  /units/BL-stand/historical_control/whole_frozen_domain_supplement[0]/max/xy[1] ours -10.299 ref -10.299 delta 0
+OK  /units/BL-stand/historical_control/whole_frozen_domain_supplement[0]/max/r3 ours 1.8569724121491076 ref 1.8569724121491076 delta 0
+OK  /units/BL-stand/historical_control/whole_frozen_domain_supplement[0]/max/flange_bottom ours 6.523192927850892 ref 6.523192927850892 delta 0
+OK  /units/BL-stand/historical_control/whole_frozen_domain_supplement[0]/max/host_bottom ours 8.38016534 ref 8.38016534 delta 0
+OK  /units/BL-stand/historical_control/whole_frozen_domain_supplement[0]/stable_max/xy[0] ours 146.69199999999972 ref 146.69199999999972 delta 0
+OK  /units/BL-stand/historical_control/whole_frozen_domain_supplement[0]/stable_max/xy[1] ours -10.273999999999996 ref -10.273999999999996 delta 0
+OK  /units/BL-stand/historical_control/whole_frozen_domain_supplement[0]/stable_max/r3 ours 1.8569724121491076 ref 1.8569724121491076 delta 0
+OK  /units/BL-stand/historical_control/whole_frozen_domain_supplement[0]/stable_max/flange_bottom ours 6.523192927850892 ref 6.523192927850892 delta 0
+OK  /units/BL-stand/historical_control/whole_frozen_domain_supplement[0]/stable_max/host_bottom ours 8.38016534 ref 8.38016534 delta 0
+OK  /units/BL-stand/historical_control/whole_frozen_domain_supplement[0]/filtered_y_sample_span_mm ours 0.11 ref 0.11 delta 0
+OK  /units/BL-stand/historical_control/whole_frozen_domain_supplement[0]/mutated ours 0 ref 0 delta 0
+OK  /units/BL-stand/historical_control/whole_frozen_domain_supplement[0]/plant_outside_all_grown_solids ours 0 ref 0 delta 0
+OK  /units/BL-stand/historical_control/whole_frozen_domain_supplement[0]/plant_own_stable ours 0 ref 0 delta 0
+OK  /units/BL-stand/historical_control/whole_frozen_domain_supplement[1]/verdict ours 'FAIL' ref 'FAIL'
+OK  /units/BL-stand/historical_control/whole_frozen_domain_supplement[1]/blockers/crossing ours 1753 ref 1753 delta 0
+OK  /units/BL-stand/historical_control/whole_frozen_domain_supplement[1]/blockers/missing ours 0 ref 0 delta 0
+OK  /units/BL-stand/historical_control/whole_frozen_domain_supplement[1]/blockers/stable_over_cap ours 667 ref 667 delta 0
+OK  /units/BL-stand/historical_control/whole_frozen_domain_supplement[1]/blockers/filtered_span_gt_0p02 ours 186 ref 186 delta 0
+OK  /units/BL-stand/historical_control/whole_frozen_domain_supplement[1]/classes/flange/intervals ours 25094 ref 25094 delta 0
+OK  /units/BL-stand/historical_control/whole_frozen_domain_supplement[1]/classes/flange/columns ours 23894 ref 23894 delta 0
+OK  /units/BL-stand/historical_control/whole_frozen_domain_supplement[1]/classes/flange/max_host_minus_bottom ours 0.5498111060884572 ref 0.5498111060884572 delta 0
+OK  /units/BL-stand/historical_control/whole_frozen_domain_supplement[1]/classes/cylinder/intervals ours 60709 ref 60709 delta 0
+OK  /units/BL-stand/historical_control/whole_frozen_domain_supplement[1]/classes/cylinder/columns ours 49797 ref 49797 delta 0
+OK  /units/BL-stand/historical_control/whole_frozen_domain_supplement[1]/classes/cylinder/max_host_minus_bottom ours 2.096972412149108 ref 2.096972412149108 delta 0
+OK  /units/BL-stand/historical_control/whole_frozen_domain_supplement[1]/classes/tenon_fill/intervals ours 21456 ref 21456 delta 0
+OK  /units/BL-stand/historical_control/whole_frozen_domain_supplement[1]/classes/tenon_fill/columns ours 10554 ref 10554 delta 0
+OK  /units/BL-stand/historical_control/whole_frozen_domain_supplement[1]/classes/tenon_fill/max_host_minus_bottom ours None ref None
+OK  /units/BL-stand/historical_control/whole_frozen_domain_supplement[1]/classes/brace/intervals ours 587 ref 587 delta 0
+OK  /units/BL-stand/historical_control/whole_frozen_domain_supplement[1]/classes/brace/columns ours 462 ref 462 delta 0
+OK  /units/BL-stand/historical_control/whole_frozen_domain_supplement[1]/classes/brace/max_host_minus_bottom ours 1.0213464515298938 ref 1.0213464515298938 delta 0
+OK  /units/BL-stand/historical_control/whole_frozen_domain_supplement[1]/classes/bta/intervals ours 0 ref 0 delta 0
+OK  /units/BL-stand/historical_control/whole_frozen_domain_supplement[1]/classes/bta/columns ours 0 ref 0 delta 0
+OK  /units/BL-stand/historical_control/whole_frozen_domain_supplement[1]/classes/bta/max_host_minus_bottom ours None ref None
+OK  /units/BL-stand/historical_control/whole_frozen_domain_supplement[1]/classes/unattributed/intervals ours 4151 ref 4151 delta 0
+OK  /units/BL-stand/historical_control/whole_frozen_domain_supplement[1]/classes/unattributed/columns ours 3069 ref 3069 delta 0
+OK  /units/BL-stand/historical_control/whole_frozen_domain_supplement[1]/classes/unattributed/max_host_minus_bottom ours 1.8569724121491076 ref 1.8569724121491076 delta 0
+OK  /units/BL-stand/historical_control/whole_frozen_domain_supplement[1]/classes/mouth/intervals ours 10171 ref 10171 delta 0
+OK  /units/BL-stand/historical_control/whole_frozen_domain_supplement[1]/classes/mouth/columns ours 9854 ref 9854 delta 0
+OK  /units/BL-stand/historical_control/whole_frozen_domain_supplement[1]/classes/mouth/max_host_minus_bottom ours None ref None
+OK  /units/BL-stand/historical_control/whole_frozen_domain_supplement[1]/paired ours 17100 ref 17100 delta 0
+OK  /units/BL-stand/historical_control/whole_frozen_domain_supplement[1]/domain_columns ours 130205 ref 130205 delta 0
+OK  /units/BL-stand/historical_control/whole_frozen_domain_supplement[1]/mouth_exclusions ours 9854 ref 9854 delta 0
+OK  /units/BL-stand/historical_control/whole_frozen_domain_supplement[1]/empty ours 48294 ref 48294 delta 0
+OK  /units/BL-stand/historical_control/whole_frozen_domain_supplement[1]/no_flange ours 103251 ref 103251 delta 0
+OK  /units/BL-stand/historical_control/whole_frozen_domain_supplement[1]/raw_over_cap ours 1759 ref 1759 delta 0
+OK  /units/BL-stand/historical_control/whole_frozen_domain_supplement[1]/max/xy[0] ours 146.66949999999974 ref 146.66949999999974 delta 0
+OK  /units/BL-stand/historical_control/whole_frozen_domain_supplement[1]/max/xy[1] ours -10.2965 ref -10.2965 delta 0
+OK  /units/BL-stand/historical_control/whole_frozen_domain_supplement[1]/max/r3 ours 1.8569724121491076 ref 1.8569724121491076 delta 0
+OK  /units/BL-stand/historical_control/whole_frozen_domain_supplement[1]/max/flange_bottom ours 6.523192927850892 ref 6.523192927850892 delta 0
+OK  /units/BL-stand/historical_control/whole_frozen_domain_supplement[1]/max/host_bottom ours 8.38016534 ref 8.38016534 delta 0
+OK  /units/BL-stand/historical_control/whole_frozen_domain_supplement[1]/stable_max/xy[0] ours 146.66949999999974 ref 146.66949999999974 delta 0
+OK  /units/BL-stand/historical_control/whole_frozen_domain_supplement[1]/stable_max/xy[1] ours -10.271499999999996 ref -10.271499999999996 delta 0
+OK  /units/BL-stand/historical_control/whole_frozen_domain_supplement[1]/stable_max/r3 ours 1.8569724121491076 ref 1.8569724121491076 delta 0
+OK  /units/BL-stand/historical_control/whole_frozen_domain_supplement[1]/stable_max/flange_bottom ours 6.523192927850892 ref 6.523192927850892 delta 0
+OK  /units/BL-stand/historical_control/whole_frozen_domain_supplement[1]/stable_max/host_bottom ours 8.38016534 ref 8.38016534 delta 0
+OK  /units/BL-stand/historical_control/whole_frozen_domain_supplement[1]/filtered_y_sample_span_mm ours 0.11 ref 0.11 delta 0
+OK  /units/BL-stand/historical_control/whole_frozen_domain_supplement[1]/mutated ours 0 ref 0 delta 0
+OK  /units/BL-stand/historical_control/whole_frozen_domain_supplement[1]/plant_outside_all_grown_solids ours 0 ref 0 delta 0
+OK  /units/BL-stand/historical_control/whole_frozen_domain_supplement[1]/plant_own_stable ours 0 ref 0 delta 0
+OK  /units/BL-stand/required_control_failures_observed/C1 ours True ref True
+OK  /units/BL-stand/required_control_failures_observed/C2 ours True ref True
+OK  /units/BL-stand/required_control_failures_observed/C3 ours False ref False
+OK  /units/BL-stand/required_control_failures_observed/C4 ours True ref True
+OK  /units/BL-stand/stock_and_C1_to_C4_verdict ours 'FAIL' ref 'FAIL'
+OK  /mode ours 'A14 R3-S v3' ref 'A14 R3-S v3'
+OK  /script_sha256/r3_stock.py ours '40247de5eb3a3efb6e60c7dec05dbb284b8835e383be6ff21f0f190bb088b99f' ref '40247de5eb3a3efb6e60c7dec05dbb284b8835e383be6ff21f0f190bb088b99f'
+OK  /script_sha256/r3_full.py ours '253f0646845e629d737def1656491fb4940e0c2b05bb86c5fd24800f273b0ae5' ref '253f0646845e629d737def1656491fb4940e0c2b05bb86c5fd24800f273b0ae5'
+OK  /script_sha256/solid_ray.cpp ours '4cc26df2ce857a58e08d4e489ca8159330fa74838952ec4cb1d17c519f3700de' ref '4cc26df2ce857a58e08d4e489ca8159330fa74838952ec4cb1d17c519f3700de'
+OK  /input_sha256/layout ours '896ab8b0d55f81a9ef32da0d75042770f5d690799b3b327a3101ea1c94c311aa' ref '896ab8b0d55f81a9ef32da0d75042770f5d690799b3b327a3101ea1c94c311aa'
+OK  /input_sha256/seats ours '8ca81365bafd838cdfcf7d1bba75d946e5e92822c92ff05c4200f8912f8d3a09' ref '8ca81365bafd838cdfcf7d1bba75d946e5e92822c92ff05c4200f8912f8d3a09'
+OK  /input_sha256/gjoint ours 'cb963e0f8f49e86b5a3517e516a7471be8bcaa04ff9b872b19b87088ab163ea3' ref 'cb963e0f8f49e86b5a3517e516a7471be8bcaa04ff9b872b19b87088ab163ea3'
+OK  /historical_p4_sha256 ours '4da44efcd49fb43fe68e1023fe6d7179e85e205f55908dcfda59d493dee2c473' ref '4da44efcd49fb43fe68e1023fe6d7179e85e205f55908dcfda59d493dee2c473'
+OK  /stock_verdict ours 'FAIL' ref 'FAIL'
+OK  /stock_and_C1_to_C4_verdict ours 'FAIL' ref 'FAIL'
+OK  /C5 ours 'run the same command with --outer-band 0 --window-depth .22; require exit 2' ref 'run the same command with --outer-band 0 --window-depth .22; require exit 2'

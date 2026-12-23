@@ -1,0 +1,768 @@
+{
+ "p4": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n7/r1/u11b/kit21/out/AirbusA380.gcode.3mf",
+ "plate": 4,
+ "units": {
+  "BR-stand": [
+   {
+    "phase": [
+     0.0042799999999923516,
+     0.004500000000000047
+    ],
+    "raw_over_cap": 15,
+    "counted_over_cap": 0,
+    "points": [
+     {
+      "xy": [
+       147.67928,
+       9.3445
+      ],
+      "r3": 0.6112,
+      "white_bottom": 7.889,
+      "host_bottom": 8.5002,
+      "counted": false,
+      "y_run": 0.0005,
+      "x_run": 0.052,
+      "deep_white_bottom": 7.889,
+      "deep_window_saturated": false,
+      "cylinder_continuous": false,
+      "r_from_cyl_axis": 1.2262
+     },
+     {
+      "xy": [
+       147.68428,
+       9.3445
+      ],
+      "r3": 0.6395,
+      "white_bottom": 7.8606,
+      "host_bottom": 8.5002,
+      "counted": false,
+      "y_run": 0.0005,
+      "x_run": 0.057,
+      "deep_white_bottom": 7.8606,
+      "deep_window_saturated": false,
+      "cylinder_continuous": false,
+      "r_from_cyl_axis": 1.2249
+     },
+     {
+      "xy": [
+       147.68928,
+       9.3445
+      ],
+      "r3": 0.6404,
+      "white_bottom": 7.8598,
+      "host_bottom": 8.5002,
+      "counted": false,
+      "y_run": 0.0005,
+      "x_run": 0.062,
+      "deep_white_bottom": 7.8598,
+      "deep_window_saturated": false,
+      "cylinder_continuous": false,
+      "r_from_cyl_axis": 1.2236
+     },
+     {
+      "xy": [
+       147.69428,
+       9.3445
+      ],
+      "r3": 0.6395,
+      "white_bottom": 7.8607,
+      "host_bottom": 8.5002,
+      "counted": false,
+      "y_run": 0.0005,
+      "x_run": 0.067,
+      "deep_white_bottom": 7.8607,
+      "deep_window_saturated": false,
+      "cylinder_continuous": false,
+      "r_from_cyl_axis": 1.2223
+     },
+     {
+      "xy": [
+       147.69928,
+       9.3445
+      ],
+      "r3": 0.6386,
+      "white_bottom": 7.8615,
+      "host_bottom": 8.5002,
+      "counted": false,
+      "y_run": 0.0005,
+      "x_run": 0.072,
+      "deep_white_bottom": 7.8615,
+      "deep_window_saturated": false,
+      "cylinder_continuous": false,
+      "r_from_cyl_axis": 1.2211
+     },
+     {
+      "xy": [
+       147.70428,
+       9.3445
+      ],
+      "r3": 0.6377,
+      "white_bottom": 7.8624,
+      "host_bottom": 8.5002,
+      "counted": false,
+      "y_run": 0.0005,
+      "x_run": 0.0725,
+      "deep_white_bottom": 7.8624,
+      "deep_window_saturated": false,
+      "cylinder_continuous": false,
+      "r_from_cyl_axis": 1.2199
+     },
+     {
+      "xy": [
+       147.70928,
+       9.3445
+      ],
+      "r3": 0.6369,
+      "white_bottom": 7.8633,
+      "host_bottom": 8.5002,
+      "counted": false,
+      "y_run": 0.0005,
+      "x_run": 0.0725,
+      "deep_white_bottom": 7.8633,
+      "deep_window_saturated": false,
+      "cylinder_continuous": false,
+      "r_from_cyl_axis": 1.2187
+     },
+     {
+      "xy": [
+       147.71428,
+       9.3445
+      ],
+      "r3": 0.636,
+      "white_bottom": 7.8642,
+      "host_bottom": 8.5002,
+      "counted": false,
+      "y_run": 0.0005,
+      "x_run": 0.0725,
+      "deep_white_bottom": 7.8642,
+      "deep_window_saturated": false,
+      "cylinder_continuous": false,
+      "r_from_cyl_axis": 1.2175
+     },
+     {
+      "xy": [
+       147.71928,
+       9.3445
+      ],
+      "r3": 0.6351,
+      "white_bottom": 7.8651,
+      "host_bottom": 8.5002,
+      "counted": false,
+      "y_run": 0.0005,
+      "x_run": 0.0725,
+      "deep_white_bottom": 7.8651,
+      "deep_window_saturated": false,
+      "cylinder_continuous": false,
+      "r_from_cyl_axis": 1.2163
+     },
+     {
+      "xy": [
+       147.72428,
+       9.3445
+      ],
+      "r3": 0.6342,
+      "white_bottom": 7.866,
+      "host_bottom": 8.5002,
+      "counted": false,
+      "y_run": 0.0005,
+      "x_run": 0.0725,
+      "deep_white_bottom": 7.866,
+      "deep_window_saturated": false,
+      "cylinder_continuous": false,
+      "r_from_cyl_axis": 1.2152
+     },
+     {
+      "xy": [
+       147.72928,
+       9.3445
+      ],
+      "r3": 0.6333,
+      "white_bottom": 7.8668,
+      "host_bottom": 8.5002,
+      "counted": false,
+      "y_run": 0.0005,
+      "x_run": 0.071,
+      "deep_white_bottom": 7.8668,
+      "deep_window_saturated": false,
+      "cylinder_continuous": false,
+      "r_from_cyl_axis": 1.2141
+     },
+     {
+      "xy": [
+       147.73428,
+       9.3445
+      ],
+      "r3": 0.6325,
+      "white_bottom": 7.8677,
+      "host_bottom": 8.5002,
+      "counted": false,
+      "y_run": 0.0005,
+      "x_run": 0.066,
+      "deep_white_bottom": 7.8677,
+      "deep_window_saturated": false,
+      "cylinder_continuous": false,
+      "r_from_cyl_axis": 1.213
+     },
+     {
+      "xy": [
+       147.73928,
+       9.3445
+      ],
+      "r3": 0.6316,
+      "white_bottom": 7.8686,
+      "host_bottom": 8.5002,
+      "counted": false,
+      "y_run": 0.0005,
+      "x_run": 0.061,
+      "deep_white_bottom": 7.8686,
+      "deep_window_saturated": false,
+      "cylinder_continuous": false,
+      "r_from_cyl_axis": 1.2119
+     },
+     {
+      "xy": [
+       147.74428,
+       9.3445
+      ],
+      "r3": 0.6307,
+      "white_bottom": 7.8695,
+      "host_bottom": 8.5002,
+      "counted": false,
+      "y_run": 0.0005,
+      "x_run": 0.056,
+      "deep_white_bottom": 7.8695,
+      "deep_window_saturated": false,
+      "cylinder_continuous": false,
+      "r_from_cyl_axis": 1.2108
+     },
+     {
+      "xy": [
+       147.74928,
+       9.3445
+      ],
+      "r3": 0.6298,
+      "white_bottom": 7.8704,
+      "host_bottom": 8.5002,
+      "counted": false,
+      "y_run": 0.0005,
+      "x_run": 0.051,
+      "deep_white_bottom": 7.8704,
+      "deep_window_saturated": false,
+      "cylinder_continuous": false,
+      "r_from_cyl_axis": 1.2098
+     }
+    ]
+   },
+   {
+    "phase": [
+     0.0017799999999900777,
+     0.00199999999999955
+    ],
+    "raw_over_cap": 0,
+    "counted_over_cap": 0,
+    "points": []
+   }
+  ],
+  "BL-stand": [
+   {
+    "phase": [
+     0.0019999999999939675,
+     0.0010000000000007772
+    ],
+    "raw_over_cap": 30,
+    "counted_over_cap": 0,
+    "points": [
+     {
+      "xy": [
+       147.797,
+       -9.344
+      ],
+      "r3": 0.8614,
+      "white_bottom": 7.8788,
+      "host_bottom": 8.7402,
+      "counted": false,
+      "y_run": 0.0005,
+      "x_run": 0.0525,
+      "deep_white_bottom": 7.8788,
+      "deep_window_saturated": false,
+      "cylinder_continuous": false,
+      "r_from_cyl_axis": 1.2013
+     },
+     {
+      "xy": [
+       147.802,
+       -9.344
+      ],
+      "r3": 0.8605,
+      "white_bottom": 7.8797,
+      "host_bottom": 8.7402,
+      "counted": false,
+      "y_run": 0.0005,
+      "x_run": 0.0575,
+      "deep_white_bottom": 7.8797,
+      "deep_window_saturated": false,
+      "cylinder_continuous": false,
+      "r_from_cyl_axis": 1.2004
+     },
+     {
+      "xy": [
+       147.807,
+       -9.344
+      ],
+      "r3": 0.8596,
+      "white_bottom": 7.8805,
+      "host_bottom": 8.7402,
+      "counted": false,
+      "y_run": 0.0005,
+      "x_run": 0.0625,
+      "deep_white_bottom": 7.8805,
+      "deep_window_saturated": false,
+      "cylinder_continuous": false,
+      "r_from_cyl_axis": 1.1996
+     },
+     {
+      "xy": [
+       147.812,
+       -9.344
+      ],
+      "r3": 0.8587,
+      "white_bottom": 7.8814,
+      "host_bottom": 8.7402,
+      "counted": false,
+      "y_run": 0.0005,
+      "x_run": 0.0675,
+      "deep_white_bottom": 7.8814,
+      "deep_window_saturated": false,
+      "cylinder_continuous": false,
+      "r_from_cyl_axis": 1.1988
+     },
+     {
+      "xy": [
+       147.817,
+       -9.344
+      ],
+      "r3": 0.8579,
+      "white_bottom": 7.8823,
+      "host_bottom": 8.7402,
+      "counted": false,
+      "y_run": 0.0005,
+      "x_run": 0.0725,
+      "deep_white_bottom": 7.8823,
+      "deep_window_saturated": false,
+      "cylinder_continuous": false,
+      "r_from_cyl_axis": 1.1981
+     },
+     {
+      "xy": [
+       147.822,
+       -9.344
+      ],
+      "r3": 0.857,
+      "white_bottom": 7.8832,
+      "host_bottom": 8.7402,
+      "counted": false,
+      "y_run": 0.0005,
+      "x_run": 0.0775,
+      "deep_white_bottom": 7.8832,
+      "deep_window_saturated": false,
+      "cylinder_continuous": false,
+      "r_from_cyl_axis": 1.1973
+     },
+     {
+      "xy": [
+       147.827,
+       -9.344
+      ],
+      "r3": 0.8561,
+      "white_bottom": 7.8841,
+      "host_bottom": 8.7402,
+      "counted": false,
+      "y_run": 0.0005,
+      "x_run": 0.0825,
+      "deep_white_bottom": 7.8841,
+      "deep_window_saturated": false,
+      "cylinder_continuous": false,
+      "r_from_cyl_axis": 1.1966
+     },
+     {
+      "xy": [
+       147.832,
+       -9.344
+      ],
+      "r3": 0.8552,
+      "white_bottom": 7.8849,
+      "host_bottom": 8.7402,
+      "counted": false,
+      "y_run": 0.0005,
+      "x_run": 0.0875,
+      "deep_white_bottom": 7.8849,
+      "deep_window_saturated": false,
+      "cylinder_continuous": false,
+      "r_from_cyl_axis": 1.1959
+     },
+     {
+      "xy": [
+       147.837,
+       -9.344
+      ],
+      "r3": 0.8543,
+      "white_bottom": 7.8858,
+      "host_bottom": 8.7402,
+      "counted": false,
+      "y_run": 0.0005,
+      "x_run": 0.0925,
+      "deep_white_bottom": 7.8858,
+      "deep_window_saturated": false,
+      "cylinder_continuous": false,
+      "r_from_cyl_axis": 1.1952
+     },
+     {
+      "xy": [
+       147.842,
+       -9.344
+      ],
+      "r3": 0.8535,
+      "white_bottom": 7.8867,
+      "host_bottom": 8.7402,
+      "counted": false,
+      "y_run": 0.0005,
+      "x_run": 0.0975,
+      "deep_white_bottom": 7.8867,
+      "deep_window_saturated": false,
+      "cylinder_continuous": false,
+      "r_from_cyl_axis": 1.1945
+     },
+     {
+      "xy": [
+       147.847,
+       -9.344
+      ],
+      "r3": 0.8526,
+      "white_bottom": 7.8876,
+      "host_bottom": 8.7402,
+      "counted": false,
+      "y_run": 0.0005,
+      "x_run": 0.1005,
+      "deep_white_bottom": 7.8876,
+      "deep_window_saturated": false,
+      "cylinder_continuous": false,
+      "r_from_cyl_axis": 1.1938
+     },
+     {
+      "xy": [
+       147.852,
+       -9.344
+      ],
+      "r3": 0.8517,
+      "white_bottom": 7.8885,
+      "host_bottom": 8.7402,
+      "counted": false,
+      "y_run": 0.0005,
+      "x_run": 0.1005,
+      "deep_white_bottom": 7.8885,
+      "deep_window_saturated": false,
+      "cylinder_continuous": false,
+      "r_from_cyl_axis": 1.1932
+     },
+     {
+      "xy": [
+       147.857,
+       -9.344
+      ],
+      "r3": 0.8508,
+      "white_bottom": 7.8894,
+      "host_bottom": 8.7402,
+      "counted": false,
+      "y_run": 0.0005,
+      "x_run": 0.1005,
+      "deep_white_bottom": 7.8894,
+      "deep_window_saturated": false,
+      "cylinder_continuous": false,
+      "r_from_cyl_axis": 1.1926
+     },
+     {
+      "xy": [
+       147.862,
+       -9.344
+      ],
+      "r3": 0.8499,
+      "white_bottom": 7.8902,
+      "host_bottom": 8.7402,
+      "counted": false,
+      "y_run": 0.0005,
+      "x_run": 0.1005,
+      "deep_white_bottom": 7.8902,
+      "deep_window_saturated": false,
+      "cylinder_continuous": false,
+      "r_from_cyl_axis": 1.192
+     },
+     {
+      "xy": [
+       147.867,
+       -9.344
+      ],
+      "r3": 0.849,
+      "white_bottom": 7.8911,
+      "host_bottom": 8.7402,
+      "counted": false,
+      "y_run": 0.0005,
+      "x_run": 0.1005,
+      "deep_white_bottom": 7.8911,
+      "deep_window_saturated": false,
+      "cylinder_continuous": false,
+      "r_from_cyl_axis": 1.1914
+     },
+     {
+      "xy": [
+       147.872,
+       -9.344
+      ],
+      "r3": 0.8482,
+      "white_bottom": 7.892,
+      "host_bottom": 8.7402,
+      "counted": false,
+      "y_run": 0.0005,
+      "x_run": 0.1005,
+      "deep_white_bottom": 7.892,
+      "deep_window_saturated": false,
+      "cylinder_continuous": false,
+      "r_from_cyl_axis": 1.1909
+     },
+     {
+      "xy": [
+       147.877,
+       -9.344
+      ],
+      "r3": 0.8473,
+      "white_bottom": 7.8929,
+      "host_bottom": 8.7402,
+      "counted": false,
+      "y_run": 0.0005,
+      "x_run": 0.1005,
+      "deep_white_bottom": 7.8929,
+      "deep_window_saturated": false,
+      "cylinder_continuous": false,
+      "r_from_cyl_axis": 1.1904
+     },
+     {
+      "xy": [
+       147.882,
+       -9.344
+      ],
+      "r3": 0.8464,
+      "white_bottom": 7.8938,
+      "host_bottom": 8.7402,
+      "counted": false,
+      "y_run": 0.0005,
+      "x_run": 0.1005,
+      "deep_white_bottom": 7.8938,
+      "deep_window_saturated": false,
+      "cylinder_continuous": false,
+      "r_from_cyl_axis": 1.1899
+     },
+     {
+      "xy": [
+       147.887,
+       -9.344
+      ],
+      "r3": 0.8455,
+      "white_bottom": 7.8946,
+      "host_bottom": 8.7402,
+      "counted": false,
+      "y_run": 0.0005,
+      "x_run": 0.1005,
+      "deep_white_bottom": 7.8946,
+      "deep_window_saturated": false,
+      "cylinder_continuous": false,
+      "r_from_cyl_axis": 1.1894
+     },
+     {
+      "xy": [
+       147.892,
+       -9.344
+      ],
+      "r3": 0.8446,
+      "white_bottom": 7.8955,
+      "host_bottom": 8.7402,
+      "counted": false,
+      "y_run": 0.0005,
+      "x_run": 0.1005,
+      "deep_white_bottom": 7.8955,
+      "deep_window_saturated": false,
+      "cylinder_continuous": false,
+      "r_from_cyl_axis": 1.1889
+     },
+     {
+      "xy": [
+       147.897,
+       -9.344
+      ],
+      "r3": 0.8438,
+      "white_bottom": 7.8964,
+      "host_bottom": 8.7402,
+      "counted": false,
+      "y_run": 0.0005,
+      "x_run": 0.096,
+      "deep_white_bottom": 7.8964,
+      "deep_window_saturated": false,
+      "cylinder_continuous": false,
+      "r_from_cyl_axis": 1.1885
+     },
+     {
+      "xy": [
+       147.902,
+       -9.344
+      ],
+      "r3": 0.8429,
+      "white_bottom": 7.8973,
+      "host_bottom": 8.7402,
+      "counted": false,
+      "y_run": 0.0005,
+      "x_run": 0.091,
+      "deep_white_bottom": 7.8973,
+      "deep_window_saturated": false,
+      "cylinder_continuous": false,
+      "r_from_cyl_axis": 1.188
+     },
+     {
+      "xy": [
+       147.907,
+       -9.344
+      ],
+      "r3": 0.842,
+      "white_bottom": 7.8982,
+      "host_bottom": 8.7402,
+      "counted": false,
+      "y_run": 0.0005,
+      "x_run": 0.086,
+      "deep_white_bottom": 7.8982,
+      "deep_window_saturated": false,
+      "cylinder_continuous": false,
+      "r_from_cyl_axis": 1.1876
+     },
+     {
+      "xy": [
+       147.912,
+       -9.344
+      ],
+      "r3": 0.8411,
+      "white_bottom": 7.8991,
+      "host_bottom": 8.7402,
+      "counted": false,
+      "y_run": 0.0005,
+      "x_run": 0.081,
+      "deep_white_bottom": 7.8991,
+      "deep_window_saturated": false,
+      "cylinder_continuous": false,
+      "r_from_cyl_axis": 1.1873
+     },
+     {
+      "xy": [
+       147.917,
+       -9.344
+      ],
+      "r3": 0.8402,
+      "white_bottom": 7.8999,
+      "host_bottom": 8.7402,
+      "counted": false,
+      "y_run": 0.0005,
+      "x_run": 0.076,
+      "deep_white_bottom": 7.8999,
+      "deep_window_saturated": false,
+      "cylinder_continuous": false,
+      "r_from_cyl_axis": 1.1869
+     },
+     {
+      "xy": [
+       147.922,
+       -9.344
+      ],
+      "r3": 0.8393,
+      "white_bottom": 7.9008,
+      "host_bottom": 8.7402,
+      "counted": false,
+      "y_run": 0.0005,
+      "x_run": 0.071,
+      "deep_white_bottom": 7.9008,
+      "deep_window_saturated": false,
+      "cylinder_continuous": false,
+      "r_from_cyl_axis": 1.1866
+     },
+     {
+      "xy": [
+       147.927,
+       -9.344
+      ],
+      "r3": 0.8385,
+      "white_bottom": 7.9017,
+      "host_bottom": 8.7402,
+      "counted": false,
+      "y_run": 0.0005,
+      "x_run": 0.066,
+      "deep_white_bottom": 7.9017,
+      "deep_window_saturated": false,
+      "cylinder_continuous": false,
+      "r_from_cyl_axis": 1.1862
+     },
+     {
+      "xy": [
+       147.932,
+       -9.344
+      ],
+      "r3": 0.8376,
+      "white_bottom": 7.9026,
+      "host_bottom": 8.7402,
+      "counted": false,
+      "y_run": 0.0005,
+      "x_run": 0.061,
+      "deep_white_bottom": 7.9026,
+      "deep_window_saturated": false,
+      "cylinder_continuous": false,
+      "r_from_cyl_axis": 1.186
+     },
+     {
+      "xy": [
+       147.937,
+       -9.344
+      ],
+      "r3": 0.8367,
+      "white_bottom": 7.9035,
+      "host_bottom": 8.7402,
+      "counted": false,
+      "y_run": 0.0005,
+      "x_run": 0.056,
+      "deep_white_bottom": 7.9035,
+      "deep_window_saturated": false,
+      "cylinder_continuous": false,
+      "r_from_cyl_axis": 1.1857
+     },
+     {
+      "xy": [
+       147.942,
+       -9.344
+      ],
+      "r3": 0.8358,
+      "white_bottom": 7.9043,
+      "host_bottom": 8.7402,
+      "counted": false,
+      "y_run": 0.0005,
+      "x_run": 0.051,
+      "deep_white_bottom": 7.9043,
+      "deep_window_saturated": false,
+      "cylinder_continuous": false,
+      "r_from_cyl_axis": 1.1854
+     }
+    ]
+   },
+   {
+    "phase": [
+     0.004499999999991694,
+     0.00350000000000028
+    ],
+    "raw_over_cap": 0,
+    "counted_over_cap": 0,
+    "points": []
+   }
+  ]
+ }
+}

@@ -1,0 +1,230 @@
+INFO D5 = Ry(-10.00) about the socket-shoulder centre [138.837, 0.035, 43.056] @ D15; pitch D15 15.0000, D8 8.0000, D5 5.0000; D8 rebuilt from D15 max|d| 0.00e+00
+GATE D5 cross-check (R/stand/d5.json vs own D5) PASS: max|d| 0.00e+00 (<= 1e-6)
+INFO axle centres from tyre-body centroids vs units.json axles: max|d| 0.012 mm (tread flat 0.10 bias)
+== A1 ATTITUDE (stand set at D5)
+  A1 pitch                                      5.000  (target 5.00 +- 0.05) ok
+  A1 N pivot z (NLG axle z)                     0.677  (target 0.69 +- 0.10) ok
+  A1 N rake (shoulder centre -> pivot)          -8.507  (target -8.50 +- 0.50) ok
+  A1 N extension (piston stroke x cos rake)     1.852  (target 1.85 +- 0.10) ok
+  A1 WR world front-low                         14.000  (target 14.00 +- 0.50) ok
+  A1 WR body trim                               19.000  (target 19.00 +- 0.30) ok
+  A1 WR pivot z                                 1.156  (target 1.15 +- 0.10) ok
+  A1 WR rake (shoulder centre -> pivot)         0.785  (target 1.00 +- 0.50) ok
+  A1 WR extension (piston stroke x cos rake)    1.681  (target 1.65 +- 0.10) ok
+  A1 WL world front-low                         14.000  (target 14.00 +- 0.50) ok
+  A1 WL body trim                               19.000  (target 19.00 +- 0.30) ok
+  A1 WL pivot z                                 1.156  (target 1.15 +- 0.10) ok
+  A1 WL rake (shoulder centre -> pivot)         0.785  (target 1.00 +- 0.50) ok
+  A1 WL extension (piston stroke x cos rake)    1.681  (target 1.65 +- 0.10) ok
+  A1 BR world front-low                         5.000  (target 5.00 +- 0.50) ok
+  A1 BR body trim                               10.000  (target 10.00 +- 0.30) ok
+  A1 BR pivot z                                 0.536  (target 0.60 +- 0.10) ok
+  A1 BR rake (shoulder centre -> pivot)         2.689  (target 2.70 +- 0.50) ok
+  A1 BR extension (piston stroke x cos rake)    2.206  (target 2.20 +- 0.10) ok
+  A1 BL world front-low                         5.000  (target 5.00 +- 0.50) ok
+  A1 BL body trim                               10.000  (target 10.00 +- 0.30) ok
+  A1 BL pivot z                                 0.536  (target 0.60 +- 0.10) ok
+  A1 BL rake (shoulder centre -> pivot)         2.689  (target 2.70 +- 0.50) ok
+  A1 BL extension (piston stroke x cos rake)    2.206  (target 2.20 +- 0.10) ok
+  A1 stagger WR-BR pivot z                      0.620  (target 0.55 +- 0.10) ok
+  A1 stagger WL-BL pivot z                      0.620  (target 0.55 +- 0.10) ok
+GATE A1 pitch PASS: 5.000 (5.00 +- 0.05)
+GATE A1 N pivot z (NLG axle z) PASS: 0.677 (0.69 +- 0.10)
+GATE A1 N rake (shoulder centre -> pivot) PASS: -8.507 (-8.50 +- 0.50)
+GATE A1 N extension (piston stroke x cos rake) PASS: 1.852 (1.85 +- 0.10)
+GATE A1 WR world front-low PASS: 14.000 (14.00 +- 0.50)
+GATE A1 WR body trim PASS: 19.000 (19.00 +- 0.30)
+GATE A1 WR pivot z PASS: 1.156 (1.15 +- 0.10)
+GATE A1 WR rake (shoulder centre -> pivot) PASS: 0.785 (1.00 +- 0.50)
+GATE A1 WR extension (piston stroke x cos rake) PASS: 1.681 (1.65 +- 0.10)
+GATE A1 WL world front-low PASS: 14.000 (14.00 +- 0.50)
+GATE A1 WL body trim PASS: 19.000 (19.00 +- 0.30)
+GATE A1 WL pivot z PASS: 1.156 (1.15 +- 0.10)
+GATE A1 WL rake (shoulder centre -> pivot) PASS: 0.785 (1.00 +- 0.50)
+GATE A1 WL extension (piston stroke x cos rake) PASS: 1.681 (1.65 +- 0.10)
+GATE A1 BR world front-low PASS: 5.000 (5.00 +- 0.50)
+GATE A1 BR body trim PASS: 10.000 (10.00 +- 0.30)
+GATE A1 BR pivot z PASS: 0.536 (0.60 +- 0.10)
+GATE A1 BR rake (shoulder centre -> pivot) PASS: 2.689 (2.70 +- 0.50)
+GATE A1 BR extension (piston stroke x cos rake) PASS: 2.206 (2.20 +- 0.10)
+GATE A1 BL world front-low PASS: 5.000 (5.00 +- 0.50)
+GATE A1 BL body trim PASS: 10.000 (10.00 +- 0.30)
+GATE A1 BL pivot z PASS: 0.536 (0.60 +- 0.10)
+GATE A1 BL rake (shoulder centre -> pivot) PASS: 2.689 (2.70 +- 0.50)
+GATE A1 BL extension (piston stroke x cos rake) PASS: 2.206 (2.20 +- 0.10)
+GATE A1 stagger WR-BR pivot z PASS: 0.620 (0.55 +- 0.10)
+GATE A1 stagger WL-BL pivot z PASS: 0.620 (0.55 +- 0.10)
+GATE A1 ATTITUDE PASS: 26 rows, 0 fail, 0 n/a; world WLG 14.00/14.00 BLG 5.00/5.00
+  A1 REPORT N axle x 18.127 vs ref 19.45 (residual -1.323, outside +-0.30: reported per R2)
+  A1 REPORT WR pivot x 134.580 vs ref 134.30 (residual +0.280)
+  A1 REPORT WR axle x 131.365 vs ref 131.08 (residual +0.285)
+  A1 REPORT WR axle x 137.795 vs ref 137.52 (residual +0.275)
+  A1 REPORT WL pivot x 134.580 vs ref 134.30 (residual +0.280)
+  A1 REPORT WL axle x 131.365 vs ref 131.08 (residual +0.285)
+  A1 REPORT WL axle x 137.795 vs ref 137.52 (residual +0.275)
+  A1 REPORT BR pivot x 148.359 vs ref 147.40 (residual +0.959, outside +-0.30: reported per R2 (pivot z and trim win))
+  A1 REPORT BR axle x 141.662 vs ref 140.81 (residual +0.852, outside +-0.30: reported per R2)
+  A1 REPORT BR axle x 148.359 vs ref 147.40 (residual +0.959, outside +-0.30: reported per R2)
+  A1 REPORT BR axle x 155.056 vs ref 154.00 (residual +1.056, outside +-0.30: reported per R2)
+  A1 REPORT BL pivot x 148.359 vs ref 147.40 (residual +0.959, outside +-0.30: reported per R2 (pivot z and trim win))
+  A1 REPORT BL axle x 141.662 vs ref 140.81 (residual +0.852, outside +-0.30: reported per R2)
+  A1 REPORT BL axle x 148.359 vs ref 147.40 (residual +0.959, outside +-0.30: reported per R2)
+  A1 REPORT BL axle x 155.056 vs ref 154.00 (residual +1.056, outside +-0.30: reported per R2)
+  A1 REPORT WR world front-low LSQ 14.000, body trim LSQ 19.000
+  A1 REPORT WL world front-low LSQ 14.000, body trim LSQ 19.000
+  A1 REPORT BR world front-low LSQ 5.000, body trim LSQ 10.000
+  A1 REPORT BL world front-low LSQ 5.000, body trim LSQ 10.000
+NEGATIVE CONTROL OK A1(a N6 k16 stand scene (fb4 tilted bogies, static nose) at D15): 16/26 rows fail: pitch 15.00; N pivot z (NLG axle z) 2.40; WR world front-low 3.00; WR body trim 18.00; WR pivot z 2.34; WL world front-low 3.00; WL body trim 18.00; WL pivot z 2.34; BR world front-low -1.50; BR body trim 13.50; BR pivot z 2.41; BL world front-low -1.50; BL body trim 13.50; BL pivot z 2.41; stagger WR-BR pivot z -0.07; stagger WL-BL pivot z -0.07
+NEGATIVE CONTROL OK A1(b both mains at a common trim 14.5): 8/26 rows fail: WR world front-low 9.50; WR body trim 14.50; WL world front-low 9.50; WL body trim 14.50; BR world front-low 9.50; BR body trim 14.50; BL world front-low 9.50; BL body trim 14.50
+NEGATIVE CONTROL OK A1(c trim sign reversed): 8/26 rows fail: WR world front-low -24.00; WR body trim -19.00; WL world front-low -24.00; WL body trim -19.00; BR world front-low -15.00; BR body trim -10.00; BL world front-low -15.00; BL body trim -10.00
+NEGATIVE CONTROL OK A1(d static NLG (N-table) in the stand set): 3/26 rows fail: N pivot z (NLG axle z) 2.41; N rake (shoulder centre -> pivot) -1.80; N extension (piston stroke x cos rake) 0.00
+NEGATIVE CONTROL OK A1(e1 stand set at the D15 matrix): 5/26 rows fail: pitch 15.00; WR world front-low 4.00; WL world front-low 4.00; BR world front-low -5.00; BL world front-low -5.00
+NEGATIVE CONTROL OK A1(e2 stand set at the D8 matrix): 5/26 rows fail: pitch 8.00; WR world front-low 11.00; WL world front-low 11.00; BR world front-low 2.00; BL world front-low 2.00
+NEGATIVE CONTROL OK A1(f table set posed on the stand (D5)): 25/26 rows fail: N pivot z (NLG axle z) 2.41; N rake (shoulder centre -> pivot) -1.80; N extension (piston stroke x cos rake) 0.00; WR world front-low -4.94; WR body trim 0.06; WR pivot z 2.84; WR rake (shoulder centre -> pivot) -0.00; WR extension (piston stroke x cos rake) 0.00; WL world front-low -4.94; WL body trim 0.06; WL pivot z 2.84; WL rake (shoulder centre -> pivot) -0.00; WL extension (piston stroke x c
+== A2 DAYLIGHT (stand and table sets, body frame)
+  A2 stand N tyres to nose-bay doors                            4.796 (>= 1.00) ok
+  A2 stand WR tyres to wing/flap/fairing (none within 3.0: >= 3.0) 3.000 (>= 1.00) ok
+  A2 stand WR tyres to own leg door                             2.589 (>= 1.00) ok
+  A2 stand WL tyres to wing/flap/fairing (none within 3.0: >= 3.0) 3.000 (>= 1.00) ok
+  A2 stand WL tyres to own leg door                             2.589 (>= 1.00) ok
+  A2 stand BR tyre 0 top to skin above (Z)                      5.198 (>= 2.00) ok
+  A2 stand BR tyre 1 top to skin above (Z)                      7.474 (>= 2.00) ok
+  A2 stand BR tyre 2 top to skin above (Z)                      4.046 (>= 2.00) ok
+  A2 stand BR tyre 3 top to skin above (Z)                      6.288 (>= 2.00) ok
+  A2 stand BR tyre 4 top to skin above (Z)                      3.063 (>= 2.00) ok
+  A2 stand BR tyre 5 top to skin above (Z)                      5.235 (>= 2.00) ok
+  A2 stand BR tyres 3D min gap to airframe (no interference; report) 3.000 (>= 0.00) ok
+  A2 stand BL tyre 0 top to skin above (Z)                      7.474 (>= 2.00) ok
+  A2 stand BL tyre 1 top to skin above (Z)                      5.198 (>= 2.00) ok
+  A2 stand BL tyre 2 top to skin above (Z)                      6.288 (>= 2.00) ok
+  A2 stand BL tyre 3 top to skin above (Z)                      4.046 (>= 2.00) ok
+  A2 stand BL tyre 4 top to skin above (Z)                      5.235 (>= 2.00) ok
+  A2 stand BL tyre 5 top to skin above (Z)                      3.063 (>= 2.00) ok
+  A2 stand BL tyres 3D min gap to airframe (no interference; report) 3.000 (>= 0.00) ok
+  A2 stand unit N to unit WR                                    2.000 (>= 0.50) ok
+  A2 stand unit N to unit WL                                    2.000 (>= 0.50) ok
+  A2 stand unit N to unit BR                                    2.000 (>= 0.50) ok
+  A2 stand unit N to unit BL                                    2.000 (>= 0.50) ok
+  A2 stand unit WR to unit WL                                   2.000 (>= 0.50) ok
+  A2 stand unit WR to unit BR                                   2.000 (>= 0.50) ok
+  A2 stand unit WR to unit BL                                   2.000 (>= 0.50) ok
+  A2 stand unit WL to unit BR                                   2.000 (>= 0.50) ok
+  A2 stand unit WL to unit BL                                   2.000 (>= 0.50) ok
+  A2 stand unit BR to unit BL                                   2.000 (>= 0.50) ok
+  A2 table N tyres to nose-bay doors                            3.061 (>= 1.00) ok
+  A2 table WR tyres to wing/flap/fairing (none within 3.0: >= 3.0) 3.000 (>= 1.00) ok
+  A2 table WR tyres to own leg door                             2.077 (>= 1.00) ok
+  A2 table WL tyres to wing/flap/fairing (none within 3.0: >= 3.0) 3.000 (>= 1.00) ok
+  A2 table WL tyres to own leg door                             2.077 (>= 1.00) ok
+  A2 table BR tyre 0 top to skin above (Z)                      1.746 (>= 1.50) ok
+  A2 table BR tyre 1 top to skin above (Z)                      4.042 (>= 1.50) ok
+  A2 table BR tyre 2 top to skin above (Z)                      1.756 (>= 1.50) ok
+  A2 table BR tyre 3 top to skin above (Z)                      4.007 (>= 1.50) ok
+  A2 table BR tyre 4 top to skin above (Z)                      1.936 (>= 1.50) ok
+  A2 table BR tyre 5 top to skin above (Z)                      4.113 (>= 1.50) ok
+  A2 table BR tyres 3D min gap to airframe (no interference; report) 1.707 (>= 0.00) ok
+  A2 table BL tyre 0 top to skin above (Z)                      4.042 (>= 1.50) ok
+  A2 table BL tyre 1 top to skin above (Z)                      1.746 (>= 1.50) ok
+  A2 table BL tyre 2 top to skin above (Z)                      4.007 (>= 1.50) ok
+  A2 table BL tyre 3 top to skin above (Z)                      1.756 (>= 1.50) ok
+  A2 table BL tyre 4 top to skin above (Z)                      4.113 (>= 1.50) ok
+  A2 table BL tyre 5 top to skin above (Z)                      1.936 (>= 1.50) ok
+  A2 table BL tyres 3D min gap to airframe (no interference; report) 1.707 (>= 0.00) ok
+  A2 table unit N to unit WR                                    2.000 (>= 0.50) ok
+  A2 table unit N to unit WL                                    2.000 (>= 0.50) ok
+  A2 table unit N to unit BR                                    2.000 (>= 0.50) ok
+  A2 table unit N to unit BL                                    2.000 (>= 0.50) ok
+  A2 table unit WR to unit WL                                   2.000 (>= 0.50) ok
+  A2 table unit WR to unit BR                                   2.000 (>= 0.50) ok
+  A2 table unit WR to unit BL                                   2.000 (>= 0.50) ok
+  A2 table unit WL to unit BR                                   2.000 (>= 0.50) ok
+  A2 table unit WL to unit BL                                   2.000 (>= 0.50) ok
+  A2 table unit BR to unit BL                                   2.000 (>= 0.50) ok
+GATE A2 stand N tyres to nose-bay doors PASS: 4.796 (>= 1.00)
+GATE A2 stand WR tyres to wing/flap/fairing (none within 3.0: >= 3.0) PASS: 3.000 (>= 1.00)
+GATE A2 stand WR tyres to own leg door PASS: 2.589 (>= 1.00)
+GATE A2 stand WL tyres to wing/flap/fairing (none within 3.0: >= 3.0) PASS: 3.000 (>= 1.00)
+GATE A2 stand WL tyres to own leg door PASS: 2.589 (>= 1.00)
+GATE A2 stand BR tyre 0 top to skin above (Z) PASS: 5.198 (>= 2.00)
+GATE A2 stand BR tyre 1 top to skin above (Z) PASS: 7.474 (>= 2.00)
+GATE A2 stand BR tyre 2 top to skin above (Z) PASS: 4.046 (>= 2.00)
+GATE A2 stand BR tyre 3 top to skin above (Z) PASS: 6.288 (>= 2.00)
+GATE A2 stand BR tyre 4 top to skin above (Z) PASS: 3.063 (>= 2.00)
+GATE A2 stand BR tyre 5 top to skin above (Z) PASS: 5.235 (>= 2.00)
+GATE A2 stand BR tyres 3D min gap to airframe (no interference; report) PASS: 3.000 (>= 0.00)
+GATE A2 stand BL tyre 0 top to skin above (Z) PASS: 7.474 (>= 2.00)
+GATE A2 stand BL tyre 1 top to skin above (Z) PASS: 5.198 (>= 2.00)
+GATE A2 stand BL tyre 2 top to skin above (Z) PASS: 6.288 (>= 2.00)
+GATE A2 stand BL tyre 3 top to skin above (Z) PASS: 4.046 (>= 2.00)
+GATE A2 stand BL tyre 4 top to skin above (Z) PASS: 5.235 (>= 2.00)
+GATE A2 stand BL tyre 5 top to skin above (Z) PASS: 3.063 (>= 2.00)
+GATE A2 stand BL tyres 3D min gap to airframe (no interference; report) PASS: 3.000 (>= 0.00)
+GATE A2 stand unit N to unit WR PASS: 2.000 (>= 0.50)
+GATE A2 stand unit N to unit WL PASS: 2.000 (>= 0.50)
+GATE A2 stand unit N to unit BR PASS: 2.000 (>= 0.50)
+GATE A2 stand unit N to unit BL PASS: 2.000 (>= 0.50)
+GATE A2 stand unit WR to unit WL PASS: 2.000 (>= 0.50)
+GATE A2 stand unit WR to unit BR PASS: 2.000 (>= 0.50)
+GATE A2 stand unit WR to unit BL PASS: 2.000 (>= 0.50)
+GATE A2 stand unit WL to unit BR PASS: 2.000 (>= 0.50)
+GATE A2 stand unit WL to unit BL PASS: 2.000 (>= 0.50)
+GATE A2 stand unit BR to unit BL PASS: 2.000 (>= 0.50)
+GATE A2 table N tyres to nose-bay doors PASS: 3.061 (>= 1.00)
+GATE A2 table WR tyres to wing/flap/fairing (none within 3.0: >= 3.0) PASS: 3.000 (>= 1.00)
+GATE A2 table WR tyres to own leg door PASS: 2.077 (>= 1.00)
+GATE A2 table WL tyres to wing/flap/fairing (none within 3.0: >= 3.0) PASS: 3.000 (>= 1.00)
+GATE A2 table WL tyres to own leg door PASS: 2.077 (>= 1.00)
+GATE A2 table BR tyre 0 top to skin above (Z) PASS: 1.746 (>= 1.50)
+GATE A2 table BR tyre 1 top to skin above (Z) PASS: 4.042 (>= 1.50)
+GATE A2 table BR tyre 2 top to skin above (Z) PASS: 1.756 (>= 1.50)
+GATE A2 table BR tyre 3 top to skin above (Z) PASS: 4.007 (>= 1.50)
+GATE A2 table BR tyre 4 top to skin above (Z) PASS: 1.936 (>= 1.50)
+GATE A2 table BR tyre 5 top to skin above (Z) PASS: 4.113 (>= 1.50)
+GATE A2 table BR tyres 3D min gap to airframe (no interference; report) PASS: 1.707 (>= 0.00)
+GATE A2 table BL tyre 0 top to skin above (Z) PASS: 4.042 (>= 1.50)
+GATE A2 table BL tyre 1 top to skin above (Z) PASS: 1.746 (>= 1.50)
+GATE A2 table BL tyre 2 top to skin above (Z) PASS: 4.007 (>= 1.50)
+GATE A2 table BL tyre 3 top to skin above (Z) PASS: 1.756 (>= 1.50)
+GATE A2 table BL tyre 4 top to skin above (Z) PASS: 4.113 (>= 1.50)
+GATE A2 table BL tyre 5 top to skin above (Z) PASS: 1.936 (>= 1.50)
+GATE A2 table BL tyres 3D min gap to airframe (no interference; report) PASS: 1.707 (>= 0.00)
+GATE A2 table unit N to unit WR PASS: 2.000 (>= 0.50)
+GATE A2 table unit N to unit WL PASS: 2.000 (>= 0.50)
+GATE A2 table unit N to unit BR PASS: 2.000 (>= 0.50)
+GATE A2 table unit N to unit BL PASS: 2.000 (>= 0.50)
+GATE A2 table unit WR to unit WL PASS: 2.000 (>= 0.50)
+GATE A2 table unit WR to unit BR PASS: 2.000 (>= 0.50)
+GATE A2 table unit WR to unit BL PASS: 2.000 (>= 0.50)
+GATE A2 table unit WL to unit BR PASS: 2.000 (>= 0.50)
+GATE A2 table unit WL to unit BL PASS: 2.000 (>= 0.50)
+GATE A2 table unit BR to unit BL PASS: 2.000 (>= 0.50)
+GATE A2 DAYLIGHT PASS: 58 rows, 0 fail; minima stand BLG 3D (report) 3.000, stand BLG skin 3.063, stand NLG doors 4.796, stand WLG air 3.000, stand WLG door 2.589, stand unit-unit 2.000, table BLG 3D (report) 1.707, table BLG skin 1.746, table NLG doors 3.061, table WLG air 3.000, table WLG door 2.077, table unit-unit 2.000
+NEGATIVE CONTROL OK A2(a N6 0.20-extension BLG (fb4 tilted bogies) in the stand set): 2/21 rows fail: stand BR tyre 2 top to skin above (Z) 0.717; stand BL tyre 2 top to skin above (Z) 0.717
+INFO A4 (b) stand magnitude: targeted row 'stand BR tyre 4 top to skin above (Z)' as-built 3.063, limit 2.00, margin 1.063 (own row, not the global minimum; aft-axle rows 4 3.063, 5 5.235)
+INFO A4 (b) stand magnitude: targeted row 'stand BL tyre 5 top to skin above (Z)' as-built 3.063, limit 2.00, margin 1.063 (own row, not the global minimum; aft-axle rows 4 5.235, 5 3.063)
+NEGATIVE CONTROL OK A2(b-cal stand: BLG aft axle raised margin+0.050, must fail reading limit-0.050): stand; raise BR 1.113 (margin 1.063 + 0.050, row 'stand BR tyre 4 top to skin above (Z)', limit 2.00), BL 1.113 (margin 1.063 + 0.050, row 'stand BL tyre 5 top to skin above (Z)', limit 2.00); reading BR 1.950, BL 1.950 (want 1.950 +- 0.005 at 0.001: ok); locality ok: failing ['stand BL tyre 5 top to skin above (Z)', 'stand BR tyre 4 top to skin above (Z)'] (expected ['stand BL tyre 5 top to skin above (Z)', 'stand BR tyre 4 top to skin above (Z)']); changed > 0.005: stand BL tyre 4 top to skin above (Z) -1.113; stand BL tyre 5 top to skin above (Z) -1.113; stand BL tyres 3D min gap to airframe (no interference; report) -1.090; stand BR tyre 4 top to skin above (Z) -1.113; stand BR tyre 5 top to skin above (Z) -1.113; stand BR tyres 3D min gap to airframe (no interference; report) -1.090; outside the moved body: none (<= 0.005)
+GATE A2 resolution (b) stand: BLG aft axle raised margin-0.050 passes reading limit+0.050 PASS: stand; raise BR 1.013 (margin 1.063 - 0.050, row 'stand BR tyre 4 top to skin above (Z)', limit 2.00), BL 1.013 (margin 1.063 - 0.050, row 'stand BL tyre 5 top to skin above (Z)', limit 2.00); reading BR 2.050, BL 2.050 (want 2.050 +- 0.005 at 0.001: ok); locality ok: failing [] (expected []); changed > 0.005: stand BL tyre 4 top to skin above (Z) -1.013; stand BL tyre 5 top to skin above (Z) -1.013; stand BL tyres 3D min gap to airframe (no interference; report) -0.992; stand BR tyre 4 top to skin above (Z) -1.013; stand BR tyre 5 top to skin above (Z) -1.013; stand BR tyres 3D min gap to airframe (no interference; report) -0.992; outside the moved body: none (<= 0.005)
+RESPONSE OK A2(b 0.40 stand): targeted rows drop BR 'stand BR tyre 4 top to skin above (Z)' 3.063 -> 2.663 (drop 0.400), BL 'stand BL tyre 5 top to skin above (Z)' 3.063 -> 2.663 (drop 0.400) (want 0.400 +- 0.005 at 0.001)
+INFO A4 (c) stand magnitude: row 'stand WR tyres to own leg door' as-built 2.589, limit 1.00, margin 1.589; first failing 0.05 step 2.30
+INFO A4 (c) stand magnitude: row 'stand WL tyres to own leg door' as-built 2.589, limit 1.00, margin 1.589; first failing 0.05 step 2.30
+NEGATIVE CONTROL OK A2(c-cal stand: WLG door lowered to the first failing 0.05 step, must read in [0.950, 1.000)): WR lowered 2.30 (row 'stand WR tyres to own leg door', as-built 2.589, margin 1.589), WL lowered 2.30 (row 'stand WL tyres to own leg door', as-built 2.589, margin 1.589); reading WR 0.993, WL 0.993 (ok); locality ok: failing ['stand WL tyres to own leg door', 'stand WR tyres to own leg door'] (expected ['stand WL tyres to own leg door', 'stand WR tyres to own leg door']); changed > 0.005: stand WL tyres to own leg door -1.596; stand WR tyres to own leg door -1.596; outside the moved body: none (<= 0.005)
+GATE A2 resolution (c) stand: previous step passes reading in [1.000, 1.050] PASS: WR lowered 2.25, WL lowered 2.25; reading WR 1.019, WL 1.019; locality ok: failing [] (expected []); changed > 0.005: stand WL tyres to own leg door -1.570; stand WR tyres to own leg door -1.570; outside the moved body: none (<= 0.005)
+INFO A2(c 1.0 stand, nonlinear response): WR 'stand WR tyres to own leg door' 2.589 -> 1.816 (drop 0.773), WL 'stand WL tyres to own leg door' 2.589 -> 1.816 (drop 0.773)
+INFO A4 (b) table magnitude: targeted row 'table BR tyre 4 top to skin above (Z)' as-built 1.936, limit 1.50, margin 0.436 (own row, not the global minimum; aft-axle rows 4 1.936, 5 4.113)
+INFO A4 (b) table magnitude: targeted row 'table BL tyre 5 top to skin above (Z)' as-built 1.936, limit 1.50, margin 0.436 (own row, not the global minimum; aft-axle rows 4 4.113, 5 1.936)
+NEGATIVE CONTROL OK A2(b-cal table: BLG aft axle raised margin+0.050, must fail reading limit-0.050): table; raise BR 0.486 (margin 0.436 + 0.050, row 'table BR tyre 4 top to skin above (Z)', limit 1.50), BL 0.486 (margin 0.436 + 0.050, row 'table BL tyre 5 top to skin above (Z)', limit 1.50); reading BR 1.450, BL 1.450 (want 1.450 +- 0.005 at 0.001: ok); locality ok: failing ['table BL tyre 5 top to skin above (Z)', 'table BR tyre 4 top to skin above (Z)'] (expected ['table BL tyre 5 top to skin above (Z)', 'table BR tyre 4 top to skin above (Z)']); changed > 0.005: table BL tyre 4 top to skin above (Z) -0.486; table BL tyre 5 top to skin above (Z) -0.486; table BL tyres 3D min gap to airframe (no interference; report) -0.287; table BR tyre 4 top to skin above (Z) -0.486; table BR tyre 5 top to skin above (Z) -0.486; table BR tyres 3D min gap to airframe (no interference; report) -0.287; outside the moved body: none (<= 0.005)
+GATE A2 resolution (b) table: BLG aft axle raised margin-0.050 passes reading limit+0.050 PASS: table; raise BR 0.386 (margin 0.436 - 0.050, row 'table BR tyre 4 top to skin above (Z)', limit 1.50), BL 0.386 (margin 0.436 - 0.050, row 'table BL tyre 5 top to skin above (Z)', limit 1.50); reading BR 1.550, BL 1.550 (want 1.550 +- 0.005 at 0.001: ok); locality ok: failing [] (expected []); changed > 0.005: table BL tyre 4 top to skin above (Z) -0.386; table BL tyre 5 top to skin above (Z) -0.386; table BL tyres 3D min gap to airframe (no interference; report) -0.189; table BR tyre 4 top to skin above (Z) -0.386; table BR tyre 5 top to skin above (Z) -0.386; table BR tyres 3D min gap to airframe (no interference; report) -0.189; outside the moved body: none (<= 0.005)
+RESPONSE OK A2(b 0.40 table): targeted rows drop BR 'table BR tyre 4 top to skin above (Z)' 1.936 -> 1.536 (drop 0.400), BL 'table BL tyre 5 top to skin above (Z)' 1.936 -> 1.536 (drop 0.400) (want 0.400 +- 0.005 at 0.001)
+INFO A4 (c) table magnitude: row 'table WR tyres to own leg door' as-built 2.077, limit 1.00, margin 1.077; first failing 0.05 step 1.60
+INFO A4 (c) table magnitude: row 'table WL tyres to own leg door' as-built 2.077, limit 1.00, margin 1.077; first failing 0.05 step 1.60
+NEGATIVE CONTROL OK A2(c-cal table: WLG door lowered to the first failing 0.05 step, must read in [0.950, 1.000)): WR lowered 1.60 (row 'table WR tyres to own leg door', as-built 2.077, margin 1.077), WL lowered 1.60 (row 'table WL tyres to own leg door', as-built 2.077, margin 1.077); reading WR 0.993, WL 0.993 (ok); locality ok: failing ['table WL tyres to own leg door', 'table WR tyres to own leg door'] (expected ['table WL tyres to own leg door', 'table WR tyres to own leg door']); changed > 0.005: table WL tyres to own leg door -1.084; table WR tyres to own leg door -1.084; outside the moved body: none (<= 0.005)
+GATE A2 resolution (c) table: previous step passes reading in [1.000, 1.050] PASS: WR lowered 1.55, WL lowered 1.55; reading WR 1.020, WL 1.020; locality ok: failing [] (expected []); changed > 0.005: table WL tyres to own leg door -1.057; table WR tyres to own leg door -1.057; outside the moved body: none (<= 0.005)
+INFO A2(c 1.0 table, nonlinear response): WR 'table WR tyres to own leg door' 2.077 -> 1.354 (drop 0.723), WL 'table WL tyres to own leg door' 2.077 -> 1.354 (drop 0.723)
+INFO A4 (c-gross) stand: row 'stand WR tyres to own leg door' gap 2.589 (closest-point pair 2.5888, tyre 3, door [134.9, 26.252, 6.695] -> tyre [136.24, 26.848, 4.562]), limit 1.00, move 1.889 = (2.589 - 1.00) + 0.30 along [0.5177, 0.2304, -0.8239]
+INFO A4 (c-gross) stand: row 'stand WL tyres to own leg door' gap 2.589 (closest-point pair 2.5888, tyre 2, door [134.9, -26.252, 6.695] -> tyre [136.24, -26.848, 4.562]), limit 1.00, move 1.889 = (2.589 - 1.00) + 0.30 along [0.5177, -0.2304, -0.8239]
+INFO A4 (c-gross) table: row 'table WR tyres to own leg door' gap 2.077 (closest-point pair 2.0769, tyre 3, door [134.9, 26.252, 6.7] -> tyre [136.06, 26.848, 5.084]), limit 1.00, move 1.377 = (2.077 - 1.00) + 0.30 along [0.5587, 0.2872, -0.778]
+INFO A4 (c-gross) table: row 'table WL tyres to own leg door' gap 2.077 (closest-point pair 2.0769, tyre 2, door [134.9, -26.252, 6.7] -> tyre [136.06, -26.848, 5.084]), limit 1.00, move 1.377 = (2.077 - 1.00) + 0.30 along [0.5587, -0.2872, -0.778]
+NEGATIVE CONTROL OK A2(c-gross both sets: door moved toward the nearest tyre by (gap-1.00)+0.30, must fail reading 0.70 +- 0.02): reading 'stand WR tyres to own leg door' 0.700, 'stand WL tyres to own leg door' 0.700, 'table WR tyres to own leg door' 0.700, 'table WL tyres to own leg door' 0.700 (ok); locality ok: failing ['stand WL tyres to own leg door', 'stand WR tyres to own leg door', 'table WL tyres to own leg door', 'table WR tyres to own leg door'] (expected ['stand WL tyres to own leg door', 'stand WR tyres to own leg door', 'table WL tyres to own leg door', 'table WR tyres to own leg door']); changed > 0.005: stand WL tyres to own leg door -1.889; stand WR tyres to own leg door -1.889; table WL tyres to own leg door -1.377; table WR tyres to own leg door -1.377; outside the moved body: none (<= 0.005)
+RESULT A1/A2: PASS (gate fails 0, controls passed 0)
+MEMGUARD done rc 0 peak RSS 1.05 GB
+exit 0

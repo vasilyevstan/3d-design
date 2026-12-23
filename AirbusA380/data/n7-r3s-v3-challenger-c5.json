@@ -1,0 +1,25 @@
+{
+  "argv": [
+    "/Users/stanvasilyev/.copilot/session-state/12735012-4491-402b-80f4-5fe130e0a430/files/stand-env/bin/python",
+    "challenger-r3/r3_stock.py",
+    "u11b/kit21/out/AirbusA380.gcode.3mf",
+    "--host",
+    "u11b/kit21/out/AirbusA380.gcode.3mf",
+    "--units",
+    "u11b/units",
+    "--layout",
+    "u11b/kit21/p4gates/p4-u11b-reopened/layout.json",
+    "--seats",
+    "u11b/kit21/p4gates/gjoint/seats.json",
+    "--gjoint-log",
+    "u11b/kit21/p4gates/gjoint.log",
+    "--full",
+    "--outer-band",
+    "0",
+    "--window-depth",
+    ".22"
+  ],
+  "returncode": 2,
+  "diagnostic": "r3_stock.py: error: A14 --full requires outer band exactly 0.30 mm, depth exactly 1.00 mm, cap exactly 0.600 mm",
+  "script_sha256": "40247de5eb3a3efb6e60c7dec05dbb284b8835e383be6ff21f0f190bb088b99f"
+}

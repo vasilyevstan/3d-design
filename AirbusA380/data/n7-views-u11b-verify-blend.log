@@ -1,0 +1,26 @@
+00:00.549  blend            | Read blend: "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n7/r1/views-u11b/AirbusA380-N7.blend"
+VERIFY rig-D5 dev 0.00e+00 pitch 5.0000
+VERIFY stand 'Stand P6 N7 D5 run5' base min z 0.00001, base ptp 0.00e+00 over 96 verts
+VERIFY N-stand: N-stand (u11b-seated), body frame; trim None | white 1392 v: vs seated 9.5e-07, (blend-design)-(0,0,-0.025) 9.5e-07, control (0,0,+0.025) 0.050 -> ok; alloy 1091 v: vs seated 9.5e-07, (blend-design)-(0,0,-0.025) 9.5e-07, control (0,0,+0.025) 0.050 -> ok; charcoal 6384 v: vs seated 9.5e-07, (blend-design)-(0,0,-0.025) 9.5e-07, control (0,0,+0.025) 0.050 -> ok
+VERIFY WR-stand: WR-stand (u11b-seated), body frame; trim 19.0 | white 1698 v: vs seated 7.6e-06, (blend-design)-(0,0,-0.005) 7.6e-06, control (0,0,+0.005) 0.010 -> ok; alloy 2263 v: vs seated 7.6e-06, (blend-design)-(0,0,-0.005) 7.6e-06, control (0,0,+0.005) 0.010 -> ok; charcoal 11368 v: vs seated 7.6e-06, (blend-design)-(0,0,-0.005) 7.6e-06, control (0,0,+0.005) 0.010 -> ok
+VERIFY WL-stand: WL-stand (u11b-seated), body frame; trim 19.0 | white 1698 v: vs seated 7.6e-06, (blend-design)-(0,0,-0.005) 7.6e-06, control (0,0,+0.005) 0.010 -> ok; alloy 2263 v: vs seated 7.6e-06, (blend-design)-(0,0,-0.005) 7.6e-06, control (0,0,+0.005) 0.010 -> ok; charcoal 11368 v: vs seated 7.6e-06, (blend-design)-(0,0,-0.005) 7.6e-06, control (0,0,+0.005) 0.010 -> ok
+VERIFY BR-stand: BR-stand (u11b-seated), body frame; trim 10.0 | white 3131 v: vs seated 7.6e-06, (blend-design)-(0,0,-0.075) 7.6e-06, control (0,0,+0.075) 0.150 -> ok; alloy 2830 v: vs seated 7.6e-06, (blend-design)-(0,0,-0.075) 7.6e-06, control (0,0,+0.075) 0.150 -> ok; charcoal 17052 v: vs seated 7.6e-06, (blend-design)-(0,0,-0.075) 7.6e-06, control (0,0,+0.075) 0.150 -> ok
+VERIFY BL-stand: BL-stand (u11b-seated), body frame; trim 10.0 | white 3131 v: vs seated 7.6e-06, (blend-design)-(0,0,-0.075) 7.6e-06, control (0,0,+0.075) 0.150 -> ok; alloy 2830 v: vs seated 7.6e-06, (blend-design)-(0,0,-0.075) 7.6e-06, control (0,0,+0.075) 0.150 -> ok; charcoal 17052 v: vs seated 7.6e-06, (blend-design)-(0,0,-0.075) 7.6e-06, control (0,0,+0.075) 0.150 -> ok
+VERIFY all 15 unit meshes == u11b-seated npz and == units npz + seat dz: True
+VERIFY control (seat dz sign-reversed) fails for every unit with |dz| > 1e-4: True -> NEGATIVE CONTROL OK
+VERIFY Fuselage-1 mesh 'P1 Fuselage-1 (N6-P1-TF5)' shared True | P1 prop: N6 P1: /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n7/t1/handoff/N6-P1-TF5/Fuselage-1.stl -> ok
+VERIFY Fuselage-2 mesh 'P1 Fuselage-2 (N6-P1-TF5)' shared True | P1 prop: N6 P1: /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n7/t1/handoff/N6-P1-TF5/Fuselage-2.stl -> ok
+VERIFY Fuselage-3 mesh 'P1 Fuselage-3 (N6-P1-TF5)' shared True | P1 prop: N6 P1: /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n7/t1/handoff/N6-P1-TF5/Fuselage-3.stl -> ok
+VERIFY Fuselage-4 mesh 'P1 Fuselage-4 (N6-P1-TF5)' shared True | P1 prop: N6 P1: /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n7/t1/handoff/N6-P1-TF5/Fuselage-4.stl -> ok
+VERIFY collections: ['Gear | N7 stand set (u11b-seated, D5, glued)']
+VERIFY READ FIRST:
+MERIDIAN 380 (A380-861 shape), 1:250, N7 (stand set u11b-seated). Inspection file; print from AirbusA380.gcode.3mf.
+Scene 'Stand (take-off)': the P6 stand (run5) base is level on the ground and the aircraft sits 5.0 deg nose-up
+(D5) with the N7 stand gear units glued (WLG 19.0, BLG 10.0 deg front axle low in the body frame = +14.0 / +5.0
+in the world). Scene 'Table (level set)': the aircraft rests on all 22 tyres with the N6 fb4 table set (the N7
+table set did not ship). P1 body: N6 P1 (/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n7/t1/handoff/N6-P1-TF5).
+VERIFY scene shading: [('Stand (take-off)', False, 'STUDIO', 'paint.sl'), ('Table (level set)', False, 'STUDIO', 'paint.sl')]
+VERIFY RESULT PASS
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:31:22)
+
+Blender quit

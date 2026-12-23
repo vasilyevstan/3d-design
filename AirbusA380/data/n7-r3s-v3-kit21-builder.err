@@ -1,0 +1,8 @@
+Scanning BR-stand on P4 f0eaf62e
+BR-stand A14 FAIL: [{'crossing': 0, 'missing': 0, 'stable_over_cap': 0, 'filtered_span_gt_0p02': 16}, {'crossing': 0, 'missing': 0, 'stable_over_cap': 0, 'filtered_span_gt_0p02': 16}]
+BR-stand phase 1 class intervals: flange=20637, cylinder=58454, tenon_fill=21173, brace=1908, bta=0, unattributed=0, mouth=9940
+BR-stand phase 2 class intervals: flange=20554, cylinder=58167, tenon_fill=21283, brace=1871, bta=0, unattributed=136, mouth=9976
+Scanning BL-stand on P4 f0eaf62e
+BL-stand A14 PASS: [{'crossing': 0, 'missing': 0, 'stable_over_cap': 0, 'filtered_span_gt_0p02': 0}, {'crossing': 0, 'missing': 0, 'stable_over_cap': 0, 'filtered_span_gt_0p02': 0}]
+BL-stand phase 1 class intervals: flange=21146, cylinder=57598, tenon_fill=21250, brace=1817, bta=0, unattributed=4, mouth=10541
+BL-stand phase 2 class intervals: flange=21248, cylinder=57380, tenon_fill=21009, brace=1807, bta=0, unattributed=0, mouth=10718

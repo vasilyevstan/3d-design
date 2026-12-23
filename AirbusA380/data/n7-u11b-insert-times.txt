@@ -1,0 +1,31 @@
+u11b-zc004 BL-stand exit 0 07:36:16
+u11b-zc004 BR-stand exit 0 07:36:27
+u11b-zc004 WL-stand exit 0 07:37:38
+u11b-zc004 WR-stand exit 0 07:37:42
+u11b-zc004 N-stand exit 0 07:38:38
+kit21-zc004 BL-stand exit 0 07:47:38
+kit21-zc004 BR-stand exit 0 07:47:39
+ctl-bcap0.2392 BR-stand exit 1 07:50:44
+ctl-bcap0.2392 BL-stand exit 1 07:50:53
+kit21b (early start of the kit-21 N/WR/WL production runs; wave2 group 2 duplicates kit21-zc004 later) start 07:51:11
+wcap-zc04 backstop start 07:53:25 (W controls at the u11 control scan 0.04; the ZC 0.004 runs keep going)
+ctl-bcap0.2392-caponly-zc04 BL-stand exit 1 07:58:15
+ctl-bcap0.2392-caponly-zc04 BR-stand exit 1 07:58:17
+caponly done 07:58:17
+ctl-wcap0.31-zc04 WL-stand exit 1 07:59:42
+ctl-wcap0.302-zc04 WL-stand exit 1 07:59:54
+ctl-wcap0.31-zc04 WR-stand exit 1 08:00:00
+ctl-wcap0.302-zc04 WR-stand exit 1 08:00:12
+wcap-zc04 done 08:00:12
+kit21b-zc004 WL-stand exit 0 08:01:37
+kit21b-zc004 WR-stand exit 0 08:01:58
+kit21b-zc004 N-stand exit 0 08:03:08
+kit21b done 08:03:08
+ctl-wcap0.302 WL-stand exit 1 08:05:53
+ctl-wcap0.302 WR-stand exit 1 08:05:53
+ctl-wcap0.31 WL-stand exit 1 08:06:07
+ctl-wcap0.31 WR-stand exit 1 08:06:10
+kit21-zc004 WR-stand exit 0 08:10:42
+kit21-zc004 WL-stand exit 0 08:10:44
+kit21-zc004 N-stand exit 0 08:11:18
+wave2 done 08:11:18

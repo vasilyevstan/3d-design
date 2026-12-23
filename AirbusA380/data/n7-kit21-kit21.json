@@ -1,0 +1,118 @@
+{
+ "file": "AirbusA380.gcode.3mf",
+ "sha256": "eee1ed3838b8cad8e969ad8cb7109ed5d66ef618ce6062be9f5858eabb910af7",
+ "p1": "None",
+ "plates": {
+  "1": {
+   "source": "/Users/stanvasilyev/projects/pet/3d_design/AirbusA380/AirbusA380.gcode.3mf",
+   "plate": 1,
+   "title": "P1 body (published N6 P1 = tail fallback N6-P1-TF5)",
+   "gcode_sha256": "db98090076dfd7a7adfdf283191c4de1fdf6429b239308ce5da2e4368730c1f9",
+   "time": "16h 28m 46s",
+   "seconds": 59326,
+   "grams": 230.73,
+   "transitions": 279,
+   "slots": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  "2": {
+   "source": "/Users/stanvasilyev/projects/pet/3d_design/AirbusA380/AirbusA380.gcode.3mf",
+   "plate": 2,
+   "title": "P2 flying surfaces (published)",
+   "gcode_sha256": "eb4d13c3d9524e73094ad9e0bb91f866b3216d8f6201b2a166e773c8abdae435",
+   "time": "3h 44m 38s",
+   "seconds": 13478,
+   "grams": 43.76,
+   "transitions": 0,
+   "slots": [
+    3
+   ]
+  },
+  "3": {
+   "source": "/Users/stanvasilyev/projects/pet/3d_design/AirbusA380/AirbusA380.gcode.3mf",
+   "plate": 3,
+   "title": "P3 powerplants (published)",
+   "gcode_sha256": "106e8fd7e89ba0dcfee924453f582db31765e21dc8f4af40402f06f2a36c807f",
+   "time": "6h 5m 53s",
+   "seconds": 21953,
+   "grams": 83.95,
+   "transitions": 168,
+   "slots": [
+    1,
+    2,
+    3
+   ]
+  },
+  "4": {
+   "source": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n7/r1/u11b/kit21/reslice/p4-reopened.3mf",
+   "plate": 1,
+   "title": "P4 stand gear set (N7 u11b final u11b/p4, reopened re-slice)",
+   "gcode_sha256": "f0eaf62ebf76a73f36fa2a84b58e741538bd7fc5f5fe4291c2dd0d9d23f2f983",
+   "time": "2h 10m 16s",
+   "seconds": 7816,
+   "grams": 26.28,
+   "transitions": 53,
+   "slots": [
+    1,
+    2,
+    3
+   ]
+  },
+  "5": {
+   "source": "/Users/stanvasilyev/projects/pet/3d_design/AirbusA380/AirbusA380.gcode.3mf",
+   "plate": 4,
+   "title": "P5 table set: N6 fb4 level and take-off bogies, nose wheels (published N6 P4)",
+   "gcode_sha256": "c8bb753ccf15809cd00f7fff78df32c9edfc16c363659161eb9498be6cae3a4a",
+   "time": "44m 24s",
+   "seconds": 2664,
+   "grams": 3.23,
+   "transitions": 0,
+   "slots": [
+    2
+   ]
+  },
+  "6": {
+   "source": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n7/r1/stand/run5/sliced.3mf",
+   "plate": 1,
+   "title": "P6 stand 5 deg D5 and nose doors (run5)",
+   "gcode_sha256": "50516a364845de32815d035f579fe501f403530ea4c3b2b778ad8bd06027626a",
+   "time": "1h 39m 39s",
+   "seconds": 5979,
+   "grams": 28.98,
+   "transitions": 0,
+   "slots": [
+    1
+   ]
+  },
+  "7": {
+   "source": "/Users/stanvasilyev/projects/pet/3d_design/AirbusA380/AirbusA380.gcode.3mf",
+   "plate": 5,
+   "title": "P7 table set: N6 gear legs (published N6 P5)",
+   "gcode_sha256": "5095ee854cbd2789071e03b63e493f31f55732851c44452932f915e3069f3035",
+   "time": "12m 9s",
+   "seconds": 729,
+   "grams": 0.37,
+   "transitions": 0,
+   "slots": [
+    3
+   ]
+  }
+ },
+ "total": {
+  "time": "31:05:45",
+  "seconds": 111945,
+  "grams": 417.3,
+  "transitions": 500,
+  "slots": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "fails": []
+}

@@ -1,0 +1,5 @@
+r3s-prod start 07:38:13
+r3s-ctl-lowered040 start 07:38:13
+r3s-prod end 07:38:42 exit 0
+r3s-ctl-lowered040 end 07:42:49 exit 0
+list-ctl end 07:53:57 exit 0

@@ -1,0 +1,58 @@
+{
+  "agreement": true,
+  "checks": {
+    "script_sha256": true,
+    "p4_sha256": true,
+    "p1_sha256": true,
+    "input_sha256": true,
+    "stock_verdict": true,
+    "stock_and_C1_to_C4_verdict": true,
+    "units": true
+  },
+  "units": {
+    "BR-stand": {
+      "phases": [
+        {
+          "classes_match": true,
+          "blockers_match": true,
+          "max_delta_mm": 0.0,
+          "stable_max_delta_mm": 0.0,
+          "agree": true
+        },
+        {
+          "classes_match": true,
+          "blockers_match": true,
+          "max_delta_mm": 0.0,
+          "stable_max_delta_mm": 0.0,
+          "agree": true
+        }
+      ],
+      "controls_match": true,
+      "worse_verdict": "FAIL"
+    },
+    "BL-stand": {
+      "phases": [
+        {
+          "classes_match": true,
+          "blockers_match": true,
+          "max_delta_mm": 0.0,
+          "stable_max_delta_mm": 0.0,
+          "agree": true
+        },
+        {
+          "classes_match": true,
+          "blockers_match": true,
+          "max_delta_mm": 0.0,
+          "stable_max_delta_mm": 0.0,
+          "agree": true
+        }
+      ],
+      "controls_match": true,
+      "worse_verdict": "FAIL"
+    }
+  },
+  "json_sha256": {
+    "challenger-r3/full/kit21-a14.json": "638cac4a7b1d75be75842a34c8e8bd77ff708d6152f43867962fce853f30710e",
+    "u11b/r3s-v3/kit21-builder.json": "638cac4a7b1d75be75842a34c8e8bd77ff708d6152f43867962fce853f30710e"
+  }
+}

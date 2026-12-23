@@ -1,0 +1,1040 @@
+{
+ "display": {
+  "convention": "4x4 row-major M, world = M @ [x, y, z, 1]. Maps the new (x K = 1.45460, 1:250) aircraft body frame [mm] to the stand/display world frame [mm] of stand.npz (stand base on z = 0). Same convention as roof-stand-05/stand.json 'display' with its translation already multiplied by K (display(Kp) = R Kp + K t). Plate/bed = world + stand_offset.",
+  "D": [
+   [
+    0.9961946741252146,
+    0.0,
+    0.08715568496064449,
+    -0.28179478103228384
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    -0.0871556849606445,
+    0.0,
+    0.9961946741252146,
+    49.8147411313713
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "label": "D5",
+  "D15": [
+   [
+    0.9659258127212524,
+    0.0,
+    0.25881898403167725,
+    3.0053527033805847
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    -0.25881898403167725,
+    0.0,
+    0.9659258127212524,
+    73.86984654235839
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "D15_label": "N5/N6 shipped display x K, 15.00 deg",
+  "Q": [
+   [
+    0.984807753012208,
+    0.0,
+    -0.17364817766693033,
+    9.585874812758647
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.17364817766693033,
+    0.0,
+    0.984807753012208,
+    -23.454730477553717
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "Q_label": "head rotation applied after D15: -10.00 deg about +Y through the pivot",
+  "pivot": [
+   138.83733545918412,
+   0.03543101265713654,
+   43.05616
+  ],
+  "rotation_deg_about_plus_Y": -10.0,
+  "pitch_deg": {
+   "D5": 4.999996821327703,
+   "D15": 14.999996821327704,
+   "D8": 7.999996821327703
+  },
+  "socket_axis_world": [
+   -0.17364817766693033,
+   0.0,
+   0.984807753012208
+  ],
+  "insertion": "aircraft lifted along +socket_axis_world (stand swept by -18 K along it)",
+  "shoulder_z_head": 43.05616,
+  "roof_z_head": 53.82019999999999,
+  "loft_start_z": 27.0,
+  "loft_fallback": false,
+  "rotated_shoulder_world_z": [
+   42.33449181091182,
+   43.80455769305906
+  ],
+  "stand_npz": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n7/r1/stand/run5/stand.npz",
+  "D5": [
+   [
+    0.9961946741252146,
+    0.0,
+    0.08715568496064449,
+    -0.28179478103228384
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    -0.0871556849606445,
+    0.0,
+    0.9961946741252146,
+    49.8147411313713
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "D5_label": "N7 D5 display matrix, 5.00 deg nose-up",
+  "D8_control": [
+   [
+    0.9902680478322233,
+    0.0,
+    0.1391730419979355,
+    0.2625799582916546
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    -0.13917304199793554,
+    0.0,
+    0.9902680478322232,
+    57.08641144363072
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "D8_control_label": "N7 R1 D8 (8.00 deg), control only: must fail A1",
+  "composition": {
+   "rule": "D5 = D15 then -10.00 deg about +Y through pivot = D8 then -3.00 deg about the same pivot",
+   "max_abs_diff": 1.4210854715202004e-14
+  }
+ },
+ "kept": {
+  "min": 0.9789515533927956,
+  "z": 42.30000000000022,
+  "n": 361,
+  "band": [
+   0.9168295331431423,
+   1.083345694081978
+  ],
+  "control": 0.6379579744292944,
+  "fallback": false,
+  "loft_start": 27.0,
+  "first_try": {
+   "z0": 27.0,
+   "min": 0.9789515533927956,
+   "z": 42.30000000000022
+  }
+ },
+ "airframe": {
+  "D5": {
+   "rows": {
+    "Aft-spar-3": {
+     "static": 3.0,
+     "sweep_min": 0.6,
+     "sweep_hull_bound": 0.6,
+     "sweep_at_head_dz": null,
+     "swept_mm3": 0.0
+    },
+    "Forward-spar-3": {
+     "static": 3.0,
+     "sweep_min": 0.6,
+     "sweep_hull_bound": 0.6,
+     "sweep_at_head_dz": null,
+     "swept_mm3": 0.0
+    },
+    "Fuselage-1": {
+     "static": 1.0584911753652315,
+     "sweep_min": 0.16498798227093242,
+     "sweep_hull_bound": 0.16221122798933452,
+     "sweep_at_head_dz": null,
+     "swept_mm3": 0.0,
+     "seat_zone_gap": 0.1908196707422138
+    },
+    "Fuselage-2": {
+     "static": 3.0,
+     "sweep_min": 0.6,
+     "sweep_hull_bound": 0.6,
+     "sweep_at_head_dz": null,
+     "swept_mm3": 0.0,
+     "seat_zone_gap": 3.0
+    },
+    "Fuselage-3": {
+     "static": 3.0,
+     "sweep_min": 0.6,
+     "sweep_hull_bound": 0.6,
+     "sweep_at_head_dz": null,
+     "swept_mm3": 0.0,
+     "seat_zone_gap": 3.0
+    },
+    "GP7270-InL-1": {
+     "static": 3.0,
+     "sweep_min": 0.6,
+     "sweep_hull_bound": 0.6,
+     "sweep_at_head_dz": null,
+     "swept_mm3": 0.0
+    },
+    "GP7270-InL-2": {
+     "static": 3.0,
+     "sweep_min": 0.6,
+     "sweep_hull_bound": 0.6,
+     "sweep_at_head_dz": null,
+     "swept_mm3": 0.0
+    },
+    "GP7270-InL-3": {
+     "static": 3.0,
+     "sweep_min": 0.6,
+     "sweep_hull_bound": 0.6,
+     "sweep_at_head_dz": null,
+     "swept_mm3": 0.0
+    },
+    "GP7270-InR-1": {
+     "static": 3.0,
+     "sweep_min": 0.6,
+     "sweep_hull_bound": 0.6,
+     "sweep_at_head_dz": null,
+     "swept_mm3": 0.0
+    },
+    "GP7270-InR-2": {
+     "static": 3.0,
+     "sweep_min": 0.6,
+     "sweep_hull_bound": 0.6,
+     "sweep_at_head_dz": null,
+     "swept_mm3": 0.0
+    },
+    "GP7270-InR-3": {
+     "static": 3.0,
+     "sweep_min": 0.6,
+     "sweep_hull_bound": 0.6,
+     "sweep_at_head_dz": null,
+     "swept_mm3": 0.0
+    },
+    "Wing-L": {
+     "static": 3.0,
+     "sweep_min": 0.6,
+     "sweep_hull_bound": 0.6,
+     "sweep_at_head_dz": null,
+     "swept_mm3": 0.0
+    },
+    "Wing-R": {
+     "static": 3.0,
+     "sweep_min": 0.6,
+     "sweep_hull_bound": 0.6,
+     "sweep_at_head_dz": null,
+     "swept_mm3": 0.0
+    }
+   },
+   "worst_static": [
+    "Fuselage-1",
+    1.0584911753652315
+   ],
+   "worst_sweep": [
+    "Fuselage-1",
+    0.16498798227093242
+   ],
+   "swept": 0.0,
+   "seat": 0.1908196707422138,
+   "axis": [
+    -0.17364817766693033,
+    0.0,
+    0.984807753012208
+   ],
+   "obstruction": {
+    "x_env": 134.57003999501467,
+    "static": 0.39536797200743373,
+    "swept": 0.007500000000002122,
+    "min": 0.0
+   },
+   "pushed": {
+    "witness": "Fuselage-1",
+    "gap": 1.0584911753652315,
+    "overlap": 0.003241061549946568,
+    "after": 0.0
+   }
+  },
+  "N6": {
+   "rows": {
+    "Fuselage-1": {
+     "static": 1.1991185894127956,
+     "sweep_min": 0.16498798227092948,
+     "sweep_hull_bound": 0.12074806630731257,
+     "sweep_at_head_dz": null,
+     "swept_mm3": 0.0,
+     "seat_zone_gap": 0.19081967074226364
+    },
+    "Fuselage-2": {
+     "static": 3.0,
+     "sweep_min": 0.6,
+     "sweep_hull_bound": 0.6,
+     "sweep_at_head_dz": null,
+     "swept_mm3": 0.0,
+     "seat_zone_gap": 3.0
+    },
+    "Fuselage-3": {
+     "static": 3.0,
+     "sweep_min": 0.6,
+     "sweep_hull_bound": 0.6,
+     "sweep_at_head_dz": null,
+     "swept_mm3": 0.0,
+     "seat_zone_gap": 3.0
+    },
+    "GP7270-InL-1": {
+     "static": 3.0,
+     "sweep_min": 0.6,
+     "sweep_hull_bound": 0.6,
+     "sweep_at_head_dz": null,
+     "swept_mm3": 0.0
+    },
+    "GP7270-InL-2": {
+     "static": 3.0,
+     "sweep_min": 0.6,
+     "sweep_hull_bound": 0.6,
+     "sweep_at_head_dz": null,
+     "swept_mm3": 0.0
+    },
+    "GP7270-InL-3": {
+     "static": 3.0,
+     "sweep_min": 0.6,
+     "sweep_hull_bound": 0.6,
+     "sweep_at_head_dz": null,
+     "swept_mm3": 0.0
+    },
+    "GP7270-InR-1": {
+     "static": 3.0,
+     "sweep_min": 0.6,
+     "sweep_hull_bound": 0.6,
+     "sweep_at_head_dz": null,
+     "swept_mm3": 0.0
+    },
+    "GP7270-InR-2": {
+     "static": 3.0,
+     "sweep_min": 0.6,
+     "sweep_hull_bound": 0.6,
+     "sweep_at_head_dz": null,
+     "swept_mm3": 0.0
+    },
+    "GP7270-InR-3": {
+     "static": 3.0,
+     "sweep_min": 0.6,
+     "sweep_hull_bound": 0.6,
+     "sweep_at_head_dz": null,
+     "swept_mm3": 0.0
+    },
+    "Wing-L": {
+     "static": 3.0,
+     "sweep_min": 0.6,
+     "sweep_hull_bound": 0.6,
+     "sweep_at_head_dz": null,
+     "swept_mm3": 0.0
+    },
+    "Wing-R": {
+     "static": 3.0,
+     "sweep_min": 0.6,
+     "sweep_hull_bound": 0.6,
+     "sweep_at_head_dz": null,
+     "swept_mm3": 0.0
+    }
+   },
+   "worst_static": [
+    "Fuselage-1",
+    1.1991185894127956
+   ],
+   "worst_sweep": [
+    "Fuselage-1",
+    0.16498798227092948
+   ],
+   "swept": 0.0,
+   "seat": 0.19081967074226364,
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  }
+ },
+ "cost": {
+  "time": "1h 39m 39s",
+  "seconds": 5979,
+  "grams": 28.98,
+  "transitions": 0,
+  "gcode_sha256": "50516a364845de32815d035f579fe501f403530ea4c3b2b778ad8bd06027626a",
+  "spool_grams": [
+   28.98
+  ],
+  "T65535": [
+   [
+    212944,
+    "after object printing; pull back filament to AMS; M620/M621 S65535"
+   ]
+  ],
+  "objects": {
+   "33": "Stand",
+   "34": "N-doors"
+  },
+  "flush_intervals": 0,
+  "first_explicit_select": [],
+  "firmware_flush_E_mm": 0.0,
+  "flush_grams": 0.0,
+  "flush_g_by_destination_slot": {},
+  "spool_map": {
+   "1": 28.98
+  }
+ },
+ "gcode_sha256": "50516a364845de32815d035f579fe501f403530ea4c3b2b778ad8bd06027626a",
+ "s9_gcode_sha256": "00caaf77cc317527ca1d06e588dc9127fbcda2edfb89825a976096bc0c7ab857",
+ "offset": [
+  -9.459699999999998,
+  128.0,
+  -0.0
+ ],
+ "fit": {
+  "D5": {
+   "requested": 1125,
+   "complete": 1057,
+   "too_tight": 8,
+   "too_loose": 2,
+   "min_lower": 0.09461747278631005,
+   "max_upper": 0.26857387802663
+  },
+  "N6": {
+   "requested": 1125,
+   "complete": 1057,
+   "too_tight": 2,
+   "too_loose": 2,
+   "min_lower": 0.0950846736640889,
+   "max_upper": 0.25713192082646774
+  },
+  "new_out_of_band": [
+   450,
+   452,
+   454,
+   465,
+   467,
+   469
+  ]
+ },
+ "roof": {
+  "D5": [
+   53.47868159178848,
+   53.573844838243,
+   0.09516324645451846
+  ],
+  "N6": [
+   53.48,
+   53.573844838243,
+   0.09384483824300105
+  ]
+ },
+ "tip": {
+  "grams": 383.90999999999997,
+  "cg_body": [
+   129.8841929913938,
+   -3.18742893019708e-05,
+   21.331970503729334
+  ],
+  "missing": [],
+  "rows": [
+   {
+    "cgx": 133.42,
+    "world": [
+     134.4897011415666,
+     -3.18742893019708e-05,
+     59.437225048333445
+    ],
+    "combined": [
+     134.77567859583925,
+     7.604604882196574e-06,
+     55.471499708117456
+    ],
+    "tip": 46.30756280236048,
+    "edge": 4,
+    "margin": 58.06295064465497
+   },
+   {
+    "cgx": 140.52,
+    "world": [
+     141.56268332785567,
+     -3.18742893019708e-05,
+     58.818419685112865
+    ],
+    "combined": [
+     141.35222099487586,
+     7.604604882196574e-06,
+     54.896127170652235
+    ],
+    "tip": 46.48567991040353,
+    "edge": 91,
+    "margin": 57.81949926870814
+   }
+  ],
+  "base": [
+   [
+    71.38069999999999,
+    3.8240000000000123
+   ],
+   [
+    71.2397,
+    0.0
+   ],
+   [
+    71.38069999999999,
+    -3.823999999999998
+   ],
+   [
+    71.8047,
+    -7.6299999999999955
+   ],
+   [
+    72.5097,
+    -11.405000000000001
+   ],
+   [
+    73.4917,
+    -15.131
+   ],
+   [
+    74.7477,
+    -18.793000000000006
+   ],
+   [
+    76.2727,
+    -22.375
+   ],
+   [
+    78.0587,
+    -25.861000000000004
+   ],
+   [
+    80.0997,
+    -29.236999999999995
+   ],
+   [
+    82.3857,
+    -32.488
+   ],
+   [
+    84.90769999999999,
+    -35.601
+   ],
+   [
+    87.6557,
+    -38.56100000000001
+   ],
+   [
+    90.6167,
+    -41.357
+   ],
+   [
+    93.7787,
+    -43.976
+   ],
+   [
+    97.1277,
+    -46.406000000000006
+   ],
+   [
+    100.6507,
+    -48.638999999999996
+   ],
+   [
+    104.3317,
+    -50.662000000000006
+   ],
+   [
+    108.1537,
+    -52.468999999999994
+   ],
+   [
+    112.1027,
+    -54.051
+   ],
+   [
+    116.1597,
+    -55.402
+   ],
+   [
+    120.30969999999999,
+    -56.515
+   ],
+   [
+    124.5317,
+    -57.385000000000005
+   ],
+   [
+    128.8107,
+    -58.010000000000005
+   ],
+   [
+    133.12470000000002,
+    -58.385999999999996
+   ],
+   [
+    137.6757,
+    -58.504999999999995
+   ],
+   [
+    141.7937,
+    -58.385999999999996
+   ],
+   [
+    146.1087,
+    -58.010000000000005
+   ],
+   [
+    150.3867,
+    -57.385000000000005
+   ],
+   [
+    154.8167,
+    -56.459
+   ],
+   [
+    158.7597,
+    -55.402
+   ],
+   [
+    162.8167,
+    -54.051
+   ],
+   [
+    166.7657,
+    -52.468999999999994
+   ],
+   [
+    170.58769999999998,
+    -50.662000000000006
+   ],
+   [
+    174.2687,
+    -48.638999999999996
+   ],
+   [
+    177.7907,
+    -46.406000000000006
+   ],
+   [
+    181.1407,
+    -43.976
+   ],
+   [
+    184.3027,
+    -41.357
+   ],
+   [
+    187.2637,
+    -38.56100000000001
+   ],
+   [
+    190.0117,
+    -35.601
+   ],
+   [
+    192.5337,
+    -32.488
+   ],
+   [
+    194.8197,
+    -29.236999999999995
+   ],
+   [
+    196.8607,
+    -25.861000000000004
+   ],
+   [
+    198.6467,
+    -22.373999999999995
+   ],
+   [
+    200.1717,
+    -18.793000000000006
+   ],
+   [
+    201.4277,
+    -15.131
+   ],
+   [
+    202.4097,
+    -11.405000000000001
+   ],
+   [
+    203.1147,
+    -7.6299999999999955
+   ],
+   [
+    203.5387,
+    -3.823999999999998
+   ],
+   [
+    203.6797,
+    0.0
+   ],
+   [
+    203.6097,
+    1.913000000000011
+   ],
+   [
+    203.5387,
+    3.8240000000000123
+   ],
+   [
+    203.1147,
+    7.6299999999999955
+   ],
+   [
+    202.4097,
+    11.405000000000001
+   ],
+   [
+    201.4277,
+    15.131
+   ],
+   [
+    200.1717,
+    18.793000000000006
+   ],
+   [
+    198.6467,
+    22.375
+   ],
+   [
+    196.8607,
+    25.86099999999999
+   ],
+   [
+    194.8197,
+    29.236999999999995
+   ],
+   [
+    192.5337,
+    32.488
+   ],
+   [
+    190.0117,
+    35.599999999999994
+   ],
+   [
+    187.2637,
+    38.56100000000001
+   ],
+   [
+    184.3027,
+    41.357
+   ],
+   [
+    181.1407,
+    43.976
+   ],
+   [
+    177.7907,
+    46.406000000000006
+   ],
+   [
+    174.2687,
+    48.63900000000001
+   ],
+   [
+    170.58769999999998,
+    50.662000000000006
+   ],
+   [
+    166.7657,
+    52.468999999999994
+   ],
+   [
+    162.8167,
+    54.05099999999999
+   ],
+   [
+    158.7597,
+    55.40199999999999
+   ],
+   [
+    154.6097,
+    56.514999999999986
+   ],
+   [
+    150.3877,
+    57.38499999999999
+   ],
+   [
+    145.8947,
+    58.028999999999996
+   ],
+   [
+    141.7937,
+    58.385999999999996
+   ],
+   [
+    137.4597,
+    58.510999999999996
+   ],
+   [
+    132.9107,
+    58.36699999999999
+   ],
+   [
+    128.8107,
+    58.00999999999999
+   ],
+   [
+    124.53269999999999,
+    57.38499999999999
+   ],
+   [
+    120.1027,
+    56.459
+   ],
+   [
+    116.1597,
+    55.40199999999999
+   ],
+   [
+    112.1027,
+    54.05099999999999
+   ],
+   [
+    108.1537,
+    52.468999999999994
+   ],
+   [
+    104.3317,
+    50.662000000000006
+   ],
+   [
+    100.6507,
+    48.63900000000001
+   ],
+   [
+    97.1277,
+    46.406000000000006
+   ],
+   [
+    93.7787,
+    43.976
+   ],
+   [
+    90.6167,
+    41.357
+   ],
+   [
+    87.6557,
+    38.56100000000001
+   ],
+   [
+    84.9087,
+    35.601
+   ],
+   [
+    82.3857,
+    32.488
+   ],
+   [
+    80.0997,
+    29.236999999999995
+   ],
+   [
+    78.0587,
+    25.86099999999999
+   ],
+   [
+    76.2727,
+    22.373999999999995
+   ],
+   [
+    74.7477,
+    18.793000000000006
+   ],
+   [
+    73.4917,
+    15.131
+   ],
+   [
+    72.5097,
+    11.405000000000001
+   ],
+   [
+    71.8047,
+    7.6299999999999955
+   ]
+  ],
+  "control_outside": -1.0327749260961132,
+  "control_wing": {
+   "grams": 383.90999999999997,
+   "cg_body": [
+    130.82513544693663,
+    5.609034579052603,
+    21.39889758160432
+   ],
+   "missing": [
+    "Wing-L"
+   ],
+   "rows": [
+    {
+     "cgx": 133.42,
+     "world": [
+      134.49553421688123,
+      5.609034579052603,
+      59.50389744686727
+     ],
+     "combined": [
+      134.7811022581804,
+      5.215383860030032,
+      55.53349249196091
+     ],
+     "tip": 43.610447077835545,
+     "edge": 4,
+     "margin": 52.903141844886676
+    },
+    {
+     "cgx": 140.52,
+     "world": [
+      141.5685164031703,
+      5.609034579052603,
+      58.88509208364669
+     ],
+     "combined": [
+      141.357644657217,
+      5.215383860030032,
+      54.958119954495686
+     ],
+     "tip": 43.808471574218714,
+     "edge": 59,
+     "margin": 52.71854306649915
+    }
+   ]
+  },
+  "mass_sensitivity": [
+   {
+    "gear_g": 3.6,
+    "ok": true,
+    "tips": [
+     45.8863340994178,
+     46.04090734857753
+    ],
+    "cg_body_z": 22.480466321910622
+   },
+   {
+    "gear_g": 7.59,
+    "ok": true,
+    "tips": [
+     45.96618548588288,
+     46.12527804527698
+    ],
+    "cg_body_z": 22.26069740204535
+   },
+   {
+    "gear_g": 27.64,
+    "ok": true,
+    "tips": [
+     46.34725470285846,
+     46.52739276649663
+    ],
+    "cg_body_z": 21.22510940857698
+   }
+  ]
+ },
+ "gear_grams": 25.47,
+ "gear_parts": [
+  "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n7/r1/units/u4/parts/BL-stand.npz",
+  "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n7/r1/units/u4/parts/BR-stand.npz",
+  "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n7/r1/units/u4/parts/N-stand.npz",
+  "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n7/r1/units/u4/parts/WL-stand.npz",
+  "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n7/r1/units/u4/parts/WR-stand.npz"
+ ],
+ "sliced_3mf_sha256": "81801c92fcd1599bcd2ae7e504527b2ae39e0e64eb1b4ec7c1ab3041b9d77e2f",
+ "stand_stl_sha256": "60f8046c7c4748aec0d1029ffed4854b1dfb358398f4f54181f9be616f7212bd",
+ "fails": [
+  "G-STAND peg fit (deposited D5 peg vs frozen k13 P1 socket, 0.15-0.25)"
+ ],
+ "log": [
+  "D5 pivot (socket-shoulder centre, old display frame) [138.83734, 0.03543, 43.05616]; socket.slice(34K) centroid [138.83734, 0.03543] (prism: same XY); rotation -10.00 deg about +Y; loft 393 rulings, A 33.861 mm2 at z 27.00 -> rotated shoulder 33.460 mm2",
+  "GATE G-STAND N6 rebuild D15 rebuild equals shipped s7/stand.npz ((1634, 3) / (1634, 3)) -> PASS",
+  "GATE G-STAND D8 matrix reproducible D15 then -7.00 deg about +Y through [138.83734, 0.03543, 43.05616] vs run4/d8.json D8: max |dM| 0.00e+00 (<= 1e-9) -> PASS",
+  "GATE G-STAND D5 composition D5 = D15 then -10.00 deg about +Y through [138.83734, 0.03543, 43.05616]; D8 then -3.00 deg about the same centre: max |dM| 1.42e-14 (<= 1e-9) -> PASS",
+  "GATE G-STAND D8 stand reproducible same code with pitch 8 (rotation -7.00, loft z 27.00) rebuilds run4/stand.npz ((1465, 3) / (1465, 3)) -> PASS",
+  "GATE G-STAND D5 pitch fuselage datum 5.0000 deg nose-up in the posed world (5.00 +- 0.05) -> PASS",
+  "CONTROL G-STAND D5 pitch (D15 matrix) D15 15.0000 deg -> NEGATIVE CONTROL OK",
+  "CONTROL G-STAND D5 pitch (D8 matrix) D8 8.0000 deg -> NEGATIVE CONTROL OK",
+  "GATE G-STAND A2 shoulder above the loft start rotated shoulder section world z 42.334..43.805: lowest 42.334, 15.334 above the z 27.00 loft start (>= 1.00) -> PASS",
+  "CONTROL G-STAND A2 shoulder (loft start raised to z 41.344, 0.99 under the lowest shoulder point) lowest 42.334 - start 41.344 = 0.990 (< 1.00) -> NEGATIVE CONTROL OK",
+  "INFO A2 neck kept 0.9790 (z 42.30) >= 0.90 with the loft starting at the ruled z 27.00: no fallback",
+  "GATE G-STAND one body status Error.NoError, bodies 1, topology flags none, volume 38938.92 mm3 (N6 38836.82) -> PASS",
+  "GATE G-STAND base+neck below z 27.00 unchanged symmetric difference -1.78e-15 mm3 (vol 38023.2710 vs N6 38023.2710) -> PASS",
+  "GATE G-STAND neck kept min neck section 0.9790 of N6 at z 42.30 over z 0.05..42.30 (361 sections; >= 0.90) -> PASS",
+  "INFO shoulder transition band z 42.33..43.06 (rotated shoulder plane crosses; sections include the peg): ratio 0.917..1.083",
+  "CONTROL G-STAND neck kept (0.50 of the neck width cut at z 34.65, 10.21 mm3 removed) min ratio 0.6380 at z 34.35 -> NEGATIVE CONTROL OK",
+  "GATE G-STAND airframe D5: airframe to neck/base static worst Fuselage-1 1.058 (>= 0.50; fuselage seat zone 1.0 below the shoulder excluded: 0.191), insertion sweep along the socket axis [-0.17365, 0.0, 0.98481] worst Fuselage-1 0.165 at the seated end (static) (head frame; c3_interfaces hull bound 0.162) (>= 0.15), swept 0.00e+00 mm3, 13 parts in ROI -> PASS",
+  "CONTROL G-STAND sweep (0.03 obstruction in the insertion path) box 0.50 x 0.50 x 0.50 on Fuselage-1, 0.03 inside the swept envelope (x_env 134.570 head frame), static gap 0.395: swept 7.50e-03 mm3, min 0.000 -> NEGATIVE CONTROL OK",
+  "CONTROL G-STAND static (neck grown 0.10 into nearest airframe witness) witness Fuselage-1 gap 1.058 -> pushed 1.058+0.10: overlap 0.0032 mm3, gap 0.000 -> NEGATIVE CONTROL OK",
+  "BASELINE N6 D15 baseline: airframe to neck/base static worst Fuselage-1 1.199 (>= 0.50; fuselage seat zone 1.0 below the shoulder excluded: 0.191), insertion sweep along the socket axis [0.0, 0.0, 1.0] worst Fuselage-1 0.165 at the seated end (static) (head frame; c3_interfaces hull bound 0.121) (>= 0.15), swept 0.00e+00 mm3, 11 parts in ROI",
+  "GATE G-STAND P6 slice 1h 39m 39s 28.98 g, 0 colour changes, warnings '', plate G-code sha256 50516a364845de32815d035f579fe501f403530ea4c3b2b778ad8bd06027626a (s9 00caaf77cc317527ca1d06e588dc9127fbcda2edfb89825a976096bc0c7ab857), offset [-9.4597, 128.0, -0.0] (s7 [-9.459699999999998, 128.0, -0.0]); bambu temp removed 2 -> PASS",
+  "GATE G-STAND peg fit (deposited D5 peg vs frozen k13 P1 socket, 0.15-0.25) 1057/1125 witnesses, tight 8 loose 2, min lower 0.095 max upper 0.269 -> FAIL",
+  "BASELINE N6 s9 peg vs the same P1: 1057/1125 witnesses, tight 2 loose 2, min lower 0.095 max upper 0.257",
+  "INFO peg fit D5 vs N6 per witness (1057 paired): |d lower| max 0.011 mean 0.003, |d upper| max 0.011 mean 0.003; out-of-band D5 [40, 41, 83, 84, 450, 452, 454, 465, 467, 469], N6 [40, 41, 83, 84], new [450, 452, 454, 465, 467, 469]",
+  "CONTROL G-STAND peg fit (peg offset 0.30) lower gap -0.205 (< 0.15) -> NEGATIVE CONTROL OK",
+  "GATE G-STAND roof stop deposited peg top 53.479 (head frame), lowest printed roof in the key footprint 53.574, gap 0.095 (N6 s9: 53.480 / 53.574 / 0.094) -> PASS",
+  "GATE G-STAND tip CG 133.42 aircraft 383.91 g (gear 25.47 g, 5 gear parts) body CG y -0.000 z 21.33, world CG [134.49, -0.0, 59.44], stand 28.98 g, combined [134.78, 0.0, 55.47], min tip 46.31 deg at edge 4 (>= 10; inventory complete True, |CG y| <= 0.10) -> PASS",
+  "GATE G-STAND tip CG 140.52 aircraft 383.91 g (gear 25.47 g, 5 gear parts) body CG y -0.000 z 21.33, world CG [141.56, -0.0, 58.82], stand 28.98 g, combined [141.35, 0.0, 54.9], min tip 46.49 deg at edge 91 (>= 10; inventory complete True, |CG y| <= 0.10) -> PASS",
+  "GATE G-STAND tip gear-mass sensitivity gear grams [3.6, 7.59, 27.64] -> min tip per mass [45.89, 45.97, 46.35] deg (CG 133.42 / 140.52), worst 45.89 (>= 10 at every mass) -> PASS",
+  "CONTROL G-STAND tip (CG 1.0 outside the base) -1.03 deg (must be < 0) -> NEGATIVE CONTROL OK",
+  "CONTROL G-STAND tip (Wing-L omitted from the mass) missing ['Wing-L'], body CG y 5.609, tips [43.61, 43.81] -> NEGATIVE CONTROL OK"
+ ]
+}

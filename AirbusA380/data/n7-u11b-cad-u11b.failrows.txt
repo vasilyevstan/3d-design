@@ -1,0 +1,16 @@
+GATE G-V1  WR-stand forward drag brace (A9 s3 own-axis extension, flat end) reverted                     FAIL -> FALLBACK ruled flat-cut end not deposited (G-WIDTH: t 0.98 missing, isolated start L136
+GATE G-V1  WL-stand forward drag brace (A9 s3 own-axis extension, flat end) reverted                     FAIL -> FALLBACK ruled flat-cut end not deposited (G-WIDTH: t 0.98 missing, isolated start L136
+SUPERSEDED by A10 s2: GATE G-V3 WR-stand stay end gap in [0.03,0.10] 0.1908 -> retired (A9 s3 superseded by A10 s2); replacement A10-S2 gate OK: GATE A10-S2 /WR-stand/u9/stay/u10        CAD vertical g
+SUPERSEDED by A10 s2: NEGATIVE CONTROL G-V3 +0.10 extension WR-stand stay (A9: must intersect) intersection 0.00000 -> retired (A9 s3 superseded by A10 s2); replacement A10-S2 controls OK: /WR-stand/u
+GATE G-V3  WR-stand drag brace (u8-fb2, reverted) end gap (as-seated) centre 0.6102 surface 0.2363 inter 0.000000 sweep 0.2363 FAIL -> FALLBACK disclosed 'drag brace unchanged from u8-fb2, 0.610 short
+SUPERSEDED by A10 s2: GATE G-V3 WL-stand stay end gap in [0.03,0.10] 0.1908 -> retired (A9 s3 superseded by A10 s2); replacement A10-S2 gate OK: GATE A10-S2 /WL-stand/u9/stay/u10        CAD vertical g
+SUPERSEDED by A10 s2: NEGATIVE CONTROL G-V3 +0.10 extension WL-stand stay (A9: must intersect) intersection 0.00000 -> retired (A9 s3 superseded by A10 s2); replacement A10-S2 controls OK: /WL-stand/u
+GATE G-V3  WL-stand drag brace (u8-fb2, reverted) end gap (as-seated) centre 0.6102 surface 0.2363 inter 0.000000 sweep 0.2363 FAIL -> FALLBACK disclosed 'drag brace unchanged from u8-fb2, 0.610 short
+  EVIDENCE ruled own-axis N-stand brace gap to N doors >= 0.30         0.162        FAIL
+GATE G-V3  N-stand brace (A9 s3 own-axis extension)     N-stand brace gap to N doors >= 0.30 0.162 FAIL -> FALLBACK member reverted to u8-fb2 (likeness-item fallback), disclosed
+SUPERSEDED by A10 s2: GATE G-V3 BR-stand brace end gap in [0.03,0.10] 0.2151 -> retired (A9 s3 superseded by A10 s2); replacement A10-S2 gate OK: GATE A10-S2 /BR-stand/u9/brace/u10       CAD vertical 
+SUPERSEDED by A10 s2: NEGATIVE CONTROL G-V3 +0.10 extension BR-stand brace (A9: must intersect) intersection 0.00000 -> retired (A9 s3 superseded by A10 s2); replacement A10-S2 controls OK: /BR-stand/
+SUPERSEDED by A10 s2: GATE G-V3 BL-stand brace end gap in [0.03,0.10] 0.2151 -> retired (A9 s3 superseded by A10 s2); replacement A10-S2 gate OK: GATE A10-S2 /BL-stand/u9/brace/u10       CAD vertical 
+SUPERSEDED by A10 s2: NEGATIVE CONTROL G-V3 +0.10 extension BL-stand brace (A9: must intersect) intersection 0.00000 -> retired (A9 s3 superseded by A10 s2); replacement A10-S2 controls OK: /BL-stand/
+SUMMARY rows 68 fail 0; controls 9 bad 0; fallbacks 5 (disclosed); superseded by A10 s2 8 (4 rows, 4 controls; replacement met 8/8) -> PASS with fallback
+exit 0

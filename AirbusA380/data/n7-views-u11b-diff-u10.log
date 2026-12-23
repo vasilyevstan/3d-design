@@ -1,0 +1,93 @@
+owner-cam-after-ams.png                    vs views-u10 changed px    1265 (0.185%) bbox [507, 248, 697, 350]
+owner-cam-after-grey.png                   vs views-u10 changed px    1210 (0.177%) bbox [507, 249, 697, 350]
+owner-cam-before-ams.png                   vs views-u10 changed px       0 (0.000%) bbox None
+owner-cam-before-grey.png                  vs views-u10 changed px       0 (0.000%) bbox None
+owner-cam-world-after-ams.png              vs views-u10 changed px    1264 (0.185%) bbox [608, 209, 691, 246]
+owner-cam-world-after-grey.png             vs views-u10 changed px    1200 (0.176%) bbox [609, 209, 691, 246]
+owner-cam-world-before-ams.png             vs views-u10 changed px       0 (0.000%) bbox None
+owner-cam-world-before-grey.png            vs views-u10 changed px       0 (0.000%) bbox None
+r04-full-after-ams.png                     vs views-u10 changed px     119 (0.012%) bbox [343, 453, 367, 474]
+r04-full-after-grey.png                    vs views-u10 changed px     109 (0.011%) bbox [343, 454, 367, 474]
+r04-full-before-ams.png                    vs views-u10 changed px       0 (0.000%) bbox None
+r04-full-before-grey.png                   vs views-u10 changed px       0 (0.000%) bbox None
+stand-blg-after-ams.png                    vs views-u10 changed px    4238 (0.265%) bbox [764, 335, 900, 397]
+stand-blg-after-grey.png                   vs views-u10 changed px    4002 (0.250%) bbox [765, 335, 900, 396]
+stand-blg-before-ams.png                   vs views-u10 changed px       0 (0.000%) bbox None
+stand-blg-before-grey.png                  vs views-u10 changed px       0 (0.000%) bbox None
+stand-blg-side-after-ams.png               vs views-u10 changed px    1933 (0.121%) bbox [753, 316, 881, 368]
+stand-blg-side-after-grey.png              vs views-u10 changed px    1777 (0.111%) bbox [753, 316, 881, 368]
+stand-blg-side-before-ams.png              vs views-u10 changed px       0 (0.000%) bbox None
+stand-blg-side-before-grey.png             vs views-u10 changed px       0 (0.000%) bbox None
+stand-gear-side-ortho-after-ams.png        vs views-u10 changed px     745 (0.096%) bbox [743, 176, 823, 229]
+stand-gear-side-ortho-after-grey.png       vs views-u10 changed px     684 (0.088%) bbox [744, 176, 823, 229]
+stand-gear-side-ortho-before-ams.png       vs views-u10 changed px       0 (0.000%) bbox None
+stand-gear-side-ortho-before-grey.png      vs views-u10 changed px       0 (0.000%) bbox None
+stand-nlg-after-ams.png                    vs views-u10 changed px       0 (0.000%) bbox None
+stand-nlg-after-grey.png                   vs views-u10 changed px       0 (0.000%) bbox None
+stand-nlg-before-ams.png                   vs views-u10 changed px       0 (0.000%) bbox None
+stand-nlg-before-grey.png                  vs views-u10 changed px       0 (0.000%) bbox None
+stand-nlg-side-after-ams.png               vs views-u10 changed px       0 (0.000%) bbox None
+stand-nlg-side-after-grey.png              vs views-u10 changed px       0 (0.000%) bbox None
+stand-nlg-side-before-ams.png              vs views-u10 changed px       0 (0.000%) bbox None
+stand-nlg-side-before-grey.png             vs views-u10 changed px       0 (0.000%) bbox None
+stand-side-after-ams.png                   vs views-u10 changed px      23 (0.001%) bbox [805, 586, 819, 590]
+stand-side-after-grey.png                  vs views-u10 changed px      21 (0.001%) bbox [806, 586, 819, 590]
+stand-side-before-ams.png                  vs views-u10 changed px       0 (0.000%) bbox None
+stand-side-before-grey.png                 vs views-u10 changed px       0 (0.000%) bbox None
+stand-wlg-after-ams.png                    vs views-u10 changed px    2374 (0.148%) bbox [987, 448, 1077, 495]
+stand-wlg-after-grey.png                   vs views-u10 changed px    2272 (0.142%) bbox [987, 448, 1077, 494]
+stand-wlg-before-ams.png                   vs views-u10 changed px       0 (0.000%) bbox None
+stand-wlg-before-grey.png                  vs views-u10 changed px       0 (0.000%) bbox None
+stand-wlg-side-after-ams.png               vs views-u10 changed px    1935 (0.121%) bbox [1292, 483, 1419, 535]
+stand-wlg-side-after-grey.png              vs views-u10 changed px    1755 (0.110%) bbox [1292, 484, 1419, 535]
+stand-wlg-side-before-ams.png              vs views-u10 changed px       0 (0.000%) bbox None
+stand-wlg-side-before-grey.png             vs views-u10 changed px       0 (0.000%) bbox None
+table-gear-side-ortho-after-ams.png        vs views-u10 changed px       0 (0.000%) bbox None
+table-gear-side-ortho-after-grey.png       vs views-u10 changed px       0 (0.000%) bbox None
+table-gear-side-ortho-before-ams.png       vs views-u10 changed px       0 (0.000%) bbox None
+table-gear-side-ortho-before-grey.png      vs views-u10 changed px       0 (0.000%) bbox None
+table-side-after-ams.png                   vs views-u10 changed px       0 (0.000%) bbox None
+table-side-after-grey.png                  vs views-u10 changed px       0 (0.000%) bbox None
+table-side-before-ams.png                  vs views-u10 changed px       0 (0.000%) bbox None
+table-side-before-grey.png                 vs views-u10 changed px       0 (0.000%) bbox None
+z04-main-after-ams.png                     vs views-u10 changed px       0 (0.000%) bbox None
+z04-main-after-grey.png                    vs views-u10 changed px       0 (0.000%) bbox None
+z04-main-before-ams.png                    vs views-u10 changed px       0 (0.000%) bbox None
+z04-main-before-grey.png                   vs views-u10 changed px       0 (0.000%) bbox None
+z04-main-world-after-ams.png               vs views-u10 changed px    1052 (0.110%) bbox [287, 213, 351, 271]
+z04-main-world-after-grey.png              vs views-u10 changed px     990 (0.103%) bbox [287, 213, 351, 259]
+z04-main-world-before-ams.png              vs views-u10 changed px       0 (0.000%) bbox None
+z04-main-world-before-grey.png             vs views-u10 changed px       0 (0.000%) bbox None
+GATE BEFORE (30 published-N6 'before' renders == views-u10, 0 px each): PASS
+owner-cam-after-ams.png                    u10 control vs views-u10 changed px 0
+owner-cam-after-grey.png                   u10 control vs views-u10 changed px 0
+owner-cam-world-after-ams.png              u10 control vs views-u10 changed px 0
+owner-cam-world-after-grey.png             u10 control vs views-u10 changed px 0
+r04-full-after-ams.png                     u10 control vs views-u10 changed px 0
+r04-full-after-grey.png                    u10 control vs views-u10 changed px 0
+stand-blg-after-ams.png                    u10 control vs views-u10 changed px 0
+stand-blg-after-grey.png                   u10 control vs views-u10 changed px 0
+stand-blg-side-after-ams.png               u10 control vs views-u10 changed px 0
+stand-blg-side-after-grey.png              u10 control vs views-u10 changed px 0
+stand-gear-side-ortho-after-ams.png        u10 control vs views-u10 changed px 0
+stand-gear-side-ortho-after-grey.png       u10 control vs views-u10 changed px 0
+stand-nlg-after-ams.png                    u10 control vs views-u10 changed px 0
+stand-nlg-after-grey.png                   u10 control vs views-u10 changed px 0
+stand-nlg-side-after-ams.png               u10 control vs views-u10 changed px 0
+stand-nlg-side-after-grey.png              u10 control vs views-u10 changed px 0
+stand-side-after-ams.png                   u10 control vs views-u10 changed px 0
+stand-side-after-grey.png                  u10 control vs views-u10 changed px 0
+stand-wlg-after-ams.png                    u10 control vs views-u10 changed px 0
+stand-wlg-after-grey.png                   u10 control vs views-u10 changed px 0
+stand-wlg-side-after-ams.png               u10 control vs views-u10 changed px 0
+stand-wlg-side-after-grey.png              u10 control vs views-u10 changed px 0
+table-gear-side-ortho-after-ams.png        u10 control vs views-u10 changed px 0
+table-gear-side-ortho-after-grey.png       u10 control vs views-u10 changed px 0
+table-side-after-ams.png                   u10 control vs views-u10 changed px 0
+table-side-after-grey.png                  u10 control vs views-u10 changed px 0
+z04-main-after-ams.png                     u10 control vs views-u10 changed px 0
+z04-main-after-grey.png                    u10 control vs views-u10 changed px 0
+z04-main-world-after-ams.png               u10 control vs views-u10 changed px 0
+z04-main-world-after-grey.png              u10 control vs views-u10 changed px 0
+GATE U10-CONTROL (30 diff-u10 renders == views-u10 'after', 0 px each): PASS
+CONTROL detector on owner-cam before vs after (D15 vs D5): 214560 px -> NEGATIVE CONTROL OK

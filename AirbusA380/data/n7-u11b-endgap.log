@@ -1,0 +1,22 @@
+GATE A10-S2 /WR-stand/u9/stay/u10        CAD vertical gap (as-seated, insertion direction, 14049 footprint columns) 0.2012 (>= 0.20) form flat cut parallel to the fitted skin (kept) -> PASS
+NEGATIVE CONTROL A10-S2 /WR-stand/u9/stay/u10        u9 end recorded gap 0.0631 (>= 0.20) -> FAIL -> OK
+GATE A10-S2 /WR-stand/u10/wbrace         CAD vertical gap (as-seated, insertion direction, 10432 footprint columns) 0.2502 (>= 0.25) form u8-fb2 rod, hemispherical cap (kept) -> PASS
+NEGATIVE CONTROL A10-S2 /WR-stand/u10/wbrace         u8-fb2 end recorded gap -0.1855 (>= 0.25) -> FAIL -> OK
+GATE A10-S2 /WL-stand/u9/stay/u10        CAD vertical gap (as-seated, insertion direction, 14049 footprint columns) 0.2012 (>= 0.20) form flat cut parallel to the fitted skin (kept) -> PASS
+NEGATIVE CONTROL A10-S2 /WL-stand/u9/stay/u10        u9 end recorded gap 0.0631 (>= 0.20) -> FAIL -> OK
+GATE A10-S2 /WL-stand/u10/wbrace         CAD vertical gap (as-seated, insertion direction, 10432 footprint columns) 0.2502 (>= 0.25) form u8-fb2 rod, hemispherical cap (kept) -> PASS
+NEGATIVE CONTROL A10-S2 /WL-stand/u10/wbrace         u8-fb2 end recorded gap -0.1855 (>= 0.25) -> FAIL -> OK
+GATE A10-S2 /BR-stand/u9/brace/u10       CAD vertical gap (as-seated, insertion direction, 10294 footprint columns) 0.2312 (>= 0.23) form flat cut parallel to the fitted skin (kept) -> PASS
+NEGATIVE CONTROL A10-S2 /BR-stand/u9/brace/u10       u9 end recorded gap 0.0615 (>= 0.23) -> FAIL -> OK
+GATE A10-S2 /BL-stand/u9/brace/u10       CAD vertical gap (as-seated, insertion direction, 10294 footprint columns) 0.2312 (>= 0.23) form flat cut parallel to the fitted skin (kept) -> PASS
+NEGATIVE CONTROL A10-S2 /BL-stand/u9/brace/u10       u9 end recorded gap 0.0615 (>= 0.23) -> FAIL -> OK
+NEGATIVE CONTROL A10-S2 /WR-stand/u10/wbrace         ctl-ext10: +0.10 along the own axis -> vgap 0.1713 (>= 0.25) -> FAIL -> OK
+NEGATIVE CONTROL A10-S2 /WL-stand/u10/wbrace         ctl-ext10: +0.10 along the own axis -> vgap 0.1713 (>= 0.25) -> FAIL -> OK
+NEGATIVE CONTROL A10-S2 /BR-stand/u9/brace/u10       ctl-ext10: +0.10 along the own axis -> vgap 0.1180 (>= 0.20) -> FAIL -> OK
+NEGATIVE CONTROL A10-S2 /BL-stand/u9/brace/u10       ctl-ext10: +0.10 along the own axis -> vgap 0.1180 (>= 0.20) -> FAIL -> OK
+NEGATIVE CONTROL A10-S2 /WR-stand/u9/stay/u10        ctl-stay10: +0.10 along the own axis -> vgap 0.1034 (>= 0.20) -> FAIL -> OK
+NEGATIVE CONTROL A10-S2 /WL-stand/u9/stay/u10        ctl-stay10: +0.10 along the own axis -> vgap 0.1034 (>= 0.20) -> FAIL -> OK
+NEGATIVE CONTROL A10-S2 /BR-stand/u9/brace/u10       ctl-bb10: +0.10 along the own axis -> vgap 0.1180 (>= 0.20) -> FAIL -> OK
+NEGATIVE CONTROL A10-S2 /BL-stand/u9/brace/u10       ctl-bb10: +0.10 along the own axis -> vgap 0.1180 (>= 0.20) -> FAIL -> OK
+A10-S2 production PASS (0 fail); controls 0 PASSED (BAD)
+exit 0

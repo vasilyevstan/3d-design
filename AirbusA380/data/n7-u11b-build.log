@@ -1,0 +1,46 @@
+  a6 seat delta N-stand: ruled print dz +0.0250 (+ control offset +0.0000) = body +0.0250; grid snap would be -0.0050 (not used)
+  a5 seat snap N-stand dz +0.0250 face print z 17.7500 grid residual +0.0300
+  a5 flange chamfer {'deg': 45.0, 'tau': 0.0, 'body_deg': 45.0, 'w': np.float64(0.31), 'rim_height_lost': np.float64(0.31), 'rim_land': np.float64(0.24), 'z_under': np.float64(15.45), 'vol_removed': 0.3285}
+N-stand bodies 1 P [18.127  0.     0.69 ] rake -8.50 exposed 2.600 cyl 10.723 web 0.68 vol {'white': 36.66, 'alloy': 23.63, 'charcoal': 53.96} print bbox [-2.86, -3.01, 0.0, 2.86, 3.01, 21.06]
+  u10 WR stay: A10 s2 vertical gap 0.2000 (u9 0.0631) -> shortened 0.1412 along the own axis (cut plane -0.1309 along n) -> 0.2012 at [134.645  20.799]
+  u9 WR stay: p0 [134.3  24.9   7.5] E [134.3    20.481  12.785] d [ 0.     -0.6414  0.7672] n [-0.061 -0.311  0.948] g_cad +0.0553 (as-seated 0.060) fit rms 0.0000
+  u10 WR forward drag brace (u8-fb2 form): A10 s2 vertical gap 0.2500 (u8-fb2 -0.1855) -> shortened 0.5518 along the own axis -> 0.2502 at [130.757  24.817]
+  u10 WR stay: A10 s2 vertical gap 0.2000 (u9 0.0631) -> shortened 0.1412 along the own axis (cut plane -0.1309 along n) -> 0.2012 at [134.645  20.799]
+  u9 WR stay: p0 [134.3  24.9   7.5] E [134.3    20.481  12.785] d [ 0.     -0.6414  0.7672] n [-0.061 -0.311  0.948] g_cad +0.0553 (as-seated 0.060) fit rms 0.0000
+  u10 WR forward drag brace (u8-fb2 form): A10 s2 vertical gap 0.2500 (u8-fb2 -0.1855) -> shortened 0.5518 along the own axis -> 0.2502 at [130.757  24.817]
+  a5 seat snap WR-stand dz +0.1135 face print z 14.6231 grid residual +0.0231
+WR-stand bodies 1 P [134.584  24.912   1.15 ] rake 0.80 exposed 2.870 cyl 8.231 web 0.67 vol {'white': 53.75, 'alloy': 65.08, 'charcoal': 154.83} print bbox [-6.2, -4.27, 0.0, 6.2, 4.27, 18.24]
+  a5 seat snap WL-stand dz +0.1135 face print z 14.6231 grid residual +0.0231
+WL-stand bodies 1 P [134.584 -24.912   1.15 ] rake 0.80 exposed 2.870 cyl 8.231 web 0.67 vol {'white': 53.75, 'alloy': 65.08, 'charcoal': 154.83} print bbox [-6.2, -4.27, 0.0, 6.2, 4.27, 18.24]
+  u10 BR V2 lip: outside the P1 land (7167 cells, 2.867 mm2) the flange underside rises 0.062 -> 0.300 thick; vol -0.0861
+  u10 BR V2 fallback 2: vertical cut at |Y| 10.000: vol 13.317 -> 11.742
+  u11 loft fit at [148.     10.528]: 9729/9729 columns, rms 0.0002 max 0.0007
+  u11b BR: {'bgap': '0.23', 'fill': True, 'clip': 'plane', 'trim': '10.000', 'fill_vol': 1.4709618677762866, 'fill_bbox': [147.1999969482422, 10.0, 7.646, 148.8000030517578, 11.553, 8.288000373840331], 'fill_top_cad': 8.288000373840331}
+  u11 BR cylinder top: loft - 0.240 as-seated (datum -0.075), ext vol 2.0336 z 7.6460..8.7707; tenon clip |Y|>=10.00 below 8.970 as-seated (CAD 9.045): vol -0.24255
+  u10 BR brace: A10 s2 vertical gap 0.2300 (u9 0.0615) -> shortened 0.2040 along the own axis (cut plane -0.1579 along n) -> 0.2312 at [149.825  10.553]
+  u9 BR brace: p0 [148.2    10.528   6.2  ] E [149.7    10.528   8.532] d [0.541 0.    0.841] n [-0.016 -0.366  0.93 ] g_cad -0.0098 (as-seated 0.060) fit rms 0.0020
+  a6 seat delta BR-stand: ruled print dz +0.0514 (+ control offset +0.0000) = body +0.0522; grid snap would be -0.0386 (not used)
+  u10 BR V2 lip: outside the P1 land (7167 cells, 2.867 mm2) the flange underside rises 0.062 -> 0.300 thick; vol -0.0861
+  u10 BR V2 fallback 2: vertical cut at |Y| 10.000: vol 13.317 -> 11.742
+  u11b BR: {'bgap': '0.23', 'fill': True, 'clip': 'plane', 'trim': '10.000', 'fill_vol': 1.4709824242818446, 'fill_bbox': [147.1999969482422, 10.0, 7.698192927850927, 148.8000030517578, 11.553, 8.340193301691258], 'fill_top_cad': np.float64(8.340193301691258)}
+  u11 BR cylinder top: loft - 0.240 as-seated (datum -0.075), ext vol 1.8936 z 7.6982..8.7707; tenon clip |Y|>=10.00 below 8.970 as-seated (CAD 9.045): vol -0.22650
+  u10 BR brace: A10 s2 vertical gap 0.2300 (u9 0.0615) -> shortened 0.2040 along the own axis (cut plane -0.1579 along n) -> 0.2312 at [149.825  10.553]
+  u9 BR brace: p0 [148.2    10.528   6.2  ] E [149.7    10.528   8.532] d [0.541 0.    0.841] n [-0.016 -0.366  0.93 ] g_cad -0.0098 (as-seated 0.060) fit rms 0.0020
+  a5 seat snap BR-stand dz +0.0514 face print z 10.1300 grid residual -0.0300
+  a5 flange chamfer {'deg': 45.0, 'tau': 10.0, 'body_deg': 55.0, 'w': np.float64(0.0854), 'rim_height_lost': np.float64(0.122), 'rim_land': np.float64(0.24), 'z_under': np.float64(7.9482), 'vol_removed': 0.0405}
+BR-stand bodies 1 P [148.361  10.528   0.6  ] rake 2.70 exposed 3.600 cyl 1.914 web 0.68 vol {'white': 20.27, 'alloy': 101.25, 'charcoal': 232.25} print bbox [-9.6, -4.16, 0.0, 9.6, 4.16, 13.8]
+  a5 seat snap BL-stand dz +0.0514 face print z 10.1300 grid residual -0.0300
+  a5 flange chamfer {'deg': 45.0, 'tau': 10.0, 'body_deg': 55.0, 'w': np.float64(0.0854), 'rim_height_lost': np.float64(0.122), 'rim_land': np.float64(0.24), 'z_under': np.float64(7.9482), 'vol_removed': 0.0405}
+BL-stand bodies 1 P [148.361 -10.528   0.6  ] rake 2.70 exposed 3.600 cyl 1.914 web 0.68 vol {'white': 20.27, 'alloy': 101.25, 'charcoal': 232.25} print bbox [-9.6, -4.16, 0.0, 9.6, 4.16, 13.8]
+  a5 seat snap N-table dz +0.0501 face print z 16.0400 grid residual -0.0000
+  a5 flange chamfer {'deg': 45.0, 'tau': 0.0, 'body_deg': 45.0, 'w': np.float64(0.31), 'rim_height_lost': np.float64(0.31), 'rim_land': np.float64(0.24), 'z_under': np.float64(15.4501), 'vol_removed': 0.3285}
+N-table bodies 1 P [19.876  0.     2.4  ] rake -1.80 exposed 0.728 cyl 10.729 web 1.44 vol {'white': 35.09, 'alloy': 21.87, 'charcoal': 53.96} print bbox [-3.52, -3.01, 0.0, 3.52, 3.01, 19.38]
+  a5 seat snap WR-table dz +0.0718 face print z 14.2400 grid residual +0.0000
+WR-table bodies 1 P [134.3    24.912   2.83 ] rake 0.00 exposed 1.189 cyl 8.231 web 1.47 vol {'white': 54.02, 'alloy': 63.43, 'charcoal': 154.83} print bbox [-6.2, -4.3, 0.0, 6.2, 4.3, 17.12]
+  a5 seat snap WL-table dz +0.0718 face print z 14.2400 grid residual +0.0000
+WL-table bodies 1 P [134.3   -24.912   2.83 ] rake 0.00 exposed 1.189 cyl 8.231 web 1.47 vol {'white': 54.02, 'alloy': 63.43, 'charcoal': 154.83} print bbox [-6.2, -4.3, 0.0, 6.2, 4.3, 17.12]
+  a5 seat snap BR-table dz -0.0380 face print z 8.1200 grid residual -0.0000
+BR-table bodies 1 P [147.9    10.528   2.8  ] rake 0.00 exposed 1.391 cyl 1.915 web 1.79 vol {'white': 21.75, 'alloy': 100.69, 'charcoal': 232.25} print bbox [-9.6, -4.16, 0.0, 9.6, 4.16, 11.48]
+  a5 seat snap BL-table dz -0.0380 face print z 8.1200 grid residual -0.0000
+BL-table bodies 1 P [147.9   -10.528   2.8  ] rake 0.00 exposed 1.391 cyl 1.915 web 1.79 vol {'white': 21.75, 'alloy': 100.69, 'charcoal': 232.25} print bbox [-9.6, -4.16, 0.0, 9.6, 4.16, 11.48]
+MEMGUARD done rc 0 peak RSS 2.46 GB

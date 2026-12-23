@@ -1,0 +1,3 @@
+C5 exit 2 wall 1 s output_written no 08:15:20
+MAIN exit 0 wall 652 s end 08:26:12
+run.sh exit 0

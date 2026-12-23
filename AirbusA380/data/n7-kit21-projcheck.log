@@ -1,0 +1,11 @@
+CMD /Users/stanvasilyev/.copilot/session-state/12735012-4491-402b-80f4-5fe130e0a430/files/stand-env/bin/python -u scripts/kit21_projcheck.py out/AirbusA380.gcode.3mf out/editable-3mf/AirbusA380-P2S.3mf out/editable-3mf/AirbusA380-gear-P2S.3mf
+GATE K-PROJ plates: PASS (7 print plates = airframe 4 + gear 3 project plates, byte-equal, md5 OK)
+GATE K-PROJ objects: PASS (airframe 13 kept object files incl. N-doors, gear 14 object files byte-equal to published N6; replaced: airframe object_13 (P6 stand))
+NEGATIVE CONTROL OK K-PROJ: P1 one byte flipped in the print file -> FAIL
+NEGATIVE CONTROL OK K-PROJ: gear plate 1 (P4) one byte flipped in the project -> FAIL
+NEGATIVE CONTROL OK K-PROJ: gear plates 2/3 swapped -> FAIL
+NEGATIVE CONTROL OK K-PROJ: published N6 airframe project in place of the kit-21 one -> FAIL
+NEGATIVE CONTROL OK K-PROJ: airframe plate 4 md5 member wrong -> FAIL
+NEGATIVE CONTROL OK K-PROJ: N-doors object file with its last byte changed -> FAIL
+K-PROJ PASS
+exit 0

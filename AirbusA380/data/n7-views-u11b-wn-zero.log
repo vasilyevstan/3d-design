@@ -1,0 +1,21 @@
+WN units N : 8/8 parts npz sha256-identical (u11b adds none), units.json {'N-stand': True, 'N-table': True}, seat dz -0.025/-0.025 same, as-seated v+f {'white': True, 'alloy': True, 'charcoal': True} -> ZERO
+WN units WR: 8/8 parts npz sha256-identical (u11b adds none), units.json {'WR-stand': True, 'WR-table': True}, seat dz -0.005/-0.005 same, as-seated v+f {'white': True, 'alloy': True, 'charcoal': True} -> ZERO
+WN units WL: 8/8 parts npz sha256-identical (u11b adds none), units.json {'WL-stand': True, 'WL-table': True}, seat dz -0.005/-0.005 same, as-seated v+f {'white': True, 'alloy': True, 'charcoal': True} -> ZERO
+GATE WN-UNITS-ZERO (N/WR/WL u11b == u10: parts npz sha256, units.json entries, seats, as-seated v+f): PASS
+CONTROL same comparator, u9 vs u11b WR/WL-stand white (A10 STAY 1 changed them): {'WR': {'white_npz_sha256_identical': False, 'white_v_f_identical': False}, 'WL': {'white_npz_sha256_identical': False, 'white_v_f_identical': False}} -> NEGATIVE CONTROL OK
+INFO BR/BL u10 -> u11b (A13 scope): {'BR': {'changed_files': ['BR-stand-alloy.npz', 'BR-stand-white.npz', 'BR-stand.npz'], 'files_added_in_u11b': [], 'units_json_stand_identical': False}, 'BL': {'changed_files': ['BL-stand-alloy.npz', 'BL-stand-white.npz', 'BL-stand.npz'], 'files_added_in_u11b': [], 'units_json_stand_identical': False}}
+WN pixels stand-wlg-after-ams.png        BLG hidden: u10 vs u11b 0 px; control (WL/N white +0.050 mm) vs u11b 8148 px
+WN pixels stand-wlg-after-grey.png       BLG hidden: u10 vs u11b 0 px; control (WL/N white +0.050 mm) vs u11b 7173 px
+WN pixels stand-wlg-side-after-ams.png   BLG hidden: u10 vs u11b 0 px; control (WL/N white +0.050 mm) vs u11b 1297 px
+WN pixels stand-wlg-side-after-grey.png  BLG hidden: u10 vs u11b 0 px; control (WL/N white +0.050 mm) vs u11b 1180 px
+WN pixels stand-nlg-after-ams.png        BLG hidden: u10 vs u11b 0 px; control (WL/N white +0.050 mm) vs u11b 5597 px
+WN pixels stand-nlg-after-grey.png       BLG hidden: u10 vs u11b 0 px; control (WL/N white +0.050 mm) vs u11b 5164 px
+WN pixels stand-nlg-side-after-ams.png   BLG hidden: u10 vs u11b 0 px; control (WL/N white +0.050 mm) vs u11b 2060 px
+WN pixels stand-nlg-side-after-grey.png  BLG hidden: u10 vs u11b 0 px; control (WL/N white +0.050 mm) vs u11b 1999 px
+WN pixels stand-nlg-after-ams.png        full render: u11b vs views-u10 0 px
+WN pixels stand-nlg-after-grey.png       full render: u11b vs views-u10 0 px
+WN pixels stand-nlg-side-after-ams.png   full render: u11b vs views-u10 0 px
+WN pixels stand-nlg-side-after-grey.png  full render: u11b vs views-u10 0 px
+INFO stand-wlg full vs BLG-hidden (u11b): {'ams': 62917, 'grey': 62683} px (the BLG is in the WLG frame; hiding it removes the BR/BL change)
+GATE WN-PIXEL-ZERO (BLG-hidden WLG/NLG close-ups u11b == u10, full NLG close-ups u11b == views-u10, 0 px each): PASS
+CONTROL WL-stand white and N-stand white moved +0.050 mm along body z: every shot differs -> NEGATIVE CONTROL OK

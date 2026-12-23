@@ -1,0 +1,37 @@
+{
+ "source": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n7/r1/u11b/gates/gjoint/seats.json",
+ "source_sha256": "8ca81365bafd838cdfcf7d1bba75d946e5e92822c92ff05c4200f8912f8d3a09",
+ "source_kind": "u11b G-JOINT seats (u11b/gates/gjoint/seats.json, == u10 seats 8ca81365; A13 u11b, marker 07:30:38)",
+ "applied_key": "stand = absolute_offset (as-seated = CAD + dz along body z, applied once; A9 s2, C03)",
+ "applied_dz": {
+  "N": -0.025,
+  "WR": -0.005,
+  "WL": -0.005,
+  "BR": -0.075,
+  "BL": -0.075
+ },
+ "absolute_offset": {
+  "N-stand": -0.025,
+  "WR-stand": -0.005,
+  "WL-stand": -0.005,
+  "BR-stand": -0.075,
+  "BL-stand": -0.075
+ },
+ "deviation_from_design": {
+  "N-stand": 0.0,
+  "WR-stand": -0.005,
+  "WL-stand": -0.005,
+  "BR-stand": -0.022807072149072703,
+  "BL-stand": -0.022807072149072703
+ },
+ "design_datum": {
+  "N-stand": -0.025,
+  "WR-stand": 0.0,
+  "WL-stand": 0.0,
+  "BR-stand": -0.052192927850927294,
+  "BL-stand": -0.052192927850927294
+ },
+ "note": "A9 5.8: plain keys, 'stand' and 'table' = absolute_offset = the as-printed seat offset dz along body z vs the unit's CAD placement (+ = unit higher; use for placement, as n7_a6_seated.py does); deviation_from_design = absolute_offset - design_datum (the A6 delta-shifted design seat), the residual gated at +-0.03 (use for comparison)",
+ "units_src": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n7/r1/u11b/units",
+ "units_label": "u11b"
+}

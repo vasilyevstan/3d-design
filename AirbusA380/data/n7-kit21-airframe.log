@@ -1,0 +1,7 @@
+CMD /Users/stanvasilyev/.copilot/session-state/12735012-4491-402b-80f4-5fe130e0a430/files/stand-env/bin/python -u scripts/kit21_airframe.py out/editable-3mf/AirbusA380-P2S.3mf
+airframe plate 1: sha db98090076df MATCH, md5 OK
+airframe plate 2: sha eb4d13c3d952 MATCH, md5 OK
+airframe plate 3: sha 106e8fd7e89b MATCH, md5 OK
+airframe plate 4: sha 50516a364845 MATCH, md5 OK
+doors mesh identical to published: True; wrote out/editable-3mf/AirbusA380-P2S.3mf (56145938 bytes) sha256 f83b3266d7c6b4993cffc8ab430d07a4ce229c98f9cad811809e9030afa8d3dd
+exit 0

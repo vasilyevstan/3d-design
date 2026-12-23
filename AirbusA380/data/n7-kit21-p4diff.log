@@ -1,0 +1,41 @@
+CMD /Users/stanvasilyev/.copilot/session-state/12735012-4491-402b-80f4-5fe130e0a430/files/stand-env/bin/python -u scripts/kit21_p4diff.py /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n7/r1/u11b/p4/sliced.3mf reslice/p4-reopened.3mf
+p4/sliced.3mf vs reslice/p4-reopened.3mf: layers 175 / 175, same z list True
+  FAILED L1 z 0.200: footprint XOR 0.0589 mm2 | Inner wall/T1 dlen +0.013 mm dvol +0.0024 mm3 hausdorff 0.027 mm; Outer wall/T1 dlen -0.008 mm dvol -0.0009 mm3 hausdorff 0.033 mm
+  FAILED L5 z 0.680: footprint XOR 0.0162 mm2 | paths within 0.025 mm, length/volume equal
+  FAILED L8 z 1.040: footprint XOR 0.0355 mm2 | Outer wall/T1 dlen +0.006 mm dvol +0.0004 mm3 hausdorff 0.032 mm
+  FAILED L9 z 1.160: footprint XOR 0.0309 mm2 | Outer wall/T1 dlen +0.001 mm dvol +0.0000 mm3 hausdorff 0.026 mm
+  FAILED L10 z 1.280: footprint XOR 0.0152 mm2 | paths within 0.025 mm, length/volume equal
+  FAILED L12 z 1.520: footprint XOR 0.0477 mm2 | paths within 0.025 mm, length/volume equal
+  FAILED L13 z 1.640: footprint XOR 0.0248 mm2 | paths within 0.025 mm, length/volume equal
+  FAILED L14 z 1.760: footprint XOR 0.0659 mm2 | paths within 0.025 mm, length/volume equal
+  FAILED L16 z 2.000: footprint XOR 0.1043 mm2 | Outer wall/T1 dlen +0.002 mm dvol +0.0003 mm3 hausdorff 0.025 mm
+  FAILED L17 z 2.120: footprint XOR 0.0200 mm2 | paths within 0.025 mm, length/volume equal
+  FAILED L20 z 2.480: footprint XOR 0.0644 mm2 | paths within 0.025 mm, length/volume equal
+  FAILED L22 z 2.720: footprint XOR 0.0160 mm2 | paths within 0.025 mm, length/volume equal
+  FAILED L25 z 3.080: footprint XOR 0.0149 mm2 | paths within 0.025 mm, length/volume equal
+  FAILED L26 z 3.200: footprint XOR 0.0441 mm2 | Outer wall/T2 dlen +0.000 mm dvol +0.0000 mm3 hausdorff 0.026 mm
+  FAILED L27 z 3.320: footprint XOR 0.0309 mm2 | paths within 0.025 mm, length/volume equal
+  FAILED L28 z 3.440: footprint XOR 0.0429 mm2 | Outer wall/T1 dlen +0.022 mm dvol +0.0010 mm3 hausdorff 0.028 mm
+  FAILED L29 z 3.560: footprint XOR 0.0451 mm2 | paths within 0.025 mm, length/volume equal
+  FAILED L30 z 3.680: footprint XOR 0.0681 mm2 | Outer wall/T1 dlen +0.002 mm dvol +0.0001 mm3 hausdorff 0.025 mm
+  FAILED L32 z 3.920: footprint XOR 0.0133 mm2 | paths within 0.025 mm, length/volume equal
+  FAILED L33 z 4.040: footprint XOR 0.0262 mm2 | paths within 0.025 mm, length/volume equal
+  FAILED L37 z 4.520: footprint XOR 0.0399 mm2 | Outer wall/T1 dlen -0.001 mm dvol -0.0000 mm3 hausdorff 0.027 mm
+  FAILED L39 z 4.760: footprint XOR 0.0155 mm2 | Outer wall/T1 dlen -0.004 mm dvol -0.0002 mm3 hausdorff 0.031 mm
+  FAILED L40 z 4.880: footprint XOR 0.0332 mm2 | Outer wall/T1 dlen +0.001 mm dvol +0.0000 mm3 hausdorff 0.026 mm
+  FAILED L41 z 5.000: footprint XOR 0.0187 mm2 | Outer wall/T1 dlen +0.005 mm dvol +0.0002 mm3 hausdorff 0.030 mm
+  FAILED L42 z 5.120: footprint XOR 0.0294 mm2 | Outer wall/T1 dlen -0.008 mm dvol -0.0003 mm3 hausdorff 0.031 mm
+  FAILED L65 z 7.880: footprint XOR 0.0199 mm2 | paths within 0.025 mm, length/volume equal
+  FAILED L78 z 9.440: footprint XOR 0.0333 mm2 | Outer wall/T0 dlen +0.001 mm dvol +0.0000 mm3 hausdorff 0.029 mm
+  FAILED L84 z 10.160: footprint XOR 0.0199 mm2 | Inner wall/T0 dlen -0.002 mm dvol -0.0001 mm3 hausdorff 0.027 mm; Outer wall/T0 dlen +0.030 mm dvol +0.0013 mm3 hausdorff 0.042 mm
+  FAILED L87 z 10.520: footprint XOR 0.0148 mm2 | Inner wall/T0 dlen +0.015 mm dvol +0.0006 mm3 hausdorff 0.028 mm
+  FAILED L95 z 11.480: footprint XOR 0.0443 mm2 | Inner wall/T0 dlen +0.011 mm dvol +0.0013 mm3 hausdorff 0.024 mm
+  FAILED L98 z 11.840: footprint XOR 0.0119 mm2 | paths within 0.025 mm, length/volume equal
+  FAILED L100 z 12.080: footprint XOR 0.0610 mm2 | Outer wall/T0 dlen +1.063 mm dvol +0.0361 mm3 hausdorff 0.202 mm
+  FAILED L104 z 12.560: footprint XOR 0.0272 mm2 | Inner wall/T0 dlen -0.003 mm dvol +0.0005 mm3 hausdorff 0.027 mm
+  FAILED L111 z 13.400: footprint XOR 0.0159 mm2 | paths within 0.025 mm, length/volume equal
+  FAILED L113 z 13.640: footprint XOR 0.0200 mm2 | paths within 0.025 mm, length/volume equal
+  FAILED L114 z 13.760: footprint XOR 0.0119 mm2 | paths within 0.025 mm, length/volume equal
+layers failing the deposit rule: 36 [1, 5, 8, 9, 10, 12, 13, 14, 16, 17, 20, 22, 25, 26, 27, 28, 29, 30, 32, 33, 37, 39, 40, 41, 42, 65, 78, 84, 87, 95, 98, 100, 104, 111, 113, 114]
+whole plate volume per feature/tool that differs by > 0.001 mm3: Inner wall/T0 +0.0030 mm3, Outer wall/T0 +0.0377 mm3
+exit 0

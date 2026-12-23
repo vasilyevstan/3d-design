@@ -1,0 +1,15 @@
+lip BR-stand {'faces_u10': 497, 'faces_u11': 497, 'faces_common': 497, 'vol_u10': 0.6277783535489074, 'vol_u11': 0.6277783535489077, 'ok': True}
+lip BL-stand {'faces_u10': 551, 'faces_u11': 569, 'faces_common': 542, 'vol_u10': 0.6277783535488793, 'vol_u11': 0.6277783535488795, 'ok': True}
+BR-stand dz -0.075 zone faces u10 497 u11b 497 only-u10 0 only-u11b 0
+BL-stand dz -0.075 zone faces u10 551 u11b 569 only-u10 9 only-u11b 27
+  only-u10 centroids [[148.8202, -9.9454, 7.9982], [148.8575, -10.0011, 7.9982], [147.2, -10.5384, 8.4485], [147.2, -10.5706, 8.4455], [148.8, -10.352, 8.3564], [148.8, -10.8947, 8.4022], [147.1367, -9.9979, 8.3102], [148.8581, -9.9527, 8.0102], [148.9844, -9.9843, 8.3107]]
+  only-u11b centroids [[148.8236, -9.9454, 7.9982], [148.7985, -9.9592, 7.9982], [148.8519, -9.9862, 7.9982], [147.2, -10.2737, 8.4485], [147.2, -10.5547, 8.4489], [147.2, -10.5578, 8.4502], [147.2, -10.5645, 8.453], [147.2, -10.5711, 8.4557], [147.2, -10.5777, 8.4585], [147.2, -10.5844, 8.4613], [147.2, -10.591, 8.4641], [148.8, -10.3403, 8.4483]]
+  u10-only tri max nearest-vertex dist 0.00e+00
+  u10-only tri max nearest-vertex dist 5.23e-02
+  u10-only tri max nearest-vertex dist 7.32e-01
+  u10-only tri max nearest-vertex dist 7.32e-01
+  u10-only tri max nearest-vertex dist 7.88e-01
+  u10-only tri max nearest-vertex dist 7.88e-01
+  u10-only tri max nearest-vertex dist 0.00e+00
+  u10-only tri max nearest-vertex dist 0.00e+00
+  u10-only tri max nearest-vertex dist 0.00e+00

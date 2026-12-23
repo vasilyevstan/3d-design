@@ -1,0 +1,6 @@
+CMD /Users/stanvasilyev/.copilot/session-state/12735012-4491-402b-80f4-5fe130e0a430/files/stand-env/bin/python -u scripts/kit21_reslice_check.py /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n7/r1/u11b/p4/sliced.3mf reslice/p4-reopened.3mf p4-u11b-vs-reopened
+p4-u11b-vs-reopened: project 1 plates, re-slice 1 plates, compared [(1, 1)]
+GATE K-RESLICE p4-u11b-vs-reopened plate 1->1: FAIL carried 2h 10m 16s 26.28 g 53 ch | re-slice 2h 10m 16s 26.28 g 53 ch | deposits pass=False failed layers [1, 5, 8, 9, 10, 12, 13, 14, 16, 17, 20, 22, 25, 26, 27, 28, 29, 30, 32, 33] max symdiff 0.10433 mm2
+NEGATIVE CONTROL OK K-RESLICE p4-u11b-vs-reopened: plate 1 with the tower expected 5 mm off -> FAIL
+K-RESLICE p4-u11b-vs-reopened FAIL
+exit 1

@@ -1,0 +1,64 @@
+{
+ "u11b(kit-21 reopened P4 f0eaf62e)": {
+  "gate": {
+   "pass_": true,
+   "n": 1,
+   "rec": {
+    "comp": 1,
+    "vox": 1068204,
+    "attached": true,
+    "proud": 0.76,
+    "face_width": 1.5,
+    "face_along": 0.48,
+    "face_area": 0.7027,
+    "pass": true
+   },
+   "why": "all predicates pass"
+  },
+  "K-SPUR": {
+   "pass_": false,
+   "n": 1,
+   "rec": {
+    "comp": 1,
+    "vox": 854328,
+    "attached": true,
+    "proud": 0.75,
+    "face_width": 0.06,
+    "face_along": 0.08,
+    "face_area": 0.0063,
+    "pass": false
+   },
+   "why": "face width 0.060 < 0.45"
+  },
+  "K-CUT": {
+   "pass_": false,
+   "n": 1,
+   "rec": {
+    "comp": 1,
+    "vox": 851178,
+    "attached": true,
+    "proud": 0.25,
+    "face_width": 0.0,
+    "face_along": 0.0,
+    "face_area": 0.0,
+    "pass": false
+   },
+   "why": "proud 0.250 < 0.40; face width 0.000 < 0.45"
+  },
+  "K-FLOAT": {
+   "pass_": false,
+   "n": 2,
+   "rec": {
+    "comp": 1,
+    "vox": 157971,
+    "attached": false,
+    "proud": 0.76,
+    "face_width": 1.5,
+    "face_along": 0.48,
+    "face_area": 0.7027,
+    "pass": false
+   },
+   "why": "not attached to the barrel (connectivity)"
+  }
+ }
+}

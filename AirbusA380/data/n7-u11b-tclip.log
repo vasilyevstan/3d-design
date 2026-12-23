@@ -1,0 +1,14 @@
+  u11 loft fit at [148.     10.528]: 9729/9729 columns, rms 0.0002 max 0.0007
+GATE T-CLIP BR-stand (a) white outside D2.05+0.005 cyl |Y|>=10 z_as 7.80..8.95 (brace member excluded): -0.000000 mm3 (r1.030) 0.000000 mm3 (r1.0275) (<=0.001) -> PASS
+GATE T-CLIP BR-stand (b) cylinder-top gap skin-top on 1745/32353 disc columns outside the socket footprint: in 0.24+-0.02 1711 (98.1 %, >=95 %), min 0.0477 med 0.2400 max 2.1732 -> PASS
+GATE T-CLIP BR-stand (c) horizontal white faces below the skin at |Y|>=10 z_as>=7.80 (cyl-top faces excluded 0): area 0.0000 groups [] -> PASS
+GATE T-CLIP BL-stand (a) white outside D2.05+0.005 cyl |Y|>=10 z_as 7.80..8.95 (brace member excluded): 0.000000 mm3 (r1.030) 0.000000 mm3 (r1.0275) (<=0.001) -> PASS
+GATE T-CLIP BL-stand (b) cylinder-top gap skin-top on 1745/32353 disc columns outside the socket footprint: in 0.24+-0.02 1711 (98.1 %, >=95 %), min 0.0477 med 0.2400 max 2.1732 -> PASS
+GATE T-CLIP BL-stand (c) horizontal white faces below the skin at |Y|>=10 z_as>=7.80 (cyl-top faces excluded 0): area 0.0000 groups [] -> PASS
+CONTROL T-CLIP u10 BR-stand (a): 0.2162 mm3 (r1.0275) bbox [146.7128, 10.0, 7.875, 150.0242, 11.628, 9.025] -> NEGATIVE CONTROL OK
+CONTROL T-CLIP u10 BR-stand (c): area 3.9489 groups [{'z_as': np.float64(7.923), 'facing': 'up', 'area': np.float64(2.6465), 'depth_max': 0.8607, 'ymin': 9.9585, 'ymax': 11.553, 'xmin': 146.986, 'xmax': 149.0118}, {'z_as': np.float64(8.235), 'facing': 'down', 'area': np.float64(1.3024), 'depth_max': 0.4887, 'ymin': 10.0, 'ymax': 11.628, 'xmin': 147.2, 'xmax': 148.8}] -> NEGATIVE CONTROL OK
+CONTROL T-CLIP twin skin-0.60 BR-stand (b): in 0.24+-0.02 0/1745 (0.0 %), med gap 0.5744 -> NEGATIVE CONTROL OK
+GATE LIP-ID BR-stand inboard lip zone |Y|<=9.999 z_as 7.80..8.40: vol u10 0.627778 u11 0.627778, XOR 0.00e+00 / 0.00e+00; slices symdiff {'slice_8.3102': '0.0e+00', 'slice_8.3000': '0.0e+00', 'slice_8.2000': '0.0e+00', 'slice_8.0000': '0.0e+00', 'slice_7.9500': '0.0e+00'}; faces common 497/497 (u10) 497 (u11) -> PASS
+GATE LIP-ID BL-stand inboard lip zone |Y|<=9.999 z_as 7.80..8.40: vol u10 0.627778 u11 0.627778, XOR 4.16e-17 / 0.00e+00; slices symdiff {'slice_8.3102': '0.0e+00', 'slice_8.3000': '0.0e+00', 'slice_8.2000': '0.0e+00', 'slice_8.0000': '0.0e+00', 'slice_7.9500': '0.0e+00'}; faces common 542/551 (u10) 569 (u11) -> PASS
+MEMGUARD done rc 0 peak RSS 0.59 GB
+tclip exit 0

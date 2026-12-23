@@ -1,0 +1,445 @@
+{
+ "threshold": 8,
+ "against": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n7/r1/views-u10/raw",
+ "shots": {
+  "owner-cam-after-ams.png": {
+   "changed_px": 1265,
+   "frac": 0.00185,
+   "bbox": [
+    507,
+    248,
+    697,
+    350
+   ]
+  },
+  "owner-cam-after-grey.png": {
+   "changed_px": 1210,
+   "frac": 0.00177,
+   "bbox": [
+    507,
+    249,
+    697,
+    350
+   ]
+  },
+  "owner-cam-before-ams.png": {
+   "changed_px": 0,
+   "frac": 0.0,
+   "bbox": null
+  },
+  "owner-cam-before-grey.png": {
+   "changed_px": 0,
+   "frac": 0.0,
+   "bbox": null
+  },
+  "owner-cam-world-after-ams.png": {
+   "changed_px": 1264,
+   "frac": 0.00185,
+   "bbox": [
+    608,
+    209,
+    691,
+    246
+   ]
+  },
+  "owner-cam-world-after-grey.png": {
+   "changed_px": 1200,
+   "frac": 0.00176,
+   "bbox": [
+    609,
+    209,
+    691,
+    246
+   ]
+  },
+  "owner-cam-world-before-ams.png": {
+   "changed_px": 0,
+   "frac": 0.0,
+   "bbox": null
+  },
+  "owner-cam-world-before-grey.png": {
+   "changed_px": 0,
+   "frac": 0.0,
+   "bbox": null
+  },
+  "r04-full-after-ams.png": {
+   "changed_px": 119,
+   "frac": 0.00012,
+   "bbox": [
+    343,
+    453,
+    367,
+    474
+   ]
+  },
+  "r04-full-after-grey.png": {
+   "changed_px": 109,
+   "frac": 0.00011,
+   "bbox": [
+    343,
+    454,
+    367,
+    474
+   ]
+  },
+  "r04-full-before-ams.png": {
+   "changed_px": 0,
+   "frac": 0.0,
+   "bbox": null
+  },
+  "r04-full-before-grey.png": {
+   "changed_px": 0,
+   "frac": 0.0,
+   "bbox": null
+  },
+  "stand-blg-after-ams.png": {
+   "changed_px": 4238,
+   "frac": 0.00265,
+   "bbox": [
+    764,
+    335,
+    900,
+    397
+   ]
+  },
+  "stand-blg-after-grey.png": {
+   "changed_px": 4002,
+   "frac": 0.0025,
+   "bbox": [
+    765,
+    335,
+    900,
+    396
+   ]
+  },
+  "stand-blg-before-ams.png": {
+   "changed_px": 0,
+   "frac": 0.0,
+   "bbox": null
+  },
+  "stand-blg-before-grey.png": {
+   "changed_px": 0,
+   "frac": 0.0,
+   "bbox": null
+  },
+  "stand-blg-side-after-ams.png": {
+   "changed_px": 1933,
+   "frac": 0.00121,
+   "bbox": [
+    753,
+    316,
+    881,
+    368
+   ]
+  },
+  "stand-blg-side-after-grey.png": {
+   "changed_px": 1777,
+   "frac": 0.00111,
+   "bbox": [
+    753,
+    316,
+    881,
+    368
+   ]
+  },
+  "stand-blg-side-before-ams.png": {
+   "changed_px": 0,
+   "frac": 0.0,
+   "bbox": null
+  },
+  "stand-blg-side-before-grey.png": {
+   "changed_px": 0,
+   "frac": 0.0,
+   "bbox": null
+  },
+  "stand-gear-side-ortho-after-ams.png": {
+   "changed_px": 745,
+   "frac": 0.00096,
+   "bbox": [
+    743,
+    176,
+    823,
+    229
+   ]
+  },
+  "stand-gear-side-ortho-after-grey.png": {
+   "changed_px": 684,
+   "frac": 0.00088,
+   "bbox": [
+    744,
+    176,
+    823,
+    229
+   ]
+  },
+  "stand-gear-side-ortho-before-ams.png": {
+   "changed_px": 0,
+   "frac": 0.0,
+   "bbox": null
+  },
+  "stand-gear-side-ortho-before-grey.png": {
+   "changed_px": 0,
+   "frac": 0.0,
+   "bbox": null
+  },
+  "stand-nlg-after-ams.png": {
+   "changed_px": 0,
+   "frac": 0.0,
+   "bbox": null
+  },
+  "stand-nlg-after-grey.png": {
+   "changed_px": 0,
+   "frac": 0.0,
+   "bbox": null
+  },
+  "stand-nlg-before-ams.png": {
+   "changed_px": 0,
+   "frac": 0.0,
+   "bbox": null
+  },
+  "stand-nlg-before-grey.png": {
+   "changed_px": 0,
+   "frac": 0.0,
+   "bbox": null
+  },
+  "stand-nlg-side-after-ams.png": {
+   "changed_px": 0,
+   "frac": 0.0,
+   "bbox": null
+  },
+  "stand-nlg-side-after-grey.png": {
+   "changed_px": 0,
+   "frac": 0.0,
+   "bbox": null
+  },
+  "stand-nlg-side-before-ams.png": {
+   "changed_px": 0,
+   "frac": 0.0,
+   "bbox": null
+  },
+  "stand-nlg-side-before-grey.png": {
+   "changed_px": 0,
+   "frac": 0.0,
+   "bbox": null
+  },
+  "stand-side-after-ams.png": {
+   "changed_px": 23,
+   "frac": 1e-05,
+   "bbox": [
+    805,
+    586,
+    819,
+    590
+   ]
+  },
+  "stand-side-after-grey.png": {
+   "changed_px": 21,
+   "frac": 1e-05,
+   "bbox": [
+    806,
+    586,
+    819,
+    590
+   ]
+  },
+  "stand-side-before-ams.png": {
+   "changed_px": 0,
+   "frac": 0.0,
+   "bbox": null
+  },
+  "stand-side-before-grey.png": {
+   "changed_px": 0,
+   "frac": 0.0,
+   "bbox": null
+  },
+  "stand-wlg-after-ams.png": {
+   "changed_px": 2374,
+   "frac": 0.00148,
+   "bbox": [
+    987,
+    448,
+    1077,
+    495
+   ]
+  },
+  "stand-wlg-after-grey.png": {
+   "changed_px": 2272,
+   "frac": 0.00142,
+   "bbox": [
+    987,
+    448,
+    1077,
+    494
+   ]
+  },
+  "stand-wlg-before-ams.png": {
+   "changed_px": 0,
+   "frac": 0.0,
+   "bbox": null
+  },
+  "stand-wlg-before-grey.png": {
+   "changed_px": 0,
+   "frac": 0.0,
+   "bbox": null
+  },
+  "stand-wlg-side-after-ams.png": {
+   "changed_px": 1935,
+   "frac": 0.00121,
+   "bbox": [
+    1292,
+    483,
+    1419,
+    535
+   ]
+  },
+  "stand-wlg-side-after-grey.png": {
+   "changed_px": 1755,
+   "frac": 0.0011,
+   "bbox": [
+    1292,
+    484,
+    1419,
+    535
+   ]
+  },
+  "stand-wlg-side-before-ams.png": {
+   "changed_px": 0,
+   "frac": 0.0,
+   "bbox": null
+  },
+  "stand-wlg-side-before-grey.png": {
+   "changed_px": 0,
+   "frac": 0.0,
+   "bbox": null
+  },
+  "table-gear-side-ortho-after-ams.png": {
+   "changed_px": 0,
+   "frac": 0.0,
+   "bbox": null
+  },
+  "table-gear-side-ortho-after-grey.png": {
+   "changed_px": 0,
+   "frac": 0.0,
+   "bbox": null
+  },
+  "table-gear-side-ortho-before-ams.png": {
+   "changed_px": 0,
+   "frac": 0.0,
+   "bbox": null
+  },
+  "table-gear-side-ortho-before-grey.png": {
+   "changed_px": 0,
+   "frac": 0.0,
+   "bbox": null
+  },
+  "table-side-after-ams.png": {
+   "changed_px": 0,
+   "frac": 0.0,
+   "bbox": null
+  },
+  "table-side-after-grey.png": {
+   "changed_px": 0,
+   "frac": 0.0,
+   "bbox": null
+  },
+  "table-side-before-ams.png": {
+   "changed_px": 0,
+   "frac": 0.0,
+   "bbox": null
+  },
+  "table-side-before-grey.png": {
+   "changed_px": 0,
+   "frac": 0.0,
+   "bbox": null
+  },
+  "z04-main-after-ams.png": {
+   "changed_px": 0,
+   "frac": 0.0,
+   "bbox": null
+  },
+  "z04-main-after-grey.png": {
+   "changed_px": 0,
+   "frac": 0.0,
+   "bbox": null
+  },
+  "z04-main-before-ams.png": {
+   "changed_px": 0,
+   "frac": 0.0,
+   "bbox": null
+  },
+  "z04-main-before-grey.png": {
+   "changed_px": 0,
+   "frac": 0.0,
+   "bbox": null
+  },
+  "z04-main-world-after-ams.png": {
+   "changed_px": 1052,
+   "frac": 0.0011,
+   "bbox": [
+    287,
+    213,
+    351,
+    271
+   ]
+  },
+  "z04-main-world-after-grey.png": {
+   "changed_px": 990,
+   "frac": 0.00103,
+   "bbox": [
+    287,
+    213,
+    351,
+    259
+   ]
+  },
+  "z04-main-world-before-ams.png": {
+   "changed_px": 0,
+   "frac": 0.0,
+   "bbox": null
+  },
+  "z04-main-world-before-grey.png": {
+   "changed_px": 0,
+   "frac": 0.0,
+   "bbox": null
+  }
+ },
+ "before_gate": "PASS",
+ "u10_control": {
+  "owner-cam-after-ams.png": 0,
+  "owner-cam-after-grey.png": 0,
+  "owner-cam-world-after-ams.png": 0,
+  "owner-cam-world-after-grey.png": 0,
+  "r04-full-after-ams.png": 0,
+  "r04-full-after-grey.png": 0,
+  "stand-blg-after-ams.png": 0,
+  "stand-blg-after-grey.png": 0,
+  "stand-blg-side-after-ams.png": 0,
+  "stand-blg-side-after-grey.png": 0,
+  "stand-gear-side-ortho-after-ams.png": 0,
+  "stand-gear-side-ortho-after-grey.png": 0,
+  "stand-nlg-after-ams.png": 0,
+  "stand-nlg-after-grey.png": 0,
+  "stand-nlg-side-after-ams.png": 0,
+  "stand-nlg-side-after-grey.png": 0,
+  "stand-side-after-ams.png": 0,
+  "stand-side-after-grey.png": 0,
+  "stand-wlg-after-ams.png": 0,
+  "stand-wlg-after-grey.png": 0,
+  "stand-wlg-side-after-ams.png": 0,
+  "stand-wlg-side-after-grey.png": 0,
+  "table-gear-side-ortho-after-ams.png": 0,
+  "table-gear-side-ortho-after-grey.png": 0,
+  "table-side-after-ams.png": 0,
+  "table-side-after-grey.png": 0,
+  "z04-main-after-ams.png": 0,
+  "z04-main-after-grey.png": 0,
+  "z04-main-world-after-ams.png": 0,
+  "z04-main-world-after-grey.png": 0
+ },
+ "u10_control_gate": "PASS",
+ "detector_control": {
+  "pair": "owner-cam before vs after (ams)",
+  "changed_px": 214560,
+  "result": "NEGATIVE CONTROL OK"
+ }
+}

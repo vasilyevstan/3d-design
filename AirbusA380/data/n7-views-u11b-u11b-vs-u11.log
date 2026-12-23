@@ -1,0 +1,31 @@
+INFO u11b as-seated vs views-u11 (u11 as-seated) after renders, changed px (>8/255):
+owner-cam-after-ams 170 bbox [634,249,697,289]
+owner-cam-after-grey 154 bbox [634,249,696,288]
+owner-cam-world-after-ams 159 bbox [623,210,691,239]
+owner-cam-world-after-grey 151 bbox [623,210,691,239]
+r04-full-after-ams 9 bbox [346,453,355,467]
+r04-full-after-grey 6 bbox [346,454,353,467]
+stand-blg-after-ams 345 bbox [772,337,899,383]
+stand-blg-after-grey 330 bbox [772,337,899,383]
+stand-blg-side-after-ams 177 bbox [769,317,880,365]
+stand-blg-side-after-grey 161 bbox [769,317,880,353]
+stand-gear-side-ortho-after-ams 75 bbox [754,177,822,229]
+stand-gear-side-ortho-after-grey 68 bbox [754,177,822,229]
+stand-nlg-after-ams 0
+stand-nlg-after-grey 0
+stand-nlg-side-after-ams 0
+stand-nlg-side-after-grey 0
+stand-side-after-ams 2 bbox [813,586,817,589]
+stand-side-after-grey 2 bbox [813,586,817,589]
+stand-wlg-after-ams 217 bbox [1008,449,1076,489]
+stand-wlg-after-grey 208 bbox [1008,449,1076,489]
+stand-wlg-side-after-ams 177 bbox [1308,485,1419,520]
+stand-wlg-side-after-grey 165 bbox [1308,485,1419,520]
+table-gear-side-ortho-after-ams 0
+table-gear-side-ortho-after-grey 0
+table-side-after-ams 0
+table-side-after-grey 0
+z04-main-after-ams 0
+z04-main-after-grey 0
+z04-main-world-after-ams 113 bbox [288,213,327,258]
+z04-main-world-after-grey 105 bbox [288,213,327,258]

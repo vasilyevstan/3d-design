@@ -46,6 +46,8 @@ model, the candidate and the evidence.
   failures. The A380 cockpit shadow was on the right; both new intersections were on the left. At an inlay rim,
   identify the exposed neighbour by cancelling only exact reverse pairs across colours. Keep the individual
   meshes' topology checks: a valid exterior angle cannot prove a valid joint.
+- **An approach photo is the gear-down reference.** A real A380 lifting off has the body-gear bogie close to level. The N7 attitude
+  (5° nose-up, wing gear +14°, body gear +5° to the world) came from a calibrated photo datum, not from a remembered "take-off" pose.
 
 ## Printing (Bambu P2S, 0.4 mm nozzle, AMS)
 - Walls and rods must be ≥ 0.45 mm in the print orientation, and engraving ≥ 0.3 mm wide and deep. Thinner features vanish in slicing.
@@ -279,6 +281,17 @@ model, the candidate and the evidence.
   other shipped file must be a sealed input or identical to main.
 - **Replay the bed-edge rim on the packed plates.** The C31 P3 brim reached 1.84 mm from the bed edge against the 4 mm rule. The rim
   gate had not been part of the sealed case.
+- **One threshold per question.** A12 filtered over-cap stock with a 0.025 mm erosion radius, and A13 also stopped on any filtered
+  run wider than 0.020. A 22 µm ribbon passed the first and failed the second, so one ruling pass was spent reconciling them. A
+  ruling must not carry two limits for the same measurement, nor targets that contradict each other.
+- **Pair a deposit to the surface it is judged against.** Inside a socket mouth, the first P1 bead above the stand's lip is a
+  socket-wall step, not the skin. Measured to the wall, the lip read 2.08 mm over a 0.60 cap; measured to the skin, it read 0.40.
+- **A negative control must change only the quantity under test, inside the gate's domain.** The lowered-lip control moved the
+  whole unit (seat −0.075 → −0.475), so the probe window moved with it. A flange-only drop of 0.80 then read "empty" through a
+  0.22 window. The kit-19 control points lay 0.09–0.67 mm outside the ruled domain. Both passed for the wrong reason.
+- **Gate on the deposit, not the CAD.** Deposited stock sat 0.04–0.15 mm off CAD at braces, seats and lips. Every fit and overhang
+  that decided N7 was measured on the shipped G-code.
+
 ## Rendering
 - Blender Workbench shadows paint streaks that look like surface defects. Render with `show_shadows=False` and prove the cause with a probe
   before changing geometry (747 c20).
@@ -462,3 +475,10 @@ model, the candidate and the evidence.
 - **Unanswered owner decisions: proceed digitally, never physically.** With OD1 open for about 18 h under autopilot, the conductor
   assumed the lead's recommended answers for digital work only. The docs say so, and the decision stays blocking before any print.
   The case manifest records the assumption, so a veto voids the archives by hash.
+- **Validators write their measurement scripts to disk.** The binding R3 method existed only in the challenger's context. The
+  builder had to reimplement it and then rerun it, which cost about an hour. Store the script with a README and reproduce a
+  known witness before using it as a gate.
+- **Map the feasible window before ruling a value.** The body-gear brace end failed insertion at 0.20 and G-WIDTH at 0.25. One
+  diagnostic sweep (0.22 / 0.23 / 0.24) found 0.23 passing both. Ask for the sweep after the first two-sided miss.
+- **Count the cost of gate churn.** N7 spent about ten hours across six amendments (A9–A14) on one 2 mm seat region. After the
+  second rejection of the same region, the lead should rule the smallest visible fix and a single deposited gate, not a new method.

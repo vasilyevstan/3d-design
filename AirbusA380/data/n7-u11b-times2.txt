@@ -1,0 +1,23 @@
+seated start 07:33:26
+build-off06 start 07:33:26
+gear-stand start 07:33:26
+endgap start 07:33:26
+gv4d start 07:33:26
+endgap end 07:33:26 rc 0
+cad-u11b start 07:33:26
+seated end 07:33:27 rc 0
+a1a2-seated start 07:33:27
+gv4d end 07:33:36 rc 0
+gear-stand end 07:33:37 rc 0
+cad-u11b end 07:33:40 rc 0
+build-off06 end 07:33:52 rc 0
+slice-off06 start 07:33:52
+slice-off06 end 07:34:00 rc 0
+gjoint-off06 start 07:34:00
+a1a2-seated end 07:34:23 rc 0
+gjoint-off06 end 07:35:22 rc 1
+gjctrl start 07:35:22
+gjctrl end 07:35:22 rc 0
+seatctl start 07:35:22
+seatctl end 07:35:22 rc 0
+all done 07:35:22

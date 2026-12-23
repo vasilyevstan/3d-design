@@ -1,0 +1,11 @@
+CMD /Users/stanvasilyev/.copilot/session-state/12735012-4491-402b-80f4-5fe130e0a430/files/stand-env/bin/python -u scripts/kit21_gear.py out/editable-3mf/AirbusA380-gear-P2S.3mf
+gear plate 1: sha f0eaf62ebf76 MATCH, md5 OK
+gear plate 2: sha c8bb753ccf15 MATCH, md5 OK
+gear plate 3: sha 5095ee854cbd MATCH, md5 OK
+gear plate 1 objects: ['33', '38', '43', '48', '53']
+gear plate 2 objects: ['2', '4', '6', '8', '10', '12', '14', '16', '18']
+gear plate 3 objects: ['20', '22', '24', '26', '28']
+objects 19 (gear 14 + P4 5), unique ids/UUIDs, all component paths present
+project settings: gear project's; P4 source differs (besides towers) in ['raft_first_layer_expansion']
+wrote out/editable-3mf/AirbusA380-gear-P2S.3mf (4356567 bytes) sha256 dcf03247e561220ca4c34244a49f5f98245ee7fd8a48afe770d4bdaece5520fb
+exit 0

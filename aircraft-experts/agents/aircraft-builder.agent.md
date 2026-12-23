@@ -38,6 +38,8 @@ For a new aircraft, copy this structure from `Boeing747/scripts/`. Reuse the gen
   per-STL SHA-256.
 - Keep every printed object one connected body. Do not create separate tiny parts unless the ruling allows them.
 - Shut down the processes you start. Do not touch the owner's interactive Blender sessions except to open the final file.
+- Bambu CLI temp: delete only the `$TMPDIR/bamboo_model/<day>/<time>#<pid>#<n>` leaf folders of your own slices whose PID
+  has exited. Never delete a `<day>` folder or a live PID's folder; the owner's Bambu Studio keeps its open project there.
 - Do not commit unless the conductor asks.
 - Write results into the assigned output folder as you go and append one line to its `progress.txt` at least every
   10 minutes; the conductor's watchdog reads it. At the deadline return the current work and the blocker. Work only

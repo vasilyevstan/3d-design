@@ -1,0 +1,9 @@
+CMD /Users/stanvasilyev/.copilot/session-state/12735012-4491-402b-80f4-5fe130e0a430/files/stand-env/bin/python -u scripts/kit21_reslice_check.py out/editable-3mf/AirbusA380-gear-P2S.3mf reslice/gear-resliced.3mf gear
+gear: project 3 plates, re-slice 3 plates, compared [(1, 1), (2, 2), (3, 3)]
+GATE K-RESLICE gear plate 1->1: PASS carried 2h 10m 16s 26.28 g 53 ch | re-slice 2h 10m 16s 26.28 g 53 ch | deposits pass=True failed layers [] max symdiff 0.00035 mm2
+GATE K-RESLICE gear plate 2->2: PASS carried 44m 24s 3.23 g 0 ch | re-slice 44m 24s 3.23 g 0 ch | deposits pass=True failed layers [] max symdiff 0.00898 mm2
+GATE K-RESLICE gear plate 3->3: PASS carried 12m 9s 0.37 g 0 ch | re-slice 12m 9s 0.37 g 0 ch | deposits pass=True failed layers [] max symdiff 0.00677 mm2
+NEGATIVE CONTROL OK K-RESLICE gear: carried plate 1 vs re-sliced plate 2 -> FAIL
+NEGATIVE CONTROL OK K-RESLICE gear: plate 1 with the tower expected 5 mm off -> FAIL
+K-RESLICE gear PASS
+exit 0

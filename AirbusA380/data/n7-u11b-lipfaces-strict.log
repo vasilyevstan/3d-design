@@ -1,0 +1,8 @@
+BR-stand strict all-vertices |Y|<9.999 u10 497 u11b 497 common 497
+BR-stand strict all-vertices |Y|<9.990 u10 481 u11b 481 common 481
+BR-stand strict all-vertices |Y|<9.950 u10 466 u11b 466 common 466
+BR-stand all vertices |Y|<9.999 (whole unit): u10 377 u11b 377 common 377
+BL-stand strict all-vertices |Y|<9.999 u10 497 u11b 497 common 497
+BL-stand strict all-vertices |Y|<9.990 u10 481 u11b 481 common 481
+BL-stand strict all-vertices |Y|<9.950 u10 466 u11b 466 common 466
+BL-stand all vertices |Y|<9.999 (whole unit): u10 377 u11b 377 common 377

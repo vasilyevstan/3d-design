@@ -1,0 +1,111 @@
+{
+ "threshold": 8,
+ "seats_u10": {
+  "N": -0.025,
+  "WR": -0.005,
+  "WL": -0.005,
+  "BR": -0.075,
+  "BL": -0.075
+ },
+ "seats_u11b": {
+  "N": -0.025,
+  "WR": -0.005,
+  "WL": -0.005,
+  "BR": -0.075,
+  "BL": -0.075
+ },
+ "seats_equal": true,
+ "seat_zero_gate": "PASS",
+ "shots": {
+  "owner-cam": {
+   "seat_shift_px": 0,
+   "u11b_geometry_px": 1265,
+   "total_u10_to_u11b_px": 1265,
+   "total_vs_views_u10_px": 1265
+  },
+  "owner-cam-world": {
+   "seat_shift_px": 0,
+   "u11b_geometry_px": 1264,
+   "total_u10_to_u11b_px": 1264,
+   "total_vs_views_u10_px": 1264
+  },
+  "r04-full": {
+   "seat_shift_px": 0,
+   "u11b_geometry_px": 119,
+   "total_u10_to_u11b_px": 119,
+   "total_vs_views_u10_px": 119
+  },
+  "stand-blg": {
+   "seat_shift_px": 0,
+   "u11b_geometry_px": 4238,
+   "total_u10_to_u11b_px": 4238,
+   "total_vs_views_u10_px": 4238
+  },
+  "stand-blg-side": {
+   "seat_shift_px": 0,
+   "u11b_geometry_px": 1933,
+   "total_u10_to_u11b_px": 1933,
+   "total_vs_views_u10_px": 1933
+  },
+  "stand-gear-side-ortho": {
+   "seat_shift_px": 0,
+   "u11b_geometry_px": 745,
+   "total_u10_to_u11b_px": 745,
+   "total_vs_views_u10_px": 745
+  },
+  "stand-nlg": {
+   "seat_shift_px": 0,
+   "u11b_geometry_px": 0,
+   "total_u10_to_u11b_px": 0,
+   "total_vs_views_u10_px": 0
+  },
+  "stand-nlg-side": {
+   "seat_shift_px": 0,
+   "u11b_geometry_px": 0,
+   "total_u10_to_u11b_px": 0,
+   "total_vs_views_u10_px": 0
+  },
+  "stand-side": {
+   "seat_shift_px": 0,
+   "u11b_geometry_px": 23,
+   "total_u10_to_u11b_px": 23,
+   "total_vs_views_u10_px": 23
+  },
+  "stand-wlg": {
+   "seat_shift_px": 0,
+   "u11b_geometry_px": 2374,
+   "total_u10_to_u11b_px": 2374,
+   "total_vs_views_u10_px": 2374
+  },
+  "stand-wlg-side": {
+   "seat_shift_px": 0,
+   "u11b_geometry_px": 1935,
+   "total_u10_to_u11b_px": 1935,
+   "total_vs_views_u10_px": 1935
+  },
+  "table-gear-side-ortho": {
+   "seat_shift_px": 0,
+   "u11b_geometry_px": 0,
+   "total_u10_to_u11b_px": 0,
+   "total_vs_views_u10_px": 0
+  },
+  "table-side": {
+   "seat_shift_px": 0,
+   "u11b_geometry_px": 0,
+   "total_u10_to_u11b_px": 0,
+   "total_vs_views_u10_px": 0
+  },
+  "z04-main": {
+   "seat_shift_px": 0,
+   "u11b_geometry_px": 0,
+   "total_u10_to_u11b_px": 0,
+   "total_vs_views_u10_px": 0
+  },
+  "z04-main-world": {
+   "seat_shift_px": 0,
+   "u11b_geometry_px": 1052,
+   "total_u10_to_u11b_px": 1052,
+   "total_vs_views_u10_px": 1052
+  }
+ }
+}

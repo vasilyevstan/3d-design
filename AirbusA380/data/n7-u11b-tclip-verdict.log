@@ -1,0 +1,13 @@
+GATE T-CLIP BR-stand (a) PASS
+GATE T-CLIP BR-stand (b) PASS
+GATE T-CLIP BR-stand (c) PASS
+GATE T-CLIP BL-stand (a) PASS
+GATE T-CLIP BL-stand (b) PASS
+GATE T-CLIP BL-stand (c) PASS
+CONTROL T-CLIP u10 BR-stand (a) NEGATIVE CONTROL OK (fails)
+CONTROL T-CLIP u10 BR-stand (c) NEGATIVE CONTROL OK (fails)
+CONTROL T-CLIP gap060 BR-stand (b) NEGATIVE CONTROL OK (fails)
+INFO LIP-ID BR-stand strict byte-identity PASS (xor u11-u10 0.00e+00 mm3)
+INFO LIP-ID BL-stand strict byte-identity PASS (xor u11-u10 0.00e+00 mm3)
+GATE T-CLIP overall PASS
+verdict exit 0
