@@ -3947,3 +3947,36 @@ heavy windscreen foot remain. In frame 7 the apparent seam offsets
 of 0.67 to 0.70 mm and 0.52 to 0.55 mm and the far washer offset of
 0.57 to 0.59 mm are unchanged from Step 90. These are image offsets;
 the photographs do not establish an exact rear window size.
+
+## Step 93: longer painted roof and shorter rear opening, RQ31 study
+
+[RQ29 and RQ31 from the same cameras](views/r20/roof-line.jpg).
+RQ30 stayed out: its rear bumper seam disappeared near the wheel arch.
+RQ31 starts from RQ29. The roof extends 1.84 mm along the opening at
+the centre and up to 2.27 mm farther out. The lower edge and boot lip
+stay put. The first attempt stretched a ridge across the opaque
+backing, so the final version uses new curved sections under the trim.
+
+The independent review found more painted roof above the opening at
+600 pixels in both neutral and green views. In frames 1, 8 and 9 the
+area inside the trim fell by 7.54%, 7.53% and 8.38%. Visible rubber
+also fell by 2.0–2.6%, though it grew locally at the upper turns.
+The 90th percentile of the vertical error against the hand-traced
+side roof fell from 0.73 to 0.13 mm in projection, using about
+19.4 pixels/mm. The owner's near rear view and a second car support
+the lower header; the opposite rear view favors the previous one.
+These views do not establish an exact window dimension.
+
+**Source:** `Exterior-study.blend`, 81 meshes, 11 cameras, no linked
+assets. Only the body, rear surround and backing coordinates changed.
+All 11 views matched on reopening. The 22 nonzero contact counts match
+RQ29 (15,003 inherited triangle crossings). Closed exterior study only,
+not a print file. SHA-256:
+`c5612caf2fd7e22fab63c21a400b37ee18d3d521afae6b68020b0a5c5ac5fa25`.
+
+**STILL-WRONG:** Frame 1 shows sharper upper corners, a heavy lower
+corner and a pale shoulder. Peak projected side errors across the
+three successive roof sections are 0.137, 0.105 and 0.197 mm.
+The windscreen foot, lamps and bumper are unchanged. In frame 7 the
+far washer is still 0.57–0.59 mm low in projection. The apparent seam
+offsets of 0.67–0.70 and 0.52–0.55 mm may include reflections.
