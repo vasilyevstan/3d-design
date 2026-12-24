@@ -4054,3 +4054,44 @@ patch near the header, without a measured ridge there. Earlier projected
 offsets remain: 0.74 mm at the pillar in an alternate view, 0.67–0.70 mm
 at the apparent bonnet seam and 0.57–0.59 mm at the far washer. This
 change does not address the rear shoulder, spoiler ends, lamps or bumper.
+
+## Step 96: door frames and rear quarter lights, RQ34 study
+
+[RQ33 versus RQ34](views/r20/window-joints.jpg). In the side view the
+two door seams now continue through the bright trim instead of stopping
+against it. The independent reviewer could see both joins at 600 pixels,
+most clearly in green. Each side has two recessed uprights, four grooves
+in one continuous moulding and two short recesses in the roof edge. The
+quarter-light divider is wider. A deeper return hid too much of the
+opening in both oblique views.
+
+On the same 11 centre-post and 30 quarter-light observations in the
+owner's side photograph, the 90th percentile absolute seam offset fell
+from 7.91 to 0.20 and 18.81 to 2.91 source pixels respectively. These
+are projected seam centres, not measurements of the entire pane edge.
+The side outline is unchanged.
+
+At the lower rear joint the trim originally bridged the door groove.
+Checking the ends alone missed a 0.19834 mm gap between them. The
+hidden edge now follows both walls of the groove. On four local bearing
+spans, 1,485 samples measured 0.00450–0.04064 mm to the nearest support.
+The centre post sits against the body. The quarter divider spans the
+two rails rather than reaching down to the backing. These measurements
+do not cover the whole trim perimeter.
+
+**Source:** `Exterior-study.blend`, 81 meshes, 11 cameras. All views
+matched on reopening. The same 22 pairs account for 15,003 inherited
+triangle crossings. The windscreen, backing, boot and lamps did not
+change. SHA-256:
+`aa1c9f0f081ec9359ff10ccef6e2c553a16328d752ec9a98c39864a42047e087`.
+
+**STILL-WRONG:** In frame 1, the rear seam hooks at the roof. The
+strip of opaque backing below the divider grew from 2 to 2.5 pixels
+at its widest in the native view, about one pixel at 600 pixels. It
+is not open sky. The forward quarter-light edge looks about 0.72 mm
+too far aft in projection. Earlier projected offsets remain at the
+windscreen pillar (0.74 mm in an alternate view) and apparent bonnet
+seam (0.67–0.70 mm). The windscreen foot and spoiler ends remain open.
+
+**NOT JUDGED:** Full-length trim support, far-side absolute photo fit,
+glass optics, moving doors or printability. This is a closed study.
