@@ -3683,3 +3683,40 @@ and the shoulder highlight is broader than in the owner's photographs.
 The three largest sampled wall offsets are 0.33 mm below the lip
 and 0.29 and 0.28 mm near the lamp, all too far back. The near
 windshield corner and the inner headlamp notch remain as in RQ10.
+
+## Step 85: windscreen foot, parked wipers and bonnet corners, RQ12 study
+
+[RQ11 and RQ12 from the same cameras](views/r20/front-study.jpg).
+The heavy band below the windscreen was partly the two blades
+lining up with the seal. Their spans (14.82 and 18.05 mm) and
+sections are unchanged. The arms now rise from the reshaped scuttle
+and the blades park above the lower seal. The painted edge follows
+the existing surround. Neither the opening nor the dark backing moved.
+
+The new inner lamp rim follows the lens around the corner to the
+grille rail. Each end face sits 0.008–0.017 mm from the rail,
+compared with a minimum gap of 0.408 mm on RQ11. In frame 2 the
+far rim turns back 0.46 pixels instead of 6.74. This measures the
+hook in that view, not the position of the lamp in the photograph.
+The lenses, amber corners, central crown, stance and rear are unchanged.
+
+Across 26 positions on the registered side photograph, mean absolute
+vertical offset at the parked wipers fell from 0.37 to 0.20 mm and
+the peak from 0.80 to 0.36 mm. Three ambiguous transitions were
+excluded from both measurements. The raised clip changes the side
+outline by up to 0.79 mm compared with RQ11. At the two adjacent
+photo columns, the clip is now within 0.07 mm of the photographed
+edge instead of 0.68–0.71 mm. With the wipers removed, the front
+outline matches RQ11 at all 2,404 sampled positions.
+
+**Source:** `Exterior-study.blend`, 81 meshes and 11 cameras, no
+linked assets. The contact audit includes the new rim and rail
+against the rest of the assembly: 15,003 triangle crossings
+in 1,996 tested pairs, no new intersecting pair or detected self-crossing
+on changed parts. Closed exterior study only, not a print file. SHA-256:
+`6c0b358038c661d3bcf472a344d38d203bb1116e4b694b93cb04c87832429bfc`.
+
+**STILL-WRONG:** In close-up the near rim ends in a small dark tab.
+The reflection still bends sharply at the near pillar foot. The
+three largest sampled side offsets at the wipers are 0.365, 0.311
+and 0.303 mm. The inner rear lamp fields are still flat.
