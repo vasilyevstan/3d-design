@@ -3580,3 +3580,31 @@ the inherited lamp and bumper parts included. Separate parts still
 overlap, including the grille, bumper skins and wheel liners (15,499
 triangle crossings in 2,002 tested pairs). The bounds including mirrors
 are 150.04 × 59.60 × 45.14 mm. This is a Phase A exterior study only.
+
+## Step 82: lower front return and rear lamp edge, RQ9 study
+
+[RQ7 and RQ9 at the same cameras](views/r20/lower-return.jpg).
+The RQ8 review caught two regressions. The dark valance hid the intake,
+and the lower rear lamp trim made a second line. The intake is now a
+recess in the shell rather than a separate insert. The rear corner lens
+itself carries its lower edge. Neither change moves the bright bumper
+strips, amber corners, wheels or cabin.
+
+The front lip now follows the underside out to the wheel opening. Its
+inner edge rolls up behind the joint to close the sight line that showed
+daylight in the side and low front views. The lip's lowest point is
+5.57 mm above the ground, previously 5.55 mm. The new return has no
+detected self-crossings or intersections with the shell.
+
+**Source:** `Exterior-study.blend`, 81 meshes and 11 cameras. Reopened
+and rendered without external assets; use the frame 11 command in Step 80.
+SHA-256: `32534f41664d754725e6ef715694884210039234aed1420fb519f038319cb5f5`.
+
+**STILL-WRONG:** The side comparison suggests the bottom of the rear
+bumper sits roughly 1 mm high behind the wheel. This is an estimate from
+the reduced sheet, not a measured correction. The shoulder below the
+quarter light still pinches, and the rear lamp bands lack optical depth.
+Some older parts still intersect, especially the grille, bumper skins
+and wheel liners. The audit found 15,023 triangle crossings in 1,891
+tested pairs and no new intersecting pair relative to RQ8. The body
+retains 156 edges shared by four faces. This is not a print-ready mesh.

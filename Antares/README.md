@@ -69,12 +69,12 @@ Round 20 separates the two jobs:
 | `scripts/details_cau.py` | C-AU: roll the upper edges of the rear corner lamps and boot-lid inserts on C-AP (REVIEW.md Step 77). |
 | `scripts/details_lo2.py` | C-LO2: revise the rear lamp colours and lower reflector on C-AU (REVIEW.md Step 78). |
 | `scripts/details_fxg.py` | C-FXG: darken the grille backing and uprights and pick out the two slat edges on C-LO2 (REVIEW.md Step 79). |
-| `Exterior-study.blend` | RQ8: self-contained closed exterior study. The timeline switches between 11 cameras. Not a print file. |
+| `Exterior-study.blend` | RQ9: self-contained, editable closed exterior study. The timeline switches between 11 cameras. Not a print file. |
 | `views/` | Renders of the earlier rounds, which the REVIEW.md history refers to (`views/r19/`); round 20 goes in `views/r20/`. |
 
 ## Status
 
-**Round 20, RQ8 study:** [RQ7 versus RQ8](views/r20/bumper-study.jpg) shows the revised lamp seats, trim and lower bumpers. The panel below the boot lip is flatter. The [earlier cabin and spoiler revisions](views/r20/exterior-refinement.jpg) are retained. The file opens at the owner's angle (frame 11). Compare the front at 2, side at 3, lip at 4, windscreen at 7, rear opening at 8 and whole rear at 9. See REVIEW.md Step 81 for the limits of this study.
+**Round 20, RQ9 study:** [RQ7 versus RQ9](views/r20/lower-return.jpg) shows the new lamp seats, aligned trim, recessed intake and rounded lower front lip. The panel below the boot spoiler is flatter. The [earlier cabin and spoiler revisions](views/r20/exterior-refinement.jpg) are retained. The file opens at the owner's angle (frame 11). Compare the front at 2, side at 3, boot lip at 4, windscreen at 7, rear opening at 8 and whole rear at 9. The Blender file is the source for this study; the earlier scripts do not rebuild it. See REVIEW.md Step 82 for the remaining issues.
 
 ### Previous published exterior
 
