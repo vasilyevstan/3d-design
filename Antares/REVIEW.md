@@ -3761,3 +3761,37 @@ heavy. The oblique views do not establish a different bumper depth.
 The near windscreen pillar still has a sharp bend in the reflection.
 The three largest measured side offsets at the wipers remain 0.365,
 0.311 and 0.303 mm.
+
+## Step 87: door mirrors and windscreen foot, RQ16 study
+
+[RQ14 and RQ16 from the same cameras](views/r20/cabin-study.jpg).
+The mirror housings are longer and lower. Tapered supports now follow
+the window trim instead of leaving daylight under the rear half of each
+housing. The gap to the trim is 0.003 to 0.013 mm across 189 sections.
+The side-view outline error at the 90th percentile fell from 0.63 to
+0.33 mm in one direction and 0.59 to 0.29 mm in the other. Overall
+width remains 59.6 mm.
+
+The grey strip follows the existing windscreen foot. The open windows
+have lighter opaque backing, not glass. The left pivot cap is smaller
+and the blades are darker. The right cap kept its old shape because
+the smaller version cut into the body.
+
+The lead accepted the cabin changes separately after the challenger
+flagged the blades at whole-car scale. RQ17's three arched carriers
+missed the side-photo or visibility limits. In the lowest version only
+43% of the left blade was visible, with no clear strip beneath it.
+None replaced the existing blades. The rear is still RQ14: the RQ15
+shoulder change was clear only in close-up.
+
+**Source:** `Exterior-study.blend`, 81 meshes, 11 cameras, no linked
+assets. All 11 views matched on reopening. The assembly retains 15,003
+triangle crossings across 2,097 tested pairs, with no new intersecting
+pair. Closed exterior study only, not a print file. SHA-256:
+`890ca834f6dfb05626cc10b6e38d861e7cb42cf1d5c9be31f77aa3290d2bb368`.
+
+**STILL-WRONG:** In frame 11 the blade tips merge with the screen foot.
+The largest side-photo offsets remain 0.365, 0.311 and 0.303 mm.
+The mirror support looks square at its front corner, the reflection
+bends at the windscreen pillar and the shoulder above the rear lamp
+still looks too round. This study did not judge rear bumper depth.
