@@ -3830,3 +3830,32 @@ outer lip retains a soft crease. The fog flutes look too regular in
 close-up. The largest measured side offsets at the wipers remain
 0.365, 0.311 and 0.303 mm. This study did not change the rear
 shoulder or judge the depth of the rear bumper.
+
+## Step 89: rolled boot-lid spoiler, RQ22 study
+
+[RQ18 and RQ22 from the same cameras](views/r20/boot-edge.jpg).
+Extending the spoiler across the rear quarter made a second crease
+above the lamp. The photographs show the dark lip ending at the
+boot shut. The broad highlight beyond it follows the curved panel.
+RQ22 rolls the lid itself and leaves the shut and quarter in place.
+The independent review found a continuous edge in the whole rear
+view at 600 pixels, with just one descending line at the corner.
+
+Across seven sections on each side the turn from 18 to 75 degrees
+spans 0.312 to 0.336 mm. The undercut peaks at 0.153 mm. It measures
+0.121 mm at 18 mm from centre, 0.026 mm at 19.5 mm and effectively
+zero at the shut. The mean absolute error on 281 points in the side
+photograph is 0.065 mm. The diagonal and horizontal rear outlines
+moved by at most 0.043 and 0.033 mm. The lamps, bumper, windscreen
+and owner's opening view are unchanged.
+
+**Source:** `Exterior-study.blend`, 81 meshes, 11 cameras, no linked
+assets. All 11 views matched on reopening. The 22 nonzero pair counts
+match RQ18, totalling 15,003 inherited triangle crossings. Closed
+exterior study only, not a print file. SHA-256:
+`57478d7b601561529acb6e5972313f48e8b54c9f12aaa803692ccb1cc767491c`.
+
+**STILL-WRONG:** Frame 4 still shows a broad pale shoulder above the
+outer lamp. The windscreen foot also needs work. The three largest
+side offsets are 0.155, 0.150 and 0.149 mm. The oblique rear views
+guide appearance, not local dimensions.
