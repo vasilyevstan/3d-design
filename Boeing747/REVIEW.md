@@ -4,6 +4,28 @@
 
 ## Candidate 31 — 1:160, Ø1.0 wire pins, gravity-set main trucks
 
+**Gear tilt checked against the real aircraft (2026-12-24).** The owner opened the blend and asked why not all the gear tilts
+("for some reason not all the gear? validate with how it is in reality"): the wing trucks hang steeply, the body trucks look almost
+parallel to the fuselage.
+- Documents: the NTSB docket's 747 landing gear description (data.ntsb.gov docBLOB ID 40242007) says each main gear is tilted to
+  fit its wheel well, "the wing gear trucks are tilted more than the body gear trucks", the tilt actuators act once airborne and
+  the aircraft's weight levels the trucks on the ground. Aviation Stack Exchange question 92436 agrees: the body trucks tilt, but
+  much less.
+- Photos (public domain, US Government works, via Wikimedia Commons), both just after lift-off:
+  `File:Boeing 747 SCA Endeavour 2012.JPG` (U.S. Air Force / Jet Fabara; NASA 905, right side) and
+  `File:STS-125 DVIDS831326.jpg` (NASA / Tom Tschida, ED09-0127-91; NASA 911, left side).
+- Method: each camera was solved from six rigid points of the model (nose tip, both fin top corners, a stabiliser tip, both inboard
+  inlets): RMS 4.5 px and 4.7 px; the held-out nose wheels land within 10 px. The wingtips and outboard inlets were left out: the
+  flying wing bends up and its tip lies 103–115 px from the rigid model. Each truck's tilt was fitted to its four photographed
+  wheel centres (bounded offsets; residuals 1.2–3.9 px), then refitted with every wheel centre moved by up to ±2 px.
+- Result (to the airframe, front axle up): photo 1 wing 50.3°, body 11.4°; photo 2 wing 50.8°, body 8.5°; with the ±2 px jitter,
+  wing 48.7–56.3° and body 4.3–14.3°. The model: wing 52.57°, body 7.01°.
+- Verdict: no change. The wing trucks match. The body trucks are 1.5–4.4° flatter than the two fits (0.2–0.7 mm of front-axle
+  height on the 9.2 mm truck), inside the C31 representation band (A4: body 7–10°) and inside photo 2's jitter range. On the real
+  aircraft the body trucks also look nearly parallel to the fuselage.
+- [Figure](views/c31-gear-tilt-vs-photos.png): each photo, the shipped blend's Stand scene rendered from its solved camera, and the
+  model's tyres drawn on the photo. No mesh, print file, blend or data file changed.
+
 **Display blend correction (2026-12-23).** The owner opened `Boeing747.blend` and wrote "the gear is parallel to the body": the
 aircraft sat level with its four main trucks flat, and the stand was drawn tilted under it.
 - Cause: `c31z9views.py --save-blend` saved the scene in the installed (table) frame; only the cover render used the stand pose.

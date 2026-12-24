@@ -349,6 +349,12 @@ model, the candidate and the evidence.
 - **Judge an attitude-dependent part in the world frame.** "Bogie angle" means different things in the body frame (18° front axle low) and
   on the 15° stand (3.0° front axle low on the wing gear, 1.5° front axle high on the body gear). Measure it in the posed scene, and compare
   it with a climb photograph at the same attitude, not with a ground photograph.
+- **Settle a disputed angle on public-domain photos with a solved camera.** The 747 C31 owner asked why only the wing trucks tilt.
+  Solve each photo's camera from rigid airframe points (nose tip, fin top corners, a stabiliser tip, the inboard inlets); leave out
+  wingtips and outboard engines, which the flying wing moves by 100 px or more. In an oblique view the far-side gear shifts toward
+  the nose, so identify each truck by projecting the model before fitting. Fit the tilt to the four wheel centres with bounded
+  offsets (an unbounded fit wandered to −131°), repeat with ±2 px jitter, and render the shipped blend from the same camera for the
+  owner. Read the licence from the Commons `extmetadata` before publishing a crop; US Government works (NASA, USAF) are public domain.
 - **Gate the saved display file, not the render.** The 747 C31 repeated A380 N6: only the cover render posed the stand, `--save-blend`
   saved the table frame, and the owner had to say three times that the gear lay parallel to the body. Before publishing, open the
   shipped `.blend` in a fresh process and measure in the world frame: stand base on z 0, aircraft pitch, each movable part on its stop

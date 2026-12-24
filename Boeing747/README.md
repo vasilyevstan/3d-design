@@ -259,14 +259,17 @@ shades are approximate.
 a 0.55 mm 45° V relief on each leg, and the side braces are simplified; louvres, beacons, aerials and flags are omitted.
 
 **Views (1:160, from the sealed meshes):** [profile](views/c31-z9-profile.png) · [plan](views/c31-z9-plan.png) ·
-[front](views/c31-z9-front.png) · [rear 3/4](views/c31-z9-rear34.png).
+[front](views/c31-z9-front.png) · [rear 3/4](views/c31-z9-rear34.png) ·
+[gear tilt vs two lift-off photos](views/c31-gear-tilt-vs-photos.png).
 
 ## Files and rebuild
 
 The files in this folder are the C31 set: `Boeing747.gcode.3mf` (seven plates), `Boeing747.blend`, `stl/` (the sealed kit
 meshes), `data/` (geometry, stand, slice and view JSON) and `views/`; the C29 files are at commit `5cfbe2a`. `Boeing747.blend`
 opens in the scene **Stand**: the aircraft on its 15° stand, each main truck resting on its climb stop (wing trucks 67.6° and body
-trucks 22.0° to the ground), seen through the cover camera. The scene **Table** (scene selector, top right) holds the table pose
+trucks 22.0° to the ground), seen through the cover camera. The body trucks look almost parallel to the fuselage, as on the real
+aircraft: after lift-off a 747 tilts its wing trucks steeply and its body trucks only slightly
+([check against two lift-off photos](views/c31-gear-tilt-vs-photos.png)). The scene **Table** (scene selector, top right) holds the table pose
 with every truck level. The C31 pipeline is in [scripts/](scripts/);
 run it from `Boeing747/scripts` into fresh folders with `C31_K=1.25`, `C31_BASE_GEO=RUNbase/geometry.json` and `PYTHONPATH=.`.
 
