@@ -3915,3 +3915,35 @@ exterior study only, not a print file. SHA-256:
 The washer and two apparent seam offsets from Step 90 remain, as does
 the pale rear shoulder. The insert ends look squarer than the reflected
 highlights in the photograph.
+
+## Step 92: rear window surround and backing, RQ29 study
+
+[RQ27 and RQ29 from the same cameras](views/r20/rear-opening.jpg).
+On RQ27, patches of paint interrupted the border along the roof and
+far pillar. RQ28 covered them but made the dark band look too heavy.
+It did not ship. RQ29 brings the existing opaque backing closer to
+the surround and curves the two surfaces together at the lower corners.
+The independent review found a smoother backing and continuous trim
+at 600 pixels in frames 1 and 9. No glass was added.
+
+In frames 1, 8 and 9, visible paint inside the border fell from
+2,139 / 5,058 / 1,007 pixels to 3 / 2 / 0. The area inside the trim
+shrank by less than 0.4% in each view. More backing is visible because
+it replaces paint. The body opening, roof, boot lip and front are
+unchanged. The side outline moved at most 0.047 mm in projection.
+The nearest points on each trim section were within 0.019 mm of the
+body and 0.003 mm of the backing. These are model measurements, not
+dimensions taken from the owner's photographs.
+
+**Source:** `Exterior-study.blend`, 81 meshes, 11 cameras, no linked
+assets. All 11 views matched on reopening. The 22 nonzero contact
+counts match RQ27 (15,003 inherited triangle crossings). Closed
+exterior study only, not a print file. SHA-256:
+`9621998306f52c3c3685b00901e61147ede32a1fac4a214774668952e1ced10e`.
+
+**STILL-WRONG:** In frame 1 the lower near corner is still heavy and
+the rear window does not look smaller. The pale rear shoulder and
+heavy windscreen foot remain. In frame 7 the apparent seam offsets
+of 0.67 to 0.70 mm and 0.52 to 0.55 mm and the far washer offset of
+0.57 to 0.59 mm are unchanged from Step 90. These are image offsets;
+the photographs do not establish an exact rear window size.
