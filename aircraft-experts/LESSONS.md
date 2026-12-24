@@ -333,6 +333,22 @@ model, the candidate and the evidence.
 - **Re-read every gate whose host bytes changed before claiming "measured on the shipped G-code".** f139c changed only the nose
   part of the fore body, but the main-leg socket fits had been read on the previous slice. Bambu is not byte-deterministic, so
   carry-over needs either a byte-identity check of the gate's region or a re-read.
+- **Run every new clause with the published model as the candidate before ruling it.** In A380 N11 the R1 re-route clause, in its
+  absolute form, failed N10 itself (+0.1255), and G-WALL clause 2b failed N10 before WSKIN-7 replaced it with 2b′. A clause the
+  accepted baseline fails measures the reader, not the change.
+- **Size each negative control to its clause's resolution.** N11's 0.40 mm missing-run control sat below R3's ≈ 0.72 mm limit (a
+  0.40 hole leaves every N10 sample within 0.21 of a candidate sample) and could not fail; 0.80 mm does. Work out the smallest
+  defect the clause can see, then plant one above it.
+- **Tie a gate's scope to the item's real cut depth and shipped stations.** N11's T1/T3 grooves cut 1.018 mm deep while the
+  footprint band P was 0.45 mm wide, so reroutes inside the removed volume were judged as skin. The official P2 wall run also took
+  an older station list with a withdrawn line and read its merged-stock clause 20.86 mm outboard of the shipped groove. Derive each
+  scope from the shipped item list and its depth, and print the scope with the result.
+- **Anchor exclusion masks to frozen, named cutter volumes.** N11's R3 mask clustered changed CAD triangles; adding a synthetic
+  0.15 mm changed-face patch flipped a kept-skin witness into the mask. Export each cutter as a named solid with the item and
+  reject any changed-face group that is not one of them.
+- **Set groove depth from the wall budget before the first slice.** Depth must be at most the local skin thickness minus two walls,
+  or taper to zero. N11 instead patched gate clauses after each failure (ten rulings, WSKIN-3 to 11a); a geometric law ruled at the
+  start would have saved most of them.
 
 ## Rendering
 - Blender Workbench shadows paint streaks that look like surface defects. Render with `show_shadows=False` and prove the cause with a probe
@@ -366,6 +382,9 @@ model, the candidate and the evidence.
   a non-active scene is stale; a framing check on the 747 Table camera read x −62868..33519. Call `scene.view_layers[0].update()`
   before `world_to_camera_view` or any matrix read. Two builds of one blend saved different bytes, so check a `.blend` by mesh digest
   and poses, not by its SHA.
+- **Render the printed parts, not display stand-ins.** A380 N10's blend used display nacelles, which hid a white Ø 1.71 mm print-plug
+  stem standing through every spinner. N11 rebuilt the blend from the kit's STLs, matched object by object (115/115), and the stem
+  showed at once. Gate the blend against the kit before any likeness review.
 
 ## Stand
 - Use one leg, white, a large thin base and a slim curved swan-neck. Hold the model by a keyed belly peg in a takeoff-climb pitch. It must not
@@ -563,3 +582,9 @@ model, the candidate and the evidence.
   folder of the owner's live Bambu Studio. Delete only the exact leaf folder of a dead PID, checked with `lsof`, and never a parent.
 - **Helper polls block the builder's main loop.** A gear builder waiting on `g1poll.sh` for log lines did not read messages for
   about an hour. Ask builders to log milestones and stop rather than poll, and send follow-ups to the agent that is free.
+- **Get the critic's likeness verdict before accepting a withdrawal.** A380 N11's stop rules withdrew T1, T5 and T6 on margins as
+  small as 0.0014 mm, and kit-b16 shipped 24.9 % of the visible tail upgrade. The critic rejected it at the owner's camera; the
+  lead reopened the rules (WSKIN-8) and kit-b18 restored the hinge and stabilizer lines. A passing stop rule is not the owner's
+  request.
+- **Validate on the shipped scope only.** The challenger rejected N11's first final because the wall evidence came from an older
+  station list. Before validation, freeze the shipped item list and require every gate log to name it.

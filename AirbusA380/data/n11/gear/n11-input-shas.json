@@ -1,0 +1,2734 @@
+{
+ "n": 341,
+ "bad": 0,
+ "rows": [
+  {
+   "role": "P1F fore.gcode.3mf (N10 shipped fore, b15G)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n10/air/a2/b15/f139c/fore.gcode.3mf",
+   "sha256": "88631c992eb94bcdcc6738f8de8f1505e095e9a5fd9103bb7dbc5326215d8536",
+   "expected": "88631c992eb94bcdcc6738f8de8f1505e095e9a5fd9103bb7dbc5326215d8536",
+   "record": "n10/air/a3/SHA256SUMS-b15G",
+   "ok": true
+  },
+  {
+   "role": "P1F fore-body-1.stl (f139c)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n10/air/a2/b15/f139c/fore-body-1.stl",
+   "sha256": "35c27db8c96114c0f723238af20097f79610ef29e6f92888ccfcafd9420e100b",
+   "expected": "35c27db8c96114c0f723238af20097f79610ef29e6f92888ccfcafd9420e100b",
+   "record": "n10/air/a3/SHA256SUMS-b15G",
+   "ok": true
+  },
+  {
+   "role": "P1F fore-body-2.stl (f139c)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n10/air/a2/b15/f139c/fore-body-2.stl",
+   "sha256": "72644b5fa8b9a9b94e208d2517243b312aebbc39b50d2cd11acff34185a9a54f",
+   "expected": "72644b5fa8b9a9b94e208d2517243b312aebbc39b50d2cd11acff34185a9a54f",
+   "record": "n10/air/a3/SHA256SUMS-b15G",
+   "ok": true
+  },
+  {
+   "role": "P1F fore-body-3.stl (f139c)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n10/air/a2/b15/f139c/fore-body-3.stl",
+   "sha256": "95da5dda78807b306aa93377de16c8b6b1f3eb34f30f3d6afcbd3103ce5c413f",
+   "expected": "95da5dda78807b306aa93377de16c8b6b1f3eb34f30f3d6afcbd3103ce5c413f",
+   "record": "n10/air/a3/SHA256SUMS-b15G",
+   "ok": true
+  },
+  {
+   "role": "N10 airframe part Aft-spar-3 (body-frame reference, unchanged)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n10/air/a3/blend/airframe/Aft-spar-3.stl",
+   "sha256": "941aea92b11ad9a7d81e542f704086f5b8438737e1e9bb63d82258472e3979ec",
+   "expected": "941aea92b11ad9a7d81e542f704086f5b8438737e1e9bb63d82258472e3979ec",
+   "record": "n10/gear/owner/final/objects-manifest.json",
+   "ok": true
+  },
+  {
+   "role": "N10 airframe part Forward-spar-3 (body-frame reference, unchanged)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n10/air/a3/blend/airframe/Forward-spar-3.stl",
+   "sha256": "5862eb0886f63a2823cd25e140ce7415d3133619f8707302607fe5acaa3741be",
+   "expected": "5862eb0886f63a2823cd25e140ce7415d3133619f8707302607fe5acaa3741be",
+   "record": "n10/gear/owner/final/objects-manifest.json",
+   "ok": true
+  },
+  {
+   "role": "N10 airframe part GP7270-InL-1 (body-frame reference, unchanged)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n10/air/a3/blend/airframe/GP7270-InL-1.stl",
+   "sha256": "f1830af988fc97ce99501275058cae75736acbf77248d1c4ccf03d8a289cb90d",
+   "expected": "f1830af988fc97ce99501275058cae75736acbf77248d1c4ccf03d8a289cb90d",
+   "record": "n10/gear/owner/final/objects-manifest.json",
+   "ok": true
+  },
+  {
+   "role": "N10 airframe part GP7270-InL-2 (body-frame reference, unchanged)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n10/air/a3/blend/airframe/GP7270-InL-2.stl",
+   "sha256": "aee385d5cc9c68fda703d51862ca5c7f4ac7f90a7bfac9b89f5bdd2e29007da5",
+   "expected": "aee385d5cc9c68fda703d51862ca5c7f4ac7f90a7bfac9b89f5bdd2e29007da5",
+   "record": "n10/gear/owner/final/objects-manifest.json",
+   "ok": true
+  },
+  {
+   "role": "N10 airframe part GP7270-InL-3 (body-frame reference, unchanged)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n10/air/a3/blend/airframe/GP7270-InL-3.stl",
+   "sha256": "aa540b075bea837b29568252bf4ce0bce91ccf6ef3e6b1ab51b0046f055b05b9",
+   "expected": "aa540b075bea837b29568252bf4ce0bce91ccf6ef3e6b1ab51b0046f055b05b9",
+   "record": "n10/gear/owner/final/objects-manifest.json",
+   "ok": true
+  },
+  {
+   "role": "N10 airframe part GP7270-InR-1 (body-frame reference, unchanged)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n10/air/a3/blend/airframe/GP7270-InR-1.stl",
+   "sha256": "06a7cd6101adaa117ca7ca6d314c9ebb46abaf5b0ea7ad20c289285d8730c75a",
+   "expected": "06a7cd6101adaa117ca7ca6d314c9ebb46abaf5b0ea7ad20c289285d8730c75a",
+   "record": "n10/gear/owner/final/objects-manifest.json",
+   "ok": true
+  },
+  {
+   "role": "N10 airframe part GP7270-InR-2 (body-frame reference, unchanged)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n10/air/a3/blend/airframe/GP7270-InR-2.stl",
+   "sha256": "ee602fe6f076c0c5ab063b5c1cf104b2b9163838b85aa83b3f533835e9b8a430",
+   "expected": "ee602fe6f076c0c5ab063b5c1cf104b2b9163838b85aa83b3f533835e9b8a430",
+   "record": "n10/gear/owner/final/objects-manifest.json",
+   "ok": true
+  },
+  {
+   "role": "N10 airframe part GP7270-InR-3 (body-frame reference, unchanged)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n10/air/a3/blend/airframe/GP7270-InR-3.stl",
+   "sha256": "f8eb0d5940b55cc96f3e4db902e1cd4753c62e09e0e9cfaac003f2b9f6c6e929",
+   "expected": "f8eb0d5940b55cc96f3e4db902e1cd4753c62e09e0e9cfaac003f2b9f6c6e929",
+   "record": "n10/gear/owner/final/objects-manifest.json",
+   "ok": true
+  },
+  {
+   "role": "N10 airframe part GP7270-OutL-1 (body-frame reference, unchanged)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n10/air/a3/blend/airframe/GP7270-OutL-1.stl",
+   "sha256": "345dcd71fb7eac4e67b0ee012de08c2071248bbd83286621d089d26357553b6e",
+   "expected": "345dcd71fb7eac4e67b0ee012de08c2071248bbd83286621d089d26357553b6e",
+   "record": "n10/gear/owner/final/objects-manifest.json",
+   "ok": true
+  },
+  {
+   "role": "N10 airframe part GP7270-OutL-2 (body-frame reference, unchanged)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n10/air/a3/blend/airframe/GP7270-OutL-2.stl",
+   "sha256": "9a075d6e82764a1f0342be095aa85b9674bef6e067b75f881cf98a7814a050fa",
+   "expected": "9a075d6e82764a1f0342be095aa85b9674bef6e067b75f881cf98a7814a050fa",
+   "record": "n10/gear/owner/final/objects-manifest.json",
+   "ok": true
+  },
+  {
+   "role": "N10 airframe part GP7270-OutL-3 (body-frame reference, unchanged)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n10/air/a3/blend/airframe/GP7270-OutL-3.stl",
+   "sha256": "f6c091f33ea95981574f1da2125291b6cec60470c80838a2b50d28baef18bce0",
+   "expected": "f6c091f33ea95981574f1da2125291b6cec60470c80838a2b50d28baef18bce0",
+   "record": "n10/gear/owner/final/objects-manifest.json",
+   "ok": true
+  },
+  {
+   "role": "N10 airframe part GP7270-OutR-1 (body-frame reference, unchanged)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n10/air/a3/blend/airframe/GP7270-OutR-1.stl",
+   "sha256": "2512b62dda68a0910b0581926b77c9be03ab34eed400d0848805fc46f65572ee",
+   "expected": "2512b62dda68a0910b0581926b77c9be03ab34eed400d0848805fc46f65572ee",
+   "record": "n10/gear/owner/final/objects-manifest.json",
+   "ok": true
+  },
+  {
+   "role": "N10 airframe part GP7270-OutR-2 (body-frame reference, unchanged)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n10/air/a3/blend/airframe/GP7270-OutR-2.stl",
+   "sha256": "31eb4d5d069351e48fc513fe009b058ffe94061f002269525c5d18c5fa83bbfe",
+   "expected": "31eb4d5d069351e48fc513fe009b058ffe94061f002269525c5d18c5fa83bbfe",
+   "record": "n10/gear/owner/final/objects-manifest.json",
+   "ok": true
+  },
+  {
+   "role": "N10 airframe part GP7270-OutR-3 (body-frame reference, unchanged)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n10/air/a3/blend/airframe/GP7270-OutR-3.stl",
+   "sha256": "ca0df55c58cfbe58611ce87d80db981d2a0e9e663aed1504ad4f3f7f02f53be4",
+   "expected": "ca0df55c58cfbe58611ce87d80db981d2a0e9e663aed1504ad4f3f7f02f53be4",
+   "record": "n10/gear/owner/final/objects-manifest.json",
+   "ok": true
+  },
+  {
+   "role": "N10 airframe part Tail-spar-3 (body-frame reference, unchanged)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n10/air/a3/blend/airframe/Tail-spar-3.stl",
+   "sha256": "7ede38fc849d655b92eb9e6141a2d26ed7f61b7e3d19cf461e0e56029d518811",
+   "expected": "7ede38fc849d655b92eb9e6141a2d26ed7f61b7e3d19cf461e0e56029d518811",
+   "record": "n10/gear/owner/final/objects-manifest.json",
+   "ok": true
+  },
+  {
+   "role": "N10 airframe part Wing-L (body-frame reference, unchanged)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n10/air/a3/blend/airframe/Wing-L.stl",
+   "sha256": "acca66555e49f477f74a8f2a90f3338494474b8ef1303afced899a806a77794d",
+   "expected": "acca66555e49f477f74a8f2a90f3338494474b8ef1303afced899a806a77794d",
+   "record": "n10/gear/owner/final/objects-manifest.json",
+   "ok": true
+  },
+  {
+   "role": "N10 airframe part Wing-R (body-frame reference, unchanged)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n10/air/a3/blend/airframe/Wing-R.stl",
+   "sha256": "7b4ba69ea28a279bd5537fc559dfad778177753d5969e9d14110d3bd1d40fd32",
+   "expected": "7b4ba69ea28a279bd5537fc559dfad778177753d5969e9d14110d3bd1d40fd32",
+   "record": "n10/gear/owner/final/objects-manifest.json",
+   "ok": true
+  },
+  {
+   "role": "N10 airframe part N-doors (body-frame reference, unchanged)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n10/air/a3/blend/airframe/N-doors.stl",
+   "sha256": "6d9723f0b5406688c9fc3f2b8867cf85bd28e5ba6f8a08131e6160905953054b",
+   "expected": "6d9723f0b5406688c9fc3f2b8867cf85bd28e5ba6f8a08131e6160905953054b",
+   "record": "n10/gear/owner/final/objects-manifest.json",
+   "ok": true
+  },
+  {
+   "role": "kit-b18 handoff body-frame aft-body-1.stl (aft-white)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/t1/w4/T3oT1/aft-body-1.stl",
+   "sha256": "7e3f14888c3709f36e705337a27fd86fa44126dc5ed5870da1d34fd4f27df08c",
+   "expected": "7e3f14888c3709f36e705337a27fd86fa44126dc5ed5870da1d34fd4f27df08c",
+   "record": "n11/air/a3/kit-b18-handoff.txt",
+   "ok": true
+  },
+  {
+   "role": "kit-b18 handoff body-frame aft-body-2.stl (aft-charcoal)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/t1/w4/T3oT1/aft-body-2.stl",
+   "sha256": "cced591095b653cdda4a812c4db3d3df922743224e173fe3c657cff186a33d1f",
+   "expected": "cced591095b653cdda4a812c4db3d3df922743224e173fe3c657cff186a33d1f",
+   "record": "n11/air/a3/kit-b18-handoff.txt",
+   "ok": true
+  },
+  {
+   "role": "kit-b18 handoff body-frame aft-body-3.stl (aft-alloy)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/t1/w4/T3oT1/aft-body-3.stl",
+   "sha256": "e7ffd523d5d91a60972ca009772a055f2683bcb0adc53dfc85dfddaca168583c",
+   "expected": "e7ffd523d5d91a60972ca009772a055f2683bcb0adc53dfc85dfddaca168583c",
+   "record": "n11/air/a3/kit-b18-handoff.txt",
+   "ok": true
+  },
+  {
+   "role": "kit-b18 handoff body-frame aft-body-4.stl (aft-red)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/t1/w4/T3oT1/aft-body-4.stl",
+   "sha256": "9f62ce3b3200f824ec8547082aca5018e3274d76c69c577ca37a7253896a4ba2",
+   "expected": "9f62ce3b3200f824ec8547082aca5018e3274d76c69c577ca37a7253896a4ba2",
+   "record": "n11/air/a3/kit-b18-handoff.txt",
+   "ok": true
+  },
+  {
+   "role": "kit-b18 handoff body-frame Stabilizer-L-3.stl (Stabilizer-L-3 (graft B: T5+T6; plate object back-transformed by the a1 tail spec, vol -12.616 vs N10))",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/t1/w4/B-P2/body/Stabilizer-L-3.stl",
+   "sha256": "6356252106ec6e5281c09ff6af79820ea7ef67fdc172311c96ae765eb9c1ff7a",
+   "expected": "6356252106ec6e5281c09ff6af79820ea7ef67fdc172311c96ae765eb9c1ff7a",
+   "record": "n11/air/a3/kit-b18-handoff.txt",
+   "ok": true
+  },
+  {
+   "role": "kit-b18 handoff body-frame Stabilizer-R-3.stl (Stabilizer-R-3 (graft B: T5+T6; plate object back-transformed by the a1 tail spec, vol -12.616 vs N10))",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/t1/w4/B-P2/body/Stabilizer-R-3.stl",
+   "sha256": "f97d1bfd08882f3b3f391a1469169094f00e6c92fe4d152cb84d1d509c382c67",
+   "expected": "f97d1bfd08882f3b3f391a1469169094f00e6c92fe4d152cb84d1d509c382c67",
+   "record": "n11/air/a3/kit-b18-handoff.txt",
+   "ok": true
+  },
+  {
+   "role": "kit-b18 handoff body-frame stand-body.stl (stand-b10-s3c (unchanged))",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/b10/s3c/stand-body.stl",
+   "sha256": "8ea0717b4b4920c502bd22780ab53dc23643feecf4d945f294ece953dee23be1",
+   "expected": "8ea0717b4b4920c502bd22780ab53dc23643feecf4d945f294ece953dee23be1",
+   "record": "n11/air/a3/kit-b18-handoff.txt",
+   "ok": true
+  },
+  {
+   "role": "N10 mesh aft-body-1 replaced by the kit-b18 handoff row (old)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n10/air/a2/b15/f139c/aft-body-1.stl",
+   "sha256": "52f2c5c26183cc065e0519b11f72da3603fcc1c056c979626b6f726bc6cddba6",
+   "expected": "52f2c5c26183cc065e0519b11f72da3603fcc1c056c979626b6f726bc6cddba6",
+   "record": "n10/air/a3/SHA256SUMS-b15G",
+   "ok": true
+  },
+  {
+   "role": "N10 mesh aft-body-2 replaced by the kit-b18 handoff row (old)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n10/air/a2/b15/f139c/aft-body-2.stl",
+   "sha256": "2e39f35f7c8ce3b4e50db3e35b87ba1ea73fcc4b96c862e23b789d38334a0f27",
+   "expected": "2e39f35f7c8ce3b4e50db3e35b87ba1ea73fcc4b96c862e23b789d38334a0f27",
+   "record": "n10/air/a3/SHA256SUMS-b15G",
+   "ok": true
+  },
+  {
+   "role": "N10 mesh aft-body-3 replaced by the kit-b18 handoff row (old)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n10/air/a2/b15/f139c/aft-body-3.stl",
+   "sha256": "414069d8463a67f36505ad8a14e44743d937be9774408460672efe5a7220510e",
+   "expected": "414069d8463a67f36505ad8a14e44743d937be9774408460672efe5a7220510e",
+   "record": "n10/air/a3/SHA256SUMS-b15G",
+   "ok": true
+  },
+  {
+   "role": "N10 mesh aft-body-4 replaced by the kit-b18 handoff row (old)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n10/air/a2/b15/f139c/aft-body-4.stl",
+   "sha256": "db10d728c02e8d8a67bfb186ca5e9cfe103d397cd61950a2b28a29fdfeadc2ed",
+   "expected": "db10d728c02e8d8a67bfb186ca5e9cfe103d397cd61950a2b28a29fdfeadc2ed",
+   "record": "n10/air/a3/SHA256SUMS-b15G",
+   "ok": true
+  },
+  {
+   "role": "N10 mesh Stabilizer-L-3 replaced by the kit-b18 handoff row (old)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n10/air/a3/blend/airframe/Stabilizer-L-3.stl",
+   "sha256": "e87a29768b77157ed76fdcacf9a9aba59663f311c8e5e51e8d22c0368bfcceab",
+   "expected": "e87a29768b77157ed76fdcacf9a9aba59663f311c8e5e51e8d22c0368bfcceab",
+   "record": "n10/gear/owner/final/objects-manifest.json",
+   "ok": true
+  },
+  {
+   "role": "N10 mesh Stabilizer-R-3 replaced by the kit-b18 handoff row (old)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n10/air/a3/blend/airframe/Stabilizer-R-3.stl",
+   "sha256": "d4346aa062629acd33fc8fe4f3995ed2387f1a5598626f84fe249e61f14e1061",
+   "expected": "d4346aa062629acd33fc8fe4f3995ed2387f1a5598626f84fe249e61f14e1061",
+   "record": "n10/gear/owner/final/objects-manifest.json",
+   "ok": true
+  },
+  {
+   "role": "kit-b18.gcode.3mf",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/kit-b18.gcode.3mf",
+   "sha256": "a60e8fa55dc963f287e4883f916bf557f24cd96e9632a8fe2945c749d9a23d73",
+   "expected": "a60e8fa55dc963f287e4883f916bf557f24cd96e9632a8fe2945c749d9a23d73",
+   "record": "n11/air/a3/kit-b18-handoff.txt",
+   "ok": true
+  },
+  {
+   "role": "P1A sub-kit n11/air/t1/w4/T3oT1-P1A/aft.gcode.3mf",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/t1/w4/T3oT1-P1A/aft.gcode.3mf",
+   "sha256": "e301cffeaea1eec55539c80d41e4f047265e11510b5ef44c3248dc3fc0535e75",
+   "expected": "e301cffeaea1eec55539c80d41e4f047265e11510b5ef44c3248dc3fc0535e75",
+   "record": "n11/air/a3/kit-b18-handoff.txt",
+   "ok": true
+  },
+  {
+   "role": "P1A sub-kit aft.gcode.3mf Metadata/plate_1.gcode = handoff plate gcode",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/t1/w4/T3oT1-P1A/aft.gcode.3mf",
+   "sha256": "39acff1c96c272f1df48160be4372fcb0623c9f1cfac013de1447c1ac4ab5398",
+   "expected": "39acff1c96c2",
+   "record": "n11/air/a3/kit-b18-handoff.txt",
+   "ok": true
+  },
+  {
+   "role": "kit-b18 Metadata/plate_2.gcode = P1A sub-kit n11/air/t1/w4/T3oT1-P1A/aft.gcode.3mf Metadata/plate_1.gcode",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/kit-b18.gcode.3mf",
+   "sha256": "39acff1c96c272f1df48160be4372fcb0623c9f1cfac013de1447c1ac4ab5398",
+   "expected": "39acff1c96c272f1df48160be4372fcb0623c9f1cfac013de1447c1ac4ab5398",
+   "record": "n11/air/t1/w4/T3oT1-P1A/aft.gcode.3mf (Metadata/plate_1.gcode)",
+   "ok": true
+  },
+  {
+   "role": "P2 sub-kit n11/air/t1/w4/B-P2/P2.gcode.3mf",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/t1/w4/B-P2/P2.gcode.3mf",
+   "sha256": "db91cfcb23b00879b5d46662ef2989e7b80a0228baa45a5392f971ea6c1c15d2",
+   "expected": "db91cfcb23b00879b5d46662ef2989e7b80a0228baa45a5392f971ea6c1c15d2",
+   "record": "n11/air/a3/kit-b18-handoff.txt",
+   "ok": true
+  },
+  {
+   "role": "P2 sub-kit P2.gcode.3mf Metadata/plate_1.gcode = handoff plate gcode",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/t1/w4/B-P2/P2.gcode.3mf",
+   "sha256": "bf56fa763c4aba6f4a46638d26ecc4e0075c2a69b976b54c440577747da0aa2d",
+   "expected": "bf56fa763c4a",
+   "record": "n11/air/a3/kit-b18-handoff.txt",
+   "ok": true
+  },
+  {
+   "role": "kit-b18 Metadata/plate_3.gcode = P2 sub-kit n11/air/t1/w4/B-P2/P2.gcode.3mf Metadata/plate_1.gcode",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/kit-b18.gcode.3mf",
+   "sha256": "bf56fa763c4aba6f4a46638d26ecc4e0075c2a69b976b54c440577747da0aa2d",
+   "expected": "bf56fa763c4aba6f4a46638d26ecc4e0075c2a69b976b54c440577747da0aa2d",
+   "record": "n11/air/t1/w4/B-P2/P2.gcode.3mf (Metadata/plate_1.gcode)",
+   "ok": true
+  },
+  {
+   "role": "P0 sub-kit n11/gear/p0id/p0d9/sliced.3mf (handoff sha prefix)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/p0id/p0d9/sliced.3mf",
+   "sha256": "6b9c4fadb3be6d0b4b140407ab71e82c63c7d184d9386dc3c8aef3517e399250",
+   "expected": "6b9c4fad",
+   "record": "n11/air/a3/kit-b18-handoff.txt",
+   "ok": true
+  },
+  {
+   "role": "kit-b18 Metadata/plate_9.gcode = P0 sub-kit n11/gear/p0id/p0d9/sliced.3mf Metadata/plate_1.gcode",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/kit-b18.gcode.3mf",
+   "sha256": "d3ce202f63b2f50f129f9fc48889125347067cd50fb332426064f51a3b0cc246",
+   "expected": "d3ce202f63b2f50f129f9fc48889125347067cd50fb332426064f51a3b0cc246",
+   "record": "n11/gear/p0id/p0d9/sliced.3mf (Metadata/plate_1.gcode)",
+   "ok": true
+  },
+  {
+   "role": "kit-b18 Metadata/plate_1.gcode (P1F)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/kit-b18.gcode.3mf",
+   "sha256": "669ed9a8046c907f032569f1cf7946605436d857c260b2cf3677a8bc3ffed968",
+   "expected": "669ed9a8046c907f032569f1cf7946605436d857c260b2cf3677a8bc3ffed968",
+   "record": "n11/air/a3/stl-b18/parts.tsv",
+   "ok": true
+  },
+  {
+   "role": "kit-b18 Metadata/plate_2.gcode (P1A)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/kit-b18.gcode.3mf",
+   "sha256": "39acff1c96c272f1df48160be4372fcb0623c9f1cfac013de1447c1ac4ab5398",
+   "expected": "39acff1c96c272f1df48160be4372fcb0623c9f1cfac013de1447c1ac4ab5398",
+   "record": "n11/air/a3/stl-b18/parts.tsv",
+   "ok": true
+  },
+  {
+   "role": "kit-b18 Metadata/plate_3.gcode (P2)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/kit-b18.gcode.3mf",
+   "sha256": "bf56fa763c4aba6f4a46638d26ecc4e0075c2a69b976b54c440577747da0aa2d",
+   "expected": "bf56fa763c4aba6f4a46638d26ecc4e0075c2a69b976b54c440577747da0aa2d",
+   "record": "n11/air/a3/stl-b18/parts.tsv",
+   "ok": true
+  },
+  {
+   "role": "kit-b18 Metadata/plate_4.gcode (P3)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/kit-b18.gcode.3mf",
+   "sha256": "f92c1c5f0f84992654bc5ec48bc65633182f8ab81fa591610a051059d34d4c5e",
+   "expected": "f92c1c5f0f84992654bc5ec48bc65633182f8ab81fa591610a051059d34d4c5e",
+   "record": "n11/air/a3/stl-b18/parts.tsv",
+   "ok": true
+  },
+  {
+   "role": "kit-b18 Metadata/plate_5.gcode (G1W)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/kit-b18.gcode.3mf",
+   "sha256": "a6b8766a40fb575ddf26ddd70d91072bb948c0f72db2ecd05e43bb5f9d2610c0",
+   "expected": "a6b8766a40fb575ddf26ddd70d91072bb948c0f72db2ecd05e43bb5f9d2610c0",
+   "record": "n11/air/a3/stl-b18/parts.tsv",
+   "ok": true
+  },
+  {
+   "role": "kit-b18 Metadata/plate_6.gcode (G1A)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/kit-b18.gcode.3mf",
+   "sha256": "db943c6ecabceddf46fdffdb1bf8837303d52b643b7a97bb6fb711ceab22dbd7",
+   "expected": "db943c6ecabceddf46fdffdb1bf8837303d52b643b7a97bb6fb711ceab22dbd7",
+   "record": "n11/air/a3/stl-b18/parts.tsv",
+   "ok": true
+  },
+  {
+   "role": "kit-b18 Metadata/plate_7.gcode (STAND)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/kit-b18.gcode.3mf",
+   "sha256": "5875616950312f2699405283385f26cc1b726f2b07fb040d1c3cb6a5b06ba8bd",
+   "expected": "5875616950312f2699405283385f26cc1b726f2b07fb040d1c3cb6a5b06ba8bd",
+   "record": "n11/air/a3/stl-b18/parts.tsv",
+   "ok": true
+  },
+  {
+   "role": "kit-b18 Metadata/plate_8.gcode (C1)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/kit-b18.gcode.3mf",
+   "sha256": "44a9b87e6397eea4223dcf7cb7b8993f82e3945c8fef58e803a41764293fb0f2",
+   "expected": "44a9b87e6397eea4223dcf7cb7b8993f82e3945c8fef58e803a41764293fb0f2",
+   "record": "n11/air/a3/stl-b18/parts.tsv",
+   "ok": true
+  },
+  {
+   "role": "kit-b18 Metadata/plate_9.gcode (P0)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/kit-b18.gcode.3mf",
+   "sha256": "d3ce202f63b2f50f129f9fc48889125347067cd50fb332426064f51a3b0cc246",
+   "expected": "d3ce202f63b2f50f129f9fc48889125347067cd50fb332426064f51a3b0cc246",
+   "record": "n11/air/a3/stl-b18/parts.tsv",
+   "ok": true
+  },
+  {
+   "role": "stl-b18 Aft-spar-3.stl (print frame)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/Aft-spar-3.stl",
+   "sha256": "cd4dcc8d8e711e60c35ada45479ced6e471e2186309e8951fa063851f9d1123f",
+   "expected": "cd4dcc8d8e711e60c35ada45479ced6e471e2186309e8951fa063851f9d1123f",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "stl-b18 BL-bogie-A-2.stl (print frame)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/BL-bogie-A-2.stl",
+   "sha256": "0246d29a705f2c55e6389d57dce726b28796432ba180042b924ec7d5b1aa4bff",
+   "expected": "0246d29a705f2c55e6389d57dce726b28796432ba180042b924ec7d5b1aa4bff",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "stl-b18 BL-bogie-A-3.stl (print frame)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/BL-bogie-A-3.stl",
+   "sha256": "dec4ef168d7e389c93302633b6612874e0e527c269d0ea543fdeb4e825700c03",
+   "expected": "dec4ef168d7e389c93302633b6612874e0e527c269d0ea543fdeb4e825700c03",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "stl-b18 BL-bogie-B-2.stl (print frame)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/BL-bogie-B-2.stl",
+   "sha256": "5ced6ff35a69156b82cdeda8b63641b5ff03302b7bdce54fe0013cfb344cd04f",
+   "expected": "5ced6ff35a69156b82cdeda8b63641b5ff03302b7bdce54fe0013cfb344cd04f",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "stl-b18 BL-bogie-B-3.stl (print frame)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/BL-bogie-B-3.stl",
+   "sha256": "80faa90d6ac3e09191948b225aea97a10b4e63b64553ca3424e2184402e336f5",
+   "expected": "80faa90d6ac3e09191948b225aea97a10b4e63b64553ca3424e2184402e336f5",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "stl-b18 BL-leg-lower-3.stl (print frame)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/BL-leg-lower-3.stl",
+   "sha256": "f3c3b32fa2c82062f2f190056e43ba62b23b264d85007ad5cfb6dddf8d60bb75",
+   "expected": "f3c3b32fa2c82062f2f190056e43ba62b23b264d85007ad5cfb6dddf8d60bb75",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "stl-b18 BL-leg-upper-1.stl (print frame)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/BL-leg-upper-1.stl",
+   "sha256": "a1b5e9f1d65579df60b10cb6295c96ed6eab25ca16997d0b84124cac5a8a6dd2",
+   "expected": "a1b5e9f1d65579df60b10cb6295c96ed6eab25ca16997d0b84124cac5a8a6dd2",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "stl-b18 BR-bogie-A-2.stl (print frame)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/BR-bogie-A-2.stl",
+   "sha256": "2c58d3d125d37cd876d5203be0911516584722d862a359accffaacc933f64fda",
+   "expected": "2c58d3d125d37cd876d5203be0911516584722d862a359accffaacc933f64fda",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "stl-b18 BR-bogie-A-3.stl (print frame)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/BR-bogie-A-3.stl",
+   "sha256": "14b470201dbae036a0f2d3c8995a2fd02e28abf9977ad4141e91d5d508ecad48",
+   "expected": "14b470201dbae036a0f2d3c8995a2fd02e28abf9977ad4141e91d5d508ecad48",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "stl-b18 BR-bogie-B-2.stl (print frame)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/BR-bogie-B-2.stl",
+   "sha256": "ad750a63f8cadeff67ba3a2f78ab396a96888019683621e4778660863a98aa4d",
+   "expected": "ad750a63f8cadeff67ba3a2f78ab396a96888019683621e4778660863a98aa4d",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "stl-b18 BR-bogie-B-3.stl (print frame)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/BR-bogie-B-3.stl",
+   "sha256": "f9498201bb7de2818668c946fab56930a8a50fb5661323f764fd6a8114aea90f",
+   "expected": "f9498201bb7de2818668c946fab56930a8a50fb5661323f764fd6a8114aea90f",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "stl-b18 BR-leg-lower-3.stl (print frame)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/BR-leg-lower-3.stl",
+   "sha256": "c903ca57a2e7fa79db96dbe90c16e62d1f6fabcea28783a7652163ead3399d38",
+   "expected": "c903ca57a2e7fa79db96dbe90c16e62d1f6fabcea28783a7652163ead3399d38",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "stl-b18 BR-leg-upper-1.stl (print frame)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/BR-leg-upper-1.stl",
+   "sha256": "a02ab2cefbc06390d133a18b134de2672650c5d0d5be24e30508d482da9e8d5c",
+   "expected": "a02ab2cefbc06390d133a18b134de2672650c5d0d5be24e30508d482da9e8d5c",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "stl-b18 C1-CTL-bta-W-1.stl (print frame)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/C1-CTL-bta-W-1.stl",
+   "sha256": "1f25e5b05c44a844bac36607080482ff2ebf21582cf27f35e0dc5aef0a26da78",
+   "expected": "1f25e5b05c44a844bac36607080482ff2ebf21582cf27f35e0dc5aef0a26da78",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "stl-b18 C1-CTL-cap-W-1.stl (print frame)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/C1-CTL-cap-W-1.stl",
+   "sha256": "675ff9c11c7b3a6c6615a78d8f92957e0705b41e798c2ef32b0c797a45168b66",
+   "expected": "675ff9c11c7b3a6c6615a78d8f92957e0705b41e798c2ef32b0c797a45168b66",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "stl-b18 C1-CTL-fit-W-1.stl (print frame)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/C1-CTL-fit-W-1.stl",
+   "sha256": "549fff4dc59e89c7e4bdbbe3ce464c65abd2c270c6aa958c7438526d15ad7b4a",
+   "expected": "549fff4dc59e89c7e4bdbbe3ce464c65abd2c270c6aa958c7438526d15ad7b4a",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "stl-b18 C1-CTL-free-B-1.stl (print frame)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/C1-CTL-free-B-1.stl",
+   "sha256": "1cff4db91971a1566a7e0dd12fc7b1e3586a8ce38b3b105696b20a473a5fb415",
+   "expected": "1cff4db91971a1566a7e0dd12fc7b1e3586a8ce38b3b105696b20a473a5fb415",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "stl-b18 C1-CTL-free-W-1.stl (print frame)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/C1-CTL-free-W-1.stl",
+   "sha256": "82dc170cbaee91906d4bcbf71b1bd904165d30651afdf59dc4d06eeaa8931098",
+   "expected": "82dc170cbaee91906d4bcbf71b1bd904165d30651afdf59dc4d06eeaa8931098",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "stl-b18 C1-CTL-joint-W-1.stl (print frame)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/C1-CTL-joint-W-1.stl",
+   "sha256": "76f6338c2aa50f8a9232df1ada03e771cb5f5e03c6ff6ffc5735361a539f61bb",
+   "expected": "76f6338c2aa50f8a9232df1ada03e771cb5f5e03c6ff6ffc5735361a539f61bb",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "stl-b18 C1-CTL-stop-B-1.stl (print frame)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/C1-CTL-stop-B-1.stl",
+   "sha256": "ca9616abdbb80b463d6e7f9a098e172fb46129349aed28d8fc885b376027075e",
+   "expected": "ca9616abdbb80b463d6e7f9a098e172fb46129349aed28d8fc885b376027075e",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "stl-b18 C1-CTL-stop-W-1.stl (print frame)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/C1-CTL-stop-W-1.stl",
+   "sha256": "1ab5f7ae5ecb851ce5daaea44415edbbe3084281016159a74c942d05e51084cf",
+   "expected": "1ab5f7ae5ecb851ce5daaea44415edbbe3084281016159a74c942d05e51084cf",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "stl-b18 C1-CTL-tyre-N-1.stl (print frame)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/C1-CTL-tyre-N-1.stl",
+   "sha256": "ffb3c41154b3e385efed8434d96e93b923b76289b200a595f196d21921e341bd",
+   "expected": "ffb3c41154b3e385efed8434d96e93b923b76289b200a595f196d21921e341bd",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "stl-b18 Forward-spar-3.stl (print frame)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/Forward-spar-3.stl",
+   "sha256": "0ccb249798e659e20161d08480b4b06368484a9e24550105e3e624dcdf5f93ba",
+   "expected": "0ccb249798e659e20161d08480b4b06368484a9e24550105e3e624dcdf5f93ba",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "stl-b18 Fuselage-aft-1.stl (print frame)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/Fuselage-aft-1.stl",
+   "sha256": "dc983034a094a6384c89770737c6c17b508b24b06c2a03fd73f0b641fce9d54c",
+   "expected": "dc983034a094a6384c89770737c6c17b508b24b06c2a03fd73f0b641fce9d54c",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "stl-b18 Fuselage-aft-2.stl (print frame)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/Fuselage-aft-2.stl",
+   "sha256": "c22f7fa3fb26c3c667d44922e63446e40b5ee5c29e2f6c457038001766628f27",
+   "expected": "c22f7fa3fb26c3c667d44922e63446e40b5ee5c29e2f6c457038001766628f27",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "stl-b18 Fuselage-aft-3.stl (print frame)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/Fuselage-aft-3.stl",
+   "sha256": "253a7d43fff7779e529432c667b7251960bc5782c4921535b76d7691a7561a50",
+   "expected": "253a7d43fff7779e529432c667b7251960bc5782c4921535b76d7691a7561a50",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "stl-b18 Fuselage-aft-tail-4.stl (print frame)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/Fuselage-aft-tail-4.stl",
+   "sha256": "de1f1cb45b4418d46ab5a42157b439109d7e887711dfd7f0b381528ade4ba62b",
+   "expected": "de1f1cb45b4418d46ab5a42157b439109d7e887711dfd7f0b381528ade4ba62b",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "stl-b18 Fuselage-fore-1.stl (print frame)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/Fuselage-fore-1.stl",
+   "sha256": "65db29d96aa06e5b6fa75b4325ca8f903ddd5e81e9c96d4a6df852e951df4116",
+   "expected": "65db29d96aa06e5b6fa75b4325ca8f903ddd5e81e9c96d4a6df852e951df4116",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "stl-b18 Fuselage-fore-2.stl (print frame)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/Fuselage-fore-2.stl",
+   "sha256": "c89b021f1b378c5fc3a4f81fa0c44908e5018a96785b4b78962031a3519beace",
+   "expected": "c89b021f1b378c5fc3a4f81fa0c44908e5018a96785b4b78962031a3519beace",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "stl-b18 Fuselage-fore-3.stl (print frame)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/Fuselage-fore-3.stl",
+   "sha256": "5dae0d82c063d1b9c0945a70c7994fe6a511ebc19ff6bdf3216747a21babc7f9",
+   "expected": "5dae0d82c063d1b9c0945a70c7994fe6a511ebc19ff6bdf3216747a21babc7f9",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "stl-b18 GP7270-InL-1.stl (print frame)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/GP7270-InL-1.stl",
+   "sha256": "fe96141406d9577d2f000ee6c1f288a3312317eca4950819fdcf5ef7e445e8da",
+   "expected": "fe96141406d9577d2f000ee6c1f288a3312317eca4950819fdcf5ef7e445e8da",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "stl-b18 GP7270-InL-2.stl (print frame)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/GP7270-InL-2.stl",
+   "sha256": "2b27722462fad0a4fa7050a1ec44fcfe35b53266905b26fa32d0b3630ef30877",
+   "expected": "2b27722462fad0a4fa7050a1ec44fcfe35b53266905b26fa32d0b3630ef30877",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "stl-b18 GP7270-InL-3.stl (print frame)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/GP7270-InL-3.stl",
+   "sha256": "72f16ff29caddeacb93995b8bef69524d5a96107c9ed7a7c690414885609bf2b",
+   "expected": "72f16ff29caddeacb93995b8bef69524d5a96107c9ed7a7c690414885609bf2b",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "stl-b18 GP7270-InR-1.stl (print frame)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/GP7270-InR-1.stl",
+   "sha256": "841c49c87cc617d424b64692a7ff0337779187442493e861660f97dc9833431a",
+   "expected": "841c49c87cc617d424b64692a7ff0337779187442493e861660f97dc9833431a",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "stl-b18 GP7270-InR-2.stl (print frame)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/GP7270-InR-2.stl",
+   "sha256": "bdd12312a8d18f7c0b6890df9d32c56a1394a6feab563a8fdb0f5be762861acc",
+   "expected": "bdd12312a8d18f7c0b6890df9d32c56a1394a6feab563a8fdb0f5be762861acc",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "stl-b18 GP7270-InR-3.stl (print frame)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/GP7270-InR-3.stl",
+   "sha256": "399cc870cde748dbbd610af06a0912a221f3646020e92392dd369f0651da202c",
+   "expected": "399cc870cde748dbbd610af06a0912a221f3646020e92392dd369f0651da202c",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "stl-b18 GP7270-OutL-1.stl (print frame)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/GP7270-OutL-1.stl",
+   "sha256": "e317500a754423a1445127ec10e8b624b26fbce4a83eafd8204d6237377d0046",
+   "expected": "e317500a754423a1445127ec10e8b624b26fbce4a83eafd8204d6237377d0046",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "stl-b18 GP7270-OutL-2.stl (print frame)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/GP7270-OutL-2.stl",
+   "sha256": "117cc946f279d95162e142b42aeea16ea1395d4157d486d2274ce4e163e6147f",
+   "expected": "117cc946f279d95162e142b42aeea16ea1395d4157d486d2274ce4e163e6147f",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "stl-b18 GP7270-OutL-3.stl (print frame)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/GP7270-OutL-3.stl",
+   "sha256": "2602be97c018d9210aaf5da595bbc44ab8afc025ac51ce8bb1e94b09101b7eae",
+   "expected": "2602be97c018d9210aaf5da595bbc44ab8afc025ac51ce8bb1e94b09101b7eae",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "stl-b18 GP7270-OutR-1.stl (print frame)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/GP7270-OutR-1.stl",
+   "sha256": "a063e8ab4c5b295719c325d6c550456b5dc32649c01d7a8a71e24f7dca467868",
+   "expected": "a063e8ab4c5b295719c325d6c550456b5dc32649c01d7a8a71e24f7dca467868",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "stl-b18 GP7270-OutR-2.stl (print frame)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/GP7270-OutR-2.stl",
+   "sha256": "6c4ffac4418d5903eca998a6f6cc012bf6412622400a1aa3ac6e1b98ac6d6818",
+   "expected": "6c4ffac4418d5903eca998a6f6cc012bf6412622400a1aa3ac6e1b98ac6d6818",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "stl-b18 GP7270-OutR-3.stl (print frame)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/GP7270-OutR-3.stl",
+   "sha256": "2d2ce7570ed16c9ab84dcf8ddd2b84d820e87f2e68c229eec7f25e1292dfa870",
+   "expected": "2d2ce7570ed16c9ab84dcf8ddd2b84d820e87f2e68c229eec7f25e1292dfa870",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "stl-b18 N-doors-1.stl (print frame)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/N-doors-1.stl",
+   "sha256": "37c5c59ddbf148c8bd0cafc934b11a9c864457d4fb11b68ede32d730a2d6163e",
+   "expected": "37c5c59ddbf148c8bd0cafc934b11a9c864457d4fb11b68ede32d730a2d6163e",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "stl-b18 N-leg-1.stl (print frame)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/N-leg-1.stl",
+   "sha256": "6db1d8434fd05dfc31ea8de0e8f7cd9fa133e0e6ac7496702a76d962e87aa81e",
+   "expected": "6db1d8434fd05dfc31ea8de0e8f7cd9fa133e0e6ac7496702a76d962e87aa81e",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "stl-b18 N-leg-3.stl (print frame)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/N-leg-3.stl",
+   "sha256": "32d3a86eab740a9119e57561b3025274ec1d60d45889b012c3e5c07c383ce3bc",
+   "expected": "32d3a86eab740a9119e57561b3025274ec1d60d45889b012c3e5c07c383ce3bc",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "stl-b18 N-wheel-L-2.stl (print frame)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/N-wheel-L-2.stl",
+   "sha256": "7d93a086d990f79c6bd12ec42e899103670a604ecb313da0dec87887fc263753",
+   "expected": "7d93a086d990f79c6bd12ec42e899103670a604ecb313da0dec87887fc263753",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "stl-b18 N-wheel-L-3.stl (print frame)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/N-wheel-L-3.stl",
+   "sha256": "5a24b4bbd661cea63402c6bc5fd8e2a34041e8b12faf7f0fbc9b42b5ffd804da",
+   "expected": "5a24b4bbd661cea63402c6bc5fd8e2a34041e8b12faf7f0fbc9b42b5ffd804da",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "stl-b18 N-wheel-R-2.stl (print frame)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/N-wheel-R-2.stl",
+   "sha256": "7134089296feb27afaeaca488970bf9be6ae87afa0c1f8d6d30ffaba7fe76ca9",
+   "expected": "7134089296feb27afaeaca488970bf9be6ae87afa0c1f8d6d30ffaba7fe76ca9",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "stl-b18 N-wheel-R-3.stl (print frame)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/N-wheel-R-3.stl",
+   "sha256": "a863d2e68b3187f6fe0c4c8b47fc4cde6bab5741e9d4519d822e9dbe2a617ec5",
+   "expected": "a863d2e68b3187f6fe0c4c8b47fc4cde6bab5741e9d4519d822e9dbe2a617ec5",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "stl-b18 P0-BR-bogie-A-2.stl (print frame)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/P0-BR-bogie-A-2.stl",
+   "sha256": "7d8ad8fa9904642e84f3bd784c415731546c9f78f5da522c849665ec4e83ef5a",
+   "expected": "7d8ad8fa9904642e84f3bd784c415731546c9f78f5da522c849665ec4e83ef5a",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "stl-b18 P0-BR-bogie-A-3.stl (print frame)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/P0-BR-bogie-A-3.stl",
+   "sha256": "d8c92274976b60e44d68cc719d3f2c01939ea3691b1294d5ef9854a046a03ca5",
+   "expected": "d8c92274976b60e44d68cc719d3f2c01939ea3691b1294d5ef9854a046a03ca5",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "stl-b18 P0-BR-bogie-B-2.stl (print frame)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/P0-BR-bogie-B-2.stl",
+   "sha256": "f9974d883430d3b5e839de531f8848faee47d954d352bdd181e9c27e1bdd0900",
+   "expected": "f9974d883430d3b5e839de531f8848faee47d954d352bdd181e9c27e1bdd0900",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "stl-b18 P0-BR-bogie-B-3.stl (print frame)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/P0-BR-bogie-B-3.stl",
+   "sha256": "870cd79d171244ac5688ac922e630fddcf70291606108505749632e39fc38cdd",
+   "expected": "870cd79d171244ac5688ac922e630fddcf70291606108505749632e39fc38cdd",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "stl-b18 P0-BR-leg-lower-3.stl (print frame)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/P0-BR-leg-lower-3.stl",
+   "sha256": "e7011c7768fa161e14dcb8cfb68d89436e31e79d3cb7999534e79ef05e7ad176",
+   "expected": "e7011c7768fa161e14dcb8cfb68d89436e31e79d3cb7999534e79ef05e7ad176",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "stl-b18 P0-WR-bogie-A-2.stl (print frame)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/P0-WR-bogie-A-2.stl",
+   "sha256": "34efadcf80f299f208359aad1f864f5fa7bf0faafcfb4f3de5b4c83d884c81f0",
+   "expected": "34efadcf80f299f208359aad1f864f5fa7bf0faafcfb4f3de5b4c83d884c81f0",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "stl-b18 P0-WR-bogie-A-3.stl (print frame)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/P0-WR-bogie-A-3.stl",
+   "sha256": "32c3f10c390b34e83e83519e42048438b34caa1b117e43e6ec073d95de50ea28",
+   "expected": "32c3f10c390b34e83e83519e42048438b34caa1b117e43e6ec073d95de50ea28",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "stl-b18 P0-WR-bogie-B-2.stl (print frame)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/P0-WR-bogie-B-2.stl",
+   "sha256": "e4c77f5b0ed85b8db4eccf15bc1ebf75c3520221dc213c4ebc8c448c4e43011b",
+   "expected": "e4c77f5b0ed85b8db4eccf15bc1ebf75c3520221dc213c4ebc8c448c4e43011b",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "stl-b18 P0-WR-bogie-B-3.stl (print frame)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/P0-WR-bogie-B-3.stl",
+   "sha256": "5655698ee52195c5e8c5ccb6306f8c10335fef5a23a207e5d48904525937fefe",
+   "expected": "5655698ee52195c5e8c5ccb6306f8c10335fef5a23a207e5d48904525937fefe",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "stl-b18 P0-WR-leg-lower-3.stl (print frame)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/P0-WR-leg-lower-3.stl",
+   "sha256": "7ddf25f958d9bebfc3e3af545826a078b5dc997b216d020e3100979bdcb74f97",
+   "expected": "7ddf25f958d9bebfc3e3af545826a078b5dc997b216d020e3100979bdcb74f97",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "stl-b18 README.txt (print frame)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/README.txt",
+   "sha256": "cccb7e7eaf4fd70316f343a9356005e9f7e77cfac7bfa00acf93dd9c7ecfa93d",
+   "expected": "cccb7e7eaf4fd70316f343a9356005e9f7e77cfac7bfa00acf93dd9c7ecfa93d",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "stl-b18 Stabilizer-L-3.stl (print frame)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/Stabilizer-L-3.stl",
+   "sha256": "21c5ab6d126d2f8f09282150c618dd3db364f7403a7636c418833f2efa29f9c0",
+   "expected": "21c5ab6d126d2f8f09282150c618dd3db364f7403a7636c418833f2efa29f9c0",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "stl-b18 Stabilizer-R-3.stl (print frame)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/Stabilizer-R-3.stl",
+   "sha256": "2e596d17fb5395a31ad9f6d4d86d24b49ed6b3cf22464354831313f96e52ae48",
+   "expected": "2e596d17fb5395a31ad9f6d4d86d24b49ed6b3cf22464354831313f96e52ae48",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "stl-b18 Stand-1.stl (print frame)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/Stand-1.stl",
+   "sha256": "b40a35cb6f0b6631e6b7799e3829b5bcab85d6cfa001dce8403906382d79e3cb",
+   "expected": "b40a35cb6f0b6631e6b7799e3829b5bcab85d6cfa001dce8403906382d79e3cb",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "stl-b18 Tail-spar-3.stl (print frame)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/Tail-spar-3.stl",
+   "sha256": "54882afb020c2f788aac61234e8eb921a31816ecc82c433bda2f3b3ab13880db",
+   "expected": "54882afb020c2f788aac61234e8eb921a31816ecc82c433bda2f3b3ab13880db",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "stl-b18 WL-bogie-A-2.stl (print frame)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/WL-bogie-A-2.stl",
+   "sha256": "34d238aadb27a058ba1d266925fb386de4e939c1fca9027692830f0b0faa09d3",
+   "expected": "34d238aadb27a058ba1d266925fb386de4e939c1fca9027692830f0b0faa09d3",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "stl-b18 WL-bogie-A-3.stl (print frame)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/WL-bogie-A-3.stl",
+   "sha256": "aed2596bc1abb6055ef9dcf8f91a16f8b4f92cfc302127a06b2c315f5db656d4",
+   "expected": "aed2596bc1abb6055ef9dcf8f91a16f8b4f92cfc302127a06b2c315f5db656d4",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "stl-b18 WL-bogie-B-2.stl (print frame)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/WL-bogie-B-2.stl",
+   "sha256": "901f618cc53919931e34eb0b33b2af8b7b177a2d6c603d70a6b358bdad6003e1",
+   "expected": "901f618cc53919931e34eb0b33b2af8b7b177a2d6c603d70a6b358bdad6003e1",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "stl-b18 WL-bogie-B-3.stl (print frame)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/WL-bogie-B-3.stl",
+   "sha256": "c8946fa9ac91267679205a2fe71e1292834c559fe74952b50e313de373b73a43",
+   "expected": "c8946fa9ac91267679205a2fe71e1292834c559fe74952b50e313de373b73a43",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "stl-b18 WL-leg-lower-3.stl (print frame)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/WL-leg-lower-3.stl",
+   "sha256": "bb5b865117f5a78230be9126af0bf6cf85c6d40ec341f4250599fa7b071af2d5",
+   "expected": "bb5b865117f5a78230be9126af0bf6cf85c6d40ec341f4250599fa7b071af2d5",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "stl-b18 WL-leg-upper-1.stl (print frame)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/WL-leg-upper-1.stl",
+   "sha256": "0d335421fd764727f573332c0c3aa1ba2dfded223f9cdb1e1137bced0b0260b1",
+   "expected": "0d335421fd764727f573332c0c3aa1ba2dfded223f9cdb1e1137bced0b0260b1",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "stl-b18 WR-bogie-A-2.stl (print frame)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/WR-bogie-A-2.stl",
+   "sha256": "bcfe5196db5d6a674809467078a15830687cd83de57b0dc70b6277a768261ca8",
+   "expected": "bcfe5196db5d6a674809467078a15830687cd83de57b0dc70b6277a768261ca8",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "stl-b18 WR-bogie-A-3.stl (print frame)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/WR-bogie-A-3.stl",
+   "sha256": "5a53833130114f57932e1ea69738a17ab756549b202f00b982839f77c76ab434",
+   "expected": "5a53833130114f57932e1ea69738a17ab756549b202f00b982839f77c76ab434",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "stl-b18 WR-bogie-B-2.stl (print frame)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/WR-bogie-B-2.stl",
+   "sha256": "0a58e4980348a1f46cadff16ab8a0c706f57052bf961595292749407bd8b7d11",
+   "expected": "0a58e4980348a1f46cadff16ab8a0c706f57052bf961595292749407bd8b7d11",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "stl-b18 WR-bogie-B-3.stl (print frame)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/WR-bogie-B-3.stl",
+   "sha256": "fe6eab31f883f634f9313b4cb3f7438d8c552dd734fd557aa3accda8ddd13d3d",
+   "expected": "fe6eab31f883f634f9313b4cb3f7438d8c552dd734fd557aa3accda8ddd13d3d",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "stl-b18 WR-leg-lower-3.stl (print frame)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/WR-leg-lower-3.stl",
+   "sha256": "ddb5976e16a9f1b1654fd4fee573962dd1527389b1e6ccbfff8bbdaf639c2ecf",
+   "expected": "ddb5976e16a9f1b1654fd4fee573962dd1527389b1e6ccbfff8bbdaf639c2ecf",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "stl-b18 WR-leg-upper-1.stl (print frame)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/WR-leg-upper-1.stl",
+   "sha256": "e995584b8d369f1e1fb9d5ded7c7ee03d4ea764e83d34778f5f780ffb715caad",
+   "expected": "e995584b8d369f1e1fb9d5ded7c7ee03d4ea764e83d34778f5f780ffb715caad",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "stl-b18 Wing-L-3.stl (print frame)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/Wing-L-3.stl",
+   "sha256": "2ed0832591ee93829e2c0b0379a9105a85ee4514915cb466fbd323b294ea2ef4",
+   "expected": "2ed0832591ee93829e2c0b0379a9105a85ee4514915cb466fbd323b294ea2ef4",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "stl-b18 Wing-R-3.stl (print frame)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/Wing-R-3.stl",
+   "sha256": "297800479dd1e9cf35b133a856fdebf4fa77f2f58c35d33a5cb5df1f61d72dd4",
+   "expected": "297800479dd1e9cf35b133a856fdebf4fa77f2f58c35d33a5cb5df1f61d72dd4",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "stl-b18 parts.tsv (print frame)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/parts.tsv",
+   "sha256": "9fcf519926d58320c688f815a780f635f1404ba7237adc13ff9173d558ab9483",
+   "expected": "9fcf519926d58320c688f815a780f635f1404ba7237adc13ff9173d558ab9483",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "kit row fore-white [Stand,Table] = stl-b18 Fuselage-fore-1.stl registered into the body frame of n10/air/a2/b15/f139c/fore-body-1.stl (SAME)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/fore-body-1.stl",
+   "sha256": "ed8d54598a2c7457a7ab08cea5d85ce714d3e52df1a729e32a0fa43d053fdd6d",
+   "expected": "ed8d54598a2c7457a7ab08cea5d85ce714d3e52df1a729e32a0fa43d053fdd6d",
+   "record": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 1.5e-05 mm)",
+   "ok": true
+  },
+  {
+   "role": "kit row print part Fuselage-fore-1.stl = n11/air/a3/stl-b18/SHA256SUMS",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/Fuselage-fore-1.stl",
+   "sha256": "65db29d96aa06e5b6fa75b4325ca8f903ddd5e81e9c96d4a6df852e951df4116",
+   "expected": "65db29d96aa06e5b6fa75b4325ca8f903ddd5e81e9c96d4a6df852e951df4116",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "kit row fore-charcoal [Stand,Table] = stl-b18 Fuselage-fore-2.stl registered into the body frame of n10/air/a2/b15/f139c/fore-body-2.stl (SAME)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/fore-body-2.stl",
+   "sha256": "6dcf9f857ed4208a50fb5e563f79eb3ebdda36ba19d2313205bb57dde7c78fb7",
+   "expected": "6dcf9f857ed4208a50fb5e563f79eb3ebdda36ba19d2313205bb57dde7c78fb7",
+   "record": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 1.5e-05 mm)",
+   "ok": true
+  },
+  {
+   "role": "kit row print part Fuselage-fore-2.stl = n11/air/a3/stl-b18/SHA256SUMS",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/Fuselage-fore-2.stl",
+   "sha256": "c89b021f1b378c5fc3a4f81fa0c44908e5018a96785b4b78962031a3519beace",
+   "expected": "c89b021f1b378c5fc3a4f81fa0c44908e5018a96785b4b78962031a3519beace",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "kit row fore-alloy [Stand,Table] = stl-b18 Fuselage-fore-3.stl registered into the body frame of n10/air/a2/b15/f139c/fore-body-3.stl (SAME)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/fore-body-3.stl",
+   "sha256": "1f4d0ea0a8dcff0be6353d6112d275ff1a97184d7d74b231207e8843b077060e",
+   "expected": "1f4d0ea0a8dcff0be6353d6112d275ff1a97184d7d74b231207e8843b077060e",
+   "record": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 7.7e-06 mm)",
+   "ok": true
+  },
+  {
+   "role": "kit row print part Fuselage-fore-3.stl = n11/air/a3/stl-b18/SHA256SUMS",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/Fuselage-fore-3.stl",
+   "sha256": "5dae0d82c063d1b9c0945a70c7994fe6a511ebc19ff6bdf3216747a21babc7f9",
+   "expected": "5dae0d82c063d1b9c0945a70c7994fe6a511ebc19ff6bdf3216747a21babc7f9",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "kit row Aft-spar-3 [Stand,Table] = stl-b18 Aft-spar-3.stl registered into the body frame of n10/air/a3/blend/airframe/Aft-spar-3.stl (SAME)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/Aft-spar-3.stl",
+   "sha256": "51de8e5898e8d0e1cbfa0c0a9e3c4a74a9623f951e64835537e952c0dd3b8a06",
+   "expected": "51de8e5898e8d0e1cbfa0c0a9e3c4a74a9623f951e64835537e952c0dd3b8a06",
+   "record": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 8.7e-07 mm)",
+   "ok": true
+  },
+  {
+   "role": "kit row print part Aft-spar-3.stl = n11/air/a3/stl-b18/SHA256SUMS",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/Aft-spar-3.stl",
+   "sha256": "cd4dcc8d8e711e60c35ada45479ced6e471e2186309e8951fa063851f9d1123f",
+   "expected": "cd4dcc8d8e711e60c35ada45479ced6e471e2186309e8951fa063851f9d1123f",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "kit row Forward-spar-3 [Stand,Table] = stl-b18 Forward-spar-3.stl registered into the body frame of n10/air/a3/blend/airframe/Forward-spar-3.stl (SAME)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/Forward-spar-3.stl",
+   "sha256": "cc97e6a5ec03c42c99eba97e0c1a78200d636147186e5936649080f72bc25661",
+   "expected": "cc97e6a5ec03c42c99eba97e0c1a78200d636147186e5936649080f72bc25661",
+   "record": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 1.6e-07 mm)",
+   "ok": true
+  },
+  {
+   "role": "kit row print part Forward-spar-3.stl = n11/air/a3/stl-b18/SHA256SUMS",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/Forward-spar-3.stl",
+   "sha256": "0ccb249798e659e20161d08480b4b06368484a9e24550105e3e624dcdf5f93ba",
+   "expected": "0ccb249798e659e20161d08480b4b06368484a9e24550105e3e624dcdf5f93ba",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "kit row GP7270-InL-1 [Stand,Table] = stl-b18 GP7270-InL-1.stl registered into the body frame of n10/air/a3/blend/airframe/GP7270-InL-1.stl (DIFFERS)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/GP7270-InL-1.stl",
+   "sha256": "63f863a25b8b203093884c856f1948f27e8f0b7334b61a58567900a9ac887005",
+   "expected": "63f863a25b8b203093884c856f1948f27e8f0b7334b61a58567900a9ac887005",
+   "record": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 9.5e-06 mm)",
+   "ok": true
+  },
+  {
+   "role": "kit row print part GP7270-InL-1.stl = n11/air/a3/stl-b18/SHA256SUMS",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/GP7270-InL-1.stl",
+   "sha256": "fe96141406d9577d2f000ee6c1f288a3312317eca4950819fdcf5ef7e445e8da",
+   "expected": "fe96141406d9577d2f000ee6c1f288a3312317eca4950819fdcf5ef7e445e8da",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "kit row GP7270-InL-2 [Stand,Table] = stl-b18 GP7270-InL-2.stl registered into the body frame of n10/air/a3/blend/airframe/GP7270-InL-2.stl (SAME)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/GP7270-InL-2.stl",
+   "sha256": "46f56c2e8f57a0e980e3a0d9ceaa156e2a0258753eaa2493291eac2648fb116d",
+   "expected": "46f56c2e8f57a0e980e3a0d9ceaa156e2a0258753eaa2493291eac2648fb116d",
+   "record": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 3.8e-06 mm)",
+   "ok": true
+  },
+  {
+   "role": "kit row print part GP7270-InL-2.stl = n11/air/a3/stl-b18/SHA256SUMS",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/GP7270-InL-2.stl",
+   "sha256": "2b27722462fad0a4fa7050a1ec44fcfe35b53266905b26fa32d0b3630ef30877",
+   "expected": "2b27722462fad0a4fa7050a1ec44fcfe35b53266905b26fa32d0b3630ef30877",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "kit row GP7270-InL-3 [Stand,Table] = stl-b18 GP7270-InL-3.stl registered into the body frame of n10/air/a3/blend/airframe/GP7270-InL-3.stl (SAME)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/GP7270-InL-3.stl",
+   "sha256": "bfe354466246e5970f0498f671263eee3cceddb31f4f5b55df694f510c867c33",
+   "expected": "bfe354466246e5970f0498f671263eee3cceddb31f4f5b55df694f510c867c33",
+   "record": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 7.2e-06 mm)",
+   "ok": true
+  },
+  {
+   "role": "kit row print part GP7270-InL-3.stl = n11/air/a3/stl-b18/SHA256SUMS",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/GP7270-InL-3.stl",
+   "sha256": "72f16ff29caddeacb93995b8bef69524d5a96107c9ed7a7c690414885609bf2b",
+   "expected": "72f16ff29caddeacb93995b8bef69524d5a96107c9ed7a7c690414885609bf2b",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "kit row GP7270-InR-1 [Stand,Table] = stl-b18 GP7270-InR-1.stl registered into the body frame of n10/air/a3/blend/airframe/GP7270-InR-1.stl (DIFFERS)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/GP7270-InR-1.stl",
+   "sha256": "9c382e236231c9ea30f42ba24e79f4a3444ef036b2449edc98fcd97b1ee608e6",
+   "expected": "9c382e236231c9ea30f42ba24e79f4a3444ef036b2449edc98fcd97b1ee608e6",
+   "record": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 8.1e-06 mm)",
+   "ok": true
+  },
+  {
+   "role": "kit row print part GP7270-InR-1.stl = n11/air/a3/stl-b18/SHA256SUMS",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/GP7270-InR-1.stl",
+   "sha256": "841c49c87cc617d424b64692a7ff0337779187442493e861660f97dc9833431a",
+   "expected": "841c49c87cc617d424b64692a7ff0337779187442493e861660f97dc9833431a",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "kit row GP7270-InR-2 [Stand,Table] = stl-b18 GP7270-InR-2.stl registered into the body frame of n10/air/a3/blend/airframe/GP7270-InR-2.stl (SAME)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/GP7270-InR-2.stl",
+   "sha256": "7aae8f02da86c71991b6a4adab370795b1a193dfaecba1cd6dfaf98ebb09a70d",
+   "expected": "7aae8f02da86c71991b6a4adab370795b1a193dfaecba1cd6dfaf98ebb09a70d",
+   "record": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 4.3e-06 mm)",
+   "ok": true
+  },
+  {
+   "role": "kit row print part GP7270-InR-2.stl = n11/air/a3/stl-b18/SHA256SUMS",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/GP7270-InR-2.stl",
+   "sha256": "bdd12312a8d18f7c0b6890df9d32c56a1394a6feab563a8fdb0f5be762861acc",
+   "expected": "bdd12312a8d18f7c0b6890df9d32c56a1394a6feab563a8fdb0f5be762861acc",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "kit row GP7270-InR-3 [Stand,Table] = stl-b18 GP7270-InR-3.stl registered into the body frame of n10/air/a3/blend/airframe/GP7270-InR-3.stl (SAME)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/GP7270-InR-3.stl",
+   "sha256": "4e708c3fcb4dfdb5ce1d8719ab4e3482b420e22e7dd7d15effcdd32926718979",
+   "expected": "4e708c3fcb4dfdb5ce1d8719ab4e3482b420e22e7dd7d15effcdd32926718979",
+   "record": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 7.6e-06 mm)",
+   "ok": true
+  },
+  {
+   "role": "kit row print part GP7270-InR-3.stl = n11/air/a3/stl-b18/SHA256SUMS",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/GP7270-InR-3.stl",
+   "sha256": "399cc870cde748dbbd610af06a0912a221f3646020e92392dd369f0651da202c",
+   "expected": "399cc870cde748dbbd610af06a0912a221f3646020e92392dd369f0651da202c",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "kit row GP7270-OutL-1 [Stand,Table] = stl-b18 GP7270-OutL-1.stl registered into the body frame of n10/air/a3/blend/airframe/GP7270-OutL-1.stl (DIFFERS)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/GP7270-OutL-1.stl",
+   "sha256": "9abd0d67a7394d6f87c7e0f9e47df90f874e703afb3c6f45eff2d005abdac0c7",
+   "expected": "9abd0d67a7394d6f87c7e0f9e47df90f874e703afb3c6f45eff2d005abdac0c7",
+   "record": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 1.0e-05 mm)",
+   "ok": true
+  },
+  {
+   "role": "kit row print part GP7270-OutL-1.stl = n11/air/a3/stl-b18/SHA256SUMS",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/GP7270-OutL-1.stl",
+   "sha256": "e317500a754423a1445127ec10e8b624b26fbce4a83eafd8204d6237377d0046",
+   "expected": "e317500a754423a1445127ec10e8b624b26fbce4a83eafd8204d6237377d0046",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "kit row GP7270-OutL-2 [Stand,Table] = stl-b18 GP7270-OutL-2.stl registered into the body frame of n10/air/a3/blend/airframe/GP7270-OutL-2.stl (SAME)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/GP7270-OutL-2.stl",
+   "sha256": "1232a49987ca541096fc9de105cd4b83f05a0122226c25db5e1776ec7f22c192",
+   "expected": "1232a49987ca541096fc9de105cd4b83f05a0122226c25db5e1776ec7f22c192",
+   "record": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 9.3e-06 mm)",
+   "ok": true
+  },
+  {
+   "role": "kit row print part GP7270-OutL-2.stl = n11/air/a3/stl-b18/SHA256SUMS",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/GP7270-OutL-2.stl",
+   "sha256": "117cc946f279d95162e142b42aeea16ea1395d4157d486d2274ce4e163e6147f",
+   "expected": "117cc946f279d95162e142b42aeea16ea1395d4157d486d2274ce4e163e6147f",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "kit row GP7270-OutL-3 [Stand,Table] = stl-b18 GP7270-OutL-3.stl registered into the body frame of n10/air/a3/blend/airframe/GP7270-OutL-3.stl (DIFFERS)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/GP7270-OutL-3.stl",
+   "sha256": "a00f179bf4986ddd35a89dea180a95d8edd69da15b2594cc85be6e3c6fedd311",
+   "expected": "a00f179bf4986ddd35a89dea180a95d8edd69da15b2594cc85be6e3c6fedd311",
+   "record": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 9.3e-06 mm)",
+   "ok": true
+  },
+  {
+   "role": "kit row print part GP7270-OutL-3.stl = n11/air/a3/stl-b18/SHA256SUMS",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/GP7270-OutL-3.stl",
+   "sha256": "2602be97c018d9210aaf5da595bbc44ab8afc025ac51ce8bb1e94b09101b7eae",
+   "expected": "2602be97c018d9210aaf5da595bbc44ab8afc025ac51ce8bb1e94b09101b7eae",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "kit row GP7270-OutR-1 [Stand,Table] = stl-b18 GP7270-OutR-1.stl registered into the body frame of n10/air/a3/blend/airframe/GP7270-OutR-1.stl (DIFFERS)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/GP7270-OutR-1.stl",
+   "sha256": "c3cf232878f3c5f6c41e8b45cf97acec1c162563fe9bb08f61017e1f5648eb1d",
+   "expected": "c3cf232878f3c5f6c41e8b45cf97acec1c162563fe9bb08f61017e1f5648eb1d",
+   "record": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 9.3e-06 mm)",
+   "ok": true
+  },
+  {
+   "role": "kit row print part GP7270-OutR-1.stl = n11/air/a3/stl-b18/SHA256SUMS",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/GP7270-OutR-1.stl",
+   "sha256": "a063e8ab4c5b295719c325d6c550456b5dc32649c01d7a8a71e24f7dca467868",
+   "expected": "a063e8ab4c5b295719c325d6c550456b5dc32649c01d7a8a71e24f7dca467868",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "kit row GP7270-OutR-2 [Stand,Table] = stl-b18 GP7270-OutR-2.stl registered into the body frame of n10/air/a3/blend/airframe/GP7270-OutR-2.stl (SAME)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/GP7270-OutR-2.stl",
+   "sha256": "2c9a80ebdbcfbddff909b98b5415f92e659acf0bb32112be5ab8e4b9c296033e",
+   "expected": "2c9a80ebdbcfbddff909b98b5415f92e659acf0bb32112be5ab8e4b9c296033e",
+   "record": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 1.1e-05 mm)",
+   "ok": true
+  },
+  {
+   "role": "kit row print part GP7270-OutR-2.stl = n11/air/a3/stl-b18/SHA256SUMS",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/GP7270-OutR-2.stl",
+   "sha256": "6c4ffac4418d5903eca998a6f6cc012bf6412622400a1aa3ac6e1b98ac6d6818",
+   "expected": "6c4ffac4418d5903eca998a6f6cc012bf6412622400a1aa3ac6e1b98ac6d6818",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "kit row GP7270-OutR-3 [Stand,Table] = stl-b18 GP7270-OutR-3.stl registered into the body frame of n10/air/a3/blend/airframe/GP7270-OutR-3.stl (DIFFERS)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/GP7270-OutR-3.stl",
+   "sha256": "6058e6b5a57998c15b510b33940acb9e615e8be497d43dcbd34534a8a4bb634d",
+   "expected": "6058e6b5a57998c15b510b33940acb9e615e8be497d43dcbd34534a8a4bb634d",
+   "record": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 1.0e-05 mm)",
+   "ok": true
+  },
+  {
+   "role": "kit row print part GP7270-OutR-3.stl = n11/air/a3/stl-b18/SHA256SUMS",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/GP7270-OutR-3.stl",
+   "sha256": "2d2ce7570ed16c9ab84dcf8ddd2b84d820e87f2e68c229eec7f25e1292dfa870",
+   "expected": "2d2ce7570ed16c9ab84dcf8ddd2b84d820e87f2e68c229eec7f25e1292dfa870",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "kit row N-doors [Stand,Table] = stl-b18 N-doors-1.stl registered into the body frame of n10/air/a3/blend/airframe/N-doors.stl (SAME)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/N-doors.stl",
+   "sha256": "ae01d50938746629b8c10acb656aafb0b3292c1126c6af9670a2f1afc0726aa4",
+   "expected": "ae01d50938746629b8c10acb656aafb0b3292c1126c6af9670a2f1afc0726aa4",
+   "record": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 1.6e-06 mm)",
+   "ok": true
+  },
+  {
+   "role": "kit row print part N-doors-1.stl = n11/air/a3/stl-b18/SHA256SUMS",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/N-doors-1.stl",
+   "sha256": "37c5c59ddbf148c8bd0cafc934b11a9c864457d4fb11b68ede32d730a2d6163e",
+   "expected": "37c5c59ddbf148c8bd0cafc934b11a9c864457d4fb11b68ede32d730a2d6163e",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "kit row Tail-spar-3 [Stand,Table] = stl-b18 Tail-spar-3.stl registered into the body frame of n10/air/a3/blend/airframe/Tail-spar-3.stl (SAME)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/Tail-spar-3.stl",
+   "sha256": "b1edde415ad060634b8a9a0254d5954bb73bbab5276870b0580ba0eb7daf7d25",
+   "expected": "b1edde415ad060634b8a9a0254d5954bb73bbab5276870b0580ba0eb7daf7d25",
+   "record": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 9.8e-06 mm)",
+   "ok": true
+  },
+  {
+   "role": "kit row print part Tail-spar-3.stl = n11/air/a3/stl-b18/SHA256SUMS",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/Tail-spar-3.stl",
+   "sha256": "54882afb020c2f788aac61234e8eb921a31816ecc82c433bda2f3b3ab13880db",
+   "expected": "54882afb020c2f788aac61234e8eb921a31816ecc82c433bda2f3b3ab13880db",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "kit row Wing-L [Stand,Table] = stl-b18 Wing-L-3.stl registered into the body frame of n10/air/a3/blend/airframe/Wing-L.stl (DIFFERS)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/Wing-L.stl",
+   "sha256": "47591e9e23aef0daca4e018af6e06e619630fa4a7b52ba2d5707dc0d6f682549",
+   "expected": "47591e9e23aef0daca4e018af6e06e619630fa4a7b52ba2d5707dc0d6f682549",
+   "record": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 1.1e-05 mm)",
+   "ok": true
+  },
+  {
+   "role": "kit row print part Wing-L-3.stl = n11/air/a3/stl-b18/SHA256SUMS",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/Wing-L-3.stl",
+   "sha256": "2ed0832591ee93829e2c0b0379a9105a85ee4514915cb466fbd323b294ea2ef4",
+   "expected": "2ed0832591ee93829e2c0b0379a9105a85ee4514915cb466fbd323b294ea2ef4",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "kit row Wing-R [Stand,Table] = stl-b18 Wing-R-3.stl registered into the body frame of n10/air/a3/blend/airframe/Wing-R.stl (DIFFERS)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/Wing-R.stl",
+   "sha256": "f345195e586863f311b4e850b544c420af6e886b519211460ee5ac7d673a19bb",
+   "expected": "f345195e586863f311b4e850b544c420af6e886b519211460ee5ac7d673a19bb",
+   "record": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 1.1e-05 mm)",
+   "ok": true
+  },
+  {
+   "role": "kit row print part Wing-R-3.stl = n11/air/a3/stl-b18/SHA256SUMS",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/Wing-R-3.stl",
+   "sha256": "297800479dd1e9cf35b133a856fdebf4fa77f2f58c35d33a5cb5df1f61d72dd4",
+   "expected": "297800479dd1e9cf35b133a856fdebf4fa77f2f58c35d33a5cb5df1f61d72dd4",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "kit row stand-b10-s3c [Stand] = stl-b18 Stand-1.stl registered into the body frame of n11/air/b10/s3c/stand-body.stl (SAME)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/stand-body.stl",
+   "sha256": "beaef0ffcc70a943eaecc4036adb08a159e42b20157d8f43513c94e119447e42",
+   "expected": "beaef0ffcc70a943eaecc4036adb08a159e42b20157d8f43513c94e119447e42",
+   "record": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 1.5e-05 mm)",
+   "ok": true
+  },
+  {
+   "role": "kit row print part Stand-1.stl = n11/air/a3/stl-b18/SHA256SUMS",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/Stand-1.stl",
+   "sha256": "b40a35cb6f0b6631e6b7799e3829b5bcab85d6cfa001dce8403906382d79e3cb",
+   "expected": "b40a35cb6f0b6631e6b7799e3829b5bcab85d6cfa001dce8403906382d79e3cb",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "kit row Stabilizer-L-3 [Stand,Table] = stl-b18 Stabilizer-L-3.stl registered into the body frame of n11/air/t1/w4/B-P2/body/Stabilizer-L-3.stl (SAME)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/Stabilizer-L-3.stl",
+   "sha256": "30cb5ed19ddce1e50a21b4e11abd4013766138f7a73388b5dff1605f5bc6f6ec",
+   "expected": "30cb5ed19ddce1e50a21b4e11abd4013766138f7a73388b5dff1605f5bc6f6ec",
+   "record": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 9.3e-06 mm)",
+   "ok": true
+  },
+  {
+   "role": "kit row print part Stabilizer-L-3.stl = n11/air/a3/stl-b18/SHA256SUMS",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/Stabilizer-L-3.stl",
+   "sha256": "21c5ab6d126d2f8f09282150c618dd3db364f7403a7636c418833f2efa29f9c0",
+   "expected": "21c5ab6d126d2f8f09282150c618dd3db364f7403a7636c418833f2efa29f9c0",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "kit row Stabilizer-R-3 [Stand,Table] = stl-b18 Stabilizer-R-3.stl registered into the body frame of n11/air/t1/w4/B-P2/body/Stabilizer-R-3.stl (SAME)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/Stabilizer-R-3.stl",
+   "sha256": "8128bb0f20c656c0ab39f962c400210b39a627af7f1afca693a1a10c8d01c901",
+   "expected": "8128bb0f20c656c0ab39f962c400210b39a627af7f1afca693a1a10c8d01c901",
+   "record": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 1.6e-05 mm)",
+   "ok": true
+  },
+  {
+   "role": "kit row print part Stabilizer-R-3.stl = n11/air/a3/stl-b18/SHA256SUMS",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/Stabilizer-R-3.stl",
+   "sha256": "2e596d17fb5395a31ad9f6d4d86d24b49ed6b3cf22464354831313f96e52ae48",
+   "expected": "2e596d17fb5395a31ad9f6d4d86d24b49ed6b3cf22464354831313f96e52ae48",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "kit row aft-white [Stand,Table] = stl-b18 Fuselage-aft-1.stl registered into the body frame of n11/air/t1/w4/T3oT1/aft-body-1.stl (SAME)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/aft-body-1.stl",
+   "sha256": "58fdec728baad510fe8ce2d424c11b80a3853fc9b7182eb9b58dacfa6f09a858",
+   "expected": "58fdec728baad510fe8ce2d424c11b80a3853fc9b7182eb9b58dacfa6f09a858",
+   "record": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 1.6e-05 mm)",
+   "ok": true
+  },
+  {
+   "role": "kit row print part Fuselage-aft-1.stl = n11/air/a3/stl-b18/SHA256SUMS",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/Fuselage-aft-1.stl",
+   "sha256": "dc983034a094a6384c89770737c6c17b508b24b06c2a03fd73f0b641fce9d54c",
+   "expected": "dc983034a094a6384c89770737c6c17b508b24b06c2a03fd73f0b641fce9d54c",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "kit row aft-charcoal [Stand,Table] = stl-b18 Fuselage-aft-2.stl registered into the body frame of n11/air/t1/w4/T3oT1/aft-body-2.stl (SAME)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/aft-body-2.stl",
+   "sha256": "cd5d1f89237e9859ea8fbf143fc78a34a8d186ded91b25eb53e73ad4132797e5",
+   "expected": "cd5d1f89237e9859ea8fbf143fc78a34a8d186ded91b25eb53e73ad4132797e5",
+   "record": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 1.7e-05 mm)",
+   "ok": true
+  },
+  {
+   "role": "kit row print part Fuselage-aft-2.stl = n11/air/a3/stl-b18/SHA256SUMS",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/Fuselage-aft-2.stl",
+   "sha256": "c22f7fa3fb26c3c667d44922e63446e40b5ee5c29e2f6c457038001766628f27",
+   "expected": "c22f7fa3fb26c3c667d44922e63446e40b5ee5c29e2f6c457038001766628f27",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "kit row aft-alloy [Stand,Table] = stl-b18 Fuselage-aft-3.stl registered into the body frame of n11/air/t1/w4/T3oT1/aft-body-3.stl (SAME)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/aft-body-3.stl",
+   "sha256": "c24dce198889d8c490f90020aaa3a800020994e8fb171e63a535660aca2352cc",
+   "expected": "c24dce198889d8c490f90020aaa3a800020994e8fb171e63a535660aca2352cc",
+   "record": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 1.5e-05 mm)",
+   "ok": true
+  },
+  {
+   "role": "kit row print part Fuselage-aft-3.stl = n11/air/a3/stl-b18/SHA256SUMS",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/Fuselage-aft-3.stl",
+   "sha256": "253a7d43fff7779e529432c667b7251960bc5782c4921535b76d7691a7561a50",
+   "expected": "253a7d43fff7779e529432c667b7251960bc5782c4921535b76d7691a7561a50",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "kit row aft-red [Stand,Table] = stl-b18 Fuselage-aft-tail-4.stl registered into the body frame of n11/air/t1/w4/T3oT1/aft-body-4.stl (SAME)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/aft-body-4.stl",
+   "sha256": "7fcf0569a489c15891170788fa53404c1c20b673a391a2832fc822533bff66b4",
+   "expected": "7fcf0569a489c15891170788fa53404c1c20b673a391a2832fc822533bff66b4",
+   "record": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 1.6e-05 mm)",
+   "ok": true
+  },
+  {
+   "role": "kit row print part Fuselage-aft-tail-4.stl = n11/air/a3/stl-b18/SHA256SUMS",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/Fuselage-aft-tail-4.stl",
+   "sha256": "de1f1cb45b4418d46ab5a42157b439109d7e887711dfd7f0b381528ade4ba62b",
+   "expected": "de1f1cb45b4418d46ab5a42157b439109d7e887711dfd7f0b381528ade4ba62b",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "kit row BL-bogie-A-alloy [Stand] = stl-b18 BL-bogie-A-3.stl registered into the body frame of n11/gear/d9/prod/stl/body/BL-bogie-A__hang__alloy.stl (SAME)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/BL-bogie-A__hang__alloy.stl",
+   "sha256": "83607f1b0ed4f1c44610dcc505d396926809d6741caf8ee39f57bbc298d047d7",
+   "expected": "83607f1b0ed4f1c44610dcc505d396926809d6741caf8ee39f57bbc298d047d7",
+   "record": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 7.8e-06 mm)",
+   "ok": true
+  },
+  {
+   "role": "kit row print part BL-bogie-A-3.stl = n11/air/a3/stl-b18/SHA256SUMS",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/BL-bogie-A-3.stl",
+   "sha256": "dec4ef168d7e389c93302633b6612874e0e527c269d0ea543fdeb4e825700c03",
+   "expected": "dec4ef168d7e389c93302633b6612874e0e527c269d0ea543fdeb4e825700c03",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "kit row BL-bogie-A-charcoal [Stand] = stl-b18 BL-bogie-A-2.stl registered into the body frame of n11/gear/d9/prod/stl/body/BL-bogie-A__hang__charcoal.stl (SAME)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/BL-bogie-A__hang__charcoal.stl",
+   "sha256": "2637981057a563219d0e08f64b50b287b4ae0d3955d2a94e754f26f5824ae15d",
+   "expected": "2637981057a563219d0e08f64b50b287b4ae0d3955d2a94e754f26f5824ae15d",
+   "record": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 7.7e-06 mm)",
+   "ok": true
+  },
+  {
+   "role": "kit row print part BL-bogie-A-2.stl = n11/air/a3/stl-b18/SHA256SUMS",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/BL-bogie-A-2.stl",
+   "sha256": "0246d29a705f2c55e6389d57dce726b28796432ba180042b924ec7d5b1aa4bff",
+   "expected": "0246d29a705f2c55e6389d57dce726b28796432ba180042b924ec7d5b1aa4bff",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "kit row BL-bogie-A-alloy [Table] = stl-b18 BL-bogie-A-3.stl registered into the body frame of n11/gear/d9/prod/stl/body/BL-bogie-A__table__alloy.stl (SAME)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/BL-bogie-A__table__alloy.stl",
+   "sha256": "e0a3308bf5afa450f9d948b37253d8e26618f54c0398c0688487bc0a6a2b3c32",
+   "expected": "e0a3308bf5afa450f9d948b37253d8e26618f54c0398c0688487bc0a6a2b3c32",
+   "record": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 1.0e-06 mm)",
+   "ok": true
+  },
+  {
+   "role": "kit row print part BL-bogie-A-3.stl = n11/air/a3/stl-b18/SHA256SUMS",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/BL-bogie-A-3.stl",
+   "sha256": "dec4ef168d7e389c93302633b6612874e0e527c269d0ea543fdeb4e825700c03",
+   "expected": "dec4ef168d7e389c93302633b6612874e0e527c269d0ea543fdeb4e825700c03",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "kit row BL-bogie-A-charcoal [Table] = stl-b18 BL-bogie-A-2.stl registered into the body frame of n11/gear/d9/prod/stl/body/BL-bogie-A__table__charcoal.stl (SAME)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/BL-bogie-A__table__charcoal.stl",
+   "sha256": "995fc2d8ae18ea469b86590df1a6fb668c096f46a2992f4ff8c20fd7581fcd93",
+   "expected": "995fc2d8ae18ea469b86590df1a6fb668c096f46a2992f4ff8c20fd7581fcd93",
+   "record": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 8.9e-07 mm)",
+   "ok": true
+  },
+  {
+   "role": "kit row print part BL-bogie-A-2.stl = n11/air/a3/stl-b18/SHA256SUMS",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/BL-bogie-A-2.stl",
+   "sha256": "0246d29a705f2c55e6389d57dce726b28796432ba180042b924ec7d5b1aa4bff",
+   "expected": "0246d29a705f2c55e6389d57dce726b28796432ba180042b924ec7d5b1aa4bff",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "kit row BL-bogie-B-alloy [Stand] = stl-b18 BL-bogie-B-3.stl registered into the body frame of n11/gear/d9/prod/stl/body/BL-bogie-B__hang__alloy.stl (SAME)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/BL-bogie-B__hang__alloy.stl",
+   "sha256": "c1860776df43c7b98c11499f5eca8350a84f4fc264d7fcfc1980fa9d9e64fec4",
+   "expected": "c1860776df43c7b98c11499f5eca8350a84f4fc264d7fcfc1980fa9d9e64fec4",
+   "record": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 7.7e-06 mm)",
+   "ok": true
+  },
+  {
+   "role": "kit row print part BL-bogie-B-3.stl = n11/air/a3/stl-b18/SHA256SUMS",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/BL-bogie-B-3.stl",
+   "sha256": "80faa90d6ac3e09191948b225aea97a10b4e63b64553ca3424e2184402e336f5",
+   "expected": "80faa90d6ac3e09191948b225aea97a10b4e63b64553ca3424e2184402e336f5",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "kit row BL-bogie-B-charcoal [Stand] = stl-b18 BL-bogie-B-2.stl registered into the body frame of n11/gear/d9/prod/stl/body/BL-bogie-B__hang__charcoal.stl (SAME)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/BL-bogie-B__hang__charcoal.stl",
+   "sha256": "a6b3b91aa70e03f8a0bd7a8115328be31596cf462c9484c9054031297992027e",
+   "expected": "a6b3b91aa70e03f8a0bd7a8115328be31596cf462c9484c9054031297992027e",
+   "record": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 7.7e-06 mm)",
+   "ok": true
+  },
+  {
+   "role": "kit row print part BL-bogie-B-2.stl = n11/air/a3/stl-b18/SHA256SUMS",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/BL-bogie-B-2.stl",
+   "sha256": "5ced6ff35a69156b82cdeda8b63641b5ff03302b7bdce54fe0013cfb344cd04f",
+   "expected": "5ced6ff35a69156b82cdeda8b63641b5ff03302b7bdce54fe0013cfb344cd04f",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "kit row BL-bogie-B-alloy [Table] = stl-b18 BL-bogie-B-3.stl registered into the body frame of n11/gear/d9/prod/stl/body/BL-bogie-B__table__alloy.stl (SAME)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/BL-bogie-B__table__alloy.stl",
+   "sha256": "fcec09760c8be83c953221b2a3808d9618026d4e1696c9fa55fee415a39f02c9",
+   "expected": "fcec09760c8be83c953221b2a3808d9618026d4e1696c9fa55fee415a39f02c9",
+   "record": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 5.8e-07 mm)",
+   "ok": true
+  },
+  {
+   "role": "kit row print part BL-bogie-B-3.stl = n11/air/a3/stl-b18/SHA256SUMS",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/BL-bogie-B-3.stl",
+   "sha256": "80faa90d6ac3e09191948b225aea97a10b4e63b64553ca3424e2184402e336f5",
+   "expected": "80faa90d6ac3e09191948b225aea97a10b4e63b64553ca3424e2184402e336f5",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "kit row BL-bogie-B-charcoal [Table] = stl-b18 BL-bogie-B-2.stl registered into the body frame of n11/gear/d9/prod/stl/body/BL-bogie-B__table__charcoal.stl (SAME)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/BL-bogie-B__table__charcoal.stl",
+   "sha256": "558fd723cb78d53d881189a98df6fb503be5dc431cf686675e14bd13586244b3",
+   "expected": "558fd723cb78d53d881189a98df6fb503be5dc431cf686675e14bd13586244b3",
+   "record": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 5.2e-07 mm)",
+   "ok": true
+  },
+  {
+   "role": "kit row print part BL-bogie-B-2.stl = n11/air/a3/stl-b18/SHA256SUMS",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/BL-bogie-B-2.stl",
+   "sha256": "5ced6ff35a69156b82cdeda8b63641b5ff03302b7bdce54fe0013cfb344cd04f",
+   "expected": "5ced6ff35a69156b82cdeda8b63641b5ff03302b7bdce54fe0013cfb344cd04f",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "kit row BL-leg-lower-alloy [Stand,Table] = stl-b18 BL-leg-lower-3.stl registered into the body frame of n11/gear/d9/prod/stl/body/BL-leg-lower__fixed__alloy.stl (SAME)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/BL-leg-lower__fixed__alloy.stl",
+   "sha256": "12c917f5d381eab401dfa0c3caeb00b7b47ff5f49e7ed35ea8e872312a59bc83",
+   "expected": "12c917f5d381eab401dfa0c3caeb00b7b47ff5f49e7ed35ea8e872312a59bc83",
+   "record": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 9.0e-07 mm)",
+   "ok": true
+  },
+  {
+   "role": "kit row print part BL-leg-lower-3.stl = n11/air/a3/stl-b18/SHA256SUMS",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/BL-leg-lower-3.stl",
+   "sha256": "f3c3b32fa2c82062f2f190056e43ba62b23b264d85007ad5cfb6dddf8d60bb75",
+   "expected": "f3c3b32fa2c82062f2f190056e43ba62b23b264d85007ad5cfb6dddf8d60bb75",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "kit row BL-leg-upper-white [Stand,Table] = stl-b18 BL-leg-upper-1.stl registered into the body frame of n11/gear/d9/prod/stl/body/BL-leg-upper__fixed__white.stl (SAME)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/BL-leg-upper__fixed__white.stl",
+   "sha256": "b9cdf6e553d723a1969a2c43c13ade5bbea0c5800ee09f552b90695e23be8675",
+   "expected": "b9cdf6e553d723a1969a2c43c13ade5bbea0c5800ee09f552b90695e23be8675",
+   "record": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 6.9e-06 mm)",
+   "ok": true
+  },
+  {
+   "role": "kit row print part BL-leg-upper-1.stl = n11/air/a3/stl-b18/SHA256SUMS",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/BL-leg-upper-1.stl",
+   "sha256": "a1b5e9f1d65579df60b10cb6295c96ed6eab25ca16997d0b84124cac5a8a6dd2",
+   "expected": "a1b5e9f1d65579df60b10cb6295c96ed6eab25ca16997d0b84124cac5a8a6dd2",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "kit row BR-bogie-A-alloy [Stand] = stl-b18 BR-bogie-A-3.stl registered into the body frame of n11/gear/d9/prod/stl/body/BR-bogie-A__hang__alloy.stl (SAME)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/BR-bogie-A__hang__alloy.stl",
+   "sha256": "e2e72268af959f0ec4ada458185b7bb5b4cacfb309109a5e17595b21a5a71500",
+   "expected": "e2e72268af959f0ec4ada458185b7bb5b4cacfb309109a5e17595b21a5a71500",
+   "record": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 7.8e-06 mm)",
+   "ok": true
+  },
+  {
+   "role": "kit row print part BR-bogie-A-3.stl = n11/air/a3/stl-b18/SHA256SUMS",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/BR-bogie-A-3.stl",
+   "sha256": "14b470201dbae036a0f2d3c8995a2fd02e28abf9977ad4141e91d5d508ecad48",
+   "expected": "14b470201dbae036a0f2d3c8995a2fd02e28abf9977ad4141e91d5d508ecad48",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "kit row BR-bogie-A-charcoal [Stand] = stl-b18 BR-bogie-A-2.stl registered into the body frame of n11/gear/d9/prod/stl/body/BR-bogie-A__hang__charcoal.stl (SAME)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/BR-bogie-A__hang__charcoal.stl",
+   "sha256": "e75f58f3dbce814fcec72114830eb01b7d74e803a0973acd1b36db8cc8624b73",
+   "expected": "e75f58f3dbce814fcec72114830eb01b7d74e803a0973acd1b36db8cc8624b73",
+   "record": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 7.7e-06 mm)",
+   "ok": true
+  },
+  {
+   "role": "kit row print part BR-bogie-A-2.stl = n11/air/a3/stl-b18/SHA256SUMS",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/BR-bogie-A-2.stl",
+   "sha256": "2c58d3d125d37cd876d5203be0911516584722d862a359accffaacc933f64fda",
+   "expected": "2c58d3d125d37cd876d5203be0911516584722d862a359accffaacc933f64fda",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "kit row BR-bogie-A-alloy [Table] = stl-b18 BR-bogie-A-3.stl registered into the body frame of n11/gear/d9/prod/stl/body/BR-bogie-A__table__alloy.stl (SAME)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/BR-bogie-A__table__alloy.stl",
+   "sha256": "324eec5702bb080dee3fba645c0f41dcf3d0cdee58229dd7c7f8d5cccc09d9d7",
+   "expected": "324eec5702bb080dee3fba645c0f41dcf3d0cdee58229dd7c7f8d5cccc09d9d7",
+   "record": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 1.0e-06 mm)",
+   "ok": true
+  },
+  {
+   "role": "kit row print part BR-bogie-A-3.stl = n11/air/a3/stl-b18/SHA256SUMS",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/BR-bogie-A-3.stl",
+   "sha256": "14b470201dbae036a0f2d3c8995a2fd02e28abf9977ad4141e91d5d508ecad48",
+   "expected": "14b470201dbae036a0f2d3c8995a2fd02e28abf9977ad4141e91d5d508ecad48",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "kit row BR-bogie-A-charcoal [Table] = stl-b18 BR-bogie-A-2.stl registered into the body frame of n11/gear/d9/prod/stl/body/BR-bogie-A__table__charcoal.stl (SAME)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/BR-bogie-A__table__charcoal.stl",
+   "sha256": "130af22f05ee6a876c3455d72d0ef3e3fd01c19fc3bce2c1006c8a35818986cd",
+   "expected": "130af22f05ee6a876c3455d72d0ef3e3fd01c19fc3bce2c1006c8a35818986cd",
+   "record": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 8.9e-07 mm)",
+   "ok": true
+  },
+  {
+   "role": "kit row print part BR-bogie-A-2.stl = n11/air/a3/stl-b18/SHA256SUMS",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/BR-bogie-A-2.stl",
+   "sha256": "2c58d3d125d37cd876d5203be0911516584722d862a359accffaacc933f64fda",
+   "expected": "2c58d3d125d37cd876d5203be0911516584722d862a359accffaacc933f64fda",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "kit row BR-bogie-B-alloy [Stand] = stl-b18 BR-bogie-B-3.stl registered into the body frame of n11/gear/d9/prod/stl/body/BR-bogie-B__hang__alloy.stl (SAME)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/BR-bogie-B__hang__alloy.stl",
+   "sha256": "7680928b014f45aafc30e2d92727414ac50ad8a276b5a41d1d9979e2cb9c7f7d",
+   "expected": "7680928b014f45aafc30e2d92727414ac50ad8a276b5a41d1d9979e2cb9c7f7d",
+   "record": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 7.8e-06 mm)",
+   "ok": true
+  },
+  {
+   "role": "kit row print part BR-bogie-B-3.stl = n11/air/a3/stl-b18/SHA256SUMS",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/BR-bogie-B-3.stl",
+   "sha256": "f9498201bb7de2818668c946fab56930a8a50fb5661323f764fd6a8114aea90f",
+   "expected": "f9498201bb7de2818668c946fab56930a8a50fb5661323f764fd6a8114aea90f",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "kit row BR-bogie-B-charcoal [Stand] = stl-b18 BR-bogie-B-2.stl registered into the body frame of n11/gear/d9/prod/stl/body/BR-bogie-B__hang__charcoal.stl (SAME)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/BR-bogie-B__hang__charcoal.stl",
+   "sha256": "5cf61bed3ba8a7805c8b06f87443d06efca359bab7f7a8db5cbc11ce0ce8a83a",
+   "expected": "5cf61bed3ba8a7805c8b06f87443d06efca359bab7f7a8db5cbc11ce0ce8a83a",
+   "record": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 7.7e-06 mm)",
+   "ok": true
+  },
+  {
+   "role": "kit row print part BR-bogie-B-2.stl = n11/air/a3/stl-b18/SHA256SUMS",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/BR-bogie-B-2.stl",
+   "sha256": "ad750a63f8cadeff67ba3a2f78ab396a96888019683621e4778660863a98aa4d",
+   "expected": "ad750a63f8cadeff67ba3a2f78ab396a96888019683621e4778660863a98aa4d",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "kit row BR-bogie-B-alloy [Table] = stl-b18 BR-bogie-B-3.stl registered into the body frame of n11/gear/d9/prod/stl/body/BR-bogie-B__table__alloy.stl (SAME)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/BR-bogie-B__table__alloy.stl",
+   "sha256": "1888b414f62580e4bf3421dc513f80847214be05199ab1d2db9c91578f9712ed",
+   "expected": "1888b414f62580e4bf3421dc513f80847214be05199ab1d2db9c91578f9712ed",
+   "record": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 6.3e-07 mm)",
+   "ok": true
+  },
+  {
+   "role": "kit row print part BR-bogie-B-3.stl = n11/air/a3/stl-b18/SHA256SUMS",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/BR-bogie-B-3.stl",
+   "sha256": "f9498201bb7de2818668c946fab56930a8a50fb5661323f764fd6a8114aea90f",
+   "expected": "f9498201bb7de2818668c946fab56930a8a50fb5661323f764fd6a8114aea90f",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "kit row BR-bogie-B-charcoal [Table] = stl-b18 BR-bogie-B-2.stl registered into the body frame of n11/gear/d9/prod/stl/body/BR-bogie-B__table__charcoal.stl (SAME)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/BR-bogie-B__table__charcoal.stl",
+   "sha256": "726cb583f697de8bc85ec4047173136525d0a3e5baf1afecfd6ddf4c1807e93b",
+   "expected": "726cb583f697de8bc85ec4047173136525d0a3e5baf1afecfd6ddf4c1807e93b",
+   "record": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 5.0e-07 mm)",
+   "ok": true
+  },
+  {
+   "role": "kit row print part BR-bogie-B-2.stl = n11/air/a3/stl-b18/SHA256SUMS",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/BR-bogie-B-2.stl",
+   "sha256": "ad750a63f8cadeff67ba3a2f78ab396a96888019683621e4778660863a98aa4d",
+   "expected": "ad750a63f8cadeff67ba3a2f78ab396a96888019683621e4778660863a98aa4d",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "kit row BR-leg-lower-alloy [Stand,Table] = stl-b18 BR-leg-lower-3.stl registered into the body frame of n11/gear/d9/prod/stl/body/BR-leg-lower__fixed__alloy.stl (SAME)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/BR-leg-lower__fixed__alloy.stl",
+   "sha256": "d085d0469db329f46f3c9fb7d2204108bb355a7939651cf8c819348e88e108d7",
+   "expected": "d085d0469db329f46f3c9fb7d2204108bb355a7939651cf8c819348e88e108d7",
+   "record": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 6.8e-07 mm)",
+   "ok": true
+  },
+  {
+   "role": "kit row print part BR-leg-lower-3.stl = n11/air/a3/stl-b18/SHA256SUMS",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/BR-leg-lower-3.stl",
+   "sha256": "c903ca57a2e7fa79db96dbe90c16e62d1f6fabcea28783a7652163ead3399d38",
+   "expected": "c903ca57a2e7fa79db96dbe90c16e62d1f6fabcea28783a7652163ead3399d38",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "kit row BR-leg-upper-white [Stand,Table] = stl-b18 BR-leg-upper-1.stl registered into the body frame of n11/gear/d9/prod/stl/body/BR-leg-upper__fixed__white.stl (SAME)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/BR-leg-upper__fixed__white.stl",
+   "sha256": "cc0c857bcb208e7f168e546b91aec3da661b991d154fc3e9fa133097d294f7da",
+   "expected": "cc0c857bcb208e7f168e546b91aec3da661b991d154fc3e9fa133097d294f7da",
+   "record": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 5.9e-06 mm)",
+   "ok": true
+  },
+  {
+   "role": "kit row print part BR-leg-upper-1.stl = n11/air/a3/stl-b18/SHA256SUMS",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/BR-leg-upper-1.stl",
+   "sha256": "a02ab2cefbc06390d133a18b134de2672650c5d0d5be24e30508d482da9e8d5c",
+   "expected": "a02ab2cefbc06390d133a18b134de2672650c5d0d5be24e30508d482da9e8d5c",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "kit row N-leg-alloy [Stand,Table] = stl-b18 N-leg-3.stl registered into the body frame of n11/gear/d9/prod/stl/body/N-leg__fixed__alloy.stl (SAME)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/N-leg__fixed__alloy.stl",
+   "sha256": "02fd3fdb8d3662755d36b72b15555eed9acd777ca2740ceb11cd38b795607744",
+   "expected": "02fd3fdb8d3662755d36b72b15555eed9acd777ca2740ceb11cd38b795607744",
+   "record": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 2.0e-07 mm)",
+   "ok": true
+  },
+  {
+   "role": "kit row print part N-leg-3.stl = n11/air/a3/stl-b18/SHA256SUMS",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/N-leg-3.stl",
+   "sha256": "32d3a86eab740a9119e57561b3025274ec1d60d45889b012c3e5c07c383ce3bc",
+   "expected": "32d3a86eab740a9119e57561b3025274ec1d60d45889b012c3e5c07c383ce3bc",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "kit row N-leg-white [Stand,Table] = stl-b18 N-leg-1.stl registered into the body frame of n11/gear/d9/prod/stl/body/N-leg__fixed__white.stl (SAME)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/N-leg__fixed__white.stl",
+   "sha256": "e1f9eccdcc76820858ccf6ae0e3324a1affc5fbe758c90770efa2af28bf25d34",
+   "expected": "e1f9eccdcc76820858ccf6ae0e3324a1affc5fbe758c90770efa2af28bf25d34",
+   "record": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 5.1e-07 mm)",
+   "ok": true
+  },
+  {
+   "role": "kit row print part N-leg-1.stl = n11/air/a3/stl-b18/SHA256SUMS",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/N-leg-1.stl",
+   "sha256": "6db1d8434fd05dfc31ea8de0e8f7cd9fa133e0e6ac7496702a76d962e87aa81e",
+   "expected": "6db1d8434fd05dfc31ea8de0e8f7cd9fa133e0e6ac7496702a76d962e87aa81e",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "kit row N-wheel-L-alloy [Stand,Table] = stl-b18 N-wheel-L-3.stl registered into the body frame of n11/gear/d9/prod/stl/body/N-wheel-L__fixed__alloy.stl (SAME)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/N-wheel-L__fixed__alloy.stl",
+   "sha256": "550e71c1e5b6598bfe8362759dfe4f524788aeb3959ee9a1fa356cc7b07f2c49",
+   "expected": "550e71c1e5b6598bfe8362759dfe4f524788aeb3959ee9a1fa356cc7b07f2c49",
+   "record": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 1.5e-07 mm)",
+   "ok": true
+  },
+  {
+   "role": "kit row print part N-wheel-L-3.stl = n11/air/a3/stl-b18/SHA256SUMS",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/N-wheel-L-3.stl",
+   "sha256": "5a24b4bbd661cea63402c6bc5fd8e2a34041e8b12faf7f0fbc9b42b5ffd804da",
+   "expected": "5a24b4bbd661cea63402c6bc5fd8e2a34041e8b12faf7f0fbc9b42b5ffd804da",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "kit row N-wheel-L-charcoal [Stand,Table] = stl-b18 N-wheel-L-2.stl registered into the body frame of n11/gear/d9/prod/stl/body/N-wheel-L__fixed__charcoal.stl (SAME)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/N-wheel-L__fixed__charcoal.stl",
+   "sha256": "adac6415378fd6902a0ab45c7be3dc0cb1472f43103b16b39063b70f8b207c0d",
+   "expected": "adac6415378fd6902a0ab45c7be3dc0cb1472f43103b16b39063b70f8b207c0d",
+   "record": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 1.3e-07 mm)",
+   "ok": true
+  },
+  {
+   "role": "kit row print part N-wheel-L-2.stl = n11/air/a3/stl-b18/SHA256SUMS",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/N-wheel-L-2.stl",
+   "sha256": "7d93a086d990f79c6bd12ec42e899103670a604ecb313da0dec87887fc263753",
+   "expected": "7d93a086d990f79c6bd12ec42e899103670a604ecb313da0dec87887fc263753",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "kit row N-wheel-R-alloy [Stand,Table] = stl-b18 N-wheel-R-3.stl registered into the body frame of n11/gear/d9/prod/stl/body/N-wheel-R__fixed__alloy.stl (SAME)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/N-wheel-R__fixed__alloy.stl",
+   "sha256": "11c5b6e31dab357c47ac68a9833817c978005f5f7132207e4df1f03558eea7cf",
+   "expected": "11c5b6e31dab357c47ac68a9833817c978005f5f7132207e4df1f03558eea7cf",
+   "record": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 2.0e-07 mm)",
+   "ok": true
+  },
+  {
+   "role": "kit row print part N-wheel-R-3.stl = n11/air/a3/stl-b18/SHA256SUMS",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/N-wheel-R-3.stl",
+   "sha256": "a863d2e68b3187f6fe0c4c8b47fc4cde6bab5741e9d4519d822e9dbe2a617ec5",
+   "expected": "a863d2e68b3187f6fe0c4c8b47fc4cde6bab5741e9d4519d822e9dbe2a617ec5",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "kit row N-wheel-R-charcoal [Stand,Table] = stl-b18 N-wheel-R-2.stl registered into the body frame of n11/gear/d9/prod/stl/body/N-wheel-R__fixed__charcoal.stl (SAME)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/N-wheel-R__fixed__charcoal.stl",
+   "sha256": "0009b9bea2cb8c33bf3e381a23513bf7dcce1ed76ea127b18b4dc7b303880ace",
+   "expected": "0009b9bea2cb8c33bf3e381a23513bf7dcce1ed76ea127b18b4dc7b303880ace",
+   "record": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 1.2e-07 mm)",
+   "ok": true
+  },
+  {
+   "role": "kit row print part N-wheel-R-2.stl = n11/air/a3/stl-b18/SHA256SUMS",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/N-wheel-R-2.stl",
+   "sha256": "7134089296feb27afaeaca488970bf9be6ae87afa0c1f8d6d30ffaba7fe76ca9",
+   "expected": "7134089296feb27afaeaca488970bf9be6ae87afa0c1f8d6d30ffaba7fe76ca9",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "kit row WL-bogie-A-alloy [Stand] = stl-b18 WL-bogie-A-3.stl registered into the body frame of n11/gear/d9/prod/stl/body/WL-bogie-A__hang__alloy.stl (SAME)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/WL-bogie-A__hang__alloy.stl",
+   "sha256": "e835c6846c47c80c4304cf67d1ed4ed5fb869f6bf5187dccccd320bc88625197",
+   "expected": "e835c6846c47c80c4304cf67d1ed4ed5fb869f6bf5187dccccd320bc88625197",
+   "record": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 8.1e-06 mm)",
+   "ok": true
+  },
+  {
+   "role": "kit row print part WL-bogie-A-3.stl = n11/air/a3/stl-b18/SHA256SUMS",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/WL-bogie-A-3.stl",
+   "sha256": "aed2596bc1abb6055ef9dcf8f91a16f8b4f92cfc302127a06b2c315f5db656d4",
+   "expected": "aed2596bc1abb6055ef9dcf8f91a16f8b4f92cfc302127a06b2c315f5db656d4",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "kit row WL-bogie-A-charcoal [Stand] = stl-b18 WL-bogie-A-2.stl registered into the body frame of n11/gear/d9/prod/stl/body/WL-bogie-A__hang__charcoal.stl (SAME)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/WL-bogie-A__hang__charcoal.stl",
+   "sha256": "d1723a39fcad4facc69fadd27ae4c8d3552deb8bbc86ebe15481e9ce2771bf20",
+   "expected": "d1723a39fcad4facc69fadd27ae4c8d3552deb8bbc86ebe15481e9ce2771bf20",
+   "record": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 7.8e-06 mm)",
+   "ok": true
+  },
+  {
+   "role": "kit row print part WL-bogie-A-2.stl = n11/air/a3/stl-b18/SHA256SUMS",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/WL-bogie-A-2.stl",
+   "sha256": "34d238aadb27a058ba1d266925fb386de4e939c1fca9027692830f0b0faa09d3",
+   "expected": "34d238aadb27a058ba1d266925fb386de4e939c1fca9027692830f0b0faa09d3",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "kit row WL-bogie-A-alloy [Table] = stl-b18 WL-bogie-A-3.stl registered into the body frame of n11/gear/d9/prod/stl/body/WL-bogie-A__table__alloy.stl (SAME)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/WL-bogie-A__table__alloy.stl",
+   "sha256": "a86efc570d76dd5e3a0a909da9f7496e2f9b2752e66ffdc324ddbaa0a5999251",
+   "expected": "a86efc570d76dd5e3a0a909da9f7496e2f9b2752e66ffdc324ddbaa0a5999251",
+   "record": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 2.2e-06 mm)",
+   "ok": true
+  },
+  {
+   "role": "kit row print part WL-bogie-A-3.stl = n11/air/a3/stl-b18/SHA256SUMS",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/WL-bogie-A-3.stl",
+   "sha256": "aed2596bc1abb6055ef9dcf8f91a16f8b4f92cfc302127a06b2c315f5db656d4",
+   "expected": "aed2596bc1abb6055ef9dcf8f91a16f8b4f92cfc302127a06b2c315f5db656d4",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "kit row WL-bogie-A-charcoal [Table] = stl-b18 WL-bogie-A-2.stl registered into the body frame of n11/gear/d9/prod/stl/body/WL-bogie-A__table__charcoal.stl (SAME)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/WL-bogie-A__table__charcoal.stl",
+   "sha256": "a0b136a06c3e85c0bf121614f9c8823517345c431185f02a0970fc4fe571288c",
+   "expected": "a0b136a06c3e85c0bf121614f9c8823517345c431185f02a0970fc4fe571288c",
+   "record": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 1.9e-06 mm)",
+   "ok": true
+  },
+  {
+   "role": "kit row print part WL-bogie-A-2.stl = n11/air/a3/stl-b18/SHA256SUMS",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/WL-bogie-A-2.stl",
+   "sha256": "34d238aadb27a058ba1d266925fb386de4e939c1fca9027692830f0b0faa09d3",
+   "expected": "34d238aadb27a058ba1d266925fb386de4e939c1fca9027692830f0b0faa09d3",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "kit row WL-bogie-B-alloy [Stand] = stl-b18 WL-bogie-B-3.stl registered into the body frame of n11/gear/d9/prod/stl/body/WL-bogie-B__hang__alloy.stl (SAME)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/WL-bogie-B__hang__alloy.stl",
+   "sha256": "0c773b862453fb4ba8b6c5bc7ac7604c5ceaf2a782e905ee98782c6cf829217f",
+   "expected": "0c773b862453fb4ba8b6c5bc7ac7604c5ceaf2a782e905ee98782c6cf829217f",
+   "record": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 7.7e-06 mm)",
+   "ok": true
+  },
+  {
+   "role": "kit row print part WL-bogie-B-3.stl = n11/air/a3/stl-b18/SHA256SUMS",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/WL-bogie-B-3.stl",
+   "sha256": "c8946fa9ac91267679205a2fe71e1292834c559fe74952b50e313de373b73a43",
+   "expected": "c8946fa9ac91267679205a2fe71e1292834c559fe74952b50e313de373b73a43",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "kit row WL-bogie-B-charcoal [Stand] = stl-b18 WL-bogie-B-2.stl registered into the body frame of n11/gear/d9/prod/stl/body/WL-bogie-B__hang__charcoal.stl (SAME)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/WL-bogie-B__hang__charcoal.stl",
+   "sha256": "e8aed049d95a3990948409dcb4b225204aec936b0eea04784d769c81d9da2bf1",
+   "expected": "e8aed049d95a3990948409dcb4b225204aec936b0eea04784d769c81d9da2bf1",
+   "record": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 7.7e-06 mm)",
+   "ok": true
+  },
+  {
+   "role": "kit row print part WL-bogie-B-2.stl = n11/air/a3/stl-b18/SHA256SUMS",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/WL-bogie-B-2.stl",
+   "sha256": "901f618cc53919931e34eb0b33b2af8b7b177a2d6c603d70a6b358bdad6003e1",
+   "expected": "901f618cc53919931e34eb0b33b2af8b7b177a2d6c603d70a6b358bdad6003e1",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "kit row WL-bogie-B-alloy [Table] = stl-b18 WL-bogie-B-3.stl registered into the body frame of n11/gear/d9/prod/stl/body/WL-bogie-B__table__alloy.stl (SAME)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/WL-bogie-B__table__alloy.stl",
+   "sha256": "2bf3a3b7fa71013a2f9d4746c27921079f05fccad8e49a78b25508e084474738",
+   "expected": "2bf3a3b7fa71013a2f9d4746c27921079f05fccad8e49a78b25508e084474738",
+   "record": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 1.1e-06 mm)",
+   "ok": true
+  },
+  {
+   "role": "kit row print part WL-bogie-B-3.stl = n11/air/a3/stl-b18/SHA256SUMS",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/WL-bogie-B-3.stl",
+   "sha256": "c8946fa9ac91267679205a2fe71e1292834c559fe74952b50e313de373b73a43",
+   "expected": "c8946fa9ac91267679205a2fe71e1292834c559fe74952b50e313de373b73a43",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "kit row WL-bogie-B-charcoal [Table] = stl-b18 WL-bogie-B-2.stl registered into the body frame of n11/gear/d9/prod/stl/body/WL-bogie-B__table__charcoal.stl (SAME)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/WL-bogie-B__table__charcoal.stl",
+   "sha256": "80f28cfcc6cd23f5fa39c64eb386c1d055be5b3e6f9862811e814ce7efcb09d5",
+   "expected": "80f28cfcc6cd23f5fa39c64eb386c1d055be5b3e6f9862811e814ce7efcb09d5",
+   "record": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 9.2e-07 mm)",
+   "ok": true
+  },
+  {
+   "role": "kit row print part WL-bogie-B-2.stl = n11/air/a3/stl-b18/SHA256SUMS",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/WL-bogie-B-2.stl",
+   "sha256": "901f618cc53919931e34eb0b33b2af8b7b177a2d6c603d70a6b358bdad6003e1",
+   "expected": "901f618cc53919931e34eb0b33b2af8b7b177a2d6c603d70a6b358bdad6003e1",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "kit row WL-leg-lower-alloy [Stand,Table] = stl-b18 WL-leg-lower-3.stl registered into the body frame of n11/gear/d9/prod/stl/body/WL-leg-lower__fixed__alloy.stl (SAME)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/WL-leg-lower__fixed__alloy.stl",
+   "sha256": "ee04b3e8835288c2023b11b8e578b21ec0244d39262dc14191920bc44db16bc8",
+   "expected": "ee04b3e8835288c2023b11b8e578b21ec0244d39262dc14191920bc44db16bc8",
+   "record": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 1.5e-06 mm)",
+   "ok": true
+  },
+  {
+   "role": "kit row print part WL-leg-lower-3.stl = n11/air/a3/stl-b18/SHA256SUMS",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/WL-leg-lower-3.stl",
+   "sha256": "bb5b865117f5a78230be9126af0bf6cf85c6d40ec341f4250599fa7b071af2d5",
+   "expected": "bb5b865117f5a78230be9126af0bf6cf85c6d40ec341f4250599fa7b071af2d5",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "kit row WL-leg-upper-white [Stand,Table] = stl-b18 WL-leg-upper-1.stl registered into the body frame of n11/gear/d9/prod/stl/body/WL-leg-upper__fixed__white.stl (SAME)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/WL-leg-upper__fixed__white.stl",
+   "sha256": "4bc39c8a164a02b931bcd3cfce642eda55455775526fa2466da3e4178d43b299",
+   "expected": "4bc39c8a164a02b931bcd3cfce642eda55455775526fa2466da3e4178d43b299",
+   "record": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 7.7e-06 mm)",
+   "ok": true
+  },
+  {
+   "role": "kit row print part WL-leg-upper-1.stl = n11/air/a3/stl-b18/SHA256SUMS",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/WL-leg-upper-1.stl",
+   "sha256": "0d335421fd764727f573332c0c3aa1ba2dfded223f9cdb1e1137bced0b0260b1",
+   "expected": "0d335421fd764727f573332c0c3aa1ba2dfded223f9cdb1e1137bced0b0260b1",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "kit row WR-bogie-A-alloy [Stand] = stl-b18 WR-bogie-A-3.stl registered into the body frame of n11/gear/d9/prod/stl/body/WR-bogie-A__hang__alloy.stl (SAME)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/WR-bogie-A__hang__alloy.stl",
+   "sha256": "49148d89897b62236b0a59d1a47c6e8079417f596305a34edeca72a0c3067283",
+   "expected": "49148d89897b62236b0a59d1a47c6e8079417f596305a34edeca72a0c3067283",
+   "record": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 8.1e-06 mm)",
+   "ok": true
+  },
+  {
+   "role": "kit row print part WR-bogie-A-3.stl = n11/air/a3/stl-b18/SHA256SUMS",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/WR-bogie-A-3.stl",
+   "sha256": "5a53833130114f57932e1ea69738a17ab756549b202f00b982839f77c76ab434",
+   "expected": "5a53833130114f57932e1ea69738a17ab756549b202f00b982839f77c76ab434",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "kit row WR-bogie-A-charcoal [Stand] = stl-b18 WR-bogie-A-2.stl registered into the body frame of n11/gear/d9/prod/stl/body/WR-bogie-A__hang__charcoal.stl (SAME)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/WR-bogie-A__hang__charcoal.stl",
+   "sha256": "e4fe0a5e632fa73c5f2098b3e9ca2a76669e2af86e53b736b481fbf4427b2ba2",
+   "expected": "e4fe0a5e632fa73c5f2098b3e9ca2a76669e2af86e53b736b481fbf4427b2ba2",
+   "record": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 7.9e-06 mm)",
+   "ok": true
+  },
+  {
+   "role": "kit row print part WR-bogie-A-2.stl = n11/air/a3/stl-b18/SHA256SUMS",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/WR-bogie-A-2.stl",
+   "sha256": "bcfe5196db5d6a674809467078a15830687cd83de57b0dc70b6277a768261ca8",
+   "expected": "bcfe5196db5d6a674809467078a15830687cd83de57b0dc70b6277a768261ca8",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "kit row WR-bogie-A-alloy [Table] = stl-b18 WR-bogie-A-3.stl registered into the body frame of n11/gear/d9/prod/stl/body/WR-bogie-A__table__alloy.stl (SAME)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/WR-bogie-A__table__alloy.stl",
+   "sha256": "efbf28283a144c3c91ff74e708ab3434d8603c9931653c3965fa96b28a1b60d4",
+   "expected": "efbf28283a144c3c91ff74e708ab3434d8603c9931653c3965fa96b28a1b60d4",
+   "record": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 2.2e-06 mm)",
+   "ok": true
+  },
+  {
+   "role": "kit row print part WR-bogie-A-3.stl = n11/air/a3/stl-b18/SHA256SUMS",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/WR-bogie-A-3.stl",
+   "sha256": "5a53833130114f57932e1ea69738a17ab756549b202f00b982839f77c76ab434",
+   "expected": "5a53833130114f57932e1ea69738a17ab756549b202f00b982839f77c76ab434",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "kit row WR-bogie-A-charcoal [Table] = stl-b18 WR-bogie-A-2.stl registered into the body frame of n11/gear/d9/prod/stl/body/WR-bogie-A__table__charcoal.stl (SAME)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/WR-bogie-A__table__charcoal.stl",
+   "sha256": "dc1a45559dbc607da3f8ab03b7b6b6d4c9fc31c27ae4f7ecd05eaf181014c08a",
+   "expected": "dc1a45559dbc607da3f8ab03b7b6b6d4c9fc31c27ae4f7ecd05eaf181014c08a",
+   "record": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 1.9e-06 mm)",
+   "ok": true
+  },
+  {
+   "role": "kit row print part WR-bogie-A-2.stl = n11/air/a3/stl-b18/SHA256SUMS",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/WR-bogie-A-2.stl",
+   "sha256": "bcfe5196db5d6a674809467078a15830687cd83de57b0dc70b6277a768261ca8",
+   "expected": "bcfe5196db5d6a674809467078a15830687cd83de57b0dc70b6277a768261ca8",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "kit row WR-bogie-B-alloy [Stand] = stl-b18 WR-bogie-B-3.stl registered into the body frame of n11/gear/d9/prod/stl/body/WR-bogie-B__hang__alloy.stl (SAME)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/WR-bogie-B__hang__alloy.stl",
+   "sha256": "d9ea0061e9cd4027713234fbbfee11f5b56437bb6a15d2fabdc9cffa825ee2ed",
+   "expected": "d9ea0061e9cd4027713234fbbfee11f5b56437bb6a15d2fabdc9cffa825ee2ed",
+   "record": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 7.9e-06 mm)",
+   "ok": true
+  },
+  {
+   "role": "kit row print part WR-bogie-B-3.stl = n11/air/a3/stl-b18/SHA256SUMS",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/WR-bogie-B-3.stl",
+   "sha256": "fe6eab31f883f634f9313b4cb3f7438d8c552dd734fd557aa3accda8ddd13d3d",
+   "expected": "fe6eab31f883f634f9313b4cb3f7438d8c552dd734fd557aa3accda8ddd13d3d",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "kit row WR-bogie-B-charcoal [Stand] = stl-b18 WR-bogie-B-2.stl registered into the body frame of n11/gear/d9/prod/stl/body/WR-bogie-B__hang__charcoal.stl (SAME)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/WR-bogie-B__hang__charcoal.stl",
+   "sha256": "1d8b14b4daa8ab7c0bb12f4ec03080cd0645085c662efab83911a003093a4c6e",
+   "expected": "1d8b14b4daa8ab7c0bb12f4ec03080cd0645085c662efab83911a003093a4c6e",
+   "record": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 7.7e-06 mm)",
+   "ok": true
+  },
+  {
+   "role": "kit row print part WR-bogie-B-2.stl = n11/air/a3/stl-b18/SHA256SUMS",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/WR-bogie-B-2.stl",
+   "sha256": "0a58e4980348a1f46cadff16ab8a0c706f57052bf961595292749407bd8b7d11",
+   "expected": "0a58e4980348a1f46cadff16ab8a0c706f57052bf961595292749407bd8b7d11",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "kit row WR-bogie-B-alloy [Table] = stl-b18 WR-bogie-B-3.stl registered into the body frame of n11/gear/d9/prod/stl/body/WR-bogie-B__table__alloy.stl (SAME)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/WR-bogie-B__table__alloy.stl",
+   "sha256": "1a138225e0084c9e4a723888a5d9f200ac244d091ca7f7dcdcd4d1ace12d6e54",
+   "expected": "1a138225e0084c9e4a723888a5d9f200ac244d091ca7f7dcdcd4d1ace12d6e54",
+   "record": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 1.0e-06 mm)",
+   "ok": true
+  },
+  {
+   "role": "kit row print part WR-bogie-B-3.stl = n11/air/a3/stl-b18/SHA256SUMS",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/WR-bogie-B-3.stl",
+   "sha256": "fe6eab31f883f634f9313b4cb3f7438d8c552dd734fd557aa3accda8ddd13d3d",
+   "expected": "fe6eab31f883f634f9313b4cb3f7438d8c552dd734fd557aa3accda8ddd13d3d",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "kit row WR-bogie-B-charcoal [Table] = stl-b18 WR-bogie-B-2.stl registered into the body frame of n11/gear/d9/prod/stl/body/WR-bogie-B__table__charcoal.stl (SAME)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/WR-bogie-B__table__charcoal.stl",
+   "sha256": "469a298ad80954f26850967f43ed0400ecb1c01941018397844666bac8162aee",
+   "expected": "469a298ad80954f26850967f43ed0400ecb1c01941018397844666bac8162aee",
+   "record": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 9.2e-07 mm)",
+   "ok": true
+  },
+  {
+   "role": "kit row print part WR-bogie-B-2.stl = n11/air/a3/stl-b18/SHA256SUMS",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/WR-bogie-B-2.stl",
+   "sha256": "0a58e4980348a1f46cadff16ab8a0c706f57052bf961595292749407bd8b7d11",
+   "expected": "0a58e4980348a1f46cadff16ab8a0c706f57052bf961595292749407bd8b7d11",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "kit row WR-leg-lower-alloy [Stand,Table] = stl-b18 WR-leg-lower-3.stl registered into the body frame of n11/gear/d9/prod/stl/body/WR-leg-lower__fixed__alloy.stl (SAME)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/WR-leg-lower__fixed__alloy.stl",
+   "sha256": "4e2de563570a9e4cd7464b42cb79fda32d9b07ff8e50ffb42198a418e4a63445",
+   "expected": "4e2de563570a9e4cd7464b42cb79fda32d9b07ff8e50ffb42198a418e4a63445",
+   "record": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 1.5e-06 mm)",
+   "ok": true
+  },
+  {
+   "role": "kit row print part WR-leg-lower-3.stl = n11/air/a3/stl-b18/SHA256SUMS",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/WR-leg-lower-3.stl",
+   "sha256": "ddb5976e16a9f1b1654fd4fee573962dd1527389b1e6ccbfff8bbdaf639c2ecf",
+   "expected": "ddb5976e16a9f1b1654fd4fee573962dd1527389b1e6ccbfff8bbdaf639c2ecf",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "kit row WR-leg-upper-white [Stand,Table] = stl-b18 WR-leg-upper-1.stl registered into the body frame of n11/gear/d9/prod/stl/body/WR-leg-upper__fixed__white.stl (SAME)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/WR-leg-upper__fixed__white.stl",
+   "sha256": "e3b51c476f4709501cbdd7c25eeabe485673cafbe629eb3c9c736986bf810148",
+   "expected": "e3b51c476f4709501cbdd7c25eeabe485673cafbe629eb3c9c736986bf810148",
+   "record": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 7.9e-06 mm)",
+   "ok": true
+  },
+  {
+   "role": "kit row print part WR-leg-upper-1.stl = n11/air/a3/stl-b18/SHA256SUMS",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/a3/stl-b18/WR-leg-upper-1.stl",
+   "sha256": "e995584b8d369f1e1fb9d5ded7c7ee03d4ea764e83d34778f5f780ffb715caad",
+   "expected": "e995584b8d369f1e1fb9d5ded7c7ee03d4ea764e83d34778f5f780ffb715caad",
+   "record": "n11/air/a3/stl-b18/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "stand s3c stand-world.stl",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/b10/s3c/stand-world.stl",
+   "sha256": "66dab09016238ec855a893d88d845ba01670f9b5ab4ec828c6352d1b214ee834",
+   "expected": "66dab09016238ec855a893d88d845ba01670f9b5ab4ec828c6352d1b214ee834",
+   "record": "n11/air/b10/c08/gdiff-s3c.log",
+   "ok": true
+  },
+  {
+   "role": "stand s3c sliced.3mf plate_1.gcode",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/b10/s3c/sliced.3mf",
+   "sha256": "5875616950312f2699405283385f26cc1b726f2b07fb040d1c3cb6a5b06ba8bd",
+   "expected": "5875616950312f26",
+   "record": "n11/air/progress.log 13:39 C08 S3C-ROOT + b10/c08/dep-xor-s3c.log",
+   "ok": true
+  },
+  {
+   "role": "stand s3c stand-body.stl (computed; no prior full-sha record)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/b10/s3c/stand-body.stl",
+   "sha256": "8ea0717b4b4920c502bd22780ab53dc23643feecf4d945f294ece953dee23be1",
+   "expected": null,
+   "record": "computed (no prior full-sha record); stand-body = rigid copy of stand-world 66dab090 checked by check_stand.py",
+   "ok": true
+  },
+  {
+   "role": "stand s3c stand-print.stl (computed; no prior full-sha record)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/b10/s3c/stand-print.stl",
+   "sha256": "5580e53c089c25c5aba009aa84e4eab406ed083008e45b232a1cd485ba077221",
+   "expected": null,
+   "record": "computed (no prior full-sha record); stand-body = rigid copy of stand-world 66dab090 checked by check_stand.py",
+   "ok": true
+  },
+  {
+   "role": "stand s3c sliced.3mf (computed; no prior full-sha record)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/b10/s3c/sliced.3mf",
+   "sha256": "7e0c4a18d91d7778586d8c5b2b7ea270c36a6f8f1e8d84e311d10115f227697a",
+   "expected": null,
+   "record": "computed (no prior full-sha record); stand-body = rigid copy of stand-world 66dab090 checked by check_stand.py",
+   "ok": true
+  },
+  {
+   "role": "stand pitch source (S-AXIS pitch_world line 20)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/b10/s3c/gates/gates-sock.json",
+   "sha256": "901bb1818e0076c46ac3521cea9e3f3dbb7c1a0df058aa0651ff5bd8f24a6780",
+   "expected": null,
+   "record": "computed",
+   "ok": true
+  },
+  {
+   "role": "gear d9 BL-bogie-A__hang__alloy.stl",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod/stl/body/BL-bogie-A__hang__alloy.stl",
+   "sha256": "b5162f5171bf47a735d456ca8512a7b3d9c4f2494946e9ab57628483f201fc0d",
+   "expected": "b5162f5171bf47a7",
+   "record": "n11/gear/d9/prod/assembly-ready.ok (sha16)",
+   "ok": true
+  },
+  {
+   "role": "gear d9 BL-bogie-A__hang__charcoal.stl",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod/stl/body/BL-bogie-A__hang__charcoal.stl",
+   "sha256": "b652d024d653cf729a3ca8fdcb430b772ecf912e201a13678acc6cbb0ce1b07b",
+   "expected": "b652d024d653cf72",
+   "record": "n11/gear/d9/prod/assembly-ready.ok (sha16)",
+   "ok": true
+  },
+  {
+   "role": "gear d9 BL-bogie-A__table__alloy.stl",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod/stl/body/BL-bogie-A__table__alloy.stl",
+   "sha256": "770bceddc35cb365b0a1ccf19f38ffe26c04023edc79e39dcd47cc3cc70a3da9",
+   "expected": "770bceddc35cb365",
+   "record": "n11/gear/d9/prod/assembly-ready.ok (sha16)",
+   "ok": true
+  },
+  {
+   "role": "gear d9 BL-bogie-A__table__charcoal.stl",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod/stl/body/BL-bogie-A__table__charcoal.stl",
+   "sha256": "0d7e37c7f9ad8688ef1ebb3f18ab086f8025554cdffe417cdcbc9099c4f984fb",
+   "expected": "0d7e37c7f9ad8688",
+   "record": "n11/gear/d9/prod/assembly-ready.ok (sha16)",
+   "ok": true
+  },
+  {
+   "role": "gear d9 BL-bogie-B__hang__alloy.stl",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod/stl/body/BL-bogie-B__hang__alloy.stl",
+   "sha256": "9dd13b24c313963a8bed5775509a0686af528db2880bb82bd37b31804bd5b944",
+   "expected": "9dd13b24c313963a",
+   "record": "n11/gear/d9/prod/assembly-ready.ok (sha16)",
+   "ok": true
+  },
+  {
+   "role": "gear d9 BL-bogie-B__hang__charcoal.stl",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod/stl/body/BL-bogie-B__hang__charcoal.stl",
+   "sha256": "a76989658ee711b1c6385a62c59abcd78070225ac30f7212b283d6bebdb45ac6",
+   "expected": "a76989658ee711b1",
+   "record": "n11/gear/d9/prod/assembly-ready.ok (sha16)",
+   "ok": true
+  },
+  {
+   "role": "gear d9 BL-bogie-B__table__alloy.stl",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod/stl/body/BL-bogie-B__table__alloy.stl",
+   "sha256": "5a12c9e014a11cb5fa0858db32ccf6404fa89f7f7c9f87b48a69d227550ad9c6",
+   "expected": "5a12c9e014a11cb5",
+   "record": "n11/gear/d9/prod/assembly-ready.ok (sha16)",
+   "ok": true
+  },
+  {
+   "role": "gear d9 BL-bogie-B__table__charcoal.stl",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod/stl/body/BL-bogie-B__table__charcoal.stl",
+   "sha256": "bfe66fdffdca67242077a9306c69ed469e240e30e7db6f4ad13dc0e5f7077be6",
+   "expected": "bfe66fdffdca6724",
+   "record": "n11/gear/d9/prod/assembly-ready.ok (sha16)",
+   "ok": true
+  },
+  {
+   "role": "gear d9 BL-leg-lower__fixed__alloy.stl",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod/stl/body/BL-leg-lower__fixed__alloy.stl",
+   "sha256": "8e41cd044a314576031cb7763470371e1e4336aa31e1be358c4ce62117a24402",
+   "expected": "8e41cd044a314576",
+   "record": "n11/gear/d9/prod/assembly-ready.ok (sha16)",
+   "ok": true
+  },
+  {
+   "role": "gear d9 BL-leg-upper__fixed__white.stl",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod/stl/body/BL-leg-upper__fixed__white.stl",
+   "sha256": "9b879dbdb57aed9d94a394f0753c5437920319acde42c8f1460d1079292a36c0",
+   "expected": "9b879dbdb57aed9d",
+   "record": "n11/gear/d9/prod/assembly-ready.ok (sha16)",
+   "ok": true
+  },
+  {
+   "role": "gear d9 BR-bogie-A__hang__alloy.stl",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod/stl/body/BR-bogie-A__hang__alloy.stl",
+   "sha256": "3e3e89c2f8fa521694ed2d823fb70f8c6ffe726820ec24bf06f3755d4ce68420",
+   "expected": "3e3e89c2f8fa5216",
+   "record": "n11/gear/d9/prod/assembly-ready.ok (sha16)",
+   "ok": true
+  },
+  {
+   "role": "gear d9 BR-bogie-A__hang__charcoal.stl",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod/stl/body/BR-bogie-A__hang__charcoal.stl",
+   "sha256": "2415b664d8af7b045afdd1774c99e17fbe10c61c7c550fef1eeee98ac5e6b897",
+   "expected": "2415b664d8af7b04",
+   "record": "n11/gear/d9/prod/assembly-ready.ok (sha16)",
+   "ok": true
+  },
+  {
+   "role": "gear d9 BR-bogie-A__table__alloy.stl",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod/stl/body/BR-bogie-A__table__alloy.stl",
+   "sha256": "7b657a602f859860069e992c396f4ea310b088ef7d6ead6d5af102c13d6555ec",
+   "expected": "7b657a602f859860",
+   "record": "n11/gear/d9/prod/assembly-ready.ok (sha16)",
+   "ok": true
+  },
+  {
+   "role": "gear d9 BR-bogie-A__table__charcoal.stl",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod/stl/body/BR-bogie-A__table__charcoal.stl",
+   "sha256": "27c40e2243691c49be29f1ed1979a059a47e0d444ddab969ef5a4ec084cdf256",
+   "expected": "27c40e2243691c49",
+   "record": "n11/gear/d9/prod/assembly-ready.ok (sha16)",
+   "ok": true
+  },
+  {
+   "role": "gear d9 BR-bogie-B__hang__alloy.stl",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod/stl/body/BR-bogie-B__hang__alloy.stl",
+   "sha256": "1d36ca6f58ee12d9706f9145711d91c80907e555e41950c5e4374c91ed6e7d89",
+   "expected": "1d36ca6f58ee12d9",
+   "record": "n11/gear/d9/prod/assembly-ready.ok (sha16)",
+   "ok": true
+  },
+  {
+   "role": "gear d9 BR-bogie-B__hang__charcoal.stl",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod/stl/body/BR-bogie-B__hang__charcoal.stl",
+   "sha256": "aff7949ac6c1fd604588f1520fef4d09491b9b8381c61923197362a690ae5f0a",
+   "expected": "aff7949ac6c1fd60",
+   "record": "n11/gear/d9/prod/assembly-ready.ok (sha16)",
+   "ok": true
+  },
+  {
+   "role": "gear d9 BR-bogie-B__table__alloy.stl",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod/stl/body/BR-bogie-B__table__alloy.stl",
+   "sha256": "3b10874f0020fb2939968234df781c3988f7be99b28cd6fe0ed0d662c225802b",
+   "expected": "3b10874f0020fb29",
+   "record": "n11/gear/d9/prod/assembly-ready.ok (sha16)",
+   "ok": true
+  },
+  {
+   "role": "gear d9 BR-bogie-B__table__charcoal.stl",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod/stl/body/BR-bogie-B__table__charcoal.stl",
+   "sha256": "f9399e54b347cdeca1a13bd50e82197219e89459b6fa395a669c6c131f100b4f",
+   "expected": "f9399e54b347cdec",
+   "record": "n11/gear/d9/prod/assembly-ready.ok (sha16)",
+   "ok": true
+  },
+  {
+   "role": "gear d9 BR-leg-lower__fixed__alloy.stl",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod/stl/body/BR-leg-lower__fixed__alloy.stl",
+   "sha256": "7a2652a00a1a64bc5ce327913d4e48e8ba47461ab66c2d9b72750460f4ea6db1",
+   "expected": "7a2652a00a1a64bc",
+   "record": "n11/gear/d9/prod/assembly-ready.ok (sha16)",
+   "ok": true
+  },
+  {
+   "role": "gear d9 BR-leg-upper__fixed__white.stl",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod/stl/body/BR-leg-upper__fixed__white.stl",
+   "sha256": "8810ae4bffe55b91537ea26ebd0d10b8cf3c830b79514f19951430d0e192bdeb",
+   "expected": "8810ae4bffe55b91",
+   "record": "n11/gear/d9/prod/assembly-ready.ok (sha16)",
+   "ok": true
+  },
+  {
+   "role": "gear d9 N-leg__fixed__alloy.stl",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod/stl/body/N-leg__fixed__alloy.stl",
+   "sha256": "d8f2fda560183ada0572f996f662a446160b2ebc30a96818ce89d86ec8fdc61f",
+   "expected": "d8f2fda560183ada",
+   "record": "n11/gear/d9/prod/assembly-ready.ok (sha16)",
+   "ok": true
+  },
+  {
+   "role": "gear d9 N-leg__fixed__white.stl",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod/stl/body/N-leg__fixed__white.stl",
+   "sha256": "8039ec73faf76c47a0039a9ae706253fd806f5ebfd4dfdebf571409dce60c429",
+   "expected": "8039ec73faf76c47",
+   "record": "n11/gear/d9/prod/assembly-ready.ok (sha16)",
+   "ok": true
+  },
+  {
+   "role": "gear d9 N-wheel-L__fixed__alloy.stl",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod/stl/body/N-wheel-L__fixed__alloy.stl",
+   "sha256": "6dff83db6e4b78829827bdfe283f4470f7f58e7f3f5f689edde1ac3451764fac",
+   "expected": "6dff83db6e4b7882",
+   "record": "n11/gear/d9/prod/assembly-ready.ok (sha16)",
+   "ok": true
+  },
+  {
+   "role": "gear d9 N-wheel-L__fixed__charcoal.stl",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod/stl/body/N-wheel-L__fixed__charcoal.stl",
+   "sha256": "4409a2d69e40b0650160fe5abab3473a299773296f6e7a74f8892ac7afd222df",
+   "expected": "4409a2d69e40b065",
+   "record": "n11/gear/d9/prod/assembly-ready.ok (sha16)",
+   "ok": true
+  },
+  {
+   "role": "gear d9 N-wheel-R__fixed__alloy.stl",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod/stl/body/N-wheel-R__fixed__alloy.stl",
+   "sha256": "ec08ea5448405ca5de76f4e9300755e025ada64ef466e7d862b334f3caa1e241",
+   "expected": "ec08ea5448405ca5",
+   "record": "n11/gear/d9/prod/assembly-ready.ok (sha16)",
+   "ok": true
+  },
+  {
+   "role": "gear d9 N-wheel-R__fixed__charcoal.stl",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod/stl/body/N-wheel-R__fixed__charcoal.stl",
+   "sha256": "d86ea03c60c10ab073a325860d3c3c1de25a510bf0f3b024da625ba15da862e0",
+   "expected": "d86ea03c60c10ab0",
+   "record": "n11/gear/d9/prod/assembly-ready.ok (sha16)",
+   "ok": true
+  },
+  {
+   "role": "gear d9 WL-bogie-A__hang__alloy.stl",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod/stl/body/WL-bogie-A__hang__alloy.stl",
+   "sha256": "51915d9122f75870a4b33fa3e1d3a74b0b66264263c317def24e5ab15b6e5e62",
+   "expected": "51915d9122f75870",
+   "record": "n11/gear/d9/prod/assembly-ready.ok (sha16)",
+   "ok": true
+  },
+  {
+   "role": "gear d9 WL-bogie-A__hang__charcoal.stl",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod/stl/body/WL-bogie-A__hang__charcoal.stl",
+   "sha256": "75dd9d1f3b618a517c2a0cb9d3e4fdc29c9c5f5903c11a090ca17aad5ff363c5",
+   "expected": "75dd9d1f3b618a51",
+   "record": "n11/gear/d9/prod/assembly-ready.ok (sha16)",
+   "ok": true
+  },
+  {
+   "role": "gear d9 WL-bogie-A__table__alloy.stl",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod/stl/body/WL-bogie-A__table__alloy.stl",
+   "sha256": "3df6c715d57c55f1fc78b4b2d4eb1e8d12f08b8145118dcf5e7d1d26780aa356",
+   "expected": "3df6c715d57c55f1",
+   "record": "n11/gear/d9/prod/assembly-ready.ok (sha16)",
+   "ok": true
+  },
+  {
+   "role": "gear d9 WL-bogie-A__table__charcoal.stl",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod/stl/body/WL-bogie-A__table__charcoal.stl",
+   "sha256": "f63a6bd930e1bec94e9afde834d6be9e6c457caea9030961aae8e736723ec434",
+   "expected": "f63a6bd930e1bec9",
+   "record": "n11/gear/d9/prod/assembly-ready.ok (sha16)",
+   "ok": true
+  },
+  {
+   "role": "gear d9 WL-bogie-B__hang__alloy.stl",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod/stl/body/WL-bogie-B__hang__alloy.stl",
+   "sha256": "9e0ef37c21ce3ac8514b3be2bcb4714d58d275671c1bd49d5d9b1c1f1b58ddd3",
+   "expected": "9e0ef37c21ce3ac8",
+   "record": "n11/gear/d9/prod/assembly-ready.ok (sha16)",
+   "ok": true
+  },
+  {
+   "role": "gear d9 WL-bogie-B__hang__charcoal.stl",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod/stl/body/WL-bogie-B__hang__charcoal.stl",
+   "sha256": "e6b7da75a02656069b3ee70b17b294aad15dcdd5899de45a39589b58c3fd97b3",
+   "expected": "e6b7da75a0265606",
+   "record": "n11/gear/d9/prod/assembly-ready.ok (sha16)",
+   "ok": true
+  },
+  {
+   "role": "gear d9 WL-bogie-B__table__alloy.stl",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod/stl/body/WL-bogie-B__table__alloy.stl",
+   "sha256": "c2809745707972adae775b97117ebbf0fd50aeb33dde249d7b87d192843a5828",
+   "expected": "c2809745707972ad",
+   "record": "n11/gear/d9/prod/assembly-ready.ok (sha16)",
+   "ok": true
+  },
+  {
+   "role": "gear d9 WL-bogie-B__table__charcoal.stl",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod/stl/body/WL-bogie-B__table__charcoal.stl",
+   "sha256": "dcbf849fe844d3fd890410324e89366c19e56e8831c70fb10e6426f748eb12b5",
+   "expected": "dcbf849fe844d3fd",
+   "record": "n11/gear/d9/prod/assembly-ready.ok (sha16)",
+   "ok": true
+  },
+  {
+   "role": "gear d9 WL-leg-lower__fixed__alloy.stl",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod/stl/body/WL-leg-lower__fixed__alloy.stl",
+   "sha256": "0f169ab15c071d6dd9c2d935f428ea526b21e49920255a0a6dbec13635c1b107",
+   "expected": "0f169ab15c071d6d",
+   "record": "n11/gear/d9/prod/assembly-ready.ok (sha16)",
+   "ok": true
+  },
+  {
+   "role": "gear d9 WL-leg-upper__fixed__white.stl",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod/stl/body/WL-leg-upper__fixed__white.stl",
+   "sha256": "d107a69be57ceeb1521bfca1c73a728640241de144fd6750502e0b2f8ec3ed58",
+   "expected": "d107a69be57ceeb1",
+   "record": "n11/gear/d9/prod/assembly-ready.ok (sha16)",
+   "ok": true
+  },
+  {
+   "role": "gear d9 WR-bogie-A__hang__alloy.stl",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod/stl/body/WR-bogie-A__hang__alloy.stl",
+   "sha256": "4bae42f4df622c1e22bda53276c571b5dcd544e0ccaebb00048072762fc1a609",
+   "expected": "4bae42f4df622c1e",
+   "record": "n11/gear/d9/prod/assembly-ready.ok (sha16)",
+   "ok": true
+  },
+  {
+   "role": "gear d9 WR-bogie-A__hang__charcoal.stl",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod/stl/body/WR-bogie-A__hang__charcoal.stl",
+   "sha256": "a1437dca39e5d4487e3c43529dbfd3bfd3fc925d2490514bccff9b9b2ced56d0",
+   "expected": "a1437dca39e5d448",
+   "record": "n11/gear/d9/prod/assembly-ready.ok (sha16)",
+   "ok": true
+  },
+  {
+   "role": "gear d9 WR-bogie-A__table__alloy.stl",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod/stl/body/WR-bogie-A__table__alloy.stl",
+   "sha256": "0f04b7693e25843dbc437448b24866bfb886eed4abaad059b6b2e228631e779f",
+   "expected": "0f04b7693e25843d",
+   "record": "n11/gear/d9/prod/assembly-ready.ok (sha16)",
+   "ok": true
+  },
+  {
+   "role": "gear d9 WR-bogie-A__table__charcoal.stl",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod/stl/body/WR-bogie-A__table__charcoal.stl",
+   "sha256": "058ec6fc19d9a584199867779f2788b0ea94c4da605c65c8d8c175651f986609",
+   "expected": "058ec6fc19d9a584",
+   "record": "n11/gear/d9/prod/assembly-ready.ok (sha16)",
+   "ok": true
+  },
+  {
+   "role": "gear d9 WR-bogie-B__hang__alloy.stl",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod/stl/body/WR-bogie-B__hang__alloy.stl",
+   "sha256": "287cbac0edf9066feaec6af626b91c4368371d9c1ed31dcfd6c9337968790d97",
+   "expected": "287cbac0edf9066f",
+   "record": "n11/gear/d9/prod/assembly-ready.ok (sha16)",
+   "ok": true
+  },
+  {
+   "role": "gear d9 WR-bogie-B__hang__charcoal.stl",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod/stl/body/WR-bogie-B__hang__charcoal.stl",
+   "sha256": "def3534bd1e0bbdd402caf1fc296358ecff327a86820ac2282bdec4994481884",
+   "expected": "def3534bd1e0bbdd",
+   "record": "n11/gear/d9/prod/assembly-ready.ok (sha16)",
+   "ok": true
+  },
+  {
+   "role": "gear d9 WR-bogie-B__table__alloy.stl",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod/stl/body/WR-bogie-B__table__alloy.stl",
+   "sha256": "3646c9e5bf5631de95d27f8793c8cd50b243a36d10f62ba3e1dc90b0a5ea7a85",
+   "expected": "3646c9e5bf5631de",
+   "record": "n11/gear/d9/prod/assembly-ready.ok (sha16)",
+   "ok": true
+  },
+  {
+   "role": "gear d9 WR-bogie-B__table__charcoal.stl",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod/stl/body/WR-bogie-B__table__charcoal.stl",
+   "sha256": "845ec2176b9c8a37df96c7b93c864919bc9c6effcdb296d0782fef23775282dd",
+   "expected": "845ec2176b9c8a37",
+   "record": "n11/gear/d9/prod/assembly-ready.ok (sha16)",
+   "ok": true
+  },
+  {
+   "role": "gear d9 WR-leg-lower__fixed__alloy.stl",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod/stl/body/WR-leg-lower__fixed__alloy.stl",
+   "sha256": "e5540a5c2febb239e8336a3875fb934b0caceab5a923107505433b90ef3bfe06",
+   "expected": "e5540a5c2febb239",
+   "record": "n11/gear/d9/prod/assembly-ready.ok (sha16)",
+   "ok": true
+  },
+  {
+   "role": "gear d9 WR-leg-upper__fixed__white.stl",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod/stl/body/WR-leg-upper__fixed__white.stl",
+   "sha256": "0daa6023f3e704ade183f200bb6ff92ad7a9cb9e724a59c8b9d5e9f48566c187",
+   "expected": "0daa6023f3e704ad",
+   "record": "n11/gear/d9/prod/assembly-ready.ok (sha16)",
+   "ok": true
+  },
+  {
+   "role": "gear d9 sliced.3mf",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod/sliced.3mf",
+   "sha256": "060455a7a0f9f8f84c20e12f9c3a51902b8cb8d94fad07c34029af3913922764",
+   "expected": "060455a7a0f9",
+   "record": "n11/gear/report-N11-gear.md line 16",
+   "ok": true
+  },
+  {
+   "role": "gear d9 sliced.3mf Metadata/plate_1.gcode = P5 G1W",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod/sliced.3mf",
+   "sha256": "a6b8766a40fb575ddf26ddd70d91072bb948c0f72db2ecd05e43bb5f9d2610c0",
+   "expected": "a6b8766a40fb575ddf26ddd70d91072bb948c0f72db2ecd05e43bb5f9d2610c0",
+   "record": "n11/gear/report-N11-gear.md lines 17-19",
+   "ok": true
+  },
+  {
+   "role": "gear d9 sliced.3mf Metadata/plate_2.gcode = P6 G1A",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod/sliced.3mf",
+   "sha256": "db943c6ecabceddf46fdffdb1bf8837303d52b643b7a97bb6fb711ceab22dbd7",
+   "expected": "db943c6ecabceddf46fdffdb1bf8837303d52b643b7a97bb6fb711ceab22dbd7",
+   "record": "n11/gear/report-N11-gear.md lines 17-19",
+   "ok": true
+  },
+  {
+   "role": "gear d9 sliced.3mf Metadata/plate_3.gcode = P3 C1 (kit P8)",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod/sliced.3mf",
+   "sha256": "44a9b87e6397eea4223dcf7cb7b8993f82e3945c8fef58e803a41764293fb0f2",
+   "expected": "44a9b87e6397eea4223dcf7cb7b8993f82e3945c8fef58e803a41764293fb0f2",
+   "record": "n11/gear/report-N11-gear.md lines 17-19",
+   "ok": true
+  },
+  {
+   "role": "gear d9 pose source d9/gate-lines.txt",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/gate-lines.txt",
+   "sha256": "160febc473324df2b18996c029a73f471c7e405038d7cea5cab427a413558617",
+   "expected": null,
+   "record": "computed",
+   "ok": true
+  },
+  {
+   "role": "gear d9 pose source d9/seat/g-rearlow-b10.json",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/seat/g-rearlow-b10.json",
+   "sha256": "13ed89366cc47fe543315c9d83bc862d3acb9cb2854fff85be3dcbaf0b9e2636",
+   "expected": null,
+   "record": "computed",
+   "ok": true
+  },
+  {
+   "role": "N10 published blend",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n10/publish/gear/AirbusA380.blend",
+   "sha256": "e1c8bb4f675d9a7864c2f1b59a00cedf9185e2e558fbc905292e5d1aa4582cc4",
+   "expected": "e1c8bb4f675d9a7864c2f1b59a00cedf9185e2e558fbc905292e5d1aa4582cc4",
+   "record": "n10/publish/gear/SHA256SUMS",
+   "ok": true
+  },
+  {
+   "role": "626d075 stand-side reference",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n10/owner-cmp/626d075-stand-side-ams.png",
+   "sha256": "d5058c43b7fe7a43e1fe6b344e697ac1641591c772df6acdb6cb243d7d753050",
+   "expected": null,
+   "record": "computed",
+   "ok": true
+  },
+  {
+   "role": "owner b14 cameras",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n10/gear/owner/b14/cams.json",
+   "sha256": "81122eed7004ff11d9e683447ef095fc2ed53e7192f845a64f304ef05bfbc905",
+   "expected": null,
+   "record": "computed",
+   "ok": true
+  }
+ ]
+}

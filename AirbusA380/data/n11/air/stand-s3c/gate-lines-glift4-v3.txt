@@ -1,0 +1,10 @@
+GATE G-LIFT-PEG non-rib: 283 steps of 0.05 to 14.10 (clear 12.14 + 2.0): min 0.180 at t 0.00 (rear) -> >= 0.10 -> PASS
+GATE G-LIFT-RIBS: ribbed peg (all 87 isolated layers, extremes X -5.437..5.438 Y -2.865..2.863) seated per side [0.1875, 0.1795, 0.0089, 0.0028]; worst step change +0.0000 at t 0.00 (front) -> >= -0.01 -> PASS
+INFO belly file /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/b10/s3c/glift4/belly-dep2.npz gsha 669ed9a8046c907f: 177222 grid + 325844 side samples; cover radius belly 0.080, gear 0.150, axis half-step 0.025
+INFO clouds: gear 19 parts, 890346 pts (stop variant); belly 351200 off-pad of 503066
+GATE G-LIFT-OTHER: every aircraft point vs the deposited stand slabs over 4 poses x {stop, swing lo -7, swing hi stop+1} x 283 steps: exact min 0.456 (belly, stop, shipping-wc 161.797 pitch 14.750, t 0.00, at [-11.804, 1.05, 61.332]); conservative 0.351 -> >= 0.30 -> PASS
+INFO G-LIFT-OTHER per class: exact min {'belly': 0.456}; conservative = min(class min - class cover radius) - 0.025 axis half-step
+GATE G-LIFT v3 -> PASS
+CONTROL G-LIFT-L1: world-vertical lift (5.00 deg off the axis), ribbed peg: signed min -0.868 at t 12.15 (rear): signed overlap True -> FAIL (as required) NEGATIVE CONTROL OK
+CONTROL G-LIFT-L2: stand moved 0.151 along [-0.925, -0.041, 0.378]: conservative reads 0.200 (target 0.190..0.210: True) at belly stop; >= 0.30 clause -> FAIL -> NEGATIVE CONTROL OK
+CONTROL G-LIFT-K-BUMP: 0.30 x 0.30 x 0.50 bump at belly [161.4, 1.05, 8.275] (index 30493, not in the every-eighth sample; belly-stand cloud distance at seat 0.456): conservative 0.197 at K-BUMP stop t 0.00 -> FAIL -> NEGATIVE CONTROL OK

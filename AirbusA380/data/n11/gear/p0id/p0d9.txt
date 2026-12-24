@@ -1,0 +1,8 @@
+P0 proof plate rebuilt from gear d9 (kit-b18 plate 9; n11/gear/p0id/p0_rebuild.py: d9/prod parts at the N10 P0 layout n10/air/g3/p0r9d plates.json, kit preset = d9/prod presets, sliced once)
+path: n11/gear/p0id/p0d9/sliced.3mf
+sha256: 6b9c4fadb3be6d0b4b140407ab71e82c63c7d184d9386dc3c8aef3517e399250 (re-hashed at staging: 6b9c4fadb3be6d0b4b140407ab71e82c63c7d184d9386dc3c8aef3517e399250)
+plate_1.gcode sha256: d3ce202f63b2f50f129f9fc48889125347067cd50fb332426064f51a3b0cc246 (read from the 3MF; = kit-b18 P0 row)
+time: 46m 56s (G-code header 'model printing time'; total estimated time 53m 58s = slice_info prediction 3238 s = kit-b18 P0 0.899 h)
+grams: 3.77 g + 6.59 g (G-code header 'total filament weight [g] : 3.77,6.59'; slicer result.json filaments total_used_g 3.7714 / 6.5944; slice_info weight 10.37 = kit-b18 P0 10.37 g)
+colour changes: 19 (slicer result.json filament_change_times); the kit-b18 P0 row counts 18
+gates: data/p0id/gate-lines.txt = G-P0-ID on the superseded kit-b16 P0 (N10 parts) vs d9: FAIL 2/10 parts, the reason for the rebuild (controls: positive OK, negative OK); data/p0id/pivot-lines.txt = the pivot gates re-read on this P0's deposits (G-FIT, G-CAP, G-R, G-STOP, G-FREE on WR and BR, PASS, every control NEGATIVE CONTROL OK) and DEPOSIT-ID of the six P0 parts against the d9 G1A deposits

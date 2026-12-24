@@ -1,0 +1,17 @@
+K-OOB INPUT ../s3a/build/stand-world.stl sha256 bebe1c8fb9ed068b
+K-OOB INPUT k-oob/stand-world.stl sha256 12b55ef84f33935e
+only got 38184/40000 samples!
+K-OOB CAD XOR C-A below vol 0.7501 mm3 depth 0.0555 at [-0.785, 3.116, 40.195]
+only got 25190/40000 samples!
+K-OOB CAD XOR C-A band  vol 0.0003 mm3 depth 0.0396 at [-11.286, -3.018, 61.08]
+only got 29835/40000 samples!
+K-OOB CAD XOR C-A above vol 0.0000 mm3 depth 0.0431 at [-11.286, -3.027, 61.091]
+only got 35145/40000 samples!
+K-OOB CAD XOR A-C below vol 0.0318 mm3 depth 0.0447 at [2.074, 3.426, 54.043]
+K-OOB CAD XOR A-C band  vol 7.3123 mm3 depth 0.0763 at [5.393, -4.146, 56.823]
+only got 27898/40000 samples!
+K-OOB CAD XOR A-C above vol 0.0000 mm3 depth 0.0052 at [-3.555, -2.674, 69.125]
+K-OOB CLAUSE 1 in-band depth 0.0763 (<= 0.09) -> PASS
+K-OOB CLAUSE 2 out-of-band CAD worst C-A below vol 0.7501 depth 0.0555 (each <= 0.05) -> FAIL
+CONTROL G-DIFF v2 K-OOB: clauses ['PASS', 'FAIL', 'N/A', 'N/A'] -> FAIL
+NEGATIVE CONTROL OK

@@ -1,0 +1,19 @@
+G-REROUTE w4T3oT1-P1A: 6 events, 92238 cand samples in boxes; d to N10 skin vs own-CAD DC: max |diff| 0.0541 (outside P)
+K-MISS-RIM: 395 outside-P candidate samples 0.10-0.45 from the item deposit
+CONTROL K-MISS-RIM planted: layer bed z 38.84 at [317.935, -1.265, 54.931], 3 samples over 0.40 mm (deleted)
+   R3 scope e0: N10 samples excluded (removed volume & inside P) 0; removed-volume samples OUTSIDE P 192 (max distance to P 0.546, max depth below cand CAD surface 1.018) -> FAIL
+GREROUTE w4T3oT1-P1A e0 box [335.38, -0.65, 37.09]..[350.69, 7.73, 47.09] bed z 21.08-30.56: cand 10655 / N10 10823 outside-P | R1 out +0.0592 vs N10 +0.0590 + 0.02, R1-loc over 0 (worst d +0.0592 vs limit +0.0800) -> ok | R2 in -0.0701 vs N10 -0.0700 - 0.02 -> ok | R3 off-path > 0.21: 0, N10 runs > 0.30 missing: 16 (longest 1.833) -> FAIL => FAIL
+   R3 INFO e0: missing N10 samples 192, of them on skin the candidate CAD keeps (<= 0.02) 0; longest missing run on kept skin 0.000; max N10-to-cand-CAD 1.018
+   R3 scope e1: N10 samples excluded (removed volume & inside P) 0; removed-volume samples OUTSIDE P 0
+GREROUTE w4T3oT1-P1A e1 box [326.33, -4.05, 52.45]..[336.55, 4.05, 59.09] bed z 36.44-42.92: cand 6673 / N10 6679 outside-P | R1 out -0.0010 vs N10 -0.0010 + 0.02, R1-loc over 0 (worst d -0.0010 vs limit +0.0800) -> ok | R2 in -0.0340 vs N10 -0.0338 - 0.02 -> ok | R3 off-path > 0.21: 0, N10 runs > 0.30 missing: 0 (longest 0.000) -> ok => PASS
+   R3 scope e2: N10 samples excluded (removed volume & inside P) 0; removed-volume samples OUTSIDE P 0
+GREROUTE w4T3oT1-P1A e2 box [312.61, -1.79, 52.57]..[323.68, 5.04, 59.21] bed z 36.56-43.04: cand 10240 / N10 10239 outside-P | R1 out +0.0316 vs N10 +0.0314 + 0.02, R1-loc over 0 (worst d +0.0316 vs limit +0.0800) -> ok | R2 in -0.1013 vs N10 -0.1007 - 0.02 -> ok | R3 off-path > 0.21: 0, N10 runs > 0.30 missing: 0 (longest 0.000) -> ok => PASS
+   R3 scope e3: N10 samples excluded (removed volume & inside P) 0; removed-volume samples OUTSIDE P 0
+GREROUTE w4T3oT1-P1A e3 box [334.39, -4.47, 88.81]..[345.74, 4.33, 95.45] bed z 72.80-79.28: cand 11470 / N10 11529 outside-P | R1 out +0.0313 vs N10 +0.0312 + 0.02, R1-loc over 0 (worst d +0.0313 vs limit +0.0800) -> ok | R2 in -0.1180 vs N10 -0.1175 - 0.02 -> ok | R3 off-path > 0.21: 0, N10 runs > 0.30 missing: 0 (longest 0.000) -> ok => PASS
+   R3 scope e4: N10 samples excluded (removed volume & inside P) 0; removed-volume samples OUTSIDE P 0
+GREROUTE w4T3oT1-P1A e4 box [337.36, -4.33, 94.93]..[346.73, 4.33, 101.81] bed z 78.92-85.64: cand 8511 / N10 8669 outside-P | R1 out +0.0009 vs N10 +0.0007 + 0.02, R1-loc over 0 (worst d +0.0009 vs limit +0.0800) -> ok | R2 in -0.0164 vs N10 -0.0156 - 0.02 -> ok | R3 off-path > 0.21: 0, N10 runs > 0.30 missing: 0 (longest 0.000) -> ok => PASS
+   R3 scope e5: N10 samples excluded (removed volume & inside P) 0; removed-volume samples OUTSIDE P 0
+GREROUTE w4T3oT1-P1A e5 box [347.54, -4.05, 108.97]..[362.15, 4.05, 120.89] bed z 92.96-104.72: cand 20031 / N10 20076 outside-P | R1 out +0.0467 vs N10 +0.0466 + 0.02, R1-loc over 0 (worst d +0.0467 vs limit +0.0800) -> ok | R2 in -0.0274 vs N10 -0.0273 - 0.02 -> ok | R3 off-path > 0.21: 0, N10 runs > 0.30 missing: 0 (longest 0.142) -> ok => PASS
+   R3 INFO e5: missing N10 samples 2, of them on skin the candidate CAD keeps (<= 0.02) 2; longest missing run on kept skin 0.142; max N10-to-cand-CAD 0.017
+GATE G-REROUTE w4T3oT1-P1A [K-MISS-RIM]: FAIL
+K-MISS-RIM judged on the planted event(s) [2]: PASSED -> CONTROL BROKEN

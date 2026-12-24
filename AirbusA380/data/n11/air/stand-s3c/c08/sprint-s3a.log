@@ -1,0 +1,4 @@
+INPUT b10/s3a/build/sliced.3mf plate_1.gcode sha256 be52b0e414024b4c81d88731a1be9876539d4ef7fd2fdfbe5f27f605d104afe2
+INFO interior rings (infill cells) 7: max d 0.4480 at X 128.6009 Y 129.7880 (internal, not gated)
+boundary points 5973 (spacing <= 0.005)
+GATE S-PRINT-C08 s3a: max outward d 0.367157 over dz 0.360 = 45.564 deg at bed X 132.3791 Y 126.2729 Z 54.44 (<= 0.360 / 45.00) -> FAIL

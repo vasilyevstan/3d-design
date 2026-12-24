@@ -1,0 +1,6 @@
+00:00.856  blend            | Read blend: "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/publish/gear/scripts/n11/gear/publish/blendcheck/controls/wrong-sha.blend"
+VERIFY scenes ['Stand', 'Table'] objects 120 mesh 115 outside 0 display floor [] orphans 0 tri mismatches 0 problems 1
+PROBLEM source sha/path WR-bogie-A-charcoal [Stand] /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/WR-bogie-A__hang__charcoal.stl d1723a39fcad4facc69fadd27ae4c8d3552deb8bbc86ebe15481e9ce2771bf20 != kit list e4fe0a5e632fa73c5f2098b3e9ca2a76669e2af86e53b736b481fbf4427b2ba2
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:31:22)
+
+Blender quit

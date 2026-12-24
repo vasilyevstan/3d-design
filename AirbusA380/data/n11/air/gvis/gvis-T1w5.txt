@@ -1,0 +1,7 @@
+G-VIS T1w5 tail: 1480 changed px, footprint 0.08613 mm/px at depth 229.7 mm, area 10.979 mm2
+G-VIS T1w5 tail-stbd: 1459 changed px, footprint 0.08613 mm/px at depth 229.7 mm, area 10.823 mm2
+G-VIS T1w5 rear: 55 changed px, footprint 0.26365 mm/px, area 3.823 mm2
+G-VIS T1w5 plan: 0 changed px, footprint 0.26706 mm/px, area 0.000 mm2
+G-VIS T1w5 stand-side: 0 changed px, footprint 0.28396 mm/px, area 0.000 mm2
+G-VIS T1w5 side: 17 changed px, footprint 0.24433 mm/px, area 1.015 mm2
+GATE G-VIS T1w5 PASS: best camera tail-ams 10.979 mm2 changed projected area (>= 2.0 mm2; 1480 px > 10/255)

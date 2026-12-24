@@ -1,0 +1,53 @@
+T3oT1B BASELINE pack /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n10/publish/air/AirbusA380.gcode.3mf 3a9b9d6b8b80532d
+T3oT1B GCODE P1F N10 pack plate_1 669ed9a8046c907f N11 n10/air/a2/b15/f139c/fore.gcode.3mf 669ed9a8046c907f same
+T3oT1B GCODE P1A N10 pack plate_2 e54c0e4554d14d2d N11 ../w4/T3oT1-P1A/aft.gcode.3mf 39acff1c96c272f1 DIFF (re-sliced, edited plate)
+T3oT1B GCODE P2 N10 pack plate_3 e82bbe7839cda02b N11 ../w4/B-P2/P2.gcode.3mf bf56fa763c4aba6f DIFF (re-sliced, edited plate)
+T3oT1B GCODE P3 N10 pack plate_4 f92c1c5f0f849926 N11 n10/air/a1/P3/P3.gcode.3mf f92c1c5f0f849926 same
+T3oT1B LITERAL P1F Blocker-BL item 11 -> 11 40039897f9259add 40039897f9259add same
+T3oT1B LITERAL P1F Blocker-BR item 11 -> 11 d9e4a01e7a3eaeeb d9e4a01e7a3eaeeb same
+T3oT1B LITERAL P1F Blocker-N item 11 -> 11 67dfadeb84622797 67dfadeb84622797 same
+T3oT1B LITERAL P1F Blocker-NBAY item 11 -> 11 79789483be306fff 79789483be306fff same
+T3oT1B LITERAL P1F Blocker-Receiver item 11 -> 11 3085dbf81d95376a 3085dbf81d95376a same
+T3oT1B LITERAL P1F NCG-ballast-X6-100-inset item 11 -> 11 64ee7f7c401eca00 64ee7f7c401eca00 same
+T3oT1B LITERAL P1F NSOCK-solid-collar item 11 -> 11 24a7b7fb4d364bcf 24a7b7fb4d364bcf same
+T3oT1B LITERAL P1F fore-alloy item 11 -> 11 27662f70c06e03a4 27662f70c06e03a4 same
+T3oT1B LITERAL P1F fore-charcoal item 11 -> 11 6e5599d6aee02622 6e5599d6aee02622 same
+T3oT1B LITERAL P1F fore-white item 11 -> 11 560f4c4328284765 560f4c4328284765 same
+T3oT1B LITERAL P2 Aft-spar item 4 -> 4 89c86650b74e7eb2 89c86650b74e7eb2 same
+T3oT1B LITERAL P2 Forward-spar item 2 -> 2 e33a334a3d6c4f6e e33a334a3d6c4f6e same
+T3oT1B LITERAL P2 Tail-spar item 6 -> 6 accfa17dbbf5605f accfa17dbbf5605f same
+T3oT1B LITERAL P2 Wing-L item 8 -> 8 310e2ad851f5e6bd 310e2ad851f5e6bd same
+T3oT1B LITERAL P2 Wing-R item 12 -> 12 5fd796e9cf05ee6b 5fd796e9cf05ee6b same
+T3oT1B LITERAL P3 N-doors item 18 -> 18 bd459c1b7cd13880 bd459c1b7cd13880 same
+T3oT1B LITERAL P3 P3-GP7270-InL-1_1 item 4 -> 4 af25738e1456c782 af25738e1456c782 same
+T3oT1B LITERAL P3 P3-GP7270-InL-2_1 item 4 -> 4 3ccc53c456a1ab69 3ccc53c456a1ab69 same
+T3oT1B LITERAL P3 P3-GP7270-InL-3_1 item 4 -> 4 76602a689f17210d 76602a689f17210d same
+T3oT1B LITERAL P3 P3-GP7270-InR-1_1 item 12 -> 12 38893d41a1ea0f68 38893d41a1ea0f68 same
+T3oT1B LITERAL P3 P3-GP7270-InR-2_1 item 12 -> 12 546a2323b5da169f 546a2323b5da169f same
+T3oT1B LITERAL P3 P3-GP7270-InR-3_1 item 12 -> 12 86bdf86a7e2dafd0 86bdf86a7e2dafd0 same
+T3oT1B LITERAL P3 P3-GP7270-OutL-1_1 item 8 -> 8 4f2a374891c6491d 4f2a374891c6491d same
+T3oT1B LITERAL P3 P3-GP7270-OutL-2_1 item 8 -> 8 05e19df72b8a8eb5 05e19df72b8a8eb5 same
+T3oT1B LITERAL P3 P3-GP7270-OutL-3_1 item 8 -> 8 bd6e8547063d4be4 bd6e8547063d4be4 same
+T3oT1B LITERAL P3 P3-GP7270-OutR-1_1 item 16 -> 16 464f4c55b0d2244e 464f4c55b0d2244e same
+T3oT1B LITERAL P3 P3-GP7270-OutR-2_1 item 16 -> 16 0d494b5fa3abe1ca 0d494b5fa3abe1ca same
+T3oT1B LITERAL P3 P3-GP7270-OutR-3_1 item 16 -> 16 b6ca1c3f0bf39031 b6ca1c3f0bf39031 same
+T3oT1B STAGING P2.3mf Forward-spar item 1000 max world vertex move 6e-07 mm ok
+T3oT1B STAGING P2.3mf Aft-spar item 1001 max world vertex move 6e-07 mm ok
+T3oT1B STAGING P2.3mf Tail-spar item 1002 max world vertex move 8e-07 mm ok
+T3oT1B STAGING P2.3mf Wing-L item 1003 max world vertex move 4.5e-06 mm ok
+T3oT1B STAGING P2.3mf Wing-R item 1005 max world vertex move 4.5e-06 mm ok
+T3oT1B INFO P1A modifier Blocker-APU N10 [160.709, 160.709, 23.034] N11 [160.709, 160.709, 23.034] (support blocker, not printed)
+T3oT1B INFO P1A modifier Blocker-TAIL N10 None N11 [72.586, 72.586, 28.409] (support blocker, not printed)
+T3oT1B INFO P1A modifier Blocker-SHROUD N10 None N11 [159.772, 159.772, 18.909] (support blocker, not printed)
+T3oT1B ULP P1A aft-white {'unmatched': [58509, 47813], 'samples': 450311, 'in_boxes': 187621, 'worst_ulp': 0.872, 'n_over_1ulp': 0, 'n_over_2ulp': 0}
+T3oT1B ULP P1A aft-charcoal {'unmatched': [0, 0], 'samples': 0, 'in_boxes': 0, 'worst_ulp': 0.0, 'n_over_1ulp': 0, 'n_over_2ulp': 0}
+T3oT1B ULP P1A aft-alloy {'unmatched': [16608, 2606], 'samples': 29052, 'in_boxes': 86232, 'worst_ulp': 0.483, 'n_over_1ulp': 0, 'n_over_2ulp': 0}
+T3oT1B ULP P1A aft-red {'unmatched': [86, 5492], 'samples': 3915, 'in_boxes': 35153, 'worst_ulp': 0.093, 'n_over_1ulp': 0, 'n_over_2ulp': 0}
+T3oT1B ULP P2 Stabilizer-L {'unmatched': [87, 3867], 'samples': 16915, 'in_boxes': 28682, 'worst_ulp': 0.234, 'n_over_1ulp': 0, 'n_over_2ulp': 0}
+T3oT1B ULP P2 Stabilizer-R {'unmatched': [87, 3855], 'samples': 16799, 'in_boxes': 28761, 'worst_ulp': 0.126, 'n_over_1ulp': 0, 'n_over_2ulp': 0}
+T3oT1B COLOUR-XOR Stabilizer-L x Stabilizer-R 0 mm3 (outside-box, counted in the total)
+T3oT1B COLOUR-CLAUSE outside-box pieces 4687, largest 1.55e-06 mm3 (per-piece cap 1.0e-5: ok), total 0.0001538 mm3 (cap N10-repro 0.000192 + 1.0e-3 = 0.001192: ok)
+T3oT1B COLOUR-NEW overlap inside the allowance boxes (reported) mm3: {'1-2': '0', '1-3': '2.6e-06', '1-4': '0', '2-3': '0', '2-4': '0', '3-4': '0'} ; largest outside component: {'1-2': (1.3208066763912752e-06, [264.32, -13.76, 44.88]), '1-3': (9.921549349450853e-07, [328.35, 6.85, 39.3]), '1-4': (1.5547983733543713e-06, [317.51, -1.05, 85.84])}
+T3oT1B COLOUR-NEW overlap OUTSIDE the allowance boxes (N11 overlap minus N10 overlap) mm3: {'1-2': '5.54e-06', '1-3': '8.59e-05', '1-4': '6.24e-05', '2-3': '0', '2-4': '0', '3-4': '0'}
+T3oT1B COLOUR-XOR (N10 published, N11, delta) mm3: {'1-2': ('5.28e-05', '4.82e-05', '-4.6e-06'), '1-3': ('0.495', '0.495', '-4.88e-05'), '1-4': ('0.00257', '0.00256', '-1.03e-05'), '2-3': ('0', '0', '0'), '2-4': ('0', '0', '0'), '3-4': ('0', '0', '0')}
+GATE G-BYTE v3 T3oT1B: baseline published N10; G-code P1F same P3 same; literal 28 objects all world-SHA equal; staging P2.3mf 5 objects bound; ULP branch worst 0.872 ULP (cap 2), samples > 1 ULP 0, > 2 ULP 0; COLOUR-XOR max delta 0 mm3, largest new-overlap component outside the boxes 1.55e-06 mm3 (cap 1e-5) ok; colour clause pieces 4687 largest 1.55e-06 total 0.0001538 vs cap 0.001192 -> ok -> PASS

@@ -1,0 +1,23 @@
+BL-bogie-A__table__charcoal.stl    tyre 0 x  172.26.. 179.26 bottom z    0.000  above floor 0.000 mm
+BL-bogie-A__table__charcoal.stl    tyre 1 x  180.76.. 187.76 bottom z    0.000  above floor 0.000 mm
+BL-bogie-A__table__charcoal.stl    tyre 2 x  189.26.. 196.26 bottom z    0.000  above floor 0.000 mm
+BL-bogie-B__table__charcoal.stl    tyre 0 x  172.26.. 179.26 bottom z    0.000  above floor 0.000 mm
+BL-bogie-B__table__charcoal.stl    tyre 1 x  180.76.. 187.76 bottom z    0.000  above floor 0.000 mm
+BL-bogie-B__table__charcoal.stl    tyre 2 x  189.26.. 196.26 bottom z    0.000  above floor 0.000 mm
+BR-bogie-A__table__charcoal.stl    tyre 0 x  172.26.. 179.26 bottom z    0.000  above floor 0.000 mm
+BR-bogie-A__table__charcoal.stl    tyre 1 x  180.76.. 187.76 bottom z    0.000  above floor 0.000 mm
+BR-bogie-A__table__charcoal.stl    tyre 2 x  189.26.. 196.26 bottom z    0.000  above floor 0.000 mm
+BR-bogie-B__table__charcoal.stl    tyre 0 x  172.26.. 179.26 bottom z    0.000  above floor 0.000 mm
+BR-bogie-B__table__charcoal.stl    tyre 1 x  180.76.. 187.76 bottom z    0.000  above floor 0.000 mm
+BR-bogie-B__table__charcoal.stl    tyre 2 x  189.26.. 196.26 bottom z    0.000  above floor 0.000 mm
+N-wheel-L__fixed__charcoal.stl     tyre 0 x   21.52..  27.88 bottom z    0.000  above floor 0.000 mm
+N-wheel-R__fixed__charcoal.stl     tyre 0 x   21.52..  27.88 bottom z    0.000  above floor 0.000 mm
+WL-bogie-A__table__charcoal.stl    tyre 0 x  160.12.. 167.12 bottom z    0.000  above floor 0.000 mm
+WL-bogie-A__table__charcoal.stl    tyre 1 x  168.62.. 175.62 bottom z    0.000  above floor 0.000 mm
+WL-bogie-B__table__charcoal.stl    tyre 0 x  160.12.. 167.12 bottom z    0.000  above floor 0.000 mm
+WL-bogie-B__table__charcoal.stl    tyre 1 x  168.62.. 175.62 bottom z    0.000  above floor 0.000 mm
+WR-bogie-A__table__charcoal.stl    tyre 0 x  160.12.. 167.12 bottom z    0.000  above floor 0.000 mm
+WR-bogie-A__table__charcoal.stl    tyre 1 x  168.62.. 175.62 bottom z    0.000  above floor 0.000 mm
+WR-bogie-B__table__charcoal.stl    tyre 0 x  160.12.. 167.12 bottom z    0.000  above floor 0.000 mm
+WR-bogie-B__table__charcoal.stl    tyre 1 x  168.62.. 175.62 bottom z    0.000  above floor 0.000 mm
+TYRES 22  floor z 0.000  max tyre gap 0.000 mm  -> ALL DOWN (<=0.15 mm)

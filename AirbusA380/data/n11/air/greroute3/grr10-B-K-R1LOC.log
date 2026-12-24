@@ -1,0 +1,22 @@
+G-REROUTE w4B-P2: 8 events, 83785 cand samples in boxes; d to N10 skin vs own-CAD DC: max |diff| 0.0772 (outside P)
+K-R1LOC: N10 box max +0.1255 at [199.101, -19.87, 5.594]; plant >= 2.0 (+r) from it on base |d| <= 0.02
+CONTROL K-R1LOC planted: centre [196.804, -18.55, 6.496] (asked [196.93, -18.67, 6.43]), 134 outside-P samples moved, peak +0.100, inside-P moved 0
+   R3 scope e0: N10 samples excluded (removed volume & inside P) 0; removed-volume samples OUTSIDE P 0
+GREROUTE w4B-P2 e0 box [320.73, -14.91, 34.43]..[332.13, -8.27, 43.83] bed z 0.20-3.92: cand 5656 / N10 5692 outside-P | R1 out +0.0068 vs N10 +0.0069 + 0.02, R1-loc over 0 (worst d +0.0068 vs limit +0.0800) -> ok | R2 in -0.0747 vs N10 -0.0743 - 0.02 -> ok | R3 off-path > 0.21: 0, N10 runs > 0.30 missing: 0 (longest 0.000) -> ok => PASS
+   R3 scope e1: N10 samples excluded (removed volume & inside P) 0; removed-volume samples OUTSIDE P 0
+GREROUTE w4B-P2 e1 box [320.76, 8.51, 34.39]..[327.16, 15.03, 40.79] bed z 0.20-4.04: cand 2306 / N10 2333 outside-P | R1 out +0.0071 vs N10 +0.0068 + 0.02, R1-loc over 0 (worst d +0.0071 vs limit +0.0800) -> ok | R2 in -0.0696 vs N10 -0.0693 - 0.02 -> ok | R3 off-path > 0.21: 0, N10 runs > 0.30 missing: 0 (longest 0.000) -> ok => PASS
+   R3 scope e2: N10 samples excluded (removed volume & inside P) 0; removed-volume samples OUTSIDE P 0
+GREROUTE w4B-P2 e2 box [310.76, 9.23, 34.19]..[322.76, 15.87, 44.39] bed z 0.20-4.88: cand 13603 / N10 13627 outside-P | R1 out +0.0561 vs N10 +0.0558 + 0.02, R1-loc over 0 (worst d +0.0561 vs limit +0.0800) -> ok | R2 in -0.0818 vs N10 -0.0811 - 0.02 -> ok | R3 off-path > 0.21: 0, N10 runs > 0.30 missing: 0 (longest 0.000) -> ok => PASS
+   R3 scope e3: N10 samples excluded (removed volume & inside P) 0; removed-volume samples OUTSIDE P 0
+GREROUTE w4B-P2 e3 box [192.73, -22.95, 2.43]..[201.33, -15.47, 9.63] bed z 4.64-11.96: cand 6215 / N10 6215 outside-P | R1 out +0.1261 vs N10 +0.1255 + 0.02, R1-loc over 76 (worst d +0.1131 vs limit +0.0800) -> FAIL | R2 in -0.1056 vs N10 -0.1051 - 0.02 -> ok | R3 off-path > 0.21: 0, N10 runs > 0.30 missing: 0 (longest 0.000) -> ok => FAIL
+   R1 note e3: only the absolute 0.08 clause fails; N10 itself reaches +0.1255 here
+   R3 scope e4: N10 samples excluded (removed volume & inside P) 0; removed-volume samples OUTSIDE P 0
+GREROUTE w4B-P2 e4 box [338.16, 44.99, 38.99]..[350.16, 51.75, 47.39] bed z 34.16-40.76: cand 12205 / N10 12206 outside-P | R1 out +0.0257 vs N10 +0.0257 + 0.02, R1-loc over 0 (worst d +0.0257 vs limit +0.0800) -> ok | R2 in -0.0211 vs N10 -0.0195 - 0.02 -> ok | R3 off-path > 0.21: 0, N10 runs > 0.30 missing: 0 (longest 0.000) -> ok => PASS
+   R3 scope e5: N10 samples excluded (removed volume & inside P) 0; removed-volume samples OUTSIDE P 0
+GREROUTE w4B-P2 e5 box [338.73, -51.75, 39.03]..[350.13, -45.11, 47.23] bed z 34.28-40.76: cand 11269 / N10 11310 outside-P | R1 out +0.0277 vs N10 +0.0277 + 0.02, R1-loc over 0 (worst d +0.0277 vs limit +0.0800) -> ok | R2 in -0.0188 vs N10 -0.0158 - 0.02 -> ok | R3 off-path > 0.21: 0, N10 runs > 0.30 missing: 0 (longest 0.000) -> ok => PASS
+   R3 scope e6: N10 samples excluded (removed volume & inside P) 0; removed-volume samples OUTSIDE P 0
+GREROUTE w4B-P2 e6 box [232.53, -81.63, -12.37]..[240.13, -75.23, -5.97] bed z 64.40-70.64: cand 6495 / N10 6495 outside-P | R1 out +0.0692 vs N10 +0.0683 + 0.02, R1-loc over 0 (worst d +0.0692 vs limit +0.0883) -> ok | R2 in -0.0998 vs N10 -0.0984 - 0.02 -> ok | R3 off-path > 0.21: 0, N10 runs > 0.30 missing: 0 (longest 0.000) -> ok => PASS
+   R3 scope e7: N10 samples excluded (removed volume & inside P) 0; removed-volume samples OUTSIDE P 0
+GREROUTE w4B-P2 e7 box [216.73, -119.67, 57.23]..[223.13, -113.27, 63.63] bed z 102.44-108.68: cand 4726 / N10 4726 outside-P | R1 out +0.0599 vs N10 +0.0596 + 0.02, R1-loc over 0 (worst d +0.0599 vs limit +0.0800) -> ok | R2 in -0.1580 vs N10 -0.1564 - 0.02 -> ok | R3 off-path > 0.21: 0, N10 runs > 0.30 missing: 0 (longest 0.000) -> ok => PASS
+GATE G-REROUTE w4B-P2 [K-R1LOC]: FAIL
+K-R1LOC judged on the planted event(s) [3]: FAIL OK (NEGATIVE CONTROL OK)

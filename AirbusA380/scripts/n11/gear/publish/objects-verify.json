@@ -1,0 +1,1633 @@
+{
+ "file": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/publish/gear/AirbusA380.blend",
+ "blender": "5.2.3 LTS",
+ "manifest": "objects-manifest.json",
+ "n_objects": 120,
+ "n_listed": 120,
+ "unlisted": [],
+ "missing": [],
+ "orphans": [],
+ "by_type": {
+  "MESH": 115,
+  "CAMERA": 5,
+  "LIGHT": 0
+ },
+ "kit_objects": {
+  "Stand": 58,
+  "Table": 57
+ },
+ "non_kit": [
+  "View 1 stand side (626d075 camera)",
+  "View 2 main gear (626d075 liftoff zoom)",
+  "View 2b main gear port side ortho",
+  "View 3 stand 3-4 low front-left",
+  "View 4 table side pitch 0"
+ ],
+ "kit_tris": {
+  "Stand": 3663872,
+  "Table": 3577143
+ },
+ "stl_facets": {
+  "Stand": 3672626,
+  "Table": 3585564
+ },
+ "stl_dropped_by_importer": {
+  "Stand": 8754,
+  "Table": 8421
+ },
+ "source_files_rehashed": 75,
+ "problems": [],
+ "verdict": "PASS",
+ "objects": [
+  {
+   "name": "Aft-spar-3 [Stand]",
+   "type": "MESH",
+   "scene": [
+    "Stand"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/Aft-spar-3.stl",
+   "source_sha256": "51de8e5898e8d0e1cbfa0c0a9e3c4a74a9623f951e64835537e952c0dd3b8a06",
+   "tris": 16,
+   "material": [
+    "AMS3 alloy #A9ADB2"
+   ]
+  },
+  {
+   "name": "Aft-spar-3 [Table]",
+   "type": "MESH",
+   "scene": [
+    "Table"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/Aft-spar-3.stl",
+   "source_sha256": "51de8e5898e8d0e1cbfa0c0a9e3c4a74a9623f951e64835537e952c0dd3b8a06",
+   "tris": 16,
+   "material": [
+    "AMS3 alloy #A9ADB2"
+   ]
+  },
+  {
+   "name": "BL-bogie-A-alloy [Stand]",
+   "type": "MESH",
+   "scene": [
+    "Stand"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/BL-bogie-A__hang__alloy.stl",
+   "source_sha256": "83607f1b0ed4f1c44610dcc505d396926809d6741caf8ee39f57bbc298d047d7",
+   "tris": 23022,
+   "material": [
+    "AMS3 alloy #A9ADB2"
+   ]
+  },
+  {
+   "name": "BL-bogie-A-alloy [Table]",
+   "type": "MESH",
+   "scene": [
+    "Table"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/BL-bogie-A__table__alloy.stl",
+   "source_sha256": "e0a3308bf5afa450f9d948b37253d8e26618f54c0398c0688487bc0a6a2b3c32",
+   "tris": 23022,
+   "material": [
+    "AMS3 alloy #A9ADB2"
+   ]
+  },
+  {
+   "name": "BL-bogie-A-charcoal [Stand]",
+   "type": "MESH",
+   "scene": [
+    "Stand"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/BL-bogie-A__hang__charcoal.stl",
+   "source_sha256": "2637981057a563219d0e08f64b50b287b4ae0d3955d2a94e754f26f5824ae15d",
+   "tris": 27648,
+   "material": [
+    "AMS2 charcoal #383C42"
+   ]
+  },
+  {
+   "name": "BL-bogie-A-charcoal [Table]",
+   "type": "MESH",
+   "scene": [
+    "Table"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/BL-bogie-A__table__charcoal.stl",
+   "source_sha256": "995fc2d8ae18ea469b86590df1a6fb668c096f46a2992f4ff8c20fd7581fcd93",
+   "tris": 27648,
+   "material": [
+    "AMS2 charcoal #383C42"
+   ]
+  },
+  {
+   "name": "BL-bogie-B-alloy [Stand]",
+   "type": "MESH",
+   "scene": [
+    "Stand"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/BL-bogie-B__hang__alloy.stl",
+   "source_sha256": "c1860776df43c7b98c11499f5eca8350a84f4fc264d7fcfc1980fa9d9e64fec4",
+   "tris": 22622,
+   "material": [
+    "AMS3 alloy #A9ADB2"
+   ]
+  },
+  {
+   "name": "BL-bogie-B-alloy [Table]",
+   "type": "MESH",
+   "scene": [
+    "Table"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/BL-bogie-B__table__alloy.stl",
+   "source_sha256": "fcec09760c8be83c953221b2a3808d9618026d4e1696c9fa55fee415a39f02c9",
+   "tris": 22622,
+   "material": [
+    "AMS3 alloy #A9ADB2"
+   ]
+  },
+  {
+   "name": "BL-bogie-B-charcoal [Stand]",
+   "type": "MESH",
+   "scene": [
+    "Stand"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/BL-bogie-B__hang__charcoal.stl",
+   "source_sha256": "a6b3b91aa70e03f8a0bd7a8115328be31596cf462c9484c9054031297992027e",
+   "tris": 27648,
+   "material": [
+    "AMS2 charcoal #383C42"
+   ]
+  },
+  {
+   "name": "BL-bogie-B-charcoal [Table]",
+   "type": "MESH",
+   "scene": [
+    "Table"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/BL-bogie-B__table__charcoal.stl",
+   "source_sha256": "558fd723cb78d53d881189a98df6fb503be5dc431cf686675e14bd13586244b3",
+   "tris": 27648,
+   "material": [
+    "AMS2 charcoal #383C42"
+   ]
+  },
+  {
+   "name": "BL-leg-lower-alloy [Stand]",
+   "type": "MESH",
+   "scene": [
+    "Stand"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/BL-leg-lower__fixed__alloy.stl",
+   "source_sha256": "12c917f5d381eab401dfa0c3caeb00b7b47ff5f49e7ed35ea8e872312a59bc83",
+   "tris": 2904,
+   "material": [
+    "AMS3 alloy #A9ADB2"
+   ]
+  },
+  {
+   "name": "BL-leg-lower-alloy [Table]",
+   "type": "MESH",
+   "scene": [
+    "Table"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/BL-leg-lower__fixed__alloy.stl",
+   "source_sha256": "12c917f5d381eab401dfa0c3caeb00b7b47ff5f49e7ed35ea8e872312a59bc83",
+   "tris": 2904,
+   "material": [
+    "AMS3 alloy #A9ADB2"
+   ]
+  },
+  {
+   "name": "BL-leg-upper-white [Stand]",
+   "type": "MESH",
+   "scene": [
+    "Stand"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/BL-leg-upper__fixed__white.stl",
+   "source_sha256": "b9cdf6e553d723a1969a2c43c13ade5bbea0c5800ee09f552b90695e23be8675",
+   "tris": 6562,
+   "material": [
+    "AMS1 white #F3F1E9"
+   ]
+  },
+  {
+   "name": "BL-leg-upper-white [Table]",
+   "type": "MESH",
+   "scene": [
+    "Table"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/BL-leg-upper__fixed__white.stl",
+   "source_sha256": "b9cdf6e553d723a1969a2c43c13ade5bbea0c5800ee09f552b90695e23be8675",
+   "tris": 6562,
+   "material": [
+    "AMS1 white #F3F1E9"
+   ]
+  },
+  {
+   "name": "BR-bogie-A-alloy [Stand]",
+   "type": "MESH",
+   "scene": [
+    "Stand"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/BR-bogie-A__hang__alloy.stl",
+   "source_sha256": "e2e72268af959f0ec4ada458185b7bb5b4cacfb309109a5e17595b21a5a71500",
+   "tris": 23018,
+   "material": [
+    "AMS3 alloy #A9ADB2"
+   ]
+  },
+  {
+   "name": "BR-bogie-A-alloy [Table]",
+   "type": "MESH",
+   "scene": [
+    "Table"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/BR-bogie-A__table__alloy.stl",
+   "source_sha256": "324eec5702bb080dee3fba645c0f41dcf3d0cdee58229dd7c7f8d5cccc09d9d7",
+   "tris": 23018,
+   "material": [
+    "AMS3 alloy #A9ADB2"
+   ]
+  },
+  {
+   "name": "BR-bogie-A-charcoal [Stand]",
+   "type": "MESH",
+   "scene": [
+    "Stand"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/BR-bogie-A__hang__charcoal.stl",
+   "source_sha256": "e75f58f3dbce814fcec72114830eb01b7d74e803a0973acd1b36db8cc8624b73",
+   "tris": 27648,
+   "material": [
+    "AMS2 charcoal #383C42"
+   ]
+  },
+  {
+   "name": "BR-bogie-A-charcoal [Table]",
+   "type": "MESH",
+   "scene": [
+    "Table"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/BR-bogie-A__table__charcoal.stl",
+   "source_sha256": "130af22f05ee6a876c3455d72d0ef3e3fd01c19fc3bce2c1006c8a35818986cd",
+   "tris": 27648,
+   "material": [
+    "AMS2 charcoal #383C42"
+   ]
+  },
+  {
+   "name": "BR-bogie-B-alloy [Stand]",
+   "type": "MESH",
+   "scene": [
+    "Stand"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/BR-bogie-B__hang__alloy.stl",
+   "source_sha256": "7680928b014f45aafc30e2d92727414ac50ad8a276b5a41d1d9979e2cb9c7f7d",
+   "tris": 22626,
+   "material": [
+    "AMS3 alloy #A9ADB2"
+   ]
+  },
+  {
+   "name": "BR-bogie-B-alloy [Table]",
+   "type": "MESH",
+   "scene": [
+    "Table"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/BR-bogie-B__table__alloy.stl",
+   "source_sha256": "1888b414f62580e4bf3421dc513f80847214be05199ab1d2db9c91578f9712ed",
+   "tris": 22626,
+   "material": [
+    "AMS3 alloy #A9ADB2"
+   ]
+  },
+  {
+   "name": "BR-bogie-B-charcoal [Stand]",
+   "type": "MESH",
+   "scene": [
+    "Stand"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/BR-bogie-B__hang__charcoal.stl",
+   "source_sha256": "5cf61bed3ba8a7805c8b06f87443d06efca359bab7f7a8db5cbc11ce0ce8a83a",
+   "tris": 27648,
+   "material": [
+    "AMS2 charcoal #383C42"
+   ]
+  },
+  {
+   "name": "BR-bogie-B-charcoal [Table]",
+   "type": "MESH",
+   "scene": [
+    "Table"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/BR-bogie-B__table__charcoal.stl",
+   "source_sha256": "726cb583f697de8bc85ec4047173136525d0a3e5baf1afecfd6ddf4c1807e93b",
+   "tris": 27648,
+   "material": [
+    "AMS2 charcoal #383C42"
+   ]
+  },
+  {
+   "name": "BR-leg-lower-alloy [Stand]",
+   "type": "MESH",
+   "scene": [
+    "Stand"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/BR-leg-lower__fixed__alloy.stl",
+   "source_sha256": "d085d0469db329f46f3c9fb7d2204108bb355a7939651cf8c819348e88e108d7",
+   "tris": 2904,
+   "material": [
+    "AMS3 alloy #A9ADB2"
+   ]
+  },
+  {
+   "name": "BR-leg-lower-alloy [Table]",
+   "type": "MESH",
+   "scene": [
+    "Table"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/BR-leg-lower__fixed__alloy.stl",
+   "source_sha256": "d085d0469db329f46f3c9fb7d2204108bb355a7939651cf8c819348e88e108d7",
+   "tris": 2904,
+   "material": [
+    "AMS3 alloy #A9ADB2"
+   ]
+  },
+  {
+   "name": "BR-leg-upper-white [Stand]",
+   "type": "MESH",
+   "scene": [
+    "Stand"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/BR-leg-upper__fixed__white.stl",
+   "source_sha256": "cc0c857bcb208e7f168e546b91aec3da661b991d154fc3e9fa133097d294f7da",
+   "tris": 6562,
+   "material": [
+    "AMS1 white #F3F1E9"
+   ]
+  },
+  {
+   "name": "BR-leg-upper-white [Table]",
+   "type": "MESH",
+   "scene": [
+    "Table"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/BR-leg-upper__fixed__white.stl",
+   "source_sha256": "cc0c857bcb208e7f168e546b91aec3da661b991d154fc3e9fa133097d294f7da",
+   "tris": 6562,
+   "material": [
+    "AMS1 white #F3F1E9"
+   ]
+  },
+  {
+   "name": "Forward-spar-3 [Stand]",
+   "type": "MESH",
+   "scene": [
+    "Stand"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/Forward-spar-3.stl",
+   "source_sha256": "cc97e6a5ec03c42c99eba97e0c1a78200d636147186e5936649080f72bc25661",
+   "tris": 16,
+   "material": [
+    "AMS3 alloy #A9ADB2"
+   ]
+  },
+  {
+   "name": "Forward-spar-3 [Table]",
+   "type": "MESH",
+   "scene": [
+    "Table"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/Forward-spar-3.stl",
+   "source_sha256": "cc97e6a5ec03c42c99eba97e0c1a78200d636147186e5936649080f72bc25661",
+   "tris": 16,
+   "material": [
+    "AMS3 alloy #A9ADB2"
+   ]
+  },
+  {
+   "name": "GP7270-InL-1 [Stand]",
+   "type": "MESH",
+   "scene": [
+    "Stand"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/GP7270-InL-1.stl",
+   "source_sha256": "63f863a25b8b203093884c856f1948f27e8f0b7334b61a58567900a9ac887005",
+   "tris": 7794,
+   "material": [
+    "AMS1 white #F3F1E9"
+   ]
+  },
+  {
+   "name": "GP7270-InL-1 [Table]",
+   "type": "MESH",
+   "scene": [
+    "Table"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/GP7270-InL-1.stl",
+   "source_sha256": "63f863a25b8b203093884c856f1948f27e8f0b7334b61a58567900a9ac887005",
+   "tris": 7794,
+   "material": [
+    "AMS1 white #F3F1E9"
+   ]
+  },
+  {
+   "name": "GP7270-InL-2 [Stand]",
+   "type": "MESH",
+   "scene": [
+    "Stand"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/GP7270-InL-2.stl",
+   "source_sha256": "46f56c2e8f57a0e980e3a0d9ceaa156e2a0258753eaa2493291eac2648fb116d",
+   "tris": 3854,
+   "material": [
+    "AMS2 charcoal #383C42"
+   ]
+  },
+  {
+   "name": "GP7270-InL-2 [Table]",
+   "type": "MESH",
+   "scene": [
+    "Table"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/GP7270-InL-2.stl",
+   "source_sha256": "46f56c2e8f57a0e980e3a0d9ceaa156e2a0258753eaa2493291eac2648fb116d",
+   "tris": 3854,
+   "material": [
+    "AMS2 charcoal #383C42"
+   ]
+  },
+  {
+   "name": "GP7270-InL-3 [Stand]",
+   "type": "MESH",
+   "scene": [
+    "Stand"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/GP7270-InL-3.stl",
+   "source_sha256": "bfe354466246e5970f0498f671263eee3cceddb31f4f5b55df694f510c867c33",
+   "tris": 5956,
+   "material": [
+    "AMS3 alloy #A9ADB2"
+   ]
+  },
+  {
+   "name": "GP7270-InL-3 [Table]",
+   "type": "MESH",
+   "scene": [
+    "Table"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/GP7270-InL-3.stl",
+   "source_sha256": "bfe354466246e5970f0498f671263eee3cceddb31f4f5b55df694f510c867c33",
+   "tris": 5956,
+   "material": [
+    "AMS3 alloy #A9ADB2"
+   ]
+  },
+  {
+   "name": "GP7270-InR-1 [Stand]",
+   "type": "MESH",
+   "scene": [
+    "Stand"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/GP7270-InR-1.stl",
+   "source_sha256": "9c382e236231c9ea30f42ba24e79f4a3444ef036b2449edc98fcd97b1ee608e6",
+   "tris": 7778,
+   "material": [
+    "AMS1 white #F3F1E9"
+   ]
+  },
+  {
+   "name": "GP7270-InR-1 [Table]",
+   "type": "MESH",
+   "scene": [
+    "Table"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/GP7270-InR-1.stl",
+   "source_sha256": "9c382e236231c9ea30f42ba24e79f4a3444ef036b2449edc98fcd97b1ee608e6",
+   "tris": 7778,
+   "material": [
+    "AMS1 white #F3F1E9"
+   ]
+  },
+  {
+   "name": "GP7270-InR-2 [Stand]",
+   "type": "MESH",
+   "scene": [
+    "Stand"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/GP7270-InR-2.stl",
+   "source_sha256": "7aae8f02da86c71991b6a4adab370795b1a193dfaecba1cd6dfaf98ebb09a70d",
+   "tris": 3850,
+   "material": [
+    "AMS2 charcoal #383C42"
+   ]
+  },
+  {
+   "name": "GP7270-InR-2 [Table]",
+   "type": "MESH",
+   "scene": [
+    "Table"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/GP7270-InR-2.stl",
+   "source_sha256": "7aae8f02da86c71991b6a4adab370795b1a193dfaecba1cd6dfaf98ebb09a70d",
+   "tris": 3850,
+   "material": [
+    "AMS2 charcoal #383C42"
+   ]
+  },
+  {
+   "name": "GP7270-InR-3 [Stand]",
+   "type": "MESH",
+   "scene": [
+    "Stand"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/GP7270-InR-3.stl",
+   "source_sha256": "4e708c3fcb4dfdb5ce1d8719ab4e3482b420e22e7dd7d15effcdd32926718979",
+   "tris": 5970,
+   "material": [
+    "AMS3 alloy #A9ADB2"
+   ]
+  },
+  {
+   "name": "GP7270-InR-3 [Table]",
+   "type": "MESH",
+   "scene": [
+    "Table"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/GP7270-InR-3.stl",
+   "source_sha256": "4e708c3fcb4dfdb5ce1d8719ab4e3482b420e22e7dd7d15effcdd32926718979",
+   "tris": 5970,
+   "material": [
+    "AMS3 alloy #A9ADB2"
+   ]
+  },
+  {
+   "name": "GP7270-OutL-1 [Stand]",
+   "type": "MESH",
+   "scene": [
+    "Stand"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/GP7270-OutL-1.stl",
+   "source_sha256": "9abd0d67a7394d6f87c7e0f9e47df90f874e703afb3c6f45eff2d005abdac0c7",
+   "tris": 7814,
+   "material": [
+    "AMS1 white #F3F1E9"
+   ]
+  },
+  {
+   "name": "GP7270-OutL-1 [Table]",
+   "type": "MESH",
+   "scene": [
+    "Table"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/GP7270-OutL-1.stl",
+   "source_sha256": "9abd0d67a7394d6f87c7e0f9e47df90f874e703afb3c6f45eff2d005abdac0c7",
+   "tris": 7814,
+   "material": [
+    "AMS1 white #F3F1E9"
+   ]
+  },
+  {
+   "name": "GP7270-OutL-2 [Stand]",
+   "type": "MESH",
+   "scene": [
+    "Stand"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/GP7270-OutL-2.stl",
+   "source_sha256": "1232a49987ca541096fc9de105cd4b83f05a0122226c25db5e1776ec7f22c192",
+   "tris": 3860,
+   "material": [
+    "AMS2 charcoal #383C42"
+   ]
+  },
+  {
+   "name": "GP7270-OutL-2 [Table]",
+   "type": "MESH",
+   "scene": [
+    "Table"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/GP7270-OutL-2.stl",
+   "source_sha256": "1232a49987ca541096fc9de105cd4b83f05a0122226c25db5e1776ec7f22c192",
+   "tris": 3860,
+   "material": [
+    "AMS2 charcoal #383C42"
+   ]
+  },
+  {
+   "name": "GP7270-OutL-3 [Stand]",
+   "type": "MESH",
+   "scene": [
+    "Stand"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/GP7270-OutL-3.stl",
+   "source_sha256": "a00f179bf4986ddd35a89dea180a95d8edd69da15b2594cc85be6e3c6fedd311",
+   "tris": 45788,
+   "material": [
+    "AMS3 alloy #A9ADB2"
+   ]
+  },
+  {
+   "name": "GP7270-OutL-3 [Table]",
+   "type": "MESH",
+   "scene": [
+    "Table"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/GP7270-OutL-3.stl",
+   "source_sha256": "a00f179bf4986ddd35a89dea180a95d8edd69da15b2594cc85be6e3c6fedd311",
+   "tris": 45788,
+   "material": [
+    "AMS3 alloy #A9ADB2"
+   ]
+  },
+  {
+   "name": "GP7270-OutR-1 [Stand]",
+   "type": "MESH",
+   "scene": [
+    "Stand"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/GP7270-OutR-1.stl",
+   "source_sha256": "c3cf232878f3c5f6c41e8b45cf97acec1c162563fe9bb08f61017e1f5648eb1d",
+   "tris": 7782,
+   "material": [
+    "AMS1 white #F3F1E9"
+   ]
+  },
+  {
+   "name": "GP7270-OutR-1 [Table]",
+   "type": "MESH",
+   "scene": [
+    "Table"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/GP7270-OutR-1.stl",
+   "source_sha256": "c3cf232878f3c5f6c41e8b45cf97acec1c162563fe9bb08f61017e1f5648eb1d",
+   "tris": 7782,
+   "material": [
+    "AMS1 white #F3F1E9"
+   ]
+  },
+  {
+   "name": "GP7270-OutR-2 [Stand]",
+   "type": "MESH",
+   "scene": [
+    "Stand"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/GP7270-OutR-2.stl",
+   "source_sha256": "2c9a80ebdbcfbddff909b98b5415f92e659acf0bb32112be5ab8e4b9c296033e",
+   "tris": 3854,
+   "material": [
+    "AMS2 charcoal #383C42"
+   ]
+  },
+  {
+   "name": "GP7270-OutR-2 [Table]",
+   "type": "MESH",
+   "scene": [
+    "Table"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/GP7270-OutR-2.stl",
+   "source_sha256": "2c9a80ebdbcfbddff909b98b5415f92e659acf0bb32112be5ab8e4b9c296033e",
+   "tris": 3854,
+   "material": [
+    "AMS2 charcoal #383C42"
+   ]
+  },
+  {
+   "name": "GP7270-OutR-3 [Stand]",
+   "type": "MESH",
+   "scene": [
+    "Stand"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/GP7270-OutR-3.stl",
+   "source_sha256": "6058e6b5a57998c15b510b33940acb9e615e8be497d43dcbd34534a8a4bb634d",
+   "tris": 46760,
+   "material": [
+    "AMS3 alloy #A9ADB2"
+   ]
+  },
+  {
+   "name": "GP7270-OutR-3 [Table]",
+   "type": "MESH",
+   "scene": [
+    "Table"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/GP7270-OutR-3.stl",
+   "source_sha256": "6058e6b5a57998c15b510b33940acb9e615e8be497d43dcbd34534a8a4bb634d",
+   "tris": 46760,
+   "material": [
+    "AMS3 alloy #A9ADB2"
+   ]
+  },
+  {
+   "name": "N-doors [Stand]",
+   "type": "MESH",
+   "scene": [
+    "Stand"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/N-doors.stl",
+   "source_sha256": "ae01d50938746629b8c10acb656aafb0b3292c1126c6af9670a2f1afc0726aa4",
+   "tris": 11137,
+   "material": [
+    "AMS1 white #F3F1E9"
+   ]
+  },
+  {
+   "name": "N-doors [Table]",
+   "type": "MESH",
+   "scene": [
+    "Table"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/N-doors.stl",
+   "source_sha256": "ae01d50938746629b8c10acb656aafb0b3292c1126c6af9670a2f1afc0726aa4",
+   "tris": 11137,
+   "material": [
+    "AMS1 white #F3F1E9"
+   ]
+  },
+  {
+   "name": "N-leg-alloy [Stand]",
+   "type": "MESH",
+   "scene": [
+    "Stand"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/N-leg__fixed__alloy.stl",
+   "source_sha256": "02fd3fdb8d3662755d36b72b15555eed9acd777ca2740ceb11cd38b795607744",
+   "tris": 804,
+   "material": [
+    "AMS3 alloy #A9ADB2"
+   ]
+  },
+  {
+   "name": "N-leg-alloy [Table]",
+   "type": "MESH",
+   "scene": [
+    "Table"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/N-leg__fixed__alloy.stl",
+   "source_sha256": "02fd3fdb8d3662755d36b72b15555eed9acd777ca2740ceb11cd38b795607744",
+   "tris": 804,
+   "material": [
+    "AMS3 alloy #A9ADB2"
+   ]
+  },
+  {
+   "name": "N-leg-white [Stand]",
+   "type": "MESH",
+   "scene": [
+    "Stand"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/N-leg__fixed__white.stl",
+   "source_sha256": "e1f9eccdcc76820858ccf6ae0e3324a1affc5fbe758c90770efa2af28bf25d34",
+   "tris": 2884,
+   "material": [
+    "AMS1 white #F3F1E9"
+   ]
+  },
+  {
+   "name": "N-leg-white [Table]",
+   "type": "MESH",
+   "scene": [
+    "Table"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/N-leg__fixed__white.stl",
+   "source_sha256": "e1f9eccdcc76820858ccf6ae0e3324a1affc5fbe758c90770efa2af28bf25d34",
+   "tris": 2884,
+   "material": [
+    "AMS1 white #F3F1E9"
+   ]
+  },
+  {
+   "name": "N-wheel-L-alloy [Stand]",
+   "type": "MESH",
+   "scene": [
+    "Stand"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/N-wheel-L__fixed__alloy.stl",
+   "source_sha256": "550e71c1e5b6598bfe8362759dfe4f524788aeb3959ee9a1fa356cc7b07f2c49",
+   "tris": 1842,
+   "material": [
+    "AMS3 alloy #A9ADB2"
+   ]
+  },
+  {
+   "name": "N-wheel-L-alloy [Table]",
+   "type": "MESH",
+   "scene": [
+    "Table"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/N-wheel-L__fixed__alloy.stl",
+   "source_sha256": "550e71c1e5b6598bfe8362759dfe4f524788aeb3959ee9a1fa356cc7b07f2c49",
+   "tris": 1842,
+   "material": [
+    "AMS3 alloy #A9ADB2"
+   ]
+  },
+  {
+   "name": "N-wheel-L-charcoal [Stand]",
+   "type": "MESH",
+   "scene": [
+    "Stand"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/N-wheel-L__fixed__charcoal.stl",
+   "source_sha256": "adac6415378fd6902a0ab45c7be3dc0cb1472f43103b16b39063b70f8b207c0d",
+   "tris": 9524,
+   "material": [
+    "AMS2 charcoal #383C42"
+   ]
+  },
+  {
+   "name": "N-wheel-L-charcoal [Table]",
+   "type": "MESH",
+   "scene": [
+    "Table"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/N-wheel-L__fixed__charcoal.stl",
+   "source_sha256": "adac6415378fd6902a0ab45c7be3dc0cb1472f43103b16b39063b70f8b207c0d",
+   "tris": 9524,
+   "material": [
+    "AMS2 charcoal #383C42"
+   ]
+  },
+  {
+   "name": "N-wheel-R-alloy [Stand]",
+   "type": "MESH",
+   "scene": [
+    "Stand"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/N-wheel-R__fixed__alloy.stl",
+   "source_sha256": "11c5b6e31dab357c47ac68a9833817c978005f5f7132207e4df1f03558eea7cf",
+   "tris": 1842,
+   "material": [
+    "AMS3 alloy #A9ADB2"
+   ]
+  },
+  {
+   "name": "N-wheel-R-alloy [Table]",
+   "type": "MESH",
+   "scene": [
+    "Table"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/N-wheel-R__fixed__alloy.stl",
+   "source_sha256": "11c5b6e31dab357c47ac68a9833817c978005f5f7132207e4df1f03558eea7cf",
+   "tris": 1842,
+   "material": [
+    "AMS3 alloy #A9ADB2"
+   ]
+  },
+  {
+   "name": "N-wheel-R-charcoal [Stand]",
+   "type": "MESH",
+   "scene": [
+    "Stand"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/N-wheel-R__fixed__charcoal.stl",
+   "source_sha256": "0009b9bea2cb8c33bf3e381a23513bf7dcce1ed76ea127b18b4dc7b303880ace",
+   "tris": 9524,
+   "material": [
+    "AMS2 charcoal #383C42"
+   ]
+  },
+  {
+   "name": "N-wheel-R-charcoal [Table]",
+   "type": "MESH",
+   "scene": [
+    "Table"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/N-wheel-R__fixed__charcoal.stl",
+   "source_sha256": "0009b9bea2cb8c33bf3e381a23513bf7dcce1ed76ea127b18b4dc7b303880ace",
+   "tris": 9524,
+   "material": [
+    "AMS2 charcoal #383C42"
+   ]
+  },
+  {
+   "name": "Stabilizer-L-3 [Stand]",
+   "type": "MESH",
+   "scene": [
+    "Stand"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/Stabilizer-L-3.stl",
+   "source_sha256": "30cb5ed19ddce1e50a21b4e11abd4013766138f7a73388b5dff1605f5bc6f6ec",
+   "tris": 5656,
+   "material": [
+    "AMS3 alloy #A9ADB2"
+   ]
+  },
+  {
+   "name": "Stabilizer-L-3 [Table]",
+   "type": "MESH",
+   "scene": [
+    "Table"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/Stabilizer-L-3.stl",
+   "source_sha256": "30cb5ed19ddce1e50a21b4e11abd4013766138f7a73388b5dff1605f5bc6f6ec",
+   "tris": 5656,
+   "material": [
+    "AMS3 alloy #A9ADB2"
+   ]
+  },
+  {
+   "name": "Stabilizer-R-3 [Stand]",
+   "type": "MESH",
+   "scene": [
+    "Stand"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/Stabilizer-R-3.stl",
+   "source_sha256": "8128bb0f20c656c0ab39f962c400210b39a627af7f1afca693a1a10c8d01c901",
+   "tris": 5648,
+   "material": [
+    "AMS3 alloy #A9ADB2"
+   ]
+  },
+  {
+   "name": "Stabilizer-R-3 [Table]",
+   "type": "MESH",
+   "scene": [
+    "Table"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/Stabilizer-R-3.stl",
+   "source_sha256": "8128bb0f20c656c0ab39f962c400210b39a627af7f1afca693a1a10c8d01c901",
+   "tris": 5648,
+   "material": [
+    "AMS3 alloy #A9ADB2"
+   ]
+  },
+  {
+   "name": "Tail-spar-3 [Stand]",
+   "type": "MESH",
+   "scene": [
+    "Stand"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/Tail-spar-3.stl",
+   "source_sha256": "b1edde415ad060634b8a9a0254d5954bb73bbab5276870b0580ba0eb7daf7d25",
+   "tris": 16,
+   "material": [
+    "AMS3 alloy #A9ADB2"
+   ]
+  },
+  {
+   "name": "Tail-spar-3 [Table]",
+   "type": "MESH",
+   "scene": [
+    "Table"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/Tail-spar-3.stl",
+   "source_sha256": "b1edde415ad060634b8a9a0254d5954bb73bbab5276870b0580ba0eb7daf7d25",
+   "tris": 16,
+   "material": [
+    "AMS3 alloy #A9ADB2"
+   ]
+  },
+  {
+   "name": "View 1 stand side (626d075 camera)",
+   "type": "CAMERA",
+   "scene": [
+    "Stand"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n10/gear/owner/b14/cams.json",
+   "source_sha256": "81122eed7004ff11d9e683447ef095fc2ed53e7192f845a64f304ef05bfbc905",
+   "tris": 0,
+   "material": []
+  },
+  {
+   "name": "View 2 main gear (626d075 liftoff zoom)",
+   "type": "CAMERA",
+   "scene": [
+    "Stand"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n10/gear/owner/b14/cams.json",
+   "source_sha256": "81122eed7004ff11d9e683447ef095fc2ed53e7192f845a64f304ef05bfbc905",
+   "tris": 0,
+   "material": []
+  },
+  {
+   "name": "View 2b main gear port side ortho",
+   "type": "CAMERA",
+   "scene": [
+    "Stand"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n10/gear/owner/b14/cams.json",
+   "source_sha256": "81122eed7004ff11d9e683447ef095fc2ed53e7192f845a64f304ef05bfbc905",
+   "tris": 0,
+   "material": []
+  },
+  {
+   "name": "View 3 stand 3-4 low front-left",
+   "type": "CAMERA",
+   "scene": [
+    "Stand"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n10/gear/owner/b14/cams.json",
+   "source_sha256": "81122eed7004ff11d9e683447ef095fc2ed53e7192f845a64f304ef05bfbc905",
+   "tris": 0,
+   "material": []
+  },
+  {
+   "name": "View 4 table side pitch 0",
+   "type": "CAMERA",
+   "scene": [
+    "Table"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n10/gear/owner/b14/cams.json",
+   "source_sha256": "81122eed7004ff11d9e683447ef095fc2ed53e7192f845a64f304ef05bfbc905",
+   "tris": 0,
+   "material": []
+  },
+  {
+   "name": "WL-bogie-A-alloy [Stand]",
+   "type": "MESH",
+   "scene": [
+    "Stand"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/WL-bogie-A__hang__alloy.stl",
+   "source_sha256": "e835c6846c47c80c4304cf67d1ed4ed5fb869f6bf5187dccccd320bc88625197",
+   "tris": 20764,
+   "material": [
+    "AMS3 alloy #A9ADB2"
+   ]
+  },
+  {
+   "name": "WL-bogie-A-alloy [Table]",
+   "type": "MESH",
+   "scene": [
+    "Table"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/WL-bogie-A__table__alloy.stl",
+   "source_sha256": "a86efc570d76dd5e3a0a909da9f7496e2f9b2752e66ffdc324ddbaa0a5999251",
+   "tris": 20764,
+   "material": [
+    "AMS3 alloy #A9ADB2"
+   ]
+  },
+  {
+   "name": "WL-bogie-A-charcoal [Stand]",
+   "type": "MESH",
+   "scene": [
+    "Stand"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/WL-bogie-A__hang__charcoal.stl",
+   "source_sha256": "d1723a39fcad4facc69fadd27ae4c8d3552deb8bbc86ebe15481e9ce2771bf20",
+   "tris": 18432,
+   "material": [
+    "AMS2 charcoal #383C42"
+   ]
+  },
+  {
+   "name": "WL-bogie-A-charcoal [Table]",
+   "type": "MESH",
+   "scene": [
+    "Table"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/WL-bogie-A__table__charcoal.stl",
+   "source_sha256": "a0b136a06c3e85c0bf121614f9c8823517345c431185f02a0970fc4fe571288c",
+   "tris": 18432,
+   "material": [
+    "AMS2 charcoal #383C42"
+   ]
+  },
+  {
+   "name": "WL-bogie-B-alloy [Stand]",
+   "type": "MESH",
+   "scene": [
+    "Stand"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/WL-bogie-B__hang__alloy.stl",
+   "source_sha256": "0c773b862453fb4ba8b6c5bc7ac7604c5ceaf2a782e905ee98782c6cf829217f",
+   "tris": 20388,
+   "material": [
+    "AMS3 alloy #A9ADB2"
+   ]
+  },
+  {
+   "name": "WL-bogie-B-alloy [Table]",
+   "type": "MESH",
+   "scene": [
+    "Table"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/WL-bogie-B__table__alloy.stl",
+   "source_sha256": "2bf3a3b7fa71013a2f9d4746c27921079f05fccad8e49a78b25508e084474738",
+   "tris": 20388,
+   "material": [
+    "AMS3 alloy #A9ADB2"
+   ]
+  },
+  {
+   "name": "WL-bogie-B-charcoal [Stand]",
+   "type": "MESH",
+   "scene": [
+    "Stand"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/WL-bogie-B__hang__charcoal.stl",
+   "source_sha256": "e8aed049d95a3990948409dcb4b225204aec936b0eea04784d769c81d9da2bf1",
+   "tris": 18432,
+   "material": [
+    "AMS2 charcoal #383C42"
+   ]
+  },
+  {
+   "name": "WL-bogie-B-charcoal [Table]",
+   "type": "MESH",
+   "scene": [
+    "Table"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/WL-bogie-B__table__charcoal.stl",
+   "source_sha256": "80f28cfcc6cd23f5fa39c64eb386c1d055be5b3e6f9862811e814ce7efcb09d5",
+   "tris": 18432,
+   "material": [
+    "AMS2 charcoal #383C42"
+   ]
+  },
+  {
+   "name": "WL-leg-lower-alloy [Stand]",
+   "type": "MESH",
+   "scene": [
+    "Stand"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/WL-leg-lower__fixed__alloy.stl",
+   "source_sha256": "ee04b3e8835288c2023b11b8e578b21ec0244d39262dc14191920bc44db16bc8",
+   "tris": 2596,
+   "material": [
+    "AMS3 alloy #A9ADB2"
+   ]
+  },
+  {
+   "name": "WL-leg-lower-alloy [Table]",
+   "type": "MESH",
+   "scene": [
+    "Table"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/WL-leg-lower__fixed__alloy.stl",
+   "source_sha256": "ee04b3e8835288c2023b11b8e578b21ec0244d39262dc14191920bc44db16bc8",
+   "tris": 2596,
+   "material": [
+    "AMS3 alloy #A9ADB2"
+   ]
+  },
+  {
+   "name": "WL-leg-upper-white [Stand]",
+   "type": "MESH",
+   "scene": [
+    "Stand"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/WL-leg-upper__fixed__white.stl",
+   "source_sha256": "4bc39c8a164a02b931bcd3cfce642eda55455775526fa2466da3e4178d43b299",
+   "tris": 8558,
+   "material": [
+    "AMS1 white #F3F1E9"
+   ]
+  },
+  {
+   "name": "WL-leg-upper-white [Table]",
+   "type": "MESH",
+   "scene": [
+    "Table"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/WL-leg-upper__fixed__white.stl",
+   "source_sha256": "4bc39c8a164a02b931bcd3cfce642eda55455775526fa2466da3e4178d43b299",
+   "tris": 8558,
+   "material": [
+    "AMS1 white #F3F1E9"
+   ]
+  },
+  {
+   "name": "WR-bogie-A-alloy [Stand]",
+   "type": "MESH",
+   "scene": [
+    "Stand"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/WR-bogie-A__hang__alloy.stl",
+   "source_sha256": "49148d89897b62236b0a59d1a47c6e8079417f596305a34edeca72a0c3067283",
+   "tris": 20792,
+   "material": [
+    "AMS3 alloy #A9ADB2"
+   ]
+  },
+  {
+   "name": "WR-bogie-A-alloy [Table]",
+   "type": "MESH",
+   "scene": [
+    "Table"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/WR-bogie-A__table__alloy.stl",
+   "source_sha256": "efbf28283a144c3c91ff74e708ab3434d8603c9931653c3965fa96b28a1b60d4",
+   "tris": 20792,
+   "material": [
+    "AMS3 alloy #A9ADB2"
+   ]
+  },
+  {
+   "name": "WR-bogie-A-charcoal [Stand]",
+   "type": "MESH",
+   "scene": [
+    "Stand"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/WR-bogie-A__hang__charcoal.stl",
+   "source_sha256": "e4fe0a5e632fa73c5f2098b3e9ca2a76669e2af86e53b736b481fbf4427b2ba2",
+   "tris": 18432,
+   "material": [
+    "AMS2 charcoal #383C42"
+   ]
+  },
+  {
+   "name": "WR-bogie-A-charcoal [Table]",
+   "type": "MESH",
+   "scene": [
+    "Table"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/WR-bogie-A__table__charcoal.stl",
+   "source_sha256": "dc1a45559dbc607da3f8ab03b7b6b6d4c9fc31c27ae4f7ecd05eaf181014c08a",
+   "tris": 18432,
+   "material": [
+    "AMS2 charcoal #383C42"
+   ]
+  },
+  {
+   "name": "WR-bogie-B-alloy [Stand]",
+   "type": "MESH",
+   "scene": [
+    "Stand"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/WR-bogie-B__hang__alloy.stl",
+   "source_sha256": "d9ea0061e9cd4027713234fbbfee11f5b56437bb6a15d2fabdc9cffa825ee2ed",
+   "tris": 20360,
+   "material": [
+    "AMS3 alloy #A9ADB2"
+   ]
+  },
+  {
+   "name": "WR-bogie-B-alloy [Table]",
+   "type": "MESH",
+   "scene": [
+    "Table"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/WR-bogie-B__table__alloy.stl",
+   "source_sha256": "1a138225e0084c9e4a723888a5d9f200ac244d091ca7f7dcdcd4d1ace12d6e54",
+   "tris": 20360,
+   "material": [
+    "AMS3 alloy #A9ADB2"
+   ]
+  },
+  {
+   "name": "WR-bogie-B-charcoal [Stand]",
+   "type": "MESH",
+   "scene": [
+    "Stand"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/WR-bogie-B__hang__charcoal.stl",
+   "source_sha256": "1d8b14b4daa8ab7c0bb12f4ec03080cd0645085c662efab83911a003093a4c6e",
+   "tris": 18432,
+   "material": [
+    "AMS2 charcoal #383C42"
+   ]
+  },
+  {
+   "name": "WR-bogie-B-charcoal [Table]",
+   "type": "MESH",
+   "scene": [
+    "Table"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/WR-bogie-B__table__charcoal.stl",
+   "source_sha256": "469a298ad80954f26850967f43ed0400ecb1c01941018397844666bac8162aee",
+   "tris": 18432,
+   "material": [
+    "AMS2 charcoal #383C42"
+   ]
+  },
+  {
+   "name": "WR-leg-lower-alloy [Stand]",
+   "type": "MESH",
+   "scene": [
+    "Stand"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/WR-leg-lower__fixed__alloy.stl",
+   "source_sha256": "4e2de563570a9e4cd7464b42cb79fda32d9b07ff8e50ffb42198a418e4a63445",
+   "tris": 2596,
+   "material": [
+    "AMS3 alloy #A9ADB2"
+   ]
+  },
+  {
+   "name": "WR-leg-lower-alloy [Table]",
+   "type": "MESH",
+   "scene": [
+    "Table"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/WR-leg-lower__fixed__alloy.stl",
+   "source_sha256": "4e2de563570a9e4cd7464b42cb79fda32d9b07ff8e50ffb42198a418e4a63445",
+   "tris": 2596,
+   "material": [
+    "AMS3 alloy #A9ADB2"
+   ]
+  },
+  {
+   "name": "WR-leg-upper-white [Stand]",
+   "type": "MESH",
+   "scene": [
+    "Stand"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/WR-leg-upper__fixed__white.stl",
+   "source_sha256": "e3b51c476f4709501cbdd7c25eeabe485673cafbe629eb3c9c736986bf810148",
+   "tris": 8558,
+   "material": [
+    "AMS1 white #F3F1E9"
+   ]
+  },
+  {
+   "name": "WR-leg-upper-white [Table]",
+   "type": "MESH",
+   "scene": [
+    "Table"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/WR-leg-upper__fixed__white.stl",
+   "source_sha256": "e3b51c476f4709501cbdd7c25eeabe485673cafbe629eb3c9c736986bf810148",
+   "tris": 8558,
+   "material": [
+    "AMS1 white #F3F1E9"
+   ]
+  },
+  {
+   "name": "Wing-L [Stand]",
+   "type": "MESH",
+   "scene": [
+    "Stand"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/Wing-L.stl",
+   "source_sha256": "47591e9e23aef0daca4e018af6e06e619630fa4a7b52ba2d5707dc0d6f682549",
+   "tris": 100514,
+   "material": [
+    "AMS3 alloy #A9ADB2"
+   ]
+  },
+  {
+   "name": "Wing-L [Table]",
+   "type": "MESH",
+   "scene": [
+    "Table"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/Wing-L.stl",
+   "source_sha256": "47591e9e23aef0daca4e018af6e06e619630fa4a7b52ba2d5707dc0d6f682549",
+   "tris": 100514,
+   "material": [
+    "AMS3 alloy #A9ADB2"
+   ]
+  },
+  {
+   "name": "Wing-R [Stand]",
+   "type": "MESH",
+   "scene": [
+    "Stand"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/Wing-R.stl",
+   "source_sha256": "f345195e586863f311b4e850b544c420af6e886b519211460ee5ac7d673a19bb",
+   "tris": 100512,
+   "material": [
+    "AMS3 alloy #A9ADB2"
+   ]
+  },
+  {
+   "name": "Wing-R [Table]",
+   "type": "MESH",
+   "scene": [
+    "Table"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/Wing-R.stl",
+   "source_sha256": "f345195e586863f311b4e850b544c420af6e886b519211460ee5ac7d673a19bb",
+   "tris": 100512,
+   "material": [
+    "AMS3 alloy #A9ADB2"
+   ]
+  },
+  {
+   "name": "aft-alloy [Stand]",
+   "type": "MESH",
+   "scene": [
+    "Stand"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/aft-body-3.stl",
+   "source_sha256": "c24dce198889d8c490f90020aaa3a800020994e8fb171e63a535660aca2352cc",
+   "tris": 49454,
+   "material": [
+    "AMS3 alloy #A9ADB2"
+   ]
+  },
+  {
+   "name": "aft-alloy [Table]",
+   "type": "MESH",
+   "scene": [
+    "Table"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/aft-body-3.stl",
+   "source_sha256": "c24dce198889d8c490f90020aaa3a800020994e8fb171e63a535660aca2352cc",
+   "tris": 49454,
+   "material": [
+    "AMS3 alloy #A9ADB2"
+   ]
+  },
+  {
+   "name": "aft-charcoal [Stand]",
+   "type": "MESH",
+   "scene": [
+    "Stand"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/aft-body-2.stl",
+   "source_sha256": "cd5d1f89237e9859ea8fbf143fc78a34a8d186ded91b25eb53e73ad4132797e5",
+   "tris": 1042,
+   "material": [
+    "AMS2 charcoal #383C42"
+   ]
+  },
+  {
+   "name": "aft-charcoal [Table]",
+   "type": "MESH",
+   "scene": [
+    "Table"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/aft-body-2.stl",
+   "source_sha256": "cd5d1f89237e9859ea8fbf143fc78a34a8d186ded91b25eb53e73ad4132797e5",
+   "tris": 1042,
+   "material": [
+    "AMS2 charcoal #383C42"
+   ]
+  },
+  {
+   "name": "aft-red [Stand]",
+   "type": "MESH",
+   "scene": [
+    "Stand"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/aft-body-4.stl",
+   "source_sha256": "7fcf0569a489c15891170788fa53404c1c20b673a391a2832fc822533bff66b4",
+   "tris": 26540,
+   "material": [
+    "AMS4 red #CF263B"
+   ]
+  },
+  {
+   "name": "aft-red [Table]",
+   "type": "MESH",
+   "scene": [
+    "Table"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/aft-body-4.stl",
+   "source_sha256": "7fcf0569a489c15891170788fa53404c1c20b673a391a2832fc822533bff66b4",
+   "tris": 26540,
+   "material": [
+    "AMS4 red #CF263B"
+   ]
+  },
+  {
+   "name": "aft-white [Stand]",
+   "type": "MESH",
+   "scene": [
+    "Stand"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/aft-body-1.stl",
+   "source_sha256": "58fdec728baad510fe8ce2d424c11b80a3853fc9b7182eb9b58dacfa6f09a858",
+   "tris": 543798,
+   "material": [
+    "AMS1 white #F3F1E9"
+   ]
+  },
+  {
+   "name": "aft-white [Table]",
+   "type": "MESH",
+   "scene": [
+    "Table"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/aft-body-1.stl",
+   "source_sha256": "58fdec728baad510fe8ce2d424c11b80a3853fc9b7182eb9b58dacfa6f09a858",
+   "tris": 543798,
+   "material": [
+    "AMS1 white #F3F1E9"
+   ]
+  },
+  {
+   "name": "fore-alloy [Stand]",
+   "type": "MESH",
+   "scene": [
+    "Stand"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/fore-body-3.stl",
+   "source_sha256": "1f4d0ea0a8dcff0be6353d6112d275ff1a97184d7d74b231207e8843b077060e",
+   "tris": 70250,
+   "material": [
+    "AMS3 alloy #A9ADB2"
+   ]
+  },
+  {
+   "name": "fore-alloy [Table]",
+   "type": "MESH",
+   "scene": [
+    "Table"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/fore-body-3.stl",
+   "source_sha256": "1f4d0ea0a8dcff0be6353d6112d275ff1a97184d7d74b231207e8843b077060e",
+   "tris": 70250,
+   "material": [
+    "AMS3 alloy #A9ADB2"
+   ]
+  },
+  {
+   "name": "fore-charcoal [Stand]",
+   "type": "MESH",
+   "scene": [
+    "Stand"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/fore-body-2.stl",
+   "source_sha256": "6dcf9f857ed4208a50fb5e563f79eb3ebdda36ba19d2313205bb57dde7c78fb7",
+   "tris": 92466,
+   "material": [
+    "AMS2 charcoal #383C42"
+   ]
+  },
+  {
+   "name": "fore-charcoal [Table]",
+   "type": "MESH",
+   "scene": [
+    "Table"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/fore-body-2.stl",
+   "source_sha256": "6dcf9f857ed4208a50fb5e563f79eb3ebdda36ba19d2313205bb57dde7c78fb7",
+   "tris": 92466,
+   "material": [
+    "AMS2 charcoal #383C42"
+   ]
+  },
+  {
+   "name": "fore-white [Stand]",
+   "type": "MESH",
+   "scene": [
+    "Stand"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/fore-body-1.stl",
+   "source_sha256": "ed8d54598a2c7457a7ab08cea5d85ce714d3e52df1a729e32a0fa43d053fdd6d",
+   "tris": 1993446,
+   "material": [
+    "AMS1 white #F3F1E9"
+   ]
+  },
+  {
+   "name": "fore-white [Table]",
+   "type": "MESH",
+   "scene": [
+    "Table"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/fore-body-1.stl",
+   "source_sha256": "ed8d54598a2c7457a7ab08cea5d85ce714d3e52df1a729e32a0fa43d053fdd6d",
+   "tris": 1993446,
+   "material": [
+    "AMS1 white #F3F1E9"
+   ]
+  },
+  {
+   "name": "stand-b10-s3c [Stand]",
+   "type": "MESH",
+   "scene": [
+    "Stand"
+   ],
+   "source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/stand-body.stl",
+   "source_sha256": "beaef0ffcc70a943eaecc4036adb08a159e42b20157d8f43513c94e119447e42",
+   "tris": 86729,
+   "material": [
+    "AMS1 white #F3F1E9"
+   ]
+  }
+ ],
+ "controls": [
+  {
+   "control": "ghost mesh",
+   "problems": 1,
+   "caught": true,
+   "line": "unlisted object ghost (MESH)"
+  },
+  {
+   "control": "orphan mesh",
+   "problems": 1,
+   "caught": true,
+   "line": "orphans ['all_ids:orphan-ctl', 'meshes:orphan-ctl']"
+  },
+  {
+   "control": "tampered source_sha256",
+   "problems": 1,
+   "caught": true,
+   "line": "source props Aft-spar-3 [Stand] /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/Aft-spar-3.stl 000000000000000000000000"
+  },
+  {
+   "control": "swapped material",
+   "problems": 2,
+   "caught": true,
+   "line": "material Aft-spar-3 [Stand] ['AMS1 white #F3F1E9'] != AMS3 alloy #A9ADB2"
+  },
+  {
+   "control": "deleted tri",
+   "problems": 3,
+   "caught": true,
+   "line": "tri count Aft-spar-3 [Stand] 15 != manifest 16"
+  },
+  {
+   "control": "unlisted camera",
+   "problems": 1,
+   "caught": true,
+   "line": "unlisted object cam-ctl (CAMERA)"
+  }
+ ],
+ "controls_all_caught": true,
+ "clean_after_controls": true
+}

@@ -1,0 +1,2 @@
+[2026-12-24 13:38:41.951118] [0x00000002025a19c0] [error]   [GCodeProcessor.cpp:5973 process_T] Invalid T command (T65535).
+[2026-12-24 13:38:42.058186] [0x00000002025a19c0] [error]   [GCodeProcessor.cpp:5973 process_T] Invalid T command (T65535).

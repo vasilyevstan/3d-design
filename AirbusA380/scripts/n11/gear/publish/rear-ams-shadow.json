@@ -1,0 +1,88 @@
+{
+ "what": "T7 APU-exhaust bore in the rear-ams view with Workbench shadows on (views/rear-ams-shadow.png), N11 against N10",
+ "render": {
+  "file": "views/rear-ams-shadow.png",
+  "n10_file": "views/n11/_src/n10/rear-ams-shadow.png (not published)",
+  "camera": "rear (render-cams.json)",
+  "look": "AMS look of the view set (Workbench, MATERIAL, paint.sl, cavity BOTH, AgX, aa 16) + shadows ON",
+  "light_direction": [
+   0.8032,
+   0.5624,
+   0.1961
+  ],
+  "light_from_world": [
+   0.8032,
+   -0.1961,
+   0.5624
+  ],
+  "shadow_intensity": 0.75,
+  "shadow_shift": 0.10000000149011612,
+  "shadow_focus": 0.0,
+  "light_off_axis_deg": 36.6
+ },
+ "shadows_off_identity_max_diff": {
+  "N11": 0,
+  "N10": 0
+ },
+ "t7_bore_n11": {
+  "px": 50,
+  "core_px": 22,
+  "eq_diameter_mm": 2.1,
+  "lip_face_x": 353.1,
+  "floor_x": 349.1,
+  "depth_mm": 4.0,
+  "centre_px": [
+   800.0,
+   509.34
+  ],
+  "mm_per_px": 0.26364625,
+  "lip_ring_px": 52,
+  "face_px": 152
+ },
+ "n10_same_pixels": {
+  "first_hit_parts": {
+   "aft-white [Table]": 48,
+   "aft-alloy [Table]": 2
+  },
+  "first_hit_x_median": 350.25
+ },
+ "negative_control": {
+  "what": "bore finder on the N10 mesh (no T7 alloy-floored bore) must find none",
+  "result": "axis pixel hits aft-white [Table] at X 350.250 (2.81 mm below its alloy lip X 353.062): no alloy-floored bore",
+  "ok": true
+ },
+ "mean_luma": {
+  "N11 shadows on": {
+   "bore": 94.5,
+   "bore_core": 85.1,
+   "lip_ring": 152.6,
+   "face": 167.9,
+   "bore_over_ring": 0.619,
+   "bore_over_face": 0.563
+  },
+  "N11 shadows off": {
+   "bore": 158.2,
+   "bore_core": 158.1,
+   "lip_ring": 162.8,
+   "face": 192.3,
+   "bore_over_ring": 0.972,
+   "bore_over_face": 0.823
+  },
+  "N10 shadows on": {
+   "bore": 128.2,
+   "bore_core": 122.5,
+   "lip_ring": 158.2,
+   "face": 135.1,
+   "bore_over_ring": 0.81,
+   "bore_over_face": 0.949
+  },
+  "N10 shadows off": {
+   "bore": 184.0,
+   "bore_core": 188.0,
+   "lip_ring": 166.3,
+   "face": 169.7,
+   "bore_over_ring": 1.106,
+   "bore_over_face": 1.084
+  }
+ }
+}

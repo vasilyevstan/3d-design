@@ -1,0 +1,4 @@
+cd /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/b10
+/Users/stanvasilyev/.copilot/session-state/12735012-4491-402b-80f4-5fe130e0a430/files/stand-env/bin/python ../work/memguard.py --max-gb 6 -- /Users/stanvasilyev/.copilot/session-state/12735012-4491-402b-80f4-5fe130e0a430/files/stand-env/bin/python -u src/g2_gates_b10_sock.py s3c --gear /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n10/gear/g1/r9/e/prod > s3c-gates-sock.log 2>&1
+/Users/stanvasilyev/.copilot/session-state/12735012-4491-402b-80f4-5fe130e0a430/files/stand-env/bin/python ../work/memguard.py --max-gb 8 -- /Users/stanvasilyev/.copilot/session-state/12735012-4491-402b-80f4-5fe130e0a430/files/stand-env/bin/python -u src/g2_gates_b10_world.py s3c --out s3c/gates --gear /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n10/gear/g1/r9/e/prod > s3c-gates-world.log 2>&1
+echo DONE > s3c/gates.done

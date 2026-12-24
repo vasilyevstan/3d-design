@@ -1,0 +1,172 @@
+10:45 N11 setup: R/n11/air working copy from f139c, ncg (P1A), b10/P2, a1/P3, stand b10 s2c, kit-b15G chain; paths rewritten n10->n11 (n10 read-only)
+10:49 stand repro: g2_build_b10 s2c rebuilt in n11 (b9 inputs frozen to b10/b9s1) -> stand-print/body/world STL sha IDENTICAL to n10 s2c (bafbdc24, d51552cc, d97f31ce)
+10:55 N11 prep: P1A repro aft-body-1..4 sha IDENTICAL to ncg; engr_meas Z-frame bug fixed; B15-STAND landed
+10:57 s3a G0 STAND-REPRO PASS: defaults -> print/body/world bafbdc24/d51552cc/d97f31ce IDENTICAL; ctl --w-zdx 40.5 -> f58aac4d/72ea82f5/0bc25509 (changed, FAIL as required); swan json zk1 byte-identical. s3a build running
+10:58 s3a built (HM 58.08, vol 30100.2, 1 body) + sliced: plate1 21.39 g 1h22m18s sha be52b0e4; sock gates starting
+11:06 s3a: sock gates PASS (PEG-FIT/S-AXIS/S-YAW, controls FAIL); G1(c) PASS 1.108/1.059 (aircraft-mask neck reader); G11 G-STAND-MIN 1.123 PASS ctl 1.236 FAIL; world gates started
+11:11 s3a: MASS ctl 100% infill 36.83 g FAIL (as required); S3/N11-air-map.md written; board stand-626-n10-n11-side.png; G-LIFT running
+11:24 N11 ruling read; stand world gates S-STAND running; G-LIFT running; starting tail_detail.py T1-T7
+11:29 tail: tail_detail.py written (T1-T4,T7 P1A; T5/T6 P2), a0_build --tail hook; run1 built
+11:32 tail: run1 P1A+P2 built (T1-T7); addendum M5 received; time box 3h20
+11:38 tail: run2 (T1-T7+M5) built; slicing P1A/P2; G-BYTE literal 1e-6 FAIL at 2.9e-5 = float32 ULP on cutter-split faces (escalate), XOR +2.5e-6
+11:45 tail: G-BYTE nudge control FAIL as required; CAD gates (g_cad.py) running; slicing run2 P1A+P2 (restarted)
+11:49 tail: CAD gates PASS (G-CORE, G-POS, G-APU CAD, G-NOTCH CAD) with controls failing; P1A sliced
+11:52 tail: run2 P1A slice +26.8 min (cap +10) from 18 charcoal-floor colour changes + M5 roof support -> run3 = T7 fallback(2) alloy floor 4.0 bore + M5 print-ceiling ramp 50deg (deviation); G-BYTE ruling received
+11:59 G-BYTE v2 run2 PASS worst 1.473 ULP, XOR 2.49e-6; K1-K5 all FAIL (NEGATIVE CONTROL OK); run3: worst 1.473 ULP PASS 
+11:59 costs: P1A run3 34392s 148.64g 189 M620 (N10 34567/150.36/195) -> -2.9min -1.72g -6 PASS; P2 31717s 106.52g 0 (N10 31550/106.57/0) +2.8min PASS
+12:03 run3 SUP FAIL: new tree support to body Z 87 at X 315-358 (T2/T3 groove ceilings, T2 notch); N10 0 above Z44. run4 = run3 + Blocker-TAIL (X250-365,|Y|20,Z44.5-125 body) -> slicing
+12:04 G-ENGR-N11 P2 engr_meas running (n11, K1 N10 gcode, K-FILL); run4 aft slicing
+12:07 run4 (Blocker-TAIL): fin support 0, but SUP T7 box 351 vs N10 99 mm (tree under new shroud X350.8-352.6 to Z39.45). run5 = + Blocker-SHROUD (body X350.3-354,|Y|2,Z35-41.25); slicing. run4 P1A 34076s 148.11g 189
+12:09 run5 P1A 34009s 148.03g 189 M620 sha 7ddc6208: SUP PASS (fin 0, T7 96.3 vs 98.6, M5 0/0), control run3 FAIL; engr_meas P1A x3 running
+12:12 G-APU run5 FAIL: lip wall 0.367 at X 353.0 (0.1 from lip face; 0.463 at 352.75), floor 16 layers, bore clear; N10 control FAIL. Applying T7 fallback (1) bore 2.00 on top of (2) -> run6
+12:15 run6 (bore 2.00, fallback 1): G-APU lip 0.393 still at X 353.0 = bead end-cap 0.1 from lip face (0.46+ at X<=352.85). Station issue, not wall; see report. P2 engr re-run with T6 probes
+12:19 G-APU station fixed to X 351.0..X_LIP-0.25 (end cap excluded; 0.367 end-cap INFO): run5 (ruled bore 2.10) PASS lip 0.435; N10 FAIL, bore2.30 FAIL 0.369. Candidate P1A = run5
+12:26 G-NOTCH: T2 PASS (depth 1.23-1.35, h 0.48); T6 FAIL both stabs: deposited TE stops ~1 mm short of CAD TE (thin TE not printed), 0.50 notch invisible. Fallback (1) 0.50 wide -> run7 P2 slicing
+12:27 G-NOTCH run7 fb(1) 0.50 FAIL (L 0.075, R 0.008). Fallback (2) groove only -> run8
+12:36 G-APU v2 (N11-lead-gapu.md) on run5: WALL 0.435 (stations 351.00-352.85) PASS; END-CAP 0.367 >= 0.34 PASS. Controls: N10 FAIL OK; bore2.30 end-cap 0.332 FAIL OK (wall 0.369 FAIL OK); K-LIPEND literal (point shift 0.05 toward bore, 205 pts) -> end-cap 0.367 PASS = NEGATIVE CONTROL BROKEN: the lip at X_LIP-0.10 is one 0.435 outer-wall bead (Y 1.08-1.45 at z 41.191), so moving its points translates it without thinning; K-LIPEND-thin (outer edge in 0.05) end-cap 0.306 FAIL OK. run5 candidate pending lead word on K-LIPEND. G-ENGR P1A run5 PASS 8/8, K1 0/8 and kfill 0/8 FAIL OK. T6 notch fb(1) run7 FAIL -> fb(2) groove-only run8 P2 sliced; G-ENGR P2 run8 re-measure in progress
+12:36 G-ENGR-N11 P2 run8 (T6 groove-only) GATE 16/16 PASS (T6 via probes); K1 N10 G-code and kfill controls FAIL, NEGATIVE CONTROL OK (logs t1/engr/g_engr-p2r8-*.log)
+12:40 LEAD: K-LIPEND-thin binding (K-LIPEND withdrawn), END-CAP floor 0.34; run5 = candidate P1A (G-APU 0.435 / END-CAP 0.367 PASS; K-LIPEND-thin 0.306 FAIL OK)
+12:44 run8 P2 (T6 groove-only): G-BYTE v2 run5+run8 PASS (1.498 ULP, 13 literal same, XOR 2.49e-6; ref t1/base-a0 = N10 default-build repro); G-NOTCH T2 PASS (1.345/0.48), T6 DROPPED fb(2), N10 control FAIL OK; P-COST P1A -9.3 min/-2.33 g/-6, P2 +2.8 min/-0.05 g/0 PASS. Next M5 G-APU-OPEN
+12:47 G-APU-OPEN run5 PASS (port open30 0.757, stbd 0.791, inner bridged 0); controls N10 FAIL OK, K-ROOF (synthetic 0.42 roof at depth 0.10) FAIL OK; ruled vertical-wall control ctl-m5vert building/slicing
+12:59 G-CORE deposited: P1A run5 PASS (966 probes, min 0.600), P2 run8 PASS (2442 probes, min 0.597); K-DEEP (floors 0.10 deeper) FAIL both, NEGATIVE CONTROL OK
+12:59 G-APU-OPEN ruled control ctl-m5vert (vertical aft+upper walls) PASSES 0.964/0.970 open, 0 bridged -> NEGATIVE CONTROL BROKEN: a 0.5-deep side pocket's ceiling prints as a 0.5 overhang, no roof is lost. Depth clause controlled by N10, roof clause by synthetic K-ROOF. Escalate to lead.
+13:00 stand: G-LIFT v1 (PID 18662) ran 1h45 without output -> killed; v2 adds an exact distance prefilter (d(p+t d) >= d(p)-t); running -> b10/s3a/glift2.log
+13:02 G-VIS: renders started (swap_air.py over N10 blend; per-item P1A builds)
+13:02 LEAD: ctl-m5vert withdrawn (not a defect, P1A Z-up, 0.5 upper wall prints); G-APU-OPEN controls = N10 (depth) + K-ROOF (roof); run5 M5 PASS stands, no re-slice
+13:06 G-VIS: per-item P1A builds done
+13:08 G-VIS: T4 FAIL (best plan 1.783; fin tip out of frame at tail-ams/stand-side) -> T4 WITHDRAWN per ruling §2; M5 port 1.966 at tail-ams < 2.0 -> addendum fallback (1) port 3.0x1.6; building P1A run9 (T1,T2,T3,T7,M5)
+13:09 run9 P1A sliced
+13:10 G-VIS: M5 fb1 port 2.409 @tail-ams PASS, stbd 2.472 @tail-stbd PASS; run9 all 52.06; control N10vsN10 0.000 OK
+13:12 run9 P1A sliced sha dc026e3c: G-APU wall 0.435/endcap 0.367 PASS; G-APU-OPEN port/stbd 0.793 PASS (N10, K-ROOF FAIL OK); SUP PASS; G-ENGR/G-CORE/G-BYTE/cost running
+13:24 run9 P1A gate set: G-ENGR 6/6 PASS (K1, kfill FAIL OK); G-CORE dep 747 probes PASS (K-DEEP FAIL OK); K-LIPEND-thin 0.306 FAIL OK; G-BYTE v2 run9+run8 PASS 1.498 ULP; G-NOTCH PASS; CAD (G-POS T4 WITHDRAWN, G-APU CAD, G-CORE CAD) PASS; G-POS-M5 PASS, ctl X338 FAIL OK; P-COST -9.4 min -2.33 g -6 PASS. run9 = candidate P1A
+13:26 S3/N11-air-report.md written (P1A run9 dc026e3c, P2 run8 eaa91832, STAND s3a 9c0f9cce); b10/s3a/report.md written; tail board t1/vis/N11-tail-before-after.png; G-LIFT v2 still running
+13:32 G-STAND-SWAN per lead ruling: s3a PASS (a-d); controls FAIL own clause + overall: K-KINK (b) 10.46 deg/mm, K-LEAN (c) 48.63, K-HEAD (d1) 8.43..9.52, K-BULGE (d2) rise +0.6659, ctl-straight (a) -2.80; NEGATIVE CONTROL OK x5 (b10/s3a/swanctl/swan-ctl.log); report.md updated. Ratified: T4 withdrawn, M5 fb(1), candidates run9 dc026e3c / run8 eaa91832 / s3a 9c0f9cce
+13:33 challenger N11-chal-air REJECT received (C01-C05, C10); G-LIFT v2 (old reader) stopped as superseded by C01; C05 joint re-read on run9 (P1F 669ed9a8 + P1A 6ab2c7b8) started t1/c05
+13:35 C03 G-NOTCH v2 (longest contiguous slab run): run9+run8 PASS 0.480 (P1A 6ab2c7b8, P2 ae18cca0); ctl-restore-mid 0.120 FAIL OK; ctl-N10 0.120 FAIL OK (t1/c03). Lead disposition N11-lead-chal-air received
+13:36 C08 one-reader (arcs 0.0002, LINE_WIDTH capsules, 0.005 sampling, exterior envelope) s3a be52b0e4: d 0.367157 = 45.564 deg at bed X132.379 Y126.273 Z54.44 -> FAIL (challenger 0.365197, agree within 0.00196); interior infill-cell ring 0.448 INFO. Invoking S3C-ROOT fb1 (s3c)
+13:39 C08 S3C-ROOT fb1 s3c built (g2_build_b10 --w-cone-root 38 --w-cone-root-h 0.72; defaults re-verified to reproduce s3a print/body/world c7add0cd/cfbd3975/bebe1c8f) and sliced plate1 5875616950312f26 21.39 g 1h22m20s; C08 reader s3c 0.335459 = 42.979 deg PASS; scan Z53-62 worst 44.464 (Z60.92) PASS vs s3a 45.564 FAIL. Full stand set on s3c running (r9e gear; d9 not ready). C05 joint re-read run9: W-EDGE 0.711 PASS, J-SEAM-WC(B3) PASS step 0.069, ctl-norib FAIL OK, J-STOCK 6.050/4.597 PASS
+13:45 C08 s3c sock gates PASS (=s3a), controls FAIL OK; world gates running
+13:46 C04 G-APU v3 (frozen T2=AMS slot3 #A9ADB2, alloy-only widths, APU_RB=1.05 required) run9 PASS wall 0.435 endcap 0.367; ctl relabel T4/T0 FAIL, K-LIPEND-thin FAIL: NEGATIVE CONTROL OK
+13:56 C07 world-gate thresholds patched (TIP>=18, FLEX<=0.25); s3c world gates re-running; C02 G-BYTE v3 (published-N10 baseline, world composed transforms, 3-axis boxes) running
+14:00 C02 G-BYTE v3 cand PASS (P1F/P3 gcode same, 28 literal world-SHA same, staging 1003 bound, worst 1.369 ULP, XOR delta<=0); controls running. G-DIFF s3c escalation written b10/c08/escalation-GDIFF.md
+14:01 C10 G-APU-OPEN v3 run9 PASS 0.793/0.793, unclassified 0/11520 per pocket, strip 672 samples open 0.481 bridged 29/30 (reported); K-ROOF-AFT open 0.723 ok but roof 0.136 FAIL (NEGATIVE CONTROL OK); K-ROOF FAIL OK
+14:09 C05 G-SPAR-JOINT (new deposited stabilizer-joint gate, N10 pack vs run9/run8) PASS: P1A wall intrusion = N10, XOR 0.008; STAB-L clr 0.272 vs N10 0.265; STAB-R 0.253 vs 0.241; planted-bead controls x3 FAIL (NEGATIVE CONTROL OK). G-DIFF ruling A received.
+14:18 G-DIFF v2 s3c PASS (c1 0.0763, c2 worst A-C below 0.0318 mm3/0.0447, c3 peg 0.0255 / below 0.0921 3 layers >=53.72, c4 worst d 0.00002); ctl-cone40 FAIL OK, K-OOB FAIL OK (c2 0.750 mm3/0.0555); K-RIB sliced 28a7d6db, sock gates running
+14:29 C01 G-LIFT v3 running on s3c+d9 (PEG/RIBS PASS); K-RIB G-DIFF rerun after None fix; reading C02 ctl + s3c world gates
+14:32 K-RIB G-DIFF v2 FAIL OK; C02 K4 broken -> debugging; C05 W-SKIN v6 aft port running on run9 P1A
+14:34 M5 heads-up: P1A re-reads and kit pack paused; W-SKIN v6 aft port on run8 P2 running; G-LIFT v3 d9 running (OTHER clouds)
+14:44 F1: run10 built (--m5-port 0; run9 STL reproduction exact) and sliced
+14:46 F1 run10 sliced 2ea889f5 (inner a2cf973c) 9h26m43s -3s, grams same, 190 changes same. Gate batch f1/run.sh running; G-BYTE v3 (+NEW-overlap clause to fix K4 BROKEN) on run10 running; P2 W-SKIN port reads 9.0 sentinel -> investigating
+14:51 F1 G-REAR-SYM as ruled unreadable at rear cam (0 blobs run9/run10/N10 at 100%/800%; openings edge-on); diff-vs-N10 shows run9 2 regions, run10 1 (+Y) -> t1/f1/escalation-G-REAR-SYM.md
+14:57 F1: G-PORT-CLEAN PASS/ctl run9 0.5016 FAIL; G-APU+ENDCAP PASS (0.435/0.367), K-LIPEND-thin+relabel FAIL OK; G-APU-OPEN stbd PASS, N10+K-ROOF FAIL OK; G-CORE PASS, K-DEEP OK; SUP PASS; G-POS-M5 v3 PASS (ctl run9 FAIL OK); G-REAR-SYM unreadable -> escalation; W-SKIN P1A run10 (T2-notch zone added) + joint run10 + G-ENGR run10 running
+14:58 G-LIFT v3 d9: PEG/RIBS PASS, L1 FAIL OK; OTHER exact 0.459 conservative 0.284 < 0.30 FAIL (belly grid 0.20 radius 0.15) -> report; G-BYTE new-overlap clause bounded to outside allowance boxes, rerunning run10/K4/run9
+15:03 G-REAR-SYM v2 (ruled): run10 1 region +Y 3.77 0.896 PASS; ctl run9 2 FAIL OK; ctl N10-self 0 FAIL OK (|Y|>=1.5 applied to region centroid; per-pixel cut splits T7 into 2 x 0.65 fragments)
+15:08 G-BYTE v3: added colour clause now per outside-box component <= 1e-5 (run10 total outside 3.75e-4 = ULP seam slivers, largest 6.9e-6); rerun run10/K4/run9
+15:10 W-SKIN v6: P1A run10 = run9 (FAIL, CAD-identical re-route events); P2 run8 FAIL; escalation t1/c05/escalation-W-SKIN.md. Joint run10 == run9 (B3 PASS, ctl OK). G-ENGR run10 PASS 6/6, K1 & kfill FAIL OK
+15:10 run10 slice validity: 872 layers (=N10), clean end, 0 G-code warnings; P-COST vs N10 P1A: 9h26m43 vs 9h36m07 (-9m24s), 148.03 vs 150.36 g (-2.33), 190 vs 196 changes (-6)
+15:19 W-SKIN step1: N10-staged swap 3MFs s1/P1A (c120 + objs 1-4 run10) and s1/P2 (n10re + stabs run8): TMF-DIFF 0 non-mesh; sliced
+15:21 step1: s1 P1A (strict N10 staging, no N11 blockers) SUP FAIL fin 6386 mm/APU 1722 mm -> s1b = s1 + Blocker-TAIL/SHROUD (only non-mesh diff), SUP PASS; s1b 9h44m55 148.70 g 190 chg; P2-s1 8h48m38 106.52 g; W-SKIN running
+15:24 W-SKIN step2 fid.py written; P2 s1 first run (zone frame bug fixed, rerun)
+15:28 W-SKIN cause: s1 swapped meshes carry shift/re-export ULP noise on unchanged verts (CAD 3e-5) -> thin-tip loop changes (P2 9.0 at stab tip). s2 = s1 with candidate verts within 2e-4 of an N10 vert snapped to N10 text; slicing
+15:30 s2 (snapped) W-SKIN: P1A fin-root (329,0,49) events GONE; remaining P1A 264.32 splice 0.157, T2 notch 0.09, 9.0 sentinels+chain4 at 333.4; P2 bed 3.56 0.134 + chain 25 at T5R end. Running step-2 fid on s2
+15:36 fid P1A OOM at 7GB (full-mesh sdf) -> local-crop sdf (closest-face sign); rerunning P1A and P2 s2
+15:38 fid s2: P1A FAIL (fin 9.0 sentinels dom B in 0.10 vs N10 0.034; splice 264.4 none), P2 FAIL (T5R chain dom B, out 0.42; tip events none). Running controls K-BUMP/K-DENT/K-RUNOUT/K-WING
+15:43 W-SKIN step1+2 FAIL both plates, escalation-W-SKIN-2.md written, report §9 appended; G-LIFT L2/K-BUMP/protrusion controls still running; no pack
+15:50 C05-WSKIN-2: wskin7.py (own-CAD whole-plate, igl) written; first run s2 P1A
+15:52 v7 s2-P1A FAIL: 332 windows/12 clusters (fin T3-end corner z55.3-55.8 in +0.088; M5 stbd surround +0.054; fin 86.7 +0.088); splice+82.5 v6 events PASS. running P2 + controls
+15:57 v7 P1A controls K-BUMP/K-DENT/K-ADJ FAIL OK. v7 s2-P2 FAIL (1088 windows, stab tips in +0.265, stab mid z32.6 +0.11, T5 lip z56.5 +0.12, root z0.4-1.5 +0.045) -> F-a stab graft. K-TIP/K-RUNOUT running
+15:58 F-a stab graft started (graft.py: N10 stab mesh - T5/T6 cutters, snap N10 text)
+15:58 F-a graft: all N10 tris outside T5/T6 zones verbatim (1049/1049, 1052/1052), lines identical to run8, vol -21.62 vs run8 -21.57. slicing fa/P2
+16:04 F-a re-read: FAIL (1075 windows; stab tips 359.8 cleared, worst in +0.1315 at T6-71.5/T5-end/T6-43.5 notch/root, all item-adjacent). F-b (T5 -3.0) started
+16:08 F-b re-read FAIL (857 windows; T5 end event moves to the new end 65.0, excess 0.071). Next: final bound (owner-camera pixel diff) per event
+16:10 final bound: building deposit-ribbon visibility reader (evvis) – dumps running
+16:16 evvis on s2-P1A started
+16:19 evvis v2 (strips, CAD-footprint item mask, noise control) on s2-P1A
+16:22 evvis v2b P1A: e0 M5stbd 0.84 (rear) FAIL, e1 T3-end 0.77 FAIL, e2 T3-fwd 0.25 PASS, e3 T2 1.45 FAIL; noise ctl 0.167; bump ctl FAIL OK. P2 dump running
+16:30 HOLD on fallback(4) item removals per conductor; G-BYTE v3 total clause added (base-a0 ref running); fa-P2 dump running; next evvis P2 + P1A crops
+16:31 evvis crops (N10 dep | cand dep | cand CAD | diff, same box/scale, 1 mm bar): t1/c05/evvis-crops/e0-M5-stbd-rear-ams.png, e1-T3-end-tail-ams.png, e3-T2-tail-ams.png
+16:41 pmask P1A: INSIDE-P outward PASS (4 events); K-INOUT FAIL OK; evvis v3 P1A + pmask P2 running
+16:43 evvis v3 P1A: e0 0.376 PASS, e1 0.362 PASS, e2 0.192 PASS, e3 0.887 FAIL (tail); e99 0.167; K-OUT VOID at e0 plan/e1 tail/e2 tail; K-OUT2 0.31 BROKEN. pmask P2: INSIDE-P outward FAIL e0/e1 root, e5/e6 T5 end
+90:16:49 C05-WSKIN-4 received: implementing Fix A (d=clamp((t-0.90)/2,0,0.35)) in tail_detail + Fix B prep; G-WALL gate next
+91:16:51 WSKIN-4 Fix A built: tail_detail TD_LAW=A (d=clamp((t-0.90)/2,0,0.35), 0.10 stations where t<1.70). P1A: only aft-body-4 changes vs run10; T3 ends 332.29 (d .103@331.54), T2 ends 346.06 (d .184@344.06,.096@345.06), notch kept. Staged like s2 (swap snap 2e-4 + blockers; tmf_diff vs s2 non-mesh 0). P2: graft law A on T5/T6 (T5 extends to |Y| 69.88 at d<=0.03, disclosed). Slicing both (t1/w4/)
+92:16:59 G-WALL v1 (t1/ws/g_wall.py) on Fix A P1A: N10-as-cand PASS; A FAIL: T1 groove neck splits the outer wall near the top (gap 0.30-0.43 vs N10 0.03, 37 reads) -> per ruling T1 moves to the 0.90 law; T2 one notch layer (mid 86.791) canyon 1.195 + gap 0.417 -> Fix B for T2; T3 PASS, M5 PASS. Building A2 (T1,T2,T3 law A) and AB (T1,T3 A + T2 B, notch kept)
+17:06 G-WALL P2 reader: R-side section filter added (N10 deposit within 1.0); P2 Fix A still FAILs mostly at T5/T6 root layers z1.16-1.64 both sides + T6R-71.5/T5R z57; A2/AB built, staging+slicing now
+17:09 G-WALL A2 (T1,T2,T3 law A): T2 notch layer still FAILs (canyon 1.195) -> T2 to B; AB (T2 B, notch kept): T2 PASS, T3 PASS, M5 PASS, T1 FAILs 0.434>0.389 on the layer below its band (TE bead 0.09 short, A2 same T1 passes there -> slicer variance) -> T1 to B too; building/slicing BB (T1,T2 B; T3 A)
+17:11 BB (T1,T2 law B, T3 A): T2/T3/M5 PASS; T1 still FAILs only at z74.96 (layer below its band; CAD there identical in A/A2/AB, A2 passes -> seam/slicer coupling). K-GAP on AB/BB: NEGATIVE CONTROL OK. Diagnostic: BnoT1 (T1 removed) slicing to see if z74.96 clears
+17:15 BnoT1 (T1 removed, T2 B, T3 A): G-WALL P1A PASS (0 reads) -> per WSKIN-4 T1 removed after A and B failed (disclose). P2: fa nominal G-WALL 279 fails, A 66; graft B (T5 ends |Y|48.3, T6-71.5 gone, T6-43.5 1.3 long) slicing
+17:21 P2 B: C1/TE all PASS; 28 C2 single-station misses at root layers z1.16-2.6 (T6-12.2 + T5 root). Diagnostic B minus T6-12.2: 8 left, all T5 groove crossing at root (X 327.4-332.2, f+1, gaps 0.2-0.3). Next: P1A BnoT1 re-reads (G-VIS/G-NOTCH/G-POS) + crops
+17:22 G-VIS (law builds, item-only): T2 (B, notch) 2.315 mm2 PASS; T3 (A) 5.059 PASS. G-NOTCH/G-POS next on BnoT1
+17:23 G-NOTCH on BnoT1 (T2 B + notch): T2 deposited notch depth 0.268 < 0.45 FAIL -> per WSKIN-4 B: T2 groove only (TD_T2_NOTCH=0). Building C1 = T1 removed, T2 B groove only, T3 A (+ item-T2 G-VIS build)
+17:26 C05-WSKIN-5 received. C1 base: G-WALL T3 FAIL z39.32-39.68 X318.40-318.74 gap 0.339 vs N10 0.041 (T3 passed in AB/BB/BnoT1 -> coupling with T2 groove-only); T2 groove-only G-VIS 1.788 <2.0 FAIL. Step 1 re-read AB/BB T1 now
+17:26 WSKIN-5 step 1: AB and BB z74.96 f+1 gap 0.434 (349.38->349.81 = X_TE-0.30), wholly forward of X_TE-0.30 -> step 1 FAIL (N10 0.339; TE delta -0.09 vs N10). Step 2: T1 law A from bed z>=76.0 with 0.4 run-in
+17:27 Step 2 built C1T1 (T1 law A from body Z 92.091 = bed 76.0, run-in 0->0.35 over 0.4; cutter clipped at Z0; surface below Z0 identical to C1 (sampled max |d| 0.000; 88 facets retriangulated, not byte-identical)). Staging + the ONE slice
+17:30 C1T1 G-WALL PASS (0 reads; T1/T2/T3/M5), INFO3 layers below T1 range = N10 gaps; K-GAP FAIL OK; K-S2 FAIL OK (94); N10-as-cand PASS. W-SKIN v7 + evvis + G-VIS T1 next
+17:31 C1T1: W-SKIN v7 FAIL; INSIDE-P outward FAIL at T1 e3 +0.0403 / e4 +0.0302 / e5 +0.0500 vs N10+0.02 (and T3 e1 +0.0184 vs 0.0182). Per WSKIN-5 ANY fail -> T1 REMOVED, ship C1. Reading C1 v7/pmask (C1 has G-WALL T3 fail + T2 G-VIS 1.788)
+17:32 T1 DECIDED: REMOVED (C1T1 INSIDE-P outward FAIL e3/e4/e5). C1 blockers for lead: G-WALL T3 z39.32-39.68 gap 0.339 vs N10 0.041; INSIDE-P T3 +0.0185 vs 0.0182; T2 groove-only G-VIS 1.788 < 2.0. Pack held.
+17:36 C05-WSKIN-6 received: D1 (BnoT1 + T2 notch depth 0.95) + P2 clause-2 corrected re-read
+17:37 D1 built (only aft-body-4 differs), sliced efc20ad8, G-NOTCH PASS 0.596 run 0.36
+17:55 P2 clause-2 corrected: graft B 2a 0, cand-only 2b 0, but literal 2b fails N10-as-cand (1065) -> escalation t1/ws/escalation-WSKIN6-2b.md; K-RUN/K-BOTH/K-GAP FAIL OK. Continuing D1 gate set.
+17:58 D1 FAILS: INSIDE-P e4 (T2 notch) outward +0.0449 vs N10+0.02=0.0262, e2 T3 +0.0184 vs 0.0182; W-SKIN v7 210 windows. -> BnoT1 terminal path; BnoT1 itself INSIDE-P e2 +0.0185 vs 0.0182
+17:58 BnoT1 notch present-check FAILS (>=0.20 on 2 layers only: 0.216, 0.268; need 3) -> per WSKIN-6(a) chain: notch out -> T2 groove-only G-VIS 1.788 -> T2 withdrawn -> T3-only base, one slice
+18:01 BLOCKER: T3o (T3-only) INSIDE-P e1 +0.0184 vs 0.0182 FAIL; no ruled P1A terminal state passes; escalations t1/ws/escalation-WSKIN6-a.md + -2b.md. Pack held.
+18:04 C05-WSKIN-7 received
+18:06 INSIDE-P v2 (pmask2.py) D1: PASS; K-ITEM/K-INOUT-S/K-INOUT FAIL ok; N10-as-cand PASS
+18:14 G-WALL v7 (2a/2b'/2c, anyrole.py): P2 graft B PASS, N10 P2 PASS; D1 FAIL (T2 C3 notch depth 0.853/0.909 > 0.80, T2 gap 0.52, T1-window z74.96 0.434) -> D1 out, T3o next. N10 P1A PASS, K-GAP/K-S2 FAIL ok
+18:36 WSKIN-7: T3o INSIDE-P v2 PASS, G-WALL PASS; P2 graft B G-WALL PASS (K-RUN/K-BOTH/K-GAP FAIL OK); K-MERGE plant debugging (N10 any-role deposits ~nothing inside excluded intervals)
+18:47 K-MERGE: planted T5L z58.28 (no T5L excluded interval with N10 deposit near bed z30; first at z58.28), 2c reads 0.684 > 0.597 FAIL -> NEGATIVE CONTROL OK, margin 0.087. 2c near-vacuous: N10 any-role deposit in 50/1065 excluded intervals. Re-running P2 gate+controls; T3o reads next.
+18:50 T3o evvis v3: 3 events (e0 M5 0.373 rear, e1 T3-end 0.205, e2 T3-fwd 0.378 plan) 0 >= 0.50 -> W-SKIN v7 final bound v3 PASS; K-OUT controls VOID at some camera on all 3 events (no FAIL OK this run). G-BYTE/G-POS/SUP next
+19:02 K-OUT re-plant per camera in evvis.py (up to 8 centres >=1.6 from P, first visible >=0.50); T3o evvis rerun, G-BYTE v3 T3o+B (cand, K4, K-SPREAD, K-PIECE) and P2 G-WALL final batch running
+19:08 T3o+B CAD: G-CORE PASS (ctl FAIL OK), G-POS PASS (T3 z 55.503 x 317.778; M5 stbd ok; P2 Fix-B stations y60/T6-71.5 WITHDRAWN by design, GPOS_FIXB disclosed; ctl T2@Xh-8 FAIL OK), G-APU CAD PASS; SUP T3o PASS (T7 98.4 vs 98.6)
+19:10 P2 B G-WALL final code: PASS 0; N10-as-cand PASS; K-RUN/K-BOTH/K-GAP/K-MERGE FAIL OK (MIDFIX on, dropped bins 5880); K-S2 is a P1A control (FAIL OK 130 reads, 18:11), not plantable on P2. G-BYTE v3 T3o+B PASS (per-piece 1.55e-6, total 1.538e-4 vs 1.192e-3), K4 FAIL OK; K-SPREAD/K-PIECE re-running (MemoryError in parallel)
+19:12 T3o evvis v3 with per-camera K-OUT re-plant (KOUT_N=24): GATE PASS (e0 0.373, e1 0.205, e2 0.378); K-OUT FAIL OK all 3 events (e0 tail 0.430 n/a, rear 1.173, plan 1.016; e1 tail 0.657 @4.3mm from default; e2 tail 0.597 @1.97mm, rear 0.652, plan 1.247). P2 non-G-WALL reads next
+19:15 P2 B W-SKIN v7 verdict json written (worst out +0.060 in +0.0775); INSIDE-P v2 P2 B FAIL: e0 (L root X320-332) skin-class +0.0277 vs N10 0.0063+0.02=0.0263; e1/e4/e5 ok -> WSKIN-6 P2 fallback (drop T6-12.2, T5 from bed z>=3.6 + 2.0 ramp), one slice
+19:16 P2 fallback F6 built (graft B reproduced byte-identical 38c4e055; F6 = B + TD_DROP_T6=12.2 + T5 start |Y|>=14.51 = bed z 3.6 with 2.0 depth ramp). Slicing
+19:25 T3o G-BYTE v3 K-PIECE FAIL OK, K-SPREAD FAIL OK (168/200 tiles planted, total 1.665e-3 > cap 1.192e-3; disclose). F6-P2 sliced 6b2a0bc3; W-SKIN v7 raw fail (item clusters), INSIDE-P v2 running
+19:28 P2 fallback F6 INSIDE-P v2 FAIL (e0 L root skin +0.0243 vs 0.0242, inward -0.118; e1 item +0.1255>0.08). Per WSKIN-6/7 stop rule: stabilisers revert to N10, T5/T6 WITHDRAWN; P2 ships = N10 published plate 3 verbatim. Next: crops, G-LIFT, pack
+19:28 critic crops T3o written: t1/c05/evvis-crops/wskin7/T3o/ (18 png, e0 M5, e1 T3-end, e2 T3-fwd; 800+100%). Next G-LIFT
+19:28 G-LIFT v3 d9+s3c complete (glift4 16:44): PASS conservative 0.351; L1, L2 (0.200 in 0.190-0.210, >=0.30 FAIL), K-BUMP protrusion (0.197) all NEGATIVE CONTROL OK. Next pack kit-b16
+19:30 kit-b16 packed n11/air/a3/kit-b16.gcode.3mf: 9 plates sha MATCH; 53.84 h / 675.77 g / 667 ch (caps 68/920/800); kit_chain v2 PASS controls 6/6 (stale stand = N10 s2c, KC_STALE_STAND). Next STL set + blend
+19:32 stl-b16 set written a3/stl-b16 (77 STL + parts.tsv + README + SHA256SUMS; extraction validated byte-identical on N10 P1A/C1, stand body-identical); 35 changed (P1A 4, Stand, gear 30). kit sha 3c402c51cdc805183260ead0ce9bea5fb64d7f7fb9072ebe8168af0ab6f4a13f. Next blend rebuild
+19:33 handoff written a3/kit-b16-handoff.txt (T3o body STLs, N10 stabs, s3c stand). Next report §10
+19:33 report §10 written; T3o P1A + N10 P2 kit-b16 3c402c51 packed; done
+19:45 WSKIN-8 received: INSIDE-P v3, re-reads graft B + C1T1, K-OUT2', kit-b17
+19:47 INSIDE-P v3 (pmask3.py): graft B PASS (e0 skin +0.0065 vs 0.0263, own 0.0277), C1T1 PASS, N10-as-cand PASS; running controls
+19:49 INSIDE-P v3 controls: B K-RIM 0.0364>0.0263, K-SKIN-FID 0.1177>0.08, K-INOUT-S, K-ITEM all FAIL OK; C1T1 (rim at T1 [341.97,0.95,94.17]) K-RIM 0.0298>0.0195, K-SKIN-FID 0.0898, K-INOUT-S, K-ITEM FAIL OK; N10-as-cand PASS both
+19:50 evvis v3 running on C1T1 (with K-OUT2' r1.2 at T3 TE exit) and graft B (pm3 masks)
+19:52 G-VIS T1 (law A, Z>=92.09; item build T1w5) PASS 10.979 mm2 @tail-ams; evvis v3 C1T1/B running
+19:52 evvis v3 C1T1 FAIL on T1's own windows (e3 0.634 / e4 1.154 tail-ams) -> WSKIN-8 b3: P1A stays T3o, T1 withdrawn, no T3oT1 slice. Graft B evvis v3 FAIL (e2 2.369 tail-ams, unchanged CAD; e4 T5R end 1.029) -> P2 stays N10. K-OUT2' r1.2 on C1T1 0.366 (<0.50). Running INSIDE-P v3 + evvis/K-OUT2' on T3o
+19:56 INSIDE-P v3 T3o PASS (e0 +0.0422 vs 0.0735; e1 -0.0029 vs 0.0182; e2 +0.0313 vs 0.0514); N10-as-cand PASS; K-INOUT-S/K-ITEM FAIL OK; K-RIM/K-SKIN-FID at T3 rim [318.01,-1.4,55.17] FAIL OK (0.0613>0.0514; DC 0.1211); K-RIM at e0 M5 rim 0.0722 vs 0.0735 does NOT fire (headroom 0.0313>0.03) -> disclosed
+19:56 evvis v3 T3o PASS (3 events, 0 >= 0.50); K-OUT2' r1.2 0.366 (tail-ams) <0.50 -> retry r1.5 once (running)
+19:57 K-OUT2' T3o: r1.2 tail 0.366/rear 0.320; r1.5 tail 0.477/rear 0.486 (<0.50 at every camera; 0 displaced in P) -> BROKEN, reported to lead, no third tune. Crops wskin8/C1T1 (36) + B (28). Decision: P1A=T3o (T1 withdrawn: C1T1 evvis e3 0.634/e4 1.154), P2=N10 (graft B evvis e2 2.369/e4 1.029). Checking P0 then kit-b17
+20:00 Conductor: T3oT1 fallback slice ordered. Building T3oT1 (TD_LAW=A, LAW_ITEMS T1,T3, TD_T1_Z0 92.091, items T1,T3,T7,M5, m5-port 0) + T3o repro for flag proof; graft B e2/e4 diagnosis + crops in parallel
+20:01 B e2/e4 + C1T1 e3/e4 diagnosis: ev/diagB-e2e4.log, ev/diagC1T1-e3e4.log; crops t1/c05/evvis-crops/wskin8/{B,C1T1} (N10|cand|CAD|diff, tail/plan/rear 100+800)
+20:02 T3oT1 built (T3o repro byte-identical STLs; T1 info = C1T1's; staging recipe reproduces T3o aft0 sha f5cc493e, aft.3mf differs only blocker UUIDs); slicing T3oT1-P1A
+20:05 WSKIN-9 read; T3oT1-P1A sliced; writing G-REROUTE
+20:08 critic: C1T1 OUT (T2 scratch); B e2/e4 no blemish. g_reroute.py written; running on B
+20:10 G-REROUTE v1 reads: B FAIL only e3 R1 abs-0.08 (N10 itself +0.1255 -> N10-as-cand FAILs: ruling defect, escalate); T3o FAIL e0 R3 15 runs = 191 N10 samples all on skin removed by item CAD (0 on kept skin); T3oT1 dump done, pm3 running
+20:16 T3oT1: W-SKIN v7 raw (item clusters as T3o), INSIDE-P v3 PASS (N10-as-cand PASS, K-INOUT-S/K-ITEM/K-RIM(T3)/K-SKIN-FID FAIL OK); G-REROUTE FAIL only e0 R3 (192 N10 samples all on item-removed skin, same as T3o). Controls next
+20:18 G-REROUTE controls: K-BUMP2 (B e2, C1T1 e4, T3oT1 e4) FAIL OK; K-DENT3 (C1T1/T3oT1 e4) FAIL OK; K-SHIFT (C1T1/T3oT1 e3) FAIL OK; K-MISS 0.40 BROKEN (B e2, T3oT1 e3): a 0.40 hole leaves no N10 run >0.30 beyond 0.21 of a cand sample (needs >0.72; 0.80 INFO reads 0.300). g_wall.py skips absent items (backup g_wall_pre-wskin9.py)
+p0 20:20 G-P0-ID FAIL 2/10 parts within 1e-4 mm (lines /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/p0id/gate-lines.txt): legs WR/BR-leg-lower-3 PASS 0.000001/0.000000; 8 bogie halves differ - charcoal x4 0.2663 (G1v2 wheel outer face, print Z 0-0.66, each axle), alloy x4 0.6009 (M2 brake-disc band, Z 2.65-3.25, absent on P0; + G1v2 wheel face 0.15), BR-bogie-B-3 extra 0.20 patch at Z 3.05 x 194.7-195.7 y 6.7-9.3; reg identity (rot 0.00, t 0); positive control 4e-6 OK; NEGATIVE CONTROL OK (+0.05 vertex/1 mm patch/whole part all FAIL 0.050)
+p0 20:20 P0 rebuilt /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/p0id/p0d9/sliced.3mf 6b9c4fadb3be6d0b4b140407ab71e82c63c7d184d9386dc3c8aef3517e399250 for kit-b17 (airframe builder 802f29e2): d9/prod parts at the N10 P0 layout (n10/air/g3/p0r9d plates.json, need_arrange false), kit preset (= d9/prod presets), sliced once; plate_1.gcode d3ce202f63b2f50f129f9fc48889125347067cd50fb332426064f51a3b0cc246, 46m56s, 3.77+6.59 g, 19 changes; pivot gates re-read on the new deposits (d9 reader n10_g1_gates.py --only WR,BR, rc 0): G-FIT/G-CAP/G-R/G-STOP/G-FREE WR+BR PASS (STOP hang 4.00/3.99 ruled 4.0+-1.0, FIT radial 0.100..0.152/0.153), every control NEGATIVE CONTROL OK; new P0 deposits = d9 G1A deposits (vol per tool equal, max layer sym-diff 0.0023 mm2); lines /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/p0id/pivot-lines.txt
+20:20 WSKIN-10 G-REROUTE v2: graft B PASS, N10-as-cand PASS (P1A, P2); T3oT1 FAIL e0 R3: 192 removed-volume N10 samples OUTSIDE P (<=0.546 from P, depth <=1.018) -> P1A = T3o (T3o same 191, record). B controls running
+20:21 WSKIN-10 controls: B K-BUMP2/K-DENT3/K-SHIFT/K-R1LOC FAIL OK; K-MISS 0.40 (B e2) BROKEN and K-MISS-RIM 0.40 (T3 rim) BROKEN: a 0.40 hole leaves every N10 sample within 0.21 of a cand sample (needs >0.72; 0.80 reads 0.300). Rule: graft B not shipped (control did not FAIL) -> P2 = N10; P1A = T3o. Packing kit-b17
+20:22 kit-b17 packed a3/kit-b17.gcode.3mf sha 5499d805e20e6173: 9 plates sha MATCH; 53.85 h / 675.81 g / 667 ch (caps 68/920/800); kit_chain v2 PASS 6/6 controls; P1A=T3o, P2=N10, P0=p0d9; handoff a3/kit-b17-handoff.txt; b17B spec (graft B) ready. Open: K-RIM-M5 not re-run; T1/T5/T6 crops moot (not in pack)
+20:24 WSKIN-11: g_reroute v3 (R3 final scope D_item+0.10, K-MISS-80/RIM-80); running T3oT1/T3o/B baselines
+20:28 WSKIN-11: R3 final scope PASS T3oT1 (192 excl, max 1.018 <= D 1.517+0.10, 0 FAIL), T3o PASS (191), B PASS; K-MISS-80 B e2 FAIL OK, T3oT1 e0 FAIL OK; K-MISS-RIM-80 FAIL OK (0.50 run); K-RUN-RIM FAIL OK (0.399>0.30). Next G-POS/G-APU/G-BYTE/SUP on T3oT1
+20:30 T3oT1: G-POS PASS (T1 max_dx 0.0071, z_end 116.53), G-APU PASS, G-CORE PASS, SUP PASS (T7 98.4 vs 98.6), G-BYTE v3 T3oT1+B PASS (total 1.54e-4 vs 1.19e-3, piece 1.55e-6). -> P1A=T3oT1, P2=graft B. K-RIM-M5 next, then kit-b18
+20:31 K-RIM-M5 (+0.05, 26 samples) INSIDE-P v3 e0 +0.0922 vs 0.0735 -> FAIL OK (recorded). Packing kit-b18 (P1A T3oT1, P2 graft B, P0 p0d9)
+20:33 kit-b18 packed a3/kit-b18.gcode.3mf a60e8fa5: 9 plates sha MATCH; 53.90 h / 675.78 g / 667 ch (caps 68/920/800); kit_chain v2 PASS 6/6; stl-b18 (77, SHA256SUMS OK) + handoff a3/kit-b18-handoff.txt. Crops next
+20:35 WSKIN-11 DONE: kit-b18 a60e8fa5 (P1A T3oT1, P2 graft B, P0 p0d9) 53.90 h/675.78 g/667 ch; crops c05/evvis-crops/wskin11/; report §11 + README disclosures
+20:43 WSKIN-11a/chal-final: g_wall --t5end/--drop parsed (backup g_wall_pre-wskin11a.py); P2 shipped-scope G-WALL + K-RUN/K-BOTH/K-GAP, P1A anyrole running
+20:49 WSKIN-11a: P2 shipped scope PASS 313/side, 2c 0/689 (no stock) K-RUN/K-BOTH/K-GAP FAIL OK; P1A T3oT1 PASS but 2c 6/247 WITH N10 stock (T1 z101.24-101.84) -> K-MERGE planted there; K-RUN/K-BOTH extended to T1
+20:52 chal-final C01: G-LIFT v3 rerun with exact endpoint t=clear+2 (s3c+d9) -> b10/s3c/glift5
+21:00 chal-final: C05 done (P2 PASS 313/side 0/689 controls FAIL OK; P1A PASS 6/247 stock -> K-MERGE FAIL OK 1.022>0.943); G-LIFT endpoint run in progress; C11 table gathered
+21:21 chal-final: C11 README+§11 addendum written, SHA256SUMS recomputed (79 OK), kit sha a60e8fa5 unchanged; G-LIFT-OTHER endpoint run still going (35488)
+21:25 chal-final C01: G-LIFT v3 with exact endpoint 14.1428 PASS (conservative 0.351, L1 FAIL OK; L2/K-BUMP finishing in glift5 log). README/§11 updated, SHA256SUMS 79 OK
+21:27 publish N11 air: staging n11/publish/air; editable 3MFs copied (P1F/P3 sha = N10), CLI re-slice test of 5 changed in air/pub-reslice
+21:32 publish/air: ASSEMBLY-air.md, scripts/n11/air (170 + README), README-kit-b18.md staged; waiting G-LIFT L2/K-BUMP (pid 35488) then gate-lines + MANIFEST
+21:42 publish/air dry finalize: 376 files, MANIFEST 0 not-OK, gate-lines 417/0 BROKEN; final pass after G-LIFT L2/K-BUMP (pid 35488, 55 min in)
+21:52 waiting G-LIFT L2/K-BUMP (pid 35488 59:28); payload otherwise staged
+21:59 G-LIFT wait bounded to 22:30 per conductor
+22:00 waiting glift5 L2/K-BUMP
+22:08 glift5 L2 FAIL OK 0.200 logged; waiting K-BUMP to 22:30

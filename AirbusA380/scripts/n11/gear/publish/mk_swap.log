@@ -1,0 +1,9 @@
+OK  kit n11/air/a3/kit-b18.gcode.3mf sha256 a60e8fa55dc963f287e4883f916bf557f24cd96e9632a8fe2945c749d9a23d73 (handoff n11/air/a3/kit-b18.gcode.3mf)
+OK  7e3f14888c3709f3  n11/air/t1/w4/T3oT1/aft-body-1.stl  aft-white
+OK  cced591095b653cd  n11/air/t1/w4/T3oT1/aft-body-2.stl  aft-charcoal
+OK  e7ffd523d5d91a60  n11/air/t1/w4/T3oT1/aft-body-3.stl  aft-alloy
+OK  9f62ce3b3200f824  n11/air/t1/w4/T3oT1/aft-body-4.stl  aft-red
+OK  6356252106ec6e52  n11/air/t1/w4/B-P2/body/Stabilizer-L-3.stl  Stabilizer-L-3 (graft B: T5+T6; plate object back-transformed by the a1 tail spec, vol -12.616 vs N10)
+OK  f97d1bfd08882f3b  n11/air/t1/w4/B-P2/body/Stabilizer-R-3.stl  Stabilizer-R-3 (graft B: T5+T6; plate object back-transformed by the a1 tail spec, vol -12.616 vs N10)
+OK  8ea0717b4b4920c5  n11/air/b10/s3c/stand-body.stl  stand-b10-s3c (unchanged)
+HANDOFF kit-b18 a60e8fa5 rows 7 (body-frame refs replacing N10: aft-body-1, aft-body-2, aft-body-3, aft-body-4, Stabilizer-L-3, Stabilizer-R-3; N10 verbatim: none) bad 0 -> PASS

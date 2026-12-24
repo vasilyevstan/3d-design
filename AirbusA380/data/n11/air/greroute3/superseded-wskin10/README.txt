@@ -1,0 +1,1 @@
+WSKIN-10 K-MISS (0.40) / K-MISS-RIM (0.40) controls that did not fire; superseded by C05-WSKIN-11 (b): missing-wall detection moved to G-WALL (K-RUN/K-BOTH/K-GAP), K-MISS resized to K-MISS-80/K-MISS-RIM-80 (greroute3/grr11-*-K-MISS*-80.log, FAIL OK). Kept for the record only; not a shipped gate.

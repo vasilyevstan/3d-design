@@ -1,0 +1,5 @@
+  FIN T1-T4 (Z>44.5): ref 0.0 mm, cand 0.0 mm
+  T7 APU: ref 98.6 mm, cand 98.4 mm
+  M5 port: ref 0.0 mm, cand 0.0 mm
+  M5 stbd: ref 0.0 mm, cand 0.0 mm
+GATE SUP T3oT1 vs N10: PASS

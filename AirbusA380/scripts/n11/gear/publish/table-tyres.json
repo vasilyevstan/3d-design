@@ -1,0 +1,226 @@
+{
+ "floor_z": 0.0,
+ "max_gap_mm": 2.980232949312267e-09,
+ "tyres": [
+  {
+   "file": "BL-bogie-A__table__charcoal.stl",
+   "tyre": 0,
+   "x": [
+    172.26,
+    179.26
+   ],
+   "bottom_z": 0.0,
+   "above_floor_mm": 0.0
+  },
+  {
+   "file": "BL-bogie-A__table__charcoal.stl",
+   "tyre": 1,
+   "x": [
+    180.76,
+    187.76
+   ],
+   "bottom_z": 0.0,
+   "above_floor_mm": 0.0
+  },
+  {
+   "file": "BL-bogie-A__table__charcoal.stl",
+   "tyre": 2,
+   "x": [
+    189.26,
+    196.26
+   ],
+   "bottom_z": 0.0,
+   "above_floor_mm": 0.0
+  },
+  {
+   "file": "BL-bogie-B__table__charcoal.stl",
+   "tyre": 0,
+   "x": [
+    172.26,
+    179.26
+   ],
+   "bottom_z": 0.0,
+   "above_floor_mm": 0.0
+  },
+  {
+   "file": "BL-bogie-B__table__charcoal.stl",
+   "tyre": 1,
+   "x": [
+    180.76,
+    187.76
+   ],
+   "bottom_z": 0.0,
+   "above_floor_mm": 0.0
+  },
+  {
+   "file": "BL-bogie-B__table__charcoal.stl",
+   "tyre": 2,
+   "x": [
+    189.26,
+    196.26
+   ],
+   "bottom_z": 0.0,
+   "above_floor_mm": 0.0
+  },
+  {
+   "file": "BR-bogie-A__table__charcoal.stl",
+   "tyre": 0,
+   "x": [
+    172.26,
+    179.26
+   ],
+   "bottom_z": 0.0,
+   "above_floor_mm": 0.0
+  },
+  {
+   "file": "BR-bogie-A__table__charcoal.stl",
+   "tyre": 1,
+   "x": [
+    180.76,
+    187.76
+   ],
+   "bottom_z": 0.0,
+   "above_floor_mm": 0.0
+  },
+  {
+   "file": "BR-bogie-A__table__charcoal.stl",
+   "tyre": 2,
+   "x": [
+    189.26,
+    196.26
+   ],
+   "bottom_z": 0.0,
+   "above_floor_mm": 0.0
+  },
+  {
+   "file": "BR-bogie-B__table__charcoal.stl",
+   "tyre": 0,
+   "x": [
+    172.26,
+    179.26
+   ],
+   "bottom_z": 0.0,
+   "above_floor_mm": 0.0
+  },
+  {
+   "file": "BR-bogie-B__table__charcoal.stl",
+   "tyre": 1,
+   "x": [
+    180.76,
+    187.76
+   ],
+   "bottom_z": 0.0,
+   "above_floor_mm": 0.0
+  },
+  {
+   "file": "BR-bogie-B__table__charcoal.stl",
+   "tyre": 2,
+   "x": [
+    189.26,
+    196.26
+   ],
+   "bottom_z": 0.0,
+   "above_floor_mm": 0.0
+  },
+  {
+   "file": "N-wheel-L__fixed__charcoal.stl",
+   "tyre": 0,
+   "x": [
+    21.52,
+    27.88
+   ],
+   "bottom_z": 0.0,
+   "above_floor_mm": 0.0
+  },
+  {
+   "file": "N-wheel-R__fixed__charcoal.stl",
+   "tyre": 0,
+   "x": [
+    21.52,
+    27.88
+   ],
+   "bottom_z": 0.0,
+   "above_floor_mm": 0.0
+  },
+  {
+   "file": "WL-bogie-A__table__charcoal.stl",
+   "tyre": 0,
+   "x": [
+    160.12,
+    167.12
+   ],
+   "bottom_z": 0.0,
+   "above_floor_mm": 0.0
+  },
+  {
+   "file": "WL-bogie-A__table__charcoal.stl",
+   "tyre": 1,
+   "x": [
+    168.62,
+    175.62
+   ],
+   "bottom_z": 0.0,
+   "above_floor_mm": 0.0
+  },
+  {
+   "file": "WL-bogie-B__table__charcoal.stl",
+   "tyre": 0,
+   "x": [
+    160.12,
+    167.12
+   ],
+   "bottom_z": 0.0,
+   "above_floor_mm": 0.0
+  },
+  {
+   "file": "WL-bogie-B__table__charcoal.stl",
+   "tyre": 1,
+   "x": [
+    168.62,
+    175.62
+   ],
+   "bottom_z": 0.0,
+   "above_floor_mm": 0.0
+  },
+  {
+   "file": "WR-bogie-A__table__charcoal.stl",
+   "tyre": 0,
+   "x": [
+    160.12,
+    167.12
+   ],
+   "bottom_z": 0.0,
+   "above_floor_mm": 0.0
+  },
+  {
+   "file": "WR-bogie-A__table__charcoal.stl",
+   "tyre": 1,
+   "x": [
+    168.62,
+    175.62
+   ],
+   "bottom_z": 0.0,
+   "above_floor_mm": 0.0
+  },
+  {
+   "file": "WR-bogie-B__table__charcoal.stl",
+   "tyre": 0,
+   "x": [
+    160.12,
+    167.12
+   ],
+   "bottom_z": 0.0,
+   "above_floor_mm": 0.0
+  },
+  {
+   "file": "WR-bogie-B__table__charcoal.stl",
+   "tyre": 1,
+   "x": [
+    168.62,
+    175.62
+   ],
+   "bottom_z": 0.0,
+   "above_floor_mm": 0.0
+  }
+ ]
+}

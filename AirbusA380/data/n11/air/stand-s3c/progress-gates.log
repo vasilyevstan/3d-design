@@ -1,0 +1,12 @@
+b10 13:44 gates start : deposits read (plate1 587561695031, plate2 add970657a7c); peg dep -5.437..5.438 x -2.865..2.863, z 24.37..34.81; socket rows 91
+b10 13:44 GATE PEG-FIT X 0.186 Y 0.195/side; control 0.10 coupon X 0.082 Y 0.099
+b10 13:45 GATE S-AXIS aft (gravity down the 10-deg seat) dx +0.188: pitch 9.88 (dz +0.167, peg lift 0.000, pad contacts 15, peg gaps f/r/+y/-y 0.007/0.352/0.009/0.003); centred dx +0; roll 0.00; yaw plateau -0.3920..+0.3920 worst 0.3920; control 15deg 13.72
+b10 13:45 GATE S-YAW psi +0.162/-0.098 (fixed +0.091/-0.089), ribs +0.006..+0.032, bears True; c1 +2.18/-2.50, c2 +1.07/-1.25
+13:46 GATE S-FLEX 0.1201; S-AXIS 14.750, 14.880, 14.797, 14.927
+13:46 GATE STRESS 0.769 MPa, TIP 22.4
+13:46 GATE S-HEIGHT belly 55.27 tyre 41.46
+13:48 GATE S-FLEX 0.1201; S-AXIS 14.750, 14.880, 14.797, 14.927
+13:48 GATE STRESS 0.769 MPa, TIP 22.4
+13:48 GATE S-HEIGHT belly 55.27 tyre 41.46
+14:42 GATE S-STAND static 4.410 sweep 4.410; ctl 0.005/0.002
+14:42 GATE S-PRINT sup 0 iso 0 lean 37.2 ov 44.4; ctl lean 65.4 ov 65.5

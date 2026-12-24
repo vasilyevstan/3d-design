@@ -1,0 +1,32 @@
+K-RIB INPUT ../s3a/build/stand-world.stl sha256 bebe1c8fb9ed068b
+K-RIB INPUT k-rib/stand-world.stl sha256 581117a55886dc76
+K-RIB CAD XOR C-A below vol 0.0000 mm3 depth 0.0000 at None
+only got 24200/40000 samples!
+K-RIB CAD XOR C-A band  vol 0.3178 mm3 depth 0.0200 at [-5.121, 2.693, 61.017]
+only got 24330/40000 samples!
+K-RIB CAD XOR C-A above vol 2.4119 mm3 depth 0.0200 at [-5.073, 2.693, 61.267]
+K-RIB CAD XOR A-C below vol 0.0000 mm3 depth 0.0000 at None
+only got 24231/40000 samples!
+K-RIB CAD XOR A-C band  vol 0.0008 mm3 depth 0.0015 at [-5.009, -2.776, 59.506]
+K-RIB CAD XOR A-C above vol 0.0001 mm3 depth 0.0144 at [5.61, 2.771, 68.363]
+K-RIB CLAUSE 1 in-band depth 0.0200 (<= 0.09) -> PASS
+K-RIB CLAUSE 2 out-of-band CAD worst C-A above vol 2.4119 depth 0.0200 (each <= 0.05) -> FAIL
+K-RIB INPUT ../s3a/build/sliced.3mf plate_1.gcode sha256 be52b0e414024b4c
+K-RIB INPUT k-rib/sliced.3mf plate_1.gcode sha256 28a7d6db879f16a0
+K-RIB CLAUSE 3 deposited: Z > 61.22 73 layers max 5.0401 mm2 at Z 61.40 (<= 0.03); Z < 54.08 449 layers max 0.0044 at Z 1.16 (<= 0.10), layers > 0.01: 0 at Z [] (<= 3, all >= 53.60) -> FAIL
+K-RIB CLAUSE 4 note: S-YAW no-fit in C = True (None reading = no seated pose = inf delta)
+K-RIB CLAUSE 4 peg function: worst |delta| S-AXIS pitch inf (A 14.880000000000003, C None); all 12 readings within 0.001: False -> FAIL
+   PEG-FIT X          A 0.186082525434216 C 0.186082525434216 d 0.0
+   PEG-FIT Y          A 0.19488940284736334 C 0.1744202125992942 d 0.020469190248069147
+   S-AXIS pitch       A 14.880000000000003 C None d inf
+   S-AXIS roll        A 0.00300000000000002 C 0.043500000000000025 d 0.04050000000000001
+   S-AXIS dx          A 0.18750346221977843 C 0.18750346221977843 d 0.0
+   S-AXIS dz          A 0.16708000354645236 C 0.0 d 0.16708000354645236
+   S-YAW psi+         A 0.161875 C nan d nan
+   S-YAW psi-         A -0.0975 C nan d nan
+   S-YAW fixed+       A 0.09125 C 0.0 d 0.09125
+   S-YAW fixed-       A -0.08875 C 0.0 d 0.08875
+   S-YAW slack0       A 0.014859844851008663 C -0.02013663328768933 d 0.034996478138697995
+   S-YAW fixed slack0 A 0.0059071188197497015 C -0.014169774450266015 d 0.020076893270015717
+CONTROL G-DIFF v2 K-RIB: clauses ['PASS', 'FAIL', 'FAIL', 'FAIL'] -> FAIL
+NEGATIVE CONTROL OK

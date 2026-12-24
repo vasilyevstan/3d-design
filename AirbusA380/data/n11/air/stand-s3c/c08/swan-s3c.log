@@ -1,0 +1,13 @@
+GATE G-STAND-SWAN (a) s3c: lean on Z 8.847..51.76: min -37.14 at z 29.7, max -3.38 at z 51.8 (in [-40, -0.5], min <= -30) -> PASS
+GATE G-STAND-SWAN (b) s3c: max |dlean/dZ| on Z 6.527..54.08: 3.24 deg/mm at z 12.04 (<= 8.0) -> PASS
+GATE G-STAND-SWAN (c) s3c: wall angles on Z 6.527..54.08: front -37.11..12.90, aft -43.09..-2.11; max |angle| 43.09 at z 21.31 (<= 45) -> PASS
+GATE G-STAND-SWAN (d) s3c: dX(4.208) 22.94 in [20,27]; max rise on 6.527..43.642 -0.0007 (<= 0); dX(6.527)-dX(43.642) 11.51 (>= 6); dX on 45.961..51.76 9.80..9.80 (in [9.0, 10.5]) -> PASS
+GATE G-STAND-SWAN s3c -> PASS
+CONTROL G-STAND-SWAN (b) K-KINK [mag 0.6]: max |dlean/dZ| on Z 6.527..54.08: 10.46 deg/mm at z 28.85 (<= 8.0) -> FAIL; overall -> FAIL; NEGATIVE CONTROL OK
+   sha256 92cf9f1382c983926ab5c09bc3ca7eb3f0eaaa98cb724b63257461d22b5be8a6  other clauses: a=P b=F c=P d=P
+CONTROL G-STAND-SWAN (c) K-LEAN [mag -0.2]: wall angles on Z 6.527..54.08: front -43.72..2.80, aft -48.63..-13.31; max |angle| 48.63 at z 21.31 (<= 45) -> FAIL; overall -> FAIL; NEGATIVE CONTROL OK
+   sha256 bee38154dddcaa6a51f90d153b950e516938dde596889087884783e04c6db6d5  other clauses: a=F b=F c=F d=P
+CONTROL G-STAND-SWAN (d1) K-HEAD [mag 0.86]: head chord 8.43..9.52 (in [9.0, 10.5]) -> FAIL; overall -> FAIL; NEGATIVE CONTROL OK
+   sha256 5a850b0491c7a3c3a8985ab912d73e94341a350552745219b36c10c3fb7bb417  other clauses: a=P b=P c=F d=F
+CONTROL G-STAND-SWAN (d2) K-BULGE [mag 1.08]: max rise 0.6659 (<= 0) -> FAIL; overall -> FAIL; NEGATIVE CONTROL OK
+   sha256 79aab624a3372c3126178cc3d19e2c9d24d28dc1cced5e47cf315702d5ce32f1  other clauses: a=P b=P c=F d=F

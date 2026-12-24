@@ -1,0 +1,42 @@
+{
+ "_doc": "N11 gear gate config (read by g1/r9/e/{build_e.sh,chain_e.sh,g_r9e.py,gather_lines_r9e.py,g_members.py} and srcp/n10_g1_gates.py via tools/cfg.py). Paths are absolute; R10 inputs are read-only.",
+ "R10": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n10",
+ "R11": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear",
+ "round": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9",
+ "prod": "prod",
+ "sockdir": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n10/gear/g1/r9/e/sock-f136j",
+ "sock_label": "f136j c330af23",
+ "sockdir_evidence": "g_r9e.py SOCKDIR (not recorded in N10). sock-f136j was made in r9/e at 03:32 with v3 -> ../../../r6/pin/v3 (the only reason to add v3 there is g_r9e.py, which reads SOCKDIR/sockets.json and SOCKDIR/v3/sockets.json); g_r9e ran at 03:43. Both candidates hold the same bytes (sockets.json 824796738f8a, v3/sockets.json c223b64e8116), and re-running g_r9e.py on r9e prod with each candidate reproduces the N10 g_r9e.log GATE/CONTROL lines exactly (R11/g1/r9/e/sockcheck).",
+ "sockdir_alt_identical": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n10/gear/g1/r6/pin",
+ "joint_air_npz": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n10/air/a2/b15/sock/n10v7.npz",
+ "joint_gates": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/g1/r9/n11/srcp/n10_g1_gates.py",
+ "joint_geom_control": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/g1/r9/src/n10_g1_geom.py",
+ "joint_tenon_tol": 0.001,
+ "ref": {
+  "_doc": "byte-identity reference = N10 r9/e prod (only meaningful with layout.pin true)",
+  "prod": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n10/gear/g1/r9/e/prod",
+  "p1_sha12": "b65caa3c6802",
+  "p2_sha12": "9c0e950b7a89",
+  "p3_sha12": "bfff1d5718da"
+ },
+ "layout": {
+  "_doc": "pin false = layout packed from the current parts (n10_g1_build.py row packer); pin true = every named part at its translation in ref (r9/d prod parts.json = the r9/e layout), for byte-identity checks. Env G1_LAYOUT_PIN=0/1 overrides pin.",
+  "pin": false,
+  "ref": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n10/gear/g1/r9/d/prod/parts.json"
+ },
+ "g_r9e": {
+  "d_prod": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n10/gear/g1/r9/d/prod",
+  "ctl_z1980": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n10/gear/g1/r9/e/ctl_z1980",
+  "ctl_k5deg": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n10/gear/g1/r9/e/ctl_k5deg"
+ },
+ "members": {
+  "_doc": "measured-member thresholds (g_members.py). Sources: MIN-MEMBER (CAD) rule >= 0.65 (srcp/n10_g1_gates.py width section, the NLG_door literal 0.65); G-WIDTH deposited >= 0.45 (same section); printer rules prod/process.json: line_width 0.42, outer wall 0.42, layer_height 0.12, initial_layer_print_height 0.20.",
+  "cad_min": 0.65,
+  "dep_min": 0.45,
+  "line_width": 0.42,
+  "layer": 0.12,
+  "first_layer": 0.2,
+  "hub_min_layers": 2,
+  "hub_min_cover": 0.9
+ }
+}

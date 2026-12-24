@@ -1,0 +1,56 @@
+{
+ "ok": true,
+ "pairs": [
+  {
+   "camera": "tail",
+   "board": "views/n11/critic-tail-N10-vs-N11-tail.png",
+   "size": [
+    3216,
+    1096
+   ],
+   "frames": [
+    "views/n11/critic/N10-tail-ams.png",
+    "views/n11/critic/N11-tail-ams.png"
+   ],
+   "paste_diff": [
+    0,
+    0
+   ],
+   "changed_px_gt8": 6780
+  },
+  {
+   "camera": "rear",
+   "board": "views/n11/critic-tail-N10-vs-N11-rear.png",
+   "size": [
+    3216,
+    1096
+   ],
+   "frames": [
+    "views/n11/critic/N10-rear-ams.png",
+    "views/n11/critic/N11-rear-ams.png"
+   ],
+   "paste_diff": [
+    0,
+    0
+   ],
+   "changed_px_gt8": 1108
+  },
+  {
+   "camera": "plan",
+   "board": "views/n11/critic-tail-N10-vs-N11-plan.png",
+   "size": [
+    3216,
+    1696
+   ],
+   "frames": [
+    "views/n11/critic/N10-plan-ams.png",
+    "views/n11/critic/N11-plan-ams.png"
+   ],
+   "paste_diff": [
+    0,
+    0
+   ],
+   "changed_px_gt8": 891
+  }
+ ]
+}

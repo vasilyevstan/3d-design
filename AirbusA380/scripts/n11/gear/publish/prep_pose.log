@@ -1,0 +1,73 @@
+{
+ "stand_fit_pitch": 15.0,
+ "resid": 1.4755089836171464e-05,
+ "aircraft_pitch": 14.88,
+ "M_world": [
+  6.486240522463049e-08,
+  9.235752432631135e-11,
+  58.07999998947406
+ ],
+ "theta": {
+  "WR": {
+   "theta_w_axle": -11.302,
+   "theta_w_lowpoint": -11.302,
+   "drop": 1.666,
+   "L": 8.5,
+   "axles": 2,
+   "tyres": 4,
+   "seat_body": 3.5782,
+   "seat_body_g_rearlow_seatjson": 3.58,
+   "g_rearlow": -11.3,
+   "theta_w_gate_line": -11.302,
+   "g_stop_seat_solved_world": -11.302,
+   "delta_vs_g_rearlow": -0.002,
+   "delta_vs_gate_line": 0.0
+  },
+  "WL": {
+   "theta_w_axle": -11.277,
+   "theta_w_lowpoint": -11.277,
+   "drop": 1.662,
+   "L": 8.5,
+   "axles": 2,
+   "tyres": 4,
+   "seat_body": 3.6034,
+   "seat_body_g_rearlow_seatjson": 3.6,
+   "g_rearlow": -11.28,
+   "theta_w_gate_line": -11.277,
+   "g_stop_seat_solved_world": -11.277,
+   "delta_vs_g_rearlow": 0.003,
+   "delta_vs_gate_line": 0.0
+  },
+  "BR": {
+   "theta_w_axle": -11.154,
+   "theta_w_lowpoint": -11.153,
+   "drop": 3.288,
+   "L": 17.0,
+   "axles": 3,
+   "tyres": 6,
+   "seat_body": 3.7265,
+   "seat_body_g_rearlow_seatjson": 3.73,
+   "g_rearlow": -11.15,
+   "theta_w_gate_line": -11.154,
+   "g_stop_seat_solved_world": -11.154,
+   "delta_vs_g_rearlow": -0.004,
+   "delta_vs_gate_line": 0.0
+  },
+  "BL": {
+   "theta_w_axle": -11.243,
+   "theta_w_lowpoint": -11.243,
+   "drop": 3.315,
+   "L": 17.0,
+   "axles": 3,
+   "tyres": 6,
+   "seat_body": 3.6367,
+   "seat_body_g_rearlow_seatjson": 3.64,
+   "g_rearlow": -11.24,
+   "theta_w_gate_line": -11.243,
+   "g_stop_seat_solved_world": -11.243,
+   "delta_vs_g_rearlow": -0.003,
+   "delta_vs_gate_line": 0.0
+  }
+ }
+}
+THETA CHECK (posed theta_w = gate-line G-STOP seat-solved world within +-0.005, = G-REARLOW-seat json within +-0.005): PASS

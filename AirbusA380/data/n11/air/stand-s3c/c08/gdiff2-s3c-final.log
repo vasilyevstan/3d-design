@@ -1,0 +1,34 @@
+s3c INPUT ../s3a/build/stand-world.stl sha256 bebe1c8fb9ed068b
+s3c INPUT ../s3c/stand-world.stl sha256 66dab09016238ec8
+only got 31195/40000 samples!
+s3c CAD XOR C-A below vol 0.0351 mm3 depth 0.0401 at [-4.239, -2.846, 53.983]
+only got 25261/40000 samples!
+s3c CAD XOR C-A band  vol 0.0003 mm3 depth 0.0396 at [-11.286, -3.018, 61.08]
+only got 30211/40000 samples!
+s3c CAD XOR C-A above vol 0.0000 mm3 depth 0.0431 at [-11.286, -3.027, 61.091]
+only got 35260/40000 samples!
+s3c CAD XOR A-C below vol 0.0318 mm3 depth 0.0447 at [2.074, 3.426, 54.043]
+s3c CAD XOR A-C band  vol 7.3123 mm3 depth 0.0763 at [5.393, -4.146, 56.823]
+only got 27841/40000 samples!
+s3c CAD XOR A-C above vol 0.0000 mm3 depth 0.0048 at [-3.602, -2.675, 69.131]
+s3c CLAUSE 1 in-band depth 0.0763 (<= 0.09) -> PASS
+s3c CLAUSE 2 out-of-band CAD worst A-C below vol 0.0318 depth 0.0447 (each <= 0.05) -> PASS
+s3c INPUT ../s3a/build/sliced.3mf plate_1.gcode sha256 be52b0e414024b4c
+s3c INPUT ../s3c/sliced.3mf plate_1.gcode sha256 5875616950312f26
+s3c CLAUSE 3 deposited: Z > 61.22 73 layers max 0.0255 mm2 at Z 68.48 (<= 0.03); Z < 54.08 449 layers max 0.0921 at Z 53.96 (<= 0.10), layers > 0.01: 3 at Z [53.72, 53.84, 53.96] (<= 3, all >= 53.60) -> PASS
+s3c CLAUSE 4 note: S-YAW no-fit in C = False (None reading = no seated pose = inf delta)
+s3c CLAUSE 4 peg function: worst |delta| S-YAW slack0 0.00002 (A 0.014859844851008663, C 0.014841114091387997); all 12 readings within 0.001: True -> PASS
+   PEG-FIT X          A 0.186082525434216 C 0.186082525434216 d 0.0
+   PEG-FIT Y          A 0.19488940284736334 C 0.19488849203719605 d 9.108101672872237e-07
+   S-AXIS pitch       A 14.880000000000003 C 14.880000000000003 d 0.0
+   S-AXIS roll        A 0.00300000000000002 C 0.00300000000000002 d 0.0
+   S-AXIS dx          A 0.18750346221977843 C 0.18750346221977843 d 0.0
+   S-AXIS dz          A 0.16708000354645236 C 0.16708000354645236 d 0.0
+   S-YAW psi+         A 0.161875 C 0.161875 d 0.0
+   S-YAW psi-         A -0.0975 C -0.0975 d 0.0
+   S-YAW fixed+       A 0.09125 C 0.09125 d 0.0
+   S-YAW fixed-       A -0.08875 C -0.08875 d 0.0
+   S-YAW slack0       A 0.014859844851008663 C 0.014841114091387997 d 1.8730759620666504e-05
+   S-YAW fixed slack0 A 0.0059071188197497015 C 0.005888388060129035 d 1.8730759620666504e-05
+GATE G-DIFF v2 s3c: clauses ['PASS', 'PASS', 'PASS', 'PASS'] -> PASS
+MEMGUARD done rc 0 peak RSS 6.48 GB

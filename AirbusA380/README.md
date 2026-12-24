@@ -2,7 +2,16 @@
 
 ![The A380 rotating off its white swan-neck stand, nose up 15 degrees, main bogies hanging](views/stand-ams.png)
 
-**N10: one model, two ways to display it. Nothing to swap.**
+**N11 (kit-b18): a higher stand, more tail detail and more gear detail.** Everything else is N10, and the fore body and engines are byte-identical to it.
+- **Stand 7.08 mm higher**, like the first stand version (commit `626d075`): the belly is now 55.27 mm above the base (N10: 48.19), and the lowest tyre 41.46 mm (N10: 34.37) over its whole swing.
+- **Tail:** printed hinge and gap lines on the rudder (the hinge line now runs up to the fin top, T1, and a root gap at the foot of the rudder, T3) and on both elevators (hinge line T5, split lines T6), plus the starboard APU intake (M5) next to the alloy APU nozzle (T7). See [what was withdrawn](#disclosures).
+- **Gear:** dished wheels with a hubcap on all 22 wheels, 16 printed brake discs, and a tapered, thinner wing-gear door.
+
+![N10 and N11 tail at the owner's tail cameras; the changed pixels in magenta](views/n11/N10-vs-N11-tail.png)
+
+![N10 and N11 gear](views/n11/N10-vs-N11-gear.png)
+
+**One model, two ways to display it. Nothing to swap (since N10).**
 - **On the stand** it is in the take-off rotation: nose up **15°**, on a tall white swan-neck stand.
   - The four main bogies hang free on their pivots, rear wheels low.
   - The nose gear is extended.
@@ -16,15 +25,17 @@
   - The model is **1:200**: 363.65 mm long with a 398.75 mm span. N9 was 1:250.
   - The fuselage prints in **two parts**, joined by a one-way keyed joint at X 263.6, just ahead of the fin.
 
-![Stand and table from the owner's side camera: rotation with the bogies rear-low, and level on the table with all 22 tyres down](views/n10/stand-vs-table.png)
+![Stand and table from the owner's side camera: rotation with the bogies rear-low, and level on the table with all 22 tyres down](views/n11/stand-vs-table.png)
 
 | On the stand, side view | On the table, side view |
 | --- | --- |
 | ![Side view on the stand](views/stand-side-ams.png) | ![Side view on the table](views/table-side-ams.png) |
 
-![The first stand version (commit 626d075) and N10 from the same side camera](views/n10/626d075-vs-N10-side.png)
+![The first stand version (commit 626d075), N10 and N11 from the same side camera](views/n11/626d075-vs-N10-vs-N11-side.png)
 
-![Main-gear close-up on the stand: wing and body bogies hanging rear-low on their stops](views/n10/rear-low-bogie-closeup.png)
+![Stand height, N10 against N11](views/n11/stand-height-N10-vs-N11.png)
+
+![Main-gear close-up on the stand: wing and body bogies hanging rear-low on their stops](views/n11/rear-low-bogie-closeup.png)
 
 **MERIDIAN 380** is an original livery:
 - warm-white body and stand;
@@ -60,7 +71,7 @@ These are Blender renders of the printed geometry, not photographs of a print. G
 
 To change settings, open the per-plate projects in `editable-3mf/` instead. Bambu re-slices them on open. A re-slice is not byte-identical to the shipped G-code, so the gates hold only for the shipped file.
 
-**Print plate P0 first** (0:53, 10.3 g). It holds a wing and a body bogie with their leg ends. Assemble them and check that each bogie swings freely and rests on its stop before you commit 21.7 h to the fore body. See [Assembly](#assembly).
+**Print plate P0 first** (0:54, 10.4 g). It holds a wing and a body bogie with their leg ends, built from the same N11 parts as G1A. Assemble them and check that each bogie swings freely and rests on its stop before you commit 21.7 h to the fore body. See [Assembly](#assembly).
 
 | AMS slot | Colour | Used for |
 | --- | --- | --- |
@@ -73,32 +84,32 @@ Settings: Bambu PLA Basic, 0.4 mm nozzle, Textured PEI plate, 0.20 mm first laye
 
 | # | Plate | Parts | Time | PLA incl. purge | Colour changes |
 | ---: | --- | --- | ---: | ---: | ---: |
-| 1 | P1F fore body | fuselage from the nose to X 263.6: every wing, spar, gear and stand socket, and the joint receiver | 21.67 h | 240.66 g | 191 |
-| 2 | P1A aft body | aft fuselage with the fin, tail cone and APU nozzle, and the joint key | 9.60 h | 150.36 g | 194 |
-| 3 | P2 flying surfaces | wings, stabilizers, forward/aft/tail spars | 8.76 h | 106.57 g | 0 |
-| 4 | P3 engines | four GP7270 engines with pylons, nose doors | 8.79 h | 118.20 g | 214 |
-| 5 | G1W gear legs | five upper legs (nose leg complete) | 1.35 h | 15.86 g | 38 |
-| 6 | G1A bogies | bogie halves A and B, lower legs, nose wheels | 1.13 h | 12.06 g | 18 |
-| 7 | STAND | the 15° swan-neck stand | 1.42 h | 20.91 g | 0 |
+| 1 | P1F fore body | fuselage from the nose to X 263.6: every wing, spar, gear and stand socket, and the joint receiver (unchanged from N10) | 21.67 h | 240.66 g | 191 |
+| 2 | P1A aft body | aft fuselage with the fin, its hinge and gap lines, tail cone, APU nozzle and intake, and the joint key | 9.73 h | 150.68 g | 188 |
+| 3 | P2 flying surfaces | wings, stabilizers with hinge and split lines, forward/aft/tail spars | 8.81 h | 106.55 g | 0 |
+| 4 | P3 engines | four GP7270 engines with pylons, nose doors (unchanged from N10) | 8.79 h | 118.20 g | 214 |
+| 5 | G1W gear legs | five upper legs (nose leg complete) | 1.36 h | 15.80 g | 38 |
+| 6 | G1A bogies | bogie halves A and B with dished wheels and brake discs, lower legs, nose wheels | 1.15 h | 12.13 g | 18 |
+| 7 | STAND | the 15° swan-neck stand, 7.08 mm taller than N10 | 1.49 h | 21.39 g | 0 |
 | 8 | C1 coupons (optional) | nine fit and pivot test coupons | 0.38 h | 1.79 g | 0 |
-| 9 | P0 proof plate | WR and BR bogie halves with their lower legs | 0.89 h | 10.33 g | 18 |
-| | **Total** | 9 plates | **53.99 h** | **676.74 g** | **673** |
+| 9 | P0 proof plate | WR and BR bogie halves with their lower legs | 0.90 h | 10.37 g | 18 |
+| | **Total** | 9 plates | **54.27 h** | **677.57 g** | **667** |
 
-Without the optional C1 coupons the kit is 53.62 h and 674.95 g. Both are within the ruled caps: 68 h, 920 g, 800 colour changes and 4 colours. Every plate keeps at least 4.65 mm from the bed edge (cap 3.0).
+Without the optional C1 coupons the kit is 53.90 h and 675.78 g (675.76 g if summed per AMS slot from the packed file; the difference is rounding). Both are within the ruled caps: 68 h, 920 g, 800 colour changes and 4 colours. The times are Bambu's estimates and include preparation.
 
 SHA-256:
-- `AirbusA380.gcode.3mf` `3a9b9d6b8b80532d617771a3b51d34fecda71a5126f4448251025b614e058861` (kit-b15G)
-- Plate G-code: P1F `669ed9a8…`, P1A `e54c0e45…`, P2 `e82bbe78…`, P3 `f92c1c5f…`, G1W `b65caa3c…`, G1A `9c0e950b…`, STAND `dbd85083…`, C1 `bfff1d57…`, P0 `06b581eb…`.
-- `AirbusA380.blend` `e1c8bb4f675d9a7864c2f1b59a00cedf9185e2e558fbc905292e5d1aa4582cc4` (inspection file only).
+- `AirbusA380.gcode.3mf` `a60e8fa55dc963f287e4883f916bf557f24cd96e9632a8fe2945c749d9a23d73` (kit-b18)
+- Plate G-code: P1F `669ed9a8…`, P1A `39acff1c…`, P2 `bf56fa76…`, P3 `f92c1c5f…`, G1W `a6b8766a…`, G1A `db943c6e…`, STAND `58756169…`, C1 `44a9b87e…`, P0 `d3ce202f…`. P1F and P3 are byte-identical to N10.
+- `AirbusA380.blend` `0f02364e9447be4920328bed9474809ddb00cb0ba198a304413f1d619238a551` (inspection file only).
 
-Per-file hashes are in [data/n10/publish-manifest.sha256](data/n10/publish-manifest.sha256); the slot and plate map is [data/n10/SLOT-PLATE-MAP.md](data/n10/SLOT-PLATE-MAP.md).
+Per-file hashes for everything published in N11 are in [data/n11/publish-manifest.sha256](data/n11/publish-manifest.sha256) (run `shasum -a 256 -c data/n11/publish-manifest.sha256` from `AirbusA380/`). The builders' staging manifests are kept as records in `data/n11/air/MANIFEST-staged.sha256` and `data/n11/gear/SHA256SUMS-staged`. The slot and plate map is [data/n11/SLOT-PLATE-MAP.md](data/n11/SLOT-PLATE-MAP.md).
 
 **Supports.**
 
 | Plate | Support | What to do |
 | --- | --- | --- |
 | P1F fore | Tree supports under the belly. Blockers keep support out of the three gear sockets, the nose bay and the joint receiver. | Pull the belly and bay trees **straight down**. Pull the stand-socket tree out **along the socket's 10° axis**: a vertical pull jams after 1.7 mm. The nose bay and the receiver have **no support**; clear strings only. |
-| P1A aft | Tree supports under the joint key and the belly. A blocker keeps the APU nozzle clear. | Snip the trees flush from the key's lower glue face. Keep its grooves and chamfer intact. The nozzle's lower lip may droop slightly. |
+| P1A aft | Tree supports under the joint key and the belly. Blockers keep support off the APU nozzle and, new in N11, off the visible tail skin, the hinge grooves and the starboard APU intake. | Snip the trees flush from the key's lower glue face. Keep its grooves and chamfer intact. Do not scrape the tail: the hinge and gap lines and the intake are printed detail. The nozzle's lower lip may droop slightly. |
 | P2 flying surfaces | Trees under the wings and stabilizers, none on the spars. | Wing-gear sockets: snap off the outer tree at the bed, then grip the inner tree at the mouth and slide it **straight out along the socket axis (5.2 mm), without twisting**. Clear strings with a 1.5 mm drill turned by hand. |
 | P3 engines | Small trees under each nacelle and under the nose doors. | Snip them flush. Do not twist the pylon tips. |
 | STAND | None. | Take it off the plate. |
@@ -119,7 +130,7 @@ Per-file hashes are in [data/n10/publish-manifest.sha256](data/n10/publish-manif
 
 ### Gear
 
-The full step-by-step guide, with every fit number, is [data/n10/ASSEMBLY-gear.md](data/n10/ASSEMBLY-gear.md).
+The full step-by-step guide, with every fit number, is [data/n11/ASSEMBLY-gear.md](data/n11/ASSEMBLY-gear.md).
 
 The rulings say "glue once" but name no glue. This guide's advice:
 - **gel CA** on the bogies, because it does not wick;
@@ -183,22 +194,30 @@ The rulings say "glue once" but name no glue. This guide's advice:
 2. **Off the stand.** Lift it straight up the peg at the same 15° tilt. Never rock it sideways or lever the neck.
 3. **On the table.** Set it down on its wheels. The bogies swing flat by themselves.
 
-On the stand the model sits at 14.8–14.9° pitch (the stand flexes 0.09°). Tipping it over needs at least 24.2° of tilt. The belly is 48.2 mm above the base and the lowest tyre, over its whole swing, 34.4 mm. The nearest stand-to-gear gap is 4.4 mm.
+On the stand the model sits at 14.75–14.93° pitch (the stand flexes 0.12°). Tipping it over needs at least 22.4° of tilt. The belly is 55.27 mm above the base and the lowest tyre, over its whole swing, 41.46 mm (N10: 48.19 and 34.37). The nearest stand-to-gear gap is 4.41 mm.
 
 ## How it was checked
 
 All on the shipped G-code, each gate with a negative control that fails:
 - **Bogie pivots:** free radial and axial play in the captive eye without fusing; no escape path at any angle; the stop angle; the gravity bias (hanging torque at least 3× the pivot friction); the swing to flat on first wheel contact.
-- **Stand:** pitch 14.88–15.00°; each bogie hangs rear-low on its stop at **−11.30 / −11.28 / −11.15 / −11.24°** (WR / WL / BR / BL, world frame); no bogie touches the stand or the base over its swing; tip-over at 24.2°; peg play 0.19–0.20 mm per side.
+- **Stand:** pitch 14.75–14.93°; each bogie hangs rear-low on its stop at **−11.30 / −11.28 / −11.15 / −11.24°** (WR / WL / BR / BL, world frame); no bogie touches the stand or the base over its swing; the aircraft lifts straight off the peg with at least 0.35 mm clearance; tip-over at 22.4°; peg play 0.19–0.20 mm per side; the stand prints without support, with no overhang steeper than 45° over three layers.
 - **Table:** with the bogies free, at both centre-of-gravity estimates:
   - all 22 tyres lie within 0.02 mm of the table plane (limit 0.05);
-  - pitch and roll are within 0.05°;
-  - every bogie is 3.5–3.7° off its stop (at least 2.0°);
+  - pitch and roll are within 0.04°;
+  - every bogie is at least 3.46° off its stop (at least 2.0°);
   - the nose wheels carry 15.2 % of the weight, or 12.1 % at the worst-case aft centre of gravity.
 - **Nose-leg fitting:** the complete printed nose leg passes along its 8.5° fitting path from clear to seated with no contact and at least 0.028 mm of gap. The key stops a nose leg turned 180° by 0.339 mm on that path, measured on the printed leg against the socket's CAD geometry.
 - **Main-leg sockets:** re-read on the shipped fore-body G-code. Side play is 0.103–0.104 mm per side (band 0.07–0.13). A wrong-hand leg collides by 0.434 mm and a 180° turn by 0.312 mm. The shoulder seats before the tip reaches the socket roof.
 - **Body joint:** one way only; seam gap, step and axis as above; at least 3 mm of stock around the key and receiver.
 - **Kit:** every plate record in the packed file is checked against its source; mutating any packed record fails.
+- **N11 tail (P1A, P2), against N10 on the same layers:**
+  - every new line is visible at an owner camera (at least 2.0 mm² of changed area: T1 10.98, T3 5.06, T5/T6 27.36 at the tail camera and 44.22 from above);
+  - the outer wall stays continuous next to every groove (G-WALL; planted wall gaps of 0.35–0.50 mm and a 0.15 mm cut through both faces fail);
+  - beside each groove, the skin prints no further out than N10's own local maximum + 0.02 mm, and both skin and groove faces stay within 0.08 mm of their CAD (INSIDE-P v3);
+  - beads away from the grooves stay on N10's path: no bump, dent, shift or missing run beyond N10's own noise (G-REROUTE; planted bumps, dents, shifts and 0.80 mm holes fail);
+  - the 28 pieces meant to stay unchanged match N10's geometry (G-BYTE: at most 1.6 × 10⁻⁶ mm³ per piece and 1.5 × 10⁻⁴ mm³ in total, limit 1.19 × 10⁻³; a rotated wing fails);
+  - no new support reaches the tail detail.
+- **N11 gear (G1W, G1A, P0):** all 22 dished wheels keep a first-layer lip and flanks of at most 42°; 16 brake discs print at least 5 layers deep; the wing-gear door prints 0.63 mm thick (limit 0.55). P0 is rebuilt from the same parts and passes the same pivot gates.
 
 ## Gear sizes against the Airbus data (1:200)
 
@@ -224,7 +243,40 @@ The pivot pin sits 2.10 mm aft of each bogie's mid-wheelbase, inside the bogie (
 
 ## Disclosures
 
-The lead's final ruling lists these as shipped exceptions (N10 ACCEPTED on kit-b15G).
+The lead's final rulings list these as shipped exceptions (N11 ACCEPTED on kit-b18; N10 on kit-b15G).
+
+### New in N11
+
+1. **Engine intake plug (pre-existing, now shown).** Each printed GP7270 nacelle has a white Ø 1.71 mm stem from its internal print plug that stands 6.5–7.3 mm proud through the charcoal spinner, its tip 0.10 mm ahead of the intake lip. It reads as a small white dowel in the engine and low three-quarter views. The four nacelle files are byte-identical to N10's: N10's renders used display nacelles and did not show it. N11's blend and renders are built from the printed parts, so they now do. Fixing it (trim the stem well behind the lip, or print it charcoal) is the first item for the next round. The same change shows the outer pylon tops 3.44 mm taller, as printed.
+2. **Tail items withdrawn** because they failed a print or visibility gate (changed area in mm² at the cameras tail / tail-stbd / rear / plan / stand-side / side; an item needs at least 2.0 at its best camera):
+
+   | Item | Variant | tail | stbd | rear | plan | stand-side | side | Reason |
+   | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+   | T2 rudder split at Z 87 | with trailing-edge notch | 3.024 | 2.995 | 1.390 | 0.000 | 0.645 | 0.776 | the notch printed too shallow or broke the trailing-edge wall in every variant |
+   | T2 | groove only | 1.788 | 1.743 | 0.834 | 0.000 | 0.161 | 0.537 | under 2.0, and it read as a scratch, not a split |
+   | T4 fin-tip cap seam | | 0.012 | 0.024 | 0.834 | 1.783 | 0.000 | 1.492 | under 2.0 |
+   | M5 port APU intake | 3.0 × 1.6 | 2.409 | 2.472 | 3.267 | 4.636 | 0.000 | 0.000 | the real A380 has one, starboard, intake; twin openings read as a toy cue |
+
+   Also withdrawn: the trailing-edge notch on the elevator split at |Y| 43.5 (the engraved split line ships) and, separately, the elevator split line at |Y| 71.5.
+3. **The upper rudder hinge line (T1)** starts at Z 92.09, so a 2.1 mm stretch at Z 90.0–92.1 stays solid. Its last measured sample is at Z 116.533; the nominal end is Z 117.491.
+4. **Gear detail not added**, each for a measured reason:
+   - nose-gear lamp bar (G3): 1.70 mm² at its best camera (needs 2.0), and its bevel printed 0.097 mm² unsupported;
+   - nose steering barrels (G4): 1.10 mm² unsupported per barrel;
+   - nose torque link (G5): 0.06 mm² visible;
+   - stepped bogie trim actuator (G6): predicted 0.35–0.45 mm² visible;
+   - main-gear torque links (M1): at most 1.19 mm² visible per gear;
+   - wing-gear brace knee knuckles (M3): 74.9–76.2° overhang (limit 45°).
+
+   The struts and braces are as in N10. The wing-gear door taper is symmetric, not aft-only. The four aft (steered) body-gear wheels have no brake discs, as on the real aircraft.
+5. **Proof plate P0** was rebuilt from the N11 gear parts (G-P0-ID): plate G-code `d3ce202f…`, 0.90 h, 10.37 g, 18 colour changes. Its pivot gates pass with every control failing.
+6. **Gate changes during N11.** The tail gates were corrected in ten rulings (C05-WSKIN-3 to 11a, in [data/n11/air/rulings](data/n11/air/rulings)), each with a reason and a planted control that fails:
+   - beside the grooves, skin is read against N10's skin (local maximum + 0.02), not its own moved CAD, and still within 0.08 of its own CAD;
+   - the summed visible-change area (evvis) is information only, because it counted slicer re-routing below one bead;
+   - G-REROUTE added for beads away from the grooves; missing wall is detected by G-WALL;
+   - the merged-trailing-edge clause (2c) is not applicable on P2, which has no N10 merged stock in the shipped groove scope (0 of 689 intervals); on P1A, 6 of 247 intervals have stock, and a planted deletion there fails (1.022 > 0.943). The earlier "2c 50/1065" result was read on the wrong scope and is superseded.
+7. **Control and evidence limits:** one byte-spread control planted 168 of its 200 tiles (it still fails); the rim-hole control fired at event e2, not e0; the body-joint splice sub-clauses were not re-certified independently on the changed plates; the groove exclusion is anchored to clusters of changed faces, not to named cutter volumes.
+
+### Carried from N10
 
 1. **Bogie angle on the stand (the owner's choice).** On the 15° stand the main bogies hang **rear-low at −11.2° ± 0.1°**. A real A380 at lift-off shows about −4° to −6° at about +10.5° pitch, so the model's bogies hang 5–7° steeper by design. This matches the first stand version (commit `626d075`), which the owner chose. On the table the bogies swing level.
 2. **Nose-gear forward doors** are a closed slab, 9.00 × 4.00 × 3.90 mm, thicker than the scale doors so that they print. The aft leg doors hang open.
@@ -235,14 +287,14 @@ The lead's final ruling lists these as shipped exceptions (N10 ACCEPTED on kit-b
    - side play of the seated nose tenon is 0.077–0.081 mm at the front (X+), and 0.041 mm on the layer where it seats;
    - 0.094–0.104 mm at the sides;
    - 0.162–0.167 mm at the back (X−), against a 0.16 CAD allowance.
-7. **Stand:** lift the model straight off along the peg axis. The neck is 9.80 mm wide against 7.6 mm on the first version, for stiffness and support-free printing.
+7. **Stand:** lift the model straight off along the peg axis. The neck's smallest printed section is 8.92 × 7.00 mm (7.6 mm wide on the first version), for stiffness and support-free printing.
 8. **Supports:** clean the wing-gear socket supports as described in [Print it](#print-it). The nose bay prints without support.
-9. **Two-part fuselage:** the joint at X 263.584 is a visible seam (0.060 mm gap, 0.069 mm step), not a panel line.
+9. **Two-part fuselage:** the joint at X 263.584 is a visible seam (0.060 mm gap, 0.069 mm step, measured on N10), not a panel line.
 10. **Print details measured on the G-code:**
     - One single-layer re-trace, 0.10 × 0.97 mm, at the left upper-deck window recess near X 109, under 1 pixel at the owner camera.
     - The nose-socket mouth ring: its middle loop is anchored through the outer loop (spacing 0.442 mm, reach 0.840 mm).
-    - The stand neck has one slicer step of 48.8° over a single layer (44.1° over three layers), printed without support.
-11. **Inherited shape differences, not fixed in N10:**
+    - The stand neck's steepest outline step is 44.45° over three layers (limit 45°) and it leans at most 37.2°, printed without support.
+11. **Inherited shape differences, not fixed in N10 or N11:**
     - nacelles 2.70 mm over scale (42.60 against 39.90 mm);
     - the tail cone 1.06 mm over scale;
     - the forward body 0.73 mm tall;
@@ -254,7 +306,8 @@ The lead's final ruling lists these as shipped exceptions (N10 ACCEPTED on kit-b
     - the fit of the body joint, legs, nose leg and stand peg;
     - the gluing;
     - the stand's stiffness and balance;
-    - the table stance.
+    - the table stance;
+    - how the N11 tail lines, dished wheels and brake discs look in plastic.
 
     "All 22 tyres down" is a contact result, not equal loading. In the rigid stance solve the body gears and the nose wheels carry the weight, and the wing-gear tyres touch but carry almost none. Every fit number is an estimate from the G-code. Print plate P0 first to prove the pivot.
 13. **Shipped differently from the first ruling:**
@@ -262,10 +315,12 @@ The lead's final ruling lists these as shipped exceptions (N10 ACCEPTED on kit-b
     - The stop seats measure 3.58–3.73° on the sliced parts, against 4.00° in CAD (band 3.0–5.0).
     - The glue choice and the stiff-pivot advice are this guide's, not a ruling.
 
-The three largest remaining differences from the real aircraft:
-1. the bogies hang 5–7° steeper than at a real lift-off (the owner's choice, item 1);
-2. the nose-gear door slab, about 2.5 mm thicker than scale, which reads as a small white block ahead of the nose gear;
-3. the main gear reads heavier than scale, from the Ø 5.50 pivot drums and the wider track.
+The three largest remaining differences from the real aircraft (lead, N11):
+1. **The engine intake plug** on all four engines: a white Ø 1.71 mm stem stands 6.5–7.3 mm proud through the spinner, 0.10 mm ahead of the lip, where the real GP7270 spinner is a dark cone well behind the lip (New in N11, item 1).
+2. **Rudder and fin-tip detail still missing:** the upper/lower rudder split with its notch at Z 87, the 2.1 mm hinge bridge at Z 90.0–92.1, the fin-tip cap seam, the outer elevator split at |Y| 71.5, and the stabilizer pivot collar and trim fairing.
+3. **Gear secondary hardware:** the struts, oleo collars, nose steering cylinders, folding brace knees, bogie-beam relief and body-gear steering actuators are as in N10. The wheels, wing-gear doors and brakes are upgraded.
+
+The bogies' 5–7° steeper stand angle remains the owner's choice (Carried from N10, item 1).
 
 ## References
 
@@ -280,13 +335,17 @@ Scale: the 72.73 m overall length gives 1:200 at 363.65 mm, a 398.75 mm span. N1
 ## Files and rebuild
 
 - `AirbusA380.gcode.3mf`: the sliced print file. Nine checked plates, no model objects.
-- `editable-3mf/`: the seven per-plate Bambu Studio projects the kit was packed from (fore, aft, wings, engines, gear, stand, proof plate), with their SHA-256 in `editable-3mf/SHA256SUMS`. Bambu re-slices them on open, and object-level layer-height overrides are ignored by the Bambu path used here.
-- `AirbusA380.blend`: the inspection file, in print-colour materials. Scene **Stand** shows the aircraft at 15° on the stand with the bogies on their stops; scene **Table** shows it on the table with the bogies flat. It is built from exactly the shipped parts.
+- `editable-3mf/`: the seven per-plate Bambu Studio projects the kit was packed from (fore, aft with tail, wings, engines, gear, stand, proof plate), with their SHA-256 in `editable-3mf/SHA256SUMS`. Bambu re-slices them on open, and object-level layer-height overrides are ignored by the Bambu path used here.
+- `AirbusA380.blend`: the inspection file, in print-colour materials. Scene **Stand** shows the aircraft at 15° on the stand with the bogies on their stops; scene **Table** shows it on the table with the bogies flat. It is built from exactly the shipped parts, matched object by object against the kit (115/115).
 - `stl/`: every printed part, extracted from the shipped plate projects. The suffix is the AMS slot. `stl/parts.tsv` maps each file to its plate and plate G-code hash. `P0-*` is the proof plate and `C1-CTL-*` the optional coupons.
-- `views/`: the renders. `views/n10/` holds the N10 boards (stand and table, the first stand version against N10, the rear-low bogie close-up). The older folders hold earlier candidates' boards.
-- `data/n10/`: the N10 gate results: airframe and stand gates, gear gates, the nose-leg fitting path with its controls, the visibility check, kit totals and pack records, and the panel's escalation notes.
-- `scripts/n10/air/`: the airframe, stand and kit chain. See [scripts/n10/air/README.md](scripts/n10/air/README.md) for the run order.
-- `scripts/n10/gear/`: the gear, stance and render chain. See [scripts/n10/gear/README.md](scripts/n10/gear/README.md).
-- Earlier chains (N2–N9) stay in `scripts/` and `data/`; N9 is at commit `8599c18`.
+- `views/`: the renders of N11. `views/n11/` holds the N11 boards (stand and table, the first stand version against N10 and N11, stand height, the tail and gear N10-against-N11 boards, the critic's tail boards, the rear-low bogie close-up). The older folders hold earlier candidates' boards.
+- `data/n11/`: the N11 evidence.
+  - `air/`: the airframe, tail and stand gate results (`n11-air-gate-lines.txt`), kit totals and pack records (`kit-b18/`), the kit's disclosure notes (`README-kit-b18.md`) and the panel's rulings and reviews (`rulings/`);
+  - `gear/`: the gear gate results, kit-match against the blend, and the gear report;
+  - `ASSEMBLY-air.md`, `ASSEMBLY-gear.md`, `SLOT-PLATE-MAP.md`, `stl-map.json`;
+  - `publish-manifest.sha256`: SHA-256 of every published N11 file, relative to `AirbusA380/`.
+- `scripts/n11/air/`: the airframe, tail, stand and kit chain. See [scripts/n11/air/README.md](scripts/n11/air/README.md) for the run order.
+- `scripts/n11/gear/`: the gear (d9), blend and render chain. See [scripts/n11/gear/README.md](scripts/n11/gear/README.md).
+- Earlier chains (N2–N10) stay in `scripts/` and `data/`; N10 is at commit `1eeed63`.
 
 Tools: Python 3.12 with `manifold3d`, `trimesh`, `shapely` and `scipy`; the Bambu Studio CLI; Blender 5.2. The scripts carry the build machine's absolute paths; edit them before rerunning.

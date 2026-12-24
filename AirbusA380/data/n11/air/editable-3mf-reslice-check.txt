@@ -1,0 +1,12 @@
+Editable-3MF re-slice check (Bambu Studio CLI --slice 0, same CLI path as the kit; object-level extruder metadata present on every object)
+file | plate | shipped s / g / per-slot g / support | re-sliced s / g / per-slot g / support | verdict
+G1-gear-G1W-G1A-C1.3mf | 1 | 4878 / 15.80 / [(1, 10.46), (3, 5.35)] / false | 4878 / 15.80 / [(1, 10.46), (3, 5.35)] / false | MATCH
+G1-gear-G1W-G1A-C1.3mf | 2 | 4129 / 12.13 / [(2, 4.87), (3, 7.25)] / false | 4129 / 12.13 / [(2, 4.87), (3, 7.25)] / false | MATCH
+G1-gear-G1W-G1A-C1.3mf | 3 | 1353 / 1.79 / [(1, 1.79)] / false | 1354 / 1.79 / [(1, 1.79)] / false | MATCH
+P0-fit-proof.3mf | 1 | 3238 / 10.37 / [(2, 3.77), (3, 6.59)] / false | 3238 / 10.37 / [(2, 3.77), (3, 6.59)] / false | MATCH
+P1A-aft-body-tail.3mf | 1 | 35040 / 150.68 / [(1, 98.05), (2, 2.7), (3, 7.57), (4, 42.36)] / true | 35041 / 150.68 / [(1, 98.05), (2, 2.7), (3, 7.57), (4, 42.36)] / true | MATCH
+P2-wings-stabs-spars.3mf | 1 | 31708 / 106.55 / [(3, 106.55)] / true | 31708 / 106.55 / [(3, 106.55)] / true | MATCH
+STAND-b10s3c.3mf | 1 | 5362 / 21.39 / [(1, 21.39)] / false | 5362 / 21.39 / [(1, 21.39)] / false | MATCH
+STAND-b10s3c.3mf | 2 | 1074 / 1.33 / [(1, 1.33)] / false | 1074 / 1.33 / [(1, 1.33)] / false | MATCH
+P1F-fore-body.3mf, P3-engines-ndoors.3mf: byte-identical to N10 publish (sha 88631c99..., 20e54ad0...), re-slice check carried from N10.
+RESULT: PASS (0 plate mismatches)

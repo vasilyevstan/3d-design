@@ -1,0 +1,41 @@
+FIT body->bed w4B-P2 L n 3283932 max residual 3.65e-11
+FIT body->bed w4B-P2 R n 378887 max residual 3.03e-11
+CAD w4B-P2: 7722 unmatched candidate faces, 481471 samples, 132130 with dN10 > 0.02
+P w4B-P2: candidate 26441 of 3662819 samples, N10 21754 of 3658920; max in-plane seed distance 0.450; P width from item CAD faces: max 0.450, p99 0.428 (samples seeded only by ITEM edges with no CAD face within 0.45 +-1 layer: 1)
+P w4B-P2 clamp to <= 0.45 from the CAD faces: candidate 26441 -> 26440, N10 21754 -> 21752
+CLASS w4B-P2: P samples 26440, item-class 17309, skin-class 9131
+K-RIM moved 37 skin-class P samples +0.03 outward (own CAD and N10 skin)
+INSIDE-P v3 w4B-P2 e0 box [320.7, -14.9, 34.4]..[332.1, -8.3, 43.8]: skin-class 652: max d to N10 skin +0.0364 vs N10 +0.0063 + 0.02 -> FAIL; max d own CAD +0.0577 vs 0.08 -> ok; max |d N10 skin| 0.0364 vs 0.30 -> ok | item-class 1088 max out (own CAD) +0.0464 vs 0.08 -> ok | INFO inward min -0.1014 | STATUS FAIL
+   window class skin body [326.38, -11.95, 37.78]: dist to item CAD face 0.321, signed d to N10 skin +0.0364, d own CAD +0.0364
+   window class skin body [326.47, -11.71, 37.76]: dist to item CAD face 0.137, signed d to N10 skin +0.0363, d own CAD +0.0363
+   window class skin body [326.5, -11.95, 37.78]: dist to item CAD face 0.210, signed d to N10 skin +0.0363, d own CAD +0.0363
+   window class item body [326.96, -11.71, 37.99]: dist to item CAD face 0.048, signed d to N10 skin -0.2066, d own CAD +0.0464
+   window class item body [326.87, -11.59, 40.5]: dist to item CAD face 0.051, signed d to N10 skin -0.0605, d own CAD +0.0464
+   window class item body [326.86, -11.71, 37.95]: dist to item CAD face 0.048, signed d to N10 skin -0.1679, d own CAD +0.0448
+INSIDE-P v3 w4B-P2 e1 box [320.8, 8.5, 34.4]..[327.2, 15.0, 40.8]: skin-class 149: max d to N10 skin +0.0065 vs N10 +0.0003 + 0.02 -> ok; max d own CAD +0.0169 vs 0.08 -> ok; max |d N10 skin| 0.0248 vs 0.30 -> ok | item-class 184 max out (own CAD) +0.0459 vs 0.08 -> ok | INFO inward min -0.1000 | STATUS PASS
+   window class skin body [326.77, 12.79, 37.88]: dist to item CAD face 0.329, signed d to N10 skin +0.0065, d own CAD +0.0064
+   window class skin body [326.83, 12.91, 37.9]: dist to item CAD face 0.338, signed d to N10 skin +0.0064, d own CAD +0.0064
+   window class skin body [326.88, 13.03, 37.91]: dist to item CAD face 0.329, signed d to N10 skin +0.0064, d own CAD +0.0064
+   window class item body [326.84, 11.59, 37.82]: dist to item CAD face 0.051, signed d to N10 skin -0.0495, d own CAD +0.0459
+   window class item body [326.76, 11.83, 38.02]: dist to item CAD face 0.045, signed d to N10 skin -0.2332, d own CAD +0.0443
+   window class item body [326.88, 11.71, 37.96]: dist to item CAD face 0.047, signed d to N10 skin -0.1797, d own CAD +0.0439
+INSIDE-P w4B-P2 e2: no P samples in the box (all outside P)
+INSIDE-P w4B-P2 e3: no P samples in the box (all outside P)
+INSIDE-P v3 w4B-P2 e4 box [338.2, 45.0, 39.0]..[350.2, 51.8, 47.4]: skin-class 408: max d to N10 skin +0.0063 vs N10 +0.0016 + 0.02 -> ok; max d own CAD +0.0063 vs 0.08 -> ok; max |d N10 skin| 0.0635 vs 0.30 -> ok | item-class 866 max out (own CAD) +0.0199 vs 0.08 -> ok | INFO inward min -0.1256 | STATUS PASS
+   window class skin body [344.45, 47.59, 42.27]: dist to item CAD face 0.178, signed d to N10 skin +0.0063, d own CAD +0.0063
+   window class skin body [343.79, 48.31, 42.32]: dist to item CAD face 0.303, signed d to N10 skin +0.0063, d own CAD +0.0063
+   window class skin body [343.47, 45.55, 42.02]: dist to item CAD face 0.181, signed d to N10 skin +0.0062, d own CAD +0.0062
+   window class item body [344.23, 47.59, 43.69]: dist to item CAD face 0.020, signed d to N10 skin -0.1761, d own CAD +0.0199
+   window class item body [343.95, 46.99, 43.64]: dist to item CAD face 0.020, signed d to N10 skin -0.1761, d own CAD +0.0197
+   window class item body [344.35, 47.83, 43.71]: dist to item CAD face 0.020, signed d to N10 skin -0.1764, d own CAD +0.0197
+INSIDE-P v3 w4B-P2 e5 box [338.7, -51.8, 39.0]..[350.1, -45.1, 47.2]: skin-class 394: max d to N10 skin +0.0062 vs N10 +0.0048 + 0.02 -> ok; max d own CAD +0.0062 vs 0.08 -> ok; max |d N10 skin| 0.0867 vs 0.30 -> ok | item-class 869 max out (own CAD) +0.0247 vs 0.08 -> ok | INFO inward min -0.1251 | STATUS PASS
+   window class skin body [344.7, -48.31, 42.35]: dist to item CAD face 0.215, signed d to N10 skin +0.0062, d own CAD +0.0062
+   window class skin body [344.81, -48.31, 42.36]: dist to item CAD face 0.309, signed d to N10 skin +0.0060, d own CAD +0.0059
+   window class skin body [344.79, -48.19, 42.35]: dist to item CAD face 0.254, signed d to N10 skin +0.0058, d own CAD +0.0057
+   window class item body [343.08, -45.19, 42.24]: dist to item CAD face 0.033, signed d to N10 skin -0.2668, d own CAD +0.0247
+   window class item body [343.19, -45.43, 42.27]: dist to item CAD face 0.027, signed d to N10 skin -0.2669, d own CAD +0.0241
+   window class item body [343.89, -46.87, 42.35]: dist to item CAD face 0.034, signed d to N10 skin -0.1654, d own CAD +0.0214
+INSIDE-P w4B-P2 e6: no P samples in the box (all outside P)
+INSIDE-P w4B-P2 e7: no P samples in the box (all outside P)
+CONTROL K-RIM INSIDE-P v3 outward clause w4B-P2: 8 events -> FAIL
+NEGATIVE CONTROL OK

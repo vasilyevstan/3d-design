@@ -1,0 +1,694 @@
+{
+ "what": "render part of manifest.json (keys blend, kit, pitch, theta_w_stand, stand_heights_mm, render, views, rear_ams_shadow, boards, critic_pair, n10_rerender_identity), with the sha256 of every published view, board and critic frame",
+ "source": "manifest.json",
+ "blend": {
+  "path": "AirbusA380.blend",
+  "sha256": "0f02364e9447be4920328bed9474809ddb00cb0ba198a304413f1d619238a551",
+  "size_bytes": 87412642,
+  "blender": "5.2.3 LTS",
+  "scenes": {
+   "Stand": "pitch 14.88 deg on stand b10 s3c, bogies rear-low on the d9 seat-solved stops (opens here)",
+   "Table": "pitch 0, bogies flat, 22 tyres down"
+  },
+  "opens_in": "Stand",
+  "objects": 120,
+  "mesh_objects": 115,
+  "meshes": 74,
+  "materials": [
+   {
+    "name": "AMS1 white #F3F1E9",
+    "users": 13,
+    "slot": 1,
+    "hex": "#F3F1E9",
+    "base_color": [
+     0.8962693810462952,
+     0.8796223998069763,
+     0.8148465752601624,
+     1.0
+    ]
+   },
+   {
+    "name": "AMS2 charcoal #383C42",
+    "users": 24,
+    "slot": 2,
+    "hex": "#383C42",
+    "base_color": [
+     0.039546236395835876,
+     0.045186202973127365,
+     0.05448027700185776,
+     1.0
+    ]
+   },
+   {
+    "name": "AMS3 alloy #A9ADB2",
+    "users": 36,
+    "slot": 3,
+    "hex": "#A9ADB2",
+    "base_color": [
+     0.3967552185058594,
+     0.41788506507873535,
+     0.44520118832588196,
+     1.0
+    ]
+   },
+   {
+    "name": "AMS4 red #CF263B",
+    "users": 1,
+    "slot": 4,
+    "hex": "#CF263B",
+    "base_color": [
+     0.6239603757858276,
+     0.019382361322641373,
+     0.04373503103852272,
+     1.0
+    ]
+   }
+  ],
+  "kit_tris": {
+   "Stand": 3663872,
+   "Table": 3577143
+  },
+  "stl_facets": {
+   "Stand": 3672626,
+   "Table": 3585564
+  },
+  "stl_dropped_by_importer": {
+   "Stand": 8754,
+   "Table": 8421
+  }
+ },
+ "kit": {
+  "file": "n11/air/a3/kit-b18.gcode.3mf",
+  "sha256": "a60e8fa55dc963f287e4883f916bf557f24cd96e9632a8fe2945c749d9a23d73",
+  "handoff": "n11/air/a3/kit-b18-handoff.txt",
+  "stl_dir": "n11/air/a3/stl-b18",
+  "tag": "kit-b18",
+  "description": "P1A T3oT1 aft (T1 upper rudder hinge, T3 hinge groove, T7, M5 starboard; T2, T4 and the M5 port withdrawn), P2 graft B stabilisers (T5 elevator hinge, T6 split lines)"
+ },
+ "pitch": {
+  "stand_deg": 14.88,
+  "source": "n11/air/b10/s3c/gates/gates-sock.json line 20 \"pitch_world\": 14.880000000000003 (s3c S-AXIS: deposited socket seat 9.88 + 5.0; world S-AXIS n11/air/b10/s3c-gates-world.log line 9: 14.750 / 14.880 / 14.797 / 14.927 by CG and seat, band 15.0 +- 0.5 PASS); the ruling's s3a +7.08 / 15 deg is the stand-world build frame, the measured S-AXIS pitch is 14.88; d9 seat-solved G-REARLOW at the same pitch 14.88 (n11/gear/d9/gate-lines.txt lines 192-195; G-SEAT / G-STOP v2 seat-solved lines 674-681)",
+  "gates_sock_line_20": "\"pitch_world\": 14.880000000000003,",
+  "stand_body_stl_record": "gates-sock.json line 7 \"stand_body_stl\": \"8ea0717b4b4920c502bd22780ab53dc23643feecf4d945f294ece953dee23be1\",",
+  "gates_sock_sha256": "901bb1818e0076c46ac3521cea9e3f3dbb7c1a0df058aa0651ff5bd8f24a6780",
+  "stand_fit_pitch": 15.0,
+  "stand_fit_resid_mm": 1.4755089836171464e-05
+ },
+ "theta_w_stand": {
+  "blend": {
+   "WR": {
+    "theta_w_blend": -11.302,
+    "theta_w_pose": -11.302,
+    "delta": 0.0002,
+    "drop": 1.666,
+    "axles": 2,
+    "tyres": 4,
+    "ok": true
+   },
+   "WL": {
+    "theta_w_blend": -11.277,
+    "theta_w_pose": -11.277,
+    "delta": 0.0004,
+    "drop": 1.662,
+    "axles": 2,
+    "tyres": 4,
+    "ok": true
+   },
+   "BR": {
+    "theta_w_blend": -11.154,
+    "theta_w_pose": -11.154,
+    "delta": 0.0005,
+    "drop": 3.288,
+    "axles": 3,
+    "tyres": 6,
+    "ok": true
+   },
+   "BL": {
+    "theta_w_blend": -11.243,
+    "theta_w_pose": -11.243,
+    "delta": -0.0003,
+    "drop": 3.315,
+    "axles": 3,
+    "tyres": 6,
+    "ok": true
+   }
+  },
+  "check": "THETA CHECK (posed theta_w = gate-line G-STOP seat-solved world within +-0.005, = G-REARLOW-seat json within +-0.005): PASS"
+ },
+ "stand_heights_mm": {
+  "blend_design": {
+   "n10": {
+    "stand": "stand-b10-s2c [Stand]",
+    "base_top": 3.0,
+    "M_above_base_top": 48.0,
+    "lowest_main_tyre": {
+     "object": "BL-bogie-A-charcoal [Stand]",
+     "world": [
+      17.3577,
+      -18.21,
+      38.3416
+     ],
+     "above_base_top": 35.342
+    },
+    "lowest_nose_tyre": {
+     "object": "N-wheel-L-charcoal [Stand]",
+     "world": [
+      -145.2826,
+      -3.1625,
+      81.1129
+     ],
+     "above_base_top": 78.113
+    }
+   },
+   "n11": {
+    "stand": "stand-b10-s3c [Stand]",
+    "base_top": 3.0,
+    "M_above_base_top": 55.08,
+    "lowest_main_tyre": {
+     "object": "BL-bogie-A-charcoal [Stand]",
+     "world": [
+      17.3577,
+      -18.21,
+      45.4215
+     ],
+     "above_base_top": 42.422
+    },
+    "lowest_nose_tyre": {
+     "object": "N-wheel-L-charcoal [Stand]",
+     "world": [
+      -145.2826,
+      -3.1625,
+      88.1929
+     ],
+     "above_base_top": 85.193
+    }
+   }
+  },
+  "gate_deposited": {
+   "n10": {
+    "belly_at_M": 48.19,
+    "lowest_main_tyre": 34.37,
+    "src": "n10/air/b10/gates-s2c-r9d/gate-lines-world.txt line 18 (S-HEIGHT, s2c, deposited base top 2.960)"
+   },
+   "n11": {
+    "belly_at_M": 55.27,
+    "lowest_main_tyre": 41.46,
+    "binds": "G-STAND-PROP belly [54.5, 56.5], tyre >= 40.5",
+    "src": "n11/air/b10/s3c-gates-world.log line 18 (S-HEIGHT, s3c, deposited base top 2.960) = s3c/glift3-d9.log with the d9 gear"
+   }
+  },
+  "n11_minus_n10": 7.08
+ },
+ "render": "rendered",
+ "views": {
+  "n": 49,
+  "files": [
+   "views/belly-down-ams.png",
+   "views/belly-down-grey.png",
+   "views/cockpit-ams.png",
+   "views/cockpit-front-ams.png",
+   "views/cockpit-front-grey.png",
+   "views/cockpit-grey.png",
+   "views/cockpit-side-ams.png",
+   "views/cockpit-side-grey.png",
+   "views/engine-ams.png",
+   "views/engine-grey.png",
+   "views/front-ams.png",
+   "views/front-grey.png",
+   "views/gear-body-ams.png",
+   "views/gear-body-grey.png",
+   "views/gear-nose-ams.png",
+   "views/gear-nose-grey.png",
+   "views/gear-wing-ams.png",
+   "views/gear-wing-grey.png",
+   "views/liftoff-ams.png",
+   "views/liftoff-grey.png",
+   "views/plan-ams.png",
+   "views/plan-grey.png",
+   "views/q34-low-ams.png",
+   "views/q34-low-grey.png",
+   "views/rear-ams-shadow.png",
+   "views/rear-ams.png",
+   "views/rear-grey.png",
+   "views/side-ams.png",
+   "views/side-grey.png",
+   "views/stand-ams.png",
+   "views/stand-grey.png",
+   "views/stand-side-ams.png",
+   "views/stand-side-grey.png",
+   "views/table-q34-ams.png",
+   "views/table-q34-grey.png",
+   "views/table-side-ams.png",
+   "views/table-side-grey.png",
+   "views/tail-ams.png",
+   "views/tail-grey.png",
+   "views/tail-stbd-ams.png",
+   "views/tail-stbd-grey.png",
+   "views/wing-le-ams.png",
+   "views/wing-le-grey.png",
+   "views/wing-te-ams.png",
+   "views/wing-te-grey.png",
+   "views/wingroot-ams.png",
+   "views/wingroot-grey.png",
+   "views/wingtip-ams.png",
+   "views/wingtip-grey.png"
+  ],
+  "cameras": "views/render-cams.json (N10 cameras; owner gearside/gear626 raised by the stand-height change +7.080 for N11)",
+  "renderer": "Workbench, shadows off (grey + AMS colours); views/rear-ams-shadow.png: rear camera, AMS colours, shadows ON (T7 bore)"
+ },
+ "rear_ams_shadow": {
+  "file": "views/rear-ams-shadow.png",
+  "ruling": "S3 N11-lead-fixes F5: one rear-ams render with cavity/shadow on, N10 against N11, measured mean luminance",
+  "render": {
+   "file": "views/rear-ams-shadow.png",
+   "n10_file": "views/n11/_src/n10/rear-ams-shadow.png (not published)",
+   "camera": "rear (render-cams.json)",
+   "look": "AMS look of the view set (Workbench, MATERIAL, paint.sl, cavity BOTH, AgX, aa 16) + shadows ON",
+   "light_direction": [
+    0.8032,
+    0.5624,
+    0.1961
+   ],
+   "light_from_world": [
+    0.8032,
+    -0.1961,
+    0.5624
+   ],
+   "shadow_intensity": 0.75,
+   "shadow_shift": 0.10000000149011612,
+   "shadow_focus": 0.0,
+   "light_off_axis_deg": 36.6
+  },
+  "t7_bore_n11": {
+   "px": 50,
+   "core_px": 22,
+   "eq_diameter_mm": 2.1,
+   "lip_face_x": 353.1,
+   "floor_x": 349.1,
+   "depth_mm": 4.0,
+   "centre_px": [
+    800.0,
+    509.34
+   ],
+   "mm_per_px": 0.26364625,
+   "lip_ring_px": 52,
+   "face_px": 152
+  },
+  "mean_luma_srgb": {
+   "N11 shadows on": {
+    "bore": 94.5,
+    "bore_core": 85.1,
+    "lip_ring": 152.6,
+    "face": 167.9,
+    "bore_over_ring": 0.619,
+    "bore_over_face": 0.563
+   },
+   "N11 shadows off": {
+    "bore": 158.2,
+    "bore_core": 158.1,
+    "lip_ring": 162.8,
+    "face": 192.3,
+    "bore_over_ring": 0.972,
+    "bore_over_face": 0.823
+   },
+   "N10 shadows on": {
+    "bore": 128.2,
+    "bore_core": 122.5,
+    "lip_ring": 158.2,
+    "face": 135.1,
+    "bore_over_ring": 0.81,
+    "bore_over_face": 0.949
+   },
+   "N10 shadows off": {
+    "bore": 184.0,
+    "bore_core": 188.0,
+    "lip_ring": 166.3,
+    "face": 169.7,
+    "bore_over_ring": 1.106,
+    "bore_over_face": 1.084
+   }
+  },
+  "n10_same_pixels": {
+   "first_hit_parts": {
+    "aft-white [Table]": 48,
+    "aft-alloy [Table]": 2
+   },
+   "first_hit_x_median": 350.25
+  },
+  "shadows_off_identity_max_diff": {
+   "N11": 0,
+   "N10": 0
+  },
+  "negative_control": {
+   "what": "bore finder on the N10 mesh (no T7 alloy-floored bore) must find none",
+   "result": "axis pixel hits aft-white [Table] at X 350.250 (2.81 mm below its alloy lip X 353.062): no alloy-floored bore",
+   "ok": true
+  },
+  "evidence": [
+   "scripts/n11/gear/publish/render_shadow.py",
+   "scripts/n11/gear/publish/shadow_lum.py",
+   "scripts/n11/gear/publish/rear-ams-shadow.json",
+   "scripts/n11/gear/publish/shadow_lum.log",
+   "scripts/n11/gear/publish/rear-ams-shadow-depth-n11.json",
+   "scripts/n11/gear/publish/rear-ams-shadow-depth-n10.json"
+  ]
+ },
+ "boards": {
+  "n": 6,
+  "files": [
+   "views/n11/626d075-vs-N10-vs-N11-side.png",
+   "views/n11/N10-vs-N11-tail.png",
+   "views/n11/N10-vs-N11-gear.png",
+   "views/n11/stand-vs-table.png",
+   "views/n11/stand-height-N10-vs-N11.png",
+   "views/n11/rear-low-bogie-closeup.png"
+  ],
+  "sources": [
+   "views/n11/_src/gearside-ams.png",
+   "views/n11/_src/gear626-ams.png"
+  ]
+ },
+ "critic_pair": {
+  "what": "tail before/after for the shape critic: N10 vs N11 at the owner tail camera ('tail'), the rear camera and the plan camera, AMS colours, 100% scale (both 1600x1000 frames pasted unscaled, same camera and resolution; paste diff 0)",
+  "boards": [
+   "views/n11/critic-tail-N10-vs-N11-tail.png",
+   "views/n11/critic-tail-N10-vs-N11-rear.png",
+   "views/n11/critic-tail-N10-vs-N11-plan.png"
+  ],
+  "frames": [
+   "views/n11/critic/N10-tail-ams.png",
+   "views/n11/critic/N11-tail-ams.png",
+   "views/n11/critic/N10-rear-ams.png",
+   "views/n11/critic/N11-rear-ams.png",
+   "views/n11/critic/N10-plan-ams.png",
+   "views/n11/critic/N11-plan-ams.png"
+  ],
+  "changed_px_gt8": {
+   "tail": 6780,
+   "rear": 1108,
+   "plan": 891
+  },
+  "evidence": [
+   "scripts/n11/gear/publish/make_critic_pair.py",
+   "scripts/n11/gear/publish/critic-pair.json"
+  ]
+ },
+ "n10_rerender_identity": {
+  "what": "N10 published blend e1c8bb4f rendered read-only with this render_views.py into views/n11/_src/n10 (not published); max per-channel pixel difference vs the published N10 view",
+  "max_diff": {
+   "gear-body-ams.png": 0,
+   "gear-body-grey.png": 0,
+   "gear-nose-ams.png": 0,
+   "gear-nose-grey.png": 0,
+   "gear-wing-ams.png": 0,
+   "gear-wing-grey.png": 0,
+   "n11/_src/gear626-ams.png": 0,
+   "n11/_src/gearside-ams.png": 0,
+   "plan-ams.png": 0,
+   "plan-grey.png": 0,
+   "rear-ams-shadow.png": "no published N10 view (re-render only)",
+   "rear-ams.png": 0,
+   "rear-grey.png": 0,
+   "side-ams.png": 0,
+   "side-grey.png": 0,
+   "stand-side-ams.png": 0,
+   "stand-side-grey.png": 0,
+   "table-side-ams.png": 0,
+   "table-side-grey.png": 0,
+   "tail-ams.png": 0,
+   "tail-grey.png": 0,
+   "tail-stbd-ams.png": "no published N10 view (re-render only)",
+   "tail-stbd-grey.png": "no published N10 view (re-render only)"
+  }
+ },
+ "cameras": {
+  "file": "views/render-cams.json",
+  "sha256": "3d10545260d812f0c2b3b8b9a20264d6d1ecb1da5d8374698ccf9f64e49a1431"
+ },
+ "files": [
+  {
+   "file": "views/belly-down-ams.png",
+   "sha256": "04d3ada4ee41ebc8e6290b88d1ee34d0b48bcaddef6003919e73ade99c64ee7a"
+  },
+  {
+   "file": "views/belly-down-grey.png",
+   "sha256": "0398892faeae54a3662df477d0ed8ed96d053a1fae5f59bc32aad68037534f0b"
+  },
+  {
+   "file": "views/cockpit-ams.png",
+   "sha256": "2d5cbfaabb7006e5107f552bb0b1dbe354ebb58901d074ff6872e8408986ebb6"
+  },
+  {
+   "file": "views/cockpit-front-ams.png",
+   "sha256": "08f0fd61fa4018dee7e64a85eb19d71d6e709d8590aa596e7f6e435e97d16c87"
+  },
+  {
+   "file": "views/cockpit-front-grey.png",
+   "sha256": "26ff07c47c4608b36630da74c3b282e4645462696b7d8f221e0d24938a7343e7"
+  },
+  {
+   "file": "views/cockpit-grey.png",
+   "sha256": "a4edf2d9c461d1ca35f34d2ffc72bc15e86814208e72e16758e942065abc7d3f"
+  },
+  {
+   "file": "views/cockpit-side-ams.png",
+   "sha256": "48c544ec396961430fbc829cffc4e70ff024b34216bb198af449d1dabc03e2e8"
+  },
+  {
+   "file": "views/cockpit-side-grey.png",
+   "sha256": "12976665815ff097bd49565b07760831025a440ce39fe33e1ed0b4ac0e047728"
+  },
+  {
+   "file": "views/engine-ams.png",
+   "sha256": "37e96457e23002ec5bfe83e23360c254c4249ec8c0d18aeee9f2a5b24bd2f83f"
+  },
+  {
+   "file": "views/engine-grey.png",
+   "sha256": "beaae171a8322be1ec1d412af00468976564cfcc26eef9b91fcade26e1771ed5"
+  },
+  {
+   "file": "views/front-ams.png",
+   "sha256": "9f7c86770d93b4887c62543f267bf128eb395bc86ee0a303dcf6397bbac3329e"
+  },
+  {
+   "file": "views/front-grey.png",
+   "sha256": "d071bd573b3c82dd7d702e7bd8d1db517618efaa79b67db51a27d6974b76a162"
+  },
+  {
+   "file": "views/gear-body-ams.png",
+   "sha256": "49bc01746cdba5a2c4a90cb5f499d791664ff611cefcaaaf5f6c4c97b3463d96"
+  },
+  {
+   "file": "views/gear-body-grey.png",
+   "sha256": "e6df96cd2764e8375446cc4896e4fd7b8998712356af7bb2fad157412fcbe2c8"
+  },
+  {
+   "file": "views/gear-nose-ams.png",
+   "sha256": "e44acca41e533146fa9b3e8c869820d1760ec4f0ecd301dbe896c3b399830f97"
+  },
+  {
+   "file": "views/gear-nose-grey.png",
+   "sha256": "b68140ede33dc524037f3fe5fa8f4e20d4d52b7d10e49265d2afc6292647835d"
+  },
+  {
+   "file": "views/gear-wing-ams.png",
+   "sha256": "9242a7fccf310f9553159f38513fd8740b998812992c6ace13567268bb1dfdab"
+  },
+  {
+   "file": "views/gear-wing-grey.png",
+   "sha256": "589e5f1220e484b9f33745a4baf08fe385f92d8918be0d8dfbb209cddc78e233"
+  },
+  {
+   "file": "views/liftoff-ams.png",
+   "sha256": "b91cdbc482d784dcc8ad6b19aa8ee2ffae2d2a8cc152c2fbe1320845df0f3e47"
+  },
+  {
+   "file": "views/liftoff-grey.png",
+   "sha256": "8cb8008c72ffda7778f739c3344dbc077939262678526da1cb8888b9563a073d"
+  },
+  {
+   "file": "views/n11/626d075-vs-N10-vs-N11-side.png",
+   "sha256": "71921cecd96400a6f73df8eebe7a40c487045db6406aba427cc9bf37a799c42f"
+  },
+  {
+   "file": "views/n11/N10-vs-N11-gear.png",
+   "sha256": "1d2c98e53d37837d13845208ef8d3052a381be3f9966d543d572c102a95ccb57"
+  },
+  {
+   "file": "views/n11/N10-vs-N11-tail.png",
+   "sha256": "9c9544851a5b0052218f3d035d6c8b9233bea73fd344614807bf6a3e0f8c1623"
+  },
+  {
+   "file": "views/n11/_src/gear626-ams.png",
+   "sha256": "ccfb68b5ec936a70611fb87c5691cf0ed9b8d0da15cc9ff739af14aba9ad42b7"
+  },
+  {
+   "file": "views/n11/_src/gearside-ams.png",
+   "sha256": "a9dc2b5948831eb9b5dc88e522e9f93943cf570b0a0ffbaa88b953f45ebced8a"
+  },
+  {
+   "file": "views/n11/critic-tail-N10-vs-N11-plan.png",
+   "sha256": "6ee389ab526b7d17a12361cf7816a188b85285aaea46c605226e618a8a38e038"
+  },
+  {
+   "file": "views/n11/critic-tail-N10-vs-N11-rear.png",
+   "sha256": "21e6ede00dd7a9cdf89a243faad30282174b81a3a0356d69dcbadebae18ecf02"
+  },
+  {
+   "file": "views/n11/critic-tail-N10-vs-N11-tail.png",
+   "sha256": "dcd07c5471b2e81c047c3ad1ba2b371b7e149dc29af5b68db1f65c29623aa072"
+  },
+  {
+   "file": "views/n11/critic/N10-plan-ams.png",
+   "sha256": "69ad137e0a88f3a8298863c2f785e5e417b09a2a7b690a1ed1c27dd59edd9336"
+  },
+  {
+   "file": "views/n11/critic/N10-rear-ams.png",
+   "sha256": "eae6275a8a0ab075719682534f8994b2736cbba4619178845cb9567e83e723dd"
+  },
+  {
+   "file": "views/n11/critic/N10-tail-ams.png",
+   "sha256": "0ee2adc8ef3420fcc044a1c6e815231ec52f97e7a42cccd22b406ab4bddc265d"
+  },
+  {
+   "file": "views/n11/critic/N11-plan-ams.png",
+   "sha256": "11e44c039501e1204c989e044b3b663ff8bff9ab46bded44c01a2e7c2abef173"
+  },
+  {
+   "file": "views/n11/critic/N11-rear-ams.png",
+   "sha256": "5990f0010cb71a18e7d1578da082372abce1090da07c352c3714644f152e55ee"
+  },
+  {
+   "file": "views/n11/critic/N11-tail-ams.png",
+   "sha256": "ffb8e754ba6e8957d5b837627a764d711613b834dc09e82612441ee26ead2dc1"
+  },
+  {
+   "file": "views/n11/rear-low-bogie-closeup.png",
+   "sha256": "c1b5e50ac916c2f5836e8d466eeac0e2f7abe6fea3f1a1d08701e4e457e2368c"
+  },
+  {
+   "file": "views/n11/stand-height-N10-vs-N11.png",
+   "sha256": "9b97a051d117ed5b6c92d707845dc60a8bb518f544ccc88c75291dec30914d01"
+  },
+  {
+   "file": "views/n11/stand-vs-table.png",
+   "sha256": "c56c0005166ecf56a658781b313317d203c6c027779f9287bed0da37a597b2fe"
+  },
+  {
+   "file": "views/plan-ams.png",
+   "sha256": "11e44c039501e1204c989e044b3b663ff8bff9ab46bded44c01a2e7c2abef173"
+  },
+  {
+   "file": "views/plan-grey.png",
+   "sha256": "7727154346167d82fa654e0f016942d07b91880d31b28cb5bbea87a2198a302d"
+  },
+  {
+   "file": "views/q34-low-ams.png",
+   "sha256": "4ea1f5af1c8d8cf933c0febdc795e4c663c8448a9323cbbbd65650bf25143316"
+  },
+  {
+   "file": "views/q34-low-grey.png",
+   "sha256": "1323d31f6f2ee8a3c9c122be5c01ac3ef679138cc038378673421334a9bdfa1f"
+  },
+  {
+   "file": "views/rear-ams-shadow.png",
+   "sha256": "365c454a2c2257b1a848e03d5b1f52af87f1e62594b96a1d22313f9ee4b11481"
+  },
+  {
+   "file": "views/rear-ams.png",
+   "sha256": "5990f0010cb71a18e7d1578da082372abce1090da07c352c3714644f152e55ee"
+  },
+  {
+   "file": "views/rear-grey.png",
+   "sha256": "2347db44813993aa7fc46e6f053e330e0217f0894c15f213dde5c20ac718d49d"
+  },
+  {
+   "file": "views/side-ams.png",
+   "sha256": "a1743fc4765cb1c4ee9a984e88cb74c641c896cb2c962d80f535242edf0b786f"
+  },
+  {
+   "file": "views/side-grey.png",
+   "sha256": "906e4fb0dc183c1bd598e318937bc7fea3daea94ed52d0cb2caa773921438be8"
+  },
+  {
+   "file": "views/stand-ams.png",
+   "sha256": "9b99df4e09c669d60c97912ae68143f4f0143dff323aba120868edb532bb1cda"
+  },
+  {
+   "file": "views/stand-grey.png",
+   "sha256": "7a2a954d9453f41a942faa7b801ceb7beb67713c0885819d74158cc34793f8e1"
+  },
+  {
+   "file": "views/stand-side-ams.png",
+   "sha256": "5b046ce8e040167ac97aba1932e4799046021e5b4c28fe410e3e9a6e8a4e5119"
+  },
+  {
+   "file": "views/stand-side-grey.png",
+   "sha256": "bd74f8bcc589ea279be4067d5fa1ae6b50c3a31d536676e97bc314b79e04f44e"
+  },
+  {
+   "file": "views/table-q34-ams.png",
+   "sha256": "e5e09baa12513776e96804803e500bea53c0c7605f43e30c142700c100028694"
+  },
+  {
+   "file": "views/table-q34-grey.png",
+   "sha256": "54f07d68d501dde549ea59c9988dcfb42525f2631fdc3fa8f660028464a52d17"
+  },
+  {
+   "file": "views/table-side-ams.png",
+   "sha256": "7b437978129e33a4acbe9d07b8aaadb6ae8ab011f6bf9d79bad2e2f755cab717"
+  },
+  {
+   "file": "views/table-side-grey.png",
+   "sha256": "7c7e11bfb9394a390d1b2c83b1481e9571befad6d822aec4701e2943534217c8"
+  },
+  {
+   "file": "views/tail-ams.png",
+   "sha256": "ffb8e754ba6e8957d5b837627a764d711613b834dc09e82612441ee26ead2dc1"
+  },
+  {
+   "file": "views/tail-grey.png",
+   "sha256": "d8f2e333027aa0d84657efbeda09fc552211b0879ddf525123b3d418f9956817"
+  },
+  {
+   "file": "views/tail-stbd-ams.png",
+   "sha256": "d1af988c9afe992f0fa08cc526188183439ae712d015617cdec450c774e5ea37"
+  },
+  {
+   "file": "views/tail-stbd-grey.png",
+   "sha256": "ddd84ce5dceda4fd2a002463f21f1a85315efbab35a3f3579eabbf7ce7c1094a"
+  },
+  {
+   "file": "views/wing-le-ams.png",
+   "sha256": "2f3f9101eb229295c615794dcb8020c550264a9b1610930176682b02b1f4db9d"
+  },
+  {
+   "file": "views/wing-le-grey.png",
+   "sha256": "68d282febe3dcfbae0e2de5502fb5a8c17d0451c8214497e7998e791c352ac0e"
+  },
+  {
+   "file": "views/wing-te-ams.png",
+   "sha256": "70191554543dc3c290e9d65b6f931f4d97019642e8f7ddf91a2872e096b7a621"
+  },
+  {
+   "file": "views/wing-te-grey.png",
+   "sha256": "26276d7693d1fa690b7ea6df8ef6a1e220b676c0664cce33a038c0817b37e1a8"
+  },
+  {
+   "file": "views/wingroot-ams.png",
+   "sha256": "2c8016ffab21e3cfb92b69fcfcc620fdb01ed038ccb120859b0686a444971ed8"
+  },
+  {
+   "file": "views/wingroot-grey.png",
+   "sha256": "3b50b3f8ccfbb568baf593e31d9e68242aaac6888d3c10cffe407c184eca065b"
+  },
+  {
+   "file": "views/wingtip-ams.png",
+   "sha256": "bc4b0bdf5c1f29a103337183be0ef37dd0a80227f5e2a5c38121e527cf08b253"
+  },
+  {
+   "file": "views/wingtip-grey.png",
+   "sha256": "35af69224fcc10f4f139bcf916ab46942521d5a5d8500b0d1be3676cb3d0952f"
+  }
+ ]
+}

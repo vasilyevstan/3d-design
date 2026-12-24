@@ -1,0 +1,35 @@
+GATE S-STAND-INPUT: gear dir /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n10/gear/g1/r9/e/prod: 19 registered bodies; required 8 bogie halves (table+hang) + 11 fixed; missing none -> PASS
+CONTROL S-STAND-INPUT-empty: empty gear dir (0 bodies): missing 19 -> FAIL (as required) NEGATIVE CONTROL OK
+INFO deposits: build plate 1 sha be52b0e41402, 585 layers, base top 2.960, stand 21.05 g dep at [-0.16, -0.0, 7.85]; slicer 21.39 g, 1h 22m 18s
+INFO sections: 359 perpendicular deposited sections (228 neck every 0.25 along the build centreline, 131 along the socket axis every 0.12 to 11.59); min neck section 8.92 x 7.00
+INFO flex shipping-wc 161.797: CG world [-5.51, -0.0, 82.57], pitch change +0.1201 deg (nose-down +), worst sigma 0.769 MPa at neck x 13.73 z 25.68
+INFO flex stress 166.775: CG world [-0.7, -0.0, 81.28], pitch change +0.0731 deg (nose-down +), worst sigma 0.572 MPa at neck x 13.73 z 25.68
+GATE S-FLEX: int M/(E I) ds, E 2400 MPa, deposited perpendicular sections (sparse infill as deposited), both CGs: shipping-wc 161.797 +0.1201, stress 166.775 +0.0731; max |0.1201| deg; cap 0.30 -> PASS
+CONTROL S-FLEX-sectionx0.5: every neck section scaled x0.5 (I x 0.0625): shipping-wc 161.797 +1.9209 deg, stress 166.775 +1.1692 deg -> FAIL (as required) NEGATIVE CONTROL OK
+GATE S-AXIS: world pitch = deposited socket seat (B9 moment-loaded, gates-sock.json {"aft (gravity down the 10-deg seat)": 9.88, "centred": 9.87, "fwd": 10.0}) + 5.0 - flex: shipping-wc 161.797 seat 9.87 -> 14.750, shipping-wc 161.797 seat 10.00 -> 14.880, stress 166.775 seat 9.87 -> 14.797, stress 166.775 seat 10.00 -> 14.927; roll 0.0030; band 15.0 +- 0.5, roll <= 0.3 (no peg pre-bias used) -> PASS
+CONTROL S-AXIS-b9: the b9 10-deg peg and pad seated (gear/g2/b9/gates gate-lines S-AXIS): world pitch 10.00; band 15.0 +- 0.5 -> FAIL (as required) NEGATIVE CONTROL OK
+GATE STRESS: sigma = W d / Z on every deposited perpendicular section (neck + pad + peg root along the axis), both CGs: max 0.769 MPa at neck x 13.73 z 25.68 (M 50.3 N mm, Z 65.46 mm3); shipping-wc 161.797 0.769, stress 166.775 0.572; cap 8 -> PASS
+CONTROL STRESS-neckx0.4: every section scaled x0.4 (Z x 0.064): max 12.01 MPa at neck x 13.73 z 25.68 -> FAIL (as required) NEGATIVE CONTROL OK
+GATE MASS: stand plate slicer 21.39 g (deposited 21.05 g at 1.24 g/cm3); cap 30 g; time 1h 22m 18s = 82.3 min (cap 105.0 min) -> PASS
+INFO MASS has no control in B14 §2.2 ('-')
+GATE TIP: first-layer hull 155.7 x 63.7, stand 21.05 g + aircraft 272.84 g: shipping-wc 161.797 combined CG [-5.13, -0.0, 77.21] min 22.40 deg (edge normal [-0.01, 1.0]); stress 166.775 combined CG [-0.67, -0.0, 76.02] min 22.72 deg (edge normal [0.01, 1.0]) (min 15); min 12 -> PASS
+CONTROL TIP-front-cut: base cut 2.0 in front of the combined CG (x -7.13): shipping-wc 161.797 1.48 deg, stress 166.775 4.86 deg -> FAIL (as required) NEGATIVE CONTROL OK
+INFO gear /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n10/gear/g1/r9/e/prod: hang angles fitted table->hang (deg, rms): {"BL-bogie-A": [4.0, 0.0], "BL-bogie-B": [4.0, 0.0], "BR-bogie-A": [4.0, 0.0], "BR-bogie-B": [4.0, 0.0], "WL-bogie-A": [4.0, 0.0], "WL-bogie-B": [4.0, 0.0], "WR-bogie-A": [4.0, 0.0], "WR-bogie-B": [4.0, 0.0]}
+GATE S-HEIGHT: belly at M above the deposited base top 2.960: min 55.27 (target 48); lowest main tyre over the sweep -7..stop+1 at both seat extremes, both CGs: 41.46 at ('BL-bogie-A', -7.0); mins 45 / 25 -> PASS
+CONTROL S-HEIGHT-b9: b9 (HM 23.31, pitch 10, base 3.0) with this gear: belly 20.31, lowest tyre 8.00 -> FAIL (as required) NEGATIVE CONTROL OK
+CONTROL S-HEIGHT-M36: b10 with M at 36 above the base top: belly 36.15, lowest tyre 22.39 -> FAIL (as required) NEGATIVE CONTROL OK
+GATE G-STAND-PROP(ab): belly at M above the deposited base top 2.960: 55.27 in [54.5, 56.5]; lowest main tyre over the full sweep, both seat extremes, both CGs: 41.46 at ('BL-bogie-A', -7.0) (>= 40.5) -> PASS
+CONTROL G-STAND-PROP(ab)-c1-N10(-7.08): aircraft world z -7.08: belly 48.19, lowest tyre 34.38 -> FAIL (as required) NEGATIVE CONTROL OK
+CONTROL G-STAND-PROP(ab)-c2-aircraft+5.0: aircraft world z +5.00: belly 60.27, lowest tyre 46.46 -> FAIL (as required) NEGATIVE CONTROL OK
+CONTROL G-STAND-PROP(ab)-c3-aircraft-3.0: aircraft world z -3.00: belly 52.27, lowest tyre 38.46 -> FAIL (as required) NEGATIVE CONTROL OK
+GATE S-STAND: gear prod vs the deposited stand (986354 pts), seat poses ['shipping-wc 161.797 14.750', 'shipping-wc 161.797 14.880', 'stress 166.775 14.797', 'stress 166.775 14.927']: static (hang STLs, body +4.0) min 4.410 (BR-bogie-B hang 4.00, shipping-wc 161.797, pitch 14.750, at [0.54, 8.61, 54.91]); sweep -7..stop+1 min 4.410 (BR-bogie-B alpha 3.0, shipping-wc 161.797); mins 0.50 / 0.15 -> PASS
+CONTROL S-STAND-neck9.5: neck layers z 23.0..57.1 widened to |Y| 9.5: static 0.005 (BL-bogie-B), sweep 0.002 (BL-bogie-B 2.5) -> FAIL (as required) NEGATIVE CONTROL OK
+INFO neck half-width at gear height (z 23.0..55.1, below the pad flare): max 4.200 (B14 2.1 <= 4.0; the pad 4.2 is disclosed)
+INFO S-PRINT reader: 585 deposited keys -> 582 printed layers (merged same-Z keys at [2.48, 59.12, 68.96])
+GATE S-PRINT: support extrusions 0; isolated starts 0 []; neck lean (deposited centroid, 1.0 windows) max 37.22 at z 30.32 (<= 40); overhang (outline step vs 3 layers below) max 44.67 deg at (54.44, 0.356) (<= 45) -> PASS
+CONTROL S-PRINT-55deg: neck layers z 28.35..31.35 sheared 55 deg aft (-X, with the lean; rest shifted rigidly): lean 65.42, overhang 65.50 at (31.04, 0.79) -> FAIL (as required) NEGATIVE CONTROL OK
+CONTROL S-PRINT-tab: one deposited layer z 52.04 + a 2.0x2.0 tab at the +X pad edge: overhang 79.68 at (52.04, 1.976) -> FAIL (as required) NEGATIVE CONTROL OK
+GATE S-PRINT-CAD: stand-print.stl downward faces above the bed (z > 0.05): max 44.368 deg from vertical at [124.463, 130.661, 69.117]; 0 faces / 0.0000 mm2 steeper than 45 (== 0); excluded sub-micron slivers (altitude < 0.001) 999 / 0.000091 mm2 (INFO, disclosed) -> PASS
+CONTROL S-PRINT-CAD-tab: one-layer tab 2.0x2.0x0.12 at the neck +X side z 28.35: max 90.00 deg, 2 faces / 4.0000 mm2 steeper than 45 -> FAIL (as required) NEGATIVE CONTROL OK
+WORLD-DONE bad=[]
+MEMGUARD done rc 0 peak RSS 2.64 GB

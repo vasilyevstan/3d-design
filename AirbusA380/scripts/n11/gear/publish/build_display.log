@@ -1,0 +1,100 @@
+/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/publish/gear/scripts/n11/gear/publish/build_display.py:33: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  mt.use_nodes = True
+00:01.363  io.stl           | WARNING Removed 7774 degenerate triangles during import
+00:01.363  io.stl           | WARNING Removed 300 duplicate triangles during import
+00:02.735  io.stl           | WARNING Removed 4 duplicate triangles during import
+00:02.742  io.stl           | WARNING Removed 48 degenerate triangles during import
+00:02.743  io.stl           | WARNING Removed 10 degenerate triangles during import
+00:02.758  io.stl           | WARNING Removed 52 degenerate triangles during import
+00:02.762  io.stl           | WARNING Removed 14 degenerate triangles during import
+00:02.777  io.stl           | WARNING Removed 88 degenerate triangles during import
+00:02.779  io.stl           | WARNING Removed 4 degenerate triangles during import
+00:02.816  io.stl           | WARNING Removed 108 degenerate triangles during import
+00:02.820  io.stl           | WARNING Removed 10 degenerate triangles during import
+00:02.951  io.stl           | WARNING Removed 8 degenerate triangles during import
+00:02.951  io.stl           | WARNING Removed 1 duplicate triangles during import
+00:03.359  io.stl           | WARNING Removed 333 duplicate triangles during import
+PURGED 0
+PURGED 0
+PURGED 0
+Warning: Cannot set relative paths with an unsaved blend file
+WINDOWS 1 ['Stand'] context scene Stand
+Info: Saved as "AirbusA380.blend"
+SAVED /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/publish/gear/AirbusA380.blend objects 120 meshes 74 materials ['AMS1 white #F3F1E9', 'AMS2 charcoal #383C42', 'AMS3 alloy #A9ADB2', 'AMS4 red #CF263B']
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:31:22)
+Timer 'STL Import' took 1424.27 ms
+Timer 'STL Import' took 160.69 ms
+Timer 'STL Import' took 20.81 ms
+Timer 'STL Import' took 225.47 ms
+Timer 'STL Import' took 0.64 ms
+Timer 'STL Import' took 75.29 ms
+Timer 'STL Import' took 93.74 ms
+Timer 'STL Import' took 0.12 ms
+Timer 'STL Import' took 48583 ns
+Timer 'STL Import' took 1.38 ms
+Timer 'STL Import' took 0.80 ms
+Timer 'STL Import' took 11.72 ms
+Timer 'STL Import' took 3.12 ms
+Timer 'STL Import' took 1.60 ms
+Timer 'STL Import' took 12.04 ms
+Timer 'STL Import' took 1.47 ms
+Timer 'STL Import' took 0.72 ms
+Timer 'STL Import' took 32.73 ms
+Timer 'STL Import' took 3.05 ms
+Timer 'STL Import' took 0.77 ms
+Timer 'STL Import' took 23.39 ms
+Timer 'STL Import' took 1.07 ms
+Timer 'STL Import' took 1.03 ms
+Timer 'STL Import' took 51250 ns
+Timer 'STL Import' took 56.77 ms
+Timer 'STL Import' took 42.90 ms
+Timer 'STL Import' took 2.23 ms
+Timer 'STL Import' took 10.33 ms
+Timer 'STL Import' took 8.20 ms
+Timer 'STL Import' took 8.10 ms
+Timer 'STL Import' took 15.23 ms
+Timer 'STL Import' took 0.61 ms
+Timer 'STL Import' took 2.40 ms
+Timer 'STL Import' took 101.15 ms
+Timer 'STL Import' took 5.05 ms
+Timer 'STL Import' took 18.97 ms
+Timer 'STL Import' took 14.70 ms
+Timer 'STL Import' took 0.73 ms
+Timer 'STL Import' took 10.88 ms
+Timer 'STL Import' took 0.49 ms
+Timer 'STL Import' took 1.24 ms
+Timer 'STL Import' took 0.90 ms
+Timer 'STL Import' took 1.77 ms
+Timer 'STL Import' took 0.37 ms
+Timer 'STL Import' took 7.68 ms
+Timer 'STL Import' took 10.88 ms
+Timer 'STL Import' took 15.01 ms
+Timer 'STL Import' took 3.44 ms
+Timer 'STL Import' took 3.22 ms
+Timer 'STL Import' took 0.49 ms
+Timer 'STL Import' took 3.57 ms
+Timer 'STL Import' took 11.45 ms
+Timer 'STL Import' took 4.23 ms
+Timer 'STL Import' took 3.46 ms
+Timer 'STL Import' took 10.51 ms
+Timer 'STL Import' took 0.73 ms
+Timer 'STL Import' took 1.52 ms
+Timer 'STL Import' took 34.07 ms
+Timer 'STL Import' took 11.04 ms
+Timer 'STL Import' took 81.31 ms
+Timer 'STL Import' took 18.97 ms
+Timer 'STL Import' took 12.05 ms
+Timer 'STL Import' took 3.86 ms
+Timer 'STL Import' took 14.67 ms
+Timer 'STL Import' took 3.90 ms
+Timer 'STL Import' took 5.13 ms
+Timer 'STL Import' took 3.47 ms
+Timer 'STL Import' took 3.23 ms
+Timer 'STL Import' took 4.86 ms
+Timer 'STL Import' took 10.94 ms
+Timer 'STL Import' took 20.95 ms
+Timer 'STL Import' took 3.21 ms
+Timer 'STL Import' took 131.68 ms
+Timer 'STL Import' took 3.19 ms
+
+Blender quit

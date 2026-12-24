@@ -1,0 +1,17 @@
+ctl-cone40 INPUT ../s3a/build/stand-world.stl sha256 bebe1c8fb9ed068b
+ctl-cone40 INPUT ctl-cone40/stand-world.stl sha256 b7dc807e023a0497
+only got 32125/40000 samples!
+ctl-cone40 CAD XOR C-A below vol 0.0243 mm3 depth 0.0541 at [2.792, -3.159, 54.058]
+only got 27748/40000 samples!
+ctl-cone40 CAD XOR C-A band  vol 0.0007 mm3 depth 0.0486 at [5.577, 2.157, 55.695]
+only got 28860/40000 samples!
+ctl-cone40 CAD XOR C-A above vol 0.0000 mm3 depth 0.0373 at [-11.318, -2.685, 61.089]
+only got 32648/40000 samples!
+ctl-cone40 CAD XOR A-C below vol 0.0200 mm3 depth 0.0529 at [-5.417, -0.833, 53.978]
+ctl-cone40 CAD XOR A-C band  vol 14.9787 mm3 depth 0.3111 at [-11.313, -1.298, 60.707]
+only got 28481/40000 samples!
+ctl-cone40 CAD XOR A-C above vol 0.0047 mm3 depth 0.0061 at [4.28, -2.673, 68.439]
+ctl-cone40 CLAUSE 1 in-band depth 0.3111 (<= 0.09) -> FAIL
+ctl-cone40 CLAUSE 2 out-of-band CAD worst C-A below vol 0.0243 depth 0.0541 (each <= 0.05) -> FAIL
+CONTROL G-DIFF v2 ctl-cone40: clauses ['FAIL', 'FAIL', 'N/A', 'N/A'] -> FAIL
+NEGATIVE CONTROL OK

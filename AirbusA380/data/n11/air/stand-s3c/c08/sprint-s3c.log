@@ -1,0 +1,4 @@
+INPUT b10/s3c/sliced.3mf plate_1.gcode sha256 5875616950312f2699405283385f26cc1b726f2b07fb040d1c3cb6a5b06ba8bd
+INFO interior rings (infill cells) 5: max d 0.3383 at X 128.1701 Y 127.2834 (internal, not gated)
+boundary points 5928 (spacing <= 0.005)
+GATE S-PRINT-C08 s3c: max outward d 0.335459 over dz 0.360 = 42.979 deg at bed X 132.0446 Y 130.2512 Z 54.44 (<= 0.360 / 45.00) -> PASS

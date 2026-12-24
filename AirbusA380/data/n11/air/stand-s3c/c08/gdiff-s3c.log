@@ -1,0 +1,4 @@
+INPUT s3a/build/stand-world.stl sha256 bebe1c8fb9ed068b3bbf12ce850a29c56e452eacb0a14f91be55930059cf8e18
+INPUT s3c/stand-world.stl sha256 66dab09016238ec855a893d88d845ba01670f9b5ab4ec828c6352d1b214ee834
+XOR volumes: cand-s3a 0.0354 mm3, s3a-cand 7.3441 mm3; XOR z 53.644..69.443
+GATE G-DIFF s3c: XOR confined to Z 54.08..61.08: False (z 53.644..69.443); max depth normal to surface 0.0763 at [5.393, -4.146, 56.823] (<= 0.09); peg/socket triangles above Z 61.08 identical: False -> FAIL

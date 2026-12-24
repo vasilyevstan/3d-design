@@ -1,0 +1,9 @@
+00:00.425  blend            | Read blend: "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n10/publish/gear/AirbusA380.blend"
+00:02.688  render           | Saved: '/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/publish/gear/views/n11/_src/n10/rear-ams-shadow.png'
+RENDER rear-ams shadows=True /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/publish/gear/views/n11/_src/n10/rear-ams-shadow.png
+00:02.922  render           | Saved: '/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/finalwork/kit-b18/shadow/final-n10-noshadow.png'
+RENDER rear-ams shadows=False /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/finalwork/kit-b18/shadow/final-n10-noshadow.png
+DEPTH window 51x51 at px (800.00, 509.44), 0.2636 mm/px, 212633 tris from ['aft-white [Table]', 'aft-alloy [Table]', 'aft-red [Table]', 'Tail-spar-3 [Table]'], mapping err 0.000 px -> /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/publish/gear/scripts/n11/gear/publish/rear-ams-shadow-depth-n10.json
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:31:22)
+
+Blender quit

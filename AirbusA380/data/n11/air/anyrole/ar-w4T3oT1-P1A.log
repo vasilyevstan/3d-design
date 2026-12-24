@@ -1,0 +1,3 @@
+FIT bed->body side -1 residual 1.01e-11
+FIT bed->body side 1 residual 5.63e-12
+anyrole ../w4/T3oT1-P1A/aft.gcode.3mf:1 C: 5661670 samples (5661670 near the dump), roles [2197042, 3464137, 491]

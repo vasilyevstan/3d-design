@@ -1,0 +1,63 @@
+G-VIS T1 tail: 1603 changed px, footprint 0.07693 mm/px at depth 205.1 mm, area 9.487 mm2
+G-VIS T1 tail-stbd: 1597 changed px, footprint 0.07693 mm/px at depth 205.1 mm, area 9.451 mm2
+G-VIS T1 rear: 58 changed px, footprint 0.26365 mm/px, area 4.032 mm2
+G-VIS T1 plan: 0 changed px, footprint 0.26706 mm/px, area 0.000 mm2
+G-VIS T1 stand-side: 0 changed px, footprint 0.28396 mm/px, area 0.000 mm2
+G-VIS T1 side: 8 changed px, footprint 0.24433 mm/px, area 0.478 mm2
+GATE G-VIS T1 PASS: best camera tail-ams 9.487 mm2 changed projected area (>= 2.0 mm2; 1603 px > 10/255)
+G-VIS T2 tail: 511 changed px, footprint 0.07693 mm/px at depth 205.1 mm, area 3.024 mm2
+G-VIS T2 tail-stbd: 506 changed px, footprint 0.07693 mm/px at depth 205.1 mm, area 2.995 mm2
+G-VIS T2 rear: 20 changed px, footprint 0.26365 mm/px, area 1.390 mm2
+G-VIS T2 plan: 0 changed px, footprint 0.26706 mm/px, area 0.000 mm2
+G-VIS T2 stand-side: 8 changed px, footprint 0.28396 mm/px, area 0.645 mm2
+G-VIS T2 side: 13 changed px, footprint 0.24433 mm/px, area 0.776 mm2
+GATE G-VIS T2 PASS: best camera tail-ams 3.024 mm2 changed projected area (>= 2.0 mm2; 511 px > 10/255)
+G-VIS T3 tail: 710 changed px, footprint 0.07693 mm/px at depth 205.1 mm, area 4.202 mm2
+G-VIS T3 tail-stbd: 683 changed px, footprint 0.07693 mm/px at depth 205.1 mm, area 4.042 mm2
+G-VIS T3 rear: 18 changed px, footprint 0.26365 mm/px, area 1.251 mm2
+G-VIS T3 plan: 0 changed px, footprint 0.26706 mm/px, area 0.000 mm2
+G-VIS T3 stand-side: 1 changed px, footprint 0.28396 mm/px, area 0.081 mm2
+G-VIS T3 side: 12 changed px, footprint 0.24433 mm/px, area 0.716 mm2
+GATE G-VIS T3 PASS: best camera tail-ams 4.202 mm2 changed projected area (>= 2.0 mm2; 710 px > 10/255)
+G-VIS T4 tail: 2 changed px, footprint 0.07693 mm/px at depth 205.1 mm, area 0.012 mm2
+G-VIS T4 tail-stbd: 4 changed px, footprint 0.07693 mm/px at depth 205.1 mm, area 0.024 mm2
+G-VIS T4 rear: 12 changed px, footprint 0.26365 mm/px, area 0.834 mm2
+G-VIS T4 plan: 25 changed px, footprint 0.26706 mm/px, area 1.783 mm2
+G-VIS T4 stand-side: 0 changed px, footprint 0.28396 mm/px, area 0.000 mm2
+G-VIS T4 side: 25 changed px, footprint 0.24433 mm/px, area 1.492 mm2
+GATE G-VIS T4 FAIL: best camera plan-ams 1.783 mm2 changed projected area (>= 2.0 mm2; 25 px > 10/255)
+G-VIS T7 tail: 1367 changed px, footprint 0.07693 mm/px at depth 205.1 mm, area 8.090 mm2
+G-VIS T7 tail-stbd: 1458 changed px, footprint 0.07693 mm/px at depth 205.1 mm, area 8.629 mm2
+G-VIS T7 rear: 217 changed px, footprint 0.26365 mm/px, area 15.084 mm2
+G-VIS T7 plan: 45 changed px, footprint 0.26706 mm/px, area 3.209 mm2
+G-VIS T7 stand-side: 59 changed px, footprint 0.28396 mm/px, area 4.757 mm2
+G-VIS T7 side: 81 changed px, footprint 0.24433 mm/px, area 4.835 mm2
+GATE G-VIS T7 PASS: best camera rear-ams 15.084 mm2 changed projected area (>= 2.0 mm2; 217 px > 10/255)
+G-VIS M5 tail: 315 changed px, footprint 0.07901 mm/px at depth 210.7 mm, area 1.966 mm2
+G-VIS M5 tail-stbd: 396 changed px, footprint 0.07901 mm/px at depth 210.7 mm, area 2.472 mm2
+G-VIS M5 rear: 46 changed px, footprint 0.26365 mm/px, area 3.197 mm2
+G-VIS M5 plan: 59 changed px, footprint 0.26706 mm/px, area 4.208 mm2
+G-VIS M5 stand-side: 0 changed px, footprint 0.28396 mm/px, area 0.000 mm2
+G-VIS M5 side: 0 changed px, footprint 0.24433 mm/px, area 0.000 mm2
+GATE G-VIS M5 PASS: best camera plan-ams 4.208 mm2 changed projected area (>= 2.0 mm2; 59 px > 10/255)
+G-VIS T5 tail: 3033 changed px, footprint 0.08153 mm/px at depth 217.4 mm, area 20.163 mm2
+G-VIS T5 tail-stbd: 3029 changed px, footprint 0.08153 mm/px at depth 217.4 mm, area 20.137 mm2
+G-VIS T5 rear: 290 changed px, footprint 0.26365 mm/px, area 20.158 mm2
+G-VIS T5 plan: 463 changed px, footprint 0.26706 mm/px, area 33.021 mm2
+G-VIS T5 stand-side: 164 changed px, footprint 0.28396 mm/px, area 13.224 mm2
+G-VIS T5 side: 255 changed px, footprint 0.24433 mm/px, area 15.222 mm2
+GATE G-VIS T5 PASS: best camera plan-ams 33.021 mm2 changed projected area (>= 2.0 mm2; 463 px > 10/255)
+G-VIS T6 tail: 1115 changed px, footprint 0.08153 mm/px at depth 217.4 mm, area 7.412 mm2
+G-VIS T6 tail-stbd: 1114 changed px, footprint 0.08153 mm/px at depth 217.4 mm, area 7.406 mm2
+G-VIS T6 rear: 76 changed px, footprint 0.26365 mm/px, area 5.283 mm2
+G-VIS T6 plan: 157 changed px, footprint 0.26706 mm/px, area 11.197 mm2
+G-VIS T6 stand-side: 81 changed px, footprint 0.28396 mm/px, area 6.531 mm2
+G-VIS T6 side: 132 changed px, footprint 0.24433 mm/px, area 7.880 mm2
+GATE G-VIS T6 PASS: best camera plan-ams 11.197 mm2 changed projected area (>= 2.0 mm2; 157 px > 10/255)
+G-VIS M5-fb1 tail: 386 changed px, footprint 0.07901 mm/px at depth 210.7 mm, area 2.409 mm2
+G-VIS M5-fb1 tail-stbd: 396 changed px, footprint 0.07901 mm/px at depth 210.7 mm, area 2.472 mm2
+G-VIS M5-fb1 rear: 47 changed px, footprint 0.26365 mm/px, area 3.267 mm2
+G-VIS M5-fb1 plan: 65 changed px, footprint 0.26706 mm/px, area 4.636 mm2
+G-VIS M5-fb1 stand-side: 0 changed px, footprint 0.28396 mm/px, area 0.000 mm2
+G-VIS M5-fb1 side: 0 changed px, footprint 0.24433 mm/px, area 0.000 mm2
+GATE G-VIS M5-fb1 PASS: best camera plan-ams 4.636 mm2 changed projected area (>= 2.0 mm2; 65 px > 10/255)

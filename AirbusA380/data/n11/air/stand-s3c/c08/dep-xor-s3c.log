@@ -1,0 +1,5 @@
+INPUT s3a/build/sliced.3mf plate_1.gcode sha256 be52b0e414024b4c
+INPUT s3c/sliced.3mf plate_1.gcode sha256 5875616950312f26
+Z < 54.08: 449 layers; outline-union XOR max 0.0921 mm2 at Z 53.96 (areas 37.372 / 37.361), Hausdorff max 0.7905 mm; layers with XOR > 0.01 mm2: 3
+Z 54.08-61.22 band: 61 layers; outline-union XOR max 6.2400 mm2 at Z 54.44 (areas 46.610 / 44.180), Hausdorff max 1.0830 mm; layers with XOR > 0.01 mm2: 60
+Z > 61.22 peg/socket: 72 layers; outline-union XOR max 0.0255 mm2 at Z 68.48 (areas 41.898 / 41.885), Hausdorff max 0.4706 mm; layers with XOR > 0.01 mm2: 1

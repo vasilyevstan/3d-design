@@ -1,0 +1,6 @@
+G-BLEND-CLEAN: ghosts 0, hidden meshes 0, AMS materials 4 (kit set 4: AMS1 white #F3F1E9, AMS2 charcoal #383C42, AMS3 alloy #A9ADB2, AMS4 red #CF263B), display floor none, orphans 0, tri counts = STL facets - importer-dropped {'Stand': 3663872, 'Table': 3577143} True, source sha/path mismatches 0 -> PASS
+TABLE tyres 22 floor z -0.0000 max gap 0.0000 -> ALL DOWN
+STAND theta_w from blend: {'WR': (-11.302, 0.0002), 'WL': (-11.277, 0.0004), 'BR': (-11.154, 0.0005), 'BL': (-11.243, -0.0003)} stand base z -0.0
+DISPLAY FLOOR [] -> OK
+objects outside kit list (besides the display floor) 0 | orphans 0 | tri mismatches 0 | vert mismatches 0 | tris {'Stand': 3663872, 'Table': 3577143} = STL facets {'Stand': 3672626, 'Table': 3585564} - importer-dropped degenerate/duplicate {'Stand': 8754, 'Table': 8421} | problems []
+BLEND /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/publish/gear/AirbusA380.blend sha256 0f02364e9447be4920328bed9474809ddb00cb0ba198a304413f1d619238a551 -> PASS

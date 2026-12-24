@@ -1,0 +1,4023 @@
+{
+ "file": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/publish/gear/scripts/n11/gear/publish/blendcheck/controls/ghost.blend",
+ "blender": "5.2.3 LTS",
+ "scenes": [
+  {
+   "name": "Stand",
+   "camera": "View 1 stand side (626d075 camera)",
+   "engine": "BLENDER_WORKBENCH",
+   "samples": 64,
+   "view_transform": "AgX",
+   "res": [
+    1600,
+    1000
+   ],
+   "world": "Views world",
+   "filepath": "//render-stand-",
+   "collections": [
+    "Stand airframe N11 kit-b18 (f139c fore + T3oT1 aft, graft B stabilisers)",
+    "Stand gear d9 prod",
+    "Stand stand b10-s3c",
+    "Stand cameras"
+   ],
+   "n_objects": 63,
+   "n_mesh": 59,
+   "cameras": [
+    "View 1 stand side (626d075 camera)",
+    "View 2 main gear (626d075 liftoff zoom)",
+    "View 2b main gear port side ortho",
+    "View 3 stand 3-4 low front-left"
+   ],
+   "lights": [],
+   "hidden": [],
+   "excluded_collections": []
+  },
+  {
+   "name": "Table",
+   "camera": "View 4 table side pitch 0",
+   "engine": "BLENDER_WORKBENCH",
+   "samples": 64,
+   "view_transform": "AgX",
+   "res": [
+    1600,
+    1000
+   ],
+   "world": "Views world",
+   "filepath": "//render-table-",
+   "collections": [
+    "Table airframe N11 kit-b18 (f139c fore + T3oT1 aft, graft B stabilisers)",
+    "Table gear d9 prod",
+    "Table cameras"
+   ],
+   "n_objects": 58,
+   "n_mesh": 57,
+   "cameras": [
+    "View 4 table side pitch 0"
+   ],
+   "lights": [],
+   "hidden": [],
+   "excluded_collections": []
+  }
+ ],
+ "objects": [
+  {
+   "name": "Aft-spar-3 [Stand]",
+   "type": "MESH",
+   "data": "Aft-spar-3",
+   "scenes": [
+    "Stand"
+   ],
+   "collections": [
+    "Stand airframe N11 kit-b18 (f139c fore + T3oT1 aft, graft B stabilisers)"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 10,
+   "tris": 16,
+   "polys": 16,
+   "materials": [
+    "AMS3 alloy #A9ADB2"
+   ],
+   "mesh_users": 2,
+   "stl": "n11/gear/kitrows/kit-b18/Aft-spar-3.stl",
+   "stl_facets": 16,
+   "stl_degenerate": 0,
+   "stl_duplicate": 0,
+   "tris_expected": 16,
+   "verts_expected": 10,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 4.198507866703949e-06,
+   "source_ok": true
+  },
+  {
+   "name": "Aft-spar-3 [Table]",
+   "type": "MESH",
+   "data": "Aft-spar-3",
+   "scenes": [
+    "Table"
+   ],
+   "collections": [
+    "Table airframe N11 kit-b18 (f139c fore + T3oT1 aft, graft B stabilisers)"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 10,
+   "tris": 16,
+   "polys": 16,
+   "materials": [
+    "AMS3 alloy #A9ADB2"
+   ],
+   "mesh_users": 2,
+   "stl": "n11/gear/kitrows/kit-b18/Aft-spar-3.stl",
+   "stl_facets": 16,
+   "stl_degenerate": 0,
+   "stl_duplicate": 0,
+   "tris_expected": 16,
+   "verts_expected": 10,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 0.0,
+   "source_ok": true
+  },
+  {
+   "name": "BL-bogie-A-alloy [Stand]",
+   "type": "MESH",
+   "data": "BL-bogie-A__hang__alloy",
+   "scenes": [
+    "Stand"
+   ],
+   "collections": [
+    "Stand gear d9 prod"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 11519,
+   "tris": 23022,
+   "polys": 23022,
+   "materials": [
+    "AMS3 alloy #A9ADB2"
+   ],
+   "mesh_users": 1,
+   "stl": "n11/gear/kitrows/kit-b18/BL-bogie-A__hang__alloy.stl",
+   "stl_facets": 23022,
+   "stl_degenerate": 0,
+   "stl_duplicate": 0,
+   "tris_expected": 23022,
+   "verts_expected": 11519,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 3.129248838718013e-06,
+   "source_ok": true
+  },
+  {
+   "name": "BL-bogie-A-alloy [Table]",
+   "type": "MESH",
+   "data": "BL-bogie-A__table__alloy",
+   "scenes": [
+    "Table"
+   ],
+   "collections": [
+    "Table gear d9 prod"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 11519,
+   "tris": 23022,
+   "polys": 23022,
+   "materials": [
+    "AMS3 alloy #A9ADB2"
+   ],
+   "mesh_users": 1,
+   "stl": "n11/gear/kitrows/kit-b18/BL-bogie-A__table__alloy.stl",
+   "stl_facets": 23022,
+   "stl_degenerate": 0,
+   "stl_duplicate": 0,
+   "tris_expected": 23022,
+   "verts_expected": 11519,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 0.0,
+   "source_ok": true
+  },
+  {
+   "name": "BL-bogie-A-charcoal [Stand]",
+   "type": "MESH",
+   "data": "BL-bogie-A__hang__charcoal",
+   "scenes": [
+    "Stand"
+   ],
+   "collections": [
+    "Stand gear d9 prod"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 13830,
+   "tris": 27648,
+   "polys": 27648,
+   "materials": [
+    "AMS2 charcoal #383C42"
+   ],
+   "mesh_users": 1,
+   "stl": "n11/gear/kitrows/kit-b18/BL-bogie-A__hang__charcoal.stl",
+   "stl_facets": 27648,
+   "stl_degenerate": 0,
+   "stl_duplicate": 0,
+   "tris_expected": 27648,
+   "verts_expected": 13830,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 3.129248838718013e-06,
+   "source_ok": true
+  },
+  {
+   "name": "BL-bogie-A-charcoal [Table]",
+   "type": "MESH",
+   "data": "BL-bogie-A__table__charcoal",
+   "scenes": [
+    "Table"
+   ],
+   "collections": [
+    "Table gear d9 prod"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 13830,
+   "tris": 27648,
+   "polys": 27648,
+   "materials": [
+    "AMS2 charcoal #383C42"
+   ],
+   "mesh_users": 1,
+   "stl": "n11/gear/kitrows/kit-b18/BL-bogie-A__table__charcoal.stl",
+   "stl_facets": 27648,
+   "stl_degenerate": 0,
+   "stl_duplicate": 0,
+   "tris_expected": 27648,
+   "verts_expected": 13830,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 0.0,
+   "source_ok": true
+  },
+  {
+   "name": "BL-bogie-B-alloy [Stand]",
+   "type": "MESH",
+   "data": "BL-bogie-B__hang__alloy",
+   "scenes": [
+    "Stand"
+   ],
+   "collections": [
+    "Stand gear d9 prod"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 11319,
+   "tris": 22622,
+   "polys": 22622,
+   "materials": [
+    "AMS3 alloy #A9ADB2"
+   ],
+   "mesh_users": 1,
+   "stl": "n11/gear/kitrows/kit-b18/BL-bogie-B__hang__alloy.stl",
+   "stl_facets": 22622,
+   "stl_degenerate": 0,
+   "stl_duplicate": 0,
+   "tris_expected": 22622,
+   "verts_expected": 11319,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 3.129248838718013e-06,
+   "source_ok": true
+  },
+  {
+   "name": "BL-bogie-B-alloy [Table]",
+   "type": "MESH",
+   "data": "BL-bogie-B__table__alloy",
+   "scenes": [
+    "Table"
+   ],
+   "collections": [
+    "Table gear d9 prod"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 11319,
+   "tris": 22622,
+   "polys": 22622,
+   "materials": [
+    "AMS3 alloy #A9ADB2"
+   ],
+   "mesh_users": 1,
+   "stl": "n11/gear/kitrows/kit-b18/BL-bogie-B__table__alloy.stl",
+   "stl_facets": 22622,
+   "stl_degenerate": 0,
+   "stl_duplicate": 0,
+   "tris_expected": 22622,
+   "verts_expected": 11319,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 0.0,
+   "source_ok": true
+  },
+  {
+   "name": "BL-bogie-B-charcoal [Stand]",
+   "type": "MESH",
+   "data": "BL-bogie-B__hang__charcoal",
+   "scenes": [
+    "Stand"
+   ],
+   "collections": [
+    "Stand gear d9 prod"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 13830,
+   "tris": 27648,
+   "polys": 27648,
+   "materials": [
+    "AMS2 charcoal #383C42"
+   ],
+   "mesh_users": 1,
+   "stl": "n11/gear/kitrows/kit-b18/BL-bogie-B__hang__charcoal.stl",
+   "stl_facets": 27648,
+   "stl_degenerate": 0,
+   "stl_duplicate": 0,
+   "tris_expected": 27648,
+   "verts_expected": 13830,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 3.129248838718013e-06,
+   "source_ok": true
+  },
+  {
+   "name": "BL-bogie-B-charcoal [Table]",
+   "type": "MESH",
+   "data": "BL-bogie-B__table__charcoal",
+   "scenes": [
+    "Table"
+   ],
+   "collections": [
+    "Table gear d9 prod"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 13830,
+   "tris": 27648,
+   "polys": 27648,
+   "materials": [
+    "AMS2 charcoal #383C42"
+   ],
+   "mesh_users": 1,
+   "stl": "n11/gear/kitrows/kit-b18/BL-bogie-B__table__charcoal.stl",
+   "stl_facets": 27648,
+   "stl_degenerate": 0,
+   "stl_duplicate": 0,
+   "tris_expected": 27648,
+   "verts_expected": 13830,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 0.0,
+   "source_ok": true
+  },
+  {
+   "name": "BL-leg-lower-alloy [Stand]",
+   "type": "MESH",
+   "data": "BL-leg-lower__fixed__alloy",
+   "scenes": [
+    "Stand"
+   ],
+   "collections": [
+    "Stand gear d9 prod"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 1452,
+   "tris": 2904,
+   "polys": 2904,
+   "materials": [
+    "AMS3 alloy #A9ADB2"
+   ],
+   "mesh_users": 2,
+   "stl": "n11/gear/kitrows/kit-b18/BL-leg-lower__fixed__alloy.stl",
+   "stl_facets": 2904,
+   "stl_degenerate": 0,
+   "stl_duplicate": 0,
+   "tris_expected": 2904,
+   "verts_expected": 1452,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 4.198507866703949e-06,
+   "source_ok": true
+  },
+  {
+   "name": "BL-leg-lower-alloy [Table]",
+   "type": "MESH",
+   "data": "BL-leg-lower__fixed__alloy",
+   "scenes": [
+    "Table"
+   ],
+   "collections": [
+    "Table gear d9 prod"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 1452,
+   "tris": 2904,
+   "polys": 2904,
+   "materials": [
+    "AMS3 alloy #A9ADB2"
+   ],
+   "mesh_users": 2,
+   "stl": "n11/gear/kitrows/kit-b18/BL-leg-lower__fixed__alloy.stl",
+   "stl_facets": 2904,
+   "stl_degenerate": 0,
+   "stl_duplicate": 0,
+   "tris_expected": 2904,
+   "verts_expected": 1452,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 0.0,
+   "source_ok": true
+  },
+  {
+   "name": "BL-leg-upper-white [Stand]",
+   "type": "MESH",
+   "data": "BL-leg-upper__fixed__white",
+   "scenes": [
+    "Stand"
+   ],
+   "collections": [
+    "Stand gear d9 prod"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 3283,
+   "tris": 6562,
+   "polys": 6562,
+   "materials": [
+    "AMS1 white #F3F1E9"
+   ],
+   "mesh_users": 2,
+   "stl": "n11/gear/kitrows/kit-b18/BL-leg-upper__fixed__white.stl",
+   "stl_facets": 6562,
+   "stl_degenerate": 0,
+   "stl_duplicate": 0,
+   "tris_expected": 6562,
+   "verts_expected": 3283,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 4.198507866703949e-06,
+   "source_ok": true
+  },
+  {
+   "name": "BL-leg-upper-white [Table]",
+   "type": "MESH",
+   "data": "BL-leg-upper__fixed__white",
+   "scenes": [
+    "Table"
+   ],
+   "collections": [
+    "Table gear d9 prod"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 3283,
+   "tris": 6562,
+   "polys": 6562,
+   "materials": [
+    "AMS1 white #F3F1E9"
+   ],
+   "mesh_users": 2,
+   "stl": "n11/gear/kitrows/kit-b18/BL-leg-upper__fixed__white.stl",
+   "stl_facets": 6562,
+   "stl_degenerate": 0,
+   "stl_duplicate": 0,
+   "tris_expected": 6562,
+   "verts_expected": 3283,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 0.0,
+   "source_ok": true
+  },
+  {
+   "name": "BR-bogie-A-alloy [Stand]",
+   "type": "MESH",
+   "data": "BR-bogie-A__hang__alloy",
+   "scenes": [
+    "Stand"
+   ],
+   "collections": [
+    "Stand gear d9 prod"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 11517,
+   "tris": 23018,
+   "polys": 23018,
+   "materials": [
+    "AMS3 alloy #A9ADB2"
+   ],
+   "mesh_users": 1,
+   "stl": "n11/gear/kitrows/kit-b18/BR-bogie-A__hang__alloy.stl",
+   "stl_facets": 23018,
+   "stl_degenerate": 0,
+   "stl_duplicate": 0,
+   "tris_expected": 23018,
+   "verts_expected": 11517,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 1.5690881127738976e-06,
+   "source_ok": true
+  },
+  {
+   "name": "BR-bogie-A-alloy [Table]",
+   "type": "MESH",
+   "data": "BR-bogie-A__table__alloy",
+   "scenes": [
+    "Table"
+   ],
+   "collections": [
+    "Table gear d9 prod"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 11517,
+   "tris": 23018,
+   "polys": 23018,
+   "materials": [
+    "AMS3 alloy #A9ADB2"
+   ],
+   "mesh_users": 1,
+   "stl": "n11/gear/kitrows/kit-b18/BR-bogie-A__table__alloy.stl",
+   "stl_facets": 23018,
+   "stl_degenerate": 0,
+   "stl_duplicate": 0,
+   "tris_expected": 23018,
+   "verts_expected": 11517,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 0.0,
+   "source_ok": true
+  },
+  {
+   "name": "BR-bogie-A-charcoal [Stand]",
+   "type": "MESH",
+   "data": "BR-bogie-A__hang__charcoal",
+   "scenes": [
+    "Stand"
+   ],
+   "collections": [
+    "Stand gear d9 prod"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 13830,
+   "tris": 27648,
+   "polys": 27648,
+   "materials": [
+    "AMS2 charcoal #383C42"
+   ],
+   "mesh_users": 1,
+   "stl": "n11/gear/kitrows/kit-b18/BR-bogie-A__hang__charcoal.stl",
+   "stl_facets": 27648,
+   "stl_degenerate": 0,
+   "stl_duplicate": 0,
+   "tris_expected": 27648,
+   "verts_expected": 13830,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 1.5690881127738976e-06,
+   "source_ok": true
+  },
+  {
+   "name": "BR-bogie-A-charcoal [Table]",
+   "type": "MESH",
+   "data": "BR-bogie-A__table__charcoal",
+   "scenes": [
+    "Table"
+   ],
+   "collections": [
+    "Table gear d9 prod"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 13830,
+   "tris": 27648,
+   "polys": 27648,
+   "materials": [
+    "AMS2 charcoal #383C42"
+   ],
+   "mesh_users": 1,
+   "stl": "n11/gear/kitrows/kit-b18/BR-bogie-A__table__charcoal.stl",
+   "stl_facets": 27648,
+   "stl_degenerate": 0,
+   "stl_duplicate": 0,
+   "tris_expected": 27648,
+   "verts_expected": 13830,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 0.0,
+   "source_ok": true
+  },
+  {
+   "name": "BR-bogie-B-alloy [Stand]",
+   "type": "MESH",
+   "data": "BR-bogie-B__hang__alloy",
+   "scenes": [
+    "Stand"
+   ],
+   "collections": [
+    "Stand gear d9 prod"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 11321,
+   "tris": 22626,
+   "polys": 22626,
+   "materials": [
+    "AMS3 alloy #A9ADB2"
+   ],
+   "mesh_users": 1,
+   "stl": "n11/gear/kitrows/kit-b18/BR-bogie-B__hang__alloy.stl",
+   "stl_facets": 22626,
+   "stl_degenerate": 0,
+   "stl_duplicate": 0,
+   "tris_expected": 22626,
+   "verts_expected": 11321,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 1.5690881127738976e-06,
+   "source_ok": true
+  },
+  {
+   "name": "BR-bogie-B-alloy [Table]",
+   "type": "MESH",
+   "data": "BR-bogie-B__table__alloy",
+   "scenes": [
+    "Table"
+   ],
+   "collections": [
+    "Table gear d9 prod"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 11321,
+   "tris": 22626,
+   "polys": 22626,
+   "materials": [
+    "AMS3 alloy #A9ADB2"
+   ],
+   "mesh_users": 1,
+   "stl": "n11/gear/kitrows/kit-b18/BR-bogie-B__table__alloy.stl",
+   "stl_facets": 22626,
+   "stl_degenerate": 0,
+   "stl_duplicate": 0,
+   "tris_expected": 22626,
+   "verts_expected": 11321,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 0.0,
+   "source_ok": true
+  },
+  {
+   "name": "BR-bogie-B-charcoal [Stand]",
+   "type": "MESH",
+   "data": "BR-bogie-B__hang__charcoal",
+   "scenes": [
+    "Stand"
+   ],
+   "collections": [
+    "Stand gear d9 prod"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 13830,
+   "tris": 27648,
+   "polys": 27648,
+   "materials": [
+    "AMS2 charcoal #383C42"
+   ],
+   "mesh_users": 1,
+   "stl": "n11/gear/kitrows/kit-b18/BR-bogie-B__hang__charcoal.stl",
+   "stl_facets": 27648,
+   "stl_degenerate": 0,
+   "stl_duplicate": 0,
+   "tris_expected": 27648,
+   "verts_expected": 13830,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 1.5690881127738976e-06,
+   "source_ok": true
+  },
+  {
+   "name": "BR-bogie-B-charcoal [Table]",
+   "type": "MESH",
+   "data": "BR-bogie-B__table__charcoal",
+   "scenes": [
+    "Table"
+   ],
+   "collections": [
+    "Table gear d9 prod"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 13830,
+   "tris": 27648,
+   "polys": 27648,
+   "materials": [
+    "AMS2 charcoal #383C42"
+   ],
+   "mesh_users": 1,
+   "stl": "n11/gear/kitrows/kit-b18/BR-bogie-B__table__charcoal.stl",
+   "stl_facets": 27648,
+   "stl_degenerate": 0,
+   "stl_duplicate": 0,
+   "tris_expected": 27648,
+   "verts_expected": 13830,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 0.0,
+   "source_ok": true
+  },
+  {
+   "name": "BR-leg-lower-alloy [Stand]",
+   "type": "MESH",
+   "data": "BR-leg-lower__fixed__alloy",
+   "scenes": [
+    "Stand"
+   ],
+   "collections": [
+    "Stand gear d9 prod"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 1452,
+   "tris": 2904,
+   "polys": 2904,
+   "materials": [
+    "AMS3 alloy #A9ADB2"
+   ],
+   "mesh_users": 2,
+   "stl": "n11/gear/kitrows/kit-b18/BR-leg-lower__fixed__alloy.stl",
+   "stl_facets": 2904,
+   "stl_degenerate": 0,
+   "stl_duplicate": 0,
+   "tris_expected": 2904,
+   "verts_expected": 1452,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 4.198507866703949e-06,
+   "source_ok": true
+  },
+  {
+   "name": "BR-leg-lower-alloy [Table]",
+   "type": "MESH",
+   "data": "BR-leg-lower__fixed__alloy",
+   "scenes": [
+    "Table"
+   ],
+   "collections": [
+    "Table gear d9 prod"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 1452,
+   "tris": 2904,
+   "polys": 2904,
+   "materials": [
+    "AMS3 alloy #A9ADB2"
+   ],
+   "mesh_users": 2,
+   "stl": "n11/gear/kitrows/kit-b18/BR-leg-lower__fixed__alloy.stl",
+   "stl_facets": 2904,
+   "stl_degenerate": 0,
+   "stl_duplicate": 0,
+   "tris_expected": 2904,
+   "verts_expected": 1452,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 0.0,
+   "source_ok": true
+  },
+  {
+   "name": "BR-leg-upper-white [Stand]",
+   "type": "MESH",
+   "data": "BR-leg-upper__fixed__white",
+   "scenes": [
+    "Stand"
+   ],
+   "collections": [
+    "Stand gear d9 prod"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 3283,
+   "tris": 6562,
+   "polys": 6562,
+   "materials": [
+    "AMS1 white #F3F1E9"
+   ],
+   "mesh_users": 2,
+   "stl": "n11/gear/kitrows/kit-b18/BR-leg-upper__fixed__white.stl",
+   "stl_facets": 6562,
+   "stl_degenerate": 0,
+   "stl_duplicate": 0,
+   "tris_expected": 6562,
+   "verts_expected": 3283,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 4.198507866703949e-06,
+   "source_ok": true
+  },
+  {
+   "name": "BR-leg-upper-white [Table]",
+   "type": "MESH",
+   "data": "BR-leg-upper__fixed__white",
+   "scenes": [
+    "Table"
+   ],
+   "collections": [
+    "Table gear d9 prod"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 3283,
+   "tris": 6562,
+   "polys": 6562,
+   "materials": [
+    "AMS1 white #F3F1E9"
+   ],
+   "mesh_users": 2,
+   "stl": "n11/gear/kitrows/kit-b18/BR-leg-upper__fixed__white.stl",
+   "stl_facets": 6562,
+   "stl_degenerate": 0,
+   "stl_duplicate": 0,
+   "tris_expected": 6562,
+   "verts_expected": 3283,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 0.0,
+   "source_ok": true
+  },
+  {
+   "name": "Forward-spar-3 [Stand]",
+   "type": "MESH",
+   "data": "Forward-spar-3",
+   "scenes": [
+    "Stand"
+   ],
+   "collections": [
+    "Stand airframe N11 kit-b18 (f139c fore + T3oT1 aft, graft B stabilisers)"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 10,
+   "tris": 16,
+   "polys": 16,
+   "materials": [
+    "AMS3 alloy #A9ADB2"
+   ],
+   "mesh_users": 2,
+   "stl": "n11/gear/kitrows/kit-b18/Forward-spar-3.stl",
+   "stl_facets": 16,
+   "stl_degenerate": 0,
+   "stl_duplicate": 0,
+   "tris_expected": 16,
+   "verts_expected": 10,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 4.198507866703949e-06,
+   "source_ok": true
+  },
+  {
+   "name": "Forward-spar-3 [Table]",
+   "type": "MESH",
+   "data": "Forward-spar-3",
+   "scenes": [
+    "Table"
+   ],
+   "collections": [
+    "Table airframe N11 kit-b18 (f139c fore + T3oT1 aft, graft B stabilisers)"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 10,
+   "tris": 16,
+   "polys": 16,
+   "materials": [
+    "AMS3 alloy #A9ADB2"
+   ],
+   "mesh_users": 2,
+   "stl": "n11/gear/kitrows/kit-b18/Forward-spar-3.stl",
+   "stl_facets": 16,
+   "stl_degenerate": 0,
+   "stl_duplicate": 0,
+   "tris_expected": 16,
+   "verts_expected": 10,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 0.0,
+   "source_ok": true
+  },
+  {
+   "name": "GP7270-InL-1 [Stand]",
+   "type": "MESH",
+   "data": "GP7270-InL-1",
+   "scenes": [
+    "Stand"
+   ],
+   "collections": [
+    "Stand airframe N11 kit-b18 (f139c fore + T3oT1 aft, graft B stabilisers)"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 3897,
+   "tris": 7794,
+   "polys": 7794,
+   "materials": [
+    "AMS1 white #F3F1E9"
+   ],
+   "mesh_users": 2,
+   "stl": "n11/gear/kitrows/kit-b18/GP7270-InL-1.stl",
+   "stl_facets": 7842,
+   "stl_degenerate": 48,
+   "stl_duplicate": 0,
+   "tris_expected": 7794,
+   "verts_expected": 3897,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 4.198507866703949e-06,
+   "source_ok": true
+  },
+  {
+   "name": "GP7270-InL-1 [Table]",
+   "type": "MESH",
+   "data": "GP7270-InL-1",
+   "scenes": [
+    "Table"
+   ],
+   "collections": [
+    "Table airframe N11 kit-b18 (f139c fore + T3oT1 aft, graft B stabilisers)"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 3897,
+   "tris": 7794,
+   "polys": 7794,
+   "materials": [
+    "AMS1 white #F3F1E9"
+   ],
+   "mesh_users": 2,
+   "stl": "n11/gear/kitrows/kit-b18/GP7270-InL-1.stl",
+   "stl_facets": 7842,
+   "stl_degenerate": 48,
+   "stl_duplicate": 0,
+   "tris_expected": 7794,
+   "verts_expected": 3897,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 0.0,
+   "source_ok": true
+  },
+  {
+   "name": "GP7270-InL-2 [Stand]",
+   "type": "MESH",
+   "data": "GP7270-InL-2",
+   "scenes": [
+    "Stand"
+   ],
+   "collections": [
+    "Stand airframe N11 kit-b18 (f139c fore + T3oT1 aft, graft B stabilisers)"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 1929,
+   "tris": 3854,
+   "polys": 3854,
+   "materials": [
+    "AMS2 charcoal #383C42"
+   ],
+   "mesh_users": 2,
+   "stl": "n11/gear/kitrows/kit-b18/GP7270-InL-2.stl",
+   "stl_facets": 3864,
+   "stl_degenerate": 10,
+   "stl_duplicate": 0,
+   "tris_expected": 3854,
+   "verts_expected": 1929,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 4.198507866703949e-06,
+   "source_ok": true
+  },
+  {
+   "name": "GP7270-InL-2 [Table]",
+   "type": "MESH",
+   "data": "GP7270-InL-2",
+   "scenes": [
+    "Table"
+   ],
+   "collections": [
+    "Table airframe N11 kit-b18 (f139c fore + T3oT1 aft, graft B stabilisers)"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 1929,
+   "tris": 3854,
+   "polys": 3854,
+   "materials": [
+    "AMS2 charcoal #383C42"
+   ],
+   "mesh_users": 2,
+   "stl": "n11/gear/kitrows/kit-b18/GP7270-InL-2.stl",
+   "stl_facets": 3864,
+   "stl_degenerate": 10,
+   "stl_duplicate": 0,
+   "tris_expected": 3854,
+   "verts_expected": 1929,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 0.0,
+   "source_ok": true
+  },
+  {
+   "name": "GP7270-InL-3 [Stand]",
+   "type": "MESH",
+   "data": "GP7270-InL-3",
+   "scenes": [
+    "Stand"
+   ],
+   "collections": [
+    "Stand airframe N11 kit-b18 (f139c fore + T3oT1 aft, graft B stabilisers)"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 2976,
+   "tris": 5956,
+   "polys": 5956,
+   "materials": [
+    "AMS3 alloy #A9ADB2"
+   ],
+   "mesh_users": 2,
+   "stl": "n11/gear/kitrows/kit-b18/GP7270-InL-3.stl",
+   "stl_facets": 5956,
+   "stl_degenerate": 0,
+   "stl_duplicate": 0,
+   "tris_expected": 5956,
+   "verts_expected": 2976,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 4.198507866703949e-06,
+   "source_ok": true
+  },
+  {
+   "name": "GP7270-InL-3 [Table]",
+   "type": "MESH",
+   "data": "GP7270-InL-3",
+   "scenes": [
+    "Table"
+   ],
+   "collections": [
+    "Table airframe N11 kit-b18 (f139c fore + T3oT1 aft, graft B stabilisers)"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 2976,
+   "tris": 5956,
+   "polys": 5956,
+   "materials": [
+    "AMS3 alloy #A9ADB2"
+   ],
+   "mesh_users": 2,
+   "stl": "n11/gear/kitrows/kit-b18/GP7270-InL-3.stl",
+   "stl_facets": 5956,
+   "stl_degenerate": 0,
+   "stl_duplicate": 0,
+   "tris_expected": 5956,
+   "verts_expected": 2976,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 0.0,
+   "source_ok": true
+  },
+  {
+   "name": "GP7270-InR-1 [Stand]",
+   "type": "MESH",
+   "data": "GP7270-InR-1",
+   "scenes": [
+    "Stand"
+   ],
+   "collections": [
+    "Stand airframe N11 kit-b18 (f139c fore + T3oT1 aft, graft B stabilisers)"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 3889,
+   "tris": 7778,
+   "polys": 7778,
+   "materials": [
+    "AMS1 white #F3F1E9"
+   ],
+   "mesh_users": 2,
+   "stl": "n11/gear/kitrows/kit-b18/GP7270-InR-1.stl",
+   "stl_facets": 7830,
+   "stl_degenerate": 52,
+   "stl_duplicate": 0,
+   "tris_expected": 7778,
+   "verts_expected": 3889,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 4.198507866703949e-06,
+   "source_ok": true
+  },
+  {
+   "name": "GP7270-InR-1 [Table]",
+   "type": "MESH",
+   "data": "GP7270-InR-1",
+   "scenes": [
+    "Table"
+   ],
+   "collections": [
+    "Table airframe N11 kit-b18 (f139c fore + T3oT1 aft, graft B stabilisers)"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 3889,
+   "tris": 7778,
+   "polys": 7778,
+   "materials": [
+    "AMS1 white #F3F1E9"
+   ],
+   "mesh_users": 2,
+   "stl": "n11/gear/kitrows/kit-b18/GP7270-InR-1.stl",
+   "stl_facets": 7830,
+   "stl_degenerate": 52,
+   "stl_duplicate": 0,
+   "tris_expected": 7778,
+   "verts_expected": 3889,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 0.0,
+   "source_ok": true
+  },
+  {
+   "name": "GP7270-InR-2 [Stand]",
+   "type": "MESH",
+   "data": "GP7270-InR-2",
+   "scenes": [
+    "Stand"
+   ],
+   "collections": [
+    "Stand airframe N11 kit-b18 (f139c fore + T3oT1 aft, graft B stabilisers)"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 1927,
+   "tris": 3850,
+   "polys": 3850,
+   "materials": [
+    "AMS2 charcoal #383C42"
+   ],
+   "mesh_users": 2,
+   "stl": "n11/gear/kitrows/kit-b18/GP7270-InR-2.stl",
+   "stl_facets": 3864,
+   "stl_degenerate": 14,
+   "stl_duplicate": 0,
+   "tris_expected": 3850,
+   "verts_expected": 1927,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 4.198507866703949e-06,
+   "source_ok": true
+  },
+  {
+   "name": "GP7270-InR-2 [Table]",
+   "type": "MESH",
+   "data": "GP7270-InR-2",
+   "scenes": [
+    "Table"
+   ],
+   "collections": [
+    "Table airframe N11 kit-b18 (f139c fore + T3oT1 aft, graft B stabilisers)"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 1927,
+   "tris": 3850,
+   "polys": 3850,
+   "materials": [
+    "AMS2 charcoal #383C42"
+   ],
+   "mesh_users": 2,
+   "stl": "n11/gear/kitrows/kit-b18/GP7270-InR-2.stl",
+   "stl_facets": 3864,
+   "stl_degenerate": 14,
+   "stl_duplicate": 0,
+   "tris_expected": 3850,
+   "verts_expected": 1927,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 0.0,
+   "source_ok": true
+  },
+  {
+   "name": "GP7270-InR-3 [Stand]",
+   "type": "MESH",
+   "data": "GP7270-InR-3",
+   "scenes": [
+    "Stand"
+   ],
+   "collections": [
+    "Stand airframe N11 kit-b18 (f139c fore + T3oT1 aft, graft B stabilisers)"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 2983,
+   "tris": 5970,
+   "polys": 5970,
+   "materials": [
+    "AMS3 alloy #A9ADB2"
+   ],
+   "mesh_users": 2,
+   "stl": "n11/gear/kitrows/kit-b18/GP7270-InR-3.stl",
+   "stl_facets": 5970,
+   "stl_degenerate": 0,
+   "stl_duplicate": 0,
+   "tris_expected": 5970,
+   "verts_expected": 2983,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 4.198507866703949e-06,
+   "source_ok": true
+  },
+  {
+   "name": "GP7270-InR-3 [Table]",
+   "type": "MESH",
+   "data": "GP7270-InR-3",
+   "scenes": [
+    "Table"
+   ],
+   "collections": [
+    "Table airframe N11 kit-b18 (f139c fore + T3oT1 aft, graft B stabilisers)"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 2983,
+   "tris": 5970,
+   "polys": 5970,
+   "materials": [
+    "AMS3 alloy #A9ADB2"
+   ],
+   "mesh_users": 2,
+   "stl": "n11/gear/kitrows/kit-b18/GP7270-InR-3.stl",
+   "stl_facets": 5970,
+   "stl_degenerate": 0,
+   "stl_duplicate": 0,
+   "tris_expected": 5970,
+   "verts_expected": 2983,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 0.0,
+   "source_ok": true
+  },
+  {
+   "name": "GP7270-OutL-1 [Stand]",
+   "type": "MESH",
+   "data": "GP7270-OutL-1",
+   "scenes": [
+    "Stand"
+   ],
+   "collections": [
+    "Stand airframe N11 kit-b18 (f139c fore + T3oT1 aft, graft B stabilisers)"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 3907,
+   "tris": 7814,
+   "polys": 7814,
+   "materials": [
+    "AMS1 white #F3F1E9"
+   ],
+   "mesh_users": 2,
+   "stl": "n11/gear/kitrows/kit-b18/GP7270-OutL-1.stl",
+   "stl_facets": 7902,
+   "stl_degenerate": 88,
+   "stl_duplicate": 0,
+   "tris_expected": 7814,
+   "verts_expected": 3907,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 4.198507866703949e-06,
+   "source_ok": true
+  },
+  {
+   "name": "GP7270-OutL-1 [Table]",
+   "type": "MESH",
+   "data": "GP7270-OutL-1",
+   "scenes": [
+    "Table"
+   ],
+   "collections": [
+    "Table airframe N11 kit-b18 (f139c fore + T3oT1 aft, graft B stabilisers)"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 3907,
+   "tris": 7814,
+   "polys": 7814,
+   "materials": [
+    "AMS1 white #F3F1E9"
+   ],
+   "mesh_users": 2,
+   "stl": "n11/gear/kitrows/kit-b18/GP7270-OutL-1.stl",
+   "stl_facets": 7902,
+   "stl_degenerate": 88,
+   "stl_duplicate": 0,
+   "tris_expected": 7814,
+   "verts_expected": 3907,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 0.0,
+   "source_ok": true
+  },
+  {
+   "name": "GP7270-OutL-2 [Stand]",
+   "type": "MESH",
+   "data": "GP7270-OutL-2",
+   "scenes": [
+    "Stand"
+   ],
+   "collections": [
+    "Stand airframe N11 kit-b18 (f139c fore + T3oT1 aft, graft B stabilisers)"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 1932,
+   "tris": 3860,
+   "polys": 3860,
+   "materials": [
+    "AMS2 charcoal #383C42"
+   ],
+   "mesh_users": 2,
+   "stl": "n11/gear/kitrows/kit-b18/GP7270-OutL-2.stl",
+   "stl_facets": 3864,
+   "stl_degenerate": 4,
+   "stl_duplicate": 0,
+   "tris_expected": 3860,
+   "verts_expected": 1932,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 4.198507866703949e-06,
+   "source_ok": true
+  },
+  {
+   "name": "GP7270-OutL-2 [Table]",
+   "type": "MESH",
+   "data": "GP7270-OutL-2",
+   "scenes": [
+    "Table"
+   ],
+   "collections": [
+    "Table airframe N11 kit-b18 (f139c fore + T3oT1 aft, graft B stabilisers)"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 1932,
+   "tris": 3860,
+   "polys": 3860,
+   "materials": [
+    "AMS2 charcoal #383C42"
+   ],
+   "mesh_users": 2,
+   "stl": "n11/gear/kitrows/kit-b18/GP7270-OutL-2.stl",
+   "stl_facets": 3864,
+   "stl_degenerate": 4,
+   "stl_duplicate": 0,
+   "tris_expected": 3860,
+   "verts_expected": 1932,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 0.0,
+   "source_ok": true
+  },
+  {
+   "name": "GP7270-OutL-3 [Stand]",
+   "type": "MESH",
+   "data": "GP7270-OutL-3",
+   "scenes": [
+    "Stand"
+   ],
+   "collections": [
+    "Stand airframe N11 kit-b18 (f139c fore + T3oT1 aft, graft B stabilisers)"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 22894,
+   "tris": 45788,
+   "polys": 45788,
+   "materials": [
+    "AMS3 alloy #A9ADB2"
+   ],
+   "mesh_users": 2,
+   "stl": "n11/gear/kitrows/kit-b18/GP7270-OutL-3.stl",
+   "stl_facets": 45788,
+   "stl_degenerate": 0,
+   "stl_duplicate": 0,
+   "tris_expected": 45788,
+   "verts_expected": 22894,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 4.198507866703949e-06,
+   "source_ok": true
+  },
+  {
+   "name": "GP7270-OutL-3 [Table]",
+   "type": "MESH",
+   "data": "GP7270-OutL-3",
+   "scenes": [
+    "Table"
+   ],
+   "collections": [
+    "Table airframe N11 kit-b18 (f139c fore + T3oT1 aft, graft B stabilisers)"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 22894,
+   "tris": 45788,
+   "polys": 45788,
+   "materials": [
+    "AMS3 alloy #A9ADB2"
+   ],
+   "mesh_users": 2,
+   "stl": "n11/gear/kitrows/kit-b18/GP7270-OutL-3.stl",
+   "stl_facets": 45788,
+   "stl_degenerate": 0,
+   "stl_duplicate": 0,
+   "tris_expected": 45788,
+   "verts_expected": 22894,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 0.0,
+   "source_ok": true
+  },
+  {
+   "name": "GP7270-OutR-1 [Stand]",
+   "type": "MESH",
+   "data": "GP7270-OutR-1",
+   "scenes": [
+    "Stand"
+   ],
+   "collections": [
+    "Stand airframe N11 kit-b18 (f139c fore + T3oT1 aft, graft B stabilisers)"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 3891,
+   "tris": 7782,
+   "polys": 7782,
+   "materials": [
+    "AMS1 white #F3F1E9"
+   ],
+   "mesh_users": 2,
+   "stl": "n11/gear/kitrows/kit-b18/GP7270-OutR-1.stl",
+   "stl_facets": 7890,
+   "stl_degenerate": 108,
+   "stl_duplicate": 0,
+   "tris_expected": 7782,
+   "verts_expected": 3891,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 4.198507866703949e-06,
+   "source_ok": true
+  },
+  {
+   "name": "GP7270-OutR-1 [Table]",
+   "type": "MESH",
+   "data": "GP7270-OutR-1",
+   "scenes": [
+    "Table"
+   ],
+   "collections": [
+    "Table airframe N11 kit-b18 (f139c fore + T3oT1 aft, graft B stabilisers)"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 3891,
+   "tris": 7782,
+   "polys": 7782,
+   "materials": [
+    "AMS1 white #F3F1E9"
+   ],
+   "mesh_users": 2,
+   "stl": "n11/gear/kitrows/kit-b18/GP7270-OutR-1.stl",
+   "stl_facets": 7890,
+   "stl_degenerate": 108,
+   "stl_duplicate": 0,
+   "tris_expected": 7782,
+   "verts_expected": 3891,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 0.0,
+   "source_ok": true
+  },
+  {
+   "name": "GP7270-OutR-2 [Stand]",
+   "type": "MESH",
+   "data": "GP7270-OutR-2",
+   "scenes": [
+    "Stand"
+   ],
+   "collections": [
+    "Stand airframe N11 kit-b18 (f139c fore + T3oT1 aft, graft B stabilisers)"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 1929,
+   "tris": 3854,
+   "polys": 3854,
+   "materials": [
+    "AMS2 charcoal #383C42"
+   ],
+   "mesh_users": 2,
+   "stl": "n11/gear/kitrows/kit-b18/GP7270-OutR-2.stl",
+   "stl_facets": 3864,
+   "stl_degenerate": 10,
+   "stl_duplicate": 0,
+   "tris_expected": 3854,
+   "verts_expected": 1929,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 4.198507866703949e-06,
+   "source_ok": true
+  },
+  {
+   "name": "GP7270-OutR-2 [Table]",
+   "type": "MESH",
+   "data": "GP7270-OutR-2",
+   "scenes": [
+    "Table"
+   ],
+   "collections": [
+    "Table airframe N11 kit-b18 (f139c fore + T3oT1 aft, graft B stabilisers)"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 1929,
+   "tris": 3854,
+   "polys": 3854,
+   "materials": [
+    "AMS2 charcoal #383C42"
+   ],
+   "mesh_users": 2,
+   "stl": "n11/gear/kitrows/kit-b18/GP7270-OutR-2.stl",
+   "stl_facets": 3864,
+   "stl_degenerate": 10,
+   "stl_duplicate": 0,
+   "tris_expected": 3854,
+   "verts_expected": 1929,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 0.0,
+   "source_ok": true
+  },
+  {
+   "name": "GP7270-OutR-3 [Stand]",
+   "type": "MESH",
+   "data": "GP7270-OutR-3",
+   "scenes": [
+    "Stand"
+   ],
+   "collections": [
+    "Stand airframe N11 kit-b18 (f139c fore + T3oT1 aft, graft B stabilisers)"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 23380,
+   "tris": 46760,
+   "polys": 46760,
+   "materials": [
+    "AMS3 alloy #A9ADB2"
+   ],
+   "mesh_users": 2,
+   "stl": "n11/gear/kitrows/kit-b18/GP7270-OutR-3.stl",
+   "stl_facets": 46760,
+   "stl_degenerate": 0,
+   "stl_duplicate": 0,
+   "tris_expected": 46760,
+   "verts_expected": 23380,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 4.198507866703949e-06,
+   "source_ok": true
+  },
+  {
+   "name": "GP7270-OutR-3 [Table]",
+   "type": "MESH",
+   "data": "GP7270-OutR-3",
+   "scenes": [
+    "Table"
+   ],
+   "collections": [
+    "Table airframe N11 kit-b18 (f139c fore + T3oT1 aft, graft B stabilisers)"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 23380,
+   "tris": 46760,
+   "polys": 46760,
+   "materials": [
+    "AMS3 alloy #A9ADB2"
+   ],
+   "mesh_users": 2,
+   "stl": "n11/gear/kitrows/kit-b18/GP7270-OutR-3.stl",
+   "stl_facets": 46760,
+   "stl_degenerate": 0,
+   "stl_duplicate": 0,
+   "tris_expected": 46760,
+   "verts_expected": 23380,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 0.0,
+   "source_ok": true
+  },
+  {
+   "name": "N-doors [Stand]",
+   "type": "MESH",
+   "data": "N-doors",
+   "scenes": [
+    "Stand"
+   ],
+   "collections": [
+    "Stand airframe N11 kit-b18 (f139c fore + T3oT1 aft, graft B stabilisers)"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 5570,
+   "tris": 11137,
+   "polys": 11137,
+   "materials": [
+    "AMS1 white #F3F1E9"
+   ],
+   "mesh_users": 2,
+   "stl": "n11/gear/kitrows/kit-b18/N-doors.stl",
+   "stl_facets": 11146,
+   "stl_degenerate": 8,
+   "stl_duplicate": 1,
+   "tris_expected": 11137,
+   "verts_expected": 5570,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 4.198507866703949e-06,
+   "source_ok": true
+  },
+  {
+   "name": "N-doors [Table]",
+   "type": "MESH",
+   "data": "N-doors",
+   "scenes": [
+    "Table"
+   ],
+   "collections": [
+    "Table airframe N11 kit-b18 (f139c fore + T3oT1 aft, graft B stabilisers)"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 5570,
+   "tris": 11137,
+   "polys": 11137,
+   "materials": [
+    "AMS1 white #F3F1E9"
+   ],
+   "mesh_users": 2,
+   "stl": "n11/gear/kitrows/kit-b18/N-doors.stl",
+   "stl_facets": 11146,
+   "stl_degenerate": 8,
+   "stl_duplicate": 1,
+   "tris_expected": 11137,
+   "verts_expected": 5570,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 0.0,
+   "source_ok": true
+  },
+  {
+   "name": "N-leg-alloy [Stand]",
+   "type": "MESH",
+   "data": "N-leg__fixed__alloy",
+   "scenes": [
+    "Stand"
+   ],
+   "collections": [
+    "Stand gear d9 prod"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 402,
+   "tris": 804,
+   "polys": 804,
+   "materials": [
+    "AMS3 alloy #A9ADB2"
+   ],
+   "mesh_users": 2,
+   "stl": "n11/gear/kitrows/kit-b18/N-leg__fixed__alloy.stl",
+   "stl_facets": 804,
+   "stl_degenerate": 0,
+   "stl_duplicate": 0,
+   "tris_expected": 804,
+   "verts_expected": 402,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 4.198507866703949e-06,
+   "source_ok": true
+  },
+  {
+   "name": "N-leg-alloy [Table]",
+   "type": "MESH",
+   "data": "N-leg__fixed__alloy",
+   "scenes": [
+    "Table"
+   ],
+   "collections": [
+    "Table gear d9 prod"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 402,
+   "tris": 804,
+   "polys": 804,
+   "materials": [
+    "AMS3 alloy #A9ADB2"
+   ],
+   "mesh_users": 2,
+   "stl": "n11/gear/kitrows/kit-b18/N-leg__fixed__alloy.stl",
+   "stl_facets": 804,
+   "stl_degenerate": 0,
+   "stl_duplicate": 0,
+   "tris_expected": 804,
+   "verts_expected": 402,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 0.0,
+   "source_ok": true
+  },
+  {
+   "name": "N-leg-white [Stand]",
+   "type": "MESH",
+   "data": "N-leg__fixed__white",
+   "scenes": [
+    "Stand"
+   ],
+   "collections": [
+    "Stand gear d9 prod"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 1444,
+   "tris": 2884,
+   "polys": 2884,
+   "materials": [
+    "AMS1 white #F3F1E9"
+   ],
+   "mesh_users": 2,
+   "stl": "n11/gear/kitrows/kit-b18/N-leg__fixed__white.stl",
+   "stl_facets": 2884,
+   "stl_degenerate": 0,
+   "stl_duplicate": 0,
+   "tris_expected": 2884,
+   "verts_expected": 1444,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 4.198507866703949e-06,
+   "source_ok": true
+  },
+  {
+   "name": "N-leg-white [Table]",
+   "type": "MESH",
+   "data": "N-leg__fixed__white",
+   "scenes": [
+    "Table"
+   ],
+   "collections": [
+    "Table gear d9 prod"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 1444,
+   "tris": 2884,
+   "polys": 2884,
+   "materials": [
+    "AMS1 white #F3F1E9"
+   ],
+   "mesh_users": 2,
+   "stl": "n11/gear/kitrows/kit-b18/N-leg__fixed__white.stl",
+   "stl_facets": 2884,
+   "stl_degenerate": 0,
+   "stl_duplicate": 0,
+   "tris_expected": 2884,
+   "verts_expected": 1444,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 0.0,
+   "source_ok": true
+  },
+  {
+   "name": "N-wheel-L-alloy [Stand]",
+   "type": "MESH",
+   "data": "N-wheel-L__fixed__alloy",
+   "scenes": [
+    "Stand"
+   ],
+   "collections": [
+    "Stand gear d9 prod"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 923,
+   "tris": 1842,
+   "polys": 1842,
+   "materials": [
+    "AMS3 alloy #A9ADB2"
+   ],
+   "mesh_users": 2,
+   "stl": "n11/gear/kitrows/kit-b18/N-wheel-L__fixed__alloy.stl",
+   "stl_facets": 1842,
+   "stl_degenerate": 0,
+   "stl_duplicate": 0,
+   "tris_expected": 1842,
+   "verts_expected": 923,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 4.198507866703949e-06,
+   "source_ok": true
+  },
+  {
+   "name": "N-wheel-L-alloy [Table]",
+   "type": "MESH",
+   "data": "N-wheel-L__fixed__alloy",
+   "scenes": [
+    "Table"
+   ],
+   "collections": [
+    "Table gear d9 prod"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 923,
+   "tris": 1842,
+   "polys": 1842,
+   "materials": [
+    "AMS3 alloy #A9ADB2"
+   ],
+   "mesh_users": 2,
+   "stl": "n11/gear/kitrows/kit-b18/N-wheel-L__fixed__alloy.stl",
+   "stl_facets": 1842,
+   "stl_degenerate": 0,
+   "stl_duplicate": 0,
+   "tris_expected": 1842,
+   "verts_expected": 923,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 0.0,
+   "source_ok": true
+  },
+  {
+   "name": "N-wheel-L-charcoal [Stand]",
+   "type": "MESH",
+   "data": "N-wheel-L__fixed__charcoal",
+   "scenes": [
+    "Stand"
+   ],
+   "collections": [
+    "Stand gear d9 prod"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 4762,
+   "tris": 9524,
+   "polys": 9524,
+   "materials": [
+    "AMS2 charcoal #383C42"
+   ],
+   "mesh_users": 2,
+   "stl": "n11/gear/kitrows/kit-b18/N-wheel-L__fixed__charcoal.stl",
+   "stl_facets": 9524,
+   "stl_degenerate": 0,
+   "stl_duplicate": 0,
+   "tris_expected": 9524,
+   "verts_expected": 4762,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 4.198507866703949e-06,
+   "source_ok": true
+  },
+  {
+   "name": "N-wheel-L-charcoal [Table]",
+   "type": "MESH",
+   "data": "N-wheel-L__fixed__charcoal",
+   "scenes": [
+    "Table"
+   ],
+   "collections": [
+    "Table gear d9 prod"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 4762,
+   "tris": 9524,
+   "polys": 9524,
+   "materials": [
+    "AMS2 charcoal #383C42"
+   ],
+   "mesh_users": 2,
+   "stl": "n11/gear/kitrows/kit-b18/N-wheel-L__fixed__charcoal.stl",
+   "stl_facets": 9524,
+   "stl_degenerate": 0,
+   "stl_duplicate": 0,
+   "tris_expected": 9524,
+   "verts_expected": 4762,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 0.0,
+   "source_ok": true
+  },
+  {
+   "name": "N-wheel-R-alloy [Stand]",
+   "type": "MESH",
+   "data": "N-wheel-R__fixed__alloy",
+   "scenes": [
+    "Stand"
+   ],
+   "collections": [
+    "Stand gear d9 prod"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 923,
+   "tris": 1842,
+   "polys": 1842,
+   "materials": [
+    "AMS3 alloy #A9ADB2"
+   ],
+   "mesh_users": 2,
+   "stl": "n11/gear/kitrows/kit-b18/N-wheel-R__fixed__alloy.stl",
+   "stl_facets": 1842,
+   "stl_degenerate": 0,
+   "stl_duplicate": 0,
+   "tris_expected": 1842,
+   "verts_expected": 923,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 4.198507866703949e-06,
+   "source_ok": true
+  },
+  {
+   "name": "N-wheel-R-alloy [Table]",
+   "type": "MESH",
+   "data": "N-wheel-R__fixed__alloy",
+   "scenes": [
+    "Table"
+   ],
+   "collections": [
+    "Table gear d9 prod"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 923,
+   "tris": 1842,
+   "polys": 1842,
+   "materials": [
+    "AMS3 alloy #A9ADB2"
+   ],
+   "mesh_users": 2,
+   "stl": "n11/gear/kitrows/kit-b18/N-wheel-R__fixed__alloy.stl",
+   "stl_facets": 1842,
+   "stl_degenerate": 0,
+   "stl_duplicate": 0,
+   "tris_expected": 1842,
+   "verts_expected": 923,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 0.0,
+   "source_ok": true
+  },
+  {
+   "name": "N-wheel-R-charcoal [Stand]",
+   "type": "MESH",
+   "data": "N-wheel-R__fixed__charcoal",
+   "scenes": [
+    "Stand"
+   ],
+   "collections": [
+    "Stand gear d9 prod"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 4762,
+   "tris": 9524,
+   "polys": 9524,
+   "materials": [
+    "AMS2 charcoal #383C42"
+   ],
+   "mesh_users": 2,
+   "stl": "n11/gear/kitrows/kit-b18/N-wheel-R__fixed__charcoal.stl",
+   "stl_facets": 9524,
+   "stl_degenerate": 0,
+   "stl_duplicate": 0,
+   "tris_expected": 9524,
+   "verts_expected": 4762,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 4.198507866703949e-06,
+   "source_ok": true
+  },
+  {
+   "name": "N-wheel-R-charcoal [Table]",
+   "type": "MESH",
+   "data": "N-wheel-R__fixed__charcoal",
+   "scenes": [
+    "Table"
+   ],
+   "collections": [
+    "Table gear d9 prod"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 4762,
+   "tris": 9524,
+   "polys": 9524,
+   "materials": [
+    "AMS2 charcoal #383C42"
+   ],
+   "mesh_users": 2,
+   "stl": "n11/gear/kitrows/kit-b18/N-wheel-R__fixed__charcoal.stl",
+   "stl_facets": 9524,
+   "stl_degenerate": 0,
+   "stl_duplicate": 0,
+   "tris_expected": 9524,
+   "verts_expected": 4762,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 0.0,
+   "source_ok": true
+  },
+  {
+   "name": "Stabilizer-L-3 [Stand]",
+   "type": "MESH",
+   "data": "Stabilizer-L-3",
+   "scenes": [
+    "Stand"
+   ],
+   "collections": [
+    "Stand airframe N11 kit-b18 (f139c fore + T3oT1 aft, graft B stabilisers)"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 2830,
+   "tris": 5656,
+   "polys": 5656,
+   "materials": [
+    "AMS3 alloy #A9ADB2"
+   ],
+   "mesh_users": 2,
+   "stl": "n11/gear/kitrows/kit-b18/Stabilizer-L-3.stl",
+   "stl_facets": 5656,
+   "stl_degenerate": 0,
+   "stl_duplicate": 0,
+   "tris_expected": 5656,
+   "verts_expected": 2830,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 4.198507866703949e-06,
+   "source_ok": true
+  },
+  {
+   "name": "Stabilizer-L-3 [Table]",
+   "type": "MESH",
+   "data": "Stabilizer-L-3",
+   "scenes": [
+    "Table"
+   ],
+   "collections": [
+    "Table airframe N11 kit-b18 (f139c fore + T3oT1 aft, graft B stabilisers)"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 2830,
+   "tris": 5656,
+   "polys": 5656,
+   "materials": [
+    "AMS3 alloy #A9ADB2"
+   ],
+   "mesh_users": 2,
+   "stl": "n11/gear/kitrows/kit-b18/Stabilizer-L-3.stl",
+   "stl_facets": 5656,
+   "stl_degenerate": 0,
+   "stl_duplicate": 0,
+   "tris_expected": 5656,
+   "verts_expected": 2830,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 0.0,
+   "source_ok": true
+  },
+  {
+   "name": "Stabilizer-R-3 [Stand]",
+   "type": "MESH",
+   "data": "Stabilizer-R-3",
+   "scenes": [
+    "Stand"
+   ],
+   "collections": [
+    "Stand airframe N11 kit-b18 (f139c fore + T3oT1 aft, graft B stabilisers)"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 2826,
+   "tris": 5648,
+   "polys": 5648,
+   "materials": [
+    "AMS3 alloy #A9ADB2"
+   ],
+   "mesh_users": 2,
+   "stl": "n11/gear/kitrows/kit-b18/Stabilizer-R-3.stl",
+   "stl_facets": 5648,
+   "stl_degenerate": 0,
+   "stl_duplicate": 0,
+   "tris_expected": 5648,
+   "verts_expected": 2826,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 4.198507866703949e-06,
+   "source_ok": true
+  },
+  {
+   "name": "Stabilizer-R-3 [Table]",
+   "type": "MESH",
+   "data": "Stabilizer-R-3",
+   "scenes": [
+    "Table"
+   ],
+   "collections": [
+    "Table airframe N11 kit-b18 (f139c fore + T3oT1 aft, graft B stabilisers)"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 2826,
+   "tris": 5648,
+   "polys": 5648,
+   "materials": [
+    "AMS3 alloy #A9ADB2"
+   ],
+   "mesh_users": 2,
+   "stl": "n11/gear/kitrows/kit-b18/Stabilizer-R-3.stl",
+   "stl_facets": 5648,
+   "stl_degenerate": 0,
+   "stl_duplicate": 0,
+   "tris_expected": 5648,
+   "verts_expected": 2826,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 0.0,
+   "source_ok": true
+  },
+  {
+   "name": "Tail-spar-3 [Stand]",
+   "type": "MESH",
+   "data": "Tail-spar-3",
+   "scenes": [
+    "Stand"
+   ],
+   "collections": [
+    "Stand airframe N11 kit-b18 (f139c fore + T3oT1 aft, graft B stabilisers)"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 10,
+   "tris": 16,
+   "polys": 16,
+   "materials": [
+    "AMS3 alloy #A9ADB2"
+   ],
+   "mesh_users": 2,
+   "stl": "n11/gear/kitrows/kit-b18/Tail-spar-3.stl",
+   "stl_facets": 16,
+   "stl_degenerate": 0,
+   "stl_duplicate": 0,
+   "tris_expected": 16,
+   "verts_expected": 10,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 4.198507866703949e-06,
+   "source_ok": true
+  },
+  {
+   "name": "Tail-spar-3 [Table]",
+   "type": "MESH",
+   "data": "Tail-spar-3",
+   "scenes": [
+    "Table"
+   ],
+   "collections": [
+    "Table airframe N11 kit-b18 (f139c fore + T3oT1 aft, graft B stabilisers)"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 10,
+   "tris": 16,
+   "polys": 16,
+   "materials": [
+    "AMS3 alloy #A9ADB2"
+   ],
+   "mesh_users": 2,
+   "stl": "n11/gear/kitrows/kit-b18/Tail-spar-3.stl",
+   "stl_facets": 16,
+   "stl_degenerate": 0,
+   "stl_duplicate": 0,
+   "tris_expected": 16,
+   "verts_expected": 10,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 0.0,
+   "source_ok": true
+  },
+  {
+   "name": "View 1 stand side (626d075 camera)",
+   "type": "CAMERA",
+   "data": "View 1 stand side (626d075 camera)",
+   "scenes": [
+    "Stand"
+   ],
+   "collections": [
+    "Stand cameras"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "cam_type": "ORTHO",
+   "lens": 50.0,
+   "ortho_scale": 454.33331298828125,
+   "shift": [
+    0.0,
+    0.0
+   ],
+   "location": [
+    8.279632568359375,
+    -3000.0,
+    81.77999114990234
+   ],
+   "res": [
+    1600,
+    1000
+   ]
+  },
+  {
+   "name": "View 2 main gear (626d075 liftoff zoom)",
+   "type": "CAMERA",
+   "data": "View 2 main gear (626d075 liftoff zoom)",
+   "scenes": [
+    "Stand"
+   ],
+   "collections": [
+    "Stand cameras"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "cam_type": "PERSP",
+   "lens": 297.5848388671875,
+   "ortho_scale": 6.0,
+   "shift": [
+    -0.07709058374166489,
+    0.00951420795172453
+   ],
+   "location": [
+    -442.2821044921875,
+    -436.3800048828125,
+    15.6087007522583
+   ],
+   "res": [
+    1800,
+    800
+   ]
+  },
+  {
+   "name": "View 2b main gear port side ortho",
+   "type": "CAMERA",
+   "data": "View 2b main gear port side ortho",
+   "scenes": [
+    "Stand"
+   ],
+   "collections": [
+    "Stand cameras"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "cam_type": "ORTHO",
+   "lens": 50.0,
+   "ortho_scale": 56.54834747314453,
+   "shift": [
+    0.0,
+    0.0
+   ],
+   "location": [
+    3.189148187637329,
+    -3000.0,
+    51.97370147705078
+   ],
+   "res": [
+    1600,
+    1000
+   ]
+  },
+  {
+   "name": "View 3 stand 3-4 low front-left",
+   "type": "CAMERA",
+   "data": "View 3 stand 3-4 low front-left",
+   "scenes": [
+    "Stand"
+   ],
+   "collections": [
+    "Stand cameras"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "cam_type": "PERSP",
+   "lens": 101.506103515625,
+   "ortho_scale": 6.0,
+   "shift": [
+    0.029855065047740936,
+    -0.06154553219676018
+   ],
+   "location": [
+    -640.723876953125,
+    -864.376708984375,
+    223.6201629638672
+   ],
+   "res": [
+    1600,
+    1000
+   ]
+  },
+  {
+   "name": "View 4 table side pitch 0",
+   "type": "CAMERA",
+   "data": "View 4 table side pitch 0",
+   "scenes": [
+    "Table"
+   ],
+   "collections": [
+    "Table cameras"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "cam_type": "ORTHO",
+   "lens": 50.0,
+   "ortho_scale": 399.8764343261719,
+   "shift": [
+    0.0,
+    0.0
+   ],
+   "location": [
+    181.76246643066406,
+    -3000.0,
+    60.42953872680664
+   ],
+   "res": [
+    1600,
+    1000
+   ]
+  },
+  {
+   "name": "WL-bogie-A-alloy [Stand]",
+   "type": "MESH",
+   "data": "WL-bogie-A__hang__alloy",
+   "scenes": [
+    "Stand"
+   ],
+   "collections": [
+    "Stand gear d9 prod"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 10388,
+   "tris": 20764,
+   "polys": 20764,
+   "materials": [
+    "AMS3 alloy #A9ADB2"
+   ],
+   "mesh_users": 1,
+   "stl": "n11/gear/kitrows/kit-b18/WL-bogie-A__hang__alloy.stl",
+   "stl_facets": 20764,
+   "stl_degenerate": 0,
+   "stl_duplicate": 0,
+   "tris_expected": 20764,
+   "verts_expected": 10388,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 3.823637399591462e-06,
+   "source_ok": true
+  },
+  {
+   "name": "WL-bogie-A-alloy [Table]",
+   "type": "MESH",
+   "data": "WL-bogie-A__table__alloy",
+   "scenes": [
+    "Table"
+   ],
+   "collections": [
+    "Table gear d9 prod"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 10388,
+   "tris": 20764,
+   "polys": 20764,
+   "materials": [
+    "AMS3 alloy #A9ADB2"
+   ],
+   "mesh_users": 1,
+   "stl": "n11/gear/kitrows/kit-b18/WL-bogie-A__table__alloy.stl",
+   "stl_facets": 20764,
+   "stl_degenerate": 0,
+   "stl_duplicate": 0,
+   "tris_expected": 20764,
+   "verts_expected": 10388,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 0.0,
+   "source_ok": true
+  },
+  {
+   "name": "WL-bogie-A-charcoal [Stand]",
+   "type": "MESH",
+   "data": "WL-bogie-A__hang__charcoal",
+   "scenes": [
+    "Stand"
+   ],
+   "collections": [
+    "Stand gear d9 prod"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 9220,
+   "tris": 18432,
+   "polys": 18432,
+   "materials": [
+    "AMS2 charcoal #383C42"
+   ],
+   "mesh_users": 1,
+   "stl": "n11/gear/kitrows/kit-b18/WL-bogie-A__hang__charcoal.stl",
+   "stl_facets": 18432,
+   "stl_degenerate": 0,
+   "stl_duplicate": 0,
+   "tris_expected": 18432,
+   "verts_expected": 9220,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 3.823637399591462e-06,
+   "source_ok": true
+  },
+  {
+   "name": "WL-bogie-A-charcoal [Table]",
+   "type": "MESH",
+   "data": "WL-bogie-A__table__charcoal",
+   "scenes": [
+    "Table"
+   ],
+   "collections": [
+    "Table gear d9 prod"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 9220,
+   "tris": 18432,
+   "polys": 18432,
+   "materials": [
+    "AMS2 charcoal #383C42"
+   ],
+   "mesh_users": 1,
+   "stl": "n11/gear/kitrows/kit-b18/WL-bogie-A__table__charcoal.stl",
+   "stl_facets": 18432,
+   "stl_degenerate": 0,
+   "stl_duplicate": 0,
+   "tris_expected": 18432,
+   "verts_expected": 9220,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 0.0,
+   "source_ok": true
+  },
+  {
+   "name": "WL-bogie-B-alloy [Stand]",
+   "type": "MESH",
+   "data": "WL-bogie-B__hang__alloy",
+   "scenes": [
+    "Stand"
+   ],
+   "collections": [
+    "Stand gear d9 prod"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 10200,
+   "tris": 20388,
+   "polys": 20388,
+   "materials": [
+    "AMS3 alloy #A9ADB2"
+   ],
+   "mesh_users": 1,
+   "stl": "n11/gear/kitrows/kit-b18/WL-bogie-B__hang__alloy.stl",
+   "stl_facets": 20388,
+   "stl_degenerate": 0,
+   "stl_duplicate": 0,
+   "tris_expected": 20388,
+   "verts_expected": 10200,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 3.823637399591462e-06,
+   "source_ok": true
+  },
+  {
+   "name": "WL-bogie-B-alloy [Table]",
+   "type": "MESH",
+   "data": "WL-bogie-B__table__alloy",
+   "scenes": [
+    "Table"
+   ],
+   "collections": [
+    "Table gear d9 prod"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 10200,
+   "tris": 20388,
+   "polys": 20388,
+   "materials": [
+    "AMS3 alloy #A9ADB2"
+   ],
+   "mesh_users": 1,
+   "stl": "n11/gear/kitrows/kit-b18/WL-bogie-B__table__alloy.stl",
+   "stl_facets": 20388,
+   "stl_degenerate": 0,
+   "stl_duplicate": 0,
+   "tris_expected": 20388,
+   "verts_expected": 10200,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 0.0,
+   "source_ok": true
+  },
+  {
+   "name": "WL-bogie-B-charcoal [Stand]",
+   "type": "MESH",
+   "data": "WL-bogie-B__hang__charcoal",
+   "scenes": [
+    "Stand"
+   ],
+   "collections": [
+    "Stand gear d9 prod"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 9220,
+   "tris": 18432,
+   "polys": 18432,
+   "materials": [
+    "AMS2 charcoal #383C42"
+   ],
+   "mesh_users": 1,
+   "stl": "n11/gear/kitrows/kit-b18/WL-bogie-B__hang__charcoal.stl",
+   "stl_facets": 18432,
+   "stl_degenerate": 0,
+   "stl_duplicate": 0,
+   "tris_expected": 18432,
+   "verts_expected": 9220,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 3.823637399591462e-06,
+   "source_ok": true
+  },
+  {
+   "name": "WL-bogie-B-charcoal [Table]",
+   "type": "MESH",
+   "data": "WL-bogie-B__table__charcoal",
+   "scenes": [
+    "Table"
+   ],
+   "collections": [
+    "Table gear d9 prod"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 9220,
+   "tris": 18432,
+   "polys": 18432,
+   "materials": [
+    "AMS2 charcoal #383C42"
+   ],
+   "mesh_users": 1,
+   "stl": "n11/gear/kitrows/kit-b18/WL-bogie-B__table__charcoal.stl",
+   "stl_facets": 18432,
+   "stl_degenerate": 0,
+   "stl_duplicate": 0,
+   "tris_expected": 18432,
+   "verts_expected": 9220,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 0.0,
+   "source_ok": true
+  },
+  {
+   "name": "WL-leg-lower-alloy [Stand]",
+   "type": "MESH",
+   "data": "WL-leg-lower__fixed__alloy",
+   "scenes": [
+    "Stand"
+   ],
+   "collections": [
+    "Stand gear d9 prod"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 1298,
+   "tris": 2596,
+   "polys": 2596,
+   "materials": [
+    "AMS3 alloy #A9ADB2"
+   ],
+   "mesh_users": 2,
+   "stl": "n11/gear/kitrows/kit-b18/WL-leg-lower__fixed__alloy.stl",
+   "stl_facets": 2596,
+   "stl_degenerate": 0,
+   "stl_duplicate": 0,
+   "tris_expected": 2596,
+   "verts_expected": 1298,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 4.198507866703949e-06,
+   "source_ok": true
+  },
+  {
+   "name": "WL-leg-lower-alloy [Table]",
+   "type": "MESH",
+   "data": "WL-leg-lower__fixed__alloy",
+   "scenes": [
+    "Table"
+   ],
+   "collections": [
+    "Table gear d9 prod"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 1298,
+   "tris": 2596,
+   "polys": 2596,
+   "materials": [
+    "AMS3 alloy #A9ADB2"
+   ],
+   "mesh_users": 2,
+   "stl": "n11/gear/kitrows/kit-b18/WL-leg-lower__fixed__alloy.stl",
+   "stl_facets": 2596,
+   "stl_degenerate": 0,
+   "stl_duplicate": 0,
+   "tris_expected": 2596,
+   "verts_expected": 1298,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 0.0,
+   "source_ok": true
+  },
+  {
+   "name": "WL-leg-upper-white [Stand]",
+   "type": "MESH",
+   "data": "WL-leg-upper__fixed__white",
+   "scenes": [
+    "Stand"
+   ],
+   "collections": [
+    "Stand gear d9 prod"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 4281,
+   "tris": 8558,
+   "polys": 8558,
+   "materials": [
+    "AMS1 white #F3F1E9"
+   ],
+   "mesh_users": 2,
+   "stl": "n11/gear/kitrows/kit-b18/WL-leg-upper__fixed__white.stl",
+   "stl_facets": 8558,
+   "stl_degenerate": 0,
+   "stl_duplicate": 0,
+   "tris_expected": 8558,
+   "verts_expected": 4281,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 4.198507866703949e-06,
+   "source_ok": true
+  },
+  {
+   "name": "WL-leg-upper-white [Table]",
+   "type": "MESH",
+   "data": "WL-leg-upper__fixed__white",
+   "scenes": [
+    "Table"
+   ],
+   "collections": [
+    "Table gear d9 prod"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 4281,
+   "tris": 8558,
+   "polys": 8558,
+   "materials": [
+    "AMS1 white #F3F1E9"
+   ],
+   "mesh_users": 2,
+   "stl": "n11/gear/kitrows/kit-b18/WL-leg-upper__fixed__white.stl",
+   "stl_facets": 8558,
+   "stl_degenerate": 0,
+   "stl_duplicate": 0,
+   "tris_expected": 8558,
+   "verts_expected": 4281,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 0.0,
+   "source_ok": true
+  },
+  {
+   "name": "WR-bogie-A-alloy [Stand]",
+   "type": "MESH",
+   "data": "WR-bogie-A__hang__alloy",
+   "scenes": [
+    "Stand"
+   ],
+   "collections": [
+    "Stand gear d9 prod"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 10402,
+   "tris": 20792,
+   "polys": 20792,
+   "materials": [
+    "AMS3 alloy #A9ADB2"
+   ],
+   "mesh_users": 1,
+   "stl": "n11/gear/kitrows/kit-b18/WR-bogie-A__hang__alloy.stl",
+   "stl_facets": 20792,
+   "stl_degenerate": 0,
+   "stl_duplicate": 0,
+   "tris_expected": 20792,
+   "verts_expected": 10402,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 5.553606911234965e-06,
+   "source_ok": true
+  },
+  {
+   "name": "WR-bogie-A-alloy [Table]",
+   "type": "MESH",
+   "data": "WR-bogie-A__table__alloy",
+   "scenes": [
+    "Table"
+   ],
+   "collections": [
+    "Table gear d9 prod"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 10402,
+   "tris": 20792,
+   "polys": 20792,
+   "materials": [
+    "AMS3 alloy #A9ADB2"
+   ],
+   "mesh_users": 1,
+   "stl": "n11/gear/kitrows/kit-b18/WR-bogie-A__table__alloy.stl",
+   "stl_facets": 20792,
+   "stl_degenerate": 0,
+   "stl_duplicate": 0,
+   "tris_expected": 20792,
+   "verts_expected": 10402,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 0.0,
+   "source_ok": true
+  },
+  {
+   "name": "WR-bogie-A-charcoal [Stand]",
+   "type": "MESH",
+   "data": "WR-bogie-A__hang__charcoal",
+   "scenes": [
+    "Stand"
+   ],
+   "collections": [
+    "Stand gear d9 prod"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 9220,
+   "tris": 18432,
+   "polys": 18432,
+   "materials": [
+    "AMS2 charcoal #383C42"
+   ],
+   "mesh_users": 1,
+   "stl": "n11/gear/kitrows/kit-b18/WR-bogie-A__hang__charcoal.stl",
+   "stl_facets": 18432,
+   "stl_degenerate": 0,
+   "stl_duplicate": 0,
+   "tris_expected": 18432,
+   "verts_expected": 9220,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 5.553606911234965e-06,
+   "source_ok": true
+  },
+  {
+   "name": "WR-bogie-A-charcoal [Table]",
+   "type": "MESH",
+   "data": "WR-bogie-A__table__charcoal",
+   "scenes": [
+    "Table"
+   ],
+   "collections": [
+    "Table gear d9 prod"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 9220,
+   "tris": 18432,
+   "polys": 18432,
+   "materials": [
+    "AMS2 charcoal #383C42"
+   ],
+   "mesh_users": 1,
+   "stl": "n11/gear/kitrows/kit-b18/WR-bogie-A__table__charcoal.stl",
+   "stl_facets": 18432,
+   "stl_degenerate": 0,
+   "stl_duplicate": 0,
+   "tris_expected": 18432,
+   "verts_expected": 9220,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 0.0,
+   "source_ok": true
+  },
+  {
+   "name": "WR-bogie-B-alloy [Stand]",
+   "type": "MESH",
+   "data": "WR-bogie-B__hang__alloy",
+   "scenes": [
+    "Stand"
+   ],
+   "collections": [
+    "Stand gear d9 prod"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 10186,
+   "tris": 20360,
+   "polys": 20360,
+   "materials": [
+    "AMS3 alloy #A9ADB2"
+   ],
+   "mesh_users": 1,
+   "stl": "n11/gear/kitrows/kit-b18/WR-bogie-B__hang__alloy.stl",
+   "stl_facets": 20360,
+   "stl_degenerate": 0,
+   "stl_duplicate": 0,
+   "tris_expected": 20360,
+   "verts_expected": 10186,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 5.553606911234965e-06,
+   "source_ok": true
+  },
+  {
+   "name": "WR-bogie-B-alloy [Table]",
+   "type": "MESH",
+   "data": "WR-bogie-B__table__alloy",
+   "scenes": [
+    "Table"
+   ],
+   "collections": [
+    "Table gear d9 prod"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 10186,
+   "tris": 20360,
+   "polys": 20360,
+   "materials": [
+    "AMS3 alloy #A9ADB2"
+   ],
+   "mesh_users": 1,
+   "stl": "n11/gear/kitrows/kit-b18/WR-bogie-B__table__alloy.stl",
+   "stl_facets": 20360,
+   "stl_degenerate": 0,
+   "stl_duplicate": 0,
+   "tris_expected": 20360,
+   "verts_expected": 10186,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 0.0,
+   "source_ok": true
+  },
+  {
+   "name": "WR-bogie-B-charcoal [Stand]",
+   "type": "MESH",
+   "data": "WR-bogie-B__hang__charcoal",
+   "scenes": [
+    "Stand"
+   ],
+   "collections": [
+    "Stand gear d9 prod"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 9220,
+   "tris": 18432,
+   "polys": 18432,
+   "materials": [
+    "AMS2 charcoal #383C42"
+   ],
+   "mesh_users": 1,
+   "stl": "n11/gear/kitrows/kit-b18/WR-bogie-B__hang__charcoal.stl",
+   "stl_facets": 18432,
+   "stl_degenerate": 0,
+   "stl_duplicate": 0,
+   "tris_expected": 18432,
+   "verts_expected": 9220,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 5.553606911234965e-06,
+   "source_ok": true
+  },
+  {
+   "name": "WR-bogie-B-charcoal [Table]",
+   "type": "MESH",
+   "data": "WR-bogie-B__table__charcoal",
+   "scenes": [
+    "Table"
+   ],
+   "collections": [
+    "Table gear d9 prod"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 9220,
+   "tris": 18432,
+   "polys": 18432,
+   "materials": [
+    "AMS2 charcoal #383C42"
+   ],
+   "mesh_users": 1,
+   "stl": "n11/gear/kitrows/kit-b18/WR-bogie-B__table__charcoal.stl",
+   "stl_facets": 18432,
+   "stl_degenerate": 0,
+   "stl_duplicate": 0,
+   "tris_expected": 18432,
+   "verts_expected": 9220,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 0.0,
+   "source_ok": true
+  },
+  {
+   "name": "WR-leg-lower-alloy [Stand]",
+   "type": "MESH",
+   "data": "WR-leg-lower__fixed__alloy",
+   "scenes": [
+    "Stand"
+   ],
+   "collections": [
+    "Stand gear d9 prod"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 1298,
+   "tris": 2596,
+   "polys": 2596,
+   "materials": [
+    "AMS3 alloy #A9ADB2"
+   ],
+   "mesh_users": 2,
+   "stl": "n11/gear/kitrows/kit-b18/WR-leg-lower__fixed__alloy.stl",
+   "stl_facets": 2596,
+   "stl_degenerate": 0,
+   "stl_duplicate": 0,
+   "tris_expected": 2596,
+   "verts_expected": 1298,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 4.198507866703949e-06,
+   "source_ok": true
+  },
+  {
+   "name": "WR-leg-lower-alloy [Table]",
+   "type": "MESH",
+   "data": "WR-leg-lower__fixed__alloy",
+   "scenes": [
+    "Table"
+   ],
+   "collections": [
+    "Table gear d9 prod"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 1298,
+   "tris": 2596,
+   "polys": 2596,
+   "materials": [
+    "AMS3 alloy #A9ADB2"
+   ],
+   "mesh_users": 2,
+   "stl": "n11/gear/kitrows/kit-b18/WR-leg-lower__fixed__alloy.stl",
+   "stl_facets": 2596,
+   "stl_degenerate": 0,
+   "stl_duplicate": 0,
+   "tris_expected": 2596,
+   "verts_expected": 1298,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 0.0,
+   "source_ok": true
+  },
+  {
+   "name": "WR-leg-upper-white [Stand]",
+   "type": "MESH",
+   "data": "WR-leg-upper__fixed__white",
+   "scenes": [
+    "Stand"
+   ],
+   "collections": [
+    "Stand gear d9 prod"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 4281,
+   "tris": 8558,
+   "polys": 8558,
+   "materials": [
+    "AMS1 white #F3F1E9"
+   ],
+   "mesh_users": 2,
+   "stl": "n11/gear/kitrows/kit-b18/WR-leg-upper__fixed__white.stl",
+   "stl_facets": 8558,
+   "stl_degenerate": 0,
+   "stl_duplicate": 0,
+   "tris_expected": 8558,
+   "verts_expected": 4281,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 4.198507866703949e-06,
+   "source_ok": true
+  },
+  {
+   "name": "WR-leg-upper-white [Table]",
+   "type": "MESH",
+   "data": "WR-leg-upper__fixed__white",
+   "scenes": [
+    "Table"
+   ],
+   "collections": [
+    "Table gear d9 prod"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 4281,
+   "tris": 8558,
+   "polys": 8558,
+   "materials": [
+    "AMS1 white #F3F1E9"
+   ],
+   "mesh_users": 2,
+   "stl": "n11/gear/kitrows/kit-b18/WR-leg-upper__fixed__white.stl",
+   "stl_facets": 8558,
+   "stl_degenerate": 0,
+   "stl_duplicate": 0,
+   "tris_expected": 8558,
+   "verts_expected": 4281,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 0.0,
+   "source_ok": true
+  },
+  {
+   "name": "Wing-L [Stand]",
+   "type": "MESH",
+   "data": "Wing-L",
+   "scenes": [
+    "Stand"
+   ],
+   "collections": [
+    "Stand airframe N11 kit-b18 (f139c fore + T3oT1 aft, graft B stabilisers)"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 50209,
+   "tris": 100514,
+   "polys": 100514,
+   "materials": [
+    "AMS3 alloy #A9ADB2"
+   ],
+   "mesh_users": 2,
+   "stl": "n11/gear/kitrows/kit-b18/Wing-L.stl",
+   "stl_facets": 100514,
+   "stl_degenerate": 0,
+   "stl_duplicate": 0,
+   "tris_expected": 100514,
+   "verts_expected": 50209,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 4.198507866703949e-06,
+   "source_ok": true
+  },
+  {
+   "name": "Wing-L [Table]",
+   "type": "MESH",
+   "data": "Wing-L",
+   "scenes": [
+    "Table"
+   ],
+   "collections": [
+    "Table airframe N11 kit-b18 (f139c fore + T3oT1 aft, graft B stabilisers)"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 50209,
+   "tris": 100514,
+   "polys": 100514,
+   "materials": [
+    "AMS3 alloy #A9ADB2"
+   ],
+   "mesh_users": 2,
+   "stl": "n11/gear/kitrows/kit-b18/Wing-L.stl",
+   "stl_facets": 100514,
+   "stl_degenerate": 0,
+   "stl_duplicate": 0,
+   "tris_expected": 100514,
+   "verts_expected": 50209,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 0.0,
+   "source_ok": true
+  },
+  {
+   "name": "Wing-R [Stand]",
+   "type": "MESH",
+   "data": "Wing-R",
+   "scenes": [
+    "Stand"
+   ],
+   "collections": [
+    "Stand airframe N11 kit-b18 (f139c fore + T3oT1 aft, graft B stabilisers)"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 50208,
+   "tris": 100512,
+   "polys": 100512,
+   "materials": [
+    "AMS3 alloy #A9ADB2"
+   ],
+   "mesh_users": 2,
+   "stl": "n11/gear/kitrows/kit-b18/Wing-R.stl",
+   "stl_facets": 100512,
+   "stl_degenerate": 0,
+   "stl_duplicate": 0,
+   "tris_expected": 100512,
+   "verts_expected": 50208,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 4.198507866703949e-06,
+   "source_ok": true
+  },
+  {
+   "name": "Wing-R [Table]",
+   "type": "MESH",
+   "data": "Wing-R",
+   "scenes": [
+    "Table"
+   ],
+   "collections": [
+    "Table airframe N11 kit-b18 (f139c fore + T3oT1 aft, graft B stabilisers)"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 50208,
+   "tris": 100512,
+   "polys": 100512,
+   "materials": [
+    "AMS3 alloy #A9ADB2"
+   ],
+   "mesh_users": 2,
+   "stl": "n11/gear/kitrows/kit-b18/Wing-R.stl",
+   "stl_facets": 100512,
+   "stl_degenerate": 0,
+   "stl_duplicate": 0,
+   "tris_expected": 100512,
+   "verts_expected": 50208,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 0.0,
+   "source_ok": true
+  },
+  {
+   "name": "aft-alloy [Stand]",
+   "type": "MESH",
+   "data": "aft-body-3",
+   "scenes": [
+    "Stand"
+   ],
+   "collections": [
+    "Stand airframe N11 kit-b18 (f139c fore + T3oT1 aft, graft B stabilisers)"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 24729,
+   "tris": 49454,
+   "polys": 49454,
+   "materials": [
+    "AMS3 alloy #A9ADB2"
+   ],
+   "mesh_users": 2,
+   "stl": "n11/gear/kitrows/kit-b18/aft-body-3.stl",
+   "stl_facets": 49454,
+   "stl_degenerate": 0,
+   "stl_duplicate": 0,
+   "tris_expected": 49454,
+   "verts_expected": 24729,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 4.198507866703949e-06,
+   "source_ok": true
+  },
+  {
+   "name": "aft-alloy [Table]",
+   "type": "MESH",
+   "data": "aft-body-3",
+   "scenes": [
+    "Table"
+   ],
+   "collections": [
+    "Table airframe N11 kit-b18 (f139c fore + T3oT1 aft, graft B stabilisers)"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 24729,
+   "tris": 49454,
+   "polys": 49454,
+   "materials": [
+    "AMS3 alloy #A9ADB2"
+   ],
+   "mesh_users": 2,
+   "stl": "n11/gear/kitrows/kit-b18/aft-body-3.stl",
+   "stl_facets": 49454,
+   "stl_degenerate": 0,
+   "stl_duplicate": 0,
+   "tris_expected": 49454,
+   "verts_expected": 24729,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 0.0,
+   "source_ok": true
+  },
+  {
+   "name": "aft-charcoal [Stand]",
+   "type": "MESH",
+   "data": "aft-body-2",
+   "scenes": [
+    "Stand"
+   ],
+   "collections": [
+    "Stand airframe N11 kit-b18 (f139c fore + T3oT1 aft, graft B stabilisers)"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 525,
+   "tris": 1042,
+   "polys": 1042,
+   "materials": [
+    "AMS2 charcoal #383C42"
+   ],
+   "mesh_users": 2,
+   "stl": "n11/gear/kitrows/kit-b18/aft-body-2.stl",
+   "stl_facets": 1042,
+   "stl_degenerate": 0,
+   "stl_duplicate": 0,
+   "tris_expected": 1042,
+   "verts_expected": 525,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 4.198507866703949e-06,
+   "source_ok": true
+  },
+  {
+   "name": "aft-charcoal [Table]",
+   "type": "MESH",
+   "data": "aft-body-2",
+   "scenes": [
+    "Table"
+   ],
+   "collections": [
+    "Table airframe N11 kit-b18 (f139c fore + T3oT1 aft, graft B stabilisers)"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 525,
+   "tris": 1042,
+   "polys": 1042,
+   "materials": [
+    "AMS2 charcoal #383C42"
+   ],
+   "mesh_users": 2,
+   "stl": "n11/gear/kitrows/kit-b18/aft-body-2.stl",
+   "stl_facets": 1042,
+   "stl_degenerate": 0,
+   "stl_duplicate": 0,
+   "tris_expected": 1042,
+   "verts_expected": 525,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 0.0,
+   "source_ok": true
+  },
+  {
+   "name": "aft-red [Stand]",
+   "type": "MESH",
+   "data": "aft-body-4",
+   "scenes": [
+    "Stand"
+   ],
+   "collections": [
+    "Stand airframe N11 kit-b18 (f139c fore + T3oT1 aft, graft B stabilisers)"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 13270,
+   "tris": 26540,
+   "polys": 26540,
+   "materials": [
+    "AMS4 red #CF263B"
+   ],
+   "mesh_users": 2,
+   "stl": "n11/gear/kitrows/kit-b18/aft-body-4.stl",
+   "stl_facets": 26544,
+   "stl_degenerate": 0,
+   "stl_duplicate": 4,
+   "tris_expected": 26540,
+   "verts_expected": 13270,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 4.198507866703949e-06,
+   "source_ok": true
+  },
+  {
+   "name": "aft-red [Table]",
+   "type": "MESH",
+   "data": "aft-body-4",
+   "scenes": [
+    "Table"
+   ],
+   "collections": [
+    "Table airframe N11 kit-b18 (f139c fore + T3oT1 aft, graft B stabilisers)"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 13270,
+   "tris": 26540,
+   "polys": 26540,
+   "materials": [
+    "AMS4 red #CF263B"
+   ],
+   "mesh_users": 2,
+   "stl": "n11/gear/kitrows/kit-b18/aft-body-4.stl",
+   "stl_facets": 26544,
+   "stl_degenerate": 0,
+   "stl_duplicate": 4,
+   "tris_expected": 26540,
+   "verts_expected": 13270,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 0.0,
+   "source_ok": true
+  },
+  {
+   "name": "aft-white [Stand]",
+   "type": "MESH",
+   "data": "aft-body-1",
+   "scenes": [
+    "Stand"
+   ],
+   "collections": [
+    "Stand airframe N11 kit-b18 (f139c fore + T3oT1 aft, graft B stabilisers)"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 271890,
+   "tris": 543798,
+   "polys": 543798,
+   "materials": [
+    "AMS1 white #F3F1E9"
+   ],
+   "mesh_users": 2,
+   "stl": "n11/gear/kitrows/kit-b18/aft-body-1.stl",
+   "stl_facets": 543798,
+   "stl_degenerate": 0,
+   "stl_duplicate": 0,
+   "tris_expected": 543798,
+   "verts_expected": 271890,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 4.198507866703949e-06,
+   "source_ok": true
+  },
+  {
+   "name": "aft-white [Table]",
+   "type": "MESH",
+   "data": "aft-body-1",
+   "scenes": [
+    "Table"
+   ],
+   "collections": [
+    "Table airframe N11 kit-b18 (f139c fore + T3oT1 aft, graft B stabilisers)"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 271890,
+   "tris": 543798,
+   "polys": 543798,
+   "materials": [
+    "AMS1 white #F3F1E9"
+   ],
+   "mesh_users": 2,
+   "stl": "n11/gear/kitrows/kit-b18/aft-body-1.stl",
+   "stl_facets": 543798,
+   "stl_degenerate": 0,
+   "stl_duplicate": 0,
+   "tris_expected": 543798,
+   "verts_expected": 271890,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 0.0,
+   "source_ok": true
+  },
+  {
+   "name": "fore-alloy [Stand]",
+   "type": "MESH",
+   "data": "fore-body-3",
+   "scenes": [
+    "Stand"
+   ],
+   "collections": [
+    "Stand airframe N11 kit-b18 (f139c fore + T3oT1 aft, graft B stabilisers)"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 35121,
+   "tris": 70250,
+   "polys": 70250,
+   "materials": [
+    "AMS3 alloy #A9ADB2"
+   ],
+   "mesh_users": 2,
+   "stl": "n11/gear/kitrows/kit-b18/fore-body-3.stl",
+   "stl_facets": 70250,
+   "stl_degenerate": 0,
+   "stl_duplicate": 0,
+   "tris_expected": 70250,
+   "verts_expected": 35121,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 4.198507866703949e-06,
+   "source_ok": true
+  },
+  {
+   "name": "fore-alloy [Table]",
+   "type": "MESH",
+   "data": "fore-body-3",
+   "scenes": [
+    "Table"
+   ],
+   "collections": [
+    "Table airframe N11 kit-b18 (f139c fore + T3oT1 aft, graft B stabilisers)"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 35121,
+   "tris": 70250,
+   "polys": 70250,
+   "materials": [
+    "AMS3 alloy #A9ADB2"
+   ],
+   "mesh_users": 2,
+   "stl": "n11/gear/kitrows/kit-b18/fore-body-3.stl",
+   "stl_facets": 70250,
+   "stl_degenerate": 0,
+   "stl_duplicate": 0,
+   "tris_expected": 70250,
+   "verts_expected": 35121,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 0.0,
+   "source_ok": true
+  },
+  {
+   "name": "fore-charcoal [Stand]",
+   "type": "MESH",
+   "data": "fore-body-2",
+   "scenes": [
+    "Stand"
+   ],
+   "collections": [
+    "Stand airframe N11 kit-b18 (f139c fore + T3oT1 aft, graft B stabilisers)"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 46737,
+   "tris": 92466,
+   "polys": 92466,
+   "materials": [
+    "AMS2 charcoal #383C42"
+   ],
+   "mesh_users": 2,
+   "stl": "n11/gear/kitrows/kit-b18/fore-body-2.stl",
+   "stl_facets": 92466,
+   "stl_degenerate": 0,
+   "stl_duplicate": 0,
+   "tris_expected": 92466,
+   "verts_expected": 46737,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 4.198507866703949e-06,
+   "source_ok": true
+  },
+  {
+   "name": "fore-charcoal [Table]",
+   "type": "MESH",
+   "data": "fore-body-2",
+   "scenes": [
+    "Table"
+   ],
+   "collections": [
+    "Table airframe N11 kit-b18 (f139c fore + T3oT1 aft, graft B stabilisers)"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 46737,
+   "tris": 92466,
+   "polys": 92466,
+   "materials": [
+    "AMS2 charcoal #383C42"
+   ],
+   "mesh_users": 2,
+   "stl": "n11/gear/kitrows/kit-b18/fore-body-2.stl",
+   "stl_facets": 92466,
+   "stl_degenerate": 0,
+   "stl_duplicate": 0,
+   "tris_expected": 92466,
+   "verts_expected": 46737,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 0.0,
+   "source_ok": true
+  },
+  {
+   "name": "fore-white [Stand]",
+   "type": "MESH",
+   "data": "fore-body-1",
+   "scenes": [
+    "Stand"
+   ],
+   "collections": [
+    "Stand airframe N11 kit-b18 (f139c fore + T3oT1 aft, graft B stabilisers)"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 1001266,
+   "tris": 1993446,
+   "polys": 1993446,
+   "materials": [
+    "AMS1 white #F3F1E9"
+   ],
+   "mesh_users": 2,
+   "stl": "n11/gear/kitrows/kit-b18/fore-body-1.stl",
+   "stl_facets": 2001520,
+   "stl_degenerate": 7774,
+   "stl_duplicate": 300,
+   "tris_expected": 1993446,
+   "verts_expected": 1001266,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 4.198507866703949e-06,
+   "source_ok": true
+  },
+  {
+   "name": "fore-white [Table]",
+   "type": "MESH",
+   "data": "fore-body-1",
+   "scenes": [
+    "Table"
+   ],
+   "collections": [
+    "Table airframe N11 kit-b18 (f139c fore + T3oT1 aft, graft B stabilisers)"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 1001266,
+   "tris": 1993446,
+   "polys": 1993446,
+   "materials": [
+    "AMS1 white #F3F1E9"
+   ],
+   "mesh_users": 2,
+   "stl": "n11/gear/kitrows/kit-b18/fore-body-1.stl",
+   "stl_facets": 2001520,
+   "stl_degenerate": 7774,
+   "stl_duplicate": 300,
+   "tris_expected": 1993446,
+   "verts_expected": 1001266,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 0.0,
+   "source_ok": true
+  },
+  {
+   "name": "ghost cube",
+   "type": "MESH",
+   "data": "ghost cube",
+   "scenes": [
+    "Stand"
+   ],
+   "collections": [
+    "Scene Collection"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 8,
+   "tris": 12,
+   "polys": 6,
+   "materials": [],
+   "mesh_users": 1
+  },
+  {
+   "name": "stand-b10-s3c [Stand]",
+   "type": "MESH",
+   "data": "stand-body",
+   "scenes": [
+    "Stand"
+   ],
+   "collections": [
+    "Stand stand b10-s3c"
+   ],
+   "hide_viewport": false,
+   "hide_render": false,
+   "verts": 42828,
+   "tris": 86729,
+   "polys": 86729,
+   "materials": [
+    "AMS1 white #F3F1E9"
+   ],
+   "mesh_users": 1,
+   "stl": "n11/gear/kitrows/kit-b18/stand-body.stl",
+   "stl_facets": 87062,
+   "stl_degenerate": 0,
+   "stl_duplicate": 333,
+   "tris_expected": 86729,
+   "verts_expected": 42828,
+   "tri_match": true,
+   "vert_match": true,
+   "scene_ok": true,
+   "material_ok": true,
+   "matrix_maxdiff": 3.7231967979778346e-06,
+   "source_ok": true
+  }
+ ],
+ "materials": [
+  {
+   "name": "AMS1 white #F3F1E9",
+   "users": 13,
+   "slot": 1,
+   "hex": "#F3F1E9",
+   "base_color": [
+    0.8962693810462952,
+    0.8796223998069763,
+    0.8148465752601624,
+    1.0
+   ]
+  },
+  {
+   "name": "AMS2 charcoal #383C42",
+   "users": 24,
+   "slot": 2,
+   "hex": "#383C42",
+   "base_color": [
+    0.039546236395835876,
+    0.045186202973127365,
+    0.05448027700185776,
+    1.0
+   ]
+  },
+  {
+   "name": "AMS3 alloy #A9ADB2",
+   "users": 36,
+   "slot": 3,
+   "hex": "#A9ADB2",
+   "base_color": [
+    0.3967552185058594,
+    0.41788506507873535,
+    0.44520118832588196,
+    1.0
+   ]
+  },
+  {
+   "name": "AMS4 red #CF263B",
+   "users": 1,
+   "slot": 4,
+   "hex": "#CF263B",
+   "base_color": [
+    0.6239603757858276,
+    0.019382361322641373,
+    0.04373503103852272,
+    1.0
+   ]
+  }
+ ],
+ "problems": [
+  "objects outside the kit list: ['ghost cube']"
+ ],
+ "material_set": {
+  "expected": [
+   "AMS1 white #F3F1E9",
+   "AMS2 charcoal #383C42",
+   "AMS3 alloy #A9ADB2",
+   "AMS4 red #CF263B"
+  ],
+  "found": [
+   "AMS1 white #F3F1E9",
+   "AMS2 charcoal #383C42",
+   "AMS3 alloy #A9ADB2",
+   "AMS4 red #CF263B"
+  ],
+  "n": 4,
+  "ok": true
+ },
+ "id_counts": {
+  "all_ids": 238,
+  "cameras": 5,
+  "collections": 7,
+  "materials": 4,
+  "meshes": 75,
+  "objects": 121,
+  "scenes": 2,
+  "screens": 11,
+  "window_managers": 1,
+  "workspaces": 11,
+  "worlds": 1
+ },
+ "orphans": [],
+ "outside": [
+  "ghost cube"
+ ],
+ "floor": [],
+ "missing": [],
+ "images": 0,
+ "libraries": 0,
+ "n_mesh_objects": 116,
+ "n_meshes": 75,
+ "kit_objects_expected": 115,
+ "tri_mismatch": [],
+ "total_tris": {
+  "Stand": 3663872,
+  "Table": 3577143
+ },
+ "kit_mesh_objects": {
+  "Stand": 58,
+  "Table": 57
+ },
+ "total_stl_facets": {
+  "Stand": 3672626,
+  "Table": 3585564
+ },
+ "total_stl_dropped": {
+  "Stand": 8754,
+  "Table": 8421
+ },
+ "vert_mismatch": [],
+ "source_mismatch": [],
+ "window_scenes": [
+  "Stand"
+ ],
+ "context_scene": "Stand"
+}

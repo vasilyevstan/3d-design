@@ -1,0 +1,12 @@
+ctl-STAB-L P1A N10 INPUT n10/publish/air/AirbusA380.gcode.3mf plate_2 sha256 e54c0e4554d14d2d segments in window 136941
+ctl-STAB-L P1A N11 INPUT n11/air/t1/run9/aft.gcode.3mf plate_1 sha256 6ab2c7b8d07222d9 segments in window 134950
+ctl-STAB-L P1A: 11 layers (Z 22.760..23.960), unmatched 0 | intrusion max N10 86.6907 N11 86.6907 mm2, layers worse by >0.02: 0 [] | min clearance N10 0.000 N11 0.000 (need >= -0.020) | support-in-socket N11 6.6861 | XOR max 0.0084 mm2 at z 23.480 -> PASS
+ctl-STAB-L STAB-L N10 INPUT n10/publish/air/AirbusA380.gcode.3mf plate_3 sha256 e82bbe7839cda02b segments in window 7218
+ctl-STAB-L STAB-L N11 INPUT n11/air/t1/run8/a1/P2/P2.gcode.3mf plate_1 sha256 ae18cca055523e93 segments in window 7259
+ctl-STAB-L STAB-L PLANT bead at z 1.76 0.10 deep
+ctl-STAB-L STAB-L: 27 layers (Z 0.200..3.320), unmatched 0 | intrusion max N10 0.0000 N11 0.0614 mm2, layers worse by >0.02: 1 [(1.76, 0.0, 0.06136189159252269)] | min clearance N10 0.265 N11 0.000 (need >= 0.245) | support-in-socket N11 6.7143 | XOR max 0.4027 mm2 at z 1.760 -> FAIL
+ctl-STAB-L STAB-R N10 INPUT n10/publish/air/AirbusA380.gcode.3mf plate_3 sha256 e82bbe7839cda02b segments in window 7516
+ctl-STAB-L STAB-R N11 INPUT n11/air/t1/run8/a1/P2/P2.gcode.3mf plate_1 sha256 ae18cca055523e93 segments in window 7525
+ctl-STAB-L STAB-R: 27 layers (Z 0.200..3.320), unmatched 0 | intrusion max N10 0.0000 N11 0.0000 mm2, layers worse by >0.02: 0 [] | min clearance N10 0.241 N11 0.253 (need >= 0.221) | support-in-socket N11 6.7174 | XOR max 0.0672 mm2 at z 1.640 -> PASS
+GATE G-SPAR-JOINT ctl-STAB-L -> FAIL
+NEGATIVE CONTROL OK

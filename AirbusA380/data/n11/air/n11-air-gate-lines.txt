@@ -1,0 +1,418 @@
+# MERIDIAN 380 N11 air gate lines (kit-b18 a60e8fa5): every GATE/CONTROL/verdict line from the shipped-gate logs in data/ (superseded-* folders excluded)
+## ./editable-3mf-reslice-check.txt
+RESULT: PASS (0 plate mismatches)
+## ./evvis-info/evvis-T3oT1.log
+EVENTS w4T3oT1-P1A P1A: 1626 failing windows -> 6 events
+EVENT w4T3oT1-P1A e0 body centre [342.54, 3.39, 43.89] n 124 worst excess 0.0536: tail-ams out-P 0.0101 (in-P 0.7656, blob 0.0065, CAD-diff 2.368, n10-self 0.000) rear-ams out-P 0.3866 (in-P 9.4522, blob 0.0967, CAD-diff 8.140, n10-self 0.000) plan-ams out-P 0.2552 (in-P 2.3624, blob 0.1036, CAD-diff 6.840, n10-self 0.000) -> PASS; CONTROL K-OUT +0.5 r 1.5 at [342.291, 2.256, 45.211]: tail-ams 0.430 @[342.441, 1.389, 45.691] rear-ams 1.187 @[342.291, 2.256, 45.211] plan-ams 1.016 @[342.441, 1.389, 45.691] -> FAIL at every camera with candidate > 0.10 (rear-ams,plan-ams) NEGATIVE CONTROL OK
+EVENT w4T3oT1-P1A e1 body centre [329.53, 0.85, 55.65] n 30 worst excess 0.0287: tail-ams out-P 0.2047 (in-P 0.8303, blob 0.0191, CAD-diff 0.681, n10-self 0.000) rear-ams out-P 0.0206 (in-P 0.1977, blob 0.0163, CAD-diff 0.155, n10-self 0.000) plan-ams out-P 0.0000 (in-P 0.8413, blob 0.0000, CAD-diff 3.865, n10-self 0.000) -> PASS; CONTROL K-OUT +0.5 r 1.5 at [329.574, 0.864, 57.571]: tail-ams 0.657 @[330.503, 0.53, 53.371] rear-ams 0.714 @[329.574, 0.864, 57.571] plan-ams 0.856 @[329.574, 0.864, 57.571] -> FAIL at every camera with candidate > 0.10 (tail-ams) NEGATIVE CONTROL OK
+EVENT w4T3oT1-P1A e2 body centre [315.81, 1.84, 55.77] n 24 worst excess 0.0229: tail-ams out-P 0.1935 (in-P 1.0836, blob 0.0261, CAD-diff 0.715, n10-self 0.000) VOID rear-ams out-P 0.0000 (in-P 0.5365, blob 0.0000, CAD-diff 0.451, n10-self 0.000) plan-ams out-P 0.0078 (in-P 1.9434, blob 0.0033, CAD-diff 3.167, n10-self 0.000) -> PASS; CONTROL K-OUT +0.5 r 1.5 at [315.673, 1.772, 55.771]: tail-ams 0.194 @[315.673, 1.772, 55.771] rear-ams 0.503 @[315.673, 1.772, 55.771] plan-ams 0.870 @[315.673, 1.772, 55.771] -> VOID at tail-ams
+EVENT w4T3oT1-P1A e3 body centre [340.7, 0.99, 92.01] n 96 worst excess 0.0406: tail-ams out-P 0.5631 (in-P 2.2886, blob 0.1331, CAD-diff 3.288, n10-self 0.000) rear-ams out-P 0.0000 (in-P 1.0948, blob 0.0000, CAD-diff 1.307, n10-self 0.000) plan-ams out-P 0.0724 (in-P 1.2949, blob 0.0089, CAD-diff 2.037, n10-self 0.000) -> FAIL; CONTROL K-OUT +0.5 r 1.5 at [341.323, 0.908, 90.331]: tail-ams 0.563 @[341.323, 0.908, 90.331] rear-ams 0.538 @[341.323, 0.908, 90.331] plan-ams 0.760 @[341.323, 0.908, 90.331] -> FAIL at every camera with candidate > 0.10 (tail-ams) NEGATIVE CONTROL OK
+EVENT w4T3oT1-P1A e4 body centre [340.56, 1.13, 98.37] n 76 worst excess 0.0250: tail-ams out-P 1.1642 (in-P 5.1235, blob 0.0512, CAD-diff 3.154, n10-self 0.000) rear-ams out-P 0.0163 (in-P 3.3886, blob 0.0163, CAD-diff 3.110, n10-self 0.000) plan-ams out-P 0.0958 (in-P 2.8862, blob 0.0078, CAD-diff 3.828, n10-self 0.000) -> FAIL; CONTROL K-OUT +0.5 r 1.5 at [340.518, 1.073, 98.371]: tail-ams 1.164 @[340.518, 1.073, 98.371] rear-ams 0.559 @[340.518, 1.073, 98.371] plan-ams 1.013 @[340.518, 1.073, 98.371] -> FAIL at every camera with candidate > 0.10 (tail-ams) NEGATIVE CONTROL OK
+EVENT w4T3oT1-P1A e5 body centre [355.27, -0.57, 115.89] n 1276 worst excess 0.0990: tail-ams out-P 0.0000 (in-P 0.0000, blob 0.0000, CAD-diff 0.000, n10-self 0.000) rear-ams out-P 0.1694 (in-P 0.6701, blob 0.0706, CAD-diff 1.366, n10-self 0.000) plan-ams out-P 0.0613 (in-P 0.0145, blob 0.0123, CAD-diff 0.011, n10-self 0.000) -> PASS; CONTROL K-OUT +0.5 r 1.5 at [357.034, -0.457, 114.931]: tail-ams 0.000 rear-ams 1.218 @[357.034, -0.457, 114.931] plan-ams 1.274 @[357.034, -0.457, 114.931] -> FAIL at every camera with candidate > 0.10 (rear-ams) NEGATIVE CONTROL OK
+GATE W-SKIN v7 final bound v3 (outside P) w4T3oT1-P1A: 6 events, 2 at >= 0.50 mm2 at some owner camera -> FAIL
+## ./evvis-info/evvis3-B.log
+EVENTS w4B-P2 P2: 382 failing windows -> 8 events
+EVENT w4B-P2 e0 body centre [326.93, -11.59, 40.63] n 59 worst excess 0.0295: tail-ams out-P 0.2937 (in-P 2.1067, blob 0.0353, CAD-diff 3.403, n10-self 0.000) rear-ams out-P 0.0337 (in-P 1.4325, blob 0.0043, CAD-diff 1.755, n10-self 0.000) plan-ams out-P 0.4067 (in-P 3.3977, blob 0.0390, CAD-diff 5.394, n10-self 0.000) -> PASS; CONTROL K-OUT +0.5 r 1.5 at [324.519, -11.59, 40.71]: tail-ams 1.557 @[324.519, -11.59, 40.71] rear-ams 0.988 @[324.519, -11.59, 40.71] plan-ams 5.075 @[324.519, -11.59, 40.71] -> FAIL at every camera with candidate > 0.10 (tail-ams,plan-ams) NEGATIVE CONTROL OK
+EVENT w4B-P2 e1 body centre [323.96, 11.71, 37.59] n 4 worst excess 0.0201: tail-ams out-P 0.1827 (in-P 1.6915, blob 0.0058, CAD-diff 1.983, n10-self 0.000) rear-ams out-P 0.0586 (in-P 0.5908, blob 0.0119, CAD-diff 2.144, n10-self 0.000) plan-ams out-P 0.1961 (in-P 0.6285, blob 0.0345, CAD-diff 1.951, n10-self 0.000) -> PASS; CONTROL K-OUT +0.5 r 1.5 at [323.962, 11.709, 37.645]: tail-ams 1.247 @[324.162, 11.109, 40.618] rear-ams 0.852 @[323.962, 11.709, 37.645] plan-ams 2.504 @[324.162, 11.109, 40.618] -> FAIL at every camera with candidate > 0.10 (tail-ams,plan-ams) NEGATIVE CONTROL OK
+EVENT w4B-P2 e2 body centre [318.96, 12.55, 41.19] n 106 worst excess 0.0447: tail-ams out-P 2.3691 (in-P 0.0000, blob 0.1226, CAD-diff 0.000, n10-self 0.000) rear-ams out-P 0.3019 (in-P 0.0000, blob 0.0619, CAD-diff 0.000, n10-self 0.000) plan-ams out-P 0.4558 (in-P 0.0000, blob 0.1850, CAD-diff 0.000, n10-self 0.000) -> FAIL; CONTROL K-OUT +0.5 r 1.5 at [318.989, 12.549, 41.109]: tail-ams 3.438 @[318.989, 12.549, 41.109] rear-ams 1.391 @[318.989, 12.549, 41.109] plan-ams 6.436 @[318.989, 12.549, 41.109] -> FAIL at every camera with candidate > 0.10 (tail-ams,rear-ams,plan-ams) NEGATIVE CONTROL OK
+EVENT w4B-P2 e3 body centre [196.93, -18.67, 6.43] n 32 worst excess 0.0398: tail-ams out-P 0.0000 (in-P 0.0000, blob 0.0000, CAD-diff 0.000, n10-self 0.000) rear-ams out-P 0.0000 (in-P 0.0000, blob 0.0000, CAD-diff 0.000, n10-self 0.000) plan-ams out-P 0.0000 (in-P 0.0000, blob 0.0000, CAD-diff 0.000, n10-self 0.000) -> PASS; CONTROL K-OUT +0.5 r 1.5 at [196.952, -18.67, 6.349]: tail-ams 0.000 rear-ams 1.140 @[196.952, -18.67, 6.349] plan-ams 5.651 @[196.952, -18.67, 6.349] -> FAIL (>= 0.50 at rear-ams,plan-ams) NEGATIVE CONTROL OK
+EVENT w4B-P2 e4 body centre [342.96, 48.31, 43.99] n 101 worst excess 0.0522: tail-ams out-P 1.0287 (in-P 4.0755, blob 0.0174, CAD-diff 3.671, n10-self 0.000) rear-ams out-P 0.0358 (in-P 0.4442, blob 0.0043, CAD-diff 1.455, n10-self 0.000) plan-ams out-P 0.4903 (in-P 3.8824, blob 0.1114, CAD-diff 5.892, n10-self 0.000) -> FAIL; CONTROL K-OUT +0.5 r 1.5 at [341.962, 48.79, 44.129]: tail-ams 2.368 @[341.962, 48.79, 44.129] rear-ams 1.206 @[341.962, 48.79, 44.129] plan-ams 6.565 @[341.962, 48.79, 44.129] -> FAIL at every camera with candidate > 0.10 (tail-ams,plan-ams) NEGATIVE CONTROL OK
+EVENT w4B-P2 e5 body centre [341.93, -48.55, 42.23] n 72 worst excess 0.0775: tail-ams out-P 0.0000 (in-P 0.0000, blob 0.0000, CAD-diff 0.000, n10-self 0.000) rear-ams out-P 0.0369 (in-P 0.5919, blob 0.0043, CAD-diff 1.383, n10-self 0.000) plan-ams out-P 0.4279 (in-P 3.7565, blob 0.1259, CAD-diff 5.694, n10-self 0.000) -> PASS; CONTROL K-OUT +0.5 r 1.5 at [341.865, -48.549, 42.274]: tail-ams 0.000 rear-ams 0.932 @[341.865, -48.549, 42.274] plan-ams 6.543 @[341.812, -48.309, 44.08] -> FAIL at every camera with candidate > 0.10 (plan-ams) NEGATIVE CONTROL OK
+EVENT w4B-P2 e6 body centre [235.73, -78.43, -9.17] n 6 worst excess 0.0600: tail-ams out-P 0.0000 (in-P 0.0000, blob 0.0000, CAD-diff 0.000, n10-self 0.000) rear-ams out-P 0.0000 (in-P 0.0000, blob 0.0000, CAD-diff 0.000, n10-self 0.000) plan-ams out-P 0.0000 (in-P 0.0000, blob 0.0000, CAD-diff 0.000, n10-self 0.000) -> PASS; CONTROL K-OUT +0.5 r 1.5 at [235.742, -78.43, -9.263]: tail-ams 0.000 rear-ams 1.261 @[235.742, -78.43, -9.263] plan-ams 4.083 @[235.919, -78.55, -6.634] -> FAIL (>= 0.50 at rear-ams,plan-ams) NEGATIVE CONTROL OK
+EVENT w4B-P2 e7 body centre [219.93, -116.47, 60.43] n 2 worst excess 0.0463: tail-ams out-P 0.0000 (in-P 0.0000, blob 0.0000, CAD-diff 0.000, n10-self 0.000) rear-ams out-P 0.0000 (in-P 0.0000, blob 0.0000, CAD-diff 0.000, n10-self 0.000) plan-ams out-P 0.0000 (in-P 0.0000, blob 0.0000, CAD-diff 0.000, n10-self 0.000) -> PASS; CONTROL K-OUT +0.5 r 1.5 at [219.972, -116.47, 60.46]: tail-ams 0.000 rear-ams 0.618 @[219.972, -116.47, 60.46] plan-ams 4.328 @[219.972, -116.47, 60.46] -> FAIL (>= 0.50 at rear-ams,plan-ams) NEGATIVE CONTROL OK
+GATE W-SKIN v7 final bound v3 (outside P) w4B-P2: 8 events, 2 at >= 0.50 mm2 at some owner camera -> FAIL
+## ./gbyte3/gbyte-T3oT1B.log
+GATE G-BYTE v3 T3oT1B: baseline published N10; G-code P1F same P3 same; literal 28 objects all world-SHA equal; staging P2.3mf 5 objects bound; ULP branch worst 0.872 ULP (cap 2), samples > 1 ULP 0, > 2 ULP 0; COLOUR-XOR max delta 0 mm3, largest new-overlap component outside the boxes 1.55e-06 mm3 (cap 1e-5) ok; colour clause pieces 4687 largest 1.55e-06 total 0.0001538 vs cap 0.001192 -> ok -> PASS
+## ./gcad/gcad-T3oT1B.log
+GATE G-CORE(P1A CAD) min skin-to-skin through the groove floors per item {'T1': (0.9, 238), 'T3': (0.8876, 87)} (>= 0.60) -> PASS
+CONTROL G-CORE-d(t-0.30)/2 min core per item {'T1': (0.306, 105), 'T2': (0.3, 40), 'T3': (0.3, 61), 'T4': (0.3, 87)} -> FAIL
+NEGATIVE CONTROL OK
+GATE G-POS {"T1": {"slope": 0.614, "ruled": 0.6142, "max_dx_vs_Xh": 0.0071, "resid_p95": 0.1133, "z_end": 116.533}, "T2": "WITHDRAWN (G-VIS)", "T3": {"z_centre": 55.503, "x_start": 317.778, "ruled_x_start": 317.778}, "T4": "WITHDRAWN (G-VIS)", "M5-port": "WITHDRAWN (N11 lead fixes \u00a71, port skin = N10)", "M5-stbd": {"removed_bbox": [[340.924, 2.877, 41.999], [343.936, 4.3, 43.781]], "x_ok": "True", "z_ok": "True", "clr_stub": 1.524, "clr_shroud": 6.564}, "digit_clearance": {"T1": 8.633, "T3": 25.999}, "digit_bbox": [[315.34, -1.7, 81.71], [332.46, 1.7, 90.24]], "T5/T6-Stabilizer-L": {"hinge_chord_frac_at_y20_40_60": [0.7096, 0.7092, "WITHDRAWN (Fix B, T5 ends |Y| 48.3)"], "t6_abs_y": {"12.2": 12.234, "43.5": 43.524, "71.5": "WITHDRAWN (Fix B)"}}, "T5/T6-Stabilizer-R": {"hinge_chord_frac_at_y20_40_60": [0.7097, 0.7087, "WITHDRAWN (Fix B, T5 ends |Y| 48.3)"], "t6_abs_y": {"12.2": 12.194, "43.5": 43.493, "71.5": "WITHDRAWN (Fix B)"}}} -> PASS
+CONTROL G-POS-T2-at-Xh-8 digit clearance 0.078 (>= 0.50) -> FAIL
+NEGATIVE CONTROL OK
+GATE G-APU(CAD) bore radius (min over 24 rays, all objects) at X 350.3/351.0/352.0/353.0 = [np.float64(1.0496), np.float64(1.0496), np.float64(1.0496), np.float64(1.0496)] (D 2.10+-0.05); depth lip->floor 4.000 (>= 2.90); alloy shroud r_in/r_out [(1.05, 1.547), (1.049, 1.513), (1.05, 1.478)]; charcoal floor bbox none (T7 fallback (2): alloy floor, no charcoal) -> PASS
+GATE G-NOTCH(CAD) T2 WITHDRAWN (T2 withdrawn, C05-WSKIN-7); T6 DROPPED (T6 fallback (2) groove only), INFO -> PASS
+## ./glift/glift4-d9.log
+GATE S-STAND-INPUT: gear dir ../../gear/d9/prod: 19 registered bodies; required 8 bogie halves (table+hang) + 11 fixed; missing none -> PASS
+CONTROL S-STAND-INPUT-empty: empty gear dir (0 bodies): missing 19 -> FAIL (as required) NEGATIVE CONTROL OK
+GATE S-FLEX: int M/(E I) ds, E 2400 MPa, deposited perpendicular sections (sparse infill as deposited), both CGs: shipping-wc 161.797 +0.1201, stress 166.775 +0.0731; max |0.1201| deg; cap 0.25 -> PASS
+CONTROL S-FLEX-sectionx0.5: every neck section scaled x0.5 (I x 0.0625): shipping-wc 161.797 +1.9219 deg, stress 166.775 +1.1693 deg -> FAIL (as required) NEGATIVE CONTROL OK
+GATE S-AXIS: world pitch = deposited socket seat (B9 moment-loaded, gates-sock.json {"aft (gravity down the 10-deg seat)": 9.88, "centred": 9.87, "fwd": 10.0}) + 5.0 - flex: shipping-wc 161.797 seat 9.87 -> 14.750, shipping-wc 161.797 seat 10.00 -> 14.880, stress 166.775 seat 9.87 -> 14.797, stress 166.775 seat 10.00 -> 14.927; roll 0.0030; band 15.0 +- 0.5, roll <= 0.3 (no peg pre-bias used) -> PASS
+CONTROL S-AXIS-b9: the b9 10-deg peg and pad seated (gear/g2/b9/gates gate-lines S-AXIS): world pitch 10.00; band 15.0 +- 0.5 -> FAIL (as required) NEGATIVE CONTROL OK
+GATE STRESS: sigma = W d / Z on every deposited perpendicular section (neck + pad + peg root along the axis), both CGs: max 0.769 MPa at neck x 13.73 z 25.68 (M 50.3 N mm, Z 65.46 mm3); shipping-wc 161.797 0.769, stress 166.775 0.572; cap 8 -> PASS
+CONTROL STRESS-neckx0.4: every section scaled x0.4 (Z x 0.064): max 12.01 MPa at neck x 13.73 z 25.68 -> FAIL (as required) NEGATIVE CONTROL OK
+GATE MASS: stand plate slicer 21.39 g (deposited 21.05 g at 1.24 g/cm3); cap 30 g; time 1h 22m 20s = 82.3 min (cap None min) -> PASS
+GATE TIP: first-layer hull 155.7 x 63.7, stand 21.05 g + aircraft 272.84 g: shipping-wc 161.797 combined CG [-5.13, -0.0, 77.21] min 22.40 deg (edge normal [-0.01, 1.0]); stress 166.775 combined CG [-0.67, -0.0, 76.02] min 22.72 deg (edge normal [0.01, 1.0]) (min 18) -> PASS
+CONTROL TIP-front-cut: base cut 2.0 in front of the combined CG (x -7.13): shipping-wc 161.797 1.48 deg, stress 166.775 4.86 deg -> FAIL (as required) NEGATIVE CONTROL OK
+GATE S-HEIGHT: belly at M above the deposited base top 2.960: min 55.27 (legacy floor; G-STAND-PROP binds [54.5, 56.5]); lowest main tyre over the sweep -7..stop+1 at both seat extremes, both CGs: 41.46 at ('BL-bogie-A', -7.0); legacy mins 45 / 25 (G-STAND-PROP binds tyre >= 40.5) -> PASS
+CONTROL S-HEIGHT-b9: b9 (HM 23.31, pitch 10, base 3.0) with this gear: belly 20.31, lowest tyre 8.00 -> FAIL (as required) NEGATIVE CONTROL OK
+CONTROL S-HEIGHT-M36: b10 with M at 36 above the base top: belly 36.15, lowest tyre 22.39 -> FAIL (as required) NEGATIVE CONTROL OK
+GATE G-LIFT-PEG non-rib: 283 steps of 0.05 to 14.10 (clear 12.14 + 2.0): min 0.180 at t 0.00 (rear) -> >= 0.10 -> PASS
+GATE G-LIFT-RIBS: ribbed peg (all 87 isolated layers, extremes X -5.437..5.438 Y -2.865..2.863) seated per side [0.1875, 0.1795, 0.0089, 0.0028]; worst step change +0.0000 at t 0.00 (front) -> >= -0.01 -> PASS
+GATE G-LIFT-OTHER: every aircraft point vs the deposited stand slabs over 4 poses x {stop, swing lo -7, swing hi stop+1} x 283 steps: exact min 0.456 (belly, stop, shipping-wc 161.797 pitch 14.750, t 0.00, at [-11.804, 1.05, 61.332]); conservative 0.351 -> >= 0.30 -> PASS
+GATE G-LIFT v3 -> PASS
+CONTROL G-LIFT-L1: world-vertical lift (5.00 deg off the axis), ribbed peg: signed min -0.868 at t 12.15 (rear): signed overlap True -> FAIL (as required) NEGATIVE CONTROL OK
+CONTROL G-LIFT-L2: stand moved 0.151 along [-0.925, -0.041, 0.378]: conservative reads 0.200 (target 0.190..0.210: True) at belly stop; >= 0.30 clause -> FAIL -> NEGATIVE CONTROL OK
+CONTROL G-LIFT-K-BUMP: 0.30 x 0.30 x 0.50 bump at belly [161.4, 1.05, 8.275] (index 30493, not in the every-eighth sample; belly-stand cloud distance at seat 0.456): conservative 0.197 at K-BUMP stop t 0.00 -> FAIL -> NEGATIVE CONTROL OK
+## ./glift/glift5-d9.log
+GATE S-STAND-INPUT: gear dir ../../gear/d9/prod: 19 registered bodies; required 8 bogie halves (table+hang) + 11 fixed; missing none -> PASS
+CONTROL S-STAND-INPUT-empty: empty gear dir (0 bodies): missing 19 -> FAIL (as required) NEGATIVE CONTROL OK
+GATE S-FLEX: int M/(E I) ds, E 2400 MPa, deposited perpendicular sections (sparse infill as deposited), both CGs: shipping-wc 161.797 +0.1201, stress 166.775 +0.0731; max |0.1201| deg; cap 0.25 -> PASS
+CONTROL S-FLEX-sectionx0.5: every neck section scaled x0.5 (I x 0.0625): shipping-wc 161.797 +1.9219 deg, stress 166.775 +1.1693 deg -> FAIL (as required) NEGATIVE CONTROL OK
+GATE S-AXIS: world pitch = deposited socket seat (B9 moment-loaded, gates-sock.json {"aft (gravity down the 10-deg seat)": 9.88, "centred": 9.87, "fwd": 10.0}) + 5.0 - flex: shipping-wc 161.797 seat 9.87 -> 14.750, shipping-wc 161.797 seat 10.00 -> 14.880, stress 166.775 seat 9.87 -> 14.797, stress 166.775 seat 10.00 -> 14.927; roll 0.0030; band 15.0 +- 0.5, roll <= 0.3 (no peg pre-bias used) -> PASS
+CONTROL S-AXIS-b9: the b9 10-deg peg and pad seated (gear/g2/b9/gates gate-lines S-AXIS): world pitch 10.00; band 15.0 +- 0.5 -> FAIL (as required) NEGATIVE CONTROL OK
+GATE STRESS: sigma = W d / Z on every deposited perpendicular section (neck + pad + peg root along the axis), both CGs: max 0.769 MPa at neck x 13.73 z 25.68 (M 50.3 N mm, Z 65.46 mm3); shipping-wc 161.797 0.769, stress 166.775 0.572; cap 8 -> PASS
+CONTROL STRESS-neckx0.4: every section scaled x0.4 (Z x 0.064): max 12.01 MPa at neck x 13.73 z 25.68 -> FAIL (as required) NEGATIVE CONTROL OK
+GATE MASS: stand plate slicer 21.39 g (deposited 21.05 g at 1.24 g/cm3); cap 30 g; time 1h 22m 20s = 82.3 min (cap None min) -> PASS
+GATE TIP: first-layer hull 155.7 x 63.7, stand 21.05 g + aircraft 272.84 g: shipping-wc 161.797 combined CG [-5.13, -0.0, 77.21] min 22.40 deg (edge normal [-0.01, 1.0]); stress 166.775 combined CG [-0.67, -0.0, 76.02] min 22.72 deg (edge normal [0.01, 1.0]) (min 18) -> PASS
+CONTROL TIP-front-cut: base cut 2.0 in front of the combined CG (x -7.13): shipping-wc 161.797 1.48 deg, stress 166.775 4.86 deg -> FAIL (as required) NEGATIVE CONTROL OK
+GATE S-HEIGHT: belly at M above the deposited base top 2.960: min 55.27 (legacy floor; G-STAND-PROP binds [54.5, 56.5]); lowest main tyre over the sweep -7..stop+1 at both seat extremes, both CGs: 41.46 at ('BL-bogie-A', -7.0); legacy mins 45 / 25 (G-STAND-PROP binds tyre >= 40.5) -> PASS
+CONTROL S-HEIGHT-b9: b9 (HM 23.31, pitch 10, base 3.0) with this gear: belly 20.31, lowest tyre 8.00 -> FAIL (as required) NEGATIVE CONTROL OK
+CONTROL S-HEIGHT-M36: b10 with M at 36 above the base top: belly 36.15, lowest tyre 22.39 -> FAIL (as required) NEGATIVE CONTROL OK
+GATE G-LIFT-PEG non-rib: 284 steps of 0.05 + exact endpoint, to 14.1428 (clear 12.1428 + 2.0): min 0.180 at t 0.00 (rear) -> >= 0.10 -> PASS
+GATE G-LIFT-RIBS: ribbed peg (all 87 isolated layers, extremes X -5.437..5.438 Y -2.865..2.863) seated per side [0.1875, 0.1795, 0.0089, 0.0028]; worst step change +0.0000 at t 0.00 (front) -> >= -0.01 -> PASS
+GATE G-LIFT-OTHER: every aircraft point vs the deposited stand slabs over 4 poses x {stop, swing lo -7, swing hi stop+1} x 284 steps: exact min 0.456 (belly, stop, shipping-wc 161.797 pitch 14.750, t 0.00, at [-11.804, 1.05, 61.332]); conservative 0.351 -> >= 0.30 -> PASS
+GATE G-LIFT v3 -> PASS
+CONTROL G-LIFT-L1: world-vertical lift (5.00 deg off the axis), ribbed peg: signed min -0.868 at t 12.15 (rear): signed overlap True -> FAIL (as required) NEGATIVE CONTROL OK
+CONTROL G-LIFT-L2: stand moved 0.151 along [-0.925, -0.041, 0.378]: conservative reads 0.200 (target 0.190..0.210: True) at belly stop; >= 0.30 clause -> FAIL -> NEGATIVE CONTROL OK
+## ./greroute3/grr-B-K-BUMP2.log
+CONTROL K-BUMP2 planted: centre [318.996, 12.549, 41.309] (asked [318.96, 12.55]), 364 outside-P samples moved, peak +0.200, inside-P moved 0
+GREROUTE w4B-P2 e2 box [310.76, 9.23, 34.19]..[322.76, 15.87, 44.39] bed z 0.20-4.88: cand 13603 / N10 13627 outside-P | R1 out +0.1909 vs N10 +0.0558 + 0.02 & 0.08 -> FAIL | R2 in -0.0818 vs N10 -0.0811 - 0.02 -> ok | R3 off-path > 0.21: 0, N10 runs > 0.30 missing: 0 (longest 0.000) -> ok => FAIL
+GREROUTE w4B-P2 e3 box [192.73, -22.95, 2.43]..[201.33, -15.47, 9.63] bed z 4.64-11.96: cand 6215 / N10 6215 outside-P | R1 out +0.1261 vs N10 +0.1255 + 0.02 & 0.08 -> FAIL | R2 in -0.1056 vs N10 -0.1051 - 0.02 -> ok | R3 off-path > 0.21: 0, N10 runs > 0.30 missing: 0 (longest 0.000) -> ok => FAIL
+GATE G-REROUTE w4B-P2 [K-BUMP2]: FAIL
+K-BUMP2 judged on the planted event(s) [2]: FAIL OK (NEGATIVE CONTROL OK)
+## ./greroute3/grr-T3oT1-K-BUMP2.log
+CONTROL K-BUMP2 planted: centre [340.528, 1.273, 98.371] (asked [340.56, 1.13, 98.37]), 364 outside-P samples moved, peak +0.200, inside-P moved 0
+GREROUTE w4T3oT1-P1A e0 box [335.38, -0.65, 37.09]..[350.69, 7.73, 47.09] bed z 21.08-30.56: cand 10655 / N10 10823 outside-P | R1 out +0.0592 vs N10 +0.0590 + 0.02 & 0.08 -> ok | R2 in -0.0701 vs N10 -0.0700 - 0.02 -> ok | R3 off-path > 0.21: 0, N10 runs > 0.30 missing: 16 (longest 1.833) -> FAIL => FAIL
+GREROUTE w4T3oT1-P1A e4 box [337.36, -4.33, 94.93]..[346.73, 4.33, 101.81] bed z 78.92-85.64: cand 8511 / N10 8669 outside-P | R1 out +0.1938 vs N10 +0.0007 + 0.02 & 0.08 -> FAIL | R2 in -0.0164 vs N10 -0.0156 - 0.02 -> ok | R3 off-path > 0.21: 0, N10 runs > 0.30 missing: 0 (longest 0.000) -> ok => FAIL
+GATE G-REROUTE w4T3oT1-P1A [K-BUMP2]: FAIL
+K-BUMP2 judged on the planted event(s) [4]: FAIL OK (NEGATIVE CONTROL OK)
+## ./greroute3/grr-T3oT1-K-DENT3.log
+CONTROL K-DENT3 planted: centre [340.513, 0.953, 98.371] (asked [340.56, 1.13, 98.37]), 148 outside-P samples moved, peak -0.120, inside-P moved 0
+GREROUTE w4T3oT1-P1A e0 box [335.38, -0.65, 37.09]..[350.69, 7.73, 47.09] bed z 21.08-30.56: cand 10655 / N10 10823 outside-P | R1 out +0.0592 vs N10 +0.0590 + 0.02 & 0.08 -> ok | R2 in -0.0701 vs N10 -0.0700 - 0.02 -> ok | R3 off-path > 0.21: 0, N10 runs > 0.30 missing: 16 (longest 1.833) -> FAIL => FAIL
+GREROUTE w4T3oT1-P1A e4 box [337.36, -4.33, 94.93]..[346.73, 4.33, 101.81] bed z 78.92-85.64: cand 8511 / N10 8669 outside-P | R1 out +0.0009 vs N10 +0.0007 + 0.02 & 0.08 -> ok | R2 in -0.1275 vs N10 -0.0156 - 0.02 -> FAIL | R3 off-path > 0.21: 0, N10 runs > 0.30 missing: 0 (longest 0.000) -> ok => FAIL
+GATE G-REROUTE w4T3oT1-P1A [K-DENT3]: FAIL
+K-DENT3 judged on the planted event(s) [4]: FAIL OK (NEGATIVE CONTROL OK)
+## ./greroute3/grr-T3oT1-K-SHIFT.log
+CONTROL K-SHIFT planted: layer bed z 75.68 at [340.669, 1.234, 91.771], 9 samples over 1.00 mm (moved 0.25 in-plane outward)
+GREROUTE w4T3oT1-P1A e0 box [335.38, -0.65, 37.09]..[350.69, 7.73, 47.09] bed z 21.08-30.56: cand 10655 / N10 10823 outside-P | R1 out +0.0592 vs N10 +0.0590 + 0.02 & 0.08 -> ok | R2 in -0.0701 vs N10 -0.0700 - 0.02 -> ok | R3 off-path > 0.21: 0, N10 runs > 0.30 missing: 16 (longest 1.833) -> FAIL => FAIL
+GREROUTE w4T3oT1-P1A e3 box [334.39, -4.47, 88.81]..[345.74, 4.33, 95.45] bed z 72.80-79.28: cand 11470 / N10 11529 outside-P | R1 out +0.2492 vs N10 +0.0312 + 0.02 & 0.08 -> FAIL | R2 in -0.1180 vs N10 -0.1175 - 0.02 -> ok | R3 off-path > 0.21: 9, N10 runs > 0.30 missing: 1 (longest 0.407) -> FAIL => FAIL
+GATE G-REROUTE w4T3oT1-P1A [K-SHIFT]: FAIL
+K-SHIFT judged on the planted event(s) [3]: FAIL OK (NEGATIVE CONTROL OK)
+## ./greroute3/grr-w4B-P2--n10-as-cand.log
+GREROUTE w4B-P2 e3 box [192.73, -22.95, 2.43]..[201.33, -15.47, 9.63] bed z 4.64-11.96: cand 6215 / N10 6215 outside-P | R1 out +0.1261 vs N10 +0.1255 + 0.02 & 0.08 -> FAIL | R2 in -0.1056 vs N10 -0.1051 - 0.02 -> ok | R3 off-path > 0.21: 0, N10 runs > 0.30 missing: 0 (longest 0.000) -> ok => FAIL
+GATE G-REROUTE w4B-P2 [N10-as-cand]: FAIL
+## ./greroute3/grr-w4T3o-P1A--n10-as-cand.log
+GATE G-REROUTE w4T3o-P1A [N10-as-cand]: PASS
+## ./greroute3/grr-w4T3oT1-P1A--n10-as-cand.log
+GATE G-REROUTE w4T3oT1-P1A [N10-as-cand]: PASS
+## ./greroute3/grr10-B--n10-as-cand.log
+GATE G-REROUTE w4B-P2 [N10-as-cand]: PASS
+## ./greroute3/grr10-B-K-BUMP2.log
+CONTROL K-BUMP2 planted: centre [318.996, 12.549, 41.309] (asked [318.96, 12.55]), 364 outside-P samples moved, peak +0.200, inside-P moved 0
+GREROUTE w4B-P2 e2 box [310.76, 9.23, 34.19]..[322.76, 15.87, 44.39] bed z 0.20-4.88: cand 13603 / N10 13627 outside-P | R1 out +0.1909 vs N10 +0.0558 + 0.02, R1-loc over 290 (worst d +0.1909 vs limit +0.0800) -> FAIL | R2 in -0.0818 vs N10 -0.0811 - 0.02 -> ok | R3 off-path > 0.21: 0, N10 runs > 0.30 missing: 0 (longest 0.000) -> ok => FAIL
+GATE G-REROUTE w4B-P2 [K-BUMP2]: FAIL
+K-BUMP2 judged on the planted event(s) [2]: FAIL OK (NEGATIVE CONTROL OK)
+## ./greroute3/grr10-B-K-DENT3.log
+CONTROL K-DENT3 planted: centre [318.985, 12.549, 40.989] (asked [318.96, 12.55, 41.19]), 146 outside-P samples moved, peak -0.120, inside-P moved 0
+GREROUTE w4B-P2 e2 box [310.76, 9.23, 34.19]..[322.76, 15.87, 44.39] bed z 0.20-4.88: cand 13603 / N10 13627 outside-P | R1 out +0.0561 vs N10 +0.0558 + 0.02, R1-loc over 0 (worst d +0.0561 vs limit +0.0800) -> ok | R2 in -0.1291 vs N10 -0.0811 - 0.02 -> FAIL | R3 off-path > 0.21: 0, N10 runs > 0.30 missing: 0 (longest 0.000) -> ok => FAIL
+GATE G-REROUTE w4B-P2 [K-DENT3]: FAIL
+K-DENT3 judged on the planted event(s) [2]: FAIL OK (NEGATIVE CONTROL OK)
+## ./greroute3/grr10-B-K-R1LOC.log
+CONTROL K-R1LOC planted: centre [196.804, -18.55, 6.496] (asked [196.93, -18.67, 6.43]), 134 outside-P samples moved, peak +0.100, inside-P moved 0
+GREROUTE w4B-P2 e3 box [192.73, -22.95, 2.43]..[201.33, -15.47, 9.63] bed z 4.64-11.96: cand 6215 / N10 6215 outside-P | R1 out +0.1261 vs N10 +0.1255 + 0.02, R1-loc over 76 (worst d +0.1131 vs limit +0.0800) -> FAIL | R2 in -0.1056 vs N10 -0.1051 - 0.02 -> ok | R3 off-path > 0.21: 0, N10 runs > 0.30 missing: 0 (longest 0.000) -> ok => FAIL
+GATE G-REROUTE w4B-P2 [K-R1LOC]: FAIL
+K-R1LOC judged on the planted event(s) [3]: FAIL OK (NEGATIVE CONTROL OK)
+## ./greroute3/grr10-B-K-SHIFT.log
+CONTROL K-SHIFT planted: layer bed z 2.00 at [318.997, 12.909, 41.397], 9 samples over 1.00 mm (moved 0.25 in-plane outward)
+GREROUTE w4B-P2 e2 box [310.76, 9.23, 34.19]..[322.76, 15.87, 44.39] bed z 0.20-4.88: cand 13603 / N10 13627 outside-P | R1 out +0.2396 vs N10 +0.0558 + 0.02, R1-loc over 9 (worst d +0.2396 vs limit +0.0800) -> FAIL | R2 in -0.0818 vs N10 -0.0811 - 0.02 -> ok | R3 off-path > 0.21: 9, N10 runs > 0.30 missing: 1 (longest 0.500) -> FAIL => FAIL
+GATE G-REROUTE w4B-P2 [K-SHIFT]: FAIL
+K-SHIFT judged on the planted event(s) [2]: FAIL OK (NEGATIVE CONTROL OK)
+## ./greroute3/grr10-B.log
+GATE G-REROUTE w4B-P2 [cand]: PASS
+## ./greroute3/grr10-O--n10-as-cand.log
+GATE G-REROUTE w4T3o-P1A [N10-as-cand]: PASS
+## ./greroute3/grr10-T--n10-as-cand.log
+GATE G-REROUTE w4T3oT1-P1A [N10-as-cand]: PASS
+## ./greroute3/grr10-T-K-MISS.log
+CONTROL K-MISS planted: layer bed z 25.88 at [345.085, 3.336, 41.971], 3 samples over 0.40 mm (deleted)
+   R3 scope e0: N10 samples excluded (removed volume & inside P) 0; removed-volume samples OUTSIDE P 192 (max distance to P 0.546, max depth below cand CAD surface 1.018) -> FAIL
+GREROUTE w4T3oT1-P1A e0 box [335.38, -0.65, 37.09]..[350.69, 7.73, 47.09] bed z 21.08-30.56: cand 10652 / N10 10823 outside-P | R1 out +0.0592 vs N10 +0.0590 + 0.02, R1-loc over 0 (worst d +0.0592 vs limit +0.0800) -> ok | R2 in -0.0701 vs N10 -0.0700 - 0.02 -> ok | R3 off-path > 0.21: 0, N10 runs > 0.30 missing: 16 (longest 1.833) -> FAIL => FAIL
+GATE G-REROUTE w4T3oT1-P1A [K-MISS]: FAIL
+K-MISS judged on the planted event(s) [0]: FAIL OK (NEGATIVE CONTROL OK)
+## ./greroute3/grr10-T.log
+   R3 scope e0: N10 samples excluded (removed volume & inside P) 0; removed-volume samples OUTSIDE P 192 (max distance to P 0.546, max depth below cand CAD surface 1.018) -> FAIL
+GREROUTE w4T3oT1-P1A e0 box [335.38, -0.65, 37.09]..[350.69, 7.73, 47.09] bed z 21.08-30.56: cand 10655 / N10 10823 outside-P | R1 out +0.0592 vs N10 +0.0590 + 0.02, R1-loc over 0 (worst d +0.0592 vs limit +0.0800) -> ok | R2 in -0.0701 vs N10 -0.0700 - 0.02 -> ok | R3 off-path > 0.21: 0, N10 runs > 0.30 missing: 16 (longest 1.833) -> FAIL => FAIL
+GATE G-REROUTE w4T3oT1-P1A [cand]: FAIL
+## ./greroute3/grr11-B-K-MISS-80.log
+CONTROL K-MISS-80 planted: layer bed z 2.00 at [318.989, 12.909, 41.147], 7 samples over 0.80 mm (deleted)
+GREROUTE w4B-P2 e2 box [310.76, 9.23, 34.19]..[322.76, 15.87, 44.39] bed z 0.20-4.88: cand 13596 / N10 13627 outside-P | R1 out +0.0561 vs N10 +0.0558 + 0.02, R1-loc over 0 (worst d +0.0561 vs limit +0.0800) -> ok | R2 in -0.0818 vs N10 -0.0811 - 0.02 -> ok | R3 off-path > 0.21: 0, N10 runs > 0.30 missing: 1 (longest 0.300) -> FAIL => FAIL
+GATE G-REROUTE w4B-P2 [K-MISS-80]: FAIL
+K-MISS-80 judged on the planted event(s) [2]: FAIL OK (NEGATIVE CONTROL OK)
+## ./greroute3/grr11-B-P2.log
+GATE G-REROUTE w4B-P2 [cand]: PASS
+## ./greroute3/grr11-T-K-MISS-80.log
+CONTROL K-MISS-80 planted: layer bed z 25.88 at [345.182, 3.31, 41.971], 7 samples over 0.80 mm (deleted)
+GREROUTE w4T3oT1-P1A e0 box [335.38, -0.65, 37.09]..[350.69, 7.73, 47.09] bed z 21.08-30.56: cand 10648 / N10 10823 outside-P | R1 out +0.0592 vs N10 +0.0590 + 0.02, R1-loc over 0 (worst d +0.0592 vs limit +0.0800) -> ok | R2 in -0.0701 vs N10 -0.0700 - 0.02 -> ok | R3 off-path > 0.21: 0, N10 runs > 0.30 missing: 1 (longest 0.306) -> FAIL => FAIL
+GATE G-REROUTE w4T3oT1-P1A [K-MISS-80]: FAIL
+K-MISS-80 judged on the planted event(s) [0]: FAIL OK (NEGATIVE CONTROL OK)
+## ./greroute3/grr11-T-K-MISS-RIM-80.log
+CONTROL K-MISS-RIM-80 planted: layer bed z 39.92 at [317.683, -1.674, 56.011], 7 samples over 0.80 mm (deleted)
+GREROUTE w4T3oT1-P1A e2 box [312.61, -1.79, 52.57]..[323.68, 5.04, 59.21] bed z 36.56-43.04: cand 10236 / N10 10239 outside-P | R1 out +0.0316 vs N10 +0.0314 + 0.02, R1-loc over 0 (worst d +0.0316 vs limit +0.0800) -> ok | R2 in -0.1013 vs N10 -0.1007 - 0.02 -> ok | R3 off-path > 0.21: 0, N10 runs > 0.30 missing: 1 (longest 0.500) -> FAIL => FAIL
+GATE G-REROUTE w4T3oT1-P1A [K-MISS-RIM-80]: FAIL
+K-MISS-RIM-80 judged on the planted event(s) [2]: FAIL OK (NEGATIVE CONTROL OK)
+## ./greroute3/grr11-T3o-P1A.log
+GATE G-REROUTE w4T3o-P1A [cand]: PASS
+## ./greroute3/grr11-T3oT1-P1A.log
+GATE G-REROUTE w4T3oT1-P1A [cand]: PASS
+## ./gvis/gvis-items.txt
+GATE G-VIS T1 PASS: best camera tail-ams 9.487 mm2 changed projected area (>= 2.0 mm2; 1603 px > 10/255)
+GATE G-VIS T2 PASS: best camera tail-ams 3.024 mm2 changed projected area (>= 2.0 mm2; 511 px > 10/255)
+GATE G-VIS T3 PASS: best camera tail-ams 4.202 mm2 changed projected area (>= 2.0 mm2; 710 px > 10/255)
+GATE G-VIS T4 FAIL: best camera plan-ams 1.783 mm2 changed projected area (>= 2.0 mm2; 25 px > 10/255)
+GATE G-VIS T7 PASS: best camera rear-ams 15.084 mm2 changed projected area (>= 2.0 mm2; 217 px > 10/255)
+GATE G-VIS M5 PASS: best camera plan-ams 4.208 mm2 changed projected area (>= 2.0 mm2; 59 px > 10/255)
+GATE G-VIS T5 PASS: best camera plan-ams 33.021 mm2 changed projected area (>= 2.0 mm2; 463 px > 10/255)
+GATE G-VIS T6 PASS: best camera plan-ams 11.197 mm2 changed projected area (>= 2.0 mm2; 157 px > 10/255)
+GATE G-VIS M5-fb1 PASS: best camera plan-ams 4.636 mm2 changed projected area (>= 2.0 mm2; 65 px > 10/255)
+## ./gvis/gvis-T1w5.txt
+GATE G-VIS T1w5 PASS: best camera tail-ams 10.979 mm2 changed projected area (>= 2.0 mm2; 1480 px > 10/255)
+## ./gwall/gw11-T3oT1-KRUNRIM.log
+NEGATIVE CONTROL OK K-RUN-RIM
+## ./gwall/P1A-T3oT1-ship-K-BOTH.log
+NEGATIVE CONTROL OK K-BOTH
+## ./gwall/P1A-T3oT1-ship-K-GAP.log
+NEGATIVE CONTROL OK K-GAP
+## ./gwall/P1A-T3oT1-ship-K-MERGE.log
+NEGATIVE CONTROL OK K-MERGE
+## ./gwall/P1A-T3oT1-ship-K-RUN-RIM.log
+NEGATIVE CONTROL OK K-RUN-RIM
+## ./gwall/P1A-T3oT1-ship-K-RUN.log
+NEGATIVE CONTROL OK K-RUN
+## ./gwall/P2-w4B-ship-K-BOTH.log
+NEGATIVE CONTROL OK K-BOTH
+## ./gwall/P2-w4B-ship-K-GAP.log
+NEGATIVE CONTROL OK K-GAP
+## ./gwall/P2-w4B-ship-K-RUN-r2.log
+NEGATIVE CONTROL OK K-RUN
+## ./gwall/P2-w4B-ship-K-RUN.log
+NEGATIVE CONTROL OK K-RUN
+## ./insidep3/pm3-w4B-P2-K-INOUT-S.log
+INSIDE-P v3 w4B-P2 e1 box [320.8, 8.5, 34.4]..[327.2, 15.0, 40.8]: skin-class 149: max d to N10 skin +0.1061 vs N10 +0.0003 + 0.02 -> FAIL; max d own CAD +0.1169 vs 0.08 -> FAIL; max |d N10 skin| 0.1061 vs 0.30 -> ok | item-class 184 max out (own CAD) +0.0459 vs 0.08 -> ok | INFO inward min -0.1000 | STATUS FAIL
+CONTROL K-INOUT-S INSIDE-P v3 outward clause w4B-P2: 8 events -> FAIL
+NEGATIVE CONTROL OK
+## ./insidep3/pm3-w4B-P2-K-ITEM.log
+INSIDE-P v3 w4B-P2 e0 box [320.7, -14.9, 34.4]..[332.1, -8.3, 43.8]: skin-class 652: max d to N10 skin +0.0065 vs N10 +0.0063 + 0.02 -> ok; max d own CAD +0.0277 vs 0.08 -> ok; max |d N10 skin| 0.0190 vs 0.30 -> ok | item-class 1088 max out (own CAD) +0.1464 vs 0.08 -> FAIL | INFO inward min -0.1014 | STATUS FAIL
+CONTROL K-ITEM INSIDE-P v3 outward clause w4B-P2: 8 events -> FAIL
+NEGATIVE CONTROL OK
+## ./insidep3/pm3-w4B-P2-K-RIM.log
+INSIDE-P v3 w4B-P2 e0 box [320.7, -14.9, 34.4]..[332.1, -8.3, 43.8]: skin-class 652: max d to N10 skin +0.0364 vs N10 +0.0063 + 0.02 -> FAIL; max d own CAD +0.0577 vs 0.08 -> ok; max |d N10 skin| 0.0364 vs 0.30 -> ok | item-class 1088 max out (own CAD) +0.0464 vs 0.08 -> ok | INFO inward min -0.1014 | STATUS FAIL
+CONTROL K-RIM INSIDE-P v3 outward clause w4B-P2: 8 events -> FAIL
+NEGATIVE CONTROL OK
+## ./insidep3/pm3-w4B-P2-K-SKIN-FID.log
+INSIDE-P v3 w4B-P2 e0 box [320.7, -14.9, 34.4]..[332.1, -8.3, 43.8]: skin-class 652: max d to N10 skin +0.0065 vs N10 +0.0063 + 0.02 -> ok; max d own CAD +0.1177 vs 0.08 -> FAIL; max |d N10 skin| 0.0190 vs 0.30 -> ok | item-class 1088 max out (own CAD) +0.0464 vs 0.08 -> ok | INFO inward min -0.1014 | STATUS FAIL
+CONTROL K-SKIN-FID INSIDE-P v3 outward clause w4B-P2: 8 events -> FAIL
+NEGATIVE CONTROL OK
+## ./insidep3/pm3-w4B-P2-N10.log
+GATE INSIDE-P v3 outward clause w4B-P2: 8 events -> PASS
+## ./insidep3/pm3-w4B-P2.log
+GATE INSIDE-P v3 outward clause w4B-P2: 8 events -> PASS
+## ./insidep3/pm3-w4T3oT1-P1A-K-INOUT-S.log
+INSIDE-P v3 w4T3oT1-P1A e1 box [326.3, -4.0, 52.4]..[336.6, 4.0, 59.1]: skin-class 503: max d to N10 skin +0.0962 vs N10 -0.0018 + 0.02 -> FAIL; max d own CAD +0.1056 vs 0.08 -> FAIL; max |d N10 skin| 0.0962 vs 0.30 -> ok | item-class 452 max out (own CAD) +0.0185 vs 0.08 -> ok | INFO inward min -0.0557 | STATUS FAIL
+CONTROL K-INOUT-S INSIDE-P v3 outward clause w4T3oT1-P1A: 6 events -> FAIL
+NEGATIVE CONTROL OK
+## ./insidep3/pm3-w4T3oT1-P1A-K-ITEM.log
+INSIDE-P v3 w4T3oT1-P1A e1 box [326.3, -4.0, 52.4]..[336.6, 4.0, 59.1]: skin-class 503: max d to N10 skin -0.0029 vs N10 -0.0018 + 0.02 -> ok; max d own CAD +0.0057 vs 0.08 -> ok; max |d N10 skin| 0.0517 vs 0.30 -> ok | item-class 452 max out (own CAD) +0.1185 vs 0.08 -> FAIL | INFO inward min -0.0557 | STATUS FAIL
+CONTROL K-ITEM INSIDE-P v3 outward clause w4T3oT1-P1A: 6 events -> FAIL
+NEGATIVE CONTROL OK
+## ./insidep3/pm3-w4T3oT1-P1A-K-RIM-M5.log
+INSIDE-P v3 w4T3oT1-P1A e0 box [335.4, -0.7, 37.1]..[350.7, 7.7, 47.1]: skin-class 419: max d to N10 skin +0.0922 vs N10 +0.0535 + 0.02 -> FAIL; max d own CAD +0.0921 vs 0.08 -> FAIL; max |d N10 skin| 0.0922 vs 0.30 -> ok | item-class 2095 max out (own CAD) +0.0642 vs 0.08 -> ok | INFO inward min -0.0985 | STATUS FAIL
+CONTROL K-RIM INSIDE-P v3 outward clause w4T3oT1-P1A: 6 events -> FAIL
+NEGATIVE CONTROL OK
+## ./insidep3/pm3-w4T3oT1-P1A-K-RIM-T3.log
+INSIDE-P v3 w4T3oT1-P1A e2 box [312.6, -1.8, 52.6]..[323.7, 5.0, 59.2]: skin-class 631: max d to N10 skin +0.0613 vs N10 +0.0314 + 0.02 -> FAIL; max d own CAD +0.0611 vs 0.08 -> ok; max |d N10 skin| 0.1003 vs 0.30 -> ok | item-class 521 max out (own CAD) +0.0218 vs 0.08 -> ok | INFO inward min -0.1190 | STATUS FAIL
+CONTROL K-RIM INSIDE-P v3 outward clause w4T3oT1-P1A: 6 events -> FAIL
+NEGATIVE CONTROL OK
+## ./insidep3/pm3-w4T3oT1-P1A-K-SKIN-FID-T3.log
+INSIDE-P v3 w4T3oT1-P1A e2 box [312.6, -1.8, 52.6]..[323.7, 5.0, 59.2]: skin-class 631: max d to N10 skin +0.0313 vs N10 +0.0314 + 0.02 -> ok; max d own CAD +0.1211 vs 0.08 -> FAIL; max |d N10 skin| 0.1003 vs 0.30 -> ok | item-class 521 max out (own CAD) +0.0218 vs 0.08 -> ok | INFO inward min -0.1190 | STATUS FAIL
+CONTROL K-SKIN-FID INSIDE-P v3 outward clause w4T3oT1-P1A: 6 events -> FAIL
+NEGATIVE CONTROL OK
+## ./insidep3/pm3-w4T3oT1-P1A-N10.log
+GATE INSIDE-P v3 outward clause w4T3oT1-P1A: 6 events -> PASS
+## ./insidep3/pm3-w4T3oT1-P1A.log
+GATE INSIDE-P v3 outward clause w4T3oT1-P1A: 6 events -> PASS
+## ./kit-b18/kit-b18-chain-freeze.log
+GATE K-PLATE: 9 packed gcodes == source == gated release sha: PASS
+GATE K-RECIPE: source override digests {'P1F': '0e2bf49cd7f9', 'P1A': '2571333f4f47', 'P2': 'ee327457c1cf', 'P3': 'abec79815ffc', 'G1W': 'afd507d669a6', 'G1A': 'afd507d669a6', 'STAND': 'd2e6ec4ae97f', 'C1': 'afd507d669a6', 'P0': '942fe82e1b35'}: PASS
+GATE K-PACK: every plate's packed model_settings/slice_info records, plate json, md5, thumbnails, filament_sequence == re-derived from source AND == frozen release digest (kit-b18-packrec.json): PASS
+CONTROL K-PACK-P1F-ms-maps4444: gcode frozen True -> [('P1F', 'K-PACK model_settings plate record'), ('P1F', 'K-PACK frozen release digest')] FAIL (as required) NEGATIVE CONTROL OK
+CONTROL K-PACK-P1A-si-maps4444: gcode frozen True -> [('P1A', 'K-PACK slice_info plate record'), ('P1A', 'K-PACK frozen release digest')] FAIL (as required) NEGATIVE CONTROL OK
+CONTROL K-PACK-P2-object-removed: gcode frozen True -> [('P2', 'K-PACK slice_info plate record'), ('P2', 'K-PACK frozen release digest')] FAIL (as required) NEGATIVE CONTROL OK
+CONTROL K-PACK-P3-used_g+1: gcode frozen True -> [('P3', 'K-PACK slice_info plate record'), ('P3', 'K-PACK frozen release digest')] FAIL (as required) NEGATIVE CONTROL OK
+CONTROL K-PLATE-staleStand: gcode frozen True -> [('STAND', 'K-PLATE'), ('STAND', 'K-RECIPE'), ('STAND', 'K-PACK slice_info plate record,plate_7.png,plate_7_small.png,top_7.png,plate_no_light_7.png')] FAIL (as required) NEGATIVE CONTROL OK
+CONTROL K-PACK-object-injected: gcode frozen True -> [('KIT', 'K-PACK print-only archive carries 1 editable <object> records')] FAIL (as required) NEGATIVE CONTROL OK
+## ./kit-b18/kit-b18-chain.log
+GATE K-PLATE: 9 packed gcodes == source == gated release sha: PASS
+GATE K-RECIPE: source override digests {'P1F': '0e2bf49cd7f9', 'P1A': '2571333f4f47', 'P2': 'ee327457c1cf', 'P3': 'abec79815ffc', 'G1W': 'afd507d669a6', 'G1A': 'afd507d669a6', 'STAND': 'd2e6ec4ae97f', 'C1': 'afd507d669a6', 'P0': '942fe82e1b35'}: PASS
+GATE K-PACK: every plate's packed model_settings/slice_info records, plate json, md5, thumbnails, filament_sequence == re-derived from source AND == frozen release digest (kit-b18-packrec.json): PASS
+CONTROL K-PACK-P1F-ms-maps4444: gcode frozen True -> [('P1F', 'K-PACK model_settings plate record'), ('P1F', 'K-PACK frozen release digest')] FAIL (as required) NEGATIVE CONTROL OK
+CONTROL K-PACK-P1A-si-maps4444: gcode frozen True -> [('P1A', 'K-PACK slice_info plate record'), ('P1A', 'K-PACK frozen release digest')] FAIL (as required) NEGATIVE CONTROL OK
+CONTROL K-PACK-P2-object-removed: gcode frozen True -> [('P2', 'K-PACK slice_info plate record'), ('P2', 'K-PACK frozen release digest')] FAIL (as required) NEGATIVE CONTROL OK
+CONTROL K-PACK-P3-used_g+1: gcode frozen True -> [('P3', 'K-PACK slice_info plate record'), ('P3', 'K-PACK frozen release digest')] FAIL (as required) NEGATIVE CONTROL OK
+CONTROL K-PLATE-staleStand: gcode frozen True -> [('STAND', 'K-PLATE'), ('STAND', 'K-RECIPE'), ('STAND', 'K-PACK slice_info plate record,plate_7.png,plate_7_small.png,top_7.png,plate_no_light_7.png')] FAIL (as required) NEGATIVE CONTROL OK
+CONTROL K-PACK-object-injected: gcode frozen True -> [('KIT', 'K-PACK print-only archive carries 1 editable <object> records')] FAIL (as required) NEGATIVE CONTROL OK
+## ./spar/spar-cand.log
+cand P1A: 11 layers (Z 22.760..23.960), unmatched 0 | intrusion max N10 86.6907 N11 86.6907 mm2, layers worse by >0.02: 0 [] | min clearance N10 0.000 N11 0.000 (need >= -0.020) | support-in-socket N11 6.6861 | XOR max 0.0084 mm2 at z 23.480 -> PASS
+cand STAB-L: 27 layers (Z 0.200..3.320), unmatched 0 | intrusion max N10 0.0000 N11 0.0000 mm2, layers worse by >0.02: 0 [] | min clearance N10 0.265 N11 0.272 (need >= 0.245) | support-in-socket N11 6.7143 | XOR max 0.0463 mm2 at z 1.040 -> PASS
+cand STAB-R: 27 layers (Z 0.200..3.320), unmatched 0 | intrusion max N10 0.0000 N11 0.0000 mm2, layers worse by >0.02: 0 [] | min clearance N10 0.241 N11 0.253 (need >= 0.221) | support-in-socket N11 6.7174 | XOR max 0.0672 mm2 at z 1.640 -> PASS
+GATE G-SPAR-JOINT cand -> PASS
+## ./spar/spar-ctl-P1A.log
+ctl-P1A P1A: 11 layers (Z 22.760..23.960), unmatched 0 | intrusion max N10 86.6907 N11 86.6907 mm2, layers worse by >0.02: 1 [(23.36, 0.0, 0.1373909540031862)] | min clearance N10 0.000 N11 0.000 (need >= -0.020) | support-in-socket N11 6.6861 | XOR max 0.3491 mm2 at z 23.360 -> FAIL
+ctl-P1A STAB-L: 27 layers (Z 0.200..3.320), unmatched 0 | intrusion max N10 0.0000 N11 0.0000 mm2, layers worse by >0.02: 0 [] | min clearance N10 0.265 N11 0.272 (need >= 0.245) | support-in-socket N11 6.7143 | XOR max 0.0463 mm2 at z 1.040 -> PASS
+ctl-P1A STAB-R: 27 layers (Z 0.200..3.320), unmatched 0 | intrusion max N10 0.0000 N11 0.0000 mm2, layers worse by >0.02: 0 [] | min clearance N10 0.241 N11 0.253 (need >= 0.221) | support-in-socket N11 6.7174 | XOR max 0.0672 mm2 at z 1.640 -> PASS
+GATE G-SPAR-JOINT ctl-P1A -> FAIL
+NEGATIVE CONTROL OK
+## ./spar/spar-ctl-STAB-L.log
+ctl-STAB-L P1A: 11 layers (Z 22.760..23.960), unmatched 0 | intrusion max N10 86.6907 N11 86.6907 mm2, layers worse by >0.02: 0 [] | min clearance N10 0.000 N11 0.000 (need >= -0.020) | support-in-socket N11 6.6861 | XOR max 0.0084 mm2 at z 23.480 -> PASS
+ctl-STAB-L STAB-L: 27 layers (Z 0.200..3.320), unmatched 0 | intrusion max N10 0.0000 N11 0.0614 mm2, layers worse by >0.02: 1 [(1.76, 0.0, 0.06136189159252269)] | min clearance N10 0.265 N11 0.000 (need >= 0.245) | support-in-socket N11 6.7143 | XOR max 0.4027 mm2 at z 1.760 -> FAIL
+ctl-STAB-L STAB-R: 27 layers (Z 0.200..3.320), unmatched 0 | intrusion max N10 0.0000 N11 0.0000 mm2, layers worse by >0.02: 0 [] | min clearance N10 0.241 N11 0.253 (need >= 0.221) | support-in-socket N11 6.7174 | XOR max 0.0672 mm2 at z 1.640 -> PASS
+GATE G-SPAR-JOINT ctl-STAB-L -> FAIL
+NEGATIVE CONTROL OK
+## ./spar/spar-ctl-STAB-R.log
+ctl-STAB-R P1A: 11 layers (Z 22.760..23.960), unmatched 0 | intrusion max N10 86.6907 N11 86.6907 mm2, layers worse by >0.02: 0 [] | min clearance N10 0.000 N11 0.000 (need >= -0.020) | support-in-socket N11 6.6861 | XOR max 0.0084 mm2 at z 23.480 -> PASS
+ctl-STAB-R STAB-L: 27 layers (Z 0.200..3.320), unmatched 0 | intrusion max N10 0.0000 N11 0.0000 mm2, layers worse by >0.02: 0 [] | min clearance N10 0.265 N11 0.272 (need >= 0.245) | support-in-socket N11 6.7143 | XOR max 0.0463 mm2 at z 1.040 -> PASS
+ctl-STAB-R STAB-R: 27 layers (Z 0.200..3.320), unmatched 0 | intrusion max N10 0.0000 N11 0.0900 mm2, layers worse by >0.02: 1 [(1.76, 0.0, 0.09004556849588712)] | min clearance N10 0.241 N11 0.000 (need >= 0.221) | support-in-socket N11 6.7174 | XOR max 0.4208 mm2 at z 1.760 -> FAIL
+GATE G-SPAR-JOINT ctl-STAB-R -> FAIL
+NEGATIVE CONTROL OK
+## ./stand-s3c/c08/gdiff-ctl40.log
+CONTROL G-DIFF ctl-cone40: XOR confined to Z 54.08..61.08: False (z 53.695..69.962); max depth normal to surface 0.3116 at [-11.308, 1.408, 60.718] (<= 0.09); peg/socket triangles above Z 61.08 identical: False -> FAIL
+NEGATIVE CONTROL OK
+## ./stand-s3c/c08/gdiff-s3c.log
+GATE G-DIFF s3c: XOR confined to Z 54.08..61.08: False (z 53.644..69.443); max depth normal to surface 0.0763 at [5.393, -4.146, 56.823] (<= 0.09); peg/socket triangles above Z 61.08 identical: False -> FAIL
+## ./stand-s3c/c08/gdiff2-ctl-cone40.log
+ctl-cone40 CLAUSE 1 in-band depth 0.3111 (<= 0.09) -> FAIL
+ctl-cone40 CLAUSE 2 out-of-band CAD worst C-A below vol 0.0243 depth 0.0541 (each <= 0.05) -> FAIL
+CONTROL G-DIFF v2 ctl-cone40: clauses ['FAIL', 'FAIL', 'N/A', 'N/A'] -> FAIL
+NEGATIVE CONTROL OK
+## ./stand-s3c/c08/gdiff2-ctl-koob.log
+K-OOB CLAUSE 1 in-band depth 0.0763 (<= 0.09) -> PASS
+K-OOB CLAUSE 2 out-of-band CAD worst C-A below vol 0.7501 depth 0.0555 (each <= 0.05) -> FAIL
+CONTROL G-DIFF v2 K-OOB: clauses ['PASS', 'FAIL', 'N/A', 'N/A'] -> FAIL
+NEGATIVE CONTROL OK
+## ./stand-s3c/c08/gdiff2-ctl-krib.log
+K-RIB CLAUSE 1 in-band depth 0.0200 (<= 0.09) -> PASS
+K-RIB CLAUSE 2 out-of-band CAD worst C-A above vol 2.4119 depth 0.0200 (each <= 0.05) -> FAIL
+K-RIB CLAUSE 3 deposited: Z > 61.22 73 layers max 5.0401 mm2 at Z 61.40 (<= 0.03); Z < 54.08 449 layers max 0.0044 at Z 1.16 (<= 0.10), layers > 0.01: 0 at Z [] (<= 3, all >= 53.60) -> FAIL
+K-RIB CLAUSE 4 peg function: worst |delta| S-AXIS pitch inf (A 14.880000000000003, C None); all 12 readings within 0.001: False -> FAIL
+CONTROL G-DIFF v2 K-RIB: clauses ['PASS', 'FAIL', 'FAIL', 'FAIL'] -> FAIL
+NEGATIVE CONTROL OK
+## ./stand-s3c/c08/gdiff2-s3c-final.log
+s3c CLAUSE 1 in-band depth 0.0763 (<= 0.09) -> PASS
+s3c CLAUSE 2 out-of-band CAD worst A-C below vol 0.0318 depth 0.0447 (each <= 0.05) -> PASS
+s3c CLAUSE 3 deposited: Z > 61.22 73 layers max 0.0255 mm2 at Z 68.48 (<= 0.03); Z < 54.08 449 layers max 0.0921 at Z 53.96 (<= 0.10), layers > 0.01: 3 at Z [53.72, 53.84, 53.96] (<= 3, all >= 53.60) -> PASS
+s3c CLAUSE 4 peg function: worst |delta| S-YAW slack0 0.00002 (A 0.014859844851008663, C 0.014841114091387997); all 12 readings within 0.001: True -> PASS
+GATE G-DIFF v2 s3c: clauses ['PASS', 'PASS', 'PASS', 'PASS'] -> PASS
+## ./stand-s3c/c08/gdiff2-s3c.log
+s3c CLAUSE 1 in-band depth 0.0763 (<= 0.09) -> PASS
+s3c CLAUSE 2 out-of-band CAD worst A-C below vol 0.0318 depth 0.0447 (each <= 0.05) -> PASS
+s3c CLAUSE 3 deposited: Z > 61.22 73 layers max 0.0255 mm2 at Z 68.48 (<= 0.03); Z < 54.08 449 layers max 0.0921 at Z 53.96 (<= 0.10), layers > 0.01: 3 at Z [53.72, 53.84, 53.96] (<= 3, all >= 53.60) -> PASS
+s3c CLAUSE 4 peg function: worst |delta| S-YAW slack0 0.00002 (A 0.01486, C 0.01484); all 12 readings within 0.001: True -> PASS
+GATE G-DIFF v2 s3c: clauses ['PASS', 'PASS', 'PASS', 'PASS'] -> PASS
+## ./stand-s3c/c08/scan-s3a.log
+GATE S-PRINT-C08-SCAN s3a Z 53.00..62.00: worst 45.564 deg (d 0.367157 over 0.360) at X 132.3791 Y 126.2729 Z 54.440 (<= 45.00) -> FAIL
+## ./stand-s3c/c08/scan-s3c.log
+GATE S-PRINT-C08-SCAN s3c Z 53.00..62.00: worst 44.464 deg (d 0.353322 over 0.360) at X 117.2595 Y 124.1852 Z 60.920 (<= 45.00) -> PASS
+## ./stand-s3c/c08/sprint-s3a.log
+GATE S-PRINT-C08 s3a: max outward d 0.367157 over dz 0.360 = 45.564 deg at bed X 132.3791 Y 126.2729 Z 54.44 (<= 0.360 / 45.00) -> FAIL
+## ./stand-s3c/c08/sprint-s3c.log
+GATE S-PRINT-C08 s3c: max outward d 0.335459 over dz 0.360 = 42.979 deg at bed X 132.0446 Y 130.2512 Z 54.44 (<= 0.360 / 45.00) -> PASS
+## ./stand-s3c/c08/swan-s3c.log
+GATE G-STAND-SWAN (a) s3c: lean on Z 8.847..51.76: min -37.14 at z 29.7, max -3.38 at z 51.8 (in [-40, -0.5], min <= -30) -> PASS
+GATE G-STAND-SWAN (b) s3c: max |dlean/dZ| on Z 6.527..54.08: 3.24 deg/mm at z 12.04 (<= 8.0) -> PASS
+GATE G-STAND-SWAN (c) s3c: wall angles on Z 6.527..54.08: front -37.11..12.90, aft -43.09..-2.11; max |angle| 43.09 at z 21.31 (<= 45) -> PASS
+GATE G-STAND-SWAN (d) s3c: dX(4.208) 22.94 in [20,27]; max rise on 6.527..43.642 -0.0007 (<= 0); dX(6.527)-dX(43.642) 11.51 (>= 6); dX on 45.961..51.76 9.80..9.80 (in [9.0, 10.5]) -> PASS
+GATE G-STAND-SWAN s3c -> PASS
+CONTROL G-STAND-SWAN (b) K-KINK [mag 0.6]: max |dlean/dZ| on Z 6.527..54.08: 10.46 deg/mm at z 28.85 (<= 8.0) -> FAIL; overall -> FAIL; NEGATIVE CONTROL OK
+CONTROL G-STAND-SWAN (c) K-LEAN [mag -0.2]: wall angles on Z 6.527..54.08: front -43.72..2.80, aft -48.63..-13.31; max |angle| 48.63 at z 21.31 (<= 45) -> FAIL; overall -> FAIL; NEGATIVE CONTROL OK
+CONTROL G-STAND-SWAN (d1) K-HEAD [mag 0.86]: head chord 8.43..9.52 (in [9.0, 10.5]) -> FAIL; overall -> FAIL; NEGATIVE CONTROL OK
+CONTROL G-STAND-SWAN (d2) K-BULGE [mag 1.08]: max rise 0.6659 (<= 0) -> FAIL; overall -> FAIL; NEGATIVE CONTROL OK
+## ./stand-s3c/gate-lines-glift4-v3.txt
+GATE G-LIFT-PEG non-rib: 283 steps of 0.05 to 14.10 (clear 12.14 + 2.0): min 0.180 at t 0.00 (rear) -> >= 0.10 -> PASS
+GATE G-LIFT-RIBS: ribbed peg (all 87 isolated layers, extremes X -5.437..5.438 Y -2.865..2.863) seated per side [0.1875, 0.1795, 0.0089, 0.0028]; worst step change +0.0000 at t 0.00 (front) -> >= -0.01 -> PASS
+GATE G-LIFT-OTHER: every aircraft point vs the deposited stand slabs over 4 poses x {stop, swing lo -7, swing hi stop+1} x 283 steps: exact min 0.456 (belly, stop, shipping-wc 161.797 pitch 14.750, t 0.00, at [-11.804, 1.05, 61.332]); conservative 0.351 -> >= 0.30 -> PASS
+GATE G-LIFT v3 -> PASS
+CONTROL G-LIFT-L1: world-vertical lift (5.00 deg off the axis), ribbed peg: signed min -0.868 at t 12.15 (rear): signed overlap True -> FAIL (as required) NEGATIVE CONTROL OK
+CONTROL G-LIFT-L2: stand moved 0.151 along [-0.925, -0.041, 0.378]: conservative reads 0.200 (target 0.190..0.210: True) at belly stop; >= 0.30 clause -> FAIL -> NEGATIVE CONTROL OK
+CONTROL G-LIFT-K-BUMP: 0.30 x 0.30 x 0.50 bump at belly [161.4, 1.05, 8.275] (index 30493, not in the every-eighth sample; belly-stand cloud distance at seat 0.456): conservative 0.197 at K-BUMP stop t 0.00 -> FAIL -> NEGATIVE CONTROL OK
+## ./stand-s3c/gate-lines-world.txt
+GATE S-STAND-INPUT: gear dir /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n10/gear/g1/r9/e/prod: 19 registered bodies; required 8 bogie halves (table+hang) + 11 fixed; missing none -> PASS
+CONTROL S-STAND-INPUT-empty: empty gear dir (0 bodies): missing 19 -> FAIL (as required) NEGATIVE CONTROL OK
+GATE S-FLEX: int M/(E I) ds, E 2400 MPa, deposited perpendicular sections (sparse infill as deposited), both CGs: shipping-wc 161.797 +0.1201, stress 166.775 +0.0731; max |0.1201| deg; cap 0.25 -> PASS
+CONTROL S-FLEX-sectionx0.5: every neck section scaled x0.5 (I x 0.0625): shipping-wc 161.797 +1.9219 deg, stress 166.775 +1.1693 deg -> FAIL (as required) NEGATIVE CONTROL OK
+GATE S-AXIS: world pitch = deposited socket seat (B9 moment-loaded, gates-sock.json {"aft (gravity down the 10-deg seat)": 9.88, "centred": 9.87, "fwd": 10.0}) + 5.0 - flex: shipping-wc 161.797 seat 9.87 -> 14.750, shipping-wc 161.797 seat 10.00 -> 14.880, stress 166.775 seat 9.87 -> 14.797, stress 166.775 seat 10.00 -> 14.927; roll 0.0030; band 15.0 +- 0.5, roll <= 0.3 (no peg pre-bias used) -> PASS
+CONTROL S-AXIS-b9: the b9 10-deg peg and pad seated (gear/g2/b9/gates gate-lines S-AXIS): world pitch 10.00; band 15.0 +- 0.5 -> FAIL (as required) NEGATIVE CONTROL OK
+GATE STRESS: sigma = W d / Z on every deposited perpendicular section (neck + pad + peg root along the axis), both CGs: max 0.769 MPa at neck x 13.73 z 25.68 (M 50.3 N mm, Z 65.46 mm3); shipping-wc 161.797 0.769, stress 166.775 0.572; cap 8 -> PASS
+CONTROL STRESS-neckx0.4: every section scaled x0.4 (Z x 0.064): max 12.01 MPa at neck x 13.73 z 25.68 -> FAIL (as required) NEGATIVE CONTROL OK
+GATE MASS: stand plate slicer 21.39 g (deposited 21.05 g at 1.24 g/cm3); cap 80 g; time 1h 22m 20s = 82.3 min (cap None min) -> PASS
+GATE TIP: first-layer hull 155.7 x 63.7, stand 21.05 g + aircraft 272.84 g: shipping-wc 161.797 combined CG [-5.13, -0.0, 77.21] min 22.40 deg (edge normal [-0.01, 1.0]); stress 166.775 combined CG [-0.67, -0.0, 76.02] min 22.72 deg (edge normal [0.01, 1.0]) (min 18) -> PASS
+CONTROL TIP-front-cut: base cut 2.0 in front of the combined CG (x -7.13): shipping-wc 161.797 1.48 deg, stress 166.775 4.86 deg -> FAIL (as required) NEGATIVE CONTROL OK
+GATE S-HEIGHT: belly at M above the deposited base top 2.960: min 55.27 (legacy floor; G-STAND-PROP binds [54.5, 56.5]); lowest main tyre over the sweep -7..stop+1 at both seat extremes, both CGs: 41.46 at ('BL-bogie-A', -7.0); legacy mins 45 / 25 (G-STAND-PROP binds tyre >= 40.5) -> PASS
+CONTROL S-HEIGHT-b9: b9 (HM 23.31, pitch 10, base 3.0) with this gear: belly 20.31, lowest tyre 8.00 -> FAIL (as required) NEGATIVE CONTROL OK
+CONTROL S-HEIGHT-M36: b10 with M at 36 above the base top: belly 36.15, lowest tyre 22.39 -> FAIL (as required) NEGATIVE CONTROL OK
+GATE S-STAND: gear prod vs the deposited stand (985733 pts), seat poses ['shipping-wc 161.797 14.750', 'shipping-wc 161.797 14.880', 'stress 166.775 14.797', 'stress 166.775 14.927']: static (hang STLs, body +4.0) min 4.410 (BL-bogie-B hang 4.00, shipping-wc 161.797, pitch 14.880, at [1.53, -8.61, 55.04]); sweep -7..stop+1 min 4.410 (BL-bogie-B alpha -6.5, stress 166.775); mins 0.50 / 0.15 -> PASS
+CONTROL S-STAND-neck9.5: neck layers z 23.0..57.1 widened to |Y| 9.5: static 0.005 (BL-bogie-B), sweep 0.002 (BL-bogie-B 2.5) -> FAIL (as required) NEGATIVE CONTROL OK
+GATE S-PRINT: support extrusions 0; isolated starts 0 []; neck lean (deposited centroid, 1.0 windows) max 37.22 at z 30.32 (<= 40); overhang (outline step vs 3 layers below) max 44.45 deg at (60.92, 0.353) (<= 45) -> PASS
+CONTROL S-PRINT-55deg: neck layers z 28.35..31.35 sheared 55 deg aft (-X, with the lean; rest shifted rigidly): lean 65.42, overhang 65.50 at (31.04, 0.79) -> FAIL (as required) NEGATIVE CONTROL OK
+CONTROL S-PRINT-tab: one deposited layer z 52.04 + a 2.0x2.0 tab at the +X pad edge: overhang 79.68 at (52.04, 1.976) -> FAIL (as required) NEGATIVE CONTROL OK
+GATE S-PRINT-CAD: stand-print.stl downward faces above the bed (z > 0.05): max 44.353 deg from vertical at [133.495, 130.665, 68.322]; 0 faces / 0.0000 mm2 steeper than 45 (== 0); excluded sub-micron slivers (altitude < 0.001) 4025 / 0.000116 mm2 (INFO, disclosed) -> PASS
+CONTROL S-PRINT-CAD-tab: one-layer tab 2.0x2.0x0.12 at the neck +X side z 28.35: max 90.00 deg, 2 faces / 4.0000 mm2 steeper than 45 -> FAIL (as required) NEGATIVE CONTROL OK
+## ./stand-s3c/s3a-gates-world-G-STAND-PROP.log
+GATE S-STAND-INPUT: gear dir /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n10/gear/g1/r9/e/prod: 19 registered bodies; required 8 bogie halves (table+hang) + 11 fixed; missing none -> PASS
+CONTROL S-STAND-INPUT-empty: empty gear dir (0 bodies): missing 19 -> FAIL (as required) NEGATIVE CONTROL OK
+GATE S-FLEX: int M/(E I) ds, E 2400 MPa, deposited perpendicular sections (sparse infill as deposited), both CGs: shipping-wc 161.797 +0.1201, stress 166.775 +0.0731; max |0.1201| deg; cap 0.30 -> PASS
+CONTROL S-FLEX-sectionx0.5: every neck section scaled x0.5 (I x 0.0625): shipping-wc 161.797 +1.9209 deg, stress 166.775 +1.1692 deg -> FAIL (as required) NEGATIVE CONTROL OK
+GATE S-AXIS: world pitch = deposited socket seat (B9 moment-loaded, gates-sock.json {"aft (gravity down the 10-deg seat)": 9.88, "centred": 9.87, "fwd": 10.0}) + 5.0 - flex: shipping-wc 161.797 seat 9.87 -> 14.750, shipping-wc 161.797 seat 10.00 -> 14.880, stress 166.775 seat 9.87 -> 14.797, stress 166.775 seat 10.00 -> 14.927; roll 0.0030; band 15.0 +- 0.5, roll <= 0.3 (no peg pre-bias used) -> PASS
+CONTROL S-AXIS-b9: the b9 10-deg peg and pad seated (gear/g2/b9/gates gate-lines S-AXIS): world pitch 10.00; band 15.0 +- 0.5 -> FAIL (as required) NEGATIVE CONTROL OK
+GATE STRESS: sigma = W d / Z on every deposited perpendicular section (neck + pad + peg root along the axis), both CGs: max 0.769 MPa at neck x 13.73 z 25.68 (M 50.3 N mm, Z 65.46 mm3); shipping-wc 161.797 0.769, stress 166.775 0.572; cap 8 -> PASS
+CONTROL STRESS-neckx0.4: every section scaled x0.4 (Z x 0.064): max 12.01 MPa at neck x 13.73 z 25.68 -> FAIL (as required) NEGATIVE CONTROL OK
+GATE MASS: stand plate slicer 21.39 g (deposited 21.05 g at 1.24 g/cm3); cap 30 g; time 1h 22m 18s = 82.3 min (cap 105.0 min) -> PASS
+GATE TIP: first-layer hull 155.7 x 63.7, stand 21.05 g + aircraft 272.84 g: shipping-wc 161.797 combined CG [-5.13, -0.0, 77.21] min 22.40 deg (edge normal [-0.01, 1.0]); stress 166.775 combined CG [-0.67, -0.0, 76.02] min 22.72 deg (edge normal [0.01, 1.0]) (min 15); min 12 -> PASS
+CONTROL TIP-front-cut: base cut 2.0 in front of the combined CG (x -7.13): shipping-wc 161.797 1.48 deg, stress 166.775 4.86 deg -> FAIL (as required) NEGATIVE CONTROL OK
+GATE S-HEIGHT: belly at M above the deposited base top 2.960: min 55.27 (target 48); lowest main tyre over the sweep -7..stop+1 at both seat extremes, both CGs: 41.46 at ('BL-bogie-A', -7.0); mins 45 / 25 -> PASS
+CONTROL S-HEIGHT-b9: b9 (HM 23.31, pitch 10, base 3.0) with this gear: belly 20.31, lowest tyre 8.00 -> FAIL (as required) NEGATIVE CONTROL OK
+CONTROL S-HEIGHT-M36: b10 with M at 36 above the base top: belly 36.15, lowest tyre 22.39 -> FAIL (as required) NEGATIVE CONTROL OK
+GATE G-STAND-PROP(ab): belly at M above the deposited base top 2.960: 55.27 in [54.5, 56.5]; lowest main tyre over the full sweep, both seat extremes, both CGs: 41.46 at ('BL-bogie-A', -7.0) (>= 40.5) -> PASS
+CONTROL G-STAND-PROP(ab)-c1-N10(-7.08): aircraft world z -7.08: belly 48.19, lowest tyre 34.38 -> FAIL (as required) NEGATIVE CONTROL OK
+CONTROL G-STAND-PROP(ab)-c2-aircraft+5.0: aircraft world z +5.00: belly 60.27, lowest tyre 46.46 -> FAIL (as required) NEGATIVE CONTROL OK
+CONTROL G-STAND-PROP(ab)-c3-aircraft-3.0: aircraft world z -3.00: belly 52.27, lowest tyre 38.46 -> FAIL (as required) NEGATIVE CONTROL OK
+GATE S-STAND: gear prod vs the deposited stand (986354 pts), seat poses ['shipping-wc 161.797 14.750', 'shipping-wc 161.797 14.880', 'stress 166.775 14.797', 'stress 166.775 14.927']: static (hang STLs, body +4.0) min 4.410 (BR-bogie-B hang 4.00, shipping-wc 161.797, pitch 14.750, at [0.54, 8.61, 54.91]); sweep -7..stop+1 min 4.410 (BR-bogie-B alpha 3.0, shipping-wc 161.797); mins 0.50 / 0.15 -> PASS
+CONTROL S-STAND-neck9.5: neck layers z 23.0..57.1 widened to |Y| 9.5: static 0.005 (BL-bogie-B), sweep 0.002 (BL-bogie-B 2.5) -> FAIL (as required) NEGATIVE CONTROL OK
+GATE S-PRINT: support extrusions 0; isolated starts 0 []; neck lean (deposited centroid, 1.0 windows) max 37.22 at z 30.32 (<= 40); overhang (outline step vs 3 layers below) max 44.67 deg at (54.44, 0.356) (<= 45) -> PASS
+CONTROL S-PRINT-55deg: neck layers z 28.35..31.35 sheared 55 deg aft (-X, with the lean; rest shifted rigidly): lean 65.42, overhang 65.50 at (31.04, 0.79) -> FAIL (as required) NEGATIVE CONTROL OK
+CONTROL S-PRINT-tab: one deposited layer z 52.04 + a 2.0x2.0 tab at the +X pad edge: overhang 79.68 at (52.04, 1.976) -> FAIL (as required) NEGATIVE CONTROL OK
+GATE S-PRINT-CAD: stand-print.stl downward faces above the bed (z > 0.05): max 44.368 deg from vertical at [124.463, 130.661, 69.117]; 0 faces / 0.0000 mm2 steeper than 45 (== 0); excluded sub-micron slivers (altitude < 0.001) 999 / 0.000091 mm2 (INFO, disclosed) -> PASS
+CONTROL S-PRINT-CAD-tab: one-layer tab 2.0x2.0x0.12 at the neck +X side z 28.35: max 90.00 deg, 2 faces / 4.0000 mm2 steeper than 45 -> FAIL (as required) NEGATIVE CONTROL OK
+## ./stand-s3c/s3c-gates-world.log
+GATE S-STAND-INPUT: gear dir /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n10/gear/g1/r9/e/prod: 19 registered bodies; required 8 bogie halves (table+hang) + 11 fixed; missing none -> PASS
+CONTROL S-STAND-INPUT-empty: empty gear dir (0 bodies): missing 19 -> FAIL (as required) NEGATIVE CONTROL OK
+GATE S-FLEX: int M/(E I) ds, E 2400 MPa, deposited perpendicular sections (sparse infill as deposited), both CGs: shipping-wc 161.797 +0.1201, stress 166.775 +0.0731; max |0.1201| deg; cap 0.25 -> PASS
+CONTROL S-FLEX-sectionx0.5: every neck section scaled x0.5 (I x 0.0625): shipping-wc 161.797 +1.9219 deg, stress 166.775 +1.1693 deg -> FAIL (as required) NEGATIVE CONTROL OK
+GATE S-AXIS: world pitch = deposited socket seat (B9 moment-loaded, gates-sock.json {"aft (gravity down the 10-deg seat)": 9.88, "centred": 9.87, "fwd": 10.0}) + 5.0 - flex: shipping-wc 161.797 seat 9.87 -> 14.750, shipping-wc 161.797 seat 10.00 -> 14.880, stress 166.775 seat 9.87 -> 14.797, stress 166.775 seat 10.00 -> 14.927; roll 0.0030; band 15.0 +- 0.5, roll <= 0.3 (no peg pre-bias used) -> PASS
+CONTROL S-AXIS-b9: the b9 10-deg peg and pad seated (gear/g2/b9/gates gate-lines S-AXIS): world pitch 10.00; band 15.0 +- 0.5 -> FAIL (as required) NEGATIVE CONTROL OK
+GATE STRESS: sigma = W d / Z on every deposited perpendicular section (neck + pad + peg root along the axis), both CGs: max 0.769 MPa at neck x 13.73 z 25.68 (M 50.3 N mm, Z 65.46 mm3); shipping-wc 161.797 0.769, stress 166.775 0.572; cap 8 -> PASS
+CONTROL STRESS-neckx0.4: every section scaled x0.4 (Z x 0.064): max 12.01 MPa at neck x 13.73 z 25.68 -> FAIL (as required) NEGATIVE CONTROL OK
+GATE MASS: stand plate slicer 21.39 g (deposited 21.05 g at 1.24 g/cm3); cap 80 g; time 1h 22m 20s = 82.3 min (cap None min) -> PASS
+GATE TIP: first-layer hull 155.7 x 63.7, stand 21.05 g + aircraft 272.84 g: shipping-wc 161.797 combined CG [-5.13, -0.0, 77.21] min 22.40 deg (edge normal [-0.01, 1.0]); stress 166.775 combined CG [-0.67, -0.0, 76.02] min 22.72 deg (edge normal [0.01, 1.0]) (min 18) -> PASS
+CONTROL TIP-front-cut: base cut 2.0 in front of the combined CG (x -7.13): shipping-wc 161.797 1.48 deg, stress 166.775 4.86 deg -> FAIL (as required) NEGATIVE CONTROL OK
+GATE S-HEIGHT: belly at M above the deposited base top 2.960: min 55.27 (legacy floor; G-STAND-PROP binds [54.5, 56.5]); lowest main tyre over the sweep -7..stop+1 at both seat extremes, both CGs: 41.46 at ('BL-bogie-A', -7.0); legacy mins 45 / 25 (G-STAND-PROP binds tyre >= 40.5) -> PASS
+CONTROL S-HEIGHT-b9: b9 (HM 23.31, pitch 10, base 3.0) with this gear: belly 20.31, lowest tyre 8.00 -> FAIL (as required) NEGATIVE CONTROL OK
+CONTROL S-HEIGHT-M36: b10 with M at 36 above the base top: belly 36.15, lowest tyre 22.39 -> FAIL (as required) NEGATIVE CONTROL OK
+GATE S-STAND: gear prod vs the deposited stand (985733 pts), seat poses ['shipping-wc 161.797 14.750', 'shipping-wc 161.797 14.880', 'stress 166.775 14.797', 'stress 166.775 14.927']: static (hang STLs, body +4.0) min 4.410 (BL-bogie-B hang 4.00, shipping-wc 161.797, pitch 14.880, at [1.53, -8.61, 55.04]); sweep -7..stop+1 min 4.410 (BL-bogie-B alpha -6.5, stress 166.775); mins 0.50 / 0.15 -> PASS
+CONTROL S-STAND-neck9.5: neck layers z 23.0..57.1 widened to |Y| 9.5: static 0.005 (BL-bogie-B), sweep 0.002 (BL-bogie-B 2.5) -> FAIL (as required) NEGATIVE CONTROL OK
+GATE S-PRINT: support extrusions 0; isolated starts 0 []; neck lean (deposited centroid, 1.0 windows) max 37.22 at z 30.32 (<= 40); overhang (outline step vs 3 layers below) max 44.45 deg at (60.92, 0.353) (<= 45) -> PASS
+CONTROL S-PRINT-55deg: neck layers z 28.35..31.35 sheared 55 deg aft (-X, with the lean; rest shifted rigidly): lean 65.42, overhang 65.50 at (31.04, 0.79) -> FAIL (as required) NEGATIVE CONTROL OK
+CONTROL S-PRINT-tab: one deposited layer z 52.04 + a 2.0x2.0 tab at the +X pad edge: overhang 79.68 at (52.04, 1.976) -> FAIL (as required) NEGATIVE CONTROL OK
+GATE S-PRINT-CAD: stand-print.stl downward faces above the bed (z > 0.05): max 44.353 deg from vertical at [133.495, 130.665, 68.322]; 0 faces / 0.0000 mm2 steeper than 45 (== 0); excluded sub-micron slivers (altitude < 0.001) 4025 / 0.000116 mm2 (INFO, disclosed) -> PASS
+CONTROL S-PRINT-CAD-tab: one-layer tab 2.0x2.0x0.12 at the neck +X side z 28.35: max 90.00 deg, 2 faces / 4.0000 mm2 steeper than 45 -> FAIL (as required) NEGATIVE CONTROL OK
+## ./sup/g_sup-T3oT1-P1A.log
+GATE SUP T3oT1 vs N10: PASS

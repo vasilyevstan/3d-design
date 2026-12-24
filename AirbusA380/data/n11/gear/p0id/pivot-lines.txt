@@ -1,0 +1,25 @@
+DEPOSIT-ID WR-bogie-A layers 53/53 missing 0, max per-layer sym-diff 0.002335 mm2, sum 0.016417 of 2011.2 mm2; vol/tool P0 {1: 150.9367, 2: 91.19} d9-G1A {1: 150.9367, 2: 91.19}
+DEPOSIT-ID WR-bogie-B layers 39/39 missing 0, max per-layer sym-diff 0.002335 mm2, sum 0.014673 of 1847.5 mm2; vol/tool P0 {1: 150.9367, 2: 72.9514} d9-G1A {1: 150.9367, 2: 72.9514}
+DEPOSIT-ID WR-leg-lower layers 14/14 missing 0, max per-layer sym-diff 0.000000 mm2, sum 0.000000 of 252.0 mm2; vol/tool P0 {2: 30.2573} d9-G1A {2: 30.2573}
+DEPOSIT-ID BR-bogie-A layers 58/58 missing 0, max per-layer sym-diff 0.002222 mm2, sum 0.021186 of 3157.0 mm2; vol/tool P0 {1: 228.5986, 2: 151.4449} d9-G1A {1: 228.5986, 2: 151.4449}
+DEPOSIT-ID BR-bogie-B layers 43/43 missing 0, max per-layer sym-diff 0.002222 mm2, sum 0.021697 of 2992.2 mm2; vol/tool P0 {1: 228.5985, 2: 133.3657} d9-G1A {1: 228.5985, 2: 133.3657}
+DEPOSIT-ID BR-leg-lower layers 17/17 missing 0, max per-layer sym-diff 0.000000 mm2, sum 0.000000 of 284.4 mm2; vol/tool P0 {2: 34.2313} d9-G1A {2: 34.2313}
+P0 deposits: /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/p0id/p0d9/sliced.3mf plate_1 d3ce202f63b2f50f129f9fc48889125347067cd50fb332426064f51a3b0cc246; reader /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/g1/r9/n11/srcp/n10_g1_gates.py --only WR,BR rc 0
+GATE G-FIT WR eye 2.76 PASS radial 0.100..0.152 (0.08-0.20) axial/side 0.140 (0.08-0.25) [paddle t 1.76]
+CONTROL G-FIT WR eye 2.50 NEGATIVE CONTROL OK radial -0.049..0.021
+GATE G-CAP WR PASS closed eye on 14/14 layers, escape directions 0, min wall 0.77
+CONTROL G-CAP WR eye cut open 1.0 NEGATIVE CONTROL OK closed on 0/14 layers, escape directions 850
+GATE G-R WR pin 2.10 PASS b 1.992 h 0.052 p 0.152 r 1.378 -> world -12/-11/-10/0: R(mu 0.30) 4.37/4.39/4.40/4.45; R(mu 0.40, r8 basis) 3.28/3.29/3.30/3.34 (>= 3.0 both); |h| <= 0.40
+CONTROL G-R WR CG moved under the pin NEGATIVE CONTROL OK R(mu 0.30) -0.34/-0.34/-0.35/-0.37; R(mu 0.40) -0.26/-0.26/-0.26/-0.28
+GATE G-STOP WR PASS hang seat 4.00 deg body (ruled 4.0 +-1.0; world -11.00 at pitch 15.0), resultant -74.5 deg (Fs/W 0.38, seat play 0.147), sector -30..+30 hang 3.67..4.08, contact arm 5.24 (x 5.18 z 0.76); ring 0.71..4.08 (reported)
+GATE G-FREE WR PASS front-up past level (measured first contact, sweep 60): centred 6.00, hang 7.75, table 4.28, resultant 7.75; change vs r8/h2 centred +0.00, hang -0.06, table +0.00, resultant -0.05 (<= 1.0)
+CONTROL G-STOP WR +0.30 stock on the pad (whole sector) NEGATIVE CONTROL OK hang 0.73, 0.86, 0.97, 1.04, 1.09, 1.11, 1.09 deg (ruled 4.0 +-1.0)
+CONTROL G-FREE WR slot closed at level NEGATIVE CONTROL OK centred blocked (level overlap 0.043 mm depth, 0.037 mm2), hang blocked (level overlap 0.179 mm depth, 0.452 mm2), table blocked (level overlap 0.157 mm depth, 0.595 mm2), resultant blocked (level overlap 0.179 mm depth, 0.451 mm2)
+GATE G-FIT BR eye 2.76 PASS radial 0.100..0.153 (0.08-0.20) axial/side 0.140 (0.08-0.25) [paddle t 2.12]
+GATE G-CAP BR PASS closed eye on 17/17 layers, escape directions 0, min wall 0.77
+GATE G-R BR pin 2.10 PASS b 2.311 h 0.049 p 0.153 r 1.379 -> world -12/-11/-10/0: R(mu 0.30) 5.12/5.14/5.15/5.22; R(mu 0.40, r8 basis) 3.84/3.85/3.86/3.91 (>= 3.0 both); |h| <= 0.40
+CONTROL G-R BR CG moved under the pin NEGATIVE CONTROL OK R(mu 0.30) -0.35/-0.35/-0.35/-0.37; R(mu 0.40) -0.26/-0.26/-0.26/-0.28
+GATE G-STOP BR PASS hang seat 3.99 deg body (ruled 4.0 +-1.0; world -11.01 at pitch 15.0), resultant -75.7 deg (Fs/W 0.29, seat play 0.144), sector -30..+30 hang 3.79..4.01, contact arm 7.80 (x 7.75 z 0.92); ring 1.89..4.01 (reported)
+GATE G-FREE BR PASS front-up past level (measured first contact, sweep 60): centred 6.13, hang 7.73, table 4.47, resultant 7.74; change vs r8/h2 centred -0.00, hang -0.05, table -0.00, resultant -0.04 (<= 1.0)
+CONTROL G-STOP BR +0.30 stock on the pad (whole sector) NEGATIVE CONTROL OK hang 1.86, 1.87, 1.86, 1.84, 1.78, 1.70, 1.61 deg (ruled 4.0 +-1.0)
+CONTROL G-FREE BR slot closed at level NEGATIVE CONTROL OK centred blocked (level overlap 0.026 mm depth, 0.025 mm2), hang blocked (level overlap 0.144 mm depth, 0.377 mm2), table blocked (level overlap 0.150 mm depth, 0.602 mm2), resultant blocked (level overlap 0.145 mm depth, 0.377 mm2)

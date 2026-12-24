@@ -1,0 +1,124 @@
+{
+ "out": "../a3/kit-b18.gcode.3mf",
+ "out_sha256": "a60e8fa55dc963f287e4883f916bf557f24cd96e9632a8fe2945c749d9a23d73",
+ "base": "/Users/stanvasilyev/projects/pet/3d_design/AirbusA380/AirbusA380.gcode.3mf",
+ "base_sha256": "3a9b9d6b8b80532d617771a3b51d34fecda71a5126f4448251025b614e058861",
+ "plates": [
+  {
+   "n": 1,
+   "slot": "P1F",
+   "title": "P1-fore body (b15-f139c: f136j + B14h 8.5-deg N void + B14i tongue trim + B14j X+ wall +0.040 Z>=20.000)",
+   "src": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n10/air/a2/b15/f139c/fore.gcode.3mf",
+   "src_plate": 1,
+   "gcode_sha256": "669ed9a8046c907f032569f1cf7946605436d857c260b2cf3677a8bc3ffed968",
+   "time_h": 21.672,
+   "grams": 240.66,
+   "changes": 191
+  },
+  {
+   "n": 2,
+   "slot": "P1A",
+   "title": "P1-aft body + tail (N11 T3oT1: T3 hinge groove law A, T1 upper rudder hinge law A, T7, M5 stbd APU intake)",
+   "src": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/t1/w4/T3oT1-P1A/aft.gcode.3mf",
+   "src_plate": 1,
+   "gcode_sha256": "39acff1c96c272f1df48160be4372fcb0623c9f1cfac013de1447c1ac4ab5398",
+   "time_h": 9.733,
+   "grams": 150.68,
+   "changes": 188
+  },
+  {
+   "n": 3,
+   "slot": "P2",
+   "title": "P2 wings + stabilisers (N11 graft B: T5 elevator hinge + T6 split lines)",
+   "src": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/t1/w4/B-P2/P2.gcode.3mf",
+   "src_plate": 1,
+   "gcode_sha256": "bf56fa763c4aba6f4a46638d26ecc4e0075c2a69b976b54c440577747da0aa2d",
+   "time_h": 8.808,
+   "grams": 106.55,
+   "changes": 0
+  },
+  {
+   "n": 4,
+   "slot": "P3",
+   "title": "P3 engines, pylons, N-doors",
+   "src": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n10/air/a1/P3/P3.gcode.3mf",
+   "src_plate": 1,
+   "gcode_sha256": "f92c1c5f0f84992654bc5ec48bc65633182f8ab81fa591610a051059d34d4c5e",
+   "time_h": 8.795,
+   "grams": 118.2,
+   "changes": 214
+  },
+  {
+   "n": 5,
+   "slot": "G1W",
+   "title": "G1W gear legs (gear d9 prod)",
+   "src": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod/sliced.3mf",
+   "src_plate": 1,
+   "gcode_sha256": "a6b8766a40fb575ddf26ddd70d91072bb948c0f72db2ecd05e43bb5f9d2610c0",
+   "time_h": 1.355,
+   "grams": 15.8,
+   "changes": 38
+  },
+  {
+   "n": 6,
+   "slot": "G1A",
+   "title": "G1A bogies + wheels (gear d9 prod)",
+   "src": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod/sliced.3mf",
+   "src_plate": 2,
+   "gcode_sha256": "db943c6ecabceddf46fdffdb1bf8837303d52b643b7a97bb6fb711ceab22dbd7",
+   "time_h": 1.147,
+   "grams": 12.13,
+   "changes": 18
+  },
+  {
+   "n": 7,
+   "slot": "STAND",
+   "title": "Stand b10 s3c (N11 release stand)",
+   "src": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/b10/s3c/sliced.3mf",
+   "src_plate": 1,
+   "gcode_sha256": "5875616950312f2699405283385f26cc1b726f2b07fb040d1c3cb6a5b06ba8bd",
+   "time_h": 1.489,
+   "grams": 21.39,
+   "changes": 0
+  },
+  {
+   "n": 8,
+   "slot": "C1",
+   "title": "C1 G1 control coupons (gear d9 prod)",
+   "src": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod/sliced.3mf",
+   "src_plate": 3,
+   "gcode_sha256": "44a9b87e6397eea4223dcf7cb7b8993f82e3945c8fef58e803a41764293fb0f2",
+   "time_h": 0.376,
+   "grams": 1.79,
+   "changes": 0
+  },
+  {
+   "n": 9,
+   "slot": "P0",
+   "title": "P0 proof plate (WR + BR bogie halves + leg-lower ends, gear d9 rebuild p0d9, G-P0-ID)",
+   "src": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/p0id/p0d9/sliced.3mf",
+   "src_plate": 1,
+   "gcode_sha256": "d3ce202f63b2f50f129f9fc48889125347067cd50fb332426064f51a3b0cc246",
+   "time_h": 0.899,
+   "grams": 10.37,
+   "changes": 18
+  }
+ ],
+ "pending": [],
+ "totals": {
+  "time_h": 53.898,
+  "grams": 675.78,
+  "changes": 667
+ },
+ "caps": {
+  "time_h": 68.0,
+  "grams": 920.0,
+  "changes": 800,
+  "plate_margin_mm": 3.0
+ },
+ "left_for_pending": {
+  "time_h": 14.102,
+  "grams": 244.22,
+  "changes": 133
+ }
+}

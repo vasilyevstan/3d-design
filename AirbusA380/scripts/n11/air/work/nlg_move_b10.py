@@ -1,0 +1,55 @@
+"""B8 §1: NLG socket axis +DX (25.431 -> 27.490) and nose-bay aft wall to X WALL. Applied after the B6 chamfer, body frame.
+socket: the actual post-chamfer void (window above the land Z 19.875 minus all volumes) is filled into the host (white) and re-cut
+translated by +DX: section, depth, chamfer, drift and land unchanged.  bay: the bay's own YZ air section at X XS (forward of the
+door lug at X 26.0-26.5) restricted to Z <= 19.875, extruded from XS to WALL and removed from every volume (the belly opening's aft
+edge moves with it)."""
+import numpy as np, trimesh, manifold3d as M
+from shapely.geometry import Polygon, box
+from shapely.ops import unary_union
+LAND = 19.875
+def to_man(t):
+    m = trimesh.Trimesh(t.reshape(-1, 3), np.arange(len(t)*3).reshape(-1, 3)); m.merge_vertices(digits_vertex=5)
+    return M.Manifold(M.Mesh(vert_properties=np.asarray(m.vertices, np.float32), tri_verts=np.asarray(m.faces, np.uint32)))
+def tri_of(man):
+    mm = man.to_mesh(); v = np.asarray(mm.vert_properties)[:, :3].astype(np.float64); return v[np.asarray(mm.tri_verts)]
+def apply(vols, dx=2.059, wall=29.20, xs=25.6, x0=26.55):
+    mans = {k: to_man(t) for k, t in vols.items() if len(t)}
+    for k, m in mans.items(): assert m.status() == M.Error.NoError, k
+    U = M.Manifold.batch_boolean(list(mans.values()), M.OpType.Add); info = {}
+    W = M.Manifold.cube([2.9, 3.5, 4.875]).translate([23.9, -1.75, 19.9])        # X 23.9-26.8, |Y| 1.75, Z 19.9 (fully enclosed) - 24.775
+    v1 = W - U
+    foot = v1.slice(19.95)                                                          # socket section just above 19.9, extended down through the land
+    void = v1 + M.Manifold.extrude(foot, 0.04).translate([0, 0, LAND - 0.01])
+    vv = void.volume(); bb = void.bounding_box()
+    assert 24 < vv < 32 and bb[5] < 24.6 and bb[0] > 24.1 and bb[3] < 26.7 and abs(bb[1]) < 1.55, ("socket void", vv, bb)
+    info["old_void_mm3"] = vv; info["old_void_bounds"] = list(bb)
+    # bay YZ air section at X = xs (Z 10..LAND, |Y| <= 6)
+    cs = U.rotate([0, -90, 0]).slice(xs).to_polygons()     # rotate([0,-90,0]): (x,y,z) -> (-z, y, x); slice at new z = xs
+    def back(c): c = np.asarray(c); return np.c_[c[:, 1], -c[:, 0]]   # -> (y, z)
+    rings = [Polygon(back(c)) for c in cs if len(c) > 2]
+    solid = Polygon()
+    # even-odd -> shapely via symmetric difference
+    for r in rings: solid = solid.symmetric_difference(r.buffer(0))
+    air = box(-6, 10.0, 6, LAND).difference(solid)
+    air = max(getattr(air, "geoms", [air]), key=lambda g: g.intersection(box(-.5, 15, .5, 19)).area)   # the bay component
+    info["bay_section_at_x"] = xs; info["bay_section_area"] = air.area; info["bay_section_bounds_yz"] = list(air.bounds)
+    from shapely.geometry.polygon import orient
+    ring = np.asarray(orient(air.simplify(0.002), 1.0).exterior.coords)[:-1]
+    ex = M.Manifold.extrude(M.CrossSection([ring.tolist()]), wall-x0)
+    mm = ex.to_mesh(); V = np.asarray(mm.vert_properties)[:, :3]; V = np.c_[V[:, 2]+x0, V[:, 0], V[:, 1]]   # (y,z,w) -> (x,y,z), cyclic: keeps orientation
+    cut = M.Manifold(M.Mesh(vert_properties=V.astype(np.float32), tri_verts=np.asarray(mm.tri_verts).astype(np.uint32)))
+    assert cut.status() == M.Error.NoError and cut.volume() > 0, (ex.volume(), cut.status(), air.area)
+    info["bay_cut_bounds"] = list(cut.bounding_box())
+    # host of the socket: the volume touching the void's walls
+    host = max(mans, key=lambda k: (mans[k] ^ M.Manifold.cube([3.5, 4.2, 5.2]).translate([23.6, -2.1, LAND])).volume())
+    newvoid = void.translate([dx, 0, 0])
+    out = {}
+    for k, m in mans.items():
+        v0 = m.volume()
+        if k == host: m = (m + (void ^ M.Manifold.cube([10, 10, 10]).translate([20, -5, LAND]))) - newvoid
+        else: m = m - newvoid
+        m = m - cut; assert m.status() == M.Error.NoError, k
+        out[k] = tri_of(m); info["vol_%s_delta" % k] = m.volume()-v0
+    info.update(host=str(host), dx=dx, wall=wall, new_void_bounds=list(newvoid.bounding_box()))
+    vols = dict(vols); vols.update(out)
+    return vols, info, newvoid

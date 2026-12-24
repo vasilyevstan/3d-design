@@ -1,0 +1,10 @@
+BOARD stand-vs-table.png (2412, 952) footer lines 2
+OVERLAY r10 a-only 47731 b-only 54295 both 101710
+OVERLAY r11 a-only 32630 b-only 39722 both 116811
+OVERLAY t a-only 67566 b-only 68094 both 88439
+BOARD 626d075-vs-N10-vs-N11-side.png (3204, 1602) footer lines 2
+BOARD N10-vs-N11-tail.png (2424, 2464) footer lines 3
+BOARD N10-vs-N11-gear.png (1812, 3894) footer lines 5
+BOARD stand-height-N10-vs-N11.png (1600, 2159) footer lines 4
+BOARD rear-low-bogie-closeup.png (1600, 1989) footer lines 2
+BOARDS 6

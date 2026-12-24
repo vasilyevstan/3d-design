@@ -1,0 +1,8 @@
+T7 BORE N11: 50 px, eq dia 2.10 mm, depth 4.00 mm (lip X 353.100, floor X 349.100), centre px [800.0, 509.34]
+SHADOWS-OFF IDENTITY vs published rear-ams.png: {'N11': 0, 'N10': 0} -> PASS
+LUMA N11 shadows on   bore  94.5 core  85.1 lip ring 152.6 face 167.9  bore/ring 0.619 bore/face 0.563
+LUMA N11 shadows off  bore 158.2 core 158.1 lip ring 162.8 face 192.3  bore/ring 0.972 bore/face 0.823
+LUMA N10 shadows on   bore 128.2 core 122.5 lip ring 158.2 face 135.1  bore/ring 0.810 bore/face 0.949
+LUMA N10 shadows off  bore 184.0 core 188.0 lip ring 166.3 face 169.7  bore/ring 1.106 bore/face 1.084
+N10 at the N11 bore pixels: {'aft-white [Table]': 48, 'aft-alloy [Table]': 2}, median first-hit X 350.250
+CONTROL N10 mesh bore finder: axis pixel hits aft-white [Table] at X 350.250 (2.81 mm below its alloy lip X 353.062): no alloy-floored bore -> no T7 bore found (NEGATIVE CONTROL OK)

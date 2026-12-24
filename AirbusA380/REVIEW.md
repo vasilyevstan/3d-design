@@ -8,6 +8,81 @@ Four independent reviewers judge each candidate on the same artifacts:
 
 A builder implements each binding correction with a gate and a negative control. The process is described in [aircraft-experts/PROCESS.md](../aircraft-experts/PROCESS.md). Newest candidate first.
 
+## Release candidate N11 / kit-b18: higher stand, tail detail, gear detail
+
+Owner's requests after N10: "I think the stand should be a bit higher, like you had in your first iteration, the tail of a plane requires additional detail" and "the gear also needs detail". The N10 must-haves stay bound: plane on the stand in the take-off position with the rear gear swinging, and the model can be put on a table with all wheels down.
+
+**Verdict: ACCEPTED for publish (lead final ruling, 2026-12-24).**
+- Lead: **ACCEPT on kit-b18** `a60e8fa55dc963f287e4883f916bf557f24cd96e9632a8fe2945c749d9a23d73` and blend `0f02364e9447be4920328bed9474809ddb00cb0ba198a304413f1d619238a551`. The lead recomputed both hashes and read every plate header. Kit totals 53.90 h / 675.78 g / 667 colour changes / 4 colours without the optional C1 coupons (54.27 h / 677.57 g with them), against caps of 68 h / 920 g / 800 / 4. Any byte change to the kit or the blend voids the accept.
+- Challenger: **ACCEPT** on the re-check of the same bytes, after a final **REJECT** on evidence and documentation (below).
+- Shape critic: **ACCEPT** on all three asks and the standing rules (stand height, tail, gear; take-off pose, rear-low swinging bogies, table stance), after a **REJECT** of kit-b16's tail.
+- Defender: not convened this round. The critic's catalogue and the lead's rulings weighed each item's likeness against its print risk; withdrawals were checked by the critic for likeness before acceptance.
+
+**What changed from N10:**
+- **Stand s3c: 7.08 mm higher.** Belly 48.19 → 55.27 mm above the base, lowest tyre 34.37 → 41.46 mm; pitch 14.75–14.93°, tip-over 22.4°, flex 0.13°, 21.39 g, 1.49 h. The side silhouette overlap with the first stand version (`626d075`) rises from 101,710 to 116,811 px. The bogies still hang rear-low at −11.30 / −11.28 / −11.15 / −11.24°.
+- **Tail (P1A, P2):**
+  - T1: the upper rudder hinge line runs to the fin top, from body Z 92.09 (nominal end Z 117.491);
+  - T3: the lower rudder root gap at Z 55.5;
+  - T5: the elevator hinge lines at 71 % chord, to |Y| 48.333;
+  - T6: the elevator splits at |Y| 12.2 and 43.5;
+  - T7: an alloy APU nozzle with a Ø 2.10 mm bore;
+  - M5: the starboard APU intake (3.0 × 1.6 × 0.5 mm).
+
+  Visible change at the owner cameras: T1 10.98, T3 5.06, T5/T6 27.36 mm² at the tail camera and 44.22 mm² from above.
+- **Gear d9 (G1W, G1A, C1):** dished wheels with a hubcap on all 22 wheels (G1v2), a thin tapered wing-gear door (G2, 0.65 mm wall) and 16 alloy brake discs on the inner wheel faces (M2). Visible change 20.35 / 47.16 mm² (gear side / table side), 22.23 and 23.09 mm².
+- **Proof plate P0** rebuilt from the d9 parts (`d3ce202f…`), with its pivot gates re-read.
+- **Blend** built from the printed parts and matched object by object to the kit (115/115). It now shows the outer pylon tops 3.44 mm taller and the nacelle intake plug, both as printed.
+- **Unchanged:** P1F and P3 are byte-identical to N10; the livery, 4 AMS colours, P2S, 0.4 mm nozzle and 0.12 mm layers.
+
+**Path to release:**
+- **Stand s3a → s3c.** s3a raised the N10 swan-neck's height dimensions by 7.08 mm with the same shape, peg, pad and 42° saddle. s3c reshaped the saddle-cone root (C08) so that every three-layer step is at most 45°; deposited, the worst is 44.45°.
+- **Gear d1 → d9.** G1v2, G2 and M2 passed their visibility and print gates. G3–G6, M1 and M3 failed visibility (under 2.0 mm²), unsupported-area or overhang gates and were dropped (README, Disclosures).
+- **Tail: the W-SKIN saga (rulings C05-WSKIN-3 to 11a).** Each groove cut into the thin tail skins changes how the slicer routes the beads around it, so the wall, fidelity and re-route gates were rewritten in ten rulings, each with its reason and planted controls. Late clauses were also run with N10 as the candidate; R1 in its absolute form failed N10 itself and was made local.
+  - WSKIN-5: one T1 try failed the old inside-skin gate and was removed.
+  - WSKIN-6/7: the deeper T2 notch failed G-WALL; T3 alone passed; graft B (T5, T6) failed INSIDE-P v2 at the left root by 0.0014 mm.
+  - **kit-b16** packed T3, T7 and M5 starboard only. **The critic rejected it:** it kept 24.9 % of the visible tail upgrade, with no stabilizer or upper-rudder detail.
+  - WSKIN-8 reopened the stop rules: INSIDE-P v3 reads the skin against N10's skin, graft B and T1 were re-read, and the T3+T1 fallback was sliced.
+  - WSKIN-9 made the summed visibility (evvis) INFO only and added G-REROUTE. **kit-b17** (`5499d805…`, T3 only, P2 as N10) was packed while its controls were resized.
+  - WSKIN-10/11 fixed the R1/R3 scopes (R1 read locally; R3 skips samples inside each item's removed volume) and resized the missing-run control to 0.80 mm. Graft B and T3+T1 then passed with every control failing: **kit-b18**.
+- **Challenger final on kit-b18: REJECT (evidence and documents, no geometry fault).**
+  1. C05: the official P2 G-WALL run used the A-P2 station list, including the withdrawn T6-71.5 line, so its 2c clause and merged-stock control were read 20.86 mm outboard of the shipped groove.
+  2. C01: the stand lift sweep ended 0.04 mm short of its endpoint.
+  3. C11: the six-camera withdrawal table and several disclosures were missing.
+- **Fixes (C05-WSKIN-11a and builder):** 2c is N/A where the shipped scope has no N10 merged stock: P2 0/689; P1A 6/247, where a planted deletion fails 1.022 > 0.943. The lift sweep was rerun to the exact endpoint t = 14.1428 (0.351 mm conservative clearance). The disclosure table was added. **Re-check: ACCEPT** on the unchanged bytes.
+- **Critic final: ACCEPT.** It flagged the nacelle intake plug, a pre-existing white Ø 1.71 mm stem through each spinner. N10's renders used display nacelles and hid it. The lead ruled it ships disclosed as the next cycle's first item; the four nacelle files are byte-identical to N10.
+
+**Gates on the final bytes.** Every negative control fails on its own predicate.
+
+| Gate | Result | Limit |
+| --- | --- | --- |
+| G-VIS (tail, at the best owner camera) | T1 10.98, T3 5.06, T5/T6 27.36 (plan 44.22) mm² | ≥ 2.0 |
+| G-WALL 1/2a/2b′ (P1A, P2) | PASS; controls P2 K-RUN 0.503, K-BOTH 0.302, K-GAP 0.419; P1A 0.395 / 0.319 / 0.455, K-RUN-RIM 0.399 | controls > 0.300 |
+| G-WALL 2c | P2 N/A (0/689); P1A 6/247, 0 failures; K-MERGE 1.022 | > 0.943 fails |
+| INSIDE-P v3 | all events PASS on P1A and P2; K-RIM-M5 0.0922 | > 0.0735 fails |
+| G-REROUTE R1-local / R2 / R3 | PASS; R1 control 0.1131, K-MISS-80 fails at e0 (P1A) and e2 (P2) | R1 > 0.0800 fails |
+| G-BYTE v3 | 28 objects, piece 1.55 × 10⁻⁶, total 1.54 × 10⁻⁴ mm³; rotated-wing control fails | total ≤ 1.19 × 10⁻³ |
+| Tail engravings (deposited) | T1 0.306–0.308 deep × 0.426; T3 0.331–0.338 × 0.480; T5 0.254–0.271 × 0.433; T6 0.254–0.268 × 0.480 | per ruling |
+| T7 nozzle / M5 intake | station wall 0.435, end cap 0.367; M5 open share 0.793, roof 0 | ≥ 0.40 / ≥ 0.34 |
+| G1v2 / G2 / M2 | rims 22/22, flanks ≤ 42°; door 0.627 (member 0.475); discs 16/16 ≥ 5 layers | ≥ 0.55 (0.45) |
+| G-P0-ID / pivots | P0 meshes = d9 within 7.2 × 10⁻⁷ mm; WR/BR radial 0.100–0.153, captures 14/14, 17/17 | — |
+| S-STAND | pitch 14.74–14.92°, tip 22.43°, flex 0.134°, belly 55.27, lowest tyre 41.46, peg 0.186 / 0.195 | ±0.5°, ≥ 12°, —, 54.5–56.5, ≥ 40.5, 0.15–0.25 |
+| G-LIFT (stand) | 0.351 conservative to t = 14.1428; controls L1 −0.868, L2 0.200, K-BUMP 0.197 | ≥ 0.30 |
+| S-PRINT (stand) | 0 supports, lean 37.22°, three-layer step 44.45° | ≤ 40°, ≤ 45° |
+| G-REARLOW | −11.302 / −11.277 / −11.154 / −11.243° | −12 to −9° |
+| T-STANCE (table) | 22 tyres ≤ 0.0185; pitch 0.038°, roll 0.004°; bogies ≥ 3.46° off stops; nose 15.2 % / 12.1 % | ≤ 0.05; ≥ 2.0°; ≥ 2 % |
+| Kit-match (blend) | 115/115 objects, controls 8/8 | — |
+| P-COST | 53.90 h / 675.78 g / 667 / 4 colours | 68 / 920 / 800 / 4 |
+
+**Ratified dispositions:**
+- **Withdrawn for likeness or print:** T2 (with notch and groove-only), T4, M5 port (a likeness gain: the real A380 has one, starboard, intake), the T6 43.5 notch and, separately, the T6 71.5 line. The six-camera table is in the README.
+- **evvis is INFO** because it counted slicer re-routing below one bead width; K-OUT2 was retired.
+- **Evidence limits:** K-SPREAD planted 168/200 tiles; K-MISS-RIM-80 fired at e2, not e0; the body-joint splice sub-clauses were not re-certified on the changed plates; the R3 mask is anchored to clusters of changed faces, not to named cutter volumes.
+- **Mass convention:** 675.78 g is the plate accounting; the packed per-slot values sum to 675.76 g.
+
+**The three largest remaining differences:** the white intake plug in all four engines (N12 item 1: trim it at least 3 mm behind the lip or print it charcoal, gated by zero white pixels inside the intake); the rudder split, hinge bridge, fin-tip seam, outer elevator split and stabilizer pivot fairing still missing; the gear's struts, collars, steering, brace knees and beam relief as in N10.
+
+**Not verified:** a physical print, the pivots' free swing, every fit, the stand's balance, and how the new tail lines, wheel dishes and brake discs look in plastic. Print P0 first.
+
 ## Release candidate N10 / kit-b15G: 1:200, take-off stand with swinging main bogies, table stance
 
 Owner's request, repeated at least five times: "plane on the stand, takeoff position, rear gear is flex and moving. also I should be able to put the model off the stand on a table". Then: "your first attempt was correct with a longer stand and rear gear lowered down - the rear wheel of a rear gear was lower". N5–N9 had replaced the moving bogies with two glued gear sets and moved the stand to a 5° landing flare. The brief declared that substitution void; the owner's must-haves were bound with no fallback below them.

@@ -1,0 +1,12 @@
+00:00.918  blend            | Read blend: "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/publish/gear/AirbusA380.blend"
+VERIFY-OBJECTS PASS objects 120 listed 120 unlisted 0 missing 0 orphans 0 by type {'MESH': 115, 'CAMERA': 5, 'LIGHT': 0} kit {'Stand': 58, 'Table': 57} kit tris {'Stand': 3663872, 'Table': 3577143} source files re-hashed 75
+CONTROL ghost mesh: caught -> NEGATIVE CONTROL OK (check fails as required): unlisted object ghost (MESH)
+CONTROL orphan mesh: caught -> NEGATIVE CONTROL OK (check fails as required): orphans ['all_ids:orphan-ctl', 'meshes:orphan-ctl']
+CONTROL tampered source_sha256: caught -> NEGATIVE CONTROL OK (check fails as required): source props Aft-spar-3 [Stand] /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/kitrows/kit-b18/Aft-spar-3.stl 0000
+CONTROL swapped material: caught -> NEGATIVE CONTROL OK (check fails as required): material Aft-spar-3 [Stand] ['AMS1 white #F3F1E9'] != AMS3 alloy #A9ADB2
+CONTROL deleted tri: caught -> NEGATIVE CONTROL OK (check fails as required): tri count Aft-spar-3 [Stand] 15 != manifest 16
+CONTROL unlisted camera: caught -> NEGATIVE CONTROL OK (check fails as required): unlisted object cam-ctl (CAMERA)
+CONTROLS all caught: True | clean again after undo: True
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:31:22)
+
+Blender quit

@@ -1,0 +1,12 @@
+kit-b18 handoff (C05-WSKIN-11 FINAL) to the gear builder (blend rebuild). kit n11/air/a3/kit-b18.gcode.3mf sha256 a60e8fa55dc963f287e4883f916bf557f24cd96e9632a8fe2945c749d9a23d73
+Print-frame kit STLs: n11/air/a3/stl-b18/ (77 STL + parts.tsv + SHA256SUMS + README.txt). Geometry changed vs stl-b16: Fuselage-aft-1, Fuselage-aft-tail-4, Stabilizer-L-3, Stabilizer-R-3, P0 bogies; the rest byte-identical.
+Body-frame STLs for AirbusA380.blend:
+7e3f14888c3709f36e705337a27fd86fa44126dc5ed5870da1d34fd4f27df08c  n11/air/t1/w4/T3oT1/aft-body-1.stl  aft-white
+cced591095b653cdda4a812c4db3d3df922743224e173fe3c657cff186a33d1f  n11/air/t1/w4/T3oT1/aft-body-2.stl  aft-charcoal
+e7ffd523d5d91a60972ca009772a055f2683bcb0adc53dfc85dfddaca168583c  n11/air/t1/w4/T3oT1/aft-body-3.stl  aft-alloy
+9f62ce3b3200f824ec8547082aca5018e3274d76c69c577ca37a7253896a4ba2  n11/air/t1/w4/T3oT1/aft-body-4.stl  aft-red
+6356252106ec6e5281c09ff6af79820ea7ef67fdc172311c96ae765eb9c1ff7a  n11/air/t1/w4/B-P2/body/Stabilizer-L-3.stl  Stabilizer-L-3 (graft B: T5+T6; plate object back-transformed by the a1 tail spec, vol -12.616 vs N10)
+f97d1bfd08882f3b3f391a1469169094f00e6c92fe4d152cb84d1d509c382c67  n11/air/t1/w4/B-P2/body/Stabilizer-R-3.stl  Stabilizer-R-3 (graft B: T5+T6; plate object back-transformed by the a1 tail spec, vol -12.616 vs N10)
+8ea0717b4b4920c502bd22780ab53dc23643feecf4d945f294ece953dee23be1  n11/air/b10/s3c/stand-body.stl  stand-b10-s3c (unchanged)
+P1A sliced: t1/w4/T3oT1-P1A/aft.gcode.3mf sha256 e301cffeaea1eec55539c80d41e4f047265e11510b5ef44c3248dc3fc0535e75 (plate_1.gcode 39acff1c96c2...). P2 sliced: t1/w4/B-P2/P2.gcode.3mf sha256 db91cfcb23b00879b5d46662ef2989e7b80a0228baa45a5392f971ea6c1c15d2 (plate gcode bf56fa763c4a...). P0: n11/gear/p0id/p0d9/sliced.3mf (6b9c4fad...).
+Note: P1A staging snapped T3oT1 vertices to N10 text (max 2e-4 snap); body-frame STLs above are the CAD meshes. All other airframe STLs unchanged from your blend.

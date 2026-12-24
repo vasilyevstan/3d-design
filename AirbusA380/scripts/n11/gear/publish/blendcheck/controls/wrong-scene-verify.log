@@ -1,0 +1,6 @@
+00:01.006  blend            | Read blend: "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/publish/gear/scripts/n11/gear/publish/blendcheck/controls/wrong-scene.blend"
+VERIFY scenes ['Stand', 'Table'] objects 120 mesh 115 outside 0 display floor [] orphans 0 tri mismatches 0 problems 1
+PROBLEM active scene Table windows ['Table'] != Stand
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:31:22)
+
+Blender quit

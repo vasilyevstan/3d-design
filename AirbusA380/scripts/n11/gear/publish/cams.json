@@ -1,0 +1,251 @@
+{
+ "side626": {
+  "file": "b14-1-stand-side-626cam.png",
+  "type": "ORTHO",
+  "location": [
+   8.279632568359375,
+   -3000.0,
+   81.77999114990234
+  ],
+  "rotation_euler_deg": [
+   90.00000933466734,
+   -0.0,
+   0.0
+  ],
+  "lens": null,
+  "ortho_scale": 454.33331298828125,
+  "shift": [
+   0.0,
+   0.0
+  ],
+  "res": [
+   1600,
+   1000
+  ],
+  "camera_source": "b14 cams.json (exact)",
+  "derived_on_new_inputs": {
+   "location": [
+    8.279666900634766,
+    -3000.0,
+    81.77998352050781
+   ],
+   "rotation_euler_deg": [
+    90.00000933466734,
+    -0.0,
+    0.0
+   ],
+   "lens": null,
+   "ortho_scale": 454.3332214355469,
+   "shift": [
+    0.0,
+    0.0
+   ]
+  },
+  "subject_px_box": [
+   193.0,
+   1519.0,
+   343.4,
+   788.0
+  ],
+  "note": "626d075 'stand-side' camera (ortho, horizontal, from port), scale-normalised: nose-to-tail and base bottom land on the 626d075 pixels (x 193..1519, base y 788)"
+ },
+ "gear626": {
+  "file": "b14-2-main-gear-626zoom.png",
+  "type": "PERSP",
+  "location": [
+   -442.2821044921875,
+   -436.3800048828125,
+   15.6087007522583
+  ],
+  "rotation_euler_deg": [
+   93.33743100843233,
+   2.562589089517375e-06,
+   -45.59066576637803
+  ],
+  "lens": 297.5848388671875,
+  "ortho_scale": null,
+  "shift": [
+   -0.07709058374166489,
+   0.00951420795172453
+  ],
+  "res": [
+   1800,
+   800
+  ],
+  "camera_source": "b14 cams.json (exact)",
+  "derived_on_new_inputs": {
+   "location": [
+    -442.28057861328125,
+    -436.3800048828125,
+    15.589302062988281
+   ],
+   "rotation_euler_deg": [
+    93.33743100843233,
+    2.562589089517375e-06,
+    -45.59066576637803
+   ],
+   "lens": 297.3003234863281,
+   "ortho_scale": null,
+   "shift": [
+    -0.07701976597309113,
+    0.009582189843058586
+   ]
+  },
+  "subject_px_box": [
+   150.7,
+   1649.3,
+   40.0,
+   760.7
+  ],
+  "note": "626d075 'liftoff' camera direction (-245,-240,-20) and distance x 1.818 (length 363.65/200), aimed at the main-gear box centre, lens/shift fitted to the main gear like 626d075-liftoff-gear-zoom.png (1080x480 -> 1800x800)"
+ },
+ "gearside": {
+  "file": "b14-2b-main-gear-side-ortho.png",
+  "type": "ORTHO",
+  "location": [
+   3.189148187637329,
+   -3000.0,
+   51.97370147705078
+  ],
+  "rotation_euler_deg": [
+   90.00000933466734,
+   -0.0,
+   0.0
+  ],
+  "lens": null,
+  "ortho_scale": 56.54834747314453,
+  "shift": [
+   0.0,
+   0.0
+  ],
+  "res": [
+   1600,
+   1000
+  ],
+  "camera_source": "b14 cams.json (exact)",
+  "derived_on_new_inputs": {
+   "location": [
+    3.190660238265991,
+    -3000.0,
+    51.95430374145508
+   ],
+   "rotation_euler_deg": [
+    90.00000933466734,
+    -0.0,
+    0.0
+   ],
+   "lens": null,
+   "ortho_scale": 56.62904739379883,
+   "shift": [
+    0.0,
+    0.0
+   ]
+  },
+  "subject_px_box": [
+   300.1,
+   1300.0,
+   115.4,
+   885.7
+  ],
+  "note": "pure port side (ortho, horizontal) on the main gear at pitch 14.88: shows the bogie world pitch directly"
+ },
+ "q34low": {
+  "file": "b14-3-stand-34-low-front-left.png",
+  "type": "PERSP",
+  "location": [
+   -640.723876953125,
+   -864.376708984375,
+   223.6201629638672
+  ],
+  "rotation_euler_deg": [
+   82.47457520903899,
+   6.1230536487948475e-06,
+   -37.5685983409143
+  ],
+  "lens": 101.506103515625,
+  "ortho_scale": null,
+  "shift": [
+   0.029855065047740936,
+   -0.06154553219676018
+  ],
+  "res": [
+   1600,
+   1000
+  ],
+  "camera_source": "b14 cams.json (exact)",
+  "derived_on_new_inputs": {
+   "location": [
+    -640.7238159179688,
+    -864.376708984375,
+    223.61892700195312
+   ],
+   "rotation_euler_deg": [
+    82.47457520903899,
+    5.057425545210339e-06,
+    -37.5685983409143
+   ],
+   "lens": 101.50577545166016,
+   "ortho_scale": null,
+   "shift": [
+    0.029853465035557747,
+    -0.06152588874101639
+   ]
+  },
+  "subject_px_box": [
+   64.0,
+   1536.0,
+   216.6,
+   783.4
+  ]
+ },
+ "table": {
+  "file": "b14-4-table-side-pitch0.png",
+  "type": "ORTHO",
+  "location": [
+   181.76246643066406,
+   -3000.0,
+   60.42953872680664
+  ],
+  "rotation_euler_deg": [
+   90.00000933466734,
+   -0.0,
+   0.0
+  ],
+  "lens": null,
+  "ortho_scale": 399.8764343261719,
+  "shift": [
+   0.0,
+   0.0
+  ],
+  "res": [
+   1600,
+   1000
+  ],
+  "camera_source": "b14 cams.json (exact)",
+  "derived_on_new_inputs": {
+   "location": [
+    181.76246643066406,
+    -3000.0,
+    60.42953872680664
+   ],
+   "rotation_euler_deg": [
+    90.00000933466734,
+    -0.0,
+    0.0
+   ],
+   "lens": null,
+   "ortho_scale": 399.8764343261719,
+   "shift": [
+    0.0,
+    0.0
+   ]
+  },
+  "subject_px_box": [
+   72.7,
+   1527.3,
+   258.2,
+   741.8
+  ],
+  "note": "table pose, body frame = world (pitch 0, T-STANCE pitch +0.05), bogies flat on all tyres, floor at the lowest tyre z 0.000"
+ }
+}

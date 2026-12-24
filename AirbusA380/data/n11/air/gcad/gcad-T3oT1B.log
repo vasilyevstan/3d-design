@@ -1,0 +1,9 @@
+GATE G-CORE(P1A CAD) min skin-to-skin through the groove floors per item {'T1': (0.9, 238), 'T3': (0.8876, 87)} (>= 0.60) -> PASS
+CONTROL G-CORE-d(t-0.30)/2 min core per item {'T1': (0.306, 105), 'T2': (0.3, 40), 'T3': (0.3, 61), 'T4': (0.3, 87)} -> FAIL
+NEGATIVE CONTROL OK
+GATE G-POS {"T1": {"slope": 0.614, "ruled": 0.6142, "max_dx_vs_Xh": 0.0071, "resid_p95": 0.1133, "z_end": 116.533}, "T2": "WITHDRAWN (G-VIS)", "T3": {"z_centre": 55.503, "x_start": 317.778, "ruled_x_start": 317.778}, "T4": "WITHDRAWN (G-VIS)", "M5-port": "WITHDRAWN (N11 lead fixes \u00a71, port skin = N10)", "M5-stbd": {"removed_bbox": [[340.924, 2.877, 41.999], [343.936, 4.3, 43.781]], "x_ok": "True", "z_ok": "True", "clr_stub": 1.524, "clr_shroud": 6.564}, "digit_clearance": {"T1": 8.633, "T3": 25.999}, "digit_bbox": [[315.34, -1.7, 81.71], [332.46, 1.7, 90.24]], "T5/T6-Stabilizer-L": {"hinge_chord_frac_at_y20_40_60": [0.7096, 0.7092, "WITHDRAWN (Fix B, T5 ends |Y| 48.3)"], "t6_abs_y": {"12.2": 12.234, "43.5": 43.524, "71.5": "WITHDRAWN (Fix B)"}}, "T5/T6-Stabilizer-R": {"hinge_chord_frac_at_y20_40_60": [0.7097, 0.7087, "WITHDRAWN (Fix B, T5 ends |Y| 48.3)"], "t6_abs_y": {"12.2": 12.194, "43.5": 43.493, "71.5": "WITHDRAWN (Fix B)"}}} -> PASS
+CONTROL G-POS-T2-at-Xh-8 digit clearance 0.078 (>= 0.50) -> FAIL
+NEGATIVE CONTROL OK
+GATE G-APU(CAD) bore radius (min over 24 rays, all objects) at X 350.3/351.0/352.0/353.0 = [np.float64(1.0496), np.float64(1.0496), np.float64(1.0496), np.float64(1.0496)] (D 2.10+-0.05); depth lip->floor 4.000 (>= 2.90); alloy shroud r_in/r_out [(1.05, 1.547), (1.049, 1.513), (1.05, 1.478)]; charcoal floor bbox none (T7 fallback (2): alloy floor, no charcoal) -> PASS
+GATE G-NOTCH(CAD) T2 WITHDRAWN (T2 withdrawn, C05-WSKIN-7); T6 DROPPED (T6 fallback (2) groove only), INFO -> PASS
+CAD GATES PASS

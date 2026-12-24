@@ -1,0 +1,8 @@
+G-REROUTE w4T3o-P1A: 3 events, 39022 cand samples in boxes; d to N10 skin vs own-CAD DC: max |diff| 0.0547 (outside P)
+   R3 scope e0: N10 samples excluded (removed volume & inside P) 0; removed-volume samples OUTSIDE P 0
+GREROUTE w4T3o-P1A e0 box [335.38, -0.65, 37.09]..[350.69, 7.73, 47.09] bed z 21.08-30.56: cand 10824 / N10 10824 outside-P | R1 out +0.0592 vs N10 +0.0590 + 0.02, R1-loc over 0 (worst d +0.0592 vs limit +0.0800) -> ok | R2 in -0.0705 vs N10 -0.0700 - 0.02 -> ok | R3 off-path > 0.21: 0, N10 runs > 0.30 missing: 0 (longest 0.000) -> ok => PASS
+   R3 scope e1: N10 samples excluded (removed volume & inside P) 0; removed-volume samples OUTSIDE P 0
+GREROUTE w4T3o-P1A e1 box [326.33, -4.05, 52.45]..[336.55, 4.05, 59.09] bed z 36.44-42.92: cand 6679 / N10 6679 outside-P | R1 out -0.0010 vs N10 -0.0010 + 0.02, R1-loc over 0 (worst d -0.0010 vs limit +0.0800) -> ok | R2 in -0.0340 vs N10 -0.0338 - 0.02 -> ok | R3 off-path > 0.21: 0, N10 runs > 0.30 missing: 0 (longest 0.000) -> ok => PASS
+   R3 scope e2: N10 samples excluded (removed volume & inside P) 0; removed-volume samples OUTSIDE P 0
+GREROUTE w4T3o-P1A e2 box [312.61, -1.79, 52.57]..[323.68, 5.04, 59.21] bed z 36.56-43.04: cand 10238 / N10 10238 outside-P | R1 out +0.0316 vs N10 +0.0314 + 0.02, R1-loc over 0 (worst d +0.0316 vs limit +0.0800) -> ok | R2 in -0.1013 vs N10 -0.1007 - 0.02 -> ok | R3 off-path > 0.21: 0, N10 runs > 0.30 missing: 0 (longest 0.000) -> ok => PASS
+GATE G-REROUTE w4T3o-P1A [N10-as-cand]: PASS

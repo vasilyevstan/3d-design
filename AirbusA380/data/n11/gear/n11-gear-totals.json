@@ -1,0 +1,181 @@
+{
+ "kit": "kit-b18",
+ "kit_gcode3mf": "n11/air/a3/kit-b18.gcode.3mf",
+ "kit_sha256": "a60e8fa55dc963f287e4883f916bf557f24cd96e9632a8fe2945c749d9a23d73",
+ "source": "n11/air/a3/kit-b18-totals.json",
+ "source_sha256": "0cf22d323109238ccfa5a0e67b872c4ead5f11964d4cd56a79861511bd4a7c9c",
+ "gear_round": "d9 prod (n11/gear/d9/prod = N10 r9e + items g2, m2, g1v2): kit P5 = d9 plate 1 G1W, kit P6 = d9 plate 2 G1A, kit P8 = d9 plate 3 C1 (controls, same paths as r9e); P0 = p0id/p0d9 rebuilt from the d9 parts",
+ "plates": [
+  {
+   "n": 5,
+   "slot": "G1W",
+   "title": "G1W gear legs (gear d9 prod)",
+   "src": "n11/gear/d9/prod/sliced.3mf",
+   "src_plate": 1,
+   "gcode_sha256": "a6b8766a40fb575ddf26ddd70d91072bb948c0f72db2ecd05e43bb5f9d2610c0",
+   "time_h": 1.355,
+   "grams": 15.8,
+   "changes": 38,
+   "src_3mf_sha256": "060455a7a0f9f8f84c20e12f9c3a51902b8cb8d94fad07c34029af3913922764",
+   "gcode_header": {
+    "model_printing_time": "1h 14m 16s",
+    "total_estimated_time": "1h 21m 18s",
+    "filament_weight_g": "10.46,5.35"
+   },
+   "costed": true
+  },
+  {
+   "n": 6,
+   "slot": "G1A",
+   "title": "G1A bogies + wheels (gear d9 prod)",
+   "src": "n11/gear/d9/prod/sliced.3mf",
+   "src_plate": 2,
+   "gcode_sha256": "db943c6ecabceddf46fdffdb1bf8837303d52b643b7a97bb6fb711ceab22dbd7",
+   "time_h": 1.147,
+   "grams": 12.13,
+   "changes": 18,
+   "src_3mf_sha256": "060455a7a0f9f8f84c20e12f9c3a51902b8cb8d94fad07c34029af3913922764",
+   "gcode_header": {
+    "model_printing_time": "1h 1m 47s",
+    "total_estimated_time": "1h 8m 49s",
+    "filament_weight_g": "4.87,7.25"
+   },
+   "costed": true
+  },
+  {
+   "n": 7,
+   "slot": "STAND",
+   "title": "Stand b10 s3c (N11 release stand)",
+   "src": "n11/air/b10/s3c/sliced.3mf",
+   "src_plate": 1,
+   "gcode_sha256": "5875616950312f2699405283385f26cc1b726f2b07fb040d1c3cb6a5b06ba8bd",
+   "time_h": 1.489,
+   "grams": 21.39,
+   "changes": 0,
+   "src_3mf_sha256": "7e0c4a18d91d7778586d8c5b2b7ea270c36a6f8f1e8d84e311d10115f227697a",
+   "gcode_header": {
+    "model_printing_time": "1h 22m 20s",
+    "total_estimated_time": "1h 29m 22s",
+    "filament_weight_g": "21.39"
+   },
+   "costed": true
+  },
+  {
+   "n": 8,
+   "slot": "C1",
+   "title": "C1 G1 control coupons (gear d9 prod)",
+   "src": "n11/gear/d9/prod/sliced.3mf",
+   "src_plate": 3,
+   "gcode_sha256": "44a9b87e6397eea4223dcf7cb7b8993f82e3945c8fef58e803a41764293fb0f2",
+   "time_h": 0.376,
+   "grams": 1.79,
+   "changes": 0,
+   "src_3mf_sha256": "060455a7a0f9f8f84c20e12f9c3a51902b8cb8d94fad07c34029af3913922764",
+   "gcode_header": {
+    "model_printing_time": "15m 32s",
+    "total_estimated_time": "22m 33s",
+    "filament_weight_g": "1.79"
+   },
+   "costed": false
+  },
+  {
+   "n": 9,
+   "slot": "P0",
+   "title": "P0 proof plate (WR + BR bogie halves + leg-lower ends, gear d9 rebuild p0d9, G-P0-ID)",
+   "src": "n11/gear/p0id/p0d9/sliced.3mf",
+   "src_plate": 1,
+   "gcode_sha256": "d3ce202f63b2f50f129f9fc48889125347067cd50fb332426064f51a3b0cc246",
+   "time_h": 0.899,
+   "grams": 10.37,
+   "changes": 18,
+   "src_3mf_sha256": "6b9c4fadb3be6d0b4b140407ab71e82c63c7d184d9386dc3c8aef3517e399250",
+   "gcode_header": {
+    "model_printing_time": "46m 56s",
+    "total_estimated_time": "53m 58s",
+    "filament_weight_g": "3.77,6.59"
+   },
+   "costed": true
+  }
+ ],
+ "gear_stand_p0_costed": {
+  "time_h": 4.89,
+  "grams": 59.69,
+  "changes": 74
+ },
+ "c1_uncosted": {
+  "n": 8,
+  "slot": "C1",
+  "title": "C1 G1 control coupons (gear d9 prod)",
+  "src": "n11/gear/d9/prod/sliced.3mf",
+  "src_plate": 3,
+  "gcode_sha256": "44a9b87e6397eea4223dcf7cb7b8993f82e3945c8fef58e803a41764293fb0f2",
+  "time_h": 0.376,
+  "grams": 1.79,
+  "changes": 0,
+  "src_3mf_sha256": "060455a7a0f9f8f84c20e12f9c3a51902b8cb8d94fad07c34029af3913922764",
+  "gcode_header": {
+   "model_printing_time": "15m 32s",
+   "total_estimated_time": "22m 33s",
+   "filament_weight_g": "1.79"
+  },
+  "costed": false,
+  "note": "G1 control coupons; outside the cap totals"
+ },
+ "kit_totals": {
+  "time_h": 53.898,
+  "grams": 675.78,
+  "changes": 667
+ },
+ "kit_caps": {
+  "time_h": 68.0,
+  "grams": 920.0,
+  "changes": 800,
+  "plate_margin_mm": 3.0
+ },
+ "kit_left_for_pending": {
+  "time_h": 14.102,
+  "grams": 244.22,
+  "changes": 133
+ },
+ "changes_note": "kit rows count colour changes as in the kit totals (G1W 38, G1A 18, P0 18); the d9 slice reader counts tool changes 39 / 19 / 0 and the P0 slicer result 19 (filament_change_times), the same offset as N10's r9e rows (38/18 vs 39/19)",
+ "d9_prod_sliced": {
+  "file": "n11/gear/d9/prod/sliced.3mf",
+  "sha256": "060455a7a0f9f8f84c20e12f9c3a51902b8cb8d94fad07c34029af3913922764",
+  "plates": {
+   "Metadata/plate_1.gcode": {
+    "slot": "G1W",
+    "gcode_sha256": "a6b8766a40fb575ddf26ddd70d91072bb948c0f72db2ecd05e43bb5f9d2610c0",
+    "model_printing_time": "1h 14m 16s",
+    "total_estimated_time": "1h 21m 18s",
+    "filament_weight_g": "10.46,5.35",
+    "tool_changes_counted": 39
+   },
+   "Metadata/plate_2.gcode": {
+    "slot": "G1A",
+    "gcode_sha256": "db943c6ecabceddf46fdffdb1bf8837303d52b643b7a97bb6fb711ceab22dbd7",
+    "model_printing_time": "1h 1m 47s",
+    "total_estimated_time": "1h 8m 49s",
+    "filament_weight_g": "4.87,7.25",
+    "tool_changes_counted": 19
+   },
+   "Metadata/plate_3.gcode": {
+    "slot": "C1",
+    "gcode_sha256": "44a9b87e6397eea4223dcf7cb7b8993f82e3945c8fef58e803a41764293fb0f2",
+    "model_printing_time": "15m 32s",
+    "total_estimated_time": "22m 33s",
+    "filament_weight_g": "1.79",
+    "tool_changes_counted": 0
+   }
+  },
+  "cost_txt": {
+   "file": "n11/gear/d9/cost.txt",
+   "sha256": "c21d8de680c543ef70221a638510008c0edb34ddac6656d1093d08fd5c2a1f96",
+   "lines": [
+    "plate 1 (G1W = kit P5): 1.355 h / 15.81 g / 39 changes (r9e 1.346 h / 15.86 g / 39 changes; delta +0.009 h / -0.05 g / +0) sha a6b8766a40fb (r9e b65caa3c6802)",
+    "plate 2 (G1A = kit P6): 1.147 h / 12.12 g / 19 changes (r9e 1.130 h / 12.06 g / 19 changes; delta +0.017 h / +0.06 g / +0) sha db943c6ecabc (r9e 9c0e950b7a89)",
+    "plate 3 (C1 (controls)): 0.376 h / 1.79 g / 0 changes (r9e 0.375 h / 1.79 g / 0 changes; delta +0.001 h / +0.00 g / +0) sha 44a9b87e6397 (r9e bfff1d5718da)",
+    "gear total: 2.878 h / 29.72 g (r9e 2.851 h / 29.71 g; delta +0.027 h / +0.01 g)"
+   ]
+  }
+ }
+}

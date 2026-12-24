@@ -1,0 +1,36 @@
+{
+ "kit_sha256": "a60e8fa55dc963f287e4883f916bf557f24cd96e9632a8fe2945c749d9a23d73",
+ "gcode": {
+  "P1F": "669ed9a8046c",
+  "P1A": "39acff1c96c2",
+  "P2": "bf56fa763c4a",
+  "P3": "f92c1c5f0f84",
+  "G1W": "a6b8766a40fb",
+  "G1A": "db943c6ecabc",
+  "STAND": "587561695031",
+  "C1": "44a9b87e6397",
+  "P0": "d3ce202f63b2"
+ },
+ "recipe": {
+  "P1F": "0e2bf49cd7f9",
+  "P1A": "2571333f4f47",
+  "P2": "ee327457c1cf",
+  "P3": "abec79815ffc",
+  "G1W": "afd507d669a6",
+  "G1A": "afd507d669a6",
+  "STAND": "d2e6ec4ae97f",
+  "C1": "afd507d669a6",
+  "P0": "942fe82e1b35"
+ },
+ "pack": {
+  "P1F": "9940d7afa9f2f27b",
+  "P1A": "03307ce85d198bcc",
+  "P2": "084f2a75f42c2e4d",
+  "P3": "61724c45e876c62c",
+  "G1W": "3533474fe7a82b07",
+  "G1A": "4a5af9505cd8bf92",
+  "STAND": "9f944a7730cf9a66",
+  "C1": "88a85bc3e288ab92",
+  "P0": "51bc268c0ac9449c"
+ }
+}

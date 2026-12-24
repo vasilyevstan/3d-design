@@ -1,0 +1,4 @@
+CRITIC tail critic-tail-N10-vs-N11-tail.png (3216, 1096) paste diff N10 0 N11 0 (unscaled) changed px N10->N11 6780
+CRITIC rear critic-tail-N10-vs-N11-rear.png (3216, 1096) paste diff N10 0 N11 0 (unscaled) changed px N10->N11 1108
+CRITIC plan critic-tail-N10-vs-N11-plan.png (3216, 1696) paste diff N10 0 N11 0 (unscaled) changed px N10->N11 891
+CRITIC PAIR PASS

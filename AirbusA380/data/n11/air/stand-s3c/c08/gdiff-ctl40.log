@@ -1,0 +1,5 @@
+INPUT s3a/build/stand-world.stl sha256 bebe1c8fb9ed068b3bbf12ce850a29c56e452eacb0a14f91be55930059cf8e18
+INPUT c08/ctl-cone40/stand-world.stl sha256 b7dc807e023a049745d4c787a48aab492ba0c855674a960faa13e8ad6667c77a
+XOR volumes: cand-s3a 0.0250 mm3, s3a-cand 15.0034 mm3; XOR z 53.695..69.962
+CONTROL G-DIFF ctl-cone40: XOR confined to Z 54.08..61.08: False (z 53.695..69.962); max depth normal to surface 0.3116 at [-11.308, 1.408, 60.718] (<= 0.09); peg/socket triangles above Z 61.08 identical: False -> FAIL
+NEGATIVE CONTROL OK

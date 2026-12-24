@@ -1,0 +1,263 @@
+{
+ "pitch_world": 14.88,
+ "stand_fit_pitch": 15.0,
+ "stand_fit_resid_mm": 1.4755089836171464e-05,
+ "aircraft_pitch_check": 14.88,
+ "M_body": [
+  173.615,
+  0.0,
+  8.3
+ ],
+ "M_world": [
+  6.486240522463049e-08,
+  9.235752432631135e-11,
+  58.07999998947406
+ ],
+ "T_stand": [
+  [
+   0.9659258259225713,
+   8.840886977099553e-11,
+   0.2588190464703083,
+   -169.84741028838837
+  ],
+  [
+   -8.549899988874617e-11,
+   1.0,
+   -2.2498826808032287e-11,
+   1.5123006652517645e-08
+  ],
+  [
+   -0.2588190464703083,
+   -3.961327793566838e-13,
+   0.965925825922571,
+   94.9976843872593
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "T_air": [
+  [
+   0.9664657767216182,
+   8.840886977099553e-11,
+   0.2567954486081879,
+   -169.92435798410932
+  ],
+  [
+   -8.554593379835686e-11,
+   1.0,
+   -2.2319708785752473e-11,
+   1.5129668403649783e-08
+  ],
+  [
+   -0.2567954486081879,
+   -3.961327793566838e-13,
+   0.9664657767216179,
+   94.64187585279518
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "T_bogie": {
+  "WR": [
+   [
+    0.9645491281654575,
+    8.840886977099553e-11,
+    0.2639033523001499,
+    -169.62345330869778
+   ],
+   [
+    -8.537930396079873e-11,
+    1.0,
+    -2.294887023108519e-11,
+    1.5103547562069506e-08
+   ],
+   [
+    -0.2639033523001499,
+    -3.961327793566838e-13,
+    0.9645491281654572,
+    95.85675005278298
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "WL": [
+   [
+    0.9646651056250755,
+    8.840886977099553e-11,
+    0.2634790959248253,
+    -169.6416816800827
+   ],
+   [
+    -8.538938914270356e-11,
+    1.0,
+    -2.2911316233459613e-11,
+    1.5105130351872088e-08
+   ],
+   [
+    -0.2634790959248253,
+    -3.961327793566838e-13,
+    0.9646651056250752,
+    95.78423115427852
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "BR": [
+   [
+    0.965228963636576,
+    8.840886977099553e-11,
+    0.26140590612505815,
+    -169.7100082829553
+   ],
+   [
+    -8.543841699392274e-11,
+    1.0,
+    -2.272780436571521e-11,
+    1.5111060444089334e-08
+   ],
+   [
+    -0.26140590612505815,
+    -3.961327793566838e-13,
+    0.9652289636365756,
+    95.50538650914918
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "BL": [
+   [
+    0.9648180753292357,
+    8.840886977099553e-11,
+    0.26291839326678984,
+    -169.638730897437
+   ],
+   [
+    -8.540269065444369e-11,
+    1.0,
+    -2.2861684511318195e-11,
+    1.5104871242605324e-08
+   ],
+   [
+    -0.2629183932667899,
+    -3.961327793566838e-13,
+    0.9648180753292355,
+    95.78868415952228
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ "theta": {
+  "WR": {
+   "theta_w_axle": -11.302,
+   "theta_w_lowpoint": -11.302,
+   "drop": 1.666,
+   "L": 8.5,
+   "axles": 2,
+   "tyres": 4,
+   "seat_body": 3.5782,
+   "seat_body_g_rearlow_seatjson": 3.58,
+   "g_rearlow": -11.3,
+   "theta_w_gate_line": -11.302,
+   "g_stop_seat_solved_world": -11.302,
+   "delta_vs_g_rearlow": -0.002,
+   "delta_vs_gate_line": 0.0
+  },
+  "WL": {
+   "theta_w_axle": -11.277,
+   "theta_w_lowpoint": -11.277,
+   "drop": 1.662,
+   "L": 8.5,
+   "axles": 2,
+   "tyres": 4,
+   "seat_body": 3.6034,
+   "seat_body_g_rearlow_seatjson": 3.6,
+   "g_rearlow": -11.28,
+   "theta_w_gate_line": -11.277,
+   "g_stop_seat_solved_world": -11.277,
+   "delta_vs_g_rearlow": 0.003,
+   "delta_vs_gate_line": 0.0
+  },
+  "BR": {
+   "theta_w_axle": -11.154,
+   "theta_w_lowpoint": -11.153,
+   "drop": 3.288,
+   "L": 17.0,
+   "axles": 3,
+   "tyres": 6,
+   "seat_body": 3.7265,
+   "seat_body_g_rearlow_seatjson": 3.73,
+   "g_rearlow": -11.15,
+   "theta_w_gate_line": -11.154,
+   "g_stop_seat_solved_world": -11.154,
+   "delta_vs_g_rearlow": -0.004,
+   "delta_vs_gate_line": 0.0
+  },
+  "BL": {
+   "theta_w_axle": -11.243,
+   "theta_w_lowpoint": -11.243,
+   "drop": 3.315,
+   "L": 17.0,
+   "axles": 3,
+   "tyres": 6,
+   "seat_body": 3.6367,
+   "seat_body_g_rearlow_seatjson": 3.64,
+   "g_rearlow": -11.24,
+   "theta_w_gate_line": -11.243,
+   "g_stop_seat_solved_world": -11.243,
+   "delta_vs_g_rearlow": -0.003,
+   "delta_vs_gate_line": 0.0
+  }
+ },
+ "theta_source": {
+  "file": "n11/gear/d9/gate-lines.txt",
+  "sha256": "160febc473324df2b18996c029a73f471c7e405038d7cea5cab427a413558617",
+  "not_used": "n11/gear/d9/prod/g-rearlow.json (centred-seat model; superseded by the seat-solved lines)",
+  "lines": {
+   "WR": {
+    "G-SEAT line 674": "GATE G-SEAT WR PASS pin/bore deposited overlap at the used seat 8.82e-07 mm2 max slab (<= 1e-06), 0.00000 mm3: loaded throw 0.10929 mm along -74.5 deg solved in the bore before the stop (iterations [(4.0044, 0.10872, np.float64(3.5716)), (np.float64(3.5716), 0.10931, np.float64(3.5782)), (np.float64(3.5782), 0.10929, np.float64(3.5782))]) [P1 a6b8766a40fb P2 db943c6ecabc]",
+    "G-STOP v2 seat-solved line 675": "INFO (solve; G-STOP v2 on r9/d/seat above governs) GATE G-STOP v2 seat-solved WR PASS hang seat 3.578 deg body (4.0 +-1.0), world -11.302 at S-AXIS pitch 14.88 (-12..-9); seat throw 0.10929 (old 0.14659), upward throw 0.10774; sector -30..+30 hang 3.327..3.586; contact [31.44, 175.144, 4.258] [P1 a6b8766a40fb P2 db943c6ecabc]",
+    "G-REARLOW line 192": "GATE G-REARLOW WR PASS: theta_w -11.30 deg (seat 3.58 body - pitch -> -11.30 analytic), rear-tyre drop 1.666 (L 8.500 from the axle centres, 2 axles: band 1.330..1.767 = L sin 9..12) (pass -12.0..-9.0)"
+   },
+   "WL": {
+    "G-SEAT line 676": "GATE G-SEAT WL PASS pin/bore deposited overlap at the used seat 9.82e-07 mm2 max slab (<= 1e-06), 0.00000 mm3: loaded throw 0.11029 mm along -74.5 deg solved in the bore before the stop (iterations [(4.0153, 0.11018, np.float64(3.6019)), (np.float64(3.6019), 0.11029, np.float64(3.6034))]) [P1 a6b8766a40fb P2 db943c6ecabc]",
+    "G-STOP v2 seat-solved line 677": "INFO (solve; G-STOP v2 on r9/d/seat above governs) GATE G-STOP v2 seat-solved WL PASS hang seat 3.603 deg body (4.0 +-1.0), world -11.277 at S-AXIS pitch 14.88 (-12..-9); seat throw 0.11029 (old 0.14648), upward throw 0.10963; sector -30..+30 hang 3.288..3.622; contact [-31.62, 175.142, 4.259] [P1 a6b8766a40fb P2 db943c6ecabc]",
+    "G-REARLOW line 193": "GATE G-REARLOW WL PASS: theta_w -11.28 deg (seat 3.60 body - pitch -> -11.28 analytic), rear-tyre drop 1.663 (L 8.500 from the axle centres, 2 axles: band 1.330..1.767 = L sin 9..12) (pass -12.0..-9.0)"
+   },
+   "BR": {
+    "G-SEAT line 678": "GATE G-SEAT BR PASS pin/bore deposited overlap at the used seat 8.97e-07 mm2 max slab (<= 1e-06), 0.00000 mm3: loaded throw 0.10852 mm along -75.7 deg solved in the bore before the stop (iterations [(3.9928, 0.10833, np.float64(3.7253)), (np.float64(3.7253), 0.10852, np.float64(3.7265))]) [P1 a6b8766a40fb P2 db943c6ecabc]",
+    "G-STOP v2 seat-solved line 679": "INFO (solve; G-STOP v2 on r9/d/seat above governs) GATE G-STOP v2 seat-solved BR PASS hang seat 3.726 deg body (4.0 +-1.0), world -11.154 at S-AXIS pitch 14.88 (-12..-9); seat throw 0.10852 (old 0.14370), upward throw 0.10747; sector -30..+30 hang 3.574..3.729; contact [12.96, 194.102, 4.42] [P1 a6b8766a40fb P2 db943c6ecabc]",
+    "G-REARLOW line 194": "GATE G-REARLOW BR PASS: theta_w -11.15 deg (seat 3.73 body - pitch -> -11.15 analytic), rear-tyre drop 3.287 (L 17.000 from the axle centres, 3 axles: band 2.659..3.534 = L sin 9..12) (pass -12.0..-9.0)"
+   },
+   "BL": {
+    "G-SEAT line 680": "GATE G-SEAT BL PASS pin/bore deposited overlap at the used seat 9.02e-07 mm2 max slab (<= 1e-06), 0.00000 mm3: loaded throw 0.09628 mm along -75.7 deg solved in the bore before the stop (iterations [(3.9974, 0.09649, np.float64(3.6382)), (np.float64(3.6382), 0.09628, np.float64(3.6367))]) [P1 a6b8766a40fb P2 db943c6ecabc]",
+    "G-STOP v2 seat-solved line 681": "INFO (solve; G-STOP v2 on r9/d/seat above governs) GATE G-STOP v2 seat-solved BL PASS hang seat 3.637 deg body (4.0 +-1.0), world -11.243 at S-AXIS pitch 14.88 (-12..-9); seat throw 0.09628 (old 0.14422), upward throw 0.10940; sector -30..+30 hang 3.580..3.647; contact [-13.14, 194.077, 4.417] [P1 a6b8766a40fb P2 db943c6ecabc]",
+    "G-REARLOW line 195": "GATE G-REARLOW BL PASS: theta_w -11.24 deg (seat 3.64 body - pitch -> -11.24 analytic), rear-tyre drop 3.314 (L 17.000 from the axle centres, 3 axles: band 2.659..3.534 = L sin 9..12) (pass -12.0..-9.0)"
+   }
+  }
+ }
+}
