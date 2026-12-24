@@ -3608,3 +3608,42 @@ Some older parts still intersect, especially the grille, bumper skins
 and wheel liners. The audit found 15,023 triangle crossings in 1,891
 tested pairs and no new intersecting pair relative to RQ8. The body
 retains 156 edges shared by four faces. This is not a print-ready mesh.
+
+## Step 83: windscreen, shoulder and boot profile, RQ10 study
+
+[RQ9 and RQ10 at the same five cameras](views/r20/screen-and-deck.jpg).
+The windscreen opening widens into the pillars and rounds into the
+scuttle. The upper seal's median section width drops from 0.42 to
+0.28 mm. The opening, backing and parked wipers follow the same curve.
+After review, the lower pillar and backing were eased together. Moving
+the backing alone made it cross the body. The final curve leaves no
+daylight in 25,440 quarter-pixel samples across the affected strip in
+frame 7. The window remains open, with dark backing and no glass.
+
+The front wing and the shoulder behind the quarter light now follow
+smooth transverse sections. The boot turns down sooner, with a short
+return under the spoiler and a slight rake above the lamps. The boot
+shut in the owner's photographs stays recessed in the same shell. The
+roof crown, wheel locations, lamp outlines and bright bumper strips
+are unchanged.
+
+The lower rear edge is formed by both the body and bumper cover.
+It was about 0.8-1.0 mm high just behind the wheel. The new curve drops
+by up to 0.92 mm and tapers smoothly towards the outlet. Across 16 sampled
+columns of the registered side photograph the mean absolute vertical
+difference fell from about 0.65 to 0.13 mm at the local image scale.
+These are fit samples, not independent accuracy measurements. The
+outlet reflection makes the last part of this boundary less certain.
+
+**Source:** `Exterior-study.blend`, 81 meshes, 11 cameras, no linked
+assets. See Step 80 for the frame 11 command. SHA-256:
+`8ee4072be18bab72e17b60afaa13652f43bf75d82d4076a0e2b2062e34e1a56d`.
+
+**STILL-WRONG:** Frame 5 still shows a soft second roll under the lip,
+a rounded shoulder above the lamp and flat-looking rear lenses. The
+near seal bunches beside the parked wiper in frame 7. The three largest
+side offsets are 0.46 mm near the outlet, 0.26 mm behind the wheel and
+0.26 mm at the rear tip, all high. The oblique views do not set depths.
+The assembly retains older overlaps (15,015 triangle crossings
+in 1,891 tested pairs), with no new intersecting pair or detected
+self-crossing in the changed surfaces. Phase A only.
