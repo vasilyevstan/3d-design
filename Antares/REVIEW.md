@@ -3507,3 +3507,46 @@ look crumpled and the bonnet edge above them is uneven. The rear three-quarter
 view still shows the Step 77 differences at the inboard lamp seam (1.95 mm),
 bumper brightwork (1.44 mm) and outer lamp top (1.31 mm). The mirrors, rear
 window, roof and spoiler remain open. No printing or opening parts were assessed.
+
+## Step 80: connected exterior surfaces, RQ7 study
+
+[RQ4 and RQ7 at identical cameras](views/r20/exterior-refinement.jpg).
+The left column is the study the owner liked, not the previous published
+file, C-FXG (`8851419`). The first camera fits the owner's screenshot using
+the tyres, lamps, handles and other unchanged RQ4 landmarks, not a new
+body fit. Only the registered side photograph sets dimensions.
+
+The earlier finish passes barely changed the shape. RQ1–RQ4 replaced the
+separate boot lines and spoiler with a recessed shut and a continuous
+deck, then joined the cabin, side trim and rear corner. RQ6 kept the amber
+corners and grille, reshaped the bonnet around two converging creases,
+seated the windscreen on the pillars and put the wipers in a recessed
+scuttle. The lip now has one rolled edge instead of two ridges.
+
+RQ7 carried the rear opening down to the deck and narrowed the seal.
+The reviewer flagged a step above the wheel and blocky handles. The side
+photograph supported keeping the handle positions and fitting a shorter
+pull inside each recess rather than shrinking the entire outline. The door
+line now turns into the arch instead of disappearing behind the body.
+The RQ6 bonnet, windscreen and boot lip were retained.
+
+**Source:** `Exterior-study.blend` is the editable mesh checkpoint, not a
+subdivision cage or output of `body.py`. It has no external dependencies.
+The experimental construction scripts and photographs are not in this
+checkout. Reopened in Blender 5.2.3: 82 meshes and 11 cameras. File SHA-256:
+`74ea2e52170aad49607cb9ee91d1a62cdec0a2e8e6f9f0fabe0afdd19dc897b5`.
+To reproduce the owner view from the repository root:
+
+```sh
+blender -b Antares/Exterior-study.blend -o "$OUT/owner-####" -F PNG -f 11
+```
+
+**STILL-WRONG:** The rear three-quarter view still shows a pinch below
+the quarter light, a broad lamp surround and a heavy bumper edge. The
+inner headlamp corners remain uneven. The revised body, lining, surrounds,
+handles and arch shut have no detected self-crossings, but separate parts
+still overlap. The changed-part audit counted 16,588 triangle crossings
+across 1,634 tested pairs, including grille, bumper and wheel liner
+interfaces. Counts depend on tessellation. The overall bounds including
+mirrors are 150.31 × 59.60 × 45.14 mm. This is a likeness study only;
+no opening or print work was assessed.

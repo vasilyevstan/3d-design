@@ -45,7 +45,7 @@ Round 20 separates the two jobs:
 | File | Use |
 | --- | --- |
 | `agents/ref/` | `dimensions.json` (factory dimensions at scale), the registered cameras of the photographs (`cameras/`), the feature lines traced on them (`lines/`), the wheel circles and the protected cues. The photographs and brochure pages themselves are never committed. |
-| `agents/OWNER_REMARKS.md` | The owner's remarks, R1–R43, and the trim sheet. |
+| `agents/OWNER_REMARKS.md` | The owner's remarks, R1–R45, and the trim sheet. |
 | `REVIEW.md` | The review log, Steps 0–61 onwards. |
 | `scripts/refs.py` | Registers the photographs' cameras and triangulates 3D points from several photographs (bundle adjustment); writes `agents/ref/points-solved.json`. |
 | `scripts/design.py`, `scripts/design_seed.py` | The round-20 design stage: `seed [--keep design.json]`, `tune <curves> [--group]`, `sheets` (the design book in `views/r20/`, photo overlays outside the repository; exits 1 if a sheet fails; `--no-images` writes nothing), `roster`. |
@@ -69,12 +69,16 @@ Round 20 separates the two jobs:
 | `scripts/details_cau.py` | C-AU: roll the upper edges of the rear corner lamps and boot-lid inserts on C-AP (REVIEW.md Step 77). |
 | `scripts/details_lo2.py` | C-LO2: revise the rear lamp colours and lower reflector on C-AU (REVIEW.md Step 78). |
 | `scripts/details_fxg.py` | C-FXG: darken the grille backing and uprights and pick out the two slat edges on C-LO2 (REVIEW.md Step 79). |
-| `Exterior-study.blend` | Round 20 C-FXG: the closed exterior study with a darker grille. Not a print file. |
+| `Exterior-study.blend` | RQ7: self-contained closed exterior study. The timeline switches between 11 cameras. Not a print file. |
 | `views/` | Renders of the earlier rounds, which the REVIEW.md history refers to (`views/r19/`); round 20 goes in `views/r20/`. |
 
 ## Status
 
-**Round 20, [C-FXG](https://github.com/vasilyevstan/3d-design/commit/885141938cfc26bf68be99f8482e4fe9436f8ac4):** the grille now reads as two dark openings separated by a bright edge. Only the finish changed. [Before and after](views/r20/fxg-grille.png) (REVIEW.md Step 79).
+**Round 20, RQ7 study:** [RQ4 versus RQ7](views/r20/exterior-refinement.jpg) shows the owner's preferred proportions with a smoother bonnet and shoulders, a closer windscreen surround, a single rolled boot lip and a continuous rear door line. The file opens at the owner's angle (frame 11). Compare the side at 3, the lip at 4, the windscreen at 7, the rear opening at 8 and the whole rear at 9. See REVIEW.md Step 80 for the limits of this study.
+
+### Previous published exterior
+
+**[C-FXG](https://github.com/vasilyevstan/3d-design/commit/885141938cfc26bf68be99f8482e4fe9436f8ac4):** the grille now reads as two dark openings separated by a bright edge. Only the finish changed. [Before and after](views/r20/fxg-grille.png) (REVIEW.md Step 79).
 - **Mirrors:** [C-AP](views/r20/cap-mirrors.png) seated the mirrors inside the curved window trim instead of on blocks below it. The graphite housings have recessed silver panes (Step 76).
 - **Windscreen:** [C-AO](views/r20/cao-wipers.png) replaced the two bars with curved blades, tapered arms and rounded pivot housings (Step 75). The far blade still drops too low towards the pillar.
 - **Front lamps:** [C-AF](views/r20/caf-divider.png) widened the headlamps and narrowed the corner indicators, with the lower trim joint under each sloping divider. The upper tip still misses the notch where the bonnet should meet the lamp.
