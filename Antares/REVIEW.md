@@ -3795,3 +3795,38 @@ The largest side-photo offsets remain 0.365, 0.311 and 0.303 mm.
 The mirror support looks square at its front corner, the reflection
 bends at the windscreen pillar and the shoulder above the rear lamp
 still looks too round. This study did not judge rear bumper depth.
+
+## Step 88: lower front bumper, fog lamps and intake, RQ18 study
+
+[RQ16 and RQ18 from the same cameras](views/r20/lower-face.jpg).
+The apron and lower lip now share the bumper's dark finish. Each fog
+lens sits 0.152 mm behind its bezel. The horizontal flutes are a
+finish on the lens, not separate bars. The nearer lamp still spans
+91 by 34 pixels in the 1,500-pixel front view.
+
+The intake was already recessed. Raising its entire upper edge moved
+the lower side profile by 0.194 mm. Instead the centre rises 0.47 mm
+and the rise tapers to zero 6 mm either side of centre. The opening
+including its inner edge grew from 19 to 26 pixels at the centre.
+The bumper top, bright strip, headlamps and grille are unchanged.
+
+An outer plate surround enlarged the silhouette. A recessed seam
+inside the plate still exceeded the 0.051 mm side limit on 11 of
+1,560 rows. The selected version keeps the original plate surface
+with a dark border and the same finish as the rear blank. The plate
+still stands up to 0.318 mm proud. The final lower profile moved by
+at most 0.030 mm. Both front skylines, with and without wipers, and
+the rear outline match RQ16.
+
+**Source:** `Exterior-study.blend`, 81 meshes, 11 cameras, no linked
+assets. All 11 views matched on reopening. With the front plate and
+fog lamps included in the full comparison, 2,194 pairs were tested.
+All 22 nonzero pair counts match RQ16, totalling 15,003 triangle
+crossings. Closed exterior study only, not a print file. SHA-256:
+`9cd5b7118164fa70c3771d9e8289757b7b0558dda0861c996ae8a243d7eac332`.
+
+**STILL-WRONG:** In frame 11 the intake ends are hard to see and the
+outer lip retains a soft crease. The fog flutes look too regular in
+close-up. The largest measured side offsets at the wipers remain
+0.365, 0.311 and 0.303 mm. This study did not change the rear
+shoulder or judge the depth of the rear bumper.
