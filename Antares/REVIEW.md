@@ -3720,3 +3720,44 @@ on changed parts. Closed exterior study only, not a print file. SHA-256:
 The reflection still bends sharply at the near pillar foot. The
 three largest sampled side offsets at the wipers are 0.365, 0.311
 and 0.303 mm. The inner rear lamp fields are still flat.
+
+## Step 86: spoiler ends, rear lamps and plate surround, RQ14 study
+
+[RQ12 and RQ14 from the same cameras](views/r20/tail-study.jpg).
+RQ13 softened the bonnet fold but made too little difference at
+whole-car scale. This study starts from RQ12, retaining its front,
+windows, stance, bumper and boot seams.
+
+The spoiler now turns under farther towards each end. At 18 and
+19 mm from the centre, the undercut increased from 0.059 and
+0.015 mm to 0.122 and 0.104 mm. It is still 0.160 mm at the centre.
+The deck outline matches RQ12 at 1,528 sampled positions. Across
+2,464 rows of the side view the rear outline moved by at most 0.013 mm.
+These are model-to-model comparisons, not dimensions from oblique photos.
+
+The red reflectors and smoked centres are colour fields on the original
+lens surfaces. The lamp height did not change. The first pass covered
+the painted gap between the halves but missed breaks along the outer rim.
+The corrected dark border separates the lens from the paint at all 308
+forward and 182 upper edge samples in the side view. The pale lower
+divider remains. The bright trim above the plate spans the centre
+and reaches both lamps in the rear elevation.
+
+The blank plate previously stood 0.170 mm proud of its pocket.
+The surround now rises to meet the plate, with the face flush rather
+than recessed so the lip does not obscure it at an angle. All 57,600
+sampled points on the face were visible in each of frames 1 and 5.
+
+**Source:** `Exterior-study.blend`, 81 meshes and 11 cameras, no
+linked assets. The contact check now includes the pocket and blank
+against the rest of the assembly: 15,003 inherited triangle crossings
+in 2,097 tested pairs, no new intersecting pair or detected self-crossing.
+Closed exterior study only, not a print file. SHA-256:
+`7b4f4dcfe8202b8d62bc21e364596b72b4bd60acc5d28ffa3500aa5a9f829388`.
+
+**STILL-WRONG:** In frame 1 the shoulder above the lamp still has a
+broad highlight, the lip looks soft and the dark bumper corners look
+heavy. The oblique views do not establish a different bumper depth.
+The near windscreen pillar still has a sharp bend in the reflection.
+The three largest measured side offsets at the wipers remain 0.365,
+0.311 and 0.303 mm.
