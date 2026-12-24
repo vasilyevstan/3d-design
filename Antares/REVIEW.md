@@ -3550,3 +3550,33 @@ across 1,634 tested pairs, including grille, bumper and wheel liner
 interfaces. Counts depend on tessellation. The overall bounds including
 mirrors are 150.31 × 59.60 × 45.14 mm. This is a likeness study only;
 no opening or print work was assessed.
+
+## Step 81: lamp seats and bumper trim, RQ8 study
+
+[RQ7 and RQ8 at identical cameras](views/r20/bumper-study.jpg). The
+owner's side photograph shows a painted shelf below the lamps. The bright
+insert rises in model height from about 14.2 mm at the front corner through
+15.2 mm at mid-body to 16.8 mm near the tail. The front photograph shows
+it ending beside the blank plate, not bending over it. The three runs now
+share a rounded section. The other views guide appearance, not dimensions.
+
+The shell now turns under the headlamp frames, with a recessed lens field
+and fine fluting. The amber corners, wheel positions, roof, windscreen and
+upper spoiler edge are unchanged. Across seven sections of the boot face,
+the largest inward deviation from a straight line between heights 27.4
+and 30.8 mm fell from 0.247 to 0.072 mm. This measures the hollow in the
+model, not an error against the photograph.
+
+**Source:** the editable mesh is `Exterior-study.blend` (83 meshes, 11
+cameras, no external assets). Use the frame 11 command in Step 80.
+The earlier builders do not regenerate this study. File SHA-256:
+`105e6bc724641052a573599b41c4ce14d90aee07bd3b1c198c0787582818c220`.
+
+**STILL-WRONG:** The matched-view review found that the dark finish
+hides the intake and emphasises a kink before the square end of the
+front lip. The separate lower rear lamp trim reads as a double line.
+No new intersecting object pair was found relative to RQ7 with
+the inherited lamp and bumper parts included. Separate parts still
+overlap, including the grille, bumper skins and wheel liners (15,499
+triangle crossings in 2,002 tested pairs). The bounds including mirrors
+are 150.04 × 59.60 × 45.14 mm. This is a Phase A exterior study only.
