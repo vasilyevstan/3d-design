@@ -3859,3 +3859,32 @@ exterior study only, not a print file. SHA-256:
 outer lamp. The windscreen foot also needs work. The three largest
 side offsets are 0.155, 0.150 and 0.149 mm. The oblique rear views
 guide appearance, not local dimensions.
+
+## Step 90: windscreen base and bonnet, RQ24 study
+
+[RQ22 and RQ24 from the same cameras](views/r20/scuttle.jpg).
+The open bonnet showed two vent banks. With the bonnet closed, the
+first version (RQ23) read as a wide dark shelf that hid the wipers
+against it. RQ24 shortens that panel, uses a muted grey and leaves
+paint between the vents and the bonnet seam. The independent review
+found the parked arms easier to distinguish at 600 pixels, especially
+in frames 2 and 10. The improvement in the opening view is modest.
+
+The shell carries two banks of 45 recesses, a shallow transverse seam
+and two washer jets. Across 270 sections the vent floors sit 0.024 to
+0.038 mm below their neighbours. Each jet rises 0.094 mm vertically
+above the old bonnet at its centre. The opaque windscreen backing has
+a smoother central curve. The opening, wiper meshes and rear body
+are unchanged. The side outline moved at most 0.033 mm.
+
+**Source:** `Exterior-study.blend`, 81 meshes, 11 cameras, no linked
+assets. All 11 views matched on reopening. All 22 nonzero contact
+counts match RQ22 (15,003 inherited triangle crossings). Closed
+exterior study only, not a print file. SHA-256:
+`ddc907b40ccd91123a046eb00198d7a53d0ff9a0d4a9677e33d9909470e01378`.
+
+**STILL-WRONG:** In frame 7 the far washer sits about 0.57 to 0.59 mm
+low in projection. The nearby line differs by 0.52 to 0.55 mm and
+0.67 to 0.70 mm at two points, but merges with shadow in the photo.
+These are image offsets, not established 3D corrections. The near
+pillar still pinches at its base and the pale rear shoulder remains.
