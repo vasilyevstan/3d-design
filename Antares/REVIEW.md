@@ -3647,3 +3647,39 @@ side offsets are 0.46 mm near the outlet, 0.26 mm behind the wheel and
 The assembly retains older overlaps (15,015 triangle crossings
 in 1,891 tested pairs), with no new intersecting pair or detected
 self-crossing in the changed surfaces. Phase A only.
+
+## Step 84: rear shoulder, single spoiler return and lenses, RQ11 study
+
+[RQ10 and RQ11 at the same five cameras](views/r20/rear-study.jpg).
+The lid runs into one thin edge. The shoulder slopes into it from
+beside the recessed boot shut. The first thin version looked like
+a crease at whole-car distance. Setting the wall back underneath
+restored the shadow; refining the mesh just around the turn removed
+the breaks in the highlight without changing the shading settings.
+
+At the centre, horizontal sections through the mesh show the return
+is 0.25 mm high instead of 0.63 mm and projects 0.16 mm instead of
+0.07 mm over the wall immediately below it. It fades out before
+the outer lamp. The lens outlines are unchanged. The upper red
+field is shorter, its inner block is brighter and the middle is now
+smoked grey. The lower divider is 0.22 mm wide on both lenses.
+The bumper, wheels, cabin, front and cameras are unchanged.
+
+On the registered side photograph, mean absolute horizontal offset
+at 17 rows of the rear wall fell from 0.28 to 0.17 mm. Across 166
+points of the deck skyline the mean diagonal offset rose from 0.04
+to 0.06 mm. Neither sample measures the reflective tip itself.
+These are image fits, not independent accuracy or depth measurements.
+
+**Source:** `Exterior-study.blend`, 81 meshes, 11 cameras, no linked
+assets. The shell retains 156 edges shared by four faces. The contact
+audit still reports 15,015 triangle crossings in 1,891 tested pairs,
+with no new pair or detected self-crossing on the changed surfaces.
+This remains a closed exterior study, not a print file. SHA-256:
+`35028d35fa8fd098004ea1004e21d238af615954e808d299cfa22db79f129693`.
+
+**STILL-WRONG:** In frame 5 the inner lamp fields still look flat
+and the shoulder highlight is broader than in the owner's photographs.
+The three largest sampled wall offsets are 0.33 mm below the lip
+and 0.29 and 0.28 mm near the lamp, all too far back. The near
+windshield corner and the inner headlamp notch remain as in RQ10.

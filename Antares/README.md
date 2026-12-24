@@ -69,14 +69,14 @@ Round 20 separates the two jobs:
 | `scripts/details_cau.py` | C-AU: roll the upper edges of the rear corner lamps and boot-lid inserts on C-AP (REVIEW.md Step 77). |
 | `scripts/details_lo2.py` | C-LO2: revise the rear lamp colours and lower reflector on C-AU (REVIEW.md Step 78). |
 | `scripts/details_fxg.py` | C-FXG: darken the grille backing and uprights and pick out the two slat edges on C-LO2 (REVIEW.md Step 79). |
-| `Exterior-study.blend` | RQ10: self-contained, editable closed exterior study. The timeline switches between 11 cameras. Not a print file. |
+| `Exterior-study.blend` | RQ11: self-contained, editable closed exterior study. The timeline switches between 11 cameras. Not a print file. |
 | `views/` | Renders of the earlier rounds, which the REVIEW.md history refers to (`views/r19/`); round 20 goes in `views/r20/`. |
 
 ## Status
 
-**Round 20, RQ10 study:** [RQ9 versus RQ10](views/r20/screen-and-deck.jpg) shows the slimmer windscreen surround, smoother wing and rear shoulder, reshaped boot lip and lower rear bumper. The file opens at the owner's angle (frame 11). Compare the front at 2, side at 3, boot lip at 4, rear shoulder at 5, windscreen at 7, rear opening at 8 and whole rear at 9. The Blender file is the source for this study; the earlier scripts do not rebuild it. See REVIEW.md Step 83 for the remaining issues.
+**Round 20, RQ11 study:** [RQ10 versus RQ11](views/r20/rear-study.jpg) shows the smoother boot lid, thinner spoiler return and revised red and smoked lamp fields. The file opens at the owner's angle (frame 11). Compare the front at 2, side at 3, boot lip at 4, rear shoulder and lamps at 5, windscreen at 7, rear opening at 8 and whole rear at 9. The Blender file is the source for this study; the earlier scripts do not rebuild it. See REVIEW.md Step 84 for the remaining issues.
 
-Earlier comparisons: [cabin and boot](views/r20/exterior-refinement.jpg) and [lamp seats, trim and lower front return](views/r20/lower-return.jpg).
+Earlier comparisons: [windscreen, wings and rear bumper](views/r20/screen-and-deck.jpg), [cabin and boot](views/r20/exterior-refinement.jpg) and [lamp seats, trim and lower front return](views/r20/lower-return.jpg).
 
 ### Previous published exterior
 
