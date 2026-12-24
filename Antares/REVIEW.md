@@ -3888,3 +3888,30 @@ low in projection. The nearby line differs by 0.52 to 0.55 mm and
 0.67 to 0.70 mm at two points, but merges with shadow in the photo.
 These are image offsets, not established 3D corrections. The near
 pillar still pinches at its base and the pale rear shoulder remains.
+
+## Step 91: separate wing and door mouldings, RQ27 study
+
+[RQ24 and RQ27 from the same cameras](views/r20/strip-step.jpg).
+The old strip bridged both door seams. The owner's photographs show
+the dark moulding extending closer to each seam than the bright insert.
+Each side now has three separate pieces. The dark ends leave a 0.724 mm
+gap at each seam. The inserts step down 0.042 mm onto the dark surface
+and start farther from the seam on its rear side.
+
+The independent review could distinguish both breaks at 600 pixels in
+frames 3, 6 and 11. All 2,410 sample rays reached the grooves through
+the band. The break is visible at that scale, not the depth of the step.
+RQ25 introduced ripples above the doors and RQ26 introduced a trough
+near the windscreen. Neither shipped. The doors, wings, windscreen,
+roof, rear and all other surfaces outside the mouldings match RQ24.
+
+**Source:** `Exterior-study.blend`, 81 meshes, 11 cameras, no linked
+assets. All 11 views matched on reopening. The 22 nonzero contact
+counts match RQ24 (15,003 inherited triangle crossings). Closed
+exterior study only, not a print file. SHA-256:
+`4493fa27c1146390d7a6d7e5cc137c2c68b4b01e752d70f657ba3f6b22a19ee3`.
+
+**STILL-WRONG:** The windscreen foot still looks heavy in frame 7.
+The washer and two apparent seam offsets from Step 90 remain, as does
+the pale rear shoulder. The insert ends look squarer than the reflected
+highlights in the photograph.
