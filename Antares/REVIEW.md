@@ -3980,3 +3980,42 @@ three successive roof sections are 0.137, 0.105 and 0.197 mm.
 The windscreen foot, lamps and bumper are unchanged. In frame 7 the
 far washer is still 0.57–0.59 mm low in projection. The apparent seam
 offsets of 0.67–0.70 and 0.52–0.55 mm may include reflections.
+
+## Step 94: slimmer front pillars and wider upper windscreen, RQ32 study
+
+[RQ31 and RQ32 from the same cameras](views/r20/windscreen-posts.jpg).
+The body, backing and surround move together. The span across the
+upper corners increases from 33.565 to 35.262 mm. It stays at 43.690 mm
+at the foot. The lower visible rim, wipers, side trim and rear remain
+in place. The assembled side outline moves at most 0.00262 mm in
+projection, including the backing.
+
+The independent review found the narrower upper pillars visible at
+600 pixels in frame 2 and subtler in frame 11. Against the owner's
+photograph, the projected outer seal error at the 90th percentile
+fell from 0.62 to 0.26 mm. The other two front views support the taper,
+not a precise dimension. In frame 7, across 196 rows, mean absolute
+error in the width from the bright side strip to the exposed backing
+fell from 10.13 to 1.06 pixels. The backing edge itself matched worse
+(5.53 to 10.13 pixels). The fixed side strip is also about 10.5 pixels
+left of its photographic position. That does not prove a camera error.
+
+Eight new points let the hidden folds follow the body between sections.
+Across 35,520 samples the nearer of the two ends was 0.0126–0.0454 mm
+from the body or backing. This does not mean both ends touch. An earlier
+fold bridged a gap, and a seated version still crossed the body four
+times. Reversing the diagonal at the lower turn removed those crossings.
+
+**Source:** `Exterior-study.blend`, 81 meshes, 11 cameras. All eleven
+views matched on reopening. The same 22 pairs account for 15,003
+inherited triangle crossings. Closed exterior study only, not a print
+file. SHA-256:
+`f3ca9f21674719d926f97b16e42df0a281ec9465e1bc03d81e9ff8ead3659a86`.
+
+**STILL-WRONG:** Frame 7 has a tighter upper turn, a kink in the
+backing reflection, 36 one-pixel interruptions along the centre
+header and a pinched foot. The pillar hides more of the far dark
+return, not the bright strip. Peak projected pillar error in one
+alternate view is 0.74 mm. The apparent bonnet seam is still off by
+0.67–0.70 mm and the far washer by 0.57–0.59 mm. The rear shoulder,
+spoiler ends, lamps and bumper were not reassessed.
