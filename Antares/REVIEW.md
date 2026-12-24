@@ -4019,3 +4019,38 @@ return, not the bright strip. Peak projected pillar error in one
 alternate view is 0.74 mm. The apparent bonnet seam is still off by
 0.67–0.70 mm and the far washer by 0.57–0.59 mm. The rear shoulder,
 spoiler ends, lamps and bumper were not reassessed.
+
+## Step 95: smoother windscreen backing, RQ33 study
+
+[RQ32 versus RQ33](views/r20/windshield-bow.jpg). Only the opaque
+backing changed. The independent reviewer could see a smoother upper
+highlight at 600 pixels in frames 2 and 11, more clearly in neutral
+light than in green. The lower improvement is mostly a close-up change.
+The last row uses striped lighting to show surface curvature.
+
+The backing now follows a curved centre line and mirrored transverse
+sections. The upper outer dip and rise (0.109 mm) disappeared in the
+measured interior. On the installed triangles, sampled every 0.10 mm
+at least 0.90 mm inside the return, peak absolute third differences
+fell from 0.06172 to 0.01230 mm along the slope and from 0.03848 to
+0.00697 mm across it. Shaping only the upper part left a 0.06086 mm
+wave at the base. These figures do not cover the folded edge.
+
+The side outline moved at most 0.027 mm in projection. In frame 7,
+four pixels at the far lower edge now show the existing body instead
+of the backing, not sky. The opening, seal and wipers are unchanged.
+No image changes extended more than one pixel beyond the affected
+surfaces and their shading neighbours.
+
+**Source:** `Exterior-study.blend`, 81 meshes, 11 cameras. All eleven
+views matched on reopening. The same 22 pairs account for 15,003
+inherited triangle crossings. This is a closed study, not a glass
+simulation or a print file. SHA-256:
+`3367c8162a0ada537ca4b9de480217c3d04b0630561ee3a9e8578474516a49ba`.
+
+**STILL-WRONG:** In frame 7 the near foot looks pinched, the wiper
+base heavy and the far return uneven. The striped light still forms a
+patch near the header, without a measured ridge there. Earlier projected
+offsets remain: 0.74 mm at the pillar in an alternate view, 0.67–0.70 mm
+at the apparent bonnet seam and 0.57–0.59 mm at the far washer. This
+change does not address the rear shoulder, spoiler ends, lamps or bumper.
