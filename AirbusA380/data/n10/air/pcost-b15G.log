@@ -1,0 +1,11 @@
+  P1F   margin 28.18 (XY 28.2,28.2..227.7,227.7) tools [0, 1, 2]
+  P1A   margin 83.75 (XY 85.6,83.8..169.8,169.8) tools [0, 1, 2, 3]
+  P2    margin 4.93 (XY 5.0,64.7..251.1,196.4) tools []
+  P3    margin 49.57 (XY 49.6,113.0..205.2,140.4) tools [0, 1, 2]
+  G1W   margin 4.65 (XY 4.8,4.7..62.2,12.8) tools [0, 2]
+  G1A   margin 4.68 (XY 4.7,4.7..234.6,26.1) tools [1, 2]
+  STAND margin 47.21 (XY 47.2,96.2..202.8,159.8) tools []
+  C1    margin 4.69 (XY 4.7,4.7..164.2,13.9) tools []
+  P0    margin 4.68 (XY 4.7,4.7..205.6,14.1) tools [1, 2]
+GATE P-COST PASS: kit 53.62 h / 674.95 g / 673 changes (caps 68 / 920 / 800); colours used 4 [0, 1, 2, 3] (<= 4); stand 20.91 g (<= 80); min plate margin 4.65 (>= 3.0)
+CONTROL P-COST-margin: STAND plate deposits shifted +X to 1.0 from the bed edge: margin 1.00 (>= 3.0) -> NEGATIVE CONTROL OK (gate fails)

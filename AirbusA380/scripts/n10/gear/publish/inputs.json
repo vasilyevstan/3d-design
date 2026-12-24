@@ -1,0 +1,26 @@
+{
+ "R": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n10",
+ "ship_set": "kit-b15G 3a9b9d6b8b80532d617771a3b51d34fecda71a5126f4448251025b614e058861 (air/a3/SHA256SUMS-b15G, air/a3/kit-inputs-b15G.json): airframe fore f139c, aft f139c (= ncg), gear r9e prod, stand b10 s2c",
+ "b15g_sums": "air/a3/SHA256SUMS-b15G",
+ "f136_dir": "air/a2/b15/f139c",
+ "airframe_label": "f139c",
+ "aft_kit_dir": "air/a2/ncg",
+ "b10s2_dir": "air/b10/s2c",
+ "stand_label": "b10 s2c",
+ "stand_obj": "stand-b10-s2c",
+ "gear_dir": "gear/g1/r9/e/prod/stl/body",
+ "gear_round": "gear/g1/r9/e/prod",
+ "gear_label": "r9e prod",
+ "gear_sums": "gear/g1/r9/e/SHA256SUMS",
+ "gate_lines": "gear/g1/r9/e/gate-lines.txt",
+ "pitch_world": 14.88,
+ "pitch_source": "air/b10/gates-s2c/gates-sock.json line 20 \"pitch_world\": 14.880000000000003 (b10 s2c S-AXIS: socket seat 9.88 + 5.0); the r9/e seat-solved G-REARLOW at the same S-AXIS pitch 14.88 (gear/g1/r9/e/gate-lines.txt lines 153-165)",
+ "reread_json": "gear/g1/r9/e/seat/g-rearlow-b10.json",
+ "reread_log": "gear/g1/r9/e/rearlow_seat.log",
+ "ready_lines": {
+  "kit_b15G": "air/progress.log line 267: 04:30 kit-b15G ready 3a9b9d6b8b80532d617771a3b51d34fecda71a5126f4448251025b614e058861 (a3/kit-b15G.gcode.3mf)",
+  "r9e": "gear/progress.log: g1 03:48 r9e ready b65caa3c6802ddddf31a49234fabd116d5b2e49e344252224dade7525a98fb99 .../gear/g1/r9/e/prod/P5-G1W.gcode.3mf",
+  "b10_s2c": "air/progress.log: 03:06 b10 s2c ready: stand-print.stl bafbdc24bde02665 + P7 slice sliced.3mf ef31b3c87ae93111 (plate dbd85083da37)"
+ },
+ "out_blend": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n10/publish/gear/AirbusA380.blend"
+}

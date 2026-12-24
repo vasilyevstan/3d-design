@@ -8,6 +8,99 @@ Four independent reviewers judge each candidate on the same artifacts:
 
 A builder implements each binding correction with a gate and a negative control. The process is described in [aircraft-experts/PROCESS.md](../aircraft-experts/PROCESS.md). Newest candidate first.
 
+## Release candidate N10 / kit-b15G: 1:200, take-off stand with swinging main bogies, table stance
+
+Owner's request, repeated at least five times: "plane on the stand, takeoff position, rear gear is flex and moving. also I should be able to put the model off the stand on a table". Then: "your first attempt was correct with a longer stand and rear gear lowered down - the rear wheel of a rear gear was lower". N5–N9 had replaced the moving bogies with two glued gear sets and moved the stand to a 5° landing flare. The brief declared that substitution void; the owner's must-haves were bound with no fallback below them.
+
+**Verdict: ACCEPTED for publish (lead final ruling, 2026-12-24).**
+- Lead: **ACCEPT on kit-b15G** `3a9b9d6b8b80532d617771a3b51d34fecda71a5126f4448251025b614e058861`. The lead recomputed the hash and passed all 14 acceptance items on its own evidence first. Kit totals 53.99 h / 676.74 g / 673 colour changes / 4 colours (53.62 h / 674.95 g without the optional C1 coupons), against caps of 68 h / 920 g / 800 / 4.
+- Challenger: **ACCEPT** (final2 ACCEPT WITH FIXES, then the fix confirmation on the same sha). Two earlier final REJECTs are listed below.
+- Shape critic: **ACCEPT** on b15F. The visible difference b15F → b15G at the owner cameras is 0.0000 / 0.0000 / 0.0625 mm² (limit 0.50; a +0.5 mm bump control fails), so the verdict carries.
+  - The swan-neck stand meets the critic's spec.
+  - The blend has no ghost meshes.
+  - The rear-low hang matches 626d075.
+  - The table pose has 22 tyres flat.
+- Defender: argued in the panel rulings (pivot type, no loose pins, what not to add).
+
+**What changed from N9:**
+- **Scale 1:200** (N9 ×1.25): 363.65 mm long, 398.75 mm span. A 1:250 body already needed 207 mm diagonally on the bed; at 1:200 it no longer fits, hence the split.
+- **Two-part fuselage.**
+  - Split at X 263.584, 0.70 mm from the windows and 1.885 mm ahead of the fin.
+  - A one-way gable key (18.0 wide, 12.0 engagement, a 3 × 45° chamfer at the lower starboard edge only) on the aft part, in a receiver in the fore part with no support inside.
+  - As printed: seam gap 0.060, step 0.069, axis 0.004°.
+- **One gear set, glued once; only the four main bogies move.**
+  - Each bogie is two halves glued once around a closed Ø 2.76 eye in the leg, on an integral Ø 2.50 axle.
+  - The pin sits 2.10 mm aft of mid-wheelbase, so gravity holds the bogie on a single stop.
+  - The stop is at +4° in the body frame, which on the 15° stand hangs the bogies rear-low at about −11.2° in the world.
+  - On the table the wheels push the bogies flat.
+  - The nose gear is fixed and extended. It is fitted along its 8.5° raked axis.
+- **Stand:** a tall white swan-neck (C² S-curve, 9.8 mm neck, 42° saddle cone, 156 × 64 mm oval base, 20.91 g) at **15°** take-off rotation. It replaces N7's 5° landing stand.
+- **Ballast:** a 100 % infill zone in the fore body at X 6–100 puts the centre of gravity at X 161.8. The nose wheels then carry 15.2 % on the table, and at least 2 % for any main-gear load split.
+- **Proof plate P0:** a wing and a body bogie with their leg ends, to print and check before the 21.7 h fore body.
+- **Kept from N9:** the tail cone and APU nozzle, the livery, 4 AMS colours, P2S with a 0.4 mm nozzle and 0.12 mm layers.
+
+**Path to release:**
+- **The owner's override (B14) of the first N10 stance.**
+  - The first N10 rulings hung the bogies front-low (world +8.5° / +2.0°) on a short wedge stand at 10°.
+  - The owner pointed back to the first stand version (commit 626d075): a tall stand with the rear wheels lowest.
+  - B14 set pitch 15°, stops at +4° body (−11° world, rear-low), the same single-stop mechanism, and a tall swan-neck with the belly at least 45 mm and the tyres at least 25 mm above the base.
+  - A real lift-off photo shows the bogies about level, and Airbus wing bogies are trimmed tail-down, so the rear-low direction is right. The extra 5–7° is the owner's choice and is disclosed.
+- **Gear r9 → r9d → r9e.**
+  - r9 put the pads at 14.28 / 8.14. r9/c cleared nine carried FAILs, including a stale G-JOINT reader and a real torque-link cap collision.
+  - r9/d:
+    - gland and strut-rod ridge trims (G-GLAND-DEP 0.0004–0.0009);
+    - a connected allow-list predicate;
+    - a pin/bore seat solve (stops +3.58 to +3.73°, world about −11.2°);
+    - G-JOINT bound once per plate hash.
+  - r9e sheared the nose-leg tenon above Z 19.935 to the 8.5° stroke (B14h).
+- **Fore body f132 → f136j → f139c.**
+  - The nose-socket land seat went through B14a–g: a self-supporting 45° fill; the flange corner chamfered on the gear; mouth-ring reach ≤ 0.85 with an explicit two-hop rule; the bond as maximum centre spacing ≤ 0.445; and the control direction checked.
+  - Then the nose-leg fitting fixes:
+    - B14h leaned the socket bore to the 8.5° stroke;
+    - B14i trimmed the bay key tongue along the swept leg;
+    - B14j widened the bore's X+ wall by 0.040 to put the fit inside the 0.07–0.13 band (0.086).
+  - f139c does the tongue trim in one pass, because a re-import had re-triangulated the body and moved the skin by 0.006.
+- **Stand b10 s1 → s2 → s2c.** s1 was a straight strut with a kink. s2 is a smooth swan S to the critic's spec. In s2c the saddle cone went 44° → 42° after the challenger found a 90° pad face; deposited, it is 44.09°.
+- **Challenger final on kit-b15F (`321445b4…`): REJECT.**
+  1. The complete printed nose leg, moved along its ruled 8.5° fitting stroke, hit the socket land: 1.30 mm² at 4.32 mm, witness (26.068, 0.027, 19.892). A vertical push hit the lower wall. Two readers that each checked half the leg had both passed.
+  2. `kit_chain.py` never read the packed plate records: a mutated packed filament map (1111 → 4444) still passed.
+- **Fixes:**
+  - B14h, B14i and B14j as above.
+  - A new gate, **G-INSTALL**, moves the complete deposited leg along one straight 8.5° path against all packed fore-body stock. It must pass with 0 overlaps and at least 0.02 mm of gap. Its four controls (the b15F kit on 8.5° and on vertical, a 5° tenon, the new tenon in the old bore) all fail.
+  - `kit_chain` v2 separates the source digest from the packed records and asserts the plate index, filament maps, objects and filament records. All six mutation controls fail.
+- **Challenger final2 on kit-b15G: ACCEPT WITH FIXES, gate evidence only.**
+  1. W-SKIN's inherited bay mask hid an exposed starboard skin patch: a planted 0.17 mm thinning read 0.0000 and passed. The fixed reader never masks an exterior-facing edge; the thinning now fails at 0.0850 (port 0.0951), and b15G passes at 0.0250.
+  2. The production land-seat (d) run had an empty scope (step 0.000). The release run is now bound with the fill: 0.159 mm, 0 isolated starts, 45.02°.
+
+  The fix confirmation is **ACCEPT** on the same sha.
+
+**Gates on the final bytes.** Every negative control fails on its own predicate.
+
+| Gate | Result | Limit |
+| --- | --- | --- |
+| G-INSTALL (nose leg, full path) | 0 overlaps, min gap 0.02765 (lower bound 0.02627), seated 0.0327 | ≥ 0.02 |
+| G-FIT-N | X+ 0.0861, ±Y 0.100, X− 0.154 | 0.07–0.13 (X− ≤ 0.16) |
+| G-JOINT-KEY | wrong hand 0.402, 180° 0.339 | ≥ 0.30 |
+| Mouth ring | reach 0.840, spacing 0.4418, b-sym 0.0032 | ≤ 0.85, ≤ 0.445 |
+| Land-seat (d) | 0.159, 0 isolated, CAD 45.02° | ≤ 0.21, ≤ 45.5° |
+| NBAY CLR / SUP | 0.304 / 0 mm³ | ≥ 0.30 / 0 |
+| W-SKIN v6 | 0.0250 | single-layer cap |
+| N-STOCK | 1.329 (challenger 1.362) | ≥ 1.20 |
+| G-REARLOW (stand) | −11.30 / −11.28 / −11.15 / −11.24° | −12 to −9° |
+| T-STANCE (table) | 22 tyres ≤ 0.0092; nose 15.2 % / 12.1 %; bogies ≥ 2° off stops | ≤ 0.05; ≥ 2 % |
+| S-STAND | pitch 14.78–14.95°, tip 24.2°, belly 48.19, lowest tyre 34.37, gear gap 4.41, peg 0.186 / 0.195 | ±0.5°, ≥ 12°, ≥ 45, ≥ 25, ≥ 0.50, 0.15–0.25 |
+| J-SEAM | gap 0.060, step 0.069, axis 0.0036° | ≤ 0.10, ≤ 0.08, ≤ 0.10° |
+| P-COST | 53.99 h / 676.74 g / 673 / 4 colours, plate margin ≥ 4.65 | 68 / 920 / 800 / 4, ≥ 3.0 |
+| Gear r9e | 220 gates, 0 FAIL; 147 controls FAIL | — |
+
+**Ratified dispositions:**
+- **LAND-ID is INFO.** The packed P1F differs from f137 by 9 moves (11 against f138c), all on layer Z 19.8752 at X 21.0–25.7, none on the ring loops. The full land, ring and bay set was re-measured on the shipped G-code.
+- **f139 → f139c** is a one-pass implementation of the same ruled geometry.
+
+**The three largest remaining differences:** the bogies hang 5–7° steeper than at a real lift-off (the owner's choice); the nose-gear door slab is about 2.5 mm over scale; the main gear reads heavy (Ø 5.50 pivot drums, track +0.50 / +0.60 per side).
+
+**Not verified:** a physical print, the pivots' free swing, every fit, and the stand's balance. Print P0 first.
+
 ## Release candidate N9 / kit-23c: tail cone and APU nozzle (P1 only)
 
 Owner's request: "I think the end of a plane lacks detail too". The tail cone in N6 and N7 ended in a flat white plug with a dot.

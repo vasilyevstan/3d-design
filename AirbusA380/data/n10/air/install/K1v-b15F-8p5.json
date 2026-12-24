@@ -1,0 +1,63 @@
+{
+ "tag": "K1v-b15F-8p5",
+ "male": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n10/air/a3/kit-b15F.gcode.3mf",
+ "male_plate": "5",
+ "male_sha": "280bbf7bafce0cdacc57788988e4c2276b92c371499631c9919b5523688ee194",
+ "host": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n10/air/a3/kit-b15F.gcode.3mf",
+ "host_plate": "1",
+ "host_sha": "fbc653d2876753edc8bf3af5f8a64ed4b65eb6c76b03e4a6fd5d5d75c76386ea",
+ "deg": 8.5,
+ "shear": null,
+ "stroke": 16.16626654749025,
+ "ok": false,
+ "pairs": 6269,
+ "bad_steps": 295,
+ "worst": {
+  "area": 1.2996237329751235,
+  "at": [
+   26.06754,
+   0.02714,
+   19.89245
+  ],
+  "male_top": 24.165,
+  "host_top": 19.99521,
+  "dz": 0.01724,
+  "t": 4.32
+ },
+ "min_gap": {
+  "gap": 0.0,
+  "male_xy": [
+   26.32173,
+   1.13561
+  ],
+  "host_xy": [
+   26.32173,
+   1.13561
+  ],
+  "z": 20.33554,
+  "male_top": 21.285,
+  "host_top": 20.35521,
+  "t": 0.96
+ },
+ "ends": {
+  "0.0": {
+   "pairs": 0,
+   "area": 0.0,
+   "gap": 0.02154,
+   "gap_at": [
+    26.46363,
+    -0.172
+   ],
+   "z": 24.165
+  },
+  "16.16626654749025": {
+   "pairs": 0,
+   "area": 0.0,
+   "gap": 9.0,
+   "gap_at": null,
+   "z": null
+  }
+ },
+ "poses": 810,
+ "seconds": 65
+}

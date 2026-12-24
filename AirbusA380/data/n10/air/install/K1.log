@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n10/air/b10/../work/g_install.py", line 32, in <module>
+    part = next(x for x in json.loads(PARTS.read_text())["parts"] if x["name"] == "N-leg")
+                                      ^^^^^^^^^^^^^^^^^
+  File "/Users/stanvasilyev/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/stanvasilyev/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '../gear/g1/r9/d/prod/parts.json'
+MEMGUARD done rc 1 peak RSS 0.01 GB

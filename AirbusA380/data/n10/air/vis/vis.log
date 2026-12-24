@@ -1,0 +1,29 @@
+00:00.340  blend            | Read blend: "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n10/gear/owner/final/N10-display.blend"
+00:00.902  render           | Saved: '/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n10/air/a3/vis/b15F-Stand-1.png'
+00:01.382  io.stl           | WARNING Removed 23994 degenerate triangles during import
+00:01.382  io.stl           | WARNING Removed 107 duplicate triangles during import
+00:01.935  render           | Saved: '/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n10/air/a3/vis/b15G-Stand-1.png'
+00:02.972  render           | Saved: '/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n10/air/a3/vis/ctlbump-Stand-1.png'
+BlenderMCP addon registered
+GATE VIS Stand View 1 stand side (626d075 camera): b15F vs b15G changed 0 px = 0.0000 mm2 (<= 0.50) -> PASS
+CONTROL VIS-bump Stand View 1 stand side (626d075 camera): +0.5 mm bump at [-104.07, -17.59, 103.49]: changed 77 px = 6.2087 mm2 (<= 0.50) -> FAIL (as required) NEGATIVE CONTROL OK
+00:03.345  render           | Saved: '/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n10/air/a3/vis/b15F-Stand-3.png'
+00:03.661  render           | Saved: '/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n10/air/a3/vis/b15G-Stand-3.png'
+00:04.118  render           | Saved: '/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n10/air/a3/vis/ctlbump-Stand-3.png'
+GATE VIS Stand View 3 stand 3-4 low front-left: b15F vs b15G changed 0 px = 0.0000 mm2 (<= 0.50) -> PASS
+CONTROL VIS-bump Stand View 3 stand 3-4 low front-left: +0.5 mm bump at [-119.67, -16.48, 106.67]: changed 212 px = 10.3462 mm2 (<= 0.50) -> FAIL (as required) NEGATIVE CONTROL OK
+00:04.499  render           | Saved: '/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n10/air/a3/vis/b15F-Table-4.png'
+00:04.925  io.stl           | WARNING Removed 23994 degenerate triangles during import
+00:04.925  io.stl           | WARNING Removed 107 duplicate triangles during import
+00:05.329  render           | Saved: '/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n10/air/a3/vis/b15G-Table-4.png'
+00:05.934  render           | Saved: '/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n10/air/a3/vis/ctlbump-Table-4.png'
+GATE VIS Table View 4 table side pitch 0: b15F vs b15G changed 1 px = 0.0625 mm2 (<= 0.50) -> PASS
+CONTROL VIS-bump Table View 4 table side pitch 0: +0.5 mm bump at [59.56, -17.59, 32.31]: changed 94 px = 5.8714 mm2 (<= 0.50) -> FAIL (as required) NEGATIVE CONTROL OK
+BlenderMCP addon unregistered
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:31:22)
+Timer 'STL Import' took 618.72 ms
+Timer 'STL Import' took 0.62 ms
+Timer 'STL Import' took 481.07 ms
+Timer 'STL Import' took 0.59 ms
+
+Blender quit

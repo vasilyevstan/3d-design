@@ -1,0 +1,67 @@
+{
+ "note": "A3 kit layout. FORE is the swappable input (B8 = one re-slice: point FORE at the new fore.gcode.3mf or pass --fore). Pending slots are listed, not packed. Control coupon plates (G1 C1, G2 CTL) are not kit plates. B8: FORE = b8-c88n. C1 (G1 control coupons) is packed in its own slot with cost:false (outside the cap totals, reported apart). Gear/stand src paths are the swappable inputs (r5 / B9 = edit src). | B13/G3: gear r6/d, stand b9, P0 g3/p0. | b15: FORE f127, gear r8/f (G1W swaps on r8g), P0 re-sliced on r8/f. | b15 FINAL: FORE f136j (shipping, B14f), STAND b10 s2 (swan, +15, wedge fix v4), gear G1W/G1A/C1 + P0 pending r9d. | b15 FINAL: STAND b10 s2c (S-PRINT fix: saddle cone 42, fills 40), gear r9d prod (sliced dfb73372), P0 re-sliced on r9d. | b15G (B14j): FORE f139c (f136j + B14h 8.5-deg void + B14i key-tongue trim one-pass + B14j X+ +0.040 from Z 20.000), gear r9e prod (G1W b65caa3c; G1A/C1 = r9d), STAND b10 s2c, P0 unchanged.",
+ "caps": {
+  "time_h": 68.0,
+  "grams": 920.0,
+  "changes": 800,
+  "plate_margin_mm": 3.0
+ },
+ "plates": [
+  {
+   "slot": "P1F",
+   "title": "P1-fore body (b15-f139c: f136j + B14h 8.5-deg N void + B14i tongue trim + B14j X+ wall +0.040 Z>=20.000)",
+   "src": "a2/b15/f139c/fore.gcode.3mf",
+   "plate": 1,
+   "role": "FORE"
+  },
+  {
+   "slot": "P1A",
+   "title": "P1-aft body + tail",
+   "src": "a2/ncg/aft.gcode.3mf",
+   "plate": 1
+  },
+  {
+   "slot": "P2",
+   "title": "P2 wings + stabilisers (chamfer 1.20)",
+   "src": "a2/b10/P2/P2.gcode.3mf",
+   "plate": 1
+  },
+  {
+   "slot": "P3",
+   "title": "P3 engines, pylons, N-doors",
+   "src": "a1/P3/P3.gcode.3mf",
+   "plate": 1
+  },
+  {
+   "slot": "G1W",
+   "title": "G1W gear legs (gear r9e prod)",
+   "src": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n10/gear/g1/r9/e/prod/sliced.3mf",
+   "plate": 1
+  },
+  {
+   "slot": "G1A",
+   "title": "G1A bogies + wheels (gear r9e prod)",
+   "src": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n10/gear/g1/r9/e/prod/sliced.3mf",
+   "plate": 2
+  },
+  {
+   "slot": "STAND",
+   "title": "Stand b10 s2c (+15.0 deg swan neck, saddle cone 42, mouth 48.0, 156x64 oval base)",
+   "src": "b10/s2c/sliced.3mf",
+   "plate": 1
+  },
+  {
+   "slot": "C1",
+   "title": "C1 G1 control coupons (gear r9e prod)",
+   "src": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n10/gear/g1/r9/e/prod/sliced.3mf",
+   "plate": 3,
+   "cost": false
+  },
+  {
+   "slot": "P0",
+   "title": "P0 proof plate (WR + BR bogie halves + leg-lower ends, r9d)",
+   "src": "g3/p0r9d/sliced.3mf",
+   "plate": 1
+  }
+ ]
+}

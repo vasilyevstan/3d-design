@@ -1,0 +1,6 @@
+/Users/stanvasilyev/.copilot/session-state/12735012-4491-402b-80f4-5fe130e0a430/files/stand-env/lib/python3.12/site-packages/trimesh/triangles.py:550: RuntimeWarning: divide by zero encountered in divide
+  inverse_denominator = 1.0 / (dot00 * dot11 - dot01 * dot01)
+/Users/stanvasilyev/.copilot/session-state/12735012-4491-402b-80f4-5fe130e0a430/files/stand-env/lib/python3.12/site-packages/trimesh/triangles.py:555: RuntimeWarning: invalid value encountered in subtract
+  barycentric[:, 0] = 1 - barycentric[:, 1] - barycentric[:, 2]
+W-SKIN-v6 f2-b15G-f139c: bead envelopes (capsule-union boundaries, exact sdf where bound > 0.015, per colour, arcs incl.; LINE_WIDTH vs E/(hL) median 0.981, 100.0% of 94353 moves within 10%) outside the socket cavities (N, BR, BL, STAND, actual N voids 2, nose bay X 26.60-29.20); (i-a) multi-layer max 0.0250 (<= 0.060) ok; (i-b) isolated events 75, max 0.0250 (<= 0.080), max extent of events > 0.060 0.000 (<= 1.0), > 0.060: 0 (<= 3) [] ok; (iii) longest off-seam chain 0 (< 3) ok at None; seam (width-only) samples 6876 (max 0.0250); all max 0.0250; one-sided layers 0; per-edge, exterior-facing edges never masked (on; 2 masked-box edges kept as exterior) -> PASS
+MEMGUARD done rc 0 peak RSS 1.98 GB

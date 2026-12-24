@@ -1,0 +1,105 @@
+# n10 gear: f139c socket re-read (g1 helper 2026-12-24 05:41). r9/e prod legs (plates G1W b65caa3c6802 / G1A 9c0e950b7a89 / C1 bfff1d5718da) against the sockets deposited by the shipped fore f139c. Work dir gear/g1/r9/e/f139c (run_f139c.sh, logs).
+INFO FORE-SHA f139c air/a2/b15/f139c/fore.gcode.3mf file sha256 88631c992eb94bcdcc6738f8de8f1505e095e9a5fd9103bb7dbc5326215d8536; plate G-code Metadata/plate_1.gcode sha256 669ed9a8046c907f032569f1cf7946605436d857c260b2cf3677a8bc3ffed968 (conductor P1F 669ed9a8: MATCH, used as is; kit-b15G fallback not needed); md5 324f958b8bc6dfa4adc27ba37b88778f = plate_1.gcode.md5
+INFO SOCKET-READ f139c: air/work/sock_dep.py PROFILE_INSIDE=1 CHAMF_EXCL=1 with SOCK_JSON = r9/e/sock-f136j/sockets.json (= r9/d), exactly as for f136j -> r9/e/f139c/sock/deposited-fore.json (slice_sha256 669ed9a8046c): BR 28 walled layers Z 11.475..14.715, BL 28 Z 11.475..14.715, N 18 Z 19.995..22.035 (f136j: N 37 Z 19.995..24.315). BR/BL walls vs the f136j read (fore-body-2/3 STLs unchanged; re-slice bead/seam noise): BR max |wall f139c - f136j| 0.006 at Z 13.515 xn, n_inside differs on 0/332 layers; BL max |wall f139c - f136j| 0.011 at Z 13.515 yp, n_inside differs on 18/332 layers
+
+## 1. G-JOINT group (gear/g1/r9/src/n10_g1_gates.py --only joint, env as chain_e.sh, G1_SOCK_DIR = f139c/sock, n10v7.npz; private shadow f139c/jshadow of r9/e/prod) - source f139c/joint_f139c.log. Thresholds and controls = the r9/e set.
+GATE G-JOINT WR-leg-upper PASS clearance/side X- 0.105 X+ 0.103 Y- 0.100 Y+ 0.100 (0.10 +-0.03, deposited wing walls (25 open layers, Y 29.699..32.699; key-flat layers min X clearance 0.103); roof CAD); tenon 2.050 x 2.800 [plate G1W b65caa3c6802; fore f139c 669ed9a8]
+GATE G-JOINT-YAW WR-leg-upper PASS deposited section yaw 0.00 deg max (<= 1.0) [plate G1W b65caa3c6802; fore f139c 669ed9a8]
+GATE G-JOINT-KEY WR-leg-upper PASS wrong hand 0.434, 180 turn 0.312 penetration (>= 0.30; v4 key chamfer 1.20) [plate G1W b65caa3c6802; fore f139c 669ed9a8]
+GATE G-INSERT WR-leg-upper PASS shoulder seats first: deposited shoulder top 17.834 vs land 17.875, rise 0.041 (incl. CAD seat gap 0.0004); tenon top 21.554, socket roof 21.875, tip gap 0.280 (>= 0.10) [plate G1W b65caa3c6802; fore f139c 669ed9a8]
+GATE G-MOUTH WR-leg-upper PASS socket mouth (v4 CAD profile, CAD and deposited-Y centred + deposited mouth outline) inside the deposited shoulder footprint (layers Z 17.12..17.88, area 12.44): min overlap 0.230 (>= 0.20) at x 169.00 y 29.64 [plate G1W b65caa3c6802; fore f139c 669ed9a8]
+CONTROL G-INSERT WR tenon +0.30 NEGATIVE CONTROL OK tip gap -0.020 [plate G1W b65caa3c6802; fore f139c 669ed9a8]
+CONTROL G-JOINT-YAW WR section turned 1.5 deg NEGATIVE CONTROL OK yaw 1.50 deg [plate G1W b65caa3c6802; fore f139c 669ed9a8]
+GATE G-JOINT WL-leg-upper PASS clearance/side X- 0.104 X+ 0.104 Y- 0.100 Y+ 0.100 (0.10 +-0.03, deposited wing walls (25 open layers, Y -32.699..-29.699; key-flat layers min X clearance 0.104); roof CAD); tenon 2.050 x 2.800 [plate G1W b65caa3c6802; fore f139c 669ed9a8]
+GATE G-JOINT-YAW WL-leg-upper PASS deposited section yaw 0.00 deg max (<= 1.0) [plate G1W b65caa3c6802; fore f139c 669ed9a8]
+GATE G-JOINT-KEY WL-leg-upper PASS wrong hand 0.434, 180 turn 0.312 penetration (>= 0.30; v4 key chamfer 1.20) [plate G1W b65caa3c6802; fore f139c 669ed9a8]
+GATE G-INSERT WL-leg-upper PASS shoulder seats first: deposited shoulder top 17.834 vs land 17.875, rise 0.041 (incl. CAD seat gap 0.0004); tenon top 21.554, socket roof 21.875, tip gap 0.280 (>= 0.10) [plate G1W b65caa3c6802; fore f139c 669ed9a8]
+GATE G-MOUTH WL-leg-upper PASS socket mouth (v4 CAD profile, CAD and deposited-Y centred + deposited mouth outline) inside the deposited shoulder footprint (layers Z 17.12..17.88, area 12.45): min overlap 0.236 (>= 0.20) at x 169.00 y -29.64 [plate G1W b65caa3c6802; fore f139c 669ed9a8]
+GATE G-JOINT BR-leg-upper PASS clearance/side X- 0.104 X+ 0.104 Y- 0.104 Y+ 0.103 (0.10 +-0.03, deposited socket (26 layers)); tenon 2.050 x 2.800 [plate G1W b65caa3c6802; fore f139c 669ed9a8]
+GATE G-JOINT-YAW BR-leg-upper PASS deposited section yaw 0.00 deg max (<= 1.0) [plate G1W b65caa3c6802; fore f139c 669ed9a8]
+GATE G-JOINT-KEY BR-leg-upper PASS wrong hand 0.434, 180 turn 0.312 penetration (>= 0.30; v4 key chamfer 1.20) [plate G1W b65caa3c6802; fore f139c 669ed9a8]
+GATE G-INSERT BR-leg-upper PASS shoulder seats first: deposited shoulder top 10.287 vs land 10.320, rise 0.033 (incl. CAD seat gap 0.0004); tenon top 14.487, socket roof 14.835, tip gap 0.315 (>= 0.10) [plate G1W b65caa3c6802; fore f139c 669ed9a8]
+GATE G-MOUTH BR-leg-upper PASS socket mouth (v4 CAD profile, CAD and deposited-Y centred + deposited mouth outline) inside the deposited shoulder footprint (layers Z 9.57..10.32, area 11.96): min overlap 0.269 (>= 0.20) at x 186.00 y 11.66 [plate G1W b65caa3c6802; fore f139c 669ed9a8]
+GATE G-JOINT BL-leg-upper PASS clearance/side X- 0.103 X+ 0.104 Y- 0.104 Y+ 0.104 (0.10 +-0.03, deposited socket (26 layers)); tenon 2.050 x 2.800 [plate G1W b65caa3c6802; fore f139c 669ed9a8]
+GATE G-JOINT-YAW BL-leg-upper PASS deposited section yaw 0.00 deg max (<= 1.0) [plate G1W b65caa3c6802; fore f139c 669ed9a8]
+GATE G-JOINT-KEY BL-leg-upper PASS wrong hand 0.435, 180 turn 0.312 penetration (>= 0.30; v4 key chamfer 1.20) [plate G1W b65caa3c6802; fore f139c 669ed9a8]
+GATE G-INSERT BL-leg-upper PASS shoulder seats first: deposited shoulder top 10.287 vs land 10.320, rise 0.033 (incl. CAD seat gap 0.0004); tenon top 14.487, socket roof 14.835, tip gap 0.315 (>= 0.10) [plate G1W b65caa3c6802; fore f139c 669ed9a8]
+GATE G-MOUTH BL-leg-upper PASS socket mouth (v4 CAD profile, CAD and deposited-Y centred + deposited mouth outline) inside the deposited shoulder footprint (layers Z 9.57..10.32, area 11.92): min overlap 0.277 (>= 0.20) at x 186.00 y -11.66 [plate G1W b65caa3c6802; fore f139c 669ed9a8]
+GATE G-JOINT N-leg FAIL clearance/side X- 0.163 X+ 0.085 Y- -0.043 Y+ 0.104 (0.10 +-0.03, deposited socket (35 layers)); tenon 2.051 x 2.800 [plate G1W b65caa3c6802; fore f139c 669ed9a8]
+GATE G-JOINT-YAW N-leg PASS deposited section yaw 0.00 deg max (<= 1.0) [plate G1W b65caa3c6802; fore f139c 669ed9a8]
+GATE G-JOINT-KEY N-leg FAIL wrong hand 0.236, 180 turn 0.550 penetration (>= 0.30; v4 key chamfer 1.20) [plate G1W b65caa3c6802; fore f139c 669ed9a8]
+GATE G-INSERT N-leg FAIL shoulder seats first: deposited shoulder top 19.845 vs land 19.875, rise 0.030 (incl. CAD seat gap 0.0000); tenon top 24.165, socket roof 22.755, tip gap -1.440 (>= 0.10) [plate G1W b65caa3c6802; fore f139c 669ed9a8]
+GATE G-MOUTH N-leg FAIL socket mouth (v4 CAD profile, CAD and deposited-Y centred + deposited mouth outline) inside the deposited shoulder footprint (layers Z 19.12..19.88, area 11.44): min overlap -0.404 (>= 0.20) at x 26.31 y -1.50 [plate G1W b65caa3c6802; fore f139c 669ed9a8]
+CHECK N-LEAN N-leg vs the deposited N socket per layer (35 layers z 20.115..24.195): X- 0.149..0.171, X+ 0.077..0.095, Y- -0.337..0.104, Y+ 0.100..0.104 (0.10 +-0.03; median-based G-JOINT above); layers outside 0.07..0.13: 35 [plate G1W b65caa3c6802; fore f139c 669ed9a8]
+CONTROL G-JOINT tenon +0.10 NEGATIVE CONTROL OK clearance/side X- 0.005 X+ 0.003 Y- -0.059 Y+ 0.059 (0.10 +-0.03, deposited wing walls (25 open layers, Y 29.699..32.699; key-flat layers min X clearance -0.055); roof CAD); tenon 2.250 x 3.000 [plate G1W b65caa3c6802; fore f139c 669ed9a8]
+CONTROL G-JOINT-KEY v3 0.88 sockets (r6 tenons) NEGATIVE CONTROL OK WR wrong hand 0.289 / 180 0.218, WL wrong hand 0.290 / 180 0.218, BR wrong hand 0.290 / 180 0.219, BL wrong hand 0.290 / 180 0.218, N wrong hand 0.235 / 180 0.455 [plate G1W b65caa3c6802; fore f139c 669ed9a8]
+CONTROL G-MOUTH WR r4 collar r 1.60 (v4 mouth) NEGATIVE CONTROL OK min overlap -0.280 at x 169.00 y 29.64 (footprint area 11.91) [plate G1W b65caa3c6802; fore f139c 669ed9a8]
+INFO N lines above: the N void in f139c is sheared 8.5 deg (B14h) but the f136j reader frame is vertical (sockets.json N profile): above Z 22.035 the leaning X- wall reads as 'inside' the vertical profile (n_inside > 12, so only 18 walled layers) and the keyed corner falls in the Y- window. G-INSERT N's roof 22.755 (first layer with n_inside > 50) and G-JOINT N's Y- -0.043 are that frame artefact; see the lean-frame re-read in section 3.
+INFO N lines above, r9/e dispositions carried: G-JOINT-KEY N (vertical insertion of the 8.5 deg tenon) is superseded by B14h gate 4 (G-JOINT-KEY 8.5 along the insertion path, r9/e/g_r9e.py: wrong hand 0.402); G-MOUTH(box) N is retired by B14c (G-MOUTH-N v2 governs).
+
+## 2. G-INSERT-REG registered insertion (r9/e/g_insert_reg.py unchanged: it reads r9/e/prod; the 'r9/d/prod' label is hardcoded in the copied script) - source f139c/insert_reg_f139c.log
+GATE G-INSERT-REG N FAIL: straight registered insertion of the seated N-leg tenon (r9/d/prod, plate G1W) through the deposited f139c 669ed9a8 socket (18 walled layers Z 19.995..22.035, CHAMF_EXCL walls): min clearance -0.575 at Z 19.995 side xp (>= 0, no collision) [plate G1W b65caa3c6802; fore f139c 669ed9a8]
+INFO G-FIT-FULL N f139c 669ed9a8: seated per-layer clearance min/median/max -0.012/0.104/0.167; 18/18 layers with a side outside 0.10 +-0.03 (full-height fit diagnostic, not an insertion collision) [plate G1W b65caa3c6802; fore f139c 669ed9a8]
+CONTROL G-INSERT-REG N tenon thickened +0.10 per side: min clearance -0.675 -> NEGATIVE CONTROL OK (gate fails) [plate G1W b65caa3c6802; fore f139c 669ed9a8]
+GATE G-INSERT-REG BR PASS: straight registered insertion of the seated BR-leg-upper tenon (r9/d/prod, plate G1W) through the deposited f139c 669ed9a8 socket (26 walled layers Z 11.475..14.475, CHAMF_EXCL walls): min clearance 0.059 at Z 11.475 side yp (>= 0, no collision) [plate G1W b65caa3c6802; fore f139c 669ed9a8]
+INFO G-FIT-FULL BR f139c 669ed9a8: seated per-layer clearance min/median/max 0.059/0.104/0.104; 1/26 layers with a side outside 0.10 +-0.03 (full-height fit diagnostic, not an insertion collision) [plate G1W b65caa3c6802; fore f139c 669ed9a8]
+CONTROL G-INSERT-REG BR tenon thickened +0.10 per side: min clearance -0.041 -> NEGATIVE CONTROL OK (gate fails) [plate G1W b65caa3c6802; fore f139c 669ed9a8]
+GATE G-INSERT-REG BL PASS: straight registered insertion of the seated BL-leg-upper tenon (r9/d/prod, plate G1W) through the deposited f139c 669ed9a8 socket (26 walled layers Z 11.475..14.475, CHAMF_EXCL walls): min clearance 0.060 at Z 11.475 side yn (>= 0, no collision) [plate G1W b65caa3c6802; fore f139c 669ed9a8]
+INFO G-FIT-FULL BL f139c 669ed9a8: seated per-layer clearance min/median/max 0.060/0.104/0.104; 1/26 layers with a side outside 0.10 +-0.03 (full-height fit diagnostic, not an insertion collision) [plate G1W b65caa3c6802; fore f139c 669ed9a8]
+CONTROL G-INSERT-REG BL tenon thickened +0.10 per side: min clearance -0.040 -> NEGATIVE CONTROL OK (gate fails) [plate G1W b65caa3c6802; fore f139c 669ed9a8]
+INFO G-INSERT-REG N is a straight vertical stroke; the 8.5 deg tenon is installed along its shear path, which is G-INSTALL in the air set (f139c: 0 pairs, min gap 0.02790 at the land top). The -0.575 at Z 19.995 X+ is the sheared upper tenon swept vertically through the land layer.
+
+## 3. N lean-frame re-read (INFO; deviation from the f136j recipe, N only): f139c/sock_dep_lean.py = the sock_dep.py bead-edge reader with the CAD frame moved per layer by the f139c void's own lean (X- wall of air/a2/b15/f139c/socket-N-void.stl at mid-layer vs Z 19.935; dx 0.000..0.664) -> f139c/sock/deposited-fore-N-lean.json (37 walled layers Z 19.995..24.315); joint group re-run on it (f139c/sockL, joint_f139c_lean.log)
+INFO lean-frame: GATE G-JOINT N-leg FAIL clearance/side X- 0.163 X+ 0.085 Y- 0.104 Y+ 0.104 (0.10 +-0.03, deposited socket (35 layers)); tenon 2.051 x 2.800 [plate G1W b65caa3c6802; fore f139c 669ed9a8]
+INFO lean-frame: GATE G-JOINT-YAW N-leg PASS deposited section yaw 0.00 deg max (<= 1.0) [plate G1W b65caa3c6802; fore f139c 669ed9a8]
+INFO lean-frame: GATE G-JOINT-KEY N-leg FAIL wrong hand 0.236, 180 turn 0.550 penetration (>= 0.30; v4 key chamfer 1.20) [plate G1W b65caa3c6802; fore f139c 669ed9a8]
+INFO lean-frame: GATE G-INSERT N-leg PASS shoulder seats first: deposited shoulder top 19.845 vs land 19.875, rise 0.030 (incl. CAD seat gap 0.0000); tenon top 24.165, socket roof 24.315, tip gap 0.120 (>= 0.10) [plate G1W b65caa3c6802; fore f139c 669ed9a8]
+INFO lean-frame: GATE G-MOUTH N-leg FAIL socket mouth (v4 CAD profile, CAD and deposited-Y centred + deposited mouth outline) inside the deposited shoulder footprint (layers Z 19.12..19.88, area 11.44): min overlap -0.404 (>= 0.20) at x 26.31 y -1.50 [plate G1W b65caa3c6802; fore f139c 669ed9a8]
+INFO lean-frame: CHECK N-LEAN N-leg vs the deposited N socket per layer (35 layers z 20.115..24.195): X- 0.149..0.171, X+ 0.077..0.095, Y- 0.094..0.104, Y+ 0.101..0.104 (0.10 +-0.03; median-based G-JOINT above); layers outside 0.07..0.13: 35 [plate G1W b65caa3c6802; fore f139c 669ed9a8]
+
+## 4. N per-layer full-height fit on the f139c void (INFO): f139c/n_fit_f139c.py = the g_insert_reg.py G-FIT-FULL basis (seated r9/e CAD N-leg tenon section nearest each deposited layer vs the deposited walls), per layer; X- exempt to 0.16 (land datum), X+ expected ~0.086 (G-FIT-N CAD 0.0861)
+INFO N-FIT-FULL-SRC f139c 669ed9a8 (lean-frame read): 35 walled N layers Z 19.995..24.075 (filter n_inside <= 12, opening < CAD + 0.6, z <= roof 24.425), centre 27.490 -0.000, tenon r9/e prod N-leg__fixed__white.stl top 24.125
+INFO N-FIT-FULL-L f139c 669ed9a8 (lean-frame read) Z 19.995: X- 0.166 X+ 0.041 Y- 0.104 Y+ 0.104  (side outside band)
+INFO N-FIT-FULL-L f139c 669ed9a8 (lean-frame read) Z 20.115: X- 0.167 X+ 0.081 Y- 0.104 Y+ 0.104  (side outside band)
+INFO N-FIT-FULL-L f139c 669ed9a8 (lean-frame read) Z 20.235: X- 0.166 X+ 0.081 Y- 0.104 Y+ 0.104  (side outside band)
+INFO N-FIT-FULL-L f139c 669ed9a8 (lean-frame read) Z 20.355: X- 0.167 X+ 0.081 Y- 0.104 Y+ 0.104  (side outside band)
+INFO N-FIT-FULL-L f139c 669ed9a8 (lean-frame read) Z 20.475: X- 0.167 X+ 0.081 Y- 0.104 Y+ 0.104  (side outside band)
+INFO N-FIT-FULL-L f139c 669ed9a8 (lean-frame read) Z 20.595: X- 0.166 X+ 0.080 Y- 0.104 Y+ 0.104  (side outside band)
+INFO N-FIT-FULL-L f139c 669ed9a8 (lean-frame read) Z 20.715: X- 0.166 X+ 0.081 Y- 0.104 Y+ 0.104  (side outside band)
+INFO N-FIT-FULL-L f139c 669ed9a8 (lean-frame read) Z 20.835: X- 0.166 X+ 0.081 Y- 0.104 Y+ 0.104  (side outside band)
+INFO N-FIT-FULL-L f139c 669ed9a8 (lean-frame read) Z 20.955: X- 0.166 X+ 0.081 Y- 0.104 Y+ 0.102  (side outside band)
+INFO N-FIT-FULL-L f139c 669ed9a8 (lean-frame read) Z 21.075: X- 0.166 X+ 0.081 Y- 0.104 Y+ 0.104  (side outside band)
+INFO N-FIT-FULL-L f139c 669ed9a8 (lean-frame read) Z 21.195: X- 0.167 X+ 0.081 Y- 0.104 Y+ 0.104  (side outside band)
+INFO N-FIT-FULL-L f139c 669ed9a8 (lean-frame read) Z 21.315: X- 0.167 X+ 0.081 Y- 0.094 Y+ 0.104  (side outside band)
+INFO N-FIT-FULL-L f139c 669ed9a8 (lean-frame read) Z 21.435: X- 0.167 X+ 0.081 Y- 0.104 Y+ 0.104  (side outside band)
+INFO N-FIT-FULL-L f139c 669ed9a8 (lean-frame read) Z 21.555: X- 0.167 X+ 0.081 Y- 0.104 Y+ 0.104  (side outside band)
+INFO N-FIT-FULL-L f139c 669ed9a8 (lean-frame read) Z 21.675: X- 0.166 X+ 0.081 Y- 0.104 Y+ 0.104  (side outside band)
+INFO N-FIT-FULL-L f139c 669ed9a8 (lean-frame read) Z 21.795: X- 0.167 X+ 0.081 Y- 0.104 Y+ 0.101  (side outside band)
+INFO N-FIT-FULL-L f139c 669ed9a8 (lean-frame read) Z 21.915: X- 0.166 X+ 0.081 Y- 0.104 Y+ 0.104  (side outside band)
+INFO N-FIT-FULL-L f139c 669ed9a8 (lean-frame read) Z 22.035: X- 0.167 X+ 0.081 Y- 0.104 Y+ 0.104  (side outside band)
+INFO N-FIT-FULL-L f139c 669ed9a8 (lean-frame read) Z 22.155: X- 0.167 X+ 0.081 Y- 0.104 Y+ 0.104  (side outside band)
+INFO N-FIT-FULL-L f139c 669ed9a8 (lean-frame read) Z 22.275: X- 0.166 X+ 0.081 Y- 0.104 Y+ 0.103  (side outside band)
+INFO N-FIT-FULL-L f139c 669ed9a8 (lean-frame read) Z 22.395: X- 0.167 X+ 0.081 Y- 0.104 Y+ 0.104  (side outside band)
+INFO N-FIT-FULL-L f139c 669ed9a8 (lean-frame read) Z 22.515: X- 0.166 X+ 0.081 Y- 0.104 Y+ 0.104  (side outside band)
+INFO N-FIT-FULL-L f139c 669ed9a8 (lean-frame read) Z 22.635: X- 0.166 X+ 0.077 Y- 0.104 Y+ 0.104  (side outside band)
+INFO N-FIT-FULL-L f139c 669ed9a8 (lean-frame read) Z 22.755: X- 0.166 X+ 0.081 Y- 0.104 Y+ 0.104  (side outside band)
+INFO N-FIT-FULL-L f139c 669ed9a8 (lean-frame read) Z 22.875: X- 0.167 X+ 0.081 Y- 0.104 Y+ 0.104  (side outside band)
+INFO N-FIT-FULL-L f139c 669ed9a8 (lean-frame read) Z 22.995: X- 0.167 X+ 0.081 Y- 0.104 Y+ 0.104  (side outside band)
+INFO N-FIT-FULL-L f139c 669ed9a8 (lean-frame read) Z 23.115: X- 0.167 X+ 0.081 Y- 0.104 Y+ 0.104  (side outside band)
+INFO N-FIT-FULL-L f139c 669ed9a8 (lean-frame read) Z 23.235: X- 0.167 X+ 0.081 Y- 0.104 Y+ 0.104  (side outside band)
+INFO N-FIT-FULL-L f139c 669ed9a8 (lean-frame read) Z 23.355: X- 0.166 X+ 0.081 Y- 0.104 Y+ 0.104  (side outside band)
+INFO N-FIT-FULL-L f139c 669ed9a8 (lean-frame read) Z 23.475: X- 0.167 X+ 0.081 Y- 0.104 Y+ 0.104  (side outside band)
+INFO N-FIT-FULL-L f139c 669ed9a8 (lean-frame read) Z 23.595: X- 0.167 X+ 0.081 Y- 0.104 Y+ 0.104  (side outside band)
+INFO N-FIT-FULL-L f139c 669ed9a8 (lean-frame read) Z 23.715: X- 0.167 X+ 0.081 Y- 0.104 Y+ 0.104  (side outside band)
+INFO N-FIT-FULL-L f139c 669ed9a8 (lean-frame read) Z 23.835: X- 0.162 X+ 0.081 Y- 0.104 Y+ 0.104  (side outside band)
+INFO N-FIT-FULL-L f139c 669ed9a8 (lean-frame read) Z 23.955: X- 0.166 X+ 0.081 Y- 0.094 Y+ 0.104  (side outside band)
+INFO N-FIT-FULL-L f139c 669ed9a8 (lean-frame read) Z 24.075: X- 0.167 X+ 0.081 Y- 0.104 Y+ 0.104  (side outside band)
+INFO N-FIT-FULL f139c 669ed9a8 (lean-frame read) per side min/median/max: X- 0.162/0.167/0.167 X+ 0.041/0.081/0.081 Y- 0.094/0.104/0.104 Y+ 0.101/0.104/0.104
+INFO N-FIT-FULL f139c 669ed9a8 (lean-frame read) counts within band: X- 0/35 (0.07..0.16, exempt to 0.16 as land datum; 0/35 within 0.07..0.13), X+ 34/35 (0.10 +-0.03; expected ~0.086, median 0.081, max |X+ - 0.086| 0.045), Y- 35/35, Y+ 35/35; layers with every side in band 0/35
+CONTROL N-FIT-FULL f139c 669ed9a8 (lean-frame read) tenon thickened +0.10 per side: layers with every side in band 0/35 -> NEGATIVE CONTROL OK (reading responds)
+INFO N-FIT-FULL-SRC f139c 669ed9a8 (vertical-frame read): 18 walled N layers Z 19.995..22.035 (filter n_inside <= 12, opening < CAD + 0.6, z <= roof 24.425), centre 27.490 -0.000, tenon r9/e prod N-leg__fixed__white.stl top 24.125
+INFO N-FIT-FULL f139c 669ed9a8 (vertical-frame read) per side min/median/max: X- 0.166/0.167/0.167 X+ 0.041/0.081/0.081 Y- -0.012/0.097/0.104 Y+ 0.100/0.104/0.104
+INFO N-FIT-FULL f139c 669ed9a8 (vertical-frame read) counts within band: X- 0/18 (0.07..0.16, exempt to 0.16 as land datum; 0/18 within 0.07..0.13), X+ 17/18 (0.10 +-0.03; expected ~0.086, median 0.081, max |X+ - 0.086| 0.045), Y- 13/18, Y+ 18/18; layers with every side in band 0/18
+CONTROL N-FIT-FULL f139c 669ed9a8 (vertical-frame read) tenon thickened +0.10 per side: layers with every side in band 0/18 -> NEGATIVE CONTROL OK (reading responds)
+
+INFO SUMMARY f139c 669ed9a8: BR/BL - G-JOINT, G-JOINT-YAW, G-JOINT-KEY, G-INSERT (shoulder first + tip to roof), G-MOUTH and G-INSERT-REG all PASS with the f136j values to 0.001; every control fails as required. N (completeness, f136j recipe): G-JOINT FAIL X- 0.163 (> 0.13, and > the 0.16 exemption) with Y- -0.043 (vertical-frame artefact; 0.104 lean-frame); G-JOINT-KEY FAIL wrong hand 0.236 (superseded by B14h gate 4); G-INSERT FAIL tip -1.440 (vertical-frame roof 22.755; lean-frame roof 24.315, tip 0.120 PASS); G-MOUTH(box) FAIL -0.404 at x 26.31 y -1.50 (retired by B14c); G-INSERT-REG FAIL -0.575 at Z 19.995 X+ (straight stroke of the 8.5 deg tenon). N full-height fit, lean frame, 35 layers Z 19.995..24.075: X- 0.162..0.167 (0/35 within the 0.16 exemption, over by <= 0.007), X+ 0.077..0.081 on 34/35 (0.041 on the land-top layer Z 19.995), Y- 0.094..0.104 and Y+ 0.101..0.104 (35/35); X+/Y-/Y+ all in band on 34/35 layers, all four sides on 0/35.

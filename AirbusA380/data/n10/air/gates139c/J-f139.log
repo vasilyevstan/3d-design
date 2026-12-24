@@ -1,0 +1,7 @@
+registration: fore items ['1 0 0 0 1 0 0 0 1 128 128 0'] ; aft items ['1 0 0 0 1 0 0 0 1 128 128 0']
+W-EDGE cut X 263.584: charcoal deposit edge to cut fore 0.712 aft 0.711 min 0.711 (>= 0.60) -> PASS
+/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n10/air/work/a0_gates.py:83: DeprecationWarning: DEPRECATED: replace `path.to_planar`->`path.to_2D), removal 1/1/2026
+  m = trimesh.load(stl); sec = m.section([1, 0, 0], [x, 0, 0]); pl, _ = sec.to_planar(to_2D=np.array([[0, 1, 0, 0], [0, 0, 1, 0], [1, 0, 0, -x], [0, 0, 0, 1.]]))
+J-SEAM f139c: gap 0.060 (<= 0.10), skin step 0.054 (<= 0.08) at [-1.0, 23.175, -0.015, 0.012, 0.812], axis 0.0017 deg (<= 0.10), deposited key clearance -0.040..0.163 /side (0.10-0.22, n 266, worst [1.0, 28.575, -0.04]), floor 0.015 (0.10-0.22), receiver support 0 (= 0) -> FAIL
+J-STOCK f139c: receiver 6.050 at key [-9.15, 25.1] / skin [-14.02, 21.5], male root 4.603 (>= 3.0) -> PASS
+MEMGUARD done rc 0 peak RSS 3.37 GB

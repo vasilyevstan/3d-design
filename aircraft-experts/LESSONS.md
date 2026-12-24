@@ -307,6 +307,32 @@ model, the candidate and the evidence.
   seated-gap metric (host entry minus male exit), and check only stock the candidate adds.
 - **The owner's caps bind, not a ruler's estimate.** A P1 sub-cap of +5.50 g / +14 changes blocked the correct shape by 0.15 g and
   2 changes. Bind the owner's kit caps (36 h, 450 g, 4 slots) plus a frozen count that stops further growth.
+- **Gate an assembly path with one continuous trajectory of the complete part.** On N10 kit-b15F, two green readers each checked half
+  the nose leg on a different path: the tenon only, vertically, and the leg body only, on the 8.5° stroke. The challenger moved the
+  whole deposited leg along the ruled stroke and found it hitting the socket land (1.30 mm²). G-INSTALL now moves every deposited
+  slab of the packed part along one straight path against all packed host stock, at a step of 0.02 or less. It needs 0 overlaps and
+  a minimum gap of 0.02, with endpoint and witness controls.
+- **A ruled stroke must be parallel to every mating feature it passes.** B13 ruled an 8.5° fitting stroke, but the tenon and its
+  bore were built vertical (bore lean 1.8°). Then the bay key tongue below the land was hit by the leg's flange band, which the bay
+  sweep had never covered. Each fix exposed the next mismatch (B14h, B14i, B14j). Check the tenon, the bore and every key or tongue
+  along the swept path in one pass.
+- **Report slab-overlap depth separately from lateral penetration.** The first B14h option (a 0.067 mm tip chamfer) was sized from
+  0.017 mm of vertical layer overlap. The real lateral cut was 0.485 mm, so that chamfer would have done nothing.
+- **Measure a threshold in the width model it was derived in.** The 0.046 mm X+ bore clearance passed in CAD but deposited to
+  0.017 mm on the fitting path. The fit band (0.07–0.13) had been derived on deposited beads.
+- **Check each negative control's direction against the geometry before ruling it.** B14f's "out" bond control and the stand's
+  S-PRINT 55° shear both pointed the wrong way and could not fail.
+- **Masks must never hide exterior-facing edges.** The W-SKIN bay mask, inherited from earlier sockets, hid an exposed starboard
+  skin patch. A planted 0.17 mm thinning there read 0.0000 and passed. The reader now unmasks any edge on the layer's outer
+  boundary that faces outward and not into a designed cavity, and a thinning control inside the mask must fail.
+- **A gate's production run must be able to fail.** The land-seat (d) release run omitted `--cad-fill`, so its region was empty
+  and it reported step 0.000. Gates now fail closed on an empty scope, and the production run is never labelled as a control.
+- **Pack-metadata gates must read the packed records.** `kit_chain` hashed the source recipe but never opened the packed
+  `model_settings.config`. A mutated packed filament map (1111 → 4444) still passed. The control has to mutate a *packed* record
+  with the source and G-code frozen.
+- **Re-read every gate whose host bytes changed before claiming "measured on the shipped G-code".** f139c changed only the nose
+  part of the fore body, but the main-leg socket fits had been read on the previous slice. Bambu is not byte-deterministic, so
+  carry-over needs either a byte-identity check of the gate's region or a re-read.
 
 ## Rendering
 - Blender Workbench shadows paint streaks that look like surface defects. Render with `show_shadows=False` and prove the cause with a probe
@@ -521,3 +547,13 @@ model, the candidate and the evidence.
 - **Fix a reported defect in the deliverable, do not only explain it.** Twice the conductor measured the 747 C31 blend, explained
   that it was saved in the table pose and offered a fix; the owner had to ask a third time ("what did I tell you last time?"). When
   the owner reports something visibly wrong in a shipped file, fix the file, check the saved result and publish in the same turn.
+- **Never substitute an owner MUST, and look at the owner's preferred version before ruling a pose.** N5–N9 replaced the moving
+  bogies with glued swap sets and a 5° stand. The first N10 rulings then hung the bogies front-low on a short wedge. The owner had
+  to point back five times to his first stand (626d075: tall, rear wheels lowest). Before ruling a pose, put the owner's named
+  reference beside the candidate at the same camera.
+- **The repo blend stays old until publish.** Mid-round, the owner opened the repo's `.blend` and saw N9. Tell the owner where the
+  candidate renders are, and don't let the repo file be mistaken for the candidate.
+- **Never delete a Bambu temp parent folder.** A builder's cleanup removed `$TMPDIR/bamboo_model/<day>`, which held the working
+  folder of the owner's live Bambu Studio. Delete only the exact leaf folder of a dead PID, checked with `lsof`, and never a parent.
+- **Helper polls block the builder's main loop.** A gear builder waiting on `g1poll.sh` for log lines did not read messages for
+  about an hour. Ask builders to log milestones and stop rather than poll, and send follow-ups to the agent that is free.

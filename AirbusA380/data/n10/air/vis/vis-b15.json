@@ -1,0 +1,86 @@
+{
+ "View 1 stand side (626d075 camera)": {
+  "scene": "Stand",
+  "camera": "View 1 stand side (626d075 camera)",
+  "res": [
+   1600,
+   1000
+  ],
+  "changed_px": 0,
+  "area_mm2": 0.0,
+  "rays_missed": 0,
+  "ctl_px": 77,
+  "ctl_area_mm2": 6.208689244296829,
+  "ctl_bump_at": [
+   -104.06999206542969,
+   -17.585556030273438,
+   103.49158477783203
+  ],
+  "ctl_normal": [
+   -0.03179739788174629,
+   -0.9991909861564636,
+   0.02462354116141796
+  ],
+  "png": [
+   "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n10/air/a3/vis/b15F-Stand-1.png",
+   "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n10/air/a3/vis/b15G-Stand-1.png",
+   "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n10/air/a3/vis/ctlbump-Stand-1.png"
+  ]
+ },
+ "View 3 stand 3-4 low front-left": {
+  "scene": "Stand",
+  "camera": "View 3 stand 3-4 low front-left",
+  "res": [
+   1600,
+   1000
+  ],
+  "changed_px": 0,
+  "area_mm2": 0.0,
+  "rays_missed": 0,
+  "ctl_px": 212,
+  "ctl_area_mm2": 10.346219409585581,
+  "ctl_bump_at": [
+   -119.67139434814453,
+   -16.47980499267578,
+   106.6707763671875
+  ],
+  "ctl_normal": [
+   -0.7319097518920898,
+   -0.6697624325752258,
+   0.12540481984615326
+  ],
+  "png": [
+   "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n10/air/a3/vis/b15F-Stand-3.png",
+   "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n10/air/a3/vis/b15G-Stand-3.png",
+   "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n10/air/a3/vis/ctlbump-Stand-3.png"
+  ]
+ },
+ "View 4 table side pitch 0": {
+  "scene": "Table",
+  "camera": "View 4 table side pitch 0",
+  "res": [
+   1600,
+   1000
+  ],
+  "changed_px": 1,
+  "area_mm2": 0.062461391691177044,
+  "rays_missed": 0,
+  "ctl_px": 94,
+  "ctl_area_mm2": 5.871370818970642,
+  "ctl_bump_at": [
+   59.55531692504883,
+   -17.585556030273438,
+   32.30662155151367
+  ],
+  "ctl_normal": [
+   -0.037054311484098434,
+   -0.9991909861564636,
+   0.01563238352537155
+  ],
+  "png": [
+   "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n10/air/a3/vis/b15F-Table-4.png",
+   "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n10/air/a3/vis/b15G-Table-4.png",
+   "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n10/air/a3/vis/ctlbump-Table-4.png"
+  ]
+ }
+}

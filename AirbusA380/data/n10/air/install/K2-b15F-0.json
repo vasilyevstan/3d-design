@@ -1,0 +1,89 @@
+{
+ "tag": "K2-b15F-0",
+ "male": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n10/air/a3/kit-b15F.gcode.3mf",
+ "male_plate": "5",
+ "male_sha": "280bbf7bafce0cdacc57788988e4c2276b92c371499631c9919b5523688ee194",
+ "host": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n10/air/a3/kit-b15F.gcode.3mf",
+ "host_plate": "1",
+ "host_sha": "fbc653d2876753edc8bf3af5f8a64ed4b65eb6c76b03e4a6fd5d5d75c76386ea",
+ "deg": 0.0,
+ "shear": null,
+ "stroke": 15.989792480468749,
+ "witness": {
+  "t": 4.32,
+  "stated": [
+   28.01195,
+   0.00625,
+   13.63521,
+   0.13154
+  ],
+  "hit": [
+   0.13154166214888505,
+   18.045,
+   13.63521
+  ],
+  "pairs": 24,
+  "worst": {
+   "area": 0.2002387479839462,
+   "at": [
+    28.79809,
+    -1.2125,
+    12.885
+   ],
+   "male_top": 17.205,
+   "host_top": 12.91521,
+   "dz": 0.08979
+  }
+ },
+ "ok": false,
+ "pairs": 8220,
+ "bad_steps": 456,
+ "worst": {
+  "area": 1.5502249584120764,
+  "at": [
+   28.22752,
+   -0.09559,
+   13.27521
+  ],
+  "male_top": 19.485,
+  "host_top": 13.27521,
+  "dz": 0.01021,
+  "t": 6.1
+ },
+ "min_gap": {
+  "gap": 0.00014750410770678838,
+  "male_xy": [
+   28.85106,
+   -1.00256
+  ],
+  "host_xy": [
+   28.8512,
+   -1.00256
+  ],
+  "z": 13.75521,
+  "male_top": 16.125,
+  "host_top": 13.75521,
+  "t": 2.26
+ },
+ "ends": {
+  "0.0": {
+   "pairs": 0,
+   "area": 0.0,
+   "gap": 0.02154,
+   "gap_at": [
+    26.46363,
+    -0.172
+   ],
+   "z": 24.165
+  },
+  "15.989792480468749": {
+   "pairs": 0,
+   "area": 0.0,
+   "gap": 9.0,
+   "gap_at": null,
+   "z": null
+  }
+ },
+ "poses": 801,
+ "seconds": 71
+}

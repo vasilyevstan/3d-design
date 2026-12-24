@@ -1,0 +1,895 @@
+{
+ "round": "prod",
+ "units": "grams, mm; 1:200 body frame (X aft, Y starboard, Z up, datum attitude), as in assembly-ready.ok",
+ "method": "deposited G-code extrusion per tool (E x filament area) x 1.26 g/cm3; CG = extrusion-volume-weighted path midpoints (z = layer mid); print -> body via the parts.json pose maps. Excludes prime tower, flush, wipe, support, brim and skirt paths (slice reader role filter).",
+ "parts": {
+  "N-leg": {
+   "plate": "G1W",
+   "kind": "nose_leg",
+   "grams": {
+    "white": 0.1109,
+    "alloy": 0.0155,
+    "total": 0.1264
+   },
+   "volume_mm3": 100.34,
+   "cg_print": [
+    38.8002,
+    7.633,
+    12.1426
+   ],
+   "cg_body": {
+    "fixed": [
+     26.5629,
+     0.033,
+     14.8676
+    ]
+   },
+   "moving": false
+  },
+  "BL-leg-upper": {
+   "plate": "G1W",
+   "kind": "leg_upper",
+   "grams": {
+    "white": 0.0446,
+    "total": 0.0446
+   },
+   "volume_mm3": 35.371,
+   "cg_print": [
+    58.4833,
+    6.2145,
+    3.0758
+   ],
+   "cg_body": {
+    "fixed": [
+     185.051,
+     -13.2455,
+     11.0028
+    ]
+   },
+   "moving": false
+  },
+  "BR-leg-upper": {
+   "plate": "G1W",
+   "kind": "leg_upper",
+   "grams": {
+    "white": 0.0445,
+    "total": 0.0445
+   },
+   "volume_mm3": 35.32,
+   "cg_print": [
+    47.8047,
+    6.39,
+    3.0745
+   ],
+   "cg_body": {
+    "fixed": [
+     185.0537,
+     13.2463,
+     11.0015
+    ]
+   },
+   "moving": false
+  },
+  "WL-leg-upper": {
+   "plate": "G1W",
+   "kind": "leg_upper",
+   "grams": {
+    "white": 0.136,
+    "total": 0.136
+   },
+   "volume_mm3": 107.9,
+   "cg_print": [
+    23.1587,
+    6.0342,
+    6.5089
+   ],
+   "cg_body": {
+    "fixed": [
+     167.8956,
+     -31.4648,
+     14.1829
+    ]
+   },
+   "moving": false
+  },
+  "WR-leg-upper": {
+   "plate": "G1W",
+   "kind": "leg_upper",
+   "grams": {
+    "white": 0.136,
+    "total": 0.136
+   },
+   "volume_mm3": 107.914,
+   "cg_print": [
+    9.9793,
+    11.5197,
+    6.502
+   ],
+   "cg_body": {
+    "fixed": [
+     167.8977,
+     31.4652,
+     14.176
+    ]
+   },
+   "moving": false
+  },
+  "BL-bogie-A": {
+   "plate": "G1A",
+   "kind": "bogie_half",
+   "grams": {
+    "charcoal": 0.2926,
+    "alloy": 0.1784,
+    "total": 0.4709
+   },
+   "volume_mm3": 373.75,
+   "cg_print": [
+    222.7556,
+    8.0401,
+    2.2234
+   ],
+   "cg_body": {
+    "table": [
+     184.1578,
+     -16.6866,
+     3.4599
+    ],
+    "hang": [
+     184.1659,
+     -16.6866,
+     3.3067
+    ]
+   },
+   "moving": true
+  },
+  "BR-bogie-B": {
+   "plate": "G1A",
+   "kind": "bogie_half",
+   "grams": {
+    "charcoal": 0.2926,
+    "alloy": 0.1549,
+    "total": 0.4475
+   },
+   "volume_mm3": 355.155,
+   "cg_print": [
+    193.6682,
+    8.0386,
+    2.0787
+   ],
+   "cg_body": {
+    "table": [
+     184.0703,
+     10.6887,
+     3.4614
+    ],
+    "hang": [
+     184.0786,
+     10.6887,
+     3.3021
+    ]
+   },
+   "moving": true
+  },
+  "BR-bogie-A": {
+   "plate": "G1A",
+   "kind": "bogie_half",
+   "grams": {
+    "charcoal": 0.2926,
+    "alloy": 0.1781,
+    "total": 0.4707
+   },
+   "volume_mm3": 373.575,
+   "cg_print": [
+    164.7566,
+    7.937,
+    2.2229
+   ],
+   "cg_body": {
+    "table": [
+     184.1588,
+     16.6871,
+     3.437
+    ],
+    "hang": [
+     184.1686,
+     16.6871,
+     3.284
+    ]
+   },
+   "moving": true
+  },
+  "WL-bogie-B": {
+   "plate": "G1A",
+   "kind": "bogie_half",
+   "grams": {
+    "charcoal": 0.1932,
+    "alloy": 0.0797,
+    "total": 0.273
+   },
+   "volume_mm3": 216.643,
+   "cg_print": [
+    140.1888,
+    7.96,
+    1.8825
+   ],
+   "cg_body": {
+    "table": [
+     167.961,
+     -28.8225,
+     3.46
+    ],
+    "hang": [
+     167.9687,
+     -28.8225,
+     3.3196
+    ]
+   },
+   "moving": true
+  },
+  "WL-bogie-A": {
+   "plate": "G1A",
+   "kind": "bogie_half",
+   "grams": {
+    "charcoal": 0.1932,
+    "alloy": 0.1042,
+    "total": 0.2974
+   },
+   "volume_mm3": 236.019,
+   "cg_print": [
+    119.7946,
+    8.0755,
+    2.0999
+   ],
+   "cg_body": {
+    "table": [
+     168.0668,
+     -34.2401,
+     3.4245
+    ],
+    "hang": [
+     168.0767,
+     -34.2401,
+     3.2916
+    ]
+   },
+   "moving": true
+  },
+  "WR-bogie-B": {
+   "plate": "G1A",
+   "kind": "bogie_half",
+   "grams": {
+    "charcoal": 0.1932,
+    "alloy": 0.0797,
+    "total": 0.2729
+   },
+   "volume_mm3": 216.596,
+   "cg_print": [
+    99.1895,
+    8.0766,
+    1.883
+   ],
+   "cg_body": {
+    "table": [
+     167.9617,
+     28.823,
+     3.4234
+    ],
+    "hang": [
+     167.9719,
+     28.823,
+     3.2831
+    ]
+   },
+   "moving": true
+  },
+  "WR-bogie-A": {
+   "plate": "G1A",
+   "kind": "bogie_half",
+   "grams": {
+    "charcoal": 0.1932,
+    "alloy": 0.1043,
+    "total": 0.2974
+   },
+   "volume_mm3": 236.055,
+   "cg_print": [
+    78.7966,
+    7.9585,
+    2.0995
+   ],
+   "cg_body": {
+    "table": [
+     168.0688,
+     34.2405,
+     3.4585
+    ],
+    "hang": [
+     168.0763,
+     34.2405,
+     3.3256
+    ]
+   },
+   "moving": true
+  },
+  "N-wheel-L": {
+   "plate": "G1A",
+   "kind": "nose_wheel",
+   "grams": {
+    "charcoal": 0.0761,
+    "alloy": 0.0032,
+    "total": 0.0793
+   },
+   "volume_mm3": 62.951,
+   "cg_print": [
+    48.02,
+    22.509,
+    1.1252
+   ],
+   "cg_body": {
+    "fixed": [
+     24.695,
+     -2.6373,
+     3.168
+    ]
+   },
+   "moving": false
+  },
+  "N-wheel-R": {
+   "plate": "G1A",
+   "kind": "nose_wheel",
+   "grams": {
+    "charcoal": 0.0761,
+    "alloy": 0.0032,
+    "total": 0.0793
+   },
+   "volume_mm3": 62.934,
+   "cg_print": [
+    36.6762,
+    22.5055,
+    1.1251
+   ],
+   "cg_body": {
+    "fixed": [
+     24.7012,
+     2.6374,
+     3.1785
+    ]
+   },
+   "moving": false
+  },
+  "BL-bogie-B": {
+   "plate": "G1A",
+   "kind": "bogie_half",
+   "grams": {
+    "charcoal": 0.2926,
+    "alloy": 0.1547,
+    "total": 0.4473
+   },
+   "volume_mm3": 355.008,
+   "cg_print": [
+    16.3158,
+    22.7661,
+    2.0778
+   ],
+   "cg_body": {
+    "table": [
+     184.0708,
+     -10.6878,
+     3.4391
+    ],
+    "hang": [
+     184.0806,
+     -10.6878,
+     3.2799
+    ]
+   },
+   "moving": true
+  },
+  "WL-leg-lower": {
+   "plate": "G1A",
+   "kind": "leg_lower",
+   "grams": {
+    "alloy": 0.0382,
+    "total": 0.0382
+   },
+   "volume_mm3": 30.3,
+   "cg_print": [
+    60.9194,
+    10.7603,
+    0.8021
+   ],
+   "cg_body": {
+    "fixed": [
+     169.9584,
+     -31.5421,
+     4.6137
+    ]
+   },
+   "moving": false
+  },
+  "WR-leg-lower": {
+   "plate": "G1A",
+   "kind": "leg_lower",
+   "grams": {
+    "alloy": 0.0381,
+    "total": 0.0381
+   },
+   "volume_mm3": 30.257,
+   "cg_print": [
+    45.2483,
+    10.7579,
+    0.8016
+   ],
+   "cg_body": {
+    "fixed": [
+     169.957,
+     31.5416,
+     4.6161
+    ]
+   },
+   "moving": false
+  },
+  "BL-leg-lower": {
+   "plate": "G1A",
+   "kind": "leg_lower",
+   "grams": {
+    "alloy": 0.0432,
+    "total": 0.0432
+   },
+   "volume_mm3": 34.295,
+   "cg_print": [
+    30.2213,
+    11.0069,
+    0.9389
+   ],
+   "cg_body": {
+    "fixed": [
+     186.5003,
+     -13.6489,
+     4.6201
+    ]
+   },
+   "moving": false
+  },
+  "BR-leg-lower": {
+   "plate": "G1A",
+   "kind": "leg_lower",
+   "grams": {
+    "alloy": 0.0431,
+    "total": 0.0431
+   },
+   "volume_mm3": 34.231,
+   "cg_print": [
+    9.5919,
+    11.0102,
+    0.9414
+   ],
+   "cg_body": {
+    "fixed": [
+     186.4972,
+     13.6514,
+     4.6168
+    ]
+   },
+   "moving": false
+  }
+ },
+ "bogies_moving": {
+  "WR": {
+   "parts": [
+    "WR-bogie-A",
+    "WR-bogie-B"
+   ],
+   "grams": 0.5703,
+   "grams_by_colour": {
+    "alloy": 0.184,
+    "charcoal": 0.3864
+   },
+   "pin_body_xz": [
+    169.975,
+    3.5
+   ],
+   "hang_ruled_deg_body": 4.0,
+   "hang_measured_deg_body": 4.0,
+   "map_rotation_deg": -4.0,
+   "cg_body": {
+    "table": [
+     168.0176,
+     31.6481,
+     3.4417
+    ],
+    "hang_ruled": [
+     168.0263,
+     31.6481,
+     3.3053
+    ],
+    "hang_measured": [
+     168.0264,
+     31.6481,
+     3.3053
+    ]
+   },
+   "cg_rel_pin_table_body_xz": [
+    -1.9574,
+    -0.0583
+   ],
+   "g_r_gate_b_h_pin": {
+    "b": 1.957,
+    "h": 0.058
+   }
+  },
+  "WL": {
+   "parts": [
+    "WL-bogie-A",
+    "WL-bogie-B"
+   ],
+   "grams": 0.5704,
+   "grams_by_colour": {
+    "alloy": 0.1839,
+    "charcoal": 0.3864
+   },
+   "pin_body_xz": [
+    169.975,
+    3.5
+   ],
+   "hang_ruled_deg_body": 4.0,
+   "hang_measured_deg_body": 4.02,
+   "map_rotation_deg": -4.0,
+   "cg_body": {
+    "table": [
+     168.0162,
+     -31.6472,
+     3.4415
+    ],
+    "hang_ruled": [
+     168.025,
+     -31.6472,
+     3.305
+    ],
+    "hang_measured": [
+     168.0251,
+     -31.6472,
+     3.3043
+    ]
+   },
+   "cg_rel_pin_table_body_xz": [
+    -1.9588,
+    -0.0585
+   ],
+   "g_r_gate_b_h_pin": {
+    "b": 1.959,
+    "h": 0.059
+   }
+  },
+  "BR": {
+   "parts": [
+    "BR-bogie-A",
+    "BR-bogie-B"
+   ],
+   "grams": 0.9182,
+   "grams_by_colour": {
+    "alloy": 0.333,
+    "charcoal": 0.5852
+   },
+   "pin_body_xz": [
+    186.355,
+    3.5
+   ],
+   "hang_ruled_deg_body": 4.0,
+   "hang_measured_deg_body": 3.99,
+   "map_rotation_deg": -4.0,
+   "cg_body": {
+    "table": [
+     184.1157,
+     13.7637,
+     3.4489
+    ],
+    "hang_ruled": [
+     184.1247,
+     13.7637,
+     3.2928
+    ],
+    "hang_measured": [
+     184.1247,
+     13.7637,
+     3.2932
+    ]
+   },
+   "cg_rel_pin_table_body_xz": [
+    -2.2393,
+    -0.0511
+   ],
+   "g_r_gate_b_h_pin": {
+    "b": 2.239,
+    "h": 0.051
+   }
+  },
+  "BL": {
+   "parts": [
+    "BL-bogie-A",
+    "BL-bogie-B"
+   ],
+   "grams": 0.9182,
+   "grams_by_colour": {
+    "alloy": 0.3331,
+    "charcoal": 0.5852
+   },
+   "pin_body_xz": [
+    186.355,
+    3.5
+   ],
+   "hang_ruled_deg_body": 4.0,
+   "hang_measured_deg_body": 4.0,
+   "map_rotation_deg": -4.0,
+   "cg_body": {
+    "table": [
+     184.1154,
+     -13.7643,
+     3.4498
+    ],
+    "hang_ruled": [
+     184.1243,
+     -13.7643,
+     3.2936
+    ],
+    "hang_measured": [
+     184.1244,
+     -13.7643,
+     3.2937
+    ]
+   },
+   "cg_rel_pin_table_body_xz": [
+    -2.2396,
+    -0.0502
+   ],
+   "g_r_gate_b_h_pin": {
+    "b": 2.24,
+    "h": 0.05
+   }
+  }
+ },
+ "totals": {
+  "model_parts_g": 3.7858,
+  "fixed_g": 0.8087,
+  "moving_bogies_g": 2.9771,
+  "cg_fixed_body": [
+   121.7922,
+   -0.0018,
+   9.8557
+  ]
+ },
+ "controls_plate_C1": {
+  "CTL-joint-W": {
+   "plate": "C1",
+   "kind": "ctl_joint",
+   "grams": {
+    "white": 0.043,
+    "total": 0.043
+   },
+   "volume_mm3": 34.125,
+   "cg_print": [
+    162.6376,
+    6.5116,
+    2.395
+   ],
+   "cg_body": {
+    "fixed": [
+     167.9579,
+     31.3516,
+     18.67
+    ]
+   },
+   "moving": false
+  },
+  "CTL-tyre-N": {
+   "plate": "C1",
+   "kind": "ctl_tyre",
+   "grams": {
+    "white": 0.0794,
+    "total": 0.0794
+   },
+   "volume_mm3": 62.982,
+   "cg_print": [
+    152.4828,
+    7.5636,
+    1.1212
+   ],
+   "cg_body": {
+    "fixed": [
+     24.7032,
+     2.6413,
+     3.1886
+    ]
+   },
+   "moving": false
+  },
+  "CTL-free-B": {
+   "plate": "C1",
+   "kind": "ctl_free",
+   "grams": {
+    "white": 0.4779,
+    "total": 0.4779
+   },
+   "volume_mm3": 379.25,
+   "cg_print": [
+    132.2369,
+    7.9449,
+    2.2454
+   ],
+   "cg_body": {
+    "table": [
+     184.1873,
+     16.6646,
+     3.4449
+    ]
+   },
+   "moving": false
+  },
+  "CTL-stop-B": {
+   "plate": "C1",
+   "kind": "ctl_stop",
+   "grams": {
+    "white": 0.4725,
+    "total": 0.4725
+   },
+   "volume_mm3": 374.972,
+   "cg_print": [
+    103.219,
+    7.9391,
+    2.22
+   ],
+   "cg_body": {
+    "table": [
+     184.1694,
+     16.69,
+     3.4391
+    ]
+   },
+   "moving": false
+  },
+  "CTL-free-W": {
+   "plate": "C1",
+   "kind": "ctl_free",
+   "grams": {
+    "white": 0.3037,
+    "total": 0.3037
+   },
+   "volume_mm3": 241.049,
+   "cg_print": [
+    78.7787,
+    7.9615,
+    2.1297
+   ],
+   "cg_body": {
+    "table": [
+     168.0991,
+     34.2103,
+     3.4615
+    ]
+   },
+   "moving": false
+  },
+  "CTL-stop-W": {
+   "plate": "C1",
+   "kind": "ctl_stop",
+   "grams": {
+    "white": 0.2985,
+    "total": 0.2985
+   },
+   "volume_mm3": 236.888,
+   "cg_print": [
+    58.2528,
+    7.9597,
+    2.0947
+   ],
+   "cg_body": {
+    "table": [
+     168.0732,
+     34.2453,
+     3.4597
+    ]
+   },
+   "moving": false
+  },
+  "CTL-cap-W": {
+   "plate": "C1",
+   "kind": "ctl_lower",
+   "grams": {
+    "white": 0.0364,
+    "total": 0.0364
+   },
+   "volume_mm3": 28.909,
+   "cg_print": [
+    39.9687,
+    10.6165,
+    0.8
+   ],
+   "cg_body": {
+    "fixed": [
+     169.9574,
+     31.54,
+     4.7575
+    ]
+   },
+   "moving": false
+  },
+  "CTL-bta-W": {
+   "plate": "C1",
+   "kind": "ctl_lower",
+   "grams": {
+    "white": 0.0383,
+    "total": 0.0383
+   },
+   "volume_mm3": 30.384,
+   "cg_print": [
+    24.6857,
+    10.7617,
+    0.7996
+   ],
+   "cg_body": {
+    "fixed": [
+     169.9425,
+     31.5396,
+     4.6123
+    ]
+   },
+   "moving": false
+  },
+  "CTL-fit-W": {
+   "plate": "C1",
+   "kind": "ctl_lower",
+   "grams": {
+    "white": 0.0407,
+    "total": 0.0407
+   },
+   "volume_mm3": 32.314,
+   "cg_print": [
+    9.4362,
+    10.8265,
+    0.8079
+   ],
+   "cg_body": {
+    "fixed": [
+     169.9612,
+     31.5479,
+     4.5475
+    ]
+   },
+   "moving": false
+  }
+ },
+ "plates": {
+  "G1W": {
+   "gcode_sha256": "b65caa3c6802ddddf31a49234fabd116d5b2e49e344252224dade7525a98fb99",
+   "slicer": {
+    "time": "1h 13m 43s",
+    "grams": "10.51,5.35",
+    "filament_used_g": null,
+    "changes": null,
+    "tool_changes_counted": 39
+   },
+   "parts_deposited_g": 0.4875
+  },
+  "G1A": {
+   "gcode_sha256": "9c0e950b7a89d0529056cdcd456f6ffd2870e6e44fd051995450ccf759e6f59f",
+   "slicer": {
+    "time": "1h 0m 45s",
+    "grams": "4.91,7.15",
+    "filament_used_g": null,
+    "changes": null,
+    "tool_changes_counted": 19
+   },
+   "parts_deposited_g": 3.2983
+  },
+  "C1": {
+   "gcode_sha256": "bfff1d5718da949787e866eb1283849d6acad242983d67a6b9766c9b7530c7c1",
+   "slicer": {
+    "time": "15m 29s",
+    "grams": "1.79",
+    "filament_used_g": null,
+    "changes": null,
+    "tool_changes_counted": 0
+   },
+   "parts_deposited_g": 1.7904
+  }
+ }
+}

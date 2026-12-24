@@ -1,0 +1,5 @@
+GATE G-NBAY-SUP(a) f139c (669ed9a8046c): deposited support in the N socket void + swept N-leg envelope above Z 13.3: 0.0000 mm3 (0 samples) (== 0) -> PASS
+GATE G-NBAY-CLR v2 f139c: fore deposits vs DEPOSITED N-leg (G1W b65caa3c6802, 143 layers below land) over 38 steps t 0..4.3972 (0.12 + endpoint): min 0.308036 at t 3.6000 fore bead [27.9495, 2.1582, 13.9352] (>= 0.30, unrounded) -> PASS
+CONTROL K-CLR-wall f139c: governing wall (365 samples, layer z 13.995) moved 0.02 toward the deposited leg: CLR min 0.288056 at t 3.6000 (>= 0.30) -> FAIL (as required) NEGATIVE CONTROL OK
+CONTROL K-SUP-capsule f139c: one support capsule 0.42x0.12x0.5 injected at [27.447, 0.0, 18.5]: SUP 0.0262 mm3 (26 samples) (== 0) -> FAIL (as required) NEGATIVE CONTROL OK
+MEMGUARD done rc 0 peak RSS 0.79 GB

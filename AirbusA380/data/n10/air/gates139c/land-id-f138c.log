@@ -1,0 +1,2 @@
+GATE LAND-UNCHANGED FAIL: f139c (669ed9a8046c) vs f138c (23f1dee2f485) in body X 17.5..29.5 |Y|<=2.5 Z 19.875..19.995: 137 vs 136 moves, changed 11 (only-var 6, only-ref 5) layers [np.float64(19.8752)]
+CONTROL LAND-UNCHANGED-E+1%: one in-box move (Z 19.8752) E x1.01 -> changed 11 -> FAIL (as required) NEGATIVE CONTROL OK

@@ -1,0 +1,4 @@
+GINST-f139c-r9e INPUT male sliced.3mf:1 sha b65caa3c6802 N-leg 7121 moves 178 slabs tools [0, 2] body Z 2.7250..24.1650 | host fore.gcode.3mf:1 sha 669ed9a8046c 32511 capsules 110 slabs, P1F stock min Z 8.2752 | deg 8.50 stroke 16.1663 (fully clear: leg top 8.1763 below 8.2752) | window X 14.76..30.64 Y -4.60..4.60 (39 s)
+GATE GINST-f139c-r9e PASS: complete packed N-leg vs all packed P1F stock on one straight 8.50 deg path, 810 poses t 0..16.1663 step 0.02; intersecting pairs 0 over 0 steps (t -..-); worst 0.00000 mm^2 at t None None (male top None host top None dz None); min lateral gap 0.02790 (>= 0.02) at t 0.82 male [28.53341, 1.19] host [28.56131, 1.19] z 19.99521; endpoints: seated {'pairs': 0, 'area': 0.0, 'gap': 0.03269, 'gap_at': [28.52862, 1.19], 'z': np.float64(19.99521)} | fully clear {'pairs': 0, 'area': 0.0, 'gap': 9.0, 'gap_at': None, 'z': None}
+GINST-f139c-r9e DONE 62 s
+MEMGUARD done rc 0 peak RSS 1.35 GB

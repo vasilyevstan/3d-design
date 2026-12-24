@@ -1,0 +1,129 @@
+{
+ "kit": "kit-b15G",
+ "kit_gcode3mf": "a3/kit-b15G.gcode.3mf",
+ "kit_sha256": "3a9b9d6b8b80532d617771a3b51d34fecda71a5126f4448251025b614e058861",
+ "source": "air/a3/kit-b15G-totals.json",
+ "source_sha256": "4909a496ec1a7da2e0b8cff546fe13bec4a5af1d7e812eb193ef78644a4b4ae7",
+ "gear_round": "r9e prod (gear/g1/r9/e/prod): G1W re-sliced on r9e (N-leg tenon shear); G1A and C1 equal r9d (identical gcode sha256)",
+ "plates": [
+  {
+   "n": 5,
+   "slot": "G1W",
+   "title": "G1W gear legs (gear r9e prod)",
+   "src": "gear/g1/r9/e/prod/sliced.3mf",
+   "src_plate": 1,
+   "gcode_sha256": "b65caa3c6802ddddf31a49234fabd116d5b2e49e344252224dade7525a98fb99",
+   "time_h": 1.346,
+   "grams": 15.86,
+   "changes": 38,
+   "costed": true
+  },
+  {
+   "n": 6,
+   "slot": "G1A",
+   "title": "G1A bogies + wheels (gear r9e prod)",
+   "src": "gear/g1/r9/e/prod/sliced.3mf",
+   "src_plate": 2,
+   "gcode_sha256": "9c0e950b7a89d0529056cdcd456f6ffd2870e6e44fd051995450ccf759e6f59f",
+   "time_h": 1.13,
+   "grams": 12.06,
+   "changes": 18,
+   "costed": true
+  },
+  {
+   "n": 7,
+   "slot": "STAND",
+   "title": "Stand b10 s2c (+15.0 deg swan neck, saddle cone 42, mouth 48.0, 156x64 oval base)",
+   "src": "b10/s2c/sliced.3mf",
+   "src_plate": 1,
+   "gcode_sha256": "dbd85083da37d770c0706e0cfe4480170421da89b444efba577039d7990418c1",
+   "time_h": 1.418,
+   "grams": 20.91,
+   "changes": 0,
+   "costed": true
+  },
+  {
+   "n": 8,
+   "slot": "C1",
+   "title": "C1 G1 control coupons (gear r9e prod)",
+   "src": "gear/g1/r9/e/prod/sliced.3mf",
+   "src_plate": 3,
+   "gcode_sha256": "bfff1d5718da949787e866eb1283849d6acad242983d67a6b9766c9b7530c7c1",
+   "time_h": 0.375,
+   "grams": 1.79,
+   "changes": 0,
+   "costed": false
+  },
+  {
+   "n": 9,
+   "slot": "P0",
+   "title": "P0 proof plate (WR + BR bogie halves + leg-lower ends, r9d)",
+   "src": "g3/p0r9d/sliced.3mf",
+   "src_plate": 1,
+   "gcode_sha256": "06b581eb1e720c0b4d4a5b701f24854d7776b2935bb08af7071cd1b14c4d15c1",
+   "time_h": 0.891,
+   "grams": 10.33,
+   "changes": 18,
+   "costed": true
+  }
+ ],
+ "gear_stand_p0_costed": {
+  "time_h": 4.785,
+  "grams": 59.16,
+  "changes": 74
+ },
+ "c1_uncosted": {
+  "n": 8,
+  "slot": "C1",
+  "title": "C1 G1 control coupons (gear r9e prod)",
+  "src": "gear/g1/r9/e/prod/sliced.3mf",
+  "src_plate": 3,
+  "gcode_sha256": "bfff1d5718da949787e866eb1283849d6acad242983d67a6b9766c9b7530c7c1",
+  "time_h": 0.375,
+  "grams": 1.79,
+  "changes": 0,
+  "costed": false,
+  "note": "G1 control coupons; outside the cap totals"
+ },
+ "kit_totals": {
+  "time_h": 53.618,
+  "grams": 674.95,
+  "changes": 673
+ },
+ "kit_caps": {
+  "time_h": 68.0,
+  "grams": 920.0,
+  "changes": 800,
+  "plate_margin_mm": 3.0
+ },
+ "kit_left_for_pending": {
+  "time_h": 14.382,
+  "grams": 245.05,
+  "changes": 127
+ },
+ "r9e_prod_sliced": {
+  "file": "gear/g1/r9/e/r9e-shas.json",
+  "plates": {
+   "Metadata/plate_1.gcode": "b65caa3c6802ddddf31a49234fabd116d5b2e49e344252224dade7525a98fb99",
+   "Metadata/plate_2.gcode": "9c0e950b7a89d0529056cdcd456f6ffd2870e6e44fd051995450ccf759e6f59f",
+   "Metadata/plate_3.gcode": "bfff1d5718da949787e866eb1283849d6acad242983d67a6b9766c9b7530c7c1"
+  },
+  "totals": {
+   "Metadata/plate_1.gcode": {
+    "time": "1h 20m 45s",
+    "g": 15.86,
+    "changes": 39
+   },
+   "Metadata/plate_2.gcode": {
+    "time": "1h 7m 47s",
+    "g": 12.06,
+    "changes": 19
+   },
+   "Metadata/plate_3.gcode": {
+    "time": "22m 31s",
+    "g": 1.79,
+    "changes": 0
+   }
+  }
+ }
+}

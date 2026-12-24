@@ -1,0 +1,1313 @@
+{
+ "written": "2026-12-24 05:06",
+ "blend": {
+  "file": "AirbusA380.blend",
+  "sha256": "e1c8bb4f675d9a7864c2f1b59a00cedf9185e2e558fbc905292e5d1aa4582cc4",
+  "size_bytes": 83987290,
+  "blender": "5.2.3 LTS",
+  "scenes": [
+   "Stand",
+   "Table"
+  ],
+  "window_scene": [
+   "Stand"
+  ],
+  "objects": {
+   "all_ids": 236,
+   "cameras": 5,
+   "collections": 7,
+   "materials": 4,
+   "meshes": 74,
+   "objects": 120,
+   "scenes": 2,
+   "screens": 11,
+   "window_managers": 1,
+   "workspaces": 11,
+   "worlds": 1
+  },
+  "kit_mesh_objects": {
+   "Stand": 58,
+   "Table": 57
+  },
+  "tris": {
+   "Stand": 3539788,
+   "Table": 3483608
+  },
+  "stl_facets": {
+   "Stand": 3566176,
+   "Table": 3509592
+  },
+  "importer_dropped_degenerate_facets": {
+   "Stand": 26388,
+   "Table": 25984
+  },
+  "materials": [
+   "AMS1 white #F3F1E9",
+   "AMS2 charcoal #383C42",
+   "AMS3 alloy #A9ADB2",
+   "AMS4 red #CF263B"
+  ],
+  "orphans": [],
+  "floor_or_helpers": [],
+  "problems": [],
+  "verdict": "PASS",
+  "table": {
+   "tyres": 22,
+   "floor_z": 0.0,
+   "max_gap_mm": 0.0,
+   "ok": true
+  },
+  "stand_theta_w": {
+   "WR": {
+    "theta_w_blend": -11.302,
+    "theta_w_pose": -11.302,
+    "delta": 0.0002,
+    "drop": 1.666,
+    "axles": 2,
+    "tyres": 4,
+    "ok": true
+   },
+   "WL": {
+    "theta_w_blend": -11.277,
+    "theta_w_pose": -11.277,
+    "delta": 0.0004,
+    "drop": 1.662,
+    "axles": 2,
+    "tyres": 4,
+    "ok": true
+   },
+   "BR": {
+    "theta_w_blend": -11.153,
+    "theta_w_pose": -11.153,
+    "delta": -0.0002,
+    "drop": 3.288,
+    "axles": 3,
+    "tyres": 6,
+    "ok": true
+   },
+   "BL": {
+    "theta_w_blend": -11.243,
+    "theta_w_pose": -11.243,
+    "delta": -0.0003,
+    "drop": 3.315,
+    "axles": 3,
+    "tyres": 6,
+    "ok": true
+   }
+  },
+  "stand_base": {
+   "part": "stand-b10-s2c",
+   "base_zmin": 0.0,
+   "ok": true
+  }
+ },
+ "ship_set": "kit-b15G 3a9b9d6b8b80532d617771a3b51d34fecda71a5126f4448251025b614e058861 (air/a3/SHA256SUMS-b15G, air/a3/kit-inputs-b15G.json): airframe fore f139c, aft f139c (= ncg), gear r9e prod, stand b10 s2c",
+ "pitch_world": 14.88,
+ "pitch_source": "air/b10/gates-s2c/gates-sock.json line 20 \"pitch_world\": 14.880000000000003 (b10 s2c S-AXIS: socket seat 9.88 + 5.0); the r9/e seat-solved G-REARLOW at the same S-AXIS pitch 14.88 (gear/g1/r9/e/gate-lines.txt lines 153-165)",
+ "source_check": {
+  "n_sources": 74,
+  "by_list": {
+   "b15G": 9,
+   "owner/final": 21,
+   "r9e": 44
+  },
+  "all_ok": true
+ },
+ "objects_verify": {
+  "file": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n10/publish/gear/AirbusA380.blend",
+  "blender": "5.2.3 LTS",
+  "manifest": "objects-manifest.json",
+  "n_objects": 120,
+  "n_listed": 120,
+  "unlisted": [],
+  "missing": [],
+  "orphans": [],
+  "by_type": {
+   "MESH": 115,
+   "CAMERA": 5,
+   "LIGHT": 0
+  },
+  "kit_objects": {
+   "Stand": 58,
+   "Table": 57
+  },
+  "non_kit": [
+   "View 1 stand side (626d075 camera)",
+   "View 2 main gear (626d075 liftoff zoom)",
+   "View 2b main gear port side ortho",
+   "View 3 stand 3-4 low front-left",
+   "View 4 table side pitch 0"
+  ],
+  "kit_tris": {
+   "Stand": 3539788,
+   "Table": 3483608
+  },
+  "stl_facets": {
+   "Stand": 3566176,
+   "Table": 3509592
+  },
+  "stl_dropped_by_importer": {
+   "Stand": 26388,
+   "Table": 25984
+  },
+  "source_files_rehashed": 75,
+  "problems": [],
+  "verdict": "PASS",
+  "controls": [
+   {
+    "control": "ghost mesh",
+    "problems": 1,
+    "caught": true,
+    "line": "unlisted object ghost (MESH)"
+   },
+   {
+    "control": "orphan mesh",
+    "problems": 1,
+    "caught": true,
+    "line": "orphans ['all_ids:orphan-ctl', 'meshes:orphan-ctl']"
+   },
+   {
+    "control": "tampered source_sha256",
+    "problems": 1,
+    "caught": true,
+    "line": "source props Aft-spar-3 [Stand] /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n10/air/a3/blend/airframe/Aft-spar-3.stl 00000000000000000000000"
+   },
+   {
+    "control": "swapped material",
+    "problems": 2,
+    "caught": true,
+    "line": "material Aft-spar-3 [Stand] ['AMS1 white #F3F1E9'] != AMS3 alloy #A9ADB2"
+   },
+   {
+    "control": "deleted tri",
+    "problems": 3,
+    "caught": true,
+    "line": "tri count Aft-spar-3 [Stand] 15 != manifest 16"
+   },
+   {
+    "control": "unlisted camera",
+    "problems": 1,
+    "caught": true,
+    "line": "unlisted object cam-ctl (CAMERA)"
+   }
+  ],
+  "controls_all_caught": true,
+  "clean_after_controls": true
+ },
+ "planted_controls": [
+  "CONTROL ghost: problems 1 -> FAIL as required (NEGATIVE CONTROL OK)",
+  "PROBLEM objects outside the kit list: ['ghost cube']",
+  "CONTROL orphan: problems 1 -> FAIL as required (NEGATIVE CONTROL OK)",
+  "PROBLEM orphan data-blocks: ['all_ids:orphan mesh (users 1 fake True)', 'meshes:orphan mesh (users 1 fake True)']",
+  "CONTROL hidden: problems 1 -> FAIL as required (NEGATIVE CONTROL OK)",
+  "PROBLEM hidden object WR-bogie-A-charcoal [Stand]",
+  "CONTROL bogie-moved: problems 1 -> FAIL as required (NEGATIVE CONTROL OK)",
+  "PROBLEM matrix WR-bogie-A-charcoal [Stand] diff 3.00e-01",
+  "CONTROL helper-floor: problems 1 -> FAIL as required (NEGATIVE CONTROL OK)",
+  "PROBLEM objects outside the kit list: ['Display floor']",
+  "CONTROL wrong-scene: problems 1 -> FAIL as required (NEGATIVE CONTROL OK)",
+  "PROBLEM active scene Table windows ['Table'] != Stand"
+ ],
+ "look": {
+  "engine": "BLENDER_WORKBENCH",
+  "aa": "16",
+  "world": 0.93,
+  "light": "STUDIO",
+  "cavity": "BOTH",
+  "shadows": false,
+  "ams": {
+   "color_type": "MATERIAL",
+   "studio_light": "paint.sl",
+   "exposure": 0.0
+  },
+  "grey": {
+   "color_type": "SINGLE",
+   "single_color": 0.5,
+   "studio_light": "rim.sl",
+   "exposure": 0.65
+  },
+  "view_transform": "AgX",
+  "res": "1600x1000 (plan, belly-down 1600x1600)",
+  "camera_mapping": "repo present.py camera p -> (k x, k y, k z), k = 363.65/200 (N10 1:200 length / repo frame); ortho scale x k; owner cameras from gear/owner/final/cams.json"
+ },
+ "cameras": {
+  "blend": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n10/publish/gear/AirbusA380.blend",
+  "k": 1.81825,
+  "dz": 0.0,
+  "stand_aircraft_bbox": [
+   [
+    -167.79933166503906,
+    -199.375,
+    12.913498878479004
+   ],
+   [
+    212.56692504882812,
+    199.375,
+    139.24705505371094
+   ]
+  ],
+  "table_bbox": [
+   [
+    0.0,
+    -199.375,
+    0.0
+   ],
+   [
+    363.64996337890625,
+    199.375,
+    120.85907745361328
+   ]
+  ],
+  "gear_centres": {
+   "N": [
+    24.700000762939453,
+    0.0,
+    3.174999952316284
+   ],
+   "BL": [
+    184.2550048828125,
+    -13.760000228881836,
+    3.5
+   ],
+   "WL": [
+    167.875,
+    -31.639999389648438,
+    3.5
+   ]
+  },
+  "table_plate": {
+   "size_mm": [
+    581.8399999999999,
+    472.745
+   ],
+   "centre_x": 181.825,
+   "z": -0.02,
+   "colour": [
+    0.62,
+    0.62,
+    0.6
+   ]
+  },
+  "look": {
+   "engine": "BLENDER_WORKBENCH",
+   "render_aa": "16",
+   "world": [
+    0.93,
+    0.93,
+    0.93
+   ],
+   "light": "STUDIO",
+   "cavity": "BOTH",
+   "shadows": false,
+   "view_transform": "AgX",
+   "ams": {
+    "color_type": "MATERIAL",
+    "studio_light": "paint.sl",
+    "exposure": 0.0
+   },
+   "grey": {
+    "color_type": "SINGLE",
+    "single_color": [
+     0.5,
+     0.5,
+     0.5
+    ],
+    "studio_light": "rim.sl",
+    "exposure": 0.65
+   }
+  },
+  "cameras": {
+   "side": {
+    "scene": "Table",
+    "location": [
+     181.825,
+     -727.3,
+     40.0015
+    ],
+    "target": [
+     181.825,
+     0.0,
+     40.0015
+    ],
+    "rotation_euler_deg": [
+     90.0,
+     -0.0,
+     0.0
+    ],
+    "type": "ORTHO",
+    "ortho_scale": 390.9237,
+    "lens": null,
+    "shift": [
+     0,
+     0
+    ],
+    "res": [
+     1600,
+     1000
+    ],
+    "table_plate": true,
+    "out": "side",
+    "note": "repo scripts/n9/n9_views_table.py (kit-11) mapped A(p)"
+   },
+   "plan": {
+    "scene": "Table",
+    "location": [
+     181.825,
+     0.0,
+     727.3
+    ],
+    "target": [
+     181.825,
+     0.0,
+     30.9102
+    ],
+    "rotation_euler_deg": [
+     0.0,
+     -0.0,
+     0.0
+    ],
+    "type": "ORTHO",
+    "ortho_scale": 427.2887,
+    "lens": null,
+    "shift": [
+     0,
+     0
+    ],
+    "res": [
+     1600,
+     1600
+    ],
+    "table_plate": true,
+    "out": "plan",
+    "note": "repo scripts/n9/n9_views_table.py (kit-11) mapped A(p)"
+   },
+   "front": {
+    "scene": "Table",
+    "location": [
+     -727.3,
+     0.0,
+     36.365
+    ],
+    "target": [
+     181.825,
+     0.0,
+     36.365
+    ],
+    "rotation_euler_deg": [
+     90.0,
+     -0.0,
+     -90.0
+    ],
+    "type": "ORTHO",
+    "ortho_scale": 421.834,
+    "lens": null,
+    "shift": [
+     0,
+     0
+    ],
+    "res": [
+     1600,
+     1000
+    ],
+    "table_plate": true,
+    "out": "front",
+    "note": "repo scripts/n9/n9_views_table.py (kit-11) mapped A(p)"
+   },
+   "rear": {
+    "scene": "Table",
+    "location": [
+     1090.95,
+     0.0,
+     43.638
+    ],
+    "target": [
+     181.825,
+     0.0,
+     43.638
+    ],
+    "rotation_euler_deg": [
+     90.0,
+     -0.0,
+     90.0
+    ],
+    "type": "ORTHO",
+    "ortho_scale": 421.834,
+    "lens": null,
+    "shift": [
+     0,
+     0
+    ],
+    "res": [
+     1600,
+     1000
+    ],
+    "table_plate": true,
+    "out": "rear",
+    "note": "repo scripts/n9/n9_views_table.py (kit-11) mapped A(p)"
+   },
+   "belly-down": {
+    "scene": "Table",
+    "location": [
+     181.825,
+     0.0,
+     -727.3
+    ],
+    "target": [
+     181.825,
+     0.0,
+     30.9102
+    ],
+    "rotation_euler_deg": [
+     180.0,
+     -0.0,
+     0.0
+    ],
+    "type": "ORTHO",
+    "ortho_scale": 427.2887,
+    "lens": null,
+    "shift": [
+     0,
+     0
+    ],
+    "res": [
+     1600,
+     1600
+    ],
+    "table_plate": false,
+    "out": "belly-down",
+    "note": "repo scripts/n9/n9_views_table.py (kit-11) mapped A(p); plate hidden as the repo"
+   },
+   "q34-low": {
+    "scene": "Table",
+    "location": [
+     -218.19,
+     -272.7375,
+     25.4555
+    ],
+    "target": [
+     181.825,
+     0.0,
+     21.819
+    ],
+    "rotation_euler_deg": [
+     89.5697,
+     -0.0,
+     -55.7131
+    ],
+    "type": "PERSP",
+    "ortho_scale": null,
+    "lens": 45,
+    "shift": [
+     0,
+     0
+    ],
+    "res": [
+     1600,
+     1000
+    ],
+    "table_plate": true,
+    "out": "q34-low",
+    "note": "repo scripts/n9/n9_views_table.py (kit-11) mapped A(p)"
+   },
+   "cockpit": {
+    "scene": "Table",
+    "location": [
+     -50.911,
+     -61.8205,
+     43.638
+    ],
+    "target": [
+     25.4555,
+     0.0,
+     34.5467
+    ],
+    "rotation_euler_deg": [
+     84.7135,
+     0.0,
+     -51.009
+    ],
+    "type": "PERSP",
+    "ortho_scale": null,
+    "lens": 85,
+    "shift": [
+     0,
+     0
+    ],
+    "res": [
+     1600,
+     1000
+    ],
+    "table_plate": true,
+    "out": "cockpit",
+    "note": "repo scripts/n9/n9_views_table.py (kit-11) mapped A(p)"
+   },
+   "cockpit-front": {
+    "scene": "Table",
+    "location": [
+     -545.475,
+     0.0,
+     32.7285
+    ],
+    "target": [
+     0.0,
+     0.0,
+     32.7285
+    ],
+    "rotation_euler_deg": [
+     90.0,
+     -0.0,
+     -90.0
+    ],
+    "type": "ORTHO",
+    "ortho_scale": 65.457,
+    "lens": null,
+    "shift": [
+     0,
+     0
+    ],
+    "res": [
+     1600,
+     1000
+    ],
+    "table_plate": true,
+    "out": "cockpit-front",
+    "note": "repo scripts/n9/n9_views_table.py (kit-11) mapped A(p)"
+   },
+   "cockpit-side": {
+    "scene": "Table",
+    "location": [
+     21.819,
+     -545.475,
+     34.5467
+    ],
+    "target": [
+     21.819,
+     0.0,
+     34.5467
+    ],
+    "rotation_euler_deg": [
+     90.0,
+     -0.0,
+     0.0
+    ],
+    "type": "ORTHO",
+    "ortho_scale": 54.5475,
+    "lens": null,
+    "shift": [
+     0,
+     0
+    ],
+    "res": [
+     1600,
+     1000
+    ],
+    "table_plate": true,
+    "out": "cockpit-side",
+    "note": "repo scripts/n9/n9_views_table.py (kit-11) mapped A(p)"
+   },
+   "engine": {
+    "scene": "Table",
+    "location": [
+     -36.365,
+     -154.5513,
+     14.546
+    ],
+    "target": [
+     130.914,
+     -76.3665,
+     20.0007
+    ],
+    "rotation_euler_deg": [
+     91.6921,
+     0.0,
+     -64.949
+    ],
+    "type": "PERSP",
+    "ortho_scale": null,
+    "lens": 48,
+    "shift": [
+     0,
+     0
+    ],
+    "res": [
+     1600,
+     1000
+    ],
+    "table_plate": true,
+    "out": "engine",
+    "note": "repo scripts/n9/n9_views_table.py (kit-11) mapped A(p)"
+   },
+   "wingroot": {
+    "scene": "Table",
+    "location": [
+     100.0038,
+     -136.3687,
+     58.184
+    ],
+    "target": [
+     167.279,
+     -25.4555,
+     25.4555
+    ],
+    "rotation_euler_deg": [
+     75.8399,
+     -0.0,
+     -31.2392
+    ],
+    "type": "PERSP",
+    "ortho_scale": null,
+    "lens": 60,
+    "shift": [
+     0,
+     0
+    ],
+    "res": [
+     1600,
+     1000
+    ],
+    "table_plate": true,
+    "out": "wingroot",
+    "note": "repo scripts/n9/n9_views_table.py (kit-11) mapped A(p)"
+   },
+   "wingtip": {
+    "scene": "Table",
+    "location": [
+     272.7375,
+     -345.4675,
+     54.5475
+    ],
+    "target": [
+     218.19,
+     -160.006,
+     40.0015
+    ],
+    "rotation_euler_deg": [
+     85.6969,
+     0.0,
+     16.3895
+    ],
+    "type": "PERSP",
+    "ortho_scale": null,
+    "lens": 60,
+    "shift": [
+     0,
+     0
+    ],
+    "res": [
+     1600,
+     1000
+    ],
+    "table_plate": true,
+    "out": "wingtip",
+    "note": "repo scripts/n9/n9_views_table.py (kit-11) mapped A(p)"
+   },
+   "wing-le": {
+    "scene": "Table",
+    "location": [
+     72.73,
+     -172.7337,
+     47.2745
+    ],
+    "target": [
+     200.0075,
+     -109.095,
+     36.365
+    ],
+    "rotation_euler_deg": [
+     85.616,
+     -0.0,
+     -63.435
+    ],
+    "type": "PERSP",
+    "ortho_scale": null,
+    "lens": 50,
+    "shift": [
+     0,
+     0
+    ],
+    "res": [
+     1600,
+     1000
+    ],
+    "table_plate": true,
+    "out": "wing-le",
+    "note": "repo scripts/n9/n9_views_table.py (kit-11) mapped A(p)"
+   },
+   "wing-te": {
+    "scene": "Table",
+    "location": [
+     345.4675,
+     -172.7337,
+     54.5475
+    ],
+    "target": [
+     209.0988,
+     -100.0038,
+     36.365
+    ],
+    "rotation_euler_deg": [
+     83.2902,
+     0.0,
+     61.9275
+    ],
+    "type": "PERSP",
+    "ortho_scale": null,
+    "lens": 50,
+    "shift": [
+     0,
+     0
+    ],
+    "res": [
+     1600,
+     1000
+    ],
+    "table_plate": true,
+    "out": "wing-te",
+    "note": "repo scripts/n9/n9_views_table.py (kit-11) mapped A(p)"
+   },
+   "tail": {
+    "scene": "Table",
+    "location": [
+     445.4713,
+     -172.7337,
+     112.7315
+    ],
+    "target": [
+     336.3763,
+     0.0,
+     72.73
+    ],
+    "rotation_euler_deg": [
+     78.9218,
+     0.0,
+     32.2757
+    ],
+    "type": "PERSP",
+    "ortho_scale": null,
+    "lens": 60,
+    "shift": [
+     0,
+     0
+    ],
+    "res": [
+     1600,
+     1000
+    ],
+    "table_plate": true,
+    "out": "tail",
+    "note": "repo scripts/n9/n9_views_table.py (kit-11) mapped A(p)"
+   },
+   "gear-nose": {
+    "scene": "Table",
+    "location": [
+     -22.5745,
+     -54.5475,
+     1.3568
+    ],
+    "target": [
+     24.7,
+     0.0,
+     8.6298
+    ],
+    "rotation_euler_deg": [
+     95.7536,
+     0.0,
+     -40.9144
+    ],
+    "type": "PERSP",
+    "ortho_scale": null,
+    "lens": 70,
+    "shift": [
+     0,
+     0
+    ],
+    "res": [
+     1600,
+     1000
+    ],
+    "table_plate": false,
+    "out": "gear-nose",
+    "note": "repo c3_gear_scene.py gear camera (offsets x k) centred on the N10 nose wheels (table pose)"
+   },
+   "gear-body": {
+    "scene": "Table",
+    "location": [
+     136.9805,
+     -79.217,
+     -0.1365
+    ],
+    "target": [
+     184.255,
+     -13.76,
+     7.1365
+    ],
+    "rotation_euler_deg": [
+     95.1471,
+     0.0,
+     -35.8377
+    ],
+    "type": "PERSP",
+    "ortho_scale": null,
+    "lens": 70,
+    "shift": [
+     0,
+     0
+    ],
+    "res": [
+     1600,
+     1000
+    ],
+    "table_plate": false,
+    "out": "gear-body",
+    "note": "repo c3_gear_scene.py gear camera (offsets x k) centred on the N10 BL bogie (table pose)"
+   },
+   "gear-wing": {
+    "scene": "Table",
+    "location": [
+     124.237,
+     -93.4605,
+     -0.1365
+    ],
+    "target": [
+     167.875,
+     -31.64,
+     7.1365
+    ],
+    "rotation_euler_deg": [
+     95.4901,
+     -0.0,
+     -35.2176
+    ],
+    "type": "PERSP",
+    "ortho_scale": null,
+    "lens": 70,
+    "shift": [
+     0,
+     0
+    ],
+    "res": [
+     1600,
+     1000
+    ],
+    "table_plate": false,
+    "out": "gear-wing",
+    "note": "repo c3_gear_scene.py gear camera (offsets x k) centred on the N10 WL bogie (table pose)"
+   },
+   "stand": {
+    "scene": "Stand",
+    "location": [
+     -467.7675,
+     -518.2012,
+     220.4433
+    ],
+    "target": [
+     4.9776,
+     0.0,
+     73.1651
+    ],
+    "rotation_euler_deg": [
+     78.1421,
+     0.0,
+     -42.3736
+    ],
+    "type": "PERSP",
+    "ortho_scale": null,
+    "lens": 85,
+    "shift": [
+     0,
+     0
+    ],
+    "res": [
+     1600,
+     1000
+    ],
+    "table_plate": false,
+    "out": "stand",
+    "note": "repo c3_gear_scene.py stand direction, distance x k, at the aircraft centre"
+   },
+   "liftoff": {
+    "scene": "Stand",
+    "location": [
+     -440.4937,
+     -436.38,
+     36.8001
+    ],
+    "target": [
+     4.9776,
+     0.0,
+     73.1651
+    ],
+    "rotation_euler_deg": [
+     93.3374,
+     0.0,
+     -45.5907
+    ],
+    "type": "PERSP",
+    "ortho_scale": null,
+    "lens": 70,
+    "shift": [
+     0,
+     0
+    ],
+    "res": [
+     1600,
+     1000
+    ],
+    "table_plate": false,
+    "out": "liftoff",
+    "note": "repo c3_gear_scene.py liftoff direction, distance x k, at the aircraft centre (stand pose)"
+   },
+   "stand-side": {
+    "scene": "Stand",
+    "location": [
+     8.2796,
+     -3000.0,
+     81.78
+    ],
+    "target": null,
+    "rotation_euler_deg": [
+     90.0,
+     -0.0,
+     0.0
+    ],
+    "type": "ORTHO",
+    "ortho_scale": 454.3333,
+    "lens": null,
+    "shift": [
+     0.0,
+     0.0
+    ],
+    "res": [
+     1600,
+     1000
+    ],
+    "table_plate": false,
+    "out": "stand-side",
+    "note": "owner camera side626 (626d075 stand-side scaled to length), from the blend"
+   },
+   "table-side": {
+    "scene": "Table",
+    "location": [
+     181.7625,
+     -3000.0,
+     60.4295
+    ],
+    "target": null,
+    "rotation_euler_deg": [
+     90.0,
+     -0.0,
+     0.0
+    ],
+    "type": "ORTHO",
+    "ortho_scale": 399.8764,
+    "lens": null,
+    "shift": [
+     0.0,
+     0.0
+    ],
+    "res": [
+     1600,
+     1000
+    ],
+    "table_plate": true,
+    "out": "table-side",
+    "note": "owner camera 'table' (pitch 0 side), from the blend"
+   },
+   "table-q34": {
+    "scene": "Table",
+    "location": [
+     -562.4463,
+     -967.5524,
+     221.6882
+    ],
+    "target": [
+     181.825,
+     0.0,
+     60.4295
+    ],
+    "rotation_euler_deg": [
+     82.4746,
+     0.0,
+     -37.5686
+    ],
+    "type": "PERSP",
+    "ortho_scale": null,
+    "lens": 101.5061,
+    "shift": [
+     0,
+     0
+    ],
+    "res": [
+     1600,
+     1000
+    ],
+    "table_plate": true,
+    "out": "table-q34",
+    "note": "owner q34low direction and lens, distance x 1.12 (fits the port wingtip), aimed at the table-pose aircraft centre"
+   },
+   "gearside": {
+    "scene": "Stand",
+    "location": [
+     3.1891,
+     -3000.0,
+     51.9737
+    ],
+    "target": null,
+    "rotation_euler_deg": [
+     90.0,
+     -0.0,
+     0.0
+    ],
+    "type": "ORTHO",
+    "ortho_scale": 56.5483,
+    "lens": null,
+    "shift": [
+     0.0,
+     0.0
+    ],
+    "res": [
+     1600,
+     1000
+    ],
+    "table_plate": false,
+    "out": "n10/_src/gearside",
+    "note": "owner camera gearside (main gear port side, ortho) - board input"
+   },
+   "gear626": {
+    "scene": "Stand",
+    "location": [
+     -442.2821,
+     -436.38,
+     15.6087
+    ],
+    "target": null,
+    "rotation_euler_deg": [
+     93.3374,
+     0.0,
+     -45.5907
+    ],
+    "type": "PERSP",
+    "ortho_scale": null,
+    "lens": 297.5848,
+    "shift": [
+     -0.07709058374166489,
+     0.00951420795172453
+    ],
+    "res": [
+     1800,
+     800
+    ],
+    "table_plate": false,
+    "out": "n10/_src/gear626",
+    "note": "owner camera gear626 (626d075 liftoff zoom) - board input"
+   }
+  },
+  "rendered": 48
+ },
+ "files": [
+  {
+   "file": "views/belly-down-ams.png",
+   "sha256": "39a55b040c38f82707563fa829dd24cfe0c6f52da6ec3fcc96120af87354bbf4"
+  },
+  {
+   "file": "views/belly-down-grey.png",
+   "sha256": "bcf2c5844746ba10557ff9ba412590e06ba2605db9a176ad369c1b03dd64360c"
+  },
+  {
+   "file": "views/cockpit-ams.png",
+   "sha256": "b84aec31fa4baa2d8a085beb7ea824e5cf18b8121ee70f58f192075e6cededce"
+  },
+  {
+   "file": "views/cockpit-front-ams.png",
+   "sha256": "6222173eedf3962187c5ae21307138c5c902fc5ad38f64c4d81f64a7b14d22af"
+  },
+  {
+   "file": "views/cockpit-front-grey.png",
+   "sha256": "2d2e9669f5d5e75088812d5ee2272273cb29930914a440f3658f7ad2e463072c"
+  },
+  {
+   "file": "views/cockpit-grey.png",
+   "sha256": "66b164d048fcc570ecbf26c0afffa7e064e0f5110697e9dd7ea3fefbd45f3c1d"
+  },
+  {
+   "file": "views/cockpit-side-ams.png",
+   "sha256": "2dbf2d4bb7f77a75c4d79908d4cfc52b3fc2d755f269025e8f0cc1a1f803ee69"
+  },
+  {
+   "file": "views/cockpit-side-grey.png",
+   "sha256": "2766abc0fdcec42404cacff040dd2498ce825e469d0641065e67b8aea8623d9c"
+  },
+  {
+   "file": "views/engine-ams.png",
+   "sha256": "263c3a20ce549a7620f088b32ca6c9e51e43fa56e45c6ddea4bda3f02061145f"
+  },
+  {
+   "file": "views/engine-grey.png",
+   "sha256": "f71a31e1746dc42442e6c1a97685f25c9a7a64a905cee79fe746aa280d05ffb5"
+  },
+  {
+   "file": "views/front-ams.png",
+   "sha256": "d7e8973f017cbf5d6ac1e683af6141f9a7328b01aeedf506ef99691f95f8ac33"
+  },
+  {
+   "file": "views/front-grey.png",
+   "sha256": "b762d4adab9453545ebbf4b54765f2aa7ce5e9ed68c1fa1eaa4e31a2c3a63412"
+  },
+  {
+   "file": "views/gear-body-ams.png",
+   "sha256": "4b114ac25b77daed30dab2f7e493604e20367d96ee73bb30dd0b4b33f11f866a"
+  },
+  {
+   "file": "views/gear-body-grey.png",
+   "sha256": "ee0962f99bbad7667b94ab6a50f345cd06f8e5be145111994a827c96a185c850"
+  },
+  {
+   "file": "views/gear-nose-ams.png",
+   "sha256": "f112b1d3f7a3391eee2d46007326eb46e98b9c1720d41992f0ff6c02253b8787"
+  },
+  {
+   "file": "views/gear-nose-grey.png",
+   "sha256": "5adcd3ec1a80021ce775f001ca62ec840a45f73bcfe54a8bb06e2b296c875fa9"
+  },
+  {
+   "file": "views/gear-wing-ams.png",
+   "sha256": "1daae6261c1f5251c5b2f7e7b26792855f57ee1d22d7183a8bac09185900da51"
+  },
+  {
+   "file": "views/gear-wing-grey.png",
+   "sha256": "827bd6ba7ee97f89b9bcc4359b4cf0292fa193cb075705a81599737912a6882b"
+  },
+  {
+   "file": "views/liftoff-ams.png",
+   "sha256": "2a52522bc4dbca266edfe5ca073d0e93548aab31a815ed09d065f58eb107dde2"
+  },
+  {
+   "file": "views/liftoff-grey.png",
+   "sha256": "8f6de7043de0698341e63913399808c2c8dc69f72d0a096a48d934686f3e5ca0"
+  },
+  {
+   "file": "views/n10/626d075-vs-N10-side.png",
+   "sha256": "29d5beb4a39f707a1b89ac59e51ac19eb90a61d5519eb544bb6833c00bf169ed"
+  },
+  {
+   "file": "views/n10/_src/gear626-ams.png",
+   "sha256": "7b0f47dcf4146fa9d14bdd832829a21dd54b192b7fe15e93916c66c86a557861"
+  },
+  {
+   "file": "views/n10/_src/gearside-ams.png",
+   "sha256": "d918431b494e69f479a9ea185303d7d432531f34b4c2eefe4a58552f5a018734"
+  },
+  {
+   "file": "views/n10/rear-low-bogie-closeup.png",
+   "sha256": "217a7baf0efd5122b7cff50b9d83d2a2ef8898df87f8fffb2a5cd87852c1d0eb"
+  },
+  {
+   "file": "views/n10/stand-vs-table.png",
+   "sha256": "8aefca7d2f293cd7c2927193a412bfa69c973fe8d18659e7f82152b82d2788e0"
+  },
+  {
+   "file": "views/plan-ams.png",
+   "sha256": "a6e74707e9a89489b4617f644568bda7e2a715c8d58dff7751d5eb9c1e8935d6"
+  },
+  {
+   "file": "views/plan-grey.png",
+   "sha256": "e501cdcc3c8c15e1563d2d6dc8e6e6f1ab526d16fe99c680e8754cb510704a7e"
+  },
+  {
+   "file": "views/q34-low-ams.png",
+   "sha256": "82ee5782b5944094927a8a123b4999961fb7a3fab228332bbea240da4a27faa8"
+  },
+  {
+   "file": "views/q34-low-grey.png",
+   "sha256": "e1ca38b9be841977a7fa237af9af89f6593448dfd73b2a7356ab9f1f845eda8f"
+  },
+  {
+   "file": "views/rear-ams.png",
+   "sha256": "73d38ef684824efc59f9370b5bf37e00a24450519aaa9eca8f04920c73d44ff0"
+  },
+  {
+   "file": "views/rear-grey.png",
+   "sha256": "afbd10093720658c25e5c5777ca5bfdcfca972bb62965ecb056eaabbefab6175"
+  },
+  {
+   "file": "views/side-ams.png",
+   "sha256": "2c2f575c2099760b055eff10891a588190e26c74cacc965c46f514ee90eee791"
+  },
+  {
+   "file": "views/side-grey.png",
+   "sha256": "ab8299923fddfb44b22d214410e19a0d0704fa1f867a1b463c22154031c2aac8"
+  },
+  {
+   "file": "views/stand-ams.png",
+   "sha256": "b362e6d4922453332c93ab62de1a44492d460948b9ca87cb95c106414502c542"
+  },
+  {
+   "file": "views/stand-grey.png",
+   "sha256": "718ba21fa7365b65d92e762ef9a534a5f05d70b637dc5e09c9bfcca7298b0b86"
+  },
+  {
+   "file": "views/stand-side-ams.png",
+   "sha256": "ce92c389941d089da61b14690b33a5ec9f4471141161cdf621ab24f86846b2e2"
+  },
+  {
+   "file": "views/stand-side-grey.png",
+   "sha256": "602ec391e31f8a210f55b974fe0cb652ae66c551e3fa949edd6e61966973de24"
+  },
+  {
+   "file": "views/table-q34-ams.png",
+   "sha256": "754c88bd4d36561505fd2ec0ac7566ab50776e29984a8ccdf4f18456aa6604e1"
+  },
+  {
+   "file": "views/table-q34-grey.png",
+   "sha256": "794660c6a3668847ca00f3cdc82d7868e3745af146b058603b9b6e52c253da67"
+  },
+  {
+   "file": "views/table-side-ams.png",
+   "sha256": "849fc5589b307011a417f1af360f3e8da94fe2a73809a6e6270db3ae1b678472"
+  },
+  {
+   "file": "views/table-side-grey.png",
+   "sha256": "13d03215bf17b0271d02ee96052cd862d535003a81e2d3cc96b394f250089fec"
+  },
+  {
+   "file": "views/tail-ams.png",
+   "sha256": "1af2632903feb793c129ab5dd8304c9fee140fbd8ddec672f320105202f536e3"
+  },
+  {
+   "file": "views/tail-grey.png",
+   "sha256": "c5be1d216e9c2c4d190b2d6b827697d009a57eb043045c8aa9a19a006a53e3c6"
+  },
+  {
+   "file": "views/wing-le-ams.png",
+   "sha256": "5758eed97d25e6e207e6ed637bedb92a99729bd597fe11e908c27fcb7fdcf8fa"
+  },
+  {
+   "file": "views/wing-le-grey.png",
+   "sha256": "2918eb39f7ebb64620518cb95597a58a9c5c8529a719d5222d77bf3a24a4607f"
+  },
+  {
+   "file": "views/wing-te-ams.png",
+   "sha256": "f64b3b010a264cf2139d4dd3316a658534fa905ee20756065061046374e69cfd"
+  },
+  {
+   "file": "views/wing-te-grey.png",
+   "sha256": "c760aee372a5d8319b6bd850493c6d19b689539d56c942c63cb9f2f7bec6ab56"
+  },
+  {
+   "file": "views/wingroot-ams.png",
+   "sha256": "6c79940c82a05cbd635491a621d2860fb9475daeb808b6e17e444cdfca20cdb2"
+  },
+  {
+   "file": "views/wingroot-grey.png",
+   "sha256": "74d1d1b1f1dca2cc1fa8ac41f51811d847a82cc5dbe8dd2afd09f4fbd36944b1"
+  },
+  {
+   "file": "views/wingtip-ams.png",
+   "sha256": "6081b1c4ad6ed9d5028452be6e8b9f0b1c61c01e77fb82ec93d7d80d9ebf4c2d"
+  },
+  {
+   "file": "views/wingtip-grey.png",
+   "sha256": "c09d7b839aa15b3d44495ba52a32e708cc2f9411ad7f86d71aecb857d4c6bb7f"
+  }
+ ]
+}

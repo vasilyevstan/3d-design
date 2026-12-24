@@ -1,0 +1,202 @@
+{
+ "WR hang A lower": {
+  "name": "WR hang-pose stop contact: WR-leg-lower stop tail face n[1.0, -0.0, 0.03] x WR-bogie-A alloy stop pad face n[-0.38, 0.0, 0.93] (B14 hang body +4.0)",
+  "centroid": [
+   175.188,
+   32.09,
+   4.316
+  ],
+  "box_lo": [
+   175.055,
+   31.62,
+   4.213
+  ],
+  "box_hi": [
+   175.313,
+   32.56,
+   4.425
+  ],
+  "cap_mm3": 0.05,
+  "probe_vol": 0.0189,
+  "normal_b": [
+   -0.38,
+   0.0,
+   0.93
+  ]
+ },
+ "WR hang B lower": {
+  "name": "WR hang-pose stop contact: WR-leg-lower stop tail face n[1.0, 0.0, 0.03] x WR-bogie-B alloy stop pad face n[-0.38, 0.0, 0.93] (B14 hang body +4.0)",
+  "centroid": [
+   175.188,
+   31.19,
+   4.316
+  ],
+  "box_lo": [
+   175.055,
+   30.72,
+   4.213
+  ],
+  "box_hi": [
+   175.313,
+   31.66,
+   4.425
+  ],
+  "cap_mm3": 0.05,
+  "probe_vol": 0.0189,
+  "normal_b": [
+   -0.38,
+   0.0,
+   0.93
+  ]
+ },
+ "WL hang A lower": {
+  "name": "WL hang-pose stop contact: WL-leg-lower stop tail face n[1.0, 0.0, 0.03] x WL-bogie-A alloy stop pad face n[-0.38, 0.0, 0.93] (B14 hang body +4.0)",
+  "centroid": [
+   175.188,
+   -32.09,
+   4.316
+  ],
+  "box_lo": [
+   175.055,
+   -32.56,
+   4.213
+  ],
+  "box_hi": [
+   175.313,
+   -31.62,
+   4.425
+  ],
+  "cap_mm3": 0.05,
+  "probe_vol": 0.0189,
+  "normal_b": [
+   -0.38,
+   0.0,
+   0.93
+  ]
+ },
+ "WL hang B lower": {
+  "name": "WL hang-pose stop contact: WL-leg-lower stop tail face n[1.0, 0.0, 0.03] x WL-bogie-B alloy stop pad face n[-0.38, 0.0, 0.93] (B14 hang body +4.0)",
+  "centroid": [
+   175.188,
+   -31.19,
+   4.316
+  ],
+  "box_lo": [
+   175.055,
+   -31.66,
+   4.213
+  ],
+  "box_hi": [
+   175.313,
+   -30.72,
+   4.425
+  ],
+  "cap_mm3": 0.05,
+  "probe_vol": 0.0189,
+  "normal_b": [
+   -0.38,
+   0.0,
+   0.93
+  ]
+ },
+ "BR hang A lower": {
+  "name": "BR hang-pose stop contact: BR-leg-lower stop tail face n[0.0, 1.0, 0.0] x BR-bogie-A alloy stop pad face n[-0.21, 0.0, 0.98] (B14 hang body +4.0)",
+  "centroid": [
+   193.827,
+   14.285,
+   4.477
+  ],
+  "box_lo": [
+   193.305,
+   13.74,
+   4.336
+  ],
+  "box_hi": [
+   194.329,
+   14.83,
+   4.616
+  ],
+  "cap_mm3": 0.05,
+  "probe_vol": 0.0331,
+  "normal_b": [
+   -0.21,
+   0.0,
+   0.98
+  ]
+ },
+ "BR hang B lower": {
+  "name": "BR hang-pose stop contact: BR-leg-lower stop tail face n[-0.0, -1.0, 0.0] x BR-bogie-B alloy stop pad face n[-0.21, 0.0, 0.98] (B14 hang body +4.0)",
+  "centroid": [
+   193.827,
+   13.235,
+   4.477
+  ],
+  "box_lo": [
+   193.305,
+   12.69,
+   4.336
+  ],
+  "box_hi": [
+   194.329,
+   13.78,
+   4.616
+  ],
+  "cap_mm3": 0.05,
+  "probe_vol": 0.0331,
+  "normal_b": [
+   -0.21,
+   0.0,
+   0.98
+  ]
+ },
+ "BL hang A lower": {
+  "name": "BL hang-pose stop contact: BL-leg-lower stop tail face n[0.0, -1.0, -0.0] x BL-bogie-A alloy stop pad face n[-0.21, 0.0, 0.98] (B14 hang body +4.0)",
+  "centroid": [
+   193.827,
+   -14.285,
+   4.477
+  ],
+  "box_lo": [
+   193.305,
+   -14.83,
+   4.336
+  ],
+  "box_hi": [
+   194.329,
+   -13.74,
+   4.616
+  ],
+  "cap_mm3": 0.05,
+  "probe_vol": 0.0331,
+  "normal_b": [
+   -0.21,
+   0.0,
+   0.98
+  ]
+ },
+ "BL hang B lower": {
+  "name": "BL hang-pose stop contact: BL-leg-lower stop tail face n[0.0, 1.0, 0.0] x BL-bogie-B alloy stop pad face n[-0.21, 0.0, 0.98] (B14 hang body +4.0)",
+  "centroid": [
+   193.827,
+   -13.235,
+   4.477
+  ],
+  "box_lo": [
+   193.305,
+   -13.78,
+   4.336
+  ],
+  "box_hi": [
+   194.329,
+   -12.69,
+   4.616
+  ],
+  "cap_mm3": 0.05,
+  "probe_vol": 0.0331,
+  "normal_b": [
+   -0.21,
+   0.0,
+   0.98
+  ]
+ }
+}

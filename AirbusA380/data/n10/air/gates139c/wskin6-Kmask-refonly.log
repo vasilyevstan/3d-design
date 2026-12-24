@@ -1,0 +1,8 @@
+W-SKIN-v6 f139c-Kmask-refonly: bead envelopes (capsule-union boundaries, exact sdf where bound > 0.015, per colour, arcs incl.; LINE_WIDTH vs E/(hL) median 0.981, 100.0% of 94353 moves within 10%) outside the socket cavities (N, BR, BL, STAND, actual N voids 1, nose bay X 26.60-29.20); (i-a) multi-layer max 0.5494 (<= 0.060) FAIL; (i-b) isolated events 75, max 0.0250 (<= 0.080), max extent of events > 0.060 0.000 (<= 1.0), > 0.060: 0 (<= 3) [] ok; (iii) longest off-seam chain 12 (< 3) FAIL at [16.04, 49.15, 51.53]; seam (width-only) samples 3439 (max 0.0250); all max 0.5494; one-sided layers 0 -> FAIL
+   top >0.055: d 0.5494 layer z 16.04 body [29.46, 0.81, 24.32]
+   top >0.055: d 0.5494 layer z 16.04 body [29.46, -0.81, 24.32]
+   top >0.055: d 0.5494 layer z 16.04 body [29.46, 0.86, 24.32]
+   top >0.055: d 0.5353 layer z 15.92 body [29.44, 0.71, 24.2]
+   top >0.055: d 0.5353 layer z 15.92 body [29.44, -0.71, 24.2]
+   top >0.055: d 0.5353 layer z 15.92 body [29.44, -0.76, 24.2]
+MEMGUARD done rc 0 peak RSS 2.74 GB

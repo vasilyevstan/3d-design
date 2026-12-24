@@ -1,0 +1,89 @@
+Ktongue-f137-r9e-v INPUT male sliced.3mf:1 sha b65caa3c6802 N-leg 7121 moves 178 slabs tools [0, 2] body Z 2.7250..24.1650 | host fore.gcode.3mf:1 sha dda1d89399ab 32551 capsules 110 slabs, P1F stock min Z 8.2752 | deg 8.50 stroke 16.1663 (fully clear: leg top 8.1763 below 8.2752) | window X 14.76..30.64 Y -4.60..4.60 (54 s)
+STEP t 0.100 pairs 0 worst 0.00000 at None mtop None htop None | gap 0.01809 male [29.05184, -1.19] z 23.47521
+STEP t 0.220 pairs 0 worst 0.00000 at None mtop None htop None | gap 0.01782 male [29.0521, -1.19] z 23.47521
+STEP t 0.340 pairs 0 worst 0.00000 at None mtop None htop None | gap 0.01756 male [29.05236, -1.19] z 23.47521
+STEP t 0.460 pairs 0 worst 0.00000 at None mtop None htop None | gap 0.01730 male [29.05262, -1.19] z 23.47521
+STEP t 0.580 pairs 0 worst 0.00000 at None mtop None htop None | gap 0.01703 male [29.05289, -1.19] z 23.47521
+STEP t 0.600 pairs 0 worst 0.00000 at None mtop None htop None | gap 0.01999 male [29.04993, -1.19] z 23.47521
+STEP t 5.320 pairs 5 worst 0.01976 at [27.94501, 0.00625, np.float64(13.63521)] mtop 19.005 htop 13.63521 | gap 0.03117 male [27.74249, -1.92702] z 13.99521
+STEP t 5.340 pairs 4 worst 0.01771 at [27.94354, 0.00625, np.float64(13.63521)] mtop 19.005 htop 13.63521 | gap 0.00084 male [27.78817, 0.22662] z 13.39521
+STEP t 5.360 pairs 4 worst 0.01569 at [27.94206, 0.00625, np.float64(13.63521)] mtop 19.005 htop 13.63521 | gap 0.00380 male [27.78521, 0.22659] z 13.39521
+STEP t 5.380 pairs 4 worst 0.01371 at [27.94058, 0.00625, np.float64(13.63521)] mtop 19.005 htop 13.63521 | gap 0.00675 male [27.78226, 0.22656] z 13.39521
+STEP t 5.400 pairs 4 worst 0.01177 at [27.9391, 0.00625, np.float64(13.63521)] mtop 19.005 htop 13.63521 | gap 0.00971 male [27.7793, 0.22653] z 13.39521
+STEP t 5.420 pairs 3 worst 0.00987 at [27.93762, 0.00625, np.float64(13.63521)] mtop 19.005 htop 13.63521 | gap 0.00255 male [28.02483, 0.2242] z 13.75521
+STEP t 5.440 pairs 8 worst 0.06997 at [27.97716, 0.00625, np.float64(13.63521)] mtop 19.125 htop 13.63521 | gap 0.00551 male [28.02188, 0.22415] z 13.74475
+STEP t 5.460 pairs 7 worst 0.06748 at [27.97568, 0.00625, np.float64(13.63521)] mtop 19.125 htop 13.63521 | gap 0.00255 male [27.8614, -0.22831] z 13.48497
+STEP t 5.480 pairs 7 worst 0.06500 at [27.9742, 0.00625, np.float64(13.63521)] mtop 19.125 htop 13.63521 | gap 0.00551 male [27.85845, -0.22835] z 13.46519
+STEP t 5.500 pairs 6 worst 0.06254 at [27.97272, 0.00625, np.float64(13.63521)] mtop 19.125 htop 13.63521 | gap 0.00150 male [27.68405, 0.22287] z 13.20541
+STEP t 5.520 pairs 6 worst 0.06010 at [27.97124, 0.00625, np.float64(13.63521)] mtop 19.125 htop 13.63521 | gap 0.00446 male [27.68109, 0.22283] z 13.18563
+STEP t 5.540 pairs 6 worst 0.05766 at [27.96977, 0.00625, np.float64(13.63521)] mtop 19.125 htop 13.63521 | gap 0.00741 male [27.67814, 0.2228] z 13.16585
+STEP t 5.560 pairs 10 worst 0.12598 at [28.00889, 0.00625, np.float64(13.63521)] mtop 19.245 htop 13.63521 | gap 0.03327 male [27.75573, -1.9227] z 13.98607
+STEP t 5.580 pairs 10 worst 0.12329 at [28.00741, 0.00625, np.float64(13.63521)] mtop 19.245 htop 13.63521 | gap 0.03373 male [27.75284, -1.9227] z 13.87521
+STEP t 5.600 pairs 10 worst 0.12060 at [28.00593, 0.00625, np.float64(13.63521)] mtop 19.245 htop 13.63521 | gap 0.03418 male [27.75389, -1.92206] z 13.87521
+STEP t 5.620 pairs 10 worst 0.11792 at [28.00445, 0.00625, np.float64(13.63521)] mtop 19.245 htop 13.63521 | gap 0.03468 male [27.75093, -1.92206] z 13.87521
+STEP t 5.640 pairs 10 worst 0.11524 at [28.00298, 0.00625, np.float64(13.63521)] mtop 19.245 htop 13.63521 | gap 0.03518 male [27.74798, -1.92206] z 13.87521
+STEP t 5.660 pairs 10 worst 0.11257 at [28.0015, 0.00625, np.float64(13.63521)] mtop 19.245 htop 13.63521 | gap 0.03566 male [27.74502, -1.92206] z 13.87521
+STEP t 5.680 pairs 11 worst 0.18038 at [27.79824, -0.00221, np.float64(13.27521)] mtop 19.005 htop 13.27521 | gap 0.03614 male [27.74207, -1.92206] z 13.86739
+STEP t 5.700 pairs 11 worst 0.17761 at [27.79677, -0.00221, np.float64(13.27521)] mtop 19.005 htop 13.27521 | gap 0.03668 male [27.74053, -1.92178] z 13.84761
+STEP t 5.720 pairs 11 worst 0.17485 at [27.79529, -0.00221, np.float64(13.27521)] mtop 19.005 htop 13.27521 | gap 0.03721 male [27.74113, -1.92113] z 13.82783
+STEP t 5.740 pairs 11 worst 0.17209 at [27.79381, -0.00221, np.float64(13.27521)] mtop 19.005 htop 13.27521 | gap 0.03775 male [27.73934, -1.92093] z 13.80805
+STEP t 5.760 pairs 11 worst 0.16933 at [27.79233, -0.00221, np.float64(13.27521)] mtop 19.005 htop 13.27521 | gap 0.03837 male [27.7402, -1.92012] z 13.78827
+STEP t 5.780 pairs 11 worst 0.16657 at [27.79085, -0.00221, np.float64(13.27521)] mtop 19.005 htop 13.27521 | gap 0.03897 male [27.7374, -1.92009] z 13.76849
+STEP t 5.800 pairs 12 worst 0.24065 at [27.83039, -0.00221, np.float64(13.27521)] mtop 19.125 htop 13.27521 | gap 0.04181 male [27.72116, -1.92111] z 13.99521
+STEP t 5.820 pairs 12 worst 0.23788 at [27.82891, -0.00221, np.float64(13.27521)] mtop 19.125 htop 13.27521 | gap 0.04260 male [27.72167, -1.92015] z 13.99521
+STEP t 5.840 pairs 12 worst 0.23510 at [27.82743, -0.00221, np.float64(13.27521)] mtop 19.125 htop 13.27521 | gap 0.04344 male [27.71884, -1.92011] z 13.99521
+STEP t 5.860 pairs 12 worst 0.23233 at [27.82595, -0.00221, np.float64(13.27521)] mtop 19.125 htop 13.27521 | gap 0.04432 male [27.71588, -1.92011] z 13.99521
+STEP t 5.880 pairs 11 worst 0.22956 at [27.82448, -0.00221, np.float64(13.27521)] mtop 19.125 htop 13.27521 | gap 0.00193 male [27.79603, 0.00388] z 13.06959
+STEP t 5.900 pairs 11 worst 0.22678 at [27.823, -0.00221, np.float64(13.27521)] mtop 19.125 htop 13.27521 | gap 0.00489 male [27.79307, 0.00384] z 13.04981
+STEP t 5.920 pairs 12 worst 0.30022 at [27.86212, -0.00221, np.float64(13.27521)] mtop 19.245 htop 13.27521 | gap 0.04690 male [27.70702, -1.92011] z 13.87521
+STEP t 5.940 pairs 12 worst 0.29744 at [27.86064, -0.00221, np.float64(13.27521)] mtop 19.245 htop 13.27521 | gap 0.04778 male [27.70763, -1.91901] z 13.97025
+STEP t 5.960 pairs 12 worst 0.29466 at [27.85916, -0.00221, np.float64(13.27521)] mtop 19.245 htop 13.27521 | gap 0.04869 male [27.70502, -1.91889] z 13.87521
+STEP t 5.980 pairs 12 worst 0.29189 at [27.85769, -0.00221, np.float64(13.27521)] mtop 19.245 htop 13.27521 | gap 0.04966 male [27.70554, -1.91769] z 13.87521
+STEP t 6.000 pairs 12 worst 0.28911 at [27.85621, -0.00221, np.float64(13.27521)] mtop 19.245 htop 13.27521 | gap 0.05058 male [27.70499, -1.91691] z 13.87521
+STEP t 6.020 pairs 12 worst 0.28634 at [27.85473, -0.00221, np.float64(13.27521)] mtop 19.245 htop 13.27521 | gap 0.05155 male [27.70203, -1.91691] z 13.87521
+STEP t 6.040 pairs 12 worst 0.30948 at [27.86705, -0.00221, np.float64(13.27521)] mtop 19.365 htop 13.27521 | gap 0.05257 male [27.70252, -1.91565] z 13.87134
+STEP t 6.060 pairs 12 worst 0.30670 at [27.86557, -0.00221, np.float64(13.27521)] mtop 19.365 htop 13.27521 | gap 0.05359 male [27.70095, -1.91513] z 13.85156
+STEP t 6.080 pairs 12 worst 0.30393 at [27.8641, -0.00221, np.float64(13.27521)] mtop 19.365 htop 13.27521 | gap 0.05462 male [27.70058, -1.91416] z 13.83178
+STEP t 6.100 pairs 12 worst 0.30115 at [27.86262, -0.00221, np.float64(13.27521)] mtop 19.365 htop 13.27521 | gap 0.05566 male [27.70022, -1.91319] z 13.812
+STEP t 6.120 pairs 12 worst 0.29837 at [27.86114, -0.00221, np.float64(13.27521)] mtop 19.365 htop 13.27521 | gap 0.05670 male [27.69986, -1.91222] z 13.79222
+STEP t 6.140 pairs 10 worst 0.29560 at [27.85966, -0.00221, np.float64(13.27521)] mtop 19.365 htop 13.27521 | gap 0.00016 male [28.02722, 0.22423] z 13.65244
+STEP t 6.160 pairs 10 worst 0.29292 at [27.85823, -0.00221, np.float64(13.27521)] mtop 19.485 htop 13.27521 | gap 0.00312 male [28.02426, 0.22419] z 13.75266
+STEP t 6.180 pairs 10 worst 0.29014 at [27.85676, -0.00221, np.float64(13.27521)] mtop 19.485 htop 13.27521 | gap 0.00608 male [28.02131, 0.22414] z 13.73288
+STEP t 6.200 pairs 10 worst 0.28736 at [27.85528, -0.00221, np.float64(13.27521)] mtop 19.485 htop 13.27521 | gap 0.00903 male [28.01835, 0.2241] z 13.7131
+STEP t 6.220 pairs 10 worst 0.28459 at [27.8538, -0.00221, np.float64(13.27521)] mtop 19.485 htop 13.27521 | gap 0.01199 male [28.0154, 0.22405] z 13.69332
+STEP t 6.240 pairs 10 worst 0.28181 at [27.85232, -0.00221, np.float64(13.27521)] mtop 19.485 htop 13.27521 | gap 0.01494 male [28.01244, 0.22401] z 13.67354
+STEP t 6.260 pairs 10 worst 0.27904 at [27.85084, -0.00221, np.float64(13.27521)] mtop 19.485 htop 13.27521 | gap 0.01790 male [28.00948, 0.22397] z 13.65376
+STEP t 6.280 pairs 9 worst 0.27626 at [27.84937, -0.00221, np.float64(13.27398)] mtop 19.485 htop 13.27521 | gap 0.07245 male [27.69843, -1.89745] z 13.03521
+STEP t 6.300 pairs 9 worst 0.27349 at [27.84789, -0.00221, np.float64(13.2542)] mtop 19.485 htop 13.27521 | gap 0.07337 male [27.69815, -1.89658] z 13.03521
+STEP t 6.320 pairs 9 worst 0.27071 at [27.84641, -0.00221, np.float64(13.23442)] mtop 19.485 htop 13.27521 | gap 0.07429 male [27.69786, -1.89571] z 13.03521
+STEP t 6.340 pairs 9 worst 0.26794 at [27.84493, -0.00221, np.float64(13.21464)] mtop 19.485 htop 13.27521 | gap 0.07520 male [27.69758, -1.89483] z 13.03521
+STEP t 6.360 pairs 9 worst 0.26516 at [27.84345, -0.00221, np.float64(13.19486)] mtop 19.485 htop 13.27521 | gap 0.07612 male [27.69729, -1.89396] z 13.03521
+STEP t 6.380 pairs 9 worst 0.26239 at [27.84198, -0.00221, np.float64(13.17508)] mtop 19.485 htop 13.27521 | gap 0.07704 male [27.69701, -1.89309] z 13.03521
+STEP t 6.400 pairs 9 worst 0.25962 at [27.8405, -0.00221, np.float64(13.1553)] mtop 19.485 htop 13.27521 | gap 0.07796 male [27.69672, -1.89222] z 13.03521
+STEP t 6.420 pairs 7 worst 0.25674 at [27.83897, -0.00221, np.float64(13.25552)] mtop 19.605 htop 13.27521 | gap 0.06895 male [27.68195, -1.90735] z 13.03521
+STEP t 6.440 pairs 7 worst 0.25397 at [27.83749, -0.00221, np.float64(13.23574)] mtop 19.605 htop 13.27521 | gap 0.07012 male [27.67899, -1.90735] z 13.03521
+STEP t 6.460 pairs 7 worst 0.25119 at [27.83601, -0.00221, np.float64(13.21596)] mtop 19.605 htop 13.27521 | gap 0.07134 male [27.67604, -1.90735] z 13.03521
+STEP t 6.480 pairs 7 worst 0.24842 at [27.83453, -0.00221, np.float64(13.19618)] mtop 19.605 htop 13.27521 | gap 0.07256 male [27.67308, -1.90735] z 13.03521
+STEP t 6.500 pairs 7 worst 0.24565 at [27.83305, -0.00221, np.float64(13.1764)] mtop 19.605 htop 13.27521 | gap 0.07378 male [27.67012, -1.90735] z 13.03521
+STEP t 6.520 pairs 7 worst 0.24287 at [27.83157, -0.00221, np.float64(13.15662)] mtop 19.605 htop 13.27521 | gap 0.07501 male [27.66717, -1.90735] z 13.03521
+STEP t 6.540 pairs 5 worst 0.24010 at [27.8301, -0.00221, np.float64(13.25684)] mtop 19.725 htop 13.27521 | gap 0.07623 male [27.66421, -1.90735] z 12.91521
+STEP t 6.560 pairs 5 worst 0.23733 at [27.82862, -0.00221, np.float64(13.23706)] mtop 19.725 htop 13.27521 | gap 0.07746 male [27.66694, -1.90476] z 12.91521
+STEP t 6.580 pairs 5 worst 0.23455 at [27.82714, -0.00221, np.float64(13.21728)] mtop 19.725 htop 13.27521 | gap 0.07868 male [27.66398, -1.90476] z 12.91521
+STEP t 6.600 pairs 5 worst 0.23178 at [27.82566, -0.00221, np.float64(13.1975)] mtop 19.725 htop 13.27521 | gap 0.07992 male [27.66103, -1.90476] z 12.91521
+STEP t 6.620 pairs 5 worst 0.22901 at [27.82418, -0.00221, np.float64(13.17771)] mtop 19.725 htop 13.27521 | gap 0.08123 male [27.66114, -1.90325] z 12.91521
+STEP t 6.640 pairs 5 worst 0.22624 at [27.82271, -0.00221, np.float64(13.15793)] mtop 19.725 htop 13.27521 | gap 0.08250 male [27.65877, -1.90298] z 12.91521
+STEP t 6.660 pairs 3 worst 0.22346 at [27.82123, -0.00221, np.float64(13.25815)] mtop 19.845 htop 13.27521 | gap 0.08385 male [27.65601, -1.90288] z 12.79521
+STEP t 6.680 pairs 3 worst 0.22069 at [27.81975, -0.00221, np.float64(13.23837)] mtop 19.845 htop 13.27521 | gap 0.08522 male [27.65683, -1.90091] z 12.79521
+STEP t 6.700 pairs 3 worst 0.21792 at [27.81827, -0.00221, np.float64(13.21859)] mtop 19.845 htop 13.27521 | gap 0.08656 male [27.65545, -1.90011] z 12.79521
+STEP t 6.720 pairs 3 worst 0.21515 at [27.81679, -0.00221, np.float64(13.19881)] mtop 19.845 htop 13.27521 | gap 0.08795 male [27.65249, -1.90011] z 12.79521
+STEP t 6.740 pairs 3 worst 0.21237 at [27.81532, -0.00221, np.float64(13.17903)] mtop 19.845 htop 13.27521 | gap 0.08933 male [27.64555, -1.90215] z 12.79521
+STEP t 6.760 pairs 3 worst 0.20960 at [27.81384, -0.00221, np.float64(13.15925)] mtop 19.845 htop 13.27521 | gap 0.09067 male [27.64658, -1.90011] z 12.79521
+STEP t 6.780 pairs 1 worst 0.08205 at [27.86724, -0.00403, np.float64(13.13947)] mtop 19.845 htop 13.15521 | gap 0.09204 male [27.64362, -1.90011] z 12.77947
+STEP t 6.800 pairs 1 worst 0.07956 at [27.86576, -0.00403, np.float64(13.11969)] mtop 19.845 htop 13.15521 | gap 0.09335 male [27.68815, -1.87891] z 13.03521
+STEP t 6.820 pairs 1 worst 0.07708 at [27.86428, -0.00403, np.float64(13.09991)] mtop 19.845 htop 13.15521 | gap 0.09439 male [27.68779, -1.87794] z 13.03521
+STEP t 6.840 pairs 1 worst 0.07462 at [27.8628, -0.00403, np.float64(13.08013)] mtop 19.845 htop 13.15521 | gap 0.09543 male [27.68742, -1.87697] z 13.03521
+STEP t 6.860 pairs 1 worst 0.07217 at [27.86132, -0.00403, np.float64(13.06035)] mtop 19.845 htop 13.15521 | gap 0.09647 male [27.68706, -1.876] z 13.03521
+STEP t 6.880 pairs 1 worst 0.06974 at [27.85985, -0.00403, np.float64(13.04057)] mtop 19.845 htop 13.15521 | gap 0.09750 male [27.68669, -1.87503] z 13.03521
+GATE Ktongue-f137-r9e-v FAIL: complete packed N-leg vs all packed P1F stock on one straight 8.50 deg path, 810 poses t 0..16.1663 step 0.02; intersecting pairs 621 over 85 steps (t 0.1..6.88); worst 0.30948 mm^2 at t 6.04 [27.86705, -0.00221, np.float64(13.27521)] (male top 19.365 host top 13.27521 dz 0.00386); min lateral gap 0.00016 (>= 0.02) at t 6.14 male [28.02722, 0.22423] host [28.02738, 0.22423] z 13.65244; endpoints: seated {'pairs': 0, 'area': 0.0, 'gap': 0.0213, 'gap_at': [29.04862, -1.19], 'z': np.float64(23.47521)} | fully clear {'pairs': 0, 'area': 0.0, 'gap': 9.0, 'gap_at': None, 'z': None}
+Ktongue-f137-r9e-v DONE 90 s
+MEMGUARD done rc 1 peak RSS 0.88 GB

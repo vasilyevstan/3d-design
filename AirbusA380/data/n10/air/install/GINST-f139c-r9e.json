@@ -1,0 +1,54 @@
+{
+ "tag": "GINST-f139c-r9e",
+ "male": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n10/gear/g1/r9/e/prod/sliced.3mf",
+ "male_plate": "1",
+ "male_sha": "b65caa3c6802ddddf31a49234fabd116d5b2e49e344252224dade7525a98fb99",
+ "host": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n10/air/a2/b15/f139c/fore.gcode.3mf",
+ "host_plate": "1",
+ "host_sha": "669ed9a8046c907f032569f1cf7946605436d857c260b2cf3677a8bc3ffed968",
+ "deg": 8.5,
+ "shear": null,
+ "stroke": 16.16626654749025,
+ "ok": true,
+ "pairs": 0,
+ "bad_steps": 0,
+ "worst": {
+  "area": 0.0
+ },
+ "min_gap": {
+  "gap": 0.027897860948879583,
+  "male_xy": [
+   28.53341,
+   1.19
+  ],
+  "host_xy": [
+   28.56131,
+   1.19
+  ],
+  "z": 19.99521,
+  "male_top": 20.925,
+  "host_top": 19.99521,
+  "t": 0.82
+ },
+ "ends": {
+  "0.0": {
+   "pairs": 0,
+   "area": 0.0,
+   "gap": 0.03269,
+   "gap_at": [
+    28.52862,
+    1.19
+   ],
+   "z": 19.99521
+  },
+  "16.16626654749025": {
+   "pairs": 0,
+   "area": 0.0,
+   "gap": 9.0,
+   "gap_at": null,
+   "z": null
+  }
+ },
+ "poses": 810,
+ "seconds": 62
+}
