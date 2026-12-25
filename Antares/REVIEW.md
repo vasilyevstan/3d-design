@@ -4261,3 +4261,39 @@ open.
 
 **NOT JUDGED:** Absolute rear mirror fit, attachment, motion,
 printability or owner acceptance.
+
+## Step 101: recessed upper door seams, RQ43 study
+
+[RQ42 and RQ43 at the same cameras](views/r20/roof-joint.jpg).
+The owner's photographs show a fine line between the windscreen
+rubber and the bright side-window trim. It curves over the front
+doors and continues above the rear doors. RQ43 cuts that line into
+the body on both sides without moving the glass surround or chrome.
+The reviewer saw it at whole-car size in green, most clearly in
+frames 2 and 3. In plain grey the difference is slight.
+
+**Section and joins.** The dark floor is about 0.14 mm wide. Each
+side has 2,463 dark centre samples over 59.81 mm, versus 24 before.
+The recess measures 0.043 mm along the cut direction at 2,433
+full-depth stations per side and tapers at both ends. A painted
+line would pass the colour check but have no depth. The reviewer
+checked the ends separately: the new floor shares 29 edges per side
+with the existing dark channels. The cut adds 3,878 vertices and
+7,756 triangles without changing the patch boundary.
+
+**Source:** `Exterior-study.blend`, 75 meshes, 11 cameras. All 11
+views matched on reopening. Outside a one-pixel margin around the
+edited area, four pixels changed by one level out of 255. The 16
+inherited intersecting pairs still account for 14,200 crossings.
+SHA-256:
+`13462d89e281719fbbb9fa4d8d02bfc5151cc17375187597f4c7544fb935a092`.
+
+**STILL-WRONG:** The bonnet hides about 2.71 mm of the groove in
+frame 7. Its separate seam still stops short of the pillar. In the
+1500 by 930 comparisons the visible post differed from the picks by
+up to four pixels. In frame 6 the largest offsets on the rising
+section were about 0.45, 0.43 and 0.40 mm normal to the projected
+line. They are not physical height errors.
+
+**NOT JUDGED:** The hidden endpoint in the photograph, windscreen
+seal shape, structural clearance, printing, motion or owner acceptance.

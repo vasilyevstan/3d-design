@@ -69,16 +69,16 @@ Round 20 separates the two jobs:
 | `scripts/details_cau.py` | C-AU: roll the upper edges of the rear corner lamps and boot-lid inserts on C-AP (REVIEW.md Step 77). |
 | `scripts/details_lo2.py` | C-LO2: revise the rear lamp colours and lower reflector on C-AU (REVIEW.md Step 78). |
 | `scripts/details_fxg.py` | C-FXG: darken the grille backing and uprights and pick out the two slat edges on C-LO2 (REVIEW.md Step 79). |
-| `Exterior-study.blend` | RQ42: self-contained, editable closed exterior study. The timeline switches between 11 cameras. Not a print file. |
+| `Exterior-study.blend` | RQ43: self-contained, editable closed exterior study. The timeline switches between 11 cameras. Not a print file. |
 | `views/` | Renders of the earlier rounds, which the REVIEW.md history refers to (`views/r19/`); round 20 goes in `views/r20/`. |
 
 ## Status
 
-**Round 20, RQ42 study:** [RQ40 versus RQ42](views/r20/mirror-shells.jpg) shows the new side mirrors. Both housings now have a smooth cheek, a lower edge that follows the door trim and a rounded rim around the recessed mirror. The rear view remains the weakest match.
+**Round 20, RQ43 study:** [RQ42 versus RQ43](views/r20/roof-joint.jpg) shows the recessed door seam beside the windscreen and above the side windows. It meets the existing door joints on both sides. The bonnet hides the lower end in frame 7, where the separate bonnet seam still stops short.
 
-The file opens at the owner's angle (frame 11). Compare the rear three-quarter at 1, front at 2, side at 3, boot lip at 4, rear shoulder and lamps at 5, mouldings and mirrors at 6, windscreen at 7, rear opening at 8, whole rear at 9 and whole front at 10. The Blender file is the source for this study; the earlier scripts do not rebuild it. See REVIEW.md Step 100.
+The file opens at the owner's angle (frame 11). Compare the rear three-quarter at 1, front at 2, side at 3, boot lip at 4, rear shoulder and lamps at 5, mouldings and mirrors at 6, windscreen at 7, rear opening at 8, whole rear at 9 and whole front at 10. The Blender file is the source for this study; the earlier scripts do not rebuild it. See REVIEW.md Step 101.
 
-The [RQ40 two-bar grille](views/r20/front-opening.jpg) and [RQ37 rear window and boot lid](views/r20/rear-sill.jpg) are unchanged.
+The [RQ42 mirrors](views/r20/mirror-shells.jpg), [RQ40 two-bar grille](views/r20/front-opening.jpg) and [RQ37 rear window and boot lid](views/r20/rear-sill.jpg) are unchanged.
 
 Earlier comparisons: [RQ36 lower windscreen and cowl](views/r20/windshield-return.jpg), [RQ34 door frames and quarter lights](views/r20/window-joints.jpg), [RQ33 smoother windscreen backing](views/r20/windshield-bow.jpg), [RQ32 slimmer front pillars](views/r20/windscreen-posts.jpg), [RQ31 roof and shorter rear opening](views/r20/roof-line.jpg), [RQ29 rear surround and backing](views/r20/rear-opening.jpg), [RQ27 wing and door mouldings](views/r20/strip-step.jpg), [RQ24 windscreen base and bonnet](views/r20/scuttle.jpg), [RQ22 rolled boot-lid spoiler](views/r20/boot-edge.jpg), [RQ18 fog lamps and lower intake](views/r20/lower-face.jpg), [RQ16 mirrors and windscreen foot](views/r20/cabin-study.jpg), [RQ14 spoiler ends, rear lamps and plate surround](views/r20/tail-study.jpg), [windscreen foot, wipers and headlamp rims](views/r20/front-study.jpg), [boot lid, spoiler and rear lamps](views/r20/rear-study.jpg), [windscreen, wings and rear bumper](views/r20/screen-and-deck.jpg), [cabin and boot](views/r20/exterior-refinement.jpg) and [lamp seats, trim and lower front return](views/r20/lower-return.jpg).
 
