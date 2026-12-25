@@ -4641,3 +4641,41 @@ still looks soft. Neither the windscreen nor the boot changed.
 
 **NOT JUDGED:** Absolute depth from reflections, printing, opening
 parts or owner acceptance.
+
+## Step 111: tapered lower rear lamp diffusers, RQ119 study
+
+[RQ116 on the left, RQ119 on the right](views/r20/rear-diffusers.jpg).
+The owner's photographs show a pale lower edge to the smoked
+chambers. It breaks at the boot seam and fades towards the plate.
+Twelve clear columns in an independent straight rear photograph
+give a median apparent width of about 0.43 mm at half contrast.
+This is an optical width, not a measurement of lens depth.
+
+The new band is 0.38 mm high across its main span, up from 0.22 mm.
+It narrows around the fixed corners and runs to a point on the boot
+inserts. Only the two rear lens meshes and their materials changed.
+The original vertices stayed in place. No separate trim was added.
+
+**Comparison:** At 600 pixels wide, the blind reviewer preferred the
+new lamps in green in views 1, 5 and 9, slightly in 9. Under alternate
+light, 1 and 5 still favoured the new lamps and 9 tied. Neutral, side
+and low front views tied. After the comparison, a local edge cut
+removed a 0.027 mm spur at each insert end. It changed no whole-rear
+pixels and four rear three-quarter pixels by one level at review size.
+
+**Source:** `Exterior-study.blend`, 72 meshes, 11 cameras. Each of
+the four bands is continuous in 1,001 sections. Both lenses have
+paired edges and no nonadjacent overlaps. The same seven pairs
+account for all 7,277 inherited intersections. All 11 renders match
+after lossless packing and reopening. SHA-256:
+`22deca1264071ca031d9dd1cd0b4338d1d0b84a102518038e725b84990e900d7`.
+
+**STILL-WRONG:** In view 5 the smoked middle looks flat and the red
+inserts too uniform. A smoother windscreen return exposed sky at the
+corners and lost dark edging, so it was not installed. Two new rear
+angles did not resolve a change to the integrated spoiler end beyond
+the uncertainty in the photographs. The boot, plate and screen
+retain their RQ116 shapes.
+
+**NOT JUDGED:** Lens depth, absolute spoiler depth, printing, opening
+parts or owner acceptance.
