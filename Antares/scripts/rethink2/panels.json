@@ -1,0 +1,582 @@
+{
+ "note": "Per-panel P-spline refit (r20 rethink cycle 1). Read by scripts/panels.py; numbers from the binding ruling (lead/RULING.md sections 3, 4, 6).",
+ "source": {
+  "blend": "Exterior-study.blend",
+  "body": "body",
+  "paint_material": "Matte"
+ },
+ "features": {
+  "dihedral_deg": 20.0,
+  "rings": 3,
+  "trim_clear_mm": 0.35,
+  "boundary_weight": 1000.0,
+  "boundary_move_max_mm": 0.02
+ },
+ "swage": {
+  "x_from": -69.5,
+  "x_to": -41.0,
+  "step": 0.5,
+  "y_lo": 8.0,
+  "y_hi": 22.8,
+  "band_mm": 0.75,
+  "spline_resid_max_mm": 0.05
+ },
+ "bonnet": {
+  "box": [
+   -76.0,
+   -41.35,
+   -24.6,
+   24.6,
+   22.0,
+   40.0
+  ],
+  "nz_min": 0.15,
+  "seed": [
+   -55.0,
+   0.0,
+   29.0
+  ],
+  "h": 1.5,
+  "lam": 0.3
+ },
+ "wing": {
+  "box": [
+   -63.5,
+   -32.3,
+   -30.0,
+   -10.0,
+   12.5,
+   40.0
+  ],
+  "ny_max": -0.05,
+  "seed": [
+   -50.0,
+   -26.0,
+   24.0
+  ],
+  "h": 2.0,
+  "lam": 0.3,
+  "shoulder_split_deg": 3.0,
+  "shoulder_top_deg": 62.0,
+  "shoulder_side_deg": 86.0,
+  "shoulder_band_mm": 0.5
+ },
+ "fallbacks": [
+  {
+   "h_bonnet": 1.5,
+   "h_wing": 2.0,
+   "lam_mult": 1.0
+  },
+  {
+   "h_bonnet": 2.0,
+   "h_wing": 2.0,
+   "lam_mult": 1.0
+  },
+  {
+   "h_bonnet": 2.5,
+   "h_wing": 2.5,
+   "lam_mult": 3.0
+  }
+ ],
+ "deviation": {
+  "note": "Variant D, approved by Amendment 1: ruled lam 0.3 nearly interpolates and leaves the waves; lam 100 is the best tested smoothing.",
+  "h_bonnet": 1.5,
+  "h_wing": 2.0,
+  "lam_bonnet": 100.0,
+  "lam_wing": 100.0
+ },
+ "move": {
+  "p99_max_mm": 0.35,
+  "max_mm": 0.6
+ },
+ "trim": {
+  "reseat_within_mm": 1.0,
+  "gap_change_max_mm": 0.03
+ },
+ "lid": {
+  "stations_y": [
+   0,
+   6,
+   12,
+   18
+  ],
+  "R_max_mm": 0.6,
+  "crest_z": 30.93,
+  "crest_tol_mm": 0.1,
+  "undercut_min_mm": 0.12
+ },
+ "gs": {
+  "ctl_pb_path": "work/V_pb.npy",
+  "stations_x": [
+   -65,
+   -55,
+   -45,
+   -35
+  ],
+  "kink_tol_frac": 0.3,
+  "pos_tol_mm": 0.2,
+  "kink_min": 0.2,
+  "ctl_pb_src": "/Volumes/BigMac_Ext/copilot_tmp/antares_r20/rethink/spikeC/V_pb.npy",
+  "ctl_pb_sha256": "487751e1c34ec701593d49a299839afaa9ba1df04213685abb2e8e074d7e68d2",
+  "ctl_pb_note": "run_all1b copies ctl_pb_src into OUT/work/V_pb.npy and checks the sha; every later step reads the OUT copy (ctl_pb_path, relative to OUT)"
+ },
+ "gr": {
+  "frames": {
+   "11": 2,
+   "2": 3,
+   "1": 4
+  },
+  "res": [
+   1500,
+   930
+  ],
+  "offsets": [
+   3,
+   6,
+   12
+  ],
+  "p95_max_deg": 3.0,
+  "tile_p90_max_deg": 5.0,
+  "tile": 8,
+  "tile_stride": 4,
+  "tile_min_valid": 4,
+  "dir_min_valid": 9,
+  "min_panel_px": 64,
+  "coverage_min": 1.0,
+  "band_px_rings": 3,
+  "ripple": {
+   "amp_mm": 0.12,
+   "kx": 0.88,
+   "ky": 0.475,
+   "wavelength_mm": 3.2,
+   "sigma2_mm2": 9.0
+  }
+ },
+ "deviation_fallbacks": [
+  {
+   "note": "fallback 1 on D: h 2.0",
+   "h_bonnet": 2.0,
+   "h_wing": 2.0
+  },
+  {
+   "note": "fallback 2 on D: h 2.5, lambda x3",
+   "h_bonnet": 2.5,
+   "h_wing": 2.5,
+   "lam_bonnet": 300.0,
+   "lam_wing": 300.0
+  }
+ ],
+ "gr2": {
+  "note": "Amendment 1: reflection residual against a smooth fit of itself",
+  "frames": [
+   11,
+   2,
+   1
+  ],
+  "band_mm": 1.0,
+  "knot_mm": 8.0,
+  "lam": 1.0,
+  "min_fit_px": 64,
+  "p95_floor_deg": 1.0,
+  "tile_floor_deg": 1.5,
+  "quad_offset_mm": 0.3,
+  "ripple_amps_mm": [
+   0.12,
+   0.03
+  ],
+  "candidate_tags": [
+   "G",
+   "RIP12",
+   "RIP03",
+   "CTLREP"
+  ]
+ },
+ "gl": {
+  "photos": [
+   "photo-side",
+   "photo-front",
+   "photo-rear-left"
+  ],
+  "p90_max_mm": 0.3,
+  "max_mm": 0.6,
+  "worse_max_mm": 0.1,
+  "cam11_px_max": 2.0,
+  "cam11_width": 600,
+  "anchor_max_mm": 0.2,
+  "render_width": 2000,
+  "cam11_frame": 11,
+  "anchor_objects": [
+   "tyre_F",
+   "tyre_R",
+   "rim_F",
+   "rim_R",
+   "dlo_chrome",
+   "b_pillar",
+   "win_return",
+   "headlamp",
+   "indicator",
+   "front surround",
+   "lamp_frame_top",
+   "strip_side",
+   "bumper_front_skin",
+   "bumper_rear_skin",
+   "tail_lamp_p1_lens",
+   "tail_panel_p1_lens"
+  ],
+  "ctl_shift_px": 8,
+  "ctl_droop_mm": 0.5,
+  "ctl_tyre": "tyre_F",
+  "body_only_views": [
+   "photo-side"
+  ],
+  "wheel_prefixes": [
+   "tyre",
+   "rim",
+   "disc",
+   "wheel",
+   "nut",
+   "liner"
+  ]
+ },
+ "gt": {
+  "nonmanifold_max": 156,
+  "thin_min_mm": 0.4,
+  "ctl_bump_mm": 0.1,
+  "thin_tol_mm": 0.005,
+  "thin_active_iters": 6
+ },
+ "build": {
+  "blend_name": "antares_cycle1.blend",
+  "blend_name_1b": "antares_cycle1b.blend"
+ },
+ "renders": {
+  "frames": [
+   11,
+   2,
+   1,
+   4
+  ]
+ },
+ "blender": "/Applications/Blender.app/Contents/MacOS/Blender",
+ "sheets": {
+  "font": "/System/Library/Fonts/Helvetica.ttc",
+  "photo_for_frame": {
+   "11": "silver-front-left.jpg",
+   "02": "photo-front.png",
+   "01": "photo-rear-left.png",
+   "04": "white-5.jpg"
+  },
+  "note": "photo-beside sheet only when a photo folder is passed; it must never enter the repo"
+ },
+ "a2": {
+  "note": "Amendment 2.1 (released boundaries); numbers from lead/RULING.md A2.1",
+  "boundary_weight": 10.0,
+  "boundary_cap_mm": 0.15,
+  "sample_band_mm": 2.0,
+  "crease_tol_deg": 2.0,
+  "join_jump_deg": 0.5,
+  "fade_mm": 4.0,
+  "curve_knot_mm": 3.0,
+  "curve_lam": 0.1,
+  "curve_step_mm": 0.25,
+  "curve_move_max_mm": 0.15,
+  "curve_line_mm": 0.08,
+  "wing_joint_lam": 1.0,
+  "wing_joint_note": "Deviation: the joint wing fit (top + shoulder + side, one P-spline, h 2.0) at the D lambda 100 moves the shoulder 1.11 mm (p99 0.86), over the move limit (p99 0.35, max 0.6); lambda 10 max 0.67, 5 p99 0.37, 3 p99 0.27/max 0.36 but tilts wing-side faces 20-26 deg against the clipped arch-lip rows; lambda 1: p99 0.18, max 0.21",
+  "sliver_height_mm": 0.02,
+  "bonnet_detail_joint": true,
+  "curve_sigma_mm": 2.5,
+  "curve_taper_mm": 3.0,
+  "bonnet_lam": 10.0,
+  "bonnet_lam_note": "lam 100 (cycle-1 D) with released rows sagged the bonnet front crown inward 0.34 mm (cap pinned at 0.15 at the edge row); lam 10 keeps p99 0.20, max 0.29"
+ },
+ "a3": {
+  "note": "Amendment 3 crease/swage/join instrument",
+  "step_mm": 2.0,
+  "band_lo_mm": 0.4,
+  "band_hi_mm": 1.5,
+  "rms_max_mm": 0.02,
+  "min_pts": 5,
+  "tol_crease_deg": 2.0,
+  "tol_join_deg": 0.5,
+  "valid_min": 0.9,
+  "near_edit_mm": 1.5,
+  "crease_min_pts": 8,
+  "crease_line_ratio": 0.35
+ },
+ "blind": {
+  "diff_thresh": 2,
+  "margin_px": 40,
+  "min_width_px": 500,
+  "gap_px": 24
+ },
+ "gl1": {
+  "note": "A2.3 G-L1 model vs RQ81 silhouette",
+  "frames": [
+   1,
+   2,
+   3,
+   11
+  ],
+  "res": [
+   1500,
+   930
+  ],
+  "aa": "8",
+  "dilate_px": 10,
+  "out_p99_px": 1.0,
+  "out_max_px": 2.0,
+  "in_max_mm": 0.15,
+  "proj_stride": 1,
+  "photo_views": [
+   "photo-side"
+  ]
+ },
+ "c2": {
+  "note": "Amendment 4 cycle 2: per-panel Catmull-Clark cage fit that replaces the panel triangles",
+  "level": 3,
+  "lams": [
+   0.01,
+   0.03,
+   0.1
+  ],
+  "swage_crease": 0.5,
+  "swage_crease_fallback": 1.0,
+  "lip_crease": 1.0,
+  "wall_mm": 0.3,
+  "shut_data_clear_mm": 0.5,
+  "w_boundary": 100,
+  "w_lip": 30.0,
+  "iters": 6,
+  "bonnet": {
+   "nu": 10,
+   "n_centre": 4,
+   "n_side": 3,
+   "seed": [
+    -55.0,
+    -5.0,
+    29.0
+   ],
+   "grille_ymax": 9.3,
+   "grille_box": [
+    -73.0,
+    -71.0,
+    -9.6,
+    9.6,
+    19.5,
+    20.6
+   ],
+   "rear_box": [
+    -43.5,
+    -40.0,
+    -21.0,
+    21.0,
+    28.0,
+    31.5
+   ],
+   "rear_groove_ymax": 20.2,
+   "front_offset_mm": 0.6,
+   "side_extra": [
+    0.12
+   ]
+  },
+  "wing": {
+   "nu": 9,
+   "nv": 3,
+   "seed": [
+    -50.0,
+    -25.5,
+    26.0
+   ],
+   "crease_x": [
+    -65.5,
+    -32.4
+   ],
+   "crease_z": [
+    21.4,
+    25.6
+   ],
+   "door_box": [
+    -32.4,
+    -31.9,
+    -27.0,
+    -24.6,
+    23.0,
+    30.5
+   ],
+   "bead_switch_x": -65.5,
+   "w_membrane": 0.1,
+   "corner_door": 1,
+   "rear": "shut"
+  },
+  "seam_trim": "shut_bonnet",
+  "beads": [
+   "lamp_frame_top",
+   "ind_frame_top"
+  ],
+  "step_groove_max_mm": 0.2,
+  "step_joint_max_mm": 0.05,
+  "dev_p99_mm": 0.35,
+  "dev_max_mm": 0.6,
+  "blend_name": "antares_cycle2.blend",
+  "joint_fade_mm": 1.0,
+  "foot_mm": 0.15,
+  "rigid_res_mm": 0.03,
+  "w_ring": 1.0,
+  "corner_crease": 1.0,
+  "w_membrane": 0.1,
+  "reseat_iters": 12,
+  "front_check": {
+   "note": "A4.2 bonnet front in the side (cam 3) and cam 2 silhouettes",
+   "frames": [
+    3,
+    2
+   ],
+   "x_range": [
+    -76.0,
+    -60.0
+   ],
+   "max_mm": 0.15,
+   "mean_mm": 0.05
+  }
+ },
+ "fc": {
+  "note": "P3 front-clip spike (Amendment 6). Displacement-only on the input topology; region x -76..-41.5.",
+  "region": {
+   "x_min": -76.0,
+   "x_max": -41.5,
+   "y_abs_max": 29.5,
+   "z_min": 15.0
+  },
+  "master": {
+   "knot_mm": 3.0,
+   "lambda": 0.02,
+   "data_nz_min": 0.35,
+   "data_trim_clear_mm": 0.6,
+   "box": [
+    -80.0,
+    -38.0,
+    -31.0,
+    31.0
+   ]
+  },
+  "swage_band": {
+   "knot_mm": 3.0,
+   "x_from": -72.0,
+   "x_to": -40.0,
+   "widths_mm": [
+    0.15,
+    0.25,
+    0.4,
+    0.6
+   ],
+   "lambda_A": 500.0,
+   "win_x0": -71.5,
+   "win_mm": 1.5
+  },
+  "fade": {
+   "trim_clear_mm": 0.3,
+   "trim_mm": 3.0,
+   "nz_lo": 0.4,
+   "nz_mm": 0.3,
+   "side_mm": 3.0,
+   "rear_mm": 3.0,
+   "skin_res_lo_mm": 0.15,
+   "skin_res_mm": 0.15,
+   "lip_keep_mm": 1.0,
+   "lip_mm": 1.5
+  },
+  "frozen_trims": [
+   "headlamp",
+   "indicator",
+   "lamp_frame_top",
+   "lamp_frame_low",
+   "lamp_frame_in",
+   "ind_frame_top",
+   "ind_frame_low",
+   "lamp_ledge",
+   "bumper_front_skin",
+   "spoiler_front",
+   "strip_front",
+   "foglamp_p1_lens",
+   "plate_front_p1_lens",
+   "front surround",
+   "arch_lip_F",
+   "liner_F",
+   "liner_wall_F",
+   "tub",
+   "tyre_F",
+   "rim_F",
+   "mirror",
+   "mirror_neck",
+   "mirror_glass",
+   "wiper_l",
+   "wiper_r",
+   "repeater",
+   "strip_side",
+   "dlo_chrome",
+   "win_return"
+  ],
+  "recut_trims": [
+   "shut_bonnet"
+  ],
+  "seam": {
+   "station_mm": 0.25,
+   "smooth_resid_max_mm": 0.1,
+   "ruling_tol_mm": 0.15
+  },
+  "swage_check": {
+   "x": [
+    -70.0,
+    -66.0,
+    -55.0
+   ],
+   "half_chord_mm": 4.0,
+   "tol_mm": 0.05,
+   "cont_x": [
+    -70.0,
+    -60.0
+   ],
+   "cont_step_mm": 0.5
+  },
+  "gates": {
+   "dev_max_mm": 0.3,
+   "nonmanifold_max": 156,
+   "dev_ctl_bump_mm": 0.35
+  },
+  "renders": {
+   "frames": [
+    2,
+    11,
+    10
+   ],
+   "width": 2000,
+   "closeup_width": 2000
+  },
+  "lip": {
+   "station_mm": 0.5,
+   "s_in": -0.75,
+   "s_out": 0.9,
+   "drop_frac_min": 0.6,
+   "edge_drop_mm": 1.2,
+   "edge_dev_max_mm": 0.15,
+   "edge_d2_max_mm": 0.1,
+   "smooth_resid_max_mm": 0.15,
+   "ctl_span_mm": [
+    12.0,
+    18.0
+   ],
+   "edge_d2_extra_mm": 0.05,
+   "sect_tol_mm": 0.05,
+   "sect_frac_min": 0.95,
+   "sect_max_mm": 0.1
+  },
+  "shut": {
+   "x_to": -60.0,
+   "centre_dev_max_mm": 0.15,
+   "centre_d2_max_mm": 0.02,
+   "height_tol_mm": 0.03
+  },
+  "base_tag": "rq116"
+ }
+}
