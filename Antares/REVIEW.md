@@ -4297,3 +4297,41 @@ line. They are not physical height errors.
 
 **NOT JUDGED:** The hidden endpoint in the photograph, windscreen
 seal shape, structural clearance, printing, motion or owner acceptance.
+
+## Step 102: five-window alloy wheels, RQ47 study
+
+[RQ43 and RQ47 at the same cameras](views/r20/wheel-faces.jpg).
+The straight cuts and raised centre of the old wheels made them
+look like a star in the side view. The owner's photographs show
+nearly parallel spokes, curved openings and recessed bolts. RQ47
+models those shapes on all four wheels. The independent reviewer
+saw the improvement at whole-car size, most clearly in frame 3.
+The tyres, wheel angles, stance and body stay as in RQ43.
+
+**Openings and rim.** In the side view, rays at a radius of 5.5 mm
+now see one continuous opening through to the dark backing in each
+of the ten visible windows. The old outer chords split all ten
+into two slivers. The centre of each opening spans about 4.00 to
+5.67 mm in radius. The bolt heads sit 0.16 mm below the face.
+A return behind the rim hides a second, unintended slit visible
+in the first version. The rim and face are still separate pieces.
+
+**Source:** `Exterior-study.blend`, 75 meshes, 11 cameras. All views
+matched on reopening. No pixels changed outside the projected
+wheel bounds plus two pixels. Including the old wheel assemblies
+in the same 2,715-pair check exposed 9,313 crossings in 28 pairs
+missing from the previous count. The replacements remove those;
+the same 14,200 crossings in 16 other pairs remain.
+SHA-256:
+`6b5facc7927b35ec491b1b7a6f1dc043261aee35474dedb03001d8718b6590a5`.
+
+**STILL-WRONG:** The near front wheel in frame 2 looks too uniform
+in the bolt wells and some openings narrow at that angle. Compared
+with the side photograph, the rear and front bolt-circle centres
+differ by 0.218 and 0.169 mm and the rear rim diameter is 0.159 mm
+larger. These differences are within the 0.249 mm maximum side
+registration error. The pale arcs inside the wheel wells remain.
+The windscreen foot and boot spoiler have not changed.
+
+**NOT JUDGED:** Brake details, loaded tyre fit, printing, moving
+parts or owner acceptance.
