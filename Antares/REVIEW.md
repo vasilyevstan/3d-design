@@ -4095,3 +4095,44 @@ seam (0.67–0.70 mm). The windscreen foot and spoiler ends remain open.
 
 **NOT JUDGED:** Full-length trim support, far-side absolute photo fit,
 glass optics, moving doors or printability. This is a closed study.
+
+## Step 97: lower windscreen and cowl, RQ36 study
+
+[RQ34 versus RQ36](views/r20/windshield-return.jpg). Both lower
+corners now turn into the cowl. The seal reaches across the crease
+to the outer bank instead of leaving a triangle of paint exposed.
+The independent reviewer saw a modest improvement in the whole car
+at 600 pixels in frame 2, in neutral as well as green. RQ35's rear
+shoulder trials introduced ripples and were not used.
+
+Across nine rows in frame 7, the mean absolute offset of the near
+opening edge from the owner's photograph fell from 11.00 to 1.56
+pixels. The backing did not move; the seal covers more of it. Relative
+to the bonnet shut, the excess strip of paint at four columns fell
+from 27/34/31/29 to 7/12/9/7 pixels. Much of that is the dark finish
+on the extended cowl, not movement of the sheet metal.
+
+In the same 23 by 20 pixel corner crop, rays hitting the seal rather
+than the body rose from 263 to 414. A shorter seal covered only 305.
+Under fixed neutral lighting, 59, 0 and 38 pixels respectively reached
+mean brightness 160 out of 255. The installed lower bearing measured
+0.00246–0.04233 mm to the body at 21,450 samples across both sides.
+Rolling just the leading edge limited the added wing depression to
+0.00105 mm, compared with 0.01288 mm for a deeper cowl.
+
+**Source:** `Exterior-study.blend`, 81 meshes, 11 cameras. All views
+matched on reopening. The same 22 pairs account for 15,003 inherited
+triangle crossings. The front side outline, wipers, vents, upper
+windscreen and rear body are unchanged. SHA-256:
+`a00518848154b2b9cd6beffb9d2f31fa07ba7280568b2c4039b5135cf724e501`.
+
+**STILL-WRONG:** Frame 7 shows a heavier dark corner, a crease at the
+end of the seal and two small slivers of opaque backing, not sky.
+The slivers grew by 1.28 and 0.24 square pixels at native resolution.
+The apparent far bonnet shut remains offset by 0.67 and 0.56 mm in
+projection; reflections make its identity uncertain. The near paint
+strip still looks up to 0.44 mm too long in projection. The rear
+shoulder and the ends of the spoiler remain open questions.
+
+**NOT JUDGED:** Absolute glazing shape, the far reflective line,
+moving parts, printability or owner acceptance.
