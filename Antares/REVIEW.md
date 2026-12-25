@@ -4407,3 +4407,42 @@ seam still show in close-up. The windscreen and spoiler are unchanged.
 
 **NOT JUDGED:** Arbitrary viewing angles, shell watertightness,
 printing, moving parts or owner acceptance.
+
+## Step 105: windscreen and front roof edge, RQ58 study
+
+[RQ49 and RQ58 at the same cameras](views/r20/header-study.jpg).
+The previous windscreen arched too high between the front pillars.
+At the same image columns in the owner's front photograph, the visible
+paint-to-seal edge bowed 0.672 mm from the straight line joining its
+ends. It now bows 0.302 mm, against 0.250 mm in the photograph.
+Two other front views support the flatter shape, not a change to the
+height of the whole roof. In profile, the largest excess height over
+the upper windscreen and roof entry fell from 0.557 to 0.242 mm.
+
+**Shape and fit.** The front roof edge, seal and backing move together.
+The first trial looked better at whole-car size but the inner seal
+turned 4.57 degrees in one step. The reviewer caught this on the
+inside of the roll. Carrying the section together into each fixed
+pillar reduced the largest turn across all eight visible strips to
+1.92 degrees. The hidden lip follows the roof facets at both corners.
+Across 21,120 samples, the nearer of the two lip ends was at most
+0.0464 mm from the body or backing. This does not mean both ends
+touch. The independent reviewer accepted the correction. It is
+clearest from the front and subtler at the owner's low angle.
+
+**Source:** `Exterior-study.blend`, 75 meshes, 11 cameras. All views
+matched on reopening. Only the body, backing and front seal coordinates
+changed. The roof crown, lower windscreen, wipers, wheels and stance
+are unchanged. The same ten pairs account for 8,680 inherited crossings
+over 2,746 tested pairs, none at the new joint.
+SHA-256:
+`85da26924f7aa2f970c299825efa28b57ab3deb2ccfefdad7707a84a81480e92`.
+
+**STILL-WRONG:** Frame 6 shows a small raised end to the seal in
+profile. Under reflection lighting a broad oval remains across the
+upper backing. The largest judged discrepancies are 0.242 mm in
+profile, 0.237 mm on the near half of the front view and 0.094 mm
+in the arc relative to its end line. The boot spoiler is unchanged.
+
+**NOT JUDGED:** Exact alignment on the far side, equivalence of
+reflections to real glass, printing, moving parts or owner acceptance.
