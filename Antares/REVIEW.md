@@ -4484,3 +4484,44 @@ rolled boot lip are unchanged.
 
 **NOT JUDGED:** Light transmission, reflector depth, printing,
 opening parts or owner acceptance.
+
+## Step 107: smoother boot face and integrated plate recess, RQ81 study
+
+[RQ77 and RQ81 from the same cameras](views/r20/boot-face.jpg).
+In frame 9 the plate now sits in the rear panel without the two pale
+uprights. Frame 5 shows a smoother painted face below the spoiler.
+The independent reviewer saw both changes at whole-car size in neutral
+grey and dark green. The lamps, bumper and rolled lip did not move.
+
+**Drawing and fit.** The hollow at the centre of the boot face fell
+from 0.189 to 0.034 mm relative to a straight line between its ends.
+All 220 measurements of the spoiler crest and undercut stayed the same.
+The new recess replaces three overlapping parts. The 16 × 3.60 mm
+blank curves with the panel and sits 0.40 mm lower. Relative to the
+bright strip, the 90th-percentile height errors in two photographs
+fell from 0.793 to 0.414 mm and from 0.484 to 0.080 mm. These are
+local proportions scaled by plate height, not measured rear depths.
+
+**Join.** The first mesh had matching points but different triangle
+diagonals on the two sides. Matching the diagonals removed a 3.17°
+kink without moving the surface points. The largest change of face
+angle across the 402 shared edges is now 0.0243°. The maximum third
+difference across the joins is 0.0212 mm. In profile, two rays that
+used to hit the old pocket now pass outside the outline, not through
+the body.
+
+**Source:** `Exterior-study.blend`, 72 meshes and 11 cameras. All 11
+views matched on reopening. Removing the old parts eliminated 1,403
+crossings, leaving 7,277 inherited crossings over 2,563 tested pairs.
+No new crossings or open body edges. SHA-256:
+`456bacc4539e1f9c616df996897fd62e89a3c93290b12afd16045208d395ef10`.
+
+**STILL-WRONG:** Frame 5 still shows a soft outer shoulder. The profile
+at the foot of the rear window remains 0.359 mm low. Removing the old
+pocket moved the local side outline inward by up to 0.171 mm. The
+largest remaining hollow across the boot face is 0.081 mm. The latter
+two are model measurements, not photo errors. The windscreen and
+spoiler ends still need work.
+
+**NOT JUDGED:** Exact rear depth from the photographs, printing,
+opening parts or owner acceptance.
