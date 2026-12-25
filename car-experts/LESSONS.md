@@ -421,3 +421,28 @@ of the matching section, with the candidate and the evidence.
   plate, which hid the near lamp's curled end until the challenger re-cut it.
 - **Look at the join a fix creates, not only the fix.** Sinking the spoiler ends passed the section rule, but it
   stopped the dark trim short of the wheel arch and showed a pale strip of body underside.
+
+## Round 20 rethink: smoothing a sculpted mesh, and two sessions on one car (after owner remark R46)
+- **A dense sculpted mesh cannot be smoothed panel by panel.** Spline refits of single panels (cycles 1 and 1b) and a
+  cage refit (cycle 2) calmed the panel centres. But every join with the kept mesh showed: the seams faded, the lips at
+  the lamp corners went ragged, and the wing shading turned angular where positions matched but normals did not.
+  One continuous surface over the bonnet and wings removed the joins but softened the swages by 0.02–0.07 mm, the
+  fault the blind reviewer had already named.
+- **Vertex fairing does not reach the lumps you can see.** On 1.3 M vertices, Taubin fairing only reaches wavelengths
+  of about √(iterations) × edge length. 300 iterations changed nothing visible, and 1500 made it worse.
+- **Prove a reflection or crease instrument on its own controls before gating on it.** C03 G-R, the A2/A3 crease
+  checks, G-R2 and the absolute photo outlines all failed their own controls, and most of a day went into instruments
+  instead of shape. Report them, and gate on a control-valid blind check.
+- **Blind checks need crops, identical pairs and must-lose controls.** On whole frames, reviewers invented differences
+  between identical renders. With crops, two nulls, an erased-line control and a ragged-edge control, about one
+  reviewer per run failed a control, and its answers were void.
+- **A measured gain the blind reviewer cannot see is not a change the owner will see.** The windscreen corners moved
+  0.6–0.9 mm onto the photo targets and tied in all three registered photo comparisons. The rear bumper could move
+  only 0.18–0.33 mm. Stop such packets early.
+- **Check that the targets fit the construction before building.**
+  - The spoiler's ruled R 1.4 roll could not reach a silhouette point below its own face top.
+  - The bumper targets lay inside the body. The pointed shoulder in the photo belonged to the trim strip and to the
+    bumper's wrap about 12 mm off centre, not to the centreline.
+- **One car, one loop.** A second session published bonnet, lamp, spoiler and sill steps while this loop was building
+  the same regions. Two of this loop's packets were overtaken before they finished, and none shipped. See PROCESS.md,
+  round 20 rule 7.

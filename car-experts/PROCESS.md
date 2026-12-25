@@ -64,6 +64,12 @@ builds it once.
      with a new gate, a new metric or a dispute under 0.3 mm.
    - One builder and one challenger per round. The full panel only at the first design-book exit, the first build,
      each owner remark and every fifth cycle.
+7. **One loop per car.**
+   - Before dispatching a packet, read `git log` on `main` and the latest REVIEW Step's STILL-WRONG list. If another
+     session is already working on that region, or has it next, pick a different one.
+   - Build each packet as a script that runs on any base. Before publishing, re-run it on whatever `main` holds.
+   - Stop a packet as soon as it is overtaken. Also stop it once the change it can still make is below what a
+     control-valid blind reviewer can see.
 
 ## Round 19 loop (Phase A; superseded by round 20; it superseded the round-18 loop and region rebuilds below)
 Adopted after five models deliberated the owner's "more skewed and way worse" (Antares REVIEW.md, Step 50). It is the
