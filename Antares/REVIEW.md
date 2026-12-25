@@ -4679,3 +4679,39 @@ retain their RQ116 shapes.
 
 **NOT JUDGED:** Lens depth, absolute spoiler depth, printing, opening
 parts or owner acceptance.
+
+## Step 112: smoother turn into the integrated boot spoiler, RQ121 study
+
+[RQ119 on the left, RQ121 on the right](views/r20/boot-roll.jpg).
+The earlier side trace stopped before the very end of the lid. Following
+the outside edge in the owner's photographs, rather than the reflection
+below it, revealed a flat shelf above the lamps. Opposite profiles of
+one other car support the rounded outline but do not set its dimensions.
+
+A cubic curve joins the deck to the rolled edge. The centre of the roll
+moves 0.22 mm forward and 0.37 mm down. The change fades to zero at
+19.6 mm either side of centre, before the shut. The return underneath
+is still 0.121 to 0.153 mm deep through the inner 18 mm on each side.
+The quarters, lamps, plate, bonnet and cabin did not move.
+
+**Comparison:** Peak outward error measured across the side outline
+fell from 0.757 to 0.340 mm. In the other direction the peak distance
+fell from 0.617 to 0.319 mm. At 600 pixels wide the blind reviewer
+preferred the new profile in green and under alternate light. Neutral
+tied. Both rear details favoured the single roll in green and neutral.
+The whole rear views tied. The owner's low front view is pixel-identical.
+
+**Source:** `Exterior-study.blend`, 72 meshes, 11 cameras. The changed
+skin has no nonadjacent intersections. The same seven part pairs account
+for all 7,277 inherited intersections. All 11 renders match after lossless
+packing and reopening. SHA-256:
+`822782f9c345a885a509a79ac5ab201b820ef953f168dad790e5937daf26712a`.
+
+**STILL-WRONG:** The side tip still projects up to 0.340 mm beyond the
+trace. The adjacent wall and earlier deck trace differ by up to 0.169
+and 0.151 mm respectively. The improvement survives the camera and
+edge-picking errors separately, but not every combination of their
+extremes. The upper windscreen corners still look too round.
+
+**NOT JUDGED:** Exact factory radius, printing, opening parts or owner
+acceptance.
