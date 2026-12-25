@@ -4525,3 +4525,41 @@ spoiler ends still need work.
 
 **NOT JUDGED:** Exact rear depth from the photographs, printing,
 opening parts or owner acceptance.
+
+## Step 108: satin silver wheel faces and rims, RQ89 study
+
+[RQ81 and RQ89 from the same cameras](views/r20/wheel-silver.jpg).
+The wheels looked dark grey in the front three-quarter view. A
+separate satin silver finish now distinguishes the faces and rims
+from the tyres without brightening the bolts or the other metal trim.
+An independent reviewer chose RQ89 in all three blind comparisons
+at 600 pixels wide: side, rear three-quarter and front three-quarter.
+The rear photograph was a visual reference only.
+
+**Finish.** The new material uses sRGB 231/234/235, metallic 0.25
+and roughness 0.35. Against the owner's photographs, the median
+brightness of each wheel face was 62–67 levels too low on a 0–255
+scale. The differences are now +3.45 and +3.13 at the front angle,
+and −3.86 and −7.77 from the side (front and rear wheels respectively).
+The lighting and exposure are unchanged.
+
+**Isolation.** The rear tyre sample at the front angle brightened by
+3.48 levels, but 378 of its 1,260 samples also covered the rim. All
+549 samples wholly on rubber were unchanged. In frames 2, 3 and 9,
+no tyre interior pixel changed and the largest edge change was one
+level. Changing the shared alloy instead would have shifted other
+trim by up to 58 levels.
+
+**Source:** `Exterior-study.blend`, 72 meshes and 11 cameras. Only
+the wheel disc and rim material assignments changed. Geometry,
+transforms and all camera bindings match RQ81. All 11 views matched
+on reopening. SHA-256:
+`a250fe4094f725c942e22d31c8bc91af0550a3e31ddb3243c2f3bc174d748166`.
+
+**STILL-WRONG:** The near wheel in frame 2 still looks flatter than
+in the photograph. The brightness range across the sampled faces
+(10th to 90th percentile) is about one level versus 19–34 in the
+photographs. The windscreen, spoiler ends and rear bumper remain open.
+
+**NOT JUDGED:** Wheel dish depth, other lighting, print materials,
+opening parts or owner acceptance.
