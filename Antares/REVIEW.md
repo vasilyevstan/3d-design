@@ -4715,3 +4715,45 @@ extremes. The upper windscreen corners still look too round.
 
 **NOT JUDGED:** Exact factory radius, printing, opening parts or owner
 acceptance.
+
+## Step 113: formed door hems and sill, RQ125 study
+
+[RQ121 on the left, RQ125 on the right](views/r20/door-hems.jpg).
+In the owner's photographs the lower edges of the doors catch the light
+above a recessed sill. On RQ121 the vertical seams ended in uninterrupted
+paint. Both sides now have a rounded door edge, a recess and a sloping
+return to the original underside, all formed in the body skin.
+
+**Profile:** The visible edge falls within one pixel of all eight main
+side-view picks. The projected guide misses by at most 0.66 pixels;
+shifting it up 0.5 mm increases that to 5.45 pixels. The 0.44 mm recess
+and the return setbacks of 0.165, 0.120 and 0.056 mm are design choices,
+not factory measurements. The plain side render still shows the fold.
+
+**Ends:** The front eases in from X = -37.08 to -36.46 mm, reaching full
+depth at image column 425. An earlier groove left 3.05 mm of unbroken
+paint at the arch. The rear closes inside the existing arch seam by
+X = 26.3 mm. The front, centre and rear seams meet the hem in the side,
+low and front views. The lower outline moved 0 pixels in all three.
+
+**Comparison:** At 600 pixels wide the blind reviewer preferred RQ125
+in the side, low and front views in green, alternate light and neutral.
+The rear tied in all three. In neutral, 145 side-view pixels changed by
+at least eight levels. Small shading changes on adjacent faces reached
+five levels; none extended beyond the adjacent-face mask.
+
+**Source:** `Exterior-study.blend`, 72 meshes, 11 cameras. No new open
+edges or nonadjacent overlaps in the changed skin. The 346 front and
+302 rear liner contacts near the change are identical. All 11 renders
+match after lossless packing and reopening. SHA-256:
+`6b99adecde8fb145bc8654d54f419bf2d7258e6bca9e55dce1ace20c78cf9d61`.
+
+**STILL-WRONG:** The last millimetre of the hem dips 1.5 to 3.5 pixels
+below the side reference to meet the rear seam. The foremost and
+rearmost door seams should continue down to the sill bottom; the centre
+seam correctly stops at the hem. The line looks more uniform than in
+the photographs. The upper windscreen corners remain too round. The
+same seven part pairs account for all 7,277 inherited intersections.
+
+**NOT JUDGED:** Factory sill depth, printing, opening parts or owner
+acceptance.
