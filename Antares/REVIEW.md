@@ -4335,3 +4335,38 @@ The windscreen foot and boot spoiler have not changed.
 
 **NOT JUDGED:** Brake details, loaded tyre fit, printing, moving
 parts or owner acceptance.
+
+## Step 103: cabin lining behind the wheel wells, RQ48 study
+
+[RQ47 and RQ48 at the same cameras](views/r20/wheel-wells.jpg).
+The pale second edge above each tyre was the cabin lining sticking
+through the wheelhouse. RQ48 cuts it back behind the existing dark
+liners at both axles. The reviewer saw the difference most clearly
+at the owner's angle, even at 600 pixels wide. The painted arches,
+wheels and body panels did not move.
+
+**Visibility.** Of 497,260 rays across five matched crops, 1,866
+changed their first hit. All went from the cabin lining to a dark
+liner or its inner wall, none to the background. Recolouring the
+old lining would have left those rays hitting the same surface.
+The closest radial margins to the outer liner radius are 0.077 mm
+at the front and 0.075 mm at the rear.
+
+**Source:** `Exterior-study.blend`, 75 meshes, 11 cameras. All 11
+views matched on reopening. No pixels changed beyond a two-pixel
+margin around the projected cut triangles. The cabin lining still
+has one open boundary loop, now 1,640 edges instead of 1,168.
+The cut removes contacts with both liners and the front tyres:
+14,200 to 11,394 crossings across the same 2,715 tested pairs.
+The other 13 intersecting pairs are unchanged.
+SHA-256:
+`e4c4eb39762455ff94adebc8a07f862779ddbc7bbed6d080fe46a04b3d3b1dd6`.
+
+**STILL-WRONG:** The forward shoulder of the rear arch remains
+off in the side view. The three largest sampled offsets from the
+photographic trace were +0.645, +0.591 and -0.414 mm. Reflections
+make it difficult to identify the exact painted edge. The windscreen
+foot and spoiler are unchanged.
+
+**NOT JUDGED:** Views from underneath, watertightness, printing,
+moving parts or owner acceptance.
