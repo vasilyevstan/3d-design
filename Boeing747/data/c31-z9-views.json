@@ -1,5 +1,5 @@
 {
- "run": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_c31/build/run78kitS",
+ "run": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_c31b/build/run60kitS",
  "inputs_stl_sha256": {
   "Engine_L_In_1_Porcelain.stl": "ca306829cb14d2540787a0828f3fb7557f31aa054d010884943f2840472d19d6",
   "Engine_L_In_2_Alloy.stl": "541b231dfc49e6b05e1e5064bcba36d78643bd4bbd6d16f178e503c2e0a93e4b",
@@ -39,9 +39,9 @@
   "Fuselage_Aft_4_Blue black.stl": "7231622f79a1527efd493cc6e13f596c79b2ad1ddd357354ec9efee04c198215",
   "Fuselage_Aft_5_Blue black.stl": "e84fe37a921e82e4c4d3b0a00eca8d008388ffa54b1254c388bca0331d7f1b30",
   "Fuselage_Aft_6_Evergreen.stl": "f3654cd93f3c96e97af2583a65316db66ea2687726e28dd26104c6273c646898",
-  "Fuselage_Aft_7_Porcelain.stl": "55fc4e57c4f73d512b6c8cf0f5617c72afddbd9e5401e9413b1e9744b9944696",
-  "Fuselage_Aft_8_Blue black.stl": "da04b178f9b169bb5308aa42405fc34e46e1989d75854d94a0b4fd312d3e546b",
-  "Fuselage_Aft_9_Porcelain.stl": "c934b2af43cfbf3d1652c4b0957e0061a47de75ddefc1441594f6aaed4272c7e",
+  "Fuselage_Aft_7_Porcelain.stl": "216616b8c3e728744ec2d82a8dd831e8a1c77f1cfeb8acc7ffee5ba6ad264161",
+  "Fuselage_Aft_8_Blue black.stl": "fda5dff5addfc9bb23d33b7cf5960516f3347b7c553c2a6459eb453024c30006",
+  "Fuselage_Aft_9_Porcelain.stl": "42eb79fdeeb31f01f17cd29d9eea0e1aa75b1fe72814ceb0abe5867e72cd6b57",
   "Fuselage_Fore_10_Alloy.stl": "aedbedadb1418bbcdde3fd7a4342acdde73d9f87feb64feb1c91221946a2cd7d",
   "Fuselage_Fore_11_Alloy.stl": "5cabdbdf065b16cf4ef2a2ccc73c1687dacb6f33d816f51d3e53d9196228fead",
   "Fuselage_Fore_12_Blue black.stl": "0f9a40bdfaa412efd911c04603ce3e458a87d90c6416141a8c9ef654a789319c",
@@ -55,7 +55,7 @@
   "Fuselage_Fore_1_Porcelain.stl": "a0154f8a17fb89253ca05c32adc1a5ba3e5e215a9a01d953566a66e3eb07a348",
   "Fuselage_Fore_20_Porcelain.stl": "7abd3552f80bc33404bbab0277e3d484f5671787f58354cc5232f210b2f167b3",
   "Fuselage_Fore_21_Blue black.stl": "80dc26315cc9f04c40bc9f6d8e56f9684fc4e4ed00dfff8d745860368f95f9a2",
-  "Fuselage_Fore_22_Porcelain.stl": "cffb1a37f2216f4f9fb6a00d1c10a4f6b9f05120d92274e3d7456cb6a243bf47",
+  "Fuselage_Fore_22_Porcelain.stl": "cfb6c86cf6a3b7c6fa3d04149f202b8088b75044f98cf3de64d93c9ea491bc00",
   "Fuselage_Fore_2_Porcelain.stl": "d095d784402304a09bfd24c8634671dc4352f0e0e077a12d1c942507ea9d1536",
   "Fuselage_Fore_3_Porcelain.stl": "722d1940229abb6ff44d9611d47a75e0e5510559be09fc06ccda37dbc2090110",
   "Fuselage_Fore_4_Porcelain.stl": "66638b01eba716bc82b499c2675090424b2ebe0b5eac66fd75bacc4ba5377d98",
@@ -65,16 +65,16 @@
   "Fuselage_Fore_8_Alloy.stl": "5548e4677fb3006c4b3f581c7bda0e6cbcae29428fc518f4f68f4bef1270064a",
   "Fuselage_Fore_9_Alloy.stl": "13ddbd7a78e8a280f6762ccd87324c881660e9370d19b3fe262a6bbd88a0f3ab",
   "Gear_L_Body_1_Porcelain.stl": "9efa8cdd80212e680c8e4462ecf93b26326daa573a07cdfd4a202d0e6a8943ca",
-  "Gear_L_Body_2_Porcelain.stl": "aab89fa11369d900b6d964906aa5533585e05cd477fe94d08e444575d10602ef",
-  "Gear_L_Body_3_Blue black.stl": "d347312869fba7bd663bafe6beb76ccf982815f9f83f91411181a1e0bc111451",
+  "Gear_L_Body_2_Porcelain.stl": "26b20b1168e3fb1f1ede0553552a5e3ad1d72225f66471c214bb20f968cbbe94",
+  "Gear_L_Body_3_Blue black.stl": "a454fad75f78501bc8f9a2a1de086f2dd0adca513face0d03ef3f219ad4ad3fd",
   "Gear_L_Wing_1_Porcelain.stl": "ee2b3b89b54247cffc6886a34640c3c6b2e1bff32b1bdd937f744bb1886d1cad",
   "Gear_L_Wing_2_Porcelain.stl": "6b998f45c0372ad714e52ceebd39587c03cdaa3f52e5d9454b1d2d118bd5fa73",
   "Gear_L_Wing_3_Blue black.stl": "ff3c5bfb16305b5786182d7df108cff85af4d232bd391948c0111ab12cc7d0b7",
   "Gear_Nose_1_Porcelain.stl": "3b58bbb6d396467766e57eb67e19d9e5d62dfa305eda8d4818f3621374d50848",
   "Gear_Nose_2_Blue black.stl": "ce48804c6103fedd27c4a9392015ef1f4491e886ab65ea6b3ad1b20d95dfcaaa",
   "Gear_R_Body_1_Porcelain.stl": "46c49adfb5710f42dac0f7090e3390a5b602555bb78f1c0689ae6a930981af4c",
-  "Gear_R_Body_2_Porcelain.stl": "ffe85ea88c7db3618aed4f4cd44421edb55fa89b99615c8593be47beef191a52",
-  "Gear_R_Body_3_Blue black.stl": "7a0a58aa9e56266ff9164c821c222718d1eaac5581d9e39d912837967eb938fd",
+  "Gear_R_Body_2_Porcelain.stl": "1d335824daa40f4acaf611fd5dd93c421f6ff8ffaad1ad570652d44b4fa42936",
+  "Gear_R_Body_3_Blue black.stl": "cfe467113a242e47dc628c7856b048526d96de25f0a4b46b4b6a2b6ba88d4b2d",
   "Gear_R_Wing_1_Porcelain.stl": "905fef598fdf43188683d3e0f7087ab976b01a28c515b494ed4d99c9dc603c79",
   "Gear_R_Wing_2_Porcelain.stl": "a016e4eb14b895c8c44d88cc477e74a66361d5b0774bb88b02f35f4c23481e81",
   "Gear_R_Wing_3_Blue black.stl": "0fa9415e5814ee4cc95233546221bb9a223627877360f2e0021c0b360219833b",
@@ -86,7 +86,7 @@
  "views": {
   "cover": {
    "file": "c31-z9-cover.png",
-   "sha256": "0f4881da503d767f04d254bf9dc387774a6cba7480232bc635eae09a8e017712",
+   "sha256": "1f0cd4a9ffc58fb97e49bedf6c927b20853658231573c9fca0daa980868afaad",
    "stand_pose": true,
    "resolution": [
     1420,
@@ -103,8 +103,8 @@
     ],
     "location": [
      -314.8462748708809,
-     -850.7733617009781,
-     288.18451355126496
+     -850.7733617009782,
+     288.184513551265
     ],
     "right": [
      0.8430981040000916,
@@ -122,20 +122,20 @@
      0.18799331784248352
     ],
     "target": [
-     209.93624810941122,
-     0.1726425052336159,
-     153.82842311072864
+     209.9403296138257,
+     0.17261213375911538,
+     153.8220511957684
     ],
-    "distance": 1008.7404807672509,
-    "n_vertices": 125034,
+    "distance": 1008.7434272015702,
+    "n_vertices": 125056,
     "margin_px": {
-     "left": 29.48483075742422,
-     "right": 29.48483075742365,
-     "top": 23.999999999999773,
-     "bottom": 24.000000000000227
+     "left": 29.484830757424106,
+     "right": 29.48483075742388,
+     "top": 23.999999999999943,
+     "bottom": 24.0
     },
-    "min_margin_px": 23.999999999999773,
-    "blender_projection_check_px": 0.0003220628447593299,
+    "min_margin_px": 23.999999999999943,
+    "blender_projection_check_px": 0.000336063477902826,
     "takeoff": [
      [
       0.9659258127212524,
@@ -182,14 +182,14 @@
       "Y": -12.001668906249998,
       "Z0": 1.1647093749999997,
       "fam": "body",
-      "climb": 7.0
+      "climb": 10.0
      },
      "Gear_R_Body": {
       "X": 217.6116015625,
       "Y": 12.001668906249998,
       "Z0": 1.1647093749999997,
       "fam": "body",
-      "climb": 7.0
+      "climb": 10.0
      }
     },
     "trucks": {
@@ -1869,10 +1869,10 @@
      ],
      "Gear_L_Body_2_Porcelain": [
       [
-       0.9271838068962097,
+       0.9063076972961426,
        0.0,
-       0.37460651993751526,
-       12.591463088989258
+       0.42261815071105957,
+       17.078420639038086
       ],
       [
        0.0,
@@ -1881,10 +1881,10 @@
        0.0
       ],
       [
-       -0.37460651993751526,
+       -0.42261815071105957,
        0.0,
-       0.9271838068962097,
-       203.6876983642578
+       0.9063076972961426,
+       214.15989685058594
       ],
       [
        0.0,
@@ -1895,10 +1895,10 @@
      ],
      "Gear_L_Body_3_Blue black": [
       [
-       0.9271838068962097,
+       0.9063076972961426,
        0.0,
-       0.37460651993751526,
-       12.591463088989258
+       0.42261815071105957,
+       17.078420639038086
       ],
       [
        0.0,
@@ -1907,10 +1907,10 @@
        0.0
       ],
       [
-       -0.37460651993751526,
+       -0.42261815071105957,
        0.0,
-       0.9271838068962097,
-       203.6876983642578
+       0.9063076972961426,
+       214.15989685058594
       ],
       [
        0.0,
@@ -2077,10 +2077,10 @@
      ],
      "Gear_R_Body_2_Porcelain": [
       [
-       0.9271838068962097,
+       0.9063076972961426,
        0.0,
-       0.37460651993751526,
-       12.591463088989258
+       0.42261815071105957,
+       17.078420639038086
       ],
       [
        0.0,
@@ -2089,10 +2089,10 @@
        0.0
       ],
       [
-       -0.37460651993751526,
+       -0.42261815071105957,
        0.0,
-       0.9271838068962097,
-       203.6876983642578
+       0.9063076972961426,
+       214.15989685058594
       ],
       [
        0.0,
@@ -2103,10 +2103,10 @@
      ],
      "Gear_R_Body_3_Blue black": [
       [
-       0.9271838068962097,
+       0.9063076972961426,
        0.0,
-       0.37460651993751526,
-       12.591463088989258
+       0.42261815071105957,
+       17.078420639038086
       ],
       [
        0.0,
@@ -2115,10 +2115,10 @@
        0.0
       ],
       [
-       -0.37460651993751526,
+       -0.42261815071105957,
        0.0,
-       0.9271838068962097,
-       203.6876983642578
+       0.9063076972961426,
+       214.15989685058594
       ],
       [
        0.0,
@@ -2288,7 +2288,7 @@
   },
   "profile": {
    "file": "c31-z9-profile.png",
-   "sha256": "30ea384e5268f30688488dfc5724d207aa75d3eccbf41ce95e80db5283bf078e",
+   "sha256": "24a2ecf666097fb7503c521cfd4f434264f9ac1165c3966f6e40edfd0f5c816e",
    "stand_pose": false,
    "resolution": [
     1800,
@@ -2324,12 +2324,12 @@
     "h_px": 466,
     "w_mm": 441.614,
     "h_mm": 121.197,
-    "sha256": "22171f719cb607f4a2035594c7bd7b6a05d4835d1a2b41e915e028ffe316d0db"
+    "sha256": "559591f758450780468252d44270a8cb100df450201648d9f7f2358b34d1a27f"
    }
   },
   "plan": {
    "file": "c31-z9-plan.png",
-   "sha256": "827de9dcf4022eb42162da2836ec3345f802d8b0fce6d39014178f4b8ca4810e",
+   "sha256": "66af275b9f2c318e231164e9297e7a291b5c8f4f95434ee17806b85b37c40d8e",
    "stand_pose": false,
    "resolution": [
     1600,
@@ -2365,12 +2365,12 @@
     "h_px": 1274,
     "w_mm": 441.809,
     "h_mm": 372.758,
-    "sha256": "816ddf4ee6727cb098be6e0ebc5447b2ccfffaf2437faf198efef89657f70b4f"
+    "sha256": "75c2a598f3aecb17a54e3da361a26c0dc4d91e37190a339b98bf9fdab71eb821"
    }
   },
   "front": {
    "file": "c31-z9-front.png",
-   "sha256": "81b86798b9db4e8488d98181fd2d1df36d1e197206d5a5e9a1385d9aecb9ff9b",
+   "sha256": "0ad8847167bfb1b1162f5c6074fb39f7d625954d41230a29bff687974025e342",
    "stand_pose": false,
    "resolution": [
     1600,
@@ -2406,12 +2406,12 @@
     "h_px": 490,
     "w_mm": 372.892,
     "h_mm": 121.005,
-    "sha256": "c3048101da26cbdf482fb81d2df51cba1356af5924beaaf32c265e71af82d7ee"
+    "sha256": "718924006a82c4179b694cd9936136c0fe3ff08e5cd0d231cae05cb41c9590f7"
    }
   },
   "rear34": {
    "file": "c31-z9-rear34.png",
-   "sha256": "083150319c8a78347bff08fe50cca9e65c3afa62d4c4ca0d410f248f384ad053",
+   "sha256": "d56c1258be28407be92ec14999442cde98578c16160761a4427319ffbd48506a",
    "stand_pose": false,
    "resolution": [
     1600,
@@ -2447,7 +2447,7 @@
     "h_px": 357,
     "w_mm": 336.802,
     "h_mm": 92.137,
-    "sha256": "1e184893b7ac30631e4871206ef7d41c83d769a42eddf7aec9d23ff42f8440f1"
+    "sha256": "d618d44897b11068d9ce59f548cb5e12564013d62c04a85956d2c3a307b3db65"
    }
   }
  }

@@ -19,7 +19,7 @@ TXT = {
     "J1_deck_jig": "J1 deck jig: 0 deg and 15 deg sockets, nose prop",
     "J2_stand15": "J2 15 deg stand face",
     "J3_coin_ring": "J3 cradle for 145 +- 5 g of coins (T5)",
-    "angle_card": "angle card -3 / 0 / 7 / 15 / 53 / 68 deg",
+    "angle_card": "angle card -3 / 0 / 10 / 15 / 53 / 68 deg",
 }
 im = Image.open(png).convert("RGB")
 dr = ImageDraw.Draw(im)

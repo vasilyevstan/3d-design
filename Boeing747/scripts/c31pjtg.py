@@ -5,7 +5,7 @@ usage: c31pjtg.py OUT --pjt=RUN [--ctl=RUN] [--p5=P5RUN]   (P5RUN/design = the k
 
 Gate (Z6, c31-ruling l.1047): moving CG of the sliced truck model roads (support, wipe, prime and skirt excluded; mass = E x pi 0.875^2
   x 1.24e-3 g at the road midpoint, z = ztop - h/2, mapped to the unit frame through the plate info) plus the 4.24 pin (0.0261 g)
-  at the pivot. L = min over wing world 0-53 and 15-68, body 0-22, sampled at 0.25 deg (<= 0.5). PASS: L >= 1.30 (F1) and
+  at the pivot. L = min over wing world 0-53 and 15-68, body 0-25 (C31b), sampled at 0.25 deg (<= 0.5). PASS: L >= 1.30 (F1) and
   L >= 1.41 (G-T1m). The gate also requires: sampling that covers every labelled range at <= 0.5 deg, the pin in the mass
   (m_total - m_roads = pin mass), shipped bytes (project SHA = pjt_info), and registration (the 3MF CAD of the same object mapped
   through the same unit transform reproduces the live c31geo CAD lever of the shipped truck (c31p5.truck_set design, committed
@@ -50,7 +50,7 @@ OUT, opt, out, r4 = Q.OUT, Q.opt, Q.out, Q.r4
 FA, RHO = Q.FA, 1.24e-3
 PIN_G = C.PIN_MASS[C.PIN_LEN]
 STEP = 0.25
-RANGES = {"wing": ((0.0, 53.0), (15.0, 68.0)), "body": ((0.0, 22.0),)}
+RANGES = C.LEVER_RANGES                                  # C31b: body 0-25 (was 0-22)
 
 
 def cad_ref(fam):

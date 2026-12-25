@@ -14,7 +14,7 @@ Gates (Z12):
   G-STAND-COST  P4 <= 2:00 / 85 g / 0 changes (R19); goal <= 75 g INFO;
   G-STAND-CLR   >= 1.0 static (belly / neck / gear), swept trucks (- 0.35 play), extraction 0..18 at 0 / +-5 deg pitch / roll
                 (0.05 steps, bound = min - 0.025); one printed body.
-Controls (must FAIL): surrogate peg (C30 pivot 174.611 x 1.25 = 218.264); a synthetic 0.544 offset; a +1.00 peg shift; base
+Controls (must FAIL): surrogate peg (C30 pivot 174.611 x 1.25 = 218.264); a synthetic peg 0.544 from the CG, fore and aft (D-C31b-STANDCTL); a +1.00 peg shift; base
 clipped to a 33 deg tip; an injected >= 1 mm swept interference (L body truck envelope moved into the stand); R18 neck O6.2.
 """
 import json
@@ -183,8 +183,29 @@ def main():
     o, t = g_peg(Cg, sur)
     line("CONTROL", "G-STAND-PEG surrogate peg (C30 pivot 174.611 x 1.25)", o, t)
     ex = T.RQ @ np.array([1.0, 0, 0])
-    o, t = g_peg(Cg, pivot + 0.544 * ex)
-    line("CONTROL", "G-STAND-PEG synthetic 0.544 offset", o, t)
+    # D-C31b-STANDCTL: the synthetic peg sits 0.544 from the deposited CG itself (fore and aft along the airframe x), not 0.544 from
+    # the shipped pivot: shifting the pivot by a fixed 0.544 read 0.5029 at the C31 CG but 0.3393 (a passing control) once the C31b
+    # key moved the CG 0.16 aft.  Both sides must FAIL.
+    def _off(sv):
+        return peg_offset(Cg, pivot + sv * ex)
+    a_, b_ = -20.0, 20.0
+    for _ in range(200):                                    # golden-section minimum of the convex offset(s)
+        m1, m2 = a_ + (b_ - a_) * 0.381966, b_ - (b_ - a_) * 0.381966
+        if _off(m1) < _off(m2):
+            b_ = m2
+        else:
+            a_ = m1
+    s0 = (a_ + b_) / 2
+    for side, far in (("fore", -20.0), ("aft", 20.0)):
+        lo_, hi_ = s0, s0 + far
+        for _ in range(200):
+            mid = (lo_ + hi_) / 2
+            if _off(mid) < 0.544:
+                lo_ = mid
+            else:
+                hi_ = mid
+        o, t = g_peg(Cg, pivot + hi_ * ex)
+        line("CONTROL", f"G-STAND-PEG synthetic 0.544 offset (peg moved {side}, shift {hi_:+.4f})", o, t)
     o, t = g_peg(Cg, pivot + 1.00 * ex)
     line("CONTROL", "G-STAND-PEG +1.00 peg shift", o, t)
     lo, hi = 0.3, 1.0

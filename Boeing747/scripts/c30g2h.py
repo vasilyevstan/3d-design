@@ -9,6 +9,7 @@ Drawing: ref/pages/p028_0.png (ACAP D6-58326 p.22 = PDF p.28), opened 5x5 to str
 fuselage dimension extension lines (x 484 -> 1985 px), y scale = x scale x (grid pitch y / grid pitch x) (scan anisotropy, measured).
 usage: c30g2h.py RUN OUT_JSON
 """
+import c31paths as CP  # noqa: E402  (C31b: configurable scratch roots)
 import json
 import sys
 from pathlib import Path
@@ -21,7 +22,7 @@ from scipy import ndimage as nd
 sys.path.insert(0, str(Path(__file__).parent))
 import c30geo as G  # noqa: E402
 
-REF = Path("/Volumes/BigMac_Ext/copilot_tmp/boeing747_c30/ref/pages/p028_0.png")
+REF = CP.c30("ref/pages/p028_0.png")
 K = 200.0 / 1000.0                     # mm (1:200) -> m full size: 1 mm = 0.2 m
 TARGET, TOL, TERM_TOL = 96.65, 0.30, 0.30
 

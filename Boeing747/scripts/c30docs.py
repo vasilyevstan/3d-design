@@ -7,12 +7,13 @@ FINAL-H H7: README "Known deviations" and the REVIEW C30 section each hit "H1"..
 titles/wordmarks/logo artwork. Control: the run9 README without the Known-deviations block FAILS.
 Controls must FAIL, including the run4 README (RUN4_README, default build/run4/README.run4.md).
 usage: python c30docs.py MODEL_DIR PACK_3MF [RUN4_README]"""
+import c31paths as CP  # noqa: E402  (C31b: configurable scratch roots)
 import hashlib, re, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from c30g10 import FD2
 md, pack = Path(sys.argv[1]), Path(sys.argv[2])
-RUN4 = Path(sys.argv[3]) if len(sys.argv) > 3 else Path("/Volumes/BigMac_Ext/copilot_tmp/boeing747_c30/build/run4/README.run4.md")
+RUN4 = Path(sys.argv[3]) if len(sys.argv) > 3 else CP.c30("build/run4/README.run4.md")
 sha = hashlib.sha256(pack.read_bytes()).hexdigest()
 RELEASE = "C30 candidate — digitally gated; physical proof G13 pending; C29 remains the current print (O7)"
 FORBID = [("1:353", r"1:353"), ("200 mm", r"\b200 ?mm"), ("replaces", r"replaces"), ("all ... 0.2 mm", r"\ball\b[^.\n]*0\.2 ?mm")]

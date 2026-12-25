@@ -1,0 +1,11 @@
+{
+ "note": "C31b D-C31b-SURR (2): pins for c31p3carry.py - the C31 sealed P3 verdicts carried by identity (P3 G-code byte-identical to main 8caf095).",
+ "main_pack_sha256": "1052ee991dfbc9655f9ec005f30eb3147ad1a1e074ad7186489caaf1817b86c3",
+ "p3_plate_gcode_sha256": "0ba9eb54800ceea9fb06cf3dbc7dd78e89b8d3df966e59b261037e3788f68131",
+ "p3_source_suffix": "/build/run79p3y/p3brim.gcode.3mf",
+ "p3_source_sha256": "e517137823927962fdbb12b8bae1e5f7383ddfd894d425826e14d4e3aa922879",
+ "c31_manifest_sha256": "553076c389d9d0b8ffdd6b4676a4ab97ca40efeca94bf6c2805d12ac1d611db9",
+ "c31_case_file_sha256": "b398fe7366e38b4d3ae040c7f1ddb9f50b3b11eca0fa3026194e8496d0f77ed5",
+ "c31_report_sha256": "cedaf7a8d8365efc981340bfaaacc6c083df31674c94f2ebe0a03cbd75e65705",
+ "p3_counts": [20, 0, 38, 38, 0]
+}

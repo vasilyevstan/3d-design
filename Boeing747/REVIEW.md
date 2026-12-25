@@ -4,6 +4,166 @@
 
 ## Candidate 31 — 1:160, Ø1.0 wire pins, gravity-set main trucks
 
+**C31 correction (2026-12-24): body-truck stop 10° and one-way seam key.**
+The owner asked for the body trucks to match the two lift-off photos (8.5° and 11.4° nose-up to the fuselage) and for a seam key
+that cannot go in upside down. Brief `c31b-brief.md` and its rulings; built in scratch `boeing747_c31b` from the repo inputs only.
+- (A) Body-truck climb stop 7.0° → 10.0° (`c31geo` CLIMB body and the tongue th; LEVER_RANGES body 0–25°; every 7.0-based target
+  moved +3.0 with its tolerance kept). G-C4 band (9, 11): measured 9.0664–10.457, nominal 10.0664; sweep reach 10.5; T-L2 target
+  25 ± 2° to the ground. The 7.0 floor, a 12.5° stop and the stop removed each FAIL (NEGATIVE CONTROL OK); no fallback was needed.
+  G-HID-a floor volume re-pinned 1.7767 ± 0.005 at th 10.0 (the legacy th 7.0 run reproduces 3.0626; the th 7.0 truck against the
+  10.0 target FAILS; D-C31b-G3). G-HID-base removal 0.1768 ± 0.005 (legacy 0.3440 reproduced; D-C31b-HIDBASE).
+- (B) One-way seam key (D-C31b-KEY1W). The first C31b key, offset KEY_Y +1.5 mm, was rejected by the independent validation
+  (C01): rolled 180° and moved freely it still went in. The key is now centred (KEY_Y 0) and asymmetric: an octagon with a flat
+  top KEY_TOP_FLAT 12.0 mm and a pointed underside (bottom flat 0.8), in a receiver whose top relief is widened to ±6.15; KEY_Z
+  33.16. [Figure](views/c31b-seam-key.png): the fit, the male rolled 180° at its best approach, and the blocking margin by roll.
+  New gate G-KEY-1WAY PASS:
+  - CAD: 0.100 mm a side over the full running section (s ≤ KEY_LEN 18.0) at every station, one-sided ±0.0001 sections included
+    (D-C31b-KEY1W-COV). Each exact vertex x is measured on its own plane, never moved: one-sided sections at x ± 1e-9 plus every
+    on-plane vertex (as a point) and in-plane edge (as a segment) against the other part; the seam plane is taken on its aft side
+    (D-C31b-KEY1W-COV2). The 0.8 mm tip lead (s 18.0–18.8) is gated on its own, inside ≥ 0.08 with no upper bound: 0.100 where
+    it starts, 0.8273 (0.900 a side) on the tip-face plane.
+    Rolled 180° the coaxial tip overlaps the mouth by 2.8274; free-approach sweep (dy, dz
+    in ±6 mm, certified bounds, C02): |θ| ≥ 2° 0.0008 > 0, 5–355° 0.1428 (≥ 0.10), 20–340° 1.0628 (≥ 1.00), 160–200° 1.433
+    (≥ 1.30), tip at 180° 0.9443 (≥ 0.5); best 180° approach 2.01 at dy 0, dz 2.7; walls ≥ 10.12.
+  - Deposited (P1 male in the P2 receiver; PJ-S31 the same): running flats 0.1065–0.127 / 0.1069–0.1261 a side for s_m 0.21 ≤ s ≤
+    18.0 (D-C31b-KEY1W-MO). The upper bound is not applied before the mouth corner s_m or on the tip lead; the lead is held
+    inside ≥ 0.08 on its own, separately from the MO exception. Full-section exclusion at every station, the six G5 stations
+    and the top and bottom key courses included (D-C31b-KEY1W-COV; round-flanked road beads, each course in its own z band):
+    common bead material 0 and the male inside the receiver void, min separation 0.0395 at s 0.21 (upper flank, y +6.76,
+    z−KZ +7.91) / 0.0405 at s 17.90 (lower flank, y +1.15, z−KZ −7.93). Coaxial tip 3.116 / 3.1169; 20–340° 1.1521 (≥ 0.70),
+    160–200° 1.4259 (≥ 1.00), tip at 180° 1.1785 (≥ 0.3).
+  - Section modulus Sx / Sy 361.336 / 397.076 mm³ CAD, 335.01 / 379.66 deposited (G12-key ≥ 210); engagement 18.695, spare 1.007;
+    Z11 walls 13.011 / 13.004.
+  - Controls, each FAIL (NEGATIVE CONTROL OK): K1W-c1 main's centred key, K1W-c1b the offset key, K1W-c2 main's packed plates,
+    K1W-c3 a top flat of 8.0, K1W-c4 the receiver closed, K1W-c5 the hole moved, K1W-c6 / c7 a 0.4 lip in the clearance (CAD and
+    as a deposited road between stations), MO-c1 walls 0.06 out, MO-c2 a late mouth corner, MO-c3 / c3b deleted wall roads,
+    COV-c1…c3 a 0.40 receiver bead on the lower flank, stacked from the pocket roof and from the pocket floor (common material),
+    COV-c4 a receiver bead in a real lane between the male's solid infill and its inner wall that touches no male bead
+    (containment only: kit 0.30 wide at y +1.70, PJ-S31 0.20 wide at y −0.78), each on the kit and on PJ-S31, COV-c5 the
+    validator's prism apex at x +6.130 (CAD fit 0.0650, its true apex clearance, < 0.08; the old station set read it 0.082,
+    inside the band), and COV-c6 the validator's 0.0003 mm prism with its apex on the plane x +6.130 (CAD fit 0.0760 < 0.08 at
+    that station only; a plane moved 1e-5 read 0.0803 and the nearest midpoint 0.0973, both inside the band).
+- G5 and the relief bridge (D-C31b-KEY1W-BR, -BR-1). The course that closes the widened top relief bridges 11.96 mm over the key.
+  Its Bridge roads and that course's butt-face (mouth) perimeter runs are gated by the new row G5-RELIEF-BRIDGE: span ≤ 12.6
+  (11.9583), anchors ≥ 0.4 (1.3649), underside ≥ 0.5 above the male top (0.7191), no other bridge in the seam zone, mouth runs
+  ≤ 4 (3); seam-window membership is the road capsule's analytic clip, not endpoint samples (D-C31b-KEY1W-COV). Every other
+  road keeps G5 unbacked ≤ 4.0 (worst 0.075, 0 floating). The `sleeve_mod` floor pad stays 2.0 mm over the
+  full sleeve length (D-C31b-G5UB, modifier only; the F3 pad 2.4 was not adopted). G5 clearance 0.1044–0.1133 (P1 / P2) and
+  0.1048–0.1121 (PJ-S31) over 816 sides each. Controls BR-c1…c7 FAIL (BR-c7: a Bridge road backed by a co-linear 0.42 road one
+  course, 0.24, below, so it has no unbacked run, whose ends and midpoint lie outside the window but whose capsule clips it by
+  1.30 mm FAILS (v) only, on the kit and on PJ-S31). The PJ-S31 proof row asks for a full slide-home with no
+  catch at the mouth top.
+- Predecessor controls (C04, D-C31b-C04A). main's P1 / P2 and PJ-S31 run through the C31b seam gate: their clearance rows FAIL as
+  controls; their engagement rows are INFO and keep the identity 18.695 / 1.007. The live short-key control (the key cut at
+  X_CUT + 17.5, on the kit and on PJ-S31) FAILS the clause engagement ≥ 18.0. Each substituted detector has its own named
+  control: G12-key's 1.0-neck substitute (C04 b), the ordinary G5 key-unbacked detector with the key-window support stack deleted
+  (C04 c: worst run 35.6472 / 35.6458 > 4.0) and the G5-sup contact detector (C04 d).
+- C05 / C06. `data/geometry.json` exports the installed stop; the README states T-L2 as 25 ± 2° to the ground, 10° nose-up to the
+  airframe, checked against it (TL2-c1 / c2 FAIL); BLEND-SAVED B8 holds the blend's trucks to the installed stop ± 0.05 (the C31
+  geometry FAILS). G-MAN's stale C30 deliverables inventory is pinned in `data/c30_run9_stale_sha256.json` (259 pairs); controls C06-c1
+  (absent), c2 (one pair short) and c3 (the older C30 pack as a ship input) FAIL (D-C31b-C06-C30PACK: the set adds the C30
+  commit's pack, kit 3MF and blend, not its K 1.0 STLs, which the C31 stage-A base build reproduces byte for byte).
+- (C) For the C31b correction P1, P2, P5, PJ-T31 and PJ-S31 were re-sliced and eight of the 80 printable STLs changed (plus the
+  stl/mod modifier meshes): `Fuselage_Fore_22_Porcelain.stl`, `Fuselage_Aft_7_Porcelain.stl`, `Fuselage_Aft_8_Blue black.stl`,
+  `Fuselage_Aft_9_Porcelain.stl`, `Gear_L_Body_2_Porcelain.stl`, `Gear_L_Body_3_Blue black.stl`, `Gear_R_Body_2_Porcelain.stl` and
+  `Gear_R_Body_3_Blue black.stl`, plus `stl/mod/male_mod.stl` and `stl/mod/sleeve_mod.stl`; the P3 and P4 plate G-codes and the
+  other 72 STLs are byte-identical to the C31 release (`1052ee99…86c3`).
+  Packed file `Boeing747.gcode.3mf` SHA-256 `1014014207b0a24abfb41c177a5714011e0b3dc11f0c08eccfdc427d11838b7c`. Plate 5 archive
+  `ffcedb6795b2816b649290f0886296db1042b0ac99876db4a326a9492102591f`; PJ-T31 archive
+  `742dd4cb78c37035fdb867084768be5df07588efa940ebd7d76d1ee6281e086d`.
+
+  | Plate | Source (scratch) | Time | Grams | J-7 / seeded | Cap | Plate G-code SHA-256 |
+  | --- | --- | ---: | ---: | ---: | --- | --- |
+  | P1 `Fuselage_Fore` | run60slice/p1 | 8:59:54 | 247.02 | 170 / 171 | 9:50 / 270 / 185 | `cc9d5615…1c2b` |
+  | P2 `Fuselage_Aft` (R14 0.24 / 0.28) | run60slice/p2 | 19:33:41 | 363.56 | 584 / 585 | 23:00 / 420 / 700 | `6b175efd…0a06` |
+  | P3 wings + engines (FINAL-I recipe, C31 meshes, +2.50 y) | C31 release plate 3 | 5:25:50 | 114.09 | 114 / 115 | 6:15 / 128 / 125 | `0ba9eb54…8131` |
+  | P4 stand31 | run28slice/p4 | 1:40:59 | 69.78 | 0 / 0 | 2:00 / 85 / 0 | `3a3e9b37…aa46` |
+  | P5 gear | run03p5 `ffcedb67…591f` | 2:00:22 | 28.85 | 44 / 45 | 2:10 / 33 / 50 | `e222b9c7…9207` |
+  | PJ-T31 | run48pjtv2m `742dd4cb…086d` | 0:53:50 | 8.38 | 0 / 0 | 1:15 / 15 / 0 | `f63054a8…692e` |
+  | PJ-S31 | run60slice/p7 | 0:51:06 | 25.62 | 0 / 0 | 1:15 / 30 / 0 | `c3a33c04…53ef` |
+  | **Kit P1–P5** | | **37:40:46** | **823.30** | **912 / 916** | 43:30 / 930 / 1050 | |
+
+  All seven plates: 39:25:42 / 857.30 g. Settings of P1, P2 and PJ-S31 equal the C31 pack's (SURR-SET, 0 differences, 9 controls
+  FAIL). PLATE-IDENT: P3 `0ba9eb54` and P4 `3a3e9b37` equal the C31 pack's G-code; the re-serialised P3/P4 CAD matches within
+  1.18e-5 mm (D-C31b-IDENT); 5 controls FAIL. G1 / G14 replayed on all seven packed plates: PASS, 12 controls FAIL. Pack: 5 gates
+  PASS, 9 controls FAIL.
+- Weight and stance: CG 291.42 g at x 210.4724 (1.0 g more than C31's 290.41 g, the new key at the seam); nose share 4.22 %
+  deposited (G-Q3 PASS, 8 controls FAIL). Z6 deposited lever:
+  PJ-T31 wing 1.4329 / body 1.8214; kit P5 wing 1.4264 / body 1.8059 (minimum 1.41). The full-span 9.52 pin gives P5 L 1.3577 / 1.3231 / 1.3050 at θ_end 68 / 69.5 / 70.27°
+  (δ ≤ 7.26 / 7.06 / 6.95°, ρ_U ≤ 0.2715 / 0.2646 / 0.2610). T3 owner limits: wing 7.65 / 7.44 / 7.33° at θ_end 68 / 69.5 / 70.27° (L 1.4264 / 1.3901 / 1.3710, R 1.9906);
+  body 10.03° (L 1.8059; sealed R 1.9532, one-sided as D-C31-N7-1). The thin wing lever margin: 1.4282 CAD / 1.4329 PJ-T31 / 1.4264 P5 against 1.41.
+  Roll rock: its pin keeps 0.05–0.45 mm of upward float in the slot (design intent); 0.64° nominal, tip drop about 1.95 mm; worst
+  1.15° / 3.51 mm (owner check T-Q pending).
+- Fin rows (same fin geometry, Z8 carried): R11-U row 175 4.74 px = 1.46 image-plane mm at 0.309 mm/px; R11-L rows 200 / 225 / 250 = 1.54 / 1.76 / 2.64 image-plane mm at 0.309 mm/px.
+- G-STAND: 6 PASS (peg 0.2047 at pivot 216.641, tip 36.683°, rock 1.452, swept clearance 3.4917, neck 6.735); 7 controls FAIL.
+  The synthetic peg control now sits 0.544 from the deposited CG on each side (D-C31b-STANDCTL): the fixed 0.544 pivot shift read
+  0.5029 at the C31 CG but passed at 0.3393 once the CG moved 0.16 mm aft.
+- (D) Blend `Boeing747.blend` SHA-256 `67446846…aaac`, mesh digest `07286bd3`: wing trucks 52.57° to the airframe (67.57° to the
+  ground), body trucks 10.01° (25.01° to the ground). BLEND-SAVED PASS (D-C31b-B5S: each scene evaluated before the cameras are
+  read; B8: the trucks equal `installed_stop` in `data/geometry.json` ± 0.05); 8 controls FAIL, each also given the shipped
+  geometry so B8 cannot fail them by default: main's C31 blend, the table-frame z9 blend, body 22.01, the Table camera zeroed,
+  yawed 180° and shifted 300 mm, the C31 installed stop (7.0° / 22.0°) and an unlabelled build-pose tilt. Cover, Z9 views and
+  the R-F1 stand sheet re-rendered with the new key; the proof sheet (PJ-T31) is unchanged.
+- PJ-T31 angle card (D-C31b-PJT-2): the new 10° numeral left a 0.1298 mm gap-infill tip on the card base (PJT-ROADS FAIL). Of
+  the ruled card-only variants v1 (53° tick end 0.45 inside the outline) still FAILED and v2 +1° fused the "1" with the 15° tick;
+  v2 −1° was chosen: PJT gates 24 PASS, 18 controls FAIL, the card reads −3 / 0 / 10 / 15 / 53 / 68 (proof sheet). v3 and v4
+  were not run.
+- Control inputs of the sealed C31 case (deleted with the scratch folders; D-C31b-CTL), per gate slot: R 12, F 18, b 8, b′ 0,
+  a 1, c 8. The list is `data/c31b_control_classes.json`.
+  - R (rebuilt, sealed SHA or per-STL identity): the C31 bases ctl_dx0 / ctl_nobelly / ctl_profile, ACAP p028, the kit-stage
+    controls ramp 0 / dx 0 / dx +2.05, the J3-2 kit, the ramp +1.00 kit (per STL; sc, z8 and belly), the C30 README / REVIEW.
+  - F (D-C31b-CTL-F; sealed input → flag recipe → property the gate checks; each FAILS):
+    - run56ctl_noramp → `C31_FIN_RAMP=0` → the no-ramp C30 fin (sc INFO, Z8).
+    - run4a → `C31_SOCKETS=0` + `C31_FIN_RAMP=0` → the pre-D07 host and C30 fin (Z8, hostfit, gt2 base).
+    - run58kit → `C31_NOSE_POCKET=conformal` → the conformal nose pocket (hostfit).
+    - R14 surrogate → `slice_c31 --p2=flat` → no 0.28 crown band.
+    - R14 wrong id / band 0.32 / shifted band → `slice_c31 --p2=` modes → the band identity, height and position.
+    - E3 → `slice_c31 --e3=0.03641` → G4b infill overlap.
+    - run42p5 drum → `C31_DRUM_COLOUR=off` + `c31p5 controls` → J8 drum colour.
+    - run78pack ids → `c31b_inputs packids` → PACK-IDS identify_id agreement.
+    - run78p3k (y 1.838) → regenerated input_brim, plate 3 → G1 bed rim (margin −2.1625).
+    - P5 controls → `c31p5.py controls` mode on the C31b P5 → the P5 control set.
+    - pjtg control truck → `c31pjt.py ctl` → G-T4C balance.
+    - J1 roof 2.0 → `C31_J1_ROOF=2.0 c31pjt.py` → PJT-ROADS roof chamfer.
+  - b (carried by identity): Z8 run4 registrations (D-C31b-Z8RUN4, sealed hashes c17d73ee9edc / 278c47eb8904); the P5 BEAD-INTGAP
+    C30 surrogate and INTGAP-N1 verdicts (D-C31b-CTL-P5, function scope: c31fnscope PATH-IDENTICAL, 137 symbols, 0 changed; the
+    live synthetic control FAILS); the five P3 stage inputs (D-C31b-SURR, P3 G-code SHA equals main's).
+  - b′: none; no sealed control verdict failed on the lever range.
+  - a: run59kit → `C31_KEY_Z=34.0125` (unset gives the ship-kit STL SHAs).
+  - c (D-C31b-CTL-H, live predecessor; each FAILS): the C30 kit for sc and belly → the C30 K 1.0 kit; Z9 ctl_c30 → C30 K 1.0 renders;
+    kitseam proof6 → main P1 / P2 / PJ-S31; pack prior (C30 v4w) → main pack; pack prior P5 → main P5 (legacy rebuild); pjtg
+    archive truck → pjtg on main's PJ-T31 / P5 (Z6-REG FAILS ×3); Z11 → c31z11 on the immediate predecessor, the run57case kit
+    with the offset key KEY_Y +1.5 (D-C31b-PRED-Z11): the Z11-KEY centre row, which now also holds the key's lateral centre to
+    the barrel's (|d_y| ≤ 0.05), FAILS with |d_y| 1.5000 > 0.05. main's kit (KEY_Y 0) can no longer fail by identity and is an
+    INFO line (|d_y| 0.0000).
+- Deviations: D-C31b-SURR (settings diffed against the C31 pack; P3 carried by identity), D-C31b-PJT-1 (main's PJ-T31 trucks
+  differ by one re-triangulated face; MESH-ID 11/11), D-C31b-PJT-2, D-C31b-DOCS-SCOPE (current claims read the README and this
+  entry; DOCS-HIST keeps the history below equal to main 8caf095 except the two D-C31b-FIG bullets), D-C31b-G3, D-C31b-HIDBASE,
+  D-C31b-IDENT, D-C31b-CTL-F, D-C31b-CTL-H, D-C31b-CTL-P5, D-C31b-B5S, D-C31b-FIG, D-C31b-G5UB, D-C31b-ENV (P1 must be sliced
+  with C31_BASE_GEO set; an earlier P1 was superseded), D-C31b-Z8RUN4, the Bambu CLI being nondeterministic (P1 and PJ-T31 checked
+  by mesh identity), the kit G2 input-scale line L 442.444 (same as the C31 recipe; the length is gated by G-SC), the J3 fin
+  REF_BASE, the M620 HELD INFO (its archive was deleted; INFO only), KEY_Y, KEY_TOP_FLAT and SLEEVE_PAD_HW in the constants table (G-SC
+  checks them at the ruled 0.00 / 12.00 / 2.00; the symmetric top 0.8 and the offset key +1.5 each FAIL), the Z9 stale-C30 profile control read from the C30 git export
+  (SHA-pinned 65bea568), D-C31b-RUN9SET (G-MAN's stale C30-deliverable set keeps main's selection, the C30 mesh and project
+  hashes sealed in the C31 case; the slicer presets, the same bytes since C30, are not stale), D-C31b-DOCSMODE (the docs gate runs
+  in PUB mode on the publish tree only), and the G-MAN repoint. All inputs now rerun from the repo (`c31paths`, C31_SCRATCH /
+  C30_SCRATCH).
+- Deviations of the KEY1W rework: D-C31b-KEY1W (the offset key superseded by the centred flat-top key), D-C31b-KEY1W-BR and -BR-1
+  (the relief bridge and its mouth runs gated by G5-RELIEF-BRIDGE, not by the ≤ 4.0 row; BR-c1 shortened to a 0.20 own-road
+  overlap), D-C31b-KEY1W-MO (the band from the measured mouth corner s_m ≤ 0.25; inside ≥ 0.08 before it; MO-c3 deletes the whole
+  course, MO-c3b one wall road), D-C31b-C04A, D-C31b-C06-C30PACK, D-C31b-STANDCTL, D-C31b-PRED-Z11, D-C31b-KEY1W-COV (above: the
+  deposited full-section exclusion, the exact CAD vertex stations and the analytic relief clause (v); checks added on unchanged
+  model bytes), D-C31b-KEY1W-COV2 (the exact vertex station measured on its own plane: one-sided ± 1e-9 and the on-plane vertices
+  and edges; COV-c6; BR-c7 backed; unchanged model bytes). Gate mechanics, none of them a looser
+  threshold: the sweep's certified bounds use analytic capsule chords and a raster slack of 2.5 px; the full-section CAD band
+  runs to 17.99 (KEY_LEN − 0.01); sections are repaired with make_valid and a "sections closed" row FAILs any
+  open linework; deposited rows bracket each course in z strictly and find the pocket walls by the innermost along-x road per
+  course side; the relief-bridge footprint takes the bridge's anchor legs 1.5 mm past the relief edge (RB_ALLOW); BLEND-SAVED controls name the clause
+  they must fail (`--ctl-expect`); T-L2 reads 10 ± 0.10° from `installed_stop`; the docs gate's J1 Sx / Sy pin is computed from
+  the key geometry (`hex_section_props`); `data/slice_c31.json` merges the run60 slice records (P1, P2, PJ-S31) with the carried
+  P4 record and names PJ-T31's rebind (D-C31b-PJT-2). The legacy rebuild (C31_KEY_TOP_FLAT 0.8, climb 7.0) equals main's
+  build in 83 of 83 STLs.
+
 **Gear tilt checked against the real aircraft (2026-12-24).** The owner opened the blend and asked why not all the gear tilts
 ("for some reason not all the gear? validate with how it is in reality"): the wing trucks hang steeply, the body trucks look almost
 parallel to the fuselage.
@@ -20,11 +180,8 @@ parallel to the fuselage.
   wheel centres (bounded offsets; residuals 1.2–3.9 px), then refitted with every wheel centre moved by up to ±2 px.
 - Result (to the airframe, front axle up): photo 1 wing 50.3°, body 11.4°; photo 2 wing 50.8°, body 8.5°; with the ±2 px jitter,
   wing 48.7–56.3° and body 4.3–14.3°. The model: wing 52.57°, body 7.01°.
-- Verdict: no change. The wing trucks match. The body trucks are 1.5–4.4° flatter than the two fits (0.2–0.7 mm of front-axle
-  height on the 9.2 mm truck), inside the C31 representation band (A4: body 7–10°) and inside photo 2's jitter range. On the real
-  aircraft the body trucks also look nearly parallel to the fuselage.
-- [Figure](views/c31-gear-tilt-vs-photos.png): each photo, the shipped blend's Stand scene rendered from its solved camera, and the
-  model's tyres drawn on the photo. No mesh, print file, blend or data file changed.
+- Verdict at the time: no change. The wing trucks match; the body trucks were 1.5–4.4° flatter than the two fits, inside the A4 band (7–10°) and photo 2's jitter range. Superseded the same day: the owner asked for the body trucks to match the photos, and the C31b correction (entry above) raises the body-truck stop to 10.0°.
+- [Figure](views/c31-gear-tilt-vs-photos.png), updated with C31b: each photo; the C31b blend's Stand scene rendered from its solved camera; the model's tyres drawn on the photo before (body 7.0°) and after (body 10.0°). The outlines sit about 2 mm above the real tyres because the oleo struts extend in flight while the model keeps its standing leg length, so compare the slopes. That check itself changed no mesh, print file, blend or data file.
 
 **Display blend correction (2026-12-23).** The owner opened `Boeing747.blend` and wrote "the gear is parallel to the body": the
 aircraft sat level with its four main trucks flat, and the stand was drawn tilted under it.

@@ -1,6 +1,6 @@
 """C31 Z10 P5 print gates on the SLICED P5 G-code (R16 / Z10 / C-M2 G-BEAD subset / FINAL-E deposited oleo / FINAL-G Z10-AX).
 
-usage: c31p5g.py OUT --p5=DIR [--controls=DIR] [--run9=PRJ] [--axctl=DIR] [--only=design,controls,run9,axctl]
+usage: c31p5g.py OUT --p5=DIR [--controls=DIR] [--run9=PRJ] [--axctl=DIR] [--carry=DATA --fnscope=JSON] [--only=design,controls,run9,axctl]
   DIR = a c31p5.py output folder (design/ holds C31_P5_gear.gcode.3mf + p5_info.json, controls/ the control plates).
 
 Gates (every gate prints its numbers; every control must FAIL and print NEGATIVE CONTROL OK):
@@ -24,6 +24,7 @@ Gates (every gate prints its numbers; every control must FAIL and print NEGATIVE
            (bite rule) OR a bridge road whose both ends land within 0.50 of previous-layer deposit or same-layer anchored deposit
            printed earlier; span <= 5.0; zero free-ended roads.  Control: floor_v 1.50 (ruled) + floor_v 1.30 + synthetic.
 """
+import c31paths as CP  # noqa: E402  (C31b: configurable scratch roots)
 import hashlib
 import json
 import math
@@ -1650,8 +1651,9 @@ def run_controls(cdir, ref):
         elif var == "intgapn1":
             cads = load_cads(prj, int(pk), objs, R, var)
             sup_ = "run40p5" not in str(prj) and _n1_superseded()
-            vok = validity(R, objs, var, invalid_tag=("INFO INTGAP-N1 re-slice on the current design (narrow on) SUPERSEDED by the "
-                                                      "ruled run40p5 plate (D-C31-N4-1), not a control:") if sup_ else "CONTROL-INVALID")
+            sup_by = ("the carried run40p5 verdict (D-C31b-CTL-P5 b)" if CARRY is not None else "the ruled run40p5 plate (D-C31-N4-1)")
+            vok = validity(R, objs, var, invalid_tag=(f"INFO INTGAP-N1 re-slice on the current design (narrow on) SUPERSEDED by "
+                                                      f"{sup_by}, not a control:") if sup_ else "CONTROL-INVALID")
             runs = runs_tools(R, list(trucks.values()))
             ok_t, ok_b, rt = tips_gate(R, trucks, runs, var, cads=cads)
             yg = {k: intgap_meas(R, objs[k], d["intgap_runs"], cads.get(k)) for k, d in rt.items()}
@@ -1669,9 +1671,60 @@ def run_controls(cdir, ref):
                 tips_lines(var, ok_t, ok_b, rt, ctl_t="nokeel (hub keels removed; scoped, FINAL-H H5 T1)")
 
 
+REQ_ROOTS = {"intgap_meas", "intgap_line", "tips_gate", "load_cads", "cad_parts", "Cad", "run_run9", "runs_tools", "scope_void"}
+
+
+def _carry():
+    """D-C31b-CTL-P5 (b) at function scope: --carry=DATA.json (data/c31b_p5_carry.json: the sealed C31 verdict lines and input
+    SHA-256 of the deleted run40p5 INTGAP-N1 and run9-P5 controls) + --fnscope=FN.json (c31fnscope.py on THIS code: the BEAD-INTGAP
+    path PATH-IDENTICAL to 8caf095 with both its controls FAILING).  Returns the carry dict when valid, None when not supplied;
+    supplied but invalid -> CONTROL-INVALID (the run FAILs)."""
+    a, f = opt("carry"), opt("fnscope")
+    if not a and not f:
+        return None
+    why = []
+    try:
+        d = json.loads(Path(a).read_text())
+        fn = json.loads(Path(f).read_text())
+        pth = fn["path"]
+        if not pth["ok"] or pth["forbidden_hit"]:
+            why.append(f"path not identical (ok {pth['ok']}, forbidden {pth['forbidden_hit']})")
+        if pth["ref"] != d["ref"]:
+            why.append(f"ref {pth['ref']} != {d['ref']}")
+        if not REQ_ROOTS <= set(pth["roots"]) or set(d["roots"]) - set(pth["roots"]):
+            why.append(f"roots {pth['roots']} do not cover {sorted(REQ_ROOTS | set(d['roots']))}")
+        if Path(pth["script"]).name != Path(__file__).name:
+            why.append(f"fnscope script {pth['script']}")
+        cn = {c["name"]: c["passed"] for c in fn.get("controls", [])}
+        if cn != {"expect-changed": False, "mutate": False}:
+            why.append(f"fnscope controls {cn} (both must FAIL)")
+        for k, v in d["carried"].items():
+            if "NEGATIVE CONTROL OK" not in v["verdict"] or ": FAIL" not in v["verdict"] or \
+                    any(len(x) != 64 for x in v["inputs"].values()):
+                why.append(f"{k}: sealed record incomplete")
+    except Exception as e:                                       # noqa: BLE001
+        why.append(f"{type(e).__name__}: {e}")
+    if why:
+        out(f"CONTROL-INVALID carry (D-C31b-CTL-P5): {why}")
+        return None
+    d["fnscope_sha256"] = hashlib.sha256(Path(f).read_bytes()).hexdigest()
+    return d
+
+
+def carried_lines(d, keys):
+    for k in keys:
+        v = d["carried"][k]
+        ins = "; ".join(f"{Path(p).parent.name}/{Path(p).name} {s[:12]}" for p, s in v["inputs"].items())
+        out(f"CARRIED {k} (D-C31b-CTL-P5 b, function identity vs {d['ref']}; fnscope {d['fnscope_sha256'][:12]}; sealed case "
+            f"{d['sealed_case']['sha256'][:12]}, inputs {ins}): {v['verdict']}")
+
+
 def _n1_superseded():
     """FINAL-N N-4 (D-C31-N4-1): the ruled INTGAP-N1 control is the run40p5 design plate (FINAL-H1 H1-5), supplied through --axctl.
-    When it is supplied, the run65p5 'intgapn1' re-slice (narrow on over the J-11 design: no hole, invalid as a control) is INFO."""
+    When it is supplied, the run65p5 'intgapn1' re-slice (narrow on over the J-11 design: no hole, invalid as a control) is INFO.
+    C31b (D-C31b-CTL-P5 b): the run40p5 bytes are deleted; its sealed verdict is carried by function identity (--carry/--fnscope)."""
+    if CARRY is not None:
+        return True
     a = opt("axctl")
     if not a or not (Path(a) / "p5_controls_info.json").exists():
         return False
@@ -1770,13 +1823,23 @@ def run_run9(prj):
 
 
 STALE_SHA = ""
+CARRY = None
 
 
 def main():
     global STALE_SHA
     p5 = Path(opt("p5"))
-    run9 = Path(opt("run9", "/Volumes/BigMac_Ext/copilot_tmp/boeing747_c30/build/run9/Boeing747_v5.gcode.3mf"))
-    STALE_SHA = hashlib.sha256(run9.read_bytes()).hexdigest()
+    run9 = Path(opt("run9", str(CP.c30("build/run9/Boeing747_v5.gcode.3mf"))))
+    if run9.exists():
+        STALE_SHA = hashlib.sha256(run9.read_bytes()).hexdigest()
+    else:
+        # D-C31b-CTL (R): the C30 run9 scratch is gone; the BEAD-HASH control needs only its sealed SHA-256, which the
+        # repo carries in data/c30_run9_stale_sha256.json (source: sealed C31 case 553076c3 inputs)
+        sd = json.loads((Path(__file__).resolve().parent.parent / "data" / "c30_run9_stale_sha256.json").read_text())
+        STALE_SHA = sd["run9"]["Boeing747_v5.gcode.3mf"]
+        out(f"INFO BEAD-HASH stale SHA from data/c30_run9_stale_sha256.json (run9 v5 3MF {STALE_SHA[:12]}; D-C31b-CTL R)")
+    global CARRY
+    CARRY = _carry()
     only = (opt("only") or "design,controls,run9").split(",")
     ref = None
     dsub = opt("design", "design")
@@ -1789,7 +1852,14 @@ def main():
     if opt("axctl"):
         run_controls(Path(opt("axctl")), ref)
     if "run9" in only:
-        RES["run9"] = run_run9(run9)
+        if run9.exists():
+            RES["run9"] = run_run9(run9)
+        elif CARRY is not None:
+            carried_lines(CARRY, ["run9-P5"])
+        else:
+            out(f"CONTROL-INVALID run9 P5: {run9} absent and no --carry/--fnscope (D-C31b-CTL-P5)")
+    if CARRY is not None and "controls" in only:
+        carried_lines(CARRY, ["INTGAP-N1"])
     gates = [s for s in LINES if s.startswith("GATE")]
     ctls = [s for s in LINES if s.startswith("CONTROL")]
     gf = [s.split(":")[0] for s in gates if ": FAIL" in s]
@@ -1797,7 +1867,9 @@ def main():
     ci = [s.split(":")[0] for s in LINES if s.startswith("CONTROL-INVALID")]
     if ci:
         out(f"INVALID controls (FINAL-G2 validity): {ci}")
-    out(f"SUMMARY c31p5g: gates {len(gates)} (FAIL {len(gf)}: {gf}); controls {len(ctls)} (passing = BAD {len(cb)}: {cb})")
+    car = [s.split(" (")[0] for s in LINES if s.startswith("CARRIED")]
+    out(f"SUMMARY c31p5g: gates {len(gates)} (FAIL {len(gf)}: {gf}); controls {len(ctls)} (passing = BAD {len(cb)}: {cb})"
+        + (f"; carried {len(car)} {car}" if car else ""))
     res_ = "PASS" if not gf and not cb and not ci else "FAIL"      # FINAL-N N-4 (c)/(d)
     (OUT / "c31p5g.json").write_text(json.dumps(dict(lines=LINES, res=RES, result=res_, controls_broken=cb + ci), indent=1))
     (OUT / "c31p5g.txt").write_text("\n".join(LINES) + "\n")

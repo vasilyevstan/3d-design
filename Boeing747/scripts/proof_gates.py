@@ -6,6 +6,7 @@ usage: proof_gates.py PROOF_DIR [S] [G] [FB] [--out DIR]  -> (DIR or PROOF_DIR)/
 FF6 (C30 FINAL-F): G5-sup = exact capsule support contact (48 segs/quadrant) over the key window; FF10 C07 width-true anchors, full
 972-side clearance inventory; C08 FB5 seam merge only by the path's own end-caps, with before/after counts.
 """
+import c31paths as CP  # noqa: E402  (C31b: configurable scratch roots)
 import json
 import math
 import sys
@@ -21,7 +22,7 @@ import c30geo as G  # noqa: E402
 import c30paths as P  # noqa: E402
 
 D = Path(sys.argv[1])
-CHAL = Path("/Volumes/BigMac_Ext/copilot_tmp/boeing747_c30/challenger")
+CHAL = CP.c30("challenger")
 RES, LINES = {}, []
 
 
@@ -473,7 +474,8 @@ def clearance_controls(prefix, k, k0=None):
 
 def clearance(male_w, rec):
     """Normal clearance per side on every working course/station (flank faces: horizontal / sqrt 2)."""
-    zf = G.KEY_H / 2 - (G.KEY_W / 2 - G.KEY_FLAT / 2)        # vertical flat half height 2.0
+    # D-C31b-KEY1W: the vertical flats run z -2.0 .. +7.6 about KEY_Z on the asymmetric key (symmetric -2.0 .. +2.0 for C30 / C31)
+    vlo, vhi = G.hex_vflat()
     res = []
     by_st = {}
     for (st, z), v in rec.items():
@@ -486,7 +488,7 @@ def clearance(male_w, rec):
         if z < zz.min() or z > zz.max():
             continue
         rl, rh = np.interp(z, zz, lo), np.interp(z, zz, hi)
-        f = 1.0 if abs(z - G.KEY_Z) <= zf else 1 / math.sqrt(2)
+        f = 1.0 if vlo - 1e-9 <= z - G.KEY_Z <= vhi + 1e-9 else 1 / math.sqrt(2)
         res.append((st, round(z, 3), round((ml - rl) * f, 4), round((rh - mh) * f, 4)))
     return res
 

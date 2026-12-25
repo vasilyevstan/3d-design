@@ -19,7 +19,7 @@ Play: 8 phi x c {0.095, 0.155} x dv {-0.16, 0, +0.16} about the centre (0, 0, dw
 Steps 0.25 deg; Lipschitz: the truck point radius R_T (+ play) gives dgap <= R_T * dtheta(rad); every interval with a sample below
   req + R_T*0.125deg + 0.003 is refined at 0.03 deg; the GATE uses the Lipschitz lower bound (sample - R_T * half step).
 Zones (Part A, stop solids absent): gate from min theta_H - 0.5 (FINAL-D: wing -13.043 / body -11.332, from the measured G-T3L
-  bands) to reach_hi = max(F3 literal 53.5 / 7.5, measured G-C4 max 54.2617 / 7.457) at >= 0.020; virtual (reach_hi, CLIMB + 2.0]
+  bands) to reach_hi = max(F3 literal 53.5 / climb+0.5 (C31b 10.5; C31 7.5), measured G-C4 max 54.2617 / 10.457 (C31 7.457)) at >= 0.020; virtual (reach_hi, CLIMB + 2.0]
   at >= 0.10; SWEEP_LO -14.5 .. gate start and CLIMB + 2 .. reach_hi + 2 INFO.
 Piston: lower oleo (leg w Z_OS..z_trans) vs every truck point with |v| >= cor_hw: >= 0.185 (expected 0.24 at dv 0.16).
 INFO: nominal-state (c 0, dv 0) CAD clearance vs R4's 0.25 (FINAL-C C2 text), unmasked and masked.
@@ -31,6 +31,7 @@ Controls (must FAIL; each prints NEGATIVE CONTROL OK): (1) solid full-width fron
   (4) cor 1.50 + lower O2.50 at dv +0.20; (5) injected 0.10 axial interference at dv +0.16 between two samples (k + 0.125);
   (6) leg mask widened to the whole lug (audit).
 """
+import c31paths as CP  # noqa: E402  (C31b: configurable scratch roots)
 import json
 import math
 import os
@@ -57,9 +58,9 @@ DVS = (-0.16, 0.0, 0.16)
 CENTRE = {"wing": 0.225, "body": 0.125}
 EXTRA_W = (0.10, -0.025, -0.125)
 EXTRA_TH = 10.0
-REACH_LIT = {"wing": 53.5, "body": 7.5}
+REACH_LIT = {"wing": 53.5, "body": C.CLIMB["body"] + 0.5}   # C31b: F3 literal body 7.5 -> climb + 0.5 = 10.5
 TH_H_MIN = {"wing": -12.543, "body": -10.832}       # run8stop G-T3L wing; run13fbG G-T3L body (FB1 floor_v 1.56)
-TH_C_MAX = {"wing": 54.2617, "body": 7.457}         # run8stop G-C4-3D wing; run13fbG G-C4-3D body
+TH_C_MAX = {"wing": 54.2617, "body": {7.0: 7.457, 10.0: 10.457}[C.CLIMB["body"]]}   # run8stop G-C4-3D wing; body run13fbG (7.0) / C31b build/run08gstop/body2 (10.0)
 HANDS = {"wing": ("Gear_L_Wing", "Gear_R_Wing"), "body": ("Gear_L_Body", "Gear_R_Body")}
 MASK_T = 0.07          # bearing-layer depth per side: the axial pair then reads 2 x 0.07 = 0.14 at dv 0.16, above the virtual-zone
                        # 0.10 + Lipschitz 0.020 (a 0.03 layer reads 0.06 and fails the virtual zone on the bearing itself; run14sweep_q)
@@ -892,7 +893,7 @@ def main():
         if a.startswith("--fam="):
             fams = [a.split("=", 1)[1]]
     quick = "--quick" in sys.argv
-    root = os.environ.get("C31_SKIN", "/Volumes/BigMac_Ext/copilot_tmp/boeing747_c31/build/run4a/stl")
+    root = os.environ.get("C31_SKIN", str(CP.c31("build/run4a/stl")))
     log(f"c31sweep stages {stages} fams {fams} quick {quick} skin {root}")
     t0 = time.time()
     for fam in fams:

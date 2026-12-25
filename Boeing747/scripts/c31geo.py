@@ -68,7 +68,16 @@ PAD_HALF = 1.00                                             # lug paddle half wi
 EYE_CLEAR = G.EYE_CLEAR                                     # 0.20 absolute
 C_MAX = 0.155                                               # deposited radial play (bore 1.30 on a 0.99 wire)
 VOID_G = 0.26                                               # paddle-side void clearance >= C_MAX + 0.02 + margin
-CLIMB = {"wing": 53.0, "body": 7.0}
+# C31b A (owner + conductor brief 2026-12-24): body-truck climb stop 7.0 -> 10.0 deg (lift-off photos 11.4 / 8.5 deg; ruling A4
+# band 7-10). C31B_BODY_CLIMB selects the ruled fallbacks only (9.5, 9.0; never below 8.5). Wing unchanged.
+_BODY_CLIMB = float(os.environ.get("C31B_BODY_CLIMB", "10.0"))
+# C31B_LEGACY=1 admits the shipped C31 7.0 only to regenerate deleted C31 control inputs / prove the C31 bytes (never a ship build).
+assert 8.5 <= _BODY_CLIMB <= 10.0 or (os.environ.get("C31B_LEGACY") == "1" and _BODY_CLIMB == 7.0), \
+    "C31b A: body climb fallbacks 10.0 / 9.5 / 9.0, never below 8.5"
+CLIMB = {"wing": 53.0, "body": _BODY_CLIMB}
+STAND_PITCH = 15.0                                          # display stand nose-up pitch (world = airframe + 15)
+# G-T1 lever world ranges: wing 0-53 and 15-68 (table / stand), body 0 .. climb + 15 (C31: 0-22; C31b: 0-25)
+LEVER_RANGES = {"wing": ((0.0, 53.0), (15.0, 68.0)), "body": ((0.0, CLIMB["body"] + STAND_PITCH),)}
 SWEEP_LO = -14.5                                            # FINAL-C/D: R4 sweep from min theta_H - 0.5 (>= -14.0 - 0.5)
 VIRTUAL = 2.0                                               # F3: virtual +2.0 beyond climb (stop lands removed), clearance >= 0.10
 # FINAL-D (cont.) E2 stop set (binding). Level: paddle back-wall (PBW, FINAL-D D2) wing; climb: flat oleo-front crossbar on the
@@ -591,9 +600,9 @@ def eye_channel(fam, a=None, s=None, top=12.0):
 
 
 # ---- body: E3 fallbacks 1/2 (FINAL-D cont.): forward TONGUE climb stop on a restored corridor floor (+ PBW or the aft land)
-TONGUE = dict(r_root=1.0, r_a=3.4, r_b=4.4, w_b=0.0, t=0.75, floor_v=0.80, th=7.0, dw=0.25, off=0.0)
+TONGUE = dict(r_root=1.0, r_a=3.4, r_b=4.4, w_b=0.0, t=0.75, floor_v=0.80, th=CLIMB["body"], dw=0.25, off=0.0)   # C31b: th = body climb (was 7.0)
 # leg frame: flat bottom face w_b (normal -w; the tongue spans the pivot height 0..0.75 so the floor is the lower front axle), r_root..r_b, |v| <= LUG_W/2; the floor carries the
-# contact over r_a..r_b; floor = the half-space under the tongue bottom in the H-nominal hanging pose (dw 0.25) at th 7.00, |v| <=
+# contact over r_a..r_b; floor = the half-space under the tongue bottom in the H-nominal hanging pose (dw 0.25) at th = CLIMB body (C31 7.00, C31b 10.00), |v| <=
 # floor_v, clipped to the un-cut envelope (the front axle between the inner tyres); off > 0 lowers it (controls).
 
 

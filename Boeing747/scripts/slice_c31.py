@@ -12,6 +12,7 @@ Plates (surrogate run9-160 poses, FINAL-I / R19 recipe = "0.20mm Standard @BBL P
 --p2 controls (R14 / Z10, must FAIL the P2 gate): wrongid = profile bound to object 1; b032 = 0.32 band; shift = a valid 0.28 band
   started 10.0 below the crown band (on the body); flat = no profile (fallback: all 0.24).
 """
+import c31paths as CP  # noqa: E402  (C31b: configurable scratch roots)
 import hashlib
 import json
 import math
@@ -38,11 +39,14 @@ PJS_FULL = {"sparse_infill_density": "100%", "sparse_infill_pattern": "zig-zag",
 KIT = Path(sys.argv[1]).resolve()
 OUT = Path(sys.argv[2]).resolve()
 opt = dict(a[2:].split("=", 1) if "=" in a else (a[2:], "1") for a in sys.argv[3:] if a.startswith("--"))
-BUILD = Path("/Volumes/BigMac_Ext/copilot_tmp/boeing747_c31/build")
+BUILD = CP.c31("build")
 P3PRJ = Path(opt.get("p3", BUILD / "run78p3b/input_brim.3mf"))
 P5DIR = Path(opt.get("p5", BUILD / "run65p5/design"))
 PJTDIR = Path(opt.get("pjt", BUILD / "run61j/pjt3/pjt"))
-SURR = Path("/Volumes/BigMac_Ext/copilot_tmp/boeing747_c31/review/challenger/run9-160")
+SURR = CP.c31("review/challenger/run9-160")
+# C31b (deleted scratch): the P3 yaw table may come from a regenerated placement.json (c31b_inputs.py placement; derived from the
+# repo data/slice_c31.json layout) - --p3place=FILE; default the C31 challenger surrogate's placement.json.
+P3PLACE = Path(opt.get("p3place", SURR / "placement.json"))
 SLICE = [int(k) for k in opt.get("slice", "1,2,4,7").split(",") if k]
 P2MODE = opt.get("p2", "r14")
 OUT.mkdir(parents=True, exist_ok=False)
@@ -58,7 +62,8 @@ BODY_SET = {"wall_loops": "3", "enable_support": "1", "support_type": "tree(auto
             "brim_type": "no_brim", "elefant_foot_compensation": "0", "flush_into_objects": "0", "flush_into_infill": "0",
             "flush_into_support": "1"}
 CG_MOD = opt.get("cg-mod", "37.5:137.5:28%")              # surrogate cg_mod part: aircraft x 37.5 .. 137.5, density 28
-P = dict(Fuselage_Fore=(-45, (10.0, 10.0)), Fuselage_Aft=(0, (45.0, 70.0)), Stand=(-45, (7.0, 7.0)))
+AFT_DY = float(opt.get("aft-dy", "0.0"))                    # C31b seam-backing trial: aft receiver objects (P2, PJS_aft) bed y shift
+P = dict(Fuselage_Fore=(-45, (10.0, 10.0)), Fuselage_Aft=(0, (45.0, 70.0 + AFT_DY)), Stand=(-45, (7.0, 7.0)))
 
 
 def sha(p):
@@ -157,7 +162,7 @@ keel_f = float(fv[:, 2].min())
 x0, x1 = fv[:, 0].min() - 1, fv[:, 0].max() + 1
 ym = np.abs(fv[:, 1]).max() + 1
 blk = [G.box(x0, x1, -ym, ym, zb, fv[:, 2].max() + 1)
-       - G.box(G.X_CUT + 0.2, G.X_CUT + 19, -0.7, 0.7, zb - 1, G.KEY_Z - G.KEY_H / 2 + 0.35)]   # J1: support only under the male flat
+       - G.box(G.X_CUT + 0.2, G.X_CUT + 19, G.KEY_Y - 0.7, G.KEY_Y + 0.7, zb - 1, G.KEY_Z - G.KEY_H / 2 + 0.35)]   # J1: support only under the male flat (C31b: at KEY_Y)
 sock_log = {}
 for g in G.UNITS:                              # C31 gear sockets (c31geo.socket_cut voids) + 0.30 apron, 0.65 below
     void, _, _ = C.socket_cut(g)
@@ -282,7 +287,7 @@ for o in archive_objects(P3PRJ, 3):
             pspec[fn] = pt["settings"]
     spec[str(i)] = dict(name=o["name"], extruder=o["extruder"], settings=o["settings"], **({"parts": pspec} if pspec else {}))
     # layout: bed = R a + t with R = rz(yaw) x kit print rotation (c31p3brim.prep_brim_c31), t from the bbox minima
-    yaw = json.loads((SURR / "placement.json").read_text())[o["name"]]["yaw"]
+    yaw = json.loads(P3PLACE.read_text())[o["name"]]["yaw"]
     R = X.rz(yaw) @ np.array(geo["rotations"][o["name"]])[:3, :3]
     sl = group(o["name"])
     a = np.vstack([v for v, _ in sl.values()]) @ R.T
@@ -341,13 +346,13 @@ astub = fu_a ^ G.box(G.X_CUT, G.X_CUT + 23, -BIG, BIG, -5, 150)
 mm_f = mf(mod["male_mod"].vertices, mod["male_mod"].faces) ^ fstub
 sm_a = mf(mod["sleeve_mod"].vertices, mod["sleeve_mod"].faces) ^ astub
 enf = mf(mod["enforcer"].vertices, mod["enforcer"].faces)
-blk_f = G.box(G.X_CUT - 7, G.X_CUT + 20, -60, 60, zb, 100) - G.box(G.X_CUT + 0.2, G.X_CUT + 19, -0.7, 0.7, zb - 1,
+blk_f = G.box(G.X_CUT - 7, G.X_CUT + 20, -60, 60, zb, 100) - G.box(G.X_CUT + 0.2, G.X_CUT + 19, G.KEY_Y - 0.7, G.KEY_Y + 0.7, zb - 1,
                                                                     G.KEY_Z - G.KEY_H / 2 + 0.35)
 blk_a = G.box(G.X_CUT - 1, G.X_CUT + 24, -60, 60, zb, 100)
 offf, _ = add_object(7, "PJS_fore", {1: arr(fstub)}, X.rz(-45), xy=(80.0, 128.0), settings=dict(BODY_SET),
                      mods=[("male_mod",) + arr(mm_f) + ("modifier_part",), ("enforcer",) + arr(enf) + ("support_enforcer",),
                            ("blocker",) + arr(blk_f) + ("support_blocker",)], parts_spec={"PJS_fore-male_mod.stl": PJS_FULL})
-offa, _ = add_object(7, "PJS_aft", {1: arr(astub)}, X.rz(0), xy=(180.0, 128.0), settings=dict(BODY_SET),
+offa, _ = add_object(7, "PJS_aft", {1: arr(astub)}, X.rz(0), xy=(180.0, 128.0 + AFT_DY), settings=dict(BODY_SET),
                      mods=[("sleeve_mod",) + arr(sm_a) + ("modifier_part",), ("blocker",) + arr(blk_a) + ("support_blocker",)],
                      parts_spec={"PJS_aft-sleeve_mod.stl": PJS_FULL})
 fb, ab = fstub.bounding_box(), astub.bounding_box()
@@ -395,12 +400,18 @@ LOG["object_ids"] = ids
 LOG["p2_profile"]["bound_to"] = next((n for n, k in ids.items() if k == pid), None)
 if P2MODE == "r14":
     assert ids["Fuselage_Aft"] == pid, (ids, pid)
-# settings diff vs the surrogate recipe project (INFO; wipe-tower lists extended to 7 plates)
-with zipfile.ZipFile(SURR / "input.3mf") as z:
-    s0 = json.loads(z.read("Metadata/project_settings.config"))
+# settings diff (INFO here; the binding gate is c31settingsdiff.py SURR-SET on the packed file).  C31b D-C31b-SURR: the reference is the
+# shipped pack (env C31B_REF_PACK, main 8caf095 Boeing747.gcode.3mf), not the deleted challenger surrogate run9-160/input.3mf.
 s1 = json.loads(sset)
-LOG["settings_diff_vs_surrogate"] = {k: [s0.get(k), s1.get(k)] for k in sorted(set(s0) | set(s1))
-                                     if s0.get(k) != s1.get(k) and k not in ("filament_settings_id",)}
+REF_PACK = os.environ.get("C31B_REF_PACK")
+if REF_PACK and Path(REF_PACK).exists():
+    with zipfile.ZipFile(REF_PACK) as z:
+        s0 = json.loads(z.read("Metadata/project_settings.config"))
+    LOG["settings_diff_vs_ref_pack"] = dict(ref=REF_PACK, ref_sha256=sha(Path(REF_PACK)),
+                                            diff={k: [s0.get(k), s1.get(k)] for k in sorted(set(s0) | set(s1))
+                                                  if s0.get(k) != s1.get(k) and k not in ("filament_settings_id",)})
+else:
+    LOG["settings_diff_vs_ref_pack"] = "INFO unavailable: set C31B_REF_PACK (the shipped Boeing747.gcode.3mf); gate = c31settingsdiff.py"
 LOG.update(layout=layout, keel_fore=keel_f, keel_aft=keel_a, process=proc, inputs={p.name: sha(p) for p in sorted(work.glob("*.stl"))})
 (work / "layout.json").write_text(json.dumps(layout, indent=1))
 (OUT / "slice_c31.json").write_text(json.dumps(LOG, indent=1, default=float))

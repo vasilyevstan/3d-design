@@ -448,7 +448,7 @@ def main():
             if o5.kind == "truck":
                 a, b = material(R5, o5, masks[k]); ok5 &= a; r5[k] = b
         control(f"J8-MATERIAL J-11 drum left in slot 1 ({prj5.name} sha {G.gcode_sha(prj5, 1)[:12]}) vs the Charcoal drum mask", ok5,
-                "; ".join(f"{k}: C {v['charcoal_out']} W {v['white_out']}" for k, v in r5.items()))
+                "; ".join(f"{k}: C {v['charcoal_out']} W {v['white_out']} void {v.get('void_len')}" for k, v in r5.items()))
         RES["drumctl"] = r5
     else:
         info("J8 control 5", "no --drumctl given (not run)")

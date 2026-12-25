@@ -165,6 +165,16 @@ model, the candidate and the evidence.
 - **Gap windows scale with the layer height.** The 0.21 mm backing window came from the 0.20 mm grid and failed every one-layer gap
   at 0.24 mm. Rule it as max(0.21, h + 0.01), with controls showing a one-layer gap passes and a two-layer gap fails.
 ## Gates
+- **Moving a symmetric key off-centre does not make it one-way.** The 747 C31b seam key was first offset 1.5 mm sideways. Its
+  octagon is symmetric under a 180° roll, so the rolled half still went in 18.8 mm when it was also shifted 3 mm. Prove a one-way
+  key with a roll sweep that lets the part translate freely, report a certified bound between the samples, and check between the
+  stations too. Then make the section itself asymmetric: the C31b key has a 12 mm flat top and a pointed underside, and rolled
+  180° it stays at least 1.06 mm out at every roll from 20° to 340°.
+- **A clearance band on the flats is not a fit check.** The C31b deposited key row measured only the vertical flats, and the CAD
+  row sampled vertex x ± 0.002, so a bead on the lower flank, the pocket roof or floor, or a prism apex between the samples would
+  have passed. Check the whole section at every station: no common bead material, and the male inside the receiver's void. Also
+  section at each exact vertex x and one-sided at ± 1e-4, and give each region a control that must fail. Never move a station
+  plane off a vertex: a 1e-5 shift hid a 0.0003 mm prism that intruded to 0.076. Measure the on-plane vertices and edges themselves.
 - **Gate overhangs against the bed, not only against the part.** The 747 C27 proof v1 passed the per-unit gates. The repaired
   support-aware gate then found bed-side overhangs under the key and shoulder, so v1 was superseded before the owner printed it.
   Gate every downward-facing face of a gear unit in its print pose, including faces that are only reachable from the bed side.
@@ -588,3 +598,7 @@ model, the candidate and the evidence.
   request.
 - **Validate on the shipped scope only.** The challenger rejected N11's first final because the wall evidence came from an older
   station list. Before validation, freeze the shipped item list and require every gate log to name it.
+- **A pipeline must rerun from the repo, never from scratch folders.** C31 sealed 2975 inputs under 58 roots in two scratch
+  folders; when cleanup deleted them, C31b had to regenerate every ship input, rebuild or reclassify 47 control slots
+  (D-C31b-CTL) and repoint 21 scripts through `c31paths` before a one-line change could be gated. Keep every input a gate reads
+  either in the repo or regenerable by a repo command, and make scratch locations configurable (C31_SCRATCH / C30_SCRATCH).

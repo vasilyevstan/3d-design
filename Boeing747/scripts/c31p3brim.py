@@ -42,6 +42,7 @@ Controls (must FAIL; 14): the archive plate 3; Wing_L brim rows deleted; Wing_R 
 INFO: P3 cost vs the archive plate 3 (FINAL-I expected 5:26:45 / 114.36 g / 114); slicer warnings; the course <= 1.16 census
   (course >= 1.16 stays INFO).
 """
+import c31paths as CP  # noqa: E402  (C31b: configurable scratch roots)
 import hashlib
 import json
 import math
@@ -65,7 +66,7 @@ import c30g11 as G11
 
 OUT = Q.OUT
 OUT.mkdir(parents=True, exist_ok=True)
-ROOT = Path("/Volumes/BigMac_Ext/copilot_tmp/boeing747_c31")
+ROOT = CP.C31_ROOT
 SRC = ROOT / "review/challenger/run9-160/input.3mf"
 ARCH = ROOT / "review/challenger/run9-160/surrogate.gcode.3mf"
 ARCH_LOG = ROOT / "review/challenger/run9-160/cli.log"

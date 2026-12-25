@@ -1,13 +1,17 @@
 {
  "argv": [
-  "/Volumes/BigMac_Ext/copilot_tmp/boeing747_c31/build/run78kitS",
-  "/Volumes/BigMac_Ext/copilot_tmp/boeing747_c31/build/run78kitv2",
-  "--slice=1,4,7"
+  "/Volumes/BigMac_Ext/copilot_tmp/boeing747_c31b/build/run60kitS",
+  "/Volumes/BigMac_Ext/copilot_tmp/boeing747_c31b/build/run63slice",
+  "--slice=",
+  "--p3=/Volumes/BigMac_Ext/copilot_tmp/boeing747_c31b/hist/c31/build/run78p3b/input_brim.3mf",
+  "--p3place=/Volumes/BigMac_Ext/copilot_tmp/boeing747_c31b/hist/c31/review/challenger/run9-160/placement.json",
+  "--p5=/Volumes/BigMac_Ext/copilot_tmp/boeing747_c31b/build/run03p5/design",
+  "--pjt=/Volumes/BigMac_Ext/copilot_tmp/boeing747_c31b/build/run48pjtv2m/pjt"
  ],
- "kit": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_c31/build/run78kitS",
- "p3": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_c31/build/run78p3b/input_brim.3mf",
- "p5": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_c31/build/run65p5/design",
- "pjt": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_c31/build/run61j/pjt3/pjt",
+ "kit": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_c31b/build/run60kitS",
+ "p3": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_c31b/hist/c31/build/run78p3b/input_brim.3mf",
+ "p5": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_c31b/build/run03p5/design",
+ "pjt": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_c31b/build/run48pjtv2m/pjt",
  "p2_mode": "r14",
  "p1_blockers": {
   "gear_socket_bbox": {
@@ -96,30 +100,30 @@
  },
  "p3_objects": {
   "Wing_L": {
-   "yaw": 45,
-   "bbmax_err": 0.0,
+   "yaw": 45.0,
+   "bbmax_err": 2e-06,
    "settings": {
     "brim_object_gap": "0",
-    "brim_width": "8",
     "brim_type": "outer_only",
+    "brim_width": "8",
     "ensure_vertical_shell_thickness": "partial",
     "wall_loops": "3"
    }
   },
   "Wing_R": {
-   "yaw": -45,
-   "bbmax_err": 0.0,
+   "yaw": -45.0,
+   "bbmax_err": 6e-06,
    "settings": {
     "brim_object_gap": "0",
-    "brim_width": "8",
     "brim_type": "outer_only",
+    "brim_width": "8",
     "ensure_vertical_shell_thickness": "partial",
     "wall_loops": "3"
    }
   },
   "Engine_L_In": {
-   "yaw": 0,
-   "bbmax_err": 0.0,
+   "yaw": 0.0,
+   "bbmax_err": 8e-06,
    "settings": {
     "brim_type": "outer_only",
     "brim_width": "2",
@@ -127,8 +131,8 @@
    }
   },
   "Engine_L_Out": {
-   "yaw": 0,
-   "bbmax_err": 0.0,
+   "yaw": 0.0,
+   "bbmax_err": 5e-06,
    "settings": {
     "brim_type": "outer_only",
     "brim_width": "2",
@@ -136,8 +140,8 @@
    }
   },
   "Engine_R_In": {
-   "yaw": 0,
-   "bbmax_err": 0.0,
+   "yaw": 0.0,
+   "bbmax_err": 8e-06,
    "settings": {
     "brim_type": "outer_only",
     "brim_width": "2",
@@ -145,8 +149,8 @@
    }
   },
   "Engine_R_Out": {
-   "yaw": 0,
-   "bbmax_err": 0.0,
+   "yaw": 0.0,
+   "bbmax_err": 3e-06,
    "settings": {
     "brim_type": "outer_only",
     "brim_width": "2",
@@ -174,10 +178,10 @@
   "keel_fore_stub": 11.549312591552734,
   "keel_aft_stub": 11.549312591552734,
   "phase_fore_stub_vs_P1": -0.0009,
-  "fore_vol": 11301.06,
-  "aft_vol": 27979.46,
-  "male_mod_vol": 3400.93,
-  "sleeve_mod_vol": 2224.51
+  "fore_vol": 12097.44,
+  "aft_vol": 26990.73,
+  "male_mod_vol": 4306.05,
+  "sleeve_mod_vol": 2468.75
  },
  "modifier_extruder0": 5,
  "object_ids": {
@@ -213,43 +217,45 @@
   "PJS_fore": 30,
   "PJS_aft": 31
  },
- "settings_diff_vs_surrogate": {
-  "wipe_tower_x": [
-   [
-    "11.5",
-    "11.5",
-    "200.5",
-    "200",
-    "11.5"
+ "settings_diff_vs_ref_pack": {
+  "ref": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_c31b/hist/main/Boeing747/Boeing747.gcode.3mf",
+  "ref_sha256": "1052ee991dfbc9655f9ec005f30eb3147ad1a1e074ad7186489caaf1817b86c3",
+  "diff": {
+   "filament_prime_volume": [
+    [
+     "45",
+     "45",
+     "45",
+     "45"
+    ],
+    [
+     "30",
+     "30",
+     "30",
+     "30"
+    ]
    ],
-   [
-    "11.5",
-    "11.5",
-    "200.5",
-    "200",
-    "205",
-    "205",
-    "11.5"
+   "wipe_tower_y": [
+    [
+     "11.5",
+     "11.5",
+     "186",
+     "200",
+     "20",
+     "20",
+     "11.5"
+    ],
+    [
+     "11.5",
+     "11.5",
+     "183.5",
+     "200",
+     "20",
+     "20",
+     "11.5"
+    ]
    ]
-  ],
-  "wipe_tower_y": [
-   [
-    "11.5",
-    "11.5",
-    "183.5",
-    "200",
-    "11.5"
-   ],
-   [
-    "11.5",
-    "11.5",
-    "183.5",
-    "200",
-    "20",
-    "20",
-    "11.5"
-   ]
-  ]
+  }
  },
  "layout": {
   "Fuselage_Fore": {
@@ -322,12 +328,12 @@
    "plate": 3,
    "obj": 3,
    "bounds": [
-    6.999999999580837,
-    6.999999999834074,
-    222.69007838709342,
-    76.10860260082902
+    7.0,
+    7.0,
+    222.69007800000009,
+    76.1086044
    ],
-   "top": 10.0820960125,
+   "top": 10.0820961,
    "rot": [
     [
      0.7071067811865476,
@@ -346,8 +352,8 @@
     ]
    ],
    "offset": [
-    -126.21914317900132,
-    -55.19162910667554,
+    -126.21914317858216,
+    -55.191629106509616,
     -17.840645833041265
    ],
    "archive": true
@@ -356,12 +362,12 @@
    "plate": 3,
    "obj": 4,
    "bounds": [
-    6.999999999625629,
-    94.00000003531639,
-    222.69007838713821,
-    163.10860264515017
+    7.0,
+    94.0000076,
+    222.69007800000009,
+    163.1086044
    ],
-   "top": 10.0820960125,
+   "top": 10.0820961,
    "rot": [
     [
      0.7071067811865476,
@@ -380,8 +386,8 @@
     ]
    ],
    "offset": [
-    -126.21914317895653,
-    225.30023176240348,
+    -126.21914317858216,
+    225.3002393270871,
     -17.840645833041265
    ],
    "archive": true
@@ -390,12 +396,12 @@
    "plate": 3,
    "obj": 5,
    "bounds": [
-    9.000000000000114,
-    183.0,
-    30.31909046250007,
-    199.82462311250003
+    9.000000999999997,
+    182.99999163,
+    30.319088899999997,
+    199.82462237
    ],
-   "top": 45.599716,
+   "top": 45.5997162,
    "rot": [
     [
      -4.371138828673793e-08,
@@ -414,8 +420,8 @@
     ]
    ],
    "offset": [
-    37.69554787210235,
-    267.0371780395508,
+    37.695548872102236,
+    267.0371696695508,
     -148.1714772661522
    ],
    "archive": true
@@ -424,12 +430,12 @@
    "plate": 3,
    "obj": 6,
    "bounds": [
-    40.99999999950012,
+    41.0,
     183.0,
-    64.30027438700006,
-    199.82464600000003
+    64.30027959999995,
+    199.82464599999997
    ],
-   "top": 46.321822875,
+   "top": 46.3218232,
    "rot": [
     [
      -4.371138828673793e-08,
@@ -448,7 +454,7 @@
     ]
    ],
    "offset": [
-    76.75563737286022,
+    76.7556373733601,
     324.53700256347656,
     -202.4936511164119
    ],
@@ -458,12 +464,12 @@
    "plate": 3,
    "obj": 7,
    "bounds": [
-    73.0000000005,
-    183.0,
-    94.31909046300007,
-    199.82462311250003
+    72.99999620000006,
+    182.99999163,
+    94.31908799999997,
+    199.82462237
    ],
-   "top": 45.599716,
+   "top": 45.5997162,
    "rot": [
     [
      -4.371138828673793e-08,
@@ -482,8 +488,8 @@
     ]
    ],
    "offset": [
-    101.69554787260223,
-    115.78744506835938,
+    101.6955440721023,
+    115.78743669835939,
     -148.1714772661522
    ],
    "archive": true
@@ -492,12 +498,12 @@
    "plate": 3,
    "obj": 8,
    "bounds": [
-    105.00000000000011,
+    105.00000409999996,
     183.0,
-    128.30027438750005,
-    199.82464600000003
+    128.30028149999998,
+    199.82464599999997
    ],
-   "top": 46.321822875,
+   "top": 46.3218232,
    "rot": [
     [
      -4.371138828673793e-08,
@@ -516,7 +522,7 @@
     ]
    ],
    "offset": [
-    140.75563737336023,
+    140.75564147336007,
     58.28764343261719,
     -202.4936511164119
    ],
@@ -1189,34 +1195,34 @@
   ]
  },
  "inputs": {
-  "Fuselage_Aft-1.stl": "35a0d1d9e8447c45331185bd13bd204264f6a0ef2b1d56361f4ed31e140ab7d0",
+  "Fuselage_Aft-1.stl": "d2b7ae357eeddc7bd96f1df5e1f7b33966a149b9eb2b6774077012508562207c",
   "Fuselage_Aft-2.stl": "7fc5a0fecf54503cd31923415f838e87526609c6e9a9d76b4308175d3041b0ca",
   "Fuselage_Aft-3.stl": "e2ec2115711eacf8c2af01745f277bd24b6ca523685498745f1dd1502ea7bfc5",
-  "Fuselage_Aft-4.stl": "2b28096a13a6d77496f26c80298a2b7bca87be54ab20d15863c6fc6a91130b02",
+  "Fuselage_Aft-4.stl": "fb9d76429eeb430b44eec54404304cd2dbcb7a1f58030f04e26916bcaf1dd8aa",
   "Fuselage_Aft-blocker.stl": "2f5bf5fb416001fd5fd108f10fcfda5c0458e1ee5bb64627a7d7467f65ec2b3a",
-  "Fuselage_Aft-sleeve_mod.stl": "169c5af5963294c9b79a7f3df391b9562e2463648b91fcb1e70a73a2f6e9f7df",
-  "Fuselage_Fore-1.stl": "594dfd6c9eafee1f1f368cdf162ec51c7de46ad150e2ac00a41cb84c6a295900",
+  "Fuselage_Aft-sleeve_mod.stl": "ae09dae6d548f13d84b4ff067e8c16af7dbc3d7ed74691736db92bbfb33eeec9",
+  "Fuselage_Fore-1.stl": "61a14c61a2fb371e7a5e48c693ca018fa67c0ca7d69b1283ee9f5f388be5bc4e",
   "Fuselage_Fore-2.stl": "60096394504c0a4b2d690b22e387c8e37146284301755a09d0491b64db0ed4c0",
   "Fuselage_Fore-3.stl": "1496b9330fd25cdecf43e9070b7ef96585988f6c79d8c79e6a2aa45c05a714d2",
   "Fuselage_Fore-4.stl": "41dab4173338c709c593f6966fabf0aa00213ccf6a1192e50a4227aa1df5eaaf",
   "Fuselage_Fore-blocker.stl": "8959426edf3207c95893b694f699ebaac266b7fc76ef94bd59491d30e1dcd20a",
   "Fuselage_Fore-cg_mod.stl": "41f8428327728210a620a3e2dcbab4cca143390b21a79d1b0289f2cdacb0253c",
   "Fuselage_Fore-enforcer.stl": "24699e28a51961833ddc0648d6714bc7a42a8c680d2cf4fb12ec3cf5d029b7ea",
-  "Fuselage_Fore-male_mod.stl": "7c6358d9fe631916ea12c3556d520cfb6624ba905c5dd7981cd7614ca2be2513",
-  "P3_Engine_L_In-1_1.stl": "7e6be38648592af7a9859b6d095352bfe9ce799f6fd8d44d04872501edb94b2b",
-  "P3_Engine_L_In-3_1.stl": "9c5f41ecab7c5cbc9f4a0d28ea0c113a38692f584b7142ca05445fc677ac7b55",
-  "P3_Engine_L_In-4_1.stl": "1c607273367fffd4e17b09da83fef21c84963ca12a3c8a54897c5e40c19115f7",
-  "P3_Engine_L_Out-1_1.stl": "cc0fe68a2c8951fc24e221c222d7b423ef495aa66a5682c06b6ee340cf280b5a",
-  "P3_Engine_L_Out-3_1.stl": "05e2fa7ed3e3329e5c9a3abaf66bc845264a78d78442fd9588e97249c7faf277",
-  "P3_Engine_L_Out-4_1.stl": "73d62f473a00ca966ea93e8cd5c0c2fde92b0f1fec48fa98b5b4f9f8e9724224",
-  "P3_Engine_R_In-1_1.stl": "f8fcea34ff1b78dbbfaa83039cb4fff3d673093fc6b4243f935ee82981666501",
-  "P3_Engine_R_In-3_1.stl": "dd8ed5992be05bf08272c847c0fe5060e337a81ead6fc351e9d2d6d0981dee12",
-  "P3_Engine_R_In-4_1.stl": "6e2b00b236ae6cf27c64d18189607535e7aeb602ac46fbb57b8a82af95e23dee",
-  "P3_Engine_R_Out-1_1.stl": "2ca1e52157ac1c4b5d7737e32a4c382361c2fefcde833ddb5874f165946612e7",
-  "P3_Engine_R_Out-3_1.stl": "c813259c39a5489814e91aad9278683aaf2c1eaff31892a3a19e4357a9665094",
-  "P3_Engine_R_Out-4_1.stl": "6984a5046450292192b894d433d4c632489bac2ecec8c4691b29670a5dafd7ff",
-  "P3_Wing_L-3_1.stl": "fe04204161843fca3f8d69c39f3dffe805e07171b826f405d22ba33fe246d1fd",
-  "P3_Wing_R-3_1.stl": "60e7f4b72fd3e6d3625f0a5f9cb38c610bba0562882c49b5519b4b9a48ae397f",
+  "Fuselage_Fore-male_mod.stl": "46f214963e8bf9d3cf3aa5a2aafab9c0259f172326df79fbec4f481753e2cbd5",
+  "P3_P3_Engine_L_In-1_1_1.stl": "8003a4787e01c5fac2c8607e9212cec8c2787b2b13229634090044361b29cc2d",
+  "P3_P3_Engine_L_In-3_1_1.stl": "a2bf24643caa6e7a7e03603c1b385a900773ce81882d39ced439661ad011203f",
+  "P3_P3_Engine_L_In-4_1_1.stl": "07d2afeb5097a9e8723ab8cdd02478e175d9e9e3802618b2b38a41477d91ac82",
+  "P3_P3_Engine_L_Out-1_1_1.stl": "cf2d995bebca02509090088ba6cb59118d395d403021293e706f7d1c87def4e1",
+  "P3_P3_Engine_L_Out-3_1_1.stl": "18269087a3bcb1fcbcae2676ab3ee2716adf1312e4e5d2d2b77e5dc82abdd352",
+  "P3_P3_Engine_L_Out-4_1_1.stl": "649fb692ee3bc907e56d20ea3d7cccab4e452785a17051781bc42d3a604e2d31",
+  "P3_P3_Engine_R_In-1_1_1.stl": "bf2def2974dc3686840731a788916fa82623573b8e9367e0de454f446fa1662f",
+  "P3_P3_Engine_R_In-3_1_1.stl": "44e79e8f602d1c984ceee1df0ad0667f0dcf32a483801d673de26e39f775f89f",
+  "P3_P3_Engine_R_In-4_1_1.stl": "121aa7a3daec59c0c2d620a71326ba4ec03bcd4c23ed739810badd832f603dba",
+  "P3_P3_Engine_R_Out-1_1_1.stl": "0d71fea9fc888a6cf9bdeb239d8e96432dfc6f87fc7e6fbcd938137bc6fce76c",
+  "P3_P3_Engine_R_Out-3_1_1.stl": "a360900d841f78c02be158dd43724ab53e5fc5d57b82a203dcb0faa8c6e53c69",
+  "P3_P3_Engine_R_Out-4_1_1.stl": "6a45e00bcbf410f39b1f777d53f8e197b958a9bd88c3296a9ed586b38777491a",
+  "P3_P3_Wing_L-3_1_1.stl": "09882fddecf853bfbaa4019b253195711d4b40633b1911130fd71e3b71785017",
+  "P3_P3_Wing_R-3_1_1.stl": "9b36eee9751c779e33adcd27b6b2a92ef4ada2f51d3e542c3e81cc9407f5da62",
   "P5_p1_leg_Gear_L_Body-1.stl": "e078d84b6f7effb6a3bd24ebf3e989b56465a6d96b4e687c036b0636aacb1db2",
   "P5_p1_leg_Gear_L_Wing-1.stl": "f8db3c8a4cf101d9e25570125898cfb649e486355130a3bf05918f4b01e0516e",
   "P5_p1_leg_Gear_R_Body-1.stl": "3f87ca3c778b225c948fc8e057f5359f2681e3473a74741efb6ea7f0f9bce912",
@@ -1225,44 +1231,44 @@
   "P5_p1_nose_Gear_Nose-4.stl": "9b7c5a4ed598b193890cbd93f4969e3b0ae35b9373490633bdeeb0b096b03f61",
   "P5_p1_nose_Gear_Nose-aid_blk.stl": "603df6631fc2a6b2d2e81e180f2074f955416269f708ed911addfa974b10918f",
   "P5_p1_nose_Gear_Nose-aid_enf.stl": "b259a93c37d31f45d83200f448eb9b7d9344937018ee6424deb88d4b3f3c9679",
-  "P5_p1_truck_Gear_L_Body-1.stl": "6e94ba87d25883146905942c4cc3081956c426d28bcd0a61ab0a84fe78c6d624",
-  "P5_p1_truck_Gear_L_Body-4.stl": "bc4a887a1d420f35c9b77e2ea63ca59e3c8a9b4af704146fe754f0611ead951a",
+  "P5_p1_truck_Gear_L_Body-1.stl": "056f879162a2cdd975297756f0d5061e230bd9e77a59970ac11d9d2c3a13dca6",
+  "P5_p1_truck_Gear_L_Body-4.stl": "4d6fb74896b96b0e66a5d0c775ac423867f68cbf762a6fa42d864ae708afcc64",
   "P5_p1_truck_Gear_L_Body-aid_blk.stl": "e3f087d20198a84d40dc98f09fc959634e936054c056ac6ba5895b75b011525e",
   "P5_p1_truck_Gear_L_Body-aid_enf.stl": "2976cf516ae676c9fd8ddb9c9ae960f41766e477cb17111ec8defec596d4091a",
   "P5_p1_truck_Gear_L_Wing-1.stl": "c2a0ff274e1894466b4fcd539264274d2a71df7c1c79b6d1c1c00d7b0905685a",
   "P5_p1_truck_Gear_L_Wing-4.stl": "95b38dfbdd91a5e9fd9ebca7b75e0ef1d54e83cadab0be0ac82f631f31983207",
   "P5_p1_truck_Gear_L_Wing-aid_blk.stl": "903f91193a09e8e41336da8167c5d1989b8b0b5d6bf04fb26642a8c2a28e2f13",
   "P5_p1_truck_Gear_L_Wing-aid_enf.stl": "5ff676a2398166e473046d8b176da2fad75fa997d5d7c40f59f07ecb9c25f14f",
-  "P5_p1_truck_Gear_R_Body-1.stl": "95523494066dc072ca8378c2d74c6785c636f9d7e0a2a660755a65fa9eebaa17",
-  "P5_p1_truck_Gear_R_Body-4.stl": "dcc74b9f5c6b3421f09cddfc6f2b33a140c17d8be600332e78f7cf7a57e4816c",
+  "P5_p1_truck_Gear_R_Body-1.stl": "a1147a0a199e3da936da6cbd56fd874555461c1f22345e824c647cf794d225c0",
+  "P5_p1_truck_Gear_R_Body-4.stl": "344d7528401c71b8b16319bf851475e822fa24fcd8afd9304ce0a22796af32b8",
   "P5_p1_truck_Gear_R_Body-aid_blk.stl": "5834252bab67e59d3a8bf793f562cbebc20a7a25920c5d3db177e5bed9bc3c07",
   "P5_p1_truck_Gear_R_Body-aid_enf.stl": "d2fb2d67e745236a6117ff7c77cf7b49319bc5db3b170dd1ff011554908dea91",
   "P5_p1_truck_Gear_R_Wing-1.stl": "a10a9d1494845ce94699909ee1a7387aa8fad8992c436b7e39c46de31c512248",
   "P5_p1_truck_Gear_R_Wing-4.stl": "cacb0a9000226188a123eca8d39df2bb63d9a58daad4d90833457fc795727dce",
   "P5_p1_truck_Gear_R_Wing-aid_blk.stl": "709378269486da793a584422df9beb223a54e589bbeed0014f7f7ef58ad0bba4",
   "P5_p1_truck_Gear_R_Wing-aid_enf.stl": "cce6c9bfc769b3e3bc1d406770fee9d482b1f023ef4d3c2d695a0d4b61fd5f5a",
-  "PJS_aft-1.stl": "12c2ce25da05634a9f272e697da613a0b5a9f1c1f95080abb82ddd599945897d",
+  "PJS_aft-1.stl": "ce515c2aa77db29d52b0d72c846e4203220d67b8424c79afed44fde1089558ea",
   "PJS_aft-blocker.stl": "eb22a28ad577a72dffc8bfd760c8533609aa479d6346eaf5c6ffecdef47e28f1",
-  "PJS_aft-sleeve_mod.stl": "1da165480f1dc85046c3f6ccb53f0d556fc4b633a1a0081e8c5a8a1ae409dcd3",
-  "PJS_fore-1.stl": "aa75314cb63915830c007bf674446b00ea36dc6a7f1af40ac77c01dea005091d",
+  "PJS_aft-sleeve_mod.stl": "a956932887a08c56d3d089e689b5b6344683f0dc5a26e6b2441bfe4dc856aec8",
+  "PJS_fore-1.stl": "bd435e1d1aaf592f5ac61f7e729f6a53d8d458568760ebbb925a8a4320352d3f",
   "PJS_fore-blocker.stl": "d413f86370033caad50663836b392ccb74427a68b2e0019007bd814d894a116f",
   "PJS_fore-enforcer.stl": "68a9e3c6e205cae036f459950f11a91658f00f0f19c41949d1719fe93184d929",
-  "PJS_fore-male_mod.stl": "7c582790383570b769c8e7e07b5416a35a17f5164fb0971db74a19070851c6a6",
+  "PJS_fore-male_mod.stl": "d755cd6f0316190429fc3e5e26727ab65b388a4311cf15b11e673c44f233cefb",
   "PJT_p1_J1_deck_jig-1.stl": "719ed51d3c5af8d85f6986131b63d02e68d6d3acfeebca3286f4e8d287eb9048",
-  "PJT_p1_J2_stand15-1.stl": "d116319a904077c712e5958136e922acfd16e6e50785179fe24048350d2c2a54",
+  "PJT_p1_J2_stand15-1.stl": "bcad022e46e8f673ed14480a0db3ba5f22402f36695bf005f794acd0cd2acddd",
   "PJT_p1_J3_coin_ring-1.stl": "91cc9200892b6358f02ef0032f0ffa62df1ab9a81ce5cd22dc155580c62239a0",
-  "PJT_p1_angle_card-1.stl": "49761388d003836498e37574474daa9570d75ba36ea55c6528a364decbc1f93f",
+  "PJT_p1_angle_card-1.stl": "f74efb142a4b3c4b8acb2a3789fe37e9eb3759297995a0c705a3101b3896cb30",
   "PJT_p1_leg_body-1.stl": "5a924198998e6cd06c6aa722e52a34b519dc0258ee876ad648907d3ce8bf2483",
   "PJT_p1_leg_ctl-1.stl": "4beb912f715cba92e0bbbb1151a3cf801c397a2b7370e1bdd0199dc06346241f",
   "PJT_p1_leg_kappa-1.stl": "f29276456606555376dd2a2f012bea364a1cfb94683fc777a2e14ffe9d2150a5",
   "PJT_p1_leg_wing-1.stl": "1037afc23dbd8a8cfeaf7dc3135fdef75666b4d6d322962fa532ef5afaf364a1",
-  "PJT_p1_truck_body-1.stl": "35dfcbec29d247c38109d554a2f9b280d9af047b015a90a3dd989121cea25846",
+  "PJT_p1_truck_body-1.stl": "e941ccced42ed53aa7a44b5c45219c1c010f394e661c9bde9a6e54f6ba9475ee",
   "PJT_p1_truck_body-aid_blk.stl": "a1d6812fb499533700651a08d12a94b0b6de80803cd2046e638b4001b86f8388",
   "PJT_p1_truck_body-aid_enf.stl": "c6d87551a59d7efdb7660f5b2bc76d92566dcbe463cf1dca9bff136ba675a1bb",
   "PJT_p1_truck_ctl-1.stl": "be46702a72fbb182d1401b491b12c69d12168e02fc87f5de930ad46f406895e9",
   "PJT_p1_truck_ctl-aid_blk.stl": "e3cc3c0a082c71386f1aa45565d2ecd1c0c72995a1b7f3a24472e599e4793ea3",
   "PJT_p1_truck_ctl-aid_enf.stl": "b8a2783c898e305ff4f5f1ef827943d64790319c3b4f51e392f5d107506659c0",
-  "PJT_p1_truck_wing-1.stl": "83367f4818edc5c5c5957071de34a6d928c6e33f12141328e145a3f8b2b9a598",
+  "PJT_p1_truck_wing-1.stl": "4e6abbc4f7315417a189d101672207a51fd89b03982ffc48661b92359e892a8f",
   "PJT_p1_truck_wing-aid_blk.stl": "ea603ce64d50e8ac7a595b9497372e63ea27d9daa4b19ce02d7f555fe54694a6",
   "PJT_p1_truck_wing-aid_enf.stl": "256548ad0a4c2cac5a0e9ccaac7fbcda9e511ddfc851a6d08c748b900c1ae6b0",
   "Stand-1.stl": "fce80f83de561f57542230e35ae9713f0b610014ceab23c6bb0043b6227f8ef1"
@@ -1270,18 +1276,29 @@
  "slices": {
   "1": {
    "code": 0,
-   "wall_s": 7.1,
-   "hms": "8:58:41",
-   "seconds": 32321,
-   "grams": 245.92,
+   "wall_s": 11.0,
+   "hms": "8:59:54",
+   "seconds": 32394,
+   "grams": 247.02,
    "changes": 170,
    "layers": 215,
    "max_z": 51.38,
-   "sha256": "97e176779106b8e986cccba41037fda0e6a28b57c0ece7674e24246452bd9775"
+   "sha256": "cc9d561517807e35987453b6b1efd3af2b7160e0ff91d2b567118204494a1c2b"
+  },
+  "2": {
+   "code": 0,
+   "wall_s": 11.3,
+   "hms": "19:33:41",
+   "seconds": 70421,
+   "grams": 363.56,
+   "changes": 584,
+   "layers": 416,
+   "max_z": 108.7,
+   "sha256": "6b175efdd8c2cadc118a79127dd13061cbf20a6afccee62fc580b227c30a0a06"
   },
   "4": {
    "code": 0,
-   "wall_s": 7.5,
+   "wall_s": 26.3,
    "hms": "1:40:59",
    "seconds": 6059,
    "grams": 69.78,
@@ -1292,14 +1309,16 @@
   },
   "7": {
    "code": 0,
-   "wall_s": 7.5,
-   "hms": "0:50:51",
-   "seconds": 3051,
-   "grams": 24.67,
+   "wall_s": 11.9,
+   "hms": "0:51:06",
+   "seconds": 3066,
+   "grams": 25.62,
    "changes": 0,
    "layers": 183,
    "max_z": 43.9,
-   "sha256": "0d76580967cbdc4074f226a8b74ab3eeb0cd8efd32d944805f15ee7ffaa71b7b"
+   "sha256": "c3a33c0443e0fbf1028d100e642e093047abc657f0a3bcb5772ff0baaac453ef"
   }
- }
+ },
+ "slice_records": "D-C31b-KEY1W: the named project was re-assembled with --slice= on kit run60kitS (run63slice, no CLI slices). The P1 / P2 / PJ-S31 slice records above are run60slice's and the P4 record is run28slice's (the stand STLs are identical); their G-codes are byte-identical in the shipped pack (PACK-BYTES). P3 = main 8caf095 plate 3; P5 = run03p5; PJ-T31 = run48pjtv2m.",
+ "pjt_rebind": "D-C31b-PJT-2: PJ-T31 = run48pjtv2m (the angle card's 10 numeral -1 deg); unchanged by D-C31b-KEY1W."
 }

@@ -4,7 +4,11 @@
 
 An unbranded 1:160 model of the Boeing 747-121(A/SF), the classic short-upper-deck freighter, built from Boeing's
 airport-planning document D6-58326 and photographs of the real airframe, with generic colour bands. 441.6 × 372.8 × 120.8 mm
-(measured 441.644 × 372.752 × 120.835), four colours. The body is two parts joined by a glued key. The
+(measured 441.644 × 372.752 × 120.835), four colours. The body prints in two halves: at 441.6 mm it cannot fit the P2S bed
+(256 × 256 mm, 362 mm diagonal) in one piece. The halves join by a glued key that fits only one way round: the key is centred on the
+barrel, flat on top and pointed underneath, with 0.10 mm clearance a side. Held upside down, the fore half cannot seat however
+it is shifted: its key tip stays at least 0.94 mm outside the mouth, and any roll from 20° to 340° is blocked by at least
+1.06 mm (1.43 mm from 160° to 200°; [seam-key figure](views/c31b-seam-key.png)). The
 four main trucks are designed to tilt to the takeoff attitude by gravity when the model is lifted or sits on the 15° stand, and to
 level under the aircraft's weight on the table (design intent, pending the owner's proof). The model carries no airline titles,
 wordmarks, registration or logo; the fin has an unlettered geometric motif of four diagonal stripes over a ring arc.
@@ -18,30 +22,39 @@ wordmarks, registration or logo; the fin has an unlettered geometric motif of fo
   C31 is proof-first (see [Owner proof sheet](#owner-proof-sheet)).
 - `Boeing747.gcode.3mf` in this folder is the C31 print: one packed file with seven plates (P1–P5, PJ-T31, PJ-S31), built and
   gated in scratch (SHA-256 below). Nothing in it is printed yet; print PJ-T31 first.
+- **C31 correction (2026-12-24):** the body trucks now stop at 10° nose-up to the fuselage (was 7°), between the 8.5° and 11.4°
+  measured on two lift-off photos, and the seam key fits one way only (a centred key, flat on top and pointed underneath,
+  0.10 mm a side; upside down its tip stays ≥ 0.94 mm out, any roll of 20°–340° is blocked by ≥ 1.06 mm, 160°–200° by ≥ 1.43 mm).
+  Plates P1, P2, P5, PJ-T31 and PJ-S31 were re-sliced for it; see [REVIEW.md](REVIEW.md).
 - Route A: scale 1:160 with **Ø1.0 steel wire pins** in the four main trucks (owner decision OD1, assumed yes).
 
 ## Plates and proof jobs
 
 | Item | What prints | Layers and recipe | Time | Filament | Changes (J-7 / seeded) | Cap (time / g / changes) | Status | SHA-256 |
 | --- | --- | --- | ---: | ---: | ---: | --- | --- | --- |
-| PJ-T31 | Truck proof (a plate of `Boeing747.gcode.3mf`): design wing and body trucks with legs, balanced control truck, spare long leg, jigs, angle card | P5 recipe, mono white, no prime tower | 0:53:48 | 8.37 g | 0 / 0 | 1:15 / 15 / 0 | NOT PASS | `ad470ac1536de01fb81c4f37aa12ca703b359de5b1482598242d8a71cfb4427c` |
-| PJ-S31 | Seam proof (a plate of `Boeing747.gcode.3mf`): the fore stub with the male key and the aft stub with the sleeve, cut from the kit seam | P1/P2 recipe: 0.24 mm layers (0.20 first course), raft 2 + tree supports from the plate, keys 100 % zig-zag; mono white | 0:50:51 | 24.67 g | 0 / 0 | 1:15 / 30 / 0 | NOT PASS | `0d76580967cbdc4074f226a8b74ab3eeb0cd8efd32d944805f15ee7ffaa71b7b` |
-| 1 | `Fuselage_Fore` with the male key (a plate of `Boeing747.gcode.3mf`) | 0.24 mm layers (0.20 first course); raft 2 + tree supports from the plate; male key 100 % zig-zag; prime tower | 8:58:41 | 245.92 g | 170 / 171 | 9:50 / 270 / 185 | NOT PASS | `97e176779106b8e986cccba41037fda0e6a28b57c0ece7674e24246452bd9775` |
-| 2 | `Fuselage_Aft`, fin and tailplanes (a plate of `Boeing747.gcode.3mf`) | 0.24 mm layers, 0.28 above object z 44.40 (R14, crown-bound to KEY_Z 33.16); raft 2 + tree supports from the plate; sleeve 100 % zig-zag; prime tower | 19:34:14 | 363.62 g | 584 / 585 | 23:00 / 420 / 700 | NOT PASS | `e0b956153876a49c05f80985e4919d86ac9571486824cb329f3d5b074e11557d` |
+| PJ-T31 | Truck proof (a plate of `Boeing747.gcode.3mf`): design wing and body trucks with legs, balanced control truck, spare long leg, jigs, angle card | P5 recipe, mono white, no prime tower | 0:53:50 | 8.38 g | 0 / 0 | 1:15 / 15 / 0 | NOT PASS | `f63054a8b880d2bbdd8ec00e37be1ed13ab9c258c894fd104833878bfdd1692e` |
+| PJ-S31 | Seam proof (a plate of `Boeing747.gcode.3mf`): the fore stub with the male key and the aft stub with the sleeve, cut from the kit seam | P1/P2 recipe: 0.24 mm layers (0.20 first course), raft 2 + tree supports from the plate, keys 100 % zig-zag; mono white | 0:51:06 | 25.62 g | 0 / 0 | 1:15 / 30 / 0 | NOT PASS | `c3a33c0443e0fbf1028d100e642e093047abc657f0a3bcb5772ff0baaac453ef` |
+| 1 | `Fuselage_Fore` with the male key (a plate of `Boeing747.gcode.3mf`) | 0.24 mm layers (0.20 first course); raft 2 + tree supports from the plate; male key 100 % zig-zag; prime tower | 8:59:54 | 247.02 g | 170 / 171 | 9:50 / 270 / 185 | NOT PASS | `cc9d561517807e35987453b6b1efd3af2b7160e0ff91d2b567118204494a1c2b` |
+| 2 | `Fuselage_Aft`, fin and tailplanes (a plate of `Boeing747.gcode.3mf`) | 0.24 mm layers, 0.28 above object z 44.40 (R14, crown-bound to KEY_Z 33.16); raft 2 + tree supports from the plate; sleeve 100 % zig-zag; prime tower | 19:33:41 | 363.56 g | 584 / 585 | 23:00 / 420 / 700 | NOT PASS | `6b175efdd8c2cadc118a79127dd13061cbf20a6afccee62fc580b227c30a0a06` |
 | 3 | `Wing_L`, `Wing_R` and the four engines (a plate of `Boeing747.gcode.3mf`) | FINAL-I recipe on the C31 meshes: 0.24 mm layers (0.20 first course); wings brim 8 mm, outer only, gap 0; engines brim 2 mm; prime tower; whole arrangement +2.50 mm in y so the brim clears the 4 mm bed rim (G1). Digital label P3 PASS (R-P3-ZD) | 5:25:50 | 114.09 g | 114 / 115 | 6:15 / 128 / 125 | NOT PASS | `0ba9eb54800ceea9fb06cf3dbc7dd78e89b8d3df966e59b261037e3788f68131` |
 | 4 | `Stand` (stand31), upright (a plate of `Boeing747.gcode.3mf`) | 0.24 mm layers (0.20 first course); no support; mono white | 1:40:59 | 69.78 g | 0 / 0 | 2:00 / 85 / 0 | NOT PASS | `3a3e9b377ea04fc2142629df38b1ba9a803dc5a6b40b3af859728ada499daa46` |
-| 5 | Gear (a plate of `Boeing747.gcode.3mf`): 4 trucks, 4 legs, the nose unit | 0.16 mm layers (0.20 first course); prime tower; solid-interface slicer support under the 4 truck keels and the nose oleo floor only | 2:00:18 | 28.85 g | 44 / 45 | 2:10 / 33 / 50 | NOT PASS | `ac482bfb3db1d78cebdf6ed27c7f69dd9d78af4daded502aae243e2cdd40c64d` |
-| Kit P1–P5 | Plates 1–5 of the packed `Boeing747.gcode.3mf` (its SHA-256 is in this row) | as the plates | 37:40:02 | 822.26 g | 912 / 916 | 43:30 / 930 / 1050 | NOT PASS | `1052ee991dfbc9655f9ec005f30eb3147ad1a1e074ad7186489caaf1817b86c3` |
+| 5 | Gear (a plate of `Boeing747.gcode.3mf`): 4 trucks, 4 legs, the nose unit | 0.16 mm layers (0.20 first course); prime tower; solid-interface slicer support under the 4 truck keels and the nose oleo floor only | 2:00:22 | 28.85 g | 44 / 45 | 2:10 / 33 / 50 | NOT PASS | `e222b9c717c73df2f0f248e1c678689e6b53452b01e83047dfd45efcd90d9207` |
+| Kit P1–P5 | Plates 1–5 of the packed `Boeing747.gcode.3mf` (its SHA-256 is in this row) | as the plates | 37:40:46 | 823.30 g | 912 / 916 | 43:30 / 930 / 1050 | NOT PASS | `1014014207b0a24abfb41c177a5714011e0b3dc11f0c08eccfdc427d11838b7c` |
 
 - **SHA-256.** Each plate row gives the SHA-256 of that plate's G-code inside the packed file; the kit row gives the SHA-256 of the
-  packed `Boeing747.gcode.3mf` itself. Plate 5 and PJ-T31 are byte-identical to their gated archives (`18276528…` and
-  `2397569c…`, see [REVIEW.md](REVIEW.md)); P3 was re-sliced after the +2.50 mm y shift (G1). All seven plates together: 39:24:41 / 855.30 g. Every plate keeps its whole deposit, brim and prime tower at least 4 mm inside the bed edge (G1, replayed on all seven packed plates).
+  packed `Boeing747.gcode.3mf` itself. For the C31 correction P1, P2, P5, PJ-T31 and PJ-S31 were re-sliced and eight of the 80 printable STLs changed (plus the stl/mod
+  modifier meshes): `Fuselage_Fore_22_Porcelain.stl`, `Fuselage_Aft_7_Porcelain.stl`, `Fuselage_Aft_8_Blue black.stl`,
+  `Fuselage_Aft_9_Porcelain.stl`, `Gear_L_Body_2_Porcelain.stl`, `Gear_L_Body_3_Blue black.stl`, `Gear_R_Body_2_Porcelain.stl` and
+  `Gear_R_Body_3_Blue black.stl`, plus `stl/mod/male_mod.stl` and `stl/mod/sleeve_mod.stl`; the P3 and P4 plate G-codes and the
+  other 72 STLs are byte-identical to the C31 release
+  (`1052ee99…86c3`), and plate 5 and PJ-T31 to their gated archives (`ffcedb67…` and `742dd4cb…`, see [REVIEW.md](REVIEW.md)).
+  All seven plates together: 39:25:42 / 857.30 g. Every plate keeps its whole deposit, brim and prime tower at least 4 mm inside the bed edge (G1, replayed on all seven packed plates).
 - **Colour changes (J-7 rule).** Count the lines `M620 S<n>A` (n 0–3) strictly between `; MACHINE_START_GCODE_END` and the end
   G-code, each only when its slot differs from the slot already loaded; the loaded slot starts as the last load of the start
   G-code. Plate 5 reads 44 (one Charcoal load and one white load on every course from z 0.20 to 7.08); PJ-T31 reads 0. The seeded
   count adds the first load of each multi-colour plate (the R19 convention) and is the number checked against the cap.
 - Plates with colour changes use a prime tower; PJ-T31 has none.
-- The kit P1–P5 is inside the route A caps (R19): 37:40:02 / 822.26 g / 916 against 43:30 / 930 / 1050. Every plate is inside its
+- The kit P1–P5 is inside the route A caps (R19): 37:40:46 / 823.30 g / 916 against 43:30 / 930 / 1050. Every plate is inside its
   own cap.
 - **Plate 3 (P3 PASS (R-P3-ZD)).** The FINAL-I recipe on the C31 meshes, re-sliced with the whole arrangement +2.50 mm in y (brim edge 4.34 mm from the bed
   edge; P3 bytes `e5171378…2879`, the FINAL-M basis `05186e19…0cb8` moved +2.50 mm): 5:25:50 / 114.09 g / 114 J-7 (115 seeded) against 6:15 / 128 / 125. Every P3
@@ -82,8 +95,12 @@ oleo bends along the roads. The nose leg prints UPRIGHT.
 
 1. **Seam (the glued key).** Dry-seat `Fuselage_Fore` onto `Fuselage_Aft` three times (≤ 10 N; seam gap and step ≤ 0.15). Glue
    **both seam faces and the male key**, clamp **by the outside skin** with tape or bands nose-to-tail, and cure 24 h.
-   - The key is centred on the C31 barrel at the seam (KEY_Z 33.16; walls 13.011 below / 13.004 above).
-   - Structural engagement: 0–18.0 mm of key depth, minimum section modulus Sx / Sy 250.844 / 244.999 mm³ on every 0.50 mm slab
+   - The key is centred on the barrel centreline (KEY_Y 0) and vertically at the seam (KEY_Z 33.16; walls 13.011 below /
+     13.004 above). It is flat on top (12.0 mm, KEY_TOP_FLAT) and pointed underneath, and fits with 0.10 mm a side. It goes in
+     only the right way round: rolled 180° and moved to any position, its tip still stays at least 0.94 mm outside the socket
+     (2.83 mm when centred), and any roll between 20° and 340° is blocked by at least 1.06 mm (1.43 mm between 160° and 200°;
+     G-KEY-1WAY, certified bounds; [seam-key figure](views/c31b-seam-key.png)).
+   - Structural engagement: 0–18.0 mm of key depth, minimum section modulus Sx / Sy 361.336 / 397.076 mm³ on every 0.50 mm slab
      (gate ≥ 210). The 0.8 mm lead taper and the 1 mm end spare are extra and are not counted in that domain.
 2. **Wings and engines** as in C30: wings slide in on their tongues; each engine pushes straight onto its pylon key.
 3. **Gear pins: Ø1.0 steel wire (owner decision OD1).**
@@ -100,7 +117,7 @@ oleo bends along the roads. The nose leg prints UPRIGHT.
      through cheek, eye and cheek the same way.
    - Glue: a small drop of **gel CA** on the **outboard boss faces only** (|v| 2.12), at least 1.32 mm from the eye and from the
      lug-facing cheek faces. Keep glue out of the eye.
-   - Check: after a **24 h** cure the eye must turn freely. Stops: climb +53° (wing trucks) / +7° (body trucks); a hidden level stop
+   - Check: after a **24 h** cure the eye must turn freely. Stops: climb +53° (wing trucks) / +10° (body trucks); a hidden level stop
      limits nose-down travel.
 4. **Gear legs.** Dry-fit and tune the legs **before gluing**, in ±0.05 mm reprint steps, on a flat table (glass or stone; table
    flatness matters at this scale). Then push each unit into its keyed socket and fix it with a small dot of CA. The airframe
@@ -122,9 +139,9 @@ oleo bends along the roads. The nose leg prints UPRIGHT.
 - **Pivot.** Each main truck pivots 0.45 mm forward of mid-tandem, a visible front/rear gap ratio of 1.217:1 (about 72 mm at full
   size).
 - **Self-setting margin (J-5).** The gravity lever is at least 5× the pin's conservative friction radius (0.2814 mm) over the
-  ruled nominal ranges (wing 0–53° and 15–68°, body 0–22°): deposited minimum L 1.4264 on plate 5 and 1.4328 on PJ-T31, CAD
+  ruled nominal ranges (wing 0–53° and 15–68°, body 0–25°): deposited minimum L 1.4264 on plate 5 and 1.4329 on PJ-T31, CAD
   1.4282, against the 1.41 minimum. At the broad-disk extreme (climb contact at 55.27° on the 15° stand, 70.27° world) the ratio
-  is 4.87× on plate 5 (L 1.3711) and 4.89× on PJ-T31 (L 1.3769); the deposited lever stays ≥ 1.30 at every admitted endpoint
+  is 4.87× on plate 5 (L 1.3710) and 4.89× on PJ-T31 (L 1.3770); the deposited lever stays ≥ 1.30 at every admitted endpoint
   (G-T1e).
 - **Wing-leg float and stance.** The two wing legs carry their pin in a vertical obround slot with κ 0.25 mm of float, so the nose
   and body gear carry the airframe on the table. Each wing truck rests on its four tyres; its pin keeps 0.05–0.45 mm of upward
@@ -133,8 +150,8 @@ oleo bends along the roads. The nose leg prints UPRIGHT.
     pin reaches its slot stop: 0.64° nominal, tip drop about 1.95 mm; worst ±0.05 vertex 1.15° / 3.51 mm (T-Q limit 4.0 mm;
     physical NOT PASS). The stance is statically stable (CG on the centreline, restoring lever ≥ 12.0 mm). The ±0.06 tolerance row is INFO: 8 of 32 vertices sit below the 0.03 buffer (min 0.013).
   - **Owner check T-Q** and its remedy are on the [proof sheet](#owner-proof-sheet).
-- **Nose share.** 4.35 % of the weight on the nose wheels, from the deposited kit (the model roads of plates 1, 2, 3 and 5 as
-  sliced: 290.41 g, CG x 210.252; Z14, G-Q3 ≥ 2.0 %). The CAD figure was 3.73 % at u 0.45.
+- **Nose share.** 4.22 % of the weight on the nose wheels, from the deposited kit (the model roads of plates 1, 2, 3 and 5 as
+  sliced: 291.42 g, CG x 210.472; Z14, G-Q3 ≥ 2.0 %). The CAD figure was 3.73 % at u 0.45.
 - **Torque links.** Each main leg carries the torque links as a 45° V relief, 0.55 mm thick, on the aft face of the oleo.
 - **Nose oleo (J-12a, fallback 1).** The nose strut is Ø1.90 lower / Ø2.25 upper, slimmer than the C30-derived 2.125 / 2.50 and
   closer to the measured 1:160 strut (1.43 / 1.77 from 4 airframes and 5 photographs). The ruled Ø1.75 / 2.05 failed the
@@ -167,17 +184,17 @@ oleo bends along the roads. The nose leg prints UPRIGHT.
 
 ![PJ-T31 proof plate: trucks, legs, control truck, jigs and angle card](views/c31-proof-sheet.png)
 
-Print PJ-T31 first (one plate, mono white, 0:53:48). Assemble the design wing and body trucks on their legs with the 4.24 mm pins as in
+Print PJ-T31 first (one plate, mono white, 0:53:50). Assemble the design wing and body trucks on their legs with the 4.24 mm pins as in
 [Assembly](#assembly), and the balanced control truck on its own wing leg. Mount the legs in the J1 deck jig (0° and 15° sockets,
-W–B 19.21) or on the J2 15° stand face. Read angles on the angle card (−3 / 0 / 7 / 15 / 53 / 68°). Film every release uncut at
+W–B 19.21) or on the J2 15° stand face. Read angles on the angle card (−3 / 0 / 10 / 15 / 53 / 68°; the 10 numeral sits 1° short of its tick so it clears the 15° tick). Film every release uncut at
 ≥ 120 fps with the truck index visible. Run the tests in this order; every item is **NOT PASS** until the owner films it.
 
 | Test | Setup and action | Pass limit | Status |
 | --- | --- | --- | --- |
 | T1 | 15° stand face: release each design truck from θ_rel 0 ± 0.5°; pitch 0, ±5, ±10; roll ±3 | reaches its stop within ±2.0° (wing) / ±1.5° (body); first rebound ≤ 10° wing (OD8 10–13° owner exception) / ≤ 4° body; second ≤ 2° / ≤ 1°; settles within ±1° in 1.0 s and holds 5 s; 25/25 releases per family | NOT PASS |
 | T2 | Lift the jig level at 0°, including ±3° roll | as T1; 25/25 per family | NOT PASS |
-| T3 | Wing friction: jig nose-up at about 90°, then 75° and 105°; rock ±15°; read the hang δ (5 repeats, both axial seatings, roll ±3°), before and after the 24 h cure and after T6/T7 | δ ≤ asin(L_end / (5 (R + 0.02))) − 0.5°: 7.65° / 7.44° / 7.33° at a measured climb end of 68° / 69.5° / 70.27° (L_end 1.4264 / 1.3901 / 1.3711 on plate 5, R 1.9906) | NOT PASS |
-| T3-B | Body: bounded small-angle traversal / breakaway from each stop, stop contact checked by video and a 0.05 feeler | δ ≤ 10.03° (L 1.7908 on plate 5; R 1.9379, taken at 1.9383, 0.01° stricter); ρ_B ≤ 0.349 wherever motion is confirmed | NOT PASS |
+| T3 | Wing friction: jig nose-up at about 90°, then 75° and 105°; rock ±15°; read the hang δ (5 repeats, both axial seatings, roll ±3°), before and after the 24 h cure and after T6/T7 | δ ≤ asin(L_end / (5 (R + 0.02))) − 0.5°: 7.65° / 7.44° / 7.33° at a measured climb end of 68° / 69.5° / 70.27° (L_end 1.4264 / 1.3901 / 1.3710 on plate 5, R 1.9906) | NOT PASS |
+| T3-B | Body: bounded small-angle traversal / breakaway from each stop, stop contact checked by video and a 0.05 feeler | δ ≤ 10.03° (L 1.8059 on plate 5; R 1.9532, 0.01° stricter than the computed 10.04°); ρ_B ≤ 0.349 wherever motion is confirmed | NOT PASS |
 | T4 | Balanced control truck on a wing leg, released as T1, 10 times | must NOT self-set: stays within ±5° in ≥ 8 of 10 (moving the wrong way also fails the control) | NOT PASS |
 | T5 | J3 cradle with 145 ± 5 g of weighed coins, at pitch 0 and +5°, on the owner's table and a clean reference | body truck levels ≤ 0.5°; wing truck on 4 tyres by its own weight, no backlit gap; no white contact. Control: a 0.30 shim under the body rear axle reads ≈ 1.87° and must FAIL | NOT PASS |
 | T6 | 4.4 N vertical, 1 N lateral, 1 N longitudinal, each 10 s, on each main unit | set ≤ 0.10, wobble ≤ 0.50, no crack | NOT PASS |
@@ -191,12 +208,14 @@ W–B 19.21) or on the J2 15° stand face. Read angles on the angle card (−3 /
 - **PJ-S31 (seam proof), printed after PJ-T31 and before the kit.** Before the 3 dry seats, check the male bottom flat (the key
   bottom course that prints over support): it must be a continuous strip 0.8–0.95 wide; no loop strand hangs > 0.3 below the flat;
   nothing lies outside ±0.55 of the key centreline; trim any strand that breaks these with a blade, then seat. Pass: 3 seats
-  ≤ 10 N; gap and step ≤ 0.15 at 8 sites.
+  ≤ 10 N, each a full slide-home with no catch at the pocket-mouth top (the flat top of the key under the relief roof); gap and
+  step ≤ 0.15 at 8 sites; and the fore stub rolled upside down does not enter the aft stub. If the key catches at the mouth top,
+  stop and report it: the remedy is a deeper top relief (F2), not force.
 - Other physical items, all **NOT PASS**: PJ-S31 (above); R7-K (table stance on the first kit: feelers, backlit
-  gaps, truck level ≤ 0.5°); T-L and T-L2 (level stop; stand body trucks 22 ± 2°); the P3 leading edge (FINAL-I): after removing
-  the brim, photograph both wings' leading-edge underside from low in front (about 20°), over x 14–106 of the plate frame, and
-  report any droop or roughness on the lower leading edge. If it shows visible strands, the lead chooses between support under the
-  leading-edge band and a CAD fill, each with its shape cost in mm.
+  gaps, truck level ≤ 0.5°); T-L and T-L2 (level stop; stand body trucks 25 ± 2° to the ground, 10° nose-up to the airframe);
+  the P3 leading edge (FINAL-I): after removing the brim, photograph both wings' leading-edge underside from low in front
+  (about 20°), over x 14–106 of the plate frame, and report any droop or roughness on the lower leading edge. If it shows
+  visible strands, the lead chooses between support under the leading-edge band and a CAD fill, each with its shape cost in mm.
 - **K-6 photo check (P3, R-P3-ZD).** Photograph both inboard seats and mortise mouths, plus the LE band, before gluing. It triggers
   the ruled fallback fb1-R for the next print if a strand crosses a mortise mouth, if a strand stands proud > 0.2 after trimming,
   or if a droop is visible > 0.7 mm from the pylon side.
@@ -223,8 +242,8 @@ The C30 proof prints (PJ-S proof6, PJ-G proof9, PJ-G2) are superseded and kept a
 - **Side nose / hump** 1.87 / 1.78 mm (two-sided horizontal nose-stroke metric, ground-registered).
 - **Pivot** 0.45 forward (1.217:1), **lug paddle** z_os 3.28, **R-F1**, the **main oleo** width, the **nose oleo** and the **roll
   rock**: see [Gear](#gear).
-- **Wing truck lever margin** is thin: CAD G-T1m 1.4282, deposited 1.4328 (PJ-T31) / 1.4264 (kit P5) against the 1.41 minimum.
-- **Plate 5 time** 2:00:18 against the J-1 forecast 1:59:29 ± 0:02, after the J-12a nose oleo fallback. Plate 5 is inside its 2:10 cap.
+- **Wing truck lever margin** is thin: CAD G-T1m 1.4282, deposited 1.4329 (PJ-T31) / 1.4264 (kit P5) against the 1.41 minimum.
+- **Plate 5 time** 2:00:22 against the J-1 forecast 1:59:29 ± 0:02, after the J-12a nose oleo fallback. Plate 5 is inside its 2:10 cap.
 - Builder deviations D-C31-P3-1..9, D-C31-PJT-1, D-C31-J2-1, D-C31-J9-1, D-C31-J3-1 / 3 / 4 / 5 / 6, D-C31-J4-1..3,
   D-C31-F8-1..6, D-C31-M-1, the G-Q3 and J-5 notes and the Z6 notes are listed in [REVIEW.md](REVIEW.md) under Candidate 31.
 
@@ -267,8 +286,7 @@ a 0.55 mm 45° V relief on each leg, and the side braces are simplified; louvres
 The files in this folder are the C31 set: `Boeing747.gcode.3mf` (seven plates), `Boeing747.blend`, `stl/` (the sealed kit
 meshes), `data/` (geometry, stand, slice and view JSON) and `views/`; the C29 files are at commit `5cfbe2a`. `Boeing747.blend`
 opens in the scene **Stand**: the aircraft on its 15° stand, each main truck resting on its climb stop (wing trucks 67.6° and body
-trucks 22.0° to the ground), seen through the cover camera. The body trucks look almost parallel to the fuselage, as on the real
-aircraft: after lift-off a 747 tilts its wing trucks steeply and its body trucks only slightly
+trucks 25.0° to the ground), seen through the cover camera. The body trucks sit 10° nose-up to the fuselage, between the two lift-off photos' 8.5° and 11.4°: after lift-off a 747 tilts its wing trucks steeply and its body trucks only slightly
 ([check against two lift-off photos](views/c31-gear-tilt-vs-photos.png)). The scene **Table** (scene selector, top right) holds the table pose
 with every truck level. The C31 pipeline is in [scripts/](scripts/);
 run it from `Boeing747/scripts` into fresh folders with `C31_K=1.25`, `C31_BASE_GEO=RUNbase/geometry.json` and `PYTHONPATH=.`.
@@ -290,6 +308,15 @@ run it from `Boeing747/scripts` into fresh folders with `C31_K=1.25`, `C31_BASE_
 6. **Docs and case:** `c31rf1pair.py` + `c31rf1pair_render.py` (the R-F1 sheets in `views/c31-rf1-*.png`),
    `c31proofsheet_render.py` + `c31proofsheet_label.py` (the proof-sheet figure), the doc gate `c31docs.py`, and `c31case.py`
    (sealed case manifest, route A, pin Ø1.0; every gate runs through it).
+7. **C31 correction (one-way key, 10° body stops):** `c31geo.py` holds `CLIMB` body 10.0 and `c30geo.py` the key's
+   `KEY_TOP_FLAT` 12.0 (flat top, centred: `KEY_Y` 0; environment `C31B_BODY_CLIMB`, `C31_KEY_TOP_FLAT` and `C31_KEY_Y` only for
+   controls; `C31B_LEGACY=1` admits the C31 7.0° stop and 0.8 top flat solely to rebuild control inputs). `c31key1way.py` is
+   G-KEY-1WAY (fit, free-approach roll sweep with certified bounds) and `c31b_keyfig.py` draws `views/c31b-seam-key.png` from its
+   JSON; `c31relief.py` is G5-RELIEF-BRIDGE (the bridge that closes the key's top relief); `c31meshid.py`, `c31plateident.py` and `c31settingsdiff.py` prove what stayed
+   byte- or mesh-identical; `c31p3carry.py`, `c31z8b.py`, `c31fnscope.py` and `c31repointonly.py` carry sealed C31 verdicts by
+   identity; `c31pred.py` runs the predecessor controls; `c31blendcheck.py` checks the saved blend; `c31b_inputs.py` and
+   `c31finald_polys.py` regenerate control inputs. `c31paths.py` resolves every scratch input: set `C31_SCRATCH`,
+   `C30_SCRATCH` and `C31_PYLIB` to your own folders (the C31 scratch folders are not in the repository).
 
 Every gate prints its negative controls, and each control must fail (`NEGATIVE CONTROL OK`).
 

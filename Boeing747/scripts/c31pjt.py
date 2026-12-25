@@ -15,7 +15,7 @@ Jig (builder interpretation of Z13 / R20, deviation D-C31-PJT-1):
   J2 15 deg stand: fore post seat conformal to the prop tip, aft post conformal to the aft-frame bar, J1 nose-up 15 deg, trucks
      hanging free over the full travel (>= 2.0 to the stand and the table) = the 15 deg bearing face (T1).
   J3 coin ring (T5 cradle): inner O27.4 for 145 +- 5 g of weighed coins (nominal stack 40); pegs O1.6 into J1.
-  card: angle card, sector r 18-32 from -10 to 75 deg, ticks every 5 deg, long ticks + numerals at -3 / 0 / 7 / 15 / 53 / 68.
+  card: angle card, sector r 18-32 from -10 to 75 deg, ticks every 5 deg, long ticks + numerals at -3 / 0 / 10 / 15 / 53 / 68 (C31b: body stop 7 -> 10).
 Gates (each with a negative control that must FAIL): PJT-BODY (one body per object), PJT-FIT (kit socket fit), JC-T5 / JC-T1 /
 JC-T3 (truck clearance in every pose over the full travel), T3-CG (stands on the aft face), T5-STAT (body reaction 1.41 N at
 145 g, prop load > 0, pitch 0 and +5), PJT-CAPS (<= 0:56:00 / 8.45 g / 0 changes, FINAL-J).
@@ -46,7 +46,10 @@ J = dict(floor=0.85, deck_t=1.6, half_w=7.5, boss_u=4.30, boss_v=(-1.44, 3.49), 
 RING = dict(r_in=13.7, wall=1.0, h=3.0, peg_d=1.6, peg_h=1.0, pad_r=1.3)
 COINS_G, COINS_TOL, R_BODY, STACK = 145.0, 5.0, 1.41, (35.0, 40.0, 45.0)
 STAND = dict(pitch=15.0, base_t=1.2, clear=2.0, fore_dx=2.5, seat=1.2, rail_y=(6.0, 7.5))
-CARD = dict(r0=18.0, r1=32.0, a0=-10.0, a1=75.0, t=0.8, emb=0.32, tick_w=0.45, marks=(-3, 0, 7, 15, 53, 68), num_h=2.6)
+CARD = dict(r0=18.0, r1=32.0, a0=-10.0, a1=75.0, t=0.8, emb=0.32, tick_w=0.45, marks=(-3, 0, C.CLIMB["body"], 15, 53, 68), num_h=2.6,
+            outer=(C.CLIMB["body"],) if C.CLIMB["body"] > 7.0 else (),   # C31b: body stop 7 -> 10; its numeral in the outer row (r0 + 7.0, long tick from r0 + 9.0)
+                                        # so it does not run into the 15 numeral 5 deg away (D-C31b-PJT-1)
+            num_da={C.CLIMB["body"]: -1.0} if C.CLIMB["body"] > 7.0 else {})   # D-C31b-PJT-2 v2: the 10 deg numeral -1 deg along its row (+1 fuses the 1 to the 15 tick)
 CLEAR_J1, CLEAR_J2, CLEAR_T3, T3_MARGIN = 1.0, 2.0, 2.0, 2.0
 JIG_SET = {"sparse_infill_density": "15%", "wall_loops": "2", "enable_support": "0", "brim_type": "no_brim",
            "layer_height": "0.16"}
@@ -54,6 +57,8 @@ JIG_SET = {"sparse_infill_density": "15%", "wall_loops": "2", "enable_support": 
 _E = __import__("os").environ
 if _E.get("C31_PJT_JIGPAT"):
     JIG_SET["sparse_infill_pattern"] = _E["C31_PJT_JIGPAT"]
+if _E.get("C31_PJT_CARD_T"):                    # DISPUTE c31b-pjtroads measurement hook (NOT ruled; default off): card base t
+    CARD["t"] = float(_E["C31_PJT_CARD_T"])
 if _E.get("C31_PJT_JIGDENS"):
     JIG_SET["sparse_infill_density"] = _E["C31_PJT_JIGDENS"]
 CTL_AXENF = (dict(zip(("du", "v0", "v1", "n_axles"), [float(x) for x in _E["C31_PJT_CTLAXENF"].split(",")[:3]]
@@ -217,8 +222,9 @@ def card(c=CARD):
         parts.append(_tick(d, c["r1"] - 3.0, c["r1"], c))
     fp = FontProperties(family="DejaVu Sans", weight="bold")
     for d in c["marks"]:
-        parts.append(_tick(d, c["r0"] + 4.5, c["r1"], c))
-        tp = TextPath((0, 0), f"{d}".replace("-", "\u2212"), size=c["num_h"], prop=fp)
+        out = d in c.get("outer", ())
+        parts.append(_tick(d, c["r0"] + (9.0 if out else 4.5), c["r1"], c))
+        tp = TextPath((0, 0), f"{d:g}".replace("-", "\u2212"), size=c["num_h"], prop=fp)
         polys = [np.asarray(p, float) for p in tp.to_polygons() if len(p) >= 3]
         ar = [0.5 * np.sum(q[:, 0] * np.roll(q[:, 1], -1) - np.roll(q[:, 0], -1) * q[:, 1]) for q in polys]
         if ar[int(np.argmax(np.abs(ar)))] < 0:          # glyph outers CW (TrueType): flip all so holes cancel (Positive rule)
@@ -226,8 +232,9 @@ def card(c=CARD):
         cs = G.CS(polys)
         bb = cs.bounds()
         cs = cs.translate((-(bb[0] + bb[2]) / 2, -(bb[1] + bb[3]) / 2))
-        r = c["r0"] + 2.2
-        cs = cs.rotate(d - 90.0).translate((r * math.cos(math.radians(d)), r * math.sin(math.radians(d))))
+        r = c["r0"] + (7.0 if out else 2.2)
+        dn = d + c.get("num_da", {}).get(d, 0.0)
+        cs = cs.rotate(dn - 90.0).translate((r * math.cos(math.radians(dn)), r * math.sin(math.radians(dn))))
         parts.append(cs.extrude(c["emb"]).translate((0, 0, c["t"] - 0.01)))
     return C.union(parts)
 
@@ -558,7 +565,9 @@ def slice_plate(gs, jm, j2, rg, cd, lay):
     pl.add("J1_deck_jig", {S: j1_print(jm)}, JIG_SET, kind="jig", extra=dict(frame="jig rotate (180,0,0)"))
     pl.add("J2_stand15", {S: j2}, JIG_SET, kind="jig", extra=dict(frame="J2"))
     pl.add("J3_coin_ring", {S: ring_print(rg)}, JIG_SET, kind="jig", extra=dict(frame="ring rotate (180,0,0)"))
-    pl.add("angle_card", {S: cd}, JIG_SET, kind="jig", extra=dict(frame="card"))
+    # DISPUTE c31b-pjtroads measurement hook (NOT ruled; default off): per-object settings for the angle card only (JSON dict)
+    card_set = dict(JIG_SET, **json.loads(_E["C31_PJT_CARDSET"])) if _E.get("C31_PJT_CARDSET") else JIG_SET
+    pl.add("angle_card", {S: cd}, card_set, kind="jig", extra=dict(frame="card"))
     project = w / "C31_PJT31.gcode.3mf"
     spec, objs = {}, []
     for i, s in enumerate(pl.spec_local, 1):
@@ -598,7 +607,7 @@ def slice_ctl():
         aid = [(mn, m.translate(tt), su) for mn, m, su in C.gear_aid("truck", i, b)] if aidf else []
         allw = P.union2((b - t).translate(tt), t.translate(tt))
         mg, cg = mprops(b)
-        lv = C.lever(mg, cg, ranges=((0.0, 53.0), (15.0, 68.0)) if fam == "wing" else ((0.0, 22.0),))
+        lv = C.lever(mg, cg, ranges=C.LEVER_RANGES[fam])   # C31b: body 0-25
         print(f"INFO CTL-CAD {nm}: bodies {nbody(allw)} CAD lever {lv}", flush=True)
         info = {kk: vv for kk, vv in i.items() if kk not in ("stop_parts",) and isinstance(vv, (int, float, str, bool, list))}
         pl.add(nm, {S: allw}, tset, aid, kind="truck",

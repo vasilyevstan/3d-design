@@ -12,6 +12,7 @@ Writes OUT/hidb/<pose>/*.stl in the aircraft frame (x aft, y outboard-right, z u
 - the control truck: the slot run 0.50 aft through the brake-pack aft face (E4 control) -> must show at az 180, el 0-15.
 The airframe (fuselage, wings, engines, nose gear, stand) comes from the Z2-accepted build (run4a) minus its main-gear STLs.
 """
+import c31paths as CP  # noqa: E402  (C31b: configurable scratch roots)
 import json
 import os
 import sys
@@ -27,7 +28,7 @@ import c31gstop as GS  # noqa: E402
 from c30geo import box  # noqa: E402
 
 UNITS = ("Gear_L_Body", "Gear_R_Body", "Gear_L_Wing", "Gear_R_Wing")
-CLIMB_NOM = {"body": 7.0664, "wing": 53.012}       # G-C4-3D measured H-nominal first contact (FB1 run11fbF/run13fbG body; run8stop wing)
+CLIMB_NOM = {"body": {7.0: 7.0664, 10.0: 10.0664}[C.CLIMB["body"]], "wing": 53.012}   # C31b body 10.0664 (build/run08gstop/body2)       # G-C4-3D measured H-nominal first contact (FB1 run11fbF/run13fbG body; run8stop wing)
 S1_LIM = 1.72                                      # FINAL-G (S1-c): strip body-truck triangles with |v - v_c| > 1.72 (tyres, stubs)
 
 
@@ -89,7 +90,7 @@ def stand_meta(af):
 def main():
     out = Path(sys.argv[1])
     af = Path(sys.argv[sys.argv.index("--airframe") + 1]) if "--airframe" in sys.argv else \
-        Path("/Volumes/BigMac_Ext/copilot_tmp/boeing747_c31/build/run4a/stl")
+        CP.c31("build/run4a/stl")
     hd = out / "hidb"
     meta = {"airframe": str(af), "units": {}, "files": {}, "climb_nominal": CLIMB_NOM, "removal": {},
             "stand": stand_meta(af)}

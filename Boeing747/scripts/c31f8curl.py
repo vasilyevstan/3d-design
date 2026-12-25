@@ -7,6 +7,7 @@ Zone = bed xy where the C31 wing CAD and the surrogate wing CAD differ (first-hi
 has no material), dilated 1.0 mm.  Prints every long / floating 0.68 / 0.92 run with its zone, the CURL verdict with the zone
 runs removed (both slices), and the CAD first-hit depth of the zone (the C31 engine-key mortise roofs).
 """
+import c31paths as CP  # noqa: E402  (C31b: configurable scratch roots)
 import json
 import sys
 from pathlib import Path
@@ -19,7 +20,7 @@ from shapely.ops import unary_union
 sys.argv = [sys.argv[0], sys.argv[1]] + sys.argv[2:]
 OUTD = Path(sys.argv[1])
 TRIAL = Path(sys.argv[2])
-ARCHD = Path(sys.argv[3]) if len(sys.argv) > 3 else Path("/Volumes/BigMac_Ext/copilot_tmp/boeing747_c31/build/run55p3i")
+ARCHD = Path(sys.argv[3]) if len(sys.argv) > 3 else CP.c31("build/run55p3i")
 sys.argv = [sys.argv[0], str(OUTD / "_p3b"), "--stages=gate"]
 import c31p3brim as B  # noqa: E402
 import c31m3f as X  # noqa: E402

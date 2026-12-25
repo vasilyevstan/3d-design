@@ -5,6 +5,7 @@
 Renders come from c30g10_render.py (Blender, Workbench, shadows OFF) between the two steps.
 Photo inputs: ref2 (N473EV, RH side), ref5 (747 front 3/4, LH side), ref1 (747 nose 3/4, LH side). ref3 is excluded by rule.
 """
+import c31paths as CP  # noqa: E402  (C31b: configurable scratch roots)
 import json
 import sys
 from pathlib import Path
@@ -18,7 +19,7 @@ from scipy.spatial.transform import Rotation as Rot
 
 sys.path.insert(0, str(Path(__file__).parent))
 REFD = Path("/Users/stanvasilyev/.copilot/session-state/4f1c09cc-558f-47e7-9537-aceb94ff9c82/files/c19-ref")
-PAGE = Path("/Volumes/BigMac_Ext/copilot_tmp/boeing747_c30/ref/pages/p028_0.png")
+PAGE = CP.c30("ref/pages/p028_0.png")
 K = 0.2                                   # model mm -> full-size m
 FD2 = ("Belly depth: model keel +1.62 mm (wing-root LE) to +1.78 mm (body gear) above ACAP p.28 at 1:200 (0.32\u20130.36 m full size); "
        "crown within \u22120.28/+0.12 mm; main-barrel section 32.50 W \u00d7 33.21 H mm (H/W 1.022). Inherited from C29; scheduled for C31.")

@@ -8,6 +8,10 @@ Ruled (c31-ruling FINAL-J J-9c): KEY_Z (c30geo.py:25) -> 33.16 = the C31 barrel 
                 >= 1.80 at the root (male profile to the fore body's outside, x0 - 2.0 .. x0); grooves >= 3.0 away
                 (the kit G4 groove_min, quoted from kit_gates.json).
   Control (must FAIL): the old KEY_Z 34.0125 (+0.856) - the run59kit meshes (built at 34.0125) through the same reader.
+  D-C31b-PRED-Z11: the centre row also holds the key's lateral centre: |key y (male section bbox centre, mesh) - barrel y mid|
+                <= 0.05 and |KEY_Y const - barrel y mid| <= 0.05 (barrel y mid from the same fore section as the z mid; the
+                C31b key is centred, KEY_Y 0).  Live predecessor control (c') in c31pred: the run57case kit (run28kitS, the
+                offset key KEY_Y +1.5) must FAIL this row naming |d_y| 1.5 > 0.05.
   Controls (Sx/Sy, sleeve): the C30 G12 neck (1.0 neck at x0 + 15, section 12.0 x 15.2) must FAIL Sx/Sy; the receiver void grown
                 by 12.0 (a sleeve wall < 1.50) must FAIL the sleeve check.
 Usage: PY c31z11.py KIT_OUT OUT [--ctl KIT_OUT_OLD] [--g4-from BASE_KIT]
@@ -101,6 +105,7 @@ def measure(kit, male=None, rv=None):
     big = max(so, key=lambda p: p.area)
     zmin, zmax = big.bounds[1], big.bounds[3]
     mid = (zmin + zmax) / 2
+    mid_y = (big.bounds[0] + big.bounds[2]) / 2               # D-C31b-PRED-Z11: barrel lateral mid (same section)
     if male is None:
         mo, _ = section(fore, X0 + 9.0)
         male_p = max(mo, key=lambda p: p.area)
@@ -122,12 +127,13 @@ def measure(kit, male=None, rv=None):
         x = X0 + 0.25 + 0.5 * k
         xv = X0 + G.REC_DEPTH - 0.9                  # ruled O1.2 vent (receiver floor -> belly): column filled for the sleeve
         vent = abs(x - xv) < G.VENT_D / 2 + 0.05
-        fill = (Polygon([(-G.VENT_D / 2 - .01, -50), (G.VENT_D / 2 + .01, -50), (G.VENT_D / 2 + .01, key_z - G.KEY_H / 2),
-                         (-G.VENT_D / 2 - .01, key_z - G.KEY_H / 2)]) if vent else None)
+        vy = G.KEY_Y                                 # C31b: the vent follows the one-way key (KEY_Y)
+        fill = (Polygon([(vy - G.VENT_D / 2 - .01, -50), (vy + G.VENT_D / 2 + .01, -50), (vy + G.VENT_D / 2 + .01, key_z - G.KEY_H / 2),
+                         (vy - G.VENT_D / 2 - .01, key_z - G.KEY_H / 2)]) if vent else None)
         ao, ah = section(aft, x, fill=fill)
         if fill is not None:
             ao = [Polygon(q.exterior.coords) for q in ao]
-        rings = [p for p in ah if p.contains(Point(0.0, key_z))]
+        rings = [p for p in ah if p.contains(Point(G.KEY_Y, key_z))]
         if rv is not None:
             rings = [rv]
         if not rings:
@@ -145,14 +151,15 @@ def measure(kit, male=None, rv=None):
         d = min([body.exterior.distance(male_p.exterior)] + [h.exterior.distance(male_p.exterior) for h in fh])
         rt_rows.append((round(x - X0, 2), round(d, 3)))
     return dict(seam_x=round(X0, 4), barrel_z=[round(zmin, 4), round(zmax, 4)], mid=round(mid, 4), key_z_mesh=round(key_z, 4),
-                key_y_mesh=round(key_y, 4), key_z_const=G.KEY_Z, walls=[round(male_p.bounds[1] - zmin, 3), round(zmax - male_p.bounds[3], 3)],
+                key_y_mesh=round(key_y, 4), mid_y=round(mid_y, 4), key_y_const=G.KEY_Y, key_z_const=G.KEY_Z, walls=[round(male_p.bounds[1] - zmin, 3), round(zmax - male_p.bounds[3], 3)],
                 s_rows=s_rows, min_Sx=min(r[1] for r in s_rows), min_Sy=min(r[2] for r in s_rows),
                 sleeve_rows=sl_rows, min_sleeve=min([r[1] for r in sl_rows if r[1] is not None] or [None]) if any(r[1] is not None for r in sl_rows) else None,
                 sleeve_missing=sum(r[1] is None for r in sl_rows), root_rows=rt_rows, min_root=min(r[1] for r in rt_rows))
 
 
 def verdict(m):
-    ok_mid = abs(m["key_z_mesh"] - m["mid"]) <= LIM_MID and abs(m["key_z_const"] - m["mid"]) <= LIM_MID
+    ok_mid = (abs(m["key_z_mesh"] - m["mid"]) <= LIM_MID and abs(m["key_z_const"] - m["mid"]) <= LIM_MID
+              and abs(m["key_y_mesh"] - m["mid_y"]) <= LIM_MID and abs(m["key_y_const"] - m["mid_y"]) <= LIM_MID)   # D-C31b-PRED-Z11
     ok_s = m["min_Sx"] >= LIM_S and m["min_Sy"] >= LIM_S
     ok_sl = m["min_sleeve"] is not None and m["sleeve_missing"] == 0 and m["min_sleeve"] >= LIM_SLEEVE
     ok_rt = m["min_root"] >= LIM_ROOT
@@ -205,8 +212,11 @@ def main():
     mm = re.search(r'"groove_min": \[?([0-9.]+)', g4[0]) if g4 else None
     gm = float(mm.group(1)) if mm else None
     ok_gr = bool(g4) and "PASS" in g4[0] and gm is not None and gm >= LIM_GROOVE
+    dz = max(abs(m["key_z_mesh"] - m["mid"]), abs(m["key_z_const"] - m["mid"]))
+    dy = max(abs(m["key_y_mesh"] - m["mid_y"]), abs(m["key_y_const"] - m["mid_y"]))
     gate("Z11-KEY centre (J-9c)", ok_mid, f"seam x {m['seam_x']}: barrel z {m['barrel_z']} mid {m['mid']}; KEY_Z const {m['key_z_const']}, "
-         f"male centre in mesh z {m['key_z_mesh']} (y {m['key_y_mesh']}); |d| {abs(m['key_z_mesh'] - m['mid']):.4f} <= {LIM_MID}; "
+         f"male centre in mesh z {m['key_z_mesh']} (y {m['key_y_mesh']}); |d| {dz:.4f} {'<=' if dz <= LIM_MID else '>'} {LIM_MID}; "
+         f"barrel y mid {m['mid_y']}, KEY_Y const {m['key_y_const']}: |d_y| {dy:.4f} {'<=' if dy <= LIM_MID else '>'} {LIM_MID}; "
          f"walls below/above {m['walls']}")
     gate("Z11-KEY Sx/Sy every 0.50 slab 0..18.0 (CAD)", ok_s, f"min Sx {m['min_Sx']} min Sy {m['min_Sy']} (>= {LIM_S}) over {len(m['s_rows'])} slabs")
     gate("Z11-KEY sleeve >= 1.50 (receiver depth) / >= 1.80 at the root", ok_sl and ok_rt,
@@ -223,10 +233,15 @@ def main():
     R["pass"] = dict(mid=bool(ok_mid), s=bool(ok_s), sleeve=bool(ok_sl and ok_rt), grooves=bool(ok_gr))
     # controls
     from shapely.geometry import Polygon as P_
-    neck = P_(G.hex_profile(12.0, 15.2))
+    neck = P_(G.hex_profile(12.0, 15.2, top=G.KEY_FLAT))      # D-C31b-KEY1W: the literal C30 neck (symmetric 0.8 flats)
     sxn, syn = sec_moduli(neck)
     control("Z11-KEY-c Sx/Sy: the C30 G12 1.0 neck (12.0 x 15.2 section at x0 + 15)", not (sxn >= LIM_S and syn >= LIM_S),
             f"Sx {sxn:.1f} Sy {syn:.1f}")
+    kn = (190.0 / G.hex_section_props()["Sx"]) ** (1 / 3)      # D-C31b-KEY1W: the shipped (asymmetric) section scaled to CAD Sx 190
+    neck2 = P_(G.hex_profile(G.KEY_W * kn, G.KEY_H * kn))
+    sxn, syn = sec_moduli(neck2)
+    control(f"Z11-KEY-c Sx/Sy: the shipped key section scaled x{kn:.4f} to Sx 190 ({G.KEY_W * kn:.2f} x {G.KEY_H * kn:.2f})",
+            not (sxn >= LIM_S and syn >= LIM_S), f"Sx {sxn:.1f} Sy {syn:.1f}")
     rvp = P_(np.asarray(G.hex_profile(off=G.REC_GAP + 12.0)) + [0.0, m["key_z_mesh"]])
     ms = measure(kit, rv=rvp)
     control("Z11-KEY-c sleeve: receiver void grown by 12.0", not (ms["min_sleeve"] is not None and ms["min_sleeve"] >= LIM_SLEEVE),

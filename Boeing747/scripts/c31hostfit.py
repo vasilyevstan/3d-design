@@ -19,6 +19,7 @@ the same ledge under the nose shoulder; body leg 0.25 aft (static); body leg sea
 0.30 from the nose shoulder wall (recess wall); the pre-D07 conformal nose pocket host (insertion).
 Usage: c31hostfit.py OUT --kit KIT_DIR [--old OLD_KIT_DIR] [--p5 P5_DESIGN_DIR] [--conformal CONFORMAL_POCKET_KIT_DIR]
 """
+import c31paths as CP  # noqa: E402  (C31b: configurable scratch roots)
 import json
 import math
 import os
@@ -26,7 +27,7 @@ import sys
 from pathlib import Path
 
 os.environ.setdefault("C31_K", "1.25")
-os.environ.setdefault("C31_BASE_GEO", "/Volumes/BigMac_Ext/copilot_tmp/boeing747_c31/build/run4base/geometry.json")  # seats (Z2)
+os.environ.setdefault("C31_BASE_GEO", str(CP.c31("build/run4base/geometry.json")))  # seats (Z2)
 import manifold3d as md  # noqa: E402
 import numpy as np  # noqa: E402
 import trimesh  # noqa: E402
@@ -34,7 +35,7 @@ import trimesh  # noqa: E402
 import c30geo as G  # noqa: E402
 import c31geo as C  # noqa: E402
 
-B = Path("/Volumes/BigMac_Ext/copilot_tmp/boeing747_c31/build")
+B = CP.c31("build")
 UNITS = ("Gear_L_Body", "Gear_R_Body", "Gear_L_Wing", "Gear_R_Wing", "Gear_Nose")
 TOL_V = 1e-4
 LIFT = 0.02

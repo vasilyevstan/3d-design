@@ -14,6 +14,7 @@ PASS       median |r| <= 0.15, max |r| <= 0.35, |mean r| <= 0.12 (C29 units).
 Controls   analytic lower-lobe keel shifts of the BUILT mesh at y = 0 (sin a = -1: the keel moves by exactly -Delta/scale * dw):
            (a) ruled 49.5 -> 87.0, (b) no belly, (c) early 70 -> 115; each must FAIL at c, c - 0.08 and c + 0.05.
 """
+import c31paths as CP  # noqa: E402  (C31b: configurable scratch roots)
 import glob
 import json
 import math
@@ -28,7 +29,7 @@ from scipy import ndimage as nd
 
 RUN = Path(sys.argv[1])
 OUTJ = Path(sys.argv[2]) if len(sys.argv) > 2 else RUN / "c31_gkf.json"
-PAGE = "/Volumes/BigMac_Ext/copilot_tmp/boeing747_c30/ref/pages/p028_0.png"
+PAGE = str(CP.c30("ref/pages/p028_0.png"))
 UM = 0.353315                       # m per C29 unit
 SB = 1.766575 * 1.25                # C29 unit -> x160 mm
 DELTA = 1.70 / SB                   # 0.76993 u lower-lobe drop in the constant barrel

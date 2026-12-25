@@ -1,0 +1,346 @@
+{
+ "ruling": "D-C31b-CTL (13:20) + D-C31b-CTL-P5 (13:53)",
+ "counts": {
+  "R": 12,
+  "F": 18,
+  "b": 8,
+  "b'": 0,
+  "a": 1,
+  "c": 8
+ },
+ "slots": 47,
+ "info_not_run": [
+  "m620 HELD (C30 v4w deleted; INFO only)"
+ ],
+ "classes": [
+  {
+   "cls": "R",
+   "gate": "j3fin",
+   "sealed": "run71ctl_dx0 (= run4base)",
+   "c31b": "build/run01ctl_dx0",
+   "note": "geometry.json SHA b83f8b71 = sealed"
+  },
+  {
+   "cls": "R",
+   "gate": "belly",
+   "sealed": "run75ctl_nobelly",
+   "c31b": "build/run01ctl_nobelly",
+   "note": "geometry.json SHA = sealed"
+  },
+  {
+   "cls": "R",
+   "gate": "belly",
+   "sealed": "run75ctl_profile",
+   "c31b": "build/run01ctl_profile",
+   "note": "geometry.json SHA = sealed"
+  },
+  {
+   "cls": "R",
+   "gate": "belly",
+   "sealed": "c30 ref/pages/p028_0.png",
+   "c31b": "hist/c30/ref/pages/p028_0.png",
+   "note": "SHA 2917e79e = sealed"
+  },
+  {
+   "cls": "R",
+   "gate": "belly",
+   "sealed": "--fd1-ctl run65kit",
+   "c31b": "build/run16legacy_r100",
+   "note": "83/83 STL = run65kit"
+  },
+  {
+   "cls": "R",
+   "gate": "sc",
+   "sealed": "run70case kit run65kit",
+   "c31b": "build/run16legacy_r100",
+   "note": "83/83 STL = run65kit"
+  },
+  {
+   "cls": "R",
+   "gate": "sc",
+   "sealed": "J3-2 kit run71kit",
+   "c31b": "build/run16legacy_71",
+   "note": "85/85 = sealed"
+  },
+  {
+   "cls": "R",
+   "gate": "sc",
+   "sealed": "run76ctl_k_r0",
+   "c31b": "build/run13legacy_k_r0",
+   "note": "85/85 = sealed"
+  },
+  {
+   "cls": "R",
+   "gate": "sc",
+   "sealed": "run76ctl_k_dx0",
+   "c31b": "build/run13legacy_k_dx0",
+   "note": "85/85 = sealed"
+  },
+  {
+   "cls": "R",
+   "gate": "sc",
+   "sealed": "run76ctl_k_dx205",
+   "c31b": "build/run13legacy_k_dx205",
+   "note": "85/85 = sealed"
+  },
+  {
+   "cls": "R",
+   "gate": "z8",
+   "sealed": "--built run65kit",
+   "c31b": "build/run16legacy_r100",
+   "note": "83/83 STL = run65kit"
+  },
+  {
+   "cls": "R",
+   "gate": "docs",
+   "sealed": "run54docs README.c30 / REVIEW.c30",
+   "c31b": "build/run40docs (git 1adec4f)",
+   "note": "SHA 09efaa5c / 63629fbb = sealed"
+  },
+  {
+   "cls": "F",
+   "gate": "sc",
+   "sealed": "--info run56ctl_noramp",
+   "c31b": "build/run07k_noramp",
+   "note": "C31_FIN_RAMP=0 -> no-ramp C30 fin (INFO)"
+  },
+  {
+   "cls": "F",
+   "gate": "z8",
+   "sealed": "--noramp run56ctl_noramp",
+   "c31b": "build/run07k_noramp",
+   "note": "C31_FIN_RAMP=0 -> no-ramp C30 fin"
+  },
+  {
+   "cls": "F",
+   "gate": "z8",
+   "sealed": "--run4a run4a",
+   "c31b": "build/run07k_4a",
+   "note": "C31_SOCKETS=0 + C31_FIN_RAMP=0 -> pre-D07 host, C30 fin"
+  },
+  {
+   "cls": "F",
+   "gate": "hostfit",
+   "sealed": "--old run4a",
+   "c31b": "build/run07k_4a",
+   "note": "C31_SOCKETS=0 + C31_FIN_RAMP=0 -> pre-D07 host"
+  },
+  {
+   "cls": "F",
+   "gate": "hostfit",
+   "sealed": "--conformal run58kit",
+   "c31b": "build/run07k_conf",
+   "note": "C31_NOSE_POCKET=conformal -> conformal nose pocket"
+  },
+  {
+   "cls": "F",
+   "gate": "gt2s",
+   "sealed": "--base run4a",
+   "c31b": "build/run07k_4a",
+   "note": "C31_SOCKETS=0 + C31_FIN_RAMP=0 -> no-stop base"
+  },
+  {
+   "cls": "F",
+   "gate": "gt2b",
+   "sealed": "--base run4a",
+   "c31b": "build/run07k_4a",
+   "note": "C31_SOCKETS=0 + C31_FIN_RAMP=0 -> no-stop base"
+  },
+  {
+   "cls": "F",
+   "gate": "r14",
+   "sealed": "surrogate_archive (C31 surrogate)",
+   "c31b": "build/run30r14_flat",
+   "note": "slice_c31 --p2=flat -> no 0.28 crown band"
+  },
+  {
+   "cls": "F",
+   "gate": "r14",
+   "sealed": "wrong_id run78r14_wrongid",
+   "c31b": "build/run30r14_wrongid",
+   "note": "slice_c31 --p2=wrongid -> band object identity"
+  },
+  {
+   "cls": "F",
+   "gate": "r14",
+   "sealed": "band032 run78r14_b032",
+   "c31b": "build/run30r14_b032",
+   "note": "slice_c31 --p2=b032 -> band height 0.32"
+  },
+  {
+   "cls": "F",
+   "gate": "r14",
+   "sealed": "shifted_band run78r14_shift",
+   "c31b": "build/run30r14_shift",
+   "note": "slice_c31 --p2=shift -> band position"
+  },
+  {
+   "cls": "F",
+   "gate": "g4b",
+   "sealed": "--e3 run78e3",
+   "c31b": "build/run30e3",
+   "note": "slice_c31 --e3=0.03641 -> G4b infill overlap"
+  },
+  {
+   "cls": "F",
+   "gate": "j8",
+   "sealed": "--drumctl run42p5",
+   "c31b": "build/run21p5off",
+   "note": "C31_DRUM_COLOUR=off + c31p5 controls -> J8 drum colour"
+  },
+  {
+   "cls": "F",
+   "gate": "pack",
+   "sealed": "--prior-ids run78pack",
+   "c31b": "build/run38/pack_kitids.gcode.3mf",
+   "note": "c31b_inputs packids -> PACK-IDS identify_id"
+  },
+  {
+   "cls": "F",
+   "gate": "g1g14",
+   "sealed": "--old-p3 run78p3k (y 1.838)",
+   "c31b": "build/run38p3old",
+   "note": "regenerated input_brim, plate 3 -> G1 bed rim"
+  },
+  {
+   "cls": "F",
+   "gate": "p5g",
+   "sealed": "--controls run65p5",
+   "c31b": "build/run03p5/controls",
+   "note": "c31p5.py controls (C31b P5) -> P5 control set"
+  },
+  {
+   "cls": "F",
+   "gate": "pjtg",
+   "sealed": "--ctl run45pjtc",
+   "c31b": "build/run49pjtc",
+   "note": "c31pjt.py ctl -> G-T4C balance"
+  },
+  {
+   "cls": "F",
+   "gate": "pjtg",
+   "sealed": "--roof2 run61j/pjtroof2",
+   "c31b": "build/run49pjtroof2",
+   "note": "C31_J1_ROOF=2.0 c31pjt.py -> PJT-ROADS roof chamfer"
+  },
+  {
+   "cls": "b",
+   "gate": "z8",
+   "sealed": "run4 registrations",
+   "c31b": "data/c31b_z8_carry.json",
+   "note": "D-C31b-Z8RUN4; sealed hashes c17d73ee9edc / 278c47eb8904"
+  },
+  {
+   "cls": "b",
+   "gate": "p5g",
+   "sealed": "C30 surrogate P5 (BEAD-INTGAP)",
+   "c31b": "data/c31b_p5_carry.json",
+   "note": "D-C31b-CTL-P5 function scope (c31fnscope)"
+  },
+  {
+   "cls": "b",
+   "gate": "p5g",
+   "sealed": "run40p5 INTGAP-N1",
+   "c31b": "data/c31b_p5_carry.json",
+   "note": "D-C31b-CTL-P5 function scope (c31fnscope)"
+  },
+  {
+   "cls": "b",
+   "gate": "p3",
+   "sealed": "run78p3k",
+   "c31b": "data/c31b_p3_carry.json",
+   "note": "D-C31b-SURR: P3 G-code 0ba9eb54 = main"
+  },
+  {
+   "cls": "b",
+   "gate": "p3",
+   "sealed": "run78p3b",
+   "c31b": "data/c31b_p3_carry.json",
+   "note": "D-C31b-SURR: P3 G-code 0ba9eb54 = main"
+  },
+  {
+   "cls": "b",
+   "gate": "p3",
+   "sealed": "run55p3i",
+   "c31b": "data/c31b_p3_carry.json",
+   "note": "D-C31b-SURR: P3 G-code 0ba9eb54 = main"
+  },
+  {
+   "cls": "b",
+   "gate": "p3",
+   "sealed": "run53p3f2",
+   "c31b": "data/c31b_p3_carry.json",
+   "note": "D-C31b-SURR: P3 G-code 0ba9eb54 = main"
+  },
+  {
+   "cls": "b",
+   "gate": "p3",
+   "sealed": "C31 surrogate (P3 stage)",
+   "c31b": "data/c31b_p3_carry.json",
+   "note": "D-C31b-SURR: P3 G-code 0ba9eb54 = main"
+  },
+  {
+   "cls": "a",
+   "gate": "z11",
+   "sealed": "--ctl run59kit (KEY_Z 34.01)",
+   "c31b": "build/run33k59",
+   "note": "C31_KEY_Z=34.0125; unset = ship-kit STL SHAs (run16keyz_unset)"
+  },
+  {
+   "cls": "c",
+   "gate": "sc",
+   "sealed": "C30 run9 kit dir",
+   "c31b": "build/run13c30k1kit",
+   "note": "C30 K 1.0 kit"
+  },
+  {
+   "cls": "c",
+   "gate": "belly",
+   "sealed": "C30 run9 kit dir",
+   "c31b": "build/run13c30k1kit",
+   "note": "C30 K 1.0 kit"
+  },
+  {
+   "cls": "c",
+   "gate": "z9",
+   "sealed": "ctl_c30 renders (C30 run4)",
+   "c31b": "build/run35z9/ctl_c30",
+   "note": "C30 K 1.0 renders"
+  },
+  {
+   "cls": "c",
+   "gate": "kitseam",
+   "sealed": "C30 proof6",
+   "c31b": "main 8caf095 pack P1 / P2 / P7",
+   "note": "--predecessor"
+  },
+  {
+   "cls": "c",
+   "gate": "pack",
+   "sealed": "--prior C30 v4w (HELD)",
+   "c31b": "main 8caf095 pack",
+   "note": "prior archive must FAIL"
+  },
+  {
+   "cls": "c",
+   "gate": "pack",
+   "sealed": "--prior-p5 run42p5",
+   "c31b": "build/run03p5_legacy",
+   "note": "main P5 legacy rebuild"
+  },
+  {
+   "cls": "c",
+   "gate": "pjtg",
+   "sealed": "--arch run44pjt",
+   "c31b": "c31pred pjtg on build/run03pjt_legacy + run03p5_legacy",
+   "note": "Z6-REG FAILS x3"
+  },
+  {
+   "cls": "c",
+   "gate": "z11",
+   "sealed": "(logic change: vent / ring at KEY_Y)",
+   "c31b": "c31pred z11 on build/run28kitS",
+   "note": "D-C31b-PRED-Z11: run57case kit, offset key KEY_Y +1.5, FAILS Z11-KEY centre |d_y| 1.5; main kit run02legacy (KEY_Y 0) INFO"
+  }
+ ]
+}

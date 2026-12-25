@@ -14,6 +14,7 @@ stroke centres of the labelled OUTER strokes (forward-most = LE, aft-most = TE) 
 dashed grid; long straight vertical/horizontal dimension/grid lines are masked) and robust tracking (labelled curve fit,
 3 px outlier rejection). Distances are two-sided point-to-polyline distances in model mm at 1:200.
 """
+import c31paths as CP  # noqa: E402  (C31b: configurable scratch roots)
 import hashlib
 import json
 import sys
@@ -25,7 +26,7 @@ from PIL import Image, ImageDraw
 from scipy import ndimage as nd
 from scipy.spatial.transform import Rotation as Rot
 
-ROOT = Path("/Volumes/BigMac_Ext/copilot_tmp/boeing747_c30")
+ROOT = CP.C30_ROOT
 PAGE = ROOT / "ref/pages/p028_0.png"
 REFD = Path("/Users/stanvasilyev/.copilot/session-state/4f1c09cc-558f-47e7-9537-aceb94ff9c82/files/c19-ref")
 RUN4 = ROOT / "build/run4"

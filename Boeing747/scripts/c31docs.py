@@ -45,7 +45,14 @@ Every control below must FAIL, and each FINAL-N2 control must fail its own item 
 controls must PASS).
 usage: python c31docs.py MODEL_DIR P5_3MF PJT_3MF C30_README C30_REVIEW [--case CASE_DIR] [--rf1 RF1_RESULT_JSON]
                          [--pack PACK_3MF] [--out JSON] [--publish] [--root-readme ROOT_README] [--worktree WT_MODEL_DIR]
-                         [--bytes-ref-pack RUN78_PACK] [--bytes-ref-case RUN78CASE_JSON] [--bytes-stl STL_DIR]"""
+                         [--bytes-ref-pack RUN78_PACK] [--bytes-ref-case RUN78CASE_JSON] [--bytes-stl STL_DIR]
+                         [--hist-ref MAIN_8CAF095_REVIEW_MD] [--hist-cite SEALED_C31_REPORT_MD]
+C31b (D-C31b-DOCS-SCOPE, conductor 15:53, proposal P): the current-claim gates (link policy, claim lexicon, CAP-SUBJ, BYTES-CLAIM,
+STALE, the REVIEW G-DOCS-NUM rows, the pack / archive SHAs and the nose share) read the README plus the C31b entry (the REVIEW C31
+section above HIST_HEAD, opening with C31B_TITLE).  The rest of the C31 section is the C31 history: DOCS-HIST requires it to equal
+the C31 history of main 8caf095 REVIEW.md (--hist-ref, SHA-256 pinned) byte for byte, except the two D-C31b-FIG bullets (FIG_OLD ->
+FIG_NEW, pinned).  The presence checks (release state, OD1, P3 bytes, assembly, R-F1, ACAP, oleo, forbidden wording) keep the whole
+C31 section."""
 import hashlib
 import json
 import math
@@ -58,6 +65,10 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import c30slice_lib as SL                                                   # noqa: E402  J-7 canonical header()
 from c31case import ROUTES                                                  # noqa: E402  CAPS FINAL route table
+import c31geo as _G31                                                       # noqa: E402  C31b: body lever key from LEVER_RANGES
+_KP = _G31.G.hex_section_props()                                            # D-C31b-KEY1W: the shipped key section (KEY_TOP_FLAT)
+KEY_SXSY = f"{_KP['Sx']:.3f} / {_KP['Sy']:.3f}"                             # README J1 key domain: CAD Sx / Sy, mm^3
+BODY_LEVER = "%g-%g" % tuple(_G31.LEVER_RANGES["body"][0])                   # "0-25" at the 10.0 stop (C31: "0-22")
 
 args = sys.argv[1:]
 
@@ -81,6 +92,7 @@ def flag(name):
 CASE, RF1J, OUTJ, PACKP = opt("--case"), opt("--rf1"), opt("--out"), opt("--pack")
 ROOTP, WTP, PUBLISH = opt("--root-readme"), opt("--worktree"), flag("--publish")
 BC_REF_PACK, BC_REF_CASE, BC_STL = opt("--bytes-ref-pack"), opt("--bytes-ref-case"), opt("--bytes-stl")     # FINAL-N2 N2-1
+HIST_REF, HIST_CITE_P = opt("--hist-ref"), opt("--hist-cite")                    # C31b D-C31b-DOCS-SCOPE: main 8caf095 Boeing747/REVIEW.md (DOCS-HIST reference)
 MODE = "PUB" if PUBLISH else "PRE"
 md, p5, pjt, c30_readme, c30_review = (Path(a) for a in args[:5])
 sha = {k: hashlib.sha256(p.read_bytes()).hexdigest() for k, p in (("P5", p5), ("PJT", pjt))}
@@ -115,6 +127,25 @@ def pack_arch(path):
 
 
 ARCH = pack_arch(PACKP) if PACKP else {}
+GEO_P = md / "data" / "geometry.json"
+GEO_J = json.loads(GEO_P.read_text()) if GEO_P.is_file() else None
+# D-C31b-KEY1W C05: T-L2 states the numbers, and they equal the shipped installed stop (data/geometry.json, B8-checked against the blend)
+TL2_RX = (r"T-L2 \(level stop; stand body trucks (\d+(?:\.\d+)?) ± (\d+(?:\.\d+)?)° to the ground, (\d+(?:\.\d+)?)° nose-up to "
+          r"the airframe\)")
+
+
+def tl2_check(readme, geo):
+    """README T-L2 names body 25 ± 2° to the ground and 10° to the airframe; data/geometry.json gear/Gear_{L,R}_Body/installed_stop
+    is within 25 ± 2 to the ground and 10 ± 0.10 to the airframe; tilt is labelled legacy (tilt_role)."""
+    m = re.search(TL2_RX, flat(readme))
+    nums = tuple(float(x) for x in m.groups()) if m else None
+    body = [(geo or {}).get("gear", {}).get(u, {}) for u in ("Gear_L_Body", "Gear_R_Body")]
+    ins = [b.get("installed_stop") or {} for b in body]
+    ok_g = all(i.get("to_ground_deg_on_stand") is not None and abs(i["to_ground_deg_on_stand"] - 25.0) <= 2.0
+               and i.get("to_airframe_deg") is not None and abs(i["to_airframe_deg"] - 10.0) <= 0.10 for i in ins) \
+        and all("legacy" in str(b.get("tilt_role", "")) for b in body)
+    return nums == (25.0, 2.0, 10.0) and ok_g, dict(readme=nums, geometry=[(i.get("to_airframe_deg"), i.get("to_ground_deg_on_stand"),
+                                                                             b.get("tilt"), b.get("tilt_role")) for i, b in zip(ins, body)])
 PACK_SHA = hashlib.sha256(Path(PACKP).read_bytes()).hexdigest() if PACKP else None
 ARCH_G = {"5": gsha(p5), "PJ-T31": gsha(pjt)}                               # the P5 / PJ-T31 archive G-code
 RELEASE = ("digital, built on the OD1 = yes assumption (route A, Ø1.0 wire); nothing printed; print PJ-T31 first, then PJ-S31, "
@@ -123,7 +154,7 @@ OLD_RELEASE = "digitally gated; C29 current until owner proof"
 OD1_OPEN = "OD1 stays OPEN and BLOCKING BEFORE ANY PRINT"
 OD1_ASSUMED = "assumed yes by the conductor; the owner may veto before printing"
 OD_LABEL = "lead recommendation, assumed"
-NOSE = "4.35 %"
+NOSE = "4.22 %"                                                     # C31b KEY1W deposited (C31: 4.35 %; offset key 4.32 %)
 RF1 = ["Body trucks: the fork is open above the pivot so that the leg can be lowered in.",
        "From the front (within ±30°): a 1.6 × 1.2 mm window at the end of the slot between the front wheels shows the leg's lug, with",
        "two 0.16 mm slits beside it. On the stand, seen from low in front (about 5° up), light shows through the slits over at most",
@@ -163,6 +194,51 @@ def flat(s):
 def c31_section(review):
     m = re.search(r"^## Candidate 31.*?(?=^## Candidate (?!31))", review, re.M | re.S)
     return m.group(0) if m else ""
+
+
+# C31b (D-C31b-DOCS-SCOPE): the C31b entry (current claims) and the C31 history (frozen = main 8caf095 + the D-C31b-FIG bullets)
+HIST_HEAD = "**Gear tilt checked against the real aircraft (2026-12-24).**"
+C31B_TITLE = "**C31 correction (2026-12-24): body-truck stop 10° and one-way seam key.**"
+HIST_CITE = "DOCS-PUB on run82pub: 116/116 PASS; 108/108 controls FAIL; 8/8 scope controls PASS."   # sealed C31 REPORT.md l.38
+HIST_REF_SHA = "9f942c6dab1d43f72485e6a6f58838d32493193cc5fc7b53897a4ad8ecc89de0"     # main 8caf095 Boeing747/REVIEW.md
+FIG_OLD = "- Verdict: no change. The wing trucks match. The body trucks are 1.5–4.4° flatter than the two fits (0.2–0.7 mm of front-axle\n  height on the 9.2 mm truck), inside the C31 representation band (A4: body 7–10°) and inside photo 2's jitter range. On the real\n  aircraft the body trucks also look nearly parallel to the fuselage.\n- [Figure](views/c31-gear-tilt-vs-photos.png): each photo, the shipped blend's Stand scene rendered from its solved camera, and the\n  model's tyres drawn on the photo. No mesh, print file, blend or data file changed."
+FIG_NEW = "- Verdict at the time: no change. The wing trucks match; the body trucks were 1.5–4.4° flatter than the two fits, inside the A4 band (7–10°) and photo 2's jitter range. Superseded the same day: the owner asked for the body trucks to match the photos, and the C31b correction (entry above) raises the body-truck stop to 10.0°.\n- [Figure](views/c31-gear-tilt-vs-photos.png), updated with C31b: each photo; the C31b blend's Stand scene rendered from its solved camera; the model's tyres drawn on the photo before (body 7.0°) and after (body 10.0°). The outlines sit about 2 mm above the real tyres because the oleo struts extend in flight while the model keeps its standing leg length, so compare the slopes. That check itself changed no mesh, print file, blend or data file."
+
+
+def c31b_entry(review):
+    """the REVIEW C31 section above HIST_HEAD (heading + the C31b entry); "" if the split is missing"""
+    sec = c31_section(review)
+    i = sec.find(HIST_HEAD)
+    return sec[:i] if i > 0 else ""
+
+
+def c31_hist(review):
+    sec = c31_section(review)
+    i = sec.find(HIST_HEAD)
+    return sec[i:] if i >= 0 else ""
+
+
+def docs_hist(review, ref_text, cite_text):
+    """DOCS-HIST: the C31 history of REVIEW == the C31 history of main 8caf095 REVIEW.md with FIG_OLD -> FIG_NEW, byte for byte; it
+    cites the sealed C31 DOCS-PUB PASS (HIST_CITE must be a line of --hist-cite, the sealed C31 REPORT.md)"""
+    if ref_text is None:
+        return False, "no --hist-ref"
+    if cite_text is None or ("- " + HIST_CITE) not in cite_text.splitlines():
+        return False, "the sealed C31 DOCS-PUB PASS line is not in --hist-cite"
+    if hashlib.sha256(ref_text.encode("utf-8")).hexdigest() != HIST_REF_SHA:
+        return False, "--hist-ref is not main 8caf095 REVIEW.md (SHA-256)"
+    ref = c31_hist(ref_text)
+    if ref.count(FIG_OLD) != 1:
+        return False, "FIG_OLD not found once in the reference history"
+    want, got = ref.replace(FIG_OLD, FIG_NEW), c31_hist(review)
+    if not got:
+        return False, "no C31 history (HIST_HEAD missing)"
+    if got == want:
+        return True, f"history {len(got.encode())} bytes == main 8caf095 + D-C31b-FIG; cites sealed C31 '{HIST_CITE}'"
+    a_, b_ = want.splitlines(), got.splitlines()
+    k = next((i for i, (x, y) in enumerate(zip(a_, b_)) if x != y), min(len(a_), len(b_)))
+    return False, (f"history line {k + 1} differs: {(b_[k] if k < len(b_) else '<end>')[:70]!r} vs main "
+                   f"{(a_[k] if k < len(a_) else '<end>')[:70]!r}")
 
 
 def has_all(text, items):
@@ -282,7 +358,7 @@ def sealed_vals(case):
                  min(t["t1e"]["L"]["70.27"] for t in wing)],
         pjt_wing=[pj["design"]["wing"]["lever"]["L"]["15-68"], pj["design"]["wing"]["t1e"]["L"]["69.5"],
                   pj["design"]["wing"]["t1e"]["L"]["70.27"]],
-        p5_body=min(t["lever"]["L"]["0-22"] for t in body), pjt_body=pj["design"]["body"]["lever"]["L"]["0-22"],
+        p5_body=min(t["lever"]["L"][BODY_LEVER] for t in body), pjt_body=pj["design"]["body"]["lever"]["L"][BODY_LEVER],
         R_wing=pj["t3"]["wing"]["R_cg"], R_body=pj["t3"]["body"]["R_cg"],
         m_short=wing[0]["lever"]["m_total"], m_roads=wing[0]["lever"]["m_roads"], pin_full=pin[9.52],
         rock_deg=float(re.search(r"= ([\d.]+) deg", rock).group(1)), tip=float(re.search(r"tip ([\d.]+) mm", rock).group(1)),
@@ -417,7 +493,8 @@ def brand_check(readme, root_text, review=None):
 
 
 STALE = ["Control B is BROKEN", "run54docs", "run68rf1", "1.4304", "1.8007", "1.8065", "1.3617", "0.2723", "7.69°", "10.13°", "2.08 mm",
-         "stay until the owner"]
+         "stay until the owner",
+         "22.0° to the ground", "almost parallel", "4.35 %", "1.4328"]     # C31b: the 7.0° body-stop claims (README + C31b entry)
 
 
 def stale_check(readme, sec):
@@ -756,8 +833,10 @@ def pub_rows(root, readme, sec, root_text, ins, listing=None, pack_sha=None):
 
 
 def check(readme, review, *, root=md, dirs=None, arch=None, views_sealed=None, rf=None, root_text=None, sv="sealed", mode=None,
-          listing=None, ins="sealed", pack_sha="sealed", pack_act="sealed", changed="sealed"):
+          listing=None, ins="sealed", pack_sha="sealed", pack_act="sealed", changed="sealed", hist_ref="sealed", hist_cite="sealed",
+          geo="sealed"):
     arch = ARCH if arch is None else arch
+    geo = GEO_J if geo == "sealed" else geo
     root_text = ROOT_TEXT if root_text is None else root_text
     sv = SV if sv == "sealed" else sv
     mode = MODE if mode is None else mode
@@ -765,9 +844,12 @@ def check(readme, review, *, root=md, dirs=None, arch=None, views_sealed=None, r
     pack_sha = PACK_SHA if pack_sha == "sealed" else pack_sha
     pack_act = PACK_ACT if pack_act == "sealed" else pack_act
     changed = CHANGED if changed == "sealed" else changed
+    hist_ref = HIST_TXT if hist_ref == "sealed" else hist_ref
+    hist_cite = CITE_TXT if hist_cite == "sealed" else hist_cite
     dirs = dirs if dirs is not None else sorted(p.name for p in root.iterdir() if p.is_dir())
     sec = c31_section(review)
-    R, S = flat(readme), flat(sec)
+    ent = c31b_entry(review)                    # C31b D-C31b-DOCS-SCOPE: current claims = README + the C31b entry
+    R, S, E = flat(readme), flat(sec), flat(ent)
     anchors = {slug(h) for h in re.findall(r"(?m)^#+\s+(.*)$", readme)}
     proof = section(readme, "Owner proof sheet")
     prow = {r[0]: r for r in rows(proof) if r and r[0] in TESTS}
@@ -779,14 +861,16 @@ def check(readme, review, *, root=md, dirs=None, arch=None, views_sealed=None, r
     plate_status = [r[7] for r in rows(section(readme, "Plates and proof jobs")) if len(r) == 9 and r[0] != "Item"]
     lk_r, bad_r = links_ok(readme, root, anchors, dirs)
     lk_v, bad_v = links_ok(sec, root, set(), dirs)
-    lp_ok, lp_bad = link_policy(readme, sec, root, pack_sha)
-    cl_ok, cl_bad = claim_check(readme, sec)
-    cs_ok, cs_tab, cs_info = cap_subj(readme, sec, pack_act[0] if pack_act else None)
-    bc_ok, bc_info = bytes_claim(readme, sec, changed)
+    lp_ok, lp_bad = link_policy(readme, ent, root, pack_sha)
+    cl_ok, cl_bad = claim_check(readme, ent)
+    cs_ok, cs_tab, cs_info = cap_subj(readme, ent, pack_act[0] if pack_act else None)
+    bc_ok, bc_info = bytes_claim(readme, ent, changed)
     br_ok, br_info = brand_check(readme, root_text, review)
-    st_ok, st_bad = stale_check(readme, sec)
+    st_ok, st_bad = stale_check(readme, ent)
     ta_ok, ta_bad = trailing_and(readme)
-    nr = num_rows(R, S, sv)
+    nr = num_rows(R, E, sv)
+    dh_ok, dh_info = docs_hist(review, hist_ref, hist_cite)
+    tl2_ok, tl2_info = tl2_check(readme, geo)
     t = {
         "owner folder rule (no c<digits>* folder)": not [d for d in dirs if re.match(r"[cC]\d", d)],
         "local links resolve (README)": lk_r,
@@ -798,7 +882,9 @@ def check(readme, review, *, root=md, dirs=None, arch=None, views_sealed=None, r
         "route + 1:160 + size 120.8": all(k in R for k in ("Route A", "1:160", "441.6 × 372.8 × 120.8", "441.644 × 372.752 × 120.835")),
         **{f"plate row {it} == pack bytes + cap": v[0] for it, v in row_res.items()},
         "pack plates 5 / PJ-T31 == archive G-code": all(it in arch and arch[it]["sha"] == g for it, g in ARCH_G.items()),
-        "pack SHA in README + REVIEW": bool(PACK_SHA) and PACK_SHA in R and PACK_SHA in S,
+        "pack SHA in README + REVIEW": bool(PACK_SHA) and PACK_SHA in R and PACK_SHA in E,
+        "C31b entry on top of REVIEW C31 (D-C31b-DOCS-SCOPE)": bool(ent) and ent.split("\n", 1)[-1].lstrip().startswith(C31B_TITLE),
+        "C31b DOCS-HIST (C31 history == main 8caf095 + the two D-C31b-FIG bullets)": dh_ok,
         "plate status tokens canonical": bool(plate_status) and all(s in STATUS for s in plate_status),
         f"proof jobs as plates ({mode})": ("pending OD1 publish" in R if mode == "PRE" else "pending OD1 publish" not in R)
                                            and "c31-proof/" not in readme and "c31-proof/" not in sec,
@@ -821,17 +907,17 @@ def check(readme, review, *, root=md, dirs=None, arch=None, views_sealed=None, r
         "G-ASM wing-leg paths": bool(wing_leg) and all(k in wing_leg.group(0) for k in ("θ 25°, s 0", "θ 0°, s +0.25", "(θ 0°, s 0)",
                                                                                          "strikes the level stop")),
         "G-ASM body path + assembly text": "θ 0°, s +0.35" in R and ASSEMBLY.lower() in R.lower() and ASSEMBLY.lower() in S.lower(),
-        "J1 key domain (C27)": all(k in R for k in ("0–18.0 mm", "250.844 / 244.999", "0.8 mm lead taper", "1 mm end spare")),
+        "J1 key domain (C27)": all(k in R for k in ("0–18.0 mm", KEY_SXSY, "0.8 mm lead taper", "1 mm end spare")),
         "orientations": "trucks print UPRIGHT" in R and "legs print SIDE-DOWN" in R and "nose leg prints UPRIGHT" in R,
         "AMS slots (+ drums slot 4)": all(k in R for k in ("#F3F1E9", "#267156", "#A6ACB0", "#243542", "brake drums")),
         "lift range (design intent)": all(k in R for k in ("design intent / expected, pending the owner's proof", "±5° pitch",
                                                            "±3° roll", "15° stand", "±10° pitch is allowed only after")),
         "set-down ≤ 5°": "Set it down level, within 5°" in R,
         "rebound expected + OD8": all(k in R for k in ("one small rebound is expected", "about 1 s", "OD8", "10–13°", "pending owner exception")),
-        "J-5 5× wording": all(k in R for k in ("at least 5×", "0.2814", "4.87×", "4.89×", "G-T1e", "1.4264", "1.4328", "1.4282")),
+        "J-5 5× wording": all(k in R for k in ("at least 5×", "0.2814", "4.87×", "4.89×", "G-T1e", "1.4264", "1.4329", "1.4282")),
         "J-3 / N-8 stance / rock": all(k in R for k in ("G-Q3", "0.64° nominal", "tip drop about 1.95 mm", "1.15° / 3.51 mm",
                                                         "rests on its four tyres", "(design intent)")),
-        "nose share 4.35 % deposited (Z14)": NOSE in R and "deposited kit" in R and "Z14" in R and NOSE in S,
+        f"nose share {NOSE} deposited (Z14)": NOSE in R and "deposited kit" in R and "Z14" in R and NOSE in E,
         "torque-link relief (no 'no links')": (not LINK_RELIEF or not re.search(NO_LINKS, readme + sec, re.I)) and
                                               "0.55 mm 45° V relief" in R,
         "J-11 drums Charcoal": "Brake drums (J-11)" in R and "Charcoal" in R,
@@ -850,6 +936,7 @@ def check(readme, review, *, root=md, dirs=None, arch=None, views_sealed=None, r
                                                                  "1.0 N lateral", "within 0.20", "3 N pull, 25 cycles", "24 h",
                                                                  "T-Q remedy", "Never shim the nose")),
         "other physical items NOT PASS": all(k in R for k in ("PJ-S31", "R7-K", "T-L and T-L2", "all **NOT PASS**")),
+        "T-L2 numbers = installed stop (D-C31b-KEY1W C05)": tl2_ok,
         "historical proofs only": "superseded" in R,
         "R-F1 text README": has_all(readme, RF1),
         "R-F1 text REVIEW C31": has_all(sec, RF1),
@@ -859,7 +946,7 @@ def check(readme, review, *, root=md, dirs=None, arch=None, views_sealed=None, r
         "no titles (N-14)": "The model carries no airline titles, wordmarks, registration or logo" in R,
         "O7 links": all(k in R for k in ("5cfbe2a", "1adec4f")),
         "REVIEW C31 on top": (lambda m: bool(m) and m.group(1) == "31")(re.search(r"^## Candidate (\d+)", review, re.M)),
-        "REVIEW both SHAs": sha["P5"] in sec and sha["PJT"] in sec,
+        "REVIEW both SHAs": sha["P5"] in ent and sha["PJT"] in ent,
         "REVIEW J-13 sheets": all(s in sec and (root / s).is_file() for s in SHEETS) and OLD_SHEET not in sec,
         "REVIEW D-C31-DOC-1": "D-C31-DOC-1" in sec,
         "P3 brim 8 mm on the C31 meshes + label (FINAL-M)": all(k in R for k in ("brim 8 mm", "5:25:50", "114.09 g", P3_LABEL)),
@@ -884,7 +971,7 @@ def check(readme, review, *, root=md, dirs=None, arch=None, views_sealed=None, r
     return all(t.values()), t, dict(hits=hits, rows=[v[1] for v in row_res.values()], bad_links=bad_r + bad_v,
                                     views=views_sealed[1] if views_sealed else "no --case", policy=lp_bad, claims=cl_bad[:4],
                                     caps=cs_info, bytes=bc_info, brand=br_info, stale=st_bad, trailing_and=ta_bad,
-                                    num={k: v[1] for k, v in nr.items()}, pub=pinfo)
+                                    num={k: v[1] for k, v in nr.items()}, pub=pinfo, hist=dh_info, tl2=tl2_info)
 
 
 def views_sealed(root, case, rf1):
@@ -906,6 +993,8 @@ SV = sealed_vals(CASE)
 INS = manifest_inputs(CASE)
 PACK_ACT = pack_json(CASE, PACK_SHA)
 CHANGED = changed_members(BC_REF_PACK, PACKP, BC_REF_CASE, BC_STL)
+HIST_TXT = Path(HIST_REF).read_text(encoding="utf-8") if HIST_REF and Path(HIST_REF).is_file() else None
+CITE_TXT = Path(HIST_CITE_P).read_text(encoding="utf-8") if HIST_CITE_P and Path(HIST_CITE_P).is_file() else None
 VS = views_sealed(md, CASE, RF1J)
 RF = json.loads(Path(RF1J).read_text()) if RF1J else None
 ok, t, info = check(M, V, views_sealed=VS, rf=RF)
@@ -917,6 +1006,7 @@ print(f"  CAP-SUBJ ({PACK_ACT[1]}): claims README/REVIEW {info['caps'].get('clai
       f"fails {info['caps'].get('fails')}")
 for x in info["caps"].get("info", []):
     print(f"  CAP-SUBJ INFO (REVIEW, no subject): {x}")
+print(f"  C31b DOCS-HIST: {info['hist']}")
 print(f"  BYTES-CLAIM: changed {info['bytes'].get('changed', info['bytes'])}; claims {info['bytes'].get('claims')}; "
       f"bad {info['bytes'].get('bad')}")
 print(f"  policy {info['policy']}; claims {info['claims']}; brand {info['brand']}; stale {info['stale']}; "
@@ -1039,7 +1129,7 @@ ctls = [
     ("README kit row without the pack SHA", (rowsub(M, KIT_ROW, 8, f"`{flip(PACK_SHA or '0' * 64)}`"), V), {}),
     ("no --pack (no packed bytes)", (M, V), dict(arch={})),
     ("pack plate 5 != the P5 archive G-code", (M, V), dict(arch=arch_with("5", sha=flip(ARCH["5"]["sha"]) if "5" in ARCH else "0"))),
-    ("README nose share back to the CAD 3.73 % (no deposited figure)", (sub1(M, "4.35 % of the weight", "3.73 % of the weight"), V), {}),
+    ("README nose share back to the CAD 3.73 % (no deposited figure)", (sub1(M, f"{NOSE} of the weight", "3.73 % of the weight"), V), {}),
     ("README without the R-P3-ZD owner text (M-5)", (drop_flat(M, "Trim flush before gluing the pylon."), V), {}),
     ("README without the P3 PASS (R-P3-ZD) label", (M.replace(P3_LABEL, "P3 HELD"), V), {}),
     ("README without the K-6 owner photo check", (drop_flat(M, K6[0]), V), {}),
@@ -1108,7 +1198,25 @@ def pjt_only_t3(m):
 N2_1 = ("sealed case build/run82case; all STLs and the other six plate G-codes byte-identical; P3 re-sliced after the +2.50 mm y "
         "shift: archive 05186e19 → e5171378, plate G-code 41b0db5f → 0ba9eb54, 5:25:51 → 5:25:50, 114.09 g, 114 changes")
 BC_OLD = "sealed case build/run80case; every STL and every plate byte unchanged"
-BC_P3 = "; P3 was re-sliced after the +2.50 mm y shift (G1)"
+BC_P3 = "; P3 was re-sliced after the +2.50 mm y shift (G1)"                 # C31 (history only since C31b)
+# C31b (D-C31b-DOCS-SCOPE): BC-c1 / BC-p1 / CS-c1 re-anchor on the C31b entry; DH-c* are the DOCS-HIST controls
+ENT_V = c31b_entry(V)
+C31B_BC = ("P1, P2, P5, PJ-T31 and PJ-S31 were re-sliced and eight of the 80 printable STLs changed (plus the stl/mod modifier "
+           "meshes)")   # the C31b bytes sentence (README + C31b entry; D-C31b-KEY1W C05: recounted, eight of 80)
+
+
+def in_c31b(v, txt):
+    """txt as the last paragraph of the C31b entry (just above HIST_HEAD)"""
+    i = v.find(HIST_HEAD)
+    assert i > 0, "HIST_HEAD missing"
+    return v[:i] + txt + "\n\n" + v[i:]
+
+
+def hist_subw(v, phrase, new):
+    """subw inside the C31 history only"""
+    i = v.find(HIST_HEAD)
+    assert i > 0, "HIST_HEAD missing"
+    return v[:i] + subw(v[i:], phrase, new)
 ROOT_BAD = ROOT_TEXT.replace(ROOT_ROW, ROOT_ROW.replace("freighter,", "freighter from *Die Hard 2*,", 1)) if ROOT_ROW else ROOT_TEXT
 DL_PRE = "[Download the C31 kit](Boeing747.gcode.3mf)"
 DL_PUB = "[Download the C31 kit](https://github.com/vasilyevstan/3d-design/raw/5cfbe2a/Boeing747/Boeing747.gcode.3mf)"
@@ -1154,12 +1262,19 @@ ctls += [
     # N-1 P3 bytes
     ("N1-c1 README without the P3 bytes e5171378", (M.replace("e5171378", "e5171379"), V), {}),
     # FINAL-N2 N2-1 BYTES-CLAIM
-    ("BC-c1 REVIEW FINAL-N verdict back to 'every STL and every plate byte unchanged'", (M, subw(V, N2_1, BC_OLD)), {}),
+    # D-C31b-KEY1W C05: T-L2 numbers
+    ("TL2-c1 README T-L2 back to the 7.0° stop (22 ± 2° to the ground, 7° to the airframe)",
+     (subw(M, "25 ± 2° to the ground, 10° nose-up to the airframe", "22 ± 2° to the ground, 7° nose-up to the airframe"), V), {}),
+    ("TL2-c2 data/geometry.json body installed_stop 7.0° to the airframe / 22.0° to the ground", (M, V),
+     dict(geo=(lambda g: [g["gear"][u]["installed_stop"].update(to_airframe_deg=7.0, to_ground_deg_on_stand=22.0)
+                          for u in ("Gear_L_Body", "Gear_R_Body")] and g)(json.loads(GEO_P.read_text())) if GEO_J else None)),
+    ("BC-c1 REVIEW C31b bytes sentence back to 'every STL and every plate byte unchanged'", (M, subw(V, C31B_BC, BC_OLD)), {}),
     ("BC-c2 README 'All seven plate G-codes unchanged.'", (M + "\nAll seven plate G-codes unchanged.\n", V), {}),
     ("BC-c3 no changed-member sources (--bytes-ref-* missing)", (M, V), dict(changed=None)),
-    ("BC-c4 the README SHA note without 'P3 was re-sliced' (pre-N2 text)", (subw(M, BC_P3, ""), V), {}),
+    ("BC-c4 the README SHA note without 're-sliced' ('were rebuilt', pre-N2 style)",
+     (subw(M, "PJ-S31 were re-sliced and eight of the 80", "PJ-S31 were rebuilt and eight of the 80"), V), {}),
     # FINAL-N2 N2-2 CAP-SUBJ
-    ("CS-c1 REVIEW C31 bullet 'the kit cap is 1200 changes'", (M, in_c31(V, "- The kit cap is 1200 changes.")), {}),
+    ("CS-c1 REVIEW C31b entry bullet 'the kit cap is 1200 changes'", (M, in_c31b(V, "- The kit cap is 1200 changes.")), {}),
     ("CS-c2 README kit sentence 'against 43:30 / 930 / 700' (the P2 cap on the kit)",
      (sub1(M, "against 43:30 / 930 / 1050", "against 43:30 / 930 / 700"), V), {}),
     ("CS-c3 README P5 row cap '2:10 / 33 / 125'", (rowsub(M, "5", 6, "2:10 / 33 / 125"), V), {}),
@@ -1167,9 +1282,18 @@ ctls += [
     ("CS-c5 README cap sentence with no subject 'The cap is 9:50.'", (M + "\nThe cap is 9:50.\n", V), {}),
     ("CS-c6 README plate 5 bullet back to the pre-N2 '…fallback; inside the 2:10 cap.'",
      (sub1(M, "nose oleo fallback. Plate 5 is inside its 2:10 cap.", "nose oleo fallback; inside the 2:10 cap."), V), {}),
+    # C31b D-C31b-DOCS-SCOPE: DOCS-HIST (the C31 history frozen to main 8caf095 + the two D-C31b-FIG bullets)
+    ("DH-c1 a changed history number (C31 cap table P1 8:58:41 -> the C31b 8:58:22)", (M, hist_subw(V, "| 8:58:41 |", "| 8:58:22 |")), {}),
+    ("DH-c2 a changed N2_1 word ('byte-identical' -> 'unchanged')", (M, hist_subw(V, N2_1, N2_1.replace("byte-identical", "unchanged"))), {}),
+    ("DH-c3 a stale C31b claim moved into the history ('look almost parallel to the fuselage')",
+     (M, hist_subw(V, HIST_HEAD, HIST_HEAD + " The body trucks look almost parallel to the fuselage, as on the real aircraft.")), {}),
+    ("DH-c4 no --hist-ref", (M, V), dict(hist_ref=None)),
+    ("DH-c5 the two D-C31b-FIG bullets back to main's text", (M, V.replace(FIG_NEW, FIG_OLD)), {}),
+    ("DH-c6 --hist-ref = the C30 REVIEW (not main 8caf095)", (M, V), dict(hist_ref=c30_review.read_text())),
+    ("DH-c7 --hist-cite without the sealed C31 DOCS-PUB PASS line", (M, V), dict(hist_cite=c30_review.read_text())),
 ]
 # the item each FINAL-N2 control must fail (not merely some other row)
-REQ = {"BC-c": "N2-1 BYTES-CLAIM", "CS-c": "N2-2 CAP-SUBJ", "BR-c7": "N-14 BRAND"}
+REQ = {"BC-c": "N2-1 BYTES-CLAIM", "CS-c": "N2-2 CAP-SUBJ", "BR-c7": "N-14 BRAND", "DH-c": "C31b DOCS-HIST"}
 if MODE == "PUB":
     VIRT = listing_of(md)
     ctls += [
@@ -1190,7 +1314,7 @@ POS = [
     ("ST-p1 a stale literal in the C30 section (out of STALE scope)", (M, in_c30(V, "Control B is BROKEN in run54docs."))),
     ("CL-p1 a negated claim 'The owner has not printed PJ-T31.'", (M + "\nThe owner has not printed PJ-T31.\n", V)),
     # FINAL-N2 scope controls (each copied into the README, where a stray cap / bytes claim FAILs)
-    ("BC-p1 the N2-1 sentence in the README", (M + "\nThe FINAL-N pass (" + N2_1 + ").\n", V)),
+    ("BC-p1 the C31b entry bytes sentence copied into the README", (M + "\n" + _sent(ENT_V, "eight of the 80 printable STLs changed") + "\n", V)),
     ("CS-p1 the REVIEW C31 sphere-cap sentence (also copied into the README)", (M + "\n" + _sent(SEC_V, "sphere cap of base radius") + "\n", V)),
     ("CS-p2 the T-Q 4.0 mm limit sentence (also copied into the README)", (M + "\n" + _sent(SEC_V, "T-Q limit 4.0 mm") + "\n", V)),
     ("CS-p3 the real cap tables (README plate table rows reordered)", (_rev_table(M), V)),

@@ -26,7 +26,13 @@ import trimesh
 TOL_PX = 1.5
 SPAN_160, SPAN_TOL = 372.750, 0.15
 AX = {"profile": ("x", "z"), "plan": ("x", "y"), "front": ("y", "z")}
+# C31b: views/profile.png left the repo with C31 (13f1da3); the same C29/C30 bytes (git 13f1da3^:Boeing747/views/profile.png,
+# sha256 65bea568) are read from the C30 run9 git export under C30_SCRATCH (c31paths) and pinned by SHA.
+STALE_C30_SHA = "65bea568bb98ec078ec482f7c57ea6876a116eccaad8659401ab5501daaa5e60"
 STALE_C30 = Path(__file__).resolve().parents[1] / "views" / "profile.png"
+if not STALE_C30.exists():
+    from c31paths import c30 as _c30
+    STALE_C30 = _c30("build", "run9_git", "Boeing747", "views", "profile.png")
 
 
 def sha(p):
@@ -88,7 +94,7 @@ def judge(vdir, rec, kshas, kext, installed=None, tag="c31-z9"):
 
 # ---------------------------------------------------------------------------------------------------- FINAL-N N-10 G-COVER
 MAINS = ("Gear_L_Wing", "Gear_R_Wing", "Gear_L_Body", "Gear_R_Body")
-COVER_PITCH = {"wing": 68.0, "body": 22.0}
+COVER_PITCH = {"wing": 68.0, "body": 25.0}   # climb + 15 (C31b: body stop 10.0 -> 25.0; C31 7.0 -> 22.0)
 PITCH_TOL, RIGID_PITCH, RIGID_TOL = 0.5, 15.0, 0.01
 MARGIN_MIN, DROP_MIN = 12.0, 2.5
 
@@ -198,7 +204,7 @@ def cover_judge(V, trucks, U, T, Ms, cam, res, png, rec_sha=None, png_sha_expect
             bad.append((n, round(p_, 3), want))
     tp = {n: pw[n] for n in sorted(trucks)}
     others = [pw[n] for n in pw if n not in trucks]
-    lines.append(f"G-COVER (a) truck world pitch {tp} (wing 68.0 / body 22.0 +- 0.5); {len(others)} other objects "
+    lines.append(f"G-COVER (a) truck world pitch {tp} (wing {COVER_PITCH['wing']} / body {COVER_PITCH['body']} +- 0.5); {len(others)} other objects "
                  f"{min(others):.3f}..{max(others):.3f} (15.00 +- 0.01): {'ok' if not bad else 'OUT ' + str(bad[:3])}")
     if bad:
         fails.append(f"(a) pitch {bad[:3]}")
@@ -257,7 +263,7 @@ def g_cover(vdir, rec, krun, installed, old_views):
     ruled = compose(T, U, trucks, V, {"wing": U["Gear_L_Wing"]["climb"], "body": U["Gear_L_Body"]["climb"]})
     dm = max(float(np.abs(Ms[n] - ruled[n]).max()) for n in V)
     lines.append(f"G-COVER recorded pose vs the ruled composition TAKEOFF @ T(p) @ R_y(theta) @ T(-p) (c31geo.unit_info pivots, "
-                 f"theta 53 / 7): max |dM| {dm:.2e}; trucks {len(trucks)}")
+                 f"theta {U['Gear_L_Wing']['climb']:g} / {U['Gear_L_Body']['climb']:g}): max |dM| {dm:.2e}; trucks {len(trucks)}")
     if dm > 1e-4 or set(Ms) != set(V):
         fails.append(f"recorded pose != ruled composition ({dm:.2e})")
     png = Path(vdir) / c["file"]
@@ -269,11 +275,37 @@ def g_cover(vdir, rec, krun, installed, old_views):
     th = lambda w, b: {"wing": w, "body": b}
     for name, Mc, camc, pngc in (
             ("CV-c1 the rigid pose (all trucks 15.0)", compose(T, U, trucks, V, th(0.0, 0.0)), cam, png),
-            ("CV-c2 wing / body angles swapped (22 / 68)", compose(T, U, trucks, V, th(7.0, 53.0)), cam, png),
-            ("CV-c3 the shipped run78z9 camera (base cropped)", Ms, cam_old(old_views), Path(old_views["_dir"]) / "c31-z9-cover.png"),
-            ("CV-c4 theta sign reversed (front wheels down, wing -38)", compose(T, U, trucks, V, th(-53.0, -7.0)), cam, png)):
+            ("CV-c2 wing / body angles swapped (25 / 68)", compose(T, U, trucks, V, th(10.0, 53.0)), cam, png),
+            ("CV-c3s the cover camera zoomed x1.6 (base cropped; D-C31b-CTL-F for the deleted run78z9 camera)", Ms,
+             dict(cam, lens=cam["lens"] * 1.6), png),
+            ("CV-c4 theta sign reversed (front wheels down, wing -38)", compose(T, U, trucks, V, th(-53.0, -10.0)), cam, png)):
         okc, lc, fc, _ = cover_judge(V, trucks, U, T, Mc, camc, res, pngc)
         ctl[name] = (okc, fc, lc)
+    # CV-c3 (D-C31b-CTL-H c): the predecessor cover = the --old-cover record. A pre-N-10 record (run78z9) is judged with its
+    # camera on the current pose; an N-10 record (main 8caf095, body climb 7.0) is judged with its own recorded pose, camera
+    # and PNG, and must FAIL against the current c31geo pivots / climb.
+    if old_views is not None:
+        oc = old_views["views"]["cover"]
+        od = Path(old_views["_dir"])
+        opng = od / oc["file"] if (od / oc["file"]).exists() else od.parent / "views" / oc["file"]
+        if "matrix_world" in oc["camera"]:
+            Mo = {n: np.asarray(m, float) for n, m in oc["camera"]["matrix_world"].items()}
+            fo = []
+            if set(Mo) != set(V):
+                fo.append(f"object set differs ({len(set(Mo) ^ set(V))})")
+                Mo = {n: Mo.get(n, T) for n in V}
+            dmo = max(float(np.abs(Mo[n] - ruled[n]).max()) for n in V)
+            if dmo > 1e-4:
+                fo.append(f"recorded pose != ruled composition ({dmo:.2e})")
+            for u in MAINS:
+                if abs(oc["camera"]["units"][u]["climb"] - U[u]["climb"]) > 1e-6:
+                    fo.append(f"recorded {u} climb {oc['camera']['units'][u]['climb']} != {U[u]['climb']}")
+            okc, lc, fc, _ = cover_judge(V, trucks, U, T, Mo, oc["camera"], oc["resolution"] if "resolution" in oc else res, opng)
+            fc = fo + fc
+            ctl[f"CV-c3 the predecessor cover (main {oc.get('sha256', '')[:12]}, its pose/camera/PNG)"] = (okc and not fo, fc, lc)
+        else:
+            okc, lc, fc, _ = cover_judge(V, trucks, U, T, Ms, cam_old(old_views), res, opng)
+            ctl["CV-c3 the shipped run78z9 camera (base cropped)"] = (okc, fc, lc)
     return not fails, lines, fails, ctl, det
 
 
@@ -316,6 +348,7 @@ def main():
     res["controls"]["b_input_sha_altered"] = dict(ok=okc, fails=fc)
     allc &= not okc
     # (c) stale C30 profile.png in place of the C31 profile
+    assert sha(STALE_C30) == STALE_C30_SHA, f"stale C30 profile.png {STALE_C30} is not the C29/C30 git blob 65bea568"
     with tempfile.TemporaryDirectory(dir=os.environ.get("TMPDIR")) as td:
         for p in vdir.glob("c31-z9-*.png"):
             shutil.copy(p, td)

@@ -16,7 +16,11 @@ from pathlib import Path
 import c31geo as C  # noqa: E402
 from c30geo import box  # noqa: E402
 
-VOL, VTOL = 0.344, 0.005
+# C31b (D-C31b-HIDBASE): the removal = no-stop truck (void swept to CLIMB + VIRTUAL) minus the channelled one, so it is a
+# climb-derived target: 0.344 at the C31 7.0 (FINAL-F F3(b); legacy th 7.0 reproduces 0.3440 exactly, build/run10partA/
+# ghidbase_legacy) -> 0.1768 at 10.0 (the 12.0 void sweep already clears part of the channel). Tolerance kept (+-0.005).
+VOL_BY_CLIMB = {7.0: 0.344, 10.0: 0.1768}
+VOL, VTOL = VOL_BY_CLIMB[C.CLIMB["body"]], 0.005
 BB = dict(u=(1.50, 1.81), v=0.801, w=(1.20, 2.41))
 LEFT_BOX = (1.0, 1.80, -0.80, 0.80, 0.5, 20.0)
 LEFT_MAX = 0.001
@@ -43,6 +47,10 @@ def check(name, bch, raw):
     return ok, dict(removal=v, bbox=bb, left=left, ok_vol=ok_v, ok_bbox=ok_b, ok_left=ok_l)
 
 
+# C31b case M7: every stamped JSON of a step has a unique (step, basename); the legacy-7 measurement gets its own name
+JNAME_MEASURE = "ghidbase_cad_measure.json"
+
+
 def main():
     out = Path(sys.argv[1])
     out.mkdir(parents=True, exist_ok=True)
@@ -63,7 +71,24 @@ def main():
         print(f"CONTROL G-HID-base {name}: {'PASS -> CONTROL BROKEN' if cok else 'FAIL -> NEGATIVE CONTROL OK'}")
         if cok:
             bad.append(k)
-    (out / "ghidbase_cad.json").write_text(json.dumps(res, indent=1))
+    if C.CLIMB["body"] != 7.0 and "--measure-only" not in sys.argv:
+        # C31b control: the shipped C31 truck (climb 7.0, legacy) measured against the 10.0 target must FAIL
+        import os
+        import subprocess
+        env = dict(os.environ, C31B_LEGACY="1", C31B_BODY_CLIMB="7.0", C31_KEY_Y="0")
+        r = subprocess.run([sys.executable, "-W", "ignore", __file__, str(out / "legacy7"), "--measure-only"], env=env,
+                           capture_output=True, text=True)
+        lj = json.loads((out / "legacy7" / JNAME_MEASURE).read_text()) if r.returncode in (0, 1) and \
+            (out / "legacy7" / JNAME_MEASURE).exists() else None
+        v7 = None if lj is None else lj["design"]["removal"]
+        cok = v7 is not None and abs(v7 - VOL) <= VTOL
+        res["ctl_c31b_7"] = dict(removal=v7)
+        print(f"CONTROL G-HID-base (C31b) shipped climb 7.0 truck vs the {C.CLIMB['body']} target: removal "
+              f"{'None' if v7 is None else f'{v7:.4f}'} mm3 ({VOL} +- {VTOL}): "
+              f"{'PASS -> CONTROL BROKEN' if cok else 'FAIL -> NEGATIVE CONTROL OK'}")
+        if cok or v7 is None:
+            bad.append("ctl_c31b_7")
+    (out / (JNAME_MEASURE if "--measure-only" in sys.argv else "ghidbase_cad.json")).write_text(json.dumps(res, indent=1))
     print(f"SUMMARY G-HID-base CAD: gate {'PASS' if ok else 'FAIL'}; broken controls {bad or 'none'}")
     sys.exit(0 if ok and not bad else 1)
 

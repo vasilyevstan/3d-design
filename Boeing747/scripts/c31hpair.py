@@ -6,6 +6,7 @@ Writes OUT/hpair/*.stl (aircraft frame, table pose: trucks level, pin centred, G
 Variants of Gear_L_Wing's truck: design (shipped: cup fill + gussets + keels), nogus (gussets off = the H4 'before'),
 nokeel (keels off; INFO pair for the keel area). Every other unit is the shipped design.
 """
+import c31paths as CP  # noqa: E402  (C31b: configurable scratch roots)
 import json
 import sys
 from pathlib import Path
@@ -20,7 +21,7 @@ UNITS = ("Gear_L_Body", "Gear_R_Body", "Gear_L_Wing", "Gear_R_Wing")
 def main():
     out = Path(sys.argv[1])
     af = Path(sys.argv[sys.argv.index("--airframe") + 1]) if "--airframe" in sys.argv else \
-        Path("/Volumes/BigMac_Ext/copilot_tmp/boeing747_c31/build/run4a/stl")
+        CP.c31("build/run4a/stl")
     hd = out / "hpair"
     hd.mkdir(parents=True, exist_ok=True)
     meta = {"airframe": str(af), "files": {}, "centre": {}}

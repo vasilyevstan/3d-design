@@ -9,9 +9,11 @@ with both anchors; G12-key Sx, Sy >= 210 every 0.5 slab.  PJS31 also: the layer 
 Controls (must FAIL), self-contained on the same bytes: 0.00/side receiver (male flanks = receiver walls) and the other clearance
 controls; the anchor synthetics; a 19.0 pocket; C-E2 / C-E3 / road A / road B / 3 mm bins.  C30-frame detector controls (C-E1 wide
 blocker hole, G12 1.0 neck, pc-hex no-support hex) run in a K = 1.0 subprocess (c31seamctl.py) on their C30 jobs (key absolute).
-usage: c31kitseam.py P1_3MF P2_3MF P7_3MF SLICE_JSON OUT_JSON
+usage: c31kitseam.py P1_3MF P2_3MF P7_3MF SLICE_JSON OUT_JSON [--predecessor P1,P2,P7,SLICE_JSON]  (C31b: mandatory when proof6 is absent)
 """
+import c31paths as CP  # noqa: E402  (C31b: configurable scratch roots)
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -19,12 +21,19 @@ from pathlib import Path
 import numpy as np
 
 P1, P2, P7, SJ, OUTJ = map(Path, sys.argv[1:6])
-PROOF_C30 = "/Volumes/BigMac_Ext/copilot_tmp/boeing747_c30/build/proof6"
+# C31b D-C31b-CTL-H (c): the C30-frame detector controls read the deleted C30 proof6 snapshot (no regeneration: "no other historic
+# reconstruction").  When proof6 is absent the live predecessor control is mandatory instead: this gate, run on main 8caf095's shipped
+# P1 / P2 / P7 bytes (centred key, KEY_Y 0) in the C31b key frame, must FAIL at least one seam GATE (not merely a missing input).
+_OPT = sys.argv[6:]
+PRED = _OPT[_OPT.index("--predecessor") + 1].split(",") if "--predecessor" in _OPT else None
+PRED_RUN = "--predecessor-run" in _OPT
+PROOF_C30 = str(CP.c30("build/proof6"))
 sys.argv = [sys.argv[0], PROOF_C30]
 sys.path.insert(0, str(Path(__file__).parent))
 import proof_gates as Q  # noqa: E402
 import c30paths as P  # noqa: E402
 import c30geo as G  # noqa: E402
+import c31relief as RB  # noqa: E402  (D-C31b-KEY1W-BR G5-RELIEF-BRIDGE)
 
 lay = json.loads(SJ.read_text())["layout"]
 
@@ -44,13 +53,16 @@ def bed_z(R):
 
 
 def to_aircraft(R, sel, name):
-    """rotate the roads in `sel` into the aircraft xy frame of layout[name]; returns d = (0, 0, off_z)."""
+    """rotate the roads in `sel` into the aircraft xy frame of layout[name], then into the KEY frame (y - G.KEY_Y: C31b one-way key,
+    KEY_Y +1.5 at K 1.25, 0.0 at K 1.0) so every centred key window of proof_gates (key_measure chords, the +/-0.55 support
+    centreline, COND_F, key_support, the G12 slabs) stays on the key; returns d = (0, 0, off_z)."""
     lo = lay[name]
     Rm, off = np.array(lo["rot"]), np.array(lo["offset"])
     assert np.allclose(Rm[2], [0, 0, 1]) and np.allclose(Rm[:, 2], [0, 0, 1]), name
     Ri = Rm[:2, :2].T
     for a, b in (("x0", "y0"), ("x1", "y1")):
         xy = Ri @ np.vstack([R[a][sel] - off[0], R[b][sel] - off[1]])
+        xy[1] -= G.KEY_Y
         R[a] = R[a].astype(float); R[b] = R[b].astype(float)
         R[a][sel], R[b][sel] = xy[0], xy[1]
     return [0.0, 0.0, float(off[2])]
@@ -176,6 +188,134 @@ def grid_inventory(R, name, d):
     return int(np.sum(np.abs(zg - G.KEY_Z) <= band)), round(ph, 4), round(band, 4)
 
 
+NECK_SLAB = 30                   # C04 (b): X_CUT + 15.0 .. 15.5, where the C30 1.0 neck control sat (X + 15)
+
+
+def slab_chords(R, fore, d_f, k):
+    """key_measure's own slab-k section (same courses, same 5 planes, same +/-7.6 clip) on the fore object: {j: [(a, b, z0, z1)]}."""
+    zs = Q.zshift(R)
+    X = G.X_CUT
+    m = Q.model_mask(R, fore)
+    out = {j: [] for j in range(5)}
+    for zc in Q.courses(R, m):
+        mm = m & (np.round(R["ztop"], 4) == zc)
+        h = float(np.median(R["h"][mm]))
+        za = zc - zs - d_f[2]
+        if za < G.KEY_Z - G.KEY_H / 2 - 0.3 or za - h > G.KEY_Z + G.KEY_H / 2 + 0.3:
+            continue
+        U = P.capsule_union(R, mm)
+        for j, xs in enumerate(np.linspace(X + k * 0.5 + 0.02, X + k * 0.5 + 0.48, 5)):
+            bx = xs + d_f[0]
+            for a, b in Q.chord(U, (bx, d_f[1] - 12), (bx, d_f[1] + 12), None):
+                a, b = max(a - 12, -7.6), min(b - 12, 7.6)
+                if b > a:
+                    out[j].append((a, b, za - h, za))
+    return out
+
+
+def c04_controls(prefix, R1, fore, d_f, kf):
+    """D-C31b-KEY1W C04 (b)-(d): each substituted C30 detector control gets its own live control on the current fore bytes, each
+    failing its own named row.  (b) the C30 G12 1.0 neck -> the deposited width clipped in ONE 0.50 slab (NECK_SLAB) until Sx or
+    Sy < 210: the G12-key row must FAIL naming that slab; (c) the C30 no-support hex (pc-hex) -> the key-window support stack
+    deleted: the G5 key unbacked row (its fore part, same predicate) must FAIL; (d) the C30 C-E1 support on the flanks -> support
+    roads on the key flank above the 0.8 bottom flat: the G5-sup contact row must FAIL on its half-width clause."""
+    out = {}
+    X = G.X_CUT
+    # (b) one-slab clip, the G12-key predicate re-evaluated over all 36 slabs
+    ch = slab_chords(R1, fore, d_f, NECK_SLAB)
+    base = min((Q.sect_props(v) for v in ch.values()), key=lambda t: min(t[0], t[1]))
+    same = [round(a, 2) for a in base] == list(kf["slabs"][NECK_SLAB])
+    c, hit = 7.6, None
+    while c > 0.4:
+        c = round(c - 0.05, 2)
+        pp = min((Q.sect_props([(max(a, -c), min(b, c), z0, z1) for a, b, z0, z1 in v if min(b, c) > max(a, -c)]) for v in ch.values()),
+                 key=lambda t: min(t[0], t[1]))
+        if pp[0] < 210 or pp[1] < 210:
+            hit = pp
+            break
+    slabs = {kk: list(v) for kk, v in kf["slabs"].items()}
+    slabs[NECK_SLAB] = [round(a, 2) for a in hit]
+    mSx, mSy = min(v[0] for v in slabs.values()), min(v[1] for v in slabs.values())
+    worst = min(slabs, key=lambda kk: min(slabs[kk][0], slabs[kk][1]))
+    row_ok = mSx >= 210 and mSy >= 210
+    out["b"] = dict(slab=NECK_SLAB, clip_hw=c, slab_props=slabs[NECK_SLAB], min_Sx=mSx, min_Sy=mSy, worst_slab=worst, self_check=same)
+    Q.control(f"{prefix} C04(b) G12 1.0-neck substitute: {fore} deposited width clipped to |y| <= {c} in slab {NECK_SLAB} "
+              f"(X_CUT +{NECK_SLAB * 0.5:.1f}..+{NECK_SLAB * 0.5 + 0.5:.1f}), the first 0.05 step below 210: row G12-key deposited "
+              f"Sx, Sy >= 210 every 0.5 slab", (not row_ok) and worst == NECK_SLAB and same,
+              f"min Sx {mSx} min Sy {mSy} at slab {worst} (clipped slab Sx/Sy {slabs[NECK_SLAB][0]}/{slabs[NECK_SLAB][1]}; unclipped "
+              f"slab re-measure = key_measure {same}: {[round(a, 2) for a in base]})")
+    # (c) the key-window support stack deleted -> the G5 key unbacked row (fore part, the job() predicate)
+    Rf = obj_rows(R1, fore)
+    zs = bed_z(R1)
+    sk, _, _ = key_support(Rf, d_f, zs)
+    Rm = {a: (b.copy() if isinstance(b, np.ndarray) else b) for a, b in Rf.items()}
+    Rm["feat"] = np.where(sk, -1, Rm["feat"])
+
+    def ub_row(R):
+        m = single_mask(R, fore)
+        runs = [r for r in P.unbacked_runs(R, m & ~P.feat_mask(R, ("Sparse infill",))) if P.run_in(r, COND_F, d_f, zs)]
+        return P.run_verdict(runs)
+    v0, vc = ub_row(Rf), ub_row(Rm)
+    out["c"] = dict(rows=int(sk.sum()), base=v0["worst_run"], worst=vc["worst_run"], ok=vc["ok"])
+    Q.control(f"{prefix} C04(c) no-support hex (C30 pc-hex) substitute: the {fore} key-window support stack deleted ({int(sk.sum())} "
+              f"support rows, X_CUT-0.5..+19.5, |y| < 2.0, kb-3.0..kb): row G5 key unbacked run <= 4.0, both anchors >= 0.03",
+              v0["ok"] and not vc["ok"], f"worst {vc['worst_run']} floating {vc['n_floating']} long {vc['n_long']} (shipped {v0['worst_run']})")
+    # (d) support roads on the key flank above the 0.8 bottom flat -> the G5-sup contact row (half-width clause)
+    m_, d_, z_ = kf["_ctx"]
+    kb = G.KEY_Z - G.KEY_H / 2
+    mb = sorted({round(z - 0.12, 4) for z in kf["male_courses"]})        # course bottoms (mid z - h/2, h 0.24)
+    zb = min(z for z in mb if z >= kb + 2.6)
+    yo = G.KEY_FLAT / 2 + (zb - kb) - 0.5                                # 0.5 inside the course's flank edge
+    extra = [dict(x0=X + 2.0, y0=sg * yo, x1=X + 16.0, y1=sg * yo, z=zb, h=0.24, w=0.42) for sg in (-1, 1)]
+    cd = dict(kf, **Q.support_contact(R1, m_, d_, z_, extra=extra))
+    out["d"] = dict(y=round(yo, 3), z_kb=round(zb - kb, 4), hw=cd["support_contact_hw"], ok=Q.sup_ok(cd))
+    Q.control(f"{prefix} C04(d) support-flank (C30 C-E1 substitute): 2 support roads 0.42 x 0.24, X_CUT+2..+16 at y +-{yo:.3f}, top "
+              f"z-kb {zb - kb:.4f} on the key flank above the {G.KEY_FLAT} bottom flat: row G5-sup contact half-width <= {Q.SUP_LIMIT}",
+              (not Q.sup_ok(cd)) and cd["support_contact_hw"] > Q.SUP_LIMIT, Q.sup_msg(cd))
+    return out
+
+
+SHORT_KEY = 17.5                 # C04 (a') D-C31b-C04A: the deposited male cut at X_CUT + 17.5 (engagement < 18.0, spare still >= 0.60)
+
+
+def short_key_control(prefix, R1, fore, d_f, k):
+    """C04 (a') live engagement control on the current fore bytes: every fore road beyond aircraft x = X_CUT + SHORT_KEY deleted,
+    crossing roads clipped parametrically at that plane; key_measure re-run; the G5 engagement row (same predicate, the job's own
+    pocket) must FAIL on its engagement clause while the spare clause passes."""
+    X = G.X_CUT
+    xt = X + SHORT_KEY + d_f[0]
+    ids = [kk for kk, v in R1["names"].items() if v == fore]
+    fm = (R1["obj"] == ids[0]) if ids else np.ones(len(R1["x0"]), bool)
+    Rm = {a: (b.copy() if isinstance(b, np.ndarray) else b) for a, b in R1.items()}
+    x0, x1, y0, y1 = (Rm[c] for c in ("x0", "x1", "y0", "y1"))
+    beyond = fm & (x0 > xt) & (x1 > xt)
+    cross = fm & ~beyond & ((x0 > xt) | (x1 > xt))
+    with np.errstate(divide="ignore", invalid="ignore"):
+        t = np.where(cross, (xt - x0) / (x1 - x0), 0.0)
+    e1 = cross & (x1 > xt)
+    e0 = cross & (x0 > xt)
+    nx1, ny1 = np.where(e1, xt, x1), np.where(e1, y0 + t * (y1 - y0), y1)
+    nx0, ny0 = np.where(e0, xt, x0), np.where(e0, y0 + t * (y1 - y0), y0)
+    Rm["x0"], Rm["y0"], Rm["x1"], Rm["y1"] = nx0, ny0, nx1, ny1
+    # the deleted roads are REMOVED from every per-road array (not relabelled): on the single-object plates P1/P2 (names {0: None})
+    # single_mask selects by feature, not by object id, so an obj relabel alone left the KIT male intact (ks60b, D-C31b-C04A)
+    n = len(x0)
+    Rm = {a: (b[~beyond] if isinstance(b, np.ndarray) and b.shape[:1] == (n,) else b) for a, b in Rm.items()}
+    km = Q.key_measure(Rm, fore, None, d_f, None)
+    spare = k["pocket_depth"] - km["male_len"]
+    row = km["engagement"] >= 18.0 and spare >= 0.60
+    eng_fails, spare_holds = km["engagement"] < 18.0, spare >= 0.60
+    Q.control(f"{prefix} C04(a') short key (live engagement control, D-C31b-C04A): {fore} deposits cut at X_CUT + {SHORT_KEY} "
+              f"({int(beyond.sum())} roads deleted, {int(cross.sum())} clipped), key_measure re-run: row G5 engagement >= 18.0, "
+              f"pocket spare >= 0.60 must FAIL on its engagement clause 'engagement >= 18.0'",
+              (not row) and eng_fails and spare_holds,
+              f"failing clause: {'engagement >= 18.0' if eng_fails else 'none'}{' and spare >= 0.60' if not spare_holds else ''}; "
+              f"engagement {km['engagement']:.3f} < 18.0 is {eng_fails}; male {km['male_len']:.3f} pocket {k['pocket_depth']:.3f} "
+              f"spare {spare:.3f} >= 0.60 is {spare_holds} (shipped engagement {k['engagement']:.3f})")
+    return dict(engagement=km["engagement"], male_len=km["male_len"], spare=round(spare, 4), deleted=int(beyond.sum()),
+                clipped=int(cross.sum()))
+
+
 def job(prefix, R1, fore, R2, aft):
     sel1 = np.ones(len(R1["x0"]), bool) if R1 is not R2 else (R1["obj"] == [k for k, v in R1["names"].items() if v == fore][0])
     d_f = to_aircraft(R1, sel1, fore)
@@ -196,6 +336,13 @@ def job(prefix, R1, fore, R2, aft):
            f"engagement {k['engagement']:.3f} male {k['male_len']:.3f} pocket {k['pocket_depth']:.3f} spare {spare:.3f}")
     Q.gate_sup(f"{prefix} G5-sup", k)
     ub = {}
+    # D-C31b-KEY1W-BR: the relief-closing Bridge-role roads of the receiver leave the <= 4.0 row for G5-RELIEF-BRIDGE (c31relief)
+    Rf_ = obj_rows(R1, fore)
+    mtop, _ = RB.male_top(Rf_, single_mask(Rf_, fore), d_f, bed_z(R1))
+    Ra_ = obj_rows(R2, aft)
+    ma_ = single_mask(Ra_, aft)
+    E_aft, _, zcl_aft, _, _ = RB.classify(Ra_, ma_ & ~P.feat_mask(Ra_, ("Sparse infill",)), d_a, bed_z(R2))
+    mouth_ub = []
     for R, nm, d, cond in ((R1, fore, d_f, lambda ax, ay, az: (ax > G.X_CUT - 2.5) & (np.abs(ay) < 10.5) &
                             (np.abs(az - G.KEY_Z) < G.KEY_H / 2 + 2.6)),
                            (R2, aft, d_a, lambda ax, ay, az: (ax < G.X_CUT + 22) & (np.abs(ay) < 10.5) &
@@ -203,17 +350,34 @@ def job(prefix, R1, fore, R2, aft):
         zs = bed_z(R)
         Ro = obj_rows(R, nm)          # this object's rows only (P7 holds both stubs in one frame; P1/P2 unchanged)
         m = single_mask(Ro, nm)
-        allr = P.unbacked_runs(Ro, m & ~P.feat_mask(Ro, ("Sparse infill",)))
+        allr = P.unbacked_runs(Ro, m & ~P.feat_mask(Ro, ("Sparse infill",)) & (~E_aft if nm == aft else True))
         runs = [r for r in allr if P.run_in(r, cond, d, zs)]
+        if nm == aft:    # D-C31b-KEY1W-BR-1: the relief-closing course's butt-face perimeter (mouth) runs -> G5-RELIEF-BRIDGE
+            runs, mouth_ub, mouth_matched = RB.mouth_split(Ro, m & ~P.feat_mask(Ro, ("Sparse infill",)) & ~E_aft, d, zs, zcl_aft, runs)
         ub[nm] = P.run_verdict(runs)
         ub[nm]["floating_ex"] = [dict(z=round(r["z"] - zs - d[2], 4), run=r["run"], feat=r["feat"], w=r.get("w"),
                                       at=[round(r["xy"][0] - d[0] - G.X_CUT, 3), round(r["xy"][1] - d[1], 3)])
                                  for r in runs if not r["anchored_both"] or r["run"] > 4.0][:6]
     res["unbacked"] = ub
-    Q.gate(f"{prefix} G5 key unbacked run <= 4.0, both anchors >= 0.03 (width-true bite)", all(v["ok"] for v in ub.values()),
-           "; ".join(f"{n} worst {v['worst_run']} floating {v['n_floating']} long {v['n_long']}" for n, v in ub.items()))
+    okb, vb, _ = RB.relief_bridge(Ra_, ma_, d_a, bed_z(R2), mtop, check=True)
+    same_mouth = sorted(r["run"] for r in mouth_ub) == sorted(m_["run"] for m_ in vb["mouth"]) and len(mouth_ub) == vb["n_mouth"]
+    Q.gate(f"{prefix} G5 key unbacked run <= 4.0, both anchors >= 0.03 (width-true bite; relief-closing Bridge roads and mouth "
+           f"runs -> G5-RELIEF-BRIDGE, D-C31b-KEY1W-BR/-BR-1)", all(v["ok"] for v in ub.values()) and mouth_matched and same_mouth,
+           "; ".join(f"{n} worst {v['worst_run']} floating {v['n_floating']} long {v['n_long']}" for n, v in ub.items())
+           + f"; relief-closing Bridge roads excluded {int(E_aft.sum())}; mouth runs excluded {len(mouth_ub)} "
+           f"{sorted(r['run'] for r in mouth_ub)} (matched {mouth_matched}, = G5-RELIEF-BRIDGE set {same_mouth})")
+    Q.gate(f"{prefix} G5-RELIEF-BRIDGE {aft} (i) runs > 4.0 only on relief-closing Bridge roads |y| <= {RB.RB_HW}, z >= KEY_Z + "
+           f"{RB.RB_ZMIN}, or its butt-face perimeter (mouth) runs x <= X_CUT + {RB.RB_MOUTH_DX}; (ii) span <= {RB.RB_SPAN}; "
+           f"(iii) anchors >= {RB.RB_ANCH}; (iv) underside >= {RB.RB_CLR} above the male top; (v) no other Bridge road in the seam "
+           f"zone; mouth runs <= {RB.RB_MOUTH_CAP}", okb, RB.msg(vb))
+    res["relief_bridge"] = vb
+    res["relief_bridge_controls"] = RB.controls(prefix, Ra_, ma_, d_a, bed_z(R2), mtop, RB.classify(
+        Ra_, ma_ & ~P.feat_mask(Ra_, ("Sparse infill",)), d_a, bed_z(R2))[0], vb, Q.control)
     Q.gate(f"{prefix} G12-key deposited Sx, Sy >= 210 every 0.5 slab 0-18.0", k["min_Sx"] >= 210 and k["min_Sy"] >= 210,
            f"min Sx {k['min_Sx']} min Sy {k['min_Sy']}")
+    if not PRED_RUN:
+        res["c04"] = c04_controls(prefix, R1, fore, d_f, kf)
+        res["c04"]["a_short_key"] = short_key_control(prefix, R1, fore, d_f, k)
     # 0.00/side receiver control: male flanks = the receiver walls INTERPOLATED at each male course and station (clearance()'s
     # own interpolation).  The old exact-key copy {s: rec[s] for s in male_w if s in rec} mutated nothing on KIT, where the
     # male (P1) and receiver (P2) sit on different plates with different 0.24 phases (no common (station, z) keys);
@@ -334,18 +498,59 @@ for nm_k, Rk, dk, nm_s, ds in (("Fuselage_Fore", R1, dkf, "PJS_fore", dpf), ("Fu
 RES["pjs_phase"] = ph
 Q.gate("PJS31 recipe = kit: stub 0.24 layer phase vs its kit plate within +/-0.005", all(abs(v["diff"]) <= 0.005 for v in ph.values()),
        "; ".join(f"{k} {v['diff']:+.4f}" for k, v in ph.items()))
-# C30-frame detector controls (K = 1.0)
-cp = subprocess.run([sys.executable, "-W", "ignore", str(Path(__file__).parent / "c31seamctl.py"), PROOF_C30],
-                    capture_output=True, text=True, env={**__import__("os").environ, "C31_K": "1.0"})
-ctl_lines = [s for s in cp.stdout.splitlines() if s.startswith(("CONTROL", "GATE", "INFO"))]
-for s in ctl_lines:
-    print(s)
+# C30-frame detector controls (K = 1.0) on the C30 proof6 jobs, or (C31b, proof6 deleted) the live predecessor control
+HAVE_C30 = (Path(PROOF_C30) / "PJ-S-ctl/pjs_ctl_info.json").exists()
+ctl_err = None
+if PRED_RUN:
+    ctl_lines = []                            # the predecessor run measures the gates only
+elif HAVE_C30:
+    cp = subprocess.run([sys.executable, "-W", "ignore", str(Path(__file__).parent / "c31seamctl.py"), PROOF_C30],
+                        capture_output=True, text=True, env={**__import__("os").environ, "C31_K": "1.0"})
+    ctl_lines = [s for s in cp.stdout.splitlines() if s.startswith(("CONTROL", "GATE", "INFO"))]
+    if cp.returncode or len(ctl_lines) < 3:
+        ctl_err = f"c31seamctl rc {cp.returncode}: {cp.stderr[-500:]}"
+elif PRED:
+    po = OUTJ.parent / "predecessor" / "kitseam_pred.json"
+    cp = subprocess.run([sys.executable, "-W", "ignore", __file__, *PRED, str(po), "--predecessor-run"], capture_output=True, text=True)
+    pl = [s for s in cp.stdout.splitlines() if s.startswith("GATE")]
+    (OUTJ.parent / "predecessor").mkdir(parents=True, exist_ok=True)
+    (OUTJ.parent / "predecessor" / "kitseam_pred.log").write_text(cp.stdout + cp.stderr)
+    # D-C31b-KEY1W C04 (a): no "any row fails" acceptance - each substituted predecessor row is named and must FAIL itself.
+    # D-C31b-C04A: only the G5 clearance rows stay must-FAIL controls; main's engagement rows PASS (18.695 / 1.007: KEY_LEN and
+    # the pocket are unchanged), so they are INFO lines that record that identity, and the live C04(a') short key is the control.
+    ctl_lines = []
+    for pre in ("KIT", "PJS31"):
+        hit = [x for x in pl if x.startswith(f"GATE {pre} G5 key clearance ")]
+        ok_fail = len(hit) == 1 and ": FAIL" in hit[0] and ": PASS" not in hit[0]
+        s = (f"CONTROL C04(a) predecessor {pre} G5 key clearance (D-C31b-CTL-H c): main 8caf095 P1/P2/P7 (centred 0.8-flat key) in "
+             f"the C31b frame: {'NEGATIVE CONTROL OK (gate FAILS)' if ok_fail else 'CONTROL DID NOT FAIL'} "
+             + (hit[0].split(": ", 1)[1][:260] if len(hit) == 1 else f"row found {len(hit)} times (rc {cp.returncode})"))
+        print(s, flush=True)
+        ctl_lines.append(s)
+        hit = [x for x in pl if x.startswith(f"GATE {pre} G5 engagement ")]
+        cur = [x for x in Q.LINES if x.startswith(f"GATE {pre} G5 engagement ")]
+        num = lambda x: re.findall(r"engagement ([0-9.]+) male [0-9.]+ pocket [0-9.]+ spare ([0-9.]+)", x)
+        same = len(hit) == 1 and len(cur) == 1 and num(hit[0]) and num(hit[0]) == num(cur[0])
+        s = (f"INFO C04(a) predecessor {pre} G5 engagement (D-C31b-C04A, not a control): main 8caf095 "
+             + (hit[0].split(": ", 1)[1][:200] if len(hit) == 1 else f"row found {len(hit)} times (rc {cp.returncode})")
+             + f"; identity with C31b {pre} (engagement, spare) {num(hit[0])[0] if hit and num(hit[0]) else None}: {bool(same)} "
+             f"(KEY_LEN and the pocket unchanged; the live C04(a') short key is the engagement control)")
+        print(s, flush=True)
+        ctl_lines.append(s)
+    if len(pl) < 10:
+        ctl_err = f"predecessor run measured only {len(pl)} gates (rc {cp.returncode}): {cp.stderr[-400:]}"
+else:
+    ctl_lines = []
+    ctl_err = "C30-frame controls: proof6 absent and no --predecessor (D-C31b-CTL-H): controls missing"
+if HAVE_C30 and not PRED_RUN:
+    for s in ctl_lines:
+        print(s)
 RES["lines"] = Q.LINES + ctl_lines
 OUTJ.parent.mkdir(parents=True, exist_ok=True)
 OUTJ.write_text(json.dumps(RES, indent=1, default=str))
 bad = [s_ for s_ in RES["lines"] if (s_.startswith("GATE") and ": PASS" not in s_) or (s_.startswith("CONTROL") and "NEGATIVE CONTROL OK" not in s_)]
-if cp.returncode or len(ctl_lines) < 3:
-    bad.append(f"c31seamctl rc {cp.returncode}: {cp.stderr[-500:]}")
+if ctl_err:
+    bad.append(ctl_err)
 print(f"KITSEAM SUMMARY: {len([s for s in RES['lines'] if s.startswith('GATE')])} gates, "
       f"{len([s for s in RES['lines'] if s.startswith('CONTROL')])} controls, bad {len(bad)}")
 for b in bad:

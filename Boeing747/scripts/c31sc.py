@@ -50,7 +50,9 @@ OUTJ = Path(_POS[2]) if len(_POS) > 2 else KIT / "c31_sc.json"
 K = 1.25
 TARGET = dict(L=441.6, span=372.8, height=121.1)
 TOL = 0.5
-RULED_ABS = dict(pin_d=1.00, eye_bore_d=1.25, eye_od=3.20, wing_slot=[1.25, 1.60], cheek_hole_d=1.05, lug_w=1.28, axial_gap=0.16)
+RULED_ABS = dict(pin_d=1.00, eye_bore_d=1.25, eye_od=3.20, wing_slot=[1.25, 1.60], cheek_hole_d=1.05, lug_w=1.28, axial_gap=0.16,
+                 # C31b: the two new exempt rows at their ruled absolute values (D-C31b-KEY1W 1 top flat 12.0; D-C31b-G5UB (a) pad +-2.0)
+                 KEY_TOP_FLAT=12.00, SLEEVE_PAD_HW=2.00)
 R = {"gates": {}, "controls": {}}
 FAILS = []
 
@@ -237,6 +239,12 @@ def main():
             [x for x in abs_ok(rows_g)])
     rows_b = [dict(r, c31=round(r["c30"] * K, 9)) if r["name"] == "eye_bore_d" else r for r in rows]
     control("bore scaled x1.25 (C30 2.05 -> 2.5625)", not abs_ok(rows_b), [x for x in abs_ok(rows_b)])
+    # C31b controls (D-C31b-KEY1W): the shipped C31 symmetric key (top flat 0.8) on the exempt row must FAIL the ruled 12.0, and
+    # the superseded offset key (KEY_Y +1.5, no longer exempt) must FAIL the C30 equality
+    rows_k = [dict(r, c31=0.8) if r["name"] == "KEY_TOP_FLAT" else r for r in rows]
+    control("C31b KEY_TOP_FLAT symmetric (C31 0.8 vs ruled 12.0)", not abs_ok(rows_k), [x for x in abs_ok(rows_k)])
+    rows_y = [dict(r, c31=1.5) if r["name"] == "KEY_Y" else r for r in rows]
+    control("C31b superseded offset key KEY_Y +1.5 (not exempt: C30 0.0)", not abs_ok(rows_y), [x for x in abs_ok(rows_y)])
     b9 = bbox(RUN9, t30)
     control("bbox of the 1:200 run9", bbox_ok(b9), b9)
     # FINAL-J4 J4-3 controls (must FAIL): fin-variant kits judged on G-SC bbox + G-SC-T, and two synthetic transforms of KIT

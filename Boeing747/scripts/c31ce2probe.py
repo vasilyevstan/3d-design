@@ -1,5 +1,6 @@
 """C-E2 probe (D-C31-F8-3): G5-sup contact at windows 0.25 + n x 0.24 on the C31 bytes; per support course under the key bottom
 (air gap, half-width).  usage: c31ce2probe.py P_3MF PLATE FORE_NAME SLICE_JSON"""
+import c31paths as CP  # noqa: E402  (C31b: configurable scratch roots)
 import json
 import sys
 from pathlib import Path
@@ -7,7 +8,7 @@ from pathlib import Path
 import numpy as np
 
 P3, PLATE, FORE, SJ = Path(sys.argv[1]), int(sys.argv[2]), sys.argv[3], Path(sys.argv[4])
-sys.argv = [sys.argv[0], "/Volumes/BigMac_Ext/copilot_tmp/boeing747_c30/build/proof6"]
+sys.argv = [sys.argv[0], str(CP.c30("build/proof6"))]
 sys.path.insert(0, str(Path(__file__).parent))
 import proof_gates as Q  # noqa: E402
 import c30paths as P  # noqa: E402

@@ -4,6 +4,7 @@ anchoring, extent; the support under it (top course, air gap to the course botto
 verdict with the support backing window SUP_BACK = 0.21 (C30, ruled) vs one C31 layer (0.25) as a measured option only.
 usage: c31kitkey.py P1_3MF P7_3MF SLICE_JSON OUT_JSON
 """
+import c31paths as CP  # noqa: E402  (C31b: configurable scratch roots)
 import json
 import sys
 from pathlib import Path
@@ -13,7 +14,7 @@ import shapely as sh
 
 ARGS = sys.argv[1:5]
 if __name__ == "__main__":
-    sys.argv = [sys.argv[0], "/Volumes/BigMac_Ext/copilot_tmp/boeing747_c30/build/proof6"]
+    sys.argv = [sys.argv[0], str(CP.c30("build/proof6"))]
 sys.path.insert(0, str(Path(__file__).parent))
 import c30paths as P  # noqa: E402
 import c30geo as G  # noqa: E402
@@ -40,6 +41,7 @@ class K:
         Ri = Rm[:2, :2].T
         for a, b in (("x0", "y0"), ("x1", "y1")):
             xy = Ri @ np.vstack([R[a][sel] - off[0], R[b][sel] - off[1]])
+            xy[1] -= G.KEY_Y                       # C31b: key frame (as c31kitseam.to_aircraft)
             R[a] = R[a].astype(float); R[b] = R[b].astype(float)
             R[a][sel], R[b][sel] = xy[0], xy[1]
         return [0.0, 0.0, float(off[2])]

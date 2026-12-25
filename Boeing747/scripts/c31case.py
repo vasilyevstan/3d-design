@@ -17,6 +17,7 @@ G-MAN PASS needs:
   M5 every RUN/gates/*.json that names a manifest carries THIS sha256.
 Controls (must FAIL): K edited without a new SHA; a stale run9 hash; B caps on route A; an unlisted changed absolute (grooves x1.25).
 """
+import c31paths as CP  # noqa: E402  (C31b: configurable scratch roots)
 import copy
 import hashlib
 import json
@@ -29,7 +30,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
 BASE_COMMIT = "1adec4f"
-RUN9 = Path("/Volumes/BigMac_Ext/copilot_tmp/boeing747_c30/build/run9")
+RUN9 = CP.c30("build/run9")
 
 ROUTES = {   # CAPS FINAL (c31-ruling.txt FINAL - C31): kit and plate caps, "h:mm" / g / changes
     "A": dict(K=1.25, kit=("43:30", 930, 1050),
@@ -48,6 +49,8 @@ EXEMPT = {
     "cheek_hole_d": "F9 R1 wire: cheek hole O1.05 for the O1.0 wire (C30 teardrop O1.78)",
     "lug_w": "F3 AMEND 2: lug 1.28 +-0.04 phase-locked to the 0.16 layers (C30 1.20)",
     "axial_gap": "F3 AMEND 2: (1.60 - 1.28)/2 = 0.16 per side (C30 0.20)",
+    "KEY_TOP_FLAT": "C31b ruling D-C31b-KEY1W 1: one-way seam key = centred asymmetric octagon, top flat 12.0 (C30 / C31 the symmetric hexagon: top flat = KEY_FLAT 0.8); KEY_Y back to 0.0 (the +1.5 offset key is superseded)",
+    "SLEEVE_PAD_HW": "C31b ruling D-C31b-G5UB (a): sleeve_mod floor pad +-2.0 full length, modifier only (C30 / C31 none)",
 }
 
 
@@ -60,7 +63,8 @@ def _row(step, runner, jsons, role="gate", log=None):
 EXPECTED = [
     _row("j3fin", "c31j3fin.py", ["j3fin/out/c31j3fin.json"]),
     _row("sc", "c31sc.py", ["sc/c31_sc.json"]),
-    _row("z8", "c31z8.py", ["z8/out/c31z8.json"]),
+    # C31b D-C31b-Z8RUN4 (class b): c31z8b.py = c31z8 + the run4 registrations carried by identity (data/c31b_z8_carry.json)
+    _row("z8", "c31z8b.py", ["z8/out/c31z8.json"]),
     _row("z9", "c31z9gate.py", ["z9/z9.json"]),
     _row("stance", "c31stance.py", ["stance/out/c31stance.json"]),
     _row("pjtg", "c31pjtg.py", ["pjtg/out/c31pjtg.json"]),
@@ -80,17 +84,38 @@ EXPECTED = [
     _row("rf1", "c31rf1pair_render.py", ["rf1/out/rf1pair/rf1pair.json", "rf1/out/rf1pair/rf1pair_result.json"]),
     _row("r14", "c31r14.py", ["r14/r14.json"]),
     _row("g4b", "c31g4b.py", ["g4b/g4b.json"]),
-    _row("kitseam", "c31kitseam.py", ["kitseam/kitseam.json"]),
+    _row("kitseam", "c31kitseam.py", ["kitseam/kitseam.json", "kitseam/predecessor/kitseam_pred.json"]),
     _row("cg", "c31cg.py", ["cg/cg.json"], role="data"),
     _row("standg", "c31standg.py", ["standg/standg.json"]),
     _row("pack", "c31pack.py", ["pack/out/pack_manifest.json"]),
     _row("g1g14", "c31g1g14.py", ["g1g14/g1g14.json"]),
-    # D-C31-N4-2: the p3 row lists what the gate step leaves in gates/p3/out (the gate stage writes c31p3brim / p3k_zone / result;
-    # slice_info is the slice record it reads). kfb1geo / zd_probe were FINAL-K / FINAL-M probe files copied in from run78p3k.
-    _row("p3", "c31p3brim.py", [f"p3/out/{n}.json" for n in ("c31p3brim", "p3k_zone", "result", "slice_info")]),
-    _row("docs", "c31docs.py", ["docs/c31docs.json"]),
+    # C31b D-C31b-SURR: P3 is main's bytes (0ba9eb54); the sealed C31 P3 verdicts are carried by identity (the hash check is the gate)
+    _row("p3carry", "c31p3carry.py", ["p3carry/c31p3carry.json"]),
     _row("sweep_body", "c31sweep.py", ["sweep_body/out/c31sweep.json"]),
     _row("sweep_wing", "c31sweep.py", ["sweep_wing/out/c31sweep.json"]),
+    # C31b part A (climb stop 10.0): stop gates, G-HID base, hide CAD
+    _row("gstop_body", "c31gstop.py", ["gstop_body/out/c31gstop_body_leaf_hida_asm_c4_t3l_t1_print.json"]),
+    _row("gstop_wing", "c31gstop.py", ["gstop_wing/out/c31gstop_wing_leaf_hida_asm_c4_t3l_t1_print.json"]),
+    _row("ghidbase", "c31ghidbase.py", ["ghidbase/out/ghidbase_cad.json", "ghidbase/out/legacy7/ghidbase_cad_measure.json"]),
+    _row("hcad", "c31hcad.py", ["hcad/out/c31hcad.json"]),
+    # C31b part B: G-KEY-1WAY
+    _row("key1way", "c31key1way.py", ["key1way/key1way.json"]),
+    # C31b part C / D-C31b-SURR / D-C31b-CTL: identity, settings and control-class evidence
+    _row("meshid_legacy", "c31meshid.py", ["meshid_legacy/meshid.json"]),
+    _row("meshid_c31b", "c31meshid.py", ["meshid_c31b/meshid.json"]),
+    _row("plateident", "c31plateident.py", ["plateident/plateident.json"]),
+    _row("settingsdiff", "c31settingsdiff.py", ["settingsdiff/settingsdiff.json"]),
+    _row("fnscope", "c31fnscope.py", ["fnscope/p5intgap.json"]),
+    _row("repointonly", "c31repointonly.py", ["repointonly/repointonly.json"]),
+    _row("pred", "c31pred.py", ["pred/c31pred.json"]),
+    # C31b part D: BLEND-SAVED on the installed blend + its controls (D-C31b-B5S); a control writes its JSON outside gates/
+    _row("blend", "c31blendcheck.py", ["blend/blendcheck.json"]),
+] + [_row(f"blend_{c}", "c31blendcheck.py", []) for c in ("c1_main", "c2_tableframe", "c3_body2201", "c4_cam_zero",
+                                                          "c5_cam_yaw180", "c6_cam_shift300",
+                                                          # D-C31b-KEY1W C05: B8 controls (--ctl-expect B8)
+                                                          "c7_inst7", "c8_unlabelled")] + [
+    # C31b (D-C31b-DOCSMODE): the worktree is the publish tree (C31 is on main), so the docs gate runs in DOCS-PUB mode on it
+    # (the PRE common checks + N-11; its PUB-c4 control keeps the pre-publish sentence and must FAIL); no DOCS-PRE step
     _row("docspub", "c31docs.py", ["docspub/c31docs_pub.json"]),
 ]
 VERDICT_KEYS = ("ok", "result", "verdict", "pass_", "pass", "all_controls_failed", "grun_verdict")
@@ -133,7 +158,12 @@ def canon(body):
 # ------------------------------------------------------------------ absolute-constant table, evaluated from the code
 BUILD_NAMES = ("C31_K", "C30_S", "Z6_HW,Z6_D", "FG1_SIDE", "FG1_TOP", "FG1_RES", "FG1_OVERCUT", "CARGO_R_MM")
 GEO_NAMES = ("KEY_W", "KEY_H", "KEY_FLAT", "KEY_VFLAT", "KEY_LEN", "KEY_LEAD", "KEY_ROOT", "REC_GAP", "REC_DEPTH", "REC_RELIEF",
-             "VENT_D", "SLEEVE_OFF", "SLEEVE_WEB", "SLEEVE_LEN", "ENF_HW", "G7_CLEAR", "KEEL_RAISE", "KEY_FIT", "EYE_CLEAR")
+             "VENT_D", "SLEEVE_OFF", "SLEEVE_WEB", "SLEEVE_LEN", "ENF_HW", "G7_CLEAR", "KEEL_RAISE", "KEY_FIT", "EYE_CLEAR", "KEY_Y",
+             "SLEEVE_PAD_HW", "KEY_TOP_FLAT")
+# C31b: constants new since C30 1adec4f; absent there = 0.0 (the centred key, no floor pad), so a change shows as a CHANGED row
+GEO_NEW_ZERO = ("KEY_Y", "SLEEVE_PAD_HW")
+# C31b KEY1W: KEY_TOP_FLAT absent before C31b = the symmetric top, i.e. KEY_FLAT
+GEO_NEW_AS = {"KEY_TOP_FLAT": "KEY_FLAT"}
 
 
 def _build_consts(src, k):
@@ -159,14 +189,16 @@ def _geo_consts(src, k):
     ns = {"__name__": "c30geo_eval"}
     env = dict(os.environ)
     os.environ["C31_K"] = repr(k)
-    os.environ.pop("C31_KEY_Z", None)
+    for n in ("C31_KEY_Z", "C31_KEY_Y", "C31_SLEEVE_PAD", "C31_SLEEVE_PAD_X1", "C31_KEY_TOP_FLAT"):
+        os.environ.pop(n, None)
     sys.path.insert(0, str(HERE))
     try:
         exec(compile(src, "c30geo_eval", "exec"), ns)
     finally:
         os.environ.clear()
         os.environ.update(env)
-    return {n: float(ns[n]) for n in GEO_NAMES}
+    return {n: float(ns[n]) if n in ns else (float(ns[GEO_NEW_AS[n]]) if n in GEO_NEW_AS else 0.0) if n in GEO_NEW_ZERO or n in GEO_NEW_AS
+            else float(ns[n]) for n in GEO_NAMES}
 
 
 def _c31_gear_consts():
@@ -270,7 +302,7 @@ def code_constants(k=1.25):
             "CHEEK_GAP", "CLIMB", "SWEEP_LO", "VIRTUAL", "OLEO_MAIN", "OLEO_NOSE", "NOSE_TRACK", "NOSE_CHAMFER0", "CUP_FILL_W_SHIP",
             "GUSSET_SHIP", "COMMITTED_STOPS", "DRUM_COLOUR", "DRUM_SHELL_R", "TABLE_Z", "DW", "DW_HANG", "C_MAX")}
         g30 = {n: getattr(G30, n) for n in ("C31_STANCE", "KEY_Z", "KEEL_RAISE", "TANDEM", "AXLE_H", "KEY_FIT", "G7_CLEAR",
-                                            "EYE_CLEAR")}
+                                            "EYE_CLEAR", "KEY_Y", "SLEEVE_PAD_HW", "KEY_TOP_FLAT")}
         kit = _exec_named(HERE / "c30kit.py", ("C31_SOCKETS", "C31_FIN_STRETCH", "C31_FIN_RAMP", "C31_FIN_RAMP_ZS"),
                           dict(os=os, float=float, abs=abs, G=G30))
         bld = _exec_named(HERE / "build.py", ("_C31_KB", "C31_BELLY", "C31_K", "C31_FAIR", "TAIL_DX", "TAIL_TIP_DZ", "C31_FIN_DX"),
@@ -369,19 +401,70 @@ def embed(run, d):
 _RUN9_SHAS = None
 
 
+STALE_DATA = REPO / "Boeing747" / "data" / "c30_run9_stale_sha256.json"   # C31b: sealed run9 SHAs + main 8caf095 superseded deliverables
+# C31b C06 (D-C31b-KEY1W 6): the fallback inventory is pinned. A missing, truncated or edited file fails the seal (M4 inventory);
+# the run9 block must hold exactly the 259 path/SHA pairs of the sealed C31 case 553076c3.
+STALE_SHA256 = "4adf6c924a254e60d16bd9cda797f33aeaf1678109464c461cd57b1acbe95136"
+STALE_PAIRS = 259
+MAIN_REF = "8caf095"
+
+
+def stale_inventory(path=None):
+    """C31b C06: (ok, line, shas) for the pinned stale inventory at `path` (default STALE_DATA).  ok needs the file present, its
+    SHA == STALE_SHA256 and its run9 block == STALE_PAIRS pairs; a live RUN9 folder still adds its files to the set."""
+    path = Path(path or STALE_DATA)
+    s, why = set(), []
+    if not path.exists():
+        why.append(f"absent ({path.name})")
+    else:
+        b = path.read_bytes()
+        h = sha_bytes(b)
+        try:
+            sd = json.loads(b)
+        except Exception:
+            sd = {}
+            why.append("unreadable JSON")
+        n = len(sd.get("run9", {}))
+        if h != STALE_SHA256:
+            why.append(f"sha {h[:12]} != pinned {STALE_SHA256[:12]}")
+        if n != STALE_PAIRS:
+            why.append(f"run9 pairs {n} != {STALE_PAIRS}")
+        # main 8caf095's selection, applied to the sealed relpaths: run9 stl/*.stl + top-level *.3mf (the deliverables).  The
+        # other sealed run9 files (slice work presets f1-f4.json / machine.json = the unchanged recipe, gate JSONs, PNGs) were
+        # never in the stale set; the run9 *.manifest.json "sha256" field values are not recoverable (folder deleted; the run9
+        # pack itself is in the set) (deviation D-C31b-RUN9SET).
+        s |= {v for k, v in sd.get("run9", {}).items() if re.fullmatch(r"stl/[^/]+\.stl|[^/]+\.3mf", k)}
+        s |= set(sd.get("superseded_main_8caf095", {}).values())
+        # C31b C06: the C30 candidate commit's packed deliverables (pack, editable kit 3MF, blend; D-C31b-C06-C30PACK).  Its K 1.0
+        # stl/*.stl are not stale: the C31 stage-A base build (run01base, a K 1.0 ship input of the kit) reproduces 31 of them
+        # byte for byte by design, and the K 1.25 ship STLs are held by G-SC / M3 and the kit gates.
+        s |= {v for k, v in sd.get("c30_1adec4f", {}).items() if not k.endswith(".stl")}
+    for p in [*RUN9.glob("stl/*.stl"), *RUN9.glob("*.3mf")]:
+        s.add(sha_file(p))
+    for p in RUN9.glob("**/*.manifest.json"):
+        try:
+            s.add(json.loads(p.read_text()).get("sha256", ""))
+        except Exception:
+            pass
+    s.discard("")
+    line = (f"stale inventory {path.name}: {'pinned ' + STALE_SHA256[:12] + ', ' + str(STALE_PAIRS) + ' run9 pairs' if not why else 'BAD ' + '; '.join(why)}"
+            f", stale set {len(s)} SHAs")
+    return not why, line, s
+
+
+STALE_OVERRIDE = None   # C31b C06 controls: check() reads the inventory from this path when set
+
+
 def run9_shas():
+    """C30 run9 deliverable SHAs (stale as ship inputs).  C31b (D-C31b-CTL-H): the run9 folder was deleted after C31 was published, so
+    the set is read from the pinned data/c30_run9_stale_sha256.json (the run9 SHAs sealed in the C31 case 553076c3, main's stl/*.stl +
+    *.3mf selection: 81 of 259), the main 8caf095 deliverables C31b supersedes (pack, blend) and the C30 candidate commit 1adec4f's
+    packed deliverables (pack, kit 3MF, blend; not its K 1.0 STLs, which the C31 base build reproduces); a live RUN9 folder still adds its files.  C06: the seal checks the inventory itself (M4 inventory clause)."""
     global _RUN9_SHAS
+    if STALE_OVERRIDE is not None:
+        return stale_inventory(STALE_OVERRIDE)[2]
     if _RUN9_SHAS is None:
-        s = set()
-        for p in [*RUN9.glob("stl/*.stl"), *RUN9.glob("*.3mf")]:
-            s.add(sha_file(p))
-        for p in RUN9.glob("**/*.manifest.json"):
-            try:
-                s.add(json.loads(p.read_text()).get("sha256", ""))
-            except Exception:
-                pass
-        s.discard("")
-        _RUN9_SHAS = s
+        _RUN9_SHAS = stale_inventory()[2]
     return _RUN9_SHAS
 
 
@@ -390,6 +473,7 @@ def _norm(x):
 
 
 LAST_M7 = []
+GM_OPT = {}            # C31b: G-MAN control inputs (gate --earlier JSON=PROJECT, --c5 KIT,OLD,P5DIR,CONFORMAL)
 
 
 def m7(doc, run, listing=None, logs=None):
@@ -529,6 +613,10 @@ def check(doc, run=None, gate_jsons=(), listing=None, logs=None, do_m7=True):
         fails.append(f"M4 input without its hash field {uncovered[:3]}")
     if stale:
         fails.append(f"M4 stale run9 input {stale[:3]}")
+    inv_ok, inv_line, _ = stale_inventory(STALE_OVERRIDE)
+    lines.append("M4 " + inv_line)
+    if not inv_ok:
+        fails.append("M4 " + inv_line)
     # M6: manifest constants == the code constants NOW (read, never typed); derived route fields and inventory likewise
     k = body["K"]
     cc = code_constants(k)
@@ -621,7 +709,13 @@ def gate(run):
     c1["body"]["K"] = round(200 / 144, 6)
     # control 2: a stale run9 hash (run9 archive recorded as the input, re-signed so M1 passes)
     c2 = copy.deepcopy(doc)
-    r9 = sorted(RUN9.glob("*.3mf"))[0]
+    r9s = sorted(RUN9.glob("*.3mf"))
+    if r9s:
+        r9 = r9s[0]
+    else:   # C31b (D-C31b-CTL-H c): live predecessor - main 8caf095's shipped pack (superseded by C31b) recorded as the input
+        r9 = cdir / "main_8caf095_Boeing747.gcode.3mf"
+        r9.write_bytes(subprocess.run(["git", "-C", str(REPO), "show", f"{MAIN_REF}:Boeing747/Boeing747.gcode.3mf"],
+                                      capture_output=True, check=True).stdout)
     c2["body"]["inputs"] = {str(r9): sha_file(r9)}
     c2["sha256"] = sha_bytes(canon(c2["body"]))
     # control 3: route-B caps on route A (re-signed)
@@ -649,6 +743,34 @@ def gate(run):
         else:
             print("NEGATIVE CONTROL OK")
         res["controls"][name] = dict(ok=okc, fails=fc)
+    # C31b C06 controls (D-C31b-KEY1W 6), each must FAIL M4: the inventory absent; truncated to 258 run9 pairs; an actual older C30
+    # pack (the C30 candidate commit 1adec4f's Boeing747.gcode.3mf, read with git show) recorded as a ship input (re-signed)
+    global STALE_OVERRIDE
+    c6t = cdir / "c06_truncated_258.json"
+    sd6 = json.loads(STALE_DATA.read_text())
+    sd6["run9"] = dict(list(sd6["run9"].items())[:STALE_PAIRS - 1])
+    c6t.write_text(json.dumps(sd6, indent=1) + "\n")
+    c6p = cdir / "c30_1adec4f_Boeing747.gcode.3mf"
+    c6p.write_bytes(subprocess.run(["git", "-C", str(REPO), "show", "1adec4f:Boeing747/Boeing747.gcode.3mf"],
+                                   capture_output=True, check=True).stdout)
+    c6 = copy.deepcopy(doc)
+    c6["body"]["inputs"] = dict(c6["body"]["inputs"], **{str(c6p): sha_file(c6p)})
+    c6["body"]["input_roles"] = dict(c6["body"].get("input_roles", {}), **{str(c6p): "ship"})
+    c6["sha256"] = sha_bytes(canon(c6["body"]))
+    for name, c, ov in (("C06-c1 stale inventory absent", doc, cdir / "c06_absent.json"),
+                        (f"C06-c2 stale inventory truncated to {STALE_PAIRS - 1} run9 pairs", doc, c6t),
+                        (f"C06-c3 older C30 pack 1adec4f ({sha_file(c6p)[:12]}) as a ship input (re-signed)", c6, None)):
+        STALE_OVERRIDE = ov
+        try:
+            okc, lc, fc = check(c, run, gjs)
+        finally:
+            STALE_OVERRIDE = None
+        print(f"G-MAN control [{name}]: {'PASS' if okc else 'FAIL'} {fc}")
+        print("NEGATIVE CONTROL OK" if not okc else "  CONTROL DID NOT FAIL")
+        all_ctl &= not okc
+        res["controls"][name] = dict(ok=okc, fails=fc)
+    c6t.unlink()
+    c6p.unlink()
     # M5 control: a gate JSON carrying a foreign manifest SHA must FAIL
     fake = cdir / "foreign_gate.json"
     fake.write_text(json.dumps(dict(gate="X", manifest_sha256="0" * 64)))
@@ -660,14 +782,16 @@ def gate(run):
     res["controls"]["foreign gate JSON"] = dict(ok=okc, fails=fc)
     # FINAL-J J-4 (e): an earlier valid case reintroduced - run42p5g2/c31p5g.json with its own correct hashes, (e1) as written and
     # (e2) stamped with THIS manifest SHA and an input block of its own (correct) hashes
-    old = Path("/Volumes/BigMac_Ext/copilot_tmp/boeing747_c31/build/run42p5g2/c31p5g.json")
-    old_prj = Path("/Volumes/BigMac_Ext/copilot_tmp/boeing747_c31/build/run42p5/design/C31_P5_gear.gcode.3mf")
-    e1 = cdir / "e1_run42p5g2_c31p5g.json"
+    # C31b (D-C31b-CTL-H c): the C31 run42p5g2 / run42p5 scratch is deleted; --earlier JSON=PROJECT names an earlier valid case
+    # of this cycle (default: the C31 files under C31_SCRATCH)
+    old, old_prj = (Path(x) for x in GM_OPT.get("earlier", f"{CP.c31('build/run42p5g2/c31p5g.json')}="
+                                                           f"{CP.c31('build/run42p5/design/C31_P5_gear.gcode.3mf')}").split("="))
+    e1 = cdir / f"e1_{old.parent.name}_c31p5g.json"
     e1.write_text(old.read_text())
     e2d = json.loads(old.read_text())
     e2d["manifest_sha256"] = doc["sha256"]
     e2d["inputs_rehash"] = {"ship": {str(old_prj): sha_file(old_prj)}, "control": {}, "code": {}}
-    e2 = cdir / "e2_run42p5g2_stamped.json"
+    e2 = cdir / f"e2_{old.parent.name}_stamped.json"
     e2.write_text(json.dumps(e2d))
     # (f) an input-hash field removed: (f1) one sealed input dropped from the manifest (re-signed); (f2) a gate JSON whose input
     # re-hash block was removed
@@ -691,8 +815,8 @@ def gate(run):
     h1["body"]["code_constants"]["c31geo"]["PIN_D"] = 1.75
     h1["sha256"] = sha_bytes(canon(h1["body"]))
     for name, c, extra in (("(h) route A manifest with O1.75 pins (pin_d + c31geo.PIN_D, re-signed)", h1, []),
-                           (f"(e1) earlier valid case run42p5g2/c31p5g.json reintroduced as written", doc, [e1]),
-                           (f"(e2) run42p5g2 JSON stamped with this SHA + its own correct input hash ({old_prj.name} "
+                           (f"(e1) earlier valid case {old.parent.name}/{old.name} reintroduced as written", doc, [e1]),
+                           (f"(e2) {old.parent.name} JSON stamped with this SHA + its own correct input hash ({old_prj.name} "
                             f"{sha_file(old_prj)[:12]})", doc, [e2]),
                            (f"(f1) input-hash field removed from the manifest ({Path(drop).name}, re-signed)", f1, []),
                            ("(f2) input re-hash block removed from a gate JSON", doc, [f2] if f2 else []),
@@ -731,15 +855,16 @@ def gate(run):
     tmp.append(q7)
     gm.append(("GM-c7 an extra stamped JSON (stance/out/extra_stamped.json)", dict(base, **{"stance/out/extra_stamped.json": q7}), None))
     # GM-c5: c31hostfit run through the wrapper on the run4a host as the kit under test: must exit 1 AND fail M7
-    B_ = Path("/Volumes/BigMac_Ext/copilot_tmp/boeing747_c31/build")
+    B_ = CP.c31("build")
+    # C31b: --c5 KIT,OLD,P5DIR,CONFORMAL (default the C31 run4a / run65p5 / run58kit scratch; C31b: the F rebuild run07k_4a etc.)
+    c5k, c5o, c5p, c5c = GM_OPT.get("c5", f"{B_ / 'run4a'},{B_ / 'run4a'},{B_ / 'run65p5/design'},{B_ / 'run58kit'}").split(",")
     c5 = cdir / "gm_c5"
     if c5.exists():
         import shutil
         shutil.rmtree(c5)
     c5.mkdir(parents=True)
     rc5 = run_gate(run, c5, "hostfit", [sys.executable, "-W", "ignore", str(HERE / "c31hostfit.py"), str(c5 / "hostfit" / "out"),
-                                        "--kit", str(B_ / "run4a"), "--old", str(B_ / "run4a"), "--p5", str(B_ / "run65p5/design"),
-                                        "--conformal", str(B_ / "run58kit")])
+                                        "--kit", c5k, "--old", c5o, "--p5", c5p, "--conformal", c5c])
     j5 = c5 / "hostfit" / "out" / "c31hostfit.json"
     gm.append((f"GM-c5 hostfit on the run4a host (wrapper rc {rc5}; must be 1)",
                dict(base, **{"hostfit/out/c31hostfit.json": j5}) if j5.exists() else {k: v for k, v in base.items()
@@ -874,6 +999,8 @@ if __name__ == "__main__":
         s = write(run, make_body(k, spec=spec))
         print(f"c31case: wrote {run / 'c31case.json'} sha256 {s}")
     elif cmd == "gate":
+        a = sys.argv[3:]
+        GM_OPT.update({x[2:]: a[i + 1] for i, x in enumerate(a) if x in ("--earlier", "--c5")})
         sys.exit(0 if gate(run) else 1)
     elif cmd == "sha":
         print(manifest_sha(run))

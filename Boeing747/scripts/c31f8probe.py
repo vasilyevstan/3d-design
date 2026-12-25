@@ -1,4 +1,5 @@
 """F8-LIFT probe: C31 run76kit P3 meshes vs the surrogate plate-3 objects at the surrogate poses (rotation, bbox, surface diff)."""
+import c31paths as CP  # noqa: E402  (C31b: configurable scratch roots)
 import json
 import sys
 from pathlib import Path
@@ -9,7 +10,7 @@ import trimesh
 sys.path.insert(0, str(Path(__file__).parent))
 import c31m3f as X  # noqa: E402
 
-ROOT = Path("/Volumes/BigMac_Ext/copilot_tmp/boeing747_c31")
+ROOT = CP.C31_ROOT
 SRC = ROOT / "review/challenger/run9-160/input.3mf"
 PL = json.loads((ROOT / "review/challenger/run9-160/placement.json").read_text())
 kit = Path(sys.argv[1])

@@ -19,6 +19,7 @@ Writes OUT/rf1pair/<pose>/*.stl (aircraft frame) and OUT/rf1pair/rf1pair.json.
 Poses as c31ghidb: table (trucks level, leg + (0, 0, DW_FINAL)); stand (trucks at the G-C4-3D climb, H-nominal; the stand pitch is
 applied in the render stage).
 """
+import c31paths as CP  # noqa: E402  (C31b: configurable scratch roots)
 import json
 import os
 import sys
@@ -72,7 +73,7 @@ def b2_candidates(before):
 def main():
     out = Path(sys.argv[1])
     af = Path(sys.argv[sys.argv.index("--airframe") + 1]) if "--airframe" in sys.argv else \
-        Path("/Volumes/BigMac_Ext/copilot_tmp/boeing747_c31/build/run4a/stl")
+        CP.c31("build/run4a/stl")
     gh = sys.argv[sys.argv.index("--ghid") + 1] if "--ghid" in sys.argv else None
     hd = out / "rf1pair"
     meta = {"airframe": str(af), "stand": stand_meta(af), "files": {},

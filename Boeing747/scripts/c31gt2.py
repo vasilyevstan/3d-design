@@ -9,7 +9,7 @@ and legs here are the no-stop build; the deposited parts of G-T2-leg and G-T1 li
 G-T2-truck (Z4): cheek bottom >= 0.80 above the table (and no non-tyre material below 0.80); eye-to-hub >= 0.20 (3-D minimum
   from the leg eye over the swept range, play and slot travel, to the axles, hub cores and tyres); stack (cheek pair width at
   the pivot) <= 2 YIN - 0.60 (3.845); pin insertion line (r 0.5 along v through the pivot) >= +0.05 clear of both front tyres;
-  CAD G-T1m: L >= 1.41 (and the F1 floor 1.30) over wing 0-53 / 15-68 and body 0-22.
+  CAD G-T1m: L >= 1.41 (and the F1 floor 1.30) over wing 0-53 / 15-68 and body 0-25 (C31b; C31 0-22).
   Controls (ruled): run9 x1.25 balanced truck; MS1 + MS3 only (u 0, no full-width brake); brake omitted (u 0.45, no full brake);
   u 0.70 without a notch. Per-check controls (builder): cheek R 1.95; cheek 1.12 thick (stack 4.04); pivot u 2.60 with a solid
   front axle (eye into the axle).
@@ -53,7 +53,7 @@ RES = {"truck": {}, "leg": {}, "nose": {}, "controls": {}}
 FAILS = []
 CTRL_BAD = []
 
-TUBE = {"wing": [(0.0, 53.0), (15.0, 68.0)], "body": [(0.0, 22.0)]}
+TUBE = {k: [tuple(r) for r in v] for k, v in C.LEVER_RANGES.items()}   # C31b: body 0-25 (was 0-22)
 T_MAX_W, G_MIN_W = 0.66, 0.052          # ruled worst wing stance (F4 packaging)
 
 
@@ -165,7 +165,7 @@ def gate_truck():
         b, t, i = C.truck31(fam, brake_full=False, keep_parts=True)
         if fam == "wing":                         # ruled control: "brake omitted (L 1.351 must fail G-T1m)" is the wing 15-68 number
             ctl.append((fam, "brake omitted", truck_meas(fam, b, t, i, hp=hp)))
-        else:                                     # body 0-22: the brake pack is not G-T1m-critical -> INFO, reported to the lead
+        else:                                     # body 0-25 (C31: 0-22): the brake pack is not G-T1m-critical -> INFO, reported to the lead
             r = truck_meas(fam, b, t, i, hp=hp)
             RES["truck"]["body_brake_omitted_info"] = r
             print(f"INFO G-T2-truck body brake omitted (not a ruled control; the ruled 1.351 is the wing 15-68 lever): "

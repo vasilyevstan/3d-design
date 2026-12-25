@@ -1,0 +1,87 @@
+{
+ "ref": "8caf095",
+ "sealed_case": {
+  "path": "/Users/stanvasilyev/.copilot/session-state/4f1c09cc-558f-47e7-9537-aceb94ff9c82/files/c31-final-evidence/c31case.json",
+  "sha256": "b398fe7366e38b4d3ae040c7f1ddb9f50b3b11eca0fa3026194e8496d0f77ed5",
+  "manifest": "553076c389d9d0b8ffdd6b4676a4ab97ca40efeca94bf6c2805d12ac1d611db9"
+ },
+ "sealed_report": {
+  "path": "/Users/stanvasilyev/.copilot/session-state/4f1c09cc-558f-47e7-9537-aceb94ff9c82/files/c31-final-evidence/REPORT.md",
+  "sha256": "cedaf7a8d8365efc981340bfaaacc6c083df31674c94f2ebe0a03cbd75e65705"
+ },
+ "lines": {
+  "pinned": "GATE Z8-REG ref2 crown registration PINNED to run70case (manifest; J3-2): PASS sha 278c47eb8904; {'dx': 0.0, 'dz': 0.0318, 'dx_finroot_le_info': -1.3986, 'fin_root_le_run4': 266.111, 'crown_run4': 43.791, 'fin_root_station_span': [266.11, 306.11]}; dz re-measured on the pinned span (INFO) 0.032",
+  "validity": "GATE Z8-REG validity: a re-read on the BUILT fin (C31_FIN_DX 0) reproduces the pinned registration (hash): PASS {'dx': 0.0, 'dz': 0.0318, 'fin_root_le_run4': 266.111, 'crown_run4': 43.791, 'fin_root_station_span': [266.11, 306.11], 'dx_finroot_le_info': -1.3986}",
+  "reread": "CONTROL Z8-R11-c registration re-read at the moved fin root instead of the pinned span: manifest hash must change: FAIL -> NEGATIVE CONTROL OK re-read sha c17d73ee9edc vs pinned 278c47eb8904; re-read {'dx': 0.0, 'dz': 0.0116, 'fin_root_le_run4': 266.111, 'crown_run4': 43.791, 'fin_root_station_span' ... 06.11], 'dx_finroot_le_info': -2.0917}; rows at the re-read {150: 3.88, 175: 4.68, 200: 4.94, 225: 5.64, 250: 8.49}"
+ },
+ "carried": {
+  "reread": {
+   "reg": {
+    "dx": 0.0,
+    "dz": 0.0116,
+    "fin_root_le_run4": 266.111,
+    "crown_run4": 43.791,
+    "fin_root_station_span": [
+     266.11,
+     306.11
+    ],
+    "dx_finroot_le_info": -2.0917
+   },
+   "sha12": "c17d73ee9edc"
+  },
+  "pinned": {
+   "reg": {
+    "dx": 0.0,
+    "dz": 0.0318,
+    "fin_root_le_run4": 266.111,
+    "crown_run4": 43.791,
+    "fin_root_station_span": [
+     266.11,
+     306.11
+    ],
+    "dx_finroot_le_info": -1.3986
+   },
+   "sha12": "278c47eb8904",
+   "info_dz": 0.032
+  },
+  "validity": {
+   "reg": {
+    "dx": 0.0,
+    "dz": 0.0318,
+    "fin_root_le_run4": 266.111,
+    "crown_run4": 43.791,
+    "fin_root_station_span": [
+     266.11,
+     306.11
+    ],
+    "dx_finroot_le_info": -1.3986
+   },
+   "sha12": "278c47eb8904"
+  }
+ },
+ "run4_inputs": {
+  "/Volumes/BigMac_Ext/copilot_tmp/boeing747_c30/build/run4/Boeing747_v4w.gcode.3mf": "f9ce949b5cdba654bef2cf93d1b7a0f96579212ac242d822008ee3e27cfce41d"
+ },
+ "sealed_kit": {
+  "Fuselage_Aft_1_Alloy.stl": "741ceb263badbe0f505ed31c621b48adce252c49fc49bbf16dc940c3d4e8037c",
+  "Fuselage_Aft_2_Evergreen.stl": "73feba68ccc84018b55299614bc69a7412feb183fef9bba28224c7014555e56c",
+  "Fuselage_Aft_3_Blue black.stl": "3aa034ad95d9d0e1eaa83052965d1f77317377caec8cc40b3c2a5947d03584f4",
+  "Fuselage_Aft_4_Blue black.stl": "7231622f79a1527efd493cc6e13f596c79b2ad1ddd357354ec9efee04c198215",
+  "Fuselage_Aft_5_Blue black.stl": "e84fe37a921e82e4c4d3b0a00eca8d008388ffa54b1254c388bca0331d7f1b30",
+  "Fuselage_Aft_6_Evergreen.stl": "f3654cd93f3c96e97af2583a65316db66ea2687726e28dd26104c6273c646898",
+  "Fuselage_Aft_7_Porcelain.stl": "55fc4e57c4f73d512b6c8cf0f5617c72afddbd9e5401e9413b1e9744b9944696",
+  "Fuselage_Aft_8_Blue black.stl": "da04b178f9b169bb5308aa42405fc34e46e1989d75854d94a0b4fd312d3e546b",
+  "Fuselage_Aft_9_Porcelain.stl": "c934b2af43cfbf3d1652c4b0957e0061a47de75ddefc1441594f6aaed4272c7e"
+ },
+ "sealed_built": {
+  "Fuselage_Aft_1_Alloy.stl": "e813e4736e6c375c5ab45d18565065d805097b678b824ea439e5222c123361e2",
+  "Fuselage_Aft_2_Evergreen.stl": "d29b3392cd94cd35834a1ecf1b81a6b33f0d35f8bd6e592e4583824d55fa4603",
+  "Fuselage_Aft_3_Blue black.stl": "00649df8d148475f0b1d8a881770a0f7927bb57f8214a02defdffe6acc73115f",
+  "Fuselage_Aft_4_Blue black.stl": "7231622f79a1527efd493cc6e13f596c79b2ad1ddd357354ec9efee04c198215",
+  "Fuselage_Aft_5_Blue black.stl": "e84fe37a921e82e4c4d3b0a00eca8d008388ffa54b1254c388bca0331d7f1b30",
+  "Fuselage_Aft_6_Evergreen.stl": "dc3df9d46232ecaa34c9427f6de99ee7101ffafc0b73fc04ed8090ae4429b97b",
+  "Fuselage_Aft_7_Porcelain.stl": "f8ef89702ef232220bc759125b5eeea483738ec3a51273b306b3973f13e78ca5",
+  "Fuselage_Aft_8_Blue black.stl": "d65e8c3b5ee90f57a29a37de9d23131e8141112692fcef6df0d1bf512652a598",
+  "Fuselage_Aft_9_Porcelain.stl": "f8cc6c3b8725683ffb2f6264340c381b90192569152a3bdadf1d440993e2131e"
+ }
+}

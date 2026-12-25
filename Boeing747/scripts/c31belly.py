@@ -31,6 +31,7 @@ Controls (each must FAIL a gate above): run9 (E 15.68), -2.70 lobe-only (H/W 1.0
   (E 11.53), premature aft fade 270 -> 290 (slope 0.1335), Delta on profile() (PROF build: waterline moves 0.85),
   fin restore omitted (K 120.085), and the SIDE controls run9 / no belly / overdeep.
 """
+import c31paths as CP  # noqa: E402  (C31b: configurable scratch roots)
 import glob
 import json
 import math
@@ -56,7 +57,7 @@ L_MAX, L_MIN = 58.44, 51.44
 K_NOM, K_TOL = 120.81, 0.375
 CROWN_MAX, HB_MAX, WL_MAX, SLOPE_MAX = 0.10, 0.05, 0.10, 0.113
 SIDE_MAX, SIDE_H = 0.625, 43.538
-PAGE = "/Volumes/BigMac_Ext/copilot_tmp/boeing747_c30/ref/pages/p028_0.png"
+PAGE = str(CP.c30("ref/pages/p028_0.png"))
 NS, GS, SPX = 485.0, 1833.94, 21.892   # REG side: nose col, ground row, px per m (deskewed page)
 MMPM = 1000.0 / 160.0                  # mm per m at 1:160
 R = {"gates": {}, "controls": {}, "info": {}}

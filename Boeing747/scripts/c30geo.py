@@ -13,7 +13,9 @@ import math
 import os
 import sys
 
-sys.path.append("/Volumes/BigMac_Ext/copilot_tmp/boeing747_c30/pylib313")
+# C31b: the C30 scratch pylib313 is gone; C31_PYLIB (optional) adds a manifold3d site dir (Blender's Python), else the venv's own.
+if os.environ.get("C31_PYLIB"):
+    sys.path.append(os.environ["C31_PYLIB"])
 import manifold3d as md  # noqa: E402
 import numpy as np  # noqa: E402
 
@@ -23,6 +25,10 @@ S = 1.766575 * K                   # C29 -> C30 (1:250 -> 1:200 about the C29 or
 X_CUT = 119.5 * S                  # 211.1057125 (X10)
 FORE_TRIM = 0.03641                # X4: trim the fore part's lowest point
 KEY_Z = float(__import__("os").environ.get("C31_KEY_Z", "33.16" if abs(K - 1.25) < 1e-9 else str(27.21 * K)))   # J1 male centre; C31 FINAL-J J-9c: 33.16 = barrel mid at the seam (control 34.0125)
+# C31b D-C31b-KEY1W: the offset key (brief part B, KEY_Y +1.5) is superseded - an offset of a centrally symmetric key re-seats when
+# rolled 180 deg and slid 2 x KEY_Y sideways.  The key is centred again (KEY_Y 0.0 = C30 / C31) and made one-way by its own shape:
+# an asymmetric octagon with a wide top flat KEY_TOP_FLAT (below).  KEY_Y stays a knob for controls only.
+KEY_Y = float(os.environ.get("C31_KEY_Y", "0.0"))
 Q = 96                             # circle segments
 
 # ---------------------------------------------------------------- generic helpers
@@ -99,35 +105,65 @@ def from_arrays(v, f):
 KEY_W, KEY_H, KEY_FLAT, KEY_VFLAT = 14.0, 17.2, 0.8, 4.0
 KEY_LEN, KEY_LEAD, KEY_ROOT = 18.0, 0.8, 2.0
 REC_GAP, REC_DEPTH, REC_RELIEF, VENT_D = 0.10, 19.8, 0.6, 1.2
+# C31b D-C31b-KEY1W: asymmetric octagon - flat top KEY_TOP_FLAT 12.0, pointed underneath (bottom flat KEY_FLAT 0.8 on the enforcer),
+# 45 deg flanks, vertical flats z -2.0 .. +7.6 about KEY_Z.  Not congruent to itself under a 180 deg roll plus any translation, so the
+# fore half goes in one way only.  K 1.0 (C30) and C31_KEY_TOP_FLAT=0.8 (the main C31 legacy bytes) keep the symmetric KEY_FLAT top.
+KEY_TOP_FLAT = float(os.environ.get("C31_KEY_TOP_FLAT", "12.0" if abs(K - 1.25) < 1e-9 else str(KEY_FLAT)))
+REC_TOP_RELIEF_HW = KEY_TOP_FLAT / 2 + 0.15        # top relief y +-6.15 (C31 +-0.55 = KEY_FLAT / 2 + 0.15), same z b-0.2 .. b+REC_RELIEF
 SLEEVE_OFF, SLEEVE_WEB, SLEEVE_LEN = 1.5, 1.2, 21.6
+# C31b D-C31b-G5UB (a): 100 % floor pad under the receiver floor. Bambu's ensure-vertical-shell projects the 3 pocket-floor perimeters
+# (+-1.8 about the key) 5 courses down to the course just under the V tip (+-1.05) and that "Floating vertical shell" then spans the 15 %
+# grid (G5 key unbacked 6.25 at KEY_Y +1.5; 3.98 at KEY_Y 0 by infill phase).  The pad is a vertical-sided 100 % block |y - KEY_Y| <=
+# SLEEVE_PAD_HW from SLEEVE_PAD_DZ below the sleeve profile bottom up to where the 45 deg flank reaches the pad width.  Modifier only (no
+# CAD / skin change).  Default on for the C31b offset key (K 1.25, KEY_Y != 0); 0 keeps the C30 / main C31 bytes (C31_SLEEVE_PAD=0).
+# 2.0 covers the found span (+-1.79, X_CUT+1.38..+17.7) end to end; 2.4 left one floating 0.228 gap-infill sliver at the vent perimeters
+# (run25/26, P2 Fuselage_Aft); trials run27 a (2.4, x<=17) / b (2.0 full) / c (2.0, x<=17) all pass; b chosen (whole span, one knob).
+# D-C31b-KEY1W: the pad stays +-2.0 for the C31b key; its default follows the C31b key (K 1.25, KEY_TOP_FLAT != KEY_FLAT), not KEY_Y.
+SLEEVE_PAD_HW = float(os.environ.get("C31_SLEEVE_PAD", "2.0" if abs(K - 1.25) < 1e-9 and abs(KEY_TOP_FLAT - KEY_FLAT) > 1e-9 else "0.0"))
+SLEEVE_PAD_DZ = 1.2
+SLEEVE_PAD_X1 = float(os.environ.get("C31_SLEEVE_PAD_X1", "0")) or None     # pad aft end, mm aft of the seam (None = sleeve length)
 
 
-def hex_profile(w=KEY_W, h=KEY_H, flat=KEY_FLAT, off=0.0):
-    """(y, z) octagon: 45 deg flanks, top/bottom flats `flat`, vertical flats h - 2*(w/2 - flat/2) ... mitre offset."""
-    a, b, f = w / 2, h / 2, flat / 2
-    zf = b - (a - f)                              # vertical-flat half height (4.0/2 for the ruled key)
-    p = np.array([(-a, -zf), (-f, -b), (f, -b), (a, -zf), (a, zf), (f, b), (-f, b), (-a, zf)])
+def hex_profile(w=KEY_W, h=KEY_H, flat=KEY_FLAT, off=0.0, top=None):
+    """(y, z) octagon: 45 deg flanks, bottom flat `flat`, top flat `top` (C31b KEY_TOP_FLAT, scaled with w for other widths; the C30 /
+    C31 symmetric key has top == flat), vertical flats from -(h/2 - (w/2 - flat/2)) to +(h/2 - (w/2 - top/2)) ... mitre offset (every
+    edge out by `off`; flat half-widths and vertical-flat ends move by off * tan 22.5)."""
+    if top is None:
+        top = KEY_TOP_FLAT * w / KEY_W if abs(KEY_TOP_FLAT - KEY_FLAT) > 1e-12 else flat
+    a, b, f, t = w / 2, h / 2, flat / 2, top / 2
+    zf = b - (a - f)                              # bottom vertical-flat end (2.0 for the ruled key)
+    zt = b - (a - t)                              # top vertical-flat end (7.6 for the C31b key; 2.0 symmetric)
+    p = np.array([(-a, -zf), (-f, -b), (f, -b), (a, -zf), (a, zt), (t, b), (-t, b), (-a, zt)])
     if off:
         # mitre offset of a convex octagon with 45/90 deg corners: every edge moves out by `off`
         k = off * math.tan(math.radians(22.5))
-        a2, b2, f2, zf2 = a + off, b + off, f + k, zf + k
-        p = np.array([(-a2, -zf2), (-f2, -b2), (f2, -b2), (a2, -zf2), (a2, zf2), (f2, b2), (-f2, b2), (-a2, zf2)])
+        a2, b2, f2, zf2, t2, zt2 = a + off, b + off, f + k, zf + k, t + k, zt + k
+        p = np.array([(-a2, -zf2), (-f2, -b2), (f2, -b2), (a2, -zf2), (a2, zt2), (t2, b2), (-t2, b2), (-a2, zt2)])
     return ccw(p)
 
 
-def hex_section_props(w=KEY_W, h=KEY_H):
+def hex_vflat(w=KEY_W, h=KEY_H, flat=KEY_FLAT, top=None):
+    """(bottom, top) vertical-flat ends about the key centre: (-2.0, +7.6) for the C31b key, (-2.0, +2.0) symmetric."""
+    p = np.asarray(hex_profile(w, h, flat, top=top))
+    za = sorted(p[np.isclose(np.abs(p[:, 0]), w / 2)][:, 1])
+    return float(za[0]), float(za[-1])
+
+
+def hex_section_props(w=KEY_W, h=KEY_H, top=None):
+    """area and section moduli Sx (bending about the horizontal centroid axis), Sy (vertical) of the key octagon, about the CENTROID
+    with the true extreme fibre (D-C31b-KEY1W: the profile is asymmetric; equal to the old h/2, w/2 form for the symmetric key)."""
     from shapely.geometry import Polygon
-    p = Polygon(hex_profile(w, h))
+    p = Polygon(hex_profile(w, h, top=top))
+    cx, cz = p.centroid.x, p.centroid.y
     c = np.asarray(p.exterior.coords)
-    y, z = c[:, 0], c[:, 1]
-    # second moments about centroid then section moduli (mm^3)
+    y, z = c[:, 0] - cx, c[:, 1] - cz
     a = y[:-1] * z[1:] - y[1:] * z[:-1]
     iyy = np.sum((z[:-1] ** 2 + z[:-1] * z[1:] + z[1:] ** 2) * a) / 12
     izz = np.sum((y[:-1] ** 2 + y[:-1] * y[1:] + y[1:] ** 2) * a) / 12
-    return dict(area=p.area, Sx=abs(iyy) / (h / 2), Sy=abs(izz) / (w / 2))
+    return dict(area=p.area, Sx=abs(iyy) / np.abs(z).max(), Sy=abs(izz) / np.abs(y).max(), centroid_z=cz)
 
 
-def key_male(x0=X_CUT, zc=KEY_Z, w=KEY_W, h=KEY_H, length=KEY_LEN, neck=None):
+def key_male(x0=X_CUT, zc=KEY_Z, w=KEY_W, h=KEY_H, length=KEY_LEN, neck=None, yc=None):
     """Integral male: from x0 - 0.05 (overlap into the fore butt) aft to x0 + length, + 0.8 x 45 deg lead."""
     prof = hex_profile(w, h)
     body = prism_x(prof, x0 - 0.05, x0 + length)
@@ -137,17 +173,18 @@ def key_male(x0=X_CUT, zc=KEY_Z, w=KEY_W, h=KEY_H, length=KEY_LEN, neck=None):
     if neck is not None:                          # G12 control: a 1.0 mm long neck at x0 + neck (Sx ~190)
         xs, ws = neck
         m = m - (prism_x(hex_profile(w + 2, h + 2), x0 + xs, x0 + xs + 1.0) - prism_x(hex_profile(ws[0], ws[1]), x0 + xs - .01, x0 + xs + 1.01))
-    return m.translate((0, 0, zc))
+    return m.translate((0, KEY_Y if yc is None else yc, zc))
 
 
-def receiver_void(x0=X_CUT, zc=KEY_Z, gap=REC_GAP, depth=REC_DEPTH, vent_to_z=None):
+def receiver_void(x0=X_CUT, zc=KEY_Z, gap=REC_GAP, depth=REC_DEPTH, vent_to_z=None, yc=None):
+    yc = KEY_Y if yc is None else yc
     prof = hex_profile(off=gap)
     b = KEY_H / 2 + gap
-    v = [prism_x(prof, x0 - 0.05, x0 + depth).translate((0, 0, zc)),
-         box(x0 - 0.05, x0 + depth, -0.55, 0.55, zc - b - REC_RELIEF, zc - b + 0.2),     # relief under the bottom flat
-         box(x0 - 0.05, x0 + depth, -0.55, 0.55, zc + b - 0.2, zc + b + REC_RELIEF)]     # relief over the top flat
+    v = [prism_x(prof, x0 - 0.05, x0 + depth).translate((0, yc, zc)),
+         box(x0 - 0.05, x0 + depth, yc - 0.55, yc + 0.55, zc - b - REC_RELIEF, zc - b + 0.2),     # relief under the bottom flat
+         box(x0 - 0.05, x0 + depth, yc - REC_TOP_RELIEF_HW, yc + REC_TOP_RELIEF_HW, zc + b - 0.2, zc + b + REC_RELIEF)]   # over the top flat
     if vent_to_z is not None:                     # O1.2 vent from the pocket floor down through the belly
-        v.append(cyl_z(VENT_D / 2, x0 + depth - 0.9, 0.0, vent_to_z - 1.0, zc - b + 0.1, q=32))
+        v.append(cyl_z(VENT_D / 2, x0 + depth - 0.9, yc, vent_to_z - 1.0, zc - b + 0.1, q=32))
     return union(v)
 
 
@@ -163,38 +200,51 @@ def v_bottom(prof, web=SLEEVE_WEB):
     return ccw(np.asarray(u.exterior.coords)[:-1])
 
 
-def sleeve_mod(x0=X_CUT, zc=KEY_Z, keel_z=None, length=SLEEVE_LEN, start=None):
+def sleeve_mod(x0=X_CUT, zc=KEY_Z, keel_z=None, length=SLEEVE_LEN, start=None, yc=None):
     """100 % infill modifier: receiver profile + 1.5 (mitre; 45 deg V bottom) + 1.2 web from the bottom vertex to the keel."""
+    yc = KEY_Y if yc is None else yc
     s0 = x0 if start is None else start
     prof = hex_profile(off=REC_GAP + SLEEVE_OFF)
     if keel_z is not None:
         prof = v_bottom(prof)                     # Z3 "45 deg V bottom" onto the 1.2 web
-    parts = [prism_x(prof, s0, x0 + length).translate((0, 0, zc))]
+    parts = [prism_x(prof, s0, x0 + length).translate((0, yc, zc))]
     if keel_z is not None:
         bz = zc - KEY_H / 2 - REC_GAP - SLEEVE_OFF
-        parts.append(box(s0, x0 + length, -SLEEVE_WEB / 2, SLEEVE_WEB / 2, keel_z, bz + 0.5))
+        parts.append(box(s0, x0 + length, yc - SLEEVE_WEB / 2, yc + SLEEVE_WEB / 2, keel_z, bz + 0.5))
+        if SLEEVE_PAD_HW > 0:                     # D-C31b-G5UB (a) floor pad (flank reaches +-PAD at bz + PAD - flat half-width)
+            fhw = _flat_hw(hex_profile(off=REC_GAP + SLEEVE_OFF))      # 1.063: bottom-flat half-width of the offset profile
+            parts.append(box(s0, x0 + (SLEEVE_PAD_X1 or length), yc - SLEEVE_PAD_HW, yc + SLEEVE_PAD_HW, max(keel_z, bz - SLEEVE_PAD_DZ),
+                             bz + max(0.0, SLEEVE_PAD_HW - fhw)))
     return union(parts)
 
 
-def male_mod(x0=X_CUT, zc=KEY_Z, keel_z=None):
-    """100 % infill modifier: male + 2.0 root, root boss sleeve >= 1.8, 1.2 web to the inner keel skin."""
+def _flat_hw(prof):
+    p = np.asarray(prof, float)
+    zb = p[:, 1].min()
+    return float(p[p[:, 1] < zb + 1e-6][:, 0].max())
+
+
+def male_mod(x0=X_CUT, zc=KEY_Z, keel_z=None, yc=None):
+    """100 % infill modifier: male + 2.0 root, root boss sleeve >= 1.8, 1.2 web to the inner keel skin (vertical, under the key)."""
+    yc = KEY_Y if yc is None else yc
     prof = hex_profile(off=1.8)
     if keel_z is not None:
         prof = v_bottom(prof)
-    parts = [prism_x(hex_profile(off=0.3), x0 - KEY_ROOT, x0 + KEY_LEN + KEY_LEAD + 0.3).translate((0, 0, zc)),
-             prism_x(prof, x0 - KEY_ROOT, x0).translate((0, 0, zc))]
+    parts = [prism_x(hex_profile(off=0.3), x0 - KEY_ROOT, x0 + KEY_LEN + KEY_LEAD + 0.3).translate((0, yc, zc)),
+             prism_x(prof, x0 - KEY_ROOT, x0).translate((0, yc, zc))]
     if keel_z is not None:
         bz = zc - KEY_H / 2 - 1.8
-        parts.append(box(x0 - KEY_ROOT, x0, -SLEEVE_WEB / 2, SLEEVE_WEB / 2, keel_z, bz + 0.5))
+        parts.append(box(x0 - KEY_ROOT, x0, yc - SLEEVE_WEB / 2, yc + SLEEVE_WEB / 2, keel_z, bz + 0.5))
     return union(parts)
 
 
-def key_enforcer(x0=X_CUT, zc=KEY_Z, bed_z=0.0):
+def key_enforcer(x0=X_CUT, zc=KEY_Z, bed_z=0.0, yc=None):
     """Support enforcer ONLY under the male's bottom 0.8 flat (X2): x0+0.3 .. x0+18.8, y +-ENF_HW.
     C30 kit G5 trial 2: y +-0.30 (was +-0.40): Bambu expands the interface ~0.10 and its end connectors reached |y| 0.671
     (contact half-width 0.6456 > 0.60 on v3)."""
     b = KEY_H / 2
-    return box(x0 + 0.30, x0 + KEY_LEN + KEY_LEAD - 0.1, -ENF_HW, ENF_HW, bed_z, zc - b + 0.02)
+    yc = KEY_Y if yc is None else yc
+    return box(x0 + 0.30, x0 + KEY_LEN + KEY_LEAD - 0.1, yc - ENF_HW, yc + ENF_HW, bed_z, zc - b + 0.02)
 
 
 ENF_HW = 0.30
@@ -221,13 +271,13 @@ def house_profile(w=J2_W, h=J2_H, off=0.0):
 
 def j2_joiner(x0=X_CUT, zc=KEY_Z, neck=None):
     j = prism_x(house_profile(), x0 - J2_LEN / 2, x0 + J2_LEN / 2)
-    return j.translate((0, 0, zc))
+    return j.translate((0, KEY_Y, zc))
 
 
 def j2_pocket(x0=X_CUT, zc=KEY_Z, side=1, depth=J2_DEPTH):
     """side +1: aft pocket x0-0.05 .. x0+depth; side -1: fore pocket x0-depth .. x0+0.05."""
     a, b = (x0 - 0.05, x0 + depth) if side > 0 else (x0 - depth, x0 + 0.05)
-    return prism_x(house_profile(off=J2_GAP), a, b).translate((0, 0, zc))
+    return prism_x(house_profile(off=J2_GAP), a, b).translate((0, KEY_Y, zc))
 
 
 def j2_sleeve(x0=X_CUT, zc=KEY_Z, keel_z=None, side=1):
@@ -237,11 +287,11 @@ def j2_sleeve(x0=X_CUT, zc=KEY_Z, keel_z=None, side=1):
     prof = house_profile(off=J2_GAP + SLEEVE_OFF)
     if keel_z is not None:
         prof = v_bottom(prof)
-    parts = [prism_x(prof, a, b).translate((0, 0, zc))]
+    parts = [prism_x(prof, a, b).translate((0, KEY_Y, zc))]
     if keel_z is not None:
         bz = zc + float(np.asarray(prof)[:, 1].min())
         if bz + 0.5 > keel_z:                     # the 45 deg V of the wide house floor may already reach the keel skin
-            parts.append(box(a, b, -SLEEVE_WEB / 2, SLEEVE_WEB / 2, keel_z, bz + 0.5))
+            parts.append(box(a, b, KEY_Y - SLEEVE_WEB / 2, KEY_Y + SLEEVE_WEB / 2, keel_z, bz + 0.5))
     return union(parts)
 
 # ---------------------------------------------------------------- gear table (C29 x S)
