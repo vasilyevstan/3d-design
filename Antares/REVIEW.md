@@ -4814,3 +4814,52 @@ size. Neither was installed.
 
 **NOT JUDGED:** Exact moulding depth, radius or wheel-end termination,
 printing, opening parts or owner acceptance.
+
+## Step 115: lower door joints, RQ133 study
+
+[RQ128 and RQ133, side and low front views](views/r20/lower-door-joints.jpg)
+
+The owner's photographs show the front door seam leaning back by
+about 15 degrees below the rubbing strip. It crosses the sill. The
+centre seam ends at the hem, and the rear seam runs into the wheel
+arch. There is no clear evidence for a separate slit below that arch.
+
+**Shape:** Both front seams now turn aft into a recessed channel in
+the body itself. At side-view row 619 the visible seam centre moved
+from column 468.25 to 473.88, against about 475 in the photograph.
+At row 644 it crosses the hem near 481 instead of stopping short.
+It fades on the existing lower return. The channel measures 0.162 to
+0.190 mm below a 0.48 mm chord at heights 7.50 to 9.25 mm. The old
+skin, even if painted dark, has less than 0.004 mm of relief there.
+The channel and horizontal recess share one floor at the crossing.
+
+The rear hem now runs level into the existing arch seam. The visible
+lower edge dropped 3.25 pixels between columns 1000 and 1034 in RQ128;
+it drops 0.25 in RQ133. The largest sampled gap under the arch foot
+fell from 0.109 to 0.025 mm. The centre junction is unchanged. The
+lower outlines in views 3, 2 and 11 match at all 37,952 samples.
+
+**Comparison:** At 600 pixels the blind reviewer preferred RQ133 in
+the side view in all three lights, and in the front three-quarter and
+owner's low view in green and alternate light. The other comparisons
+tied, including all three identical-image controls. No view lost.
+
+**Source:** `Exterior-study.blend`, 72 meshes and 11 cameras. Only
+the body and the ends of the arch seams changed. The body gained 690
+vertices and 1,380 triangles. No new open edges or local crossings.
+The same 156 four-face edges remain. The assembly still has 7,277
+intersections across seven of 2,563 pairs. Wheel-liner contact
+triangles match by geometry. All 11 views match after lossless
+packing and reopening. SHA-256:
+`0688be122604db210bbd75bdb49e84d11b97a536f1d8b076154f20b472ff7e63`.
+
+**STILL-WRONG:** The sill fold looks too uniform in the side view.
+The front seam is less clear in the oblique views. The rear bumper
+corner remains soft. The windscreen corners still look round, but the
+front roof edge already sits about 12 pixels low in view 2 while the
+rear view is high. Raising the roof or moving only the seal would
+worsen another view. Smoothing the approach to the spoiler ends did
+not make a visible whole-car difference. Neither change was installed.
+
+**NOT JUDGED:** Factory seam depth, exact spoiler end radius,
+printing, opening motion or owner acceptance.
