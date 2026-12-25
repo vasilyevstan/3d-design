@@ -4224,3 +4224,40 @@ windscreen transition, mirrors and spoiler ends still need attention.
 
 **NOT JUDGED:** True grille depth on the real car, lamp optics, moving
 parts, printability or owner acceptance.
+
+## Step 100: swept mirror housings, RQ42 study
+
+[RQ40 and RQ42 at the same cameras](views/r20/mirror-shells.jpg).
+Three RQ41 bonnet drawings smoothed the crease but did not improve
+the whole car. RQ42 keeps the RQ40 bonnet and changes only the two
+mirror housings, recessed panes and supports.
+
+**Shape.** The reviewer could see the dent disappear in the neutral
+front and low three-quarter views at 600 pixels wide. Across the
+outer cheek, 1 mm chords that previously showed up to 0.015 mm of
+inward bow now all bow outward in the sampled region. The pane sits
+0.119 mm behind the rim. The supports follow the door trim with
+0.002–0.009 mm clearance at the sampled stations. They look seated;
+this is not a mechanical attachment.
+
+**The owner's photographs.** The larger of the two directed
+90th-percentile outline errors fell from 0.481 to 0.203 mm in front
+and from 0.325 to 0.050 mm at the side. These are projected distances,
+not physical tolerances. The front outline grew by 0.49 mm in width
+and 0.31 mm in height, rather than 0.40–0.45 mm on each axis. Overall
+width across both mirrors grew from 59.60 to 59.64 mm.
+
+**Source:** `Exterior-study.blend`, 75 meshes, 11 cameras. All views
+matched on reopening. Changes stayed within one pixel of the old or
+new mirrors. Materials, topology and the 16 inherited intersecting
+pairs (14,200 crossings) are unchanged. SHA-256:
+`85bda23d2085a1f8691fbd487e1c212cc535b3b895537db5ac66d23d7aa2742f`.
+
+**STILL-WRONG:** The rear outline error is 0.75 mm, within the
+0.87 mm camera uncertainty. The side outline changed locally by
+0.36 mm along the lower return even though the side box grew only
+0.26 mm in height. The windscreen transition and spoiler ends remain
+open.
+
+**NOT JUDGED:** Absolute rear mirror fit, attachment, motion,
+printability or owner acceptance.
