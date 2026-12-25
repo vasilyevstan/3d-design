@@ -4370,3 +4370,40 @@ foot and spoiler are unchanged.
 
 **NOT JUDGED:** Views from underneath, watertightness, printing,
 moving parts or owner acceptance.
+
+## Step 104: folded wheel arches, RQ49 study
+
+[RQ48 and RQ49 at the same cameras](views/r20/wing-edges.jpg).
+The flat strips over the tyres now have a rounded inside edge, a
+shallow face and a tapered return. At the crown the fold is 0.70 mm
+wide and rises about 0.24 mm. The reviewer saw a more natural edge
+in both three-quarter views at 600 pixels wide, a smaller change at
+the owner's angle and little difference in profile. The tyres,
+body panels, linings, mouldings and stance did not move.
+
+**Fit.** The first roll crossed the rear liner. Two alternatives
+cleared it but left gaps under the front moulding and above the rear
+panel. The selected fold has a flat seat under the moulding and stays
+narrow longer beside the rear bumper. Across 1,721 sections per axle
+the minimum lateral gap per section was 0.012–0.038 mm front and
+0.015–0.033 mm rear. Under the front moulding the minima ranged from
+0.016 to 0.036 mm. These are local measurements, not full-width
+contact or a welded joint.
+
+**Source:** `Exterior-study.blend`, 75 meshes, 11 cameras. All views
+matched on reopening. None of the 74,554 changed pixel centres
+exposed background or cabin lining. Including the previously untested
+arch-to-liner pairs brings the matched RQ48 baseline to 12,080
+crossings over 2,746 pairs. RQ49 removes all five intersecting arch
+pairs. The other 8,680 crossings in ten pairs are unchanged.
+SHA-256:
+`b552fe3ee4917ef6fe0c69789305404fcd77f90463947e548008986e77420f90`.
+
+**STILL-WRONG:** The front shoulder differs from the photographic
+trace by 0.753 mm in the front three-quarter view. In profile the
+rear shoulders differ by 0.675 and 0.649 mm. These are projected
+offsets, not measured panel displacement. The lower step and outer
+seam still show in close-up. The windscreen and spoiler are unchanged.
+
+**NOT JUDGED:** Arbitrary viewing angles, shell watertightness,
+printing, moving parts or owner acceptance.
