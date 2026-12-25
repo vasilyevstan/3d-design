@@ -1,0 +1,64 @@
+00:00.260  blend            | Read blend: "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/AirbusA380.blend"
+READ blend /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/AirbusA380.blend: Stand pitch 9.858999 roll -0.0000 deg (Kabsch fore 1.8e-06 aft 2.6e-06); 8 tread objects, 24 external airframe objects
+READ G-TAILSTRIKE posed delta +3.002 mm: lowest tread z 47.1662, aft airframe z 50.1679 at body (243.471, -0.000, 12.410) [fore-white], cut body X 196.134; all-airframe minimum +3.002, all-airframe aft +3.002 (cross-checks)
+READ G-BOGIE-DIR blend WR world +7.839 deg (front-low +), body hang +17.698 deg (world+pitch +17.698), pivot x 170.330 z 3.519, alloy Kabsch 8.1e-06, tyre set nn max 3.7e-05
+READ G-BOGIE-DIR blend WL world +7.850 deg (front-low +), body hang +17.709 deg (world+pitch +17.709), pivot x 170.329 z 3.519, alloy Kabsch 9.6e-06, tyre set nn max 3.6e-05
+READ G-BOGIE-DIR blend BR world +2.110 deg (front-low +), body hang +11.969 deg (world+pitch +11.969), pivot x 186.848 z 3.538, alloy Kabsch 7.8e-06, tyre set nn max 4.7e-05
+READ G-BOGIE-DIR blend BL world +2.140 deg (front-low +), body hang +11.999 deg (world+pitch +11.999), pivot x 186.869 z 3.540, alloy Kabsch 8.3e-06, tyre set nn max 5.3e-05
+READ G-TAILSTRIKE repose (A2.3 final-blend reader): actual Stand scene, 24 exterior airframe objects (10 reach aft of body X 195.0: fore-white, fore-charcoal, aft-white, aft-charcoal, aft-alloy, aft-red, Stabilizer-L-3, Stabilizer-R-3, Wing-L, Wing-R), posed bogies as placed turned about the screw pivots; 116 pitches 9.700..10.250 x dh -0.5/+0.0/+0.5 = 348 states; per-state rear outer-tread cut X 196.12330..196.14477
+READ G-TAILSTRIKE repose min +2.43220 at pitch 10.250 (grid) dh -0.5: fore-white at body (245.10773, -0.00001, 12.70023), cut X 196.14477, tread z -33.54999, aft z -31.11780
+READ G-TAILSTRIKE repose at the posed pitch 9.8590 dh 0: +3.00174 vs posed +3.00174 (diff +3.77e-11)
+REPOSE dh -0.5: 116 states, min +2.43220 at pitch 10.250 [fore-white] cut X 196.14477; grid 9.700 +3.09389, grid 10.250 +2.43220, S-AXIS shipping-wc 161.797 seat 10.00 9.859 +2.90433, S-AXIS shipping-wc 161.797 seat 10.06 9.919 +2.83244, S-AXIS stress 166.775 seat 10.00 9.907 +2.84684, S-AXIS stress 166.775 seat 10.06 9.967 +2.77480, posed 9.859 +2.90433
+REPOSE dh +0.0: 116 states, min +2.52937 at pitch 10.250 [fore-white] cut X 196.13439; grid 9.700 +3.19121, grid 10.250 +2.52937, S-AXIS shipping-wc 161.797 seat 10.00 9.859 +3.00174, S-AXIS shipping-wc 161.797 seat 10.06 9.919 +2.92989, S-AXIS stress 166.775 seat 10.00 9.907 +2.94428, S-AXIS stress 166.775 seat 10.06 9.967 +2.87228, posed 9.859 +3.00174
+REPOSE dh +0.5: 116 states, min +2.62672 at pitch 10.250 [fore-white] cut X 196.12330; grid 9.700 +3.28822, grid 10.250 +2.62672, S-AXIS shipping-wc 161.797 seat 10.00 9.859 +3.09885, S-AXIS shipping-wc 161.797 seat 10.06 9.919 +3.02703, S-AXIS stress 166.775 seat 10.00 9.907 +3.04142, S-AXIS stress 166.775 seat 10.06 9.967 +2.96946, posed 9.859 +3.09885
+READ G-TAILSTRIKE repose control at pitch 11.25: dh -0.5 +0.72609 [aft-white] cut X 196.14477, dh +0.0 +0.82280 [aft-white] cut X 196.13439, dh +0.5 +0.91923 [aft-white] cut X 196.12330
+CHECK synthetic path at the posed pitch 9.8590: +3.0017 vs posed +3.0017 (diff -0.0000)
+SWEEP blend hangs            pitch 9.700 (band low end) dh -0.5: delta +3.094 [fore-white] cut X 196.145
+SWEEP blend hangs            pitch 9.700 (band low end) dh +0.0: delta +3.191 [fore-white] cut X 196.134
+SWEEP blend hangs            pitch 9.700 (band low end) dh +0.5: delta +3.288 [fore-white] cut X 196.123
+SWEEP handoff npz hang_m05   pitch 9.700 (band low end) dh -0.5: delta +3.098 [fore-white] cut X 196.146
+SWEEP handoff npz hang       pitch 9.700 (band low end) dh +0.0: delta +3.191 [fore-white] cut X 196.134
+SWEEP handoff npz hang_p05   pitch 9.700 (band low end) dh +0.5: delta +3.284 [fore-white] cut X 196.122
+SWEEP blend hangs            pitch 9.859 (S-AXIS shipping-wc 161.797 seat 10.00) dh -0.5: delta +2.904 [fore-white] cut X 196.145
+SWEEP blend hangs            pitch 9.859 (S-AXIS shipping-wc 161.797 seat 10.00) dh +0.0: delta +3.002 [fore-white] cut X 196.134
+SWEEP blend hangs            pitch 9.859 (S-AXIS shipping-wc 161.797 seat 10.00) dh +0.5: delta +3.099 [fore-white] cut X 196.123
+SWEEP handoff npz hang_m05   pitch 9.859 (S-AXIS shipping-wc 161.797 seat 10.00) dh -0.5: delta +2.909 [fore-white] cut X 196.146
+SWEEP handoff npz hang       pitch 9.859 (S-AXIS shipping-wc 161.797 seat 10.00) dh +0.0: delta +3.002 [fore-white] cut X 196.134
+SWEEP handoff npz hang_p05   pitch 9.859 (S-AXIS shipping-wc 161.797 seat 10.00) dh +0.5: delta +3.094 [fore-white] cut X 196.122
+SWEEP blend hangs            pitch 9.919 (S-AXIS shipping-wc 161.797 seat 10.06) dh -0.5: delta +2.832 [fore-white] cut X 196.145
+SWEEP blend hangs            pitch 9.919 (S-AXIS shipping-wc 161.797 seat 10.06) dh +0.0: delta +2.930 [fore-white] cut X 196.134
+SWEEP blend hangs            pitch 9.919 (S-AXIS shipping-wc 161.797 seat 10.06) dh +0.5: delta +3.027 [fore-white] cut X 196.123
+SWEEP handoff npz hang_m05   pitch 9.919 (S-AXIS shipping-wc 161.797 seat 10.06) dh -0.5: delta +2.837 [fore-white] cut X 196.146
+SWEEP handoff npz hang       pitch 9.919 (S-AXIS shipping-wc 161.797 seat 10.06) dh +0.0: delta +2.930 [fore-white] cut X 196.134
+SWEEP handoff npz hang_p05   pitch 9.919 (S-AXIS shipping-wc 161.797 seat 10.06) dh +0.5: delta +3.023 [fore-white] cut X 196.122
+SWEEP blend hangs            pitch 9.907 (S-AXIS stress 166.775 seat 10.00) dh -0.5: delta +2.847 [fore-white] cut X 196.145
+SWEEP blend hangs            pitch 9.907 (S-AXIS stress 166.775 seat 10.00) dh +0.0: delta +2.944 [fore-white] cut X 196.134
+SWEEP blend hangs            pitch 9.907 (S-AXIS stress 166.775 seat 10.00) dh +0.5: delta +3.041 [fore-white] cut X 196.123
+SWEEP handoff npz hang_m05   pitch 9.907 (S-AXIS stress 166.775 seat 10.00) dh -0.5: delta +2.851 [fore-white] cut X 196.146
+SWEEP handoff npz hang       pitch 9.907 (S-AXIS stress 166.775 seat 10.00) dh +0.0: delta +2.944 [fore-white] cut X 196.134
+SWEEP handoff npz hang_p05   pitch 9.907 (S-AXIS stress 166.775 seat 10.00) dh +0.5: delta +3.037 [fore-white] cut X 196.122
+SWEEP blend hangs            pitch 9.967 (S-AXIS stress 166.775 seat 10.06) dh -0.5: delta +2.775 [fore-white] cut X 196.145
+SWEEP blend hangs            pitch 9.967 (S-AXIS stress 166.775 seat 10.06) dh +0.0: delta +2.872 [fore-white] cut X 196.134
+SWEEP blend hangs            pitch 9.967 (S-AXIS stress 166.775 seat 10.06) dh +0.5: delta +2.969 [fore-white] cut X 196.123
+SWEEP handoff npz hang_m05   pitch 9.967 (S-AXIS stress 166.775 seat 10.06) dh -0.5: delta +2.779 [fore-white] cut X 196.146
+SWEEP handoff npz hang       pitch 9.967 (S-AXIS stress 166.775 seat 10.06) dh +0.0: delta +2.872 [fore-white] cut X 196.134
+SWEEP handoff npz hang_p05   pitch 9.967 (S-AXIS stress 166.775 seat 10.06) dh +0.5: delta +2.965 [fore-white] cut X 196.122
+SWEEP blend hangs            pitch 10.250 (band high end) dh -0.5: delta +2.432 [fore-white] cut X 196.145
+SWEEP blend hangs            pitch 10.250 (band high end) dh +0.0: delta +2.529 [fore-white] cut X 196.134
+SWEEP blend hangs            pitch 10.250 (band high end) dh +0.5: delta +2.627 [fore-white] cut X 196.123
+SWEEP handoff npz hang_m05   pitch 10.250 (band high end) dh -0.5: delta +2.437 [fore-white] cut X 196.146
+SWEEP handoff npz hang       pitch 10.250 (band high end) dh +0.0: delta +2.529 [fore-white] cut X 196.134
+SWEEP handoff npz hang_p05   pitch 10.250 (band high end) dh +0.5: delta +2.622 [fore-white] cut X 196.122
+SWEEP blend hangs            pitch 9.859 (posed) dh -0.5: delta +2.904 [fore-white] cut X 196.145
+SWEEP blend hangs            pitch 9.859 (posed) dh +0.0: delta +3.002 [fore-white] cut X 196.134
+SWEEP blend hangs            pitch 9.859 (posed) dh +0.5: delta +3.099 [fore-white] cut X 196.123
+SWEEP handoff npz hang_m05   pitch 9.859 (posed) dh -0.5: delta +2.909 [fore-white] cut X 196.146
+SWEEP handoff npz hang       pitch 9.859 (posed) dh +0.0: delta +3.002 [fore-white] cut X 196.134
+SWEEP handoff npz hang_p05   pitch 9.859 (posed) dh +0.5: delta +3.094 [fore-white] cut X 196.122
+READ G-TAILSTRIKE control: the measured hangs at pitch 11.25: delta +0.823 [aft-white] cut X 196.134
+READ G-BOGIE-DIR level control (hang = pitch 9.859): world WR +0.000, WL +0.000, BR +0.000, BL -0.000
+READ +10.000 mm Z on 62 Stand objects: delta +3.0017 (change +0.000000), pitch change +1.78e-15, bogie world change max 6.22e-15 deg; repose 348 states max change 7.11e-14, min +2.43220 (change +5.33e-14)
+WROTE /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/scripts/n12/gear/publish/blend-read-n12.json
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:31:22)
+
+Blender quit

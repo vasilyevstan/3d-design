@@ -1,0 +1,182 @@
+{
+ "variant": "revert-InL",
+ "split": {
+  "InL": {
+   "parts": 3,
+   "starter_verts": 96,
+   "world_min": [
+    111.0955,
+    -74.7836,
+    14.1463
+   ],
+   "world_max": [
+    113.6955,
+    -73.329,
+    15.6009
+   ]
+  },
+  "InR": {
+   "parts": 3,
+   "starter_verts": 96,
+   "world_min": [
+    111.0955,
+    73.2164,
+    14.1463
+   ],
+   "world_max": [
+    113.6955,
+    74.671,
+    15.6009
+   ]
+  },
+  "OutL": {
+   "parts": 3,
+   "starter_verts": 96,
+   "world_min": [
+    149.6454,
+    -129.2836,
+    18.3963
+   ],
+   "world_max": [
+    152.2455,
+    -127.829,
+    19.8509
+   ]
+  },
+  "OutR": {
+   "parts": 3,
+   "starter_verts": 96,
+   "world_min": [
+    149.6454,
+    127.7164,
+    18.3963
+   ],
+   "world_max": [
+    152.2455,
+    129.171,
+    19.8509
+   ]
+  }
+ },
+ "renders": {
+  "engine-ams": {
+   "file": "pix/engine-ams-revert-InL.png",
+   "exact_id_fraction": 1.0,
+   "counts": {
+    "W": 309598,
+    "C": 60719,
+    "A": 196246,
+    "SW": 576,
+    "SC": 0,
+    "O": 28421,
+    "BG": 1004440
+   },
+   "per_starter": {
+    "InL": {
+     "box": [
+      996,
+      1033,
+      470,
+      497
+     ],
+     "in_frame": true,
+     "starter_white": 576,
+     "starter_charcoal": 0
+    },
+    "InR": {
+     "box": [
+      0,
+      -379,
+      460,
+      480
+     ],
+     "in_frame": false,
+     "starter_white": 183,
+     "starter_charcoal": 0
+    },
+    "OutL": {
+     "box": [
+      1854,
+      1600,
+      523,
+      549
+     ],
+     "in_frame": false,
+     "starter_white": 0,
+     "starter_charcoal": 0
+    },
+    "OutR": {
+     "box": [
+      0,
+      -385,
+      488,
+      505
+     ],
+     "in_frame": false,
+     "starter_white": 141,
+     "starter_charcoal": 0
+    }
+   }
+  },
+  "engine-ams-stbd-mirror": {
+   "file": "pix/engine-ams-stbd-mirror-revert-InL.png",
+   "exact_id_fraction": 1.0,
+   "counts": {
+    "W": 309670,
+    "C": 60715,
+    "A": 196209,
+    "SW": 0,
+    "SC": 579,
+    "O": 28387,
+    "BG": 1004440
+   },
+   "per_starter": {
+    "InL": {
+     "box": [
+      1980,
+      1600,
+      460,
+      480
+     ],
+     "in_frame": false,
+     "starter_white": 0,
+     "starter_charcoal": 0
+    },
+    "InR": {
+     "box": [
+      569,
+      606,
+      470,
+      497
+     ],
+     "in_frame": true,
+     "starter_white": 0,
+     "starter_charcoal": 579
+    },
+    "OutL": {
+     "box": [
+      1987,
+      1600,
+      488,
+      505
+     ],
+     "in_frame": false,
+     "starter_white": 0,
+     "starter_charcoal": 0
+    },
+    "OutR": {
+     "box": [
+      0,
+      -252,
+      523,
+      549
+     ],
+     "in_frame": false,
+     "starter_white": 0,
+     "starter_charcoal": 0
+    }
+   }
+  }
+ },
+ "starter_white_total": 576
+}

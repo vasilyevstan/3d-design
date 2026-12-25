@@ -1,0 +1,72 @@
+{
+ "blend": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/AirbusA380.blend",
+ "airframe_objects": [
+  "GP7270-InL-1",
+  "GP7270-InL-2",
+  "GP7270-InL-3",
+  "GP7270-InR-1",
+  "GP7270-InR-2",
+  "GP7270-InR-3",
+  "GP7270-OutL-1",
+  "GP7270-OutL-2",
+  "GP7270-OutL-3",
+  "GP7270-OutR-1",
+  "GP7270-OutR-2",
+  "GP7270-OutR-3",
+  "Stabilizer-L-3",
+  "Stabilizer-R-3",
+  "Wing-L",
+  "Wing-R",
+  "aft-alloy",
+  "aft-charcoal",
+  "aft-red",
+  "aft-white",
+  "fore-alloy",
+  "fore-charcoal",
+  "fore-white"
+ ],
+ "length": 363.649964672122,
+ "x_min": -1.2932157460454619e-06,
+ "span": 398.75,
+ "VT": 120.85908508300781,
+ "BF1": 8.27520751953125,
+ "BF1_x": 179.4971923828125,
+ "N1": 5.009439945220947,
+ "N2": 9.259432792663574,
+ "N1_LR": [
+  5.009439945220947,
+  5.0094523429870605
+ ],
+ "N2_LR": [
+  9.25944709777832,
+  9.259432792663574
+ ],
+ "tyre_min_z": -2.9403190637822263e-07,
+ "chrome": {
+  "WL": {
+   "gland_z": 7.673999786376953,
+   "tyre_top_z": 7.0,
+   "chrome_above_tyre": 0.6739997863769531
+  },
+  "WR": {
+   "gland_z": 7.673999786376953,
+   "tyre_top_z": 7.0,
+   "chrome_above_tyre": 0.6739997863769531
+  },
+  "BL": {
+   "gland_z": 7.927000045776367,
+   "tyre_top_z": 7.0,
+   "chrome_above_tyre": 0.9270000457763672
+  },
+  "BR": {
+   "gland_z": 7.927000045776367,
+   "tyre_top_z": 7.0,
+   "chrome_above_tyre": 0.9270000457763672
+  },
+  "N": {
+   "gland_z": 6.422671794891357,
+   "tyre_top_z": 6.350000381469727,
+   "chrome_above_tyre": 0.07267141342163086
+  }
+ }
+}

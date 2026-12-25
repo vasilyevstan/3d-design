@@ -1,0 +1,13 @@
+00:00.255  blend            | Read blend: "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/AirbusA380.blend"
+STARTER n12 InL: host GP7270-InL-2 (n 2, colour charcoal, materials ['AMS2 charcoal #383C42']), 96 verts, extents [2.6001, 1.45462, 1.45461], world box [111.09545, -74.84783, 14.07305]..[113.69555, -73.39322, 15.52767], host source /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/gear/kitrows/kit-n12/GP7270-InL-2.stl d1c661c4ea96
+STARTER n12 InR: host GP7270-InR-2 (n 2, colour charcoal, materials ['AMS2 charcoal #383C42']), 96 verts, extents [2.6001, 1.45461, 1.45459], world box [111.09545, 73.15854, 13.97586]..[113.69555, 74.61313, 15.43047], host source /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/gear/kitrows/kit-n12/GP7270-InR-2.stl a5317e917092
+STARTER n12 OutL: host GP7270-OutL-2 (n 2, colour charcoal, materials ['AMS2 charcoal #383C42']), 96 verts, extents [2.6001, 1.45461, 1.45457], world box [149.64545, -129.28357, 18.3963]..[152.24554, -127.829, 19.8509], host source /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/gear/kitrows/kit-n12/GP7270-OutL-2.stl 02d7adf1d8ff
+STARTER n12 OutR: host GP7270-OutR-2 (n 2, colour charcoal, materials ['AMS2 charcoal #383C42']), 96 verts, extents [2.6001, 1.45461, 1.45461], world box [149.64545, 127.78101, 18.15514]..[152.24554, 129.23563, 19.60975], host source /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/gear/kitrows/kit-n12/GP7270-OutR-2.stl 75a3215ac10a
+00:00.808  render           | Saved: '/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/gear/finalwork/kit-n12/starter/n12/engine-ams-n12-id.png'
+RENDER n12 engine-ams: starter-white px 0, starter-charcoal px 832, starter-other px 0, exact-ID 1.00000; per starter (white, charcoal, other, in frame) {'InL': (0, 513, 0, True), 'InR': (0, 0, 0, False), 'OutL': (0, 319, 0, True), 'OutR': (0, 0, 0, False)}
+00:01.214  render           | Saved: '/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/gear/finalwork/kit-n12/starter/n12/engine-ams-stbd-mirror-n12-id.png'
+RENDER n12 engine-ams-stbd-mirror: starter-white px 0, starter-charcoal px 828, starter-other px 0, exact-ID 1.00000; per starter (white, charcoal, other, in frame) {'InL': (0, 0, 0, False), 'InR': (0, 511, 0, True), 'OutL': (0, 0, 0, False), 'OutR': (0, 317, 0, True)}
+WROTE /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/scripts/n12/gear/publish/g-starter-n12.json (camera rotation vs render-cams.json max diff 2.06e-05 deg; InL nacelle crop at engine-ams [549, 926, 366, 705])
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:31:22)
+
+Blender quit

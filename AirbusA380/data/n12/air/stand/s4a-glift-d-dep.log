@@ -1,0 +1,55 @@
+INFO b10 re-slice: 581 world layers -> deposited solid above world z 36.08 (vol 1479.5) -> socket frame, 279 rows 0.12 up to 34.685; CTL coupon 131 layers -> 116 rows (lean 0.000 undone)
+GATE S-STAND-INPUT: gear dir /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/air/s4/gear-dep: 19 registered bodies; required 8 bogie halves (table+hang) + 11 fixed; missing none -> PASS
+CONTROL S-STAND-INPUT-empty: empty gear dir (0 bodies): missing 19 -> FAIL (as required) NEGATIVE CONTROL OK
+INFO deposits: s4a plate 1 sha c98026832589, 581 layers, base top 2.960, stand 21.01 g dep at [-0.16, -0.0, 7.75]; slicer 21.35 g, 1h 22m 10s
+INFO sections: 358 perpendicular deposited sections (228 neck every 0.25 along the build centreline, 130 along the socket axis every 0.12 to 11.59); min neck section 8.92 x 7.00
+INFO flex shipping-wc 161.797: CG world [-7.63, -0.0, 81.97], pitch change +0.1405 deg (nose-down +), worst sigma 0.863 MPa at neck x 11.92 z 28.07
+INFO flex stress 166.775: CG world [-2.72, -0.0, 81.11], pitch change +0.0927 deg (nose-down +), worst sigma 0.655 MPa at neck x 13.73 z 25.68
+GATE S-FLEX: int M/(E I) ds, E 2400 MPa, deposited perpendicular sections (sparse infill as deposited), both CGs: shipping-wc 161.797 +0.1405, stress 166.775 +0.0927; max |0.1405| deg; cap 0.25 -> PASS
+CONTROL S-FLEX-sectionx0.5: every neck section scaled x0.5 (I x 0.0625): shipping-wc 161.797 +2.2484 deg, stress 166.775 +1.4830 deg -> FAIL (as required) NEGATIVE CONTROL OK
+GATE S-AXIS: N12 R1: world pitch = deposited socket seat (B9 moment-loaded, gates-sock.json {"aft (gravity down the 10-deg seat)": 10.0, "centred": 10.06, "fwd": 10.04}) + (PITCH - PITCH_SOCK = 0) - flex: shipping-wc 161.797 seat 10.00 -> 9.859, shipping-wc 161.797 seat 10.06 -> 9.919, stress 166.775 seat 10.00 -> 9.907, stress 166.775 seat 10.06 -> 9.967; roll 0.0000; band 9.70..10.25, roll <= 0.3 (no peg pre-bias used) -> PASS
+CONTROL S-AXIS-N11-s3c: N12 R5: the N11 s3c assembly (15 CAD, socket seat + 5.0) world pitch 14.880, 14.870, 15.000; band 9.70..10.25 -> FAIL (as required) NEGATIVE CONTROL OK
+GATE STRESS: sigma = W d / Z on every deposited perpendicular section (neck + pad + peg root along the axis), both CGs: max 0.863 MPa at neck x 11.92 z 28.07 (M 51.5 N mm, Z 59.71 mm3); shipping-wc 161.797 0.863, stress 166.775 0.655; cap 8 -> PASS
+CONTROL STRESS-neckx0.4: every section scaled x0.4 (Z x 0.064): max 13.48 MPa at neck x 11.92 z 28.07 -> FAIL (as required) NEGATIVE CONTROL OK
+GATE MASS: stand plate slicer 21.35 g (deposited 21.01 g at 1.24 g/cm3); cap 30 g; time 1h 22m 10s = 82.2 min (cap None min) -> PASS
+INFO MASS has no control in B14 §2.2 ('-')
+GATE TIP: first-layer hull 155.7 x 63.7, stand 21.01 g + aircraft 272.84 g: shipping-wc 161.797 combined CG [-7.09, -0.0, 76.66] min 22.52 deg (edge normal [-0.03, -1.0]); stress 166.775 combined CG [-2.54, -0.0, 75.86] min 22.77 deg (edge normal [0.01, 1.0]) (min 18) -> PASS
+CONTROL TIP-front-cut: base cut 2.0 in front of the combined CG (x -9.09): shipping-wc 161.797 1.49 deg, stress 166.775 4.94 deg -> FAIL (as required) NEGATIVE CONTROL OK
+INFO gear /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/air/s4/gear-dep: hang angles fitted table->hang (deg, rms): {"BL-bogie-A": [12.35, 0.1035], "BL-bogie-B": [12.35, 0.1035], "BR-bogie-A": [12.3, 0.0993], "BR-bogie-B": [12.3, 0.0991], "WL-bogie-A": [18.13, 0.1061], "WL-bogie-B": [18.14, 0.106], "WR-bogie-A": [18.13, 0.1064], "WR-bogie-B": [18.13, 0.1064]}
+GATE S-HEIGHT: belly at M above the deposited base top 2.960: min 55.27 (legacy floor; G-STAND-PROP binds [54.5, 56.5]); lowest main tyre over the sweep -7..stop+1 at both seat extremes, both CGs: 42.97 at ('BL-bogie-A', -7.0); legacy mins 45 / 25 (G-STAND-PROP binds tyre >= 40.5) -> PASS
+CONTROL S-HEIGHT-b9: b9 (HM 23.31, pitch 10, base 3.0) with this gear: belly 20.31, lowest tyre 8.00 -> FAIL (as required) NEGATIVE CONTROL OK
+CONTROL S-HEIGHT-M36: b10 with M at 36 above the base top: belly 36.15, lowest tyre 23.88 -> FAIL (as required) NEGATIVE CONTROL OK
+INFO loaded 153s: stand cloud 967342 pts, 581 stand layers, gear /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/air/s4/gear-dep
+GATE G-LIFT-PEG non-rib: 282 steps of 0.05 + exact endpoint, to 14.0441 (clear 12.0441 + 2.0): min 0.181 at t 0.00 (rear) -> >= 0.10 -> PASS
+GATE G-LIFT-RIBS: ribbed peg (all 86 isolated layers, extremes X -5.437..5.437 Y -2.866..2.863) seated per side [0.1878, 0.1809, 0.0089, 0.0018]; worst step change +0.0000 at t 0.00 (front) -> >= -0.01 -> PASS
+INFO belly file /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/air/s4/../../../n11/air/b10/s3c/glift4/belly-dep2.npz gsha 669ed9a8046c907f: 177222 grid + 325844 side samples; cover radius belly 0.080, gear 0.150, axis half-step 0.025
+INFO clouds: gear 19 parts, 887216 pts (stop variant); belly 351200 off-pad of 503066
+PROGRESS sweep pose shipping-wc 161.797 start 0s filter kept 0/0
+PROGRESS sweep pose shipping-wc 161.797 start 30s filter kept 48614/64053826
+PROGRESS sweep pose stress 166.775 start 60s filter kept 97168/128107652
+PROGRESS sweep pose stress 166.775 start 89s filter kept 145738/192161478
+GATE G-LIFT-OTHER: every aircraft point vs the deposited stand slabs over 4 poses x {stop (hang STLs) + 109 bogie angles a-7.00..a+19.14 at 0.25} x 282 steps: exact min 0.535 (belly, stop, shipping-wc 161.797 pitch 9.859, t 0.00, at [-7.945, -4.7, 59.906]); conservative 0.430 (gear: - 0.15 cover - 0.031 angle - 0.025 t) -> >= 0.30 -> PASS
+INFO G-LIFT-OTHER per class: exact min {'belly': 0.535}; conservative = min(class min - class cover radius) - 0.025 axis half-step
+GATE G-LIFT v3 -> PASS
+CONTROL G-LIFT-L1: 5-deg-off-axis lift (5.00 deg off the axis), ribbed peg: signed min -0.675 at t 9.95 (front): signed overlap True -> FAIL (as required) NEGATIVE CONTROL OK
+PROGRESS sweep pose shipping-wc 161.797 start 0s filter kept 194227/256215304
+PROGRESS sweep pose shipping-wc 161.797 start 32s filter kept 245071/320269130
+PROGRESS sweep pose stress 166.775 start 63s filter kept 295811/384322956
+PROGRESS sweep pose stress 166.775 start 93s filter kept 346575/448376782
+CONTROL G-LIFT-L2: stand moved 0.230 along [0.042, -0.937, 0.348]: conservative reads 0.200 (target 0.190..0.210: True) at belly stop; >= 0.30 clause -> FAIL -> NEGATIVE CONTROL OK
+PROGRESS sweep pose shipping-wc 161.797 start 0s filter kept 397273/512430608
+PROGRESS sweep pose shipping-wc 161.797 start 30s filter kept 446176/576484723
+PROGRESS sweep pose stress 166.775 start 60s filter kept 495019/640538838
+PROGRESS sweep pose stress 166.775 start 91s filter kept 543878/704592953
+CONTROL G-LIFT-K-BUMP: 0.30 x 0.30 x 0.50 bump at belly [165.5, -4.7, 8.595] (index 38836, not in the every-eighth sample; belly-stand cloud distance at seat 0.535): conservative 0.246 at K-BUMP stop t 0.00 -> FAIL -> NEGATIVE CONTROL OK
+INFO K-NECK search done: voxel filter kept 19514092/248267404 gear points
+PROGRESS sweep pose shipping-wc 161.797 start 0s filter kept 592656/768647068
+PROGRESS sweep pose shipping-wc 161.797 start 85s filter kept 659862/770634043
+PROGRESS sweep pose stress 166.775 start 168s filter kept 726982/772621018
+PROGRESS sweep pose stress 166.775 start 245s filter kept 794130/774607993
+PROGRESS sweep pose shipping-wc 161.797 start 0s filter kept 861163/776594968
+PROGRESS sweep pose shipping-wc 161.797 start 882s filter kept 1723808/840648794
+PROGRESS sweep pose stress 166.775 start 1817s filter kept 2585235/904702620
+PROGRESS sweep pose stress 166.775 start 2820s filter kept 3446909/968756446
+CONTROL G-LIFT-K-NECK: stand-neck bump (r 0.6 column, 4.360 toward the gear, layers z 54.68..55.88) at [2.695, 4.2, 55.28] toward BR-bogie-B a-5.75 (pose stress 166.775; closest in-between angle, seat distance 4.410): endpoints-only reader {stop, a-7.00, a+19.14} conservative -0.266 (FAIL, INFO); full angle reader conservative -0.266 at BR-bogie-B a+9.00 t 6.05 -> FAIL -> NEGATIVE CONTROL OK
+EXIT 0

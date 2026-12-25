@@ -1,0 +1,27 @@
+{
+ "R": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012",
+ "input_shas": "data/n12-input-shas.json",
+ "manifest_b14pre": "n10/air/a3/blend/manifest-b14pre.json",
+ "f136_dir": "n10/air/a2/b15/f139c",
+ "gear_dir": "n12/gear/e1/prod/stl/body",
+ "gear_round": "n12/gear/e1/prod",
+ "gear_label": "N12 e1 prod (r8 alloy bogie pads)",
+ "hang_json": "n12/gear/handoff/hang.json",
+ "hang_npz": "n12/gear/handoff/hung-bogies-body.npz",
+ "plates_json": "n12/gear/handoff/plates.json",
+ "cams_b14": "n10/gear/owner/b14/cams.json",
+ "stand_gates": {
+  "N12 s4a": "n12/air/s4/s4a-gates-world.log",
+  "N11 s3c": "n11/air/b10/s3c-gates-world.log"
+ },
+ "n10_publish": "n10/publish/gear",
+ "n11_blend": "n12/gear/step0/AirbusA380-N11.blend",
+ "n11_blend_sha256": "0f02364e9447be4920328bed9474809ddb00cb0ba198a304413f1d619238a551",
+ "n11_pose": "/Users/stanvasilyev/projects/pet/3d_design/AirbusA380/scripts/n11/gear/publish/pose.json",
+ "kitb18_handoff": "n11/air/a3/kit-b18-handoff.txt",
+ "kitb18_stl_dir": "n11/air/a3/stl-b18",
+ "n11_kitrows_json": "/Users/stanvasilyev/projects/pet/3d_design/AirbusA380/scripts/n11/gear/publish/kit-rows.json",
+ "n11_objects_manifest": "/Users/stanvasilyev/projects/pet/3d_design/AirbusA380/scripts/n11/gear/publish/objects-manifest.json",
+ "n11_publish_sums": "/Users/stanvasilyev/projects/pet/3d_design/AirbusA380/data/n11/gear/SHA256SUMS-staged",
+ "n11_stand_heights": "/Users/stanvasilyev/projects/pet/3d_design/AirbusA380/scripts/n11/gear/publish/stand-heights-n11.json"
+}

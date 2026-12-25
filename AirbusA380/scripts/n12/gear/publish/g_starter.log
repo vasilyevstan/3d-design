@@ -1,0 +1,26 @@
+STARTER-HOST N12 InL: GP7270-InL-2 (ams charcoal, AMS2 charcoal #383C42), 96 verts, extents [2.6001, 1.45462, 1.45461], host STL n12/gear/kitrows/kit-n12/GP7270-InL-2.stl sha d1c661c4ea96
+STARTER-HOST N12 InR: GP7270-InR-2 (ams charcoal, AMS2 charcoal #383C42), 96 verts, extents [2.6001, 1.45461, 1.45459], host STL n12/gear/kitrows/kit-n12/GP7270-InR-2.stl sha a5317e917092
+STARTER-HOST N12 OutL: GP7270-OutL-2 (ams charcoal, AMS2 charcoal #383C42), 96 verts, extents [2.6001, 1.45461, 1.45457], host STL n12/gear/kitrows/kit-n12/GP7270-OutL-2.stl sha 02d7adf1d8ff
+STARTER-HOST N12 OutR: GP7270-OutR-2 (ams charcoal, AMS2 charcoal #383C42), 96 verts, extents [2.6001, 1.45461, 1.45461], host STL n12/gear/kitrows/kit-n12/GP7270-OutR-2.stl sha 75a3215ac10a
+RENDER-ID N12 engine-ams: starter white 0, charcoal 832, other 0 px; exact-ID 1.000000; per starter (white/charcoal px) InL 0/513, InR 0/0, OutL 0/319, OutR 0/0
+RENDER-ID N12 engine-ams-stbd-mirror: starter white 0, charcoal 828, other 0 px; exact-ID 1.000000; per starter (white/charcoal px) InL 0/0, InR 0/511, OutL 0/0, OutR 0/317
+STARTER-HOST N11 InL: GP7270-InL-1 (ams white, AMS1 white #F3F1E9), 96 verts, extents [2.6001, 1.45461, 1.45461], host STL n11/gear/kitrows/kit-b18/GP7270-InL-1.stl sha 63f863a25b8b
+STARTER-HOST N11 InR: GP7270-InR-1 (ams white, AMS1 white #F3F1E9), 96 verts, extents [2.6001, 1.45461, 1.45459], host STL n11/gear/kitrows/kit-b18/GP7270-InR-1.stl sha 9c382e236231
+STARTER-HOST N11 OutL: GP7270-OutL-1 (ams white, AMS1 white #F3F1E9), 96 verts, extents [2.6001, 1.45461, 1.45457], host STL n11/gear/kitrows/kit-b18/GP7270-OutL-1.stl sha 9abd0d67a739
+STARTER-HOST N11 OutR: GP7270-OutR-1 (ams white, AMS1 white #F3F1E9), 96 verts, extents [2.6001, 1.45457, 1.45456], host STL n11/gear/kitrows/kit-b18/GP7270-OutR-1.stl sha c3cf232878f3
+RENDER-ID N11 engine-ams: starter white 833, charcoal 0, other 0 px; exact-ID 1.000000; per starter (white/charcoal px) InL 514/0, InR 0/0, OutL 319/0, OutR 0/0
+RENDER-ID N11 engine-ams-stbd-mirror: starter white 831, charcoal 0, other 0 px; exact-ID 1.000000; per starter (white/charcoal px) InL 0/0, InR 516/0, OutL 0/0, OutR 315/0
+CHECK footprint InL at engine-ams: N12 charcoal 513 px vs N11 white 514 px (-0.2 %) -> PASS
+CHECK footprint InR at engine-ams-stbd-mirror: N12 charcoal 511 px vs N11 white 516 px (-1.0 %) -> PASS
+CHECK footprint OutL at engine-ams: N12 charcoal 319 px vs N11 white 319 px (+0.0 %) -> PASS
+CHECK footprint OutR at engine-ams-stbd-mirror: N12 charcoal 317 px vs N11 white 315 px (+0.6 %) -> PASS
+CHECK matched camera: engine camera of both lit runs and both ID runs identical (scene, location, target, lens, shift, res, type) -> PASS
+CHECK P3 on its own hash: print-set KIT-SLOT P3 kit plate 6f5341ca1eeae355 == n12/air/p3/c/P3.gcode.3mf 6f5341ca1eeae355; STARTER P3: starter in GP7270-<E>-2 for InL/InR/OutL/OutR -> PASS
+GATE G-STARTER N12 final blend cee0dadfc28e: four starters in GP7270-<E>-2 charcoal, white 0 / other 0 px at both cameras, all seen charcoal -> PASS
+CONTROL N11 blend (white starters): InL starter in GP7270-InL-1 (white, AMS1 white #F3F1E9); InR starter in GP7270-InR-1 (white, AMS1 white #F3F1E9); OutL starter in GP7270-OutL-1 (white, AMS1 white #F3F1E9); OutR starter in GP7270-OutR-1 (white, AMS1 white #F3F1E9); engine-ams starter-white px 833; engine-ams-stbd-mirror starter-white px 831; InL starter not seen charcoal at either camera; InR starter not seen charcoal at either camera; OutL starter not seen charcoal at either camera; OutR starter not seen charcoal at either camera -> FAIL (as required) NEGATIVE CONTROL OK
+CONTROL in memory, N12 + one white starter pixel at engine-ams: engine-ams starter-white px 1 -> FAIL (as required) NEGATIVE CONTROL OK
+CONTROL in memory, N12 + InL starter hidden at both cameras: InL starter not seen charcoal at either camera -> FAIL (as required) NEGATIVE CONTROL OK
+CONTROL in memory, N12 + InL starter in GP7270-InL-1 white: InL starter in GP7270-InL-1 (white, AMS1 white #F3F1E9) -> FAIL (as required) NEGATIVE CONTROL OK
+CHECK matched crop: InL nacelle pixel box x 549..926 y 366..705 from the N12 ID run == N11 ID run (True); lit renders (1600, 1000) / (1600, 1000) -> PASS
+BOARD /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/views/n12/engine-ams-N11-vs-N12.png (1568x830)
+G-STARTER N12 four starters at engine-ams + stbd mirror: white px 0/0, charcoal px 832/828; N11 control white px 833/831 FAIL OK; controls 4/4 caught; footprint 4/4; camera PASS; crop PASS -> PASS

@@ -1,0 +1,5 @@
+INFO s3c head as built (15.0): 0.0000 mm2 > 45 above Z55, max 44.156 at [-4.37, -2.668, 69.184]
+INFO rotate +4.75 deg: 13.9056 mm2 > 45 (7.9787 > 46), max 48.886 at [5.344, -2.725, 68.004]
+INFO rotate -4.75 deg: 64.3640 mm2 > 45 (55.6184 > 46), max 48.897 at [3.555, -2.678, 68.751]
+CONTROL S-PRINT-CAD-rothead: s3c head (Z > 52.0) rigidly pitched 15.00 -> 10.25 about M (-4.75 deg): 64.3640 mm2 downward > 45 above world Z55 (> 46: 55.6184; chal 69.25 / 59.08), max 48.897 deg at [3.555, -2.678, 68.751] -> FAIL (as required) NEGATIVE CONTROL OK
+GATE S-PRINT-CAD-head s4 (re-lofted in print frame): 0.0000 mm2 downward > 45 above world Z55, max 44.173 deg at [-5.323, -2.673, 68.777] (== 0) -> PASS

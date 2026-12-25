@@ -1,0 +1,20 @@
+CHECK PHOTO-SIZE TO4_DAIMA: photo (2896, 1936), critic (2896, 1936), N12 render (2896, 1936), N12-RL render (2896, 1936) -> PASS
+CHECK PICKS TO4_DAIMA: critic uv_pred hubs with fit residual <= 10 px vs the by-eye bogie centres: WR 6.9 px BR 16.5 px BL 8.5 px (<= 25) -> PASS
+CHECK PHOTO-SIZE TO2_A6EOC: photo (4131, 2647), critic (4131, 2647), N12 render (4131, 2647), N12-RL render (4131, 2647) -> PASS
+CHECK PICKS TO2_A6EOC: critic uv_pred hubs with fit residual <= 10 px vs the by-eye bogie centres: BR 24.4 px (<= 25) -> PASS
+BOARD R2.6-1-photo-pairs.png (3024, 1482) footer lines 8
+CHECK RUNWAY: N11 -5.468 mm (strike), N12 +3.002 mm (>= +2.00) -> PASS
+BOARD R2.6-2-runway-side.png (2812, 2134) footer lines 4
+CHECK OWNER-SIZE: screenshot (1061, 275) x2 = render (2122, 550) -> PASS
+OVERLAY owner-cam N11-only 59431 N12-only 290095 both 806915
+BOARD R2.6-3-owner-camera.png (1800, 2332) footer lines 3
+CHECK PROPORTIONS-AC: N12 - AC: BF1 -0.025 VT +0.009 N1 -0.241 N2 -0.241 length -0.000 span +0.000 (|d| <= 0.30) -> PASS
+CHECK PROPORTIONS-N11: N12 airframe heights = N11 (kit-b18 airframe; legs unchanged) -> PASS
+BOARD R2.6-4-proportions.png (2080, 932) footer lines 8
+OVERLAY stand-side N11-only 66147 N12-only 65967 both 90386
+BOARD N11-vs-N12-side.png (3204, 830) footer lines 1
+BOARD stand-vs-table.png (2412, 986) footer lines 3
+BOARD N11-vs-N12-gear.png (1812, 3860) footer lines 4
+BOARD bogie-closeup-N11-rear-low-vs-N12-front-low.png (2412, 1561) footer lines 2
+BOARD stand-height-N11-vs-N12.png (1600, 2222) footer lines 4
+BOARDS 9 made, 11 png in views/n12 (incl. gvis-N12-d9-items.png); checks 8/8 PASS

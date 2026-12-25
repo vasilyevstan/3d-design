@@ -1,0 +1,5 @@
+GATE G-BOGIE-DIR blend /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/AirbusA380.blend: Stand scene pitch 9.859: WR body +17.698 world +7.839; WL body +17.709 world +7.850; BR body +11.969 world +2.110; BL body +11.999 world +2.140; bands body W 17.5..19.5 B 11.0..13.0, world W +7.0..+10.0 B +0.5..+3.0; worst margin +0.198 -> PASS
+CONTROL G-BOGIE-DIR N11 blend Stand scene (pitch 14.88) -> FAIL (as required) NEGATIVE CONTROL OK: WR body +3.578 world -11.302; WL body +3.603 world -11.277; BR body +3.726 world -11.154; BL body +3.637 world -11.243 (outside a band by 18.30 deg)
+CONTROL G-BOGIE-DIR level (bogies posed level in this Stand scene, read back through Kabsch) -> FAIL (as required) NEGATIVE CONTROL OK: WR body +9.859 world +0.000; WL body +9.859 world +0.000; BR body +9.859 world +0.000; BL body +9.859 world -0.000 (outside a band by 7.64 deg)
+CHECK G-BOGIE-DIR +10 mm Z shift of 62 Stand objects: max world change 6.22e-15 deg (<= 1e-3) -> PASS
+G-BOGIE-DIR world WR +7.84 WL +7.85 BR +2.11 BL +2.14; body WR 17.70 WL 17.71 BR 11.97 BL 12.00; controls 2/2 NEGATIVE CONTROL OK, invariance PASS -> PASS

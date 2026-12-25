@@ -1,0 +1,66 @@
+{
+ "note": "A3 kit layout. FORE is the swappable input (B8 = one re-slice: point FORE at the new fore.gcode.3mf or pass --fore). Pending slots are listed, not packed. Control coupon plates (G1 C1, G2 CTL) are not kit plates. B8: FORE = b8-c88n. C1 (G1 control coupons) is packed in its own slot with cost:false (outside the cap totals, reported apart). Gear/stand src paths are the swappable inputs (r5 / B9 = edit src). | B13/G3: gear r6/d, stand b9, P0 g3/p0. | b15: FORE f127, gear r8/f (G1W swaps on r8g), P0 re-sliced on r8/f. | b15 FINAL: FORE f136j (shipping, B14f), STAND b10 s2 (swan, +15, wedge fix v4), gear G1W/G1A/C1 + P0 pending r9d. | b15 FINAL: STAND b10 s2c (S-PRINT fix: saddle cone 42, fills 40), gear r9d prod (sliced dfb73372), P0 re-sliced on r9d. | b15G (B14j): FORE f139c (f136j + B14h 8.5-deg void + B14i key-tongue trim one-pass + B14j X+ +0.040 from Z 20.000), gear r9e prod (G1W b65caa3c; G1A/C1 = r9d), STAND b10 s2c, P0 unchanged. | b16 (N11): P1A = T3o (T3 law A + T7 + M5 stbd; T1/T2 withdrawn, M5 port withdrawn) t1/w4/T3o-P1A; P2 = N10 verbatim (T5/T6 withdrawn after WSKIN-6 fallback F6 INSIDE-P FAIL); STAND b10 s3c; gear d9 prod (G1W/G1A/C1); P1F, P3 = N10; P0 = N10 g3/p0r9d (not re-ruled in N11). | b17 (WSKIN-10): P1A = T3o (T3oT1 FAIL G-REROUTE R3: 192 removed-volume N10 samples outside P); P2 = N10 (graft B G-REROUTE PASS but K-MISS 0.40 control BROKEN -> not shipped per stop rule); P0 = gear p0id/p0d9 (G-P0-ID FAIL -> rebuilt on d9). | b18 (WSKIN-11 FINAL): P1A = T3oT1 (T3 law A + T7 + M5 stbd + T1 upper rudder hinge law A Z>=92.09; T2 withdrawn) t1/w4/T3oT1-P1A; P2 = graft B (T5 hinge + T6 split, Fix B) t1/w4/B-P2; P0 = gear p0d9. | N12 (lead N12-lead-ruling): P1F/P1A/P2/C1 = kit-b18 bytes (BYTE-ID); STAND = s4 (10.00 CAD on the 10.002 P1F socket axis, re-lofted in print frame); G1W/G1A = gear e1 prod (r8 pads, G1W bytes = kit-b18); P0 = gear p0n12; P3 = N11 bytes (charcoal-starter candidate fails CAPS P3, pending lead). | N12-RL (ruled alternative, UNPUBLISHED): G1W/G1A/P0 = kit-b18 gear plates (N11 d9 pads, rear-low); STAND s4; P3 as N12. | N12-RL (ruled alternative, unpublished): P3 = n12/air/p3/c charcoal starter (6f5341ca); gear d9 plates (G1A db943c6e, C1 44a9b87e, P0 d3ce202f); STAND s4a. Kit ff714b42.",
+ "caps": {
+  "time_h": 68.0,
+  "grams": 920.0,
+  "changes": 800,
+  "plate_margin_mm": 3.0
+ },
+ "plates": [
+  {
+   "slot": "P1F",
+   "title": "P1-fore body (b15-f139c: f136j + B14h 8.5-deg N void + B14i tongue trim + B14j X+ wall +0.040 Z>=20.000)",
+   "src": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n10/air/a2/b15/f139c/fore.gcode.3mf",
+   "plate": 1
+  },
+  {
+   "slot": "P1A",
+   "title": "P1-aft body + tail (N11 T3oT1: T3 hinge groove law A, T1 upper rudder hinge law A, T7, M5 stbd APU intake)",
+   "src": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/t1/w4/T3oT1-P1A/aft.gcode.3mf",
+   "plate": 1
+  },
+  {
+   "slot": "P2",
+   "title": "P2 wings + stabilisers (N11 graft B: T5 elevator hinge + T6 split lines)",
+   "src": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/t1/w4/B-P2/P2.gcode.3mf",
+   "plate": 1
+  },
+  {
+   "slot": "P3",
+   "title": "P3 engines, pylons, N-doors",
+   "src": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/air/p3/c/P3.gcode.3mf",
+   "plate": 1
+  },
+  {
+   "slot": "G1W",
+   "title": "G1W gear legs (gear d9 prod) [N12-RL: kit-b18 gear plates, rear-low -6.4 world, not matching photos]",
+   "src": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod/sliced.3mf",
+   "plate": 1
+  },
+  {
+   "slot": "G1A",
+   "title": "G1A bogies + wheels (gear d9 prod) [N12-RL: kit-b18 gear plates, rear-low -6.4 world, not matching photos]",
+   "src": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod/sliced.3mf",
+   "plate": 2
+  },
+  {
+   "slot": "STAND",
+   "title": "Stand s4 (N12: 10.00 deg CAD, peg on the 10.002 P1F socket axis, head re-lofted in print frame)",
+   "src": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/air/s4/s4a/sliced.3mf",
+   "plate": 1
+  },
+  {
+   "slot": "C1",
+   "title": "C1 G1 control coupons (gear d9 prod)",
+   "src": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod/sliced.3mf",
+   "plate": 3,
+   "cost": false
+  },
+  {
+   "slot": "P0",
+   "title": "P0 proof plate (WR + BR bogie halves + leg-lower ends, gear d9 rebuild p0d9, G-P0-ID) [N12-RL: kit-b18 gear plates, rear-low -6.4 world, not matching photos]",
+   "src": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/p0id/p0d9/sliced.3mf",
+   "plate": 1
+  }
+ ]
+}

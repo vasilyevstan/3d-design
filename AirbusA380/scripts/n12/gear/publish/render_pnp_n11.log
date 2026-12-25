@@ -1,0 +1,12 @@
+00:00.265  blend            | Read blend: "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/gear/step0/AirbusA380-N11.blend"
+00:01.317  render           | Saved: '/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/views/n12/_src/runway-side-n11-ams.png'
+RENDER runway-side-n11-ams /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/views/n12/_src/runway-side-n11-ams.png
+00:01.495  render           | Saved: '/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/views/n12/_src/runway-tail-n11-ams.png'
+RENDER runway-tail-n11-ams /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/views/n12/_src/runway-tail-n11-ams.png
+PNP-RUNWAY n11: runway z 45.422, tail low z 39.953 at world x 144.22 -> delta -5.468 mm
+00:01.671  render           | Saved: '/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/views/n12/_src/owner-cam-n11-ams.png'
+RENDER owner-cam-n11-ams /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/views/n12/_src/owner-cam-n11-ams.png
+PNP n11 renders 3 -> /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/views/n12/_src/pnp-render-n11.json
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:31:22)
+
+Blender quit

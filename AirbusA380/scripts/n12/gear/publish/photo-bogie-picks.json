@@ -1,0 +1,5 @@
+{
+ "note": "Bogie centres on the critic's take-off photos (n12/critic/refs, full-size pixel coordinates, x right, y down), picked by eye on 4x pixel-gridded crops (20 px grid) by the N12 gear helper (s36): the midpoint of the visible front and rear axle hubs, or, where hubs are hidden, the visible tyre span's centre less the model's projected axle spacing. Used only to place the critic's measured 2-D bogie angle (pnp_results_v3.json raw_2d_front_low_deg) on the photo in the R2.6-1 board; no angle is measured from these picks. Hands: WL = WLG port (near), WR = WLG starboard (far), BL = BLG port (near), BR = BLG starboard (far). Check: the critic's own predicted hubs (uv_pred, fit residual <= 10 px for TO4 wlg_r / blg_l / blg_r and TO2 blg_r) lie within 25 px of these picks.",
+ "TO4_DAIMA": {"WR": [1388, 1211], "BR": [1522, 1224], "WL": [1606, 1173], "BL": [1631, 1209]},
+ "TO2_A6EOC": {"WR": [1728, 1716], "BR": [1940, 1758], "WL": [1968, 1716], "BL": [2065, 1758]}
+}

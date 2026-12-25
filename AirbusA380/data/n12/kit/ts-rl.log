@@ -1,0 +1,15 @@
+DEPOSIT fore plate 1: 3105664 bead segments, body X 0.21..263.40, Z 8.28..53.48
+DEPOSIT aft plate 2: 403751 bead segments, body X 251.79..362.45, Z 16.09..120.81
+DEPOSIT tyres (G1A, sha db943c6e): {'WR': 167770, 'WL': 167098, 'BR': 237726, 'BL': 238670}
+STATE cand pitch 9.700 hang-0.5: BLEND +3.3895 (fore-white [242.926, -0.0, 12.316], xrear 196.255, all-airframe +3.389 fore-white) | DEPOSIT +3.3278 (P1F [243.06, -0.0, 12.435]) | lowest tyre BL -> conservative +3.3278
+STATE cand pitch 9.700 hang+0.0: BLEND +3.3343 (fore-white [242.926, -0.0, 12.316], xrear 196.255, all-airframe +3.334 fore-white) | DEPOSIT +3.2712 (P1F [243.06, -0.0, 12.435]) | lowest tyre BL -> conservative +3.2712
+STATE cand pitch 9.700 hang+0.5: BLEND +3.2789 (fore-white [242.926, -0.0, 12.316], xrear 196.255, all-airframe +3.279 fore-white) | DEPOSIT +3.2150 (P1F [243.06, -0.0, 12.435]) | lowest tyre BL -> conservative +3.2150
+STATE cand pitch 10.000 hang-0.5: BLEND +3.1194 (fore-white [244.017, -0.0, 12.505], xrear 196.255, all-airframe +3.119 fore-white) | DEPOSIT +3.0585 (P1F [243.75, -0.0, 12.555]) | lowest tyre BL -> conservative +3.0585
+STATE cand pitch 10.000 hang+0.0: BLEND +3.0645 (fore-white [244.017, -0.0, 12.505], xrear 196.255, all-airframe +3.064 fore-white) | DEPOSIT +3.0020 (P1F [243.75, -0.0, 12.555]) | lowest tyre BL -> conservative +3.0020
+STATE cand pitch 10.000 hang+0.5: BLEND +3.0092 (fore-white [244.017, -0.0, 12.505], xrear 196.255, all-airframe +3.009 fore-white) | DEPOSIT +2.9453 (P1F [243.75, -0.0, 12.555]) | lowest tyre BL -> conservative +2.9453
+STATE cand pitch 10.250 hang-0.5: BLEND +2.8903 (fore-white [245.108, -0.0, 12.7], xrear 196.255, all-airframe +2.890 fore-white) | DEPOSIT +2.8303 (P1F [245.089, 0.001, 12.795]) | lowest tyre BL -> conservative +2.8303
+STATE cand pitch 10.250 hang+0.0: BLEND +2.8353 (fore-white [245.108, -0.0, 12.7], xrear 196.255, all-airframe +2.835 fore-white) | DEPOSIT +2.7740 (P1F [245.089, 0.001, 12.795]) | lowest tyre BL -> conservative +2.7740
+STATE cand pitch 10.250 hang+0.5: BLEND +2.7802 (fore-white [245.108, -0.0, 12.7], xrear 196.255, all-airframe +2.780 fore-white) | DEPOSIT +2.7174 (P1F [245.089, 0.001, 12.795]) | lowest tyre BL -> conservative +2.7174
+INFO hang used (body deg): {'WR': 3.578, 'WL': 3.603, 'BR': 3.727, 'BL': 3.637}; N11 blend hang fit {'WR': (3.578, '3.9e-05'), 'WL': (3.603, '3.7e-05'), 'BR': (3.727, '4.8e-05'), 'BL': (3.637, '5.5e-05')}
+INFO inputs: kit kit-n12rl.gcode.3mf sha ff714b42; P1F/P1A plates [1, 2]; gear /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod G1A sha db943c6e; input coverage OK []
+GATE G-TAILSTRIKE cand: min over 9 states (pitch [9.7, 10.0, 10.25], hang +-0.5, BLEND+DEPOSIT) +2.7174 at pitch 10.250 hang+0.5 (DEPOSIT) ; limit >= +2.00 -> PASS

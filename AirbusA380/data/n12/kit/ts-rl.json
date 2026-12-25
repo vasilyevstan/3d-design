@@ -1,0 +1,294 @@
+{
+ "label": "cand",
+ "pass_": true,
+ "worst": 2.7173864546152764,
+ "rows": [
+  {
+   "pitch": 9.7,
+   "dhang": -0.5,
+   "conservative": 3.3278236110984025,
+   "BLEND": {
+    "delta": 3.389489877508737,
+    "witness_part": "fore-white",
+    "witness_body": [
+     242.92584228515625,
+     -3.3640044421190396e-05,
+     12.31605339050293
+    ],
+    "xrear": 196.255,
+    "ground": -32.1799377719381,
+    "all_airframe_minus_ground": 3.389489877508737,
+    "all_min_part": "fore-white",
+    "lowest_tyre": "BL"
+   },
+   "DEPOSIT": {
+    "delta": 3.3278236110984025,
+    "witness_part": "P1F",
+    "witness_body": [
+     243.06001727899556,
+     -1.2218952197595978e-05,
+     12.43520751953125
+    ],
+    "xrear": 196.255,
+    "ground": -32.17709444069521,
+    "lowest_tyre": "BL"
+   }
+  },
+  {
+   "pitch": 9.7,
+   "dhang": 0.0,
+   "conservative": 3.271186510832358,
+   "BLEND": {
+    "delta": 3.3343461724280914,
+    "witness_part": "fore-white",
+    "witness_body": [
+     242.92584228515625,
+     -3.3640044421190396e-05,
+     12.31605339050293
+    ],
+    "xrear": 196.255,
+    "ground": -32.124794066857454,
+    "all_airframe_minus_ground": 3.3343461724280914,
+    "all_min_part": "fore-white",
+    "lowest_tyre": "BL"
+   },
+   "DEPOSIT": {
+    "delta": 3.271186510832358,
+    "witness_part": "P1F",
+    "witness_body": [
+     243.06001727899556,
+     -1.2218952197595978e-05,
+     12.43520751953125
+    ],
+    "xrear": 196.255,
+    "ground": -32.12045734042916,
+    "lowest_tyre": "BL"
+   }
+  },
+  {
+   "pitch": 9.7,
+   "dhang": 0.5,
+   "conservative": 3.2149582522262747,
+   "BLEND": {
+    "delta": 3.2788844588364086,
+    "witness_part": "fore-white",
+    "witness_body": [
+     242.92584228515625,
+     -3.3640044421190396e-05,
+     12.31605339050293
+    ],
+    "xrear": 196.255,
+    "ground": -32.06933235326577,
+    "all_airframe_minus_ground": 3.2788844588364086,
+    "all_min_part": "fore-white",
+    "lowest_tyre": "BL"
+   },
+   "DEPOSIT": {
+    "delta": 3.2149582522262747,
+    "witness_part": "P1F",
+    "witness_body": [
+     243.06001727899556,
+     -1.2218952197595978e-05,
+     12.43520751953125
+    ],
+    "xrear": 196.255,
+    "ground": -32.06422908182308,
+    "lowest_tyre": "BL"
+   }
+  },
+  {
+   "pitch": 10.0,
+   "dhang": -0.5,
+   "conservative": 3.0584792095622824,
+   "BLEND": {
+    "delta": 3.11942457978153,
+    "witness_part": "fore-white",
+    "witness_body": [
+     244.01678466796875,
+     -2.284941183461342e-05,
+     12.505102157592773
+    ],
+    "xrear": 196.255,
+    "ground": -33.177373000511,
+    "all_airframe_minus_ground": 3.11942457978153,
+    "all_min_part": "fore-white",
+    "lowest_tyre": "BL"
+   },
+   "DEPOSIT": {
+    "delta": 3.0584792095622824,
+    "witness_part": "P1F",
+    "witness_body": [
+     243.75015349743364,
+     -1.2218952190676215e-05,
+     12.555207519531251
+    ],
+    "xrear": 196.255,
+    "ground": -33.17542581759344,
+    "lowest_tyre": "BL"
+   }
+  },
+  {
+   "pitch": 10.0,
+   "dhang": 0.0,
+   "conservative": 3.0020347881143046,
+   "BLEND": {
+    "delta": 3.064473697085951,
+    "witness_part": "fore-white",
+    "witness_body": [
+     244.01678466796875,
+     -2.284941183461342e-05,
+     12.505102157592773
+    ],
+    "xrear": 196.255,
+    "ground": -33.12242211781542,
+    "all_airframe_minus_ground": 3.064473697085951,
+    "all_min_part": "fore-white",
+    "lowest_tyre": "BL"
+   },
+   "DEPOSIT": {
+    "delta": 3.0020347881143046,
+    "witness_part": "P1F",
+    "witness_body": [
+     243.75015349743364,
+     -1.2218952190676215e-05,
+     12.555207519531251
+    ],
+    "xrear": 196.255,
+    "ground": -33.118981396145465,
+    "lowest_tyre": "BL"
+   }
+  },
+  {
+   "pitch": 10.0,
+   "dhang": 0.5,
+   "conservative": 2.945270097608958,
+   "BLEND": {
+    "delta": 3.0092022833087313,
+    "witness_part": "fore-white",
+    "witness_body": [
+     244.01678466796875,
+     -2.284941183461342e-05,
+     12.505102157592773
+    ],
+    "xrear": 196.255,
+    "ground": -33.0671507040382,
+    "all_airframe_minus_ground": 3.0092022833087313,
+    "all_min_part": "fore-white",
+    "lowest_tyre": "BL"
+   },
+   "DEPOSIT": {
+    "delta": 2.945270097608958,
+    "witness_part": "P1F",
+    "witness_body": [
+     243.75015349743364,
+     -1.2218952190676215e-05,
+     12.555207519531251
+    ],
+    "xrear": 196.255,
+    "ground": -33.06221670564012,
+    "lowest_tyre": "BL"
+   }
+  },
+  {
+   "pitch": 10.25,
+   "dhang": -0.5,
+   "conservative": 2.830274222890811,
+   "BLEND": {
+    "delta": 2.890326354284067,
+    "witness_part": "fore-white",
+    "witness_body": [
+     245.10772705078125,
+     -1.2058773791068234e-05,
+     12.700227737426758
+    ],
+    "xrear": 196.255,
+    "ground": -34.00812336573055,
+    "all_airframe_minus_ground": 2.890326354284067,
+    "all_min_part": "fore-white",
+    "lowest_tyre": "BL"
+   },
+   "DEPOSIT": {
+    "delta": 2.830274222890811,
+    "witness_part": "P1F",
+    "witness_body": [
+     245.08870663421976,
+     0.0006948878290090426,
+     12.79520751953125
+    ],
+    "xrear": 196.255,
+    "ground": -34.00667501942644,
+    "lowest_tyre": "BL"
+   }
+  },
+  {
+   "pitch": 10.25,
+   "dhang": 0.0,
+   "conservative": 2.7739915494316527,
+   "BLEND": {
+    "delta": 2.8352893124592775,
+    "witness_part": "fore-white",
+    "witness_body": [
+     245.10772705078125,
+     -1.2058773791068234e-05,
+     12.700227737426758
+    ],
+    "xrear": 196.255,
+    "ground": -33.95308632390576,
+    "all_airframe_minus_ground": 2.8352893124592775,
+    "all_min_part": "fore-white",
+    "lowest_tyre": "BL"
+   },
+   "DEPOSIT": {
+    "delta": 2.7739915494316527,
+    "witness_part": "P1F",
+    "witness_body": [
+     245.08870663421976,
+     0.0006948878290090426,
+     12.79520751953125
+    ],
+    "xrear": 196.255,
+    "ground": -33.95039234596728,
+    "lowest_tyre": "BL"
+   }
+  },
+  {
+   "pitch": 10.25,
+   "dhang": 0.5,
+   "conservative": 2.7173864546152764,
+   "BLEND": {
+    "delta": 2.7801776395994757,
+    "witness_part": "fore-white",
+    "witness_body": [
+     245.10772705078125,
+     -1.2058773791068234e-05,
+     12.700227737426758
+    ],
+    "xrear": 196.255,
+    "ground": -33.897974651045956,
+    "all_airframe_minus_ground": 2.7801776395994757,
+    "all_min_part": "fore-white",
+    "lowest_tyre": "BL"
+   },
+   "DEPOSIT": {
+    "delta": 2.7173864546152764,
+    "witness_part": "P1F",
+    "witness_body": [
+     245.08870663421976,
+     0.0006948878290090426,
+     12.79520751953125
+    ],
+    "xrear": 196.255,
+    "ground": -33.893787251150904,
+    "lowest_tyre": "BL"
+   }
+  }
+ ],
+ "hang": {
+  "WR": 3.5781889061063374,
+  "WL": 3.6033902502817132,
+  "BR": 3.7265106662273686,
+  "BL": 3.6367010232923076
+ },
+ "cover_ok": true,
+ "missing": []
+}

@@ -1,0 +1,74 @@
+{
+ "GP7270-InL": {
+  "object": "1000",
+  "white_mesh": 1,
+  "starter_mesh": 14,
+  "extruder": 2,
+  "components": 3,
+  "starter_tris": 188,
+  "rest_tris": 7654,
+  "r": 0.7273,
+  "z": [
+   0.0,
+   2.6001
+  ],
+  "centre_local": [
+   3.0069,
+   -0.0563
+  ]
+ },
+ "GP7270-InR": {
+  "object": "1002",
+  "white_mesh": 7,
+  "starter_mesh": 15,
+  "extruder": 2,
+  "components": 3,
+  "starter_tris": 188,
+  "rest_tris": 7642,
+  "r": 0.7273,
+  "z": [
+   0.0,
+   2.6001
+  ],
+  "centre_local": [
+   3.0069,
+   -0.0563
+  ]
+ },
+ "GP7270-OutL": {
+  "object": "1001",
+  "white_mesh": 4,
+  "starter_mesh": 16,
+  "extruder": 2,
+  "components": 3,
+  "starter_tris": 188,
+  "rest_tris": 7714,
+  "r": 0.7273,
+  "z": [
+   0.0,
+   2.6001
+  ],
+  "centre_local": [
+   2.7214,
+   -0.0563
+  ]
+ },
+ "GP7270-OutR": {
+  "object": "1003",
+  "white_mesh": 10,
+  "starter_mesh": 17,
+  "extruder": 2,
+  "components": 3,
+  "starter_tris": 188,
+  "rest_tris": 7702,
+  "r": 0.7273,
+  "z": [
+   0.0,
+   2.6001
+  ],
+  "centre_local": [
+   2.7213,
+   -0.0563
+  ]
+ }
+}

@@ -1,0 +1,124 @@
+{
+ "out": "kit-n12.gcode.3mf",
+ "out_sha256": "e62fb58e474175e66316fc5b614d0ebef8f07e5f8e86e1579f670082cfab1ee0",
+ "base": "/Users/stanvasilyev/projects/pet/3d_design/AirbusA380/AirbusA380.gcode.3mf",
+ "base_sha256": "a60e8fa55dc963f287e4883f916bf557f24cd96e9632a8fe2945c749d9a23d73",
+ "plates": [
+  {
+   "n": 1,
+   "slot": "P1F",
+   "title": "P1-fore body (b15-f139c: f136j + B14h 8.5-deg N void + B14i tongue trim + B14j X+ wall +0.040 Z>=20.000)",
+   "src": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n10/air/a2/b15/f139c/fore.gcode.3mf",
+   "src_plate": 1,
+   "gcode_sha256": "669ed9a8046c907f032569f1cf7946605436d857c260b2cf3677a8bc3ffed968",
+   "time_h": 21.672,
+   "grams": 240.66,
+   "changes": 191
+  },
+  {
+   "n": 2,
+   "slot": "P1A",
+   "title": "P1-aft body + tail (N11 T3oT1: T3 hinge groove law A, T1 upper rudder hinge law A, T7, M5 stbd APU intake)",
+   "src": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/t1/w4/T3oT1-P1A/aft.gcode.3mf",
+   "src_plate": 1,
+   "gcode_sha256": "39acff1c96c272f1df48160be4372fcb0623c9f1cfac013de1447c1ac4ab5398",
+   "time_h": 9.733,
+   "grams": 150.68,
+   "changes": 188
+  },
+  {
+   "n": 3,
+   "slot": "P2",
+   "title": "P2 wings + stabilisers (N11 graft B: T5 elevator hinge + T6 split lines)",
+   "src": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/t1/w4/B-P2/P2.gcode.3mf",
+   "src_plate": 1,
+   "gcode_sha256": "bf56fa763c4aba6f4a46638d26ecc4e0075c2a69b976b54c440577747da0aa2d",
+   "time_h": 8.808,
+   "grams": 106.55,
+   "changes": 0
+  },
+  {
+   "n": 4,
+   "slot": "P3",
+   "title": "P3 engines, pylons, N-doors",
+   "src": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/air/p3/c/P3.gcode.3mf",
+   "src_plate": 1,
+   "gcode_sha256": "6f5341ca1eeae355b6e1daaf980ea0cefd229dac338e34380091ffd51d7675f1",
+   "time_h": 9.326,
+   "grams": 127.13,
+   "changes": 233
+  },
+  {
+   "n": 5,
+   "slot": "G1W",
+   "title": "G1W gear legs (gear N12 e1 prod, r8 pads)",
+   "src": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/gear/e1/prod/sliced.3mf",
+   "src_plate": 1,
+   "gcode_sha256": "a6b8766a40fb575ddf26ddd70d91072bb948c0f72db2ecd05e43bb5f9d2610c0",
+   "time_h": 1.355,
+   "grams": 15.8,
+   "changes": 38
+  },
+  {
+   "n": 6,
+   "slot": "G1A",
+   "title": "G1A bogies + wheels (gear N12 e1 prod, r8 pads: front-low hang)",
+   "src": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/gear/e1/prod/sliced.3mf",
+   "src_plate": 2,
+   "gcode_sha256": "a422e370f58d3721b2572949181064ea6ff0ae1d1339407d0cc5817761333d77",
+   "time_h": 1.142,
+   "grams": 12.11,
+   "changes": 18
+  },
+  {
+   "n": 7,
+   "slot": "STAND",
+   "title": "Stand s4 (N12: 10.00 deg CAD, peg on the 10.002 P1F socket axis, head re-lofted in print frame)",
+   "src": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/air/s4/s4a/sliced.3mf",
+   "src_plate": 1,
+   "gcode_sha256": "c98026832589a0ca2c84a4b08cbcf23e68c30493eee4f7c2150a02db55deb4ee",
+   "time_h": 1.487,
+   "grams": 21.35,
+   "changes": 0
+  },
+  {
+   "n": 8,
+   "slot": "C1",
+   "title": "C1 G1 control coupons (gear N12 e1 prod)",
+   "src": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/gear/e1/prod/sliced.3mf",
+   "src_plate": 3,
+   "gcode_sha256": "34a4aae2afad5bdd8f5777f5282953032a9d7dab8c75006f453d64d4eedc441d",
+   "time_h": 0.373,
+   "grams": 1.78,
+   "changes": 0
+  },
+  {
+   "n": 9,
+   "slot": "P0",
+   "title": "P0 proof plate (gear N12 p0n12)",
+   "src": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/gear/p0/p0n12/sliced.3mf",
+   "src_plate": 1,
+   "gcode_sha256": "bdb49cff4f23ec90503d29fd6552d030ea9139f4c86001c7f55c302b19213214",
+   "time_h": 0.897,
+   "grams": 10.36,
+   "changes": 18
+  }
+ ],
+ "pending": [],
+ "totals": {
+  "time_h": 54.42,
+  "grams": 684.64,
+  "changes": 686
+ },
+ "caps": {
+  "time_h": 68.0,
+  "grams": 920.0,
+  "changes": 800,
+  "plate_margin_mm": 3.0
+ },
+ "left_for_pending": {
+  "time_h": 13.58,
+  "grams": 235.36,
+  "changes": 114
+ }
+}

@@ -1,0 +1,18 @@
+GATE G-TAILSTRIKE posed /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/AirbusA380.blend: Stand scene pitch 9.859: delta +3.002 mm (>= +2.00) [fore-white at body X 243.5], cut X 196.134 -> PASS
+CHECK G-TAILSTRIKE repose path at the posed pitch 9.8590 dh 0: +3.00174 vs posed +3.00174 (diff +3.77e-11, <= 0.01) -> PASS
+REPOSE dh -0.5: 116 states, min +2.43220 at pitch 10.250 [fore-white at body (245.10773, -0.00001, 12.70023)] cut X 196.14477; band ends 9.700 +3.09389, 10.250 +2.43220
+REPOSE dh +0.0: 116 states, min +2.52937 at pitch 10.250 [fore-white at body (245.10773, -0.00001, 12.70023)] cut X 196.13439; band ends 9.700 +3.19121, 10.250 +2.52937
+REPOSE dh +0.5: 116 states, min +2.62672 at pitch 10.250 [fore-white at body (245.10773, -0.00001, 12.70023)] cut X 196.12330; band ends 9.700 +3.28822, 10.250 +2.62672
+GATE G-TAILSTRIKE final blend (A2.3 reader) /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/AirbusA380.blend: actual Stand scene, 24 exterior airframe objects (P1F/P1A/P2/P3), 116 pitches (111 grid 9.700..10.250, S-AXIS, posed) x dh -0.5/0/+0.5 = 348 states, rear outer-tread cut per state X 196.12330..196.14477: min +2.43220 at pitch 10.250 dh -0.5 [fore-white at body (245.10773, -0.00001, 12.70023)], cut X 196.14477 (>= +2.00) -> PASS
+GAP G-TAILSTRIKE |final blend - deposit replay| at the worst state: at 10.25 / -0.5 |+2.43220 - +2.37659| = 0.05561; blend worst vs replay worst |+2.43220 - +2.37659| = 0.05561 (each <= 0.20) -> PASS
+CONTROL G-TAILSTRIKE (a) actual N11 scene as saved /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/gear/step0/AirbusA380-N11.blend (pitch 14.88): delta -5.468 (expect -5.47 +- 0.05) -> FAIL (as required) NEGATIVE CONTROL OK
+CONTROL G-TAILSTRIKE (b) final blend reposed at 11.25 (same reader): dh -0.5 +0.72609 [aft-white], dh +0.0 +0.82280 [aft-white], dh +0.5 +0.91923 [aft-white]; max +0.91923 -> FAIL (as required) NEGATIVE CONTROL OK
+CHECK G-TAILSTRIKE (c) +10 mm Z shift invariance: N12 posed change +0.00e+00, N12 repose max state change 7.11e-14 (348 states), N11 posed change +0.00e+00, N11 repose max state change 3.20e-14 (<= 0.001) -> PASS
+SWEEP (information, Table-scene synthetic path) blend hangs: 21 states, min +2.432 at pitch 10.250 (band high end) dh -0.5 [fore-white]
+SWEEP (information, Table-scene synthetic path) handoff npz hang: 7 states, min +2.529 at pitch 10.250 (band high end) dh +0.0 [fore-white]
+SWEEP (information, Table-scene synthetic path) handoff npz hang_m05: 7 states, min +2.437 at pitch 10.250 (band high end) dh -0.5 [fore-white]
+SWEEP (information, Table-scene synthetic path) handoff npz hang_p05: 7 states, min +2.622 at pitch 10.250 (band high end) dh +0.5 [fore-white]
+SWEEP (information) Table-scene synthetic control, measured hangs at 11.25: +0.823
+INFO A2.3: the air reader air/ts/g_tailstrike.py (conductor-pack ts-n12.log: DEPOSIT +2.2689 / BLEND +2.3290 at 10.25 / -0.5, fixed cut 196.255) is withdrawn as the gate reader; recorded as superseded, not as the gate result
+GATE G-TAILSTRIKE result min(deposit replay +2.37659, final blend +2.43220) = +2.37659 (>= +2.00), witness: deposit replay at 10.25 / -0.5, P1F deposit bead at bed Z 4.52 (G-code index 513259), body X 245.29870 / Z 12.67521 (Y 0.00069); cut X 196.14149; lowest tread A0-BL on P6 layer 0.80 -> PASS
+G-TAILSTRIKE N12 posed +3.002 at 9.859; final-blend reader min +2.43220 (pitch 10.250, dh -0.5, fore-white at body X 245.10773 Z 12.70023, cut X 196.14477); deposit replay +2.37659; gap 0.05561 (<= 0.20); gate min +2.37659 (deposit replay); controls 2/2 NEGATIVE CONTROL OK, checks PASS -> PASS

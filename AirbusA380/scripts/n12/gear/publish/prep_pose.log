@@ -1,0 +1,80 @@
+{
+ "stand_fit_pitch": 10.0,
+ "resid": 1.5113088267071362e-05,
+ "aircraft_pitch": 9.859,
+ "M_world": [
+  -4.305587708586245e-08,
+  1.2100883557230162e-10,
+  58.0799999907934
+ ],
+ "theta": {
+  "WR": {
+   "theta_w_axle": 7.839,
+   "theta_w_lowpoint": 7.839,
+   "drop": -1.159,
+   "L": 8.5,
+   "axles": 2,
+   "tyres": 4,
+   "seat_body": 17.6981,
+   "seat_throw_body": [
+    0.02259,
+    -0.1071
+   ],
+   "theta_w_seat_minus_pitch": 7.8391,
+   "delta_vs_seat": -0.0,
+   "hang_npz_max_dev_mm": 2.8326377999824078e-05
+  },
+  "WL": {
+   "theta_w_axle": 7.85,
+   "theta_w_lowpoint": 7.85,
+   "drop": -1.161,
+   "L": 8.5,
+   "axles": 2,
+   "tyres": 4,
+   "seat_body": 17.709,
+   "seat_throw_body": [
+    0.02252,
+    -0.10674
+   ],
+   "theta_w_seat_minus_pitch": 7.85,
+   "delta_vs_seat": 0.0,
+   "hang_npz_max_dev_mm": 2.2457244683393073e-05
+  },
+  "BR": {
+   "theta_w_axle": 2.11,
+   "theta_w_lowpoint": 2.11,
+   "drop": -0.626,
+   "L": 17.0,
+   "axles": 3,
+   "tyres": 6,
+   "seat_body": 11.9691,
+   "seat_throw_body": [
+    0.01869,
+    -0.10145
+   ],
+   "theta_w_seat_minus_pitch": 2.1101,
+   "delta_vs_seat": -0.0,
+   "hang_npz_max_dev_mm": 2.7532798043273842e-05
+  },
+  "BL": {
+   "theta_w_axle": 2.14,
+   "theta_w_lowpoint": 2.14,
+   "drop": -0.635,
+   "L": 17.0,
+   "axles": 3,
+   "tyres": 6,
+   "seat_body": 11.9991,
+   "seat_throw_body": [
+    0.01952,
+    -0.10591
+   ],
+   "theta_w_seat_minus_pitch": 2.1401,
+   "delta_vs_seat": -0.0,
+   "hang_npz_max_dev_mm": 2.588158017130396e-05
+  }
+ }
+}
+HANG CHECK (posed body-frame hang STLs = handoff hung-bogies-body.npz, max vertex distance <= 0.001 mm): WR 2.8e-05, WL 2.2e-05, BR 2.8e-05, BL 2.6e-05 -> PASS
+CONTROL HANG CHECK-no_throw (WR): max 0.1095 mm -> FAIL (as required) NEGATIVE CONTROL OK
+CONTROL HANG CHECK-seat_plus_05 (WR): max 0.0859 mm -> FAIL (as required) NEGATIVE CONTROL OK
+THETA CHECK (posed theta_w axle line and low point = handoff seat - pitch 9.859 within +-0.005): WR 7.839/7.839, WL 7.850/7.850, BR 2.110/2.110, BL 2.140/2.140 -> PASS

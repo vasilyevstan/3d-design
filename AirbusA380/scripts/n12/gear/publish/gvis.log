@@ -1,0 +1,66 @@
+G-VIS renders: 14 sets in 20 s
+CHECK G-VIS G2 cameras identical in g2-pre and g2-post: PASS
+G-VIS G2 gear-nose: 0 changed px, footprint 0.05321 mm/px at depth 165.6 mm, area 0.000 mm2
+G-VIS G2 gear-wing: 20808 changed px, footprint 0.03268 mm/px at depth 101.7 mm, area 22.227 mm2
+G-VIS G2 gear-body: 24176 changed px, footprint 0.02652 mm/px at depth 82.5 mm, area 17.002 mm2
+G-VIS G2 gearside: 2096 changed px, footprint 0.03534 mm/px, area 2.618 mm2
+G-VIS G2 gear626: 8906 changed px, footprint 0.04157 mm/px at depth 618.5 mm, area 15.391 mm2
+G-VIS G2 table-side: 61 changed px, footprint 0.24992 mm/px, area 3.810 mm2
+GATE G-VIS G2 PASS: best camera gear-wing-ams 22.227 mm2 changed projected area (>= 2.0 mm2; 20808 px > 10/255); N11 (N10 blend, 14.88 deg): gear-wing 22.227, side 2.488
+CHECK G-VIS G2-side cameras identical in g2-pre and g2-post: PASS
+G-VIS G2-side gearside: 2096 changed px, footprint 0.03534 mm/px, area 2.618 mm2
+GATE G-VIS G2-side PASS: best camera gearside-ams 2.618 mm2 changed projected area (>= 2.0 mm2; 2096 px > 10/255)
+CHECK G-VIS G2-d3-4.2taper-side cameras identical in g2-pre and g2-ctl: PASS
+G-VIS G2-d3-4.2taper-side gearside: 1361 changed px, footprint 0.03534 mm/px, area 1.700 mm2
+CONTROL G-VIS G2-d3-4.2taper-side NEGATIVE CONTROL OK (fails as required): best camera gearside-ams 1.700 mm2 changed projected area (>= 2.0 mm2; 1361 px > 10/255)
+CHECK G-VIS M2-WR cameras identical in m2-WR-pre and m2-WR-post: PASS
+G-VIS M2-WR gear-nose: 0 changed px, footprint 0.06079 mm/px at depth 189.1 mm, area 0.000 mm2
+G-VIS M2-WR gear-wing: 0 changed px, footprint 0.04086 mm/px at depth 127.1 mm, area 0.000 mm2
+G-VIS M2-WR gear-body: 0 changed px, footprint 0.03466 mm/px at depth 107.8 mm, area 0.000 mm2
+G-VIS M2-WR gearside: 0 changed px, footprint 0.03534 mm/px, area 0.000 mm2
+G-VIS M2-WR gear626: 2709 changed px, footprint 0.04298 mm/px at depth 639.6 mm, area 5.005 mm2
+G-VIS M2-WR table-side: 0 changed px, footprint 0.24992 mm/px, area 0.000 mm2
+GATE G-VIS M2-WR PASS: best camera gear626-ams 5.005 mm2 changed projected area (>= 2.0 mm2; 2709 px > 10/255); N11 (N10 blend, 14.88 deg): gear626 5.161
+CHECK G-VIS M2-WL cameras identical in m2-WL-pre and m2-WL-post: PASS
+G-VIS M2-WL gear-nose: 0 changed px, footprint 0.04560 mm/px at depth 141.9 mm, area 0.000 mm2
+G-VIS M2-WL gear-wing: 7248 changed px, footprint 0.02442 mm/px at depth 76.0 mm, area 4.323 mm2
+G-VIS M2-WL gear-body: 11197 changed px, footprint 0.01834 mm/px at depth 57.1 mm, area 3.767 mm2
+G-VIS M2-WL gearside: 0 changed px, footprint 0.03534 mm/px, area 0.000 mm2
+G-VIS M2-WL gear626: 3199 changed px, footprint 0.04003 mm/px at depth 595.7 mm, area 5.127 mm2
+G-VIS M2-WL table-side: 0 changed px, footprint 0.24992 mm/px, area 0.000 mm2
+GATE G-VIS M2-WL PASS: best camera gear626-ams 5.127 mm2 changed projected area (>= 2.0 mm2; 3199 px > 10/255); N11 (N10 blend, 14.88 deg): gear626 5.304
+CHECK G-VIS M2-BR cameras identical in m2-BR-pre and m2-BR-post: PASS
+G-VIS M2-BR gear-nose: 0 changed px, footprint 0.05982 mm/px at depth 186.1 mm, area 0.000 mm2
+G-VIS M2-BR gear-wing: 3823 changed px, footprint 0.03913 mm/px at depth 121.7 mm, area 5.854 mm2
+G-VIS M2-BR gear-body: 823 changed px, footprint 0.03301 mm/px at depth 102.7 mm, area 0.897 mm2
+G-VIS M2-BR gearside: 0 changed px, footprint 0.03534 mm/px, area 0.000 mm2
+G-VIS M2-BR gear626: 2914 changed px, footprint 0.04289 mm/px at depth 638.2 mm, area 5.360 mm2
+G-VIS M2-BR table-side: 0 changed px, footprint 0.24992 mm/px, area 0.000 mm2
+GATE G-VIS M2-BR PASS: best camera gear-wing-ams 5.854 mm2 changed projected area (>= 2.0 mm2; 3823 px > 10/255); N11 (N10 blend, 14.88 deg): gear626 6.340
+CHECK G-VIS M2-BL cameras identical in m2-BL-pre and m2-BL-post: PASS
+G-VIS M2-BL gear-nose: 0 changed px, footprint 0.05328 mm/px at depth 165.7 mm, area 0.000 mm2
+G-VIS M2-BL gear-wing: 0 changed px, footprint 0.03206 mm/px at depth 99.7 mm, area 0.000 mm2
+G-VIS M2-BL gear-body: 0 changed px, footprint 0.02599 mm/px at depth 80.9 mm, area 0.000 mm2
+G-VIS M2-BL gearside: 0 changed px, footprint 0.03534 mm/px, area 0.000 mm2
+G-VIS M2-BL gear626: 3040 changed px, footprint 0.04162 mm/px at depth 619.3 mm, area 5.266 mm2
+G-VIS M2-BL table-side: 0 changed px, footprint 0.24992 mm/px, area 0.000 mm2
+GATE G-VIS M2-BL PASS: best camera gear626-ams 5.266 mm2 changed projected area (>= 2.0 mm2; 3040 px > 10/255); N11 (N10 blend, 14.88 deg): gear626 6.283
+CHECK G-VIS G1v2 cameras identical in g1v2-pre and g1v2-post: PASS
+G-VIS G1v2 gear-nose: 5768 changed px, footprint 0.04870 mm/px at depth 151.5 mm, area 13.678 mm2
+G-VIS G1v2 gear-wing: 21815 changed px, footprint 0.02868 mm/px at depth 89.2 mm, area 17.946 mm2
+G-VIS G1v2 gear-body: 30463 changed px, footprint 0.02248 mm/px at depth 69.9 mm, area 15.389 mm2
+G-VIS G1v2 gearside: 17370 changed px, footprint 0.03534 mm/px, area 21.697 mm2
+G-VIS G1v2 gear626: 10569 changed px, footprint 0.04052 mm/px at depth 602.9 mm, area 17.350 mm2
+G-VIS G1v2 table-side: 755 changed px, footprint 0.24992 mm/px, area 47.158 mm2
+GATE G-VIS G1v2 PASS: best camera table-side-ams 47.158 mm2 changed projected area (>= 2.0 mm2; 755 px > 10/255); N11 (N10 blend, 14.88 deg): gearside 20.352 / table-side 47.158
+GATE G-VIS G1v2 side+table PASS: 21.697 / 47.158 mm2 (gearside / table-side, each >= 2.0); N11: 20.352 / 47.158
+CHECK G-VIS N12-post-vs-post cameras identical in g1v2-post and g1v2-post2: PASS
+G-VIS N12-post-vs-post gear-nose: 0 changed px, footprint 0.04870 mm/px at depth 151.5 mm, area 0.000 mm2
+G-VIS N12-post-vs-post gear-wing: 0 changed px, footprint 0.02868 mm/px at depth 89.2 mm, area 0.000 mm2
+G-VIS N12-post-vs-post gear-body: 0 changed px, footprint 0.02248 mm/px at depth 69.9 mm, area 0.000 mm2
+G-VIS N12-post-vs-post gearside: 0 changed px, footprint 0.03534 mm/px, area 0.000 mm2
+G-VIS N12-post-vs-post gear626: 0 changed px, footprint 0.04052 mm/px at depth 602.9 mm, area 0.000 mm2
+G-VIS N12-post-vs-post table-side: 0 changed px, footprint 0.24992 mm/px, area 0.000 mm2
+CONTROL G-VIS N12-post-vs-post NEGATIVE CONTROL OK (fails as required): best camera gear-nose-ams 0.000 mm2 changed projected area (>= 2.0 mm2; 0 px > 10/255)
+G-VIS N12 d9 items: gates 8/8 PASS (G2 22.227, G2-side 2.618, M2-WR 5.005, M2-WL 5.127, M2-BR 5.854, M2-BL 5.266, G1v2 47.158, G1v2 side+table 21.697/47.158); controls 2/2 fail as required -> PASS
+BOARD /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/views/n12/gvis-N12-d9-items.png (1500, 4154)

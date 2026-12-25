@@ -1,0 +1,5 @@
+START N11-bare-trim s0@70.5: landing Z0.20 0.0000 mm2 | starter layers 0 | first fan charcoal Z 2.72 on prev Z None overlap 0.0000 mm2 | starter continuity min 0.0000 at Z None | starter white 0.000 / charcoal 0.000 mm2-layers -> FAIL
+START N11-bare-trim s1@104.4: landing Z0.20 0.0000 mm2 | starter layers 0 | first fan charcoal Z 2.72 on prev Z None overlap 0.0000 mm2 | starter continuity min 0.0000 at Z None | starter white 0.000 / charcoal 0.000 mm2-layers -> FAIL
+START N11-bare-trim s2@138.9: landing Z0.20 0.0000 mm2 | starter layers 0 | first fan charcoal Z 2.72 on prev Z None overlap 0.0000 mm2 | starter continuity min 0.0000 at Z None | starter white 0.000 / charcoal 0.000 mm2-layers -> FAIL
+START N11-bare-trim s3@172.8: landing Z0.20 0.0000 mm2 | starter layers 0 | first fan charcoal Z 2.72 on prev Z None overlap 0.0000 mm2 | starter continuity min 0.0000 at Z None | starter white 0.000 / charcoal 0.000 mm2-layers -> FAIL
+GATE G-START-DEP N11-bare-trim: landing min 0.0000 (>= 1.30), fan overlap min 0.0000 (>= 0.70), continuity min 0.0000 -> FAIL

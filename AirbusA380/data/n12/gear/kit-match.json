@@ -1,0 +1,5576 @@
+{
+ "overall": "PASS",
+ "kit": "n12/conductor-pack/kit-n12.gcode.3mf",
+ "kit_sha256": "e62fb58e474175e66316fc5b614d0ebef8f07e5f8e86e1579f670082cfab1ee0",
+ "handoff": "n12/gear/printset/kit-n12-e62fb58e/handoff-kit-n12.txt",
+ "handoff_sha256": "f0b6b1b2f6c3cdc3eb1d0a73554cbdd14611956222d8431d86fcfb910049bf54",
+ "kit_rows": "n12/gear/kitrows/kit-n12",
+ "rows": [
+  {
+   "object": "Aft-spar-3 [Stand]",
+   "source": "n12/gear/kitrows/kit-n12/Aft-spar-3.stl",
+   "source_sha256": "d3cf33b0f98866f0d73f42e73cf38fbdf619920ed705b58ad9a2327b802e13f8",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/Aft-spar-3.stl d3cf33b0f988 = kit-n12-e62fb58e Aft-spar-3.stl in the body frame of N11 kit-b18 row n10/air/a3/blend/airframe/Aft-spar-3.stl 941aea92b11a (SAME)",
+   "print_part": "kit-n12-e62fb58e/Aft-spar-3.stl",
+   "print_sha256": "cd4dcc8d8e711e60c35ada45479ced6e471e2186309e8951fa063851f9d1123f",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     16,
+     16
+    ],
+    "vol": [
+     967.9641,
+     967.9643
+    ],
+    "area": [
+     1088.5741,
+     1088.5742
+    ],
+    "dvol_rel": 2.9578967206459114e-07,
+    "darea_rel": 8.650287613423163e-08,
+    "dlam_rel": 1.2200479861629038e-08,
+    "dedge_max": 1.6689300537109375e-06,
+    "rot_det": 1.0,
+    "rot_deg": 90.0,
+    "verts": [
+     10,
+     10
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 9.089411606703495e-07,
+    "dmax_print_to_body": 9.089411606703495e-07,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 2.1510143708279722e-07,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 2.1510143708279722e-07,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "Aft-spar-3 [Table]",
+   "source": "n12/gear/kitrows/kit-n12/Aft-spar-3.stl",
+   "source_sha256": "d3cf33b0f98866f0d73f42e73cf38fbdf619920ed705b58ad9a2327b802e13f8",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/Aft-spar-3.stl d3cf33b0f988 = kit-n12-e62fb58e Aft-spar-3.stl in the body frame of N11 kit-b18 row n10/air/a3/blend/airframe/Aft-spar-3.stl 941aea92b11a (SAME)",
+   "print_part": "kit-n12-e62fb58e/Aft-spar-3.stl",
+   "print_sha256": "cd4dcc8d8e711e60c35ada45479ced6e471e2186309e8951fa063851f9d1123f",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     16,
+     16
+    ],
+    "vol": [
+     967.9641,
+     967.9643
+    ],
+    "area": [
+     1088.5741,
+     1088.5742
+    ],
+    "dvol_rel": 2.9578967206459114e-07,
+    "darea_rel": 8.650287613423163e-08,
+    "dlam_rel": 1.2200479861629038e-08,
+    "dedge_max": 1.6689300537109375e-06,
+    "rot_det": 1.0,
+    "rot_deg": 90.0,
+    "verts": [
+     10,
+     10
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 9.089411606703495e-07,
+    "dmax_print_to_body": 9.089411606703495e-07,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 2.1510143708279722e-07,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 2.1510143708279722e-07,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "BL-bogie-A-alloy [Stand]",
+   "source": "n12/gear/kitrows/kit-n12/BL-bogie-A__hang__alloy.stl",
+   "source_sha256": "2cc8ff4f7004effb329b932f6ba73a59e574d10c195d6266699729bda3da80f0",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/BL-bogie-A__hang__alloy.stl 2cc8ff4f7004 = kit-n12-e62fb58e BL-bogie-A-3.stl in the body frame of N12 gear n12/gear/e1/prod/stl/body/BL-bogie-A__hang__alloy.stl b186f3ddc35b (n12/gear/e1/prod assembly-ready.ok b186f3ddc35bb2cd) (SAME)",
+   "print_part": "kit-n12-e62fb58e/BL-bogie-A-3.stl",
+   "print_sha256": "305e00946e59967df99d0275373b9768cebcc99d741cd47874a28ce0513df095",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     23004,
+     23004
+    ],
+    "vol": [
+     154.8738,
+     154.8738
+    ],
+    "area": [
+     371.1715,
+     371.1715
+    ],
+    "dvol_rel": 2.8800996176361325e-08,
+    "darea_rel": 1.4172354231253646e-07,
+    "dlam_rel": 3.264138549960575e-08,
+    "dedge_max": 1.4712488574736282e-05,
+    "rot_det": 1.0,
+    "rot_deg": 90.07,
+    "verts": [
+     11510,
+     11510
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 7.807889898702687e-06,
+    "dmax_print_to_body": 7.807889898702687e-06,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 3.8758382805888134e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 3.8758382805888134e-06,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "BL-bogie-A-alloy [Table]",
+   "source": "n12/gear/kitrows/kit-n12/BL-bogie-A__table__alloy.stl",
+   "source_sha256": "4dd46c57cf5cc6aa88a12a7aa210f72cd756952f92a77332a57019e465d489be",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/BL-bogie-A__table__alloy.stl 4dd46c57cf5c = kit-n12-e62fb58e BL-bogie-A-3.stl in the body frame of N12 gear n12/gear/e1/prod/stl/body/BL-bogie-A__table__alloy.stl c4a68295f711 (n12/gear/e1/prod assembly-ready.ok c4a68295f711d9ed) (SAME)",
+   "print_part": "kit-n12-e62fb58e/BL-bogie-A-3.stl",
+   "print_sha256": "305e00946e59967df99d0275373b9768cebcc99d741cd47874a28ce0513df095",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     23004,
+     23004
+    ],
+    "vol": [
+     154.8738,
+     154.8738
+    ],
+    "area": [
+     371.1715,
+     371.1715
+    ],
+    "dvol_rel": 8.895283087370686e-09,
+    "darea_rel": 4.2932573501478e-08,
+    "dlam_rel": 1.0145102735717208e-08,
+    "dedge_max": 1.4508891593156825e-06,
+    "rot_det": 1.0,
+    "rot_deg": 90.0,
+    "verts": [
+     11510,
+     11510
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 1.0154203884505736e-06,
+    "dmax_print_to_body": 1.0154203884505736e-06,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 1.748327069947163e-07,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 1.748327069947163e-07,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "BL-bogie-A-charcoal [Stand]",
+   "source": "n12/gear/kitrows/kit-n12/BL-bogie-A__hang__charcoal.stl",
+   "source_sha256": "d70829869bbb9c44d3b685c58a57e733ad7df3f1d59ef19486e0bcba1ed28462",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/BL-bogie-A__hang__charcoal.stl d70829869bbb = kit-n12-e62fb58e BL-bogie-A-2.stl in the body frame of N12 gear n12/gear/e1/prod/stl/body/BL-bogie-A__hang__charcoal.stl b652d024d653 (n12/gear/e1/prod assembly-ready.ok b652d024d653cf72) (SAME)",
+   "print_part": "kit-n12-e62fb58e/BL-bogie-A-2.stl",
+   "print_sha256": "efce8892c85672b6aeef75465912624d757aee7e6c6b189ed4a607a829920b0c",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     27648,
+     27648
+    ],
+    "vol": [
+     276.0846,
+     276.0846
+    ],
+    "area": [
+     384.8312,
+     384.8312
+    ],
+    "dvol_rel": 6.997008927550874e-08,
+    "darea_rel": 3.5130133021863744e-08,
+    "dlam_rel": 1.4420952089880592e-08,
+    "dedge_max": 1.4934791319642926e-05,
+    "rot_det": 1.0,
+    "rot_deg": 90.07,
+    "verts": [
+     13830,
+     13830
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 7.686139433138637e-06,
+    "dmax_print_to_body": 7.686139433138637e-06,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 3.844046369531713e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 3.844046369531713e-06,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "BL-bogie-A-charcoal [Table]",
+   "source": "n12/gear/kitrows/kit-n12/BL-bogie-A__table__charcoal.stl",
+   "source_sha256": "daaf45ba250b08d649cfc028523343ce5f4763625676b5705645a5d95fd72719",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/BL-bogie-A__table__charcoal.stl daaf45ba250b = kit-n12-e62fb58e BL-bogie-A-2.stl in the body frame of N12 gear n12/gear/e1/prod/stl/body/BL-bogie-A__table__charcoal.stl 0d7e37c7f9ad (n12/gear/e1/prod assembly-ready.ok 0d7e37c7f9ad8688) (SAME)",
+   "print_part": "kit-n12-e62fb58e/BL-bogie-A-2.stl",
+   "print_sha256": "efce8892c85672b6aeef75465912624d757aee7e6c6b189ed4a607a829920b0c",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     27648,
+     27648
+    ],
+    "vol": [
+     276.0846,
+     276.0846
+    ],
+    "area": [
+     384.8312,
+     384.8312
+    ],
+    "dvol_rel": 9.221073746250023e-08,
+    "darea_rel": 2.1072533450894878e-08,
+    "dlam_rel": 4.127612005537894e-09,
+    "dedge_max": 7.104390180590059e-07,
+    "rot_det": 1.0,
+    "rot_deg": 180.0,
+    "verts": [
+     13830,
+     13830
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 8.92636626162615e-07,
+    "dmax_print_to_body": 8.92636626162615e-07,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 3.5616041430250675e-07,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 3.5616041430250675e-07,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "BL-bogie-B-alloy [Stand]",
+   "source": "n12/gear/kitrows/kit-n12/BL-bogie-B__hang__alloy.stl",
+   "source_sha256": "93d382aabd77a863b3cb53d6dadb3c654129cae7b459341686d66d0b720056c6",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/BL-bogie-B__hang__alloy.stl 93d382aabd77 = kit-n12-e62fb58e BL-bogie-B-3.stl in the body frame of N12 gear n12/gear/e1/prod/stl/body/BL-bogie-B__hang__alloy.stl 91b3280f778c (n12/gear/e1/prod assembly-ready.ok 91b3280f778cf6c5) (SAME)",
+   "print_part": "kit-n12-e62fb58e/BL-bogie-B-3.stl",
+   "print_sha256": "d871335660d3f7ffc9818a47c6dc18b8c6dce07cc12c36424b2be3468c42a657",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     22612,
+     22612
+    ],
+    "vol": [
+     134.5482,
+     134.5482
+    ],
+    "area": [
+     357.0833,
+     357.0833
+    ],
+    "dvol_rel": 2.2709842643741303e-08,
+    "darea_rel": 6.862539529682558e-08,
+    "dlam_rel": 1.228544091451072e-07,
+    "dedge_max": 1.4939882619469103e-05,
+    "rot_det": 1.0,
+    "rot_deg": 90.07,
+    "verts": [
+     11314,
+     11314
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 7.754011439384398e-06,
+    "dmax_print_to_body": 7.754011439384398e-06,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 3.887428369894009e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 3.887428369894009e-06,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "BL-bogie-B-alloy [Table]",
+   "source": "n12/gear/kitrows/kit-n12/BL-bogie-B__table__alloy.stl",
+   "source_sha256": "fa5092d86cdaaae397070e7c13ae3cba553b56e163f9e627170fbcb9d73255e3",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/BL-bogie-B__table__alloy.stl fa5092d86cda = kit-n12-e62fb58e BL-bogie-B-3.stl in the body frame of N12 gear n12/gear/e1/prod/stl/body/BL-bogie-B__table__alloy.stl 22d63aaf7d67 (n12/gear/e1/prod assembly-ready.ok 22d63aaf7d67f221) (SAME)",
+   "print_part": "kit-n12-e62fb58e/BL-bogie-B-3.stl",
+   "print_sha256": "d871335660d3f7ffc9818a47c6dc18b8c6dce07cc12c36424b2be3468c42a657",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     22612,
+     22612
+    ],
+    "vol": [
+     134.5483,
+     134.5482
+    ],
+    "area": [
+     357.0833,
+     357.0833
+    ],
+    "dvol_rel": 9.399050897161507e-08,
+    "darea_rel": 2.9277902642037495e-08,
+    "dlam_rel": 2.4837304771334116e-08,
+    "dedge_max": 8.344650699321221e-07,
+    "rot_det": 1.0,
+    "rot_deg": 90.0,
+    "verts": [
+     11314,
+     11314
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 5.565367061590655e-07,
+    "dmax_print_to_body": 5.565367061590655e-07,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 1.5305947499361117e-07,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 1.5305947499361117e-07,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "BL-bogie-B-charcoal [Stand]",
+   "source": "n12/gear/kitrows/kit-n12/BL-bogie-B__hang__charcoal.stl",
+   "source_sha256": "250e2ee68ea0d249a75f62e47758369691db4cd3ddfb9cc30b173a41efa9415d",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/BL-bogie-B__hang__charcoal.stl 250e2ee68ea0 = kit-n12-e62fb58e BL-bogie-B-2.stl in the body frame of N12 gear n12/gear/e1/prod/stl/body/BL-bogie-B__hang__charcoal.stl a76989658ee7 (n12/gear/e1/prod assembly-ready.ok a76989658ee711b1) (SAME)",
+   "print_part": "kit-n12-e62fb58e/BL-bogie-B-2.stl",
+   "print_sha256": "cff536c4f0ac7ecdcaee78bf025739a03c871467df95b59a0b4ab90a6433ab24",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     27648,
+     27648
+    ],
+    "vol": [
+     276.0847,
+     276.0846
+    ],
+    "area": [
+     384.8312,
+     384.8312
+    ],
+    "dvol_rel": 1.6802235577868627e-07,
+    "darea_rel": 4.88260940072062e-08,
+    "dlam_rel": 1.7439217023248088e-08,
+    "dedge_max": 1.3667097410324791e-05,
+    "rot_det": 1.0,
+    "rot_deg": 177.172,
+    "verts": [
+     13830,
+     13830
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 7.67458982144961e-06,
+    "dmax_print_to_body": 7.67458982144961e-06,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 3.882988726273102e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 3.882988726273102e-06,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "BL-bogie-B-charcoal [Table]",
+   "source": "n12/gear/kitrows/kit-n12/BL-bogie-B__table__charcoal.stl",
+   "source_sha256": "05d321100d865342befe26d79393a1ab5c9857174a4ffe7c64cd78ae00f49d1e",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/BL-bogie-B__table__charcoal.stl 05d321100d86 = kit-n12-e62fb58e BL-bogie-B-2.stl in the body frame of N12 gear n12/gear/e1/prod/stl/body/BL-bogie-B__table__charcoal.stl bfe66fdffdca (n12/gear/e1/prod assembly-ready.ok bfe66fdffdca6724) (SAME)",
+   "print_part": "kit-n12-e62fb58e/BL-bogie-B-2.stl",
+   "print_sha256": "cff536c4f0ac7ecdcaee78bf025739a03c871467df95b59a0b4ab90a6433ab24",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     27648,
+     27648
+    ],
+    "vol": [
+     276.0846,
+     276.0846
+    ],
+    "area": [
+     384.8312,
+     384.8312
+    ],
+    "dvol_rel": 4.739730893778768e-08,
+    "darea_rel": 2.586498239123932e-10,
+    "dlam_rel": 9.862662833429393e-09,
+    "dedge_max": 8.344650268554688e-07,
+    "rot_det": 1.0,
+    "rot_deg": 90.0,
+    "verts": [
+     13830,
+     13830
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 5.192307017044618e-07,
+    "dmax_print_to_body": 5.192307017044618e-07,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 3.231133455010937e-07,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 3.231133455010937e-07,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "BL-leg-lower-alloy [Stand]",
+   "source": "n12/gear/kitrows/kit-n12/BL-leg-lower__fixed__alloy.stl",
+   "source_sha256": "62dec9f2c25fbbead95407eed9d5943a40a4e390b504ab3830bb280e696d5044",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/BL-leg-lower__fixed__alloy.stl 62dec9f2c25f = kit-n12-e62fb58e BL-leg-lower-3.stl in the body frame of N12 gear n12/gear/e1/prod/stl/body/BL-leg-lower__fixed__alloy.stl 8e41cd044a31 (n12/gear/e1/prod assembly-ready.ok 8e41cd044a314576) (SAME)",
+   "print_part": "kit-n12-e62fb58e/BL-leg-lower-3.stl",
+   "print_sha256": "18c259d1c1c8a88a5b88bdc64667564ae7836e8462e0e5eefad4306960e5b907",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     2904,
+     2904
+    ],
+    "vol": [
+     36.9522,
+     36.9522
+    ],
+    "area": [
+     129.9983,
+     129.9983
+    ],
+    "dvol_rel": 6.063556285001654e-08,
+    "darea_rel": 6.953373826364114e-09,
+    "dlam_rel": 4.212370894026465e-08,
+    "dedge_max": 8.344650268554688e-07,
+    "rot_det": 1.0,
+    "rot_deg": 180.0,
+    "verts": [
+     1452,
+     1452
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 9.037641532240499e-07,
+    "dmax_print_to_body": 9.037641532240499e-07,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 3.4668383304548505e-07,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 3.4668383304548505e-07,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "BL-leg-lower-alloy [Table]",
+   "source": "n12/gear/kitrows/kit-n12/BL-leg-lower__fixed__alloy.stl",
+   "source_sha256": "62dec9f2c25fbbead95407eed9d5943a40a4e390b504ab3830bb280e696d5044",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/BL-leg-lower__fixed__alloy.stl 62dec9f2c25f = kit-n12-e62fb58e BL-leg-lower-3.stl in the body frame of N12 gear n12/gear/e1/prod/stl/body/BL-leg-lower__fixed__alloy.stl 8e41cd044a31 (n12/gear/e1/prod assembly-ready.ok 8e41cd044a314576) (SAME)",
+   "print_part": "kit-n12-e62fb58e/BL-leg-lower-3.stl",
+   "print_sha256": "18c259d1c1c8a88a5b88bdc64667564ae7836e8462e0e5eefad4306960e5b907",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     2904,
+     2904
+    ],
+    "vol": [
+     36.9522,
+     36.9522
+    ],
+    "area": [
+     129.9983,
+     129.9983
+    ],
+    "dvol_rel": 6.063556285001654e-08,
+    "darea_rel": 6.953373826364114e-09,
+    "dlam_rel": 4.212370894026465e-08,
+    "dedge_max": 8.344650268554688e-07,
+    "rot_det": 1.0,
+    "rot_deg": 180.0,
+    "verts": [
+     1452,
+     1452
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 9.037641532240499e-07,
+    "dmax_print_to_body": 9.037641532240499e-07,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 3.4668383304548505e-07,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 3.4668383304548505e-07,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "BL-leg-upper-white [Stand]",
+   "source": "n12/gear/kitrows/kit-n12/BL-leg-upper__fixed__white.stl",
+   "source_sha256": "d66b77a2961a24aaf3cb5bd81001e06b8061ac140800825ccbcd04b1aa5b9d74",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/BL-leg-upper__fixed__white.stl d66b77a2961a = kit-n12-e62fb58e BL-leg-upper-1.stl in the body frame of N12 gear n12/gear/e1/prod/stl/body/BL-leg-upper__fixed__white.stl 9b879dbdb57a (n12/gear/e1/prod assembly-ready.ok 9b879dbdb57aed9d) (SAME)",
+   "print_part": "kit-n12-e62fb58e/BL-leg-upper-1.stl",
+   "print_sha256": "c3e93bf8cbd98e5958a19f3759fe130fa298f276db935591098552d083825938",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     6562,
+     6562
+    ],
+    "vol": [
+     37.7701,
+     37.7702
+    ],
+    "area": [
+     103.1468,
+     103.1469
+    ],
+    "dvol_rel": 2.778511501180658e-06,
+    "darea_rel": 7.57906670987039e-07,
+    "dlam_rel": 1.1003710652720196e-06,
+    "dedge_max": 1.1448327124883445e-05,
+    "rot_det": 1.0,
+    "rot_deg": 0.0,
+    "verts": [
+     3283,
+     3283
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 6.865049912381609e-06,
+    "dmax_print_to_body": 6.865049912381609e-06,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 5.006061969723384e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 5.006061969723384e-06,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "BL-leg-upper-white [Table]",
+   "source": "n12/gear/kitrows/kit-n12/BL-leg-upper__fixed__white.stl",
+   "source_sha256": "d66b77a2961a24aaf3cb5bd81001e06b8061ac140800825ccbcd04b1aa5b9d74",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/BL-leg-upper__fixed__white.stl d66b77a2961a = kit-n12-e62fb58e BL-leg-upper-1.stl in the body frame of N12 gear n12/gear/e1/prod/stl/body/BL-leg-upper__fixed__white.stl 9b879dbdb57a (n12/gear/e1/prod assembly-ready.ok 9b879dbdb57aed9d) (SAME)",
+   "print_part": "kit-n12-e62fb58e/BL-leg-upper-1.stl",
+   "print_sha256": "c3e93bf8cbd98e5958a19f3759fe130fa298f276db935591098552d083825938",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     6562,
+     6562
+    ],
+    "vol": [
+     37.7701,
+     37.7702
+    ],
+    "area": [
+     103.1468,
+     103.1469
+    ],
+    "dvol_rel": 2.778511501180658e-06,
+    "darea_rel": 7.57906670987039e-07,
+    "dlam_rel": 1.1003710652720196e-06,
+    "dedge_max": 1.1448327124883445e-05,
+    "rot_det": 1.0,
+    "rot_deg": 0.0,
+    "verts": [
+     3283,
+     3283
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 6.865049912381609e-06,
+    "dmax_print_to_body": 6.865049912381609e-06,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 5.006061969723384e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 5.006061969723384e-06,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "BR-bogie-A-alloy [Stand]",
+   "source": "n12/gear/kitrows/kit-n12/BR-bogie-A__hang__alloy.stl",
+   "source_sha256": "0142dff6b24c5e670bb63d76489cc66dcd2c2cbf6652c2ecf2cb1d0373c78217",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/BR-bogie-A__hang__alloy.stl 0142dff6b24c = kit-n12-e62fb58e BR-bogie-A-3.stl in the body frame of N12 gear n12/gear/e1/prod/stl/body/BR-bogie-A__hang__alloy.stl fa9aaf50e9f2 (n12/gear/e1/prod assembly-ready.ok fa9aaf50e9f2483a) (SAME)",
+   "print_part": "kit-n12-e62fb58e/BR-bogie-A-3.stl",
+   "print_sha256": "4c3d66c582049afdecde045383b6cd61f1366b32512254fadb3eeca8506bd234",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     23008,
+     23008
+    ],
+    "vol": [
+     154.8737,
+     154.8737
+    ],
+    "area": [
+     371.1711,
+     371.171
+    ],
+    "dvol_rel": 8.886305243312037e-08,
+    "darea_rel": 8.818486853315019e-08,
+    "dlam_rel": 2.783910453681612e-08,
+    "dedge_max": 1.4492266478427496e-05,
+    "rot_det": 1.0,
+    "rot_deg": 90.07,
+    "verts": [
+     11512,
+     11512
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 7.777479122707197e-06,
+    "dmax_print_to_body": 7.777479122707197e-06,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 3.835258435624152e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 3.835258435624152e-06,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "BR-bogie-A-alloy [Table]",
+   "source": "n12/gear/kitrows/kit-n12/BR-bogie-A__table__alloy.stl",
+   "source_sha256": "1e1c11f1b7fc6f305a23eda35ead36e57a932a8350fa805fd764be326533ff3c",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/BR-bogie-A__table__alloy.stl 1e1c11f1b7fc = kit-n12-e62fb58e BR-bogie-A-3.stl in the body frame of N12 gear n12/gear/e1/prod/stl/body/BR-bogie-A__table__alloy.stl f85f3c045efd (n12/gear/e1/prod assembly-ready.ok f85f3c045efda966) (SAME)",
+   "print_part": "kit-n12-e62fb58e/BR-bogie-A-3.stl",
+   "print_sha256": "4c3d66c582049afdecde045383b6cd61f1366b32512254fadb3eeca8506bd234",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     23008,
+     23008
+    ],
+    "vol": [
+     154.8737,
+     154.8737
+    ],
+    "area": [
+     371.171,
+     371.171
+    ],
+    "dvol_rel": 1.9314383860881257e-08,
+    "darea_rel": 1.0478638328864262e-08,
+    "dlam_rel": 9.119866581288009e-09,
+    "dedge_max": 1.1771917343139648e-06,
+    "rot_det": 1.0,
+    "rot_deg": 90.0,
+    "verts": [
+     11512,
+     11512
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 9.953264784286575e-07,
+    "dmax_print_to_body": 9.953264784286575e-07,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 1.361791673607779e-07,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 1.361791673607779e-07,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "BR-bogie-A-charcoal [Stand]",
+   "source": "n12/gear/kitrows/kit-n12/BR-bogie-A__hang__charcoal.stl",
+   "source_sha256": "0142be409697d86ee53598d01fd696f3dd9d727c29379a2be8a89fdab2efee0b",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/BR-bogie-A__hang__charcoal.stl 0142be409697 = kit-n12-e62fb58e BR-bogie-A-2.stl in the body frame of N12 gear n12/gear/e1/prod/stl/body/BR-bogie-A__hang__charcoal.stl 2415b664d8af (n12/gear/e1/prod assembly-ready.ok 2415b664d8af7b04) (SAME)",
+   "print_part": "kit-n12-e62fb58e/BR-bogie-A-2.stl",
+   "print_sha256": "7a6de834c32e4323cd4110a852a3bda08285bb2bdd72c8bcaf38dba008675dbf",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     27648,
+     27648
+    ],
+    "vol": [
+     276.0846,
+     276.0846
+    ],
+    "area": [
+     384.8312,
+     384.8312
+    ],
+    "dvol_rel": 2.1478188891168458e-07,
+    "darea_rel": 2.1377775922417687e-08,
+    "dlam_rel": 2.69715115919626e-08,
+    "dedge_max": 1.320145931504868e-05,
+    "rot_det": 1.0,
+    "rot_deg": 90.07,
+    "verts": [
+     13830,
+     13830
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 7.728818988422821e-06,
+    "dmax_print_to_body": 7.728818988422821e-06,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 3.7844138055691745e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 3.7844138055691745e-06,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "BR-bogie-A-charcoal [Table]",
+   "source": "n12/gear/kitrows/kit-n12/BR-bogie-A__table__charcoal.stl",
+   "source_sha256": "a9124376e463b770246cfe266712b6fe00627ac3afa860d416754cff5c8df459",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/BR-bogie-A__table__charcoal.stl a9124376e463 = kit-n12-e62fb58e BR-bogie-A-2.stl in the body frame of N12 gear n12/gear/e1/prod/stl/body/BR-bogie-A__table__charcoal.stl 27c40e224369 (n12/gear/e1/prod assembly-ready.ok 27c40e2243691c49) (SAME)",
+   "print_part": "kit-n12-e62fb58e/BR-bogie-A-2.stl",
+   "print_sha256": "7a6de834c32e4323cd4110a852a3bda08285bb2bdd72c8bcaf38dba008675dbf",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     27648,
+     27648
+    ],
+    "vol": [
+     276.0846,
+     276.0846
+    ],
+    "area": [
+     384.8312,
+     384.8312
+    ],
+    "dvol_rel": 9.244230013901238e-08,
+    "darea_rel": 2.093165080499732e-08,
+    "dlam_rel": 4.1268010808146125e-09,
+    "dedge_max": 7.103336837760432e-07,
+    "rot_det": 1.0,
+    "rot_deg": 180.0,
+    "verts": [
+     13830,
+     13830
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 8.926037265790085e-07,
+    "dmax_print_to_body": 8.926037265790085e-07,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 3.561603831645649e-07,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 3.561603831645649e-07,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "BR-bogie-B-alloy [Stand]",
+   "source": "n12/gear/kitrows/kit-n12/BR-bogie-B__hang__alloy.stl",
+   "source_sha256": "591ce98d2101a90a71ad5812907e7e81d760bfdb64d3e3740cbc827365f4f256",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/BR-bogie-B__hang__alloy.stl 591ce98d2101 = kit-n12-e62fb58e BR-bogie-B-3.stl in the body frame of N12 gear n12/gear/e1/prod/stl/body/BR-bogie-B__hang__alloy.stl 46791463be57 (n12/gear/e1/prod assembly-ready.ok 46791463be572ecb) (SAME)",
+   "print_part": "kit-n12-e62fb58e/BR-bogie-B-3.stl",
+   "print_sha256": "300eacb72b1225b37a8c5a1b88f416cb48e499f2789d7b265342db76dc58dea0",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     22608,
+     22608
+    ],
+    "vol": [
+     134.5483,
+     134.5483
+    ],
+    "area": [
+     357.0833,
+     357.0832
+    ],
+    "dvol_rel": 1.4436819389602515e-07,
+    "darea_rel": 1.181343080555844e-07,
+    "dlam_rel": 4.937926691291597e-08,
+    "dedge_max": 1.4779607915960113e-05,
+    "rot_det": 1.0,
+    "rot_deg": 90.07,
+    "verts": [
+     11312,
+     11312
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 7.780041392801276e-06,
+    "dmax_print_to_body": 7.780041392801276e-06,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 3.835995400092084e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 3.835995400092084e-06,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "BR-bogie-B-alloy [Table]",
+   "source": "n12/gear/kitrows/kit-n12/BR-bogie-B__table__alloy.stl",
+   "source_sha256": "00941bfb2945a7832e183f6cbde4adb31b1a9a867d0993b07475d426b36eac24",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/BR-bogie-B__table__alloy.stl 00941bfb2945 = kit-n12-e62fb58e BR-bogie-B-3.stl in the body frame of N12 gear n12/gear/e1/prod/stl/body/BR-bogie-B__table__alloy.stl 28e036b3d847 (n12/gear/e1/prod assembly-ready.ok 28e036b3d84768e5) (SAME)",
+   "print_part": "kit-n12-e62fb58e/BR-bogie-B-3.stl",
+   "print_sha256": "300eacb72b1225b37a8c5a1b88f416cb48e499f2789d7b265342db76dc58dea0",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     22608,
+     22608
+    ],
+    "vol": [
+     134.5483,
+     134.5483
+    ],
+    "area": [
+     357.0833,
+     357.0832
+    ],
+    "dvol_rel": 1.5396754953142275e-07,
+    "darea_rel": 6.300840101190419e-08,
+    "dlam_rel": 2.918071602614676e-08,
+    "dedge_max": 8.344650268554688e-07,
+    "rot_det": 1.0,
+    "rot_deg": 90.0,
+    "verts": [
+     11312,
+     11312
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 6.192531530173469e-07,
+    "dmax_print_to_body": 6.192531530173469e-07,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 1.3454119906305313e-07,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 1.3454119906305313e-07,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "BR-bogie-B-charcoal [Stand]",
+   "source": "n12/gear/kitrows/kit-n12/BR-bogie-B__hang__charcoal.stl",
+   "source_sha256": "e47af944bbdeb22d51d71a0572102d447611f618fc1ca4b5e8c88c03b1f238d9",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/BR-bogie-B__hang__charcoal.stl e47af944bbde = kit-n12-e62fb58e BR-bogie-B-2.stl in the body frame of N12 gear n12/gear/e1/prod/stl/body/BR-bogie-B__hang__charcoal.stl aff7949ac6c1 (n12/gear/e1/prod assembly-ready.ok aff7949ac6c1fd60) (SAME)",
+   "print_part": "kit-n12-e62fb58e/BR-bogie-B-2.stl",
+   "print_sha256": "0359ba9f69a470d3c22c82e8d088cd3e35f4ca1a6d6d5a8344f4980edd995315",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     27648,
+     27648
+    ],
+    "vol": [
+     276.0846,
+     276.0846
+    ],
+    "area": [
+     384.8312,
+     384.8312
+    ],
+    "dvol_rel": 9.279302094928291e-08,
+    "darea_rel": 6.005516550460788e-08,
+    "dlam_rel": 1.2954718162117975e-08,
+    "dedge_max": 1.4093123921837813e-05,
+    "rot_det": 1.0,
+    "rot_deg": 177.172,
+    "verts": [
+     13830,
+     13830
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 7.648524143337032e-06,
+    "dmax_print_to_body": 7.648524143337032e-06,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 3.853705939443976e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 3.853705939443976e-06,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "BR-bogie-B-charcoal [Table]",
+   "source": "n12/gear/kitrows/kit-n12/BR-bogie-B__table__charcoal.stl",
+   "source_sha256": "b16ededff8359b9bb64a74b17c11c033967f63fb82380f1ccac0c8bd57d6701f",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/BR-bogie-B__table__charcoal.stl b16ededff835 = kit-n12-e62fb58e BR-bogie-B-2.stl in the body frame of N12 gear n12/gear/e1/prod/stl/body/BR-bogie-B__table__charcoal.stl f9399e54b347 (n12/gear/e1/prod assembly-ready.ok f9399e54b347cdec) (SAME)",
+   "print_part": "kit-n12-e62fb58e/BR-bogie-B-2.stl",
+   "print_sha256": "0359ba9f69a470d3c22c82e8d088cd3e35f4ca1a6d6d5a8344f4980edd995315",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     27648,
+     27648
+    ],
+    "vol": [
+     276.0846,
+     276.0846
+    ],
+    "area": [
+     384.8312,
+     384.8312
+    ],
+    "dvol_rel": 8.040985688552407e-08,
+    "darea_rel": 3.091618496803634e-08,
+    "dlam_rel": 9.247701873838852e-09,
+    "dedge_max": 8.344650268554688e-07,
+    "rot_det": 1.0,
+    "rot_deg": 90.0,
+    "verts": [
+     13830,
+     13830
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 5.01751433488714e-07,
+    "dmax_print_to_body": 5.01751433488714e-07,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 3.0308324979724913e-07,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 3.0308324979724913e-07,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "BR-leg-lower-alloy [Stand]",
+   "source": "n12/gear/kitrows/kit-n12/BR-leg-lower__fixed__alloy.stl",
+   "source_sha256": "000b546712dc4e06623e28ad663f29f0f138f777faef83e5da7b641f0e0bf560",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/BR-leg-lower__fixed__alloy.stl 000b546712dc = kit-n12-e62fb58e BR-leg-lower-3.stl in the body frame of N12 gear n12/gear/e1/prod/stl/body/BR-leg-lower__fixed__alloy.stl 7a2652a00a1a (n12/gear/e1/prod assembly-ready.ok 7a2652a00a1a64bc) (SAME)",
+   "print_part": "kit-n12-e62fb58e/BR-leg-lower-3.stl",
+   "print_sha256": "5784360b27003080ebe172d241b13f0f2beec28d685879277b3c4baee85669ed",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     2904,
+     2904
+    ],
+    "vol": [
+     36.9522,
+     36.9522
+    ],
+    "area": [
+     129.9983,
+     129.9983
+    ],
+    "dvol_rel": 1.7994284422092584e-07,
+    "darea_rel": 1.0300176006248681e-07,
+    "dlam_rel": 6.861164945143624e-08,
+    "dedge_max": 8.940696716308594e-07,
+    "rot_det": 1.0,
+    "rot_deg": 90.0,
+    "verts": [
+     1452,
+     1452
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 6.809102331875135e-07,
+    "dmax_print_to_body": 6.809102331875135e-07,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 2.979138451866855e-07,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 2.979138451866855e-07,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "BR-leg-lower-alloy [Table]",
+   "source": "n12/gear/kitrows/kit-n12/BR-leg-lower__fixed__alloy.stl",
+   "source_sha256": "000b546712dc4e06623e28ad663f29f0f138f777faef83e5da7b641f0e0bf560",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/BR-leg-lower__fixed__alloy.stl 000b546712dc = kit-n12-e62fb58e BR-leg-lower-3.stl in the body frame of N12 gear n12/gear/e1/prod/stl/body/BR-leg-lower__fixed__alloy.stl 7a2652a00a1a (n12/gear/e1/prod assembly-ready.ok 7a2652a00a1a64bc) (SAME)",
+   "print_part": "kit-n12-e62fb58e/BR-leg-lower-3.stl",
+   "print_sha256": "5784360b27003080ebe172d241b13f0f2beec28d685879277b3c4baee85669ed",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     2904,
+     2904
+    ],
+    "vol": [
+     36.9522,
+     36.9522
+    ],
+    "area": [
+     129.9983,
+     129.9983
+    ],
+    "dvol_rel": 1.7994284422092584e-07,
+    "darea_rel": 1.0300176006248681e-07,
+    "dlam_rel": 6.861164945143624e-08,
+    "dedge_max": 8.940696716308594e-07,
+    "rot_det": 1.0,
+    "rot_deg": 90.0,
+    "verts": [
+     1452,
+     1452
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 6.809102331875135e-07,
+    "dmax_print_to_body": 6.809102331875135e-07,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 2.979138451866855e-07,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 2.979138451866855e-07,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "BR-leg-upper-white [Stand]",
+   "source": "n12/gear/kitrows/kit-n12/BR-leg-upper__fixed__white.stl",
+   "source_sha256": "10f42602c5ced0d82ec7bd471975097c32017ef423ef44699c80fc98e18da1bc",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/BR-leg-upper__fixed__white.stl 10f42602c5ce = kit-n12-e62fb58e BR-leg-upper-1.stl in the body frame of N12 gear n12/gear/e1/prod/stl/body/BR-leg-upper__fixed__white.stl 8810ae4bffe5 (n12/gear/e1/prod assembly-ready.ok 8810ae4bffe55b91) (SAME)",
+   "print_part": "kit-n12-e62fb58e/BR-leg-upper-1.stl",
+   "print_sha256": "b24112008586b3718c6381a7cf00fa9e20d3e89a3cada80d33830d8208eff69d",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     6562,
+     6562
+    ],
+    "vol": [
+     37.7701,
+     37.7702
+    ],
+    "area": [
+     103.1468,
+     103.1469
+    ],
+    "dvol_rel": 2.9027519774032437e-06,
+    "darea_rel": 8.262125877625137e-07,
+    "dlam_rel": 1.080650504106537e-06,
+    "dedge_max": 1.1448591079449982e-05,
+    "rot_det": 1.0,
+    "rot_deg": 0.0,
+    "verts": [
+     3283,
+     3283
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 5.890686482214808e-06,
+    "dmax_print_to_body": 5.890686482214808e-06,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 2.0456838421804076e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 2.0456838421804076e-06,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "BR-leg-upper-white [Table]",
+   "source": "n12/gear/kitrows/kit-n12/BR-leg-upper__fixed__white.stl",
+   "source_sha256": "10f42602c5ced0d82ec7bd471975097c32017ef423ef44699c80fc98e18da1bc",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/BR-leg-upper__fixed__white.stl 10f42602c5ce = kit-n12-e62fb58e BR-leg-upper-1.stl in the body frame of N12 gear n12/gear/e1/prod/stl/body/BR-leg-upper__fixed__white.stl 8810ae4bffe5 (n12/gear/e1/prod assembly-ready.ok 8810ae4bffe55b91) (SAME)",
+   "print_part": "kit-n12-e62fb58e/BR-leg-upper-1.stl",
+   "print_sha256": "b24112008586b3718c6381a7cf00fa9e20d3e89a3cada80d33830d8208eff69d",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     6562,
+     6562
+    ],
+    "vol": [
+     37.7701,
+     37.7702
+    ],
+    "area": [
+     103.1468,
+     103.1469
+    ],
+    "dvol_rel": 2.9027519774032437e-06,
+    "darea_rel": 8.262125877625137e-07,
+    "dlam_rel": 1.080650504106537e-06,
+    "dedge_max": 1.1448591079449982e-05,
+    "rot_det": 1.0,
+    "rot_deg": 0.0,
+    "verts": [
+     3283,
+     3283
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 5.890686482214808e-06,
+    "dmax_print_to_body": 5.890686482214808e-06,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 2.0456838421804076e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 2.0456838421804076e-06,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "Forward-spar-3 [Stand]",
+   "source": "n12/gear/kitrows/kit-n12/Forward-spar-3.stl",
+   "source_sha256": "30c2345c10c5a9b5dfa9bc4892aaf5c1faa4d7132842df9aaced4993624b5267",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/Forward-spar-3.stl 30c2345c10c5 = kit-n12-e62fb58e Forward-spar-3.stl in the body frame of N11 kit-b18 row n10/air/a3/blend/airframe/Forward-spar-3.stl 5862eb0886f6 (SAME)",
+   "print_part": "kit-n12-e62fb58e/Forward-spar-3.stl",
+   "print_sha256": "0ccb249798e659e20161d08480b4b06368484a9e24550105e3e624dcdf5f93ba",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     16,
+     16
+    ],
+    "vol": [
+     1307.7936,
+     1307.7937
+    ],
+    "area": [
+     1279.8844,
+     1279.8844
+    ],
+    "dvol_rel": 8.570534777876878e-08,
+    "darea_rel": 2.4454579009389e-08,
+    "dlam_rel": 4.067755074155337e-09,
+    "dedge_max": 2.384185791015625e-07,
+    "rot_det": 1.0,
+    "rot_deg": 90.0,
+    "verts": [
+     10,
+     10
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 1.5564626815171433e-07,
+    "dmax_print_to_body": 1.5564626815171433e-07,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 1.12511006065292e-07,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 1.12511006065292e-07,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "Forward-spar-3 [Table]",
+   "source": "n12/gear/kitrows/kit-n12/Forward-spar-3.stl",
+   "source_sha256": "30c2345c10c5a9b5dfa9bc4892aaf5c1faa4d7132842df9aaced4993624b5267",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/Forward-spar-3.stl 30c2345c10c5 = kit-n12-e62fb58e Forward-spar-3.stl in the body frame of N11 kit-b18 row n10/air/a3/blend/airframe/Forward-spar-3.stl 5862eb0886f6 (SAME)",
+   "print_part": "kit-n12-e62fb58e/Forward-spar-3.stl",
+   "print_sha256": "0ccb249798e659e20161d08480b4b06368484a9e24550105e3e624dcdf5f93ba",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     16,
+     16
+    ],
+    "vol": [
+     1307.7936,
+     1307.7937
+    ],
+    "area": [
+     1279.8844,
+     1279.8844
+    ],
+    "dvol_rel": 8.570534777876878e-08,
+    "darea_rel": 2.4454579009389e-08,
+    "dlam_rel": 4.067755074155337e-09,
+    "dedge_max": 2.384185791015625e-07,
+    "rot_det": 1.0,
+    "rot_deg": 90.0,
+    "verts": [
+     10,
+     10
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 1.5564626815171433e-07,
+    "dmax_print_to_body": 1.5564626815171433e-07,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 1.12511006065292e-07,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 1.12511006065292e-07,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "GP7270-InL-1 [Stand]",
+   "source": "n12/gear/kitrows/kit-n12/GP7270-InL-1.stl",
+   "source_sha256": "f5910f2831f116ad02b72a9c4ddc517cd656f436bd1f9e90b22eb8c4df0c4ef0",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/GP7270-InL-1.stl f5910f2831f1 = kit-n12-e62fb58e GP7270-InL-1.stl in the body frame of N11 kit-b18 row n10/air/a3/blend/airframe/GP7270-InL-1.stl f1830af988fc (DIFFERS)",
+   "print_part": "kit-n12-e62fb58e/GP7270-InL-1.stl",
+   "print_sha256": "48eea838f424f38eef880774727c06ed08409ee04a2b43a00651d08189e695c8",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     7654,
+     7654
+    ],
+    "vol": [
+     3461.7925,
+     3461.7929
+    ],
+    "area": [
+     3735.3317,
+     3735.3322
+    ],
+    "dvol_rel": 1.0589978406794717e-07,
+    "darea_rel": 1.464514917423443e-07,
+    "dlam_rel": 7.719980589170338e-08,
+    "dedge_max": 1.335142785174881e-05,
+    "rot_det": 1.0,
+    "rot_deg": 90.0,
+    "verts": [
+     3801,
+     3824
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 9.456963944332316e-06,
+    "dmax_print_to_body": 9.456963944332316e-06,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 2.4846572353107303e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 2.4845006891538614e-06,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "GP7270-InL-1 [Table]",
+   "source": "n12/gear/kitrows/kit-n12/GP7270-InL-1.stl",
+   "source_sha256": "f5910f2831f116ad02b72a9c4ddc517cd656f436bd1f9e90b22eb8c4df0c4ef0",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/GP7270-InL-1.stl f5910f2831f1 = kit-n12-e62fb58e GP7270-InL-1.stl in the body frame of N11 kit-b18 row n10/air/a3/blend/airframe/GP7270-InL-1.stl f1830af988fc (DIFFERS)",
+   "print_part": "kit-n12-e62fb58e/GP7270-InL-1.stl",
+   "print_sha256": "48eea838f424f38eef880774727c06ed08409ee04a2b43a00651d08189e695c8",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     7654,
+     7654
+    ],
+    "vol": [
+     3461.7925,
+     3461.7929
+    ],
+    "area": [
+     3735.3317,
+     3735.3322
+    ],
+    "dvol_rel": 1.0589978406794717e-07,
+    "darea_rel": 1.464514917423443e-07,
+    "dlam_rel": 7.719980589170338e-08,
+    "dedge_max": 1.335142785174881e-05,
+    "rot_det": 1.0,
+    "rot_deg": 90.0,
+    "verts": [
+     3801,
+     3824
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 9.456963944332316e-06,
+    "dmax_print_to_body": 9.456963944332316e-06,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 2.4846572353107303e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 2.4845006891538614e-06,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "GP7270-InL-2 [Stand]",
+   "source": "n12/gear/kitrows/kit-n12/GP7270-InL-2.stl",
+   "source_sha256": "d1c661c4ea96a9bd71ef54bd88b1f4cd6c4a3d70346931a46c960e006bee0127",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/GP7270-InL-2.stl d1c661c4ea96 = kit-n12-e62fb58e GP7270-InL-2.stl in the body frame of N11 kit-b18 row n10/air/a3/blend/airframe/GP7270-InL-2.stl aee385d5cc9c (DIFFERS)",
+   "print_part": "kit-n12-e62fb58e/GP7270-InL-2.stl",
+   "print_sha256": "25c58dcaa7ef4db43c305304c848887fd94f9c76fcb38a00a5954fc5b6dd6bca",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     4052,
+     4052
+    ],
+    "vol": [
+     232.2268,
+     232.2264
+    ],
+    "area": [
+     481.1258,
+     481.1256
+    ],
+    "dvol_rel": 1.697788530075841e-06,
+    "darea_rel": 4.077268848916417e-07,
+    "dlam_rel": 3.223759002120826e-07,
+    "dedge_max": 7.0378942484961016e-06,
+    "rot_det": 1.0,
+    "rot_deg": 98.421,
+    "verts": [
+     2025,
+     2030
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 5.556308586513382e-06,
+    "dmax_print_to_body": 5.556308586513382e-06,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 2.949417403681025e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 2.950496235247421e-06,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "GP7270-InL-2 [Table]",
+   "source": "n12/gear/kitrows/kit-n12/GP7270-InL-2.stl",
+   "source_sha256": "d1c661c4ea96a9bd71ef54bd88b1f4cd6c4a3d70346931a46c960e006bee0127",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/GP7270-InL-2.stl d1c661c4ea96 = kit-n12-e62fb58e GP7270-InL-2.stl in the body frame of N11 kit-b18 row n10/air/a3/blend/airframe/GP7270-InL-2.stl aee385d5cc9c (DIFFERS)",
+   "print_part": "kit-n12-e62fb58e/GP7270-InL-2.stl",
+   "print_sha256": "25c58dcaa7ef4db43c305304c848887fd94f9c76fcb38a00a5954fc5b6dd6bca",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     4052,
+     4052
+    ],
+    "vol": [
+     232.2268,
+     232.2264
+    ],
+    "area": [
+     481.1258,
+     481.1256
+    ],
+    "dvol_rel": 1.697788530075841e-06,
+    "darea_rel": 4.077268848916417e-07,
+    "dlam_rel": 3.223759002120826e-07,
+    "dedge_max": 7.0378942484961016e-06,
+    "rot_det": 1.0,
+    "rot_deg": 98.421,
+    "verts": [
+     2025,
+     2030
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 5.556308586513382e-06,
+    "dmax_print_to_body": 5.556308586513382e-06,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 2.949417403681025e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 2.950496235247421e-06,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "GP7270-InL-3 [Stand]",
+   "source": "n12/gear/kitrows/kit-n12/GP7270-InL-3.stl",
+   "source_sha256": "702f33e661f41e1c050f375791b3061bffd55495e489f5d5e9ab786f7bc08a92",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/GP7270-InL-3.stl 702f33e661f4 = kit-n12-e62fb58e GP7270-InL-3.stl in the body frame of N11 kit-b18 row n10/air/a3/blend/airframe/GP7270-InL-3.stl aa540b075bea (SAME)",
+   "print_part": "kit-n12-e62fb58e/GP7270-InL-3.stl",
+   "print_sha256": "08ea6f37e612b63ec51727450c25ebfdbb9bbd834ed4205393325b39cbba3445",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     5956,
+     5956
+    ],
+    "vol": [
+     1262.7854,
+     1262.7852
+    ],
+    "area": [
+     2238.9152,
+     2238.9151
+    ],
+    "dvol_rel": 1.1948314232070708e-07,
+    "darea_rel": 5.160438286815496e-08,
+    "dlam_rel": 4.2410120773644065e-07,
+    "dedge_max": 1.3351133778538582e-05,
+    "rot_det": 1.0,
+    "rot_deg": 90.0,
+    "verts": [
+     2976,
+     2976
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 7.191600891033541e-06,
+    "dmax_print_to_body": 7.191600891033541e-06,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 2.2985412210651542e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 2.2985412210651542e-06,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "GP7270-InL-3 [Table]",
+   "source": "n12/gear/kitrows/kit-n12/GP7270-InL-3.stl",
+   "source_sha256": "702f33e661f41e1c050f375791b3061bffd55495e489f5d5e9ab786f7bc08a92",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/GP7270-InL-3.stl 702f33e661f4 = kit-n12-e62fb58e GP7270-InL-3.stl in the body frame of N11 kit-b18 row n10/air/a3/blend/airframe/GP7270-InL-3.stl aa540b075bea (SAME)",
+   "print_part": "kit-n12-e62fb58e/GP7270-InL-3.stl",
+   "print_sha256": "08ea6f37e612b63ec51727450c25ebfdbb9bbd834ed4205393325b39cbba3445",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     5956,
+     5956
+    ],
+    "vol": [
+     1262.7854,
+     1262.7852
+    ],
+    "area": [
+     2238.9152,
+     2238.9151
+    ],
+    "dvol_rel": 1.1948314232070708e-07,
+    "darea_rel": 5.160438286815496e-08,
+    "dlam_rel": 4.2410120773644065e-07,
+    "dedge_max": 1.3351133778538582e-05,
+    "rot_det": 1.0,
+    "rot_deg": 90.0,
+    "verts": [
+     2976,
+     2976
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 7.191600891033541e-06,
+    "dmax_print_to_body": 7.191600891033541e-06,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 2.2985412210651542e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 2.2985412210651542e-06,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "GP7270-InR-1 [Stand]",
+   "source": "n12/gear/kitrows/kit-n12/GP7270-InR-1.stl",
+   "source_sha256": "f4be1420c95d8a036dc292fd45bbb5fc4b740cefdc2045fc90dc25836c4c04b7",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/GP7270-InR-1.stl f4be1420c95d = kit-n12-e62fb58e GP7270-InR-1.stl in the body frame of N11 kit-b18 row n10/air/a3/blend/airframe/GP7270-InR-1.stl 06a7cd6101ad (DIFFERS)",
+   "print_part": "kit-n12-e62fb58e/GP7270-InR-1.stl",
+   "print_sha256": "9bcced4309fb29734b20a0d7c01d961d10e1239cbe36ced49c48543c5f84b5e7",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     7642,
+     7642
+    ],
+    "vol": [
+     3461.7904,
+     3461.7907
+    ],
+    "area": [
+     3735.3341,
+     3735.3345
+    ],
+    "dvol_rel": 8.05786951632859e-08,
+    "darea_rel": 1.28902421268662e-07,
+    "dlam_rel": 8.141300229008606e-08,
+    "dedge_max": 1.33514404296875e-05,
+    "rot_det": 1.0,
+    "rot_deg": 90.0,
+    "verts": [
+     3791,
+     3818
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 7.716713996637484e-06,
+    "dmax_print_to_body": 7.716713996637484e-06,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 1.9594419285721024e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 1.9604879941456096e-06,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "GP7270-InR-1 [Table]",
+   "source": "n12/gear/kitrows/kit-n12/GP7270-InR-1.stl",
+   "source_sha256": "f4be1420c95d8a036dc292fd45bbb5fc4b740cefdc2045fc90dc25836c4c04b7",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/GP7270-InR-1.stl f4be1420c95d = kit-n12-e62fb58e GP7270-InR-1.stl in the body frame of N11 kit-b18 row n10/air/a3/blend/airframe/GP7270-InR-1.stl 06a7cd6101ad (DIFFERS)",
+   "print_part": "kit-n12-e62fb58e/GP7270-InR-1.stl",
+   "print_sha256": "9bcced4309fb29734b20a0d7c01d961d10e1239cbe36ced49c48543c5f84b5e7",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     7642,
+     7642
+    ],
+    "vol": [
+     3461.7904,
+     3461.7907
+    ],
+    "area": [
+     3735.3341,
+     3735.3345
+    ],
+    "dvol_rel": 8.05786951632859e-08,
+    "darea_rel": 1.28902421268662e-07,
+    "dlam_rel": 8.141300229008606e-08,
+    "dedge_max": 1.33514404296875e-05,
+    "rot_det": 1.0,
+    "rot_deg": 90.0,
+    "verts": [
+     3791,
+     3818
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 7.716713996637484e-06,
+    "dmax_print_to_body": 7.716713996637484e-06,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 1.9594419285721024e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 1.9604879941456096e-06,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "GP7270-InR-2 [Stand]",
+   "source": "n12/gear/kitrows/kit-n12/GP7270-InR-2.stl",
+   "source_sha256": "a5317e917092e4c0615bc2da3a9fc9d5b474eefc27d1c3261a1a6b87d251b63d",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/GP7270-InR-2.stl a5317e917092 = kit-n12-e62fb58e GP7270-InR-2.stl in the body frame of N11 kit-b18 row n10/air/a3/blend/airframe/GP7270-InR-2.stl ee602fe6f076 (DIFFERS)",
+   "print_part": "kit-n12-e62fb58e/GP7270-InR-2.stl",
+   "print_sha256": "3b3e8d240a401273ab663b2b96433c25de9dc5fe3f5f98de3a9a41fd3dccb95f",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     4052,
+     4052
+    ],
+    "vol": [
+     232.2268,
+     232.2264
+    ],
+    "area": [
+     481.1258,
+     481.1256
+    ],
+    "dvol_rel": 1.774519292259038e-06,
+    "darea_rel": 4.6339147712611154e-07,
+    "dlam_rel": 3.391556859659251e-07,
+    "dedge_max": 6.67572021484375e-06,
+    "rot_det": 1.0,
+    "rot_deg": 120.0,
+    "verts": [
+     2023,
+     2030
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 4.319906551553366e-06,
+    "dmax_print_to_body": 4.319906551553366e-06,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 2.0077477922018988e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 2.006905940036736e-06,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "GP7270-InR-2 [Table]",
+   "source": "n12/gear/kitrows/kit-n12/GP7270-InR-2.stl",
+   "source_sha256": "a5317e917092e4c0615bc2da3a9fc9d5b474eefc27d1c3261a1a6b87d251b63d",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/GP7270-InR-2.stl a5317e917092 = kit-n12-e62fb58e GP7270-InR-2.stl in the body frame of N11 kit-b18 row n10/air/a3/blend/airframe/GP7270-InR-2.stl ee602fe6f076 (DIFFERS)",
+   "print_part": "kit-n12-e62fb58e/GP7270-InR-2.stl",
+   "print_sha256": "3b3e8d240a401273ab663b2b96433c25de9dc5fe3f5f98de3a9a41fd3dccb95f",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     4052,
+     4052
+    ],
+    "vol": [
+     232.2268,
+     232.2264
+    ],
+    "area": [
+     481.1258,
+     481.1256
+    ],
+    "dvol_rel": 1.774519292259038e-06,
+    "darea_rel": 4.6339147712611154e-07,
+    "dlam_rel": 3.391556859659251e-07,
+    "dedge_max": 6.67572021484375e-06,
+    "rot_det": 1.0,
+    "rot_deg": 120.0,
+    "verts": [
+     2023,
+     2030
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 4.319906551553366e-06,
+    "dmax_print_to_body": 4.319906551553366e-06,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 2.0077477922018988e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 2.006905940036736e-06,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "GP7270-InR-3 [Stand]",
+   "source": "n12/gear/kitrows/kit-n12/GP7270-InR-3.stl",
+   "source_sha256": "29f0be6eab07a0b0373cd234e6c9cbb2f4090c6457e31ea5f832284d53336ca8",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/GP7270-InR-3.stl 29f0be6eab07 = kit-n12-e62fb58e GP7270-InR-3.stl in the body frame of N11 kit-b18 row n10/air/a3/blend/airframe/GP7270-InR-3.stl f8eb0d5940b5 (SAME)",
+   "print_part": "kit-n12-e62fb58e/GP7270-InR-3.stl",
+   "print_sha256": "8659b0cd4333dc476ac95db1b71208d5120206c739441148f50702752cb2d7fc",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     5970,
+     5970
+    ],
+    "vol": [
+     1262.7859,
+     1262.7856
+    ],
+    "area": [
+     2238.9145,
+     2238.9143
+    ],
+    "dvol_rel": 1.6440597464806952e-07,
+    "darea_rel": 9.009041373686666e-08,
+    "dlam_rel": 4.848594097920838e-07,
+    "dedge_max": 1.3351133778538582e-05,
+    "rot_det": 1.0,
+    "rot_deg": 90.0,
+    "verts": [
+     2983,
+     2983
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 7.606387282383299e-06,
+    "dmax_print_to_body": 7.606387282383299e-06,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 2.326697801477385e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 2.326697801477385e-06,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "GP7270-InR-3 [Table]",
+   "source": "n12/gear/kitrows/kit-n12/GP7270-InR-3.stl",
+   "source_sha256": "29f0be6eab07a0b0373cd234e6c9cbb2f4090c6457e31ea5f832284d53336ca8",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/GP7270-InR-3.stl 29f0be6eab07 = kit-n12-e62fb58e GP7270-InR-3.stl in the body frame of N11 kit-b18 row n10/air/a3/blend/airframe/GP7270-InR-3.stl f8eb0d5940b5 (SAME)",
+   "print_part": "kit-n12-e62fb58e/GP7270-InR-3.stl",
+   "print_sha256": "8659b0cd4333dc476ac95db1b71208d5120206c739441148f50702752cb2d7fc",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     5970,
+     5970
+    ],
+    "vol": [
+     1262.7859,
+     1262.7856
+    ],
+    "area": [
+     2238.9145,
+     2238.9143
+    ],
+    "dvol_rel": 1.6440597464806952e-07,
+    "darea_rel": 9.009041373686666e-08,
+    "dlam_rel": 4.848594097920838e-07,
+    "dedge_max": 1.3351133778538582e-05,
+    "rot_det": 1.0,
+    "rot_deg": 90.0,
+    "verts": [
+     2983,
+     2983
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 7.606387282383299e-06,
+    "dmax_print_to_body": 7.606387282383299e-06,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 2.326697801477385e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 2.326697801477385e-06,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "GP7270-OutL-1 [Stand]",
+   "source": "n12/gear/kitrows/kit-n12/GP7270-OutL-1.stl",
+   "source_sha256": "c1c7ed93c1148c72df4c59fc210a921904d514fcbce952b3eed1f81ef6223249",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/GP7270-OutL-1.stl c1c7ed93c114 = kit-n12-e62fb58e GP7270-OutL-1.stl in the body frame of N11 kit-b18 row n10/air/a3/blend/airframe/GP7270-OutL-1.stl 345dcd71fb7e (DIFFERS)",
+   "print_part": "kit-n12-e62fb58e/GP7270-OutL-1.stl",
+   "print_sha256": "fc0ffde8d11b2554783705f0fec69a06209e54345a2295c7ee7d99f55ec5aa74",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     7714,
+     7714
+    ],
+    "vol": [
+     3463.1181,
+     3463.1175
+    ],
+    "area": [
+     3736.689,
+     3736.6867
+    ],
+    "dvol_rel": 1.5710495237212004e-07,
+    "darea_rel": 6.093379590379293e-07,
+    "dlam_rel": 1.610911853385503e-07,
+    "dedge_max": 1.5958652970105014e-05,
+    "rot_det": 1.0,
+    "rot_deg": 90.0,
+    "verts": [
+     3812,
+     3854
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 1.0408594943445169e-05,
+    "dmax_print_to_body": 1.0408594943445169e-05,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 5.158554835481599e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 5.160543261813293e-06,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "GP7270-OutL-1 [Table]",
+   "source": "n12/gear/kitrows/kit-n12/GP7270-OutL-1.stl",
+   "source_sha256": "c1c7ed93c1148c72df4c59fc210a921904d514fcbce952b3eed1f81ef6223249",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/GP7270-OutL-1.stl c1c7ed93c114 = kit-n12-e62fb58e GP7270-OutL-1.stl in the body frame of N11 kit-b18 row n10/air/a3/blend/airframe/GP7270-OutL-1.stl 345dcd71fb7e (DIFFERS)",
+   "print_part": "kit-n12-e62fb58e/GP7270-OutL-1.stl",
+   "print_sha256": "fc0ffde8d11b2554783705f0fec69a06209e54345a2295c7ee7d99f55ec5aa74",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     7714,
+     7714
+    ],
+    "vol": [
+     3463.1181,
+     3463.1175
+    ],
+    "area": [
+     3736.689,
+     3736.6867
+    ],
+    "dvol_rel": 1.5710495237212004e-07,
+    "darea_rel": 6.093379590379293e-07,
+    "dlam_rel": 1.610911853385503e-07,
+    "dedge_max": 1.5958652970105014e-05,
+    "rot_det": 1.0,
+    "rot_deg": 90.0,
+    "verts": [
+     3812,
+     3854
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 1.0408594943445169e-05,
+    "dmax_print_to_body": 1.0408594943445169e-05,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 5.158554835481599e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 5.160543261813293e-06,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "GP7270-OutL-2 [Stand]",
+   "source": "n12/gear/kitrows/kit-n12/GP7270-OutL-2.stl",
+   "source_sha256": "02d7adf1d8ff7edc425fb401186b593894eac4beefa93746ef5a204173dc2bb6",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/GP7270-OutL-2.stl 02d7adf1d8ff = kit-n12-e62fb58e GP7270-OutL-2.stl in the body frame of N11 kit-b18 row n10/air/a3/blend/airframe/GP7270-OutL-2.stl 9a075d6e8276 (DIFFERS)",
+   "print_part": "kit-n12-e62fb58e/GP7270-OutL-2.stl",
+   "print_sha256": "5210a8556b144392d54316762570158d902b5a4195531f8a8e0240040b4bb1a1",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     4052,
+     4052
+    ],
+    "vol": [
+     232.2269,
+     232.2261
+    ],
+    "area": [
+     481.1262,
+     481.1254
+    ],
+    "dvol_rel": 3.284090779725847e-06,
+    "darea_rel": 1.6385020653611224e-06,
+    "dlam_rel": 1.1860736711553067e-06,
+    "dedge_max": 1.4498233391280202e-05,
+    "rot_det": 1.0,
+    "rot_deg": 90.0,
+    "verts": [
+     2028,
+     2030
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 9.376544351854286e-06,
+    "dmax_print_to_body": 9.376544351854286e-06,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 5.145085571985648e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 5.143056195620501e-06,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "GP7270-OutL-2 [Table]",
+   "source": "n12/gear/kitrows/kit-n12/GP7270-OutL-2.stl",
+   "source_sha256": "02d7adf1d8ff7edc425fb401186b593894eac4beefa93746ef5a204173dc2bb6",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/GP7270-OutL-2.stl 02d7adf1d8ff = kit-n12-e62fb58e GP7270-OutL-2.stl in the body frame of N11 kit-b18 row n10/air/a3/blend/airframe/GP7270-OutL-2.stl 9a075d6e8276 (DIFFERS)",
+   "print_part": "kit-n12-e62fb58e/GP7270-OutL-2.stl",
+   "print_sha256": "5210a8556b144392d54316762570158d902b5a4195531f8a8e0240040b4bb1a1",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     4052,
+     4052
+    ],
+    "vol": [
+     232.2269,
+     232.2261
+    ],
+    "area": [
+     481.1262,
+     481.1254
+    ],
+    "dvol_rel": 3.284090779725847e-06,
+    "darea_rel": 1.6385020653611224e-06,
+    "dlam_rel": 1.1860736711553067e-06,
+    "dedge_max": 1.4498233391280202e-05,
+    "rot_det": 1.0,
+    "rot_deg": 90.0,
+    "verts": [
+     2028,
+     2030
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 9.376544351854286e-06,
+    "dmax_print_to_body": 9.376544351854286e-06,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 5.145085571985648e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 5.143056195620501e-06,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "GP7270-OutL-3 [Stand]",
+   "source": "n12/gear/kitrows/kit-n12/GP7270-OutL-3.stl",
+   "source_sha256": "0d144279757ac0a69c1703766f02d798928a880f76d2d0db860c4d0c516e5f87",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/GP7270-OutL-3.stl 0d144279757a = kit-n12-e62fb58e GP7270-OutL-3.stl in the body frame of N11 kit-b18 row n10/air/a3/blend/airframe/GP7270-OutL-3.stl f6c091f33ea9 (DIFFERS)",
+   "print_part": "kit-n12-e62fb58e/GP7270-OutL-3.stl",
+   "print_sha256": "f4bbbc07bec9be284aaa3e9221d3bf2c98d84a972e361fe80cf4e743c47cfc1b",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     45788,
+     45788
+    ],
+    "vol": [
+     1252.3931,
+     1252.3932
+    ],
+    "area": [
+     2131.0161,
+     2131.0151
+    ],
+    "dvol_rel": 7.619851935757869e-08,
+    "darea_rel": 4.976065502598844e-07,
+    "dlam_rel": 6.094233318137709e-07,
+    "dedge_max": 1.584015430158847e-05,
+    "rot_det": 1.0,
+    "rot_deg": 90.0,
+    "verts": [
+     22894,
+     22894
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 9.304154386734812e-06,
+    "dmax_print_to_body": 9.304154386734812e-06,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 5.5691826235075575e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 5.5691826235075575e-06,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "GP7270-OutL-3 [Table]",
+   "source": "n12/gear/kitrows/kit-n12/GP7270-OutL-3.stl",
+   "source_sha256": "0d144279757ac0a69c1703766f02d798928a880f76d2d0db860c4d0c516e5f87",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/GP7270-OutL-3.stl 0d144279757a = kit-n12-e62fb58e GP7270-OutL-3.stl in the body frame of N11 kit-b18 row n10/air/a3/blend/airframe/GP7270-OutL-3.stl f6c091f33ea9 (DIFFERS)",
+   "print_part": "kit-n12-e62fb58e/GP7270-OutL-3.stl",
+   "print_sha256": "f4bbbc07bec9be284aaa3e9221d3bf2c98d84a972e361fe80cf4e743c47cfc1b",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     45788,
+     45788
+    ],
+    "vol": [
+     1252.3931,
+     1252.3932
+    ],
+    "area": [
+     2131.0161,
+     2131.0151
+    ],
+    "dvol_rel": 7.619851935757869e-08,
+    "darea_rel": 4.976065502598844e-07,
+    "dlam_rel": 6.094233318137709e-07,
+    "dedge_max": 1.584015430158847e-05,
+    "rot_det": 1.0,
+    "rot_deg": 90.0,
+    "verts": [
+     22894,
+     22894
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 9.304154386734812e-06,
+    "dmax_print_to_body": 9.304154386734812e-06,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 5.5691826235075575e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 5.5691826235075575e-06,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "GP7270-OutR-1 [Stand]",
+   "source": "n12/gear/kitrows/kit-n12/GP7270-OutR-1.stl",
+   "source_sha256": "107392edd7ccf35bdc4fe2b43c9b0263d3c160ea68cf26148e311a66b7f93457",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/GP7270-OutR-1.stl 107392edd7cc = kit-n12-e62fb58e GP7270-OutR-1.stl in the body frame of N11 kit-b18 row n10/air/a3/blend/airframe/GP7270-OutR-1.stl 2512b62dda68 (DIFFERS)",
+   "print_part": "kit-n12-e62fb58e/GP7270-OutR-1.stl",
+   "print_sha256": "aa529f266fff53ba0473cff3afa301b39e9e9d6538a35437cbcdfecad0432435",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     7702,
+     7702
+    ],
+    "vol": [
+     3463.1152,
+     3463.1163
+    ],
+    "area": [
+     3736.6885,
+     3736.688
+    ],
+    "dvol_rel": 3.3547312379939806e-07,
+    "darea_rel": 1.2959805593483758e-07,
+    "dlam_rel": 4.3991548362482006e-07,
+    "dedge_max": 1.4277698066722522e-05,
+    "rot_det": 1.0,
+    "rot_deg": 90.0,
+    "verts": [
+     3795,
+     3848
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 9.436570811559953e-06,
+    "dmax_print_to_body": 9.438735869699434e-06,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 5.902863857771876e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 5.9041766390807364e-06,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "GP7270-OutR-1 [Table]",
+   "source": "n12/gear/kitrows/kit-n12/GP7270-OutR-1.stl",
+   "source_sha256": "107392edd7ccf35bdc4fe2b43c9b0263d3c160ea68cf26148e311a66b7f93457",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/GP7270-OutR-1.stl 107392edd7cc = kit-n12-e62fb58e GP7270-OutR-1.stl in the body frame of N11 kit-b18 row n10/air/a3/blend/airframe/GP7270-OutR-1.stl 2512b62dda68 (DIFFERS)",
+   "print_part": "kit-n12-e62fb58e/GP7270-OutR-1.stl",
+   "print_sha256": "aa529f266fff53ba0473cff3afa301b39e9e9d6538a35437cbcdfecad0432435",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     7702,
+     7702
+    ],
+    "vol": [
+     3463.1152,
+     3463.1163
+    ],
+    "area": [
+     3736.6885,
+     3736.688
+    ],
+    "dvol_rel": 3.3547312379939806e-07,
+    "darea_rel": 1.2959805593483758e-07,
+    "dlam_rel": 4.3991548362482006e-07,
+    "dedge_max": 1.4277698066722522e-05,
+    "rot_det": 1.0,
+    "rot_deg": 90.0,
+    "verts": [
+     3795,
+     3848
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 9.436570811559953e-06,
+    "dmax_print_to_body": 9.438735869699434e-06,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 5.902863857771876e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 5.9041766390807364e-06,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "GP7270-OutR-2 [Stand]",
+   "source": "n12/gear/kitrows/kit-n12/GP7270-OutR-2.stl",
+   "source_sha256": "75a3215ac10af5e6a2f0c65cb5ccf2fd4d22bc4e287dfca2675e6c5482f101f1",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/GP7270-OutR-2.stl 75a3215ac10a = kit-n12-e62fb58e GP7270-OutR-2.stl in the body frame of N11 kit-b18 row n10/air/a3/blend/airframe/GP7270-OutR-2.stl 31eb4d5d0693 (DIFFERS)",
+   "print_part": "kit-n12-e62fb58e/GP7270-OutR-2.stl",
+   "print_sha256": "56d5cdabce6cf95da5c3b981b3d72bbf5e1552dfba2dae659fbefcf899225fdd",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     4052,
+     4052
+    ],
+    "vol": [
+     232.2271,
+     232.2262
+    ],
+    "area": [
+     481.1263,
+     481.1253
+    ],
+    "dvol_rel": 3.714087244620066e-06,
+    "darea_rel": 1.938897351488864e-06,
+    "dlam_rel": 1.3737660739910209e-06,
+    "dedge_max": 1.4669959662150234e-05,
+    "rot_det": 1.0,
+    "rot_deg": 164.142,
+    "verts": [
+     2025,
+     2030
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 1.0579499281158202e-05,
+    "dmax_print_to_body": 1.0579499281158202e-05,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 5.175840805314509e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 5.177526941026478e-06,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "GP7270-OutR-2 [Table]",
+   "source": "n12/gear/kitrows/kit-n12/GP7270-OutR-2.stl",
+   "source_sha256": "75a3215ac10af5e6a2f0c65cb5ccf2fd4d22bc4e287dfca2675e6c5482f101f1",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/GP7270-OutR-2.stl 75a3215ac10a = kit-n12-e62fb58e GP7270-OutR-2.stl in the body frame of N11 kit-b18 row n10/air/a3/blend/airframe/GP7270-OutR-2.stl 31eb4d5d0693 (DIFFERS)",
+   "print_part": "kit-n12-e62fb58e/GP7270-OutR-2.stl",
+   "print_sha256": "56d5cdabce6cf95da5c3b981b3d72bbf5e1552dfba2dae659fbefcf899225fdd",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     4052,
+     4052
+    ],
+    "vol": [
+     232.2271,
+     232.2262
+    ],
+    "area": [
+     481.1263,
+     481.1253
+    ],
+    "dvol_rel": 3.714087244620066e-06,
+    "darea_rel": 1.938897351488864e-06,
+    "dlam_rel": 1.3737660739910209e-06,
+    "dedge_max": 1.4669959662150234e-05,
+    "rot_det": 1.0,
+    "rot_deg": 164.142,
+    "verts": [
+     2025,
+     2030
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 1.0579499281158202e-05,
+    "dmax_print_to_body": 1.0579499281158202e-05,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 5.175840805314509e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 5.177526941026478e-06,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "GP7270-OutR-3 [Stand]",
+   "source": "n12/gear/kitrows/kit-n12/GP7270-OutR-3.stl",
+   "source_sha256": "ce2b6bc7545a6c477d8220c09112a506cec67da27fa99f58e2bd78bfada0d526",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/GP7270-OutR-3.stl ce2b6bc7545a = kit-n12-e62fb58e GP7270-OutR-3.stl in the body frame of N11 kit-b18 row n10/air/a3/blend/airframe/GP7270-OutR-3.stl ca0df55c58cf (DIFFERS)",
+   "print_part": "kit-n12-e62fb58e/GP7270-OutR-3.stl",
+   "print_sha256": "77171bd12f727a7bdc0752dd7d2a342dccf46992778dde5fe5cbe52daab0f15d",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     46760,
+     46760
+    ],
+    "vol": [
+     1252.3942,
+     1252.3936
+    ],
+    "area": [
+     2131.0891,
+     2131.0878
+    ],
+    "dvol_rel": 4.454839978285475e-07,
+    "darea_rel": 6.456027450208227e-07,
+    "dlam_rel": 3.242300170422894e-07,
+    "dedge_max": 1.5447172496005357e-05,
+    "rot_det": 1.0,
+    "rot_deg": 90.0,
+    "verts": [
+     23380,
+     23380
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 1.0374201998336948e-05,
+    "dmax_print_to_body": 1.0374201998336948e-05,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 4.599447880625926e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 4.599447880625926e-06,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "GP7270-OutR-3 [Table]",
+   "source": "n12/gear/kitrows/kit-n12/GP7270-OutR-3.stl",
+   "source_sha256": "ce2b6bc7545a6c477d8220c09112a506cec67da27fa99f58e2bd78bfada0d526",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/GP7270-OutR-3.stl ce2b6bc7545a = kit-n12-e62fb58e GP7270-OutR-3.stl in the body frame of N11 kit-b18 row n10/air/a3/blend/airframe/GP7270-OutR-3.stl ca0df55c58cf (DIFFERS)",
+   "print_part": "kit-n12-e62fb58e/GP7270-OutR-3.stl",
+   "print_sha256": "77171bd12f727a7bdc0752dd7d2a342dccf46992778dde5fe5cbe52daab0f15d",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     46760,
+     46760
+    ],
+    "vol": [
+     1252.3942,
+     1252.3936
+    ],
+    "area": [
+     2131.0891,
+     2131.0878
+    ],
+    "dvol_rel": 4.454839978285475e-07,
+    "darea_rel": 6.456027450208227e-07,
+    "dlam_rel": 3.242300170422894e-07,
+    "dedge_max": 1.5447172496005357e-05,
+    "rot_det": 1.0,
+    "rot_deg": 90.0,
+    "verts": [
+     23380,
+     23380
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 1.0374201998336948e-05,
+    "dmax_print_to_body": 1.0374201998336948e-05,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 4.599447880625926e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 4.599447880625926e-06,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "N-doors [Stand]",
+   "source": "n12/gear/kitrows/kit-n12/N-doors.stl",
+   "source_sha256": "6f1d3e82168230254d0c29b375aef46e265564cbc04f2bedefbf63003893079c",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/N-doors.stl 6f1d3e821682 = kit-n12-e62fb58e N-doors-1.stl in the body frame of N11 kit-b18 row n10/air/a3/blend/airframe/N-doors.stl 6d9723f0b540 (SAME)",
+   "print_part": "kit-n12-e62fb58e/N-doors-1.stl",
+   "print_sha256": "b847c2321c63b621447cfe202844b469240de02aecc42f0d6353e325673a8215",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     11146,
+     11146
+    ],
+    "vol": [
+     85.629,
+     85.629
+    ],
+    "area": [
+     246.8487,
+     246.8487
+    ],
+    "dvol_rel": 3.6059644712645272e-09,
+    "darea_rel": 4.9745021577919783e-08,
+    "dlam_rel": 1.092873657311654e-07,
+    "dedge_max": 1.9595114560400084e-06,
+    "rot_det": 1.0,
+    "rot_deg": 0.0,
+    "verts": [
+     5570,
+     5570
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 1.6428768899493337e-06,
+    "dmax_print_to_body": 1.6428768899493337e-06,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 3.327331788975502e-07,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 3.327331788975502e-07,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "N-doors [Table]",
+   "source": "n12/gear/kitrows/kit-n12/N-doors.stl",
+   "source_sha256": "6f1d3e82168230254d0c29b375aef46e265564cbc04f2bedefbf63003893079c",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/N-doors.stl 6f1d3e821682 = kit-n12-e62fb58e N-doors-1.stl in the body frame of N11 kit-b18 row n10/air/a3/blend/airframe/N-doors.stl 6d9723f0b540 (SAME)",
+   "print_part": "kit-n12-e62fb58e/N-doors-1.stl",
+   "print_sha256": "b847c2321c63b621447cfe202844b469240de02aecc42f0d6353e325673a8215",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     11146,
+     11146
+    ],
+    "vol": [
+     85.629,
+     85.629
+    ],
+    "area": [
+     246.8487,
+     246.8487
+    ],
+    "dvol_rel": 3.6059644712645272e-09,
+    "darea_rel": 4.9745021577919783e-08,
+    "dlam_rel": 1.092873657311654e-07,
+    "dedge_max": 1.9595114560400084e-06,
+    "rot_det": 1.0,
+    "rot_deg": 0.0,
+    "verts": [
+     5570,
+     5570
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 1.6428768899493337e-06,
+    "dmax_print_to_body": 1.6428768899493337e-06,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 3.327331788975502e-07,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 3.327331788975502e-07,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "N-leg-alloy [Stand]",
+   "source": "n12/gear/kitrows/kit-n12/N-leg__fixed__alloy.stl",
+   "source_sha256": "022a9d4fd52ae0fb3dc5428f18353c6efa8fc596742579bb40ad421754b36188",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/N-leg__fixed__alloy.stl 022a9d4fd52a = kit-n12-e62fb58e N-leg-3.stl in the body frame of N12 gear n12/gear/e1/prod/stl/body/N-leg__fixed__alloy.stl d8f2fda56018 (n12/gear/e1/prod assembly-ready.ok d8f2fda560183ada) (SAME)",
+   "print_part": "kit-n12-e62fb58e/N-leg-3.stl",
+   "print_sha256": "16e0da45c3bf62b35d00d9af9ae87b18044adb612eb84765ef2bbd5e8e191ffb",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     804,
+     804
+    ],
+    "vol": [
+     13.5984,
+     13.5984
+    ],
+    "area": [
+     51.2499,
+     51.2499
+    ],
+    "dvol_rel": 1.5168792293258547e-08,
+    "darea_rel": 9.39647434354391e-09,
+    "dlam_rel": 8.742063385824275e-09,
+    "dedge_max": 2.3681099925454419e-07,
+    "rot_det": 1.0,
+    "rot_deg": 0.0,
+    "verts": [
+     402,
+     402
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 1.9681976194025667e-07,
+    "dmax_print_to_body": 1.9681976194025667e-07,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 5.6858188181378625e-08,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 5.6858188181378625e-08,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "N-leg-alloy [Table]",
+   "source": "n12/gear/kitrows/kit-n12/N-leg__fixed__alloy.stl",
+   "source_sha256": "022a9d4fd52ae0fb3dc5428f18353c6efa8fc596742579bb40ad421754b36188",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/N-leg__fixed__alloy.stl 022a9d4fd52a = kit-n12-e62fb58e N-leg-3.stl in the body frame of N12 gear n12/gear/e1/prod/stl/body/N-leg__fixed__alloy.stl d8f2fda56018 (n12/gear/e1/prod assembly-ready.ok d8f2fda560183ada) (SAME)",
+   "print_part": "kit-n12-e62fb58e/N-leg-3.stl",
+   "print_sha256": "16e0da45c3bf62b35d00d9af9ae87b18044adb612eb84765ef2bbd5e8e191ffb",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     804,
+     804
+    ],
+    "vol": [
+     13.5984,
+     13.5984
+    ],
+    "area": [
+     51.2499,
+     51.2499
+    ],
+    "dvol_rel": 1.5168792293258547e-08,
+    "darea_rel": 9.39647434354391e-09,
+    "dlam_rel": 8.742063385824275e-09,
+    "dedge_max": 2.3681099925454419e-07,
+    "rot_det": 1.0,
+    "rot_deg": 0.0,
+    "verts": [
+     402,
+     402
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 1.9681976194025667e-07,
+    "dmax_print_to_body": 1.9681976194025667e-07,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 5.6858188181378625e-08,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 5.6858188181378625e-08,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "N-leg-white [Stand]",
+   "source": "n12/gear/kitrows/kit-n12/N-leg__fixed__white.stl",
+   "source_sha256": "8d82d49d0aee1515f8ad135c8428fa5cff52b5a45774b0c40524824b3e24b02e",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/N-leg__fixed__white.stl 8d82d49d0aee = kit-n12-e62fb58e N-leg-1.stl in the body frame of N12 gear n12/gear/e1/prod/stl/body/N-leg__fixed__white.stl 8039ec73faf7 (n12/gear/e1/prod assembly-ready.ok 8039ec73faf76c47) (SAME)",
+   "print_part": "kit-n12-e62fb58e/N-leg-1.stl",
+   "print_sha256": "4ca4312a8deb5ef25614dc56c4ae957976c07c7e80c1aef86f9918ed0eed53a3",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     2884,
+     2884
+    ],
+    "vol": [
+     93.7214,
+     93.7214
+    ],
+    "area": [
+     244.7207,
+     244.7206
+    ],
+    "dvol_rel": 5.9487691618228146e-08,
+    "darea_rel": 5.974711343488379e-08,
+    "dlam_rel": 3.6537529983309985e-08,
+    "dedge_max": 9.5367431640625e-07,
+    "rot_det": 1.0,
+    "rot_deg": 0.0,
+    "verts": [
+     1444,
+     1444
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 5.063551739791645e-07,
+    "dmax_print_to_body": 5.063551739791645e-07,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 4.5378943799044495e-07,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 4.5378943799044495e-07,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "N-leg-white [Table]",
+   "source": "n12/gear/kitrows/kit-n12/N-leg__fixed__white.stl",
+   "source_sha256": "8d82d49d0aee1515f8ad135c8428fa5cff52b5a45774b0c40524824b3e24b02e",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/N-leg__fixed__white.stl 8d82d49d0aee = kit-n12-e62fb58e N-leg-1.stl in the body frame of N12 gear n12/gear/e1/prod/stl/body/N-leg__fixed__white.stl 8039ec73faf7 (n12/gear/e1/prod assembly-ready.ok 8039ec73faf76c47) (SAME)",
+   "print_part": "kit-n12-e62fb58e/N-leg-1.stl",
+   "print_sha256": "4ca4312a8deb5ef25614dc56c4ae957976c07c7e80c1aef86f9918ed0eed53a3",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     2884,
+     2884
+    ],
+    "vol": [
+     93.7214,
+     93.7214
+    ],
+    "area": [
+     244.7207,
+     244.7206
+    ],
+    "dvol_rel": 5.9487691618228146e-08,
+    "darea_rel": 5.974711343488379e-08,
+    "dlam_rel": 3.6537529983309985e-08,
+    "dedge_max": 9.5367431640625e-07,
+    "rot_det": 1.0,
+    "rot_deg": 0.0,
+    "verts": [
+     1444,
+     1444
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 5.063551739791645e-07,
+    "dmax_print_to_body": 5.063551739791645e-07,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 4.5378943799044495e-07,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 4.5378943799044495e-07,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "N-wheel-L-alloy [Stand]",
+   "source": "n12/gear/kitrows/kit-n12/N-wheel-L__fixed__alloy.stl",
+   "source_sha256": "83a3fa3298ef52c9392e06ed60dbe5f468067b79415dadcf5fe18c7a7d74c0ce",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/N-wheel-L__fixed__alloy.stl 83a3fa3298ef = kit-n12-e62fb58e N-wheel-L-3.stl in the body frame of N12 gear n12/gear/e1/prod/stl/body/N-wheel-L__fixed__alloy.stl 6dff83db6e4b (n12/gear/e1/prod assembly-ready.ok 6dff83db6e4b7882) (SAME)",
+   "print_part": "kit-n12-e62fb58e/N-wheel-L-3.stl",
+   "print_sha256": "313ef782b884239d9e9e2cd7fbff2abfa40b5f23d8e68f39125c77c04e2e7524",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     1842,
+     1842
+    ],
+    "vol": [
+     4.1589,
+     4.1589
+    ],
+    "area": [
+     25.0212,
+     25.0212
+    ],
+    "dvol_rel": 1.7042727694773383e-08,
+    "darea_rel": 1.9741402023320958e-08,
+    "dlam_rel": 5.7267248794823086e-08,
+    "dedge_max": 1.9371509552001953e-07,
+    "rot_det": 1.0,
+    "rot_deg": 90.0,
+    "verts": [
+     923,
+     923
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 1.4684621102948804e-07,
+    "dmax_print_to_body": 1.4684621102948804e-07,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 5.5512412965081236e-08,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 5.5512412965081236e-08,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "N-wheel-L-alloy [Table]",
+   "source": "n12/gear/kitrows/kit-n12/N-wheel-L__fixed__alloy.stl",
+   "source_sha256": "83a3fa3298ef52c9392e06ed60dbe5f468067b79415dadcf5fe18c7a7d74c0ce",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/N-wheel-L__fixed__alloy.stl 83a3fa3298ef = kit-n12-e62fb58e N-wheel-L-3.stl in the body frame of N12 gear n12/gear/e1/prod/stl/body/N-wheel-L__fixed__alloy.stl 6dff83db6e4b (n12/gear/e1/prod assembly-ready.ok 6dff83db6e4b7882) (SAME)",
+   "print_part": "kit-n12-e62fb58e/N-wheel-L-3.stl",
+   "print_sha256": "313ef782b884239d9e9e2cd7fbff2abfa40b5f23d8e68f39125c77c04e2e7524",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     1842,
+     1842
+    ],
+    "vol": [
+     4.1589,
+     4.1589
+    ],
+    "area": [
+     25.0212,
+     25.0212
+    ],
+    "dvol_rel": 1.7042727694773383e-08,
+    "darea_rel": 1.9741402023320958e-08,
+    "dlam_rel": 5.7267248794823086e-08,
+    "dedge_max": 1.9371509552001953e-07,
+    "rot_det": 1.0,
+    "rot_deg": 90.0,
+    "verts": [
+     923,
+     923
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 1.4684621102948804e-07,
+    "dmax_print_to_body": 1.4684621102948804e-07,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 5.5512412965081236e-08,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 5.5512412965081236e-08,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "N-wheel-L-charcoal [Stand]",
+   "source": "n12/gear/kitrows/kit-n12/N-wheel-L__fixed__charcoal.stl",
+   "source_sha256": "3a77334feae51a6066d7eec3b3a4c4b2f90a7544d959484f9ec12c7e42a8496d",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/N-wheel-L__fixed__charcoal.stl 3a77334feae5 = kit-n12-e62fb58e N-wheel-L-2.stl in the body frame of N12 gear n12/gear/e1/prod/stl/body/N-wheel-L__fixed__charcoal.stl 4409a2d69e40 (n12/gear/e1/prod assembly-ready.ok 4409a2d69e40b065) (SAME)",
+   "print_part": "kit-n12-e62fb58e/N-wheel-L-2.stl",
+   "print_sha256": "46906b1d7e4ec31199630c7336652d8749ea5e185fe0717dcc4d73f3cbb35397",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     9524,
+     9524
+    ],
+    "vol": [
+     62.0663,
+     62.0663
+    ],
+    "area": [
+     108.5076,
+     108.5076
+    ],
+    "dvol_rel": 3.6077582754486332e-09,
+    "darea_rel": 1.1271016352350955e-08,
+    "dlam_rel": 7.882053627815349e-09,
+    "dedge_max": 1.202636292774173e-07,
+    "rot_det": 1.0,
+    "rot_deg": 90.0,
+    "verts": [
+     4762,
+     4762
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 1.25724366929491e-07,
+    "dmax_print_to_body": 1.25724366929491e-07,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 5.542959297117047e-08,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 5.542959297117047e-08,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "N-wheel-L-charcoal [Table]",
+   "source": "n12/gear/kitrows/kit-n12/N-wheel-L__fixed__charcoal.stl",
+   "source_sha256": "3a77334feae51a6066d7eec3b3a4c4b2f90a7544d959484f9ec12c7e42a8496d",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/N-wheel-L__fixed__charcoal.stl 3a77334feae5 = kit-n12-e62fb58e N-wheel-L-2.stl in the body frame of N12 gear n12/gear/e1/prod/stl/body/N-wheel-L__fixed__charcoal.stl 4409a2d69e40 (n12/gear/e1/prod assembly-ready.ok 4409a2d69e40b065) (SAME)",
+   "print_part": "kit-n12-e62fb58e/N-wheel-L-2.stl",
+   "print_sha256": "46906b1d7e4ec31199630c7336652d8749ea5e185fe0717dcc4d73f3cbb35397",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     9524,
+     9524
+    ],
+    "vol": [
+     62.0663,
+     62.0663
+    ],
+    "area": [
+     108.5076,
+     108.5076
+    ],
+    "dvol_rel": 3.6077582754486332e-09,
+    "darea_rel": 1.1271016352350955e-08,
+    "dlam_rel": 7.882053627815349e-09,
+    "dedge_max": 1.202636292774173e-07,
+    "rot_det": 1.0,
+    "rot_deg": 90.0,
+    "verts": [
+     4762,
+     4762
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 1.25724366929491e-07,
+    "dmax_print_to_body": 1.25724366929491e-07,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 5.542959297117047e-08,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 5.542959297117047e-08,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "N-wheel-R-alloy [Stand]",
+   "source": "n12/gear/kitrows/kit-n12/N-wheel-R__fixed__alloy.stl",
+   "source_sha256": "c882248af46c1ecc37accaf73c4333f3f9fc731c357e35e09c0d569ccdbd8cfb",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/N-wheel-R__fixed__alloy.stl c882248af46c = kit-n12-e62fb58e N-wheel-R-3.stl in the body frame of N12 gear n12/gear/e1/prod/stl/body/N-wheel-R__fixed__alloy.stl ec08ea544840 (n12/gear/e1/prod assembly-ready.ok ec08ea5448405ca5) (SAME)",
+   "print_part": "kit-n12-e62fb58e/N-wheel-R-3.stl",
+   "print_sha256": "d0eba0c19c2df91987f1150d508e339bc8c36ec445c75e6cbaa3fc47fa40f6df",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     1842,
+     1842
+    ],
+    "vol": [
+     4.1589,
+     4.1589
+    ],
+    "area": [
+     25.0212,
+     25.0212
+    ],
+    "dvol_rel": 4.777780980972146e-08,
+    "darea_rel": 3.276384685166363e-08,
+    "dlam_rel": 6.985174337943598e-08,
+    "dedge_max": 2.384185791015625e-07,
+    "rot_det": 1.0,
+    "rot_deg": 90.0,
+    "verts": [
+     923,
+     923
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 1.9558768193242043e-07,
+    "dmax_print_to_body": 1.9558768193242043e-07,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 1.06379373686356e-07,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 1.06379373686356e-07,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "N-wheel-R-alloy [Table]",
+   "source": "n12/gear/kitrows/kit-n12/N-wheel-R__fixed__alloy.stl",
+   "source_sha256": "c882248af46c1ecc37accaf73c4333f3f9fc731c357e35e09c0d569ccdbd8cfb",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/N-wheel-R__fixed__alloy.stl c882248af46c = kit-n12-e62fb58e N-wheel-R-3.stl in the body frame of N12 gear n12/gear/e1/prod/stl/body/N-wheel-R__fixed__alloy.stl ec08ea544840 (n12/gear/e1/prod assembly-ready.ok ec08ea5448405ca5) (SAME)",
+   "print_part": "kit-n12-e62fb58e/N-wheel-R-3.stl",
+   "print_sha256": "d0eba0c19c2df91987f1150d508e339bc8c36ec445c75e6cbaa3fc47fa40f6df",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     1842,
+     1842
+    ],
+    "vol": [
+     4.1589,
+     4.1589
+    ],
+    "area": [
+     25.0212,
+     25.0212
+    ],
+    "dvol_rel": 4.777780980972146e-08,
+    "darea_rel": 3.276384685166363e-08,
+    "dlam_rel": 6.985174337943598e-08,
+    "dedge_max": 2.384185791015625e-07,
+    "rot_det": 1.0,
+    "rot_deg": 90.0,
+    "verts": [
+     923,
+     923
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 1.9558768193242043e-07,
+    "dmax_print_to_body": 1.9558768193242043e-07,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 1.06379373686356e-07,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 1.06379373686356e-07,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "N-wheel-R-charcoal [Stand]",
+   "source": "n12/gear/kitrows/kit-n12/N-wheel-R__fixed__charcoal.stl",
+   "source_sha256": "4fef484b9ed2b59bcb8d34496c40aa4745de93a507037cc4217be71f91265bbe",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/N-wheel-R__fixed__charcoal.stl 4fef484b9ed2 = kit-n12-e62fb58e N-wheel-R-2.stl in the body frame of N12 gear n12/gear/e1/prod/stl/body/N-wheel-R__fixed__charcoal.stl d86ea03c60c1 (n12/gear/e1/prod assembly-ready.ok d86ea03c60c10ab0) (SAME)",
+   "print_part": "kit-n12-e62fb58e/N-wheel-R-2.stl",
+   "print_sha256": "667749232def5dbcab942515d90e3980f58bde3ea4e0d3d81022e002d175b2c2",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     9524,
+     9524
+    ],
+    "vol": [
+     62.0663,
+     62.0663
+    ],
+    "area": [
+     108.5076,
+     108.5076
+    ],
+    "dvol_rel": 4.217567488718517e-10,
+    "darea_rel": 9.574434780756045e-09,
+    "dlam_rel": 1.5134600216134526e-08,
+    "dedge_max": 1.2026356310812503e-07,
+    "rot_det": 1.0,
+    "rot_deg": 120.0,
+    "verts": [
+     4762,
+     4762
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 1.2306391515279302e-07,
+    "dmax_print_to_body": 1.2306391515279302e-07,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 5.676991965239868e-08,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 5.676991965239868e-08,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "N-wheel-R-charcoal [Table]",
+   "source": "n12/gear/kitrows/kit-n12/N-wheel-R__fixed__charcoal.stl",
+   "source_sha256": "4fef484b9ed2b59bcb8d34496c40aa4745de93a507037cc4217be71f91265bbe",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/N-wheel-R__fixed__charcoal.stl 4fef484b9ed2 = kit-n12-e62fb58e N-wheel-R-2.stl in the body frame of N12 gear n12/gear/e1/prod/stl/body/N-wheel-R__fixed__charcoal.stl d86ea03c60c1 (n12/gear/e1/prod assembly-ready.ok d86ea03c60c10ab0) (SAME)",
+   "print_part": "kit-n12-e62fb58e/N-wheel-R-2.stl",
+   "print_sha256": "667749232def5dbcab942515d90e3980f58bde3ea4e0d3d81022e002d175b2c2",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     9524,
+     9524
+    ],
+    "vol": [
+     62.0663,
+     62.0663
+    ],
+    "area": [
+     108.5076,
+     108.5076
+    ],
+    "dvol_rel": 4.217567488718517e-10,
+    "darea_rel": 9.574434780756045e-09,
+    "dlam_rel": 1.5134600216134526e-08,
+    "dedge_max": 1.2026356310812503e-07,
+    "rot_det": 1.0,
+    "rot_deg": 120.0,
+    "verts": [
+     4762,
+     4762
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 1.2306391515279302e-07,
+    "dmax_print_to_body": 1.2306391515279302e-07,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 5.676991965239868e-08,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 5.676991965239868e-08,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "Stabilizer-L-3 [Stand]",
+   "source": "n12/gear/kitrows/kit-n12/Stabilizer-L-3.stl",
+   "source_sha256": "8000f87409ac6500ca2d469dc589b445e9f041785a8de9874f81710b7992fa50",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/Stabilizer-L-3.stl 8000f87409ac = kit-n12-e62fb58e Stabilizer-L-3.stl in the body frame of handoff n11/air/t1/w4/B-P2/body/Stabilizer-L-3.stl 6356252106ec (SAME)",
+   "print_part": "kit-n12-e62fb58e/Stabilizer-L-3.stl",
+   "print_sha256": "21c5ab6d126d2f8f09282150c618dd3db364f7403a7636c418833f2efa29f9c0",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     5656,
+     5656
+    ],
+    "vol": [
+     3937.4956,
+     3937.4958
+    ],
+    "area": [
+     4336.2119,
+     4336.2123
+    ],
+    "dvol_rel": 6.515112407902791e-08,
+    "darea_rel": 9.2711792634946e-08,
+    "dlam_rel": 3.726864897064632e-08,
+    "dedge_max": 1.541819744632633e-05,
+    "rot_det": 1.0,
+    "rot_deg": 90.0,
+    "verts": [
+     2830,
+     2830
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 9.28637897981486e-06,
+    "dmax_print_to_body": 9.28637897981486e-06,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 7.3677958683143515e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 7.3677958683143515e-06,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "Stabilizer-L-3 [Table]",
+   "source": "n12/gear/kitrows/kit-n12/Stabilizer-L-3.stl",
+   "source_sha256": "8000f87409ac6500ca2d469dc589b445e9f041785a8de9874f81710b7992fa50",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/Stabilizer-L-3.stl 8000f87409ac = kit-n12-e62fb58e Stabilizer-L-3.stl in the body frame of handoff n11/air/t1/w4/B-P2/body/Stabilizer-L-3.stl 6356252106ec (SAME)",
+   "print_part": "kit-n12-e62fb58e/Stabilizer-L-3.stl",
+   "print_sha256": "21c5ab6d126d2f8f09282150c618dd3db364f7403a7636c418833f2efa29f9c0",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     5656,
+     5656
+    ],
+    "vol": [
+     3937.4956,
+     3937.4958
+    ],
+    "area": [
+     4336.2119,
+     4336.2123
+    ],
+    "dvol_rel": 6.515112407902791e-08,
+    "darea_rel": 9.2711792634946e-08,
+    "dlam_rel": 3.726864897064632e-08,
+    "dedge_max": 1.541819744632633e-05,
+    "rot_det": 1.0,
+    "rot_deg": 90.0,
+    "verts": [
+     2830,
+     2830
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 9.28637897981486e-06,
+    "dmax_print_to_body": 9.28637897981486e-06,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 7.3677958683143515e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 7.3677958683143515e-06,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "Stabilizer-R-3 [Stand]",
+   "source": "n12/gear/kitrows/kit-n12/Stabilizer-R-3.stl",
+   "source_sha256": "91811f63f2b27b7e440398ae3bfaa1e57f1c5197953b7493b72fbeb2c910c02e",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/Stabilizer-R-3.stl 91811f63f2b2 = kit-n12-e62fb58e Stabilizer-R-3.stl in the body frame of handoff n11/air/t1/w4/B-P2/body/Stabilizer-R-3.stl f97d1bfd0888 (SAME)",
+   "print_part": "kit-n12-e62fb58e/Stabilizer-R-3.stl",
+   "print_sha256": "2e596d17fb5395a31ad9f6d4d86d24b49ed6b3cf22464354831313f96e52ae48",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     5648,
+     5648
+    ],
+    "vol": [
+     3937.4979,
+     3937.498
+    ],
+    "area": [
+     4336.2129,
+     4336.2129
+    ],
+    "dvol_rel": 4.034948341476124e-08,
+    "darea_rel": 5.36061866150081e-10,
+    "dlam_rel": 9.352434654158021e-08,
+    "dedge_max": 2.8610107243309812e-05,
+    "rot_det": 1.0,
+    "rot_deg": 90.0,
+    "verts": [
+     2826,
+     2826
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 1.5927205642914703e-05,
+    "dmax_print_to_body": 1.5927205642914703e-05,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 6.911916082441729e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 6.911916082441729e-06,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "Stabilizer-R-3 [Table]",
+   "source": "n12/gear/kitrows/kit-n12/Stabilizer-R-3.stl",
+   "source_sha256": "91811f63f2b27b7e440398ae3bfaa1e57f1c5197953b7493b72fbeb2c910c02e",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/Stabilizer-R-3.stl 91811f63f2b2 = kit-n12-e62fb58e Stabilizer-R-3.stl in the body frame of handoff n11/air/t1/w4/B-P2/body/Stabilizer-R-3.stl f97d1bfd0888 (SAME)",
+   "print_part": "kit-n12-e62fb58e/Stabilizer-R-3.stl",
+   "print_sha256": "2e596d17fb5395a31ad9f6d4d86d24b49ed6b3cf22464354831313f96e52ae48",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     5648,
+     5648
+    ],
+    "vol": [
+     3937.4979,
+     3937.498
+    ],
+    "area": [
+     4336.2129,
+     4336.2129
+    ],
+    "dvol_rel": 4.034948341476124e-08,
+    "darea_rel": 5.36061866150081e-10,
+    "dlam_rel": 9.352434654158021e-08,
+    "dedge_max": 2.8610107243309812e-05,
+    "rot_det": 1.0,
+    "rot_deg": 90.0,
+    "verts": [
+     2826,
+     2826
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 1.5927205642914703e-05,
+    "dmax_print_to_body": 1.5927205642914703e-05,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 6.911916082441729e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 6.911916082441729e-06,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "Tail-spar-3 [Stand]",
+   "source": "n12/gear/kitrows/kit-n12/Tail-spar-3.stl",
+   "source_sha256": "b4ef2ef8b6289e9451be2504ea43e2bb79c6fcf4d6ea994788ae49c4618753c9",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/Tail-spar-3.stl b4ef2ef8b628 = kit-n12-e62fb58e Tail-spar-3.stl in the body frame of N11 kit-b18 row n10/air/a3/blend/airframe/Tail-spar-3.stl 7ede38fc849d (SAME)",
+   "print_part": "kit-n12-e62fb58e/Tail-spar-3.stl",
+   "print_sha256": "54882afb020c2f788aac61234e8eb921a31816ecc82c433bda2f3b3ab13880db",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     16,
+     16
+    ],
+    "vol": [
+     195.01,
+     195.0095
+    ],
+    "area": [
+     365.7589,
+     365.7581
+    ],
+    "dvol_rel": 2.5084611275835273e-06,
+    "darea_rel": 2.3026681938778e-06,
+    "dlam_rel": 2.0864175076596016e-07,
+    "dedge_max": 1.5258790682537438e-05,
+    "rot_det": 1.0,
+    "rot_deg": 90.0,
+    "verts": [
+     10,
+     10
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 9.507706615867993e-06,
+    "dmax_print_to_body": 9.507706615867993e-06,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 6.351825198512104e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 6.351825198512104e-06,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "Tail-spar-3 [Table]",
+   "source": "n12/gear/kitrows/kit-n12/Tail-spar-3.stl",
+   "source_sha256": "b4ef2ef8b6289e9451be2504ea43e2bb79c6fcf4d6ea994788ae49c4618753c9",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/Tail-spar-3.stl b4ef2ef8b628 = kit-n12-e62fb58e Tail-spar-3.stl in the body frame of N11 kit-b18 row n10/air/a3/blend/airframe/Tail-spar-3.stl 7ede38fc849d (SAME)",
+   "print_part": "kit-n12-e62fb58e/Tail-spar-3.stl",
+   "print_sha256": "54882afb020c2f788aac61234e8eb921a31816ecc82c433bda2f3b3ab13880db",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     16,
+     16
+    ],
+    "vol": [
+     195.01,
+     195.0095
+    ],
+    "area": [
+     365.7589,
+     365.7581
+    ],
+    "dvol_rel": 2.5084611275835273e-06,
+    "darea_rel": 2.3026681938778e-06,
+    "dlam_rel": 2.0864175076596016e-07,
+    "dedge_max": 1.5258790682537438e-05,
+    "rot_det": 1.0,
+    "rot_deg": 90.0,
+    "verts": [
+     10,
+     10
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 9.507706615867993e-06,
+    "dmax_print_to_body": 9.507706615867993e-06,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 6.351825198512104e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 6.351825198512104e-06,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "WL-bogie-A-alloy [Stand]",
+   "source": "n12/gear/kitrows/kit-n12/WL-bogie-A__hang__alloy.stl",
+   "source_sha256": "b761d477aa4cbb46231ba5600606db724a98ddb70137f8214c792375637535f4",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/WL-bogie-A__hang__alloy.stl b761d477aa4c = kit-n12-e62fb58e WL-bogie-A-3.stl in the body frame of N12 gear n12/gear/e1/prod/stl/body/WL-bogie-A__hang__alloy.stl 4773656d57ea (n12/gear/e1/prod assembly-ready.ok 4773656d57eadb6e) (SAME)",
+   "print_part": "kit-n12-e62fb58e/WL-bogie-A-3.stl",
+   "print_sha256": "5c39b85736ec169237cab541b685224218f157533ea037d5dd724043fc312599",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     20680,
+     20680
+    ],
+    "vol": [
+     91.0046,
+     91.0046
+    ],
+    "area": [
+     252.103,
+     252.103
+    ],
+    "dvol_rel": 2.999551266982029e-07,
+    "darea_rel": 3.0593128501863364e-08,
+    "dlam_rel": 2.197237019173526e-07,
+    "dedge_max": 1.4539340748243035e-05,
+    "rot_det": 1.0,
+    "rot_deg": 90.07,
+    "verts": [
+     10346,
+     10346
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 7.859577787046161e-06,
+    "dmax_print_to_body": 7.859577787046161e-06,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 3.8239662836184636e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 3.8239662836184636e-06,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "WL-bogie-A-alloy [Table]",
+   "source": "n12/gear/kitrows/kit-n12/WL-bogie-A__table__alloy.stl",
+   "source_sha256": "ef4ff73d80a8167a46e44ab9af019e9c1ab6871e01480407fb42f7c3bba1ca3d",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/WL-bogie-A__table__alloy.stl ef4ff73d80a8 = kit-n12-e62fb58e WL-bogie-A-3.stl in the body frame of N12 gear n12/gear/e1/prod/stl/body/WL-bogie-A__table__alloy.stl 07e00af79ae5 (n12/gear/e1/prod assembly-ready.ok 07e00af79ae52a47) (SAME)",
+   "print_part": "kit-n12-e62fb58e/WL-bogie-A-3.stl",
+   "print_sha256": "5c39b85736ec169237cab541b685224218f157533ea037d5dd724043fc312599",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     20680,
+     20680
+    ],
+    "vol": [
+     91.0046,
+     91.0046
+    ],
+    "area": [
+     252.1029,
+     252.103
+    ],
+    "dvol_rel": 3.1812338141132876e-07,
+    "darea_rel": 1.7002100613750381e-07,
+    "dlam_rel": 4.253584697766974e-08,
+    "dedge_max": 3.0994415283203125e-06,
+    "rot_det": 1.0,
+    "rot_deg": 90.0,
+    "verts": [
+     10346,
+     10346
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 2.1229758807391214e-06,
+    "dmax_print_to_body": 2.1229758807391214e-06,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 9.505732183457227e-07,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 9.505732183457227e-07,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "WL-bogie-A-charcoal [Stand]",
+   "source": "n12/gear/kitrows/kit-n12/WL-bogie-A__hang__charcoal.stl",
+   "source_sha256": "650fa294ba89fb234257ca6c36539022eb27d3c1244dc244e318a330c9940ac2",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/WL-bogie-A__hang__charcoal.stl 650fa294ba89 = kit-n12-e62fb58e WL-bogie-A-2.stl in the body frame of N12 gear n12/gear/e1/prod/stl/body/WL-bogie-A__hang__charcoal.stl 75dd9d1f3b61 (n12/gear/e1/prod assembly-ready.ok 75dd9d1f3b618a51) (SAME)",
+   "print_part": "kit-n12-e62fb58e/WL-bogie-A-2.stl",
+   "print_sha256": "33bc0694dd1cdd36ecd01db11f888bfe63510e33260b05b453004f95d8139e4c",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     18432,
+     18432
+    ],
+    "vol": [
+     184.0565,
+     184.0564
+    ],
+    "area": [
+     256.5541,
+     256.5541
+    ],
+    "dvol_rel": 4.100229699493117e-07,
+    "darea_rel": 1.5953360983548572e-08,
+    "dlam_rel": 3.3781406503769e-08,
+    "dedge_max": 1.4463675937215204e-05,
+    "rot_det": 1.0,
+    "rot_deg": 177.172,
+    "verts": [
+     9220,
+     9220
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 7.833196810451751e-06,
+    "dmax_print_to_body": 7.833196810451751e-06,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 3.990769694414342e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 3.990769694414342e-06,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "WL-bogie-A-charcoal [Table]",
+   "source": "n12/gear/kitrows/kit-n12/WL-bogie-A__table__charcoal.stl",
+   "source_sha256": "e0df6f2c01d4046ea047b54cbb148744f68bc8fd816727acd09ec7c2f605a438",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/WL-bogie-A__table__charcoal.stl e0df6f2c01d4 = kit-n12-e62fb58e WL-bogie-A-2.stl in the body frame of N12 gear n12/gear/e1/prod/stl/body/WL-bogie-A__table__charcoal.stl f63a6bd930e1 (n12/gear/e1/prod assembly-ready.ok f63a6bd930e1bec9) (SAME)",
+   "print_part": "kit-n12-e62fb58e/WL-bogie-A-2.stl",
+   "print_sha256": "33bc0694dd1cdd36ecd01db11f888bfe63510e33260b05b453004f95d8139e4c",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     18432,
+     18432
+    ],
+    "vol": [
+     184.0565,
+     184.0564
+    ],
+    "area": [
+     256.5541,
+     256.5541
+    ],
+    "dvol_rel": 4.0856154821832894e-07,
+    "darea_rel": 1.2078983523252242e-08,
+    "dlam_rel": 3.2295010685089455e-08,
+    "dedge_max": 1.0900009693726176e-06,
+    "rot_det": 1.0,
+    "rot_deg": 90.0,
+    "verts": [
+     9220,
+     9220
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 1.9486908513865384e-06,
+    "dmax_print_to_body": 1.9486908513865384e-06,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 9.95016261455166e-07,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 9.95016261455166e-07,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "WL-bogie-B-alloy [Stand]",
+   "source": "n12/gear/kitrows/kit-n12/WL-bogie-B__hang__alloy.stl",
+   "source_sha256": "4c6085c00265cd5823eafc4f1bec32f6b0e6b8b44a69c5d3b4d9a176d4c3bbd3",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/WL-bogie-B__hang__alloy.stl 4c6085c00265 = kit-n12-e62fb58e WL-bogie-B-3.stl in the body frame of N12 gear n12/gear/e1/prod/stl/body/WL-bogie-B__hang__alloy.stl 7e91855e9a29 (n12/gear/e1/prod assembly-ready.ok 7e91855e9a29cd4f) (SAME)",
+   "print_part": "kit-n12-e62fb58e/WL-bogie-B-3.stl",
+   "print_sha256": "48a6ca6427ac794e8aa315ea207767d366582063bc425004d1ea1c41b83a062f",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     20314,
+     20314
+    ],
+    "vol": [
+     72.9388,
+     72.9388
+    ],
+    "area": [
+     240.1165,
+     240.1165
+    ],
+    "dvol_rel": 1.6840220594375601e-07,
+    "darea_rel": 2.5430635162390687e-09,
+    "dlam_rel": 1.2474929251375198e-07,
+    "dedge_max": 1.4900808785967001e-05,
+    "rot_det": 1.0,
+    "rot_deg": 90.07,
+    "verts": [
+     10163,
+     10163
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 7.840123760227438e-06,
+    "dmax_print_to_body": 7.840123760227438e-06,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 3.7873367082860323e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 3.7873367082860323e-06,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "WL-bogie-B-alloy [Table]",
+   "source": "n12/gear/kitrows/kit-n12/WL-bogie-B__table__alloy.stl",
+   "source_sha256": "4e53518fdb3a17690bdaa0c49ba40744134444d1d01b30453e1803bdee03a139",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/WL-bogie-B__table__alloy.stl 4e53518fdb3a = kit-n12-e62fb58e WL-bogie-B-3.stl in the body frame of N12 gear n12/gear/e1/prod/stl/body/WL-bogie-B__table__alloy.stl af3023369540 (n12/gear/e1/prod assembly-ready.ok af30233695407913) (SAME)",
+   "print_part": "kit-n12-e62fb58e/WL-bogie-B-3.stl",
+   "print_sha256": "48a6ca6427ac794e8aa315ea207767d366582063bc425004d1ea1c41b83a062f",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     20314,
+     20314
+    ],
+    "vol": [
+     72.9388,
+     72.9388
+    ],
+    "area": [
+     240.1164,
+     240.1165
+    ],
+    "dvol_rel": 1.2755251757248688e-07,
+    "darea_rel": 1.5752431199997718e-07,
+    "dlam_rel": 1.0617144556591127e-07,
+    "dedge_max": 1.430511474609375e-06,
+    "rot_det": 1.0,
+    "rot_deg": 90.0,
+    "verts": [
+     10163,
+     10163
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 1.1059197391223463e-06,
+    "dmax_print_to_body": 1.1059197391223463e-06,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 1.046579218850272e-07,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 1.046579218850272e-07,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "WL-bogie-B-charcoal [Stand]",
+   "source": "n12/gear/kitrows/kit-n12/WL-bogie-B__hang__charcoal.stl",
+   "source_sha256": "83a66712755cc840b7607e354efdabd0b08161154075871c8914d8caf2a79bc2",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/WL-bogie-B__hang__charcoal.stl 83a66712755c = kit-n12-e62fb58e WL-bogie-B-2.stl in the body frame of N12 gear n12/gear/e1/prod/stl/body/WL-bogie-B__hang__charcoal.stl e6b7da75a026 (n12/gear/e1/prod assembly-ready.ok e6b7da75a0265606) (SAME)",
+   "print_part": "kit-n12-e62fb58e/WL-bogie-B-2.stl",
+   "print_sha256": "9755af15a40c051d923f02672a3162572e7e5b23f19d71a2d92e5d48766645a8",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     18432,
+     18432
+    ],
+    "vol": [
+     184.0565,
+     184.0564
+    ],
+    "area": [
+     256.5541,
+     256.5541
+    ],
+    "dvol_rel": 1.1775240055967655e-07,
+    "darea_rel": 3.521610784291088e-09,
+    "dlam_rel": 8.053961000312118e-08,
+    "dedge_max": 1.430743110322763e-05,
+    "rot_det": 1.0,
+    "rot_deg": 177.172,
+    "verts": [
+     9220,
+     9220
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 7.74564894271628e-06,
+    "dmax_print_to_body": 7.74564894271628e-06,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 3.856877937588701e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 3.856877937588701e-06,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "WL-bogie-B-charcoal [Table]",
+   "source": "n12/gear/kitrows/kit-n12/WL-bogie-B__table__charcoal.stl",
+   "source_sha256": "6c9ca76c62b4e94abf9dbb63382ce5c0036cba551caf6ee56595f3f745ef0f15",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/WL-bogie-B__table__charcoal.stl 6c9ca76c62b4 = kit-n12-e62fb58e WL-bogie-B-2.stl in the body frame of N12 gear n12/gear/e1/prod/stl/body/WL-bogie-B__table__charcoal.stl dcbf849fe844 (n12/gear/e1/prod assembly-ready.ok dcbf849fe844d3fd) (SAME)",
+   "print_part": "kit-n12-e62fb58e/WL-bogie-B-2.stl",
+   "print_sha256": "9755af15a40c051d923f02672a3162572e7e5b23f19d71a2d92e5d48766645a8",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     18432,
+     18432
+    ],
+    "vol": [
+     184.0564,
+     184.0564
+    ],
+    "area": [
+     256.5541,
+     256.5541
+    ],
+    "dvol_rel": 1.058388830648291e-07,
+    "darea_rel": 5.812873888451626e-09,
+    "dlam_rel": 1.1503154384939506e-08,
+    "dedge_max": 6.39299714846886e-07,
+    "rot_det": 1.0,
+    "rot_deg": 180.0,
+    "verts": [
+     9220,
+     9220
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 9.221223176027261e-07,
+    "dmax_print_to_body": 9.221223176027261e-07,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 3.2957749617649804e-07,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 3.2957749617649804e-07,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "WL-leg-lower-alloy [Stand]",
+   "source": "n12/gear/kitrows/kit-n12/WL-leg-lower__fixed__alloy.stl",
+   "source_sha256": "5889f92b4fe29d914b8eb030d95a2ff74343d324c59a469f72a236af2e155aa8",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/WL-leg-lower__fixed__alloy.stl 5889f92b4fe2 = kit-n12-e62fb58e WL-leg-lower-3.stl in the body frame of N12 gear n12/gear/e1/prod/stl/body/WL-leg-lower__fixed__alloy.stl 0f169ab15c07 (n12/gear/e1/prod assembly-ready.ok 0f169ab15c071d6d) (SAME)",
+   "print_part": "kit-n12-e62fb58e/WL-leg-lower-3.stl",
+   "print_sha256": "80e972d6e57946220bf67f99518e0cb49349c6667781824f1af860815d794d3e",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     2596,
+     2596
+    ],
+    "vol": [
+     33.0468,
+     33.0467
+    ],
+    "area": [
+     109.8099,
+     109.8098
+    ],
+    "dvol_rel": 6.203673150377513e-07,
+    "darea_rel": 3.758161663666718e-07,
+    "dlam_rel": 6.794331084287695e-08,
+    "dedge_max": 1.7989969836040842e-06,
+    "rot_det": 1.0,
+    "rot_deg": 180.0,
+    "verts": [
+     1298,
+     1298
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 1.546924899690951e-06,
+    "dmax_print_to_body": 1.546924899690951e-06,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 5.940917772784037e-07,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 5.940917772784037e-07,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "WL-leg-lower-alloy [Table]",
+   "source": "n12/gear/kitrows/kit-n12/WL-leg-lower__fixed__alloy.stl",
+   "source_sha256": "5889f92b4fe29d914b8eb030d95a2ff74343d324c59a469f72a236af2e155aa8",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/WL-leg-lower__fixed__alloy.stl 5889f92b4fe2 = kit-n12-e62fb58e WL-leg-lower-3.stl in the body frame of N12 gear n12/gear/e1/prod/stl/body/WL-leg-lower__fixed__alloy.stl 0f169ab15c07 (n12/gear/e1/prod assembly-ready.ok 0f169ab15c071d6d) (SAME)",
+   "print_part": "kit-n12-e62fb58e/WL-leg-lower-3.stl",
+   "print_sha256": "80e972d6e57946220bf67f99518e0cb49349c6667781824f1af860815d794d3e",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     2596,
+     2596
+    ],
+    "vol": [
+     33.0468,
+     33.0467
+    ],
+    "area": [
+     109.8099,
+     109.8098
+    ],
+    "dvol_rel": 6.203673150377513e-07,
+    "darea_rel": 3.758161663666718e-07,
+    "dlam_rel": 6.794331084287695e-08,
+    "dedge_max": 1.7989969836040842e-06,
+    "rot_det": 1.0,
+    "rot_deg": 180.0,
+    "verts": [
+     1298,
+     1298
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 1.546924899690951e-06,
+    "dmax_print_to_body": 1.546924899690951e-06,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 5.940917772784037e-07,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 5.940917772784037e-07,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "WL-leg-upper-white [Stand]",
+   "source": "n12/gear/kitrows/kit-n12/WL-leg-upper__fixed__white.stl",
+   "source_sha256": "8dfc1d54e313c121881d19f2ff5b4a0f3ac00a8c0a90f6186967c81fc75ac8c7",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/WL-leg-upper__fixed__white.stl 8dfc1d54e313 = kit-n12-e62fb58e WL-leg-upper-1.stl in the body frame of N12 gear n12/gear/e1/prod/stl/body/WL-leg-upper__fixed__white.stl d107a69be57c (n12/gear/e1/prod assembly-ready.ok d107a69be57ceeb1) (SAME)",
+   "print_part": "kit-n12-e62fb58e/WL-leg-upper-1.stl",
+   "print_sha256": "b97e54f9785cb4b951b1e3e4d3339e5bcd5471224b14ccb507451aec0709a8f5",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     8558,
+     8558
+    ],
+    "vol": [
+     93.9701,
+     93.9702
+    ],
+    "area": [
+     244.8854,
+     244.8854
+    ],
+    "dvol_rel": 1.1483202944531946e-06,
+    "darea_rel": 1.1779721530221664e-07,
+    "dlam_rel": 1.10546210152139e-06,
+    "dedge_max": 1.3300259379706025e-05,
+    "rot_det": 1.0,
+    "rot_deg": 0.0,
+    "verts": [
+     4281,
+     4281
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 7.728291546698065e-06,
+    "dmax_print_to_body": 7.728291546698065e-06,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 3.3995530745287873e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 3.3995530745287873e-06,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "WL-leg-upper-white [Table]",
+   "source": "n12/gear/kitrows/kit-n12/WL-leg-upper__fixed__white.stl",
+   "source_sha256": "8dfc1d54e313c121881d19f2ff5b4a0f3ac00a8c0a90f6186967c81fc75ac8c7",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/WL-leg-upper__fixed__white.stl 8dfc1d54e313 = kit-n12-e62fb58e WL-leg-upper-1.stl in the body frame of N12 gear n12/gear/e1/prod/stl/body/WL-leg-upper__fixed__white.stl d107a69be57c (n12/gear/e1/prod assembly-ready.ok d107a69be57ceeb1) (SAME)",
+   "print_part": "kit-n12-e62fb58e/WL-leg-upper-1.stl",
+   "print_sha256": "b97e54f9785cb4b951b1e3e4d3339e5bcd5471224b14ccb507451aec0709a8f5",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     8558,
+     8558
+    ],
+    "vol": [
+     93.9701,
+     93.9702
+    ],
+    "area": [
+     244.8854,
+     244.8854
+    ],
+    "dvol_rel": 1.1483202944531946e-06,
+    "darea_rel": 1.1779721530221664e-07,
+    "dlam_rel": 1.10546210152139e-06,
+    "dedge_max": 1.3300259379706025e-05,
+    "rot_det": 1.0,
+    "rot_deg": 0.0,
+    "verts": [
+     4281,
+     4281
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 7.728291546698065e-06,
+    "dmax_print_to_body": 7.728291546698065e-06,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 3.3995530745287873e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 3.3995530745287873e-06,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "WR-bogie-A-alloy [Stand]",
+   "source": "n12/gear/kitrows/kit-n12/WR-bogie-A__hang__alloy.stl",
+   "source_sha256": "8bb17373569fbab32f015bb0e47bf6e92ef58a22774513052264c994ea3f1433",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/WR-bogie-A__hang__alloy.stl 8bb17373569f = kit-n12-e62fb58e WR-bogie-A-3.stl in the body frame of N12 gear n12/gear/e1/prod/stl/body/WR-bogie-A__hang__alloy.stl 7a69093676f1 (n12/gear/e1/prod assembly-ready.ok 7a69093676f18ba4) (SAME)",
+   "print_part": "kit-n12-e62fb58e/WR-bogie-A-3.stl",
+   "print_sha256": "a18f95c3c797e98970b061165e1b7c8c8e0a2ca8aa990b427a2f37262cbabf24",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     20718,
+     20718
+    ],
+    "vol": [
+     91.0046,
+     91.0046
+    ],
+    "area": [
+     252.103,
+     252.103
+    ],
+    "dvol_rel": 3.001271800408328e-07,
+    "darea_rel": 4.268381233563753e-08,
+    "dlam_rel": 1.9006136237201447e-07,
+    "dedge_max": 1.4506089970334202e-05,
+    "rot_det": 1.0,
+    "rot_deg": 90.07,
+    "verts": [
+     10365,
+     10365
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 7.78657976920429e-06,
+    "dmax_print_to_body": 7.78657976920429e-06,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 3.834320901346086e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 3.834320901346086e-06,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "WR-bogie-A-alloy [Table]",
+   "source": "n12/gear/kitrows/kit-n12/WR-bogie-A__table__alloy.stl",
+   "source_sha256": "454dd49c110aa8be447395371572ee5c320b7edfd9bdbd053d1aaf7d8122656a",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/WR-bogie-A__table__alloy.stl 454dd49c110a = kit-n12-e62fb58e WR-bogie-A-3.stl in the body frame of N12 gear n12/gear/e1/prod/stl/body/WR-bogie-A__table__alloy.stl 32ca2083844d (n12/gear/e1/prod assembly-ready.ok 32ca2083844d2962) (SAME)",
+   "print_part": "kit-n12-e62fb58e/WR-bogie-A-3.stl",
+   "print_sha256": "a18f95c3c797e98970b061165e1b7c8c8e0a2ca8aa990b427a2f37262cbabf24",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     20718,
+     20718
+    ],
+    "vol": [
+     91.0046,
+     91.0046
+    ],
+    "area": [
+     252.1029,
+     252.103
+    ],
+    "dvol_rel": 3.1853992315454574e-07,
+    "darea_rel": 1.701801970804006e-07,
+    "dlam_rel": 4.24992882506441e-08,
+    "dedge_max": 3.0994415283203125e-06,
+    "rot_det": 1.0,
+    "rot_deg": 90.0,
+    "verts": [
+     10365,
+     10365
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 2.119129477292458e-06,
+    "dmax_print_to_body": 2.119129477292458e-06,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 9.50620379340031e-07,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 9.50620379340031e-07,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "WR-bogie-A-charcoal [Stand]",
+   "source": "n12/gear/kitrows/kit-n12/WR-bogie-A__hang__charcoal.stl",
+   "source_sha256": "0f6aa40f3885e2f4654363bfedcb18e07d3bc9c9ec18e8e73a3a34e6284fb74e",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/WR-bogie-A__hang__charcoal.stl 0f6aa40f3885 = kit-n12-e62fb58e WR-bogie-A-2.stl in the body frame of N12 gear n12/gear/e1/prod/stl/body/WR-bogie-A__hang__charcoal.stl a1437dca39e5 (n12/gear/e1/prod assembly-ready.ok a1437dca39e5d448) (SAME)",
+   "print_part": "kit-n12-e62fb58e/WR-bogie-A-2.stl",
+   "print_sha256": "f3c0db136d9c82b43bd03efbc02ec4e596c9fa7355388274e31ea6e8e8e80564",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     18432,
+     18432
+    ],
+    "vol": [
+     184.0565,
+     184.0564
+    ],
+    "area": [
+     256.5541,
+     256.5541
+    ],
+    "dvol_rel": 4.0940940664619474e-07,
+    "darea_rel": 1.4757198420422265e-08,
+    "dlam_rel": 3.602517538320716e-08,
+    "dedge_max": 1.4561424392267597e-05,
+    "rot_det": 1.0,
+    "rot_deg": 177.172,
+    "verts": [
+     9220,
+     9220
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 7.842479859973707e-06,
+    "dmax_print_to_body": 7.842479859973707e-06,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 3.989771205521031e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 3.989771205521031e-06,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "WR-bogie-A-charcoal [Table]",
+   "source": "n12/gear/kitrows/kit-n12/WR-bogie-A__table__charcoal.stl",
+   "source_sha256": "63d61b4d8181c26814137b2a8d3b20ace2f2dd816ec144cf1a03770118ec73c9",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/WR-bogie-A__table__charcoal.stl 63d61b4d8181 = kit-n12-e62fb58e WR-bogie-A-2.stl in the body frame of N12 gear n12/gear/e1/prod/stl/body/WR-bogie-A__table__charcoal.stl 058ec6fc19d9 (n12/gear/e1/prod assembly-ready.ok 058ec6fc19d9a584) (SAME)",
+   "print_part": "kit-n12-e62fb58e/WR-bogie-A-2.stl",
+   "print_sha256": "f3c0db136d9c82b43bd03efbc02ec4e596c9fa7355388274e31ea6e8e8e80564",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     18432,
+     18432
+    ],
+    "vol": [
+     184.0565,
+     184.0564
+    ],
+    "area": [
+     256.5541,
+     256.5541
+    ],
+    "dvol_rel": 4.085615479094922e-07,
+    "darea_rel": 1.2078983523252242e-08,
+    "dlam_rel": 3.229501065489117e-08,
+    "dedge_max": 1.0900009693726176e-06,
+    "rot_det": 1.0,
+    "rot_deg": 180.0,
+    "verts": [
+     9220,
+     9220
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 1.9486908584919548e-06,
+    "dmax_print_to_body": 1.9486908584919548e-06,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 9.950162721117014e-07,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 9.950162721117014e-07,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "WR-bogie-B-alloy [Stand]",
+   "source": "n12/gear/kitrows/kit-n12/WR-bogie-B__hang__alloy.stl",
+   "source_sha256": "87723c40a02e44e221d8aca2d82479e0c987de529859c02fc9c627d2cea54fd5",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/WR-bogie-B__hang__alloy.stl 87723c40a02e = kit-n12-e62fb58e WR-bogie-B-3.stl in the body frame of N12 gear n12/gear/e1/prod/stl/body/WR-bogie-B__hang__alloy.stl d931e38a5516 (n12/gear/e1/prod assembly-ready.ok d931e38a551686be) (SAME)",
+   "print_part": "kit-n12-e62fb58e/WR-bogie-B-3.stl",
+   "print_sha256": "cb5458e1b3c55ecaa26b2f38c5e1258cdc0cf6bba00cc9de1d65424a57f5492e",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     20276,
+     20276
+    ],
+    "vol": [
+     72.9388,
+     72.9388
+    ],
+    "area": [
+     240.1165,
+     240.1165
+    ],
+    "dvol_rel": 4.756310930218462e-08,
+    "darea_rel": 3.1381856221318324e-08,
+    "dlam_rel": 2.488078583889623e-07,
+    "dedge_max": 1.4540401056084562e-05,
+    "rot_det": 1.0,
+    "rot_deg": 90.07,
+    "verts": [
+     10144,
+     10144
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 7.662855822120242e-06,
+    "dmax_print_to_body": 7.662855822120242e-06,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 3.7522829071788773e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 3.7522829071788773e-06,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "WR-bogie-B-alloy [Table]",
+   "source": "n12/gear/kitrows/kit-n12/WR-bogie-B__table__alloy.stl",
+   "source_sha256": "9c3cbe8a34e29897c2c42231e5e84006a50e5bf2757ab2a74cd0e0f29189e976",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/WR-bogie-B__table__alloy.stl 9c3cbe8a34e2 = kit-n12-e62fb58e WR-bogie-B-3.stl in the body frame of N12 gear n12/gear/e1/prod/stl/body/WR-bogie-B__table__alloy.stl bdddb7e8c386 (n12/gear/e1/prod assembly-ready.ok bdddb7e8c3861b7c) (SAME)",
+   "print_part": "kit-n12-e62fb58e/WR-bogie-B-3.stl",
+   "print_sha256": "cb5458e1b3c55ecaa26b2f38c5e1258cdc0cf6bba00cc9de1d65424a57f5492e",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     20276,
+     20276
+    ],
+    "vol": [
+     72.9388,
+     72.9388
+    ],
+    "area": [
+     240.1165,
+     240.1165
+    ],
+    "dvol_rel": 1.3557975145374922e-07,
+    "darea_rel": 1.798695208699821e-07,
+    "dlam_rel": 6.9226390947549e-08,
+    "dedge_max": 1.4507864749546684e-06,
+    "rot_det": 1.0,
+    "rot_deg": 90.0,
+    "verts": [
+     10144,
+     10144
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 9.964194564584496e-07,
+    "dmax_print_to_body": 9.964194564584496e-07,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 9.96430392226792e-08,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 9.96430392226792e-08,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "WR-bogie-B-charcoal [Stand]",
+   "source": "n12/gear/kitrows/kit-n12/WR-bogie-B__hang__charcoal.stl",
+   "source_sha256": "a01dfc0052892e1efefe13bc7a115a81e1d24e59b78c7f0371e0706399ef7e95",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/WR-bogie-B__hang__charcoal.stl a01dfc005289 = kit-n12-e62fb58e WR-bogie-B-2.stl in the body frame of N12 gear n12/gear/e1/prod/stl/body/WR-bogie-B__hang__charcoal.stl def3534bd1e0 (n12/gear/e1/prod assembly-ready.ok def3534bd1e0bbdd) (SAME)",
+   "print_part": "kit-n12-e62fb58e/WR-bogie-B-2.stl",
+   "print_sha256": "e625632a0fc6ec3be049e09cf71dff81f49322c7201811c4a9459a2ded85f072",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     18432,
+     18432
+    ],
+    "vol": [
+     184.0564,
+     184.0564
+    ],
+    "area": [
+     256.5541,
+     256.5541
+    ],
+    "dvol_rel": 1.0437739643121123e-07,
+    "darea_rel": 9.690413016260962e-09,
+    "dlam_rel": 3.6280717682613574e-08,
+    "dedge_max": 1.4463675937215204e-05,
+    "rot_det": 1.0,
+    "rot_deg": 177.172,
+    "verts": [
+     9220,
+     9220
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 7.687906413227142e-06,
+    "dmax_print_to_body": 7.687906413227142e-06,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 3.8724384858587315e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 3.8724384858587315e-06,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "WR-bogie-B-charcoal [Table]",
+   "source": "n12/gear/kitrows/kit-n12/WR-bogie-B__table__charcoal.stl",
+   "source_sha256": "af985395ba6a9b58b5879e8b32cfcc7182fbc1370d061a13061871919706e393",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/WR-bogie-B__table__charcoal.stl af985395ba6a = kit-n12-e62fb58e WR-bogie-B-2.stl in the body frame of N12 gear n12/gear/e1/prod/stl/body/WR-bogie-B__table__charcoal.stl 845ec2176b9c (n12/gear/e1/prod assembly-ready.ok 845ec2176b9c8a37) (SAME)",
+   "print_part": "kit-n12-e62fb58e/WR-bogie-B-2.stl",
+   "print_sha256": "e625632a0fc6ec3be049e09cf71dff81f49322c7201811c4a9459a2ded85f072",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     18432,
+     18432
+    ],
+    "vol": [
+     184.0564,
+     184.0564
+    ],
+    "area": [
+     256.5541,
+     256.5541
+    ],
+    "dvol_rel": 1.0583898242283039e-07,
+    "darea_rel": 5.817832842810109e-09,
+    "dlam_rel": 1.150305491920842e-08,
+    "dedge_max": 7.127357145864099e-07,
+    "rot_det": 1.0,
+    "rot_deg": 90.0,
+    "verts": [
+     9220,
+     9220
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 9.22122306941041e-07,
+    "dmax_print_to_body": 9.22122306941041e-07,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 3.2957749261505945e-07,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 3.2957749261505945e-07,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "WR-leg-lower-alloy [Stand]",
+   "source": "n12/gear/kitrows/kit-n12/WR-leg-lower__fixed__alloy.stl",
+   "source_sha256": "a87239cf8bc934b2383fba30cf0fdf1907cba7a4673ef67ac75090bc891d2ae3",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/WR-leg-lower__fixed__alloy.stl a87239cf8bc9 = kit-n12-e62fb58e WR-leg-lower-3.stl in the body frame of N12 gear n12/gear/e1/prod/stl/body/WR-leg-lower__fixed__alloy.stl e5540a5c2feb (n12/gear/e1/prod assembly-ready.ok e5540a5c2febb239) (SAME)",
+   "print_part": "kit-n12-e62fb58e/WR-leg-lower-3.stl",
+   "print_sha256": "5a152594de23793910476cef9640c938f948a3227b9308c201297bf5335acb33",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     2596,
+     2596
+    ],
+    "vol": [
+     33.0468,
+     33.0467
+    ],
+    "area": [
+     109.8099,
+     109.8099
+    ],
+    "dvol_rel": 6.519139298328902e-07,
+    "darea_rel": 3.696468621046643e-07,
+    "dlam_rel": 6.075373922225359e-08,
+    "dedge_max": 1.8104362613513558e-06,
+    "rot_det": 1.0,
+    "rot_deg": 90.0,
+    "verts": [
+     1298,
+     1298
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 1.5433980513375908e-06,
+    "dmax_print_to_body": 1.5433980513375908e-06,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 5.82728479237408e-07,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 5.82728479237408e-07,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "WR-leg-lower-alloy [Table]",
+   "source": "n12/gear/kitrows/kit-n12/WR-leg-lower__fixed__alloy.stl",
+   "source_sha256": "a87239cf8bc934b2383fba30cf0fdf1907cba7a4673ef67ac75090bc891d2ae3",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/WR-leg-lower__fixed__alloy.stl a87239cf8bc9 = kit-n12-e62fb58e WR-leg-lower-3.stl in the body frame of N12 gear n12/gear/e1/prod/stl/body/WR-leg-lower__fixed__alloy.stl e5540a5c2feb (n12/gear/e1/prod assembly-ready.ok e5540a5c2febb239) (SAME)",
+   "print_part": "kit-n12-e62fb58e/WR-leg-lower-3.stl",
+   "print_sha256": "5a152594de23793910476cef9640c938f948a3227b9308c201297bf5335acb33",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     2596,
+     2596
+    ],
+    "vol": [
+     33.0468,
+     33.0467
+    ],
+    "area": [
+     109.8099,
+     109.8099
+    ],
+    "dvol_rel": 6.519139298328902e-07,
+    "darea_rel": 3.696468621046643e-07,
+    "dlam_rel": 6.075373922225359e-08,
+    "dedge_max": 1.8104362613513558e-06,
+    "rot_det": 1.0,
+    "rot_deg": 90.0,
+    "verts": [
+     1298,
+     1298
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 1.5433980513375908e-06,
+    "dmax_print_to_body": 1.5433980513375908e-06,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 5.82728479237408e-07,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 5.82728479237408e-07,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "WR-leg-upper-white [Stand]",
+   "source": "n12/gear/kitrows/kit-n12/WR-leg-upper__fixed__white.stl",
+   "source_sha256": "72ad76e35a1850b4bca4b82836a245f0093b968ad760df41eb7a403a5b1b8073",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/WR-leg-upper__fixed__white.stl 72ad76e35a18 = kit-n12-e62fb58e WR-leg-upper-1.stl in the body frame of N12 gear n12/gear/e1/prod/stl/body/WR-leg-upper__fixed__white.stl 0daa6023f3e7 (n12/gear/e1/prod assembly-ready.ok 0daa6023f3e704ad) (SAME)",
+   "print_part": "kit-n12-e62fb58e/WR-leg-upper-1.stl",
+   "print_sha256": "d4dc1a1ebdbbb4a6e5d776a169c1a862cdc242c415633d6907f742a9204d19fa",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     8558,
+     8558
+    ],
+    "vol": [
+     93.9701,
+     93.9701
+    ],
+    "area": [
+     244.8854,
+     244.8854
+    ],
+    "dvol_rel": 8.828627736250488e-07,
+    "darea_rel": 4.6174983871844964e-08,
+    "dlam_rel": 1.0940308651884916e-06,
+    "dedge_max": 1.425310566888563e-05,
+    "rot_det": 1.0,
+    "rot_deg": 0.0,
+    "verts": [
+     4281,
+     4281
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 7.790274262379246e-06,
+    "dmax_print_to_body": 7.790274262379246e-06,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 3.5441522227470526e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 3.5441522227470526e-06,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "WR-leg-upper-white [Table]",
+   "source": "n12/gear/kitrows/kit-n12/WR-leg-upper__fixed__white.stl",
+   "source_sha256": "72ad76e35a1850b4bca4b82836a245f0093b968ad760df41eb7a403a5b1b8073",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/WR-leg-upper__fixed__white.stl 72ad76e35a18 = kit-n12-e62fb58e WR-leg-upper-1.stl in the body frame of N12 gear n12/gear/e1/prod/stl/body/WR-leg-upper__fixed__white.stl 0daa6023f3e7 (n12/gear/e1/prod assembly-ready.ok 0daa6023f3e704ad) (SAME)",
+   "print_part": "kit-n12-e62fb58e/WR-leg-upper-1.stl",
+   "print_sha256": "d4dc1a1ebdbbb4a6e5d776a169c1a862cdc242c415633d6907f742a9204d19fa",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     8558,
+     8558
+    ],
+    "vol": [
+     93.9701,
+     93.9701
+    ],
+    "area": [
+     244.8854,
+     244.8854
+    ],
+    "dvol_rel": 8.828627736250488e-07,
+    "darea_rel": 4.6174983871844964e-08,
+    "dlam_rel": 1.0940308651884916e-06,
+    "dedge_max": 1.425310566888563e-05,
+    "rot_det": 1.0,
+    "rot_deg": 0.0,
+    "verts": [
+     4281,
+     4281
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 7.790274262379246e-06,
+    "dmax_print_to_body": 7.790274262379246e-06,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 3.5441522227470526e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 3.5441522227470526e-06,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "Wing-L [Stand]",
+   "source": "n12/gear/kitrows/kit-n12/Wing-L.stl",
+   "source_sha256": "689573d8c8da43249d411da419fb2be1a657dfa6d0f24c80241b46ccbfe29cac",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/Wing-L.stl 689573d8c8da = kit-n12-e62fb58e Wing-L-3.stl in the body frame of N11 kit-b18 row n10/air/a3/blend/airframe/Wing-L.stl acca66555e49 (DIFFERS)",
+   "print_part": "kit-n12-e62fb58e/Wing-L-3.stl",
+   "print_sha256": "2ed0832591ee93829e2c0b0379a9105a85ee4514915cb466fbd323b294ea2ef4",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     100514,
+     100514
+    ],
+    "vol": [
+     39642.0908,
+     39642.0924
+    ],
+    "area": [
+     20348.4869,
+     20348.4862
+    ],
+    "dvol_rel": 4.0468307119068974e-08,
+    "darea_rel": 3.52650357450757e-08,
+    "dlam_rel": 3.546992888422617e-08,
+    "dedge_max": 1.3645238131410053e-05,
+    "rot_det": 1.0,
+    "rot_deg": 90.0,
+    "verts": [
+     50209,
+     50209
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 1.1333139442877085e-05,
+    "dmax_print_to_body": 1.1333139442877085e-05,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 2.286571591791181e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 2.286571591791181e-06,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "Wing-L [Table]",
+   "source": "n12/gear/kitrows/kit-n12/Wing-L.stl",
+   "source_sha256": "689573d8c8da43249d411da419fb2be1a657dfa6d0f24c80241b46ccbfe29cac",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/Wing-L.stl 689573d8c8da = kit-n12-e62fb58e Wing-L-3.stl in the body frame of N11 kit-b18 row n10/air/a3/blend/airframe/Wing-L.stl acca66555e49 (DIFFERS)",
+   "print_part": "kit-n12-e62fb58e/Wing-L-3.stl",
+   "print_sha256": "2ed0832591ee93829e2c0b0379a9105a85ee4514915cb466fbd323b294ea2ef4",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     100514,
+     100514
+    ],
+    "vol": [
+     39642.0908,
+     39642.0924
+    ],
+    "area": [
+     20348.4869,
+     20348.4862
+    ],
+    "dvol_rel": 4.0468307119068974e-08,
+    "darea_rel": 3.52650357450757e-08,
+    "dlam_rel": 3.546992888422617e-08,
+    "dedge_max": 1.3645238131410053e-05,
+    "rot_det": 1.0,
+    "rot_deg": 90.0,
+    "verts": [
+     50209,
+     50209
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 1.1333139442877085e-05,
+    "dmax_print_to_body": 1.1333139442877085e-05,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 2.286571591791181e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 2.286571591791181e-06,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "Wing-R [Stand]",
+   "source": "n12/gear/kitrows/kit-n12/Wing-R.stl",
+   "source_sha256": "b67f51d8db39b176f20afbe39abe0bedc0a0db23d6f93630fca07cf4e3d5a435",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/Wing-R.stl b67f51d8db39 = kit-n12-e62fb58e Wing-R-3.stl in the body frame of N11 kit-b18 row n10/air/a3/blend/airframe/Wing-R.stl 7b4ba69ea28a (DIFFERS)",
+   "print_part": "kit-n12-e62fb58e/Wing-R-3.stl",
+   "print_sha256": "297800479dd1e9cf35b133a856fdebf4fa77f2f58c35d33a5cb5df1f61d72dd4",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     100512,
+     100512
+    ],
+    "vol": [
+     39642.0889,
+     39642.0919
+    ],
+    "area": [
+     20348.4873,
+     20348.4867
+    ],
+    "dvol_rel": 7.717440804852269e-08,
+    "darea_rel": 3.09793719728658e-08,
+    "dlam_rel": 3.322257677324568e-08,
+    "dedge_max": 1.467531612853179e-05,
+    "rot_det": 1.0,
+    "rot_deg": 90.0,
+    "verts": [
+     50208,
+     50208
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 1.1315415687555931e-05,
+    "dmax_print_to_body": 1.1315415687555931e-05,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 2.2379756174891695e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 2.2379756174891695e-06,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "Wing-R [Table]",
+   "source": "n12/gear/kitrows/kit-n12/Wing-R.stl",
+   "source_sha256": "b67f51d8db39b176f20afbe39abe0bedc0a0db23d6f93630fca07cf4e3d5a435",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/Wing-R.stl b67f51d8db39 = kit-n12-e62fb58e Wing-R-3.stl in the body frame of N11 kit-b18 row n10/air/a3/blend/airframe/Wing-R.stl 7b4ba69ea28a (DIFFERS)",
+   "print_part": "kit-n12-e62fb58e/Wing-R-3.stl",
+   "print_sha256": "297800479dd1e9cf35b133a856fdebf4fa77f2f58c35d33a5cb5df1f61d72dd4",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     100512,
+     100512
+    ],
+    "vol": [
+     39642.0889,
+     39642.0919
+    ],
+    "area": [
+     20348.4873,
+     20348.4867
+    ],
+    "dvol_rel": 7.717440804852269e-08,
+    "darea_rel": 3.09793719728658e-08,
+    "dlam_rel": 3.322257677324568e-08,
+    "dedge_max": 1.467531612853179e-05,
+    "rot_det": 1.0,
+    "rot_deg": 90.0,
+    "verts": [
+     50208,
+     50208
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 1.1315415687555931e-05,
+    "dmax_print_to_body": 1.1315415687555931e-05,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 2.2379756174891695e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 2.2379756174891695e-06,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "aft-alloy [Stand]",
+   "source": "n12/gear/kitrows/kit-n12/aft-body-3.stl",
+   "source_sha256": "980f36f856e11c628311303e45a0587cc7840cd82f944aa5540e1fea18607d4e",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/aft-body-3.stl 980f36f856e1 = kit-n12-e62fb58e Fuselage-aft-3.stl in the body frame of handoff n11/air/t1/w4/T3oT1/aft-body-3.stl e7ffd523d5d9 (SAME)",
+   "print_part": "kit-n12-e62fb58e/Fuselage-aft-3.stl",
+   "print_sha256": "253a7d43fff7779e529432c667b7251960bc5782c4921535b76d7691a7561a50",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     49454,
+     49454
+    ],
+    "vol": [
+     566.6243,
+     566.6244
+    ],
+    "area": [
+     1049.3555,
+     1049.3553
+    ],
+    "dvol_rel": 6.824454876921765e-08,
+    "darea_rel": 1.6430882472697798e-07,
+    "dlam_rel": 1.2723877945091133e-07,
+    "dedge_max": 2.990241143896455e-05,
+    "rot_det": 1.0,
+    "rot_deg": 45.0,
+    "verts": [
+     24729,
+     24729
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 1.54216767414212e-05,
+    "dmax_print_to_body": 1.54216767414212e-05,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 7.674746244830468e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 7.674746244830468e-06,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "aft-alloy [Table]",
+   "source": "n12/gear/kitrows/kit-n12/aft-body-3.stl",
+   "source_sha256": "980f36f856e11c628311303e45a0587cc7840cd82f944aa5540e1fea18607d4e",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/aft-body-3.stl 980f36f856e1 = kit-n12-e62fb58e Fuselage-aft-3.stl in the body frame of handoff n11/air/t1/w4/T3oT1/aft-body-3.stl e7ffd523d5d9 (SAME)",
+   "print_part": "kit-n12-e62fb58e/Fuselage-aft-3.stl",
+   "print_sha256": "253a7d43fff7779e529432c667b7251960bc5782c4921535b76d7691a7561a50",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     49454,
+     49454
+    ],
+    "vol": [
+     566.6243,
+     566.6244
+    ],
+    "area": [
+     1049.3555,
+     1049.3553
+    ],
+    "dvol_rel": 6.824454876921765e-08,
+    "darea_rel": 1.6430882472697798e-07,
+    "dlam_rel": 1.2723877945091133e-07,
+    "dedge_max": 2.990241143896455e-05,
+    "rot_det": 1.0,
+    "rot_deg": 45.0,
+    "verts": [
+     24729,
+     24729
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 1.54216767414212e-05,
+    "dmax_print_to_body": 1.54216767414212e-05,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 7.674746244830468e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 7.674746244830468e-06,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "aft-charcoal [Stand]",
+   "source": "n12/gear/kitrows/kit-n12/aft-body-2.stl",
+   "source_sha256": "fff0be24ac0eefe94b838c46047482a0f0b3d1db29b28d1c156b3b3e0f2ccbca",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/aft-body-2.stl fff0be24ac0e = kit-n12-e62fb58e Fuselage-aft-2.stl in the body frame of handoff n11/air/t1/w4/T3oT1/aft-body-2.stl cced591095b6 (SAME)",
+   "print_part": "kit-n12-e62fb58e/Fuselage-aft-2.stl",
+   "print_sha256": "c22f7fa3fb26c3c667d44922e63446e40b5ee5c29e2f6c457038001766628f27",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     1042,
+     1042
+    ],
+    "vol": [
+     6.4762,
+     6.4762
+    ],
+    "area": [
+     28.5156,
+     28.5156
+    ],
+    "dvol_rel": 5.613341839856746e-07,
+    "darea_rel": 2.2764946113750077e-07,
+    "dlam_rel": 1.9225673427101006e-08,
+    "dedge_max": 2.747990122964339e-05,
+    "rot_det": 1.0,
+    "rot_deg": 45.0,
+    "verts": [
+     525,
+     525
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 1.6655753208892e-05,
+    "dmax_print_to_body": 1.6655753208892e-05,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 6.312504633393713e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 6.312504633393713e-06,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "aft-charcoal [Table]",
+   "source": "n12/gear/kitrows/kit-n12/aft-body-2.stl",
+   "source_sha256": "fff0be24ac0eefe94b838c46047482a0f0b3d1db29b28d1c156b3b3e0f2ccbca",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/aft-body-2.stl fff0be24ac0e = kit-n12-e62fb58e Fuselage-aft-2.stl in the body frame of handoff n11/air/t1/w4/T3oT1/aft-body-2.stl cced591095b6 (SAME)",
+   "print_part": "kit-n12-e62fb58e/Fuselage-aft-2.stl",
+   "print_sha256": "c22f7fa3fb26c3c667d44922e63446e40b5ee5c29e2f6c457038001766628f27",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     1042,
+     1042
+    ],
+    "vol": [
+     6.4762,
+     6.4762
+    ],
+    "area": [
+     28.5156,
+     28.5156
+    ],
+    "dvol_rel": 5.613341839856746e-07,
+    "darea_rel": 2.2764946113750077e-07,
+    "dlam_rel": 1.9225673427101006e-08,
+    "dedge_max": 2.747990122964339e-05,
+    "rot_det": 1.0,
+    "rot_deg": 45.0,
+    "verts": [
+     525,
+     525
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 1.6655753208892e-05,
+    "dmax_print_to_body": 1.6655753208892e-05,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 6.312504633393713e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 6.312504633393713e-06,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "aft-red [Stand]",
+   "source": "n12/gear/kitrows/kit-n12/aft-body-4.stl",
+   "source_sha256": "822a438fbab73012a0f0320246b76b11b276502135d98d49958ea7a741b63d6a",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/aft-body-4.stl 822a438fbab7 = kit-n12-e62fb58e Fuselage-aft-tail-4.stl in the body frame of handoff n11/air/t1/w4/T3oT1/aft-body-4.stl 9f62ce3b3200 (SAME)",
+   "print_part": "kit-n12-e62fb58e/Fuselage-aft-tail-4.stl",
+   "print_sha256": "de1f1cb45b4418d46ab5a42157b439109d7e887711dfd7f0b381528ade4ba62b",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     26544,
+     26544
+    ],
+    "vol": [
+     7282.2388,
+     7282.2389
+    ],
+    "area": [
+     6518.8961,
+     6518.8965
+    ],
+    "dvol_rel": 4.926886321262395e-09,
+    "darea_rel": 6.033085261890218e-08,
+    "dlam_rel": 1.363094167605034e-08,
+    "dedge_max": 2.950839173876396e-05,
+    "rot_det": 1.0,
+    "rot_deg": 45.0,
+    "verts": [
+     13270,
+     13270
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 1.6115711869721032e-05,
+    "dmax_print_to_body": 1.6115711869721032e-05,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 6.3803652366318455e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 6.3803652366318455e-06,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "aft-red [Table]",
+   "source": "n12/gear/kitrows/kit-n12/aft-body-4.stl",
+   "source_sha256": "822a438fbab73012a0f0320246b76b11b276502135d98d49958ea7a741b63d6a",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/aft-body-4.stl 822a438fbab7 = kit-n12-e62fb58e Fuselage-aft-tail-4.stl in the body frame of handoff n11/air/t1/w4/T3oT1/aft-body-4.stl 9f62ce3b3200 (SAME)",
+   "print_part": "kit-n12-e62fb58e/Fuselage-aft-tail-4.stl",
+   "print_sha256": "de1f1cb45b4418d46ab5a42157b439109d7e887711dfd7f0b381528ade4ba62b",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     26544,
+     26544
+    ],
+    "vol": [
+     7282.2388,
+     7282.2389
+    ],
+    "area": [
+     6518.8961,
+     6518.8965
+    ],
+    "dvol_rel": 4.926886321262395e-09,
+    "darea_rel": 6.033085261890218e-08,
+    "dlam_rel": 1.363094167605034e-08,
+    "dedge_max": 2.950839173876396e-05,
+    "rot_det": 1.0,
+    "rot_deg": 45.0,
+    "verts": [
+     13270,
+     13270
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 1.6115711869721032e-05,
+    "dmax_print_to_body": 1.6115711869721032e-05,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 6.3803652366318455e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 6.3803652366318455e-06,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "aft-white [Stand]",
+   "source": "n12/gear/kitrows/kit-n12/aft-body-1.stl",
+   "source_sha256": "4caf6acb263fcc8e3d80aefe3fecdbe7b5360be371c304f5ba260d57aeaa6872",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/aft-body-1.stl 4caf6acb263f = kit-n12-e62fb58e Fuselage-aft-1.stl in the body frame of handoff n11/air/t1/w4/T3oT1/aft-body-1.stl 7e3f14888c37 (SAME)",
+   "print_part": "kit-n12-e62fb58e/Fuselage-aft-1.stl",
+   "print_sha256": "dc983034a094a6384c89770737c6c17b508b24b06c2a03fd73f0b641fce9d54c",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     543798,
+     543798
+    ],
+    "vol": [
+     40776.9023,
+     40776.9013
+    ],
+    "area": [
+     8766.9763,
+     8766.9761
+    ],
+    "dvol_rel": 2.4812027369615727e-08,
+    "darea_rel": 2.4832086433190392e-08,
+    "dlam_rel": 2.63690523564674e-08,
+    "dedge_max": 2.709350343899075e-05,
+    "rot_det": 1.0,
+    "rot_deg": 45.0,
+    "verts": [
+     271890,
+     271890
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 1.5624772864184053e-05,
+    "dmax_print_to_body": 1.5624772864184053e-05,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 2.602315545295226e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 2.602315545295226e-06,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "aft-white [Table]",
+   "source": "n12/gear/kitrows/kit-n12/aft-body-1.stl",
+   "source_sha256": "4caf6acb263fcc8e3d80aefe3fecdbe7b5360be371c304f5ba260d57aeaa6872",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/aft-body-1.stl 4caf6acb263f = kit-n12-e62fb58e Fuselage-aft-1.stl in the body frame of handoff n11/air/t1/w4/T3oT1/aft-body-1.stl 7e3f14888c37 (SAME)",
+   "print_part": "kit-n12-e62fb58e/Fuselage-aft-1.stl",
+   "print_sha256": "dc983034a094a6384c89770737c6c17b508b24b06c2a03fd73f0b641fce9d54c",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     543798,
+     543798
+    ],
+    "vol": [
+     40776.9023,
+     40776.9013
+    ],
+    "area": [
+     8766.9763,
+     8766.9761
+    ],
+    "dvol_rel": 2.4812027369615727e-08,
+    "darea_rel": 2.4832086433190392e-08,
+    "dlam_rel": 2.63690523564674e-08,
+    "dedge_max": 2.709350343899075e-05,
+    "rot_det": 1.0,
+    "rot_deg": 45.0,
+    "verts": [
+     271890,
+     271890
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 1.5624772864184053e-05,
+    "dmax_print_to_body": 1.5624772864184053e-05,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 2.602315545295226e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 2.602315545295226e-06,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "fore-alloy [Stand]",
+   "source": "n12/gear/kitrows/kit-n12/fore-body-3.stl",
+   "source_sha256": "cbad65cb2903fb8cec01a6a01568be746c04fbf90d2d9f1bc0c73285f889ea6a",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/fore-body-3.stl cbad65cb2903 = kit-n12-e62fb58e Fuselage-fore-3.stl in the body frame of N11 kit-b18 row n10/air/a2/b15/f139c/fore-body-3.stl 95da5dda7880 (SAME)",
+   "print_part": "kit-n12-e62fb58e/Fuselage-fore-3.stl",
+   "print_sha256": "5dae0d82c063d1b9c0945a70c7994fe6a511ebc19ff6bdf3216747a21babc7f9",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     70250,
+     70250
+    ],
+    "vol": [
+     4107.0899,
+     4107.0901
+    ],
+    "area": [
+     4129.5569,
+     4129.557
+    ],
+    "dvol_rel": 3.758262771063245e-08,
+    "darea_rel": 5.0775002777476665e-09,
+    "dlam_rel": 1.0655489338387075e-08,
+    "dedge_max": 1.4932634971542846e-05,
+    "rot_det": 1.0,
+    "rot_deg": 45.0,
+    "verts": [
+     35121,
+     35121
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 7.701295060784207e-06,
+    "dmax_print_to_body": 7.701295060784207e-06,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 2.2881317527387865e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 2.2881317527387865e-06,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "fore-alloy [Table]",
+   "source": "n12/gear/kitrows/kit-n12/fore-body-3.stl",
+   "source_sha256": "cbad65cb2903fb8cec01a6a01568be746c04fbf90d2d9f1bc0c73285f889ea6a",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/fore-body-3.stl cbad65cb2903 = kit-n12-e62fb58e Fuselage-fore-3.stl in the body frame of N11 kit-b18 row n10/air/a2/b15/f139c/fore-body-3.stl 95da5dda7880 (SAME)",
+   "print_part": "kit-n12-e62fb58e/Fuselage-fore-3.stl",
+   "print_sha256": "5dae0d82c063d1b9c0945a70c7994fe6a511ebc19ff6bdf3216747a21babc7f9",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     70250,
+     70250
+    ],
+    "vol": [
+     4107.0899,
+     4107.0901
+    ],
+    "area": [
+     4129.5569,
+     4129.557
+    ],
+    "dvol_rel": 3.758262771063245e-08,
+    "darea_rel": 5.0775002777476665e-09,
+    "dlam_rel": 1.0655489338387075e-08,
+    "dedge_max": 1.4932634971542846e-05,
+    "rot_det": 1.0,
+    "rot_deg": 45.0,
+    "verts": [
+     35121,
+     35121
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 7.701295060784207e-06,
+    "dmax_print_to_body": 7.701295060784207e-06,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 2.2881317527387865e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 2.2881317527387865e-06,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "fore-charcoal [Stand]",
+   "source": "n12/gear/kitrows/kit-n12/fore-body-2.stl",
+   "source_sha256": "b0f7dbd57da3628ee0f07db2575c3c1f0e110d8143b8ef0cfc849236d6eca307",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/fore-body-2.stl b0f7dbd57da3 = kit-n12-e62fb58e Fuselage-fore-2.stl in the body frame of N11 kit-b18 row n10/air/a2/b15/f139c/fore-body-2.stl 72644b5fa8b9 (SAME)",
+   "print_part": "kit-n12-e62fb58e/Fuselage-fore-2.stl",
+   "print_sha256": "c89b021f1b378c5fc3a4f81fa0c44908e5018a96785b4b78962031a3519beace",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     92466,
+     92466
+    ],
+    "vol": [
+     1129.8322,
+     1129.8321
+    ],
+    "area": [
+     4360.983,
+     4360.9829
+    ],
+    "dvol_rel": 2.232547405509146e-08,
+    "darea_rel": 2.2845420251229332e-08,
+    "dlam_rel": 8.211003210051786e-08,
+    "dedge_max": 1.744818183749275e-05,
+    "rot_det": 1.0,
+    "rot_deg": 45.0,
+    "verts": [
+     46737,
+     46737
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 1.475935629981734e-05,
+    "dmax_print_to_body": 1.475935629981734e-05,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 1.3030534688737575e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 1.3030534688737575e-06,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "fore-charcoal [Table]",
+   "source": "n12/gear/kitrows/kit-n12/fore-body-2.stl",
+   "source_sha256": "b0f7dbd57da3628ee0f07db2575c3c1f0e110d8143b8ef0cfc849236d6eca307",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/fore-body-2.stl b0f7dbd57da3 = kit-n12-e62fb58e Fuselage-fore-2.stl in the body frame of N11 kit-b18 row n10/air/a2/b15/f139c/fore-body-2.stl 72644b5fa8b9 (SAME)",
+   "print_part": "kit-n12-e62fb58e/Fuselage-fore-2.stl",
+   "print_sha256": "c89b021f1b378c5fc3a4f81fa0c44908e5018a96785b4b78962031a3519beace",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     92466,
+     92466
+    ],
+    "vol": [
+     1129.8322,
+     1129.8321
+    ],
+    "area": [
+     4360.983,
+     4360.9829
+    ],
+    "dvol_rel": 2.232547405509146e-08,
+    "darea_rel": 2.2845420251229332e-08,
+    "dlam_rel": 8.211003210051786e-08,
+    "dedge_max": 1.744818183749275e-05,
+    "rot_det": 1.0,
+    "rot_deg": 45.0,
+    "verts": [
+     46737,
+     46737
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 1.475935629981734e-05,
+    "dmax_print_to_body": 1.475935629981734e-05,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 1.3030534688737575e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 1.3030534688737575e-06,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "fore-white [Stand]",
+   "source": "n12/gear/kitrows/kit-n12/fore-body-1.stl",
+   "source_sha256": "b8ec525e31fe6d91cf81b42311769932eb999d2399fb7324f40fd9a60cd36e70",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/fore-body-1.stl b8ec525e31fe = kit-n12-e62fb58e Fuselage-fore-1.stl in the body frame of N11 kit-b18 row n10/air/a2/b15/f139c/fore-body-1.stl 35c27db8c961 (SAME)",
+   "print_part": "kit-n12-e62fb58e/Fuselage-fore-1.stl",
+   "print_sha256": "65db29d96aa06e5b6fa75b4325ca8f903ddd5e81e9c96d4a6df852e951df4116",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     2001520,
+     2001520
+    ],
+    "vol": [
+     303502.7336,
+     303502.7341
+    ],
+    "area": [
+     39168.5983,
+     39168.5979
+    ],
+    "dvol_rel": 1.5566669220371532e-09,
+    "darea_rel": 1.0995958826956114e-08,
+    "dlam_rel": 4.1580823424836877e-10,
+    "dedge_max": 2.1960984909918935e-05,
+    "rot_det": 1.0,
+    "rot_deg": 45.0,
+    "verts": [
+     1001266,
+     1001278
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 1.5211554248444346e-05,
+    "dmax_print_to_body": 1.5211554248444346e-05,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 6.681434027016445e-07,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 6.681496871247647e-07,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "fore-white [Table]",
+   "source": "n12/gear/kitrows/kit-n12/fore-body-1.stl",
+   "source_sha256": "b8ec525e31fe6d91cf81b42311769932eb999d2399fb7324f40fd9a60cd36e70",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/fore-body-1.stl b8ec525e31fe = kit-n12-e62fb58e Fuselage-fore-1.stl in the body frame of N11 kit-b18 row n10/air/a2/b15/f139c/fore-body-1.stl 35c27db8c961 (SAME)",
+   "print_part": "kit-n12-e62fb58e/Fuselage-fore-1.stl",
+   "print_sha256": "65db29d96aa06e5b6fa75b4325ca8f903ddd5e81e9c96d4a6df852e951df4116",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     2001520,
+     2001520
+    ],
+    "vol": [
+     303502.7336,
+     303502.7341
+    ],
+    "area": [
+     39168.5983,
+     39168.5979
+    ],
+    "dvol_rel": 1.5566669220371532e-09,
+    "darea_rel": 1.0995958826956114e-08,
+    "dlam_rel": 4.1580823424836877e-10,
+    "dedge_max": 2.1960984909918935e-05,
+    "rot_det": 1.0,
+    "rot_deg": 45.0,
+    "verts": [
+     1001266,
+     1001278
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 1.5211554248444346e-05,
+    "dmax_print_to_body": 1.5211554248444346e-05,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 6.681434027016445e-07,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 6.681496871247647e-07,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  },
+  {
+   "object": "stand-s4a [Stand]",
+   "source": "n12/gear/kitrows/kit-n12/stand-body.stl",
+   "source_sha256": "f552e637fe44ca40d2627c6116b1edd5a0302557e9516d22652d05028b73f196",
+   "source_ok": true,
+   "reference": "kit row n12/gear/kitrows/kit-n12/stand-body.stl f552e637fe44 = kit-n12-e62fb58e Stand-1.stl in the body frame of handoff n12/air/s4/s4a/stand-body.stl aa5aa6e90c79 (SAME)",
+   "print_part": "kit-n12-e62fb58e/Stand-1.stl",
+   "print_sha256": "36d8dc90faa2db30597034eab9686e22bfb0221bf42ff14af362062c05ee7e4e",
+   "print_sha_ok": true,
+   "geometry": {
+    "facets": [
+     56746,
+     56746
+    ],
+    "vol": [
+     30062.3269,
+     30062.328
+    ],
+    "area": [
+     19061.3489,
+     19061.3487
+    ],
+    "dvol_rel": 3.571599349399617e-08,
+    "darea_rel": 7.828989781857926e-09,
+    "dlam_rel": 1.1637495370691877e-08,
+    "dedge_max": 1.8378446819705685e-05,
+    "rot_det": 1.0,
+    "rot_deg": 10.0,
+    "verts": [
+     28275,
+     28278
+    ],
+    "vert_only_body": 0,
+    "vert_only_print": 0,
+    "dmax_body_to_print": 1.5173177364063025e-05,
+    "dmax_print_to_body": 1.5173177364063025e-05,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 3.6943507300400942e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 3.6969538899081297e-06,
+    "frac_print_on_body": 1.0,
+    "ok": true
+   },
+   "ok": true
+  }
+ ],
+ "controls": [
+  {
+   "control": "flipped source sha (aft-white [Stand])",
+   "passed": false
+  },
+  {
+   "control": "source rule: N10 display nacelle n10/air/a3/blend/airframe/GP7270-InL-1.stl (no intake plug) as the GP7270-InL-1 [Stand] source",
+   "passed": false
+  },
+  {
+   "control": "geometry: N10 display nacelle n10/air/a3/blend/airframe/GP7270-InL-1.stl vs kit-n12-e62fb58e GP7270-InL-1 print",
+   "passed": false
+  },
+  {
+   "control": "non-kit stabiliser (withdrawn t1/vis Stabilizer-L-3, T5/T6) as source",
+   "passed": false
+  },
+  {
+   "control": "mirrored partner: Stabilizer-L-3 kit row vs kit-n12-e62fb58e Stabilizer-R-3",
+   "passed": false
+  },
+  {
+   "control": "one shared vertex (6 corners) moved 0.05 mm along its normal (Stabilizer-L-3 print)",
+   "passed": false
+  },
+  {
+   "control": "superseded kit-b16 T3o aft-body-1 (278 oriented facets differ from the kit-n12 aft-white row) vs kit-n12-e62fb58e Fuselage-aft-1",
+   "passed": false
+  },
+  {
+   "control": "superseded stabiliser: N10 n10/air/a3/blend/airframe/Stabilizer-L-3.stl (the kit-b16 verbatim row) vs kit-n12-e62fb58e Stabilizer-L-3 print",
+   "passed": false
+  },
+  {
+   "control": "gear rule: d9 (N11) n11/gear/d9/prod/stl/body/WR-bogie-A__hang__alloy.stl as the WR-bogie-A-alloy [Stand] reference",
+   "passed": false
+  },
+  {
+   "control": "geometry: kit-b18 n11/air/a3/stl-b18/WR-bogie-A-3.stl (N11 print, no r8 pads) vs the N12 WR-bogie-A-alloy [Stand] kit row",
+   "passed": false
+  },
+  {
+   "control": "stand rule: N11 s3c handoff row n11/air/b10/s3c/stand-body.stl as the stand-s4a reference",
+   "passed": false
+  }
+ ]
+}

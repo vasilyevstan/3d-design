@@ -1,0 +1,7 @@
+00:00.428  blend            | Read blend: "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/scripts/n12/gear/publish/blendcheck/controls/sixth-material.blend"
+VERIFY scenes ['Stand', 'Table'] objects 120 mesh 115 outside 0 display floor [] orphans 0 tri mismatches 0 problems 2
+PROBLEM material WR-bogie-A-charcoal [Stand] ['AMS2 charcoal #383C42', 'AMS5 extra #00A651']
+PROBLEM material set 5 ['AMS1 white #F3F1E9', 'AMS2 charcoal #383C42', 'AMS3 alloy #A9ADB2', 'AMS4 red #CF263B', 'AMS5 extra #00A651'] != kit AMS set 4 ['AMS1 white #F3F1E9', 'AMS2 charcoal #383C42', 'AMS3 alloy #A9ADB2', 'AMS4 red #CF263B']
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:31:22)
+
+Blender quit

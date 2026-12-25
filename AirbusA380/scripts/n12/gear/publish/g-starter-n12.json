@@ -1,0 +1,347 @@
+{
+ "blend": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/AirbusA380.blend",
+ "tag": "n12",
+ "camera": {
+  "scene": "Table",
+  "location": [
+   -36.365,
+   -154.5513,
+   14.546
+  ],
+  "target": [
+   130.914,
+   -76.3665,
+   20.0007
+  ],
+  "rotation_euler_deg": [
+   91.6921,
+   0.0,
+   -64.949
+  ],
+  "type": "PERSP",
+  "ortho_scale": null,
+  "lens": 48,
+  "shift": [
+   0,
+   0
+  ],
+  "res": [
+   1600,
+   1000
+  ],
+  "table_plate": true,
+  "out": "engine",
+  "note": "repo scripts/n9/n9_views_table.py (kit-11) mapped A(p)"
+ },
+ "camera_rotation_maxdiff_deg": 2.0581488726634234e-05,
+ "starters": {
+  "InL": {
+   "host": "GP7270-InL-2",
+   "host_n": 2,
+   "host_colour": "charcoal",
+   "host_materials": [
+    "AMS2 charcoal #383C42"
+   ],
+   "host_parts": 2,
+   "starter_verts": 96,
+   "ext_sorted": [
+    2.6001,
+    1.45462,
+    1.45461
+   ],
+   "world_min": [
+    111.09545,
+    -74.84783,
+    14.07305
+   ],
+   "world_max": [
+    113.69555,
+    -73.39322,
+    15.52767
+   ],
+   "host_source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/gear/kitrows/kit-n12/GP7270-InL-2.stl",
+   "host_source_sha256": "d1c661c4ea96a9bd71ef54bd88b1f4cd6c4a3d70346931a46c960e006bee0127",
+   "host_stl": "n12/gear/kitrows/kit-n12/GP7270-InL-2.stl"
+  },
+  "InR": {
+   "host": "GP7270-InR-2",
+   "host_n": 2,
+   "host_colour": "charcoal",
+   "host_materials": [
+    "AMS2 charcoal #383C42"
+   ],
+   "host_parts": 2,
+   "starter_verts": 96,
+   "ext_sorted": [
+    2.6001,
+    1.45461,
+    1.45459
+   ],
+   "world_min": [
+    111.09545,
+    73.15854,
+    13.97586
+   ],
+   "world_max": [
+    113.69555,
+    74.61313,
+    15.43047
+   ],
+   "host_source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/gear/kitrows/kit-n12/GP7270-InR-2.stl",
+   "host_source_sha256": "a5317e917092e4c0615bc2da3a9fc9d5b474eefc27d1c3261a1a6b87d251b63d",
+   "host_stl": "n12/gear/kitrows/kit-n12/GP7270-InR-2.stl"
+  },
+  "OutL": {
+   "host": "GP7270-OutL-2",
+   "host_n": 2,
+   "host_colour": "charcoal",
+   "host_materials": [
+    "AMS2 charcoal #383C42"
+   ],
+   "host_parts": 2,
+   "starter_verts": 96,
+   "ext_sorted": [
+    2.6001,
+    1.45461,
+    1.45457
+   ],
+   "world_min": [
+    149.64545,
+    -129.28357,
+    18.3963
+   ],
+   "world_max": [
+    152.24554,
+    -127.829,
+    19.8509
+   ],
+   "host_source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/gear/kitrows/kit-n12/GP7270-OutL-2.stl",
+   "host_source_sha256": "02d7adf1d8ff7edc425fb401186b593894eac4beefa93746ef5a204173dc2bb6",
+   "host_stl": "n12/gear/kitrows/kit-n12/GP7270-OutL-2.stl"
+  },
+  "OutR": {
+   "host": "GP7270-OutR-2",
+   "host_n": 2,
+   "host_colour": "charcoal",
+   "host_materials": [
+    "AMS2 charcoal #383C42"
+   ],
+   "host_parts": 2,
+   "starter_verts": 96,
+   "ext_sorted": [
+    2.6001,
+    1.45461,
+    1.45461
+   ],
+   "world_min": [
+    149.64545,
+    127.78101,
+    18.15514
+   ],
+   "world_max": [
+    152.24554,
+    129.23563,
+    19.60975
+   ],
+   "host_source_path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/gear/kitrows/kit-n12/GP7270-OutR-2.stl",
+   "host_source_sha256": "75a3215ac10af5e6a2f0c65cb5ccf2fd4d22bc4e287dfca2675e6c5482f101f1",
+   "host_stl": "n12/gear/kitrows/kit-n12/GP7270-OutR-2.stl"
+  }
+ },
+ "renders": {
+  "engine-ams": {
+   "file": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/gear/finalwork/kit-n12/starter/n12/engine-ams-n12-id.png",
+   "size": [
+    1600,
+    1000
+   ],
+   "exact_id_fraction": 1.0,
+   "counts": {
+    "W": 202096,
+    "C": 56997,
+    "A": 200298,
+    "SW": 0,
+    "SC": 832,
+    "SX": 0,
+    "O": 32456,
+    "BG": 1107321
+   },
+   "per_starter": {
+    "InL": {
+     "box": [
+      657,
+      694,
+      548,
+      572
+     ],
+     "in_front": true,
+     "in_frame": true,
+     "white": 0,
+     "charcoal": 513,
+     "other": 0
+    },
+    "InR": {
+     "box": [
+      0,
+      0,
+      552,
+      571
+     ],
+     "in_front": true,
+     "in_frame": false,
+     "white": 0,
+     "charcoal": 0,
+     "other": 0
+    },
+    "OutL": {
+     "box": [
+      1444,
+      1472,
+      497,
+      520
+     ],
+     "in_front": true,
+     "in_frame": true,
+     "white": 0,
+     "charcoal": 319,
+     "other": 0
+    },
+    "OutR": {
+     "box": [
+      0,
+      0,
+      523,
+      539
+     ],
+     "in_front": true,
+     "in_frame": false,
+     "white": 0,
+     "charcoal": 0,
+     "other": 0
+    }
+   },
+   "box_overlaps": []
+  },
+  "engine-ams-stbd-mirror": {
+   "file": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/gear/finalwork/kit-n12/starter/n12/engine-ams-stbd-mirror-n12-id.png",
+   "size": [
+    1600,
+    1000
+   ],
+   "exact_id_fraction": 1.0,
+   "counts": {
+    "W": 202164,
+    "C": 56957,
+    "A": 200294,
+    "SW": 0,
+    "SC": 828,
+    "SX": 0,
+    "O": 32434,
+    "BG": 1107323
+   },
+   "per_starter": {
+    "InL": {
+     "box": [
+      1600,
+      1600,
+      551,
+      570
+     ],
+     "in_front": true,
+     "in_frame": false,
+     "white": 0,
+     "charcoal": 0,
+     "other": 0
+    },
+    "InR": {
+     "box": [
+      909,
+      946,
+      549,
+      573
+     ],
+     "in_front": true,
+     "in_frame": true,
+     "white": 0,
+     "charcoal": 511,
+     "other": 0
+    },
+    "OutL": {
+     "box": [
+      1600,
+      1600,
+      521,
+      537
+     ],
+     "in_front": true,
+     "in_frame": false,
+     "white": 0,
+     "charcoal": 0,
+     "other": 0
+    },
+    "OutR": {
+     "box": [
+      129,
+      156,
+      500,
+      523
+     ],
+     "in_front": true,
+     "in_frame": true,
+     "white": 0,
+     "charcoal": 317,
+     "other": 0
+    }
+   },
+   "box_overlaps": []
+  }
+ },
+ "crop_inl_engine_ams": [
+  549,
+  926,
+  366,
+  705
+ ],
+ "ids": {
+  "W": [
+   1,
+   1,
+   1
+  ],
+  "C": [
+   0,
+   0,
+   1
+  ],
+  "A": [
+   0,
+   1,
+   0
+  ],
+  "SW": [
+   1,
+   0,
+   0
+  ],
+  "SC": [
+   1,
+   0,
+   1
+  ],
+  "SX": [
+   0,
+   1,
+   1
+  ],
+  "O": [
+   1,
+   1,
+   0
+  ],
+  "BG": [
+   0,
+   0,
+   0
+  ]
+ }
+}

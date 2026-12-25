@@ -1,0 +1,62 @@
+{
+ "blend": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/gear/step0/AirbusA380-N11.blend",
+ "stand": "stand-b10-s3c [Stand]",
+ "camera": "View 1 stand side (626d075 camera)",
+ "camera_res": [
+  1600,
+  1000
+ ],
+ "base_zmin": -0.0,
+ "base_top": 3.0,
+ "M_world": [
+  -0.0,
+  0.0,
+  58.08
+ ],
+ "M_above_base_top": 55.08,
+ "lowest_main_tyre": {
+  "object": "BL-bogie-A-charcoal [Stand]",
+  "world": [
+   17.3577,
+   -18.21,
+   45.4215
+  ],
+  "above_base_top": 42.422
+ },
+ "lowest_nose_tyre": {
+  "object": "N-wheel-L-charcoal [Stand]",
+  "world": [
+   -145.2826,
+   -3.1625,
+   88.1929
+  ],
+  "above_base_top": 85.193
+ },
+ "lowest_aircraft": {
+  "object": "aft-white [Stand]",
+  "world": [
+   144.2224,
+   -0.0,
+   39.9532
+  ],
+  "above_base_top": 36.953
+ },
+ "px": {
+  "base_top": [
+   770.84,
+   777.44
+  ],
+  "M": [
+   770.84,
+   583.46
+  ],
+  "main_tyre": [
+   831.97,
+   628.04
+  ],
+  "nose_tyre": [
+   259.21,
+   477.42
+  ]
+ }
+}

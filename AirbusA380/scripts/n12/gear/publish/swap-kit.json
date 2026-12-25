@@ -1,0 +1,71 @@
+{
+ "src": "n12/gear/printset/kit-n12-e62fb58e/handoff-kit-n12.txt (mk_swap.py)",
+ "names": [
+  "aft-body-1",
+  "aft-body-2",
+  "aft-body-3",
+  "aft-body-4",
+  "Stabilizer-L-3",
+  "Stabilizer-R-3"
+ ],
+ "meshes": [
+  {
+   "name": "aft-body-1",
+   "old_stl": "n10/air/a2/b15/f139c/aft-body-1.stl",
+   "old_sha256": "52f2c5c26183cc065e0519b11f72da3603fcc1c056c979626b6f726bc6cddba6",
+   "old_record": "n10/air/a3/SHA256SUMS-b15G",
+   "new": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/t1/w4/T3oT1/aft-body-1.stl",
+   "new_sha256": "7e3f14888c3709f36e705337a27fd86fa44126dc5ed5870da1d34fd4f27df08c",
+   "record": "n12/gear/printset/kit-n12-e62fb58e/handoff-kit-n12.txt (aft-white)"
+  },
+  {
+   "name": "aft-body-2",
+   "old_stl": "n10/air/a2/b15/f139c/aft-body-2.stl",
+   "old_sha256": "2e39f35f7c8ce3b4e50db3e35b87ba1ea73fcc4b96c862e23b789d38334a0f27",
+   "old_record": "n10/air/a3/SHA256SUMS-b15G",
+   "new": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/t1/w4/T3oT1/aft-body-2.stl",
+   "new_sha256": "cced591095b653cdda4a812c4db3d3df922743224e173fe3c657cff186a33d1f",
+   "record": "n12/gear/printset/kit-n12-e62fb58e/handoff-kit-n12.txt (aft-charcoal)"
+  },
+  {
+   "name": "aft-body-3",
+   "old_stl": "n10/air/a2/b15/f139c/aft-body-3.stl",
+   "old_sha256": "414069d8463a67f36505ad8a14e44743d937be9774408460672efe5a7220510e",
+   "old_record": "n10/air/a3/SHA256SUMS-b15G",
+   "new": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/t1/w4/T3oT1/aft-body-3.stl",
+   "new_sha256": "e7ffd523d5d91a60972ca009772a055f2683bcb0adc53dfc85dfddaca168583c",
+   "record": "n12/gear/printset/kit-n12-e62fb58e/handoff-kit-n12.txt (aft-alloy)"
+  },
+  {
+   "name": "aft-body-4",
+   "old_stl": "n10/air/a2/b15/f139c/aft-body-4.stl",
+   "old_sha256": "db10d728c02e8d8a67bfb186ca5e9cfe103d397cd61950a2b28a29fdfeadc2ed",
+   "old_record": "n10/air/a3/SHA256SUMS-b15G",
+   "new": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/t1/w4/T3oT1/aft-body-4.stl",
+   "new_sha256": "9f62ce3b3200f824ec8547082aca5018e3274d76c69c577ca37a7253896a4ba2",
+   "record": "n12/gear/printset/kit-n12-e62fb58e/handoff-kit-n12.txt (aft-red)"
+  },
+  {
+   "name": "Stabilizer-L-3",
+   "old_stl": "n10/air/a3/blend/airframe/Stabilizer-L-3.stl",
+   "old_sha256": "e87a29768b77157ed76fdcacf9a9aba59663f311c8e5e51e8d22c0368bfcceab",
+   "old_record": "n10/gear/owner/final/objects-manifest.json",
+   "new": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/t1/w4/B-P2/body/Stabilizer-L-3.stl",
+   "new_sha256": "6356252106ec6e5281c09ff6af79820ea7ef67fdc172311c96ae765eb9c1ff7a",
+   "record": "n12/gear/printset/kit-n12-e62fb58e/handoff-kit-n12.txt (Stabilizer-L-3 (graft B: T5+T6; plate object back-transformed by the a1 tail spec, vol -12.616 vs N10))"
+  },
+  {
+   "name": "Stabilizer-R-3",
+   "old_stl": "n10/air/a3/blend/airframe/Stabilizer-R-3.stl",
+   "old_sha256": "d4346aa062629acd33fc8fe4f3995ed2387f1a5598626f84fe249e61f14e1061",
+   "old_record": "n10/gear/owner/final/objects-manifest.json",
+   "new": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/t1/w4/B-P2/body/Stabilizer-R-3.stl",
+   "new_sha256": "f97d1bfd08882f3b3f391a1469169094f00e6c92fe4d152cb84d1d509c382c67",
+   "record": "n12/gear/printset/kit-n12-e62fb58e/handoff-kit-n12.txt (Stabilizer-R-3 (graft B: T5+T6; plate object back-transformed by the a1 tail spec, vol -12.616 vs N10))"
+  }
+ ],
+ "not_swapped": {
+  "Stabilizer": "N10 n10/air/a3/blend/airframe rows verbatim: none",
+  "stand": "n12/air/s4/s4a/stand-body.stl (the handoff stand row)"
+ }
+}

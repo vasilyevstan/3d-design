@@ -1,0 +1,66 @@
+{
+ "handoff": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/gear/printset/kit-n12-e62fb58e/handoff-kit-n12.txt",
+ "handoff_sha256": "f0b6b1b2f6c3cdc3eb1d0a73554cbdd14611956222d8431d86fcfb910049bf54",
+ "kit": "n12/conductor-pack/kit-n12.gcode.3mf",
+ "kit_sha256": "e62fb58e474175e66316fc5b614d0ebef8f07e5f8e86e1579f670082cfab1ee0",
+ "kit_ok": true,
+ "rows": [
+  {
+   "sha256": "7e3f14888c3709f36e705337a27fd86fa44126dc5ed5870da1d34fd4f27df08c",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/t1/w4/T3oT1/aft-body-1.stl",
+   "rel": "n11/air/t1/w4/T3oT1/aft-body-1.stl",
+   "label": "aft-white",
+   "got": "7e3f14888c3709f36e705337a27fd86fa44126dc5ed5870da1d34fd4f27df08c",
+   "ok": true
+  },
+  {
+   "sha256": "cced591095b653cdda4a812c4db3d3df922743224e173fe3c657cff186a33d1f",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/t1/w4/T3oT1/aft-body-2.stl",
+   "rel": "n11/air/t1/w4/T3oT1/aft-body-2.stl",
+   "label": "aft-charcoal",
+   "got": "cced591095b653cdda4a812c4db3d3df922743224e173fe3c657cff186a33d1f",
+   "ok": true
+  },
+  {
+   "sha256": "e7ffd523d5d91a60972ca009772a055f2683bcb0adc53dfc85dfddaca168583c",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/t1/w4/T3oT1/aft-body-3.stl",
+   "rel": "n11/air/t1/w4/T3oT1/aft-body-3.stl",
+   "label": "aft-alloy",
+   "got": "e7ffd523d5d91a60972ca009772a055f2683bcb0adc53dfc85dfddaca168583c",
+   "ok": true
+  },
+  {
+   "sha256": "9f62ce3b3200f824ec8547082aca5018e3274d76c69c577ca37a7253896a4ba2",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/t1/w4/T3oT1/aft-body-4.stl",
+   "rel": "n11/air/t1/w4/T3oT1/aft-body-4.stl",
+   "label": "aft-red",
+   "got": "9f62ce3b3200f824ec8547082aca5018e3274d76c69c577ca37a7253896a4ba2",
+   "ok": true
+  },
+  {
+   "sha256": "6356252106ec6e5281c09ff6af79820ea7ef67fdc172311c96ae765eb9c1ff7a",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/t1/w4/B-P2/body/Stabilizer-L-3.stl",
+   "rel": "n11/air/t1/w4/B-P2/body/Stabilizer-L-3.stl",
+   "label": "Stabilizer-L-3 (graft B: T5+T6; plate object back-transformed by the a1 tail spec, vol -12.616 vs N10)",
+   "got": "6356252106ec6e5281c09ff6af79820ea7ef67fdc172311c96ae765eb9c1ff7a",
+   "ok": true
+  },
+  {
+   "sha256": "f97d1bfd08882f3b3f391a1469169094f00e6c92fe4d152cb84d1d509c382c67",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/t1/w4/B-P2/body/Stabilizer-R-3.stl",
+   "rel": "n11/air/t1/w4/B-P2/body/Stabilizer-R-3.stl",
+   "label": "Stabilizer-R-3 (graft B: T5+T6; plate object back-transformed by the a1 tail spec, vol -12.616 vs N10)",
+   "got": "f97d1bfd08882f3b3f391a1469169094f00e6c92fe4d152cb84d1d509c382c67",
+   "ok": true
+  },
+  {
+   "sha256": "aa5aa6e90c798c0483807983ed43dc61b7bd8b488bade287e746f8a823e0579f",
+   "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/air/s4/s4a/stand-body.stl",
+   "rel": "n12/air/s4/s4a/stand-body.stl",
+   "label": "stand-s4a",
+   "got": "aa5aa6e90c798c0483807983ed43dc61b7bd8b488bade287e746f8a823e0579f",
+   "ok": true
+  }
+ ],
+ "bad": 0
+}

@@ -1,0 +1,3 @@
+00:00.253  blend            | Read blend: "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/gear/step0/AirbusA380-N11.blend"
+PNP-LANDMARKS /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/scripts/n12/gear/publish/n11-lm.json WL_hub_1 (-11.0 -36.3 55.6) WL_hub_2 (-2.6 -36.3 54.0) BL_hub_1 (0.7 -18.9 52.2) BL_hub_2 (9.0 -18.9 50.6) BL_hub_3 (17.4 -18.9 48.9) InL_plug_tip (-19.7 -75.2 72.0) OutL_plug_tip (18.8 -129.2 66.4) StabL_root_le (125.4 -11.5 56.4) MD_win_aft (91.4 -17.1 57.7) UD_win_aft (94.9 -15.0 71.0)
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:31:22)

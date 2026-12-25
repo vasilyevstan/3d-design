@@ -48,6 +48,11 @@ model, the candidate and the evidence.
   meshes' topology checks: a valid exterior angle cannot prove a valid joint.
 - **An approach photo is the gear-down reference.** A real A380 lifting off has the body-gear bogie close to level. The N7 attitude
   (5° nose-up, wing gear +14°, body gear +5° to the world) came from a calibrated photo datum, not from a remembered "take-off" pose.
+- **Read the gear attitude off camera-solved photographs of the type in that pose.** A380 N10/N11 hung the main bogies rear-low at
+  −11.2° on the strength of two photographs: one aircraft was still rolling, the other frame was blurred. The owner doubted it. The
+  critic camera-solved take-off photographs (D-AIMA, A6-EOC): wing bogies +4.7° to +11.8° front-low, body bogies −2.4° to +0.6° (projected image-plane axle-line angles, not world-frame hang angles).
+  N12 reversed the pads. Before ruling an attitude, solve at least two sharp photographs of the same type at the same pose, and
+  report each bogie separately: wing and body gears differ.
 
 ## Printing (Bambu P2S, 0.4 mm nozzle, AMS)
 - Walls and rods must be ≥ 0.45 mm in the print orientation, and engraving ≥ 0.3 mm wide and deep. Thinner features vanish in slicing.
@@ -359,6 +364,16 @@ model, the candidate and the evidence.
 - **Set groove depth from the wall budget before the first slice.** Depth must be at most the local skin thickness minus two walls,
   or taper to zero. N11 instead patched gate clauses after each failure (ten rulings, WSKIN-3 to 11a); a geometric law ruled at the
   start would have saved most of them.
+- **Gate the display pose against the type's tail-strike geometry.** A380 N11 sat at 14.88° on its stand; a runway line tangent to
+  the lowest main tyre passed 5.47 mm above the aft body, so the model did not represent wheel-contact rotation on that tyre-tangent runway plane; this diagnostic does not establish a real-aircraft operating limit. The owner saw it in a
+  screenshot after two accepted rounds. G-TAILSTRIKE: min z of the external airframe aft of the rearmost tyre point minus the
+  tyre plane, over the whole seat-pitch band and the bogie hang tolerance, ≥ +2.00 mm, with the old pose and the band end + 1° as
+  failing controls. Compare the model's wheel-contact strike angle with a manufacturer figure only from a primary flight-manual source (the A380's 11.5° compressed / 13.5° extended appear in FCOM-derived training summaries); the airport-planning AC is not that source.
+- **A release-critical number needs two independent readers and a tolerance between them.** N12's first tail-strike reader
+  ignored its own rear cut and reposed the wrong clouds; the challenger's deposit replay (+2.377) and the final-blend reader
+  (+2.43) agree within 0.06. The record is the lower of the two; a gap over 0.20 stops the run.
+- **Run every Blender step with `--python-exit-code 1`.** A driver copied before two new gate scripts existed passed its dry run:
+  Blender exits 0 when the script file is missing.
 
 ## Rendering
 - Blender Workbench shadows paint streaks that look like surface defects. Render with `show_shadows=False` and prove the cause with a probe
@@ -602,3 +617,12 @@ model, the candidate and the evidence.
   folders; when cleanup deleted them, C31b had to regenerate every ship input, rebuild or reclassify 47 control slots
   (D-C31b-CTL) and repoint 21 scripts through `c31paths` before a one-line change could be gated. Keep every input a gate reads
   either in the repo or regenerable by a repo command, and make scratch locations configurable (C31_SCRATCH / C30_SCRATCH).
+- **Check the pack spec against the latest amendment before packing.** A380 N12's first kit carried N11's white P3 and N11's
+  coupons, because the pack spec predated amendment 1. Keep one spec note listing the amendment each plate source comes from, and
+  check it before every pack.
+- **On a missed deadline, the conductor takes the step over.** The airframe builder missed two chases (16:20, 16:40) while it ran
+  a long search; the conductor re-packed from the builders' checked plates with the same tools and controls in 15 minutes.
+- **Plant a negative control at a known witness; do not search for one.** N12's K-NECK control (a bump the lift gate must catch)
+  searched for a placement for over two hours across four reader versions. A deterministic plant at the closest measured
+  stand-to-gear point proves the same thing in one run: v4d planted it at the S-STAND sweep witness (BR-bogie-B, 4.410 mm) and
+  it failed as required (−0.266 mm).

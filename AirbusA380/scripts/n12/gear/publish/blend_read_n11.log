@@ -1,0 +1,43 @@
+00:00.281  blend            | Read blend: "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/gear/step0/AirbusA380-N11.blend"
+READ blend /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/gear/step0/AirbusA380-N11.blend: Stand pitch 14.879999 roll -0.0000 deg (Kabsch fore 1.7e-06 aft 2.4e-06); 8 tread objects, 24 external airframe objects
+READ G-TAILSTRIKE posed delta -5.468 mm: lowest tread z 45.4215, aft airframe z 39.9532 at body (317.656, -0.000, 27.817) [aft-white], cut body X 196.242; all-airframe minimum -5.468, all-airframe aft -5.468 (cross-checks)
+READ G-BOGIE-DIR blend WR world -11.302 deg (front-low +), body hang +3.578 deg (world+pitch +3.578), pivot x 169.975 z 3.500, alloy Kabsch 7.5e-06, tyre set nn max 3.7e-05
+READ G-BOGIE-DIR blend WL world -11.277 deg (front-low +), body hang +3.603 deg (world+pitch +3.603), pivot x 169.975 z 3.500, alloy Kabsch 9.4e-06, tyre set nn max 3.6e-05
+READ G-BOGIE-DIR blend BR world -11.154 deg (front-low +), body hang +3.726 deg (world+pitch +3.726), pivot x 186.355 z 3.500, alloy Kabsch 7.6e-06, tyre set nn max 4.7e-05
+READ G-BOGIE-DIR blend BL world -11.243 deg (front-low +), body hang +3.637 deg (world+pitch +3.637), pivot x 186.355 z 3.500, alloy Kabsch 8.6e-06, tyre set nn max 5.3e-05
+READ G-TAILSTRIKE repose (A2.3 final-blend reader): actual Stand scene, 24 exterior airframe objects (10 reach aft of body X 195.0: fore-white, fore-charcoal, aft-white, aft-charcoal, aft-alloy, aft-red, Stabilizer-L-3, Stabilizer-R-3, Wing-L, Wing-R), posed bogies as placed turned about the screw pivots; 116 pitches 9.700..14.880 x dh -0.5/+0.0/+0.5 = 348 states; per-state rear outer-tread cut X 196.23737..196.24533
+READ G-TAILSTRIKE repose min -5.52329 at pitch 14.880 (posed) dh +0.5: aft-white at body (317.65591, -0.00003, 27.81673), cut X 196.23737, tread z -49.16538, aft z -54.68867
+READ G-TAILSTRIKE repose at the posed pitch 14.8800 dh 0: -5.46833 vs posed -5.46833 (diff +2.68e-11)
+REPOSE dh -0.5: 116 states, min -5.41373 at pitch 14.880 [aft-white] cut X 196.24533; grid 9.700 +3.38949, grid 10.250 +2.89032, S-AXIS shipping-wc seat 10.00 9.859 +3.24698, S-AXIS stress seat 10.00 9.907 +3.20369, S-AXIS shipping-wc seat 10.06 9.919 +3.19284, S-AXIS stress seat 10.06 9.967 +3.14941, posed 14.880 -5.41373
+REPOSE dh +0.0: 116 states, min -5.46833 at pitch 14.880 [aft-white] cut X 196.24173; grid 9.700 +3.33435, grid 10.250 +2.83529, S-AXIS shipping-wc seat 10.00 9.859 +3.19193, S-AXIS stress seat 10.00 9.907 +3.14868, S-AXIS shipping-wc seat 10.06 9.919 +3.13784, S-AXIS stress seat 10.06 9.967 +3.09444, posed 14.880 -5.46833
+REPOSE dh +0.5: 116 states, min -5.52329 at pitch 14.880 [aft-white] cut X 196.23737; grid 9.700 +3.27888, grid 10.250 +2.78018, S-AXIS shipping-wc seat 10.00 9.859 +3.13657, S-AXIS stress seat 10.00 9.907 +3.09335, S-AXIS shipping-wc seat 10.06 9.919 +3.08252, S-AXIS stress seat 10.06 9.967 +3.03915, posed 14.880 -5.52329
+READ G-TAILSTRIKE repose control at pitch 11.25: dh -0.5 +1.48001 [aft-white] cut X 196.24533, dh +0.0 +1.42438 [aft-white] cut X 196.24173, dh +0.5 +1.36842 [aft-white] cut X 196.23737
+CHECK synthetic path at the posed pitch 14.8800: -5.4683 vs posed -5.4683 (diff -0.0000)
+SWEEP blend hangs            pitch 9.700 (band low end) dh -0.5: delta +3.389 [fore-white] cut X 196.245
+SWEEP blend hangs            pitch 9.700 (band low end) dh +0.0: delta +3.334 [fore-white] cut X 196.242
+SWEEP blend hangs            pitch 9.700 (band low end) dh +0.5: delta +3.279 [fore-white] cut X 196.237
+SWEEP blend hangs            pitch 9.859 (S-AXIS shipping-wc seat 10.00) dh -0.5: delta +3.247 [fore-white] cut X 196.245
+SWEEP blend hangs            pitch 9.859 (S-AXIS shipping-wc seat 10.00) dh +0.0: delta +3.192 [fore-white] cut X 196.242
+SWEEP blend hangs            pitch 9.859 (S-AXIS shipping-wc seat 10.00) dh +0.5: delta +3.137 [fore-white] cut X 196.237
+SWEEP blend hangs            pitch 9.907 (S-AXIS stress seat 10.00) dh -0.5: delta +3.204 [fore-white] cut X 196.245
+SWEEP blend hangs            pitch 9.907 (S-AXIS stress seat 10.00) dh +0.0: delta +3.149 [fore-white] cut X 196.242
+SWEEP blend hangs            pitch 9.907 (S-AXIS stress seat 10.00) dh +0.5: delta +3.093 [fore-white] cut X 196.237
+SWEEP blend hangs            pitch 9.919 (S-AXIS shipping-wc seat 10.06) dh -0.5: delta +3.193 [fore-white] cut X 196.245
+SWEEP blend hangs            pitch 9.919 (S-AXIS shipping-wc seat 10.06) dh +0.0: delta +3.138 [fore-white] cut X 196.242
+SWEEP blend hangs            pitch 9.919 (S-AXIS shipping-wc seat 10.06) dh +0.5: delta +3.083 [fore-white] cut X 196.237
+SWEEP blend hangs            pitch 9.967 (S-AXIS stress seat 10.06) dh -0.5: delta +3.149 [fore-white] cut X 196.245
+SWEEP blend hangs            pitch 9.967 (S-AXIS stress seat 10.06) dh +0.0: delta +3.094 [fore-white] cut X 196.242
+SWEEP blend hangs            pitch 9.967 (S-AXIS stress seat 10.06) dh +0.5: delta +3.039 [fore-white] cut X 196.237
+SWEEP blend hangs            pitch 10.250 (band high end) dh -0.5: delta +2.890 [fore-white] cut X 196.245
+SWEEP blend hangs            pitch 10.250 (band high end) dh +0.0: delta +2.835 [fore-white] cut X 196.242
+SWEEP blend hangs            pitch 10.250 (band high end) dh +0.5: delta +2.780 [fore-white] cut X 196.237
+SWEEP blend hangs            pitch 14.880 (posed) dh -0.5: delta -5.414 [aft-white] cut X 196.245
+SWEEP blend hangs            pitch 14.880 (posed) dh +0.0: delta -5.468 [aft-white] cut X 196.242
+SWEEP blend hangs            pitch 14.880 (posed) dh +0.5: delta -5.523 [aft-white] cut X 196.237
+READ G-TAILSTRIKE control: the measured hangs at pitch 11.25: delta +1.424 [aft-white] cut X 196.242
+READ G-BOGIE-DIR level control (hang = pitch 14.880): world WR +0.000, WL +0.000, BR +0.000, BL +0.000
+READ +10.000 mm Z on 62 Stand objects: delta -5.4683 (change +0.000000), pitch change +3.55e-15, bogie world change max 8.70e-14 deg; repose 348 states max change 3.20e-14, min -5.52329 (change +7.11e-15)
+WROTE /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/scripts/n12/gear/publish/blend-read-n11.json
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:31:22)
+
+Blender quit

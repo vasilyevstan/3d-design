@@ -8,6 +8,66 @@ Four independent reviewers judge each candidate on the same artifacts:
 
 A builder implements each binding correction with a gate and a negative control. The process is described in [aircraft-experts/PROCESS.md](../aircraft-experts/PROCESS.md). Newest candidate first.
 
+## Release candidate N12 / kit-n12: 10° stand without a tail strike, front-low bogies
+
+Owner's words after N11: "I am not sure that rear gear in the correct configuration, also it does not seem that proportions are correct … at landing and takeoff the plane will hit the ground with the tail." The N10 must-haves stay bound: the take-off pose on the stand with the main bogies swinging free, and the same model level on a table with all 22 tyres down.
+
+**Verdict: ACCEPT** — lead final on kit e62fb58e… / blend cee0dadf…: 10° stand clears the tail by +2.38 mm (record, ≥ +2.00; N11 −5.47), bogies front-low as photographed, 22 tyres flat on the table, 54.42 h / 684.65 g / 686 changes.
+- Lead: **ACCEPT WITH FIXES (text only, applied)**. Own checks 11/11 PASS on the exact pair (hashes, 213/213 sums, tail strike +2.37659 deposit / +2.43220 blend with N11 and 11.25° controls failing, W +7.8° / B +2.1° world front-low, G-R 3.32 / 3.91, caps, C1-MATCH v2, S-STAND 4.410, K-NECK −0.266 fails as required, charcoal starters 752/752). Swing is certified centred-only (disclosed); the largest remaining differences are static legs, aft belly −0.93 mm and the spinner-tip stem.
+- Challenger: **ACCEPT on substance, REJECT on gate definitions** (C04 swing bearing-first check and BL-bump control missing; C05 C1-MATCH as written could not pass; C06 the airframe tail-strike reader's defects). Closed by amendments 1 and 2; the challenger's own deposit replay (+2.37659 mm) is the tail-strike record, and C1-MATCH v2 PASS (worst 8.36 × 10⁻⁶ mm, controls 3/3 fail). Final-bytes addendum (N12-add-chal.md): **ACCEPT** on kit e62fb58e… and blend cee0dadf… — publish set 213/213 hashes match; all 752 starter faces charcoal, 0 white px (N11 833/831 white fails); tail strike +2.432197 blend / +2.376587 packed replay (N11 −5.468, 11.25° +0.73 to +0.92 fail); independent S-STAND bound 4.410 mm; G-LIFT nominal PASS, and the deposited K-NECK control fails at −0.266 mm < 0.300 (BR-bogie-B +9.00°, lift 6.05). The endpoints-only K-NECK FAIL is informational, not proof of intermediate-angle discrimination.
+- Shape critic: **ACCEPT, 0 geometry blockers.** Owner persuasion YES, decisive: 49 of 57 Table meshes bit-identical to N11, 22/22 tyres at Z 0, the front-low bogies match the solved photographs. Final-bytes addendum: **ACCEPT**, 0 regressions (99 of 115 meshes bit-identical; only the 16 nacelle halves change, at the starters). The charcoal starter removes the white peg (978 px at the engine camera) but still reads as a dowel in close-up: shipped charcoal with the optional-snip disclosure.
+- Defender: **configuration ACCEPT** (front-low at about 10° over the rear-low N12-RL). Final-bytes addendum: **ACCEPT WITH FIXES**; B1 CLOSED on blend cee0dadf… (independent ray check: all four starters charcoal in both scenes; independent tail sweep +2.4367 mm, 0.004 mm from the recorded reader); B2 CLOSED: completed deposited/predicted K-NECK full-angle control −0.266 mm fails as required; B3 required text fixes F01–F11 (N12-add-def.md), applied by the conductor before the lead's final review. Final (N12-add-def.md, ## Final): **ACCEPT WITH FIXES**, B1 and B2 CLOSED, B3 four remaining text corrections (K-NECK endpoint wording, two LESSONS wordings, final hashes), all applied in this text; release recommendation **ACCEPT** on this exact pair after them. No geometry change or N12-RL substitution requested.
+
+**What the owner was right about:**
+- **Tail strike.** In N11's 14.88° pose the aft body lay 5.47 mm below a horizontal runway plane tangent to the lowest main tyre. This is the model's wheel-contact rotation test (strike at 11.7°), not a certified operating limit; published A380 figures (FCOM DSC-20-20-50, as quoted in training summaries) put the tail-strike attitude at 11.5° with the main gear compressed and 13.5° fully extended.
+- **Rear-gear configuration.** N10/N11 hung the bogies rear-low at −11.2°, from the N10 panel's B14 reading of two photographs that do not hold up (HL7622 was still rolling; the first-flight frame is blurred). The critic camera-solved real lift-off photographs: D-AIMA (TO4) wing +11.8 / +10.8°, body +0.6 / −2.4°; A6-EOC (TO2) wing +6.2 / +4.7°, body −1.3 / −2.4° (projected image-plane angles, not world-frame hang angles; converted, the wing reads about +11.1 / +10.4° and +7.3 / +5.9°). The photographs support front-low wing bogies and near-level body bogies, not one attitude for every phase. N11 at 10° would read −6.4° world on all four.
+- **Proportions:** checked, and mostly right. Length 363.65 and span 398.75 mm are exact at 1:200, fin, tyres and axles exact; the table heights match the Airbus AC MRW column within 0.25 mm (largest about 0.241 mm). The legs are at loaded static length (airborne oleos an estimated 2.3–2.9 mm longer, from photographs and AC pit allowances, not an Airbus stroke figure), and the aft belly is 0.43–0.93 mm low at X 200–290 (next cycle, item 1).
+
+**What changed from N11:**
+- **Stand s4a at 10°** on the existing fore-body socket: seat pitch 9.859–9.967° at both CG estimates, flex 0.14°, belly 55.27 mm and lowest hung tyre 42.97 mm above the base (deposited stand-gate estimates; the displayed blend reads 55.08 / 44.17 mm), tip-over 22.5°, stress 0.86 MPa, 1:29:12 total estimated time (1:22:10 printing) / 21.35 g, no supports (worst overhang 44.52°).
+- **Front-low stop pads (G1A, P0):** the B14 pad stock is removed (r8 pads). Deposited hang W 17.70 / 17.71°, B 11.97 / 12.00° body frame, world on the stand **W +7.84 / +7.85°, B +2.11 / +2.14°**.
+- **Charcoal engine starters (P3):** the Ø1.455 × 2.600 mm print-support stem at each spinner tip prints charcoal (N11 white). P3 9:19:33 / 127.13 g / 233 changes; its plate cap was raised to 9:25 / 128 g / 235 (amendment 1).
+- **C1 coupons** carry the N12 pads (`34a4aae2…`).
+- **Unchanged:** P1F, P1A, P2 byte-identical to kit-b18; G1W too. Livery, 4 AMS colours, P2S, 0.4 mm nozzle, 0.12 mm layers.
+
+**Path to release:**
+- **Lead ruling** (R1–R9): stand 10°, front-low pads, charcoal starter, static legs disclosed (telescoping oleos rejected: 0.20–0.33 mm walls), aft belly deferred, new gates G-TAILSTRIKE and G-BOGIE-DIR, every gate run on N11 first (G-TAILSTRIKE −5.468 FAIL, G-BOGIE-DIR FAIL).
+- **Amendment 1:** P3 ships charcoal with the raised P3 cap; ASM-SWING v2 official, with a bearing-first check and a BL-bump control, or the centred-only fallback; C1 ships the N12 coupons.
+- **The first kit was packed with N11's white P3 and N11's coupons**, against amendment 1. The airframe builder missed two deadlines to re-pack, so the conductor re-packed from the builders' checked plates: kit chain 6/6, BYTE-ID PASS, caps PASS, a stale-stand control fails.
+- **Amendment 2:** the swing gate of record is centred-only (0.00 × 4, disclosed); solved-seat v2 is an unverified diagnostic. C1-MATCH v2 compares each coupon with production plus its declared modifier (CTL-stop-W/B +0.30 mm pad, CTL-free-W/B closed). The airframe tail-strike reader is withdrawn; the record is min(challenger deposit replay, final-blend reader) with the two within 0.20 mm.
+- **Final run** on kit-n12 and the charcoal P3: KIT-PLATES 9/9, kit-mode print set, blend built from exactly the shipped parts, starter gate, renders and boards.
+
+**Gates on the final bytes.** Every negative control fails on its own predicate.
+
+| Gate | Result | Limit | Controls that fail |
+| --- | --- | --- | --- |
+| G-TAILSTRIKE (record) | min(+2.377 deposit replay, 2.432 final blend) over pitch 9.70–10.25°, hang ±0.5° | ≥ +2.00, readers within 0.20 | N11 scene −5.468; 11.25° +0.73 to +0.92 |
+| G-BOGIE-DIR | deposited W 17.70 / 17.71, B 11.97 / 12.00 body; blend world W +7.84 / +7.85, B +2.11 / +2.14 | W 17.5–19.5, B 11.0–13.0; world W +7…+10, B +0.5…+3.0 | N11 pads; level hang |
+| G-STOP, G-R, G-FREE | PASS; G-R W 3.33, B 3.93 | G-R ≥ 3.00 at μ 0.40 | +0.30 pad stock; CoM 1.40 aft; `ctl_free` |
+| ASM-SWING (record) | centred-only 0.00 × 4 (loaded off-bearing play up to about 0.11 mm not certified; solved v2 a diagnostic, not a PASS) | no contact | aft 0.30 mm and Y ±0.30 mm planted |
+| T-STANCE / N-SHARE | 22 tyres within 0.0185 mm; pitch 0.038°, roll 0.004°; nose 15.19 / 12.11 % | 0.020; 0.05; 0.01 | existing |
+| S-AXIS | 9.859–9.967° | 9.70–10.25 | N11 stand 14.88° |
+| S-HEIGHT / G-STAND-PROP | belly 55.27, lowest tyre 42.97 | 54.5–56.5; ≥ 40.5 | N10 height, ±3–5 mm shifts |
+| S-STAND (deposited hangs) | static 4.575, sweep 4.410 | ≥ 0.50 / ≥ 0.15 | neck widened to ±9.5 |
+| G-LIFT | peg min 0.181; every other part exact 0.535, conservative 0.430, over 4 poses × the full bogie swing | peg ≥ 0.10; others ≥ 0.30 | L1 5° off-axis −0.675; L2 stand shift 0.200; K-BUMP 0.246; K-NECK −0.266 |
+| K-NECK (control) | neck plant r 0.6 mm at [2.695, 4.2, 55.28] toward BR-bogie-B: conservative −0.266 at stop +9.00°, lift 6.05 (deposited and predicted gear, `s4a-glift-d-dep.log`) | G-LIFT others ≥ 0.30 | this control fails as required |
+| S-FLEX, STRESS, TIP, S-PRINT | 0.14°, 0.86 MPa, 22.5°, 0 supports and 44.52° | ≤ 0.25°, ≤ 8 MPa, ≥ 18°, ≤ 45° | sections ×0.5 / ×0.4, base cut, 55° shear |
+| G-START | four starters charcoal; 0 / 0 white pixels, charcoal 832 / 828 px at engine-ams and its mirror; deposited: landing 1.347 mm², overlap 0.766 mm², 0 white bead area | landing ≥ 1.30, overlap ≥ 0.70, 0 white starter pixels | N11 P3, one starter reverted, bare-trim (no starter) |
+| C1-MATCH v2 | 9/9 coupons, worst 8.36 × 10⁻⁶ mm | | b18 coupons, 0.05 mm shift, B14 pads |
+| BYTE-ID | P1F, P1A, P2 = kit-b18 | identical | one flipped byte |
+| KIT-MATCH | 115/115 objects | | 11 controls |
+| CAPS | 54.42 h / 684.64 g / 686 / 4 colours (C1 optional, 0.37 h / 1.78 g) | 68 h / 920 g / 800 / 4 | — |
+
+**Decision record:** the lead's review, ruling, amendments 1–2 and final ruling, each reviewer's review, validation and final-bytes addendum are in [`data/n12/rulings/`](data/n12/rulings/); the gate logs are in `data/n12/air/` and `data/n12/gear/`.
+
+**Shipped bytes:** `AirbusA380.gcode.3mf` `e62fb58e474175e66316fc5b614d0ebef8f07e5f8e86e1579f670082cfab1ee0` (kit-n12); `AirbusA380.blend` `cee0dadfc28e0498c941d5cde2d855df689c7bac106b25c9e106ded67cc94806`. Plates: P1F `669ed9a8…`, P1A `39acff1c…`, P2 `bf56fa76…`, P3 `6f5341ca…`, G1W `a6b8766a…`, G1A `a422e370…`, STAND `c9802683…`, C1 `34a4aae2…`, P0 `bdb49cff…`. Alternative kit **N12-RL** (rear-low, N11 gear plates on the N12 stand) `ff714b42…`, packed and unpublished.
+
+**Not added (defender, do-not-add):** telescoping oleos, brake hoses and scissor links, an extra airborne leg set, a new bearing bump, a thinner separate spinner cone, raised rivets or an extra colour, a steeper body-bogie angle.
+
+Static-height legs remain for the 22-tyre table stance. Centred swing alone is reader-checked; loaded off-bearing clearance up to approximately 0.11 mm is not certified. ASM-SWING solved v2 is an unverified diagnostic, not a PASS; C1-MATCH v2 is separately reported PASS. **The N12 kit has not been physically printed.**
+
+**Next cycle:** the aft-belly contour (0.43–0.93 mm at X 200–290), after a matched-camera proof.
+
 ## Release candidate N11 / kit-b18: higher stand, tail detail, gear detail
 
 Owner's requests after N10: "I think the stand should be a bit higher, like you had in your first iteration, the tail of a plane requires additional detail" and "the gear also needs detail". The N10 must-haves stay bound: plane on the stand in the take-off position with the rear gear swinging, and the model can be put on a table with all wheels down.

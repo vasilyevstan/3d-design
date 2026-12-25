@@ -1,0 +1,7 @@
+DEPOSIT fore plate 1: 3105664 bead segments, body X 0.21..263.40, Z 8.28..53.48
+DEPOSIT aft plate 2: 403751 bead segments, body X 251.79..362.45, Z 16.09..120.81
+DEPOSIT tyres (G1A, sha a422e370): {'WR': 167088, 'WL': 165446, 'BR': 240390, 'BL': 241220}
+STATE cand pitch 11.250 hang+0.0: BLEND +0.7151 (aft-white [277.564, -0.0, 18.662], xrear 196.255, all-airframe +0.715 aft-white) | DEPOSIT +0.6553 (P1A [276.582, -0.0, 18.571]) | lowest tyre BL -> conservative +0.6553
+INFO hang used (body deg): {'WR': 17.698, 'WL': 17.709, 'BR': 11.969, 'BL': 11.999}; N11 blend hang fit {'WR': (3.578, '3.9e-05'), 'WL': (3.603, '3.7e-05'), 'BR': (3.727, '4.8e-05'), 'BL': (3.637, '5.5e-05')}
+INFO inputs: kit kit-n12.gcode.3mf sha e62fb58e; P1F/P1A plates [1, 2]; gear /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/gear/e1/prod G1A sha a422e370; input coverage OK []
+GATE G-TAILSTRIKE cand: min over 1 states (pitch [11.25], hang +-0.0, BLEND+DEPOSIT) +0.6553 at pitch 11.250 hang+0.0 (DEPOSIT) ; limit >= +2.00 -> FAIL

@@ -1,0 +1,566 @@
+{
+ "n_sources": 74,
+ "by_list": {
+  "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 1.5e-05 mm)": 4,
+  "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 7.7e-06 mm)": 10,
+  "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 1.6e-05 mm)": 3,
+  "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 1.7e-05 mm)": 1,
+  "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 8.7e-07 mm)": 1,
+  "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 1.6e-07 mm)": 1,
+  "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 9.5e-06 mm)": 1,
+  "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 5.6e-06 mm)": 1,
+  "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 7.2e-06 mm)": 1,
+  "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 7.8e-06 mm)": 5,
+  "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 4.4e-06 mm)": 1,
+  "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 7.6e-06 mm)": 1,
+  "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 1.0e-05 mm)": 2,
+  "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 9.4e-06 mm)": 1,
+  "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 9.3e-06 mm)": 3,
+  "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 1.1e-05 mm)": 3,
+  "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 9.8e-06 mm)": 1,
+  "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 1.6e-06 mm)": 1,
+  "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 9.0e-07 mm)": 1,
+  "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 6.9e-06 mm)": 1,
+  "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 6.8e-07 mm)": 1,
+  "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 5.9e-06 mm)": 1,
+  "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 2.0e-07 mm)": 2,
+  "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 5.1e-07 mm)": 1,
+  "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 1.5e-07 mm)": 1,
+  "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 1.3e-07 mm)": 1,
+  "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 1.2e-07 mm)": 1,
+  "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 8.0e-06 mm)": 2,
+  "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 1.5e-06 mm)": 2,
+  "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 7.9e-06 mm)": 3,
+  "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 1.0e-06 mm)": 3,
+  "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 8.9e-07 mm)": 2,
+  "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 5.7e-07 mm)": 1,
+  "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 5.2e-07 mm)": 1,
+  "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 6.3e-07 mm)": 1,
+  "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 5.0e-07 mm)": 1,
+  "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 2.2e-06 mm)": 2,
+  "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 1.9e-06 mm)": 2,
+  "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 1.1e-06 mm)": 1,
+  "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 9.2e-07 mm)": 2
+ },
+ "all_ok": true,
+ "sources": [
+  {
+   "file": "n12/gear/kitrows/kit-n12/Aft-spar-3.stl",
+   "sha256": "d3cf33b0f98866f0d73f42e73cf38fbdf619920ed705b58ad9a2327b802e13f8",
+   "expected": "d3cf33b0f98866f0d73f42e73cf38fbdf619920ed705b58ad9a2327b802e13f8",
+   "against": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 8.7e-07 mm) [kit row Aft-spar-3 [Stand,Table] = kit-n12-e62fb58e Aft-spar-3.stl registered into the body frame of n10/air/a3/blend/airframe/Aft-spar-3.stl (SAME)]",
+   "ok": true
+  },
+  {
+   "file": "n12/gear/kitrows/kit-n12/BL-bogie-A__hang__alloy.stl",
+   "sha256": "2cc8ff4f7004effb329b932f6ba73a59e574d10c195d6266699729bda3da80f0",
+   "expected": "2cc8ff4f7004effb329b932f6ba73a59e574d10c195d6266699729bda3da80f0",
+   "against": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 7.8e-06 mm) [kit row BL-bogie-A-alloy [Stand] = kit-n12-e62fb58e BL-bogie-A-3.stl registered into the body frame of n12/gear/e1/prod/stl/body/BL-bogie-A__hang__alloy.stl (SAME)]",
+   "ok": true
+  },
+  {
+   "file": "n12/gear/kitrows/kit-n12/BL-bogie-A__hang__charcoal.stl",
+   "sha256": "d70829869bbb9c44d3b685c58a57e733ad7df3f1d59ef19486e0bcba1ed28462",
+   "expected": "d70829869bbb9c44d3b685c58a57e733ad7df3f1d59ef19486e0bcba1ed28462",
+   "against": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 7.7e-06 mm) [kit row BL-bogie-A-charcoal [Stand] = kit-n12-e62fb58e BL-bogie-A-2.stl registered into the body frame of n12/gear/e1/prod/stl/body/BL-bogie-A__hang__charcoal.stl (SAME)]",
+   "ok": true
+  },
+  {
+   "file": "n12/gear/kitrows/kit-n12/BL-bogie-A__table__alloy.stl",
+   "sha256": "4dd46c57cf5cc6aa88a12a7aa210f72cd756952f92a77332a57019e465d489be",
+   "expected": "4dd46c57cf5cc6aa88a12a7aa210f72cd756952f92a77332a57019e465d489be",
+   "against": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 1.0e-06 mm) [kit row BL-bogie-A-alloy [Table] = kit-n12-e62fb58e BL-bogie-A-3.stl registered into the body frame of n12/gear/e1/prod/stl/body/BL-bogie-A__table__alloy.stl (SAME)]",
+   "ok": true
+  },
+  {
+   "file": "n12/gear/kitrows/kit-n12/BL-bogie-A__table__charcoal.stl",
+   "sha256": "daaf45ba250b08d649cfc028523343ce5f4763625676b5705645a5d95fd72719",
+   "expected": "daaf45ba250b08d649cfc028523343ce5f4763625676b5705645a5d95fd72719",
+   "against": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 8.9e-07 mm) [kit row BL-bogie-A-charcoal [Table] = kit-n12-e62fb58e BL-bogie-A-2.stl registered into the body frame of n12/gear/e1/prod/stl/body/BL-bogie-A__table__charcoal.stl (SAME)]",
+   "ok": true
+  },
+  {
+   "file": "n12/gear/kitrows/kit-n12/BL-bogie-B__hang__alloy.stl",
+   "sha256": "93d382aabd77a863b3cb53d6dadb3c654129cae7b459341686d66d0b720056c6",
+   "expected": "93d382aabd77a863b3cb53d6dadb3c654129cae7b459341686d66d0b720056c6",
+   "against": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 7.7e-06 mm) [kit row BL-bogie-B-alloy [Stand] = kit-n12-e62fb58e BL-bogie-B-3.stl registered into the body frame of n12/gear/e1/prod/stl/body/BL-bogie-B__hang__alloy.stl (SAME)]",
+   "ok": true
+  },
+  {
+   "file": "n12/gear/kitrows/kit-n12/BL-bogie-B__hang__charcoal.stl",
+   "sha256": "250e2ee68ea0d249a75f62e47758369691db4cd3ddfb9cc30b173a41efa9415d",
+   "expected": "250e2ee68ea0d249a75f62e47758369691db4cd3ddfb9cc30b173a41efa9415d",
+   "against": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 7.7e-06 mm) [kit row BL-bogie-B-charcoal [Stand] = kit-n12-e62fb58e BL-bogie-B-2.stl registered into the body frame of n12/gear/e1/prod/stl/body/BL-bogie-B__hang__charcoal.stl (SAME)]",
+   "ok": true
+  },
+  {
+   "file": "n12/gear/kitrows/kit-n12/BL-bogie-B__table__alloy.stl",
+   "sha256": "fa5092d86cdaaae397070e7c13ae3cba553b56e163f9e627170fbcb9d73255e3",
+   "expected": "fa5092d86cdaaae397070e7c13ae3cba553b56e163f9e627170fbcb9d73255e3",
+   "against": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 5.7e-07 mm) [kit row BL-bogie-B-alloy [Table] = kit-n12-e62fb58e BL-bogie-B-3.stl registered into the body frame of n12/gear/e1/prod/stl/body/BL-bogie-B__table__alloy.stl (SAME)]",
+   "ok": true
+  },
+  {
+   "file": "n12/gear/kitrows/kit-n12/BL-bogie-B__table__charcoal.stl",
+   "sha256": "05d321100d865342befe26d79393a1ab5c9857174a4ffe7c64cd78ae00f49d1e",
+   "expected": "05d321100d865342befe26d79393a1ab5c9857174a4ffe7c64cd78ae00f49d1e",
+   "against": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 5.2e-07 mm) [kit row BL-bogie-B-charcoal [Table] = kit-n12-e62fb58e BL-bogie-B-2.stl registered into the body frame of n12/gear/e1/prod/stl/body/BL-bogie-B__table__charcoal.stl (SAME)]",
+   "ok": true
+  },
+  {
+   "file": "n12/gear/kitrows/kit-n12/BL-leg-lower__fixed__alloy.stl",
+   "sha256": "62dec9f2c25fbbead95407eed9d5943a40a4e390b504ab3830bb280e696d5044",
+   "expected": "62dec9f2c25fbbead95407eed9d5943a40a4e390b504ab3830bb280e696d5044",
+   "against": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 9.0e-07 mm) [kit row BL-leg-lower-alloy [Stand,Table] = kit-n12-e62fb58e BL-leg-lower-3.stl registered into the body frame of n12/gear/e1/prod/stl/body/BL-leg-lower__fixed__alloy.stl (SAME)]",
+   "ok": true
+  },
+  {
+   "file": "n12/gear/kitrows/kit-n12/BL-leg-upper__fixed__white.stl",
+   "sha256": "d66b77a2961a24aaf3cb5bd81001e06b8061ac140800825ccbcd04b1aa5b9d74",
+   "expected": "d66b77a2961a24aaf3cb5bd81001e06b8061ac140800825ccbcd04b1aa5b9d74",
+   "against": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 6.9e-06 mm) [kit row BL-leg-upper-white [Stand,Table] = kit-n12-e62fb58e BL-leg-upper-1.stl registered into the body frame of n12/gear/e1/prod/stl/body/BL-leg-upper__fixed__white.stl (SAME)]",
+   "ok": true
+  },
+  {
+   "file": "n12/gear/kitrows/kit-n12/BR-bogie-A__hang__alloy.stl",
+   "sha256": "0142dff6b24c5e670bb63d76489cc66dcd2c2cbf6652c2ecf2cb1d0373c78217",
+   "expected": "0142dff6b24c5e670bb63d76489cc66dcd2c2cbf6652c2ecf2cb1d0373c78217",
+   "against": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 7.8e-06 mm) [kit row BR-bogie-A-alloy [Stand] = kit-n12-e62fb58e BR-bogie-A-3.stl registered into the body frame of n12/gear/e1/prod/stl/body/BR-bogie-A__hang__alloy.stl (SAME)]",
+   "ok": true
+  },
+  {
+   "file": "n12/gear/kitrows/kit-n12/BR-bogie-A__hang__charcoal.stl",
+   "sha256": "0142be409697d86ee53598d01fd696f3dd9d727c29379a2be8a89fdab2efee0b",
+   "expected": "0142be409697d86ee53598d01fd696f3dd9d727c29379a2be8a89fdab2efee0b",
+   "against": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 7.7e-06 mm) [kit row BR-bogie-A-charcoal [Stand] = kit-n12-e62fb58e BR-bogie-A-2.stl registered into the body frame of n12/gear/e1/prod/stl/body/BR-bogie-A__hang__charcoal.stl (SAME)]",
+   "ok": true
+  },
+  {
+   "file": "n12/gear/kitrows/kit-n12/BR-bogie-A__table__alloy.stl",
+   "sha256": "1e1c11f1b7fc6f305a23eda35ead36e57a932a8350fa805fd764be326533ff3c",
+   "expected": "1e1c11f1b7fc6f305a23eda35ead36e57a932a8350fa805fd764be326533ff3c",
+   "against": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 1.0e-06 mm) [kit row BR-bogie-A-alloy [Table] = kit-n12-e62fb58e BR-bogie-A-3.stl registered into the body frame of n12/gear/e1/prod/stl/body/BR-bogie-A__table__alloy.stl (SAME)]",
+   "ok": true
+  },
+  {
+   "file": "n12/gear/kitrows/kit-n12/BR-bogie-A__table__charcoal.stl",
+   "sha256": "a9124376e463b770246cfe266712b6fe00627ac3afa860d416754cff5c8df459",
+   "expected": "a9124376e463b770246cfe266712b6fe00627ac3afa860d416754cff5c8df459",
+   "against": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 8.9e-07 mm) [kit row BR-bogie-A-charcoal [Table] = kit-n12-e62fb58e BR-bogie-A-2.stl registered into the body frame of n12/gear/e1/prod/stl/body/BR-bogie-A__table__charcoal.stl (SAME)]",
+   "ok": true
+  },
+  {
+   "file": "n12/gear/kitrows/kit-n12/BR-bogie-B__hang__alloy.stl",
+   "sha256": "591ce98d2101a90a71ad5812907e7e81d760bfdb64d3e3740cbc827365f4f256",
+   "expected": "591ce98d2101a90a71ad5812907e7e81d760bfdb64d3e3740cbc827365f4f256",
+   "against": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 7.8e-06 mm) [kit row BR-bogie-B-alloy [Stand] = kit-n12-e62fb58e BR-bogie-B-3.stl registered into the body frame of n12/gear/e1/prod/stl/body/BR-bogie-B__hang__alloy.stl (SAME)]",
+   "ok": true
+  },
+  {
+   "file": "n12/gear/kitrows/kit-n12/BR-bogie-B__hang__charcoal.stl",
+   "sha256": "e47af944bbdeb22d51d71a0572102d447611f618fc1ca4b5e8c88c03b1f238d9",
+   "expected": "e47af944bbdeb22d51d71a0572102d447611f618fc1ca4b5e8c88c03b1f238d9",
+   "against": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 7.7e-06 mm) [kit row BR-bogie-B-charcoal [Stand] = kit-n12-e62fb58e BR-bogie-B-2.stl registered into the body frame of n12/gear/e1/prod/stl/body/BR-bogie-B__hang__charcoal.stl (SAME)]",
+   "ok": true
+  },
+  {
+   "file": "n12/gear/kitrows/kit-n12/BR-bogie-B__table__alloy.stl",
+   "sha256": "00941bfb2945a7832e183f6cbde4adb31b1a9a867d0993b07475d426b36eac24",
+   "expected": "00941bfb2945a7832e183f6cbde4adb31b1a9a867d0993b07475d426b36eac24",
+   "against": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 6.3e-07 mm) [kit row BR-bogie-B-alloy [Table] = kit-n12-e62fb58e BR-bogie-B-3.stl registered into the body frame of n12/gear/e1/prod/stl/body/BR-bogie-B__table__alloy.stl (SAME)]",
+   "ok": true
+  },
+  {
+   "file": "n12/gear/kitrows/kit-n12/BR-bogie-B__table__charcoal.stl",
+   "sha256": "b16ededff8359b9bb64a74b17c11c033967f63fb82380f1ccac0c8bd57d6701f",
+   "expected": "b16ededff8359b9bb64a74b17c11c033967f63fb82380f1ccac0c8bd57d6701f",
+   "against": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 5.0e-07 mm) [kit row BR-bogie-B-charcoal [Table] = kit-n12-e62fb58e BR-bogie-B-2.stl registered into the body frame of n12/gear/e1/prod/stl/body/BR-bogie-B__table__charcoal.stl (SAME)]",
+   "ok": true
+  },
+  {
+   "file": "n12/gear/kitrows/kit-n12/BR-leg-lower__fixed__alloy.stl",
+   "sha256": "000b546712dc4e06623e28ad663f29f0f138f777faef83e5da7b641f0e0bf560",
+   "expected": "000b546712dc4e06623e28ad663f29f0f138f777faef83e5da7b641f0e0bf560",
+   "against": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 6.8e-07 mm) [kit row BR-leg-lower-alloy [Stand,Table] = kit-n12-e62fb58e BR-leg-lower-3.stl registered into the body frame of n12/gear/e1/prod/stl/body/BR-leg-lower__fixed__alloy.stl (SAME)]",
+   "ok": true
+  },
+  {
+   "file": "n12/gear/kitrows/kit-n12/BR-leg-upper__fixed__white.stl",
+   "sha256": "10f42602c5ced0d82ec7bd471975097c32017ef423ef44699c80fc98e18da1bc",
+   "expected": "10f42602c5ced0d82ec7bd471975097c32017ef423ef44699c80fc98e18da1bc",
+   "against": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 5.9e-06 mm) [kit row BR-leg-upper-white [Stand,Table] = kit-n12-e62fb58e BR-leg-upper-1.stl registered into the body frame of n12/gear/e1/prod/stl/body/BR-leg-upper__fixed__white.stl (SAME)]",
+   "ok": true
+  },
+  {
+   "file": "n12/gear/kitrows/kit-n12/Forward-spar-3.stl",
+   "sha256": "30c2345c10c5a9b5dfa9bc4892aaf5c1faa4d7132842df9aaced4993624b5267",
+   "expected": "30c2345c10c5a9b5dfa9bc4892aaf5c1faa4d7132842df9aaced4993624b5267",
+   "against": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 1.6e-07 mm) [kit row Forward-spar-3 [Stand,Table] = kit-n12-e62fb58e Forward-spar-3.stl registered into the body frame of n10/air/a3/blend/airframe/Forward-spar-3.stl (SAME)]",
+   "ok": true
+  },
+  {
+   "file": "n12/gear/kitrows/kit-n12/GP7270-InL-1.stl",
+   "sha256": "f5910f2831f116ad02b72a9c4ddc517cd656f436bd1f9e90b22eb8c4df0c4ef0",
+   "expected": "f5910f2831f116ad02b72a9c4ddc517cd656f436bd1f9e90b22eb8c4df0c4ef0",
+   "against": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 9.5e-06 mm) [kit row GP7270-InL-1 [Stand,Table] = kit-n12-e62fb58e GP7270-InL-1.stl registered into the body frame of n10/air/a3/blend/airframe/GP7270-InL-1.stl (DIFFERS)]",
+   "ok": true
+  },
+  {
+   "file": "n12/gear/kitrows/kit-n12/GP7270-InL-2.stl",
+   "sha256": "d1c661c4ea96a9bd71ef54bd88b1f4cd6c4a3d70346931a46c960e006bee0127",
+   "expected": "d1c661c4ea96a9bd71ef54bd88b1f4cd6c4a3d70346931a46c960e006bee0127",
+   "against": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 5.6e-06 mm) [kit row GP7270-InL-2 [Stand,Table] = kit-n12-e62fb58e GP7270-InL-2.stl registered into the body frame of n10/air/a3/blend/airframe/GP7270-InL-2.stl (DIFFERS)]",
+   "ok": true
+  },
+  {
+   "file": "n12/gear/kitrows/kit-n12/GP7270-InL-3.stl",
+   "sha256": "702f33e661f41e1c050f375791b3061bffd55495e489f5d5e9ab786f7bc08a92",
+   "expected": "702f33e661f41e1c050f375791b3061bffd55495e489f5d5e9ab786f7bc08a92",
+   "against": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 7.2e-06 mm) [kit row GP7270-InL-3 [Stand,Table] = kit-n12-e62fb58e GP7270-InL-3.stl registered into the body frame of n10/air/a3/blend/airframe/GP7270-InL-3.stl (SAME)]",
+   "ok": true
+  },
+  {
+   "file": "n12/gear/kitrows/kit-n12/GP7270-InR-1.stl",
+   "sha256": "f4be1420c95d8a036dc292fd45bbb5fc4b740cefdc2045fc90dc25836c4c04b7",
+   "expected": "f4be1420c95d8a036dc292fd45bbb5fc4b740cefdc2045fc90dc25836c4c04b7",
+   "against": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 7.8e-06 mm) [kit row GP7270-InR-1 [Stand,Table] = kit-n12-e62fb58e GP7270-InR-1.stl registered into the body frame of n10/air/a3/blend/airframe/GP7270-InR-1.stl (DIFFERS)]",
+   "ok": true
+  },
+  {
+   "file": "n12/gear/kitrows/kit-n12/GP7270-InR-2.stl",
+   "sha256": "a5317e917092e4c0615bc2da3a9fc9d5b474eefc27d1c3261a1a6b87d251b63d",
+   "expected": "a5317e917092e4c0615bc2da3a9fc9d5b474eefc27d1c3261a1a6b87d251b63d",
+   "against": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 4.4e-06 mm) [kit row GP7270-InR-2 [Stand,Table] = kit-n12-e62fb58e GP7270-InR-2.stl registered into the body frame of n10/air/a3/blend/airframe/GP7270-InR-2.stl (DIFFERS)]",
+   "ok": true
+  },
+  {
+   "file": "n12/gear/kitrows/kit-n12/GP7270-InR-3.stl",
+   "sha256": "29f0be6eab07a0b0373cd234e6c9cbb2f4090c6457e31ea5f832284d53336ca8",
+   "expected": "29f0be6eab07a0b0373cd234e6c9cbb2f4090c6457e31ea5f832284d53336ca8",
+   "against": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 7.6e-06 mm) [kit row GP7270-InR-3 [Stand,Table] = kit-n12-e62fb58e GP7270-InR-3.stl registered into the body frame of n10/air/a3/blend/airframe/GP7270-InR-3.stl (SAME)]",
+   "ok": true
+  },
+  {
+   "file": "n12/gear/kitrows/kit-n12/GP7270-OutL-1.stl",
+   "sha256": "c1c7ed93c1148c72df4c59fc210a921904d514fcbce952b3eed1f81ef6223249",
+   "expected": "c1c7ed93c1148c72df4c59fc210a921904d514fcbce952b3eed1f81ef6223249",
+   "against": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 1.0e-05 mm) [kit row GP7270-OutL-1 [Stand,Table] = kit-n12-e62fb58e GP7270-OutL-1.stl registered into the body frame of n10/air/a3/blend/airframe/GP7270-OutL-1.stl (DIFFERS)]",
+   "ok": true
+  },
+  {
+   "file": "n12/gear/kitrows/kit-n12/GP7270-OutL-2.stl",
+   "sha256": "02d7adf1d8ff7edc425fb401186b593894eac4beefa93746ef5a204173dc2bb6",
+   "expected": "02d7adf1d8ff7edc425fb401186b593894eac4beefa93746ef5a204173dc2bb6",
+   "against": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 9.4e-06 mm) [kit row GP7270-OutL-2 [Stand,Table] = kit-n12-e62fb58e GP7270-OutL-2.stl registered into the body frame of n10/air/a3/blend/airframe/GP7270-OutL-2.stl (DIFFERS)]",
+   "ok": true
+  },
+  {
+   "file": "n12/gear/kitrows/kit-n12/GP7270-OutL-3.stl",
+   "sha256": "0d144279757ac0a69c1703766f02d798928a880f76d2d0db860c4d0c516e5f87",
+   "expected": "0d144279757ac0a69c1703766f02d798928a880f76d2d0db860c4d0c516e5f87",
+   "against": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 9.3e-06 mm) [kit row GP7270-OutL-3 [Stand,Table] = kit-n12-e62fb58e GP7270-OutL-3.stl registered into the body frame of n10/air/a3/blend/airframe/GP7270-OutL-3.stl (DIFFERS)]",
+   "ok": true
+  },
+  {
+   "file": "n12/gear/kitrows/kit-n12/GP7270-OutR-1.stl",
+   "sha256": "107392edd7ccf35bdc4fe2b43c9b0263d3c160ea68cf26148e311a66b7f93457",
+   "expected": "107392edd7ccf35bdc4fe2b43c9b0263d3c160ea68cf26148e311a66b7f93457",
+   "against": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 9.3e-06 mm) [kit row GP7270-OutR-1 [Stand,Table] = kit-n12-e62fb58e GP7270-OutR-1.stl registered into the body frame of n10/air/a3/blend/airframe/GP7270-OutR-1.stl (DIFFERS)]",
+   "ok": true
+  },
+  {
+   "file": "n12/gear/kitrows/kit-n12/GP7270-OutR-2.stl",
+   "sha256": "75a3215ac10af5e6a2f0c65cb5ccf2fd4d22bc4e287dfca2675e6c5482f101f1",
+   "expected": "75a3215ac10af5e6a2f0c65cb5ccf2fd4d22bc4e287dfca2675e6c5482f101f1",
+   "against": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 1.1e-05 mm) [kit row GP7270-OutR-2 [Stand,Table] = kit-n12-e62fb58e GP7270-OutR-2.stl registered into the body frame of n10/air/a3/blend/airframe/GP7270-OutR-2.stl (DIFFERS)]",
+   "ok": true
+  },
+  {
+   "file": "n12/gear/kitrows/kit-n12/GP7270-OutR-3.stl",
+   "sha256": "ce2b6bc7545a6c477d8220c09112a506cec67da27fa99f58e2bd78bfada0d526",
+   "expected": "ce2b6bc7545a6c477d8220c09112a506cec67da27fa99f58e2bd78bfada0d526",
+   "against": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 1.0e-05 mm) [kit row GP7270-OutR-3 [Stand,Table] = kit-n12-e62fb58e GP7270-OutR-3.stl registered into the body frame of n10/air/a3/blend/airframe/GP7270-OutR-3.stl (DIFFERS)]",
+   "ok": true
+  },
+  {
+   "file": "n12/gear/kitrows/kit-n12/N-doors.stl",
+   "sha256": "6f1d3e82168230254d0c29b375aef46e265564cbc04f2bedefbf63003893079c",
+   "expected": "6f1d3e82168230254d0c29b375aef46e265564cbc04f2bedefbf63003893079c",
+   "against": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 1.6e-06 mm) [kit row N-doors [Stand,Table] = kit-n12-e62fb58e N-doors-1.stl registered into the body frame of n10/air/a3/blend/airframe/N-doors.stl (SAME)]",
+   "ok": true
+  },
+  {
+   "file": "n12/gear/kitrows/kit-n12/N-leg__fixed__alloy.stl",
+   "sha256": "022a9d4fd52ae0fb3dc5428f18353c6efa8fc596742579bb40ad421754b36188",
+   "expected": "022a9d4fd52ae0fb3dc5428f18353c6efa8fc596742579bb40ad421754b36188",
+   "against": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 2.0e-07 mm) [kit row N-leg-alloy [Stand,Table] = kit-n12-e62fb58e N-leg-3.stl registered into the body frame of n12/gear/e1/prod/stl/body/N-leg__fixed__alloy.stl (SAME)]",
+   "ok": true
+  },
+  {
+   "file": "n12/gear/kitrows/kit-n12/N-leg__fixed__white.stl",
+   "sha256": "8d82d49d0aee1515f8ad135c8428fa5cff52b5a45774b0c40524824b3e24b02e",
+   "expected": "8d82d49d0aee1515f8ad135c8428fa5cff52b5a45774b0c40524824b3e24b02e",
+   "against": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 5.1e-07 mm) [kit row N-leg-white [Stand,Table] = kit-n12-e62fb58e N-leg-1.stl registered into the body frame of n12/gear/e1/prod/stl/body/N-leg__fixed__white.stl (SAME)]",
+   "ok": true
+  },
+  {
+   "file": "n12/gear/kitrows/kit-n12/N-wheel-L__fixed__alloy.stl",
+   "sha256": "83a3fa3298ef52c9392e06ed60dbe5f468067b79415dadcf5fe18c7a7d74c0ce",
+   "expected": "83a3fa3298ef52c9392e06ed60dbe5f468067b79415dadcf5fe18c7a7d74c0ce",
+   "against": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 1.5e-07 mm) [kit row N-wheel-L-alloy [Stand,Table] = kit-n12-e62fb58e N-wheel-L-3.stl registered into the body frame of n12/gear/e1/prod/stl/body/N-wheel-L__fixed__alloy.stl (SAME)]",
+   "ok": true
+  },
+  {
+   "file": "n12/gear/kitrows/kit-n12/N-wheel-L__fixed__charcoal.stl",
+   "sha256": "3a77334feae51a6066d7eec3b3a4c4b2f90a7544d959484f9ec12c7e42a8496d",
+   "expected": "3a77334feae51a6066d7eec3b3a4c4b2f90a7544d959484f9ec12c7e42a8496d",
+   "against": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 1.3e-07 mm) [kit row N-wheel-L-charcoal [Stand,Table] = kit-n12-e62fb58e N-wheel-L-2.stl registered into the body frame of n12/gear/e1/prod/stl/body/N-wheel-L__fixed__charcoal.stl (SAME)]",
+   "ok": true
+  },
+  {
+   "file": "n12/gear/kitrows/kit-n12/N-wheel-R__fixed__alloy.stl",
+   "sha256": "c882248af46c1ecc37accaf73c4333f3f9fc731c357e35e09c0d569ccdbd8cfb",
+   "expected": "c882248af46c1ecc37accaf73c4333f3f9fc731c357e35e09c0d569ccdbd8cfb",
+   "against": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 2.0e-07 mm) [kit row N-wheel-R-alloy [Stand,Table] = kit-n12-e62fb58e N-wheel-R-3.stl registered into the body frame of n12/gear/e1/prod/stl/body/N-wheel-R__fixed__alloy.stl (SAME)]",
+   "ok": true
+  },
+  {
+   "file": "n12/gear/kitrows/kit-n12/N-wheel-R__fixed__charcoal.stl",
+   "sha256": "4fef484b9ed2b59bcb8d34496c40aa4745de93a507037cc4217be71f91265bbe",
+   "expected": "4fef484b9ed2b59bcb8d34496c40aa4745de93a507037cc4217be71f91265bbe",
+   "against": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 1.2e-07 mm) [kit row N-wheel-R-charcoal [Stand,Table] = kit-n12-e62fb58e N-wheel-R-2.stl registered into the body frame of n12/gear/e1/prod/stl/body/N-wheel-R__fixed__charcoal.stl (SAME)]",
+   "ok": true
+  },
+  {
+   "file": "n12/gear/kitrows/kit-n12/Stabilizer-L-3.stl",
+   "sha256": "8000f87409ac6500ca2d469dc589b445e9f041785a8de9874f81710b7992fa50",
+   "expected": "8000f87409ac6500ca2d469dc589b445e9f041785a8de9874f81710b7992fa50",
+   "against": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 9.3e-06 mm) [kit row Stabilizer-L-3 [Stand,Table] = kit-n12-e62fb58e Stabilizer-L-3.stl registered into the body frame of n11/air/t1/w4/B-P2/body/Stabilizer-L-3.stl (SAME)]",
+   "ok": true
+  },
+  {
+   "file": "n12/gear/kitrows/kit-n12/Stabilizer-R-3.stl",
+   "sha256": "91811f63f2b27b7e440398ae3bfaa1e57f1c5197953b7493b72fbeb2c910c02e",
+   "expected": "91811f63f2b27b7e440398ae3bfaa1e57f1c5197953b7493b72fbeb2c910c02e",
+   "against": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 1.6e-05 mm) [kit row Stabilizer-R-3 [Stand,Table] = kit-n12-e62fb58e Stabilizer-R-3.stl registered into the body frame of n11/air/t1/w4/B-P2/body/Stabilizer-R-3.stl (SAME)]",
+   "ok": true
+  },
+  {
+   "file": "n12/gear/kitrows/kit-n12/Tail-spar-3.stl",
+   "sha256": "b4ef2ef8b6289e9451be2504ea43e2bb79c6fcf4d6ea994788ae49c4618753c9",
+   "expected": "b4ef2ef8b6289e9451be2504ea43e2bb79c6fcf4d6ea994788ae49c4618753c9",
+   "against": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 9.8e-06 mm) [kit row Tail-spar-3 [Stand,Table] = kit-n12-e62fb58e Tail-spar-3.stl registered into the body frame of n10/air/a3/blend/airframe/Tail-spar-3.stl (SAME)]",
+   "ok": true
+  },
+  {
+   "file": "n12/gear/kitrows/kit-n12/WL-bogie-A__hang__alloy.stl",
+   "sha256": "b761d477aa4cbb46231ba5600606db724a98ddb70137f8214c792375637535f4",
+   "expected": "b761d477aa4cbb46231ba5600606db724a98ddb70137f8214c792375637535f4",
+   "against": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 8.0e-06 mm) [kit row WL-bogie-A-alloy [Stand] = kit-n12-e62fb58e WL-bogie-A-3.stl registered into the body frame of n12/gear/e1/prod/stl/body/WL-bogie-A__hang__alloy.stl (SAME)]",
+   "ok": true
+  },
+  {
+   "file": "n12/gear/kitrows/kit-n12/WL-bogie-A__hang__charcoal.stl",
+   "sha256": "650fa294ba89fb234257ca6c36539022eb27d3c1244dc244e318a330c9940ac2",
+   "expected": "650fa294ba89fb234257ca6c36539022eb27d3c1244dc244e318a330c9940ac2",
+   "against": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 7.8e-06 mm) [kit row WL-bogie-A-charcoal [Stand] = kit-n12-e62fb58e WL-bogie-A-2.stl registered into the body frame of n12/gear/e1/prod/stl/body/WL-bogie-A__hang__charcoal.stl (SAME)]",
+   "ok": true
+  },
+  {
+   "file": "n12/gear/kitrows/kit-n12/WL-bogie-A__table__alloy.stl",
+   "sha256": "ef4ff73d80a8167a46e44ab9af019e9c1ab6871e01480407fb42f7c3bba1ca3d",
+   "expected": "ef4ff73d80a8167a46e44ab9af019e9c1ab6871e01480407fb42f7c3bba1ca3d",
+   "against": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 2.2e-06 mm) [kit row WL-bogie-A-alloy [Table] = kit-n12-e62fb58e WL-bogie-A-3.stl registered into the body frame of n12/gear/e1/prod/stl/body/WL-bogie-A__table__alloy.stl (SAME)]",
+   "ok": true
+  },
+  {
+   "file": "n12/gear/kitrows/kit-n12/WL-bogie-A__table__charcoal.stl",
+   "sha256": "e0df6f2c01d4046ea047b54cbb148744f68bc8fd816727acd09ec7c2f605a438",
+   "expected": "e0df6f2c01d4046ea047b54cbb148744f68bc8fd816727acd09ec7c2f605a438",
+   "against": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 1.9e-06 mm) [kit row WL-bogie-A-charcoal [Table] = kit-n12-e62fb58e WL-bogie-A-2.stl registered into the body frame of n12/gear/e1/prod/stl/body/WL-bogie-A__table__charcoal.stl (SAME)]",
+   "ok": true
+  },
+  {
+   "file": "n12/gear/kitrows/kit-n12/WL-bogie-B__hang__alloy.stl",
+   "sha256": "4c6085c00265cd5823eafc4f1bec32f6b0e6b8b44a69c5d3b4d9a176d4c3bbd3",
+   "expected": "4c6085c00265cd5823eafc4f1bec32f6b0e6b8b44a69c5d3b4d9a176d4c3bbd3",
+   "against": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 7.7e-06 mm) [kit row WL-bogie-B-alloy [Stand] = kit-n12-e62fb58e WL-bogie-B-3.stl registered into the body frame of n12/gear/e1/prod/stl/body/WL-bogie-B__hang__alloy.stl (SAME)]",
+   "ok": true
+  },
+  {
+   "file": "n12/gear/kitrows/kit-n12/WL-bogie-B__hang__charcoal.stl",
+   "sha256": "83a66712755cc840b7607e354efdabd0b08161154075871c8914d8caf2a79bc2",
+   "expected": "83a66712755cc840b7607e354efdabd0b08161154075871c8914d8caf2a79bc2",
+   "against": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 7.7e-06 mm) [kit row WL-bogie-B-charcoal [Stand] = kit-n12-e62fb58e WL-bogie-B-2.stl registered into the body frame of n12/gear/e1/prod/stl/body/WL-bogie-B__hang__charcoal.stl (SAME)]",
+   "ok": true
+  },
+  {
+   "file": "n12/gear/kitrows/kit-n12/WL-bogie-B__table__alloy.stl",
+   "sha256": "4e53518fdb3a17690bdaa0c49ba40744134444d1d01b30453e1803bdee03a139",
+   "expected": "4e53518fdb3a17690bdaa0c49ba40744134444d1d01b30453e1803bdee03a139",
+   "against": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 1.1e-06 mm) [kit row WL-bogie-B-alloy [Table] = kit-n12-e62fb58e WL-bogie-B-3.stl registered into the body frame of n12/gear/e1/prod/stl/body/WL-bogie-B__table__alloy.stl (SAME)]",
+   "ok": true
+  },
+  {
+   "file": "n12/gear/kitrows/kit-n12/WL-bogie-B__table__charcoal.stl",
+   "sha256": "6c9ca76c62b4e94abf9dbb63382ce5c0036cba551caf6ee56595f3f745ef0f15",
+   "expected": "6c9ca76c62b4e94abf9dbb63382ce5c0036cba551caf6ee56595f3f745ef0f15",
+   "against": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 9.2e-07 mm) [kit row WL-bogie-B-charcoal [Table] = kit-n12-e62fb58e WL-bogie-B-2.stl registered into the body frame of n12/gear/e1/prod/stl/body/WL-bogie-B__table__charcoal.stl (SAME)]",
+   "ok": true
+  },
+  {
+   "file": "n12/gear/kitrows/kit-n12/WL-leg-lower__fixed__alloy.stl",
+   "sha256": "5889f92b4fe29d914b8eb030d95a2ff74343d324c59a469f72a236af2e155aa8",
+   "expected": "5889f92b4fe29d914b8eb030d95a2ff74343d324c59a469f72a236af2e155aa8",
+   "against": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 1.5e-06 mm) [kit row WL-leg-lower-alloy [Stand,Table] = kit-n12-e62fb58e WL-leg-lower-3.stl registered into the body frame of n12/gear/e1/prod/stl/body/WL-leg-lower__fixed__alloy.stl (SAME)]",
+   "ok": true
+  },
+  {
+   "file": "n12/gear/kitrows/kit-n12/WL-leg-upper__fixed__white.stl",
+   "sha256": "8dfc1d54e313c121881d19f2ff5b4a0f3ac00a8c0a90f6186967c81fc75ac8c7",
+   "expected": "8dfc1d54e313c121881d19f2ff5b4a0f3ac00a8c0a90f6186967c81fc75ac8c7",
+   "against": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 7.7e-06 mm) [kit row WL-leg-upper-white [Stand,Table] = kit-n12-e62fb58e WL-leg-upper-1.stl registered into the body frame of n12/gear/e1/prod/stl/body/WL-leg-upper__fixed__white.stl (SAME)]",
+   "ok": true
+  },
+  {
+   "file": "n12/gear/kitrows/kit-n12/WR-bogie-A__hang__alloy.stl",
+   "sha256": "8bb17373569fbab32f015bb0e47bf6e92ef58a22774513052264c994ea3f1433",
+   "expected": "8bb17373569fbab32f015bb0e47bf6e92ef58a22774513052264c994ea3f1433",
+   "against": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 8.0e-06 mm) [kit row WR-bogie-A-alloy [Stand] = kit-n12-e62fb58e WR-bogie-A-3.stl registered into the body frame of n12/gear/e1/prod/stl/body/WR-bogie-A__hang__alloy.stl (SAME)]",
+   "ok": true
+  },
+  {
+   "file": "n12/gear/kitrows/kit-n12/WR-bogie-A__hang__charcoal.stl",
+   "sha256": "0f6aa40f3885e2f4654363bfedcb18e07d3bc9c9ec18e8e73a3a34e6284fb74e",
+   "expected": "0f6aa40f3885e2f4654363bfedcb18e07d3bc9c9ec18e8e73a3a34e6284fb74e",
+   "against": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 7.9e-06 mm) [kit row WR-bogie-A-charcoal [Stand] = kit-n12-e62fb58e WR-bogie-A-2.stl registered into the body frame of n12/gear/e1/prod/stl/body/WR-bogie-A__hang__charcoal.stl (SAME)]",
+   "ok": true
+  },
+  {
+   "file": "n12/gear/kitrows/kit-n12/WR-bogie-A__table__alloy.stl",
+   "sha256": "454dd49c110aa8be447395371572ee5c320b7edfd9bdbd053d1aaf7d8122656a",
+   "expected": "454dd49c110aa8be447395371572ee5c320b7edfd9bdbd053d1aaf7d8122656a",
+   "against": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 2.2e-06 mm) [kit row WR-bogie-A-alloy [Table] = kit-n12-e62fb58e WR-bogie-A-3.stl registered into the body frame of n12/gear/e1/prod/stl/body/WR-bogie-A__table__alloy.stl (SAME)]",
+   "ok": true
+  },
+  {
+   "file": "n12/gear/kitrows/kit-n12/WR-bogie-A__table__charcoal.stl",
+   "sha256": "63d61b4d8181c26814137b2a8d3b20ace2f2dd816ec144cf1a03770118ec73c9",
+   "expected": "63d61b4d8181c26814137b2a8d3b20ace2f2dd816ec144cf1a03770118ec73c9",
+   "against": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 1.9e-06 mm) [kit row WR-bogie-A-charcoal [Table] = kit-n12-e62fb58e WR-bogie-A-2.stl registered into the body frame of n12/gear/e1/prod/stl/body/WR-bogie-A__table__charcoal.stl (SAME)]",
+   "ok": true
+  },
+  {
+   "file": "n12/gear/kitrows/kit-n12/WR-bogie-B__hang__alloy.stl",
+   "sha256": "87723c40a02e44e221d8aca2d82479e0c987de529859c02fc9c627d2cea54fd5",
+   "expected": "87723c40a02e44e221d8aca2d82479e0c987de529859c02fc9c627d2cea54fd5",
+   "against": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 7.9e-06 mm) [kit row WR-bogie-B-alloy [Stand] = kit-n12-e62fb58e WR-bogie-B-3.stl registered into the body frame of n12/gear/e1/prod/stl/body/WR-bogie-B__hang__alloy.stl (SAME)]",
+   "ok": true
+  },
+  {
+   "file": "n12/gear/kitrows/kit-n12/WR-bogie-B__hang__charcoal.stl",
+   "sha256": "a01dfc0052892e1efefe13bc7a115a81e1d24e59b78c7f0371e0706399ef7e95",
+   "expected": "a01dfc0052892e1efefe13bc7a115a81e1d24e59b78c7f0371e0706399ef7e95",
+   "against": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 7.7e-06 mm) [kit row WR-bogie-B-charcoal [Stand] = kit-n12-e62fb58e WR-bogie-B-2.stl registered into the body frame of n12/gear/e1/prod/stl/body/WR-bogie-B__hang__charcoal.stl (SAME)]",
+   "ok": true
+  },
+  {
+   "file": "n12/gear/kitrows/kit-n12/WR-bogie-B__table__alloy.stl",
+   "sha256": "9c3cbe8a34e29897c2c42231e5e84006a50e5bf2757ab2a74cd0e0f29189e976",
+   "expected": "9c3cbe8a34e29897c2c42231e5e84006a50e5bf2757ab2a74cd0e0f29189e976",
+   "against": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 1.0e-06 mm) [kit row WR-bogie-B-alloy [Table] = kit-n12-e62fb58e WR-bogie-B-3.stl registered into the body frame of n12/gear/e1/prod/stl/body/WR-bogie-B__table__alloy.stl (SAME)]",
+   "ok": true
+  },
+  {
+   "file": "n12/gear/kitrows/kit-n12/WR-bogie-B__table__charcoal.stl",
+   "sha256": "af985395ba6a9b58b5879e8b32cfcc7182fbc1370d061a13061871919706e393",
+   "expected": "af985395ba6a9b58b5879e8b32cfcc7182fbc1370d061a13061871919706e393",
+   "against": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 9.2e-07 mm) [kit row WR-bogie-B-charcoal [Table] = kit-n12-e62fb58e WR-bogie-B-2.stl registered into the body frame of n12/gear/e1/prod/stl/body/WR-bogie-B__table__charcoal.stl (SAME)]",
+   "ok": true
+  },
+  {
+   "file": "n12/gear/kitrows/kit-n12/WR-leg-lower__fixed__alloy.stl",
+   "sha256": "a87239cf8bc934b2383fba30cf0fdf1907cba7a4673ef67ac75090bc891d2ae3",
+   "expected": "a87239cf8bc934b2383fba30cf0fdf1907cba7a4673ef67ac75090bc891d2ae3",
+   "against": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 1.5e-06 mm) [kit row WR-leg-lower-alloy [Stand,Table] = kit-n12-e62fb58e WR-leg-lower-3.stl registered into the body frame of n12/gear/e1/prod/stl/body/WR-leg-lower__fixed__alloy.stl (SAME)]",
+   "ok": true
+  },
+  {
+   "file": "n12/gear/kitrows/kit-n12/WR-leg-upper__fixed__white.stl",
+   "sha256": "72ad76e35a1850b4bca4b82836a245f0093b968ad760df41eb7a403a5b1b8073",
+   "expected": "72ad76e35a1850b4bca4b82836a245f0093b968ad760df41eb7a403a5b1b8073",
+   "against": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 7.9e-06 mm) [kit row WR-leg-upper-white [Stand,Table] = kit-n12-e62fb58e WR-leg-upper-1.stl registered into the body frame of n12/gear/e1/prod/stl/body/WR-leg-upper__fixed__white.stl (SAME)]",
+   "ok": true
+  },
+  {
+   "file": "n12/gear/kitrows/kit-n12/Wing-L.stl",
+   "sha256": "689573d8c8da43249d411da419fb2be1a657dfa6d0f24c80241b46ccbfe29cac",
+   "expected": "689573d8c8da43249d411da419fb2be1a657dfa6d0f24c80241b46ccbfe29cac",
+   "against": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 1.1e-05 mm) [kit row Wing-L [Stand,Table] = kit-n12-e62fb58e Wing-L-3.stl registered into the body frame of n10/air/a3/blend/airframe/Wing-L.stl (DIFFERS)]",
+   "ok": true
+  },
+  {
+   "file": "n12/gear/kitrows/kit-n12/Wing-R.stl",
+   "sha256": "b67f51d8db39b176f20afbe39abe0bedc0a0db23d6f93630fca07cf4e3d5a435",
+   "expected": "b67f51d8db39b176f20afbe39abe0bedc0a0db23d6f93630fca07cf4e3d5a435",
+   "against": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 1.1e-05 mm) [kit row Wing-R [Stand,Table] = kit-n12-e62fb58e Wing-R-3.stl registered into the body frame of n10/air/a3/blend/airframe/Wing-R.stl (DIFFERS)]",
+   "ok": true
+  },
+  {
+   "file": "n12/gear/kitrows/kit-n12/aft-body-1.stl",
+   "sha256": "4caf6acb263fcc8e3d80aefe3fecdbe7b5360be371c304f5ba260d57aeaa6872",
+   "expected": "4caf6acb263fcc8e3d80aefe3fecdbe7b5360be371c304f5ba260d57aeaa6872",
+   "against": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 1.6e-05 mm) [kit row aft-white [Stand,Table] = kit-n12-e62fb58e Fuselage-aft-1.stl registered into the body frame of n11/air/t1/w4/T3oT1/aft-body-1.stl (SAME)]",
+   "ok": true
+  },
+  {
+   "file": "n12/gear/kitrows/kit-n12/aft-body-2.stl",
+   "sha256": "fff0be24ac0eefe94b838c46047482a0f0b3d1db29b28d1c156b3b3e0f2ccbca",
+   "expected": "fff0be24ac0eefe94b838c46047482a0f0b3d1db29b28d1c156b3b3e0f2ccbca",
+   "against": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 1.7e-05 mm) [kit row aft-charcoal [Stand,Table] = kit-n12-e62fb58e Fuselage-aft-2.stl registered into the body frame of n11/air/t1/w4/T3oT1/aft-body-2.stl (SAME)]",
+   "ok": true
+  },
+  {
+   "file": "n12/gear/kitrows/kit-n12/aft-body-3.stl",
+   "sha256": "980f36f856e11c628311303e45a0587cc7840cd82f944aa5540e1fea18607d4e",
+   "expected": "980f36f856e11c628311303e45a0587cc7840cd82f944aa5540e1fea18607d4e",
+   "against": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 1.5e-05 mm) [kit row aft-alloy [Stand,Table] = kit-n12-e62fb58e Fuselage-aft-3.stl registered into the body frame of n11/air/t1/w4/T3oT1/aft-body-3.stl (SAME)]",
+   "ok": true
+  },
+  {
+   "file": "n12/gear/kitrows/kit-n12/aft-body-4.stl",
+   "sha256": "822a438fbab73012a0f0320246b76b11b276502135d98d49958ea7a741b63d6a",
+   "expected": "822a438fbab73012a0f0320246b76b11b276502135d98d49958ea7a741b63d6a",
+   "against": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 1.6e-05 mm) [kit row aft-red [Stand,Table] = kit-n12-e62fb58e Fuselage-aft-tail-4.stl registered into the body frame of n11/air/t1/w4/T3oT1/aft-body-4.stl (SAME)]",
+   "ok": true
+  },
+  {
+   "file": "n12/gear/kitrows/kit-n12/fore-body-1.stl",
+   "sha256": "b8ec525e31fe6d91cf81b42311769932eb999d2399fb7324f40fd9a60cd36e70",
+   "expected": "b8ec525e31fe6d91cf81b42311769932eb999d2399fb7324f40fd9a60cd36e70",
+   "against": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 1.5e-05 mm) [kit row fore-white [Stand,Table] = kit-n12-e62fb58e Fuselage-fore-1.stl registered into the body frame of n10/air/a2/b15/f139c/fore-body-1.stl (SAME)]",
+   "ok": true
+  },
+  {
+   "file": "n12/gear/kitrows/kit-n12/fore-body-2.stl",
+   "sha256": "b0f7dbd57da3628ee0f07db2575c3c1f0e110d8143b8ef0cfc849236d6eca307",
+   "expected": "b0f7dbd57da3628ee0f07db2575c3c1f0e110d8143b8ef0cfc849236d6eca307",
+   "against": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 1.5e-05 mm) [kit row fore-charcoal [Stand,Table] = kit-n12-e62fb58e Fuselage-fore-2.stl registered into the body frame of n10/air/a2/b15/f139c/fore-body-2.stl (SAME)]",
+   "ok": true
+  },
+  {
+   "file": "n12/gear/kitrows/kit-n12/fore-body-3.stl",
+   "sha256": "cbad65cb2903fb8cec01a6a01568be746c04fbf90d2d9f1bc0c73285f889ea6a",
+   "expected": "cbad65cb2903fb8cec01a6a01568be746c04fbf90d2d9f1bc0c73285f889ea6a",
+   "against": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 7.7e-06 mm) [kit row fore-alloy [Stand,Table] = kit-n12-e62fb58e Fuselage-fore-3.stl registered into the body frame of n10/air/a2/b15/f139c/fore-body-3.stl (SAME)]",
+   "ok": true
+  },
+  {
+   "file": "n12/gear/kitrows/kit-n12/stand-body.stl",
+   "sha256": "f552e637fe44ca40d2627c6116b1edd5a0302557e9516d22652d05028b73f196",
+   "expected": "f552e637fe44ca40d2627c6116b1edd5a0302557e9516d22652d05028b73f196",
+   "against": "kit-rows.json (kit_rows.py: rigid copy det +1 of the kit print part, residual 1.5e-05 mm) [kit row stand-s4a [Stand] = kit-n12-e62fb58e Stand-1.stl registered into the body frame of n12/air/s4/s4a/stand-body.stl (SAME)]",
+   "ok": true
+  }
+ ]
+}

@@ -1,0 +1,87 @@
+{
+ "prod": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/gear/e1/prod",
+ "handoff": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/gear/handoff",
+ "npz_sha": "f4c7c5a664da37b90f54bab3c043428959972410fbd391a1ceb8cde4a4426c09",
+ "files": {
+  "BL-bogie-A__hang__alloy.stl": {
+   "key": "hang",
+   "table_match": 0.0,
+   "zmin": -1.1094080209732056
+  },
+  "BL-bogie-A__hang__charcoal.stl": {
+   "key": "hang",
+   "table_match": 0.0,
+   "zmin": -2.3093037605285645
+  },
+  "BL-bogie-B__hang__alloy.stl": {
+   "key": "hang",
+   "table_match": 0.0,
+   "zmin": -1.1094080209732056
+  },
+  "BL-bogie-B__hang__charcoal.stl": {
+   "key": "hang",
+   "table_match": 0.0,
+   "zmin": -2.3093037605285645
+  },
+  "BR-bogie-A__hang__alloy.stl": {
+   "key": "hang",
+   "table_match": 0.0,
+   "zmin": -1.0995317697525024
+  },
+  "BR-bogie-A__hang__charcoal.stl": {
+   "key": "hang",
+   "table_match": 0.0,
+   "zmin": -2.299435615539551
+  },
+  "BR-bogie-B__hang__alloy.stl": {
+   "key": "hang",
+   "table_match": 0.0,
+   "zmin": -1.0995317697525024
+  },
+  "BR-bogie-B__hang__charcoal.stl": {
+   "key": "hang",
+   "table_match": 0.0,
+   "zmin": -2.299435615539551
+  },
+  "WL-bogie-A__hang__alloy.stl": {
+   "key": "hang",
+   "table_match": 0.0,
+   "zmin": -0.8380557298660278
+  },
+  "WL-bogie-A__hang__charcoal.stl": {
+   "key": "hang",
+   "table_match": 0.0,
+   "zmin": -2.037929058074951
+  },
+  "WL-bogie-B__hang__alloy.stl": {
+   "key": "hang",
+   "table_match": 0.0,
+   "zmin": -0.8380557298660278
+  },
+  "WL-bogie-B__hang__charcoal.stl": {
+   "key": "hang",
+   "table_match": 0.0,
+   "zmin": -2.037929058074951
+  },
+  "WR-bogie-A__hang__alloy.stl": {
+   "key": "hang",
+   "table_match": 0.0,
+   "zmin": -0.8372769951820374
+  },
+  "WR-bogie-A__hang__charcoal.stl": {
+   "key": "hang",
+   "table_match": 0.0,
+   "zmin": -2.037153482437134
+  },
+  "WR-bogie-B__hang__alloy.stl": {
+   "key": "hang",
+   "table_match": 0.0,
+   "zmin": -0.8372769951820374
+  },
+  "WR-bogie-B__hang__charcoal.stl": {
+   "key": "hang",
+   "table_match": 0.0,
+   "zmin": -2.037153482437134
+  }
+ }
+}

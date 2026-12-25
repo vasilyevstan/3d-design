@@ -1,0 +1,16 @@
+{
+ "image": "owner-N12.png (the owner's N11 viewport screenshot, session files A380-c3/N12)",
+ "size": [1061, 275],
+ "method": "picked by eye on a 2x zoom with a 20 px grid (about +-3 px); the hub picks are the visible outboard hub centres",
+ "points": {
+  "WL_hub_1": [150.0, 152.5],
+  "WL_hub_2": [192.5, 162.5],
+  "BL_hub_1": [217.5, 172.5],
+  "BL_hub_2": [260.0, 180.5],
+  "BL_hub_3": [302.5, 189.0],
+  "OutL_plug_tip": [359.0, 87.5],
+  "StabL_root_le": [847.5, 148.5],
+  "MD_win_aft": [685.5, 143.5],
+  "UD_win_aft": [719.5, 77.5]
+ }
+}

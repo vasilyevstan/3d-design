@@ -1,0 +1,12 @@
+plate 1 P1F    <- f139c/fore.gcode.3mf p1: sha MATCH 669ed9a8046c md5 OK 21.672 h 240.66 g 191 ch
+plate 2 P1A    <- T3oT1-P1A/aft.gcode.3mf p1: sha MATCH 39acff1c96c2 md5 OK 9.733 h 150.68 g 188 ch
+plate 3 P2     <- B-P2/P2.gcode.3mf p1: sha MATCH bf56fa763c4a md5 OK 8.808 h 106.55 g 0 ch
+plate 4 P3     <- c/P3.gcode.3mf p1: sha MATCH 6f5341ca1eea md5 OK 9.326 h 127.13 g 233 ch
+plate 5 G1W    <- prod/sliced.3mf p1: sha MATCH a6b8766a40fb md5 OK 1.355 h 15.80 g 38 ch
+plate 6 G1A    <- prod/sliced.3mf p2: sha MATCH db943c6ecabc md5 OK 1.147 h 12.13 g 18 ch
+plate 7 STAND  <- s4a/sliced.3mf p1: sha MATCH c98026832589 md5 OK 1.487 h 21.35 g 0 ch
+plate 8 C1     <- prod/sliced.3mf p3: sha MATCH 44a9b87e6397 md5 OK 0.376 h 1.79 g 0 ch
+plate 9 P0     <- p0d9/sliced.3mf p1: sha MATCH d3ce202f63b2 md5 OK 0.899 h 10.37 g 18 ch
+slot prefix (source has fewer AMS slots, same order/colours): [('C1', 'filament_colour', 3, 4), ('C1', 'filament_type', 3, 4), ('G1A', 'filament_colour', 3, 4), ('G1A', 'filament_type', 3, 4), ('G1W', 'filament_colour', 3, 4), ('G1W', 'filament_type', 3, 4), ('P0', 'filament_colour', 3, 4), ('P0', 'filament_type', 3, 4), ('STAND', 'filament_colour', 3, 4), ('STAND', 'filament_type', 3, 4)]
+packed, not in cap totals: [('C1', 0.376, 1.79, 0)]
+KIT (ready plates 9, costed 8): 54.43 h / 684.67 g / 686 changes vs caps 68.0 h / 920.0 g / 800; left for pending []: 13.57 h / 235.33 g / 114 changes

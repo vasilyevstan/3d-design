@@ -1,0 +1,5 @@
+START N11-kit s0@70.5: landing Z0.20 1.3471 mm2 | starter layers 21 | first fan charcoal Z 2.72 on prev Z 2.6 overlap 0.7674 mm2 | starter continuity min 1.2029 at Z 2.48 | starter white 26.808 / charcoal 0.000 mm2-layers -> PASS
+START N11-kit s1@104.4: landing Z0.20 1.3474 mm2 | starter layers 21 | first fan charcoal Z 2.72 on prev Z 2.6 overlap 0.7662 mm2 | starter continuity min 1.2024 at Z 1.4 | starter white 26.557 / charcoal 0.000 mm2-layers -> PASS
+START N11-kit s2@138.9: landing Z0.20 1.3472 mm2 | starter layers 21 | first fan charcoal Z 2.72 on prev Z 2.6 overlap 1.0212 mm2 | starter continuity min 1.2023 at Z 1.4 | starter white 26.834 / charcoal 0.000 mm2-layers -> PASS
+START N11-kit s3@172.8: landing Z0.20 1.3458 mm2 | starter layers 21 | first fan charcoal Z 2.72 on prev Z 2.6 overlap 0.9578 mm2 | starter continuity min 1.2019 at Z 0.32 | starter white 27.083 / charcoal 0.000 mm2-layers -> PASS
+GATE G-START-DEP N11-kit: landing min 1.3458 (>= 1.30), fan overlap min 0.7662 (>= 0.70), continuity min 1.2019 -> PASS

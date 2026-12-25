@@ -1,0 +1,1040 @@
+{
+ "note": "every kit object of the display blend with its body-frame reference (mk_display_inputs.py --refs)",
+ "objects": [
+  {
+   "scene": "Stand",
+   "object": "fore-white [Stand]",
+   "part": "fore-white",
+   "group": "airframe",
+   "colour": "white",
+   "body_ref": "n10/air/a2/b15/f139c/fore-body-1.stl",
+   "body_ref_sha256": "35c27db8c96114c0f723238af20097f79610ef29e6f92888ccfcafd9420e100b"
+  },
+  {
+   "scene": "Stand",
+   "object": "fore-charcoal [Stand]",
+   "part": "fore-charcoal",
+   "group": "airframe",
+   "colour": "charcoal",
+   "body_ref": "n10/air/a2/b15/f139c/fore-body-2.stl",
+   "body_ref_sha256": "72644b5fa8b9a9b94e208d2517243b312aebbc39b50d2cd11acff34185a9a54f"
+  },
+  {
+   "scene": "Stand",
+   "object": "fore-alloy [Stand]",
+   "part": "fore-alloy",
+   "group": "airframe",
+   "colour": "alloy",
+   "body_ref": "n10/air/a2/b15/f139c/fore-body-3.stl",
+   "body_ref_sha256": "95da5dda78807b306aa93377de16c8b6b1f3eb34f30f3d6afcbd3103ce5c413f"
+  },
+  {
+   "scene": "Stand",
+   "object": "aft-white [Stand]",
+   "part": "aft-white",
+   "group": "airframe",
+   "colour": "white",
+   "body_ref": "n11/air/t1/w4/T3oT1/aft-body-1.stl",
+   "body_ref_sha256": "7e3f14888c3709f36e705337a27fd86fa44126dc5ed5870da1d34fd4f27df08c"
+  },
+  {
+   "scene": "Stand",
+   "object": "aft-charcoal [Stand]",
+   "part": "aft-charcoal",
+   "group": "airframe",
+   "colour": "charcoal",
+   "body_ref": "n11/air/t1/w4/T3oT1/aft-body-2.stl",
+   "body_ref_sha256": "cced591095b653cdda4a812c4db3d3df922743224e173fe3c657cff186a33d1f"
+  },
+  {
+   "scene": "Stand",
+   "object": "aft-alloy [Stand]",
+   "part": "aft-alloy",
+   "group": "airframe",
+   "colour": "alloy",
+   "body_ref": "n11/air/t1/w4/T3oT1/aft-body-3.stl",
+   "body_ref_sha256": "e7ffd523d5d91a60972ca009772a055f2683bcb0adc53dfc85dfddaca168583c"
+  },
+  {
+   "scene": "Stand",
+   "object": "aft-red [Stand]",
+   "part": "aft-red",
+   "group": "airframe",
+   "colour": "red",
+   "body_ref": "n11/air/t1/w4/T3oT1/aft-body-4.stl",
+   "body_ref_sha256": "9f62ce3b3200f824ec8547082aca5018e3274d76c69c577ca37a7253896a4ba2"
+  },
+  {
+   "scene": "Stand",
+   "object": "Aft-spar-3 [Stand]",
+   "part": "Aft-spar-3",
+   "group": "airframe",
+   "colour": "alloy",
+   "body_ref": "n10/air/a3/blend/airframe/Aft-spar-3.stl",
+   "body_ref_sha256": "941aea92b11ad9a7d81e542f704086f5b8438737e1e9bb63d82258472e3979ec"
+  },
+  {
+   "scene": "Stand",
+   "object": "Forward-spar-3 [Stand]",
+   "part": "Forward-spar-3",
+   "group": "airframe",
+   "colour": "alloy",
+   "body_ref": "n10/air/a3/blend/airframe/Forward-spar-3.stl",
+   "body_ref_sha256": "5862eb0886f63a2823cd25e140ce7415d3133619f8707302607fe5acaa3741be"
+  },
+  {
+   "scene": "Stand",
+   "object": "GP7270-InL-1 [Stand]",
+   "part": "GP7270-InL-1",
+   "group": "airframe",
+   "colour": "white",
+   "body_ref": "n10/air/a3/blend/airframe/GP7270-InL-1.stl",
+   "body_ref_sha256": "f1830af988fc97ce99501275058cae75736acbf77248d1c4ccf03d8a289cb90d"
+  },
+  {
+   "scene": "Stand",
+   "object": "GP7270-InL-2 [Stand]",
+   "part": "GP7270-InL-2",
+   "group": "airframe",
+   "colour": "charcoal",
+   "body_ref": "n10/air/a3/blend/airframe/GP7270-InL-2.stl",
+   "body_ref_sha256": "aee385d5cc9c68fda703d51862ca5c7f4ac7f90a7bfac9b89f5bdd2e29007da5"
+  },
+  {
+   "scene": "Stand",
+   "object": "GP7270-InL-3 [Stand]",
+   "part": "GP7270-InL-3",
+   "group": "airframe",
+   "colour": "alloy",
+   "body_ref": "n10/air/a3/blend/airframe/GP7270-InL-3.stl",
+   "body_ref_sha256": "aa540b075bea837b29568252bf4ce0bce91ccf6ef3e6b1ab51b0046f055b05b9"
+  },
+  {
+   "scene": "Stand",
+   "object": "GP7270-InR-1 [Stand]",
+   "part": "GP7270-InR-1",
+   "group": "airframe",
+   "colour": "white",
+   "body_ref": "n10/air/a3/blend/airframe/GP7270-InR-1.stl",
+   "body_ref_sha256": "06a7cd6101adaa117ca7ca6d314c9ebb46abaf5b0ea7ad20c289285d8730c75a"
+  },
+  {
+   "scene": "Stand",
+   "object": "GP7270-InR-2 [Stand]",
+   "part": "GP7270-InR-2",
+   "group": "airframe",
+   "colour": "charcoal",
+   "body_ref": "n10/air/a3/blend/airframe/GP7270-InR-2.stl",
+   "body_ref_sha256": "ee602fe6f076c0c5ab063b5c1cf104b2b9163838b85aa83b3f533835e9b8a430"
+  },
+  {
+   "scene": "Stand",
+   "object": "GP7270-InR-3 [Stand]",
+   "part": "GP7270-InR-3",
+   "group": "airframe",
+   "colour": "alloy",
+   "body_ref": "n10/air/a3/blend/airframe/GP7270-InR-3.stl",
+   "body_ref_sha256": "f8eb0d5940b55cc96f3e4db902e1cd4753c62e09e0e9cfaac003f2b9f6c6e929"
+  },
+  {
+   "scene": "Stand",
+   "object": "GP7270-OutL-1 [Stand]",
+   "part": "GP7270-OutL-1",
+   "group": "airframe",
+   "colour": "white",
+   "body_ref": "n10/air/a3/blend/airframe/GP7270-OutL-1.stl",
+   "body_ref_sha256": "345dcd71fb7eac4e67b0ee012de08c2071248bbd83286621d089d26357553b6e"
+  },
+  {
+   "scene": "Stand",
+   "object": "GP7270-OutL-2 [Stand]",
+   "part": "GP7270-OutL-2",
+   "group": "airframe",
+   "colour": "charcoal",
+   "body_ref": "n10/air/a3/blend/airframe/GP7270-OutL-2.stl",
+   "body_ref_sha256": "9a075d6e82764a1f0342be095aa85b9674bef6e067b75f881cf98a7814a050fa"
+  },
+  {
+   "scene": "Stand",
+   "object": "GP7270-OutL-3 [Stand]",
+   "part": "GP7270-OutL-3",
+   "group": "airframe",
+   "colour": "alloy",
+   "body_ref": "n10/air/a3/blend/airframe/GP7270-OutL-3.stl",
+   "body_ref_sha256": "f6c091f33ea95981574f1da2125291b6cec60470c80838a2b50d28baef18bce0"
+  },
+  {
+   "scene": "Stand",
+   "object": "GP7270-OutR-1 [Stand]",
+   "part": "GP7270-OutR-1",
+   "group": "airframe",
+   "colour": "white",
+   "body_ref": "n10/air/a3/blend/airframe/GP7270-OutR-1.stl",
+   "body_ref_sha256": "2512b62dda68a0910b0581926b77c9be03ab34eed400d0848805fc46f65572ee"
+  },
+  {
+   "scene": "Stand",
+   "object": "GP7270-OutR-2 [Stand]",
+   "part": "GP7270-OutR-2",
+   "group": "airframe",
+   "colour": "charcoal",
+   "body_ref": "n10/air/a3/blend/airframe/GP7270-OutR-2.stl",
+   "body_ref_sha256": "31eb4d5d069351e48fc513fe009b058ffe94061f002269525c5d18c5fa83bbfe"
+  },
+  {
+   "scene": "Stand",
+   "object": "GP7270-OutR-3 [Stand]",
+   "part": "GP7270-OutR-3",
+   "group": "airframe",
+   "colour": "alloy",
+   "body_ref": "n10/air/a3/blend/airframe/GP7270-OutR-3.stl",
+   "body_ref_sha256": "ca0df55c58cfbe58611ce87d80db981d2a0e9e663aed1504ad4f3f7f02f53be4"
+  },
+  {
+   "scene": "Stand",
+   "object": "Stabilizer-L-3 [Stand]",
+   "part": "Stabilizer-L-3",
+   "group": "airframe",
+   "colour": "alloy",
+   "body_ref": "n11/air/t1/w4/B-P2/body/Stabilizer-L-3.stl",
+   "body_ref_sha256": "6356252106ec6e5281c09ff6af79820ea7ef67fdc172311c96ae765eb9c1ff7a"
+  },
+  {
+   "scene": "Stand",
+   "object": "Stabilizer-R-3 [Stand]",
+   "part": "Stabilizer-R-3",
+   "group": "airframe",
+   "colour": "alloy",
+   "body_ref": "n11/air/t1/w4/B-P2/body/Stabilizer-R-3.stl",
+   "body_ref_sha256": "f97d1bfd08882f3b3f391a1469169094f00e6c92fe4d152cb84d1d509c382c67"
+  },
+  {
+   "scene": "Stand",
+   "object": "Tail-spar-3 [Stand]",
+   "part": "Tail-spar-3",
+   "group": "airframe",
+   "colour": "alloy",
+   "body_ref": "n10/air/a3/blend/airframe/Tail-spar-3.stl",
+   "body_ref_sha256": "7ede38fc849d655b92eb9e6141a2d26ed7f61b7e3d19cf461e0e56029d518811"
+  },
+  {
+   "scene": "Stand",
+   "object": "Wing-L [Stand]",
+   "part": "Wing-L",
+   "group": "airframe",
+   "colour": "alloy",
+   "body_ref": "n10/air/a3/blend/airframe/Wing-L.stl",
+   "body_ref_sha256": "acca66555e49f477f74a8f2a90f3338494474b8ef1303afced899a806a77794d"
+  },
+  {
+   "scene": "Stand",
+   "object": "Wing-R [Stand]",
+   "part": "Wing-R",
+   "group": "airframe",
+   "colour": "alloy",
+   "body_ref": "n10/air/a3/blend/airframe/Wing-R.stl",
+   "body_ref_sha256": "7b4ba69ea28a279bd5537fc559dfad778177753d5969e9d14110d3bd1d40fd32"
+  },
+  {
+   "scene": "Stand",
+   "object": "N-doors [Stand]",
+   "part": "N-doors",
+   "group": "airframe",
+   "colour": "white",
+   "body_ref": "n10/air/a3/blend/airframe/N-doors.stl",
+   "body_ref_sha256": "6d9723f0b5406688c9fc3f2b8867cf85bd28e5ba6f8a08131e6160905953054b"
+  },
+  {
+   "scene": "Stand",
+   "object": "BL-bogie-A-alloy [Stand]",
+   "part": "BL-bogie-A-alloy",
+   "group": "gear",
+   "colour": "alloy",
+   "body_ref": "n12/gear/e1/prod/stl/body/BL-bogie-A__hang__alloy.stl",
+   "body_ref_sha256": "b186f3ddc35bb2cd960ad527d2025a81744ef6f36b48d425762980c76ad969f5"
+  },
+  {
+   "scene": "Stand",
+   "object": "BL-bogie-A-charcoal [Stand]",
+   "part": "BL-bogie-A-charcoal",
+   "group": "gear",
+   "colour": "charcoal",
+   "body_ref": "n12/gear/e1/prod/stl/body/BL-bogie-A__hang__charcoal.stl",
+   "body_ref_sha256": "b652d024d653cf729a3ca8fdcb430b772ecf912e201a13678acc6cbb0ce1b07b"
+  },
+  {
+   "scene": "Stand",
+   "object": "BL-bogie-B-alloy [Stand]",
+   "part": "BL-bogie-B-alloy",
+   "group": "gear",
+   "colour": "alloy",
+   "body_ref": "n12/gear/e1/prod/stl/body/BL-bogie-B__hang__alloy.stl",
+   "body_ref_sha256": "91b3280f778cf6c5e11ce49b3019918750f64dc81327bc94fcbe2167ff2f3d2c"
+  },
+  {
+   "scene": "Stand",
+   "object": "BL-bogie-B-charcoal [Stand]",
+   "part": "BL-bogie-B-charcoal",
+   "group": "gear",
+   "colour": "charcoal",
+   "body_ref": "n12/gear/e1/prod/stl/body/BL-bogie-B__hang__charcoal.stl",
+   "body_ref_sha256": "a76989658ee711b1c6385a62c59abcd78070225ac30f7212b283d6bebdb45ac6"
+  },
+  {
+   "scene": "Stand",
+   "object": "BL-leg-lower-alloy [Stand]",
+   "part": "BL-leg-lower-alloy",
+   "group": "gear",
+   "colour": "alloy",
+   "body_ref": "n12/gear/e1/prod/stl/body/BL-leg-lower__fixed__alloy.stl",
+   "body_ref_sha256": "8e41cd044a314576031cb7763470371e1e4336aa31e1be358c4ce62117a24402"
+  },
+  {
+   "scene": "Stand",
+   "object": "BL-leg-upper-white [Stand]",
+   "part": "BL-leg-upper-white",
+   "group": "gear",
+   "colour": "white",
+   "body_ref": "n12/gear/e1/prod/stl/body/BL-leg-upper__fixed__white.stl",
+   "body_ref_sha256": "9b879dbdb57aed9d94a394f0753c5437920319acde42c8f1460d1079292a36c0"
+  },
+  {
+   "scene": "Stand",
+   "object": "BR-bogie-A-alloy [Stand]",
+   "part": "BR-bogie-A-alloy",
+   "group": "gear",
+   "colour": "alloy",
+   "body_ref": "n12/gear/e1/prod/stl/body/BR-bogie-A__hang__alloy.stl",
+   "body_ref_sha256": "fa9aaf50e9f2483a029936e8f63da972274498dabf62f781b7efdaa346a1da17"
+  },
+  {
+   "scene": "Stand",
+   "object": "BR-bogie-A-charcoal [Stand]",
+   "part": "BR-bogie-A-charcoal",
+   "group": "gear",
+   "colour": "charcoal",
+   "body_ref": "n12/gear/e1/prod/stl/body/BR-bogie-A__hang__charcoal.stl",
+   "body_ref_sha256": "2415b664d8af7b045afdd1774c99e17fbe10c61c7c550fef1eeee98ac5e6b897"
+  },
+  {
+   "scene": "Stand",
+   "object": "BR-bogie-B-alloy [Stand]",
+   "part": "BR-bogie-B-alloy",
+   "group": "gear",
+   "colour": "alloy",
+   "body_ref": "n12/gear/e1/prod/stl/body/BR-bogie-B__hang__alloy.stl",
+   "body_ref_sha256": "46791463be572ecb65bba0dc01f8e4e52127556a8919d6285baf9404b4231fe7"
+  },
+  {
+   "scene": "Stand",
+   "object": "BR-bogie-B-charcoal [Stand]",
+   "part": "BR-bogie-B-charcoal",
+   "group": "gear",
+   "colour": "charcoal",
+   "body_ref": "n12/gear/e1/prod/stl/body/BR-bogie-B__hang__charcoal.stl",
+   "body_ref_sha256": "aff7949ac6c1fd604588f1520fef4d09491b9b8381c61923197362a690ae5f0a"
+  },
+  {
+   "scene": "Stand",
+   "object": "BR-leg-lower-alloy [Stand]",
+   "part": "BR-leg-lower-alloy",
+   "group": "gear",
+   "colour": "alloy",
+   "body_ref": "n12/gear/e1/prod/stl/body/BR-leg-lower__fixed__alloy.stl",
+   "body_ref_sha256": "7a2652a00a1a64bc5ce327913d4e48e8ba47461ab66c2d9b72750460f4ea6db1"
+  },
+  {
+   "scene": "Stand",
+   "object": "BR-leg-upper-white [Stand]",
+   "part": "BR-leg-upper-white",
+   "group": "gear",
+   "colour": "white",
+   "body_ref": "n12/gear/e1/prod/stl/body/BR-leg-upper__fixed__white.stl",
+   "body_ref_sha256": "8810ae4bffe55b91537ea26ebd0d10b8cf3c830b79514f19951430d0e192bdeb"
+  },
+  {
+   "scene": "Stand",
+   "object": "N-leg-alloy [Stand]",
+   "part": "N-leg-alloy",
+   "group": "gear",
+   "colour": "alloy",
+   "body_ref": "n12/gear/e1/prod/stl/body/N-leg__fixed__alloy.stl",
+   "body_ref_sha256": "d8f2fda560183ada0572f996f662a446160b2ebc30a96818ce89d86ec8fdc61f"
+  },
+  {
+   "scene": "Stand",
+   "object": "N-leg-white [Stand]",
+   "part": "N-leg-white",
+   "group": "gear",
+   "colour": "white",
+   "body_ref": "n12/gear/e1/prod/stl/body/N-leg__fixed__white.stl",
+   "body_ref_sha256": "8039ec73faf76c47a0039a9ae706253fd806f5ebfd4dfdebf571409dce60c429"
+  },
+  {
+   "scene": "Stand",
+   "object": "N-wheel-L-alloy [Stand]",
+   "part": "N-wheel-L-alloy",
+   "group": "gear",
+   "colour": "alloy",
+   "body_ref": "n12/gear/e1/prod/stl/body/N-wheel-L__fixed__alloy.stl",
+   "body_ref_sha256": "6dff83db6e4b78829827bdfe283f4470f7f58e7f3f5f689edde1ac3451764fac"
+  },
+  {
+   "scene": "Stand",
+   "object": "N-wheel-L-charcoal [Stand]",
+   "part": "N-wheel-L-charcoal",
+   "group": "gear",
+   "colour": "charcoal",
+   "body_ref": "n12/gear/e1/prod/stl/body/N-wheel-L__fixed__charcoal.stl",
+   "body_ref_sha256": "4409a2d69e40b0650160fe5abab3473a299773296f6e7a74f8892ac7afd222df"
+  },
+  {
+   "scene": "Stand",
+   "object": "N-wheel-R-alloy [Stand]",
+   "part": "N-wheel-R-alloy",
+   "group": "gear",
+   "colour": "alloy",
+   "body_ref": "n12/gear/e1/prod/stl/body/N-wheel-R__fixed__alloy.stl",
+   "body_ref_sha256": "ec08ea5448405ca5de76f4e9300755e025ada64ef466e7d862b334f3caa1e241"
+  },
+  {
+   "scene": "Stand",
+   "object": "N-wheel-R-charcoal [Stand]",
+   "part": "N-wheel-R-charcoal",
+   "group": "gear",
+   "colour": "charcoal",
+   "body_ref": "n12/gear/e1/prod/stl/body/N-wheel-R__fixed__charcoal.stl",
+   "body_ref_sha256": "d86ea03c60c10ab073a325860d3c3c1de25a510bf0f3b024da625ba15da862e0"
+  },
+  {
+   "scene": "Stand",
+   "object": "WL-bogie-A-alloy [Stand]",
+   "part": "WL-bogie-A-alloy",
+   "group": "gear",
+   "colour": "alloy",
+   "body_ref": "n12/gear/e1/prod/stl/body/WL-bogie-A__hang__alloy.stl",
+   "body_ref_sha256": "4773656d57eadb6edf2381d362276dc4958bda372ee8c31b2373ecd677911bb1"
+  },
+  {
+   "scene": "Stand",
+   "object": "WL-bogie-A-charcoal [Stand]",
+   "part": "WL-bogie-A-charcoal",
+   "group": "gear",
+   "colour": "charcoal",
+   "body_ref": "n12/gear/e1/prod/stl/body/WL-bogie-A__hang__charcoal.stl",
+   "body_ref_sha256": "75dd9d1f3b618a517c2a0cb9d3e4fdc29c9c5f5903c11a090ca17aad5ff363c5"
+  },
+  {
+   "scene": "Stand",
+   "object": "WL-bogie-B-alloy [Stand]",
+   "part": "WL-bogie-B-alloy",
+   "group": "gear",
+   "colour": "alloy",
+   "body_ref": "n12/gear/e1/prod/stl/body/WL-bogie-B__hang__alloy.stl",
+   "body_ref_sha256": "7e91855e9a29cd4fa30236f044c40eaa7218ed7730a00fac69ec94bd29be456b"
+  },
+  {
+   "scene": "Stand",
+   "object": "WL-bogie-B-charcoal [Stand]",
+   "part": "WL-bogie-B-charcoal",
+   "group": "gear",
+   "colour": "charcoal",
+   "body_ref": "n12/gear/e1/prod/stl/body/WL-bogie-B__hang__charcoal.stl",
+   "body_ref_sha256": "e6b7da75a02656069b3ee70b17b294aad15dcdd5899de45a39589b58c3fd97b3"
+  },
+  {
+   "scene": "Stand",
+   "object": "WL-leg-lower-alloy [Stand]",
+   "part": "WL-leg-lower-alloy",
+   "group": "gear",
+   "colour": "alloy",
+   "body_ref": "n12/gear/e1/prod/stl/body/WL-leg-lower__fixed__alloy.stl",
+   "body_ref_sha256": "0f169ab15c071d6dd9c2d935f428ea526b21e49920255a0a6dbec13635c1b107"
+  },
+  {
+   "scene": "Stand",
+   "object": "WL-leg-upper-white [Stand]",
+   "part": "WL-leg-upper-white",
+   "group": "gear",
+   "colour": "white",
+   "body_ref": "n12/gear/e1/prod/stl/body/WL-leg-upper__fixed__white.stl",
+   "body_ref_sha256": "d107a69be57ceeb1521bfca1c73a728640241de144fd6750502e0b2f8ec3ed58"
+  },
+  {
+   "scene": "Stand",
+   "object": "WR-bogie-A-alloy [Stand]",
+   "part": "WR-bogie-A-alloy",
+   "group": "gear",
+   "colour": "alloy",
+   "body_ref": "n12/gear/e1/prod/stl/body/WR-bogie-A__hang__alloy.stl",
+   "body_ref_sha256": "7a69093676f18ba4b0eb08cdd2d8519244377bd061b2e9597e5bdae89915f60b"
+  },
+  {
+   "scene": "Stand",
+   "object": "WR-bogie-A-charcoal [Stand]",
+   "part": "WR-bogie-A-charcoal",
+   "group": "gear",
+   "colour": "charcoal",
+   "body_ref": "n12/gear/e1/prod/stl/body/WR-bogie-A__hang__charcoal.stl",
+   "body_ref_sha256": "a1437dca39e5d4487e3c43529dbfd3bfd3fc925d2490514bccff9b9b2ced56d0"
+  },
+  {
+   "scene": "Stand",
+   "object": "WR-bogie-B-alloy [Stand]",
+   "part": "WR-bogie-B-alloy",
+   "group": "gear",
+   "colour": "alloy",
+   "body_ref": "n12/gear/e1/prod/stl/body/WR-bogie-B__hang__alloy.stl",
+   "body_ref_sha256": "d931e38a551686beea7e55442fc4c76ac74841077acb8ee3d11cf13babc00cc6"
+  },
+  {
+   "scene": "Stand",
+   "object": "WR-bogie-B-charcoal [Stand]",
+   "part": "WR-bogie-B-charcoal",
+   "group": "gear",
+   "colour": "charcoal",
+   "body_ref": "n12/gear/e1/prod/stl/body/WR-bogie-B__hang__charcoal.stl",
+   "body_ref_sha256": "def3534bd1e0bbdd402caf1fc296358ecff327a86820ac2282bdec4994481884"
+  },
+  {
+   "scene": "Stand",
+   "object": "WR-leg-lower-alloy [Stand]",
+   "part": "WR-leg-lower-alloy",
+   "group": "gear",
+   "colour": "alloy",
+   "body_ref": "n12/gear/e1/prod/stl/body/WR-leg-lower__fixed__alloy.stl",
+   "body_ref_sha256": "e5540a5c2febb239e8336a3875fb934b0caceab5a923107505433b90ef3bfe06"
+  },
+  {
+   "scene": "Stand",
+   "object": "WR-leg-upper-white [Stand]",
+   "part": "WR-leg-upper-white",
+   "group": "gear",
+   "colour": "white",
+   "body_ref": "n12/gear/e1/prod/stl/body/WR-leg-upper__fixed__white.stl",
+   "body_ref_sha256": "0daa6023f3e704ade183f200bb6ff92ad7a9cb9e724a59c8b9d5e9f48566c187"
+  },
+  {
+   "scene": "Stand",
+   "object": "stand-s4a [Stand]",
+   "part": "stand-s4a",
+   "group": "stand",
+   "colour": "white",
+   "body_ref": "n12/air/s4/s4a/stand-body.stl",
+   "body_ref_sha256": "aa5aa6e90c798c0483807983ed43dc61b7bd8b488bade287e746f8a823e0579f"
+  },
+  {
+   "scene": "Table",
+   "object": "fore-white [Table]",
+   "part": "fore-white",
+   "group": "airframe",
+   "colour": "white",
+   "body_ref": "n10/air/a2/b15/f139c/fore-body-1.stl",
+   "body_ref_sha256": "35c27db8c96114c0f723238af20097f79610ef29e6f92888ccfcafd9420e100b"
+  },
+  {
+   "scene": "Table",
+   "object": "fore-charcoal [Table]",
+   "part": "fore-charcoal",
+   "group": "airframe",
+   "colour": "charcoal",
+   "body_ref": "n10/air/a2/b15/f139c/fore-body-2.stl",
+   "body_ref_sha256": "72644b5fa8b9a9b94e208d2517243b312aebbc39b50d2cd11acff34185a9a54f"
+  },
+  {
+   "scene": "Table",
+   "object": "fore-alloy [Table]",
+   "part": "fore-alloy",
+   "group": "airframe",
+   "colour": "alloy",
+   "body_ref": "n10/air/a2/b15/f139c/fore-body-3.stl",
+   "body_ref_sha256": "95da5dda78807b306aa93377de16c8b6b1f3eb34f30f3d6afcbd3103ce5c413f"
+  },
+  {
+   "scene": "Table",
+   "object": "aft-white [Table]",
+   "part": "aft-white",
+   "group": "airframe",
+   "colour": "white",
+   "body_ref": "n11/air/t1/w4/T3oT1/aft-body-1.stl",
+   "body_ref_sha256": "7e3f14888c3709f36e705337a27fd86fa44126dc5ed5870da1d34fd4f27df08c"
+  },
+  {
+   "scene": "Table",
+   "object": "aft-charcoal [Table]",
+   "part": "aft-charcoal",
+   "group": "airframe",
+   "colour": "charcoal",
+   "body_ref": "n11/air/t1/w4/T3oT1/aft-body-2.stl",
+   "body_ref_sha256": "cced591095b653cdda4a812c4db3d3df922743224e173fe3c657cff186a33d1f"
+  },
+  {
+   "scene": "Table",
+   "object": "aft-alloy [Table]",
+   "part": "aft-alloy",
+   "group": "airframe",
+   "colour": "alloy",
+   "body_ref": "n11/air/t1/w4/T3oT1/aft-body-3.stl",
+   "body_ref_sha256": "e7ffd523d5d91a60972ca009772a055f2683bcb0adc53dfc85dfddaca168583c"
+  },
+  {
+   "scene": "Table",
+   "object": "aft-red [Table]",
+   "part": "aft-red",
+   "group": "airframe",
+   "colour": "red",
+   "body_ref": "n11/air/t1/w4/T3oT1/aft-body-4.stl",
+   "body_ref_sha256": "9f62ce3b3200f824ec8547082aca5018e3274d76c69c577ca37a7253896a4ba2"
+  },
+  {
+   "scene": "Table",
+   "object": "Aft-spar-3 [Table]",
+   "part": "Aft-spar-3",
+   "group": "airframe",
+   "colour": "alloy",
+   "body_ref": "n10/air/a3/blend/airframe/Aft-spar-3.stl",
+   "body_ref_sha256": "941aea92b11ad9a7d81e542f704086f5b8438737e1e9bb63d82258472e3979ec"
+  },
+  {
+   "scene": "Table",
+   "object": "Forward-spar-3 [Table]",
+   "part": "Forward-spar-3",
+   "group": "airframe",
+   "colour": "alloy",
+   "body_ref": "n10/air/a3/blend/airframe/Forward-spar-3.stl",
+   "body_ref_sha256": "5862eb0886f63a2823cd25e140ce7415d3133619f8707302607fe5acaa3741be"
+  },
+  {
+   "scene": "Table",
+   "object": "GP7270-InL-1 [Table]",
+   "part": "GP7270-InL-1",
+   "group": "airframe",
+   "colour": "white",
+   "body_ref": "n10/air/a3/blend/airframe/GP7270-InL-1.stl",
+   "body_ref_sha256": "f1830af988fc97ce99501275058cae75736acbf77248d1c4ccf03d8a289cb90d"
+  },
+  {
+   "scene": "Table",
+   "object": "GP7270-InL-2 [Table]",
+   "part": "GP7270-InL-2",
+   "group": "airframe",
+   "colour": "charcoal",
+   "body_ref": "n10/air/a3/blend/airframe/GP7270-InL-2.stl",
+   "body_ref_sha256": "aee385d5cc9c68fda703d51862ca5c7f4ac7f90a7bfac9b89f5bdd2e29007da5"
+  },
+  {
+   "scene": "Table",
+   "object": "GP7270-InL-3 [Table]",
+   "part": "GP7270-InL-3",
+   "group": "airframe",
+   "colour": "alloy",
+   "body_ref": "n10/air/a3/blend/airframe/GP7270-InL-3.stl",
+   "body_ref_sha256": "aa540b075bea837b29568252bf4ce0bce91ccf6ef3e6b1ab51b0046f055b05b9"
+  },
+  {
+   "scene": "Table",
+   "object": "GP7270-InR-1 [Table]",
+   "part": "GP7270-InR-1",
+   "group": "airframe",
+   "colour": "white",
+   "body_ref": "n10/air/a3/blend/airframe/GP7270-InR-1.stl",
+   "body_ref_sha256": "06a7cd6101adaa117ca7ca6d314c9ebb46abaf5b0ea7ad20c289285d8730c75a"
+  },
+  {
+   "scene": "Table",
+   "object": "GP7270-InR-2 [Table]",
+   "part": "GP7270-InR-2",
+   "group": "airframe",
+   "colour": "charcoal",
+   "body_ref": "n10/air/a3/blend/airframe/GP7270-InR-2.stl",
+   "body_ref_sha256": "ee602fe6f076c0c5ab063b5c1cf104b2b9163838b85aa83b3f533835e9b8a430"
+  },
+  {
+   "scene": "Table",
+   "object": "GP7270-InR-3 [Table]",
+   "part": "GP7270-InR-3",
+   "group": "airframe",
+   "colour": "alloy",
+   "body_ref": "n10/air/a3/blend/airframe/GP7270-InR-3.stl",
+   "body_ref_sha256": "f8eb0d5940b55cc96f3e4db902e1cd4753c62e09e0e9cfaac003f2b9f6c6e929"
+  },
+  {
+   "scene": "Table",
+   "object": "GP7270-OutL-1 [Table]",
+   "part": "GP7270-OutL-1",
+   "group": "airframe",
+   "colour": "white",
+   "body_ref": "n10/air/a3/blend/airframe/GP7270-OutL-1.stl",
+   "body_ref_sha256": "345dcd71fb7eac4e67b0ee012de08c2071248bbd83286621d089d26357553b6e"
+  },
+  {
+   "scene": "Table",
+   "object": "GP7270-OutL-2 [Table]",
+   "part": "GP7270-OutL-2",
+   "group": "airframe",
+   "colour": "charcoal",
+   "body_ref": "n10/air/a3/blend/airframe/GP7270-OutL-2.stl",
+   "body_ref_sha256": "9a075d6e82764a1f0342be095aa85b9674bef6e067b75f881cf98a7814a050fa"
+  },
+  {
+   "scene": "Table",
+   "object": "GP7270-OutL-3 [Table]",
+   "part": "GP7270-OutL-3",
+   "group": "airframe",
+   "colour": "alloy",
+   "body_ref": "n10/air/a3/blend/airframe/GP7270-OutL-3.stl",
+   "body_ref_sha256": "f6c091f33ea95981574f1da2125291b6cec60470c80838a2b50d28baef18bce0"
+  },
+  {
+   "scene": "Table",
+   "object": "GP7270-OutR-1 [Table]",
+   "part": "GP7270-OutR-1",
+   "group": "airframe",
+   "colour": "white",
+   "body_ref": "n10/air/a3/blend/airframe/GP7270-OutR-1.stl",
+   "body_ref_sha256": "2512b62dda68a0910b0581926b77c9be03ab34eed400d0848805fc46f65572ee"
+  },
+  {
+   "scene": "Table",
+   "object": "GP7270-OutR-2 [Table]",
+   "part": "GP7270-OutR-2",
+   "group": "airframe",
+   "colour": "charcoal",
+   "body_ref": "n10/air/a3/blend/airframe/GP7270-OutR-2.stl",
+   "body_ref_sha256": "31eb4d5d069351e48fc513fe009b058ffe94061f002269525c5d18c5fa83bbfe"
+  },
+  {
+   "scene": "Table",
+   "object": "GP7270-OutR-3 [Table]",
+   "part": "GP7270-OutR-3",
+   "group": "airframe",
+   "colour": "alloy",
+   "body_ref": "n10/air/a3/blend/airframe/GP7270-OutR-3.stl",
+   "body_ref_sha256": "ca0df55c58cfbe58611ce87d80db981d2a0e9e663aed1504ad4f3f7f02f53be4"
+  },
+  {
+   "scene": "Table",
+   "object": "Stabilizer-L-3 [Table]",
+   "part": "Stabilizer-L-3",
+   "group": "airframe",
+   "colour": "alloy",
+   "body_ref": "n11/air/t1/w4/B-P2/body/Stabilizer-L-3.stl",
+   "body_ref_sha256": "6356252106ec6e5281c09ff6af79820ea7ef67fdc172311c96ae765eb9c1ff7a"
+  },
+  {
+   "scene": "Table",
+   "object": "Stabilizer-R-3 [Table]",
+   "part": "Stabilizer-R-3",
+   "group": "airframe",
+   "colour": "alloy",
+   "body_ref": "n11/air/t1/w4/B-P2/body/Stabilizer-R-3.stl",
+   "body_ref_sha256": "f97d1bfd08882f3b3f391a1469169094f00e6c92fe4d152cb84d1d509c382c67"
+  },
+  {
+   "scene": "Table",
+   "object": "Tail-spar-3 [Table]",
+   "part": "Tail-spar-3",
+   "group": "airframe",
+   "colour": "alloy",
+   "body_ref": "n10/air/a3/blend/airframe/Tail-spar-3.stl",
+   "body_ref_sha256": "7ede38fc849d655b92eb9e6141a2d26ed7f61b7e3d19cf461e0e56029d518811"
+  },
+  {
+   "scene": "Table",
+   "object": "Wing-L [Table]",
+   "part": "Wing-L",
+   "group": "airframe",
+   "colour": "alloy",
+   "body_ref": "n10/air/a3/blend/airframe/Wing-L.stl",
+   "body_ref_sha256": "acca66555e49f477f74a8f2a90f3338494474b8ef1303afced899a806a77794d"
+  },
+  {
+   "scene": "Table",
+   "object": "Wing-R [Table]",
+   "part": "Wing-R",
+   "group": "airframe",
+   "colour": "alloy",
+   "body_ref": "n10/air/a3/blend/airframe/Wing-R.stl",
+   "body_ref_sha256": "7b4ba69ea28a279bd5537fc559dfad778177753d5969e9d14110d3bd1d40fd32"
+  },
+  {
+   "scene": "Table",
+   "object": "N-doors [Table]",
+   "part": "N-doors",
+   "group": "airframe",
+   "colour": "white",
+   "body_ref": "n10/air/a3/blend/airframe/N-doors.stl",
+   "body_ref_sha256": "6d9723f0b5406688c9fc3f2b8867cf85bd28e5ba6f8a08131e6160905953054b"
+  },
+  {
+   "scene": "Table",
+   "object": "BL-bogie-A-alloy [Table]",
+   "part": "BL-bogie-A-alloy",
+   "group": "gear",
+   "colour": "alloy",
+   "body_ref": "n12/gear/e1/prod/stl/body/BL-bogie-A__table__alloy.stl",
+   "body_ref_sha256": "c4a68295f711d9edbae08fb0522185a01cd1dcd8c75fd130c78d445cb6b338a6"
+  },
+  {
+   "scene": "Table",
+   "object": "BL-bogie-A-charcoal [Table]",
+   "part": "BL-bogie-A-charcoal",
+   "group": "gear",
+   "colour": "charcoal",
+   "body_ref": "n12/gear/e1/prod/stl/body/BL-bogie-A__table__charcoal.stl",
+   "body_ref_sha256": "0d7e37c7f9ad8688ef1ebb3f18ab086f8025554cdffe417cdcbc9099c4f984fb"
+  },
+  {
+   "scene": "Table",
+   "object": "BL-bogie-B-alloy [Table]",
+   "part": "BL-bogie-B-alloy",
+   "group": "gear",
+   "colour": "alloy",
+   "body_ref": "n12/gear/e1/prod/stl/body/BL-bogie-B__table__alloy.stl",
+   "body_ref_sha256": "22d63aaf7d67f221761a4184967a8011be0caf846459c43646268d9acaf6f5df"
+  },
+  {
+   "scene": "Table",
+   "object": "BL-bogie-B-charcoal [Table]",
+   "part": "BL-bogie-B-charcoal",
+   "group": "gear",
+   "colour": "charcoal",
+   "body_ref": "n12/gear/e1/prod/stl/body/BL-bogie-B__table__charcoal.stl",
+   "body_ref_sha256": "bfe66fdffdca67242077a9306c69ed469e240e30e7db6f4ad13dc0e5f7077be6"
+  },
+  {
+   "scene": "Table",
+   "object": "BL-leg-lower-alloy [Table]",
+   "part": "BL-leg-lower-alloy",
+   "group": "gear",
+   "colour": "alloy",
+   "body_ref": "n12/gear/e1/prod/stl/body/BL-leg-lower__fixed__alloy.stl",
+   "body_ref_sha256": "8e41cd044a314576031cb7763470371e1e4336aa31e1be358c4ce62117a24402"
+  },
+  {
+   "scene": "Table",
+   "object": "BL-leg-upper-white [Table]",
+   "part": "BL-leg-upper-white",
+   "group": "gear",
+   "colour": "white",
+   "body_ref": "n12/gear/e1/prod/stl/body/BL-leg-upper__fixed__white.stl",
+   "body_ref_sha256": "9b879dbdb57aed9d94a394f0753c5437920319acde42c8f1460d1079292a36c0"
+  },
+  {
+   "scene": "Table",
+   "object": "BR-bogie-A-alloy [Table]",
+   "part": "BR-bogie-A-alloy",
+   "group": "gear",
+   "colour": "alloy",
+   "body_ref": "n12/gear/e1/prod/stl/body/BR-bogie-A__table__alloy.stl",
+   "body_ref_sha256": "f85f3c045efda9665d98ec81970b0e91063951097eac639f48ee75bc7bfc24dd"
+  },
+  {
+   "scene": "Table",
+   "object": "BR-bogie-A-charcoal [Table]",
+   "part": "BR-bogie-A-charcoal",
+   "group": "gear",
+   "colour": "charcoal",
+   "body_ref": "n12/gear/e1/prod/stl/body/BR-bogie-A__table__charcoal.stl",
+   "body_ref_sha256": "27c40e2243691c49be29f1ed1979a059a47e0d444ddab969ef5a4ec084cdf256"
+  },
+  {
+   "scene": "Table",
+   "object": "BR-bogie-B-alloy [Table]",
+   "part": "BR-bogie-B-alloy",
+   "group": "gear",
+   "colour": "alloy",
+   "body_ref": "n12/gear/e1/prod/stl/body/BR-bogie-B__table__alloy.stl",
+   "body_ref_sha256": "28e036b3d84768e586a1cdbb088b7d3aff5fa9e3cbdbdc166b9c090211ee7b36"
+  },
+  {
+   "scene": "Table",
+   "object": "BR-bogie-B-charcoal [Table]",
+   "part": "BR-bogie-B-charcoal",
+   "group": "gear",
+   "colour": "charcoal",
+   "body_ref": "n12/gear/e1/prod/stl/body/BR-bogie-B__table__charcoal.stl",
+   "body_ref_sha256": "f9399e54b347cdeca1a13bd50e82197219e89459b6fa395a669c6c131f100b4f"
+  },
+  {
+   "scene": "Table",
+   "object": "BR-leg-lower-alloy [Table]",
+   "part": "BR-leg-lower-alloy",
+   "group": "gear",
+   "colour": "alloy",
+   "body_ref": "n12/gear/e1/prod/stl/body/BR-leg-lower__fixed__alloy.stl",
+   "body_ref_sha256": "7a2652a00a1a64bc5ce327913d4e48e8ba47461ab66c2d9b72750460f4ea6db1"
+  },
+  {
+   "scene": "Table",
+   "object": "BR-leg-upper-white [Table]",
+   "part": "BR-leg-upper-white",
+   "group": "gear",
+   "colour": "white",
+   "body_ref": "n12/gear/e1/prod/stl/body/BR-leg-upper__fixed__white.stl",
+   "body_ref_sha256": "8810ae4bffe55b91537ea26ebd0d10b8cf3c830b79514f19951430d0e192bdeb"
+  },
+  {
+   "scene": "Table",
+   "object": "N-leg-alloy [Table]",
+   "part": "N-leg-alloy",
+   "group": "gear",
+   "colour": "alloy",
+   "body_ref": "n12/gear/e1/prod/stl/body/N-leg__fixed__alloy.stl",
+   "body_ref_sha256": "d8f2fda560183ada0572f996f662a446160b2ebc30a96818ce89d86ec8fdc61f"
+  },
+  {
+   "scene": "Table",
+   "object": "N-leg-white [Table]",
+   "part": "N-leg-white",
+   "group": "gear",
+   "colour": "white",
+   "body_ref": "n12/gear/e1/prod/stl/body/N-leg__fixed__white.stl",
+   "body_ref_sha256": "8039ec73faf76c47a0039a9ae706253fd806f5ebfd4dfdebf571409dce60c429"
+  },
+  {
+   "scene": "Table",
+   "object": "N-wheel-L-alloy [Table]",
+   "part": "N-wheel-L-alloy",
+   "group": "gear",
+   "colour": "alloy",
+   "body_ref": "n12/gear/e1/prod/stl/body/N-wheel-L__fixed__alloy.stl",
+   "body_ref_sha256": "6dff83db6e4b78829827bdfe283f4470f7f58e7f3f5f689edde1ac3451764fac"
+  },
+  {
+   "scene": "Table",
+   "object": "N-wheel-L-charcoal [Table]",
+   "part": "N-wheel-L-charcoal",
+   "group": "gear",
+   "colour": "charcoal",
+   "body_ref": "n12/gear/e1/prod/stl/body/N-wheel-L__fixed__charcoal.stl",
+   "body_ref_sha256": "4409a2d69e40b0650160fe5abab3473a299773296f6e7a74f8892ac7afd222df"
+  },
+  {
+   "scene": "Table",
+   "object": "N-wheel-R-alloy [Table]",
+   "part": "N-wheel-R-alloy",
+   "group": "gear",
+   "colour": "alloy",
+   "body_ref": "n12/gear/e1/prod/stl/body/N-wheel-R__fixed__alloy.stl",
+   "body_ref_sha256": "ec08ea5448405ca5de76f4e9300755e025ada64ef466e7d862b334f3caa1e241"
+  },
+  {
+   "scene": "Table",
+   "object": "N-wheel-R-charcoal [Table]",
+   "part": "N-wheel-R-charcoal",
+   "group": "gear",
+   "colour": "charcoal",
+   "body_ref": "n12/gear/e1/prod/stl/body/N-wheel-R__fixed__charcoal.stl",
+   "body_ref_sha256": "d86ea03c60c10ab073a325860d3c3c1de25a510bf0f3b024da625ba15da862e0"
+  },
+  {
+   "scene": "Table",
+   "object": "WL-bogie-A-alloy [Table]",
+   "part": "WL-bogie-A-alloy",
+   "group": "gear",
+   "colour": "alloy",
+   "body_ref": "n12/gear/e1/prod/stl/body/WL-bogie-A__table__alloy.stl",
+   "body_ref_sha256": "07e00af79ae52a47c5e63b7d4e35228eada9956d98c7891dd327a15bd9c56879"
+  },
+  {
+   "scene": "Table",
+   "object": "WL-bogie-A-charcoal [Table]",
+   "part": "WL-bogie-A-charcoal",
+   "group": "gear",
+   "colour": "charcoal",
+   "body_ref": "n12/gear/e1/prod/stl/body/WL-bogie-A__table__charcoal.stl",
+   "body_ref_sha256": "f63a6bd930e1bec94e9afde834d6be9e6c457caea9030961aae8e736723ec434"
+  },
+  {
+   "scene": "Table",
+   "object": "WL-bogie-B-alloy [Table]",
+   "part": "WL-bogie-B-alloy",
+   "group": "gear",
+   "colour": "alloy",
+   "body_ref": "n12/gear/e1/prod/stl/body/WL-bogie-B__table__alloy.stl",
+   "body_ref_sha256": "af30233695407913651eda932886f3e1e4cc4749550e7abd0d4840374671efa3"
+  },
+  {
+   "scene": "Table",
+   "object": "WL-bogie-B-charcoal [Table]",
+   "part": "WL-bogie-B-charcoal",
+   "group": "gear",
+   "colour": "charcoal",
+   "body_ref": "n12/gear/e1/prod/stl/body/WL-bogie-B__table__charcoal.stl",
+   "body_ref_sha256": "dcbf849fe844d3fd890410324e89366c19e56e8831c70fb10e6426f748eb12b5"
+  },
+  {
+   "scene": "Table",
+   "object": "WL-leg-lower-alloy [Table]",
+   "part": "WL-leg-lower-alloy",
+   "group": "gear",
+   "colour": "alloy",
+   "body_ref": "n12/gear/e1/prod/stl/body/WL-leg-lower__fixed__alloy.stl",
+   "body_ref_sha256": "0f169ab15c071d6dd9c2d935f428ea526b21e49920255a0a6dbec13635c1b107"
+  },
+  {
+   "scene": "Table",
+   "object": "WL-leg-upper-white [Table]",
+   "part": "WL-leg-upper-white",
+   "group": "gear",
+   "colour": "white",
+   "body_ref": "n12/gear/e1/prod/stl/body/WL-leg-upper__fixed__white.stl",
+   "body_ref_sha256": "d107a69be57ceeb1521bfca1c73a728640241de144fd6750502e0b2f8ec3ed58"
+  },
+  {
+   "scene": "Table",
+   "object": "WR-bogie-A-alloy [Table]",
+   "part": "WR-bogie-A-alloy",
+   "group": "gear",
+   "colour": "alloy",
+   "body_ref": "n12/gear/e1/prod/stl/body/WR-bogie-A__table__alloy.stl",
+   "body_ref_sha256": "32ca2083844d29621c875dec9aae6444ac253cdce109d2324c55044babb771de"
+  },
+  {
+   "scene": "Table",
+   "object": "WR-bogie-A-charcoal [Table]",
+   "part": "WR-bogie-A-charcoal",
+   "group": "gear",
+   "colour": "charcoal",
+   "body_ref": "n12/gear/e1/prod/stl/body/WR-bogie-A__table__charcoal.stl",
+   "body_ref_sha256": "058ec6fc19d9a584199867779f2788b0ea94c4da605c65c8d8c175651f986609"
+  },
+  {
+   "scene": "Table",
+   "object": "WR-bogie-B-alloy [Table]",
+   "part": "WR-bogie-B-alloy",
+   "group": "gear",
+   "colour": "alloy",
+   "body_ref": "n12/gear/e1/prod/stl/body/WR-bogie-B__table__alloy.stl",
+   "body_ref_sha256": "bdddb7e8c3861b7cbd54975b2a9b1e1ddf1993b3a1e5294183ebcce1b0e7c9b5"
+  },
+  {
+   "scene": "Table",
+   "object": "WR-bogie-B-charcoal [Table]",
+   "part": "WR-bogie-B-charcoal",
+   "group": "gear",
+   "colour": "charcoal",
+   "body_ref": "n12/gear/e1/prod/stl/body/WR-bogie-B__table__charcoal.stl",
+   "body_ref_sha256": "845ec2176b9c8a37df96c7b93c864919bc9c6effcdb296d0782fef23775282dd"
+  },
+  {
+   "scene": "Table",
+   "object": "WR-leg-lower-alloy [Table]",
+   "part": "WR-leg-lower-alloy",
+   "group": "gear",
+   "colour": "alloy",
+   "body_ref": "n12/gear/e1/prod/stl/body/WR-leg-lower__fixed__alloy.stl",
+   "body_ref_sha256": "e5540a5c2febb239e8336a3875fb934b0caceab5a923107505433b90ef3bfe06"
+  },
+  {
+   "scene": "Table",
+   "object": "WR-leg-upper-white [Table]",
+   "part": "WR-leg-upper-white",
+   "group": "gear",
+   "colour": "white",
+   "body_ref": "n12/gear/e1/prod/stl/body/WR-leg-upper__fixed__white.stl",
+   "body_ref_sha256": "0daa6023f3e704ade183f200bb6ff92ad7a9cb9e724a59c8b9d5e9f48566c187"
+  }
+ ]
+}

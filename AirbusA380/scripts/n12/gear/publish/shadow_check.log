@@ -1,0 +1,1 @@
+SHADOW-NOSHADOW rear camera with render_shadow.py shadows off vs views/rear-ams.png: max pixel diff 0 -> PASS

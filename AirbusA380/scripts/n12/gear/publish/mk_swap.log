@@ -1,0 +1,9 @@
+OK  kit n12/conductor-pack/kit-n12.gcode.3mf sha256 e62fb58e474175e66316fc5b614d0ebef8f07e5f8e86e1579f670082cfab1ee0 (handoff n12/conductor-pack/kit-n12.gcode.3mf)
+OK  7e3f14888c3709f3  n11/air/t1/w4/T3oT1/aft-body-1.stl  aft-white
+OK  cced591095b653cd  n11/air/t1/w4/T3oT1/aft-body-2.stl  aft-charcoal
+OK  e7ffd523d5d91a60  n11/air/t1/w4/T3oT1/aft-body-3.stl  aft-alloy
+OK  9f62ce3b3200f824  n11/air/t1/w4/T3oT1/aft-body-4.stl  aft-red
+OK  6356252106ec6e52  n11/air/t1/w4/B-P2/body/Stabilizer-L-3.stl  Stabilizer-L-3 (graft B: T5+T6; plate object back-transformed by the a1 tail spec, vol -12.616 vs N10)
+OK  f97d1bfd08882f3b  n11/air/t1/w4/B-P2/body/Stabilizer-R-3.stl  Stabilizer-R-3 (graft B: T5+T6; plate object back-transformed by the a1 tail spec, vol -12.616 vs N10)
+OK  aa5aa6e90c798c04  n12/air/s4/s4a/stand-body.stl  stand-s4a
+HANDOFF kit-n12 e62fb58e rows 7 (body-frame refs replacing N10: aft-body-1, aft-body-2, aft-body-3, aft-body-4, Stabilizer-L-3, Stabilizer-R-3; N10 verbatim: none) bad 0 -> PASS

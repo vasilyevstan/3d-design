@@ -1,0 +1,28 @@
+00:00.336  blend            | Read blend: "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/AirbusA380.blend"
+00:00.618  blend            | Read blend: "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/AirbusA380.blend"
+Info: Saved copy as "ghost.blend"
+CONTROL saved ghost
+00:01.238  blend            | Read blend: "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/AirbusA380.blend"
+Info: Saved copy as "orphan.blend"
+CONTROL saved orphan
+00:01.772  blend            | Read blend: "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/AirbusA380.blend"
+Info: Saved copy as "hidden.blend"
+CONTROL saved hidden
+00:02.324  blend            | Read blend: "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/AirbusA380.blend"
+Info: Saved copy as "bogie-moved.blend"
+CONTROL saved bogie-moved
+00:02.906  blend            | Read blend: "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/AirbusA380.blend"
+Info: Saved copy as "helper-floor.blend"
+CONTROL saved helper-floor
+00:03.598  blend            | Read blend: "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/AirbusA380.blend"
+Info: Saved copy as "wrong-scene.blend"
+CONTROL saved wrong-scene
+00:04.301  blend            | Read blend: "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/AirbusA380.blend"
+Info: Saved copy as "sixth-material.blend"
+CONTROL saved sixth-material
+00:05.100  blend            | Read blend: "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/AirbusA380.blend"
+Info: Saved copy as "wrong-sha.blend"
+CONTROL saved wrong-sha
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:31:22)
+
+Blender quit

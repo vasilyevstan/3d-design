@@ -1,0 +1,5 @@
+  assemble rc 0 (1s)
+  extruder fix: 2 single-part objects
+  slice rc 0 (2s)
+Metadata/plate_1.gcode {'time': '1h 22m 10s', 'grams': '21.35', 'filament_used_g': None, 'changes': None, 'tool_changes_counted': 0} c98026832589a0ca
+Metadata/plate_2.gcode {'time': '10m 44s', 'grams': '1.33', 'filament_used_g': None, 'changes': None, 'tool_changes_counted': 0} 2c609cdc95c68bfa

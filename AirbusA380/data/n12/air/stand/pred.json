@@ -1,0 +1,105 @@
+{
+ "src": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod",
+ "hang": {
+  "W": 18.5,
+  "B": 12.0
+ },
+ "files": {
+  "BL-bogie-A__hang__alloy.stl": {
+   "src": "BL-bogie-A__table__alloy.stl",
+   "alpha": 12.0,
+   "pin": 186.355,
+   "zmin": -1.0036673586087712
+  },
+  "BL-bogie-A__hang__charcoal.stl": {
+   "src": "BL-bogie-A__table__charcoal.stl",
+   "alpha": 12.0,
+   "pin": 186.355,
+   "zmin": -2.2035629345873224
+  },
+  "BL-bogie-B__hang__alloy.stl": {
+   "src": "BL-bogie-B__table__alloy.stl",
+   "alpha": 12.0,
+   "pin": 186.355,
+   "zmin": -1.0036673586087712
+  },
+  "BL-bogie-B__hang__charcoal.stl": {
+   "src": "BL-bogie-B__table__charcoal.stl",
+   "alpha": 12.0,
+   "pin": 186.355,
+   "zmin": -2.2035629345873224
+  },
+  "BR-bogie-A__hang__alloy.stl": {
+   "src": "BR-bogie-A__table__alloy.stl",
+   "alpha": 12.0,
+   "pin": 186.355,
+   "zmin": -1.0036673586087712
+  },
+  "BR-bogie-A__hang__charcoal.stl": {
+   "src": "BR-bogie-A__table__charcoal.stl",
+   "alpha": 12.0,
+   "pin": 186.355,
+   "zmin": -2.2035629345873224
+  },
+  "BR-bogie-B__hang__alloy.stl": {
+   "src": "BR-bogie-B__table__alloy.stl",
+   "alpha": 12.0,
+   "pin": 186.355,
+   "zmin": -1.0036673586087712
+  },
+  "BR-bogie-B__hang__charcoal.stl": {
+   "src": "BR-bogie-B__table__charcoal.stl",
+   "alpha": 12.0,
+   "pin": 186.355,
+   "zmin": -2.2035629345873224
+  },
+  "WL-bogie-A__hang__alloy.stl": {
+   "src": "WL-bogie-A__table__alloy.stl",
+   "alpha": 18.5,
+   "pin": 169.975,
+   "zmin": -0.8143888522849463
+  },
+  "WL-bogie-A__hang__charcoal.stl": {
+   "src": "WL-bogie-A__table__charcoal.stl",
+   "alpha": 18.5,
+   "pin": 169.975,
+   "zmin": -2.014130701593451
+  },
+  "WL-bogie-B__hang__alloy.stl": {
+   "src": "WL-bogie-B__table__alloy.stl",
+   "alpha": 18.5,
+   "pin": 169.975,
+   "zmin": -0.8143888522849463
+  },
+  "WL-bogie-B__hang__charcoal.stl": {
+   "src": "WL-bogie-B__table__charcoal.stl",
+   "alpha": 18.5,
+   "pin": 169.975,
+   "zmin": -2.014130701593451
+  },
+  "WR-bogie-A__hang__alloy.stl": {
+   "src": "WR-bogie-A__table__alloy.stl",
+   "alpha": 18.5,
+   "pin": 169.975,
+   "zmin": -0.8143888522849463
+  },
+  "WR-bogie-A__hang__charcoal.stl": {
+   "src": "WR-bogie-A__table__charcoal.stl",
+   "alpha": 18.5,
+   "pin": 169.975,
+   "zmin": -2.014130701593451
+  },
+  "WR-bogie-B__hang__alloy.stl": {
+   "src": "WR-bogie-B__table__alloy.stl",
+   "alpha": 18.5,
+   "pin": 169.975,
+   "zmin": -0.8143888522849463
+  },
+  "WR-bogie-B__hang__charcoal.stl": {
+   "src": "WR-bogie-B__table__charcoal.stl",
+   "alpha": 18.5,
+   "pin": 169.975,
+   "zmin": -2.014130701593451
+  }
+ }
+}

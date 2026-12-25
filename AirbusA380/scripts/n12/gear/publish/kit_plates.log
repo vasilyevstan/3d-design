@@ -1,0 +1,17 @@
+KIT /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/conductor-pack/kit-n12.gcode.3mf sha256 e62fb58e474175e66316fc5b614d0ebef8f07e5f8e86e1579f670082cfab1ee0: 9 plate G-codes, plater names {1: 'P1F', 2: 'P1A', 3: 'P2', 4: 'P3', 5: 'G1W', 6: 'G1A', 7: 'STAND', 8: 'C1', 9: 'P0'}
+PLATE P1F   kit plate 1 (P1F) sha 669ed9a8046c907f md5 324f958b8bc6 (entry 324f958b8bc6) | src n10/air/a2/b15/f139c/fore.gcode.3mf plate 1 sha 669ed9a8046c907f md5 324f958b8bc6 (entry 324f958b8bc6) | packrec 669ed9a8046c | 107022452 bytes -> MATCH
+PLATE P1A   kit plate 2 (P1A) sha 39acff1c96c272f1 md5 81f4a9a39aa4 (entry 81f4a9a39aa4) | src n11/air/t1/w4/T3oT1-P1A/aft.gcode.3mf plate 1 sha 39acff1c96c272f1 md5 81f4a9a39aa4 (entry 81f4a9a39aa4) | packrec 39acff1c96c2 | 24038606 bytes -> MATCH
+PLATE P2    kit plate 3 (P2) sha bf56fa763c4aba6f md5 2030a50de1f4 (entry 2030a50de1f4) | src n11/air/t1/w4/B-P2/P2.gcode.3mf plate 1 sha bf56fa763c4aba6f md5 2030a50de1f4 (entry 2030a50de1f4) | packrec bf56fa763c4a | 65466291 bytes -> MATCH
+PLATE P3    kit plate 4 (P3) sha 6f5341ca1eeae355 md5 3294ad4aa80f (entry 3294ad4aa80f) | src n12/air/p3/c/P3.gcode.3mf plate 1 sha 6f5341ca1eeae355 md5 3294ad4aa80f (entry 3294ad4aa80f) | packrec 6f5341ca1eea | 30259945 bytes -> MATCH
+PLATE G1W   kit plate 5 (G1W) sha a6b8766a40fb575d md5 775a6b4a049a (entry 775a6b4a049a) | src n12/gear/e1/prod/sliced.3mf plate 1 sha a6b8766a40fb575d md5 775a6b4a049a (entry 775a6b4a049a) | packrec a6b8766a40fb | 1928018 bytes -> MATCH
+PLATE G1A   kit plate 6 (G1A) sha a422e370f58d3721 md5 a23aee41991e (entry a23aee41991e) | src n12/gear/e1/prod/sliced.3mf plate 2 sha a422e370f58d3721 md5 a23aee41991e (entry a23aee41991e) | packrec a422e370f58d | 4522594 bytes -> MATCH
+PLATE STAND kit plate 7 (STAND) sha c98026832589a0ca md5 8e43c675c622 (entry 8e43c675c622) | src n12/air/s4/s4a/sliced.3mf plate 1 sha c98026832589a0ca md5 8e43c675c622 (entry 8e43c675c622) | packrec c98026832589 | 5634353 bytes -> MATCH
+PLATE C1    kit plate 8 (C1) sha 34a4aae2afad5bdd md5 5d3f834d35bd (entry 5d3f834d35bd) | src n12/gear/e1/prod/sliced.3mf plate 3 sha 34a4aae2afad5bdd md5 5d3f834d35bd (entry 5d3f834d35bd) | packrec 34a4aae2afad | 2282249 bytes -> MATCH
+PLATE P0    kit plate 9 (P0) sha bdb49cff4f23ec90 md5 85e98ed86c34 (entry 85e98ed86c34) | src n12/gear/p0/p0n12/sliced.3mf plate 1 sha bdb49cff4f23ec90 md5 85e98ed86c34 (entry 85e98ed86c34) | packrec bdb49cff4f23 | 2253711 bytes -> MATCH
+BYTE-ID P1F  kit-b18 plate 1 (P1F) sha 669ed9a8046c907f md5 324f958b8bc6 vs kit 669ed9a8046c907f -> MATCH
+BYTE-ID P1A  kit-b18 plate 2 (P1A) sha 39acff1c96c272f1 md5 81f4a9a39aa4 vs kit 39acff1c96c272f1 -> MATCH
+BYTE-ID P2   kit-b18 plate 3 (P2) sha bf56fa763c4aba6f md5 2030a50de1f4 vs kit bf56fa763c4aba6f -> MATCH
+CONTROL KIT-PLATES N11 P3 (kit-b18 plate 4 sha f92c1c5f0f84) vs kit P3 6f5341ca1eea -> FAIL (as required) NEGATIVE CONTROL OK
+CONTROL KIT-PLATES N11 C1 (kit-b18 plate 8 sha 44a9b87e6397) vs kit C1 34a4aae2afad -> FAIL (as required) NEGATIVE CONTROL OK
+CONTROL KIT-PLATES flip: kit P3 byte 15129972 xor 0x01 (in memory) sha 9583aad052ea vs source 6f5341ca1eea -> FAIL (as required) NEGATIVE CONTROL OK
+KIT-PLATES kit e62fb58e: 9/9 plates == source (sha256 + md5 + md5 entry + plater name + packrec), BYTE-ID P1F/P1A/P2 == kit-b18 3/3; controls 3/3 NEGATIVE CONTROL OK -> PASS

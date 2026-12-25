@@ -1,0 +1,26 @@
+00:00.257  blend            | Read blend: "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/AirbusA380.blend"
+PNP-CAMCHECK TO2_A6EOC: Blender camera vs the fit projection, max 0.002 px over 6 landmarks -> PASS
+00:01.877  render           | Saved: '/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/views/n12/_src/pnp-TO2_A6EOC-n12-ams.png'
+RENDER pnp-TO2_A6EOC-n12-ams /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/views/n12/_src/pnp-TO2_A6EOC-n12-ams.png
+PNP-CAMCHECK TO4_DAIMA: Blender camera vs the fit projection, max 0.001 px over 7 landmarks -> PASS
+00:02.341  render           | Saved: '/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/views/n12/_src/pnp-TO4_DAIMA-n12-ams.png'
+RENDER pnp-TO4_DAIMA-n12-ams /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/views/n12/_src/pnp-TO4_DAIMA-n12-ams.png
+00:03.194  render           | Saved: '/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/views/n12/_src/pnp-TO2_A6EOC-n12rl-ams.png'
+RENDER pnp-TO2_A6EOC-n12rl-ams /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/views/n12/_src/pnp-TO2_A6EOC-n12rl-ams.png
+00:03.586  render           | Saved: '/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/views/n12/_src/pnp-TO4_DAIMA-n12rl-ams.png'
+RENDER pnp-TO4_DAIMA-n12rl-ams /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/views/n12/_src/pnp-TO4_DAIMA-n12rl-ams.png
+PNP-LINES TO2_A6EOC n12 WR 2d +5.43 world +7.84 body +17.70 WL 2d +5.43 world +7.85 body +17.71 BR 2d -0.65 world +2.11 body +11.97 BL 2d -0.64 world +2.14 body +12.00
+PNP-LINES TO2_A6EOC n12rl WR 2d -9.58 world -6.28 body +3.58 WL 2d -9.64 world -6.26 body +3.60 BR 2d -9.44 world -6.13 body +3.73 BL 2d -9.57 world -6.22 body +3.64
+PNP-LINES TO4_DAIMA n12 WR 2d +7.77 world +7.84 body +17.70 WL 2d +7.92 world +7.85 body +17.71 BR 2d +0.99 world +2.11 body +11.97 BL 2d +1.02 world +2.14 body +12.00
+PNP-LINES TO4_DAIMA n12rl WR 2d -9.20 world -6.28 body +3.58 WL 2d -9.42 world -6.26 body +3.60 BR 2d -9.06 world -6.13 body +3.73 BL 2d -9.27 world -6.22 body +3.64
+00:04.191  render           | Saved: '/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/views/n12/_src/runway-side-n12-ams.png'
+RENDER runway-side-n12-ams /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/views/n12/_src/runway-side-n12-ams.png
+00:04.352  render           | Saved: '/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/views/n12/_src/runway-tail-n12-ams.png'
+RENDER runway-tail-n12-ams /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/views/n12/_src/runway-tail-n12-ams.png
+PNP-RUNWAY n12: runway z 47.166, tail low z 50.168 at world x 69.53 -> delta +3.002 mm
+00:04.511  render           | Saved: '/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/views/n12/_src/owner-cam-n12-ams.png'
+RENDER owner-cam-n12-ams /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/views/n12/_src/owner-cam-n12-ams.png
+PNP n12 renders 7 -> /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/views/n12/_src/pnp-render-n12.json
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:31:22)
+
+Blender quit

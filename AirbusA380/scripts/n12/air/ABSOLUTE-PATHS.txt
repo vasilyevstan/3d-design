@@ -1,0 +1,14 @@
+conductor/copy-n12.sh
+conductor/mk_assembly_n12.py
+conductor/mk_slotmap_n12.py
+conductor/stage-air-n12.sh
+kit/a3_kit.py
+kit/byte_id.py
+kit/mkspec.py
+stand/g2_belly_dep2.py
+stand/g2_build_b10.py
+stand/g2_common.py
+stand/g2_gates_b10_world.py
+stand/slice_b10_inf100.py
+stand/slice_b10.py
+stand/sprint_scan.py

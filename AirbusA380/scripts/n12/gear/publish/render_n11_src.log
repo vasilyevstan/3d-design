@@ -1,0 +1,57 @@
+00:00.297  blend            | Read blend: "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/gear/step0/AirbusA380-N11.blend"
+00:01.152  render           | Saved: '/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/views/n12/_src/n11/side-ams.png'
+RENDER side ams /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/views/n12/_src/n11/side-ams.png
+00:01.382  render           | Saved: '/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/views/n12/_src/n11/side-grey.png'
+RENDER side grey /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/views/n12/_src/n11/side-grey.png
+00:01.705  render           | Saved: '/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/views/n12/_src/n11/plan-ams.png'
+RENDER plan ams /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/views/n12/_src/n11/plan-ams.png
+00:01.987  render           | Saved: '/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/views/n12/_src/n11/plan-grey.png'
+RENDER plan grey /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/views/n12/_src/n11/plan-grey.png
+00:02.166  render           | Saved: '/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/views/n12/_src/n11/rear-ams.png'
+RENDER rear ams /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/views/n12/_src/n11/rear-ams.png
+00:02.338  render           | Saved: '/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/views/n12/_src/n11/rear-grey.png'
+RENDER rear grey /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/views/n12/_src/n11/rear-grey.png
+00:02.511  render           | Saved: '/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/views/n12/_src/n11/tail-ams.png'
+RENDER tail ams /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/views/n12/_src/n11/tail-ams.png
+00:02.684  render           | Saved: '/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/views/n12/_src/n11/tail-grey.png'
+RENDER tail grey /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/views/n12/_src/n11/tail-grey.png
+00:02.845  render           | Saved: '/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/views/n12/_src/n11/tail-stbd-ams.png'
+RENDER tail-stbd ams /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/views/n12/_src/n11/tail-stbd-ams.png
+00:03.008  render           | Saved: '/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/views/n12/_src/n11/tail-stbd-grey.png'
+RENDER tail-stbd grey /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/views/n12/_src/n11/tail-stbd-grey.png
+00:03.162  render           | Saved: '/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/views/n12/_src/n11/gear-nose-ams.png'
+RENDER gear-nose ams /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/views/n12/_src/n11/gear-nose-ams.png
+00:03.309  render           | Saved: '/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/views/n12/_src/n11/gear-nose-grey.png'
+RENDER gear-nose grey /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/views/n12/_src/n11/gear-nose-grey.png
+00:03.481  render           | Saved: '/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/views/n12/_src/n11/gear-body-ams.png'
+RENDER gear-body ams /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/views/n12/_src/n11/gear-body-ams.png
+00:03.656  render           | Saved: '/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/views/n12/_src/n11/gear-body-grey.png'
+RENDER gear-body grey /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/views/n12/_src/n11/gear-body-grey.png
+00:03.832  render           | Saved: '/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/views/n12/_src/n11/gear-wing-ams.png'
+RENDER gear-wing ams /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/views/n12/_src/n11/gear-wing-ams.png
+00:04.022  render           | Saved: '/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/views/n12/_src/n11/gear-wing-grey.png'
+RENDER gear-wing grey /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/views/n12/_src/n11/gear-wing-grey.png
+00:04.222  render           | Saved: '/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/views/n12/_src/n11/stand-ams.png'
+RENDER stand ams /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/views/n12/_src/n11/stand-ams.png
+00:04.389  render           | Saved: '/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/views/n12/_src/n11/stand-grey.png'
+RENDER stand grey /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/views/n12/_src/n11/stand-grey.png
+00:04.549  render           | Saved: '/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/views/n12/_src/n11/liftoff-ams.png'
+RENDER liftoff ams /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/views/n12/_src/n11/liftoff-ams.png
+00:04.713  render           | Saved: '/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/views/n12/_src/n11/liftoff-grey.png'
+RENDER liftoff grey /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/views/n12/_src/n11/liftoff-grey.png
+00:04.866  render           | Saved: '/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/views/n12/_src/n11/stand-side-ams.png'
+RENDER stand-side ams /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/views/n12/_src/n11/stand-side-ams.png
+00:05.020  render           | Saved: '/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/views/n12/_src/n11/stand-side-grey.png'
+RENDER stand-side grey /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/views/n12/_src/n11/stand-side-grey.png
+00:05.168  render           | Saved: '/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/views/n12/_src/n11/table-side-ams.png'
+RENDER table-side ams /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/views/n12/_src/n11/table-side-ams.png
+00:05.321  render           | Saved: '/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/views/n12/_src/n11/table-side-grey.png'
+RENDER table-side grey /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/views/n12/_src/n11/table-side-grey.png
+00:05.490  render           | Saved: '/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/views/n12/_src/n11/n12/_src/gearside-ams.png'
+RENDER gearside ams /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/views/n12/_src/n11/n12/_src/gearside-ams.png
+00:05.654  render           | Saved: '/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/views/n12/_src/n11/n12/_src/gear626-ams.png'
+RENDER gear626 ams /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/publish/gear/views/n12/_src/n11/n12/_src/gear626-ams.png
+RENDERED 26
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:31:22)
+
+Blender quit

@@ -1,0 +1,15 @@
+PASS kit-n12 e62fb58e (2026-12-25 19:10): 115/115 kit objects of AirbusA380.blend source = their kit row (the kit-n12-e62fb58e print STL registered into the body frame, kit-rows.json; body-frame reference = the kit-n12 handoff row (7 rows), the N12 e1 gear reference or the N11 kit-b18 row); 115/115 match their kit-n12-e62fb58e print part (58 parts, sha = kit-n12-e62fb58e/SHA256SUMS) up to a proper rigid transform; negative controls 11/11 FAIL as required
+checked: kit n12/conductor-pack/kit-n12.gcode.3mf sha256 e62fb58e474175e66316fc5b614d0ebef8f07e5f8e86e1579f670082cfab1ee0 (ok); handoff n12/gear/printset/kit-n12-e62fb58e/handoff-kit-n12.txt sha256 f0b6b1b2f6c3cdc3eb1d0a73554cbdd14611956222d8431d86fcfb910049bf54; kit rows n12/gear/kitrows/kit-n12 (PASS); source ok 115/115, print sha ok 115/115, geometry ok 115/115, unique source STLs 74, cameras 5 (not kit parts) source = N11 objects-manifest ok; tolerances: |dA|/A, |dV|/V and inertia |dlambda|/lambda_max <= 1e-05; after a proper (det +1) rigid fit every vertex within 0.001 mm of the other mesh's vertices or surface, both ways; sorted edges <= 0.001 mm when facet counts are equal
+CONTROL flipped source sha (aft-white [Stand]): FAIL as required (NEGATIVE CONTROL OK)
+CONTROL source rule: N10 display nacelle n10/air/a3/blend/airframe/GP7270-InL-1.stl (no intake plug) as the GP7270-InL-1 [Stand] source: FAIL as required (NEGATIVE CONTROL OK)
+CONTROL geometry: N10 display nacelle n10/air/a3/blend/airframe/GP7270-InL-1.stl vs kit-n12-e62fb58e GP7270-InL-1 print: FAIL as required (NEGATIVE CONTROL OK)
+CONTROL non-kit stabiliser (withdrawn t1/vis Stabilizer-L-3, T5/T6) as source: FAIL as required (NEGATIVE CONTROL OK)
+CONTROL mirrored partner: Stabilizer-L-3 kit row vs kit-n12-e62fb58e Stabilizer-R-3: FAIL as required (NEGATIVE CONTROL OK)
+CONTROL one shared vertex (6 corners) moved 0.05 mm along its normal (Stabilizer-L-3 print): FAIL as required (NEGATIVE CONTROL OK)
+CONTROL superseded kit-b16 T3o aft-body-1 (278 oriented facets differ from the kit-n12 aft-white row) vs kit-n12-e62fb58e Fuselage-aft-1: FAIL as required (NEGATIVE CONTROL OK)
+CONTROL superseded stabiliser: N10 n10/air/a3/blend/airframe/Stabilizer-L-3.stl (the kit-b16 verbatim row) vs kit-n12-e62fb58e Stabilizer-L-3 print: FAIL as required (NEGATIVE CONTROL OK)
+CONTROL gear rule: d9 (N11) n11/gear/d9/prod/stl/body/WR-bogie-A__hang__alloy.stl as the WR-bogie-A-alloy [Stand] reference: FAIL as required (NEGATIVE CONTROL OK)
+CONTROL geometry: kit-b18 n11/air/a3/stl-b18/WR-bogie-A-3.stl (N11 print, no r8 pads) vs the N12 WR-bogie-A-alloy [Stand] kit row: FAIL as required (NEGATIVE CONTROL OK)
+CONTROL stand rule: N11 s3c handoff row n11/air/b10/s3c/stand-body.stl as the stand-s4a reference: FAIL as required (NEGATIVE CONTROL OK)
+CONTROL PREMISE superseded run10 n11/air/t1/run10/aft-body-1.stl (sha 2f8df648ba42): oriented facet set = the kit-n12 aft-white row n11/air/t1/w4/T3oT1/aft-body-1.stl (sha 7e3f14888c37), 543798 facets: identical geometry, not a defect -> not used as a control
+KIT-MATCH PASS kit-n12 e62fb58e (115/115 objects, 58 print parts, controls 11/11, 296 s)

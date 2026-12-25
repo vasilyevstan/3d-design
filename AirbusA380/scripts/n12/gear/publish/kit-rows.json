@@ -1,0 +1,6751 @@
+{
+ "what": "every kit object of the display blend = its kit print STL registered into the body frame (kit_rows.py)",
+ "kit": "n12/conductor-pack/kit-n12.gcode.3mf",
+ "kit_sha256": "e62fb58e474175e66316fc5b614d0ebef8f07e5f8e86e1579f670082cfab1ee0",
+ "kit_stl_dir": "n12/gear/printset/kit-n12-e62fb58e",
+ "handoff": "n12/gear/printset/kit-n12-e62fb58e/handoff-kit-n12.txt",
+ "kitrows_dir": "n12/gear/kitrows/kit-n12",
+ "tolerances": {
+  "rigid_copy_max_residual_mm": 0.0001,
+  "registration_median_mm": 0.0001,
+  "registration_min_within_1e3": 0.75
+ },
+ "verdict": "PASS",
+ "rows": [
+  {
+   "body_ref": "n10/air/a2/b15/f139c/fore-body-1.stl",
+   "body_ref_sha256": "35c27db8c96114c0f723238af20097f79610ef29e6f92888ccfcafd9420e100b",
+   "parts": [
+    "fore-white"
+   ],
+   "objects": [
+    "fore-white [Stand]",
+    "fore-white [Table]"
+   ],
+   "scenes": [
+    "Stand",
+    "Table"
+   ],
+   "print_file": "Fuselage-fore-1.stl",
+   "print": "n12/gear/printset/kit-n12-e62fb58e/Fuselage-fore-1.stl",
+   "print_sha256": "65db29d96aa06e5b6fa75b4325ca8f903ddd5e81e9c96d4a6df852e951df4116",
+   "handoff_label": null,
+   "registered": "n12/gear/kitrows/kit-n12/fore-body-1.stl",
+   "registered_sha256": "b8ec525e31fe6d91cf81b42311769932eb999d2399fb7324f40fd9a60cd36e70",
+   "R_body_to_print": [
+    [
+     0.7071067817591485,
+     -0.7071067806139459,
+     5.980988549274021e-10
+    ],
+    [
+     0.7071067806139458,
+     0.7071067817591489,
+     -5.695584708292337e-10
+    ],
+    [
+     -2.0181112044079935e-11,
+     8.256584721477722e-10,
+     0.9999999999999999
+    ]
+   ],
+   "t_body_to_print": [
+    29.600604879880002,
+    29.600622229088536,
+    -8.275207521319976
+   ],
+   "rigid_copy": {
+    "det": 1.0,
+    "max_residual_mm": 1.5200179311300092e-05,
+    "ok": true
+   },
+   "registration": {
+    "p50_mm": 3.344860572982017e-06,
+    "frac_within_1e3": 1.0,
+    "ok": true
+   },
+   "deviation": {
+    "facets": [
+     2033190,
+     2001520
+    ],
+    "vol": [
+     303502.7342,
+     303502.7341
+    ],
+    "area": [
+     39168.5969,
+     39168.5979
+    ],
+    "dvol_rel": 5.066479577908553e-10,
+    "darea_rel": 2.5501625457672983e-08,
+    "dlam_rel": 4.424372763518887e-08,
+    "rot_deg": 45.0,
+    "rot_det": 1.0,
+    "verts": [
+     1009056,
+     1001278
+    ],
+    "dmax_body_to_print": 1.663166890072918e-05,
+    "dmax_print_to_body": 1.663166890072918e-05,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 3.344860572982017e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 3.346433018043996e-06,
+    "frac_print_on_body": 1.0,
+    "class": "SAME"
+   },
+   "seconds": 74.7,
+   "ok": true
+  },
+  {
+   "body_ref": "n10/air/a2/b15/f139c/fore-body-2.stl",
+   "body_ref_sha256": "72644b5fa8b9a9b94e208d2517243b312aebbc39b50d2cd11acff34185a9a54f",
+   "parts": [
+    "fore-charcoal"
+   ],
+   "objects": [
+    "fore-charcoal [Stand]",
+    "fore-charcoal [Table]"
+   ],
+   "scenes": [
+    "Stand",
+    "Table"
+   ],
+   "print_file": "Fuselage-fore-2.stl",
+   "print": "n12/gear/printset/kit-n12-e62fb58e/Fuselage-fore-2.stl",
+   "print_sha256": "c89b021f1b378c5fc3a4f81fa0c44908e5018a96785b4b78962031a3519beace",
+   "handoff_label": null,
+   "registered": "n12/gear/kitrows/kit-n12/fore-body-2.stl",
+   "registered_sha256": "b0f7dbd57da3628ee0f07db2575c3c1f0e110d8143b8ef0cfc849236d6eca307",
+   "R_body_to_print": [
+    [
+     0.7071067812361873,
+     -0.7071067811369084,
+     5.3102481797714876e-11
+    ],
+    [
+     0.707106781136908,
+     0.7071067812361875,
+     -2.453146272894888e-10
+    ],
+    [
+     1.3591451228367468e-10,
+     2.1101276368590272e-10,
+     1.0000000000000002
+    ]
+   ],
+   "t_body_to_print": [
+    29.600604500712365,
+    29.60062164894444,
+    -8.275207534483581
+   ],
+   "rigid_copy": {
+    "det": 1.0,
+    "max_residual_mm": 1.4764289143798427e-05,
+    "ok": true
+   },
+   "registration": {
+    "p50_mm": 5.209919765867822e-06,
+    "frac_within_1e3": 1.0,
+    "ok": true
+   },
+   "deviation": {
+    "facets": [
+     92466,
+     92466
+    ],
+    "vol": [
+     1129.8322,
+     1129.8321
+    ],
+    "area": [
+     4360.9831,
+     4360.9829
+    ],
+    "dvol_rel": 4.9927068036782845e-08,
+    "darea_rel": 5.5439072654364154e-08,
+    "dlam_rel": 5.8019328263913374e-08,
+    "rot_deg": 45.0,
+    "rot_det": 1.0,
+    "verts": [
+     46737,
+     46737
+    ],
+    "dmax_body_to_print": 1.5849687267910652e-05,
+    "dmax_print_to_body": 1.5849687267910652e-05,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 5.209919765867822e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 5.209919765867822e-06,
+    "frac_print_on_body": 1.0,
+    "class": "SAME"
+   },
+   "seconds": 15.6,
+   "ok": true
+  },
+  {
+   "body_ref": "n10/air/a2/b15/f139c/fore-body-3.stl",
+   "body_ref_sha256": "95da5dda78807b306aa93377de16c8b6b1f3eb34f30f3d6afcbd3103ce5c413f",
+   "parts": [
+    "fore-alloy"
+   ],
+   "objects": [
+    "fore-alloy [Stand]",
+    "fore-alloy [Table]"
+   ],
+   "scenes": [
+    "Stand",
+    "Table"
+   ],
+   "print_file": "Fuselage-fore-3.stl",
+   "print": "n12/gear/printset/kit-n12-e62fb58e/Fuselage-fore-3.stl",
+   "print_sha256": "5dae0d82c063d1b9c0945a70c7994fe6a511ebc19ff6bdf3216747a21babc7f9",
+   "handoff_label": null,
+   "registered": "n12/gear/kitrows/kit-n12/fore-body-3.stl",
+   "registered_sha256": "cbad65cb2903fb8cec01a6a01568be746c04fbf90d2d9f1bc0c73285f889ea6a",
+   "R_body_to_print": [
+    [
+     0.7071067811375981,
+     -0.7071067812354971,
+     -1.4085744882632693e-10
+    ],
+    [
+     0.7071067812354969,
+     0.7071067811375981,
+     -7.601075747999941e-11
+    ],
+    [
+     1.5334897934815572e-10,
+     -4.5853524566864335e-11,
+     1.0
+    ]
+   ],
+   "t_body_to_print": [
+    29.600605066420215,
+    29.600622165234896,
+    -8.27520753972954
+   ],
+   "rigid_copy": {
+    "det": 1.0,
+    "max_residual_mm": 7.691687626537e-06,
+    "ok": true
+   },
+   "registration": {
+    "p50_mm": 4.09588785153727e-06,
+    "frac_within_1e3": 1.0,
+    "ok": true
+   },
+   "deviation": {
+    "facets": [
+     70250,
+     70250
+    ],
+    "vol": [
+     4107.0907,
+     4107.0901
+    ],
+    "area": [
+     4129.5572,
+     4129.557
+    ],
+    "dvol_rel": 1.490434856231808e-07,
+    "darea_rel": 6.78207175860467e-08,
+    "dlam_rel": 4.3208362841357365e-08,
+    "rot_deg": 45.0,
+    "rot_det": 1.0,
+    "verts": [
+     35121,
+     35121
+    ],
+    "dmax_body_to_print": 1.2287444632019508e-05,
+    "dmax_print_to_body": 1.2287444632019508e-05,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 4.09588785153727e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 4.09588785153727e-06,
+    "frac_print_on_body": 1.0,
+    "class": "SAME"
+   },
+   "seconds": 15.0,
+   "ok": true
+  },
+  {
+   "body_ref": "n10/air/a3/blend/airframe/Aft-spar-3.stl",
+   "body_ref_sha256": "941aea92b11ad9a7d81e542f704086f5b8438737e1e9bb63d82258472e3979ec",
+   "parts": [
+    "Aft-spar-3"
+   ],
+   "objects": [
+    "Aft-spar-3 [Stand]",
+    "Aft-spar-3 [Table]"
+   ],
+   "scenes": [
+    "Stand",
+    "Table"
+   ],
+   "print_file": "Aft-spar-3.stl",
+   "print": "n12/gear/printset/kit-n12-e62fb58e/Aft-spar-3.stl",
+   "print_sha256": "cd4dcc8d8e711e60c35ada45479ced6e471e2186309e8951fa063851f9d1123f",
+   "handoff_label": null,
+   "registered": "n12/gear/kitrows/kit-n12/Aft-spar-3.stl",
+   "registered_sha256": "d3cf33b0f98866f0d73f42e73cf38fbdf619920ed705b58ad9a2327b802e13f8",
+   "R_body_to_print": [
+    [
+     0.0,
+     -1.0,
+     -4.0707908232775505e-19
+    ],
+    [
+     0.9999999999999993,
+     0.0,
+     -3.639285011626819e-08
+    ],
+    [
+     3.63928501813382e-08,
+     0.0,
+     0.9999999999999991
+    ]
+   ],
+   "t_body_to_print": [
+    180.7829818725586,
+    44.411026691805006,
+    -17.637029989407555
+   ],
+   "rigid_copy": {
+    "det": 1.0,
+    "max_residual_mm": 8.718507682620198e-07,
+    "ok": true
+   },
+   "registration": {
+    "p50_mm": 7.906365885312546e-07,
+    "frac_within_1e3": 1.0,
+    "ok": true
+   },
+   "deviation": {
+    "facets": [
+     16,
+     16
+    ],
+    "vol": [
+     967.9637,
+     967.9643
+    ],
+    "area": [
+     1088.5739,
+     1088.5742
+    ],
+    "dvol_rel": 6.869168513216979e-07,
+    "darea_rel": 1.9928208756138598e-07,
+    "dlam_rel": 2.842690511168845e-08,
+    "rot_deg": 90.0,
+    "rot_det": 1.0,
+    "verts": [
+     10,
+     10
+    ],
+    "dmax_body_to_print": 1.1318685952309772e-06,
+    "dmax_print_to_body": 1.1318685952309772e-06,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 7.906365885312546e-07,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 7.906365885312546e-07,
+    "frac_print_on_body": 1.0,
+    "class": "SAME"
+   },
+   "seconds": 0.0,
+   "ok": true
+  },
+  {
+   "body_ref": "n10/air/a3/blend/airframe/Forward-spar-3.stl",
+   "body_ref_sha256": "5862eb0886f63a2823cd25e140ce7415d3133619f8707302607fe5acaa3741be",
+   "parts": [
+    "Forward-spar-3"
+   ],
+   "objects": [
+    "Forward-spar-3 [Stand]",
+    "Forward-spar-3 [Table]"
+   ],
+   "scenes": [
+    "Stand",
+    "Table"
+   ],
+   "print_file": "Forward-spar-3.stl",
+   "print": "n12/gear/printset/kit-n12-e62fb58e/Forward-spar-3.stl",
+   "print_sha256": "0ccb249798e659e20161d08480b4b06368484a9e24550105e3e624dcdf5f93ba",
+   "handoff_label": null,
+   "registered": "n12/gear/kitrows/kit-n12/Forward-spar-3.stl",
+   "registered_sha256": "30c2345c10c5a9b5dfa9bc4892aaf5c1faa4d7132842df9aaced4993624b5267",
+   "R_body_to_print": [
+    [
+     0.0,
+     -1.0,
+     -1.0948026157347898e-19
+    ],
+    [
+     0.9999999999999927,
+     0.0,
+     -1.2515651487796873e-07
+    ],
+    [
+     1.2515651487843976e-07,
+     0.0,
+     0.9999999999999925
+    ]
+   ],
+   "t_body_to_print": [
+    114.57625675201416,
+    63.22988976410441,
+    -17.455215605476173
+   ],
+   "rigid_copy": {
+    "det": 1.0,
+    "max_residual_mm": 1.552672424844497e-07,
+    "ok": true
+   },
+   "registration": {
+    "p50_mm": 1.8704762766500985e-06,
+    "frac_within_1e3": 1.0,
+    "ok": true
+   },
+   "deviation": {
+    "facets": [
+     16,
+     16
+    ],
+    "vol": [
+     1307.7938,
+     1307.7937
+    ],
+    "area": [
+     1279.8846,
+     1279.8844
+    ],
+    "dvol_rel": 1.059504842151903e-07,
+    "darea_rel": 1.1351063621002312e-07,
+    "dlam_rel": 6.368585567208592e-08,
+    "rot_deg": 90.0,
+    "rot_det": 1.0,
+    "verts": [
+     10,
+     10
+    ],
+    "dmax_body_to_print": 6.017952050185578e-06,
+    "dmax_print_to_body": 6.017952050185578e-06,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 1.8704762766500985e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 1.8704762766500985e-06,
+    "frac_print_on_body": 1.0,
+    "class": "SAME"
+   },
+   "seconds": 0.0,
+   "ok": true
+  },
+  {
+   "body_ref": "n10/air/a3/blend/airframe/GP7270-InL-1.stl",
+   "body_ref_sha256": "f1830af988fc97ce99501275058cae75736acbf77248d1c4ccf03d8a289cb90d",
+   "parts": [
+    "GP7270-InL-1"
+   ],
+   "objects": [
+    "GP7270-InL-1 [Stand]",
+    "GP7270-InL-1 [Table]"
+   ],
+   "scenes": [
+    "Stand",
+    "Table"
+   ],
+   "print_file": "GP7270-InL-1.stl",
+   "print": "n12/gear/printset/kit-n12-e62fb58e/GP7270-InL-1.stl",
+   "print_sha256": "48eea838f424f38eef880774727c06ed08409ee04a2b43a00651d08189e695c8",
+   "handoff_label": null,
+   "registered": "n12/gear/kitrows/kit-n12/GP7270-InL-1.stl",
+   "registered_sha256": "f5910f2831f116ad02b72a9c4ddc517cd656f436bd1f9e90b22eb8c4df0c4ef0",
+   "R_body_to_print": [
+    [
+     5.161015570821453e-09,
+     3.832697161250822e-09,
+     -1.0
+    ],
+    [
+     1.8811305306601992e-08,
+     0.9999999999999997,
+     3.832697175343524e-09
+    ],
+    [
+     1.0000000000000002,
+     -1.881130493389116e-08,
+     5.161016066044437e-09
+    ]
+   ],
+   "t_body_to_print": [
+    85.21344182428878,
+    202.00000122441287,
+    -111.09545461718409
+   ],
+   "rigid_copy": {
+    "det": 1.0,
+    "max_residual_mm": 9.535470126847775e-06,
+    "ok": true
+   },
+   "registration": {
+    "p50_mm": 5.835846666286711e-06,
+    "frac_within_1e3": 1.0,
+    "ok": true
+   },
+   "deviation": {
+    "facets": [
+     6086,
+     7654
+    ],
+    "vol": [
+     3236.6105,
+     3461.7929
+    ],
+    "area": [
+     3094.3851,
+     3735.3322
+    ],
+    "dvol_rel": 0.06957351906378383,
+    "darea_rel": 0.20713232245848806,
+    "dlam_rel": 0.14118615678719862,
+    "rot_deg": 90.0,
+    "rot_det": 1.0,
+    "verts": [
+     2912,
+     3824
+    ],
+    "dmax_body_to_print": 1.533411926645757e-05,
+    "dmax_print_to_body": 4.575761294075197,
+    "vert_off_surface": [
+     0,
+     885
+    ],
+    "off_print_bbox_body_frame": [
+     [
+      118.17,
+      -78.88,
+      9.88
+     ],
+     [
+      127.46,
+      -69.12,
+      19.64
+     ]
+    ],
+    "p50_body_to_print": 5.835846666286711e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 6.899677440560431e-06,
+    "frac_print_on_body": 0.7685669456066946,
+    "class": "DIFFERS"
+   },
+   "seconds": 0.2,
+   "ok": true
+  },
+  {
+   "body_ref": "n10/air/a3/blend/airframe/GP7270-InL-2.stl",
+   "body_ref_sha256": "aee385d5cc9c68fda703d51862ca5c7f4ac7f90a7bfac9b89f5bdd2e29007da5",
+   "parts": [
+    "GP7270-InL-2"
+   ],
+   "objects": [
+    "GP7270-InL-2 [Stand]",
+    "GP7270-InL-2 [Table]"
+   ],
+   "scenes": [
+    "Stand",
+    "Table"
+   ],
+   "print_file": "GP7270-InL-2.stl",
+   "print": "n12/gear/printset/kit-n12-e62fb58e/GP7270-InL-2.stl",
+   "print_sha256": "25c58dcaa7ef4db43c305304c848887fd94f9c76fcb38a00a5954fc5b6dd6bca",
+   "handoff_label": null,
+   "registered": "n12/gear/kitrows/kit-n12/GP7270-InL-2.stl",
+   "registered_sha256": "d1c661c4ea96a9bd71ef54bd88b1f4cd6c4a3d70346931a46c960e006bee0127",
+   "R_body_to_print": [
+    [
+     3.8239815761332305e-08,
+     0.7071067702573895,
+     -0.7071067921157039
+    ],
+    [
+     -7.14948130916598e-09,
+     0.7071067921157047,
+     0.7071067702573899
+    ],
+    [
+     0.9999999999999991,
+     -2.198418582669958e-08,
+     3.209508004428375e-08
+    ]
+   ],
+   "t_body_to_print": [
+    133.2164021035491,
+    169.88940132988643,
+    -111.09545613149658
+   ],
+   "rigid_copy": {
+    "det": 1.0,
+    "max_residual_mm": 5.5944874088691215e-06,
+    "ok": true
+   },
+   "registration": {
+    "p50_mm": 1.0968501940480056e-05,
+    "frac_within_1e3": 1.0,
+    "ok": true
+   },
+   "deviation": {
+    "facets": [
+     3868,
+     4052
+    ],
+    "vol": [
+     227.9183,
+     232.2264
+    ],
+    "area": [
+     465.9388,
+     481.1256
+    ],
+    "dvol_rel": 0.018901735737234762,
+    "darea_rel": 0.03259389219250858,
+    "dlam_rel": 0.0511237201817997,
+    "rot_deg": 98.421,
+    "rot_det": 1.0,
+    "verts": [
+     1929,
+     2030
+    ],
+    "dmax_body_to_print": 0.00031936528051612823,
+    "dmax_print_to_body": 2.6175297353420506,
+    "vert_off_surface": [
+     0,
+     96
+    ],
+    "off_print_bbox_body_frame": [
+     [
+      111.1,
+      -74.85,
+      14.07
+     ],
+     [
+      113.7,
+      -73.39,
+      15.53
+     ]
+    ],
+    "p50_body_to_print": 1.0968501940480056e-05,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 1.1358822651850716e-05,
+    "frac_print_on_body": 0.9527093596059113,
+    "class": "DIFFERS"
+   },
+   "seconds": 1.6,
+   "ok": true
+  },
+  {
+   "body_ref": "n10/air/a3/blend/airframe/GP7270-InL-3.stl",
+   "body_ref_sha256": "aa540b075bea837b29568252bf4ce0bce91ccf6ef3e6b1ab51b0046f055b05b9",
+   "parts": [
+    "GP7270-InL-3"
+   ],
+   "objects": [
+    "GP7270-InL-3 [Stand]",
+    "GP7270-InL-3 [Table]"
+   ],
+   "scenes": [
+    "Stand",
+    "Table"
+   ],
+   "print_file": "GP7270-InL-3.stl",
+   "print": "n12/gear/printset/kit-n12-e62fb58e/GP7270-InL-3.stl",
+   "print_sha256": "08ea6f37e612b63ec51727450c25ebfdbb9bbd834ed4205393325b39cbba3445",
+   "handoff_label": null,
+   "registered": "n12/gear/kitrows/kit-n12/GP7270-InL-3.stl",
+   "registered_sha256": "702f33e661f41e1c050f375791b3061bffd55495e489f5d5e9ab786f7bc08a92",
+   "R_body_to_print": [
+    [
+     1.6156578937161112e-08,
+     -5.440782665171045e-09,
+     -1.0
+    ],
+    [
+     -3.219444448243213e-10,
+     1.0000000000000002,
+     -5.440782523010157e-09
+    ],
+    [
+     1.0000000000000004,
+     3.2194399769247366e-10,
+     1.6156578920624137e-08
+    ]
+   ],
+   "t_body_to_print": [
+    85.21343438231655,
+    202.00000358761832,
+    -111.09545385651103
+   ],
+   "rigid_copy": {
+    "det": 1.0,
+    "max_residual_mm": 7.158990854488126e-06,
+    "ok": true
+   },
+   "registration": {
+    "p50_mm": 6.934788557823311e-06,
+    "frac_within_1e3": 1.0,
+    "ok": true
+   },
+   "deviation": {
+    "facets": [
+     5956,
+     5956
+    ],
+    "vol": [
+     1262.7845,
+     1262.7852
+    ],
+    "area": [
+     2238.9142,
+     2238.9151
+    ],
+    "dvol_rel": 5.574313520548318e-07,
+    "darea_rel": 3.9469546185294847e-07,
+    "dlam_rel": 1.0089812999519206e-06,
+    "rot_deg": 90.0,
+    "rot_det": 1.0,
+    "verts": [
+     2976,
+     2976
+    ],
+    "dmax_body_to_print": 1.75598990877355e-05,
+    "dmax_print_to_body": 1.75598990877355e-05,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 6.934788557823311e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 6.934788557823311e-06,
+    "frac_print_on_body": 1.0,
+    "class": "SAME"
+   },
+   "seconds": 0.4,
+   "ok": true
+  },
+  {
+   "body_ref": "n10/air/a3/blend/airframe/GP7270-InR-1.stl",
+   "body_ref_sha256": "06a7cd6101adaa117ca7ca6d314c9ebb46abaf5b0ea7ad20c289285d8730c75a",
+   "parts": [
+    "GP7270-InR-1"
+   ],
+   "objects": [
+    "GP7270-InR-1 [Stand]",
+    "GP7270-InR-1 [Table]"
+   ],
+   "scenes": [
+    "Stand",
+    "Table"
+   ],
+   "print_file": "GP7270-InR-1.stl",
+   "print": "n12/gear/printset/kit-n12-e62fb58e/GP7270-InR-1.stl",
+   "print_sha256": "9bcced4309fb29734b20a0d7c01d961d10e1239cbe36ced49c48543c5f84b5e7",
+   "handoff_label": null,
+   "registered": "n12/gear/kitrows/kit-n12/GP7270-InR-1.stl",
+   "registered_sha256": "f4be1420c95d8a036dc292fd45bbb5fc4b740cefdc2045fc90dc25836c4c04b7",
+   "R_body_to_print": [
+    [
+     -5.706154508867959e-09,
+     -6.5123212481476635e-09,
+     -1.0
+    ],
+    [
+     4.505897063027264e-09,
+     0.9999999999999999,
+     -6.5123213491103264e-09
+    ],
+    [
+     0.9999999999999997,
+     -4.505896662732045e-09,
+     -5.706154355842658e-09
+    ]
+   ],
+   "t_body_to_print": [
+    153.6266562993434,
+    53.99999886002129,
+    -111.09545273474946
+   ],
+   "rigid_copy": {
+    "det": 1.0,
+    "max_residual_mm": 7.792274795733534e-06,
+    "ok": true
+   },
+   "registration": {
+    "p50_mm": 8.50610468414099e-06,
+    "frac_within_1e3": 1.0,
+    "ok": true
+   },
+   "deviation": {
+    "facets": [
+     6086,
+     7642
+    ],
+    "vol": [
+     3236.6093,
+     3461.7907
+    ],
+    "area": [
+     3094.3849,
+     3735.3345
+    ],
+    "dvol_rel": 0.06957325999338602,
+    "darea_rel": 0.20713315037584729,
+    "dlam_rel": 0.1411866950922972,
+    "rot_deg": 90.0,
+    "rot_det": 1.0,
+    "verts": [
+     2905,
+     3818
+    ],
+    "dmax_body_to_print": 2.1121223793130383e-05,
+    "dmax_print_to_body": 4.575733889523041,
+    "vert_off_surface": [
+     0,
+     886
+    ],
+    "off_print_bbox_body_frame": [
+     [
+      118.17,
+      69.12,
+      9.88
+     ],
+     [
+      127.46,
+      78.88,
+      19.64
+     ]
+    ],
+    "p50_body_to_print": 8.50610468414099e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 9.807278925634779e-06,
+    "frac_print_on_body": 0.7679413305395495,
+    "class": "DIFFERS"
+   },
+   "seconds": 0.2,
+   "ok": true
+  },
+  {
+   "body_ref": "n10/air/a3/blend/airframe/GP7270-InR-2.stl",
+   "body_ref_sha256": "ee602fe6f076c0c5ab063b5c1cf104b2b9163838b85aa83b3f533835e9b8a430",
+   "parts": [
+    "GP7270-InR-2"
+   ],
+   "objects": [
+    "GP7270-InR-2 [Stand]",
+    "GP7270-InR-2 [Table]"
+   ],
+   "scenes": [
+    "Stand",
+    "Table"
+   ],
+   "print_file": "GP7270-InR-2.stl",
+   "print": "n12/gear/printset/kit-n12-e62fb58e/GP7270-InR-2.stl",
+   "print_sha256": "3b3e8d240a401273ab663b2b96433c25de9dc5fe3f5f98de3a9a41fd3dccb95f",
+   "handoff_label": null,
+   "registered": "n12/gear/kitrows/kit-n12/GP7270-InR-2.stl",
+   "registered_sha256": "a5317e917092e4c0615bc2da3a9fc9d5b474eefc27d1c3261a1a6b87d251b63d",
+   "R_body_to_print": [
+    [
+     6.473988094426293e-09,
+     0.9999999999999996,
+     -3.4796036264271574e-08
+    ],
+    [
+     8.407215887153764e-08,
+     3.479603582856419e-08,
+     0.9999999999999963
+    ],
+    [
+     0.9999999999999963,
+     -6.473991013227322e-09,
+     -8.407215858501578e-08
+    ]
+   ],
+   "t_body_to_print": [
+    64.86719971274725,
+    113.24053955617305,
+    -111.0954523139139
+   ],
+   "rigid_copy": {
+    "det": 1.0,
+    "max_residual_mm": 4.36272240802908e-06,
+    "ok": true
+   },
+   "registration": {
+    "p50_mm": 1.3961779216422378e-05,
+    "frac_within_1e3": 1.0,
+    "ok": true
+   },
+   "deviation": {
+    "facets": [
+     3868,
+     4052
+    ],
+    "vol": [
+     227.9184,
+     232.2264
+    ],
+    "area": [
+     465.939,
+     481.1256
+    ],
+    "dvol_rel": 0.01890141455382126,
+    "darea_rel": 0.03259356116660451,
+    "dlam_rel": 0.05112334800821058,
+    "rot_deg": 120.0,
+    "rot_det": 1.0,
+    "verts": [
+     1927,
+     2030
+    ],
+    "dmax_body_to_print": 0.0002956615538099198,
+    "dmax_print_to_body": 2.6175303173172497,
+    "vert_off_surface": [
+     0,
+     96
+    ],
+    "off_print_bbox_body_frame": [
+     [
+      111.1,
+      73.16,
+      13.98
+     ],
+     [
+      113.7,
+      74.61,
+      15.43
+     ]
+    ],
+    "p50_body_to_print": 1.3961779216422378e-05,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 1.4441042490685288e-05,
+    "frac_print_on_body": 0.9527093596059113,
+    "class": "DIFFERS"
+   },
+   "seconds": 1.6,
+   "ok": true
+  },
+  {
+   "body_ref": "n10/air/a3/blend/airframe/GP7270-InR-3.stl",
+   "body_ref_sha256": "f8eb0d5940b55cc96f3e4db902e1cd4753c62e09e0e9cfaac003f2b9f6c6e929",
+   "parts": [
+    "GP7270-InR-3"
+   ],
+   "objects": [
+    "GP7270-InR-3 [Stand]",
+    "GP7270-InR-3 [Table]"
+   ],
+   "scenes": [
+    "Stand",
+    "Table"
+   ],
+   "print_file": "GP7270-InR-3.stl",
+   "print": "n12/gear/printset/kit-n12-e62fb58e/GP7270-InR-3.stl",
+   "print_sha256": "8659b0cd4333dc476ac95db1b71208d5120206c739441148f50702752cb2d7fc",
+   "handoff_label": null,
+   "registered": "n12/gear/kitrows/kit-n12/GP7270-InR-3.stl",
+   "registered_sha256": "29f0be6eab07a0b0373cd234e6c9cbb2f4090c6457e31ea5f832284d53336ca8",
+   "R_body_to_print": [
+    [
+     -2.379461231857704e-08,
+     -5.154751349369722e-09,
+     -0.9999999999999999
+    ],
+    [
+     1.0199517988354957e-09,
+     1.0000000000000002,
+     -5.154751551084085e-09
+    ],
+    [
+     1.0,
+     -1.019951757343725e-09,
+     -2.379461231375168e-08
+    ]
+   ],
+   "t_body_to_print": [
+    153.62665845491668,
+    53.999999316238174,
+    -111.09545318662029
+   ],
+   "rigid_copy": {
+    "det": 1.0,
+    "max_residual_mm": 7.563692053650002e-06,
+    "ok": true
+   },
+   "registration": {
+    "p50_mm": 9.435286363673744e-06,
+    "frac_within_1e3": 1.0,
+    "ok": true
+   },
+   "deviation": {
+    "facets": [
+     5970,
+     5970
+    ],
+    "vol": [
+     1262.7843,
+     1262.7856
+    ],
+    "area": [
+     2238.9133,
+     2238.9143
+    ],
+    "dvol_rel": 1.0676396818872954e-06,
+    "darea_rel": 4.7016038281859263e-07,
+    "dlam_rel": 1.1060676866454628e-06,
+    "rot_deg": 90.0,
+    "rot_det": 1.0,
+    "verts": [
+     2983,
+     2983
+    ],
+    "dmax_body_to_print": 2.274432095235032e-05,
+    "dmax_print_to_body": 2.274432095235032e-05,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 9.435286363673744e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 9.435286363673744e-06,
+    "frac_print_on_body": 1.0,
+    "class": "SAME"
+   },
+   "seconds": 0.4,
+   "ok": true
+  },
+  {
+   "body_ref": "n10/air/a3/blend/airframe/GP7270-OutL-1.stl",
+   "body_ref_sha256": "345dcd71fb7eac4e67b0ee012de08c2071248bbd83286621d089d26357553b6e",
+   "parts": [
+    "GP7270-OutL-1"
+   ],
+   "objects": [
+    "GP7270-OutL-1 [Stand]",
+    "GP7270-OutL-1 [Table]"
+   ],
+   "scenes": [
+    "Stand",
+    "Table"
+   ],
+   "print_file": "GP7270-OutL-1.stl",
+   "print": "n12/gear/printset/kit-n12-e62fb58e/GP7270-OutL-1.stl",
+   "print_sha256": "fc0ffde8d11b2554783705f0fec69a06209e54345a2295c7ee7d99f55ec5aa74",
+   "handoff_label": null,
+   "registered": "n12/gear/kitrows/kit-n12/GP7270-OutL-1.stl",
+   "registered_sha256": "c1c7ed93c1148c72df4c59fc210a921904d514fcbce952b3eed1f81ef6223249",
+   "R_body_to_print": [
+    [
+     1.3538943422622567e-08,
+     1.301440386140118e-08,
+     -0.9999999999999999
+    ],
+    [
+     1.0018744912407138e-08,
+     1.0,
+     1.3014404094271407e-08
+    ],
+    [
+     1.0000000000000002,
+     -1.0018745755322606e-08,
+     1.3538942979048936e-08
+    ]
+   ],
+   "t_body_to_print": [
+    123.38446929873037,
+    256.49999871941225,
+    -149.64545023904688
+   ],
+   "rigid_copy": {
+    "det": 1.0,
+    "max_residual_mm": 1.0318492911338644e-05,
+    "ok": true
+   },
+   "registration": {
+    "p50_mm": 9.326719593508958e-06,
+    "frac_within_1e3": 1.0,
+    "ok": true
+   },
+   "deviation": {
+    "facets": [
+     6104,
+     7714
+    ],
+    "vol": [
+     3237.9373,
+     3463.1175
+    ],
+    "area": [
+     3095.7401,
+     3736.6867
+    ],
+    "dvol_rel": 0.06954434042288578,
+    "darea_rel": 0.2070414657303521,
+    "dlam_rel": 0.14110351462569767,
+    "rot_deg": 90.0,
+    "rot_det": 1.0,
+    "verts": [
+     2925,
+     3854
+    ],
+    "dmax_body_to_print": 2.476295362931758e-05,
+    "dmax_print_to_body": 4.5757574712274725,
+    "vert_off_surface": [
+     0,
+     888
+    ],
+    "off_print_bbox_body_frame": [
+     [
+      156.72,
+      -133.38,
+      14.13
+     ],
+     [
+      166.01,
+      -123.62,
+      23.89
+     ]
+    ],
+    "p50_body_to_print": 9.326719593508958e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 1.0681090380678949e-05,
+    "frac_print_on_body": 0.7695900363258952,
+    "class": "DIFFERS"
+   },
+   "seconds": 0.2,
+   "ok": true
+  },
+  {
+   "body_ref": "n10/air/a3/blend/airframe/GP7270-OutL-2.stl",
+   "body_ref_sha256": "9a075d6e82764a1f0342be095aa85b9674bef6e067b75f881cf98a7814a050fa",
+   "parts": [
+    "GP7270-OutL-2"
+   ],
+   "objects": [
+    "GP7270-OutL-2 [Stand]",
+    "GP7270-OutL-2 [Table]"
+   ],
+   "scenes": [
+    "Stand",
+    "Table"
+   ],
+   "print_file": "GP7270-OutL-2.stl",
+   "print": "n12/gear/printset/kit-n12-e62fb58e/GP7270-OutL-2.stl",
+   "print_sha256": "5210a8556b144392d54316762570158d902b5a4195531f8a8e0240040b4bb1a1",
+   "handoff_label": null,
+   "registered": "n12/gear/kitrows/kit-n12/GP7270-OutL-2.stl",
+   "registered_sha256": "02d7adf1d8ff7edc425fb401186b593894eac4beefa93746ef5a204173dc2bb6",
+   "R_body_to_print": [
+    [
+     -2.4055639700293566e-08,
+     -9.410701122421377e-09,
+     -0.9999999999999997
+    ],
+    [
+     -2.5783993888842724e-08,
+     0.9999999999999997,
+     -9.41070050211572e-09
+    ],
+    [
+     0.9999999999999994,
+     2.5783993596022875e-08,
+     -2.4055639994316156e-08
+    ]
+   ],
+   "t_body_to_print": [
+    123.38447637220759,
+    256.49999449634987,
+    -149.64544411579064
+   ],
+   "rigid_copy": {
+    "det": 1.0,
+    "max_residual_mm": 9.431570735907421e-06,
+    "ok": true
+   },
+   "registration": {
+    "p50_mm": 9.332907744415467e-06,
+    "frac_within_1e3": 1.0,
+    "ok": true
+   },
+   "deviation": {
+    "facets": [
+     3864,
+     4052
+    ],
+    "vol": [
+     227.9159,
+     232.2261
+    ],
+    "area": [
+     465.9379,
+     481.1254
+    ],
+    "dvol_rel": 0.018911521664941734,
+    "darea_rel": 0.03259540803391076,
+    "dlam_rel": 0.05112405641819169,
+    "rot_deg": 90.0,
+    "rot_det": 1.0,
+    "verts": [
+     1932,
+     2030
+    ],
+    "dmax_body_to_print": 2.0641913915628334e-05,
+    "dmax_print_to_body": 2.617523411916747,
+    "vert_off_surface": [
+     0,
+     96
+    ],
+    "off_print_bbox_body_frame": [
+     [
+      149.65,
+      -129.28,
+      18.4
+     ],
+     [
+      152.25,
+      -127.83,
+      19.85
+     ]
+    ],
+    "p50_body_to_print": 9.332907744415467e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 9.650768345760277e-06,
+    "frac_print_on_body": 0.9527093596059113,
+    "class": "DIFFERS"
+   },
+   "seconds": 1.7,
+   "ok": true
+  },
+  {
+   "body_ref": "n10/air/a3/blend/airframe/GP7270-OutL-3.stl",
+   "body_ref_sha256": "f6c091f33ea95981574f1da2125291b6cec60470c80838a2b50d28baef18bce0",
+   "parts": [
+    "GP7270-OutL-3"
+   ],
+   "objects": [
+    "GP7270-OutL-3 [Stand]",
+    "GP7270-OutL-3 [Table]"
+   ],
+   "scenes": [
+    "Stand",
+    "Table"
+   ],
+   "print_file": "GP7270-OutL-3.stl",
+   "print": "n12/gear/printset/kit-n12-e62fb58e/GP7270-OutL-3.stl",
+   "print_sha256": "f4bbbc07bec9be284aaa3e9221d3bf2c98d84a972e361fe80cf4e743c47cfc1b",
+   "handoff_label": null,
+   "registered": "n12/gear/kitrows/kit-n12/GP7270-OutL-3.stl",
+   "registered_sha256": "0d144279757ac0a69c1703766f02d798928a880f76d2d0db860c4d0c516e5f87",
+   "R_body_to_print": [
+    [
+     -4.04534933635313e-09,
+     -1.2394863906367425e-08,
+     -0.9999999999999999
+    ],
+    [
+     2.8371242313321587e-08,
+     0.9999999999999998,
+     -1.2394864070941991e-08
+    ],
+    [
+     0.9999999999999996,
+     -2.8371242253124878e-08,
+     -4.04534897760695e-09
+    ]
+   ],
+   "t_body_to_print": [
+    123.38446317408878,
+    256.49998659698963,
+    -149.6454521214078
+   ],
+   "rigid_copy": {
+    "det": 1.0,
+    "max_residual_mm": 9.309413485339433e-06,
+    "ok": true
+   },
+   "registration": {
+    "p50_mm": 9.676822307346635e-06,
+    "frac_within_1e3": 0.9295993776740568,
+    "ok": true
+   },
+   "deviation": {
+    "facets": [
+     5142,
+     45788
+    ],
+    "vol": [
+     1206.0132,
+     1252.3932
+    ],
+    "area": [
+     2037.4024,
+     2131.0151
+    ],
+    "dvol_rel": 0.03845731739204611,
+    "darea_rel": 0.04594704839977899,
+    "dlam_rel": 0.0335079024653608,
+    "rot_deg": 90.0,
+    "rot_det": 1.0,
+    "verts": [
+     2571,
+     22894
+    ],
+    "dmax_body_to_print": 3.1542007927790823,
+    "dmax_print_to_body": 3.4390866758664775,
+    "vert_off_surface": [
+     181,
+     13636
+    ],
+    "off_body_bbox": [
+     [
+      164.43,
+      -129.23,
+      27.01
+     ],
+     [
+      192.25,
+      -127.77,
+      30.99
+     ]
+    ],
+    "off_print_bbox_body_frame": [
+     [
+      159.87,
+      -129.29,
+      26.97
+     ],
+     [
+      192.25,
+      -127.71,
+      34.43
+     ]
+    ],
+    "p50_body_to_print": 9.676822307346635e-06,
+    "frac_body_on_print": 0.9295993776740568,
+    "p50_print_to_body": 0.2002704119261821,
+    "frac_print_on_body": 0.4043854284965493,
+    "class": "DIFFERS"
+   },
+   "seconds": 1.7,
+   "ok": true
+  },
+  {
+   "body_ref": "n10/air/a3/blend/airframe/GP7270-OutR-1.stl",
+   "body_ref_sha256": "2512b62dda68a0910b0581926b77c9be03ab34eed400d0848805fc46f65572ee",
+   "parts": [
+    "GP7270-OutR-1"
+   ],
+   "objects": [
+    "GP7270-OutR-1 [Stand]",
+    "GP7270-OutR-1 [Table]"
+   ],
+   "scenes": [
+    "Stand",
+    "Table"
+   ],
+   "print_file": "GP7270-OutR-1.stl",
+   "print": "n12/gear/printset/kit-n12-e62fb58e/GP7270-OutR-1.stl",
+   "print_sha256": "aa529f266fff53ba0473cff3afa301b39e9e9d6538a35437cbcdfecad0432435",
+   "handoff_label": null,
+   "registered": "n12/gear/kitrows/kit-n12/GP7270-OutR-1.stl",
+   "registered_sha256": "107392edd7ccf35bdc4fe2b43c9b0263d3c160ea68cf26148e311a66b7f93457",
+   "R_body_to_print": [
+    [
+     1.778182982727978e-08,
+     1.2708070413980528e-08,
+     -1.0
+    ],
+    [
+     -2.5393596722665383e-09,
+     1.0,
+     1.2708070347470126e-08
+    ],
+    [
+     1.0000000000000007,
+     2.5393596986451883e-09,
+     1.7781830061252776e-08
+    ]
+   ],
+   "t_body_to_print": [
+    191.79762133595563,
+    -0.5000065972870971,
+    -149.64544937303447
+   ],
+   "rigid_copy": {
+    "det": 1.0,
+    "max_residual_mm": 9.341818534129387e-06,
+    "ok": true
+   },
+   "registration": {
+    "p50_mm": 1.1233530566502842e-05,
+    "frac_within_1e3": 1.0,
+    "ok": true
+   },
+   "deviation": {
+    "facets": [
+     6104,
+     7702
+    ],
+    "vol": [
+     3237.936,
+     3463.1163
+    ],
+    "area": [
+     3095.7399,
+     3736.688
+    ],
+    "dvol_rel": 0.06954441902626703,
+    "darea_rel": 0.207041974300379,
+    "dlam_rel": 0.14110378163370876,
+    "rot_deg": 90.0,
+    "rot_det": 1.0,
+    "verts": [
+     2909,
+     3848
+    ],
+    "dmax_body_to_print": 2.694050104775536e-05,
+    "dmax_print_to_body": 4.5757712397402335,
+    "vert_off_surface": [
+     0,
+     888
+    ],
+    "off_print_bbox_body_frame": [
+     [
+      156.72,
+      123.62,
+      14.13
+     ],
+     [
+      166.01,
+      133.38,
+      23.89
+     ]
+    ],
+    "p50_body_to_print": 1.1233530566502842e-05,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 1.2694889825094495e-05,
+    "frac_print_on_body": 0.7692307692307693,
+    "class": "DIFFERS"
+   },
+   "seconds": 0.2,
+   "ok": true
+  },
+  {
+   "body_ref": "n10/air/a3/blend/airframe/GP7270-OutR-2.stl",
+   "body_ref_sha256": "31eb4d5d069351e48fc513fe009b058ffe94061f002269525c5d18c5fa83bbfe",
+   "parts": [
+    "GP7270-OutR-2"
+   ],
+   "objects": [
+    "GP7270-OutR-2 [Stand]",
+    "GP7270-OutR-2 [Table]"
+   ],
+   "scenes": [
+    "Stand",
+    "Table"
+   ],
+   "print_file": "GP7270-OutR-2.stl",
+   "print": "n12/gear/printset/kit-n12-e62fb58e/GP7270-OutR-2.stl",
+   "print_sha256": "56d5cdabce6cf95da5c3b981b3d72bbf5e1552dfba2dae659fbefcf899225fdd",
+   "handoff_label": null,
+   "registered": "n12/gear/kitrows/kit-n12/GP7270-OutR-2.stl",
+   "registered_sha256": "75a3215ac10af5e6a2f0c65cb5ccf2fd4d22bc4e287dfca2675e6c5482f101f1",
+   "R_body_to_print": [
+    [
+     -1.824397191266404e-08,
+     0.3826833964755391,
+     0.9238795473772243
+    ],
+    [
+     -1.4267662722286387e-08,
+     -0.9238795473772243,
+     0.3826833964755387
+    ],
+    [
+     1.0,
+     -6.1999367727378035e-09,
+     2.2315229683367397e-08
+    ]
+   ],
+   "t_body_to_print": [
+    106.05093604414243,
+    239.4439068581659,
+    -149.64544749903004
+   ],
+   "rigid_copy": {
+    "det": 1.0,
+    "max_residual_mm": 1.0574932996950805e-05,
+    "ok": true
+   },
+   "registration": {
+    "p50_mm": 1.8356460106142326e-05,
+    "frac_within_1e3": 1.0,
+    "ok": true
+   },
+   "deviation": {
+    "facets": [
+     3864,
+     4052
+    ],
+    "vol": [
+     227.916,
+     232.2262
+    ],
+    "area": [
+     465.938,
+     481.1253
+    ],
+    "dvol_rel": 0.018911406346497708,
+    "darea_rel": 0.032595208056869475,
+    "dlam_rel": 0.051123643380220754,
+    "rot_deg": 164.142,
+    "rot_det": 1.0,
+    "verts": [
+     1930,
+     2030
+    ],
+    "dmax_body_to_print": 0.0004382975153497968,
+    "dmax_print_to_body": 2.6175236439565106,
+    "vert_off_surface": [
+     0,
+     96
+    ],
+    "off_print_bbox_body_frame": [
+     [
+      149.65,
+      127.78,
+      18.16
+     ],
+     [
+      152.25,
+      129.24,
+      19.61
+     ]
+    ],
+    "p50_body_to_print": 1.8356460106142326e-05,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 1.906927374745159e-05,
+    "frac_print_on_body": 0.9527093596059113,
+    "class": "DIFFERS"
+   },
+   "seconds": 1.7,
+   "ok": true
+  },
+  {
+   "body_ref": "n10/air/a3/blend/airframe/GP7270-OutR-3.stl",
+   "body_ref_sha256": "ca0df55c58cfbe58611ce87d80db981d2a0e9e663aed1504ad4f3f7f02f53be4",
+   "parts": [
+    "GP7270-OutR-3"
+   ],
+   "objects": [
+    "GP7270-OutR-3 [Stand]",
+    "GP7270-OutR-3 [Table]"
+   ],
+   "scenes": [
+    "Stand",
+    "Table"
+   ],
+   "print_file": "GP7270-OutR-3.stl",
+   "print": "n12/gear/printset/kit-n12-e62fb58e/GP7270-OutR-3.stl",
+   "print_sha256": "77171bd12f727a7bdc0752dd7d2a342dccf46992778dde5fe5cbe52daab0f15d",
+   "handoff_label": null,
+   "registered": "n12/gear/kitrows/kit-n12/GP7270-OutR-3.stl",
+   "registered_sha256": "ce2b6bc7545a6c477d8220c09112a506cec67da27fa99f58e2bd78bfada0d526",
+   "R_body_to_print": [
+    [
+     -5.610422055630438e-09,
+     2.0138559290660204e-08,
+     -1.0000000000000002
+    ],
+    [
+     -2.6757108112695946e-09,
+     0.9999999999999999,
+     2.013855929342051e-08
+    ],
+    [
+     1.0000000000000004,
+     2.6757112280238907e-09,
+     -5.610421826181792e-09
+    ]
+   ],
+   "t_body_to_print": [
+    191.79762417889015,
+    -0.5000165090272901,
+    -149.6454487882478
+   ],
+   "rigid_copy": {
+    "det": 1.0,
+    "max_residual_mm": 1.036946944390436e-05,
+    "ok": true
+   },
+   "registration": {
+    "p50_mm": 1.0981043051027341e-05,
+    "frac_within_1e3": 0.9249226006191951,
+    "ok": true
+   },
+   "deviation": {
+    "facets": [
+     5168,
+     46760
+    ],
+    "vol": [
+     1206.0134,
+     1252.3936
+    ],
+    "area": [
+     2037.4023,
+     2131.0878
+    ],
+    "dvol_rel": 0.03845747368238546,
+    "darea_rel": 0.04598280402492037,
+    "dlam_rel": 0.03350945656559844,
+    "rot_deg": 90.0,
+    "rot_det": 1.0,
+    "verts": [
+     2584,
+     23380
+    ],
+    "dmax_body_to_print": 3.1541939339542444,
+    "dmax_print_to_body": 3.4390728143126634,
+    "vert_off_surface": [
+     194,
+     14115
+    ],
+    "off_body_bbox": [
+     [
+      164.43,
+      127.77,
+      27.01
+     ],
+     [
+      192.25,
+      129.23,
+      30.99
+     ]
+    ],
+    "off_print_bbox_body_frame": [
+     [
+      159.87,
+      127.71,
+      26.97
+     ],
+     [
+      192.25,
+      129.29,
+      34.43
+     ]
+    ],
+    "p50_body_to_print": 1.0981043051027341e-05,
+    "frac_body_on_print": 0.9249226006191951,
+    "p50_print_to_body": 0.20981531921773983,
+    "frac_print_on_body": 0.39627887082976904,
+    "class": "DIFFERS"
+   },
+   "seconds": 1.9,
+   "ok": true
+  },
+  {
+   "body_ref": "n10/air/a3/blend/airframe/N-doors.stl",
+   "body_ref_sha256": "6d9723f0b5406688c9fc3f2b8867cf85bd28e5ba6f8a08131e6160905953054b",
+   "parts": [
+    "N-doors"
+   ],
+   "objects": [
+    "N-doors [Stand]",
+    "N-doors [Table]"
+   ],
+   "scenes": [
+    "Stand",
+    "Table"
+   ],
+   "print_file": "N-doors-1.stl",
+   "print": "n12/gear/printset/kit-n12-e62fb58e/N-doors-1.stl",
+   "print_sha256": "b847c2321c63b621447cfe202844b469240de02aecc42f0d6353e325673a8215",
+   "handoff_label": null,
+   "registered": "n12/gear/kitrows/kit-n12/N-doors.stl",
+   "registered_sha256": "6f1d3e82168230254d0c29b375aef46e265564cbc04f2bedefbf63003893079c",
+   "R_body_to_print": [
+    [
+     0.9999999999999892,
+     -1.1411251760154724e-08,
+     -1.4876943520101065e-07
+    ],
+    [
+     1.1411250922175643e-08,
+     1.0000000000000002,
+     -5.524399569595867e-09
+    ],
+    [
+     1.4876943471575643e-07,
+     5.524397978136364e-09,
+     0.9999999999999891
+    ]
+   ],
+   "t_body_to_print": [
+    175.03819384956108,
+    124.00240528841411,
+    -10.000002789014687
+   ],
+   "rigid_copy": {
+    "det": 1.0,
+    "max_residual_mm": 1.6411631829690236e-06,
+    "ok": true
+   },
+   "registration": {
+    "p50_mm": 5.565652924710955e-06,
+    "frac_within_1e3": 1.0,
+    "ok": true
+   },
+   "deviation": {
+    "facets": [
+     11150,
+     11146
+    ],
+    "vol": [
+     85.6291,
+     85.629
+    ],
+    "area": [
+     246.8487,
+     246.8487
+    ],
+    "dvol_rel": 1.806110005416265e-07,
+    "darea_rel": 2.19994163415168e-08,
+    "dlam_rel": 5.7521012730847476e-08,
+    "rot_deg": 0.0,
+    "rot_det": 1.0,
+    "verts": [
+     5576,
+     5570
+    ],
+    "dmax_body_to_print": 1.8375337061004022e-05,
+    "dmax_print_to_body": 1.8375337061004022e-05,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 5.565652924710955e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 5.565652924710955e-06,
+    "frac_print_on_body": 1.0,
+    "class": "SAME"
+   },
+   "seconds": 0.6,
+   "ok": true
+  },
+  {
+   "body_ref": "n10/air/a3/blend/airframe/Tail-spar-3.stl",
+   "body_ref_sha256": "7ede38fc849d655b92eb9e6141a2d26ed7f61b7e3d19cf461e0e56029d518811",
+   "parts": [
+    "Tail-spar-3"
+   ],
+   "objects": [
+    "Tail-spar-3 [Stand]",
+    "Tail-spar-3 [Table]"
+   ],
+   "scenes": [
+    "Stand",
+    "Table"
+   ],
+   "print_file": "Tail-spar-3.stl",
+   "print": "n12/gear/printset/kit-n12-e62fb58e/Tail-spar-3.stl",
+   "print_sha256": "54882afb020c2f788aac61234e8eb921a31816ecc82c433bda2f3b3ab13880db",
+   "handoff_label": null,
+   "registered": "n12/gear/kitrows/kit-n12/Tail-spar-3.stl",
+   "registered_sha256": "b4ef2ef8b6289e9451be2504ea43e2bb79c6fcf4d6ea994788ae49c4618753c9",
+   "R_body_to_print": [
+    [
+     0.0,
+     -1.0,
+     2.7221047591912874e-19
+    ],
+    [
+     0.9999999999999889,
+     0.0,
+     1.4709494375199623e-07
+    ],
+    [
+     -1.470949438503455e-07,
+     0.0,
+     0.9999999999999889
+    ]
+   ],
+   "t_body_to_print": [
+    232.44369506835938,
+    -128.86819427820123,
+    -38.67413186064594
+   ],
+   "rigid_copy": {
+    "det": 1.0,
+    "max_residual_mm": 9.76454449969515e-06,
+    "ok": true
+   },
+   "registration": {
+    "p50_mm": 6.870553773522103e-06,
+    "frac_within_1e3": 1.0,
+    "ok": true
+   },
+   "deviation": {
+    "facets": [
+     16,
+     16
+    ],
+    "vol": [
+     195.0097,
+     195.0095
+    ],
+    "area": [
+     365.7588,
+     365.7581
+    ],
+    "dvol_rel": 1.0119934418687986e-06,
+    "darea_rel": 1.9128557640263304e-06,
+    "dlam_rel": 3.2256705703113833e-07,
+    "rot_deg": 90.0,
+    "rot_det": 1.0,
+    "verts": [
+     10,
+     10
+    ],
+    "dmax_body_to_print": 9.56169718572837e-06,
+    "dmax_print_to_body": 9.56169718572837e-06,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 6.870553773522103e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 6.870553773522103e-06,
+    "frac_print_on_body": 1.0,
+    "class": "SAME"
+   },
+   "seconds": 0.0,
+   "ok": true
+  },
+  {
+   "body_ref": "n10/air/a3/blend/airframe/Wing-L.stl",
+   "body_ref_sha256": "acca66555e49f477f74a8f2a90f3338494474b8ef1303afced899a806a77794d",
+   "parts": [
+    "Wing-L"
+   ],
+   "objects": [
+    "Wing-L [Stand]",
+    "Wing-L [Table]"
+   ],
+   "scenes": [
+    "Stand",
+    "Table"
+   ],
+   "print_file": "Wing-L-3.stl",
+   "print": "n12/gear/printset/kit-n12-e62fb58e/Wing-L-3.stl",
+   "print_sha256": "2ed0832591ee93829e2c0b0379a9105a85ee4514915cb466fbd323b294ea2ef4",
+   "handoff_label": null,
+   "registered": "n12/gear/kitrows/kit-n12/Wing-L.stl",
+   "registered_sha256": "689573d8c8da43249d411da419fb2be1a657dfa6d0f24c80241b46ccbfe29cac",
+   "R_body_to_print": [
+    [
+     0.9999999999999996,
+     -1.9082831174038422e-08,
+     -9.480402450139161e-09
+    ],
+    [
+     9.480402480058286e-09,
+     -1.4045490091706288e-09,
+     0.9999999999999994
+    ],
+    [
+     -1.9082830863019137e-08,
+     -0.9999999999999991,
+     -1.4045489354908014e-09
+    ]
+   ],
+   "t_body_to_print": [
+    -89.7206392948669,
+    116.29811971686405,
+    -21.818997449450663
+   ],
+   "rigid_copy": {
+    "det": 1.0,
+    "max_residual_mm": 1.1331782723570026e-05,
+    "ok": true
+   },
+   "registration": {
+    "p50_mm": 1.1340762816907346e-05,
+    "frac_within_1e3": 0.9999004222098303,
+    "ok": true
+   },
+   "deviation": {
+    "facets": [
+     100572,
+     100514
+    ],
+    "vol": [
+     39639.6445,
+     39642.0924
+    ],
+    "area": [
+     20348.4776,
+     20348.4862
+    ],
+    "dvol_rel": 6.175187179800442e-05,
+    "darea_rel": 4.25442789504352e-07,
+    "dlam_rel": 2.6623694860818354e-06,
+    "rot_deg": 90.0,
+    "rot_det": 1.0,
+    "verts": [
+     50212,
+     50209
+    ],
+    "dmax_body_to_print": 0.4431994814991933,
+    "dmax_print_to_body": 0.48871938038301366,
+    "vert_off_surface": [
+     5,
+     6
+    ],
+    "off_body_bbox": [
+     [
+      166.75,
+      -66.24,
+      17.88
+     ],
+     [
+      188.13,
+      -29.64,
+      27.03
+     ]
+    ],
+    "off_print_bbox_body_frame": [
+     [
+      166.74,
+      -30.85,
+      17.34
+     ],
+     [
+      167.96,
+      -29.63,
+      17.71
+     ]
+    ],
+    "p50_body_to_print": 1.1340762816907346e-05,
+    "frac_body_on_print": 0.9999004222098303,
+    "p50_print_to_body": 1.133856585708977e-05,
+    "frac_print_on_body": 0.9998804995120397,
+    "class": "DIFFERS"
+   },
+   "seconds": 12.4,
+   "ok": true
+  },
+  {
+   "body_ref": "n10/air/a3/blend/airframe/Wing-R.stl",
+   "body_ref_sha256": "7b4ba69ea28a279bd5537fc559dfad778177753d5969e9d14110d3bd1d40fd32",
+   "parts": [
+    "Wing-R"
+   ],
+   "objects": [
+    "Wing-R [Stand]",
+    "Wing-R [Table]"
+   ],
+   "scenes": [
+    "Stand",
+    "Table"
+   ],
+   "print_file": "Wing-R-3.stl",
+   "print": "n12/gear/printset/kit-n12-e62fb58e/Wing-R-3.stl",
+   "print_sha256": "297800479dd1e9cf35b133a856fdebf4fa77f2f58c35d33a5cb5df1f61d72dd4",
+   "handoff_label": null,
+   "registered": "n12/gear/kitrows/kit-n12/Wing-R.stl",
+   "registered_sha256": "b67f51d8db39b176f20afbe39abe0bedc0a0db23d6f93630fca07cf4e3d5a435",
+   "R_body_to_print": [
+    [
+     0.999999999999999,
+     1.586743216018775e-08,
+     2.4150051483689937e-08
+    ],
+    [
+     2.415005202413313e-08,
+     -3.174676464896974e-08,
+     -0.9999999999999991
+    ],
+    [
+     -1.5867431023622314e-08,
+     0.9999999999999991,
+     -3.174676510564467e-08
+    ]
+   ],
+   "t_body_to_print": [
+    -89.72064003033988,
+    115.7849044324626,
+    -21.818997072206542
+   ],
+   "rigid_copy": {
+    "det": 1.0,
+    "max_residual_mm": 1.131516598418411e-05,
+    "ok": true
+   },
+   "registration": {
+    "p50_mm": 1.0465958227000328e-05,
+    "frac_within_1e3": 0.9999004222098303,
+    "ok": true
+   },
+   "deviation": {
+    "facets": [
+     100572,
+     100512
+    ],
+    "vol": [
+     39639.6445,
+     39642.0919
+    ],
+    "area": [
+     20348.4776,
+     20348.4867
+    ],
+    "dvol_rel": 6.174056501266647e-05,
+    "darea_rel": 4.4883709703321147e-07,
+    "dlam_rel": 2.594664137850541e-06,
+    "rot_deg": 90.0,
+    "rot_det": 1.0,
+    "verts": [
+     50212,
+     50208
+    ],
+    "dmax_body_to_print": 0.4431993735087,
+    "dmax_print_to_body": 0.48872062957482093,
+    "vert_off_surface": [
+     5,
+     6
+    ],
+    "off_body_bbox": [
+     [
+      166.75,
+      29.64,
+      17.88
+     ],
+     [
+      188.13,
+      66.24,
+      27.03
+     ]
+    ],
+    "off_print_bbox_body_frame": [
+     [
+      166.74,
+      29.63,
+      17.34
+     ],
+     [
+      167.96,
+      30.85,
+      17.71
+     ]
+    ],
+    "p50_body_to_print": 1.0465958227000328e-05,
+    "frac_body_on_print": 0.9999004222098303,
+    "p50_print_to_body": 1.0464421223059904e-05,
+    "frac_print_on_body": 0.9998804971319312,
+    "class": "DIFFERS"
+   },
+   "seconds": 12.4,
+   "ok": true
+  },
+  {
+   "body_ref": "n11/air/t1/w4/B-P2/body/Stabilizer-L-3.stl",
+   "body_ref_sha256": "6356252106ec6e5281c09ff6af79820ea7ef67fdc172311c96ae765eb9c1ff7a",
+   "parts": [
+    "Stabilizer-L-3"
+   ],
+   "objects": [
+    "Stabilizer-L-3 [Stand]",
+    "Stabilizer-L-3 [Table]"
+   ],
+   "scenes": [
+    "Stand",
+    "Table"
+   ],
+   "print_file": "Stabilizer-L-3.stl",
+   "print": "n12/gear/printset/kit-n12-e62fb58e/Stabilizer-L-3.stl",
+   "print_sha256": "21c5ab6d126d2f8f09282150c618dd3db364f7403a7636c418833f2efa29f9c0",
+   "handoff_label": "Stabilizer-L-3 (graft B: T5+T6; plate object back-transformed by the a1 tail spec, vol -12.616 vs N10)",
+   "registered": "n12/gear/kitrows/kit-n12/Stabilizer-L-3.stl",
+   "registered_sha256": "8000f87409ac6500ca2d469dc589b445e9f041785a8de9874f81710b7992fa50",
+   "R_body_to_print": [
+    [
+     1.0000000000000002,
+     4.101847249177804e-09,
+     2.3153196109033918e-08
+    ],
+    [
+     -2.3153195984575853e-08,
+     -3.443748338763502e-08,
+     0.999999999999999
+    ],
+    [
+     4.101847985322213e-09,
+     -0.9999999999999994,
+     -3.4437483226179566e-08
+    ]
+   ],
+   "t_body_to_print": [
+    -121.83228775738485,
+    92.26957074504732,
+    -10.909499762537237
+   ],
+   "rigid_copy": {
+    "det": 1.0,
+    "max_residual_mm": 9.269065417619705e-06,
+    "ok": true
+   },
+   "registration": {
+    "p50_mm": 7.363112123058138e-06,
+    "frac_within_1e3": 1.0,
+    "ok": true
+   },
+   "deviation": {
+    "facets": [
+     5656,
+     5656
+    ],
+    "vol": [
+     3937.4967,
+     3937.4958
+    ],
+    "area": [
+     4336.2121,
+     4336.2123
+    ],
+    "dvol_rel": 2.1356673417293277e-07,
+    "darea_rel": 4.917536394914162e-08,
+    "dlam_rel": 7.461238500034724e-08,
+    "rot_deg": 90.0,
+    "rot_det": 1.0,
+    "verts": [
+     2830,
+     2830
+    ],
+    "dmax_body_to_print": 2.127470604392937e-05,
+    "dmax_print_to_body": 2.127470604392937e-05,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 7.363112123058138e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 7.363112123058138e-06,
+    "frac_print_on_body": 1.0,
+    "class": "SAME"
+   },
+   "seconds": 0.4,
+   "ok": true
+  },
+  {
+   "body_ref": "n11/air/t1/w4/B-P2/body/Stabilizer-R-3.stl",
+   "body_ref_sha256": "f97d1bfd08882f3b3f391a1469169094f00e6c92fe4d152cb84d1d509c382c67",
+   "parts": [
+    "Stabilizer-R-3"
+   ],
+   "objects": [
+    "Stabilizer-R-3 [Stand]",
+    "Stabilizer-R-3 [Table]"
+   ],
+   "scenes": [
+    "Stand",
+    "Table"
+   ],
+   "print_file": "Stabilizer-R-3.stl",
+   "print": "n12/gear/printset/kit-n12-e62fb58e/Stabilizer-R-3.stl",
+   "print_sha256": "2e596d17fb5395a31ad9f6d4d86d24b49ed6b3cf22464354831313f96e52ae48",
+   "handoff_label": "Stabilizer-R-3 (graft B: T5+T6; plate object back-transformed by the a1 tail spec, vol -12.616 vs N10)",
+   "registered": "n12/gear/kitrows/kit-n12/Stabilizer-R-3.stl",
+   "registered_sha256": "91811f63f2b27b7e440398ae3bfaa1e57f1c5197953b7493b72fbeb2c910c02e",
+   "R_body_to_print": [
+    [
+     0.9999999999999991,
+     -2.562028130860815e-08,
+     1.8334870929627405e-08
+    ],
+    [
+     1.8334870550873608e-08,
+     -1.357253358988046e-08,
+     -0.9999999999999997
+    ],
+    [
+     2.5620281154578855e-08,
+     0.999999999999999,
+     -1.3572533166805734e-08
+    ]
+   ],
+   "t_body_to_print": [
+    -285.8608248733611,
+    229.09377745647782,
+    -10.90950809383293
+   ],
+   "rigid_copy": {
+    "det": 1.0,
+    "max_residual_mm": 1.593186704230681e-05,
+    "ok": true
+   },
+   "registration": {
+    "p50_mm": 8.467133655322267e-06,
+    "frac_within_1e3": 1.0,
+    "ok": true
+   },
+   "deviation": {
+    "facets": [
+     5648,
+     5648
+    ],
+    "vol": [
+     3937.4967,
+     3937.498
+    ],
+    "area": [
+     4336.2133,
+     4336.2129
+    ],
+    "dvol_rel": 3.3510728773222175e-07,
+    "darea_rel": 8.664335182663011e-08,
+    "dlam_rel": 1.477286554394492e-07,
+    "rot_deg": 90.0,
+    "rot_det": 1.0,
+    "verts": [
+     2826,
+     2826
+    ],
+    "dmax_body_to_print": 1.9294770026949778e-05,
+    "dmax_print_to_body": 1.9294770026949778e-05,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 8.467133655322267e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 8.467133655322267e-06,
+    "frac_print_on_body": 1.0,
+    "class": "SAME"
+   },
+   "seconds": 0.4,
+   "ok": true
+  },
+  {
+   "body_ref": "n11/air/t1/w4/T3oT1/aft-body-1.stl",
+   "body_ref_sha256": "7e3f14888c3709f36e705337a27fd86fa44126dc5ed5870da1d34fd4f27df08c",
+   "parts": [
+    "aft-white"
+   ],
+   "objects": [
+    "aft-white [Stand]",
+    "aft-white [Table]"
+   ],
+   "scenes": [
+    "Stand",
+    "Table"
+   ],
+   "print_file": "Fuselage-aft-1.stl",
+   "print": "n12/gear/printset/kit-n12-e62fb58e/Fuselage-aft-1.stl",
+   "print_sha256": "dc983034a094a6384c89770737c6c17b508b24b06c2a03fd73f0b641fce9d54c",
+   "handoff_label": "aft-white",
+   "registered": "n12/gear/kitrows/kit-n12/aft-body-1.stl",
+   "registered_sha256": "4caf6acb263fcc8e3d80aefe3fecdbe7b5360be371c304f5ba260d57aeaa6872",
+   "R_body_to_print": [
+    [
+     0.70710678714354,
+     -0.7071067752295545,
+     -1.0906623219825228e-09
+    ],
+    [
+     0.7071067752295546,
+     0.7071067871435398,
+     2.7819995270281256e-10
+    ],
+    [
+     5.744976923848137e-10,
+     -9.679317364980067e-10,
+     0.9999999999999996
+    ]
+   ],
+   "t_body_to_print": [
+    -86.51287066445988,
+    -86.51283993020621,
+    -16.09060495536772
+   ],
+   "rigid_copy": {
+    "det": 1.0,
+    "max_residual_mm": 1.5633570034938723e-05,
+    "ok": true
+   },
+   "registration": {
+    "p50_mm": 4.553834169607545e-06,
+    "frac_within_1e3": 1.0,
+    "ok": true
+   },
+   "deviation": {
+    "facets": [
+     543798,
+     543798
+    ],
+    "vol": [
+     40776.9013,
+     40776.9013
+    ],
+    "area": [
+     8766.9762,
+     8766.9761
+    ],
+    "dvol_rel": 7.434720209520584e-10,
+    "darea_rel": 6.9170570318179605e-09,
+    "dlam_rel": 2.9453622407563848e-08,
+    "rot_deg": 45.0,
+    "rot_det": 1.0,
+    "verts": [
+     271890,
+     271890
+    ],
+    "dmax_body_to_print": 0.0001192711391013484,
+    "dmax_print_to_body": 0.0001192711391013484,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 4.553834169607545e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 4.553834169607545e-06,
+    "frac_print_on_body": 1.0,
+    "class": "SAME"
+   },
+   "seconds": 192.7,
+   "ok": true
+  },
+  {
+   "body_ref": "n11/air/t1/w4/T3oT1/aft-body-2.stl",
+   "body_ref_sha256": "cced591095b653cdda4a812c4db3d3df922743224e173fe3c657cff186a33d1f",
+   "parts": [
+    "aft-charcoal"
+   ],
+   "objects": [
+    "aft-charcoal [Stand]",
+    "aft-charcoal [Table]"
+   ],
+   "scenes": [
+    "Stand",
+    "Table"
+   ],
+   "print_file": "Fuselage-aft-2.stl",
+   "print": "n12/gear/printset/kit-n12-e62fb58e/Fuselage-aft-2.stl",
+   "print_sha256": "c22f7fa3fb26c3c667d44922e63446e40b5ee5c29e2f6c457038001766628f27",
+   "handoff_label": "aft-charcoal",
+   "registered": "n12/gear/kitrows/kit-n12/aft-body-2.stl",
+   "registered_sha256": "fff0be24ac0eefe94b838c46047482a0f0b3d1db29b28d1c156b3b3e0f2ccbca",
+   "R_body_to_print": [
+    [
+     0.7071067765971794,
+     -0.7071067857758424,
+     -3.20186748847481e-07
+    ],
+    [
+     0.7071067857757697,
+     0.7071067765972522,
+     -3.2038027140590644e-07
+    ],
+    [
+     4.529492838925564e-07,
+     1.3683817736554046e-10,
+     0.9999999999998971
+    ]
+   ],
+   "t_body_to_print": [
+    -86.51285547996838,
+    -86.51283108115315,
+    -16.090726800701976
+   ],
+   "rigid_copy": {
+    "det": 1.0,
+    "max_residual_mm": 1.689233884456092e-05,
+    "ok": true
+   },
+   "registration": {
+    "p50_mm": 6.356345761186982e-06,
+    "frac_within_1e3": 1.0,
+    "ok": true
+   },
+   "deviation": {
+    "facets": [
+     1042,
+     1042
+    ],
+    "vol": [
+     6.4762,
+     6.4762
+    ],
+    "area": [
+     28.5156,
+     28.5156
+    ],
+    "dvol_rel": 3.4894325634286973e-07,
+    "darea_rel": 4.39862593831916e-08,
+    "dlam_rel": 1.9300722526348585e-07,
+    "rot_deg": 45.0,
+    "rot_det": 1.0,
+    "verts": [
+     525,
+     525
+    ],
+    "dmax_body_to_print": 2.0985805910800866e-05,
+    "dmax_print_to_body": 2.0985805910800866e-05,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 6.356345761186982e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 6.356345761186982e-06,
+    "frac_print_on_body": 1.0,
+    "class": "SAME"
+   },
+   "seconds": 0.3,
+   "ok": true
+  },
+  {
+   "body_ref": "n11/air/t1/w4/T3oT1/aft-body-3.stl",
+   "body_ref_sha256": "e7ffd523d5d91a60972ca009772a055f2683bcb0adc53dfc85dfddaca168583c",
+   "parts": [
+    "aft-alloy"
+   ],
+   "objects": [
+    "aft-alloy [Stand]",
+    "aft-alloy [Table]"
+   ],
+   "scenes": [
+    "Stand",
+    "Table"
+   ],
+   "print_file": "Fuselage-aft-3.stl",
+   "print": "n12/gear/printset/kit-n12-e62fb58e/Fuselage-aft-3.stl",
+   "print_sha256": "253a7d43fff7779e529432c667b7251960bc5782c4921535b76d7691a7561a50",
+   "handoff_label": "aft-alloy",
+   "registered": "n12/gear/kitrows/kit-n12/aft-body-3.stl",
+   "registered_sha256": "980f36f856e11c628311303e45a0587cc7840cd82f944aa5540e1fea18607d4e",
+   "R_body_to_print": [
+    [
+     0.7071067840616294,
+     -0.7071067783114661,
+     -7.975614014495437e-11
+    ],
+    [
+     0.7071067783114662,
+     0.7071067840616287,
+     4.72360441983827e-10
+    ],
+    [
+     -2.7761316205923703e-10,
+     -3.9040538033288663e-10,
+     0.9999999999999999
+    ]
+   ],
+   "t_body_to_print": [
+    -86.51286893443478,
+    -86.51284028158452,
+    -16.090604695977106
+   ],
+   "rigid_copy": {
+    "det": 1.0,
+    "max_residual_mm": 1.5456266980549724e-05,
+    "ok": true
+   },
+   "registration": {
+    "p50_mm": 9.006647937863002e-06,
+    "frac_within_1e3": 1.0,
+    "ok": true
+   },
+   "deviation": {
+    "facets": [
+     49454,
+     49454
+    ],
+    "vol": [
+     566.6243,
+     566.6244
+    ],
+    "area": [
+     1049.3555,
+     1049.3553
+    ],
+    "dvol_rel": 4.928335687912074e-08,
+    "darea_rel": 1.4309124255239722e-07,
+    "dlam_rel": 1.7362174812982593e-07,
+    "rot_deg": 45.0,
+    "rot_det": 1.0,
+    "verts": [
+     24729,
+     24729
+    ],
+    "dmax_body_to_print": 2.5904005515010718e-05,
+    "dmax_print_to_body": 2.5904005515010718e-05,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 9.006647937863002e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 9.006647937863002e-06,
+    "frac_print_on_body": 1.0,
+    "class": "SAME"
+   },
+   "seconds": 9.9,
+   "ok": true
+  },
+  {
+   "body_ref": "n11/air/t1/w4/T3oT1/aft-body-4.stl",
+   "body_ref_sha256": "9f62ce3b3200f824ec8547082aca5018e3274d76c69c577ca37a7253896a4ba2",
+   "parts": [
+    "aft-red"
+   ],
+   "objects": [
+    "aft-red [Stand]",
+    "aft-red [Table]"
+   ],
+   "scenes": [
+    "Stand",
+    "Table"
+   ],
+   "print_file": "Fuselage-aft-tail-4.stl",
+   "print": "n12/gear/printset/kit-n12-e62fb58e/Fuselage-aft-tail-4.stl",
+   "print_sha256": "de1f1cb45b4418d46ab5a42157b439109d7e887711dfd7f0b381528ade4ba62b",
+   "handoff_label": "aft-red",
+   "registered": "n12/gear/kitrows/kit-n12/aft-body-4.stl",
+   "registered_sha256": "822a438fbab73012a0f0320246b76b11b276502135d98d49958ea7a741b63d6a",
+   "R_body_to_print": [
+    [
+     0.7071067827124542,
+     -0.7071067796606408,
+     -9.807217305822514e-09
+    ],
+    [
+     0.7071067796606414,
+     0.7071067827124542,
+     -6.617440493626491e-09
+    ],
+    [
+     1.1613986553315104e-08,
+     -2.255513119916834e-09,
+     1.0000000000000002
+    ]
+   ],
+   "t_body_to_print": [
+    -86.51286788312333,
+    -86.51284027029993,
+    -16.09061089439384
+   ],
+   "rigid_copy": {
+    "det": 1.0,
+    "max_residual_mm": 1.6050681559705653e-05,
+    "ok": true
+   },
+   "registration": {
+    "p50_mm": 8.457876914325375e-06,
+    "frac_within_1e3": 1.0,
+    "ok": true
+   },
+   "deviation": {
+    "facets": [
+     26544,
+     26544
+    ],
+    "vol": [
+     7282.2386,
+     7282.2389
+    ],
+    "area": [
+     6518.8956,
+     6518.8965
+    ],
+    "dvol_rel": 3.7739495074827374e-08,
+    "darea_rel": 1.3033792848002515e-07,
+    "dlam_rel": 2.966530614822022e-07,
+    "rot_deg": 45.0,
+    "rot_det": 1.0,
+    "verts": [
+     13270,
+     13270
+    ],
+    "dmax_body_to_print": 2.8531649569339193e-05,
+    "dmax_print_to_body": 2.8531649569339193e-05,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 8.457876914325375e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 8.457876914325375e-06,
+    "frac_print_on_body": 1.0,
+    "class": "SAME"
+   },
+   "seconds": 2.5,
+   "ok": true
+  },
+  {
+   "body_ref": "n12/air/s4/s4a/stand-body.stl",
+   "body_ref_sha256": "aa5aa6e90c798c0483807983ed43dc61b7bd8b488bade287e746f8a823e0579f",
+   "parts": [
+    "stand-s4a"
+   ],
+   "objects": [
+    "stand-s4a [Stand]"
+   ],
+   "scenes": [
+    "Stand"
+   ],
+   "print_file": "Stand-1.stl",
+   "print": "n12/gear/printset/kit-n12-e62fb58e/Stand-1.stl",
+   "print_sha256": "36d8dc90faa2db30597034eab9686e22bfb0221bf42ff14af362062c05ee7e4e",
+   "handoff_label": "stand-s4a",
+   "registered": "n12/gear/kitrows/kit-n12/stand-body.stl",
+   "registered_sha256": "f552e637fe44ca40d2627c6116b1edd5a0302557e9516d22652d05028b73f196",
+   "R_body_to_print": [
+    [
+     0.9848077535925919,
+     1.681316263574966e-11,
+     0.173648174375411
+    ],
+    [
+     -1.5517072392952757e-10,
+     0.9999999999999999,
+     7.831935277481305e-10
+    ],
+    [
+     -0.17364817437541097,
+     -7.982401996342592e-10,
+     0.9848077535925918
+    ]
+   ],
+   "t_body_to_print": [
+    -44.41867803112106,
+    128.00000010409974,
+    80.05402338565213
+   ],
+   "rigid_copy": {
+    "det": 1.0,
+    "max_residual_mm": 1.5168325708323521e-05,
+    "ok": true
+   },
+   "registration": {
+    "p50_mm": 5.670106222982735e-06,
+    "frac_within_1e3": 1.0,
+    "ok": true
+   },
+   "deviation": {
+    "facets": [
+     57356,
+     56746
+    ],
+    "vol": [
+     30062.3245,
+     30062.328
+    ],
+    "area": [
+     19061.3491,
+     19061.3487
+    ],
+    "dvol_rel": 1.1472004471886357e-07,
+    "darea_rel": 1.7281691598508553e-08,
+    "dlam_rel": 4.550821652289472e-09,
+    "rot_deg": 10.0,
+    "rot_det": 1.0,
+    "verts": [
+     28475,
+     28278
+    ],
+    "dmax_body_to_print": 2.2288178646549435e-05,
+    "dmax_print_to_body": 2.2288178646549435e-05,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 5.670106222982735e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 5.670116196468418e-06,
+    "frac_print_on_body": 1.0,
+    "class": "SAME"
+   },
+   "seconds": 8.2,
+   "ok": true
+  },
+  {
+   "body_ref": "n12/gear/e1/prod/stl/body/BL-bogie-A__hang__alloy.stl",
+   "body_ref_sha256": "b186f3ddc35bb2cd960ad527d2025a81744ef6f36b48d425762980c76ad969f5",
+   "parts": [
+    "BL-bogie-A-alloy"
+   ],
+   "objects": [
+    "BL-bogie-A-alloy [Stand]"
+   ],
+   "scenes": [
+    "Stand"
+   ],
+   "print_file": "BL-bogie-A-3.stl",
+   "print": "n12/gear/printset/kit-n12-e62fb58e/BL-bogie-A-3.stl",
+   "print_sha256": "305e00946e59967df99d0275373b9768cebcc99d741cd47874a28ce0513df095",
+   "handoff_label": null,
+   "registered": "n12/gear/kitrows/kit-n12/BL-bogie-A__hang__alloy.stl",
+   "registered_sha256": "2cc8ff4f7004effb329b932f6ba73a59e574d10c195d6266699729bda3da80f0",
+   "R_body_to_print": [
+    [
+     0.9975640493555953,
+     1.802046231838996e-10,
+     0.06975648667519908
+    ],
+    [
+     0.06975648667519906,
+     -2.950453836922976e-08,
+     -0.9975640493555952
+    ],
+    [
+     1.878367248200896e-09,
+     0.9999999999999998,
+     -2.9445237248459932e-08
+    ]
+   ],
+   "t_body_to_print": [
+    346.00761852412245,
+    -1.5079963314935778,
+    18.90999979685038
+   ],
+   "rigid_copy": {
+    "det": 1.0,
+    "max_residual_mm": 7.795414260472455e-06,
+    "ok": true
+   },
+   "registration": {
+    "p50_mm": 1.5190705650813988e-05,
+    "frac_within_1e3": 1.0,
+    "ok": true
+   },
+   "deviation": {
+    "facets": [
+     23226,
+     23004
+    ],
+    "vol": [
+     154.8737,
+     154.8738
+    ],
+    "area": [
+     371.171,
+     371.1715
+    ],
+    "dvol_rel": 4.0320335499203805e-07,
+    "darea_rel": 1.19682987570701e-06,
+    "dlam_rel": 2.659764073112933e-07,
+    "rot_deg": 90.07,
+    "rot_det": 1.0,
+    "verts": [
+     11510,
+     11510
+    ],
+    "dmax_body_to_print": 3.7767207437491236e-05,
+    "dmax_print_to_body": 3.7767207437491236e-05,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 1.5190705650813988e-05,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 1.5173250424299824e-05,
+    "frac_print_on_body": 1.0,
+    "class": "SAME"
+   },
+   "seconds": 1.4,
+   "ok": true
+  },
+  {
+   "body_ref": "n12/gear/e1/prod/stl/body/BL-bogie-A__hang__charcoal.stl",
+   "body_ref_sha256": "b652d024d653cf729a3ca8fdcb430b772ecf912e201a13678acc6cbb0ce1b07b",
+   "parts": [
+    "BL-bogie-A-charcoal"
+   ],
+   "objects": [
+    "BL-bogie-A-charcoal [Stand]"
+   ],
+   "scenes": [
+    "Stand"
+   ],
+   "print_file": "BL-bogie-A-2.stl",
+   "print": "n12/gear/printset/kit-n12-e62fb58e/BL-bogie-A-2.stl",
+   "print_sha256": "efce8892c85672b6aeef75465912624d757aee7e6c6b189ed4a607a829920b0c",
+   "handoff_label": null,
+   "registered": "n12/gear/kitrows/kit-n12/BL-bogie-A__hang__charcoal.stl",
+   "registered_sha256": "d70829869bbb9c44d3b685c58a57e733ad7df3f1d59ef19486e0bcba1ed28462",
+   "R_body_to_print": [
+    [
+     0.9975640504076243,
+     -1.2870821717393822e-09,
+     0.06975647163048279
+    ],
+    [
+     0.0697564716304828,
+     -6.528237961888678e-11,
+     -0.9975640504076247
+    ],
+    [
+     1.28850076263722e-09,
+     1.0000000000000002,
+     2.4659102868563522e-11
+    ]
+   ],
+   "t_body_to_print": [
+    346.0076170879653,
+    -1.5079931003162947,
+    18.909999727651922
+   ],
+   "rigid_copy": {
+    "det": 1.0,
+    "max_residual_mm": 7.723020416476251e-06,
+    "ok": true
+   },
+   "registration": {
+    "p50_mm": 1.5738744855040718e-05,
+    "frac_within_1e3": 1.0,
+    "ok": true
+   },
+   "deviation": {
+    "facets": [
+     27648,
+     27648
+    ],
+    "vol": [
+     276.0847,
+     276.0846
+    ],
+    "area": [
+     384.8313,
+     384.8312
+    ],
+    "dvol_rel": 2.683124208902122e-07,
+    "darea_rel": 2.409785355706338e-07,
+    "dlam_rel": 3.578963313991245e-08,
+    "rot_deg": 90.07,
+    "rot_det": 1.0,
+    "verts": [
+     13830,
+     13830
+    ],
+    "dmax_body_to_print": 3.9032452076163995e-05,
+    "dmax_print_to_body": 3.9032452076163995e-05,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 1.5738744855040718e-05,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 1.5738744855040718e-05,
+    "frac_print_on_body": 1.0,
+    "class": "SAME"
+   },
+   "seconds": 0.4,
+   "ok": true
+  },
+  {
+   "body_ref": "n12/gear/e1/prod/stl/body/BL-bogie-A__table__alloy.stl",
+   "body_ref_sha256": "c4a68295f711d9edbae08fb0522185a01cd1dcd8c75fd130c78d445cb6b338a6",
+   "parts": [
+    "BL-bogie-A-alloy"
+   ],
+   "objects": [
+    "BL-bogie-A-alloy [Table]"
+   ],
+   "scenes": [
+    "Table"
+   ],
+   "print_file": "BL-bogie-A-3.stl",
+   "print": "n12/gear/printset/kit-n12-e62fb58e/BL-bogie-A-3.stl",
+   "print_sha256": "305e00946e59967df99d0275373b9768cebcc99d741cd47874a28ce0513df095",
+   "handoff_label": null,
+   "registered": "n12/gear/kitrows/kit-n12/BL-bogie-A__table__alloy.stl",
+   "registered_sha256": "4dd46c57cf5cc6aa88a12a7aa210f72cd756952f92a77332a57019e465d489be",
+   "R_body_to_print": [
+    [
+     0.9999999999999999,
+     1.787425620273757e-08,
+     9.353172872738294e-09
+    ],
+    [
+     9.353173426238326e-09,
+     -3.355010146888444e-08,
+     -0.9999999999999997
+    ],
+    [
+     -1.7874255870548028e-08,
+     0.9999999999999992,
+     -3.355010169681094e-08
+    ]
+   ],
+   "t_body_to_print": [
+    345.7978148308566,
+    11.499997752262491,
+    18.91000346402589
+   ],
+   "rigid_copy": {
+    "det": 1.0,
+    "max_residual_mm": 1.0197759273148773e-06,
+    "ok": true
+   },
+   "registration": {
+    "p50_mm": 2.1650880013268766e-05,
+    "frac_within_1e3": 1.0,
+    "ok": true
+   },
+   "deviation": {
+    "facets": [
+     23226,
+     23004
+    ],
+    "vol": [
+     154.8737,
+     154.8738
+    ],
+    "area": [
+     371.1709,
+     371.1715
+    ],
+    "dvol_rel": 6.280460831252483e-07,
+    "darea_rel": 1.5097211702290763e-06,
+    "dlam_rel": 6.68417147551792e-08,
+    "rot_deg": 90.0,
+    "rot_det": 1.0,
+    "verts": [
+     11510,
+     11510
+    ],
+    "dmax_body_to_print": 3.706329052119822e-05,
+    "dmax_print_to_body": 3.706329052119822e-05,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 2.1650880013268766e-05,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 2.1650655848357022e-05,
+    "frac_print_on_body": 1.0,
+    "class": "SAME"
+   },
+   "seconds": 2.5,
+   "ok": true
+  },
+  {
+   "body_ref": "n12/gear/e1/prod/stl/body/BL-bogie-A__table__charcoal.stl",
+   "body_ref_sha256": "0d7e37c7f9ad8688ef1ebb3f18ab086f8025554cdffe417cdcbc9099c4f984fb",
+   "parts": [
+    "BL-bogie-A-charcoal"
+   ],
+   "objects": [
+    "BL-bogie-A-charcoal [Table]"
+   ],
+   "scenes": [
+    "Table"
+   ],
+   "print_file": "BL-bogie-A-2.stl",
+   "print": "n12/gear/printset/kit-n12-e62fb58e/BL-bogie-A-2.stl",
+   "print_sha256": "efce8892c85672b6aeef75465912624d757aee7e6c6b189ed4a607a829920b0c",
+   "handoff_label": null,
+   "registered": "n12/gear/kitrows/kit-n12/BL-bogie-A__table__charcoal.stl",
+   "registered_sha256": "daaf45ba250b08d649cfc028523343ce5f4763625676b5705645a5d95fd72719",
+   "R_body_to_print": [
+    [
+     -1.0,
+     -1.0136954014375929e-10,
+     5.348917002475278e-16
+    ],
+    [
+     5.348979005634786e-16,
+     -6.116594399404887e-11,
+     1.0000000000000002
+    ],
+    [
+     -1.0136954014375949e-10,
+     1.0000000000000002,
+     6.116605099177027e-11
+    ]
+   ],
+   "t_body_to_print": [
+    714.3078135772498,
+    4.500000003212284,
+    18.90999998361768
+   ],
+   "rigid_copy": {
+    "det": 1.0,
+    "max_residual_mm": 8.925585008855605e-07,
+    "ok": true
+   },
+   "registration": {
+    "p50_mm": 1.331611061534935e-05,
+    "frac_within_1e3": 1.0,
+    "ok": true
+   },
+   "deviation": {
+    "facets": [
+     27648,
+     27648
+    ],
+    "vol": [
+     276.0846,
+     276.0846
+    ],
+    "area": [
+     384.8312,
+     384.8312
+    ],
+    "dvol_rel": 1.4875478416900586e-07,
+    "darea_rel": 1.5297975886483997e-07,
+    "dlam_rel": 3.8240589463253624e-08,
+    "rot_deg": 180.0,
+    "rot_det": 1.0,
+    "verts": [
+     13830,
+     13830
+    ],
+    "dmax_body_to_print": 3.250608949456578e-05,
+    "dmax_print_to_body": 3.250608949456578e-05,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 1.331611061534935e-05,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 1.331611061534935e-05,
+    "frac_print_on_body": 1.0,
+    "class": "SAME"
+   },
+   "seconds": 0.4,
+   "ok": true
+  },
+  {
+   "body_ref": "n12/gear/e1/prod/stl/body/BL-bogie-B__hang__alloy.stl",
+   "body_ref_sha256": "91b3280f778cf6c5e11ce49b3019918750f64dc81327bc94fcbe2167ff2f3d2c",
+   "parts": [
+    "BL-bogie-B-alloy"
+   ],
+   "objects": [
+    "BL-bogie-B-alloy [Stand]"
+   ],
+   "scenes": [
+    "Stand"
+   ],
+   "print_file": "BL-bogie-B-3.stl",
+   "print": "n12/gear/printset/kit-n12-e62fb58e/BL-bogie-B-3.stl",
+   "print_sha256": "d871335660d3f7ffc9818a47c6dc18b8c6dce07cc12c36424b2be3468c42a657",
+   "handoff_label": null,
+   "registered": "n12/gear/kitrows/kit-n12/BL-bogie-B__hang__alloy.stl",
+   "registered_sha256": "93d382aabd77a863b3cb53d6dadb3c654129cae7b459341686d66d0b720056c6",
+   "R_body_to_print": [
+    [
+     0.997564049590868,
+     2.5279909442169995e-08,
+     0.0697564833106436
+    ],
+    [
+     -0.06975648331064424,
+     2.566727898365598e-08,
+     0.9975640495908678
+    ],
+    [
+     2.342786972059363e-08,
+     -0.9999999999999996,
+     2.7368191990451152e-08
+    ]
+   ],
+   "t_body_to_print": [
+    139.65480414373005,
+    32.33499745380783,
+    -8.61000456670633
+   ],
+   "rigid_copy": {
+    "det": 1.0,
+    "max_residual_mm": 7.712178618717868e-06,
+    "ok": true
+   },
+   "registration": {
+    "p50_mm": 7.796733137166098e-06,
+    "frac_within_1e3": 1.0,
+    "ok": true
+   },
+   "deviation": {
+    "facets": [
+     22834,
+     22612
+    ],
+    "vol": [
+     134.5483,
+     134.5482
+    ],
+    "area": [
+     357.0833,
+     357.0833
+    ],
+    "dvol_rel": 3.8071357276332064e-07,
+    "darea_rel": 6.242325727510278e-08,
+    "dlam_rel": 1.295054618618249e-07,
+    "rot_deg": 90.07,
+    "rot_det": 1.0,
+    "verts": [
+     11314,
+     11314
+    ],
+    "dmax_body_to_print": 2.2795053935341197e-05,
+    "dmax_print_to_body": 2.2795053935341197e-05,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 7.796733137166098e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 7.796733137166098e-06,
+    "frac_print_on_body": 1.0,
+    "class": "SAME"
+   },
+   "seconds": 1.7,
+   "ok": true
+  },
+  {
+   "body_ref": "n12/gear/e1/prod/stl/body/BL-bogie-B__hang__charcoal.stl",
+   "body_ref_sha256": "a76989658ee711b1c6385a62c59abcd78070225ac30f7212b283d6bebdb45ac6",
+   "parts": [
+    "BL-bogie-B-charcoal"
+   ],
+   "objects": [
+    "BL-bogie-B-charcoal [Stand]"
+   ],
+   "scenes": [
+    "Stand"
+   ],
+   "print_file": "BL-bogie-B-2.stl",
+   "print": "n12/gear/printset/kit-n12-e62fb58e/BL-bogie-B-2.stl",
+   "print_sha256": "cff536c4f0ac7ecdcaee78bf025739a03c871467df95b59a0b4ab90a6433ab24",
+   "handoff_label": null,
+   "registered": "n12/gear/kitrows/kit-n12/BL-bogie-B__hang__charcoal.stl",
+   "registered_sha256": "250e2ee68ea0d249a75f62e47758369691db4cd3ddfb9cc30b173a41efa9415d",
+   "R_body_to_print": [
+    [
+     -0.9975640504076245,
+     -2.5063098919910833e-10,
+     -0.06975647163048344
+    ],
+    [
+     0.06975647163048343,
+     9.432100132604188e-10,
+     -0.9975640504076244
+    ],
+    [
+     3.158154625728655e-10,
+     -1.0,
+     -9.234292004856464e-10
+    ]
+   ],
+   "t_body_to_print": [
+    507.7451964928131,
+    13.319006863665985,
+    -8.61000007107494
+   ],
+   "rigid_copy": {
+    "det": 1.0,
+    "max_residual_mm": 7.650886638988557e-06,
+    "ok": true
+   },
+   "registration": {
+    "p50_mm": 7.786152233998546e-06,
+    "frac_within_1e3": 1.0,
+    "ok": true
+   },
+   "deviation": {
+    "facets": [
+     27648,
+     27648
+    ],
+    "vol": [
+     276.0847,
+     276.0846
+    ],
+    "area": [
+     384.8313,
+     384.8312
+    ],
+    "dvol_rel": 3.728615826644514e-07,
+    "darea_rel": 2.4540275334378166e-07,
+    "dlam_rel": 8.980888871625955e-08,
+    "rot_deg": 177.172,
+    "rot_det": 1.0,
+    "verts": [
+     13830,
+     13830
+    ],
+    "dmax_body_to_print": 2.2872734764532638e-05,
+    "dmax_print_to_body": 2.2872734764532638e-05,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 7.786152233998546e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 7.786152233998546e-06,
+    "frac_print_on_body": 1.0,
+    "class": "SAME"
+   },
+   "seconds": 0.3,
+   "ok": true
+  },
+  {
+   "body_ref": "n12/gear/e1/prod/stl/body/BL-bogie-B__table__alloy.stl",
+   "body_ref_sha256": "22d63aaf7d67f221761a4184967a8011be0caf846459c43646268d9acaf6f5df",
+   "parts": [
+    "BL-bogie-B-alloy"
+   ],
+   "objects": [
+    "BL-bogie-B-alloy [Table]"
+   ],
+   "scenes": [
+    "Table"
+   ],
+   "print_file": "BL-bogie-B-3.stl",
+   "print": "n12/gear/printset/kit-n12-e62fb58e/BL-bogie-B-3.stl",
+   "print_sha256": "d871335660d3f7ffc9818a47c6dc18b8c6dce07cc12c36424b2be3468c42a657",
+   "handoff_label": null,
+   "registered": "n12/gear/kitrows/kit-n12/BL-bogie-B__table__alloy.stl",
+   "registered_sha256": "fa5092d86cdaaae397070e7c13ae3cba553b56e163f9e627170fbcb9d73255e3",
+   "R_body_to_print": [
+    [
+     0.9999999999999999,
+     1.2142868865835746e-08,
+     3.5786445852345008e-09
+    ],
+    [
+     -3.5786447972197536e-09,
+     2.1587345507505992e-08,
+     1.0
+    ],
+    [
+     1.214286874523518e-08,
+     -1.0,
+     2.1587345133688984e-08
+    ]
+   ],
+   "t_body_to_print": [
+    139.44500001263492,
+    19.327002815685482,
+    -8.610002465739386
+   ],
+   "rigid_copy": {
+    "det": 1.0,
+    "max_residual_mm": 5.69620692045747e-07,
+    "ok": true
+   },
+   "registration": {
+    "p50_mm": 7.534496092152848e-06,
+    "frac_within_1e3": 1.0,
+    "ok": true
+   },
+   "deviation": {
+    "facets": [
+     22834,
+     22612
+    ],
+    "vol": [
+     134.5483,
+     134.5482
+    ],
+    "area": [
+     357.0832,
+     357.0833
+    ],
+    "dvol_rel": 2.6454223445320415e-07,
+    "darea_rel": 2.577992882432995e-07,
+    "dlam_rel": 1.2302122320078674e-07,
+    "rot_deg": 90.0,
+    "rot_det": 1.0,
+    "verts": [
+     11314,
+     11314
+    ],
+    "dmax_body_to_print": 2.3139110460633072e-05,
+    "dmax_print_to_body": 2.3139110460633072e-05,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 7.534496092152848e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 7.534496092152848e-06,
+    "frac_print_on_body": 1.0,
+    "class": "SAME"
+   },
+   "seconds": 2.3,
+   "ok": true
+  },
+  {
+   "body_ref": "n12/gear/e1/prod/stl/body/BL-bogie-B__table__charcoal.stl",
+   "body_ref_sha256": "bfe66fdffdca67242077a9306c69ed469e240e30e7db6f4ad13dc0e5f7077be6",
+   "parts": [
+    "BL-bogie-B-charcoal"
+   ],
+   "objects": [
+    "BL-bogie-B-charcoal [Table]"
+   ],
+   "scenes": [
+    "Table"
+   ],
+   "print_file": "BL-bogie-B-2.stl",
+   "print": "n12/gear/printset/kit-n12-e62fb58e/BL-bogie-B-2.stl",
+   "print_sha256": "cff536c4f0ac7ecdcaee78bf025739a03c871467df95b59a0b4ab90a6433ab24",
+   "handoff_label": null,
+   "registered": "n12/gear/kitrows/kit-n12/BL-bogie-B__table__charcoal.stl",
+   "registered_sha256": "05d321100d865342befe26d79393a1ab5c9857174a4ffe7c64cd78ae00f49d1e",
+   "R_body_to_print": [
+    [
+     1.0,
+     9.350816618000283e-10,
+     -6.426772823325264e-16
+    ],
+    [
+     6.417991544791752e-16,
+     9.390921453106415e-10,
+     1.0000000000000002
+    ],
+    [
+     9.350816618000292e-10,
+     -0.9999999999999998,
+     9.390923870717442e-10
+    ]
+   ],
+   "t_body_to_print": [
+    139.44500003615926,
+    19.32699996708136,
+    -8.610000191559768
+   ],
+   "rigid_copy": {
+    "det": 1.0,
+    "max_residual_mm": 5.187234308273666e-07,
+    "ok": true
+   },
+   "registration": {
+    "p50_mm": 7.387622046288979e-06,
+    "frac_within_1e3": 1.0,
+    "ok": true
+   },
+   "deviation": {
+    "facets": [
+     27648,
+     27648
+    ],
+    "vol": [
+     276.0847,
+     276.0846
+    ],
+    "area": [
+     384.8313,
+     384.8312
+    ],
+    "dvol_rel": 2.5330382861169256e-07,
+    "darea_rel": 1.57398071446198e-07,
+    "dlam_rel": 7.537446008997237e-08,
+    "rot_deg": 90.0,
+    "rot_det": 1.0,
+    "verts": [
+     13830,
+     13830
+    ],
+    "dmax_body_to_print": 2.2578237017530636e-05,
+    "dmax_print_to_body": 2.2578237017530636e-05,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 7.387622046288979e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 7.387622046288979e-06,
+    "frac_print_on_body": 1.0,
+    "class": "SAME"
+   },
+   "seconds": 0.4,
+   "ok": true
+  },
+  {
+   "body_ref": "n12/gear/e1/prod/stl/body/BL-leg-lower__fixed__alloy.stl",
+   "body_ref_sha256": "8e41cd044a314576031cb7763470371e1e4336aa31e1be358c4ce62117a24402",
+   "parts": [
+    "BL-leg-lower-alloy"
+   ],
+   "objects": [
+    "BL-leg-lower-alloy [Stand]",
+    "BL-leg-lower-alloy [Table]"
+   ],
+   "scenes": [
+    "Stand",
+    "Table"
+   ],
+   "print_file": "BL-leg-lower-3.stl",
+   "print": "n12/gear/printset/kit-n12-e62fb58e/BL-leg-lower-3.stl",
+   "print_sha256": "18c259d1c1c8a88a5b88bdc64667564ae7836e8462e0e5eefad4306960e5b907",
+   "handoff_label": null,
+   "registered": "n12/gear/kitrows/kit-n12/BL-leg-lower__fixed__alloy.stl",
+   "registered_sha256": "62dec9f2c25fbbead95407eed9d5943a40a4e390b504ab3830bb280e696d5044",
+   "R_body_to_print": [
+    [
+     -0.9999999999999831,
+     7.139345489218767e-08,
+     1.6854655044853866e-07
+    ],
+    [
+     -1.6854655226337073e-07,
+     -2.3897094042851052e-08,
+     -0.9999999999999856
+    ],
+    [
+     -7.13934509288805e-08,
+     -0.9999999999999973,
+     2.389710579420168e-08
+    ]
+   ],
+   "t_body_to_print": [
+    523.921566052004,
+    15.62703107647641,
+    -12.70998691501617
+   ],
+   "rigid_copy": {
+    "det": 1.0,
+    "max_residual_mm": 8.977264558378828e-07,
+    "ok": true
+   },
+   "registration": {
+    "p50_mm": 4.6252639818741745e-06,
+    "frac_within_1e3": 1.0,
+    "ok": true
+   },
+   "deviation": {
+    "facets": [
+     3000,
+     2904
+    ],
+    "vol": [
+     36.9522,
+     36.9522
+    ],
+    "area": [
+     129.9983,
+     129.9983
+    ],
+    "dvol_rel": 7.424217339837317e-07,
+    "darea_rel": 6.435405052694589e-07,
+    "dlam_rel": 2.430347926308092e-06,
+    "rot_deg": 180.0,
+    "rot_det": 1.0,
+    "verts": [
+     1452,
+     1452
+    ],
+    "dmax_body_to_print": 1.9797930183227048e-05,
+    "dmax_print_to_body": 1.9797930183227048e-05,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 4.6252639818741745e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 4.6252639818741745e-06,
+    "frac_print_on_body": 1.0,
+    "class": "SAME"
+   },
+   "seconds": 0.2,
+   "ok": true
+  },
+  {
+   "body_ref": "n12/gear/e1/prod/stl/body/BL-leg-upper__fixed__white.stl",
+   "body_ref_sha256": "9b879dbdb57aed9d94a394f0753c5437920319acde42c8f1460d1079292a36c0",
+   "parts": [
+    "BL-leg-upper-white"
+   ],
+   "objects": [
+    "BL-leg-upper-white [Stand]",
+    "BL-leg-upper-white [Table]"
+   ],
+   "scenes": [
+    "Stand",
+    "Table"
+   ],
+   "print_file": "BL-leg-upper-1.stl",
+   "print": "n12/gear/printset/kit-n12-e62fb58e/BL-leg-upper-1.stl",
+   "print_sha256": "c3e93bf8cbd98e5958a19f3759fe130fa298f276db935591098552d083825938",
+   "handoff_label": null,
+   "registered": "n12/gear/kitrows/kit-n12/BL-leg-upper__fixed__white.stl",
+   "registered_sha256": "d66b77a2961a24aaf3cb5bd81001e06b8061ac140800825ccbcd04b1aa5b9d74",
+   "R_body_to_print": [
+    [
+     0.9999999999999958,
+     -7.119449720651136e-08,
+     -4.894960189306086e-08
+    ],
+    [
+     7.119449655525358e-08,
+     0.9999999999999973,
+     -1.1206052445970989e-08
+    ],
+    [
+     4.8949602593495456e-08,
+     1.120604881110765e-08,
+     0.9999999999999987
+    ]
+   ],
+   "t_body_to_print": [
+    -126.56767946172985,
+    19.459986955738408,
+    -7.927008952894868
+   ],
+   "rigid_copy": {
+    "det": 1.0,
+    "max_residual_mm": 6.928689101545655e-06,
+    "ok": true
+   },
+   "registration": {
+    "p50_mm": 5.044598014919243e-06,
+    "frac_within_1e3": 1.0,
+    "ok": true
+   },
+   "deviation": {
+    "facets": [
+     6562,
+     6562
+    ],
+    "vol": [
+     37.7701,
+     37.7702
+    ],
+    "area": [
+     103.1468,
+     103.1469
+    ],
+    "dvol_rel": 2.6499360719756883e-06,
+    "darea_rel": 6.760999344016312e-07,
+    "dlam_rel": 1.1377039387632447e-06,
+    "rot_deg": 0.0,
+    "rot_det": 1.0,
+    "verts": [
+     3283,
+     3283
+    ],
+    "dmax_body_to_print": 9.136022327068985e-06,
+    "dmax_print_to_body": 9.136022327068985e-06,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 5.044598014919243e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 5.044598014919243e-06,
+    "frac_print_on_body": 1.0,
+    "class": "SAME"
+   },
+   "seconds": 0.5,
+   "ok": true
+  },
+  {
+   "body_ref": "n12/gear/e1/prod/stl/body/BR-bogie-A__hang__alloy.stl",
+   "body_ref_sha256": "fa9aaf50e9f2483a029936e8f63da972274498dabf62f781b7efdaa346a1da17",
+   "parts": [
+    "BR-bogie-A-alloy"
+   ],
+   "objects": [
+    "BR-bogie-A-alloy [Stand]"
+   ],
+   "scenes": [
+    "Stand"
+   ],
+   "print_file": "BR-bogie-A-3.stl",
+   "print": "n12/gear/printset/kit-n12-e62fb58e/BR-bogie-A-3.stl",
+   "print_sha256": "4c3d66c582049afdecde045383b6cd61f1366b32512254fadb3eeca8506bd234",
+   "handoff_label": null,
+   "registered": "n12/gear/kitrows/kit-n12/BR-bogie-A__hang__alloy.stl",
+   "registered_sha256": "0142dff6b24c5e670bb63d76489cc66dcd2c2cbf6652c2ecf2cb1d0373c78217",
+   "R_body_to_print": [
+    [
+     0.9975640501984238,
+     3.3240726607543545e-08,
+     0.06975647462219071
+    ],
+    [
+     -0.06975647462218967,
+     -3.216992596826841e-08,
+     0.9975640501984238
+    ],
+    [
+     3.540381445475693e-08,
+     -0.9999999999999996,
+     -2.9772806331429535e-08
+    ]
+   ],
+   "t_body_to_print": [
+    288.00761819433046,
+    17.507994352392473,
+    18.909993592916464
+   ],
+   "rigid_copy": {
+    "det": 1.0,
+    "max_residual_mm": 7.802906415261049e-06,
+    "ok": true
+   },
+   "registration": {
+    "p50_mm": 7.790472649774081e-06,
+    "frac_within_1e3": 1.0,
+    "ok": true
+   },
+   "deviation": {
+    "facets": [
+     23230,
+     23008
+    ],
+    "vol": [
+     154.8737,
+     154.8737
+    ],
+    "area": [
+     371.171,
+     371.171
+    ],
+    "dvol_rel": 2.161565060670998e-07,
+    "darea_rel": 7.407240839033859e-08,
+    "dlam_rel": 1.1881695473263821e-07,
+    "rot_deg": 90.07,
+    "rot_det": 1.0,
+    "verts": [
+     11512,
+     11512
+    ],
+    "dmax_body_to_print": 2.283709659290567e-05,
+    "dmax_print_to_body": 2.283709659290567e-05,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 7.790472649774081e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 7.790472649774081e-06,
+    "frac_print_on_body": 1.0,
+    "class": "SAME"
+   },
+   "seconds": 1.6,
+   "ok": true
+  },
+  {
+   "body_ref": "n12/gear/e1/prod/stl/body/BR-bogie-A__hang__charcoal.stl",
+   "body_ref_sha256": "2415b664d8af7b045afdd1774c99e17fbe10c61c7c550fef1eeee98ac5e6b897",
+   "parts": [
+    "BR-bogie-A-charcoal"
+   ],
+   "objects": [
+    "BR-bogie-A-charcoal [Stand]"
+   ],
+   "scenes": [
+    "Stand"
+   ],
+   "print_file": "BR-bogie-A-2.stl",
+   "print": "n12/gear/printset/kit-n12-e62fb58e/BR-bogie-A-2.stl",
+   "print_sha256": "7a6de834c32e4323cd4110a852a3bda08285bb2bdd72c8bcaf38dba008675dbf",
+   "handoff_label": null,
+   "registered": "n12/gear/kitrows/kit-n12/BR-bogie-A__hang__charcoal.stl",
+   "registered_sha256": "0142be409697d86ee53598d01fd696f3dd9d727c29379a2be8a89fdab2efee0b",
+   "R_body_to_print": [
+    [
+     0.9975640504076243,
+     1.7537232030712278e-10,
+     0.06975647163048283
+    ],
+    [
+     -0.06975647163048283,
+     -1.165306385926163e-10,
+     0.9975640504076247
+    ],
+    [
+     1.830738792273437e-10,
+     -1.0,
+     -1.0401329094134052e-10
+    ]
+   ],
+   "t_body_to_print": [
+    288.0076186036655,
+    17.50799310701271,
+    18.909999931769505
+   ],
+   "rigid_copy": {
+    "det": 1.0,
+    "max_residual_mm": 7.679528832720547e-06,
+    "ok": true
+   },
+   "registration": {
+    "p50_mm": 7.796867192219272e-06,
+    "frac_within_1e3": 1.0,
+    "ok": true
+   },
+   "deviation": {
+    "facets": [
+     27648,
+     27648
+    ],
+    "vol": [
+     276.0847,
+     276.0846
+    ],
+    "area": [
+     384.8313,
+     384.8312
+    ],
+    "dvol_rel": 1.2111421373858598e-07,
+    "darea_rel": 2.0834070971882078e-07,
+    "dlam_rel": 6.721600755077244e-08,
+    "rot_deg": 90.07,
+    "rot_det": 1.0,
+    "verts": [
+     13830,
+     13830
+    ],
+    "dmax_body_to_print": 2.245370424719641e-05,
+    "dmax_print_to_body": 2.245370424719641e-05,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 7.796867192219272e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 7.796867192219272e-06,
+    "frac_print_on_body": 1.0,
+    "class": "SAME"
+   },
+   "seconds": 0.4,
+   "ok": true
+  },
+  {
+   "body_ref": "n12/gear/e1/prod/stl/body/BR-bogie-A__table__alloy.stl",
+   "body_ref_sha256": "f85f3c045efda9665d98ec81970b0e91063951097eac639f48ee75bc7bfc24dd",
+   "parts": [
+    "BR-bogie-A-alloy"
+   ],
+   "objects": [
+    "BR-bogie-A-alloy [Table]"
+   ],
+   "scenes": [
+    "Table"
+   ],
+   "print_file": "BR-bogie-A-3.stl",
+   "print": "n12/gear/printset/kit-n12-e62fb58e/BR-bogie-A-3.stl",
+   "print_sha256": "4c3d66c582049afdecde045383b6cd61f1366b32512254fadb3eeca8506bd234",
+   "handoff_label": null,
+   "registered": "n12/gear/kitrows/kit-n12/BR-bogie-A__table__alloy.stl",
+   "registered_sha256": "1e1c11f1b7fc6f305a23eda35ead36e57a932a8350fa805fd764be326533ff3c",
+   "R_body_to_print": [
+    [
+     1.0,
+     1.5055813554835706e-08,
+     -2.4756193303873677e-09
+    ],
+    [
+     2.475619907523154e-09,
+     -3.623269917363486e-08,
+     0.9999999999999993
+    ],
+    [
+     1.5055813457065526e-08,
+     -0.9999999999999993,
+     -3.623269906327664e-08
+    ]
+   ],
+   "t_body_to_print": [
+    287.7978146774592,
+    4.5000003124872325,
+    18.90999737878422
+   ],
+   "rigid_copy": {
+    "det": 1.0,
+    "max_residual_mm": 1.0000806664463884e-06,
+    "ok": true
+   },
+   "registration": {
+    "p50_mm": 6.212086406705452e-06,
+    "frac_within_1e3": 1.0,
+    "ok": true
+   },
+   "deviation": {
+    "facets": [
+     23230,
+     23008
+    ],
+    "vol": [
+     154.8737,
+     154.8737
+    ],
+    "area": [
+     371.1709,
+     371.171
+    ],
+    "dvol_rel": 1.8681688894020555e-09,
+    "darea_rel": 2.357352868002328e-07,
+    "dlam_rel": 1.327859077945984e-07,
+    "rot_deg": 90.0,
+    "rot_det": 1.0,
+    "verts": [
+     11512,
+     11512
+    ],
+    "dmax_body_to_print": 2.147078040885107e-05,
+    "dmax_print_to_body": 2.147078040885107e-05,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 6.212086406705452e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 6.212086406705452e-06,
+    "frac_print_on_body": 1.0,
+    "class": "SAME"
+   },
+   "seconds": 2.8,
+   "ok": true
+  },
+  {
+   "body_ref": "n12/gear/e1/prod/stl/body/BR-bogie-A__table__charcoal.stl",
+   "body_ref_sha256": "27c40e2243691c49be29f1ed1979a059a47e0d444ddab969ef5a4ec084cdf256",
+   "parts": [
+    "BR-bogie-A-charcoal"
+   ],
+   "objects": [
+    "BR-bogie-A-charcoal [Table]"
+   ],
+   "scenes": [
+    "Table"
+   ],
+   "print_file": "BR-bogie-A-2.stl",
+   "print": "n12/gear/printset/kit-n12-e62fb58e/BR-bogie-A-2.stl",
+   "print_sha256": "7a6de834c32e4323cd4110a852a3bda08285bb2bdd72c8bcaf38dba008675dbf",
+   "handoff_label": null,
+   "registered": "n12/gear/kitrows/kit-n12/BR-bogie-A__table__charcoal.stl",
+   "registered_sha256": "a9124376e463b770246cfe266712b6fe00627ac3afa860d416754cff5c8df459",
+   "R_body_to_print": [
+    [
+     -1.0,
+     -1.0103403249417027e-09,
+     -2.1709586972848652e-16
+    ],
+    [
+     2.1720944500054906e-16,
+     -1.124128504962546e-10,
+     -1.0
+    ],
+    [
+     1.0103403249417025e-09,
+     -1.0000000000000002,
+     1.1241286406612823e-10
+    ]
+   ],
+   "t_body_to_print": [
+    656.30781509295,
+    11.500000003483962,
+    18.909999778600213
+   ],
+   "rigid_copy": {
+    "det": 1.0,
+    "max_residual_mm": 8.925254307183977e-07,
+    "ok": true
+   },
+   "registration": {
+    "p50_mm": 1.4781401569428012e-05,
+    "frac_within_1e3": 1.0,
+    "ok": true
+   },
+   "deviation": {
+    "facets": [
+     27648,
+     27648
+    ],
+    "vol": [
+     276.0846,
+     276.0846
+    ],
+    "area": [
+     384.8312,
+     384.8312
+    ],
+    "dvol_rel": 1.5565594187051548e-09,
+    "darea_rel": 1.2034193014093746e-07,
+    "dlam_rel": 5.2782425148880204e-08,
+    "rot_deg": 180.0,
+    "rot_det": 1.0,
+    "verts": [
+     13830,
+     13830
+    ],
+    "dmax_body_to_print": 1.5769089222277784e-05,
+    "dmax_print_to_body": 1.5769089222277784e-05,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 1.4781401569428012e-05,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 1.4781401569428012e-05,
+    "frac_print_on_body": 1.0,
+    "class": "SAME"
+   },
+   "seconds": 0.4,
+   "ok": true
+  },
+  {
+   "body_ref": "n12/gear/e1/prod/stl/body/BR-bogie-B__hang__alloy.stl",
+   "body_ref_sha256": "46791463be572ecb65bba0dc01f8e4e52127556a8919d6285baf9404b4231fe7",
+   "parts": [
+    "BR-bogie-B-alloy"
+   ],
+   "objects": [
+    "BR-bogie-B-alloy [Stand]"
+   ],
+   "scenes": [
+    "Stand"
+   ],
+   "print_file": "BR-bogie-B-3.stl",
+   "print": "n12/gear/printset/kit-n12-e62fb58e/BR-bogie-B-3.stl",
+   "print_sha256": "300eacb72b1225b37a8c5a1b88f416cb48e499f2789d7b265342db76dc58dea0",
+   "handoff_label": null,
+   "registered": "n12/gear/kitrows/kit-n12/BR-bogie-B__hang__alloy.stl",
+   "registered_sha256": "591ce98d2101a90a71ad5812907e7e81d760bfdb64d3e3740cbc827365f4f256",
+   "R_body_to_print": [
+    [
+     0.9975640499265269,
+     -1.966214405984694e-08,
+     0.06975647851049366
+    ],
+    [
+     0.06975647851049414,
+     2.5881369893877496e-08,
+     -0.9975640499265271
+    ],
+    [
+     1.7808854790163364e-08,
+     0.9999999999999999,
+     2.7189885676293102e-08
+    ]
+   ],
+   "t_body_to_print": [
+    317.0076190321827,
+    -1.507994672155922,
+    -8.610003526133793
+   ],
+   "rigid_copy": {
+    "det": 1.0,
+    "max_residual_mm": 7.764727970053093e-06,
+    "ok": true
+   },
+   "registration": {
+    "p50_mm": 7.848090601020359e-06,
+    "frac_within_1e3": 1.0,
+    "ok": true
+   },
+   "deviation": {
+    "facets": [
+     22830,
+     22608
+    ],
+    "vol": [
+     134.5483,
+     134.5483
+    ],
+    "area": [
+     357.0833,
+     357.0832
+    ],
+    "dvol_rel": 2.966638924427517e-07,
+    "darea_rel": 1.5983346663578105e-07,
+    "dlam_rel": 6.481330887008198e-08,
+    "rot_deg": 90.07,
+    "rot_det": 1.0,
+    "verts": [
+     11312,
+     11312
+    ],
+    "dmax_body_to_print": 2.2883062613595326e-05,
+    "dmax_print_to_body": 2.2883062613595326e-05,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 7.848090601020359e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 7.848090601020359e-06,
+    "frac_print_on_body": 1.0,
+    "class": "SAME"
+   },
+   "seconds": 2.3,
+   "ok": true
+  },
+  {
+   "body_ref": "n12/gear/e1/prod/stl/body/BR-bogie-B__hang__charcoal.stl",
+   "body_ref_sha256": "aff7949ac6c1fd604588f1520fef4d09491b9b8381c61923197362a690ae5f0a",
+   "parts": [
+    "BR-bogie-B-charcoal"
+   ],
+   "objects": [
+    "BR-bogie-B-charcoal [Stand]"
+   ],
+   "scenes": [
+    "Stand"
+   ],
+   "print_file": "BR-bogie-B-2.stl",
+   "print": "n12/gear/printset/kit-n12-e62fb58e/BR-bogie-B-2.stl",
+   "print_sha256": "0359ba9f69a470d3c22c82e8d088cd3e35f4ca1a6d6d5a8344f4980edd995315",
+   "handoff_label": null,
+   "registered": "n12/gear/kitrows/kit-n12/BR-bogie-B__hang__charcoal.stl",
+   "registered_sha256": "e47af944bbdeb22d51d71a0572102d447611f618fc1ca4b5e8c88c03b1f238d9",
+   "R_body_to_print": [
+    [
+     -0.9975640504076247,
+     4.600741274049233e-11,
+     -0.06975647163048275
+    ],
+    [
+     -0.06975647163048275,
+     1.1652989283988272e-10,
+     0.9975640504076245
+    ],
+    [
+     5.4024073181640517e-11,
+     1.0,
+     -1.1303697474653583e-10
+    ]
+   ],
+   "t_body_to_print": [
+    685.0980111290793,
+    17.507993103805774,
+    -8.610000025554886
+   ],
+   "rigid_copy": {
+    "det": 1.0,
+    "max_residual_mm": 7.650403444129233e-06,
+    "ok": true
+   },
+   "registration": {
+    "p50_mm": 8.038120145331136e-06,
+    "frac_within_1e3": 1.0,
+    "ok": true
+   },
+   "deviation": {
+    "facets": [
+     27648,
+     27648
+    ],
+    "vol": [
+     276.0847,
+     276.0846
+    ],
+    "area": [
+     384.8313,
+     384.8312
+    ],
+    "dvol_rel": 3.573790862241784e-07,
+    "darea_rel": 2.980707132441509e-07,
+    "dlam_rel": 1.7287634449118178e-07,
+    "rot_deg": 177.172,
+    "rot_det": 1.0,
+    "verts": [
+     13830,
+     13830
+    ],
+    "dmax_body_to_print": 3.619807382059882e-05,
+    "dmax_print_to_body": 3.619807382059882e-05,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 8.038120145331136e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 8.038120145331136e-06,
+    "frac_print_on_body": 1.0,
+    "class": "SAME"
+   },
+   "seconds": 0.4,
+   "ok": true
+  },
+  {
+   "body_ref": "n12/gear/e1/prod/stl/body/BR-bogie-B__table__alloy.stl",
+   "body_ref_sha256": "28e036b3d84768e586a1cdbb088b7d3aff5fa9e3cbdbdc166b9c090211ee7b36",
+   "parts": [
+    "BR-bogie-B-alloy"
+   ],
+   "objects": [
+    "BR-bogie-B-alloy [Table]"
+   ],
+   "scenes": [
+    "Table"
+   ],
+   "print_file": "BR-bogie-B-3.stl",
+   "print": "n12/gear/printset/kit-n12-e62fb58e/BR-bogie-B-3.stl",
+   "print_sha256": "300eacb72b1225b37a8c5a1b88f416cb48e499f2789d7b265342db76dc58dea0",
+   "handoff_label": null,
+   "registered": "n12/gear/kitrows/kit-n12/BR-bogie-B__table__alloy.stl",
+   "registered_sha256": "00941bfb2945a7832e183f6cbde4adb31b1a9a867d0993b07475d426b36eac24",
+   "R_body_to_print": [
+    [
+     1.0000000000000004,
+     -7.096106168068229e-09,
+     -1.4996591388499072e-09
+    ],
+    [
+     -1.4996589767841891e-09,
+     2.1819160945256112e-08,
+     -1.0
+    ],
+    [
+     7.096106147130854e-09,
+     1.0000000000000004,
+     2.1819160644920288e-08
+    ]
+   ],
+   "t_body_to_print": [
+    316.79781495866825,
+    11.500000015199044,
+    -8.61000153256647
+   ],
+   "rigid_copy": {
+    "det": 1.0,
+    "max_residual_mm": 6.285030478244136e-07,
+    "ok": true
+   },
+   "registration": {
+    "p50_mm": 6.21054061636065e-06,
+    "frac_within_1e3": 1.0,
+    "ok": true
+   },
+   "deviation": {
+    "facets": [
+     22830,
+     22608
+    ],
+    "vol": [
+     134.5483,
+     134.5483
+    ],
+    "area": [
+     357.0832,
+     357.0832
+    ],
+    "dvol_rel": 1.6935981087329055e-07,
+    "darea_rel": 1.6381638894399413e-07,
+    "dlam_rel": 1.88718551695013e-07,
+    "rot_deg": 90.0,
+    "rot_det": 1.0,
+    "verts": [
+     11312,
+     11312
+    ],
+    "dmax_body_to_print": 2.145416213207212e-05,
+    "dmax_print_to_body": 2.145416213207212e-05,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 6.21054061636065e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 6.21054061636065e-06,
+    "frac_print_on_body": 1.0,
+    "class": "SAME"
+   },
+   "seconds": 2.9,
+   "ok": true
+  },
+  {
+   "body_ref": "n12/gear/e1/prod/stl/body/BR-bogie-B__table__charcoal.stl",
+   "body_ref_sha256": "f9399e54b347cdeca1a13bd50e82197219e89459b6fa395a669c6c131f100b4f",
+   "parts": [
+    "BR-bogie-B-charcoal"
+   ],
+   "objects": [
+    "BR-bogie-B-charcoal [Table]"
+   ],
+   "scenes": [
+    "Table"
+   ],
+   "print_file": "BR-bogie-B-2.stl",
+   "print": "n12/gear/printset/kit-n12-e62fb58e/BR-bogie-B-2.stl",
+   "print_sha256": "0359ba9f69a470d3c22c82e8d088cd3e35f4ca1a6d6d5a8344f4980edd995315",
+   "handoff_label": null,
+   "registered": "n12/gear/kitrows/kit-n12/BR-bogie-B__table__charcoal.stl",
+   "registered_sha256": "b16ededff8359b9bb64a74b17c11c033967f63fb82380f1ccac0c8bd57d6701f",
+   "R_body_to_print": [
+    [
+     1.0,
+     -1.215424243984079e-09,
+     1.1065824969169121e-11
+    ],
+    [
+     1.1065825106252105e-11,
+     1.1301598920556846e-10,
+     -1.0
+    ],
+    [
+     1.215424243990518e-09,
+     1.0,
+     1.130158576898642e-10
+    ]
+   ],
+   "t_body_to_print": [
+    316.79781460363057,
+    11.499999998400398,
+    -8.610000240300065
+   ],
+   "rigid_copy": {
+    "det": 1.0,
+    "max_residual_mm": 5.015337378866968e-07,
+    "ok": true
+   },
+   "registration": {
+    "p50_mm": 8.80463129975346e-06,
+    "frac_within_1e3": 1.0,
+    "ok": true
+   },
+   "deviation": {
+    "facets": [
+     27648,
+     27648
+    ],
+    "vol": [
+     276.0847,
+     276.0846
+    ],
+    "area": [
+     384.8313,
+     384.8312
+    ],
+    "dvol_rel": 2.3782132990858397e-07,
+    "darea_rel": 2.1006603612930537e-07,
+    "dlam_rel": 1.5844191311365407e-07,
+    "rot_deg": 90.0,
+    "rot_det": 1.0,
+    "verts": [
+     13830,
+     13830
+    ],
+    "dmax_body_to_print": 3.697647805768021e-05,
+    "dmax_print_to_body": 3.697647805768021e-05,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 8.80463129975346e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 8.80463129975346e-06,
+    "frac_print_on_body": 1.0,
+    "class": "SAME"
+   },
+   "seconds": 0.4,
+   "ok": true
+  },
+  {
+   "body_ref": "n12/gear/e1/prod/stl/body/BR-leg-lower__fixed__alloy.stl",
+   "body_ref_sha256": "7a2652a00a1a64bc5ce327913d4e48e8ba47461ab66c2d9b72750460f4ea6db1",
+   "parts": [
+    "BR-leg-lower-alloy"
+   ],
+   "objects": [
+    "BR-leg-lower-alloy [Stand]",
+    "BR-leg-lower-alloy [Table]"
+   ],
+   "scenes": [
+    "Stand",
+    "Table"
+   ],
+   "print_file": "BR-leg-lower-3.stl",
+   "print": "n12/gear/printset/kit-n12-e62fb58e/BR-leg-lower-3.stl",
+   "print_sha256": "5784360b27003080ebe172d241b13f0f2beec28d685879277b3c4baee85669ed",
+   "handoff_label": null,
+   "registered": "n12/gear/kitrows/kit-n12/BR-leg-lower__fixed__alloy.stl",
+   "registered_sha256": "000b546712dc4e06623e28ad663f29f0f138f777faef83e5da7b641f0e0bf560",
+   "R_body_to_print": [
+    [
+     0.999999999999993,
+     4.149621729835872e-08,
+     -1.0692188216065066e-07
+    ],
+    [
+     -1.0692188320001509e-07,
+     2.7001494384182116e-08,
+     -0.9999999999999932
+    ],
+    [
+     -4.1496214395198017e-08,
+     0.9999999999999986,
+     2.7001499036671817e-08
+    ]
+   ],
+   "t_body_to_print": [
+    130.29471890351385,
+    15.627019546796618,
+    -12.70999250196108
+   ],
+   "rigid_copy": {
+    "det": 1.0,
+    "max_residual_mm": 6.795551736193756e-07,
+    "ok": true
+   },
+   "registration": {
+    "p50_mm": 9.998350610811923e-06,
+    "frac_within_1e3": 1.0,
+    "ok": true
+   },
+   "deviation": {
+    "facets": [
+     3000,
+     2904
+    ],
+    "vol": [
+     36.9522,
+     36.9522
+    ],
+    "area": [
+     129.9983,
+     129.9983
+    ],
+    "dvol_rel": 6.861178531974425e-07,
+    "darea_rel": 6.661011134701253e-08,
+    "dlam_rel": 1.9037785181714737e-06,
+    "rot_deg": 90.0,
+    "rot_det": 1.0,
+    "verts": [
+     1452,
+     1452
+    ],
+    "dmax_body_to_print": 2.0531921709106673e-05,
+    "dmax_print_to_body": 2.0531921709106673e-05,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 9.998350610811923e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 9.998350610811923e-06,
+    "frac_print_on_body": 1.0,
+    "class": "SAME"
+   },
+   "seconds": 0.1,
+   "ok": true
+  },
+  {
+   "body_ref": "n12/gear/e1/prod/stl/body/BR-leg-upper__fixed__white.stl",
+   "body_ref_sha256": "8810ae4bffe55b91537ea26ebd0d10b8cf3c830b79514f19951430d0e192bdeb",
+   "parts": [
+    "BR-leg-upper-white"
+   ],
+   "objects": [
+    "BR-leg-upper-white [Stand]",
+    "BR-leg-upper-white [Table]"
+   ],
+   "scenes": [
+    "Stand",
+    "Table"
+   ],
+   "print_file": "BR-leg-upper-1.stl",
+   "print": "n12/gear/printset/kit-n12-e62fb58e/BR-leg-upper-1.stl",
+   "print_sha256": "b24112008586b3718c6381a7cf00fa9e20d3e89a3cada80d33830d8208eff69d",
+   "handoff_label": null,
+   "registered": "n12/gear/kitrows/kit-n12/BR-leg-upper__fixed__white.stl",
+   "registered_sha256": "10f42602c5ced0d82ec7bd471975097c32017ef423ef44699c80fc98e18da1bc",
+   "R_body_to_print": [
+    [
+     0.9999999999999958,
+     7.955986168684352e-08,
+     -3.665042769296283e-08
+    ],
+    [
+     -7.955986158132517e-08,
+     0.9999999999999967,
+     9.94565842799061e-09
+    ],
+    [
+     3.6650428560103254e-08,
+     -9.945655299326006e-09,
+     0.9999999999999991
+    ]
+   ],
+   "t_body_to_print": [
+    -137.24902201266576,
+    -6.856292599238714,
+    -7.927006695553013
+   ],
+   "rigid_copy": {
+    "det": 1.0,
+    "max_residual_mm": 5.869725256222682e-06,
+    "ok": true
+   },
+   "registration": {
+    "p50_mm": 2.2481737289911144e-06,
+    "frac_within_1e3": 1.0,
+    "ok": true
+   },
+   "deviation": {
+    "facets": [
+     6562,
+     6562
+    ],
+    "vol": [
+     37.7701,
+     37.7702
+    ],
+    "area": [
+     103.1468,
+     103.1469
+    ],
+    "dvol_rel": 2.8272004291907954e-06,
+    "darea_rel": 7.048043950575135e-07,
+    "dlam_rel": 1.3439444147317318e-06,
+    "rot_deg": 0.0,
+    "rot_det": 1.0,
+    "verts": [
+     3283,
+     3283
+    ],
+    "dmax_body_to_print": 9.463466627491154e-06,
+    "dmax_print_to_body": 9.463466627491154e-06,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 2.2481737289911144e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 2.2481737289911144e-06,
+    "frac_print_on_body": 1.0,
+    "class": "SAME"
+   },
+   "seconds": 0.3,
+   "ok": true
+  },
+  {
+   "body_ref": "n12/gear/e1/prod/stl/body/N-leg__fixed__alloy.stl",
+   "body_ref_sha256": "d8f2fda560183ada0572f996f662a446160b2ebc30a96818ce89d86ec8fdc61f",
+   "parts": [
+    "N-leg-alloy"
+   ],
+   "objects": [
+    "N-leg-alloy [Stand]",
+    "N-leg-alloy [Table]"
+   ],
+   "scenes": [
+    "Stand",
+    "Table"
+   ],
+   "print_file": "N-leg-3.stl",
+   "print": "n12/gear/printset/kit-n12-e62fb58e/N-leg-3.stl",
+   "print_sha256": "16e0da45c3bf62b35d00d9af9ae87b18044adb612eb84765ef2bbd5e8e191ffb",
+   "handoff_label": null,
+   "registered": "n12/gear/kitrows/kit-n12/N-leg__fixed__alloy.stl",
+   "registered_sha256": "022a9d4fd52ae0fb3dc5428f18353c6efa8fc596742579bb40ad421754b36188",
+   "R_body_to_print": [
+    [
+     0.9999999999999982,
+     1.3156434041102336e-09,
+     6.382856152280274e-08
+    ],
+    [
+     -1.3156439137528176e-09,
+     1.0000000000000004,
+     4.643971159661463e-09
+    ],
+    [
+     -6.382856143627436e-08,
+     -4.643970853895233e-09,
+     0.9999999999999984
+    ]
+   ],
+   "t_body_to_print": [
+    12.237378589538984,
+    7.599999948933992,
+    -2.7249983920039127
+   ],
+   "rigid_copy": {
+    "det": 1.0,
+    "max_residual_mm": 2.0211066930138575e-07,
+    "ok": true
+   },
+   "registration": {
+    "p50_mm": 1.6581396322606096e-06,
+    "frac_within_1e3": 1.0,
+    "ok": true
+   },
+   "deviation": {
+    "facets": [
+     804,
+     804
+    ],
+    "vol": [
+     13.5984,
+     13.5984
+    ],
+    "area": [
+     51.2499,
+     51.2499
+    ],
+    "dvol_rel": 1.5204087911812665e-07,
+    "darea_rel": 1.3348360928582386e-08,
+    "dlam_rel": 1.393440079599638e-07,
+    "rot_deg": 0.0,
+    "rot_det": 1.0,
+    "verts": [
+     402,
+     402
+    ],
+    "dmax_body_to_print": 2.234758078915031e-06,
+    "dmax_print_to_body": 2.234758078915031e-06,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 1.6581396322606096e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 1.6581396322606096e-06,
+    "frac_print_on_body": 1.0,
+    "class": "SAME"
+   },
+   "seconds": 0.0,
+   "ok": true
+  },
+  {
+   "body_ref": "n12/gear/e1/prod/stl/body/N-leg__fixed__white.stl",
+   "body_ref_sha256": "8039ec73faf76c47a0039a9ae706253fd806f5ebfd4dfdebf571409dce60c429",
+   "parts": [
+    "N-leg-white"
+   ],
+   "objects": [
+    "N-leg-white [Stand]",
+    "N-leg-white [Table]"
+   ],
+   "scenes": [
+    "Stand",
+    "Table"
+   ],
+   "print_file": "N-leg-1.stl",
+   "print": "n12/gear/printset/kit-n12-e62fb58e/N-leg-1.stl",
+   "print_sha256": "4ca4312a8deb5ef25614dc56c4ae957976c07c7e80c1aef86f9918ed0eed53a3",
+   "handoff_label": null,
+   "registered": "n12/gear/kitrows/kit-n12/N-leg__fixed__white.stl",
+   "registered_sha256": "8d82d49d0aee1515f8ad135c8428fa5cff52b5a45774b0c40524824b3e24b02e",
+   "R_body_to_print": [
+    [
+     1.0,
+     -8.799247515475885e-09,
+     -9.237873490734027e-10
+    ],
+    [
+     8.799247512317468e-09,
+     0.9999999999999998,
+     -2.7794289003590984e-09
+    ],
+    [
+     9.237874522955401e-10,
+     2.779428354138247e-09,
+     0.9999999999999999
+    ]
+   ],
+   "t_body_to_print": [
+    12.237378875270775,
+    7.599999526719297,
+    -2.724999760803236
+   ],
+   "rigid_copy": {
+    "det": 1.0,
+    "max_residual_mm": 5.131751840623065e-07,
+    "ok": true
+   },
+   "registration": {
+    "p50_mm": 1.3855754050049822e-06,
+    "frac_within_1e3": 1.0,
+    "ok": true
+   },
+   "deviation": {
+    "facets": [
+     2884,
+     2884
+    ],
+    "vol": [
+     93.7213,
+     93.7214
+    ],
+    "area": [
+     244.7206,
+     244.7206
+    ],
+    "dvol_rel": 3.805619060682146e-07,
+    "darea_rel": 1.7146665205652975e-07,
+    "dlam_rel": 1.479438451683071e-07,
+    "rot_deg": 0.0,
+    "rot_det": 1.0,
+    "verts": [
+     1444,
+     1444
+    ],
+    "dmax_body_to_print": 2.660486416306545e-06,
+    "dmax_print_to_body": 2.660486416306545e-06,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 1.3855754050049822e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 1.3855754050049822e-06,
+    "frac_print_on_body": 1.0,
+    "class": "SAME"
+   },
+   "seconds": 0.1,
+   "ok": true
+  },
+  {
+   "body_ref": "n12/gear/e1/prod/stl/body/N-wheel-L__fixed__alloy.stl",
+   "body_ref_sha256": "6dff83db6e4b78829827bdfe283f4470f7f58e7f3f5f689edde1ac3451764fac",
+   "parts": [
+    "N-wheel-L-alloy"
+   ],
+   "objects": [
+    "N-wheel-L-alloy [Stand]",
+    "N-wheel-L-alloy [Table]"
+   ],
+   "scenes": [
+    "Stand",
+    "Table"
+   ],
+   "print_file": "N-wheel-L-3.stl",
+   "print": "n12/gear/printset/kit-n12-e62fb58e/N-wheel-L-3.stl",
+   "print_sha256": "313ef782b884239d9e9e2cd7fbff2abfa40b5f23d8e68f39125c77c04e2e7524",
+   "handoff_label": null,
+   "registered": "n12/gear/kitrows/kit-n12/N-wheel-L__fixed__alloy.stl",
+   "registered_sha256": "83a3fa3298ef52c9392e06ed60dbe5f468067b79415dadcf5fe18c7a7d74c0ce",
+   "R_body_to_print": [
+    [
+     0.9999999999999957,
+     -8.87323764943354e-08,
+     -8.655723320119007e-09
+    ],
+    [
+     -8.655723535050057e-09,
+     -2.4222382419517076e-09,
+     -0.9999999999999999
+    ],
+    [
+     8.873237647336922e-08,
+     0.9999999999999963,
+     -2.4222388296524233e-09
+    ]
+   ],
+   "t_body_to_print": [
+    330.52499857220647,
+    25.677002120244822,
+    3.762497831909013
+   ],
+   "rigid_copy": {
+    "det": 1.0,
+    "max_residual_mm": 1.4731495319371565e-07,
+    "ok": true
+   },
+   "registration": {
+    "p50_mm": 6.940573548868707e-06,
+    "frac_within_1e3": 1.0,
+    "ok": true
+   },
+   "deviation": {
+    "facets": [
+     1842,
+     1842
+    ],
+    "vol": [
+     4.1589,
+     4.1589
+    ],
+    "area": [
+     25.0212,
+     25.0212
+    ],
+    "dvol_rel": 1.018724607774755e-06,
+    "darea_rel": 5.308474408638589e-07,
+    "dlam_rel": 5.367529723883528e-07,
+    "rot_deg": 90.0,
+    "rot_det": 1.0,
+    "verts": [
+     923,
+     923
+    ],
+    "dmax_body_to_print": 1.4541858471298606e-05,
+    "dmax_print_to_body": 1.4541858471298606e-05,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 6.940573548868707e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 6.940573548868707e-06,
+    "frac_print_on_body": 1.0,
+    "class": "SAME"
+   },
+   "seconds": 0.5,
+   "ok": true
+  },
+  {
+   "body_ref": "n12/gear/e1/prod/stl/body/N-wheel-L__fixed__charcoal.stl",
+   "body_ref_sha256": "4409a2d69e40b0650160fe5abab3473a299773296f6e7a74f8892ac7afd222df",
+   "parts": [
+    "N-wheel-L-charcoal"
+   ],
+   "objects": [
+    "N-wheel-L-charcoal [Stand]",
+    "N-wheel-L-charcoal [Table]"
+   ],
+   "scenes": [
+    "Stand",
+    "Table"
+   ],
+   "print_file": "N-wheel-L-2.stl",
+   "print": "n12/gear/printset/kit-n12-e62fb58e/N-wheel-L-2.stl",
+   "print_sha256": "46906b1d7e4ec31199630c7336652d8749ea5e185fe0717dcc4d73f3cbb35397",
+   "handoff_label": null,
+   "registered": "n12/gear/kitrows/kit-n12/N-wheel-L__fixed__charcoal.stl",
+   "registered_sha256": "3a77334feae51a6066d7eec3b3a4c4b2f90a7544d959484f9ec12c7e42a8496d",
+   "R_body_to_print": [
+    [
+     1.0,
+     7.755263038207188e-09,
+     -2.157243194148937e-10
+    ],
+    [
+     -2.1572432007048488e-10,
+     8.453611268354842e-11,
+     -0.9999999999999999
+    ],
+    [
+     -7.755263038189122e-09,
+     1.0000000000000002,
+     8.45358047885797e-11
+    ]
+   ],
+   "t_body_to_print": [
+    330.52499874102676,
+    25.67700191391804,
+    3.762500187726428
+   ],
+   "rigid_copy": {
+    "det": 1.0,
+    "max_residual_mm": 1.258022183290366e-07,
+    "ok": true
+   },
+   "registration": {
+    "p50_mm": 6.7920042064224015e-06,
+    "frac_within_1e3": 1.0,
+    "ok": true
+   },
+   "deviation": {
+    "facets": [
+     9524,
+     9524
+    ],
+    "vol": [
+     62.0663,
+     62.0663
+    ],
+    "area": [
+     108.5075,
+     108.5076
+    ],
+    "dvol_rel": 3.3398593066799315e-07,
+    "darea_rel": 8.296471277685413e-08,
+    "dlam_rel": 5.191553330790538e-07,
+    "rot_deg": 90.0,
+    "rot_det": 1.0,
+    "verts": [
+     4762,
+     4762
+    ],
+    "dmax_body_to_print": 1.6196149095013793e-05,
+    "dmax_print_to_body": 1.6196149095013793e-05,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 6.7920042064224015e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 6.7920042064224015e-06,
+    "frac_print_on_body": 1.0,
+    "class": "SAME"
+   },
+   "seconds": 1.1,
+   "ok": true
+  },
+  {
+   "body_ref": "n12/gear/e1/prod/stl/body/N-wheel-R__fixed__alloy.stl",
+   "body_ref_sha256": "ec08ea5448405ca5de76f4e9300755e025ada64ef466e7d862b334f3caa1e241",
+   "parts": [
+    "N-wheel-R-alloy"
+   ],
+   "objects": [
+    "N-wheel-R-alloy [Stand]",
+    "N-wheel-R-alloy [Table]"
+   ],
+   "scenes": [
+    "Stand",
+    "Table"
+   ],
+   "print_file": "N-wheel-R-3.stl",
+   "print": "n12/gear/printset/kit-n12-e62fb58e/N-wheel-R-3.stl",
+   "print_sha256": "d0eba0c19c2df91987f1150d508e339bc8c36ec445c75e6cbaa3fc47fa40f6df",
+   "handoff_label": null,
+   "registered": "n12/gear/kitrows/kit-n12/N-wheel-R__fixed__alloy.stl",
+   "registered_sha256": "c882248af46c1ecc37accaf73c4333f3f9fc731c357e35e09c0d569ccdbd8cfb",
+   "R_body_to_print": [
+    [
+     0.9999999999999998,
+     -3.363511225742295e-08,
+     2.1405410012794956e-08
+    ],
+    [
+     -2.1405409968362178e-08,
+     1.321018319345866e-09,
+     0.9999999999999999
+    ],
+    [
+     -3.363511228569991e-08,
+     -0.9999999999999994,
+     1.3210179998501825e-09
+    ]
+   ],
+   "t_body_to_print": [
+    319.1749991143371,
+    19.327002446028278,
+    3.7625008424070416
+   ],
+   "rigid_copy": {
+    "det": 1.0,
+    "max_residual_mm": 1.9665252288476866e-07,
+    "ok": true
+   },
+   "registration": {
+    "p50_mm": 7.80638218251939e-06,
+    "frac_within_1e3": 1.0,
+    "ok": true
+   },
+   "deviation": {
+    "facets": [
+     1842,
+     1842
+    ],
+    "vol": [
+     4.1589,
+     4.1589
+    ],
+    "area": [
+     25.0212,
+     25.0212
+    ],
+    "dvol_rel": 2.78759592462992e-06,
+    "darea_rel": 1.241405080352967e-06,
+    "dlam_rel": 4.034135219904569e-06,
+    "rot_deg": 90.0,
+    "rot_det": 1.0,
+    "verts": [
+     923,
+     923
+    ],
+    "dmax_body_to_print": 1.548695526247827e-05,
+    "dmax_print_to_body": 1.548695526247827e-05,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 7.80638218251939e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 7.80638218251939e-06,
+    "frac_print_on_body": 1.0,
+    "class": "SAME"
+   },
+   "seconds": 0.5,
+   "ok": true
+  },
+  {
+   "body_ref": "n12/gear/e1/prod/stl/body/N-wheel-R__fixed__charcoal.stl",
+   "body_ref_sha256": "d86ea03c60c10ab073a325860d3c3c1de25a510bf0f3b024da625ba15da862e0",
+   "parts": [
+    "N-wheel-R-charcoal"
+   ],
+   "objects": [
+    "N-wheel-R-charcoal [Stand]",
+    "N-wheel-R-charcoal [Table]"
+   ],
+   "scenes": [
+    "Stand",
+    "Table"
+   ],
+   "print_file": "N-wheel-R-2.stl",
+   "print": "n12/gear/printset/kit-n12-e62fb58e/N-wheel-R-2.stl",
+   "print_sha256": "667749232def5dbcab942515d90e3980f58bde3ea4e0d3d81022e002d175b2c2",
+   "handoff_label": null,
+   "registered": "n12/gear/kitrows/kit-n12/N-wheel-R__fixed__charcoal.stl",
+   "registered_sha256": "4fef484b9ed2b59bcb8d34496c40aa4745de93a507037cc4217be71f91265bbe",
+   "R_body_to_print": [
+    [
+     8.525425225873914e-10,
+     -5.049672814086993e-09,
+     -0.9999999999999997
+    ],
+    [
+     1.0,
+     2.981799970873801e-10,
+     8.525420640237661e-10
+    ],
+    [
+     2.9817979650074294e-10,
+     -0.9999999999999996,
+     5.04967281249151e-09
+    ]
+   ],
+   "t_body_to_print": [
+    347.0499987094252,
+    -2.1979980924418854,
+    3.762499973095462
+   ],
+   "rigid_copy": {
+    "det": 1.0,
+    "max_residual_mm": 1.2309663720542983e-07,
+    "ok": true
+   },
+   "registration": {
+    "p50_mm": 7.673878774356969e-06,
+    "frac_within_1e3": 1.0,
+    "ok": true
+   },
+   "deviation": {
+    "facets": [
+     9524,
+     9524
+    ],
+    "vol": [
+     62.0663,
+     62.0663
+    ],
+    "area": [
+     108.5075,
+     108.5076
+    ],
+    "dvol_rel": 2.93380743910045e-08,
+    "darea_rel": 7.544690348764851e-08,
+    "dlam_rel": 2.2547246494888991e-07,
+    "rot_deg": 120.0,
+    "rot_det": 1.0,
+    "verts": [
+     4762,
+     4762
+    ],
+    "dmax_body_to_print": 1.530907584285154e-05,
+    "dmax_print_to_body": 1.530907584285154e-05,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 7.673878774356969e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 7.672060976917845e-06,
+    "frac_print_on_body": 1.0,
+    "class": "SAME"
+   },
+   "seconds": 1.0,
+   "ok": true
+  },
+  {
+   "body_ref": "n12/gear/e1/prod/stl/body/WL-bogie-A__hang__alloy.stl",
+   "body_ref_sha256": "4773656d57eadb6edf2381d362276dc4958bda372ee8c31b2373ecd677911bb1",
+   "parts": [
+    "WL-bogie-A-alloy"
+   ],
+   "objects": [
+    "WL-bogie-A-alloy [Stand]"
+   ],
+   "scenes": [
+    "Stand"
+   ],
+   "print_file": "WL-bogie-A-3.stl",
+   "print": "n12/gear/printset/kit-n12-e62fb58e/WL-bogie-A-3.stl",
+   "print_sha256": "5c39b85736ec169237cab541b685224218f157533ea037d5dd724043fc312599",
+   "handoff_label": null,
+   "registered": "n12/gear/kitrows/kit-n12/WL-bogie-A__hang__alloy.stl",
+   "registered_sha256": "b761d477aa4cbb46231ba5600606db724a98ddb70137f8214c792375637535f4",
+   "R_body_to_print": [
+    [
+     0.9975640493650643,
+     -3.364162736646468e-08,
+     0.0697564865397819
+    ],
+    [
+     0.06975648653978296,
+     3.417208266022274e-08,
+     -0.9975640493650645
+    ],
+    [
+     3.117595349022215e-08,
+     0.9999999999999993,
+     3.643556262256098e-08
+    ]
+   ],
+   "t_body_to_print": [
+    259.0977130078735,
+    -0.3653834911973952,
+    36.33999446507775
+   ],
+   "rigid_copy": {
+    "det": 1.0,
+    "max_residual_mm": 7.964761264960546e-06,
+    "ok": true
+   },
+   "registration": {
+    "p50_mm": 7.819041940033253e-06,
+    "frac_within_1e3": 1.0,
+    "ok": true
+   },
+   "deviation": {
+    "facets": [
+     20900,
+     20680
+    ],
+    "vol": [
+     91.0046,
+     91.0046
+    ],
+    "area": [
+     252.1028,
+     252.103
+    ],
+    "dvol_rel": 1.0187952972166033e-07,
+    "darea_rel": 5.404697245142564e-07,
+    "dlam_rel": 8.245473521093742e-07,
+    "rot_deg": 90.07,
+    "rot_det": 1.0,
+    "verts": [
+     10346,
+     10346
+    ],
+    "dmax_body_to_print": 2.2513297743420233e-05,
+    "dmax_print_to_body": 2.2513297743420233e-05,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 7.819041940033253e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 7.8144439685931e-06,
+    "frac_print_on_body": 1.0,
+    "class": "SAME"
+   },
+   "seconds": 1.3,
+   "ok": true
+  },
+  {
+   "body_ref": "n12/gear/e1/prod/stl/body/WL-bogie-A__hang__charcoal.stl",
+   "body_ref_sha256": "75dd9d1f3b618a517c2a0cb9d3e4fdc29c9c5f5903c11a090ca17aad5ff363c5",
+   "parts": [
+    "WL-bogie-A-charcoal"
+   ],
+   "objects": [
+    "WL-bogie-A-charcoal [Stand]"
+   ],
+   "scenes": [
+    "Stand"
+   ],
+   "print_file": "WL-bogie-A-2.stl",
+   "print": "n12/gear/printset/kit-n12-e62fb58e/WL-bogie-A-2.stl",
+   "print_sha256": "33bc0694dd1cdd36ecd01db11f888bfe63510e33260b05b453004f95d8139e4c",
+   "handoff_label": null,
+   "registered": "n12/gear/kitrows/kit-n12/WL-bogie-A__hang__charcoal.stl",
+   "registered_sha256": "650fa294ba89fb234257ca6c36539022eb27d3c1244dc244e318a330c9940ac2",
+   "R_body_to_print": [
+    [
+     -0.9975640498926885,
+     -1.0048134177639541e-10,
+     -0.06975647899440728
+    ],
+    [
+     -0.06975647899440728,
+     2.65542169192685e-10,
+     0.9975640498926888
+    ],
+    [
+     -8.171328933206333e-11,
+     0.9999999999999999,
+     -2.719045200341829e-10
+    ]
+   ],
+   "t_body_to_print": [
+    594.5079082416353,
+    16.365383345655435,
+    36.3399997549566
+   ],
+   "rigid_copy": {
+    "det": 1.0,
+    "max_residual_mm": 7.849108760333556e-06,
+    "ok": true
+   },
+   "registration": {
+    "p50_mm": 7.915638126254797e-06,
+    "frac_within_1e3": 1.0,
+    "ok": true
+   },
+   "deviation": {
+    "facets": [
+     18432,
+     18432
+    ],
+    "vol": [
+     184.0565,
+     184.0564
+    ],
+    "area": [
+     256.5541,
+     256.5541
+    ],
+    "dvol_rel": 6.957969062538192e-07,
+    "darea_rel": 6.714872064255204e-08,
+    "dlam_rel": 2.1671884200828375e-07,
+    "rot_deg": 177.172,
+    "rot_det": 1.0,
+    "verts": [
+     9220,
+     9220
+    ],
+    "dmax_body_to_print": 2.2911366516992325e-05,
+    "dmax_print_to_body": 2.2911366516992325e-05,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 7.915638126254797e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 7.915638126254797e-06,
+    "frac_print_on_body": 1.0,
+    "class": "SAME"
+   },
+   "seconds": 0.2,
+   "ok": true
+  },
+  {
+   "body_ref": "n12/gear/e1/prod/stl/body/WL-bogie-A__table__alloy.stl",
+   "body_ref_sha256": "07e00af79ae52a47c5e63b7d4e35228eada9956d98c7891dd327a15bd9c56879",
+   "parts": [
+    "WL-bogie-A-alloy"
+   ],
+   "objects": [
+    "WL-bogie-A-alloy [Table]"
+   ],
+   "scenes": [
+    "Table"
+   ],
+   "print_file": "WL-bogie-A-3.stl",
+   "print": "n12/gear/printset/kit-n12-e62fb58e/WL-bogie-A-3.stl",
+   "print_sha256": "5c39b85736ec169237cab541b685224218f157533ea037d5dd724043fc312599",
+   "handoff_label": null,
+   "registered": "n12/gear/kitrows/kit-n12/WL-bogie-A__table__alloy.stl",
+   "registered_sha256": "ef4ff73d80a8167a46e44ab9af019e9c1ab6871e01480407fb42f7c3bba1ca3d",
+   "R_body_to_print": [
+    [
+     0.9999999999999996,
+     -3.240452162641784e-08,
+     9.35596862905811e-09
+    ],
+    [
+     9.355969809399084e-09,
+     3.677643274663467e-08,
+     -0.9999999999999996
+    ],
+    [
+     3.2404521198292624e-08,
+     0.9999999999999989,
+     3.677643267696595e-08
+    ]
+   ],
+   "t_body_to_print": [
+    258.92780988956514,
+    11.499999624954071,
+    36.339994256738336
+   ],
+   "rigid_copy": {
+    "det": 1.0,
+    "max_residual_mm": 2.1568411200896368e-06,
+    "ok": true
+   },
+   "registration": {
+    "p50_mm": 1.4823768381675653e-05,
+    "frac_within_1e3": 1.0,
+    "ok": true
+   },
+   "deviation": {
+    "facets": [
+     20900,
+     20680
+    ],
+    "vol": [
+     91.0047,
+     91.0046
+    ],
+    "area": [
+     252.1028,
+     252.103
+    ],
+    "dvol_rel": 3.239611295908222e-07,
+    "darea_rel": 5.318156017609768e-07,
+    "dlam_rel": 7.264371085211602e-07,
+    "rot_deg": 90.0,
+    "rot_det": 1.0,
+    "verts": [
+     10346,
+     10346
+    ],
+    "dmax_body_to_print": 1.5772251352948652e-05,
+    "dmax_print_to_body": 1.5772251352948652e-05,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 1.4823768381675653e-05,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 1.4823661341454009e-05,
+    "frac_print_on_body": 1.0,
+    "class": "SAME"
+   },
+   "seconds": 2.1,
+   "ok": true
+  },
+  {
+   "body_ref": "n12/gear/e1/prod/stl/body/WL-bogie-A__table__charcoal.stl",
+   "body_ref_sha256": "f63a6bd930e1bec94e9afde834d6be9e6c457caea9030961aae8e736723ec434",
+   "parts": [
+    "WL-bogie-A-charcoal"
+   ],
+   "objects": [
+    "WL-bogie-A-charcoal [Table]"
+   ],
+   "scenes": [
+    "Table"
+   ],
+   "print_file": "WL-bogie-A-2.stl",
+   "print": "n12/gear/printset/kit-n12-e62fb58e/WL-bogie-A-2.stl",
+   "print_sha256": "33bc0694dd1cdd36ecd01db11f888bfe63510e33260b05b453004f95d8139e4c",
+   "handoff_label": null,
+   "registered": "n12/gear/kitrows/kit-n12/WL-bogie-A__table__charcoal.stl",
+   "registered_sha256": "e0df6f2c01d4046ea047b54cbb148744f68bc8fd816727acd09ec7c2f605a438",
+   "R_body_to_print": [
+    [
+     1.0,
+     -9.228737088234422e-10,
+     -3.518452584058265e-16
+    ],
+    [
+     -3.517415150951843e-16,
+     1.1241333133668883e-10,
+     -0.9999999999999998
+    ],
+    [
+     9.228737088234416e-10,
+     0.9999999999999996,
+     1.1241304032721214e-10
+    ]
+   ],
+   "t_body_to_print": [
+    258.92781114630964,
+    11.500000005443432,
+    36.33999958500585
+   ],
+   "rigid_copy": {
+    "det": 1.0,
+    "max_residual_mm": 1.9486311640201287e-06,
+    "ok": true
+   },
+   "registration": {
+    "p50_mm": 1.4753798732361158e-05,
+    "frac_within_1e3": 1.0,
+    "ok": true
+   },
+   "deviation": {
+    "facets": [
+     18432,
+     18432
+    ],
+    "vol": [
+     184.0566,
+     184.0564
+    ],
+    "area": [
+     256.5542,
+     256.5541
+    ],
+    "dvol_rel": 9.419592162421413e-07,
+    "darea_rel": 2.0798529745156357e-07,
+    "dlam_rel": 2.5836827180702216e-07,
+    "rot_deg": 90.0,
+    "rot_det": 1.0,
+    "verts": [
+     9220,
+     9220
+    ],
+    "dmax_body_to_print": 1.5909913517460092e-05,
+    "dmax_print_to_body": 1.5909913517460092e-05,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 1.4753798732361158e-05,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 1.4753798732361158e-05,
+    "frac_print_on_body": 1.0,
+    "class": "SAME"
+   },
+   "seconds": 0.2,
+   "ok": true
+  },
+  {
+   "body_ref": "n12/gear/e1/prod/stl/body/WL-bogie-B__hang__alloy.stl",
+   "body_ref_sha256": "7e91855e9a29cd4fa30236f044c40eaa7218ed7730a00fac69ec94bd29be456b",
+   "parts": [
+    "WL-bogie-B-alloy"
+   ],
+   "objects": [
+    "WL-bogie-B-alloy [Stand]"
+   ],
+   "scenes": [
+    "Stand"
+   ],
+   "print_file": "WL-bogie-B-3.stl",
+   "print": "n12/gear/printset/kit-n12-e62fb58e/WL-bogie-B-3.stl",
+   "print_sha256": "48a6ca6427ac794e8aa315ea207767d366582063bc425004d1ea1c41b83a062f",
+   "handoff_label": null,
+   "registered": "n12/gear/kitrows/kit-n12/WL-bogie-B__hang__alloy.stl",
+   "registered_sha256": "4c6085c00265cd5823eafc4f1bec32f6b0e6b8b44a69c5d3b4d9a176d4c3bbd3",
+   "R_body_to_print": [
+    [
+     0.9975640505679528,
+     6.157160942499025e-08,
+     0.06975646933765066
+    ],
+    [
+     -0.06975646933765067,
+     -5.961917708860112e-10,
+     0.9975640505679547
+    ],
+    [
+     6.146321223331197e-08,
+     -0.9999999999999982,
+     3.7002784170070413e-09
+    ]
+   ],
+   "t_body_to_print": [
+    279.5977195998399,
+    16.3653816829796,
+    -26.940010506866347
+   ],
+   "rigid_copy": {
+    "det": 1.0,
+    "max_residual_mm": 7.6952240645453e-06,
+    "ok": true
+   },
+   "registration": {
+    "p50_mm": 7.69601248407716e-06,
+    "frac_within_1e3": 1.0,
+    "ok": true
+   },
+   "deviation": {
+    "facets": [
+     20534,
+     20314
+    ],
+    "vol": [
+     72.9387,
+     72.9388
+    ],
+    "area": [
+     240.1163,
+     240.1165
+    ],
+    "dvol_rel": 5.691679342683321e-07,
+    "darea_rel": 4.88702957136784e-07,
+    "dlam_rel": 4.013998207972233e-07,
+    "rot_deg": 90.07,
+    "rot_det": 1.0,
+    "verts": [
+     10163,
+     10163
+    ],
+    "dmax_body_to_print": 2.2501872184303692e-05,
+    "dmax_print_to_body": 2.2501872184303692e-05,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 7.69601248407716e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 7.689728761724949e-06,
+    "frac_print_on_body": 1.0,
+    "class": "SAME"
+   },
+   "seconds": 1.1,
+   "ok": true
+  },
+  {
+   "body_ref": "n12/gear/e1/prod/stl/body/WL-bogie-B__hang__charcoal.stl",
+   "body_ref_sha256": "e6b7da75a02656069b3ee70b17b294aad15dcdd5899de45a39589b58c3fd97b3",
+   "parts": [
+    "WL-bogie-B-charcoal"
+   ],
+   "objects": [
+    "WL-bogie-B-charcoal [Stand]"
+   ],
+   "scenes": [
+    "Stand"
+   ],
+   "print_file": "WL-bogie-B-2.stl",
+   "print": "n12/gear/printset/kit-n12-e62fb58e/WL-bogie-B-2.stl",
+   "print_sha256": "9755af15a40c051d923f02672a3162572e7e5b23f19d71a2d92e5d48766645a8",
+   "handoff_label": null,
+   "registered": "n12/gear/kitrows/kit-n12/WL-bogie-B__hang__charcoal.stl",
+   "registered_sha256": "83a66712755cc840b7607e354efdabd0b08161154075871c8914d8caf2a79bc2",
+   "R_body_to_print": [
+    [
+     -0.9975640498926888,
+     -8.377516340563086e-10,
+     -0.06975647899440592
+    ],
+    [
+     0.06975647899440593,
+     2.1429613514042133e-10,
+     -0.9975640498926889
+    ],
+    [
+     8.50659454343251e-10,
+     -0.9999999999999999,
+     -1.5533548215239843e-10
+    ]
+   ],
+   "t_body_to_print": [
+    615.0079119816098,
+    -0.36538332450496114,
+    -26.940000293809096
+   ],
+   "rigid_copy": {
+    "det": 1.0,
+    "max_residual_mm": 7.740811714349075e-06,
+    "ok": true
+   },
+   "registration": {
+    "p50_mm": 7.791044685226077e-06,
+    "frac_within_1e3": 1.0,
+    "ok": true
+   },
+   "deviation": {
+    "facets": [
+     18432,
+     18432
+    ],
+    "vol": [
+     184.0564,
+     184.0564
+    ],
+    "area": [
+     256.5542,
+     256.5541
+    ],
+    "dvol_rel": 2.7584493281753032e-08,
+    "darea_rel": 7.86807123197093e-08,
+    "dlam_rel": 1.6696729918709932e-07,
+    "rot_deg": 177.172,
+    "rot_det": 1.0,
+    "verts": [
+     9220,
+     9220
+    ],
+    "dmax_body_to_print": 2.2448259441391946e-05,
+    "dmax_print_to_body": 2.2448259441391946e-05,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 7.791044685226077e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 7.791044685226077e-06,
+    "frac_print_on_body": 1.0,
+    "class": "SAME"
+   },
+   "seconds": 0.2,
+   "ok": true
+  },
+  {
+   "body_ref": "n12/gear/e1/prod/stl/body/WL-bogie-B__table__alloy.stl",
+   "body_ref_sha256": "af30233695407913651eda932886f3e1e4cc4749550e7abd0d4840374671efa3",
+   "parts": [
+    "WL-bogie-B-alloy"
+   ],
+   "objects": [
+    "WL-bogie-B-alloy [Table]"
+   ],
+   "scenes": [
+    "Table"
+   ],
+   "print_file": "WL-bogie-B-3.stl",
+   "print": "n12/gear/printset/kit-n12-e62fb58e/WL-bogie-B-3.stl",
+   "print_sha256": "48a6ca6427ac794e8aa315ea207767d366582063bc425004d1ea1c41b83a062f",
+   "handoff_label": null,
+   "registered": "n12/gear/kitrows/kit-n12/WL-bogie-B__table__alloy.stl",
+   "registered_sha256": "4e53518fdb3a17690bdaa0c49ba40744134444d1d01b30453e1803bdee03a139",
+   "R_body_to_print": [
+    [
+     0.9999999999999983,
+     5.573603071596782e-08,
+     -4.196257211073082e-09
+    ],
+    [
+     4.1962571983633504e-09,
+     5.480726395396236e-10,
+     1.0000000000000002
+    ],
+    [
+     5.57360307802679e-08,
+     -0.9999999999999983,
+     5.480724207806986e-10
+    ]
+   ],
+   "t_body_to_print": [
+    279.4278164616831,
+    4.499999308978464,
+    -26.940009526583996
+   ],
+   "rigid_copy": {
+    "det": 1.0,
+    "max_residual_mm": 1.1014480857616952e-06,
+    "ok": true
+   },
+   "registration": {
+    "p50_mm": 1.097989199054468e-05,
+    "frac_within_1e3": 1.0,
+    "ok": true
+   },
+   "deviation": {
+    "facets": [
+     20534,
+     20314
+    ],
+    "vol": [
+     72.9387,
+     72.9388
+    ],
+    "area": [
+     240.1163,
+     240.1165
+    ],
+    "dvol_rel": 4.7142873490436945e-07,
+    "darea_rel": 4.854295434934517e-07,
+    "dlam_rel": 3.442440238447392e-07,
+    "rot_deg": 90.0,
+    "rot_det": 1.0,
+    "verts": [
+     10163,
+     10163
+    ],
+    "dmax_body_to_print": 1.9559830908763974e-05,
+    "dmax_print_to_body": 1.9559830908763974e-05,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 1.097989199054468e-05,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 1.0979856729613677e-05,
+    "frac_print_on_body": 1.0,
+    "class": "SAME"
+   },
+   "seconds": 1.4,
+   "ok": true
+  },
+  {
+   "body_ref": "n12/gear/e1/prod/stl/body/WL-bogie-B__table__charcoal.stl",
+   "body_ref_sha256": "dcbf849fe844d3fd890410324e89366c19e56e8831c70fb10e6426f748eb12b5",
+   "parts": [
+    "WL-bogie-B-charcoal"
+   ],
+   "objects": [
+    "WL-bogie-B-charcoal [Table]"
+   ],
+   "scenes": [
+    "Table"
+   ],
+   "print_file": "WL-bogie-B-2.stl",
+   "print": "n12/gear/printset/kit-n12-e62fb58e/WL-bogie-B-2.stl",
+   "print_sha256": "9755af15a40c051d923f02672a3162572e7e5b23f19d71a2d92e5d48766645a8",
+   "handoff_label": null,
+   "registered": "n12/gear/kitrows/kit-n12/WL-bogie-B__table__charcoal.stl",
+   "registered_sha256": "6c9ca76c62b4e94abf9dbb63382ce5c0036cba551caf6ee56595f3f745ef0f15",
+   "R_body_to_print": [
+    [
+     -1.0,
+     -1.5359230494442866e-11,
+     -3.2994430155505035e-16
+    ],
+    [
+     3.299460281252582e-16,
+     -1.1241254354789513e-10,
+     -1.0000000000000002
+    ],
+    [
+     1.5359230494442833e-11,
+     -1.0000000000000004,
+     1.1241228007250906e-10
+    ]
+   ],
+   "t_body_to_print": [
+    615.177814938325,
+    11.499999998329827,
+    -26.9400001544931
+   ],
+   "rigid_copy": {
+    "det": 1.0,
+    "max_residual_mm": 9.221087257496896e-07,
+    "ok": true
+   },
+   "registration": {
+    "p50_mm": 1.0989357857186646e-05,
+    "frac_within_1e3": 1.0,
+    "ok": true
+   },
+   "deviation": {
+    "facets": [
+     18432,
+     18432
+    ],
+    "vol": [
+     184.0565,
+     184.0564
+    ],
+    "area": [
+     256.5542,
+     256.5541
+    ],
+    "dvol_rel": 2.1857783079406123e-07,
+    "darea_rel": 2.195192215177824e-07,
+    "dlam_rel": 2.0861694485827644e-07,
+    "rot_deg": 180.0,
+    "rot_det": 1.0,
+    "verts": [
+     9220,
+     9220
+    ],
+    "dmax_body_to_print": 1.9562576452581497e-05,
+    "dmax_print_to_body": 1.9562576452581497e-05,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 1.0989357857186646e-05,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 1.0989357857186646e-05,
+    "frac_print_on_body": 1.0,
+    "class": "SAME"
+   },
+   "seconds": 0.2,
+   "ok": true
+  },
+  {
+   "body_ref": "n12/gear/e1/prod/stl/body/WL-leg-lower__fixed__alloy.stl",
+   "body_ref_sha256": "0f169ab15c071d6dd9c2d935f428ea526b21e49920255a0a6dbec13635c1b107",
+   "parts": [
+    "WL-leg-lower-alloy"
+   ],
+   "objects": [
+    "WL-leg-lower-alloy [Stand]",
+    "WL-leg-lower-alloy [Table]"
+   ],
+   "scenes": [
+    "Stand",
+    "Table"
+   ],
+   "print_file": "WL-leg-lower-3.stl",
+   "print": "n12/gear/printset/kit-n12-e62fb58e/WL-leg-lower-3.stl",
+   "print_sha256": "80e972d6e57946220bf67f99518e0cb49349c6667781824f1af860815d794d3e",
+   "handoff_label": null,
+   "registered": "n12/gear/kitrows/kit-n12/WL-leg-lower__fixed__alloy.stl",
+   "registered_sha256": "5889f92b4fe29d914b8eb030d95a2ff74343d324c59a469f72a236af2e155aa8",
+   "R_body_to_print": [
+    [
+     -0.9999999999999954,
+     2.912850794125307e-08,
+     -9.778879114208364e-08
+    ],
+    [
+     9.778878988215435e-08,
+     -3.627967609494656e-08,
+     -0.999999999999995
+    ],
+    [
+     -2.9128511491727238e-08,
+     -0.9999999999999989,
+     3.6279673140682256e-08
+    ]
+   ],
+   "t_body_to_print": [
+    538.077814637008,
+    15.373981571967034,
+    -30.739995459265028
+   ],
+   "rigid_copy": {
+    "det": 1.0,
+    "max_residual_mm": 1.5125203247743206e-06,
+    "ok": true
+   },
+   "registration": {
+    "p50_mm": 6.893877710675342e-06,
+    "frac_within_1e3": 1.0,
+    "ok": true
+   },
+   "deviation": {
+    "facets": [
+     2692,
+     2596
+    ],
+    "vol": [
+     33.0468,
+     33.0467
+    ],
+    "area": [
+     109.8099,
+     109.8098
+    ],
+    "dvol_rel": 4.609395095008083e-07,
+    "darea_rel": 6.373456481824509e-07,
+    "dlam_rel": 6.597239439022963e-07,
+    "rot_deg": 180.0,
+    "rot_det": 1.0,
+    "verts": [
+     1298,
+     1298
+    ],
+    "dmax_body_to_print": 2.2119609800283947e-05,
+    "dmax_print_to_body": 2.2119609800283947e-05,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 6.893877710675342e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 6.893877710675342e-06,
+    "frac_print_on_body": 1.0,
+    "class": "SAME"
+   },
+   "seconds": 0.1,
+   "ok": true
+  },
+  {
+   "body_ref": "n12/gear/e1/prod/stl/body/WL-leg-upper__fixed__white.stl",
+   "body_ref_sha256": "d107a69be57ceeb1521bfca1c73a728640241de144fd6750502e0b2f8ec3ed58",
+   "parts": [
+    "WL-leg-upper-white"
+   ],
+   "objects": [
+    "WL-leg-upper-white [Stand]",
+    "WL-leg-upper-white [Table]"
+   ],
+   "scenes": [
+    "Stand",
+    "Table"
+   ],
+   "print_file": "WL-leg-upper-1.stl",
+   "print": "n12/gear/printset/kit-n12-e62fb58e/WL-leg-upper-1.stl",
+   "print_sha256": "b97e54f9785cb4b951b1e3e4d3339e5bcd5471224b14ccb507451aec0709a8f5",
+   "handoff_label": null,
+   "registered": "n12/gear/kitrows/kit-n12/WL-leg-upper__fixed__white.stl",
+   "registered_sha256": "8dfc1d54e313c121881d19f2ff5b4a0f3ac00a8c0a90f6186967c81fc75ac8c7",
+   "R_body_to_print": [
+    [
+     0.9999999999999971,
+     1.654308501454293e-08,
+     8.333416477527876e-08
+    ],
+    [
+     -1.654308479742757e-08,
+     1.0000000000000002,
+     -1.8234335282738798e-09
+    ],
+    [
+     -8.333416474590183e-08,
+     1.823432176084605e-09,
+     0.9999999999999967
+    ]
+   ],
+   "t_body_to_print": [
+    -144.7368858173942,
+    37.49900279263903,
+    -7.673985908329051
+   ],
+   "rigid_copy": {
+    "det": 1.0,
+    "max_residual_mm": 7.73584282237248e-06,
+    "ok": true
+   },
+   "registration": {
+    "p50_mm": 3.7588965765172995e-06,
+    "frac_within_1e3": 1.0,
+    "ok": true
+   },
+   "deviation": {
+    "facets": [
+     8576,
+     8558
+    ],
+    "vol": [
+     93.97,
+     93.9702
+    ],
+    "area": [
+     244.8854,
+     244.8854
+    ],
+    "dvol_rel": 1.2731221959140801e-06,
+    "darea_rel": 6.22928973719437e-08,
+    "dlam_rel": 1.053874135781872e-06,
+    "rot_deg": 0.0,
+    "rot_det": 1.0,
+    "verts": [
+     4281,
+     4281
+    ],
+    "dmax_body_to_print": 8.321730716730903e-06,
+    "dmax_print_to_body": 8.321730716730903e-06,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 3.7588965765172995e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 3.7588965765172995e-06,
+    "frac_print_on_body": 1.0,
+    "class": "SAME"
+   },
+   "seconds": 0.6,
+   "ok": true
+  },
+  {
+   "body_ref": "n12/gear/e1/prod/stl/body/WR-bogie-A__hang__alloy.stl",
+   "body_ref_sha256": "7a69093676f18ba4b0eb08cdd2d8519244377bd061b2e9597e5bdae89915f60b",
+   "parts": [
+    "WR-bogie-A-alloy"
+   ],
+   "objects": [
+    "WR-bogie-A-alloy [Stand]"
+   ],
+   "scenes": [
+    "Stand"
+   ],
+   "print_file": "WR-bogie-A-3.stl",
+   "print": "n12/gear/printset/kit-n12-e62fb58e/WR-bogie-A-3.stl",
+   "print_sha256": "a18f95c3c797e98970b061165e1b7c8c8e0a2ca8aa990b427a2f37262cbabf24",
+   "handoff_label": null,
+   "registered": "n12/gear/kitrows/kit-n12/WR-bogie-A__hang__alloy.stl",
+   "registered_sha256": "8bb17373569fbab32f015bb0e47bf6e92ef58a22774513052264c994ea3f1433",
+   "R_body_to_print": [
+    [
+     0.9975640494164777,
+     3.489859899467664e-08,
+     0.0697564858045364
+    ],
+    [
+     -0.06975648580453762,
+     3.394408706007837e-08,
+     0.9975640494164776
+    ],
+    [
+     3.244576751151515e-08,
+     -0.9999999999999991,
+     3.6295803751418276e-08
+    ]
+   ],
+   "t_body_to_print": [
+    218.09771294729856,
+    16.36538337481856,
+    36.339994250659444
+   ],
+   "rigid_copy": {
+    "det": 1.0,
+    "max_residual_mm": 8.007489653918733e-06,
+    "ok": true
+   },
+   "registration": {
+    "p50_mm": 7.814691571490138e-06,
+    "frac_within_1e3": 1.0,
+    "ok": true
+   },
+   "deviation": {
+    "facets": [
+     20938,
+     20718
+    ],
+    "vol": [
+     91.0046,
+     91.0046
+    ],
+    "area": [
+     252.1028,
+     252.103
+    ],
+    "dvol_rel": 1.5046015213380212e-07,
+    "darea_rel": 5.525750326366941e-07,
+    "dlam_rel": 8.137952718479142e-07,
+    "rot_deg": 90.07,
+    "rot_det": 1.0,
+    "verts": [
+     10365,
+     10365
+    ],
+    "dmax_body_to_print": 2.2499218692333932e-05,
+    "dmax_print_to_body": 2.2499218692333932e-05,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 7.814691571490138e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 7.80662953763653e-06,
+    "frac_print_on_body": 1.0,
+    "class": "SAME"
+   },
+   "seconds": 1.7,
+   "ok": true
+  },
+  {
+   "body_ref": "n12/gear/e1/prod/stl/body/WR-bogie-A__hang__charcoal.stl",
+   "body_ref_sha256": "a1437dca39e5d4487e3c43529dbfd3bfd3fc925d2490514bccff9b9b2ced56d0",
+   "parts": [
+    "WR-bogie-A-charcoal"
+   ],
+   "objects": [
+    "WR-bogie-A-charcoal [Stand]"
+   ],
+   "scenes": [
+    "Stand"
+   ],
+   "print_file": "WR-bogie-A-2.stl",
+   "print": "n12/gear/printset/kit-n12-e62fb58e/WR-bogie-A-2.stl",
+   "print_sha256": "f3c0db136d9c82b43bd03efbc02ec4e596c9fa7355388274e31ea6e8e8e80564",
+   "handoff_label": null,
+   "registered": "n12/gear/kitrows/kit-n12/WR-bogie-A__hang__charcoal.stl",
+   "registered_sha256": "0f6aa40f3885e2f4654363bfedcb18e07d3bc9c9ec18e8e73a3a34e6284fb74e",
+   "R_body_to_print": [
+    [
+     -0.9975640498926885,
+     1.0048134157736242e-10,
+     -0.06975647899440675
+    ],
+    [
+     0.06975647899440675,
+     2.142943265740784e-10,
+     -0.9975640498926887
+    ],
+    [
+     -8.528816997330971e-11,
+     -1.0,
+     -2.2078134608952976e-10
+    ]
+   ],
+   "t_body_to_print": [
+    553.5079082416353,
+    -0.3653833380656959,
+    36.33999975538532
+   ],
+   "rigid_copy": {
+    "det": 1.0,
+    "max_residual_mm": 7.876759199256684e-06,
+    "ok": true
+   },
+   "registration": {
+    "p50_mm": 7.919228761849324e-06,
+    "frac_within_1e3": 1.0,
+    "ok": true
+   },
+   "deviation": {
+    "facets": [
+     18432,
+     18432
+    ],
+    "vol": [
+     184.0565,
+     184.0564
+    ],
+    "area": [
+     256.5541,
+     256.5541
+    ],
+    "dvol_rel": 6.957969070259106e-07,
+    "darea_rel": 6.714872064255204e-08,
+    "dlam_rel": 2.1671883830396176e-07,
+    "rot_deg": 177.172,
+    "rot_det": 1.0,
+    "verts": [
+     9220,
+     9220
+    ],
+    "dmax_body_to_print": 2.290160971845038e-05,
+    "dmax_print_to_body": 2.290160971845038e-05,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 7.919228761849324e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 7.919228761849324e-06,
+    "frac_print_on_body": 1.0,
+    "class": "SAME"
+   },
+   "seconds": 0.2,
+   "ok": true
+  },
+  {
+   "body_ref": "n12/gear/e1/prod/stl/body/WR-bogie-A__table__alloy.stl",
+   "body_ref_sha256": "32ca2083844d29621c875dec9aae6444ac253cdce109d2324c55044babb771de",
+   "parts": [
+    "WR-bogie-A-alloy"
+   ],
+   "objects": [
+    "WR-bogie-A-alloy [Table]"
+   ],
+   "scenes": [
+    "Table"
+   ],
+   "print_file": "WR-bogie-A-3.stl",
+   "print": "n12/gear/printset/kit-n12-e62fb58e/WR-bogie-A-3.stl",
+   "print_sha256": "a18f95c3c797e98970b061165e1b7c8c8e0a2ca8aa990b427a2f37262cbabf24",
+   "handoff_label": null,
+   "registered": "n12/gear/kitrows/kit-n12/WR-bogie-A__table__alloy.stl",
+   "registered_sha256": "454dd49c110aa8be447395371572ee5c320b7edfd9bdbd053d1aaf7d8122656a",
+   "R_body_to_print": [
+    [
+     0.9999999999999997,
+     3.367905896829831e-08,
+     8.924319950134908e-09
+    ],
+    [
+     -8.924321139610344e-09,
+     3.654960017013954e-08,
+     0.9999999999999998
+    ],
+    [
+     3.367905858711606e-08,
+     -0.9999999999999991,
+     3.654960006871377e-08
+    ]
+   ],
+   "t_body_to_print": [
+    217.92780983345523,
+    4.500000310114261,
+    36.3399940418321
+   ],
+   "rigid_copy": {
+    "det": 1.0,
+    "max_residual_mm": 2.1581813368268435e-06,
+    "ok": true
+   },
+   "registration": {
+    "p50_mm": 1.4839774662746087e-05,
+    "frac_within_1e3": 1.0,
+    "ok": true
+   },
+   "deviation": {
+    "facets": [
+     20938,
+     20718
+    ],
+    "vol": [
+     91.0047,
+     91.0046
+    ],
+    "area": [
+     252.1028,
+     252.103
+    ],
+    "dvol_rel": 3.650311985183816e-07,
+    "darea_rel": 5.441400170835171e-07,
+    "dlam_rel": 7.251196938750302e-07,
+    "rot_deg": 90.0,
+    "rot_det": 1.0,
+    "verts": [
+     10365,
+     10365
+    ],
+    "dmax_body_to_print": 1.5773243638989364e-05,
+    "dmax_print_to_body": 1.5773243638989364e-05,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 1.4839774662746087e-05,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 1.483945747388756e-05,
+    "frac_print_on_body": 1.0,
+    "class": "SAME"
+   },
+   "seconds": 2.3,
+   "ok": true
+  },
+  {
+   "body_ref": "n12/gear/e1/prod/stl/body/WR-bogie-A__table__charcoal.stl",
+   "body_ref_sha256": "058ec6fc19d9a584199867779f2788b0ea94c4da605c65c8d8c175651f986609",
+   "parts": [
+    "WR-bogie-A-charcoal"
+   ],
+   "objects": [
+    "WR-bogie-A-charcoal [Table]"
+   ],
+   "scenes": [
+    "Table"
+   ],
+   "print_file": "WR-bogie-A-2.stl",
+   "print": "n12/gear/printset/kit-n12-e62fb58e/WR-bogie-A-2.stl",
+   "print_sha256": "f3c0db136d9c82b43bd03efbc02ec4e596c9fa7355388274e31ea6e8e8e80564",
+   "handoff_label": null,
+   "registered": "n12/gear/kitrows/kit-n12/WR-bogie-A__table__charcoal.stl",
+   "registered_sha256": "63d61b4d8181c26814137b2a8d3b20ace2f2dd816ec144cf1a03770118ec73c9",
+   "R_body_to_print": [
+    [
+     -1.0,
+     9.228736811563128e-10,
+     -3.4695082306123287e-16
+    ],
+    [
+     3.4684707995711105e-16,
+     -1.124131112401619e-10,
+     -1.0
+    ],
+    [
+     -9.228736811563128e-10,
+     -0.9999999999999999,
+     1.1241342147413927e-10
+    ]
+   ],
+   "t_body_to_print": [
+    553.6778111463096,
+    11.500000005443308,
+    36.3399998948607
+   ],
+   "rigid_copy": {
+    "det": 1.0,
+    "max_residual_mm": 1.9486311640201287e-06,
+    "ok": true
+   },
+   "registration": {
+    "p50_mm": 1.4753798732260605e-05,
+    "frac_within_1e3": 1.0,
+    "ok": true
+   },
+   "deviation": {
+    "facets": [
+     18432,
+     18432
+    ],
+    "vol": [
+     184.0566,
+     184.0564
+    ],
+    "area": [
+     256.5542,
+     256.5541
+    ],
+    "dvol_rel": 9.419592156244686e-07,
+    "darea_rel": 2.0798529745156357e-07,
+    "dlam_rel": 2.583682721291371e-07,
+    "rot_deg": 180.0,
+    "rot_det": 1.0,
+    "verts": [
+     9220,
+     9220
+    ],
+    "dmax_body_to_print": 1.5909913517460092e-05,
+    "dmax_print_to_body": 1.5909913517460092e-05,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 1.4753798732260605e-05,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 1.4753798732260605e-05,
+    "frac_print_on_body": 1.0,
+    "class": "SAME"
+   },
+   "seconds": 0.3,
+   "ok": true
+  },
+  {
+   "body_ref": "n12/gear/e1/prod/stl/body/WR-bogie-B__hang__alloy.stl",
+   "body_ref_sha256": "d931e38a551686beea7e55442fc4c76ac74841077acb8ee3d11cf13babc00cc6",
+   "parts": [
+    "WR-bogie-B-alloy"
+   ],
+   "objects": [
+    "WR-bogie-B-alloy [Stand]"
+   ],
+   "scenes": [
+    "Stand"
+   ],
+   "print_file": "WR-bogie-B-3.stl",
+   "print": "n12/gear/printset/kit-n12-e62fb58e/WR-bogie-B-3.stl",
+   "print_sha256": "cb5458e1b3c55ecaa26b2f38c5e1258cdc0cf6bba00cc9de1d65424a57f5492e",
+   "handoff_label": null,
+   "registered": "n12/gear/kitrows/kit-n12/WR-bogie-B__hang__alloy.stl",
+   "registered_sha256": "87723c40a02e44e221d8aca2d82479e0c987de529859c02fc9c627d2cea54fd5",
+   "R_body_to_print": [
+    [
+     0.9975640489148746,
+     -4.9875419301802266e-08,
+     0.06975649297777727
+    ],
+    [
+     0.06975649297777697,
+     -7.187819811075567e-09,
+     -0.997564048914876
+    ],
+    [
+     5.0255322269973646e-08,
+     0.9999999999999989,
+     -3.691176531095408e-09
+    ]
+   ],
+   "t_body_to_print": [
+    238.5977157199471,
+    -0.3653854867378108,
+    -26.940008593838993
+   ],
+   "rigid_copy": {
+    "det": 1.0,
+    "max_residual_mm": 7.900380624181477e-06,
+    "ok": true
+   },
+   "registration": {
+    "p50_mm": 7.706144568978805e-06,
+    "frac_within_1e3": 1.0,
+    "ok": true
+   },
+   "deviation": {
+    "facets": [
+     20496,
+     20276
+    ],
+    "vol": [
+     72.9387,
+     72.9388
+    ],
+    "area": [
+     240.1163,
+     240.1165
+    ],
+    "dvol_rel": 4.171573552055101e-07,
+    "darea_rel": 6.783928635716987e-07,
+    "dlam_rel": 8.066232933926805e-07,
+    "rot_deg": 90.07,
+    "rot_det": 1.0,
+    "verts": [
+     10144,
+     10144
+    ],
+    "dmax_body_to_print": 2.2599953057444645e-05,
+    "dmax_print_to_body": 2.2599953057444645e-05,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 7.706144568978805e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 7.69826219177823e-06,
+    "frac_print_on_body": 1.0,
+    "class": "SAME"
+   },
+   "seconds": 1.1,
+   "ok": true
+  },
+  {
+   "body_ref": "n12/gear/e1/prod/stl/body/WR-bogie-B__hang__charcoal.stl",
+   "body_ref_sha256": "def3534bd1e0bbdd402caf1fc296358ecff327a86820ac2282bdec4994481884",
+   "parts": [
+    "WR-bogie-B-charcoal"
+   ],
+   "objects": [
+    "WR-bogie-B-charcoal [Stand]"
+   ],
+   "scenes": [
+    "Stand"
+   ],
+   "print_file": "WR-bogie-B-2.stl",
+   "print": "n12/gear/printset/kit-n12-e62fb58e/WR-bogie-B-2.stl",
+   "print_sha256": "e625632a0fc6ec3be049e09cf71dff81f49322c7201811c4a9459a2ded85f072",
+   "handoff_label": null,
+   "registered": "n12/gear/kitrows/kit-n12/WR-bogie-B__hang__charcoal.stl",
+   "registered_sha256": "a01dfc0052892e1efefe13bc7a115a81e1d24e59b78c7f0371e0706399ef7e95",
+   "R_body_to_print": [
+    [
+     -0.9975640498926888,
+     -1.0047895608638753e-10,
+     -0.06975647899440728
+    ],
+    [
+     -0.0697564789944073,
+     2.6554136181430027e-10,
+     0.997564049892689
+    ],
+    [
+     -8.171097535855759e-11,
+     1.0,
+     -2.7190341113035513e-10
+    ]
+   ],
+   "t_body_to_print": [
+    574.0079082479938,
+    16.365383328851955,
+    -26.94000013689173
+   ],
+   "rigid_copy": {
+    "det": 1.0,
+    "max_residual_mm": 7.692624398047427e-06,
+    "ok": true
+   },
+   "registration": {
+    "p50_mm": 7.860072101476288e-06,
+    "frac_within_1e3": 1.0,
+    "ok": true
+   },
+   "deviation": {
+    "facets": [
+     18432,
+     18432
+    ],
+    "vol": [
+     184.0564,
+     184.0564
+    ],
+    "area": [
+     256.5542,
+     256.5541
+    ],
+    "dvol_rel": 2.1524079642022513e-07,
+    "darea_rel": 9.723089968956658e-08,
+    "dlam_rel": 2.1486892984919992e-07,
+    "rot_deg": 177.172,
+    "rot_det": 1.0,
+    "verts": [
+     9220,
+     9220
+    ],
+    "dmax_body_to_print": 2.2879897847352122e-05,
+    "dmax_print_to_body": 2.2879897847352122e-05,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 7.860072101476288e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 7.860072101476288e-06,
+    "frac_print_on_body": 1.0,
+    "class": "SAME"
+   },
+   "seconds": 0.2,
+   "ok": true
+  },
+  {
+   "body_ref": "n12/gear/e1/prod/stl/body/WR-bogie-B__table__alloy.stl",
+   "body_ref_sha256": "bdddb7e8c3861b7cbd54975b2a9b1e1ddf1993b3a1e5294183ebcce1b0e7c9b5",
+   "parts": [
+    "WR-bogie-B-alloy"
+   ],
+   "objects": [
+    "WR-bogie-B-alloy [Table]"
+   ],
+   "scenes": [
+    "Table"
+   ],
+   "print_file": "WR-bogie-B-3.stl",
+   "print": "n12/gear/printset/kit-n12-e62fb58e/WR-bogie-B-3.stl",
+   "print_sha256": "cb5458e1b3c55ecaa26b2f38c5e1258cdc0cf6bba00cc9de1d65424a57f5492e",
+   "handoff_label": null,
+   "registered": "n12/gear/kitrows/kit-n12/WR-bogie-B__table__alloy.stl",
+   "registered_sha256": "9c3cbe8a34e29897c2c42231e5e84006a50e5bf2757ab2a74cd0e0f29189e976",
+   "R_body_to_print": [
+    [
+     0.9999999999999983,
+     -4.334073158935475e-08,
+     1.826345470046106e-08
+    ],
+    [
+     1.826345442015673e-08,
+     -5.769493324557652e-09,
+     -0.9999999999999998
+    ],
+    [
+     4.334073170145225e-08,
+     0.999999999999999,
+     -5.769492106288965e-09
+    ]
+   ],
+   "t_body_to_print": [
+    238.4278122944692,
+    11.499997085421693,
+    -26.940007415826937
+   ],
+   "rigid_copy": {
+    "det": 1.0,
+    "max_residual_mm": 1.0007744878418418e-06,
+    "ok": true
+   },
+   "registration": {
+    "p50_mm": 1.4718729013496008e-05,
+    "frac_within_1e3": 1.0,
+    "ok": true
+   },
+   "deviation": {
+    "facets": [
+     20496,
+     20276
+    ],
+    "vol": [
+     72.9387,
+     72.9388
+    ],
+    "area": [
+     240.1163,
+     240.1165
+    ],
+    "dvol_rel": 3.1306002626779154e-07,
+    "darea_rel": 6.747664656126942e-07,
+    "dlam_rel": 7.395409959620206e-07,
+    "rot_deg": 90.0,
+    "rot_det": 1.0,
+    "verts": [
+     10144,
+     10144
+    ],
+    "dmax_body_to_print": 1.5826325677030544e-05,
+    "dmax_print_to_body": 1.5826325677030544e-05,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 1.4718729013496008e-05,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 1.4718257161246565e-05,
+    "frac_print_on_body": 1.0,
+    "class": "SAME"
+   },
+   "seconds": 1.9,
+   "ok": true
+  },
+  {
+   "body_ref": "n12/gear/e1/prod/stl/body/WR-bogie-B__table__charcoal.stl",
+   "body_ref_sha256": "845ec2176b9c8a37df96c7b93c864919bc9c6effcdb296d0782fef23775282dd",
+   "parts": [
+    "WR-bogie-B-charcoal"
+   ],
+   "objects": [
+    "WR-bogie-B-charcoal [Table]"
+   ],
+   "scenes": [
+    "Table"
+   ],
+   "print_file": "WR-bogie-B-2.stl",
+   "print": "n12/gear/printset/kit-n12-e62fb58e/WR-bogie-B-2.stl",
+   "print_sha256": "e625632a0fc6ec3be049e09cf71dff81f49322c7201811c4a9459a2ded85f072",
+   "handoff_label": null,
+   "registered": "n12/gear/kitrows/kit-n12/WR-bogie-B__table__charcoal.stl",
+   "registered_sha256": "af985395ba6a9b58b5879e8b32cfcc7182fbc1370d061a13061871919706e393",
+   "R_body_to_print": [
+    [
+     1.0,
+     -9.228713133083006e-10,
+     -3.426669594952636e-16
+    ],
+    [
+     -3.425632173667438e-16,
+     1.124123478216164e-10,
+     -0.9999999999999999
+    ],
+    [
+     9.228713133083007e-10,
+     1.0,
+     1.1241236170499413e-10
+    ]
+   ],
+   "t_body_to_print": [
+    238.427811204709,
+    11.499999998329944,
+    -26.940000306841675
+   ],
+   "rigid_copy": {
+    "det": 1.0,
+    "max_residual_mm": 9.221087378368319e-07,
+    "ok": true
+   },
+   "registration": {
+    "p50_mm": 1.4748741542622288e-05,
+    "frac_within_1e3": 1.0,
+    "ok": true
+   },
+   "deviation": {
+    "facets": [
+     18432,
+     18432
+    ],
+    "vol": [
+     184.0565,
+     184.0564
+    ],
+    "area": [
+     256.5542,
+     256.5541
+    ],
+    "dvol_rel": 4.6140306010392986e-07,
+    "darea_rel": 2.380694060534938e-07,
+    "dlam_rel": 2.565185732031758e-07,
+    "rot_deg": 90.0,
+    "rot_det": 1.0,
+    "verts": [
+     9220,
+     9220
+    ],
+    "dmax_body_to_print": 1.5809616343417574e-05,
+    "dmax_print_to_body": 1.5809616343417574e-05,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 1.4748741542622288e-05,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 1.4748741542622288e-05,
+    "frac_print_on_body": 1.0,
+    "class": "SAME"
+   },
+   "seconds": 0.2,
+   "ok": true
+  },
+  {
+   "body_ref": "n12/gear/e1/prod/stl/body/WR-leg-lower__fixed__alloy.stl",
+   "body_ref_sha256": "e5540a5c2febb239e8336a3875fb934b0caceab5a923107505433b90ef3bfe06",
+   "parts": [
+    "WR-leg-lower-alloy"
+   ],
+   "objects": [
+    "WR-leg-lower-alloy [Stand]",
+    "WR-leg-lower-alloy [Table]"
+   ],
+   "scenes": [
+    "Stand",
+    "Table"
+   ],
+   "print_file": "WR-leg-lower-3.stl",
+   "print": "n12/gear/printset/kit-n12-e62fb58e/WR-leg-lower-3.stl",
+   "print_sha256": "5a152594de23793910476cef9640c938f948a3227b9308c201297bf5335acb33",
+   "handoff_label": null,
+   "registered": "n12/gear/kitrows/kit-n12/WR-leg-lower__fixed__alloy.stl",
+   "registered_sha256": "a87239cf8bc934b2383fba30cf0fdf1907cba7a4673ef67ac75090bc891d2ae3",
+   "R_body_to_print": [
+    [
+     0.9999999999999978,
+     2.7316282554760796e-08,
+     5.4098263018629464e-08
+    ],
+    [
+     5.4098261882668616e-08,
+     3.894156093387434e-08,
+     -0.9999999999999976
+    ],
+    [
+     -2.73162847688746e-08,
+     0.9999999999999992,
+     3.894155945621813e-08
+    ]
+   ],
+   "t_body_to_print": [
+    182.4912796660481,
+    15.37398888201339,
+    -30.73999577765318
+   ],
+   "rigid_copy": {
+    "det": 1.0,
+    "max_residual_mm": 1.5094470541560907e-06,
+    "ok": true
+   },
+   "registration": {
+    "p50_mm": 8.669482569511597e-06,
+    "frac_within_1e3": 1.0,
+    "ok": true
+   },
+   "deviation": {
+    "facets": [
+     2692,
+     2596
+    ],
+    "vol": [
+     33.0468,
+     33.0467
+    ],
+    "area": [
+     109.8099,
+     109.8099
+    ],
+    "dvol_rel": 4.407583039059374e-07,
+    "darea_rel": 2.367796190994418e-07,
+    "dlam_rel": 5.604136871977001e-08,
+    "rot_deg": 90.0,
+    "rot_det": 1.0,
+    "verts": [
+     1298,
+     1298
+    ],
+    "dmax_body_to_print": 2.1932641212893474e-05,
+    "dmax_print_to_body": 2.1932641212893474e-05,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 8.669482569511597e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 8.669482569511597e-06,
+    "frac_print_on_body": 1.0,
+    "class": "SAME"
+   },
+   "seconds": 0.1,
+   "ok": true
+  },
+  {
+   "body_ref": "n12/gear/e1/prod/stl/body/WR-leg-upper__fixed__white.stl",
+   "body_ref_sha256": "0daa6023f3e704ade183f200bb6ff92ad7a9cb9e724a59c8b9d5e9f48566c187",
+   "parts": [
+    "WR-leg-upper-white"
+   ],
+   "objects": [
+    "WR-leg-upper-white [Stand]",
+    "WR-leg-upper-white [Table]"
+   ],
+   "scenes": [
+    "Stand",
+    "Table"
+   ],
+   "print_file": "WR-leg-upper-1.stl",
+   "print": "n12/gear/printset/kit-n12-e62fb58e/WR-leg-upper-1.stl",
+   "print_sha256": "d4dc1a1ebdbbb4a6e5d776a169c1a862cdc242c415633d6907f742a9204d19fa",
+   "handoff_label": null,
+   "registered": "n12/gear/kitrows/kit-n12/WR-leg-upper__fixed__white.stl",
+   "registered_sha256": "72ad76e35a1850b4bca4b82836a245f0093b968ad760df41eb7a403a5b1b8073",
+   "R_body_to_print": [
+    [
+     0.9999999999999961,
+     -2.0503712064805144e-08,
+     8.618593786396134e-08
+    ],
+    [
+     2.0503712486393937e-08,
+     0.9999999999999999,
+     -4.401757315409597e-09
+    ],
+    [
+     -8.618593791767659e-08,
+     4.401759005900896e-09,
+     0.9999999999999963
+    ]
+   ],
+   "t_body_to_print": [
+    -157.91844202318916,
+    -19.945534988674243,
+    -7.673985618144117
+   ],
+   "rigid_copy": {
+    "det": 1.0,
+    "max_residual_mm": 7.854076928922316e-06,
+    "ok": true
+   },
+   "registration": {
+    "p50_mm": 3.54264539697883e-06,
+    "frac_within_1e3": 1.0,
+    "ok": true
+   },
+   "deviation": {
+    "facets": [
+     8576,
+     8558
+    ],
+    "vol": [
+     93.97,
+     93.9701
+    ],
+    "area": [
+     244.8854,
+     244.8854
+    ],
+    "dvol_rel": 1.034810776619933e-06,
+    "darea_rel": 1.567739602890008e-08,
+    "dlam_rel": 9.808894340170658e-07,
+    "rot_deg": 0.0,
+    "rot_det": 1.0,
+    "verts": [
+     4281,
+     4281
+    ],
+    "dmax_body_to_print": 8.38887520572254e-06,
+    "dmax_print_to_body": 8.38887520572254e-06,
+    "vert_off_surface": [
+     0,
+     0
+    ],
+    "p50_body_to_print": 3.54264539697883e-06,
+    "frac_body_on_print": 1.0,
+    "p50_print_to_body": 3.54264539697883e-06,
+    "frac_print_on_body": 1.0,
+    "class": "SAME"
+   },
+   "seconds": 0.6,
+   "ok": true
+  }
+ ],
+ "controls": [
+  {
+   "control": "registration shifted 0.05 mm (diagonal), n10/air/a3/blend/airframe/Aft-spar-3.stl",
+   "passed": false,
+   "readout": "median 0.041 mm, 0.0 % within 1e-3"
+  },
+  {
+   "control": "mirrored partner: n11/air/t1/w4/B-P2/body/Stabilizer-L-3.stl reference vs kit Stabilizer-R-3 print",
+   "passed": false,
+   "readout": "median 0.088 mm, 0.4 % within 1e-3"
+  },
+  {
+   "control": "registered copy n12/gear/kitrows/kit-n12/Aft-spar-3.stl with one vertex +0.05 mm",
+   "passed": false,
+   "readout": "residual 0.083 mm"
+  },
+  {
+   "control": "mirrored registered copy n12/gear/kitrows/kit-n12/Aft-spar-3.stl",
+   "passed": false,
+   "readout": "det -1 residual 2.891 mm"
+  }
+ ],
+ "gate": "KIT-ROWS PASS kit-n12 e62fb58e: 74 rows (115 objects) from 58 print parts of n12/gear/printset/kit-n12-e62fb58e, every object registered from the kit print STL (rigid copy det +1 <= 1e-04 mm 74/74, registration 74/74); SAME 62, DIFFERS 12 (GP7270-InL-1, GP7270-InL-2, GP7270-InR-1, GP7270-InR-2, GP7270-OutL-1, GP7270-OutL-2, GP7270-OutL-3, GP7270-OutR-1, GP7270-OutR-2, GP7270-OutR-3, Wing-L, Wing-R); controls 4/4 FAIL as required (194 s, 6 jobs)"
+}

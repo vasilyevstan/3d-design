@@ -1,0 +1,18 @@
+CONTROL ghost: problems 1, targeted [objects outside the kit list: ['ghost cube']] 1 -> FAIL as required (NEGATIVE CONTROL OK)
+    PROBLEM objects outside the kit list: ['ghost cube']
+CONTROL orphan: problems 1, targeted [orphan data-blocks] 1 -> FAIL as required (NEGATIVE CONTROL OK)
+    PROBLEM orphan data-blocks: ['all_ids:orphan mesh (users 1 fake True)', 'meshes:orphan mesh (users 1 fake True)']
+CONTROL hidden: problems 1, targeted [hidden object WR-bogie-A-charcoal [Stand]] 1 -> FAIL as required (NEGATIVE CONTROL OK)
+    PROBLEM hidden object WR-bogie-A-charcoal [Stand]
+CONTROL bogie-moved: problems 1, targeted [matrix WR-bogie-A-charcoal [Stand]] 1 -> FAIL as required (NEGATIVE CONTROL OK)
+    PROBLEM matrix WR-bogie-A-charcoal [Stand] diff 3.00e-01
+CONTROL helper-floor: problems 1, targeted [objects outside the kit list: ['Display floor']] 1 -> FAIL as required (NEGATIVE CONTROL OK)
+    PROBLEM objects outside the kit list: ['Display floor']
+CONTROL wrong-scene: problems 1, targeted [active scene Table] 1 -> FAIL as required (NEGATIVE CONTROL OK)
+    PROBLEM active scene Table windows ['Table'] != Stand
+CONTROL sixth-material: problems 2, targeted [material set 5] 1 -> FAIL as required (NEGATIVE CONTROL OK)
+    PROBLEM material WR-bogie-A-charcoal [Stand] ['AMS2 charcoal #383C42', 'AMS5 extra #00A651']
+    PROBLEM material set 5 ['AMS1 white #F3F1E9', 'AMS2 charcoal #383C42', 'AMS3 alloy #A9ADB2', 'AMS4 red #CF263B', 'AMS5 extra #00A651'] != kit AMS set 4 ['AMS1 white #F3F1E9', 'AMS2 charcoal #383C42', 
+CONTROL wrong-sha: problems 1, targeted [source sha/path WR-bogie-A-charcoal [Stand]] 1 -> FAIL as required (NEGATIVE CONTROL OK)
+    PROBLEM source sha/path WR-bogie-A-charcoal [Stand] /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/gear/kitrows/kit-n12/WR-bogie-A__hang__charcoal.stl 650fa294ba89fb234257ca6c3653
+CONTROLS 8/8 caught

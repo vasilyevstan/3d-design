@@ -1,0 +1,360 @@
+OK  35c27db8c96114c0  P1F fore-body-1.stl (f139c body-frame reference)
+OK  72644b5fa8b9a9b9  P1F fore-body-2.stl (f139c body-frame reference)
+OK  95da5dda78807b30  P1F fore-body-3.stl (f139c body-frame reference)
+OK  941aea92b11ad9a7  N10 airframe part Aft-spar-3 (body-frame reference, unchanged)
+OK  5862eb0886f63a28  N10 airframe part Forward-spar-3 (body-frame reference, unchanged)
+OK  f1830af988fc97ce  N10 airframe part GP7270-InL-1 (body-frame reference, unchanged)
+OK  aee385d5cc9c68fd  N10 airframe part GP7270-InL-2 (body-frame reference, unchanged)
+OK  aa540b075bea837b  N10 airframe part GP7270-InL-3 (body-frame reference, unchanged)
+OK  06a7cd6101adaa11  N10 airframe part GP7270-InR-1 (body-frame reference, unchanged)
+OK  ee602fe6f076c0c5  N10 airframe part GP7270-InR-2 (body-frame reference, unchanged)
+OK  f8eb0d5940b55cc9  N10 airframe part GP7270-InR-3 (body-frame reference, unchanged)
+OK  345dcd71fb7eac4e  N10 airframe part GP7270-OutL-1 (body-frame reference, unchanged)
+OK  9a075d6e82764a1f  N10 airframe part GP7270-OutL-2 (body-frame reference, unchanged)
+OK  f6c091f33ea95981  N10 airframe part GP7270-OutL-3 (body-frame reference, unchanged)
+OK  2512b62dda68a091  N10 airframe part GP7270-OutR-1 (body-frame reference, unchanged)
+OK  31eb4d5d069351e4  N10 airframe part GP7270-OutR-2 (body-frame reference, unchanged)
+OK  ca0df55c58cfbe58  N10 airframe part GP7270-OutR-3 (body-frame reference, unchanged)
+OK  7ede38fc849d655b  N10 airframe part Tail-spar-3 (body-frame reference, unchanged)
+OK  acca66555e49f477  N10 airframe part Wing-L (body-frame reference, unchanged)
+OK  7b4ba69ea28a279b  N10 airframe part Wing-R (body-frame reference, unchanged)
+OK  6d9723f0b5406688  N10 airframe part N-doors (body-frame reference, unchanged)
+OK  7e3f14888c3709f3  kit-n12 handoff body-frame aft-body-1.stl (aft-white)
+OK  cced591095b653cd  kit-n12 handoff body-frame aft-body-2.stl (aft-charcoal)
+OK  e7ffd523d5d91a60  kit-n12 handoff body-frame aft-body-3.stl (aft-alloy)
+OK  9f62ce3b3200f824  kit-n12 handoff body-frame aft-body-4.stl (aft-red)
+OK  6356252106ec6e52  kit-n12 handoff body-frame Stabilizer-L-3.stl (Stabilizer-L-3 (graft B: T5+T6; plate object back-transformed by the a1 tail spec, vol -12.616 vs N10))
+OK  f97d1bfd08882f3b  kit-n12 handoff body-frame Stabilizer-R-3.stl (Stabilizer-R-3 (graft B: T5+T6; plate object back-transformed by the a1 tail spec, vol -12.616 vs N10))
+OK  aa5aa6e90c798c04  kit-n12 handoff body-frame stand-body.stl (stand-s4a)
+OK  52f2c5c26183cc06  N10 mesh aft-body-1 replaced by the kit-n12 handoff row (old)
+OK  2e39f35f7c8ce3b4  N10 mesh aft-body-2 replaced by the kit-n12 handoff row (old)
+OK  414069d8463a67f3  N10 mesh aft-body-3 replaced by the kit-n12 handoff row (old)
+OK  db10d728c02e8d8a  N10 mesh aft-body-4 replaced by the kit-n12 handoff row (old)
+OK  e87a29768b77157e  N10 mesh Stabilizer-L-3 replaced by the kit-n12 handoff row (old)
+OK  d4346aa062629acd  N10 mesh Stabilizer-R-3 replaced by the kit-n12 handoff row (old)
+OK  80272513ab7f0b97  C1 sub-kit n12/gear/e1/prod/sliced.3mf
+OK  34a4aae2afad5bdd  C1 sub-kit sliced.3mf Metadata/plate_3.gcode = handoff prefix
+OK  80272513ab7f0b97  G1A sub-kit n12/gear/e1/prod/sliced.3mf
+OK  a422e370f58d3721  G1A sub-kit sliced.3mf Metadata/plate_2.gcode = handoff prefix
+OK  80272513ab7f0b97  G1W sub-kit n12/gear/e1/prod/sliced.3mf
+OK  a6b8766a40fb575d  G1W sub-kit sliced.3mf Metadata/plate_1.gcode = handoff prefix
+OK  d432e9c803e74d0b  P0 sub-kit n12/gear/p0/p0n12/sliced.3mf
+OK  bdb49cff4f23ec90  P0 sub-kit sliced.3mf Metadata/plate_1.gcode = handoff prefix
+OK  e301cffeaea1eec5  P1A sub-kit n11/air/t1/w4/T3oT1-P1A/aft.gcode.3mf
+OK  39acff1c96c272f1  P1A sub-kit aft.gcode.3mf Metadata/plate_1.gcode = handoff prefix
+OK  88631c992eb94bcd  P1F sub-kit n10/air/a2/b15/f139c/fore.gcode.3mf
+OK  669ed9a8046c907f  P1F sub-kit fore.gcode.3mf Metadata/plate_1.gcode = handoff prefix
+OK  db91cfcb23b00879  P2 sub-kit n11/air/t1/w4/B-P2/P2.gcode.3mf
+OK  bf56fa763c4aba6f  P2 sub-kit P2.gcode.3mf Metadata/plate_1.gcode = handoff prefix
+OK  bd5e94617a1c9d40  P3 sub-kit n12/air/p3/c/P3.gcode.3mf
+OK  6f5341ca1eeae355  P3 sub-kit P3.gcode.3mf Metadata/plate_1.gcode = handoff prefix
+OK  1ed67ef2666c0d93  STAND sub-kit n12/air/s4/s4a/sliced.3mf
+OK  c98026832589a0ca  STAND sub-kit sliced.3mf Metadata/plate_1.gcode = handoff prefix
+OK  e62fb58e474175e6  kit-n12.gcode.3mf
+OK  34a4aae2afad5bdd  kit-n12 Metadata/plate_8.gcode = C1 sub-kit n12/gear/e1/prod/sliced.3mf plate_3
+OK  a422e370f58d3721  kit-n12 Metadata/plate_6.gcode = G1A sub-kit n12/gear/e1/prod/sliced.3mf plate_2
+OK  a6b8766a40fb575d  kit-n12 Metadata/plate_5.gcode = G1W sub-kit n12/gear/e1/prod/sliced.3mf plate_1
+OK  bdb49cff4f23ec90  kit-n12 Metadata/plate_9.gcode = P0 sub-kit n12/gear/p0/p0n12/sliced.3mf plate_1
+OK  39acff1c96c272f1  kit-n12 Metadata/plate_2.gcode = P1A sub-kit n11/air/t1/w4/T3oT1-P1A/aft.gcode.3mf plate_1
+OK  669ed9a8046c907f  kit-n12 Metadata/plate_1.gcode = P1F sub-kit n10/air/a2/b15/f139c/fore.gcode.3mf plate_1
+OK  bf56fa763c4aba6f  kit-n12 Metadata/plate_3.gcode = P2 sub-kit n11/air/t1/w4/B-P2/P2.gcode.3mf plate_1
+OK  6f5341ca1eeae355  kit-n12 Metadata/plate_4.gcode = P3 sub-kit n12/air/p3/c/P3.gcode.3mf plate_1
+OK  c98026832589a0ca  kit-n12 Metadata/plate_7.gcode = STAND sub-kit n12/air/s4/s4a/sliced.3mf plate_1
+OK  669ed9a8046c907f  kit-n12 Metadata/plate_1.gcode (P1F)
+OK  39acff1c96c272f1  kit-n12 Metadata/plate_2.gcode (P1A)
+OK  bf56fa763c4aba6f  kit-n12 Metadata/plate_3.gcode (P2)
+OK  6f5341ca1eeae355  kit-n12 Metadata/plate_4.gcode (P3)
+OK  a6b8766a40fb575d  kit-n12 Metadata/plate_5.gcode (G1W)
+OK  a422e370f58d3721  kit-n12 Metadata/plate_6.gcode (G1A)
+OK  c98026832589a0ca  kit-n12 Metadata/plate_7.gcode (STAND)
+OK  34a4aae2afad5bdd  kit-n12 Metadata/plate_8.gcode (C1)
+OK  bdb49cff4f23ec90  kit-n12 Metadata/plate_9.gcode (P0)
+OK  cd4dcc8d8e711e60  kit-n12-e62fb58e Aft-spar-3.stl (print frame)
+OK  efce8892c85672b6  kit-n12-e62fb58e BL-bogie-A-2.stl (print frame)
+OK  305e00946e59967d  kit-n12-e62fb58e BL-bogie-A-3.stl (print frame)
+OK  cff536c4f0ac7ecd  kit-n12-e62fb58e BL-bogie-B-2.stl (print frame)
+OK  d871335660d3f7ff  kit-n12-e62fb58e BL-bogie-B-3.stl (print frame)
+OK  18c259d1c1c8a88a  kit-n12-e62fb58e BL-leg-lower-3.stl (print frame)
+OK  c3e93bf8cbd98e59  kit-n12-e62fb58e BL-leg-upper-1.stl (print frame)
+OK  7a6de834c32e4323  kit-n12-e62fb58e BR-bogie-A-2.stl (print frame)
+OK  4c3d66c582049afd  kit-n12-e62fb58e BR-bogie-A-3.stl (print frame)
+OK  0359ba9f69a470d3  kit-n12-e62fb58e BR-bogie-B-2.stl (print frame)
+OK  300eacb72b1225b3  kit-n12-e62fb58e BR-bogie-B-3.stl (print frame)
+OK  5784360b27003080  kit-n12-e62fb58e BR-leg-lower-3.stl (print frame)
+OK  b24112008586b371  kit-n12-e62fb58e BR-leg-upper-1.stl (print frame)
+OK  ad07531324da878d  kit-n12-e62fb58e C1-CTL-bta-W-1.stl (print frame)
+OK  8d8f0033b2bf426d  kit-n12-e62fb58e C1-CTL-cap-W-1.stl (print frame)
+OK  ea194d696aad55dd  kit-n12-e62fb58e C1-CTL-fit-W-1.stl (print frame)
+OK  11df936120821717  kit-n12-e62fb58e C1-CTL-free-B-1.stl (print frame)
+OK  45a6de80e647a737  kit-n12-e62fb58e C1-CTL-free-W-1.stl (print frame)
+OK  c4e5a390f097534f  kit-n12-e62fb58e C1-CTL-joint-W-1.stl (print frame)
+OK  d5bcd62184048ce0  kit-n12-e62fb58e C1-CTL-stop-B-1.stl (print frame)
+OK  c2ef4c296755feb1  kit-n12-e62fb58e C1-CTL-stop-W-1.stl (print frame)
+OK  6a81b2dceb329ad1  kit-n12-e62fb58e C1-CTL-tyre-N-1.stl (print frame)
+OK  0ccb249798e659e2  kit-n12-e62fb58e Forward-spar-3.stl (print frame)
+OK  dc983034a094a638  kit-n12-e62fb58e Fuselage-aft-1.stl (print frame)
+OK  c22f7fa3fb26c3c6  kit-n12-e62fb58e Fuselage-aft-2.stl (print frame)
+OK  253a7d43fff7779e  kit-n12-e62fb58e Fuselage-aft-3.stl (print frame)
+OK  de1f1cb45b4418d4  kit-n12-e62fb58e Fuselage-aft-tail-4.stl (print frame)
+OK  65db29d96aa06e5b  kit-n12-e62fb58e Fuselage-fore-1.stl (print frame)
+OK  c89b021f1b378c5f  kit-n12-e62fb58e Fuselage-fore-2.stl (print frame)
+OK  5dae0d82c063d1b9  kit-n12-e62fb58e Fuselage-fore-3.stl (print frame)
+OK  48eea838f424f38e  kit-n12-e62fb58e GP7270-InL-1.stl (print frame)
+OK  25c58dcaa7ef4db4  kit-n12-e62fb58e GP7270-InL-2.stl (print frame)
+OK  08ea6f37e612b63e  kit-n12-e62fb58e GP7270-InL-3.stl (print frame)
+OK  9bcced4309fb2973  kit-n12-e62fb58e GP7270-InR-1.stl (print frame)
+OK  3b3e8d240a401273  kit-n12-e62fb58e GP7270-InR-2.stl (print frame)
+OK  8659b0cd4333dc47  kit-n12-e62fb58e GP7270-InR-3.stl (print frame)
+OK  fc0ffde8d11b2554  kit-n12-e62fb58e GP7270-OutL-1.stl (print frame)
+OK  5210a8556b144392  kit-n12-e62fb58e GP7270-OutL-2.stl (print frame)
+OK  f4bbbc07bec9be28  kit-n12-e62fb58e GP7270-OutL-3.stl (print frame)
+OK  aa529f266fff53ba  kit-n12-e62fb58e GP7270-OutR-1.stl (print frame)
+OK  56d5cdabce6cf95d  kit-n12-e62fb58e GP7270-OutR-2.stl (print frame)
+OK  77171bd12f727a7b  kit-n12-e62fb58e GP7270-OutR-3.stl (print frame)
+OK  b847c2321c63b621  kit-n12-e62fb58e N-doors-1.stl (print frame)
+OK  4ca4312a8deb5ef2  kit-n12-e62fb58e N-leg-1.stl (print frame)
+OK  16e0da45c3bf62b3  kit-n12-e62fb58e N-leg-3.stl (print frame)
+OK  46906b1d7e4ec311  kit-n12-e62fb58e N-wheel-L-2.stl (print frame)
+OK  313ef782b884239d  kit-n12-e62fb58e N-wheel-L-3.stl (print frame)
+OK  667749232def5dbc  kit-n12-e62fb58e N-wheel-R-2.stl (print frame)
+OK  d0eba0c19c2df919  kit-n12-e62fb58e N-wheel-R-3.stl (print frame)
+OK  f35274722bd99778  kit-n12-e62fb58e P0-BR-bogie-A-2.stl (print frame)
+OK  6f0411bfff7f8397  kit-n12-e62fb58e P0-BR-bogie-A-3.stl (print frame)
+OK  1672d184f2fd593e  kit-n12-e62fb58e P0-BR-bogie-B-2.stl (print frame)
+OK  5ff7128f8a854929  kit-n12-e62fb58e P0-BR-bogie-B-3.stl (print frame)
+OK  af34569f40061267  kit-n12-e62fb58e P0-BR-leg-lower-3.stl (print frame)
+OK  62827cb9791baae6  kit-n12-e62fb58e P0-WR-bogie-A-2.stl (print frame)
+OK  6fccd104d33681e0  kit-n12-e62fb58e P0-WR-bogie-A-3.stl (print frame)
+OK  c04ef1133f1d653e  kit-n12-e62fb58e P0-WR-bogie-B-2.stl (print frame)
+OK  e6b7076df428a47c  kit-n12-e62fb58e P0-WR-bogie-B-3.stl (print frame)
+OK  201b69ae14d9c733  kit-n12-e62fb58e P0-WR-leg-lower-3.stl (print frame)
+OK  21c5ab6d126d2f8f  kit-n12-e62fb58e Stabilizer-L-3.stl (print frame)
+OK  2e596d17fb5395a3  kit-n12-e62fb58e Stabilizer-R-3.stl (print frame)
+OK  36d8dc90faa2db30  kit-n12-e62fb58e Stand-1.stl (print frame)
+OK  54882afb020c2f78  kit-n12-e62fb58e Tail-spar-3.stl (print frame)
+OK  33bc0694dd1cdd36  kit-n12-e62fb58e WL-bogie-A-2.stl (print frame)
+OK  5c39b85736ec1692  kit-n12-e62fb58e WL-bogie-A-3.stl (print frame)
+OK  9755af15a40c051d  kit-n12-e62fb58e WL-bogie-B-2.stl (print frame)
+OK  48a6ca6427ac794e  kit-n12-e62fb58e WL-bogie-B-3.stl (print frame)
+OK  80e972d6e5794622  kit-n12-e62fb58e WL-leg-lower-3.stl (print frame)
+OK  b97e54f9785cb4b9  kit-n12-e62fb58e WL-leg-upper-1.stl (print frame)
+OK  f3c0db136d9c82b4  kit-n12-e62fb58e WR-bogie-A-2.stl (print frame)
+OK  a18f95c3c797e989  kit-n12-e62fb58e WR-bogie-A-3.stl (print frame)
+OK  e625632a0fc6ec3b  kit-n12-e62fb58e WR-bogie-B-2.stl (print frame)
+OK  cb5458e1b3c55eca  kit-n12-e62fb58e WR-bogie-B-3.stl (print frame)
+OK  5a152594de237939  kit-n12-e62fb58e WR-leg-lower-3.stl (print frame)
+OK  d4dc1a1ebdbbb4a6  kit-n12-e62fb58e WR-leg-upper-1.stl (print frame)
+OK  2ed0832591ee9382  kit-n12-e62fb58e Wing-L-3.stl (print frame)
+OK  297800479dd1e9cf  kit-n12-e62fb58e Wing-R-3.stl (print frame)
+OK  b8ec525e31fe6d91  kit row fore-white [Stand,Table] = kit-n12-e62fb58e Fuselage-fore-1.stl registered into the body frame of n10/air/a2/b15/f139c/fore-body-1.stl (SAME)
+OK  65db29d96aa06e5b  kit row print part Fuselage-fore-1.stl = n12/gear/printset/kit-n12-e62fb58e/SHA256SUMS
+OK  b0f7dbd57da3628e  kit row fore-charcoal [Stand,Table] = kit-n12-e62fb58e Fuselage-fore-2.stl registered into the body frame of n10/air/a2/b15/f139c/fore-body-2.stl (SAME)
+OK  c89b021f1b378c5f  kit row print part Fuselage-fore-2.stl = n12/gear/printset/kit-n12-e62fb58e/SHA256SUMS
+OK  cbad65cb2903fb8c  kit row fore-alloy [Stand,Table] = kit-n12-e62fb58e Fuselage-fore-3.stl registered into the body frame of n10/air/a2/b15/f139c/fore-body-3.stl (SAME)
+OK  5dae0d82c063d1b9  kit row print part Fuselage-fore-3.stl = n12/gear/printset/kit-n12-e62fb58e/SHA256SUMS
+OK  d3cf33b0f98866f0  kit row Aft-spar-3 [Stand,Table] = kit-n12-e62fb58e Aft-spar-3.stl registered into the body frame of n10/air/a3/blend/airframe/Aft-spar-3.stl (SAME)
+OK  cd4dcc8d8e711e60  kit row print part Aft-spar-3.stl = n12/gear/printset/kit-n12-e62fb58e/SHA256SUMS
+OK  30c2345c10c5a9b5  kit row Forward-spar-3 [Stand,Table] = kit-n12-e62fb58e Forward-spar-3.stl registered into the body frame of n10/air/a3/blend/airframe/Forward-spar-3.stl (SAME)
+OK  0ccb249798e659e2  kit row print part Forward-spar-3.stl = n12/gear/printset/kit-n12-e62fb58e/SHA256SUMS
+OK  f5910f2831f116ad  kit row GP7270-InL-1 [Stand,Table] = kit-n12-e62fb58e GP7270-InL-1.stl registered into the body frame of n10/air/a3/blend/airframe/GP7270-InL-1.stl (DIFFERS)
+OK  48eea838f424f38e  kit row print part GP7270-InL-1.stl = n12/gear/printset/kit-n12-e62fb58e/SHA256SUMS
+OK  d1c661c4ea96a9bd  kit row GP7270-InL-2 [Stand,Table] = kit-n12-e62fb58e GP7270-InL-2.stl registered into the body frame of n10/air/a3/blend/airframe/GP7270-InL-2.stl (DIFFERS)
+OK  25c58dcaa7ef4db4  kit row print part GP7270-InL-2.stl = n12/gear/printset/kit-n12-e62fb58e/SHA256SUMS
+OK  702f33e661f41e1c  kit row GP7270-InL-3 [Stand,Table] = kit-n12-e62fb58e GP7270-InL-3.stl registered into the body frame of n10/air/a3/blend/airframe/GP7270-InL-3.stl (SAME)
+OK  08ea6f37e612b63e  kit row print part GP7270-InL-3.stl = n12/gear/printset/kit-n12-e62fb58e/SHA256SUMS
+OK  f4be1420c95d8a03  kit row GP7270-InR-1 [Stand,Table] = kit-n12-e62fb58e GP7270-InR-1.stl registered into the body frame of n10/air/a3/blend/airframe/GP7270-InR-1.stl (DIFFERS)
+OK  9bcced4309fb2973  kit row print part GP7270-InR-1.stl = n12/gear/printset/kit-n12-e62fb58e/SHA256SUMS
+OK  a5317e917092e4c0  kit row GP7270-InR-2 [Stand,Table] = kit-n12-e62fb58e GP7270-InR-2.stl registered into the body frame of n10/air/a3/blend/airframe/GP7270-InR-2.stl (DIFFERS)
+OK  3b3e8d240a401273  kit row print part GP7270-InR-2.stl = n12/gear/printset/kit-n12-e62fb58e/SHA256SUMS
+OK  29f0be6eab07a0b0  kit row GP7270-InR-3 [Stand,Table] = kit-n12-e62fb58e GP7270-InR-3.stl registered into the body frame of n10/air/a3/blend/airframe/GP7270-InR-3.stl (SAME)
+OK  8659b0cd4333dc47  kit row print part GP7270-InR-3.stl = n12/gear/printset/kit-n12-e62fb58e/SHA256SUMS
+OK  c1c7ed93c1148c72  kit row GP7270-OutL-1 [Stand,Table] = kit-n12-e62fb58e GP7270-OutL-1.stl registered into the body frame of n10/air/a3/blend/airframe/GP7270-OutL-1.stl (DIFFERS)
+OK  fc0ffde8d11b2554  kit row print part GP7270-OutL-1.stl = n12/gear/printset/kit-n12-e62fb58e/SHA256SUMS
+OK  02d7adf1d8ff7edc  kit row GP7270-OutL-2 [Stand,Table] = kit-n12-e62fb58e GP7270-OutL-2.stl registered into the body frame of n10/air/a3/blend/airframe/GP7270-OutL-2.stl (DIFFERS)
+OK  5210a8556b144392  kit row print part GP7270-OutL-2.stl = n12/gear/printset/kit-n12-e62fb58e/SHA256SUMS
+OK  0d144279757ac0a6  kit row GP7270-OutL-3 [Stand,Table] = kit-n12-e62fb58e GP7270-OutL-3.stl registered into the body frame of n10/air/a3/blend/airframe/GP7270-OutL-3.stl (DIFFERS)
+OK  f4bbbc07bec9be28  kit row print part GP7270-OutL-3.stl = n12/gear/printset/kit-n12-e62fb58e/SHA256SUMS
+OK  107392edd7ccf35b  kit row GP7270-OutR-1 [Stand,Table] = kit-n12-e62fb58e GP7270-OutR-1.stl registered into the body frame of n10/air/a3/blend/airframe/GP7270-OutR-1.stl (DIFFERS)
+OK  aa529f266fff53ba  kit row print part GP7270-OutR-1.stl = n12/gear/printset/kit-n12-e62fb58e/SHA256SUMS
+OK  75a3215ac10af5e6  kit row GP7270-OutR-2 [Stand,Table] = kit-n12-e62fb58e GP7270-OutR-2.stl registered into the body frame of n10/air/a3/blend/airframe/GP7270-OutR-2.stl (DIFFERS)
+OK  56d5cdabce6cf95d  kit row print part GP7270-OutR-2.stl = n12/gear/printset/kit-n12-e62fb58e/SHA256SUMS
+OK  ce2b6bc7545a6c47  kit row GP7270-OutR-3 [Stand,Table] = kit-n12-e62fb58e GP7270-OutR-3.stl registered into the body frame of n10/air/a3/blend/airframe/GP7270-OutR-3.stl (DIFFERS)
+OK  77171bd12f727a7b  kit row print part GP7270-OutR-3.stl = n12/gear/printset/kit-n12-e62fb58e/SHA256SUMS
+OK  6f1d3e8216823025  kit row N-doors [Stand,Table] = kit-n12-e62fb58e N-doors-1.stl registered into the body frame of n10/air/a3/blend/airframe/N-doors.stl (SAME)
+OK  b847c2321c63b621  kit row print part N-doors-1.stl = n12/gear/printset/kit-n12-e62fb58e/SHA256SUMS
+OK  b4ef2ef8b6289e94  kit row Tail-spar-3 [Stand,Table] = kit-n12-e62fb58e Tail-spar-3.stl registered into the body frame of n10/air/a3/blend/airframe/Tail-spar-3.stl (SAME)
+OK  54882afb020c2f78  kit row print part Tail-spar-3.stl = n12/gear/printset/kit-n12-e62fb58e/SHA256SUMS
+OK  689573d8c8da4324  kit row Wing-L [Stand,Table] = kit-n12-e62fb58e Wing-L-3.stl registered into the body frame of n10/air/a3/blend/airframe/Wing-L.stl (DIFFERS)
+OK  2ed0832591ee9382  kit row print part Wing-L-3.stl = n12/gear/printset/kit-n12-e62fb58e/SHA256SUMS
+OK  b67f51d8db39b176  kit row Wing-R [Stand,Table] = kit-n12-e62fb58e Wing-R-3.stl registered into the body frame of n10/air/a3/blend/airframe/Wing-R.stl (DIFFERS)
+OK  297800479dd1e9cf  kit row print part Wing-R-3.stl = n12/gear/printset/kit-n12-e62fb58e/SHA256SUMS
+OK  8000f87409ac6500  kit row Stabilizer-L-3 [Stand,Table] = kit-n12-e62fb58e Stabilizer-L-3.stl registered into the body frame of n11/air/t1/w4/B-P2/body/Stabilizer-L-3.stl (SAME)
+OK  21c5ab6d126d2f8f  kit row print part Stabilizer-L-3.stl = n12/gear/printset/kit-n12-e62fb58e/SHA256SUMS
+OK  91811f63f2b27b7e  kit row Stabilizer-R-3 [Stand,Table] = kit-n12-e62fb58e Stabilizer-R-3.stl registered into the body frame of n11/air/t1/w4/B-P2/body/Stabilizer-R-3.stl (SAME)
+OK  2e596d17fb5395a3  kit row print part Stabilizer-R-3.stl = n12/gear/printset/kit-n12-e62fb58e/SHA256SUMS
+OK  4caf6acb263fcc8e  kit row aft-white [Stand,Table] = kit-n12-e62fb58e Fuselage-aft-1.stl registered into the body frame of n11/air/t1/w4/T3oT1/aft-body-1.stl (SAME)
+OK  dc983034a094a638  kit row print part Fuselage-aft-1.stl = n12/gear/printset/kit-n12-e62fb58e/SHA256SUMS
+OK  fff0be24ac0eefe9  kit row aft-charcoal [Stand,Table] = kit-n12-e62fb58e Fuselage-aft-2.stl registered into the body frame of n11/air/t1/w4/T3oT1/aft-body-2.stl (SAME)
+OK  c22f7fa3fb26c3c6  kit row print part Fuselage-aft-2.stl = n12/gear/printset/kit-n12-e62fb58e/SHA256SUMS
+OK  980f36f856e11c62  kit row aft-alloy [Stand,Table] = kit-n12-e62fb58e Fuselage-aft-3.stl registered into the body frame of n11/air/t1/w4/T3oT1/aft-body-3.stl (SAME)
+OK  253a7d43fff7779e  kit row print part Fuselage-aft-3.stl = n12/gear/printset/kit-n12-e62fb58e/SHA256SUMS
+OK  822a438fbab73012  kit row aft-red [Stand,Table] = kit-n12-e62fb58e Fuselage-aft-tail-4.stl registered into the body frame of n11/air/t1/w4/T3oT1/aft-body-4.stl (SAME)
+OK  de1f1cb45b4418d4  kit row print part Fuselage-aft-tail-4.stl = n12/gear/printset/kit-n12-e62fb58e/SHA256SUMS
+OK  f552e637fe44ca40  kit row stand-s4a [Stand] = kit-n12-e62fb58e Stand-1.stl registered into the body frame of n12/air/s4/s4a/stand-body.stl (SAME)
+OK  36d8dc90faa2db30  kit row print part Stand-1.stl = n12/gear/printset/kit-n12-e62fb58e/SHA256SUMS
+OK  2cc8ff4f7004effb  kit row BL-bogie-A-alloy [Stand] = kit-n12-e62fb58e BL-bogie-A-3.stl registered into the body frame of n12/gear/e1/prod/stl/body/BL-bogie-A__hang__alloy.stl (SAME)
+OK  305e00946e59967d  kit row print part BL-bogie-A-3.stl = n12/gear/printset/kit-n12-e62fb58e/SHA256SUMS
+OK  d70829869bbb9c44  kit row BL-bogie-A-charcoal [Stand] = kit-n12-e62fb58e BL-bogie-A-2.stl registered into the body frame of n12/gear/e1/prod/stl/body/BL-bogie-A__hang__charcoal.stl (SAME)
+OK  efce8892c85672b6  kit row print part BL-bogie-A-2.stl = n12/gear/printset/kit-n12-e62fb58e/SHA256SUMS
+OK  4dd46c57cf5cc6aa  kit row BL-bogie-A-alloy [Table] = kit-n12-e62fb58e BL-bogie-A-3.stl registered into the body frame of n12/gear/e1/prod/stl/body/BL-bogie-A__table__alloy.stl (SAME)
+OK  305e00946e59967d  kit row print part BL-bogie-A-3.stl = n12/gear/printset/kit-n12-e62fb58e/SHA256SUMS
+OK  daaf45ba250b08d6  kit row BL-bogie-A-charcoal [Table] = kit-n12-e62fb58e BL-bogie-A-2.stl registered into the body frame of n12/gear/e1/prod/stl/body/BL-bogie-A__table__charcoal.stl (SAME)
+OK  efce8892c85672b6  kit row print part BL-bogie-A-2.stl = n12/gear/printset/kit-n12-e62fb58e/SHA256SUMS
+OK  93d382aabd77a863  kit row BL-bogie-B-alloy [Stand] = kit-n12-e62fb58e BL-bogie-B-3.stl registered into the body frame of n12/gear/e1/prod/stl/body/BL-bogie-B__hang__alloy.stl (SAME)
+OK  d871335660d3f7ff  kit row print part BL-bogie-B-3.stl = n12/gear/printset/kit-n12-e62fb58e/SHA256SUMS
+OK  250e2ee68ea0d249  kit row BL-bogie-B-charcoal [Stand] = kit-n12-e62fb58e BL-bogie-B-2.stl registered into the body frame of n12/gear/e1/prod/stl/body/BL-bogie-B__hang__charcoal.stl (SAME)
+OK  cff536c4f0ac7ecd  kit row print part BL-bogie-B-2.stl = n12/gear/printset/kit-n12-e62fb58e/SHA256SUMS
+OK  fa5092d86cdaaae3  kit row BL-bogie-B-alloy [Table] = kit-n12-e62fb58e BL-bogie-B-3.stl registered into the body frame of n12/gear/e1/prod/stl/body/BL-bogie-B__table__alloy.stl (SAME)
+OK  d871335660d3f7ff  kit row print part BL-bogie-B-3.stl = n12/gear/printset/kit-n12-e62fb58e/SHA256SUMS
+OK  05d321100d865342  kit row BL-bogie-B-charcoal [Table] = kit-n12-e62fb58e BL-bogie-B-2.stl registered into the body frame of n12/gear/e1/prod/stl/body/BL-bogie-B__table__charcoal.stl (SAME)
+OK  cff536c4f0ac7ecd  kit row print part BL-bogie-B-2.stl = n12/gear/printset/kit-n12-e62fb58e/SHA256SUMS
+OK  62dec9f2c25fbbea  kit row BL-leg-lower-alloy [Stand,Table] = kit-n12-e62fb58e BL-leg-lower-3.stl registered into the body frame of n12/gear/e1/prod/stl/body/BL-leg-lower__fixed__alloy.stl (SAME)
+OK  18c259d1c1c8a88a  kit row print part BL-leg-lower-3.stl = n12/gear/printset/kit-n12-e62fb58e/SHA256SUMS
+OK  d66b77a2961a24aa  kit row BL-leg-upper-white [Stand,Table] = kit-n12-e62fb58e BL-leg-upper-1.stl registered into the body frame of n12/gear/e1/prod/stl/body/BL-leg-upper__fixed__white.stl (SAME)
+OK  c3e93bf8cbd98e59  kit row print part BL-leg-upper-1.stl = n12/gear/printset/kit-n12-e62fb58e/SHA256SUMS
+OK  0142dff6b24c5e67  kit row BR-bogie-A-alloy [Stand] = kit-n12-e62fb58e BR-bogie-A-3.stl registered into the body frame of n12/gear/e1/prod/stl/body/BR-bogie-A__hang__alloy.stl (SAME)
+OK  4c3d66c582049afd  kit row print part BR-bogie-A-3.stl = n12/gear/printset/kit-n12-e62fb58e/SHA256SUMS
+OK  0142be409697d86e  kit row BR-bogie-A-charcoal [Stand] = kit-n12-e62fb58e BR-bogie-A-2.stl registered into the body frame of n12/gear/e1/prod/stl/body/BR-bogie-A__hang__charcoal.stl (SAME)
+OK  7a6de834c32e4323  kit row print part BR-bogie-A-2.stl = n12/gear/printset/kit-n12-e62fb58e/SHA256SUMS
+OK  1e1c11f1b7fc6f30  kit row BR-bogie-A-alloy [Table] = kit-n12-e62fb58e BR-bogie-A-3.stl registered into the body frame of n12/gear/e1/prod/stl/body/BR-bogie-A__table__alloy.stl (SAME)
+OK  4c3d66c582049afd  kit row print part BR-bogie-A-3.stl = n12/gear/printset/kit-n12-e62fb58e/SHA256SUMS
+OK  a9124376e463b770  kit row BR-bogie-A-charcoal [Table] = kit-n12-e62fb58e BR-bogie-A-2.stl registered into the body frame of n12/gear/e1/prod/stl/body/BR-bogie-A__table__charcoal.stl (SAME)
+OK  7a6de834c32e4323  kit row print part BR-bogie-A-2.stl = n12/gear/printset/kit-n12-e62fb58e/SHA256SUMS
+OK  591ce98d2101a90a  kit row BR-bogie-B-alloy [Stand] = kit-n12-e62fb58e BR-bogie-B-3.stl registered into the body frame of n12/gear/e1/prod/stl/body/BR-bogie-B__hang__alloy.stl (SAME)
+OK  300eacb72b1225b3  kit row print part BR-bogie-B-3.stl = n12/gear/printset/kit-n12-e62fb58e/SHA256SUMS
+OK  e47af944bbdeb22d  kit row BR-bogie-B-charcoal [Stand] = kit-n12-e62fb58e BR-bogie-B-2.stl registered into the body frame of n12/gear/e1/prod/stl/body/BR-bogie-B__hang__charcoal.stl (SAME)
+OK  0359ba9f69a470d3  kit row print part BR-bogie-B-2.stl = n12/gear/printset/kit-n12-e62fb58e/SHA256SUMS
+OK  00941bfb2945a783  kit row BR-bogie-B-alloy [Table] = kit-n12-e62fb58e BR-bogie-B-3.stl registered into the body frame of n12/gear/e1/prod/stl/body/BR-bogie-B__table__alloy.stl (SAME)
+OK  300eacb72b1225b3  kit row print part BR-bogie-B-3.stl = n12/gear/printset/kit-n12-e62fb58e/SHA256SUMS
+OK  b16ededff8359b9b  kit row BR-bogie-B-charcoal [Table] = kit-n12-e62fb58e BR-bogie-B-2.stl registered into the body frame of n12/gear/e1/prod/stl/body/BR-bogie-B__table__charcoal.stl (SAME)
+OK  0359ba9f69a470d3  kit row print part BR-bogie-B-2.stl = n12/gear/printset/kit-n12-e62fb58e/SHA256SUMS
+OK  000b546712dc4e06  kit row BR-leg-lower-alloy [Stand,Table] = kit-n12-e62fb58e BR-leg-lower-3.stl registered into the body frame of n12/gear/e1/prod/stl/body/BR-leg-lower__fixed__alloy.stl (SAME)
+OK  5784360b27003080  kit row print part BR-leg-lower-3.stl = n12/gear/printset/kit-n12-e62fb58e/SHA256SUMS
+OK  10f42602c5ced0d8  kit row BR-leg-upper-white [Stand,Table] = kit-n12-e62fb58e BR-leg-upper-1.stl registered into the body frame of n12/gear/e1/prod/stl/body/BR-leg-upper__fixed__white.stl (SAME)
+OK  b24112008586b371  kit row print part BR-leg-upper-1.stl = n12/gear/printset/kit-n12-e62fb58e/SHA256SUMS
+OK  022a9d4fd52ae0fb  kit row N-leg-alloy [Stand,Table] = kit-n12-e62fb58e N-leg-3.stl registered into the body frame of n12/gear/e1/prod/stl/body/N-leg__fixed__alloy.stl (SAME)
+OK  16e0da45c3bf62b3  kit row print part N-leg-3.stl = n12/gear/printset/kit-n12-e62fb58e/SHA256SUMS
+OK  8d82d49d0aee1515  kit row N-leg-white [Stand,Table] = kit-n12-e62fb58e N-leg-1.stl registered into the body frame of n12/gear/e1/prod/stl/body/N-leg__fixed__white.stl (SAME)
+OK  4ca4312a8deb5ef2  kit row print part N-leg-1.stl = n12/gear/printset/kit-n12-e62fb58e/SHA256SUMS
+OK  83a3fa3298ef52c9  kit row N-wheel-L-alloy [Stand,Table] = kit-n12-e62fb58e N-wheel-L-3.stl registered into the body frame of n12/gear/e1/prod/stl/body/N-wheel-L__fixed__alloy.stl (SAME)
+OK  313ef782b884239d  kit row print part N-wheel-L-3.stl = n12/gear/printset/kit-n12-e62fb58e/SHA256SUMS
+OK  3a77334feae51a60  kit row N-wheel-L-charcoal [Stand,Table] = kit-n12-e62fb58e N-wheel-L-2.stl registered into the body frame of n12/gear/e1/prod/stl/body/N-wheel-L__fixed__charcoal.stl (SAME)
+OK  46906b1d7e4ec311  kit row print part N-wheel-L-2.stl = n12/gear/printset/kit-n12-e62fb58e/SHA256SUMS
+OK  c882248af46c1ecc  kit row N-wheel-R-alloy [Stand,Table] = kit-n12-e62fb58e N-wheel-R-3.stl registered into the body frame of n12/gear/e1/prod/stl/body/N-wheel-R__fixed__alloy.stl (SAME)
+OK  d0eba0c19c2df919  kit row print part N-wheel-R-3.stl = n12/gear/printset/kit-n12-e62fb58e/SHA256SUMS
+OK  4fef484b9ed2b59b  kit row N-wheel-R-charcoal [Stand,Table] = kit-n12-e62fb58e N-wheel-R-2.stl registered into the body frame of n12/gear/e1/prod/stl/body/N-wheel-R__fixed__charcoal.stl (SAME)
+OK  667749232def5dbc  kit row print part N-wheel-R-2.stl = n12/gear/printset/kit-n12-e62fb58e/SHA256SUMS
+OK  b761d477aa4cbb46  kit row WL-bogie-A-alloy [Stand] = kit-n12-e62fb58e WL-bogie-A-3.stl registered into the body frame of n12/gear/e1/prod/stl/body/WL-bogie-A__hang__alloy.stl (SAME)
+OK  5c39b85736ec1692  kit row print part WL-bogie-A-3.stl = n12/gear/printset/kit-n12-e62fb58e/SHA256SUMS
+OK  650fa294ba89fb23  kit row WL-bogie-A-charcoal [Stand] = kit-n12-e62fb58e WL-bogie-A-2.stl registered into the body frame of n12/gear/e1/prod/stl/body/WL-bogie-A__hang__charcoal.stl (SAME)
+OK  33bc0694dd1cdd36  kit row print part WL-bogie-A-2.stl = n12/gear/printset/kit-n12-e62fb58e/SHA256SUMS
+OK  ef4ff73d80a8167a  kit row WL-bogie-A-alloy [Table] = kit-n12-e62fb58e WL-bogie-A-3.stl registered into the body frame of n12/gear/e1/prod/stl/body/WL-bogie-A__table__alloy.stl (SAME)
+OK  5c39b85736ec1692  kit row print part WL-bogie-A-3.stl = n12/gear/printset/kit-n12-e62fb58e/SHA256SUMS
+OK  e0df6f2c01d4046e  kit row WL-bogie-A-charcoal [Table] = kit-n12-e62fb58e WL-bogie-A-2.stl registered into the body frame of n12/gear/e1/prod/stl/body/WL-bogie-A__table__charcoal.stl (SAME)
+OK  33bc0694dd1cdd36  kit row print part WL-bogie-A-2.stl = n12/gear/printset/kit-n12-e62fb58e/SHA256SUMS
+OK  4c6085c00265cd58  kit row WL-bogie-B-alloy [Stand] = kit-n12-e62fb58e WL-bogie-B-3.stl registered into the body frame of n12/gear/e1/prod/stl/body/WL-bogie-B__hang__alloy.stl (SAME)
+OK  48a6ca6427ac794e  kit row print part WL-bogie-B-3.stl = n12/gear/printset/kit-n12-e62fb58e/SHA256SUMS
+OK  83a66712755cc840  kit row WL-bogie-B-charcoal [Stand] = kit-n12-e62fb58e WL-bogie-B-2.stl registered into the body frame of n12/gear/e1/prod/stl/body/WL-bogie-B__hang__charcoal.stl (SAME)
+OK  9755af15a40c051d  kit row print part WL-bogie-B-2.stl = n12/gear/printset/kit-n12-e62fb58e/SHA256SUMS
+OK  4e53518fdb3a1769  kit row WL-bogie-B-alloy [Table] = kit-n12-e62fb58e WL-bogie-B-3.stl registered into the body frame of n12/gear/e1/prod/stl/body/WL-bogie-B__table__alloy.stl (SAME)
+OK  48a6ca6427ac794e  kit row print part WL-bogie-B-3.stl = n12/gear/printset/kit-n12-e62fb58e/SHA256SUMS
+OK  6c9ca76c62b4e94a  kit row WL-bogie-B-charcoal [Table] = kit-n12-e62fb58e WL-bogie-B-2.stl registered into the body frame of n12/gear/e1/prod/stl/body/WL-bogie-B__table__charcoal.stl (SAME)
+OK  9755af15a40c051d  kit row print part WL-bogie-B-2.stl = n12/gear/printset/kit-n12-e62fb58e/SHA256SUMS
+OK  5889f92b4fe29d91  kit row WL-leg-lower-alloy [Stand,Table] = kit-n12-e62fb58e WL-leg-lower-3.stl registered into the body frame of n12/gear/e1/prod/stl/body/WL-leg-lower__fixed__alloy.stl (SAME)
+OK  80e972d6e5794622  kit row print part WL-leg-lower-3.stl = n12/gear/printset/kit-n12-e62fb58e/SHA256SUMS
+OK  8dfc1d54e313c121  kit row WL-leg-upper-white [Stand,Table] = kit-n12-e62fb58e WL-leg-upper-1.stl registered into the body frame of n12/gear/e1/prod/stl/body/WL-leg-upper__fixed__white.stl (SAME)
+OK  b97e54f9785cb4b9  kit row print part WL-leg-upper-1.stl = n12/gear/printset/kit-n12-e62fb58e/SHA256SUMS
+OK  8bb17373569fbab3  kit row WR-bogie-A-alloy [Stand] = kit-n12-e62fb58e WR-bogie-A-3.stl registered into the body frame of n12/gear/e1/prod/stl/body/WR-bogie-A__hang__alloy.stl (SAME)
+OK  a18f95c3c797e989  kit row print part WR-bogie-A-3.stl = n12/gear/printset/kit-n12-e62fb58e/SHA256SUMS
+OK  0f6aa40f3885e2f4  kit row WR-bogie-A-charcoal [Stand] = kit-n12-e62fb58e WR-bogie-A-2.stl registered into the body frame of n12/gear/e1/prod/stl/body/WR-bogie-A__hang__charcoal.stl (SAME)
+OK  f3c0db136d9c82b4  kit row print part WR-bogie-A-2.stl = n12/gear/printset/kit-n12-e62fb58e/SHA256SUMS
+OK  454dd49c110aa8be  kit row WR-bogie-A-alloy [Table] = kit-n12-e62fb58e WR-bogie-A-3.stl registered into the body frame of n12/gear/e1/prod/stl/body/WR-bogie-A__table__alloy.stl (SAME)
+OK  a18f95c3c797e989  kit row print part WR-bogie-A-3.stl = n12/gear/printset/kit-n12-e62fb58e/SHA256SUMS
+OK  63d61b4d8181c268  kit row WR-bogie-A-charcoal [Table] = kit-n12-e62fb58e WR-bogie-A-2.stl registered into the body frame of n12/gear/e1/prod/stl/body/WR-bogie-A__table__charcoal.stl (SAME)
+OK  f3c0db136d9c82b4  kit row print part WR-bogie-A-2.stl = n12/gear/printset/kit-n12-e62fb58e/SHA256SUMS
+OK  87723c40a02e44e2  kit row WR-bogie-B-alloy [Stand] = kit-n12-e62fb58e WR-bogie-B-3.stl registered into the body frame of n12/gear/e1/prod/stl/body/WR-bogie-B__hang__alloy.stl (SAME)
+OK  cb5458e1b3c55eca  kit row print part WR-bogie-B-3.stl = n12/gear/printset/kit-n12-e62fb58e/SHA256SUMS
+OK  a01dfc0052892e1e  kit row WR-bogie-B-charcoal [Stand] = kit-n12-e62fb58e WR-bogie-B-2.stl registered into the body frame of n12/gear/e1/prod/stl/body/WR-bogie-B__hang__charcoal.stl (SAME)
+OK  e625632a0fc6ec3b  kit row print part WR-bogie-B-2.stl = n12/gear/printset/kit-n12-e62fb58e/SHA256SUMS
+OK  9c3cbe8a34e29897  kit row WR-bogie-B-alloy [Table] = kit-n12-e62fb58e WR-bogie-B-3.stl registered into the body frame of n12/gear/e1/prod/stl/body/WR-bogie-B__table__alloy.stl (SAME)
+OK  cb5458e1b3c55eca  kit row print part WR-bogie-B-3.stl = n12/gear/printset/kit-n12-e62fb58e/SHA256SUMS
+OK  af985395ba6a9b58  kit row WR-bogie-B-charcoal [Table] = kit-n12-e62fb58e WR-bogie-B-2.stl registered into the body frame of n12/gear/e1/prod/stl/body/WR-bogie-B__table__charcoal.stl (SAME)
+OK  e625632a0fc6ec3b  kit row print part WR-bogie-B-2.stl = n12/gear/printset/kit-n12-e62fb58e/SHA256SUMS
+OK  a87239cf8bc934b2  kit row WR-leg-lower-alloy [Stand,Table] = kit-n12-e62fb58e WR-leg-lower-3.stl registered into the body frame of n12/gear/e1/prod/stl/body/WR-leg-lower__fixed__alloy.stl (SAME)
+OK  5a152594de237939  kit row print part WR-leg-lower-3.stl = n12/gear/printset/kit-n12-e62fb58e/SHA256SUMS
+OK  72ad76e35a1850b4  kit row WR-leg-upper-white [Stand,Table] = kit-n12-e62fb58e WR-leg-upper-1.stl registered into the body frame of n12/gear/e1/prod/stl/body/WR-leg-upper__fixed__white.stl (SAME)
+OK  d4dc1a1ebdbbb4a6  kit row print part WR-leg-upper-1.stl = n12/gear/printset/kit-n12-e62fb58e/SHA256SUMS
+OK  aa5aa6e90c798c04  stand s4a stand-body.stl
+OK  50684ad5abcd400f  stand s4a stand-print.stl
+OK  1ed67ef2666c0d93  stand s4a sliced.3mf
+OK  c98026832589a0ca  stand s4a sliced.3mf plate_1.gcode
+OK  58ae324b04b5355e  stand s4a stand-world.stl (stand-body = its rigid copy, check_stand.py)
+OK  fc8cbfd0fda4f2a5  stand world gate log N12 s4a (S-AXIS pitch source)
+OK  249966f0834640ba  stand world gate log N11 s3c (S-AXIS pitch source)
+OK  b186f3ddc35bb2cd  gear e1 BL-bogie-A__hang__alloy.stl
+OK  b652d024d653cf72  gear e1 BL-bogie-A__hang__charcoal.stl
+OK  c4a68295f711d9ed  gear e1 BL-bogie-A__table__alloy.stl
+OK  0d7e37c7f9ad8688  gear e1 BL-bogie-A__table__charcoal.stl
+OK  91b3280f778cf6c5  gear e1 BL-bogie-B__hang__alloy.stl
+OK  a76989658ee711b1  gear e1 BL-bogie-B__hang__charcoal.stl
+OK  22d63aaf7d67f221  gear e1 BL-bogie-B__table__alloy.stl
+OK  bfe66fdffdca6724  gear e1 BL-bogie-B__table__charcoal.stl
+OK  8e41cd044a314576  gear e1 BL-leg-lower__fixed__alloy.stl
+OK  9b879dbdb57aed9d  gear e1 BL-leg-upper__fixed__white.stl
+OK  fa9aaf50e9f2483a  gear e1 BR-bogie-A__hang__alloy.stl
+OK  2415b664d8af7b04  gear e1 BR-bogie-A__hang__charcoal.stl
+OK  f85f3c045efda966  gear e1 BR-bogie-A__table__alloy.stl
+OK  27c40e2243691c49  gear e1 BR-bogie-A__table__charcoal.stl
+OK  46791463be572ecb  gear e1 BR-bogie-B__hang__alloy.stl
+OK  aff7949ac6c1fd60  gear e1 BR-bogie-B__hang__charcoal.stl
+OK  28e036b3d84768e5  gear e1 BR-bogie-B__table__alloy.stl
+OK  f9399e54b347cdec  gear e1 BR-bogie-B__table__charcoal.stl
+OK  7a2652a00a1a64bc  gear e1 BR-leg-lower__fixed__alloy.stl
+OK  8810ae4bffe55b91  gear e1 BR-leg-upper__fixed__white.stl
+OK  d8f2fda560183ada  gear e1 N-leg__fixed__alloy.stl
+OK  8039ec73faf76c47  gear e1 N-leg__fixed__white.stl
+OK  6dff83db6e4b7882  gear e1 N-wheel-L__fixed__alloy.stl
+OK  4409a2d69e40b065  gear e1 N-wheel-L__fixed__charcoal.stl
+OK  ec08ea5448405ca5  gear e1 N-wheel-R__fixed__alloy.stl
+OK  d86ea03c60c10ab0  gear e1 N-wheel-R__fixed__charcoal.stl
+OK  4773656d57eadb6e  gear e1 WL-bogie-A__hang__alloy.stl
+OK  75dd9d1f3b618a51  gear e1 WL-bogie-A__hang__charcoal.stl
+OK  07e00af79ae52a47  gear e1 WL-bogie-A__table__alloy.stl
+OK  f63a6bd930e1bec9  gear e1 WL-bogie-A__table__charcoal.stl
+OK  7e91855e9a29cd4f  gear e1 WL-bogie-B__hang__alloy.stl
+OK  e6b7da75a0265606  gear e1 WL-bogie-B__hang__charcoal.stl
+OK  af30233695407913  gear e1 WL-bogie-B__table__alloy.stl
+OK  dcbf849fe844d3fd  gear e1 WL-bogie-B__table__charcoal.stl
+OK  0f169ab15c071d6d  gear e1 WL-leg-lower__fixed__alloy.stl
+OK  d107a69be57ceeb1  gear e1 WL-leg-upper__fixed__white.stl
+OK  7a69093676f18ba4  gear e1 WR-bogie-A__hang__alloy.stl
+OK  a1437dca39e5d448  gear e1 WR-bogie-A__hang__charcoal.stl
+OK  32ca2083844d2962  gear e1 WR-bogie-A__table__alloy.stl
+OK  058ec6fc19d9a584  gear e1 WR-bogie-A__table__charcoal.stl
+OK  d931e38a551686be  gear e1 WR-bogie-B__hang__alloy.stl
+OK  def3534bd1e0bbdd  gear e1 WR-bogie-B__hang__charcoal.stl
+OK  bdddb7e8c3861b7c  gear e1 WR-bogie-B__table__alloy.stl
+OK  845ec2176b9c8a37  gear e1 WR-bogie-B__table__charcoal.stl
+OK  e5540a5c2febb239  gear e1 WR-leg-lower__fixed__alloy.stl
+OK  0daa6023f3e704ad  gear e1 WR-leg-upper__fixed__white.stl
+OK  5d1ad160ae761345  gear handoff hang.json
+OK  f4c7c5a664da37b9  gear handoff hung-bogies-body.npz
+OK  a32b96161301d3ed  gear handoff plates.json
+OK  0f02364e9447be49  N11 published blend (step0 copy for the N11 renders and controls)
+OK  dbf1d84e7f4edb55  N11 publish record scripts/n11/gear/publish/kit-rows.json
+OK  fc443512e91611b4  N11 publish record scripts/n11/gear/publish/objects-manifest.json
+OK  d0216df1f6ed197a  N11 publish record scripts/n11/gear/publish/pose.json
+OK  1113bf195c3a5dca  N11 publish record scripts/n11/gear/publish/stand-heights-n11.json
+OK  83d749dc89bfabca  N11 publish record scripts/n11/gear/publish/stand-heights-n10.json (copy next to render_views.py: N10 s2c M world z, gear camera lift)
+OK  81122eed7004ff11  owner b14 cameras
+INPUT SHA CHECK 359 inputs, 0 bad -> PASS

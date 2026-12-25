@@ -1,0 +1,46 @@
+{
+ "label": "cand",
+ "pass_": false,
+ "worst": 1.366098419297856,
+ "rows": [
+  {
+   "pitch": 11.25,
+   "dhang": 0.0,
+   "conservative": 1.366098419297856,
+   "BLEND": {
+    "delta": 1.424385981335348,
+    "witness_part": "aft-white",
+    "witness_body": [
+     277.5635070800781,
+     -1.9412140318308957e-05,
+     18.662057876586914
+    ],
+    "xrear": 196.255,
+    "ground": -37.27086829012407,
+    "all_airframe_minus_ground": 1.424385981335348,
+    "all_min_part": "aft-white",
+    "lowest_tyre": "BL"
+   },
+   "DEPOSIT": {
+    "delta": 1.366098419297856,
+    "witness_part": "P1A",
+    "witness_body": [
+     276.5817842643958,
+     -1.907348633407689e-05,
+     18.570604782104493
+    ],
+    "xrear": 196.255,
+    "ground": -37.269414377670714,
+    "lowest_tyre": "BL"
+   }
+  }
+ ],
+ "hang": {
+  "WR": 3.5781889061063374,
+  "WL": 3.6033902502817132,
+  "BR": 3.7265106662273686,
+  "BL": 3.6367010232923076
+ },
+ "cover_ok": true,
+ "missing": []
+}

@@ -1,0 +1,49 @@
+14:03 N12 airframe builder start: read N12-lead-ruling (R1,R4,R5,R7,R8,R9), chal C01/C04/C05
+14:11 step0 G-TAILSTRIKE reader ts/g_tailstrike.py: N11 14.88 blend -5.468 (MATCH -5.47) deposit -5.528 FAIL; ctl shift+10 dDelta 0.0000; N11 11.25 +1.366 FAIL; N11air+N12hang pred 10.0 +2.665, band min +2.269 (10.25 h-0.5), 11.25 +0.563
+P3 starter: p3/mk_p3.py splits the detached starter (188 tris, r0.727, Z0-2.600) into its own part, extruder 2; only P3 re-sliced (c/, rv/=revert-InL, s0/=N11 reslice 8:47:44/118.19/214 reproduces header).
+G-START-DEP: N11-kit PASS (land 1.3458, ovl 0.7662); cand PASS (land 1.3470, ovl 0.7661, continuity 1.1981); revert-InL PASS; bare-trim plants (N11, cand) FAIL 0/0 - CONTROL FAIL OK
+G-START-PIX (engine-ams + stbd mirror, flat material-ID, exact 1.00000): N11 1155 white px FAIL; cand 0 PASS (charcoal 576+579 visible); revert-InL 576 FAIL; trim 0 (fails DEP). Note: OutL starter 0 visible px at both cams (occluded by InL) - pixel clause vacuous for OutL.
+=> G-START N11 FAIL (OK), cand PASS, controls FAIL OK. BUT P3 CAP FAIL: cand 9:19:33 / 127.13 g / 233 changes vs cap 9:00 / 120 / 220 (N11 8:47:43/118.19/214; delta +31:50, +8.94 g, +19). Ruled fallback text covers landing/overlap only -> flag to lead; pack default N11 P3 bytes until ruled.
+14:16 step0+P3 logged; starting stand s4
+14:17 s3c repro byte-identical (print 5580e53c, world 66dab090, body 8ea0717b); building s4a PITCH 10 HANG 18.5/12 with s3c args
+14:17 s4a built (lean 0.00, vol 30062.3, 1 comp) + sliced STAND 1h22m10s / 21.35 g; gear-pred (d9 rotated to 18.5/12); running sock gates
+14:23 s4a sock gates PASS (seat 10.00/10.06/10.04, PEG-FIT, S-YAW + controls FAIL OK); world: S-FLEX 0.14, S-AXIS 9.859..9.967 PASS, N11 ctl FAIL OK, STRESS 0.86, TIP 22.5; S-STAND running
+14:37 S-PRINT-CAD-rothead ctl: s3c head pitched -4.75 about M 64.36 mm2 >45 FAIL OK (chal 69.25); s4a head 0.0000 mm2 (max 44.17) PASS; world gates S-STAND running
+14:38 s4a S-HEIGHT/G-STAND-PROP belly 55.27 tyre 42.97 PASS (3 ctls FAIL OK); S-PRINT-C08-SCAN Z0.2-69.6 worst 44.52 PASS; g_lift_v4 written (0.25-deg angle interval + 0.031, L1 5-deg-off, K-NECK in-between bump, lossless Lipschitz skip); waiting S-STAND
+14:47 G-LIFT v4 on s4a running (PEG non-rib 0.181 PASS to exact endpoint 14.0441; RIBS PASS); world S-STAND still running
+14:56 waiting S-STAND (world) + G-LIFT v4 sweep (s4a, gear-pred)
+14:58 gear handoff landed (seat hang WR 17.698 WL 17.709 BR 11.969 BL 11.999); gear-dep dirs built (hang, hang_p05). G-TAILSTRIKE pre-pack (kit-b18 P1F/P1A + e1 G1A deposits + handoff hang) min +2.2689 @10.25 hang-0.5 DEPOSIT PASS (>= +2.00); S-STAND/G-LIFT on gear-pred still running
+15:08 still waiting: world S-STAND (sweep -7..stop+1 x 0.5 at W 18.5) and G-LIFT v4 angle sweep
+15:18 waiting S-STAND/G-LIFT (s4a)
+15:28 waiting S-STAND/G-LIFT (s4a)
+15:29 step0 BYTE-ID on N11 kit-b18 (vs itself) PASS + flip ctl; kit specs n12/n12rl prepared
+15:29 step0 BYTE-ID on N11 kit-b18 PASS + flip ctl; kit specs n12/n12rl prepared
+15:39 waiting S-STAND/G-LIFT (s4a)
+15:49 waiting S-STAND (kd queries, 1h25 in) / G-LIFT (s4a)
+15:49 s4a S-STAND PASS (static 4.552, sweep 4.410, gear-pred); world gates re-run on gear-dep (deposited hang) started
+15:59 gear-dep world: S-AXIS/STRESS/TIP/HEIGHT/PROP PASS; S-STAND running x2, G-LIFT OTHER running
+16:09 s4a world gates (gear-pred) ALL PASS: S-STAND 4.552/4.410, S-PRINT lean 37.22 ovh 44.52, S-PRINT-CAD 44.397, all controls FAIL OK; packing kits in parallel
+16:13 PACKED kit-n12 23d8e7c3 (53.89h/675.71g/667) + kit-n12rl 88bc91d5; BYTE-ID PASS; G-TAILSTRIKE kit-n12 +2.2689 PASS (11.25 ctl +0.655 FAIL OK), RL +2.7174 PASS (ctl +1.366 FAIL OK); kit_chain 6/6 both
+16:15 G-LIFT v4 too slow (OTHER >1.5h, 4 full sweeps for controls); stopped pid 36853; relaunched as v4b = v4 + lossless segment pre-filter (mk_v4b.py), gear-pred and gear-dep
+16:29 G-LIFT v4b pred+dep sweeping pose 1; gear-dep world S-STAND running
+16:39 v4b: filter moved before the d0 KD query (KD queries dominated); relaunched
+16:56 G-LIFT v4b pred+dep: PEG 0.181/RIBS/OTHER cons 0.430 PASS; L1 -0.675, L2 0.200, K-BUMP 0.246 FAIL OK; K-NECK bump search running
+17:15 waiting K-NECK (pred/dep) and gear-dep S-STAND
+17:25 waiting K-NECK / dep S-STAND
+17:25 gear-dep S-STAND PASS static 4.575 sweep 4.410; stopped gear-dep world run before S-PRINT (stand-only, gear-independent, PASS on the pred run) to free CPU for K-NECK
+17:34 waiting K-NECK
+17:44 waiting K-NECK
+17:45 K-NECK bump search (bound 15) >70 min; launched v4c (search bound 5.0 > S-STAND sweep min 4.41, asserted finite) in parallel
+17:54 waiting K-NECK (v4b and v4c)
+18:04 waiting K-NECK (v4b and v4c)
+18:05 stopped v4b (K-NECK search ~3M bogie pts x 440); launched v4d = v4c + lossless voxel prefilter for the K-NECK search; v4c kept running
+18:19 waiting K-NECK v4c/v4d
+18:27 waiting K-NECK v4c/v4d
+18:39 K-NECK sweeps running (v4d)
+18:46 K-NECK full-angle sweep: ~14 min/pose (exact evals at the bump), ETA ~19:30
+18:56 K-NECK running
+19:06 K-NECK running
+19:16 K-NECK running (pose 3/4)
+19:26 K-NECK running (pose 4/4)
+19:33 K-NECK running (pose 4/4)
+19:33 DONE: G-LIFT v4d pred+dep all PASS, K-NECK -0.266 FAIL OK; summary N12-air-summary.txt

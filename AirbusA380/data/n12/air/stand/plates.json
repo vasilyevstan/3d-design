@@ -1,0 +1,412 @@
+{
+ "plates": [
+  {
+   "plate_name": "G1W",
+   "need_arrange": false,
+   "objects": [
+    {
+     "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod/stl/WR-leg-upper__white.stl",
+     "count": 1,
+     "filaments": [
+      1
+     ],
+     "assemble_index": [
+      1
+     ]
+    },
+    {
+     "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod/stl/WL-leg-upper__white.stl",
+     "count": 1,
+     "filaments": [
+      1
+     ],
+     "assemble_index": [
+      2
+     ]
+    },
+    {
+     "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod/stl/BR-leg-upper__white.stl",
+     "count": 1,
+     "filaments": [
+      1
+     ],
+     "assemble_index": [
+      3
+     ]
+    },
+    {
+     "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod/stl/BL-leg-upper__white.stl",
+     "count": 1,
+     "filaments": [
+      1
+     ],
+     "assemble_index": [
+      4
+     ]
+    },
+    {
+     "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod/stl/N-leg__alloy.stl",
+     "count": 1,
+     "filaments": [
+      3
+     ],
+     "assemble_index": [
+      5
+     ]
+    },
+    {
+     "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod/stl/N-leg__white.stl",
+     "count": 1,
+     "filaments": [
+      1
+     ],
+     "assemble_index": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "plate_name": "G1A",
+   "need_arrange": false,
+   "objects": [
+    {
+     "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod/stl/WR-bogie-A__alloy.stl",
+     "count": 1,
+     "filaments": [
+      3
+     ],
+     "assemble_index": [
+      1
+     ]
+    },
+    {
+     "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod/stl/WR-bogie-A__charcoal.stl",
+     "count": 1,
+     "filaments": [
+      2
+     ],
+     "assemble_index": [
+      1
+     ]
+    },
+    {
+     "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod/stl/WR-bogie-B__alloy.stl",
+     "count": 1,
+     "filaments": [
+      3
+     ],
+     "assemble_index": [
+      2
+     ]
+    },
+    {
+     "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod/stl/WR-bogie-B__charcoal.stl",
+     "count": 1,
+     "filaments": [
+      2
+     ],
+     "assemble_index": [
+      2
+     ]
+    },
+    {
+     "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod/stl/WR-leg-lower__alloy.stl",
+     "count": 1,
+     "filaments": [
+      3
+     ],
+     "assemble_index": [
+      3
+     ]
+    },
+    {
+     "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod/stl/WL-bogie-A__alloy.stl",
+     "count": 1,
+     "filaments": [
+      3
+     ],
+     "assemble_index": [
+      4
+     ]
+    },
+    {
+     "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod/stl/WL-bogie-A__charcoal.stl",
+     "count": 1,
+     "filaments": [
+      2
+     ],
+     "assemble_index": [
+      4
+     ]
+    },
+    {
+     "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod/stl/WL-bogie-B__alloy.stl",
+     "count": 1,
+     "filaments": [
+      3
+     ],
+     "assemble_index": [
+      5
+     ]
+    },
+    {
+     "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod/stl/WL-bogie-B__charcoal.stl",
+     "count": 1,
+     "filaments": [
+      2
+     ],
+     "assemble_index": [
+      5
+     ]
+    },
+    {
+     "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod/stl/WL-leg-lower__alloy.stl",
+     "count": 1,
+     "filaments": [
+      3
+     ],
+     "assemble_index": [
+      6
+     ]
+    },
+    {
+     "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod/stl/BR-bogie-A__alloy.stl",
+     "count": 1,
+     "filaments": [
+      3
+     ],
+     "assemble_index": [
+      7
+     ]
+    },
+    {
+     "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod/stl/BR-bogie-A__charcoal.stl",
+     "count": 1,
+     "filaments": [
+      2
+     ],
+     "assemble_index": [
+      7
+     ]
+    },
+    {
+     "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod/stl/BR-bogie-B__alloy.stl",
+     "count": 1,
+     "filaments": [
+      3
+     ],
+     "assemble_index": [
+      8
+     ]
+    },
+    {
+     "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod/stl/BR-bogie-B__charcoal.stl",
+     "count": 1,
+     "filaments": [
+      2
+     ],
+     "assemble_index": [
+      8
+     ]
+    },
+    {
+     "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod/stl/BR-leg-lower__alloy.stl",
+     "count": 1,
+     "filaments": [
+      3
+     ],
+     "assemble_index": [
+      9
+     ]
+    },
+    {
+     "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod/stl/BL-bogie-A__alloy.stl",
+     "count": 1,
+     "filaments": [
+      3
+     ],
+     "assemble_index": [
+      10
+     ]
+    },
+    {
+     "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod/stl/BL-bogie-A__charcoal.stl",
+     "count": 1,
+     "filaments": [
+      2
+     ],
+     "assemble_index": [
+      10
+     ]
+    },
+    {
+     "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod/stl/BL-bogie-B__alloy.stl",
+     "count": 1,
+     "filaments": [
+      3
+     ],
+     "assemble_index": [
+      11
+     ]
+    },
+    {
+     "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod/stl/BL-bogie-B__charcoal.stl",
+     "count": 1,
+     "filaments": [
+      2
+     ],
+     "assemble_index": [
+      11
+     ]
+    },
+    {
+     "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod/stl/BL-leg-lower__alloy.stl",
+     "count": 1,
+     "filaments": [
+      3
+     ],
+     "assemble_index": [
+      12
+     ]
+    },
+    {
+     "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod/stl/N-wheel-R__charcoal.stl",
+     "count": 1,
+     "filaments": [
+      2
+     ],
+     "assemble_index": [
+      13
+     ]
+    },
+    {
+     "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod/stl/N-wheel-R__alloy.stl",
+     "count": 1,
+     "filaments": [
+      3
+     ],
+     "assemble_index": [
+      13
+     ]
+    },
+    {
+     "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod/stl/N-wheel-L__charcoal.stl",
+     "count": 1,
+     "filaments": [
+      2
+     ],
+     "assemble_index": [
+      14
+     ]
+    },
+    {
+     "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod/stl/N-wheel-L__alloy.stl",
+     "count": 1,
+     "filaments": [
+      3
+     ],
+     "assemble_index": [
+      14
+     ]
+    }
+   ]
+  },
+  {
+   "plate_name": "C1",
+   "need_arrange": false,
+   "objects": [
+    {
+     "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod/stl/CTL-stop-W__white.stl",
+     "count": 1,
+     "filaments": [
+      1
+     ],
+     "assemble_index": [
+      1
+     ]
+    },
+    {
+     "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod/stl/CTL-free-W__white.stl",
+     "count": 1,
+     "filaments": [
+      1
+     ],
+     "assemble_index": [
+      2
+     ]
+    },
+    {
+     "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod/stl/CTL-stop-B__white.stl",
+     "count": 1,
+     "filaments": [
+      1
+     ],
+     "assemble_index": [
+      3
+     ]
+    },
+    {
+     "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod/stl/CTL-free-B__white.stl",
+     "count": 1,
+     "filaments": [
+      1
+     ],
+     "assemble_index": [
+      4
+     ]
+    },
+    {
+     "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod/stl/CTL-fit-W__white.stl",
+     "count": 1,
+     "filaments": [
+      1
+     ],
+     "assemble_index": [
+      5
+     ]
+    },
+    {
+     "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod/stl/CTL-cap-W__white.stl",
+     "count": 1,
+     "filaments": [
+      1
+     ],
+     "assemble_index": [
+      6
+     ]
+    },
+    {
+     "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod/stl/CTL-bta-W__white.stl",
+     "count": 1,
+     "filaments": [
+      1
+     ],
+     "assemble_index": [
+      7
+     ]
+    },
+    {
+     "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod/stl/CTL-joint-W__white.stl",
+     "count": 1,
+     "filaments": [
+      1
+     ],
+     "assemble_index": [
+      8
+     ]
+    },
+    {
+     "path": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/gear/d9/prod/stl/CTL-tyre-N__white.stl",
+     "count": 1,
+     "filaments": [
+      1
+     ],
+     "assemble_index": [
+      9
+     ]
+    }
+   ]
+  }
+ ]
+}
