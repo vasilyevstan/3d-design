@@ -4446,3 +4446,41 @@ in the arc relative to its end line. The boot spoiler is unchanged.
 
 **NOT JUDGED:** Exact alignment on the far side, equivalence of
 reflections to real glass, printing, moving parts or owner acceptance.
+
+## Step 106: clear front corners and amber side repeaters, RQ77 study
+
+[RQ58 and RQ77 from the same cameras](views/r20/front-signals.jpg).
+The owner's photographs show clear unlit corner lenses and a small
+amber lamp on each front wing. That evidence supersedes the earlier
+decision to keep the corners amber. Only the corner lenses changed
+finish. The divider, main headlamps and lens shapes did not move.
+
+**Position and fit.** Matching the amber patches on opposite sides
+of the same car placed each repeater 4.47 mm farther back and 2.81 mm
+lower. The old rectangular blocks are gone. Each new rounded square
+sits on a dark base, 0.022–0.026 mm off the unchanged wing. The visible
+amber centres missed by 3.11 mm in the front three-quarter and 5.34 mm
+in profile before the change, versus 0.055 and 0.035 mm afterwards.
+These are projected offsets, not absolute placement accuracy. The
+largest held-out camera errors were 0.323 and 0.249 mm respectively.
+
+The independent reviewer accepted both changes at whole-car size.
+The divider remains visible in frames 2 and 11. In six front and side
+views the same rays hit the same corner and headlamp faces, with one
+amber patch on the visible wing and none at the old location.
+
+**Source:** `Exterior-study.blend`, 75 meshes and 11 cameras. All 11
+views matched on reopening. Only the repeater geometry changed. The
+same ten pairs account for 8,680 inherited crossings over 2,773 tested
+pairs, none at the new fittings. SHA-256:
+`20862cf2fd05c06d638dcac05529b9ce5708baf7288d6b7a5422affc1a229497`.
+
+**STILL-WRONG:** In frame 2 the main lamps still look flat and the
+corner lenses lack the fine horizontal ribs. The largest remaining
+projected outline differences are 1.07 mm at the side lamp outline,
+0.64 mm at the front divider and 0.38 mm at the front opening. These
+comparisons depend on which lens edge is traced. The windscreen and
+rolled boot lip are unchanged.
+
+**NOT JUDGED:** Light transmission, reflector depth, printing,
+opening parts or owner acceptance.
