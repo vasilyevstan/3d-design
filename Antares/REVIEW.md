@@ -4183,3 +4183,44 @@ spoiler ends and their relationship to the lamps still need attention.
 
 **NOT JUDGED:** Absolute aperture dimensions, glass optics, a new
 spoiler or lamp design, moving parts, printability or owner acceptance.
+
+## Step 99: recessed two-bar grille, RQ40 study
+
+[RQ37 and RQ40 at the same cameras](views/r20/front-opening.jpg).
+Six separate pieces gave way to one recess in the body. A narrow painted
+edge meets the original bonnet crest. Two rounded bars span the opening,
+with slim uprights behind them. The bars stand 0.556 mm ahead of the
+backing along X, measured away from the uprights. Both ends of each bar
+share edges with the side walls.
+
+**Front photograph.** In 121 central columns the median opening grew
+from 75.5 to 105.5 source pixels, against 114.6 in the photograph.
+Keeping the crest and lower edge fixed allowed only 107.3 pixels even
+without paint above the opening. The reviewer accepted the first fallback
+(at least 100 pixels), not the 110–117 target. The 90th-percentile
+absolute error fell from 38.59 to 11.07 pixels at the top and from
+7.19 to 4.86 at the bottom. Counting the old painted cap as an opening
+would give 104.5 pixels without exposing the backing above the upper bar.
+Both bars are visible in all 121 columns. In 114 the backing shows
+above, between and below them. The upright interrupts the other seven.
+
+The change is clear in green in frames 2 and 11, subtler in neutral
+grey at the owner's angle. The side view matches RQ37 exactly. Only
+frames 2, 7, 10 and 11 changed, within one pixel of the grille and
+adjacent shading. The lamps, amber indicators, bumper, cabin, rear
+window and spoiler are unchanged.
+
+**Source:** `Exterior-study.blend`, 75 meshes, 11 cameras. All 11 views
+matched on reopening. The replacement removed 803 grille-to-body
+crossings. The other 16 intersecting pairs still account for 14,200
+crossings. SHA-256:
+`3f7078dc655f38d74e203ee3fa6b29f3e51b6e6956723f9675553605b2501077`.
+
+**STILL-WRONG:** In frame 2 the ends look square. The far upper bar
+sits low by about 0.55 and 0.45 mm at two sample points. The near lower
+return sits about 0.53 mm low, slightly worse than before. These are
+projected equivalents, not measured physical depths. The bonnet and
+windscreen transition, mirrors and spoiler ends still need attention.
+
+**NOT JUDGED:** True grille depth on the real car, lamp optics, moving
+parts, printability or owner acceptance.
