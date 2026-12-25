@@ -4757,3 +4757,60 @@ same seven part pairs account for all 7,277 inherited intersections.
 
 **NOT JUDGED:** Factory sill depth, printing, opening parts or owner
 acceptance.
+
+## Step 114: rear bumper return, RQ128 study
+
+[RQ125 on the left, RQ128 on the right](views/r20/rear-bumper-return.jpg).
+The owner's photographs show a turn below the bright strip. Independent
+rear and side views show it continuing around both corners. RQ125 had
+a broad roll across the back but almost straight sides. The new bumper
+turns inward once, then blends into the original lower edge. It uses
+the same dark finish throughout, with no added strip or separate part.
+
+**Shape:** A first groove flared back out by up to 0.278 mm. The revised
+section uses the available inward travel at each station, tapering
+toward both wheel openings. Across 713 radial cuts, the saved mesh
+has no measured outward rebound below the turn. At X = 54 and 62 mm
+the side slopes now peak near 26 and 43 degrees from vertical, up from
+1 and 2 degrees. A colour change or a fold across the back alone would
+leave the sides straight. The original 656 boundary edges are reused.
+The bumper went from 44,321 to 52,635 vertices. The largest measured
+setback was 0.298 mm. At X = 66, 62, 58, 54 and 51 mm the setbacks
+were 0.296, 0.163, 0.098, 0.087 and 0.028 mm. The upper landing moved
+at most 0.004 mm; the six sampled bottom heights were unchanged.
+
+**Visibility:** The near corner and side show the turn at 111 of 111
+positions in each of views 1, 3, 5 and 9. In view 1 the upper edge hides
+the inward-facing ramp at six positions. The lower side outline through
+image column 1450 holds. At row 610 the aft edge moves from column
+1474.7 to 1473.2, toward the photographed edge near 1468. The largest
+horizontal change is 1.74 pixels; the largest nearest-edge distance
+between old and new outlines is 1.45 pixels.
+
+**Comparison:** At 600 pixels the blind reviewer preferred RQ128 in
+both rear three-quarter views in green, alternate light and neutral.
+The whole rear won in alternate light and neutral, and the side in
+neutral. The other nine comparisons tied, including the owner's angle.
+The identical-image control tied in all three lights.
+
+**Source:** `Exterior-study.blend`, 72 meshes and 11 cameras. Only the
+rear bumper skin changed. No new open edges or overlaps on the changed
+surface. The same seven pairs account for 7,277 inherited intersections
+across 2,563 pairs tested. No pixels changed outside the edited faces
+and their neighbours in any view.
+All 11 renders match after lossless packing and reopening. SHA-256:
+`3cc010bf861928542694e4b288867636bffabbb899af670ddbc704ef76727d2a`.
+
+**STILL-WRONG:** In view 5 the turn looks softer than the photograph
+as it leaves the corner. It appears 2 to 11 pixels too far below the
+strip, but the camera alignment is not precise enough to infer a
+height change. In views 2, 10 and 11 the turn makes a small inward
+step up to five pixels wide at the outline. The side contour still
+extends too far aft above the turn. The dipped hem end and short
+outer door seams from Step 113 remain. The windscreen corners are
+still too round. The upper windscreen
+study lost agreement across views; the pillar study tied at whole-car
+size. Neither was installed.
+
+**NOT JUDGED:** Exact moulding depth, radius or wheel-end termination,
+printing, opening parts or owner acceptance.
