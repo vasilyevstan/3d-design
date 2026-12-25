@@ -4601,3 +4601,43 @@ centre is about 0.38–0.40 mm off in projection.
 
 **NOT JUDGED:** True photographic depth, other lighting, fit for
 printing, opening parts or owner acceptance.
+
+## Step 110: smoother bonnet folds, RQ116 study
+
+[RQ91 on the left, RQ116 on the right](views/r20/bonnet-pressing.jpg).
+The folds now carry a broader face from the windscreen end of the
+bonnet towards the lamps. They are part of the painted shell, not
+lines drawn on it. The separate bonnet shut stays in place. The
+owner's photographs guide the sweep, not its depth: the dark band
+on one side and the bright one on the other move with the light.
+
+**Shape.** In transverse sections at constant X + Z from -40 to
+-16 mm, the median width where Z falls faster than 0.30 mm per mm
+outwards increased from 0.45 to 0.75 mm. The largest turn between
+adjacent triangles in the patch fell from 15.82 to 14.22 degrees.
+The largest third difference at 0.05 and 0.10 mm spacing was
+0.01541 mm. The mirrored sides agree within 0.00001 mm.
+
+**Comparison.** At 600 pixels wide the blind reviewer preferred
+RQ116 in front three-quarter view 2 in neutral, green and alternate
+lighting. The low owner view 11 and higher view 10 slightly favoured
+RQ116 in neutral and green and tied in alternate light. Side view 3
+tied. The low front outline moved less than 0.027 native pixels.
+No sampled foreground changed to background or vice versa in views
+1, 2, 3, 7, 10 or 11.
+
+**Source:** `Exterior-study.blend`, 72 meshes and 11 cameras.
+Only the painted bonnet mesh changed. Its new triangles have no
+nonadjacent overlaps. The shell retains 156 four-face edges and
+no open edges. The same seven part pairs account for all 7,277
+inherited intersections. All 11 renders matched after lossless
+packing and reopening. SHA-256:
+`d0d4f10ab8b7f47e721a17d1fe70aec82cb6bae66ca3dcf2f81022a17ec256ae`.
+
+**STILL-WRONG:** The far fold fades before the headlamp and the
+near one still softens just above it. The painted return above
+the windscreen folds back sharply. The integrated spoiler end
+still looks soft. Neither the windscreen nor the boot changed.
+
+**NOT JUDGED:** Absolute depth from reflections, printing, opening
+parts or owner acceptance.
