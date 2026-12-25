@@ -4136,3 +4136,50 @@ shoulder and the ends of the spoiler remain open questions.
 
 **NOT JUDGED:** Absolute glazing shape, the far reflective line,
 moving parts, printability or owner acceptance.
+
+## Step 98: rear window and boot lid, RQ37 study
+
+[RQ36 versus RQ37](views/r20/rear-sill.jpg). The seal, backing and
+leading part of the boot lid now follow a shallower sweep into the
+lower corners. The independent reviewer could see the change in the
+whole rear view (frame 9) in green at 600 pixels. It is subtle in
+neutral. The near corner is a little more pointed.
+
+**Curve versus height.** At eight columns in the owner's rear photograph,
+subtracting the straight line through the two end offsets isolates the
+bow of the visible edge. Its RMS error fell from 7.20 to 4.29 source
+pixels in frame 1. Frame 8 is a crop of the same view. The edge still
+sits high: its mean projected offset increased from 1.66 to 1.72 mm.
+The camera's largest holdout error was 0.87 mm, with no local window
+calibration. Four of five views favoured the new guide curve, but the
+lowest view favoured the previous one. All five showed a larger mean
+height offset. This is a correction to the curve, not the absolute height.
+
+The opening encloses 26,021 rather than 26,119 pixel centres in frame 9.
+Both the enclosed area and the visible rubber area fell in all four rear
+views. Each opening encloses a fixed point on the backing, with no sky.
+A one-column cut through the seal and an inward thickening of the old
+seal both failed the check. In frame 8 two isolated pixels inside the
+seal hit paint rather than backing, up from one.
+
+Across 774 segments, the nearest of three outer bearing points measured
+0.01378–0.02026 mm from the body and the inner edge 0.00152–0.00320 mm
+from the backing. Two earlier shapes raised the lid centre by 0.090 and
+0.076 mm going aft. The selected centre section descends throughout.
+The outer slope is steeper than before, but the narrow ridge beside the
+boot shut in those trials is gone.
+
+**Source:** `Exterior-study.blend`, 81 meshes, 11 cameras. All views
+matched on reopening. Only vertex positions changed. The spoiler, boot
+grooves, lamps and windscreen assembly are unchanged. The same 22 pairs
+account for 15,003 inherited triangle crossings. SHA-256:
+`a12b7067cc6270f3d296d10bd1617e1dd5106fef15fa8aef0f53307bc4972bd3`.
+
+**STILL-WRONG:** Frame 8 still shows a broad opaque opening and a dark
+lower corner. The largest projected height differences on the outer
+guide in three views are 2.70, 2.48 and 1.73 mm. These are image-plane
+equivalents, not measured errors in the physical car. The rear shoulders,
+spoiler ends and their relationship to the lamps still need attention.
+
+**NOT JUDGED:** Absolute aperture dimensions, glass optics, a new
+spoiler or lamp design, moving parts, printability or owner acceptance.
