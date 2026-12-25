@@ -4563,3 +4563,41 @@ photographs. The windscreen, spoiler ends and rear bumper remain open.
 
 **NOT JUDGED:** Wheel dish depth, other lighting, print materials,
 opening parts or owner acceptance.
+
+## Step 109: silver window surround and body mouldings, RQ91 study
+
+[RQ89 and RQ91 from the same four cameras](views/r20/bright-trim.jpg).
+The narrow metal strips used to disappear into the dark seals and
+bumper mouldings. An independent reviewer preferred RQ91 in both
+photo-matched views (front three-quarter and side) and slightly
+preferred it at the owner's angle. The whole rear view tied. The
+blind comparisons used 600-pixel-wide views; the last two compared
+models only. All four neutral pairs were identical.
+
+**Finish.** The existing satin wheel silver replaces the previous
+alloy on 27,866 faces of the side-window surround and side, front
+and rear strips. The bolts, exhaust, mirrors, lamps and wheels keep
+their finishes. No pixel outside the trim mask plus a three-pixel
+margin changed in frames 1, 2, 3, 9 or 11.
+
+The median peak brightness along the upper window strip rose from
+92 to 167 at the front angle and from 165 to 212 from the side
+(0–255 scale). The owner's photographs measured 213 and 255. The
+side highlight is mostly clipped. At half contrast the front strip
+now appears six pixels wide, up from five, against four in the
+photograph. The side stayed at four against three.
+
+**Source:** `Exterior-study.blend`, 72 meshes and 11 cameras.
+Geometry, normals, camera bindings, lighting and all material
+definitions match RQ89. All 11 views matched on reopening. SHA-256:
+`068fb1a5a36defea1ae8e08b27e47b1a0ed54d7b7ee8ce692fa169904fc2a887`.
+
+**STILL-WRONG:** The windscreen looks flat in frame 2, its foot
+looks busy in frame 11 and the spoiler end still looks soft in
+frame 4. Sections show a 0.484 mm gap above the side-window frame
+and 0.477 mm beneath the left blade. These are model clearances,
+not depths measured from a photograph. The front pillar strip
+centre is about 0.38–0.40 mm off in projection.
+
+**NOT JUDGED:** True photographic depth, other lighting, fit for
+printing, opening parts or owner acceptance.
