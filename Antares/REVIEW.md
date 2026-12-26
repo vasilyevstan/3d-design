@@ -5370,3 +5370,58 @@ repacked losslessly to 72.8 MB. SHA-256:
 
 **NOT JUDGED:** Ground clearance under the deeper rear edge for
 printing (Phase B); owner acceptance.
+
+## Step 125: even far windscreen pillar seal, R48 study
+
+[Before and after: views 7, 2, 11 and 10, and 1:1 crops of both pillars](views/r20/far-pillar-r48.jpg)
+
+Owner remarks R47 "windshield" and R48 "smoothness and detail". This
+follows Step 118, which evened the near pillar.
+
+**Far pillar:** Seen across the car, the far pillar's seal read as one
+broad black band, 1.22–1.76 mm wide, where the near pillar read
+0.80–0.96 mm. There were two causes:
+- the pillar's inboard wall, facing the glass, carried the seal
+  colour;
+- the seal tube stood 0.7–1.2 mm proud, so its glass-facing side
+  showed at full height.
+
+Now:
+- the wall takes the body paint;
+- along the pillars, the tube is lowered towards its foot by up to
+  0.27 mm, never closer than its clearance to the parts below;
+- the tube takes a darker matt seal colour, so it no longer reads
+  lighter than the strip beside it.
+
+The far pillar now reads, as in the owner's photographs, as a thin
+dark seal and then a green strip:
+- the band on the upper half is 0.84–0.96 mm;
+- the green strip is 0.3–0.7 mm;
+- the near pillar stays 0.80–0.86 mm, moved by at most 0.06 mm.
+
+Two points fall short: beside the mirror the far band is still
+1.20 mm, and at the top it is 0.74 mm in view 7. Open and non-manifold
+counts are unchanged, and there are no crossings. A re-run is a no-op.
+Script: `scripts/windscreen3.py -- build OUT.blend`, run after
+`windscreen2.py`. Control: `uneven`, where the far band steps from
+narrow to wide halfway down.
+
+**Blind review:** Seven comparisons, three of them triplets with the
+owner's photographs, plus a null and a must-lose control (the stepped
+band). Of three fresh reviewers, one picked the control and was void.
+The other two called the null identical, rejected the control, and
+preferred the candidate in all seven.
+
+**Source:** `Exterior-study.blend`, 76 meshes and 11 cameras. It was
+repacked losslessly to 72.8 MB. SHA-256:
+`0d2878f5c0250574d1ef58eb492517643ffe2f959c51c67bbd0e71f793340b6a`.
+
+**STILL-WRONG:**
+- The far seal beside the mirror is 1.2 mm.
+- The door shut junctions (S08).
+- A shallow groove at the outer bonnet shut.
+- The boot-lip second shelf: fairing it reads as a softer lip.
+
+A fresh critic catalogue (R49) is in progress.
+
+**NOT JUDGED:** Printing; owner acceptance.
