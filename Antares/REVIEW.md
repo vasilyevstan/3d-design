@@ -5152,3 +5152,60 @@ repacked losslessly to 72.7 MB. SHA-256:
 - The boot-lid shelf (S03–S05).
 
 **NOT JUDGED:** Printing; owner acceptance.
+
+## Step 121: closed roof-header slot and the right-hand fuel flap, R48 study
+
+[Before and after: views 3, 1, 2 and 9, the right rear, and 1:1 crops](views/r20/roof-fuel-r48.jpg)
+
+Owner remark R48: "smoothness and detail of the surfaces". These are
+items S06 and S09 of the critic's R48 catalogue.
+
+**Roof header (S06):** A thin gap above the bright window trim along
+each side of the roof showed the background through it. It read as a
+doubled bright line in the side and three-quarter views:
+- see-through pixels in the side view: 8,290 (left) and 7,480 (right).
+
+A closed body-colour strip, `header_return`, now fills the air between
+the roof underside and the top of the trim, from the A-pillar top to
+the C-pillar top on both sides:
+- it is embedded into both parts and is at least 0.45 mm thick;
+- it stops at the trim's inner edge, so the window opening is not
+  filled;
+- see-through pixels are now 0 on both sides.
+
+**Fuel flap (S09):** The owner's photographs show a filler flap on
+the right rear wing; the model had none. There is now a flush round
+shut on the right side only:
+- 5.30 mm across, with a groove 0.45 mm wide and 0.22 mm deep;
+- the flap skin stays within 0.02 mm of the wing, so there is no puck
+  and no ledge.
+
+Controls that fail as they should: no flap, a 0.4 mm proud puck, a
+mirrored left-side copy, and the strip with 0.3 mm erased over 6 mm.
+Open and non-manifold counts are unchanged, and there are no new
+self-intersections. Script: `scripts/roofslot_fuel.py -- build OUT.blend
+s06 s09`.
+
+**Blind review:** Eight comparisons (four whole-car views, a header
+close-up, two right-rear photograph triplets and a flap close-up),
+plus a null and a must-lose control (a proud puck). Both fresh
+reviewers called the null identical, rejected the control, and
+preferred the candidate in all eight.
+
+**Also judged:** **side-moulding breaks (S07):** shortening the
+breaks in the bright insert either side of each door shut lost to the
+base. The base's breaks already match the side photograph; the
+catalogue's 2.1–2.6 mm target was too short. It is dropped.
+
+**Source:** `Exterior-study.blend`, 76 meshes and 11 cameras. It was
+repacked losslessly to 72.8 MB. SHA-256:
+`e0babe0b750e07170687e353473d0650751f217ee406201759f5133b6bb1935d`.
+
+**STILL-WRONG:**
+- The rear apron hangs about 1 mm below the bumper skin.
+- The door shut lines change character at the lower trim and the arch
+  (S08).
+- Bonnet dents (S01–S02) are being built.
+- The boot-lid shelf (S03–S05).
+
+**NOT JUDGED:** Printing; owner acceptance.
