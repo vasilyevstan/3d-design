@@ -14,3 +14,5 @@
 ![Margaret design views](Margaret/Margaret-views.png)
 
 Each project folder has its own README covering printing, assembly and how to rebuild it from the scripts. Its `REVIEW.md` holds the multi-model design review log.
+
+`tools/show-blend.sh FILE.blend` shows a model in the owner's single Blender window. It closes the open Blender GUI window and opens one with the file; it never starts a second Blender app.

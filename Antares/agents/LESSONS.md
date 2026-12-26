@@ -90,6 +90,10 @@ reuse any number from that table. The fuel flap is on the right side only (still
    Check with `get_addon_status` and `look`; the first failing call had asked `get_scene_info` for `fields=["settings"]`, so keep
    to other fields. AppleScript cannot drive this Blender; use `open -a` to bring it forward. Never kill the MCP client
    processes you did not start. If the link is down, build and render headless and log it as a status line.
+7. One Blender window (owner: "do not open a new blender app - reuse or close the previous one"). A publish step that
+   ran `open -n -a Blender FILE` each time left a stack of Blender apps. Show a new file with `tools/show-blend.sh FILE`:
+   it closes the open GUI window (headless `-b` runs keep going), opens exactly one, and checks it. From a non-GUI shell,
+   `open -a` without `-n` does not hand the file to the running Blender (error -600, or a second copy).
 
 ## Lessons by pass
 

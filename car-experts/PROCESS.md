@@ -59,7 +59,8 @@ builds it once.
    - No ratings. Only the owner says 10/10 or done.
 6. **Ship and growth rules.**
    - Ship only a change visible at whole-car distance with no protected cue lost: commit, push to `main`,
-     fast-forward the owner's checkout, reload his Blender. Otherwise revert.
+     fast-forward the owner's checkout, reload his Blender (`tools/show-blend.sh FILE`; never a second Blender app).
+     Otherwise revert.
    - Two cycles without a visible gain change the approach (back to the sheet, or the region fallback). Never answer
      with a new gate, a new metric or a dispute under 0.3 mm.
    - One builder and one challenger per round. The full panel only at the first design-book exit, the first build,
@@ -224,7 +225,8 @@ per-item loop for Phase A:
   him between candidates. His word and screenshots win over any number.
 - Publish = `REVIEW.md` entry with: ruling reference and items; gate table (number, threshold, control result, run or
   reused); inherited OPEN fails; pane state; three differences per reviewer; answers to the owner's screenshots. Then
-  commit, push to `main`, fast-forward the owner's checkout and load the result into the live Blender as a new scene.
+  commit, push to `main`, fast-forward the owner's checkout and load the result into the owner's one Blender window
+  (`tools/show-blend.sh FILE`, which closes the previous window; never open a second Blender app).
   Never show a half-built result.
 
 ## Do not add (P10)

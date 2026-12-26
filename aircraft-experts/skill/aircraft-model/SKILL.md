@@ -59,7 +59,7 @@ The folder holds **only the current model**. Never add candidate or version subf
 1. Update the docs.
 2. `git pull --rebase`, then commit with a detailed message and the Copilot co-author trailer, then push to `main`.
 3. Check the image URLs. Comment on the model's tracking issue with before/after images from the owner's angle.
-4. Open the blend in a separate Blender window (`open -n -a Blender <Model>/<Model>.blend`).
+4. Show the blend in the owner's single Blender window: `tools/show-blend.sh <Model>/<Model>.blend` closes the previous window and opens one. Never start a second Blender app.
 5. Clean up temporary runs.
 6. Add new lessons to `aircraft-experts/LESSONS.md`.
 
