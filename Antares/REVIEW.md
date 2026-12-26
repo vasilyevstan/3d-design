@@ -5711,3 +5711,77 @@ fog-lamp recess are in progress, and a new critic catalogue (R51) is
 being written.
 
 **NOT JUDGED:** Printing; owner acceptance.
+
+## Step 131: fog lamps set into the bumper, R48 study
+
+[Before and after: views 10 and the front photograph camera, and two close-ups of the near fog lamp](views/r20/fog-lamps-r48.jpg)
+
+Owner remark R48 "detail of the surfaces"; critic catalogue R50, item
+R50-06. Each fog lamp was a small pale lens standing 0.23–0.28 mm
+proud of the bumper inside a thick dark frame, with a body-colour step
+outline round it. In close-ups that outline was stepped below the lamp,
+had a bright sliver at one end and a notch above the other. The owner's
+photographs show a pale lens that fills nearly all of its opening, in a
+thin bezel, set slightly into the bumper.
+
+**Fog lamps:** On both sides the old step, pocket and slatted insert
+(`foglamp_p1_lens`) are removed. A clean opening is cut through the
+bumper on the old lamp lines, with corners of about 0.4 mm. The new
+`fog_lens` sits 0.31 mm behind the bumper face, inside a 0.12 mm bezel
+that is bright metal on the two ends and dark along the top and bottom,
+as in the photograph. Dark walls run straight back to a closed cup
+behind the lens.
+
+The bumper face round the opening is rebuilt flush to a fit of the
+untouched face (within 0.009 mm) and stays body colour. Every other
+object and every body vertex outside the two openings is unchanged.
+The lens ribs (about 0.2 mm pitch) are not modelled.
+
+Gates: recess 0.310 mm on each side (0.2–0.4). The visible pale lens
+grows from 6,426 to 15,687 px in the front photograph camera, and from
+1,560 / 2,236 to 3,662 / 5,318 px in views 10 and 11. No open edges are
+added; the body's non-manifold count falls from 156 to 96 and its
+self-intersections in the zone from 14 to 0. No new face is a sliver
+(smallest angle 15.4°). No background shows through behind the body in
+nine views. Script: `scripts/foglamps.py -- build OUT.blend`, run once
+after `arch.py liner`. Controls:
+- `present`, the input file: fails the recess gate;
+- `hole`, the housing opened: fails the see-through gate;
+- the first build with a 1.2 mm deep housing: fails the recess and
+  lens-area gates.
+
+**First build, not shipped:** A 1.2 mm deep housing with a 0.55 mm dark
+rim won all six close-ups for its clean surround, but lost all eight
+photograph and whole-car comparisons: the deep dark pocket hid the ends
+of the lens. Both reviewers preferred a 0.3 mm recess, so the depth was
+set to that.
+
+**Blind review:** Two photograph triplets, two whole-car pairs, three
+1:1 close-ups, a null and a must-lose control (the 1.2 mm housing). Two
+fresh reviewers both called the null identical and rejected the
+control. They preferred the candidate in 11 of 14: all six close-ups,
+three of the four photograph triplets, and two of the four whole-car
+pairs. In the other two whole-car pairs the base's framed lens read
+better than the new, larger pale lens.
+
+**Source:** `Exterior-study.blend`, with Step 131, 77 meshes (the
+slatted insert is gone) and 11 cameras. It was repacked losslessly to
+72.7 MB. SHA-256: `961fb60e59797fc3808fb0bdf30e77864f4b49668b49984397373560a9e6019b`.
+
+**STILL-WRONG:**
+- One pixel column of background in views 10 and 11 at each lamp's
+  outer end, where the old proud lens used to stand past the bumper's
+  side outline. It is not see-through.
+- At whole-car size the larger pale lens can read as a plain patch.
+- In close-ups, a small notch beside the pointed body corner behind
+  the rear wheel opening.
+- The headlamp wiper arms are blockier than the real ones.
+- A faint shading change on the wing behind each indicator.
+- The far seal beside the mirror is 1.2 mm.
+- A shallow groove at the outer bonnet shut.
+
+The headlamp lens texture, the grille slots, the rear glass seal, the
+bonnet shut lines and the pillar glass edges are in progress.
+
+**NOT JUDGED:** Printing; owner acceptance. The 0.12 mm bezel is below
+a 0.4 mm nozzle's resolution and will print as colour only.
