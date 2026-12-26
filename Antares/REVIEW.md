@@ -5851,3 +5851,95 @@ pillar glass edges and the bumper strips are in progress.
 
 **NOT JUDGED:** Printing; owner acceptance. The 0.2 mm seam is below a
 0.4 mm nozzle's resolution and will print as colour only.
+
+## Step 133: grille openings, R48 study
+
+[Before and after: 1:1 close-ups from the front three-quarter photograph's camera, straight ahead and from the left front](views/r20/grille-r48.jpg)
+
+Owner remark R48 "detail of the surfaces"; critic catalogue R50, item
+R50-04. The grille read as a flat grey panel with two rods laid over
+it. The owner's photographs show three bright slats over two deep dark
+openings, with thin uprights behind them.
+
+**Openings:** The opening outline, the two thin bright rods and the two
+slender uprights do not move: 22,800 rod faces and 2,680 upright faces,
+every vertex moved 0. Inside the outline, the flat panel behind the
+rods is cut back to a dark floor 1.04–1.07 mm deep, with dark walls. A
+third rail with the lower rod's own section runs along the bottom of
+the opening at z 17.30. It stands off the panel as the rods do, so it
+runs unbroken in front of the uprights. The cut is an exact Boolean on
+the `body` mesh, which stays one closed shell (non-manifold edges
+96 → 96, no open edges); `bumper_front_skin` is not touched.
+
+Gates, rebuilt on Step 132:
+- rods and uprights moved 0;
+- opening depth 1.042–1.070 mm (limit 0.8–1.2);
+- the opening outline differs by 0 px at the front photograph's camera
+  and in view 2;
+- the bumper around it is unchanged (largest luma change 0);
+- no new background shows through the opening;
+- no bright ledge between the rails: 20 bright pixels, as in the base,
+  and the brightest is luma 43, as in the base;
+- nothing outside the opening is recoloured, and nothing pierces: the
+  rail touches the uprights and walls at 175 points.
+
+Script: `scripts/grille.py -- build OUT.blend`, run after
+`rearglass.py seal`. Controls:
+- the present file fails the depth gate (0.000 mm);
+- a 0.2 mm recess fails it (0.26 mm);
+- the previous try, with 0.6 mm webs and slot ledges, fails the ledge
+  gate (1,583 bright pixels against the base's 28);
+- the must-lose, this grille with the rods and rail removed, fails the
+  moved-0 gate.
+
+**Previous tries, not shipped:** The first try grew the opening 2.8 mm
+into the bumper. The second cut two slots with 0.6 mm webs between
+them, which the reviewers found chunky against the base's thin rails
+(valid votes: base 10, candidate 6). The 0.6 mm web was a print floor,
+which does not belong in this likeness phase.
+
+**Blind review:** Three photograph triplets, whole-car pairs in views 2
+and 11, three 1:1 close-ups, a null and a must-lose control. Two fresh
+reviewers both called the null identical and rejected the control.
+Both preferred the new grille in all 8 comparisons (16 of 16),
+including all 3 photograph triplets each. One reviewer named the dark
+bands beside the uprights and a doubled line at the ends of the
+opening in the straight-ahead close-up (listed below).
+
+**Not built:**
+- Headlamp lens surface (R50-02), tried three ways: a dish dented the
+  lamp; a smooth lens won the model pairs but lost the photograph
+  triplets, because the real lens is fluted; even 0.18 mm flutes
+  aliased into moiré arcs in view 11. The lens stays as it was.
+- Bumper strips and front bumper end (R51-07): the rear strip is
+  already 0.84–1.00 of the photographs' brightness, and the bright
+  insert ends as sharply as the photographs show (a 3 mm taper made a
+  spear point). Nothing to change.
+
+**Source:** `Exterior-study.blend`, with Step 133, 77 meshes and 11
+cameras. It was repacked losslessly to 74.7 MB. SHA-256: `67808825515727cf86e31ca70befeaf28df69b1251f54c878403b2bcb569cf72`.
+
+**STILL-WRONG:**
+- In 1:1 three-quarter close-ups, the cavity walls beside each upright
+  show as black bands, darker than the dark grey floor; the
+  photograph's openings are evenly black.
+- Straight ahead, the curved outer walls of the opening show as a
+  doubled dark line at each end.
+- In 1:1 close-ups the body-colour outer half of the rear-window bead
+  shows as a faint raised lip beside the thin seam at the top of the
+  window and at the deck corners; the seam is about 0.2 mm along the
+  sides against the photograph's 0.3 mm.
+- The top edge of the rear glass is slightly wavy, and the deck corners
+  have a small shading dip.
+- At whole-car size the larger pale fog lens can read as a plain patch.
+- In close-ups, a small notch beside the pointed body corner behind
+  the rear wheel opening.
+- The headlamp wiper arms are blockier than the real ones.
+- A faint shading change on the wing behind each indicator.
+- The far seal beside the mirror is 1.2 mm.
+- A shallow groove at the outer bonnet shut.
+
+The rear-window bead, the door handles, the bonnet shut lines, the
+pillar glass edges and the tail shoulder are in progress.
+
+**NOT JUDGED:** Printing; owner acceptance.
