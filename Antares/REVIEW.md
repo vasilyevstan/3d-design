@@ -5541,3 +5541,65 @@ The quarterlight wedge (S11), the rear wheel-arch balance (S13) and
 the front chin return (S15) are in progress.
 
 **NOT JUDGED:** Printing; owner acceptance.
+
+## Step 128: headlamp wiper arms, R48 study
+
+[Before and after: views 2, 10 and 11 with lamp crops, and close-ups of both headlamps](views/r20/headlamp-wipers-r48.jpg)
+
+Owner remark R48 "detail of the surfaces"; critic catalogue R50, item
+R50-03. Both headlamps in the owner's photographs carry a small dark
+wash-wiper arm. The model had none.
+
+**Arms:** There are two new objects, `hlwiper_L` and `hlwiper_R`, in
+the existing dark matt `Rubber` material and mirrored exactly. Each
+arm is read from the owner's front photograph:
+- the pivot post stands at the outboard lower corner, below the lens;
+- the arm rises inboard onto the lens and runs as a blade across its
+  lower part, ending in a slightly raised head;
+- each arm spans y 12.2–17.7 mm and z 16.4–18.5 mm;
+- the near arm's centre line is within 0.20 mm of the photograph, and
+  the far arm's within 0.15 mm, measured from the lens bottom edge.
+
+The catalogue placed the post at the inboard end, but the photograph
+shows it outboard, so the photograph was followed. Each arm is a closed
+solid with no crossings, and its thinnest wall is 0.45 mm. The blade
+stands 0.125–0.21 mm clear of the lens. The post sits on the body as a
+contact pad. A small clamp lug and bolt head, under 0.4 mm, are left
+out.
+
+Script: `scripts/hlwipers.py -- build OUT.blend`, run after
+`indicator.py`. It replaces existing arms, so a re-run re-seats them
+against the current lens. Controls:
+- `missing`: one arm deleted; fails the pair check;
+- `thin`: a 0.2 mm arm; fails the 0.4 mm floor;
+- `top`: the arms moved to the top of the lens; fails the photograph
+  line by 3.4 mm.
+
+**Blind review:** The set had seven comparisons, three of them
+triplets with the owner's front photograph, plus a null and a
+must-lose control (the arms at the top of the lens). Two fresh
+reviewers both called the null identical, rejected the control, and
+preferred the candidate in all seven: 14 of 14. Both said the arms are
+blockier than the real ones.
+
+**Source:** `Exterior-study.blend`, 78 meshes and 11 cameras. It was
+repacked losslessly to 72.8 MB. SHA-256:
+`c7af7cdda322b332e3813e0f06b6a65005c81197c23e9b08ab750c8f92b219fe`.
+
+**STILL-WRONG:**
+- The arms are blockier than the real ones.
+- A faint shading change on the wing behind each indicator (Step 127).
+- The far seal beside the mirror is 1.2 mm.
+- The door shut junctions.
+- A shallow groove at the outer bonnet shut.
+
+The headlamp outline and lens surface (R50-01, R50-02), the grille
+slots (R50-04), the sill crease (R50-05) and the rear wheel-arch
+balance are in progress. Two items were tried and closed, because the
+owner's photographs agree with the base:
+- the tail-lamp side wrap, where the base's forward lean matches the
+  photographs, 14 of 14 in blind review;
+- the quarterlight wedge, which the photographs show as a broad dark
+  wedge, 14 of 14 in blind review.
+
+**NOT JUDGED:** Printing; owner acceptance.
