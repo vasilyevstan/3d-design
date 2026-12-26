@@ -5785,3 +5785,69 @@ bonnet shut lines and the pillar glass edges are in progress.
 
 **NOT JUDGED:** Printing; owner acceptance. The 0.12 mm bezel is below
 a 0.4 mm nozzle's resolution and will print as colour only.
+
+## Step 132: thin rear-window seal, R48 study
+
+[Before and after: views 1 and 9, and close-ups of the top of the rear window and the corner at the boot deck](views/r20/rear-glass-seal-r48.jpg)
+
+Owner remark R48 "detail of the surfaces"; critic catalogue R51, item
+R51-01. The rear window was ringed by a heavy dark outline, about
+0.6–0.7 mm wide as seen in views 1 and 9, like a cartoon outline. In
+the owner's photographs the seal is a thin dark seam of about 0.3 mm.
+
+**Seal:** The seal bead round the rear glass (`rear surround`) is only
+repainted: no vertex moves and no face is added, so it stays flush with
+the body. Most of its visible face, the inner wall seen across the
+glass and the outer slope, is now body colour. Only the lip roll stays
+dark: 0.17–0.21 mm wide all round, a little narrower along the top
+edge.
+
+Gates: the visible width of the dark seam (90th percentile) is
+0.245 mm in view 1 and 0.285 mm in view 9 (limit 0.35; base 0.579 and
+0.675). No object or vertex moves, and nothing outside the bead is
+repainted. The roof crown moves 0 at 70 stations. Open and non-manifold
+counts are unchanged, with no intersections. No new background shows at
+19 cameras. Script: `scripts/rearglass.py -- build OUT.blend seal`, run
+after `foglamps.py`; `measure` and `compare` produce the gate lines.
+It reads the bead layout from `agents/ref/rearglass.json`. Controls:
+- `ctl_ring`, the whole bead dark as before: fails both width gates;
+- `ctl_break`, a crown bump, a deleted bead triangle, the bead pushed
+  into the body and a hole in the boot deck: fails the static,
+  manifold, intersection and see-through gates.
+
+**Roof header band, not shipped:** The catalogue also asked for a body
+colour band of 2–2.5 mm between the roof and the glass. On the owner's
+rear three-quarter photograph that band measures 1.4–2.0 mm, so a band
+of 2 mm or more would overshoot it. It was not built.
+
+**Blind review:** Three photograph triplets, two whole-car crops, two
+1:1 close-ups, a null and a must-lose control. Two fresh reviewers both
+called the null identical and rejected the control. They preferred the
+thin seal in 11 of 14, and in 5 of the 6 photograph triplets. The
+second reviewer preferred the base in three images, citing a faint
+second contour beside the seam at the top and at the deck corner.
+
+**Source:** `Exterior-study.blend`, with Step 132, 77 meshes and 11
+cameras. It was repacked losslessly to 72.7 MB. SHA-256: `4b2aec4dc0774356c8348eecb72751d128137513b3252e5bceaf72629ee8e1d8`.
+
+**STILL-WRONG:**
+- In 1:1 close-ups the body-colour outer half of the bead shows as a
+  faint raised lip beside the thin seam at the top of the window and at
+  the deck corners.
+- The seam is about 0.2 mm along the sides, a little thinner than the
+  photograph's 0.3 mm; matching it needs a change of shape, not paint.
+- The top edge of the rear glass is slightly wavy, and the deck corners
+  have a small shading dip (both as before).
+- At whole-car size the larger pale fog lens can read as a plain patch.
+- In close-ups, a small notch beside the pointed body corner behind
+  the rear wheel opening.
+- The headlamp wiper arms are blockier than the real ones.
+- A faint shading change on the wing behind each indicator.
+- The far seal beside the mirror is 1.2 mm.
+- A shallow groove at the outer bonnet shut.
+
+The headlamp lens texture, the grille slots, the bonnet shut lines, the
+pillar glass edges and the bumper strips are in progress.
+
+**NOT JUDGED:** Printing; owner acceptance. The 0.2 mm seam is below a
+0.4 mm nozzle's resolution and will print as colour only.

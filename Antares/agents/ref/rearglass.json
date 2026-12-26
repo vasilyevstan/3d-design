@@ -1,0 +1,56 @@
+{
+  "item": "R51-01 rear glass: seal ring width and roof header",
+  "surround": "rear surround",
+  "rings": 1440,
+  "profile": 16,
+  "profile_note": "rear surround is one swept bead: vertex = ring*16 + k. k 0-1 inner wall down to the glass, 2 inner lip, 3-5 lip roll, 5-11 top surface out to the body (11 = outer edge, tucked into body), 12-15 underside (hidden). Face band (k, k+1).",
+  "lip_vertex": 2,
+  "outer_vertex": 11,
+  "seal_dark_bands": [2, 5],
+  "seal_dark_sides": {"bands": [2, 6], "rings": [186, 1254]},
+  "seal_dark_sides_note": "rings 186..1253 are the side and deck edges (the top edge turns into the sides at the ~185 / ~1255 corners). Sides+deck at [2, 6] with the top at [2, 5]: photo-rear-left top/near side/deck/far side 0.18-0.21/0.20/0.17/0.20, c01 p90 0.245, c09 p90 0.285 (passes); sides [1, 6]: c09 p90 0.287, no gain. All [2, 5] left the sides and deck at 0.08-0.10, thinner than the photo's ~0.3.",
+  "seal_dark_note": "bands kept in the seal paint; visible bands outside it (<= body_bands_last) take the body paint. Visible-width medians at photo-rear-left (top/near side/deck) and c09 p90: [0,4] 0.27/0.04/0.04, 0.282; [1,5] 0.21-0.24/0.10/0.08, 0.280; [2,5] 0.17-0.21/0.10/0.08, 0.253; [2,6] 0.23-0.30/0.20/0.17, 0.383 (fails); [0,5] c09 0.373 (fails). [2,5] is the most even seam that passes.",
+  "body_bands_last": 11,
+  "seal_mat": "Graphite",
+  "body_mat": "Matte",
+  "glass_obj": "tub",
+  "glass_mat": "Recess",
+  "dark_mats": ["Graphite", "Seal", "Seal tube", "Shadow", "Rubber"],
+  "gates": {
+    "seal_max_mm": 0.35,
+    "seal_stat": "p90",
+    "seal_cams": ["c01", "c09"],
+    "seal_report_cams": ["photo-rear-left"],
+    "seal_scale": 4,
+    "seal_ring_step": 4,
+    "valid_min_fraction": 0.5
+  },
+  "cams": ["c01", "c02", "c03", "c04", "c05", "c06", "c07", "c08", "c09", "c10", "c11",
+           "photo-rear-left", "photo-rear-right", "owner-rear", "owner-rear-quarter-R", "silver-rear-left", "white-3",
+           "photo-side", "green-side"],
+  "cam_scale": 2,
+  "crown_stations": {"x": [-10, -5, 0, 5, 10, 15, 20, 24, 26, 28], "y": [-15, -10, -5, 0, 5, 10, 15]},
+  "controls": {
+    "ctl_ring": "the whole bead dark (the shipped ~1 mm ring); must fail the seal width gate",
+    "ctl_break": "crown patch +0.2 mm, one bead triangle deleted, bead rings 0-20 pushed 0.3 mm into the body, a 4 x 4 mm hole in the boot deck; must fail the static, manifold, intersection and see-through gates"
+  },
+  "break": {"crown": [0, 0, 1.5], "bump": 0.2, "rings": [0, 20], "push": 0.3, "hole": [56, 2, 4]},
+  "premise": {
+    "camera": "photo-rear-left (owner's car, registered RMS 0.09 mm, ~9.9 px/mm at the screen top)",
+    "seal": {
+      "side_rows": {"175": {"photo_dark_px": 4.5, "model_ring_px": 10, "model_body_to_glass_mm": 0.82},
+                    "200": {"photo_dark_px": 5.0, "model_ring_px": 10, "model_body_to_glass_mm": 0.78}},
+      "top_seam_px": [1, 2],
+      "photo_seam_mm": "about 0.3 at the side after 1 px blur, 0.15-0.25 at the top",
+      "verdict": "holds: the model ring is about twice the photo seam"
+    },
+    "header": {
+      "columns": {"940": {"y": -8.0, "crease_x": 28.6, "glass_x": 30.02, "band_mm": 1.55},
+                  "1000": {"y": -4.0, "crease_x": 28.62, "glass_x": 29.99, "band_mm": 1.44},
+                  "1040": {"y": 0.0, "crease_x": 27.58, "glass_x": 29.52, "band_mm": 1.99}},
+      "far_half": "y > 2: model skyline and glass top 1.5-2 mm off the photo (unregistered, as C-B)",
+      "corner_y15": "unreadable (corner reflections)",
+      "verdict": "fails: the owner's car shows a 1.4-2.0 mm crease-to-glass band, mostly dark, not 2-2.5 mm; a >= 2 mm band at y 0 and +-15 over-builds the judged near half by about 0.5 mm"
+    }
+  }
+}
