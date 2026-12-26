@@ -1,4 +1,15 @@
-"""Headlamp wash-wiper arms (R50-03): two dark arms lying along the lower part of each headlamp lens.
+"""Headlamp wash-wiper arms (R50-03) - WITHDRAWN (REVIEW.md Step 140).
+
+The owner's rule is no headlamp wipers (README "Headlamps: no headlamp wipers"; his trim sheet in
+agents/OWNER_REMARKS.md; Step 8 and c6 Item 0). His word wins over photographs of cars that have them. `build`
+therefore refuses to run, and `remove` deletes the arms that Step 128 added:
+
+    Blender -b X.blend --python-exit-code 1 -P hlwipers.py -- remove OUT.blend
+
+`remove` deletes every object named like a headlamp wiper, prints GATE lines (none left, every other object
+unchanged) and exits non-zero if a gate fails. The rest of this docstring records the withdrawn build.
+
+Former build: two dark arms lying along the lower part of each headlamp lens.
 
 Read from the owner photo (photo-front, registered camera): each arm has its pivot post at the OUTBOARD-lower corner,
 below the lens bottom edge; the arm rises inboard onto the lens and runs as a blade across its lower part, with a small
@@ -17,7 +28,7 @@ Controls: missing = delete hlwiper_L (must fail the pair check); thin = 0.2 mm a
 floor); top = arms moved to the top of the lens (must fail the photo centre-line gate; the blind must-lose control).
 `build` writes OUT.blend and OUT.gates.json and prints one GATE line per gate. Idempotent: existing arms are replaced.
 """
-import json, math, sys
+import json, math, re, sys
 from pathlib import Path
 import numpy as np
 import bpy, bmesh
@@ -416,9 +427,40 @@ def measure():
     return G
 
 
+WIPER = re.compile(r'hlwiper|headlamp[ _]?wiper', re.I)
+
+
+def remove(out):
+    """Delete the headlamp wiper arms; gate that none is left and that no other object changes."""
+    def state():
+        return {o.name: (o.type, len(o.data.vertices) if o.type == 'MESH' else 0,
+                         tuple(round(v, 6) for v in o.matrix_world.translation)) for o in bpy.data.objects}
+    before = state()
+    gone = [o.name for o in bpy.data.objects if WIPER.search(o.name)]
+    for name in gone:
+        o = bpy.data.objects[name]; me = o.data
+        bpy.data.objects.remove(o, do_unlink=True)
+        if me is not None and me.users == 0:
+            bpy.data.meshes.remove(me)
+    after = state()
+    left = [n for n in after if WIPER.search(n)]
+    changed = [n for n in after if after[n] != before.get(n)]
+    ok_none, ok_rest = not left, not changed and set(after) == set(before) - set(gone)
+    print(f"GATE removed {gone}", flush=True)
+    print(f"GATE no headlamp wiper left: {'PASS' if ok_none else 'FAIL ' + str(left)}", flush=True)
+    print(f"GATE other objects unchanged ({len(after)}): {'PASS' if ok_rest else 'FAIL ' + str(changed)}", flush=True)
+    if not (ok_none and ok_rest):
+        raise SystemExit('remove: gate failed')
+    bpy.ops.wm.save_as_mainfile(filepath=str(out), compress=True)
+    print('SAVED', out, flush=True)
+
+
 def main():
     a = sys.argv[sys.argv.index('--') + 1:]
-    if a[0] == 'build':
+    if a[0] == 'remove':
+        remove(Path(a[1]))
+    elif a[0] == 'build':
+        raise SystemExit('withdrawn: the owner\'s rule is no headlamp wipers (README, OWNER_REMARKS.md); see REVIEW.md Step 140')
         out = Path(a[1]); build(a[2:])
         G = measure(); G['variant'] = a[2:] or ['cand']
         bpy.ops.wm.save_as_mainfile(filepath=str(out), compress=True)
@@ -429,7 +471,7 @@ def main():
         yz, yp, pts = near_path()
         for k, v in yz.items(): print('PATH', k, v.round(3), pts[k].x.__round__(3))
     else:
-        raise SystemExit('usage: build OUT.blend [missing|thin|top] | measure | path')
+        raise SystemExit('usage: remove OUT.blend | measure | path  (build is withdrawn)')
 
 
 main()
