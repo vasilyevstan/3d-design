@@ -5943,3 +5943,90 @@ The rear-window bead, the door handles, the bonnet shut lines, the
 pillar glass edges and the tail shoulder are in progress.
 
 **NOT JUDGED:** Printing; owner acceptance.
+
+## Step 134: continuous roof edge, R48 study
+
+[Before and after: the roof edge in view 6, rendered at three times size](views/r20/roof-edge-r48.jpg)
+
+Owner remark R48 "smoothness and detail of the surfaces"; critic
+catalogue R51, item R51-06. Seen from the side, the roof outline had
+two V-notches, and small slits of glass showed at the tops of the
+windscreen pillars. The owner's photographs show a continuous roof
+edge.
+
+**Notches:** The sunroof outline is a groove about 0.4 mm wide and
+0.19 mm deep. Where its front and rear runs crossed the crown of the
+roof, it cut two V-notches into the side outline, 8.6 px deep in view 6.
+Over the crown, the groove floor and walls (2,197 vertices) are raised
+to meet the groove's lips, by at most 0.20 mm; the lips move at most
+0.009 mm. The painted roof does not move, the groove keeps its dark
+colour, and the mesh topology is unchanged.
+
+**Glass slits:** At the tops of the windscreen pillars, the far side of
+the windscreen showed through slits of 1–5 px just under the roof
+outline. The 14 glass faces seen through them (none larger than
+0.08 mm²) are repainted in the seal colour. No vertex moves.
+
+Gates, rebuilt on Step 133:
+- largest tangent break across the filled notches 4.97° (limit 5°);
+- outline dip at the notches 0 px;
+- glass slits at the roof edge 0 px in views 6 and 7 and at the side
+  photograph's cameras;
+- glass lost in the middle of a window: 8 px in total at the edges of
+  the slits, none inside a window;
+- nothing outside the zones moves or changes material;
+- no new open or non-manifold edges and no new intersections;
+- no new see-through pixels at 31 cameras (3 pixels flip on the outer
+  outline).
+
+Script: `scripts/pillars.py -- build OUT.blend cand`, run after
+`grille.py`. It reads its zones from `agents/ref/pillars.json`, and
+each flag (`notch`, `sliver`) ships on its own. Controls, each failing
+its gate:
+- the present file fails the tangent (69.6°), outline (8.6 px) and
+  slit gates;
+- a half-depth fill fails the tangent and outline gates;
+- a moved crown, a vertex pushed through the roof, an opened edge and a
+  see-through hole fail their gates;
+- a glass face recoloured in the middle of the windscreen fails the
+  window gate.
+
+**Blind review:** Two photograph triplets, two whole-car pairs, four
+1:1 close-ups, a null and a must-lose control. Two fresh reviewers both
+called the null identical and rejected the control. They preferred the
+new roof edge in 11 of 12 comparisons, and in 3 of the 4 photograph
+triplets; one pair, which differs only in its top pixel row, was called
+the same by both. Both reviewers named defects that are in the base as
+well (listed below).
+
+**Source:** `Exterior-study.blend`, with Step 134, 77 meshes and 11
+cameras. It was repacked losslessly to 74.7 MB. SHA-256: `fc90b0ead378700edb4efe5564c092fc71d0124de1a8aac5e18e7fb18f79dda9`.
+
+**STILL-WRONG:**
+- At 1:1 the top corner of each windscreen pillar is untidy: small
+  jagged glass fragments, a bright slit and tan triangles beside the
+  dark seal. Small glass slits remain at the rear pillar tops: 1 px in
+  view 11 and 4 px in a front three-quarter camera.
+- A kink in the lower seal boundary at the roof edge seen from the
+  near side, and a faint ripple along the roof rail.
+- In 1:1 three-quarter close-ups, the grille's cavity walls beside each
+  upright show as black bands, and straight ahead the opening's outer
+  walls show as a doubled dark line at each end.
+- In 1:1 close-ups the body-colour outer half of the rear-window bead
+  shows as a faint raised lip beside the thin seam at the top of the
+  window and at the deck corners; the seam is about 0.2 mm along the
+  sides against the photograph's 0.3 mm.
+- The top edge of the rear glass is slightly wavy, and the deck corners
+  have a small shading dip.
+- At whole-car size the larger pale fog lens can read as a plain patch.
+- In close-ups, a small notch beside the pointed body corner behind
+  the rear wheel opening.
+- The headlamp wiper arms are blockier than the real ones.
+- A faint shading change on the wing behind each indicator.
+- The far seal beside the mirror is 1.2 mm.
+- A shallow groove at the outer bonnet shut.
+
+The rear-window bead, the door handles, the bonnet shut lines and the
+tail shoulder are in progress.
+
+**NOT JUDGED:** Printing; owner acceptance.

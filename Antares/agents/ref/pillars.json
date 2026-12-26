@@ -1,0 +1,145 @@
+{
+ "_note": "R51-06 roof-edge notch zone and gate stations for scripts/pillars.py (model mm, body object space = world)",
+ "notch_zone": {
+  "x": [
+   -7.0,
+   8.0
+  ],
+  "y_abs_max": 12.6,
+  "z_min": 43.0
+ },
+ "fit": {
+  "radius_xy": 0.8,
+  "z_window": 0.5,
+  "residual_depth": 0.0005,
+  "max_raise": 0.3,
+  "max_lip_move": 0.02,
+  "ridge": 0.001,
+  "power": 4,
+  "lip_power": 1
+ },
+ "grooves_transverse_x": [
+  -6.3,
+  7.07
+ ],
+ "scan": {
+  "step": 0.02,
+  "half": 1.0,
+  "transverse_y": [
+   -12.0,
+   12.0,
+   0.25
+  ],
+  "side_y_abs": 12.1,
+  "side_x": [
+   -6.5,
+   7.0,
+   0.25
+  ],
+  "max_break_deg": 5.0
+ },
+ "silhouette": {
+  "cameras": [
+   "photo-side",
+   "owner-side",
+   "marker:6",
+   "marker:3"
+  ],
+  "width": 4000,
+  "median_px": 41,
+  "max_dip_px": 1.0
+ },
+ "background": {
+  "width": 1440,
+  "markers": "all",
+  "registered": "all"
+ },
+ "closeups": {
+  "roofpil": [
+   [
+    -20,
+    -150,
+    100
+   ],
+   [
+    5,
+    0,
+    38
+   ],
+   70
+  ],
+  "notch_front_c06": {
+   "marker": 6,
+   "target": [
+    -6.3,
+    -4.7,
+    44.2
+   ],
+   "lens_mult": 20
+  },
+  "notch_rear_c06": {
+   "marker": 6,
+   "target": [
+    7.07,
+    -9.8,
+    43.9
+   ],
+   "lens_mult": 20
+  },
+  "atop_c06": {
+   "marker": 6,
+   "pixel": [
+    496,
+    217
+   ],
+   "lens_mult": 20
+  }
+ },
+ "sliver_premise": {
+  "_note": "base speck probes (d072cde0) behind the catalogue claim; see REPORT for the premise check",
+  "a_top_hook": [
+   -14.47,
+   -0.01,
+   42.38
+  ],
+  "c_top_surround": [
+   30.5,
+   -13.3,
+   41.6
+  ],
+  "far_pillar_mirror_c07": [
+   -26.2,
+   -20.66,
+   32.05
+  ],
+  "c11_rear": [
+   29.8,
+   -17.44,
+   40.45
+  ]
+ },
+ "sliver": {
+  "object": "tub",
+  "glass": "Recess",
+  "cover": "Seal",
+  "width": 1440,
+  "island_max_px": 80,
+  "edge_px": 15,
+  "passes": 4,
+  "ctl_dot_point": [
+   -22.0,
+   0.0,
+   37.5
+  ],
+  "max_seal_dist": 0.25,
+  "gate_cameras": [
+   "marker:6",
+   "marker:7",
+   "photo-side",
+   "owner-side",
+   "green-side"
+  ],
+  "coincident": 0.005,
+  "roof_z_min": 38.0
+ }
+}
