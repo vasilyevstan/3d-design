@@ -1,0 +1,113 @@
+{
+ "about": "Door-handle relief (R48 surface detail, critic R51-03). Numbers only: footprints from the base file, lever and photo measurements in mm. Used by scripts/handles.py.",
+ "footprint": {
+  "about": "Base handle footprints, final mm, both sides mirrored in y: [x0, x1, z0, z1]. The relief keeps them within 5 %.",
+  "handle_front": [
+   -5.29,
+   -0.91,
+   22.98,
+   25.04
+  ],
+  "handle_rear": [
+   27.185,
+   31.515,
+   24.12,
+   26.18
+  ]
+ },
+ "lever": {
+  "about": "Lever on a near-flush black escutcheon. v is measured down from the footprint top, u along x, w along the mean skin normal.",
+  "end_inset": 0.12,
+  "top": 0.05,
+  "bottom": 1.2,
+  "proud": 0.85,
+  "r_end": 0.3,
+  "r_top": 0.28,
+  "r_bottom": 0.15,
+  "r_face": 0.4,
+  "embed": 0.15,
+  "plate_proud": 0.04,
+  "plate_corner": 0.45,
+  "plate_embed": 0.3,
+  "spacing": 0.03,
+  "mat_lever": "Handle gloss",
+  "mat_plate": "Seal tube"
+ },
+ "photo": {
+  "about": "photo-side (registered, rms 0.07 mm, 21 px/mm), column mean over the middle 40 % of each left handle; v down from the projected footprint top. Luma 0-255.",
+  "fL": {
+   "outline_dark": [
+    0.0,
+    0.1
+   ],
+   "highlight": [
+    0.12,
+    0.38
+   ],
+   "highlight_peak": 170.8,
+   "lever_face": 74.0,
+   "gap_dark": [
+    1.2,
+    2.0
+   ],
+   "gap_luma": 14.9,
+   "lip_bright": [
+    2.0,
+    2.1
+   ],
+   "end_outline_luma": [
+    13.6,
+    8.4
+   ]
+  },
+  "rL": {
+   "outline_dark": [
+    0.0,
+    0.08
+   ],
+   "highlight": [
+    0.12,
+    0.36
+   ],
+   "highlight_peak": 173.1,
+   "lever_face": 82.0,
+   "gap_dark": [
+    1.25,
+    2.0
+   ],
+   "gap_luma": 16.7,
+   "lip_bright": [
+    2.03,
+    2.15
+   ],
+   "end_outline_luma": [
+    20.4,
+    20.5
+   ]
+  },
+  "light_ring": "none: at lever height the ends show a dark hairline (luma 8-20) against door 65-90",
+  "proud_estimate": "photo-rear-right (another car of the type) rear lever end face: shadow edge to face edge 8-9 px at 14.1 px per mm of proud = 0.6 mm at the end (a lower bound; the end may sit inside the cup)"
+ },
+ "gate": {
+  "proud_min": 0.8,
+  "footprint_tol": 0.05,
+  "luma_pct": [
+   5,
+   95
+  ],
+  "chroma_pct": [
+   5,
+   95
+  ],
+  "diff_thr": 3,
+  "diff_dilate": 6
+ },
+ "materials": {
+  "Handle gloss": {
+   "base": "Graphite",
+   "roughness": 0.15,
+   "specular": 1.0,
+   "why": "glossy black plastic lever: the photo shows a bright top-edge highlight on a black lever"
+  }
+ }
+}

@@ -6030,3 +6030,89 @@ The rear-window bead, the door handles, the bonnet shut lines and the
 tail shoulder are in progress.
 
 **NOT JUDGED:** Printing; owner acceptance.
+
+## Step 135: door handles as proud levers, R48 study
+
+[Before and after: 1:1 close-ups of the front and rear handles, and both handles in view 3](views/r20/door-handles-r48.jpg)
+
+Owner remark R48 "detail of the surfaces"; critic catalogue R51, item
+R51-03. The handles stay black, as on the owner's car (Step 1, item
+20). They read as flat pockets framed by a lighter ring, standing only
+0.40 mm (front) and 0.43 mm (rear) proud. In the owner's side
+photograph each handle is a lever: a bright highlight along its top
+edge (0.12–0.38 mm down, peak luma 171), a dark gap beneath it
+(1.2–2.0 mm down, luma 11–21) and no light ring.
+
+**Levers:** Each handle is rebuilt as a rounded black lever 0.85 mm
+proud (0.853 mm front, 0.864 mm rear), joined to a near-flush black
+plate that keeps the old footprint (within 3.2 %) and position. The
+lever's face follows a smooth fit of the door skin; following the
+faceted skin directly left a shading step across it. Its rounded top
+edge uses a new black material, `Handle gloss`, a glossier copy of the
+handles' `Graphite`, so it catches a thin highlight. The plate uses the
+existing black `Seal tube`. The light ring is gone. Only the two handle
+objects change; each grows from 1,584 to about 71,500 faces, for
+smoothness.
+
+Gates:
+- proud at least 0.8 mm on both handles, both sides;
+- footprint length, height and centre within 5 %;
+- the lever stays black: its median luma and its green excess stay
+  inside the base handle's range at three photograph cameras;
+- no new background at 15 cameras, and no changed pixel outside the
+  handle zones;
+- no other object moves; the handles are closed and manifold, with no
+  crossing triangles.
+
+Script: `scripts/handles.py -- build OUT.blend relief`, run after
+`pillars.py`. It reads the lever shape from `agents/ref/handles.json`;
+`render` and `project` modes give the views. Controls, each failing its
+gate:
+- the present file fails the proud gate (0.402 mm);
+- a footprint grown 20 % fails the footprint gate (22.7 %);
+- levers in the body colour fail the black gate;
+- a hidden mirror, a recoloured wheel, a moved mirror vertex, a deleted
+  handle face and an un-joined lever fail the background, diff,
+  outside, topology and crossing gates.
+
+**Blind review:** Three photograph triplets, whole-car pairs in views 3
+and 11, two 1:1 close-ups, a null and a must-lose control (the levers
+in the body colour). Two fresh reviewers both called the null
+identical and rejected the control. Both preferred the new handles in
+all 7 comparisons (14 of 14), including all 3 photograph triplets each.
+
+**Source:** `Exterior-study.blend`, with Step 135, 77 meshes and 11
+cameras. It was repacked losslessly to 77.8 MB. SHA-256: `8cd3d2a3fbf299b5f628f15f48509668a5617ebfffb726c50bae88e0c8a5a051`.
+
+**STILL-WRONG:**
+- The lever's top highlight is dimmer than the photograph's, and at
+  whole-car size one reviewer saw squarish corners on the plate below
+  the lever.
+- At 1:1 the top corner of each windscreen pillar is untidy: small
+  jagged glass fragments and a bright slit beside the dark seal. Small
+  glass slits remain at the rear pillar tops: 1 px in view 11 and 4 px
+  in a front three-quarter camera.
+- A kink in the lower seal boundary at the roof edge seen from the
+  near side, and a faint ripple along the roof rail.
+- In 1:1 three-quarter close-ups, the grille's cavity walls beside each
+  upright show as black bands, and straight ahead the opening's outer
+  walls show as a doubled dark line at each end.
+- In 1:1 close-ups the body-colour outer half of the rear-window bead
+  shows as a faint raised lip beside the thin seam at the top of the
+  window and at the deck corners; the seam is about 0.2 mm along the
+  sides against the photograph's 0.3 mm.
+- The top edge of the rear glass is slightly wavy, and the deck corners
+  have a small shading dip.
+- At whole-car size the larger pale fog lens can read as a plain patch.
+- In close-ups, a small notch beside the pointed body corner behind
+  the rear wheel opening.
+- The headlamp wiper arms are blockier than the real ones.
+- A faint shading change on the wing behind each indicator.
+- The far seal beside the mirror is 1.2 mm.
+- A shallow groove at the outer bonnet shut.
+
+The body green, the rear-window bead, the bonnet shut lines, the tail
+shoulder, the front bumper ends and the windscreen pillar tops are in
+progress.
+
+**NOT JUDGED:** Printing; owner acceptance.
