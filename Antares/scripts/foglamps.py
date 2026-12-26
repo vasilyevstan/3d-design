@@ -23,6 +23,24 @@ Build, both sides (mirrored in y, each side built from its own surface):
     Blender -b BASE.blend --python-exit-code 1 -P foglamps.py -- build OUT.blend [present] [hole] [v1=V1.blend]
     Blender -b X.blend    --python-exit-code 1 -P foglamps.py -- measure
     Blender -b X.blend    --python-exit-code 1 -P foglamps.py -- render OUTDIR TAG [alpha]
+    Blender -b BUILT.blend --python-exit-code 1 -P foglamps.py -- flutes OUT.blend [quick]
+    Blender -b BUILT.blend --python-exit-code 1 -P foglamps.py -- flutes2 OUT.blend [quick]
+
+Flutes (R52-04, after the build; numbers in agents/ref/foglamps.json): colour only - no vertex moves, topology kept.
+Each front-field face of `fog_lens` gets a grey (a copy of `Fog lens`, diffuse scaled): a darker reflector field with a
+hot spot, minus a dark flute on every pitch_cells-th 0.2 mm column of the lens's own face grid (0.6 mm pitch: the
+photo's 0.17 mm flutes would be ~1 px at the whole-car views and alias); the field faces next to the two bright bezel
+ends become `Wheel silver` clips. Gates (each with a control that must fail): colour_only (control: the same flutes as
+0.02 mm depth); lens_luma at photo-front (control: the input's flat lens); alias - the low-band residual of the lens
+pattern at 1x against a 4x supersampled render at the whole-car views (control: a 0.4 mm high-contrast stripe rendered
+without AA); diff_zone - nothing changes outside the projected lens boxes (control: a bumper colour shift).
+
+Flutes2 (R52-04 v2, foglamps.json `flutes2`): the same look without face greys - one packed image on `Fog lens` through
+a new UV map `flutes`, shown by the Workbench TEXTURE colour type in the render and the saved solid viewports (materials without an image keep their flat colour):
+sine flutes (0.3 mm) across the lens, a smooth reflector field with the hot spot ~45 % from the outboard end, and
+clean-edged `Wheel silver` end clips; the image's mip pyramid fades the flutes with view distance. Gates as flutes plus
+smooth - at the 1:1 close-ups no adjacent-pixel luma step > 8 inside the field and no horizontal block edges (control:
+v1's face greys); INFO: the same pitch as a hard image stripe without mip filtering.
 
 Gates: recess (lens centre behind a quadratic fit of the surrounding face) in GATE['recess']; visible pale-lens pixels
 at LENS_VIEWS >= the base's; no open/non-manifold edges or self-intersections added; no sliver in visible new faces;
@@ -1296,6 +1314,580 @@ def cmd_build(out, controls):
     print('ALL_PASS', res['cand']['all_pass'], flush=True)
 
 
+# ---------------------------------------------------------------- flutes (R52-04): colour only, after the build
+FLUTE_CFG = REF / 'foglamps.json'
+
+
+def fl_cfg():
+    return json.loads(FLUTE_CFG.read_text())['flutes']
+
+
+def mesh_state():
+    """Vertex positions and face loops of every mesh object (for the colour-only gate)."""
+    out = {}
+    for o in bpy.data.objects:
+        if o.type == 'MESH':
+            me = o.data
+            out[o.name] = (arr(me, 'vertices', 'co', len(me.vertices), np.float32, 3).copy(),
+                           arr(me, 'loops', 'vertex_index', len(me.loops), np.int64).copy(),
+                           arr(me, 'polygons', 'loop_total', len(me.polygons), np.int64).copy(), len(me.edges))
+    return out
+
+
+def same_state(a, b):
+    bad = [k for k in a if k not in b or a[k][3] != b[k][3] or any(
+        x.shape != y.shape or not np.array_equal(x, y) for x, y in zip(a[k][:3], b[k][:3]))]
+    moved = sum(int((np.abs(a[k][0] - b[k][0]) > 0).any(1).sum()) for k in a if k in b and a[k][0].shape == b[k][0].shape)
+    return bad + [k for k in b if k not in a], moved
+
+
+def field_faces(me):
+    """Front field faces of fog_lens (material `Fog lens`) with their side, (u, z) centroid and normalised (un, zn)."""
+    names = [m.name for m in me.materials]; i_pale = names.index('Fog lens')
+    mi = arr(me, 'polygons', 'material_index', len(me.polygons), np.int64)
+    ctr = arr(me, 'polygons', 'center', len(me.polygons), k=3)
+    idx = np.nonzero(mi == i_pale)[0]
+    s = np.sign(ctr[idx, 1]); u = s * ctr[idx, 1]; z = ctr[idx, 2]
+    un, zn = np.empty_like(u), np.empty_like(z)
+    for sd in SIDES:
+        k = s == sd
+        un[k] = (u[k] - u[k].min()) / np.ptp(u[k]); zn[k] = (z[k] - z[k].min()) / np.ptp(z[k])
+    return idx, s, u, z, un, zn, ctr, mi
+
+
+def grey_mat(base, f, tag='Fog lens'):
+    nm = f'{tag} {f:.2f}'
+    m = bpy.data.materials.get(nm)
+    if m is None:
+        m = base.copy(); m.name = nm
+        m.diffuse_color = tuple(min(1.0, c * f) for c in base.diffuse_color[:3]) + (1.0,)
+        if m.use_nodes:
+            for n in m.node_tree.nodes:
+                if n.type == 'BSDF_PRINCIPLED':
+                    n.inputs['Base Color'].default_value = m.diffuse_color
+    return m
+
+
+def assign_factors(o, idx, fac):
+    """Give face idx[i] the grey material with factor fac[i] (`Fog lens` itself for 1.00)."""
+    me = o.data; base = bpy.data.materials['Fog lens']
+    mi = arr(me, 'polygons', 'material_index', len(me.polygons), np.int64)
+    names = [m.name for m in me.materials]
+    for f in sorted(set(np.round(fac, 2).tolist())):
+        if abs(f - 1.0) < 1e-6:
+            j = names.index('Fog lens')
+        else:
+            m = grey_mat(base, f)
+            if m.name not in names:
+                me.materials.append(m); names.append(m.name)
+            j = names.index(m.name)
+        mi[idx[np.isclose(np.round(fac, 2), f)]] = j
+    me.polygons.foreach_set('material_index', mi.astype(np.int32)); me.update()
+
+
+def flute_design(o, cfg):
+    """Per field face: reflector field (dark, with a hot spot) minus the dark flute, quantised; Alloy at the two ends
+    (clips). Returns (field idx, factor per face, clip mask, dark-flute mask)."""
+    me = o.data
+    idx, s, u, z, un, zn, ctr, mi = field_faces(me)
+    F = cfg['field']; g = cfg['grid']
+    cell = np.floor((u - g['u0']) / g['cell'] + 1e-6).astype(int)
+    row = np.floor((z - g['z0']) / g['cell'] + 1e-6).astype(int)
+    # the field is sampled at the centre of each 0.2 mm grid cell, so both triangles of a cell share a grey and the
+    # grey steps run along the grid lines (no triangle teeth)
+    for sd in SIDES:
+        k = s == sd
+        un[k] = (g['u0'] + (cell[k] + 0.5) * g['cell'] - u[k].min()) / np.ptp(u[k])
+        zn[k] = (g['z0'] + (row[k] + 0.5) * g['cell'] - z[k].min()) / np.ptp(z[k])
+    hot = np.exp(-((un - F['uc']) / F['su']) ** 2 - ((zn - F['zc']) / F['sz']) ** 2)
+    fac = F['dark'] + (F['hot'] - F['dark']) * hot
+    dark = (cell % cfg['pitch_cells']) < cfg['dark_cells']
+    fac = np.where(dark, fac - cfg['flute_drop'], fac)
+    q = cfg['quant']; fac = np.clip(np.round(fac / q) * q, q, 1.0)
+    # clips: field faces within clip_mm of the bright `Alloy` bezel ends become `Alloy`
+    names = [m.name for m in me.materials]; i_al = names.index('Alloy')
+    al = ctr[mi == i_al]; clip = np.zeros(len(idx), bool)
+    for sd in SIDES:
+        A = al[np.sign(al[:, 1]) == sd][:, 1:] * [sd, 1]; k = np.nonzero(s == sd)[0]
+        Q = np.c_[u[k], z[k]]; mid = A[:, 0].mean()
+        for end in (A[A[:, 0] < mid], A[A[:, 0] >= mid]):       # inboard and outboard bezel ends: a line each
+            c = end.mean(0); t = np.linalg.svd(end - c)[2][0]; n = np.array([-t[1], t[0]])
+            n = n if (np.array([mid, c[1]]) - c) @ n > 0 else -n  # pointing into the lens
+            d = (Q - c) @ n
+            clip[k] |= (d > 0) & (d < cfg['clip_mm'] + RIM / 2)
+    return idx, fac, clip, dark
+
+
+def apply_flutes(cfg, stripe=None):
+    """stripe=(cells, (f_light, f_dark)): fine-stripe control instead of the design (no field, no clips)."""
+    o = bpy.data.objects[LENS]
+    idx, fac, clip, dark = flute_design(o, cfg)
+    if stripe:
+        cells, (fl, fd) = stripe; g = cfg['grid']
+        _, s, u, *_ = field_faces(o.data)
+        cell = np.floor((u - g['u0']) / g['cell'] + 1e-6).astype(int)
+        fac = np.where((cell // cells) % 2 == 0, fl, fd); clip[:] = False
+    assign_factors(o, idx[~clip], fac[~clip])
+    if clip.any():
+        cm = cfg.get('clip_material', 'Alloy')
+        if cm not in [m.name for m in o.data.materials]:
+            o.data.materials.append(bpy.data.materials[cm])
+        names = [m.name for m in o.data.materials]
+        mi = arr(o.data, 'polygons', 'material_index', len(o.data.polygons), np.int64)
+        mi[idx[clip]] = names.index(cm); o.data.polygons.foreach_set('material_index', mi.astype(np.int32)); o.data.update()
+    return dict(faces=int(len(idx)), clip_faces=int(clip.sum()), dark_faces=int(dark.sum()),
+                factors=sorted(set(np.round(fac[~clip], 2).tolist()))), (idx, dark, clip)
+
+
+FL_CAMS = Path(__file__).resolve().parents[1] / 'agents' / 'ref' / 'cameras'
+
+
+def fl_render(outdir, tag, views, scale=1, aa='16'):
+    """Render views (cNN = scene marker cameras at 1440 x 893; else a camera json, 1440 wide) as RGB PNG; returns
+    {view: (path, camera, w, h)} (temporary cameras are removed, markers restored)."""
+    sc = bpy.context.scene; sc.render.resolution_percentage = 100
+    sc.render.image_settings.file_format = 'PNG'; sc.render.image_settings.color_mode = 'RGB'; sc.render.film_transparent = False
+    aa0, cam0, w0, h0 = sc.display.render_aa, sc.camera, sc.render.resolution_x, sc.render.resolution_y
+    saved = [(m.name, m.frame, m.camera) for m in sc.timeline_markers]
+    mk = {'c%02d' % f: c for _, f, c in saved}
+    for m in list(sc.timeline_markers):
+        sc.timeline_markers.remove(m)
+    sc.display.render_aa = aa; tmp = []; out = {}
+    for v in views:
+        if v in mk:
+            c, w, h = mk[v], 1440, 893
+        else:
+            j = json.loads((FL_CAMS / (v + '.json')).read_text())
+            d = bpy.data.cameras.new(v); c = bpy.data.objects.new(v, d); sc.collection.objects.link(c); tmp.append(c)
+            c.location = j['location']; c.rotation_mode = 'QUATERNION'; c.rotation_quaternion = Quaternion(j['rotation_quat_wxyz'])
+            d.type = j['type']
+            if d.type == 'PERSP':
+                d.lens = j['lens_mm']
+            else:
+                d.ortho_scale = j['ortho_scale']
+            for k in ('sensor_fit', 'shift_x', 'shift_y'):
+                if j.get(k) is not None:
+                    setattr(d, k, j[k])
+            d.sensor_width = j.get('sensor_width_mm') or 36; d.clip_start = 10; d.clip_end = 2000
+            w, h = 1440, round(1440 * j['height'] / j['width'])
+        sc.camera = c; sc.render.resolution_x, sc.render.resolution_y = w * scale, h * scale
+        bpy.context.view_layer.update()
+        sc.render.filepath = f'{outdir}/{tag}_{v}{"" if scale == 1 else f"_x{scale}"}.png'
+        bpy.ops.render.render(write_still=True)
+        out[v] = (sc.render.filepath, zone_boxes(c, w, h))
+    sc.display.render_aa, sc.camera = aa0, cam0; sc.render.resolution_x, sc.render.resolution_y = w0, h0
+    for c in tmp:
+        d = c.data; bpy.data.objects.remove(c, do_unlink=True); bpy.data.cameras.remove(d)
+    for name, f, c in saved:
+        m = sc.timeline_markers.new(name, frame=f); m.camera = c
+    return out
+
+
+def zone_boxes(cam, w, h):
+    """Pixel boxes (x0, y0, x1, y1, top-left origin, 1x scale) of each fog lens as projected in cam."""
+    from bpy_extras.object_utils import world_to_camera_view
+    sc = bpy.context.scene; o = bpy.data.objects[LENS]
+    P = arr(o.data, 'vertices', 'co', len(o.data.vertices), k=3)
+    rx, ry = sc.render.resolution_x, sc.render.resolution_y
+    sc.render.resolution_x, sc.render.resolution_y = w, h
+    out = []
+    for s in SIDES:
+        Q = P[s * P[:, 1] > 0]
+        uv = np.array([world_to_camera_view(sc, cam, o.matrix_world @ Vector(q))[:2] for q in Q])
+        x, y = uv[:, 0] * w, (1 - uv[:, 1]) * h
+        out.append((float(x.min()), float(y.min()), float(x.max()), float(y.max())))
+    sc.render.resolution_x, sc.render.resolution_y = rx, ry
+    return out
+
+
+def luma(path, rgb=False):
+    im = bpy.data.images.load(path); w, h = im.size
+    q = np.empty(w * h * im.channels, np.float32); im.pixels.foreach_get(q); bpy.data.images.remove(im)
+    q = q.reshape(h, w, -1)[::-1, :, :3] * 255.0
+    return q if rgb else q @ np.array([0.299, 0.587, 0.114], np.float32)
+
+
+def box_mask(shape, boxes, pad, scale=1):
+    m = np.zeros(shape, bool)
+    for x0, y0, x1, y1 in boxes:
+        m[max(0, int((y0 - pad) * scale)):max(0, int(np.ceil((y1 + pad) * scale))),
+          max(0, int((x0 - pad) * scale)):max(0, int(np.ceil((x1 + pad) * scale)))] = True
+    return m
+
+
+def blur(D, sigma):
+    r = int(np.ceil(3 * sigma)); k = np.exp(-0.5 * (np.arange(-r, r + 1) / sigma) ** 2); k /= k.sum()
+    D = np.apply_along_axis(lambda a: np.convolve(np.pad(a, r, mode='edge'), k, 'valid'), 0, D)
+    return np.apply_along_axis(lambda a: np.convolve(np.pad(a, r, mode='edge'), k, 'valid'), 1, D)
+
+
+def alias_rms(v1, v4, b1, b4, pad, sigma, erode=2):
+    """Moire (low-band aliasing) of the lens pattern. D1 = variant - base at 1x; D4 = the same rendered at 4x and box
+    filtered to 1x (16x the samples, the alias-free reference); both low-passed by a Gaussian (sigma px), where aliased
+    fine stripes leave their beat and a well-sampled pattern agrees. Returns RMS and max of the low-band residual over the
+    lens-zone pixels the pattern touches (eroded by `erode` px), and the full-band RMS (INFO)."""
+    L = lambda r: luma(r[0])
+    D1 = L(v1) - L(b1); h, w = D1.shape
+    D4 = (L(v4) - L(b4))[:h * 4, :w * 4].reshape(h, 4, w, 4).mean((1, 3))
+    m = box_mask(D1.shape, v1[1], pad) & ((np.abs(D1) > 0.5) | (np.abs(D4) > 0.5))
+    if not m.any():
+        return 0.0, 0.0, 0, 0.0
+    y, x = np.nonzero(m); y0, y1, x0, x1 = y.min() - 8, y.max() + 9, x.min() - 8, x.max() + 9
+    y0, x0 = max(0, y0), max(0, x0)
+    mi = m.copy()                                            # interior: the lens outline (a filter-shape step) left out
+    for _ in range(erode):
+        mi[1:-1, 1:-1] &= mi[:-2, 1:-1] & mi[2:, 1:-1] & mi[1:-1, :-2] & mi[1:-1, 2:]
+    if not mi.any():
+        return 0.0, 0.0, 0, 0.0
+    R = blur((D1 - D4)[y0:y1, x0:x1], sigma)[mi[y0:y1, x0:x1]]; F = (D1 - D4)[mi]; m = mi
+    return float(np.sqrt(np.mean(R ** 2))), float(np.abs(R).max()), int(m.sum()), float(np.sqrt(np.mean(F ** 2)))
+
+
+def cmd_flutes(out, controls):
+    """Apply the R52-04 colour design to a built file; gates with controls (see foglamps.json)."""
+    cfg = fl_cfg(); G = cfg['gate']; C = cfg['control']; out = Path(out); src = bpy.data.filepath
+    rd = out.parent / (out.stem + '_flutes'); rd.mkdir(exist_ok=True); res = {}
+    quick = 'quick' in controls
+    st0 = mesh_state()
+    if not quick:
+        rb = fl_render(str(rd), 'base', G['diff_views'])
+        ra = {v: (rb[v], fl_render(str(rd), 'base', [v], scale=4)[v]) for v in G['alias_views']}
+        ra_off = {v: tuple(fl_render(str(rd), 'base_aaoff', [v], scale=k, aa='OFF')[v] for k in (1, 4)) for v in G['alias_views']}
+    info, (idx, dark, clip) = apply_flutes(cfg); res['design'] = info
+    print('INFO flutes', json.dumps(info), flush=True)
+    st1 = mesh_state(); bad, moved = same_state(st0, st1)
+    gate_line('colour_only', 'cand', f'objects changed {bad}, vertices moved {moved}', 'none', not bad and moved == 0)
+    res['colour_only'] = dict(changed=bad, moved=moved, ok=not bad and moved == 0)
+    # control: the same flutes as depth (dark flutes pushed back depth_mm) - must fail
+    o = bpy.data.objects[LENS]; co0 = arr(o.data, 'vertices', 'co', len(o.data.vertices), k=3)
+    vs = sorted({v for i in idx[dark & ~clip] for v in o.data.polygons[i].vertices})
+    co = co0.copy(); co[vs, 0] += C['depth_mm']; o.data.vertices.foreach_set('co', co.ravel()); o.data.update()
+    badc, movedc = same_state(st0, mesh_state())
+    gate_line('colour_only', 'depth', f'objects changed {badc}, vertices moved {movedc}', 'none', not badc and movedc == 0)
+    gate_line('CONTROL', 'depth', 'must fail colour_only', 'fail', bool(badc or movedc)); res['depth_valid'] = bool(badc or movedc)
+    o.data.vertices.foreach_set('co', co0.ravel()); o.data.update()
+    assert not any(same_state(st0, mesh_state())), 'restore failed'
+    bpy.ops.wm.save_as_mainfile(filepath=str(out), compress=True); print('SAVED', out, flush=True)
+    if quick:
+        rc = fl_render(str(rd), 'cand', ['photo-front'])
+    else:
+        rc = fl_render(str(rd), 'cand', G['diff_views'])
+    # luma at photo-front
+    def lstat(path, box):
+        L = luma(path); x0, y0, x1, y1 = box; b = L[y0:y1, x0:x1]; return round(float(b.mean()), 1), round(float(b.std()), 1)
+    res['luma'] = {}
+    for tag, path in (('base', None if quick else rb['photo-front'][0]), ('cand', rc['photo-front'][0])):
+        if path is None:
+            continue
+        mn, sd = lstat(path, G['lens_box']); imn, isd = lstat(path, G['inner_box'])
+        ok = G['mean'][0] <= mn <= G['mean'][1] and sd >= G['std'] and isd >= G['inner_std']
+        gate_line('lens_luma', tag, f'lens box mean {mn} std {sd}; inner mean {imn} std {isd} (photo {cfg["photo"]["lens_box"]}, '
+                  f'inner {cfg["photo"]["inner"]})', f'mean {G["mean"]}, std >= {G["std"]}, inner std >= {G["inner_std"]}', ok)
+        res['luma'][tag] = dict(box=[mn, sd], inner=[imn, isd], ok=ok)
+        if tag == 'base':
+            gate_line('CONTROL', 'base', 'flat lens must fail lens_luma', 'fail', not ok); res['flat_valid'] = not ok
+    if quick:
+        out.with_suffix('.flutes.json').write_text(json.dumps(res, indent=1)); return
+    # aliasing at the whole-car views, against the 4x supersampled render
+    res['alias'] = {}
+    rc4 = {v: fl_render(str(rd), 'cand', [v], scale=4)[v] for v in G['alias_views']}
+    for v in G['alias_views']:
+        e = alias_rms(rc[v], rc4[v], *ra[v], G['alias_pad_px'], G['alias_sigma_px']); ok = e[0] <= G['alias_rms']
+        gate_line('alias', f'cand {v}', f'low-band rms {e[0]:.2f} max {e[1]:.1f} over {e[2]} px (full-band rms {e[3]:.2f})', f'rms <= {G["alias_rms"]}', ok)
+        res['alias'][v] = dict(rms=e[0], max=e[1], px=e[2], full=e[3], ok=ok)
+    # controls (from the input file): the fine stripe (stripe_cells x 0.2 mm, high contrast) unfiltered (AA off) - must
+    # fail; the same with the normal AA16 filter (INFO)
+    bpy.ops.wm.open_mainfile(filepath=src)
+    apply_flutes(cfg, stripe=(C['stripe_cells'], C['stripe_factors']))
+    for aa, lab in (('OFF', 'stripe_raw'), ('16', 'stripe_aa16')):
+        fail = False
+        for v in G['alias_views']:
+            r1 = fl_render(str(rd), lab, [v], aa=aa)[v]; r4 = fl_render(str(rd), lab, [v], scale=4, aa=aa)[v]
+            e = alias_rms(r1, r4, *(ra_off[v] if aa == 'OFF' else ra[v]), G['alias_pad_px'], G['alias_sigma_px'])
+            ok = e[0] <= G['alias_rms']; fail |= not ok
+            (gate_line if aa == 'OFF' else lambda *a: print('INFO alias', *a[1:], flush=True))(
+                'alias', f'{lab} {v}', f'low-band rms {e[0]:.2f} max {e[1]:.1f} over {e[2]} px (full-band rms {e[3]:.2f})', f'rms <= {G["alias_rms"]}', ok)
+            res['alias'][f'{lab}_{v}'] = dict(rms=e[0], max=e[1], px=e[2], full=e[3], ok=ok)
+        if aa == 'OFF':
+            gate_line('CONTROL', lab, 'unfiltered fine stripe must fail alias', 'fail', fail); res['stripe_raw_valid'] = fail
+    # diff map: changes only inside the fog-lamp zones (renderer spill <= spill levels)
+    def diff(ra_, rb_, lab):
+        worst = {}
+        for v in G['diff_views']:
+            A = luma(ra_[v][0], True); B = luma(rb_[v][0], True); d = np.abs(A - B).max(2)
+            m = box_mask(d.shape, ra_[v][1], G['zone_pad_px'])
+            worst[v] = [round(float(d[~m].max()), 1), int((d[~m] > G['spill']).sum()), round(float(d[m].max()), 1) if m.any() else 0.0]
+        ok = all(w[0] <= G['spill'] for w in worst.values())
+        gate_line('diff_zone', lab, f'per view [max outside, px > {G["spill"]} outside, max inside] {worst}', f'<= {G["spill"]} outside', ok)
+        return worst, ok
+    res['diff'] = diff(rb, rc, 'cand')
+    bpy.ops.wm.open_mainfile(filepath=str(out))
+    m = bpy.data.materials['Matte']; m.diffuse_color = tuple(min(1, c + C['matte_shift']) for c in m.diffuse_color[:3]) + (1,)
+    rm = fl_render(str(rd), 'ctrl_matte', G['diff_views'])
+    w, ok = diff(rb, rm, 'ctrl_matte'); res['diff_ctrl'] = w
+    gate_line('CONTROL', 'ctrl_matte', 'bumper colour shift must fail diff_zone', 'fail', not ok); res['matte_valid'] = not ok
+    res['all_pass'] = bool(res['colour_only']['ok'] and res['luma']['cand']['ok'] and res['diff'][1]
+                           and all(res['alias'][v]['ok'] for v in G['alias_views'])
+                           and all(res[k] for k in ('depth_valid', 'flat_valid', 'stripe_raw_valid', 'matte_valid')))
+    print('ALL_PASS', res['all_pass'], flush=True)
+    out.with_suffix('.flutes.json').write_text(json.dumps(res, indent=1, default=float))
+    print('DONE flutes', flush=True)
+
+
+# ---------------------------------------------------------------- flutes2 (R52-04 v2): one smooth lens texture
+# Workbench (the study's renderer) does not evaluate shader nodes; with the TEXTURE colour type it shows the active image
+# texture of each material (materials without one keep their flat colour). So v2 is one image on `Fog lens` through a
+# new UV map: smooth sine flutes, a smooth reflector field with the hot spot, and clean-edged bright end clips. The
+# image's mip pyramid is the distance fade: far views sample the averaged tone, close views the flutes.
+def fl2_cfg():
+    return json.loads(FLUTE_CFG.read_text())['flutes2']
+
+
+def clip_lines(me, idx, s):
+    """Per side: the two lines (point c, inward normal n, in (u, z)) fitted to the bright `Alloy` bezel ends."""
+    names = [m.name for m in me.materials]
+    mi = arr(me, 'polygons', 'material_index', len(me.polygons), np.int64)
+    ctr = arr(me, 'polygons', 'center', len(me.polygons), k=3); al = ctr[mi == names.index('Alloy')]
+    out = {}
+    for sd in SIDES:
+        A = al[np.sign(al[:, 1]) == sd][:, 1:] * [sd, 1]; mid = A[:, 0].mean(); out[sd] = []
+        for end in (A[A[:, 0] < mid], A[A[:, 0] >= mid]):
+            c = end.mean(0); t = np.linalg.svd(end - c)[2][0]; n = np.array([-t[1], t[0]])
+            out[sd].append((c, n if (np.array([mid, c[1]]) - c).dot(n) > 0 else -n))
+    return out
+
+
+def smoothstep(a, b, x):
+    t = np.clip((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t)
+
+
+def lin2srgb(c):
+    c = np.clip(c, 0, 1); return np.where(c <= 0.0031308, 12.92 * c, 1.055 * c ** (1 / 2.4) - 0.055)
+
+
+def flute_texture(cfg, ext, lines, stripe=None):
+    """sRGB pixels (H, W, 4) of the lens image: side +1 in the lower half, side -1 in the upper half; each half spans
+    the side's field extent (u, z) plus pad_mm. stripe=pitch_mm: a hard 50 % square stripe instead (control)."""
+    t = cfg['texel_mm']; pad = cfg['pad_mm']; F = cfg['field']; K = cfg['clip']
+    base = np.array(bpy.data.materials['Fog lens'].diffuse_color[:3]); clipc = np.array(bpy.data.materials[K['material']].diffuse_color[:3])
+    W = int(np.ceil(max(e[1] - e[0] for e in ext.values()) / t + 2 * pad / t))
+    Hh = int(np.ceil(max(e[3] - e[2] for e in ext.values()) / t + 2 * pad / t))
+    halves = []
+    for sd in SIDES:
+        u0, u1, z0, z1 = ext[sd]
+        u = u0 - pad + (np.arange(W) + 0.5) * t; z = z0 - pad + (np.arange(Hh) + 0.5) * t
+        U, Z = np.meshgrid(u, z); un = (U - u0) / (u1 - u0); zn = (Z - z0) / (z1 - z0)
+        if stripe:
+            fac = np.where(np.floor((U - u0) / (stripe / 2)) % 2 == 0, cfg['stripe_factors'][0], cfg['stripe_factors'][1]); w = 0 * U
+        else:
+            hot = np.exp(-((un - F['uc']) / F['su']) ** 2 - ((zn - F['zc']) / F['sz']) ** 2)
+            fac = (F['dark'] + (F['hot'] - F['dark']) * hot) * (1 + cfg['amp'] * np.sin(2 * np.pi * (U - u0) / cfg['pitch_mm']))
+            w = 0 * U
+            for c, n in lines[sd]:
+                d = (U - c[0]) * n[0] + (Z - c[1]) * n[1]
+                w = np.maximum(w, 1 - smoothstep(K['width_mm'] + RIM / 2 - K['edge_mm'], K['width_mm'] + RIM / 2 + K['edge_mm'], d))
+        col = (1 - w)[..., None] * (base * fac[..., None]) + w[..., None] * clipc
+        halves.append(np.dstack([lin2srgb(col), np.ones_like(U), w]))
+    px = np.concatenate(halves, 0)
+    return px[..., :4], (W, Hh), px[..., 4]
+
+
+FL2_CLIPW = [None]   # clip weight per texel of the last image (the smoothness mask leaves the clip bands out)
+
+
+def apply_flutes2(cfg, stripe=None, closest=False):
+    """UV map `flutes` on the `Fog lens` faces of fog_lens, one packed image on `Fog lens`, Workbench TEXTURE colour."""
+    o = bpy.data.objects[LENS]; me = o.data
+    idx, s, *_ = field_faces(me)
+    lv = arr(me, 'loops', 'vertex_index', len(me.loops), np.int64)
+    ls = arr(me, 'polygons', 'loop_start', len(me.polygons), np.int64); lt = arr(me, 'polygons', 'loop_total', len(me.polygons), np.int64)
+    P = arr(me, 'vertices', 'co', len(me.vertices), k=3)
+    loops = {sd: np.concatenate([np.arange(ls[i], ls[i] + lt[i]) for i in idx[s == sd]]) for sd in SIDES}
+    ext = {}
+    for sd in SIDES:
+        Q = P[lv[loops[sd]]]; u = sd * Q[:, 1]; z = Q[:, 2]; ext[sd] = (u.min(), u.max(), z.min(), z.max())
+    lines = clip_lines(me, idx, s)
+    px, (W, Hh), clipw = flute_texture(cfg, ext, lines, stripe)
+    t = cfg['texel_mm']; pad = cfg['pad_mm']
+    uv = me.uv_layers.get('flutes') or me.uv_layers.new(name='flutes')
+    me.uv_layers.active = uv; uv.active_render = True
+    UV = np.zeros((len(me.loops), 2), np.float32)
+    for k, sd in enumerate(SIDES):
+        Q = P[lv[loops[sd]]]; u0, _, z0, _ = ext[sd]
+        UV[loops[sd], 0] = (sd * Q[:, 1] - (u0 - pad)) / t / W
+        UV[loops[sd], 1] = (k * Hh + (Q[:, 2] - (z0 - pad)) / t) / (2 * Hh)
+    uv.data.foreach_set('uv', UV.ravel())
+    im = bpy.data.images.get('Fog lens flutes')
+    if im:
+        bpy.data.images.remove(im)
+    im = bpy.data.images.new('Fog lens flutes', W, 2 * Hh, alpha=False)
+    im.colorspace_settings.name = 'sRGB'; im.pixels.foreach_set(px.ravel().astype(np.float32))
+    im.update(); im.pack()
+    m = bpy.data.materials['Fog lens']; m.use_nodes = True; nt = m.node_tree
+    tex = nt.nodes.new('ShaderNodeTexImage'); tex.image = im; tex.interpolation = 'Closest' if closest else 'Linear'
+    tex.extension = 'EXTEND'
+    uvn = nt.nodes.new('ShaderNodeUVMap'); uvn.uv_map = 'flutes'; nt.links.new(uvn.outputs['UV'], tex.inputs['Vector'])
+    bsdf = next(n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'); nt.links.new(tex.outputs['Color'], bsdf.inputs['Base Color'])
+    nt.nodes.active = tex
+    bpy.context.scene.display.shading.color_type = 'TEXTURE'
+    for scr in bpy.data.screens:  # the saved solid viewports show the image too, so the file opens with the flutes
+        for area in scr.areas:
+            for sp in area.spaces:
+                if sp.type == 'VIEW_3D' and sp.shading.color_type == 'MATERIAL':
+                    sp.shading.color_type = 'TEXTURE'
+    FL2_CLIPW[0] = clipw
+    return dict(faces=int(len(idx)), image=[W, 2 * Hh], texel_mm=t, pitch_mm=stripe or cfg['pitch_mm'],
+                ext={str(k): [round(float(x), 3) for x in v] for k, v in ext.items()})
+
+
+def fl_closeups(outdir, tag, cfg):
+    """1:1 lens close-ups (fixed cameras from foglamps.json); returns {name: path}."""
+    sc = bpy.context.scene; cam0, w0, h0, aa0 = sc.camera, sc.render.resolution_x, sc.render.resolution_y, sc.display.render_aa
+    sc.display.render_aa = '16'; sc.render.image_settings.file_format = 'PNG'; sc.render.image_settings.color_mode = 'RGB'
+    saved = [(m.name, m.frame, m.camera) for m in sc.timeline_markers]
+    for m in list(sc.timeline_markers):
+        sc.timeline_markers.remove(m)
+    out = {}
+    for nm, c in cfg['closeups'].items():
+        d = bpy.data.cameras.new(nm); o = bpy.data.objects.new(nm, d); sc.collection.objects.link(o); o.location = c['loc']
+        o.rotation_mode = 'QUATERNION'; o.rotation_quaternion = (Vector(c['target']) - Vector(c['loc'])).to_track_quat('-Z', 'Y')
+        d.lens = c['lens']; d.clip_start = 1; d.clip_end = 2000; sc.camera = o
+        sc.render.resolution_x, sc.render.resolution_y = c['size']; sc.render.filepath = f'{outdir}/{tag}_{nm}.png'
+        bpy.ops.render.render(write_still=True); out[nm] = sc.render.filepath
+        bpy.data.objects.remove(o, do_unlink=True); bpy.data.cameras.remove(d)
+    sc.camera, sc.display.render_aa = cam0, aa0; sc.render.resolution_x, sc.render.resolution_y = w0, h0
+    for name, f, c in saved:
+        m = sc.timeline_markers.new(name, frame=f); m.camera = c
+    return out
+
+
+def smooth_metric(path, mask, cfg):
+    """On a 1:1 close-up: share of adjacent-pixel luma steps > step inside the field mask, and the longest horizontal run
+    of vertical steps > run_step (an axis-aligned block edge; the flutes run near-vertical, so a smooth field has none)."""
+    S_ = cfg['smooth']; L = luma(path); m = mask
+    dx = np.abs(np.diff(L, axis=1)); mx = m[:, 1:] & m[:, :-1]
+    dy = np.abs(np.diff(L, axis=0)); my = m[1:, :] & m[:-1, :]
+    steps = np.r_[dx[mx], dy[my]]; frac = float((steps > S_['step']).mean())
+    e = (dy > S_['run_step']) & my; run = 0
+    for row in e:
+        r = np.diff(np.r_[0, row.astype(np.int8), 0]); st, en = np.nonzero(r == 1)[0], np.nonzero(r == -1)[0]
+        if len(st):
+            run = max(run, int((en - st).max()))
+    return frac, run, int(m.sum()), float(np.percentile(steps, 99.5))
+
+
+def cmd_flutes2(out, controls):
+    """R52-04 v2 on a built file: smooth one-image lens; gates with controls (foglamps.json flutes2 + flutes.gate)."""
+    cfg = fl2_cfg(); G = fl_cfg()['gate']; C = fl_cfg()['control']; out = Path(out); src = bpy.data.filepath
+    rd = out.parent / (out.stem + '_flutes2'); rd.mkdir(exist_ok=True); res = {}
+    quick = 'quick' in controls
+    st0 = mesh_state()
+    if not quick:
+        rb = fl_render(str(rd), 'base', G['diff_views'])
+        ra = {v: (rb[v], fl_render(str(rd), 'base', [v], scale=4)[v]) for v in G['alias_views']}
+        ra_off = {v: tuple(fl_render(str(rd), 'base_aaoff', [v], scale=k, aa='OFF')[v] for k in (1, 4)) for v in G['alias_views']}
+        cb = fl_closeups(str(rd), 'base', cfg)
+    info = apply_flutes2(cfg); res['design'] = info; print('INFO flutes2', json.dumps(info), flush=True)
+    st1 = mesh_state(); bad, moved = same_state(st0, st1)
+    gate_line('colour_only', 'cand', f'objects changed {bad}, vertices moved {moved}', 'none', not bad and moved == 0)
+    res['colour_only'] = dict(changed=bad, moved=moved, ok=not bad and moved == 0)
+    o = bpy.data.objects[LENS]; co0 = arr(o.data, 'vertices', 'co', len(o.data.vertices), k=3)
+    idx = field_faces(o.data)[0]; vs = sorted({v for i in idx[::3] for v in o.data.polygons[i].vertices})
+    co = co0.copy(); co[vs, 0] += C['depth_mm']; o.data.vertices.foreach_set('co', co.ravel()); o.data.update()
+    badc, movedc = same_state(st0, mesh_state())
+    gate_line('colour_only', 'depth', f'objects changed {badc}, vertices moved {movedc}', 'none', not badc and movedc == 0)
+    gate_line('CONTROL', 'depth', 'must fail colour_only', 'fail', bool(badc or movedc)); res['depth_valid'] = bool(badc or movedc)
+    o.data.vertices.foreach_set('co', co0.ravel()); o.data.update()
+    assert not any(same_state(st0, mesh_state())), 'restore failed'
+    bpy.ops.wm.save_as_mainfile(filepath=str(out), compress=True); print('SAVED', out, flush=True)
+    rc = fl_render(str(rd), 'cand', ['photo-front'] if quick else G['diff_views'])
+    cc = fl_closeups(str(rd), 'cand', cfg)
+    def lstat(path, box):
+        L = luma(path); x0, y0, x1, y1 = box; b = L[y0:y1, x0:x1]; return round(float(b.mean()), 1), round(float(b.std()), 1)
+    res['luma'] = {}
+    for tag, path in (('base', None if quick else rb['photo-front'][0]), ('cand', rc['photo-front'][0])):
+        if path is None:
+            continue
+        mn, sd = lstat(path, G['lens_box']); imn, isd = lstat(path, G['inner_box'])
+        ok = G['mean'][0] <= mn <= G['mean'][1] and sd >= G['std'] and isd >= G['inner_std']
+        gate_line('lens_luma', tag, f'lens box mean {mn} std {sd}; inner mean {imn} std {isd}',
+                  f'mean {G["mean"]}, std >= {G["std"]}, inner std >= {G["inner_std"]}', ok)
+        res['luma'][tag] = dict(box=[mn, sd], inner=[imn, isd], ok=ok)
+        if tag == 'base':
+            gate_line('CONTROL', 'base', 'flat lens must fail lens_luma', 'fail', not ok); res['flat_valid'] = not ok
+    # smoothness at 1:1: field mask from a render with the image painted pure red, the clip bands and their soft edge
+    # (clip weight > 0.001) black
+    S_ = cfg['smooth']
+    im = bpy.data.images['Fog lens flutes']; W, H = im.size
+    q = np.empty(W * H * 4, np.float32); im.pixels.foreach_get(q); q = q.reshape(H, W, 4)
+    isclip = FL2_CLIPW[0] > 0.001
+    mk = np.zeros_like(q); mk[..., 3] = 1; mk[~isclip, 0] = 1; im.pixels.foreach_set(mk.ravel()); im.update()
+    cm = fl_closeups(str(rd), 'mask', cfg); im.pixels.foreach_set(q.ravel()); im.update()
+    masks = {}
+    for nm, path in cm.items():
+        R = luma(path, True); m = (R[..., 0] > 150) & (R[..., 1] < 60) & (R[..., 2] < 60)
+        for _ in range(S_['erode']):
+            m[1:-1, 1:-1] &= m[:-2, 1:-1] & m[2:, 1:-1] & m[1:-1, :-2] & m[1:-1, 2:]
+        masks[nm] = m
+    def smooth_gate(paths, lab):
+        r = {nm: smooth_metric(paths[nm], masks[nm], cfg) for nm in paths}
+        ok = all(f <= S_['frac'] and run <= S_['run_px'] for f, run, _, _ in r.values())
+        gate_line('smooth', lab, ' '.join(f'{nm}: steps>{S_["step"]} {100 * f:.2f}% , block-edge run {run} px, p99.5 step {p:.1f} over {n} px'
+                                          for nm, (f, run, n, p) in r.items()),
+                  f'<= {100 * S_["frac"]:.2f}% and run <= {S_["run_px"]} px', ok)
+        return r, ok
+    res['smooth'] = smooth_gate(cc, 'cand')
+    if quick:
+        out.with_suffix('.flutes2.json').write_text(json.dumps(res, indent=1, default=float)); return
+    res['alias'] = {}
+    rc4 = {v: fl_render(str(rd), 'cand', [v], scale=4)[v] for v in G['alias_views']}
+    for v in G['alias_views']:
+        e = alias_rms(rc[v], rc4[v], *ra[v], G['alias_pad_px'], G['alias_sigma_px']); ok = e[0] <= G['alias_rms']
+        gate_line('alias', f'cand {v}', f'low-band rms {e[0]:.2f} max {e[1]:.1f} over {e[2]} px (full-band rms {e[3]:.2f})', f'rms <= {G["alias_rms"]}', ok)
+        res['alias'][v] = dict(rms=e[0], max=e[1], px=e[2], full=e[3], ok=ok)
+    # control: v1 (hard per-face greys) on the same input must fail smoothness
+    bpy.ops.wm.open_mainfile(filepath=src); apply_flutes(fl_cfg())
+    res['smooth_v1'] = smooth_gate(fl_closeups(str(rd), 'v1', cfg), 'v1')
+    gate_line('CONTROL', 'v1', 'hard face greys must fail smooth', 'fail', not res['smooth_v1'][1]); res['v1_valid'] = not res['smooth_v1'][1]
+    # controls: the unfiltered fine stripe (face stripe, AA off) must fail alias; INFO: the same pitch as a hard image
+    # stripe without mip filtering (Closest)
+    bpy.ops.wm.open_mainfile(filepath=src)
+    apply_flutes(fl_cfg(), stripe=(C['stripe_cells'], C['stripe_factors']))
+    fail = False
+    for v in G['alias_views']:
+        r1 = fl_render(str(rd), 'stripe_raw', [v], aa='OFF')[v]; r4 = fl_render(str(rd), 'stripe_raw', [v], scale=4, aa='OFF')[v]
+        e = alias_rms(r1, r4, *ra_off[v], G['alias_pad_px'], G['alias_sigma_px']); ok = e[0] <= G['alias_rms']; fail |= not ok
+        gate_line('alias', f'stripe_raw {v}', f'low-band rms {e[0]:.2f} max {e[1]:.1f} over {e[2]} px (full-band rms {e[3]:.2f})', f'rms <= {G["alias_rms"]}', ok)
+        res['alias'][f'stripe_raw_{v}'] = dict(rms=e[0], px=e[2], ok=ok)
+    gate_line('CONTROL', 'stripe_raw', 'unfiltered fine stripe must fail alias', 'fail', fail); res['stripe_raw_valid'] = fail
+    bpy.ops.wm.open_mainfile(filepath=src); apply_flutes2(cfg, stripe=cfg['pitch_mm'], closest=True)
+    for v in G['alias_views']:
+        r1 = fl_render(str(rd), 'imgstripe_closest', [v])[v]; r4 = fl_render(str(rd), 'imgstripe_closest', [v], scale=4)[v]
+        e = alias_rms(r1, r4, *ra[v], G['alias_pad_px'], G['alias_sigma_px'])
+        print('INFO alias', f'imgstripe_closest {v}', f'low-band rms {e[0]:.2f} over {e[2]} px', flush=True)
+        res['alias'][f'imgstripe_closest_{v}'] = dict(rms=e[0], px=e[2])
+    def diff(ra_, rb_, lab):
+        worst = {}
+        for v in G['diff_views']:
+            A = luma(ra_[v][0], True); B = luma(rb_[v][0], True); d = np.abs(A - B).max(2)
+            m = box_mask(d.shape, ra_[v][1], G['zone_pad_px'])
+            worst[v] = [round(float(d[~m].max()), 1), int((d[~m] > G['spill']).sum()), round(float(d[m].max()), 1) if m.any() else 0.0]
+        ok = all(w[0] <= G['spill'] for w in worst.values())
+        gate_line('diff_zone', lab, f'per view [max outside, px > {G["spill"]} outside, max inside] {worst}', f'<= {G["spill"]} outside', ok)
+        return worst, ok
+    res['diff'] = diff(rb, rc, 'cand')
+    bpy.ops.wm.open_mainfile(filepath=str(out))
+    m = bpy.data.materials['Matte']; m.diffuse_color = tuple(min(1, c + C['matte_shift']) for c in m.diffuse_color[:3]) + (1,)
+    w, ok = diff(rb, fl_render(str(rd), 'ctrl_matte', G['diff_views']), 'ctrl_matte'); res['diff_ctrl'] = w
+    gate_line('CONTROL', 'ctrl_matte', 'bumper colour shift must fail diff_zone', 'fail', not ok); res['matte_valid'] = not ok
+    res['all_pass'] = bool(res['colour_only']['ok'] and res['luma']['cand']['ok'] and res['diff'][1] and res['smooth'][1]
+                           and all(res['alias'][v]['ok'] for v in G['alias_views'])
+                           and all(res[k] for k in ('depth_valid', 'flat_valid', 'stripe_raw_valid', 'matte_valid', 'v1_valid')))
+    print('ALL_PASS', res['all_pass'], flush=True)
+    out.with_suffix('.flutes2.json').write_text(json.dumps(res, indent=1, default=float))
+    print('DONE flutes2', flush=True)
+
+
 if __name__ == '__main__':
     a = sys.argv[sys.argv.index('--') + 1:]
     if a[0] == 'build':
@@ -1304,7 +1896,12 @@ if __name__ == '__main__':
         hl = {s: lens_outline(s) for s in SIDES}
         for s in SIDES:
             print('MEASURE', json.dumps(measure('file', s, hl[s]), default=str), flush=True)
+    elif a[0] == 'flutes':
+        cmd_flutes(a[1], a[2:])
+    elif a[0] == 'flutes2':
+        cmd_flutes2(a[1], a[2:])
     elif a[0] == 'render':
         cmd_render(a[1], a[2], alpha=len(a) > 3 and a[3] == 'alpha')
     else:
-        sys.exit('usage: build OUT.blend [present] [hole] [v1=V1.blend] [quick] | measure | render OUTDIR TAG [alpha]')
+        sys.exit('usage: build OUT.blend [present] [hole] [v1=V1.blend] [quick] | measure | render OUTDIR TAG [alpha] | '
+                 'flutes OUT.blend [quick] | flutes2 OUT.blend [quick]')

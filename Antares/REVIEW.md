@@ -6297,3 +6297,105 @@ The bonnet shut lines, the boot lid's side shut line, the front bumper
 ends, the windscreen pillar tops and the fog lens are in progress.
 
 **NOT JUDGED:** Printing; owner acceptance.
+
+## Step 138: fluted fog lenses, R48 study
+
+[Before and after: a 1:1 close-up of the near fog lens, and the front corner at 4× in view 2](views/r20/fog-lens-r48.jpg)
+
+Owner remark R48 "detail of the surfaces"; critic catalogue R52, item
+R52-04. Each fog lens was one flat pale grey, the brightest and
+plainest patch on the lower front. In the owner's front photograph,
+registered to within 1–2 px, the lens is darker and patterned. It has:
+- fine vertical flutes across its width;
+- a darker reflector field with a brighter hot spot;
+- two bright clips over its ends.
+On the registered lens box the photograph measures luma mean 91 and
+spread (standard deviation) 50, against 136 and 46 for the flat lens.
+
+**Fluted lens:** The lens colour now comes from one smooth image on
+the existing `Fog lens` material, through a new UV map `flutes`. The
+image holds:
+- sine flutes at 0.3 mm pitch;
+- a smooth, darker reflector field, with the hot spot about 45 % from
+  the outboard end, mirrored per side;
+- clean-edged bright clips, 0.2 mm wide, in `Wheel silver`, at both
+  ends.
+Nothing moves. The photograph's flutes are about 0.17 mm apart, under
+one pixel in the whole-car views, where they would alias. The image's
+mip levels fade the flutes with distance, so whole-car views see the
+averaged tone and close views see the flutes.
+
+To show the image, the render and the saved solid viewports now use
+Workbench's texture colour; every material without an image keeps its
+flat colour. Scripts that force material colour for their own gate
+renders (`handles.py`, `rearglass.py`, `pillars.py`) still see the old
+flat lens tone.
+
+Gates:
+- colour only: no vertex moves in any of the 77 meshes;
+- lens box at the registered front photograph: luma mean 90–115 and
+  spread at least 40 (now 108 and 44; inner field 120 and 28);
+- smoothness at two 1:1 close-ups: no adjacent-pixel step above
+  8 levels inside the field (0.00 %), and no block edges;
+- no aliasing: low-band residual against a 4× supersampled render at
+  most 1.6 in seven whole-car and owner views (0.49–1.20);
+- nothing changes outside the two lens boxes in 15 views.
+
+Script: `scripts/foglamps.py -- flutes2 OUT.blend`, run on the built
+file (here last, after `rearglass.py flush`). Numbers are in the
+`flutes2` block of `agents/ref/foglamps.json`; the earlier `flutes`
+mode (per-face greys) is kept for comparison only. Controls, each
+failing its gate:
+- the flat lens fails the lens box (136 and 46);
+- the same flutes as 0.02 mm depth fail colour only (857 vertices);
+- the per-face-grey `flutes` fail smoothness: hard bars and a stepped
+  hot spot, with 1.6–2.2 % large steps and block edges of 17–25 px;
+- an unfiltered fine stripe fails aliasing (2.4–4.0 at five views);
+- a bumper colour shift fails the outside check.
+
+**Blind review:** Three photograph triplets, whole-car pairs in views
+10 and 11, two 1:1 close-ups, a null and a must-lose control (the lens
+painted dark). Two fresh reviewers both called the null identical and
+rejected the dark lens. Both preferred the fluted lens in all 7
+comparisons (14 of 14), including all 3 photograph triplets each.
+
+**Source:** `Exterior-study.blend`, with Step 138, 77 meshes and 11
+cameras. It was repacked losslessly to 78.2 MB. SHA-256: `59d14f658aa5d0ca8db0fcae2adc65a6a1d0d338f5b29a4566fd851184c97b60`.
+
+**STILL-WRONG:**
+- In 1:1 close-ups the flutes are broader and more regular than the
+  photograph's, the bright end clips look oversized, and the lens has
+  no sharp glint like the photograph's.
+- Each rear-window deck corner still looks thickened: a 0.20 mm lip,
+  a small shading dent and a short slit beside it. Reviewers also saw
+  a small kink in the lower seam near one corner. The builder's own
+  reading of the photograph puts the seam at 0.20–0.25 mm, a little
+  thinner than the new 0.27–0.30 mm.
+- The top edge of the rear glass is slightly wavy.
+- Seen alone under studio light the new green reads slightly cyan;
+  under daylight the owner's photographs measure cooler still.
+- The door-handle lever's top highlight is dimmer than the
+  photograph's, and at whole-car size one reviewer saw squarish
+  corners on the plate below the lever.
+- At 1:1 the top corner of each windscreen pillar is untidy: small
+  jagged glass fragments and a bright slit beside the dark seal. Small
+  glass slits remain at the rear pillar tops: 1 px in view 11 and 4 px
+  in a front three-quarter camera.
+- A kink in the lower seal boundary at the roof edge seen from the
+  near side, and a faint ripple along the roof rail.
+- In 1:1 three-quarter close-ups, the grille's cavity walls beside each
+  upright show as black bands, and straight ahead the opening's outer
+  walls show as a doubled dark line at each end.
+- In close-ups, a small notch beside the pointed body corner behind
+  the rear wheel opening.
+- The headlamp wiper arms are blockier than the real ones.
+- A faint shading change on the wing behind each indicator.
+- The far seal beside the mirror is 1.2 mm.
+- A shallow groove at the outer bonnet shut.
+- The boot lid's side shut line is a pale hairline where the
+  photographs show a dark line.
+
+The bonnet shut lines, the boot lid's side shut line, the front bumper
+ends and the windscreen pillar tops are in progress.
+
+**NOT JUDGED:** Printing; owner acceptance.

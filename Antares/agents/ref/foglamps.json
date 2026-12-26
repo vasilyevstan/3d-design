@@ -1,0 +1,167 @@
+{
+ "flutes": {
+  "_note": "R52-04 / P27: colour-only flutes, darker reflector field with a hot spot, and bright end clips on the fog lens (foglamps.py flutes). Field faces of fog_lens keep their geometry; each gets one of a few greys (copies of `Fog lens`, diffuse scaled by a factor). Photo-front lens (registered camera, 1440 px wide): flute period 2.4 px = 0.17 mm at 13.8 px/mm, too fine for whole-car views (0.9 px at c10), so the flutes are drawn at pitch_cells x 0.2 mm on the lens's own 0.2 mm face grid.",
+  "grid": {
+   "u0": 13.6,
+   "cell": 0.2,
+   "z0": 7.9
+  },
+  "pitch_cells": 3,
+  "dark_cells": 1,
+  "field": {
+   "dark": 0.35,
+   "hot": 1.0,
+   "uc": 0.5,
+   "zc": 0.65,
+   "su": 0.22,
+   "sz": 1.0
+  },
+  "flute_drop": 0.25,
+  "quant": 0.05,
+  "clip_mm": 0.2,
+  "photo": {
+   "lens_box": {
+    "mean": 91.2,
+    "std": 49.8
+   },
+   "inner": {
+    "mean": 117.7,
+    "std": 40.8
+   },
+   "flute_period_px": 2.4,
+   "note": "luma (ITU-R 601) of the owner photo resized to 1440 x 960, boxes below; numbers only, no pixels"
+  },
+  "gate": {
+   "pf_size": [
+    1440,
+    960
+   ],
+   "lens_box": [
+    793,
+    726,
+    884,
+    761
+   ],
+   "mean": [
+    90,
+    115
+   ],
+   "std": 40,
+   "inner_box": [
+    805,
+    731,
+    870,
+    756
+   ],
+   "inner_std": 25,
+   "alias_views": [
+    "c10",
+    "c11",
+    "c02",
+    "c03",
+    "owner-front",
+    "owner-high-front",
+    "owner-front34-high"
+   ],
+   "alias_pad_px": 2,
+   "diff_views": [
+    "c01",
+    "c02",
+    "c03",
+    "c04",
+    "c05",
+    "c06",
+    "c07",
+    "c08",
+    "c09",
+    "c10",
+    "c11",
+    "photo-front",
+    "owner-front",
+    "owner-high-front",
+    "owner-front34-high"
+   ],
+   "zone_pad_px": 6,
+   "spill": 15,
+   "alias_rms": 1.6,
+   "alias_sigma_px": 1.5
+  },
+  "control": {
+   "stripe_cells": 1,
+   "stripe_factors": [
+    1.25,
+    0.35
+   ],
+   "depth_mm": 0.02,
+   "matte_shift": 0.02
+  },
+  "clip_material": "Wheel silver"
+ },
+ "flutes2": {
+  "_note": "R52-04 v2 / P27: one smooth image on `Fog lens` (UV map `flutes`, Workbench TEXTURE colour type): sine flutes along the lens width, a smooth reflector field with the hot spot ~45 % from the outboard end (mirrored per side, upper rows brighter), clean-edged `Wheel silver` end clips; the mip pyramid fades the flutes with distance.",
+  "texel_mm": 0.005,
+  "pad_mm": 0.6,
+  "pitch_mm": 0.3,
+  "amp": 0.28,
+  "field": {
+   "dark": 0.27,
+   "hot": 1.0,
+   "uc": 0.55,
+   "zc": 0.65,
+   "su": 0.22,
+   "sz": 0.9
+  },
+  "clip": {
+   "material": "Wheel silver",
+   "width_mm": 0.2,
+   "edge_mm": 0.03
+  },
+  "stripe_factors": [
+   1.25,
+   0.35
+  ],
+  "smooth": {
+   "step": 8,
+   "frac": 0.002,
+   "run_step": 4,
+   "run_px": 8,
+   "erode": 3
+  },
+  "closeups": {
+   "fogq": {
+    "loc": [
+     -211.7,
+     108.0,
+     47.9
+    ],
+    "target": [
+     -72.0,
+     18.9,
+     9.9
+    ],
+    "lens": 900,
+    "size": [
+     1200,
+     700
+    ]
+   },
+   "fogf": {
+    "loc": [
+     -260.0,
+     18.9,
+     9.9
+    ],
+    "target": [
+     -72.0,
+     18.9,
+     9.9
+    ],
+    "lens": 700,
+    "size": [
+     1200,
+     700
+    ]
+   }
+  }
+ }
+}
