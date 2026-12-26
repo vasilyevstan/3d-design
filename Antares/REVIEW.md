@@ -6680,3 +6680,115 @@ quarter at the rear pillar foot, the tyres and wheel windows, and the
 front bumper-end joins are in progress.
 
 **NOT JUDGED:** Printing; owner acceptance.
+
+## Step 142: windscreen pillar turns into the roof on an arc, R48 study
+
+[Before and after: the windscreen pillar's turn into the roof in view 7 and its top corner in view 6](views/r20/a-pillar-turn-r48.jpg)
+
+Owner remark R48 "smoothness"; critic catalogue R52, item R52-05. Where
+each windscreen pillar meets the roof, the glass, the seal tube, the
+body's seal flank and the crest above them all turned on a mitred
+corner about 0.5 mm long. In view 7 the far pillar's outline showed a
+17.8° kink there and a second 13.8° facet lower down. Flat, unlit
+renders show the same steps, so they are geometry, not shading.
+
+**Arc:** Two changes, each in its own flag:
+- `sil` re-fits the run of the pillar crest along the windscreen normal
+  with a smooth cubic that keeps both ends, and the body near the crest
+  follows. This removes the lower facet.
+- `arc` turns the glass edge, seal tube, seal flank and crest together
+  on a 2.7 mm arc (was 0.35 mm). Every part keeps its distance along
+  the windscreen normal, so no slit opens; the glass is snapped back
+  onto its own sheet.
+10,262 vertices move, all inside the turn zone. Nothing else changes.
+
+Gates:
+- outline step at view 7 under 6° per 10 px over the turn (5.56°, was
+  17.84°), and the rest of the pillar not worse than before (6.32°,
+  was 7.21°);
+- glass-edge arc radius at least 1.5 mm (2.71 mm);
+- no vertex moves outside the turn zone;
+- no new open or non-manifold edges; crossings near the corner drop
+  from 4 to 0;
+- no see-through pixels at any registered camera, and no new glass
+  islands at the roof edge.
+
+The seal-facet gate fails: the step in the glass-to-seal boundary at
+view 7 is 8.05° against a target under 3° (6.84° before). From that
+camera the boundary is the seal flank's own outline seen edge-on,
+which this in-plane arc cannot move; smoothing the flank along the
+windscreen normal is a separate task. The gate still prints FAIL and
+is listed as a known fail in `agents/ref/apillar.json`, so the build
+does not stop on it.
+
+Script: `scripts/apillar.py -- build OUT.blend cand` (`cand` = `sil` +
+`arc`). Data and limits are in `agents/ref/apillar.json`. Controls,
+each failing its gate:
+- the present file fails the outline (17.84°) and radius gates;
+- one far body vertex nudged 0.01 mm fails the zone gate;
+- a deleted corner face fails the topology gate;
+- a corner vertex pushed 2 mm in fails the crossing gate (20);
+- the glass hidden fails the see-through gate;
+- Step 134's roof-edge glass faces restored fail the glass-island gate.
+
+**Blind review:** Three photograph triplets, whole-car pairs in views 7
+and 11, two 1:1 close-ups of the turn, a null and a must-lose control.
+Both reviewers called the null identical and preferred the arc in all
+7 comparisons (14 of 14), including all 6 photograph-triplet calls.
+The must-lose control (the corner vertex pushed in) was defective: its
+render differed from the candidate by one grey level in 28 pixels, so
+both reviewers rightly called it a tie. It is not counted, and the
+review's validity rests on the null.
+
+**Source:** `Exterior-study.blend`, with Step 142, 76 meshes and 11
+cameras. It was repacked losslessly to 79.8 MB. SHA-256: `1621bc0fbbfbb40e949e735a7e422514d695ceeaac8bfc88f92d54eece377d0e`.
+
+**STILL-WRONG:**
+- At each front bumper end the top of the new edge comes to a small
+  pointed kink where it meets the arch lip, and lower down the dark
+  arch paint shows a step and a conspicuous dark wedge in close-ups.
+- In 1:1 close-ups the fog-lens flutes are broader and more regular
+  than the photograph's, the bright end clips look oversized, and the
+  lens has no sharp glint like the photograph's.
+- Each rear-window deck corner still looks thickened: a 0.20 mm lip,
+  a small shading dent and a short slit beside it. Reviewers also saw
+  a small kink in the lower seam near one corner. The builder's own
+  reading of the photograph puts the seam at 0.20–0.25 mm, a little
+  thinner than the new 0.27–0.30 mm.
+- The top edge of the rear glass is slightly wavy.
+- Seen alone under studio light the new green reads slightly cyan;
+  under daylight the owner's photographs measure cooler still.
+- The door-handle lever's top highlight is dimmer than the
+  photograph's, and at whole-car size one reviewer saw squarish
+  corners on the plate below the lever.
+- At 1:1 the top corner of each windscreen pillar is untidy: small
+  jagged glass fragments and a bright slit beside the dark seal. Small
+  glass slits remain at the rear pillar tops: 1 px in view 11 and 4 px
+  in a front three-quarter camera.
+- A kink in the lower seal boundary at the roof edge seen from the
+  near side, and a faint ripple along the roof rail.
+- Where each windscreen pillar turns into the roof, the boundary
+  between glass and seal still steps by 8° in view 7 (target under
+  3°); the outline above it is now a smooth arc.
+- In 1:1 three-quarter close-ups, the grille's cavity walls beside each
+  upright show as black bands, and straight ahead the opening's outer
+  walls show as a doubled dark line at each end.
+- In close-ups, a small notch beside the pointed body corner behind
+  the rear wheel opening.
+- A faint shading change on the wing behind each indicator.
+- The far seal beside the mirror is 1.2 mm.
+- A shallow groove at the outer bonnet shut. A cleaner single shut
+  line was tried three times; its tapered ends kept showing a double
+  line at 1:1, so it was not shipped.
+- The boot lid's side shut line is faint at whole-car size; in 1:1
+  close-ups a faint second highlight edge shows at the bend; and in
+  the right rear photograph its middle run sits slightly off the
+  photograph's line.
+
+The owner's R55 remark is in progress: the rear pillar panel between
+the rear window and the rear door glass is not smooth, the boot spoiler
+is off against the photographs, and every painted surface is being
+audited for smoothness. The tail-lamp middle tier, the tyres and wheel
+windows and the front bumper-end joins are also in progress.
+
+**NOT JUDGED:** Printing; owner acceptance.
