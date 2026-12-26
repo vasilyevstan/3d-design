@@ -4863,3 +4863,73 @@ not make a visible whole-car difference. Neither change was installed.
 
 **NOT JUDGED:** Factory seam depth, exact spoiler end radius,
 printing, opening motion or owner acceptance.
+
+## Step 116: small details, R47 study
+
+[RQ133 and the R47 details](views/r20/details-r47.jpg)
+
+Owner remark R47 asked for more detail, smoother surfaces, and work on
+the rear spoiler and the windscreen. The shape critic compared RQ133
+with the owner's photographs and listed the parts that were missing or
+crude. This step adds five of them with one script,
+`scripts/details.py`, one flag per item.
+
+**Details:**
+- **Tail lamps (b7):** the lenses were about twice as bright as in the
+  owner's rear photographs and had pale strips the real lamp does not
+  have. They are now smoked with dim red bands, and the strips take
+  the smoke colour. On the face-on rear camera, lamp luminance fell
+  from 44.5 to 23.1 (photograph 18.6) and the centre panel from 39.5
+  to 19.1 (photograph 17.0). Only colours changed.
+- **Plates (c6):** white at the front and yellow at the rear, as on the
+  owner's car. Each has a 0.4 mm dark frame and a plain field.
+- **Fog lamps (c8):** a framed pale lens replaces the slotted grille.
+  The owner's front photograph shows a clear lens.
+- **Sunroof (c1):** the owner's front photograph shows the outline of a
+  sliding roof panel. A groove 0.4 mm wide and 0.2 mm deep now outlines
+  it at x −6.3 to +7.2, y ±12.1, corner radius 3 mm. No photograph
+  shows the rear edge, so its position is inferred.
+- **Door lock (c4):** a 1.4 mm round lock beside each front door
+  handle.
+
+**Built but dropped:**
+- **Headlamp bowls (c2):** two reflector bowls with bulbs read as
+  cartoon eyes. They were further from the photograph, which shows a
+  clear fluted lens.
+- **Exhaust (c5):** a flared oval tip lost in the pair views.
+
+**Comparison:** Two blind reviewers with valid controls preferred the
+details in every item comparison but one. One reviewer preferred the
+slotted fog lamp in the model-only pair, but the lens in the photo
+comparison. A third reviewer was void because it saw a difference in
+a pixel-identical pair. Both nulls tied, and both deliberately worse
+controls lost.
+
+The same review held a rounded boot-lid edge (R1). It removed the
+crease along the lid but faded back into it near the lid ends, which
+left a pinch. Both reviewers preferred RQ133's crisp, continuous lip,
+so R1 is not installed.
+
+**Source:** `Exterior-study.blend`, 73 meshes and 11 cameras; the fog
+lenses are the new mesh. The body gained 6,100 vertices at the
+sunroof, the lock dots and the rear plate recess. The headlamps and
+exhaust are unchanged. There are no new open edges, crossings or
+self-overlaps, and the same 156 four-face edges remain. The file's
+zstd frames were recompressed at level 19 with the same boundaries.
+The decompressed bytes are identical, and the file shrank from 108.1
+to 72.5 MB, under GitHub's 100 MB limit. SHA-256:
+`4e3ce33e1295377075fb601f62b0cd89c035a3504566976a09c4a40cb7878699`.
+
+**STILL-WRONG:**
+- The boot-lid edge still has its crease and shelf.
+- The windscreen seal band widens towards the base, and its upper
+  corners are round.
+- The mirrors have no sail.
+- The rear quarter above the lamps reads as a cushion.
+- There is a pale patch on the front wing and a wobble on the rear
+  bumper top.
+- At 1:1, a faint shading streak crosses the lock, and a sliver of the
+  old fog slots shows at the outer end of each lens.
+
+**NOT JUDGED:** Printing, the sunroof's rear edge, plate characters
+(never modelled) and owner acceptance.
