@@ -77,12 +77,15 @@ Round 20 separates the two jobs:
 | `scripts/roofslot_fuel.py` | R48 roof header and fuel flap: a body-colour strip closes the see-through slot above the side window trim (`s06`), and a flush 5.3 mm round fuel-flap shut on the right rear wing (`s09`). `Blender -b BASE.blend --python-exit-code 1 -P scripts/roofslot_fuel.py -- build OUT.blend s06 s09`; writes OUT.json with gates and controls (REVIEW.md Step 121). |
 | `scripts/bonnet.py` | R48 bonnet fairing: the swage dent above each inner headlamp blended out, and the doubled outer bonnet shut above each lamp divider eased; body top skin only, in z, symmetric (≤ 0.30 mm). `Blender -b BASE.blend --python-exit-code 1 -P scripts/bonnet.py -- build OUT.blend [dent|step|erase|leak]`; `gates BASE.blend OUT.json` (REVIEW.md Step 122). |
 | `scripts/tail.py` | R48 tail: the exposed bright shelf behind the tail lamps takes the dark seat finish (`s05`, published). `s03` (boot-lip shelf fairing) and `s04` (shoulder roll) are kept but not shipped. `Blender -b BASE.blend --python-exit-code 1 -P scripts/tail.py -- build OUT.blend s05`; writes OUT.json with gates and controls (REVIEW.md Step 123). |
+| `scripts/apron.py` | R48 rear lower edge: the rear bumper skin's bottom 2 mm refaired into one smooth, symmetric curve, and the body apron tucked 0.1 mm above it (moves ≤ 1.75 mm, in z). `Blender -b BASE.blend --python-exit-code 1 -P scripts/apron.py -- build OUT.blend [wavy|skinwavy|v1|sil]` (controls; REVIEW.md Step 124). |
 | `Exterior-study.blend` | RQ133 with the R47 details and the R48 paint: self-contained, editable closed exterior study. The timeline switches between 11 cameras. Not a print file. |
 | `views/` | Renders of the earlier rounds, which the REVIEW.md history refers to (`views/r19/`); round 20 goes in `views/r20/`. |
 
 ## Status
 
-**Round 20, R48 tail-lamp seats:** [before and after](views/r20/lamp-seat-r48.jpg). The pale strip that read as a loose silver rail above each tail lamp is now the dark lamp seat, as in the owner's rear photographs.
+**Round 20, R48 rear lower edge:** [before and after](views/r20/rear-edge-r48.jpg). The rear bumper now ends in one deep, smooth lower curve from each wheel arch to the centre, as in the owner's photographs. The body apron that hung below the bumper, and the knee by each wheel, are gone.
+
+The [R48 tail-lamp seats](views/r20/lamp-seat-r48.jpg) are unchanged: the pale strip that read as a loose silver rail above each tail lamp is now the dark lamp seat, as in the owner's rear photographs.
 
 The [R48 bonnet fairing](views/r20/bonnet-r48.jpg) is unchanged: the dent where the bonnet swage dived above each inner headlamp is smoothed out, and the doubled, pinched bonnet shut above each lamp divider is eased, so the bonnet reads as one smooth panel.
 
@@ -103,9 +106,9 @@ The [R47 details](views/r20/details-r47.jpg) are unchanged:
 - the sunroof outline in the roof;
 - the lock beside each front door handle.
 
-Apart from the bumper and bonnet fairing, the body shape is unchanged. The [lower door joints](views/r20/lower-door-joints.jpg) and boot spoiler are as in RQ133.
+Apart from the bumper, bonnet and rear-edge fairing, the body shape is unchanged. The [lower door joints](views/r20/lower-door-joints.jpg) and boot spoiler are as in RQ133.
 
-The file opens at the owner's angle (frame 11). Compare the rear three-quarter at 1, front at 2, side at 3, boot lip at 4, rear shoulder and lamps at 5, mouldings and mirrors at 6, windscreen at 7, rear opening at 8, whole rear at 9 and whole front at 10. The Blender file is the source for this study. Only the details, paint, windscreen seal, lamp optics, bumper fairing, roof header, fuel flap, bonnet fairing and lamp seats are rebuilt from RQ133, by `scripts/details.py`, `scripts/paint.py`, `scripts/windscreen2.py`, `scripts/optics.py`, `scripts/bumpers.py`, `scripts/roofslot_fuel.py`, `scripts/bonnet.py` and then `scripts/tail.py s05`. See REVIEW.md Steps 116–123 and the [earlier door hems and sill](views/r20/door-hems.jpg).
+The file opens at the owner's angle (frame 11). Compare the rear three-quarter at 1, front at 2, side at 3, boot lip at 4, rear shoulder and lamps at 5, mouldings and mirrors at 6, windscreen at 7, rear opening at 8, whole rear at 9 and whole front at 10. The Blender file is the source for this study. Only the details, paint, windscreen seal, lamp optics, bumper fairing, roof header, fuel flap, bonnet fairing, lamp seats and rear lower edge are rebuilt from RQ133, by `scripts/details.py`, `scripts/paint.py`, `scripts/windscreen2.py`, `scripts/optics.py`, `scripts/bumpers.py`, `scripts/roofslot_fuel.py`, `scripts/bonnet.py`, `scripts/tail.py s05` and then `scripts/apron.py`. See REVIEW.md Steps 116–124 and the [earlier door hems and sill](views/r20/door-hems.jpg).
 
 Previous studies: [R48 paint](views/r20/paint-r48.jpg), [RQ133 lower door joints](views/r20/lower-door-joints.jpg), [RQ91 silver window and body trim](views/r20/bright-trim.jpg), [RQ89 silver wheels](views/r20/wheel-silver.jpg), [RQ81 boot face and plate recess](views/r20/boot-face.jpg), [RQ77 clear corners and amber side repeaters](views/r20/front-signals.jpg), [RQ58 windscreen header](views/r20/header-study.jpg), [RQ49 wheel arches](views/r20/wing-edges.jpg), [RQ48 wheel-well lining](views/r20/wheel-wells.jpg), [RQ47 alloy wheels](views/r20/wheel-faces.jpg), [RQ43 upper door seams](views/r20/roof-joint.jpg), [RQ42 mirrors](views/r20/mirror-shells.jpg), [RQ40 two-bar grille](views/r20/front-opening.jpg) and [RQ37 rear window and boot lid](views/r20/rear-sill.jpg).
 

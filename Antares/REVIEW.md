@@ -5308,3 +5308,65 @@ repacked losslessly to 72.8 MB. SHA-256:
 - A shallow groove at the outer bonnet shut.
 
 **NOT JUDGED:** Printing; owner acceptance.
+
+## Step 124: one smooth rear lower edge, R48 study
+
+[Before and after: views 1, 9 and 3, and 1:1 crops of the rear lower edge](views/r20/rear-edge-r48.jpg)
+
+Owner remark R48: "bumpers should be also the color of the body, work
+on smoothness". Once the bumpers were painted, the rear lower outline
+read wavy in views 1 and 9. Step 120 faired it by under 0.3 mm, which
+was not enough.
+
+**Cause:** Two parts formed the rear lower outline:
+- the body's underside behind the rear bumper hung 0.8–1.8 mm below
+  the bumper skin, so the outline stepped from skin to apron;
+- the skin's own lower edge dropped steeply towards the sides, from
+  z 12.8 at the centre to 9.8, with a knee by each wheel.
+
+The owner's photographs show one deep, smooth, continuous lower curve
+from each wheel arch round to the centre.
+
+**Change:**
+- **Skin edge:** only the bottom 2 mm of the bumper skin moves, in z.
+  It is refaired into one smooth, mirror-symmetric curve rising from
+  z 10.05 at each end to 11.55 at the centre. The steepest slope fell
+  from 0.29 to 0.06, and the largest move is 1.50 mm. Nothing at or
+  above z 14.67 moves, so the visible face, the rubbing strip, the
+  exhaust and the plate are unchanged.
+- **Apron:** the body underside is raised to 0.1 mm above that edge,
+  at most 1.75 mm. It now hangs at most 0.10 mm below, where it hung
+  1.85 mm.
+
+Open and non-manifold counts are unchanged, and there are no new
+self-intersections. The side silhouette is unchanged above z 15; the
+deeper centre edge shows below that. Controls that fail as they
+should:
+- a wavy apron;
+- a wavy skin edge;
+- the apron tuck alone, which was the first version;
+- a deck change above the edge.
+
+Script: `scripts/apron.py -- build OUT.blend`.
+
+**Blind review:** The first version only tucked the apron. Both
+reviewers preferred it in every model-only view, but the base in the
+photograph comparisons: the corner by the wheel ran flat and then
+stepped down. The published version was judged on seven comparisons,
+including three triplets with the owner's rear photographs, plus a
+null and two must-lose controls. Both fresh reviewers called the null
+identical, rejected both controls, and preferred the candidate in all
+seven, including every photograph triplet.
+
+**Source:** `Exterior-study.blend`, 76 meshes and 11 cameras. It was
+repacked losslessly to 72.8 MB. SHA-256:
+`179c6d31ad2d602a079cc0f4fbabeed5ca9b481566e87901ac7b8f1812165e00`.
+
+**STILL-WRONG:**
+- The far windscreen pillar seal is being published next.
+- The door shut junctions (S08).
+- A shallow groove at the outer bonnet shut.
+- The boot-lip second shelf: fairing it reads as a softer lip.
+
+**NOT JUDGED:** Ground clearance under the deeper rear edge for
+printing (Phase B); owner acceptance.
