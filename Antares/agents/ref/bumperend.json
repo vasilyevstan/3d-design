@@ -1,0 +1,228 @@
+{
+ "about": "P25 front bumper end wrap (owner remark R48, critic item R52-02). Hand picks of the bumper end edge in the owner photos (native pixels), and their ray-casts into the base model (x, z on the side surface, mm). The end edge curve O(z) is a cubic fitted to the cast points; it meets the arch lip front at z_m with the lip's value and slope (no corner), and runs into the chin end below. Read by scripts/bumperend.py.",
+ "picks_px": {
+  "photo-front": [
+   [
+    1497.5,
+    1573.75
+   ],
+   [
+    1510,
+    1610
+   ],
+   [
+    1521,
+    1645
+   ],
+   [
+    1528.75,
+    1675
+   ],
+   [
+    1537.5,
+    1700
+   ],
+   [
+    1545,
+    1725
+   ],
+   [
+    1560,
+    1760
+   ],
+   [
+    1580,
+    1790
+   ],
+   [
+    1600,
+    1810
+   ]
+  ],
+  "green-side": [
+   [
+    1490,
+    1962.5
+   ],
+   [
+    1477.5,
+    2000
+   ],
+   [
+    1465,
+    2050
+   ],
+   [
+    1452.5,
+    2100
+   ],
+   [
+    1440,
+    2150
+   ],
+   [
+    1427.5,
+    2200
+   ],
+   [
+    1415,
+    2250
+   ],
+   [
+    1402.5,
+    2285
+   ]
+  ],
+  "photo-side": [
+   [
+    617.3,
+    1217.3
+   ],
+   [
+    600.7,
+    1237.3
+   ],
+   [
+    584,
+    1257.3
+   ],
+   [
+    574,
+    1280.7
+   ],
+   [
+    567.3,
+    1300.7
+   ],
+   [
+    562.3,
+    1327.3
+   ],
+   [
+    559,
+    1350.7
+   ]
+  ]
+ },
+ "edge_xz": {
+  "photo-side": [
+   [
+    -57.39,
+    16.21
+   ],
+   [
+    -58.17,
+    15.22
+   ],
+   [
+    -58.96,
+    14.22
+   ],
+   [
+    -59.36,
+    13.11
+   ],
+   [
+    -59.65,
+    12.14
+   ],
+   [
+    -59.98,
+    10.77
+   ],
+   [
+    -60.13,
+    9.62
+   ]
+  ],
+  "green-side": [
+   [
+    -57.86,
+    15.7
+   ],
+   [
+    -58.42,
+    14.7
+   ],
+   [
+    -59.44,
+    13.48
+   ],
+   [
+    -60.0,
+    12.11
+   ],
+   [
+    -60.08,
+    10.55
+   ],
+   [
+    -60.61,
+    9.16
+   ]
+  ]
+ },
+ "photo_front_angle_picks": [
+  0,
+  5
+ ],
+ "photo_front_angle_note": "the model's end edge is projected into the registered photo-front camera and fitted over the same image rows as photo-front picks 0..5 (strip end to the lower bumper, 151 px tall at 26.5 px/mm); the photo line reads 17.4 deg from vertical, and about 23 deg if the lower corner picks 6..8 are included",
+ "angle_gate_deg": [
+  15.0,
+  22.0
+ ],
+ "z_m": 16.0,
+ "fit_z": [
+  9.4,
+  16.3
+ ],
+ "z_low": [
+  9.0,
+  12.0
+ ],
+ "chin_tuck": 0.4,
+ "window": 5.0,
+ "skin_over": 0.1,
+ "lip_tuck": 0.25,
+ "body_tuck": 0.3,
+ "cover_z": [
+  11.4,
+  12.0
+ ],
+ "fade_z": [
+  14.9,
+  15.9
+ ],
+ "lip_sink": [
+  0.45,
+  11.6,
+  12.1
+ ],
+ "gap_gate_mm": 0.1,
+ "tangent_gate_deg": 5.0,
+ "strip_gate_mm": 0.3,
+ "hard_control_deg": 18.0,
+ "window_skin": 3.5,
+ "tangent_below": [
+  15.4,
+  15.86
+ ],
+ "tangent_above": [
+  16.1,
+  16.56
+ ],
+ "body_low_fade": [
+  9.4,
+  10.4
+ ],
+ "body_zclamp": 9.0,
+ "body_flare_z": [
+  8.4,
+  9.4
+ ],
+ "body_mode": "recolor",
+ "cut_z": [
+  5.0
+ ],
+ "cut_step": 0.25
+}

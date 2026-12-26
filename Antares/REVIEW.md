@@ -6399,3 +6399,103 @@ The bonnet shut lines, the boot lid's side shut line, the front bumper
 ends and the windscreen pillar tops are in progress.
 
 **NOT JUDGED:** Printing; owner acceptance.
+
+## Step 139: front bumper ends wrap into the arches, R48 study
+
+[Before and after: the near front bumper end from the side and from the owner's front camera](views/r20/bumper-end-r48.jpg)
+
+Owner remark R48 "detail of the surfaces"; critic catalogue R52, item
+R52-02. Each front bumper ended in a cut 7.6° off vertical, 2.0 mm
+short of the wheel arch, with a band of body colour between. In the
+owner's front photograph the bumper's outer end runs diagonally down
+round the tyre at 17.3°, as a continuation of the arch lip, with the
+dark wheel arch right behind it and no band.
+
+**Wrap:** The end of each bumper skin is now a smooth cubic curve fitted
+to points picked on the photograph. It starts at the arch lip with the
+lip's own slope, so the lip runs on into the bumper end with no corner.
+It meets the chin spoiler at the bottom and leans 17.5° at the front
+camera.
+- The skin slides along the body surface over its last few millimetres;
+  the bumper face away from the end and the bright strip do not move.
+- The body behind the new end is split exactly along it and painted in
+  the arch liner's dark `Graphite`, so the arch opening reaches the
+  bumper end. The body surface itself stays put: every attempt to move
+  it folded the skin near the foot of the arch.
+- The lower front of the arch lip slides forward under the skin end.
+The paint stays `Matte`; the wheels, tyres and arch liner are
+untouched. The body gains 838 vertices and 720 faces from the split.
+
+Gates:
+- end angle at the front photograph camera 15–20° (17.54°);
+- no gap to the arch (0.00 mm);
+- tangent break across the join to the lip under 3° (0.65°);
+- the bumper face away from the end and the strip do not move;
+- no crossing triangles, and no new open or non-manifold edges;
+- no see-through holes at 48 camera views (the skin's lower end tucks
+  in by about 0.14 mm, a 54 px outline shift in the rear three-quarter
+  views).
+
+Script: `scripts/bumperend.py -- build OUT.blend wrap`, run last. The
+curve and the limits are in `agents/ref/bumperend.json`. Controls, each
+failing its gate:
+- the present file fails the angle (-7.6°) and the gap (2.03 mm);
+- a hard 18° cut with no blend fails the tangent gate (15.5°);
+- a 0.5 mm strip shift and a 0.05 mm face move fail the no-move gate;
+- the skin pushed 1.3 mm into the body fails the crossing gate;
+- the end opened right through fails the see-through gate.
+
+**Blind review:** Three photograph triplets, whole-car pairs in views 2
+and 11, two 1:1 close-ups, a null and a must-lose control (the hard
+cut). Of the first two reviewers, one picked the hard cut and was
+void; a replacement reviewer took its place. The two valid reviewers
+both called the null identical and rejected the hard cut. Both
+preferred the wrapped end in all 7 comparisons (14 of 14), including
+all 3 photograph triplets each. The void reviewer also preferred it in
+all 3 photograph triplets.
+
+**Source:** `Exterior-study.blend`, with Step 139, 77 meshes and 11
+cameras. It was repacked losslessly to 78.3 MB. SHA-256: `f66cb95c44df42c80b8abd1b3f172907fbfccbf3af38137f0572e1c65b2a67cc`.
+
+**STILL-WRONG:**
+- At each front bumper end the top of the new edge comes to a small
+  pointed kink where it meets the arch lip, and lower down the dark
+  arch paint shows a step and a conspicuous dark wedge in close-ups.
+- In 1:1 close-ups the fog-lens flutes are broader and more regular
+  than the photograph's, the bright end clips look oversized, and the
+  lens has no sharp glint like the photograph's.
+- Each rear-window deck corner still looks thickened: a 0.20 mm lip,
+  a small shading dent and a short slit beside it. Reviewers also saw
+  a small kink in the lower seam near one corner. The builder's own
+  reading of the photograph puts the seam at 0.20–0.25 mm, a little
+  thinner than the new 0.27–0.30 mm.
+- The top edge of the rear glass is slightly wavy.
+- Seen alone under studio light the new green reads slightly cyan;
+  under daylight the owner's photographs measure cooler still.
+- The door-handle lever's top highlight is dimmer than the
+  photograph's, and at whole-car size one reviewer saw squarish
+  corners on the plate below the lever.
+- At 1:1 the top corner of each windscreen pillar is untidy: small
+  jagged glass fragments and a bright slit beside the dark seal. Small
+  glass slits remain at the rear pillar tops: 1 px in view 11 and 4 px
+  in a front three-quarter camera.
+- A kink in the lower seal boundary at the roof edge seen from the
+  near side, and a faint ripple along the roof rail.
+- In 1:1 three-quarter close-ups, the grille's cavity walls beside each
+  upright show as black bands, and straight ahead the opening's outer
+  walls show as a doubled dark line at each end.
+- In close-ups, a small notch beside the pointed body corner behind
+  the rear wheel opening.
+- The headlamp wiper arms are blockier than the real ones.
+- A faint shading change on the wing behind each indicator.
+- The far seal beside the mirror is 1.2 mm.
+- A shallow groove at the outer bonnet shut. A cleaner single shut
+  line was tried three times; its tapered ends kept showing a double
+  line at 1:1, so it was not shipped.
+- The boot lid's side shut line is a pale hairline where the
+  photographs show a dark line.
+
+The boot lid's side shut line and the windscreen pillar tops are in
+progress.
+
+**NOT JUDGED:** Printing; owner acceptance.
