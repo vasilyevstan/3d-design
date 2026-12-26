@@ -4,6 +4,106 @@
 
 ## Candidate 31 — 1:160, Ø1.0 wire pins, gravity-set main trucks
 
+**C31c: main-deck windows and landing gear.**
+The owner spotted the missing window rows and the loss of mechanical detail in [C31b](https://github.com/vasilyevstan/3d-design/tree/903ad9c/Boeing747).
+This is a correction to that kit, not a new airframe. The fuselage still prints in two pieces; the two short pieces on
+PJ-S31 are joint samples, not part of the finished aircraft.
+
+- [Windows, before and after](views/c31c-windows.png). C29 followed a photo of the blank freighter band instead of the
+  passenger appearance selected by the owner. C31c restores 72 left and 81 right cabin panes plus five door panes per side:
+  163 main-deck windows, in addition to the six upper lights. The left cargo-door gap is intentional. Four slot-3 volumes
+  sit flush in the dark band. The last two low-rim sites on the rising aft band move up by 0.071 and 0.536 in the base
+  coordinate system. The cut and the insert move together. No extra colour, assembly joint or loose glazing.
+  The window check compares against the C28 stations and requires exposed alloy, surrounding dark material and inlay
+  depth. The old blank paths fail at all 163 sites. The stripe check keeps the four original boundaries and probe offsets;
+  only enclosed alloy runs at the two seam-adjacent windows qualify. A split pane, open rim, wrong colour and shifted half
+  fail the controls.
+- [Installed gear](views/c31c-gear.png) and [individual legs](views/c31c-gear-parts.png). The four main legs gain collars,
+  paired 0.92 mm scissor arms and a round knee. The wing legs have a diagonal stay and a tapered door. The fixed nose leg
+  has paired stays and flared collars. The tyres retain their contact flats; the hubs now have recessed faces and raised
+  centres. All of this prints as part of the original nine pieces. Four rigid main trucks still pivot; the tyres do not spin.
+- The first rounded main wheels gave only 1.2944 mm at 70.27° with the optional 9.52 mm wire, below 1.30. The selected main
+  shoulder rolls 0.28 mm over 0.45 mm with a Ø1.28 × 0.46 boss. The fixed nose keeps a 0.42 × 0.58 roll and Ø1.60 × 0.53 boss.
+  At 15° elevation one ray on each side passed through the fork at the rear body tyre. Above 80% of the radius, the roll
+  now tapers to half at the crown of those tyres only. This adds 0.1744 mm³ per truck. Over 576 views the maximum rear
+  see-through count is now 0 on the table and 22 on the stand (limits 0 / 32); a through-cheek opening gives 27 on the table.
+  Nominal minimum wing lever: 1.4246 CAD / 1.4318 PJ-T31 / 1.4251 P5, against 1.41 mm.
+  Z6: PJ-T31 wing 1.4318 / body 1.8321; kit P5 wing 1.4251 / body 1.8149. For the default 4.24 mm pin, T3:
+  wing 7.62 / 7.41 / 7.30° at θ_end 68 / 69.5 / 70.27° (L 1.4251 / 1.3886 / 1.3694, R 1.9968);
+  body 10.05° (L 1.8149; sealed R 1.9618). The full-span fallback gives P5 L 1.3562 / 1.3214 / 1.3032 at θ_end
+  68 / 69.5 / 70.27° (δ ≤ 7.22 / 7.02 / 6.92°, ρ_U ≤ 0.2712 / 0.2642 / 0.2606). These are calculated limits, not
+  measurements of physical friction.
+- P1, P2, P5, PJ-T31 and PJ-S31 were re-sliced for C31c; the changed or added meshes are
+  `Fuselage_Fore_21_Blue black.stl`, `Fuselage_Fore_23_Alloy.stl`, `Fuselage_Fore_24_Alloy.stl`,
+  `Fuselage_Aft_8_Blue black.stl`, `Fuselage_Aft_10_Alloy.stl`, `Fuselage_Aft_11_Alloy.stl`,
+  `Gear_Nose_1_Porcelain.stl`, `Gear_Nose_2_Blue black.stl`,
+  `Gear_L_Body_1_Porcelain.stl`, `Gear_L_Body_2_Porcelain.stl`, `Gear_L_Body_3_Blue black.stl`,
+  `Gear_R_Body_1_Porcelain.stl`, `Gear_R_Body_2_Porcelain.stl`, `Gear_R_Body_3_Blue black.stl`,
+  `Gear_L_Wing_1_Porcelain.stl`, `Gear_L_Wing_2_Porcelain.stl`, `Gear_L_Wing_3_Blue black.stl`,
+  `Gear_R_Wing_1_Porcelain.stl`, `Gear_R_Wing_2_Porcelain.stl`, `Gear_R_Wing_3_Blue black.stl`,
+  plus regenerated `stl/mod/male_mod.stl` and `stl/mod/sleeve_mod.stl`; 64 of 84 printable STLs and the P3 and P4
+  G-codes are byte-identical to C31b (`903ad9c`).
+- P5 source archive SHA-256 `f01afc84aeaf6941cf573b30f5bfa1dac0092ee13878c64cc27902481521a875`;
+  PJ-T31 source `cc158b3560c7ab014565b97ec28925f6f0d030c6400cde42477f17258799be26`.
+
+  | Plate | Source (scratch) | Time | Grams | J-7 / seeded | Cap | Plate G-code SHA-256 |
+  | --- | --- | ---: | ---: | ---: | --- | --- |
+  | P1 `Fuselage_Fore` | sliceW/p1 | 9:27:39 | 251.27 | 180 / 181 | 9:50 / 270 / 185 | `7410bb89…5fd2` |
+  | P2 `Fuselage_Aft` | sliceW/p2 | 20:02:45 | 368.91 | 601 / 602 | 23:00 / 420 / 700 | `93d91c7e…3930` |
+  | P3 wings + engines | C31b plate 3 | 5:25:50 | 114.09 | 114 / 115 | 6:15 / 128 / 125 | `0ba9eb54…8131` |
+  | P4 stand31 | C31b plate 4 | 1:40:59 | 69.78 | 0 / 0 | 2:00 / 85 / 0 | `3a3e9b37…aa46` |
+  | P5 gear | run4/design | 2:01:52 | 28.90 | 44 / 45 | 2:10 / 33 / 50 | `1ce0186c…8879` |
+  | PJ-T31 | run4/pjt | 0:55:13 | 8.42 | 0 / 0 | 1:15 / 15 / 0 | `78d9d641…db55` |
+  | PJ-S31 | sliceW/p7 | 0:51:05 | 25.62 | 0 / 0 | 1:15 / 30 / 0 | `fa3da13b…944c` |
+  | **Kit P1–P5** | | **38:39:05** | **832.95** | **939 / 943** | 43:30 / 930 / 1050 | |
+
+- Seven-plate archive SHA-256 `4803e11e9e485475ce7f1b78526d041c352a20a63073a0ea134f5b7ac66a2145`;
+  display blend SHA-256 `50830ebe52c731ebb9589be9ef8a4629fcd7796e766bacf0f0b8e65ebcaecfbe`.
+  All seven plates together: 40:25:23 / 866.99 g. This correction rechecks affected parts and carries P3/P4 by identity,
+  not by assuming a previous pass. Reimporting the C31b CAD dropped ten triangles on the left inboard engine. Repeating the
+  original import from `8caf095` restored triangle equality, settings and placement against both previous releases.
+- Both saved scenes and the packed CAD show the 163 alloy faces and their dark borders. Depth 1.7479–1.7691 mm.
+  The packed paths include all 163 plus the six upper lights, with at least nine courses each. The independent challenge
+  caught two false positives: adding disconnected samples overstated exposed width, and a median hid a shallow course.
+  At 0.005 mm spacing the minimum continuous main-deck width across the middle courses is 1.635 mm; their minimum
+  depth is 1.735 mm. The rounded ends can be narrower but must remain continuous. A 0.24 mm dark bead splitting
+  only the top or bottom course, a full-height split and a 0.12 mm deep middle course fail both at and away from the seam.
+  Maximum stripe mismatch 0.0009 mm. The saved camera is refitted to the cover after the
+  other renders; the last orthographic camera clipped the stand view. In the reopened file the aircraft pitches 15°;
+  wing trucks sit at 67.57° to the ground, body trucks at 25.008°. Table has no stand and the trucks are level.
+- The two halves and PJ-S31 both give 18.695 mm engagement and 1.007 mm end spare in the sliced paths. All 15 seam
+  checks and 76 controls passed. The one-way key fits at all 4,660 applicable CAD sections. The rounded bead model
+  shows no overlap at 5,339 kit and 4,903 sample sections; minimum separation 0.0395 and 0.0405 mm respectively.
+  Even allowing ±6 mm of slide in both directions, the inverted tip is blocked by at least 0.9443 mm in CAD and
+  1.1785 mm in both slices. These are geometric bounds, not a dry fit.
+- Gear: 18 contact flats, no extra assembly parts. The detail checks require both material and clear space; the blank
+  predecessor, a missing link and a filled opening fail. Removing a tyre in both CAD and G-code still fails the flat count.
+  The tapered wing door clears the old gusset fault; keep the original rectangular-door control and also raise the faulty
+  gusset by 1 mm against the real door. [Fork, front](views/c31-rf1-table-az015-el05.png),
+  [rear](views/c31-rf1-table-az240-el30.png) and [stand](views/c31-rf1-stand-az195-el10.png).
+- With stops installed, the body sweep passed 48 states and 168 intermediate checks; the wing passed 192 and 672.
+  Both had zero interference, no missed contacts and a minimum clearance bound of 0.021 mm (limit 0.020); all six
+  stop and witness faults were detected. The independent review flagged the old body shoulder control: the 3.80 mm
+  fault clears the full −14.5° to 12° sweep (9,648 evaluations). The old collision was with the former V relief.
+  The new F3 check compares the solid to a Ø2.30 to Ø2.85 step at 5.20 mm (volume tolerance 0.000001 mm³).
+  The clean leg matches; the 1.40 mm low shoulder adds 2.0720932 mm³. On the left body unit at c 0.095, φ 0°, dv +0.16,
+  the 55° detector-only pose gives 0.045609 mm clean clearance versus 0.0030093 mm³ overlap with that fault. At 0°,
+  within actual travel, a sleeve extended down to 2.00 mm changes 0.140 mm clearance to 0.3520786 mm³ overlap.
+  Neither pose changes the stops. The tested `c31sweep.py` is `8d61fd74a8d4f54022299ffcc1c93ffe2059efe62c2bf9dd2b972e277efd397d`.
+- Balance model at 1.24 g/cm³: aircraft with pins 293.60 g, CG x 210.360, nose share 4.29 %. Each wing truck rests on its tyres;
+  its pin keeps 0.05–0.45 mm of upward float, tip drop about 1.95 mm at nominal rock. Stand peg offset 0.0968 mm,
+  calculated tip angle 36.64° with the 69.78 g stand, worst removal clearance 1.1148 mm. The independent estimate at
+  the packed 1.26 g/cm³ for all parts gives 298.33 g with pins and 36.56° (limit 35°).
+- Fin residuals remain: R11-U row 175 4.74 px = 1.46 image-plane mm at 0.309 mm/px;
+  R11-L rows 200 / 225 / 250 = 1.54 / 1.76 / 2.64 image-plane mm at 0.309 mm/px. No claim that these meet 4 px.
+- Independent challenger: **accept with fixes** on the window, strut and proof-guide corrections. The final check
+  covers all 1,486 visible main-deck courses. Replaying the challenger's four single-edge faults rejects all four
+  without changing any of the 169 clean pane measurements. The seam checks above were run separately by the conductor.
+- Release: digital, built on the OD1 = yes assumption (route A, Ø1.0 wire); nothing printed; print PJ-T31 first, then PJ-S31,
+  then the kit. OD1 stays OPEN and BLOCKING BEFORE ANY PRINT: assumed yes by the conductor; the owner may veto before printing.
+  OD2–OD7: lead recommendation, assumed. No physical item is PASS. In particular, wire fit, free motion after gluing, rebound
+  and settling on a table still need physical proof.
+
 **C31 correction (2026-12-24): body-truck stop 10° and one-way seam key.**
 The owner asked for the body trucks to match the two lift-off photos (8.5° and 11.4° nose-up to the fuselage) and for a seam key
 that cannot go in upside down. Brief `c31b-brief.md` and its rulings; built in scratch `boeing747_c31b` from the repo inputs only.

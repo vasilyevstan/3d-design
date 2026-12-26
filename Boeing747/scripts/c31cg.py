@@ -5,7 +5,7 @@ pins (O1.0 x 4.24 steel, 0.0261 g each) at the C31 pivots.  Raft, purge, prime t
 Body / wing / engine roads: mapped back with the slice layout (aircraft = R^T (bed - offset), offset z = 0) after removing the object's
 raft lift (bottom of its first model-feature layer).  Gear objects (print frames): CAD centroid of the aircraft-frame twin in the kit
 (table pose) with the deposited mass.  Nose share = (x_B - x_cg) / (x_B - x_N) from c31stance (gate >= 2.0 %).
-usage: c31cg.py KIT SLICE_JSON OUT_JSON --p1 P1_3MF --p2 P2_3MF --p3 P3_3MF --p5 P5_3MF
+usage: c31cg.py KIT SLICE_JSON OUT_JSON --p1 P1_3MF --p2 P2_3MF --p3 P3_3MF --p5 P5_3MF [--packed-p5]
 """
 import json
 import math
@@ -81,7 +81,8 @@ def main():
     lay = json.loads(sj.read_text())["layout"]
     geo = json.loads((kit / "geometry.json").read_text())
     D, DEL = {}, {}
-    for key, gp, lp in (("--p1", 1, 1), ("--p2", 2, 2), ("--p3", 3, 3), ("--p5", 1, 5)):
+    gear_plate = 5 if "--packed-p5" in sys.argv else 1
+    for key, gp, lp in (("--p1", 1, 1), ("--p2", 2, 2), ("--p3", 3, 3), ("--p5", gear_plate, 5)):
         D.update(deposits(arg(key), gp, lp, lay))
         DEL.update(cad_delta(arg(key), gp, lp, lay))
     if "--no-cad-delta" in sys.argv:            # control only: the pre-C29 mapping (slice layout offsets as recorded)

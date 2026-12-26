@@ -13,7 +13,9 @@ top whose installed z <= crown + 0.20 lies on the MEASURED P1 0.20 grid (phase f
 Controls: aft shifted +0.10 (synthetic, on the parsed aft edges and terraces) -> FAIL; E3 phase (aft shifted by the untrimmed 0.03641 is
 NOT a reproduction; the E3 control is the re-sliced untrimmed fore, --e3 PROJECT_E3) -> FAIL.
 
-usage: c31g4b.py P1_3MF P2_3MF SLICE_JSON [--e3=P1_3MF_E3:SLICE_JSON_E3] [--out=JSON]
+usage: c31g4b.py P1_3MF P2_3MF SLICE_JSON [--windows] [--e3=P1_3MF_E3:SLICE_JSON_E3] [--out=JSON]
+--windows: require C28's alloy panes where the fore/aft probes cross them.
+Check their own borders before comparing the continuous stripe across the joint.
 """
 import json
 import sys
@@ -32,7 +34,30 @@ BAND = 1.0
 TOL = 0.05
 
 
-def part_edges(project, sj, plate, name):
+def stripe_tools(xs, zs, tools, plate):
+    # Tool IDs are zero based. Only an enclosed run of alloy inside the
+    # known seam-adjacent aperture belongs to the window, not the stripe.
+    xc = (118.8 if plate == 1 else 120.24) * G.S
+    dx = abs(xs - xc)
+    if dx > .375 * G.S:
+        return tools
+    inside = [i for i, z in enumerate(zs) if abs(z - GRID / 2 - 16.5 * G.S) < .525 * G.S + GRID and tools[i] == 2]
+    if not inside:
+        # A 0.42 mm outer road turns half a bead inside the aperture.
+        # The full-width footprint is checked separately by c31windows.
+        if dx > .375 * G.S - .21:
+            return tools
+        raise ValueError(f"missing seam pane at {xs}")
+    a, b = inside[0], inside[-1]
+    if (len(inside) < 7 or len(inside) != b-a+1 or a == 0 or b+1 >= len(zs)
+            or tools[a-1] != 3 or tools[b+1] != 3
+            or abs((zs[a-1] + zs[b]) / 2 - 16.5 * G.S) > GRID
+            or max(np.diff(zs[a-1:b+2])) > GRID + .001):
+        raise ValueError(f"incorrect seam pane or rim at {xs}")
+    return tools[:a] + [3] * len(inside) + tools[b+1:]
+
+
+def part_edges(project, sj, plate, name, windows=False):
     lay = json.loads(Path(sj).read_text())["layout"][name]
     R = P.load(project, plate)
     m = P.feat_mask(R, ("Outer wall",)) & (R["E"] > 0)
@@ -62,7 +87,10 @@ def part_edges(project, sj, plate, name):
                 if zk not in layers or abs(y) > abs(layers[zk][0]):
                     layers[zk] = (y, int(k))
             zs = sorted(z for z in layers if ZONE[0] <= z <= ZONE[1])
-            edges = [z0_ for z0_, z1 in zip(zs[:-1], zs[1:]) if layers[z0_][1] != layers[z1][1]]   # top of the lower layer
+            tools = [layers[z][1] for z in zs]
+            if windows:
+                tools = stripe_tools(xs, zs, tools, plate)
+            edges = [z for z, u, v in zip(zs, tools, tools[1:]) if u != v]
             out[(side, s)] = edges
     # terraces: layer tops (installed) of the part
     tops = np.unique(np.round(ztop[mm] - lift - off[2], 4))
@@ -91,11 +119,12 @@ def evaluate(fe, ae, atops, crown, shift=0.0, ftops=None):
 
 def main():
     p1, p2, sj = sys.argv[1], sys.argv[2], sys.argv[3]
-    opt = dict(a[2:].split("=", 1) for a in sys.argv[4:] if a.startswith("--"))
+    opt = dict(a[2:].split("=", 1) for a in sys.argv[4:] if a.startswith("--") and "=" in a)
     log = json.loads(Path(sj).read_text())
     crown = log["p2_profile"]["crown_aircraft_z"]
-    fe, ftops = part_edges(p1, sj, 1, "Fuselage_Fore")
-    ae, atops = part_edges(p2, sj, 2, "Fuselage_Aft")
+    windows = "--windows" in sys.argv[4:]
+    fe, ftops = part_edges(p1, sj, 1, "Fuselage_Fore", windows)
+    ae, atops = part_edges(p2, sj, 2, "Fuselage_Aft", windows)
     ok, det, terr = evaluate(fe, ae, atops, crown, ftops=ftops)
     worst = max(abs(x - y) for k in fe for x, y in zip(fe[k], ae[k])) if all(len(fe[k]) == len(ae[k]) for k in fe) else None
     print(f"GATE G4b cheatline phase: {'PASS' if ok else 'FAIL'} (worst |fore-aft| {worst}, terrace residual {terr:.4f}; "
@@ -105,6 +134,17 @@ def main():
           f"(terrace residual {cterr:.4f})")
     res = dict(gate=dict(ok=ok, det=det, terrace=terr, worst=worst), ctl_shift=dict(ok=c_ok, terrace=cterr))
     allc = not c_ok
+    if windows:
+        zs = [16.5 * G.S + GRID * i for i in range(-5, 7)]
+        for label, tools in (("wrong colour", [3] + [1]*10 + [3]),
+                             ("open rim", [3] + [2]*10 + [0]),
+                             ("split pane", [3] + [2]*5 + [3] + [2]*4 + [3])):
+            try:
+                stripe_tools(118.8 * G.S, zs, tools, 1)
+            except ValueError:
+                print(f"NEGATIVE CONTROL OK G4b {label}")
+            else:
+                allc = False
     if "e3" in opt:
         p3, s3 = opt["e3"].split(":")
         fe3, ftops3 = part_edges(p3, s3, 1, "Fuselage_Fore")

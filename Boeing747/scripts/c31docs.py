@@ -69,6 +69,8 @@ import c31geo as _G31                                                       # no
 _KP = _G31.G.hex_section_props()                                            # D-C31b-KEY1W: the shipped key section (KEY_TOP_FLAT)
 KEY_SXSY = f"{_KP['Sx']:.3f} / {_KP['Sy']:.3f}"                             # README J1 key domain: CAD Sx / Sy, mm^3
 BODY_LEVER = "%g-%g" % tuple(_G31.LEVER_RANGES["body"][0])                   # "0-25" at the 10.0 stop (C31: "0-22")
+_WING = _G31.truck31("wing", stopset=_G31.final_stopset("wing"))[0]
+CAD_LEVER = min(_G31.lever(*_G31.mass_props(_WING), ranges=_G31.LEVER_RANGES["wing"])["L"].values())
 
 args = sys.argv[1:]
 
@@ -154,7 +156,6 @@ OLD_RELEASE = "digitally gated; C29 current until owner proof"
 OD1_OPEN = "OD1 stays OPEN and BLOCKING BEFORE ANY PRINT"
 OD1_ASSUMED = "assumed yes by the conductor; the owner may veto before printing"
 OD_LABEL = "lead recommendation, assumed"
-NOSE = "4.22 %"                                                     # C31b KEY1W deposited (C31: 4.35 %; offset key 4.32 %)
 RF1 = ["Body trucks: the fork is open above the pivot so that the leg can be lowered in.",
        "From the front (within ±30°): a 1.6 × 1.2 mm window at the end of the slot between the front wheels shows the leg's lug, with",
        "two 0.16 mm slits beside it. On the stand, seen from low in front (about 5° up), light shows through the slits over at most",
@@ -183,7 +184,7 @@ PUBLISH_PRE = "a plate of `Boeing747.gcode.3mf`, pending OD1 publish"
 PUBLISH_PUB = "a plate of `Boeing747.gcode.3mf`"
 PRE_PUB_SENTENCES = ("is still the **C29** print", "stay until the owner's proof print", "pending OD1 publish")
 GEO = (HERE / "c31geo.py").read_text()
-LINK_RELIEF = bool(re.search(r"(?m)^TL_T\b.*=\s*0\.55\b", GEO)) and "torque_link=True" in GEO
+LINK_ARMS = _G31.TL_T == 0.55 and _G31.TL_W == 0.92 and "torque_link=True" in GEO
 
 
 def flat(s):
@@ -199,6 +200,8 @@ def c31_section(review):
 # C31b (D-C31b-DOCS-SCOPE): the C31b entry (current claims) and the C31 history (frozen = main 8caf095 + the D-C31b-FIG bullets)
 HIST_HEAD = "**Gear tilt checked against the real aircraft (2026-12-24).**"
 C31B_TITLE = "**C31 correction (2026-12-24): body-truck stop 10° and one-way seam key.**"
+C31C_TITLE = "**C31c: main-deck windows and landing gear.**"
+C31B_SHA = "5fe0e0ffc7b4375b22af7b212e9b8542a1b31e72e5db600ee666fc17024503bd"
 HIST_CITE = "DOCS-PUB on run82pub: 116/116 PASS; 108/108 controls FAIL; 8/8 scope controls PASS."   # sealed C31 REPORT.md l.38
 HIST_REF_SHA = "9f942c6dab1d43f72485e6a6f58838d32493193cc5fc7b53897a4ad8ecc89de0"     # main 8caf095 Boeing747/REVIEW.md
 FIG_OLD = "- Verdict: no change. The wing trucks match. The body trucks are 1.5–4.4° flatter than the two fits (0.2–0.7 mm of front-axle\n  height on the 9.2 mm truck), inside the C31 representation band (A4: body 7–10°) and inside photo 2's jitter range. On the real\n  aircraft the body trucks also look nearly parallel to the fuselage.\n- [Figure](views/c31-gear-tilt-vs-photos.png): each photo, the shipped blend's Stand scene rendered from its solved camera, and the\n  model's tyres drawn on the photo. No mesh, print file, blend or data file changed."
@@ -206,9 +209,9 @@ FIG_NEW = "- Verdict at the time: no change. The wing trucks match; the body tru
 
 
 def c31b_entry(review):
-    """the REVIEW C31 section above HIST_HEAD (heading + the C31b entry); "" if the split is missing"""
+    """Only the current correction; C31b and earlier figures are frozen history."""
     sec = c31_section(review)
-    i = sec.find(HIST_HEAD)
+    i = sec.find(C31B_TITLE)
     return sec[:i] if i > 0 else ""
 
 
@@ -221,6 +224,10 @@ def c31_hist(review):
 def docs_hist(review, ref_text, cite_text):
     """DOCS-HIST: the C31 history of REVIEW == the C31 history of main 8caf095 REVIEW.md with FIG_OLD -> FIG_NEW, byte for byte; it
     cites the sealed C31 DOCS-PUB PASS (HIST_CITE must be a line of --hist-cite, the sealed C31 REPORT.md)"""
+    sec = c31_section(review)
+    previous = sec[sec.find(C31B_TITLE):sec.find(HIST_HEAD)]
+    if hashlib.sha256(previous.encode()).hexdigest() != C31B_SHA:
+        return False, "C31b review differs from 903ad9c"
     if ref_text is None:
         return False, "no --hist-ref"
     if cite_text is None or ("- " + HIST_CITE) not in cite_text.splitlines():
@@ -351,9 +358,11 @@ def sealed_vals(case):
     wing = [v for k, v in p5.items() if k.endswith("_Wing")]
     body = [v for k, v in p5.items() if k.endswith("_Body")]
     rock = next(v["detail"] for k, v in st["gates"].items() if k.startswith("G-Q3 J-3 rock agreement"))
+    share = next(v["detail"] for k, v in st["gates"].items() if k.startswith("G-Q3 nose share"))
     flt = next(v["detail"] for k, v in st["gates"].items() if k.startswith("G-Q3 stance, 32 vertices"))
     worst = next(v for k, v in st["info"].items() if k.startswith("G-Q3 J-3 rock (per vertex"))
     return dict(
+        nose=share.rsplit(" = ", 1)[1],
         p5_wing=[min(t["lever"]["L"]["15-68"] for t in wing), min(t["t1e"]["L"]["69.5"] for t in wing),
                  min(t["t1e"]["L"]["70.27"] for t in wing)],
         pjt_wing=[pj["design"]["wing"]["lever"]["L"]["15-68"], pj["design"]["wing"]["t1e"]["L"]["69.5"],
@@ -401,6 +410,10 @@ def num_expect(sv):
                 px_mm=sv["px_mm"])
 
 
+def angles(values):
+    return " / ".join(f"{x:.2f}°" for x in values)
+
+
 N_ = r"(-?\d+(?:\.\d+)?)"
 
 
@@ -434,7 +447,7 @@ def num_rows(R, S, sv):
         ("N-7 REVIEW T3 wing δ / L / R", S, rf"wing {N_} / {N_} / {N_}° at θ_end 68 / 69\.5 / 70\.27° \(L {N_} / {N_} / {N_}, R {N_}\)",
          e["dw"] + e["Lw"] + [e["Rw"]], 0),
         ("N-7 REVIEW T3-B body δ / L", S, rf"body {N_}° \(L {N_}; sealed R {N_}", [e["db"], e["Lb"], e["Rb"]], "t3b"),
-        ("N-7 REVIEW lever margin", S, rf"1\.4282 CAD / {N_} PJ-T31 / {N_} P5", [e["pjtw"], e["p5w"]], 0),
+        ("N-7 REVIEW lever margin", S, rf"{N_} CAD / {N_} PJ-T31 / {N_} P5", [CAD_LEVER, e["pjtw"], e["p5w"]], 0),
         ("N-8 REVIEW pin float / tip", S, rf"its pin keeps {N_}–{N_} mm of upward float.*?tip drop about {N_} mm",
          [e["flo"], e["fhi"], e["tip"]], 0.01),
         ("N-12 REVIEW R11-U", S, rf"R11-U row 175 {N_} px = {N_} image-plane mm at {N_} mm/px", [e["r11u"][0], e["r11u"][1], e["px_mm"]], 0),
@@ -749,7 +762,7 @@ def changed_members(ref_pack, new_pack, ref_case, stl_dir):
         ins = json.loads(Path(ref_case).read_text())["body"]["inputs"]
     except (OSError, KeyError, ValueError):
         return None
-    ref = {Path(k).name: v for k, v in ins.items() if "/run78kitS/stl/" in k and "/mod/" not in k and k.endswith(".stl")}
+    ref = {Path(k).name: v for k, v in ins.items() if Path(k).parent.name == "stl" and k.endswith(".stl")}
     new = {p_.name: hashlib.sha256(p_.read_bytes()).hexdigest() for p_ in Path(stl_dir).glob("*.stl")}
     st = sorted(n for n in set(ref) | set(new) if ref.get(n) != new.get(n))
     return dict(plates=pl, stls=st, n=(7, len(ref), len(new)))
@@ -759,8 +772,8 @@ def bytes_claim(readme, sec, ch):
     """every README / REVIEW C31 sentence (or table row) with unchanged / byte-identical and plate / G-code / STL must name every changed
     member (a changed plate: its name and "re-sliced"; a changed STL: its basename) and must not quantify "every" / "all" (up to 3
     words, never "other") over plates / G-codes / STLs when that set holds a changed member."""
-    if ch is None or ch["n"][1] != 80 or ch["n"][2] != 80:
-        return False, dict(error="changed-member sources missing or not 80 STLs", ch=ch)
+    if ch is None or ch["n"] != (7, 80, 84):
+        return False, dict(error="expected 7 plates, 80 reference STLs and 84 with the four window inlays", ch=ch)
     tabs_r, pr_r = split_tables(readme)
     tabs_v, pr_v = split_tables(sec)
     sents = [("README", s_) for s_ in prose_sentences(pr_r)] + [("REVIEW C31", s_) for s_ in prose_sentences(pr_v)]
@@ -869,6 +882,7 @@ def check(readme, review, *, root=md, dirs=None, arch=None, views_sealed=None, r
     st_ok, st_bad = stale_check(readme, ent)
     ta_ok, ta_bad = trailing_and(readme)
     nr = num_rows(R, E, sv)
+    proof_limits = num_expect(sv) if sv else None
     dh_ok, dh_info = docs_hist(review, hist_ref, hist_cite)
     tl2_ok, tl2_info = tl2_check(readme, geo)
     t = {
@@ -883,7 +897,9 @@ def check(readme, review, *, root=md, dirs=None, arch=None, views_sealed=None, r
         **{f"plate row {it} == pack bytes + cap": v[0] for it, v in row_res.items()},
         "pack plates 5 / PJ-T31 == archive G-code": all(it in arch and arch[it]["sha"] == g for it, g in ARCH_G.items()),
         "pack SHA in README + REVIEW": bool(PACK_SHA) and PACK_SHA in R and PACK_SHA in E,
-        "C31b entry on top of REVIEW C31 (D-C31b-DOCS-SCOPE)": bool(ent) and ent.split("\n", 1)[-1].lstrip().startswith(C31B_TITLE),
+        "C31c entry on top of REVIEW C31": bool(ent) and ent.split("\n", 1)[-1].lstrip().startswith(C31C_TITLE),
+        "C31c windows and gear": all(k in R for k in ("72 cabin windows on the left and 81 on the right", "five door panes on each side",
+                                                      "views/c31c-windows.png", "views/c31c-gear.png")) and "163" in E,
         "C31b DOCS-HIST (C31 history == main 8caf095 + the two D-C31b-FIG bullets)": dh_ok,
         "plate status tokens canonical": bool(plate_status) and all(s in STATUS for s in plate_status),
         f"proof jobs as plates ({mode})": ("pending OD1 publish" in R if mode == "PRE" else "pending OD1 publish" not in R)
@@ -914,12 +930,15 @@ def check(readme, review, *, root=md, dirs=None, arch=None, views_sealed=None, r
                                                            "±3° roll", "15° stand", "±10° pitch is allowed only after")),
         "set-down ≤ 5°": "Set it down level, within 5°" in R,
         "rebound expected + OD8": all(k in R for k in ("one small rebound is expected", "about 1 s", "OD8", "10–13°", "pending owner exception")),
-        "J-5 5× wording": all(k in R for k in ("at least 5×", "0.2814", "4.87×", "4.89×", "G-T1e", "1.4264", "1.4329", "1.4282")),
+        "J-5 5× wording": bool(sv) and min(CAD_LEVER, sv["p5_wing"][0], sv["pjt_wing"][0]) >= 1.41
+                        and min(proof_limits["Lf"]) >= 1.30
+                        and all(k in R for k in ("at least 5×", "0.2814", "G-T1e", f"{CAD_LEVER:.4f}",
+                                                 f"{sv['p5_wing'][-1] / .2814:.2f}×", f"{sv['pjt_wing'][-1] / .2814:.2f}×")),
         "J-3 / N-8 stance / rock": all(k in R for k in ("G-Q3", "0.64° nominal", "tip drop about 1.95 mm", "1.15° / 3.51 mm",
                                                         "rests on its four tyres", "(design intent)")),
-        f"nose share {NOSE} deposited (Z14)": NOSE in R and "deposited kit" in R and "Z14" in R and NOSE in E,
-        "torque-link relief (no 'no links')": (not LINK_RELIEF or not re.search(NO_LINKS, readme + sec, re.I)) and
-                                              "0.55 mm 45° V relief" in R,
+        f"nose share {NOSE} deposited (Z14)": bool(sv) and sv["nose"] in R and "deposited kit" in R and "Z14" in R and sv["nose"] in E,
+        "torque links": LINK_ARMS and not re.search(NO_LINKS, readme + sec, re.I)
+                        and f"{_G31.TL_W:.2f} mm arms" in R,
         "J-11 drums Charcoal": "Brake drums (J-11)" in R and "Charcoal" in R,
         "J-12a nose oleo": all(k in R for k in ("Ø1.90 lower / Ø2.25 upper", "fallback 1", "T6-N")),
         "residual table J-10": (resid.get("N, outboard nacelle ground clearance (J-10)", [])[1:4] == ["13.884", "11.38–13.31", "+0.57 over the maximum"]
@@ -931,7 +950,7 @@ def check(readme, review, *, root=md, dirs=None, arch=None, views_sealed=None, r
                               and not re.search(r"0\.12 mm \(0\.20 first", R) and "All plates use a prime tower" not in R,
         "proof sheet illustrated": f"]({PROOF_FIG})" in proof and (root / PROOF_FIG).is_file(),
         "proof sheet rows all NOT PASS": set(prow) == set(TESTS) and all(r[-1] == "NOT PASS" for r in prow.values()),
-        "proof sheet J-14 items": all(k in flat(proof) for k in ("25/25", "7.65° / 7.44° / 7.33°", "10.03°", "145 ± 5 g", "0.30 shim",
+        "proof sheet J-14 items": bool(sv) and all(k in flat(proof) for k in ("25/25", angles(proof_limits["dw"]), f"{proof_limits['db']:.2f}°", "145 ± 5 g", "0.30 shim",
                                                                  "1.87°", "must FAIL", "4.4 N vertical, 1 N lateral, 1 N longitudinal, each 10 s",
                                                                  "1.0 N lateral", "within 0.20", "3 N pull, 25 cycles", "24 h",
                                                                  "T-Q remedy", "Never shim the nose")),
@@ -990,6 +1009,9 @@ def views_sealed(root, case, rf1):
 M, V = (md / "README.md").read_text(), (md / "REVIEW.md").read_text()
 ROOT_TEXT = Path(ROOTP or md.parent / "README.md").read_text() if Path(ROOTP or md.parent / "README.md").is_file() else ""
 SV = sealed_vals(CASE)
+if not SV:
+    raise SystemExit("C31c needs --case with pjtg, stance and z8 results")
+NOSE = SV["nose"]
 INS = manifest_inputs(CASE)
 PACK_ACT = pack_json(CASE, PACK_SHA)
 CHANGED = changed_members(BC_REF_PACK, PACKP, BC_REF_CASE, BC_STL)
@@ -1014,7 +1036,7 @@ print(f"  policy {info['policy']}; claims {info['claims']}; brand {info['brand']
 for i, rt in enumerate(info["rows"]):
     print(f"  {'rows:' if i == 0 else '     '} {rt}")
 print(f"  forbidden/wording hits {info['hits']}; bad links {info['bad_links']}; views {info['views']}; "
-      f"link relief in c31geo {LINK_RELIEF}; P5 {sha['P5'][:12]} PJT {sha['PJT'][:12]}")
+      f"link arms in c31geo {LINK_ARMS}; P5 {sha['P5'][:12]} PJT {sha['PJT'][:12]}")
 
 G2_FRONT = ("From the front (within ±30°): a 1.6 × 1.2 mm window at the end of the slot between the front wheels shows the leg's lug, "
             "with two 0.16 mm slits beside it (gear colour).")
@@ -1201,14 +1223,13 @@ BC_OLD = "sealed case build/run80case; every STL and every plate byte unchanged"
 BC_P3 = "; P3 was re-sliced after the +2.50 mm y shift (G1)"                 # C31 (history only since C31b)
 # C31b (D-C31b-DOCS-SCOPE): BC-c1 / BC-p1 / CS-c1 re-anchor on the C31b entry; DH-c* are the DOCS-HIST controls
 ENT_V = c31b_entry(V)
-C31B_BC = ("P1, P2, P5, PJ-T31 and PJ-S31 were re-sliced and eight of the 80 printable STLs changed (plus the stl/mod modifier "
-           "meshes)")   # the C31b bytes sentence (README + C31b entry; D-C31b-KEY1W C05: recounted, eight of 80)
+C31B_BC = "P1, P2, P5, PJ-T31 and PJ-S31 were re-sliced for C31c"
 
 
 def in_c31b(v, txt):
-    """txt as the last paragraph of the C31b entry (just above HIST_HEAD)"""
-    i = v.find(HIST_HEAD)
-    assert i > 0, "HIST_HEAD missing"
+    """Insert immediately before the frozen C31b entry."""
+    i = v.find(C31B_TITLE)
+    assert i > 0, "C31B_TITLE missing"
     return v[:i] + txt + "\n\n" + v[i:]
 
 
@@ -1217,10 +1238,14 @@ def hist_subw(v, phrase, new):
     i = v.find(HIST_HEAD)
     assert i > 0, "HIST_HEAD missing"
     return v[:i] + subw(v[i:], phrase, new)
-ROOT_BAD = ROOT_TEXT.replace(ROOT_ROW, ROOT_ROW.replace("freighter,", "freighter from *Die Hard 2*,", 1)) if ROOT_ROW else ROOT_TEXT
+ROOT_BAD = ROOT_TEXT.replace(ROOT_ROW, ROOT_ROW.replace("747-121", "747 from *Die Hard 2*, 747-121", 1)) if ROOT_ROW else ROOT_TEXT
 DL_PRE = "[Download the C31 kit](Boeing747.gcode.3mf)"
 DL_PUB = "[Download the C31 kit](https://github.com/vasilyevstan/3d-design/raw/5cfbe2a/Boeing747/Boeing747.gcode.3mf)"
 ctls += [
+    ("C31c missing row", (subw(M, "72 cabin windows on the left", "no cabin windows on the left"), V), {}),
+    ("C31c missing gear figure", (M.replace("views/c31c-gear.png", "views/c31-z9-front.png"), V), {}),
+    ("C31c missing scissor arms", (M.replace(f"{_G31.TL_W:.2f} mm arms", "plain barrel"), V), {}),
+    ("DH-c8 C31b history changed", (M, V.replace(C31B_TITLE, C31B_TITLE + " Altered.")), {}),
     # FINAL-N N-5: the challenger's four C35 mutations
     ("C35-1 'The owner has already printed and accepted PJ-T31.'", (M + "\nThe owner has already printed and accepted PJ-T31.\n", V), {}),
     (f"C35-2 C31 download pointing at the C29 basename ({'local C29 bytes' if MODE == 'PRE' else 'raw at 5cfbe2a'})",
@@ -1234,10 +1259,10 @@ ctls += [
     ("LP-c4 an unpinned github tree link (main)", (M + "\n[repo](https://github.com/vasilyevstan/3d-design/tree/main/Boeing747)\n", V), {}),
     ("TA-c1 a bullet ending in 'and'", (subw(M, "The owner has not answered them.", "The owner has not answered them and"), V), {}),
     # G-DOCS-NUM (N-7 .. N-9, N-12)
-    ("NUM-c1 README T3 wing 7.69°", (subw(M, "7.65° / 7.44° / 7.33°", "7.69° / 7.44° / 7.33°"), V), {}),
-    ("NUM-c2 README full-pin L 1.3617", (subw(M, "plate 5 L 1.3577", "plate 5 L 1.3617"), V), {}),
-    ("NUM-c3 REVIEW ρ_U 0.2723", (M, subw(V, "ρ_U ≤ 0.2715", "ρ_U ≤ 0.2723")), {}),
-    ("NUM-c4 README T3-B 10.13°", (subw(M, "δ ≤ 10.03°", "δ ≤ 10.13°"), V), {}),
+    ("NUM-c1 README T3 wing 7.69°", (subw(M, angles(E_["dw"]), "7.69° / 7.44° / 7.33°"), V), {}),
+    ("NUM-c2 README full-pin L 1.3617", (subw(M, f"plate 5 L {E_['Lf'][0]:.4f}", "plate 5 L 1.3617"), V), {}),
+    ("NUM-c3 REVIEW ρ_U 0.2723", (M, subw(V, f"ρ_U ≤ {E_['rho'][0]:.4f}", "ρ_U ≤ 0.2723")), {}),
+    ("NUM-c4 README T3-B 10.13°", (subw(M, f"δ ≤ {E_['db']:.2f}°", "δ ≤ 10.13°"), V), {}),
     ("NUM-c5 README T3 wing from the PJ-T31 L alone", (pjt_only_t3(M) if E_ else M + "\n7.69°\n", V), {}),
     ("NUM-c6 README tip drop 2.08", (subw(M, "tip drop about 1.95 mm", "tip drop about 2.08 mm"), V), {}),
     ("NUM-c7 README 'wing tyres stand 0.05–0.45 mm clear'", (subw(M, "its pin keeps 0.05–0.45 mm of upward float",
@@ -1272,7 +1297,7 @@ ctls += [
     ("BC-c2 README 'All seven plate G-codes unchanged.'", (M + "\nAll seven plate G-codes unchanged.\n", V), {}),
     ("BC-c3 no changed-member sources (--bytes-ref-* missing)", (M, V), dict(changed=None)),
     ("BC-c4 the README SHA note without 're-sliced' ('were rebuilt', pre-N2 style)",
-     (subw(M, "PJ-S31 were re-sliced and eight of the 80", "PJ-S31 were rebuilt and eight of the 80"), V), {}),
+     (subw(M, "PJ-S31 were re-sliced for C31c", "PJ-S31 were rebuilt for C31c"), V), {}),
     # FINAL-N2 N2-2 CAP-SUBJ
     ("CS-c1 REVIEW C31b entry bullet 'the kit cap is 1200 changes'", (M, in_c31b(V, "- The kit cap is 1200 changes.")), {}),
     ("CS-c2 README kit sentence 'against 43:30 / 930 / 700' (the P2 cap on the kit)",
@@ -1314,7 +1339,7 @@ POS = [
     ("ST-p1 a stale literal in the C30 section (out of STALE scope)", (M, in_c30(V, "Control B is BROKEN in run54docs."))),
     ("CL-p1 a negated claim 'The owner has not printed PJ-T31.'", (M + "\nThe owner has not printed PJ-T31.\n", V)),
     # FINAL-N2 scope controls (each copied into the README, where a stray cap / bytes claim FAILs)
-    ("BC-p1 the C31b entry bytes sentence copied into the README", (M + "\n" + _sent(ENT_V, "eight of the 80 printable STLs changed") + "\n", V)),
+    ("BC-p1 the C31c entry bytes sentence copied into the README", (M + "\n" + _sent(ENT_V, C31B_BC) + "\n", V)),
     ("CS-p1 the REVIEW C31 sphere-cap sentence (also copied into the README)", (M + "\n" + _sent(SEC_V, "sphere cap of base radius") + "\n", V)),
     ("CS-p2 the T-Q 4.0 mm limit sentence (also copied into the README)", (M + "\n" + _sent(SEC_V, "T-Q limit 4.0 mm") + "\n", V)),
     ("CS-p3 the real cap tables (README plate table rows reordered)", (_rev_table(M), V)),

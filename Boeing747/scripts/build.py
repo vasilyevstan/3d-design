@@ -3654,7 +3654,7 @@ def rounded_outline(hx,hs,r,step=.25):
 passenger_doors=(26.9,53.2,86.6,115.3,156.1)
 window_sites={}
 door_window_sites={"L":[],"R":[]}
-c28_window_count={}
+C31_WINDOWS=abs(C31_K-1.25)<1e-9 and os.environ.get("C31_BLANK_CONTROL")!="1"
 if not draft:
     cover=tree(body)
 
@@ -3894,23 +3894,7 @@ if not draft:
     assert all(v[0]>=.80 for g,v in g13.items() if "Body" in g) and g13["Gear_Nose"][0]>=3 and \
         all(v[0]>=3 for g,v in g13.items() if "Wing" in g) and g13c<.80, (g13,g13c)
     # No radome seam or tail-cone joint: at 1:353 they read as toy seams.
-    # Main-deck windows at the 20 in frame pitch on a constant cabin datum in
-    # the dark band, with gaps at doors, the port cargo door and the wing root.
-    for sign,side in ((-1,"L"),(1,"R")):
-        sites=[]
-        for k in range(99):
-            x=18+1.44*k
-            if x>160 or any(abs(x-d)<2.46 for d in passenger_doors) or (sign<0 and 131.3<x<143.7):
-                continue
-            zc=16.5
-            pts=[skin_at(x+u,zc,v,sign) for u,v in rounded_outline(.375,.525,.25)]
-            if not any(covered(p,n) for p,n in pts):
-                sites.append((x,[p for p,_ in pts],skin_at(x,zc,1e-4,sign)))
-        # C29 B4 (X3): N473EV (747-121(A/SF), ref2.png Sept 1989) has no main-deck window row and no door panes.
-        # The C28 sites are counted for the record (G-DOOR control) and not cut.
-        c28_window_count[side]=len(sites)+len(passenger_doors)
-        window_sites[side]=[]
-    print(f"C29 B4: main-deck panes deleted: {c28_window_count} (C28 cabin + door panes); cut 0")
+    window_sites={"L":[],"R":[]}
 
 right=partition(body,box("Split", -2,204,0,90,-5,65))
 # C29 B1: one-piece Fuselage - no registration pins (the halves are welded across y = 0 before export).
@@ -4497,6 +4481,52 @@ c26_BANDS=(("Lower green band",2,(12.30,170,17.85),(14.78,166,18.75),190.8,True)
 BANDS=(("Lower green band",2,(12.30,150,20.55),(14.78,150,21.30),190.8,True),
        ("White cheatline",1,(14.60,150,21.15),(15.45,150,22.00),192.5,False),
        ("Dark upper band",4,(15.30,150,21.85),(17.75,150,22.85),192.45,False))
+
+# C31c supersedes C29 B4 X3 only. Retain C28 frames, walking the actual C31
+# sections. At the upsweep keep a printable dark rim above the white stripe.
+if C31_WINDOWS and not draft:
+    from bisect import bisect_right
+    stripe=band_rows(*BANDS[1][2:])
+    stripe_x=[r[0] for r in stripe]
+
+    def stripe_gap(p):
+        i=bisect_right(stripe_x,p.x)
+        a,_,lo=stripe[i-1]
+        b,_,hi=stripe[i]
+        slope=(hi-lo)/(b-a)
+        return (p.z-lo-(p.x-a)*slope)/math.hypot(1,slope)*C30_S
+
+    def pane(x,s):
+        def outline(dz):
+            return [skin_at(x+u,16.5+dz,v,s) for u,v in rounded_outline(.375,.525,.25)]
+        pts=outline(0)
+        dz=0
+        gap=min(stripe_gap(p) for p,n in pts)
+        if gap<.45:
+            low,high=0,700
+            while high-low>1:
+                mid=(low+high)//2
+                if min(stripe_gap(p) for p,n in outline(mid/1000))<.45:
+                    low=mid
+                else:
+                    high=mid
+            dz=high/1000
+            pts=outline(dz)
+            print(f"C31c x{x:.2f} side {s}: low rim {gap:.4f} -> {min(stripe_gap(p) for p,n in pts):.4f} mm, dz {dz:.3f} base")
+        assert min(stripe_gap(p) for p,n in pts)>=.45 and not any(covered(p,n) for p,n in pts), (x,s)
+        return x,[p for p,n in pts],skin_at(x,16.5+dz,1e-4,s)
+
+    for side,s in (("L",-1),("R",1)):
+        window_sites[side]=[pane(x,s) for x in (18+1.44*k for k in range(99))
+                            if x<=160 and all(abs(x-d)>=2.46 for d in passenger_doors)
+                            and not (s<0 and 131.3<x<143.7)]
+        door_window_sites[side]=[pane(x,s) for x in passenger_doors]
+    def door_window_gap(dx):
+        return min((p+Vector((dx,0,0))-q).length for side,s in (("L",-1),("R",1))
+                   for x,pts,_ in door_window_sites[side] for p in pts for q in door_outline[x,s])-C29_DOOR["hw"]
+    dw,dwc=door_window_gap(0),door_window_gap(1.)
+    assert [len(d[s]) for d in (window_sites,door_window_sites) for s in "LR"]==[72,81,5,5] and dw>=.6 and dwc<.6
+    print(f"GATE DW-mesh PASS 72L/81R + 5L/5R, groove gap {dw:.3f} base; NEGATIVE CONTROL OK +1x {dwc:.3f} <0.6")
 APU_Z=21.90
 _apu=(surface_at(stations,194.1,2)+surface_at(stations,194.1,3))/2
 print(f"R5e APU_Z {APU_Z:.2f} vs cone centre at x 194.1 {_apu:.3f}")
@@ -4638,11 +4668,6 @@ for side,obj in (("L",body),("R",right)):
         print("GLAZING DEPTH %s: %s mm along the skin normal (No. 1-3, visor tail)"%(side,depths))
         if min(depths)<.3:
             raise ValueError(f"Flight deck glazing or visor inlay too shallow: {depths}")
-        # Main-deck window row: one light alloy inlay per window, 0.8 mm deep.
-        if window_sites[side]+door_window_sites[side]:
-            cutter=shells("Cabin windows",[([[p-n*.8 for p in pts],[p+n*.12 for p in pts]],False)
-                                           for _,pts,(_,n) in window_sites[side]+door_window_sites[side]])
-            add(group,partition(obj,cutter),3,"Cabin windows")
         # Soot-dark APU exhaust: a Ø0.85 bore 1.0 deep in the round cone end,
         # floored by a dark plug that overlaps the dark band's last layers. The
         # plug matches the bore: a wider plug leaves a stepped lip that the
@@ -4680,10 +4705,16 @@ for side,obj in (("L",body),("R",right)):
         assert _cc<.6, _cc
         print(f"NEGATIVE CONTROL OK: PN-collar {side} r hole+1.6 -> {_cc:.3f} (<0.6, fails)")
     for name,slot,lower,upper,x_end,keel in BANDS:
-        add(group,partition(obj,band(name,lower,upper,x_end,keel)),slot,name)
+        stripe_part=add(group,partition(obj,band(name,lower,upper,x_end,keel)),slot,name)
     for c in collars:
         union(obj,c)
     add(group,obj,1)
+    if C31_WINDOWS and not draft:
+        # Partition only the dark band, after all other volumes (stable STL names).
+        assert name=="Dark upper band" and slot==4
+        cutter=shells("Cabin windows",[([[p-n*.8 for p in pts],[p+n*.12 for p in pts]],False)
+                                       for _,pts,(_,n) in window_sites[side]+door_window_sites[side]])
+        add(group,partition(stripe_part,cutter),3,"Cabin windows")
 remove(anti_glare_form)
 remove(paint_form)
 

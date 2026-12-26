@@ -89,7 +89,7 @@ DW = {"wing": (-0.25, 0.35), "body": (0.0, 0.25)}           # leg vertical offse
 DW_HANG = {"wing": 0.35, "body": 0.25}                      # hanging (pin on the slot/bore bottom): climb stop state
 LEAF_T = 0.55                                               # wing door leaf thickness (solid, try first)
 LEAF_U = 3.6 * K                                            # leaf chord (C30 3.6 x K)
-TL_T, TL_W, TL_A = 0.55, 0.45, 0.90                         # V torque-link relief: thickness, arm width, apex offset
+TL_T, TL_W = 0.55, 0.92                                     # C31c: two thicknesses, one pair of arms
 NOSE_SH = (G.KEY_M[0] + 0.40, G.KEY_M[1] + 0.40)            # R8: shoulder half sizes = KEY_M + 0.40 (not smaller)
 NOSE_CHAMFER0 = 0.875                                       # J-12a: PINNED (= 0.70 x 2.50 / 2, A11) so shoulder/pocket/key stay
 LEG_T = ((1., 0., 0., 0.), (0., 0., -1., 0.), (0., 1., 0., LUG_W / 2))  # (u,v,w) -> (u, -w, v + 0.64): inboard flat down
@@ -243,6 +243,51 @@ def hub_keels(u_a, aw, w_fill):
     return union(out)
 
 
+def wheel_blank(u, w, v0, v1, *, nose=False, aft_body=False):
+    """Symmetric shoulder roll, fading to the full-width loaded flat.
+
+    The main inner face retains 0.60 radial stock outside the hollow cup.
+    Limit the mass removed high up on a moving wheel for the 9.52 pin.
+    The fixed nose can take the deeper roll. No change at the bed.
+    """
+    shoulder = ([(0., .42), (.10, .19), (.30, .055), (.58, 0.)] if nose else
+                [(0., .28), (.08, .116), (.21, .03), (.45, 0.)])
+    rings = [(v0 + d, cut) for d, cut in shoulder] + [(v1 - d, cut) for d, cut in reversed(shoulder)]
+    a = np.arange(Q) * (2 * math.pi / Q)
+    start, rise = (.58, .78) if nose else (.20, .24)
+    fade = np.clip((AH + TR * np.sin(a) - start) / rise, 0., 1.)
+    if aft_body:
+        # The rear body tyre screens the insertion channel (S2b).
+        # Keep both shoulders fuller over the crown, not at the sidewall.
+        fade *= 1. - .5 * np.clip((np.sin(a) - .80) / .20, 0., 1.)
+    xyz, faces = [], []
+    for j, (v, cut) in enumerate(rings):
+        radius = TR - cut * fade
+        xyz.extend(zip(u + radius * np.cos(a), np.full(Q, v), w + radius * np.sin(a)))
+        if j:
+            for i in range(Q):
+                k, n = (j - 1) * Q + i, (j - 1) * Q + (i + 1) % Q
+                faces.extend([(k, k + Q, n + Q), (k, n + Q, n)])
+    end = (len(rings) - 1) * Q
+    for i in range(1, Q - 1):
+        faces.extend([(0, i, i + 1), (end, end + i + 1, end + i)])
+    return M(G.md.Mesh64(np.asarray(xyz, float), np.asarray(faces, np.uint64)))
+
+
+def hub_recess(u, w, vo, sv, *, nose=False):
+    """Recess with an integral centre boss. Ramp its lower edge
+    at 45 degrees so its first upright courses grow out of the back wall."""
+    v = abs(vo)
+    floor = v - HUB_D
+    recess = _cyl_y(HUB_R, u, w, floor, v + .01, 64)
+    r, tip = (.80, v + .02) if nose else (.64, floor + .46)
+    boss = _cyl_y(r, u, w, floor - .04, tip, 48)
+    ramp = G.prism_x(_poly([(floor - .06, w - r - .06), (v + .04, w - r + HUB_D + .04),
+                            (v + .04, w + 1), (floor - .06, w + 1)]), u - 1, u + 1)
+    recess = recess - (boss ^ ramp)
+    return recess if sv > 0 else recess.mirror((0, 1, 0))
+
+
 def truck31(fam, u_p=None, v=None, *, cups=True, corridor=True, rails=True, ms3=True, brake_full=True, stops=False,
             filled_slot=False, th_level=None, th_climb=None, solid_front_axle=False, cor_hw=None, rail_end=None,
             keep_parts=False, eye_od=EYE_OD, slot_mask_lug=False, stopset=None, eye_fwd_trim=0.0, base_ch=None, cup_r_out=None,
@@ -273,10 +318,9 @@ def truck31(fam, u_p=None, v=None, *, cups=True, corridor=True, rails=True, ms3=
         for sv in (-1, 1):
             c = sv * DUAL
             v0, v1 = c - TW / 2, c + TW / 2
-            t = _cyl_y(TR, su * A, AH, v0, v1, Q)
+            t = wheel_blank(su * A, AH, v0, v1, aft_body=fam == "body" and su < 0)
             vo = v1 if sv > 0 else v0
-            rec = _cyl_y(HUB_R, su * A, AH, vo - HUB_D, vo + 0.01, 64) if sv > 0 else \
-                _cyl_y(HUB_R, su * A, AH, vo - 0.01, vo + HUB_D, 64)
+            rec = hub_recess(su * A, AH, vo, sv)
             t = t - rec
             if cups and su > 0:                    # MS1: front tyres hollow, open inboard, walls 0.88, hub boss r 1.0
                 cv = cup_void(sv, r_out=cup_r_out)
@@ -750,6 +794,41 @@ def leg_stop_parts(fam, ss):
     return out
 
 
+# C31c: fixed-leg furniture. Keep the complete piston, swept fork, lands,
+# locating shoulder and key. Like the lug, each stay starts on the bed.
+def main_stays(fam, hv, z_sh, torque_link):
+    wing = fam == "wing"
+    a, b = (6.05, 10.95) if wing else (5.84, 9.13)
+    knee = (-2.92, (a + b) / 2)
+    parts = [cyl_z(1.94, 0, 0, z - .46, z + .46, Q) for z in (a, b)]
+    if torque_link:
+        for z in (a, b):
+            parts.append(M.batch_hull([_cyl_y(TL_W / 2, -1.34, z, -hv, 2 * TL_T - hv, 32),
+                                       _cyl_y(TL_W / 2, *knee, -hv, 2 * TL_T - hv, 32)]))
+        parts.append(_cyl_y(.56, *knee, -hv, 1.02, 40))
+    if wing:
+        # Drag stay to the aft edge of the mounting block, not a floating rib.
+        parts.append(M.batch_hull([_cyl_y(.48, -1.03, 13.15, -hv, .39, 32),
+                                   _cyl_y(.48, -2.94, z_sh + .13, -hv, .39, 32)]))
+    return parts
+
+
+def nose_stays():
+    # Upright build: flared feet under the bands. The two arms splay
+    # around the barrel, staying inside the Z3 exposed limit in both axes.
+    parts = []
+    for z in (7.10, 12.35):
+        parts.extend([M.batch_hull([cyl_z(1.10, 0, 0, z - .71, z - .70, Q),
+                                    cyl_z(1.68, 0, 0, z, z + .01, Q)]),
+                      cyl_z(1.68, 0, 0, z, z + .83, Q)])
+    for side in (-1, 1):
+        knee = cyl_z(.47, -1.23, side * 1.23, 9.72, 10.30, 32)
+        for z in (7.22, 12.40):
+            root = cyl_z(.47, -.74, side * .74, z, z + .54, 32)
+            parts.append(M.batch_hull([root, knee]))
+    return parts
+
+
 # ------------------------------------------------------------------ LEG31 (Z5)
 def leg31(g, *, eye_od=EYE_OD, kappa=KAPPA_W, v=None, oleo=OLEO_MAIN, z_trans=Z_TRANS, leaf="solid", truck=None,
           one_road=False, trim=True, waist=0.0, bore_oval=0.0, torque_link=True, leaf_drop=0.0, stopset=None):
@@ -769,15 +848,7 @@ def leg31(g, *, eye_od=EYE_OD, kappa=KAPPA_W, v=None, oleo=OLEO_MAIN, z_trans=Z_
                                cyl_z(lo_r, 0, 0, Z_OS + 0.30, Z_OS + 0.31, Q)]))
     parts.append(cyl_z(lo_r, 0, 0, Z_OS, z_trans + 0.01, Q))
     parts.append(cyl_z(up_r, 0, 0, z_trans, z_sh + 0.01, Q))
-    if torque_link:                                  # S-M2: 45 deg V torque-link relief, 0.55 thick on the bed face, aft
-        wa, wb = Z_OS + 0.30, z_trans + 0.30
-        wm = 0.5 * (wa + wb)
-        ua = -(lo_r + TL_A)
-        for w_end, r_end in ((wa, lo_r), (wb, up_r)):
-            d = np.array([-r_end + 0.25 - ua, w_end - wm])
-            n = np.array([-d[1], d[0]]) / np.linalg.norm(d) * TL_W / 2
-            p0, p1 = np.array([ua, wm]), np.array([-r_end + 0.25, w_end])
-            parts.append(prism_y(_poly([p0 + n, p1 + n, p1 - n, p0 - n]), -hv, -hv + TL_T))
+    parts.extend(main_stays(fam, hv, z_sh, torque_link))
     door, dz0, dw0 = None, None, None
     if fam == "wing" and leaf != "none":
         t = truck if truck is not None else truck31(fam)[0]
@@ -788,7 +859,12 @@ def leg31(g, *, eye_od=EYE_OD, kappa=KAPPA_W, v=None, oleo=OLEO_MAIN, z_trans=Z_
             #                                          the pivot); the C30 'down to the piston start' leaf (Z_OS) clears the
             #                                          C31 truck by 0.264 and no longer collides (deviation D-C31-gt2-1)
             dw0 = (AH + AR - h_p(fam)) - 0.20
-        door = box(0.0, LEAF_U, -hv, -hv + LEAF_T, dw0, z_sh - 0.4 * K)
+        # Retain the swept column and sill, but rake the forward edge up
+        # to a broad upper panel with a clipped leading corner.
+        top = z_sh - 0.4 * K
+        door = prism_y(_poly([(0., dw0), (2.18, dw0), (2.84, dw0 + 1.14),
+                              (3.16, 10.70), (LEAF_U, 11.65), (LEAF_U, top - 1.84),
+                              (3.32, top), (0., top)]), -hv, -hv + LEAF_T)
         parts.append(door)
     parts.append(box(-G.SHOULDER[0], G.SHOULDER[0], -G.SHOULDER[1], G.SHOULDER[1], z_sh, H))
     parts.append(box(-G.KEY_M[0], G.KEY_M[0], -G.KEY_M[1], G.KEY_M[1], H - G.KEY_BELOW, H + u["Eabs"]))
@@ -857,9 +933,9 @@ def nose31(track=NOSE_TRACK, shoulder=NOSE_SH, recessed=True, foot=0.0, oleo=OLE
     for sv in (-1, 1):
         c = sv * dual
         v0, v1 = c - TW / 2, c + TW / 2
-        t = _cyl_y(TR, 0, 0, v0, v1, Q)
+        t = wheel_blank(0, 0, v0, v1, nose=True)
         vo = v1 if sv > 0 else v0
-        rec = _cyl_y(HUB_R, 0, 0, vo - HUB_D, vo + .01, 64) if sv > 0 else _cyl_y(HUB_R, 0, 0, vo - .01, vo + HUB_D, 64)
+        rec = hub_recess(0, 0, vo, sv, nose=True)
         tyres.append(t - rec)
         cores.append(_cyl_y(HUB_R, 0, 0, v0 - .01, v1 + .01, 64) - rec)
     tyres = union(tyres) - box(-10, 10, -10, 10, wt - 5, wt)
@@ -888,7 +964,7 @@ def nose31(track=NOSE_TRACK, shoulder=NOSE_SH, recessed=True, foot=0.0, oleo=OLE
            box(-G.KEY_M[0], G.KEY_M[0], -G.KEY_M[1], G.KEY_M[1], z_st - G.KEY_BELOW, z_st + u["Eabs"])]
     if foot > 0:
         leg.append(cyl_z(foot / 2 + lo_r, 0, 0, wt, wt + 0.30, Q))
-    m = union([tyres, axle] + leg)
+    m = union([tyres, axle] + leg + nose_stays())
     tyre_m = tyres - union(cores)
     info = dict(track=round(track, 4), dual=round(dual, 4), oleo=list(oleo), H=round(H, 4), seat_rel=round(H, 4),
                 chamfer_w=round(z_c0, 4), shoulder_bottom_w=round(z_sb, 4), bearing_w=round(z_st, 4),

@@ -6,7 +6,8 @@ H4 CLEARANCE (distance check only, ruled): the gusset >= 0.50 from the leg and i
   state of the R4 sweep (c31sweep: main disk 8 phi x c {0.095, 0.155} x dv {-0.16, 0, +0.16} about the family slot centre, plus the
   wing extra centres for theta <= +10), 0.25 deg steps, Lipschitz bound (sample - R_piece * 0.125 deg). The same check is run for the
   hub keels (both families). If < 0.50 the R4 sweep is re-run in full (c31sweep partA).
-  Control (must FAIL): the gusset hypotenuse continued inboard to |v| 0.60 (the corridor; reaches the lower oleo).
+  Controls (must FAIL): continue the gusset inboard to |v| 0.60 against the C31b rectangular door; repeat 1 mm higher
+  against the actual C31c tapered door. Also check the corridor-floor fault against the actual leg.
 CAD deltas (INFO): truck volume and white/tyre split with/without gusset and keel per family; the wing leaf floor (leg31 is built
   on the shipped truck; FINAL-E expected 3.58).
 """
@@ -106,13 +107,21 @@ def main():
                 pr = prism_y(poly, uf - 0.25, uf + 0.25)
                 out_.append(pr.transform(((0., 1., 0., 0.), (1., 0., 0., 0.), (0., 0., 1., 0.))))
             ctl = C.union(out_)
-            r = clearance(fam, ctl, leg)
-            fail = r["bound"] < REQ
-            res[fam]["ctl_inboard"] = r
-            print(f"CONTROL H4-CLEAR wing gusset continued to |v| {v0}: min {r['min']} (bound {r['bound']}) at theta {r['th']} "
-                  f"[{r['state']}] -> {'FAIL -> NEGATIVE CONTROL OK' if fail else 'PASS -> CONTROL BROKEN'}", flush=True)
-            if not fail:
-                BAD.append("H4-CLEAR ctl")
+            # The old negative hit the *door*, not the oleo. Keep that exact
+            # fixture as well as checking the real door at the narrower sill.
+            hv = C.LUG_W / 2
+            old_leaf = C.box(0., C.LEAF_U, -hv, -hv + C.LEAF_T, li["leaf_floor"], li["z_sh"] - .4 * C.K)
+            for key, label, piece, target in (
+                    ("ctl_inboard", "C31b rectangular leaf", ctl, leg + old_leaf),
+                    ("ctl_taper", "C31c tapered leaf, gusset +1.00 w", ctl.translate((0., 0., 1.)), leg)):
+                r = clearance(fam, piece, target)
+                fail = r["bound"] < REQ
+                res[fam][key] = r
+                print(f"CONTROL H4-CLEAR wing gusset continued to |v| {v0} ({label}): min {r['min']} (bound {r['bound']}) "
+                      f"at theta {r['th']} [{r['state']}] -> {'FAIL -> NEGATIVE CONTROL OK' if fail else 'PASS -> CONTROL BROKEN'}",
+                      flush=True)
+                if not fail:
+                    BAD.append("H4-CLEAR " + key)
             # control B (clear margin): the same 45 deg profile run across the corridor (|v| 0 .. YIN) and aft to the pivot (u 0 ..
             # u_f + 0.25) = a corridor floor under the stubs, the mistake the open corridor exists to prevent (meets the leg eye)
             tri = [(0.0, wb), (0.0, wb + 0.05), (C.YIN + 0.05, wb + 0.05), (C.YIN + 0.05, wb - (C.YIN + 0.05) * kk)]

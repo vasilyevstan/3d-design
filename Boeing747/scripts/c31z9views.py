@@ -268,6 +268,26 @@ def silhouette(fn, mmpx):
                 w_mm=round(float(xs.max() - xs.min() + 1) * mmpx, 3), h_mm=round(float(ys.max() - ys.min() + 1) * mmpx, 3))
 
 
+if "--window-pair" in a:
+    # Fixed in aircraft coordinates, never refit to a candidate. The crop
+    # rolls the stripe up to the right as in the owner's side screenshot.
+    pose(False)
+    for label, centre, width, height, back, up in (
+        ("side", (221,0,59), 465, 480, (0,-1,0), (0,0,1)),
+        ("crop", (39.6*geo["scale"],-20,16.5*geo["scale"]), 57, 344, (-.08,-1,.06), (.088,0,1)),
+    ):
+        axes=basis(back,up)
+        cam.rotation_euler=Matrix(axes).transposed().to_euler()
+        cam.location=Vector(centre)+axes[2]*500
+        cam.data.type="ORTHO"
+        cam.data.ortho_scale=width
+        cam.data.clip_end=1000
+        s.render.resolution_x,s.render.resolution_y=1800,height
+        for mode in ("MATERIAL","SINGLE"):
+            sh.color_type=mode
+            render(OUT/f"{TAG}-{label}-{mode}.png")
+    sys.exit(0)
+
 VIEWS = {   # name: (stand pose, camera back vector (towards the camera), world up, resolution, perspective)
     "cover": (True, (-1.18, -1.85, .42), (0, 0, 1), (1420, 860), True),
     "profile": (False, (0, -1, 0), (0, 0, 1), (1800, 560), False),
@@ -309,6 +329,8 @@ JP.write_text(json.dumps(rec, indent=1))
 if SAVE_BLEND:
     # N-11 deliverable .blend: the sealed kit meshes in the installed (table) frame, identity transforms (mesh data = STL bytes'
     # geometry), stand shown, four AMS materials, the scene camera at the cover view
+    pose(True, trucks=UNITS is not None)
+    place_fit(*VIEWS["cover"][1:4])
     pose(False)
     for n, o in objs.items():
         o.hide_render = False

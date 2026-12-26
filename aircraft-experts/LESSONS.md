@@ -626,3 +626,13 @@ model, the candidate and the evidence.
   searched for a placement for over two hours across four reader versions. A deterministic plant at the closest measured
   stand-to-gear point proves the same thing in one run: v4d planted it at the S-STAND sweep witness (BR-bogie-B, 4.410 mm) and
   it failed as required (−0.266 mm).
+- **Keep the owner's chosen appearance separate from the airframe reference.** The 747 C29 review used a 1989 freighter photo
+  to remove the 72 left and 81 right cabin windows and ten door panes requested for the film appearance. The no-window check then
+  protected the wrong result. Carry the chosen window layout across scale and fuselage changes, and check each pane and the dark
+  gaps in the packed print, using the blank predecessor as a failing control. Check one continuous span on every visible
+  course, including rounded ends. Measure minimum width and depth on the middle courses: summing separate runs hid a
+  0.24 mm dark stripe, and a median hid a single 0.12 mm deep layer.
+- **Recheck gravity-set gear after cosmetic changes.** Rounding the 747 tyres and raising the hubs passed with the short pin
+  but left a 1.2944 mm lever at 70.27° with the heavier fallback pin (minimum 1.30). A smaller roll and boss on the moving
+  trucks restored 1.3032 mm without flattening the fixed nose tyres or adding parts. Check the sliced mass distribution at
+  the extreme stop as well as at nominal angles, with both pin lengths.

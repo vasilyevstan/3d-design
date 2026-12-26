@@ -50,9 +50,9 @@
    0.0022,
    35.7183
   ],
-  "cg_src": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_c31b/build/cg_shipped.json"
+  "cg_src": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_windows_aadffd12/build/run4/cg_shipped.json"
  },
- "volume": 64452.725820631305,
+ "volume": 64452.725820631225,
  "stand_parts": 1,
  "genus": null,
  "belly_min_z": 10.726743762446965,

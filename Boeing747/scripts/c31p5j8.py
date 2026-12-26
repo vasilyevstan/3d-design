@@ -18,7 +18,7 @@ Gates
                void masks eroded 0.15 (void = section hull - section: cups, cheek holes, eye bore, slot, corridor; the J-11 drum is
                in the Charcoal mask).
 Controls (each must FAIL its gate and print NEGATIVE CONTROL OK)
-  1 FIRST     the z 0.20 roads of one L-wing tyre removed (ruled count 15)
+  1 FIRST     the z 0.20 roads of one L-wing tyre removed (ruled count 15); also delete its CAD flat (3/3 still fails)
   2 ZSCHED    the z 2.12 roads of that truck removed (ruled count 361)
   3 MATERIAL  one L-wing tyre recoloured white (all courses)
   4 MATERIAL  the L-wing cheek hole filled (white roads along v at the pivot, cheek + boss spans, |w| <= 0.45)
@@ -173,7 +173,20 @@ class Masks:
         return out_
 
     def section(self, e, zm):
-        return self.c[e].section(round(float(zm), 4)) if e in self.c else Polygon()
+        # J8-FIRST only. Adjacent triangles can interpolate the same edge
+        # crossing one ULP apart, silently losing a whole flat in polygonize.
+        # Join at 1e-9 mm; reject open rings. Test parity on the raw segments.
+        faces = []
+        for segs in self.c[e].segs(zm):
+            if not len(segs):
+                continue
+            rings, cuts, dangles, invalid = sh.polygonize_full(sh.linestrings(segs.round(9)))
+            if not (cuts.is_empty and dangles.is_empty and invalid.is_empty):
+                raise ValueError(f"Open or invalid CAD flat at z={zm}")
+            for poly in rings.geoms:
+                if G.Cad._inside_part(segs, np.asarray(poly.representative_point().coords))[0]:
+                    faces.append(poly)
+        return sh.union_all(faces) if faces else Polygon()
 
 
 def samples(R, idx, step=0.05):
@@ -194,7 +207,10 @@ def samples(R, idx, step=0.05):
 def first_tyre(R, o, M):
     zf = float(R["courses"][0])
     h = G.hcourse(R, zf)
-    cad = M.section(4, zf - h / 2)
+    return match_flats(R, o, zf, M.section(4, zf - h / 2))
+
+
+def match_flats(R, o, zf, cad):
     isl = [g for g in getattr(cad, "geoms", [cad]) if g.area > 0.5]
     m = G.om(R, o, TT_) & (R["zr"] == zf)
     dep = P.capsule_union(R, m) if m.any() else Polygon()
@@ -214,7 +230,7 @@ def first_tyre(R, o, M):
         rows.append(dict(cad_area=round(ci.area, 3), dep_area=round(d.area, 3), ratio=round(d.area / ci.area, 4), dc=round(dc, 3),
                          ok=okk, cxy=(round(ci.centroid.x, 3), round(ci.centroid.y, 3))))
     extra = len(dps) - len(used)
-    ok &= extra == 0 and bool(isl)
+    ok &= extra == 0 and len(isl) == len(dps) == (2 if o.kind == "nose" else 4)
     return ok, dict(n_cad=len(isl), n_dep=len(dps), extra=extra, cad_total=round(sum(g.area for g in isl), 3), flats=rows), isl
 
 
@@ -393,6 +409,9 @@ def main():
     okc, rc, _ = first_tyre(S, o, masks[tk])
     control(f"J8-FIRST z {zf} roads of one L-wing tyre removed ({int(rem.sum())} roads; ruled 15)", okc,
             f"{rc['n_dep']}/{rc['n_cad']} islands")
+    okc, rc, _ = match_flats(S, o, zf, sh.union_all(isl[tk][1:]))
+    assert rc["n_dep"] == rc["n_cad"] == 3 and all(f["ok"] for f in rc["flats"])
+    control("J8-FIRST same tyre and CAD flat removed", okc, "3/3 islands; expected 4")
     rem2 = G.om(R, o) & (np.abs(R["zr"] - 2.12) < 0.002)
     S = G.sub(R, ~rem2)
     okz, rz = zsched_obj(S, o, EXPS[tk])

@@ -28,6 +28,8 @@ Part B (both families, COMMITTED stops - wing: PBW level, xbar climb, stub; body
   the first contact must be on the stop solid (gap of the truck minus that solid > 0); over [theta_H, theta_C] gap >= 0.020 with the
   level solid excluded within 0.5 deg of theta_H, the climb solid within 0.5 deg of theta_C, the stub never.
 Controls (must FAIL; each prints NEGATIVE CONTROL OK): (1) solid full-width front axle; (2) filled slot; (3) z_trans 3.80;
+  body (3): test the actual F3 shoulder as well as measuring the full 3.80 sweep. Compare clean vs 3.80 at the
+  wing's 55 degree detector pose only, and clean vs a sleeve down to w 2.00 in the body range at zero degrees.
   (4) cor 1.50 + lower O2.50 at dv +0.20; (5) injected 0.10 axial interference at dv +0.16 between two samples (k + 0.125);
   (6) leg mask widened to the whole lug (audit).
 """
@@ -380,10 +382,26 @@ def fmt_agg(a):
 
 
 # ------------------------------------------------------------------ Part A
+def body_f3(leg, control=False):
+    """F3: inspect the post-trim solid, not the z_trans parameter or a clipped lower-oleo section."""
+    # From above the paddle blend to below the first collar. Include the complete
+    # turned section and the -0.64 bed flat. The reference is independent of leg31.
+    zone = box(-2., 2., -2., 2., 3.59, 5.30)
+    ref = (C.cyl_z(1.15, 0, 0, 3.59, 5.20, C.Q) + C.cyl_z(1.425, 0, 0, 5.20, 5.30, C.Q))
+    ref = ref ^ box(-2., 2., -0.64, 2., 3.59, 5.30)
+    actual = leg ^ zone
+    excess, missing = (actual - ref).volume(), (ref - actual).volume()
+    name = "SWEEP-CTL3 body z_trans 3.80 F3" if control else "SWEEP-F3 body"
+    report(name, abs(excess) <= EPS_V and abs(missing) <= EPS_V,
+           f"O2.30 -> O2.85 at w 5.20, flat -0.64; excess {excess:.7f}, missing {missing:.7f} mm3", control=control)
+
+
 def part_a(fam, skins, quick=False):
     z, req = zones(fam)
     T, ti = C.truck31(fam)
     leg, li = C.leg31(HANDS[fam][0], truck=T)
+    if fam == "body":
+        body_f3(leg)
     SW = Sweeper(fam, T, leg, skins=skins, label="A")
     log(f"[A {fam}] R_T+play {r4(SW.R)} -> Lipschitz {r4(SW.Lip * STEP / 2)} per half step; zones {json.dumps({k: r4(v) for k, v in z.items()})}")
     # audit
@@ -485,6 +503,31 @@ def ctl1r(fam, T, leg, z, req):
            f"{firsts[:6]}{' ...' if len(firsts) > 6 else ''} ({len(firsts)} states); {SWr.n} evaluations", control=True)
 
 
+def body_ctl3(T, leg, L3, req, ths, sts):
+    """C31b's low V relief, not the sleeve, hit at -14.5 deg. Keep the full sweep as measured evidence."""
+    if "SWEEP-F3 body" not in RES:
+        body_f3(leg)
+    body_f3(L3, control=True)
+    sw = Sweeper("body", T, L3, z_trans=3.80, label="ctl3")
+    a = run_part(sw, "body", sts, ths[::-1], req, "ctl3", stop_on_fail=False)
+    RES["SWEEP-CTL3 body measured"] = dict(agg=a, n=sw.n, states=len(sts), angles=[ths[0], ths[-1]])
+    log(f"INFO SWEEP-CTL3 body 3.80 motion only, {ths[0]}..{ths[-1]} x {len(sts)}: {fmt_agg(a)}; {sw.n} evaluations")
+
+    # Same truck, axial and radial offsets, bearing masks and contact test in
+    # both halves of each pair. 55 is a detector exercise, NOT body travel.
+    lab, st = disk("body", CENTRE["body"])[2]   # c .095, phi 0, dv +.16
+    clean = Sweeper("body", T, leg, label="ctl3-clean")
+    sleeve = C.cyl_z(1.425, 0, 0, 2., 5.21, C.Q) ^ box(-2., 2., -0.64, 2., 2., 5.21)
+    low = Sweeper("body", T, leg + sleeve, label="ctl3-low")
+    for tag, th, bad, fault in (("3x", 55., sw, "3.80 detector only"), ("3i", 0., low, "2.00 in range")):
+        g0 = clean.gap(clean.T, th, st, clean.L)
+        g1 = bad.gap(bad.T, th, st, bad.L)
+        line = f"th {th} [{lab}] clean {g0:.7f}, fault {g1:.7f} (positive gap mm, negative overlap mm3)"
+        report(f"SWEEP-PAIR{tag} body {fault}", g0 >= REQ, line)
+        # Demand an actual intersection, not merely a small positive clearance.
+        report(f"SWEEP-CTL{tag} body {fault}", not (g1 < -EPS_V), line, control=True)
+
+
 def controls(fam, T, leg, z, req, quick=False):
     g = HANDS[fam][0]
     ths = grid(z["lo"], z["v_hi"])
@@ -517,7 +560,10 @@ def controls(fam, T, leg, z, req, quick=False):
     T2, _ = C.truck31(fam, filled_slot=True)
     ctl_sweep(f"SWEEP-CTL2 {fam} filled slot", fam, T2, leg, req, ths, sts)
     L3, _ = C.leg31(g, truck=T, z_trans=3.80)
-    ctl_sweep(f"SWEEP-CTL3 {fam} z_trans 3.80", fam, T, L3, req, ths[::-1], sts, z_trans=3.80)
+    if fam == "body":
+        body_ctl3(T, leg, L3, req, ths, sts)
+    else:
+        ctl_sweep(f"SWEEP-CTL3 {fam} z_trans 3.80", fam, T, L3, req, ths[::-1], sts, z_trans=3.80)
     T4, _ = C.truck31(fam, cor_hw=1.50)
     L4, _ = C.leg31(g, truck=T4, oleo=(2.50, 2.85))
     st4 = disk(fam, CENTRE[fam], dvs=(0.20, -0.20))
