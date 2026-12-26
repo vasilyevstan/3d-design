@@ -5603,3 +5603,111 @@ owner's photographs agree with the base:
   wedge, 14 of 14 in blind review.
 
 **NOT JUDGED:** Printing; owner acceptance.
+
+## Step 129: sill crease, R48 study
+
+[Before and after: view 3, and close-ups of the sill, the door shut and the rear end on both sides](views/r20/sill-crease-r48.jpg)
+
+Owner remark R48 "detail of the surfaces"; critic catalogue R50, item
+R50-05. In the owner's side photographs a crisp line runs along the
+bottom of the doors, where the lower sill turns under. The model
+showed only a soft dark gradient there.
+
+**Crease:** On both sides the line is a change of surface angle, not a
+groove:
+- it runs from the front wheel opening to the rear one, just below the
+  door hem seam and parallel to it, at z 8.9–9.5;
+- below it the skin turns in by 11.6–14.0° more than before, and then
+  rolls back onto the old tuck-under;
+- nothing above it moves;
+- it crosses the door shut without a break, and fades smoothly into
+  both wheel openings, so nothing ends abruptly;
+- the lower sill sits at most 0.15 mm further in.
+
+Gates: the line height is 8.87–9.46 (target 9.2 ± 0.4) and within
+0.073 mm of a straight fit. The angle jumps by at least 11.6° in three
+sections. The line shows in every column of the side views. No new
+kink appears below it, and open and non-manifold counts are
+unchanged. Script: `scripts/sill.py -- build OUT.blend cand`, run once
+after `hlwipers.py`. Controls: `gap`, a 3 mm break at the door shut,
+and `groove`, a 0.35 mm groove with abrupt ends.
+
+**Blind review:** Five model pairs (three of them 1:1 close-ups), two
+triplets with the owner's side photograph, a null and a must-lose
+control (the groove). Two fresh reviewers both called the null
+identical and rejected the groove. They preferred the candidate in
+11 of 14 and the base in 2, and once saw no difference.
+
+**Source:** published together with Step 130; see there.
+
+**NOT JUDGED:** Printing; owner acceptance. The crease is only about
+0.15 mm deep, so it may print as a change in shading rather than a
+sharp edge.
+
+## Step 130: rear wheel-arch liner ends, R48 study
+
+[Before and after: view 1, and crops of the forward end of the rear wheel opening in views 1 and 9, the two rear-quarter photograph cameras and a close-up](views/r20/rear-liner-r48.jpg)
+
+Critic catalogue R49, item S13. In the low rear three-quarter views, a
+square dark tab of the wheel-arch liner hung below the body's lower
+edge, in front of each rear wheel. The owner's photographs show a
+clean body edge there.
+
+**Liner ends:** Only the forward end of each rear liner is shortened,
+and it steps back in two stages. A new station is cut at |y| 26.2,
+and it is shortened by half as much as the outboard face. A single
+long chamfer would have opened a see-through slit. The liner now
+stays inside the opening in the rear three-quarter cameras: no liner
+pixels against the sky, down from 102 and 170.
+
+The painted lip, the body, the door shut and the liner wall move 0.
+No new see-through appears in any of seven views; the only new
+background is where the tab hung. The liner edge stays as smooth as
+before. Script:
+`scripts/arch.py -- build OUT.blend liner`, run after `sill.py`. It
+reads its cameras from `agents/ref/arch-cameras.json`. Controls:
+- `slit`, an end without the graded step: fails the see-through gate
+  with a 9 px slit;
+- `noliner`: fails the backing gate.
+
+**Blind review:** Two model pairs, two 1:1 close-ups, three triplets
+with the owner's photographs, a null and a must-lose control (the
+slit). Two fresh reviewers both called the null identical and
+rejected the slit. They preferred the candidate in 8 of 14; one
+reviewer's reasons on one image described the panels the other way
+round, which would make it 9. The photograph triplets went to the
+candidate 5 of 6. In the two close-ups, though, both reviewers
+preferred the base, 4 of 4, because of the small notch the shorter
+tab leaves.
+
+**Arch balance, not shipped:** The same item also asked to move the
+painted lip so it surrounds the tyre evenly. Three builds were tried:
+- the first left a see-through slit;
+- the second won its blind review 12 of 14, but in close-ups its lip
+  rippled and its liner edge was jagged;
+- a smooth version can move the forward shoulder at most 0.205 mm
+  before it reaches the door shut, so it gets only 35% of the way.
+
+The lip is therefore left as it was.
+
+**Source:** `Exterior-study.blend`, with Steps 129 and 130, 78 meshes
+and 11 cameras. It was repacked losslessly to 72.8 MB. SHA-256:
+`d072cde0533bf4d747a5191bde88ba70c458a2c21064cde6bfb7655ec46174ff`.
+
+**STILL-WRONG:**
+- In close-ups, a small notch of background beside the pointed body
+  corner, where the liner tab used to hang.
+- In the side views, 1 px of dark far tyre now shows at each liner
+  end.
+- The rear wheel opening is still pinched at the upper forward
+  shoulder; the door shut limits it.
+- The headlamp wiper arms are blockier than the real ones.
+- A faint shading change on the wing behind each indicator.
+- The far seal beside the mirror is 1.2 mm.
+- A shallow groove at the outer bonnet shut.
+
+The headlamp outline and lens surface, the grille slots and the
+fog-lamp recess are in progress, and a new critic catalogue (R51) is
+being written.
+
+**NOT JUDGED:** Printing; owner acceptance.
