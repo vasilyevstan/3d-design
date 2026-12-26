@@ -5054,3 +5054,52 @@ repacked losslessly to 72.6 MB. SHA-256:
 - The boot-lid edge still has its crease and shelf.
 
 **NOT JUDGED:** Printing; owner acceptance.
+
+## Step 119: headlamp field and indicator bands, R48 study
+
+[Before and after: views 2, 10 and 11, with 1:1 lamp crops](views/r20/optics-r48.jpg)
+
+Owner remark R48: "smoothness and detail of the surfaces". The critic's
+R48 catalogue (S10) found that the front lamps read as two nearly
+featureless white blocks. The owner's photographs show a broad inboard
+reflector field under the fluting and horizontal bands across the
+corner indicator.
+
+**Change:** This is a lens finish only; the lens silhouettes moved at
+most 0.00001 mm:
+- **Headlamp field:** one inboard field, 3.6 × 2.3 mm, in a slightly
+  brighter tone with a 0.45 mm soft edge. The fluting runs through it,
+  and there is no dark ring, bowl or recess.
+- **Indicator bands:** four horizontal bands across each corner
+  indicator, 0.50 mm wide at a 0.90 mm pitch. They are split onto the
+  existing lens surface, so the lens shape is unchanged.
+
+Contrast inside the lens is 0.11, against 0.76 at the lens outline,
+so the outline still dominates. Open and non-manifold edges stay 0/0,
+and there are no self-intersections. Script:
+`scripts/optics.py -- build OUT.blend`. Controls: `flat` (plain
+lenses) and `eye` (a bright recessed bowl).
+
+**Blind review:** Six comparisons (whole car at views 2, 10 and 11,
+and 1:1 lamp crops at the same three views), each beside the owner's
+front photograph. There were also a null and three must-lose
+controls: two eye bowls and one flat lens. Both fresh reviewers
+called the null identical and rejected every control:
+- the first preferred the candidate in six of six;
+- the second preferred it in five of six; it lost only the view-11
+  close-up.
+
+**Source:** `Exterior-study.blend`, 74 meshes and 11 cameras. It was
+repacked losslessly to 72.7 MB. SHA-256:
+`58a63c935a8f49751aa75175511132dc1f220dded2eb28f34a6f8a7c28d63c63`.
+
+**STILL-WRONG:** These come from the R48 catalogue:
+- a daylight slot at the side roof header (S06);
+- the missing right-hand fuel flap (S09);
+- side-moulding breaks that are too long (S07–S08);
+- bonnet dents (S01–S02);
+- the boot-lid shelf (S03–S05);
+- the far windscreen pillar seal is uneven.
+
+**NOT JUDGED:** Whether 0.4 mm gaps between the bands survive a
+0.4 mm nozzle (Phase B); owner acceptance.
