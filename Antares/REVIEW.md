@@ -4996,3 +4996,61 @@ a new dimple.
 
 **NOT JUDGED:** Exact paint code and metallic flake, which a Workbench
 render cannot show; printing; owner acceptance.
+
+## Step 118: one even windscreen seal and washer jets, R48 study
+
+[Before and after: windscreen, whole-car and 1:1 pillar views](views/r20/windscreen-r48.jpg)
+
+Owner remark R47: "windshield"; R48: "smoothness and detail of the
+surfaces".
+
+**Seal:** The near pillar read as dark, green, dark: two dark lines
+with a lit strip between them that narrowed from 0.46 mm at the foot to
+0.22 mm at the top. Every seal face of the body, front surround,
+window return and glass backing now uses one matt near-black material
+('Seal'), measured from the visible glass outline:
+- pillars: 0.80–0.96 mm along the whole length (was 0.22–0.46 mm);
+- header: 0.42 mm.
+
+A 0.5 mm painted land runs outside the seal. The cowl, its vent
+slots and the pillar foot are unchanged.
+
+**Washer jets:** The two flat specks on the bonnet are now 0.8 mm
+round domes (object `ws_jets`).
+
+No vertex moved. Open-edge and non-manifold counts are unchanged.
+Script: `scripts/windscreen2.py -- build OUT.blend`, run after
+`details.py` and `paint.py`.
+
+**Blind review:** A first version painted the folded return and
+re-rounded the top corners. Two reviewers preferred the base in every
+view: they saw green patches under the wipers and a pale slit in the
+corner. The published version was judged on six views (whole car at
+views 2, 7 and 11, the 1:1 near pillar, and two photograph triplets),
+plus a null and a must-lose control, by three fresh reviewers. All
+three called the null identical and rejected the control:
+- the first reviewer preferred it in five of six views;
+- the second preferred the base in all six;
+- the third preferred it in all six.
+
+That is 11 of 18 votes and two of three reviewers.
+
+**Also judged:** Neither change is published.
+- **Bright grille surround, v2:** it lost six of seven views to the
+  dark surround in two reviews, including the owner's front photograph.
+  It is dropped, because the owner's car does not have it.
+- **Rear quarter corner, ≤ 6 mm:** the corner is already 5.05 mm on the
+  outer skin. Tightening it further moved the side silhouette 1.3 mm
+  and folded the lid-end shut. It is dropped.
+
+**Source:** `Exterior-study.blend`, 74 meshes and 11 cameras. It was
+repacked losslessly to 72.6 MB. SHA-256:
+`611cfbc9b7e4c86cacd2fcfa786d6e431084e7420e2ab2743a416f804cb5bb03`.
+
+**STILL-WRONG:**
+- The far pillar seal is uneven (1.2–1.8 mm).
+- The seal tube reads slightly lighter than the strip beside it.
+- The lower edge of the rear bumper reads wavy in views 1 and 9.
+- The boot-lid edge still has its crease and shelf.
+
+**NOT JUDGED:** Printing; owner acceptance.
