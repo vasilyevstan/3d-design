@@ -636,3 +636,23 @@ model, the candidate and the evidence.
   but left a 1.2944 mm lever at 70.27° with the heavier fallback pin (minimum 1.30). A smaller roll and boss on the moving
   trucks restored 1.3032 mm without flattening the fixed nose tyres or adding parts. Check the sliced mass distribution at
   the extreme stop as well as at nominal angles, with both pin lengths.
+- **A session restore kills every background agent; resume from disk, not from memory.** The A380 N13 conductor died at 01:20
+  with three builders mid-task; their IDs were gone. What made a same-day resume possible: every brief, ruling, report and
+  progress log lived in files (S13 session folder, R13 run root, one `progress.log` line per step), and each new agent was told
+  exactly which files hold its predecessor's state and which hand-off it must produce. Keep that discipline on every cycle.
+- **A glued pin in a sideways-printed socket tilts about 1°, and that can decide a gravity-set gear.** N13's piston rod is pressed
+  into a socket in the fork, which prints on its side; the socket deposited with unevenly tapered walls (−2.4…−4.2° and
+  +1.5…+2.6°), so the fork sat 0.79–0.94° off axis. Invisible as position (≤ 0.084 mm at the axle), it still pushed the wing bogie's
+  world attitude outside its +5…+12° window and ended the cycle. Print joints that set a hang attitude with their axis vertical,
+  or locate them on a printed shoulder, and screen the attitude bands with the as-printed joint error before slicing.
+- **Do not set a limit without a source.** The N13 coaxiality limit (0.5° / 0.05 mm) was a guess; it cost four reader rounds
+  before the lead replaced it with what it protects (axle move at the owner camera, bogie-attitude gates with the joint error
+  applied). Write every new limit with its source (visibility in px, a functional gate, or a measured photo band).
+- **Reader definitions at sloped skins loop; settle them once.** A vertical wall band at a 25.4° belly read back
+  0.52·cos 25.4° = 0.470 as a "thin wall", then the band edge read back its own width. Define mouth walls along the skin normal,
+  exclude the closed band including its boundary, judge the lip by its wedge angle, and prove the reader with controls that fail
+  by a real margin (a 0.40 groove, a skin thinned to 0.45), in one ruling.
+- **Check the saved viewport clip before chasing z-fighting.** The owner's torn livery streaks were a 0.01 mm viewport clip start
+  saved in every screen (Blender's default 0.01 BU in a 1 BU = 1 mm file): 8,013 flicker px at the owner camera against 30 px at
+  1 mm. Two geometry tries on the coincident faces failed first. Save every view and camera at clip start 1 mm / end 2000 mm and
+  gate it after a reopen with Load UI on.

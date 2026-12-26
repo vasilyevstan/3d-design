@@ -2,6 +2,16 @@
 
 ![The A380 rotating off its white swan-neck stand, nose up 10 degrees, main bogies hanging front-low](views/stand-ams.png)
 
+**N13 (26 Dec): the extended take-off gear was built and measured, but it is not shipped; the viewport streaks are fixed.** The owner wrote "I do not see any changes in the new model" about N12, with a screenshot of the gear and tail.
+- **Torn streaks on the livery: fixed in the blend.** Every 3D view and camera in the N12 blend was saved with clip start 0.01 mm. At that setting the coincident colour patches (fin, titles, windows, cowls) flicker against the white skin, and that is the tearing in the owner's screenshot. The blend now saves clip start **1 mm** / clip end 2000 mm. Measured at the owner's camera inside the colour masks, the flicker falls from **8,013 px to 30 px**. No mesh changed: all 120 objects in both scenes are identical, and only two ortho cameras moved along their own line of sight. The coincident display faces themselves remain (next cycle). **If you open the blend with Load UI off, or open a new 3D view, set View ▸ Clip Start to 1 mm.**
+- **Extended gear: a measured no-go, so N12 stays the print kit.** N13 built sliding oleos that drop under gravity on the stand and compress on the table. The body-gear receivers were cut into P1F and the wing-gear tracks into P2; both slices and the 10-plate kit pass their gates. At the owner's camera the hubs drop **2.3–2.7 mm** and **2.6–2.9 mm** of piston shows, against 0.2 mm on N12. It fails one binding gate: the wing bogie's world attitude has to stay within +5…+12°. With the measured tilt of the sideways-printed fork socket (0.8–0.9°) it reads **4.585…12.029°** (WR) and **4.663…11.191°** (WL). A stop-pad re-angle cannot fit a 7.44° spread into a 7° window, so the panel's stop rule applies: [owner board](views/n13/owner-board-N13-g8b.png), details in [REVIEW.md](REVIEW.md).
+
+![Owner board: N12 as published, N13 extended on the stand and N13 on the table, at the owner's camera, with the measured drops and the failing margins](views/n13/owner-board-N13-g8b.png)
+
+| Viewport clip 0.01 mm (left) against 1 mm (right): fin | Titles and windows |
+| --- | --- |
+| ![Fin at clip 0.01 against 1 mm](views/n13/clip-side-red-fin.png) | ![Titles at clip 0.01 against 1 mm](views/n13/clip-side-charcoal-titles-windows.png) |
+
 **N12 (kit-n12): a take-off pose that clears the runway, and main bogies that hang the way the real ones do.** The owner wrote: "at landing and takeoff the plane will hit the ground with the tail", and doubted the rear-gear configuration. Both were right.
 - **No tail strike.** In N11's 14.88° pose the aft body lay **5.47 mm below** a horizontal runway plane tangent to the lowest main tyre: on a runway, the tail would have touched first. This is the model's wheel-contact rotation test, not a certified operating limit of the real aircraft. Published A380 figures (FCOM DSC-20-20-50, as quoted in training summaries) put the tail-strike attitude at 11.5° with the main gear compressed and 13.5° fully extended. N12 uses a nominal **10°** display attitude. The aft body clears the runway plane by **+3.00 mm** as displayed; over the stand's whole seat range (9.70–10.25°) with the bogies ±0.5° off their stops it clears by at least **+2.432 mm** on the final blend and **+2.377 mm** on the packed G-code (the gate of record).
 - **Bogies front-low, like the photographs.** Camera-solved take-off photographs of real A380s (Lufthansa D-AIMA at Stuttgart, Emirates A6-EOC at Los Angeles) show the wing bogies tilted **front wheels down** (projected axle lines about +5° to +12°) and the body bogies much nearer level. N11 hung them rear-low at −11.2°, chosen in N10 on two reference photographs that do not hold up (one aircraft was still rolling, the other photograph is blurred), so that basis is withdrawn. N12 hangs the wing bogies at **+7.8°** and the body bogies at **+2.1°** (world frame on the stand). On the table they still swing flat.
@@ -108,7 +118,7 @@ Without the optional C1 coupons the kit is 54.42 h and 684.64 g (plate accountin
 SHA-256:
 - `AirbusA380.gcode.3mf` `e62fb58e474175e66316fc5b614d0ebef8f07e5f8e86e1579f670082cfab1ee0` (kit-n12)
 - Plate G-code: P1F `669ed9a8…`, P1A `39acff1c…`, P2 `bf56fa76…`, P3 `6f5341ca…`, G1W `a6b8766a…`, G1A `a422e370…`, STAND `c9802683…`, C1 `34a4aae2…`, P0 `bdb49cff…`. P1F, P1A, P2 and G1W are byte-identical to N11 (kit-b18).
-- `AirbusA380.blend` `cee0dadfc28e0498c941d5cde2d855df689c7bac106b25c9e106ded67cc94806` (inspection file only).
+- `AirbusA380.blend` `b2879afda9818076dbf1d2269982e96e1c75975971614e3746a96cdd9d62f4ba` (inspection file only; N13 re-save of N12's `cee0dadf…` with viewport and camera clip settings only, see [data/n13/publish-manifest.sha256](data/n13/publish-manifest.sha256)).
 
 Per-file hashes for everything published in N12 are in [data/n12/publish-manifest.sha256](data/n12/publish-manifest.sha256) (run `shasum -a 256 -c data/n12/publish-manifest.sha256` from `AirbusA380/`). The slot and plate map is [data/n12/SLOT-PLATE-MAP.md](data/n12/SLOT-PLATE-MAP.md).
 
@@ -255,6 +265,11 @@ The pivot pin sits 2.10 mm aft of each bogie's mid-wheelbase, inside the bogie (
 
 The lead's final rulings list these as shipped exceptions (N12 on kit-n12; N11 ACCEPTED on kit-b18; N10 on kit-b15G).
 
+### New in N13 (blend only)
+
+1. **Viewport clip.** The blend saves every 3D view and camera at clip start 1 mm / clip end 2000 mm (it was 0.01 / 1000). Flicker inside the owner-camera colour masks falls from 8,013 px to 30 px (gate ≤ 40). The coincident white faces under the colour patches remain; that geometry fix is for a later cycle. With Load UI off, or in a new 3D view, set View ▸ Clip Start to 1 mm.
+2. **Extended gear not shipped.** The static legs of N12 disclosure 3 remain. N13's sliding oleos are documented in [REVIEW.md](REVIEW.md) and `data/n13/`.
+
 ### New in N12
 
 1. **Bogie direction.** On the stand the wing bogies hang front-low at +7.8° and the body bogies at +2.1° (world frame). The reported axle-line angles in the photographs are projected image-plane angles: D-AIMA wing +11.8 / +10.8°, body +0.6 / −2.4°; A6-EOC wing +6.2 / +4.7°, body −1.3 / −2.4°. They are not the model's world-frame hang angles. The photographs support front-low wing bogies and body bogies much nearer level; they do not establish one universal attitude for every flight phase, so the body bogies are kept nearly level on purpose. N10 and N11 hung all four rear-low at −11.2° (the owner's N10 choice, made on photographs that turned out to be a rolling aircraft and a blurred frame). The rear-low alternative (**N12-RL**: N11's gear plates on the N12 stand, −6.4° world, also clear of the tail, no new slicing) is packed and available on request; it reads −9° to −9.6° against the same photographs.
@@ -375,6 +390,8 @@ Scale: the 72.73 m overall length gives 1:200 at 363.65 mm, a 398.75 mm span. N1
   - `publish-manifest.sha256`: SHA-256 of every published N12 file, relative to `AirbusA380/`.
 - `scripts/n12/air/`: the stand, P3 and kit chain. See [scripts/n12/air/README.md](scripts/n12/air/README.md).
 - `scripts/n12/gear/`: the gear (front-low pads), blend, tail-strike and render chain. The chain is in `scripts/n12/gear/publish/`; see [data/n12/gear/README-rebuild.md](data/n12/gear/README-rebuild.md).
+- `scripts/n13/`: the N13 extended-gear study (not shipped). `gear/` sliding oleos and gates, `air/` the P1F body-gear receivers and P2 wing pockets with their CAD and deposited gates, `kit/` the kit-n13 pack (`pack_n13.sh`), `display/` the viewport clip fix (`apply_clip.py`, gate `gate_clip.py`, see `display/HANDOFF-clip.md`). The rulings, reports and gate records are in `data/n13/rulings/`.
+- `data/n13/publish-manifest.sha256`: SHA-256 of every file published in N13, relative to `AirbusA380/`.
 - Earlier chains (N2–N11) stay in `scripts/` and `data/`; N11 is at commit `3831aa5`.
 
 Tools: Python 3.12 with `manifold3d`, `trimesh`, `shapely` and `scipy`; the Bambu Studio CLI; Blender 5.2. The scripts carry the build machine's absolute paths; edit them before rerunning.

@@ -8,6 +8,76 @@ Four independent reviewers judge each candidate on the same artifacts:
 
 A builder implements each binding correction with a gate and a negative control. The process is described in [aircraft-experts/PROCESS.md](../aircraft-experts/PROCESS.md). Newest candidate first.
 
+## Candidate N13: extended take-off gear (measured NO-GO, not shipped) and the viewport clip fix (shipped in the blend)
+
+Owner's words after N12: "I do not see any changes in the new model" (screenshot of the gear, aft body and tail at a low port camera, showing torn streaks on the livery).
+
+**Verdict: NO-GO for the extended gear under the lead's stop rule (C15.5, then C16); N12 stays the print kit (`e62fb58e…`). The blend is re-saved with the B6 viewport clip fix only (`b2879afd…`, N12 geometry unchanged).** Rulings and reports: [data/n13/rulings/](data/n13/rulings/) (brief, round-1 reviews by lead, challenger, defender and critic, votes, ruling R0–R11, amendments 1–5, closing ruling with C16).
+
+**What N13 tried (ruling R1–R10).** Each main gear became a captive, free-sliding oleo:
+- **Parts:** a white gland tube, a round alloy piston with a keyed head, and a white tenon cap.
+- **Stroke:** W 2.70 mm and B 2.40 mm.
+- **Stand and table:** gravity extends the oleos on the stand; on the table the aircraft's weight compresses them to N12's static height, with all 22 tyres down.
+- **Unchanged:** pitch stays 10°, the nose stays N12 (static), and there are no springs, detents or swaps.
+
+**What was built and passed:**
+- **Body gear (B), hand-off v6-final `2cd22d12…`:**
+  - The B gear needed a deeper receiver in P1F: a full-section 7.76 × 3.14 mm pocket up to a flat bridged roof at Z 18.08, with the tube flush in the skin.
+  - The head is 6.20 × 1.58 mm, with a running gap of 0.16 mm per side.
+  - Gates: G-YAW free 3.64° (limit 4.64° with install yaw), G-TILT 2.90°, G-EXTEND 2.99, G-SEAT-SEQ 1.86, BOGIE-DIR 1.769, G-ROBUST 2.98, INSERT 0.100, G-FLUSH 0.000.
+  - G-LIP 63.9°, with the mouth wall read along the skin normal (B19/B20).
+- **Wing gear (W), hand-off `c3759b60…` (amend3):** the head track moved into a pocket in each wing on P2 (5.16 × 3.16 mm). L 9.08, tilt 2.31°, yaw 0.78 mm tyre move against a 0.80 limit; 33 controls fail as required.
+- **P1F** `ee27a449…`: 21:41:50 / 240.92 g / 192 changes.
+- **P2** `090c19f0…`: 8:48:09 / 106.58 g / 0 changes.
+- **Deposited checks on P1F and P2:**
+  - skin G-REROUTE PASS, with K-BUMP2 and K-HOLE failing;
+  - walls 0.521 mm against ≥ 0.45;
+  - lip 58.7°;
+  - roof spread 0.000 mm, with no support in the pockets;
+  - W install yaw 0.000° / 0.012°;
+  - P1A and P3 byte-identical to kit-n12.
+- **Gear plates** (G1W, G1A, plus P0 split into P0W white and P0A alloy): 3:20 h / 40.5 g / 81 changes against a 4:15 / 48 / 95 cap. Per-hand fork bores are BR +0, BL +0.020 and W +0. Every pivot gate passes on all four hands.
+- **kit-n13** `e58bb7d5…` (not shipped): 10 plates, 54.85 h / 687.16 g / 690 changes / 4 colours.
+  - KIT-CHAIN, BYTE-ID, caps, OBJ-SINGLE and KIT-MATCH (sources) pass.
+  - A Bambu CLI re-slice of G1A keeps the colours per object.
+
+**Why it does not ship:**
+- **The fork joint.** The rod is pressed and glued into a socket in the fork, and the fork prints on its side. The socket deposits with unevenly tapered walls, so the fork sits tilted by **0.79–0.94°** (g7).
+- **What the tilt costs visibly.** The lead replaced the unsourced G-COAX limit with what that tilt costs: an axle move of ≤ 0.084 mm (≤ 0.37 px at the owner's camera) passes.
+- **Where it fails.**
+  - After one bounded stop-pad try (C16: WR pads +0.40°, BL −0.45°, BL seat flat 5.50), G-STOP and G-ROBUST pass.
+  - The wing-bogie world band +5…+12° then reads **WR 4.585…12.029°** and **WL 4.663…11.191°**.
+  - The WR spread of 7.44° is wider than the 7° window, so no pad angle fits it; only a smaller socket tilt would.
+  - The stop rule gives a final no-go.
+
+**At the owner's camera** (N12 → N13 as built; [board](views/n13/owner-board-N13-g8b.png)):
+
+| Measure | WR / WL | BR / BL |
+| --- | --- | --- |
+| Hub drop | 2.68 / 2.66 mm | 2.36 / 2.34 mm |
+| Bare piston | 0.20 → 2.90 mm | 0.20 → 2.60 mm |
+| Body-gear rear tyre to the belly | — | 1.32 → 3.66 / 3.72 mm |
+
+**Shipped in this cycle: the viewport clip (ruling B6).**
+- **Cause of the streaks.** Every 3D view in all 9 screens of the N12 blend was saved at clip start 0.01 mm. Masked flicker at the owner camera reads **8,013 px** (fin 4,383, titles and windows 1,641, nacelles 1,989), against **30 px** at 1 mm.
+- **Fix.** `apply_clip.py` sets every view and camera to 1.0 / 2000 mm.
+- **G-CLIP results.**
+  - (i) 10 views and 5 cameras PASS after a reopen with Load UI on;
+  - (ii) PASS;
+  - (iii) 30 px ≤ 40.
+- **Controls.** N12 as saved fails (i) and (iii); one view left at 0.01 mm fails (i); a same-clip repeat reads 0 px.
+- **No geometry change.** KIT-MATCH 115/115, and 0 of 115 mesh digests differ. The conductor's own check finds all 120 objects in both scenes identical, except two ortho cameras moved along their own line of sight. The blend still opens in the Stand scene.
+- **Not fixed.** The two display z-fight tries (a face split, and a +0.02 mm offset) failed and were not shipped; G-NO-ZFIGHT stays FAIL and is disclosed.
+
+**Owner choices** (board, bottom):
+1. Ship N12 unchanged, the default now in force, with the clip fix in the blend.
+2. Override, and accept N13 as built with the wing-bogie margin (up to 0.42° flatter than the window) disclosed. Kit-n13 is packed and ready.
+3. Ask for a W fork fix: a socket printed so that it does not tilt, then one G1A re-slice. This needs a tilt fix, not a pad re-angle.
+
+**Panel record.** The conductor session restarted at 01:20 and every agent was lost. The work resumed with fresh agents (lead, gear-B, gear-W, airframe, display builders), reusing all files on disk. Of the lead's rulings, amend3 moved W into the wing, amend4 has B7–B20, amend5 has C1–C15, and the closing ruling adds C16. No gate threshold was lowered. Retired items:
+- **Controls:** the μ 0.60 probe and the offset and grown-pocket wall controls, as non-discriminating.
+- **G-COAX:** replaced by its visible and functional consequences, because its 0.5° / 0.05 mm limit had no source.
+
 ## Release candidate N12 / kit-n12: 10° stand without a tail strike, front-low bogies
 
 Owner's words after N11: "I am not sure that rear gear in the correct configuration, also it does not seem that proportions are correct … at landing and takeoff the plane will hit the ground with the tail." The N10 must-haves stay bound: the take-off pose on the stand with the main bogies swinging free, and the same model level on a table with all 22 tyres down.
