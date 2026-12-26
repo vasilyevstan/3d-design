@@ -35,6 +35,13 @@
     "ctl_break": "crown patch +0.2 mm, one bead triangle deleted, bead rings 0-20 pushed 0.3 mm into the body, a 4 x 4 mm hole in the boot deck; must fail the static, manifold, intersection and see-through gates"
   },
   "break": {"crown": [0, 0, 1.5], "bump": 0.2, "rings": [0, 20], "push": 0.3, "hole": [56, 2, 4]},
+  "flush": {"eps_top": 0.015, "eps_bot": 0.008, "smin": 0.02, "t_min": 0.006, "lip_clear": 0.08, "glass_probe": 0.03,
+    "skin_fit": {"from": 0.05, "to": 0.6, "step": 0.05, "deg": 2}, "smooth_rings": 2, "backoff": 0.85, "backoff_taper_rings": 6, "backoff_iter": 40,
+    "dark_bands": [0, 5], "dark_sides": {"bands": [0, 6], "rings": [186, 1254]},
+    "proud_from": 6, "ctl_lip_mm": 0.1, "ctl_dark1_bands": [0, 11],
+    "gates": {"lip_ring_step": 4, "lip_band_mm": 0.2, "junction_mm": 0.05, "chord_out_mm": 0.1, "lip_fit": {"from": 0.1, "to": 0.8, "step": 0.05, "deg": 2}, "lip_p95_max_mm": 0.03,
+      "lip_zones": {"top": [[0, 186], [1254, 1440]], "sides": [[186, 430], [1010, 1254]], "deck_corners": [[430, 510], [930, 1010]], "deck": [[510, 930]]},
+      "seal_median_mm": [0.25, 0.35], "seal_p90_max_mm": 0.40}},
   "premise": {
     "camera": "photo-rear-left (owner's car, registered RMS 0.09 mm, ~9.9 px/mm at the screen top)",
     "seal": {

@@ -6204,3 +6204,96 @@ line, the front bumper ends, the windscreen pillar tops and the fog
 lens are in progress.
 
 **NOT JUDGED:** Printing; owner acceptance.
+
+## Step 137: flush rear-window bead, R48 study
+
+[Before and after: 1:1 close-ups of the boot deck edge, the pillar and the deck corner](views/r20/rear-bead-flush-r48.jpg)
+
+Owner remark R48 "work on smoothness and detail of the surfaces";
+follow-up to Step 132. Step 132 painted the outer half of the
+rear-window bead in body colour, leaving a thin dark seam. That outer
+half still stood up to 0.29 mm proud of the body (p95; 0.47 mm at the
+deck corners). In 1:1 close-ups it read as a second contour, a raised
+lip beside the seam, along the deck, the pillars and the top of the
+window. In the owner's photographs the surround is one thin dark seal.
+
+**Flush bead:** A new `flush` mode lowers the bead's outer half to the
+body surface, ring by ring. It moves only bead vertices, at most
+0.30 mm (median 0.09 mm), and repaints the dark seam a little wider.
+- The lip is gone along the top of the window: p95 0.019 mm.
+- It is 0.056 mm on the sides and 0.037 mm on the deck.
+- At the deck corners the body and the frames turn fast, so a fully
+  flush bead would cross the body. There 55 rings are eased part-way
+  back, and the corners keep a 0.20 mm lip (was 0.47 mm).
+- The visible seam is now 0.27 mm (median, view 1) and 0.30 mm (view
+  9), against 0.19 and 0.23 mm before.
+
+Gates:
+- seam width: median 0.25–0.35 mm and p90 at most 0.40 mm in views 1
+  and 9 (pass);
+- lip step: p95 at most 0.03 mm (fails at the sides, deck and deck
+  corners, see above);
+- nothing outside the bead moves or is repainted, and the glass crown
+  is unchanged;
+- topology unchanged and no crossing triangles;
+- no new background at 19 cameras. Where the old proud bead stood
+  above the pillar and deck outline, the outline now retreats onto
+  the body; this is allowed only inside the old bead's footprint.
+
+Script: `scripts/rearglass.py -- build OUT.blend flush`, run after
+`seal` (last in the build order). Numbers are in the `flush` block of
+`agents/ref/rearglass.json`; the gates come from `-- measure` and
+`compare BASE.json OUT.json OUT.gates.json flush`. Controls, each
+failing its gate:
+- the present file fails the lip step (0.289 mm) and both seam widths;
+- a bead 0.1 mm proud fails the lip step (0.163 mm), the crossing and
+  see-through gates;
+- the widest dark ring this bead can show fails the seam width (0.42
+  and 0.46 mm);
+- a deliberately broken file fails every gate.
+
+**Blind review:** Three photograph triplets, two of them at 2×;
+whole-car pairs in views 1 and 9; two 1:1 close-ups; a null; and a
+must-lose control (the whole bead pale). Two fresh reviewers both
+called the null identical and rejected the control. Both preferred
+the flush bead in all 7 comparisons (14 of 14), including all 3
+photograph triplets each.
+
+**Source:** `Exterior-study.blend`, with Step 137, 77 meshes and 11
+cameras. It was repacked losslessly to 77.8 MB. SHA-256: `eee32f10eadbdfa74e5a63292821933d3400055256d4f3ce07598dc93f709a03`.
+
+**STILL-WRONG:**
+- Each rear-window deck corner still looks thickened: a 0.20 mm lip,
+  a small shading dent and a short slit beside it. Reviewers also saw
+  a small kink in the lower seam near one corner. The builder's own
+  reading of the photograph puts the seam at 0.20–0.25 mm, a little
+  thinner than the new 0.27–0.30 mm.
+- The top edge of the rear glass is slightly wavy.
+- Seen alone under studio light the new green reads slightly cyan;
+  under daylight the owner's photographs measure cooler still.
+- The door-handle lever's top highlight is dimmer than the
+  photograph's, and at whole-car size one reviewer saw squarish
+  corners on the plate below the lever.
+- At 1:1 the top corner of each windscreen pillar is untidy: small
+  jagged glass fragments and a bright slit beside the dark seal. Small
+  glass slits remain at the rear pillar tops: 1 px in view 11 and 4 px
+  in a front three-quarter camera.
+- A kink in the lower seal boundary at the roof edge seen from the
+  near side, and a faint ripple along the roof rail.
+- In 1:1 three-quarter close-ups, the grille's cavity walls beside each
+  upright show as black bands, and straight ahead the opening's outer
+  walls show as a doubled dark line at each end.
+- At whole-car size the larger pale fog lens can read as a plain patch.
+- In close-ups, a small notch beside the pointed body corner behind
+  the rear wheel opening.
+- The headlamp wiper arms are blockier than the real ones.
+- A faint shading change on the wing behind each indicator.
+- The far seal beside the mirror is 1.2 mm.
+- A shallow groove at the outer bonnet shut.
+- The boot lid's side shut line is a pale hairline where the
+  photographs show a dark line.
+
+The bonnet shut lines, the boot lid's side shut line, the front bumper
+ends, the windscreen pillar tops and the fog lens are in progress.
+
+**NOT JUDGED:** Printing; owner acceptance.
