@@ -1,12 +1,15 @@
 """Body colour (owner remark R48): dark bottle green, with body-colour bumpers and mirror housings.
 
     Blender -b BASE.blend --python-exit-code 1 -P paint.py -- build OUT.blend [--rgb R,G,B]
+    Blender -b X.blend    --python-exit-code 1 -P paint.py -- tint OUT.blend --rgb R,G,B   # recolour only
     Blender -b X.blend    --python-exit-code 1 -P paint.py -- ids DIR      # parts left black shown in magenta
 
 The paint is the material 'Matte'; --rgb sets its sRGB colour (default PAINT). The bumper skins, the
 chin spoiler and the bumper zones of `body` move from 'Rubber' (shared with the tyres) to the paint;
 the mirror housings move from 'Sill' to the paint. Tyres, grilles, lamps, trim and glass are untouched.
 Faces are chosen by material and position only, so the script runs on any base.
+`tint` sets only the colour of 'Matte' (base and viewport) and moves no faces, so it is safe on a file
+that later steps have changed; re-running `build` there could repaint parts those steps own.
 """
 import os
 import sys
@@ -47,16 +50,28 @@ def move_faces(obj, src, dst, keep=None):
     return int(sel.sum())
 
 
-def build(out, rgb):
+def set_colour(rgb):
     import bpy
     mat = bpy.data.materials['Matte']
     lin = to_linear(rgb)
     mat.diffuse_color = (*lin, 1.0)
-    if mat.use_nodes:
+    if mat.node_tree:
         for nd in mat.node_tree.nodes:
             if nd.type == 'BSDF_PRINCIPLED':
                 nd.inputs['Base Color'].default_value = (*lin, 1.0)
-    R = {'paint_srgb': list(rgb), 'paint_linear': [round(float(v), 5) for v in lin]}
+    return {'paint_srgb': list(rgb), 'paint_linear': [round(float(v), 5) for v in lin]}
+
+
+def tint(out, rgb):
+    import bpy
+    R = set_colour(rgb)
+    print('TINT', R)
+    bpy.ops.wm.save_as_mainfile(filepath=out, compress=True)
+
+
+def build(out, rgb):
+    import bpy
+    R = set_colour(rgb)
     for name in BUMPER_OBJECTS:
         o = bpy.data.objects[name]
         R[name] = move_faces(o, slot(o, 'Rubber'), slot(o, 'Matte'))
@@ -88,15 +103,19 @@ def ids(d):
 
 
 def main(argv):
+    rgb = PAINT
+    if '--rgb' in argv:
+        rgb = tuple(float(v) for v in argv[argv.index('--rgb') + 1].split(','))
     if argv[0] == 'build':
-        rgb = PAINT
-        if '--rgb' in argv:
-            rgb = tuple(float(v) for v in argv[argv.index('--rgb') + 1].split(','))
         build(argv[1], rgb)
+    elif argv[0] == 'tint':
+        if '--rgb' not in argv:
+            raise SystemExit('tint needs --rgb R,G,B')
+        tint(argv[1], rgb)
     elif argv[0] == 'ids':
         ids(argv[1])
     else:
-        raise SystemExit('usage: build OUT.blend [--rgb R,G,B] | ids DIR')
+        raise SystemExit('usage: build OUT.blend [--rgb R,G,B] | tint OUT.blend --rgb R,G,B | ids DIR')
 
 
 if __name__ == '__main__' and '--' in sys.argv:

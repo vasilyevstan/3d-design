@@ -6116,3 +6116,91 @@ shoulder, the front bumper ends and the windscreen pillar tops are in
 progress.
 
 **NOT JUDGED:** Printing; owner acceptance.
+
+## Step 136: body green, R48 study
+
+[Before and after: views 1, 3 and 11, whole car](views/r20/paint-green-r48.jpg)
+
+Owner remark R48 "select the correct green color"; critic catalogue
+R52, item R52-01. Step 117's paint, sRGB 27, 46, 40, renders at hue
+160° on the lit doors and wings: a warm pine green. White-balanced on
+neutral areas (a wall, asphalt, silver wheels) and measured on lit,
+non-reflecting panels only, the owner's photographs give a cooler
+green: hue 173–206°, median about 191°, saturation about 0.28.
+Patches reflecting sky reach 210–220° and were left out.
+
+**Colour:** The body paint `Matte` is now sRGB 29, 46, 46. It renders
+at hue 180° on the lit doors and wings at the same darkness: luma
+within 2 % of the old paint. Only the colour of `Matte` changes: no
+face changes material and nothing moves, so the bumpers, chin spoiler
+and mirror housings stay in the body colour. The model sits at the
+green end of the photographs' range on purpose. Under the studio light,
+with no sky to reflect, a hue near 192° reads slate rather than dark
+green, and the owner's car is "dark green (almost black)" (Step 1).
+
+Gates:
+- hue 170–200° on the lit doors and wings;
+- luma within 10 % of the old paint;
+- identical material maps and geometry, and no changed pixel outside
+  the paint.
+
+Script: `scripts/paint.py -- tint OUT.blend --rgb 29,46,46`, run last.
+The new `tint` mode sets only the colour of `Matte`; re-running
+`build` on a later file could repaint parts that later steps own.
+Controls, each failing its gate:
+- the old paint fails the hue gate (160°);
+- a blue paint, sRGB 34, 43, 55 at hue 215°, fails the reads-green
+  limit;
+- a teal at twice the luma fails the luma gate.
+
+**Blind review:** The builder made three greens at equal darkness:
+hue 172°, 180° and 192°. The set held four photograph triplets
+against the old paint, two model-only pairs, three rankings of the
+three greens against photographs, a null and a must-lose control (the
+blue paint). Three fresh reviewers all called the null identical and
+rejected the blue. They preferred the 180° green in 6 of the 9
+photograph-triplet votes. It ranked best of the three greens (summed
+places 16, against 19 for each of the others). Without a photograph
+beside it, all 6 model-only pair votes went to the old paint, which
+reads more plainly green on its own. The photograph triplets carry the
+likeness, so 180° ships.
+
+**Source:** `Exterior-study.blend`, with Step 136, 77 meshes and 11
+cameras. It was repacked losslessly to 77.8 MB. SHA-256: `66a7d0e63c30400b115a693829e1f1de9ebc8218a303306985966596ae70f8f9`.
+
+**STILL-WRONG:**
+- Seen alone under studio light the new green reads slightly cyan;
+  under daylight the owner's photographs measure cooler still.
+- The door-handle lever's top highlight is dimmer than the
+  photograph's, and at whole-car size one reviewer saw squarish
+  corners on the plate below the lever.
+- At 1:1 the top corner of each windscreen pillar is untidy: small
+  jagged glass fragments and a bright slit beside the dark seal. Small
+  glass slits remain at the rear pillar tops: 1 px in view 11 and 4 px
+  in a front three-quarter camera.
+- A kink in the lower seal boundary at the roof edge seen from the
+  near side, and a faint ripple along the roof rail.
+- In 1:1 three-quarter close-ups, the grille's cavity walls beside each
+  upright show as black bands, and straight ahead the opening's outer
+  walls show as a doubled dark line at each end.
+- In 1:1 close-ups the body-colour outer half of the rear-window bead
+  shows as a faint raised lip beside the thin seam at the top of the
+  window and at the deck corners; the seam is about 0.2 mm along the
+  sides against the photograph's 0.3 mm.
+- The top edge of the rear glass is slightly wavy, and the deck corners
+  have a small shading dip.
+- At whole-car size the larger pale fog lens can read as a plain patch.
+- In close-ups, a small notch beside the pointed body corner behind
+  the rear wheel opening.
+- The headlamp wiper arms are blockier than the real ones.
+- A faint shading change on the wing behind each indicator.
+- The far seal beside the mirror is 1.2 mm.
+- A shallow groove at the outer bonnet shut.
+- The boot lid's side shut line is a pale hairline where the
+  photographs show a dark line.
+
+The rear-window bead, the bonnet shut lines, the boot lid's side shut
+line, the front bumper ends, the windscreen pillar tops and the fog
+lens are in progress.
+
+**NOT JUDGED:** Printing; owner acceptance.
