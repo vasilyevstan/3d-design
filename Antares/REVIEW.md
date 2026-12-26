@@ -6573,3 +6573,110 @@ The boot lid's side shut line and the windscreen pillar tops are in
 progress.
 
 **NOT JUDGED:** Printing; owner acceptance.
+
+## Step 141: boot-lid side shut line, R48 study
+
+[Before and after: the boot-lid side shut at the rear three-quarter camera and in two 1:1 close-ups](views/r20/boot-shut-r48.jpg)
+
+Owner remark R48 "detail of the surfaces"; critic catalogue R51, item
+R51-04. The body already carried the shut groove along each side of the
+boot lid: along the top, over the shoulder and down the rear face to
+the lamps. It was 0.22–0.27 mm wide but only 0.04–0.07 mm deep, and it
+rendered as a pale hairline. The owner's photographs show a crisp dark
+line.
+
+**Seam:** The groove is deepened to 0.28 mm, along the same path and at
+the same width. A separate thin insert, `seam_core`, sits in it, built
+along the smoothed path so its edges are smooth curves:
+- a body-colour overlay out to 0.16 mm, covering the groove lip;
+- a shallow bevel into a narrow dark slot, 0.15 mm wide at the top and
+  tapering towards the floor so that no floor glint shows where the
+  shoulder turns.
+At 1:1 it reads as one thin dark line. A first version (v1) painted the
+whole groove dark; it read as a heavy black stripe with stepped edges
+and lost every 1:1 close-up, so it was not shipped. Making the shoulder
+ridge crisper was also dropped: measured, the ridge is already
+0.8–1.4 mm in radius.
+
+Gates:
+- groove depth 0.2–0.4 mm at 200 stations (0.277–0.285 mm);
+- no body vertex moves outside the seam zone (max move 0.232 mm), no
+  other object changes;
+- no new open or non-manifold edges; no crossing faces;
+- no see-through pixels at 12 cameras;
+- at four 1:1 close-ups: a single dark line, no side lobes, edges
+  within 0.5 px of a smooth curve, core width 0.08–0.17 mm
+  (0.151–0.156 mm), no gaps or flecks;
+- at both rear photograph cameras and view 9: line contrast at least
+  twice the base, with no dashes.
+
+Script: `scripts/tailshoulder.py -- build OUT.blend seam2`, then
+`measure` on base and result and `compare`. Path and limits are in
+`agents/ref/tailshoulder.json`. Controls, each failing its gate:
+- the present file fails depth (0.05 mm), the single line and the
+  photograph contrast;
+- v1 fails edge straightness (2.6 px) and width (0.26 mm);
+- dark hairlines either side of the line fail the single-line gate;
+- the slot repainted body colour every 2 mm fails continuity and the
+  dash gate;
+- the groove driven to 0.8 mm fails depth;
+- a roof dip, a deck hole and a groove through the inner skin fail the
+  zone, manifold, crossing and see-through gates.
+The gates were run again on Step 140's file: all pass with the same
+values.
+
+**Blind review:** Two photograph triplets, a model pair in view 9, four
+1:1 close-ups, a null and a must-lose control (dark hairlines either
+side). Both reviewers called the null identical and rejected the
+control. One preferred the new line in all 7 comparisons. The other
+preferred it in 5, choosing the base in one photograph triplet and in
+view 9. Total 12 of 14, with all 8 close-ups and 3 of 4 photograph
+triplets.
+
+**Source:** `Exterior-study.blend`, with Step 141, 76 meshes and 11
+cameras. It was repacked losslessly to 79.8 MB. SHA-256: `efa59d0d0ae4b06016312ea8a2a1abd35f102fec5b1d75d5063b09204c44dff1`.
+
+**STILL-WRONG:**
+- At each front bumper end the top of the new edge comes to a small
+  pointed kink where it meets the arch lip, and lower down the dark
+  arch paint shows a step and a conspicuous dark wedge in close-ups.
+- In 1:1 close-ups the fog-lens flutes are broader and more regular
+  than the photograph's, the bright end clips look oversized, and the
+  lens has no sharp glint like the photograph's.
+- Each rear-window deck corner still looks thickened: a 0.20 mm lip,
+  a small shading dent and a short slit beside it. Reviewers also saw
+  a small kink in the lower seam near one corner. The builder's own
+  reading of the photograph puts the seam at 0.20–0.25 mm, a little
+  thinner than the new 0.27–0.30 mm.
+- The top edge of the rear glass is slightly wavy.
+- Seen alone under studio light the new green reads slightly cyan;
+  under daylight the owner's photographs measure cooler still.
+- The door-handle lever's top highlight is dimmer than the
+  photograph's, and at whole-car size one reviewer saw squarish
+  corners on the plate below the lever.
+- At 1:1 the top corner of each windscreen pillar is untidy: small
+  jagged glass fragments and a bright slit beside the dark seal. Small
+  glass slits remain at the rear pillar tops: 1 px in view 11 and 4 px
+  in a front three-quarter camera.
+- A kink in the lower seal boundary at the roof edge seen from the
+  near side, and a faint ripple along the roof rail.
+- In 1:1 three-quarter close-ups, the grille's cavity walls beside each
+  upright show as black bands, and straight ahead the opening's outer
+  walls show as a doubled dark line at each end.
+- In close-ups, a small notch beside the pointed body corner behind
+  the rear wheel opening.
+- A faint shading change on the wing behind each indicator.
+- The far seal beside the mirror is 1.2 mm.
+- A shallow groove at the outer bonnet shut. A cleaner single shut
+  line was tried three times; its tapered ends kept showing a double
+  line at 1:1, so it was not shipped.
+- The boot lid's side shut line is faint at whole-car size; in 1:1
+  close-ups a faint second highlight edge shows at the bend; and in
+  the right rear photograph its middle run sits slightly off the
+  photograph's line.
+
+The windscreen pillar tops, the tail-lamp middle tier, the rear
+quarter at the rear pillar foot, the tyres and wheel windows, and the
+front bumper-end joins are in progress.
+
+**NOT JUDGED:** Printing; owner acceptance.
