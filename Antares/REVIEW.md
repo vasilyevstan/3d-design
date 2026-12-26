@@ -5103,3 +5103,52 @@ repacked losslessly to 72.7 MB. SHA-256:
 
 **NOT JUDGED:** Whether 0.4 mm gaps between the bands survive a
 0.4 mm nozzle (Phase B); owner acceptance.
+
+## Step 120: faired painted bumpers and a straight front intake, R48 study
+
+[Before and after: view 2, the front intake at views 2 and 11, and the rear lower edge](views/r20/bumpers-r48.jpg)
+
+Owner remark R48: "bumpers should be also the color of the body, work
+on smoothness". Once the bumpers were painted body colour, their small
+waves showed.
+
+**Change:** Each bumper is faired as a sweep along its plan curve.
+Every move is a smooth function of the position along the bumper, so no
+new noise can appear:
+- **Front lower intake:** the top edge of the slot under the plate
+  had a 0.5 mm hump. It now runs straight and parallel to the bottom
+  edge: the height range is 0.20 mm, from 0.51 mm, and it moved at
+  most 0.45 mm.
+- **Chin spoiler:** faired by at most 0.08 mm.
+- **Rear apron:** the lower edge was faired by at most 0.26 mm.
+- **Rear bumper skin:** unchanged.
+
+Vertices near the rubbing strips do not move. No new crossings, and
+the open and non-manifold counts are unchanged. Script:
+`scripts/bumpers.py -- build OUT.blend`.
+
+**Blind review:** Eight comparisons: whole car and close-ups, front
+and rear, two photograph triplets and one zebra pair. There were also
+a null and a must-lose control (a 0.4 mm dent):
+- the first reviewer preferred the candidate in seven of eight, with
+  one "same";
+- one reviewer picked the dented control, so that review was void and
+  was replaced;
+- the replacement also preferred the candidate in seven of eight, with
+  one "same".
+
+**Source:** `Exterior-study.blend`, 74 meshes and 11 cameras. It was
+repacked losslessly to 72.7 MB. SHA-256:
+`2c5aebe58ebd17728f821c8af0779e1d7522cbe56f1fcc67749759d2badd9fa9`.
+
+**STILL-WRONG:**
+- The rear apron hangs about 1 mm below the bumper skin, so the rear
+  lower outline is still wavy in views 1 and 9. Fixing it needs a
+  reshape, not a fairing.
+- The side roof-header slot (S06) and the fuel flap (S09) are being
+  built.
+- The side-moulding breaks (S07–S08) are being built.
+- Bonnet dents (S01–S02).
+- The boot-lid shelf (S03–S05).
+
+**NOT JUDGED:** Printing; owner acceptance.
