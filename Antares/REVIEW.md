@@ -5259,3 +5259,52 @@ repacked losslessly to 72.8 MB. SHA-256:
 - The far windscreen pillar seal.
 
 **NOT JUDGED:** Printing; owner acceptance.
+
+## Step 123: dark tail-lamp seats, R48 study
+
+[Before and after: views 4, 1, 9 and 3, and the seat at 3×](views/r20/lamp-seat-r48.jpg)
+
+Owner remark R48: "smoothness and detail of the surfaces". This is item
+S05 of the critic's R48 catalogue.
+
+**Change:** A strip of body faces behind the tail lamps carried the
+bright 'Alloy' finish. It read as a loose silver rail above the smoked
+lamps, which the owner's rear photographs do not show. Those faces now
+take the seat's dark 'Graphite':
+- shelf pixels in the Alloy finish: 1,475, 316 and 172 in views 4, 1
+  and 9, now 0 in each;
+- the step in the outer lens border: 0.08 mm, now 0.005 mm.
+
+No geometry moved, and the lamp colours are unchanged. Controls that
+fail as they should: the unchanged base, and a 0.15 mm lifted border.
+Script: `scripts/tail.py -- build OUT.blend s05`.
+
+**Blind review:** A first set combined this with a fairing of the
+second shelf under the boot lip (S03). All three reviewers preferred
+the dark seat wherever the rail showed. Two of them, however, chose a
+deliberately swollen lip over the faired one, so those two reviews
+were void, and the lip and seat were split.
+
+On the seat alone (four comparisons against the base, each beside an
+owner's rear photograph), both fresh reviewers called the null
+identical and rejected the control. Each preferred the dark seat in
+three of four. In the fourth, both described the base's pale strip as
+belonging to the candidate, so the labels were most likely swapped.
+
+On the lip, the two reviewers split two against two, so the tie goes
+to the base. The faired lip (S03) is not published, and the rear
+shoulder roll (S04) failed its own gate.
+
+**Source:** `Exterior-study.blend`, 76 meshes and 11 cameras. It was
+repacked losslessly to 72.8 MB. SHA-256:
+`79a53ed0b9c9ee4ebf5197ed84d1382169c5af3f66e51d9dccd2beb1bb27365c`.
+
+**STILL-WRONG:**
+- The second shelf under the boot lip (S03): fairing it reads as a
+  softer lip.
+- The rear apron below the bumper skin is being built.
+- The far windscreen pillar seal is being built.
+- The door shut junctions (S08).
+- A shallow groove at the outer bonnet shut.
+
+**NOT JUDGED:** Printing; owner acceptance.
