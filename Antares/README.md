@@ -45,7 +45,7 @@ Round 20 separates the two jobs:
 | File | Use |
 | --- | --- |
 | `agents/ref/` | `dimensions.json` (factory dimensions at scale), the registered cameras of the photographs (`cameras/`), the feature lines traced on them (`lines/`), the wheel circles and the protected cues. The photographs and brochure pages themselves are never committed. |
-| `agents/OWNER_REMARKS.md` | The owner's remarks, R1–R47, and the trim sheet. |
+| `agents/OWNER_REMARKS.md` | The owner's remarks, R1–R48, and the trim sheet. |
 | `REVIEW.md` | The review log, Steps 0–61 onwards. |
 | `scripts/refs.py` | Registers the photographs' cameras and triangulates 3D points from several photographs (bundle adjustment); writes `agents/ref/points-solved.json`. |
 | `scripts/design.py`, `scripts/design_seed.py` | The round-20 design stage: `seed [--keep design.json]`, `tune <curves> [--group]`, `sheets` (the design book in `views/r20/`, photo overlays outside the repository; exits 1 if a sheet fails; `--no-images` writes nothing), `roster`. |
@@ -70,21 +70,24 @@ Round 20 separates the two jobs:
 | `scripts/details_lo2.py` | C-LO2: revise the rear lamp colours and lower reflector on C-AU (REVIEW.md Step 78). |
 | `scripts/details_fxg.py` | C-FXG: darken the grille backing and uprights and pick out the two slat edges on C-LO2 (REVIEW.md Step 79). |
 | `scripts/details.py` | R47 details on RQ133, each item by flag: tail-lamp colours (`b7`), sunroof outline (`c1`), door lock (`c4`), plate colours (`c6`) and fog-lamp lens (`c8`); the headlamp bowls (`c2`) and flared exhaust tip (`c5`) are kept but not shipped. `Blender -b BASE.blend --python-exit-code 1 -P scripts/details.py -- build OUT.blend b7,c1,c4,c6,c8`; `render`, `check` and `photo` produce the evidence (REVIEW.md Step 116). |
-| `Exterior-study.blend` | RQ133 with the R47 details: self-contained, editable closed exterior study. The timeline switches between 11 cameras. Not a print file. |
+| `scripts/paint.py` | R48 paint: sets the body colour (material `Matte`, default sRGB 27, 46, 40) and moves the bumpers, chin spoiler, body bumper zones and mirror housings to it. `Blender -b BASE.blend --python-exit-code 1 -P scripts/paint.py -- build OUT.blend [--rgb R,G,B]`; `ids DIR` renders any remaining black parts in magenta (REVIEW.md Step 117). |
+| `Exterior-study.blend` | RQ133 with the R47 details and the R48 paint: self-contained, editable closed exterior study. The timeline switches between 11 cameras. Not a print file. |
 | `views/` | Renders of the earlier rounds, which the REVIEW.md history refers to (`views/r19/`); round 20 goes in `views/r20/`. |
 
 ## Status
 
-**Round 20, R47 details study:** [RQ133 versus the details](views/r20/details-r47.jpg) adds small parts seen in the owner's photographs:
+**Round 20, R48 paint study:** [before and after](views/r20/paint-r48.jpg). The body is now the dark bottle green of the owner's photographs (sRGB 27, 46, 40), not the lighter teal. The bumpers, chin spoiler and mirror housings are body colour, as the owner asked. The tyres, grille, lamps, chrome strips and window frames keep their own finishes.
+
+The [R47 details](views/r20/details-r47.jpg) are unchanged:
 - smoked tail lamps with dim red bands, replacing bright red and pale strips;
 - a yellow rear plate and a white front plate, both plain;
 - framed clear fog-lamp lenses in place of slots;
 - the sunroof outline in the roof;
 - the lock beside each front door handle.
 
-The body shape is unchanged. The [lower door joints](views/r20/lower-door-joints.jpg), rear bumper, boot spoiler and windscreen are as in RQ133.
+The body shape is unchanged. The [lower door joints](views/r20/lower-door-joints.jpg), boot spoiler and windscreen are as in RQ133.
 
-The file opens at the owner's angle (frame 11). Compare the rear three-quarter at 1, front at 2, side at 3, boot lip at 4, rear shoulder and lamps at 5, mouldings and mirrors at 6, windscreen at 7, rear opening at 8, whole rear at 9 and whole front at 10. The Blender file is the source for this study. Only the details are rebuilt by `scripts/details.py` from RQ133. See REVIEW.md Step 116 and the [earlier door hems and sill](views/r20/door-hems.jpg).
+The file opens at the owner's angle (frame 11). Compare the rear three-quarter at 1, front at 2, side at 3, boot lip at 4, rear shoulder and lamps at 5, mouldings and mirrors at 6, windscreen at 7, rear opening at 8, whole rear at 9 and whole front at 10. The Blender file is the source for this study. Only the details and paint are rebuilt from RQ133, by `scripts/details.py` and then `scripts/paint.py`. See REVIEW.md Steps 116–117 and the [earlier door hems and sill](views/r20/door-hems.jpg).
 
 Previous studies: [RQ133 lower door joints](views/r20/lower-door-joints.jpg), [RQ91 silver window and body trim](views/r20/bright-trim.jpg), [RQ89 silver wheels](views/r20/wheel-silver.jpg), [RQ81 boot face and plate recess](views/r20/boot-face.jpg), [RQ77 clear corners and amber side repeaters](views/r20/front-signals.jpg), [RQ58 windscreen header](views/r20/header-study.jpg), [RQ49 wheel arches](views/r20/wing-edges.jpg), [RQ48 wheel-well lining](views/r20/wheel-wells.jpg), [RQ47 alloy wheels](views/r20/wheel-faces.jpg), [RQ43 upper door seams](views/r20/roof-joint.jpg), [RQ42 mirrors](views/r20/mirror-shells.jpg), [RQ40 two-bar grille](views/r20/front-opening.jpg) and [RQ37 rear window and boot lid](views/r20/rear-sill.jpg).
 

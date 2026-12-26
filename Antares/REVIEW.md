@@ -4933,3 +4933,66 @@ to 72.5 MB, under GitHub's 100 MB limit. SHA-256:
 
 **NOT JUDGED:** Printing, the sunroof's rear edge, plate characters
 (never modelled) and owner acceptance.
+
+## Step 117: dark green paint and body-colour bumpers, R48 study
+
+[Before and after, five whole-car views](views/r20/paint-r48.jpg)
+
+Owner remark R48: "select the correct green color, bumpers should be
+also the color of the body". It overrides the dark-bumper choice of
+Step 106.
+
+**Colour:** The study was a medium teal: sRGB 70, 107, 101, rendering
+at luminance 80–100. The owner's dark-green sample photographs show a
+deep bottle green: after white balance on a grey surface, the
+shaded paint measures luminance 23–49. Three candidates were rendered
+beside two of those photographs at the owner's and the rear
+three-quarter angles:
+
+| Candidate (sRGB) | Rendered luminance, views 11 / 1 / 3 |
+|---|---|
+| 22, 40, 34 | 30 / 31 / 52 |
+| **27, 46, 40** | **35 / 36 / 55** |
+| 36, 60, 52 | 45 / 47 / 64 |
+
+The middle one is installed. It is dark enough to read as nearly
+black, as the owner asked in R1, and still reads green in each view.
+The colour is one setting: `scripts/paint.py -- build OUT.blend --rgb
+R,G,B`.
+
+**Bumpers:** These faces moved from the black rubber finish to the
+paint:
+- both bumper skins: 3,230 front and 64,632 rear faces;
+- the chin spoiler: 36,864 faces;
+- the body faces of the bumpers and lower aprons: 96,454 faces;
+- the mirror housings: 7,392 faces.
+
+The tyres share the rubber material and stay black. A material-ID
+render shows no other black part left on the bumpers. The chrome
+strips, grille, lamps, plates and window frames keep their own
+finishes. No geometry changed.
+
+**Source:** `Exterior-study.blend`, 73 meshes and 11 cameras. It was
+repacked losslessly to 72.5 MB. SHA-256:
+`d3e86e40e45e340230410e57cbb95c2a7de96fc408d5e3e06cea7bbf18f435db`.
+
+**Also judged:** A blind review held two other packets.
+- **Rounded boot-lid lip (R2):** it won two of three photograph
+  comparisons but lost all three model-only views. The reviewer saw a
+  softer lip and a swollen far corner.
+- **Thin silver grille surround:** it won the whole-car views but
+  showed a jagged edge beside the headlamp at 1:1.
+
+Three smoothing attempts were also dropped: the wing patch, the rear
+bumper top and the A-pillar foot. None changed visibly, or each left
+a new dimple.
+
+**STILL-WRONG:**
+- In the dark paint, the lower edge of the rear bumper reads wavy in
+  views 1 and 9.
+- The boot-lid edge still has its crease and shelf.
+- The windscreen seal band widens towards the base.
+- The rear quarter above the lamps reads as a cushion.
+
+**NOT JUDGED:** Exact paint code and metallic flake, which a Workbench
+render cannot show; printing; owner acceptance.
