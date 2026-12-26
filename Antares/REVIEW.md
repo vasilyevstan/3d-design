@@ -5209,3 +5209,53 @@ repacked losslessly to 72.8 MB. SHA-256:
 - The boot-lid shelf (S03–S05).
 
 **NOT JUDGED:** Printing; owner acceptance.
+
+## Step 122: smoother bonnet swage and outer bonnet shut, R48 study
+
+[Before and after: views 7, 10, 2 and 11](views/r20/bonnet-r48.jpg)
+
+Owner remark R48: "smoothness and detail of the surfaces". These are
+items S01 and S02 of the critic's R48 catalogue.
+
+**Swage dent (S01):** Above the inner end of each headlamp, the bonnet
+swage dived into a dent, 0.31 mm below a quadratic fitted to the
+undisturbed skin beside it. The skin is now blended to that fit over a
+5.2 mm run, and the dent is 0.07 mm. The real swage, the lip and the
+lamp seats are outside the zone and do not move.
+
+**Outer shut (S02):** Above each lamp divider, a crease 1 mm behind the
+lip crossed the end of the bonnet shut, doubling it and pinching it.
+The crease is lifted towards a fitted upper curve:
+- the miss at the critic's point fell from 0.22 to 0.12 mm;
+- the miss across the band fell from 0.21 to 0.11 mm.
+
+It is not fully gone: the groove is only 0.3 mm wide and has too few
+vertices to close without re-meshing.
+
+Only the body's top skin moves, only in z, by at most 0.30 mm, and the
+same on both sides. Open and non-manifold counts are unchanged, and
+there are no new self-intersections. Controls that fail as they
+should: the dent left in, an extra 0.3 mm step, the swage erased, and
+a move outside the zones. Script: `scripts/bonnet.py -- build
+OUT.blend`.
+
+**Blind review:** Eight comparisons (whole car at views 2, 7, 10 and
+11, close-ups at views 7 and 11, and two front-photograph triplets),
+plus a null and a must-lose control (the extra step). Both fresh
+reviewers called the null identical and rejected the control:
+- the first preferred the candidate in all eight;
+- the second preferred it in seven, with one "same".
+
+**Source:** `Exterior-study.blend`, 76 meshes and 11 cameras. It was
+repacked losslessly to 72.8 MB. SHA-256:
+`e59d4a8fd06d7ce2d2c04cbee4a2b91fa8e9894986ae6a175fee096a3296afe2`.
+
+**STILL-WRONG:**
+- A residual shallow groove at the outer bonnet shut, which needs
+  re-meshing.
+- The rear apron below the bumper skin is being built.
+- The boot-lid shelf and lamp seats are being built.
+- The door shut junctions (S08).
+- The far windscreen pillar seal.
+
+**NOT JUDGED:** Printing; owner acceptance.
