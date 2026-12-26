@@ -5425,3 +5425,119 @@ repacked losslessly to 72.8 MB. SHA-256:
 A fresh critic catalogue (R49) is in progress.
 
 **NOT JUDGED:** Printing; owner acceptance.
+
+## Step 126: tail-lamp ridge band, R48 study
+
+[Before and after: views 1 and 9, crops of both rear lamps, the square rear close-up and the left wrap](views/r20/taillamp-bands-r48.jpg)
+
+Owner remark R48 "detail of the surfaces"; critic catalogue R49, item
+S12. Seen from behind, the middle of each tail lamp read as one tall
+solid black blank. In the owner's photographs the smoked band ends in
+a lighter, graduated ridge before the lower red.
+
+**Bands:** On both rear lens units (wing lamp and boot-lid lamp):
+- the lower red boundary rises 0.28 mm, from z 21.56 to 21.84;
+- a 0.50 mm band of a lighter, low-chroma smoke (`Lamp ridge`) sits
+  above it, z 21.84–22.34;
+- the lamp now reads red, smoke, ridge, red, as in the photographs.
+
+The upper red boundary is not touched. The new boundaries are exact
+plane cuts of the existing lens faces, then a material change; no
+vertex moves. In the owner's right-rear camera, the red-to-red gap
+is now 55–56 px at four stations (photograph 57–59 px, before
+60–61 px).
+
+The open and non-manifold counts, self-overlaps, seat air
+(≤ 0.05 mm) and lens silhouette are unchanged. Script:
+`scripts/taillamps.py -- build OUT.blend a`, run once after
+`windscreen3.py`. Controls: `ctl_uniform`, the whole middle band in
+the ridge tone, and `ctl_rigid`, the lens moved 0.9 mm as a block.
+
+**Side wrap, not shipped:** Item `b` moved the lower forward edge of
+the lens colour back by 0.66–0.84 mm on each side, as a strip in the
+dark border colour. It met its own gate (within 0.19 mm of the side
+photograph). In the blind review, though, both reviewers preferred
+the base in the wrap close-up, saying the candidate left an oversized
+dark margin at the lower front edge. It is kept in the script but not
+run.
+
+**Blind review:** The set had seven comparisons, three of them
+triplets with the owner's photographs, plus a null and a must-lose
+control (the uniform repaint). Two fresh reviewers both called the
+null identical and rejected the control. Overall they preferred the
+candidate in 10 of 14:
+- every band view: 8 of 8;
+- the side and wrap views: 2 of 6.
+
+So the bands alone are published. Square on from behind, the
+bands-only build is pixel-identical to the reviewed candidate.
+
+**Source:** published together with Step 127; see there.
+
+**STILL-WRONG:** The lower forward edge of the lamp wrap is still
+about 0.9 mm too far forward in side view. A colour-only fix read as
+a dark margin, so it needs a shape change to the lens and its seat.
+
+**NOT JUDGED:** Printing; owner acceptance.
+
+## Step 127: tapered front indicators, R48 study
+
+[Before and after: views 2, 10, 11 and 7, and 1:1 crops of both front lamps](views/r20/indicator-r48.jpg)
+
+Owner remark R48 "detail of the surfaces"; critic catalogue R49, item
+S14. Each outer indicator wrapped too far round the wing at mid
+height, so the lamp's outer end read as a rounded capsule. In the
+owner's photographs the outer cut slopes, with a small turn at the
+bottom.
+
+**Indicators:** The indicator lens, its upper and lower frames and the
+outer landing in the body are moved together by one smooth warp, on
+both sides:
+- the upper and middle outer end is pulled forward round the wing
+  corner by up to 2.52 mm;
+- the warp fades out to nothing at the bottom, so the small lower
+  turn stays;
+- it blends out over the wing by x −58;
+- every point at one height and length moves the same distance
+  sideways, so the lens, frames and landing keep their offsets, and
+  no air opens.
+
+The Step 119 indicator bands keep their number, height and spacing.
+The divider, the inner lamp field, the bonnet and the grille seam are
+outside the warp.
+
+**Gates:** In the owner's front camera:
+- the outer contour is now within 0.256 mm of the traced edge at six
+  rows from 560 to 610 (before 1.62 mm);
+- the top, bottom and divider pins move at most 0.197 mm;
+- seat air is 0.0496 mm;
+- open and non-manifold counts are unchanged, and there are no
+  crossings.
+
+Script: `scripts/indicator.py -- build OUT.blend cand`, run once after
+`taillamps.py`. Controls: `unchanged`, and `shift`, the lens moved
+1.3 mm as a block. The block move fails the pins and the seat.
+
+**Blind review:** The set had seven comparisons, three of them
+triplets with the owner's front photograph, plus a null and a
+must-lose control (the block move). Two fresh reviewers both called
+the null identical, rejected the control, and preferred the candidate
+in all seven, 14 of 14.
+
+**Source:** `Exterior-study.blend`, with Steps 126 and 127, 76 meshes
+and 11 cameras. It was repacked losslessly to 72.9 MB. SHA-256:
+`2ee5ff3e288646f7eb1ba87cdc02dd019db748fad77d68900e14514aee31020b`.
+
+**STILL-WRONG:**
+- A faint shading change on the wing just behind each indicator,
+  seen in view 7.
+- The tail-lamp wrap edge (Step 126).
+- The far seal beside the mirror is 1.2 mm.
+- The door shut junctions (S08).
+- A shallow groove at the outer bonnet shut.
+- The boot-lip second shelf: fairing it reads as a softer lip.
+
+The quarterlight wedge (S11), the rear wheel-arch balance (S13) and
+the front chin return (S15) are in progress.
+
+**NOT JUDGED:** Printing; owner acceptance.
