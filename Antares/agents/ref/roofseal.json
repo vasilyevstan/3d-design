@@ -1,0 +1,41 @@
+{
+  "note": "R55 catalogue P59 / S07 (ruled fallback): the existing sunroof seal groove (details.py::item_c1) at one darker floor tone. Finish only; no geometry, no UV, no image.",
+  "object": "body",
+  "source_material": "Graphite",
+  "paint_material": "Matte",
+  "material": "Graphite roof seal",
+  "groove": {
+    "centre": [
+      0.45,
+      0.0
+    ],
+    "half_extents": [
+      6.75,
+      12.1
+    ],
+    "radius": 3.0,
+    "half_width": 0.2,
+    "z_min": 42.0
+  },
+  "floor": 0.0,
+  "floor_note": "linear factor on the Graphite viewport colour (and Principled base colour) of the private copy; roughness and metallic unchanged",
+  "controls": {
+    "gaps_period_mm": 1.0,
+    "paint_spill_mm": 0.2,
+    "deepen_mm": 0.1,
+    "crown_mm": 0.01,
+    "offmask_dx_mm": 2.0
+  },
+  "photo_front": {
+    "box": [
+      885,
+      354,
+      1640,
+      473
+    ],
+    "stations_x": [
+      1064,
+      1422
+    ]
+  }
+}
