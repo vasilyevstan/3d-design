@@ -1,0 +1,156 @@
+{
+ "note": "Catalogue 60 P61 wheel relief (scripts/wheelrelief.py). Finish only, zero geometry: (1) shade_lip_wall - a continuous brighter machined lip on rim_F/R (linear gain on r lip_r with smooth shoulders, centred on the band edges) and attenuated window walls on disc_F/R (only the faces bounding the five aperture loops, |Ny| < wall_abs_ny_max, found by face adjacency, fading to none over fade_mm at the outboard edge where they meet the untouched disc face), each on a private copy of Wheel silver that reads a private 1-D ramp image through a new UV map `wheelrelief` (disc and rim had no UV map); (2) back_return - a soft dark-metal return ring composed into a private copy of P43's backing image read through the existing `windowdepth` coordinates on the 96 `Graphite window depth` faces per wheel back, weighted by P43's own exposure footprint (recomputed with windowdepth.py and checked byte-identical against the packed P43 image). Model mm; y = |y| on both sides.",
+ "objects": {
+  "disc": {
+   "F": "disc_F",
+   "R": "disc_R"
+  },
+  "rim": {
+   "F": "rim_F",
+   "R": "rim_R"
+  },
+  "back": {
+   "F": "wheel_back_F",
+   "R": "wheel_back_R"
+  }
+ },
+ "centre_xz": {
+  "F": [
+   -48.978,
+   9.264
+  ],
+  "R": [
+   38.322,
+   9.264
+  ]
+ },
+ "source_silver": "Wheel silver",
+ "uv": "wheelrelief",
+ "lip": {
+  "material": "Wheel silver lip",
+  "image": "Wheel lip finish",
+  "r_in": 6.08,
+  "r_out": 6.82,
+  "shoulder_mm": 0.12,
+  "gain": 1.3,
+  "u_r0": 5.8,
+  "u_r1": 7.2,
+  "width": 1200,
+  "min_abs_y": 25.3,
+  "min_outward_ny": 0.2,
+  "band_note": "Seed band r6.55-7.055 x1.24 narrowed/located before the build from base-only evidence: true-radius ray probe of the S witness shows the photo's bright machined ring at model r6.05-6.80 (photo-base +16..+49 L) and photo-dark tyre beyond r6.85 (photo-base -29..-137 L), so the seed's outer half would brighten a photo-dark ring and its inner limit misses the bright inner rim face that sets the station p90. Pre-build radiance simulation on D's stations: seed 215.6 (fails 220); r6.08-6.82 x1.24 223.6, x1.30 228.6; Workbench applies the gain to the base colour only, so x1.30 is chosen to keep >=220 if ~15% of the radiance is unscaled specular."
+ },
+ "wall": {
+  "material": "Wheel silver wall",
+  "image": "Wheel wall finish",
+  "r_min": 3.5,
+  "r_max": 5.9,
+  "abs_ny_max": 0.8,
+  "components": 5,
+  "gain": 0.84,
+  "fade_mm": 0.18,
+  "u_d1": 0.8,
+  "width": 800,
+  "gain_note": "P61b (RULING6_P61b): common linear wall factor x0.84 on the same five loops, |Ny| < .8 and .18 mm fade; lip and backing frozen as build 1. x0.73 (build 1) darkened the F walls only 10.4% toward the photo on the 45 paired stations."
+ },
+ "back": {
+  "source_material": "Graphite window depth",
+  "source_image": "Wheel window depth",
+  "material": "Graphite window return",
+  "image": "Wheel window return",
+  "uv": "windowdepth",
+  "r0": 4.7,
+  "sigma_r": 0.15,
+  "peak_factor": {
+   "F": 0.9,
+   "R": 0.98
+  },
+  "peak_note": "Return amplitude in units of the Graphite colour factor, added to P43's factor (F 0.35, R 0.70) times P43's exposure weight. Backing linear radiance from P43's measured side p10 response: .00706 + .00729 (f - .35). Seed +12 L / sigma .27 predicted 41-42% of visible S backing pixels >+5 L (ray probe of 21,500 backing pixels, fails <=25%); chosen +10 L / sigma .15 predicts 20-21% and a 10 L whole peak, so +10 L over 20.86 / 24.93 needs +0.90 / +0.98."
+ },
+ "fallback": {
+  "wall_gain": 0.82,
+  "note": "P61b: only if x0.84 fails the unsaved exact-look preflight; lip x1.30 and backing unchanged. No third factor."
+ },
+ "controls": {
+  "identity": "machinery at gains 1 and zero return: must equal the base (gain rows fail)",
+  "mustlose": "chalk-white uniform wheel: every disc/rim face on a private matte white (0.86 linear grey, roughness 0.9, metallic 0) and solid black backing (outboard faces colour 0, Graphite finish)",
+  "allsilver80": "every disc/rim Wheel silver face x0.80 (all silver -20%): must fail the dish row",
+  "sector14": "lip finish only inside +-14 deg of each window centre (five disconnected arcs) with the trial walls/return: must fail lip continuity",
+  "blanket": "blanket contrast boost: every disc/rim face with |Ny| >= .8 x1.24 and every |Ny| < .8 face x0.73, no masks or fades: must fail F range",
+  "blackback": "trial lip/wall with a black backing (outboard faces colour 0 at the private metallic): must fail the return row",
+  "filledhole": "trial lip/wall with the exposed backing raised to Wheel silver (factor making it silver): must fail apertures"
+ },
+ "control_white_linear": 0.86,
+ "extra_cameras": {
+  "wing_FL": {
+   "location": [
+    -95,
+    -72,
+    34
+   ],
+   "rotation_quat_wxyz": [
+    0.7499057054519653,
+    0.577621340751648,
+    -0.19678589701652527,
+    -0.2554803192615509
+   ],
+   "lens_mm": 95,
+   "width": 1000,
+   "height": 750
+  },
+  "quarter_L": {
+   "location": [
+    90,
+    -82,
+    34
+   ],
+   "rotation_quat_wxyz": [
+    0.7328292727470398,
+    0.6156187653541565,
+    0.1863943338394165,
+    0.22188283503055573
+   ],
+   "lens_mm": 85,
+   "width": 1000,
+   "height": 750
+  },
+  "owner55": {
+   "note": "stored owner55 camera fitted to the owner's R55 screenshot (rms 15 px); diagnostic only",
+   "location": [
+    91.88670923461655,
+    52.18803562848824,
+    57.83071103051164
+   ],
+   "rotation_quat_wxyz": [
+    0.449749155309391,
+    0.26388172598043347,
+    0.4230416293652634,
+    0.7410316537207164
+   ],
+   "lens_mm": 115.07384080241336,
+   "sensor_width_mm": 36.0,
+   "sensor_fit": "HORIZONTAL",
+   "shift_x": -0.2567124047084944,
+   "shift_y": 0.7569634973275109,
+   "width": 523,
+   "height": 497
+  }
+ },
+ "views": [
+  "photo-side",
+  "photo-front",
+  "photo-rear-left",
+  "photo-rear-right",
+  "silver-front-left",
+  "silver-rear-left",
+  "green-side",
+  "wing_FL",
+  "quarter_L",
+  "owner55"
+ ],
+ "marker_frames": [
+  2,
+  10,
+  11
+ ]
+}
