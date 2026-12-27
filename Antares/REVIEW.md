@@ -6916,3 +6916,130 @@ The tail-lamp middle tier and the front bumper-end joins are also in
 progress.
 
 **NOT JUDGED:** Printing; owner acceptance.
+
+## Step 144: tail lamps with bright red tiers and a smoked middle tier, R48 study
+
+[Before and after: the tail lamps in rear view 1 at 2x and the near lamp in view 3 at 4x](views/r20/tail-lamp-tiers-r48.jpg)
+
+Critic catalogue R53, item S04. Each rear lamp group showed almost
+black red tiers and a near-black middle tier split by vertical
+dividers. In the owner's rear photographs the red tiers are a clear
+red, the middle tier is one smoked blue-grey band, and the only
+vertical break is the straight gap between the inner and outer units.
+
+**Colours:** On both lens units (plane cuts and face materials only;
+nothing moves):
+- the middle tier becomes one neutral blue-grey band, and the vertical
+  dividers inside it take the same tone;
+- the red tiers use brighter copies of the reds, measured against both
+  rear photographs: rear right 60.3 against the photograph's 60.0
+  (luma), rear left 54.0 against 50.9, with the hue inside its gate;
+- 64 tiny stray red islands in the outer lower tier (82 lens faces and
+  two panel faces) take the surrounding red, and the inner red under
+  the lighter blocks is raised so the step between them is at most 8
+  luma;
+- the dark key between the inner and outer units is one straight strip
+  on the reds' existing straight ends;
+- the upper separator runs the full length, including the lens's
+  wrap-around end, with no notch.
+
+Gates in the script (`mid` writes them to OUT.json): no dividers left,
+both separators present and at most 0.20 mm, colour only with nothing
+moved, no new open edges, a straight junction, no separator notch, the
+upper separator full length, and no small red islands. Gates on
+renders: middle-tier luma 65–90 (70.6 and 76.0); red luma and hue at
+both rear photographs; middle tier R−B ≤ 0 at both (−7.7 and −7.2);
+red block step ≤ 8 (p90 5.5–7.3); no speckle components at the three
+1:1 close-ups; no change outside the lamp zone.
+
+One render gate fails: the middle tier's luma is 10.1 above the rear
+right photograph's band mean (target ±6), while it is 4.5 below the
+rear left one. The model's left-to-right brightness ratio is 0.93
+against the photographs' 1.14, so no single colour meets both; the
+chosen tone matches a spot sample on the rear right photograph (76.0
+against 77.3).
+
+Script: `scripts/taillamps.py -- mid OUT.blend`, after `a`. Data and
+limits are in `agents/ref/taillamps-mid.json`. Controls, each failing
+its gate: `ctl_wide` (0.5 mm separators and dividers), `ctl_dividers`,
+`ctl_bright`, `ctl_leak`, `ctl_nojunction`, `ctl_notch`,
+`ctl_redcurrent` (the old reds), `ctl_lilac` (a pinkish middle tier)
+and `ctl_speck` (the islands left in).
+
+**Blind review:** Three photograph triplets (both rear photographs),
+two whole-car pairs, three 1:1 close-ups, a null and a must-lose
+control (`ctl_wide`). All three reviewers called the null identical.
+The must-lose control was defective: it differs mainly by a wider pale
+strip under the middle tier, which two reviewers judged closer to the
+photograph, so it is not counted. Two reviewers preferred the new
+lamps in 5 of 8 comparisons (both rear-right photograph triplets and
+all three close-ups) and the old ones in the rear-left triplet and both
+whole-car pairs; the third preferred the new lamps in all 8.
+
+**Source:** `Exterior-study.blend`, with Step 144, 76 meshes and 11
+cameras. It was repacked losslessly to 80.0 MB. SHA-256: `9dc9a1b2b5af590fa61d1ebfa1a117bc2fabc45ec5fc27dd2093d74d2709a56d`.
+
+**STILL-WRONG:**
+- At each front bumper end the top of the new edge comes to a small
+  pointed kink where it meets the arch lip, and lower down the dark
+  arch paint shows a step and a conspicuous dark wedge in close-ups.
+- In 1:1 close-ups the fog-lens flutes are broader and more regular
+  than the photograph's, the bright end clips look oversized, and the
+  lens has no sharp glint like the photograph's.
+- Each rear-window deck corner still looks thickened: a 0.20 mm lip,
+  a small shading dent and a short slit beside it. Reviewers also saw
+  a small kink in the lower seam near one corner. The builder's own
+  reading of the photograph puts the seam at 0.20–0.25 mm, a little
+  thinner than the new 0.27–0.30 mm.
+- The top edge of the rear glass is slightly wavy.
+- Seen alone under studio light the new green reads slightly cyan;
+  under daylight the owner's photographs measure cooler still.
+- The door-handle lever's top highlight is dimmer than the
+  photograph's, and at whole-car size one reviewer saw squarish
+  corners on the plate below the lever.
+- At 1:1 the top corner of each windscreen pillar is untidy: small
+  jagged glass fragments and a bright slit beside the dark seal. Small
+  glass slits remain at the rear pillar tops: 1 px in view 11 and 4 px
+  in a front three-quarter camera.
+- A kink in the lower seal boundary at the roof edge seen from the
+  near side, and a faint ripple along the roof rail.
+- Where each windscreen pillar turns into the roof, the boundary
+  between glass and seal still steps by 8° in view 7 (target under
+  3°); the outline above it is now a smooth arc.
+- In 1:1 three-quarter close-ups, the grille's cavity walls beside each
+  upright show as black bands, and straight ahead the opening's outer
+  walls show as a doubled dark line at each end.
+- In close-ups, a small notch beside the pointed body corner behind
+  the rear wheel opening.
+- A faint shading change on the wing behind each indicator.
+- At 1:1 a faint short stripe is left where the faired band ends on
+  the wing above each indicator. The inner bonnet swage still ends in
+  a slight pinch above the inner headlamp; a tapered end was tried and
+  lost the blind review.
+- At whole-car size two of three reviewers saw the tail lamps' middle
+  tier as a flat grey insert rather than a smoked lens, and two
+  preferred a wider pale strip under it. Its brightness cannot match
+  both rear photographs at once (see Step 144).
+- The tyres have no shoulder tread blocks. A moulded sidewall ridge
+  and darker wheel windows were tried and lost the blind review: the
+  ridge read as glossy plastic rings.
+- The boot spoiler's tip is still a sharp turn. A rolled lip was tried
+  in four builds and withdrawn: it either bent the lip edge into an S
+  near the corners or raised the lid ahead of the lip, and at
+  whole-car size it was not visible.
+- The far seal beside the mirror is 1.2 mm.
+- A shallow groove at the outer bonnet shut. A cleaner single shut
+  line was tried three times; its tapered ends kept showing a double
+  line at 1:1, so it was not shipped.
+- The boot lid's side shut line is faint at whole-car size; in 1:1
+  close-ups a faint second highlight edge shows at the bend; and in
+  the right rear photograph its middle run sits slightly off the
+  photograph's line.
+
+The owner's R55 remark is in progress: the rear pillar panel between
+the rear window and the rear door glass is not smooth, the rear
+quarter's shoulder beside each boot-lid corner is lumpy, and the
+windscreen seal flank steps at the pillar top. The front bumper-end
+joins are also in progress.
+
+**NOT JUDGED:** Printing; owner acceptance.

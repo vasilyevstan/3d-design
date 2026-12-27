@@ -1,0 +1,163 @@
+{
+ "item": "S04 (cat53): tail-lamp middle tier as one smoky grey bar, no vertical dividers, thin horizontal separators",
+ "lenses": [
+  "tail_lamp_p1_lens",
+  "tail_panel_p1_lens"
+ ],
+ "smoke_mid_name": "Lamp smoke mid",
+ "smoke_mid_srgb": [
+  85,
+  85,
+  94
+ ],
+ "sep_light_name": "Lamp sep light",
+ "sep_light_srgb": [
+  120,
+  112,
+  116
+ ],
+ "sep_lower_mm": 0.18,
+ "sep_upper_mm": 0.18,
+ "divider_probe_mm": 0.35,
+ "divider_probe_dz_mm": 0.12,
+ "rear_normal_x_min": 0.3,
+ "photo_reference": {
+  "view": "photo-rear-right",
+  "lamp_middle_luma_mean": 85.0,
+  "lamp_middle_rgb": [
+   95,
+   78,
+   94
+  ],
+  "lamp_middle_smoke_luma_without_glare": [
+   62,
+   66
+  ],
+  "panel_middle_luma_mean": 74.4,
+  "note": "registered photo resized to the 1440 px render; mask eroded 2 px; the lamp mean includes a sky glare streak (luma 150-190) near the lower separator; the upper separator reads as a thin dark line, the lower one as a thin light ridge"
+ },
+ "gates": {
+  "middle_luma_range": [
+   65,
+   90
+  ],
+  "middle_luma_views": [
+   "c01",
+   "photo-rear-right"
+  ],
+  "divider_runs_max": 0,
+  "divider_coldev_max": 6.0,
+  "separator_width_max_mm": 0.2,
+  "diff_zone_pad_px": 6,
+  "diff_zone_max_levels": 0,
+  "end_inset_mm": 0.4,
+  "end_inset_note": "the outer 0.4 mm of each tier end lies in the frozen outline corner radius (panel inner corner fillet reaches z 21.94 over y 10.6-11.8); left out of the divider and separator gates, reported separately",
+  "junction_resid_max_mm": 0.01,
+  "sep_profile_range_max_mm": 0.03,
+  "sep_profile_step_max_mm": 0.02,
+  "mid_top_over_max_mm": 0.002,
+  "mid_top_note": "upper_sep_full_length: no tier-tone vertex above the upper cut on any face of the lens, wrap-around outer end included (the column gates look only at rear faces with normal.x > rear_normal_x_min and leave end_inset_mm out, which is where the v1 notch sat)",
+  "red_luma": {
+   "photo-rear-right": [
+    50,
+    70
+   ],
+   "photo-rear-left": [
+    41,
+    61
+   ]
+  },
+  "red_hue_max_dev_deg": 10,
+  "red_sat_min": 0.5,
+  "red_note": "mean over the model's red-face mask (eroded 1 px) against WB-normalised photo red; window = photo luma +-10",
+  "mid_photo_luma_tol": 6,
+  "mid_r_minus_b_max": 0,
+  "red_block_step_max": 8,
+  "speckle": {
+   "dev_luma": 6,
+   "min_px": 3,
+   "max_bbox_px": 12,
+   "median_px": 15,
+   "erode_px": 2,
+   "views": [
+    "closeR",
+    "close34",
+    "closeL"
+   ]
+  },
+  "mid_photo_note": "middle tier mean over the model mask vs the photo band mean (non-red, badge/plate excluded) white-balanced as the reds, at photo-rear-right and photo-rear-left"
+ },
+ "controls": {
+  "ctl_dividers": "tone and separators as the candidate, vertical dividers left in Graphite",
+  "ctl_wide": "tone and dividers as the candidate, separators left at their base widths (upper 0.28 mm Graphite, lower 0.50 mm ridge)",
+  "ctl_bright": "candidate with the middle tone at sRGB 170, 150, 160",
+  "ctl_bright_srgb": [
+   170,
+   150,
+   160
+  ],
+  "ctl_leak": "candidate plus bumper_rear_skin moved 0.05 mm rearward",
+  "ctl_leak_dx_mm": 0.05,
+  "ctl_nojunction": "candidate without the v2 junction key (v1 stair-step key and foot)",
+  "ctl_notch": "candidate without the v2 notch fix (tier tone left above the upper cut)",
+  "ctl_redcurrent": "candidate with the base reds (no v2 copies)",
+  "ctl_lilac": "candidate with the v2 middle tone (sRGB 101, 84, 96, lilac)",
+  "ctl_lilac_srgb": [
+   101,
+   84,
+   96
+  ],
+  "ctl_speck": "candidate with the v2 reds (base red under the blocks at x2.5, scattered tier-red faces left)"
+ },
+ "graphite_passes": 4,
+ "junction": {
+  "note": "v2: the dark key between the inner (panel) and outer (lamp) units is one straight vertical strip from the lower red to above the upper red, on the lens reds' existing straight ends outside the tiers (panel |y| 17.20 over z 19.40-25.92, lamp |y| 17.75 over z 19.58-26.52, scene ray-cast of the base), so the key meets them without a step; colour on existing faces after plane cuts, only rear faces within window_mm of the edge",
+  "edge_mm": {
+   "tail_panel_p1_lens": 17.2,
+   "tail_lamp_p1_lens": 17.75
+  },
+  "toward": {
+   "tail_panel_p1_lens": 1,
+   "tail_lamp_p1_lens": -1
+  },
+  "z0_mm": 20.6,
+  "z1_above_red_mm": 0.4,
+  "window_mm": 0.6
+ },
+ "red": {
+  "note": "v2: the lens reds as brighter copies ('<name> v2') of 'Lamp red' and 'Lamp red tier', each sRGB channel times srgb_scale; only the two lenses use the copies",
+  "srgb_scale": 2.5,
+  "photo_wb": {
+   "photo-rear-right": {
+    "rgb": [
+     106,
+     39,
+     48
+    ],
+    "luma": 60,
+    "hue_deg": -8
+   },
+   "photo-rear-left": {
+    "rgb": [
+     92,
+     32,
+     39
+    ],
+    "luma": 51,
+    "hue_deg": -6
+   }
+  },
+  "photo_wb_note": "red pixels segmented in the dilated lamp region (R>1.35G, R>1.15B, R>45), white-balanced on the bumper (prr) / a neutral body patch (prl)",
+  "scale_note": "Workbench render of all lens red faces (both 'Lamp red' and both 'Lamp red tier' slots): x1.6 prr luma 40.4 / prl 34.0, x2.0 48.3 / 42.1, x2.4 56.6 / 50.2; photo (WB) 60.0 / 50.9",
+  "v3_srgb": [
+   118,
+   36,
+   51
+  ],
+  "speckle_area_max_mm2": 0.5,
+  "v3_note": "v3: base red under the tier blocks raised from 100,33,45 to v3_srgb so the inner/outer block step renders <= 8 luma (the photo bright block sits at the inboard third of the outer upper tier, not where the model block is); tier-red islands below speckle_area_max_mm2 (blocks are >= 5.4 mm2, speckles <= 0.02 mm2) take the surrounding red"
+ },
+ "fillet_strip_mm": 0.04,
+ "fillet_note": "v2: in the panel's inner corner fillet the light band is sliced into fillet_strip_mm strips and each strip ends at its local red top + sep_lower_mm (v1 left a tier-tone sliver inside the band there: 0.14 mm column)",
+ "smoke_mid_note": "v3: neutral blue-grey (photo band, non-red pixels, WB as the reds: photo-rear-right 67,64,71 / raw 64,63,76; photo-rear-left 77,74,74); v2 was 101,84,96 (lilac, hue -42 deg)"
+}

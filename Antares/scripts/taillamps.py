@@ -1,6 +1,8 @@
 """Tail-lamp bands (S12a) and lower side-wrap edge (S12b) as material boundaries on the seated lenses.
 
     Blender -b COPY.blend --python-exit-code 1 -P taillamps.py -- build OUT.blend [a] [b] [ctl_uniform] [ctl_rigid]
+    Blender -b COPY.blend --python-exit-code 1 -P taillamps.py -- mid OUT.blend [ctl_dividers] [ctl_wide] [ctl_bright] [ctl_leak]
+            [ctl_nojunction] [ctl_notch] [ctl_redcurrent] [ctl_lilac] [ctl_speck]
 
 Writes OUT.blend and OUT.json (numbers and geometric gates). No existing vertex moves; new boundaries are exact
 plane cuts (bmesh bisect) of the lens faces, so the lens silhouette, seat and topology class stay as they were.
@@ -11,6 +13,22 @@ a: on `tail_lamp_p1_lens` and `tail_panel_p1_lens` the lower red / smoke boundar
    so the order down the lamp is red, smoke, ridge, red. The upper red boundary is not touched.
 b: on both outer side faces of `tail_lamp_p1_lens` the forward edge of the lens colour moves rearward by SHIFT
    for z <= Z_FULL, easing (cosine) to zero at Z_ZERO; the strip takes the lens border 'Graphite'.
+mid (S04, after a): on both lenses the middle tier becomes one smoky grey bar ('Lamp smoke mid'); the vertical
+   Graphite dividers inside it take the same tone; the upper Graphite separator and the lower ridge band are cut to
+   sep_upper_mm / sep_lower_mm (the lower one in the light 'Lamp sep light'). Plane cuts and face materials only.
+   Numbers in agents/ref/taillamps-mid.json. Writes OUT.json with the geometric gates (dividers, separator widths,
+   pinned vertices); the luma, column and diff-zone gates are measured on renders (see REVIEW.md).
+mid v2: (1) the dark key between the inner and outer units is one straight strip on the lens reds' existing straight
+   ends (junction.edge_mm), from z0_mm to z1_above_red_mm above the upper red, colour after plane cuts; (2) tier tone
+   above the upper cut joins the upper separator on every face (no notch at the wrap-around outer end); (3) at the
+   panel's inner corner fillet the light band is cut in fillet_strip_mm strips so it ends sep_lower_mm above the red;
+   (4) both lenses use brighter copies of the reds ('<name> v2', sRGB x red.srgb_scale). Gates: junction_straight,
+   separator_no_notch, upper_sep_full_length. Controls: ctl_nojunction (no key), ctl_notch (no (2)), ctl_redcurrent
+   (the old reds).
+mid v3: (1) the middle tier is a neutral blue-grey (smoke_mid_srgb), not lilac; (2) the base red under the brighter
+   tier blocks is raised to red.v3_srgb (block step <= 8 luma) and the scattered single tier-red faces in the outer
+   lower red (islands < red.speckle_area_max_mm2) take the surrounding red. Gate: red_no_speckle_islands. Controls:
+   ctl_lilac (the v2 middle tone), ctl_speck (v2 reds: no (2)).
 Controls (negative): ctl_uniform repaints the whole middle band in the ridge tone; ctl_rigid moves both lenses
    0.9 mm rearward as a rigid body instead of b.
 """
@@ -216,8 +234,407 @@ def seat_air(contact_idx=None):
     return res, new_idx
 
 
+# ---------------------------------------------------------------- mid (S04)
+import os
+MID = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'agents', 'ref', 'taillamps-mid.json')))
+
+
+def flat_material(name, rgb):
+    m = bpy.data.materials.get(name) or bpy.data.materials.new(name)
+    m.diffuse_color = (*[srgb(c) for c in rgb], 1.0)
+    ref = bpy.data.materials['Lamp smoke']; m.roughness = ref.roughness; m.metallic = ref.metallic
+    return m
+
+
+def mid_classes(me):
+    names = [m.name if m else '' for m in me.materials]
+    cls = {}
+    for i, n in enumerate(names):
+        cls[i] = ('smoke' if n in ('Lamp smoke', MID['smoke_mid_name']) else 'ridge' if n in ('Lamp ridge', MID['sep_light_name'])
+                  else 'red' if n.startswith('Lamp red') else 'graph' if n == 'Graphite' else 'other')
+    return cls
+
+
+def mid_grid(o, ystep=0.02, zstep=0.01, z0=20.8, z1=25.6):
+    """material class of the first lens surface hit by rays along -x, on a (side, y, z) grid"""
+    me = o.data; cls = mid_classes(me); bvh = BVHTree.FromObject(o, bpy.context.evaluated_depsgraph_get())
+    ys = [abs(p.center.y) for p in me.polygons if p.normal.x > MID['rear_normal_x_min'] and cls[p.material_index] == 'smoke']
+    ylo, yhi = min(ys), max(ys); Y = np.arange(ylo, yhi + 1e-9, ystep); Z = np.arange(z0, z1 + 1e-9, zstep)
+    grid = {}
+    for side in (-1, 1):
+        C = np.full((len(Y), len(Z)), '', dtype=object); X = np.full((len(Y), len(Z)), np.nan)
+        for i, y in enumerate(Y):
+            for j, z in enumerate(Z):
+                h = bvh.ray_cast(Vector((90, side * y, z)), Vector((-1, 0, 0)))
+                if h[0] is not None and h[1].x > MID['rear_normal_x_min']:
+                    C[i, j] = cls[me.polygons[h[2]].material_index]; X[i, j] = h[0].x
+        grid[side] = (Y, Z, C, X)
+    return grid
+
+
+def mid_columns(grid, ystep_cols=0.1, end_inset=None):
+    """per column: lower separator (red top .. smoke bottom) and upper separator (smoke top .. red bottom), surface mm"""
+    end_inset = MID['gates']['end_inset_mm'] if end_inset is None else end_inset; out = []
+    for side, (Y, Z, C, X) in grid.items():
+        every = max(1, int(round(ystep_cols / (Y[1] - Y[0]))))
+        for i in range(0, len(Y), every):
+            if Y[i] < Y[0] + end_inset or Y[i] > Y[-1] - end_inset: continue
+            c = list(C[i]); sm = [j for j, k in enumerate(c) if k == 'smoke']
+            if not sm: continue
+            jb, jt = sm[0], sm[-1]
+            rb = [j for j in range(jb) if c[j] == 'red']; ru = [j for j in range(jt + 1, len(c)) if c[j] == 'red']
+            if not rb or not ru: continue
+            w = lambda j0, j1: math.hypot(Z[j1] - Z[j0], X[i, j1] - X[i, j0]) - (Z[1] - Z[0])
+            out.append(dict(side=side, y=round(float(Y[i]), 2), lower=round(w(rb[-1], jb), 3), upper=round(w(jt, ru[0]), 3)))
+    return out
+
+
+def mid_dividers(grid, max_run=0.6, end_inset=None):
+    """rows inside the middle tier: runs of non-smoke between smoke on both sides, no longer than max_run (mm);
+    the outer end_inset of each tier end (the frozen outline's corner radius) is left out"""
+    end_inset = MID['gates']['end_inset_mm'] if end_inset is None else end_inset
+    n = 0; where = []
+    for side, (Y, Z, C, X) in grid.items():
+        dy = Y[1] - Y[0]; keep = (Y >= Y[0] + end_inset) & (Y <= Y[-1] - end_inset)
+        for j in range(len(Z)):
+            row = [k == 'smoke' and kk for k, kk in zip(C[:, j], keep)]
+            if sum(row) < 10: continue
+            idx = [i for i, v in enumerate(row) if v]
+            i = idx[0]
+            while i < idx[-1]:
+                if row[i]: i += 1; continue
+                k = i
+                while not row[k]: k += 1
+                if (k - i) * dy <= max_run: n += 1; where.append((side, round(float(Y[i]), 2), round(float(Z[j]), 2)))
+                i = k
+    ys = sorted({(s, y) for s, y, z in where})
+    return dict(runs=n, columns=[list(t) for t in ys[:12]])
+
+
+def junction_edges(o, n, dy=0.005, dz=0.01):
+    """per row (Z0..Z1 without the upper separator rows), distance from the nominal edge to where the tier or red colour
+    meets the junction key, both sides"""
+    J = MID['junction']; e, tw = J['edge_mm'][n], J['toward'][n]; me = o.data; cls = mid_classes(me)
+    bvh = BVHTree.FromObject(o, bpy.context.evaluated_depsgraph_get()); L = rep_z[n]
+    rows = [z for z in np.arange(J['z0_mm'] + 0.02, L['z_red_up_bot'] + J['z1_above_red_mm'] - 0.02, dz)
+            if not (L['z_upper_cut'] - 0.02 < z < L['z_red_up_bot'] + 0.02)]
+    res = []; worst = []
+    for sd in (-1, 1):
+        for z in rows:
+            edge = None
+            for t in np.arange(-0.35, 0.35 + 1e-9, dy):
+                y = e + tw * t; h = bvh.ray_cast(Vector((90, sd * y, z)), Vector((-1, 0, 0)))
+                if h[0] is None or h[1].x <= MID['rear_normal_x_min']: continue
+                if cls[me.polygons[h[2]].material_index] == 'graph': edge = y; break
+            if edge is None: continue
+            r = abs(edge - e); res.append(r); worst.append((round(r, 3), sd, round(float(z), 2)))
+    worst.sort(reverse=True)
+    return dict(rows=len(res), resid_max=round(max(res), 4) if res else None,
+                resid_mean=round(float(np.mean(res)), 4) if res else None, worst=worst[:5])
+
+
+def sep_profile(cols):
+    out = {}
+    for k in ('lower', 'upper'):
+        r = {}
+        for side in (-1, 1):
+            C = sorted((c['y'], c[k]) for c in cols if c['side'] == side)
+            w = [x for _, x in C]
+            r[side] = dict(range=max(w) - min(w), step=max([abs(a - b) for a, b in zip(w, w[1:])] or [0]), at=C[int(np.argmin(w))][0])
+        out[k] = dict(range=round(max(v['range'] for v in r.values()), 3), step=round(max(v['step'] for v in r.values()), 3),
+                      thinnest_y=r[1]['at'])
+    return out
+
+
+rep_z = {}
+
+
+def item_mid(rep, flags):
+    C = MID['controls']
+    smid = flat_material(MID['smoke_mid_name'], C['ctl_bright_srgb'] if 'ctl_bright' in flags else C['ctl_lilac_srgb'] if 'ctl_lilac' in flags
+                         else MID['smoke_mid_srgb'])
+    slight = flat_material(MID['sep_light_name'], MID['sep_light_srgb'])
+    nx = MID['rear_normal_x_min']; out = {}
+    for n in MID['lenses']:
+        o = bpy.data.objects[n]; me = o.data
+        assert all(abs(o.matrix_world[i][j] - (i == j)) < 1e-6 for i in range(4) for j in range(4)), n
+        s_mid = slot(me, smid); s_sep = slot(me, slight); cls = mid_classes(me)
+        rear = [p for p in me.polygons if p.normal.x > nx]
+        zr = [me.vertices[v].co.z for p in rear if cls[p.material_index] == 'ridge' for v in p.vertices]
+        z_rl, z_rt = min(zr), max(zr)
+        zsm = [me.vertices[v].co.z for p in rear if cls[p.material_index] == 'smoke' and z_rt - 0.01 < p.center.z < z_rt + 3
+               for v in p.vertices]
+        z_st = max(zsm)
+        zre = [me.vertices[v].co.z for p in rear if cls[p.material_index] == 'red' and z_st - 0.01 < p.center.z < z_st + 1
+               for v in p.vertices]
+        z_gt = min(zre)
+        wide = 'ctl_wide' in flags
+        z_lo = z_rt if wide else z_rl + MID['sep_lower_mm']
+        z_up = z_st if wide else z_gt - MID['sep_upper_mm']
+        bm = bmesh.new(); bm.from_mesh(me); bm.faces.ensure_lookup_table(); cuts = {}
+        if not wide:
+            for zc in (z_lo, z_up):
+                F = [f for f in bm.faces if cls[f.material_index] in ('smoke', 'ridge', 'graph') and
+                     min(v.co.z for v in f.verts) < zc - 1e-6 and max(v.co.z for v in f.verts) > zc + 1e-6]
+                cuts[round(zc, 3)] = cut(bm, F, Vector((0, 0, zc)), Vector((0, 0, 1)))
+        pr, dzp = MID['divider_probe_mm'], MID['divider_probe_dz_mm']
+        moved = dict(smoke_to_mid=0, ridge_to_sep=0, ridge_to_mid=0, divider_to_mid=0, divider_to_sep=0, upper_sep_to_mid=0)
+        for f in bm.faces:
+            k = cls[f.material_index]; c = f.calc_center_median()
+            if not (z_rl - 1e-4 < c.z < z_gt + 1e-4): continue
+            if k == 'smoke' and f.material_index != s_mid:
+                f.material_index = s_mid; moved['smoke_to_mid'] += 1
+            elif k == 'ridge' and not wide and f.material_index != s_sep:
+                if c.z < z_lo: f.material_index = s_sep; moved['ridge_to_sep'] += 1
+                else: f.material_index = s_mid; moved['ridge_to_mid'] += 1
+            elif k == 'ridge' and wide:
+                f.material_index = s_sep; moved['ridge_to_sep'] += 1
+        # Graphite inside the tier: dividers (tier tone on both sides in y) and the part of the upper separator
+        # below the cut (tier tone just below at the same y). Repeated so the new tone propagates over split faces.
+        for _ in range(MID['graphite_passes']):
+            src = [(f.calc_center_median(), cls[f.material_index]) for f in bm.faces
+                   if f.normal.x > nx and cls[f.material_index] in ('smoke', 'ridge') and z_rl - 0.05 < f.calc_center_median().z < z_gt + 0.05]
+            kd = KDTree(len(src))
+            for i, (c, _) in enumerate(src): kd.insert(Vector((c.y, c.z, 0)), i)
+            kd.balance(); changed = 0
+            for f in bm.faces:
+                c = f.calc_center_median()
+                if cls[f.material_index] != 'graph' or f.normal.x <= nx or not (z_rl - 1e-4 < c.z < z_up): continue
+                near = [src[i] for _, i, _ in kd.find_range(Vector((c.y, c.z, 0)), pr)]
+                left = any(q[0].y < c.y - 0.03 and abs(q[0].z - c.z) < dzp for q in near)
+                right = any(q[0].y > c.y + 0.03 and abs(q[0].z - c.z) < dzp for q in near)
+                below = any(abs(q[0].y - c.y) < 0.06 and c.z - 0.3 < q[0].z < c.z and q[1] == 'smoke' for q in near)
+                if left and right and 'ctl_dividers' not in flags:
+                    if c.z < z_lo: f.material_index = s_sep; moved['divider_to_sep'] += 1
+                    else: f.material_index = s_mid; moved['divider_to_mid'] += 1
+                    changed += 1
+                elif below and not wide and z_st - 0.05 < c.z:
+                    f.material_index = s_mid; moved['upper_sep_to_mid'] += 1; changed += 1
+            if not changed: break
+        # where the outline's corner fillet (Graphite) sits between the lower red and the light band, the band is
+        # shortened so the whole separator (fillet + band) stays sep_lower_mm thick
+        if not wide:
+            rv = [(v.co.y, v.co.z) for f in bm.faces if cls[f.material_index] == 'red' and f.normal.x > nx
+                  and z_rl - 1.0 < f.calc_center_median().z < z_lo for v in f.verts]
+            kr = KDTree(len(rv))
+            for i, (y, z) in enumerate(rv): kr.insert(Vector((y, 0, 0)), i)
+            gv = [(v.co.y, v.co.z) for f in bm.faces if cls[f.material_index] == 'graph' and f.normal.x > nx
+                  and z_rl - 0.3 < f.calc_center_median().z < z_rl + 0.01 for v in f.verts]
+            kg = KDTree(len(gv))
+            for i, (y, z) in enumerate(gv): kg.insert(Vector((y, 0, 0)), i)
+            kr.balance(); kg.balance(); moved['fillet_sep_to_mid'] = 0
+
+            def r_top_fillet(c):
+                r_top = max([rv[i][1] for _, i, _ in kr.find_range(Vector((c.y, 0, 0)), 0.05) if rv[i][1] < c.z] or [z_rl])
+                return r_top, any(r_top < gv[i][1] <= z_rl + 0.01 for _, i, _ in kg.find_range(Vector((c.y, 0, 0)), 0.05))
+            v2 = 'ctl_notch' not in flags
+            if v2:
+                RE = np.array([(e.verts[0].co.y, e.verts[0].co.z, e.verts[1].co.y, e.verts[1].co.z) for f in bm.faces
+                               if cls[f.material_index] == 'red' and f.normal.x > nx and z_rl - 1.0 < f.calc_center_median().z < z_lo
+                               for e in f.edges if abs(e.verts[0].co.y - e.verts[1].co.y) > 1e-7])
+
+                def r_top_at(y, zmax):
+                    m = (np.minimum(RE[:, 0], RE[:, 2]) <= y) & (y <= np.maximum(RE[:, 0], RE[:, 2]))
+                    z = RE[m, 1] + (y - RE[m, 0]) / (RE[m, 2] - RE[m, 0]) * (RE[m, 3] - RE[m, 1])
+                    z = z[z < zmax]
+                    return float(z.max()) if len(z) else z_rl
+
+                # v2: over the fillet's y span the band faces are sliced into fillet_strip_mm strips; in each strip the band
+                # ends at the strip's red top (at its centre) + sep_lower_mm, so the band edge follows the curve and no
+                # tier-tone sliver is left inside the band (v1 assigned whole tall faces: a 0.14 mm column)
+                band = lambda sd: [f for f in bm.faces if f.material_index == s_sep and f.normal.x > nx and sd * f.calc_center_median().y > 0]
+                moved['fillet_cut_edges'] = 0; strips = []
+                for sd in (-1, 1):
+                    ys = [sd * v.co.y for f in band(sd) for v in f.verts]
+                    if not ys: continue
+                    fy = [y for y in np.arange(min(ys), max(ys), 0.01) if r_top_at(sd * y, z_rl + 0.003) < z_rl - 0.005]
+                    if not fy: continue
+                    st = MID['fillet_strip_mm']; E = np.arange(min(fy) - st, max(fy) + st + 1e-9, st)
+                    for yc in E:
+                        F = [f for f in band(sd) if min(sd * v.co.y for v in f.verts) < yc - 1e-6 and max(sd * v.co.y for v in f.verts) > yc + 1e-6]
+                        moved['fillet_cut_edges'] += cut(bm, F, Vector((0, sd * yc, 0)), Vector((0, 1, 0)))
+                    for y0, y1 in zip(E, E[1:]):
+                        zc = r_top_at(sd * (y0 + y1) / 2, z_rl + 0.003) + MID['sep_lower_mm']
+                        if zc >= z_lo - 1e-4: continue
+                        F = [f for f in band(sd) if y0 < sd * f.calc_center_median().y < y1 and
+                             min(v.co.z for v in f.verts) < zc - 1e-4 and max(v.co.z for v in f.verts) > zc + 1e-4]
+                        moved['fillet_cut_edges'] += cut(bm, F, Vector((0, 0, zc)), Vector((0, 0, 1)))
+                        strips.append((sd, y0, y1, zc))
+                for f in bm.faces:
+                    if f.material_index != s_sep or f.normal.x <= nx: continue
+                    c = f.calc_center_median()
+                    if any(y0 < sd * c.y < y1 and c.z > zc for sd, y0, y1, zc in strips):
+                        f.material_index = s_mid; moved['fillet_sep_to_mid'] += 1
+            else:
+                for f in bm.faces:
+                    if f.material_index != s_sep or f.normal.x <= nx: continue
+                    c = f.calc_center_median(); r_top, fillet = r_top_fillet(c)
+                    if fillet and r_top < z_rl - 0.005 and max(v.co.z for v in f.verts) > r_top + MID['sep_lower_mm'] + 0.005:
+                        f.material_index = s_mid; moved['fillet_sep_to_mid'] += 1
+        # v2 notch: tier tone left above the upper cut (where the old smoke reached higher) joins the upper separator,
+        # on every face including the wrap-around outer end (normal.x below rear_normal_x_min there)
+        g_slot = next(i for i, m in enumerate(me.materials) if m and m.name == 'Graphite')
+        moved['notch_to_sep'] = 0
+        if 'ctl_notch' not in flags:
+            for f in bm.faces:
+                c = f.calc_center_median()
+                if f.material_index == s_mid and z_up < c.z < z_gt + 1e-4:
+                    f.material_index = g_slot; moved['notch_to_sep'] += 1
+        # v2 junction: one straight dark key at the inner/outer unit joint, aligned with the red tiers' straight ends
+        J = MID['junction']; jrep = {}
+        if 'ctl_nojunction' not in flags:
+            e, tw = J['edge_mm'][n], J['toward'][n]; Z0, Z1 = J['z0_mm'], z_gt + J['z1_above_red_mm']; W = J['window_mm']
+            near = lambda f: f.normal.x > nx and abs(abs(f.calc_center_median().y) - e) < W
+            ncut = 0
+            for zc in (Z0, z_rl, z_lo, z_up, z_gt, Z1):
+                F = [f for f in bm.faces if near(f) and min(v.co.z for v in f.verts) < zc - 1e-6 and max(v.co.z for v in f.verts) > zc + 1e-6]
+                ncut += cut(bm, F, Vector((0, 0, zc)), Vector((0, 0, 1)))
+            for sd in (-1, 1):
+                F = [f for f in bm.faces if near(f) and sd * f.calc_center_median().y > 0 and Z0 - 0.05 < f.calc_center_median().z < Z1 + 0.05
+                     and min(sd * v.co.y for v in f.verts) < e - 1e-6 and max(sd * v.co.y for v in f.verts) > e + 1e-6]
+                ncut += cut(bm, F, Vector((0, sd * e, 0)), Vector((0, 1, 0)))
+            reds = [(f.calc_center_median(), f.material_index) for f in bm.faces if near(f) and cls.get(f.material_index) == 'red']
+            kr2 = KDTree(len(reds))
+            for i, (c, _) in enumerate(reds): kr2.insert(Vector((abs(c.y), c.z * 4, 0)), i)
+            kr2.balance(); cnt = dict(key=0, mid=0, sep=0, red=0)
+            for f in bm.faces:
+                if not near(f): continue
+                c = f.calc_center_median()
+                if not (Z0 < c.z < Z1): continue
+                if (abs(c.y) - e) * tw > 0: new = g_slot
+                elif z_up < c.z < z_gt: new = g_slot
+                elif z_lo < c.z < z_up: new = s_mid
+                elif z_rl < c.z < z_lo: new = s_sep
+                elif cls.get(f.material_index) == 'red': continue
+                else: new = reds[kr2.find(Vector((abs(c.y), c.z * 4, 0)))[1]][1]
+                if f.material_index != new:
+                    f.material_index = new; cnt['key' if new == g_slot else 'mid' if new == s_mid else 'sep' if new == s_sep else 'red'] += 1
+            jrep = dict(edge=e, z0=Z0, z1=round(Z1, 3), cut_edges=ncut, **cnt)
+        bm.to_mesh(me); bm.free(); me.update()
+        rep_z[n] = dict(z_upper_cut=z_up, z_red_up_bot=z_gt)
+        out[n] = dict(junction=jrep, z_ridge_bot=round(z_rl, 3), z_ridge_top=round(z_rt, 3), z_smoke_top=round(z_st, 3), z_red_up_bot=round(z_gt, 3),
+                      z_lower_cut=round(z_lo, 3), z_upper_cut=round(z_up, 3), cut_edges=cuts, **moved)
+    # v2 reds: brighter copies of the lens red materials (other objects keep the originals)
+    rr = {}
+    if 'ctl_redcurrent' not in flags:
+        k = MID['red']['srgb_scale']; lin2s = lambda x: 1.055 * x ** (1 / 2.4) - 0.055 if x > 0.0031308 else 12.92 * x
+        for n in MID['lenses']:
+            me = bpy.data.objects[n].data; remap = {}
+            for i, m in enumerate(list(me.materials)):
+                if m and m.name.startswith('Lamp red') and not m.name.endswith(' v2'):
+                    nm = m.name + ' v2'; m2 = bpy.data.materials.get(nm)
+                    if m2 is None:
+                        m2 = m.copy(); m2.name = nm
+                        m2.diffuse_color = (*[srgb(min(255.0, 255 * lin2s(c) * k)) for c in m.diffuse_color[:3]], m.diffuse_color[3])
+                        rr[nm] = [round(255 * lin2s(c) * k) for c in m.diffuse_color[:3]]
+                    remap[i] = slot(me, m2)
+            for p in me.polygons:
+                if p.material_index in remap: p.material_index = remap[p.material_index]
+        if 'ctl_speck' not in flags:
+            rep['speckles'] = red_v3(rr)
+    rep['red_v2_srgb'] = rr
+    if 'ctl_leak' in flags: bpy.data.objects['bumper_rear_skin'].location.x += MID['controls']['ctl_leak_dx_mm']
+    rep['mid'] = dict(params={k: MID[k] for k in ('smoke_mid_srgb', 'sep_light_srgb', 'sep_lower_mm', 'sep_upper_mm')},
+                      controls=sorted(f for f in flags if f.startswith('ctl_')), lenses=out)
+
+
+def tier_islands(me, tier):
+    """edge-connected islands of the inner-block red ('Lamp red tier v2') faces: (faces, area mm2)"""
+    bm = bmesh.new(); bm.from_mesh(me); bm.faces.ensure_lookup_table(); seen = set(); isl = []
+    for f in bm.faces:
+        if f.material_index not in tier or f.index in seen: continue
+        st = [f]; seen.add(f.index); c = []
+        while st:
+            g = st.pop(); c.append(g.index)
+            for e in g.edges:
+                for h in e.link_faces:
+                    if h.material_index in tier and h.index not in seen: seen.add(h.index); st.append(h)
+        isl.append((c, sum(bm.faces[i].calc_area() for i in c)))
+    bm.free(); return isl
+
+
+def red_v3(rr):
+    """v3: the base red under the brighter tier blocks takes red.v3_srgb (block step <= 8 luma on renders), and every
+    tier-red island smaller than red.speckle_area_max_mm2 (scattered single faces in the outer lower red) takes the
+    surrounding red. Colour on existing faces; reports whether any of them overlaps another coplanar face (z-fight)."""
+    R = MID['red']; out = {}
+    m = bpy.data.materials['Lamp red v2']; m.diffuse_color = (*[srgb(c) for c in R['v3_srgb']], m.diffuse_color[3])
+    rr['Lamp red v2'] = list(R['v3_srgb'])
+    for n in MID['lenses']:
+        o = bpy.data.objects[n]; me = o.data; names = [x.name if x else '' for x in me.materials]
+        tier = {i for i, x in enumerate(names) if x == 'Lamp red tier v2'}; red = names.index('Lamp red v2')
+        isl = [c for c in tier_islands(me, tier) if c[1] < R['speckle_area_max_mm2']]
+        bvh = BVHTree.FromObject(o, bpy.context.evaluated_depsgraph_get()); ov = 0
+        for c, _ in isl:
+            for i in c:
+                p = me.polygons[i]; vs = set(p.vertices)
+                for co, nn, j, d in bvh.find_nearest_range(p.center, 0.003):
+                    if j != i and not vs & set(me.polygons[j].vertices) and abs(nn.dot(p.normal)) > 0.98: ov += 1; break
+                p.material_index = red
+        out[n] = dict(islands=len(isl), faces=sum(len(c) for c, _ in isl), area_mm2=round(sum(a for _, a in isl), 4), overlapping=ov)
+    return out
+
+
+def mid_main(a):
+    out = a[1]; flags = set(a[2:]); rep = dict(mode='mid', flags=sorted(flags))
+    objs = [o for o in bpy.data.objects if o.type == 'MESH']
+    snap = {o.name: (o.matrix_world.copy(), np.array([tuple(v.co) for v in o.data.vertices])) for o in objs}
+    g0 = {n: mid_grid(bpy.data.objects[n]) for n in MID['lenses']}
+    cols0 = {n: mid_columns(g0[n]) for n in g0}; div0 = {n: mid_dividers(g0[n]) for n in g0}
+    rep['topo_before'] = {n: topo(bpy.data.objects[n].data) for n in MID['lenses']}
+    item_mid(rep, flags)
+    bpy.context.view_layer.update()
+    rep['topo_after'] = {n: topo(bpy.data.objects[n].data) for n in MID['lenses']}
+    g1 = {n: mid_grid(bpy.data.objects[n]) for n in MID['lenses']}
+    cols1 = {n: mid_columns(g1[n]) for n in g1}; div1 = {n: mid_dividers(g1[n]) for n in g1}
+    rep['dividers_before'], rep['dividers_after'] = div0, div1
+    moved = {}
+    for o in objs:
+        M0, V0 = snap[o.name]; V1 = np.array([tuple(v.co) for v in o.data.vertices[:len(V0)]])
+        d = float(np.abs(V1 - V0).max()) if len(V0) else 0.0
+        dm = max(abs(x) for r in (o.matrix_world - M0) for x in r)
+        if d > 1e-6 or dm > 1e-6 or (o.name not in MID['lenses'] and len(o.data.vertices) != len(V0)): moved[o.name] = dict(vert=d, matrix=dm)
+    smax = lambda C, k: max(c[k] for c in C) if C else None
+    rep['separators_before'] = {n: dict(columns=len(cols0[n]), lower_max=smax(cols0[n], 'lower'), upper_max=smax(cols0[n], 'upper')) for n in cols0}
+    rep['separators_after'] = {n: dict(columns=len(cols1[n]), lower_max=smax(cols1[n], 'lower'), upper_max=smax(cols1[n], 'upper'),
+                                       lower_min=min(c['lower'] for c in cols1[n]), upper_min=min(c['upper'] for c in cols1[n])) for n in cols1}
+    rep['moved'] = moved
+    rep['junction_edges'] = {n: junction_edges(bpy.data.objects[n], n) for n in MID['lenses']}
+    rep['separator_profile'] = {n: sep_profile(cols1[n]) for n in cols1}
+    rep['mid_top_full'] = {}
+    for n in MID['lenses']:
+        me = bpy.data.objects[n].data; idx = {i for i, m in enumerate(me.materials) if m and m.name == MID['smoke_mid_name']}
+        zmax = max(me.vertices[v].co.z for p in me.polygons if p.material_index in idx for v in p.vertices)
+        rep['mid_top_full'][n] = dict(z_mid_max=round(zmax, 4), z_upper_cut=round(rep_z[n]['z_upper_cut'], 4), over=round(zmax - rep_z[n]['z_upper_cut'], 4))
+    G = MID['gates']; L = rep['mid']['lenses']; g = {}
+    g['dividers_none'] = all(div1[n]['runs'] <= G['divider_runs_max'] for n in L)
+    g['separators_le_0.2'] = all(rep['separators_after'][n]['lower_max'] <= G['separator_width_max_mm'] and
+                                 rep['separators_after'][n]['upper_max'] <= G['separator_width_max_mm'] for n in L)
+    g['separators_present'] = all(rep['separators_after'][n]['lower_min'] > 0.05 and rep['separators_after'][n]['upper_min'] > 0.05 for n in L)
+    g['colour_only_nothing_moved'] = not moved
+    g['open_nonmanifold_unchanged'] = all(rep['topo_after'][n]['open'] == rep['topo_before'][n]['open'] and
+                                          rep['topo_after'][n]['nonmanifold'] == rep['topo_before'][n]['nonmanifold'] for n in L)
+    g['junction_straight'] = all(rep['junction_edges'][n]['resid_max'] <= G['junction_resid_max_mm'] for n in L)
+    g['separator_no_notch'] = all(rep['separator_profile'][n][k]['range'] <= G['sep_profile_range_max_mm'] and
+                                  rep['separator_profile'][n][k]['step'] <= G['sep_profile_step_max_mm'] for n in L for k in ('lower', 'upper'))
+    g['upper_sep_full_length'] = all(rep['mid_top_full'][n]['over'] <= G['mid_top_over_max_mm'] for n in L)
+    rep['tier_islands'] = {}
+    for n in MID['lenses']:
+        me = bpy.data.objects[n].data; tier = {i for i, m in enumerate(me.materials) if m and m.name == 'Lamp red tier v2'}
+        isl = tier_islands(me, tier); rep['tier_islands'][n] = dict(islands=len(isl), small=sum(1 for _, a_ in isl if a_ < MID['red']['speckle_area_max_mm2']),
+                                                                    areas_mm2=sorted(round(a_, 3) for _, a_ in isl)[-6:])
+    g['red_no_speckle_islands'] = all(rep['tier_islands'][n]['small'] == 0 for n in L) and all(rep['tier_islands'][n]['islands'] > 0 for n in L)
+    rep['gates'] = g
+    bpy.ops.wm.save_as_mainfile(filepath=out, compress=True)
+    json.dump(rep, open(out.rsplit('.', 1)[0] + '.json', 'w'), indent=1)
+    print('MID', json.dumps(rep['mid'])); print('SEP', json.dumps(rep['separators_before']), json.dumps(rep['separators_after']))
+    print('DIV', json.dumps(div0), json.dumps(div1))
+    print('MOVED', json.dumps(moved)); print('GATES', json.dumps(g))
+
+
 def main():
     a = sys.argv[sys.argv.index('--') + 1:]
+    if a[0] == 'mid': return mid_main(a)
     assert a[0] == 'build', a
     out = a[1]; flags = set(a[2:]); rep = dict(flags=sorted(flags))
     base_v = {n: np.array([tuple(v.co) for v in bpy.data.objects[n].data.vertices]) for n in LENSES}
