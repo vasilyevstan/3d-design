@@ -7043,3 +7043,135 @@ windscreen seal flank steps at the pillar top. The front bumper-end
 joins are also in progress.
 
 **NOT JUDGED:** Printing; owner acceptance.
+
+## Step 145: tail-lamp smoke block and pale strip, R48 study
+
+[Before and after: the near tail lamps in view 1 at 3x](views/r20/tail-lamp-smoke-r48.jpg)
+
+Follows Step 144's open item. At whole-car size the middle tier read
+as a flat grey insert, and reviewers preferred a wider pale strip
+under it. Measured on the rear right photograph, against the 7.40 mm
+lamp height:
+- the pale strip under the middle tier is 0.53 mm (interquartile
+  range 0.49–0.56), not the model's 0.18 mm;
+- the outer unit's middle tier has a lighter reflector block at its
+  inboard end, 0.32 of the unit's width, starting about 0.45 mm below
+  the upper separator, 13 luma lighter than the smoke around it;
+- the inner (panel) unit's middle tier is flat, with no block.
+
+**Colours:** On both lens units (plane cuts and face materials only;
+nothing moves):
+- the pale strip under the middle tier widens from 0.18 to 0.50 mm;
+- on the outer unit the middle tier becomes a darker smoke frame
+  (sRGB 80,80,89) around a lighter block (101,101,111), 2.44 mm wide
+  from the key between the units;
+- the inner unit keeps Step 144's tone.
+
+Gates in the script (`smoke` writes them to OUT.json): strip 0.50 ±
+0.02 mm, the upper separator unchanged, no dividers, colour only with
+nothing moved, no new open edges, one block per side at the planned
+area, and no small islands. Gates on renders: strip width on the rear
+right photograph's camera 0.518 mm and in a rear close-up 0.509 mm
+(target 0.531 ± 0.05); block contrast at the rear right photograph
+18.1 (13.1 ± 6); the tier's mean within 0.8 luma of Step 144 (±4);
+no change outside the lamps; no speckles in three 1:1 close-ups.
+At whole-car size the block stands 16.5 luma above its frame in view 1
+and 19.2 in the owner's rear view; Step 144's tier was flat (−1.1 and
+1.9).
+
+One render gate fails: the rear left photograph, lit by the sky, shows
+the block 46.2 luma above the smoke, against the model's 16.5. No
+single colour pair can match both rear photographs; the chosen pair
+matches the rear right one (the same conflict as Step 144).
+
+Script: `scripts/taillamps.py -- smoke OUT.blend`, after `mid`. Data
+and limits are in the `smoke` section of
+`agents/ref/taillamps-mid.json`. Controls, each failing its gate:
+`ctl_chrome` (a bright 0.6 mm strip), `ctl_lightall` (the whole tier
+lightened), `ctl_speck` (scattered block faces) and `ctl_leak` (the
+rear bumper moved 0.05 mm).
+
+**Blind review:** Three photograph triplets (both rear photographs),
+two whole-car pairs, three 1:1 close-ups, a null and a must-lose
+control (`ctl_chrome`). All three reviewers called the null identical.
+Two reviewers preferred the new lamps in all 8 comparisons and
+rejected the control. The third preferred the new lamps in the
+whole-car rear view and all three close-ups for the block, and the
+old ones in the three photograph triplets and the three-quarter
+whole-car pair for their thinner strip; it judged the bright control
+closer to the photograph's bright pale strip, so that control is not
+counted for it.
+
+**Source:** `Exterior-study.blend`, with Step 145, 76 meshes and 11
+cameras. It was repacked losslessly to 80.0 MB. SHA-256: `5e912af39ae0c50c3abcd583d64170cee573cd43dad4b63de9253338159e97f9`.
+
+**STILL-WRONG:**
+- At each front bumper end the top of the new edge comes to a small
+  pointed kink where it meets the arch lip, and lower down the dark
+  arch paint shows a step and a conspicuous dark wedge in close-ups.
+- In 1:1 close-ups the fog-lens flutes are broader and more regular
+  than the photograph's, the bright end clips look oversized, and the
+  lens has no sharp glint like the photograph's.
+- Each rear-window deck corner still looks thickened: a 0.20 mm lip,
+  a small shading dent and a short slit beside it. Reviewers also saw
+  a small kink in the lower seam near one corner. The builder's own
+  reading of the photograph puts the seam at 0.20–0.25 mm, a little
+  thinner than the new 0.27–0.30 mm.
+- The top edge of the rear glass is slightly wavy.
+- Seen alone under studio light the new green reads slightly cyan;
+  under daylight the owner's photographs measure cooler still.
+- The door-handle lever's top highlight is dimmer than the
+  photograph's, and at whole-car size one reviewer saw squarish
+  corners on the plate below the lever.
+- At 1:1 the top corner of each windscreen pillar is untidy: small
+  jagged glass fragments and a bright slit beside the dark seal. Small
+  glass slits remain at the rear pillar tops: 1 px in view 11 and 4 px
+  in a front three-quarter camera.
+- A kink in the lower seal boundary at the roof edge seen from the
+  near side, and a faint ripple along the roof rail.
+- Where each windscreen pillar turns into the roof, the boundary
+  between glass and seal still steps by 8° in view 7 (target under
+  3°); the outline above it is now a smooth arc.
+- In 1:1 three-quarter close-ups, the grille's cavity walls beside each
+  upright show as black bands, and straight ahead the opening's outer
+  walls show as a doubled dark line at each end.
+- In close-ups, a small notch beside the pointed body corner behind
+  the rear wheel opening.
+- A faint shading change on the wing behind each indicator.
+- At 1:1 a faint short stripe is left where the faired band ends on
+  the wing above each indicator. The inner bonnet swage still ends in
+  a slight pinch above the inner headlamp; a tapered end was tried and
+  lost the blind review.
+- The lighter block in each outer tail lamp's middle tier has sharp
+  rectangular edges: all three reviewers saw it as flat or painted
+  rather than a lens chamber, and the smoked tiers still look flat and
+  opaque. One reviewer preferred the old, thinner pale strip in the
+  photograph comparisons. The block matches the rear right
+  photograph's contrast but not the sky-lit rear left one (see Step
+  145).
+- The rear quarter's shoulder beside each boot-lid corner is slightly
+  lumpy in close-ups. A smoothing was tried: at the owner's view it
+  changed nothing visible, and it pinched the corner outline and
+  widened its highlight, so it was not shipped.
+- The tyres have no shoulder tread blocks. A moulded sidewall ridge
+  and darker wheel windows were tried and lost the blind review: the
+  ridge read as glossy plastic rings.
+- The boot spoiler's tip is still a sharp turn. A rolled lip was tried
+  in four builds and withdrawn: it either bent the lip edge into an S
+  near the corners or raised the lid ahead of the lip, and at
+  whole-car size it was not visible.
+- The far seal beside the mirror is 1.2 mm.
+- A shallow groove at the outer bonnet shut. A cleaner single shut
+  line was tried three times; its tapered ends kept showing a double
+  line at 1:1, so it was not shipped.
+- The boot lid's side shut line is faint at whole-car size; in 1:1
+  close-ups a faint second highlight edge shows at the bend; and in
+  the right rear photograph its middle run sits slightly off the
+  photograph's line.
+
+The owner's R55 remark is in progress: the rear pillar panel between
+the rear window and the rear door glass is not smooth, and the
+windscreen seal flank steps at the pillar top. The front bumper-end
+joins are also in progress.
+
+**NOT JUDGED:** Printing; owner acceptance.

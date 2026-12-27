@@ -159,5 +159,85 @@
  },
  "fillet_strip_mm": 0.04,
  "fillet_note": "v2: in the panel's inner corner fillet the light band is sliced into fillet_strip_mm strips and each strip ends at its local red top + sep_lower_mm (v1 left a tier-tone sliver inside the band there: 0.14 mm column)",
- "smoke_mid_note": "v3: neutral blue-grey (photo band, non-red pixels, WB as the reds: photo-rear-right 67,64,71 / raw 64,63,76; photo-rear-left 77,74,74); v2 was 101,84,96 (lilac, hue -42 deg)"
+ "smoke_mid_note": "v3: neutral blue-grey (photo band, non-red pixels, WB as the reds: photo-rear-right 67,64,71 / raw 64,63,76; photo-rear-left 77,74,74); v2 was 101,84,96 (lilac, hue -42 deg)",
+ "smoke": {
+  "item": "P37 (after Step 144): smoked look of the middle tier - darker smoke frame with a lighter inboard reflector block on the outer lamp unit, pale strip under the tier widened to the photo width",
+  "frame_name": "Lamp smoke frame",
+  "frame_srgb": [
+   80,
+   80,
+   89
+  ],
+  "block_name": "Lamp smoke block",
+  "block_srgb": [
+   101,
+   101,
+   111
+  ],
+  "strip_mm": 0.5,
+  "block_lens": "tail_lamp_p1_lens",
+  "block_w_mm": 2.44,
+  "block_top_mm": 0.45,
+  "fillet_strip_mm": 0.04,
+  "photo": {
+   "lamp_height_mm": 7.4,
+   "lamp_height_note": "model lamp height = upper-red top to lower-red bottom on tail_lamp_p1_lens at |y| 18.5-24 (z 19.34-26.74); used as the scale for photo and render widths",
+   "strip_ratio_prr": 0.0718,
+   "strip_mm_prr": 0.531,
+   "strip_mm_prr_iqr": [
+    0.494,
+    0.562
+   ],
+   "strip_note": "photo-rear-right (registered, resized to the 1440 px render), outer unit, 66 columns x 648-798: FWHM of the pale strip / lamp height (red half-edges); photo-rear-left reads 0.28 mm but that is a specular glint along the ridge (peak luma ~200), not the band",
+   "top_band_mm_prr": 0.68,
+   "top_band_note": "dark band from the upper-red bottom edge to the top of the lighter block, includes the 0.20 mm upper separator",
+   "block_width_frac_prr": 0.316,
+   "block_contrast": {
+    "photo-rear-right": 13.1,
+    "photo-rear-left": 46.2
+   },
+   "block_note": "median luma of the inboard reflector block minus the median of the dark smoke beside/above it; prr block x 645-695 y 516-549 (66.8) vs top band + gap (53.8); prl block x 1086-1112 y 540-563 (82.3) vs top band + dark beside it (36.1, honeycomb lit by sky, specular); the two photos differ by 33 levels, so one colour pair cannot meet both"
+  },
+  "gates": {
+   "strip_mm_tol": 0.05,
+   "strip_views": [
+    "photo-rear-right",
+    "closeR"
+   ],
+   "block_contrast_tol": 6,
+   "block_contrast_views": [
+    "photo-rear-right",
+    "photo-rear-left"
+   ],
+   "mid_luma_tol": 4,
+   "mid_luma_views": [
+    "c01",
+    "photo-rear-right",
+    "photo-rear-left",
+    "owner-rear"
+   ],
+   "visibility_min": 15,
+   "visibility_views": [
+    "c01",
+    "owner-rear"
+   ],
+   "visibility_min_px": 20,
+   "strip_geom_tol_mm": 0.02,
+   "island_min_mm2": 0.5,
+   "block_area_tol": 0.1
+  },
+  "controls": {
+   "ctl_chrome": "must-lose: pale strip 0.6 mm in over-bright chrome",
+   "ctl_chrome_mm": 0.6,
+   "ctl_chrome_srgb": [
+    235,
+    235,
+    240
+   ],
+   "ctl_lightall": "the whole lamp tier in the block tone: a lighter flat insert (tier mean rises, no block contrast)",
+   "ctl_speck": "candidate with every speck_every-th rear frame face in the block tone (scattered islands)",
+   "speck_every": 150,
+   "ctl_leak": "candidate plus bumper_rear_skin moved controls.ctl_leak_dx_mm rearward"
+  }
+ }
 }

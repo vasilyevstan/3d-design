@@ -3,6 +3,7 @@
     Blender -b COPY.blend --python-exit-code 1 -P taillamps.py -- build OUT.blend [a] [b] [ctl_uniform] [ctl_rigid]
     Blender -b COPY.blend --python-exit-code 1 -P taillamps.py -- mid OUT.blend [ctl_dividers] [ctl_wide] [ctl_bright] [ctl_leak]
             [ctl_nojunction] [ctl_notch] [ctl_redcurrent] [ctl_lilac] [ctl_speck]
+    Blender -b MID.blend --python-exit-code 1 -P taillamps.py -- smoke OUT.blend [ctl_chrome] [ctl_lightall] [ctl_speck] [ctl_leak]
 
 Writes OUT.blend and OUT.json (numbers and geometric gates). No existing vertex moves; new boundaries are exact
 plane cuts (bmesh bisect) of the lens faces, so the lens silhouette, seat and topology class stay as they were.
@@ -29,6 +30,14 @@ mid v3: (1) the middle tier is a neutral blue-grey (smoke_mid_srgb), not lilac; 
    tier blocks is raised to red.v3_srgb (block step <= 8 luma) and the scattered single tier-red faces in the outer
    lower red (islands < red.speckle_area_max_mm2) take the surrounding red. Gate: red_no_speckle_islands. Controls:
    ctl_lilac (the v2 middle tone), ctl_speck (v2 reds: no (2)).
+smoke (P37, after mid): (1) the light band under the middle tier on both lenses widens to smoke.strip_mm above the
+   lower red (fillet strips as mid v2); (2) on block_lens (the outer unit) the middle tier becomes a darker smoke frame
+   ('Lamp smoke frame') with a lighter inboard reflector block ('Lamp smoke block', block_w_mm from the junction key,
+   from the strip to block_top_mm below the upper separator); the panel tier keeps the mid tone. Plane cuts and face
+   materials only; numbers and photo measures in taillamps-mid.json "smoke". Gates: strip_width_geom,
+   upper_sep_unchanged, dividers_none, colour_only_nothing_moved, open_nonmanifold_unchanged, block_two_islands,
+   no_small_islands. Controls: ctl_chrome (0.6 mm over-bright strip), ctl_lightall (whole lamp tier in the block
+   tone), ctl_speck (every speck_every-th frame face in the block tone), ctl_leak (bumper moved).
 Controls (negative): ctl_uniform repaints the whole middle band in the ridge tone; ctl_rigid moves both lenses
    0.9 mm rearward as a rigid body instead of b.
 """
@@ -237,6 +246,7 @@ def seat_air(contact_idx=None):
 # ---------------------------------------------------------------- mid (S04)
 import os
 MID = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'agents', 'ref', 'taillamps-mid.json')))
+SMK = dict(MID['smoke'], chrome_name='Lamp sep chrome')
 
 
 def flat_material(name, rgb):
@@ -250,7 +260,8 @@ def mid_classes(me):
     names = [m.name if m else '' for m in me.materials]
     cls = {}
     for i, n in enumerate(names):
-        cls[i] = ('smoke' if n in ('Lamp smoke', MID['smoke_mid_name']) else 'ridge' if n in ('Lamp ridge', MID['sep_light_name'])
+        cls[i] = ('smoke' if n in ('Lamp smoke', MID['smoke_mid_name'], SMK['frame_name'], SMK['block_name'])
+                  else 'ridge' if n in ('Lamp ridge', MID['sep_light_name'], SMK['chrome_name'])
                   else 'red' if n.startswith('Lamp red') else 'graph' if n == 'Graphite' else 'other')
     return cls
 
@@ -632,9 +643,141 @@ def mid_main(a):
     print('MOVED', json.dumps(moved)); print('GATES', json.dumps(g))
 
 
+# ---------------------------------------------------------------- smoke (P37, after mid)
+def item_smoke(rep, flags):
+    C = SMK['controls']; chrome = 'ctl_chrome' in flags
+    W = C['ctl_chrome_mm'] if chrome else SMK['strip_mm']
+    m_mid = bpy.data.materials[MID['smoke_mid_name']]; m_sep = bpy.data.materials[MID['sep_light_name']]
+    m_frame = flat_material(SMK['frame_name'], SMK['block_srgb'] if 'ctl_lightall' in flags else SMK['frame_srgb'])
+    m_block = flat_material(SMK['block_name'], SMK['block_srgb'])
+    m_strip = flat_material(SMK['chrome_name'], C['ctl_chrome_srgb']) if chrome else m_sep
+    nx = MID['rear_normal_x_min']; st = SMK['fillet_strip_mm']; out = {}
+    for n in MID['lenses']:
+        o = bpy.data.objects[n]; me = o.data
+        assert all(abs(o.matrix_world[i][j] - (i == j)) < 1e-6 for i in range(4) for j in range(4)), n
+        s_mid, s_sep, s_str = slot(me, m_mid), slot(me, m_sep), slot(me, m_strip)
+        cls = mid_classes(me)
+        z_sep_top = max(me.vertices[v].co.z for p in me.polygons if p.material_index == s_sep and p.normal.x > nx for v in p.vertices)
+        z_rl = z_sep_top - MID['sep_lower_mm']; z_w = z_rl + W
+        bm = bmesh.new(); bm.from_mesh(me); bm.faces.ensure_lookup_table(); ncut = 0
+        mids = lambda: [f for f in bm.faces if f.material_index == s_mid]
+        crossing = lambda F, k, c: [f for f in F if min(v.co[k] for v in f.verts) < c - 1e-6 and max(v.co[k] for v in f.verts) > c + 1e-6]
+        # local red top under the strip (corner fillets), from the red faces' edges as in mid v2
+        RE = np.array([(e.verts[0].co.y, e.verts[0].co.z, e.verts[1].co.y, e.verts[1].co.z) for f in bm.faces
+                       if cls[f.material_index] == 'red' and f.normal.x > nx and z_rl - 1.0 < f.calc_center_median().z < z_sep_top
+                       for e in f.edges if abs(e.verts[0].co.y - e.verts[1].co.y) > 1e-7])
+
+        def r_top_at(y):
+            m = (np.minimum(RE[:, 0], RE[:, 2]) <= y) & (y <= np.maximum(RE[:, 0], RE[:, 2]))
+            z = RE[m, 1] + (y - RE[m, 0]) / (RE[m, 2] - RE[m, 0]) * (RE[m, 3] - RE[m, 1]); z = z[z < z_rl + 0.003]
+            return float(z.max()) if len(z) else z_rl
+        strips = []
+        for sd in (-1, 1):
+            ys = [sd * v.co.y for f in bm.faces if f.material_index == s_sep and f.normal.x > nx and sd * f.calc_center_median().y > 0 for v in f.verts]
+            fy = [y for y in np.arange(min(ys), max(ys), 0.01) if r_top_at(sd * y) < z_rl - 0.005] if ys else []
+            if not fy: continue
+            E = np.arange(min(fy) - st, max(fy) + st + 1e-9, st)
+            for yc in E:
+                F = [f for f in crossing(mids(), 1, sd * yc) if f.normal.x > nx]
+                ncut += cut(bm, F, Vector((0, sd * yc, 0)), Vector((0, 1, 0)))
+            for y0, y1 in zip(E, E[1:]):
+                zc = min(z_w, r_top_at(sd * (y0 + y1) / 2) + W)
+                F = [f for f in crossing(mids(), 2, zc) if y0 < sd * f.calc_center_median().y < y1]
+                ncut += cut(bm, F, Vector((0, 0, zc)), Vector((0, 0, 1))); strips.append((sd, y0, y1, zc))
+        ncut += cut(bm, crossing(mids(), 2, z_w), Vector((0, 0, z_w)), Vector((0, 0, 1)))
+        moved = dict(mid_to_strip=0, sep_to_chrome=0, to_block=0, to_frame=0, speck=0)
+        for f in bm.faces:
+            c = f.calc_center_median()
+            if f.material_index == s_mid:
+                lim = next((zc for sd, y0, y1, zc in strips if y0 < sd * c.y < y1), z_w)
+                if c.z < lim: f.material_index = s_str; moved['mid_to_strip'] += 1
+            elif f.material_index == s_sep and chrome:
+                f.material_index = s_str; moved['sep_to_chrome'] += 1
+        blk = {}
+        if n == SMK['block_lens']:
+            s_frm, s_blk = slot(me, m_frame), slot(me, m_block)
+            e = MID['junction']['edge_mm'][n]; yb = e + SMK['block_w_mm']
+            z_up = max(v.co.z for f in mids() if f.normal.x > nx for v in f.verts); zb = z_up - SMK['block_top_mm']
+            for sd in (-1, 1):
+                ncut += cut(bm, crossing(mids(), 1, sd * yb), Vector((0, sd * yb, 0)), Vector((0, 1, 0)))
+            ncut += cut(bm, [f for f in crossing(mids(), 2, zb) if min(abs(v.co.y) for v in f.verts) < yb + 0.01],
+                        Vector((0, 0, zb)), Vector((0, 0, 1)))
+            k = 0
+            for f in mids():
+                c = f.calc_center_median()
+                if e - 1e-4 < abs(c.y) < yb and z_w < c.z < zb: f.material_index = s_blk; moved['to_block'] += 1
+                else:
+                    f.material_index = s_frm; moved['to_frame'] += 1
+                    if 'ctl_speck' in flags and f.normal.x > nx and z_w + 0.1 < c.z < z_up - 0.1:
+                        k += 1
+                        if k % C['speck_every'] == 0: f.material_index = s_blk; moved['speck'] += 1
+            blk = dict(edge=e, y_block=round(yb, 3), z_up=round(z_up, 3), z_block_top=round(zb, 3),
+                       area_plan_mm2=round(SMK['block_w_mm'] * (zb - z_w), 3))
+        bm.to_mesh(me); bm.free(); me.update()
+        out[n] = dict(z_red_top=round(z_rl, 3), z_sep_top_before=round(z_sep_top, 3), z_strip_top=round(z_w, 3), fillet_strips=len(strips),
+                      cut_edges=ncut, block=blk, **moved)
+    if 'ctl_leak' in flags: bpy.data.objects['bumper_rear_skin'].location.x += MID['controls']['ctl_leak_dx_mm']
+    rep['smoke'] = dict(params={k: SMK[k] for k in ('frame_srgb', 'block_srgb', 'strip_mm', 'block_w_mm', 'block_top_mm')}, strip_mm=W,
+                        controls=sorted(f for f in flags if f.startswith('ctl_')), lenses=out)
+
+
+def mat_islands(name):
+    out = {}
+    for n in MID['lenses']:
+        me = bpy.data.objects[n].data; s = {i for i, m in enumerate(me.materials) if m and m.name == name}
+        isl = tier_islands(me, s) if s else []
+        out[n] = dict(islands=len(isl), small=sum(1 for _, a_ in isl if a_ < SMK['gates']['island_min_mm2']),
+                      areas_mm2=sorted(round(a_, 3) for _, a_ in isl)[-4:])
+    return out
+
+
+def smoke_main(a):
+    out = a[1]; flags = set(a[2:]); rep = dict(mode='smoke', flags=sorted(flags))
+    objs = [o for o in bpy.data.objects if o.type == 'MESH']
+    snap = {o.name: (o.matrix_world.copy(), np.array([tuple(v.co) for v in o.data.vertices])) for o in objs}
+    names = (MID['smoke_mid_name'], MID['sep_light_name'], SMK['frame_name'], SMK['block_name'], SMK['chrome_name'])
+    isl0 = {k: mat_islands(k) for k in names}
+    g0 = {n: mid_grid(bpy.data.objects[n]) for n in MID['lenses']}; cols0 = {n: mid_columns(g0[n]) for n in g0}
+    rep['topo_before'] = {n: topo(bpy.data.objects[n].data) for n in MID['lenses']}
+    item_smoke(rep, flags)
+    bpy.context.view_layer.update()
+    rep['topo_after'] = {n: topo(bpy.data.objects[n].data) for n in MID['lenses']}
+    g1 = {n: mid_grid(bpy.data.objects[n]) for n in MID['lenses']}; cols1 = {n: mid_columns(g1[n]) for n in g1}
+    div1 = {n: mid_dividers(g1[n]) for n in g1}
+    moved = {}
+    for o in objs:
+        M0, V0 = snap[o.name]; V1 = np.array([tuple(v.co) for v in o.data.vertices[:len(V0)]])
+        d = float(np.abs(V1 - V0).max()) if len(V0) else 0.0
+        dm = max(abs(x) for r in (o.matrix_world - M0) for x in r)
+        if d > 1e-6 or dm > 1e-6 or (o.name not in MID['lenses'] and len(o.data.vertices) != len(V0)): moved[o.name] = dict(vert=d, matrix=dm)
+    rng = lambda C, k: [min(c[k] for c in C), max(c[k] for c in C)] if C else None
+    rep['separators_before'] = {n: dict(columns=len(cols0[n]), lower=rng(cols0[n], 'lower'), upper=rng(cols0[n], 'upper')) for n in cols0}
+    rep['separators_after'] = {n: dict(columns=len(cols1[n]), lower=rng(cols1[n], 'lower'), upper=rng(cols1[n], 'upper')) for n in cols1}
+    rep['dividers_after'] = div1; rep['moved'] = moved
+    isl1 = {k: mat_islands(k) for k in names}; rep['islands_before'], rep['islands_after'] = isl0, isl1
+    G = SMK['gates']; L = MID['lenses']; W = rep['smoke']['strip_mm']; g = {}
+    g['strip_width_geom'] = all(abs(x - W) <= G['strip_geom_tol_mm'] for n in L for x in rep['separators_after'][n]['lower'])
+    g['upper_sep_unchanged'] = all(abs(rep['separators_after'][n]['upper'][i] - rep['separators_before'][n]['upper'][i]) <= 0.005 for n in L for i in (0, 1))
+    g['dividers_none'] = all(div1[n]['runs'] <= MID['gates']['divider_runs_max'] for n in L)
+    g['colour_only_nothing_moved'] = not moved
+    g['open_nonmanifold_unchanged'] = all(rep['topo_after'][n]['open'] == rep['topo_before'][n]['open'] and
+                                          rep['topo_after'][n]['nonmanifold'] == rep['topo_before'][n]['nonmanifold'] for n in L)
+    bl = isl1[SMK['block_name']][SMK['block_lens']]; plan = rep['smoke']['lenses'][SMK['block_lens']]['block'].get('area_plan_mm2')
+    g['block_two_islands'] = bl['islands'] == 2 and bool(plan) and all(abs(a_ / plan - 1) <= G['block_area_tol'] for a_ in bl['areas_mm2'])
+    g['no_small_islands'] = (all(isl1[k][n]['small'] == 0 for k in (SMK['block_name'], SMK['frame_name']) for n in L) and
+                             all(isl1[k][n]['small'] <= isl0[MID['sep_light_name'] if k == SMK['chrome_name'] else k][n]['small']
+                                 for k in (MID['smoke_mid_name'], MID['sep_light_name'], SMK['chrome_name']) for n in L))
+    rep['gates'] = g
+    bpy.ops.wm.save_as_mainfile(filepath=out, compress=True)
+    json.dump(rep, open(out.rsplit('.', 1)[0] + '.json', 'w'), indent=1)
+    print('SMOKE', json.dumps(rep['smoke'])); print('SEP', json.dumps(rep['separators_before']), json.dumps(rep['separators_after']))
+    print('ISL', json.dumps(isl1)); print('MOVED', json.dumps(moved)); print('GATES', json.dumps(g))
+
+
 def main():
     a = sys.argv[sys.argv.index('--') + 1:]
     if a[0] == 'mid': return mid_main(a)
+    if a[0] == 'smoke': return smoke_main(a)
     assert a[0] == 'build', a
     out = a[1]; flags = set(a[2:]); rep = dict(flags=sorted(flags))
     base_v = {n: np.array([tuple(v.co) for v in bpy.data.objects[n].data.vertices]) for n in LENSES}
