@@ -1,0 +1,145 @@
+{
+ "note": "R55 catalogue P38 headlamp reflector field (scripts/opticfield.py), build 2. Lens finish only: a packed greyscale factor on the headlamp front lens faces (flutes and the Step 119 field faces alike, so the finish is continuous across the field outline) through UV map `opticfield`; no vertex moves, no shared material edits. Coordinates are model mm, u = |y| (both lamps mirror), z up.",
+ "object": "headlamp",
+ "classes": [
+  "Crystal",
+  "Prism",
+  "Frost"
+ ],
+ "suffix": " lens field",
+ "uv": "opticfield",
+ "image": "Headlamp lens field",
+ "front_nx": -0.3,
+ "bbox": {
+  "x": [
+   -72.0,
+   -69.14
+  ],
+  "u": [
+   9.73,
+   23.49
+  ],
+  "z": [
+   17.55,
+   22.32
+  ]
+ },
+ "texel_mm": 0.02,
+ "cap_linear": 0.97,
+ "field": {
+  "base": 1.14,
+  "combine": "f = base + bowl + (1 - bowl) * return; then multiplied by (1 - w (1 - f_zone)) for crescent, outer end, border",
+  "bowl": {
+   "note": "Step 119 field (optics rr_dist) and 0.6 mm round it held bright; ramps to base over 1.0 mm",
+   "f": 1.25,
+   "hold_mm": 0.6,
+   "ramp_mm": 1.0
+  },
+  "return": {
+   "note": "one broad bright return across the upper middle",
+   "u": [
+    15.6,
+    20.0
+   ],
+   "edge": 1.0,
+   "f": 1.65,
+   "z_from": 20.6
+  },
+  "crescent": {
+   "note": "open soft arc on the bowl's outboard side only: radius r (mm) about the field centre, kept >= 0.4 mm off the field (guard_d on rr_dist), fading out above and below (no ring)",
+   "r": [
+    1.8,
+    3.1,
+    3.4,
+    5.0
+   ],
+   "guard_d": [
+    0.4,
+    1.3
+   ],
+   "u_side": [
+    12.9,
+    14.6
+   ],
+   "z_open": [
+    17.9,
+    18.9,
+    20.7,
+    21.7
+   ],
+   "f": 0.76
+  },
+  "outer": {
+   "note": "darker toward the outer end: ramps in over span_mm from the slanted outer outline u_out(z) (flat at the edge)",
+   "span_mm": 5.2,
+   "f": 0.38
+  },
+  "border": {
+   "note": "darker along the lower lens border (follows z_low(u)), tapering in from u_from toward the outer end",
+   "width_mm": 2.0,
+   "u_from": [
+    14.8,
+    17.5
+   ],
+   "f": 0.55
+  }
+ },
+ "controls": {
+  "flat": {
+   "f": 1.0
+  },
+  "tint": {
+   "f": 0.61
+  },
+  "checker": {
+   "pitch_mm": 0.5,
+   "f": [
+    0.45,
+    1.5
+   ]
+  }
+ },
+ "photo_front": {
+  "box": [
+   1890,
+   1320,
+   2130,
+   1410
+  ],
+  "photo_p10_p90_mean": [
+   174.1,
+   252.4,
+   212.5
+  ],
+  "base_p10_p90_mean": [
+   193.6,
+   205.6,
+   199.2
+  ]
+ },
+ "gate": {
+  "spread": [
+   55,
+   85
+  ],
+  "mean": [
+   200,
+   222
+  ],
+  "p10": [
+   155,
+   185
+  ],
+  "p90_min": 225,
+  "spread_1200_min": 40,
+  "car_px_1200": 1200,
+  "tonal_dL": 15,
+  "tonal_native_px": 300,
+  "tonal_whole_px": 12,
+  "edge_excess_p95_max": 3,
+  "edge_band_mm": 0.4,
+  "step_excess_L": 6,
+  "step_frac_max": 0.001,
+  "step_run_max": 19
+ }
+}

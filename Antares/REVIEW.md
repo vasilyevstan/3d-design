@@ -7457,3 +7457,142 @@ boot spoiler are being compared again with the photographs at
 whole-car size and in the owner's viewport look.
 
 **NOT JUDGED:** Printing; owner acceptance.
+
+## Step 148: headlamp reflector light and shade, R55 study
+
+[Before and after: the headlamps in view 2 at 1:1 and in views 10 and 11 at 2x](views/r20/headlamp-field-r55.jpg)
+
+For the owner's R55 remark a second model listed the visible
+differences from the photographs, and a third re-measured them. Its
+item S03: in the owner's front photograph each headlamp's clear lens
+shows strong light and shade from the reflectors behind it (10th to
+90th percentile luma 174–252, a spread of 78), while the model's
+lenses were an almost flat pale field (194–206, a spread of 12) and
+read as white slabs at whole-car size.
+
+**Lens finish:** The front lens faces of both headlamps, the flutes
+and the Step 119 inboard field alike, move to private copies of their
+own materials that carry one smooth greyscale image (new UV map
+`opticfield`, shown by the saved texture-colour look): a bright
+inboard bowl over the Step 119 field, an open soft shade on its
+outboard side, one broad bright return across the upper middle, and
+darker toward the slanted outer end and along the lower border. No
+vertex moves, every face keeps its class, so the fluting and the field
+outline are unchanged, and no shared material is edited. A first build
+shaded only the flutes; its dark band ran along the field's stepped
+edge and made a saw-tooth line, so it was rebuilt with the shading
+running continuously across the field outline.
+
+In the photograph's box the spread is now 58 (175.8–234.1; 57 at
+1200 px car width). Gates (`compare` and the builder's image rows):
+spread 55–85, mean 200–222, 10th percentile 155–185, 90th at least 225;
+tonal step across the field outline at most 3 luma above the base's
+(1.0–1.7 measured; the first build 41–45); luma steps over 6 per pixel
+on under 0.1% of the lens apart from the flutes; 0 moved vertices; all
+other objects and existing materials hash-identical; the fog lamps
+identical.
+
+Script: `scripts/opticfield.py -- build OUT.blend cand`; data and
+limits in `agents/ref/opticfield.json`. Controls, each failing its
+gate: `flat`, `tint` (uniform −40 luma), `checker`, `eye` (the trial
+plus the Step 119 `optics.py` eye: a recessed bright bowl with a dark
+ring) and `erase` (fluting
+removed); `sig` with `remote`, `delface`, `spike` and `bump` checks
+the geometry gates.
+
+**Blind review:** Four photograph triplets (the front photograph whole
+and at two lamp crops, and another car's front-left photograph), two nulls
+and ten must-lose controls (the five controls and the first build).
+Three reviewers; the third saw the pairs reshuffled with the sides
+balanced. All three called both nulls identical and preferred the new
+lamps in all four triplets. Two rejected all ten controls; one
+preferred the fluting-erased control in one close-up for its smoother
+lens edge (the serrated edge is listed below).
+
+**Source:** `Exterior-study.blend`, with Step 148, 76 meshes and 11
+cameras. It was repacked losslessly to 80.5 MB. SHA-256: `b52b807a977546b4332b2e0136d3ba1ff59bbfe2e9ae975f32237ee73689e820`.
+
+**STILL-WRONG:**
+- At each front bumper end the top of the new edge comes to a small
+  pointed kink where it meets the arch lip (a smoother join was
+  tried: its top was clean, but a hook stayed in the front close-up;
+  a third try showed that the body's own arch-paint edge sets the
+  limit there), and lower down the dark
+  arch paint shows a step and a conspicuous dark wedge in close-ups.
+- The headlamps' brightest areas stay dimmer than the photograph's,
+  and the lenses read frosted rather than crisp: no sharp metallic
+  reflections. At 1:1 the flute ends make a slightly serrated edge
+  around each lens.
+- In 1:1 close-ups the fog-lens flutes are broader and more regular
+  than the photograph's, the bright end clips look oversized, and the
+  lens has no sharp glint like the photograph's.
+- Each rear-window deck corner still looks thickened: a 0.20 mm lip,
+  a small shading dent and a short slit beside it. Reviewers also saw
+  a small kink in the lower seam near one corner. The builder's own
+  reading of the photograph puts the seam at 0.20–0.25 mm, a little
+  thinner than the new 0.27–0.30 mm.
+- The top edge of the rear glass is slightly wavy.
+- Seen alone under studio light the new green reads slightly cyan;
+  under daylight the owner's photographs measure cooler still.
+- The door-handle lever's top highlight is dimmer than the
+  photograph's, and at whole-car size one reviewer saw squarish
+  corners on the plate below the lever.
+- At 1:1 the top corner of each windscreen pillar still shows a bright
+  sliver inside the seal tube and a faint line on the glass parallel to
+  the seal near the roof (8.5 luma, base 18.7). Small glass slits remain
+  at the rear pillar tops: 1 px in view 11 and 4 px in a front
+  three-quarter camera.
+- A kink in the lower seal boundary at the roof edge seen from the
+  near side, and a faint ripple along the roof rail.
+- Where each windscreen pillar turns into the roof, the boundary
+  between glass and seal still steps by 4.3° in view 7 (target under
+  3°; 9.0° before Step 147); the outline above it is a smooth arc.
+- In 1:1 three-quarter close-ups, the grille's cavity walls beside each
+  upright show as black bands, and straight ahead the opening's outer
+  walls show as a doubled dark line at each end.
+- In close-ups, a small notch beside the pointed body corner behind
+  the rear wheel opening.
+- A faint shading change on the wing behind each indicator.
+- At 1:1 a faint short stripe is left where the faired band ends on
+  the wing above each indicator. The inner bonnet swage still ends in
+  a slight pinch above the inner headlamp; a tapered end was tried and
+  lost the blind review.
+- The lighter block in each outer tail lamp's middle tier has sharp
+  rectangular edges: all three reviewers saw it as flat or painted
+  rather than a lens chamber, and the smoked tiers still look flat and
+  opaque. One reviewer preferred the old, thinner pale strip in the
+  photograph comparisons. The block matches the rear right
+  photograph's contrast but not the sky-lit rear left one (see Step
+  145).
+- The rear quarter's shoulder beside each boot-lid corner is slightly
+  lumpy in close-ups. A smoothing was tried: at the owner's view it
+  changed nothing visible, and it pinched the corner outline and
+  widened its highlight, so it was not shipped.
+- The rear pillar panel is smoother but not yet one even roll: in the
+  owner's R55 view a fainter diagonal band remains, a soft glow sits
+  low by the rear window's lower corner, and both lower corners show a
+  small pinched highlight in 1:1 close-ups. One of two reviewers
+  preferred the old pillar in both close-ups. In the rear right
+  photograph's camera the new seal position draws a thin bright line
+  near the rear-window seal.
+- The tyres have no shoulder tread blocks. A moulded sidewall ridge
+  and darker wheel windows were tried and lost the blind review: the
+  ridge read as glossy plastic rings.
+- The boot spoiler's tip is still a sharp turn. A rolled lip was tried
+  in four builds and withdrawn: it either bent the lip edge into an S
+  near the corners or raised the lid ahead of the lip, and at
+  whole-car size it was not visible.
+- The far seal beside the mirror is 1.2 mm.
+- A shallow groove at the outer bonnet shut. A cleaner single shut
+  line was tried three times; its tapered ends kept showing a double
+  line at 1:1, so it was not shipped.
+- The boot lid's side shut line is faint at whole-car size; in 1:1
+  close-ups a faint second highlight edge shows at the bend; and in
+  the right rear photograph its middle run sits slightly off the
+  photograph's line.
+
+The owner's R55 remark is in progress: every painted surface and the
+boot spoiler are being compared again with the photographs at
+whole-car size and in the owner's viewport look.
+
+**NOT JUDGED:** Printing; owner acceptance.
