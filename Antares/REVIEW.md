@@ -6792,3 +6792,127 @@ audited for smoothness. The tail-lamp middle tier, the tyres and wheel
 windows and the front bumper-end joins are also in progress.
 
 **NOT JUDGED:** Printing; owner acceptance.
+
+## Step 143: bonnet/wing corner without the saw-tooth, R48 study
+
+[Before and after: the front wing corner in the owner's view at 2x, and the bonnet shut over the indicator at 1:1](views/r20/bonnet-wing-zipper-r48.jpg)
+
+Owner remark R55 "smoothness of the surfaces"; smoothness audit item
+C02. On the wing roll just outboard of the bonnet shut, above each
+indicator, the painted skin showed two rows of small saw-teeth: a
+zipper along the crease and a second row lower down toward the wheel
+arch. They were real zig-zag vertex heights, not shading.
+
+**Fairing:** On each side, inside bands that follow the two rows and
+stop short of every seam (bonnet shut, lamp and indicator), the skin
+height is replaced by a smooth fill of the surrounding skin that
+matches its height and slope at the border, so no fold forms there.
+The vertices move only along the surface normal (largest move 0.12
+mm), 1,719 on each side, as exact mirror images. 196 leftover sharp
+flags inside the faired skin are cleared. No vertex, face or material
+is added or removed, and no other object changes.
+
+Gates:
+- the zipper section on each side under 0.050 mm and 7°, with its
+  collar under 0.04 mm (0.026 mm, 4.9°, 0.024 mm);
+- the bonnet shut and seams do not move (0.000 mm);
+- no vertex moves outside the zone; no new open edges or crossings; no
+  see-through pixels; materials and other objects unchanged;
+- the bonnet swage end is untouched (0 moved vertices).
+
+Two gates fail and are listed as known fails in
+`agents/ref/bonnetcorner.json`, so the build stops if either gets
+worse: the slope step where the faired band ends is 3.5° against a
+target of 1.5°, and the 1:1 close-ups count 139 and 749 new-feature
+pixels against 50. Both are the faint stripe at the band end; the
+reviewers preferred the faired corner in every zipper view.
+
+The same packet also tapered the inner bonnet swage's end above the
+inner headlamp. Both valid reviewers preferred the present file in both
+photograph triplets of the swage end: the taper ended in a curled
+hook, where the photographs show a clean point. It is left out
+(`noswage`).
+
+Script: `scripts/bonnetcorner.py -- build OUT.blend noswage`. Data and
+limits are in `agents/ref/bonnetcorner.json`. Controls, each failing
+its gate:
+- the present file fails the zipper gates;
+- a 0.10 mm moulded ridge at the zipper fails them too, and its fold
+  (16.5°) exceeds the recorded known fail;
+- one face deleted under a zipper ray fails the topology and material
+  gates; the same faces repainted fail the material gate;
+- the swage-tapered mesh scored as `noswage` fails the swage-untouched
+  and zone gates.
+
+**Blind review:** Three photograph triplets (two front, one front
+three-quarter), whole-car pairs in the owner's corner view and the
+front view, two 1:1 close-ups, a null and a must-lose control (the
+ridge). One reviewer called the null different and is void; a third
+reviewer replaced it. Both valid reviewers called the null identical,
+rejected the ridge and preferred the faired corner in all three zipper
+views (the photograph triplet at the near corner, the owner's corner
+view and the 1:1 close-up). The swage end lost as described above.
+
+**Source:** `Exterior-study.blend`, with Step 143, 76 meshes and 11
+cameras. It was repacked losslessly to 79.8 MB. SHA-256: `bc109e5f79c755383fe20ff386258d98b4a1b5370c1f3cf3a075d92a73f0b06f`.
+
+**STILL-WRONG:**
+- At each front bumper end the top of the new edge comes to a small
+  pointed kink where it meets the arch lip, and lower down the dark
+  arch paint shows a step and a conspicuous dark wedge in close-ups.
+- In 1:1 close-ups the fog-lens flutes are broader and more regular
+  than the photograph's, the bright end clips look oversized, and the
+  lens has no sharp glint like the photograph's.
+- Each rear-window deck corner still looks thickened: a 0.20 mm lip,
+  a small shading dent and a short slit beside it. Reviewers also saw
+  a small kink in the lower seam near one corner. The builder's own
+  reading of the photograph puts the seam at 0.20–0.25 mm, a little
+  thinner than the new 0.27–0.30 mm.
+- The top edge of the rear glass is slightly wavy.
+- Seen alone under studio light the new green reads slightly cyan;
+  under daylight the owner's photographs measure cooler still.
+- The door-handle lever's top highlight is dimmer than the
+  photograph's, and at whole-car size one reviewer saw squarish
+  corners on the plate below the lever.
+- At 1:1 the top corner of each windscreen pillar is untidy: small
+  jagged glass fragments and a bright slit beside the dark seal. Small
+  glass slits remain at the rear pillar tops: 1 px in view 11 and 4 px
+  in a front three-quarter camera.
+- A kink in the lower seal boundary at the roof edge seen from the
+  near side, and a faint ripple along the roof rail.
+- Where each windscreen pillar turns into the roof, the boundary
+  between glass and seal still steps by 8° in view 7 (target under
+  3°); the outline above it is now a smooth arc.
+- In 1:1 three-quarter close-ups, the grille's cavity walls beside each
+  upright show as black bands, and straight ahead the opening's outer
+  walls show as a doubled dark line at each end.
+- In close-ups, a small notch beside the pointed body corner behind
+  the rear wheel opening.
+- A faint shading change on the wing behind each indicator.
+- At 1:1 a faint short stripe is left where the faired band ends on
+  the wing above each indicator. The inner bonnet swage still ends in
+  a slight pinch above the inner headlamp; a tapered end was tried and
+  lost the blind review.
+- The tyres have no shoulder tread blocks. A moulded sidewall ridge
+  and darker wheel windows were tried and lost the blind review: the
+  ridge read as glossy plastic rings.
+- The boot spoiler's tip is still a sharp turn. A rolled lip was tried
+  in four builds and withdrawn: it either bent the lip edge into an S
+  near the corners or raised the lid ahead of the lip, and at
+  whole-car size it was not visible.
+- The far seal beside the mirror is 1.2 mm.
+- A shallow groove at the outer bonnet shut. A cleaner single shut
+  line was tried three times; its tapered ends kept showing a double
+  line at 1:1, so it was not shipped.
+- The boot lid's side shut line is faint at whole-car size; in 1:1
+  close-ups a faint second highlight edge shows at the bend; and in
+  the right rear photograph its middle run sits slightly off the
+  photograph's line.
+
+The owner's R55 remark is in progress: the rear pillar panel between
+the rear window and the rear door glass is not smooth, and the boot
+spoiler's approach and its corners are off against the photographs.
+The tail-lamp middle tier and the front bumper-end joins are also in
+progress.
+
+**NOT JUDGED:** Printing; owner acceptance.
