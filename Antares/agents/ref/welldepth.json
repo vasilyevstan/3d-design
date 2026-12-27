@@ -1,0 +1,66 @@
+{
+ "note": "R55 catalogue P47 / C06 wheel-well depth (scripts/welldepth.py). Finish only: the inward (camera-facing) Graphite faces of liner_F + liner_wall_F and liner_R + liner_wall_R move to one private copy of Graphite per axle (windowdepth.py::private pattern), colour = Graphite x factor, one calibrated metallic per axle so that Workbench STUDIO's dielectric specular floor follows the colour. No vertex moves; Graphite, Rubber, wheel backs, discs, arch lips and every other material/object untouched. Coordinates are model mm, both sides mirrored (y = |y|).",
+ "objects": {
+  "F": [
+   "liner_F",
+   "liner_wall_F"
+  ],
+  "R": [
+   "liner_R",
+   "liner_wall_R"
+  ]
+ },
+ "source_material": "Graphite",
+ "material": {
+  "F": "Graphite well depth F",
+  "R": "Graphite well depth R"
+ },
+ "factor": {
+  "F": 0.2,
+  "R": 0.45
+ },
+ "metallic": {
+  "F": 0.9,
+  "R": 0.9
+ },
+ "calibration_note": "Build 1 used the ruling's start (factor 0.20 F / 0.30 R, metallic 0.8 as windowdepth.json spec) and read 18.86 / 19.86 L on the frozen photo-side subset: F failed its 10-18 band because the dielectric floor persists (factor 0 at metallic 0.8 still reads 16 / 15 L). Ruling fallback: one private sheen/factor per axle calibrated on a photo-side well strip (in-memory sweep, factor 0-0.45 x metallic 0.8-1.0; Workbench quantises metallic in steps: 0.8=0.85, 0.9=0.95). Chosen nearest the owner photo medians 12.65 / 15.79: F 0.20 @ 0.9 -> 12.07, R 0.45 @ 0.9 -> 15.93.",
+ "facing_cameras": [
+  "photo-side",
+  "photo-front",
+  "photo-rear-left",
+  "photo-rear-right",
+  "silver-front-left",
+  "silver-rear-left",
+  "green-side",
+  "wing_FL",
+  "quarter_L"
+ ],
+ "facing_note": "A liner face is 'visible inner' when its normal faces at least one listed camera (mirrored to the face's side, y = sign(y_face)*|y_cam|); the hidden outer/back faces keep Graphite. wing_FL and quarter_L come from windowdepth.json extra_cameras.",
+ "controls": {
+  "identity": {
+   "note": "factor 1 with Graphite's own finish (metallic 0): the base liners through the private copy (must fail gain and band)",
+   "factor": 1.0,
+   "metallic": null
+  },
+  "flatblack": {
+   "note": "flat clipped black: colour 0, metallic 1 (must fail the band low, median < 5)",
+   "factor": 0.0,
+   "metallic": 1.0
+  },
+  "tyreblack": {
+   "note": "must-lose: the trial plus both tyres on a private black copy of Rubber (colour 0, metallic 1) - blackens tyres with the liners (must fail tyre-unchanged and lose blind)",
+   "factor": 0.0,
+   "metallic": 1.0
+  },
+  "spill": {
+   "note": "the trial plus a shared Graphite edit (Graphite colour x 0.30): must fail shared-material and outside-mask gates",
+   "factor": 0.3
+  },
+  "seam": {
+   "note": "the trial with liner_wall_F/R left on Graphite: visible lighter arcs in the well (must fail the seam-arc gate)"
+  },
+  "glow": {
+   "note": "the trial with a light private liner (0.6 grey, metallic 0): AA ring brighter than base (must fail the halo gate)"
+  }
+ }
+}
