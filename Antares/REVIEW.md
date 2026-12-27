@@ -7596,3 +7596,200 @@ boot spoiler are being compared again with the photographs at
 whole-car size and in the owner's viewport look.
 
 **NOT JUDGED:** Printing; owner acceptance.
+
+## Step 149: darker wheel windows, R55 study
+
+[Before and after: the wheels in view 3 at 1:1 and 2x and in view 2 at 2x](views/r20/wheel-windows-r55.jpg)
+
+For the owner's R55 remark a third model re-measured the second
+catalogue's wheel item. In the owner's side photograph the five
+windows in each wheel read dark (10th percentile luma 16.5 front,
+22.6 rear), while the model's read mid-grey (47 and 47): what shows
+through each window is the flat outboard face of the wheel back, in
+the shared Graphite finish.
+
+**Finish:** Only those outboard faces of `wheel_back_F/R` (both sides)
+move to a private copy of Graphite that carries one greyscale image
+through a new UV map `windowdepth` (shown by the saved texture-colour
+look). The image is Graphite's colour times a smooth darkening over
+the part of the back that the cameras actually see through the
+windows, fading out behind the window walls. A darker colour alone
+stops at 35 luma, because Graphite's studio sheen holds it up, so the
+private copy is metallic (0.8) and its sheen follows the darkened
+colour. Darkening factors 0.35 front and 0.70 rear. The silver disc,
+spokes, window walls, rim dish, nuts and tyres are untouched; no
+vertex moves; no shared material is edited.
+
+The windows now read 20.9 front and 24.9 rear (gate 11.5–21.5 and
+17.6–27.6), closing 86% and 90% of the gap to the photograph; about
+330 px per axle change at 1200 px car width. Gates (`compare` and the
+builder's image rows): silver 90th percentile within 1 luma of the
+base; no new dark pieces outside the windows and no light gaps inside
+them in four 2x close-ups; 0 changed pixels outside the wheels in nine
+views; window chords within 0.05 mm; geometry, topology and all other
+materials unchanged. Seen through the nut bores the darker back shifts
+51 pixels of the side view by up to 7 levels.
+
+Script: `scripts/windowdepth.py -- build OUT.blend cand`; data and
+limits in `agents/ref/windowdepth.json`. Controls, each failing its
+gate: `identity`, `black` (a pure black plug), `blackflat` (black with
+Graphite's own sheen), `darksilver`, `sector14` (dark spill onto the
+rim) and `rimarc` (a separate dark rim arc); `sig` with `remote`,
+`delface`, `spike` and `spill` checks the geometry gates.
+
+**Blind review:** Four photograph triplets (the side photograph whole,
+both wheels, and the front photograph's near wheel at 2x), two nulls
+and four must-lose controls, the trial on each side twice. One reviewer
+called a null different and was replaced. Of the two valid reviewers,
+both called both nulls identical and rejected all four controls; one
+preferred the new wheels in all four triplets, the other in three, and
+it preferred the old one in the front oblique close-up for its
+softer shading inside the windows.
+
+Published with Step 150; see its Source line.
+
+## Step 150: tail-lamp smoke light and shade, R55 study
+
+[Before and after: the tail lamps in views 1 and 3 at 3x](views/r20/taillamp-smoke-r55.jpg)
+
+The same re-measure: in the rear right photograph the outer tail
+lamp's smoked middle tier shows light and shade (median luma 65.3,
+spread 15.9), while the model's was one flat grey (75.6, spread 1.0).
+
+**Finish:** The outer unit's smoke-frame faces outboard of the Step 145
+inboard block (centre |y| at least 22.0 mm) move to a private copy of
+their own material, `Lamp smoke frame field`, that carries one packed
+float image through a new UV map `smokefield`: one broad darker
+shoulder (factor 0.55) and one soft lighter return toward the outer
+end (1.30), every ramp at least 0.45 mm, and a 1.0 mm ramp-in where it
+meets the block's ring. The block ring, the 0.50 mm pale strip, the
+separators, the reds and the inner unit keep their materials; no
+vertex moves; no shared material is edited.
+
+The tier now reads median 64.5, spread 16.2 in the rear right
+photograph's camera; 507 pixels change there at native size and 440
+at whole-car size. Gates (`compare` and the builder's image rows):
+largest step between neighbouring pixels 5.07 (limit 6); 0 changed
+pixels outside the field zone and on the block ring; the Step 145
+strip, block contrast, tier means and specks unchanged; 86 of 86 other
+objects hash-identical. The rear left photograph's sky-lit smoke
+stays darker than the model's (46.1 against 66.8).
+
+Script: `scripts/smokefield.py -- build OUT.blend cand`; data and
+limits in `agents/ref/smokefield.json`. Controls: `flat` (identity),
+`tint` (a flat 10 luma darker field, failing visibility and spread)
+and `checker` (an alternating 0.3 mm checker, failing the step and
+speck gates); `sig` with `remote`, `delface`, `spike` and `spill`
+checks the geometry gates.
+
+**Blind review:** Eight trial pairs (the rear right and rear left
+photographs whole and at lamp crops, and four model-only close-ups),
+two nulls and two must-lose controls (`tint` and `checker`), the trial
+on each side half the time. Both reviewers called both nulls
+identical and rejected both controls; one preferred the new lamps in
+all eight pairs, the other in six and saw no difference in two.
+
+**Source:** `Exterior-study.blend`, with Steps 149 and 150, 76 meshes
+and 11 cameras. It was repacked losslessly to 80.6 MB. SHA-256:
+`218e310913eeff8f671a66dbba49b406326faa13bcf4428174d5536d665612c3`.
+
+**STILL-WRONG:**
+- At each front bumper end the top of the new edge comes to a small
+  pointed kink where it meets the arch lip (a smoother join was
+  tried: its top was clean, but a hook stayed in the front close-up;
+  a third try showed that the body's own arch-paint edge sets the
+  limit there), and lower down the dark
+  arch paint shows a step and a conspicuous dark wedge in close-ups.
+- The headlamps' brightest areas stay dimmer than the photograph's,
+  and the lenses read frosted rather than crisp: no sharp metallic
+  reflections. At 1:1 the flute ends make a slightly serrated edge
+  around each lens.
+- In 1:1 close-ups the fog-lens flutes are broader and more regular
+  than the photograph's, the bright end clips look oversized, and the
+  lens has no sharp glint like the photograph's.
+- Each rear-window deck corner still looks thickened: a 0.20 mm lip,
+  a small shading dent and a short slit beside it. Reviewers also saw
+  a small kink in the lower seam near one corner. The builder's own
+  reading of the photograph puts the seam at 0.20–0.25 mm, a little
+  thinner than the new 0.27–0.30 mm.
+- The top edge of the rear glass is slightly wavy.
+- Seen alone under studio light the new green reads slightly cyan;
+  under daylight the owner's photographs measure cooler still.
+- The door-handle lever's top highlight is dimmer than the
+  photograph's, and at whole-car size one reviewer saw squarish
+  corners on the plate below the lever.
+- At 1:1 the top corner of each windscreen pillar still shows a bright
+  sliver inside the seal tube and a faint line on the glass parallel to
+  the seal near the roof (8.5 luma, base 18.7). Small glass slits remain
+  at the rear pillar tops: 1 px in view 11 and 4 px in a front
+  three-quarter camera.
+- A kink in the lower seal boundary at the roof edge seen from the
+  near side, and a faint ripple along the roof rail.
+- Where each windscreen pillar turns into the roof, the boundary
+  between glass and seal still steps by 4.3° in view 7 (target under
+  3°; 9.0° before Step 147); the outline above it is a smooth arc.
+- In 1:1 three-quarter close-ups, the grille's cavity walls beside each
+  upright show as black bands, and straight ahead the opening's outer
+  walls show as a doubled dark line at each end.
+- In close-ups, a small notch beside the pointed body corner behind
+  the rear wheel opening.
+- A faint shading change on the wing behind each indicator.
+- At 1:1 a faint short stripe is left where the faired band ends on
+  the wing above each indicator. The inner bonnet swage still ends in
+  a slight pinch above the inner headlamp; a tapered end was tried and
+  lost the blind review.
+- The lighter block in each outer tail lamp's middle tier has sharp
+  rectangular edges: all three reviewers saw it as flat or painted
+  rather than a lens chamber. The smoked tiers now carry soft light
+  and shade (Step 150), but in the sky-lit rear left photograph the
+  smoke still reads lighter than the photograph's. One reviewer preferred the old, thinner pale strip in the
+  photograph comparisons. The block matches the rear right
+  photograph's contrast but not the sky-lit rear left one (see Step
+  145).
+- The rear quarter's shoulder beside each boot-lid corner is slightly
+  lumpy in close-ups. A smoothing was tried: at the owner's view it
+  changed nothing visible, and it pinched the corner outline and
+  widened its highlight, so it was not shipped.
+- The rear pillar panel is smoother but not yet one even roll: in the
+  owner's R55 view a fainter diagonal band remains, a soft glow sits
+  low by the rear window's lower corner, and both lower corners show a
+  small pinched highlight in 1:1 close-ups. One of two reviewers
+  preferred the old pillar in both close-ups. In the rear right
+  photograph's camera the new seal position draws a thin bright line
+  near the rear-window seal.
+- The tyres have no shoulder tread blocks. A moulded sidewall ridge
+  was tried and lost the blind review: it read as glossy plastic
+  rings. Through the wheel windows the photograph shows brake and hub
+  detail that the model lacks, and in front close-ups each window's
+  side walls read grey beside its near-black back.
+- The boot spoiler's tip is still a sharp turn. A rolled lip was tried
+  in four builds and withdrawn: it either bent the lip edge into an S
+  near the corners or raised the lid ahead of the lip, and at
+  whole-car size it was not visible. A fifth build rolled the side
+  outline to the photograph's, but it broke the lid edge's highlight
+  beside the boot-lid shut line on both corners, so it was not
+  shipped. The bright reflection on the lip in the rear left
+  photograph is sky, which the studio light cannot show.
+- The windscreen's top corners are rounder than the front
+  photograph's. A tighter corner was tried: with the glass in place it
+  matched the photograph, but the opening edge without the glass
+  still missed it and the glass rim showed a pale strip and small
+  gaps, so it was not shipped.
+- In close-ups a faint dark line runs along each wheel-arch lip,
+  where the photograph shows one rolled rim. A softer lip was tried:
+  it removed the line in measurements but made no visible difference
+  and added a small kink, so it was not shipped.
+- The far seal beside the mirror is 1.2 mm.
+- A shallow groove at the outer bonnet shut. A cleaner single shut
+  line was tried three times; its tapered ends kept showing a double
+  line at 1:1, so it was not shipped.
+- The boot lid's side shut line is faint at whole-car size; in 1:1
+  close-ups a faint second highlight edge shows at the bend; and in
+  the right rear photograph its middle run sits slightly off the
+  photograph's line.
+
+The owner's R55 remark is in progress: every painted surface and the
+boot spoiler are being compared again with the photographs at
+whole-car size and in the owner's viewport look.
+
+**NOT JUDGED:** Printing; owner acceptance.

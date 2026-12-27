@@ -1,0 +1,120 @@
+{
+ "note": "R55 catalogue P43 wheel inner-window depth (scripts/windowdepth.py). Finish only: the outboard Graphite face of wheel_back_F / wheel_back_R (the flat back seen through the five wheel windows) moves to one private copy of Graphite that carries a packed greyscale attenuation image through a new UV map `windowdepth`; no vertex moves, no shared material edits. The attenuation covers the backing the gate cameras actually see through the windows (aperture rays cast from each backing texel to each camera, first hit = nothing), full strength there and fading to none over fade_mm outside it, so the footprint is the exposed interior plus a 0.30 mm hidden margin. Coordinates are model mm, both sides mirrored (y = |y|).",
+ "objects": {
+  "F": "wheel_back_F",
+  "R": "wheel_back_R"
+ },
+ "centre_xz": {
+  "F": [
+   -48.978,
+   9.264
+  ],
+  "R": [
+   38.322,
+   9.264
+  ]
+ },
+ "back_abs_y": {
+  "F": 23.5505,
+  "R": 23.5345
+ },
+ "source_material": "Graphite",
+ "material": "Graphite window depth",
+ "image": "Wheel window depth",
+ "uv": "windowdepth",
+ "half_mm": 6.8,
+ "texel_mm": 0.02,
+ "ray_texel_mm": 0.04,
+ "fade_mm": 0.3,
+  "window_rmin_mm": 2.7,
+  "window_rmin_note": "Footprint texels start at r 2.7 mm: the backing is also seen through the five lug bores at r 1.25-2.25 (photo-side), which are not wheel windows and keep factor 1 (Graphite colour; the private copy's metallic 0.8 still applies there because each back is one triangle fan, measured -4 L median in the bores, R55 build 2); the windows show backing at r 3.75-5.75.",
+ "factor": {
+  "F": 0.35,
+  "R": 0.7
+ },
+ "footprint_cameras": [
+  "photo-side",
+  "photo-front",
+  "photo-rear-left",
+  "silver-front-left",
+  "silver-rear-left",
+  "wing_FL",
+  "quarter_L"
+ ],
+ "extra_cameras": {
+  "wing_FL": {
+   "location": [
+    -95,
+    -72,
+    34
+   ],
+   "rotation_quat_wxyz": [
+    0.7499057054519653,
+    0.577621340751648,
+    -0.19678589701652527,
+    -0.2554803192615509
+   ],
+   "lens_mm": 95,
+   "width": 1000,
+   "height": 750
+  },
+  "quarter_L": {
+   "location": [
+    90,
+    -82,
+    34
+   ],
+   "rotation_quat_wxyz": [
+    0.7328292727470398,
+    0.6156187653541565,
+    0.1863943338394165,
+    0.22188283503055573
+   ],
+   "lens_mm": 85,
+   "width": 1000,
+   "height": 750
+  }
+ },
+ "controls": {
+  "identity": {
+   "note": "factor 1 everywhere with Graphite's own finish (metallic 0): the base's backing through the new material (must fail gain and p10)",
+   "factor": 1.0
+  },
+  "black": {
+   "note": "pure black plug: factor 0 over the whole outboard back, no fade, metallic 1 (must fail p10 low)",
+   "factor": 0.0,
+   "metallic": 1.0
+  },
+  "darksilver": {
+   "note": "the trial plus the outboard disc faces on a private Wheel silver copy x0.80 (must fail silver p90 protection)",
+   "silver_factor": 0.8
+  },
+  "sector14": {
+   "note": "the trial plus P30's R1 rule: rim faces behind the disc face (|y| <= 25.6, r 5.9-6.6) inside a +-14 deg sector round each window centre on a private dark copy (must fail continuity)",
+   "half_deg": 14.0,
+   "r": [
+    5.9,
+    6.6
+   ],
+   "max_abs_y": 25.6
+  },
+  "rimarc": {
+   "note": "the trial plus a separated dark arc on the outward rim face at r 6.15-6.40 over each window's span (must fail continuity)",
+   "half_deg": 17.0,
+   "r": [
+    6.15,
+    6.4
+   ]
+  },
+  "blackflat": {
+   "note": "pure black colour over the whole outboard back with Graphite's own finish (metallic 0): colour-only darkening at its limit (must fail p10 high)",
+   "factor": 0.0,
+   "metallic": 0.0
+  }
+ },
+ "control_dark_factor": 0.3,
+ "spec": {
+  "note": "Workbench STUDIO adds a dielectric specular floor (F0 0.05) that colour alone cannot remove: a pure black fill with Graphite's own finish still reads 35/34 L. The private copy therefore takes this metallic value, so its specular is tinted by the (attenuated) colour and the packed attenuation governs the window tone; roughness stays Graphite's.",
+  "metallic": 0.8
+ }
+}

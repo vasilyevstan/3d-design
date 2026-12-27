@@ -1,0 +1,93 @@
+{
+ "note": "R55 catalogue P44 outer tail-lamp smoke finish (scripts/smokefield.py). Finish only: the outboard 'Lamp smoke frame' faces of tail_lamp_p1_lens (|y| >= u_from, z inside bbox) move to a private copy of their own material ('Lamp smoke frame field', same flat colour) that carries one packed greyscale factor through UV map `smokefield`: one broad darker shoulder and one soft lighter return, ramps >= 0.45 mm, factor exactly 1 over the pinned block ring. No vertex moves; no shared material edits; the block, strip, separators, reds and panel unit are untouched. Coordinates are model mm, u = |y| (both lamps mirror), z up.",
+ "object": "tail_lamp_p1_lens",
+ "material": "Lamp smoke frame",
+ "suffix": " field",
+ "uv": "smokefield",
+ "image": "Lamp smoke field",
+ "rear_nx": 0.3,
+ "bbox": {
+  "u": [
+   20.19,
+   26.01
+  ],
+  "z": [
+   22.34,
+   24.52
+  ]
+ },
+ "texel_mm": 0.02,
+ "cap_linear": 0.97,
+ "field": {
+  "note": "factor = 1 + g(u) * (shoulder_w * (shoulder.f - 1) + return_w * (return.f - 1)); g = smoothstep(pin_u, pin_u + pin_ramp, u) keeps the factor exactly 1 over the P37 blockring (back-projected ring u max 21.58 mm in photo-rear-right/-left, c01, owner-rear; 21.98 with a 3 px AA margin); s = u + tilt (z - z_ref) leans the shoulder/return boundary down and outboard as in the photo; every ramp >= 0.45 mm",
+  "pin_u": 22.0,
+  "pin_ramp": 1.0,
+  "tilt": 0.6,
+  "z_ref": 23.43,
+  "shoulder": {
+   "note": "broad darker shoulder (photo-rear-right outer smoke 55-62 L)",
+   "s": [
+    -99,
+    -98,
+    23.2,
+    24.4
+   ],
+   "f": 0.55
+  },
+  "return": {
+   "note": "one soft lighter return toward the outer end (photo 80-90 L), fading before the end",
+   "s": [
+    24.3,
+    24.85,
+    25.0,
+    25.55
+   ],
+   "f": 1.3
+  },
+  "wide": {
+   "note": "fallback only: the return broadened inside the free frame (never across pin_u)",
+   "s": [
+    24.1,
+    24.65,
+    25.15,
+    25.7
+   ]
+  },
+  "ramp_note": "s ramps are >= 0.525 so the ramp measured across the tilted boundary (ds / sqrt(1 + tilt^2)) is >= 0.45 mm",
+  "build_note": "design build 2 (after build 1: shoulder f 0.62 s ..23.5-24.1, pin_ramp 0.5, return f 1.28 s 24.1-24.65/25.0-25.55 -> native visibility 58 px < 300, c09 neighbour step 6.72 > 6): shoulder deepened to 0.55 and its outer ramp widened to 1.2 mm, pin ramp 1.0 mm, return 1.30 from 24.3"
+ },
+ "controls": {
+  "tint": {
+   "note": "bad: flat -10 L over the write set (fails spread)",
+   "f": 0.765
+  },
+  "checker": {
+   "note": "bad: alternating 0.3 mm checker (fails smoothness / speck / blind)",
+   "pitch_mm": 0.3,
+   "f": [
+    0.55,
+    1.45
+   ]
+  }
+ },
+ "cameras": {
+  "bumper_R": {
+   "note": "cat56/def2 owner_cameras.json bumper_R",
+   "location": [
+    118,
+    -68,
+    28
+   ],
+   "rotation_quat_wxyz": [
+    0.698154628276825,
+    0.593535304069519,
+    0.259325236082077,
+    0.3050350844860077
+   ],
+   "lens_mm": 95,
+   "width": 1000,
+   "height": 750
+  }
+ },
+ "colorspace": "Linear Rec.709"
+}
