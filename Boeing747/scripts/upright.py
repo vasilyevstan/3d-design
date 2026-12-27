@@ -1,0 +1,153 @@
+"""Isolated 747 upright main-unit proof, not the kit.  Coordinates follow c31geo, mm."""
+import argparse
+import hashlib
+import json
+import math
+import os
+from pathlib import Path
+
+os.environ.setdefault("C31_K", "1.25")
+os.environ.setdefault("C30_AID_OVERLAP", "0.16")
+os.environ.setdefault("C31_BASE_GEO", str(Path(__file__).resolve().parents[1]/"data/geometry.json"))
+import numpy as np
+import c31geo as C
+import c30geo as G
+import c30slice_lib as SL
+from c30geo import box, union, cyl_y, cyl_z, prism_y, ccw, M
+
+GEAR = dict(sparse_infill_density="100%", wall_loops="3", detect_overhang_wall="0", outer_wall_line_width="0.46",
+            min_bead_width="50%", min_feature_size="10%", brim_type="no_brim", elefant_foot_compensation="0",
+            layer_height="0.16", detect_narrow_internal_solid_infill="0", inner_wall_line_width="0.42")
+GEAR.update(G.AID_SET, support_top_z_distance="0.16",support_bottom_z_distance="0.16",support_interface_spacing="0")
+FAMS = ("body", "wing")
+
+
+def pair(fam, mode):
+    """Return truck, moving leg, dark insert, original metadata and pivot parameters in truck coords."""
+    ss = C.final_stopset(fam)
+    T,Y,info = C.truck31(fam,keep_parts=True,stopset=ss)
+    L,li = C.leg31("Gear_L_"+fam.title(), truck=T,stopset=ss)
+    hp = C.h_p(fam)
+    p = dict(hp=hp, pz=0., leg_shift=0., eye=li["eye_centre_w"], shoulder=li["z_sh"], H=li["H"])
+    if mode == "stock":
+        return T,L,Y,info,p
+    if mode == "wire":
+        T = T + cyl_y(.50,0,0,-2.12,2.12)
+        return T,L,Y,info,p
+    return captive(fam,T,L,Y,info,p)
+
+
+def captive(fam,T,L,Y,info,p):
+    body = fam == "body"
+    hp = p["hp"]
+    pz = (2.60 if body else 2.50)-hp
+    cw = -.34 if body else -.09
+    shift = pz-cw
+    p.update(pz=pz,leg_shift=shift,eye=cw)
+    # Narrow central slot, open right through to the underside. Thicker bearing cheeks.
+    T,info0 = C.truck31(fam)
+    side = box(-2.20,1.8,.98,1.975,.8-hp,1.69)
+    # The rail begins tangent to the original boss at u=1. Fill that line
+    # in both handed uppers, so a welded STL has no four-valent edge.
+    web = box(.80,1.22,1.90,2.12,-.21,.21)
+    T = union([T,side,side.mirror((0,1,0)),cyl_y(.72,0,0,-2.12,2.12), web,web.mirror((0,1,0))])
+    T = T-box(-2.48,2.72,-.98,.98,-4,4)
+    # Closed eye. The pin prints as a bridge from cheek to cheek; it has no separate ends.
+    pin = cyl_y(.74,0,pz,-1.55,1.55) ^ box(-2,2,-2,2,(2.04 if body else 1.95)-hp,4)
+    T = T + pin
+    # End stops bridge from the fork walls, outside the ring.
+    back = C.pbw_solid(fam,hv=1.05,u_b=-1.48)
+    if body:
+        a=math.radians(10.)
+        z0,z1=1.89,2.54
+        face=lambda z:1./math.cos(a)+math.tan(a)*(z-pz)
+        stop=prism_y(ccw([(face(z0),z0),(2.30,z0),(2.30,z1),(face(z1),z1)]),-1.62,1.62)
+    else:
+        stop=C.xbar_solid(dw=.44)+C.xbar_solid(side=-1,dw=.44)
+    T = union([T,back,stop])
+    L = L - box(-6,6,-6,6,-6,2.36)
+    bottom=.80-hp-shift
+    ramp = .80 if body else .51
+    ring = prism_y(ccw([(-1.18,bottom),(1.18,bottom),(2.00,cw-ramp),(2.00,cw+.40),
+                         (1.,cw+1.58),(1.,2.65),(-1.,2.65),(-1.,cw+1.58),(-2.00,cw+.40),(-2.00,cw-ramp)]),-.64,.64)
+    L = (L + ring) - cyl_y(1.08,0,cw,-1.,1.)
+    L = standup(L,body,p["shoulder"]).translate((0,0,shift))
+    return T,L,Y ^ T,info,p
+
+
+def standup(L,body,zsh):
+    """Back upper features to the post, never to the joint or a support tower."""
+    def disc(r,w):
+        return cyl_z(r,0,0,w,w+.01)
+    z1,z2=(5.84,9.13) if body else (6.05,10.95)
+    knees=[]
+    for z in (z1,z2):
+        knees.append(M.batch_hull([disc(1.15 if z==z1 else 1.425,z-1.30),
+                                   disc(1.94,z-.46)]))
+    k=(z1+z2)/2.
+    knees.append(M.batch_hull([cyl_y(.48,-2.92,k,-.64,1.02),
+                               cyl_y(.38,-2.44,k-.65,-.64,.46)]))
+    x,y=G.SHOULDER
+    # Keep the seat face, key, stays and collars; grow *into* the seat
+    # instead of carrying a full pyramid down over the scissors.
+    ztop=zsh+G.SHOULDER_H-.36
+    L=L-box(-x-.01,x+.01,-.65,y+.01,zsh-.0001,ztop)
+    knees.append(M.batch_hull([disc(1.425,zsh-1.04),box(-x,x,-.64,y,ztop,ztop+.01)]))
+    if not body:
+        # Grow the door sill out of the piston rather than starting a
+        # cantilever at the old flat bottom edge.
+        L=L-prism_y(ccw([(1.,3.56),(3.25,3.56),(3.25,6.00)]),-.65,-.08)
+    return L + (union(knees) ^ box(-6,6,-.64,6,0,30))
+
+
+def write(path,mesh,off=(0,0,0)):
+    v,f=G.mesh_arrays(mesh)
+    SL.write_stl(path,np.asarray(v)+off,f)
+
+
+def build(out,mode="trial",colour=False,number=2):
+    out=Path(out).resolve()
+    out.mkdir(parents=True,exist_ok=False)
+    SL.TMP=out/"tmp"
+    SL.PROCESS_NAME="0.16mm High Quality @BBL P2S"
+    specs,objs,data={},[],{}
+    for idx,fam in enumerate(FAMS*(number//2),1):
+        name=f"{fam}_{idx}"
+        T,L,Y,info,p=pair(fam,mode)
+        off=(67.+(idx-1)*30.,108.,p["hp"])
+        # Opposite hands require actual mirrored blade, mount and stop stock.
+        p["hand"]="L" if idx<=2 else "R"
+        def part(n,m,slot=1,sub=None):
+            path=out/f"{name}_{n}.stl"
+            write(path,m if idx<=2 else m.mirror((0,1,0)),off)
+            obj=dict(path=str(path),count=1,filaments=[slot],assemble_index=[idx])
+            if sub: obj["subtype"]=sub
+            objs.append(obj)
+        part("truck",T-Y if colour else T)
+        part("upright",L)
+        if colour: part("dark",Y,4)
+        for n,m,sub in C.gear_aid("truck",info,T+L):
+            part(n,m,1,sub)
+        specs[str(idx)]=dict(name=name,extruder=1,settings=GEAR)
+        data[name]=dict(fam=fam,offset=off,**p,gap=T.min_gap(L,1.),overlap=(T^L).volume(),
+                        bodies=[len(T.decompose()),len(L.decompose())],vol=[T.volume(),L.volume()])
+        print(name,data[name],flush=True)
+    project=out/"upright.gcode.3mf"
+    meta=dict(mode=mode,colour=colour,objects=data)
+    (out/"geometry.json").write_text(json.dumps(meta,indent=2))
+    proc=dict(layer_height="0.16",initial_layer_print_height="0.2",enable_prime_tower="1" if colour else "0",
+              prime_tower_width="32",wipe_tower_x=["205"],wipe_tower_y=["20"])
+    SL.build_project(out,[dict(plate_name="747 upright - engineering trial",need_arrange=False,objects=objs)],
+                     specs,proc,project)
+    meta.update(cost=SL.plate_costs(project)[1],sha256=hashlib.sha256(project.read_bytes()).hexdigest())
+    print(meta["cost"],flush=True)
+    (out/"trial.json").write_text(json.dumps(meta,indent=2))
+
+
+if __name__=="__main__":
+    parser=argparse.ArgumentParser()
+    parser.add_argument("out")
+    parser.add_argument("--mode",choices=["stock","wire","trial"],default="trial")
+    parser.add_argument("--colour",action="store_true")
+    parser.add_argument("--number",type=int,choices=[2,4],default=2)
+    build(**vars(parser.parse_args()))

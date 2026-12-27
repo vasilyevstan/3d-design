@@ -15,15 +15,41 @@ four main trucks are designed to tilt to the takeoff attitude by gravity when th
 level under the aircraft's weight on the table (design intent, pending the owner's proof). The model carries no airline titles,
 wordmarks, registration or logo; the fin has an unlettered geometric motif of four diagonal stripes over a ring arc.
 
-**Release state: C31 candidate — digital, built on the OD1 = yes assumption (route A, Ø1.0 wire); nothing printed; print PJ-T31 first, then PJ-S31, then the kit.**
+**Print feedback.** The fixed nose came out well. The P7 joint samples fit with a little play. The main problem is
+threading the four tiny wire pivots on P5. These are field reports, not a completed [proof sheet](#owner-proof-sheet).
+The [gear heights](views/gear-lengths.png) show which parts of the legs disappear inside the aircraft.
+
+**Upright main gear — loose movement test.** Start with the white proof linked from
+[issue #1](https://github.com/vasilyevstan/3d-design/issues/1), not another P5. The separate test plate takes
+40 min 56 s and 3.64 grams of PLA Basic in slot 1 on the P2S with a 0.4 mm nozzle and textured PEI. It contains all four main units,
+standing on their tyres with the pivot already inside the leg. There is no wire to cut or thread and no nose to reprint.
+See the [removal guide](views/upright-guide.png) and [installed comparison](views/upright-compare.png).
+
+1. Keep the supplied orientation and local supports. From the front of the bed, left to right: **left body,
+   left wing, right body, right wing**. Keep track of the sides when lifting them off.
+2. Let the plate cool. Hold each truck by the tyres and pull only the thin support underneath it straight down.
+   Look through the joint against a light. Leave the pin inside the ring alone. Stop if support is stuck.
+   Do not drill, glue or pry the joint.
+3. Hold the leg, gently rock the four-wheel truck as a unit and set it down. All four tyres should settle flat.
+   Lift it again: the wing truck should tilt much farther than the body truck. The wheels do not spin.
+   Stop if it binds, cracks or shows stress marks.
+4. To check gravity, hold the leg in a jig, not the wheels. Record five unassisted releases per unit at each end
+   of its sideways play, first level and then pitched up 15°, at 120 fps or faster. Note the stopping angle.
+   A truck needing a push has failed the test.
+
+**Do not install these units. H5 internal gap: FAIL.** The left body leg has a 0.176 mm internal gap above the
+pivot (kit limit 0.10 mm). The eye thins to less than 0.45 mm near its edges and the body truck can stop early.
+Even a successful movement test does not qualify these parts to carry the aircraft.
+
+**Original release state, before that feedback:** C31 candidate — digital, built on the OD1 = yes assumption (route A, Ø1.0 wire); nothing printed; print PJ-T31 first, then PJ-S31, then the kit.
 - **OD1 stays OPEN and BLOCKING BEFORE ANY PRINT** (Ø1.0 steel wire pins, the hidden 4.24 mm pin by default): assumed yes by the conductor; the owner may veto before printing. The case manifest records route A and pin Ø1.0, so a veto voids every 1:160 wire archive by its hash.
 - OD2–OD7 (scale 1:160; the route A caps; handling; the 7° in-flight wing; B1 only if OD1 = no; the pivot 0.45 forward): lead recommendation, assumed. The owner has not answered them.
 - No physical item is PASS. Every plate and every proof test below stays **NOT PASS** until the owner prints and films it.
 - C29 (one-piece body, smaller), the previous design, is archived at commit
   [`5cfbe2a`](https://github.com/vasilyevstan/3d-design/tree/5cfbe2a/Boeing747). C30 (commit `1adec4f`) is the named alternative.
   C31 is proof-first (see [Owner proof sheet](#owner-proof-sheet)).
-- `Boeing747.gcode.3mf` in this folder is the C31 print: one packed file with seven plates (P1–P5, PJ-T31, PJ-S31), built and
-  gated in scratch (SHA-256 below). Nothing in it is printed yet; print PJ-T31 first.
+- `Boeing747.gcode.3mf` in this folder is the C31 print: one packed file with seven plates (P1–P5, PJ-T31, PJ-S31).
+  P5 and PJ-T31 still use the wire joint.
 - **C31 correction (2026-12-24):** the body trucks now stop at 10° nose-up to the fuselage (was 7°), between the 8.5° and 11.4°
   measured on two lift-off photos, and the seam key fits one way only (a centred key, flat on top and pointed underneath,
   0.10 mm a side; upside down its tip stays ≥ 0.94 mm out, any roll of 20°–340° is blocked by ≥ 1.06 mm, 160°–200° by ≥ 1.43 mm).
@@ -279,6 +305,23 @@ The C30 proof prints (PJ-S proof6, PJ-G proof9, PJ-G2) are superseded and kept a
 | Span | 59.64 m | 372.8 mm (measured 372.752) |
 | Table to fin top, standing on the tyres | 19.33 m | 120.8 mm (measured 120.835; target 120.81 ± 0.375) |
 
+**Landing gear.** Measure from the tyre contact plane to the bearing face, not to the top of the tab.
+The [bearing heights](views/gear-lengths.png) are 21.71 mm at the nose, 14.12 mm under the body and 24.13 mm
+under the wings. The keys above those faces add 5.90, 5.90 and 3.21 mm respectively. The nose shoulder starts
+at 18.43 mm and sits inside a recess; the skin in profile is at 17.70 mm.
+
+The wheelbase is 160.02 mm. The body and wing tracks are 24.00 and 68.75 mm. The four-wheel trucks have
+9.21 mm between axles and 6.98 mm between paired tyres. These agree with the long-body footprint in
+D6-58326 §7.2.1. The nominal 7.31 × 2.54 mm tyres correspond to the 46 × 16 inch option in §7.2;
+the flat on the bottom represents a loaded tyre.
+
+The model uses the 7° in-flight wing shape on the table too. Against the parked drawing, the projected skin
+line is about 3 mm high at the wing legs, roughly 1 mm high at the nose and close at the body legs. These are
+approximate outline readings, not specified strut lengths. Correcting the wing gear would mean lowering the
+inboard wing and its sockets as well. Shortening just the outer legs would lift their tyres off the table.
+On the stand the trucks tilt but the struts do not extend like a real 747's: the
+[lift-off comparison](views/c31-gear-tilt-vs-photos.png) puts the wheels about 2 mm high.
+
 - **Fin (FINAL-J4).** The whole fin sits +0.80 mm aft of C30 (C31_FIN_DX 0.64 in the C30 build frame), and the upper fin is ramped
   back −0.80 from z 90.81 to the fin top, so the tip returns to the C30 tip: the fin-tip trailing edge is the aftmost point, at
   ACAP 231'10" exactly (gate G-SC-T). The tip chord 26.54 and the fin height are unchanged; the stripes follow the fin.
@@ -350,6 +393,13 @@ run it from `Boeing747/scripts` into fresh folders with `C31_K=1.25`, `C31_BASE_
    not on a later re-export (Studio dropped ten engine triangles on the next import). Apply `--shift 3=2.50` in `c31pack.py`
    and compare P3/P4 with `c31plateident.py`. Include the measured P4 slice record in `slice_c31.json` for `c31standg.py`.
    `c31cg.py --packed-p5` reads the gear from plate 5 when all four sources are the final pack.
+10. **Separate upright proof:** from `Boeing747/scripts`, with the stock C31c data and no control overrides,
+    run `python upright.py OUT --number 4` into a new directory. `OUT/named.3mf` is editable;
+    `OUT/upright.gcode.3mf` is the sliced test. Run `python upright_paths.py OUT` for deposited components and
+    `python upright_travel.py OUT` for the contact sweep, then `python upright_check.py OUT` for the controls and
+    kit exceptions. Use a different output directory with `--colour` for
+    the slot 1/4 comparison. Run Blender in background with `--python upright_preview.py -- OUT` on the colour job
+    to render both configurations at the same cameras.
 
 Each negative control must fail (`NEGATIVE CONTROL OK`).
 

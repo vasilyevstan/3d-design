@@ -53,6 +53,11 @@ model, the candidate and the evidence.
   critic camera-solved take-off photographs (D-AIMA, A6-EOC): wing bogies +4.7° to +11.8° front-low, body bogies −2.4° to +0.6° (projected image-plane axle-line angles, not world-frame hang angles).
   N12 reversed the pads. Before ruling an attitude, solve at least two sharp photographs of the same type at the same pose, and
   report each bogie separately: wing and body gears differ.
+- **Compare gear at the tyre plane, the seat and the projected skin separately.** On the 747 C31c the nose and wing
+  units both look about 27 mm tall loose. The nose hides 9.17 mm above the chamfer start (3.28 mm of recessed
+  shoulder plus 5.90 mm of key); the wing key is only 3.21 mm. Check actual mating faces, not a variable named `SEAT`.
+  Check the parked clearance table against the loaded model and the lift-off photos against the unloaded model.
+  Shortening a leg cannot lower the wing if the other wheels already support the aircraft.
 
 ## Printing (Bambu P2S, 0.4 mm nozzle, AMS)
 - Walls and rods must be ≥ 0.45 mm in the print orientation, and engraving ≥ 0.3 mm wide and deep. Thinner features vanish in slicing.
@@ -169,6 +174,11 @@ model, the candidate and the evidence.
   bounded residual.
 - **Gap windows scale with the layer height.** The 0.21 mm backing window came from the 0.20 mm grid and failed every one-layer gap
   at 0.24 mm. Rule it as max(0.21, h + 0.01), with controls showing a one-layer gap passes and a two-layer gap fails.
+- **A free print-in-place pivot needs more than two separate meshes.** On the 747 upright trial 0.34 mm in CAD became
+  0.20 mm between deposited roads. Reconstruct the closed eye, pin and removable support from those roads. At level,
+  the body pin could drop 0.48 mm before a stepped corner touched, not the 0.64 mm suggested by the bounding boxes.
+  Find first contact again at each angle and offset. A loose release test does not establish load capacity or gravity travel.
+
 ## Gates
 - **Moving a symmetric key off-centre does not make it one-way.** The 747 C31b seam key was first offset 1.5 mm sideways. Its
   octagon is symmetric under a 180° roll, so the rolled half still went in 18.8 mm when it was also shifted 3 mm. Prove a one-way

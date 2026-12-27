@@ -5,6 +5,50 @@
 ## Candidate 31 — 1:160, Ø1.0 wire pins, gravity-set main trucks
 
 **C31c: main-deck windows and landing gear.**
+
+**Upright main gear follow-up — movement proof only.** The seam samples fit with a little play and the fixed
+nose came out well, but threading four loose wire pivots proved impractical. The [comparison](views/upright-compare.png)
+shows the [original kit](https://github.com/vasilyevstan/3d-design/tree/8b106a4/Boeing747) and the upright trial.
+The kit, its seven plates and both display scenes remain the wire version. The [separate proof](https://github.com/vasilyevstan/3d-design/issues/1)
+does not replace the kit or need a new nose.
+
+- **Proportions.** The [seat and tab diagram](views/gear-lengths.png) uses the loaded tyre plane. A ray through a socket
+  sees the roof, not the skin. The nose emerges at about 17.70 mm in profile. From the front the projected undersides
+  at the body and wing struts are 13.05 and 23.62 mm above the ground. These are silhouettes, not oleo dimensions.
+  On the deskewed D6-58326 PDF p.28, interpolate the skin stroke on either side of the strut (7–16 pixels each
+  side in the original scan, using the `c31belly.py` ground registration). Stroke centres give about 16.4 mm
+  nose, 13.1–13.4 body and 20.6–20.8 wing. Half the ink width alone represents 0.8–1.3 mm. Use the numerical
+  clearance table for the parked stance and the two matched photos for lift-off. A separate grid registration gives
+  20.38 mm at the wing leg. Both methods put the wing about 3 mm high: 16.62 mm above the tyre crown versus
+  about 13.4–13.8 mm. `build.py` extends the 7° `wbase` slope through the inboard wing. A parked-shape correction
+  needs the root, pocket and leg to move together; the proof does not change the airframe. On the nose,
+  `nose31` starts the chamfer at 18.43 mm; both mating meshes put the bearing at 21.71 mm. The loaded seat
+  targets remain 14.118 mm (body) and 24.125 mm (wing). All four hands retain the original keys and seating faces.
+- **Process.** A trapped eye surrounds a printed bridge joining both sides of the truck. The [underside support](views/upright-guide.png)
+  ends at 0.68 mm; the eye starts at 0.84 mm. Straight downward extraction clears by at least 0.164 mm,
+  including the shared layer boundary. Printing the side-oriented leg upright without backing its shoulders
+  left a 15.70 mm unsupported run. A full-height flare hid the upper strut, so the final transition extends into the
+  seat instead. The longest remaining span is 2.84 mm, anchored at both ends. A 0.015 mm inner-wall end at Z 9.64
+  lies over solid CAD, not over the pivot void. The left body leg nevertheless fails the kit's internal gap rule:
+  on the course below (Z 9.48) the gap is 0.1756 × 0.3296 mm by actual widths, 0.1695 × 0.3002 at a fixed
+  0.42 mm, against 0.10 × 0.50 mm allowed. Both jobs show it.
+- **Limits.** The four assemblies each resolve to two connected components in the deposited paths, with a minimum
+  separation of 0.203 mm versus 0.340 mm in CAD. The ring is about 0.60 mm thick in the centre section but thins
+  towards the edges of the roads (0.41 body / 0.39 wing at 0.61 mm off centre). The bottom strap is four layers,
+  0.64 mm, not the wire leg's 0.90 mm minimum. Two components do not guarantee a free joint, and a closed ring is
+  not a strength test. Keep the white proof loose. Do not infer a kit release from this trial or the nose and seam prints.
+- **First contact in the sliced paths.** With the pin seated vertically, level take-up is 0.32 mm; the body leg
+  bears at 14.120 mm and the wing has 0.245 mm of float. The loaded body eye clears the ground by just 0.52 mm,
+  below the 0.70 mm kit limit. At level the hanging pin drops 0.48 mm (body) or
+  0.32 mm (wing) from its as-sliced position. At each angle recalculate the contact on the stepped pin. The
+  centred climb stops are 9.88° body and 52.64–52.77° wing. With ±0.07 mm fore/aft and ±0.16 mm lateral samples
+  the body reaches 8.11–11.32° rather than staying within 9–11°. Seating along the 15° stand gravity direction
+  gives 7.93° body and 51.89–51.98° wing relative to the aircraft. These are geometric contact estimates,
+  not a friction model or a prediction of the exact resting angle. **Installation is held.**
+- White movement proof, archive SHA-256 `e43259f3dbbd478e48789fc91057b4ae8b74f04ee89ddfb845ef13d6b35af0a9`.
+  The two-colour comparison uses 28.02 grams and takes 1 h 59 min 09 s. It is not a recommended print.
+
+**Original C31c release.**
 The owner spotted the missing window rows and the loss of mechanical detail in [C31b](https://github.com/vasilyevstan/3d-design/tree/903ad9c/Boeing747).
 This is a correction to that kit, not a new airframe. The fuselage still prints in two pieces; the two short pieces on
 PJ-S31 are joint samples, not part of the finished aircraft.
