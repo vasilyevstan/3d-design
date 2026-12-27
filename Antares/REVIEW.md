@@ -8997,3 +8997,220 @@ the end of the boot (R56) is being measured again against the
 photographs.
 
 **NOT JUDGED:** Printing; owner acceptance.
+
+## Step 157: rear wheel-arch liner end, R55 study
+
+[Before and after: the rear wheel in views 3 and 10](views/r20/liner-end-r55.jpg)
+
+Item C08 of catalogue 60: in the owner's side photograph there is
+daylight between each rear tyre and the body behind it. On the model
+the rear wheel-arch liner hung down there as a black triangular tongue
+about 2.8 mm long.
+
+**Change:** The aft end of the rear liner (48 vertices of `liner_R`)
+and its wall (`liner_wall_R`) turn up by 10.5° inside a fixed box:
+at most 1.99 mm up and 0.47 mm forward, with no sideways motion. The
+band keeps its 0.30 mm thickness, every joint between liner and wall
+stays closed, and the topology and materials are unchanged. Every
+other object is unchanged.
+
+In the side photograph's camera the liner's lowest row rises from 1425
+to 1387 (native pixels), 778 pixels of ground become visible (121 at
+whole-car size), and the error against the photograph's outline there
+falls from 224 to 33. The Step 151 wheel-well tones are unchanged
+(12.07/15.93). In the rear left view the black wedge behind the tyre
+shrinks from 782 to 42 pixels. Every pixel the change opens shows the
+outside of the car; in two views 32 of them open beside the tyre's own
+rear edge, and ray casts prove that this is the near-side tyre with
+no gap into the wheel well.
+
+Script: `scripts/linerend.py -- build OUT.blend cand`; data and limits
+in `agents/ref/linerend.json`. Controls, each failing its gate:
+`extend` (the tongue 1.5 mm longer), `wedge2`, `glow`, `seam`,
+`tyreblack`, `noliner`, `hole`, `nowall`, `spike`, `block` and
+`farside`; `prove`, `tangent`, `render` and `check` give the gates.
+
+**Blind review:** Six comparisons (the side photograph whole and
+close, the front view close, the rear left view close and the wheel
+well, and the rear left wedge without a photograph), two identical
+pairs and two must-lose pairs (the longer tongue, whole and close).
+Two reviewers from different model families both preferred the new
+liner end wherever the change shows (one called the rear left close
+the same), called the identical pairs the same and rejected the longer
+tongue both times. One noted that behind the rear wheel the
+photograph's body edge drops lower than the model's in both versions.
+
+**Source:** `Exterior-study.blend`, with Step 157, 76 meshes and 11
+cameras. It was repacked losslessly to 80.9 MB. SHA-256: `da5646c28c8af4e09fdaecd108fb9a9cef42ca7918345e1f7e293b72a723da18`.
+
+**STILL-WRONG:**
+- At each front bumper end the top of the new edge comes to a small
+  pointed kink where it meets the arch lip (a smoother join was
+  tried: its top was clean, but a hook stayed in the front close-up;
+  a third try showed that the body's own arch-paint edge sets the
+  limit there), and lower down the dark
+  arch paint shows a step and a conspicuous dark wedge in close-ups.
+- The headlamps' brightest areas stay dimmer than the photograph's,
+  and the lenses read frosted rather than crisp: no sharp metallic
+  reflections. At 1:1 the flute ends make a slightly serrated edge
+  around each lens.
+- In 1:1 close-ups the fog-lens flutes are broader and more regular
+  than the photograph's, the bright end clips look oversized, and the
+  lens has no sharp glint like the photograph's.
+- The new recess beside the near fog lamp (Step 152) is a little
+  wider and more even than the photograph's, whose lit lower lip is
+  shorter and sits toward the intake; at whole-car size it reads as
+  a short dark dash.
+- The front plate's near end now sits where the photograph's does
+  (Step 153), but both reviewers saw the plate as a little shallow
+  for its width, with rounder corners and a heavier frame than the
+  photograph's. At 1:1 one end of the lower air intake below it
+  has a saw-tooth edge.
+- Each rear-window deck corner still looks thickened: a 0.20 mm lip,
+  a small shading dent and a short slit beside it. Reviewers also saw
+  a small kink in the lower seam near one corner. The builder's own
+  reading of the photograph puts the seam at 0.20–0.25 mm, a little
+  thinner than the new 0.27–0.30 mm.
+- The top edge of the rear glass is slightly wavy.
+- Seen alone under studio light the new green reads slightly cyan;
+  under daylight the owner's photographs measure cooler still.
+- The door-handle lever's top highlight is dimmer than the
+  photograph's, and at whole-car size one reviewer saw squarish
+  corners on the plate below the lever.
+- At 1:1 the top corner of each windscreen pillar still shows a bright
+  sliver inside the seal tube and a faint line on the glass parallel to
+  the seal near the roof (8.5 luma, base 18.7). Small glass slits remain
+  at the rear pillar tops: 1 px in view 11 and 4 px in a front
+  three-quarter camera.
+- A kink in the lower seal boundary at the roof edge seen from the
+  near side, and a faint ripple along the roof rail.
+- The sunroof seal (Step 154) is still much fainter than the
+  photographs', where the panel's outline reads as a bold dark line.
+  The groove's floor is already black, so a stronger line would need
+  a wider or deeper groove. From the side at a grazing angle the
+  seal's ends read slightly heavy.
+- Where each windscreen pillar turns into the roof, the boundary
+  between glass and seal still steps by 4.3° in view 7 (target under
+  3°; 9.0° before Step 147); the outline above it is a smooth arc.
+- In 1:1 three-quarter close-ups, the grille's cavity walls beside each
+  upright show as black bands, and straight ahead the opening's outer
+  walls show as a doubled dark line at each end.
+- In close-ups, a small notch beside the pointed body corner behind
+  the rear wheel opening.
+- The wheels (Step 156): the photographs' rim lip and window walls
+  carry sharper highlights, and their five windows are larger, with
+  less face metal between them and the rim.
+- Behind each rear wheel the photograph's body edge drops lower than
+  the model's, so the model shows more daylight under the body there
+  (seen in the Step 157 close-ups, unchanged by it).
+- A faint shading change on the wing behind each indicator.
+- The corner indicators' glass is brighter now (Step 155), but its
+  four ribs still read as broad soft bands where the photographs'
+  are finer and crisper, and the photographs' bright rim around the
+  lens is missing.
+- At 1:1 a faint short stripe is left where the faired band ends on
+  the wing above each indicator. The inner bonnet swage still ends in
+  a slight pinch above the inner headlamp; a tapered end was tried and
+  lost the blind review.
+- The lighter block in each outer tail lamp's middle tier has sharp
+  rectangular edges: all three reviewers saw it as flat or painted
+  rather than a lens chamber. The smoked tiers now carry soft light
+  and shade (Step 150), but in the sky-lit rear left photograph the
+  smoke still reads lighter than the photograph's. One reviewer preferred the old, thinner pale strip in the
+  photograph comparisons. The block matches the rear right
+  photograph's contrast but not the sky-lit rear left one (see Step
+  145).
+- In each outer tail lamp the dark key between the red tiers reads
+  wider than the photographs'; most of that width is the body seen
+  behind the lens, so it cannot be narrowed without changing the
+  lamp housing. A brighter upper red field was tried, but its lower
+  edge stepped by 3–4 px in both rear photographs, so it was not
+  shipped.
+- Under each tail lamp the model shows two lines where the rear left
+  photograph shows one ledge. Flattening the ledge left both lines:
+  the second line is the lamp's own lower lip, which holds the lens,
+  so it was not shipped.
+- The rear quarter's shoulder beside each boot-lid corner is slightly
+  lumpy in close-ups. A smoothing was tried: at the owner's view it
+  changed nothing visible, and it pinched the corner outline and
+  widened its highlight, so it was not shipped.
+- The rear pillar panel is smoother but not yet one even roll: in the
+  owner's R55 view a fainter diagonal band remains, a soft glow sits
+  low by the rear window's lower corner, and both lower corners show a
+  small pinched highlight in 1:1 close-ups. One of two reviewers
+  preferred the old pillar in both close-ups. In the rear right
+  photograph's camera the new seal position draws a thin bright line
+  near the rear-window seal.
+- The tyres have no shoulder tread blocks. A moulded sidewall ridge
+  was tried and lost the blind review: it read as glossy plastic
+  rings. Through the wheel windows the photograph shows brake and hub
+  detail that the model lacks, and in front close-ups each window's
+  side walls read grey beside its near-black back.
+- With the darker wheel wells (Step 151), close-ups show edges the
+  grey wells used to hide: at the lower rear of each front well the
+  liner's bottom edge makes a straight line with the tyre's grey
+  tread below it, the lower liner ends show small black slivers, and
+  in the rear left photograph's camera the rear well has a stepped
+  edge at its foot and reads darker than the photograph's, where the
+  inner wall is still faintly visible.
+- The boot spoiler's tip is still a sharp turn. A rolled lip was tried
+  in four builds and withdrawn: it either bent the lip edge into an S
+  near the corners or raised the lid ahead of the lip, and at
+  whole-car size it was not visible. A fifth build rolled the side
+  outline to the photograph's, but it broke the lid edge's highlight
+  beside the boot-lid shut line on both corners, so it was not
+  shipped. The bright reflection on the lip in the rear left
+  photograph is sky, which the studio light cannot show. Below the
+  lip the photograph's tail is in line with it, while the model's
+  lower tail stands up to 1 mm further back; bringing it forward
+  pushed the tail lamps into the body's coarse facets, so it was not
+  shipped. Seen from the side, the photograph's tip still turns down
+  about 0.3 mm more than the model's.
+- The windscreen's top corners are rounder than the front
+  photograph's. A tighter corner was tried: with the glass in place it
+  matched the photograph, but the opening edge without the glass
+  still missed it and the glass rim showed a pale strip and small
+  gaps, so it was not shipped.
+- One windscreen wiper blade parks about 0.6 mm higher than in the
+  front photograph. A lower park matched the front photograph, but at
+  1:1 in view 11 the blade ran into the dark seal below it, and in the
+  side photograph's camera it closed the bright gap under the blade,
+  so it was not shipped.
+- In close-ups a faint dark line runs along each wheel-arch lip,
+  where the photograph shows one rolled rim. A softer lip was tried:
+  it removed the line in measurements but made no visible difference
+  and added a small kink, so it was not shipped.
+- In the side photograph each front indicator's rear end is rounder
+  and reaches 1.6–2.6 mm further back. A longer, rounded end matched
+  the side photograph but missed the front one by 1.7 mm, so it was
+  not shipped. Moving the front wing with it, so that both
+  photographs could match, dished the paint in around the lens end
+  and left the lens seat open, so that was not shipped either.
+- Below the front bumper the side photograph shows a set-back chin
+  and air dam. A setback was tried: it matched the side photograph
+  but tilted and partly hid the fog lamps and the air intake, so it
+  was not shipped. Above the chin, beside each fog lamp, the surface
+  still dips by up to 0.33 mm where the side photograph's is smooth;
+  smoothing it needs the fog lamp's surround to move as well, so it
+  was not shipped.
+- In the side photograph the rear bumper's side runs 1.7–1.8 mm
+  deeper and its front end leans forward along the wheel arch. A
+  deeper, leaning end matched the side photograph, but both
+  reviewers preferred the old bumper in the two rear photographs,
+  so it was not shipped.
+- The far seal beside the mirror is 1.2 mm.
+- A shallow groove at the outer bonnet shut. A cleaner single shut
+  line was tried three times; its tapered ends kept showing a double
+  line at 1:1, so it was not shipped.
+- The boot lid's side shut line is faint at whole-car size; in 1:1
+  close-ups a faint second highlight edge shows at the bend; and in
+  the right rear photograph its middle run sits slightly off the
+  photograph's line.
+
+The owner's R55 and R56 remarks are in progress: every painted
+surface and the boot spoiler are being compared again with the
+photographs at whole-car size and in the owner's viewport look, and
+the end of the boot (R56) is being measured again against the
+photographs.
+
+**NOT JUDGED:** Printing; owner acceptance.

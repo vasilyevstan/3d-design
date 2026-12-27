@@ -1,0 +1,346 @@
+{
+  "note": "Catalogue 60 P66 / C08 (D66): rear liner aft end behind the rear tyre in the owner's side photograph (scripts/linerend.py). Model mm, both signs of y (|y|). Photo traces are native photo-side pixels (3500x1971), traced on the registered S crop before any prediction and frozen here.",
+  "axle_xz": [
+    38.322,
+    9.264
+  ],
+  "objects": [
+    "liner_R",
+    "liner_wall_R"
+  ],
+  "zone": {
+    "x": [
+      46.0,
+      50.0
+    ],
+    "abs_y": [
+      15.0,
+      27.3
+    ],
+    "z": [
+      7.35,
+      11.25
+    ]
+  },
+  "theta_keep_deg": 6.0,
+  "theta_keep_note": "rows from the inner 6.68 / outer 6.44 deg row up stay put: re-spacing them as well (keep 7-11 deg) packs extra rows into the base liner_R|body interpenetration at z10.2-10.8 and raises arch.crossings 1954 -> 1958-1970; keep 6.0 holds it at 1954 (in-memory scan, work/dev3).",
+  "stations_abs_y": [
+    15.5,
+    26.2,
+    27.213
+  ],
+  "seed_terminal_z": {
+    "15.5": 8.8,
+    "21.3": 9.1,
+    "26.2": 9.45,
+    "27.213": 9.55
+  },
+  "seed_note": "S ~1385 seed only. Station 21.3 is not cut: the straight end edge between the existing 15.5 and 26.2 stations passes z 9.15 there (seed 9.1); a support cut is added only if a gate needs it.",
+  "dt_step_deg": 0.25,
+  "chosen_dt": 10.5,
+  "chosen_note": "outboard truncation found by `search` (smallest .25 deg step with S trailing last row <= 1387; 0.25-10.25 deg leave 1418-1388); stations graded by the seed proportions .641/.953/1.000 (15.5/26.2/27.213).",
+  "caps": {
+    "dz_max": 2.55,
+    "abs_dx_max": 0.65,
+    "z_frozen_from": 11.25,
+    "band_min_mm": 0.12,
+    "turn_extra_deg": 1.0
+  },
+  "S": {
+    "camera": "photo-side",
+    "crop": [
+      2710,
+      1280,
+      2890,
+      1470
+    ],
+    "target_last_row": 1387,
+    "bumper_cols": [
+      2895,
+      2920,
+      3
+    ],
+    "d66": {
+      "last_owned_y": 1424,
+      "bumper_median": 1375,
+      "N": 1177,
+      "W": 206
+    }
+  },
+  "c08_polygon": [
+    [
+      2769,
+      1378
+    ],
+    [
+      2795,
+      1373
+    ],
+    [
+      2788,
+      1424
+    ],
+    [
+      2774,
+      1418
+    ],
+    [
+      2761,
+      1400
+    ]
+  ],
+  "c08_baseline": [
+    [
+      2777,
+      1450
+    ],
+    [
+      2820,
+      1450
+    ],
+    [
+      2820,
+      1464
+    ],
+    [
+      2777,
+      1464
+    ]
+  ],
+  "photo_line": {
+    "note": "last photographed foreground (tyre-free dark car/return) row per column above the open ground; first row of a >=4-row run >100 L minus 1, scanned down from 1340 (luma .2126/.7152/.0722, EXIF-transposed). x<=2762 is tyre. Checked by eye on the 4x crop.",
+    "x0": 2763,
+    "rows": [
+      1366,
+      1366,
+      1366,
+      1366,
+      1366,
+      1366,
+      1366,
+      1366,
+      1366,
+      1367,
+      1367,
+      1367,
+      1367,
+      1367,
+      1367,
+      1367,
+      1368,
+      1368,
+      1368,
+      1368,
+      1368,
+      1369,
+      1386,
+      1386,
+      1385,
+      1384,
+      1384,
+      1384,
+      1384,
+      1384,
+      1385,
+      1385,
+      1385,
+      1385,
+      1385,
+      1386,
+      1386,
+      1386,
+      1386,
+      1386,
+      1386,
+      1386,
+      1387,
+      1387,
+      1388,
+      1388,
+      1388,
+      1388,
+      1389,
+      1390,
+      1391,
+      1391,
+      1392,
+      1395,
+      1397,
+      1399,
+      1401,
+      1403,
+      1405,
+      1406,
+      1407,
+      1408,
+      1409,
+      1410,
+      1410,
+      1411,
+      1411,
+      1412
+    ]
+  },
+  "ground": {
+    "note": "conservative photographed open ground inside D's C08 witness polygon: x>=2765 (tyre edge 2762/63 + 2 px), y>=photo line+3 (2 px below the boundary), excluding the return's left edge x2782-2787 above y1389.",
+    "x_min": 2765,
+    "below_line": 3,
+    "exclude_box": [
+      2782,
+      1340,
+      2787,
+      1389
+    ]
+  },
+  "gain": {
+    "min_native": 300,
+    "min_whole": 12,
+    "dl": 15,
+    "cols_consecutive": 12,
+    "col_gain_native": 20,
+    "col_gain_whole": 8,
+    "whole_cols": 5
+  },
+  "whole_scale": {
+    "photo-side": 0.4056795131845842,
+    "photo-front": 0.39087947882736157,
+    "photo-rear-left": 0.6948465547191662,
+    "photo-rear-right": 0.9302325581395349
+  },
+  "views": [
+    "photo-side",
+    "photo-front",
+    "photo-rear-left",
+    "photo-rear-right",
+    "silver-front-left",
+    "silver-rear-left",
+    "green-side",
+    "wing_FL",
+    "quarter_L"
+  ],
+  "extra_cameras": {
+    "underbody_R": {
+      "note": "diagnostic only: below the near rear well looking up and inboard",
+      "location": [
+        44.0,
+        -48.0,
+        -6.0
+      ],
+      "target": [
+        46.0,
+        -20.0,
+        9.0
+      ],
+      "lens_mm": 60,
+      "width": 1200,
+      "height": 900
+    }
+  },
+  "p47": {
+    "plate08_crop": [
+      561,
+      540,
+      978,
+      1077
+    ],
+    "wedge_crop_xy": [
+      330,
+      393,
+      365,
+      439
+    ],
+    "well_R_crop": [
+      2340,
+      1100,
+      2820,
+      1470
+    ],
+    "well_F_crop": [
+      560,
+      1080,
+      1040,
+      1460
+    ],
+    "retain": {
+      "F": 12.07,
+      "R": 15.93
+    },
+    "eroded_max": 22
+  },
+  "controls": {
+    "noliner": "liner_R and liner_wall_R deleted (must fail coverage/backing)",
+    "slit": "taper without the graded station (only |y| 27.213 shortened; 26.2 and the wall stay) (must fail see-through / tooth)",
+    "hole": "1 mm opening injected in liner_R behind the tyre: the one 5 deg face row centred theta 20-26 deg between |y| 15.5 and 26.2, y<0, deleted (must fail daylight / coverage)",
+    "mislabel": "tyre_R counted as liner in the ownership row (must fail release-ray ownership)",
+    "extend": "must-lose: aft tongue extended 1.50 mm downward (terminal rows z -1.5, graded to 0 at theta_keep)",
+    "spike": ".20 mm inward (toward tyre) spike on one moved inner-face vertex (must fail no-motion-nearer-tyre / smooth turn)",
+    "nowall": "trial without carrying liner_wall_R (disconnected wall: must fail designed joints)",
+    "collapse": "trial with the terminal ring collapsed (outer end onto inner end) (must fail band thickness / collapsed faces)",
+    "mislabel_note": "check-time control: tyre_R first hits relabelled as liner in the S survey",
+    "remote": "trial + .01 mm move of a remote body vertex (must fail hash lock)",
+    "flange": "trial + P47 flange faces 3/9/803/811 repainted plain Graphite (must fail material lock / visible Graphite)"
+  },
+  "tangent_witnesses": {
+    "note": "RULING6_P66b: the only permitted raw exact-ID residuals (released pixel with obstruction below). Zero-based inclusive rows. step = image-x direction of the clear column; inboard side (x - step) must be tyre. Replay: re-prove against the immediate predecessor; no new location or larger span.",
+    "sites": [
+      {
+        "view": "silver-front-left",
+        "mirror": false,
+        "x": 4647,
+        "rows": [
+          1568,
+          1577
+        ],
+        "tyre": [
+          1578,
+          1589
+        ],
+        "step": 1
+      },
+      {
+        "view": "silver-front-left",
+        "mirror": true,
+        "x": 570,
+        "rows": [
+          1568,
+          1577
+        ],
+        "tyre": [
+          1578,
+          1589
+        ],
+        "step": -1
+      },
+      {
+        "view": "green-side",
+        "mirror": false,
+        "x": 3639,
+        "rows": [
+          1654,
+          1659
+        ],
+        "tyre": [
+          1660,
+          1692
+        ],
+        "step": 1
+      },
+      {
+        "view": "green-side",
+        "mirror": true,
+        "x": 648,
+        "rows": [
+          1654,
+          1659
+        ],
+        "tyre": [
+          1660,
+          1692
+        ],
+        "step": -1
+      }
+    ],
+    "count": 32,
+    "tyre": "tyre_R"
+  }
+}
