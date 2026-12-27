@@ -123,7 +123,26 @@ def swept_envelope(kit, geo, g, extra=0.0):
     V = np.vstack([trimesh.load(kit / "stl" / p["stl"]).vertices for p in geo["parts"][g] if p["feature"] in ("Truck", "Tyres")])
     c = np.array([u["X"], u["Y"], u["Z0"]])
     lim = u["climb"] + 2.0 + extra
+    upright=geo.get("c32_gear",{}).get(g)
+    if upright:
+        c=np.asarray(upright["pivot"])
+        lim=max(lim,14.+extra)
     angs = np.arange(-lim, lim + 1e-9, SWEEP_STEP)
+    if upright:
+        # Include the full arc and the translation of the *printed* pin.
+        # The enclosing hull of poses is conservative; the added .001
+        # covers chord sag of a <=10 mm radius under a 1 degree sweep.
+        from scipy.spatial import ConvexHull
+        V=V[ConvexHull(V).vertices]
+        assert np.linalg.norm(V-c,axis=1).max()<=10
+        poses=np.vstack([rot_about(V,c,(0,1,0),a)[0] for a in angs])
+        hull=M.hull_points(poses.tolist())
+        pose=upright["stop"]
+        extension=pose["drop"]+upright["datum"]["leg_shift"]
+        assert extension<=.80 and abs(pose["du"])<=.20
+        env=hull.minkowski_sum(G.box(-.201,.201,-.161,.161,-.801,.401))
+        return env,dict(pivot=c.tolist(),range_deg=[float(-lim),float(lim)],step=SWEEP_STEP,n=len(angs),
+                        translation=[.2,.16,-.80,.40],chord_allowance=.001)
     poses = [rot_about(V, c, (0, 1, 0), a)[0] for a in angs]
     hulls = [M.hull_points([tuple(map(float, p)) for p in np.vstack([A, B_])]) for A, B_ in zip(poses[:-1], poses[1:])]
     return G.union(hulls), dict(pivot=c.tolist(), range_deg=[float(-lim), float(lim)], step=SWEEP_STEP, n=len(angs))

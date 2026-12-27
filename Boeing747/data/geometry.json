@@ -449,19 +449,19 @@
     "stl": "Gear_L_Body_1_Porcelain.stl",
     "slot": 1,
     "feature": "Leg",
-    "volume_mm3": 165.9173
+    "volume_mm3": 157.0678449534875
    },
    {
     "stl": "Gear_L_Body_2_Porcelain.stl",
     "slot": 1,
     "feature": "Truck",
-    "volume_mm3": 159.9224
+    "volume_mm3": 162.3148569462831
    },
    {
     "stl": "Gear_L_Body_3_Blue black.stl",
     "slot": 4,
     "feature": "Tyres",
-    "volume_mm3": 364.6843
+    "volume_mm3": 364.6813679957386
    }
   ],
   "Gear_R_Body": [
@@ -469,19 +469,19 @@
     "stl": "Gear_R_Body_1_Porcelain.stl",
     "slot": 1,
     "feature": "Leg",
-    "volume_mm3": 165.9173
+    "volume_mm3": 157.06784495348757
    },
    {
     "stl": "Gear_R_Body_2_Porcelain.stl",
     "slot": 1,
     "feature": "Truck",
-    "volume_mm3": 159.9224
+    "volume_mm3": 162.31536634475466
    },
    {
     "stl": "Gear_R_Body_3_Blue black.stl",
     "slot": 4,
     "feature": "Tyres",
-    "volume_mm3": 364.6843
+    "volume_mm3": 364.6813679957386
    }
   ],
   "Gear_L_Wing": [
@@ -489,19 +489,19 @@
     "stl": "Gear_L_Wing_1_Porcelain.stl",
     "slot": 1,
     "feature": "Leg",
-    "volume_mm3": 206.8839
+    "volume_mm3": 206.2825206500443
    },
    {
     "stl": "Gear_L_Wing_2_Porcelain.stl",
     "slot": 1,
     "feature": "Truck",
-    "volume_mm3": 158.0023
+    "volume_mm3": 160.84574970308745
    },
    {
     "stl": "Gear_L_Wing_3_Blue black.stl",
     "slot": 4,
     "feature": "Tyres",
-    "volume_mm3": 363.0556
+    "volume_mm3": 363.05250848876284
    }
   ],
   "Gear_R_Wing": [
@@ -509,19 +509,19 @@
     "stl": "Gear_R_Wing_1_Porcelain.stl",
     "slot": 1,
     "feature": "Leg",
-    "volume_mm3": 206.8839
+    "volume_mm3": 206.2825206500443
    },
    {
     "stl": "Gear_R_Wing_2_Porcelain.stl",
     "slot": 1,
     "feature": "Truck",
-    "volume_mm3": 158.0023
+    "volume_mm3": 160.84574970308745
    },
    {
     "stl": "Gear_R_Wing_3_Blue black.stl",
     "slot": 4,
     "feature": "Tyres",
-    "volume_mm3": 363.0556
+    "volume_mm3": 363.05250848876284
    }
   ],
   "Gear_Nose": [
@@ -130991,7 +130991,7 @@
    ]
   }
  ],
- "gear_variant": "c27-g1plus",
+ "gear_variant": "C32 captive printed pin",
  "gear_colours": "2c",
  "tyre_cores": {
   "Gear_Nose": [
@@ -131195,12 +131195,12 @@
     ]
    ],
    "Ek": 1.3,
-   "tilt_role": "legacy build pose (build.py GEAR_POSE); the installed stop is installed_stop",
+   "tilt_role": "legacy build pose; see installed_stop",
    "installed_stop": {
-    "to_airframe_deg": 52.57,
-    "to_ground_deg_on_stand": 67.57,
+    "to_airframe_deg": 52.029815673828125,
+    "to_ground_deg_on_stand": 67.02981567382812,
     "stand_pitch_deg": 15.0,
-    "source": "evaluated Boeing747.blend Stand scene, tyre-line angle (c31blendcheck B3/B8)"
+    "source": "P5 deposited gravity-ray first contact, v=0"
    }
   },
   "Gear_L_Body": {
@@ -131227,12 +131227,12 @@
     ]
    ],
    "Ek": 1.2845,
-   "tilt_role": "legacy build pose (build.py GEAR_POSE); the installed stop is installed_stop",
+   "tilt_role": "legacy build pose; see installed_stop",
    "installed_stop": {
-    "to_airframe_deg": 10.008,
-    "to_ground_deg_on_stand": 25.008,
+    "to_airframe_deg": 9.22137451171875,
+    "to_ground_deg_on_stand": 24.22137451171875,
     "stand_pitch_deg": 15.0,
-    "source": "evaluated Boeing747.blend Stand scene, tyre-line angle (c31blendcheck B3/B8)"
+    "source": "P5 deposited gravity-ray first contact, v=0"
    }
   },
   "Gear_R_Wing": {
@@ -131259,12 +131259,12 @@
     ]
    ],
    "Ek": 1.3,
-   "tilt_role": "legacy build pose (build.py GEAR_POSE); the installed stop is installed_stop",
+   "tilt_role": "legacy build pose; see installed_stop",
    "installed_stop": {
-    "to_airframe_deg": 52.57,
-    "to_ground_deg_on_stand": 67.57,
+    "to_airframe_deg": 51.956268310546875,
+    "to_ground_deg_on_stand": 66.95626831054688,
     "stand_pitch_deg": 15.0,
-    "source": "evaluated Boeing747.blend Stand scene, tyre-line angle (c31blendcheck B3/B8)"
+    "source": "P5 deposited gravity-ray first contact, v=0"
    }
   },
   "Gear_R_Body": {
@@ -131291,12 +131291,12 @@
     ]
    ],
    "Ek": 1.2846,
-   "tilt_role": "legacy build pose (build.py GEAR_POSE); the installed stop is installed_stop",
+   "tilt_role": "legacy build pose; see installed_stop",
    "installed_stop": {
-    "to_airframe_deg": 10.008,
-    "to_ground_deg_on_stand": 25.008,
+    "to_airframe_deg": 9.138458251953125,
+    "to_ground_deg_on_stand": 24.138458251953125,
     "stand_pitch_deg": 15.0,
-    "source": "evaluated Boeing747.blend Stand scene, tyre-line angle (c31blendcheck B3/B8)"
+    "source": "P5 deposited gravity-ray first contact, v=0"
    }
   },
   "_c29": {
@@ -160693,5 +160693,446 @@
    35.7183
   ],
   "cg_src": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_windows_aadffd12/build/run4/cg_shipped.json"
+ },
+ "c32_wing": false,
+ "c32_profile": "REC",
+ "c32_knots": [
+  [
+   25.0,
+   -3.65,
+   0.045
+  ],
+  [
+   30.0,
+   -3.4,
+   0.055
+  ],
+  [
+   34.375,
+   -3.24,
+   0.09
+  ],
+  [
+   40.0,
+   -2.55,
+   0.13
+  ],
+  [
+   50.0,
+   -1.25,
+   0.115
+  ],
+  [
+   60.0,
+   -0.3,
+   0.065
+  ],
+  [
+   66.0,
+   0.0,
+   0.0
+  ]
+ ],
+ "c32_gear": {
+  "Gear_L_Body": {
+   "print_name": "body_1",
+   "datum": {
+    "fam": "body",
+    "offset": [
+     67.0,
+     108.0,
+     2.59375
+    ],
+    "hp": 2.59375,
+    "pz": 0.24625000000000008,
+    "leg_shift": 0.3462500000000001,
+    "eye": -0.10000000000000003,
+    "shoulder": 10.0444,
+    "H": 11.5239,
+    "lift": 0.24,
+    "strap": 0.64,
+    "variant": {
+     "a1": 1,
+     "a2": 1,
+     "a3": 4,
+     "a4": 1,
+     "am16": true,
+     "solid": false,
+     "delete_post": false,
+     "delta_r": 0.006
+    },
+    "hand": "L",
+    "gap": 0.30999999999999994,
+    "overlap": 0.0,
+    "bodies": [
+     1,
+     1
+    ],
+    "vol": [
+     526.9962255483197,
+     157.0680150349088
+    ]
+   },
+   "stop": {
+    "angle": 9.22137451171875,
+    "drop": 0.23769040799570973,
+    "dz": 0.014869821299297037,
+    "rect": [
+     0.6921121472474607,
+     4.64,
+     0.43213044275602885,
+     0.08,
+     2.336067154010112,
+     4.48,
+     0.3922966710902852,
+     0.08,
+     0.184
+    ],
+    "area": 1.104516310807484e-09,
+    "range": [
+     0.23745975142277753,
+     0.31999999999999995
+    ],
+    "du": 0.0636889528710745,
+    "clear": 9.221343994140625
+   },
+   "stand_matrix": [
+    [
+     0.9870765518109736,
+     0.0,
+     0.1602494332749982,
+     2.6498757707772986
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     -0.1602494332749982,
+     0.0,
+     0.9870765518109736,
+     34.30642987683925
+    ]
+   ],
+   "pivot": [
+    217.6116015625,
+    -12.001668906249998,
+    1.4109593749999998
+   ],
+   "level": {
+    "up": -0.31999999999999984,
+    "down": 0.31999999999999995,
+    "seat": 14.44,
+    "target": 14.117686384375,
+    "loaded_limit": 14.12,
+    "float_mm": -0.002313615624999432,
+    "loaded_eye_ground": 0.8400000000000003,
+    "hanging_axis_extension": 0.6423136156249996
+   },
+   "CAD_table_mm3": 0.0018617204119990125,
+   "CAD_stand_mm3": 0.00021785486855016838
+  },
+  "Gear_L_Wing": {
+   "print_name": "wing_2",
+   "datum": {
+    "fam": "wing",
+    "offset": [
+     97.0,
+     108.0,
+     2.49375
+    ],
+    "hp": 2.49375,
+    "pz": 0.006250000000000089,
+    "leg_shift": 0.09625000000000009,
+    "eye": -0.09,
+    "shoulder": 20.1521,
+    "H": 21.6316,
+    "lift": 0.0,
+    "strap": 0.62,
+    "variant": {
+     "a1": 1,
+     "a2": 1,
+     "a3": 4,
+     "a4": 1,
+     "am16": true,
+     "solid": false,
+     "delete_post": false,
+     "delta_r": 0.006
+    },
+    "hand": "L",
+    "gap": 0.30999999999999994,
+    "overlap": 0.0,
+    "bodies": [
+     1,
+     1
+    ],
+    "vol": [
+     523.8983193571636,
+     206.2822043359358
+    ]
+   },
+   "stop": {
+    "angle": 52.029815673828125,
+    "drop": 0.23463485890146885,
+    "dz": 0.014941106187955189,
+    "rect": [
+     0.004039823152505617,
+     4.34,
+     1.0931642908466952,
+     0.08,
+     4.557217639877271,
+     1.7800000000000002,
+     0.28849264212848036,
+     0.08,
+     0.276
+    ],
+    "area": 1.0118447592756336e-09,
+    "range": [
+     0.23045833111789904,
+     0.31999999999999973
+    ],
+    "du": 0.062870220958839,
+    "clear": 52.02978515625
+   },
+   "stand_matrix": [
+    [
+     0.6152513256270428,
+     0.0,
+     0.7883310258477506,
+     75.55277458751617
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     -0.7883310258477506,
+     0.0,
+     0.6152513256270428,
+     156.48611847046615
+    ]
+   ],
+   "pivot": [
+    198.4000984375,
+    -34.37534128125,
+    1.0709593749999997
+   ],
+   "level": {
+    "up": -0.31999999999999984,
+    "down": 0.3200000000000002,
+    "seat": 24.2,
+    "target": 24.125333759375,
+    "loaded_limit": 23.88,
+    "float_mm": 0.24533375937500024,
+    "loaded_eye_ground": 0.7653337593750004,
+    "hanging_axis_extension": 0.3946662406249999
+   },
+   "CAD_table_mm3": 0.0,
+   "CAD_stand_mm3": 0.0
+  },
+  "Gear_R_Body": {
+   "print_name": "body_3",
+   "datum": {
+    "fam": "body",
+    "offset": [
+     127.0,
+     108.0,
+     2.59375
+    ],
+    "hp": 2.59375,
+    "pz": 0.24625000000000008,
+    "leg_shift": 0.3462500000000001,
+    "eye": -0.10000000000000003,
+    "shoulder": 10.0444,
+    "H": 11.5239,
+    "lift": 0.24,
+    "strap": 0.64,
+    "variant": {
+     "a1": 1,
+     "a2": 1,
+     "a3": 4,
+     "a4": 1,
+     "am16": true,
+     "solid": false,
+     "delete_post": false,
+     "delta_r": 0.006
+    },
+    "hand": "R",
+    "gap": 0.30999999999999994,
+    "overlap": 0.0,
+    "bodies": [
+     1,
+     1
+    ],
+    "vol": [
+     526.9967055483196,
+     157.0680150349088
+    ]
+   },
+   "stop": {
+    "angle": 9.138458251953125,
+    "drop": 0.23835942975040053,
+    "dz": 0.013444897428301794,
+    "rect": [
+     -0.0023792969400220354,
+     4.64,
+     1.1394251410303298,
+     0.08,
+     2.342115156483619,
+     4.48,
+     0.3922486686167783,
+     0.08,
+     -0.056
+    ],
+    "area": 1.1849827701168656e-09,
+    "range": [
+     0.23745975142277753,
+     0.31999999999999995
+    ],
+    "du": 0.06386821670996275,
+    "clear": 9.138427734375
+   },
+   "stand_matrix": [
+    [
+     0.9873074249724102,
+     0.0,
+     0.158820806553639,
+     2.601830090464048
+    ],
+    [
+     0.0,
+     0.9999999999999999,
+     0.0,
+     1.7763568394002505e-15
+    ],
+    [
+     -0.158820806553639,
+     0.0,
+     0.9873074249724102,
+     33.994549353563045
+    ]
+   ],
+   "pivot": [
+    217.6116015625,
+    12.001668906249998,
+    1.4109593749999998
+   ],
+   "level": {
+    "up": -0.31999999999999984,
+    "down": 0.31999999999999995,
+    "seat": 14.44,
+    "target": 14.117686384375,
+    "loaded_limit": 14.12,
+    "float_mm": -0.002313615624999432,
+    "loaded_eye_ground": 0.8400000000000003,
+    "hanging_axis_extension": 0.6423136156249996
+   },
+   "CAD_table_mm3": 0.0018617204119990122,
+   "CAD_stand_mm3": 1.041173747667835e-05
+  },
+  "Gear_R_Wing": {
+   "print_name": "wing_4",
+   "datum": {
+    "fam": "wing",
+    "offset": [
+     157.0,
+     108.0,
+     2.49375
+    ],
+    "hp": 2.49375,
+    "pz": 0.006250000000000089,
+    "leg_shift": 0.09625000000000009,
+    "eye": -0.09,
+    "shoulder": 20.1521,
+    "H": 21.6316,
+    "lift": 0.0,
+    "strap": 0.62,
+    "variant": {
+     "a1": 1,
+     "a2": 1,
+     "a3": 4,
+     "a4": 1,
+     "am16": true,
+     "solid": false,
+     "delete_post": false,
+     "delta_r": 0.006
+    },
+    "hand": "R",
+    "gap": 0.30999999999999994,
+    "overlap": 0.0,
+    "bodies": [
+     1,
+     1
+    ],
+    "vol": [
+     523.8983193571636,
+     206.2822043359358
+    ]
+   },
+   "stop": {
+    "angle": 51.956268310546875,
+    "drop": 0.23454301324491977,
+    "dz": 0.034134883764161295,
+    "rect": [
+     -3.402671866337137e-05,
+     4.5,
+     1.1130365683145527,
+     0.08,
+     4.604000000000013,
+     1.9399999999999995,
+     0.11460302923625143,
+     0.08,
+     0.228
+    ],
+    "area": 1.0580839616915587e-09,
+    "range": [
+     0.23045833111790148,
+     0.31999999999999973
+    ],
+    "du": 0.06284561098933837,
+    "clear": 51.95623779296875
+   },
+   "stand_matrix": [
+    [
+     0.6162627545736066,
+     0.0,
+     0.7875406131275713,
+     75.35292887489868
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     -0.7875406131275713,
+     0.0,
+     0.6162627545736066,
+     156.32830915532043
+    ]
+   ],
+   "pivot": [
+    198.4000984375,
+    34.37534128125,
+    1.0709593749999997
+   ],
+   "level": {
+    "up": -0.31999999999999984,
+    "down": 0.3200000000000002,
+    "seat": 24.2,
+    "target": 24.125333759375,
+    "loaded_limit": 23.88,
+    "float_mm": 0.24533375937500024,
+    "loaded_eye_ground": 0.7653337593750004,
+    "hanging_axis_extension": 0.3946662406249999
+   },
+   "CAD_table_mm3": 0.0,
+   "CAD_stand_mm3": 0.0
+  }
  }
 }

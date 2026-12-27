@@ -1,0 +1,506 @@
+{
+ "pack": "Boeing747.gcode.3mf",
+ "g1": true,
+ "g14": true,
+ "plates": {
+  "1": {
+   "edge_margin": 4.0469,
+   "zmax": 51.38,
+   "wrap_hits": 0,
+   "wrap_min_clearance": 94.77159,
+   "ok": true,
+   "objects": {
+    "ok": true,
+    "problems": [],
+    "objects": {
+     "Fuselage_Fore": {
+      "E": 52859.39,
+      "inset": [
+       0.211,
+       0.21,
+       0.209,
+       0.218
+      ],
+      "z": [
+       0.98,
+       51.38
+      ],
+      "dtop": 0.0781,
+      "htop": 0.24
+     }
+    }
+   },
+   "g14": {
+    "ok": true,
+    "detail": "first bed 0.2; raft lift 0.74; first model course 0.24; courses [0.24] (n 211)"
+   },
+   "tower": [
+    8.3,
+    8.31,
+    45.22,
+    44.78
+   ]
+  },
+  "2": {
+   "edge_margin": 4.058,
+   "zmax": 108.7,
+   "wrap_hits": 0,
+   "wrap_min_clearance": 25.76442,
+   "ok": true,
+   "objects": {
+    "ok": true,
+    "problems": [],
+    "objects": {
+     "Fuselage_Aft": {
+      "E": 24171.82,
+      "inset": [
+       0.21,
+       0.192,
+       0.296,
+       0.192
+      ],
+      "z": [
+       0.98,
+       108.7
+      ],
+      "dtop": 0.103,
+      "htop": 0.28
+     }
+    }
+   },
+   "g14": {
+    "ok": true,
+    "detail": "first bed 0.2; raft lift 0.74; first model course 0.24; switch 45.14 (object 44.4 + raft 0.74): course 45.14 h 0.24 -> 45.42 h 0.28; <= 45.14: [0.24] (n 184); > 45.14: [0.28] (n 227)"
+   },
+   "tower": [
+    8.31,
+    8.31,
+    50.76,
+    50.76
+   ]
+  },
+  "3": {
+   "edge_margin": 0.3376,
+   "zmax": 46.28,
+   "wrap_hits": 0,
+   "wrap_min_clearance": 15.46486,
+   "ok": true,
+   "objects": {
+    "ok": true,
+    "problems": [],
+    "objects": {
+     "Engine_L_In": {
+      "E": 1341.99,
+      "inset": [
+       0.21,
+       0.211,
+       0.211,
+       0.212
+      ],
+      "z": [
+       0.2,
+       45.56
+      ],
+      "dtop": -0.0397,
+      "htop": 0.24
+     },
+     "Engine_L_Out": {
+      "E": 1371.65,
+      "inset": [
+       0.21,
+       0.211,
+       0.211,
+       0.212
+      ],
+      "z": [
+       0.2,
+       46.28
+      ],
+      "dtop": -0.0418,
+      "htop": 0.24
+     },
+     "Engine_R_In": {
+      "E": 1341.9,
+      "inset": [
+       0.21,
+       0.211,
+       0.211,
+       0.212
+      ],
+      "z": [
+       0.2,
+       45.56
+      ],
+      "dtop": -0.0397,
+      "htop": 0.24
+     },
+     "Engine_R_Out": {
+      "E": 1371.66,
+      "inset": [
+       0.21,
+       0.211,
+       0.211,
+       0.212
+      ],
+      "z": [
+       0.2,
+       46.28
+      ],
+      "dtop": -0.0418,
+      "htop": 0.24
+     },
+     "Wing_L": {
+      "E": 7315.32,
+      "inset": [
+       0.486,
+       0.225,
+       0.603,
+       0.235
+      ],
+      "z": [
+       0.2,
+       10.04
+      ],
+      "dtop": -0.0421,
+      "htop": 0.24
+     },
+     "Wing_R": {
+      "E": 7317.18,
+      "inset": [
+       0.486,
+       0.213,
+       0.603,
+       0.225
+      ],
+      "z": [
+       0.2,
+       10.04
+      ],
+      "dtop": -0.0421,
+      "htop": 0.24
+     }
+    }
+   },
+   "g14": {
+    "ok": true,
+    "detail": "first bed 0.2; raft lift 0.0; first model course 0.2; courses [0.24] (n 193)"
+   },
+   "tower": [
+    197.3,
+    182.81,
+    234.22,
+    219.28
+   ]
+  },
+  "4": {
+   "edge_margin": 3.0037,
+   "zmax": 149.24,
+   "wrap_hits": 0,
+   "wrap_min_clearance": 27.67777,
+   "ok": true,
+   "objects": {
+    "ok": true,
+    "problems": [],
+    "objects": {
+     "Stand": {
+      "E": 23023.26,
+      "inset": [
+       0.21,
+       0.21,
+       0.21,
+       0.21
+      ],
+      "z": [
+       0.2,
+       149.24
+      ],
+      "dtop": -0.1107,
+      "htop": 0.24
+     }
+    }
+   },
+   "g14": {
+    "ok": true,
+    "detail": "first bed 0.2; raft lift 0.0; first model course 0.2; courses [0.24] (n 622)"
+   },
+   "tower": null
+  },
+  "5": {
+   "edge_margin": 15.2958,
+   "zmax": 27.56,
+   "wrap_hits": 0,
+   "wrap_min_clearance": 122.2201,
+   "ok": true,
+   "objects": {
+    "ok": true,
+    "problems": [],
+    "objects": {
+     "body_1": {
+      "E": 280.44,
+      "inset": [
+       0.231,
+       0.229,
+       0.23,
+       0.229
+      ],
+      "z": [
+       0.2,
+       20.36
+      ],
+      "dtop": 0.0001,
+      "htop": 0.16
+     },
+     "body_3": {
+      "E": 280.39,
+      "inset": [
+       0.231,
+       0.229,
+       0.23,
+       0.229
+      ],
+      "z": [
+       0.2,
+       20.36
+      ],
+      "dtop": 0.0001,
+      "htop": 0.16
+     },
+     "nose_Gear_Nose": {
+      "E": 184.95,
+      "inset": [
+       0.231,
+       0.189,
+       0.23,
+       0.189
+      ],
+      "z": [
+       0.2,
+       27.56
+      ],
+      "dtop": -0.0444,
+      "htop": 0.16
+     },
+     "wing_2": {
+      "E": 297.02,
+      "inset": [
+       0.231,
+       0.229,
+       0.23,
+       0.229
+      ],
+      "z": [
+       0.2,
+       27.4
+      ],
+      "dtop": -0.0268,
+      "htop": 0.16
+     },
+     "wing_4": {
+      "E": 297.05,
+      "inset": [
+       0.231,
+       0.229,
+       0.23,
+       0.229
+      ],
+      "z": [
+       0.2,
+       27.4
+      ],
+      "dtop": -0.0268,
+      "htop": 0.16
+     }
+    }
+   },
+   "g14": {
+    "ok": true,
+    "detail": "first bed 0.2; raft lift 0.0; first model course 0.2; courses [0.16] (n 172)"
+   },
+   "tower": [
+    204.56,
+    19.55,
+    232.01,
+    46.76
+   ]
+  },
+  "6": {
+   "edge_margin": 54.2942,
+   "zmax": 27.4,
+   "wrap_hits": 0,
+   "wrap_min_clearance": 122.2201,
+   "ok": true,
+   "objects": {
+    "ok": true,
+    "problems": [],
+    "objects": {
+     "body_1": {
+      "E": 286.06,
+      "inset": [
+       0.231,
+       0.229,
+       0.23,
+       0.229
+      ],
+      "z": [
+       0.2,
+       20.36
+      ],
+      "dtop": 0.0001,
+      "htop": 0.16
+     },
+     "body_3": {
+      "E": 286.02,
+      "inset": [
+       0.231,
+       0.229,
+       0.23,
+       0.229
+      ],
+      "z": [
+       0.2,
+       20.36
+      ],
+      "dtop": 0.0001,
+      "htop": 0.16
+     },
+     "wing_2": {
+      "E": 302.61,
+      "inset": [
+       0.231,
+       0.229,
+       0.23,
+       0.229
+      ],
+      "z": [
+       0.2,
+       27.4
+      ],
+      "dtop": -0.0268,
+      "htop": 0.16
+     },
+     "wing_4": {
+      "E": 302.65,
+      "inset": [
+       0.231,
+       0.229,
+       0.23,
+       0.229
+      ],
+      "z": [
+       0.2,
+       27.4
+      ],
+      "dtop": -0.0268,
+      "htop": 0.16
+     }
+    }
+   },
+   "g14": {
+    "ok": true,
+    "detail": "first bed 0.2; raft lift 0.0; first model course 0.2; courses [0.16] (n 171)"
+   },
+   "tower": null
+  },
+  "7": {
+   "edge_margin": 58.0427,
+   "zmax": 43.9,
+   "wrap_hits": 0,
+   "wrap_min_clearance": 86.69268,
+   "ok": true,
+   "objects": {
+    "ok": true,
+    "problems": [],
+    "objects": {
+     "PJS_aft": {
+      "E": 4683.51,
+      "inset": [
+       0.21,
+       0.211,
+       0.169,
+       0.211
+      ],
+      "z": [
+       0.94,
+       43.9
+      ],
+      "dtop": -0.0145,
+      "htop": 0.24
+     },
+     "PJS_fore": {
+      "E": 3445.56,
+      "inset": [
+       0.311,
+       0.21,
+       0.21,
+       0.311
+      ],
+      "z": [
+       0.94,
+       43.9
+      ],
+      "dtop": -0.0145,
+      "htop": 0.24
+     }
+    }
+   },
+   "g14": {
+    "ok": true,
+    "detail": "first bed 0.2; raft lift 0.7; first model course 0.24; courses [0.24] (n 180)"
+   },
+   "tower": null
+  }
+ },
+ "controls": {
+  "prior P3 slice bed-negative/unshifted.gcode.3mf (brim y 1.838)": {
+   "ok": false,
+   "detail": "edge margin -2.1625; objects OK"
+  },
+  "original F2 tower x 253.319 on P2": {
+   "ok": false,
+   "detail": "edge margin -17.569"
+  },
+  "P3 edge deposit moved 25 mm outward": {
+   "ok": false,
+   "detail": "edge margin -21.7203"
+  },
+  "P3 with Wing_R omitted from the names": {
+   "ok": false,
+   "detail": "['Wing_R: no G-code label']"
+  },
+  "grazing 0.42 capsule at the wrap vertex (intrudes 0.008)": {
+   "ok": false,
+   "detail": "wrap hits 1, clearance -0.008"
+  },
+  "P3 Wing_R deposits deleted, name retained": {
+   "ok": false,
+   "detail": "['Wing_R: no deposited mass (name only)']"
+  },
+  "P3 container CAD not moved with its slice (layout -2.50 y)": {
+   "ok": false,
+   "detail": "['Engine_L_In: moved (bbox inset [0.21, 2.711, 0.211, -2.288] outside (-0.05, 1.0))', 'Engine_L_Out: moved (bbox inset [0.21, 2.711, 0.211, -2.288] outside (-0.05, 1.0))']"
+  }
+ },
+ "g14_controls": {
+  "P2 switch claimed one course early": {
+   "ok": false,
+   "detail": "first bed 0.2; raft lift 0.74; first model course 0.24; switch 44.9 (object 44.4 + raft 0.74): course 44.9 h 0.24 -> 45.18 h 0.28; <= 44.9: [0.24] (n 183); > 44.9: [0.24, 0.28] (n 228); PROBLEMS ['last 0.24 course at 44.9: h 0.240 ;HEIGHT [0.24, 0.4]', 'first 0.28 course after 44.9: (45.14, 0.24, [0.24])', '> 44.9: [0.24, 0.28]']"
+  },
+  "P2 switch claimed one course late": {
+   "ok": false,
+   "detail": "first bed 0.2; raft lift 0.74; first model course 0.24; switch 45.42 (object 44.4 + raft 0.74): course 45.42 h 0.24 -> 45.70 h 0.28; <= 45.42: [0.24, 0.28] (n 185); > 45.42: [0.28] (n 226); PROBLEMS ['last 0.24 course at 45.42: h 0.280 ;HEIGHT [0.28]', '<= 45.42: [0.24, 0.28]']"
+  },
+  "P3 first course altered to 0.12": {
+   "ok": false,
+   "detail": "first bed 0.12; raft lift 0.0; first model course 0.12; courses [0.24, 0.32] (n 193); PROBLEMS ['first bed layer 0.12 (;HEIGHT [0.12]) != 0.2', 'first model course 0.12 (;HEIGHT [0.12]) != 0.2 (no raft)', 'courses [0.24, 0.32] != 0.24']"
+  },
+  "P1 one course removed (z 26.18)": {
+   "ok": false,
+   "detail": "first bed 0.2; raft lift 0.74; first model course 0.24; courses [0.24, 0.48] (n 210); PROBLEMS ['courses [0.24, 0.48] != 0.24']"
+  },
+  "P5 courses read as 0.12": {
+   "ok": false,
+   "detail": "first bed 0.2; raft lift 0.0; first model course 0.2; courses [0.12] (n 172); PROBLEMS ['courses [0.12] != 0.16']"
+  }
+ },
+ "controls_all_fail": true
+}

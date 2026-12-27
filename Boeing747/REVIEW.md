@@ -1,6 +1,124 @@
 # Boeing 747 — review decisions
 
-> **Folder layout.** `Boeing747/` holds the **Candidate 31** candidate (digitally gated, 1:160; C30 `1adec4f` is the named alternative); the current print, **Candidate 29**, is at commit [`5cfbe2a`](https://github.com/vasilyevstan/3d-design/tree/5cfbe2a/Boeing747). Candidate 28 (two-piece body, airborne gear proof) is at commit [`442151c`](https://github.com/vasilyevstan/3d-design/tree/442151c/Boeing747); the C28 entry below links to the files as they were there. Earlier candidates were published as subfolders (`C25-moving-gear/`, `C27/`, `C27-gear-proof/`, `C28/`) and the C21 kit at the top level; they are kept in git history. Their links point to commit [`31262d2`](https://github.com/vasilyevstan/3d-design/tree/31262d2/Boeing747), the last commit with those folders.
+## Candidate 32 — upright captive main gear on the C31c airframe
+
+**Correction from the first split pack.** Independent checks rejected `e30eed55`: the right body
+post contacted at +8.998° (C05) and the travel check trusted an unbound cache (C09). The replacement
+moves that post by +0.006 mm. Both jobs now reach at least +9.06543° in the hanging-pin model.
+
+**Scope: Part A only.** The owner found the four loose pivots difficult to thread. Each main unit now prints
+on its tyres with a captive printed pin. P5 includes the fixed nose; the white **PJ-T32** proof replaces
+PJ-T31 on plate 6. Print PJ-T32 first. **Physical status: NOT PASS.** Digital checks do not prove release,
+strength, retention, unassisted travel or return to level. See the [owner proof sheet](README.md#owner-proof-sheet)
+and [matched views](views/c32-gear-matched.jpg).
+
+**Ruling path.**
+
+- Amendments 1–3 separated per-side and combined ring sections, aligned the eye and seats to the layer grid,
+  specified the free-face sampling and gravity-ray check, and allowed one modelled, removable bed block per unit.
+  The attempted lower root also required a different wing-bed arrangement.
+- Amendments 4–6 addressed the experimental tongue, plate caps, seam-end support and CAD contact.
+  AM20 retained the eye and recorded the CAD-only mismatch. The combined pack was a dry run, not the release.
+- Amendments 7–8 corrected the leading-edge cliff, upper skin and socket rim, bounded the shoulder (S04),
+  and compared the root and fairing with the original shape. Amendment 9 addressed the remaining underside
+  trench. The first fade moved the outline by 0.094 mm and produced 1,212 crossings; its fallback still
+  dropped 1.593 mm in 0.50 mm at x 225. Neither wing was selected.
+- **Amendment 10 (AM34–38)** split the work. Keep A1–A6 and the a15 slim shoulder; restore the C31c
+  wing-leg length, sockets, plate limits and stand. Part B moves to C33, including the root and related
+  recipe trials. The exposed wing strut is still **16.62 vs 13.38 mm** (+3.24 mm; wing/body 2.65 vs 2.14).
+  This is not a proportion fix.
+- **Amendment 11 (AM39–43)** moved the right stop from 1.940 to 1.946 mm. CAD trials at
+  1.930 and 1.950 gave 8.80474° and 9.04375°, or +11.95006°/mm. The front projection is unchanged;
+  side displacement is at most 0.006012 mm. The other 86 installed STLs match the first split pack.
+- **Amendment 12 (AM44)** replaced literal road equality with a bounded comparison and a full
+  recheck of both slices. Studio changed 4 object/layer/tool groups on P5 and 13 on PJ-T32.
+  Largest deposited footprint Hausdorff distance 0.040221 mm (limit 0.050); largest extrusion
+  difference per continuous road 0.00116 mm (limit 0.002). A wing layer shifted 0.10 mm fails.
+  The same directed nose moves print in a different order in ten groups. No G-code was spliced.
+- **Amendment 13 (AM45)** clarified the bottom strap axes and required a full live replay for
+  C09b. Only the checks, evidence and documentation changed. The archive, all seven streams,
+  87 STLs and Stand/Table blend retained their hashes.
+
+**Digital evidence.** [Gate and control lines](data/c32-gates.json) · [source hashes](data/c32-sources.json)
+· [STL changes](data/sha256.json) · [plate manifest](data/pack_manifest.json)
+· [P5 travel and convergence](data/p5_travel.json) · [PJ-T32 travel and convergence](data/pjt_travel.json).
+
+- **A1 / S04:** no failing internal bead gaps. The old white trial fails at 0.1756 × 0.3296 mm.
+  The internal web retained the lower outline; peak increase 0.29903 mm per side against 0.30.
+  The backed shoulder failed at +2.064 mm. No shoulder waiver.
+- **A2:** Ø1.48 pin, Ø2.16 bore. Cheek faces in 0.03 mm; local 0.10 mm reinforcement. Bearing area
+  ≥ 1.665 mm², net section ≥ 1.108 mm² each side and ≥ 2.216 mm² combined.
+  Minimum ligament 0.456 mm through ±0.58 mm and 0.381 mm in the sampled outer band; minimum pin gap
+  0.202953 mm. Slit eye, cut/raised pin, three-course strap and open face rejected.
+  P5 drilled-eye wall: **N/A – printed pin, C32 A2**.
+- **AM45:** Four full 0.16 mm courses (height *h* = 0.64 mm) cover the central **1.30 mm in u**
+  along the 2.16 mm span. Required transverse breadth *b* **≥ 1.16 mm in v** (working band |v| ≤ 0.58 mm).
+  Seven transverse cuts per course gave 1.271–1.272 mm. At 1.08 N·mm, σ = 6M/(b·h²) is 12.4 MPa
+  as sliced and 13.6 MPa at the CAD breadth of 1.16 mm, both below the 15 MPa limit.
+  A 1.00 mm breadth gives 15.8 MPa and fails, as do three courses (0.48 mm).
+- **A3–A4:** +0.24 mm body pivot and 0.64 mm strap give 0.840 mm loaded clearance (prior 0.520,
+  first attempt 0.680); wings 0.765 mm. Body positioner 0.793 mm wide, minimum arm 4.8102 mm.
+  Nine play positions per hand per plate give body climb L 9.14603–10.80762°, R 9.06543–10.92154°,
+  down −11.90552 to −8.93436°. Wings climb 51.58395–54.22202°, down −13.90912 to −11.02344°.
+  The 15° reverse gravity ray reaches −14.18573° (report only, floor −14.25°).
+  Refining 56 to 64 cap segments per quadrant at 0.004 mm moved governing angles by at most
+  0.000245°. The 0.001 mm point sections at 9.05543° were clear on both right body units.
+  Fresh solves agree with the recorded samples. Stream, parser, parameter and stale result faults
+  fail. Removing 1.21609 mm³ of deposited blade and re-slicing gives 16.32333° / 16.30115°,
+  well above 10.95°. Local stop deletions clear an extra 0.50°.
+- **C09b full replay and stance:** `c32live.validate()` returns the live solve. The proof recomputes
+  loaded eye height, level seats, the 32 stance rows and deletion witnesses. Each job compares all
+  36 body and 36 wing climb/down samples plus 24 gravity rays within 0.002°. Unchanged hashes do
+  not excuse a changed result: eye −0.10 mm or 0.84→1.04 mm, a flipped stance row, non-governing
+  angle +0.50° or +0.10°, and deletion 10.52139→11.02139° all fail independently.
+- **A5–A6:** Each main has two connected model deposits,
+  four tyre flats and one removable stock block with 100% coverage and a 0.16 mm gap.
+  The 64-cap withdrawal check including slab boundaries gave 0.198571 mm against 0.17 mm.
+  The 0.002953 mm pin-gap margin above 0.20 mm and 0.02857 mm stock withdrawal margin are
+  digital clearances, not printed running play or release force.
+  No floating, long or tip failures. Colour/mono symmetric differences below 0.000036 mm³.
+  P5 2:05:18 / 28.80 g / 45 seeded changes, PJ-T32 0:41:11 / 3.57 g / 0.
+- **AM34–35:** P1–P4 and PJ-S31 retain the G-code hashes of
+  [6118e3d](https://github.com/vasilyevstan/3d-design/tree/6118e3d/Boeing747). The seam suite carries
+  by identity, not a new run. 12 main-gear STLs changed; 75 files including nose, stand and modifiers
+  match. Both b28 Fore_5 and seam9 P1 fail identity. Both scenes retain the fixed airframe poses.
+  Static and insertion overlap 0.000000 mm³; seat contact 8.3983 mm². Body seat 14.120 mm;
+  wing 24.20 in 24.12533 mm, float 0.24533 mm. All 18 nominal contacts, 0/32 stance failures,
+  pitch +0.000784°, nose gap ≤ 0.0238 mm. Both inverted host/leg combinations fail 32/32.
+  Posed stand-to-gear minimum 3.841668606 mm in both versions; swept after play 3.23140 mm;
+  extraction bound 1.11477 mm. Aircraft 293.45 g; nose share 4.29%; rigid tip 36.640°.
+- **AM36:** all seven source/packed G-code and CAD comparisons, settings, 163 windows, stand,
+  G1 and G14 passed. Kit 38:42:31 / 832.85 g / 943 seeded changes (cap 43:30 / 930 / 1050).
+  All seven including proofs: 40:14:47 / 862.04 g / 943 seeded changes.
+
+**AM37 residuals.** R-C32-CAD: exact level CAD overlap 0.001861720 mm³ per body truck (+0.05 mm
+control 0.046029 mm³). Table uses deposited first contact instead, with zero overlap and the displayed
+body trucks 0.02625 mm below the nominal tyre plane. Stand uses the sliced gravity-ray stops;
+continuous CAD overlap left/right body 0.000217855 / 0.000010412 mm³. The binding deposited checks
+remain insertion 0 and stance 0/32. The prior airframe residuals, including R-P3-ZD and FG1 0.60 mm,
+remain as [documented](README.md#known-deviations-and-likeness-residuals). No experimental wing,
+seam or support exemption carries into this archive.
+
+**Review verdicts**
+
+- Challenger — **ACCEPT** (`c32-check2`, C01–C09a PASS; C09b confirmed). All live travel samples
+  matched within 0.002° on both jobs and all six same-hash mutations failed. Strap 12.44 MPa;
+  the 1.00 mm control fails at 15.82 MPa.
+- Shape critic — **ACCEPT** (`c32-shape3`): identical airframe, shoulder +0.298 mm per side
+  at the sampled heights.
+- Defender — not convened for this gear-only correction.
+- Lead — **ACCEPT** (AM45; its C09b and strap-wording condition is met). Physical status remains
+  **NOT PASS**. Print PJ-T32 first.
+
+**SHA-256**
+
+- `Boeing747.gcode.3mf` `07f882716c11685dfe9b3a89ee32c2b3aeea184e7fae4fe01469a5258beaa9bf`
+- `Boeing747.blend` `29b73c82c549d531065f871c26192093f6f27e688f4d05945da28e91c1b88869`
+
+> **History.** Candidate 31 is archived at [6118e3d](https://github.com/vasilyevstan/3d-design/tree/6118e3d/Boeing747).
+> C30 is at `1adec4f`, C29 at [5cfbe2a](https://github.com/vasilyevstan/3d-design/tree/5cfbe2a/Boeing747)
+> and C28 at [442151c](https://github.com/vasilyevstan/3d-design/tree/442151c/Boeing747).
+> Earlier candidate folders remain in git history at [31262d2](https://github.com/vasilyevstan/3d-design/tree/31262d2/Boeing747).
 
 ## Candidate 31 — 1:160, Ø1.0 wire pins, gravity-set main trucks
 

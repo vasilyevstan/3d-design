@@ -350,7 +350,7 @@ def main():
     line("GATE", "PACK-IDS (C30) every plate: gcode_file -> its own Metadata/plate_N.gcode; per-name identify_id model_settings == "
                  "slice_info == G-code object labels; ids unique", o, t); ok &= o
     pt = sum(man[k]["seconds"] for k in man); pg = round(sum(man[k]["grams"] for k in man), 2); pc = sum(man[k]["seeded"] for k in man)
-    line("INFO", "PACK all 7 plates incl. PJ-T31 + PJ-S31", None, f"{L.hms(pt)} / {pg} g / {pc} seeded")
+    line("INFO", f"PACK all 7 plates incl. {NAMES[6].split()[0]} + PJ-S31", None, f"{L.hms(pt)} / {pg} g / {pc} seeded")
     # ------------------------------------------------------------------ controls
     c1 = copy.deepcopy(pl)
     b = bytearray(c1[1]["bytes"]); i = len(b) // 2; b[i] = (b[i] + 1) % 256

@@ -688,3 +688,25 @@ model, the candidate and the evidence.
 - **A new reader applies to the changed object; unchanged parts are held to no-regression.** In N14 amend5, the solid-run check
   (G-WALL-SOLID) added for the BL try also flagged the untouched BR and W tubes (0.417 / 0.42, backed gaps). The lead classed those as
   disclosed edges and bound the check to the changed object only. Decide that scope when the reader is introduced, not after it fires.
+
+### 747 C32 — captive main gear and wing root
+
+- **Measure the baseline first.** A slope limit inside a fillet rejected the original wing. Gate the change at the same
+  stations against the accepted mesh, and keep absolute limits on new surfaces.
+- **Build root transitions in the generator.** Warping the cut mesh left cliffs at the leading edge and belly junctions.
+  Form the common skin before cutting sockets, lights and seams; check underside sections as well as the front silhouette.
+- **Verify slicer settings on the paths.** The Bambu Studio CLI ignored `filter_out_gap_fill` in the wing job.
+  Compare deposits with the setting off and exaggerated before relying on it.
+- **Match raft counts on a prime-tower plate.** Two raft layers under the wings and none under the engines stopped
+  the CLI with exit 205. Check the whole plate before designing around a per-object raft.
+- **Split independent changes when one stalls.** The captive trucks worked on the old sockets. Restoring the matching
+  leg length and checking the five unchanged plate hashes isolated the gear fix from the unresolved wing root.
+- **Prove contact angles converge before calling a margin.** Six cap segments per quadrant and 0.04 mm strips gave the right
+  body stop +9.004°; 64 segments and 0.004 mm strips found first contact at +8.998°. Record a refinement step that moves the
+  governing angle by less than the needed margin, and a point-section witness just before contact.
+- **Hash identity proves inputs, not cached outputs.** A travel cache with the right stream, parser and parameter hashes still
+  passed with edited non-governing angles and loaded-eye heights. Recompute the deciding values live from the bound stream and
+  compare every cached sample; test same-hash payload edits as negative controls.
+- **Re-slicing one object moves the others.** Changing one truck STL made Bambu Studio reorder and nudge roads in untouched
+  objects (Hausdorff 0.040 mm, |ΔE| 0.00116 mm). Gate STL identity plus a bounded road drift, and re-run every per-unit
+  deposit gate on the new stream instead of inheriting it.

@@ -119,6 +119,8 @@ def main():
     pack, sj, oj = Path(args[0]), Path(args[1]), Path(args[2])
     dy = float(opt.get("dy", "2.50"))
     log = json.loads(sj.read_text())
+    if "body_1" in log["layout"]:
+        NAMES[6]="PJ-T32"
     sw_obj = float(log["p2_profile"]["switch_object_z"])
     ilh = float(log["process"]["initial_layer_print_height"])
     si = G.slice_info(pack)
@@ -140,7 +142,7 @@ def main():
     print(f"GATE G1 bed/process on all 7 packed plates (4 mm rim incl. tower/support/brim, z <= 252, exact wrap-zone distance, slice_info "
           f"not outside / not skipped, every object deposited / on its first course / at its CAD top / inside its container-CAD bbox): "
           f"{'PASS' if ok1 else 'FAIL'} (edge margins {[res[k]['edge_margin'] for k in PLATES]})")
-    print(f"GATE G14 one layer profile per plate (first bed layer {ilh}; P1/P3/P4/PJ-S31 0.24; P5/PJ-T31 0.16 after 0.20; P2 R14 0.24 -> "
+    print(f"GATE G14 one layer profile per plate (first bed layer {ilh}; P1/P3/P4/PJ-S31 0.24; P5/{NAMES[6]} 0.16 after 0.20; P2 R14 0.24 -> "
           f"0.28 at switch_object_z {sw_obj} + raft): {'PASS' if ok14 else 'FAIL'}")
     ctl = {}
     # (0) the prior P3 slice: brim y 1.838 (the C29 finding) - its own CAD as layout
