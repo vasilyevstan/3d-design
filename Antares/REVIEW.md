@@ -7323,3 +7323,137 @@ The owner's R55 remark is in progress: the windscreen seal flank
 steps at the pillar top.
 
 **NOT JUDGED:** Printing; owner acceptance.
+
+## Step 147: windscreen glass corner without jagged fragments, R55 study
+
+[Before and after: the windscreen's top corner at 1:1 in two close cameras (plain studio look) and in view 11 at 4x](views/r20/windscreen-corner-glass-r55.jpg)
+
+Smoothness audit R55, item C06, and the STILL-WRONG item "the top
+corner of each windscreen pillar is untidy". Smoothing the seal flank
+alone was invisible. The cause was the windscreen glass's own rim in
+the corner: a jump from coarse to fine triangles, plus stray raised
+vertices left by Step 142's snap. In the owner's viewport look they
+showed as jagged glass fragments and bright slivers inside the seal.
+
+**Glass:** On the windscreen glass only, in the corner zone on both
+sides (mirror-exact), the rim patch is re-meshed with even spacing and
+every rim vertex is put on the glass's own sheet, fitted from the
+interior glass (939 faces removed, 1348 new, 90 vertices moved). The
+glass outline stays inside the seal channel, at least 0.11 mm (median
+0.19 mm) in front of the seal. Nothing else moves.
+
+Gates (`rim` writes them): rim trace 68/68 rows both sides; glass in
+front of the seal (min 0.114 mm); rim triangles within 0.45° of the
+fitted sheet (limit 2°); owner-look shading in the corner within 2.3
+luma of the local median (limit 6); 0 misses in 28,220 see-through
+rays; 0 crossings; no change outside the zone; topology, overlaps,
+silhouette, radius, background and slit as before.
+
+Two gates fail and are listed in `known_fail`; the run stops if either
+gets worse:
+- `seal_facet` 4.26° (base 8.98°, target under 3°): seen edge-on in
+  view 7 the seal flank still steps; getting below 3° needs a change to
+  the seal itself;
+- `rim_step` 8.5 luma (base 18.7, target 4): a faint line on the glass
+  parallel to the seal near the roof end, where the seal-side boundary
+  vertices stay 0.09–0.19 mm above the sheet. Snapping them as well
+  (opt-in `bsnap`, not shipped) hides part of the glass in view 7 and
+  darkens the seal edge by 48–63 luma.
+
+Script: `scripts/apillar.py -- build OUT.blend rim`, after `cand`. Data
+and limits are in `agents/ref/apillar.json`. Controls, each failing
+its gate: `ctl_rimbase` (the old rim: facet and normal), `ctl_rimvert`
+(one rim vertex raised 0.1 mm), `ctl_rimface` (one glass face deleted:
+holes and topology), `ctl_rimcov` (trace rows 43–65 dropped) and
+`ctl_rimstep` (the snap without its ramp).
+
+**Blind review:** One photograph triplet (the front photograph's
+windscreen corners), two whole-car pairs, three 1:1 owner-look
+close-ups, a null and a must-lose control (the raised vertex). One
+reviewer tied the control and was replaced. The two valid reviewers
+called the null identical and rejected the control. Both preferred the
+new corner in the photograph triplet and in all three close-ups; one
+preferred the old one in view 7, and both tied view 6, where the
+change is at most 6 luma.
+
+**Source:** `Exterior-study.blend`, with Step 147, 76 meshes and 11
+cameras. It was repacked losslessly to 80.1 MB. SHA-256: `af8173be06bcdf9540e3d5c24a25fd3497f5a1db1ab3e266a277ecd4c067f4fd`.
+
+**STILL-WRONG:**
+- At each front bumper end the top of the new edge comes to a small
+  pointed kink where it meets the arch lip (a smoother join was
+  tried: its top was clean, but a hook stayed in the front close-up), and lower down the dark
+  arch paint shows a step and a conspicuous dark wedge in close-ups.
+- In 1:1 close-ups the fog-lens flutes are broader and more regular
+  than the photograph's, the bright end clips look oversized, and the
+  lens has no sharp glint like the photograph's.
+- Each rear-window deck corner still looks thickened: a 0.20 mm lip,
+  a small shading dent and a short slit beside it. Reviewers also saw
+  a small kink in the lower seam near one corner. The builder's own
+  reading of the photograph puts the seam at 0.20–0.25 mm, a little
+  thinner than the new 0.27–0.30 mm.
+- The top edge of the rear glass is slightly wavy.
+- Seen alone under studio light the new green reads slightly cyan;
+  under daylight the owner's photographs measure cooler still.
+- The door-handle lever's top highlight is dimmer than the
+  photograph's, and at whole-car size one reviewer saw squarish
+  corners on the plate below the lever.
+- At 1:1 the top corner of each windscreen pillar still shows a bright
+  sliver inside the seal tube and a faint line on the glass parallel to
+  the seal near the roof (8.5 luma, base 18.7). Small glass slits remain
+  at the rear pillar tops: 1 px in view 11 and 4 px in a front
+  three-quarter camera.
+- A kink in the lower seal boundary at the roof edge seen from the
+  near side, and a faint ripple along the roof rail.
+- Where each windscreen pillar turns into the roof, the boundary
+  between glass and seal still steps by 4.3° in view 7 (target under
+  3°; 9.0° before Step 147); the outline above it is a smooth arc.
+- In 1:1 three-quarter close-ups, the grille's cavity walls beside each
+  upright show as black bands, and straight ahead the opening's outer
+  walls show as a doubled dark line at each end.
+- In close-ups, a small notch beside the pointed body corner behind
+  the rear wheel opening.
+- A faint shading change on the wing behind each indicator.
+- At 1:1 a faint short stripe is left where the faired band ends on
+  the wing above each indicator. The inner bonnet swage still ends in
+  a slight pinch above the inner headlamp; a tapered end was tried and
+  lost the blind review.
+- The lighter block in each outer tail lamp's middle tier has sharp
+  rectangular edges: all three reviewers saw it as flat or painted
+  rather than a lens chamber, and the smoked tiers still look flat and
+  opaque. One reviewer preferred the old, thinner pale strip in the
+  photograph comparisons. The block matches the rear right
+  photograph's contrast but not the sky-lit rear left one (see Step
+  145).
+- The rear quarter's shoulder beside each boot-lid corner is slightly
+  lumpy in close-ups. A smoothing was tried: at the owner's view it
+  changed nothing visible, and it pinched the corner outline and
+  widened its highlight, so it was not shipped.
+- The rear pillar panel is smoother but not yet one even roll: in the
+  owner's R55 view a fainter diagonal band remains, a soft glow sits
+  low by the rear window's lower corner, and both lower corners show a
+  small pinched highlight in 1:1 close-ups. One of two reviewers
+  preferred the old pillar in both close-ups. In the rear right
+  photograph's camera the new seal position draws a thin bright line
+  near the rear-window seal.
+- The tyres have no shoulder tread blocks. A moulded sidewall ridge
+  and darker wheel windows were tried and lost the blind review: the
+  ridge read as glossy plastic rings.
+- The boot spoiler's tip is still a sharp turn. A rolled lip was tried
+  in four builds and withdrawn: it either bent the lip edge into an S
+  near the corners or raised the lid ahead of the lip, and at
+  whole-car size it was not visible.
+- The far seal beside the mirror is 1.2 mm.
+- A shallow groove at the outer bonnet shut. A cleaner single shut
+  line was tried three times; its tapered ends kept showing a double
+  line at 1:1, so it was not shipped.
+- The boot lid's side shut line is faint at whole-car size; in 1:1
+  close-ups a faint second highlight edge shows at the bend; and in
+  the right rear photograph its middle run sits slightly off the
+  photograph's line.
+
+The owner's R55 remark is in progress: every painted surface and the
+boot spoiler are being compared again with the photographs at
+whole-car size and in the owner's viewport look.
+
+**NOT JUDGED:** Printing; owner acceptance.

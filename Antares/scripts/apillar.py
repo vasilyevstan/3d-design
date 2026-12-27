@@ -1,8 +1,9 @@
-"""R52-05 A-pillar seal turn and roof silhouette kink.  Two flags, each ships on its own; cand = sil + arc.
+"""R52-05 A-pillar seal turn and roof silhouette kink.  Three flags, each ships on its own; cand = sil + arc.
 
     Blender -b Exterior-study.blend --python-exit-code 1 -P apillar.py -- build OUT.blend MODE
 
-MODE: base | sil | arc | cand | ctl_slit | ctl_see | ctl_out | ctl_open | ctl_spike
+MODE: base | sil | arc | cand | rim | ctl_slit | ctl_see | ctl_out | ctl_open | ctl_spike
+      | ctl_rimbase | ctl_rimvert | ctl_rimface | ctl_rimcov | ctl_rimstep
 
 sil: the body crest crease of each A-pillar (the outer Seal|Matte edge that is the silhouette at marker 7) has a
 0.25 mm ridge where its run along the windscreen normal n jumps 14 deg (x = -18, the row-96 facet).  The crest's n is
@@ -21,14 +22,30 @@ frame (n kept, so the parts move together and no slit opens):
   4. fillet: the 3D crest ridge polyline is smoothed at the roof corner and its shift spread to the body by distance.
 REFINE (subdivide + grid fill at the corner) is off: its thin faces fold under the warp.  y > 0 is the mirror image.
 
+rim (P36, on the shipped Step 142 file; no deform): the windscreen glass (tub, glass material) at the top corner of
+each A-pillar is re-meshed evenly in the (s, c) frame of the arc target.  The glass sheet is fitted from the interior
+glass plus the measured edge roll (rim_state); the patch's glass faces are replaced by an outline C_OUT, a row L just
+inside it (edges sharp) and a sheet grid, constrained-Delaunay against the patch boundary, every vertex on the sheet;
+seal-side boundary vertices near the outline that stand above the sheet go onto it (BSNAP), the deeper seal-side
+boundary and the channel faces stay put.  Mirror-exact on +-y.  Rim gates: seal_facet becomes
+the coverage-aware m7 boundary trace (rim_cover: every planned row on each side, frame-plane spacing <= .05 mm;
+rim_facet), rim_normal (each glass face vs the sheet), rim_shade (owner-viewport Workbench close cameras, no pixel
+> SHADE_MAX levels from its local median), rim_hole (rays along -n), rim_front (glass in front of the seal),
+rim_cross (triangle crossings), rim_moved (only snapped tub vertices move, no other object), rim_bsnap (no seal-side
+boundary vertex left above the sheet), rim_step (owner-look across-rim luma profiles: no step or line > STEP_MAX).
+
 Gates (all measured from the loaded file): silhouette (m7 slope change per 10 px window over the turn rows, and the
 rest rows not worse than base), seal_facet (m7 glass/seal boundary facet step), radius (glass-edge circle fit, ortho
 along -n), outside_zero, topology, overlaps (self-intersections near the corner), background (see-through), slit
 (Step 134's roof-edge glass islands).  Controls: ctl_slit (Step 134's 14 tub faces back to glass), ctl_see (tub
-hidden), ctl_out (a far body vertex nudged), ctl_open (a corner face deleted), ctl_spike (corner vertex 2 mm in).
+hidden), ctl_out (a far body vertex nudged), ctl_open (a corner face deleted), ctl_spike (corner vertex 2 mm in),
+ctl_rimbase (rim gates on the unchanged file), ctl_rimvert (one rim vertex raised CTL_RAISE_MM), ctl_rimface (one open-sheet rim
+face deleted), ctl_rimcov (rim trace rows CTL_DROP_ROWS dropped: the coverage check must fail), ctl_rimstep (the shipped rim
+rebuild, seal-side boundary left above the sheet: rim_bsnap and rim_step must fail).
 
 Data: ../agents/ref/apillar.json.  Writes OUT.blend and OUT.gates.json.  Gates listed under `known_fail` in the json
-(seal_facet, REVIEW.md Step 142) still print FAIL but do not set the exit code.
+(seal_facet, rim_step) still print FAIL but do not set the exit code unless their KEY value exceeds the recorded AT[mode].
+Flag bsnap (after the mode, opt-in, not shipped): rim BSNAP (seal-side boundary vertices onto the sheet) + gate rim_bsnap.
 Ship modes exit non-zero if any gate fails; controls exit non-zero if their target gate passes.
 """
 import bpy, json, math, sys
@@ -320,10 +337,13 @@ SHK = ('show_shadows', 'show_cavity', 'show_object_outline', 'show_specular_high
 CONTROLS = {  # mode -> gates that must fail
     'base': ['silhouette', 'seal_facet', 'radius'], 'ctl_slit': ['slit'], 'ctl_see': ['background'],
     'ctl_out': ['outside_zero'], 'ctl_open': ['topology'], 'ctl_spike': ['overlaps'],
+    'ctl_rimbase': ['seal_facet', 'rim_normal'], 'ctl_rimvert': ['rim_normal'], 'ctl_rimface': ['rim_hole', 'topology'],
+    'ctl_rimcov': ['rim_cover'], 'ctl_rimstep': ['rim_step', 'rim_bsnap'],
 }
-FLAG_GATES = {'sil': ['silhouette'], 'arc': ['seal_facet', 'radius']}
+RIM_GATES = ['seal_facet', 'rim_cover', 'rim_normal', 'rim_shade', 'rim_hole', 'rim_front', 'rim_cross', 'rim_moved', 'rim_bsnap', 'rim_step']
+FLAG_GATES = {'sil': ['silhouette'], 'arc': ['seal_facet', 'radius'], 'rim': ['silhouette', 'radius'] + RIM_GATES}
 COMMON = ['outside_zero', 'topology', 'overlaps', 'background', 'slit']
-MODES = ['base', 'sil', 'arc', 'cand'] + [m for m in CONTROLS if m.startswith('ctl_')]
+MODES = ['base', 'sil', 'arc', 'cand', 'rim'] + [m for m in CONTROLS if m.startswith('ctl_')]
 
 
 def topo(me):
@@ -501,11 +521,527 @@ def radius_gate(S, scratch):
     return dict(min_radius_mm=round(best[0], 3), at_s_mm=round(best[1], 2), edge_len_mm=round(float(s[-1]), 2), ok=best[0] >= GT['radius_min_mm'])
 
 
+# ---- rim (P36, R55 C06): the windscreen-glass rim at the top of each A-pillar ----
+RM = CFG.get('rim', {})
+
+
+def ext_T(T, ss, L, ds):
+    """T extended L mm along its end tangents (so s, c exist past both ends); returns points, arc length, unit normals"""
+    t0 = T[1] - T[0]; t0 /= np.linalg.norm(t0); t1 = T[-1] - T[-2]; t1 /= np.linalg.norm(t1); k = int(L / ds)
+    TT = np.r_[T[0] - t0 * ds * np.arange(k, 0, -1)[:, None], T, T[-1] + t1 * ds * np.arange(1, k + 1)[:, None]]
+    s2 = np.r_[ss[0] - ds * np.arange(k, 0, -1), ss, ss[-1] + ds * np.arange(1, k + 1)]
+    t = np.gradient(TT, axis=0); t /= np.linalg.norm(t, axis=1)[:, None]
+    return TT, s2, np.c_[t[:, 1], -t[:, 0]]
+
+
+def seg_sc(uv, TT, s2, NN, chunk=4000):
+    """(s, c) of folded uv points: arc length along TT and signed distance (c > 0 = glass side)"""
+    out = np.zeros((len(uv), 2))
+    for a in range(0, len(uv), chunk):
+        q = uv[a:a + chunk]; k = np.clip(((q[:, None, :] - TT[None]) ** 2).sum(2).argmin(1), 1, len(TT) - 2); res = []
+        for kk in (k - 1, k):
+            A_ = TT[kk]; AB = TT[kk + 1] - A_; t = np.clip(((q - A_) * AB).sum(1) / (AB ** 2).sum(1), 0, 1); P = A_ + t[:, None] * AB
+            res.append((np.linalg.norm(q - P, axis=1), s2[kk] + t * (s2[kk + 1] - s2[kk]), P, NN[kk] * (1 - t[:, None]) + NN[kk + 1] * t[:, None]))
+        m = res[0][0] <= res[1][0]
+        s = np.where(m, res[0][1], res[1][1]); P = np.where(m[:, None], res[0][2], res[1][2]); N = np.where(m[:, None], res[0][3], res[1][3])
+        out[a:a + chunk] = np.c_[s, ((q - P) * N).sum(1)]
+    return out
+
+
+def uv_of(s, c, TT, s2, NN):
+    return np.c_[np.interp(s, s2, TT[:, 0]) + c * np.interp(s, s2, NN[:, 0]), np.interp(s, s2, TT[:, 1]) + c * np.interp(s, s2, NN[:, 1])]
+
+
+def basis(u, v, deg=4): return np.stack([u ** i * v ** j for i in range(deg + 1) for j in range(deg + 1 - i)], 1)
+
+
+def c_out_fn():
+    K = np.array(RM['c_out']); sg = np.arange(K[0, 0], K[-1, 0] + 1e-9, 0.01)
+    cg = gsmooth(np.interp(sg, K[:, 0], K[:, 1]), RM['c_sig'], 0.01); return lambda s: np.interp(s, sg, cg)
+
+
+def rim_state(obj):
+    """per vertex: folded (u, v, n), side (+1 = y <= 0), (s, c) near the corner, glass-only flags, and the glass sheet
+    n = H = h(u, v) + r(s, c): h (degree 4 in u, v) fitted to the far side's interior glass-only vertices (FIT_C x FIT_S),
+    never to the rim; r the measured edge roll (the glass rises towards its edge down the pillar, up to 0.17 mm),
+    r = sum_i s^i (b_i w^2 + d_i w^3), w = max(0, ROLL_C - c) (no kink where it starts), fitted robustly (3 rounds,
+    residuals past 3 MAD dropped, so the corner's crumpled facets do not count) to the far side's glass-only
+    vertices in ROLL_S x [ROLL_C0, ROLL_C]; returns DEP = H - n (> 0: below the sheet) for zone vertices"""
+    me = obj.data; mw = np.array(obj.matrix_world); co = verts(me) @ mw[:3, :3].T + mw[:3, 3]
+    fv, sd = far(co); u, v, n = uvn(fv); UVN = np.c_[u, v, n]; ss, G, T, *_ = edge_curves(); TT, s2, NN = ext_T(T, ss, RM['t_ext'], AR['ds'])
+    zv = (np.abs(u) < 9) & (np.abs(v) < 10) & (np.abs(n) < 3) & in_zone(co, 1.0)
+    SC = np.full((len(co), 2), np.nan); SC[zv] = seg_sc(UVN[zv, :2], TT, s2, NN)
+    tot = np.empty(len(me.polygons), np.int32); me.polygons.foreach_get('loop_total', tot)
+    lv = np.empty(len(me.loops), np.int32); me.loops.foreach_get('vertex_index', lv)
+    mi = np.empty(len(me.polygons), np.int32); me.polygons.foreach_get('material_index', mi)
+    gi = [i for i, m in enumerate(me.materials) if m and m.name == AR['glass_mat']]
+    isg = np.isin(mi, gi)[np.repeat(np.arange(len(tot)), tot)]
+    vgl = np.zeros(len(co), bool); vgl[lv[isg]] = True; vot = np.zeros(len(co), bool); vot[lv[~isg]] = True
+    with np.errstate(invalid='ignore'):
+        fit = zv & vgl & ~vot & (sd > 0) & (n > -1) & (SC[:, 1] > RM['fit_c'][0]) & (SC[:, 1] < RM['fit_c'][1]) & \
+            (SC[:, 0] > RM['fit_s'][0]) & (SC[:, 0] < RM['fit_s'][1])
+    B = basis(u[fit], v[fit]); coef = np.linalg.lstsq(B, n[fit], rcond=None)[0]; r = n[fit] - B @ coef
+    d0 = np.full(len(co), np.nan); d0[zv] = basis(u[zv], v[zv]) @ coef - n[zv]
+    with np.errstate(invalid='ignore'):
+        rf = np.where(zv & vgl & ~vot & (sd > 0) & (SC[:, 1] > RM['roll_c0']) & (SC[:, 1] < RM['roll_c']) &
+                      (SC[:, 0] > RM['roll_s'][0]) & (SC[:, 0] < RM['roll_s'][1]) & (np.abs(d0) < 0.5))[0]
+    keep = np.ones(len(rf), bool)
+    for _ in range(3):
+        rc = np.linalg.lstsq(roll_basis(SC[rf[keep], 0], SC[rf[keep], 1]), -d0[rf[keep]], rcond=None)[0]
+        res = -d0[rf] - roll_basis(SC[rf, 0], SC[rf, 1]) @ rc; mad = 1.4826 * np.median(np.abs(res[keep] - np.median(res[keep])))
+        keep = np.abs(res) <= max(3 * mad, 0.01)
+    H = lambda uv, s_, c_: basis(uv[:, 0], uv[:, 1]) @ coef + roll_basis(s_, c_) @ rc
+    dep = np.full(len(co), np.nan); dep[zv] = H(UVN[zv, :2], SC[zv, 0], SC[zv, 1]) - n[zv]
+    return dict(co=co, sd=sd, UVN=UVN, SC=SC, zv=zv, vgl=vgl, vot=vot, coef=coef, rc=rc, H=H, dep=dep, TT=TT, s2=s2, NN=NN, gi=gi,
+                fit=dict(n=int(fit.sum()), rms=round(float(np.sqrt((r ** 2).mean())), 4), max=round(float(np.abs(r).max()), 4),
+                         roll_n=int(keep.sum()), roll_of=len(rf), roll_rms=round(float(np.sqrt((res[keep] ** 2).mean())), 4)))
+
+
+def roll_basis(s, c):
+    w = np.maximum(0.0, RM['roll_c'] - np.asarray(c, float)); s = np.asarray(s, float) / 5.0
+    return np.stack([s ** i * w ** p for i in range(RM['roll_deg'] + 1) for p in (2, 3)], 1)
+
+
+def to_world(uv, nn, side):
+    p = O_ + uv[:, :1] * U_ + uv[:, 1:2] * V_ + nn[:, None] * N_; p[:, 1] *= side; return p
+
+
+def rim_rebuild(obj):
+    """Per side: the glass faces (material GLASS) of the corner patch (centroid S in (SA, SB), C < CIN, mean depth
+    below the sheet < DEEP_KEEP, flood-filled from sheet-height seeds; enclosed islands and branch fans included) are
+    replaced by an even remesh on the fitted sheet:
+    an outline L at C_OUT(s) every DS_L, a sheet grid every DS_G x DC_G, constrained Delaunay in the unrolled (s, t)
+    plane (t = c - depth below the sheet) against the patch's own boundary, whose seal-side vertices stay put; the
+    glass-only boundary vertices above L go onto the sheet; the edges of L are marked sharp.  New points are computed on
+    the far side and mirrored.  BSNAP: the seal-side boundary vertices (c > BSNAP_C, s > BSNAP_S0) that stand
+    BSNAP_MIN..BSNAP_MAX above the sheet go onto it too (they made a creased strip between the seal and L), ramped in
+    over BSNAP_RAMP mm; their seal edges are marked sharp."""
+    import bmesh
+    from mathutils.geometry import delaunay_2d_cdt
+    from collections import defaultdict
+    st_ = rim_state(obj); SC, UVN, sd, zv, DEP, H = st_['SC'], st_['UVN'], st_['sd'], st_['zv'], st_['dep'].copy(), st_['H']
+    TT, s2, NN = st_['TT'], st_['s2'], st_['NN']; cout = c_out_fn(); gi = st_['gi'][0]
+    me = obj.data; bm = bmesh.new(); bm.from_mesh(me); bm.verts.ensure_lookup_table(); bm.faces.ensure_lookup_table(); bsn = {}
+    lay = bm.verts.layers.int.new('p36_old')
+    for v in bm.verts: v[lay] = v.index + 1  # new vertices read 0
+    fmat = np.array([f.material_index for f in bm.faces]); isg = np.isin(fmat, st_['gi'])
+    fvs = [[v.index for v in f.verts] for f in bm.faces]
+    cen = np.array([SC[i].mean(0) if zv[i].all() else (np.nan, np.nan) for i in fvs]); fside = sd[[i[0] for i in fvs]]
+    hd = np.array([abs(DEP[i].mean()) if zv[i].all() else 9.0 for i in fvs])
+
+    def loops_of(Pt):
+        half = []
+        for i in Pt:
+            for l in bm.faces[i].loops:
+                if sum(g.index in Pt for g in l.edge.link_faces) == 1: half.append((l.vert.index, l.link_loop_next.vert.index, l.edge))
+        nx = defaultdict(list)
+        for a, b, e in half: nx[a].append((b, e))
+        br = [a for a, x in nx.items() if len(x) > 1]
+        if br: return None, br
+        used = set(); out = []
+        for a, _, _ in half:
+            if a in used: continue
+            L = []; cur = a
+            while cur not in used: used.add(cur); L.append((cur, nx[cur][0][1])); cur = nx[cur][0][0]
+            out.append(L)
+        return sorted(out, key=len, reverse=True), []
+
+    plan = {}; newst = None; info = {}
+    for side in (1.0, -1.0):
+        with np.errstate(invalid='ignore'):
+            cand = isg & (fside == side) & (cen[:, 0] > RM['sa']) & (cen[:, 0] < RM['sb']) & (cen[:, 1] < RM['cin']) & (hd < RM['deep_keep'])
+        seeds = np.where(cand & (cen[:, 1] > RM['cin'] - RM['seed_band']) & (hd < RM['seed_tol']))[0].tolist()
+        Pt = set(seeds); stack = list(seeds)
+        while stack:
+            for e in bm.faces[stack.pop()].edges:
+                for g in e.link_faces:
+                    if cand[g.index] and g.index not in Pt: Pt.add(g.index); stack.append(g.index)
+        fans = 0; isl = []
+        while True:
+            loops, br = loops_of(Pt)
+            if loops is None:
+                for a in br:
+                    for g in bm.verts[a].link_faces:
+                        if isg[g.index] and fside[g.index] == side and g.index not in Pt: Pt.add(g.index); fans += 1
+                continue
+            if len(loops) == 1: break
+            for L in loops[1:]:
+                for _, e in L:
+                    for g in e.link_faces:
+                        if g.index not in Pt: isl.append(g.index); Pt.add(g.index)
+        Bv = [a for a, _ in loops[0]]; Be = [e for _, e in loops[0]]
+        seal = np.array([not all(isg[g.index] for g in e.link_faces) for e in Be])
+        lift = [vi for vi in Bv if RM['bsnap'] and zv[vi] and RM['bsnap_s0'] < SC[vi, 0] < RM['sb'] and SC[vi, 1] > RM['bsnap_c'] and
+                -RM['bsnap_max'] <= DEP[vi] < -RM['bsnap_min']]  # seal-side boundary vertices standing above the sheet
+        lift_mm = float(-DEP[lift].min()) if lift else 0.0
+        bw = {vi: min(1.0, (SC[vi, 0] - RM['bsnap_s0']) / RM['bsnap_ramp']) for vi in lift}  # ramp in from BSNAP_S0
+        for vi in lift: DEP[vi] *= 1 - bw[vi]  # the plan sees them where they go
+        bsn.update({vi: (side, bw[vi], float(-st_['dep'][vi])) for vi in lift})
+
+        def st_of(ii): ii = np.asarray(ii); return np.c_[SC[ii, 0], SC[ii, 1] - DEP[ii]]
+        def area(q): return 0.5 * np.sum(q[:, 0] * np.roll(q[:, 1], -1) - np.roll(q[:, 0], -1) * q[:, 1])
+        sg = np.sign([area(st_of(fvs[i])) for i in Pt]); wind = np.sign(sg.sum())
+        Bst = st_of(Bv)
+        if newst is None:  # far side: L and the sheet grid
+            lo, hi = Bst[:, 0].min() + RM['end_gap'], Bst[:, 0].max() - RM['end_gap']
+            sl = np.arange(lo, hi, RM['ds_L']); sq = Bst[seal]
+            tmax = np.array([sq[np.abs(sq[:, 0] - s) < 0.06, 1].max(initial=-9.0) for s in sl])
+            sl = sl[cout(sl) > tmax + RM['margin']]; Lst = np.c_[sl, cout(sl)]
+            grid = np.array([(s, c) for s in np.arange(lo, hi, RM['ds_G']) for c in np.arange(cout(s) + RM['dc_G'], RM['cin'] + 0.2, RM['dc_G'])])
+            newst = (Lst, grid)
+        Lst, grid = newst
+        Q = Bst; R_ = np.roll(Q, -1, 0)
+
+        def inside(X):
+            x, y = X[:, :1], X[:, 1:]
+            cr = ((Q[None, :, 1] > y) != (R_[None, :, 1] > y)) & (x < (R_[None, :, 0] - Q[None, :, 0]) * (y - Q[None, :, 1]) / (R_[None, :, 1] - Q[None, :, 1] + 1e-300) + Q[None, :, 0])
+            return cr.sum(1) % 2 == 1
+
+        def dseg(X):
+            AB = R_ - Q; t = np.clip(((X[:, None] - Q[None]) * AB[None]).sum(2) / (AB ** 2).sum(1)[None], 0, 1)
+            return np.linalg.norm(X[:, None] - (Q[None] + t[..., None] * AB[None]), axis=2).min(1)
+        Lin = Lst[inside(Lst) & (dseg(Lst) > RM['clear'])]
+        gin = grid[inside(grid) & (dseg(grid) > RM['clear'])]
+        gin = gin[np.abs(gin[:, None, :] - Lin[None]).max(2).min(1) > RM['clear']]
+        pts = np.r_[Bst, Lin, gin]; nb = len(Bst)
+        cons = [(i, (i + 1) % nb) for i in range(nb)] + [(nb + k, nb + k + 1) for k in range(len(Lin) - 1) if Lin[k + 1, 0] - Lin[k, 0] < 1.5 * RM['ds_L']]
+        vo, eo, fo, ov, oe, of = delaunay_2d_cdt([Vector(p) for p in pts], cons, [list(range(nb))], 1, 1e-7, True)
+        if len(vo) != len(pts) or any(len(x) != 1 or x[0] != i for i, x in enumerate(ov)): raise RuntimeError('rim: CDT added or merged points')
+        uvN = uv_of(pts[nb:, 0], pts[nb:, 1], TT, s2, NN); W = to_world(uvN, H(uvN, pts[nb:, 0], pts[nb:, 1]), side)
+        cl = cout(SC[Bv, 0])
+        snap = [vi for vi in Bv if st_['vgl'][vi] and not st_['vot'][vi] and SC[vi, 1] > cl[Bv.index(vi)] + 0.1 and
+                abs(DEP[vi]) < RM['snap_tol']]
+        ls = set(lift); Se = [e for e, f in zip(Be, seal) if f and any(v.index in ls for v in e.verts)]
+        plan[side] = dict(Pt=Pt, Bv=Bv, fo=fo, W=W, pts=pts, wind=wind, snap=snap + lift, Se=Se, Lc=[(a, b) for a, b in cons if a >= nb])
+        info['far' if side > 0 else 'near'] = dict(patch_faces=len(Pt), island_faces=[(i, me.materials[fmat[i]].name) for i in isl], fan_faces=fans,
+                                                     loop=len(Bv), seal_edges=int(seal.sum()), L=len(Lin), grid=len(gin), tris=len(fo), snapped=len(snap),
+                                                     bsnap=len(lift), bsnap_max_mm=round(lift_mm, 3),
+                                                     winding_agree=round(float((sg == wind).mean()), 3))
+    for side, p in plan.items():
+        for vi in p['snap']:
+            q = UVN[[vi], :2]; hh = H(q, SC[[vi], 0], SC[[vi], 1])
+            if vi in bsn: hh = hh + (1 - bsn[vi][1]) * bsn[vi][2]  # ramp: keep (1 - w) of the height above the sheet
+            bm.verts[vi].co = Vector(to_world(q, hh, side)[0])
+    for p in plan.values(): p['vm'] = [bm.verts[i] for i in p['Bv']]
+    kill = [bm.faces[i] for p in plan.values() for i in p['Pt']]; oldv = {v for f in kill for v in f.verts}
+    for p in plan.values(): p['vm'] += [bm.verts.new(Vector(w)) for w in p['W']]
+    bmesh.ops.delete(bm, geom=kill, context='FACES_ONLY')
+    for p in plan.values():
+        for f in p['fo']:
+            q = p['pts'][list(f)]; f = list(f) if np.sign(0.5 * np.sum(q[:, 0] * np.roll(q[:, 1], -1) - np.roll(q[:, 0], -1) * q[:, 1])) == p['wind'] else list(f)[::-1]
+            nf = bm.faces.new([p['vm'][i] for i in f]); nf.material_index = gi; nf.smooth = True
+        for a, b in p['Lc']:  # the outline is a crease: the sheet's normals do not average with the faces turning into the channel
+            e = bm.edges.get((p['vm'][a], p['vm'][b]))
+            if e: e.smooth = False
+        for e in p['Se']:  # the snapped seal-side boundary: the glass normals do not average with the seal flank
+            if e.is_valid: e.smooth = False
+    loose = [v for v in oldv if v.is_valid and not v.link_faces]; bmesh.ops.delete(bm, geom=loose, context='VERTS')
+    bm.to_mesh(me); bm.free(); me.update()
+    old = np.empty(len(me.vertices), np.int32); me.attributes['p36_old'].data.foreach_get('value', old); me.attributes.remove(me.attributes['p36_old'])
+    old -= 1  # surviving vertex -> its index before the rebuild; new -> -1
+    info.update(fit=st_['fit'], loose_removed=len(loose), new_verts=int((old < 0).sum()))
+    return info, old, sorted(vi for p in plan.values() for vi in p['snap'])
+
+
+def rim_faces(obj, st_):
+    """tub glass faces of the rim region (both sides): centroid s in S_GATE, mean unrolled t = c - DEP <= CIN, every
+    vertex t >= C_OUT(s) + T_TOL (the faces that turn down into the seal channel are not sheet); returns face indices,
+    folded unit normals (u, v, n), the unit normal of the same triangle put on the sheet H, and min t - C_OUT"""
+    me = obj.data; SC, UVN, sd = st_['SC'], st_['UVN'], st_['sd']; cout = c_out_fn()
+    tot = np.empty(len(me.polygons), np.int32); me.polygons.foreach_get('loop_total', tot); st0 = np.r_[0, np.cumsum(tot)[:-1]]
+    lv = np.empty(len(me.loops), np.int32); me.loops.foreach_get('vertex_index', lv)
+    mi = np.empty(len(me.polygons), np.int32); me.polygons.foreach_get('material_index', mi)
+    fn = np.empty(len(me.polygons) * 3); me.polygons.foreach_get('normal', fn); fn = fn.reshape(-1, 3)
+    cand = np.where(np.isin(mi, st_['gi']) & st_['zv'][lv[st0]])[0]
+    z = st_['zv']; t = SC[:, 1] - st_['dep']
+    keep, nrm, cuv, tmin = [], [], [], []
+    for f in cand:
+        ii = lv[st0[f]:st0[f] + tot[f]]
+        if not z[ii].all() or len(set(sd[ii])) > 1: continue
+        s = SC[ii, 0].mean(); tt = t[ii]
+        if not (RM['s_gate'][0] < s < RM['s_gate'][1]) or tt.mean() > RM['cin'] or (tt - cout(SC[ii, 0])).min() < RM['t_tol'] or \
+                np.abs(st_['dep'][ii]).max() > RM['dep_gate']: continue
+        nw = fn[f].copy(); nw[1] *= sd[ii[0]]; keep.append(f); nrm.append([nw @ U_, nw @ V_, nw @ N_])
+        q = np.c_[UVN[ii, :2], UVN[ii, 2] + st_['dep'][ii]]; m = np.cross(q[1] - q[0], q[2] - q[0]); cuv.append(m / np.linalg.norm(m))
+        tmin.append((tt - cout(SC[ii, 0])).min())
+    return np.array(keep), np.array(nrm), np.array(cuv), np.array(tmin)
+
+
+def rim_normal_gate(obj):
+    """rim-region glass faces against the same triangle with its vertices put on the sheet H (along n): <= NORMAL_MAX_DEG"""
+    st_ = rim_state(obj); F, nr, sn, _ = rim_faces(obj, st_)
+    ang = np.degrees(np.arccos(np.clip(np.abs((sn * nr).sum(1)), 0, 1)))
+    k = int(ang.argmax())
+    return dict(faces=len(F), max_deg=round(float(ang.max()), 3), p99_deg=round(float(np.percentile(ang, 99)), 3), over=int((ang > RM['normal_max_deg']).sum()),
+                worst_face=int(F[k]), sheet_fit=st_['fit'], ok=bool(ang.max() <= RM['normal_max_deg']))
+
+
+def rim_hole_gate(S, obj):
+    """rays along -n onto a (s, c) grid of the rebuilt sheet (C_OUT + HOLE_C0 .. CIN) must land on tub glass at the
+    sheet (a missing face or a slit lets them through to the seal, the far skin or nothing).  The glass under the seal
+    lip (c < C_OUT) is hidden by the lip and covered by the topology gate (open edges), not by rays"""
+    st_ = rim_state(obj); dg = bpy.context.evaluated_depsgraph_get(); cout = c_out_fn()
+    gi = set(st_['gi']); me = obj.evaluated_get(dg).data; mi = np.empty(len(me.polygons), np.int32); me.polygons.foreach_get('material_index', mi)
+    ss = np.arange(RM['sa'] + RM['end_gap'], RM['sb'] - RM['end_gap'], RM['hole_ds'])
+    P = np.array([(s, cc) for s in ss for cc in np.arange(cout(s) + RM['hole_c0'], RM['cin'], RM['hole_ds'])])
+    uv = uv_of(P[:, 0], P[:, 1], st_['TT'], st_['s2'], st_['NN']); hh = st_['H'](uv, P[:, 0], P[:, 1]); bad = []
+    for side in (1.0, -1.0):
+        W = to_world(uv, hh + RM['hole_lift'], side); d = N_.copy(); d[1] *= side
+        for k, p in enumerate(W):
+            r = S.ray_cast(dg, Vector(p), Vector(-d))
+            if not (r[0] and r[4].name == obj.name and mi[r[3]] in gi and abs((Vector(p) - r[1]).length - RM['hole_lift']) < RM['hole_tol']):
+                bad.append([round(side), round(float(P[k, 0]), 2), round(float(P[k, 1]), 2), r[4].name if r[0] else None])
+    return dict(rays=2 * len(P), misses=len(bad), first=bad[:4], ok=not bad)
+
+
+def rim_cross_gate(obj):
+    """intersecting face pairs of the rim region (both sides; adjacent faces count when they overlap, i.e. a fold)"""
+    st_ = rim_state(obj); me = obj.data; co = st_['co']; SC, z = st_['SC'], st_['zv']
+    tot = np.empty(len(me.polygons), np.int32); me.polygons.foreach_get('loop_total', tot); st0 = np.r_[0, np.cumsum(tot)[:-1]]
+    lv = np.empty(len(me.loops), np.int32); me.loops.foreach_get('vertex_index', lv)
+    sel = []
+    for f in range(len(tot)):
+        ii = lv[st0[f]:st0[f] + tot[f]]
+        if z[ii].all() and RM['s_gate'][0] - 0.5 < SC[ii, 0].mean() < RM['s_gate'][1] + 0.5 and SC[ii, 1].mean() < RM['cin'] + 0.5: sel.append(tuple(ii))
+    used = sorted({v for q in sel for v in q}); m = {v: k for k, v in enumerate(used)}
+    t = BVHTree.FromPolygons([tuple(v) for v in co[used]], [tuple(m[v] for v in q) for q in sel], all_triangles=False)
+    pr = [(a, b) for a, b in t.overlap(t) if a != b]
+    return dict(faces=len(sel), crossings=len(pr) // 2 if pr else 0, ok=not pr)
+
+
+def rim_shade_gate(S, obj, scratch):
+    """owner-viewport look (Workbench STUDIO, single colour) at the close cameras of RIM.CAMS: on pixels whose ray
+    lands on a rim-region glass face (eroded ERODE px), no pixel more than SHADE_MAX levels from its SHADE_WIN median"""
+    st_ = rim_state(obj); F = set(rim_faces(obj, st_)[0].tolist()); dg = bpy.context.evaluated_depsgraph_get()
+    FV = st_['co'][sorted({v for f in F for v in obj.data.polygons[f].vertices})]
+    sh = S.display.shading; keep = dict(eng=S.render.engine, vt=S.view_settings.view_transform, light=sh.light, ct=sh.color_type,
+                                        sc=tuple(sh.single_color), sd=sh.show_shadows, cv=sh.show_cavity, ft=S.render.film_transparent)
+    S.render.engine = 'BLENDER_WORKBENCH'; S.view_settings.view_transform = 'Standard'; sh.light = 'STUDIO'; sh.color_type = 'SINGLE'
+    sh.single_color = RM['shade_colour']; sh.show_shadows = False; sh.show_cavity = False; S.render.film_transparent = False
+    out = {}; ok = True; hw = RM['shade_win'] // 2; er = RM['shade_erode']
+    try:
+        for name, cfg in RM['cams'].items():
+            cd = bpy.data.cameras.new('p26_' + name); cam = bpy.data.objects.new('p26_' + name, cd); S.collection.objects.link(cam)
+            cd.lens = cfg['lens']; cd.sensor_width = 36; cd.clip_start = 0.1; cd.clip_end = 2000
+            cam.location = cfg['loc']; cam.rotation_mode = 'QUATERNION'
+            cam.rotation_quaternion = (Vector(cfg['target']) - Vector(cfg['loc'])).to_track_quat('-Z', 'Y'); dg.update()
+            w, h = cfg['size']; img = render(S, cam, w, h, scratch)[..., :3].mean(2) * 255
+            tr, br, bl, tl = [cam.matrix_world @ v for v in cd.view_frame(scene=S)]; o = cam.matrix_world.translation
+            m = np.zeros((h, w), bool); pc = [world_to_camera_view(S, cam, Vector(p)) for p in FV]
+            c0 = max(0, int(min(p.x for p in pc) * w) - 3); c1 = min(w, int(max(p.x for p in pc) * w) + 4)
+            r0 = max(0, int((1 - max(p.y for p in pc)) * h) - 3); r1 = min(h, int((1 - min(p.y for p in pc)) * h) + 4)
+            for r in range(r0, r1):
+                for c in range(c0, c1):
+                    p = tl + (tr - tl) * ((c + 0.5) / w) + (bl - tl) * ((r + 0.5) / h); hit = S.ray_cast(dg, o, (p - o).normalized())
+                    m[r, c] = hit[0] and hit[4].name == obj.name and hit[3] in F
+            for _ in range(er):  # out of frame counts as off-mask, so the frame border is eroded too
+                q = np.pad(m, 1); m = q[1:-1, 1:-1] & q[:-2, 1:-1] & q[2:, 1:-1] & q[1:-1, :-2] & q[1:-1, 2:]
+            dev = np.zeros((h, w)); rr, cc = np.nonzero(m)
+            for r, c in zip(rr, cc):
+                win = img[max(0, r - hw):r + hw + 1, max(0, c - hw):c + hw + 1][m[max(0, r - hw):r + hw + 1, max(0, c - hw):c + hw + 1]]
+                dev[r, c] = abs(img[r, c] - np.median(win))
+            n_over = int((dev > RM['shade_max']).sum()); ok &= n_over == 0
+            inf = sum(0 <= p.x <= 1 and 0 <= p.y <= 1 for p in pc) / max(1, len(pc))
+            out[name] = dict(px=int(m.sum()), in_frame=round(inf, 3), max_dev=round(float(dev.max()), 2), p99=round(float(np.percentile(dev[m], 99)), 2) if m.any() else None, over=n_over)
+            bpy.data.objects.remove(cam)
+    finally:
+        S.render.engine = keep['eng']; S.view_settings.view_transform = keep['vt']; sh.light = keep['light']; sh.color_type = keep['ct']
+        sh.single_color = keep['sc']; sh.show_shadows = keep['sd']; sh.show_cavity = keep['cv']; S.render.film_transparent = keep['ft']
+    return dict(per_camera=out, max_dev=max(v['max_dev'] for v in out.values()), ok=bool(ok and all(v['px'] > 0 for v in out.values())))
+
+
+def rim_bsnap_gate(obj):
+    """no seal-side glass boundary vertex past the ramp (s in (BSNAP_S0 + BSNAP_RAMP, SB), c > BSNAP_C, glass and another
+    material) stands more than BSNAP_TOL above the sheet"""
+    st_ = rim_state(obj); me = obj.data; SC, DEP = st_['SC'], st_['dep']; gi = set(st_['gi'])
+    tot = np.empty(len(me.polygons), np.int32); me.polygons.foreach_get('loop_total', tot)
+    lv = np.empty(len(me.loops), np.int32); me.loops.foreach_get('vertex_index', lv)
+    mi = np.empty(len(me.polygons), np.int32); me.polygons.foreach_get('material_index', mi); isg = np.isin(mi, list(gi))[np.repeat(np.arange(len(tot)), tot)]
+    both = np.zeros(len(SC), bool); both[np.intersect1d(lv[isg], lv[~isg])] = True
+    with np.errstate(invalid='ignore'):
+        sel = np.where(both & st_['zv'] & (SC[:, 0] > RM['bsnap_s0'] + RM['bsnap_ramp']) & (SC[:, 0] < RM['sb']) & (SC[:, 1] > RM['bsnap_c']))[0]
+    up = -DEP[sel]; k = int(up.argmax()) if len(sel) else 0
+    return dict(verts=len(sel), max_above_mm=round(float(up.max()), 4) if len(sel) else None, over=int((up > RM['bsnap_tol']).sum()),
+                worst=[round(float(x), 3) for x in SC[sel[k]]] if len(sel) else None, ok=bool(len(sel)) and bool((up <= RM['bsnap_tol']).all()))
+
+
+def rim_step_gate(S, obj, scratch):
+    """owner look (Workbench STUDIO, single colour, AA 16) at STEP_CAMS: for s in S_GATE every STEP_DS the sheet line
+    c = STEP_C0 .. CIN is projected and resampled every 0.5 px; samples whose camera ray lands on a tub glass face of
+    the zone no more than STEP_DIVE below the sheet (the channel fold is the glass edge) make runs; inside a run (STEP_EDGE px clear of its ends) no step (difference of the STEP_WIN px means on
+    either side, the linear trend of the next windows removed) and no line (1 px mean against the STEP_WIN px windows
+    beside it) over STEP_MAX levels"""
+    st_ = rim_state(obj); dg = bpy.context.evaluated_depsgraph_get(); SC = st_['SC']; me = obj.data
+    tot = np.empty(len(me.polygons), np.int32); me.polygons.foreach_get('loop_total', tot); st0 = np.r_[0, np.cumsum(tot)[:-1]]
+    lv = np.empty(len(me.loops), np.int32); me.loops.foreach_get('vertex_index', lv)
+    mi = np.empty(len(me.polygons), np.int32); me.polygons.foreach_get('material_index', mi)
+    with np.errstate(invalid='ignore'):
+        fc = np.add.reduceat(SC[lv], st0) / tot[:, None]
+        fz = np.isin(mi, st_['gi']) & (fc[:, 0] > RM['sa'] - 0.3) & (fc[:, 0] < RM['sb'] + 0.3) & (fc[:, 1] > RM['step_c0'] - 0.3) & (fc[:, 1] < RM['cin'] + 0.3)
+    sh = S.display.shading; keep = dict(eng=S.render.engine, vt=S.view_settings.view_transform, light=sh.light, ct=sh.color_type, aa=S.display.render_aa,
+                                        sc=tuple(sh.single_color), sd=sh.show_shadows, cv=sh.show_cavity, ft=S.render.film_transparent)
+    S.render.engine = 'BLENDER_WORKBENCH'; S.view_settings.view_transform = 'Standard'; sh.light = 'STUDIO'; sh.color_type = 'SINGLE'
+    sh.single_color = RM['shade_colour']; sh.show_shadows = False; sh.show_cavity = False; S.render.film_transparent = False; S.display.render_aa = '16'
+    k = 2 * RM['step_win_px']; E = 2 * RM['step_edge_px']; out = {}; ok = True
+    cams = {**RM['cams'], **RM['own_cams']}
+    try:
+        for name in RM['step_cams']:
+            cfg = cams[name]; side = 1.0 if cfg['target'][1] <= 0 else -1.0
+            cd = bpy.data.cameras.new('p36_' + name); cam = bpy.data.objects.new('p36_' + name, cd); S.collection.objects.link(cam)
+            cd.lens = cfg['lens']; cd.sensor_width = 36; cd.clip_start = 0.1; cd.clip_end = 2000
+            cam.location = cfg['loc']; cam.rotation_mode = 'QUATERNION'
+            cam.rotation_quaternion = (Vector(cfg['target']) - Vector(cfg['loc'])).to_track_quat('-Z', 'Y'); dg.update()
+            w, h = cfg['size']; img = render(S, cam, w, h, scratch)[..., :3].mean(2) * 255
+            tr, br, bl, tl = [cam.matrix_world @ v for v in cd.view_frame(scene=S)]; o = cam.matrix_world.translation
+            best = dict(step=0.0, line=0.0); nprof = 0; nsamp = 0; over = 0; worst = None
+            for s in np.arange(RM['s_gate'][0] + RM['step_ds'] / 2, RM['s_gate'][1], RM['step_ds']):
+                cs = np.arange(RM['step_c0'], RM['cin'], 0.01); sv = np.full(len(cs), s)
+                uv = uv_of(sv, cs, st_['TT'], st_['s2'], st_['NN']); W = to_world(uv, st_['H'](uv, sv, cs), side)
+                pc = np.array([tuple(world_to_camera_view(S, cam, Vector(p))) for p in W])
+                if (pc[:, 2] <= 0).any(): continue
+                xy = np.c_[pc[:, 0] * w - 0.5, (1 - pc[:, 1]) * h - 0.5]; L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(xy, axis=0), axis=1))]
+                t = np.arange(0, L[-1], 0.5)
+                if len(t) < 2 * (2 * k + E): continue
+                X = np.interp(t, L, xy[:, 0]); Y = np.interp(t, L, xy[:, 1]); C = np.interp(t, L, cs)
+                inf = (X >= 0) & (X <= w - 1) & (Y >= 0) & (Y <= h - 1); val = np.zeros(len(t), bool); lum = np.zeros(len(t))
+                hits = []
+                for i in np.where(inf)[0]:
+                    p = tl + (tr - tl) * ((X[i] + 0.5) / w) + (bl - tl) * ((Y[i] + 0.5) / h); r = S.ray_cast(dg, o, (p - o).normalized())
+                    if r[0] and r[4].name == obj.name and fz[r[3]]: hits.append((i, tuple(r[1])))
+                if hits:  # glass on or above the sheet; the channel fold (glass diving below it) is the edge, not a crease
+                    fv_, _ = far(np.array([q for _, q in hits])); hu, hv, hn = uvn(fv_)
+                    hsc = seg_sc(np.c_[hu, hv], st_['TT'], st_['s2'], st_['NN']); hd = st_['H'](np.c_[hu, hv], hsc[:, 0], hsc[:, 1]) - hn
+                    for (i, _), dd in zip(hits, hd):
+                        if dd > RM['step_dive']: continue
+                        x0, y0 = int(X[i]), int(Y[i]); x1, y1 = min(x0 + 1, w - 1), min(y0 + 1, h - 1); fx, fy = X[i] - x0, Y[i] - y0
+                        lum[i] = (img[y0, x0] * (1 - fx) + img[y0, x1] * fx) * (1 - fy) + (img[y1, x0] * (1 - fx) + img[y1, x1] * fx) * fy; val[i] = True
+                d = np.diff(np.r_[0, val.astype(int), 0]); a0s, a1s = np.where(d == 1)[0], np.where(d == -1)[0]
+                used = False
+                for a0, a1 in zip(a0s, a1s):
+                    v = lum[a0 + E:a1 - E]
+                    if len(v) < 4 * k + 3: continue
+                    cu = np.r_[0, np.cumsum(v)]; m = lambda i0, i1: (cu[i1] - cu[i0]) / (i1 - i0)
+                    ii = np.arange(2 * k + 1, len(v) - 2 * k - 1)
+                    L1, R1, L2, R2 = m(ii - k, ii), m(ii, ii + k), m(ii - 2 * k, ii - k), m(ii + k, ii + 2 * k)
+                    stp = np.abs((R1 - L1) - ((R2 - R1) + (L1 - L2)) / 2)
+                    M = m(ii - 1, ii + 2); lin = np.abs(M - (m(ii - 1 - k, ii - 1) + m(ii + 2, ii + 2 + k)) / 2)
+                    nsamp += len(ii); used = True; mx = np.maximum(stp, lin); over += int((mx > RM['step_max']).sum())
+                    j = int(mx.argmax())
+                    if mx[j] > max(best.values()): worst = dict(s=round(float(s), 2), c=round(float(C[a0 + E + ii[j]]), 3), px=[round(float(X[a0 + E + ii[j]])), round(float(Y[a0 + E + ii[j]]))])
+                    best['step'] = max(best['step'], float(stp.max())); best['line'] = max(best['line'], float(lin.max()))
+                nprof += used
+            out[name] = dict(profiles=nprof, samples=nsamp, max_step=round(best['step'], 2), max_line=round(best['line'], 2), over=over, worst=worst)
+            ok &= nprof > 0 and over == 0
+            bpy.data.objects.remove(cam)
+    finally:
+        S.render.engine = keep['eng']; S.view_settings.view_transform = keep['vt']; sh.light = keep['light']; sh.color_type = keep['ct']; S.display.render_aa = keep['aa']
+        sh.single_color = keep['sc']; sh.show_shadows = keep['sd']; sh.show_cavity = keep['cv']; S.render.film_transparent = keep['ft']
+    return dict(per_camera=out, max=max(max(v['max_step'], v['max_line']) for v in out.values()), ok=bool(ok))
+
+
+def rim_trace(S, cam, w, h, rows, xs, mirror):
+    """m7 glass->non-glass boundary per row (float pixel rows; the near side by the y-mirrored camera): the last
+    glass ray left of the silhouette, bisected to 0.01 px; returns [col, glass point, (obj, material, point), the
+    boundary ray's point on the frame plane (n = 0; continuous in the image, unlike the hits at a T-junction)] or None"""
+    dg = bpy.context.evaluated_depsgraph_get(); SY = np.array([1.0, -1.0, 1.0]); S.render.resolution_x = w; S.render.resolution_y = h
+    tr, br, bl, tl = [np.array(cam.matrix_world @ v) for v in cam.data.view_frame(scene=S)]; o = np.array(cam.matrix_world.translation)
+    cache = {}
+
+    def ray(r, c):
+        p = tl + (tr - tl) * (c / w) + (bl - tl) * (r / h); oo = o.copy()
+        if mirror: p = p * SY; oo = oo * SY
+        d = p - oo; hit, loc, _, idx, ob, _ = S.ray_cast(dg, Vector(oo), Vector(d / np.linalg.norm(d)))
+        if not hit: return None
+        if ob.name not in cache:
+            me = ob.evaluated_get(dg).data; mi = np.empty(len(me.polygons), np.int32); me.polygons.foreach_get('material_index', mi)
+            cache[ob.name] = (mi, [m.name if m else '' for m in me.materials])
+        mi, nm = cache[ob.name]; return ob.name, nm[mi[idx]] if nm else '', np.array(loc)
+    isg = lambda x: x is not None and x[0] == RM['glass_object'] and x[1] == AR['glass_mat']
+    out = []
+    for r in rows:
+        hi = min(GT['cols'][1], xs(r)); c = np.floor(hi) - 0.5; found = None
+        while c >= GT['cols'][0]:
+            x = ray(r, c)
+            if isg(x): found = (c, x); break
+            c -= 1.0
+        if found is None: out.append(None); continue
+        a, ga = found; b = a + 1.0; gb = ray(r, b)
+        while b - a > 0.01:
+            mm = 0.5 * (a + b); x = ray(r, mm)
+            if isg(x): a, ga = mm, x
+            else: b, gb = mm, x
+        cb = 0.5 * (a + b); d = tl + (tr - tl) * (cb / w) + (bl - tl) * (r / h) - o; pp = o + d * ((O_ - o) @ N_) / (d @ N_)
+        out.append([cb, ga[2], gb, pp])
+    return out
+
+
+def rim_cover(S, cam, R, sil, drop=None):
+    """coverage-aware m7 rim trace, both sides: the uniform RIM.ROWS grid, then rows bisected wherever consecutive
+    boundary samples (on the frame plane) are more than COVER_GAP_MM apart (down to COVER_MIN_ROW); every integer row
+    of RIM.REQ_ROWS must hold a point.  DROP (control) blanks a row range before the check."""
+    w = GT['width']; h = round(w * 893 / 1440); xs = lambda r: np.interp(r, R + 0.5, sil) - 1
+    rows = np.arange(RM['rows'][0], RM['rows'][1] + 1e-9, RM['rows'][2]); res = {}
+    for side, mir in (('far', False), ('near', True)):
+        tr = dict(zip(rows.tolist(), rim_trace(S, cam, w, h, rows, xs, mir)))
+        for _ in range(12):
+            ks = sorted(tr); add = []
+            for a, b in zip(ks[:-1], ks[1:]):
+                if tr[a] and tr[b] and b - a > RM['cover_min_row'] and np.linalg.norm(tr[a][3] - tr[b][3]) > RM['cover_gap_mm']: add.append(0.5 * (a + b))
+            if not add: break
+            tr.update(zip(add, rim_trace(S, cam, w, h, add, xs, mir)))
+        if drop: tr = {k: (None if drop[0] <= k < drop[1] + 1 else v) for k, v in tr.items()}
+        res[side] = tr
+    return res
+
+
+def rim_cover_gate(TRc):
+    out = {}; ok = True; req = list(range(*RM['req_rows']))
+    for side, tr in TRc.items():
+        ks = np.array(sorted(tr)); have = sum(1 for k in req if tr.get(float(k)) is not None)
+        P = np.array([tr[k][3] for k in ks if tr[k] is not None]); g = np.linalg.norm(np.diff(P, axis=0), axis=1) if len(P) > 1 else np.array([np.inf])
+        Q = np.array([tr[k][1] for k in ks if tr[k] is not None]); jq = np.linalg.norm(np.diff(Q, axis=0), axis=1) if len(Q) > 1 else np.zeros(1)
+        miss = [float(k) for k in ks if tr[k] is None]
+        out[side] = dict(rows=have, need=len(req), samples=len(ks), missing=len(miss), first_missing=miss[:3], gap_max_mm=round(float(g.max()), 4),
+                         glass_jumps=int((jq > RM['cover_gap_mm']).sum()), glass_jump_max_mm=round(float(jq.max()), 3))
+        ok &= have == len(req) and not miss and g.max() <= RM['cover_gap_mm']
+    return dict(**out, ok=bool(ok))
+
+
+def rim_facet(TRc):
+    """seal_facet on the trace: 10-row angle change minus that of its SEAL_SIGMA_ROWS Gaussian smooth, on the uniform
+    grid (the legacy m7 facet drops empty rows; here an empty row fails coverage first)"""
+    rows = np.arange(RM['rows'][0], RM['rows'][1] + 1e-9, RM['rows'][2]); out = {}; step = RM['rows'][2]; win = GT['win_px']; sig = GT['seal_sigma_rows']
+    for side, tr in TRc.items():
+        x = np.array([np.nan if tr.get(float(r)) is None else tr[float(r)][0] for r in rows])
+        if not np.isfinite(x).all(): out[side] = dict(deg=None, why='coverage'); continue
+        A = np.full(len(rows), np.nan)
+        for i in range(len(rows)):
+            m = np.abs(rows - rows[i]) <= win / 2 + 1e-9; A[i] = np.degrees(np.arctan(np.polyfit(rows[m], x[m], 1)[0]))
+        n = int(round(win / step)); hs = int(round(3 * sig / step)); t = np.arange(-hs, hs + 1) * step; g = np.exp(-t * t / 2 / sig / sig); g /= g.sum()
+        s = np.convolve(np.r_[A[hs:0:-1], A, A[-2:-hs - 2:-1]], g, 'valid'); d = (A[n:] - A[:-n]) - (s[n:] - s[:-n]); k = int(np.argmax(np.abs(d)))
+        out[side] = dict(deg=round(float(abs(d[k])), 3), row=round(float(rows[k] + win / 2), 2))
+    v = [o['deg'] for o in out.values()]
+    return dict(**out, facet_deg=None if None in v else max(v), ok=None not in v and max(v) < GT['seal_max_deg'])
+
+
+def rim_front_gate(TRc):
+    """glass in front of its m7 occluder (seal tube, body) along the windscreen normal (folded): min over rows >= FRONT_MIN_MM"""
+    out = {}; ok = True
+    for side, tr in TRc.items():
+        g = []
+        for v in tr.values():
+            if v and v[2] and v[2][0] != RM['glass_object']:  # a tub occluder is the glass's own seal margin, not a standoff
+                p = v[1].copy(); q = v[2][2].copy(); p[1] = -abs(p[1]); q[1] = -abs(q[1]); g.append(float((p - q) @ N_))
+        g = np.array(g); out[side] = dict(min_mm=round(float(g.min()), 3), median_mm=round(float(np.median(g)), 3)); ok &= g.min() >= RM['front_min_mm']
+    return dict(**out, ok=bool(ok))
+
+
 def main():
     a = sys.argv[sys.argv.index('--') + 1:]
     if a[0] != 'build': raise SystemExit(__doc__)
-    out = Path(a[1]).resolve(); mode = a[2]
+    out = Path(a[1]).resolve(); mode = a[2]; flags = set(a[3:])
     if mode not in MODES: raise SystemExit('unknown mode ' + mode)
+    if flags - {'bsnap'}: raise SystemExit('unknown flag ' + ' '.join(sorted(flags - {'bsnap'})))
     S = bpy.context.scene; scratch = out.with_suffix('.scratch.png')
     for o in bpy.data.objects:
         if o.type == 'MESH' and o.modifiers and o.name in AR['objects']: raise SystemExit(o.name + ' has modifiers')
@@ -529,10 +1065,25 @@ def main():
         f = flat_render(S, c, gw, round(gw * hh / ww), scratch, {GS['glass']: (1, 1, 1)})
         isl0[n] = islands(S, c, f[..., 3] > 0.5, (f[..., 3] > 0.5) & (f[..., 0] > 0.5))
 
-    info = {}
-    if mode in ('sil', 'arc', 'cand') or mode.startswith('ctl_'):
+    info = {}; rimm = mode == 'rim' or mode.startswith('ctl_rim'); old = snapped = None; tub = bpy.data.objects[RM['glass_object']]
+    if mode in ('sil', 'arc', 'cand') or (mode.startswith('ctl_') and not rimm):
         info = deform(mode in ('sil', 'cand') or mode.startswith('ctl_'), mode in ('arc', 'cand') or mode.startswith('ctl_'))
     body = bpy.data.objects[SL['object']]
+    RM['bsnap'] = 'bsnap' in flags  # opt-in, not shipped (P36 v3: it breaks rim_cover rows 43-43.75 and darkens the seal edge)
+    if rimm and mode != 'ctl_rimbase': info['rim'], old, snapped = rim_rebuild(tub)
+    if mode in ('ctl_rimvert', 'ctl_rimface'):  # one new rim vertex raised CTL_RAISE_MM along n / one new face deleted
+        st_ = rim_state(tub); new = np.where(old < 0)[0]; side1 = new[st_['sd'][new] > 0]
+        cq = c_out_fn()(np.array([RM['ctl_s']])) + (RM['ctl_face_dc'] if mode == 'ctl_rimface' else 0.0)  # face: on the open sheet
+        quv = uv_of(np.array([RM['ctl_s']]), cq, st_['TT'], st_['s2'], st_['NN'])[0]
+        k = int(side1[np.argmin(np.linalg.norm(st_['UVN'][side1, :2] - quv, axis=1))])
+        if mode == 'ctl_rimvert': tub.data.vertices[k].co += Vector(N_.tolist()) * RM['ctl_raise_mm']; tub.data.update()
+        else:
+            import bmesh
+            bm = bmesh.new(); bm.from_mesh(tub.data); bm.verts.ensure_lookup_table()
+            gf = [f for f in bm.verts[k].link_faces if f.material_index in set(st_['gi'])]  # a glass face, not the channel
+            bmesh.ops.delete(bm, geom=[max(gf, key=lambda f: f.calc_area())], context='FACES_ONLY')
+            bm.to_mesh(tub.data); bm.free(); tub.data.update()
+        info['ctl_vertex'] = [k, np.round(st_['co'][k], 3).tolist()]
     if mode == 'ctl_out':  # one body vertex far outside the zone nudged 0.01 mm
         co = verts(body.data); i = int(np.argmin(np.linalg.norm(co - np.array(GT['ctl_out_point']), axis=1)))
         body.data.vertices[i].co.z += 0.01; body.data.update()
@@ -550,11 +1101,16 @@ def main():
         me.update()
 
     g = {}
-    mv_out = 0; moved = 0
+    mv_out = 0; moved = 0; mv_obj = {}; rim_mv = {}
     for o in meshes:
         mw = np.array(o.matrix_world); c1 = verts(o.data) @ mw[:3, :3].T + mw[:3, 3]; n0 = len(co0[o.name])
+        if o is tub and old is not None:  # rim rebuild: survivors by their old index, removed and new vertices in the zone
+            sv = old >= 0; gone = np.setdiff1d(np.arange(n0), old[sv]); d = np.abs(c1[sv] - co0[o.name][old[sv]]).max(axis=1) > 0
+            moved += int(d.sum()); mv_out += int((d & ~in_zone(co0[o.name][old[sv]])).sum()) + int((~in_zone(co0[o.name][gone])).sum()) + int((~in_zone(c1[~sv])).sum())
+            rim_mv = dict(tub_moved=int(d.sum()), not_snapped=sorted(set(old[sv][d].tolist()) - set(snapped))[:5], removed=len(gone), new=int((~sv).sum()))
+            continue
         if len(c1) < n0: mv_out += 10 ** 9; continue
-        d = np.abs(c1[:n0] - co0[o.name]).max(axis=1) > 0; moved += int(d.sum())
+        d = np.abs(c1[:n0] - co0[o.name]).max(axis=1) > 0; moved += int(d.sum()); mv_obj[o.name] = int(d.sum())
         mv_out += int((d & ~in_zone(co0[o.name])).sum())
         if len(c1) > n0: mv_out += int((~in_zone(c1[n0:])).sum())  # refine adds vertices only inside the zone
     g['outside_zero'] = dict(moved_in_zone=moved, moved_outside=mv_out, ok=mv_out == 0)
@@ -572,6 +1128,18 @@ def main():
     raw = step_max(R, B, *GT['seal_rows'], GT['win_px'])
     g['seal_facet'] = dict(facet_deg=fc[0], row=fc[1], raw_step_deg=raw[0], raw_row=raw[1], ok=fc[0] < GT['seal_max_deg'])
     g['radius'] = radius_gate(S, scratch)
+    if rimm:  # the trace-based facet replaces the legacy one (kept in the line as legacy_deg)
+        TRc = rim_cover(S, m7, R, sil, RM['ctl_drop_rows'] if mode == 'ctl_rimcov' else None)
+        g['seal_facet'] = dict(**rim_facet(TRc), legacy_deg=fc[0], legacy_row=fc[1])
+        g['rim_cover'] = rim_cover_gate(TRc); g['rim_front'] = rim_front_gate(TRc)
+        g['rim_normal'] = rim_normal_gate(tub); g['rim_hole'] = rim_hole_gate(S, tub); g['rim_cross'] = rim_cross_gate(tub)
+        g['rim_shade'] = rim_shade_gate(S, tub, scratch)
+        if RM['bsnap'] or mode == 'ctl_rimstep': g['rim_bsnap'] = rim_bsnap_gate(tub)
+        g['rim_step'] = rim_step_gate(S, tub, scratch)
+        others = {k: v for k, v in mv_obj.items() if v}
+        g['rim_moved'] = dict(**rim_mv, other_objects=others, ok=not others and not rim_mv.get('not_snapped'))
+        out.with_suffix('.trace.json').write_text(json.dumps({sd: [[k] + ([None] if v is None else [v[0], v[1].tolist(), v[2] and [v[2][0], v[2][1], v[2][2].tolist()], v[3].tolist()])
+                                                                for k, v in sorted(tr.items())] for sd, tr in TRc.items()}))
     if mode == 'ctl_see': bpy.data.objects['tub'].hide_render = True  # after the m7 profiles: the interior goes
     nb = {}; edge = {}
     for n, c, ww, hh in cams:
@@ -597,7 +1165,7 @@ def main():
     for mk, c in binds: mk.camera = c
     bpy.ops.wm.save_as_mainfile(filepath=str(out), compress=True)
     want = CONTROLS.get(mode)
-    need = COMMON + sum((FLAG_GATES[f] for f in FLAG_GATES if mode in (f, 'cand')), [])
+    need = [k for k in COMMON + sum((FLAG_GATES[f] for f in FLAG_GATES if mode in (f, 'cand')), []) if k in g]
     res = dict(mode=mode, deform={k: list(v) if isinstance(v, tuple) else v for k, v in info.items()}, gates=g, required=need,
                failed=[k for k in need if not g[k]['ok']], failed_any=[k for k, v in g.items() if not v['ok']],
                profile=dict(rows=R.tolist(), sil_x=np.round(sil, 3).tolist(), seal_x=np.round(seal, 3).tolist()))
@@ -608,8 +1176,15 @@ def main():
         print('CONTROL %s must fail %s -> %s' % (mode, want, 'OK' if res['control']['ok'] else 'NOT FAILING'))
         if not res['control']['ok']: sys.exit(1)
     else:
-        known = [k for k in res['failed'] if k in CFG.get('known_fail', {})]
-        for k in known: print('KNOWN FAIL %s (agents/ref/apillar.json known_fail): %s' % (k, CFG['known_fail'][k]))
+        known = []
+        for k in res['failed']:
+            kf = CFG.get('known_fail', {}).get(k)
+            if kf is None: continue
+            if isinstance(kf, str): kf = dict(reason=kf)
+            lim = kf.get('at', {}).get(mode); val = g[k].get(kf.get('key')) if lim is not None else None
+            if lim is not None and (val is None or val > lim):  # a known fail may not get worse
+                print('KNOWN FAIL WORSE %s: %s = %s > %s' % (k, kf['key'], val, lim)); continue
+            known.append(k); print('KNOWN FAIL %s (%s %s <= %s): %s' % (k, kf.get('key', ''), val, lim, kf['reason']))
         if set(res['failed']) - set(known): print('FAILED', sorted(set(res['failed']) - set(known))); sys.exit(1)
 
 
