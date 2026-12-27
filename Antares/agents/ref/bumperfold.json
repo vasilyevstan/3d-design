@@ -1,0 +1,31 @@
+{
+ "about": "R55 catalogue item S61-12 (rear bumper false second moulding). Section-led fairing of the lower fold on the painted rear bumper skin, both sides mirrored. Numbers are trial limits from the R55 catalogue ruling (RULING7 P68), not factory dimensions. Used by scripts/bumperfold.py.",
+ "object": "bumper_rear_skin",
+ "box": {"x": [52.5, 68.8], "abs_y": [25.2, 28.5], "z": [12.45, 14.95]},
+ "full_x": [53.78, 67.35],
+ "station_dx": 0.25,
+ "profile_dz": 0.005,
+ "fold_search_z": [13.1, 14.2],
+ "window_half": 0.65,
+ "window_half_fallback": 0.9,
+ "pin_samples": 3,
+ "cap": 0.1,
+ "zone": {"about": "P68b rear zone where the riser is .25-.37 mm: inward |dy| up to cap_in, outward stays at cap; C2 quintic ramp from the zone start", "x": [63.5, 68.8], "ramp": 0.5, "cap_in": 0.2},
+ "solve_margin": 0.995,
+ "smooth_x_sigma": 0.5,
+ "pin_neighbour": 0.2,
+ "contact": 0.05,
+ "strip_objects": ["strip_rear"],
+ "ray_y": 40.0,
+ "d_sections": {
+  "about": "D61 planar camera sections at photo-side x2940/3000/3060: point of maximum adjacent face turn (x, |y|, z) mm and turn in degrees",
+  "points": [[56.308, 28.033, 13.479, 16.35], [59.331, 27.886, 13.567, 18.59], [62.385, 27.487, 13.64, 24.26]]
+ },
+ "sections": {
+  "camera": "photo-side",
+  "columns": [2940, 3000, 3060],
+  "rows": [1290, 1327],
+  "break_half": 0.3,
+  "max_jump_deg": 10.0
+ }
+}
