@@ -9674,6 +9674,25 @@ cameras. It was repacked losslessly to 80.9 MB. SHA-256: `ccd58449efc47aabb2244e
 - The rear window's near top edge sits about 1 mm off the rear left
   photograph's; no second photograph of the car shows that edge
   clearly enough to confirm it, so it was not changed.
+- Above each headlamp a faint streaky band runs along the bonnet's
+  front edge. About half of it is shading from hard edges marked on
+  that edge, and the rest is the edge's own curve. Smoothing the paint
+  around it changed nothing visible, and clearing the hard edges bent
+  the shading at the lamp seat while changing the band by only about
+  7 levels at whole-car size, so it was not shipped.
+- The door mirror housing is about 2.5 mm shorter than in the side
+  photograph, where it tapers forward into the window corner. A longer,
+  tapered housing matched the side photograph but moved the mirror
+  out of the front photograph's outline, even when tapered inward
+  towards the body, so it was not shipped.
+- Seen from the side the nose sits about 0.5 mm lower than in the
+  side photograph. Raising the bonnet top with its creases matched the
+  side outline, but it slid out of the front photograph's outline and
+  put a slight hump and a kink into the side line, so it was not
+  shipped.
+- The front door lock's recess sits about 0.5 mm lower than in the
+  side and rear left photographs; at whole-car size the change would
+  be too small to see, so it was not changed.
 
 The owner's R56 remark on the end of the boot is still open. From
 the side the photographs show one broad rounded roll from the lid
@@ -9685,9 +9704,16 @@ quarter, so none was shipped and the boot is unchanged since the
 owner's remark. The cause is in the design curves themselves: they
 join the lid to the rear face with a tight 75° turn and have no
 rolled section, and the photographs show no separate ledge across
-the lid. The end of the boot is now being rebuilt from new rolled
-sections. The R55 remark is in progress: every painted
-surface and the boot spoiler are being compared again with the
-photographs at whole-car size and in the owner's viewport look.
+the lid. A sixth rebuild replaced the end of the boot with new
+rolled sections. It stayed within its 0.6 mm movement cap, left the
+lamp surrounds untouched and removed a ripple across the lid, but
+where it joins the existing boot the old surface already bends by
+about 5°, the join kept a bend of more than 3°, and three other
+checks on the lid and its shut failed with it, so it was not shipped either. The end
+of the boot is parked until the owner sends photographs of the boot
+end or allows the earlier locked details around it to change. For the
+R55 remark every painted surface was compared again with the
+photographs at whole-car size and in the owner's viewport look; the
+differences found that two photographs agree on are listed above.
 
 **NOT JUDGED:** Printing; owner acceptance.

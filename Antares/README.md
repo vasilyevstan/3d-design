@@ -111,7 +111,7 @@ Round 20 separates the two jobs:
 
 ## Status
 
-**Round 20, R55 rear bumper side:** [before and after](views/r20/bumper-fold-r55.jpg). The false fold that read as a second dark moulding below the rear bumper's bright strip is smoothed out, as in the owner's side photograph. The owner's R56 remark on the end of the boot is still open: rounder boot ends were tried in five rebuilds without success, because the design curves join the lid to the rear face with a tight turn and no rolled section; the end of the boot is now being rebuilt from new rolled sections.
+**Round 20, R55 rear bumper side:** [before and after](views/r20/bumper-fold-r55.jpg). The false fold that read as a second dark moulding below the rear bumper's bright strip is smoothed out, as in the owner's side photograph. The owner's R56 remark on the end of the boot is still open: rounder boot ends were tried in five rebuilds without success, because the design curves join the lid to the rear face with a tight turn and no rolled section. A sixth rebuild from new rolled sections stayed within its movement cap and removed a ripple across the lid, but its join with the existing boot kept a bend of more than 3° and three other checks failed with it, so it was not shipped. The end of the boot is parked until the owner sends photographs of the boot end or allows the earlier locked details around it to change.
 
 The [R55 door shut lines](views/r20/door-shut-r55.jpg) are unchanged: the front and centre door shuts read as continuous dark lines, as in the owner's side photograph.
 

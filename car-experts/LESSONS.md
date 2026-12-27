@@ -446,3 +446,25 @@ of the matching section, with the candidate and the evidence.
 - **One car, one loop.** A second session published bonnet, lamp, spoiler and sill steps while this loop was building
   the same regions. Two of this loop's packets were overtaken before they finished, and none shipped. See PROCESS.md,
   round 20 rule 7.
+
+## Round 20 late cycles: what blocked the last packets (Antares REVIEW.md Steps 158–159, after remarks R55 and R56)
+- **Whole-car size decides.** A door-handle highlight and a rub-strip return passed every number and won close-ups,
+  but blind reviewers did not prefer them at whole-car size (SAME, or the old version). Forecast the change at whole size (connected
+  pixels at |ΔL| > 15) before building, and do not build when the forecast only touches the floor.
+- **Admit a shape item only when two registered photographs agree.** The mirror housing matched the side photograph
+  and left the front one: each 1 mm forward projected about 16 px outward in the front view. The nose raise matched
+  the side outline and slid out of the front one. Both packets spent their saves on a conflict that a two-view check
+  would have shown first.
+- **Trace the outer contour, not a reflection.** A "nose too high" reading followed the bright return inside the
+  bonnet. Picking the first road-to-car boundary in the raw photograph reversed the sign.
+- **Find out what owns a visible fault before fairing around it.** The streak above each headlamp lay on the pinned
+  bonnet-edge rows, not the free paint. Half of it was shading from marked hard edges, but clearing them bent the
+  protected seat normals and changed the streak by only about 7 levels at whole size.
+- **A rebuilt region inherits the creases at its join.** The sixth boot rebuild fixed its own lid ripple
+  (interpolate between sections at a fixed frame position, not in a span parameter that slides with the join), but
+  the old surface's 5° crease just below the join kept the splice above 3°. Budget the join before fitting the
+  sections.
+- **Void reviewers are replaced once, not shopped.** A reviewer that prefers a must-lose, or calls a whole-size
+  must-lose SAME, is void. Replace it with one other model family, and withdraw when valid lineages still disagree.
+- **Read-only admissions save builder hours.** Most read-only diagnostics stopped an item before any builder
+  started (sunroof, bonnet shut, arch wedge, glazing backing, rear header, wheel facets).

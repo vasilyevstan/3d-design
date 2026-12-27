@@ -71,6 +71,11 @@ builds it once.
    - Build each packet as a script that runs on any base. Before publishing, re-run it on whatever `main` holds.
    - Stop a packet as soon as it is overtaken. Also stop it once the change it can still make is below what a
      control-valid blind reviewer can see.
+8. **Admission before a builder.**
+   - A shape item needs the same 3D cause in two registered photographs, measured on the outer contour.
+   - A forecast at whole-car size must clear the visibility floor with margin (connected pixels at |ΔL| > 15).
+   - Find which rows or material own the fault. If it sits on pinned feature rows, run a read-only diagnostic
+     first, not a fairing packet.
 
 ## Round 19 loop (Phase A; superseded by round 20; it superseded the round-18 loop and region rebuilds below)
 Adopted after five models deliberated the owner's "more skewed and way worse" (Antares REVIEW.md, Step 50). It is the
