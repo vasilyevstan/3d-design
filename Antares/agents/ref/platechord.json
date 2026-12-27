@@ -1,0 +1,89 @@
+{
+  "_": "R55 catalogue P58 / S04 (RULING5 P58): the blank front plate's near (+Y) white edge stops short of the photo's. Only plate_front_p1_lens moves: its near end slides along the host surface toward +Y, tapering to zero by y 3. Blank field only: no characters, badge or lettering.",
+  "object": "plate_front_p1_lens",
+  "hosts": [
+    "body",
+    "bumper_front_skin"
+  ],
+  "base": {
+    "step": 152,
+    "commit": "67e7502",
+    "blend_sha256": "5f5ede8c96bac83c19c55825befb00a09184582333dca645e412d19a9502d38f"
+  },
+  "box": {
+    "x": [
+      -75.15,
+      -73.09
+    ],
+    "y_signed": [
+      3.0,
+      7.24
+    ],
+    "z": [
+      11.39,
+      15.35
+    ]
+  },
+  "variants": {
+    "cand": {
+      "shift": 0.72,
+      "y0": 3.05,
+      "y1": 5.6,
+      "_": "near end +0.72 mm along the host toward +Y; smoothstep from 0 at y3 to full at y5.6 so both near corner arcs and the near frame move rigidly"
+    },
+    "fallback": {
+      "shift": 0.6,
+      "y0": 3.05,
+      "y1": 5.6,
+      "_": "ruling fallback: +0.60 mm, taper from y3 (already the candidate's start); near corners and frame still move rigidly, far end fixed"
+    },
+    "identity": {
+      "shift": 0.0,
+      "y0": 3.05,
+      "y1": 5.6
+    }
+  },
+  "cap_tangential": 0.95,
+  "host_grid": {
+    "y": [
+      -10.8,
+      9.2,
+      0.02
+    ],
+    "z": [
+      10.8,
+      15.9,
+      0.02
+    ],
+    "x_start": -95.0
+  },
+  "tolerances": {
+    "frame": [
+      0.4,
+      0.03
+    ],
+    "corner": 0.05,
+    "thickness": [
+      0.6,
+      0.03
+    ],
+    "face": [
+      0.3,
+      0.03
+    ],
+    "parallel_deg": 5.0,
+    "penetration": 0.03
+  },
+  "frame_rows_z": [
+    12.4,
+    14.2,
+    0.1
+  ],
+  "frame_cols_y": [
+    -8.0,
+    5.0,
+    0.5
+  ],
+  "camera": "photo-front",
+  "_y0": "taper start is on the host foot y: 3.05 so that no vertex at base y <= 3.0 moves (a back vertex's foot lies 0.04 mm toward +Y of the vertex)"
+}
