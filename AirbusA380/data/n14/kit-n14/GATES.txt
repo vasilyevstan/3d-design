@@ -1,0 +1,69 @@
+GATE BLEND-ID PASS: /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n14/blend/AirbusA380.blend sha256 547486b4535d2762 (final N14 blend, clip gates in R14/blend/run2)
+GATE KIT-SLOT P1F PASS: kit plate_1 62684f5e72d686dd == /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n14/nose/p1f/s1/fore.gcode.3mf plate_1 62684f5e72d686dd (sha256 + md5)
+GATE KIT-SLOT P1A PASS: kit plate_2 39acff1c96c272f1 == /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/t1/w4/T3oT1-P1A/aft.gcode.3mf plate_1 39acff1c96c272f1 (sha256 + md5)
+GATE KIT-SLOT P2 PASS: kit plate_3 7a887ef7d58c3387 == /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n13/air/p2/s1/P2.gcode.3mf plate_1 7a887ef7d58c3387 (sha256 + md5)
+GATE KIT-SLOT P3 PASS: kit plate_4 6f5341ca1eeae355 == /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/air/p3/c/P3.gcode.3mf plate_1 6f5341ca1eeae355 (sha256 + md5)
+GATE KIT-SLOT G1W PASS: kit plate_5 70072fe6640796b6 == /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n14/gear/final/sliced.3mf plate_1 70072fe6640796b6 (sha256 + md5)
+GATE KIT-SLOT G1A PASS: kit plate_6 1b218bb8e952bc5d == /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n14/gear/final/sliced.3mf plate_2 1b218bb8e952bc5d (sha256 + md5)
+GATE KIT-SLOT STAND PASS: kit plate_7 4bd61c39bb778bdc == /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n14/stand/s1/sliced.3mf plate_1 4bd61c39bb778bdc (sha256 + md5)
+GATE KIT-SLOT P0W PASS: kit plate_8 3c344fdf9b3a2993 == /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n14/gear/final/sliced.3mf plate_3 3c344fdf9b3a2993 (sha256 + md5)
+GATE KIT-SLOT P0A PASS: kit plate_9 b7ada2b52a25ae2c == /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n14/gear/final/sliced.3mf plate_4 b7ada2b52a25ae2c (sha256 + md5)
+CONTROL KIT-SLOT swapped FAIL (as required) NEGATIVE CONTROL OK: kit plate_1 vs the plate-2 source
+GATE EXTRACT-CHECK PASS: N12 P1F source fore.gcode.3mf plate 1 fore-white/charcoal/alloy == repo stl/Fuselage-fore-1/2/3.stl facet for facet
+CONTROL EXTRACT-CHECK N14-P1F FAIL (as required) NEGATIVE CONTROL OK: N14 P1F fore-white vs repo N12 Fuselage-fore-1
+GATE REPO-ROWS P1A PASS: 4 repo N12 rows carry plate G-code 39acff1c96c272f1 == kit plate_2
+GATE REPO-ROWS P3 PASS: 13 repo N12 rows carry plate G-code 6f5341ca1eeae355 == kit plate_4
+GATE AMS-SLOT PASS: 67 extracted volumes: file suffix -k == source extruder
+CONTROL AMS-SLOT FAIL (as required) NEGATIVE CONTROL OK: every suffix shifted by one slot
+GATE COVER PASS: every kit plate has STL rows (84 STL)
+GATE KIT-PLATES P1F-fore-body.3mf PASS: n14/nose/p1f/s1/fore.gcode.3mf: kit plates [1] == file plates [1] (sha256 + md5)
+GATE KIT-PLATES P1A-aft-body-tail.3mf PASS: n11/air/t1/w4/T3oT1-P1A/aft.gcode.3mf: kit plates [2] == file plates [1] (sha256 + md5)
+GATE KIT-PLATES P2-wings-stabs-spars.3mf PASS: n13/air/p2/s1/P2.gcode.3mf: kit plates [3] == file plates [1] (sha256 + md5)
+GATE KIT-PLATES P3-engines-ndoors.3mf PASS: n12/air/p3/c/P3.gcode.3mf: kit plates [4] == file plates [1] (sha256 + md5)
+GATE KIT-PLATES G1-gear-G1W-G1A-P0W-P0A.3mf PASS: n14/gear/final/sliced.3mf: kit plates [5, 6, 8, 9] == file plates [1, 2, 3, 4] (sha256 + md5)
+GATE KIT-PLATES STAND-c070.3mf PASS: n14/stand/s1/sliced.3mf: kit plates [7] == file plates [1] (sha256 + md5)
+CONTROL KIT-PLATES wrong plate FAIL (as required) NEGATIVE CONTROL OK: P1F-fore-body.3mf plate_1 vs kit plate_2
+GATE KIT-GATES PASS: 37 gate/control lines from 7 logs; only FAIL = the disclosed KIT-MATCH-SRC STAND facet-count line; other FAIL lines 0
+CONTROL KIT-GATES planted G1A BAD FAIL (as required) NEGATIVE CONTROL OK: a second BAD plate in the KIT-MATCH log
+GATE KIT-CONTROLS PASS: 0 broken controls
+GATE TOTALS PASS: 53.796 h / 671.93 g / 652 changes (caps 68 / 920 / 800)
+GATE VIEWS PASS: 6 views from /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n14/publish/renders
+
+# kit gate lines (pack logs)
+GATE K-PLATE: 9 packed gcodes == source == gated release sha: PASS
+GATE K-RECIPE: source override digests {'P1F': '0e2bf49cd7f9', 'P1A': '2571333f4f47', 'P2': 'ee327457c1cf', 'P3': 'abec79815ffc', 'G1W': '8dfa393c13e9', 'G1A': '8dfa393c13e9', 'STAND': 'd2e6ec4ae97f', 'P0W': '8dfa393c13e9', 'P0A': '8dfa393c13e9'}: PASS
+GATE K-PACK: every plate's packed model_settings/slice_info records, plate json, md5, thumbnails, filament_sequence == re-derived from source AND == frozen release digest (kit-n14-packrec.json): PASS
+CONTROL K-PACK-P1F-ms-maps4444: gcode frozen True -> [('P1F', 'K-PACK model_settings plate record'), ('P1F', 'K-PACK frozen release digest')] FAIL (as required) NEGATIVE CONTROL OK
+CONTROL K-PACK-P1A-si-maps4444: gcode frozen True -> [('P1A', 'K-PACK slice_info plate record'), ('P1A', 'K-PACK frozen release digest')] FAIL (as required) NEGATIVE CONTROL OK
+CONTROL K-PACK-P2-object-removed: gcode frozen True -> [('P2', 'K-PACK slice_info plate record'), ('P2', 'K-PACK frozen release digest')] FAIL (as required) NEGATIVE CONTROL OK
+CONTROL K-PACK-P3-used_g+1: gcode frozen True -> [('P3', 'K-PACK slice_info plate record'), ('P3', 'K-PACK frozen release digest')] FAIL (as required) NEGATIVE CONTROL OK
+CONTROL K-PLATE-staleStand: gcode frozen True -> [('STAND', 'K-PLATE'), ('STAND', 'K-RECIPE'), ('STAND', 'K-PACK slice_info plate record,plate_7.png,plate_7_small.png,top_7.png,plate_no_light_7.png')] FAIL (as required) NEGATIVE CONTROL OK
+CONTROL K-PACK-object-injected: gcode frozen True -> [('KIT', 'K-PACK print-only archive carries 1 editable <object> records')] FAIL (as required) NEGATIVE CONTROL OK
+GATE KIT-ID: 9 packed plate G-codes == release hashes from the final slices -> PASS []
+CONTROL KIT-ID-stale-P1F: packed P1F <- stale N13 member n13/air/p1f/s1/fore.gcode.3mf p1 (04da826b7c42) -> FAIL (as required) NEGATIVE CONTROL OK
+CONTROL KIT-ID-stale-STAND: packed STAND <- stale N13 member n12/air/s4/s4a/sliced.3mf p1 (c98026832589) -> FAIL (as required) NEGATIVE CONTROL OK
+CONTROL KIT-ID-stale-G1W: packed G1W <- stale N13 member n13/gear/g6/run5/sliced.3mf p1 (6b78f37eb1e3) -> FAIL (as required) NEGATIVE CONTROL OK
+GATE BYTE-ID kit-n14.gcode.3mf: plate G-code sha256 == kit-n12.gcode.3mf for ['P1A', 'P3'] -> PASS
+CONTROL BYTE-ID-flip: P1A byte 12019303 xor 0x01 (in memory): 00043443e7e5 vs 39acff1c96c2 -> FAIL (as required) NEGATIVE CONTROL OK
+GATE BYTE-ID kit-n14.gcode.3mf: plate G-code sha256 == kit-n13.gcode.3mf for ['P2'] -> PASS
+CONTROL BYTE-ID-flip: P2 byte 32771048 xor 0x01 (in memory): 81f9a8302db2 vs 7a887ef7d58c -> FAIL (as required) NEGATIVE CONTROL OK
+  CAP P1F    21.701 h  241.00 g  191 ch  <= 21.917 h / 244.00 g / 195 -> PASS
+  CAP P2      8.803 h  106.58 g    0 ch  <= 8.984 h / 108.68 g / 0 -> PASS
+  CAP P3      9.326 h  127.13 g  233 ch  <= 9.417 h / 128.00 g / 235 -> PASS
+  CAP STAND   1.494 h   21.39 g    0 ch  <= 1.750 h / 30.00 g / 0 -> PASS
+  CAP GEAR    2.738 h   25.15 g   40 ch  <= 4.250 h / 48.00 g / 95 -> PASS
+  CAP KIT    53.794 h  671.93 g  652 ch  <= 68.000 h / 920.00 g / 800 -> PASS
+GATE CAPS-N14: kit colours 4 (<= 4) ['#383C42', '#A9ADB2', '#CF263B', '#F3F1E9'] -> PASS
+CONTROL CAPS-N14-P1F-244.5g -> FAIL (as required) NEGATIVE CONTROL OK
+GATE AMS-N14: per-plate filament records in the kit palette, <= 4 colours, G-code tools in the plate's filaments: PASS []
+CONTROL AMS-N14-5th-colour -> FAIL (as required) NEGATIVE CONTROL OK
+GATE OBJ-N14: 57 plate objects: object-level extruder present; every part's effective extruder == its colour slot and in the plate's filaments -> PASS []
+CONTROL OBJ-N14-flip-gear-extruder -> FAIL (as required) NEGATIVE CONTROL OK
+GATE OBJ-SINGLE: 67 source objects, 47 single-filament: object-level extruder == the single part filament -> PASS []
+CONTROL OBJ-SINGLE-reset-to-1: -> FAIL (as required) NEGATIVE CONTROL OK
+GATE KIT-MATCH-SRC: every packed plate's source mesh == its release reference (rigid invariants 1e-6; worst 0.203 x tol) -> FAIL 1
+CONTROL KIT-MATCH-SRC-P2-vs-KBUMP: 1 parts differ, geometry 2.55 x tol -> FAIL (as required) NEGATIVE CONTROL OK
+CONTROL KIT-MATCH-SRC-P1F-vertex-0.05: fore-alloy.stl 111.4 x tol -> FAIL (as required) NEGATIVE CONTROL OK
+CONTROL KIT-MATCH-SRC-G1A-WLrod-vs-WRfork -> FAIL (as required) NEGATIVE CONTROL OK
+GATE RESLICE-COLOURS: per-object filaments and per-filament grams of the CLI re-slice == packed plate -> PASS
+CONTROL RESLICE-COLOURS-first-object-filament-1-toggled -> FAIL (as required) NEGATIVE CONTROL OK

@@ -8,6 +8,118 @@ Four independent reviewers judge each candidate on the same artifacts:
 
 A builder implements each binding correction with a gate and a negative control. The process is described in [aircraft-experts/PROCESS.md](../aircraft-experts/PROCESS.md). Newest candidate first.
 
+## Candidate N14: lift-off gear with all three legs extended (measured NO-GO, not shipped)
+
+Owner's words after N12/N13: "the gear is still not in correct position - check with references and real sources" (screenshot of the
+N12 blend on the stand, full port side from slightly below).
+
+**Verdict: final NO-GO under the stop rule; N12 stays the print kit (`e62fb58e…`, blend `b2879afd…`).**
+- **One blocker.** The left body-gear (BL) tube has a 0.342 mm deposited wall on one layer, against the 0.45 mm floor.
+  - **The lead** classes it as an EDGE: hidden, unloaded, continuous ([final verdict](data/n14/rulings/N14-lead-final-verdict.md)).
+  - **The challenger** votes NO-GO: a real one-layer end-path notch, 24 % under the spec ([final vote](data/n14/rulings/N14-vote-final-chal.md)).
+  - The lead's acceptance required the challenger's agreement. Two bounded fixes failed: amend4 by the lead, and amend5 by the
+    conductor acting as owner proxy.
+- **Ready to ship on request.** kit-n14 (`0f4f5405…`) and the N14 blend (`547486b4…`) are packed and staged outside the repo for the
+  owner's choice.
+- **Records.** Rulings, votes and both builder reports are in [data/n14/rulings/](data/n14/rulings/).
+
+**What the sources say** ([research](data/n14/rulings/N14-gear-research.md)):
+- **Gear stations and tracks.** These come from the Airbus Aircraft Characteristics (§2-2-0, §7-2-0). N12 already matches them.
+- **Bogie attitude.** Five photographs agree with N12's attitudes: wing bogies front-low, body bogies near level. The photographs are
+  A6-EOC at LAX, D-AIMA at Stuttgart, A6-EDC at ZRH, A6-EDA at FCO and an Emirates A380 at SFO.
+- **Oleo strokes.** Airbus does not publish them, and the pit depths are not strokes.
+- **What the photographs show instead.** The polished slider shows for 0.43–0.56 of a main-tyre diameter, 3.0–3.9 mm at 1:200; N12
+  shows 0.20 mm. The nose oleo also hangs extended in flight.
+- **Conclusion.** The visible error is leg length, not gear station or bogie attitude.
+
+**What N14 built** ([lead ruling](data/n14/rulings/N14-lead-ruling.md), [final ruling A1–A10](data/n14/rulings/N14-lead-final.md),
+amendments 1–4):
+- **Main oleos.** Free-sliding on all four mains. Deposited travel is W 3.001 / B 3.120 mm, with chrome 3.722 / 3.721 mm (bands W
+  3.45–3.85, B 3.55–3.90).
+- **Fork joint.**
+  - **Old joint.** N13's sideways glued socket tilted 0.79–0.94°.
+  - **Replacement.** Two lands 1.95 apart and a 45° flared rod foot as the visible yoke. A Ø0.54 pin seats in a Ø0.76 socket, with
+    X-only glue slots.
+  - **Track.** Re-centred on the AC values.
+- **Nose.**
+  - **Oleo.** A new vertical sliding oleo at X 24.85: travel 3.340, chrome 3.940, collar yoke, taxi light.
+  - **P1F receiver.** P1F s1 `a9c76846…`: 21:42:02 / 241.00 g / 192 changes.
+- **Stand.** The column is +0.70 mm (`251b56c5…`, 1:22:36 / 21.39 g); TIP 22.35° against ≥ 18°.
+- **Gear plates** (integration slice run3): G1W `70072fe6`, G1A `1b218bb8`, P0W `3c344fdf`, P0A `b7ada2b5`. 2:16:11 model time
+  (2:44:18 total) / 25.16 g / 42 changes.
+- **kit-n14** `0f4f5405…`: 9 plates, 53.794 h / 671.93 g / 652 changes / 4 colours.
+  - **Passing.** KIT-CHAIN, KIT-ID (the three stale N13 members fail as required), BYTE-ID, CAPS, AMS, OBJ, OBJ-SINGLE and
+    RESLICE-COLOURS.
+  - **Disclosed fail.** KIT-MATCH-SRC STAND fails on facet count only. Area, volume and inertia agree to 1e-7, and the published N12 stand
+    reads the same way.
+
+**Passing gates (as built):**
+
+| Gate | Value | Limit |
+| --- | --- | --- |
+| Main chrome at the stand (W / B) | 3.722 / 3.721 mm | W 3.45–3.85, B 3.55–3.90 |
+| Wing-bogie world attitude G-ATT (WR / WL) | +5.161…+11.889° / +5.472…+11.518° | +5…+12° |
+| BOGIE-DIR, G-ROBUST | 1.675 / 1.622; 2.957 / 2.958 | as N12 |
+| G-FREE, G-R | pass; 3.32–3.91 | |
+| Joint visibility at the owner camera (A6, RMS 10.66 px) | 0.20–0.25 px | ≤ 0.5 px / 0.10 mm |
+| Nose drop / chrome / running gap | 3.340 / 3.940 / 0.134 mm | |
+| Tail strike at 10° (extended / compressed) | +5.34 / +2.29 mm | ≥ +2.00 each; the θ0 + 0.5° (13.755°) control fails |
+| T-STANCE, W free to slide (B1) | 22 tyres within 0.0079 mm, pitch 0.038°, roll 0.004° | 0.020 / 0.05° / 0.01° |
+| WL wall after the integration fix | 0.497 mm (run2 0.434) | ≥ 0.45 |
+| Stand on the N14 pose (world-int) | S-FLEX, S-AXIS, STRESS 0.857 MPa, TIP 22.35°, S-HEIGHT 55.95, G-STAND-PROP, S-STAND | all PASS, controls fail |
+| G-LIFT v3 on the N14 pose | peg 0.181, ribs, other 0.619 | PASS; the full v4d sweep was still running at publication |
+
+**Failing or disclosed (with the lead's class):**
+
+| Item | Value | Class |
+| --- | --- | --- |
+| BL tube wall, G1W bed 4.280 / body 13.662 | 0.342 vs ≥ 0.45 | real one-layer end-path notch; lead EDGE, challenger NO-GO (the blocker) |
+| BR / W bore-side solid run (R5/R6) | 0.417 at body 13.062 / 0.42 at body 16.094 | EDGE (backed gap, boundary wall 0.514 / 0.497) |
+| G-FIT radial (WR / WL / BR) | 0.077 / 0.076 / 0.061 vs 0.08 | EDGE (G-FREE and G-R pass) |
+| BR stop-sector centre | 12.050 vs 12.00 ± 0.05 | EDGE |
+| Nose rake | 2.209° reader / 1.988° contact-checked vs ±2.0° | reader defect |
+| JOINT-VIS at the TO3 photo camera | 1.37–1.89 px (camera RMS 27 px) | ruling defect (the owner camera passes) |
+| Q3 hub no-regression | 6 of 12 cells at 1 px (camera RMS 10.7–27 px) | ruling defect |
+
+**The BL tries.**
+- **amend4** ([lead](data/n14/rulings/N14-lead-amend4.md)): a seam move (run4) and a +0.08 corner fillet (run5). Both read 0.34208.
+  - At bed 4.28, Arachne splits the outer wall into open polylines with a 0.49 corner gap, where the chamber's self-supporting roof
+    chamfer pulls in.
+  - The fillet cannot reach that layer, and the G-code was unchanged.
+- **amend5** ([conductor, owner proxy](data/n14/rulings/N14-conductor-amend5.md)): slicer-side only, the BL object alone. The lead froze
+  G-WALL-SOLID (R5) and classed the BR/W backed gaps (R6) first.
+  - **run6, Classic walls.** Boundary 0.508 PASS. But the contiguous solid run is 0.420, and Classic opens floor voids (0.15 mm²), so
+    G-STROKE/DROP read 5.52 (FAIL) and G-RETAIN moves 0.021.
+  - **run7, Arachne retune.** Solid run 0.375 FAIL.
+  - **run8.** The settings had no effect.
+  - **O2 (plate yaw).** Not run: the box ran out, and the floor-band voids occur with every generator, run3 included.
+  - **Outcome.** The stop rule gives the final no-go.
+
+**At the owner's camera** (A6 refit, RMS 10.66 px on 12 airframe points;
+[board](views/n14/owner-board-N14-final.png), [crop](views/n14/owner-gear-crop-N12-N14.png)):
+- N14's mains hang on visibly extended chrome oleos, lower than N12's short legs.
+- The nose leg is straight and extended, where N12's is short, raked and kinked.
+- On the table all 22 tyres are down and the aircraft is level.
+
+**Owner choices:**
+1. Ship N14 as built, with the BL notch disclosed. The kit and blend are staged by `scripts/n14/kit/stage_publish_n14.sh`; G-LIFT v4d
+   must finish first.
+2. A geometry fix of the BL chamber end, then one G1W re-slice and repack.
+3. Keep N12 (in force).
+
+The conductor recommends option 1.
+
+**Panel record.**
+- **Roles.** Lead (binding ruler), challenger, defender, shape critic, two builders (gear; nose/airframe/kit), a research agent and
+  the conductor with a 10-minute watchdog.
+- **Plan challenge.** Three ACCEPT-WITH-CHANGES votes.
+- **Try 1.** It failed on pin/socket clearance, about 0: a sideways Ø0.76 socket deposits 0.720, and an upright Ø0.62 pin deposits
+  0.712.
+- **Try 2.** Authorised by the conductor as owner proxy: pin Ø0.54, W chamber −0.02 per side.
+- **Integration slice (amend3).** Fixed the WL wall and put the nose on the gear plates.
+- **Thresholds and limits.** No gate threshold was lowered. Two limit labels were corrected to their sources: T-STANCE 0.020, not the
+  observed 0.0185; TIP ≥ 18°, not the observed 22.5.
+
 ## Candidate N13: extended take-off gear (measured NO-GO, not shipped) and the viewport clip fix (shipped in the blend)
 
 Owner's words after N12: "I do not see any changes in the new model" (screenshot of the gear, aft body and tail at a low port camera, showing torn streaks on the livery).

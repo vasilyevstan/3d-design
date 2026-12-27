@@ -2,6 +2,60 @@
 
 ![The A380 rotating off its white swan-neck stand, nose up 10 degrees, main bogies hanging front-low](views/stand-ams.png)
 
+**N14 (27 Dec): the gear rebuilt in its real lift-off position, with all three legs extended. It is measured but not shipped,
+because one hidden wall layer fails, so N12 stays the print kit.** About N12 the owner wrote: "the gear is still not in correct
+position - check with references and real sources".
+- **What the real aircraft shows.** The gear stations and bogie angles in N12 are already right; the leg length is what is wrong.
+  - **Stations.** Airbus's Aircraft Characteristics put the gear where N12 has it. At 1:200 the nose axle is at X 24.85 mm, the wing
+    gear at 167.90 and the body gear at 184.25; the tracks are 62.28 / 26.32.
+  - **Bogie attitude.** Five sharp lift-off and approach photographs (A6-EOC at Los Angeles, D-AIMA at Stuttgart, A6-EDC at Zurich,
+    A6-EDA at Rome, an Emirates A380 at San Francisco) agree with N12: wing bogies front-low, body bogies near level.
+  - **Leg length.** In the air every oleo hangs fully extended, with polished slider showing for about 0.43–0.56 of a main-tyre
+    diameter: **3.0–3.9 mm at 1:200**. The nose leg hangs straight down and extended. N12's legs are at their loaded length, showing
+    0.20 mm of slider, and its nose leg is short and raked.
+  - **Source of the band.** Airbus does not publish the strokes, so the band is measured on the photographs
+    ([sources](data/n14/rulings/N14-gear-research.md)).
+- **What N14 built.** Every leg is a free-sliding oleo: gravity extends it on the stand, and the weight of the aircraft closes it on
+  the table.
+  - **Main gear.** 3.00 mm (wing) and 3.12 mm (body) of travel, with **3.72 mm** of chrome showing, inside the photograph bands of
+    3.45–3.85 and 3.55–3.90.
+  - **New fork joint.** N13's tilting sideways socket is replaced by a two-land seat, a flared foot (the visible yoke) and a Ø0.54 pin.
+    The wing-bogie attitude now stays inside +5…+12° (WR +5.16…+11.89°, WL +5.47…+11.52°).
+  - **Nose gear.** A new vertical oleo at the Airbus station, with 3.34 mm of travel and 3.94 mm of chrome, in a new P1F receiver.
+  - **Stand.** The column is 0.70 mm taller. On the N14 pose, the stand checks that have finished pass: height, tip-over, stress and
+    the lift gate. The full G-LIFT v4d sweep is still running.
+  - **Tail clearance at 10°.** +5.34 mm with the gear extended, +2.29 mm compressed.
+  - **On the table.** All 22 tyres touch within 0.008 mm; pitch 0.038°, roll 0.004°.
+  - **kit-n14.** 9 plates: 53.8 h, 671.93 g, 652 colour changes, 4 colours. The kit gates pass, except one source-match line on the
+    stand. That line differs only in facet count; the published N12 stand reads the same way.
+- **Why it does not ship.** One layer of the left body-gear oleo tube deposits a **0.342 mm** wall, against the 0.45 mm floor. The tube
+  prints upright on G1W and is hidden inside P1F.
+  - **Cause.** Bambu's Arachne wall generator splits the outer wall into open paths where the chamber's self-supporting roof chamfer
+    pulls in.
+  - **Fix attempts.**
+    - A seam move and a fillet left the G-code unchanged.
+    - A last slicer-only try with Classic walls and an Arachne retune closed the corner (0.508 mm), but opened voids between wall loops
+      in the floor band, and the stroke check then failed.
+  - **Verdicts.** The lead classes the notch as an edge: hidden, carrying no load, continuous. The challenger holds it as a real
+    print-spec failure. Under the panel's stop rule both must agree, so this is a final no-go
+    ([board](views/n14/owner-board-N14-final.png); details in [REVIEW.md](REVIEW.md)).
+
+| The owner's camera, 2.5×: N12 as published (left) against N14 as built (right), main and nose gear | N14 on the stand |
+| --- | --- |
+| ![N12 against N14 at the owner's camera: N14's oleos hang extended with chrome showing, and its nose leg is straight](views/n14/owner-gear-crop-N12-N14.png) | ![N14 on its stand at the 10-degree take-off rotation, legs extended](views/n14/stand-ams-N14.png) |
+
+**Owner choices.**
+1. **Ship N14 as built**, with the 0.342 mm notch disclosed.
+   - Ready and staged outside the repo: kit-n14 (`0f4f5405…`), the N14 blend (`547486b4…`) and the full folder layout (STLs, plate
+     projects, assembly notes), produced by `scripts/n14/kit/stage_publish_n14.sh`.
+   - Shipping it means copying that staged folder over this one and updating these docs.
+   - Before shipping, the last stand-lift sweep (G-LIFT v4d on the N14 pose) must finish. The other stand checks pass.
+2. **Fix the tube end in geometry:** reshape the left body-gear chamber end that triggers the split, then re-slice G1W once and repack.
+3. **Keep N12**, the default now in force.
+
+The conductor recommends option 1. The notch is one hidden layer that carries no load, and N14's gear is the gear the photographs
+show.
+
 **N13 (26 Dec): the extended take-off gear was built and measured, but it is not shipped; the viewport streaks are fixed.** The owner wrote "I do not see any changes in the new model" about N12, with a screenshot of the gear and tail.
 - **Torn streaks on the livery: fixed in the blend.** Every 3D view and camera in the N12 blend was saved with clip start 0.01 mm. At that setting the coincident colour patches (fin, titles, windows, cowls) flicker against the white skin, and that is the tearing in the owner's screenshot. The blend now saves clip start **1 mm** / clip end 2000 mm. Measured at the owner's camera inside the colour masks, the flicker falls from **8,013 px to 30 px**. No mesh changed: all 120 objects in both scenes are identical, and only two ortho cameras moved along their own line of sight. The coincident display faces themselves remain (next cycle). **If you open the blend with Load UI off, or open a new 3D view, set View ▸ Clip Start to 1 mm.**
 - **Extended gear: a measured no-go, so N12 stays the print kit.** N13 built sliding oleos that drop under gravity on the stand and compress on the table. The body-gear receivers were cut into P1F and the wing-gear tracks into P2; both slices and the 10-plate kit pass their gates. At the owner's camera the hubs drop **2.3–2.7 mm** and **2.6–2.9 mm** of piston shows, against 0.2 mm on N12. It fails one binding gate: the wing bogie's world attitude has to stay within +5…+12°. With the measured tilt of the sideways-printed fork socket (0.8–0.9°) it reads **4.585…12.029°** (WR) and **4.663…11.191°** (WL). A stop-pad re-angle cannot fit a 7.44° spread into a 7° window, so the panel's stop rule applies: [owner board](views/n13/owner-board-N13-g8b.png), details in [REVIEW.md](REVIEW.md).
@@ -265,6 +319,12 @@ The pivot pin sits 2.10 mm aft of each bogie's mid-wheelbase, inside the bogie (
 
 The lead's final rulings list these as shipped exceptions (N12 on kit-n12; N11 ACCEPTED on kit-b18; N10 on kit-b15G).
 
+### New in N14 (not shipped)
+
+1. **Extended gear still not shipped.** The static legs of N12 disclosure 3 remain in the print kit. N14 extended all three legs to the
+   photographed lift-off length (3.72 mm of main chrome, 3.94 mm nose). It is not shipped because of one 0.342 mm wall layer in the left
+   body-gear tube. See the N14 section above, [REVIEW.md](REVIEW.md) and `data/n14/`.
+
 ### New in N13 (blend only)
 
 1. **Viewport clip.** The blend saves every 3D view and camera at clip start 1 mm / clip end 2000 mm (it was 0.01 / 1000). Flicker inside the owner-camera colour masks falls from 8,013 px to 30 px (gate ≤ 40). The coincident white faces under the colour patches remain; that geometry fix is for a later cycle. With Load UI off, or in a new 3D view, set View ▸ Clip Start to 1 mm.
@@ -392,6 +452,17 @@ Scale: the 72.73 m overall length gives 1:200 at 363.65 mm, a 398.75 mm span. N1
 - `scripts/n12/gear/`: the gear (front-low pads), blend, tail-strike and render chain. The chain is in `scripts/n12/gear/publish/`; see [data/n12/gear/README-rebuild.md](data/n12/gear/README-rebuild.md).
 - `scripts/n13/`: the N13 extended-gear study (not shipped). `gear/` sliding oleos and gates, `air/` the P1F body-gear receivers and P2 wing pockets with their CAD and deposited gates, `kit/` the kit-n13 pack (`pack_n13.sh`), `display/` the viewport clip fix (`apply_clip.py`, gate `gate_clip.py`, see `display/HANDOFF-clip.md`). The rulings, reports and gate records are in `data/n13/rulings/`.
 - `data/n13/publish-manifest.sha256`: SHA-256 of every file published in N13, relative to `AirbusA380/`.
+- `scripts/n14/`: the N14 lift-off gear (not shipped).
+  - `gear/`: the sliding main oleos, the fork joint, the integration slice and the gate readers, including `n14_a5_gates.py` for the
+    last BL try.
+  - `air/`: the nose oleo (`n14_nlg.py`), the P1F nose receiver, the +0.70 stand and its tip and lip checks.
+  - `kit/`: the kit-n14 pack (`pack_n14.sh`) and the staging of a full N14 folder (`stage_publish_n14.sh`).
+- `data/n14/`: the N14 evidence.
+  - `rulings/`: the brief, the cited gear research, the round-1 reviews, the lead's rulings and amendments 1–4 (with R5/R6), the
+    conductor's amend5, every vote and verdict, and the two builder reports.
+  - `kit-n14/`: the unshipped kit's plate table and gate summary.
+  - `publish-manifest.sha256`.
+- `views/n14/`: the N14 owner board, the owner-camera gear crop of N12 against N14, and N14 on its stand.
 - Earlier chains (N2–N11) stay in `scripts/` and `data/`; N11 is at commit `3831aa5`.
 
 Tools: Python 3.12 with `manifold3d`, `trimesh`, `shapely` and `scipy`; the Bambu Studio CLI; Blender 5.2. The scripts carry the build machine's absolute paths; edit them before rerunning.

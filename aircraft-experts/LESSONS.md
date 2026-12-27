@@ -656,3 +656,25 @@ model, the candidate and the evidence.
   saved in every screen (Blender's default 0.01 BU in a 1 BU = 1 mm file): 8,013 flicker px at the owner camera against 30 px at
   1 mm. Two geometry tries on the coincident faces failed first. Save every view and camera at clip start 1 mm / end 2000 mm and
   gate it after a reopen with Load UI on.
+- **Separate oleo travel from the axle shift between table and stand.** On A380 N14 the gravity swing of the bogie alone moves the
+  axle 0.54–0.75 mm, before any oleo travel. Gate the travel (G-DROP) on the oleo itself, and report the table-to-stand axle shift as
+  information. Otherwise one gate double-counts the swing and fights the attitude gates.
+- **Size printed pins and holes from their deposits, not from CAD.** On N14 try 1 the clearance between a pin and its socket was about 0.
+  The socket was Ø0.76 and printed sideways, and its layers quantise to a deposited 0.720. The pin was Ø0.62 and printed upright, and
+  it deposits 0.712. Screen every printed fit on the deposit model before slicing the product plates.
+- **Set pixel visibility limits at the owner's camera, never below a camera's registration error.** On N14 a 1 px joint limit,
+  read at a photo camera whose airframe fit is off by 27 px RMS, failed on noise. The same joint read 0.20–0.25 px at the owner camera
+  (10.7 px RMS).
+- **Solve a sliding-oleo table stance with the slider free.** On N14 a rigid-stop solver held each unloaded wing leg on its
+  compressed stop and reported a 0.045 mm tyre gap. With the slider free under its own weight against friction, all 22 tyres sit
+  within 0.008 mm. Model the mechanism you print, and keep the locked-slider case as the negative control.
+- **Freeze the exact wall reader before the first product slice, and read path topology before you try a fix.** N14's continuous-boundary
+  wall reader arrived after the last slice. It found a one-layer 0.342 mm notch on the left body-gear tube, present since run2.
+  - **What the G-code showed.** The cause was an Arachne open outer-wall split where a self-supporting roof chamfer pulls the chamber
+    end in. A seam move and a fillet cannot fix that, and both left the G-code byte-identical.
+  - **What the slicer-side fix did.** Classic walls closed the corner but opened floor-band voids, which broke the stroke gate.
+  - **Lesson.** Read the deposited paths (loops against open polylines) first. Gate walls on the first slice with the frozen reader. If a
+    tube's chamber end sits within one bead of its outer wall, give it a CAD margin of at least one bead.
+- **A new reader applies to the changed object; unchanged parts are held to no-regression.** In N14 amend5, the solid-run check
+  (G-WALL-SOLID) added for the BL try also flagged the untouched BR and W tubes (0.417 / 0.42, backed gaps). The lead classed those as
+  disclosed edges and bound the check to the changed object only. Decide that scope when the reader is introduced, not after it fires.
