@@ -1,0 +1,265 @@
+{
+ "note": "Catalogue 60 P67 / C12: indicator-only finish (RULING6_P67). Brighter clear field, four ribs kept. Owner boxes are half-open native [x0,y0,x1,y1]; photo numbers are derived statistics only (no pixels). Luma .2126R+.7152G+.0722B, row means p, range max-min, H = population std of p - gaussian_filter1d(p,5,reflect).",
+ "object": "indicator",
+ "crystal": "Crystal",
+ "band": "Optic band",
+ "private": {
+  "Crystal": "Crystal indicatorlight",
+  "Optic band": "Optic band indicatorlight"
+ },
+ "outer_rule": {
+  "note": "optics.py::outer, the Step 119 band selection rule: (-n.x + sign(y) n.y) > .3 and |n.z| < .8 on the face centre",
+  "dot": 0.3,
+  "nz": 0.8
+ },
+ "bands": {
+  "centres_mm": [
+   18.45,
+   19.35,
+   20.25,
+   21.15
+  ],
+  "width_mm": 0.5,
+  "pitch_mm": 0.9,
+  "tol_mm": 0.02
+ },
+ "gains": {
+  "seed": [
+   1.28,
+   1.3
+  ],
+  "bounds": [
+   1.1,
+   1.5
+  ],
+  "cap": 0.97,
+  "chosen": [
+   1.28,
+   1.3
+  ],
+  "fallback": "not used (second build spent on Base Color fix at the same gains)",
+  "prediction": "border renders, 7x6 grid gc 1.0-1.5 x gb 1.0-1.5; seed is the only grid pair passing every S/F1/F2 mean, range, H and rib gate"
+ },
+ "boxes": {
+  "S": {
+   "view": "photo-side",
+   "box": [
+    387,
+    1130,
+    423,
+    1179
+   ],
+   "photo": {
+    "mean": 231.45,
+    "range": 33.64,
+    "H": 4.48
+   },
+   "base": {
+    "mean": 191.46,
+    "range": 16.86,
+    "H": 4.15
+   },
+   "trial_mean": [
+    211,
+    234
+   ],
+   "range": [
+    15,
+    35
+   ],
+   "H": [
+    3.7,
+    5.5
+   ]
+  },
+  "F1": {
+   "view": "photo-front",
+   "box": [
+    1720,
+    1330,
+    1775,
+    1446
+   ],
+   "photo": {
+    "mean": 212.2,
+    "range": 74.46,
+    "H": 10.5
+   },
+   "base": {
+    "mean": 190.8,
+    "range": 19.55,
+    "H": 2.27
+   },
+   "trial_mean": [
+    202,
+    220
+   ],
+   "range": [
+    18,
+    null
+   ],
+   "H": [
+    2.1,
+    null
+   ]
+  },
+  "F2": {
+   "view": "photo-front",
+   "box": [
+    1680,
+    1335,
+    1714,
+    1445
+   ],
+   "photo": {
+    "mean": 194.75,
+    "range": 79.4,
+    "H": 10.16
+   },
+   "base": {
+    "mean": 178.94,
+    "range": 20.19,
+    "H": 2.21
+   },
+   "trial_mean": [
+    187,
+    202
+   ],
+   "range": [
+    18,
+    null
+   ],
+   "H": [
+    2.1,
+    null
+   ]
+  }
+ },
+ "premise_tol_L": 0.15,
+ "mean_error_cut": 0.4,
+ "cross_checks": [
+  {
+   "view": "photo-side",
+   "px": [
+    380,
+    1095
+   ],
+   "object": "indicator",
+   "material": "Crystal",
+   "face": 4111
+  },
+  {
+   "view": "photo-side",
+   "px": [
+    375,
+    1105
+   ],
+   "object": "indicator",
+   "material": "Optic band",
+   "face": 6946
+  }
+ ],
+ "scales": {
+  "photo-front": 0.390879479,
+  "photo-side": 0.405679513,
+  "photo-rear-left": 0.694846555,
+  "photo-rear-right": 0.930232558
+ },
+ "ribs": {
+  "min_run_px": 3,
+  "min_cols": 5,
+  "trim_px": 1,
+  "min_L": 5.0,
+  "min_frac_of_base": 0.8,
+  "max_over_base_L": 3.0
+ },
+ "gain_component": {
+  "lift_L": 15,
+  "min_native": 300,
+  "min_whole": 12
+ },
+ "grazing": {
+  "graze-side": {
+   "target": [
+    -67.6,
+    -25.3,
+    19.8
+   ],
+   "dir": [
+    -0.17,
+    -0.985,
+    0.03
+   ],
+   "dist": 300,
+   "lens_mm": 120,
+   "width": 1440,
+   "height": 960
+  },
+  "graze-front": {
+   "target": [
+    -67.6,
+    -25.3,
+    19.8
+   ],
+   "dir": [
+    -0.985,
+    -0.17,
+    0.03
+   ],
+   "dist": 300,
+   "lens_mm": 120,
+   "width": 1440,
+   "height": 960
+  }
+ },
+ "markers": {
+  "2": "Front three-quarter",
+  "10": "Whole front",
+  "11": "Owner angle"
+ },
+ "controls": {
+  "bandonly_L": 25,
+  "white": [
+   0.97,
+   0.97,
+   0.97
+  ],
+  "p54_rear_edge_mm": 0.3,
+  "wing_mm": 0.01
+ },
+ "frozen": {
+  "outer_crystal_faces": 1516,
+  "band_faces": 946,
+  "ownership": {
+   "S": "1764/1764",
+   "F1": "6380/6380",
+   "F2": "3740/3740"
+  },
+  "rib_columns": {
+   "photo-side near": 40,
+   "photo-front near": 115,
+   "photo-front far": 5
+  },
+  "base_ribs": {
+   "photo-side near": [
+    10.91,
+    11.79,
+    11.93,
+    10.85
+   ],
+   "photo-front near": [
+    10.53,
+    11.79,
+    12.22,
+    11.72
+   ],
+   "photo-front far": [
+    9.93,
+    9.79,
+    9.95,
+    8.07
+   ]
+  },
+  "note": "frozen from base coverage renders (A/B cube-vertex classes) before prediction; boxes not moved"
+ }
+}
