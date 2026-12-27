@@ -1,0 +1,48 @@
+{
+ "note": "R55 catalogue P55 / S06 (scripts/auxreturn.py): one-sided dark auxiliary recess on the +Y (near) side of the front bumper, between the fog lamp and the intake slot. Finish only: a packed private image on the front-facing original `Matte` faces of `body` in `patch`, through a new UV map `auxreturn`; no vertex moves, no shared material edits, opposite side untouched. Model mm, signed y (+Y only), z up; the field is mapped in (y, z) on the near-planar front face (normal ~ -X).",
+ "object": "body",
+ "source_material": "Matte",
+ "material": "Matte aux return",
+ "uv": "auxreturn",
+ "image": "Aux return field",
+ "front_nx": -0.85,
+ "patch": {"x": [-73.20, -72.45], "y": [12.35, 15.45], "z": [9.25, 10.60]},
+ "texel_mm": 0.01,
+ "bridge_y": 11.45,
+ "photo_front": {
+  "box": [2020, 1660, 2338, 1812],
+  "chord": [[2126, 1750], [2214, 1737]],
+  "chord_tol_px": [6, 4],
+  "half_depth_chord_px": [84, 96],
+  "spec_poly": [[2134, 1744], [2204, 1730], [2207, 1749], [2137, 1761]],
+  "spec_baseline": [[2148, 1770], [2200, 1770], [2200, 1779], [2148, 1779]],
+  "trench_x": [2147, 2204],
+  "trench_line": [[2147, 1763], [2204, 1755]],
+  "rays": [[2126, 1750], [2170, 1744], [2214, 1737], [2138, 1750], [2200, 1738]]
+ },
+ "inset": {
+  "note": "build 1, frozen from the preflight (ideal-black floor render + exact 2x2 sub-pixel rays predicted F within 2 L): rounded dark inset (signed distance d to the rounded rectangle, negative inside) with a lower soft lighter return; f is a linear factor on the Matte colour",
+  "centre": [13.86, 9.90],
+  "span_y": 2.56,
+  "height": 0.68,
+  "radius": 0.16,
+  "tilt": 0.06,
+  "edge_in": 0.06,
+  "edge_out": 0.14,
+  "f_in": 0.22,
+  "return": {"height": 0.10, "soft": 0.05, "end_soft": 0.25, "f": 1.7}
+ },
+ "fallback": {
+  "note": "used only if build 1 fails check_return: tuned private colour/sheen and a 0.15 return, same bounds",
+  "f_in": 0.24,
+  "roughness": null,
+  "return": {"height": 0.15, "soft": 0.05, "end_soft": 0.25, "f": 1.5}
+ },
+ "controls": {
+  "black": "flat black rectangle: the same span/height, hard edge, factor 0, no return",
+  "erase": "the trial without the lower return",
+  "shift": "the trial moved 0.45 mm in -Y (toward the intake slot); the face set grows to keep the fade on paint",
+  "bridge": "the trial plus a dark band at the inset height from the inset end to the intake slot",
+  "mirror": "must-lose: the trial plus its mirror image on the -Y side"
+ }
+}
