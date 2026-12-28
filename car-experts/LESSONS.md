@@ -486,8 +486,23 @@ of the matching section, with the candidate and the evidence.
 - **Studio specular caps how dark a narrow shut can read.** With specular on, a black shut wall renders at about half the
   paint's brightness, not near black, whatever its depth or material; it reaches the photograph's contrast only with specular off. Judge
   shut darkness with the lighting fixed, or widen the shut, and do not block a shape change on it.
-- **Do not read a window edge from reflections.** On the black car the tree reflections ran from the glass into the
-  paint below it and made the window look deeper, while the side outline put the window's centre where the model's
-  is. A white car of the same body suggested a different corner layout, which a three-view triangulation of the
-  owner's car did not support. Triangulate a corner from three views of the owner's car before moving it, and use
-  other cars only as hints about the layout.
+- **Read a window edge where the glass's own reflections stop.** On the black car the tree reflections in the
+  rear window end at the glass edge; the pale band below them is the sky reflected in the deck. Reading the band
+  as glass, or the reflections as paint, put the edge millimetres off. A fresh critic's re-trace in two rear-left
+  photographs agreed within 0.4 mm and settled it. Triangulate a corner from three views of the owner's car before
+  moving it, and use other cars only as hints about the layout.
+
+## Round 20, R58: blind reviews of the boot end and rear window (after remark R57)
+
+- **A must-lose control must be wrong in every view.** A control that raised the window edge 1.5 mm everywhere
+  looked better than the candidate in a view where the candidate overshot, and both reviewers picked it. Build
+  controls that move away from the photograph in every camera of the set, such as a sag in the middle of the edge.
+- **At grazing angles a 2D trace does not fix the 3D edge.** The rear-left cameras see the deck at about 15°, so a
+  traced edge maps to very different 3D points depending on the assumed surface. Move the edge along the deck,
+  keep the side outline, and confirm with a second camera before building.
+- **Reviewers reward one crisp dark line at an edge.** A crisp lip line beat both a rounder hip and a lip with a
+  faint second line beside it. A convex surface cannot render that dark under studio lighting; it needs a face
+  turned away from the light, so keep the existing lip and remove only the defect next to it.
+- **A glass-coloured sliver reads on a dark car.** Moving the rear window's foot aft left a pale tongue in the side
+  view where the photograph shows nothing, because the real dark glass vanishes against black paint. Check every
+  camera for a new strip of a different material before blind review.
