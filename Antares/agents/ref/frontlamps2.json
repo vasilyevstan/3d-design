@@ -1,0 +1,84 @@
+{
+ "note": "R60 candidate F2 (catalogue 65 C65-07, indicator part only): Step 162 plus the R59 fine indicator ribs alone (blind R59: the one clear gain). Headlamp lens, bezel, grille and every other object stay Step 162. Coordinates in model mm, z up. Photo numbers are derived statistics and hand boxes in native px of the owner's photographs (not in the repo).",
+ "base_indicator_hash": "1fbe026be54ae741b5e8a36d0683495324da428d99e5c719f3e451bdac1addfd",
+ "ribs": {
+  "note": "Indicator: fine dark rib lines between and through the four Step 147 bands (P67 four bands kept), giving the photograph's 8-9 fine ribs. Front faces (outer_rule of indicatorlight.json) of every class move to private '<class> ribs' copies carrying one packed image through UV map 'ribs'.",
+  "object": "indicator",
+  "uv": "ribs",
+  "image": "Indicator ribs",
+  "suffix": " ribs",
+  "texel_mm": 0.01,
+  "z": [
+   17.4,
+   22.0
+  ],
+  "phase_mm": 18.0,
+  "pitch_mm": 0.45,
+  "line_mm": 0.09,
+  "soft": 0.03,
+  "f": 0.66,
+  "dot": 0.3,
+  "nz": 0.8,
+  "cap_linear": 0.97,
+  "classes": [
+   "Crystal indicatorlight",
+   "Optic band indicatorlight"
+  ]
+ },
+ "controls": {
+  "coarse": {
+   "note": "the candidate with its fine ribs replaced by coarse dark bands at the Step 147 band pitch (same rib darkness)",
+   "pitch_mm": 0.9,
+   "line_mm": 0.3
+  },
+  "bright": {
+   "note": "rib lines lighter than the lens and the lens lifted: washed-out, too-bright ribs",
+   "f": 1.12,
+   "gain": 1.12
+  }
+ },
+ "gates": {
+  "note": "per view, inside the indicator (model: faces of the two indicatorlight classes and their rib copies, ID pass; photo: a hand box inside the lens), high-pass each column (L minus a masked 1-D gaussian, sigma 5 px at native), mean autocorrelation over columns: period = first peak; contrast = std of the high-passed L; tone = mean L. 'whole' = the same at whole-car size (x 1200/3072); periods are given in native-equivalent px. Step 162's four coarse bands give a period about twice the photo's.",
+  "ref_h": 2274,
+  "sigma_px": 5,
+  "erode_px": 3,
+  "min_rows": 40,
+  "min_lag_px": 4,
+  "max_lag_px": 60,
+  "ac_min": 0.05,
+  "period_tol": 0.25,
+  "std_ratio": [
+   0.5,
+   1.5
+  ],
+  "tone_tol": 8,
+  "views": {
+   "photo-front": {
+    "photo": "photo-front.png",
+    "photo_box": [
+     1680,
+     1330,
+     1790,
+     1455
+    ],
+    "model_cols": [
+     1660,
+     1800
+    ]
+   },
+   "green-side": {
+    "photo": "green-side.jpg",
+    "photo_box": [
+     1110,
+     1830,
+     1230,
+     1950
+    ],
+    "model_cols": [
+     1050,
+     1300
+    ]
+   }
+  }
+ }
+}

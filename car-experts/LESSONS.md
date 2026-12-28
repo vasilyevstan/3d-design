@@ -527,3 +527,12 @@ of the matching section, with the candidate and the evidence.
   photograph's own colours.
 - **Keep the blind README free of cue lists.** Naming what changed (lens structure, slat tone) steers the reviewers;
   give view, crop, scale and scope only.
+
+## Round 20, R60: keep the liked part of a lost candidate
+
+- **Split a lost candidate by what the reviewers liked.** The R59 front-lamp candidate (striped headlamp lens,
+  body-colour grille slats, fine indicator ribs) lost 2–7, and both reviewers picked a flat-lens and a white-slat
+  control over it; their notes praised only the indicator ribs. Rebuilt as the ribs alone, it won 8–0 with both.
+- **Controls show the next step.** Both reviewers slightly preferred the coarse-band control over the fine dark lines at
+  4×: the photographs' ribs are shaded shelves, not inscribed lines. Record that as the next item rather than
+  holding a winning change back.
