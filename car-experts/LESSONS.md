@@ -557,3 +557,13 @@ of the matching section, with the candidate and the evidence.
   groove), which won 8–0 and 7–1.
 - **Base checks should hash geometry, not every mesh attribute.** The shut script hashed vertices, loops, material
   indices and placement only, so it built unchanged on top of the later paint-gloss step, which had added a UV map.
+
+## Round 20, R60: mirror sail
+
+- **Split again when one part of a pair loses.** The sail plus a wider windscreen header seal went 5–1 and 5–4, with the
+  thin-header must-lose picked; the sail alone went 3–0 with both. Rebuilding the liked part alone is cheap and keeps
+  the step clean.
+- **Black in a photograph is often grey.** Glossy black trim reflects the sky; measure its value against the glass
+  beside it rather than painting it pure black.
+- **Keep cue words out of the blind scope.** A scope that says "black triangle" tells the reviewer which side is right;
+  write "door corner under the mirror".

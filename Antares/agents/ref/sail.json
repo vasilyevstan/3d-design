@@ -1,0 +1,170 @@
+{
+ "item": "C65-11 (R65 catalogue): black door sail under the mirror (sail only; windscreen seal as Step 162)",
+ "base": {
+  "tub": "858a87b8e3b4c7338c3a92fb3f967eed0015d23c429e5faaf463d715df8c1e3f"
+ },
+ "views": [
+  "photo-front",
+  "photo-side",
+  "green-side",
+  "silver-front-left"
+ ],
+ "photo_dir": "../../../../3d_design-antares/Antares/agents/ref/photos",
+ "photos": {
+  "photo-front": "photo-front.png",
+  "photo-side": "photo-side.png",
+  "green-side": "green-side.jpg",
+  "silver-front-left": "silver-front-left.jpg"
+ },
+ "sail": {
+  "x_rear": -22.95,
+  "slope": 0.0,
+  "z_ref": 30.0,
+  "x_front": -31.0,
+  "y_min": 18.0,
+  "z_min": 25.0,
+  "z_max": 36.0,
+  "note": "front-door glass faces (|normal y| > 0.6) ahead of x = x_rear + slope (z - z_ref); rear edge set to photo-side x 1343-1345 (near-vertical, rows 880-888)",
+  "big_mm": 3.0
+ },
+ "gates": {
+  "header": [
+   {
+    "view": "photo-front",
+    "col": 1300,
+    "win": [
+     400,
+     520
+    ]
+   },
+   {
+    "view": "photo-front",
+    "col": 1700,
+    "win": [
+     400,
+     520
+    ]
+   },
+   {
+    "view": "green-side",
+    "col": 1950,
+    "win": [
+     950,
+     1100
+    ]
+   },
+   {
+    "view": "green-side",
+    "col": 2050,
+    "win": [
+     950,
+     1100
+    ]
+   },
+   {
+    "view": "silver-front-left",
+    "col": 2100,
+    "win": [
+     520,
+     700
+    ]
+   }
+  ],
+  "pillar_tol": 1,
+  "pillar": [
+   {
+    "view": "photo-front",
+    "row": 600,
+    "win": [
+     1080,
+     1160
+    ]
+   },
+   {
+    "view": "photo-front",
+    "row": 600,
+    "win": [
+     2080,
+     2160
+    ]
+   },
+   {
+    "view": "green-side",
+    "row": 1150,
+    "win": [
+     1640,
+     1710
+    ]
+   },
+   {
+    "view": "green-side",
+    "row": 1150,
+    "win": [
+     2210,
+     2280
+    ]
+   },
+   {
+    "view": "silver-front-left",
+    "row": 700,
+    "win": [
+     1900,
+     1980
+    ]
+   },
+   {
+    "view": "silver-front-left",
+    "row": 700,
+    "win": [
+     2810,
+     2890
+    ]
+   }
+  ],
+  "sail": {
+   "view": "photo-side",
+   "rows": [
+    880,
+    888
+   ],
+   "photo_rear_x": [
+    1345,
+    1343
+   ],
+   "x_win": [
+    1250,
+    1420
+   ],
+   "tol_px": 4
+  },
+  "sail_colour": [
+   {
+    "view": "photo-side",
+    "box": [
+     1330,
+     884,
+     1342,
+     894
+    ],
+    "glass": [
+     1356,
+     878,
+     1376,
+     890
+    ],
+    "max_ratio": 0.85,
+    "max_g_minus_r": 6
+   }
+  ],
+  "untouched": [
+   "body",
+   "front surround",
+   "win_return",
+   "mirror",
+   "mirror_neck",
+   "mirror_glass",
+   "sail_base",
+   "dlo_chrome"
+  ]
+ }
+}
