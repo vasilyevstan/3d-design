@@ -549,3 +549,11 @@ of the matching section, with the candidate and the evidence.
   visible change.
 - **A step that derives from geometry must be re-runnable.** The gloss script checks only the paint colour, rebuilds its
   own image and UV map, and runs last; a whole-file hash check would have blocked every later step.
+
+## Round 20, R60: shut lines
+
+- **Measure what is actually wrong before widening.** The catalogue read the photo shuts as 0.46 mm wide; measured as
+  full width at half depth they were 0.12–0.17 mm, like the model's. The fix was darkness (a thin black ribbon over the
+  groove), which won 8–0 and 7–1.
+- **Base checks should hash geometry, not every mesh attribute.** The shut script hashed vertices, loops, material
+  indices and placement only, so it built unchanged on top of the later paint-gloss step, which had added a UV map.
