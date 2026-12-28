@@ -161,8 +161,13 @@ fv = np.vstack([v for v, _ in fore.values()])
 keel_f = float(fv[:, 2].min())
 x0, x1 = fv[:, 0].min() - 1, fv[:, 0].max() + 1
 ym = np.abs(fv[:, 1]).max() + 1
+key_extension=float(opt.get("am22-cut","0"))
+assert key_extension in (0.,1.)
+if key_extension:
+    assert float(opt.get("am22","0"))==0.
+    LOG["am22_cut"]=key_extension
 blk = [G.box(x0, x1, -ym, ym, zb, fv[:, 2].max() + 1)
-       - G.box(G.X_CUT + 0.2, G.X_CUT + 19, G.KEY_Y - 0.7, G.KEY_Y + 0.7, zb - 1, G.KEY_Z - G.KEY_H / 2 + 0.35)]   # J1: support only under the male flat (C31b: at KEY_Y)
+       - G.box(G.X_CUT + 0.2, G.X_CUT + 19 + key_extension, G.KEY_Y - 0.7, G.KEY_Y + 0.7, zb - 1, G.KEY_Z - G.KEY_H / 2 + 0.35)]   # J1: support only under the male flat (C31b: at KEY_Y)
 sock_log = {}
 for g in G.UNITS:                              # C31 gear sockets (c31geo.socket_cut voids) + 0.30 apron, 0.65 below
     void, _, _ = C.socket_cut(g)
@@ -185,6 +190,13 @@ if CG_MOD != "0":
     p1_parts["Fuselage_Fore-cg_mod.stl"] = {"sparse_infill_density": dens, "sparse_infill_pattern": "zig-zag"}
     LOG["cg_mod"] = dict(x=[float(cx0), float(cx1)], density=dens, z0=keel_f + 0.8, cad_vol=round(cgm.volume(), 2))
 yaw, bm = P["Fuselage_Fore"]
+if "am22" in opt:
+    # Move the entire fore object including blockers, enforcer and modifiers.
+    # The prime tower is a fixed process setting (SURR-SET).
+    axis=float(opt["am22"])
+    assert axis in (.4,-.4,.8,-.8,0.)
+    bm=np.array(bm)+axis*X.rz(yaw)[:2,0]
+    LOG["am22"]=axis
 add_object(1, "Fuselage_Fore", fore, X.rz(yaw), bbmin=bm, settings=dict(BODY_SET), mods=mods, parts_spec=p1_parts)
 
 # ------------------------------------------------------------------ P2 aft body
@@ -245,7 +257,22 @@ LOG["p2_profile"] = dict(mode=P2MODE, object_id=pid, aft_obj=o2, crown_aircraft_
                          pts=prof if P2MODE != "flat" else None, key_z=G.KEY_Z)
 
 # ------------------------------------------------------------------ P3 archive objects (FINAL-I primary recipe, C31 meshes)
-plates.append(dict(plate_name="C31 747 1:160 - P3 wings and powerplants (8 mm LE brim)", need_arrange=False, objects=[]))
+am7=opt.get("am7")
+if am7 in ("b","a"):
+    import c31p3brim as B
+    import shapely as sh
+    B.MESHES=KIT
+    B.SRC=P3PLACE.parent/"p3base.3mf"
+    mort=B.mortise_footprints()
+    roots=B.pylon_root_footprints()
+    for w in B.WINGS:
+        R,t=B.bed_xform(w)
+        vs=np.vstack([v for v,f in group(w).values()])
+        key=vs[np.abs(vs[:,1])<39.749]
+        tongue=sh.convex_hull(sh.multipoints((key@R.T+t)[:,:2]))
+        keep=sh.union_all([tongue,roots[w],*[p for n,p in mort[w]]]).buffer(.35)
+        (work/(w+".wkb")).write_bytes(keep.wkb)
+plates.append(dict(plate_name="747 1:160 - P3 wings and powerplants"+(" (tongue stock)" if "am17" in opt else " (snug support)" if am7 and am7!="seam" else " (8 mm LE brim)"), need_arrange=False, objects=[]))
 SKIP_P = {"name", "matrix", "source_file", "source_object_id", "source_volume_id", "source_offset_x", "source_offset_y",
           "source_offset_z", "extruder"}
 
@@ -273,6 +300,38 @@ def archive_objects(prj, plate):
 
 p3_log = {}
 for o in archive_objects(P3PRJ, 3):
+    if "am17" in opt and o["name"] in ("Wing_L","Wing_R"):
+        assert am7=="seam" and len(o["parts"])==1
+        from c32stock import stock
+        pt=o["parts"][0]
+        enforce=opt["am17"]=="enforcer"
+        if "am21" in opt:
+            assert enforce and float(opt["am21"]) in (.20,1.)
+            o["settings"]["filter_out_gap_fill"]=opt["am21"]
+        V,F,record=stock(o["name"],pt["V"],pt["F"],1. if enforce else float(opt["am17"]))
+        if enforce:
+            record.update(enforcer=True,top=.44)
+            o["settings"].update(enable_support="1",support_type="normal(manual)",support_style="snug",
+                support_on_build_plate_only="1",support_top_z_distance="0.24",support_object_xy_distance="0.35",
+                support_interface_top_layers="2",support_interface_spacing="0",support_filament="3",support_interface_filament="3")
+        LOG.setdefault("bar",{})[o["name"]]=record
+        o["parts"].append(dict(part=o["name"]+"_stock",subtype="support_enforcer" if enforce else "normal_part",
+                               extruder=pt["extruder"],settings={},V=V,F=F))
+    if am7 and am7!="seam" and o["name"] in ("Wing_L","Wing_R"):
+        o["settings"].update(enable_support="1",support_type="normal(auto)",support_style="snug",
+            support_on_build_plate_only="1",support_threshold_angle="45",
+            support_top_z_distance="0.20",support_bottom_z_distance="0.20",support_object_xy_distance="0.35",
+            support_interface_top_layers="2",support_interface_spacing="0.50",raft_layers="0" if am7=="bare" else "2",
+            raft_contact_distance="0.20",brim_type="no_brim",brim_width="0",elefant_foot_compensation="0")
+        if am7 in ("a","b"):
+            o["settings"].update(raft_layers="2" if am7=="a" else "0",
+                support_interface_spacing="0",support_filament="0",support_interface_filament="0",
+                raft_first_layer_density="100%")
+            V,F=B._prism(sh.from_wkb((work/(o["name"]+".wkb")).read_bytes()),0.,11.)
+            o["parts"].append(dict(part=o["name"]+"_keep",subtype="support_blocker",
+                                  extruder=o["extruder"],settings={},V=V,F=F))
+    elif am7 in ("all","a"):
+        o["settings"].update(raft_layers="2",raft_contact_distance="0.20",brim_type="no_brim",brim_width="0")
     oid[0] += 1
     i = oid[0]
     pspec = {}
@@ -333,8 +392,8 @@ def archive_dir(plate, d, tag, title):
     return {sp: str(d) for sp in remap.values()}
 
 
-archive_dir(5, P5DIR, "P5", "C31 747 1:160 - P5 landing gear (0.16; trucks upright, legs side-down)")
-archive_dir(6, PJTDIR, "PJT", "C31 747 1:160 - PJ-T31 truck proof (mono white; print FIRST)")
+archive_dir(5, P5DIR, "P5", "747 1:160 - P5 captive upright landing gear" if geo.get("c32_wing") else "C31 747 1:160 - P5 landing gear (0.16; trucks upright, legs side-down)")
+archive_dir(6, PJTDIR, "PJT", "747 1:160 - PJ-T32 captive proof (mono white; print FIRST)" if geo.get("c32_wing") else "C31 747 1:160 - PJ-T31 truck proof (mono white; print FIRST)")
 
 # ------------------------------------------------------------------ P7 PJ-S31 seam proof (fore stub -45 as P1, aft stub 0 as P2)
 plates.append(dict(plate_name="C31 747 1:160 - PJ-S31 seam proof (mono white; print SECOND)", need_arrange=False, objects=[]))

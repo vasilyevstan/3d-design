@@ -10,9 +10,14 @@ Controls (must FAIL), self-contained on the same bytes: 0.00/side receiver (male
 controls; the anchor synthetics; a 19.0 pocket; C-E2 / C-E3 / road A / road B / 3 mm bins.  C30-frame detector controls (C-E1 wide
 blocker hole, G12 1.0 neck, pc-hex no-support hex) run in a K = 1.0 subprocess (c31seamctl.py) on their C30 jobs (key absolute).
 usage: c31kitseam.py P1_3MF P2_3MF P7_3MF SLICE_JSON OUT_JSON [--predecessor P1,P2,P7,SLICE_JSON]  (C31b: mandatory when proof6 is absent)
+  --c32: use the stricter KIT clearance, full-bin FF6 and live AM32 controls.
+  A new re-slice can be proofed before it is approved for pack with --c32-p1-sha=HEX;
+  this must also match SLICE_JSON and does not change the pack's pinned bytes.
+  C32_SEAM_WORKERS=N schedules complete course groups; all backing rows remain visible.
 """
 import c31paths as CP  # noqa: E402  (C31b: configurable scratch roots)
 import json
+import os
 import re
 import subprocess
 import sys
@@ -27,6 +32,7 @@ P1, P2, P7, SJ, OUTJ = map(Path, sys.argv[1:6])
 _OPT = sys.argv[6:]
 PRED = _OPT[_OPT.index("--predecessor") + 1].split(",") if "--predecessor" in _OPT else None
 PRED_RUN = "--predecessor-run" in _OPT
+C32 = "--c32" in _OPT
 PROOF_C30 = str(CP.c30("build/proof6"))
 sys.argv = [sys.argv[0], PROOF_C30]
 sys.path.insert(0, str(Path(__file__).parent))
@@ -36,6 +42,32 @@ import c30geo as G  # noqa: E402
 import c31relief as RB  # noqa: E402  (D-C31b-KEY1W-BR G5-RELIEF-BRIDGE)
 
 lay = json.loads(SJ.read_text())["layout"]
+
+
+def full_runs(R, mask):
+    """Partition only the tested courses, never the backing data or a chain.
+
+    The detector enumerates courses from R (including the untested ones)
+    and chains from the selected rows of ONE course. Thus each task sees
+    the identical previous model course, complete support window and file
+    ordering as in the serial replay. Merge in ascending Z, as in C30.
+    """
+    workers = int(os.getenv("C32_SEAM_WORKERS", "1")) if C32 or PRED_RUN else 1
+    if workers <= 1:
+        return P.unbacked_runs(R, mask)
+    from concurrent.futures import ThreadPoolExecutor
+    z = np.round(R["ztop"], 4)
+    levels = np.unique(z[mask])
+    if not len(levels):
+        return P.unbacked_runs(R, mask)
+    groups = np.array_split(levels, min(4 * workers, len(levels)))
+    assert np.array_equal(np.concatenate(groups), levels)
+
+    def run(levels):
+        return P.unbacked_runs(R, mask & (z >= levels[0]) & (z <= levels[-1]))
+
+    with ThreadPoolExecutor(workers) as pool:
+        return [row for block in pool.map(run, groups) for row in block]
 
 
 def single_mask(R, obj_name):
@@ -253,7 +285,7 @@ def c04_controls(prefix, R1, fore, d_f, kf):
 
     def ub_row(R):
         m = single_mask(R, fore)
-        runs = [r for r in P.unbacked_runs(R, m & ~P.feat_mask(R, ("Sparse infill",))) if P.run_in(r, COND_F, d_f, zs)]
+        runs = [r for r in full_runs(R, m & ~P.feat_mask(R, ("Sparse infill",))) if P.run_in(r, COND_F, d_f, zs)]
         return P.run_verdict(runs)
     v0, vc = ub_row(Rf), ub_row(Rm)
     out["c"] = dict(rows=int(sk.sum()), base=v0["worst_run"], worst=vc["worst_run"], ok=vc["ok"])
@@ -328,13 +360,24 @@ def job(prefix, R1, fore, R2, aft):
     kf = Q.key_measure(R1, fore, None, d_f, None)
     ka = Q.key_measure(R2, None, aft, None, d_a)
     k = {**kf, **ka}
-    cv = Q.clearance_verdict(k)
+    am25 = C32 and prefix == "KIT"
+    cv = Q.clearance_verdict(k,lo=.10 if am25 else .08)
     res = dict(key={a: b for a, b in k.items() if a not in ("male_w", "rec", "_ctx")}, clearance=cv.pop("cl"), clearance_inventory=cv)
-    Q.gate(f"{prefix} G5 key clearance 0.08-0.15/side, full 6 x {Q.KEY_INV[1]} station/course inventory ({12 * Q.KEY_INV[1]} sides)", cv["ok"], Q.clearance_msg(cv))
+    Q.gate(f"{prefix} G5 key clearance {'.10' if am25 else '0.08'}-0.15/side, full 6 x {Q.KEY_INV[1]} station/course inventory ({12 * Q.KEY_INV[1]} sides)", cv["ok"], Q.clearance_msg(cv))
     spare = k["pocket_depth"] - k["male_len"]
     Q.gate(f"{prefix} G5 engagement >= 18.0, pocket spare >= 0.60", k["engagement"] >= 18.0 and spare >= 0.60,
            f"engagement {k['engagement']:.3f} male {k['male_len']:.3f} pocket {k['pocket_depth']:.3f} spare {spare:.3f}")
-    Q.gate_sup(f"{prefix} G5-sup", k)
+    original_sup = Q.sup_ok
+    if am25:
+        import c32key
+        pins = [a.partition("=")[2] for a in _OPT if a.startswith("--c32-p1-sha=")]
+        assert len(pins) <= 1
+        if pins:
+            assert re.fullmatch(r"[0-9a-f]{64}", pins[0])
+            assert pins[0] == json.loads(SJ.read_text())["slices"]["1"]["sha256"]
+        Q.sup_ok = c32key.am25(k,cv,P1,pins[0] if pins else None)
+    else:
+        Q.gate_sup(f"{prefix} G5-sup", k)
     ub = {}
     # D-C31b-KEY1W-BR: the relief-closing Bridge-role roads of the receiver leave the <= 4.0 row for G5-RELIEF-BRIDGE (c31relief)
     Rf_ = obj_rows(R1, fore)
@@ -350,7 +393,7 @@ def job(prefix, R1, fore, R2, aft):
         zs = bed_z(R)
         Ro = obj_rows(R, nm)          # this object's rows only (P7 holds both stubs in one frame; P1/P2 unchanged)
         m = single_mask(Ro, nm)
-        allr = P.unbacked_runs(Ro, m & ~P.feat_mask(Ro, ("Sparse infill",)) & (~E_aft if nm == aft else True))
+        allr = full_runs(Ro, m & ~P.feat_mask(Ro, ("Sparse infill",)) & (~E_aft if nm == aft else True))
         runs = [r for r in allr if P.run_in(r, cond, d, zs)]
         if nm == aft:    # D-C31b-KEY1W-BR-1: the relief-closing course's butt-face perimeter (mouth) runs -> G5-RELIEF-BRIDGE
             runs, mouth_ub, mouth_matched = RB.mouth_split(Ro, m & ~P.feat_mask(Ro, ("Sparse infill",)) & ~E_aft, d, zs, zcl_aft, runs)
@@ -401,6 +444,7 @@ def job(prefix, R1, fore, R2, aft):
     Q.control(f"{prefix} G5 19.0 pocket", not (k["engagement"] >= 18.0 and sp19 >= 0.60), f"spare {sp19:.3f}")
     res["ff6_controls"] = Q.ff6_controls(prefix, R1, kf)
     res["finall"] = finall_lines(prefix, R1, fore, d_f, k, cv, n_inv)
+    Q.sup_ok = original_sup
     return res, d_f, d_a
 
 
@@ -433,15 +477,32 @@ def finall_lines(prefix, R1, fore, d_f, k, cv, n_inv):
         fn(R)
         return R
 
-    def lat(R):
-        R["y0"] = np.where(top, R["y0"] + 0.45, R["y0"]); R["y1"] = np.where(top, R["y1"] + 0.45, R["y1"])
+    def lat(R, dy=.45):
+        for col in ("y0", "y1"):
+            R[col][top] += dy
 
     def trunc(R):
         R["x0"] = np.where(top, np.minimum(R["x0"], X + 12.0), R["x0"]); R["x1"] = np.where(top, np.minimum(R["x1"], X + 12.0), R["x1"])
 
+    lateral = (("L-c3 top interface line moved +0.45 in y", lat),)
+    if C32 and prefix == "KIT":
+        # AM32: size the displacement on the actual P1 contact band.
+        hw = k["support_contact_hw"]
+        step = float(np.ceil((2*hw + .10)*20)/20)
+        assert hw > 0 and top.any()
+        info = ub_key(mut(lat), fore, d_f, zs)
+        out["sensitivity"] = dict(hw=hw, step=step, legacy=info)
+        Q.line("INFO", "KIT L-c3 +0.45 sensitivity only", True,
+               f"live hw {hw}, shift ±{step:.2f}, +.45 worst {info['worst_run']} "
+               f"floating {info['n_floating']} long {info['n_long']}")
+        lateral = tuple((f"L-c3' all top interface lines moved {dy:+.2f} in y",
+                         lambda R, dy=dy: lat(R,dy)) for dy in (step,-step))
+        if os.environ.get("C33_FROZEN") and abs(step-1.05)>1.e-8:
+            lateral += tuple((f"L-c3' C33 fixed displacement {dy:+.2f} in y",
+                              lambda R, dy=dy: lat(R,dy)) for dy in (1.05,-1.05))
     ctls = (("L-c1 key-window support stack one layer lower (gap 2L)", lambda R: R.__setitem__("ztop", np.where(sk, R["ztop"] - LAYER, R["ztop"]))),
             ("L-c2 top interface line deleted", lambda R: R.__setitem__("feat", np.where(top, -1, R["feat"]))),
-            ("L-c3 top interface line moved +0.45 in y", lat),
+            *lateral,
             ("L-c4 top interface line cut short at X_CUT + 12", trunc))
     Q.line("INFO", f"{prefix} L-c construction", True, f"key-window support rows {int(sk.sum())}, top course air z {ztop:.4f} "
            f"(kb {KB:.4f}) rows {int(top.sum())}")
@@ -474,6 +535,41 @@ def finall_lines(prefix, R1, fore, d_f, k, cv, n_inv):
     return out
 
 
+if "--lc3-probe" in _OPT:
+    # Focused AM25 diagnostic for the approval record; not a substitute
+    # for the full 15-row seam gate. Apply the *same* L-c3 displacement
+    # to both support detectors and report actual contact at the flank.
+    Rf = P.load(P1, 1)
+    fore = "Fuselage_Fore"
+    d = to_aircraft(Rf, np.ones(len(Rf["x0"]), bool), fore)
+    zs = bed_z(Rf)
+    sk, top, zt = key_support(Rf, d, zs)
+    rows = []
+    hw = Q.support_contact(Rf, single_mask(Rf, fore), d, zs)["support_contact_hw"]
+    step = np.ceil((2*hw + .10)*20)/20
+    for dy in (0., .45, step, -step):
+        R = dict(Rf)
+        for v in ("y0", "y1"):
+            R[v] = np.where(top, Rf[v] + dy, Rf[v])
+        test = ub_key(R, fore, d, zs)
+        contact = Q.support_contact(R, single_mask(R, fore), d, zs)
+        row = (f'INFO L-c3 {dy:+.2f} Y: {top.sum()} top roads, y '
+               f'{min(R[v][top].min() for v in ("y0","y1")):.5f}..'
+               f'{max(R[v][top].max() for v in ("y0","y1")):.5f}, '
+               f'unbacked ok={test["ok"]} worst {test["worst_run"]}, '
+               f'floating {test["n_floating"]} long {test["n_long"]}; {Q.sup_msg(contact)}')
+        print(row,flush=True)
+        rows.append(row)
+    OUTJ.write_text("\n".join(rows)+"\n")
+    sys.exit(0)
+
+if C32:
+    from concurrent.futures import ThreadPoolExecutor
+    assert PRED and not PRED_RUN
+    po = OUTJ.parent / "predecessor" / "kitseam_pred.json"
+    worker = ThreadPoolExecutor(1)
+    predecessor = worker.submit(subprocess.run, [sys.executable, "-W", "ignore", __file__, *PRED, str(po), "--predecessor-run"],
+                                capture_output=True, text=True)
 R1 = P.load(P1, 1)
 R2 = P.load(P2, 2)
 RES["KIT"], dkf, dka = job("KIT", R1, "Fuselage_Fore", R2, "Fuselage_Aft")
@@ -511,7 +607,11 @@ elif HAVE_C30:
         ctl_err = f"c31seamctl rc {cp.returncode}: {cp.stderr[-500:]}"
 elif PRED:
     po = OUTJ.parent / "predecessor" / "kitseam_pred.json"
-    cp = subprocess.run([sys.executable, "-W", "ignore", __file__, *PRED, str(po), "--predecessor-run"], capture_output=True, text=True)
+    if C32:
+        cp = predecessor.result()
+        worker.shutdown()
+    else:
+        cp = subprocess.run([sys.executable, "-W", "ignore", __file__, *PRED, str(po), "--predecessor-run"], capture_output=True, text=True)
     pl = [s for s in cp.stdout.splitlines() if s.startswith("GATE")]
     (OUTJ.parent / "predecessor").mkdir(parents=True, exist_ok=True)
     (OUTJ.parent / "predecessor" / "kitseam_pred.log").write_text(cp.stdout + cp.stderr)

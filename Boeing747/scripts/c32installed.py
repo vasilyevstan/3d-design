@@ -17,6 +17,12 @@ def hashes(folder):
             for p in sorted(folder.rglob("*.stl"))}
 
 
+def seam_datum(d):
+    import c30geo as G
+    assert G.X_CUT==119.5*d["scale"]
+    d["x_cut"]=G.X_CUT
+
+
 def install(air,p5,dst):
     os.environ.update(C31_BASE_GEO=str(air/"geometry.json"),C31_K="1.25")
     import c31geo as C
@@ -26,6 +32,13 @@ def install(air,p5,dst):
     shutil.copytree(air/"stl",dst/"stl")
     shutil.copyfile(air/"stand31.json",dst/"stand31.json")
     d=json.loads((air/"geometry.json").read_text())
+    frozen=os.environ.get("C33_FROZEN")
+    if frozen:
+        locked=json.loads(Path(frozen).read_text())["installed"]
+        assert hashes(air/"stl")==locked and d.pop("diagnostic_only")
+        d.pop("pose_reference")
+        d["c33"]="F1d AM4"
+        seam_datum(d)
     p5info=json.loads((p5/"trial.json").read_text())
     import upright_travel as Tsolve
     travel=Tsolve.bound(p5,json.loads((p5/"travel.json").read_text()))
@@ -71,9 +84,23 @@ def install(air,p5,dst):
             verts=v*[-1.,-1.,1.]+[u["X"],u["Y"],u["Z0"]]
             if src=="upright": verts[:,2]-=p["leg_shift"]
             path=dst/"stl"/row["stl"]
-            U.SL.write_stl(path,verts,f)
+            if not frozen:
+                U.SL.write_stl(path,verts,f)
             exported=trimesh.load(path,process=False)
-            assert abs(exported.triangles-verts[f]).max()<.00001
+            if frozen:
+                # The inverse installation of B7 can permute triangle
+                # order. Compare every oriented triangle, not just a
+                # point cloud, without writing the frozen surface again.
+                from scipy.spatial import cKDTree
+                placed=verts[f].astype("f").astype(float)
+                actual_faces=exported.triangles
+                assert placed.shape==actual_faces.shape
+                def index(t):
+                    return cKDTree(np.concatenate([np.roll(t,h,axis=1) for h in range(3)]).reshape(-1,9))
+                assert max(index(t).query(q.reshape(-1,9),p=np.inf)[0].max()
+                           for t,q in ((placed,actual_faces),(actual_faces,placed)))<.00001
+            else:
+                assert abs(exported.triangles-verts[f]).max()<.00001
             part=load(path)
             assert part.volume()>0 and abs(part.volume()-data.volume)<.001
             row["volume_mm3"]=part.volume()
@@ -92,7 +119,7 @@ def install(air,p5,dst):
             return (stand^m).volume()
         sweep=[min(stand.min_gap(m,5) for m in (leg,moving,hanging)),sum(outsider(m) for m in (leg,moving,hanging))]
         intruder=outsider(moving.translate(np.array(d["stand31"]["pivot"])-pivot))
-        gate(key+" stand clearance",sweep[0]>=1.42077 and abs(sweep[1])<.0000005,
+        gate(key+" stand clearance",sweep[0]>=(3.84 if frozen else 1.42077) and abs(sweep[1])<.0000005,
              intruder<.0000005,f'min ≥{sweep[0]:.6f}, clash {sweep[1]:.9f}; pin at neck {intruder:.3f}')
         static.append((key,leg,moving,hanging))
         results.append(f'AM20 {key} R-C32-CAD table {level:.9f}, stand {touch:.9f} mm³, angle {a:.8f}, drop {pose["drop"]:.8f}')
@@ -106,6 +133,8 @@ def install(air,p5,dst):
                 n.startswith("Fuselage_Fore_") and int(n.split("_")[2]) in (1,2,3,4,5,19,22)))
     changed={n for n in before if allowed(n)}
     identical=lambda v:set(before)==set(v) and {n for n in before if before[n]!=v[n]}==changed
+    if frozen:
+        identical=lambda v:v==locked
     gate("G-B3 final" if d["c32_wing"] else "AM34 ID installed",
          identical(now),identical(dict(now,**{next(n for n in now if n.startswith("Gear_Nose_")):"changed"})),
          f'{len(now)} STLs, {len(actual)} changed, {len(now)-len(actual)} SHA unchanged incl modifiers; changed nose')

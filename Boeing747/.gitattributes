@@ -1,0 +1,3 @@
+# The installed mesh manifest seals the exact exported bytes, including
+# the ASCII wing headers and line endings. Do not convert them on checkout.
+stl/**/*.stl binary

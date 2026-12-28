@@ -34,7 +34,26 @@ def pair(fam, mode, variant=None, hand="L"):
     if mode == "wire":
         T = T + cyl_y(.50,0,0,-2.12,2.12)
         return T,L,Y,info,p
-    return captive(fam,T,L,Y,info,p,variant,hand)
+    T,L,Y,info,p=captive(fam,T,L,Y,info,p,variant,hand)
+    if fam=="wing" and os.environ.get("C33_FROZEN"):
+        # The ruled B7 shortening is not a re-generated leg of the same
+        # height. Undo installation on the frozen triangles, including
+        # the raised print datum. build() reflects R for the plate.
+        import trimesh
+        host=Path(os.environ["C31_BASE_GEO"])
+        key="Gear_"+hand+"_Wing"
+        name=json.loads(host.read_text())["parts"][key][0]["stl"]
+        file=host.parent/"stl"/name
+        fixed=json.loads(Path(os.environ["C33_FROZEN"]).read_text())["installed"]
+        assert hashlib.sha256(file.read_bytes()).hexdigest()==fixed[name]
+        u=C.unit_info(key)
+        m=trimesh.load(file)
+        v=(m.vertices-[u["X"],u["Y"],u["Z0"]])*[-1.,-1.,1.]
+        v[:,2]+=p["leg_shift"]
+        L=M(G.md.Mesh64(np.asarray(v),np.asarray(m.faces,dtype=np.uint64)))
+        if hand=="R": L=L.mirror((0,1,0))
+        assert abs(L.volume()-m.volume)<1.e-6 and len(L.decompose())==1
+    return T,L,Y,info,p
 
 
 def captive(fam,T,L,Y,info,p,variant=None,hand="L"):

@@ -710,3 +710,16 @@ model, the candidate and the evidence.
 - **Re-slicing one object moves the others.** Changing one truck STL made Bambu Studio reorder and nudge roads in untouched
   objects (Hausdorff 0.040 mm, |ΔE| 0.00116 mm). Gate STL identity plus a bounded road drift, and re-run every per-unit
   deposit gate on the new stream instead of inheriting it.
+
+### 747 C33 — lowered wing root
+
+- **Measure a junction on its visible union.** A buried fairing edge suggested a 1.86 mm step. Rays through
+  all installed colours found no new air gap and only 0.031 mm of adjacent step. Keep the failed trench as a control.
+- **Register a new loft to the released facets.** A nominal section can miss the printed skin. Intersect the
+  archived panel at the joint and check both seams, including the heels of tabs that start ahead of the edge.
+- **Test the ordinary rule before an exception.** The new tongue support removed the floating gap-fill road.
+  Require zero floaters there; exercise the one-road allowance and its controls on the archived defective stream.
+- **Base limits on the accepted baseline, not on a measurement or a guess.** A copied measurement (pull ≥ 4.0) and tighter
+  provisional margins (hang ≤ 0.40, pull ≥ 0.30) rejected a support tower that met the released C32 criteria and cost two
+  amendments. Check every new limit against the accepted plate first. Gate the deposited stock, not its CAD inset:
+  a thin 0.92 mm sliver printed 0.13 mm wider than designed.

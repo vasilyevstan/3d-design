@@ -1,5 +1,5 @@
 {
- "pack": "Boeing747.gcode.3mf",
+ "pack": "pack/Boeing747.gcode.3mf",
  "g1": true,
  "g14": true,
  "plates": {
@@ -7,19 +7,19 @@
    "edge_margin": 4.0469,
    "zmax": 51.38,
    "wrap_hits": 0,
-   "wrap_min_clearance": 94.77159,
+   "wrap_min_clearance": 85.9287,
    "ok": true,
    "objects": {
     "ok": true,
     "problems": [],
     "objects": {
      "Fuselage_Fore": {
-      "E": 52859.39,
+      "E": 56957.26,
       "inset": [
        0.211,
-       0.21,
-       0.209,
-       0.218
+       0.374,
+       0.374,
+       0.219
       ],
       "z": [
        0.98,
@@ -80,7 +80,7 @@
    ]
   },
   "3": {
-   "edge_margin": 0.3376,
+   "edge_margin": 0.3375,
    "zmax": 46.28,
    "wrap_hits": 0,
    "wrap_min_clearance": 15.46486,
@@ -90,11 +90,11 @@
     "problems": [],
     "objects": {
      "Engine_L_In": {
-      "E": 1341.99,
+      "E": 1341.83,
       "inset": [
        0.21,
        0.211,
-       0.211,
+       0.213,
        0.212
       ],
       "z": [
@@ -105,36 +105,6 @@
       "htop": 0.24
      },
      "Engine_L_Out": {
-      "E": 1371.65,
-      "inset": [
-       0.21,
-       0.211,
-       0.211,
-       0.212
-      ],
-      "z": [
-       0.2,
-       46.28
-      ],
-      "dtop": -0.0418,
-      "htop": 0.24
-     },
-     "Engine_R_In": {
-      "E": 1341.9,
-      "inset": [
-       0.21,
-       0.211,
-       0.211,
-       0.212
-      ],
-      "z": [
-       0.2,
-       45.56
-      ],
-      "dtop": -0.0397,
-      "htop": 0.24
-     },
-     "Engine_R_Out": {
       "E": 1371.66,
       "inset": [
        0.21,
@@ -149,34 +119,64 @@
       "dtop": -0.0418,
       "htop": 0.24
      },
-     "Wing_L": {
-      "E": 7315.32,
+     "Engine_R_In": {
+      "E": 1341.88,
       "inset": [
-       0.486,
-       0.225,
-       0.603,
-       0.235
+       0.21,
+       0.211,
+       0.211,
+       0.212
       ],
       "z": [
        0.2,
-       10.04
+       45.56
       ],
-      "dtop": -0.0421,
+      "dtop": -0.0397,
+      "htop": 0.24
+     },
+     "Engine_R_Out": {
+      "E": 1371.45,
+      "inset": [
+       0.21,
+       0.211,
+       0.213,
+       0.212
+      ],
+      "z": [
+       0.2,
+       46.28
+      ],
+      "dtop": -0.0418,
+      "htop": 0.24
+     },
+     "Wing_L": {
+      "E": 5097.29,
+      "inset": [
+       0.408,
+       0.225,
+       0.603,
+       0.275
+      ],
+      "z": [
+       0.2,
+       7.16
+      ],
+      "dtop": -0.1304,
       "htop": 0.24
      },
      "Wing_R": {
-      "E": 7317.18,
+      "E": 5103.54,
       "inset": [
-       0.486,
-       0.213,
+       0.408,
+       0.274,
        0.603,
        0.225
       ],
       "z": [
        0.2,
-       10.04
+       7.16
       ],
-      "dtop": -0.0421,
+      "dtop": -0.1304,
       "htop": 0.24
      }
     }
@@ -281,7 +281,7 @@
       "htop": 0.16
      },
      "wing_2": {
-      "E": 297.02,
+      "E": 287.88,
       "inset": [
        0.231,
        0.229,
@@ -290,13 +290,13 @@
       ],
       "z": [
        0.2,
-       27.4
+       24.2
       ],
       "dtop": -0.0268,
       "htop": 0.16
      },
      "wing_4": {
-      "E": 297.05,
+      "E": 287.89,
       "inset": [
        0.231,
        0.229,
@@ -305,7 +305,7 @@
       ],
       "z": [
        0.2,
-       27.4
+       24.2
       ],
       "dtop": -0.0268,
       "htop": 0.16
@@ -325,7 +325,7 @@
   },
   "6": {
    "edge_margin": 54.2942,
-   "zmax": 27.4,
+   "zmax": 24.2,
    "wrap_hits": 0,
    "wrap_min_clearance": 122.2201,
    "ok": true,
@@ -364,7 +364,7 @@
       "htop": 0.16
      },
      "wing_2": {
-      "E": 302.61,
+      "E": 293.48,
       "inset": [
        0.231,
        0.229,
@@ -373,13 +373,13 @@
       ],
       "z": [
        0.2,
-       27.4
+       24.2
       ],
       "dtop": -0.0268,
       "htop": 0.16
      },
      "wing_4": {
-      "E": 302.65,
+      "E": 293.48,
       "inset": [
        0.231,
        0.229,
@@ -388,7 +388,7 @@
       ],
       "z": [
        0.2,
-       27.4
+       24.2
       ],
       "dtop": -0.0268,
       "htop": 0.16
@@ -397,7 +397,7 @@
    },
    "g14": {
     "ok": true,
-    "detail": "first bed 0.2; raft lift 0.0; first model course 0.2; courses [0.16] (n 171)"
+    "detail": "first bed 0.2; raft lift 0.0; first model course 0.2; courses [0.16] (n 151)"
    },
    "tower": null
   },
@@ -461,7 +461,7 @@
   },
   "P3 edge deposit moved 25 mm outward": {
    "ok": false,
-   "detail": "edge margin -21.7203"
+   "detail": "edge margin -19.9963"
   },
   "P3 with Wing_R omitted from the names": {
    "ok": false,
@@ -477,7 +477,7 @@
   },
   "P3 container CAD not moved with its slice (layout -2.50 y)": {
    "ok": false,
-   "detail": "['Engine_L_In: moved (bbox inset [0.21, 2.711, 0.211, -2.288] outside (-0.05, 1.0))', 'Engine_L_Out: moved (bbox inset [0.21, 2.711, 0.211, -2.288] outside (-0.05, 1.0))']"
+   "detail": "['Engine_L_In: moved (bbox inset [0.21, 2.711, 0.213, -2.288] outside (-0.05, 1.0))', 'Engine_L_Out: moved (bbox inset [0.21, 2.711, 0.211, -2.288] outside (-0.05, 1.0))']"
   }
  },
  "g14_controls": {

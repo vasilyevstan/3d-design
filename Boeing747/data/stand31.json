@@ -50,7 +50,7 @@
    0.0022,
    35.7183
   ],
-  "cg_src": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_windows_aadffd12/build/run4/cg_shipped.json"
+  "cg_src": "5a2a2c6:Boeing747/data/stand31.json (original design CG; current balance in cg.json)"
  },
  "volume": 64452.725820631225,
  "stand_parts": 1,

@@ -1,6 +1,6 @@
-# Boeing 747-121(A/SF) — 1:160 kit (C32)
+# Boeing 747-121(A/SF) — 1:160 kit (C33)
 
-![The 747 on the removable white stand, aircraft pitched up 15°, trucks at their calculated stops](views/c32-stand.png)
+![The 747 on the removable white stand, aircraft pitched up 15°, trucks at their calculated stops](views/c33-stand.png)
 
 **Print PJ-T32 first (plate 6).** This white proof checks all four main units before you spend
 filament on the aircraft. Each leg prints upright with the truck already captive on a printed pin.
@@ -8,17 +8,19 @@ There is **no wire** to cut or thread. The four-wheel trucks tilt as units; indi
 The nose unit is fixed. **Physical status: NOT PASS.** Digital checks cannot establish free movement,
 retention or strength. Follow the [owner proof sheet](#owner-proof-sheet) before installation.
 
-**C32 scope: Part A only.** The new gear uses the original sockets on the
-[C31c airframe](https://github.com/vasilyevstan/3d-design/tree/6118e3d/Boeing747).
-The exposed wing strut is still **16.62 mm rather than 13.38 mm** at scale. Fixing that proportion
-requires a lower wing root and matching sockets, deferred to C33. Shorter legs alone leave the tyres in the air.
+**C33 lowers the wing root.** The exposed wing strut now measures **13.38 mm**, down from 16.62 mm
+on [C32](https://github.com/vasilyevstan/3d-design/tree/5a2a2c6/Boeing747). Both wing sockets sit
+3.20 mm lower and both legs are 3.20 mm shorter, so the tyres still reach the table. The inner wing now
+prints with the fore fuselage. **Do not mix C32 and C33 wings, fore sections or wing legs.**
+
+![C32 left and C33 right: matched stand, side, front overlay and rear views](views/c33-matched.jpg)
 
 The short upper deck follows Boeing's D6-58326 and photographs of the 747-121(A/SF). The
 [main-deck windows](views/c31c-windows.png) follow the passenger configuration: 72 left, 81 right
 and five door panes on each side. All 163 print flush, with no separate glazing. The left gap is for the
 cargo door. The four-colour model carries no titles, registration or logo. The fin has four stripes over a ring arc.
 At 441.6 × 372.8 × 120.8 mm the body exceeds the P2S bed diagonal, so it prints in two sections
-with a one-way glued key. Display it [on the table](views/c32-table.png) or on its 15° stand.
+with a one-way glued key. Display it [on the table](views/c33-table.png) or on its 15° stand.
 
 ## Plates and proof jobs
 
@@ -29,23 +31,36 @@ PJ-T32 replaces PJ-T31; no separate proof download or loose hinge parts are need
 
 | Item | What prints | Layers and recipe | Time | Filament | Changes (J-7 / seeded) | Cap (time / g / changes) | Status | SHA-256 |
 | --- | --- | --- | ---: | ---: | ---: | --- | --- | --- |
-| PJ-T32 | Plate 6: four captive main units, no nose | 0.16 mm after 0.20 first; mono white, modelled stock, no tower | 0:41:11 | 3.57 g | 0 / 0 | 1:15 / 15 / 0 | NOT PASS | `9037d6d0b64ede216430dbe1919b4ceab02d0ef22b875e0650141ae604166bb8` |
+| PJ-T32 | Plate 6: four captive main units, no nose | 0.16 mm after 0.20 first; mono white, modelled stock, no tower | 0:40:02 | 3.51 g | 0 / 0 | 1:15 / 15 / 0 | NOT PASS | `1cfe48bf9a4e80dcac54c48864d7a655aeccf24c992c327c77bb6467d47f4047` |
 | PJ-S31 | Plate 7: fore key and aft sleeve samples cut from the kit seam | 0.24 mm after 0.20 first; two-layer raft, tree supports, solid keys; mono white | 0:51:05 | 25.62 g | 0 / 0 | 1:15 / 30 / 0 | NOT PASS | `fa3da13b2fb490f016b0ed53888593067ea8436f0fc78e32c8fc343c9e7c944c` |
-| 1 | Fore fuselage with male key | 0.24 mm after 0.20 first; two-layer raft, tree supports from bed, solid zig-zag key, prime tower | 9:27:39 | 251.27 g | 180 / 181 | 9:50 / 270 / 185 | NOT PASS | `7410bb897047b71e2163267e51b28ab845c554e33d8ca6a471ce4299b18c5fd2` |
+| 1 | Fore fuselage, inner wings and male key | 0.24 mm after 0.20 first; two-layer raft, tree supports from bed, solid zig-zag key, prime tower | 10:09:36 | 264.46 g | 182 / 183 | 10:55 / 285 / 199 | NOT PASS | `cef765f3bf4b4698403fb4399a745cdf05b799c9378d8e7063fd2bdcb3284fc7` |
 | 2 | Aft fuselage, fin and tailplanes | 0.24 mm, 0.28 above object z 44.40; two-layer raft, tree supports, solid zig-zag sleeve, prime tower | 20:02:45 | 368.91 g | 601 / 602 | 23:00 / 420 / 700 | NOT PASS | `93d91c7e30738ab366e86f3901283f5543662c10abdc3d22fc81a8b3aa6f3930` |
-| 3 | Both wings and four engines | 0.24 mm after 0.20 first; wings 8 mm outer brim, zero gap; engines 2 mm brim; prime tower | 5:25:50 | 114.09 g | 114 / 115 | 6:15 / 128 / 125 | NOT PASS | `0ba9eb54800ceea9fb06cf3dbc7dd78e89b8d3df966e59b261037e3788f68131` |
+| 3 | Both outer panels and four engines | 0.24 mm after 0.20 first; wings 8 mm outer brim, zero gap, four-level removable tongue stock, no raft; engines 2 mm brim; prime tower | 4:44:03 | 96.38 g | 103 / 104 | 4:58:29 / 99.14 / 105 | NOT PASS | `fe3c80c0a44edee53830f5cf1c6c64f4575ecab9fcadd659ae87fc35991b66f5` |
 | 4 | Stand, upright | 0.24 mm after 0.20 first; no support; mono white | 1:40:59 | 69.78 g | 0 / 0 | 2:00 / 85 / 0 | NOT PASS | `3a3e9b377ea04fc2142629df38b1ba9a803dc5a6b40b3af859728ada499daa46` |
-| 5 | Four captive main units and the fixed nose | 0.16 mm after 0.20 first; modelled stock under mains, support under nose, slots 1 and 4, prime tower | 2:05:18 | 28.80 g | 44 / 45 | 2:30 / 36 / 55 | NOT PASS | `b4907e67c8f51bef39a83b851f8779a29a473a1a1babe232a37f92cb0e0532c9` |
-| Kit P1–P5 | Aircraft and stand, excluding proofs | As above | 38:42:31 | 832.85 g | 939 / 943 | 43:30 / 930 / 1050 | NOT PASS | `07f882716c11685dfe9b3a89ee32c2b3aeea184e7fae4fe01469a5258beaa9bf` |
-| All seven | Kit plus both proofs | As above | 40:14:47 | 862.04 g | 939 / 943 | Kit and proofs capped separately | NOT PASS | `07f882716c11685dfe9b3a89ee32c2b3aeea184e7fae4fe01469a5258beaa9bf` |
+| 5 | Four captive main units and the fixed nose | 0.16 mm after 0.20 first; modelled stock under mains, support under nose, slots 1 and 4, prime tower | 2:04:34 | 28.75 g | 44 / 45 | 2:30 / 36 / 55 | NOT PASS | `c706863d455030363956886fcc3c1dbb0b78a66afa25fece613f29acbbbd2ae1` |
+| Kit P1–P5 | Aircraft and stand, excluding proofs | As above | 38:41:57 | 828.28 g | 930 / 934 | 43:30 / 930 / 1050 | NOT PASS | `cfea2a735cc6c0ff878bcfe93e23f0f4c31b3f0697bde3de0ec18eb86f747af4` |
+| All seven | Kit plus both proofs | As above | 40:13:04 | 857.41 g | 930 / 934 | Kit and proofs capped separately | NOT PASS | `cfea2a735cc6c0ff878bcfe93e23f0f4c31b3f0697bde3de0ec18eb86f747af4` |
 
 - Plate hashes cover the individual G-code streams. Both totals give the **whole archive** SHA-256.
-  Only P5 and plate 6 changed. P1–P4 and PJ-S31 are byte-identical to `6118e3d`.
+  P1, P3, P5 and PJ-T32 changed. P2, P4 and PJ-S31 are byte-identical to `5a2a2c6`.
   Times include startup; grams sum the per-slot header values, including purge, stock and supports.
 - J-7 counts actual slot changes (`M620 S0A` through `M620 S3A`) after machine startup and before
   end code, starting with the last startup load. Seeded adds the first load on each multicolour plate.
   The caps use seeded counts. The [bed check](data/bed.json) includes brims, stock and towers;
-  P3 is closest to the edge at 4.3376 mm against a 4 mm minimum.
+  P3 is closest to the edge at 4.3375 mm against a 4 mm minimum.
+
+**Plate 3: keep the grey steps under each tongue until the plate cools.** These are removable
+supports, not part of the wing. FB1 replaces the manual support in the rejected `air33` job
+(the `air11` approach). `air13` is the historical modelled-bar recipe, not the current four-level stock.
+The [underside comparison](views/c33-p3-stock.png) shows how the new stock backs the 1.16 mm course.
+Across both tongues at 0.92, 1.16 and 1.40 mm, the longest unbacked path is **1.750 mm**
+(longest straight stretch **1.666 mm**), with **0.430 mm** maximum overhang. These pass the
+C04b limits of 5 mm and 1.667 mm. This is a toolpath check, not evidence of physical release.
+
+Engine road XOR 0 vs the air6 recipe, key proof retained. **Versus the C32 release** there is
+re-slice drift; engine STL hashes match `5a2a2c6`. In L_In/L_Out/R_In/R_Out order:
+directed XOR 32683/31580/31450/31993, maximum H 2.330/1.954/2.695/2.327 mm and
+paired |ΔE| 0.11029/0.00717/0.01216/0.16375. These are report-only under AM1 B8.
 
 | AMS slot | Filament | Where it goes |
 | --- | --- | --- |
@@ -66,12 +81,17 @@ left. Keep them labelled as you lift them off; the sides are the pilot's left an
    Stop on a trapped strip, fusion, binding, whitening or a crack. Remove the separate slicer support
    under the fixed nose oleo on P5.
 2. **Plate 3 wing brim.** Peel from the trailing edge and tips toward the leading edge. Under the leading-edge
-   band the 8 mm brim is fused by design (about 540 mm² per wing); trim or sand any residue flush.
-   Expect a step up to 0.12 mm. Trim the 2 mm engine brims at the inlet rim.
-3. **Plate 3 inboard pylon seats (R-P3-ZD).** Course 0.92 prints one unanchored strand per inboard seat
-   (≤ 7.6 mm). Check the down-facing leading edge and trim flush before gluing. See K-6 below.
+   band the 8 mm brim is fused by design (about 364 mm² per wing); trim or sand any residue flush.
+   Expect a step up to 0.12 mm. Pull the grey stepped block straight down from each tongue.
+   The minimum vertical gap is 0.24 mm. Stop if the block is fused; do not pry or cut into
+   the tongue. Inspect the underside for loose strands and sag before dry-fitting.
+   Trim the 2 mm engine brims at the inlet rim.
+3. **Plate 3 inboard pylon seats (R-P3-ZD).** Check each seat for an unanchored strand
+   (≤ 7.6 mm) and small dabs on the 0.92 mm course. Trim the down-facing leading edge flush
+   before gluing. See K-6 below.
 4. **Plates 1, 2 and PJ-S31.** Remove the two-layer raft and peel the tree supports off slowly so the skin
-   does not lift. Scrape the supported datum strip on the male key flat before the first dry seat.
+   does not lift. Before the first trial fit, run a fingernail along the underside of the male key's
+   tip; scrape any droop flat.
 5. **Plate 4.** No support. Check the stand peg is clean.
 
 ## Assembly
@@ -83,7 +103,9 @@ Complete the [proof checks](#owner-proof-sheet) first. Dry-fit the colour units 
    with 0.10 mm clearance per side and 18 mm engagement. Upside down it stays at least 0.94 mm
    outside the mouth; a roll of 20°–340° is blocked by at least 1.06 mm. Do not force it.
    Glue both seam faces and the male key, clamp on the outer skin with tape or bands nose-to-tail, cure 24 h.
-2. **Wings and engines.** Slide the wings in on their tongues. Push each engine straight onto its pylon key.
+2. **Wings and engines.** Dry-fit the outer panels to the inner wings at the joint 66 mm from the centreline.
+   Slide each tongue into its socket without twisting. Check for a flush seam before gluing.
+   Push each engine straight onto its pylon key.
 3. **Gear.** Dry-fit all five upright units in their keyed sockets. The two longer mains go under the wings,
    the shorter pair under the body. Check all 18 tyre flats on glass or stone and repeat T-Q below.
    Fit each leg with a small dot of gel CA **at the socket only**. Keep the pin, eye and truck free.
@@ -97,14 +119,14 @@ and allow the trucks to slide and settle. Wider handling angles require separate
 
 ## Gear
 
-![C31c and C32 at matching cameras: stand, table, mains, shoulder and fixed nose](views/c32-gear-matched.jpg)
+![C32 and C33: wing-root underside and exposed gear at the same angles](views/c33-root.jpg)
 
 - Each main truck and its pin print as one moving body inside the leg's closed eye. The printed pin is
-  Ø1.48 mm in a Ø2.16 mm bore. The smallest gap in the sliced paths is **0.202953 mm**.
+  Ø1.48 mm in a Ø2.16 mm bore. The smallest gap in the sliced paths is **0.202902 mm**.
   P5 drilled-eye wall: **N/A – printed pin, C32 A2**. The internal bead-gap check still applies.
   Loaded eye clearances are 0.840 mm body and 0.765 mm wing.
-- The pin gap clears the 0.20 mm limit by **0.002953 mm**. The stock block has 0.19857 mm of
-  withdrawal clearance, **0.02857 mm** above the 0.17 mm limit. These are digital clearances,
+- The pin gap clears the 0.20 mm limit by **0.002902 mm**. The stock block has 0.199264 mm of
+  withdrawal clearance, **0.029264 mm** above the 0.17 mm limit. These are digital clearances,
   not printed running play or release force. Check both on PJ-T32.
 - **Bottom strap (AM45).** Four full 0.16 mm courses (height *h* = 0.64 mm) cover the central
   **1.30 mm in u** along the 2.16 mm span. The required transverse breadth *b* is **≥ 1.16 mm in v**
@@ -112,15 +134,16 @@ and allow the trucks to slide and settle. Wider handling angles require separate
   bending stress σ = 6M/(b·h²) is 12.4 MPa as sliced and 13.6 MPa at the CAD breadth of 1.16 mm,
   below the 15 MPa limit. A 1.00 mm breadth gives 15.8 MPa and fails. This is not a strength test.
 - On the 15° stand the calculated truck angles relative to the fuselage are **9.22° / 9.14°** for
-  the body and **52.03° / 51.96°** for the wings (left / right). The stops are intended to work by gravity.
+  the body and **52.03° / 52.00°** for the wings (left / right). The stops are intended to work by gravity.
   The struts do not extend. The braces, collars, doors, hubs and tyre shoulders are integral details.
-- The wing seat prints at 24.20 mm. Its loaded limit is 23.88 mm against the 24.12533 mm socket,
+- The wing seat prints at 21.00 mm. Its loaded limit is 20.68 mm against the 20.92533 mm socket,
   leaving 0.24533 mm of upward float. The nose and body support the aircraft. With ±0.05 mm
   seat variation the calculated maximum nose gap is 0.0238 mm, roll 1.1463° and tip drop 3.4887 mm.
-- [Balance](data/cg.json) from model deposits at 1.24 g/cm³: aircraft 293.45 g, CG x 210.361 mm,
-  nose share 4.29%, excluding support, purge and stand. The [stand check](data/stand31.json) gives
-  3.84167 mm minimum posed gear clearance, 3.23140 mm swept after play and 1.11477 mm minimum
-  extraction bound. These are different checks, not interchangeable clearances.
+- [Balance](data/cg.json) from model deposits at 1.24 g/cm³: aircraft 292.17 g, CG x 210.612 mm,
+  nose share 4.14%, excluding support, purge and stand. The [installed gear](data/c33-gates.json)
+  clears the stand by 3.84167 mm in the display pose. The [stand check](data/stand.json) gives
+  3.23140 mm swept clearance after play and a 1.11477 mm minimum extraction bound. These are
+  different checks, not interchangeable clearances.
 
 ## Owner proof sheet
 
@@ -154,9 +177,11 @@ gravity release. No physical item is PASS. Record results and film the motion wi
 | Residual | Measured condition | Limit or control |
 | --- | --- | --- |
 | R-C32-CAD | At exact CAD level the body pin is 0.34625 mm off-centre against 0.34 mm radial clearance: **0.001862 mm³ per body truck** (0.001861720 unrounded). | A further +0.05 mm gives 0.046029 mm³. Deposited-contact Table overlap 0, host insertion 0.000000 mm³, stance 0/32 failures. |
-| Wing strut, deferred to C33 | Exposed 16.62 vs 13.38 mm (+3.24); wing:body 2.65 vs 2.14. | Both mismatched leg/socket controls fail 32/32 stance cases. |
-| R-P3-ZD | One strand at z 0.92 per inboard seat; length outside fairing L 3.822 / R 3.665 mm, up to 0.668 mm out. | Strict zero projection fails. Limit 4.00 mm per wing, 0.70 mm out, hidden from 30° above. K-6 remains open. |
-| FG1, inherited 0.60 mm stock | Historical hinge probe 0.598 mm from 0.002 mm ray-origin bias; CAD floor 0.600 mm. | 3,110 CAD points, none below 0.60; a 0.59 mm clamp must fail. No new wing cuts. |
+| R-C33-FILLET | A shallow 0.39–0.78 mm concavity remains at x 141.5–148, 21.2–23 mm off centre. | The p.28 lower profile differs by 0.336 mm RMS. The exposed strut is 13.384 mm and the wing/body ratio is 2.13. |
+| R-C33-P3STOCK | Top stock clearance L/R 0.220/0.221 mm, above 0.17 mm. Two short inner-wall paths on the right have only 0.018 mm overlap at one end. | Calculated downward collision is zero. Neither removal force nor surface finish is proven. [Measurements and controls](data/c33-p3.json) |
+| R-C33-KEYEND / R-C33-P3GAP | Neither exception was needed. All ten support bins contact the key, maximum gap 0.747 mm. No floating gap fill in the 0.92 mm wing check. | Only the final partial bin may be empty (gap ≤ 1.50 mm); at most one covered road ≤ 0.002 mm³ and ≤ 0.10 mm free. [Controls](REVIEW.md) |
+| R-P3-ZD | Four floating runs in the two pylon zones at z 0.92; longest 7.548 mm. Length outside fairing L 3.765 / R 3.764 mm, up to 0.673 mm out. | Strict zero projection fails. Limit 4.00 mm per wing, 0.70 mm out, hidden from 30° above. K-6 remains open. |
+| FG1, inherited 0.60 mm stock | Historical hinge probe 0.598 mm from 0.002 mm ray-origin bias; CAD floor 0.600 mm. | The outboard panels use the original C32 surfaces, cut back at the new joint. |
 | N / P, nacelle ground clearance | Outboard 13.884 mm; inboard 8.806 mm. | ACAP p.30–31 ranges 11.38–13.31 / 7.13–8.56 mm; +0.57 / +0.24 mm over. |
 | R-NAC, nacelle OD | 16.822 mm | JT9D 16.40 mm; +0.42 mm. |
 | Front section H/W | 1.0638; constant-section ring 1.0546. | 1.055 ± 0.012, ACAP p.28; ring +0.37 mm. |
@@ -170,7 +195,7 @@ and tolerance sweep are separate measurements. At the **Stand** first-contact an
 body overlaps are 0.000217855 / 0.000010412 mm³ left / right. Neither display establishes physical fit.
 
 The 7° flight wing puts the tips 5.7–8.0 mm high against the parked drawing. The nose / hump side deviations
-are 1.87 / 1.78 mm. Lower leading-edge courses 0.68 / 0.92 can overhang 1.62 / 1.71 mm despite anchored ends.
+are 1.87 / 1.78 mm. Lower leading-edge courses 0.68 / 0.92 can overhang 1.60 / 1.61 mm despite anchored ends.
 The open body fork, flat lug and D-section oleo are print compromises. The [Candidate 31](REVIEW.md)
 R-F1 reference is a 1.6 × 1.2 mm front window, two 0.16 mm slits, at most 0.15 mm² of low-front light
 and a rear opening up to 0.27 mm farther aft over 0.75 × 0.80 mm. The rear gap grew by up to
@@ -189,8 +214,8 @@ The fixed nose keeps the Ø1.90 / 2.25 mm oleo in place of the measured 1.43 / 1
 | Span | 59.64 m | 372.752 mm |
 | Table to fin top on the tyres | 19.33 m | 120.835 mm |
 
-Measure to the bearing face, not the tab tip. [Socket heights](views/gear-lengths.png) above the tyre plane
-are 21.71 mm at the nose, 14.12 mm under the body and 24.13 mm under the wings. The keys add 5.90, 5.90
+Measure to the bearing face, not the tab tip. Socket heights above the tyre plane
+are 21.71 mm at the nose, 14.12 mm under the body and 20.93 mm under the wings. The keys add 5.90, 5.90
 and 3.21 mm. The nose shoulder starts at 18.43 mm inside a recess, with the profile skin at 17.70 mm.
 Wheelbase is 160.02 mm; body / wing tracks are 24.00 / 68.75 mm. The tandem spacing is 9.21 mm,
 paired tyre spacing 6.98 mm (D6-58326 §7.2.1). Nominal 7.31 × 2.54 mm tyres represent the 46 × 16 inch option.
@@ -205,27 +230,43 @@ Panel grooves are wider than scale; fans have 12 ribs. Hoses, louvres, beacons a
 
 `Boeing747.blend` opens in **Stand**. Select **Table** for the level pose. `stl/` contains installed parts,
 not the print arrangement or breakaway stock. Use the sliced archive to print. The [STL hashes](data/sha256.json)
-show 12 changed main-gear meshes and 75 unchanged files, including the nose, stand and modifiers.
-Use `c32_gear` in [geometry](data/geometry.json) and the [scene transforms](data/poses-after.json) for installed poses;
+show 11 changed meshes and 76 unchanged files, including the nose, stand and modifiers.
+The outer panels use ASCII STL to preserve the original facet planes. Like the binary STLs, these
+are byte-pinned assets: do not reformat their headers or convert their line endings.
+Use `c32_gear` in [geometry](data/geometry.json) for installed poses;
 legacy tilt and inactive displacement fields are construction metadata. See the [plate layout](data/slice_c31.json),
-[pack manifest](data/pack_manifest.json), [sources](data/c32-sources.json), [gates and controls](data/c32-gates.json)
+[pack manifest](data/pack_manifest.json), [sources](data/c33-sources.json), [gates and controls](data/c33-gates.json)
 and [review](REVIEW.md).
 
 Run from [scripts/](scripts/) with fresh absolute output paths. The reference toolchain was Python 3.13,
 NumPy 2.5.5, SciPy 1.18.1, trimesh 5.2.6, manifold3d 4.0.0, Shapely 2.2.0, Blender 5.2.3 LTS and
 Bambu Studio 02.09.01.70 with its P2S presets. Keep `Margaret/scripts/` in the same checkout.
-Set `C32_BASE` to an **extracted 6118e3d Boeing747 directory**, including its archive, blend, STLs and data,
-not to the current folder. Use `C31_K=1.25`, `C32_WING=0` (default), a writable `TMPDIR` and `PYTHONPATH=.`.
+Set `C32_BASE` to an **extracted 5a2a2c6 Boeing747 directory**, including its archive, blend, STLs and data,
+not to the current folder. Keep that commit available to `git show`. Use `C31_K=1.25`, `C32_WING=1`,
+`C32_TOP=Fix2`, `C32_PROFILE=REC`, `C32_RIM=blend`, `C32_FAIR=12.3`, a writable `TMPDIR` and the absolute
+scripts directory in `PYTHONPATH`. The historical control jobs below are external test fixtures, not
+included in the kit. Without them you can build the geometry, but cannot reproduce the certification.
 
-1. `python c32base.py HOSTS` copies the original hosts. Set `C31_BASE_GEO=HOSTS/geometry.json`.
-   In a new `GEAR` directory run `python c32gear.py GEAR/pjt` and `python c32gear.py GEAR/p5 --p5`.
+1. Native loft: set `C33_ROOT=F1d`, `C30_Z6=1`, `C30_FIN_GRID=55.1493,0.28,54.7638,0.992325`.
+   Use Blender `-b --factory-startup --python-exit-code 1 -P build.py -- NATIVE`, then
+   `python c33cut.py NATIVE HOSTS`. The [66 mm facet sections](data/c33-y66-facet.json) register
+   the new loft to the archived panels. Do not export the native aft or outboard parts instead.
+   Check both sets against the [frozen manifest](data/c33-frozen.json), not against a new self-hash.
+   Copy `C32_BASE/data/stand31.json` to `HOSTS/stand31.json`. Use `C31_BASE_GEO=HOSTS/geometry.json`
+   and `C33_FROZEN` set to the absolute path of `data/c33-frozen.json` for the following steps.
+   With the earlier runs under `BUILD`, the geometry checks are `c33audit.py NATIVE HOSTS BUILD`,
+   `c33proof.py NATIVE HOSTS BUILD`, `c33surface.py HOSTS BUILD`, `c33fit.py HOSTS BUILD` and
+   `c33jct.py BUILD RUN` (frozen `BUILD/c33-f1d` against F1b/F1c; C++17 and clang required).
+   Build `c33distance.cpp` as `BUILD/c33-f1/frozen_distance.dylib` with `-O3 -std=c++17 -shared -fPIC`.
+2. Use `GEAR=RUN` and `HOSTS=RUN/installed` for the frozen run. Run `python c32gear.py GEAR/pjt`
+   and `python c32gear.py GEAR/p5 --p5`.
    Defaults: A1/A2/A3/A4 = 1/1/4/1, AM16 on, no solid override, right stop +0.006 mm. The two
    `upright.gcode.3mf` files are the mono and colour sources. `python c32sensitivity.py GEAR/k.json`
    reproduces the signed CAD trials. For the deletion controls repeat both `c32gear.py` commands
    under `GEAR/blade/` with `--delete-post`. Run `upright_paths.py` on `GEAR/pjt GEAR/p5`,
    `upright_travel.py` on `GEAR/pjt GEAR/p5 GEAR/blade/pjt GEAR/blade/p5`, then
    `upright_travel.py --legacy-control GEAR/pjt GEAR/p5`. Do not reuse prior measurement files.
-2. Certification needs the archived failing inputs, not a re-slice of a different job. Run
+3. Certification needs the archived failing inputs, not a re-slice of a different job. Run
    `python c32a.py HOSTS REF/run4-negative GEAR/pjt GEAR/p5`. `REF` contains the original white run4
    (`e43259f3…`, with its trial, travel and upright meshes), `b0` (original hosts), `installed1`
    (over-wide shoulder) and `a1/pjt/travel.json` (low eye). Set `C32_AONLY` to the rejected
@@ -233,17 +274,33 @@ not to the current folder. Use `C31_K=1.25`, `C32_WING=0` (default), a writable 
    `pack1/Boeing747.gcode.3mf`. These historical controls are not part of the print kit.
    The C09b check recomputes eye height, seats, stance and stop deletions from the sliced jobs.
    It compares every saved travel sample with a fresh solve (angle tolerance 0.002°).
-3. `python c32installed.py HOSTS GEAR/p5 KIT`, then `python c32stand.py KIT`.
-   With `BASEPACK` the 6118e3d archive, run `python c32cg.py KIT BASEPACK BASEPACK GEAR/p5 BALANCE`.
-4. In background Blender use `-b --factory-startup --python-exit-code 1 -P c32blend.py -- KIT`.
-   Reopen `KIT/Boeing747.blend` in background with `-P c32blend.py -- KIT --verify`, then separately
-   `-P c32match.py -- KIT BASEBLEND` against the 6118e3d blend. Run `c31windows.py` on that new blend
-   with `-- KIT REF/c28geo.json REF/c31b KIT/scene-windows.json`.
-5. `python c32split.py KIT GEAR REF/run4-negative REF/a15 REF/b28 REF/seam9.gcode.3mf`
-   uses the short legs, altered root and altered P1 as failing controls. Then
-   `python c32kit.py KIT GEAR BALANCE OUT REF OLD_P3_CONTROL` packs the two sources and five original streams.
-   `REF/c28geo.json` comes from `442151c`; `REF/c31b` is the `903ad9c` kit with geometry at its root.
-   `OLD_P3_CONTROL` is the unshifted P3 archive (brim y 1.838). Do not substitute the shifted plate.
-   Certification is hash-pinned: stop on any changed stream, failed gate or control that does not fail.
+   Run `c33drift.py BUILD/am11 RUN BASEPACK` against the two source jobs of the 5a2a2c6 archive `BASEPACK`.
+4. `python c32installed.py HOSTS GEAR/p5 KIT`, then `python c32stand.py KIT`. Use `KIT=RUN/kit2`.
+   For AM7, use the saved FB1 job as `AIR`, a sibling of `air6`, `air9` and `air11`.
+   Keep `AIR/p3dy.3mf`, `AIR/air/{p1,p3}.gcode.3mf`, `AIR/air/slice_c31.json` and
+   `AIR/air/work/named.3mf` together. Do not re-slice. The old `c32air.py ... c33` recipe produced
+   the rejected enforcer, not FB1. The tower construction is recorded in `c33p3.py` and the
+   [layout](data/slice_c31.json); the current stock sections are in `bar` → wing → `tower` in bed XY.
+   `BUILD/ref` contains `p3base.3mf` from `8caf095` and `placement.json` from `6118e3d` (see `c31b_inputs.py`).
+   Check the saved bytes with `c33bridge.py AIR OLD_PACK F1 F1PRIME_ARCHIVE` using the rejected
+   `7170fca3` pack, the F1 job directory (`524a33ff`) and F1′ P3 archive (stream `3a3400dd`).
+   These controls are not print alternatives. Then run `c32air.py AIR BUILD/ref --check`,
+   `c32fb1.py AIR BUILD/ref BUILD/b0 RUN/proof` and `c32cg.py KIT AIR AIR GEAR/p5 RUN/balance`.
+5. In background Blender use `-b --factory-startup --python-exit-code 1 -P c32blend.py -- KIT`.
+   Reopen `KIT/Boeing747.blend` with `-P c32blend.py -- KIT --verify`. Run `c31windows.py` on that
+   blend with `-- KIT BUILD/ref/c28geo.json BUILD/ref/c31b KIT/scene-windows.json`. The reference files
+   are from `442151c` and `903ad9c`. Use `c33views.py -- C32_BASE KIT VIEWS` and
+   `c33pairs.py VIEWS GRID` with the 2832 × 3685 p.28 raster.
+6. Save the recorded controls under `RUN/proof` and geometry checks under `RUN` as listed in
+   `c33pack.py` (`preflight`). Run `c31kitseam.py` with `--c32`, the new `--c32-p1-sha` and
+   `--predecessor` (the `8caf095` job); run `c31key1way.py` with the run57 and tf8 controls,
+   `c31settingsdiff.py` and `c31g4b.py --windows`. Use `python c33pack.py RUN AIR OUT` only after
+   the live seam and one-way summaries show zero failures. Recheck the packed bytes with `c31g1g14.py`
+   (unshifted P3 control), `c31settingsdiff.py`, `c31g4b.py`, `c31windows.py` and `c31standg.py`.
+   Run `c33preflight_test.py RUN AIR eye` and repeat with `angle` to challenge the live gear replay.
+   Repeat `c33bridge.py` with `--packed=OUT/Boeing747.gcode.3mf`. Repeat both B8 scripts on a fresh
+   copy of the job layout pointing the P1/P3 paths at this archive; undo the 2.50 mm bed shift
+   only in the CAD registration copy. AM7 changes P3 alone. Stop on a changed hash or failed control.
+   On the staged model run `python c33docs.py` with `C32_BASE` still pointing to the original C32 files.
 
 Coordinates are millimetres: x aft from the radome, +y starboard, +z up.

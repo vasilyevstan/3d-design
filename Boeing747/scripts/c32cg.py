@@ -43,12 +43,38 @@ def run(kit,p1,p3,p5,out):
     for k,path in src.items():
         sj.setdefault("slices",{})[str(k)]=L.plate_costs(path)[k]
         if k==4: continue
+        tower=sj.get("p3_recipe",{}).get("recipe")=="FB1" and k==3
+        if tower:
+            import c31m3f as X
+            from c33bridge import stock_mask
+            # The four-course stock extends past the bare panel. Verify the
+            # original registration on the panel alone, then include the
+            # stock for the combined object bounds in the unshifted frame.
+            for name,parts in X.bed_parts(path,k).items():
+                if name not in sj["bar"]: continue
+                (wing,faces),=[p for label,p in parts.items() if "_stock" not in label]
+                def bounds(v):
+                    return np.r_[v[:,:2].min(0),v[:,:2].max(0)]-[0,2.5,0,2.5]
+                assert np.max(abs(bounds(wing)-lay[name]["bounds"]))<1e-3
+                lay[name]["bounds"]=bounds(np.vstack([v for v,_ in parts.values()])).tolist()
+                sj["p3_objects"][name]["settings"]["enable_support"]="0"
+                sj["inputs"].pop(f"P3_{name}_stock.stl")
+            # Use the same endpoints and exact course masks as the release
+            # test. A single base footprint also removes real .92 wing roads.
+            r=G.P.load(path,k)
+            remove=stock_mask(r,sj)
+            selected=~G.P.feat_mask(r,G.P.SKIP_TEST)&(r["E"]>0)&(r["feat"]>=0)
         delta=G.cad_delta(path,k,k,lay)
         for n,d in G.deposits(path,k,k,lay).items():
             R=np.array(lay[n]["rot"])
             offset=np.array(lay[n]["offset"])+delta[n]
             b,m=d["b"],d["mass"]
-            if n.startswith("Wing_") and "bar" in sj and not sj["bar"][n].get("enforcer"):
+            if tower and n.startswith("Wing_"):
+                obj=next(i for i,name in r["names"].items() if name==n)
+                mask=remove[selected&(r["obj"]==obj)]
+                assert mask.any() and np.array_equal(delta[n],[0,2.50,0])
+                b,m=b[~mask],m[~mask]
+            elif n.startswith("Wing_") and "bar" in sj and not sj["bar"][n].get("enforcer"):
                 tag=sj["bar"][n]
                 mask=(b[:,2]<=tag["top"])&sh.contains_xy(sh.from_wkt(tag["bar"]).buffer(.15),b[:,0],b[:,1]-delta[n][1])
                 assert mask.any()

@@ -1,0 +1,73 @@
+{
+ "1": {
+  "diff": {
+   "config": {},
+   "project": {},
+   "model": {},
+   "slice_info": {}
+  },
+  "n_config": 613,
+  "n_project": 632,
+  "objects": [
+   "Fuselage_Fore"
+  ]
+ },
+ "2": {
+  "diff": {
+   "config": {},
+   "project": {},
+   "model": {},
+   "slice_info": {}
+  },
+  "n_config": 613,
+  "n_project": 632,
+  "objects": [
+   "Fuselage_Aft"
+  ]
+ },
+ "4": {
+  "diff": {
+   "config": {},
+   "project": {},
+   "model": {},
+   "slice_info": {}
+  },
+  "n_config": 613,
+  "n_project": 632,
+  "objects": [
+   "Stand"
+  ]
+ },
+ "7": {
+  "diff": {
+   "config": {},
+   "project": {},
+   "model": {},
+   "slice_info": {}
+  },
+  "n_config": 613,
+  "n_project": 632,
+  "objects": [
+   "PJS_aft",
+   "PJS_fore"
+  ]
+ },
+ "lines": [
+  "GATE SURR-SET plate 1 settings = main 8caf095 (config block 613 keys, project 632, model/plate/object/part metadata, slice_info; allowed none): PASS 0 differences {}",
+  "CONTROL SS-c1 plate 1 layer_height changed in the config block: NEGATIVE CONTROL OK (gate FAILS) layer_height 0.24 -> 0.2",
+  "CONTROL SS-c2 plate 1 project setting accel_to_decel_enable changed: NEGATIVE CONTROL OK (gate FAILS) ",
+  "CONTROL SS-c3 plate 1 object Fuselage_Fore wall_loops set: NEGATIVE CONTROL OK (gate FAILS) ",
+  "GATE SURR-SET plate 2 settings = main 8caf095 (config block 613 keys, project 632, model/plate/object/part metadata, slice_info; allowed none): PASS 0 differences {}",
+  "CONTROL SS-c1 plate 2 layer_height changed in the config block: NEGATIVE CONTROL OK (gate FAILS) layer_height 0.24 -> 0.2",
+  "CONTROL SS-c2 plate 2 project setting accel_to_decel_enable changed: NEGATIVE CONTROL OK (gate FAILS) ",
+  "CONTROL SS-c3 plate 2 object Fuselage_Aft wall_loops set: NEGATIVE CONTROL OK (gate FAILS) ",
+  "GATE SURR-SET plate 4 settings = main 8caf095 (config block 613 keys, project 632, model/plate/object/part metadata, slice_info; allowed none): PASS 0 differences {}",
+  "CONTROL SS-c1 plate 4 layer_height changed in the config block: NEGATIVE CONTROL OK (gate FAILS) layer_height 0.24 -> 0.2",
+  "CONTROL SS-c2 plate 4 project setting accel_to_decel_enable changed: NEGATIVE CONTROL OK (gate FAILS) ",
+  "CONTROL SS-c3 plate 4 object Stand wall_loops set: NEGATIVE CONTROL OK (gate FAILS) ",
+  "GATE SURR-SET plate 7 settings = main 8caf095 (config block 613 keys, project 632, model/plate/object/part metadata, slice_info; allowed none): PASS 0 differences {}",
+  "CONTROL SS-c1 plate 7 layer_height changed in the config block: NEGATIVE CONTROL OK (gate FAILS) layer_height 0.24 -> 0.2",
+  "CONTROL SS-c2 plate 7 project setting accel_to_decel_enable changed: NEGATIVE CONTROL OK (gate FAILS) ",
+  "CONTROL SS-c3 plate 7 object PJS_aft wall_loops set: NEGATIVE CONTROL OK (gate FAILS) "
+ ]
+}

@@ -1,5 +1,155 @@
 # Boeing 747 — review decisions
 
+## Candidate 33 — lower wing root and matching wing struts
+
+**AM7 selects the saved FB1 plate.** Each wing tongue now prints over one removable
+four-level grey block. The other six streams are byte-identical to the previous C33 pack.
+The [left tongue from below](views/c33-p3-stock.png) shows the 1.16 mm course before and after.
+
+The [matched views](views/c33-matched.jpg) compare [C32](https://github.com/vasilyevstan/3d-design/tree/5a2a2c6/Boeing747)
+with F1d. The exposed wing strut falls from 16.62 to **13.38 mm**, wing/body 2.13 vs 2.14.
+The wing seat and post are both 3.200 mm lower/shorter. **Print PJ-T32 first. Physical status: NOT PASS.**
+
+**Ruling and selection.** The inner wing and root share one loft before the sockets, lamps, seams
+and colour cuts. The outer joint moves to 66 mm from centre. The old airframe and gear are not interchangeable.
+
+- **AM1:** Corrected the forward slope, leading edge, trailing-edge interpolation, lamp blends and 7° canoe
+  tabs. Frozen aft, engine, nose, body and stand geometry comes from C32 by SHA, not from native re-export.
+- **AM2:** Retained the cut C32 outer panels, blended over 58–66 mm to their actual facets. Added the native
+  tongue, a convex lower profile and flush tab heels. The diagonal stay precludes a straight prismatic cut;
+  B7 shortens the post over the approved band, keeping both end regions rigid.
+- **AM3:** The rise starts at x 140, over 10 mm in x and 5.4 mm outboard of 21.02 mm. Trim the tab heels
+  from the real tab start. This removed F1c's 1.523 mm plunge. The proposed fairing clamp moved no vertices.
+- **AM4:** Freeze F1d, 78 native and 87 installed hashes. Replace the buried-edge and cheek tests with
+  fairing identity and the exterior union. The fairing operand differs by only 1.07 × 10⁻¹⁴ mm.
+  On both sides G-JCT reports zero new gap and pocket, step ≤ 0.030890 per 0.05 mm, peak bend excess
+  29.911° ≤ 35°. F1b, F1c and a 0.10 mm lip fail. G-CHIN 19.834° vs lip 48.412°; G-S05
+  0.070879 mm drop per 0.50 mm, zero plunge after x 150. The b28/b38/b44/F1/F1c controls all fail.
+  The last millimetre of the trailing edge differs by ≤ 0.045224 mm. Lamp, floor, roof and socket checks pass.
+  [Fairing nose: C32, rejected F1c and selected F1d](views/c33-fairing.jpg).
+- **AM5:** Rejected `7170fca3`. The `air33` manual enforcer (like `air11`) backed the
+  0.92 mm course but left about 133.21 mm of path unsupported at 1.16 mm on each tongue,
+  including a 16.41 mm stroke. `air13` is the historical modelled-bar recipe, not FB1.
+  A local support course, a direction change and a stock bar did not resolve all the checks.
+- **AM6:** Tested four levels at 0.20/0.44/0.68/0.92 mm as slicer support (F1′)
+  and as modelled stock (FB1). Neither met the provisional margins. The F2 alternative
+  was withdrawn: a travel interrupts the right-hand path, with ends 1.484/3.314 mm from
+  support against 0.178 mm allowed. No coupon or extra slice was used.
+- **AM7:** Return to C32 release and skin limits plus C04b on both tongues. Supersede
+  AM6's 0.40 mm hang, 2 mm span, 0.30 mm pull, exact nesting and road-drift vetoes.
+  FB1 is unchanged from the second AM6 slice. Its P3 archive SHA-256 is
+  `955af879401f9a60ae6ca1c4f8dd15b000b8667ce1721af4a10608bc53a22aae`;
+  G-code SHA-256 `fe3c80c0a44edee53830f5cf1c6c64f4575ecab9fcadd659ae87fc35991b66f5`.
+
+**Plate 3 acceptance — R-C33-P3STOCK.** Values below are from the deposited roads, not
+the stock outline. [Six courses and live controls](data/c33-p3.json) · [Drift tables](data/c33-p3-drift.json).
+
+- **C04b:** On the 0.92, 1.16 and 1.40 mm courses the longest continuous unbacked path
+  is 1.750 mm (right, 0.92), straight 1.666 mm, both ≤ 5 mm. Maximum hang 0.430 mm
+  ≤ 1.667 mm. At 1.16, L/R free runs 0.0067/0.0004 mm, hang 0.177 mm. At 1.40, hang
+  0.430/0.430 mm over 0.509/0.509 mm, compared with Z-b's 0.554 mm hang at 1.16.
+  `7170fca3` and F1 fail live with spans of 133.21 and 26.86 mm on the left.
+- **Endpoint count:** Two 0.250 mm right inner-wall chains at 1.40 mm (lines 50854–63
+  and 51019–28, E 0.0097 each) miss the two-end test. One end is fully backed; the other
+  overlaps 0.018 mm, short of the 0.030 mm bite by 0.012 mm. These are recorded, not two
+  wholly unsupported paths.
+- **Release:** One connected polygon per level on both hands. Minimum pull L/R
+  0.220/0.221 mm at S92 ≥ 0.17 mm; minimum air 0.24 mm; downward swept clash zero.
+  The 0.35 mm design inset is not the deposited clearance: S92 overshoots by 0.130 mm
+  at the left sliver and falls short by 1.135 mm at the tip. F1′ (air zero, left S68
+  pull 0.151 mm) and an expanded S92 at 0.150 mm pull both fail. No physical removal test yet.
+  S44 projects past S20 by up to 0.230 mm over one 0.24 mm layer (44°, area 5.6/6.7 mm²)
+  on the stock itself.
+- **Re-slice drift only:** The stock is a normal part within the wing object; the slicer
+  changes path placement without changing the wing mesh. Outside the tongue, FB1 matches
+  96.5/96.3% of the previous perimeter roads, 37.4/37.9% of infill and 10.4/10.4% of skin.
+  F1′ matches 100.0% in each class. AM6 flagged 2/5 inner groups and 64/66 outside;
+  bad ends L 1329→1247, R 1230→1307. Right internal bridge hang grew 3.66→3.865 mm;
+  the 4.04 mm internal mouth bridge span grew 4.866→5.196 mm. These are not underside
+  C04b courses. The percentages and AM6 comparisons are report-only.
+- **Replay:** B8 18 + 33 including CURL, CURL-LEN, Z-a..e, AM24, brim FIX, ANCHOR,
+  MARK, SITE and OVL (both 100%), engine XOR and key. Nominal and 0.10 mm droop over
+  all three tongue courses gave zero F5 clash; 0.25 mm gave L/R 7.964/7.958 mm³.
+  Rim margin 0.3375 mm. P3 4:44:03 / 96.38 g / 103 changes (104 seeded) versus
+  17,909 s / 99.14 g / 105. All 78 native and 87 installed hashes retained.
+
+**Gear and print checks.** All mains were remeasured on both streams and the nose on P5. The right-body
+stop retains AM39’s +0.006 mm. Body climb L 9.14603–10.80762°, R 9.06543–10.92154°; down
+−11.90552 to −8.93436°. At 64 segments and 0.004 mm strips, the worst change from 56 was 0.00040°.
+The right-body witness at 9.05543° is clear. Deleting the post in the centred-play check gave
+16.33533° on P5 and 16.33142° on PJ-T32. The independently re-sliced blade deletions gave
+16.32333° / 16.30115°. C09b compared 36 body and 36 wing samples per job to live solves within 0.002°;
+eye, angle, deletion, non-governing sample and flipped stance row edits failed despite unchanged hashes.
+The pack preflight repeats both jobs live. A 0.740 mm loaded eye and a +0.50° edit to a
+non-governing sample each fail with all hashes unchanged.
+Wing float 0.24533 mm, 18 tyre flats, 0/32 stance
+failures and posed stand clearance 3.84167 mm. Smallest deposited pin gap 0.202902 mm and stock withdrawal
+0.199264 mm are digital clearances only. The four 0.16 mm strap courses cover 1.30 mm in u and
+≥ 1.16 mm in v; measured 1.271–1.272 mm, 12.4 MPa vs 15 MPa. AM45 gives 13.6 MPa at the CAD breadth
+and rejects 1.00 mm at 15.8 MPa. Gap and withdrawal margins are 0.002902 mm and 0.029264 mm,
+not printed running play or release force. P5 drilled-eye wall: N/A – printed pin, C32 A2.
+
+AM44 ΔU (C33 §4) compares the unchanged objects with `5a2a2c6`, including both bodies this time.
+The body and nose objects had zero P5 road drift. Two mono left-body groups
+changed (H 0.0400165 mm, |ΔE| 0.00015). The **changed** wing units do not claim road identity:
+even below the shortening band H reached 0.45284 mm, paired |ΔE| 0.00554 and four right groups per job
+could not pair. This exceeds the unchanged-object limits of 0.050 mm and 0.002. The two new legs
+each lose 20 courses. Across the entire units, including the edited post, H reached 1.29325 mm
+and paired |ΔE| 0.04541; 13 L / 16 R groups per job were unpaired. See the [course comparison](data/c33-drift.json).
+Their fit, deposits, anchors, free play, travel and stance were tested live.
+
+**Residuals and controls.**
+
+- **R-C33-FILLET:** 0.39–0.78 mm macro concavity at x 141.5–148, |y| 21.2–23.
+  Lower-profile RMS vs p.28 is 0.336 mm (limit 0.34); pre-x150 plunge 0.319 mm (limit 0.50).
+- **R-C33-NATIVEAFT / R-C33-NATIVEWING:** not shipped. Native Aft_1 differed by 0.052 mm around
+  x 343.4–346.4 with a 24-face winding reversal. Native panel discrepancies were 0.207/0.096/0.068 mm.
+  The frozen aft and original panel surfaces are used instead.
+- Engine road XOR 0 vs the air6 recipe, key proof retained. **Versus the C32 release** there is
+  re-slice drift; engine STL hashes match `5a2a2c6`. In L_In/L_Out/R_In/R_Out order:
+  directed XOR 32683/31580/31450/31993, maximum H 2.330/1.954/2.695/2.327 mm and
+  paired |ΔE| 0.11029/0.00717/0.01216/0.16375; unequal stroke counts in 10/7/10/7 groups.
+  These are report-only under AM1 B8.
+- **R-C33-P3GAP:** unused. FB1 leaves a 0.24 mm vertical gap.
+  All 1421/1420 brim samples are backed. At z 0.92,
+  zero floating roads outside the pylon zones. Inside those zones Z-a counts four floating runs
+  (longest 7.548 mm) and records two dabs. On air11 only the covered interior right-wing gap
+  fill ≤ 0.002 mm³ and ≤ 0.10 mm free qualifies; a second road, 0.012 mm³, 0.14 mm free, another
+  location/course and missing support all fail. **R-P3-ZD** remains: inspect the inboard seats.
+- **R-C33-KEYEND:** unused. 10/10 contact bins, max gap 0.747 mm, all 816 clearances 0.1041–0.1132 mm.
+  Only the end partial bin could be absent, with ≥ 0.40 mm contact half-width and gap ≤ 1.50 mm.
+  Removing an interior bin, adding overlap or butt contact, or a 1.60 mm gap fails. The full ten-bin
+  result uses the ordinary FF6 limit (0.2066 mm half-width ≤ 0.55). Moving the top interface
+  ±1.05 mm left a 35.6429 mm unsupported span in either direction; both controls failed.
+- **R-C32-CAD:** nominal level overlap 0.001861720 mm³ per body pin; +0.05 mm gives 0.046029 mm³.
+  Table displays deposited contact 0.02625 mm lower. The historical FG1 measurement and outstanding
+  physical proof requirements are retained in the [owner guide](README.md).
+
+**Plate scope.** P1, P3, P5 and PJ-T32 re-sliced. P2, P4 and PJ-S31 unchanged from `5a2a2c6`.
+Kit 38:41:57 / 828.28 g / 934 seeded; all seven 40:13:04 / 857.41 g / 934 seeded.
+All seven G-code streams and packed CAD match the source jobs. The seam suite passed 16 gates
+and 94 controls; the one-way fit passed 11 gates and 23 controls. P3 clears the 4 mm bed rim by
+0.3375 mm. The stand has a 0.3252 mm peg offset and a calculated tip angle of 36.682°.
+The panes checked 163/163 in both scenes, the STLs, the packed CAD and the deposited roads.
+The two ASCII wing exports retain the generator’s space after `solid` in the first line. Git treats
+STLs as binary assets to preserve the frozen bytes even on checkouts with line-ending conversion.
+[Gate and control lines](data/c33-gates.json) · [Packed sources and hashes](data/pack_manifest.json)
+
+**Review verdicts**
+
+- Challenger — **ACCEPT** under AM7 (`c33-recheck`): C04b longest unbacked run 1.750 mm, hang
+  0.430 mm; stock pull ≥ 0.220 mm, air 0.24 mm, clash zero; `7170fca3`, F1, F1′ and the 0.15 mm
+  pull control fail live. Six streams frozen; pack replay, costs, C08 and C09 pass.
+- Shape critic — **FINAL ACCEPT** (`c33-shape-final`): strut 13.384 mm, wing/body 2.131, stance
+  0/32, stand clearance 3.842 mm. Geometry is F1d, 87/87 hashes; FB1 adds print stock only.
+- Defender — not convened for this wing-root correction.
+- Lead — **ACCEPT** (C33 FINAL after AM7), residual R-C33-P3STOCK. Physical status remains
+  **NOT PASS**: stock removal and gear motion are not yet proven on a print.
+
+3MF SHA-256: `cfea2a735cc6c0ff878bcfe93e23f0f4c31b3f0697bde3de0ec18eb86f747af4`
+
+Blend SHA-256: `cf5e57ac18b1c4358efcf23bca02a516a1b317732ad877b9d30163be4878e455`
+
 ## Candidate 32 — upright captive main gear on the C31c airframe
 
 **Correction from the first split pack.** Independent checks rejected `e30eed55`: the right body

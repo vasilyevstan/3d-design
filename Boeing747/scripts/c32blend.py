@@ -13,6 +13,7 @@ root=Path(args[0]).resolve()
 g=json.loads((root/"geometry.json").read_text())
 st=g["stand31"]
 units=g["c32_gear"]
+prefix="c33-" if g.get("c33") else "c32-"
 sha=json.loads((root/"sha256.json").read_text())["installed"]
 paths={p.stem:p for p in sorted((root/"stl").glob("*.stl"))}
 assert all(sha[p.name]==hashlib.sha256(p.read_bytes()).hexdigest() for p in paths.values())
@@ -49,7 +50,7 @@ def pose(name,lift):
 
 
 def on_table(name):
-    if g["c32_wing"] or name not in moving: return Matrix.Identity(4)
+    if (g["c32_wing"] and not g.get("c33")) or name not in moving: return Matrix.Identity(4)
     u=units[moving[name]]
     # The body bearing takes the load at the measured printed stop.
     # The wing truck still has free travel when its tyres hit the table.
@@ -108,7 +109,7 @@ def config(s):
         scale=max((hi-lo)/[2290,1290])
         loc+=np.median(z)*((x*r+y*u)/f+b*(scale-1.))
     cam.location=Vector(loc)
-    s.render.filepath=str(out/("c32-"+s.name.lower()+".png"))
+    s.render.filepath=str(out/(prefix+s.name.lower()+".png"))
 
 
 def build():
@@ -150,7 +151,7 @@ def build():
     for s in (stand,table):
         config(s)
         bpy.ops.render.render(scene=s.name,write_still=True)
-        s.render.filepath="//views/c32-"+s.name.lower()+".png"
+        s.render.filepath="//views/"+prefix+s.name.lower()+".png"
     bpy.context.window.scene=stand
     bpy.ops.object.select_all(action="DESELECT")
     for screen in bpy.data.screens:
@@ -196,7 +197,7 @@ def verify():
         else:
             z=min(xf(o)[:,2].min() for o in items.values())
             dz=min(on_table(n).translation.z for n in moving)
-            fault=abs(z+1.429040625+.1)<.0001 if g["c32_wing"] else delta(True)<1e-5
+            fault=abs(z+1.429040625+.1)<.0001 if g["c32_wing"] and not g.get("c33") else delta(True)<1e-5
             gate("Table",delta(False)<1e-5 and abs(z+1.429040625-dz)<.0001,fault,
                  f'deposited Δ {delta(False):.8f}, bottom {z:.7f}; CAD level Δ {delta(True):.8f}')
         pts=np.vstack([xf(o) for o in items.values()])
