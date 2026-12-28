@@ -9671,9 +9671,17 @@ cameras. It was repacked losslessly to 80.9 MB. SHA-256: `ccd58449efc47aabb2244e
 - On the rear bumper's side (Step 159) a faint short dash of the old
   fold remains near its front end, and the bumper's rear corner
   wrap is unchanged.
-- The rear window's near top edge sits about 1 mm off the rear left
-  photograph's; no second photograph of the car shows that edge
-  clearly enough to confirm it, so it was not changed.
+- The rear window's lower corners sit about 2 mm too far forward and
+  too high: in three of the owner's photographs each corner meets the
+  start of the boot lid's side shut, while the model's stops short of
+  it. Between the corners the owner's rear left photographs show the
+  window's bottom edge straight and lower than the model's curved
+  one, but the side photograph puts its middle where the model's is,
+  so the depth of that edge is not settled. Moving the corners alone
+  would bow the bottom edge more, so it was not changed; a photograph
+  from higher behind the car would settle it. The top edge, which an
+  earlier note put about 1 mm off, matches the owner's new rear left
+  photograph within about 0.2 mm.
 - Above each headlamp a faint streaky band runs along the bonnet's
   front edge. About half of it is shading from hard edges marked on
   that edge, and the rest is the edge's own curve. Smoothing the paint
@@ -9709,11 +9717,27 @@ rolled sections. It stayed within its 0.6 mm movement cap, left the
 lamp surrounds untouched and removed a ripple across the lid, but
 where it joins the existing boot the old surface already bends by
 about 5°, the join kept a bend of more than 3°, and three other
-checks on the lid and its shut failed with it, so it was not shipped either. The end
-of the boot is parked until the owner sends photographs of the boot
-end or allows the earlier locked details around it to change. For the
+checks on the lid and its shut failed with it, so it was not shipped either. For the
 R55 remark every painted surface was compared again with the
 photographs at whole-car size and in the owner's viewport look; the
 differences found that two photographs agree on are listed above.
+
+The owner's R57 photograph of the boot end reopened it. Measured
+against it and the earlier photographs, the end of the lid is crisp,
+not rounder: it turns into the rear face with a tight roll of about
+1.2 mm radius at the side shuts, easing to about 3–4 mm in the middle,
+and above each lamp the corner leans inward at about 22° where the
+model's stands almost upright; the model's edge instead has a small
+hook over a hollow. A seventh rebuild designed to these numbers met
+every shape check in the drawings (side outline within 0.14 mm,
+corner at 21.7°, far corner within 0.21 mm) and would be clearly
+visible at whole-car size, but the finished mesh still had faults
+at the foot of each boot-lid shut. A last local repair cleared the
+crossing faces there, but the end of each shut stayed about 0.01 mm
+shallower than its depth check and a few creases nearby tilted
+slightly, so it was not shipped and the end of the boot is still as
+at Step 159. The boot-lid shut also reads paler than in the
+photographs; under the review lighting the reflections on its walls
+limit how dark it can look unless it is widened.
 
 **NOT JUDGED:** Printing; owner acceptance.

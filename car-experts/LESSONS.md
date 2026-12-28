@@ -468,3 +468,26 @@ of the matching section, with the candidate and the evidence.
   must-lose SAME, is void. Replace it with one other model family, and withdraw when valid lineages still disagree.
 - **Read-only admissions save builder hours.** Most read-only diagnostics stopped an item before any builder
   started (sunroof, bonnet shut, arch wedge, glazing backing, rear header, wheel facets).
+
+## Round 20, R57: the boot end from a new owner photograph (after remark R57)
+
+- **Check a ruling's targets against its own pins before a builder starts.** The R57 boot packet stopped at the 2D
+  stage seven times. Each stop was a target that the frozen deck, lamp collar or stacked lower skins made impossible:
+  a 4–7° entry fall into a 1.2 mm roll when the frozen deck already fell 11°; a side-row limit 0.23 mm above a seat
+  that was itself 0.21 mm off; a shut depth at the last ring above the skins below it. Draw the section against every
+  pinned row and solve it once in the lead's ruling, not one gate at a time in the builder's loop.
+- **Two photographs from nearly the same direction do not fix depth.** Both rear-left photographs placed the boot's
+  corner edge 0.7–1.3 mm further aft than the side outline allowed. Let the side outline govern fore-aft position,
+  and compare the corner's angle and sideways travel on the model's own edge.
+- **Map moved vertices along the new section, never onto it.** Pressing the old hook's underside flat onto the new
+  face made 11,579 folded edges that no render or ray check saw. Moving each vertex by its position along the curve,
+  with the shut's trench walls carried with its core, removed all but the end of each shut. Run the mesh audit
+  before the visibility forecast.
+- **Studio specular caps how dark a narrow shut can read.** With specular on, a black shut wall renders at about half the
+  paint's brightness, not near black, whatever its depth or material; it reaches the photograph's contrast only with specular off. Judge
+  shut darkness with the lighting fixed, or widen the shut, and do not block a shape change on it.
+- **Do not read a window edge from reflections.** On the black car the tree reflections ran from the glass into the
+  paint below it and made the window look deeper, while the side outline put the window's centre where the model's
+  is. A white car of the same body suggested a different corner layout, which a three-view triangulation of the
+  owner's car did not support. Triangulate a corner from three views of the owner's car before moving it, and use
+  other cars only as hints about the layout.
