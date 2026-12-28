@@ -1,0 +1,206 @@
+{
+ "material": "Matte",
+ "base_linear": [
+  0.012286,
+  0.027321,
+  0.027321
+ ],
+ "uv": "paintgloss",
+ "image": "paintgloss",
+ "image_px": 1024,
+ "sky_linear": [
+  0.85,
+  0.93,
+  1.0
+ ],
+ "smooth_deg": 2.0,
+ "controls": {
+  "weak": {
+   "gain": 0.12,
+   "note": "the same environment at 12 % strength"
+  },
+  "chrome": {
+   "note": "mirror-like chrome: the green replaced by a neutral high-contrast environment, metallic 1, roughness 0",
+   "metallic": 1.0,
+   "roughness": 0.0,
+   "env": [
+    [
+     -180,
+     0.0,
+     0.02
+    ],
+    [
+     -3,
+     0.0,
+     0.02
+    ],
+    [
+     0,
+     0.0,
+     1.0
+    ],
+    [
+     40,
+     0.0,
+     1.0
+    ],
+    [
+     70,
+     0.0,
+     0.3
+    ],
+    [
+     180,
+     0.0,
+     0.3
+    ]
+   ]
+  },
+  "flat": {
+   "gain": 0.0,
+   "note": "null texture: the same image/UV pipeline carrying the flat base green (no gloss); isolates render-pipeline effects from the look"
+  }
+ },
+ "gates": {
+  "views": {
+   "photo-front": "F",
+   "photo-side": "S",
+   "photo-rear-left": "L",
+   "photo-rear-right": "Q"
+  },
+  "primary": {
+   "bonnet": "photo-front",
+   "door": "photo-side",
+   "boot": "photo-rear-left",
+   "quarter": "photo-rear-right"
+  },
+  "range_min_x": 2.5,
+  "de_max": 3.0,
+  "clip_level": 250,
+  "clip_max_pct": 5.0,
+  "dl_max": 2.0,
+  "min_px": 20000,
+  "erode_px": 3,
+  "keepout_px": 3
+ },
+ "panels": {
+  "bonnet": {
+   "x": [
+    -64,
+    -37
+   ],
+   "z": [
+    22,
+    99
+   ],
+   "ay": 20,
+   "nz": 0.6
+  },
+  "door": {
+   "x": [
+    -33,
+    24
+   ],
+   "z": [
+    9,
+    29
+   ],
+   "any": 0.8
+  },
+  "boot": {
+   "x": [
+    49,
+    70
+   ],
+   "z": [
+    30,
+    99
+   ],
+   "ay": 19,
+   "nz": 0.6
+  },
+  "quarter": {
+   "x": [
+    37,
+    66
+   ],
+   "z": [
+    17,
+    31
+   ],
+   "any": 0.6
+  }
+ },
+ "panels_note": "Paint faces of `body` by face centre (mm, x rear, z up) and face normal; doors are both doors below the belt",
+ "photo_range": {
+  "photo-front": {
+   "bonnet": 91.8,
+   "door": 75.9,
+   "quarter": 79.1
+  },
+  "photo-side": {
+   "door": 124.8,
+   "quarter": 142.1
+  },
+  "photo-rear-left": {
+   "door": 115.5,
+   "boot": 148.0,
+   "quarter": 152.4
+  },
+  "photo-rear-right": {
+   "door": 51.6,
+   "boot": 88.0,
+   "quarter": 67.7
+  }
+ },
+ "env_note": "Clear-coat reflection of a fixed outdoor environment, by reflection elevation r (deg): dark ground below the horizon, a bright hazy band 0-25 deg above it, a darker zenith. mul scales the paint's own green, add is the reflection (linear, times sky_linear). A normal of elevation theta seen by a camera looking down by view_depression_deg reflects to r = 2 theta - e up to the zenith (theta = 45 + e/2) and r = 180 - (2 theta - e) beyond it, so sides reflect the ground and horizon and tops the low sky. Fitted (Nelder-Mead) to the gates on the registered views at Step 161, then frozen.",
+ "view_depression_deg": 3.0,
+ "env": [
+  [
+   -180,
+   0.4505,
+   0.0
+  ],
+  [
+   -10,
+   0.4505,
+   0.0
+  ],
+  [
+   -1.5,
+   0.8586,
+   0.0
+  ],
+  [
+   0.5,
+   1.0,
+   0.0439
+  ],
+  [
+   5,
+   1.0,
+   0.0439
+  ],
+  [
+   15,
+   1.0,
+   0.119
+  ],
+  [
+   35,
+   1.0,
+   0.0002
+  ],
+  [
+   90,
+   0.8221,
+   0.0
+  ],
+  [
+   180,
+   0.8221,
+   0.0
+  ]
+ ],
+ "base_rule": "any blend whose Matte diffuse colour is base_linear (the R48 green); run paint2.py build last and re-run after any geometry step"
+}

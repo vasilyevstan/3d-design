@@ -536,3 +536,16 @@ of the matching section, with the candidate and the evidence.
 - **Controls show the next step.** Both reviewers slightly preferred the coarse-band control over the fine dark lines at
   4×: the photographs' ribs are shaded shelves, not inscribed lines. Record that as the next item rather than
   holding a winning change back.
+
+## Round 20, R59: paint gloss
+
+- **Workbench has no reflections; put the gloss in the paint.** A fixed reflection image indexed by each corner's normal
+  gives the photographs' light and dark bands in both the render and the owner's viewport, and won 11–1 with both
+  reviewers.
+- **Gloss is a ripple detector.** It exposed waves on the wings, bumpers and boot lid that flat paint hid. Ship the
+  gloss, list the ripples, and fair them next with the gloss on, rather than keeping the paint flat to hide them.
+- **Watch the file size.** A per-corner UV map on 9.4 million corners added 16 MB to the packed file (GitHub refuses
+  files over 100 MB). Snapping the values to texel centres and halving the image width took it back to 87 MB with no
+  visible change.
+- **A step that derives from geometry must be re-runnable.** The gloss script checks only the paint colour, rebuilds its
+  own image and UV map, and runs last; a whole-file hash check would have blocked every later step.
