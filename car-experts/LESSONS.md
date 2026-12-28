@@ -506,3 +506,11 @@ of the matching section, with the candidate and the evidence.
 - **A glass-coloured sliver reads on a dark car.** Moving the rear window's foot aft left a pale tongue in the side
   view where the photograph shows nothing, because the real dark glass vanishes against black paint. Check every
   camera for a new strip of a different material before blind review.
+- **When reviewers split by view, rebuild for the split.** A boot end without its hook won every side view with both
+  reviewers but lost the rear-left views on a fainter lid line. Keeping its outline and restoring most of the line's
+  strength won both reviews. Decode by view before discarding a candidate.
+- **A must-lose control must not improve the judged cue.** A doubled hook also darkened the lid line, and one
+  reviewer picked it for its "stronger lip". Build the control so that it is worse in the cue and no better in
+  any other, such as a deep hollow under an unchanged lip.
+- **Take an edge cue from the photograph, not from the previous model.** A dark line at the rear glass foot was
+  copied from an earlier render; both reviewers preferred the light rim the photographs show there.
