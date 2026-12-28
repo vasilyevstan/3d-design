@@ -1,0 +1,505 @@
+{
+ "item": "C65-03/C65-04 (R65 catalogue): rear lamp lens colours, colour only",
+ "base": {
+  "tail_lamp_p1_lens": "64cba0ae625d77a1b8a2e84834e90c70bb77c6b59f2c3cea83462a5c39204740",
+  "tail_panel_p1_lens": "9ae1661d2e20a6a9c7ddb0a6c3704dc6a99369ab5485a108ace0ea4e96206310"
+ },
+ "base_geo": {
+  "tail_lamp_p1_lens": "51e9e4db21bcab02f7168f09b579ffc88133c6009600d86406f01f5c76587b59",
+  "tail_panel_p1_lens": "c10eda846f53b3993225538537c6177dd08043d4ffc51d2601acd57d9044f57b"
+ },
+ "bands": {
+  "z_top": 24.4,
+  "z_bot": 21.9,
+  "panel_u": [
+   10.3,
+   17.3
+  ]
+ },
+ "views": [
+  "photo-rear-left",
+  "photo-rear-right",
+  "photo-side",
+  "owner-rear"
+ ],
+ "photo_views": [
+  "photo-rear-left",
+  "photo-rear-right"
+ ],
+ "erode_px": 2,
+ "gate_bands": [
+  "O_toptier",
+  "O_mid",
+  "O_bot",
+  "P_top",
+  "P_bot"
+ ],
+ "tip": {
+  "u_in": 17.75,
+  "u_mm": 1.9,
+  "bigtip_u_mm": 3.9,
+  "z_min": 24.4,
+  "bright_r": 150,
+  "bins": [
+   17.75,
+   18.4,
+   19.05,
+   19.7,
+   20.35,
+   21.0,
+   21.65,
+   22.3,
+   22.95,
+   23.6,
+   24.25,
+   24.9,
+   25.55
+  ]
+ },
+ "palette": {
+  "Lamp red v2": [
+   116,
+   27,
+   46
+  ],
+  "Lamp red tier v2": [
+   122,
+   28,
+   48
+  ],
+  "tip": [
+   205,
+   30,
+   45
+  ],
+  "mid": {
+   "Lamp smoke frame": [
+    58,
+    59,
+    72
+   ],
+   "Lamp smoke block": [
+    72,
+    74,
+    90
+   ]
+  },
+  "mid_pale": {
+   "Lamp smoke frame": [
+    110,
+    110,
+    118
+   ],
+   "Lamp smoke block": [
+    130,
+    130,
+    140
+   ]
+  },
+  "field_scale": 0.55,
+  "field_scale_pale": 1.3,
+  "lid": {
+   "Lamp red v2": [
+    98,
+    47,
+    58
+   ],
+   "Lamp red tier v2": [
+    103,
+    49,
+    60
+   ]
+  }
+ },
+ "panel_material": "Graphite",
+ "controls": {
+  "bar_widen_mm": 0.5
+ },
+ "gates": {
+  "mid_luma_tol": 15,
+  "bar_panel_dl": 8,
+  "bar_chroma": 12
+ },
+ "photo": {
+  "photo-rear-left": {
+   "bands": {
+    "O_top": {
+     "n": 5100,
+     "rgb": [
+      69.0,
+      24.4,
+      30.6
+     ],
+     "luma": 38.4,
+     "bright": 0.001
+    },
+    "O_mid": {
+     "n": 2375,
+     "rgb": [
+      44.9,
+      41.0,
+      40.7
+     ],
+     "luma": 42.2,
+     "bright": 0.0
+    },
+    "O_bot": {
+     "n": 2560,
+     "rgb": [
+      75.9,
+      31.8,
+      38.8
+     ],
+     "luma": 45.8,
+     "bright": 0.0
+    },
+    "P_top": {
+     "n": 1500,
+     "rgb": [
+      87.9,
+      38.3,
+      41.7
+     ],
+     "luma": 53.5,
+     "bright": 0.0
+    },
+    "P_bar": {
+     "n": 400,
+     "rgb": [
+      55.7,
+      54.6,
+      53.3
+     ],
+     "luma": 54.8,
+     "bright": 0.0
+    },
+    "P_bot": {
+     "n": 600,
+     "rgb": [
+      84.6,
+      51.4,
+      53.7
+     ],
+     "luma": 61.6,
+     "bright": 0.0
+    },
+    "O_tip": {
+     "n": 1824,
+     "rgb": [
+      170.6,
+      38.1,
+      47.8
+     ],
+     "luma": 78.9,
+     "bright": 0.719
+    },
+    "O_toptier": {
+     "n": 6600,
+     "rgb": [
+      80.5,
+      27.4,
+      33.5
+     ],
+     "luma": 44.0,
+     "bright": 0.128
+    },
+    "P_panel": {
+     "n": 475,
+     "rgb": [
+      39.5,
+      38.5,
+      37.3
+     ],
+     "luma": 38.6,
+     "bright": 0.0
+    }
+   },
+   "sha256": "0046797d479f4d121ff71c75708b8b80bc47f58893f6cd1a820aebe4c2bea9c8"
+  },
+  "photo-rear-right": {
+   "bands": {
+    "O_top": {
+     "n": 2910,
+     "rgb": [
+      113.6,
+      36.7,
+      52.1
+     ],
+     "luma": 61.4,
+     "bright": 0.111
+    },
+    "O_mid": {
+     "n": 4800,
+     "rgb": [
+      68.1,
+      64.9,
+      77.6
+     ],
+     "luma": 67.3,
+     "bright": 0.0
+    },
+    "O_bot": {
+     "n": 3410,
+     "rgb": [
+      111.1,
+      30.4,
+      45.9
+     ],
+     "luma": 56.3,
+     "bright": 0.1
+    },
+    "P_top": {
+     "n": 4650,
+     "rgb": [
+      91.7,
+      49.6,
+      63.4
+     ],
+     "luma": 63.8,
+     "bright": 0.0
+    },
+    "P_bar": {
+     "n": 2735,
+     "rgb": [
+      51.8,
+      54.3,
+      69.2
+     ],
+     "luma": 55.3,
+     "bright": 0.0
+    },
+    "P_bot": {
+     "n": 4994,
+     "rgb": [
+      91.4,
+      41.4,
+      54.7
+     ],
+     "luma": 57.9,
+     "bright": 0.0
+    },
+    "O_tip": {
+     "n": 1392,
+     "rgb": [
+      183.2,
+      35.6,
+      52.1
+     ],
+     "luma": 81.6,
+     "bright": 0.925
+    },
+    "O_toptier": {
+     "n": 4410,
+     "rgb": [
+      135.2,
+      37.2,
+      53.0
+     ],
+     "luma": 68.3,
+     "bright": 0.367
+    },
+    "P_panel": {
+     "n": 660,
+     "rgb": [
+      54.2,
+      60.1,
+      76.1
+     ],
+     "luma": 60.1,
+     "bright": 0.0
+    }
+   },
+   "sha256": "5dfeb81006ace695c1026cbd8c4ca8af90cc73e7ada8a6b5b7e7e3562cc293f6"
+  }
+ },
+ "photo_rects": {
+  "photo-rear-left": {
+   "O_top": [
+    [
+     1350,
+     705,
+     1520,
+     735
+    ]
+   ],
+   "O_mid": [
+    [
+     1405,
+     757,
+     1500,
+     782
+    ]
+   ],
+   "O_bot": [
+    [
+     1385,
+     838,
+     1465,
+     870
+    ]
+   ],
+   "P_top": [
+    [
+     1590,
+     660,
+     1640,
+     690
+    ]
+   ],
+   "P_bar": [
+    [
+     1648,
+     700,
+     1658,
+     740
+    ]
+   ],
+   "P_bot": [
+    [
+     1590,
+     765,
+     1620,
+     785
+    ]
+   ],
+   "O_tip": [
+    [
+     1530,
+     690,
+     1568,
+     738
+    ]
+   ],
+   "O_toptier": [
+    [
+     1350,
+     705,
+     1570,
+     735
+    ]
+   ],
+   "P_panel": [
+    [
+     1548,
+     740,
+     1567,
+     765
+    ]
+   ]
+  },
+  "photo-rear-right": {
+   "O_top": [
+    [
+     668,
+     452,
+     765,
+     482
+    ]
+   ],
+   "O_mid": [
+    [
+     618,
+     492,
+     768,
+     524
+    ]
+   ],
+   "O_bot": [
+    [
+     620,
+     540,
+     775,
+     562
+    ]
+   ],
+   "P_top": [
+    [
+     500,
+     451,
+     605,
+     476
+    ],
+    [
+     115,
+     413,
+     190,
+     440
+    ]
+   ],
+   "P_bar": [
+    [
+     500,
+     484,
+     540,
+     518
+    ],
+    [
+     115,
+     449,
+     195,
+     459
+    ],
+    [
+     172,
+     460,
+     195,
+     485
+    ]
+   ],
+   "P_bot": [
+    [
+     505,
+     535,
+     605,
+     562
+    ],
+    [
+     118,
+     493,
+     192,
+     524
+    ]
+   ],
+   "O_tip": [
+    [
+     614,
+     453,
+     662,
+     482
+    ]
+   ],
+   "O_toptier": [
+    [
+     618,
+     452,
+     765,
+     482
+    ]
+   ],
+   "P_panel": [
+    [
+     466,
+     485,
+     488,
+     515
+    ]
+   ]
+  }
+ },
+ "photo_rects_note": "hand-traced in the registered photographs (native pixels, x0 y0 x1 y1): the near lamp group, avoiding the badges, the dealer watermark (rear left) and glare; the rear right lid rectangles cover both lid units. Registered model band masks sit up to ~30 px off the photographs' lamps, so they are not used on the photographs.",
+ "model_roi": {
+  "photo-rear-right": {
+   "O": [
+    430,
+    2000
+   ]
+  },
+  "photo-rear-left": {
+   "O": [
+    0,
+    1640
+   ]
+  }
+ },
+ "model_roi_note": "x range (render pixels) of the model's lamp group matched to the traced photo group, by band family (O outer unit, P lid unit)"
+}

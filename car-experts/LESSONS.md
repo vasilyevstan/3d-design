@@ -514,3 +514,16 @@ of the matching section, with the candidate and the evidence.
   any other, such as a deep hollow under an unchanged lip.
 - **Take an edge cue from the photograph, not from the previous model.** A dark line at the rear glass foot was
   copied from an earlier render; both reviewers preferred the light rim the photographs show there.
+
+## Round 20, R59: whole-car catalogue batch (catalogue 65)
+
+- **A broad catalogue finds visible work a strict one misses.** Catalogue 64 admitted only two-view body-contour items and
+  found one sub-millimetre change; catalogue 65 listed twenty visible differences, most of them colour, gloss and
+  detail, and its first colour-only item (the rear lamps) won both blind reviews in every comparison.
+- **Measure colour bands in hand-traced photo rectangles when registration is loose.** Registered masks were off by up
+  to 30 px on the lamps; traced rectangles that avoid badges, glare and watermarks gave stable band colours.
+- **A control is only wrong where the photograph says so.** A grey bar between the lamps lost against the black car's
+  photograph but was picked once against a silver car's, whose panel is lighter. Check each control against each
+  photograph's own colours.
+- **Keep the blind README free of cue lists.** Naming what changed (lens structure, slat tone) steers the reviewers;
+  give view, crop, scale and scope only.
