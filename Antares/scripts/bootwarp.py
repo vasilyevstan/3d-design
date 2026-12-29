@@ -146,7 +146,84 @@ def rigid_motion(c, d, c0=None, tz=None):
     return dict(c0=c0, t=np.array([tx, 0.0, tz]), th=float(th))
 
 
+def inset_flat(c, Qline, Uc, fdx):
+    """Step 172: an inset lamp regenerated flat in plan (no yaw, no rigid motion). Its Step 170 lens is curved in plan:
+    at every height z the lens's plan line (max x per 0.25 |y| bin) is fitted x = b0 + b1 |y|, b1 smoothed over z
+    (rigid.inset_flat.k_deg). dx = a + k(z) (|y| - inset[0]), k = -b1, flattens every row onto a line parallel to the
+    straight rear; a = panel_Q's mean over the span minus the flattening's mean (the lens sits on the Step 171 panel
+    line on average). Over the lens top (inset_flat.z_top) dx blends to the lid's U(|y|) so the lens top and the panel
+    strip above it stay where Step 170 had them against the lid foot (no stair). y and z are kept: the rear-view outline
+    and ribs are Step 170's."""
+    F = P['rigid']['inset_flat']; i0, i1 = P['rigid']['inset']; ya = np.abs(c[:, 1]); q0, sl = Qline
+    zs, ks, ws = [], [], []
+    for z in np.arange(c[:, 2].min(), c[:, 2].max(), F['dz']):
+        s = (c[:, 2] >= z) & (c[:, 2] < z + F['dz']); rows = []
+        for y in np.arange(i0 + 0.2, i1 - 0.2, 0.25):
+            t = s & (ya >= y) & (ya < y + 0.25)
+            if t.any():
+                rows.append([y + 0.125, c[t, 0].max()])
+        if len(rows) >= F['min_rows']:
+            rows = np.array(rows); zs.append(z + F['dz'] / 2); ks.append(-np.polyfit(rows[:, 0], rows[:, 1], 1)[0]); ws.append(len(rows))
+    kp = np.polyfit(zs, ks, F['k_deg'], w=ws); kz = lambda z: np.polyval(kp, np.clip(z, min(zs), max(zs)))
+    kbar = float(np.average(ks, weights=ws)); a = q0 + (sl - kbar) * (i1 - i0) / 2
+    # the level at every height: the field's mean over the lens at that height (its seat keeps a zero mean residual)
+    za, aa = [], []
+    for z in np.arange(c[:, 2].min(), c[:, 2].max(), F['dz']):
+        s = (c[:, 2] >= z) & (c[:, 2] < z + F['dz'])
+        if s.sum() >= 4:
+            za.append(z + F['dz'] / 2); aa.append(float(np.mean(fdx[s] - kz(c[s, 2]) * (ya[s] - i0))))
+    ap = np.polyfit(za, aa, F['a_deg'])
+    if F.get('level') == 'outer':
+        # the outer end meets the rigid tail lamp's translation at every height (no step at the junction)
+        ap = np.array([0.0] * F['a_deg'] + [0.0]); ap[-1] = 0.0
+        ap = np.polyfit(za, [TLV[0] - float(kz(z)) * (i1 - i0) for z in za], F['a_deg'])
+    fx0 = lambda p: np.polyval(ap, np.clip(p[:, 2], min(za), max(za))) + kz(p[:, 2]) * (np.clip(np.abs(p[:, 1]), i0, i1) - i0)
+    et = F.get('end_tl')
+    if et:
+        # the outer end blends from the flat line into the tail lamp's rigid translation over |y| in end_tl, so the
+        # inset's end wall and its seat meet the tail lamp's inner end (no fold, notch or sliver at the junction); the
+        # straightness gate's span ends before it. Seats follow (part of fxy)
+        fxy = lambda p: fx0(p) + sstep(et[0], et[1], np.abs(p[:, 1])) * (TLV[0] - fx0(p))
+    else:
+        fxy = fx0
+    dx = fxy(c)
+    # beyond the red span (end walls, rim) the lens blends back to the field the neighbouring seats take
+    ew = endw(ya); dx = dx + ew * (fdx - dx)
+    if Uc is not None and F.get('z_top'):
+        t = sstep(*F['z_top'], c[:, 2]); dx = (1 - t) * dx + t * np.interp(ya, *Uc)
+    return dict(c0=c.mean(0), t=np.zeros(3), th=0.0, flat=dict(a=a, kp=kp, Uc=Uc), dx=dx, fxy=fxy,
+                info=dict(a=round(a, 4), a_z=[[round(z, 2), round(v, 4)] for z, v in zip(za[::4], aa[::4])], k_mean=round(kbar, 4), k_z=[[round(z, 2), round(k, 4)] for z, k in zip(zs, ks)]))
+
+
+def endw(ya):
+    """0 over the inset lens's red span, 1 at rigid.inset_flat.end_w outside either end (C1)"""
+    i0, i1 = P['rigid']['inset']; w = P['rigid']['inset_flat'].get('end_w')
+    if not w:
+        return np.zeros(len(ya))
+    if isinstance(w, list):
+        # outer end only: over [w0, w1] the lens and its seat blend from flat into the field the tail lamp's seat takes
+        return sstep(w[0], w[1], ya)
+    return np.maximum(sstep(i1, i1 + w, ya), 1 - sstep(i0 - w, i0, ya))
+
+
+def inset_straight(c):
+    """per gate band (rigid.inset_flat.gate_z): the lens's plan line (max x per 0.25 |y| bin over the span less 0.3 at
+    each end, running median of 3) against a line parallel to the straight rear (constant x): max |x - median x|"""
+    F = P['rigid']['inset_flat']; i0, i1 = P['rigid']['inset']; ya = np.abs(c[:, 1]); out = []
+    for z0, z1 in F['gate_z']:
+        s = (c[:, 2] >= z0) & (c[:, 2] < z1); x = []
+        for y in np.arange(i0 + 0.3, i1 - 0.3, 0.25):
+            t = s & (ya >= y) & (ya < y + 0.25)
+            if t.any():
+                x.append(c[t, 0].max())
+        x = np.array(x); xm = np.array([np.median(x[max(0, i - 1):i + 2]) for i in range(len(x))])
+        out.append(round(float(np.abs(xm - np.median(xm)).max()), 4))
+    return out
+
+
 def apply_rigid(m, p):
+    if 'dx' in m:
+        return p + np.stack([m['dx'], np.zeros(len(p)), np.zeros(len(p))], 1)
     ct, st = np.cos(m['th']), np.sin(m['th']); q = p - m['c0']
     return m['c0'] + m['t'] + np.stack([ct * q[:, 0] - st * q[:, 1], st * q[:, 0] + ct * q[:, 1], q[:, 2]], 1)
 
@@ -165,7 +242,9 @@ def rigidify(obs, before, topos, disp, variant, TL, Qline=None):
         elif TL is not None:
             # the inset lamps and the plate take panel_Q exactly: the plate its constant, the insets its line
             q0, sl = Qline; i0 = R['inset'][0]; c0 = c.mean(0)
-            if n == R['panel_obj'] and UE[0] is not None and R.get('inset_to_U'):
+            if n == R['panel_obj'] and R.get('inset_flat') and variant != 'ctl_171':
+                m = inset_flat(c, Qline, FLAT_U[0], disp[n][v, 0])
+            elif n == R['panel_obj'] and UE[0] is not None and R.get('inset_to_U'):
                 # 8d: the inset lamps follow the regenerated lid's shift U along their top (linear fit over their span)
                 sd = np.sign(c0[1]); yy = np.linspace(R['inset'][0], R['inset'][1], 40)
                 b1, a1 = np.polyfit(yy, np.interp(yy, *UE[0]), 1)
@@ -180,6 +259,8 @@ def rigidify(obs, before, topos, disp, variant, TL, Qline=None):
         mot.append(m)
         info[name] = dict(n=int(len(v)), fit_points=int(len(o)), yaw_deg=round(float(np.degrees(m['th'])), 3),
                           t=m['t'].round(3).tolist(), centroid=m['c0'].round(2).tolist())
+        if 'dx' in m:
+            info[name].update(flat=m['info'], dx_range=[round(float(m['dx'].min()), 3), round(float(m['dx'].max()), 3)])
     if variant == 'ctl_8b':
         return parts, info
     fd = {n: disp[n].copy() for n in disp}
@@ -201,18 +282,33 @@ def rigidify(obs, before, topos, disp, variant, TL, Qline=None):
         # the part's plan residual against the field (rigid minus field in plan, averaged over the k_near nearest part
         # vertices: a yaw is not extrapolated) is carried into its surroundings, in full within d0 (the seat meets the part) and faded to 0
         # over [d0, d0 + blend]; partition of unity over the parts
-        W = np.zeros((len(idx), len(parts))); RD = np.zeros((len(parts), len(idx), 3))
+        W = np.zeros((len(idx), len(parts))); RD = np.zeros((len(parts), len(idx), 3)); DK = np.full((len(idx), len(parts)), 1e3)
         for k, (kd, (_, pn, pv)) in enumerate(zip(kds, parts)):
-            res = disp[pn][pv, :2] - fd[pn][pv, :2]; kn = R['k_near']
+            res = disp[pn][pv, :2] - fd[pn][pv, :2]; kn = R['k_near']; fx = mot[k].get('fxy')
             for r, p in enumerate(c[idx]):
                 f = kd.find_n(p.tolist(), kn); d = np.array([q[2] for q in f]); j = np.array([q[1] for q in f])
                 g = np.exp(-((d - d[0]) / R['k_sigma']) ** 2)
-                W[r, k] = 1 - sstep(R['d0'], R['d0'] + R['blend'], d[0]); RD[k, r, :2] = (g[:, None] * res[j]).sum(0) / g.sum()
+                W[r, k] = 1 - sstep(R['d0'], R['d0'] + R['blend'], d[0]); DK[r, k] = d[0]; RD[k, r, :2] = (g[:, None] * res[j]).sum(0) / g.sum()
+            if fx is not None:
+                # Step 172: a flat inset lamp's seat takes the lamp's own dx(y, z) (a smooth field, not a neighbour average)
+                RD[k, :, 0] = (fx(c[idx]) - fd[n][idx, 0]) * (1 - endw(np.abs(c[idx, 1]))); RD[k, :, 1] = 0
             # the plan dy of a yawed part is carried only within its own width (outboard it would push the seat into the next part)
             ym = np.abs(before[pn][pv, 1]).max(); RD[k, :, 1] *= 1 - sstep(ym, ym + 0.3, np.abs(c[idx, 1]))
         W *= (1 - sstep(*P['panel_to_face'], c[idx, 2]))[:, None]  # the lid face keeps the field
-        S = W.sum(1); sel = S > 0; idx, W, S, RD = idx[sel], W[sel], S[sel], RD[:, sel]
+        S = W.sum(1); sel = S > 0; idx, W, S, RD, DK = idx[sel], W[sel], S[sel], RD[:, sel], DK[sel]
         Wn = W / np.maximum(S, 1)[:, None]
+        if R.get('near_tau'):
+            # where two parts' seats meet (inset lamp beside the plate or the tail lamp) the nearer part dominates, so
+            # each seat takes its own part's motion instead of the average; a lone part's seat is unchanged
+            DB = DK.copy()
+            if R.get('inset_bias'):
+                # the body backing and pocket wall at a flat inset lamp's ends follow the inset (its lens sits on them)
+                for k, mk in enumerate(mot):
+                    if mk.get('fxy') is not None:
+                        DB[:, k] -= R['inset_bias'] * (c[idx, 2] < R.get('inset_bias_z', 1e9))
+            tau = R.get('near_tau_obj', {}).get(n, R['near_tau'])  # the lens's own housing between two parts blends smoothly (no folds)
+            sh = W * np.exp(-(DB - DB.min(1, keepdims=True)) / tau); sh /= np.maximum(sh.sum(1, keepdims=True), 1e-12)
+            Wn = np.minimum(S, 1)[:, None] * sh
         disp[n][idx] = fd[n][idx] + (Wn.T[:, :, None] * RD).sum(0)
     return parts, info
 
@@ -338,6 +434,9 @@ def interp_D(S, ya, z):
 LOW = None
 P2F = [None]
 UE = [None]
+FLAT_U = [None]
+TLV = [None]
+VAR = [None]
 PANEL = [None]
 
 
@@ -404,6 +503,9 @@ def overlaps(cos, topos, a, b, box, where=None):
     pr = A.overlap(B)
     if where is not None and pr:
         where.extend(ca[[p[0] for p in pr[:4]]].round(2).tolist())
+        if CFG.get('debug'):
+            ua = sorted(set(p[0] for p in pr)); ub = sorted(set(p[1] for p in pr))
+            where.append(dict(na=len(ua), nb=len(ub), ca=ca[ua][:6].round(3).tolist(), cb_min=cb[ub].min(0).round(3).tolist(), cb_max=cb[ub].max(0).round(3).tolist()))
     return len(pr)
 
 
@@ -465,7 +567,9 @@ def regen_lid(before, disp, obs, rep, topos=None):
     the straight target over |y| <= edge_y (the end roll-back is the field's). The shear against the tail panel,
     plate and inset tops (rigid) goes into the shut groove: the lid weight is smoothstep over regen.z_groove, so the
     lid foot stands proud of the panel by U - panel shift (reported as shut_step)."""
-    R = P['regen']; yg = np.arange(0, R['y_end'][1] + 0.5, R['dy'])
+    R = dict(P['regen']); yg = np.arange(0, R['y_end'][1] + 0.5, R['dy'])
+    if VAR[0] in R.get('variants', {}):
+        R.update(R['variants'][VAR[0]])  # a control's regen settings (ctl_171: Step 171's band)
     nb = before['body']; d = disp['body']
     m = (nb[:, 0] > 64) & (nb[:, 2] > R['edge_band'][0]) & (nb[:, 2] < R['edge_band'][1]) & (np.abs(nb[:, 1]) <= yg[-1])
     ya = np.abs(nb[m, 1]); bi = np.minimum((ya / R['dy']).astype(int), len(yg) - 1)
@@ -513,7 +617,7 @@ def regen_lid(before, disp, obs, rep, topos=None):
     def apply(Ut):
         out = {}
         for n in disp:
-            if 'lens' in n:
+            if 'lens' in n and not (R['band'].get('z_full_inset') and n == P['rigid']['panel_obj']):
                 continue
             c = before[n]; ya_ = np.abs(c[:, 1])
             w = sstep(*R['z_groove'], c[:, 2])
@@ -521,7 +625,18 @@ def regen_lid(before, disp, obs, rep, topos=None):
                 # 8d: the panel's top band and the recess frame above the plate/inset tops are regenerated with the
                 # lid: U at the shut, blended down to the rigid parts' tops (band.z_plate / band.z_inset)
                 bd = R['band']; zlo = bd['z_plate'] + (bd['z_inset'] - bd['z_plate']) * sstep(*bd['y_sw'], ya_)
-                w = np.maximum(w, sstep(0, 1, (c[:, 2] - zlo) / (R['z_groove'][0] - zlo)))
+                zhi = R['z_groove'][0]
+                if bd.get('z_full_inset'):
+                    # Step 172: over the flat inset lamps the strip from their top tier up to the panel top takes the
+                    # lid's U fully by z_full_inset (the lid foot and the panel top above the lamps move together)
+                    zp = bd.get('z_full_plate', zhi); zhi = zp + (bd['z_full_inset'] - zp) * sstep(*bd['y_sw'], ya_)
+                    if bd.get('y_out'):
+                        # outboard of the inset lamps (the tail lamp's top and its seat) the band is Step 171's again
+                        yo = sstep(*bd['y_out'][:2], ya_); zlo = zlo + (bd['y_out'][2] - zlo) * yo
+                        zhi = zhi + (R['z_groove'][0] - zhi) * yo; zhi = np.maximum(zhi, zlo + 0.05)
+                w = np.maximum(w, sstep(0, 1, (c[:, 2] - zlo) / (zhi - zlo)))
+                if 'lens' in n:
+                    w = np.where(c[:, 2] > zlo, w, 0.0)
             if n == 'body' and R.get('slit_z'):
                 # the slit's hidden back wall and the lid's inner skin (deeper than slit_depth behind the outer
                 # surface) take the shear over a taller band, so the wall leans instead of folding over
@@ -549,11 +664,82 @@ def regen_lid(before, disp, obs, rep, topos=None):
         # a final wider fairing: the lip and the lower shut follow U, and the edge has headroom for it
         U = gsm(U, R['tail_sigma'])
     new = apply(U)
+    fb = R.get('band', {}).get('follow_body')
+    if fb and topos is not None and P['rigid']['panel_obj'] in new:
+        # Step 172: the coarse body face over the inset lens top interpolates its corners' dx linearly; the lens top
+        # under it follows that face (barycentric on Step 170's face, within follow_body[4] of it) over follow_body[0:2] in z, fading
+        # out over [2:4] where the band's U takes over, so it stays under it
+        from mathutils.bvhtree import BVHTree
+        from mathutils.interpolate import poly_3d_calc
+        from mathutils import Vector
+        ln = P['rigid']['panel_obj']; c = before[ln]; t = sstep(*fb[:2], c[:, 2]) * (1 - sstep(*fb[2:4], c[:, 2]))
+        fr = R['band'].get('follow_rim')
+        if fr:
+            # the housing/rim (every face but the red lens's) in the body's pocket also follows the body's faces, faded in
+            # from the red lens over follow_rim[1:3] (the red lens itself stays flat)
+            from mathutils.kdtree import KDTree
+            me = obs[ln].data; red = set(i for i, m in enumerate(me.materials) if m and 'red' in m.name.lower())
+            rv = sorted({v for p_ in me.polygons if p_.material_index in red for v in p_.vertices})
+            kd = KDTree(len(rv))
+            for j, v in enumerate(rv):
+                kd.insert(c[v].tolist(), j)
+            kd.balance(); dr = np.array([kd.find(p_.tolist())[2] for p_ in c])
+            t = np.maximum(t, sstep(fr[1], fr[2], dr) * (c[:, 0] > 68)); fb = list(fb[:4]) + [max(fb[4], fr[0])] + list(fb[5:])
+        et = P['rigid'].get('inset_flat', {}).get('end_tl')
+        if et:
+            # over the outer-end blend into the tail lamp the whole lens follows the body's faces too (their corners take
+            # the blend; the lens's fine chords would otherwise cut the coarse faces)
+            t = np.maximum(t, sstep(et[0] - 0.2, et[0], np.abs(c[:, 1])) * (c[:, 0] > 68))
+        sel = np.where(t > 0)[0]
+        ls, lt, lv = topos['body']; cen = np.add.reduceat(nb[lv], ls) / lt[:, None]
+        fs = np.where((cen[:, 0] > 68) & (np.abs(cen[:, 1]) < 19) & (cen[:, 2] > 17.5))[0]
+        polys = [lv[ls[f]:ls[f] + lt[f]].tolist() for f in fs]
+        bvh = BVHTree.FromPolygons([Vector(v) for v in nb.tolist()], polys)
+        na = nb + new['body']; bva = BVHTree.FromPolygons([Vector(v) for v in na.tolist()], polys)
+        for i in sel:
+            # x-ray through the body's face at the vertex's (y, z), before and after: the vertex keeps its x offset from
+            # the face (in front stays in front, whatever the face's triangulation)
+            o = Vector((c[i, 0] + 3.0, c[i, 1], c[i, 2])); hb = bvh.ray_cast(o, Vector((-1, 0, 0)), 6.0)
+            if hb[0] is None or abs(c[i, 0] - hb[0].x) > fb[4]:
+                continue
+            o2 = Vector((c[i, 0] + 5.0, c[i, 1], c[i, 2])); ha = bva.ray_cast(o2, Vector((-1, 0, 0)), 10.0)
+            if ha[0] is None:
+                continue
+            off = c[i, 0] - hb[0].x
+            if len(fb) > 5 and off > 0:
+                # a trim standing proud of the body stands follow_body[5] further out (faded in over its first 0.02 so
+                # the order in x is kept; not on the end wall outboard of the lens): the coarse body's band crease bends outward under the fine trim, whose chords
+                # would otherwise cut it
+                off = off + fb[5] * float(sstep(0.0, 0.02, np.array([off]))[0]) * (abs(c[i, 1]) < P['rigid']['inset'][1] + 0.2)
+            bx = ha[0].x + off - c[i, 0]
+            new[ln][i, 0] = (1 - t[i]) * new[ln][i, 0] + t[i] * bx
     for n in new:
         disp[n] = new[n]
     rep['regen'] = dict(U=np.stack([yg, U], 1)[::5].round(4).tolist(),
                         U_smooth_dev=round(float(np.abs(U - gsm(U, R['sigma'])).max()), 4))
     return yg, U
+
+
+def recess_hidden(before, disp, topos, rep):
+    """Step 172b: the inset lens's housing keeps its own smooth flat dx (no coarse-body facets printed on it); the body
+    skin hidden right behind it (an x-ray from the body vertex rearward meets the lens within rigid.recess[1]) steps
+    forward so it stays rigid.recess[0] behind the lens at every vertex, so its coarse chords never cut the fine lens"""
+    from mathutils.bvhtree import BVHTree
+    from mathutils import Vector
+    mg, reach = P['rigid']['recess'][:2]; fl = (P['rigid']['recess'][2:] or [-0.05])[0]; ln = P['rigid']['panel_obj']
+    la = before[ln] + disp[ln]; ls, lt, lv = topos[ln]
+    bvh = BVHTree.FromPolygons([Vector(v) for v in la.tolist()], np.split(lv, ls[1:]))
+    ba = before['body'] + disp['body']
+    sel = np.where((ba[:, 0] > 68) & (np.abs(ba[:, 1]) > 5) & (np.abs(ba[:, 1]) < 18.6) & (ba[:, 2] > 18) & (ba[:, 2] < 27.8))[0]
+    n = 0; dmax = 0.0
+    for i in sel:
+        h = bvh.ray_cast(Vector((ba[i, 0] - 0.5, ba[i, 1], ba[i, 2])), Vector((1, 0, 0)), reach + 0.5)
+        if h[0] is None:
+            continue
+        gap = h[0].x - ba[i, 0]
+        if fl < gap < mg:
+            disp['body'][i, 0] -= mg - gap; n += 1; dmax = max(dmax, mg - gap)
+    rep['recess'] = dict(n=n, max=round(dmax, 4))
 
 
 def lid_gates(before, after, topos, rep, U=None):
@@ -599,6 +785,25 @@ def lid_gates(before, after, topos, rep, U=None):
         g[nm + '_dev'] = [dv0, dv]; g[nm + '_at'] = at; g[nm + '_line'] = ln.round(3).tolist()
         if dv > tol:
             rep['fail'].append('%s line fairness: %.4f at y %.2f (> %.3f)' % (nm, dv, at, tol))
+    if R.get('stair'):
+        # Step 172: lid foot (max x in shut_z) minus panel top (max x of body + lenses in stair.panel_z), after minus
+        # before, per line_dy bin over stair.y; the same material points (selected on the input's z)
+        St = R['stair']; lens = [k for k in before if 'lens' in k]
+        def prof(src, zr, objs):
+            c = np.concatenate([src[k] for k in objs]); c0 = np.concatenate([before[k] for k in objs])
+            mk = (c0[:, 0] > 64) & (c0[:, 2] > zr[0]) & (c0[:, 2] < zr[1])
+            yb = np.concatenate([-np.arange(St['y'][1], St['y'][0] - 1e-9, -R['line_dy']), np.arange(St['y'][0], St['y'][1] + 1e-9, R['line_dy'])]); o = []
+            for y in yb:
+                s_ = mk & (np.abs(c0[:, 1] - y) < R['line_dy'] / 2)
+                o.append(c[s_, 0].max() if s_.any() else np.nan)
+            return yb, np.array(o)
+        yb, f0 = prof(before, R['shut_z'], ['body']); _, f1 = prof(after, R['shut_z'], ['body'])
+        _, p0 = prof(before, St['panel_z'], ['body'] + lens); _, p1 = prof(after, St['panel_z'], ['body'] + lens)
+        st = (f1 - p1) - (f0 - p0); ok = ~np.isnan(st); i = int(np.nanargmax(np.abs(st)))
+        g['stair_max'] = round(float(abs(st[i])), 3); g['stair_at'] = float(yb[i])
+        g['stair'] = np.stack([yb[ok], st[ok]], 1)[::2].round(3).tolist()
+        if abs(st[i]) > St['tol']:
+            rep['fail'].append('lid foot stair-step: %.3f at y %.2f (> %.2f)' % (abs(st[i]), yb[i], St['tol']))
     rep['lid_gates'] = g
 
 
@@ -613,7 +818,7 @@ def run(variant, out, report):
     for b in P['bumpers']:
         before[b] = world_co(bpy.data.objects[b])
     topos = {n: topo(bpy.data.objects[n].data) for n in before}
-    rep = dict(variant=variant, objects=sorted(obs), fail=[])
+    rep = dict(variant=variant, objects=sorted(obs), fail=[]); VAR[0] = variant
     rep['before'] = measure(before)
     E = np.array(rep['before']['edge']); Pp = np.array(rep['before']['panel'])
     Zf = evenfit(E[:, 0], E[:, 2], *P['edge_fit']); Pf = evenfit(Pp[:, 0], Pp[:, 1], *P['panel_fit'])
@@ -664,10 +869,16 @@ def run(variant, out, report):
     if P.get('regen', {}).get('band') and variant not in ('ctl_170', 'ctl_wall', 'ctl_8b', 'ctl_8c', 'dbg_norigid'):
         yq = np.arange(0, 21.0, 0.05); q = np.stack([np.full_like(yq, 72.0), yq, np.full_like(yq, 30.65)], 1)
         UE[0] = (yq, field(q, S, Zf, variant, cx, cz)[0])
+    FLAT_U[0] = None; TLV[0] = TL
+    if P['rigid'].get('inset_flat') and UE[0] is not None:
+        # Step 172: the lid's final U (a dry run of the regeneration) for the flat inset lamps' tops
+        FLAT_U[0] = regen_lid(before, {n: disp[n].copy() for n in disp}, obs, {}, topos)
     if variant not in ('ctl_170', 'ctl_wall', 'dbg_norigid'):
         parts, rep['rigid'] = rigidify(obs, before, topos, disp, variant, TL, Qline)
     if P.get('regen') and variant not in ('ctl_170', 'ctl_wall', 'ctl_8b', 'ctl_8c', 'dbg_norigid'):
         regen_lid(before, disp, obs, rep, topos)
+        if P['rigid'].get('recess') and variant != 'ctl_171':
+            recess_hidden(before, disp, topos, rep)
     after = {}
     for n in before:
         c = before[n].copy()
@@ -724,7 +935,15 @@ def run(variant, out, report):
             rep['rigid'][name].update(shape_dev=round(dev, 4), gap_before_max=round(float(g0.max()), 3),
                                       gap_after_max=round(float(g1.max()), 3), gap_worst_change=round(float(g1[j] - g0[j]), 3),
                                       gap_worst_at=go[j].round(2).tolist())
-            if dev > P['rigid']['shape_tol']:
+            if n == P['rigid']['panel_obj'] and P['rigid'].get('inset_flat'):
+                # Step 172: a regenerated inset lamp is judged on its plan straightness, not on rigid shape
+                st0, st1 = inset_straight(before[n][v]), inset_straight(after[n][v])
+                rep['rigid'][name].update(straight_before=st0, straight_after=st1)
+                if dev > P['rigid']['shape_tol'] and 'flat' not in rep['rigid'][name]:
+                    rep['fail'].append('lamp shape %s: %.3f after rigid alignment (> %.2f)' % (name, dev, P['rigid']['shape_tol']))
+                if max(st1) > P['rigid']['inset_flat']['tol']:
+                    rep['fail'].append('inset lens plan straightness %s: %s (> %.2f)' % (name, st1, P['rigid']['inset_flat']['tol']))
+            elif dev > P['rigid']['shape_tol']:
                 rep['fail'].append('lamp shape %s: %.3f after rigid alignment (> %.2f)' % (name, dev, P['rigid']['shape_tol']))
             if g1[j] - g0[j] > P['rigid']['gap_tol'] and n != 'body':
                 rep['fail'].append('seat gap %s: +%.3f (> %.2f)' % (name, g1[j] - g0[j], P['rigid']['gap_tol']))
@@ -832,7 +1051,7 @@ def main(argv):
     if '--report' in argv:
         rep = argv[argv.index('--report') + 1]
     CFG['debug'] = '--debug' in argv
-    CFG['keep'] = '--keep' in argv  # save a candidate with its failing gates reported (Step 171 is built with it: REVIEW.md lists the 4 inverted faces and 390 hidden lens overlaps it keeps)
+    CFG['keep'] = '--keep' in argv  # save a candidate with its failing gates reported (Step 171 was built with it; since Step 172 every gate passes and it is not used)
     argv = [a for i, a in enumerate(argv) if not a.startswith('--') and (i == 0 or not argv[i - 1].startswith('--'))]
     if argv[0] == 'build':
         run(argv[2] if len(argv) > 2 else 'cand', argv[1], rep)

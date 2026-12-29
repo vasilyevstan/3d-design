@@ -126,7 +126,42 @@
    "q_round": 0.3,
    "k_near": 12,
    "k_sigma": 0.5,
-   "plate_zcut": 25.9
+   "plate_zcut": 25.9,
+   "inset_flat": {
+    "dz": 0.25,
+    "min_rows": 8,
+    "k_deg": 2,
+    "z_top": null,
+    "gate_z": [
+     [
+      19.0,
+      22.0
+     ],
+     [
+      24.6,
+      26.3
+     ]
+    ],
+    "tol": 0.1,
+    "a_deg": 2,
+    "level": "mean",
+    "end_w": null,
+    "end_tl": [
+     16.6,
+     17.6
+    ]
+   },
+   "near_tau": 0.1,
+   "inset_bias": 0.35,
+   "inset_bias_z": 26.3,
+   "recess": [
+    0.1,
+    0.5,
+    -0.3
+   ],
+   "near_tau_obj": {
+    "tail_panel_p1_lens": 0.6
+   }
   },
   "lean_y": [
    -19.0,
@@ -188,11 +223,50 @@
    "slit_depth": 0.4,
    "band": {
     "z_plate": 25.9,
-    "z_inset": 26.95,
+    "z_inset": 26.25,
     "y_sw": [
      10.2,
      11.0
+    ],
+    "z_full_inset": 26.6,
+    "z_full_plate": 26.6,
+    "follow_body": [
+     25.6,
+     26.0,
+     28.0,
+     28.2,
+     0.4,
+     0.035
+    ],
+    "follow_rim": null,
+    "y_out": [
+     17.2,
+     17.45,
+     26.95
     ]
+   },
+   "stair": {
+    "panel_z": [
+     26.6,
+     27.38
+    ],
+    "y": [
+     9.0,
+     18.0
+    ],
+    "tol": 0.05
+   },
+   "variants": {
+    "ctl_171": {
+     "band": {
+      "z_plate": 25.9,
+      "z_inset": 26.95,
+      "y_sw": [
+       10.2,
+       11.0
+      ]
+     }
+    }
    }
   },
   "low": {
