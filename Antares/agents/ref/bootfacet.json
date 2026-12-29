@@ -1,0 +1,63 @@
+{
+ "note": "R63 BOOT hip facet: numbers for scripts/bootfacet.py",
+ "design": {
+  "c0": [
+   69.0,
+   23.0
+  ],
+  "z0": 27.2,
+  "z1": 32.0,
+  "dz": 0.05,
+  "w0": -4.0,
+  "w1": 5.0,
+  "dw": 0.02,
+  "w_min": -2.2,
+  "w_max": 3.6,
+  "groove_margin": 0.35,
+  "z_lo": 27.3,
+  "z_ramp": 2.0,
+  "z_hi0": 31.3,
+  "z_hi1": 31.7,
+  "x_min": 63.0,
+  "a_min": 20.5,
+  "skin_depth": 0.7,
+  "ctl_dent": {
+   "z": 29.0,
+   "w": 1.0,
+   "r": 0.6,
+   "depth": 0.12
+  },
+  "corner": {
+   "face_a": [
+    21.5,
+    23.0
+   ],
+   "side_x": [
+    64.4,
+    65.4
+   ],
+   "z": [
+    27.5,
+    31.0
+   ],
+   "R": 0.5,
+   "a_fade": [
+    21.6,
+    22.4
+   ],
+   "w_fade": [
+    2.4,
+    3.3
+   ],
+   "z_fade": [
+    30.2,
+    31.2
+   ]
+  },
+  "z_col": 27.25,
+  "dent_tol": 0.02,
+  "foot_lean_tol": 0.08,
+  "foot_curv_tol": 0.3,
+  "ctl_foot_ramp": 0.6
+ }
+}

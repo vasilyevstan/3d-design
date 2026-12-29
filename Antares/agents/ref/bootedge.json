@@ -1,0 +1,55 @@
+{
+ "note": "R63 BOOT: numbers for scripts/bootedge.py (targets r63/boot/TARGETS.md)",
+ "design": {
+  "region": {
+   "x_min": 60.0,
+   "a_max": 25.8,
+   "z_min": 27.4
+  },
+  "grid": {
+   "a": 25.8,
+   "dy": 0.1,
+   "w0": -32.5,
+   "w1": -18.0,
+   "dw": 0.01
+  },
+  "groove": [
+   19.6,
+   21.0
+  ],
+  "face_fit": [
+   27.6,
+   29.0
+  ],
+  "R": 0.6,
+  "ramp": 0.02,
+  "z_lo": 27.9,
+  "z_ramp": 0.5,
+  "y_full": 23.8,
+  "y_end": 25.0,
+  "skin_depth": 0.7,
+  "ctl": {
+   "dent": {
+    "y": 8.0,
+    "half": 1.0,
+    "depth": 0.15
+   }
+  },
+  "z_face_top": 30.3,
+  "deck_dx": 2.0,
+  "deck_half": 0.6,
+  "zs0": 29.0,
+  "zs1": 31.1,
+  "zs_a": [
+   10.0,
+   20.3
+  ],
+  "zs_dx": 1.2,
+  "zs_lift": 0.3
+ },
+ "base": {
+  "step": 168,
+  "commit": "37886fc",
+  "sha": "91a05aa8274d0cad53fa5f17c2b14ab32f483191154fdc024438e25a4efdba76"
+ }
+}

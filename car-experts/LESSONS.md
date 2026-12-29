@@ -590,3 +590,15 @@ of the matching section, with the candidate and the evidence.
 - **Gate a soft edge on the mesh, not the image.** An image outline-contrast measure could not tell a 0.15 mm roll
   from a hard rim; the drop of the paint just outside the outline could. Fit outlines as smooth curves first: rolling
   the raw mesh loop crumpled the lip.
+
+## Round 20, R63: whole-shape first
+
+- **Read the owner's remark at the scale he sees it.** "The trunk is not right" was treated as a millimetre problem at
+  one corner (hip angle, far-corner rounding) for twelve hours: four expert rulings, calibrated gates and failed builds,
+  and nothing the owner could see changed. Laid side by side at whole-boot size, the photographs showed the real fault at
+  once: a domed lid rolling into the lamps where the car has a flat deck, a crisp edge, a rear face and tight corners.
+- **Keep every builder on the owner's named part** until he accepts it; catalogue items elsewhere wait.
+- **Show the owner a photo-against-model preview every two hours**, before gates or blind reviews, and stop to report if
+  two hours bring no visible change.
+- **Outward-only edits keep the grooves.** Moving the surface out to a crisp edge carried the shut lines and grooves with
+  it; regenerating a patch was only needed at the corner above the lamp.
