@@ -11,8 +11,17 @@ a bright hazy band above it and a darker zenith, seen from the rear photographs'
 'Matte aux return' keep their materials); the Workbench TEXTURE colour type of the render and of the owner's viewport
 shows the image. Numbers in agents/ref/paint2.json.
 
-    Blender -b BASE.blend --python-exit-code 1 -P paint2.py -- build OUT.blend [cand|weak|chrome|flat]
+F0 studio finish (R65, `cand3`): the 1-D image becomes a 2-D studio environment (paint2.json `studio3`) indexed by the
+normal's |azimuth| and elevation at the same 17.5 deg view: a sky gradient, a dark horizon band, one long horizontal key
+soft-box and two short side soft-boxes (edges 5 deg), over the same green. The studio image is scene-linear float, so an
+over-exposed environment really clips (control `mirror3`: 0 deg edges, gain x3); `tint3` swaps the green for
+(40,60,40). Gate F0-contrast (`f0render` + `f0check`): on the lid + quarter patch of P2 and P5, luminance std, p95 and
+clipped share, and on the face above the tail lamps the mean luminance and the colour dE76 against the owner's green.
+
+    Blender -b BASE.blend --python-exit-code 1 -P paint2.py -- build OUT.blend [cand|weak|chrome|flat|cand3|mirror3|tint3]
     Blender -b X.blend    --python-exit-code 1 -P paint2.py -- render OUTDIR TAG        # 4 registered views + frame 11, masks
+    Blender -b X.blend    --python-exit-code 1 -P paint2.py -- f0render OUTDIR TAG      # P2, P5 beauty + F0 patch masks
+    python3 paint2.py f0check OUTDIR TAG                                                  # F0-contrast gate, exit 1 on any FAIL
     Blender -b X.blend    --python-exit-code 1 -P paint2.py -- shots OUTDIR TAG VIEW...  # beauty only, more cameras
     Blender -b X.blend    --python-exit-code 1 -P paint2.py -- sig OUT.json [move]     # geometry + content signature (move: control)
     python3 paint2.py photoref MASKDIR TAG PHOTODIR       # photo p5-p95 per panel into paint2.json
@@ -78,6 +87,50 @@ def profile_image(variant):
     return np.c_[lin2srgb(col), np.ones(N)], dict(mul=[float(mul.min()), float(mul.max())], add=[float(add.min()), float(add.max())])
 
 
+STUDIO3 = ('cand3', 'mirror3', 'tint3')
+
+
+def _soft_box(x, lo, hi, w):
+    """1 inside [lo, hi], smoothstep edges of total width w (0: hard)."""
+    if w <= 0:
+        return ((x >= lo) & (x <= hi)).astype(float)
+    s = lambda t: np.clip(t, 0, 1) ** 2 * (3 - 2 * np.clip(t, 0, 1))
+    return s((x - lo) / w + 0.5) * s((hi - x) / w + 0.5)
+
+
+def studio_image(variant):
+    """M x M sRGB pixels over (|normal azimuth|, normal elevation): studio3 environment (paint2.json `studio3`).
+
+    Reflection by the same head-on 17.5 deg view as `env` (r = 2 theta - e, folded over the zenith). Elevation terms
+    (ground, dark horizon band, sky gradient, long horizontal key strip) depend on r only; the two short side strips
+    (mirror images, one per side) sit at |azimuth| `side.az` on faces below the zenith fold only, so the poles stay
+    constant along a row and the image is mirror-symmetric (u = |azimuth| has no seam)."""
+    C = CFG['studio3']; M = C['image_px']; e = CFG['view_depression_deg']
+    soft = 0.0 if variant == 'mirror3' else C['soft_deg']
+    gain = CFG['controls']['mirror3']['gain'] if variant == 'mirror3' else 1.0
+    az = (np.arange(M) + 0.5) / M * 180.0                       # u: |azimuth| 0 (rear, +x) .. 180 (front)
+    th = (np.arange(M) + 0.5) / M * 180.0 - 90.0                 # v: elevation -90 .. 90
+    A, T = np.meshgrid(az, th)                                   # rows = v
+    fold = T > 45 + e / 2
+    r = np.where(fold, 180 - (2 * T - e), 2 * T - e)
+    g = np.array(C['elev'], float)                               # rows: r, mul, add (linear, piecewise)
+    mul, add = np.interp(r, g[:, 0], g[:, 1]), np.interp(r, g[:, 0], g[:, 2])
+    ky = C['key']; add = add + ky['add'] * _soft_box(r, ky['r'][0], ky['r'][1], soft)
+    sd = C['side']
+    side = sd['add'] * _soft_box(r, sd['r'][0], sd['r'][1], soft) * _soft_box(2 * A, 2 * (sd['az'] - sd['half_deg']), 2 * (sd['az'] + sd['half_deg']), soft)
+    add = add + np.where(fold, 0.0, side)
+    add = add * gain
+    base = np.array(CFG['controls']['tint3']['base_linear'] if variant == 'tint3' else CFG['base_linear'])
+    col = mul[..., None] * base + add[..., None] * np.array(CFG['sky_linear'])
+    px = np.concatenate([col, np.ones((M, M, 1))], axis=2)     # scene-linear, unclamped (float image): over-exposure can clip
+    return px, dict(mul=[float(mul.min()), float(mul.max())], add=[float(add.min()), float(add.max())], px=M,
+                    linear_max=float(col.max()))
+
+
+def LINEAR_CS():
+    return [i.name for i in bpy.types.ColorManagedInputColorspaceSettings.bl_rna.properties['name'].enum_items]
+
+
 def build(out, variant='cand'):
     src = Path(bpy.data.filepath)
     sha = hashlib.sha256(src.read_bytes()).hexdigest()
@@ -87,13 +140,21 @@ def build(out, variant='cand'):
     got = np.array(m.diffuse_color[:3])
     if not np.allclose(got, CFG['base_linear'], atol=2e-5):
         raise SystemExit(f'REFUSED: Matte colour {got} is not the R48 green {CFG["base_linear"]}')
-    px, info = profile_image(variant)
-    N = CFG['image_px']
+    s3 = variant in STUDIO3
+    if s3:
+        px, info = studio_image(variant); N = H = CFG['studio3']['image_px']; UVG = CFG['studio3']['uv_grid']
+        azdep = np.any(np.abs(px[..., :3] - px[:, :1, :3]) > 0, axis=2)     # texels whose colour depends on azimuth
+        for _ in range(2):                                                   # + the bilinear neighbours, with margin
+            azdep = azdep | np.roll(azdep, 1, 0) | np.roll(azdep, -1, 0) | np.roll(azdep, 1, 1) | np.roll(azdep, -1, 1)
+        info['azimuth_texels_pct'] = round(float(azdep.mean() * 100), 2)
+    else:
+        px, info = profile_image(variant); N, H = CFG['image_px'], 1
     im = bpy.data.images.get(CFG['image'])
     if im:
         bpy.data.images.remove(im)
-    im = bpy.data.images.new(CFG['image'], N, 1, alpha=False)
-    im.colorspace_settings.name = 'sRGB'; im.pixels.foreach_set(px.ravel().astype(np.float32)); im.update(); im.pack()
+    im = bpy.data.images.new(CFG['image'], N, H, alpha=False, float_buffer=s3)
+    im.colorspace_settings.name = ('Linear Rec.709' if 'Linear Rec.709' in LINEAR_CS() else 'Linear') if s3 else 'sRGB'
+    im.pixels.foreach_set(px.ravel().astype(np.float32)); im.update(); im.pack()
     m.use_nodes = True; nt = m.node_tree
     for name in ('paintgloss', 'paintgloss uv'):     # re-run: rebuild the gloss nodes from scratch
         if nt.nodes.get(name):
@@ -138,12 +199,27 @@ def build(out, variant='cand'):
         cn = arr(me, 'corner_normals', 'vector', len(me.loops), k=3) @ R.T
         cn /= np.linalg.norm(cn, axis=1, keepdims=True) + 1e-12
         th = np.degrees(np.arcsin(np.clip(cn[:, 2], -1, 1)))
-        u = ((th + 90) / 180 * (N - 1) + 0.5) / N
-        u = ((np.floor(u * N) + 0.5) / N).astype(np.float32)   # texel centres: few distinct values, so the packed file stays small
+        if s3:      # (|azimuth|, elevation) of the corner normal
+            az = np.degrees(np.abs(np.arctan2(cn[:, 1], cn[:, 0])))
+            uvc = np.round(np.c_[az / 180, (th + 90) / 180] * UVG) / UVG
+            # where the image does not vary with azimuth (all but the side soft-boxes) u is set to column 0: the same
+            # colour exactly, and few distinct UVs, so the packed file stays small
+            # (whole polygons only: a face with one azimuth-dependent corner keeps true u on all corners, else the
+            # interpolation across it would sweep a different stretch of the soft-box)
+            iu = np.clip((uvc[:, 0] * N).astype(int), 0, N - 1); iv = np.clip((uvc[:, 1] * N).astype(int), 0, N - 1)
+            ls0 = arr(me, 'polygons', 'loop_start', len(me.polygons), np.int64); lt0 = arr(me, 'polygons', 'loop_total', len(me.polygons), np.int64)
+            pid = np.zeros(len(uvc), np.int64)
+            pid[np.repeat(ls0, lt0) + np.arange(lt0.sum()) - np.repeat(np.cumsum(lt0) - lt0, lt0)] = np.repeat(np.arange(len(ls0)), lt0)
+            pdep = np.zeros(len(ls0), bool); np.logical_or.at(pdep, pid, azdep[iv, iu]); dep = pdep[pid]
+            uvc[~dep, 0] = 0.5 / N
+        else:
+            u = ((th + 90) / 180 * (N - 1) + 0.5) / N
+            u = ((np.floor(u * N) + 0.5) / N).astype(np.float32)   # texel centres: few distinct values, so the packed file stays small
+            uvc = np.c_[u, np.full(len(u), 0.5)]
         lp = np.zeros(len(me.loops), bool)
         ls = arr(me, 'polygons', 'loop_start', len(me.polygons), np.int64); lt = arr(me, 'polygons', 'loop_total', len(me.polygons), np.int64)
         lp[np.repeat(ls, lt) + np.arange(lt.sum()) - np.repeat(np.cumsum(lt) - lt, lt)] = np.repeat(sel, lt)
-        UV = UV0.copy(); UV[lp] = np.c_[u, np.full(len(u), 0.5)][lp]
+        UV = UV0.copy(); UV[lp] = uvc.astype(np.float32)[lp]
         uv.data.foreach_set('uv', UV.ravel()); me.update()
         faces[o.name] = int(sel.sum())
     info.update(variant=variant, faces=faces, base_sha256=sha)
@@ -223,6 +299,83 @@ def cmd_render(outdir, tag):
     for name, go in shots:
         go(); S.render.filepath = f'{outdir}/{tag}_{name}_cov.png'; bpy.ops.render.render(write_still=True)
         print('COV', tag, name, flush=True)
+
+
+F0KEY = {'lid': (0, 0, 255), 'quarter': (255, 255, 0), 'rearface': (0, 255, 255)}
+
+
+def cmd_f0render(outdir, tag):
+    """studio3 gate views (owner boot photograph P2, refined rear-left P5): beauty in the render look, then F0 region masks
+    on `body` paint faces: lid and quarter = the paint2 `boot` and `quarter` panels, rearface = the face above the tail
+    lamps (studio3.gate.rearface)."""
+    S = bpy.context.scene; sh = S.display.shading; Path(outdir).mkdir(parents=True, exist_ok=True)
+    assert (S.render.engine, sh.light, sh.studio_light, sh.color_type) == ('BLENDER_WORKBENCH', 'STUDIO', 'paint.sl', 'TEXTURE')
+    S.display.render_aa = '16'; S.render.resolution_percentage = 100; S.render.use_border = False
+    S.render.image_settings.file_format = 'PNG'; S.render.image_settings.color_mode = 'RGB'
+    for m in list(S.timeline_markers):
+        S.timeline_markers.remove(m)
+    G = CFG['studio3']['gate']; views = list(G['views'])
+    for v in views:
+        camera(v); S.render.filepath = f'{outdir}/{tag}_{v}.png'; bpy.ops.render.render(write_still=True)
+        print('RENDER', tag, v, flush=True)
+    for m in bpy.data.materials:
+        m.diffuse_color = (0, 0, 0, 1)
+    K = {}
+    for k, c in list(F0KEY.items()) + [('paint', PAINT_KEY)]:
+        K[k] = bpy.data.materials.new('f0 mask ' + k); K[k].diffuse_color = (*(np.array(c) / 255), 1)
+    P = CFG['panels']; rf = G['rearface']
+    for o in bpy.data.objects:
+        if o.type != 'MESH':
+            continue
+        me = o.data; slots = [i for i, s in enumerate(me.materials) if s and s.name == CFG['material']]
+        if not slots:
+            continue
+        n = len(me.polygons); mi = arr(me, 'polygons', 'material_index', n, np.int64); isp = np.isin(mi, slots)
+        base = len(me.materials)
+        for k in ('paint',) + tuple(F0KEY):
+            me.materials.append(K[k])
+        new = mi.copy(); new[isp] = base
+        if o.name == 'body':
+            c = arr(me, 'polygons', 'center', n, k=3); nn = arr(me, 'polygons', 'normal', n, k=3); x, y, z = c.T
+            for j, (k, pk) in enumerate((('lid', 'boot'), ('quarter', 'quarter')), 1):
+                p = P[pk]
+                s = (x > p['x'][0]) & (x < p['x'][1]) & (z > p['z'][0]) & (z < p['z'][1]) & (np.abs(y) < p.get('ay', 99))
+                s &= (nn[:, 2] > p['nz']) if 'nz' in p else (np.abs(nn[:, 1]) > p['any'])
+                new[isp & s] = base + j
+            s = (nn[:, 0] > rf['nx']) & (x > rf['x']) & (z > rf['z'][0]) & (z < rf['z'][1]) & (np.abs(y) > rf['ay'][0]) & (np.abs(y) < rf['ay'][1])
+            new[isp & s] = base + 3
+        me.polygons.foreach_set('material_index', new.astype(np.int32)); me.update()
+    sh.light = 'FLAT'; sh.color_type = 'MATERIAL'; sh.show_specular_highlight = False; S.display.render_aa = 'OFF'
+    for v in views:
+        camera(v); S.render.filepath = f'{outdir}/{tag}_{v}_f0mask.png'; bpy.ops.render.render(write_still=True)
+        print('MASK', tag, v, flush=True)
+
+
+def f0_rows(d, tag):
+    """F0 gate rows (studio3): lid + quarter patch brightness spread, clipping, the dark face above the lamps and its hue."""
+    from scipy import ndimage as nd
+    G = CFG['studio3']['gate']; rows = []
+    for v, t in G['views'].items():
+        m = _img(f'{d}/{tag}_{v}_f0mask.png'); im = _img(f'{d}/{tag}_{v}.png')
+        mk = {k: nd.binary_erosion(np.all(np.abs(m - c) < 8, axis=2), iterations=CFG['gates']['erode_px']) for k, c in F0KEY.items()}
+        patch = mk['lid'] | mk['quarter']; L = lum(im)[patch]
+        rows.append((f'{t} lid+quarter luminance std', f'{L.std():.1f} (>= {G["std_min"]}), {patch.sum()} px', L.std() >= G['std_min']))
+        p95 = float(np.percentile(L, 95))
+        rows.append((f'{t} lid+quarter luminance p95', f'{p95:.1f} (>= {G["p95_min"]})', p95 >= G['p95_min']))
+        cl = float((im[patch] >= 255).any(1).mean() * 100)
+        rows.append((f'{t} lid+quarter clipped (any channel 255)', f'{cl:.2f}% (<= {G["clip_max_pct"]}%)', cl <= G['clip_max_pct']))
+        rf = im[mk['rearface']]; mL = float(lum(rf).mean())
+        rows.append((f'{t} face above the lamps mean luminance', f'{mL:.1f} (<= {G["rearface_mean_max"]}), {len(rf)} px', mL <= G['rearface_mean_max']))
+        mc = rf.mean(0); de = float(np.linalg.norm(lab(mc) - lab(G['hue_ref_srgb'])))
+        rows.append((f'{t} face above the lamps mean colour dE76', f'{mc.round(1).tolist()} vs {G["hue_ref_srgb"]}: {de:.2f} (<= {G["de_max"]})', de <= G['de_max']))
+    return rows
+
+
+def cmd_f0check(d, tag):
+    rows = f0_rows(d, tag); bad = 0
+    for n, v, ok in rows:
+        print(f'{"PASS" if ok else "FAIL"}  {n}: {v}'); bad += not ok
+    print(f'{len(rows) - bad}/{len(rows)} PASS'); return 1 if bad else 0
 
 
 def cmd_shots(outdir, tag, views):
@@ -382,6 +535,10 @@ def main(argv):
         build(argv[1], argv[2] if len(argv) > 2 else 'cand')
     elif argv[0] == 'render':
         cmd_render(argv[1], argv[2])
+    elif argv[0] == 'f0render':
+        cmd_f0render(argv[1], argv[2])
+    elif argv[0] == 'f0check':
+        sys.exit(cmd_f0check(argv[1], argv[2]))
     elif argv[0] == 'shots':
         cmd_shots(argv[1], argv[2], argv[3:])
     elif argv[0] == 'sig':

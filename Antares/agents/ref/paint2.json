@@ -59,6 +59,18 @@
   "flat": {
    "gain": 0.0,
    "note": "null texture: the same image/UV pipeline carrying the flat base green (no gloss); isolates render-pipeline effects from the look"
+  },
+  "mirror3": {
+   "gain": 3.0,
+   "note": "studio3 with hard soft-box edges (0 deg) and 3x reflection gain: must fail the clipping row"
+  },
+  "tint3": {
+   "base_linear": [
+    0.021219,
+    0.045186,
+    0.021219
+   ],
+   "note": "studio3 on a (40,60,40) sRGB base instead of the green: must fail the hue row"
   }
  },
  "gates": {
@@ -202,5 +214,112 @@
    0.0
   ]
  ],
- "base_rule": "any blend whose Matte diffuse colour is base_linear (the R48 green); run paint2.py build last and re-run after any geometry step"
+ "base_rule": "any blend whose Matte diffuse colour is base_linear (the R48 green); run paint2.py build last and re-run after any geometry step",
+ "studio3": {
+  "note": "F0 (R65): studio environment for the same green, by reflection elevation r (deg, head-on view looking down view_depression_deg) and normal |azimuth| (deg from the tail, +x): `elev` rows r, mul (scales the green), add (times sky_linear): dark ground, a dark horizon band, a sky gradient brighter at the haze than at the zenith; `key` one long horizontal soft-box strip (all azimuths); `side` two short soft-box strips, one per side, mirror images, on faces below the zenith fold. Soft-box edges smoothstep over soft_deg. Image image_px x image_px over (|azimuth| 0..180, elevation -90..90) through UV map paintgloss. UVs on a 1/uv_grid grid; u is column 0 wherever the image does not depend on azimuth (keeps the packed blend small).",
+  "image_px": 512,
+  "soft_deg": 5.0,
+  "elev": [
+   [
+    -180,
+    0.85,
+    0.0
+   ],
+   [
+    -40,
+    0.85,
+    0.0
+   ],
+   [
+    -20,
+    1.0,
+    0.006
+   ],
+   [
+    -2,
+    1.0,
+    0.006
+   ],
+   [
+    1,
+    0.8,
+    0.0
+   ],
+   [
+    7,
+    0.8,
+    0.0
+   ],
+   [
+    10,
+    1.0,
+    0.3
+   ],
+   [
+    20,
+    1.0,
+    0.22
+   ],
+   [
+    50,
+    1.0,
+    0.12
+   ],
+   [
+    90,
+    1.0,
+    0.06
+   ],
+   [
+    180,
+    1.0,
+    0.06
+   ]
+  ],
+  "key": {
+   "r": [
+    20,
+    34
+   ],
+   "add": 0.52
+  },
+  "side": {
+   "az": 65,
+   "half_deg": 7,
+   "r": [
+    -5,
+    35
+   ],
+   "add": 0.35
+  },
+  "gate": {
+   "views": {
+    "photo-rear-left-2": "P2",
+    "photo-rear-left-refined": "P5"
+   },
+   "std_min": 45,
+   "p95_min": 180,
+   "clip_max_pct": 2.0,
+   "rearface_mean_max": 60,
+   "hue_ref_srgb": [
+    28,
+    46,
+    47
+   ],
+   "de_max": 3.0,
+   "rearface": {
+    "nx": 0.9,
+    "x": 60,
+    "z": [
+     27.0,
+     32.5
+    ],
+    "ay": [
+     12,
+     24
+    ]
+   }
+  },
+  "uv_grid": 2048
+ }
 }

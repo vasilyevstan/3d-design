@@ -1,0 +1,44 @@
+{
+ "view": "photo-rear-left-2",
+ "image": "photo-rear-left-2.png",
+ "width": 2000,
+ "height": 1294,
+ "type": "PERSP",
+ "location": [
+  102.1824,
+  -64.4084,
+  47.3138
+ ],
+ "rotation_quat_wxyz": [
+  0.7187937060150558,
+  0.559372325437666,
+  0.2140047644363176,
+  0.3530441481262021
+ ],
+ "lens_mm": 31.88835020767892,
+ "sensor_width_mm": 36.0,
+ "sensor_fit": "HORIZONTAL",
+ "shift_x": -0.019772552289124973,
+ "shift_y": -0.038746809907400065,
+ "ortho_scale": null,
+ "fit": {
+  "method": "rim-lip ellipses (2, both photos), near-side tyre front silhouettes, 43 photo-to-photo tie points with photo-rear-left, bilateral symmetry (boot lock y=0; two bumper clips mirror images), 4 triangulated landmarks from other cars photos (soft .25 mm); principal point free (crop); never the plate, never the model",
+  "rims_rms_px": {
+   "RL": 0.57,
+   "FL": 0.6
+  },
+  "ties_rms_px": 1.15,
+  "ties_rms_mm": 0.057,
+  "f_px": 1771.6,
+  "f_px_sd": 36,
+  "principal_point_px": [
+   39.5,
+   -77.5
+  ],
+  "holdouts_leave_one_out_mm": {
+   "fit D (no landmark): shut_C_belt": 0.36,
+   "fit D: shut_B_belt": 0.3
+  },
+  "status": "R57 critic registration, scratch only"
+ }
+}

@@ -1,0 +1,33 @@
+{
+ "view": "photo-rear-left",
+ "image": "photo-rear-left.png",
+ "width": 2000,
+ "height": 1166,
+ "type": "PERSP",
+ "location": [
+  89.2761,
+  -71.3341,
+  47.6677
+ ],
+ "rotation_quat_wxyz": [
+  0.7014940488312275,
+  0.6049122205719646,
+  0.21353394185122793,
+  0.3104682923174969
+ ],
+ "lens_mm": 28.029502859216578,
+ "sensor_width_mm": 36.0,
+ "sensor_fit": "HORIZONTAL",
+ "shift_x": 0.03941117979875554,
+ "shift_y": -0.14510641672794988,
+ "ortho_scale": null,
+ "fit": {
+  "method": "joint fit with photo-rear-left-2, same witnesses",
+  "ties_rms_px": 1.15,
+  "f_px": 1557.2,
+  "rims_rms_px": {
+   "RL": 0.49,
+   "FL": 0.53
+  }
+ }
+}
