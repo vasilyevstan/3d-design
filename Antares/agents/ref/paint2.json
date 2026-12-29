@@ -153,52 +153,52 @@
    "quarter": 67.7
   }
  },
- "env_note": "Clear-coat reflection of a fixed outdoor environment, by reflection elevation r (deg): dark ground below the horizon, a bright hazy band 0-25 deg above it, a darker zenith. mul scales the paint's own green, add is the reflection (linear, times sky_linear). A normal of elevation theta seen by a camera looking down by view_depression_deg reflects to r = 2 theta - e up to the zenith (theta = 45 + e/2) and r = 180 - (2 theta - e) beyond it, so sides reflect the ground and horizon and tops the low sky. Fitted (Nelder-Mead) to the gates on the registered views at Step 161, then frozen.",
- "view_depression_deg": 3.0,
+ "env_note": "Clear-coat reflection of a fixed outdoor environment, by reflection elevation r (deg): dark ground below the car, lighter ground towards the horizon, a horizon band -5..11 deg close to the paint's own green, a bright hazy band peaking about 32 deg up, a darker zenith. mul scales the paint's own green, add is the reflection (linear, times sky_linear). A normal of elevation theta seen by a camera looking down by view_depression_deg reflects to r = 2 theta - e up to the zenith (theta = 45 + e/2) and r = 180 - (2 theta - e) beyond it, so sides reflect the ground and horizon and tops the low sky. e is measured (Step 172): the depression of the rays to the face above the tail lamps in the three green-car rear views (owner boot view 17.2, rear-left 18.1, rear-left refined 17.1; mean 17.5; Steps 161-171 assumed 3). The env keeps Step 161's 9-row shape and was refitted (Powell) at that e so the rear face falls in the photos' p25-p75 luminance band, no registered region gets worse than at Step 171 and every gate holds, then frozen.",
+ "view_depression_deg": 17.5,
  "env": [
   [
    -180,
-   0.4505,
+   0.8714,
    0.0
   ],
   [
-   -10,
-   0.4505,
+   -42.029,
+   0.8714,
    0.0
   ],
   [
-   -1.5,
-   0.8586,
+   -27.3977,
+   1.0799,
    0.0
   ],
   [
-   0.5,
+   -4.7954,
    1.0,
-   0.0439
+   0.0089
   ],
   [
-   5,
+   11.1822,
    1.0,
-   0.0439
+   0.0089
   ],
   [
-   15,
+   32.2537,
    1.0,
-   0.119
+   0.1175
   ],
   [
-   35,
+   44.3702,
    1.0,
-   0.0002
+   0.0464
   ],
   [
-   90,
-   0.8221,
+   48.8353,
+   1.0454,
    0.0
   ],
   [
    180,
-   0.8221,
+   1.0454,
    0.0
   ]
  ],

@@ -336,7 +336,31 @@ def cmd_gates(base, cand, build, expect):
     rows.append(('strip_band', f'strip height change max {hd:.3f}, top z change max {zd:.3f} (<= {G["band_tol"]})', hd <= G['band_tol'] and zd <= G['band_tol']))
     sym = np.nanmax(np.abs(C['skin_x'] - C['skin_x'][::-1]))
     rows.append(('symmetric', f'max |x(y) - x(-y)| {sym:.3f} (<= {G["centre_tol"]})', sym <= G['centre_tol']))
+    lk0, lk1 = lower_kink(B), lower_kink(C)
+    bad = [k for k in lk1 if lk1[k][0] > lk0[k][0] + G['lower_kink_tol']]
+    rows.append(('lower_edge_kink', f'lower-edge plan dent (depth below the concave hull of the band outline, |y| {G["lower_kink_y"][0]:g}..{G["lower_kink_y"][1]:g}): '
+                 + ', '.join(f'band {b} {"+" if s > 0 else "-"}y {lk1[(b, s)][0]:.3f} at {lk1[(b, s)][1]:.2f} (Step 170 {lk0[(b, s)][0]:.3f})' for b, s in lk1)
+                 + f' (<= Step 170 + {G["lower_kink_tol"]})', not bad))
     return rows
+
+
+def hull_dent(y, x):
+    """depth of the plan line x(y) below its least concave majorant (an inward dent / notch in plan), and where"""
+    ok = np.isfinite(x); y, x = y[ok], x[ok]; H = []
+    for p in zip(y, x):
+        while len(H) >= 2 and (H[-1][0] - H[-2][0]) * (p[1] - H[-2][1]) - (H[-1][1] - H[-2][1]) * (p[0] - H[-2][0]) >= 0:
+            H.pop()
+        H.append(p)
+    d = np.interp(y, [h[0] for h in H], [h[1] for h in H]) - x; i = int(np.argmax(d)); return float(d[i]), float(y[i])
+
+
+def lower_kink(P):
+    G = CFG['gates']; ys = P['ys']; y0, y1 = G['lower_kink_y']; out = {}
+    for b in G['lower_kink_bands']:
+        for sd in (-1, 1):
+            m = (sd * ys >= y0) & (sd * ys <= y1); yy = sd * ys[m]; o = np.argsort(yy)
+            out[(b, sd)] = hull_dent(yy[o], P['skin_xz'][m, b][o])
+    return out
 
 
 if __name__ == '__main__':

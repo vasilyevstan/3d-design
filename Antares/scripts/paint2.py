@@ -5,8 +5,9 @@ on 0-255), while the owner's photographs show broad reflection bands (90-150). W
 studio specular barely depends on roughness, so the gloss is carried by the paint itself: the material 'Matte' gets one
 packed 1-D image through a new UV map `paintgloss`, and every paint corner's UV is the elevation of its world-space
 corner normal. The image is a fixed outdoor clear-coat reflection: the paint's own green (R48, unchanged) times `mul`
-plus a cool sky reflection `add` (agents/ref/paint2.json `env`, by reflection elevation): dark ground below the horizon,
-a bright hazy band above it and a darker zenith. No vertex moves; only 'Matte' changes (lamps, glass, wheels, trim and
+plus a cool sky reflection `add` (agents/ref/paint2.json `env`, by reflection elevation): a dim ground below the horizon,
+a bright hazy band above it and a darker zenith, seen from the rear photographs' measured camera depression
+(`view_depression_deg`, Step 172). No vertex moves; only 'Matte' changes (lamps, glass, wheels, trim and
 'Matte aux return' keep their materials); the Workbench TEXTURE colour type of the render and of the owner's viewport
 shows the image. Numbers in agents/ref/paint2.json.
 

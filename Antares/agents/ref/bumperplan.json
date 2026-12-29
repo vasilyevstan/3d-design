@@ -148,7 +148,16 @@
    6.0,
    21.0
   ],
-  "kink_max": 0.15
+  "kink_max": 0.15,
+  "lower_kink_bands": [
+   1,
+   2
+  ],
+  "lower_kink_y": [
+   8.0,
+   22.0
+  ],
+  "lower_kink_tol": 0.005
  },
  "measured": {
   "field": "boot builder's plan_warp.json 8d FINAL (low band z <= 18 = the body's own z-17 line): bumper_dx 0 at y 0, 0.709 at 16, 1.171 at 18, 1.215 at 19-25, 0.241 at 28",

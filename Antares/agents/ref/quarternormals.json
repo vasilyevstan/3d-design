@@ -1,0 +1,62 @@
+{
+ "note": "Step 172 B: rear-quarter shoulder shading normals from a fair C2 surface y(x,z) per side (uniform cubic tensor B-spline, knots hx x hz mm, bending weight lam). No vertex moves. Region: outer skin of `body`, |y|>0, x from the rear door shut + 0.6 (fade sf) to x1 (fade xf), z from z0 (fade zf) to the lid edge - top (fade tf), clear of the filler door; normal limits nymin/nxmax/thmax. Only smooth corners (corner normal within smooth_deg of the vertex normal) are changed. Measured: vertex fit rms 0.011 mm; normal change p99 2.5 deg.",
+ "x1": 64.5,
+ "xf": 2.0,
+ "z0": 26.0,
+ "zf": 0.6,
+ "top": 0.15,
+ "tf": 0.25,
+ "sf": 0.8,
+ "hx": 5.0,
+ "hz": 1.0,
+ "lam": 0.05,
+ "nymin": 0.3,
+ "nxmax": 0.5,
+ "thmax": 60.0,
+ "smooth_deg": 1.0,
+ "outer_bin": 0.3,
+ "shut_z": [
+  24.0,
+  26.0,
+  28.0,
+  29.0,
+  30.0
+ ],
+ "shut_xz": [
+  35.81,
+  35.79,
+  35.53,
+  35.23,
+  34.66
+ ],
+ "lid_edge_x": [
+  38,
+  39,
+  42,
+  43,
+  47,
+  50,
+  55,
+  60,
+  63,
+  66
+ ],
+ "lid_edge_z": [
+  30.55,
+  30.57,
+  30.7,
+  31.6,
+  31.95,
+  31.97,
+  31.76,
+  31.57,
+  31.44,
+  31.18
+ ],
+ "filler": [
+  51.2,
+  22.9,
+  4.0,
+  5.0
+ ]
+}

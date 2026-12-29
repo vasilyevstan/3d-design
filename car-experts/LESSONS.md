@@ -618,3 +618,8 @@ of the matching section, with the candidate and the evidence.
 - **One field for neighbouring builders.** The bumper builder's own straight line left a 5 mm shelf under the boot; moving
   the bumper by the boot builder's field kept the ledge. "Straight" in the owner's words was a gentle 1.7 mm bow when
   measured.
+- **Measure the photographs' camera angle before tuning paint.** A reflection fitted for a level view (3°) lit a leaning
+  face bright where photographs taken 17–18° from above show it black; refitting at the measured angle fixed it and
+  brought 41 of 44 regions closer.
+- **A truer paint shows facet noise.** Brighter, steeper reflections doubled the ripple on a surface already within
+  0.011 mm of fair; smoothing its shading normals to that fit, in the same step, kept the gain without moving the shape.
