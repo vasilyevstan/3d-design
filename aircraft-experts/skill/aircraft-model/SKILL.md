@@ -52,7 +52,8 @@ The folder holds **only the current model**. Never add candidate or version subf
 - `REVIEW.md` (newest candidate on top, with the panel verdicts and the 3MF SHA-256);
 - `data/` (geometry, mass, times, paths, layout JSON);
 - `stl/`, `views/` (photo-style renders and comparison figures);
-- one print file, `<Model>.gcode.3mf`, holding every plate sliced; editable projects, if any, in `editable-3mf/`;
+- one print file, `<Model>.gcode.3mf`, holding every plate sliced and no models, so Bambu Studio prints the stored
+  G-code instead of re-slicing it (see `Boeing747/scripts/gcode_only.py`); editable projects, if any, in `editable-3mf/`;
 - one `<Model>.blend`.
 
 ## Publish

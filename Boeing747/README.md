@@ -26,6 +26,10 @@ with a one-way glued key. Display it [on the table](views/c33-table.png) or on i
 
 Open [Boeing747.gcode.3mf](Boeing747.gcode.3mf) on a **Bambu Lab P2S, 0.4 mm nozzle, textured PEI, PLA Basic**.
 Send one plate at a time. Keep the supplied orientation, scale, supports and AMS mapping. Do not re-slice.
+The file holds the sliced plates only, without the models, so Bambu Studio opens it in **Preview** and prints
+the checked G-code as is. Plate 3 should read **4h 44m, 193 layers**. If Studio shows 0.20 mm layers or
+offers to slice, you have the `af2a5e5` or older file: it carried the models, and Studio re-sliced them at
+its default settings (0.20 mm layers, classic walls, auto brim), which is not the checked kit.
 Start with **6 → 7**, then the kit, checking the colour gear on **5** before committing to the large plates.
 PJ-T32 replaces PJ-T31; no separate proof download or loose hinge parts are needed.
 
@@ -38,8 +42,8 @@ PJ-T32 replaces PJ-T31; no separate proof download or loose hinge parts are need
 | 3 | Both outer panels and four engines | 0.24 mm after 0.20 first; wings 8 mm outer brim, zero gap, four-level removable tongue stock, no raft; engines 2 mm brim; prime tower | 4:44:03 | 96.38 g | 103 / 104 | 4:58:29 / 99.14 / 105 | NOT PASS | `fe3c80c0a44edee53830f5cf1c6c64f4575ecab9fcadd659ae87fc35991b66f5` |
 | 4 | Stand, upright | 0.24 mm after 0.20 first; no support; mono white | 1:40:59 | 69.78 g | 0 / 0 | 2:00 / 85 / 0 | NOT PASS | `3a3e9b377ea04fc2142629df38b1ba9a803dc5a6b40b3af859728ada499daa46` |
 | 5 | Four captive main units and the fixed nose | 0.16 mm after 0.20 first; modelled stock under mains, support under nose, slots 1 and 4, prime tower | 2:04:34 | 28.75 g | 44 / 45 | 2:30 / 36 / 55 | NOT PASS | `c706863d455030363956886fcc3c1dbb0b78a66afa25fece613f29acbbbd2ae1` |
-| Kit P1–P5 | Aircraft and stand, excluding proofs | As above | 38:41:57 | 828.28 g | 930 / 934 | 43:30 / 930 / 1050 | NOT PASS | `cfea2a735cc6c0ff878bcfe93e23f0f4c31b3f0697bde3de0ec18eb86f747af4` |
-| All seven | Kit plus both proofs | As above | 40:13:04 | 857.41 g | 930 / 934 | Kit and proofs capped separately | NOT PASS | `cfea2a735cc6c0ff878bcfe93e23f0f4c31b3f0697bde3de0ec18eb86f747af4` |
+| Kit P1–P5 | Aircraft and stand, excluding proofs | As above | 38:41:57 | 828.28 g | 930 / 934 | 43:30 / 930 / 1050 | NOT PASS | `42103292fe8c75be70e2f581555d211d752a4d911fa863f8f59d876a22825d5c` |
+| All seven | Kit plus both proofs | As above | 40:13:04 | 857.41 g | 930 / 934 | Kit and proofs capped separately | NOT PASS | `42103292fe8c75be70e2f581555d211d752a4d911fa863f8f59d876a22825d5c` |
 
 - Plate hashes cover the individual G-code streams. Both totals give the **whole archive** SHA-256.
   P1, P3, P5 and PJ-T32 changed. P2, P4 and PJ-S31 are byte-identical to `5a2a2c6`.
@@ -301,6 +305,11 @@ included in the kit. Without them you can build the geometry, but cannot reprodu
    Repeat `c33bridge.py` with `--packed=OUT/Boeing747.gcode.3mf`. Repeat both B8 scripts on a fresh
    copy of the job layout pointing the P1/P3 paths at this archive; undo the 2.50 mm bed shift
    only in the CAD registration copy. AM7 changes P3 alone. Stop on a changed hash or failed control.
+7. Make the print file with `python gcode_only.py OUT/Boeing747.gcode.3mf PRINT/Boeing747.gcode.3mf`. It removes
+   the meshes, instances and assembly data, as Studio's "Export all sliced file" does, and keeps every G-code
+   stream byte-identical. Studio prints stored G-code only from a file without models; otherwise it re-slices
+   each plate from the project settings, resets them to the system "0.20mm Standard" preset and loses the
+   0.16 mm gear recipe of plates 5 and 6. The packed-CAD checks above run on `OUT`.
    On the staged model run `python c33docs.py` with `C32_BASE` still pointing to the original C32 files.
 
 Coordinates are millimetres: x aft from the radome, +y starboard, +z up.

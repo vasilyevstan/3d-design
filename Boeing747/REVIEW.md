@@ -146,7 +146,17 @@ STLs as binary assets to preserve the frozen bytes even on checkouts with line-e
 - Lead — **ACCEPT** (C33 FINAL after AM7), residual R-C33-P3STOCK. Physical status remains
   **NOT PASS**: stock removal and gear motion are not yet proven on a print.
 
-3MF SHA-256: `cfea2a735cc6c0ff878bcfe93e23f0f4c31b3f0697bde3de0ec18eb86f747af4`
+**Print-file correction.** Bambu Studio re-sliced the published `cfea2a73…` archive when the owner opened
+it. Studio uses stored G-code only from a file without models. It also rebuilt the presets from
+"0.20mm Standard" because the CLI leaves `different_settings_to_system` empty. Plate 3 came out at
+0.20 mm, 232 layers, 5h 31m and 101.12 g, with classic walls, auto brim and a 35 mm prime tower.
+Re-slicing the same way changed plates 1, 4 and 7 to 0.20 mm as well. Plates 5 and 6 cannot keep their
+0.16 mm gear recipe in one project. `gcode_only.py` now removes the models, as Studio's own sliced-file
+export does. All seven G-code streams and their MD5 files are byte-identical to `cfea2a73…`. The
+packed-CAD checks above were made on that archive
+([af2a5e5](https://github.com/vasilyevstan/3d-design/tree/af2a5e5/Boeing747)).
+
+3MF SHA-256: `42103292fe8c75be70e2f581555d211d752a4d911fa863f8f59d876a22825d5c`
 
 Blend SHA-256: `cf5e57ac18b1c4358efcf23bca02a516a1b317732ad877b9d30163be4878e455`
 

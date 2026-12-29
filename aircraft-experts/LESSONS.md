@@ -723,3 +723,8 @@ model, the candidate and the evidence.
   provisional margins (hang ≤ 0.40, pull ≥ 0.30) rejected a support tower that met the released C32 criteria and cost two
   amendments. Check every new limit against the accepted plate first. Gate the deposited stock, not its CAD inset:
   a thin 0.92 mm sliver printed 0.13 mm wider than designed.
+- **Ship the print file without models.** Bambu Studio uses a 3MF's stored G-code only when the file has no model
+  objects (`Plater.cpp`: `load_gcode_files` when `model.objects` is empty). With meshes inside, it re-slices every plate,
+  and with the CLI's empty `different_settings_to_system` it first resets the presets to the system profile. The C33
+  plate 3 came out at 0.20 mm and 232 layers instead of 0.24 mm and 193. Run `gcode_only.py` on the pack and check that
+  the CLI refuses to re-slice the result.

@@ -91,7 +91,8 @@
   "mod/male_mod.stl": "8596a1e47908b8a3fe84417046ea192c4c0065073250ae0b950e2dfdc6a7e60d",
   "mod/sleeve_mod.stl": "eb71761a5f9e2359961701f139d2ef6643f83fc2e46405fe0a8478678cd9d42c"
  },
- "pack_sha256": "cfea2a735cc6c0ff878bcfe93e23f0f4c31b3f0697bde3de0ec18eb86f747af4",
+ "pack_sha256": "42103292fe8c75be70e2f581555d211d752a4d911fa863f8f59d876a22825d5c",
+ "model_pack_sha256": "cfea2a735cc6c0ff878bcfe93e23f0f4c31b3f0697bde3de0ec18eb86f747af4",
  "blend_sha256": "cf5e57ac18b1c4358efcf23bca02a516a1b317732ad877b9d30163be4878e455",
  "gear": {
   "p5": {

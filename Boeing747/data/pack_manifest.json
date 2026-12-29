@@ -1,6 +1,7 @@
 {
  "pack": "Boeing747.gcode.3mf",
- "pack_sha256": "cfea2a735cc6c0ff878bcfe93e23f0f4c31b3f0697bde3de0ec18eb86f747af4",
+ "pack_sha256": "42103292fe8c75be70e2f581555d211d752a4d911fa863f8f59d876a22825d5c",
+ "model_pack_sha256": "cfea2a735cc6c0ff878bcfe93e23f0f4c31b3f0697bde3de0ec18eb86f747af4",
  "plates": {
   "1": {
    "name": "P1 fore fuselage",
