@@ -1,0 +1,182 @@
+{
+ "note": "R64 PREVIEW10 (scripts/lamplift.py): rear lamps, tail panel, inset lamps and plate raised rigidly in z to the owner's rear photos (P2, P5); lid foot follows; bright lamp surrounds and lid-foot strip. Model-space z read from the registered photo cameras (Step 0).",
+ "dz_lamp": 0.12,
+ "dz_panel": 0.33,
+ "z_low": [
+  17.8,
+  19.8
+ ],
+ "y_panel": [
+  17.0,
+  17.44
+ ],
+ "x_fade": [
+  64.6,
+  66.15
+ ],
+ "x_select": 64.0,
+ "skip": [
+  "bumper_rear_skin",
+  "strip_rear",
+  "rear surround"
+ ],
+ "fixed": [
+  "bumper_rear_skin",
+  "strip_rear"
+ ],
+ "lamp_obj": "tail_lamp_p1_lens",
+ "panel_obj": "tail_panel_p1_lens",
+ "edge_z": 29.4,
+ "edge_tol": 0.02,
+ "side_shut": {
+  "obj": "shut_gap",
+  "y_min": 19.5,
+  "z_min": 29.35,
+  "tol": 0.0
+ },
+ "gap_tol": 0.05,
+ "shape_tol": 0.01,
+ "fold_deg": 4.0,
+ "fold_box": [
+  66.0,
+  17.0,
+  29.5
+ ],
+ "station_tol": 0.15,
+ "stations": {
+  "lamp_outer": {
+   "y": 23.0,
+   "lamp_top": {
+    "P5": 27.37,
+    "P2": 27.4
+   },
+   "red_top": {
+    "P5": 26.95,
+    "P2": 26.97
+   }
+  },
+  "lamp_inner": {
+   "y": 19.0,
+   "lamp_top": {
+    "P5": 27.15,
+    "P2": 27.21
+   },
+   "red_top": {
+    "P5": 26.71,
+    "P2": 26.8
+   }
+  },
+  "inset": {
+   "y": 13.0,
+   "panel_top": {
+    "P5": 27.18,
+    "P2": 27.58
+   }
+  },
+  "centre": {
+   "y": 8.0,
+   "panel_top": {
+    "P5": 27.18,
+    "P2": 27.58
+   }
+  }
+ },
+ "trim": {
+  "material": "Trim chrome",
+  "rgb": [
+   0.33,
+   0.33,
+   0.34
+  ],
+  "metallic": 0.0,
+  "roughness": 0.25,
+  "lamp_mats": [
+   "Graphite"
+  ],
+  "lamp_exclude": {
+   "z": [
+    20.5,
+    25.2
+   ],
+   "y_max": 27.0,
+   "z_bottom": 20.6
+  },
+  "strip": {
+   "object": "lid_foot_trim",
+   "x_min": 70.5,
+   "y_max": 17.4,
+   "dy": 0.05,
+   "z": [
+    0.01,
+    0.21
+   ],
+   "rows": 4,
+   "offset": 0.05,
+   "x_ray": 76.0,
+   "ptop_min": 26.5,
+   "end_taper": 2.0,
+   "end_offset": 0.01
+  },
+  "collar_z": 26.95,
+  "side": {
+   "y_min": 24.8,
+   "n_min": 0.6,
+   "dz": 0.05,
+   "z_min": 19.9,
+   "z_max": 26.3,
+   "width_z": [
+    19.9,
+    20.2,
+    20.6,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26
+   ],
+   "width": [
+    0.25,
+    0.17,
+    0.15,
+    0.155,
+    0.165,
+    0.165,
+    0.16,
+    0.165,
+    0.18
+   ],
+   "object": "tail_lamp_side_trim",
+   "fit_deg": 3,
+   "cols": 4,
+   "x_in": 0.02,
+   "y_ray": 27.5,
+   "offset": 0.008,
+   "env_tol": 0.03,
+   "z_side": 26.5
+  }
+ },
+ "residual_only": {
+  "inset_red_top": {
+   "y": 13.0,
+   "P5": 26.8,
+   "P2": 27.07
+  }
+ },
+ "dz_shut": 0.2,
+ "zones": {
+  "panel": [
+   26.93,
+   27.88
+  ],
+  "lamp": [
+   27.25,
+   27.88
+  ],
+  "lid": [
+   27.95,
+   29.35
+  ]
+ },
+ "foldvis_tol": 0.03
+}

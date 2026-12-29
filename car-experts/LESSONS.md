@@ -623,3 +623,8 @@ of the matching section, with the candidate and the evidence.
   brought 41 of 44 regions closer.
 - **A truer paint shows facet noise.** Brighter, steeper reflections doubled the ripple on a surface already within
   0.011 mm of fair; smoothing its shading normals to that fit, in the same step, kept the gain without moving the shape.
+- **Lay trim as its own strip along a fitted edge.** Recolouring a lamp's existing wall faces as trim also caught the
+  tier dividers (a grey tick into the lens) and followed the mesh's steps (a jog); a separate thin strip on a smooth fit
+  of the lens edge gave one even band, and a render gate on width and pixels inside the lens proved it.
+- **Name the band before measuring a height.** A 1.3 mm "bumper too low" came from matching the photographs' sky-lit
+  top of the bumper to the model's chrome strip; matched like for like it was within 0.2 mm, so the build was dropped.
