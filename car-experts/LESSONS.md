@@ -567,3 +567,14 @@ of the matching section, with the candidate and the evidence.
   beside it rather than painting it pure black.
 - **Keep cue words out of the blind scope.** A scope that says "black triangle" tells the reviewer which side is right;
   write "door corner under the mirror".
+
+## Round 20, R61: boot form
+
+- **Rebuild a wrong form from sections; do not nudge it.** Vertex moves under a displacement cap and a local graft both
+  failed on the boot end; sweeping new sections (deck, one roll of a measured radius, straight face) and carrying the
+  vertices onto them by arc length won 9–0 and 7–3.
+- **Judge geometry with the gloss on.** The crumpled band along the lid edge only showed once the paint was glossy; the
+  ripple index in the owner's view is a cheap gate for it.
+- **A chamfer can only remove material.** A hip cut as a plane chamfer clipped the far corner every time, which looked
+  like a conflict between two photographs; it was a construction error. Build such edges outward (hold the surface
+  above them up) and gate "add-only".

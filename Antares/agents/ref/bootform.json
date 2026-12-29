@@ -1,0 +1,299 @@
+{
+ "item": "R61 boot end form: roll + face (fallback: no diagonal hip)",
+ "script": "Antares/scripts/bootform.py",
+ "ref": "Antares/agents/ref/bootform.npz",
+ "ref_sha256": "373a666eaa8619669d5de75d5773ac0cec500455f5d0da77bd00b473e38e7ad4",
+ "base": "Step 166 (93fe81b) Antares/Exterior-study.blend",
+ "build_order": "Step 166 -> bootform.py build -> paint2.py build OUT cand (gloss rebuilt last)",
+ "objects_changed": {
+  "body": "geometry (boot end) + paintgloss UV via paint2",
+  "seam_core": "geometry (boot end) + paintgloss UV via paint2",
+  "shut_gap": "geometry (side shut ends)"
+ },
+ "objects_unchanged": "all 85 other objects, all 67 materials and 10 images identical (objhash Step 166 vs candidate); lamps and plate untouched",
+ "parameters": {
+  "station_step_mm": 0.05,
+  "station_step_shut_mm": 0.0025,
+  "station_fine_band_abs_y": [
+   19.25,
+   19.7
+  ],
+  "deck_hold_x": 65.0,
+  "deck_blend_x": [
+   65.0,
+   67.0
+  ],
+  "roll_R": {
+   "centre": 2.8,
+   "shut": 1.13,
+   "law": "R = R1 + (R0-R1)(1-k^2), k=|y|/19.8"
+  },
+  "face_lean_deg": {
+   "centre": 10.0,
+   "shut": 4.2
+  },
+  "face_meets_old_z": [
+   27.0,
+   27.3
+  ],
+  "anchors": {
+   "start_x": 62.5,
+   "deck_x": 67.5,
+   "face_z": 28.6
+  },
+  "shut_band_abs_y": [
+   19.7,
+   20.25
+  ],
+  "quarter_fade_abs_y": [
+   22.0,
+   23.5
+  ],
+  "outboard_convexity_abs_y": [
+   21.2,
+   24.6
+  ],
+  "deck_ripple_fix": {
+   "x": [
+    63.5,
+    64.2
+   ],
+   "abs_y": [
+    16.2,
+    19.6
+   ]
+  },
+  "hip": null,
+  "shell": "inner skin follows the outer displacement; wall >= min(Step 166 wall, 0.9 mm)",
+  "x_fix": 57.5
+ },
+ "moved": {
+  "body": 563127,
+  "seam_core": 37568,
+  "shut_gap": 132
+ },
+ "max_disp_mm": {
+  "body": 0.441,
+  "seam_core": 0.292,
+  "shut_gap": 0.275
+ },
+ "audit": {
+  "inverted": 0,
+  "corner_sign_only": 2,
+  "flips_base_relative": 15,
+  "flips_not_lip_wall": 0,
+  "real_folds": 0,
+  "non_manifold": 96,
+  "self_overlap_new": 0,
+  "wall_mm": {
+   "base": 0.688,
+   "new": 0.709
+  },
+  "PASS": true
+ },
+ "audit_controls": {
+  "fold": "FAIL (1 newly inverted, 2 non-lip flips, flips 17 > 15, 2 real folds)",
+  "xfix": "FAIL (1 moved vertex at x < 57.5)",
+  "thin": "FAIL (inner vertex pushed 0.2 mm: wall 0.509 < 0.600, 1 real fold)",
+  "check_on_step166": "FAIL (boot end deviates from the solution)",
+  "verify_on_candidate": "FAIL (base does not match the reference)",
+  "noinner_superseded": "inner shell not followed now PASSES (wall 0.676 >= 0.6, displacement is small), so it is no control; replaced by thin"
+ },
+ "gates": {
+  "section_R_y19.7": {
+   "limit": [
+    1.05,
+    1.26
+   ],
+   "step166": 0.573,
+   "cand": 1.184,
+   "cand_pass": true,
+   "controls": {
+    "constant_R3.2_fillet_on_section": 3.17,
+    "R0.45_fillet": 0.573,
+    "calibration_R1.13": 1.146
+   },
+   "note": "constant R 3.2 cannot be built in 3D (tangent circle leaves the deck before x 62.5); control built on the y -19.7 section"
+  },
+  "convexity_y0_24": {
+   "measure": "max depth below the section's convex hull (mm), shut band |y| 19.70-20.25 excluded",
+   "limit": 0.01,
+   "step166": 0.158,
+   "cand": 0.003,
+   "cand_pass": true,
+   "controls": {
+    "hook": 0.158,
+    "face": 0.085,
+    "lift2": 0.798
+   },
+   "info_tilt_drop_deg": {
+    "step166": 46.682,
+    "cand": 1.043,
+    "face": 19.822
+   }
+  },
+  "side_outline_z27.1_30.9": {
+   "limit": 0.15,
+   "step166": 0.325,
+   "cand": 0.128,
+   "cand_pass": true,
+   "controls": {
+    "lift2": 1.355,
+    "lift0.2": 0.269,
+    "face": 0.196
+   }
+  },
+  "face_lean": {
+   "rule": "falls steadily centre -> shut (max rise 0)",
+   "step166": {
+    "centre": 9.193,
+    "shut": 3.592,
+    "max_rise": 1.396
+   },
+   "cand": {
+    "centre": 10.0,
+    "shut": 4.308,
+    "max_rise": 0.0
+   },
+   "cand_pass": true,
+   "controls": {
+    "hook_max_rise": 1.897,
+    "face_max_rise": 1.447,
+    "lift0.2_max_rise": 0.061
+   }
+  },
+  "hip_deg_from_vertical_z27.6_30": {
+   "limit": [
+    33,
+    46
+   ],
+   "step166": 17.83,
+   "cand": 17.785,
+   "cand_pass": false,
+   "note": "hip not built (fallback)"
+  },
+  "far_corner_shift_free_mm": {
+   "limit": 0.25,
+   "step166": {
+    "owner2": 0.49,
+    "refined": 0.66
+   },
+   "cand": {
+    "owner2": 0.49,
+    "refined": 0.67
+   },
+   "cand_pass": false,
+   "tried_hip": {
+    "owner2": 0.73,
+    "refined": 0.93
+   },
+   "note": "not worse than Step 166 (+0.01 refined), gate fails for both"
+  },
+  "side_quarter_edge_kink": {
+   "measure": "side render outline deck -> lamp top: pinch (concave pocket vs hull) and Rmin (0.06 mm smoothing)",
+   "limit": "pinch <= photo 0.050, Rmin >= half photo 0.833 (0.42)",
+   "step166": {
+    "pinch": 0.083,
+    "Rmin": 0.157
+   },
+   "cand": {
+    "pinch": 0.015,
+    "Rmin": 0.569
+   },
+   "cand_pass": true,
+   "controls": {
+    "hook": {
+     "pinch": 0.106,
+     "Rmin": 0.157
+    }
+   }
+  },
+  "gloss_ripple": {
+   "measure": "RMS band-pass luminance (1 px - 5 px Gaussian) in projected boot regions, seams hidden, gloss on; regions under 200 px n/a",
+   "limit": "<= Step 166 per region",
+   "step166": {
+    "photo-rear-left-2:lid_edge": 4.274,
+    "photo-rear-left-2:rear_face": 2.055,
+    "photo-rear-left-2:quarter_top": 1.571,
+    "photo-side:lid_edge": "n/a (55 px)",
+    "photo-side:rear_face": "n/a (0 px)",
+    "photo-side:quarter_top": 2.201
+   },
+   "cand": {
+    "photo-rear-left-2:lid_edge": 1.795,
+    "photo-rear-left-2:rear_face": 0.198,
+    "photo-rear-left-2:quarter_top": 1.433,
+    "photo-side:lid_edge": "n/a (55 px)",
+    "photo-side:rear_face": "n/a (0 px)",
+    "photo-side:quarter_top": 2.22
+   },
+   "cand_pass": false,
+   "note": "side quarter_top 2.220 vs 2.201 (+0.9%), concentrated at the quarter rear-edge highlight (crisper edge, not a wave); all other regions pass",
+   "controls": {
+    "ripple_0.012mm_lambda0.8": {
+     "photo-rear-left-2:lid_edge": 3.549,
+     "photo-rear-left-2:rear_face": 4.519,
+     "photo-rear-left-2:quarter_top": 4.052,
+     "photo-side:lid_edge": "n/a (55 px)",
+     "photo-side:rear_face": "n/a (0 px)",
+     "photo-side:quarter_top": 3.504
+    },
+    "hook": {
+     "photo-rear-left-2:lid_edge": 4.272,
+     "photo-rear-left-2:rear_face": 2.055,
+     "photo-rear-left-2:quarter_top": 1.433,
+     "photo-side:lid_edge": "n/a (55 px)",
+     "photo-side:rear_face": "n/a (0 px)",
+     "photo-side:quarter_top": 2.22
+    },
+    "face": {
+     "photo-rear-left-2:lid_edge": 2.201,
+     "photo-rear-left-2:rear_face": 2.304,
+     "photo-rear-left-2:quarter_top": 1.433,
+     "photo-side:lid_edge": "n/a (55 px)",
+     "photo-side:rear_face": "n/a (0 px)",
+     "photo-side:quarter_top": 2.22
+    }
+   }
+  },
+  "unchanged": {
+   "deck_line_side_max_dz_mm": {
+    "limit": 0.1,
+    "cand": 0.017,
+    "cand_x_le_65": 0.0,
+    "controls": {
+     "lift2": 2.017,
+     "lift0.2": 0.217
+    }
+   },
+   "boot_height": {
+    "limit": 0.1,
+    "step166": 33.902,
+    "cand": 33.902
+   },
+   "boot_length_above_lamps": {
+    "limit": 0.1,
+    "step166": 72.308,
+    "cand": 72.281
+   },
+   "lamps_plate": "objects identical"
+  }
+ },
+ "blind_controls": {
+  "ctl_hook": "candidate + Step 166 lid edge restored on |y| <= 19.2 (blended out by 19.7)",
+  "ctl_face": "candidate + Step 166 uneven rear face restored below z 28.4 (blended out by 28.9, |y| <= 19.2); substitutes the brief's 'vertical-blob corner restored', which equals the candidate because no hip is built"
+ },
+ "deviations": [
+  "full diagonal hip dropped: every hip variant shaved the far quarter corner (0.73/0.93 mm vs 0.49/0.66); hip and far-corner gates fail; the corner is not worse than Step 166",
+  "deck enters the roll at about 19 deg",
+  "centre face lean 10 deg (8 deg suggested)",
+  "old lid lip flattened into the roll; trench depth kept only inside the shut band |y| 19.70-20.25",
+  "15 base-relative face flips, all on walls of the removed lip",
+  "inner shell moved to keep the wall (0.688 -> 0.709 mm)",
+  "convexity corrections are isotonic; convexity judged by hull depth (tilt drop reported as info)",
+  "audit control noinner replaced by thin",
+  "R control built on the section (constant R 3.2 not constructible in 3D)",
+  "gloss ripple side quarter_top marginal fail (+0.9%)",
+  "blind control 'vertical-blob corner restored' replaced by ctl_face"
+ ]
+}
