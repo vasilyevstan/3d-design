@@ -2,6 +2,38 @@
 
 The rules below were ruled binding by the lead in round 18 (P1-P10) and apply to every candidate.
 
+## Round 21 loop: coarse to fine (supersedes round 20 rules 6 and 8 where they conflict)
+Adopted after the owner's "half a millimetre changes do not change anything; talk in centimetres, then finetune"
+(Antares r65). Steps 165–174 each moved ≤ 0.8 mm through a chain of eight local warps and the owner saw no change.
+1. **Size floor per cycle.** The first cycle on an owner remark changes the form by ≥ 1 mm model (≈ 3 cm real) or
+   changes a surface class (a radius ×2 or more, crease ↔ roll, curved ↔ straight). Changes under 0.5 mm wait for a
+   fine cycle, which starts only after the owner confirms the form. Every finding and every change is stated in model
+   mm **and** real cm.
+2. **Coarse to fine, in this order:** silhouette and sections → surface class (radii, flats, creases) → lines (shuts,
+   edges) → trim and lamps → finish. A later stage never compensates for an earlier one.
+3. **One script per region, no chains.** A region is owned by one script that regenerates it from its curves and
+   sections. The next change edits those curves and re-runs the same script. A second script that moves the same
+   faces is not allowed. A region already carrying a chain is collapsed into one region script before any new
+   change. Normal edits are never used to hide a shape fault.
+4. **Highlight-based review.** Every comparison uses one fixed glossy studio look (the same on both sides) and one
+   neutral grey. Reviewers judge the highlight flow (roll, shoulder, flats) at whole-car size before any number.
+   Outline and line gates certify position only, never a surface.
+5. **Time box.** A cycle runs ≤ 6 h from ruling to owner preview. The owner sees a labelled photo | before | after
+   sheet every 2–3 h while a cycle builds, and a visible result in ≤ 6 h. If a cycle has produced nothing visible at
+   6 h, it stops, is reported, and the approach changes.
+6. **Owner decides ties.** Blind A/B (null tie, must-lose loses) stays the shipping test. A coarse candidate that
+   ties blind but hits its measured targets in two registered photographs is not reverted. It goes to the owner as a
+   named variant next to the previous one, by SHA, and his choice wins. A blind rule must not select for the
+   invisible.
+7. **Panel economy.** The panel deliberates once per owner remark. The rest is lead ruling → builders → lead and one
+   reviewer validation, each phase ≤ 30 min. Two builders may work in parallel only on disjoint write sets named in the
+   ruling.
+8. **References and inspiration.** Each owner remark may add up to five free-licence references to the run's
+   `refs/` with `SOURCES.md`. Illustrations and other cars are proportions and shape only: unregistered, never
+   dimension targets, never votes on equipment. The owner's own photographs win.
+9. **Owner questions first.** A large visible element no owner photograph resolves (for example a raised wing against
+   a rolled lid) goes to the owner as one question with the crops before anyone builds it.
+
 ## Round 20 loop: design first (Phase A; supersedes the round-19 loop, gates and scores below)
 Adopted after a five-model review of round 19 (Antares REVIEW.md, Step 60). Round 19 drew a station table, then
 designed the shape through 37 Blender builds on a cage fitted to traces. Round 20 finishes the design in 2D first and

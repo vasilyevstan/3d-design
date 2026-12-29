@@ -628,3 +628,5 @@ of the matching section, with the candidate and the evidence.
   of the lens edge gave one even band, and a render gate on width and pixels inside the lens proved it.
 - **Name the band before measuring a height.** A 1.3 mm "bumper too low" came from matching the photographs' sky-lit
   top of the bumper to the model's chrome strip; matched like for like it was within 0.2 mm, so the build was dropped.
+- **Chained local warps converge on the invisible (R65).** Steps 165–174 moved the rear by ≤ 0.8 mm each through eight
+  chained scripts and the owner saw no change; collapse such a chain into one region script and change its curves.
