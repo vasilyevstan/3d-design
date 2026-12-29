@@ -609,3 +609,12 @@ of the matching section, with the candidate and the evidence.
   wrong try as its control, held it.
 - **A shading sawtooth can be a lost sharp-edge mark, not shape.** After a mesh cleanup, the smooth shading of an
   underside spread up a wall until the 90° crease between them was marked sharp again.
+- **Ask the owner what "not right" means, then measure the whole part.** His "the bumper and the upper line are
+  straight" named the real pillow cue, a 2 mm plan bow of the whole rear end, after a day of corner work.
+- **Move rigid parts rigidly.** Warping the rear end sheared the lamps; moving each lamp whole and letting the body
+  follow kept them. A part modelled curved cannot be moved onto a straight line whole: it must be rebuilt flat.
+- **Regenerate a surface between its boundary curves when its seams move.** Stretching the lid face through the lamp
+  and plate seams crumpled it twice; lofting a fine face between the straight edge and the panel did not.
+- **One field for neighbouring builders.** The bumper builder's own straight line left a 5 mm shelf under the boot; moving
+  the bumper by the boot builder's field kept the ledge. "Straight" in the owner's words was a gentle 1.7 mm bow when
+  measured.

@@ -1,0 +1,289 @@
+{
+ "item": "R63 rear bumper, preview 2: the bumper follows the rear end's plan warp (the same dx as the body), equal through the shell, with the field's corner fade, centre kept, plus a small corner correction towards the owner's photo line when the field alone leaves more than corr.target",
+ "base": {
+  "bumper_rear_skin": "d5cd36cd320870af534dda1e60a6da997c6612ee9ac56cec6a259b0cb0da320f",
+  "strip_rear": "ec9c6e5d40350a7b6c904b286c2e36fbb24c7bc6c8dce513848ec01a3400361b"
+ },
+ "field": {
+  "table_keys": [
+   "bumper_dx",
+   "dx_table_at_z24_tail_panel",
+   "dx_table_z24.0"
+  ],
+  "y_fade": [
+   25.5,
+   29.0
+  ],
+  "x_fade": [
+   53.5,
+   66.5
+  ],
+  "note": "T(|y|) from the warp file: bumper_dx (dense, at bumper height) preferred; the z-24 tail-panel table otherwise (the field is z-constant below the lid face)"
+ },
+ "grid": {
+  "y_max": 29.5,
+  "dy": 0.05
+ },
+ "photo": {
+  "line": [
+   [
+    0,
+    0.0
+   ],
+   [
+    15,
+    -0.38
+   ],
+   [
+    20,
+    -0.97
+   ],
+   [
+    22,
+    -1.35
+   ],
+   [
+    23,
+    -1.69
+   ]
+  ],
+  "y_check": [
+   0,
+   15,
+   20,
+   23
+  ],
+  "tol": 0.6,
+  "note": "owner photo bumper plan line relative to its centre (R63 Step 0, rear-left photos), mm; the same method on Step 170 reads about 0.2 mm more bow than its skin outline"
+ },
+ "corr": {
+  "y_at": 23.0,
+  "target": 0.55,
+  "cap": 0.6,
+  "y_on": [
+   20.3,
+   23.0
+  ],
+  "y_off": [
+   24.5,
+   27.0
+  ]
+ },
+ "controls": {
+  "outer_depth": 1.0,
+  "dent_mm": 0.4,
+  "dent_y": 15.0,
+  "dent_sigma": 1.5,
+  "sag_mm": 0.3,
+  "sag_y": 12.0,
+  "sag_sigma": 1.5,
+  "fold_mm": 2.0,
+  "fold_y": 10.0,
+  "fold_sigma": 1.5,
+  "in_mm": 0.6,
+  "step_mm": 0.3,
+  "step_y": 22.0,
+  "step_z": 12.4
+ },
+ "gates": {
+  "y_span": 28.0,
+  "y_step": 0.25,
+  "z_bands": [
+   10.0,
+   11.2,
+   12.4,
+   13.6,
+   14.8,
+   16.0,
+   17.8
+  ],
+  "low_band": 0,
+  "mid_band": 3,
+  "follow_y": 27.0,
+  "follow_tol": 0.05,
+  "step_y": [
+   18.0,
+   27.5
+  ],
+  "centre_tol": 0.02,
+  "ledge_y_all": [
+   0,
+   4,
+   8,
+   10.4,
+   12,
+   16,
+   17.2,
+   18,
+   20,
+   21.5,
+   22,
+   23,
+   24,
+   25
+  ],
+  "ledge_y": [
+   0,
+   10.4,
+   12,
+   17.2,
+   20,
+   23
+  ],
+  "ledge_tol": 0.2,
+  "band_dy": 0.15,
+  "band_y_max": 21.5,
+  "band_tol": 0.05,
+  "fold_turn_deg": 75.0,
+  "collapse": 0.1,
+  "body_x_min": 45.0,
+  "body_z_max": 22.0,
+  "gap_reach": 4.0,
+  "gap_cap": 2.0,
+  "gap_tol": 0.05,
+  "pen_reach": 0.6,
+  "exhaust_z": 13.0,
+  "exhaust_min": 0.3,
+  "kink_y": [
+   6.0,
+   21.0
+  ],
+  "kink_max": 0.15
+ },
+ "measured": {
+  "field": "boot builder's plan_warp.json 8d FINAL (low band z <= 18 = the body's own z-17 line): bumper_dx 0 at y 0, 0.709 at 16, 1.171 at 18, 1.215 at 19-25, 0.241 at 28",
+  "base": "boot builder's P_boot.blend 8d (17:52); only bumper_rear_skin and strip_rear changed (object hash vs P_boot); 8e changes the lid above z 25 only",
+  "residual_field_only_y23": -0.653,
+  "corr_A": 0.103,
+  "q0": 0.0006,
+  "fair": {
+   "above_body_field": 0.0,
+   "lag_max": 0.1262,
+   "lag_at_y": 18.0,
+   "plan_curvature_run": "0.076/mm skin, 0.067/mm strip (raw 8d field 0.271 / 0.254: its cap knee at |y| 18)"
+  },
+  "move_at": {
+   "0": -0.001,
+   "8": 0.015,
+   "10.4": 0.059,
+   "12": 0.124,
+   "15": 0.474,
+   "16": 0.674,
+   "17.2": 0.916,
+   "18": 1.045,
+   "20": 1.195,
+   "22": 1.285,
+   "23": 1.317,
+   "24": 1.317,
+   "25": 1.307,
+   "26": 1.184,
+   "27": 0.737,
+   "28": 0.241
+  },
+  "bumper_line_vs_photo": {
+   "0": 0.0,
+   "15": 0.22,
+   "20": 0.12,
+   "23": -0.55
+  },
+  "bumper_line": {
+   "10": -0.07,
+   "12": -0.11,
+   "15": -0.16,
+   "16": -0.17,
+   "18": -0.35,
+   "20": -0.85,
+   "23": -2.24
+  },
+  "bumper_line_monotonic": "max rise 0.002 per 0.05 mm step over |y| 0-20 (no S)",
+  "body_line_above_ledge": {
+   "12": 0.01,
+   "16": 0.06,
+   "17.2": 0.04,
+   "18": -0.04,
+   "20": -0.79,
+   "23": -2.52
+  },
+  "gates_cand": [
+   "GATE PASS centre_kept_skin | centre x moved -0.001 (|.| <= 0.02)",
+   "GATE PASS centre_kept_strip | centre x moved -0.001 (|.| <= 0.02)",
+   "GATE PASS photo_line | bumper line - photo line y 0: +0.00, y 15: +0.22, y 20: +0.12, y 23: -0.55 (|.| <= 0.6)",
+   "GATE PASS ledge | ledge depth vs Step 170 y 0: -0.00, y 10.4: -0.01, y 12: -0.07, y 17.2: -0.12, y 20: -0.02, y 23: +0.10; worst -0.120 at y 17.2 (|.| <= 0.2)",
+   "GATE PASS gap_body_skin | penetrating 0 (Step 170 0); gap - gap the shared field predicts: max |.| 0.042 at y +16.0 z 17.3 (<= 0.05); raw change vs Step 170 -0.132 (y -27.0, from 1.37)..+0.086, centre -0.002 (q0 0.001 kept)",
+   "GATE PASS gap_body_strip | penetrating 0 (Step 170 0); gap - gap the shared field predicts: max |.| 0.032 at y -16.0 z 17.6 (<= 0.05); raw change vs Step 170 -0.172 (y +27.2, from 1.72)..+0.083, centre -0.002 (q0 0.001 kept)",
+   "GATE PASS exhaust | skin to exhaust min 1.431 (Step 170 0.729; >= 0.3)",
+   "GATE PASS follows_field | z-band outline move - field (m Wx): max 0.005 (at y +25.75, band 0); strip 0.000 (<= 0.05)",
+   "GATE PASS lower_edge_step | lower edge vs mid-height move beyond the field fade, |y| 18.0..27.5: max 0.004 (raw low-mid 0.102, from the x fade) (<= 0.05)",
+   "GATE PASS plan_kink | plan curvature added along the run |y| 6.0..21.0: skin bands max 0.076/mm (y -18.50, band 1), strip 0.067/mm (<= 0.15); field fairing: never rearward of the body field (+0.000), lags it by <= 0.126 (y 18)",
+   "GATE PASS no_fold_skin | inverted 0, turned > 75.0 deg 0, collapsed 0",
+   "GATE PASS no_fold_strip | inverted 0, turned > 75.0 deg 0, collapsed 0",
+   "GATE PASS strip_band | strip height change max 0.000, top z change max 0.000 (<= 0.05)",
+   "GATE PASS symmetric | max |x(y) - x(-y)| 0.003 (<= 0.02)"
+  ],
+  "controls_fail": {
+   "s170": [
+    "photo_line",
+    "gap_body_skin",
+    "gap_body_strip",
+    "follows_field",
+    "lower_edge_step"
+   ],
+   "p1": [
+    "photo_line",
+    "ledge",
+    "gap_body_skin",
+    "gap_body_strip",
+    "follows_field",
+    "lower_edge_step",
+    "plan_kink"
+   ],
+   "ctl_dent": [
+    "ledge",
+    "gap_body_skin",
+    "follows_field",
+    "plan_kink",
+    "no_fold_skin"
+   ],
+   "ctl_sag": [
+    "gap_body_strip",
+    "strip_band"
+   ],
+   "ctl_fold": [
+    "ledge",
+    "gap_body_skin",
+    "follows_field",
+    "plan_kink",
+    "no_fold_skin"
+   ],
+   "ctl_in": [
+    "centre_kept_skin",
+    "centre_kept_strip",
+    "ledge",
+    "gap_body_skin",
+    "gap_body_strip",
+    "follows_field"
+   ],
+   "ctl_step": [
+    "gap_body_skin",
+    "follows_field",
+    "lower_edge_step",
+    "no_fold_skin"
+   ],
+   "ctl_kink": [
+    "gap_body_skin",
+    "gap_body_strip",
+    "follows_field",
+    "plan_kink"
+   ]
+  }
+ },
+ "fair": {
+  "sigma": 1.5,
+  "k": 3.0,
+  "run_end": [
+   20.5,
+   22.5
+  ],
+  "note": "the boot builder's field has its ramp corners at |y| 10.4 and 17.2 rounded over only +-0.3 mm (plan curvature 0.85/mm): on the continuous glossy bumper they read as kinks; the bumper takes the field faired, never further rearward than the body"
+ }
+}

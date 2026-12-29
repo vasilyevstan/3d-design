@@ -20,14 +20,20 @@ normal: no sampled outer vertex thinner than min(Step 169, wall_min) - wall_tol.
 
 Lip (T8): the rear-facing outer skin of the lid face bulges out along +x by a Gaussian ridge (lip: h, s) centred dz
 below the face top, faded out before the shuts: a second highlight line under the edge. Outward only.
+Preview 7: the lip centreline is a least-squares even polynomial in y (lip.fit: |y| range, degree/2) fitted to the face
+top and extended to the shuts, so there is no section-vertex bend at the centre and no flick at a shut.
 
 Gates: audit as bootedge.py (inverted, degenerate, folds, overlaps with tub and lamp lenses); wall; flatness (RMS of
 the new height over the plane at the facet's interior outer vertices <= flat_tol); concavity (the concave curvature
 the cut adds, second difference at stride conc_h on every u and v slice of the moved cells, <= conc_tol); dent (the
-concavity gain over Step 169 under the concave majorant <= dent_tol); lip (height >= h_min). Controls (never shipped):
+concavity gain over Step 169 under the concave majorant <= dent_tol); lip (height >= h_min); lip fairness (the built
+crest per y bin within lip.straight tol of its own even fair curve); face angle (the built facet's least-squares
+normal elevation within face_angle[0] +- face_angle[1] deg: the target is the lid rear face's elevation at the shut,
+which the photos P3/P5 show equally dark as the facet). Controls (never shipped):
 ctl_dish (the rejected preview 4 soft cut, p4_dish: must fail concavity), ctl_offset (the plane ctl_offset mm inside:
 a step at the collar, must fail dent), ctl_dent (a 0.12 mm dent pressed in), ctl_flip (30 moved faces inverted),
-ctl_wall (only the outer skin moved, twice as deep: the wall thins), ctl_nolip (no lip).
+ctl_wall (only the outer skin moved, twice as deep: the wall thins), ctl_nolip (no lip), ctl_lip170 (Step 170's
+Gaussian-smoothed lip: must fail fairness), ctl_face170 (Step 170's tilt ctl_face_tilt: must fail face angle).
 """
 import json
 import sys
@@ -68,7 +74,8 @@ def frame(s, variant='cand'):
     if P.get('mode') == 'plane':
         C = np.array(P['C']) * m; U = (C - A) / np.linalg.norm(C - A)
         r = np.array(P['ref'], float) * m; e1 = r - (r @ U) * U; e1 /= np.linalg.norm(e1)
-        e2 = np.cross(U, e1); t = np.radians(P['tilt_deg'] * s)
+        e2 = np.cross(U, e1)
+        t = np.radians((P['ctl_face_tilt'] if variant == 'ctl_face170' else P['tilt_deg']) * s)
         N = np.cos(t) * e1 + np.sin(t) * e2
         A = A - (P['ctl_offset'] if variant == 'ctl_offset' else P['offset']) * N
     else:
@@ -247,13 +254,45 @@ def lip(co, nb, variant):
     ok = ~np.isnan(top)
     sm = np.array([np.sum(np.exp(-0.5 * ((yb[ok] - y) / c['y_smooth']) ** 2) * top[ok]) /
                    np.sum(np.exp(-0.5 * ((yb[ok] - y) / c['y_smooth']) ** 2)) for y in yb])
+    if c.get('fit') and variant != 'ctl_lip170':
+        # faired centreline: an even polynomial in y (1, y^2, y^4) fitted to the face top inside |y| <= fit[0] and
+        # extended to the shut (no section-vertex bend at the centre, no flick where the face top turns up at the shut)
+        fm = ok & (np.abs(yb) <= c['fit'][0])
+        Bm = lambda y: np.c_[[np.asarray(y) ** (2 * k) for k in range(c['fit'][1] + 1)]].T
+        sm = Bm(yb) @ np.linalg.lstsq(Bm(yb[fm]), top[fm], rcond=None)[0]
     zl = np.interp(co[:, 1], yb, sm) - c['dz']
     h = 0.0 if variant == 'ctl_nolip' else c['h']
     dx = m * h * np.exp(-0.5 * ((co[:, 2] - zl) / c['s']) ** 2) * (1 - BE.sstep(c['a_fade'][0], c['a_fade'][1], a))
     co[:, 0] += dx
     j = np.argmin(np.abs(yb))
     return co, dict(lip_max=round(float(dx.max()), 4), lip_centre_z_y0=round(float(sm[j] - c['dz']), 3),
-                    face_top_z=[round(float(sm[0]), 3), round(float(sm[j]), 3)], moved=int((dx > 1e-6).sum()))
+                    face_top_z=[round(float(sm[0]), 3), round(float(sm[j]), 3)], moved=int((dx > 1e-6).sum()),
+                    straight=lip_straight(co, dx, c))
+
+
+def lip_straight(co, dx, c):
+    """lip fairness gate: the built crest (per straight[0] y bin, from the vertices' own displacements over
+    |y| <= straight[1]) against its least-squares even polynomial in y of degree 2 straight[3]; worst deviation (mm) and where (a bend at the
+    centre or a flick at the shut shows as a deviation)"""
+    bw, ym = c['straight'][0], c['straight'][1]
+    m = (dx > 0.2 * c['h']) & (np.abs(co[:, 1]) <= ym)
+    if m.sum() < 20:
+        return dict(max_dev=0.0, at=None, n=0)
+    yb = np.arange(-ym, ym + 1e-9, bw)
+    bi = np.clip(np.round((co[m, 1] - yb[0]) / bw).astype(int), 0, len(yb) - 1)
+    # the crest of each bin from the built displacements: log dx + z^2 / 2s^2 is linear in z with slope zc / s^2
+    zz = co[m, 2]; g = np.log(dx[m]) + zz ** 2 / (2 * c['s'] ** 2)
+    zc = np.full(len(yb), np.nan)
+    for b in np.unique(bi):
+        q = bi == b
+        if q.sum() >= 3 and np.ptp(zz[q]) > 0.05:
+            zc[b] = np.polyfit(zz[q], g[q], 1)[0] * c['s'] ** 2
+    ok = ~np.isnan(zc); yb, zc = yb[ok], zc[ok]
+    B = np.c_[[yb ** (2 * k) for k in range(c['straight'][3] + 1)]].T
+    r = zc - B @ np.linalg.lstsq(B, zc, rcond=None)[0]
+    j = int(np.abs(r).argmax())
+    return dict(max_dev=round(float(abs(r[j])), 4), at=round(float(yb[j]), 2), n=int(ok.sum()),
+                crest=[[round(float(a), 2), round(float(b), 3)] for a, b in zip(yb, zc)])
 
 
 def wall(co, ls, lt, lv, idx, n_out):
@@ -505,10 +544,17 @@ def run(variant, out, report):
         fl = osk & (hn > P.get('k_round', 0) + P.get('flat_margin', 0)) & (co[idx, 2] > P.get('foot', [0, 0])[1]) & \
             (np.abs(co[idx, 1]) > P.get('a_fade', [0, 0])[1])
         rms = float(np.sqrt(np.mean(((co[idx[fl]] - A) @ N) ** 2))) if fl.any() else 0.0
+        # face angle: the built facet's own least-squares plane, its normal's elevation and plan angle (deg)
+        fel = fpl = None
+        if plane and fl.sum() >= 3:
+            q = co[idx[fl]]; nq = np.linalg.svd(q - q.mean(0))[2][-1]; nq = nq if nq @ N > 0 else -nq
+            fel = round(float(np.degrees(np.arcsin(nq[2]))), 2)
+            fpl = round(float(np.degrees(np.arctan2(abs(nq[1]), abs(nq[0])))), 2)
         rep['sides'][str(s)] = dict(moved=int(k.sum()), moved_inner=int(len(ii)), cut_max=round(float(-F.min()), 4),
                                     dent_gain=round(dz, 4), dent_at=dat, dent_step169=round(d0, 4),
                                     concave_max=round(cz, 3), concave_at=cat, concave_step169=round(c0, 3),
                                     facet_rms=round(rms, 4), facet_n=int(fl.sum()),
+                                    face_elev_deg=fel, face_plan_deg=fpl,
                                     hip_turn_deg=round(hip_turn(us, vs, H, F, A, U), 1) if not plane else None,
                                     N=[round(float(x), 4) for x in N], A=[round(float(x), 3) for x in A])
         if plane:
@@ -576,6 +622,10 @@ def run(variant, out, report):
             rep['wall_thinned'], P['wall_min'], P['wall_tol'], rep['wall_min_after']))
     if rep['lip']['lip_max'] < CFG['design']['lip']['h_min']:
         rep['fail'].append('lip: height %.3f < %.3f' % (rep['lip']['lip_max'], CFG['design']['lip']['h_min']))
+    ls_ = rep['lip'].get('straight') or {}
+    if ls_.get('max_dev', 0) > CFG['design']['lip']['straight'][2]:
+        rep['fail'].append('lip fairness: crest %.3f mm off its even fair curve at y %s (> %.3f)' % (
+            ls_['max_dev'], ls_['at'], CFG['design']['lip']['straight'][2]))
     if rep.get('tangency') and rep['tangency']['over']:
         rep['fail'].append('tangency: %d patch faces turn > %.0f deg within the window (max %.1f at %s)' % (
             rep['tangency']['over'], CFG['design']['tang'][3], rep['tangency']['max_deg'], rep['tangency']['at']))
@@ -585,6 +635,10 @@ def run(variant, out, report):
         if sv['concave_max'] > CFG['design']['conc_tol']:
             rep['fail'].append('side %s: concave %.3f /mm > %.2f at (u, v, axis) %s' % (
                 sk, sv['concave_max'], CFG['design']['conc_tol'], sv['concave_at']))
+        fa = P.get('face_angle')
+        if plane and fa and (sv['face_elev_deg'] is None or abs(sv['face_elev_deg'] - fa[0]) > fa[1]):
+            rep['fail'].append('side %s: face elevation %s deg not within %.1f +- %.1f' % (
+                sk, sv['face_elev_deg'], fa[0], fa[1]))
         if plane and sv['facet_rms'] > P['flat_tol']:
             rep['fail'].append('side %s: facet rms %.4f > %.3f' % (sk, sv['facet_rms'], P['flat_tol']))
         if not plane and sv['hip_turn_deg'] < P['hip_min_deg']:

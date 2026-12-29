@@ -1,0 +1,213 @@
+{
+ "note": "R63 BOOT preview 8: one smooth plan warp straightening the rear end above the bumper (see scripts/bootwarp.py)",
+ "design": {
+  "x_centre": 71.58,
+  "z_edge": 30.8,
+  "edge_fit": [
+   19.5,
+   3
+  ],
+  "panel_fit": [
+   15.5,
+   2
+  ],
+  "panel_z": [
+   22.0,
+   25.5
+  ],
+  "y_shut": 20.3,
+  "y_fade": [
+   25.5,
+   29.0
+  ],
+  "x_fade": [
+   53.5,
+   66.5
+  ],
+  "z_bottom": [
+   17.7,
+   19.5
+  ],
+  "z_lift": [
+   27.3,
+   31.4
+  ],
+  "panel_to_edge": [
+   17.8,
+   20.3
+  ],
+  "skip": [
+   "bumper_rear_skin",
+   "strip_rear",
+   "rear surround"
+  ],
+  "bumpers": [
+   "bumper_rear_skin",
+   "strip_rear"
+  ],
+  "edge_tol": 0.15,
+  "panel_tol": 0.2,
+  "edge_y": 14.0,
+  "panel_y": 10.2,
+  "centre_tol": 0.1,
+  "facet_box": [
+   66.5,
+   70.8,
+   21.0,
+   24.0,
+   28.0,
+   30.6
+  ],
+  "facet_tol": 0.03,
+  "face_tol": 0.5,
+  "wall_min": 0.6,
+  "wall_tol": 0.05,
+  "corr": [
+   3,
+   4
+  ],
+  "needle": 0.05,
+  "sec_z": [
+   18.5,
+   32.01,
+   0.25
+  ],
+  "sec_fit": [
+   19.5,
+   4
+  ],
+  "sec_sigma": 2.0,
+  "facet_z": [
+   27.3,
+   31.5
+  ],
+  "face_z": [
+   27.8,
+   28.6,
+   29.4,
+   30.2
+  ],
+  "panel_to_face": [
+   27.3,
+   27.7
+  ],
+  "rigid": {
+   "lamp_obj": "tail_lamp_p1_lens",
+   "panel_obj": "tail_panel_p1_lens",
+   "panel_mats": [
+    "Lamp red v2 smoked lid",
+    "Lamp red tier v2 smoked lid"
+   ],
+   "plate_mats": [
+    "Plate yellow",
+    "Plate frame",
+    "Shadow"
+   ],
+   "x_min": 60.0,
+   "d0": 0.6,
+   "blend": 3.0,
+   "shape_tol": 0.01,
+   "gap_tol": 0.05,
+   "inner_span": [
+    17.4,
+    19.8
+   ],
+   "lamp_blend": [
+    14.2,
+    17.2
+   ],
+   "shortfall_tol": 0.8,
+   "lean_tol": 2.0,
+   "inset": [
+    10.62,
+    17.2
+   ],
+   "face_iter": 1,
+   "q_round": 0.3,
+   "k_near": 12,
+   "k_sigma": 0.5,
+   "plate_zcut": 25.9
+  },
+  "lean_y": [
+   -19.0,
+   -17.0,
+   -14.0,
+   -8.0,
+   0.0,
+   8.0,
+   14.0,
+   17.0,
+   19.0
+  ],
+  "z_select": 17.0,
+  "regen": {
+   "z_groove": [
+    27.4,
+    27.44
+   ],
+   "y_end": [
+    20.0,
+    20.4
+   ],
+   "dy": 0.05,
+   "edge_band": [
+    30.3,
+    31.0
+   ],
+   "sigma": 1.2,
+   "iter": 3,
+   "corr_fade": 1.5,
+   "patch": [
+    19.5,
+    27.65,
+    30.6
+   ],
+   "crease_tol": 4.0,
+   "line_dy": 0.25,
+   "line_sigma": 1.0,
+   "lip_z": [
+    29.6,
+    30.05
+   ],
+   "lip_y": 18.0,
+   "lip_tol": 0.015,
+   "shut_z": [
+    27.6,
+    27.9
+   ],
+   "shut_y": 18.0,
+   "shut_tol": 0.1,
+   "p2f": [
+    27.4,
+    27.44
+   ],
+   "slit_z": [
+    27.4,
+    27.95
+   ],
+   "slit_depth": 0.4,
+   "band": {
+    "z_plate": 25.9,
+    "z_inset": 26.95,
+    "y_sw": [
+     10.2,
+     11.0
+    ]
+   }
+  },
+  "low": {
+   "z": [
+    18.0,
+    19.8
+   ],
+   "z_line": [
+    16.6,
+    17.4
+   ],
+   "sigma": 1.0,
+   "k": 0.08,
+   "y_straight": 17.0,
+   "tol": 0.15
+  }
+ }
+}
