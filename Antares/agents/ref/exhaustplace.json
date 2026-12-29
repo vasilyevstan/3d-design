@@ -1,0 +1,33 @@
+{
+  "about": "R65 R2 exhaust placement (exhaustplace.py): rigid move of the `exhaust` object so its tip shows below/behind the rear bumper's left corner where the photos put it. Pixel points are read by hand from 2x-4x grid crops of the photos (at photo size).",
+  "object": "exhaust",
+  "delta_mm": [1.9, -4.2, -0.4],
+  "delta_owner_mm": [0.44, -1.88, -0.24],
+  "delta_owner_note": "Variant `owner`: the tip at the P2+P5+P7 (owner car) triangulation. Matches the side photo but the R2 bumper's lower left corner still hides it in P2/P5 - informational.",
+  "cameras": {"P2": "photo-rear-left-2", "P5": "photo-rear-left-refined", "P6": "photo-rear-right"},
+  "photo_tip_px": {"P2": [1362, 1195], "P6": [112, 683], "P5": [1522, 1128]},
+  "photo_tip_note": "Centre of the tip opening. P2 owner car (chrome tip, rim x 1336-1388, y 1160-1230); P6 grey car, a different plain pipe (opening x 100-125, y 672-694), shape only; P5 owner car, tip cut by the image bottom (y 1166), centre estimated - check only, not used in the triangulation.",
+  "triangulate_from": ["P2", "P6"],
+  "photo_visible_end_px": {"P2": [1262, 1170], "P5": [1440, 1105], "P6": [185, 662]},
+  "photo_visible_end_note": "Furthest point of the pipe still visible behind the rim before the bumper/body hides it. Visible length = its offset from the tip centre projected on the pipe axis (-x) as imaged at the photo tip.",
+  "photo_rim_share": {"P2": 1.0, "P5": 0.95, "P6": 1.0},
+  "photo_rim_share_note": "Share of the tip rim visible inside the frame (whole-car view). P5: the rim (top y 1090, centre ~1128) just touches the photo's bottom edge.",
+  "side_camera": {"P7": "photo-side"},
+  "side_photo_tip_px": {"P7": [3212, 1372]},
+  "side_note": "P7 side photo (owner car): tip end centre (end x 3212-3213, rim y 1345-1398). Step 175's exhaust matches it within ~0.4 mm; the owner-car photos P2+P5+P7 triangulate the tip to (71.77, -17.88, 9.61) with <= 13 px reprojection.",
+  "gates": {
+    "rim_share_tol": 0.2,
+    "side_tol_mm": 0.6,
+    "length_tol_rel": 0.2,
+    "plan_tol_mm": 0.5,
+    "clear_min_mm": 0.2,
+    "rigid_tol_mm": 1e-4,
+    "ray_ring_n": 48,
+    "length_step_mm": 0.1,
+    "length_max_mm": 10.0
+  },
+  "notes": {
+    "height": "The photos' tip centre triangulates to z 11.47, at the model's bumper lower edge there (the model's bumper bottom near the left corner projects ~2.5 mm lower than P2's). A tip at that height is >= 60% hidden. The tip is therefore placed at the photos' plan position (x, y) and lowered until it shows the photos' share; the height residual is reported, not gated.",
+    "controls": "42b7be1 (CAND_42b7be1.blend, exhaust as in Step 174/175) and Step 175 must fail rim/length/plan."
+  }
+}
