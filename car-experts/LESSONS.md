@@ -602,3 +602,10 @@ of the matching section, with the candidate and the evidence.
   two hours bring no visible change.
 - **Outward-only edits keep the grooves.** Moving the surface out to a crisp edge carried the shut lines and grooves with
   it; regenerating a patch was only needed at the corner above the lamp.
+- **Name the surface type, not only where it goes, and gate it.** "A flat dark facet with a diagonal edge" was built
+  first as a hollow (moving the surface along its normals with a soft fade-out dents it) and then as a flat wedge with
+  hard edges on every side. What matched was a cut to one plane for the face, the old rolled surface kept for the
+  shoulder, and a single crisp edge between them. Gates for flatness, hollowing and fold lines, each using the previous
+  wrong try as its control, held it.
+- **A shading sawtooth can be a lost sharp-edge mark, not shape.** After a mesh cleanup, the smooth shading of an
+  underside spread up a wall until the 90° crease between them was marked sharp again.

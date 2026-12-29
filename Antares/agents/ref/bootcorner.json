@@ -1,0 +1,289 @@
+{
+ "note": "R63 BOOT preview 5 corner facet: numbers for scripts/bootcorner.py. One plane per side through the shut top A and the lamp collar's top outer corner C (x, |y|, z), tilted tilt_deg about A-C from the plane whose normal is ref projected normal to A-C; boundary rounded by a smooth min of half-width k_round. p4_dish: the rejected preview 4 soft cut (control ctl_dish only).",
+ "design": {
+  "x_min": 60.0,
+  "a_min": 18.5,
+  "A": [
+   69.63,
+   20.28,
+   31.32
+  ],
+  "a_fade": [
+   20.05,
+   20.45
+  ],
+  "shell_depth": [
+   2.5,
+   5.0
+  ],
+  "skin_depth": 0.6,
+  "wall_min": 0.6,
+  "wall_tol": 0.1,
+  "wall_sample": 7,
+  "dent_tol": 0.02,
+  "inner_blur": 0.4,
+  "u0": -3.0,
+  "u1": 10.0,
+  "du": 0.02,
+  "v0": -6.0,
+  "v1": 6.0,
+  "dv": 0.02,
+  "z_min": 26.5,
+  "z_max": 33.5,
+  "u_fade": [
+   50,
+   60
+  ],
+  "lip": {
+   "h": 0.12,
+   "h_min": 0.08,
+   "s": 0.18,
+   "dz": 0.55,
+   "nx_min": 0.85,
+   "x_min": 64.0,
+   "z_min": 28.5,
+   "z_max": 32.0,
+   "a_fade": [
+    18.2,
+    19.2
+   ],
+   "dy": 0.25,
+   "y_smooth": 1.0
+  },
+  "mode": "plane",
+  "C": [
+   68.62,
+   25.0,
+   27.3
+  ],
+  "ref": [
+   1.0,
+   1.0,
+   0.5
+  ],
+  "tilt_deg": 25.0,
+  "k_round": 0.3,
+  "foot": [
+   26.0,
+   26.001
+  ],
+  "offset": 0.0,
+  "ctl_offset": 0.2,
+  "flat_tol": 0.03,
+  "flat_margin": 0.05,
+  "conc_tol": 0.5,
+  "conc_h": 0.2,
+  "foot_in": [
+   27.31,
+   28.3
+  ],
+  "a_in": [
+   20.05,
+   21.0
+  ],
+  "kz": [
+   27.3,
+   28.3
+  ],
+  "k_min": 0.03,
+  "ring_z": [
+   40,
+   41
+  ],
+  "ring_lam": [
+   27.0,
+   0.9,
+   27.5
+  ],
+  "horiz": true,
+  "under": [
+   -0.03,
+   0.0,
+   0.1,
+   0.3,
+   0.08
+  ],
+  "clean": {
+   "box": [
+    66.0,
+    20.3,
+    26.5,
+    27.1,
+    27.45
+   ],
+   "merge": 0.008,
+   "mat_z": 27.24,
+   "sharp_deg": 40
+  },
+  "tang": [
+   27.45,
+   0.15,
+   0.3,
+   8.0,
+   1.5,
+   0.2,
+   30.9
+  ],
+  "under_only": true
+ },
+ "p4_dish": {
+  "x_min": 60.0,
+  "a_min": 18.5,
+  "A": [
+   69.35,
+   21.1,
+   31.15
+  ],
+  "B": [
+   68.45,
+   25.2,
+   27.35
+  ],
+  "n": [
+   0.65,
+   0.5,
+   0.55
+  ],
+  "k_crisp": 0.12,
+  "k_soft": 0.9,
+  "kx": [
+   0.55,
+   0.85
+  ],
+  "z_lo": 27.3,
+  "z_ramp": 2.0,
+  "a_fade": [
+   20.6,
+   21.2
+  ],
+  "shell_depth": [
+   2.5,
+   5.0
+  ],
+  "skin_depth": 0.6,
+  "wall_min": 0.6,
+  "wall_tol": 0.1,
+  "wall_sample": 7,
+  "dent_tol": 0.02,
+  "hip_z": 29.5,
+  "hip_w": 0.3,
+  "hip_min_deg": 20.0,
+  "ctl_dent": {
+   "u": 3.0,
+   "v": 1.0,
+   "r": 0.6,
+   "depth": 0.12
+  },
+  "inner_blur": 0.4,
+  "u0": -3.0,
+  "u1": 10.0,
+  "du": 0.02,
+  "v0": -6.0,
+  "v1": 6.0,
+  "dv": 0.02,
+  "z_min": 26.5,
+  "z_max": 33.5,
+  "inner_ramp": 2.0,
+  "u_fade": [
+   50,
+   60
+  ],
+  "k_blur": 0.15
+ },
+ "p5_chamfer": {
+  "x_min": 60.0,
+  "a_min": 18.5,
+  "A": [
+   69.459,
+   20.222,
+   31.275
+  ],
+  "a_fade": [
+   20.05,
+   20.45
+  ],
+  "shell_depth": [
+   2.5,
+   5.0
+  ],
+  "skin_depth": 0.6,
+  "wall_min": 0.6,
+  "wall_tol": 0.1,
+  "wall_sample": 7,
+  "dent_tol": 0.02,
+  "inner_blur": 0.4,
+  "u0": -3.0,
+  "u1": 10.0,
+  "du": 0.02,
+  "v0": -6.0,
+  "v1": 6.0,
+  "dv": 0.02,
+  "z_min": 26.5,
+  "z_max": 33.5,
+  "u_fade": [
+   50,
+   60
+  ],
+  "lip": {
+   "h": 0.12,
+   "h_min": 0.08,
+   "s": 0.18,
+   "dz": 0.55,
+   "nx_min": 0.85,
+   "x_min": 64.0,
+   "z_min": 28.5,
+   "z_max": 32.0,
+   "a_fade": [
+    18.2,
+    19.2
+   ],
+   "dy": 0.25,
+   "y_smooth": 1.0
+  },
+  "mode": "plane",
+  "C": [
+   68.62,
+   25.0,
+   27.3
+  ],
+  "ref": [
+   1.0,
+   1.0,
+   0.5
+  ],
+  "tilt_deg": 0.0,
+  "k_round": 0.3,
+  "foot": [
+   27.297,
+   27.302
+  ],
+  "offset": 0.0,
+  "ctl_offset": 0.2,
+  "flat_tol": 0.03,
+  "flat_margin": 0.05,
+  "conc_tol": 0.5,
+  "conc_h": 0.2,
+  "foot_in": [
+   27.31,
+   28.3
+  ],
+  "a_in": [
+   20.05,
+   21.0
+  ],
+  "kz": [
+   27.3,
+   28.3
+  ],
+  "k_min": 0.03,
+  "ring_z": [
+   27.35,
+   27.8
+  ],
+  "ring_lam": [
+   27.302,
+   0.9,
+   27.274
+  ]
+ }
+}

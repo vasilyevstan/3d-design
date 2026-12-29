@@ -11,6 +11,8 @@ surface is the union of the old surface and a wedge:
   corner C(y) on L2 at z_c = zc0 + (zc1 - zc0) (|y| / zc_a)^2 (TARGETS T2 at the centre, T3 at the side shut);
   deck   L1: the tangent from C to the old deck profile (the deck forward of the tangent point is untouched);
   round  the L1/L2 corner rounded with R (exact for lines); the union is taken with a C1 ramp of width `ramp`.
+  fair   (preview 4) C, the slope of L1 and the lean of L2 are Gaussian-smoothed over y (sigma `y_smooth`), blended in
+         over |y| in `y_smooth_a`: the side apex switches in at |y| ~ 19 and kinked the edge highlight near the shut.
 The new depth along d = (1, 0, 1)/sqrt 2 is tabulated over (y, w) (w the in-plane coordinate) from the old outer
 skin. Every vertex of body within `skin_depth` of the old outer skin, and every vertex of seam_core and shut_gap, in
 the region, is moved along d by W (t_new - t_old)(y, w): the shut grooves move rigidly with the skin, so their
@@ -134,8 +136,9 @@ def bridge_grooves(ys, T):
     return out
 
 
-def section_design(y, ws, t_old):
-    """new t over ws for one section (t_old NaN = no skin)"""
+def section_design(y, ws, t_old, fix=None):
+    """new t over ws for one section (t_old NaN = no skin); fix: apex (xc, zc) and slopes (m, lean) smoothed over y
+    (y_smooth), replacing this section's own (the deck contact xT stays the section's own)"""
     ok = ~np.isnan(t_old)
     if ok.sum() < 20:
         return t_old.copy(), None
@@ -174,6 +177,8 @@ def section_design(y, ws, t_old):
             m_i = (z[dm] - zs) / (x[dm] - xs)
             k = int(np.argmin(m_i))
             zc, xc, m, xT = float(zs), float(xs), float(m_i[k]), float(x[dm][k])
+    if fix is not None:
+        xc, zc, m, lean = fix[:4]
     n1 = np.array([-m, 1.0]) / np.hypot(m, 1.0)          # L1 outward (up)
     n2 = np.array([1.0, lean]) / np.hypot(1.0, lean)     # L2 outward (rear)
     R = P['R']
@@ -211,10 +216,28 @@ def section_design(y, ws, t_old):
 
 def design_table(ys, ws, Tb, variant):
     dT = np.zeros_like(Tb); infos = []
+    fixes = [None] * len(ys)
+    if P.get('y_smooth', 0) > 0:
+        # the apex and tangent lines vary per section (the side apex branch switches in at |y| ~ 19, a kink in the
+        # edge highlight): smooth them over y so the edge runs fair along its length
+        keys = ('xc', 'zc', 'm', 'lean', 'xT')
+        raw = np.full((len(ys), len(keys)), np.nan)
+        for i, y in enumerate(ys):
+            if abs(y) <= P['y_end']:
+                _, info = section_design(y, ws, Tb[i])
+                if info:
+                    raw[i] = [info[k] for k in keys]
+        ok = ~np.isnan(raw[:, 0])
+        for i, y in enumerate(ys):
+            if ok[i]:
+                wgt = np.exp(-0.5 * ((ys[ok] - y) / P['y_smooth']) ** 2)
+                a0, a1, a2, a3 = P['y_smooth_a']
+                b = sstep(a0, a1, abs(y)) * (1 - sstep(a2, a3, abs(y)))
+                fixes[i] = tuple(raw[i] + b * ((wgt[:, None] * raw[ok]).sum(0) / wgt.sum() - raw[i]))
     for i, y in enumerate(ys):
         if abs(y) > P['y_end']:
             continue
-        tn, info = section_design(y, ws, Tb[i])
+        tn, info = section_design(y, ws, Tb[i], fixes[i])
         dT[i] = np.nan_to_num(tn - Tb[i], nan=0.0) * (1 - sstep(P['y_full'], P['y_end'], abs(y)))
         if info:
             infos.append(info)
