@@ -1,0 +1,263 @@
+{
+ "item": "C65-08/C65-10 (R65 catalogue) and the gloss ripples: front bumper plate end, plate bezel, lip/slot/corner fairing",
+ "base": {
+  "body": "c874a339864713f572589856fe05996a14cdaac1798ae6b9dbdb41f7fb09a0b4",
+  "plate_front_p1_lens": "9f36a5b7122fd8a0fdad8c8d315f2b468e4f79a4e798b21047bb072102ce5989",
+  "bumper_front_skin": "71f310845faec0e936fb6ec69d9072f85e839a96803f6d6602f39f4f7d04244b"
+ },
+ "plate": {
+  "shift_x_mm": 0.62,
+  "recess": {
+   "gap": 0.04,
+   "reach": 0.1,
+   "tuck": 0.08,
+   "behind": 0.12,
+   "wall_material": "Plate frame",
+   "roll_r": 0.15,
+   "wall_min": 0.03,
+   "roll_clear": 0.01,
+   "roll_reach": 0.6,
+   "corner_gap_min": 0.02,
+   "band_iter": 4,
+   "band_in": 0.3,
+   "band_out": 0.25,
+   "band_edge": 0.08,
+   "clamp_win": 2.0,
+   "roll_rows": 12,
+   "ring_out": 0.15,
+   "ring_ds": 0.04,
+   "ring_n": 1000,
+   "zip_min": 20,
+   "zip_dx": 0.3,
+   "skin_ring": false,
+   "roll_soft": 0.01,
+   "roll_max": 0.1,
+   "degen_mm": 1e-05
+  },
+  "y_scale": 0.952,
+  "bezel_mm": 0.12,
+  "photo_front_px": {
+   "photo_white_x": [
+    2393,
+    2880
+   ],
+   "step162_outer_x": [
+    2377,
+    2894
+   ],
+   "mm_per_px": 0.0352
+  }
+ },
+ "controls": {
+  "bezel_mm": 0.75
+ },
+ "fair": {
+  "lip": {
+   "box": [
+    [
+     -80,
+     -55
+    ],
+    [
+     -18,
+     18
+    ],
+    [
+     11,
+     18.5
+    ]
+   ],
+   "gap": 0.03,
+   "k": 0.04,
+   "band": [
+    0.15,
+    0.35
+   ],
+   "it": 80,
+   "y_feather": 4.0
+  },
+  "slot": {
+   "box": [
+    [
+     -80,
+     -72
+    ],
+    [
+     0,
+     13.5
+    ],
+    [
+     8.2,
+     12.2
+    ]
+   ],
+   "f": 0.8,
+   "it": 100,
+   "dil": 1
+  },
+  "corner": {
+   "box": [
+    [
+     -72.5,
+     -64.0
+    ],
+    [
+     17.5,
+     25.8
+    ],
+    [
+     7.7,
+     9.4
+    ]
+   ],
+   "f": 0.3,
+   "it": 300,
+   "sharp_max_deg": 100
+  }
+ },
+ "look_views": [
+  "photo-side",
+  "photo-front",
+  "silver-front-left"
+ ],
+ "gate_views": [
+  "photo-front",
+  "photo-side",
+  "silver-front-left",
+  "owner"
+ ],
+ "gates": {
+  "sliver_views": [
+   "photo-side",
+   "silver-front-left"
+  ],
+  "sliver_px": 1,
+  "bezel_view": "photo-front",
+  "bezel_photo_px": 4,
+  "bezel_tol_px": 2,
+  "ripple_plate_grow_px": 25,
+  "ripple_rois": {
+   "photo-front": {
+    "lip": [
+     1950,
+     1455,
+     2960,
+     1545
+    ],
+    "slot": [
+     2230,
+     1620,
+     2960,
+     1765
+    ],
+    "corner": [
+     1720,
+     1770,
+     2010,
+     1835
+    ]
+   },
+   "owner": {
+    "slot": [
+     360,
+     1030,
+     680,
+     1110
+    ],
+    "corner": [
+     620,
+     1040,
+     1000,
+     1180
+    ],
+    "lip": [
+     560,
+     900,
+     1060,
+     1040
+    ]
+   }
+  },
+  "ripple_drop": 0.15,
+  "ripple_roi_worse": 0.06,
+  "outline_views": [
+   "photo-front",
+   "photo-side",
+   "owner"
+  ],
+  "outline_xor_px": {
+   "photo-front": 400,
+   "photo-side": 200,
+   "owner": 400
+  },
+  "rear_x": -20.0,
+  "ripple_sum_max": 4.03,
+  "floor_views": [
+   "photo-front",
+   "silver-front-left"
+  ],
+  "occluded_px": 20,
+  "spike_band_px": 12,
+  "spike_max": 15,
+  "lip_d0": 0.01,
+  "lip_fit": [
+   0.3,
+   0.35,
+   0.4,
+   0.45,
+   0.5
+  ],
+  "lip_drop_min": 0.01,
+  "lip_sides": [
+   "top",
+   "bot",
+   "left",
+   "right"
+  ],
+  "fair": {
+   "views": {
+    "photo-front": [
+     2330,
+     1420,
+     2930,
+     1720
+    ],
+    "silver-front-left": [
+     320,
+     1780,
+     820,
+     2130
+    ]
+   },
+   "scale_pct": 300,
+   "rays": 6000,
+   "paint_gr": 4.5,
+   "run_px": 6,
+   "step_px": 4,
+   "sg_half": 8,
+   "rms_ratio": 1.2,
+   "dev_max_px": 1.5
+  },
+  "side": {
+   "view": "photo-side",
+   "clip": [
+    1.0,
+    2000.0
+   ],
+   "crop": [
+    260,
+    1100,
+    700,
+    1400
+   ],
+   "scale": 3,
+   "sigma": 2.0,
+   "tol": 6,
+   "erode": 3,
+   "max_add": 5.0
+  }
+ },
+ "base_region": {
+  "body": -20.0
+ }
+}

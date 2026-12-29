@@ -578,3 +578,15 @@ of the matching section, with the candidate and the evidence.
 - **A chamfer can only remove material.** A hip cut as a plane chamfer clipped the far corner every time, which looked
   like a conflict between two photographs; it was a construction error. Build such edges outward (hold the surface
   above them up) and gate "add-only".
+
+## Round 20, R61: front plate
+
+- **Check every region a script touches at 3×, not only the one it targets.** The plate fix won both blind reviews,
+  but the lip move it carried folded the bumper's side end; the 1× blind pairs could not show it. Crop each moved
+  region at 3× before publishing.
+- **Render checks with the viewport's clip range.** With the camera clip starting at 0.1 mm a near-coincident skin
+  speckled like a defect; at the owner's viewport range (1–2000 mm) it was clean. Use the same range for every
+  before/after.
+- **Gate a soft edge on the mesh, not the image.** An image outline-contrast measure could not tell a 0.15 mm roll
+  from a hard rim; the drop of the paint just outside the outline could. Fit outlines as smooth curves first: rolling
+  the raw mesh loop crumpled the lip.
