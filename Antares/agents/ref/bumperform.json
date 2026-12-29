@@ -1,0 +1,115 @@
+{
+ "item": "R65 R2 rear bumper section (RULING.md R2): face flat and vertical below the bright strip, crisp lower arris, side-wrap lower edge 1.4 mm lower from the arch to the plan corner; top, ledge, strip, plan line and centre lower-edge height kept",
+ "plan": "bumperplan.py's plan field (Step 171-174, bumperplan.json) is applied first, unchanged: build checks that it reproduces the Step 174 skin and strip hashes",
+ "step174": {
+  "bumper_rear_skin": "55e094cb0baca9847e3076bc0f23ac6e030fa683550daa44aca36338507b5073",
+  "strip_rear": "c995421a458ca6460181e413985bab2d2d27396e79c981ef20313eac518fedee"
+ },
+ "polar": {
+  "xc": 61.0,
+  "Yc": 20.0,
+  "rho0": 8.0,
+  "r_far": 16.0,
+  "x_front": 49.0,
+  "note": "directions: +x for |y| <= Yc (run), radial from (xc, Yc) in the corner, outward in |y| for x < xc (side); every vertex moves along its own direction, so the shell is translated per (tau, z) and no closest-point map is needed"
+ },
+ "grid": {
+  "dtau": 0.1,
+  "z0": 9.6,
+  "z1": 18.0,
+  "dz": 0.025
+ },
+ "face": {
+  "h_arris": 0.5,
+  "fit_dz": 0.4,
+  "crest_below_strip": 0.05,
+  "crest_sigma": 1.0,
+  "blend": 0.5,
+  "strip_fallback_z": 15.3,
+  "delta_sigma": 0.25,
+  "front_fade": 3.0,
+  "note": "below the crest (the outermost point of the face under the strip, smoothed along the bumper) the outer face is moved to the crest line: vertical; the bottom h_arris keeps its own arris shape (the face line is extrapolated through it), so the underside is translated whole",
+  "smooth_overshoot": 0.002,
+  "inner_sigma_z": 0.4,
+  "inner_depth": [
+   0.1,
+   0.25
+  ]
+ },
+ "drop": {
+  "mm": 1.4,
+  "y_zero": 25.4,
+  "z_hinge": 14.3,
+  "arris_keep": 0.6,
+  "note": "side wrap 1.4 mm lower (RULING R2, the P7 overlap of the two readers) from the arch to x_full = 58; it ramps to 0 round the plan corner (0 at |y| 25.4, so the rear run keeps its lower edge). The ramp starts at x 58 because the P7 photo edge itself rises 0.6 mm from x 54 to x 61 (u 2900-3040; beyond u 3040 the exhaust hides it). The bottom arris_keep translates whole; the face above stretches to z_hinge, which stays",
+  "x_full": 58.0
+ },
+ "controls": {
+  "lean_mm": 1.2,
+  "note": "ctl_lean: the candidate with its lower face pushed forward again by lean_mm x (1 - z above the bottom / 3) (G-R2 lean must fail)",
+  "note_fold": "ctl_fold: the candidate with the inner face's delta faded out one blend below the crest (an earlier version of this script; it creased the inner face, G fold must fail)"
+ },
+ "stations": {
+  "run_y": [
+   0,
+   6,
+   12,
+   18,
+   20,
+   22,
+   23,
+   24,
+   24.5,
+   25
+  ],
+  "side_x": [
+   52,
+   56,
+   60
+  ],
+  "dz": 0.02,
+  "foot": 0.4,
+  "top_below_strip": 0.1
+ },
+ "p7": {
+  "camera": "photo-side.json",
+  "px_per_mm": 19.0,
+  "u": [
+   2900,
+   2920,
+   2940,
+   2960,
+   2980,
+   3000,
+   3020,
+   3040
+  ],
+  "photo_lower_edge_v": [
+   1409,
+   1407,
+   1406,
+   1405,
+   1403,
+   1402,
+   1400,
+   1397
+  ],
+  "note": "owner side photo (photo-side.png): last row darker than 70 (bumper over the bright ground), 5-px column mean; u < 2900 is under the car's shadow, u > 3040 is the exhaust. Model: lowest projected skin vertex with y < -26 within +-4 px of the column"
+ },
+ "gates": {
+  "lean_max": 0.3,
+  "bulge_max": 1.0,
+  "arris_r_max": 0.4,
+  "p7_edge_tol": 0.4,
+  "ledge_tol": 0.3,
+  "face_h_tol": 0.2,
+  "centre_bottom_tol": 0.05,
+  "plan_tol": 0.02,
+  "L_tol": 0.3,
+  "turn_deg": 90.0,
+  "sym_tol": 0.01,
+  "seat_tol": 0.02,
+  "fold_deg": 20.0,
+  "fold_area_min": 0.002
+ }
+}
