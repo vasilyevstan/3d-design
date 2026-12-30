@@ -650,3 +650,21 @@ of the matching section, with the candidate and the evidence.
 - **Score the blurred photograph against itself before ruling an image-match limit.** A ≤ 30 per-lamp tone target was
   out of reach: the photograph blurred at 30 px scored 29, so only its reflections could pass. Rule such targets as
   improvement over the current step, and test layout with a per-bin symmetry gate, not a mean of differences.
+
+## Round 21, R66: boot skin
+
+- **Measure how far the old surface is from the target before choosing the tool.** The old rear corners were chamfered
+  by 4–10 mm; five vertex projections (reach about 3 mm) crumpled at the hip. One new skin from a field that blends a
+  target solid with the old body, cut by marching cubes, made the whole move at once (Step 184).
+- **Blend a new skin only where the old and new surfaces agree.** Wherever the blend weight stayed below 1, the old
+  mesh's faceted distance gradient showed in the shading normals as drapes, although the positions agreed to 0.2 mm.
+  Carry the target over whole faces (here the lid's full rear face) and fade only where the surfaces coincide.
+- **Remove the old skin a patch covers.** Sinking it under the patch left depth-fight speckle and let spikes of the old
+  crumple through; deleting the fully covered faces cleared both.
+- **Never take a target's edge from the old mesh.** A deck ray-cast from the old body carried its rippled rear edge into
+  the target; fit the deck smoothly short of the edge and let the target's own rounding make the edge.
+- **A fading patch edge lies within the render's depth resolution of the old skin** (about 0.03 mm at 700 mm with a
+  1 mm clip start), so it shows as a dashed line or dot; place such edges where both surfaces already agree in shading.
+- **A shading lobe goes only where the photograph is bright.** A sky lobe on the whole patch also lit the lid's rear
+  edge; restricted to the quarter facets (outside the shut lines) it kept the lid's look, and stepped bins showed as
+  stripes until the fade-in used 64 smoothstep bins.

@@ -18025,3 +18025,76 @@ photographs; under the review lighting the reflections on its walls
 limit how dark it can look unless it is widened.
 
 **NOT JUDGED:** Printing; owner acceptance.
+
+## Step 184: boot end rebuilt as one new skin, R66 study
+
+[Before and after: the owner's view, the rear-left and rear-right photographs' cameras and the direct rear](views/r20/boot-c4.jpg)
+
+After Step 183 the owner wrote that the boot was "still completely
+wrong" and asked for a review with several models. A plan reviewer,
+the lead and the shape critic measured the boot against the rear-left
+and rear-right photographs and the owner's green rear picture. The
+lead ruled one target: the lid level only between its shut lines; each
+rear quarter a flat facet falling about 50° from the lid's side edge
+(|y| 23.4, z 32.4 at the front to 31.15 at the tail) to a crisp crease
+at lamp-top height (z 27.4); a straight hip from the knee (70.5, 23.4,
+31.0) to the lamp's outer top corner (69.8, 25.6, 27.6); the shut lines
+straight in plan to |y| 21.4 at x 70; no level box. Measured, the old
+rear corners were cut away by a 4–10 mm chamfer: at z 31 the rear face
+stood at x 66.3 at |y| 23 and 60.8 at |y| 24, where the target is
+about 70.5. Five vertex projections (reach about 3 mm) all crumpled at
+the hip, so the ruling's fallback was used: the target is built as one
+clean skin.
+
+**Change:** the new `scripts/bootskin.py` runs after `finish5.py`. It
+builds the target as a solid (the old deck, fitted smoothly; the facet,
+crease, flank and rear face as rounded half-spaces) and blends it with
+the old body in one field on a 0.1 mm grid. Its zero level becomes the
+object `boot_skin`, which covers both quarters, both hips and the lid's
+whole rear face to the centre line. The new skin fades into the old
+body only where the two agree (the shoulder forward of x 53, the deck,
+the flank's foot) and is cut at the lamp tops. The old skin it covers
+is removed, and a new dark ribbon `boot_shut` lays each lid shut line
+straight in plan in place of the old pieces. The lid's rear edge has
+one 1.0 mm rounding across the full width, so its upper line is
+straight from behind. `scripts/paint2.py` gains `paint2_lobe`: the
+quarter facets' paint (64 copies of `Matte`, faded in over x 48.6–58)
+carries one soft sky band, so the facets read bright as in the
+rear-left photograph; the lid keeps the plain paint.
+
+Checks: in the rear-left photograph's camera, the facet's brightness
+at three points down the facet and one on the flank, at x 56 and 60:
+the facet's spread is 0 and 0 L (Step 183 96 and 76, limit 35), and
+its darkest point stands 126 and 131 L above the flank (Step 183 56
+and 54, limit 100). So Step 183 fails this check and Step 184 passes;
+the facet's tone, 163–169 L, is close to the photograph's 155–166. Hashes
+against Step 183: only `body`, `seam_core` and `shut_gap` changed, and
+`boot_skin`, `boot_shut` and the 64 boot paints are new; every other
+object, material and node tree is identical.
+
+**Review:** the conductor compared each candidate (nine shape and
+finish rounds) with the photographs in the owner's view, the
+photographs' cameras and close-ups of each corner, with every object
+coloured apart; no blind panel review was run for this step.
+
+**Source:** `Exterior-study.blend`, with Step 184, 81 meshes and 11
+cameras. It was repacked losslessly to 69.9 MB. SHA-256: `ddfc5da60a7f20d7870f5b20b99ad76fc32dc01840fd605fa12b5c2614290d7d`.
+
+**STILL-WRONG:** Step 183's items stand, except its items on the boot
+end and hip (Step 176) and on the quarter's shoulder beside each lid
+corner, which this step replaces with these:
+- Where each new facet starts, behind the rear door shut, it meets the
+  old shoulder in a visible step in the rear-left photograph's camera.
+- In close-ups a small bright fleck sits at each tail lamp's front top
+  corner, and on the near flank ahead of the lamp a small dot and a
+  faint outline show where the new skin fades out; at those fading
+  edges the old and new skins lie within the render's depth
+  resolution.
+- The lid's width follows the lead's shut-line target (|y| 21.4 at
+  x 70) and has not been re-measured against the green rear picture;
+  the plate is unchanged (the shape critic measured it 1.4 mm narrow
+  and 0.85 mm short).
+- The deck keeps the old body's crown across the lid, about 1 mm more
+  than the photographs' by the shape critic's measure.
+
+**NOT JUDGED:** Printing; owner acceptance.

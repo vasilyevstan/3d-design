@@ -21,6 +21,9 @@ clipped share, and on the face above the tail lamps the mean luminance and the c
 Paint variants (R65 c2, finish4.py): any material with the custom property `paint2_gain` and the R48 green (refused
 otherwise) is paint too. It gets its own packed image, green + gain x (image - green), on the same `paintgloss` UVs
 (gain 0 = the matt arch lips), and the masks and gates count it as paint. Without such materials the build is unchanged.
+A paint variant may also carry `paint2_lobe` = [r0, r1, add] (studio3 only, R65 boot, bootskin.py): one more soft-edged
+elevation band of sky `add` over reflection elevation r0..r1 before the gain, so a flat facet whose normal misses the key
+strip (the boot's quarter facet, normal ~38 deg: r ~58) reflects a bright band like the photographs, on that material only.
 
     Blender -b BASE.blend --python-exit-code 1 -P paint2.py -- build OUT.blend [cand|weak|chrome|flat|cand3|mirror3|tint3]
     Blender -b X.blend    --python-exit-code 1 -P paint2.py -- render OUTDIR TAG        # 4 registered views + frame 11, masks
@@ -146,6 +149,16 @@ def gain_pixels(px, s3, g):
     return np.concatenate([out, px[..., 3:]], axis=-1)
 
 
+def lobe_pixels(px, lobe):
+    """studio3 pixels plus one sky band of `add` over reflection elevation r0..r1 (same fold and soft edges as the key)."""
+    C = CFG['studio3']; M = C['image_px']; e = CFG['view_depression_deg']
+    th = (np.arange(M) + 0.5) / M * 180.0 - 90.0
+    r = np.where(th > 45 + e / 2, 180 - (2 * th - e), 2 * th - e)
+    b = float(lobe[2]) * _soft_box(r, float(lobe[0]), float(lobe[1]), C['soft_deg'])
+    out = px.copy(); out[..., :3] += b[:, None, None] * np.array(CFG['sky_linear'])
+    return out
+
+
 def gloss_nodes(m, im):
     m.use_nodes = True; nt = m.node_tree
     for name in ('paintgloss', 'paintgloss uv'):     # re-run: rebuild the gloss nodes from scratch
@@ -200,7 +213,10 @@ def build(out, variant='cand'):
         if old:
             bpy.data.images.remove(old)
         gi = bpy.data.images.new(nm, N, H, alpha=False, float_buffer=s3); gi.colorspace_settings.name = im.colorspace_settings.name
-        gi.pixels.foreach_set(gain_pixels(px.reshape(H, N, 4) if s3 else px, s3, g).ravel().astype(np.float32)); gi.update(); gi.pack()
+        src = px.reshape(H, N, 4) if s3 else px
+        if s3 and 'paint2_lobe' in gm:
+            src = lobe_pixels(src, list(gm['paint2_lobe'])); info.setdefault('lobes', {})[gm.name] = [float(v) for v in gm['paint2_lobe']]
+        gi.pixels.foreach_set(gain_pixels(src, s3, g).ravel().astype(np.float32)); gi.update(); gi.pack()
         gloss_nodes(gm, gi); gains[gm.name] = g
     info['gain_materials'] = gains
     if variant == 'chrome':
