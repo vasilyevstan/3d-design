@@ -18369,3 +18369,80 @@ Previous variant: Step 186, commit `795280f`.
 - Step 186's side corner (0.51 mm, OPEN) stands.
 
 **NOT JUDGED:** Printing; owner acceptance.
+
+## Step 188: rear bumper's outer ends brought forward, R68 study
+
+[Before and after: the owner's view, high rear left, the rear-left and rear-right photographs' cameras, the direct rear and the side](views/r20/rear-c8r.jpg)
+
+Step 187 left the bumper's top-aft corner 0.708 mm (2.3 cm real) full
+on the side photograph's diagonal ray (OPEN, cap 0.72). The challenger
+found that ray ends on the bright strip at |y| 17.7, where the bumper
+wraps round the corner, not on the centre's top edge: in plan the
+bumper's outer ends stood too far aft. Moving the strip alone forward
+0.161 mm would have pulled the centre's top row past −0.50 mm.
+
+**Change:** the bumper stage of `scripts/tailwarp.py` (default variant
+`a`) now grows its forward move towards the ends, by a factor of
+1 + 0.18 · smoothstep(0, 22, |y|) / 1.45: unchanged at the centre and
+0.18 mm (0.6 cm real) more from |y| 22 outward, so the bumper is
+rounder in plan. The move is still constant across the strip's band in
+height, so its seat is unchanged. The first trial grew it over |y| 8–16;
+the bumper skin's coarse faces then crossed the body under its top
+edge in 12 tiny segments (0.002–0.036 mm, hidden), and over |y| 4–17
+and 2–18 in 2. The wide window has none.
+
+Checks (same cameras and rays for every build):
+
+| Check | Limit | Step 187 | Step 188 |
+|---|---|---|---|
+| Bumper's top-aft corner on the diagonal ray, side photograph | ≤ 0.60 mm | 0.708 mm (fail, OPEN) | 0.473 mm |
+| Bumper outline in the side photograph's camera, 10 rows | ≤ 0.50 mm each | worst 0.431 mm | worst 0.43 mm |
+| Centre's top row (strip) held | −0.425 ± 0.02 mm | −0.425 mm | −0.429 mm |
+| Shelf from the lamps' bottom to the strip, side photograph | 2.67 ± 0.45 mm | 2.440 mm | 2.268 mm |
+| Strip's ends against the lamps, two rear photographs' cameras | ≤ 0.30 mm | — | 0.190 / 0.184 mm |
+| Strip seat on the skin, change | ≤ 0.02 mm | — | 0.002 mm |
+| New crossings between the bumper skin and the body | 0 | — | 0 (108 contacts, as Step 187) |
+| Curvature added along the strip's top and bottom lines in plan, 1 mm stations | ≤ 0.02 mm | 0 | 0.0034 mm |
+| Rays reaching the boot's inner tub, 20 cameras | ≤ 19 | 22 | 19 |
+| Anything at x ≤ 56 or z ≥ 19 moved | none | — | none |
+| Boot rows (top line, rear edge, lamp faces, level edge, joins) | as Step 187 | — | identical |
+
+The old curvature check capped the strip's absolute plan curvature at
+0.02 mm; Step 187 itself fails it (2.09 mm at the bumper's own corner,
+|y| 26), so it measured the existing corner. The lead re-ruled it as
+curvature added against Step 187 at fixed stations, and capped the tub
+rays at the new 19.
+
+Controls: Step 187 (diagonal 0.708 mm); the strip alone moved 0.161 mm
+forward (centre row −0.577 mm, seat 0.159 mm); and the same growth at
+0.60 instead of 0.18, over |y| 8–16 (curvature added 0.042 mm, a lower
+row −0.599 mm, strip end 0.645 mm) and over the final |y| 0–22 (rows
+−0.449 and −0.549 mm, strip ends 0.63 and 0.61 mm, two contacts
+swapped for new ones while the count stays 108). All fail. The
+repository build is identical, object by object, to the gated candidate
+(0.000000 mm).
+
+OPEN (recorded, capped, not passed): the row just under the lamps
+(+0.618 mm, lens-owned, cap 0.623); the bumper's lower lip in one
+rear-left photograph's camera (+0.63 mm, cap 0.65); the structural step
+from the bumper's top to the body shelf (each station ≤ Step 186 +
+0.005 mm); the tub's 19 rays (to reach 0).
+
+**Review:** the challenger located the diagonal's owner and gated every
+trial; the lead ruled the plan growth with its fallbacks, then accepted
+the wide window and re-ruled the curvature check.
+
+**Source:** `Exterior-study.blend`, with Step 188, 81 meshes and 11
+cameras. It was repacked losslessly to 70.7 MB. SHA-256: `9732f8482099081533a2be80b32002cb175e0a5b476dc68c882c824a0e7bfc9d`.
+Previous variant: Step 187, commit `32cf395` (SHA-256 `278f2e2c…`).
+
+**STILL-WRONG:**
+- The boot's shape against the owner's photographs: the owner still
+  reads the boot as wrong (next cycle, centimetre scale).
+- The hip's ring and the body shelf at each lamp's outer top corner, the
+  bright tick in the owner's view.
+- The lid's shut lines may sit 0.8–1.4 mm too far outboard at the tail
+  (two views, lamp-relative; a trial only).
+- Step 186's side corner (0.51 mm, OPEN) stands.
+
+**NOT JUDGED:** Printing; owner acceptance.

@@ -698,3 +698,9 @@ of the matching section, with the candidate and the evidence.
 - **Check an absolute guard on the unchanged baseline before calling it a regression.** The shelf seam (1.1-1.7 mm) and the
   tub's 34 visible rays were already in Step 186; rule such rows as no-growth caps, not as blockers of the step that did not
   touch them.
+- **Spread a varying move over the widest window the part allows.** Growing the bumper's forward move by 0.18 mm over
+  |y| 8-16 made its coarse skin faces cross the body they already touched in 12 tiny hidden segments (chords across a
+  changing field); over |y| 4-17 two remained, over 0-22 none (Step 188). Lowering the amount (0.15) did not help; the
+  gradient did.
+- **Compare contact pairs by identity, not by count.** An over-wrap control kept the bumper's 108 contacts but swapped two
+  for new ones; a count-only gate would have passed it.

@@ -1,4 +1,4 @@
-"""Tail warp (REVIEW.md Steps 186-187): moves the boot end and the rear bumper to the owner's photographs after
+"""Tail warp (REVIEW.md Steps 186-188): moves the boot end and the rear bumper to the owner's photographs after
 bootskin.py and paint2.py.
 
     Blender -b IN.blend --python-exit-code 1 -P scripts/tailwarp.py -- OUT.blend [a|s186|ctl_none] [--report OUT.json]
@@ -16,8 +16,9 @@ Every tail object above the bumper (MOVE) is warped vertex by vertex; the bumper
    (x > 56, z 11-19)
    move forward by BUMPER(z) * smoothstep(56, 68, x): 0.90 mm at z 12, 1.30 at z 13, 1.45 over z 14-17.8 (the strip's band
    moves rigidly, so its seat on the skin is unchanged), then 0.55 at z 18 and 0 at the lamp bottom (z 19) on the shelf.
-   The arch end, the lamps, the boot and the exhaust stay.
-Variant a is Step 187 (1-4), s186 is Step 186 (1-3) and ctl_none is the no-op control.
+   Outboard the move grows by up to 0.18 mm (smoothstep over |y| 0-22, Step 188), so the bumper is rounder in plan; the
+   wide window keeps the coarse skin and the body under it from crossing. The arch end, the lamps, the boot and the exhaust stay.
+Variant a is Step 188 (1-4), s186 is Step 186 (1-3) and ctl_none is the no-op control.
 """
 import json, sys
 import bpy
@@ -38,6 +39,7 @@ MOVE = ('body', 'boot_shut', 'boot_skin', 'lid_foot_trim', 'tail_lamp_p1_lens', 
 BUMPER = ([11.0, 12.0, 12.5, 13.0, 14.0, 17.8, 18.0, 18.5, 19.0], [0.0, 0.90, 1.10, 1.30, 1.45, 1.45, 0.55, 0.50, 0.0])
 BUMPER_X, HIDDEN = (56.0, 68.0), (56.0, 11.0, 19.0)
 BUMPER_OBJ = ('bumper_rear_skin', 'strip_rear')
+BUMPER_WRAP = (0.0, 22.0, 0.18)
 
 
 def pchip(xk, Y, xq):
@@ -113,7 +115,7 @@ if VAR == 'a':
         if o.type != 'MESH' or o.hide_render or o.name not in BUMPER_OBJ + ('body', 'tub'): continue
         M, w = world(o); z = w[:, 2]
         dx = pchip(BUMPER[0], BUMPER[1], np.clip(z, BUMPER[0][0], BUMPER[0][-1])) * ((z > BUMPER[0][0]) & (z < BUMPER[0][-1]))
-        dx = dx * sstep(*BUMPER_X, w[:, 0])
+        dx = dx * (1.0 + BUMPER_WRAP[2] * sstep(BUMPER_WRAP[0], BUMPER_WRAP[1], np.abs(w[:, 1])) / 1.45) * sstep(*BUMPER_X, w[:, 0])
         if o.name in ('body', 'tub'): dx = np.where((w[:, 0] > HIDDEN[0]) & (z > HIDDEN[1]) & (z < HIDDEN[2]), dx, 0.0)
         R['bumper'][o.name] = {'moved': int((dx > 1e-6).sum()), 'max_dx': round(float(dx.max()), 3)}
         w[:, 0] -= dx; o.data.vertices.foreach_set('co', (w @ np.linalg.inv(M).T)[:, :3].ravel()); o.data.update()
