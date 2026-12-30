@@ -1,14 +1,13 @@
 {
  "pack": "Boeing747.gcode.3mf",
- "pack_sha256": "42103292fe8c75be70e2f581555d211d752a4d911fa863f8f59d876a22825d5c",
- "model_pack_sha256": "cfea2a735cc6c0ff878bcfe93e23f0f4c31b3f0697bde3de0ec18eb86f747af4",
+ "pack_sha256": "b173334c9f4a0136fcdeada8ce2c15aaec0fbf96a81b48853a236a77463b5795",
  "plates": {
   "1": {
    "name": "P1 fore fuselage",
-   "sha256": "cef765f3bf4b4698403fb4399a745cdf05b799c9378d8e7063fd2bdcb3284fc7",
-   "seconds": 36576,
-   "hms": "10:09:36",
-   "grams": 264.46,
+   "sha256": "530928e7da69954afc09fab56577c7687ef58c96317504377b723cfb04df8496",
+   "seconds": 41524,
+   "hms": "11:32:04",
+   "grams": 278.02,
    "changes_j7": 182,
    "coloured": true,
    "seeded": 183,
@@ -27,10 +26,10 @@
   },
   "3": {
    "name": "P3 wings + engines",
-   "sha256": "fe3c80c0a44edee53830f5cf1c6c64f4575ecab9fcadd659ae87fc35991b66f5",
-   "seconds": 17043,
-   "hms": "4:44:03",
-   "grams": 96.38,
+   "sha256": "ac3c73b561480d4858bec5312c0ff335c55a9df5dde4985638f379e874ef2c63",
+   "seconds": 17064,
+   "hms": "4:44:24",
+   "grams": 96.48,
    "changes_j7": 103,
    "coloured": true,
    "seeded": 104,
@@ -82,45 +81,45 @@
   }
  },
  "refs": {
+  "1": {
+   "src": "p1/p1.gcode.3mf",
+   "plate": 1,
+   "sha256": "530928e7da69954afc09fab56577c7687ef58c96317504377b723cfb04df8496"
+  },
   "2": {
-   "src": "5a2a2c6:Boeing747/Boeing747.gcode.3mf",
+   "src": "af2a5e5:Boeing747/Boeing747.gcode.3mf",
    "plate": 2,
    "sha256": "93d91c7e30738ab366e86f3901283f5543662c10abdc3d22fc81a8b3aa6f3930"
   },
+  "3": {
+   "src": "p3/p3.gcode.3mf",
+   "plate": 3,
+   "sha256": "ac3c73b561480d4858bec5312c0ff335c55a9df5dde4985638f379e874ef2c63"
+  },
   "4": {
-   "src": "5a2a2c6:Boeing747/Boeing747.gcode.3mf",
+   "src": "af2a5e5:Boeing747/Boeing747.gcode.3mf",
    "plate": 4,
    "sha256": "3a3e9b377ea04fc2142629df38b1ba9a803dc5a6b40b3af859728ada499daa46"
   },
-  "7": {
-   "src": "5a2a2c6:Boeing747/Boeing747.gcode.3mf",
-   "plate": 7,
-   "sha256": "fa3da13b2fb490f016b0ed53888593067ea8436f0fc78e32c8fc343c9e7c944c"
-  },
-  "1": {
-   "src": "FB1/air/p1.gcode.3mf",
-   "plate": 1,
-   "sha256": "cef765f3bf4b4698403fb4399a745cdf05b799c9378d8e7063fd2bdcb3284fc7"
-  },
-  "3": {
-   "src": "FB1/air/p3.gcode.3mf",
-   "plate": 3,
-   "sha256": "fe3c80c0a44edee53830f5cf1c6c64f4575ecab9fcadd659ae87fc35991b66f5"
-  },
   "5": {
-   "src": "p5/upright.gcode.3mf",
-   "plate": 1,
+   "src": "af2a5e5:Boeing747/Boeing747.gcode.3mf",
+   "plate": 5,
    "sha256": "c706863d455030363956886fcc3c1dbb0b78a66afa25fece613f29acbbbd2ae1"
   },
   "6": {
-   "src": "pjt/upright.gcode.3mf",
-   "plate": 1,
+   "src": "af2a5e5:Boeing747/Boeing747.gcode.3mf",
+   "plate": 6,
    "sha256": "1cfe48bf9a4e80dcac54c48864d7a655aeccf24c992c327c77bb6467d47f4047"
+  },
+  "7": {
+   "src": "af2a5e5:Boeing747/Boeing747.gcode.3mf",
+   "plate": 7,
+   "sha256": "fa3da13b2fb490f016b0ed53888593067ea8436f0fc78e32c8fc343c9e7c944c"
   }
  },
  "kit": {
-  "seconds": 139317,
-  "grams": 828.28,
+  "seconds": 144286,
+  "grams": 841.94,
   "seeded": 934
  },
  "results": [
@@ -128,7 +127,7 @@
    "kind": "INFO",
    "name": "PACK plate 1 P1 fore fuselage",
    "ok": false,
-   "detail": "10:09:36 / 264.46 g / J-7 182 / seeded 183 (coloured) / raw M620 184; sha cef765f3bf4b"
+   "detail": "11:32:04 / 278.02 g / J-7 182 / seeded 183 (coloured) / raw M620 184; sha 530928e7da69"
   },
   {
    "kind": "INFO",
@@ -140,7 +139,7 @@
    "kind": "INFO",
    "name": "PACK plate 3 P3 wings + engines",
    "ok": false,
-   "detail": "4:44:03 / 96.38 g / J-7 103 / seeded 104 (coloured) / raw M620 105; sha fe3c80c0a44e"
+   "detail": "4:44:24 / 96.48 g / J-7 103 / seeded 104 (coloured) / raw M620 105; sha ac3c73b56148"
   },
   {
    "kind": "INFO",
@@ -188,7 +187,7 @@
    "kind": "GATE",
    "name": "PACK-CAPS R19 route A per plate + kit 43:30 / 930 / 1050",
    "ok": true,
-   "detail": "kit P1-P5 38:41:57 / 828.28 g / 934 seeded (cap 43:30:00 / 930 / 1050); over-cap plates {}"
+   "detail": "kit P1-P5 40:04:46 / 841.94 g / 934 seeded (cap 43:30:00 / 930 / 1050); over-cap plates {}"
   },
   {
    "kind": "GATE",
@@ -200,13 +199,13 @@
    "kind": "INFO",
    "name": "PACK all 7 plates incl. PJ-T32 + PJ-S31",
    "ok": false,
-   "detail": "40:13:04 / 857.41 g / 934 seeded"
+   "detail": "41:35:53 / 871.07 g / 934 seeded"
   },
   {
    "kind": "CONTROL",
    "name": "Z14 one-byte change in plate 1 (md5 + bytes)",
    "ok": false,
-   "detail": "plates [1, 2, 3, 4, 5, 6, 7]; missing []; md5 bad [1]; 7 plates vs the gated sources; differing {1: ('d150ada02743', 'cef765f3bf4b')}"
+   "detail": "plates [1, 2, 3, 4, 5, 6, 7]; missing []; md5 bad [1]; 7 plates vs the gated sources; differing {1: ('8e203e2610d3', '530928e7da69')}"
   },
   {
    "kind": "CONTROL",
@@ -216,15 +215,21 @@
   },
   {
    "kind": "CONTROL",
-   "name": "Z14 prior archive (Boeing747.gcode.3mf)",
+   "name": "Z14 prior archive (model.gcode.3mf)",
    "ok": false,
-   "detail": "plates [1, 2, 3, 4, 5, 6, 7]; missing []; md5 bad []; 7 plates vs the gated sources; differing {1: ('7410bb897047', 'cef765f3bf4b'), 3: ('0ba9eb54800c', 'fe3c80c0a44e'), 5: ('b4907e67c8f5', 'c706863d4550'), 6: ('9037d6d0b64e', '1cfe48bf9a4e')}"
+   "detail": "plates [1, 2, 3, 4, 5, 6, 7]; missing []; md5 bad []; 7 plates vs the gated sources; differing {1: ('cef765f3bf4b', '530928e7da69'), 3: ('fe3c80c0a44e', 'ac3c73b56148')}"
+  },
+  {
+   "kind": "CONTROL",
+   "name": "Z14 prior archive plate with its own good md5 (P5 <- build sha cef765f3bf4b)",
+   "ok": false,
+   "detail": "7 plates vs the gated sources; differing {5: ('cef765f3bf4b', 'c706863d4550')}"
   },
   {
    "kind": "CONTROL",
    "name": "Z14 over-cap plate with a valid hash (P2 bytes in the P5 slot, manifest + ref rebound)",
    "ok": false,
-   "detail": "kit P1-P5 56:40:08 / 1168.44 g / 1491 seeded (cap 43:30:00 / 930 / 1050); over-cap plates {5: ('20:02:45', 368.91, 602, '2:30:00', 36, 55)}"
+   "detail": "kit P1-P5 58:02:57 / 1182.1 g / 1491 seeded (cap 43:30:00 / 930 / 1050); over-cap plates {5: ('20:02:45', 368.91, 602, '2:30:00', 36, 55)}"
   },
   {
    "kind": "CONTROL",
@@ -282,5 +287,6 @@
    "PJS_fore": 974,
    "PJS_aft": 975
   }
- }
+ },
+ "model_pack_sha256": "761a8b2b2618dcad2f4e7e4128d0047380026f9d022980c3cf8545b4fd1b5ee7"
 }

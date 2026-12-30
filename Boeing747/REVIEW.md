@@ -1,5 +1,95 @@
 # Boeing 747 — review decisions
 
+## Candidate 34 — support the inner wings and inboard pylon seats
+
+The owner’s P1 print sagged under both inner wings. The broad forebody blocker also covered
+the wings: tree tips stopped at the roots. Above print Z 5.78 mm, the grey underside had no
+effective support. The long unbacked paths ran in the same direction as the loose strands.
+On P3 the same check found a **digital risk**, not a second reported print failure: 8.080/8.071 mm
+free runs at Z 1.88 under the inboard pylon seats, anchored for just 0.177/0.185 mm.
+
+[Before and after, viewed from the bed](views/c34-p1-support.png). The packed G-code shows
+white support under both P1 wings. The P3 close-ups highlight the removable grey pads in teal.
+
+**L1–L3 decisions.** Only P1 and P3 were re-sliced. The dimensions, positions, colours,
+FB1 tongue stock, blend and all 87 STL files match [C33](https://github.com/vasilyevstan/3d-design/tree/e65fa0b/Boeing747).
+
+- **L1:** Opened two windows in the P1 blocker (installed X 128.5–252, 20–67 mm off centre)
+  and protected the outer-panel mortises. F1 left one failing course per wing near the gear
+  socket. F2 forced support across the windows, overriding the exclusions. On P3, enabled
+  manual support on both wings and confined the enforcers to the two inboard seats.
+- **L2:** Limited each wing-gear blocker to the actual hole plus 0.30 mm, not the shoulder
+  below the skin. B2 cleared the right wing; the left still failed by 0.189 mm. For P3, checked
+  deposited wall and roof clearances and first-layer contact. F2 spread under the wing skin.
+- **L3 (B3):** Added one mirrored pair of P1 ring enforcers to support the rims without entering
+  the holes. Set `raft_first_layer_expansion` to `0` on the two P3 wings only. One slice each.
+  Opening the windows also redirected trees at the seam; L3 used the published partial-bin
+  exception, not a strict pass. The unmodified C33 recipe still passed strictly on replay.
+
+**Packed paths and controls.** C03 flags any continuous run ≥ 4.00 mm more than 1.50 mm
+from eligible backing. A bridge is exempt only up to 12.60 mm, within 0.15 mm of its chord,
+with ≥ 0.40 mm of anchorage biting ≥ 0.03 mm at each end. The photographed sound belly,
+stand bed and anchored 11.24 mm bridge passed. Removing one anchor failed.
+
+| Check | B3 result | Failing control |
+| --- | --- | --- |
+| G-C03 inner wings | Failing courses C33 → F1 → B2 → B3: left 10 → 1 → 1 → 0, right 10 → 1 → 0 → 0 | C33 Z 9.62: 23.971/23.623 mm deep runs. F1 Z 9.86: 6.854/11.406 mm; B2 left: 4.189 mm. Deleting left backing restored 10 left failures, 0 right. |
+| G-C03 outer wings | Both panels, both tongues and four engine regions: zero failures | C33 Z 1.88: 5.389 mm deep on each seat. |
+| Registration and G-RING | Zero registration error; 61.55528 mm² per ring, zero overlap, 0.500 mm gaps on all four sides, mirror error zero | Registration +0.02 mm; full box overlapped by 35.120305 mm³; +0.60 mm shift closed the gap. |
+| G-EXCL P1 | No support inside the five gear sockets, stand socket or two mortises. The 47/50 broad-box hits stop below the wing pads. All support T0. | F2: 437/521 broad hits, 373/443 in the actual wing sockets and 1444/1608 in the mortises. A planted mortise road and wrong tool also failed. |
+| G-EXCL-P3′ | One connected T2 pad per seat. No escapes, including Z 0.20; no spread under the skin. Wall gaps 0.161468/0.162301 mm (≥ 0.10), roof air 0.198682/0.210498 mm (≥ 0.18). | F1: 3/7 upper escapes. F2: 47/45 first-layer escapes, 37/37 under skin. Split pad, wrong tool, 0.05 wall and 0.14 roof failed. |
+| C04b and release | Hang 0.430119/0.430228 mm ≤ 0.4305. Longest free path 1.750 mm, straight 1.666 mm. Pull 0.220324/0.220516 mm ≥ 0.220, air 0.24 mm, clash zero. | Hang 0.4306 or 0.44, missing 0.68 stock, pull 0.15 or 0.21, zero air and collision all failed. |
+
+All **30 P3 gate/control pairs** passed, including curl, SITE/OVL 100% on both sides,
+slot clearance at 0.10 mm droop (0.25 mm collided) and a 0.3375 mm margin beyond the 4 mm
+bed rim. Removing the brim failed. Engine path XOR vs C33 was 7648/4017/6836/7911
+(L in/out, R in/out), report-only re-slice drift under L2. All four keys passed; shifting
+them 1 mm failed. The existing R-P3-ZD and R-C33-P3STOCK cleanup cautions still apply.
+
+**Residuals**
+
+- **R-C34-P1LIP:** Two belly locations still trip C03, not the wings. Stand-pocket lip
+  Z 1.22: 5.486498 mm / 8.3692 mm², unchanged. Body gear socket fronts Z 3.14:
+  7.376564 mm / 10.9956 mm², +0.001206 mm and no area growth. Limits C33 +0.010 mm
+  and +0.010 mm²; adding 0.10 to either failed.
+- **R-C34-KEYEND used:** J1 has 9/9 full bins and an empty last partial bin. Gap 1.4399 mm
+  ≤ 1.50 (C33 strict: 0.747 mm); contact half-width 0.4669 mm, area 8.8425 mm². No overlap,
+  butt contact or support above the bottom. All 816 clearances 0.1041–0.1132 mm, engagement
+  18.695 mm, spare 1.007 mm. B2 failed strict FF6/AM25. Removing any full bin, half-width
+  0.30/0.61, gap 1.60, spurious contact and missing or low clearance all failed. Seam:
+  15 gates / 92 controls; one-way key: 11 / 23.
+- **V1 C07 zero-gap contact:** one support top meets the grey underside with no Z gap,
+  0.027 mm² at the left inner wing's leading underside (installed X 171.55, Y −62.76,
+  Z 16.58), outside the mortise. C33 had none. Clip, do not pry; inspect it after removal.
+
+**Pack.** P2, P4, P5, PJ-T32 and PJ-S31 retain the C33 bytes. All seven streams and MD5s
+match the checked jobs. An edited STL, extra enforcer, settings changes, one-byte stream
+changes, excess costs and all eight pack controls failed as required. The CAD check ran
+before removing models for Studio’s print-only preview. [Sources](data/c34-sources.json) ·
+[Gate and control lines](data/c34-gates.json) · [Plate manifest](data/pack_manifest.json)
+
+| Scope | Time / grams / J-7 / seeded | SHA-256 |
+| --- | --- | --- |
+| P1 | 11:32:04 / 278.02 g / 182 / 183 | `530928e7da69954afc09fab56577c7687ef58c96317504377b723cfb04df8496` |
+| P3 | 4:44:24 / 96.48 g / 103 / 104 | `ac3c73b561480d4858bec5312c0ff335c55a9df5dde4985638f379e874ef2c63` |
+| Kit P1–P5 | 40:04:46 / 841.94 g / 930 / 934 | See seven-plate archive below |
+| All seven | 41:35:53 / 871.07 g / 930 / 934 | `b173334c9f4a0136fcdeada8ce2c15aaec0fbf96a81b48853a236a77463b5795` |
+
+Intermediate model pack SHA-256: `761a8b2b2618dcad2f4e7e4128d0047380026f9d022980c3cf8545b4fd1b5ee7`
+
+**Physical status: NOT PASS.** The owner’s P1 reprint is pending. A toolpath check cannot
+confirm the underside finish or clean removal of the supports.
+
+**Review verdicts**
+
+- Challenger — ACCEPT (V1, measured from the packed file): all seven plates pass C03 within the
+  ruled residuals; P1 inner-wing worst runs 0.385/0.210 mm; eight protected voids clear; P3, J1
+  KEYEND, frozen streams, caps and re-slice refusal verified.
+- Shape critic — not convened: geometry frozen, all 87 STL hashes and part blocks equal C33.
+- Defender — not convened, for the same reason.
+- Lead — FINAL ACCEPT b173334c (P1 530928e7, P3 ac3c73b5): wing sag 0/0, exclusions 0,
+  R-C34-KEYEND gap 1.4399 ≤ 1.50, P3 hang 0.430228 ≤ 0.4305; physical NOT PASS pending P1 reprint.
+
 ## Candidate 33 — lower wing root and matching wing struts
 
 **AM7 selects the saved FB1 plate.** Each wing tongue now prints over one removable

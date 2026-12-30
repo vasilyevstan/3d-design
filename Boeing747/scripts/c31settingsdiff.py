@@ -11,6 +11,8 @@ NEW is a packed 3MF or a directory of per-plate CLI outputs p<k>.gcode.3mf.  --a
 none).  Gate SURR-SET: 0 differences outside --allow.  Controls (must FAIL): SS-c1 layer_height changed in NEW's config block;
 SS-c2 one project setting changed; SS-c3 one object setting changed.
 usage: c31settingsdiff.py NEW MAIN_PACK OUT_JSON [--plates=1,2,7] [--allow=k1,k2] [--pack-shift=3=2.50]
+--c34-input=PATH: use the separately checked L3 per-plate model metadata.
+The CONFIG_BLOCK, project, slice_info and all controls still use MAIN_PACK.
 """
 import copy
 import json
@@ -126,6 +128,23 @@ def diff(a, b):
 RES = {}
 for k in PLATES:
     n, m = read(NEW, k), read(MAIN, k)
+    if "c34-input" in OPT:
+        from c34pack import exact_keys
+        assert PLATES==[k] and k in (1,3) and not ALLOW
+        exact_keys(Path(MAIN),Path(OPT["c34-input"]),[k])
+        with zipfile.ZipFile(OPT["c34-input"]) as z:
+            model = model_settings(z,k)
+        # The input is cache-free (plate-level filament maps removed).
+        # Compare those fields against the shipped result, not the input.
+        for hand in "LR":
+            name = "Fuselage_Fore" if k==1 else "Wing_"+hand
+            part = name+("_padring_Gear_"+hand+"_Wing" if k==1 else "_seat")
+            obj = m["model"]["objects"][name]
+            assert part not in obj["parts"]
+            obj["parts"][part]={"subtype":"support_enforcer"}
+            if k==3:
+                obj["object"].update(enable_support="1",raft_first_layer_expansion="0")
+        assert model["objects"]==m["model"]["objects"]
     d = {part: diff(n[part], m[part]) for part in ("config", "project", "model", "slice_info")}
     RES[k] = dict(diff=d, n_config=len(n["config"]), n_project=len(n["project"]), objects=sorted(n["model"]["objects"]))
     tot = sum(len(v) for v in d.values())

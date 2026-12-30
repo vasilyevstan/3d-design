@@ -178,6 +178,10 @@ model, the candidate and the evidence.
   0.20 mm between deposited roads. Reconstruct the closed eye, pin and removable support from those roads. At level,
   the body pin could drop 0.48 mm before a stepped corner touched, not the 0.64 mm suggested by the bounding boxes.
   Find first contact again at each angle and offset. A loose release test does not establish load capacity or gravity travel.
+- **Never blanket-block support over overhanging wings.** On the 747 (C34), the fore-body blocker left the inner wings
+  sagging despite visible trees at the roots. Check down-facing surfaces against the packed G-code with a sag screen
+  calibrated to the print: a 4 mm run more than 1.5 mm from backing, unless straight and anchored at both ends.
+  Opening the blocker and supporting the socket rims cut failing courses from ten per wing to zero.
 
 ## Gates
 - **Moving a symmetric key off-centre does not make it one-way.** The 747 C31b seam key was first offset 1.5 mm sideways. Its

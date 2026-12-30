@@ -1,4 +1,8 @@
-# Boeing 747-121(A/SF) — 1:160 kit (C33)
+# Boeing 747-121(A/SF) — 1:160 kit (C34)
+
+**C34:** The printed P1 inner-wing undersides sagged. P1 now has white tree supports under both
+inner wings, and P3 has a removable grey pad under each inboard pylon seat
+([before/after](views/c34-p1-support.png)). The owner’s P1 reprint is still pending.
 
 ![The 747 on the removable white stand, aircraft pitched up 15°, trucks at their calculated stops](views/c33-stand.png)
 
@@ -8,10 +12,10 @@ There is **no wire** to cut or thread. The four-wheel trucks tilt as units; indi
 The nose unit is fixed. **Physical status: NOT PASS.** Digital checks cannot establish free movement,
 retention or strength. Follow the [owner proof sheet](#owner-proof-sheet) before installation.
 
-**C33 lowers the wing root.** The exposed wing strut now measures **13.38 mm**, down from 16.62 mm
+**C34 keeps the C33 geometry.** The exposed wing strut measures **13.38 mm**, down from 16.62 mm
 on [C32](https://github.com/vasilyevstan/3d-design/tree/5a2a2c6/Boeing747). Both wing sockets sit
-3.20 mm lower and both legs are 3.20 mm shorter, so the tyres still reach the table. The inner wing now
-prints with the fore fuselage. **Do not mix C32 and C33 wings, fore sections or wing legs.**
+3.20 mm lower and both legs are 3.20 mm shorter, so the tyres still reach the table. The inner wings
+print with the fore fuselage. **Do not mix C32 wings, fore sections or wing legs with C33 or C34.**
 
 ![C32 left and C33 right: matched stand, side, front overlay and rear views](views/c33-matched.jpg)
 
@@ -27,7 +31,8 @@ with a one-way glued key. Display it [on the table](views/c33-table.png) or on i
 Open [Boeing747.gcode.3mf](Boeing747.gcode.3mf) on a **Bambu Lab P2S, 0.4 mm nozzle, textured PEI, PLA Basic**.
 Send one plate at a time. Keep the supplied orientation, scale, supports and AMS mapping. Do not re-slice.
 The file holds the sliced plates only, without the models, so Bambu Studio opens it in **Preview** and prints
-the checked G-code as is. Plate 3 should read **4h 44m, 193 layers**. If Studio shows 0.20 mm layers or
+the checked G-code as is. Check **P1: 11h 32m, 215 layers** and **P3: 4h 44m, 193 layers**.
+If Studio shows 0.20 mm layers on P3 or
 offers to slice, you have the `af2a5e5` or older file: it carried the models, and Studio re-sliced them at
 its default settings (0.20 mm layers, classic walls, auto brim), which is not the checked kit.
 Start with **6 → 7**, then the kit, checking the colour gear on **5** before committing to the large plates.
@@ -37,34 +42,31 @@ PJ-T32 replaces PJ-T31; no separate proof download or loose hinge parts are need
 | --- | --- | --- | ---: | ---: | ---: | --- | --- | --- |
 | PJ-T32 | Plate 6: four captive main units, no nose | 0.16 mm after 0.20 first; mono white, modelled stock, no tower | 0:40:02 | 3.51 g | 0 / 0 | 1:15 / 15 / 0 | NOT PASS | `1cfe48bf9a4e80dcac54c48864d7a655aeccf24c992c327c77bb6467d47f4047` |
 | PJ-S31 | Plate 7: fore key and aft sleeve samples cut from the kit seam | 0.24 mm after 0.20 first; two-layer raft, tree supports, solid keys; mono white | 0:51:05 | 25.62 g | 0 / 0 | 1:15 / 30 / 0 | NOT PASS | `fa3da13b2fb490f016b0ed53888593067ea8436f0fc78e32c8fc343c9e7c944c` |
-| 1 | Fore fuselage, inner wings and male key | 0.24 mm after 0.20 first; two-layer raft, tree supports from bed, solid zig-zag key, prime tower | 10:09:36 | 264.46 g | 182 / 183 | 10:55 / 285 / 199 | NOT PASS | `cef765f3bf4b4698403fb4399a745cdf05b799c9378d8e7063fd2bdcb3284fc7` |
+| 1 | Fore fuselage, inner wings and male key | 0.24 mm after 0.20 first; two-layer raft, white trees from bed under both inner wings and around gear sockets, solid zig-zag key, prime tower | 11:32:04 | 278.02 g | 182 / 183 | 13:30 / 320 / 186 | NOT PASS | `530928e7da69954afc09fab56577c7687ef58c96317504377b723cfb04df8496` |
 | 2 | Aft fuselage, fin and tailplanes | 0.24 mm, 0.28 above object z 44.40; two-layer raft, tree supports, solid zig-zag sleeve, prime tower | 20:02:45 | 368.91 g | 601 / 602 | 23:00 / 420 / 700 | NOT PASS | `93d91c7e30738ab366e86f3901283f5543662c10abdc3d22fc81a8b3aa6f3930` |
-| 3 | Both outer panels and four engines | 0.24 mm after 0.20 first; wings 8 mm outer brim, zero gap, four-level removable tongue stock, no raft; engines 2 mm brim; prime tower | 4:44:03 | 96.38 g | 103 / 104 | 4:58:29 / 99.14 / 105 | NOT PASS | `fe3c80c0a44edee53830f5cf1c6c64f4575ecab9fcadd659ae87fc35991b66f5` |
+| 3 | Both outer panels and four engines | 0.24 mm after 0.20 first; wings 8 mm outer brim, zero gap, four-level tongue stock, two grey inboard pylon-seat pads, no raft; engines 2 mm brim; prime tower | 4:44:24 | 96.48 g | 103 / 104 | 4:58:29 / 99.14 / 105 | NOT PASS | `ac3c73b561480d4858bec5312c0ff335c55a9df5dde4985638f379e874ef2c63` |
 | 4 | Stand, upright | 0.24 mm after 0.20 first; no support; mono white | 1:40:59 | 69.78 g | 0 / 0 | 2:00 / 85 / 0 | NOT PASS | `3a3e9b377ea04fc2142629df38b1ba9a803dc5a6b40b3af859728ada499daa46` |
 | 5 | Four captive main units and the fixed nose | 0.16 mm after 0.20 first; modelled stock under mains, support under nose, slots 1 and 4, prime tower | 2:04:34 | 28.75 g | 44 / 45 | 2:30 / 36 / 55 | NOT PASS | `c706863d455030363956886fcc3c1dbb0b78a66afa25fece613f29acbbbd2ae1` |
-| Kit P1–P5 | Aircraft and stand, excluding proofs | As above | 38:41:57 | 828.28 g | 930 / 934 | 43:30 / 930 / 1050 | NOT PASS | `42103292fe8c75be70e2f581555d211d752a4d911fa863f8f59d876a22825d5c` |
-| All seven | Kit plus both proofs | As above | 40:13:04 | 857.41 g | 930 / 934 | Kit and proofs capped separately | NOT PASS | `42103292fe8c75be70e2f581555d211d752a4d911fa863f8f59d876a22825d5c` |
+| Kit P1–P5 | Aircraft and stand, excluding proofs | Includes P1 wing trees and P3 seat pads | 40:04:46 | 841.94 g | 930 / 934 | 43:30 / 930 / 1050 | NOT PASS | `b173334c9f4a0136fcdeada8ce2c15aaec0fbf96a81b48853a236a77463b5795` |
+| All seven | Kit plus both proofs | C34 kit plus unchanged PJ-T32 and PJ-S31 | 41:35:53 | 871.07 g | 930 / 934 | Kit and proofs capped separately | NOT PASS | `b173334c9f4a0136fcdeada8ce2c15aaec0fbf96a81b48853a236a77463b5795` |
 
 - Plate hashes cover the individual G-code streams. Both totals give the **whole archive** SHA-256.
-  P1, P3, P5 and PJ-T32 changed. P2, P4 and PJ-S31 are byte-identical to `5a2a2c6`.
+  P1 and P3 changed. P2, P4, P5, PJ-T32 and PJ-S31 are byte-identical to [C33](https://github.com/vasilyevstan/3d-design/tree/e65fa0b/Boeing747).
   Times include startup; grams sum the per-slot header values, including purge, stock and supports.
 - J-7 counts actual slot changes (`M620 S0A` through `M620 S3A`) after machine startup and before
   end code, starting with the last startup load. Seeded adds the first load on each multicolour plate.
-  The caps use seeded counts. The [bed check](data/bed.json) includes brims, stock and towers;
-  P3 is closest to the edge at 4.3375 mm against a 4 mm minimum.
+  The caps use seeded counts. The [C34 P3 rim check](data/c34-gates.json) includes brims, stock
+  and tower: 4.3375 mm to the edge against a 4 mm minimum.
 
 **Plate 3: keep the grey steps under each tongue until the plate cools.** These are removable
-supports, not part of the wing. FB1 replaces the manual support in the rejected `air33` job
-(the `air11` approach). `air13` is the historical modelled-bar recipe, not the current four-level stock.
-The [underside comparison](views/c33-p3-stock.png) shows how the new stock backs the 1.16 mm course.
+supports, not part of the wing. The [C33 underside comparison](views/c33-p3-stock.png) shows how
+the retained FB1 stock backs the 1.16 mm course. It is separate from the two new pylon-seat pads.
 Across both tongues at 0.92, 1.16 and 1.40 mm, the longest unbacked path is **1.750 mm**
-(longest straight stretch **1.666 mm**), with **0.430 mm** maximum overhang. These pass the
-C04b limits of 5 mm and 1.667 mm. This is a toolpath check, not evidence of physical release.
+(longest straight stretch **1.666 mm**), with **0.430228 mm** maximum overhang. These pass the
+C34 limits of 5 mm and 0.4305 mm. This is a toolpath check, not evidence of physical release.
 
-Engine road XOR 0 vs the air6 recipe, key proof retained. **Versus the C32 release** there is
-re-slice drift; engine STL hashes match `5a2a2c6`. In L_In/L_Out/R_In/R_Out order:
-directed XOR 32683/31580/31450/31993, maximum H 2.330/1.954/2.695/2.327 mm and
-paired |ΔE| 0.11029/0.00717/0.01216/0.16375. These are report-only under AM1 B8.
+The engine meshes are unchanged. Re-slicing P3 changed some engine paths; all four engine keys
+and underside checks passed. See [C34 measurements and controls](REVIEW.md).
 
 | AMS slot | Filament | Where it goes |
 | --- | --- | --- |
@@ -90,13 +92,20 @@ left. Keep them labelled as you lift them off; the sides are the pilot's left an
    The minimum vertical gap is 0.24 mm. Stop if the block is fused; do not pry or cut into
    the tongue. Inspect the underside for loose strands and sag before dry-fitting.
    Trim the 2 mm engine brims at the inlet rim.
-3. **Plate 3 inboard pylon seats (R-P3-ZD).** Check each seat for an unanchored strand
-   (≤ 7.6 mm) and small dabs on the 0.92 mm course. Trim the down-facing leading edge flush
-   before gluing. See K-6 below.
-4. **Plates 1, 2 and PJ-S31.** Remove the two-layer raft and peel the tree supports off slowly so the skin
-   does not lift. Before the first trial fit, run a fingernail along the underside of the male key's
-   tip; scrape any droop flat.
-5. **Plate 4.** No support. Check the stand peg is clean.
+3. **P3 seat pads.** On each outer panel, find the grey pad under the engine seat nearest the
+   fuselage. Support the wing beside the pocket. Grip the exposed pad with tweezers and pull it
+   straight out of the pocket, away from the wing. Do not lever against the thin rim. Stop if fused.
+   Check for strands up to 7.6 mm and small dabs at the leading edge (R-P3-ZD). Remove loose
+   residue, then dry-fit the pylon key without forcing it. See K-6 below.
+4. **P1 wing supports.** Once cool, remove the two-layer raft. Hold the wing near its root,
+   clip the white tree trunks into small sections and peel each branch away from the underside.
+   Do not pull on the grey skin. **Keep the two grey flap-track tabs on each trailing edge.**
+   Inspect both gear sockets and wing-joint openings for scraps. Check the left inner wing's
+   leading underside just inboard of the outer-wing joint for white support left behind; clip,
+   do not pry. Check both undersides for sagging loops before assembly.
+5. **P2 and PJ-S31.** Remove the two-layer raft and peel off the trees slowly. On P1 and the
+   seam proof, feel along the underside of the male key's tip and scrape any droop flat before fitting.
+6. **Plate 4.** No support. Check the stand peg is clean.
 
 ## Assembly
 
@@ -143,7 +152,7 @@ and allow the trucks to slide and settle. Wider handling angles require separate
 - The wing seat prints at 21.00 mm. Its loaded limit is 20.68 mm against the 20.92533 mm socket,
   leaving 0.24533 mm of upward float. The nose and body support the aircraft. With ±0.05 mm
   seat variation the calculated maximum nose gap is 0.0238 mm, roll 1.1463° and tip drop 3.4887 mm.
-- [Balance](data/cg.json) from model deposits at 1.24 g/cm³: aircraft 292.17 g, CG x 210.612 mm,
+- [C33 balance estimate](data/cg.json) from model deposits at 1.24 g/cm³: aircraft 292.17 g, CG x 210.612 mm,
   nose share 4.14%, excluding support, purge and stand. The [installed gear](data/c33-gates.json)
   clears the stand by 3.84167 mm in the display pose. The [stand check](data/stand.json) gives
   3.23140 mm swept clearance after play and a 1.11477 mm minimum extraction bound. These are
@@ -182,8 +191,10 @@ gravity release. No physical item is PASS. Record results and film the motion wi
 | --- | --- | --- |
 | R-C32-CAD | At exact CAD level the body pin is 0.34625 mm off-centre against 0.34 mm radial clearance: **0.001862 mm³ per body truck** (0.001861720 unrounded). | A further +0.05 mm gives 0.046029 mm³. Deposited-contact Table overlap 0, host insertion 0.000000 mm³, stance 0/32 failures. |
 | R-C33-FILLET | A shallow 0.39–0.78 mm concavity remains at x 141.5–148, 21.2–23 mm off centre. | The p.28 lower profile differs by 0.336 mm RMS. The exposed strut is 13.384 mm and the wing/body ratio is 2.13. |
-| R-C33-P3STOCK | Top stock clearance L/R 0.220/0.221 mm, above 0.17 mm. Two short inner-wall paths on the right have only 0.018 mm overlap at one end. | Calculated downward collision is zero. Neither removal force nor surface finish is proven. [Measurements and controls](data/c33-p3.json) |
-| R-C33-KEYEND / R-C33-P3GAP | Neither exception was needed. All ten support bins contact the key, maximum gap 0.747 mm. No floating gap fill in the 0.92 mm wing check. | Only the final partial bin may be empty (gap ≤ 1.50 mm); at most one covered road ≤ 0.002 mm³ and ≤ 0.10 mm free. [Controls](REVIEW.md) |
+| R-C34-P1LIP | Two local underside runs remain at the stand-pocket lip and body gear sockets (5.4865 and 7.3766 mm). They are not on the wings. | Within 0.010 mm of C33. Check the openings for strands before fitting. |
+| R-C34-KEYEND | All nine full support bins contact the key. The last partial bin is empty; maximum gap 1.4399 mm. | Limit 1.50 mm. All 816 clearances are 0.1041–0.1132 mm. Inspect the tip before inserting. |
+| R-C33-P3STOCK | Top stock clearance L/R 0.220324/0.220516 mm, minimum 0.220 mm. Two short right inner-wall paths miss the two-end bite check. | Calculated downward collision is zero. Neither removal force nor surface finish is proven. [Measurements and controls](data/c34-gates.json) |
+| R-C33-P3GAP | Unused. No floating gap fill at 0.92 mm outside the pylon zones. | The separate pylon-zone check below still applies. |
 | R-P3-ZD | Four floating runs in the two pylon zones at z 0.92; longest 7.548 mm. Length outside fairing L 3.765 / R 3.764 mm, up to 0.673 mm out. | Strict zero projection fails. Limit 4.00 mm per wing, 0.70 mm out, hidden from 30° above. K-6 remains open. |
 | FG1, inherited 0.60 mm stock | Historical hinge probe 0.598 mm from 0.002 mm ray-origin bias; CAD floor 0.600 mm. | The outboard panels use the original C32 surfaces, cut back at the new joint. |
 | N / P, nacelle ground clearance | Outboard 13.884 mm; inboard 8.806 mm. | ACAP p.30–31 ranges 11.38–13.31 / 7.13–8.56 mm; +0.57 / +0.24 mm over. |
@@ -233,14 +244,28 @@ Panel grooves are wider than scale; fans have 12 ribs. Hoses, louvres, beacons a
 ## Files and rebuild
 
 `Boeing747.blend` opens in **Stand**. Select **Table** for the level pose. `stl/` contains installed parts,
-not the print arrangement or breakaway stock. Use the sliced archive to print. The [STL hashes](data/sha256.json)
-show 11 changed meshes and 76 unchanged files, including the nose, stand and modifiers.
+not the print arrangement or breakaway stock. Use the sliced archive to print. All 87 [STL hashes](data/sha256.json)
+and the blend match C33. The 11 changes in that historical ledger are relative to C32.
 The outer panels use ASCII STL to preserve the original facet planes. Like the binary STLs, these
 are byte-pinned assets: do not reformat their headers or convert their line endings.
 Use `c32_gear` in [geometry](data/geometry.json) for installed poses;
-legacy tilt and inactive displacement fields are construction metadata. See the [plate layout](data/slice_c31.json),
-[pack manifest](data/pack_manifest.json), [sources](data/c33-sources.json), [gates and controls](data/c33-gates.json)
+legacy tilt and inactive displacement fields are construction metadata. See the [C33 layout](data/slice_c31.json),
+[pack manifest](data/pack_manifest.json), [C34 sources](data/c34-sources.json), [gates and controls](data/c34-gates.json)
 and [review](REVIEW.md).
+
+**C34 support update.** Run `python c34docs.py` from `scripts/` with `e65fa0b` available in git.
+The checked print file contains no meshes. For a build, use a separate `e65fa0b` worktree
+with the C34 scripts and the **C33** `data/pack_manifest.json` to pin the inputs. The CAD
+archive from `af2a5e5` has the same seven streams as `e65fa0b`. On separate cache-free replay projects,
+`c34slice.prepare` applied `{1: 4}` (wing windows, socket and mortise exclusions, two pad rings)
+and `{3: 3}` (inboard seat pads, local first-layer expansion zero). Only P1 and P3 were sliced.
+`c34c03.py` scores the external M1 sweeps and deletion controls. `c34excl.py` checks deposited
+support; `c34p3.py` checks the stock and wing paths. `c34pack.py` requires the original run
+evidence, including the key and seam replays, before packing and calling `gcode_only.py`.
+A fresh slice is not a substitute for a checked stream.
+
+**C33 geometry and original plate build.** The following steps document the baseline, not a
+recipe for re-slicing the C34 print file.
 
 Run from [scripts/](scripts/) with fresh absolute output paths. The reference toolchain was Python 3.13,
 NumPy 2.5.5, SciPy 1.18.1, trimesh 5.2.6, manifold3d 4.0.0, Shapely 2.2.0, Blender 5.2.3 LTS and

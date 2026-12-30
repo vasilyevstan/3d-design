@@ -34,6 +34,7 @@ import c30geo as G  # noqa: E402
 import c30slice_lib as L  # noqa: E402
 import c31geo as C  # noqa: E402
 import c31m3f as X  # noqa: E402
+import c34blocks
 PJS_FULL = {"sparse_infill_density": "100%", "sparse_infill_pattern": "zig-zag", "wall_loops": "3"}   # = proof_c30.PJS_FULL (import would mkdir argv[2])
 
 KIT = Path(sys.argv[1]).resolve()
@@ -126,15 +127,7 @@ def add_object(plate, name, bodies, R, bbmin=None, xy=None, settings=None, mods=
 def stand_socket_blocker():
     key = next((k for k in ("stand31", "stand30") if k in geo), None)
     if key:
-        s31 = geo[key]
-        a = math.radians(-s31["pitch_deg"])
-        Rq = np.array([[math.cos(a), 0, math.sin(a)], [0, 1, 0], [-math.sin(a), 0, math.cos(a)]])
-        hx, hy = s31["socket_half"]
-        ld = s31["lead"]
-        sock = G.box(-(hx + ld + .3), hx + ld + .3, -(hy + ld + .3), hy + ld + .3, s31["socket_q"][0],
-                     s31["socket_q"][2] + .3).transform(tuple(tuple(float(x) for x in Rq[i]) + (float(s31["pivot"][i]),)
-                                                          for i in range(3)))
-        return sock, key
+        return c34blocks.stand(geo)
     st = next(j for j in geo["joints"] if j["part"] == "Stand")
     pr = np.array(st["probes"]).reshape(3, 8, 3) * S
     ax = (pr[:, 0] + pr[:, 1]) / 2
@@ -166,21 +159,15 @@ assert key_extension in (0.,1.)
 if key_extension:
     assert float(opt.get("am22","0"))==0.
     LOG["am22_cut"]=key_extension
-blk = [G.box(x0, x1, -ym, ym, zb, fv[:, 2].max() + 1)
-       - G.box(G.X_CUT + 0.2, G.X_CUT + 19 + key_extension, G.KEY_Y - 0.7, G.KEY_Y + 0.7, zb - 1, G.KEY_Z - G.KEY_H / 2 + 0.35)]   # J1: support only under the male flat (C31b: at KEY_Y)
-sock_log = {}
-for g in G.UNITS:                              # C31 gear sockets (c31geo.socket_cut voids) + 0.30 apron, 0.65 below
-    void, _, _ = C.socket_cut(g)
-    b = void.bounding_box()
-    blk.append(G.box(b[0] - .3, b[3] + .3, b[1] - .3, b[4] + .3, b[2] - .65, b[5] + .05))
-    sock_log[g] = [round(float(t), 4) for t in b]
 sock, sock_src = stand_socket_blocker()
-blk.append(sock)
-blk.append(G.box(-1.0 * S, 10.0 * S, -15 * S, 15 * S, 0.0, 40.0 * S))      # radome
+inpart = {} if "c34" in opt else None
+blocker, sock_log = c34blocks.fore(fv, zb, key_extension, sock, "c34" in opt, inpart)
 LOG["p1_blockers"] = dict(gear_socket_bbox=sock_log, stand_socket=sock_src, zb=zb)
+if inpart:
+    LOG["p1_blockers"]["wing_socket_inpart"] = inpart
 mods = [("male_mod",) + arr(mf(mod["male_mod"].vertices, mod["male_mod"].faces)) + ("modifier_part",),
         ("enforcer",) + arr(mf(mod["enforcer"].vertices, mod["enforcer"].faces)) + ("support_enforcer",),
-        ("blocker",) + arr(G.union(blk)) + ("support_blocker",)]
+        ("blocker",) + arr(blocker) + ("support_blocker",)]
 p1_parts = {"Fuselage_Fore-male_mod.stl": PJS_FULL}
 if CG_MOD != "0":
     cx0, cx1, dens = CG_MOD.split(":")
@@ -189,6 +176,9 @@ if CG_MOD != "0":
     mods.append(("cg_mod",) + arr(cgm) + ("modifier_part",))
     p1_parts["Fuselage_Fore-cg_mod.stl"] = {"sparse_infill_density": dens, "sparse_infill_pattern": "zig-zag"}
     LOG["cg_mod"] = dict(x=[float(cx0), float(cx1)], density=dens, z0=keel_f + 0.8, cad_vol=round(cgm.volume(), 2))
+if inpart:
+    for name, ring in zip(c34blocks.MAINS, c34blocks.padring(inpart)):
+        mods.append(("padring_"+name,) + arr(ring) + ("support_enforcer",))
 yaw, bm = P["Fuselage_Fore"]
 if "am22" in opt:
     # Move the entire fore object including blockers, enforcer and modifiers.
