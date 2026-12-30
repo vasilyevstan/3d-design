@@ -18446,3 +18446,76 @@ Previous variant: Step 187, commit `32cf395` (SHA-256 `278f2e2c…`).
 - Step 186's side corner (0.51 mm, OPEN) stands.
 
 **NOT JUDGED:** Printing; owner acceptance.
+
+## Step 189: lid shut lines brought 0.7 mm inboard at the tail, R68 study
+
+[Before and after: the owner's view, high rear left, the rear-left and rear-right photographs' cameras, the direct rear and the side](views/r20/boot-c9s.jpg)
+
+After Step 188 the challenger and the shape critic measured the whole
+boot again, at centimetre scale. Against every registered photograph
+the deck, the lid's rear edge, the rear face, the shoulders and the
+hips now agree within 1 mm (3 cm real). The one shape item two
+photographs still agreed on was the lid's shut lines: where they meet
+the lamps' top corners they stood 1.2–1.6 mm (4–5 cm real) too far
+outboard in both rear-left photographs' cameras, measured against the
+lamps.
+
+**Change:** `scripts/bootskin.py`, default variant `a` (new `S189`):
+the shut lines stay straight in plan from |y| 20.74 at x 54 but end at
+|y| 20.7 at x 70 instead of 21.4, and run on down the rear face from
+there, 0.7 mm (2.2 cm real) further inboard at the tail. Only the dark
+line `boot_shut` changes; the lid's paint mask and every other object
+are identical to Step 188. Variant `s186` rebuilds Step 186's line.
+
+Checks (same cameras and lamp anchors for every build; the distance from
+the photograph's shut line where it meets the lamp):
+
+| Check | Limit | Step 188 | Step 189 |
+|---|---|---|---|
+| Near rear-left photograph, knee (line's turn onto the rear face) | improve ≥ 0.6 mm | 1.240 mm | 0.466 mm |
+| Near rear-left photograph, foot (on the lamp top) | improve ≥ 0.6 mm | 1.215 mm | 0.366 mm |
+| Silver rear-left photograph, knee | improve ≥ 0.6 mm | 1.624 mm | 0.766 mm |
+| Silver rear-left photograph, foot | improve ≥ 0.6 mm | 1.176 mm | 0.305 mm |
+| One line per side, left/right mirror | one, ≤ 0.02 mm | — | one, 0.00003 mm |
+| New crossings between the line and the lid | 0 | — | 0 |
+| Every other object | unchanged | — | identical |
+| Boot rows (top line, rear edge, lamp faces, level edge, joins) | as Step 188 | — | identical |
+
+The challenger's own trace of the darkest line in both photographs
+agrees: the median signed miss went from 1.02 and 1.27 mm outboard to
+0.21 and 0.37 mm outboard. Controls: Step 188 (no improvement) and the
+line taken 1.3 mm inboard (|y| 20.1), which overshoots: the silver
+photograph's foot then improves by only 0.45 mm and both traces read
+0.5–0.6 mm inboard. The repository build is identical, object by
+object, to the gated candidate (0.000000 mm).
+
+OPEN (recorded, capped, not passed): the dark line is lifted 0.05 mm
+off the lid along its length (by design since Step 186, so it does not
+flicker), and its front end dips up to 0.20 mm under the lid skin where
+the new skin meets the old one (x 48.6–50.2, with 226 + 22 crossing
+pairs, all in Step 188 too). Capped at Step 188 per station; the next
+candidate seats it at 0.01 mm. The earlier OPEN items of Step 188
+stand.
+
+**Wing (preview only, not in this step):** the owner's green
+direct-rear picture and a public rear-left photograph show a raised
+wing above the lid; his black car's photographs show only the lid's
+small lip, which the model keeps. A raised wing was built as a separate
+preview and shown to him; it enters the model only if he chooses it.
+
+**Review:** the challenger and the shape critic catalogued the boot; the
+lead ruled the shut-line trial, accepted it and re-ruled the seat row as
+a no-growth cap. The challenger gated the trial independently.
+
+**Source:** `Exterior-study.blend`, with Step 189, 81 meshes and 11
+cameras. It was repacked losslessly to 70.7 MB. SHA-256: `d9f66cb0784b5b186c7e4e462d92bc6207c6560e1185dbeefd20d0f6b1e59f18`.
+Previous variant: Step 188, commit `e17744a`.
+
+**STILL-WRONG:**
+- The shut line's seat (above, OPEN; next candidate).
+- The hip's ring and the body shelf at each lamp's outer top corner, the
+  bright tick in the owner's view.
+- Step 186's side corner (0.51 mm, OPEN) stands.
+- Boot top: lip or raised wing, the owner's choice.
+
+**NOT JUDGED:** Printing; owner acceptance.

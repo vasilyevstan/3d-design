@@ -704,3 +704,6 @@ of the matching section, with the candidate and the evidence.
   gradient did.
 - **Compare contact pairs by identity, not by count.** An over-wrap control kept the bumper's 108 contacts but swapped two
   for new ones; a count-only gate would have passed it.
+- **When the owner's photographs disagree on fitted equipment, show the option; do not choose it.** His green picture and a
+  public photograph carry a raised boot wing; his own car's photographs show only a lid lip. Build such a part as a separate,
+  removable preview, show it side by side, and add it only on his answer (Step 189).

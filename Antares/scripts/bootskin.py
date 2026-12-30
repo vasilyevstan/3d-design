@@ -23,7 +23,7 @@ to the old body over x 45.5-54 on the shoulder, over |y| 13-18.5 and x 62-68 on 
 flank, and the patch is cut at the lamp tops. Where w is small the patch takes the old skin's own shading normals
 (nblend) and the old skin is sunk under it gradually (sink_k), so the hand-off shows no ridge and no outline on the lid.
 The old skin under the patch is removed; under its fading edges it is sunk below F (at most 0.5 mm). The lid shut-line
-strips are laid straight in plan (|y| from x 54 to 21.4 at x 70) and onto the new surface. Variant ctl_none is the no-op
+strips are laid straight in plan (|y| from 20.74 at x 54 to 20.7 at x 70, Step 189; 21.4 before) and onto the new surface. Variant ctl_none is the no-op
 control. Run after finish5.py and before paint2.py; Step 186 runs tailwarp.py after paint2.py.
 """
 import json, math, os, sys
@@ -53,7 +53,8 @@ CFG = dict(
 S185 = dict(roll=(1.0, 3.2), zU=[32.4, 32.4, 32.55, 32.40, 32.06, 31.56, 30.8], lobe=(42.0, 72.5, 0.0), wx=(45.5, 54.0), w_min=0.005,
             wr=(62.0, 68.0), wy=(13.0, 18.5), sink_k=6.0, nblend=0.35)
 S186 = dict(S185, rH_in=0.35, deck_lin=68.0)
-VARIANTS = {'a': S186, 's185': S185, 's184': {}, 'ctl_none': dict(off=True)}
+S189 = dict(S186, ys1_line=20.7)
+VARIANTS = {'a': S189, 's186': S186, 's185': S185, 's184': {}, 'ctl_none': dict(off=True)}
 
 
 def sstep(a, b, v):
@@ -278,7 +279,7 @@ def main():
         R['deleted_' + o.name] = len(dead)
     RV, RF = [], []
     for sg in (1, -1):
-        xa, xb = C['xs_line'], 72.8; ya, yb = 20.74, C['ys1']
+        xa, xb = C['xs_line'], 72.8; ya, yb = 20.74, C.get('ys1_line') or C['ys1']
         d2 = np.array([16.0, yb - ya]); d2 /= np.linalg.norm(d2)
         p0 = np.array([C['xs0'], ya]); s0 = (xa - C['xs0']) / d2[0]; s1 = (xb - C['xs0']) / d2[0]
         ss = np.arange(s0, s1, 0.02); zz = np.arange(27.3, 34.5, 0.02)
