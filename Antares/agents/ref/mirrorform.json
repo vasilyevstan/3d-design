@@ -1,0 +1,420 @@
+{
+ "_doc": "mirrorform.py data (R65 cycle 3, RULING Packet H, H3 mirror). Left side in a = -y; the right side is its mirror. Model mm. chrome_upper / chrome_lower: inner edge of the window-frame chrome corner in photo-side, back-projected to y = -25 (Step 180 render; the photo agrees within 0.1-0.2 mm). old: Step 180 'mirror' section bounds [x, a_out, a_in, z_bot, z_top]. aft: the housing's section at the aft face (Step 180 rim). glass: Step 180 glass plane (centre, unit normal facing aft) and the rim's stand-off behind it.",
+ "x_a": -22.3,
+ "gap": 0.06,
+ "chrome_upper": [
+  [
+   -28.8,
+   28.8
+  ],
+  [
+   -28.75,
+   29.04
+  ],
+  [
+   -28.66,
+   29.29
+  ],
+  [
+   -28.52,
+   29.54
+  ],
+  [
+   -28.33,
+   29.79
+  ],
+  [
+   -28.09,
+   30.04
+  ],
+  [
+   -27.85,
+   30.29
+  ],
+  [
+   -27.56,
+   30.54
+  ],
+  [
+   -27.28,
+   30.8
+  ],
+  [
+   -26.94,
+   31.05
+  ],
+  [
+   -26.65,
+   31.3
+  ],
+  [
+   -26.32,
+   31.55
+  ],
+  [
+   -25.98,
+   31.81
+  ],
+  [
+   -25.33,
+   32.3
+  ],
+  [
+   -24.93,
+   32.6
+  ],
+  [
+   -24.0,
+   33.3
+  ]
+ ],
+ "chrome_lower": [
+  [
+   -28.8,
+   28.8
+  ],
+  [
+   -28.7,
+   28.55
+  ],
+  [
+   -28.5,
+   28.31
+  ],
+  [
+   -28.2,
+   28.22
+  ],
+  [
+   -20.0,
+   28.22
+  ]
+ ],
+ "params": {
+  "cand": {
+   "tip": -28.8,
+   "dz_top": 0.0,
+   "dy_out": 0.0,
+   "lean": 0.25,
+   "n": [
+    0,
+    3.2,
+    2.0,
+    3.6
+   ],
+   "zt_sigma": 0.6
+  },
+  "f2": {
+   "tip": -28.12,
+   "dz_top": 0.0,
+   "dy_out": 0.0,
+   "lean": 0.25,
+   "n": [
+    0,
+    3.2,
+    2.0,
+    3.6
+   ],
+   "zt_sigma": 0.6
+  },
+  "fwd": {
+   "tip": -28.8,
+   "dz_top": 0.0,
+   "dy_out": 0.0,
+   "lean": 0.25,
+   "n": [
+    2.4,
+    3.2,
+    3.6,
+    3.6
+   ],
+   "zt_sigma": 0.0
+  },
+  "ctl_tall": {
+   "tip": -28.8,
+   "dz_top": 0.7,
+   "dy_out": 0.4,
+   "lean": 0.25,
+   "n": [
+    2.4,
+    3.2,
+    3.6,
+    3.6
+   ],
+   "zt_sigma": 0.0
+  },
+  "ctl_longout": {
+   "tip": -28.8,
+   "dz_top": 0.0,
+   "dy_out": 0.0,
+   "lean": 0.0,
+   "n": [
+    0,
+    3.2,
+    2.0,
+    3.6
+   ],
+   "zt_sigma": 0.6,
+   "longout": 0.4
+  },
+  "ctl_narrow": {
+   "tip": -28.8,
+   "dz_top": 0.0,
+   "dy_out": -0.4,
+   "lean": 0.25,
+   "n": [
+    0,
+    3.2,
+    2.0,
+    3.6
+   ],
+   "zt_sigma": 0.6
+  },
+  "ctl_box": {
+   "tip": -28.8,
+   "dz_top": 0.0,
+   "dy_out": 0.0,
+   "lean": 0.25,
+   "n": [
+    10,
+    10,
+    10,
+    10
+   ],
+   "zt_sigma": 0.0
+  },
+  "ctl_stalk06": {
+   "tip": -28.8,
+   "dz_top": 0.0,
+   "dy_out": 0.0,
+   "lean": 0.25,
+   "n": [
+    0,
+    3.2,
+    2.0,
+    3.6
+   ],
+   "zt_sigma": 0.6,
+   "probe_stalk": 0.6
+  },
+  "ctl_sail01": {
+   "tip": -28.8,
+   "dz_top": 0.0,
+   "dy_out": 0.0,
+   "lean": 0.25,
+   "n": [
+    0,
+    3.2,
+    2.0,
+    3.6
+   ],
+   "zt_sigma": 0.6,
+   "probe_sail": 0.1
+  }
+ },
+ "gate": {
+  "photo_tip_u": [
+   1217,
+   1220
+  ],
+  "tip_tol_mm": 0.3,
+  "band_tol_L": 15,
+  "wall_min": 0.8,
+  "stalk_min": [
+   1.2,
+   1.0
+  ],
+  "door_clear_min": 0.3,
+  "crown_at": [
+   0.25,
+   0.5,
+   0.75
+  ],
+  "flat_R": 10.0,
+  "flat_max": 0.5,
+  "R_top_out_min": 1.2,
+  "R_top_front_min": 1.0,
+  "support_gap": 0.3,
+  "px_mm": {
+   "photo-side": 20.45,
+   "photo-front": [
+    29.3,
+    31.6
+   ]
+  },
+  "front_near": {
+   "top": [
+    785,
+    785
+   ],
+   "bottom": [
+    917,
+    920
+   ],
+   "outer": [
+    829,
+    830
+   ]
+  },
+  "front_tol_mm": 0.2,
+  "rl2_width_min_px": 73,
+  "photo_files": {
+   "photo-side": "photo-side.png",
+   "photo-front": "photo-front.png"
+  },
+  "controls": {
+   "G-M1": [
+    "s180"
+   ],
+   "G-M2'": [
+    "ctl_tall",
+    "ctl_longout"
+   ],
+   "G-M3'": [
+    "ctl_narrow"
+   ],
+   "G-M4": [
+    "s180",
+    "ctl_box"
+   ],
+   "G-M4g": [
+    "s180",
+    "ctl_box"
+   ],
+   "G-M5": [
+    "ctl_stalk06"
+   ],
+   "G-M6": [
+    "ctl_sail01"
+   ]
+  },
+  "top_nz": 0.7071,
+  "new_down_max": 0.5
+ },
+ "old": [
+  [
+   -26.12,
+   25.0,
+   24.2,
+   28.9,
+   30.0
+  ],
+  [
+   -26.05,
+   25.79,
+   24.08,
+   28.88,
+   30.59
+  ],
+  [
+   -25.55,
+   27.05,
+   23.69,
+   28.51,
+   31.54
+  ],
+  [
+   -25.05,
+   27.61,
+   23.81,
+   28.48,
+   31.85
+  ],
+  [
+   -24.55,
+   28.02,
+   24.02,
+   28.47,
+   32.1
+  ],
+  [
+   -24.05,
+   28.39,
+   24.29,
+   28.47,
+   32.31
+  ],
+  [
+   -23.55,
+   28.72,
+   24.59,
+   28.47,
+   32.48
+  ],
+  [
+   -23.05,
+   29.0,
+   24.92,
+   28.48,
+   32.59
+  ],
+  [
+   -22.55,
+   29.23,
+   25.15,
+   28.49,
+   32.56
+  ],
+  [
+   -22.3,
+   29.33,
+   25.28,
+   28.5,
+   32.52
+  ]
+ ],
+ "aft": {
+  "a_in": 25.3,
+  "a_out": 29.8,
+  "z_bot": 28.5,
+  "z_top": 32.5
+ },
+ "glass": {
+  "c": [
+   -21.26,
+   27.503,
+   30.531
+  ],
+  "n": [
+   0.897,
+   -0.44,
+   0.04
+  ],
+  "rim_out": 0.19,
+  "lip": 0.25,
+  "recess": -0.04,
+  "glass_gap": 0.06
+ },
+ "a_in_fwd": [
+  [
+   -29.0,
+   24.15
+  ],
+  [
+   -26.0,
+   24.0
+  ],
+  [
+   -24.5,
+   24.1
+  ],
+  [
+   -23.3,
+   24.7
+  ],
+  [
+   -22.3,
+   25.3
+  ]
+ ],
+ "nose_len": 0.45,
+ "stations": 72,
+ "ring": 96,
+ "k_stretch_from": -26.12,
+ "clear_to": [
+  "body",
+  "dlo_chrome",
+  "win_return",
+  "sail_base"
+ ]
+}

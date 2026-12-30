@@ -633,3 +633,17 @@ of the matching section, with the candidate and the evidence.
 - **A darkness threshold on a lit recess measures shading, not its outline.** A wheel build tuned to the photograph's
   dark share squared the windows short of the rim and left a flat ring, because the photograph's lit outer wall reads
   light. Pair every fraction gate with an outline gate and a control that has the right outline but the wrong shading.
+- **Split a gate window, never shrink it.** A gate window may be divided between two gates, but dropping the stations a
+  candidate made worse hides the regression.
+- **A hand-over gate measures against the photograph.** The quarter roll's shut gate used Step 180's door as its
+  reference, which was itself wrong; continuity across a boundary must be the photograph's.
+- **Admit a shading cue only when two registered photographs agree on it.** The paint gives a surface normal one
+  brightness in every camera, so a band that is bright on one black car under sky and plain in three other views cannot
+  be matched: a sweep of the face angle from 12.0° to 12.6° passed one camera only by failing another.
+- **Check that a highlight has two edges before ruling its height.** A door "band" at a ruled height was the middle of a
+  sky reflection cut off by the belt chrome; with the chrome fixed, no fair roll could reach it.
+- **A crop whose neighbours are offset is not evidence.** "Mirror 0.7 mm low and 0.4 mm narrow" came from the far mirror
+  of a photograph misregistered there (its wiper and frame were offset too); built, it made the mirror too tall and wide.
+  Show every control failing before ruling its target.
+- **Measure the photograph's own value before ruling a tone gate.** A ±15 L target for the mirror's top contradicted the
+  photographs (+30 to +42 L, sky on black paint), so neither control could fail it.

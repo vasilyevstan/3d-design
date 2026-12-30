@@ -1,0 +1,26 @@
+{
+  "note": "R65 cycle 3 packet B finish5 (RULING c3 §2 B1, Addendum D: the exhaust tip first). Materials only; no vertex moves. Selections by object, material and position about the tip's own axis after the last geometry step (finish4). Tones are sRGB 0-255 in the F0 render look (workbench studio light, cand3); L is Rec.601 luma, as the critic's meas.py.",
+  "exhaust": {
+    "object": "exhaust",
+    "from": "Tip bright",
+    "inner": ["Graphite"],
+    "bore_r": 1.08,
+    "barrel_r": 1.33,
+    "barrel_end_margin": 0.15,
+    "matt_control": "Alloy",
+    "barrel": {"material": "Tip satin", "srgb": [200, 202, 204], "roughness": 0.3, "metallic": 0.0},
+    "bore": {"material": "Tip bore", "srgb": [14, 14, 15], "roughness": 1.0, "metallic": 0.0}
+  },
+  "gates": {
+    "B1": {
+      "views": ["photo-side", "photo-rear-left-2"],
+      "report_views": ["photo-rear-left-refined"],
+      "barrel_L": [160, 180],
+      "highlight_max": 235,
+      "bore_frac": 0.65,
+      "bore_L_max": 40,
+      "bore_min_px": 6,
+      "erode": 1
+    }
+  }
+}
