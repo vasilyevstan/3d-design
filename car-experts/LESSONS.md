@@ -647,3 +647,6 @@ of the matching section, with the candidate and the evidence.
   Show every control failing before ruling its target.
 - **Measure the photograph's own value before ruling a tone gate.** A ±15 L target for the mirror's top contradicted the
   photographs (+30 to +42 L, sky on black paint), so neither control could fail it.
+- **Score the blurred photograph against itself before ruling an image-match limit.** A ≤ 30 per-lamp tone target was
+  out of reach: the photograph blurred at 30 px scored 29, so only its reflections could pass. Rule such targets as
+  improvement over the current step, and test layout with a per-bin symmetry gate, not a mean of differences.
