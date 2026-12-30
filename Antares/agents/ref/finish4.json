@@ -1,0 +1,132 @@
+{
+ "note": "R65 cycle 2 packet B finish (RULING c2 \u00a71 Packet B). Materials only; numbers measured on Step 178 and the registered photo-front / photo-side / rear-left photographs.",
+ "paint_material": "Matte",
+ "lip": {
+  "objects": [
+   "arch_lip_F",
+   "arch_lip_R"
+  ],
+  "material": "Matte lip",
+  "paint2_gain": 0.0,
+  "roughness": 1.0,
+  "note": "the separate arch-lip rolls (every face lies 10.3-12.5 mm from its hub and above it); the bright ring sits on their outer roll at r about 12.0, so the whole lip object takes the flat (no reflection) paint, same green"
+ },
+ "shut": {
+  "objects": [
+   "shut_gap",
+   "shut_arch",
+   "shut_bonnet"
+  ],
+  "body_materials": [
+   "Graphite shut A",
+   "Graphite shut B"
+  ],
+  "material": "Shut tone",
+  "lstar_scale": 0.6,
+  "roughness": 1.0,
+  "note": "groove faces: the shut ribbon, the arch and bonnet shut objects and the door-shut walls of body; tone = the paint green at CIELAB L* x 0.6 (body L -40 %), not black"
+ },
+ "valance": {
+  "x": [
+   -75.0,
+   -56.0
+  ],
+  "zmax": 11.0,
+  "material": "Matte satin",
+  "paint2_gain": 0.5,
+  "note": "paint faces whose centre lies in the ruled box (spoiler_front and body under it); satin = half the paint2 reflection",
+  "apply": false,
+  "withdrawn": "fallback 3: in photo-front the photo's valance p95 is 99 below the bumper shelf and Step 178's is already 125 below (the control passes); satin moves the valance p95 from 83 to 64, away from the photo's 90. Not applied until the owner's valance question is answered."
+ },
+ "exhaust": {
+  "object": "exhaust",
+  "from": "Alloy",
+  "material": "Tip bright",
+  "srgb": [
+   232,
+   234,
+   236
+  ],
+  "metallic": 0.0,
+  "roughness": 0.15
+ },
+ "lens": {
+  "object": "headlamp",
+  "front_tag": "lens field",
+  "grid_mm": 0.05,
+  "rim_mm": 0.5,
+  "bowl": {
+   "y": 12.4,
+   "z": 19.9,
+   "ry": 2.6,
+   "rz": 1.9
+  },
+  "materials": {
+   "Lens rim": [
+    255,
+    255,
+    255
+   ],
+   "Lens bowl": [
+    222,
+    226,
+    229
+   ],
+   "Lens glass": [
+    205,
+    209,
+    212
+   ]
+  },
+  "note": "outward lens faces (normal -x) only. Zones by (|y|, z): rim = within 0.5 mm of the lens outline, bowl = the photo's round inboard reflector bowl (photo-front unwrapped onto the lens: |y| 9.8-15.0, z 18.0-21.8), glass = the rest"
+ },
+ "indicator": {
+  "object": "indicator",
+  "materials": [
+   "Crystal indicatorlight ribs",
+   "Optic band indicatorlight ribs"
+  ],
+  "tint_srgb": [
+   255,
+   244,
+   226
+  ],
+  "note": "amber-clear: the rib image (colour bands) multiplied by a pale amber"
+ },
+ "gates": {
+  "B1": {
+   "view": "photo-front",
+   "bowl_below_rim": 15,
+   "bowl_vs_photo": 15,
+   "zone_std_min": 10
+  },
+  "B2": {
+   "view": "photo-side",
+   "r_mm": [
+    9.8,
+    12.8
+   ],
+   "max_frac_of_base": 0.1,
+   "count_on": [
+    "lip",
+    "body"
+   ]
+  },
+  "B3": {
+   "view": "photo-side",
+   "dark_L": 20,
+   "max_x_photo": 1.5
+  },
+  "B4": {
+   "view": "photo-front",
+   "below_shelf": 30
+  },
+  "B5": {
+   "views": [
+    "photo-rear-left-2",
+    "photo-rear-left-refined"
+   ],
+   "mean_L_min": 150
+  }
+ }
+}
