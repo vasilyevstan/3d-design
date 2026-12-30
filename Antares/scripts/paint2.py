@@ -18,6 +18,10 @@ over-exposed environment really clips (control `mirror3`: 0 deg edges, gain x3);
 (40,60,40). Gate F0-contrast (`f0render` + `f0check`): on the lid + quarter patch of P2 and P5, luminance std, p95 and
 clipped share, and on the face above the tail lamps the mean luminance and the colour dE76 against the owner's green.
 
+Paint variants (R65 c2, finish4.py): any material with the custom property `paint2_gain` and the R48 green (refused
+otherwise) is paint too. It gets its own packed image, green + gain x (image - green), on the same `paintgloss` UVs
+(gain 0 = the matt arch lips), and the masks and gates count it as paint. Without such materials the build is unchanged.
+
     Blender -b BASE.blend --python-exit-code 1 -P paint2.py -- build OUT.blend [cand|weak|chrome|flat|cand3|mirror3|tint3]
     Blender -b X.blend    --python-exit-code 1 -P paint2.py -- render OUTDIR TAG        # 4 registered views + frame 11, masks
     Blender -b X.blend    --python-exit-code 1 -P paint2.py -- f0render OUTDIR TAG      # P2, P5 beauty + F0 patch masks
@@ -127,6 +131,35 @@ def studio_image(variant):
                     linear_max=float(col.max()))
 
 
+def is_paint(m):
+    """'Matte' and the paint variants that finish4.py derives from it (custom property `paint2_gain`: same green, the
+    reflection scaled by the gain, e.g. 0.5 satin valance, 0 matt arch lips)."""
+    return m is not None and (m.name == CFG['material'] or 'paint2_gain' in m)
+
+
+def gain_pixels(px, s3, g):
+    """The paint image with its reflection scaled by g: green + g x (image - green), in linear light."""
+    base = np.array(CFG['base_linear'])
+    lin = px[..., :3] if s3 else np.where(px[..., :3] <= 0.04045, px[..., :3] / 12.92, ((px[..., :3] + 0.055) / 1.055) ** 2.4)
+    out = base + g * (lin - base)
+    out = out if s3 else lin2srgb(out)
+    return np.concatenate([out, px[..., 3:]], axis=-1)
+
+
+def gloss_nodes(m, im):
+    m.use_nodes = True; nt = m.node_tree
+    for name in ('paintgloss', 'paintgloss uv'):     # re-run: rebuild the gloss nodes from scratch
+        if nt.nodes.get(name):
+            nt.nodes.remove(nt.nodes[name])
+    bsdf = next(n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED')
+    tex = nt.nodes.new('ShaderNodeTexImage'); tex.name = 'paintgloss'; tex.image = im
+    tex.interpolation = 'Linear'; tex.extension = 'EXTEND'
+    uvn = nt.nodes.new('ShaderNodeUVMap'); uvn.name = 'paintgloss uv'; uvn.uv_map = CFG['uv']
+    nt.links.new(uvn.outputs['UV'], tex.inputs['Vector']); nt.links.new(tex.outputs['Color'], bsdf.inputs['Base Color'])
+    nt.nodes.active = tex
+    return bsdf
+
+
 def LINEAR_CS():
     return [i.name for i in bpy.types.ColorManagedInputColorspaceSettings.bl_rna.properties['name'].enum_items]
 
@@ -155,16 +188,21 @@ def build(out, variant='cand'):
     im = bpy.data.images.new(CFG['image'], N, H, alpha=False, float_buffer=s3)
     im.colorspace_settings.name = ('Linear Rec.709' if 'Linear Rec.709' in LINEAR_CS() else 'Linear') if s3 else 'sRGB'
     im.pixels.foreach_set(px.ravel().astype(np.float32)); im.update(); im.pack()
-    m.use_nodes = True; nt = m.node_tree
-    for name in ('paintgloss', 'paintgloss uv'):     # re-run: rebuild the gloss nodes from scratch
-        if nt.nodes.get(name):
-            nt.nodes.remove(nt.nodes[name])
-    bsdf = next(n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED')
-    tex = nt.nodes.new('ShaderNodeTexImage'); tex.name = 'paintgloss'; tex.image = im
-    tex.interpolation = 'Linear'; tex.extension = 'EXTEND'
-    uvn = nt.nodes.new('ShaderNodeUVMap'); uvn.name = 'paintgloss uv'; uvn.uv_map = CFG['uv']
-    nt.links.new(uvn.outputs['UV'], tex.inputs['Vector']); nt.links.new(tex.outputs['Color'], bsdf.inputs['Base Color'])
-    nt.nodes.active = tex
+    bsdf = gloss_nodes(m, im)
+    gains = {}
+    for gm in bpy.data.materials:            # finish4.py paint variants: own image, same UVs
+        if gm is m or not is_paint(gm):
+            continue
+        if not np.allclose(np.array(gm.diffuse_color[:3]), CFG['base_linear'], atol=2e-5):
+            raise SystemExit(f'REFUSED: {gm.name} colour is not the R48 green')
+        g = float(gm['paint2_gain']); nm = f"{CFG['image']} {gm.name}"
+        old = bpy.data.images.get(nm)
+        if old:
+            bpy.data.images.remove(old)
+        gi = bpy.data.images.new(nm, N, H, alpha=False, float_buffer=s3); gi.colorspace_settings.name = im.colorspace_settings.name
+        gi.pixels.foreach_set(gain_pixels(px.reshape(H, N, 4) if s3 else px, s3, g).ravel().astype(np.float32)); gi.update(); gi.pack()
+        gloss_nodes(gm, gi); gains[gm.name] = g
+    info['gain_materials'] = gains
     if variant == 'chrome':
         c = CFG['controls']['chrome']; m.metallic = c['metallic']; m.roughness = c['roughness']
         bsdf.inputs['Metallic'].default_value = c['metallic']; bsdf.inputs['Roughness'].default_value = c['roughness']
@@ -173,7 +211,7 @@ def build(out, variant='cand'):
         if o.type != 'MESH':
             continue
         me = o.data
-        slots = [i for i, s in enumerate(me.materials) if s and s.name == CFG['material']]
+        slots = [i for i, s in enumerate(me.materials) if is_paint(s)]
         if not slots:
             continue
         mi = arr(me, 'polygons', 'material_index', len(me.polygons), np.int64)
@@ -269,7 +307,7 @@ def cmd_render(outdir, tag):
     for o in bpy.data.objects:
         if o.type != 'MESH':
             continue
-        me = o.data; slots = [i for i, s in enumerate(me.materials) if s and s.name == CFG['material']]
+        me = o.data; slots = [i for i, s in enumerate(me.materials) if is_paint(s)]
         if not slots:
             continue
         n = len(me.polygons); mi = arr(me, 'polygons', 'material_index', n, np.int64); isp = np.isin(mi, slots)
@@ -327,7 +365,7 @@ def cmd_f0render(outdir, tag):
     for o in bpy.data.objects:
         if o.type != 'MESH':
             continue
-        me = o.data; slots = [i for i, s in enumerate(me.materials) if s and s.name == CFG['material']]
+        me = o.data; slots = [i for i, s in enumerate(me.materials) if is_paint(s)]
         if not slots:
             continue
         n = len(me.polygons); mi = arr(me, 'polygons', 'material_index', n, np.int64); isp = np.isin(mi, slots)
