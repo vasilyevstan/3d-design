@@ -1,5 +1,5 @@
 {
-  "note": "R65 cycle 3 packet B finish5 (RULING c3 §2 B1, Addendum D: the exhaust tip first). Materials only; no vertex moves. Selections by object, material and position about the tip's own axis after the last geometry step (finish4). Tones are sRGB 0-255 in the F0 render look (workbench studio light, cand3); L is Rec.601 luma, as the critic's meas.py.",
+  "note": "R65 cycle 3 packet B finish5 (RULING c3 §2 B1 and B2, Addendum D: the exhaust tip first). Materials only; no vertex moves. Selections by object, material and position about the tip's own axis after the last geometry step (finish4). Tones are sRGB 0-255 in the F0 render look (workbench studio light, cand3); L is Rec.601 luma, as the critic's meas.py.",
   "exhaust": {
     "object": "exhaust",
     "from": "Tip bright",
@@ -11,6 +11,16 @@
     "barrel": {"material": "Tip satin", "srgb": [200, 202, 204], "roughness": 0.3, "metallic": 0.0},
     "bore": {"material": "Tip bore", "srgb": [14, 14, 15], "roughness": 1.0, "metallic": 0.0}
   },
+  "lamps": {
+    "note": "B2 (RULING c3 §2 B2, fallback 2: no crescent, because CRESCENT_check found that the bowl's dark sector moves with the camera). Lens: finish4's 'Lens finish' image through UV `opticfield` (u = |y|, so both lamps share one image and mirror by construction) is redrawn with the bowl edge as a smoothstep over sd -edge_mm..+edge_mm (10-90 % width 0.97 mm, against finish4's 0.06 mm 'sticker' edge), and the plate tone is raised toward the photo's lens median (photo-front critic boxes 207 / 210) with the bowl kept 17 above it, Step 180's disc contrast (226 / 209), so the disc stays as visible and only its edge softens. The rim is unchanged (finish4 rim_mm, rim_soft_mm). Indicator: the shared rib image of the two rib materials becomes one continuous shelf profile f(z) in both tiles (image row -> z from each material's own UV fit): one band per pitch_mm, bright at the shelf top and darker downward, with a soft drop over drop_mm. This replaces finish4's dark line every 0.45 mm and the two tiles' different base tones.",
+    "lens": {"object": "headlamp", "material": "Lens finish", "image": "Headlamp lens finish",
+             "bowl": {"y": 12.4, "z": 19.9, "ry": 2.6, "rz": 1.9}, "edge_mm": 0.8,
+             "tones": {"rim": [255, 255, 255], "bowl": [235, 239, 242], "glass": [218, 222, 225]}},
+    "indicator": {"object": "indicator", "materials": ["Crystal indicatorlight ribs clear", "Optic band indicatorlight ribs clear"],
+                  "pitch_mm": 0.9, "top_z": 19.5, "drop_mm": 0.3, "hi": 244, "lo": 214},
+    "crescent": {"note": "controls only: a dark sector over 0.55 < e < 1 of the bowl, span_deg wide about centre_deg (ctl_sticker, lower-outer, hard edges as finish4) or flip_deg (ctl_crescent_flip, upper-inner, feathered)",
+                 "centre_deg": -45, "flip_deg": 135, "span_deg": 144, "e_in": 0.55, "tone": 85, "feather_mm": 0.5, "sticker_edge_mm": 0.06}
+  },
   "gates": {
     "B1": {
       "views": ["photo-side", "photo-rear-left-2"],
@@ -21,6 +31,17 @@
       "bore_L_max": 40,
       "bore_min_px": 6,
       "erode": 1
+    },
+    "B2": {
+      "views": ["photo-front", "silver-front-left"],
+      "boxes": {"lampL": [1830, 1305, 2200, 1480], "lampR": [2790, 1200, 3100, 1320]},
+      "dL_max": 30,
+      "pair_max": 5,
+      "perimeter": {"step_deg": 2, "half_mm": 0.1, "r_mm": 0.04, "d_min_mm": 0.3, "grad_max": 60},
+      "pair_layout": {"bin_mm": 0.25, "min_px": 10, "min_bins": 50, "max": 5},
+      "edge": {"bin_mm": 0.05, "span_mm": 1.2, "plateau_mm": 0.3, "d_min_mm": 0.3, "width_min_mm": 0.8, "norm_tag": "flat"},
+      "ribs": {"bin_mm": 0.05, "z": [17.6, 21.9], "prominence": 6, "count": [4, 6], "contrast_max": 60, "min_px": 5000},
+      "crescent": {"dL_max": 20, "min_px": 300}
     }
   }
 }
