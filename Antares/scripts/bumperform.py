@@ -26,14 +26,23 @@ Section (agents/ref/bumperform.json):
   position only - never by vertex index - so it runs on Step 175's body and on rearform.py's regenerated one (whose
   region, z >= 27.6 and x >= 54, is disjoint). Its vertices are compressed up to stay clear above the curled skin and
   follow the corner raise, so none shows below the bumper.
+- Cycle-3 lower-corner loft (`loft`): refine() cuts every edge of the curl zone 4 times (linear, surface unchanged;
+  skin 105k -> 811k faces); the section field is read bicubic (C1) and its crest clamp is faded out below the arris
+  (section.clamp_fade); loft_outer() lays the outer face onto its own fair line per tau before the round (snap);
+  tau_geo makes the round's and the snap's fields C1 in arc length at the run/corner junction. `cornerfold` gates the
+  corner (dihedral increase > 4 deg vs `planref`, visible in the 11 views + photo cameras; Step 180 = variant s178 and
+  the two B6 attempts must fail). Status: 275 visible folds of 4-9 deg remain on the down-facing lip faces at tau 23-25
+  (Step 180: 732 up to 38 deg); the gate is not met.
 
-    Blender -b BASE.blend --python-exit-code 1 -P bumperform.py -- build OUT.blend WARP.json [cand|r2|ctl_lean|ctl_fold|ctl_turn|ctl_noapron|ctl_apron_show|plan]
+    Blender -b BASE.blend --python-exit-code 1 -P bumperform.py -- build OUT.blend WARP.json [cand|r2|ctl_lean|ctl_fold|ctl_turn|ctl_noapron|ctl_apron_show|plan|planref|s178]
     Blender -b X.blend    --python-exit-code 1 -P bumperform.py -- probe OUT.npz
+    Blender -b FIN.blend  --python-exit-code 1 -P bumperform.py -- cornerfold PLANREF_SKIN.npz OUT.json [--skin SKIN.npz]
     python3 bumperform.py gates S176.npz CAND.npz [CTL.npz ...]      # exit 3 on any FAIL of the candidate
 
 BASE is the chain's blend before this step (... quarternormals, rearform), its bumper still Step 170's (build refuses
 anything else). WARP is the plan-warp file bumperplan.py used (r63/boot/plan_warp.json). `plan` = the plan move only
-(= Step 174's bumper); `r2` = R2 without the round and apron; ctl_lean = the candidate with the lower face pushed forward
+(= Step 174's bumper); `planref` = the plan move on the refined mesh (cornerfold's reference); `s178` = Step 178/180's
+section without refine or loft (cornerfold control); `r2` = R2 without the round and apron; ctl_lean = the candidate with the lower face pushed forward
 again (lean); ctl_fold = the inner face's delta faded out one blend below the crest (a crease on the inner face);
 ctl_turn = the round's theta + 30 deg (end cap turned past 90: inverted must fail); ctl_noapron = no apron move (overlap
 must fail); ctl_apron_show = the apron pushed down instead (apron_hidden must fail).
@@ -129,8 +138,12 @@ def ray_field(tree, taus, zs, rf):
     return R
 
 
-def section_field(V, T, SV, ST, inner_early=0.0):
-    """delta(tau, z) (outward, along each tau's direction) and drop(tau) weights on the grid"""
+def section_field(V, T, SV, ST, inner_early=0.0, clamp_fade=None):
+    """delta(tau, z) (outward, along each tau's direction) and drop(tau) weights on the grid. clamp_fade (cycle-3
+    loft): the 'never past the crest line' clamp min(smoothed, raw + overshoot) is faded out below zb + h_arris +
+    clamp_fade, so the arris and underside take the tau-smoothed delta alone; the clamp's per-column raw residue
+    (the extrapolated arris line jumps from column to column) printed 25-35 deg creases on the refined arris rows.
+    The crest line is the face's, above the arris, where the clamp stays."""
     G, P, F = CFG['grid'], CFG['polar'], CFG['face']
     t_max = P['Yc'] + P['rho0'] * np.pi / 2 + (P['xc'] - P['x_front'])
     taus = np.arange(0, t_max + 1e-9, G['dtau']); zs = np.arange(G['z0'], G['z1'] + 1e-9, G['dz'])
@@ -163,8 +176,10 @@ def section_field(V, T, SV, ST, inner_early=0.0):
         D[i] = np.where(zs <= zcs[i], (rc[i] - rr) * (1 - sstep(zcs[i] - F['blend'], zcs[i], zs)), 0.0)
     side = taus > P['Yc'] + P['rho0'] * np.pi / 2
     D *= np.where(side, sstep(P['x_front'], P['x_front'] + F['front_fade'], tau_x(taus)), 1.0)[:, None]
-    D = np.minimum(gsmooth(D, F['delta_sigma'] / G['dtau'], np.ones_like(D)), D + F['smooth_overshoot'])   # never past the crest line
     zb = np.interp(taus, taus[np.isfinite(zb)], zb[np.isfinite(zb)])
+    Ds = gsmooth(D, F['delta_sigma'] / G['dtau'], np.ones_like(D))
+    wc = 1.0 if clamp_fade is None else sstep(zb[:, None] + F['h_arris'], zb[:, None] + F['h_arris'] + clamp_fade, zs[None, :])
+    D = Ds - wc * np.maximum(Ds - D - F['smooth_overshoot'], 0.0)                 # never past the crest line
     Dz = gsmooth(D.T, F['inner_sigma_z'] / G['dz'], np.ones_like(D.T)).T          # the inner face follows a z-smoothed delta,
     Dz *= np.array([1 - sstep(c - F['blend'] - inner_early, c - inner_early, zs) if np.isfinite(c) else np.ones(len(zs)) for c in zcs])   # faded like D
     Rf = np.array([np.interp(zs, zs[np.isfinite(r)], r[np.isfinite(r)]) if np.isfinite(r).sum() > 1 else np.full(len(zs), -9.0) for r in R])
@@ -176,6 +191,22 @@ def bilinear(taus, zs, A, t, z):
     fj = np.clip((z - zs[0]) / (zs[1] - zs[0]), 0, len(zs) - 1.000001)
     i = fi.astype(int); j = fj.astype(int); a = fi - i; b = fj - j
     return (A[i, j] * (1 - a) * (1 - b) + A[i + 1, j] * a * (1 - b) + A[i, j + 1] * (1 - a) * b + A[i + 1, j + 1] * a * b)
+
+
+def bicubic(taus, zs, A, t, z):
+    """cycle-3 loft: Catmull-Rom (C1) interpolation of a grid field; bilinear is only C0, and on the refined rows its
+    slope jump at every grid line (second difference / dtau, up to 0.5 at the arris) printed as 5-26 deg creases"""
+    fi = np.clip((t - taus[0]) / (taus[1] - taus[0]), 1, len(taus) - 2.000001)
+    fj = np.clip((z - zs[0]) / (zs[1] - zs[0]), 1, len(zs) - 2.000001)
+    i = fi.astype(int); j = fj.astype(int); a = fi - i; b = fj - j
+
+    def w(u):
+        return np.stack([((-u + 2) * u - 1) * u / 2, ((3 * u - 5) * u * u + 2) / 2, ((-3 * u + 4) * u + 1) * u / 2, (u - 1) * u * u / 2])
+    wa, wb = w(a), w(b); out = np.zeros(len(t))
+    for p in range(4):
+        for q in range(4):
+            out += wa[p] * wb[q] * A[i - 1 + p, j - 1 + q]
+    return out
 
 
 def set_co(o, V):
@@ -217,7 +248,17 @@ def round_geo(V, R=None):
     return g
 
 
-def round_map(V, g, R=None):
+def tau_geo(tv, r, J=None):
+    """cycle-3 loft: the field parameter at the run/corner junction (tau = Yc). tau is arc length on the run but r/rho0 x
+    arc length in the corner, so a field smooth in tau (Rf, a, b, raise, ...) has its slope along the bumper jump by r/rho0
+    (1.6 at the face) there: a crease in plan. tau' = tau + (r/rho0 - 1) h Phi(u), u = (tau - Yc)/h on [0, 1],
+    Phi(u) = u - 3u^2 + 3u^3 - u^4 (Phi' = (1 - u)^2 (1 - 4u): 1 at the junction, 0 at u = 1, integral 0) makes every field
+    C1 in arc length at radius r; tau' = tau outside Yc..Yc + h and monotone (Phi' >= -1/4)."""
+    J = J or CFG['loft']['junction']; P = CFG['polar']; u = np.clip((tv - P['Yc']) / J['h'], 0, 1)
+    return tv + (r / P['rho0'] - 1) * J['h'] * (u - 3 * u ** 2 + 3 * u ** 3 - u ** 4)
+
+
+def round_map(V, g, R=None, junction=False):
     """skin (n, 3) -> moved skin. 1. Corner raise: the bottom band (arris_keep) moves up raise(tau), the face above
     stretches to z_hinge. 2. Lower round: the plate's lowest b_v curls whole onto a quarter-ellipse arc (a fore-aft
     along the tau direction, b up) that leaves the vertical face tangentially at z0 = bottom + b_v and turns forward to
@@ -227,6 +268,8 @@ def round_map(V, g, R=None):
     the outer face along the arc's normal. z0 is lowered per tau (n_iter passes) by what the curl lifted the lowest
     point (n_iter passes) and the rest is ramped in over the band, so the lowest z stays. weight(tau) fades both out on the side return."""
     R = R or CFG['round']; Y = np.abs(V[:, 1]); tv, rv, ux, uY = polar(V[:, 0], Y)
+    if junction:                                            # cycle 3: fields C1 along the bumper at the run/corner junction
+        tv = tau_geo(tv, rv)
     gi = lambda k: np.interp(tv, g['tt'], g[k])
     zb, Rf, w = gi('zb'), gi('Rf'), gi('weight'); a, b, rz = gi('a'), gi('b'), gi('raise') * w
     th = np.radians(gi('theta')); k_ = b / a; ph_max = np.arctan2(k_ * np.sin(th), np.cos(th)); bv = b * np.sin(ph_max)
@@ -286,6 +329,77 @@ def apron_lift(B, V, W, g, A=None):
                           clipped=int((need < A['k_min']).sum()))
 
 
+def refine(o, L=None):
+    """cycle-3 loft, step 1: linear subdivision of the skin where the round curls it. Zone = triangles with every vertex
+    below zone_top(tau) (the curl's top z0 = zb + raise + b sin(phi_max) per tau, +0.4, + the side-wrap drop the section
+    stage takes off later), centroid tau in [tau_min, tau_max] (from the run's end to where the round has faded out on the
+    side return) and face normal not into the car or up (outer face, underside and cap; the hidden inner face and floor stay
+    as they are). Every zone edge is cut `cuts` times (zone triangles grid-filled, border triangles fanned or triangulated),
+    so the rows are ~0.06 mm and the round (radius >= 1.1 mm at the corner's tight end) bends < 4 deg per row. New vertices
+    lie on the old edges, so the surface (and every ray, outline and seat measured on it) is unchanged. Deterministic:
+    the same input gives the same topology (planref and cand share it)."""
+    import bmesh
+    L = L or CFG['loft']['refine']; bm = bmesh.new(); bm.from_mesh(o.data); n0 = len(bm.faces)
+    bm.verts.index_update(); C = np.array([v.co[:] for v in bm.verts])
+    FV = np.array([[v.index for v in f.verts] for f in bm.faces]); P = C[FV]; c = P.mean(1)
+    n = np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0]); n /= np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-15)
+    tv, rv, ux, uY = polar(c[:, 0], np.abs(c[:, 1])); nr = n[:, 0] * ux + n[:, 1] * np.sign(c[:, 1]) * uY
+    zone = ((P[:, :, 2] < L['z_top']).all(1) & (tv >= L['tau'][0]) & (tv <= L['tau'][1])
+            & (nr >= L['normal_out_min']) & (n[:, 2] <= L['normal_up_max']))
+    bm.faces.ensure_lookup_table()
+    ed = list({e for i in np.nonzero(zone)[0] for e in bm.faces[int(i)].edges})
+    ed.sort(key=lambda e: (e.verts[0].index, e.verts[1].index))
+    bmesh.ops.subdivide_edges(bm, edges=ed, cuts=L['cuts'], use_grid_fill=True, use_single_edge=True, smooth=0.0)
+    bmesh.ops.triangulate(bm, faces=[f for f in bm.faces if len(f.verts) > 3], quad_method='BEAUTY', ngon_method='BEAUTY')
+    bm.to_mesh(o.data); o.data.update(); n1 = len(o.data.polygons); bm.free()
+    return dict(faces=[n0, n1], zone_faces=int(zone.sum()), cuts=L['cuts'], tau=L['tau'])
+
+
+def vertex_normals(V, T):
+    n = np.cross(V[T[:, 1]] - V[T[:, 0]], V[T[:, 2]] - V[T[:, 0]]); N = np.zeros_like(V)
+    for k in range(3):
+        np.add.at(N, T[:, k], n)
+    return N / np.maximum(np.linalg.norm(N, axis=1, keepdims=True), 1e-15)
+
+
+def tau_median(tv, vals, dt, sigma):
+    """per-tau-bin median of vals, empty bins filled linearly, Gaussian-smoothed along tau; returns (taus, profile)"""
+    ib = np.round(tv / dt).astype(int); o = np.argsort(ib, kind='stable'); u, st = np.unique(ib[o], return_index=True)
+    med = np.array([np.median(a) for a in np.split(vals[o], st[1:])])
+    tt = np.arange(u.min(), u.max() + 1) * dt; prof = np.interp(tt, u * dt, med)
+    return tt, gsmooth(prof, sigma / dt, np.ones_like(prof))
+
+
+def loft_outer(Vn, T, g, S=None):
+    """cycle-3 loft, step 2: the outer face of the lower band is laid onto a fair line before the round curls it. The
+    section stage's delta is a bilinear grid field of ray hits on the old facets; on the 5x finer rows its residue
+    (a few hundredths of a mm, kinked on the grid rows) prints as creases up to 25 deg (the old corner fold). Target
+    line Tt(tau) = the face's own median radius per tau bin (z from the arris top zb + h_arris to the strip-seat fade),
+    lightly smoothed along tau: the face is made exactly vertical on its own line, so its plan and lean stay. Above
+    the arris every outer-face vertex (normal r component, smoothstep face_nr) goes to Tt; at and below the arris top
+    the arris and underside translate whole by the face line's move there (Tt - ra, ra = the face's median radius in
+    the first arris_band above it), faded out through the plate by depth below ra, so the arris keeps its shape and
+    nothing shears across a row (no flipped faces); blended over blend_z from zc + zc_shift. With geo the medians are
+    binned on tau_geo, so the target is C1 in arc length at the run/corner junction. Faded out in z below the strip
+    seat and in tau at the run (tau_in) and before the side return's end (tau_out)."""
+    S = S or CFG['loft']['snap']; tv, rv, ux, uY = polar(Vn[:, 0], np.abs(Vn[:, 1])); N = vertex_normals(Vn, T); z = Vn[:, 2]
+    nr = N[:, 0] * ux + N[:, 1] * np.sign(Vn[:, 1]) * uY
+    zc = np.interp(tv, g['tt'], g['zb']) + S['h_arris']
+    face = (nr > S['face_nr'][1]) & (z >= zc) & (z <= S['z'][0])
+    low = face & (z <= zc + S['arris_band'])
+    tg = tau_geo(tv, rv) if S.get('geo') else tv
+    tt, Tt = tau_median(tg[face], rv[face], S['dtau'], S['sigma'])
+    ta, ra = tau_median(tg[low], rv[low], S['dtau'], S['sigma'])
+    Tv = np.interp(tg, tt, Tt); rav = np.interp(tg, ta, ra); dra = Tv - rav
+    zc = zc + S.get('zc_shift', 0.0); up = sstep(zc, zc + S['blend_z'], z)
+    dr = up * sstep(*S['face_nr'], nr) * (Tv - rv) + (1 - up) * dra * (1 - sstep(*S['depth'], rav - rv))
+    dr *= (1 - sstep(*S['z'], z)) * sstep(*S['tau_in'], tv) * (1 - sstep(*S['tau_out'], tv))
+    V2 = Vn.copy(); V2[:, 0] += dr * ux; V2[:, 1] = np.sign(Vn[:, 1]) * (np.abs(Vn[:, 1]) + dr * uY)
+    mv = np.abs(dr) > 1e-6
+    return V2, dict(n=int(mv.sum()), move_max=round(float(np.abs(dr).max()), 3),
+                    move_p99=round(float(np.percentile(np.abs(dr[mv]), 99)), 3) if mv.any() else 0.0)
+
+
 def cmd_build(out, warp, variant='cand'):
     got = BP.base_hashes()
     for nm, hx in BP.CFG['base'].items():
@@ -310,15 +424,19 @@ def cmd_build(out, warp, variant='cand'):
         if h[nm] != CFG['step174'][nm]:
             sys.exit(f'REFUSED: the plan move does not reproduce Step 174 ({nm} {h[nm][:12]})')
     rep = dict(variant=variant, plan=dict(info, reproduces_step174=True))
-    if variant != 'plan':
+    if variant not in ('plan', 's178'):
+        rep['refine'] = refine(skin)
+    if variant not in ('plan', 'planref'):
         V, T = BP.mesh(skin)
-        F0 = CFG['face']; S = section_field(V, T, SV, ST, inner_early=F0['blend'] if variant == 'ctl_fold' else 0.0)
+        F0 = CFG['face']; S = section_field(V, T, SV, ST, inner_early=F0['blend'] if variant == 'ctl_fold' else 0.0,
+                                         clamp_fade=None if variant in ('s178', 'r2') else CFG['loft']['section']['clamp_fade'])
         F, Dr = CFG['face'], CFG['drop']
         Y = np.abs(V[:, 1]); tv, rv, ux, uY = polar(V[:, 0], Y)
         # outer face: the full delta (fills the old step and lean); vertices inside the shell (inner face) take the z-smoothed
         # delta, so the outer face's step is not printed onto the inner face as a crease
         win = sstep(F['inner_depth'][0], F['inner_depth'][1], bilinear(S['taus'], S['zs'], S['Rf'], tv, V[:, 2]) - rv)
-        dv = bilinear(S['taus'], S['zs'], S['D'], tv, V[:, 2]) * (1 - win) + bilinear(S['taus'], S['zs'], S['Dz'], tv, V[:, 2]) * win
+        ip = bilinear if variant in ('s178', 'r2') else bicubic
+        dv = ip(S['taus'], S['zs'], S['D'], tv, V[:, 2]) * (1 - win) + ip(S['taus'], S['zs'], S['Dz'], tv, V[:, 2]) * win
         xo = BP.outline(V, T, np.array([Dr['y_zero']]) + BP.EPS)[0]
         Ys = Y[np.abs(V[:, 0] - Dr['x_full']) < 0.3].max()
         ta, tb = polar(np.array([xo, Dr['x_full']]), np.array([Dr['y_zero'], Ys]))[0]
@@ -341,7 +459,12 @@ def cmd_build(out, warp, variant='cand'):
             Rr = json.loads(json.dumps(CFG['round']))
             if variant == 'ctl_turn':                            # control: the round turned on past 90 deg (end cap inverted)
                 Rr['theta'] = [[t, v + 30.0] for t, v in Rr['theta']]
-            g = round_geo(Vn, Rr); W = round_map(Vn, g, Rr); set_co(skin, W)
+            g = round_geo(Vn, Rr)
+            if variant == 's178':                                # control: Step 178's section (no refine, no loft)
+                W = round_map(Vn, g, Rr)
+            else:
+                V2, rep['loft'] = loft_outer(Vn, T, g); W = round_map(V2, g, Rr, junction=True)
+            set_co(skin, W)
             body = bpy.data.objects[BODY]
             if not np.allclose(np.array(body.matrix_world), np.eye(4)):
                 sys.exit('REFUSED: body has a transform')
@@ -678,6 +801,45 @@ def edge_dihedrals(V, T):
     return e[i], np.degrees(np.arccos(np.clip((n[f0] * n[f1]).sum(1), -1, 1))), np.minimum(ar[f0], ar[f1])
 
 
+def cmd_cornerfold(ref, out, skin_npz=None):
+    """cycle-3 gate (B6 rider, the gate the B6 attempts used): edges of the skin whose dihedral grew > deg over the same
+    edge of the reference skin (REF.npz: probe of the same topology before the section - `planref` for the refined
+    candidate, `plan` for Step 178), both faces >= area_min (0.002 mm2 / 16: the refined rows' faces count like the old
+    ones), at the lower corners (reference midpoint tau >= tau_min, z < z_max), de-duplicated on a `dedupe` grid; a fold is
+    visible when it is the first ray hit (within lamplift's foldvis_tol) from one of the 11 timeline views or the photo
+    cameras, in frame. Both sides reported. --skin FIN.npz puts another skin (V, T) into this scene first (the B6 attempts,
+    whose blends are gone, are re-tested in the Step 178 scene)."""
+    import lamplift as LL
+    K = CFG['loft']['corner_fold']; skin = bpy.data.objects[SKIN]
+    if skin_npz:
+        d = np.load(skin_npz); me = bpy.data.meshes.new('skin_x'); me.from_pydata(d['V'].astype(float).tolist(), [], d['T'].tolist())
+        skin.data = me
+    V, T = BP.mesh(skin); R = np.load(ref); Vr, Tr = R['V'].astype(float), R['T']
+    if not np.array_equal(T, Tr):
+        sys.exit('REFUSED: the reference skin has another topology')
+    E, d0, a0 = edge_dihedrals(Vr, T); _, d1, a1 = edge_dihedrals(V, T)
+    m0 = (Vr[E[:, 0]] + Vr[E[:, 1]]) / 2; tv, _, _, _ = polar(m0[:, 0], np.abs(m0[:, 1]))
+    cor = (tv >= K['tau_min']) & (m0[:, 2] < K['z_max']) & (a0 >= K['area_min']) & (a1 >= K['area_min'])
+    inc = np.where(cor, d1 - d0, -np.inf); k = inc > K['deg']
+    m = (V[E[:, 0]] + V[E[:, 1]]) / 2; q = np.unique(np.round(m[k] / K['dedupe']).astype(int), axis=0, return_index=True)[1]
+    W, I = m[k][q], inc[k][q]; rep_path = str(Path(out).with_suffix('')) + '_folds.json'
+    json.dump(dict(folds={SKIN: dict(added=int(k.sum()), where=W.round(5).tolist(), inc=I.round(2).tolist())}), open(rep_path, 'w'))
+    vis_out = str(Path(out).with_suffix('')) + '_vis.json'
+    LL.foldvis(rep_path, vis_out, [str(REF / 'cameras' / (c + '.json')) for c in K['photo_cameras']])
+    fv = json.load(open(vis_out))[SKIN]['visible_at']; isv = np.array([str(p) in fv for p in W.round(5).tolist()], bool)
+    res = dict(edges_corner=int(cor.sum()), edges_over=int(k.sum()), max_inc=round(float(inc[cor].max()), 2), points=len(W))
+    for nm, sd in (('left', W[:, 1] < 0), ('right', W[:, 1] >= 0)):
+        v = sd & isv; w = np.argmax(np.where(v, I, -1)) if v.any() else None
+        res[nm] = dict(points=int(sd.sum()), visible=int(v.sum()), hidden=int((sd & ~isv).sum()),
+                       worst_visible=None if w is None else [round(float(I[w]), 1), np.round(W[w], 2).tolist()],
+                       visible_by_inc={f'{a:g}-{b:g}': int((v & (I > a) & (I <= b)).sum()) for a, b in ((4, 6), (6, 8), (8, 10), (10, 15), (15, 20), (20, 90))})
+    ok = res['left']['visible'] == 0 and res['right']['visible'] == 0; res['pass'] = ok
+    Path(out).write_text(json.dumps(res, indent=1))
+    print('GATE', 'PASS' if ok else 'FAIL', 'corner_fold |', f'lower-corner edges (tau >= {K["tau_min"]}, z < {K["z_max"]}) whose dihedral grew > {K["deg"]} deg '
+          f'over the reference: {res["edges_over"]} of {res["edges_corner"]} (max {res["max_inc"]}); visible in 11 views + {len(K["photo_cameras"])} photo cameras: '
+          f'left {res["left"]["visible"]} (worst {res["left"]["worst_visible"]}), right {res["right"]["visible"]} (worst {res["right"]["worst_visible"]}) (== 0 both sides)', flush=True)
+
+
 def cmd_gates(base, cand, *ctls):
     rows = evaluate(base, cand); bad = 0
     for k, v, ok in rows:
@@ -694,5 +856,7 @@ if __name__ == '__main__':
         cmd_build(a[1], a[2], a[3] if len(a) > 3 else 'cand')
     elif a[0] == 'probe':
         cmd_probe(a[1])
+    elif a[0] == 'cornerfold':
+        cmd_cornerfold(a[1], a[2], a[a.index('--skin') + 1] if '--skin' in a else None)
     elif a[0] == 'gates':
         cmd_gates(*a[1:])

@@ -113,11 +113,12 @@
   "sym_tol": 0.01,
   "seat_tol": 0.02,
   "fold_deg": 20.0,
-  "fold_area_min": 0.002,
+  "fold_area_min": 0.000125,
   "p2p5_tol": 0.4,
   "p7_profile_tol": 0.4,
   "overlap_s175": 108,
-  "turn_area_min": 1e-05
+  "turn_area_min": 1e-05,
+  "fold_area_note": "0.002 mm2 / 16: cycle 3 refines the lower band 3 cuts per edge (16 faces per old face), so the refined rows' faces count as the old faces did; stricter for an unrefined skin"
  },
  "round": {
   "a": [
@@ -199,7 +200,7 @@
    ],
    [
     23,
-    0.7
+    0.75
    ],
    [
     27,
@@ -256,7 +257,8 @@
     31,
     40.0
    ]
-  ]
+  ],
+  "note_c3": "cycle-3 loft: raise at tau 23 0.70 -> 0.75. The refined mesh samples the P7 lower profile densely: Step 180's own surface measures 0.404 at u3233 (0.38 on its coarse vertices), the loft 0.412; +0.05 here brings u3233 to 0.38 and moves P2/P5 at |y| 22-23 toward the photos (P2 1.03 -> 1.01, P5 0.76 -> 0.71)"
  },
  "apron": {
   "x_min": 66.0,
@@ -482,5 +484,72 @@
   ],
   "px_per_mm": 14.8,
   "note": "R2B (e): the lower edge outer ends no lower in the image than the centre"
+ },
+ "loft": {
+  "item": "cycle 3 (early, the cycle-2 B6 rider): the rear bumper's lower corner lofted so the 28 deg fold becomes the photos' continuous wrap; fold <= 4 deg at the lower corners, both sides, with every bumperform gate kept",
+  "section": {
+   "clamp_fade": 0.5,
+   "note": "the section stage's 'never past the crest line' clamp (min of the tau-smoothed delta and the raw delta + smooth_overshoot) is faded out from zb + h_arris to zb + h_arris + clamp_fade: below it the arris and underside take the smoothed delta alone. The raw delta's arris part is each grid column's own extrapolated face line, which jumps from column to column; through the clamp it printed 25-35 deg creases on the refined arris rows at tau 23.3 and 24 (bumperform fold gate). The crest line is the face's, above the arris, where the clamp stays"
+  },
+  "refine": {
+   "z_top": 16.2,
+   "tau": [
+    14.0,
+    34.0
+   ],
+   "cuts": 4,
+   "normal_out_min": -2.0,
+   "normal_up_max": 2.0,
+   "note": "every edge of the curl zone cut 4 times: zone_top = the curl's top z0 = zb + raise + b sin(phi_max) per tau, +0.4, + the side-wrap drop the section stage takes off later; tau 14 (the run's end, outside the gated corner) to 34 (the round has faded out on the side return); outer face, underside and cap only (the hidden inner face and floor stay as they are). Rows ~0.06 mm: the round (radius >= 1.1 mm at the tight end) bends < 4 deg per row; 3 cuts left 4.1-4.5 deg on the underside at tau 20 and 28. The skin grows 105k -> 811k faces (BEAUTY triangulated) (the whole band at 3 cuts gave 1.1M and a 129 MB blend; a metric bisection kept the old mesh's 0.005 mm sliver rows whole, and the curl flipped them). Linear: the surface is unchanged"
+  },
+  "snap": {
+   "face_nr": [
+    0.3,
+    0.7
+   ],
+   "h_arris": 0.5,
+   "arris_band": 0.3,
+   "blend_z": 1.0,
+   "depth": [
+    0.4,
+    0.8
+   ],
+   "dtau": 0.1,
+   "sigma": 0.2,
+   "z": [
+    14.0,
+    16.0
+   ],
+   "tau_in": [
+    10.0,
+    14.0
+   ],
+   "tau_out": [
+    31.0,
+    33.5
+   ],
+   "note": "the outer face of the lower band laid onto its own fair line before the curl: target = the face's median radius per tau bin (dtau) between the arris top (zb + h_arris, the section's own h_arris) and the strip-seat fade, Gaussian sigma along tau; above the arris top the outer face (normal r component smoothstep face_nr) goes to it, the arris and underside translate whole by the face line's move at the arris top (median over arris_band), faded out through the plate by depth [a, b] below that line, blended over blend_z; faded out in z (strip seat), at the run (tau_in) and before the side return's end (tau_out, where the curl's weight ends). Removes the section grid's residue (the old 25-34 deg corner creases) without moving the plan. geo: the medians are binned on tau_geo (C1 in arc length at the junction); the blend starts zc_shift below the arris top",
+   "geo": true,
+   "zc_shift": -0.3
+  },
+  "corner_fold": {
+   "deg": 4.0,
+   "tau_min": 16.0,
+   "z_max": 15.5,
+   "area_min": 0.000125,
+   "dedupe": 0.03,
+   "photo_cameras": [
+    "photo-rear-left",
+    "photo-rear-right",
+    "photo-side",
+    "owner-end-side"
+   ],
+   "note": "the B6 gate (cycle 2): dihedral increase over the reference skin of the same topology > deg at tau >= tau_min, z < z_max (reference midpoints); a fold is visible when it is the first ray hit (lamplift foldvis_tol 0.03) from the 11 views + these photo cameras; 0 visible on both sides. Controls: Step 178 (variant s178), the two B6 attempts (r65/c2/b/c6)"
+  },
+  "junction": {
+   "h": 3.0,
+   "note": "tau_geo: over tau Yc..Yc+3 the round's and the snap's fields are read at tau' so they are C1 in arc length at the run/corner junction (the polar tau's metric jumps from 1 to r/rho0 = 1.6 there, which creased the snapped face ~4 deg along tau = 20); tau' - tau <= 0.064 h (r/rho0 - 1)"
+  },
+  "status": "not met: cornerfold 275 visible folds (L 134 / R 141), worst visible 8.9 / 9.0 deg, max 12.4, all on the down-facing lip faces just under the round (z 11.0-11.7, tau 23-25); Step 180 732 visible up to 38.3. Cause: the section's 'face vertical, arris keeps its offset' is a shear, which amplifies the ref arris creases by ~(1 + s^2) (face slope s 0.62-0.97 at tau 24), and the curl adds ~4 deg. Next: a true lofted lower section (arris and round redrawn as one smooth profile, radius >= 1 mm, underside horizontal) instead of shear + curl"
  }
 }
