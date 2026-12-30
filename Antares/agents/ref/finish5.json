@@ -35,8 +35,7 @@
     "B2": {
       "views": ["photo-front", "silver-front-left"],
       "boxes": {"lampL": [1830, 1305, 2200, 1480], "lampR": [2790, 1200, 3100, 1320]},
-      "dL_max": 30,
-      "pair_max": 5,
+      "improve": {"ref_tag": "s180", "gain_L": 2.0},
       "perimeter": {"step_deg": 2, "half_mm": 0.1, "r_mm": 0.04, "d_min_mm": 0.3, "grad_max": 60},
       "pair_layout": {"bin_mm": 0.25, "min_px": 10, "min_bins": 50, "max": 5},
       "edge": {"bin_mm": 0.05, "span_mm": 1.2, "plateau_mm": 0.3, "d_min_mm": 0.3, "width_min_mm": 0.8, "norm_tag": "flat"},

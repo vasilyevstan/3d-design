@@ -35,13 +35,14 @@ percentile <= highlight_max in photo-side and photo-rear-left-2; bore mean L <= 
 >= bore_min_px of it. Controls: Step 180 (barrel 226) and ctl_matt (the cycle-2 matt tip, 'Alloy') must FAIL;
 ctl_move (one tip vertex moved 0.05 mm) must fail the build's no-vertex-move check.
 
-B2 gates (photo-front and silver-front-left, model renders keyed by lampkey; gates.B2 in the json): a, mean |dL| against
-the photo in the critic's lamp boxes <= 30 per lamp; b, their |left - right| <= 5; m, the companion of b (same layout):
-shading-normalised lens L binned by mirrored (|y|, z), mean |y+ - y-| <= 5; c, no step > 60 L per 0.2 mm across the
+B2 gates (photo-front and silver-front-left, model renders keyed by lampkey; gates.B2 in the json; RULING Addendum F):
+a (G-B2a'), mean |dL| against the photo in the critic's lamp boxes at least improve.gain_L below Step 180's render
+(improve.ref_tag) per lamp; b, their |left - right|, retired, report only; m, the layout gate: shading-normalised lens L
+binned by mirrored (|y|, z), mean |y+ - y-| <= 5; c, no step > 60 L per 0.2 mm across the
 disc perimeter; w, the disc edge's 10-90 % width >= 0.8 mm (erf fit to the lens L divided by the meas_flat render, so
 the lens's own shading does not count as an edge); d, 4-6 rib peaks in the indicator's vertical profile with contrast
 <= 60; e, crescent sector L within 20 of the photo (INFO unless a crescent is admitted). Controls: Step 180 fails a, d,
-w; ctl_sticker (crescent with a hard edge) fails c, w; ctl_crescent_flip (crescent painted upper-inner) fails e in both
+w; ctl_sticker (crescent with a hard edge) fails a, c, w; ctl_crescent_flip (crescent painted upper-inner) fails e in both
 cameras; ctl_onelamp (y < 0 keeps Step 180's lens and ribs) fails m; ctl_move_lens (one lens vertex moved 0.05 mm)
 fails the build's no-vertex-move check.
 """
@@ -482,13 +483,15 @@ def b2_rows(d, t, kd, kt):
     im = {v: luma(_img(f'{d}/{t}_{v}.png')) for v in G['views']}
     fl = {v: luma(_img(f'{d}/{G["edge"]["norm_tag"]}_{v}.png')) for v in G['views']}   # the same lens without the bowl: divides out the lens shading
     ph = {v: _photo(v) for v in G['views']}
-    # G-B2a / b: the critic's boxes (photo-front), mean |dL| over every box pixel
-    a = {}
+    # G-B2a' (Addendum F, improvement-only): mean |dL| over every pixel of the critic's boxes (photo-front), each lamp at
+    # least gain_L below the reference render's (Step 180); the absolute 30 is withdrawn
+    Ai = G['improve']; ref = luma(_img(f'{d}/{Ai["ref_tag"]}_photo-front.png')); a = {}
     for n, (x0, y0, x1, y1) in G['boxes'].items():
-        a[n] = float(np.abs(im['photo-front'][y0:y1, x0:x1] - ph['photo-front'][y0:y1, x0:x1]).mean())
-        out.append(('a', f'G-B2a mean |dL| {n} (photo-front critic box)', f'{a[n]:.1f} (<= {G["dL_max"]})', a[n] <= G['dL_max']))
-    dd = abs(a['lampL'] - a['lampR'])
-    out.append(('b', 'G-B2b |left - right| mean |dL|', f'{dd:.1f} (<= {G["pair_max"]})', dd <= G['pair_max']))
+        P = ph['photo-front'][y0:y1, x0:x1]; a[n] = float(np.abs(im['photo-front'][y0:y1, x0:x1] - P).mean())
+        lim = float(np.abs(ref[y0:y1, x0:x1] - P).mean()) - Ai['gain_L']
+        out.append(('a', f"G-B2a' mean |dL| {n} (photo-front critic box)", f'{a[n]:.1f} (<= {Ai["ref_tag"]} - {Ai["gain_L"]} = {lim:.1f})', a[n] <= lim))
+    dd = abs(a['lampL'] - a['lampR'])     # retired (Addendum F: blind to layout); m is the layout gate
+    out.append(('b', 'G-B2b |left - right| mean |dL| (retired, report only)', f'{dd:.1f}', None))
     Pm, E, R, Cc = G['perimeter'], G['edge'], G['ribs'], G['crescent']; okc, okw, okd = [], [], []
     for v in G['views']:
         k = _key(kd, kt, v); L = im[v][k['V'], k['U']]; Lp = ph[v][k['V'], k['U']]; Lf = fl[v][k['V'], k['U']]
@@ -528,7 +531,7 @@ def b2_rows(d, t, kd, kt):
                 dl = float(l[cm].mean() - Lp[m][cm].mean())
                 out.append(('e', f'G-B2e upper-inner sector L vs photo ({v} {sn})', f'model {l[cm].mean():.0f} photo {Lp[m][cm].mean():.0f} '
                             f'd {dl:+.0f} (|d| <= {Cc["dL_max"]}; crescent only)', abs(dl) <= Cc['dL_max']))
-        # G-B2b companion (item 3, same layout both sides): shading-normalised lens L binned by mirrored (|y|, z), mean |y+ - y-|
+        # G-B2m, the layout gate (Addendum F; item 3, same layout both sides): shading-normalised lens L binned by mirrored (|y|, z), mean |y+ - y-|
         Q = G['pair_layout']; mm = (k['cls'] == 1) & (k['d'] >= Pm['d_min_mm'])
         ln = L[mm] / np.maximum(Lf[mm], 1) * np.median(Lf[mm]); key = np.c_[np.floor(k['u'][mm] / Q['bin_mm']), np.floor(k['z'][mm] / Q['bin_mm'])].astype(int)
         med = {}
@@ -539,7 +542,7 @@ def b2_rows(d, t, kd, kt):
         both = sorted(set(med[1]) & set(med[-1]))
         if len(both) >= Q['min_bins']:
             pm = float(np.mean([abs(med[1][b] - med[-1][b]) for b in both]))
-            out.append(('m', f'G-B2b companion: mirrored lens layout |y+ - y-| ({v})', f'{pm:.1f} L mean over {len(both)} common {Q["bin_mm"]} mm bins '
+            out.append(('m', f'G-B2m mirrored lens layout (replaces G-B2b) |y+ - y-| ({v})', f'{pm:.1f} L mean over {len(both)} common {Q["bin_mm"]} mm bins '
                         f'(<= {Q["max"]}; shading-normalised)', pm <= Q['max']))
         # G-B2d: indicator ribs, vertical profile peaks
         for s, sn in ((1, 'y+'), (-1, 'y-')):
@@ -564,7 +567,7 @@ def cmd_gates2(d, kd, kt, ct, *ctl):
         if g == 'e':
             ok = None
         print(f'GATE {"PASS" if ok else "FAIL" if ok is not None else "INFO"} {n} | {s}')
-        bad += ok is False
+        bad += ok is not None and not ok
     for c in ctl:
         tag, ids = c.split(':'); ids = ids.split(','); r = b2_rows(d, tag, kd, kt); need = []
         for g in ids:
