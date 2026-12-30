@@ -18277,3 +18277,95 @@ Previous variant: Step 185, commit `1986b1a`.
   each lamp's front top corner stand.
 
 **NOT JUDGED:** Printing; owner acceptance.
+
+## Step 187: rear bumper moved forward under the tail, R68 study
+
+[Before and after: the owner's view, high rear left, the rear-left and rear-right photographs' cameras, the direct rear and the side](views/r20/rear-c8.jpg)
+
+After Step 186 the shape critic and the challenger each catalogued every
+remaining difference on the boot and the rear end, and both ranked the
+rear bumper first. In the side photograph's camera the bumper's face and
+bright strip stood 1.3–1.9 mm (4–6 cm real) too far aft, and the shelf
+between the lamps and the strip read 3.94 mm deep against the
+photograph's 2.67 mm. Step 186 had moved the tail above the bumper
+forward but not the bumper, which deepened the shelf. The top, the rear
+face and the lamps already agreed within 0.5 mm.
+
+**Change:** `scripts/tailwarp.py` (default variant `a`) gets a bumper
+stage. The rear bumper skin, its bright strip, the body behind and above
+it and the boot's inner tub (x > 56, z 11–19) move forward by 0.90 mm at
+z 12, 1.30 mm at z 13 and 1.45 mm (4.6 cm real) over z 14–17.8, then by
+0.55 mm on the shelf at z 18, falling to 0 at the lamps' bottom (z 19).
+The move fades in over x 56–68, so the end at the wheel arch, the
+lamps, the boot, the exhaust and everything ahead of x 56 stay. At the
+centre the face now stands at x 73.2–73.3 and the strip at x 73.4.
+
+The lead first ruled a profile that tapered across the strip's height to
+round the bumper's top corner. Its shear cut the bumper skin's coarse
+faces about 0.1 mm through the strip (which sits about 0.02 mm off the
+skin) and speckled the strip along the whole width in the direct rear.
+The strip's band now moves rigidly, so its seat is unchanged (0.002 mm),
+and the top corner is not rounded.
+
+Checks (same cameras and rays for every build):
+
+| Check | Limit | Step 186 | Step 187 |
+|---|---|---|---|
+| Bumper outline in the side photograph's camera, 10 rows from the strip to the lower face | ≤ 0.50 mm each | 0 of 10, worst 1.920 mm | 10 of 10, worst 0.431 mm |
+| Shelf from the lamps' bottom to the strip, side photograph | 2.67 ± 0.45 mm | 3.945 mm (fail) | 2.440 mm |
+| Bumper's top-aft corner on the diagonal ray, side photograph | ≤ 0.60 mm | 2.427 mm (fail) | 0.708 mm (fail, OPEN) |
+| Lamps' bottom row, side photograph | ≤ 0.30 mm | 0.243 mm | 0.243 mm |
+| Strip seat on the skin, change | ≤ 0.02 mm | — | 0.002 mm |
+| Lower edge from the side (hem), change | ≤ 0.26 mm | — | 0.0004 mm |
+| Exhaust clearance | ≥ 0.20 mm | — | ≥ 0.72 mm |
+| New crossings between the moved body and the tub | 0 | — | 0 |
+| Anything at x ≤ 56 or z ≥ 19 moved | none | — | none |
+| Boot rows (top line, rear edge, lamp faces, level edge, smoothness, joins) | as Step 186 | — | identical |
+
+Controls: Step 186; a rigid 1.60 mm pull without the taper or the arch
+fade (moves the arch end 1.60 mm, hem −0.61 mm, two top rows over
+−0.50 mm); a rigid 2.6 mm over-cut (−0.73 to −1.21 mm, shelf 1.26 mm);
+the skin moved with the strip left behind (seat 1.43 mm); the shelf
+painted dark with the geometry unchanged (shelf 3.945 mm); and the
+lamps moved 1.25 mm aft instead (which passes the shelf width alone but
+fails the lamp rows by 1.25 mm). All fail. The first, tapered profile
+also fails (strip seat 0.147 mm, a top row 0.53 mm). The old check that
+held the bumper corner at its Step 185 place is replaced on that ray by
+the photograph's diagonal. The repository build is identical, object by
+object, to the gated candidate (0.000000 mm).
+
+OPEN (recorded, capped, not passed):
+- The row just under the lamps (+0.618 mm, cap 0.623) is the lamp lens's
+  own outline, unchanged since Step 186; no bumper move reaches it.
+- The bumper's top-aft corner is still 0.708 mm (2.3 cm real) full on
+  the diagonal (cap 0.72); it needs its own rounding.
+- The bumper's lower lip in the rear-left photographs' cameras reads
+  +0.63 mm in one (cap 0.65) and up to 2.0 mm on screen in the other,
+  whose camera has no measured accuracy at the tail; the side photograph
+  governs and passes every lower row. Side by side, neither photograph
+  shows its lip lower than the model's.
+- The structural step where the outline passes from the bumper's top to
+  the body shelf (1.14–1.66 mm) is the real shelf, inherited; each
+  station is capped at its Step 186 value + 0.005 mm.
+- 22 rays over 20 cameras still reach the boot's inner tub (34 on Step
+  186); capped at 22 from this step, to reach 0 in a later candidate.
+
+**Review:** the shape critic and the challenger catalogued the rear end
+independently; the lead ruled one region per candidate (bumper first,
+the hip-top ring and the shut lines next), accepted the rigid strip band
+in place of its taper, and ruled the OPEN caps. The challenger wrote and
+ran the bumper gate with its controls.
+
+**Source:** `Exterior-study.blend`, with Step 187, 81 meshes and 11
+cameras. It was repacked losslessly to 70.7 MB. SHA-256: `278f2e2c3a042a30712fe7f2ac2d1de88ee0cf47a49511bf0341ff0196a6a2a2`.
+Previous variant: Step 186, commit `795280f`.
+
+**STILL-WRONG:**
+- The bumper's top-aft corner (0.71 mm full on the diagonal).
+- The hip's ring and the body shelf at each lamp's outer top corner, the
+  bright tick in the owner's view (next candidate).
+- The lid's shut lines may sit 0.8–1.4 mm too far outboard at the tail
+  (two views, lamp-relative; a trial only).
+- Step 186's side corner (0.51 mm, OPEN) stands.
+
+**NOT JUDGED:** Printing; owner acceptance.

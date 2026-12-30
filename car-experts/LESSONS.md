@@ -691,3 +691,10 @@ of the matching section, with the candidate and the evidence.
 - **Moving one surface can expose a hidden one.** The old body's centreline sat 0.005-0.018 mm proud of the new lid skin;
   harmless until the deck moved and the smoothness gate saw it. Probe which object owns each ray before trusting a curvature
   failure, and sink only what lies inside the new patch.
+- **A shear that bends across a thin seated part cuts through it.** The bumper's first profile changed by 0.65 mm over the
+  strip's 1 mm height; the skin's coarse faces follow the bend only as chords, so they passed about 0.1 mm through a strip
+  seated 0.02 mm off them and speckled it. Move a seated part's whole band rigidly and bend only where nothing is seated
+  (Step 187).
+- **Check an absolute guard on the unchanged baseline before calling it a regression.** The shelf seam (1.1-1.7 mm) and the
+  tub's 34 visible rays were already in Step 186; rule such rows as no-growth caps, not as blockers of the step that did not
+  touch them.

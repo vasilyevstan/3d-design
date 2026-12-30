@@ -1,6 +1,7 @@
-"""Tail warp (REVIEW.md Step 186): moves the boot end to the owner's photographs after bootskin.py and paint2.py.
+"""Tail warp (REVIEW.md Steps 186-187): moves the boot end and the rear bumper to the owner's photographs after
+bootskin.py and paint2.py.
 
-    Blender -b IN.blend --python-exit-code 1 -P scripts/tailwarp.py -- OUT.blend [a|ctl_none] [--report OUT.json]
+    Blender -b IN.blend --python-exit-code 1 -P scripts/tailwarp.py -- OUT.blend [a|s186|ctl_none] [--report OUT.json]
 
 Every tail object above the bumper (MOVE) is warped vertex by vertex; the bumper, exhaust and wheels stay fixed.
 1. Rake: x' = x - d(z) * w(x, z). d is a monotone cubic (PCHIP) over the rows RAKE: 0 at the bumper's top line, 1.90 mm at
@@ -11,7 +12,12 @@ Every tail object above the bumper (MOVE) is warped vertex by vertex; the bumper
    |y| 15, then rolls it into the unchanged hip at |y| 21.
 3. The old body's centreline fin (0.005-0.018 mm proud of the lid skin at x 63-67 since Step 184) is sunk 0.05 mm under the
    skin, only inside the patch.
-Variant ctl_none is the no-op control.
+4. Bumper (Step 187): the rear bumper skin, its bright strip, the body behind and above it and the boot's inner tub
+   (x > 56, z 11-19)
+   move forward by BUMPER(z) * smoothstep(56, 68, x): 0.90 mm at z 12, 1.30 at z 13, 1.45 over z 14-17.8 (the strip's band
+   moves rigidly, so its seat on the skin is unchanged), then 0.55 at z 18 and 0 at the lamp bottom (z 19) on the shelf.
+   The arch end, the lamps, the boot and the exhaust stay.
+Variant a is Step 187 (1-4), s186 is Step 186 (1-3) and ctl_none is the no-op control.
 """
 import json, sys
 import bpy
@@ -29,6 +35,9 @@ LIFT_Y = [0, 4, 8, 12, 14, 15, 16, 17, 18, 19, 20, 21, 22]
 LIFT = [0.12, 0.08, 0.01, 0.0, 0.08, 0.13, 0.16, 0.19, 0.19, 0.14, 0.06, 0.015, 0.0]
 LIFT_X, LIFT_YFADE = (60.0, 72.0), (20.0, 23.5)
 MOVE = ('body', 'boot_shut', 'boot_skin', 'lid_foot_trim', 'tail_lamp_p1_lens', 'tail_lamp_side_trim', 'tail_panel_p1_lens', 'tub')
+BUMPER = ([11.0, 12.0, 12.5, 13.0, 14.0, 17.8, 18.0, 18.5, 19.0], [0.0, 0.90, 1.10, 1.30, 1.45, 1.45, 0.55, 0.50, 0.0])
+BUMPER_X, HIDDEN = (56.0, 68.0), (56.0, 11.0, 19.0)
+BUMPER_OBJ = ('bumper_rear_skin', 'strip_rear')
 
 
 def pchip(xk, Y, xq):
@@ -75,7 +84,7 @@ ZR = np.array([z_bt] + RAKE[0]); DR = np.array([0.0] + RAKE[1])
 R = {'variant': VAR, 'z_bumper_top': round(z_bt, 3), 'objects': {}}
 done = set()
 for o in bpy.data.objects:
-    if VAR == 'ctl_none' or o.type != 'MESH' or o.hide_render or o.name not in MOVE: continue
+    if VAR not in ('a', 's186') or o.type != 'MESH' or o.hide_render or o.name not in MOVE: continue
     M, w = world(o)
     dz = lift(w); z1 = w[:, 2] + dz
     bz = sstep(*BLEND_Z, z1); wx = (1 - bz) * sstep(*FACE_X, w[:, 0]) + bz * sstep(*DECK_X, w[:, 0])
@@ -86,7 +95,7 @@ for o in bpy.data.objects:
     done.add(o.data.name)
     w[:, 2] = z1; w[:, 0] -= dx
     o.data.vertices.foreach_set('co', (w @ np.linalg.inv(M).T)[:, :3].ravel()); o.data.update()
-if VAR != 'ctl_none':
+if VAR in ('a', 's186'):
     bpy.context.view_layer.update(); sk = bpy.data.objects['boot_skin']; bd = bpy.data.objects['body']
     tb = BVHTree.FromObject(sk, bpy.context.evaluated_depsgraph_get()); Ms = sk.matrix_world; iMs = Ms.inverted()
     dn = (iMs.to_3x3() @ mathutils.Vector((0, 0, -1))).normalized()
@@ -98,6 +107,16 @@ if VAR != 'ctl_none':
         if w[i, 2] > zs - 0.03: w[i, 2] = zs - 0.05; n += 1
     bd.data.vertices.foreach_set('co', (w @ np.linalg.inv(M).T)[:, :3].ravel()); bd.data.update()
     R['fin_sunk'] = n
+if VAR == 'a':
+    R['bumper'] = {}
+    for o in bpy.data.objects:
+        if o.type != 'MESH' or o.hide_render or o.name not in BUMPER_OBJ + ('body', 'tub'): continue
+        M, w = world(o); z = w[:, 2]
+        dx = pchip(BUMPER[0], BUMPER[1], np.clip(z, BUMPER[0][0], BUMPER[0][-1])) * ((z > BUMPER[0][0]) & (z < BUMPER[0][-1]))
+        dx = dx * sstep(*BUMPER_X, w[:, 0])
+        if o.name in ('body', 'tub'): dx = np.where((w[:, 0] > HIDDEN[0]) & (z > HIDDEN[1]) & (z < HIDDEN[2]), dx, 0.0)
+        R['bumper'][o.name] = {'moved': int((dx > 1e-6).sum()), 'max_dx': round(float(dx.max()), 3)}
+        w[:, 0] -= dx; o.data.vertices.foreach_set('co', (w @ np.linalg.inv(M).T)[:, :3].ravel()); o.data.update()
 print('TAILWARP', json.dumps(R), flush=True)
 if REP: json.dump(R, open(REP, 'w'), indent=1)
 bpy.ops.wm.save_as_mainfile(filepath=OUT, compress=True)
