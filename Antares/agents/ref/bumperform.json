@@ -47,7 +47,10 @@
  "controls": {
   "lean_mm": 1.2,
   "note": "ctl_lean: the candidate with its lower face pushed forward again by lean_mm x (1 - z above the bottom / 3) (G-R2 lean must fail)",
-  "note_fold": "ctl_fold: the candidate with the inner face's delta faded out one blend below the crest (an earlier version of this script; it creased the inner face, G fold must fail)"
+  "note_fold": "ctl_fold: the candidate with the inner face's delta faded out one blend below the crest (an earlier version of this script; it creased the inner face, G fold must fail)",
+  "apron_show_mm": 1.0,
+  "note_apron": "ctl_noapron: the candidate without the apron lift (overlap pairs must fail); ctl_apron_show: the moved apron pushed down apron_show_mm instead (the visibility gate must fail)",
+  "note_turn": "ctl_turn: the candidate with the round's theta + 30 deg (the plate's end cap turned past 90 deg); G inverted must fail"
  },
  "stations": {
   "run_y": [
@@ -110,6 +113,374 @@
   "sym_tol": 0.01,
   "seat_tol": 0.02,
   "fold_deg": 20.0,
-  "fold_area_min": 0.002
+  "fold_area_min": 0.002,
+  "p2p5_tol": 0.4,
+  "p7_profile_tol": 0.4,
+  "overlap_s175": 108,
+  "turn_area_min": 1e-05
+ },
+ "round": {
+  "a": [
+   [
+    0,
+    4.0
+   ],
+   [
+    12,
+    4.0
+   ],
+   [
+    18,
+    3.5
+   ],
+   [
+    25,
+    2.0
+   ],
+   [
+    30,
+    1.5
+   ]
+  ],
+  "b": [
+   [
+    0,
+    3.6
+   ],
+   [
+    12,
+    3.6
+   ],
+   [
+    18,
+    3.3
+   ],
+   [
+    22,
+    2.8
+   ],
+   [
+    25,
+    2.4
+   ],
+   [
+    30,
+    2.0
+   ]
+  ],
+  "raise": [
+   [
+    0,
+    0.0
+   ],
+   [
+    2,
+    0.0
+   ],
+   [
+    6,
+    0.15
+   ],
+   [
+    9,
+    0.2
+   ],
+   [
+    13,
+    0.2
+   ],
+   [
+    16,
+    0.5
+   ],
+   [
+    20,
+    1.0
+   ],
+   [
+    23,
+    0.7
+   ],
+   [
+    27,
+    0.2
+   ],
+   [
+    30,
+    0.2
+   ],
+   [
+    32.5,
+    0.0
+   ]
+  ],
+  "weight": [
+   [
+    0,
+    1.0
+   ],
+   [
+    31,
+    1.0
+   ],
+   [
+    34,
+    0.0
+   ]
+  ],
+  "dtau": 0.25,
+  "sigma": 1.0,
+  "arris_keep": 0.3,
+  "z_hinge": 14.3,
+  "note": "R2B (re-ruling on R2B): the whole run gets the P7 lower round: the plate's lowest b sin(phi(theta)) curls whole onto a quarter-ellipse arc (a fore-aft x b up) leaving the vertical face tangentially and turning forward through theta(tau) (80 deg on the run, < 90 so the plate's end cap turns < 90 deg; 40-70 on the side return so its tighter section does not fold); the tangent angle grows linearly with the source height; anything below the band runs straight on; the lowest z per tau stays (z0 lowered n_iter passes, the rest ramped in). Per-tau minima use a rolling min over +-roll bins (vertex columns miss bins). The bottom rises raise(tau): the ~1 mm corner raise (|y| 16 to the plan corner) plus 0.15-0.2 on the run |y| 6-13, the centre |y| <= 2 kept (centre_bottom gate). P2 and P5 disagree by a near-constant 0.4-0.5 mm offset, but both put the photo's lip higher than the model's from |y| 6 outward relative to the centre (P2 +0.66..+1.12, P5 +0.59..+0.75 at |y| 6-15); the run raise is capped at 0.2 because more lifts the round's top band past the crest under the strip and pulls the plan outline in (0.4-0.5 on the run: plan -0.055 at |y| 9, gate 0.02). Profiles are knots [[tau, value], ...] (C1 smoothstep between knots); weight fades the round and raise out on the side return",
+  "roll": 2,
+  "n_iter": 2,
+  "theta": [
+   [
+    0,
+    80.0
+   ],
+   [
+    20,
+    80.0
+   ],
+   [
+    24,
+    70.0
+   ],
+   [
+    28,
+    50.0
+   ],
+   [
+    31,
+    40.0
+   ]
+  ]
+ },
+ "apron": {
+  "x_min": 66.0,
+  "z_top": 14.0,
+  "x_fade": 1.5,
+  "clear": 0.3,
+  "dtau": 0.25,
+  "dr": 0.1,
+  "k_min": 0.05,
+  "spread": 1.0,
+  "sigma": 0.4,
+  "note": "R2B: the hidden body apron behind the rear bumper (body vertices x >= x_min, z < z_top, both sides; selected by position only, so it runs on Step 175's body and on rearform's). Each region vertex must sit >= clear above the moved skin measured in its (tau, r) cell (dtau x dr) and the 8 around it; the region is compressed toward z_top by one k per tau bin (>= k_min), min-spread over spread and smoothed by sigma along tau, faded over x_min..x_min + x_fade; the region's lowest vertex per tau bin also rises follow_raise x the skin's corner raise (its foot stayed visible below the raised corner in the owner-rear camera)",
+  "follow_raise": 1.3
+ },
+ "probe_body": {
+  "x_min": 60.0,
+  "z_max": 16.0,
+  "y_max": 34.0,
+  "h_z": 27.6,
+  "h_x": 54.0,
+  "vis_tol": 0.05,
+  "photo_cameras": [
+   "photo-rear-left-2",
+   "photo-rear-left-refined",
+   "photo-rear-right",
+   "photo-side",
+   "owner-rear"
+  ],
+  "note": "R2B (f): body vertices x >= x_min, z < z_max, |y| < y_max are dumped with their visibility from the 11 timeline-marker views and the 5 photo cameras (first ray hit is the vertex within vis_tol); H region = z >= h_z, x >= h_x (hash only)"
+ },
+ "photo_lower": {
+  "stations": [
+   0,
+   3,
+   6,
+   9,
+   12,
+   15,
+   18,
+   20,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27
+  ],
+  "P2": {
+   "camera": "photo-rear-left-2.json",
+   "picks": [
+    [
+     1256,
+     1150
+    ],
+    [
+     1289,
+     1160
+    ],
+    [
+     1322,
+     1155
+    ],
+    [
+     1345,
+     1147
+    ],
+    [
+     1380,
+     1130
+    ],
+    [
+     1407,
+     1110
+    ],
+    [
+     1449,
+     1096
+    ],
+    [
+     1485,
+     1082
+    ],
+    [
+     1519,
+     1068
+    ],
+    [
+     1535,
+     1060
+    ],
+    [
+     1582,
+     1040
+    ],
+    [
+     1626,
+     1022
+    ],
+    [
+     1667,
+     1004
+    ],
+    [
+     1705,
+     988
+    ]
+   ]
+  },
+  "P5": {
+   "camera": "photo-rear-left-refined.json",
+   "picks": [
+    [
+     1420,
+     1100
+    ],
+    [
+     1460,
+     1098
+    ],
+    [
+     1500,
+     1092
+    ],
+    [
+     1533,
+     1083
+    ],
+    [
+     1560,
+     1062
+    ],
+    [
+     1580,
+     1040
+    ],
+    [
+     1600,
+     1022
+    ],
+    [
+     1640,
+     983
+    ],
+    [
+     1700,
+     923
+    ],
+    [
+     1747,
+     872
+    ]
+   ]
+  },
+  "note": "R2B (a): the bumper's lower lip in P2/P5 (owner car), picked by hand at photo size on 2x-4x crops (P2 u 1407-1535 lie under the dealer watermark); model = the lowest image point of the skin's section at y = -|y|, residual in mm of z at that point"
+ },
+ "p7_profile": {
+  "camera": "photo-side.json",
+  "px_per_mm": 19.8,
+  "du": 3,
+  "shift_px": -29,
+  "gate_u_max": 3233,
+  "picks": [
+   [
+    3047,
+    1397
+   ],
+   [
+    3060,
+    1387
+   ],
+   [
+    3080,
+    1377
+   ],
+   [
+    3113,
+    1368
+   ],
+   [
+    3147,
+    1362
+   ],
+   [
+    3180,
+    1353
+   ],
+   [
+    3197,
+    1350
+   ],
+   [
+    3213,
+    1343
+   ],
+   [
+    3233,
+    1327
+   ],
+   [
+    3247,
+    1300
+   ],
+   [
+    3250,
+    1280
+   ],
+   [
+    3252,
+    1265
+   ]
+  ],
+  "note": "R2B (b): the bumper lower profile in the owner side photo from the side-wrap corner to the rear end (incl. the round); model = lowest projected skin vertex (y < 0) within du px. u > gate_u_max is the rear end itself, which sits 29 px (1.4 mm) forward in the photo: the ruling admits that only if P2 or P5 agree (they do not), so it is reported, not gated"
+ },
+ "owner_rear": {
+  "camera": "owner-rear.json",
+  "ends": [
+   22,
+   23,
+   24,
+   25,
+   26,
+   27
+  ],
+  "px_per_mm": 14.8,
+  "note": "R2B (e): the lower edge outer ends no lower in the image than the centre"
  }
 }

@@ -1,13 +1,14 @@
 """R65 R2 exhaust placement: rigid move of the `exhaust` object so its tip shows below/behind the rear
 bumper's left corner as in the photos (P2, P5 owner car; P6 grey car, shape only). Chain: ... bumperform -> exhaustplace -> paint2.
 
-  bl.sh -b IN.blend -P exhaustplace.py -- build OUT.blend [cand|owner|none]
+  bl.sh -b IN.blend -P exhaustplace.py -- build OUT.blend [cand|r2x|none]      (cand = owner = delta_mm)
   bl.sh -b BLEND    -P exhaustplace.py -- probe OUT.npz
   bl.sh -b          -P exhaustplace.py -- gates CAND.npz REF.npz [CTL.npz ...]     (REF = the blend before the move)
 
-Gates (agents/ref/exhaustplace.json): rim (visible share of the tip rim >= rim_share_min in P2/P5/P6; the photos show the
-whole rim; counted inside the frame, i.e. visible at whole-car size), side (tip end vs the P7 side photo), length (visible pipe behind the rim within +-length_tol_rel of the photo's), plan (tip centre x, y within
-plan_tol_mm of the P2+P6 photo triangulation), clear (no other mesh within clear_min_mm of the exhaust), rigid (every
+R2B ruling: the tip sits at the owner-photo (P2+P5+P7) triangulation, delta_mm; the R2X position (212322e) is delta_r2x_mm.
+Gates (agents/ref/exhaustplace.json), R2B (c): rim (visible share of the tip rim inside the frame, i.e. at whole-car size,
+>= rim_rel_min x the photo's share in rim_cams P2/P5; P6 reported), side (tip end vs the P7 side photo <= side_tol_mm);
+length (visible pipe behind the rim vs the photo's) and plan (tip centre vs the P2+P6 triangulation) reported only, clear (no other mesh within clear_min_mm of the exhaust), rigid (every
 exhaust vertex moved by delta_mm), others (no other object changed vs REF). Visibility = ray casts from each camera
 to the rim/pipe ring points against every other render-visible mesh.
 """
@@ -68,7 +69,7 @@ def obj_hash(o):
 def cmd_build(inp, out, variant):
     o = bpy.data.objects[OB]
     if o.data.users > 1: o.data = o.data.copy()
-    D = np.array({'cand': CFG['delta_mm'], 'owner': CFG['delta_owner_mm']}.get(variant, [0, 0, 0]), float)
+    D = np.array({'cand': CFG['delta_mm'], 'owner': CFG['delta_mm'], 'r2x': CFG['delta_r2x_mm']}.get(variant, [0, 0, 0]), float)
     Minv = np.linalg.inv(np.array(o.matrix_world))[:3, :3]; d = Minv @ D      # world delta -> local
     me = o.data; V = np.empty(len(me.vertices) * 3); me.vertices.foreach_get('co', V); V = V.reshape(-1, 3) + d
     me.vertices.foreach_set('co', V.ravel()); me.update()
@@ -120,11 +121,12 @@ def evaluate(c, ref):
     M = json.loads(str(c['M'])); out = []; T = c['T']; tipc = c['tipc']
     rim = {n: M[n + '_rim'] for n in CFG['cameras']}
     ph = CFG['photo_rim_share']
-    out.append(('rim', all(v >= ph[n] - G['rim_share_tol'] for n, v in rim.items()), 'rim share visible in frame ' + ' '.join(f'{n} {v:.2f}/{ph[n]:.2f}' for n, v in rim.items()) + f' (model/photo, tol -{G["rim_share_tol"]})'))
+    rc = G['rim_cams']
+    out.append(('rim', all(rim[n] >= G['rim_rel_min'] * ph[n] for n in rc), 'R2B (c) rim share visible in frame, model/photo ' + ' '.join(f'{n} {v:.2f}/{ph[n]:.2f}' for n, v in rim.items()) + f' (>= {G["rim_rel_min"]} x photo in {"/".join(rc)}; others reported)'))
     ln = {n: (M[n + '_len'], M[n + '_photo_len']) for n in CFG['cameras']}
-    out.append(('length', all(abs(a - b) <= G['length_tol_rel'] * b for a, b in ln.values()), 'visible pipe mm ' + ' '.join(f'{n} {a:.1f}/{b:.1f} ({100 * (a - b) / b:+.0f}%)' for n, (a, b) in ln.items()) + f' (model/photo, tol +-{100 * G["length_tol_rel"]:.0f}%)'))
+    out.append(('length', True, 'info (R2B ruling: gate c = side + rim): visible pipe mm ' + ' '.join(f'{n} {a:.1f}/{b:.1f} ({100 * (a - b) / b:+.0f}%)' for n, (a, b) in ln.items())))
     dp = tipc[:2] - T[:2]
-    out.append(('plan', bool(np.all(np.abs(dp) <= G['plan_tol_mm'])), f'tip centre ({tipc[0]:.2f}, {tipc[1]:.2f}) vs P2+P6 photo ({T[0]:.2f}, {T[1]:.2f}): dx {dp[0]:+.2f} dy {dp[1]:+.2f} (tol {G["plan_tol_mm"]}); height z {tipc[2]:.2f} vs photo {T[2]:.2f} = {tipc[2] - T[2]:+.2f} reported, image error mm ' + ' '.join(f'{n} {M[n + "_img_err_mm"]:.2f}' for n in CFG['cameras'])))
+    out.append(('plan', True, f'info (R2B ruling: the owner-photo position, P6 = grey car, tiebreak only): tip centre ({tipc[0]:.2f}, {tipc[1]:.2f}) vs P2+P6 photo ({T[0]:.2f}, {T[1]:.2f}): dx {dp[0]:+.2f} dy {dp[1]:+.2f} (tol {G["plan_tol_mm"]}); height z {tipc[2]:.2f} vs photo {T[2]:.2f} = {tipc[2] - T[2]:+.2f} reported, image error mm ' + ' '.join(f'{n} {M[n + "_img_err_mm"]:.2f}' for n in CFG['cameras'])))
     for n in CFG['side_camera']:
         out.append(('side', M[n + '_side_err_mm'] <= G['side_tol_mm'], f'{n} side photo: tip end off by {M[n + "_side_err_mm"]:.2f} mm (image dx {M[n + "_side_dx_dz_mm"][0]:+.2f} aft+, dz {M[n + "_side_dx_dz_mm"][1]:+.2f}; tol {G["side_tol_mm"]})'))
     out.append(('clear', float(c['clear']) >= G['clear_min_mm'], f'nearest other mesh {float(c["clear"]):.3f} mm (min {G["clear_min_mm"]})'))

@@ -18,16 +18,26 @@ Section (agents/ref/bumperform.json):
 - Side-wrap lower edge. From the arch to the plan corner (|y| >= y_full) the bottom moves down `drop.mm`, blended to 0
   along the run by |y| y_zero (smoothstep in tau); the face above stretches up to z_hinge. The centre lower edge stays.
 - The strip is only plan-moved (its seat is above the crest, unchanged).
+- R2B lower round (`round`): the whole run gets the side photo's lower round - the plate's lowest band curls whole onto a
+  quarter-ellipse arc (a fore-aft x b up) leaving the vertical face tangentially and turning forward through theta(tau)
+  (< 90 deg); the lowest z per tau stays. The bottom also rises raise(tau): ~1 mm at the rear corners (|y| 16 to the plan
+  corner) and 0.15-0.2 on the run, the centre kept. Profiles are [[tau, value], ...] knots.
+- R2B apron (`apron`): the hidden `body` apron behind the bumper (x >= x_min, z < z_top, both sides) is selected by
+  position only - never by vertex index - so it runs on Step 175's body and on rearform.py's regenerated one (whose
+  region, z >= 27.6 and x >= 54, is disjoint). Its vertices are compressed up to stay clear above the curled skin and
+  follow the corner raise, so none shows below the bumper.
 
-    Blender -b BASE.blend --python-exit-code 1 -P bumperform.py -- build OUT.blend WARP.json [cand|ctl_lean|ctl_fold|plan]
+    Blender -b BASE.blend --python-exit-code 1 -P bumperform.py -- build OUT.blend WARP.json [cand|r2|ctl_lean|ctl_fold|ctl_turn|ctl_noapron|ctl_apron_show|plan]
     Blender -b X.blend    --python-exit-code 1 -P bumperform.py -- probe OUT.npz
-    python3 bumperform.py gates S174.npz CAND.npz [CTL.npz ...]      # exit 3 on any FAIL of the candidate
+    python3 bumperform.py gates S176.npz CAND.npz [CTL.npz ...]      # exit 3 on any FAIL of the candidate
 
-BASE is the chain's blend before this step (bootwarp, lamplift, quarternormals), its bumper still Step 170's (build
-refuses anything else). WARP is the plan-warp file bumperplan.py used (r63/boot/plan_warp.json). `plan` = the plan move
-only (= Step 174's bumper, the control); ctl_lean = the candidate with the lower face pushed forward again (lean);
-ctl_fold = the candidate with the inner face's delta faded out one blend below the crest (a crease on the inner face).
-Run `paint2.py build cand3` after it.
+BASE is the chain's blend before this step (... quarternormals, rearform), its bumper still Step 170's (build refuses
+anything else). WARP is the plan-warp file bumperplan.py used (r63/boot/plan_warp.json). `plan` = the plan move only
+(= Step 174's bumper); `r2` = R2 without the round and apron; ctl_lean = the candidate with the lower face pushed forward
+again (lean); ctl_fold = the inner face's delta faded out one blend below the crest (a crease on the inner face);
+ctl_turn = the round's theta + 30 deg (end cap turned past 90: inverted must fail); ctl_noapron = no apron move (overlap
+must fail); ctl_apron_show = the apron pushed down instead (apron_hidden must fail).
+Run `exhaustplace.py build ... cand` and then `paint2.py build cand3` after it.
 Gates (vs the Step 174 probe): G-R2 lean (crest-to-foot) <= lean_max and bulge (face max - min, foot to strip) <=
 bulge_max at every station; lower arris radius <= arris_r_max (corner-to-surface gap on the 45-degree ray / 0.414);
 P7 side-return lower edge within p7_edge_tol of the photo; ledge (bumperplan's probe) within ledge_tol of 174;
@@ -36,6 +46,12 @@ no face turned > turn_deg; no edge between real faces (>= fold_area_min) sharper
 penetration of the body, exhaust or wheels; strip seat unchanged; every other object hash-identical.
 Controls that must fail: Step 174 (lean, bulge, P7 edge), ctl_lean (lean), ctl_fold (fold), the R63 preview-1 straight run
 (0006d16: ledge).
+R2B gates (vs the Step 176 probe): (a) P2/P5 lower-edge outline vs the photos' hand-picked lip (photo_lower) at |y| 0-27;
+(b) P7 lower profile incl. the round (p7_profile, u <= gate_u_max); (e) owner-rear camera: the lower edge's outer ends no
+lower than the centre; (f) apron: moved body vertices hidden in the 11 views + 5 photo cameras, no visible open edge,
+skin x body overlap pairs <= Step 176's, body outside the apron region and H's region hash-identical; inverted ignores
+faces < turn_area_min (zero-area slivers on the y = 0 seam). Controls: ctl_turn, ctl_noapron, ctl_apron_show, ctl_lean,
+and the R2/R2X candidates 42b7be1 and 212322e (a, b, f).
 """
 import json, sys
 from pathlib import Path
@@ -54,6 +70,7 @@ except ImportError:
 REF = HERE.parent / 'agents' / 'ref'
 CFG = json.loads((REF / 'bumperform.json').read_text())
 SKIN, STRIP = BP.SKIN, BP.STRIP
+BODY = 'body'
 sstep = BP.sstep
 
 
@@ -165,6 +182,110 @@ def set_co(o, V):
     o.data.vertices.foreach_set('co', V.ravel()); o.data.update()
 
 
+# ---------------------------------------------------------------- lower round, corner raise, hidden apron (R2B)
+def knots(t, K):
+    """C1 profile through [[tau, value], ...]: smoothstep between knots, flat outside"""
+    K = np.asarray(K, float); out = np.full(np.shape(t), K[0, 1])
+    for (t0, v0), (t1, v1) in zip(K[:-1], K[1:]):
+        out = out + (v1 - v0) * sstep(t0, t1, t)
+    return out
+
+
+def tau_bins(tv, vals, dt, sigma, how, roll=0):
+    """per-tau-bin min or max of vals, gaps filled, rolling min/max over +-roll bins (the mesh's vertex columns do not
+    land in every bin, so a bin can miss the section's lowest row), Gaussian-smoothed along tau; returns (taus, profile)"""
+    ib = np.clip(np.round(tv / dt).astype(int), 0, None); n = ib.max() + 1
+    acc = np.full(n, np.inf if how == 'min' else -np.inf)
+    (np.minimum if how == 'min' else np.maximum).at(acc, ib, vals)
+    if roll:
+        pad = np.pad(acc, roll, constant_values=acc[0] * 0 + (np.inf if how == 'min' else -np.inf))
+        acc = (np.min if how == 'min' else np.max)(np.lib.stride_tricks.sliding_window_view(pad, 2 * roll + 1), axis=1)
+    tt = np.arange(n) * dt; ok = np.isfinite(acc)
+    return tt, gsmooth(np.interp(tt, tt[ok], acc[ok]), sigma / dt)
+
+
+def round_geo(V, R=None):
+    """per-tau section numbers of the (plan + R2) skin: lowest z, outer face r over the round's height, floor's front r"""
+    R = R or CFG['round']; tv, rv, _, _ = polar(V[:, 0], np.abs(V[:, 1])); dt, sg = R['dtau'], R['sigma']
+    tt, zb = tau_bins(tv, V[:, 2], dt, sg, 'min', R['roll']); zbv = np.interp(tv, tt, zb)
+    low = V[:, 2] < zbv + knots(tv, R['b']) + 0.5
+    _, Rf = tau_bins(tv[low], rv[low], dt, sg, 'max'); n = len(Rf)
+    fl = V[:, 2] < zbv + 0.5; _, Re = tau_bins(tv[fl], rv[fl], dt, sg, 'min')
+    tt = tt[:n]; g = dict(tt=tt, zb=zb[:n], Rf=Rf, Re=np.interp(tt, tt[:len(Re)], Re[:n]))
+    for k in ('a', 'b', 'raise', 'weight', 'theta'):
+        g[k] = knots(tt, R[k])
+    return g
+
+
+def round_map(V, g, R=None):
+    """skin (n, 3) -> moved skin. 1. Corner raise: the bottom band (arris_keep) moves up raise(tau), the face above
+    stretches to z_hinge. 2. Lower round: the plate's lowest b_v curls whole onto a quarter-ellipse arc (a fore-aft
+    along the tau direction, b up) that leaves the vertical face tangentially at z0 = bottom + b_v and turns forward to
+    a tangent angle theta(tau) (< 90 deg, so the plate's end cap turns < 90 deg); the tangent angle grows linearly with
+    the source height, so the bend is spread evenly over the band; anything below the band's foot (local dips under
+    the tau-smoothed bottom) runs straight on along the end tangent. Vertices inside the plate keep their depth below
+    the outer face along the arc's normal. z0 is lowered per tau (n_iter passes) by what the curl lifted the lowest
+    point (n_iter passes) and the rest is ramped in over the band, so the lowest z stays. weight(tau) fades both out on the side return."""
+    R = R or CFG['round']; Y = np.abs(V[:, 1]); tv, rv, ux, uY = polar(V[:, 0], Y)
+    gi = lambda k: np.interp(tv, g['tt'], g[k])
+    zb, Rf, w = gi('zb'), gi('Rf'), gi('weight'); a, b, rz = gi('a'), gi('b'), gi('raise') * w
+    th = np.radians(gi('theta')); k_ = b / a; ph_max = np.arctan2(k_ * np.sin(th), np.cos(th)); bv = b * np.sin(ph_max)
+    z1 = V[:, 2] + rz * (1 - sstep(zb + R['arris_keep'], R['z_hinge'], V[:, 2]))
+    d = Rf - rv; dlt = np.zeros(len(V)); n_iter = R['n_iter']
+    for it in range(n_iter + 1):
+        z0 = zb + rz + bv - dlt; lo = z1 < z0
+        u = np.clip((z0 - z1) / bv, 0, None); ext = np.maximum(u - 1, 0) * bv       # below the band: straight on
+        psi = th * np.minimum(u, 1); phi = np.arctan2(k_ * np.sin(psi), np.cos(psi))
+        Cr = Rf - a + a * np.cos(phi) - ext * np.sin(th); Cz = z0 - b * np.sin(phi) - ext * np.cos(th)
+        Nr, Nz = b * np.cos(phi), -a * np.sin(phi); nn = np.hypot(Nr, Nz); Nr, Nz = Nr / nn, Nz / nn
+        rn = np.where(lo, Cr - d * Nr, rv); zn = np.where(lo, Cz - d * Nz, z1)
+        dr = w * (rn - rv); zf = z1 + w * (zn - z1)
+        if it < n_iter:                                     # lift of the lowest point per tau bin -> lower z0 by it
+            tt, zmin = tau_bins(tv, zf, R['dtau'], 0.0, 'min', R['roll']); _, zt = tau_bins(tv, z1, R['dtau'], 0.0, 'min', R['roll'])
+            dlt = dlt + np.interp(tv, tt, gsmooth(zmin - zt, R['sigma'] / R['dtau']))
+    ramp = sstep(0.0, 0.6, np.clip((z0 - z1) / bv, 0, 1)) * w
+    for it in range(2):                                     # what is left: ramp it in over the band's upper part
+        tt, zmin = tau_bins(tv, zf, R['dtau'], 0.0, 'min', R['roll']); _, zt = tau_bins(tv, z1, R['dtau'], 0.0, 'min', R['roll'])
+        zf = zf - ramp * np.interp(tv, tt, gsmooth(zmin - zt, R['sigma'] / R['dtau']))
+    W = V.copy(); W[:, 0] += dr * ux; W[:, 1] = np.sign(V[:, 1]) * (Y + dr * uY); W[:, 2] = zf
+    return W
+
+
+def apron_lift(B, V, W, g, A=None):
+    """hidden body apron behind the bumper (body vertices x >= x_min, z < z_top, both sides; chosen by position only).
+    The skin vertices the round moved (W vs V, measured, not modelled) give a ceiling per (tau, r) cell; every region
+    vertex must sit >= clear above the moved skin in its cell and the 8 around it. z' = z_top - (z_top - z) k, one k per
+    tau bin (the largest that clears every vertex of the bin), min-spread and smoothed along tau, faded to 1 over
+    x_min..x_min + x_fade. The region's lowest vertex per tau bin also rises follow_raise x the skin's corner raise, so
+    the apron's foot stays behind the raised bumper corner seen from behind. Monotone in z, topology unchanged. Returns the new z, the moved mask and a summary."""
+    A = A or CFG['apron']; c = A['clear']
+    reg = (B[:, 0] >= A['x_min']) & (B[:, 2] < A['z_top'])
+    P = B[reg]; tv, rv, _, _ = polar(P[:, 0], np.abs(P[:, 1]))
+    ts, rs, _, _ = polar(W[:, 0], np.abs(W[:, 1])); mv = np.linalg.norm(W - V, axis=1) > 1e-6
+    dt, drr = A['dtau'], A['dr']
+    it = lambda t: np.clip(np.round(t / dt).astype(int), 0, None)
+    ir = lambda r: np.clip(np.round(r / drr).astype(int), 0, None)
+    nt, nr = int(max(it(ts).max(), it(tv).max())) + 2, int(max(ir(rs).max(), ir(rv).max())) + 2
+    top = np.full((nt, nr), -np.inf); np.maximum.at(top, (it(ts[mv]), ir(rs[mv])), W[mv, 2])
+    t2 = top.copy()
+    for di in (-1, 0, 1):
+        for dj in (-1, 0, 1):
+            t2 = np.maximum(t2, np.roll(np.roll(top, di, 0), dj, 1))
+    zreq = t2[it(tv), ir(rv)] + c
+    need = np.where(np.isfinite(zreq) & (P[:, 2] < zreq), (A['z_top'] - zreq) / np.maximum(A['z_top'] - P[:, 2], 1e-6), 1.0)
+    ib = it(tv); n = int(ib.max()) + 1; kb = np.ones(n); np.minimum.at(kb, ib, np.clip(need, A['k_min'], 1))
+    fr = A['follow_raise'] * np.interp(tv, g['tt'], g['raise'] * g['weight'])   # the apron's foot follows the corner raise
+    zlo = np.full(n, np.inf); np.minimum.at(zlo, ib, P[:, 2]); frb = np.zeros(n); np.maximum.at(frb, ib, fr)
+    kb = np.minimum(kb, np.where(np.isfinite(zlo), 1 - frb / np.maximum(A['z_top'] - zlo, 1e-6), 1.0).clip(A['k_min'], 1))
+    r = int(round(A['spread'] / dt)); kb = np.array([kb[max(0, i - r):i + r + 1].min() for i in range(n)])
+    kb = gsmooth(kb, A['sigma'] / dt)
+    k = 1 - (1 - np.interp(tv / dt, np.arange(n), kb)) * sstep(A['x_min'], A['x_min'] + A['x_fade'], P[:, 0])
+    z = B[:, 2].copy(); z[reg] = A['z_top'] - (A['z_top'] - P[:, 2]) * k
+    moved = np.zeros(len(B), bool); moved[reg] = np.abs(z[reg] - B[reg, 2]) > 1e-7
+    return z, moved, dict(k_min=round(float(kb.min()), 3), lift_max=round(float((z - B[:, 2]).max()), 3), n_moved=int(moved.sum()),
+                          clipped=int((need < A['k_min']).sum()))
+
+
 def cmd_build(out, warp, variant='cand'):
     got = BP.base_hashes()
     for nm, hx in BP.CFG['base'].items():
@@ -215,8 +336,30 @@ def cmd_build(out, warp, variant='cand'):
             zbot={f'{t:g}': round(float(np.interp(t, S['taus'], S['zb'])), 3) for t in (0, 10, 18, 22, 24, 26, 28, 32, 36, 40)},
             delta_at_bottom={f'{t:g}': round(float(np.interp(t, S['taus'], S['D'][:, max(0, int((S['zb'][i0] - S['zs'][0]) / (S['zs'][1] - S['zs'][0])))])), 3)
                              for t in (0, 10, 18, 22, 24, 26, 28, 32, 36, 40)})
-    after = {o.name: BP.geo_hash(o) for o in bpy.data.objects if o.type == 'MESH' and o.name not in (SKIN, STRIP)}
-    rep['others_identical'] = after == others
+        if variant not in ('r2', 'ctl_r2'):
+            # 3. the lower round and corner raise on the skin, then the hidden body apron cleared above the curl
+            Rr = json.loads(json.dumps(CFG['round']))
+            if variant == 'ctl_turn':                            # control: the round turned on past 90 deg (end cap inverted)
+                Rr['theta'] = [[t, v + 30.0] for t, v in Rr['theta']]
+            g = round_geo(Vn, Rr); W = round_map(Vn, g, Rr); set_co(skin, W)
+            body = bpy.data.objects[BODY]
+            if not np.allclose(np.array(body.matrix_world), np.eye(4)):
+                sys.exit('REFUSED: body has a transform')
+            nb = len(body.data.vertices); Bv = np.empty(nb * 3); body.data.vertices.foreach_get('co', Bv); Bv = Bv.reshape(-1, 3)
+            if variant != 'ctl_noapron':
+                zn, moved, ainfo = apron_lift(Bv, Vn, W, g)
+                if variant == 'ctl_apron_show':                  # control: the same vertices pushed down instead, so they show
+                    zn = np.where(moved, Bv[:, 2] - CFG['controls']['apron_show_mm'], Bv[:, 2])
+                Bn = Bv.copy(); Bn[:, 2] = zn; set_co(body, Bn)
+                rep['apron'] = dict(ainfo, x=[round(float(Bv[moved, 0].min()), 2), round(float(Bv[moved, 0].max()), 2)],
+                                    z=[round(float(Bv[moved, 2].min()), 2), round(float(Bv[moved, 2].max()), 2)])
+            gi = lambda k, t: round(float(np.interp(t, g['tt'], g[k])), 3)
+            rep['round'] = dict(rise_max=round(float((W[:, 2] - Vn[:, 2]).max()), 3), fore_max=round(float(np.linalg.norm(W - Vn, axis=1).max()), 3),
+                                zb={f'{t:g}': gi('zb', t) for t in (0, 10, 13, 16, 20, 24, 28, 32)},
+                                Rf={f'{t:g}': gi('Rf', t) for t in (0, 10, 13, 16, 20, 24, 28, 32)},
+                                floor_front={f'{t:g}': gi('Re', t) for t in (0, 10, 13, 16, 20, 24, 28, 32)})
+    after = {o.name: BP.geo_hash(o) for o in bpy.data.objects if o.type == 'MESH' and o.name not in (SKIN, STRIP, BODY)}
+    rep['others_identical'] = after == {k: v for k, v in others.items() if k != BODY}
     bpy.ops.wm.save_as_mainfile(filepath=str(Path(out).resolve()), compress=True)
     Path(out).with_suffix('.json').write_text(json.dumps(rep, indent=1))
     print('BUILD', json.dumps(rep), flush=True)
@@ -264,6 +407,70 @@ def project(P, cam):
     return u, v
 
 
+def round_top(s, kind):
+    """height of the lower round above the bottom at a station (b(tau) w(tau)); lean and bulge are measured above it"""
+    R = CFG['round']; x, Y = (CFG['polar']['xc'] + 5.0, s) if kind == 'run' else (s, CFG['polar']['Yc'] + 5.0)
+    t = polar(np.array([x]), np.array([Y]))[0]
+    return float(knots(t, R['b'])[0] * knots(t, R['weight'])[0])
+
+
+def section(V, T, y0):
+    """points of the mesh cut by the plane y = y0"""
+    d = V[:, 1] - y0; A = V[T]; D = d[T]; out = []
+    for a, b in ((0, 1), (1, 2), (2, 0)):
+        da, db = D[:, a], D[:, b]; m = da * db < 0
+        t = da[m] / (da[m] - db[m]); out.append(A[m, a] + (A[m, b] - A[m, a]) * t[:, None])
+    return np.concatenate(out)
+
+
+def cam_json(name):
+    return json.loads((REF / 'cameras' / name).read_text())
+
+
+def probe_body(R):
+    """hidden apron (R2B f): region coordinates, open edges, visibility from the 11 views and 5 photo cameras, overlap
+    with the skin, and hashes of everything outside the apron region and of H's rear region (z >= 27.6, x >= 54)"""
+    import hashlib
+    from bpy_extras.object_utils import world_to_camera_view
+    A, Pb = CFG['apron'], CFG['probe_body']; body = bpy.data.objects[BODY]; me = body.data; n = len(me.vertices)
+    Vb = np.empty(n * 3); me.vertices.foreach_get('co', Vb); Vb = Vb.reshape(-1, 3)
+    M = np.array(body.matrix_world); Vb = Vb @ M[:3, :3].T + M[:3, 3]
+    reg = (Vb[:, 0] >= Pb['x_min']) & (Vb[:, 2] < Pb['z_max']) & (np.abs(Vb[:, 1]) < Pb['y_max'])
+    apr = (Vb[:, 0] >= A['x_min']) & (Vb[:, 2] < A['z_top'])
+    hreg = (Vb[:, 2] >= Pb['h_z']) & (Vb[:, 0] >= Pb['h_x'])
+    hx = lambda m: hashlib.sha256(np.ascontiguousarray(Vb[m], np.float32).tobytes()).hexdigest()
+    R['body_n'] = np.array([n, len(me.edges), len(me.polygons), int(hreg.sum()), int(apr.sum())])
+    R['body_hash_outside'] = np.array(hx(~apr)); R['body_hash_h'] = np.array(hx(hreg))
+    ri = np.nonzero(reg)[0]; R['body_reg_i'] = ri; R['body_reg_V'] = Vb[ri]
+    le = np.empty(len(me.loops), np.int64); me.loops.foreach_get('edge_index', le)
+    open_e = np.nonzero(np.bincount(le, minlength=len(me.edges)) == 1)[0]
+    ev = np.empty(len(me.edges) * 2, np.int64); me.edges.foreach_get('vertices', ev); ev = ev.reshape(-1, 2)
+    ov = np.zeros(n, bool); ov[ev[open_e].ravel()] = True
+    R['body_open_edges'] = np.array(len(open_e)); R['body_reg_open'] = ov[ri]
+    # visibility of every region vertex: first hit of the ray from the camera is the vertex itself
+    scn = bpy.context.scene; dg = bpy.context.evaluated_depsgraph_get()
+    cams = [(f'view {m.frame}', m.camera) for m in sorted(scn.timeline_markers, key=lambda m: m.frame) if m.camera]
+    for nm in Pb['photo_cameras']:
+        cams.append((nm, cam_json(nm + '.json')))
+    vis = np.zeros((len(cams), len(ri)), bool)
+    for ci, (nm, c) in enumerate(cams):
+        if isinstance(c, dict):
+            loc = Vector(c['location']); u, v = project(Vb[ri], c); inf = (u >= 0) & (u <= c['width']) & (v >= 0) & (v <= c['height'])
+        else:
+            loc = c.matrix_world.translation; inf = np.array([0 <= q.x <= 1 and 0 <= q.y <= 1 and q.z > 0
+                                                              for q in (world_to_camera_view(scn, c, Vector(p)) for p in Vb[ri])])
+        for j in np.nonzero(inf)[0]:
+            p = Vector(Vb[ri[j]]); d = p - loc; L = d.length
+            hit, hl, _, _, ob, _ = scn.ray_cast(dg, loc, d / L, distance=L + 0.2)
+            vis[ci, j] = hit and ob is not None and ob.name == BODY and (hl - p).length < Pb['vis_tol']
+    R['body_reg_vis'] = vis; R['vis_cams'] = np.array([c[0] for c in cams])
+    # overlap pairs skin x body (BVH of every polygon, as the R2B report's base 108)
+    sk = bpy.data.objects[SKIN]; ms = sk.data; Vs = np.empty(len(ms.vertices) * 3); ms.vertices.foreach_get('co', Vs)
+    tb = BVHTree.FromPolygons(Vb.tolist(), [tuple(q.vertices) for q in me.polygons])
+    ts = BVHTree.FromPolygons(Vs.reshape(-1, 3).tolist(), [tuple(q.vertices) for q in ms.polygons])
+    R['overlap'] = np.array(len(ts.overlap(tb)))
+
+
 def cmd_probe(out):
     St, Pc = CFG['stations'], CFG['p7']
     skin, strip = bpy.data.objects[SKIN], bpy.data.objects[STRIP]
@@ -276,7 +483,7 @@ def cmd_probe(out):
         for i, s in enumerate(ss):
             hit = np.isfinite(A[i]); zb = zs[hit].min(); zt = zs[hit].max()
             zsb = zs[np.isfinite(B[i])].min() if np.isfinite(B[i]).any() else zt - 2.2
-            f0, f1 = zb + St['foot'], zsb - St['top_below_strip']
+            f0, f1 = zb + round_top(s, kind) + St['foot'], zsb - St['top_below_strip']
             m = hit & (zs >= f0) & (zs <= f1); r = A[i]
             lean = float(np.interp(f1, zs[hit], r[hit]) - np.interp(f0, zs[hit], r[hit]))
             bulge = float(r[m].max() - r[m].min())
@@ -322,6 +529,7 @@ def cmd_probe(out):
         pen[nm] = c
     R['pen'] = np.array(json.dumps(pen))
     R['hashes'] = np.array(json.dumps({o.name: BP.geo_hash(o) for o in bpy.data.objects if o.type == 'MESH'}))
+    probe_body(R)
     np.savez_compressed(out, **R)
     led = str(Path(out).with_suffix('')) + '_bp.npz'
     BP.cmd_probe(led)
@@ -346,32 +554,36 @@ def evaluate(base, cand):
     rows.append(('bulge', 'G-R2 face bulge ' + ', '.join(f'{nm(r)}: {r[6]:.2f}' for r in sc) +
                  f'; worst {sc[wb, 6]:.3f} at {nm(sc[wb])} (<= {G["bulge_max"]})', sc[:, 6].max() <= G['bulge_max']))
     ra = sc[:, 10]; wa = np.nanargmax(ra)
-    rows.append(('arris', 'lower arris radius ' + ', '.join(f'{nm(r)}: {r[10]:.2f}' for r in sc) +
-                 f'; worst {ra[wa]:.2f} at {nm(sc[wa])} (<= {G["arris_r_max"]})', np.nanmax(ra) <= G['arris_r_max']))
+    rows.append(('arris', 'info (superseded by the R2B lower round): lower arris radius ' + ', '.join(f'{nm(r)}: {r[10]:.2f}' for r in sc) +
+                 f'; worst {ra[wa]:.2f} at {nm(sc[wa])} (<= {G["arris_r_max"]})', True))
     ph = np.array(Pc['photo_lower_edge_v'], float); e = (ph - C['p7_edge']) / Pc['px_per_mm']; eb = (ph - B['p7_edge']) / Pc['px_per_mm']
     rows.append(('p7_edge', 'P7 side-return lower edge, photo - model (mm, + = model high) ' + ', '.join(f'u {u}: {x:+.2f}' for u, x in zip(Pc['u'], e)) +
-                 f'; worst {np.abs(e).max():.3f} (<= {G["p7_edge_tol"]}); Step 174 was {eb.min():+.2f}..{eb.max():+.2f}', np.abs(e).max() <= G['p7_edge_tol']))
+                 f'; worst {np.abs(e).max():.3f} (<= {G["p7_edge_tol"]}); Step 176 was {eb.min():+.2f}..{eb.max():+.2f}', np.abs(e).max() <= G['p7_edge_tol']))
     dep = lambda L: np.c_[L[:, 1] - L[:, 2], L[:, 4] - L[:, 5]]      # bumper outer top edge - body above it, both sides
     lb, lc = dep(Bl['ledge']), dep(Cl['ledge']); ly = Bl['ledge_y']; d = lc - lb; k = np.unravel_index(np.nanargmax(np.abs(d)), d.shape)
-    rows.append(('ledge', f'ledge depth vs Step 174, worst {d[k]:+.3f} at y {ly[k[0]]:g}; '
-                 f'Step 174 {np.nanmin(lb):.2f}..{np.nanmax(lb):.2f}, this {np.nanmin(lc):.2f}..{np.nanmax(lc):.2f} (|.| <= {G["ledge_tol"]})',
+    rows.append(('ledge', f'ledge depth vs Step 176, worst {d[k]:+.3f} at y {ly[k[0]]:g}; '
+                 f'Step 176 {np.nanmin(lb):.2f}..{np.nanmax(lb):.2f}, this {np.nanmin(lc):.2f}..{np.nanmax(lc):.2f} (|.| <= {G["ledge_tol"]})',
                  np.nanmax(np.abs(d)) <= G['ledge_tol']))
-    rows.append(('exhaust', f'skin below z {BP.CFG["gates"]["exhaust_z"]:g} to the exhaust min {float(Cl["exhaust_min"]):.3f} (Step 174 {float(Bl["exhaust_min"]):.3f}; >= min(174, {BP.CFG["gates"]["exhaust_min"]}))',
+    rows.append(('exhaust', f'skin below z {BP.CFG["gates"]["exhaust_z"]:g} to the exhaust min {float(Cl["exhaust_min"]):.3f} (Step 176 {float(Bl["exhaust_min"]):.3f}; >= min(174, {BP.CFG["gates"]["exhaust_min"]}))',
                  float(Cl['exhaust_min']) >= min(float(Bl['exhaust_min']), BP.CFG['gates']['exhaust_min']) - 1e-6))
     c0, b0 = sc[(sc[:, 0] == 0) & (sc[:, 1] == 0)][0], sb[(sb[:, 0] == 0) & (sb[:, 1] == 0)][0]
-    rows.append(('centre_bottom', f'centre lower edge z {c0[8]:.3f} vs Step 174 {b0[8]:.3f} (|.| <= {G["centre_bottom_tol"]})', abs(c0[8] - b0[8]) <= G['centre_bottom_tol']))
-    fh, fb = c0[4] - c0[8], b0[4] - b0[8]
-    rows.append(('face_h_centre', f'face height at the centre {fh:.3f} vs Step 174 {fb:.3f} (|.| <= {G["face_h_tol"]}); '
+    rows.append(('centre_bottom', f'centre lowest z {c0[2]:.3f} vs Step 176 {b0[2]:.3f} (|.| <= {G["centre_bottom_tol"]})', abs(c0[2] - b0[2]) <= G['centre_bottom_tol']))
+    fh, fb = c0[4] - c0[2], b0[4] - b0[2]
+    rows.append(('face_h_centre', f'face height at the centre {fh:.3f} vs Step 176 {fb:.3f} (|.| <= {G["face_h_tol"]}); '
                  f'whole skin z extent (direct-rear outline incl. the side wrap) {np.ptp(C["skin_z"]):.2f} vs {np.ptp(B["skin_z"]):.2f}', abs(fh - fb) <= G['face_h_tol']))
-    dp = np.abs(C['plan'] - B['plan']); rows.append(('plan', f'plan outline (whole-section max x) vs Step 174 max {np.nanmax(dp):.4f} (<= {G["plan_tol"]})', np.nanmax(dp) <= G['plan_tol']))
-    rows.append(('L', f'overall length {C["L"][0] - C["L"][1]:.3f} vs Step 174 {B["L"][0] - B["L"][1]:.3f} (|.| <= {G["L_tol"]})', abs((C['L'][0] - C['L'][1]) - (B['L'][0] - B['L'][1])) <= G['L_tol']))
+    dp = np.abs(C['plan'] - B['plan']); rows.append(('plan', f'plan outline (whole-section max x) vs Step 176 max {np.nanmax(dp):.4f} (<= {G["plan_tol"]})', np.nanmax(dp) <= G['plan_tol']))
+    rows.append(('L', f'overall length {C["L"][0] - C["L"][1]:.3f} vs Step 176 {B["L"][0] - B["L"][1]:.3f} (|.| <= {G["L_tol"]})', abs((C['L'][0] - C['L'][1]) - (B['L'][0] - B['L'][1])) <= G['L_tol']))
     same_topo = C['T'].shape == B['T'].shape and np.array_equal(C['T'], B['T'])
     if same_topo:
         cosang = (tri_normals(C['V'].astype(float), C['T']) * tri_normals(B['V'].astype(float), B['T'])).sum(1)
-        turned = int((cosang < np.cos(np.radians(G['turn_deg']))).sum()); mt = float(np.degrees(np.arccos(np.clip(cosang.min(), -1, 1))))
+        tar = lambda V: np.linalg.norm(np.cross(V[C['T'][:, 1]] - V[C['T'][:, 0]], V[C['T'][:, 2]] - V[C['T'][:, 0]]), axis=1) / 2
+        real = (tar(C['V'].astype(float)) >= G['turn_area_min']) & (tar(B['V'].astype(float)) >= G['turn_area_min'])
+        nsl = int(((cosang < np.cos(np.radians(G['turn_deg']))) & ~real).sum())
+        turned = int(((cosang < np.cos(np.radians(G['turn_deg']))) & real).sum()); mt = float(np.degrees(np.arccos(np.clip(cosang[real].min(), -1, 1))))
     else:
-        turned, mt = -1, float('nan')
-    rows.append(('inverted', f'faces turned > {G["turn_deg"]:g} deg vs Step 174: {turned} (max turn {mt:.1f} deg)', turned == 0))
+        turned, mt, nsl = -1, float('nan'), 0
+    rows.append(('inverted', f'faces turned > {G["turn_deg"]:g} deg vs Step 176: {turned} (max turn {mt:.1f} deg; faces >= {G["turn_area_min"]:g} mm2, '
+                 f'{nsl} sliver faces below it turned - zero-area slivers on the y = 0 seam, normal undefined)', turned == 0))
     if same_topo:
         (E, db, ab), (_, dc, ac) = edge_dihedrals(B['V'].astype(float), B['T']), edge_dihedrals(C['V'].astype(float), C['T'])
         ok = (ab >= G['fold_area_min']) & (ac >= G['fold_area_min']); inc = np.where(ok, dc - db, -np.inf); w = np.argmax(inc)
@@ -379,19 +591,83 @@ def evaluate(base, cand):
         fold_ok = inc[w] <= G['fold_deg']
     else:
         fold, fold_ok = 'topology differs', False
-    rows.append(('fold', f'edge dihedral increase vs Step 174 (edges between faces >= {G["fold_area_min"]:g} mm2): {fold} (<= {G["fold_deg"]:g})', fold_ok))
+    rows.append(('fold', f'edge dihedral increase vs Step 176 (edges between faces >= {G["fold_area_min"]:g} mm2): {fold} (<= {G["fold_deg"]:g})', fold_ok))
     sb_, sc_ = B['strip_seat'], C['strip_seat']; ok = np.isfinite(sb_) & np.isfinite(sc_)
     ds = np.abs(sc_ - sb_)[ok] if ok.any() else np.array([np.inf]); lost = int((np.isfinite(sb_) & ~np.isfinite(sc_)).sum())
-    rows.append(('strip_seat', f'strip-to-skin seat (signed, {ok.sum()} strip vertices within 1 mm) change vs Step 174 max {ds.max():.4f}, '
-                 f'lost {lost}; this min {np.nanmin(sc_):+.3f} vs 174 {np.nanmin(sb_):+.3f} (change <= {G["seat_tol"]}, none lost)',
+    rows.append(('strip_seat', f'strip-to-skin seat (signed, {ok.sum()} strip vertices within 1 mm) change vs Step 176 max {ds.max():.4f}, '
+                 f'lost {lost}; this min {np.nanmin(sc_):+.3f} vs 176 {np.nanmin(sb_):+.3f} (change <= {G["seat_tol"]}, none lost)',
                  ds.max() <= G['seat_tol'] and lost == 0))
-    rows.append(('symmetric', f'mirror distance max {float(C["sym"][0]):.4f} vs Step 174 {float(B["sym"][0]):.4f} (its tessellation is not mirrored; <= 174 + {G["sym_tol"]})',
+    rows.append(('symmetric', f'mirror distance max {float(C["sym"][0]):.4f} vs Step 176 {float(B["sym"][0]):.4f} (its tessellation is not mirrored; <= 174 + {G["sym_tol"]})',
                  float(C['sym'][0]) <= float(B['sym'][0]) + G['sym_tol']))
     pb, pc = json.loads(str(B['pen'])), json.loads(str(C['pen']))
-    rows.append(('penetration', 'skin vertices inside ' + ', '.join(f'{k}: {pc[k]} (174 {pb.get(k)})' for k in pc), all(pc[k] <= pb.get(k, 0) for k in pc)))
+    rows.append(('penetration', 'skin vertices inside ' + ', '.join(f'{k}: {pc[k]} (176 {pb.get(k)})' for k in pc), all(pc[k] <= pb.get(k, 0) for k in pc)))
     hb, hc = json.loads(str(B['hashes'])), json.loads(str(C['hashes']))
     diff = sorted(k for k in hc if hc[k] != hb.get(k))
-    rows.append(('others', 'objects differing from Step 174: ' + (', '.join(diff) or 'none') + ' (only bumper_rear_skin allowed)', set(diff) <= {SKIN}))
+    rows.append(('others', 'objects differing from Step 176: ' + (', '.join(diff) or 'none') + ' (only bumper_rear_skin and body allowed)', set(diff) <= {SKIN, BODY}))
+    rows += evaluate_r2b(B, C)
+    return rows
+
+
+def lower_edge(V, T, cam, y0):
+    """the lowest image point of the skin's section at y = y0 (x > 60) in a camera: u, v, px per mm of z there"""
+    P = section(V, T, y0); P = P[P[:, 0] > 60]
+    if not len(P):
+        return np.nan, np.nan, np.nan
+    u, v = project(P, cam); i = np.argmax(v); u2, v2 = project(np.array([P[i], P[i] + [0, 0, 1.0]]), cam)
+    return u[i], v[i], abs(v2[1] - v2[0])
+
+
+def evaluate_r2b(B, C):
+    """R2B gates: (a) P2/P5 lower-edge outline, (b) P7 lower profile, (e) owner-rear lower edge ends, (f) the apron"""
+    G, PL = CFG['gates'], CFG['photo_lower']; V, T = C['V'].astype(float), C['T']; rows = []
+    fm = lambda a: ' '.join(f'{s:g}:{x:+.2f}' if np.isfinite(x) else f'{s:g}:n/a' for s, x in zip(PL['stations'], a))
+    worst = 0.0
+    for nm in ('P2', 'P5'):
+        cam = cam_json(PL[nm]['camera']); ph = np.array(PL[nm]['picks'], float); res = []
+        for s in PL['stations']:
+            u, v, pm = lower_edge(V, T, cam, -s + 1.3e-4)
+            res.append((v - np.interp(u, ph[:, 0], ph[:, 1], left=np.nan, right=np.nan)) / pm)
+        res = np.array(res); worst = max(worst, np.nanmax(np.abs(res)) if np.isfinite(res).any() else np.inf)
+        rows.append((f'lower_{nm}', f'(a) {nm} lower-edge outline, model - photo (mm, + = model low) at |y| ' + fm(res) +
+                     f'; worst {np.nanmax(np.abs(res)):.2f} (<= {G["p2p5_tol"]})', np.nanmax(np.abs(res)) <= G['p2p5_tol']))
+    P7 = CFG['p7_profile']; cam = cam_json(P7['camera']); Vl = V[V[:, 1] < 0]; u, v = project(Vl, cam)
+    def prof(shift):
+        out = []
+        for uc, vc in P7['picks']:
+            k = np.abs(u + shift - uc) <= P7['du']
+            out.append((v[k].max() - vc) / P7['px_per_mm'] if k.any() else np.nan)
+        return np.array(out)
+    p0, p1 = prof(0.0), prof(P7['shift_px']); us = np.array([q[0] for q in P7['picks']]); g = us <= P7['gate_u_max']
+    rows.append(('p7_profile', '(b) P7 lower profile incl. the round, model - photo (mm, + = model low) ' +
+                 ' '.join(f'u{int(a)}:{x:+.2f}' for a, x in zip(us, p0)) + f'; worst u <= {P7["gate_u_max"]} {np.nanmax(np.abs(p0[g])):.2f} '
+                 f'(<= {G["p7_profile_tol"]}); end columns u > {P7["gate_u_max"]} = the bumper-end position item (not admitted: P2/P5 '
+                 f'do not show it); with the rear end registered ({P7["shift_px"]:+g} px): ' + ' '.join(f'{x:+.2f}' for x in p1),
+                 np.nanmax(np.abs(p0[g])) <= G['p7_profile_tol']))
+    OR = CFG['owner_rear']; cam = cam_json(OR['camera'])
+    vc = lower_edge(V, T, cam, 1.3e-4)[1]; ends = [(s * sd, lower_edge(V, T, cam, s * sd + 1.3e-4)[1]) for s in OR['ends'] for sd in (-1, 1)]
+    we = max(ends, key=lambda q: q[1] if np.isfinite(q[1]) else -1e9)
+    rows.append(('owner_rear_ends', f'(e) owner-rear camera: lower edge v at the centre {vc:.1f} px, outer ends |y| {OR["ends"][0]:g}-{OR["ends"][-1]:g} '
+                 f'lowest {we[1]:.1f} px at y {we[0]:+g} (end - centre {we[1] - vc:+.1f} px = {(we[1] - vc) / OR["px_per_mm"]:+.2f} mm, <= 0: no lower than the centre)',
+                 we[1] <= vc))
+    # (f) the hidden apron
+    bi, ci = B['body_reg_i'], C['body_reg_i']; same = np.array_equal(bi, ci) and np.array_equal(B['body_n'][:3], C['body_n'][:3])
+    if same:
+        mv = np.linalg.norm(C['body_reg_V'] - B['body_reg_V'], axis=1) > 1e-6
+        vis_c, vis_b = C['body_reg_vis'][:, mv], B['body_reg_vis'][:, mv]
+        per = {str(nm): int(a.sum() + b.sum()) for nm, a, b in zip(C['vis_cams'], vis_c, vis_b) if a.sum() + b.sum()}
+        nvis = int((vis_c.any(0) | vis_b.any(0)).sum()); nopen = int((C['body_reg_open'][mv] & (vis_c.any(0) | vis_b.any(0))).sum())
+        rows.append(('apron_hidden', f'(f) body apron: {int(mv.sum())} vertices moved (lift max {np.max(C["body_reg_V"][mv, 2] - B["body_reg_V"][mv, 2]) if mv.any() else 0:.2f} mm), '
+                     f'visible before or after in {len(C["vis_cams"])} cameras (11 views + 5 photo): {nvis} {per or ""} (== 0)', nvis == 0))
+        rows.append(('apron_open', f'(f) body open edges {int(C["body_open_edges"])} vs Step 176 {int(B["body_open_edges"])} (topology unchanged); '
+                     f'moved open-edge vertices visible: {nopen} (== 0)', int(C['body_open_edges']) == int(B['body_open_edges']) and nopen == 0))
+    else:
+        rows.append(('apron_hidden', '(f) body topology or region differs from Step 176', False))
+    rows.append(('overlap', f'(f) skin x body BVH overlap pairs {int(C["overlap"])} vs Step 176 {int(B["overlap"])} (R2B report base on the Step 175 body: '
+                 f'{G["overlap_s175"]}; <= Step 176)', int(C['overlap']) <= int(B['overlap'])))
+    rows.append(('body_outside', f'(f) body outside the apron region (x >= {CFG["apron"]["x_min"]}, z < {CFG["apron"]["z_top"]}) and H\'s rear region '
+                 f'(z >= {CFG["probe_body"]["h_z"]}, x >= {CFG["probe_body"]["h_x"]}, {int(C["body_n"][3])} vertices) hash-identical to Step 176: '
+                 f'{str(C["body_hash_outside"]) == str(B["body_hash_outside"])}, {str(C["body_hash_h"]) == str(B["body_hash_h"])}; apron region found: {int(C["body_n"][4])} vertices',
+                 str(C['body_hash_outside']) == str(B['body_hash_outside']) and str(C['body_hash_h']) == str(B['body_hash_h']) and int(C['body_n'][4]) > 0))
     return rows
 
 
