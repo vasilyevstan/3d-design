@@ -1,0 +1,172 @@
+{
+ "note": "C2 packet H (scripts/wheelform.py): wheel windows reshaped as squared trapezoids by one smooth 2-D field per wheel face, plus the rear-track rider. Model mm; R = rim radius 7.0; window numbers are for the outboard (front) edge of each aperture, measured from the wheel centre. y = |y| on both sides.",
+ "R": 7.0,
+ "centre_xz": {
+  "F": [
+   -48.978,
+   9.264
+  ],
+  "R": [
+   38.322,
+   9.264
+  ]
+ },
+ "disc": {
+  "F": "disc_F",
+  "R": "disc_R"
+ },
+ "wall_material": "Wheel silver wall",
+ "flat_ny": 0.975,
+ "windows": 5,
+ "shape": {
+  "cand": {
+   "r_out": 6.03,
+   "r_in": 3.98,
+   "spoke_half": 1.378,
+   "rc_in": 0.3,
+   "rc_out": 0.1,
+   "draft_deg": 35.0,
+   "draft_band": 0.14,
+   "draft_end": 0.03
+  },
+  "ctlflat": {
+   "r_out": 6.03,
+   "r_in": 3.98,
+   "spoke_half": 1.378,
+   "rc_in": 0.3,
+   "rc_out": 0.1,
+   "draft_deg": 0.0,
+   "draft_band": 0.14,
+   "draft_end": 0.03
+  },
+  "ctl065": {
+   "r_out": 4.55,
+   "r_in": 3.85,
+   "half_deg": 17.1,
+   "rc": 0.1
+  }
+ },
+ "field": {
+  "hub_r": 2.75,
+  "rim_r": 6.05,
+  "layer_y": 25.42,
+  "max_anchor": 700,
+  "outer_remap": true,
+  "untangle": false,
+  "band_r0": 5.745
+ },
+ "track": {
+  "move_y": 0.375,
+  "objects": [
+   "disc_R",
+   "rim_R",
+   "tyre_R",
+   "wheel_back_R",
+   "nut_R0",
+   "nut_R1",
+   "nut_R2",
+   "nut_R3",
+   "nut_R4",
+   "nut_well_R0",
+   "nut_well_R1",
+   "nut_well_R2",
+   "nut_well_R3",
+   "nut_well_R4"
+  ],
+  "target": 47.42,
+  "tol": 0.05,
+  "clear_min": 0.3,
+  "arch_objects": [
+   "body",
+   "liner_R"
+  ]
+ },
+ "gate": {
+  "fraction_band": [
+   0.55,
+   0.8
+  ],
+  "dark_L": 95,
+  "tol_side": 0.03,
+  "tol_front": 0.04,
+  "photo_side": {
+   "front": 0.39,
+   "rear": 0.35
+  },
+  "boxes": {
+   "photo-side": {
+    "front": [
+     560,
+     1180,
+     1060,
+     1560
+    ],
+    "rear": [
+     2330,
+     1200,
+     2830,
+     1580
+    ]
+   },
+   "photo-front": [
+    1150,
+    1150,
+    1700,
+    1820
+   ]
+  },
+  "rim_d_tol": 0.1,
+  "rim_mm": 7.058,
+  "spoke_mm": 2.93,
+  "spoke_tol": 0.15,
+  "spoke_at_R": [
+   0.62,
+   0.7,
+   0.78,
+   0.84
+  ],
+  "edge_ratio": 3.0,
+  "outer_mm": 6.1,
+  "outer_tol": 0.2,
+  "ring_max": 0.1,
+  "inner_mm": 4.06,
+  "inner_tol": 0.2,
+  "bright_band": [
+   0.76,
+   0.88
+  ],
+  "bright_min": 0.3,
+  "ctl_must_fail": {
+   "c318": [
+    "b",
+    "b2",
+    "d"
+   ],
+   "s178": [
+    "b",
+    "b2",
+    "e",
+    "a"
+   ],
+   "ctlflat": [
+    "e"
+   ],
+   "ctl065": [
+    "b",
+    "b2",
+    "d",
+    "a"
+   ]
+  }
+ },
+ "floor_band": {
+  "object": "wheel_back_%s",
+  "r0": 5.6,
+  "r1": 6.1,
+  "segments": 120,
+  "proud": 0.005,
+  "uv": "wheelrelief",
+  "u": 0.6,
+  "draft_deg": 35.0
+ }
+}

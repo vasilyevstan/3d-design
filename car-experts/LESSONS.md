@@ -630,3 +630,6 @@ of the matching section, with the candidate and the evidence.
   top of the bumper to the model's chrome strip; matched like for like it was within 0.2 mm, so the build was dropped.
 - **Chained local warps converge on the invisible (R65).** Steps 165–174 moved the rear by ≤ 0.8 mm each through eight
   chained scripts and the owner saw no change; collapse such a chain into one region script and change its curves.
+- **A darkness threshold on a lit recess measures shading, not its outline.** A wheel build tuned to the photograph's
+  dark share squared the windows short of the rim and left a flat ring, because the photograph's lit outer wall reads
+  light. Pair every fraction gate with an outline gate and a control that has the right outline but the wrong shading.
