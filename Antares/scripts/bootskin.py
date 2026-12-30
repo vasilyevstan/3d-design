@@ -1,25 +1,27 @@
-"""Boot skin (R65 cycle 4, REVIEW.md Step 184): the boot end, both rear quarters and the lid's rear face get one clean
-new skin over the old body.
+"""Boot skin (REVIEW.md Steps 184-185): the boot end, both rear quarters and the lid's rear face get one clean new skin
+over the old body.
 
-    Blender -b IN.blend --python-exit-code 1 -P scripts/bootskin.py -- build OUT.blend [a|ctl_none] [--report OUT.json]
+    Blender -b IN.blend --python-exit-code 1 -P scripts/bootskin.py -- build OUT.blend [a|s184|ctl_none] [--report OUT.json]
 
 Needs scipy and scikit-image in Blender's Python: set ANTARES_BPYLIB to a directory made once with
     <Blender's python3> -m pip install --target DIR --no-deps scipy scikit-image lazy_loader
 
-Target solid T (lead ruling): the deck between the lid shut lines, a flat shoulder facet falling ~50 deg from U (|y| 23.4)
-to a crisp crease C at lamp-top height (z 27.4), a straight flank from the skin at z 24 to C, and a rear face x <= x_r(|y|)
-whose straight hip runs from the lid corner (70.6, 21.5, 31.1) over the knee (70.5, 23.4, 31.0) to the lamp's outer top
-corner (69.8, 25.6, 27.6). The old body had a 4-10 mm chamfer there (rear face at z 31: x 66.3 at |y| 23, 60.8 at |y| 24).
-The deck is the old deck, fitted per |y| column by one quadratic aft of x 60, so the lid's rear edge is T's own 1.0 mm
-rounding and runs straight across.
+Target solid T: the deck between the lid shut lines; on each rear quarter a convex rolled shoulder (Step 185, round 21
+R67) that leaves the deck tangent at U (|y| 23.4, z 32.4-32.55 over x 50-60, falling to 30.8 at x 72) and turns down as
+one cubic into a crisp crease C at lamp-top height (z 27.4, radius 0.26, entry slope -3.2); a straight flank from the skin
+at z 24 to C; and a rear face x <= x_r(|y|) whose straight hip runs from the lid corner (70.6, 21.5, 31.1) over the knee
+(70.5, 23.4, 31.0) to the lamp's outer top corner (69.8, 25.6, 27.6). Variant s184 is Step 184's flat shoulder facet
+(chord U-C, about 52 deg) with the sky lobe in the paint. The old body had a 4-10 mm chamfer there (rear face at z 31:
+x 66.3 at |y| 23, 60.8 at |y| 24). The deck is the old deck, fitted per |y| column by one quadratic aft of x 60, so the
+lid's rear edge is T's own 1.0 mm rounding and runs straight across.
 Field F = (1 - w) D_old + w D_T on a 0.1 mm grid per side (|y| 0-29.5); the patch is its zero level (marching cubes) where
 w > w_min, with shading normals from grad F. w is 1 on the quarters, the hips and the whole rear face of the lid; it fades
-to the old body only where the two agree (the shoulder forward of x 53, the deck at |y| 14.5-17.5 and x 66-68, the flank
-at z 24.6-25.2), and the patch is cut at the lamp tops. The old skin under the patch is removed; under its fading edges it
-is sunk below F (at most 0.5 mm). The lid shut-line strips are laid straight in plan (|y| from x 54 to 21.4 at x 70) and
-onto the new surface. The quarter facets' paint gets a soft sky lobe (paint2_lobe, faded in over x 48.6-58) so they read
-bright as in the owner's rear-left photograph; the lid keeps the plain paint. Variant ctl_none is the no-op control.
-Run after finish5.py and before paint2.py.
+to the old body over x 45.5-54 on the shoulder, over |y| 13-18.5 and x 62-68 on the deck and over z 23.6-24.4 on the
+flank, and the patch is cut at the lamp tops. Where w is small the patch takes the old skin's own shading normals
+(nblend) and the old skin is sunk under it gradually (sink_k), so the hand-off shows no ridge and no outline on the lid.
+The old skin under the patch is removed; under its fading edges it is sunk below F (at most 0.5 mm). The lid shut-line
+strips are laid straight in plan (|y| from x 54 to 21.4 at x 70) and onto the new surface. Variant ctl_none is the no-op
+control. Run after finish5.py and before paint2.py.
 """
 import json, math, os, sys
 if os.environ.get('ANTARES_BPYLIB'):
@@ -43,9 +45,11 @@ CFG = dict(
     xr_y=[0, 15, 19, 21.5, 23.4, 25.6, 28.0], xr_x=[72.25, 71.8, 71.1, 70.6, 70.5, 69.8, 69.0],
     xs0=54.0, ys1=21.4, h=0.1, box=(43.0, 74.5, 0.0, 29.5, 22.5, 35.5), wr=(66.0, 68.0), lf_xr=(66.6, 67.4),
     wx=(48.6, 53.0), wy=(14.5, 17.5), wz=(23.6, 24.4), pin=(0.02, 0.15), zl_lamp=27.27, xl=(66.15, 66.4), fin_dot=0.3, lf_x=(64.5, 66.2), lf_z=(27.25, 27.75), zl_trim=27.62, dt_cut=(1.2, 2.2), w_min=0.03, sink=0.25,
-    outer_dot=0.25, lift=0.05, lobe=(42.0, 72.5, 0.40), lobe_bins=64, lobe_x=(48.6, 58.0), lean=-0.2, z_lean=28.6, rH_in=1.0, line_hw=0.13, sink0=0.03, band=1.2, sur=(0.3, 2.5), sink_cap=0.5, cover_w=0.5,
+    outer_dot=0.25, lift=0.05, lobe=(42.0, 72.5, 0.40), lobe_bins=64, lobe_x=(48.6, 58.0), lean=-0.2, z_lean=28.6, rH_in=1.0, xs_line=48.6, roll=None, sink_k=2.0, nblend=0.0, line_hw=0.13, sink0=0.03, band=1.2, sur=(0.3, 2.5), sink_cap=0.5, cover_w=0.5,
     lines=['seam_core', 'shut_gap'], lamps=['tail_lamp_p1_lens', 'tail_panel_p1_lens', 'tail_lamp_side_trim'])
-VARIANTS = {'a': {}, 'ctl_none': dict(off=True)}
+S185 = dict(roll=(1.0, 3.2), zU=[32.4, 32.4, 32.55, 32.40, 32.06, 31.56, 30.8], lobe=(42.0, 72.5, 0.0), wx=(45.5, 54.0), w_min=0.005,
+            wr=(62.0, 68.0), wy=(13.0, 18.5), sink_k=6.0, nblend=0.35)
+VARIANTS = {'a': S185, 's184': {}, 'ctl_none': dict(off=True)}
 
 
 def sstep(a, b, v):
@@ -71,6 +75,9 @@ def main():
         bpy.ops.wm.save_as_mainfile(filepath=out); print('BOOTSKIN off'); return
     body = bpy.data.objects['body']; me = body.data
     co = arr(me, 'vertices', 'co', len(me.vertices)); nv = arr(me, 'vertices', 'normal', len(me.vertices))
+    if C['nblend'] > 0:   # the old skin's rendered normals per vertex, for the patch's hand-off shading
+        cnl = arr(me, 'corner_normals', 'vector', len(me.loops)); lvi = arr(me, 'loops', 'vertex_index', len(me.loops), k=1, dt=np.int64)
+        ncv = np.zeros((len(me.vertices), 3)); np.add.at(ncv, lvi, cnl); ncv /= np.maximum(np.linalg.norm(ncv, axis=1), 1e-9)[:, None]
     me.calc_loop_triangles(); tri = arr(me, 'loop_triangles', 'vertices', len(me.loop_triangles), dt=np.int64)
     zb = (co[:, 0] > 38) & (co[:, 2] > 22.0)
     bvh = BVHTree.FromPolygons(co.tolist(), tri[zb[tri].all(1)].tolist())
@@ -115,6 +122,16 @@ def main():
         my, mz = cz - fz0, -(cy - fy0); mm = np.hypot(my, mz); d3 = (my * (ay - fy0) + mz * (z - fz0)) / mm
         d4 = x - xr_(ay) - C['lean'] * (z - C['z_lean']) * (1 - sstep(17.0, 21.0, ay))
         rH = C['rH_in'] + (C['rH'] - C['rH_in']) * sstep(15.0, 19.5, ay)
+        if C['roll']:   # convex shoulder: one cubic from U (tangent to the deck) into the crease at slope -end_slope
+            amount, end_slope = C['roll']; wid = cy - uy; drop = uz - cz; t = (ay - uy) / wid
+            slope0 = np.maximum(0, (ztop(x, np.zeros_like(ay) + uy - .05) - uz) / .05)
+            m0 = np.clip(slope0 * wid / drop, 0, .35); m1 = np.clip(end_slope * wid / drop, 1.65, 2.90 - 2 * m0)
+            a2 = 3 - 2 * m0 - m1; a3 = 1 - m0 - a2; tt = np.clip(t, 0, 1)
+            eta = m0 * tt + a2 * tt ** 2 + a3 * tt ** 3 + m1 * np.maximum(t - 1, 0); der = m0 + 2 * a2 * tt + 3 * a3 * tt ** 2
+            q = amount * eta + (1 - amount) * t; slope = drop / wid * (amount * der + (1 - amount))
+            roll = (z - (uz - drop * q)) / np.hypot(1, slope)
+            upper = np.where(t < 0, d1, roll) if amount >= 1 else rnd_int(d1, roll, C['rU'])
+            return rnd_int(rnd_int(upper, d3, C['rC']), d4, rH)
         return rnd_int(rnd_int(rnd_int(d1, d2, C['rU']), d3, C['rC']), d4, rH)
 
     # outer skin of the zone (normals agree with T's outward gradient), grooves excluded
@@ -129,6 +146,7 @@ def main():
     dln = cKDTree(lpts).query(p)[0]
     outer = ((nv[zi] * g).sum(1) > C['outer_dot']) | ((dln < 0.6) & ((nv[zi] * g).sum(1) > -0.3))
     op, on = p[outer], nv[zi][outer]
+    on_r = ncv[zi][outer] if C['nblend'] > 0 else None
     kd_o = cKDTree(op); R['outer_pts'] = int(len(op))
     okeep = np.zeros(len(co), bool); okeep[zi[outer]] = True
     otri = tri[okeep[tri].all(1)]
@@ -195,6 +213,9 @@ def main():
         vv = vv[used]; ff = remap[ff]; idx = idx[used]
         gF = np.stack([map_coordinates(np.gradient(F, axis=k), idx.T, order=1) for k in range(3)], 1); gF[:, 1] *= sg
         nrm = gF / np.maximum(np.linalg.norm(gF, axis=1), 1e-9)[:, None]
+        if C['nblend'] > 0:
+            sb = sstep(0.0, C['nblend'], map_coordinates(W, idx.T, order=1))[:, None]
+            nrm = (1 - sb) * on_r[kd_o.query(vv)[1]] + sb * nrm; nrm /= np.maximum(np.linalg.norm(nrm, axis=1), 1e-9)[:, None]
         fn = np.cross(vv[ff[:, 1]] - vv[ff[:, 0]], vv[ff[:, 2]] - vv[ff[:, 0]])
         if (fn * nrm[ff].mean(1)).sum(1).mean() < 0: ff = ff[:, ::-1]
         patches.append((vv, ff, nrm)); R['faces_%+d' % sg] = int(len(ff))
@@ -217,7 +238,7 @@ def main():
     # sink the old skin under the patch
     inz = (co[:, 0] > x0) & (co[:, 0] < x1) & (np.abs(co[:, 1]) > y0) & (np.abs(co[:, 1]) < y1) & (co[:, 2] > z0) & (co[:, 2] < z1)
     vi = np.nonzero(inz)[0]; q = co[vi].copy()
-    Wq = sample(q, 'W')[0]; need = np.where(Wq > C['w_min'], C['sink0'] * sstep(C['w_min'], 2 * C['w_min'], Wq) + C['sink'] * sstep(0.0, 0.2, Wq), 0.0)
+    Wq = sample(q, 'W')[0]; need = np.where(Wq > C['w_min'], C['sink0'] * sstep(C['w_min'], C['sink_k'] * C['w_min'], Wq) + C['sink'] * sstep(0.0, 0.2, Wq), 0.0)
     moved = np.zeros(len(vi), bool)
     for it in range(3):
         Fq, gq = sample(q, 'F'); gn = gq / np.maximum(np.linalg.norm(gq, axis=1), 1e-9)[:, None]
@@ -239,14 +260,14 @@ def main():
     # old lid shut-line pieces under the patch are removed; a new dark ribbon runs on the new surface
     for o in lines:
         lm = o.data; lc = arr(lm, 'vertices', 'co', len(lm.vertices)); act = sample(lc, 'W')[0] > 0.5 * C['w_min']
-        act &= (lc[:, 0] > C['wx'][0]) & (np.abs(lc[:, 1]) > C['wy'][0])
+        act &= (lc[:, 0] > C['xs_line']) & (np.abs(lc[:, 1]) > C['wy'][0])
         bm = bmesh.new(); bm.from_mesh(lm); bm.verts.ensure_lookup_table()
         dead = [f for f in bm.faces if any(act[v.index] for v in f.verts)]
         bmesh.ops.delete(bm, geom=dead, context='FACES'); bm.to_mesh(lm); bm.free(); lm.update()
         R['deleted_' + o.name] = len(dead)
     RV, RF = [], []
     for sg in (1, -1):
-        xa, xb = C['wx'][0], 72.8; ya, yb = 20.74, C['ys1']
+        xa, xb = C['xs_line'], 72.8; ya, yb = 20.74, C['ys1']
         d2 = np.array([16.0, yb - ya]); d2 /= np.linalg.norm(d2)
         p0 = np.array([C['xs0'], ya]); s0 = (xa - C['xs0']) / d2[0]; s1 = (xb - C['xs0']) / d2[0]
         ss = np.arange(s0, s1, 0.02); zz = np.arange(27.3, 34.5, 0.02)

@@ -668,3 +668,18 @@ of the matching section, with the candidate and the evidence.
 - **A shading lobe goes only where the photograph is bright.** A sky lobe on the whole patch also lit the lid's rear
   edge; restricted to the quarter facets (outside the shut lines) it kept the lid's look, and stepped bins showed as
   stripes until the fade-in used 64 smoothstep bins.
+
+## Round 21, R67: rolled boot shoulder
+
+- **A tone check cannot prove a form.** Step 184 was accepted on an evenly bright facet over a dark flank in the owner's
+  rear-left photograph; under a broad sky a convex roll gives the same numbers. Gate a shape on its cross-section (ray-cast
+  bow at fixed chords and the normal's turn), on registered photo outlines, and on its joins; keep tone as a separate check.
+- **Give every gate a negative control that is the wrong shape, not only the old build.** A lifted but still flat shoulder
+  matched the outlines as well as the roll; only the section row rejected it.
+- **A blended patch's edge shows through its shading normals, not its position.** Step 184's patch met the old body within
+  0.1 mm but its own field normals drew a ridge behind the door and an outlined panel on the lid. Fading the patch's normals
+  to the old skin's rendered normals where its weight is small, and sinking the old skin under it gradually, cut the worst
+  join kink from 34.6 deg to 3.9 deg (Step 185).
+- **Report a publish as one cycle, not the end.** The owner asked why the work stopped after Step 184; restart the next
+  cycle in the same turn as the publish.
+

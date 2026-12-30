@@ -18098,3 +18098,85 @@ corner, which this step replaces with these:
   than the photographs' by the shape critic's measure.
 
 **NOT JUDGED:** Printing; owner acceptance.
+
+## Step 185: rear quarters rebuilt as rolled shoulders, R67 study
+
+[Before and after: the owner's view, high rear left, the rear-left and rear-right photographs' cameras and the direct rear](views/r20/boot-c5.jpg)
+
+After Step 184 the owner wrote "it is better but the trunc shape is
+wrong - why did you stop?". A challenger and the shape critic attacked
+Step 184 independently, and the lead ruled on their findings:
+- Step 184's acceptance check (an evenly bright facet over a dark flank
+  in the rear-left photograph's camera) cannot tell a flat facet from a
+  rolled shoulder: under one broad sky a convex roll scores the same
+  (spread 0, contrast 128 L). Re-run unrounded, Step 184 scored spread
+  0.60 and 0.84 L, not 0. The check is dropped as a shape test.
+- Against the background, the far quarter's outline in the two
+  rear-left photographs (one joint camera fit) lies above Step 184's by
+  0.40–0.64 mm at x 55, 0.61–0.64 mm at x 60 and 0.73–0.87 mm at x 65
+  (1.3–2.8 cm real); the side photograph fits the centre deck within
+  0.08 mm. Step 184's quarter was a plane to within 0.01 mm, about 52°
+  from horizontal.
+- The rear-right photograph's camera puts the far tail lamps' tops
+  2.4–2.7 mm too low, so no boot height is taken from it alone.
+- Behind each rear door Step 184's new skin met the old body with a
+  kink of up to 34.6° (step 0.12 mm), and on the lid its fading edge
+  drew an outlined panel.
+
+**Change:** `scripts/bootskin.py` (default variant `a`) replaces each
+quarter's flat facet with one convex cubic from the lid's side edge U
+(|y| 23.4), tangent to the deck there, down into the crease at lamp-top
+height (z 27.4, radius 0.26, entry slope −3.2). U stands at z 32.40,
+32.40, 32.55, 32.40, 32.06, 31.56 and 30.80 at x 44, 50, 55, 60, 65,
+68 and 72: up to 0.66 mm higher than Step 184's at x 65 and unchanged
+ahead of x 50. The skin now fades in over x 45.5–54 on the shoulder and
+over |y| 13–18.5 and x 62–68 on the deck (w_min 0.005). Where its weight
+is small it takes the old skin's own rendered normals, and the old skin
+is sunk under it gradually. The sky band in the quarter paint is
+removed; the roll's own shading now reads bright at the top and dark
+at the crease. The hip (radius 1.0), the lid's rear face, the shut
+lines and the lamps are unchanged. Variant `s184` rebuilds Step 184.
+
+Checks (both sides, same rays and cameras for every build):
+
+| Check | Limit | Step 184 | Step 185 |
+|---|---|---|---|
+| Section: largest bow error at x 55/60/65 against the target; least normal turn down the shoulder | ≤ 0.20 mm and ≥ 30° | 1.021 mm, 16.9° (fail) | 0.033 mm, 40.5° |
+| Outline in the two rear-left photographs' cameras, worst of x 55/60/65 | ≤ 0.50 mm | 0.871 mm (fail) | 0.288 mm |
+| Centre deck in the side photograph's camera | ≤ 0.25 mm | 0.097 mm | 0.097 mm |
+| Joins: largest step and kink across the skin's edges (behind the door, deck sides, deck aft) | ≤ 0.06 mm and ≤ 5° | 0.183 mm, 34.6° (fail) | 0.005 mm, 3.9° |
+
+Controls: a lifted but still flat shoulder matches the outlines (0.34
+mm) and fails the section row (0.82 mm, 9.7°); a 0.15 mm lip added to
+Step 185's join fails the join row (0.29 mm, 56.7°). Hashes against
+Step 184: only `body`, `boot_skin`, `boot_shut`, `seam_core` and
+`shut_gap` changed; every other object, material and node tree is
+identical, and every body vertex outside the boot zone (x < 40 or
+z < 21) is unmoved. The repository build is identical, object by
+object, to the gated candidate.
+
+**Review:** the challenger and the shape critic reported independently,
+the lead ruled (lifted convex section, hip radius kept at 1.0, sky band
+removed, lid crest left as the side photograph fits it) and the
+conductor compared each candidate with the photographs in the owner's
+view and the photographs' cameras. A bowed variant with a 2.2 mm hip
+was rejected (a concave band, curled lid corners). No blind panel
+review was run for this step.
+
+**Source:** `Exterior-study.blend`, with Step 185, 81 meshes and 11
+cameras. It was repacked losslessly to 70.6 MB. SHA-256: `d27b819d1ec1dc42018a029b9d9985fad795c0c4550aa06519be46957c8f59a2`.
+
+**STILL-WRONG:** Step 184's items stand, except the step where each
+facet started behind the rear door shut and the deck crown (no
+photograph measures it), which this step replaces with these:
+- A faint hairline remains on the lid where the new skin fades into the
+  old deck (about |y| 13–18.5 and x 62–68), much fainter than Step
+  184's outlined panel.
+- The hip keeps its 1.0 mm rounding; the photographs suggest a softer
+  outer turn (about 1 mm of projected taper in the rear-right and green
+  pictures), but no view that shows the hip measures its radius.
+- The fleck at each lamp's front top corner and the dot ahead of the
+  lamp were not re-checked.
+
+**NOT JUDGED:** Printing; owner acceptance.
+
