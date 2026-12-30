@@ -682,4 +682,12 @@ of the matching section, with the candidate and the evidence.
   join kink from 34.6 deg to 3.9 deg (Step 185).
 - **Report a publish as one cycle, not the end.** The owner asked why the work stopped after Step 184; restart the next
   cycle in the same turn as the publish.
-
+- **Compressing a sloped surface sharpens it.** Moving the deck forward by D over a ramp s(x) squeezes it by c = 1 - D s'(x)
+  and raises its curvature by about 1/c^2; a 1.35 mm pull over 58-71 drew a slope wave on the lid. Use the longest ramp the
+  zone allows and the smallest pull that clears the outline (Step 186: 1.20 mm over x 58-74).
+- **A per-lane lift needs a smooth roll-off into the fixed neighbour.** Levelling the lid's edge to |y| 16 and stopping it by
+  |y| 20 dropped it 0.8 mm across three lanes into the unchanged hip, a hook at each corner; a monotone roll over |y| 14-21
+  removed it.
+- **Moving one surface can expose a hidden one.** The old body's centreline sat 0.005-0.018 mm proud of the new lid skin;
+  harmless until the deck moved and the smoothness gate saw it. Probe which object owns each ray before trusting a curvature
+  failure, and sink only what lies inside the new patch.

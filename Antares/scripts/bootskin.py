@@ -1,7 +1,7 @@
-"""Boot skin (REVIEW.md Steps 184-185): the boot end, both rear quarters and the lid's rear face get one clean new skin
+"""Boot skin (REVIEW.md Steps 184-186): the boot end, both rear quarters and the lid's rear face get one clean new skin
 over the old body.
 
-    Blender -b IN.blend --python-exit-code 1 -P scripts/bootskin.py -- build OUT.blend [a|s184|ctl_none] [--report OUT.json]
+    Blender -b IN.blend --python-exit-code 1 -P scripts/bootskin.py -- build OUT.blend [a|s185|s184|ctl_none] [--report OUT.json]
 
 Needs scipy and scikit-image in Blender's Python: set ANTARES_BPYLIB to a directory made once with
     <Blender's python3> -m pip install --target DIR --no-deps scipy scikit-image lazy_loader
@@ -13,7 +13,10 @@ at z 24 to C; and a rear face x <= x_r(|y|) whose straight hip runs from the lid
 (70.5, 23.4, 31.0) to the lamp's outer top corner (69.8, 25.6, 27.6). Variant s184 is Step 184's flat shoulder facet
 (chord U-C, about 52 deg) with the sky lobe in the paint. The old body had a 4-10 mm chamfer there (rear face at z 31:
 x 66.3 at |y| 23, 60.8 at |y| 24). The deck is the old deck, fitted per |y| column by one quadratic aft of x 60, so the
-lid's rear edge is T's own 1.0 mm rounding and runs straight across.
+lid's rear edge is T's own 1.0 mm rounding and runs straight across. Step 186 (variant a): aft of x 68 the deck runs on
+straight at its own slope (deck_lin) instead of the quadratic's droop, and the centre rounding of the rear edge is 0.35 mm
+(rH_in), so the lid ends in a crisp edge over a taller rear face; tailwarp.py then sets its height and position.
+Variant s185 is Step 185.
 Field F = (1 - w) D_old + w D_T on a 0.1 mm grid per side (|y| 0-29.5); the patch is its zero level (marching cubes) where
 w > w_min, with shading normals from grad F. w is 1 on the quarters, the hips and the whole rear face of the lid; it fades
 to the old body over x 45.5-54 on the shoulder, over |y| 13-18.5 and x 62-68 on the deck and over z 23.6-24.4 on the
@@ -21,7 +24,7 @@ flank, and the patch is cut at the lamp tops. Where w is small the patch takes t
 (nblend) and the old skin is sunk under it gradually (sink_k), so the hand-off shows no ridge and no outline on the lid.
 The old skin under the patch is removed; under its fading edges it is sunk below F (at most 0.5 mm). The lid shut-line
 strips are laid straight in plan (|y| from x 54 to 21.4 at x 70) and onto the new surface. Variant ctl_none is the no-op
-control. Run after finish5.py and before paint2.py.
+control. Run after finish5.py and before paint2.py; Step 186 runs tailwarp.py after paint2.py.
 """
 import json, math, os, sys
 if os.environ.get('ANTARES_BPYLIB'):
@@ -49,7 +52,8 @@ CFG = dict(
     lines=['seam_core', 'shut_gap'], lamps=['tail_lamp_p1_lens', 'tail_panel_p1_lens', 'tail_lamp_side_trim'])
 S185 = dict(roll=(1.0, 3.2), zU=[32.4, 32.4, 32.55, 32.40, 32.06, 31.56, 30.8], lobe=(42.0, 72.5, 0.0), wx=(45.5, 54.0), w_min=0.005,
             wr=(62.0, 68.0), wy=(13.0, 18.5), sink_k=6.0, nblend=0.35)
-VARIANTS = {'a': S185, 's184': {}, 'ctl_none': dict(off=True)}
+S186 = dict(S185, rH_in=0.35, deck_lin=68.0)
+VARIANTS = {'a': S186, 's185': S185, 's184': {}, 'ctl_none': dict(off=True)}
 
 
 def sstep(a, b, v):
@@ -94,6 +98,13 @@ def main():
         ok = fq & ~np.isnan(S[:, j])
         if ok.sum() > 10:
             S[:, j] = np.where(bl_ > 0, (1 - bl_) * np.nan_to_num(S[:, j]) + bl_ * np.polyval(np.polyfit(xs[ok], S[ok, j], 2), xs), S[:, j])
+    if C.get('deck_lin'):   # Step 186: the deck runs straight (its own slope at x_l) into the rear edge instead of the quadratic's droop
+        xl = float(C['deck_lin']); il = int(round((xl - xs[0]) / hx)); m = xs > xl; R['deck_lin'] = {}
+        for j in range(len(ys)):
+            if np.isnan(S[il - 2:il + 1, j]).any(): continue
+            sl = (S[il, j] - S[il - 2, j]) / (2 * hx); old = S[m, j].copy()
+            S[m, j] = S[il, j] + sl * (xs[m] - xl)
+            if j % 8 == 0: R['deck_lin'][str(ys[j])] = {'slope': round(float(sl), 3), 'lift_x72': round(float(np.interp(72.0, xs[m], S[m, j] - old)), 3)}
     s_d = S[:, -1].copy(); ok = ~np.isnan(s_d); s_d = np.interp(xs, xs[ok], s_d[ok])
     kk = np.exp(-0.5 * (np.arange(-8, 9) * hx / 0.5) ** 2); kk /= kk.sum()
     s_d = np.convolve(np.pad(s_d, 8, mode='edge'), kk, mode='valid')

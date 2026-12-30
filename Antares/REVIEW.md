@@ -18180,3 +18180,100 @@ photograph measures it), which this step replaces with these:
 
 **NOT JUDGED:** Printing; owner acceptance.
 
+
+## Step 186: boot lid ends in a level, crisp edge over a taller rear face, R68 study
+
+[Before and after: the owner's view, high rear left, the rear-left and rear-right photographs' cameras, the direct rear and the side](views/r20/boot-c7.jpg)
+
+After Step 185 the owner wrote again "it is better but the trunc shape
+is wrong - why did you stop?". The shape critic and a challenger
+measured Step 185 against the green direct-rear picture and the side,
+rear-left and rear-right photographs' cameras, and the lead ruled
+(binding, with gates and negative controls) on these findings:
+- In the side photograph's camera the whole tail above the bumper stood
+  too far aft: the lamp faces by 0.80–1.89 mm and the rear edge by
+  0.95–2.14 mm (3–7 cm real), most at the lamps' bottom.
+- In the direct rear picture the lid ends in a crisp, level, straight
+  edge over a tall, flat face: the face above the lamps is about 0.45
+  of the lamp's height. Step 185's was 0.35–0.39: its deck drooped
+  0.2–0.4 mm over the last few millimetres (one quadratic per column)
+  and its rear edge was rounded over 1.0 mm.
+
+**Change:** `scripts/bootskin.py` (default variant `a`, Step 186) runs
+the deck straight on at its own slope aft of x 68 instead of the
+quadratic's droop, and rounds the lid's rear edge at the centre with
+0.35 mm instead of 1.0 mm (still 1.0 mm at the hip). A new
+`scripts/tailwarp.py`, run after `paint2.py`, then moves every tail
+object above the bumper (body, boot skin, shut lines, lid trim, tail
+lamps and panel):
+- forward by a smooth profile over the height: 1.90 mm (6 cm real) at
+  the lamps' bottom, about 1.0 mm (3 cm) at their top and 1.20 mm
+  (4 cm) along the lid. The faces take it in over x 65–70, the deck
+  over x 58–74; the bumper, exhaust and wheels do not move;
+- the lid's end up by up to 0.19 mm, so its rear edge stands level at
+  z 31.27–31.37 out to |y| 16 and then rolls smoothly into the
+  unchanged hip at |y| 21.
+
+The old body's centreline, 0.005–0.018 mm proud of the lid skin at
+x 63–67 since Step 184, is sunk 0.05 mm under the skin inside the
+patch. Variant `s185` rebuilds Step 185.
+
+Checks (same rays and cameras for every build):
+
+| Check | Limit | Step 185 | Step 186 |
+|---|---|---|---|
+| Lid top line in the side photograph's camera, x 52–70 | ≤ 0.50 mm | 0.458 mm | 0.278 mm |
+| Deck forward of x 62 unchanged | ≤ 0.10 mm | 0 | 0.016 mm |
+| Rear edge in the side photograph's camera, z 19–30 | ≤ 0.50 mm | 2.142 mm (fail) | 0.370 mm |
+| Lamp faces in the side photograph's camera, \|y\| 17.6, z 20–27 | ≤ 0.25 mm | 1.887 mm (fail) | 0.162 mm |
+| Rear edge rounding at \|y\| 0, 8, 14: a crisp but not sharp turn | 5 of 5 lanes | 0 of 5 (fail) | 5 of 5 |
+| Face above the lamps in the two rear-left photographs' cameras | ≥ 3.85 mm | 3.142 mm (fail) | 3.953 mm |
+| Shut-line knee and foot against those photographs, regression | ≤ 0.40 mm | — | 0.128 / 0.032 mm |
+| Level edge: 65° point height over \|y\| 0–16 | spread ≤ 0.20 mm | 0.191 mm | 0.092 mm |
+| Face above the lamps, as a share of the lamp's height, every lane | 0.40–0.52 | 0.354–0.387 (fail) | 0.437–0.464 |
+| Joins: largest step and kink across the skin's edges | ≤ 0.06 mm and ≤ 5° | 0.005 mm, 3.9° | 0.005 mm, 3.9° |
+| Lid smoothness at x 55–70: tangent jump per 0.25 mm | ≤ 0.75° | 0.558° | 0.709° |
+| Side corner outline in the side photograph's camera, rays 32–45° | ≤ 0.35 mm | 0.740 mm (fail) | 0.509 mm, OPEN |
+
+Controls: a level edge alone (an earlier candidate with the lid's end
+domed up, spread 0.55 mm) fails the level row; Step 185 fails the
+face-share row; a sharp-cut edge fails the rounding row (0.05 mm arc);
+moving the lamps with the older rake fails the lamp-placement check
+(0.21 mm); without the centreline sink the old body pokes through the
+lid skin (up to 0.0055 mm) and the smoothness row fails. The warp's
+smallest Jacobian determinant is 0.43, so it folds nothing (print
+checks are reported only; they belong to Phase B). Forward of x 58
+every visible surface is unchanged: the bumper, exhaust and every
+other object are identical, and the only body vertices that moved there
+(14, by at most 0.065 mm, on the flanks at x 50–53) lie 0.28–0.40 mm
+under the boot skin. The repository build is identical, object by
+object, to the gated candidate (0.000000 mm, 0.0000°).
+
+**Review:** the shape critic and the challenger wrote the gates and
+reported independently; the lead ruled (level crisp edge, taller face,
+tail moved forward) and accepted four measured deviations from its
+first numbers: a 1.20 mm forward pull on the lid instead of 1.35 (1.35
+broke the lid's smoothness and moved the shut-line knee 0.69 mm), the
+deck ramp over x 58–74 instead of 58–71 (keeps everything ahead of x 58
+fixed), a lift that rolls into the hip instead of stopping at |y| 20
+(the stop drew a hook at each lid corner), and the centreline sink.
+
+**Source:** `Exterior-study.blend`, with Step 186, 81 meshes and 11
+cameras. It was repacked losslessly to 70.7 MB. SHA-256: `64d4c73ac7022462ad704bc594474c3e02290b485a27d85ae7e87ca9e26a94d4`.
+Previous variant: Step 185, commit `1986b1a`.
+
+**STILL-WRONG:**
+- The side corner outline is still 0.51 mm (1.6 cm real) fuller than
+  the side photograph's at the 32–35° rays (OPEN, cap 0.63 mm); it
+  comes from the lid's centre lanes and conflicts with the rear views,
+  which govern.
+- A small spike at each hip's turn onto the lamp's top corner, already
+  in Step 185.
+- The rear bumper sits 1.1–2.6 mm (3–8 cm real) too far aft against
+  the side photograph at z 17.5–18.5, and now stands further proud of
+  the tail face; it was outside this step.
+- The shut-line knee sits about 1 mm off sideways or aft in plan.
+- Step 185's hairline where the skin fades into the lid and its fleck at
+  each lamp's front top corner stand.
+
+**NOT JUDGED:** Printing; owner acceptance.
