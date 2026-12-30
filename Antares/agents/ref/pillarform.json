@@ -1,0 +1,309 @@
+{
+ "note": "R65 rear pillar region (builder P). Left-side numbers (y < 0); the right side is the mirror. Coordinates of design.json, mm. Measured on Step 175 (main 46e0c31).",
+ "axis_yz": [
+  -14.0,
+  24.0
+ ],
+ "edge": {
+  "note": "painted rear-window side edge = outer edge of the `rear surround` bead; rebuilt as the straight chord between its two end stations; bead_* = its outer edge per x station on Step 175",
+  "x0": 31.0,
+  "x1": 47.0,
+  "fade_lo": [
+   30.0,
+   31.0
+  ],
+  "fade_hi": [
+   47.0,
+   48.0
+  ],
+  "band_out": 0.9,
+  "band_in": 1.6,
+  "band_fade": 0.5,
+  "bead_x": [
+   30.0,
+   30.5,
+   31.0,
+   31.5,
+   32.0,
+   32.5,
+   33.0,
+   33.5,
+   34.0,
+   34.5,
+   35.0,
+   35.5,
+   36.0,
+   36.5,
+   37.0,
+   37.5,
+   38.0,
+   38.5,
+   39.0,
+   39.5,
+   40.0,
+   40.5,
+   41.0,
+   41.5,
+   42.0,
+   42.5,
+   43.0,
+   43.5,
+   44.0,
+   44.5,
+   45.0,
+   45.5,
+   46.0,
+   46.5,
+   47.0,
+   47.5,
+   48.0,
+   48.5
+  ],
+  "bead_y": [
+   -14.701,
+   -15.354,
+   -15.55,
+   -15.665,
+   -15.804,
+   -15.957,
+   -16.113,
+   -16.297,
+   -16.508,
+   -16.701,
+   -16.937,
+   -17.127,
+   -17.346,
+   -17.536,
+   -17.753,
+   -17.941,
+   -18.159,
+   -18.351,
+   -18.571,
+   -18.763,
+   -18.976,
+   -19.182,
+   -19.357,
+   -19.555,
+   -19.75,
+   -19.915,
+   -20.046,
+   -20.172,
+   -20.307,
+   -20.411,
+   -20.518,
+   -20.609,
+   -20.689,
+   -20.783,
+   -20.83,
+   -20.787,
+   -20.435,
+   -19.293
+  ],
+  "bead_z": [
+   41.825,
+   41.516,
+   41.236,
+   40.999,
+   40.8,
+   40.587,
+   40.395,
+   40.191,
+   39.966,
+   39.793,
+   39.565,
+   39.357,
+   39.091,
+   38.844,
+   38.555,
+   38.297,
+   38.006,
+   37.753,
+   37.467,
+   37.216,
+   36.924,
+   36.624,
+   36.36,
+   36.065,
+   35.771,
+   35.505,
+   35.313,
+   35.063,
+   34.779,
+   34.544,
+   34.268,
+   34.001,
+   33.735,
+   33.329,
+   33.025,
+   32.935,
+   32.969,
+   32.958
+  ],
+  "tub_band_in": 0.6,
+  "tub_band_fade": 0.4
+ },
+ "deck_plane": {
+  "note": "z = a + b x + c y fitted on the deck x 47.5-50.5, y -24.3..-21.8 (rms 0.010 mm); continued forward as the pillar-foot shelf",
+  "a": 37.052,
+  "b": -0.0372,
+  "c": 0.1172,
+  "fade_x": [
+   46.8,
+   48.6
+  ]
+ },
+ "guide": {
+  "note": "pillar outboard edge at the door frame seat (body outer-most point per x section), extrapolated past the frame corner",
+  "x": [
+   31.0,
+   33.0,
+   35.0,
+   37.0,
+   39.0
+  ],
+  "y": [
+   -19.55,
+   -20.35,
+   -21.35,
+   -22.45,
+   -23.6
+  ],
+  "z": [
+   40.56,
+   39.04,
+   37.36,
+   35.51,
+   33.44
+  ],
+  "keep_band": [
+   0.2,
+   1.6
+  ],
+  "keep_note": "flattening of the pillar crown fades in from the door-frame seat line over this plan distance (mm)"
+ },
+ "region": {
+  "x": [
+   30.0,
+   54.0
+  ],
+  "x_fade_lo": [
+   30.5,
+   33.0
+  ],
+  "x_fade_hi": [
+   52.2,
+   54.0
+  ],
+  "door_shut_x": 34.6,
+  "door_fade": [
+   35.0,
+   36.0
+  ],
+  "z_lo": [
+   25.6,
+   26.6
+  ],
+  "filler": [
+   51.2,
+   22.9,
+   5.0,
+   6.0
+  ]
+ },
+ "fair": {
+  "hx": 0.8,
+  "hth_deg": 2.0,
+  "lam_x": 3.0,
+  "lam_th": 0.05,
+  "loose_hx": 0.3,
+  "loose_hth_deg": 1.0,
+  "loose_lam": 0.002,
+  "outlier": 0.06
+ },
+ "crease": {
+  "k_foot": 0.25,
+  "k_shelf": 0.6,
+  "plane_x": [
+   41.4,
+   45.0
+  ]
+ },
+ "lid_shut_y": {
+  "x": [
+   48.0,
+   50.228,
+   53.608,
+   59.127
+  ],
+  "y": [
+   -21.3,
+   -21.431,
+   -21.814,
+   -22.49
+  ],
+  "margin": 0.6
+ },
+ "follow": {
+  "note": "non-outer body vertices (window wall, inner skin, shut-line walls) within dmax of a moved outer vertex take its radial move",
+  "dmax": 1.4
+ },
+ "disp_fair": {
+  "note": "Jacobi fairing of the outer-skin displacement after the field + edge shift; window-edge line (hold_edge mm) and unmoved vertices held",
+  "iter": 200,
+  "grow": 6,
+  "hold_edge": 0.3,
+  "blend_to": 0.6,
+  "corner_x": [
+   60.0,
+   61.0
+  ],
+  "corner_d": 0.0
+ },
+ "quarter": {
+  "note": "quarter shoulder: per polar angle one cubic in x from the quarter edge at the rear door shut (value, r''=0) to the section at x1 (value, slope); shading normals from the same surface",
+  "on": 1,
+  "x1": 54.0,
+  "x0_z": [
+   22.0,
+   27.5,
+   29.0,
+   30.0,
+   31.5
+  ],
+  "x0_x": [
+   36.2,
+   36.2,
+   35.5,
+   35.15,
+   35.15
+  ],
+  "z_lo": [
+   24.0,
+   25.2
+  ],
+  "z_hi": [
+   24.0,
+   23.0
+  ],
+  "x0_fade": 1.5,
+  "x1_fade": 0.4,
+  "win1": 1.0,
+  "win0": 0.9,
+  "th_range": [
+   0.9,
+   1.8
+  ],
+  "th_knot": 0.06,
+  "lam": 3.0,
+  "th_warp": [
+   1.0,
+   1.72
+  ],
+  "th_band": [
+   1.345,
+   1.17
+  ],
+  "z_top": 32.0,
+  "band_s": 0.15
+ }
+}
