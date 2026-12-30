@@ -1,5 +1,5 @@
 {
- "note": "R65 cycle 2 packet B finish (RULING c2 \u00a71 Packet B). Materials only; numbers measured on Step 178 and the registered photo-front / photo-side / rear-left photographs.",
+ "note": "R65 cycle 2 packet B finish (RULING c2 §1 Packet B). Materials only; numbers measured on Step 178 and the registered photo-front / photo-side / rear-left photographs.",
  "paint_material": "Matte",
  "lip": {
   "objects": [
@@ -22,9 +22,32 @@
    "Graphite shut B"
   ],
   "material": "Shut tone",
-  "lstar_scale": 0.6,
   "roughness": 1.0,
-  "note": "groove faces: the shut ribbon, the arch and bonnet shut objects and the door-shut walls of body; tone = the paint green at CIELAB L* x 0.6 (body L -40 %), not black"
+  "note": "groove faces: the shut ribbon, the arch and bonnet shut objects and the door-shut walls of body. Tone = the body green (linear) x k, metallic 1 like Step 178's 'Shut gap' (a dielectric tone adds a ~30 grey studio specular floor, so it could not go darker than 0.54x of the photo at the B shut). k is set per shut by position (face centre x), because the model's grooves read differently from the photo's: at any one tone the C shut reads ~2.4x the B shut (Step 178 black: A 1.37x, B 0.97x, C 2.42x of the photo). Default (front door's front shut A and every other shut line) k 1.5; door-to-door shut B (x -2..8) k 0.4; rear door's rear shut C (x 25..40) k 3.5. The zones apply to the door shut ribbon and body's door-shut walls only (zone_objects); the arch and bonnet shut objects keep the default.",
+  "metallic": 1.0,
+  "k_default": 1.5,
+  "zones": {
+   "B": {
+    "x": [
+     -2.0,
+     8.0
+    ],
+    "k": 0.4,
+    "material": "Shut tone B"
+   },
+   "C": {
+    "x": [
+     25.0,
+     40.0
+    ],
+    "k": 3.5,
+    "material": "Shut tone C"
+   }
+  },
+  "zone_objects": [
+   "shut_gap",
+   "body"
+  ]
  },
  "valance": {
   "x": [
@@ -53,32 +76,36 @@
  "lens": {
   "object": "headlamp",
   "front_tag": "lens field",
-  "grid_mm": 0.05,
-  "rim_mm": 0.5,
+  "rim_mm": 0.1,
   "bowl": {
    "y": 12.4,
    "z": 19.9,
    "ry": 2.6,
    "rz": 1.9
   },
-  "materials": {
-   "Lens rim": [
+  "note": "outward lens faces (normal -x, the 'lens field' set) take one smooth image through the existing UV map `opticfield` (u = |y|, z, 0.02 mm texels, one tile per class, all tiles the same): rim = within rim_mm of the lens outline (the faces rasterised at 0.01 mm), bowl = the photo's round inboard reflector bowl (photo-front unwrapped onto the lens: |y| 9.8-15.0, z 18.0-21.8), glass = the rest, blended with smoothsteps so no zone edge follows the faces. rim_mm 0.10 (renders 0.09 mm at x1.5): the photo's rim is a thin bright edge line of 2-3 px at 31-37 px/mm (0.07-0.10 mm) at the lamp's top edge; faf4dc0's 0.5 mm face-band read 0.6 mm (20-22 px).",
+  "tones": {
+   "rim": [
     255,
     255,
     255
    ],
-   "Lens bowl": [
+   "bowl": [
     222,
     226,
     229
    ],
-   "Lens glass": [
+   "glass": [
     205,
     209,
     212
    ]
   },
-  "note": "outward lens faces (normal -x) only. Zones by (|y|, z): rim = within 0.5 mm of the lens outline, bowl = the photo's round inboard reflector bowl (photo-front unwrapped onto the lens: |y| 9.8-15.0, z 18.0-21.8), glass = the rest"
+  "rim_soft_mm": 0.03,
+  "bowl_soft_mm": 0.06,
+  "raster_mm": 0.01,
+  "material": "Lens finish",
+  "image": "Headlamp lens finish"
  },
  "indicator": {
   "object": "indicator",
@@ -86,19 +113,29 @@
    "Crystal indicatorlight ribs",
    "Optic band indicatorlight ribs"
   ],
-  "tint_srgb": [
-   255,
-   244,
-   226
-  ],
-  "note": "amber-clear: the rib image (colour bands) multiplied by a pale amber"
+  "note": "clear/white with ribs as in the photo: each rib-image pixel becomes the neutral grey of its own luminance (no tint)",
+  "mode": "neutral",
+  "suffix": " clear"
  },
  "gates": {
   "B1": {
    "view": "photo-front",
    "bowl_below_rim": 15,
    "bowl_vs_photo": 15,
-   "zone_std_min": 10
+   "zone_std_min": 10,
+   "rim_L": 220,
+   "rim_max_mm": 0.2,
+   "zoom": 1.5,
+   "step_px_max": 2.0,
+   "station_deg": 1.0,
+   "station_clear_mm": 0.4,
+   "rim_u": [
+    12.0,
+    20.0
+   ],
+   "ind_dab_max": 2.3,
+   "station_r_mm": 0.35,
+   "bowl_contrast_min": 4
   },
   "B2": {
    "view": "photo-side",
@@ -115,7 +152,11 @@
   "B3": {
    "view": "photo-side",
    "dark_L": 20,
-   "max_x_photo": 1.5
+   "max_x_photo": 1.5,
+   "line_x": [
+    0.8,
+    1.25
+   ]
   },
   "B4": {
    "view": "photo-front",
