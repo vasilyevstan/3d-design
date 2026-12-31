@@ -151,7 +151,28 @@ The source already contains the lower-tail changes. Do not run `tailwarp.py`
 or `lidroll.py` again. The last command uses the packed studio paint and
 updates only the rebuilt boot skin's reflection coordinates.
 
+### Rebuilding the R71 rear window and boot
+
+Use the Step 191 study, not the current file. Set `ANTARES_BPYLIB` to the
+existing SciPy directory described above, and `OUT` to a scratch directory.
+
+```sh
+git show 74a6576:Antares/Exterior-study.blend > "$OUT/step191.blend"
+blender -b "$OUT/step191.blend" --disable-autoexec --python-exit-code 1 -P Antares/scripts/deckwindow.py -- "$OUT/study.blend" "$OUT/rear.json"
+```
+
+`deckwindow.py` checks the input digest. It moves the opening, recess,
+seal and boot together, fits the upper lid through the old section join,
+and updates the studio reflection coordinates at moved corners only.
+Do not run the full paint pass afterwards.
+
 ## Status
+
+**Round 21, R71 rear window and boot:** [Step 191 beside Step 192](views/r20/boot-c12.jpg).
+The opening is wider at the top with a flatter header. The deck now
+slopes continuously to the rear roll instead of forming a central hump.
+The lamps and bumper have not moved. The lower seal still turns up
+briefly where it meets each quarter. R71 remains open.
 
 **Round 21, R70 boot:** [Step 190 beside Step 191](views/r20/boot-c11.jpg).
 The lid, rear face and both quarters now turn into the lamps as one

@@ -18685,3 +18685,50 @@ unverified. The R64 height, shut-line turn and lamps stay fixed.
 packed to 65,553,056 bytes. SHA-256: `9909999e20d0e1dc9609b4936a3c1fb06710080f974f271013224186f201e6d7`.
 
 **NOT JUDGED:** Printing; owner acceptance.
+
+## Step 192 - R71: rear window and boot together
+
+[Before and after](views/r20/boot-c12.jpg). The owner rejected the
+whole deck and window after Step 191. The first two rows match the new
+elevated screenshot (about 4 px fit error), in studio paint and grey.
+The last two rows use the cameras of the owner's photographs. Global
+registration RMS is 0.057 and 0.059 mm; neither is a local accuracy
+claim at the boot. The left camera has no boot control points.
+
+**Shape.** The challenger found a narrow, over-bowed header, a long
+turn at the lower seal corners and conflicting estimates of the rear
+edge height from the lamps. The photographs support a top width of
+about 33 +/- 1 mm at the extrapolated corners and a bottom width near
+41 mm. The top turns move from roughly 29.7 to 32.2 mm apart; the
+outside of the lower surround measures 41.04 mm across. In the left
+view the header bow across a 300 px chord falls from 17.5 to 9.5 px
+(photograph 4.5 px); in the right view it falls from 11.5 to 6 px.
+The central opening runs from x 30.07 to 52.06 instead of 29.17 to
+52.43. No glazing was added.
+
+The lid now follows a common profile measured forward from the curved
+rear roll. The centre at x 61 drops from 33.664 to 33.272 mm; its
+height above the shoulder at y 21 falls from 0.857 to 0.657 mm.
+At x 69 the crown falls from 0.385 to 0.272 mm. Fitting the actual
+upper skin through the x 62 join removes the thin crosswise line and
+the central patch that survived the first loft. The near shut turn to
+lamp onset measures about 148 vs 150 px and 85 vs 86 px in the two
+photographs. The lamps and bumper did not move. Rejected versions
+pinched the roof, hooked the lower corners or left an oval on the lid.
+
+| Comparison with Step 191 | Result |
+| --- | --- |
+| Saved connectivity, material slots and indices | Identical on 81 meshes; transforms, vertices and UVs identical on all 75 outside the edit |
+| Original triangles in the moved region | No new collapse or reversal; no connectivity repair of inherited body defects |
+| Strict triangle crossings in the rear region | Boot skin self 0 to 0; body to skin 126 to 120; body to surround 0 to 0 after rejecting a four-crossing seat; surround to tub 274 to 94 |
+| Inherited contacts, not a closed solid | Body self 1264, tub self 86, surround self 12 and skin to lamp 6 in both files; counts are triangle pairs, not distinct faults |
+| Whole registered images, absolute luma change over 15 | 93,781 and 35,732 pixels in paint; 5,675 and 2,390 in grey. Outside the two rear crops the maximum change is one level |
+| Lossless repack | Identical decompressed bytes and six identical decoded renders; 81 meshes, 11 cameras |
+
+**Open:** The broad arch is gone. Both lower corners still have a
+short doubled edge where the seal meets the quarter. Shorten this
+turn without narrowing the sill or moving the lamp seats. R71 remains
+open with the owner. Printing is not part of this study.
+
+**Source:** `Exterior-study.blend`, 67,009,126 bytes. SHA-256:
+`25d2cf2581a097804964a85bc577d801039247ed6f197c511a79d3dfeb0c9c41`.
