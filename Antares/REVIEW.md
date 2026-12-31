@@ -18599,3 +18599,80 @@ Previous variant: Step 189, commit `f5f7142`.
 - The bright ring at each lamp's outer top corner; the doubled bumper strip.
 
 **NOT JUDGED:** Printing; owner acceptance.
+
+## Step 191: boot lid, rear face and both corners rebuilt together, R70 study
+
+[Step 190 beside Step 191: whole car, the owner's rear view and both corners, in gloss and neutral grey](views/r20/boot-c11.jpg)
+
+**Owner's crop:** the previous lid had a level middle but the highlight
+stepped up beside the shut lines, then kinked on the way down to the
+lamps. The new edge continues outboard before rolling into the quarters.
+The corner highlights are straighter; they are still more vertical than
+in the owner's photographs. The earlier trial's branching scratches and
+bright ovals above the lamps are absent. The owner's remark stays open.
+
+**Change:** from Step 190 (`84e0827`), `bootskin.py` variant `r70`
+builds the deck, flanks, rounded plan corners and rear face as one
+surface. The round grows towards the shoulder. At x 54 the skin joins
+the original section; the transition uses distance to a sampled surface
+instead of extrapolating the nearest point on a curve. The shut lines
+reuse the last complete rung on each side. The new skin ends at z 27.35
+over the outer lamp tops (peak 27.344), tapering back to the original
+cut on both sides. Neither lamp moved. `paint2.py` with `cand3 --boot-only`
+keeps the old finish elsewhere. Both bumper comparison crops match
+Step 190 pixel for pixel. The panes remain open, without glass.
+
+**Checks on the saved file** (model mm unless stated):
+
+| Check | Limit or comparison | Step 191 |
+|---|---|---|
+| Edge, 25 to 65 degree arc, 331 lanes | minimum 0.300 | 0.3685 to 0.5688 |
+| Edge height at 65 degrees, 331 lanes | 31.333 +/- 0.025 | 31.3240 to 31.3359 |
+| Height spread through absolute y 21.5, 363 lanes | at most 0.060 | 0.01477 |
+| Shut-line turn, two rear-left cameras | 0.588 / 0.766 maximum | 0.58075 / 0.70625 |
+| Near-surface crossing witnesses at lamps, rear left / right | Step 190: 76 / 6 | 1 / 0, retained surfaces only |
+| Skin join at x 54 | within 0.005, two faces per seam edge | 0.000233 max snap; 1,443 of 1,443 paired |
+| Protected meshes and front faces | unchanged from Step 190 | 76 of 76 meshes; no missing or extra front faces |
+| New collapsed triangles | none | none; all 1,016 shut faces are quads |
+
+The challenger measured the two shut-line turns and the near rear-left
+foot (0.368) as the three largest landmark residuals. These are projected
+differences, not physical offsets. Camera fit RMS was 0.057 and 0.068
+for the two rear-left views and 0.059 for the right. The owner's view
+was captured directly. Across 45,436 sampled rays the trim change
+exposed no new background or interior. In the owner's view all 7,194
+gloss pixels changing by more than 15 luma levels lie in the reported crop.
+
+**Controls:** the earlier assembly covered the lamp mark by 0.048 in
+height, failed the near turn at 0.632 and produced 158 / 45 witnesses.
+The final cut restores the original first hit. The previous corner
+trial failed the wider crest check at 0.321. The old distance method
+reproduced 298 discontinuous grid edges and six stray projections;
+the replacement produced none. The displaced 0.010 join and real
+cut-plane cap were both rejected. At the source join, the lead's
+1e-5 rule compares turns through x 56 to the same native section
+(at most its turn plus 0.25 degrees or 3 degrees, whichever is larger,
+per 0.02 mm); 360 pairs used this allowance. The new blend and rear
+checks retain the 3 degree limit, with maxima of 1.13 and 2.86.
+
+**OPEN:** the skin seam is closed, but the separate clipped body sheet
+has 15 one-face edges at x 54. The body retains 116 collapsed triangles
+ahead of the cut and 90 edges with more than two faces. Six body/skin
+and six skin/lens crossings remain on retained surfaces in the tested
+rear region. These local checks do not clear the whole car. The doubled
+bumper strip and final likeness are unresolved.
+
+**Review:** the challenger accepted the saved assembly, and the lead
+accepted the form and lamp trim in both finishes (ruling 1e-6). The
+owner's crop now shows a continuous crest and clean turns at both ends.
+In the right-hand comparison the far corner meets the reference edge
+at row 121 instead of 159. In the owner's rear-left photograph the
+deck edge still reads 12–20 px (about 0.6–1.0 mm) higher than the model,
+as it did in Step 190. The R64 height is retained. The quarter highlight
+is more vertical than the diagonal in the photographs, and the unchanged
+strip below the lid still shows a small ripple and dimple.
+
+**Source:** `Exterior-study.blend`, 81 meshes, 11 cameras, losslessly
+packed to 65,553,056 bytes. SHA-256: `9909999e20d0e1dc9609b4936a3c1fb06710080f974f271013224186f201e6d7`.
+
+**NOT JUDGED:** Printing; owner acceptance.

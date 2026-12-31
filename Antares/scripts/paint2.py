@@ -25,7 +25,7 @@ A paint variant may also carry `paint2_lobe` = [r0, r1, add] (studio3 only, R65 
 elevation band of sky `add` over reflection elevation r0..r1 before the gain, so a flat facet whose normal misses the key
 strip (the boot's quarter facet, normal ~38 deg: r ~58) reflects a bright band like the photographs, on that material only.
 
-    Blender -b BASE.blend --python-exit-code 1 -P paint2.py -- build OUT.blend [cand|weak|chrome|flat|cand3|mirror3|tint3]
+    Blender -b BASE.blend --python-exit-code 1 -P paint2.py -- build OUT.blend [cand|weak|chrome|flat|cand3|mirror3|tint3] [--boot-only]
     Blender -b X.blend    --python-exit-code 1 -P paint2.py -- render OUTDIR TAG        # 4 registered views + frame 11, masks
     Blender -b X.blend    --python-exit-code 1 -P paint2.py -- f0render OUTDIR TAG      # P2, P5 beauty + F0 patch masks
     python3 paint2.py f0check OUTDIR TAG                                                  # F0-contrast gate, exit 1 on any FAIL
@@ -177,7 +177,7 @@ def LINEAR_CS():
     return [i.name for i in bpy.types.ColorManagedInputColorspaceSettings.bl_rna.properties['name'].enum_items]
 
 
-def build(out, variant='cand'):
+def build(out, variant='cand', boot_only=False):
     src = Path(bpy.data.filepath)
     sha = hashlib.sha256(src.read_bytes()).hexdigest()
     m = bpy.data.materials.get(CFG['material'])
@@ -196,6 +196,16 @@ def build(out, variant='cand'):
     else:
         px, info = profile_image(variant); N, H = CFG['image_px'], 1
     im = bpy.data.images.get(CFG['image'])
+    if boot_only:
+        skin = bpy.data.objects.get('boot_skin')
+        if variant != 'cand3' or not im or not skin or not skin.get('r70_surface'):
+            raise SystemExit('boot-only requires an r70 skin with the existing cand3 finish')
+        faces = paint_uvs([skin], s3, N, UVG, azdep)
+        if not faces.get('boot_skin'):
+            raise SystemExit('no boot paint faces')
+        print('PAINT2', json.dumps(dict(variant=variant, faces=faces, base_sha256=sha)), flush=True)
+        bpy.ops.wm.save_as_mainfile(filepath=str(out), compress=True)
+        return
     if im:
         bpy.data.images.remove(im)
     im = bpy.data.images.new(CFG['image'], N, H, alpha=False, float_buffer=s3)
@@ -222,8 +232,15 @@ def build(out, variant='cand'):
     if variant == 'chrome':
         c = CFG['controls']['chrome']; m.metallic = c['metallic']; m.roughness = c['roughness']
         bsdf.inputs['Metallic'].default_value = c['metallic']; bsdf.inputs['Roughness'].default_value = c['roughness']
+    faces = paint_uvs(bpy.data.objects, s3, N, UVG if s3 else None, azdep if s3 else None)
+    info.update(variant=variant, faces=faces, base_sha256=sha)
+    print('PAINT2', json.dumps(info), flush=True)
+    bpy.ops.wm.save_as_mainfile(filepath=str(out), compress=True)
+
+
+def paint_uvs(objects, s3, N, UVG, azdep):
     faces = {}
-    for o in bpy.data.objects:
+    for o in objects:
         if o.type != 'MESH':
             continue
         me = o.data
@@ -276,9 +293,7 @@ def build(out, variant='cand'):
         UV = UV0.copy(); UV[lp] = uvc.astype(np.float32)[lp]
         uv.data.foreach_set('uv', UV.ravel()); me.update()
         faces[o.name] = int(sel.sum())
-    info.update(variant=variant, faces=faces, base_sha256=sha)
-    print('PAINT2', json.dumps(info), flush=True)
-    bpy.ops.wm.save_as_mainfile(filepath=str(out), compress=True)
+    return faces
 
 
 # ---------------------------------------------------------------- render
@@ -586,7 +601,7 @@ def cmd_check(*a):
 
 def main(argv):
     if argv[0] == 'build':
-        build(argv[1], argv[2] if len(argv) > 2 else 'cand')
+        build(argv[1], argv[2] if len(argv) > 2 else 'cand', boot_only='--boot-only' in argv[2:])
     elif argv[0] == 'render':
         cmd_render(argv[1], argv[2])
     elif argv[0] == 'f0render':

@@ -134,7 +134,32 @@ Round 20 separates the two jobs:
 | `Exterior-study.blend` | RQ133 with the R47 details and the R48 paint: self-contained, editable closed exterior study. The timeline switches between 11 cameras. Not a print file. |
 | `views/` | Renders of the earlier rounds, which the REVIEW.md history refers to (`views/r19/`); round 20 goes in `views/r20/`. |
 
+### Rebuilding the R70 boot
+
+Start from `Antares/Exterior-study.blend` at `84e0827` (Step 190), not
+from the current study. With the Blender Python dependencies described in
+`scripts/bootskin.py`, run these from the repository root. Use an existing
+scratch directory for `OUT`.
+
+```sh
+git show 84e0827:Antares/Exterior-study.blend > "$OUT/step190.blend"
+blender -b "$OUT/step190.blend" --disable-autoexec --python-exit-code 1 -P Antares/scripts/bootskin.py -- build "$OUT/skin.blend" r70 --report "$OUT/skin.json"
+blender -b "$OUT/skin.blend" --disable-autoexec --python-exit-code 1 -P Antares/scripts/paint2.py -- build "$OUT/study.blend" cand3 --boot-only
+```
+
+The source already contains the lower-tail changes. Do not run `tailwarp.py`
+or `lidroll.py` again. The last command uses the packed studio paint and
+updates only the rebuilt boot skin's reflection coordinates.
+
 ## Status
+
+**Round 21, R70 boot:** [Step 190 beside Step 191](views/r20/boot-c11.jpg).
+The lid, rear face and both quarters now turn into the lamps as one
+surface. The swollen corners and oval reflections above the lamps are
+gone. The lamp tops are visible without moving the lenses. The edge
+still sits about 0.6–1.0 mm low in one rear-left view, and the quarter
+highlights run more vertically than in the owner's photographs.
+Previous variant: Step 190 at `84e0827`.
 
 **Round 21, R69 lid:** [before and after](views/r20/boot-c10.jpg). The bump on the lid's rear edge at each shut line is gone: the rear edge is now one straight, level line across the lid (the 65° point of its rounding within 0.02 mm of one height in all 331 lanes; Step 189 spread over 0.69 mm, 2.2 cm real), the lid's outer band rolls flush into each quarter, and each rear corner turns down onto the straight hip line to the lamp. In the rear-right photograph's camera the band between the lid's edge and the lamp tops now lies within 2.2 px of the photograph's (Step 189: 16 px). Still wrong: the quarter tops still read as separate humps beside the lid instead of one flat deck, and the rear corners show wavy highlights; the shut line's turn onto the rear face sits 0.10 mm further from the photograph (accepted deviation). Previous variant: Step 189 at `f5f7142`.
 
