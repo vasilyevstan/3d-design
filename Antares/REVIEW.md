@@ -18768,3 +18768,45 @@ owner can close R71.
 
 **Source:** `Exterior-study.blend`, 66,893,208 bytes. SHA-256:
 `c0b9f14ef72283a448b9cb365f8189f83186455080298d344b3e11cc033650fd`.
+
+## Step 194 - R71: rear window sides, pillars and lower turns
+
+[Step 193 beside Step 194](views/r20/boot-c16.jpg). In the owner's
+elevated view, Step 193 spread the top corners too far apart and bent
+the sides back in near the boot. In both rear photographs the side
+seals follow straighter lines. Those direct measurements supersede the
+earlier estimate from extrapolated top corners. The flatter header stays.
+
+The lead rejected three upper-only trials: one stretched the bottom
+turns, one left a crease in the pillar, and one added 12 body-to-seal
+crossing pairs. R71-2 instead moves the whole lower turn forward by
+about 1 mm and outward by about 0.56 mm per side. `deckwindow.py --sides`
+combines this with the upper correction from the Step 191 source.
+The transition ends between the two overlapping body returns. Local
+0.005 mm seal and 0.006 mm skin offsets keep the differently triangulated
+surfaces seated. The lead accepted the second combined build.
+
+| Matched checks on the owner's photographs and saved models | Step 193 to Step 194 |
+| --- | --- |
+| Near left seal, seven rows against the photograph | Maximum horizontal error 18 to 2.5 px, limit 5. Upper turn 788 to 811 against 807 +/- 6 px |
+| Near right seal, rows 170-285 | Maximum difference from the photo-aligned Step 191 trace 13 to 2.5 px, limit 3. Absolute height in this view is uncertain |
+| Lower corner, intersection of side and sill tangents | Left 961.22 to 932.30 against 936.27 px. Right 809.27 to 823.43 against 828.10 px, limit 6. The right fit uses 21 visible sill samples, excluding the shut line |
+| Pillar shading, five grey sections per side | Deepest dip below the 20 px chord 4.55 to 2.00 levels, limit 2.5. Step 191 reference 1.50 |
+| Top turns and widest sill | 32.234 / 40.214 to 29.744 / 41.334 mm |
+| Three lower-turn setbacks | 0.243 / 0.349 / 0.467 to 0.236 / 0.349 / 0.453 mm, limit 0.50 each |
+| Whole rear views, pixels changing by more than 15 grey levels | 13,382 / 5,587 in paint and 2,837 / 1,730 in grey. Outside the crops at most one level |
+| Geometry and packed file | No new strict crossing pairs in the scoped comparison, collapsed or reversed source triangles. All 81 meshes retain connectivity and materials; 75 outside the edit retain poses, positions and UVs. Eleven cameras and seven pixel-identical views after packing |
+
+The outer sill now rises about 9 px in the elevated view, versus 3.5
+before. The short local return is still 0.75 px. The bright bend below
+each corner remains visible. The two rear photographs do not establish
+a consistent header height correction. No glass or trim changes.
+
+The boot is unchanged at x >= 52 mm. Lowering the roll shortened the
+face above the lamps in both rear views, and the photographs did not
+support moving the centre forward. The last two side stations still
+read 7.2 and 12.0 px high. Inherited surface intersections remain.
+Only the owner can close R71.
+
+**Source:** `Exterior-study.blend`, 67,064,611 bytes. SHA-256:
+`714ba44fe5bf798f6485260f9ede2e8fb9bb974e02534698bff30c33d23900b5`.

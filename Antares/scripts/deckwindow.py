@@ -4,6 +4,7 @@
 
 The published Step 191 input builds Step 192. The published Step 192 input
 selects only the lower corner and mid-deck correction for Step 193.
+Append --sides to rebuild the opening and lower turn together from Step 191.
 """
 import hashlib
 import json
@@ -143,6 +144,37 @@ def landing(p, part):
     return p + np.column_stack((dx, np.zeros_like(y), dz))
 
 
+def sides(p, part, stored=False):
+    first = shape(p, part)
+    if stored:
+        # Match the intermediate precision of the two published passes.
+        first = first.astype(np.float32).astype(float)
+    q = landing(first, part)
+    x, y, z = q.T
+    a = np.abs(y)
+    # Move the entire lower turn together, not individual seal strips.
+    t = np.clip(49.25 - x, 0, 11)
+    k = 1 - t / 11
+    limit = 15.2 + .34 * (x - 30)
+    # Keep both overlapping returns on locally rigid parts of the field.
+    outer = ease(17, 19.2, a)
+    fade = 1 - ease(49 + 1.25 * outer, 51.55 - .45 * outer, x)
+    weight = (1 - ease(limit, limit + 4, a)) * ease(28, 32, z) * fade
+    shear = np.column_stack((-k, (.56 - .11 * t) * np.clip(y / 18.5, -1, 1), .12 * k))
+    lower = q + weight[:, None] * shear
+    # Seat the thin skins above the differently triangulated body.
+    if part == 'rear surround':
+        upper_seat = ease(38, 39.5, x) * (1 - ease(41, 42, x))
+        sill_seat = ease(49.55, 50.25, x) * (1 - ease(51.25, 51.55, x))
+        lower[:, 2] += .005 * (upper_seat + sill_seat)
+    if part == 'boot_skin':
+        lower[:, 2] += .006 * ease(47.5, 49, x) * (1 - ease(51.2, 51.55, x)) * ease(30, 32, z)
+    # Keep the header's flatter crown but recover the original side line.
+    upper = first.copy()
+    upper[:, 1] = p[:, 1]
+    return lower + (1 - ease(34, 41, x))[:, None] * (upper - lower)
+
+
 def edit(o, azdep, transform):
     me = o.data
     assert np.allclose(np.array(o.matrix_world), np.eye(4)) and not o.modifiers, o.name
@@ -152,7 +184,7 @@ def edit(o, azdep, transform):
     else:
         zone = (p[:, 0] > 23) & (np.abs(p[:, 1]) < 26.5) & (p[:, 2] > 27.9)
     ids = np.flatnonzero(zone)
-    q = transform(p[ids], o.name)
+    q = sides(p[ids], o.name, stored=True) if transform is sides else transform(p[ids], o.name)
     moved = np.any(q.astype(np.float32) != p[ids].astype(np.float32), axis=1)
     ids, q = ids[moved], q[moved]
     if not len(ids):
@@ -207,12 +239,17 @@ def edit(o, azdep, transform):
                 collapsed=int(collapsed), reversed=int(reversed_faces))
 
 
-def main(out, report):
+def main(out, report, option=None):
     if len({Path(s).resolve() for s in (bpy.data.filepath, out, report)}) != 3:
         raise ValueError('Use separate source, output and report files')
     digest = hashlib.sha256(Path(bpy.data.filepath).read_bytes()).hexdigest()
-    transform = {SOURCE: shape, STEP192: landing}.get(digest)
-    if transform is None:
+    if option == '--sides' and digest == SOURCE:
+        transform = sides
+    elif option is not None:
+        raise ValueError('Only --sides on the unmodified Step 191 study is supported')
+    elif digest in (SOURCE, STEP192):
+        transform = shape if digest == SOURCE else landing
+    else:
         raise RuntimeError('Use the unmodified Step 191 or Step 192 study')
     px, _ = paint2.studio_image('cand3')
     mask = np.any(px[..., :3] != px[:, :1, :3], axis=2)

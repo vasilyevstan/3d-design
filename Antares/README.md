@@ -170,7 +170,24 @@ The second command pair uses the losslessly packed Step 192 input to
 select only the lower corner and side-profile adjustment. Do not run
 the full paint pass afterwards.
 
+For Step 194, use the Step 191 input directly instead of chaining the
+two earlier builds:
+
+```sh
+git show 74a6576:Antares/Exterior-study.blend > "$OUT/step191.blend"
+blender -b "$OUT/step191.blend" --disable-autoexec --python-exit-code 1 -P Antares/scripts/deckwindow.py -- "$OUT/study.blend" "$OUT/sides.json" --sides
+```
+
+This keeps the flatter header, brings the upper sides in and moves
+both lower turns forward and out together. The deck from x = 52 mm
+back to the rear edge retains the Step 193 geometry.
+
 ## Status
+
+**Round 21, R71 window sides and pillars:** [Step 193 beside Step 194](views/r20/boot-c16.jpg).
+The rear window now tapers more evenly from a wider sill to a narrower
+top. Both pillars have a smoother reflection. The bright bend at the
+start of each boot shut line remains under review. R71 remains open.
 
 **Round 21, R71 lower window corners:** [Step 192 beside Step 193](views/r20/boot-c13.jpg).
 The two lower turns now meet the start of the boot shut lines more
