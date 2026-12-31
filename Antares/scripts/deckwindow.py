@@ -1,6 +1,9 @@
-"""R71 rear opening and deck. Run once on Step 191, with ANTARES_BPYLIB set.
+"""R71 rear opening and deck. Set ANTARES_BPYLIB before running.
 
     blender -b STEP191.blend --python-exit-code 1 -P deckwindow.py -- OUT.blend REPORT.json
+
+The published Step 191 input builds Step 192. The published Step 192 input
+selects only the lower corner and mid-deck correction for Step 193.
 """
 import hashlib
 import json
@@ -17,6 +20,7 @@ import paint2
 
 
 SOURCE = '9909999e20d0e1dc9609b4936a3c1fb06710080f974f271013224186f201e6d7'
+STEP192 = '25d2cf2581a097804964a85bc577d801039247ed6f197c511a79d3dfeb0c9c41'
 PARTS = ('body', 'tub', 'rear surround', 'boot_skin', 'boot_shut', 'seam_core')
 
 
@@ -118,13 +122,37 @@ def keep_orientation(p, f, index, old):
         pending = np.flatnonzero(np.isin(f, touched).any(axis=1))
 
 
-def edit(o, azdep):
+def landing(p, part):
+    """Shorten the glass-side turn while carrying the thin flange as one affine patch."""
+    x, y, z = p.T
+    a = np.abs(y)
+    cross = ease(13, 17.3, a) * (1 - ease(21.1, 23.8, a))
+    shoulder = ease(39, 43.1, x) * (1 - ease(35.6, 38, z))
+    pillar = ease(33, 43.1, x) * (1 - ease(36, 40.5, z))
+    blend = ease(34.3, 35.5, z) * (1 - ease(19.25, 20.12, a))
+    foot = cross * (shoulder + blend * (pillar - shoulder)) * (1 - ease(51, 60, x))
+    foot *= ease(28, 30.8, z)
+    dx = .27 * foot * (a - 16.75)
+    rise = np.maximum(0, 47.9 - x)
+    rise = np.where(rise < .6, rise ** 2 / 1.2, rise - .3)
+    dz = .52 * foot * (33.10 - .122 * (a - 18) + .40 * rise - z)
+    if part == 'boot_skin':
+        # The retained quarter overlaps the body by less than one micron at the handoff.
+        dz += .005 * ease(21.6, 21.95, a) * (1 - ease(22.7, 23.5, a)) * (1 - ease(47.5, 49, x)) * ease(31, 32, z)
+    dz += .086 * ease(49, 55, x) * (1 - ease(54, 68, x)) * (1 - ease(8, 21, a)) * ease(29, 32, z)
+    return p + np.column_stack((dx, np.zeros_like(y), dz))
+
+
+def edit(o, azdep, transform):
     me = o.data
     assert np.allclose(np.array(o.matrix_world), np.eye(4)) and not o.modifiers, o.name
     p = paint2.arr(me, 'vertices', 'co', len(me.vertices), k=3)
-    zone = (p[:, 0] > 23) & (np.abs(p[:, 1]) < 26.5) & (p[:, 2] > 27.9)
+    if transform is landing:
+        zone = (p[:, 0] > 33) & (p[:, 0] < 68) & (p[:, 2] > 28)
+    else:
+        zone = (p[:, 0] > 23) & (np.abs(p[:, 1]) < 26.5) & (p[:, 2] > 27.9)
     ids = np.flatnonzero(zone)
-    q = shape(p[ids], o.name)
+    q = transform(p[ids], o.name)
     moved = np.any(q.astype(np.float32) != p[ids].astype(np.float32), axis=1)
     ids, q = ids[moved], q[moved]
     if not len(ids):
@@ -132,7 +160,7 @@ def edit(o, azdep):
     src = p[ids]
     delta = q - src
     step = np.eye(3) * .001
-    jac = np.stack([(shape(src + e, o.name) - shape(src - e, o.name)) / .002 for e in step], axis=2)
+    jac = np.stack([(transform(src + e, o.name) - transform(src - e, o.name)) / .002 for e in step], axis=2)
     det = np.linalg.det(jac)
     if not np.isfinite(det).all() or det.min() <= 0:
         raise RuntimeError(f'{o.name} folded at {src[det.argmin()]}')
@@ -182,15 +210,17 @@ def edit(o, azdep):
 def main(out, report):
     if len({Path(s).resolve() for s in (bpy.data.filepath, out, report)}) != 3:
         raise ValueError('Use separate source, output and report files')
-    if hashlib.sha256(Path(bpy.data.filepath).read_bytes()).hexdigest() != SOURCE:
-        raise RuntimeError('Use the unmodified Step 191 study')
+    digest = hashlib.sha256(Path(bpy.data.filepath).read_bytes()).hexdigest()
+    transform = {SOURCE: shape, STEP192: landing}.get(digest)
+    if transform is None:
+        raise RuntimeError('Use the unmodified Step 191 or Step 192 study')
     px, _ = paint2.studio_image('cand3')
     mask = np.any(px[..., :3] != px[:, :1, :3], axis=2)
     for _ in range(2):
         mask = mask | np.roll(mask, 1, 0) | np.roll(mask, -1, 0) | np.roll(mask, 1, 1) | np.roll(mask, -1, 1)
     result = {}
     for name in PARTS:
-        result[name] = edit(bpy.data.objects[name], mask)
+        result[name] = edit(bpy.data.objects[name], mask, transform)
         print(name, result[name], flush=True)
     bpy.ops.wm.save_as_mainfile(filepath=out, compress=True)
     Path(report).write_text(json.dumps(result, indent=2))

@@ -18732,3 +18732,39 @@ open with the owner. Printing is not part of this study.
 
 **Source:** `Exterior-study.blend`, 67,009,126 bytes. SHA-256:
 `25d2cf2581a097804964a85bc577d801039247ed6f197c511a79d3dfeb0c9c41`.
+
+## Step 193 - R71: lower window corners and deck profile
+
+[Step 192 beside Step 193](views/r20/boot-c13.jpg). The lead's review
+arrived after the interim Step 192 publication. It supported the wider
+header, continuous deck and lamp-relative edge but flagged the hooked
+landing on both sides, requested a side check and noted fine dashes
+along the upper seal. The challenger independently identified the short
+second edge and long lower turns. The header is unchanged this step.
+
+The sill, pillars, recess, quarter and first shut now move together.
+The outer end of the seal moves rearward relative to the inner sill.
+A shared shear across the thin return avoids folding it. An earlier
+short blend cut through the return; a wider one reached the side trim.
+The retained skin has a 0.005 mm local lift where its overlap with the
+quarter was less than a micron. A gradual 0.086 mm lift under the middle
+of the deck replaces a steeper trial that brought back an oval reflection.
+
+| Check on the owner's photographs and saved models | Step 192 to Step 193 |
+| --- | --- |
+| Corner setback, three tangent ranges in the local window plane | 0.411 / 0.964 / 1.551 to 0.243 / 0.349 / 0.467 mm. Middle target at most 0.5; supporting photograph about 0.26-0.27 |
+| Dark header turns and maximum lower width | 32.234 and 40.214 mm, unchanged |
+| Registered side silhouette, first grey level below 200, x 52-68 | Maximum absolute difference 6.8 to 5.8 px against 6 px; side fit RMS 1.33 px |
+| Side x 69 and 70 | Still 7.2 and 12.0 px high. The final roll is unchanged, as are both lamp seats |
+| Whole rear views, pixels changing over 15 grey levels | 10,353 / 3,425 in paint, 1,336 / 624 in grey. Outside the rear crops at most one level |
+| Topology and strict triangle pairs | No newly collapsed or reversed source triangles. No additional crossing pair in the scoped rear skin, opening, tub and adjacent trim comparison. Step 192's inherited intersections remain |
+| Protected meshes and packed study | All 81 retain connectivity and material assignments. The other 75 retain positions, transforms and UVs. Eleven cameras, identical unpacked bytes and seven matching decoded views |
+
+**Open:** The corners turn into the boot more directly in the elevated
+view and the two rear views. Small reflection changes remain beside
+the shut lines. The side silhouette is not an exact match at the last
+two stations. No glass, lettering, spoiler or print changes. Only the
+owner can close R71.
+
+**Source:** `Exterior-study.blend`, 66,893,208 bytes. SHA-256:
+`c0b9f14ef72283a448b9cb365f8189f83186455080298d344b3e11cc033650fd`.

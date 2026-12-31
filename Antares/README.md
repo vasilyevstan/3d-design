@@ -153,20 +153,30 @@ updates only the rebuilt boot skin's reflection coordinates.
 
 ### Rebuilding the R71 rear window and boot
 
-Use the Step 191 study, not the current file. Set `ANTARES_BPYLIB` to the
+Use the published input for each step, not the current file. Set `ANTARES_BPYLIB` to the
 existing SciPy directory described above, and `OUT` to a scratch directory.
 
 ```sh
 git show 74a6576:Antares/Exterior-study.blend > "$OUT/step191.blend"
-blender -b "$OUT/step191.blend" --disable-autoexec --python-exit-code 1 -P Antares/scripts/deckwindow.py -- "$OUT/study.blend" "$OUT/rear.json"
+blender -b "$OUT/step191.blend" --disable-autoexec --python-exit-code 1 -P Antares/scripts/deckwindow.py -- "$OUT/rebuilt192.blend" "$OUT/rear.json"
+git show 77f38e9:Antares/Exterior-study.blend > "$OUT/step192.blend"
+blender -b "$OUT/step192.blend" --disable-autoexec --python-exit-code 1 -P Antares/scripts/deckwindow.py -- "$OUT/study.blend" "$OUT/corners.json"
 ```
 
 `deckwindow.py` checks the input digest. It moves the opening, recess,
 seal and boot together, fits the upper lid through the old section join,
 and updates the studio reflection coordinates at moved corners only.
-Do not run the full paint pass afterwards.
+The second command pair uses the losslessly packed Step 192 input to
+select only the lower corner and side-profile adjustment. Do not run
+the full paint pass afterwards.
 
 ## Status
+
+**Round 21, R71 lower window corners:** [Step 192 beside Step 193](views/r20/boot-c13.jpg).
+The two lower turns now meet the start of the boot shut lines more
+directly. The header and sill retain their widths. The middle of the
+deck is closer to the side photograph; the last two stations still
+appear high in that view. R71 remains open.
 
 **Round 21, R71 rear window and boot:** [Step 191 beside Step 192](views/r20/boot-c12.jpg).
 The opening is wider at the top with a flatter header. The deck now
