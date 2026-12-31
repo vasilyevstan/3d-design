@@ -1,20 +1,21 @@
 {
  "pack": "Boeing747.gcode.3mf",
- "pack_sha256": "b173334c9f4a0136fcdeada8ce2c15aaec0fbf96a81b48853a236a77463b5795",
+ "pack_sha256": "2d65d3d2103c495b38821e2edadf0bbf7987e868c4cb6e478cc3d66eb6bb2319",
  "plates": {
   "1": {
-   "name": "P1 fore fuselage",
-   "sha256": "530928e7da69954afc09fab56577c7687ef58c96317504377b723cfb04df8496",
-   "seconds": 41524,
-   "hms": "11:32:04",
-   "grams": 278.02,
-   "changes_j7": 182,
+   "name": "P1",
+   "sha256": "90694a13aeb1b762f60f9b21582921fb073a0a38a0abe639d6b698206fd64a72",
+   "seconds": 30714,
+   "hms": "8:31:54",
+   "grams": 219.37,
+   "changes_j7": 105,
    "coloured": true,
-   "seeded": 183,
-   "raw_m620": 184
+   "seeded": 106,
+   "raw_m620": 107,
+   "changes": 105
   },
   "2": {
-   "name": "P2 aft fuselage",
+   "name": "P2",
    "sha256": "93d91c7e30738ab366e86f3901283f5543662c10abdc3d22fc81a8b3aa6f3930",
    "seconds": 72165,
    "hms": "20:02:45",
@@ -22,21 +23,47 @@
    "changes_j7": 601,
    "coloured": true,
    "seeded": 602,
-   "raw_m620": 603
+   "raw_m620": 603,
+   "changes": 601
   },
   "3": {
-   "name": "P3 wings + engines",
-   "sha256": "ac3c73b561480d4858bec5312c0ff335c55a9df5dde4985638f379e874ef2c63",
-   "seconds": 17064,
-   "hms": "4:44:24",
-   "grams": 96.48,
-   "changes_j7": 103,
+   "name": "PW-R",
+   "sha256": "54d7ebc98917d175456f893e7f0f13ada6fa4613f97bc82f85b85415c5b6af69",
+   "seconds": 9166,
+   "hms": "2:32:46",
+   "grams": 43.7,
+   "changes_j7": 24,
    "coloured": true,
-   "seeded": 104,
-   "raw_m620": 105
+   "seeded": 25,
+   "raw_m620": 26,
+   "changes": 24
   },
   "4": {
-   "name": "P4 stand",
+   "name": "PW-L",
+   "sha256": "4b18f05d63dfb26b0799df5b8e8477cabe71af7e44ab495664ee40ebe4be9e00",
+   "seconds": 9203,
+   "hms": "2:33:23",
+   "grams": 43.74,
+   "changes_j7": 24,
+   "coloured": true,
+   "seeded": 25,
+   "raw_m620": 26,
+   "changes": 24
+  },
+  "5": {
+   "name": "PE",
+   "sha256": "bea06dabb028c1b9f8245f40b04510609a698031426f6fe3f6faab344c1337ef",
+   "seconds": 12926,
+   "hms": "3:35:26",
+   "grams": 63.56,
+   "changes_j7": 102,
+   "coloured": true,
+   "seeded": 103,
+   "raw_m620": 104,
+   "changes": 102
+  },
+  "6": {
+   "name": "P4",
    "sha256": "3a3e9b377ea04fc2142629df38b1ba9a803dc5a6b40b3af859728ada499daa46",
    "seconds": 6059,
    "hms": "1:40:59",
@@ -44,10 +71,11 @@
    "changes_j7": 0,
    "coloured": false,
    "seeded": 0,
-   "raw_m620": 2
+   "raw_m620": 2,
+   "changes": 0
   },
-  "5": {
-   "name": "P5 landing gear",
+  "7": {
+   "name": "P5",
    "sha256": "c706863d455030363956886fcc3c1dbb0b78a66afa25fece613f29acbbbd2ae1",
    "seconds": 7474,
    "hms": "2:04:34",
@@ -55,10 +83,23 @@
    "changes_j7": 44,
    "coloured": true,
    "seeded": 45,
-   "raw_m620": 46
+   "raw_m620": 46,
+   "changes": 44
   },
-  "6": {
-   "name": "PJ-T32 captive main proof",
+  "8": {
+   "name": "PB-C35",
+   "sha256": "9fd296f0ec277d7381d8e92aeed2e671661d93825648756cf791fdacc20d0f09",
+   "seconds": 2560,
+   "hms": "0:42:40",
+   "grams": 12.5,
+   "changes_j7": 0,
+   "coloured": false,
+   "seeded": 0,
+   "raw_m620": 2,
+   "changes": 0
+  },
+  "9": {
+   "name": "PJ-T32",
    "sha256": "1cfe48bf9a4e80dcac54c48864d7a655aeccf24c992c327c77bb6467d47f4047",
    "seconds": 2402,
    "hms": "0:40:02",
@@ -66,10 +107,11 @@
    "changes_j7": 0,
    "coloured": false,
    "seeded": 0,
-   "raw_m620": 2
+   "raw_m620": 2,
+   "changes": 0
   },
-  "7": {
-   "name": "PJ-S31 seam proof",
+  "10": {
+   "name": "PJ-S31",
    "sha256": "fa3da13b2fb490f016b0ed53888593067ea8436f0fc78e32c8fc343c9e7c944c",
    "seconds": 3065,
    "hms": "0:51:05",
@@ -77,216 +119,26 @@
    "changes_j7": 0,
    "coloured": false,
    "seeded": 0,
-   "raw_m620": 2
-  }
- },
- "refs": {
-  "1": {
-   "src": "p1/p1.gcode.3mf",
-   "plate": 1,
-   "sha256": "530928e7da69954afc09fab56577c7687ef58c96317504377b723cfb04df8496"
-  },
-  "2": {
-   "src": "af2a5e5:Boeing747/Boeing747.gcode.3mf",
-   "plate": 2,
-   "sha256": "93d91c7e30738ab366e86f3901283f5543662c10abdc3d22fc81a8b3aa6f3930"
-  },
-  "3": {
-   "src": "p3/p3.gcode.3mf",
-   "plate": 3,
-   "sha256": "ac3c73b561480d4858bec5312c0ff335c55a9df5dde4985638f379e874ef2c63"
-  },
-  "4": {
-   "src": "af2a5e5:Boeing747/Boeing747.gcode.3mf",
-   "plate": 4,
-   "sha256": "3a3e9b377ea04fc2142629df38b1ba9a803dc5a6b40b3af859728ada499daa46"
-  },
-  "5": {
-   "src": "af2a5e5:Boeing747/Boeing747.gcode.3mf",
-   "plate": 5,
-   "sha256": "c706863d455030363956886fcc3c1dbb0b78a66afa25fece613f29acbbbd2ae1"
-  },
-  "6": {
-   "src": "af2a5e5:Boeing747/Boeing747.gcode.3mf",
-   "plate": 6,
-   "sha256": "1cfe48bf9a4e80dcac54c48864d7a655aeccf24c992c327c77bb6467d47f4047"
-  },
-  "7": {
-   "src": "af2a5e5:Boeing747/Boeing747.gcode.3mf",
-   "plate": 7,
-   "sha256": "fa3da13b2fb490f016b0ed53888593067ea8436f0fc78e32c8fc343c9e7c944c"
+   "raw_m620": 2,
+   "changes": 0
   }
  },
  "kit": {
-  "seconds": 144286,
-  "grams": 841.94,
-  "seeded": 934
+  "seconds": 147707,
+  "grams": 837.81,
+  "seeded": 906,
+  "changes": 900
  },
- "results": [
-  {
-   "kind": "INFO",
-   "name": "PACK plate 1 P1 fore fuselage",
-   "ok": false,
-   "detail": "11:32:04 / 278.02 g / J-7 182 / seeded 183 (coloured) / raw M620 184; sha 530928e7da69"
-  },
-  {
-   "kind": "INFO",
-   "name": "PACK plate 2 P2 aft fuselage",
-   "ok": false,
-   "detail": "20:02:45 / 368.91 g / J-7 601 / seeded 602 (coloured) / raw M620 603; sha 93d91c7e3073"
-  },
-  {
-   "kind": "INFO",
-   "name": "PACK plate 3 P3 wings + engines",
-   "ok": false,
-   "detail": "4:44:24 / 96.48 g / J-7 103 / seeded 104 (coloured) / raw M620 105; sha ac3c73b56148"
-  },
-  {
-   "kind": "INFO",
-   "name": "PACK plate 4 P4 stand",
-   "ok": false,
-   "detail": "1:40:59 / 69.78 g / J-7 0 / seeded 0 (mono) / raw M620 2; sha 3a3e9b377ea0"
-  },
-  {
-   "kind": "INFO",
-   "name": "PACK plate 5 P5 landing gear",
-   "ok": false,
-   "detail": "2:04:34 / 28.75 g / J-7 44 / seeded 45 (coloured) / raw M620 46; sha c706863d4550"
-  },
-  {
-   "kind": "INFO",
-   "name": "PACK plate 6 PJ-T32 captive main proof",
-   "ok": false,
-   "detail": "0:40:02 / 3.51 g / J-7 0 / seeded 0 (mono) / raw M620 2; sha 1cfe48bf9a4e"
-  },
-  {
-   "kind": "INFO",
-   "name": "PACK plate 7 PJ-S31 seam proof",
-   "ok": false,
-   "detail": "0:51:05 / 25.62 g / J-7 0 / seeded 0 (mono) / raw M620 2; sha fa3da13b2fb4"
-  },
-  {
-   "kind": "GATE",
-   "name": "PACK-PLATES 7 plates, each G-code with a matching md5",
-   "ok": true,
-   "detail": "plates [1, 2, 3, 4, 5, 6, 7]; missing []; md5 bad []"
-  },
-  {
-   "kind": "GATE",
-   "name": "PACK-BYTES every plate == its gated source bytes",
-   "ok": true,
-   "detail": "7 plates vs the gated sources; differing {}"
-  },
-  {
-   "kind": "GATE",
-   "name": "PACK-SEED seeded counts from the bytes == the manifest",
-   "ok": true,
-   "detail": "kit seeded 934 (manifest 934); per plate [183, 602, 104, 0, 45, 0, 0]; differing {}"
-  },
-  {
-   "kind": "GATE",
-   "name": "PACK-CAPS R19 route A per plate + kit 43:30 / 930 / 1050",
-   "ok": true,
-   "detail": "kit P1-P5 40:04:46 / 841.94 g / 934 seeded (cap 43:30:00 / 930 / 1050); over-cap plates {}"
-  },
-  {
-   "kind": "GATE",
-   "name": "PACK-IDS (C30) every plate: gcode_file -> its own Metadata/plate_N.gcode; per-name identify_id model_settings == slice_info == G-code object labels; ids unique",
-   "ok": true,
-   "detail": "objects per plate {1: 1, 2: 1, 3: 6, 4: 1, 5: 5, 6: 4, 7: 2}; plate pointers + ids mismatched {}; duplicate ids []"
-  },
-  {
-   "kind": "INFO",
-   "name": "PACK all 7 plates incl. PJ-T32 + PJ-S31",
-   "ok": false,
-   "detail": "41:35:53 / 871.07 g / 934 seeded"
-  },
-  {
-   "kind": "CONTROL",
-   "name": "Z14 one-byte change in plate 1 (md5 + bytes)",
-   "ok": false,
-   "detail": "plates [1, 2, 3, 4, 5, 6, 7]; missing []; md5 bad [1]; 7 plates vs the gated sources; differing {1: ('8e203e2610d3', '530928e7da69')}"
-  },
-  {
-   "kind": "CONTROL",
-   "name": "Z14 missing plate (P4 removed)",
-   "ok": false,
-   "detail": "plates [1, 2, 3, 5, 6, 7]; missing [4]; md5 bad []"
-  },
-  {
-   "kind": "CONTROL",
-   "name": "Z14 prior archive (model.gcode.3mf)",
-   "ok": false,
-   "detail": "plates [1, 2, 3, 4, 5, 6, 7]; missing []; md5 bad []; 7 plates vs the gated sources; differing {1: ('cef765f3bf4b', '530928e7da69'), 3: ('fe3c80c0a44e', 'ac3c73b56148')}"
-  },
-  {
-   "kind": "CONTROL",
-   "name": "Z14 prior archive plate with its own good md5 (P5 <- build sha cef765f3bf4b)",
-   "ok": false,
-   "detail": "7 plates vs the gated sources; differing {5: ('cef765f3bf4b', 'c706863d4550')}"
-  },
-  {
-   "kind": "CONTROL",
-   "name": "Z14 over-cap plate with a valid hash (P2 bytes in the P5 slot, manifest + ref rebound)",
-   "ok": false,
-   "detail": "kit P1-P5 58:02:57 / 1182.1 g / 1491 seeded (cap 43:30:00 / 930 / 1050); over-cap plates {5: ('20:02:45', 368.91, 602, '2:30:00', 36, 55)}"
-  },
-  {
-   "kind": "CONTROL",
-   "name": "Z14 dropped seed (seed removed on every coloured kit plate)",
-   "ok": false,
-   "detail": "kit seeded 934 (manifest 930); per plate [183, 602, 104, 0, 45, 0, 0]; differing {1: (183, 182), 2: (602, 601), 3: (104, 103), 5: (45, 44)}"
-  },
-  {
-   "kind": "CONTROL",
-   "name": "C30 wrong plate pointer: plate 1 gcode_file -> Metadata/plate_2.gcode (1 edit; whole PACK gate set)",
-   "ok": false,
-   "detail": "objects per plate {1: 1, 2: 1, 3: 6, 4: 1, 5: 5, 6: 4, 7: 2}; plate pointers + ids mismatched {1: ['gcode_file Metadata/plate_2.gcode']}; duplicate ids []"
-  },
-  {
-   "kind": "CONTROL",
-   "name": "C30 wrong ID: P3 Wing_L identify_id 837 -> 838 in model_settings (1 edit; whole PACK gate set)",
-   "ok": false,
-   "detail": "objects per plate {1: 1, 2: 1, 3: 6, 4: 1, 5: 5, 6: 4, 7: 2}; plate pointers + ids mismatched {3: [\"model_settings [('Engine_L_In', 839), ('Engine_L_Out', 840), ('Engine_R_In', 841), ('Engine_R_Out', 842), ('Wing_L', 838), ('Wing_R', 838)] != slice_info [('Engine_L_In', 839), ('Engine_L_Out', 840), ('Engine_R_In', 841), ('Engine_R_Out', 842), ('Wing_L', 837), ('Wing_R', 838)]\"]}; duplicate ids [838]"
-  }
- ],
+ "all_plates": {
+  "seconds": 155734,
+  "grams": 879.44,
+  "seeded": 906,
+  "changes": 900
+ },
+ "selection": "L4 chamfer",
+ "installed": "run4",
+ "blend_sha256": "4f7066561e8a11df1b2aaf75dcc8c7cefc1ed6c561840db802289146becfa027",
  "gates_ok": true,
- "controls_broken": [],
- "identify_ids": {
-  "1": {
-   "Fuselage_Fore": 835
-  },
-  "2": {
-   "Fuselage_Aft": 946
-  },
-  "3": {
-   "Wing_L": 837,
-   "Wing_R": 838,
-   "Engine_L_In": 839,
-   "Engine_L_Out": 840,
-   "Engine_R_In": 841,
-   "Engine_R_Out": 842
-  },
-  "4": {
-   "Stand": 953
-  },
-  "5": {
-   "body_1": 240,
-   "wing_2": 241,
-   "body_3": 242,
-   "wing_4": 243,
-   "nose_Gear_Nose": 244
-  },
-  "6": {
-   "body_1": 149,
-   "wing_2": 150,
-   "body_3": 151,
-   "wing_4": 152
-  },
-  "7": {
-   "PJS_fore": 974,
-   "PJS_aft": 975
-  }
- },
- "model_pack_sha256": "761a8b2b2618dcad2f4e7e4128d0047380026f9d022980c3cf8545b4fd1b5ee7"
+ "controls_broken": false,
+ "physical": "NOT PASS"
 }

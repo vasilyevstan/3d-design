@@ -182,6 +182,15 @@ model, the candidate and the evidence.
   sagging despite visible trees at the roots. Check down-facing surfaces against the packed G-code with a sag screen
   calibrated to the print: a 4 mm run more than 1.5 mm from backing, unless straight and anchored at both ends.
   Opening the blocker and supporting the socket rims cut failing courses from ten per wing to zero.
+- **Digital support gates are not finish tests.** The 747 C33 showed sagging wing strands. C34 passed the sag
+  screen, yet the owner saw ribbed wing undersides and belly ridges. Only 27% of the wing underside had nearby
+  interface, with 0.24 mm of air.
+  Put large visible surfaces on the bed or print them vertically. Prove the finish with a short coupon before a
+  long print. On C35 the root-down right wing is a real part; the belly coupon tests only the section it includes.
+- **A brim in the preview does not prove stability.** On the 747 C35, the sliced wing's centre of gravity fell
+  9.41–9.42 mm outside the bare root footprint. The nominal 10 mm brim stopped 0.222 mm short of the root.
+  Check the deposited gap before crediting a brim. Verify root adhesion, tip sway and clean removal on the first
+  wing before printing its mirror.
 
 ## Gates
 - **Moving a symmetric key off-centre does not make it one-way.** The 747 C31b seam key was first offset 1.5 mm sideways. Its

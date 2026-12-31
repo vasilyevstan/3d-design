@@ -110,8 +110,20 @@
    {
     "stl": "Wing_L_1_Alloy.stl",
     "slot": 3,
-    "feature": "Wing",
-    "volume_mm3": 17525.21766221449
+    "feature": "Complete wing",
+    "volume_mm3": 39065.16382642181
+   },
+   {
+    "stl": "Wing_L_2_Porcelain.stl",
+    "slot": 1,
+    "feature": "Landing light",
+    "volume_mm3": 5.832918025061137
+   },
+   {
+    "stl": "Wing_L_3_Porcelain.stl",
+    "slot": 1,
+    "feature": "Landing light",
+    "volume_mm3": 5.918025989481669
    }
   ],
   "Engine_R_In": [
@@ -218,8 +230,20 @@
    {
     "stl": "Wing_R_1_Alloy.stl",
     "slot": 3,
-    "feature": "Wing.001",
-    "volume_mm3": 17525.19912459872
+    "feature": "Complete wing",
+    "volume_mm3": 39065.2601273773
+   },
+   {
+    "stl": "Wing_R_2_Porcelain.stl",
+    "slot": 1,
+    "feature": "Landing light",
+    "volume_mm3": 5.8329179572631995
+   },
+   {
+    "stl": "Wing_R_3_Porcelain.stl",
+    "slot": 1,
+    "feature": "Landing light",
+    "volume_mm3": 5.918026089210095
    }
   ],
   "Stand": [
@@ -232,34 +256,10 @@
   ],
   "Fuselage_Fore": [
    {
-    "stl": "Fuselage_Fore_1_Porcelain.stl",
+    "stl": "Fuselage_Fore_5_Porcelain.stl",
     "slot": 1,
-    "feature": "Landing light",
-    "volume_mm3": 5.832918025061137
-   },
-   {
-    "stl": "Fuselage_Fore_2_Porcelain.stl",
-    "slot": 1,
-    "feature": "Landing light",
-    "volume_mm3": 5.8329179572631995
-   },
-   {
-    "stl": "Fuselage_Fore_3_Porcelain.stl",
-    "slot": 1,
-    "feature": "Landing light",
-    "volume_mm3": 5.918025989481669
-   },
-   {
-    "stl": "Fuselage_Fore_4_Porcelain.stl",
-    "slot": 1,
-    "feature": "Landing light",
-    "volume_mm3": 5.918026089210095
-   },
-   {
-    "stl": "Fuselage_Fore_5_Alloy.stl",
-    "slot": 3,
-    "feature": "Shell",
-    "volume_mm3": 48642.097471996065
+    "feature": "Fairing cheeks and tenons",
+    "volume_mm3": 5788.110292789123
    },
    {
     "stl": "Fuselage_Fore_6_Alloy.stl",
@@ -542,53 +542,55 @@
  "joints": [
   {
    "part": "Wing_L",
-   "host": "Fuselage",
+   "host": "Fuselage_Fore",
    "axis": [
-    0.0010607497570112835,
-    -0.9848077530122081,
-    0.17364493778109052
+    0.0,
+    -0.7071067811865475,
+    0.7071067811865475
    ],
-   "travel": 5,
+   "travel": 5.0,
    "key": [
-    8.5,
-    1.8
+    18.0,
+    3.0
    ],
    "opening": [
-    8.69925562175396,
-    2.035483916618315
+    18.3,
+    3.3
    ],
-   "depth": 4.55,
-   "engage": 4.2,
+   "depth": 4.1,
+   "engage": 3.5,
    "center": [
-    84.72675041275262,
-    -27.869799074253862,
-    12.871939000843781
-   ]
+    76.07941921514796,
+    -10.790539404934425,
+    9.98602217670913
+   ],
+   "tenon_on": "Fuselage_Fore"
   },
   {
    "part": "Wing_R",
-   "host": "Fuselage",
+   "host": "Fuselage_Fore",
    "axis": [
-    0.0010607497570112835,
-    0.9848077530122081,
-    0.17364493778109052
+    0.0,
+    0.7071067811865475,
+    0.7071067811865475
    ],
-   "travel": 5,
+   "travel": 5.0,
    "key": [
-    8.5,
-    1.8
+    18.0,
+    3.0
    ],
    "opening": [
-    8.69925562175396,
-    2.035483916618315
+    18.3,
+    3.3
    ],
-   "depth": 4.55,
-   "engage": 4.2,
+   "depth": 4.1,
+   "engage": 3.5,
    "center": [
-    84.72675041275262,
-    27.869799074253862,
-    12.871939000843781
-   ]
+    76.07941921514796,
+    10.790539404934425,
+    9.98602217670913
+   ],
+   "tenon_on": "Fuselage_Fore"
   },
   {
    "part": "Engine_L_In",
@@ -160569,5 +160571,90 @@
    "CAD_stand_mm3": 0.0
   }
  },
- "x_cut": 263.882140625
+ "x_cut": 263.882140625,
+ "c35": {
+  "base": "e6381b4",
+  "hands": {
+   "R": {
+    "trimmed": 700.1231788651203,
+    "filled": 882.7138056557014,
+    "face": 847.4305029793899,
+    "perimeter": 197.0882948783817,
+    "normal": [
+     0.0,
+     0.9284766908852594,
+     0.3713906763541038
+    ],
+    "origin": [
+     0.0,
+     32.6484,
+     0.0
+    ],
+    "key_center": [
+     168.0,
+     23.827871436590037,
+     22.05132140852491
+    ],
+    "height": 158.69422498430364,
+    "volume": 39065.2601273773,
+    "center": [
+     201.5569653289435,
+     70.03330046229625,
+     28.749479708820314
+    ],
+    "cheek_mm3": 2894.059474201764,
+    "seat_removed": 0.4733286339105689,
+    "source": "2ecbae13c5f03f7358995a478747c7d61193e484793d06b5344189ff1158c4a7",
+    "chamfer_removed": 0.37753143310692394
+   },
+   "L": {
+    "trimmed": 700.1231788651203,
+    "filled": 882.7138056556978,
+    "face": 847.4305038964363,
+    "perimeter": 197.0882948992597,
+    "normal": [
+     0.0,
+     -0.9284766908852594,
+     0.3713906763541038
+    ],
+    "origin": [
+     0.0,
+     -32.6484,
+     0.0
+    ],
+    "key_center": [
+     168.0,
+     -23.827871436590037,
+     22.05132140852491
+    ],
+    "height": 158.69422498430364,
+    "volume": 39065.16382642181,
+    "center": [
+     201.55683569682273,
+     -70.03330663523816,
+     28.749471176376176
+    ],
+    "cheek_mm3": 2894.0508185873596,
+    "seat_removed": 0.4741744607963483,
+    "source": "740f26ab64a1985e7b24549f23b489aa61928f7939fbc58bc960bb8b491e5ef4",
+    "chamfer_removed": 0.377531433099648
+   }
+  },
+  "lights": {
+   "Fuselage_Fore_2_Porcelain.stl": "Wing_R_2_Porcelain.stl",
+   "Fuselage_Fore_4_Porcelain.stl": "Wing_R_3_Porcelain.stl",
+   "Fuselage_Fore_1_Porcelain.stl": "Wing_L_2_Porcelain.stl",
+   "Fuselage_Fore_3_Porcelain.stl": "Wing_L_3_Porcelain.stl"
+  },
+  "plane": 32.6484,
+  "key": {
+   "x": 168.0,
+   "s": 23.75,
+   "length": 18.0,
+   "width": 3.0,
+   "depth": 3.5,
+   "flare": 0.3
+  },
+  "revision": "L4"
+ }
 }

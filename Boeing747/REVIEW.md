@@ -1,5 +1,92 @@
 # Boeing 747 — review decisions
 
+## Candidate 35 — print complete wings on their roots and proof the belly separately
+
+The owner reported sagging wing strands on C33 and ribbed wing undersides plus belly ridges on [C34 (`e6381b4`)](https://github.com/vasilyevstan/3d-design/tree/e6381b4/Boeing747).
+C34 passed the sag screen, but it measured proximity to backing, not
+whether the first grey roads fused. Only **26.75% / 26.98%** of the left / right underside had
+nearby interface. Median pitch was **0.874 / 0.875 mm**, with **0.24 mm** of air. A twisted wing
+does not lie flat either: the best flat pose still left a 5.329 mm gap.
+
+[Right wing on the bed](views/c35-pw-r.png) · [Matched undersides](views/c35-underside.png) ·
+[Root joint](views/c35-root-joint.png) · [Engines](views/c35-pe.png). These are CAD views, not print photos.
+
+**Decisions**
+
+- **L1:** Split the airframe at the white fairings. Each grey wing now prints root down as
+  one piece with two white lamp inlays. The 66 mm joint, tongue stock and seat pads are gone.
+  Each wing has a nominal 10 mm brim, but bonding and stability are unproven. The sliced wing’s
+  centre of gravity is 9.41–9.42 mm outside the bare root footprint, and the deposited bead envelopes
+  leave a minimum 0.222 mm brim-to-root gap. Even if fully bonded, the calculated static margin is
+  only 0.27–0.28 mm. Only the four flap-track tab starts get tree support.
+- **L2:** The first key left just 0.823 mm of wall at the bevel. The body tenon now measures
+  18 × 3 mm at X159–177, projects 3.5 mm along the 45° axis and enters a 4.1 mm pocket with
+  0.15 mm per side. The old panel groove stays; the check measures any *new* step there.
+- **L3:** At wing layer height the four engines would force at least 225 changes. PE prints
+  them separately. A 45° relief removes material inside the pylon seats, not the locators.
+  The gear sockets are unchanged. The 0.10 mm belly layers on P1 transition through 16 × 0.20 mm
+  to the C34 grid at print Z 13.94. PB-C35 matches the settings and layer heights, not the tree branches.
+- **L4:** In Run 3 the conservative clearance from a short-anchored deposited slab to the outboard
+  pylon-top datum reached 0.000 mm; physical droop was not measured. A 0.30 × 0.30 mm chamfer on
+  the outer edge of each outboard slot removed 0.377531 mm³ per wing. Only PW-R and PW-L
+  were re-sliced. L4.2b′ checks the full mating length: the original engine touches for
+  6.490 mm, not the 7 mm first specified.
+- **L5:** `raft_layers 0, enable_support 0, raft_first_layer_expansion −1 (inactive, inherited); C34 engine recipe unchanged.`
+  No PE or P1 re-slice. In the belly photo crop, nearby interface rose from 24.26% to 36.99%,
+  pitch fell from 0.868 to 0.398 mm and air from 0.24 to 0.20 mm. The longest sampled first-road
+  axis interval without nearby interface (within 0.25 mm beneath the road) shortened from 32.83 to 24.34 mm.
+- **L6:** 10 mm brim (.22 gap, not bonded; not a stability aid). Wing stability rests on root adhesion;
+  NOT PASS until the PW-R proof. This is the sliced gap, not a measurement of adhesion on the owner's bed.
+
+**Digital checks.** The [measurements and controls](data/c35-gates.json) include the paired
+wing tests, engine registration, reopened blend and packed streams. Results below are right / left.
+
+| Check | Run 4 result | Failing control |
+| --- | --- | --- |
+| G1 shape | One watertight Alloy body per wing with one positive outer shell and two enclosed void shells; two white lamp inlays per wing. No introduced step at the 66 mm ring. Exposed strut 13.384 mm. | Two C34 pieces, filled groove, +0.20 mm skin, 0.40 mm or inboard chamfer. |
+| G2 fit | CAD wall ≥ 2.0667 mm; no modeled sweep clash. Run 4 path gate: 0.11248–0.14899 mm per side and ≥0.38571 mm roof spare. Independent conservative capsule replay: 0.12304–0.14900 mm per side and ≥0.35125 mm roof spare; both methods pass the 0.05–0.30 mm side and ≥0.30 mm roof limits. | First key, zero side clearance, 0.20 mm roof spare and centred key. |
+| G2 outboard land | Width 0.531146 mm over 6.489981 / 6.489973 mm, length change < 0.001 mm. | 0.60 mm chamfer left 0.231146 mm, below 0.50 mm. |
+| G3 skin | 12.5827 / 11.5672 mm² over air, limit 25 mm². Zero exterior support contacts. | C34 wing region 5070.397 mm²; planted skin contact. |
+| G4 belly | Both bands ≤ 0.10 mm, 140 coupon model layers registered. No root or tenon support. | C34 0.24 mm, coupon 0.20 mm, changed interface spacing. |
+| G5 cavities | Zero support incursions. One short-anchored gear layer per wing, leg clearance ≥ 0.22206 mm. | Planted socket road, 0.10 mm clearance or 0.30 mm next anchor. |
+| G5 outboard | One / two weak layers, longest 8.05467 mm in the Run 4 gate, bend zero. At bed Z 107.88 the structural deposition is continuously backed across the prior weak span (0.16 / 0.32 mm later). Minimum key / top clearance 0.14947 / 0.33290 mm. | Run 3 right: zero at datum. Shifting both keys out 0.12 mm failed on the left (0.02947 mm); 8.30 mm span failed. |
+| G6 seam and costs | J1: 68 courses, 816 clearances 0.1041–0.1132 mm, 10/10 support bins. All caps met. | Run 2: 67 courses, 804 sides. One-byte edits and limits below measured costs. |
+
+**Physical status: NOT PASS.** Print PW-R first. Check first-layer brim bonding and watch for root
+lift or tip wobble; stop and document any defect. Also check the skins, straight tip, all four tabs,
+pocket and both pylon slots: no strand should hang below the outboard land. Then print PB-C35 and
+dry-fit PW-R on its right tenon. Wait for the owner's photos of both before P1, PW-L or PE.
+
+**C07 stability: NOT PASS.** Check the root at about 40, 80 and 120 mm: no light under an edge
+and no rocking. Watch the top 30 mm for sway as the nozzle passes, then inspect for layer shift
+or wobble marks. The brim must lift off cleanly without root damage. Follow the
+[proof instructions](README.md) for any failure. One photo-approved change and one reprint
+per failure: root lift → 10 mm brim with gap 0.00; tip sway with the root held → 15 mm brim
+and half outer-wall speed above Z 100 mm, then a modelled prop. Two failures = STOP for owner options.
+
+PB-C35 proves the X152–178 belly only; the rear belly keel X239–263 (24 mm first road without
+interface underneath) is unproven until the owner's P1 print. Check it on the print.
+
+**Pack.** P2, P4, P5, PJ-T32 and PJ-S31 retain the C34 bytes. The kit counts PW-R once
+and excludes the three coupons. All ten G-code streams and MD5s match their sources.
+[File hashes](data/c35-manifest.json) · [Plate ledger](data/c35-ledger.json) · [Print manifest](data/pack_manifest.json)
+
+| Scope | Time / grams / J-7 / seeded | SHA-256 |
+| --- | --- | --- |
+| PW-R | 2:32:46 / 43.70 g / 24 / 25 | `54d7ebc98917d175456f893e7f0f13ada6fa4613f97bc82f85b85415c5b6af69` |
+| PB-C35 | 0:42:40 / 12.50 g / 0 / 0 | `9fd296f0ec277d7381d8e92aeed2e671661d93825648756cf791fdacc20d0f09` |
+| P1 | 8:31:54 / 219.37 g / 105 / 106 | `90694a13aeb1b762f60f9b21582921fb073a0a38a0abe639d6b698206fd64a72` |
+| PW-L | 2:33:23 / 43.74 g / 24 / 25 | `4b18f05d63dfb26b0799df5b8e8477cabe71af7e44ab495664ee40ebe4be9e00` |
+| PE | 3:35:26 / 63.56 g / 102 / 103 | `bea06dabb028c1b9f8245f40b04510609a698031426f6fe3f6faab344c1337ef` |
+| Kit | 41:01:47 / 837.81 g / 900 / 906 | See ten-plate archive below |
+| All ten | 43:15:34 / 879.44 g / 900 / 906 | `2d65d3d2103c495b38821e2edadf0bbf7987e868c4cb6e478cc3d66eb6bb2319` |
+
+**Challenger: ACCEPT WITH FIXES for the PW-R proof only.** Digital fit, G3/G5, caps, and all ten packed streams pass. Brim bonding, root lift, tip stability and the owner's finish checks remain unproven; physical status is NOT PASS.
+
+**Panel:** Challenger V1a/V1b/V2 **ACCEPT WITH FIXES** · Shape critic S2 **ACCEPT** ·
+Lead L6 **FINAL ACCEPT WITH FIXES** for the digital release, conditional on the V2 documentation check.
+**Physical: NOT PASS** until the owner's PW-R and PB-C35 photos pass.
+
 ## Candidate 34 — support the inner wings and inboard pylon seats
 
 The owner’s P1 print sagged under both inner wings. The broad forebody blocker also covered
