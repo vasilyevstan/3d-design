@@ -193,7 +193,22 @@ blender -b "$OUT/step194.blend" --disable-autoexec --python-exit-code 1 -P Antar
 narrows both shut lines and smooths the shoulders beside them. It
 preserves the original encoded normals at untouched corners.
 
+For Step 196, start from the published Step 195 study:
+
+```sh
+git show af72916:Antares/Exterior-study.blend > "$OUT/step195.blend"
+blender -b "$OUT/step195.blend" --disable-autoexec --python-exit-code 1 -P Antares/scripts/backlight.py -- "$OUT/study.blend" "$OUT/opening.json"
+```
+
+`backlight.py` reshapes the upper opening, its recessed surface and
+both pillars together. It seats the hidden lip under the surround
+without changing the lower seal or the boot.
+
 ## Status
+
+**Round 21, R71 rear window:** [Step 195 beside Step 196](views/r20/boot-c18.jpg).
+The upper corners turn more smoothly and the sides no longer kink.
+The pillar widths, far inset, sill bow and boot shape remain open.
 
 **Round 21, R71 boot perimeter:** [Step 194 beside Step 195](views/r20/boot-c17.jpg).
 Both shut lines are narrower. The parallel dark stripe on each

@@ -18862,3 +18862,35 @@ at the upper lid corners. The last two side stations still read
 
 **Source:** `Exterior-study.blend`, 67,084,931 bytes. SHA-256:
 `0de711841b33f26b91e3606f32e7c632c5afcfb803595a9b44952d7043f0c04c`.
+
+## Step 196 - R71: rear window and pillars
+
+[Step 195 on the left, Step 196 on the right](views/r20/boot-c18.jpg).
+The upper corners now flow into straighter sides. In the straight
+rear comparison the largest change in direction per 20 px fell from
+8.55 to 1.99 degrees and the reversal from 13.70 to 0.61 degrees.
+The lower pillar shows one edge rather than two. The first four
+near-side bands moved 1.5, 1, 0 and 0 px against Step 195.
+
+An earlier pass exposed paint beneath the seal. Moving 86 hidden
+return vertices by at most 0.420 mm closed both wedges (135 and 31
+bright pixels to zero). The 89 side-view rays that now meet nearer
+pillar paint instead of inboard glass are occlusion, not a hole in
+the seal. Upper corner contrasts are 3 and 4 levels; the lower
+reflections peak at 90 and 86. All 8,464 lower seal vertices and
+coordinates from x = 47.7 rearward are fixed. No new strict crossing
+pairs or reversed faces. No changes outside the projected edits plus
+6 px in eight views. The packed file retains 81 meshes and 11 cameras.
+
+**Still open:** this is an interim shape, not owner acceptance.
+Straight-rear header and side errors are 10.68, 8.25 and 7.90 px RMS;
+the painted strips are about twice as wide as in that independent
+reference. The sill still bows too much. In the owner's oblique view
+the far rail and inset errors are 5.39 and 5.04 px RMS; one rail row
+and three inset rows miss the tighter targets. Two inset rows are
+2.7 and 0.7 px worse than Step 195. The roof offset is about 10 px;
+the opposite reference outline is 12.8 px RMS. The first near band
+is at its limit. The boot seam bow and rear side profile are unchanged.
+
+**Source:** `Exterior-study.blend`, 67,088,544 bytes. SHA-256:
+`91904a426f5afaa5687e011c44efc72b8f840faa322a9a4bd9ba5a21bc00b03a`.
