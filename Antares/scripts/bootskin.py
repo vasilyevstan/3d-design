@@ -1,7 +1,7 @@
-"""Boot skin (REVIEW.md Steps 184-186): the boot end, both rear quarters and the lid's rear face get one clean new skin
+"""Boot skin (REVIEW.md Steps 184-186, 189 and 190): the boot end, both rear quarters and the lid's rear face get one clean new skin
 over the old body.
 
-    Blender -b IN.blend --python-exit-code 1 -P scripts/bootskin.py -- build OUT.blend [a|s185|s184|ctl_none] [--report OUT.json]
+    Blender -b IN.blend --python-exit-code 1 -P scripts/bootskin.py -- build OUT.blend [a|s189|f0|s186|s185|s184|ctl_none] [--report OUT.json]
 
 Needs scipy and scikit-image in Blender's Python: set ANTARES_BPYLIB to a directory made once with
     <Blender's python3> -m pip install --target DIR --no-deps scipy scikit-image lazy_loader
@@ -25,6 +25,13 @@ flank, and the patch is cut at the lamp tops. Where w is small the patch takes t
 The old skin under the patch is removed; under its fading edges it is sunk below F (at most 0.5 mm). The lid shut-line
 strips are laid straight in plan (|y| from 20.74 at x 54 to 20.7 at x 70, Step 189; 21.4 before) and onto the new surface. Variant ctl_none is the no-op
 control. Run after finish5.py and before paint2.py; Step 186 runs tailwarp.py after paint2.py.
+Step 190 (variant a; s189 rebuilds Step 189): the patch covers the whole deck aft of x 50.5-53 (wy_x); the deck is fitted
+(deck_fit) with its rear edge levelled per |y| column (edge_face, edge_corr) and the old shut-line groove left out
+(groove_fill, its coefficients smoothed along x, groove_sigma); ahead of x 52-57 the deck is f0's and ahead of x 50.5-53
+Step 189's own (x_fade, T_x0), so nothing ahead of x 50.5 changes. The lid's rear-face rounding grows from rH_in at the
+centre to rH outboard (rH_in_out), and outboard of the shut line the rear corner's round grows by 0.85 mm over |y|
+22.6-23.9 (rH_corner) so the corner rolls down towards the lamp. tailwarp.py levels the edge lane by lane and lidroll.py
+then sets the lid's outer band and the rear corner.
 """
 import json, math, os, sys
 if os.environ.get('ANTARES_BPYLIB'):
@@ -54,7 +61,28 @@ S185 = dict(roll=(1.0, 3.2), zU=[32.4, 32.4, 32.55, 32.40, 32.06, 31.56, 30.8], 
             wr=(62.0, 68.0), wy=(13.0, 18.5), sink_k=6.0, nblend=0.35)
 S186 = dict(S185, rH_in=0.35, deck_lin=68.0)
 S189 = dict(S186, ys1_line=20.7)
-VARIANTS = {'a': S189, 's186': S186, 's185': S185, 's184': {}, 'ctl_none': dict(off=True)}
+F1 = dict(S189, deck_fit=dict(x=(47.0, 67.5), deg=(6, 4), x_apply=68.2), shelf_blend=1.5, wy=(-2.0, -1.0))
+F0 = dict(S189, shelf_blend=1.5)
+E2 = dict(S189, deck_fit=dict(x=(50.5, 68.0), deg=(6, 4), x_apply=68.2), shelf_blend=0.8, wy=(-2.0, -1.0), y_deck=21.5,
+          edge_face=(1.0, 12.0), rH_y=(20.7, 23.0))
+E3 = dict(E2, deck_fit=dict(x=(50.5, 68.0), deg=(6, 4), x_apply=68.2, keep_centre=True),
+          edge_corr=([-0.07691145, 0.79215143, -0.76487107, 0.28790767], 20.7))
+E4 = dict(E3, deck_fit=dict(x=(52.0, 68.0), deg=(6, 4), x_apply=68.2, keep_centre='visible', x_blend=(54.0, 56.0)))
+E5 = dict(E4, x_fade=dict(base='s189', x=(53.0, 59.0)))
+E6 = dict(E4, x_fade=dict(base='s189', x=(52.5, 56.0)))
+E7 = dict(E4, groove_fill=(15.0, 44.0, 58.0, 0.015))
+E9 = dict(E7, x_fade=dict(base='s189', x=(52.0, 55.5)))
+E10 = dict(E9, zU_follow=(52.0, 55.0, 66.0, 68.0))
+E11 = dict(E7, x_fade=dict(base='f0', x=(53.0, 59.0)))
+E12 = dict(E11, zU_follow=(48.0, 56.0, 66.0, 68.0))
+E13 = dict(E11, hip_drop=([20.5, 21.0, 21.5, 22.0, 22.5, 23.0, 23.5, 24.0, 24.5, 25.0, 25.5], [0.0, 0.01, 0.03, 0.17, 0.29, 0.41, 0.53, 0.50, 0.31, 0.10, 0.0], (53.5, 58.0, 62.0, 67.5)))
+F2 = dict(E11, wy=(13.0, 18.5), wy_x=(50.5, 53.0), groove_sigma=7.5, x_fade=dict(base='f0', x=(52.0, 57.0), base0='s189', x0=(50.5, 53.0)))
+F10G = dict(F2, rH_in_out=(0.10, 18.0, 19.5), hip_roll=dict(mode='ramp0', K=-0.004, k=0.03, lift=0.12, m=(50.5, 57.0, 66.11, 68.36), b=(18.5, 20.75, 25.0, 25.75), fit=(15.0, 19.0)))
+F10H = dict(F10G, hip_roll=dict(F10G['hip_roll'], lift=0.1854))
+F10I = dict(F10H, T_x0=dict(base='s189', x=(50.5, 53.0)))
+F10F = dict(F2, rH_in_out=(0.10, 18.0, 19.5), hip_roll=dict(K=-0.003, k=0.25, m=(50.5, 57.0, 65.5, 67.5), b=(18.5, 20.75, 25.0, 25.75), fit=(15.0, 19.0)))
+F10LB = dict({k_: v_ for k_, v_ in F10I.items() if k_ != 'hip_roll'}, rH_corner=(0.85, 22.6, 23.9))
+VARIANTS = {'a': F10LB, 'f10i': F10I, 'f10h': F10H, 'f10g': F10G, 'f10f': F10F, 'f2': F2, 'e13': E13, 'e12': E12, 'e11': E11, 'e10': E10, 'e9': E9, 'e7': E7, 'e6': E6, 'e5': E5, 'e4': E4, 'e3': E3, 'e2': E2, 'f1': F1, 'f0': F0, 's189': S189, 's186': S186, 's185': S185, 's184': {}, 'ctl_none': dict(off=True)}
 
 
 def sstep(a, b, v):
@@ -86,65 +114,165 @@ def main():
     me.calc_loop_triangles(); tri = arr(me, 'loop_triangles', 'vertices', len(me.loop_triangles), dt=np.int64)
     zb = (co[:, 0] > 38) & (co[:, 2] > 22.0)
     bvh = BVHTree.FromPolygons(co.tolist(), tri[zb[tri].all(1)].tolist())
-    # deck height S(x,|y|) for |y| <= y_deck (rays from above, both sides averaged), and its smoothed edge s_d(x)
-    hx = 0.2; xs = np.arange(40.0, 76.0 + hx, hx); ys = np.arange(0, C['y_deck'] + 0.25, 0.25)
-    S = np.full((len(xs), len(ys)), np.nan)
-    for i, x in enumerate(xs):
-        for j, y in enumerate(ys):
-            v = [h[0].z for h in (bvh.ray_cast(mathutils.Vector((x, sy * y, 80)), mathutils.Vector((0, 0, -1))) for sy in (1, -1)) if h[0] is not None]
-            if v: S[i, j] = np.mean(v)
-    # the deck is one smooth quadratic per |y| column aft of x 60 (the old rear-edge rounding and its ripples stay out of T)
-    fq = (xs >= 58.0) & (xs <= 68.0); bl_ = sstep(58.0, 60.0, xs)
-    for j in range(len(ys)):
-        ok = fq & ~np.isnan(S[:, j])
-        if ok.sum() > 10:
-            S[:, j] = np.where(bl_ > 0, (1 - bl_) * np.nan_to_num(S[:, j]) + bl_ * np.polyval(np.polyfit(xs[ok], S[ok, j], 2), xs), S[:, j])
-    if C.get('deck_lin'):   # Step 186: the deck runs straight (its own slope at x_l) into the rear edge instead of the quadratic's droop
-        xl = float(C['deck_lin']); il = int(round((xl - xs[0]) / hx)); m = xs > xl; R['deck_lin'] = {}
+    def make_deck(C):
+        # deck height S(x,|y|) for |y| <= y_deck (rays from above, both sides averaged), and its smoothed edge s_d(x)
+        hx = 0.2; xs = np.arange(40.0, 76.0 + hx, hx); ys = np.arange(0, C['y_deck'] + 0.25, 0.25)
+        S = np.full((len(xs), len(ys)), np.nan)
+        for i, x in enumerate(xs):
+            for j, y in enumerate(ys):
+                v = [h[0].z for h in (bvh.ray_cast(mathutils.Vector((x, sy * y, 80)), mathutils.Vector((0, 0, -1))) for sy in (1, -1)) if h[0] is not None]
+                if v: S[i, j] = np.mean(v)
+        S_raw = S.copy()
+        if C.get('groove_fill'):   # C10e7: the old shut-line groove is not copied into T (robust quadratic per x row, dips lifted onto it)
+            gy0, gx0, gx1, tol = C['groove_fill']; mj = ys >= gy0; nf = 0; yy = ys[mj]
+            rows = np.nonzero((xs >= gx0) & (xs <= gx1))[0]; cf = np.full((len(rows), 3), np.nan)
+            for r_, i in enumerate(rows):
+                z = S[i, mj]; ok = ~np.isnan(z)
+                if ok.sum() < 8: continue
+                keep = ok.copy()
+                for _ in range(4):
+                    c2 = np.polyfit(yy[keep], z[keep], 2); f = np.polyval(c2, yy); keep = ok & (z > f - tol)
+                cf[r_] = c2
+            if C.get('groove_sigma'):   # Step 190 (LEAD11 item 2): the fill's quadratic coefficients smoothed along x
+                gk = np.exp(-0.5 * (np.arange(-30, 31) / C['groove_sigma']) ** 2); gk /= gk.sum(); okr = ~np.isnan(cf[:, 0])
+                for c_ in range(3):
+                    v_ = np.interp(np.arange(len(rows)), np.nonzero(okr)[0], cf[okr, c_])
+                    cf[:, c_] = np.convolve(np.pad(v_, 30, mode='edge'), gk, mode='valid')
+            for r_, i in enumerate(rows):
+                z = S[i, mj]; ok = ~np.isnan(z)
+                if np.isnan(cf[r_, 0]) or ok.sum() < 8: continue
+                f = np.polyval(cf[r_], yy); low = ok & (z < f - tol); z[low] = f[low]; S[i, mj] = z; nf += int(low.sum())
+            R['groove_fill'] = nf
+        # the deck is one smooth quadratic per |y| column aft of x 60 (the old rear-edge rounding and its ripples stay out of T)
+        fq = (xs >= 58.0) & (xs <= 68.0); bl_ = sstep(58.0, 60.0, xs)
         for j in range(len(ys)):
-            if np.isnan(S[il - 2:il + 1, j]).any(): continue
-            sl = (S[il, j] - S[il - 2, j]) / (2 * hx); old = S[m, j].copy()
-            S[m, j] = S[il, j] + sl * (xs[m] - xl)
-            if j % 8 == 0: R['deck_lin'][str(ys[j])] = {'slope': round(float(sl), 3), 'lift_x72': round(float(np.interp(72.0, xs[m], S[m, j] - old)), 3)}
-    s_d = S[:, -1].copy(); ok = ~np.isnan(s_d); s_d = np.interp(xs, xs[ok], s_d[ok])
-    kk = np.exp(-0.5 * (np.arange(-8, 9) * hx / 0.5) ** 2); kk /= kk.sum()
-    s_d = np.convolve(np.pad(s_d, 8, mode='edge'), kk, mode='valid')
-    for j in range(len(ys)):
-        S[:, j] = np.where(np.isnan(S[:, j]), s_d, S[:, j])
-    y24 = np.array([(lambda h: h[0].y if h[0] is not None else np.nan)(bvh.ray_cast(mathutils.Vector((x, 60, C['z_foot'])), mathutils.Vector((0, -1, 0)))) for x in xs])
-    ok = ~np.isnan(y24); y24 = np.interp(xs, xs[ok], y24[ok])
-    TX = np.array(C['tx']); XR = np.array(C['xr_y'])
-    fzU = PchipInterpolator(TX, C['zU'], extrapolate=True); fyC = PchipInterpolator(TX, C['yC'], extrapolate=True)
-    fxr = PchipInterpolator(XR, C['xr_x'], extrapolate=True)
-    zU_ = lambda x: fzU(np.clip(x, TX[0], TX[-1])); yC_ = lambda x: fyC(np.clip(x, TX[0], TX[-1])); xr_ = lambda ay: fxr(np.clip(ay, XR[0], XR[-1]))
+            ok = fq & ~np.isnan(S[:, j])
+            if ok.sum() > 10:
+                S[:, j] = np.where(bl_ > 0, (1 - bl_) * np.nan_to_num(S[:, j]) + bl_ * np.polyval(np.polyfit(xs[ok], S[ok, j], 2), xs), S[:, j])
+        if C.get('deck_fit'):   # one fair deck: Chebyshev in x times an even polynomial in y, least squares on the old deck heights
+            fx0, fx1 = C['deck_fit']['x']; dgx, dgy = C['deck_fit']['deg']
+            XX, YY = np.meshgrid(xs, ys, indexing='ij')
+
+            def basis(x, y):
+                Tx = np.polynomial.chebyshev.chebvander((2 * x - fx0 - fx1) / (fx1 - fx0), dgx)
+                Py = np.stack([(y / C['y_deck']) ** (2 * k) for k in range(dgy + 1)], -1)
+                return (Tx[..., :, None] * Py[..., None, :]).reshape(*x.shape, -1)
+            ok = ~np.isnan(S) & (XX >= fx0) & (XX <= fx1)
+            coef = np.linalg.lstsq(basis(XX[ok], YY[ok]), S[ok], rcond=None)[0]
+            Sf = basis(XX, YY) @ coef; res = S[ok] - Sf[ok]
+            if C['deck_fit'].get('keep_centre'):   # the centre column keeps its own profile; every column takes the same per-x offset
+                tc = S[:, 0]
+                if C['deck_fit'].get('keep_centre') == 'visible':   # what Step 189 showed: the old body ahead of x 62, blended into T by x 68
+                    W62 = sstep(62.0, 68.0, xs); tc = np.where(np.isnan(S_raw[:, 0]), S[:, 0], S_raw[:, 0] * (1 - W62) + S[:, 0] * W62)
+                dc = tc - Sf[:, 0]; Sf = Sf + np.where(np.isnan(dc), 0.0, dc)[:, None]
+            R['deck_fit'] = {'rms': round(float(np.sqrt((res ** 2).mean())), 4), 'max': round(float(np.abs(res).max()), 4), 'n': int(ok.sum())}
+            xb0, xb1 = C['deck_fit'].get('x_blend', (fx0, fx0 + 2.0)); bx = sstep(xb0, xb1, XX) * (XX <= C['deck_fit']['x_apply'])
+            S = np.where(bx > 0, bx * Sf + (1 - bx) * np.nan_to_num(S, nan=0.0), S)
+        if C.get('deck_lin'):   # Step 186: the deck runs straight (its own slope at x_l) into the rear edge instead of the quadratic's droop
+            xl = float(C['deck_lin']); il = int(round((xl - xs[0]) / hx)); m = xs > xl; R['deck_lin'] = {}
+            for j in range(len(ys)):
+                if np.isnan(S[il - 2:il + 1, j]).any(): continue
+                sl = (S[il, j] - S[il - 2, j]) / (2 * hx); old = S[m, j].copy()
+                S[m, j] = S[il, j] + sl * (xs[m] - xl)
+                if j % 8 == 0: R['deck_lin'][str(ys[j])] = {'slope': round(float(sl), 3), 'lift_x72': round(float(np.interp(72.0, xs[m], S[m, j] - old)), 3)}
+        if C.get('edge_face'):   # C10e2: equal deck height a fixed distance forward of the swept rear face, so the lid edge is level to the shut lines
+            se, L = C['edge_face']; XR0 = np.array(C['xr_y']); fx_ = PchipInterpolator(XR0, C['xr_x'])
+            xf = fx_(np.clip(ys, XR0[0], XR0[-1])) + C['lean'] * (31.7 - C['z_lean']) * (1 - sstep(17.0, 21.0, ys))
+            ze = np.array([np.interp(xf[j] - se, xs[~np.isnan(S[:, j])], S[~np.isnan(S[:, j]), j]) for j in range(len(ys))])
+            R['edge_face'] = {'z_ref': round(float(ze[0]), 4), 'dz': {str(ys[j]): round(float(ze[0] - ze[j]), 3) for j in range(0, len(ys), 4)}}
+            for j in range(len(ys)):
+                sv = xf[j] - se - xs
+                phi = np.where(sv >= L, 0.0, np.where(sv >= 0, (1 - np.clip(sv, 0, L) / L) ** 3, 1 + 3 * (-sv) / L))
+                corr = 0.0
+                if C.get('edge_corr'):   # measured residual of the finished edge (z65 over |y|), fed back once
+                    cc, yc = C['edge_corr']; v = min(ys[j], yc) / 20.0; corr = -sum(c_ * v ** (2 * (k + 1)) for k, c_ in enumerate(cc))
+                S[:, j] = S[:, j] + (ze[0] - ze[j] + corr) * phi
+            mx = (xs >= 54.0) & (xs <= 69.0); dS = np.diff(S[mx], axis=0) / hx
+            R['deck_uphill_max'] = round(float(np.nanmax(dS)), 4)
+        s_d = S[:, -1].copy(); ok = ~np.isnan(s_d); s_d = np.interp(xs, xs[ok], s_d[ok])
+        kk = np.exp(-0.5 * (np.arange(-8, 9) * hx / 0.5) ** 2); kk /= kk.sum()
+        s_d = np.convolve(np.pad(s_d, 8, mode='edge'), kk, mode='valid')
+        for j in range(len(ys)):
+            S[:, j] = np.where(np.isnan(S[:, j]), s_d, S[:, j])
+        sl_d = (S[:, -1] - S[:, -5]) / (ys[-1] - ys[-5])
+        y24 = np.array([(lambda h: h[0].y if h[0] is not None else np.nan)(bvh.ray_cast(mathutils.Vector((x, 60, C['z_foot'])), mathutils.Vector((0, -1, 0)))) for x in xs])
+        ok = ~np.isnan(y24); y24 = np.interp(xs, xs[ok], y24[ok])
+        TX = np.array(C['tx']); XR = np.array(C['xr_y'])
+        fzU = PchipInterpolator(TX, C['zU'], extrapolate=True); fyC = PchipInterpolator(TX, C['yC'], extrapolate=True)
+        fxr = PchipInterpolator(XR, C['xr_x'], extrapolate=True)
+        zU_ = lambda x: fzU(np.clip(x, TX[0], TX[-1])); yC_ = lambda x: fyC(np.clip(x, TX[0], TX[-1])); xr_ = lambda ay: fxr(np.clip(ay, XR[0], XR[-1]))
+        if C.get('zU_follow'):   # C10e10: the quarter shoulder no higher than the lid's outer deck edge (no trough outboard of the shut line)
+            za0, za1, zb0, zb1 = C['zU_follow']; zU0_ = zU_
+            zU_ = lambda x, zU0_=zU0_: zU0_(x) - sstep(za0, za1, x) * (1 - sstep(zb0, zb1, x)) * np.maximum(0.0, zU0_(x) - np.interp(x, xs, s_d))
+
+        def ztop(x, ay):
+            fx = np.clip((x - xs[0]) / hx, 0, len(xs) - 1.001); i = fx.astype(int); u = fx - i
+            fy = np.clip(ay / 0.25, 0, len(ys) - 1.001); j = fy.astype(int); v = fy - j
+            sin = S[i, j] * (1 - u) * (1 - v) + S[i + 1, j] * u * (1 - v) + S[i, j + 1] * (1 - u) * v + S[i + 1, j + 1] * u * v
+            sd0 = s_d[i] * (1 - u) + s_d[i + 1] * u
+            t = (ay - C['y_deck']) / (C['yU'] - C['y_deck'])
+            ramp = sd0 + (zU_(x) - sd0) * t
+            if C.get('shelf_blend'):   # the deck's crown runs into the shoulder shelf without a slope kink at y_deck
+                bw = C['shelf_blend']; sl0 = sl_d[i] * (1 - u) + sl_d[i + 1] * u
+                dext = np.where(ay <= C['y_deck'], sin, sd0 + sl0 * (ay - C['y_deck']))
+                b = sstep(C['y_deck'] - bw, C['y_deck'] + bw, ay)
+                return (1 - b) * dext + b * ramp
+            return np.where(ay <= C['y_deck'], sin, ramp)
+        return ztop, xs, y24, zU_, yC_, xr_
+
+    ztop_b = None
+    if C.get('x_fade'):   # C10e5: the base variant's deck ahead of the levelling zone, this variant's aft of it (window corner unchanged)
+        Cb = dict(CFG); Cb.update(VARIANTS[C['x_fade']['base']]); ztop_b = make_deck(Cb)[0]; xf0, xf1 = C['x_fade']['x']
+        ztop_b0 = None
+        if C['x_fade'].get('base0'):   # Step 190 (LEAD11 item 4): Step 189's own deck ahead of x0, so nothing ahead of x 50.5 changes
+            Cb0 = dict(CFG); Cb0.update(VARIANTS[C['x_fade']['base0']]); ztop_b0 = make_deck(Cb0)[0]; xg0, xg1 = C['x_fade']['x0']
+    ztop_v, xs, y24, zU_, yC_, xr_ = make_deck(C)
 
     def ztop(x, ay):
-        fx = np.clip((x - xs[0]) / hx, 0, len(xs) - 1.001); i = fx.astype(int); u = fx - i
-        fy = np.clip(ay / 0.25, 0, len(ys) - 1.001); j = fy.astype(int); v = fy - j
-        sin = S[i, j] * (1 - u) * (1 - v) + S[i + 1, j] * u * (1 - v) + S[i, j + 1] * (1 - u) * v + S[i + 1, j + 1] * u * v
-        sd0 = s_d[i] * (1 - u) + s_d[i + 1] * u
-        t = (ay - C['y_deck']) / (C['yU'] - C['y_deck'])
-        return np.where(ay <= C['y_deck'], sin, sd0 + (zU_(x) - sd0) * t)
+        if ztop_b is None: return ztop_v(x, ay)
+        b = sstep(xf0, xf1, x); zt = ztop_b(x, ay) * (1 - b) + ztop_v(x, ay) * b
+        if ztop_b0 is None: return zt
+        b0 = sstep(xg0, xg1, x); return ztop_b0(x, ay) * (1 - b0) + zt * b0
 
-    def sdf_T(x, ay, z):
-        d1 = z - ztop(x, ay)
-        uy, uz = C['yU'], zU_(x); cy, cz = yC_(x), C['zC']
-        ny, nz = uz - cz, cy - uy; nn = np.hypot(ny, nz); d2 = (ny * (ay - uy) + nz * (z - uz)) / nn
-        fy0 = np.interp(x, xs, y24); fz0 = C['z_foot']
-        my, mz = cz - fz0, -(cy - fy0); mm = np.hypot(my, mz); d3 = (my * (ay - fy0) + mz * (z - fz0)) / mm
-        d4 = x - xr_(ay) - C['lean'] * (z - C['z_lean']) * (1 - sstep(17.0, 21.0, ay))
-        rH = C['rH_in'] + (C['rH'] - C['rH_in']) * sstep(15.0, 19.5, ay)
-        if C['roll']:   # convex shoulder: one cubic from U (tangent to the deck) into the crease at slope -end_slope
-            amount, end_slope = C['roll']; wid = cy - uy; drop = uz - cz; t = (ay - uy) / wid
-            slope0 = np.maximum(0, (ztop(x, np.zeros_like(ay) + uy - .05) - uz) / .05)
-            m0 = np.clip(slope0 * wid / drop, 0, .35); m1 = np.clip(end_slope * wid / drop, 1.65, 2.90 - 2 * m0)
-            a2 = 3 - 2 * m0 - m1; a3 = 1 - m0 - a2; tt = np.clip(t, 0, 1)
-            eta = m0 * tt + a2 * tt ** 2 + a3 * tt ** 3 + m1 * np.maximum(t - 1, 0); der = m0 + 2 * a2 * tt + 3 * a3 * tt ** 2
-            q = amount * eta + (1 - amount) * t; slope = drop / wid * (amount * der + (1 - amount))
-            roll = (z - (uz - drop * q)) / np.hypot(1, slope)
-            upper = np.where(t < 0, d1, roll) if amount >= 1 else rnd_int(d1, roll, C['rU'])
-            return rnd_int(rnd_int(upper, d3, C['rC']), d4, rH)
-        return rnd_int(rnd_int(rnd_int(d1, d2, C['rU']), d3, C['rC']), d4, rH)
+    def mk_sdf(C, ztop, zU_, yC_, xr_, xs, y24):
+      def sdf_T(x, ay, z):
+          if C.get('hip_drop'):   # C10e13: the quarter top outboard of the shut line comes down (convex roll across the line)
+              hy, hz, (ha0, ha1, hb0, hb1) = C['hip_drop']
+              z = z + sstep(ha0, ha1, x) * (1 - sstep(hb0, hb1, x)) * PchipInterpolator(hy, hz)(np.clip(ay, hy[0], hy[-1]))
+          d1 = z - ztop(x, ay)
+          uy, uz = C['yU'], zU_(x); cy, cz = yC_(x), C['zC']
+          ny, nz = uz - cz, cy - uy; nn = np.hypot(ny, nz); d2 = (ny * (ay - uy) + nz * (z - uz)) / nn
+          fy0 = np.interp(x, xs, y24); fz0 = C['z_foot']
+          my, mz = cz - fz0, -(cy - fy0); mm = np.hypot(my, mz); d3 = (my * (ay - fy0) + mz * (z - fz0)) / mm
+          d4 = x - xr_(ay) - C['lean'] * (z - C['z_lean']) * (1 - sstep(17.0, 21.0, ay))
+          rHi = C['rH_in'] + (C['rH_in_out'][0] * sstep(C['rH_in_out'][1], C['rH_in_out'][2], ay) if C.get('rH_in_out') else 0.0)
+          rH = rHi + (C['rH'] - rHi) * sstep(*C.get('rH_y', (15.0, 19.5)), ay)
+          if C.get('rH_corner'): rH = rH + C['rH_corner'][0] * sstep(C['rH_corner'][1], C['rH_corner'][2], ay)   # Step 190 (LEAD12 item 2): larger rear-corner round outboard
+          if C['roll']:   # convex shoulder: one cubic from U (tangent to the deck) into the crease at slope -end_slope
+              amount, end_slope = C['roll']; wid = cy - uy; drop = uz - cz; t = (ay - uy) / wid
+              slope0 = np.maximum(0, (ztop(x, np.zeros_like(ay) + uy - .05) - uz) / .05)
+              m0 = np.clip(slope0 * wid / drop, 0, .35); m1 = np.clip(end_slope * wid / drop, 1.65, 2.90 - 2 * m0)
+              a2 = 3 - 2 * m0 - m1; a3 = 1 - m0 - a2; tt = np.clip(t, 0, 1)
+              eta = m0 * tt + a2 * tt ** 2 + a3 * tt ** 3 + m1 * np.maximum(t - 1, 0); der = m0 + 2 * a2 * tt + 3 * a3 * tt ** 2
+              q = amount * eta + (1 - amount) * t; slope = drop / wid * (amount * der + (1 - amount))
+              roll = (z - (uz - drop * q)) / np.hypot(1, slope)
+              upper = np.where(t < 0, d1, roll) if amount >= 1 else rnd_int(d1, roll, C['rU'])
+              return rnd_int(rnd_int(upper, d3, C['rC']), d4, rH)
+          return rnd_int(rnd_int(rnd_int(d1, d2, C['rU']), d3, C['rC']), d4, rH)
+      return sdf_T
+
+    sdf_v = mk_sdf(C, ztop, zU_, yC_, xr_, xs, y24)
+    if C.get('T_x0'):   # Step 190 (LEAD11 item 4): Step 189's whole target field ahead of x 50.5, this variant's aft of x 53
+        C0 = dict(CFG); C0.update(VARIANTS[C['T_x0']['base']]); zt0, xs0, y240, zU0, yC0, xr0 = make_deck(C0)
+        sdf_0 = mk_sdf(C0, zt0, zU0, yC0, xr0, xs0, y240); tx0, tx1 = C['T_x0']['x']
+
+        def sdf_T(x, ay, z):
+            x = np.asarray(x, float); ay = np.broadcast_to(ay, x.shape).astype(float); z = np.broadcast_to(z, x.shape).astype(float)
+            b = sstep(tx0, tx1, x); d = sdf_v(x, ay, z); k = b < 1
+            if k.any(): d = np.array(d, float); d[k] = (1 - b[k]) * sdf_0(x[k], ay[k], z[k]) + b[k] * d[k]
+            return d
+    else:
+        sdf_T = sdf_v
 
     # outer skin of the zone (normals agree with T's outward gradient), grooves excluded
     lines = [bpy.data.objects[n] for n in C['lines'] if n in bpy.data.objects]
@@ -170,7 +298,37 @@ def main():
     kd_l = cKDTree(lamp[lamp[:, 2] > 18.5])
     h = C['h']; x0, x1, y0, y1, z0, z1 = C['box']
     gx = np.arange(x0, x1 + h / 2, h); gy = np.arange(y0, y1 + h / 2, h); gz = np.arange(z0, z1 + h / 2, h)
-    patches = []; Fs = {}
+    patches = []; Fs = {}; DL = {}
+
+    def hip_shift(F):
+        hr = C['hip_roll']; nz = F.shape[2]; neg = F <= 0
+        top = nz - 1 - np.argmax(neg[:, :, ::-1], axis=2); ok = neg.any(2) & (top < nz - 1)
+        t0 = np.clip(top, 0, nz - 2); I, J = np.indices(top.shape); f0 = F[I, J, t0]; f1 = F[I, J, t0 + 1]
+        hz = np.where(ok, z0 + (t0 + (-f0) / np.where(f1 - f0 == 0, 1e-9, f1 - f0)) * h, np.nan)
+        mj = (gy >= hr['fit'][0]) & (gy <= hr['fit'][1]); z19 = np.full(len(gx), np.nan); s19 = np.full(len(gx), np.nan)
+        for i in range(len(gx)):
+            zz = hz[i, mj]; g_ = ~np.isnan(zz)
+            if g_.sum() > 10:
+                pp = np.polyfit(gy[mj][g_], zz[g_], 2); z19[i] = np.polyval(pp, hr['fit'][1]); s19[i] = np.polyval(np.polyder(pp), hr['fit'][1])
+        gk = np.exp(-0.5 * (np.arange(-30, 31) / 10.0) ** 2); gk /= gk.sum(); okx = ~np.isnan(z19)
+        z19 = np.convolve(np.pad(np.interp(np.arange(len(gx)), np.nonzero(okx)[0], z19[okx]), 30, mode='edge'), gk, mode='valid')
+        s19 = np.convolve(np.pad(np.interp(np.arange(len(gx)), np.nonzero(okx)[0], s19[okx]), 30, mode='edge'), gk, mode='valid')
+        a = gy[None, :] - hr['fit'][1]; c = z19[:, None] + s19[:, None] * a + 0.5 * hr['K'] * a * a
+        if hr.get('lift'):   # tailwarp lifts the lid by L(x) and fades it out over |y| 20.7-23.5 afterwards: aim at the lifted line
+            s3 = lambda a_, b_, v: (lambda t: t * t * (3 - 2 * t))(np.clip((v - a_) / (b_ - a_), 0, 1))
+            c = c + hr['lift'] * s3(60.0, 72.0, gx)[:, None] * s3(20.7, 23.5, gy)[None, :]
+        if hr.get('mode') == 'ramp0':   # C1 ramp onto c: no move where the lid already lies on its tangent line, c beyond
+            k_ = hr['k']; dd = hz - c + k_; Dr = np.where(dd <= 0, 0.0, np.where(dd < 2 * k_, dd * dd / (4 * k_), dd - k_)); Th = hz - Dr
+        else:
+            hh = np.clip(0.5 + 0.5 * (hz - c) / hr['k'], 0, 1); Th = hz * (1 - hh) + c * hh - hr['k'] * hh * (1 - hh)
+        m_ = sstep(hr['m'][0], hr['m'][1], gx) * (1 - sstep(hr['m'][2], hr['m'][3], gx))
+        b_ = sstep(hr['b'][0], hr['b'][1], gy) * (1 - sstep(hr['b'][2], hr['b'][3], gy))
+        guard = 1 - sstep(0.05, 0.15, hz - z19[:, None])
+        Dl = np.clip(np.nan_to_num(hz - Th) * np.nan_to_num(guard), 0.0, hr.get('cap', 0.8)) * m_[:, None] * b_[None, :]
+        R['hip_max'] = max(R.get('hip_max', 0.0), round(float(Dl.max()), 4))
+        kk = np.arange(nz)[None, None, :] + (Dl / h)[:, :, None]; k0 = np.clip(np.floor(kk).astype(np.int64), 0, nz - 1)
+        fr = np.clip(kk - k0, 0, 1); k1 = np.clip(k0 + 1, 0, nz - 1)
+        return np.take_along_axis(F, k0, 2) * (1 - fr) + np.take_along_axis(F, k1, 2) * fr, Dl
 
     def fields(P, sg):
         ay = np.abs(P[:, 1])
@@ -188,6 +346,7 @@ def main():
         zlo = C['wz'][0] + (zl - 0.6 - C['wz'][0]) * sstep(*C['xl'], P[:, 0])
         zhi = C['wz'][1] + (zl - 0.3 - C['wz'][1]) * sstep(*C['xl'], P[:, 0])
         wyr = np.maximum(sstep(*C['wy'], ay), sstep(*C['wr'], P[:, 0]))
+        if C.get('wy_x'): wyr = np.maximum(wyr, sstep(*C['wy_x'], P[:, 0]))   # Step 190: the whole deck, taken in over x 50.5-53
         w = sstep(*C['wx'], P[:, 0]) * wyr * sstep(zlo, zhi, P[:, 2]) * (1 - sstep(*C['dt_cut'], dT))
         dl = kd_l.query(P, distance_upper_bound=C['pin'][1] + 0.1)[0]; dl[~np.isfinite(dl)] = 9
         w *= sstep(*C['pin'], dl)
@@ -203,6 +362,8 @@ def main():
         dT, dO, w = (np.concatenate([p_[k_] for p_ in parts_]) for k_ in range(3)); del parts_; sh = (len(gx), len(gy), len(gz))
         W = w.reshape(sh)
         F = ((1 - w) * dO + w * dT).reshape(sh)
+        if C.get('hip_roll'):   # Step 190 (LEAD11 item 1): after the blend, the quarter top comes down into one convex roll across the shut line
+            F, DL[sg] = hip_shift(F)
         Fs[sg] = (F, W)
         vv, ff, _, _ = marching_cubes(F, 0.0, spacing=(h, h, h))
         vv = vv + np.array([x0, y0, z0]); vv[:, 1] *= sg
@@ -256,7 +417,14 @@ def main():
         Fq, gq = sample(q, 'F'); gn = gq / np.maximum(np.linalg.norm(gq, axis=1), 1e-9)[:, None]
         d = Fq + need; m = (need > 0) & (d > 0)
         q[m] -= gn[m] * d[m][:, None]; moved |= m
-    dq = q - co[vi]; ln = np.linalg.norm(dq, axis=1); q = co[vi] + dq * np.minimum(1.0, C['sink_cap'] / np.maximum(ln, 1e-9))[:, None]
+    cap = np.full(len(q), C['sink_cap'])
+    if DL:   # under the lowered hip the old skin may go down by the move + 0.15
+        for sg in (1, -1):
+            m_ = np.sign(q[:, 1]) == sg
+            if m_.any():
+                ix = (q[m_, 0] - x0) / h; iy = (np.abs(q[m_, 1]) - y0) / h
+                cap[m_] = np.maximum(cap[m_], map_coordinates(DL[sg], [ix, iy], order=1, mode='nearest') + 0.15)
+    dq = q - co[vi]; ln = np.linalg.norm(dq, axis=1); q = co[vi] + dq * np.minimum(1.0, cap / np.maximum(ln, 1e-9))[:, None]
     co2 = co.copy(); co2[vi] = q; me.vertices.foreach_set('co', co2.ravel()); me.update()
     R['sunk'] = int(moved.sum()); R['sink_max'] = float(np.linalg.norm(co2 - co, axis=1).max())
     # where the patch fully covers it, the old skin is removed (no z-fighting, no old crumple poking through)

@@ -18519,3 +18519,83 @@ Previous variant: Step 188, commit `e17744a`.
 - Boot top: lip or raised wing, the owner's choice.
 
 **NOT JUDGED:** Printing; owner acceptance.
+
+## Step 190: lid's rear edge straight and level, outer band rolled into the quarters, R69 study
+
+[Before and after: the owner's view, high rear left, the rear-left and rear-right photographs' cameras, the direct rear and the side](views/r20/boot-c10.jpg)
+
+The owner pointed at a bump on the lid's rear edge in his view: at each
+shut line the edge kinked up and then waved before it levelled out. The
+challenger and the shape critic traced it to three things: the edge's
+height varied by 0.69 mm (2.2 cm real) across the lid, the lid's outer
+band stood off the quarter as a step, and the rear corner ended in a
+kink above the lamp. In the rear-right photograph's camera the band
+between the lid's edge and the lamp tops was up to 16 px off the
+photograph's.
+
+**Change:** three scripts, run in this order at the end of the chain.
+`scripts/bootskin.py`, default variant `a` (`s189` rebuilds Step 189):
+the new skin covers the whole deck aft of x 50.5–53 with a fitted deck,
+its rear edge levelled per |y| column, without the old shut-line groove;
+the lid's rear face rounds more outboard and the corner's round grows
+by 0.85 mm. `scripts/tailwarp.py`, variant `a`: the lid end's lift is one
+value per lane (`agents/ref/tailwarp_lift.json`, 167 lanes, measured on
+the finished edge and fed back twice). New `scripts/lidroll.py`
+(`agents/ref/lidroll.json`): the lid's outer band (|y| 10–24) rolls
+flush and convex into each quarter, ahead of the rear edge a smooth
+floor keeps the edge's rounding, and each rear corner drops by up to
+0.95 mm onto the straight hip line from the lid corner to the lamp's
+outer top corner. Nothing ahead of x 50.5 moves.
+
+Checks (Step 189 and Step 190 built and measured the same way):
+
+| Check | Limit | Step 189 | Step 190 |
+|---|---|---|---|
+| Lid's rear edge: height of its rounding's 65° point, 331 lanes over \|y\| ≤ 20.7 | 31.333 ± 0.025 | 30.68–31.37 | 31.32–31.34 |
+| Rear edge's rounding, 25°→65° arc, every lane | ≥ 0.30 mm | 0.390 min | 0.335 min |
+| Rear band in the rear-right photograph's camera (6 rows) | worst ≤ 4 px, RMS ≤ 5 | 16.2 / 11.2 | 2.2 / 1.2 |
+| Top outline in the near rear-left photograph's camera (7 columns) | worst ≤ 4.8 px, mean ≤ 3.9 | 0.90 / 0.57 | 4.29 / 2.66 |
+| Lid ripple across (1 mm secant change, \|y\| 12–20.5) | ≤ 0.030 | 0.102 | 0.029 |
+| Lid rising towards the tail (0.5 mm secants) | ≤ 0.020 | 0.016 | 0.014 |
+| Band ripple (0.5 mm second difference, x 54–64) | ≤ 0.020 | — | 0.010 |
+| Lid curvature against Step 189 (1 mm stencil) | ≤ 0.10 | — | 0.067 |
+| Deck at y 0, ±8, ±14 ahead of x 58 | ±0.10 mm of Step 189 | — | +0.082 worst |
+| Everything ahead of x 50.5 | unchanged | — | 0.000 mm |
+| Crossing pairs between the body and the rear window's surround | 0 | 0 | 0 |
+| Shut line's turn onto the rear face, near rear-left photograph | ≤ 0.588 mm (deviation) | 0.466 mm | 0.568 mm |
+| Same, silver rear-left photograph | ≤ 0.766 mm | 0.766 mm | 0.693 mm |
+
+The shut line's turn moved 0.10 mm further from the near photograph
+because levelling the edge lifts it by 0.16 mm at |y| 20.7; the lead
+accepted this as a deviation (cap 0.588 mm, the ruled 0.526 to be
+restored by re-seating the shut line next). Controls: a lid band capped
+only over |y| 22.6–23.4 recreates a shelf (band ripple 0.05); without
+the edge floor 10 lanes lose their rounding (arc 0.273–0.295); without
+the later start under the rear window's surround the body crosses the
+surround in 230 pairs. The repository build is identical, object by
+object, to the gated candidate (0.000000 mm).
+
+OPEN (recorded, hidden, not passed): body against itself 1991 crossing
+pairs (Step 189 1905), body against the lid skin 148 (138), the lid skin
+against the lamp lens 342 (360); all on inner surfaces, for the print
+phase.
+
+**Review:** the challenger and the shape critic measured the boot; the
+lead ruled the end slope, the corner, the deviation and the crossing
+fix and accepted the candidate. The challenger gated it independently
+except the edge floor, added after the conductor found the rounding
+failing in 10 lanes; it is checked again on the published file next
+round.
+
+**Source:** `Exterior-study.blend`, with Step 190, 81 meshes and 11
+cameras. It was repacked losslessly to 71.3 MB. SHA-256: `f9c68ce47248979c9e6a5d9dfda5a912c77db6d0cfba3fc53494bc2cb648ed2a`.
+Previous variant: Step 189, commit `f5f7142`.
+
+**STILL-WRONG:**
+- The quarter tops still stand as separate lighter humps beside the lid;
+  in the photographs the lid and quarters read as one nearly flat deck.
+- Wavy highlights on each rear corner, above the lamp.
+- The shut line's seat and its turn onto the rear face (deviation above).
+- The bright ring at each lamp's outer top corner; the doubled bumper strip.
+
+**NOT JUDGED:** Printing; owner acceptance.

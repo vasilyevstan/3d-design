@@ -707,3 +707,21 @@ of the matching section, with the candidate and the evidence.
 - **When the owner's photographs disagree on fitted equipment, show the option; do not choose it.** His green picture and a
   public photograph carry a raised boot wing; his own car's photographs show only a lid lip. Build such a part as a separate,
   removable preview, show it side by side, and add it only on his answer (Step 189).
+
+## Round 21, R69: lid roll
+
+- **A smooth minimum used as a cap also lowers points already under it.** Fading the crest cap over a narrow band
+  (|y| 22.6-23.4) cut a new shelf (band ripple 0.05 against 0.02); fading it over the full width (25.0-25.8) did not.
+- **A simulator that skips missing data can pass a window the mesh cannot.** `nanmax` hid that Step 189's skin has no
+  height at |y| 24 aft of x 69.5; the real build of a taper to x 70 gave NaN. Count missing samples before trusting a window.
+- **Measure a skin with its overlays hidden.** The shut-line ribbon read as a false ripple (0.051 at x 54.75) in the
+  skin-only grid; hide it for skin gates and gate it separately.
+- **Count crossings per object pair.** Lowering the deck by 0.02 mm under the rear window's surround added 230 body-surround
+  pairs that the total hid among about 4000 old ones; starting the change later there (x 52.5 inboard of |y| 16.5) removed them.
+- **Levelling one edge moves the lines that meet it.** Lifting the lid's edge 0.16 mm at |y| 20.7 moved the shut line's turn
+  0.10 mm off the photograph; measure the neighbours of a levelled edge before calling it done.
+- **Lowering the surface just ahead of a rounded edge shortens the rounding.** Ten lanes' 25-65 degree arc fell to 0.27-0.29
+  mm; an edge-local smooth floor (within 0.10 mm of the old top over x 68-69) restored all lanes (0.335 min).
+- **Passing gates is not progress the owner can see.** After many sub-mm steps every numeric gate passed while the owner
+  still saw separate humps on the quarters; compare each candidate with the photograph at the owner's views first, and size
+  changes in centimetres of the real car.
