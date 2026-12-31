@@ -156,9 +156,9 @@ updates only the rebuilt boot skin's reflection coordinates.
 **Round 21, R70 boot:** [Step 190 beside Step 191](views/r20/boot-c11.jpg).
 The lid, rear face and both quarters now turn into the lamps as one
 surface. The swollen corners and oval reflections above the lamps are
-gone. The lamp tops are visible without moving the lenses. The edge
-still sits about 0.6–1.0 mm low in one rear-left view, and the quarter
-highlights run more vertically than in the owner's photographs.
+gone. The lamp tops are visible without moving the lenses. The vertical
+highlight comes from the studio light. The edge appears low in one
+rear-left view, but that camera's alignment at the boot is unverified.
 Previous variant: Step 190 at `84e0827`.
 
 **Round 21, R69 lid:** [before and after](views/r20/boot-c10.jpg). The bump on the lid's rear edge at each shut line is gone: the rear edge is now one straight, level line across the lid (the 65° point of its rounding within 0.02 mm of one height in all 331 lanes; Step 189 spread over 0.69 mm, 2.2 cm real), the lid's outer band rolls flush into each quarter, and each rear corner turns down onto the straight hip line to the lamp. In the rear-right photograph's camera the band between the lid's edge and the lamp tops now lies within 2.2 px of the photograph's (Step 189: 16 px). Still wrong: the quarter tops still read as separate humps beside the lid instead of one flat deck, and the rear corners show wavy highlights; the shut line's turn onto the rear face sits 0.10 mm further from the photograph (accepted deviation). Previous variant: Step 189 at `f5f7142`.

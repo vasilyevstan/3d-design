@@ -18607,8 +18607,7 @@ Previous variant: Step 189, commit `f5f7142`.
 **Owner's crop:** the previous lid had a level middle but the highlight
 stepped up beside the shut lines, then kinked on the way down to the
 lamps. The new edge continues outboard before rolling into the quarters.
-The corner highlights are straighter; they are still more vertical than
-in the owner's photographs. The earlier trial's branching scratches and
+The corner highlights are straighter. The earlier trial's branching scratches and
 bright ovals above the lamps are absent. The owner's remark stays open.
 
 **Change:** from Step 190 (`84e0827`), `bootskin.py` variant `r70`
@@ -18668,9 +18667,19 @@ owner's crop now shows a continuous crest and clean turns at both ends.
 In the right-hand comparison the far corner meets the reference edge
 at row 121 instead of 159. In the owner's rear-left photograph the
 deck edge still reads 12–20 px (about 0.6–1.0 mm) higher than the model,
-as it did in Step 190. The R64 height is retained. The quarter highlight
-is more vertical than the diagonal in the photographs, and the unchanged
-strip below the lid still shows a small ripple and dimple.
+as it did in Step 190. The unchanged strip below the lid still shows a
+small ripple and dimple.
+
+**Follow-up (1f):** the studio light makes the near-vertical band on
+the model. In the owner's rear-left view the diagonal is the edge of a
+broad sky reflection. Across the same pixels on the model the reflected
+elevation varies less along that diagonal than along a vertical line
+(standard deviation 0.86 vs 3.25 degrees). The right view shows a narrow
+band under different lighting. Neither comparison justifies reshaping
+the corner. The shut line differs by 27 px in the rear-left view but
+only 1 px in the right view. The rear-left camera has no alignment
+points on the boot, so its apparent edge and shut-line offsets are
+unverified. The R64 height, shut-line turn and lamps stay fixed.
 
 **Source:** `Exterior-study.blend`, 81 meshes, 11 cameras, losslessly
 packed to 65,553,056 bytes. SHA-256: `9909999e20d0e1dc9609b4936a3c1fb06710080f974f271013224186f201e6d7`.
