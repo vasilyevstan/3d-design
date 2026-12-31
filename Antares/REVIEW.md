@@ -18810,3 +18810,55 @@ Only the owner can close R71.
 
 **Source:** `Exterior-study.blend`, 67,064,611 bytes. SHA-256:
 `714ba44fe5bf798f6485260f9ede2e8fb9bb974e02534698bff30c33d23900b5`.
+
+## Step 195 - R71: boot shut lines and shoulders
+
+[Step 194 beside Step 195](views/r20/boot-c17.jpg). The owner's
+photographs show a single fine line on each side of the lid. The
+previous lines were about twice as wide, and a fold in each shoulder
+produced a second dark stripe. The new surface has a broad reflection
+instead. The central deck, opening, lamps, rear roll and bumper stay put.
+
+| Median seam width at half contrast (px) | Reference | Step 194 | Step 195 |
+| --- | ---: | ---: | ---: |
+| Owner's left rear view | 2.60 | 5.62 | 2.53 |
+| Owner's right rear view | 2.09 | 4.02 | 1.79 |
+| Independent straight rear, left / right | 3.65 / 2.62 | 7.78 / 7.90 | 3.54 / 3.57 |
+
+The first taper introduced two new crossings in the groove. The final
+one keeps the original width through x = 52.9 and reaches 0.125 mm
+nominal at x = 54. All 1,018 crossbars retain their centres within
+0.000001 mm. No negative seating distances beyond x = 54 or visible
+interior gaps: consecutive visible ray samples are at most 1.88 px
+apart. Part of the far seam is hidden by the body in the right view.
+
+Across both shoulders at x = 56, 60, 64, 66 and 68, the first full
+scan (absolute y = 20 to 23.7 in 0.1 mm steps) caught a new slope
+reversal of -0.0124 at x = 66. The narrower fit stops before the
+fixed roll. The largest slope step on changed samples is 0.0156
+(limit 0.03), down from 0.0938 on the fold. The 24 steep outer-roll
+triplets above 0.03 retain all three original heights exactly. These
+include the original 0.1882 step at x = 68, not a smoothed shoulder.
+Across the full width the worst reversal is -0.0079 (limit -0.01)
+and maximum deviation from a quintic is 0.0085 mm (limit 0.05).
+Maximum shoulder movement is 0.0308 mm. The left mean profile dips
+about five levels below its plateau instead of 72; the right stripe's
+24-level recovery falls below one level.
+
+Two buried returns were relaxed separately (30 vertices, 0.153 mm
+maximum). Body self-crossings fell from 1,264 to 1,236 without a
+visible change. No added triangle pairs in the scoped check including
+the ribbons; inherited intersections remain. All 81 meshes retain
+connectivity and materials. The packed study reopens with 11 cameras.
+In eight views, no pixels change beyond a six-pixel margin around the
+projected edits. The side outline shifts by at most one pixel; all
+other outlines and the stored window ring are unchanged.
+
+**Still open:** the far upper window bend (24.19 px RMS in one
+owner view), the sill bow (23.8 versus 10.5 px in an independent
+straight rear view, not the owner's car), and uneven reflections
+at the upper lid corners. The last two side stations still read
+7.2 and 12.0 px high. This is not owner acceptance of R71.
+
+**Source:** `Exterior-study.blend`, 67,084,931 bytes. SHA-256:
+`0de711841b33f26b91e3606f32e7c632c5afcfb803595a9b44952d7043f0c04c`.

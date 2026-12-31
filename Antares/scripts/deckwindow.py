@@ -175,7 +175,7 @@ def sides(p, part, stored=False):
     return lower + (1 - ease(34, 41, x))[:, None] * (upper - lower)
 
 
-def edit(o, azdep, transform):
+def edit(o, azdep, transform, preserve_encoding=False):
     me = o.data
     assert np.allclose(np.array(o.matrix_world), np.eye(4)) and not o.modifiers, o.name
     p = paint2.arr(me, 'vertices', 'co', len(me.vertices), k=3)
@@ -201,6 +201,8 @@ def edit(o, azdep, transform):
     index[ids] = np.arange(len(ids))
     active = index[lv] >= 0
     if me.has_custom_normals:
+        if preserve_encoding:
+            encoded = paint2.arr(me.attributes['custom_normal'], 'data', 'value', len(lv), np.int16, 2)
         normals = paint2.arr(me, 'corner_normals', 'vector', len(lv), k=3)
         inv = np.linalg.inv(jac)
         tn = np.einsum('ni,nij->nj', normals[active], inv[index[lv[active]]])
@@ -225,6 +227,12 @@ def edit(o, azdep, transform):
     me.update()
     if me.has_custom_normals:
         me.normals_split_custom_set(normals.tolist())
+        if preserve_encoding:
+            # Blender requantizes even untouched corners when setting split normals.
+            layer = me.attributes['custom_normal']
+            updated = paint2.arr(layer, 'data', 'value', len(lv), np.int16, 2)
+            updated[~active] = encoded[~active]
+            layer.data.foreach_set('value', updated.ravel())
         me.update()
     uv = me.uv_layers.get(paint2.CFG['uv'])
     if uv:
@@ -239,6 +247,14 @@ def edit(o, azdep, transform):
                 collapsed=int(collapsed), reversed=int(reversed_faces))
 
 
+def studio_mask():
+    px, _ = paint2.studio_image('cand3')
+    mask = np.any(px[..., :3] != px[:, :1, :3], axis=2)
+    for _ in range(2):
+        mask = mask | np.roll(mask, 1, 0) | np.roll(mask, -1, 0) | np.roll(mask, 1, 1) | np.roll(mask, -1, 1)
+    return mask
+
+
 def main(out, report, option=None):
     if len({Path(s).resolve() for s in (bpy.data.filepath, out, report)}) != 3:
         raise ValueError('Use separate source, output and report files')
@@ -251,10 +267,7 @@ def main(out, report, option=None):
         transform = shape if digest == SOURCE else landing
     else:
         raise RuntimeError('Use the unmodified Step 191 or Step 192 study')
-    px, _ = paint2.studio_image('cand3')
-    mask = np.any(px[..., :3] != px[:, :1, :3], axis=2)
-    for _ in range(2):
-        mask = mask | np.roll(mask, 1, 0) | np.roll(mask, -1, 0) | np.roll(mask, 1, 1) | np.roll(mask, -1, 1)
+    mask = studio_mask()
     result = {}
     for name in PARTS:
         result[name] = edit(bpy.data.objects[name], mask, transform)

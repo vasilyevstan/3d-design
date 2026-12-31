@@ -182,7 +182,23 @@ This keeps the flatter header, brings the upper sides in and moves
 both lower turns forward and out together. The deck from x = 52 mm
 back to the rear edge retains the Step 193 geometry.
 
+For Step 195, start from the published Step 194 study:
+
+```sh
+git show 8697db1:Antares/Exterior-study.blend > "$OUT/step194.blend"
+blender -b "$OUT/step194.blend" --disable-autoexec --python-exit-code 1 -P Antares/scripts/lidfinish.py -- "$OUT/study.blend" "$OUT/lid.json"
+```
+
+`lidfinish.py` checks the source digest, repairs two buried folds,
+narrows both shut lines and smooths the shoulders beside them. It
+preserves the original encoded normals at untouched corners.
+
 ## Status
+
+**Round 21, R71 boot perimeter:** [Step 194 beside Step 195](views/r20/boot-c17.jpg).
+Both shut lines are narrower. The parallel dark stripe on each
+shoulder is gone. The window and centre of the deck have not moved.
+The upper window turns and the curve of the sill remain open.
 
 **Round 21, R71 window sides and pillars:** [Step 193 beside Step 194](views/r20/boot-c16.jpg).
 The rear window now tapers more evenly from a wider sill to a narrower
