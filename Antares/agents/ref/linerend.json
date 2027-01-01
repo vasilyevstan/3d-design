@@ -25,6 +25,13 @@
       [-58.560, 0.150, 25.67]
     ]
   },
+  "rear_return": {
+    "source": "db0d29179bb2bfecd46600190f02a943fc937e69171b80630a946e25e7098850",
+    "note": "Wheel-facing rails behind the rear tyre: height and forward reach in mm. Turn the outer tip inward under the painted lip.",
+    "inner": [[9.45, 0], [9.77, 0.75], [10.1, 0.84], [10.55, 0.756], [11.55, 0.56]],
+    "outer": [[9.5, 0], [9.85, 0], [10.15, 0.1536], [10.5483, 0.32], [11.5512, 0.21]],
+    "inset": 0.18
+  },
   "zone": {
     "x": [
       46.0,

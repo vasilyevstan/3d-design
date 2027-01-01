@@ -2,9 +2,11 @@
 
     Blender -b STEP220.blend --python-exit-code 1 -P linerend.py -- front OUT.blend
     Blender -b STEP223.blend --python-exit-code 1 -P linerend.py -- leading OUT.blend
+    Blender -b STEP224.blend --python-exit-code 1 -P linerend.py -- rear-return OUT.blend  (set ANTARES_BPYLIB)
 
 At the sill, only the front liner's outer edge changes. At the leading end,
 the last six sections follow the tyre and taper under the bumper.
+The rear return covers the painted fold behind the tyre without lowering the end.
 
 Rear liner aft end behind the rear tyre (Catalogue 60, P66 / C08, D66).
 
@@ -653,6 +655,66 @@ def cmd_leading(out):
     bpy.ops.wm.save_as_mainfile(filepath=str(dest), compress=True)
 
 
+def rear_return(v, cfg):
+    from scipy.interpolate import PchipInterpolator
+    # The split rail at |y| = 26.2 has a different vertex order on the two sides.
+    inner = np.array([[331, 333, 336, 337, 340, 341, 344, 345],
+                      [495, 496, 500, 501, 504, 505, 508, 509]])
+    outer = np.array([[8, 12, 16], [172, 176, 180]])
+    q = v.copy()
+    for rail, key in ((inner, 'inner'), (outer, 'outer')):
+        left, right = rail
+        if not np.array_equal(v[left] * [1, -1, 1], v[right]):
+            raise ValueError('Expected mirrored rear liner sections')
+        height, reach = np.asarray(cfg[key]).T
+        if key == 'outer':
+            height[-1] = v[left[-1], 2]
+        q[rail, 0] -= PchipInterpolator(height, reach)(v[left, 2])
+    q[outer[:, -1], 1] += np.array([1, -1]) * cfg['inset']
+    return q.astype(np.float32)
+
+
+def cmd_rear_return(out):
+    import os
+    from mathutils.bvhtree import BVHTree
+    dest = Path(out).resolve()
+    cfg = CFG['rear_return']
+    if dest.suffix != '.blend' or dest.exists() or hashlib.sha256(Path(bpy.data.filepath).read_bytes()).hexdigest() != cfg['source']:
+        raise ValueError('Use Step 224 and a new output file')
+    sys.path.insert(0, os.environ['ANTARES_BPYLIB'])
+    obj = bpy.data.objects['liner_R']
+    m = obj.data
+    if not obj.matrix_world.is_identity or m.has_custom_normals or m.uv_layers or len(m.vertices) != 656:
+        raise ValueError('Unexpected rear liner geometry or finish')
+    v = verts(obj)
+    q = rear_return(v, cfg)
+    if not np.isfinite(q).all() or np.count_nonzero(np.any(q != v, axis=1)) != 22:
+        raise ValueError('Unexpected reach of rear return')
+    faces = np.array([tuple(t.vertices) for t in m.loop_triangles])
+    moved = faces[np.any(q != v, axis=1)[faces].any(1)]
+
+    def normals(points):
+        a, b, c = points[moved].transpose(1, 0, 2)
+        return np.cross(b - a, c - a)
+
+    n = normals(q.astype(float))
+    if np.any(np.einsum('ij,ij->i', normals(v), n) <= 0) or np.linalg.norm(n, axis=1).min() < .002:
+        raise ValueError('Folded or collapsed rear return')
+    set_verts(obj, q)
+    bpy.context.view_layer.update()
+    if not np.array_equal(faces, [tuple(t.vertices) for t in m.loop_triangles]):
+        raise ValueError('Rear liner triangulation changed')
+    liner = BVHTree.FromPolygons(q.tolist(), faces.tolist(), all_triangles=True)
+    if any(not set(faces[i]).intersection(faces[j]) for i, j in liner.overlap(liner)):
+        raise ValueError('Rear liner intersects itself')
+    dg = bpy.context.evaluated_depsgraph_get()
+    for name in ('tyre_R', 'tub', 'arch_lip_R', 'bumper_rear_skin'):
+        if liner.overlap(BVHTree.FromObject(bpy.data.objects[name], dg)):
+            raise ValueError(f'Rear liner crosses {name}')
+    print('Rear return peak mm', np.linalg.norm(q - v, axis=1).max(), flush=True)
+    bpy.ops.wm.save_as_mainfile(filepath=str(dest), compress=True)
+
+
 def check_file(expect=None):
     fp = Path(bpy.data.filepath).resolve()
     assert '/3d_design/' not in str(fp) + '/', fp
@@ -1185,4 +1247,5 @@ if __name__ == '__main__' and bpy is not None and '--' in sys.argv:
     elif a[0] == 'build': cmd_build(a[1], a[2] if len(a) > 2 else None)
     elif a[0] == 'front': cmd_front(a[1])
     elif a[0] == 'leading': cmd_leading(a[1])
+    elif a[0] == 'rear-return': cmd_rear_return(a[1])
     else: sys.exit(__doc__)

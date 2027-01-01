@@ -20277,3 +20277,61 @@ join from Step 222 is unchanged.
 
 **Source:** `Exterior-study.blend`, 72,457,444 bytes. SHA-256:
 `db0d29179bb2bfecd46600190f02a943fc937e69171b80630a946e25e7098850`.
+
+## Step 225 — Painted returns behind the rear tyres (R75)
+
+[Whole car, both rear arches and neutral grey](views/r20/return-c64.png).
+Two of the owner's photographs show a dark recess behind the rear
+tyre. In the model a bright diagonal shelf crossed it. Rays through
+the shelf hit body paint protruding up to 0.632 mm (2.00 cm full
+size) through the liner. This was separate from the low hanging
+end corrected earlier.
+
+`linerend.py rear-return` starts from Step 224 (`667de65`). Two
+height profiles bring the wheel-facing surface forward over the fold.
+The outer tip turns 0.18 mm inboard under the painted lip. Eleven
+points per side move by up to 0.840 mm (2.66 cm full size). All
+heights, lower edges, backings and wall joints stay fixed. The body,
+tyres, bumper, paint and materials do not change.
+
+| Measurement | Step 224 | Step 225 |
+|---|---:|---:|
+| Bright paint samples on the shelf, side view | 93 | 0 |
+| Bright paint samples, first oblique view | 121 | 0 |
+| Bright paint samples, second oblique view | 460 | 0 |
+| Rear liner / body contact pairs | 2,087 | 1,935 |
+| Lowest liner row in the registered side view | 1,387 | 1,387 |
+
+The three boxes use four rays per pixel and a brightness threshold
+of 45 on a 0-255 scale. Across the wider shelf masks, all 1,434
+original paint samples now hit the dark liner. The bottom contour
+in the registered side view stays fixed in every column.
+
+The 67 affected triangles retain their orientation and have an area
+of at least 0.0178 mm². The largest turn, 74.21 degrees, is where
+the inner face returns to the fixed bottom edge. The changed triangles
+clear the tyre's bounding cylinder by at least 0.455 mm (1.44 cm
+full size). The liner does not cross the tyre, tub, bumper or arch lip.
+It loses 234 body contact pairs and gains 82, all at the two returns.
+The six wall contacts and 18 other contact sets are unchanged, as
+are the other 81 meshes and 11 cameras.
+
+Of 125,448 rays in eight views, 3,733 change from body paint to the
+liner and none change in any other direction. Across 71 frames from
+39 cameras, no pixels change outside the repair or on the silhouette.
+The 16 reopened preview frames match the independently saved fit.
+
+**Rejected:** moving the backing as well as the wheel-facing surface
+covered part of the open ground. Moving the upper tip forward without
+turning it inboard crossed the arch lip. A shallower turn left paint
+visible in both oblique views.
+
+**Still open:** a forward-facing painted band at the arch flange
+(|y| 26.25–27.2 mm, z 11.5–13.35 mm) remains up to 0.39 mm ahead
+of the liner. It does not face up. The fine point on the left lower
+outline (y < 0, z 9.2–9.8 mm) still projects up to 0.54 mm. Neither
+is the diagonal shelf. The 0.0086 mm sampled gap under the lip is
+an exterior-study fit, not a printing clearance.
+
+**Source:** `Exterior-study.blend`, 72,394,706 bytes. SHA-256:
+`8572b50d33d6c3a1149e6fe6a6c3c923a36f252956889548b5980c97305b779d`.

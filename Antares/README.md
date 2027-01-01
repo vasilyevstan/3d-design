@@ -435,6 +435,14 @@ git show 82eb20f:Antares/Exterior-study.blend > "$OUT/step223.blend"
 blender -b "$OUT/step223.blend" --disable-autoexec --python-exit-code 1 -P Antares/scripts/linerend.py -- leading "$OUT/study.blend"
 ```
 
+Step 225 curves the rear liners over the exposed painted returns.
+Use a new output path and the same `ANTARES_BPYLIB` as for Step 223.
+
+```sh
+git show 667de65:Antares/Exterior-study.blend > "$OUT/step224.blend"
+blender -b "$OUT/step224.blend" --disable-autoexec --python-exit-code 1 -P Antares/scripts/linerend.py -- rear-return "$OUT/study.blend"
+```
+
 ## Status
 
 **Side windows:** [Centre pillars before and after, both sides and neutral grey](views/r20/posts-c61.png).
@@ -449,6 +457,10 @@ intake and lower spoiler wall stay in place.
 [sill ends](views/r20/liners-c58.png). The black points ahead of and
 behind the front tyres are gone. The painted sills, arches and wheels
 are unchanged.
+
+**Rear wheelhouses:** [Both sides and neutral grey](views/r20/return-c64.png).
+The liners cover the bright diagonal tabs behind the tyres without
+lowering the bottom edges or moving the painted arches.
 
 **Door mirrors:** [Step 219 and Step 220, both sides and neutral grey](views/r20/mirrors-c56.png).
 The outer wall now rounds into the rim without the dip that made the
