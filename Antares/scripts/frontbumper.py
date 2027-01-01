@@ -15,6 +15,7 @@ Ripples (on `body`, paint faces only, every other material's vertices pinned):
            under `sharp_max_deg` are cleared and the patch is Taubin-faired with material boundaries pinned.
 Numbers and the base check are in agents/ref/frontbumper.json. Bumpers keep their body-colour materials.
 
+    Blender -b STEP221.blend --python-exit-code 1 -P frontbumper.py -- lower-join OUT.blend
     Blender -b BASE.blend --python-exit-code 1 -P frontbumper.py -- build OUT.blend [cand|ctl_sliver|ctl_bezel|ctl_ripple|ctl_outline|ctl_floor|ctl_rim|ctl_rear]
     Blender -b X.blend    --python-exit-code 1 -P frontbumper.py -- render OUTDIR TAG
     Blender -b X.blend    --python-exit-code 1 -P frontbumper.py -- manifest OUT.json
@@ -149,6 +150,92 @@ def lipfix(body, skin, p):
 
 def _ss(t):
     t = np.clip(t, 0, 1); return t * t * (3 - 2 * t)
+
+
+def lower_return(points, cfg):
+    """Carry the painted corner down to the lip without filling the lamp recess."""
+    from scipy.interpolate import PchipInterpolator
+
+    x, y, z = points.T
+    ids = np.flatnonzero((x > -73) & (x < -66) & (np.abs(y) > 17) & (z > 8.05) & (z < 10.2))
+    ids = np.setdiff1d(ids, cfg['body_contact_vertices'])
+    xy = points[ids, :2] + [45, 0]
+    radius = np.hypot(*xy.T)
+    a = np.degrees(np.arctan2(np.abs(xy[:, 1]), -xy[:, 0]))
+    z = z[ids]
+
+    def ramp(v, start, end):
+        return _ss((v - start) / (end - start))
+
+    def profile(key):
+        angles = cfg['angle_deg']
+        return PchipInterpolator(angles, cfg[key])(np.clip(a, angles[0], angles[-1]))
+
+    foot = profile('foot_z_mm')
+    side = ramp(a, 39.8, 42)
+    rise = np.clip((z - foot) / (.25 + .18 * side), 0, 1)
+    top = 8.833 + 1.35 * ramp(a, 40.97, 42.3)
+    weight = rise * (2 - rise) * ramp(z, top, foot + .29 + .2 * side)
+    fill = .69 * ramp(radius, 32.65, 33.25) * profile('hollow_mm') * weight
+    cage = (points[ids, :2] + fill[:, None] * xy / radius[:, None]).astype('f').astype(float)
+
+    # Ease the two outward folds into the new metal, leaving the inner wall alone.
+    edge = 33.78 - (a - 43.5) * .128
+    roll = -.096 * ramp(a, 42.45, 43.5) * ramp(a, 43.99, 43.55) * ramp(radius - edge, -.04, .095) * ramp(z, 8.33, 8.184)
+    roll += .035 * ramp(a, 42.1, 43.1) * ramp(a, 44.1, 43.4) * ramp(z, 8.19, 8.31) * ramp(z, 8.78, 8.36)
+    roll += .046 * ramp(a, 46.1, 46.8) * ramp(a, 47.63, 46.8) * ramp(z, 8.17, 8.30) * ramp(z, 8.61, 8.32)
+    outer = ramp(radius, 33.18, 33.59) * ramp(a, 45.65, 44.9) + ramp(radius, 32.77, 32.95) * ramp(a, 45.65, 46.18)
+    depth = (np.hypot(cage[:, 0] + 45, cage[:, 1]) - radius + .84 * roll) * np.maximum(outer, ramp(a, 39.8, 38.5))
+    result = points.copy()
+    result[ids, :2] += depth[:, None] * xy / radius[:, None]
+    return result.astype('f')
+
+
+def cmd_lower_join(out):
+    dest = Path(out).resolve()
+    cfg = CFG['lower_join']
+    if dest.suffix != '.blend' or dest.exists() or hashlib.sha256(Path(bpy.data.filepath).read_bytes()).hexdigest() != cfg['source']:
+        raise ValueError('Use Step 221 and a new output file')
+    sys.path.insert(0, str(HERE))
+    from backlight import studio_mask, update_paint
+    from bumpers import chin_return
+
+    mask = studio_mask()
+    for name, shape, count in ((BODY, lower_return, 568), ('spoiler_front', chin_return, 430)):
+        obj = bpy.data.objects[name]
+        m = obj.data
+        p = arr(m, 'vertices', 'co', len(m.vertices), k=3)
+        q = shape(p, cfg)
+        moved = np.any(p != q, axis=1)
+        lv = arr(m, 'loops', 'vertex_index', len(m.loops), np.int32)
+        start = arr(m, 'polygons', 'loop_start', len(m.polygons), np.int32)
+        size = arr(m, 'polygons', 'loop_total', len(m.polygons), np.int32)
+        faces = np.logical_or.reduceat(moved[lv], start)
+        if moved.sum() != count or not np.isfinite(q).all() or not obj.matrix_world.is_identity:
+            raise ValueError(f'Unexpected lower join on {name}')
+        if name == BODY:
+            mats = arr(m, 'polygons', 'material_index', len(m.polygons), np.int32)
+            if any(m.materials[i].name not in PAINT for i in np.unique(mats[faces])):
+                raise ValueError('Lower return reached the lamp surround')
+        tri = arr(m, 'loop_triangles', 'vertices', len(m.loop_triangles), np.int32, 3)
+        local = tri[moved[tri].any(1)]
+
+        def normals(v):
+            a, b, c = v[local].transpose(1, 0, 2)
+            return np.cross(b - a, c - a)
+
+        if not np.all(np.einsum('ij,ij->i', normals(p), normals(q.astype(float))) > 0):
+            raise ValueError(f'Folded face on {name}')
+        # Retain the split normal codes at the lamp edge. Only the incident paint fan changes.
+        fan = np.isin(lv, lv[np.repeat(faces, size)])
+        m.vertices.foreach_set('co', q.ravel())
+        m.update()
+        update_paint(obj, mask, np.repeat(np.logical_or.reduceat(fan, start), size))
+        bpy.context.view_layer.update()
+        if not np.array_equal(tri, arr(m, 'loop_triangles', 'vertices', len(tri), np.int32, 3)):
+            raise ValueError(f'Triangulation changed on {name}')
+        print('Lower join', name, count, 'peak mm', np.linalg.norm(q - p, axis=1).max(), flush=True)
+    bpy.ops.wm.save_as_mainfile(filepath=str(dest), compress=True)
 
 
 def region_w(co, box, f):
@@ -892,6 +979,8 @@ if __name__ == '__main__':
     a = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:]
     if a[0] == 'build':
         cmd_build(a[1], a[2] if len(a) > 2 else 'cand')
+    elif a[0] == 'lower-join':
+        cmd_lower_join(a[1])
     elif a[0] == 'render':
         cmd_render(a[1], a[2])
     elif a[0] == 'hash':

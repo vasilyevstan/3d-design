@@ -411,7 +411,19 @@ git show a0f1d6b:Antares/Exterior-study.blend > "$OUT/step220.blend"
 blender -b "$OUT/step220.blend" --disable-autoexec --python-exit-code 1 -P Antares/scripts/linerend.py -- front "$OUT/study.blend"
 ```
 
+Step 222 rolls the lower bumper and the spoiler lip together below
+the fog lamps. Use Step 221 and a new output path.
+
+```sh
+git show 084477b:Antares/Exterior-study.blend > "$OUT/step221.blend"
+blender -b "$OUT/step221.blend" --disable-autoexec --python-exit-code 1 -P Antares/scripts/frontbumper.py -- lower-join "$OUT/study.blend"
+```
+
 ## Status
+
+**Lower front bumper:** [Both corners, far outline and neutral grey](views/r20/join-c59.png).
+The broad shelf under the fog lamps is now a narrow join. The lamps,
+intake and lower spoiler wall stay in place.
 
 **Front wheelhouses:** [Before and after, both sides and neutral grey](views/r20/liners-c58.png).
 The black points behind the front tyres are gone. The painted sills,

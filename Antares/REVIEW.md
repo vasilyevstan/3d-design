@@ -20120,3 +20120,56 @@ respectively, above the limit of 30. None is in this study.
 
 **Source:** `Exterior-study.blend`, 72,458,116 bytes. SHA-256:
 `5e13a7672a9e7743c88d4683d9cba060f735092207b5c20450da2a27d84103ea`.
+
+## Step 222 — Lower bumper and spoiler below the fog lamps (R75)
+
+The owner's photographs show one narrow join around each corner.
+In Step 221 the metal turned back out just above it, and the spoiler
+projected past the metal. In the low front view the two reflections
+formed a hook over a bright triangular shelf. [Before and after](views/r20/join-c59.png).
+
+`frontbumper.py lower-join` starts from Step 221 (`084477b`).
+It fills the shallow hollow and rolls the two outward folds into the
+painted corner, keeping the lamp surround and attachment points fixed.
+`bumpers.py` seats the spoiler between stations 600 and 644 and their
+opposites, using each side's own section direction. The top five rows
+turn down into a short outer face. The broad lower wall stays fixed.
+The two surfaces move by at most 0.169 and 0.702 mm respectively
+(0.53 and 2.22 cm full size). No material or sharp-edge change.
+
+| Measurement | Step 221 | Step 222 |
+|---|---:|---:|
+| Maximum lip projection beyond the metal, mm | 0.760 | 0.089 |
+| Largest vertical gap to the underside, mm | 0.171 | 0.044 |
+| Worst angle between adjacent faces at the hook | 117.5° | 55.5° |
+| Far edge of the moving lip in the registered front view, px | 1578.62 | 1574.41 |
+
+Projection uses the body section 0.05 mm above its foot, along the
+original lip direction. Gap uses the lowest underside in the first
+1 mm behind the tip. Both checks span all 43 free stations per side.
+The angle compares the same 36 edges across the two corners. The fixed
+outline reaches 1574.88 px with the moving faces omitted.
+
+The reopened study has 568 moved body vertices and 430 moved spoiler
+vertices. The lower wall, 80 other meshes, 11 cameras and all 220
+body-to-spoiler contact pairs are unchanged. No new crossings or
+flipped faces. The change in left-right asymmetry is under 0.001 mm.
+The natural shading change stops at the shared vertices of the
+affected faces. Across 38 cameras and 69 images there are no new
+openings or changes outside the repair. All 12 preview replays match.
+
+**Rejected:** tucking only the spoiler left the hook. Carrying the
+lower wall inward made a dent. A flat underside exposed a dark pinch
+in neutral grey; rounding the underside removed it. A preview that
+averaged the split normals made a second line below the lamp even
+without moving a vertex. The saved model keeps the original split
+normal codes and refreshes the paint only on the affected faces.
+
+**Still visible:** a thin reflection follows the join, with a short
+double line in neutral grey. At the start of the lip the plan line
+turns 26 degrees over a 0.09 mm jog. Beside the inherited hollow,
+15 of the 86 sections still project 0.076–0.089 mm. The separate
+upper bumper break described in Step 221 is unchanged.
+
+**Source:** `Exterior-study.blend`, 72,442,670 bytes. SHA-256:
+`ba3f250bca1c15a5fc82d4127eafddddc10bbb3dca480e490790041e6ddb63b5`.

@@ -49,6 +49,49 @@ def smoothstep(e0, e1, x):
     return t * t * (3 - 2 * t)
 
 
+def chin_return(points, cfg):
+    """Roll the five exposed flange rows between the original body contacts."""
+    from scipy.interpolate import CubicSpline
+
+    sections = points.copy().reshape(709, 26, 3)
+    k = np.arange(601, 644)
+
+    def curve(key):
+        stations, offsets = np.asarray(cfg[key]).T
+        return CubicSpline(stations, offsets, bc_type='clamped')(k)
+
+    depth = curve('tuck_mm')
+    depth[k >= 640] = 0  # the flange runs out and turns back on itself
+    depth += .082 * smoothstep(600, 602, k) * smoothstep(612, 604, k)
+    lift = curve('lift_mm')
+    roll = smoothstep(600, 613, k) * smoothstep(636, 624, k)
+
+    def axis(v):
+        n = v[:, 13, :2] - v[:, 15, :2]
+        return n / np.linalg.norm(n, axis=1)[:, None]
+
+    for side in (k, 708 - k):
+        v = sections[side]
+        n = axis(v)
+        run = np.einsum('kij,kj->ki', v[:, :, :2] - v[:, 9:10, :2], n)
+        weights = np.tile([.44, .945, 1., 1., 1.], (len(k), 1))
+        weights[:, 4] = (run[:, 14] - run[:, 15]) / (run[:, 13] - run[:, 15])
+        v[:, 10:15, :2] -= n[:, None, :] * depth[:, None, None] * weights[:, :, None]
+        v[:, 10:15, 2] += lift[:, None] * [.66, .95, 1., 1., 1.]
+
+        # Construct the underside from the seated, mesh-precision tip, not the old shelf.
+        v = v.astype('f').astype(float)
+        n = axis(v)
+        width = np.maximum(np.einsum('ij,ij->i', v[:, 12, :2] - v[:, 9, :2], n), 0)
+        for row, inset, fraction in ((10, .055, 0.), (11, .018, .56)):
+            target = v[:, 12].copy()
+            target[:, :2] -= np.minimum(inset, .27 * width)[:, None] * n
+            target[:, 2] = v[:, 9, 2] + fraction * (v[:, 12, 2] - v[:, 9, 2])
+            v[:, row] += roll[:, None] * (target - v[:, row])
+        sections[side] = v
+    return sections.reshape(-1, 3).astype('f')
+
+
 def mesh_arrays(o):
     me = o.data
     V = np.empty(len(me.vertices) * 3); me.vertices.foreach_get('co', V)
