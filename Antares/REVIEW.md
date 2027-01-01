@@ -19427,3 +19427,73 @@ the pixel matched when both files were rendered in the same session.
 
 **Source:** `Exterior-study.blend`, 65,046,579 bytes. SHA-256:
 `843960edc5c0fa2f26d7ee49fe292dbc392ff705b140bb287f12f94142e1a3d1`.
+
+## Step 207 — Roof crown, pillar and trim (R75)
+
+[Matched gloss, neutral and low rear views](views/r20/roof-c33.jpg).
+The upper paint reflection broke into a zigzag at x 24.7–28.8 mm,
+12.3–14.4 mm from the centreline. The face normals there changed
+the sign of the transverse slope. This was on the roof itself,
+not the raised end of the window trim.
+
+`backlight.py` now carries the painted roof, both header returns,
+seal, side trim, quarter panel and lining through a shared oblique
+section. The approach begins after the previous return at x 25 mm.
+The change fades out before the lower pillar. Lifting the metal
+alone had rotated individual faces by 11–17°. A first shared
+section preserved contacts on exported triangles but lost 216 and
+added 188 on reopening the mesh: rounding nearly straight edges of
+the flat header caps changed Blender's triangulation. The two rows
+of each terminal cap now use constant steps representable at the
+saved coordinate precision. No polygons were replaced.
+
+The crown fit samples the outer metal every 0.24 mm rather than
+weighting the dense rail returns more heavily than the roof. Its
+displacement fades to zero at the seal and above the pillar fit.
+The two patches do not move any vertex twice. Both move the actual
+surface and carry its tangents and paint coordinates. Maximum
+displacements per operation were 0.086 mm (0.27 cm full size) for
+the joined turn, 0.079 mm (0.25 cm) on the crown and 0.085 mm
+(0.27 cm) on the pillars.
+
+The silver borders follow separate tracks. Removing the broad
+component of the correction at mid-height keeps the rear outline
+in place. The first two backing points remain fixed in each
+section of the descending strip. Moving the outer return too far
+fore and aft had twisted one of its thin faces by 17°.
+
+**Still open:** the remaining rise from the side window to the
+seal is broader than the local paint defect. The small projecting
+lip is real: the final header section on the input stood
+0.028–0.049 mm (0.09–0.15 cm full size) above the metal. Its
+underside closes the gap behind the trim. The low views still show
+an uneven lower return. R75 is not closed.
+
+**Reopened study.** The local notch is the greatest reversal of the
+upper mesh contour, sampled every half pixel across columns 275–362
+at 640 × 500. In both mirrors it fell from 1.693 to 0.822 px at
+65°/17° and 0.811 to 0.044 px at 72°/14°. This measures the short
+reversal, not the entire rise to the seal. In the first view the
+largest direction change along the inner silver edge in the middle
+section fell from 19.2° to 11.4°. The outer silver edge on the lower
+return went from 21.3° to 13.3°.
+
+The roof stripe (960 × 620, columns 301–407, rows 77–129, mirrored)
+went from 299/276 pixels at luminance 125 or above to zero on either
+side. In the Step 206 low-view paint masks, standard deviation fell
+from 4.27/4.49 to 3.75/3.98. The broader high-pass measurement across
+the pillar and adjoining edges barely changed. Do not treat the
+improvement in the small crop as proof the whole pillar is smooth.
+
+Against Step 205, the upper turn moved in by 2.34 px on each side
+in the owner's rear view and 5.74/6.50 px in the independent view.
+Maximum lower movement is 0.064/0.282 px. The chrome backing still
+overlaps in both projections. The through-view mask, straight sill
+and front crest crop match Step 206. The six Step 206 contact sets
+and the separate 4,347-pair frame scan are identical. Maximum face
+rotation is 7.29°, all part 99th percentiles below 4.43°. No new
+thin faces or change to the 0.273 mm minimum. All ten finish checks
+pass.
+
+**Source:** `Exterior-study.blend`, 72,415,710 bytes. SHA-256:
+`147348c4cbcd606f3ebde88055c178a8c3c8329c1d8b7b43407a6660576ef2f5`.

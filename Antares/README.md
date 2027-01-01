@@ -291,7 +291,21 @@ git show 5c28af2:Antares/Exterior-study.blend > "$OUT/step205.blend"
 blender -b "$OUT/step205.blend" --disable-autoexec --python-exit-code 1 -P Antares/scripts/backlight.py -- "$OUT/study.blend" "$OUT/finish.json"
 ```
 
+Step 207 uses the Step 206 study. The same generator reshapes the
+roof turn and both returns, then fits the crown, pillars and trim:
+
+```sh
+git show d563f46:Antares/Exterior-study.blend > "$OUT/step206.blend"
+blender -b "$OUT/step206.blend" --disable-autoexec --python-exit-code 1 -P Antares/scripts/backlight.py -- "$OUT/study.blend" "$OUT/roof.json"
+```
+
 ## Status
+
+**Round 21, R75 roof and trim:** [Step 206 beside Step 207](views/r20/roof-c33.jpg).
+The bright zigzag across the roof is gone. The paint on both pillars
+is more even, and the silver strip turns more smoothly. The low rear
+views still show a valley beside the seal and a bend in the lower trim.
+A short return projects above the painted roof at the window corner.
 
 **Round 21, R74–75 surface finish:** [Step 205 beside Step 206](views/r20/finish-c32.jpg).
 The reflection over each front wheel is continuous. The upper rear
