@@ -1,0 +1,47 @@
+{
+ "note": "N15 kit (N15-lead-final F14 step 7, A13; Amendment 1 limits; Amendment 5: 6 G-code members, PJ-A15 withdrawn and archived in gear/run5/lay_a3 and gear/run6/lay_c as 'PJ-A15 white rehearsal (not a proof)', not packed). Re-sliced: P1F = n15 p1f/m-padp-slice (F5 option 2 receiver nose1 + F8 option 2 pad part), G1 = n15 gear/run6/lay_c (Amendments 8 (b), 9 and 10 candidate run_c994; lay_a3 G1 superseded). P1A, P2, P3, STAND = kit-n12 e62fb58e member bytes (BYTE-ID). G1W, G1A, P0, C1 of N12 retired. Print order (A5.3): G1 first.",
+ "caps": {
+  "time_h": 68.0,
+  "grams": 920.0,
+  "changes": 800,
+  "plate_margin_mm": 3.0
+ },
+ "plates": [
+  {
+   "slot": "P1F",
+   "title": "P1-fore body (N15: F5 option 2 nose receiver, F8 option 2 spar-mouth pad)",
+   "src": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n15/build/p1f/m-padp-slice/fore.gcode.3mf",
+   "plate": 1
+  },
+  {
+   "slot": "P1A",
+   "title": "P1-aft body + tail (kit-n12 bytes)",
+   "src": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/t1/w4/T3oT1-P1A/aft.gcode.3mf",
+   "plate": 1
+  },
+  {
+   "slot": "P2",
+   "title": "P2 wings + stabilisers (kit-n12 bytes)",
+   "src": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/t1/w4/B-P2/P2.gcode.3mf",
+   "plate": 1
+  },
+  {
+   "slot": "P3",
+   "title": "P3 engines, pylons, N-doors (kit-n12 bytes)",
+   "src": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/air/p3/c/P3.gcode.3mf",
+   "plate": 1
+  },
+  {
+   "slot": "G1",
+   "title": "G1 upright gear, five units, 3 colours (N15 run_c994)",
+   "src": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n15/build/gear/run6/lay_c/G1/G1.gcode.3mf",
+   "plate": 1
+  },
+  {
+   "slot": "STAND",
+   "title": "Stand s4a (kit-n12 bytes)",
+   "src": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/air/s4/s4a/sliced.3mf",
+   "plate": 1
+  }
+ ]
+}

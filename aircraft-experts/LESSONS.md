@@ -748,3 +748,42 @@ model, the candidate and the evidence.
   and with the CLI's empty `different_settings_to_system` it first resets the presets to the system profile. The C33
   plate 3 came out at 0.20 mm and 232 layers instead of 0.24 mm and 193. Run `gcode_only.py` on the pack and check that
   the CLI refuses to re-slice the result.
+
+### A380 N15 — main-gear seat relief
+
+- **A removal that meets an outer wall leaves fins under 0.45 mm unless the F12 reader runs on the CAD.** The Amendment 20
+  seat relief (0.15 mm down, 0.18 mm sideways under each main-leg shoulder) left 10 fins and grooves, 0.10–0.14 mm wide
+  and 0.028–0.072 mm², where the cut met the leg's outer wall, 0.04–0.28 mm below the socket land. The slicer laid no bead
+  on them, but F12 on the sliced G1 failed after the last allowed build, so the fix ships with a disclosure. Inside the
+  box, add to the removal per course C the residue `C − opening(C, 0.225)` and the grooves `closing(C, 0.15) − C`.
+  Then run the F12 reader on the CAD legs before slicing.
+
+### A380 N15 — conductor
+
+- **Carry a finish lesson across models at once.** The 747 C35 wing undersides printed ribbed and unfused although every
+  support check passed. The A380 fore-body belly had the same exposure, so it now prints on a removable white cradle 0.24 mm
+  below the skin, proved first on a small coupon plate with raking-light photographs before the 21.5 h plate.
+- **A reader that has never finished is unproven.** The A6 seat reader had never completed a deposited read (run5 stopped
+  after the CAD read). It took 82 min per read because a running footprint union grew with every sample. Profile any read
+  at twice its estimate. `(∪S)∩H = ∪(S∩H)` and `dist(∪S, H) = min dist(S, H)` cut about 7 h to 2 min with byte-identical
+  gate lines on the regression unit.
+- **Run the fit gate on the printed stack, even for inherited parts.** The N12 main-leg shoulders met the wing and belly
+  skin 0.35–0.49 mm above the socket land, and the wing tenon sat 0.059 mm outboard. Both were in the CAD since N12 and
+  surfaced only when the deposited seat read finally ran.
+- **Bisection needs a monotone predicate, and gates need bound inputs.** The challenger reproduced four false passes: a
+  seat-height bisection over a non-monotone overlap skipped a transient lip; a two-plane contact projection counted a
+  separated pad; a gate read a JSON not bound to the G-code; a transfer check missed a cut on one print/body pair. Sweep for
+  the earliest collision, resolve the real contact Z, bind every row to the stream digests and compare each pair.
+- **Re-point queued jobs after every amendment.** The stand queue still ran the source and seat reads on the pre-amendment
+  gear folder, and its `--stage` step would have put the old truck STLs in the release. Search queue scripts for run and
+  layout folders whenever the shipped folder changes.
+- **Controls write to their own folders.** A control run through a symlinked folder overwrote the positive `g-finish.json`,
+  and the gate summary went stale. Give each control its own output folder and collate gates.log from the positives only.
+- **Gate the saved blend's cameras and parts.** The Table scene stored a stale camera matrix, and Amendment 20 changed the
+  legs after the N15 blend was built. Gate the reopened file: camera framing per scene, and the saved leg meshes against the
+  shipped STLs, with the previous legs as a control.
+- **Publish from a retire list, not an overlay.** The staged tree was a delta. Copying it would have left 53 superseded or
+  unshipped files and an N10 fore-body STL beside the N15 parts, and the README top image was still the N12 render. List the
+  removals, simulate the post-publish tree, link-check it with a retired-path control, and open the README on the new render.
+- **macOS swap is sticky.** Swap stayed at 17–19 GB while 50–70 % of memory was free, so a start line at swap < 16 GB would
+  have held the seat reads for hours. Start on free memory and disk, keep swap as a cap (20 GB), and pause the newest job first.

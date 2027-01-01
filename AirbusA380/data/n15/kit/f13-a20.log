@@ -1,0 +1,10 @@
+INFO a20_f13.py sha 0e52d2397bd7; budget_a380.py 15fcf884d7f1 (stats reader unchanged); G1 /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n15/build/gear/run8/lay_v02b/G1/G1.gcode.3mf sha 8cd07839
+GATE F13-G1[A20] PASS: 2:33:06 / 29.28 g / 55 changes (A20.4: changes = 55; grams <= 29.29; time <= 2:33:31)
+CONTROL C-F13-A20-time fails the gate as required: NEGATIVE CONTROL OK: G1 header with {'time': 9212} -> 2:33:32 / 29.28 g / 55 changes (A20.4: changes = 55; grams <= 29.29; time <= 2:33:31)
+CONTROL C-F13-A20-grams fails the gate as required: NEGATIVE CONTROL OK: G1 header with {'grams': 29.3} -> 2:33:06 / 29.30 g / 55 changes (A20.4: changes = 55; grams <= 29.29; time <= 2:33:31)
+CONTROL C-F13-A20-changes+1 fails the gate as required: NEGATIVE CONTROL OK: G1 header with {'changes': 56} -> 2:33:06 / 29.28 g / 56 changes (A20.4: changes = 55; grams <= 29.29; time <= 2:33:31)
+CONTROL C-F13-A20-changes-1 fails the gate as required: NEGATIVE CONTROL OK: G1 header with {'changes': 54} -> 2:33:06 / 29.28 g / 54 changes (A20.4: changes = 55; grams <= 29.29; time <= 2:33:31)
+INFO REGRESSION F13-G1[A20] rule on the a19 G1 (/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n15/build/gear/run7/lay_v01/G1/G1.gcode.3mf): 2:33:01 / 29.28 g / 55 changes (A20.4: changes = 55; grams <= 29.29; time <= 2:33:31) -> PASS
+INFO kit /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n15/build/kit/a20/kit-n15.gcode.3mf sha 33d74b7b members {'P1F': ('21:30:55', 242.86, 191), 'P1A': ('9:44:00', 150.68, 188), 'P2': ('8:48:28', 106.55, 0), 'P3': ('9:19:33', 127.13, 233), 'G1': ('2:33:06', 29.28, 55), 'STAND': ('1:29:12', 21.35, 0), 'PB-N15': ('0:46:18', 8.56, 0)}
+GATE F13-CORE[A20] PASS: 53:25:14 / 677.85 g / 667 changes over ['G1', 'P1A', 'P1F', 'P2', 'P3', 'STAND'] (A20.7: 53:25:09 / 677.85 / 667 within +-0:00:30 / +-0.01 g)
+CONTROL C-F13-CORE-A20 fails the gate as required: NEGATIVE CONTROL OK: core time set to 53:25:09 + 31 s -> 53:25:40 / 677.85 g / 667 changes over ['G1', 'P1A', 'P1F', 'P2', 'P3', 'STAND'] (A20.7: 53:25:09 / 677.85 / 667 within +-0:00:30 / +-0.01 g)

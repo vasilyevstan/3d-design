@@ -1,0 +1,55 @@
+{
+ "note": "N15 kit, Amendment 20 (seat relief v 0.15 / c 0.18 on the 4 main legs + W tenon dy -0.059, A20.6(2) step-2 build run_v02b; supersedes kit/a19 G1); Amendment 19 (V01 stop-land trim); Amendment 18 (final): 6 kit members + 1 proof member (A13.4 packing). P1F = A17 FB1 slice 1Rb p1f/a17-slice/fore.gcode.3mf (A15 removable white belly cradle; object 1000 brim_type outer_and_inner; A18.1 P1F = 1Rb). P1A, P2, P3, STAND = kit-n12 e62fb58e member bytes (BYTE-ID). G1 = gear/run8/lay_v02b (run_v02b = run_v01 + the A20.2 seat relief at the A20.6(2) values; G-TRANSFER-A20 PASS). Plate 7 = PB-N15 proof coupon, slice PB-b p1f/pb-b/slice (A17.2/A18.4: K0 support off; K1/K2/F1 brim outer_and_inner), 'PB-N15: print before P1F', capped separately (<= 1:30:00 / 15.00 g / 0 changes) and outside the F13 kit totals. PJ-A15 archived, not packed (A5.3). Print order: G1 -> PB-N15 -> photos K0, K1, K2, F1 -> P1F (held until the PB photos pass; after P1F photograph the keel X 136-193 and rear X 232-257 undersides, A16.5); P1A, P2, P3, STAND may print meanwhile.",
+ "caps": {
+  "time_h": 68.0,
+  "grams": 920.0,
+  "changes": 800,
+  "plate_margin_mm": 3.0
+ },
+ "plates": [
+  {
+   "slot": "P1F",
+   "title": "P1-fore body (N15: F5 option 2 nose receiver, F8 option 2 spar-mouth pad, A15 removable belly cradle, 1Rb keel brim)",
+   "src": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n15/build/p1f/a17-slice/fore.gcode.3mf",
+   "plate": 1
+  },
+  {
+   "slot": "P1A",
+   "title": "P1-aft body + tail (kit-n12 bytes)",
+   "src": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/t1/w4/T3oT1-P1A/aft.gcode.3mf",
+   "plate": 1
+  },
+  {
+   "slot": "P2",
+   "title": "P2 wings + stabilisers (kit-n12 bytes)",
+   "src": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/t1/w4/B-P2/P2.gcode.3mf",
+   "plate": 1
+  },
+  {
+   "slot": "P3",
+   "title": "P3 engines, pylons, N-doors (kit-n12 bytes)",
+   "src": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/air/p3/c/P3.gcode.3mf",
+   "plate": 1
+  },
+  {
+   "slot": "G1",
+   "title": "G1 upright gear, five units, 3 colours (N15 run_v02b: run_v01 + A20 seat relief v 0.15 / c 0.18, W tenon dy -0.059)",
+   "src": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n15/build/gear/run8/lay_v02b/G1/G1.gcode.3mf",
+   "plate": 1
+  },
+  {
+   "slot": "STAND",
+   "title": "Stand s4a (kit-n12 bytes)",
+   "src": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/air/s4/s4a/sliced.3mf",
+   "plate": 1
+  },
+  {
+   "slot": "PB-N15",
+   "plater_name": "PB-N15: print before P1F",
+   "title": "PB-N15 proof coupon (A13.4; slice PB-b, A17.2/A18.4): K0 baseline (support off), K1 keel 0.24, K2 keel 0.12, F1 fore 0.24 (K1/K2/F1 brim as 1Rb); print before P1F",
+   "src": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n15/build/p1f/pb-b/slice/pb-b.gcode.3mf",
+   "plate": 1,
+   "cost": false
+  }
+ ]
+}

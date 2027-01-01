@@ -1,6 +1,16 @@
 # MERIDIAN 380: Airbus A380-861 at 1:200 (363.7 mm)
 
-![The A380 rotating off its white swan-neck stand, nose up 10 degrees, main bogies hanging front-low](views/stand-ams.png)
+![MERIDIAN 380 N15 on its stand at the 9.86° take-off pitch, the main bogies hanging front-low on their stops (wing gear 8.5°, body gear 2.1°)](views/n15/A6-stand-n15.png)
+
+**N15 (1 Jan 2027): swing main gear on printed pins, a straight nose leg, and a removable belly cradle under the fore body. This is the print kit (53:25:14 / 677.85 g / 667 colour changes for the six kit plates, plus the 0:46:18 / 8.56 g proof coupon PB-N15).** Built and gated digitally, with disclosures; not yet printed. **Verdict: ACCEPT** (lead final, Amendment 20.9), with the disclosures listed under [Disclosures](#new-in-n15): the P1F belly-finish drift and support rows (A18.3), the gear stop lands and the owner-photo registration (A19.7), the main-gear seats (A20.8.2) and the thin-wall check on the relieved main legs (A20.9).
+
+| On the stand (N15) | On the table (N15) |
+| --- | --- |
+| ![N15 on the stand at the 9.86° take-off pitch, bogies hanging on their stops](views/n15/A6-stand-n15.png) | ![N15 on the table, all 22 tyres down](views/n15/table-side-n15.png) |
+
+- **Gear.** Each main unit (WR, WL, BR, BL) is a leg with a closed eye and a truck with an integral printed pin, printed together on plate G1 and separated by a stock block you pull out after printing. The trucks swing to a -4.0° body stop on the stand and rest on all 22 tyres on the table. The nose leg is straight and sits in a fixed receiver in P1F.
+- **Belly.** After the Boeing 747 C35 print (digital support checks passed but the wing undersides printed ribbed and unfused), the fore body now prints on a white belly cradle 0.24 mm below the skin, removed by hand. Plate 7, PB-N15, is a small coupon that proves the cradle on the printer before you commit 21.5 h to P1F.
+- **Detail lost (disclosed).** On the table the model stands 1.80 mm higher than N12 (the gear drop); the stand legs are 0.84–1.51 mm short of the airborne photograph median; the body-gear rear-tyre daylight is 3.14 mm in 3D by the ruling (3.46 mm as built) against 4.34 mm in the photographs; on the wing gear the fore stop fin (1.28 mm², between the tyres, 1.15 mm behind the tyre face) stays as the over-travel bearing face, and on the body gear the aft land core (2.33 mm², 1.60 mm behind the tyre face) and its carrier shelf (1.36 mm² side-on, 1.72 mm above the bogie beam) stay. The gear and belly disclosures are listed under [Disclosures](#new-in-n15) and in [REVIEW.md](REVIEW.md); the full evidence is [data/n15/REPORT.md](data/n15/REPORT.md).
 
 **N14 (27 Dec): the gear rebuilt in its real lift-off position, with all three legs extended. It is measured but not shipped,
 because one hidden wall layer fails, so N12 stays the print kit.** About N12 the owner wrote: "the gear is still not in correct
@@ -93,6 +103,8 @@ show.
   - The model is **1:200**: 363.65 mm long with a 398.75 mm span. N9 was 1:250.
   - The fuselage prints in **two parts**, joined by a one-way keyed joint at X 263.6, just ahead of the fin.
 
+![N12 (25 Dec): the A380 rotating off its white swan-neck stand, nose up 10 degrees, main bogies hanging front-low](views/stand-ams.png)
+
 ![Stand and table from the owner's side camera: rotation with the bogies front-low, and level on the table with all 22 tyres down](views/n12/stand-vs-table.png)
 
 | On the stand, side view | On the table, side view |
@@ -139,11 +151,19 @@ These are Blender renders of the printed geometry, not photographs of a print. G
 
 ## Print it
 
-**To print, open [AirbusA380.gcode.3mf](AirbusA380.gcode.3mf) in Bambu Studio.** It holds the checked G-code of all nine plates, byte for byte, and no model objects. Bambu shows each plate as sliced and does not re-slice it.
+**To print, open [AirbusA380.gcode.3mf](AirbusA380.gcode.3mf) in Bambu Studio.** It holds the checked G-code of all seven N15 plates (six kit plates and the PB-N15 proof coupon, plate 7), byte for byte, and no model objects. Bambu shows each plate as sliced and does not re-slice it.
 
 To change settings, open the per-plate projects in `editable-3mf/` instead. Bambu re-slices them on open. A re-slice is not byte-identical to the shipped G-code, so the gates hold only for the shipped file.
 
-**Print plate P0 first** (0:54, 10.4 g). It holds a wing and a body bogie with their leg ends, built from the same N12 parts as G1A. Assemble them and check that each bogie swings freely and rests on its stop before you commit 21.7 h to the fore body. See [Assembly](#assembly).
+**Print in this order: G1, then PB-N15, then P1F.** Before printing, check the file: `shasum -a 256 AirbusA380.gcode.3mf` must print `33d74b7b478b3ac6a39891870c95b5c1caa0e9dad4bb1e7986c596575fe09df0`.
+
+1. **G1 first** (plate 5, 2:33:06 / 29.28 g). It is the joint proof of the swing gear: pull each stock out, check the free swing, dry-fit, then glue (see [Gear](#gear)). Also check that the nose yoke at Z 2.72 is intact.
+2. **PB-N15** (plate 7, 0:46:18 / 8.56 g / 0 changes). Remove its cradles by hand. Photograph the undersides of K0, K1, K2 and F1 under raking light from the same angle, including the F1 rim line at |Y| 5.6–9.0. **Do not start P1F until the photos show, on K1 and F1:** (i) adjacent roads fused, with no open line or rib on the shelves at Z ≥ 0.56; (ii) a visible improvement over K0; (iii) the cradle came off by hand, without tools and without tearing, leaving no strand ≥ 0.5 mm on the skin. K0 prints with no support and is the photo's negative control: it should show open lines or ribs at Z 0.56 where K1 shows none. If K0 prints closed, the comparison proves nothing: note it, and the P1F release photos below become the proof. PB-N15 proves the keel (X 152–182) and the fore barrel (X 66–96) only; the chin and rear cradles are proven only by the P1F release photos.
+3. **P1F** (plate 1, 21:30:55 / 242.86 g). Remove the belly cradle by hand, then photograph with the same criteria (i)–(iii): the keel underside at X 136–193, |Y| ≤ 6; the rear underside at X 232–257; the chin at X 12–53 (the cradle must lift off without touching the nose-gear well); and the keel's first 0.6 mm (no lift; a 128 mm trace at Z 0.44 over the brim at bed X/Y 124–168 is a known low-course air line).
+
+P1A, P2, P3 and STAND do not depend on the proofs and may print at any time once the file hash is verified.
+
+**Re-slicing an editable project (A10 is NOT ACCEPTED).** Before re-slicing any editable project in Bambu Studio 02.09.01.70, open it and check P1F: layer 0.12, Arachne, 3 walls, prime tower 45, preheat 10, and the two cradle parts as their own objects with their overrides. If any differ, do not re-slice; print `AirbusA380.gcode.3mf`.
 
 | AMS slot | Colour | Used for |
 | --- | --- | --- |
@@ -156,31 +176,30 @@ Settings: Bambu PLA Basic, 0.4 mm nozzle, Textured PEI plate, 0.20 mm first laye
 
 | # | Plate | Parts | Time | PLA incl. purge | Colour changes |
 | ---: | --- | --- | ---: | ---: | ---: |
-| 1 | P1F fore body | fuselage from the nose to X 263.6: every wing, spar, gear and stand socket, and the joint receiver (unchanged from N11) | 21.67 h | 240.66 g | 191 |
-| 2 | P1A aft body | aft fuselage with the fin, its hinge and gap lines, tail cone, APU nozzle and intake, and the joint key (unchanged from N11) | 9.73 h | 150.68 g | 188 |
-| 3 | P2 flying surfaces | wings, stabilizers with hinge and split lines, forward/aft/tail spars (unchanged from N11) | 8.81 h | 106.55 g | 0 |
-| 4 | P3 engines | four GP7270 engines with pylons, nose doors; the spinner-tip starters now charcoal | 9.33 h | 127.13 g | 233 |
-| 5 | G1W gear legs | five upper legs (nose leg complete; unchanged from N11) | 1.36 h | 15.80 g | 38 |
-| 6 | G1A bogies | bogie halves A and B with dished wheels and brake discs, lower legs, nose wheels; front-low stop pads | 1.14 h | 12.11 g | 18 |
-| 7 | STAND | the 10° swan-neck stand | 1.49 h | 21.35 g | 0 |
-| 8 | C1 coupons (optional) | nine fit and pivot test coupons, with the N12 stop pads | 0.37 h | 1.78 g | 0 |
-| 9 | P0 proof plate | WR and BR bogie halves with their lower legs (N12 pads) | 0.90 h | 10.36 g | 18 |
-| | **Total** | 9 plates | **54.79 h** | **686.42 g** | **686** |
+| 1 | P1F fore body | fuselage from the nose to X 263.6 with every wing, spar, gear and stand socket and the joint receiver; N15 nose receiver, spar-mouth pads and the removable white belly cradle | 21.52 h (21:30:55) | 242.86 g | 191 |
+| 2 | P1A aft body | aft fuselage with the fin, tail cone and the joint key (N12 bytes) | 9.73 h (9:44:00) | 150.68 g | 188 |
+| 3 | P2 flying surfaces | wings, stabilizers, forward/aft/tail spars (N12 bytes) | 8.81 h (8:48:28) | 106.55 g | 0 |
+| 4 | P3 engines | four GP7270 engines with pylons, nose doors (N12 bytes) | 9.33 h (9:19:33) | 127.13 g | 233 |
+| 5 | G1 gear | five gear units: four swing main units (leg, truck with printed pin, stock) and the straight nose leg | 2.55 h (2:33:06) | 29.28 g | 55 |
+| 6 | STAND | the 10° swan-neck stand (N12 bytes) | 1.49 h (1:29:12) | 21.35 g | 0 |
+| 7 | PB-N15 proof coupon | belly-cradle proof, outside the kit totals: K0 baseline (no support), K1 keel 0.24, K2 keel 0.12, F1 fore 0.24 | 0.77 h (0:46:18) | 8.56 g | 0 |
+| | **Kit total** | plates 1–6 | **53.42 h (53:25:14)** | **677.85 g** | **667** |
+| | **Printed total** | plates 1–7 | **54.19 h (54:11:32)** | **686.41 g** | **667** |
 
-Without the optional C1 coupons the kit is 54.42 h and 684.64 g (plate accounting; the packed per-slot sums read 684.65 g and 686.43 g, a 0.01 g rounding difference). Both are within the ruled caps: 68 h, 920 g, 800 colour changes and 4 colours. P3's own cap was raised from 9:00 / 120 g / 220 to 9:25 / 128 g / 235 for the charcoal starters, which add 21 two-colour layers (+31:50, +8.94 g, +19 changes). The times are Bambu's estimates and include preparation.
+The kit (plates 1–6) is within the N15 limit (54:34:31 / 680.37 g / 708) and the owner caps (68 h, 920 g, 800 colour changes, 4 colours). PB-N15 is capped separately (≤ 1:30:00 / 15.00 g / 0 changes). P1F and G1 are new in N15; P1A, P2, P3 and STAND are byte-identical to kit-n12.
 
 SHA-256:
-- `AirbusA380.gcode.3mf` `e62fb58e474175e66316fc5b614d0ebef8f07e5f8e86e1579f670082cfab1ee0` (kit-n12)
-- Plate G-code: P1F `669ed9a8…`, P1A `39acff1c…`, P2 `bf56fa76…`, P3 `6f5341ca…`, G1W `a6b8766a…`, G1A `a422e370…`, STAND `c9802683…`, C1 `34a4aae2…`, P0 `bdb49cff…`. P1F, P1A, P2 and G1W are byte-identical to N11 (kit-b18).
-- `AirbusA380.blend` `b2879afda9818076dbf1d2269982e96e1c75975971614e3746a96cdd9d62f4ba` (inspection file only; N13 re-save of N12's `cee0dadf…` with viewport and camera clip settings only, see [data/n13/publish-manifest.sha256](data/n13/publish-manifest.sha256)).
+- `AirbusA380.gcode.3mf` `33d74b7b478b3ac6a39891870c95b5c1caa0e9dad4bb1e7986c596575fe09df0` (N15 kit)
+- Plate G-code: P1F `b186e416…`, P1A `39acff1c…`, P2 `bf56fa76…`, P3 `6f5341ca…`, G1 `10aee997…`, STAND `c9802683…`, PB-N15 `f231d5c0…`. P1A, P2, P3 and STAND are byte-identical to kit-n12.
+- `AirbusA380.blend` `6fa05f27baf12aa69e59c738650c4dc0ef26714f2d7dcb3ab2a5904e9e5a1b09` (N15 display file, zstd-compressed; gated on the reopened file: [data/n15/blend/gate-blend.log](data/n15/blend/gate-blend.log)). It replaces the N12/N13 file `b2879afd…`.
 
-Per-file hashes for everything published in N12 are in [data/n12/publish-manifest.sha256](data/n12/publish-manifest.sha256) (run `shasum -a 256 -c data/n12/publish-manifest.sha256` from `AirbusA380/`). The slot and plate map is [data/n12/SLOT-PLATE-MAP.md](data/n12/SLOT-PLATE-MAP.md).
+Per-file hashes for everything published in N15 are in [data/n15/publish-manifest.sha256](data/n15/publish-manifest.sha256) (run `shasum -a 256 -c data/n15/publish-manifest.sha256` from `AirbusA380/`; it exits 0). The N12 manifest [data/n12/publish-manifest.sha256](data/n12/publish-manifest.sha256) is valid at commit f0f3782 only (400/400). The N15 plates are in the table above; the N12 slot and plate map [data/n12/SLOT-PLATE-MAP.md](data/n12/SLOT-PLATE-MAP.md) covers N12 only.
 
 **Supports.**
 
 | Plate | Support | What to do |
 | --- | --- | --- |
-| P1F fore | Tree supports under the belly. Blockers keep support out of the three gear sockets, the nose bay and the joint receiver. | Pull the belly and bay trees **straight down**. Pull the stand-socket tree out **along the socket's 10° axis**: a vertical pull jams after 1.7 mm. The nose bay and the receiver have **no support**; clear strings only. |
+| P1F fore (N15) | A white belly cradle, printed as part of the P1F object 0.24 mm below the skin from the chin to the rear (X 12–257), plus the N12 tree supports elsewhere. The keel has an inner and outer brim. | Lift the cradle off by hand, without tools, peeling from one end; at the chin it must come away without touching the nose-gear well. Peel the keel brim off. Then take the release photos listed under Print it. The N12 instructions for the remaining trees still apply: Pull the belly and bay trees **straight down**. Pull the stand-socket tree out **along the socket's 10° axis**: a vertical pull jams after 1.7 mm. The nose bay and the receiver have **no support**; clear strings only. |
 | P1A aft | Tree supports under the joint key and the belly. Blockers keep support off the APU nozzle and, new in N11, off the visible tail skin, the hinge grooves and the starboard APU intake. | Snip the trees flush from the key's lower glue face. Keep its grooves and chamfer intact. Do not scrape the tail: the hinge and gap lines and the intake are printed detail. The nozzle's lower lip may droop slightly. |
 | P2 flying surfaces | Trees under the wings and stabilizers, none on the spars. | Wing-gear sockets: snap off the outer tree at the bed, then grip the inner tree at the mouth and slide it **straight out along the socket axis (5.2 mm), without twisting**. Clear strings with a 1.5 mm drill turned by hand. |
 | P3 engines | Small trees under each nacelle and under the nose doors. | Snip them flush. Do not twist the pylon tips. |
@@ -201,6 +220,14 @@ Per-file hashes for everything published in N12 are in [data/n12/publish-manifes
 4. **Engines.** Glue each nacelle-and-pylon part (InL, OutL, InR, OutR; "In" is inboard) to its position under the wing, with the pylon top flush to the wing skin.
 
 ### Gear
+
+**N15 gear (plate G1).** Order: **stock out, free swing, dry fit, glue.**
+1. **Stock out.** Each main unit (WR, WL, BR, BL) prints with a charcoal stock block under the bogie beam and the strap below the leg eye. Grip its front end, which sticks out 1.0 mm in front of the front tyre, and pull the stock **straight forward along the bogie beam**, level with the bed. Do not lever it up or twist it.
+2. **Free swing.** Each truck must swing freely on its printed pin and come back to its stop. Never oil, grease or glue the pivot, and never force it.
+3. **Dry fit.** Push each leg top into its socket without glue: wing gear into the P2 wing sockets, body gear into the P1F body sockets, the nose leg into the P1F nose receiver. On the table all 22 tyres touch without rocking; on the stand the model lifts off without scuff or catch.
+4. **Glue** the leg tops only (medium CA), once. B main legs touch their seat only at the aft-inboard corner: press home and hold the leg square, fore-aft and sideways, until the CA grabs (the tenon allows up to 1.4° of lean).
+
+The rest of this section is the N12 guide for the two-half N12 bogies (plates G1A and P0); it does not apply to the N15 G1 units; N15 retired those parts from `stl/` and `editable-3mf/` (they stay in the git history, commit f0f3782).
 
 The full step-by-step guide, with every fit number, is [data/n12/ASSEMBLY-gear.md](data/n12/ASSEMBLY-gear.md).
 
@@ -318,6 +345,21 @@ The pivot pin sits 2.10 mm aft of each bogie's mid-wheelbase, inside the bogie (
 ## Disclosures
 
 The lead's final rulings list these as shipped exceptions (N12 on kit-n12; N11 ACCEPTED on kit-b18; N10 on kit-b15G).
+
+### New in N15
+
+The N15 rulings (data/n15/rulings/) list these; every number is in [data/n15/REPORT.md](data/n15/REPORT.md) and [REVIEW.md](REVIEW.md).
+
+1. **Physically NOT PASS until printed.** P1F is held for the PB-N15 photos (or the ruled K0 exception); the P1F keel, rear and chin release photos; G1 stock out, free swing and 10 returns per play end; 22 tyres down; spar fit; lift-off.
+2. **Detail lost:** table stance 1.80 mm higher than N12; stand legs 0.84–1.51 mm short of the airborne photo median; body-gear daylight 3.14 mm in 3D by the ruling (3.46 mm as built) against 4.34 mm in the photos.
+3. **Gear identity (G-IDENT) FAIL** on the sliced G1: WR/WL flow 0.00096 on one cheek-face road and BL 0.055 mm at a slot corner. On the Amendment 19 and 20 G1 the same residuals stand, plus one sub-clause in the changed zones: on the shipped Amendment 20 G1 the wing-gear (WL) deep-void wall minimum is 0.399 mm against 0.40 (0.403 on the A18 G1; the A19 G1 read 0.395 on BR). Printing G1 first is the physical proof. The Amendment 20 identity check passes as ruled (A20.9): apart from the four relieved main-leg whites, every gear part file is byte-identical to the Amendment 19 G1 (30 of 30), and each relieved leg equals the ruled relief recipe; the per-site comparison of the two slices stays FAIL as written and is not binding (the same verdicts; 12 differing sites in the changed zones and 7 outside, all re-slice noise within every limit).
+4. **Drift against N12 on P1F**: internal flow, support coverage and support material rows fail as written and are disclosed (support material +25 %, 9.18 g against N12's 7.34 g, from the cradle brim); the skin matches N12 within 0.050 mm except the keel brim.
+5. **Belly finish**: the keel N45 count 43 against 40 and the cradle-gap clause are accepted by measured dispositions; a 128 mm low-course air trace at Z 0.44 lies over the keel brim.
+6. **The Bambu Studio GUI witness** of P1F was not made (UI scripting is disabled on the build host): A10 is NOT ACCEPTED (0 native witnesses). The delivered file holds stored G-code only, so printing never re-slices; before re-slicing an editable project, do the open-and-check step under [Print it](#print-it).
+7. **Gear stop lands (V01, Amendment 19).** The four main-truck stop lands are trimmed to |v| ≤ 0.90 above z 4.58 (fore) / 6.02 (hang), with hang-land tops at 6.86 (wing) / 6.62 (body); gate G-LAND-V passes in CAD and in the G-code. Residual side-on land profile (disclosed): the wing-gear fore fin, 1.28 mm² between the tyres (z 5.90–6.90), is the over-travel bearing face, and the body-gear aft core is 2.33 mm²; both stay, 1.15 / 1.60 mm behind the tyre face (the fin was 0.23 mm) and 1.80 mm wide instead of 3.64 mm. The side-visible land area goes 2.18 → 1.80 mm² (wing) and 3.10 → 2.40 mm² (body). Measured above the 4.30 mm bogie beam, with the tyres and chrome piston subtracted, the recessed fins still show 1.61 mm² (wing; fore top 6.90 mm, the bearing face) and 1.09 mm² (body), and the body-gear aft carrier shelf (z 4.30–6.02 mm, 1.72 mm above the beam, 3.64 mm wide to clear the swinging leg) shows 1.36 mm²: side profile 2.00 → 1.61 mm² (wing), 3.16 → 2.45 mm² (body). The re-slice changed G1 roads outside the trimmed zones by up to 0.030 mm (seam placement; gate G-G1-LOCAL FAIL as written), so every G1 deposited gate was rerun on the new slice; all results match the previous G1 except the disclosed G-IDENT.
+8. **Owner-photo daylight registration (D02) DISCLOSED-FAIL.** The airframe-only refit of the owner-photo camera misses the 3.0 px held-out limit (worst held-out point 11.87 px on the first protocol, 10.62 px on the second), so the camera registration is not proven. G-DAYLIGHT, read on the N14 camera, is +2.038 (limit +1.20); the supporting evidence is the fixed-camera gain of +2.333 over N12 and the 3D tyre-to-airframe clearance of 3.455 mm. No geometry change.
+9. **Main-gear seats (A6, Amendment 20): DISCLOSED-FAIL.** On the A19 G1 the four main leg shoulders met the wing underside or the belly 0.35–0.49 mm below the socket land, so the tenons did not seat. Amendment 20 relieves each main shoulder below the land, conformal to its host (0.15 mm vertical, 0.18 mm sideways, inside a 4.5 × 4.5 × 1.0 mm box; 0.53–0.55 mm³ removed per leg, hidden under the skin), and centres the wing-gear tenon by 0.059 mm. Read on the sliced G1, every leg inserts with 0.103 mm air and the side fit is 0.104 mm on all four sides of every tenon. Measured seat shifts against the 3D table pose (limit ±0.025 mm): wing gear +0.035 mm (FAIL: the top printed course of the shoulder lies 0.035 mm under the land on the 0.12 mm layer grid, so the wing leg sits 0.035 mm deeper; the wing gear floats on its pin, whose gaps become 0.345 / 0.415 mm), body gear −0.020 mm and nose −0.0005 mm (PASS). The body-gear legs touch their seat only at the aft-inboard corner (0.10 mm² each; fore 0 with a 0.059 mm gap, outboard 0 with a 0.295 mm gap), so the body-gear seat FAILs as written and is disclosed with its patch map. The tenon limits any lean to 1.44°: at that lean the pitch changes by at most 0.017° (both body legs), the roll by at most 0.061° (one leg; 0.42 mm at the wingtips) and the bogie moves at most 0.30 mm fore-aft; without lean, pitch 0.007° and roll 0.0001°. The gear-to-stand gap stays ≥ 4.07 mm and the body-gear daylight ≥ +1.99 (limit +1.20). B main legs touch their seat only at the aft-inboard corner: press home and hold the leg square, fore-aft and sideways, until the CA grabs (the tenon allows up to 1.4° of lean).
+10. **Thin-wall check on the relieved main legs (F12): DISCLOSED-FAIL (A20.9).** The check finds 10 items on the relieved leg tops (6 thin slivers and 4 grooves, 0.028–0.072 mm² and 0.10–0.14 mm wide): what the relief cut leaves where it meets the leg's outer wall, 0.04–0.28 mm below the socket lands, under the wing or belly skin. The slicer lays no bead on any of them (the outer wall runs inboard of them and bridges the notches), so nothing prints there: no whisker or strand can fall into a socket, the seat numbers above already include them, and nothing is visible. The A19 G1 had none, but its legs did not seat (0.35–0.49 mm shoulder gap), so it is not used; no further build (stop rule 16).
 
 ### New in N14 (not shipped)
 
@@ -437,10 +479,12 @@ Scale: the 72.73 m overall length gives 1:200 at 363.65 mm, a 398.75 mm span. N1
 
 ## Files and rebuild
 
-- `AirbusA380.gcode.3mf`: the sliced print file. Nine checked plates, no model objects.
-- `editable-3mf/`: the seven per-plate Bambu Studio projects the kit was packed from (fore, aft with tail, wings, engines, gear, stand, proof plate), with their SHA-256 in `editable-3mf/SHA256SUMS`. Bambu re-slices them on open, and object-level layer-height overrides are ignored by the Bambu path used here.
-- `AirbusA380.blend`: the inspection file, in print-colour materials. Scene **Stand** shows the aircraft at 9.86° on the 10° stand with the bogies front-low on their stops; scene **Table** shows it on the table with the bogies flat. It is built from exactly the shipped parts, including the charcoal starters, matched object by object against the kit (115/115).
-- `stl/`: every printed part, extracted from the shipped plate projects. The suffix is the AMS slot. `stl/parts.tsv` maps each file to its plate and plate G-code hash. `P0-*` is the proof plate and `C1-CTL-*` the optional coupons.
+- `AirbusA380.gcode.3mf` (N15 kit, SHA-256 `33d74b7b478b3ac6a39891870c95b5c1caa0e9dad4bb1e7986c596575fe09df0`): the sliced print file, no model objects. Six checked kit plates (P1F, P1A, P2, P3, G1, STAND): 53:25:14 / 677.85 g / 667 colour changes, 4 AMS slots; plus plate 7, "PB-N15: print before P1F", the proof coupon, capped separately (<= 1:30:00 / 15.00 g / 0 changes) and outside the kit totals. All seven plates printed: 54:11:32 / 686.41 g. P1F carries a removable white belly cradle (a support part of the P1F object, 0.24 gap) that is removed by hand. Print order and the photo gate: see [Print it](#print-it).
+- The PJ-A15 white rehearsal plate (sliced with the shipped A20 G1: 3MF sha 815002b4…, plate G-code sha 757fdc02…; the A19 copy 7a580723… / aaf8a5ba…, the A18 copy 73cacc54… / ba805dbe…, the Amendment 5 copy 69053a4a… / 8e52fd34…) is archived with the build evidence as "white rehearsal, not a proof"; it is not packed. G1 is the physical proof.
+- `data/n15/`: the N15 evidence (`REPORT.md`, `gates.log`, `rulings/`, `kit/`) and `publish-manifest.sha256`; `scripts/n15/`: the N15 build, slice, reader and pack chain.
+- `editable-3mf/`: the six per-plate Bambu Studio projects the kit was packed from, one per kit plate: P1F `P1F-fore-body.3mf`, P1A `P1A-aft-body-tail.3mf`, P2 `P2-wings-stabs-spars.3mf`, P3 `P3-engines-ndoors.3mf`, G1 `G1-gear-swing.3mf`, STAND `STAND-s4a.3mf`; their SHA-256 are in `SHA256SUMS`. The proof coupon PB-N15 (kit plate 7) has no project. Bambu re-slices them on open, and object-level layer-height overrides are ignored by the Bambu path used here.
+- `AirbusA380.blend` (N15): the inspection file, in print-colour materials. It opens in scene **Stand**: the aircraft at 9.86° on the 10° stand (stand base level), the N15 main trucks hanging front-low on their stops (wing gear 8.54°, body gear 2.14° to the ground) and the straight N15 nose leg ([view](views/n15/A6-stand-n15.png)). Scene **Table** shows it on all 22 tyres on the table plane ([view](views/n15/table-side-n15.png)). The gear is the Amendment 20 G1 gear (without the print stock block), the fore body is the shipped P1F aircraft parts without the removable belly cradle, and the rest of the airframe and the stand are the kit-n12 parts, unchanged. Its gates (object set and hashes, stand pose, bogie angles, 22 tyres, default scene, cameras), each with a control that fails, are in [data/n15/blend/gate-blend.log](data/n15/blend/gate-blend.log).
+- `stl/`: every printed part of the six kit plates, extracted from the shipped plate projects, one file per part and AMS slot (the suffix is the slot); gate G-PRINTSET-N15: each plate slot's triangles equal its source project's printed parts. `parts.tsv` maps each file to its kit plate and plate G-code hash; `SHA256SUMS` holds the file hashes. P1F (N15): `Fuselage-fore-1.stl`, `Fuselage-fore-2.stl`, `Fuselage-fore-3.stl`, and the removable white backing printed with it and pulled off after printing (the spar-mouth pads and the belly cradle): `Fuselage-fore-mouth-pad-R-1.stl`, `Fuselage-fore-mouth-pad-L-1.stl`, `Fuselage-fore-cradle-A-1.stl`, `Fuselage-fore-cradle-B-1.stl`. P1A: `Fuselage-aft-1.stl`, `Fuselage-aft-2.stl`, `Fuselage-aft-3.stl`, `Fuselage-aft-tail-4.stl`. P2: `Aft-spar-3.stl`, `Forward-spar-3.stl`, `Stabilizer-L-3.stl`, `Stabilizer-R-3.stl`, `Tail-spar-3.stl`, `Wing-L-3.stl`, `Wing-R-3.stl`. P3: `GP7270-InL-1.stl`, `GP7270-InL-2.stl`, `GP7270-InL-3.stl`, `GP7270-InR-1.stl`, `GP7270-InR-2.stl`, `GP7270-InR-3.stl`, `GP7270-OutL-1.stl`, `GP7270-OutL-2.stl`, `GP7270-OutL-3.stl`, `GP7270-OutR-1.stl`, `GP7270-OutR-2.stl`, `GP7270-OutR-3.stl`, `N-doors-1.stl`. G1 (N15 gear, byte copies of the files the G1 plate loaded, gate G-SOURCE; `stock` is the print stock block): `G1-WR-white-1.stl`, `G1-WR-charcoal-2.stl`, `G1-WR-alloy-3.stl`, `G1-WR-stock-2.stl`, `G1-WL-white-1.stl`, `G1-WL-charcoal-2.stl`, `G1-WL-alloy-3.stl`, `G1-WL-stock-2.stl`, `G1-BR-white-1.stl`, `G1-BR-charcoal-2.stl`, `G1-BR-alloy-3.stl`, `G1-BR-stock-2.stl`, `G1-BL-white-1.stl`, `G1-BL-charcoal-2.stl`, `G1-BL-alloy-3.stl`, `G1-BL-stock-2.stl`, `G1-N-white-1.stl`, `G1-N-charcoal-2.stl`, `G1-N-alloy-3.stl`. STAND: `Stand-1.stl`. The proof coupon PB-N15 has no STL. N15 retired the N12 gear, P0 proof-plate and C1 coupon files; they stay in the git history (commit f0f3782).
 - `views/`: the renders of N12. `views/n12/` holds the N12 boards (runway line N11 against N12, photo pairs, the owner's camera, stand and table, stand height, the bogie close-up, proportions, the engine starter crop). The older folders hold earlier candidates' boards.
 - `data/n12/`: the N12 evidence.
   - `air/`: the stand and P3 gate results and the panel's rulings and reviews (`rulings/`);

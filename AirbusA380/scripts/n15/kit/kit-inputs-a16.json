@@ -1,0 +1,55 @@
+{
+ "note": "N15 kit, Amendments 13-16: 6 kit members + 1 proof member (A13.4 packing). P1F = A15 slice 1R p1f/a15-slice/fore.gcode.3mf (removable white belly cradle Belly-cradle-1/2; 1R stays the P1F slice, A16). P1A, P2, P3, STAND = kit-n12 e62fb58e member bytes (BYTE-ID). G1 = gear/run6/lay_c (run_c994). Plate 7 = PB-N15 proof coupon p1f/pb-n15/slice, 'PB-N15: print before P1F', capped separately (<= 1:30:00 / 15.00 g / 0 changes) and outside the F13 kit totals. PJ-A15 archived, not packed (A5.3). Print order: G1 -> PB-N15 -> photos K0, K1, K2, F1 -> P1F (held until the photos pass); P1A, P2, P3, STAND may print meanwhile.",
+ "caps": {
+  "time_h": 68.0,
+  "grams": 920.0,
+  "changes": 800,
+  "plate_margin_mm": 3.0
+ },
+ "plates": [
+  {
+   "slot": "P1F",
+   "title": "P1-fore body (N15: F5 option 2 nose receiver, F8 option 2 spar-mouth pad, A15 removable belly cradle)",
+   "src": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n15/build/p1f/a15-slice/fore.gcode.3mf",
+   "plate": 1
+  },
+  {
+   "slot": "P1A",
+   "title": "P1-aft body + tail (kit-n12 bytes)",
+   "src": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/t1/w4/T3oT1-P1A/aft.gcode.3mf",
+   "plate": 1
+  },
+  {
+   "slot": "P2",
+   "title": "P2 wings + stabilisers (kit-n12 bytes)",
+   "src": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/t1/w4/B-P2/P2.gcode.3mf",
+   "plate": 1
+  },
+  {
+   "slot": "P3",
+   "title": "P3 engines, pylons, N-doors (kit-n12 bytes)",
+   "src": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/air/p3/c/P3.gcode.3mf",
+   "plate": 1
+  },
+  {
+   "slot": "G1",
+   "title": "G1 upright gear, five units, 3 colours (N15 run_c994)",
+   "src": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n15/build/gear/run6/lay_c/G1/G1.gcode.3mf",
+   "plate": 1
+  },
+  {
+   "slot": "STAND",
+   "title": "Stand s4a (kit-n12 bytes)",
+   "src": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/air/s4/s4a/sliced.3mf",
+   "plate": 1
+  },
+  {
+   "slot": "PB-N15",
+   "plater_name": "PB-N15: print before P1F",
+   "title": "PB-N15 proof coupon (A13.4): K0 baseline, K1 keel 0.24, K2 keel 0.12, F1 fore 0.24; print before P1F",
+   "src": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n15/build/p1f/pb-n15/slice/pb-n15.gcode.3mf",
+   "plate": 1,
+   "cost": false
+  }
+ ]
+}

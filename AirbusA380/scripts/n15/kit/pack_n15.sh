@@ -1,0 +1,17 @@
+#!/bin/bash
+# N15 kit pack + gates (Amendment 5: 6 G-code members P1F P1A P2 P3 G1 STAND; PJ-A15 archived, not packed).
+# Usage (from anywhere): scripts/n15/kit/pack_n15.sh [OUTDIR]   default OUTDIR = n15/build/kit
+# Never overwrites an existing kit. Writes kit-n15.gcode.3mf, its .sha256 and the gate logs into OUTDIR.
+set -u
+K=$(cd "$(dirname "$0")" && pwd); N=$(cd "$K/.." && pwd); B=$(cd "$N/../.." && pwd)
+R=/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012
+VP=$R/n13/gear/venv/bin/python
+D=${1:-$B/kit}; mkdir -p "$D"; OUT=$D/kit-n15.gcode.3mf; SPEC=$K/kit-inputs-n15.json
+[ -e "$OUT" ] && { echo "REFUSE: $OUT exists"; exit 2; }
+python3 "$K/a3_kit.py" "$SPEC" "$OUT" > "$D/pack-n15.log" 2>&1; [ -s "$OUT" ] || { echo "PACK FAILED"; cat "$D/pack-n15.log"; exit 1; }
+python3 "$K/kit_gates_n15.py" "$SPEC" "$OUT" "$K/gated-n15.json" > "$D/kit-gates-n15.log" 2>&1; echo "kit_gates exit $?"
+python3 "$K/byte_id.py" "$OUT" $R/n12/conductor-pack/kit-n12.gcode.3mf --spec "$SPEC" --slots P1A,P2,P3,STAND > "$D/byteid-n15.log" 2>&1; echo "byte_id exit $?"
+$VP "$N/budget_a380.py" "$OUT" --controls --log "$D/budget-n15.log" > "$D/budget-n15.out" 2>&1; echo "budget exit $?"
+(cd "$D" && shasum -a 256 kit-n15.gcode.3mf > kit-n15.sha256)
+cat "$D/kit-n15.sha256"
+grep -hE "^(GATE|CONTROL)|NEGATIVE|IDENTICAL|DIFF" "$D/kit-gates-n15.log" "$D/byteid-n15.log" "$D/budget-n15.log"

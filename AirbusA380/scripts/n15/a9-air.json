@@ -1,0 +1,2309 @@
+{
+ "source": "gear/run5/lay_a3/stl (f12_a9.audit9, R5-opened ENGRAVE)",
+ "source_v1": "gear/run5/diag_f12/f12-findings.json",
+ "source_v1_sha256": "1a480cd41287cdc6d0c42cef01fd5551bc8f6074293dd5fd3633b4e61fd6ad59",
+ "ruling": "N15-lead-final.md A9.2 Table B item 1 (closed list, coordinates frozen)",
+ "tol": {
+  "z": 0.005,
+  "bound": 0.03,
+  "area_rel": 0.05
+ },
+ "items": [
+  {
+   "unit": "WR",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.02,
+   "area": 0.1243,
+   "long": 0.619,
+   "bounds": [
+    2.51,
+    1.82,
+    3.129,
+    2.05
+   ]
+  },
+  {
+   "unit": "WR",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.02,
+   "area": 0.1243,
+   "long": 0.619,
+   "bounds": [
+    2.51,
+    -2.05,
+    3.129,
+    -1.82
+   ]
+  },
+  {
+   "unit": "WR",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.02,
+   "area": 0.6036,
+   "long": 2.69,
+   "bounds": [
+    -0.9,
+    -2.091,
+    1.79,
+    -1.82
+   ]
+  },
+  {
+   "unit": "WR",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.02,
+   "area": 0.6036,
+   "long": 2.69,
+   "bounds": [
+    -0.9,
+    1.82,
+    1.79,
+    2.091
+   ]
+  },
+  {
+   "unit": "WR",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.02,
+   "area": 0.6036,
+   "long": 2.69,
+   "bounds": [
+    -5.99,
+    1.82,
+    -3.3,
+    2.091
+   ]
+  },
+  {
+   "unit": "WR",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.02,
+   "area": 0.6036,
+   "long": 2.69,
+   "bounds": [
+    -5.99,
+    -2.091,
+    -3.3,
+    -1.82
+   ]
+  },
+  {
+   "unit": "WR",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.02,
+   "area": 0.1242,
+   "long": 0.618,
+   "bounds": [
+    -7.327,
+    -2.05,
+    -6.71,
+    -1.82
+   ]
+  },
+  {
+   "unit": "WR",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.02,
+   "area": 0.1242,
+   "long": 0.618,
+   "bounds": [
+    -7.327,
+    1.82,
+    -6.71,
+    2.05
+   ]
+  },
+  {
+   "unit": "WR",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.14,
+   "area": 0.0966,
+   "long": 0.499,
+   "bounds": [
+    2.63,
+    1.82,
+    3.129,
+    2.05
+   ]
+  },
+  {
+   "unit": "WR",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.14,
+   "area": 0.0966,
+   "long": 0.499,
+   "bounds": [
+    2.63,
+    -2.05,
+    3.129,
+    -1.82
+   ]
+  },
+  {
+   "unit": "WR",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.14,
+   "area": 0.5799,
+   "long": 2.587,
+   "bounds": [
+    -0.917,
+    -2.09,
+    1.67,
+    -1.82
+   ]
+  },
+  {
+   "unit": "WR",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.14,
+   "area": 0.5799,
+   "long": 2.587,
+   "bounds": [
+    -0.917,
+    1.82,
+    1.67,
+    2.09
+   ]
+  },
+  {
+   "unit": "WR",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.14,
+   "area": 0.5799,
+   "long": 2.587,
+   "bounds": [
+    -5.87,
+    -2.09,
+    -3.283,
+    -1.82
+   ]
+  },
+  {
+   "unit": "WR",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.14,
+   "area": 0.5799,
+   "long": 2.587,
+   "bounds": [
+    -5.87,
+    1.82,
+    -3.283,
+    2.09
+   ]
+  },
+  {
+   "unit": "WR",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.14,
+   "area": 0.0966,
+   "long": 0.498,
+   "bounds": [
+    -7.327,
+    -2.05,
+    -6.83,
+    -1.82
+   ]
+  },
+  {
+   "unit": "WR",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.14,
+   "area": 0.0966,
+   "long": 0.498,
+   "bounds": [
+    -7.327,
+    1.82,
+    -6.83,
+    2.05
+   ]
+  },
+  {
+   "unit": "WR",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.26,
+   "area": 0.0806,
+   "long": 0.429,
+   "bounds": [
+    2.7,
+    1.82,
+    3.129,
+    2.05
+   ]
+  },
+  {
+   "unit": "WR",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.26,
+   "area": 0.0806,
+   "long": 0.429,
+   "bounds": [
+    2.7,
+    -2.05,
+    3.129,
+    -1.82
+   ]
+  },
+  {
+   "unit": "WR",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.26,
+   "area": 0.5665,
+   "long": 2.529,
+   "bounds": [
+    -0.928,
+    -2.09,
+    1.6,
+    -1.82
+   ]
+  },
+  {
+   "unit": "WR",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.26,
+   "area": 0.5665,
+   "long": 2.529,
+   "bounds": [
+    -0.928,
+    1.82,
+    1.6,
+    2.09
+   ]
+  },
+  {
+   "unit": "WR",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.26,
+   "area": 0.5665,
+   "long": 2.529,
+   "bounds": [
+    -5.8,
+    -2.09,
+    -3.272,
+    -1.82
+   ]
+  },
+  {
+   "unit": "WR",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.26,
+   "area": 0.5665,
+   "long": 2.529,
+   "bounds": [
+    -5.8,
+    1.82,
+    -3.272,
+    2.09
+   ]
+  },
+  {
+   "unit": "WR",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.26,
+   "area": 0.0805,
+   "long": 0.428,
+   "bounds": [
+    -7.327,
+    -2.05,
+    -6.9,
+    -1.82
+   ]
+  },
+  {
+   "unit": "WR",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.26,
+   "area": 0.0805,
+   "long": 0.428,
+   "bounds": [
+    -7.327,
+    1.82,
+    -6.9,
+    2.05
+   ]
+  },
+  {
+   "unit": "WR",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.38,
+   "area": 0.0718,
+   "long": 0.391,
+   "bounds": [
+    2.738,
+    1.82,
+    3.129,
+    2.05
+   ]
+  },
+  {
+   "unit": "WR",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.38,
+   "area": 0.0718,
+   "long": 0.391,
+   "bounds": [
+    2.738,
+    -2.05,
+    3.129,
+    -1.82
+   ]
+  },
+  {
+   "unit": "WR",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.38,
+   "area": 0.5592,
+   "long": 2.497,
+   "bounds": [
+    -0.935,
+    -2.09,
+    1.562,
+    -1.82
+   ]
+  },
+  {
+   "unit": "WR",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.38,
+   "area": 0.5592,
+   "long": 2.497,
+   "bounds": [
+    -0.935,
+    1.82,
+    1.562,
+    2.09
+   ]
+  },
+  {
+   "unit": "WR",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.38,
+   "area": 0.5592,
+   "long": 2.497,
+   "bounds": [
+    -5.762,
+    -2.09,
+    -3.265,
+    -1.82
+   ]
+  },
+  {
+   "unit": "WR",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.38,
+   "area": 0.5592,
+   "long": 2.497,
+   "bounds": [
+    -5.762,
+    1.82,
+    -3.265,
+    2.09
+   ]
+  },
+  {
+   "unit": "WR",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.38,
+   "area": 0.0718,
+   "long": 0.39,
+   "bounds": [
+    -7.327,
+    -2.05,
+    -6.938,
+    -1.82
+   ]
+  },
+  {
+   "unit": "WR",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.38,
+   "area": 0.0718,
+   "long": 0.39,
+   "bounds": [
+    -7.327,
+    1.82,
+    -6.938,
+    2.05
+   ]
+  },
+  {
+   "unit": "WR",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.5,
+   "area": 0.069,
+   "long": 0.379,
+   "bounds": [
+    2.75,
+    1.82,
+    3.129,
+    2.05
+   ]
+  },
+  {
+   "unit": "WR",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.5,
+   "area": 0.069,
+   "long": 0.379,
+   "bounds": [
+    2.75,
+    -2.05,
+    3.129,
+    -1.82
+   ]
+  },
+  {
+   "unit": "WR",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.5,
+   "area": 0.5573,
+   "long": 2.489,
+   "bounds": [
+    -0.939,
+    -2.09,
+    1.55,
+    -1.82
+   ]
+  },
+  {
+   "unit": "WR",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.5,
+   "area": 0.5573,
+   "long": 2.489,
+   "bounds": [
+    -0.939,
+    1.82,
+    1.55,
+    2.09
+   ]
+  },
+  {
+   "unit": "WR",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.5,
+   "area": 0.5573,
+   "long": 2.489,
+   "bounds": [
+    -5.75,
+    -2.09,
+    -3.261,
+    -1.82
+   ]
+  },
+  {
+   "unit": "WR",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.5,
+   "area": 0.5573,
+   "long": 2.489,
+   "bounds": [
+    -5.75,
+    1.82,
+    -3.261,
+    2.09
+   ]
+  },
+  {
+   "unit": "WR",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.5,
+   "area": 0.069,
+   "long": 0.377,
+   "bounds": [
+    -7.327,
+    -2.05,
+    -6.95,
+    -1.82
+   ]
+  },
+  {
+   "unit": "WR",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.5,
+   "area": 0.069,
+   "long": 0.377,
+   "bounds": [
+    -7.327,
+    1.82,
+    -6.95,
+    2.05
+   ]
+  },
+  {
+   "unit": "WR",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.62,
+   "area": 0.0718,
+   "long": 0.391,
+   "bounds": [
+    2.738,
+    1.82,
+    3.129,
+    2.05
+   ]
+  },
+  {
+   "unit": "WR",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.62,
+   "area": 0.0718,
+   "long": 0.391,
+   "bounds": [
+    2.738,
+    -2.05,
+    3.129,
+    -1.82
+   ]
+  },
+  {
+   "unit": "WR",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.62,
+   "area": 0.5592,
+   "long": 2.497,
+   "bounds": [
+    -0.935,
+    -2.09,
+    1.562,
+    -1.82
+   ]
+  },
+  {
+   "unit": "WR",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.62,
+   "area": 0.5592,
+   "long": 2.497,
+   "bounds": [
+    -0.935,
+    1.82,
+    1.562,
+    2.09
+   ]
+  },
+  {
+   "unit": "WR",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.62,
+   "area": 0.5592,
+   "long": 2.497,
+   "bounds": [
+    -5.762,
+    1.82,
+    -3.265,
+    2.09
+   ]
+  },
+  {
+   "unit": "WR",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.62,
+   "area": 0.5592,
+   "long": 2.497,
+   "bounds": [
+    -5.762,
+    -2.09,
+    -3.265,
+    -1.82
+   ]
+  },
+  {
+   "unit": "WR",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.62,
+   "area": 0.0718,
+   "long": 0.39,
+   "bounds": [
+    -7.327,
+    -2.05,
+    -6.938,
+    -1.82
+   ]
+  },
+  {
+   "unit": "WR",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.62,
+   "area": 0.0718,
+   "long": 0.39,
+   "bounds": [
+    -7.327,
+    1.82,
+    -6.938,
+    2.05
+   ]
+  },
+  {
+   "unit": "WR",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.74,
+   "area": 0.0806,
+   "long": 0.429,
+   "bounds": [
+    2.7,
+    1.82,
+    3.129,
+    2.05
+   ]
+  },
+  {
+   "unit": "WR",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.74,
+   "area": 0.0806,
+   "long": 0.429,
+   "bounds": [
+    2.7,
+    -2.05,
+    3.129,
+    -1.82
+   ]
+  },
+  {
+   "unit": "WR",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.74,
+   "area": 0.5665,
+   "long": 2.529,
+   "bounds": [
+    -0.928,
+    -2.09,
+    1.6,
+    -1.82
+   ]
+  },
+  {
+   "unit": "WR",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.74,
+   "area": 0.5665,
+   "long": 2.529,
+   "bounds": [
+    -0.928,
+    1.82,
+    1.6,
+    2.09
+   ]
+  },
+  {
+   "unit": "WR",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.74,
+   "area": 0.5665,
+   "long": 2.529,
+   "bounds": [
+    -5.8,
+    1.82,
+    -3.272,
+    2.09
+   ]
+  },
+  {
+   "unit": "WR",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.74,
+   "area": 0.5665,
+   "long": 2.529,
+   "bounds": [
+    -5.8,
+    -2.09,
+    -3.272,
+    -1.82
+   ]
+  },
+  {
+   "unit": "WR",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.74,
+   "area": 0.0805,
+   "long": 0.428,
+   "bounds": [
+    -7.327,
+    -2.05,
+    -6.9,
+    -1.82
+   ]
+  },
+  {
+   "unit": "WR",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.74,
+   "area": 0.0805,
+   "long": 0.428,
+   "bounds": [
+    -7.327,
+    1.82,
+    -6.9,
+    2.05
+   ]
+  },
+  {
+   "unit": "WR",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.86,
+   "area": 0.0966,
+   "long": 0.499,
+   "bounds": [
+    2.63,
+    1.82,
+    3.129,
+    2.05
+   ]
+  },
+  {
+   "unit": "WR",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.86,
+   "area": 0.0966,
+   "long": 0.499,
+   "bounds": [
+    2.63,
+    -2.05,
+    3.129,
+    -1.82
+   ]
+  },
+  {
+   "unit": "WR",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.86,
+   "area": 0.5799,
+   "long": 2.587,
+   "bounds": [
+    -0.917,
+    -2.09,
+    1.67,
+    -1.82
+   ]
+  },
+  {
+   "unit": "WR",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.86,
+   "area": 0.5799,
+   "long": 2.587,
+   "bounds": [
+    -0.917,
+    1.82,
+    1.67,
+    2.09
+   ]
+  },
+  {
+   "unit": "WR",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.86,
+   "area": 0.5799,
+   "long": 2.587,
+   "bounds": [
+    -5.87,
+    1.82,
+    -3.283,
+    2.09
+   ]
+  },
+  {
+   "unit": "WR",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.86,
+   "area": 0.5799,
+   "long": 2.587,
+   "bounds": [
+    -5.87,
+    -2.09,
+    -3.283,
+    -1.82
+   ]
+  },
+  {
+   "unit": "WR",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.86,
+   "area": 0.0966,
+   "long": 0.498,
+   "bounds": [
+    -7.327,
+    -2.05,
+    -6.83,
+    -1.82
+   ]
+  },
+  {
+   "unit": "WR",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.86,
+   "area": 0.0966,
+   "long": 0.498,
+   "bounds": [
+    -7.327,
+    1.82,
+    -6.83,
+    2.05
+   ]
+  },
+  {
+   "unit": "WR",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.98,
+   "area": 0.1243,
+   "long": 0.619,
+   "bounds": [
+    2.51,
+    1.82,
+    3.129,
+    2.05
+   ]
+  },
+  {
+   "unit": "WR",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.98,
+   "area": 0.1243,
+   "long": 0.619,
+   "bounds": [
+    2.51,
+    -2.05,
+    3.129,
+    -1.82
+   ]
+  },
+  {
+   "unit": "WR",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.98,
+   "area": 0.6036,
+   "long": 2.69,
+   "bounds": [
+    -0.9,
+    -2.091,
+    1.79,
+    -1.82
+   ]
+  },
+  {
+   "unit": "WR",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.98,
+   "area": 0.6036,
+   "long": 2.69,
+   "bounds": [
+    -0.9,
+    1.82,
+    1.79,
+    2.091
+   ]
+  },
+  {
+   "unit": "WR",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.98,
+   "area": 0.6036,
+   "long": 2.69,
+   "bounds": [
+    -5.99,
+    -2.091,
+    -3.3,
+    -1.82
+   ]
+  },
+  {
+   "unit": "WR",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.98,
+   "area": 0.6036,
+   "long": 2.69,
+   "bounds": [
+    -5.99,
+    1.82,
+    -3.3,
+    2.091
+   ]
+  },
+  {
+   "unit": "WR",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.98,
+   "area": 0.1242,
+   "long": 0.618,
+   "bounds": [
+    -7.327,
+    -2.05,
+    -6.71,
+    -1.82
+   ]
+  },
+  {
+   "unit": "WR",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.98,
+   "area": 0.1242,
+   "long": 0.618,
+   "bounds": [
+    -7.327,
+    1.82,
+    -6.71,
+    2.05
+   ]
+  },
+  {
+   "unit": "WL",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.02,
+   "area": 0.1243,
+   "long": 0.619,
+   "bounds": [
+    2.51,
+    1.82,
+    3.129,
+    2.05
+   ]
+  },
+  {
+   "unit": "WL",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.02,
+   "area": 0.1243,
+   "long": 0.619,
+   "bounds": [
+    2.51,
+    -2.05,
+    3.129,
+    -1.82
+   ]
+  },
+  {
+   "unit": "WL",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.02,
+   "area": 0.6036,
+   "long": 2.69,
+   "bounds": [
+    -0.899,
+    -2.091,
+    1.79,
+    -1.82
+   ]
+  },
+  {
+   "unit": "WL",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.02,
+   "area": 0.6036,
+   "long": 2.69,
+   "bounds": [
+    -0.9,
+    1.82,
+    1.79,
+    2.091
+   ]
+  },
+  {
+   "unit": "WL",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.02,
+   "area": 0.6036,
+   "long": 2.69,
+   "bounds": [
+    -5.99,
+    1.82,
+    -3.3,
+    2.091
+   ]
+  },
+  {
+   "unit": "WL",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.02,
+   "area": 0.6036,
+   "long": 2.69,
+   "bounds": [
+    -5.99,
+    -2.091,
+    -3.3,
+    -1.82
+   ]
+  },
+  {
+   "unit": "WL",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.02,
+   "area": 0.1242,
+   "long": 0.618,
+   "bounds": [
+    -7.327,
+    -2.05,
+    -6.71,
+    -1.82
+   ]
+  },
+  {
+   "unit": "WL",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.02,
+   "area": 0.1242,
+   "long": 0.618,
+   "bounds": [
+    -7.327,
+    1.82,
+    -6.71,
+    2.05
+   ]
+  },
+  {
+   "unit": "WL",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.14,
+   "area": 0.0966,
+   "long": 0.499,
+   "bounds": [
+    2.63,
+    1.82,
+    3.129,
+    2.05
+   ]
+  },
+  {
+   "unit": "WL",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.14,
+   "area": 0.0966,
+   "long": 0.499,
+   "bounds": [
+    2.63,
+    -2.05,
+    3.129,
+    -1.82
+   ]
+  },
+  {
+   "unit": "WL",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.14,
+   "area": 0.5799,
+   "long": 2.587,
+   "bounds": [
+    -0.917,
+    -2.09,
+    1.67,
+    -1.82
+   ]
+  },
+  {
+   "unit": "WL",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.14,
+   "area": 0.5799,
+   "long": 2.587,
+   "bounds": [
+    -0.917,
+    1.82,
+    1.67,
+    2.09
+   ]
+  },
+  {
+   "unit": "WL",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.14,
+   "area": 0.5799,
+   "long": 2.587,
+   "bounds": [
+    -5.87,
+    -2.09,
+    -3.283,
+    -1.82
+   ]
+  },
+  {
+   "unit": "WL",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.14,
+   "area": 0.5799,
+   "long": 2.587,
+   "bounds": [
+    -5.87,
+    1.82,
+    -3.283,
+    2.09
+   ]
+  },
+  {
+   "unit": "WL",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.14,
+   "area": 0.0966,
+   "long": 0.498,
+   "bounds": [
+    -7.327,
+    -2.05,
+    -6.83,
+    -1.82
+   ]
+  },
+  {
+   "unit": "WL",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.14,
+   "area": 0.0966,
+   "long": 0.498,
+   "bounds": [
+    -7.327,
+    1.82,
+    -6.83,
+    2.05
+   ]
+  },
+  {
+   "unit": "WL",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.26,
+   "area": 0.0806,
+   "long": 0.429,
+   "bounds": [
+    2.7,
+    1.82,
+    3.129,
+    2.05
+   ]
+  },
+  {
+   "unit": "WL",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.26,
+   "area": 0.0806,
+   "long": 0.429,
+   "bounds": [
+    2.7,
+    -2.05,
+    3.129,
+    -1.82
+   ]
+  },
+  {
+   "unit": "WL",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.26,
+   "area": 0.5665,
+   "long": 2.529,
+   "bounds": [
+    -0.928,
+    -2.09,
+    1.6,
+    -1.82
+   ]
+  },
+  {
+   "unit": "WL",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.26,
+   "area": 0.5665,
+   "long": 2.529,
+   "bounds": [
+    -0.928,
+    1.82,
+    1.6,
+    2.09
+   ]
+  },
+  {
+   "unit": "WL",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.26,
+   "area": 0.5665,
+   "long": 2.529,
+   "bounds": [
+    -5.8,
+    -2.09,
+    -3.272,
+    -1.82
+   ]
+  },
+  {
+   "unit": "WL",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.26,
+   "area": 0.5665,
+   "long": 2.529,
+   "bounds": [
+    -5.8,
+    1.82,
+    -3.272,
+    2.09
+   ]
+  },
+  {
+   "unit": "WL",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.26,
+   "area": 0.0805,
+   "long": 0.428,
+   "bounds": [
+    -7.327,
+    -2.05,
+    -6.9,
+    -1.82
+   ]
+  },
+  {
+   "unit": "WL",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.26,
+   "area": 0.0805,
+   "long": 0.428,
+   "bounds": [
+    -7.327,
+    1.82,
+    -6.9,
+    2.05
+   ]
+  },
+  {
+   "unit": "WL",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.38,
+   "area": 0.0718,
+   "long": 0.391,
+   "bounds": [
+    2.738,
+    1.82,
+    3.129,
+    2.05
+   ]
+  },
+  {
+   "unit": "WL",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.38,
+   "area": 0.0718,
+   "long": 0.391,
+   "bounds": [
+    2.738,
+    -2.05,
+    3.129,
+    -1.82
+   ]
+  },
+  {
+   "unit": "WL",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.38,
+   "area": 0.5592,
+   "long": 2.497,
+   "bounds": [
+    -0.935,
+    -2.09,
+    1.562,
+    -1.82
+   ]
+  },
+  {
+   "unit": "WL",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.38,
+   "area": 0.5592,
+   "long": 2.497,
+   "bounds": [
+    -0.935,
+    1.82,
+    1.562,
+    2.09
+   ]
+  },
+  {
+   "unit": "WL",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.38,
+   "area": 0.5592,
+   "long": 2.497,
+   "bounds": [
+    -5.762,
+    1.82,
+    -3.265,
+    2.09
+   ]
+  },
+  {
+   "unit": "WL",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.38,
+   "area": 0.5592,
+   "long": 2.497,
+   "bounds": [
+    -5.762,
+    -2.09,
+    -3.265,
+    -1.82
+   ]
+  },
+  {
+   "unit": "WL",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.38,
+   "area": 0.0718,
+   "long": 0.39,
+   "bounds": [
+    -7.327,
+    -2.05,
+    -6.938,
+    -1.82
+   ]
+  },
+  {
+   "unit": "WL",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.38,
+   "area": 0.0718,
+   "long": 0.39,
+   "bounds": [
+    -7.327,
+    1.82,
+    -6.938,
+    2.05
+   ]
+  },
+  {
+   "unit": "WL",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.5,
+   "area": 0.069,
+   "long": 0.379,
+   "bounds": [
+    2.75,
+    1.82,
+    3.129,
+    2.05
+   ]
+  },
+  {
+   "unit": "WL",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.5,
+   "area": 0.069,
+   "long": 0.379,
+   "bounds": [
+    2.75,
+    -2.05,
+    3.129,
+    -1.82
+   ]
+  },
+  {
+   "unit": "WL",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.5,
+   "area": 0.5573,
+   "long": 2.489,
+   "bounds": [
+    -0.939,
+    -2.09,
+    1.55,
+    -1.82
+   ]
+  },
+  {
+   "unit": "WL",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.5,
+   "area": 0.5573,
+   "long": 2.489,
+   "bounds": [
+    -0.939,
+    1.82,
+    1.55,
+    2.09
+   ]
+  },
+  {
+   "unit": "WL",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.5,
+   "area": 0.5573,
+   "long": 2.489,
+   "bounds": [
+    -5.75,
+    -2.09,
+    -3.261,
+    -1.82
+   ]
+  },
+  {
+   "unit": "WL",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.5,
+   "area": 0.5573,
+   "long": 2.489,
+   "bounds": [
+    -5.75,
+    1.82,
+    -3.261,
+    2.09
+   ]
+  },
+  {
+   "unit": "WL",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.5,
+   "area": 0.069,
+   "long": 0.377,
+   "bounds": [
+    -7.327,
+    -2.05,
+    -6.95,
+    -1.82
+   ]
+  },
+  {
+   "unit": "WL",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.5,
+   "area": 0.069,
+   "long": 0.377,
+   "bounds": [
+    -7.327,
+    1.82,
+    -6.95,
+    2.05
+   ]
+  },
+  {
+   "unit": "WL",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.62,
+   "area": 0.0718,
+   "long": 0.391,
+   "bounds": [
+    2.738,
+    1.82,
+    3.129,
+    2.05
+   ]
+  },
+  {
+   "unit": "WL",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.62,
+   "area": 0.0718,
+   "long": 0.391,
+   "bounds": [
+    2.738,
+    -2.05,
+    3.129,
+    -1.82
+   ]
+  },
+  {
+   "unit": "WL",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.62,
+   "area": 0.5592,
+   "long": 2.497,
+   "bounds": [
+    -0.935,
+    -2.09,
+    1.562,
+    -1.82
+   ]
+  },
+  {
+   "unit": "WL",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.62,
+   "area": 0.5592,
+   "long": 2.497,
+   "bounds": [
+    -0.935,
+    1.82,
+    1.562,
+    2.09
+   ]
+  },
+  {
+   "unit": "WL",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.62,
+   "area": 0.5592,
+   "long": 2.497,
+   "bounds": [
+    -5.762,
+    -2.09,
+    -3.265,
+    -1.82
+   ]
+  },
+  {
+   "unit": "WL",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.62,
+   "area": 0.5592,
+   "long": 2.497,
+   "bounds": [
+    -5.762,
+    1.82,
+    -3.265,
+    2.09
+   ]
+  },
+  {
+   "unit": "WL",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.62,
+   "area": 0.0718,
+   "long": 0.39,
+   "bounds": [
+    -7.327,
+    -2.05,
+    -6.938,
+    -1.82
+   ]
+  },
+  {
+   "unit": "WL",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.62,
+   "area": 0.0718,
+   "long": 0.39,
+   "bounds": [
+    -7.327,
+    1.82,
+    -6.938,
+    2.05
+   ]
+  },
+  {
+   "unit": "WL",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.74,
+   "area": 0.0806,
+   "long": 0.429,
+   "bounds": [
+    2.7,
+    1.82,
+    3.129,
+    2.05
+   ]
+  },
+  {
+   "unit": "WL",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.74,
+   "area": 0.0806,
+   "long": 0.429,
+   "bounds": [
+    2.7,
+    -2.05,
+    3.129,
+    -1.82
+   ]
+  },
+  {
+   "unit": "WL",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.74,
+   "area": 0.5665,
+   "long": 2.529,
+   "bounds": [
+    -0.928,
+    -2.09,
+    1.6,
+    -1.82
+   ]
+  },
+  {
+   "unit": "WL",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.74,
+   "area": 0.5665,
+   "long": 2.529,
+   "bounds": [
+    -0.928,
+    1.82,
+    1.6,
+    2.09
+   ]
+  },
+  {
+   "unit": "WL",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.74,
+   "area": 0.5665,
+   "long": 2.529,
+   "bounds": [
+    -5.8,
+    1.82,
+    -3.272,
+    2.09
+   ]
+  },
+  {
+   "unit": "WL",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.74,
+   "area": 0.5665,
+   "long": 2.529,
+   "bounds": [
+    -5.8,
+    -2.09,
+    -3.272,
+    -1.82
+   ]
+  },
+  {
+   "unit": "WL",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.74,
+   "area": 0.0805,
+   "long": 0.428,
+   "bounds": [
+    -7.327,
+    -2.05,
+    -6.9,
+    -1.82
+   ]
+  },
+  {
+   "unit": "WL",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.74,
+   "area": 0.0805,
+   "long": 0.428,
+   "bounds": [
+    -7.327,
+    1.82,
+    -6.9,
+    2.05
+   ]
+  },
+  {
+   "unit": "WL",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.86,
+   "area": 0.0966,
+   "long": 0.499,
+   "bounds": [
+    2.63,
+    1.82,
+    3.129,
+    2.05
+   ]
+  },
+  {
+   "unit": "WL",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.86,
+   "area": 0.0966,
+   "long": 0.499,
+   "bounds": [
+    2.63,
+    -2.05,
+    3.129,
+    -1.82
+   ]
+  },
+  {
+   "unit": "WL",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.86,
+   "area": 0.5799,
+   "long": 2.587,
+   "bounds": [
+    -0.917,
+    -2.09,
+    1.67,
+    -1.82
+   ]
+  },
+  {
+   "unit": "WL",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.86,
+   "area": 0.5799,
+   "long": 2.587,
+   "bounds": [
+    -0.917,
+    1.82,
+    1.67,
+    2.09
+   ]
+  },
+  {
+   "unit": "WL",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.86,
+   "area": 0.5799,
+   "long": 2.587,
+   "bounds": [
+    -5.87,
+    1.82,
+    -3.283,
+    2.09
+   ]
+  },
+  {
+   "unit": "WL",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.86,
+   "area": 0.5799,
+   "long": 2.587,
+   "bounds": [
+    -5.87,
+    -2.09,
+    -3.283,
+    -1.82
+   ]
+  },
+  {
+   "unit": "WL",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.86,
+   "area": 0.0966,
+   "long": 0.498,
+   "bounds": [
+    -7.327,
+    -2.05,
+    -6.83,
+    -1.82
+   ]
+  },
+  {
+   "unit": "WL",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.86,
+   "area": 0.0966,
+   "long": 0.498,
+   "bounds": [
+    -7.327,
+    1.82,
+    -6.83,
+    2.05
+   ]
+  },
+  {
+   "unit": "WL",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.98,
+   "area": 0.1243,
+   "long": 0.619,
+   "bounds": [
+    2.51,
+    1.82,
+    3.129,
+    2.05
+   ]
+  },
+  {
+   "unit": "WL",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.98,
+   "area": 0.1243,
+   "long": 0.619,
+   "bounds": [
+    2.51,
+    -2.05,
+    3.129,
+    -1.82
+   ]
+  },
+  {
+   "unit": "WL",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.98,
+   "area": 0.6036,
+   "long": 2.69,
+   "bounds": [
+    -0.9,
+    -2.091,
+    1.79,
+    -1.82
+   ]
+  },
+  {
+   "unit": "WL",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.98,
+   "area": 0.6036,
+   "long": 2.69,
+   "bounds": [
+    -0.899,
+    1.82,
+    1.79,
+    2.091
+   ]
+  },
+  {
+   "unit": "WL",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.98,
+   "area": 0.6036,
+   "long": 2.69,
+   "bounds": [
+    -5.99,
+    -2.091,
+    -3.3,
+    -1.82
+   ]
+  },
+  {
+   "unit": "WL",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.98,
+   "area": 0.6036,
+   "long": 2.69,
+   "bounds": [
+    -5.99,
+    1.82,
+    -3.3,
+    2.091
+   ]
+  },
+  {
+   "unit": "WL",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.98,
+   "area": 0.1242,
+   "long": 0.618,
+   "bounds": [
+    -7.327,
+    -2.05,
+    -6.71,
+    -1.82
+   ]
+  },
+  {
+   "unit": "WL",
+   "kind": "eng",
+   "cls": "W cheek-to-tyre air",
+   "z": 3.98,
+   "area": 0.1242,
+   "long": 0.618,
+   "bounds": [
+    -7.327,
+    1.82,
+    -6.71,
+    2.05
+   ]
+  },
+  {
+   "unit": "N",
+   "kind": "eng",
+   "cls": "N yoke-to-tyre air",
+   "z": 3.26,
+   "area": 0.0274,
+   "long": 0.287,
+   "bounds": [
+    0.594,
+    1.2,
+    0.762,
+    1.487
+   ]
+  },
+  {
+   "unit": "N",
+   "kind": "eng",
+   "cls": "N yoke-to-tyre air",
+   "z": 3.26,
+   "area": 0.0274,
+   "long": 0.287,
+   "bounds": [
+    0.594,
+    -1.487,
+    0.761,
+    -1.2
+   ]
+  },
+  {
+   "unit": "N",
+   "kind": "eng",
+   "cls": "N yoke-to-tyre air",
+   "z": 3.26,
+   "area": 0.0274,
+   "long": 0.287,
+   "bounds": [
+    -0.762,
+    1.2,
+    -0.594,
+    1.487
+   ]
+  },
+  {
+   "unit": "N",
+   "kind": "eng",
+   "cls": "N yoke-to-tyre air",
+   "z": 3.26,
+   "area": 0.0274,
+   "long": 0.287,
+   "bounds": [
+    -0.762,
+    -1.487,
+    -0.594,
+    -1.2
+   ]
+  },
+  {
+   "unit": "N",
+   "kind": "eng",
+   "cls": "N yoke-to-tyre air",
+   "z": 3.38,
+   "area": 0.0568,
+   "long": 0.287,
+   "bounds": [
+    0.564,
+    1.2,
+    0.834,
+    1.487
+   ]
+  },
+  {
+   "unit": "N",
+   "kind": "eng",
+   "cls": "N yoke-to-tyre air",
+   "z": 3.38,
+   "area": 0.0568,
+   "long": 0.287,
+   "bounds": [
+    0.564,
+    -1.487,
+    0.833,
+    -1.2
+   ]
+  },
+  {
+   "unit": "N",
+   "kind": "eng",
+   "cls": "N yoke-to-tyre air",
+   "z": 3.38,
+   "area": 0.0568,
+   "long": 0.287,
+   "bounds": [
+    -0.834,
+    1.2,
+    -0.564,
+    1.487
+   ]
+  },
+  {
+   "unit": "N",
+   "kind": "eng",
+   "cls": "N yoke-to-tyre air",
+   "z": 3.38,
+   "area": 0.0568,
+   "long": 0.287,
+   "bounds": [
+    -0.834,
+    -1.487,
+    -0.564,
+    -1.2
+   ]
+  },
+  {
+   "unit": "N",
+   "kind": "eng",
+   "cls": "N yoke-to-tyre air",
+   "z": 3.5,
+   "area": 0.0817,
+   "long": 0.357,
+   "bounds": [
+    0.504,
+    1.2,
+    0.861,
+    1.487
+   ]
+  },
+  {
+   "unit": "N",
+   "kind": "eng",
+   "cls": "N yoke-to-tyre air",
+   "z": 3.5,
+   "area": 0.0816,
+   "long": 0.356,
+   "bounds": [
+    0.504,
+    -1.487,
+    0.86,
+    -1.2
+   ]
+  },
+  {
+   "unit": "N",
+   "kind": "eng",
+   "cls": "N yoke-to-tyre air",
+   "z": 3.5,
+   "area": 0.0817,
+   "long": 0.357,
+   "bounds": [
+    -0.861,
+    1.2,
+    -0.504,
+    1.487
+   ]
+  },
+  {
+   "unit": "N",
+   "kind": "eng",
+   "cls": "N yoke-to-tyre air",
+   "z": 3.5,
+   "area": 0.0817,
+   "long": 0.357,
+   "bounds": [
+    -0.861,
+    -1.487,
+    -0.504,
+    -1.2
+   ]
+  },
+  {
+   "unit": "N",
+   "kind": "eng",
+   "cls": "N yoke-to-tyre air",
+   "z": 3.62,
+   "area": 0.111,
+   "long": 0.459,
+   "bounds": [
+    0.402,
+    1.2,
+    0.861,
+    1.487
+   ]
+  },
+  {
+   "unit": "N",
+   "kind": "eng",
+   "cls": "N yoke-to-tyre air",
+   "z": 3.62,
+   "area": 0.111,
+   "long": 0.458,
+   "bounds": [
+    0.402,
+    -1.487,
+    0.86,
+    -1.2
+   ]
+  },
+  {
+   "unit": "N",
+   "kind": "eng",
+   "cls": "N yoke-to-tyre air",
+   "z": 3.62,
+   "area": 0.111,
+   "long": 0.459,
+   "bounds": [
+    -0.861,
+    1.2,
+    -0.402,
+    1.487
+   ]
+  },
+  {
+   "unit": "N",
+   "kind": "eng",
+   "cls": "N yoke-to-tyre air",
+   "z": 3.62,
+   "area": 0.111,
+   "long": 0.459,
+   "bounds": [
+    -0.861,
+    -1.487,
+    -0.402,
+    -1.2
+   ]
+  },
+  {
+   "unit": "N",
+   "kind": "eng",
+   "cls": "N yoke-to-tyre air",
+   "z": 3.74,
+   "area": 0.1687,
+   "long": 0.66,
+   "bounds": [
+    0.201,
+    1.2,
+    0.861,
+    1.487
+   ]
+  },
+  {
+   "unit": "N",
+   "kind": "eng",
+   "cls": "N yoke-to-tyre air",
+   "z": 3.74,
+   "area": 0.1687,
+   "long": 0.659,
+   "bounds": [
+    0.201,
+    -1.487,
+    0.86,
+    -1.2
+   ]
+  },
+  {
+   "unit": "N",
+   "kind": "eng",
+   "cls": "N yoke-to-tyre air",
+   "z": 3.74,
+   "area": 0.1687,
+   "long": 0.66,
+   "bounds": [
+    -0.861,
+    1.2,
+    -0.201,
+    1.487
+   ]
+  },
+  {
+   "unit": "N",
+   "kind": "eng",
+   "cls": "N yoke-to-tyre air",
+   "z": 3.74,
+   "area": 0.1687,
+   "long": 0.66,
+   "bounds": [
+    -0.861,
+    -1.487,
+    -0.201,
+    -1.2
+   ]
+  }
+ ]
+}

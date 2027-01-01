@@ -1,0 +1,21 @@
+INFO members: {"P1F": {"time": "21:30:55", "grams": 242.86, "changes": 191, "tools": [0, 1, 2]}, "P1A": {"time": "9:44:00", "grams": 150.68, "changes": 188, "tools": [0, 1, 2, 3]}, "P2": {"time": "8:48:28", "grams": 106.55, "changes": 0, "tools": [0]}, "P3": {"time": "9:19:33", "grams": 127.13, "changes": 233, "tools": [0, 1, 2]}, "G1": {"time": "2:33:06", "grams": 29.28, "changes": 55, "tools": [0, 1, 2]}, "STAND": {"time": "1:29:12", "grams": 21.35, "changes": 0, "tools": [0]}, "PB-N15": {"time": "0:46:18", "grams": 8.56, "changes": 0, "tools": [0]}}
+GATE F13-P1F PASS: 21:30:55 / 242.86 g / 191 changes, tools [0, 1, 2] (limits 21:58:18 / 244.66 / 197)
+GATE F13-G1 PASS: 2:33:06 / 29.28 g / 55 changes, tools [0, 1, 2] (limits 3:15:00 / 32.00 / 90)
+GATE F13-STAND PASS: 1:29:12 / 21.35 g / 0 changes, tools [0] (limits - / 30.00 / -)
+GATE F13-PB-N15 PASS: 0:46:18 / 8.56 g / 0 changes, tools [0] (limits 1:30:00 / 15.00 / 0)
+GATE F13-KIT PASS: 6 kit members (+ ['PB-N15'] outside the totals): 53:25:14 / 677.85 g / 667 changes, slots [1, 2, 3, 4] (N15 maximum 54:34:31 / 680.37 / 708; owner caps 68:00:00 / 920.00 / 800 / 4 slots)
+CONTROL C-F13-G1-time+1 fails the gate as required: NEGATIVE CONTROL OK: G1 time set to 3:15:01
+CONTROL C-F13-G1-grams+1 fails the gate as required: NEGATIVE CONTROL OK: G1 grams set to 32.01
+CONTROL C-F13-G1-changes+1 fails the gate as required: NEGATIVE CONTROL OK: G1 changes set to 91
+CONTROL C-F13-P1F-time+1 fails the gate as required: NEGATIVE CONTROL OK: P1F time set to 21:58:19
+CONTROL C-F13-P1F-grams+1 fails the gate as required: NEGATIVE CONTROL OK: P1F grams set to 244.67
+CONTROL C-F13-P1F-changes+1 fails the gate as required: NEGATIVE CONTROL OK: P1F changes set to 198
+CONTROL C-F13-STAND-grams+1 fails the gate as required: NEGATIVE CONTROL OK: STAND grams set to 30.01
+CONTROL C-F13-PB-N15-time+1 fails the gate as required: NEGATIVE CONTROL OK: PB-N15 time set to 1:30:01
+CONTROL C-F13-PB-N15-grams+1 fails the gate as required: NEGATIVE CONTROL OK: PB-N15 grams set to 15.01
+CONTROL C-F13-PB-N15-changes+1 fails the gate as required: NEGATIVE CONTROL OK: PB-N15 changes set to 1
+CONTROL C-F13-PB-COSTED fails the gate as required: NEGATIVE CONTROL OK: PB-N15 counted inside the kit totals (54:11:32 / 686.41 g / 667)
+CONTROL C-F13-fifth-slot fails the gate as required: NEGATIVE CONTROL OK: a fifth slot injected on P1F
+CONTROL C-F13-KIT-time+1 fails the gate as required: NEGATIVE CONTROL OK: kit time pushed to the N15 maximum + 1 (54:34:32)
+CONTROL C-F13-KIT-grams+1 fails the gate as required: NEGATIVE CONTROL OK: kit grams pushed to the N15 maximum + 0.01 (680.38)
+CONTROL C-F13-KIT-changes+1 fails the gate as required: NEGATIVE CONTROL OK: kit changes pushed to the N15 maximum + 1 (709)

@@ -8,6 +8,218 @@ Four independent reviewers judge each candidate on the same artifacts:
 
 A builder implements each binding correction with a gate and a negative control. The process is described in [aircraft-experts/PROCESS.md](../aircraft-experts/PROCESS.md). Newest candidate first.
 
+## Release candidate N15 / kit-n15: swing main gear, straight nose leg, spar mouths, removable belly cradle
+
+| On the stand (N15) | On the table (N15) |
+| --- | --- |
+| ![N15 on the stand at the 9.86° take-off pitch, bogies hanging on their stops](views/n15/A6-stand-n15.png) | ![N15 on the table, all 22 tyres down](views/n15/table-side-n15.png) |
+
+**Verdict: ACCEPT** — lead final (A20.9, 1 Jan 2027) on kit `33d74b7b…` / blend `6fa05f27…`, built to the binding ruling (F1–F14, Amendments 1–20), with the disclosures of A18.3 (P1F = 1Rb FAIL-as-written rows), A19.7 (V01 residual land profile; D02 DISCLOSED-FAIL), A20.8.2 (A6 main-gear seats DISCLOSED-FAIL) and A20.9 (F12 on the relieved G1 DISCLOSED-FAIL). A10 is NOT
+ACCEPTED, and every physical item stays NOT PASS until the owner prints. The evidence is
+[data/n15/REPORT.md](data/n15/REPORT.md), and [data/n15/gates.log](data/n15/gates.log) lists every gate followed by its
+controls.
+
+**Kit.** kit-n15 `33d74b7b478b3ac6a39891870c95b5c1caa0e9dad4bb1e7986c596575fe09df0` (`AirbusA380.gcode.3mf`) has 6 G-code members plus the PB-N15 proof coupon as plate 7. Plate 7 is outside the kit
+caps and is printed before P1F. The 6 kit members total 53:25:14 / 677.85 g / 667 colour changes on 4 AMS slots
+(N15 maximum 54:34:31 / 680.37 g / 708; owner caps 68:00:00 / 920 g / 800).
+- P1F is slice 1Rb: 21:30:55 / 242.86 g / 191 changes, plate G-code `b186e416af92`, cap 21:58:18 / 244.66 g / 197.
+- G1 is `gear/run8/lay_v02b` (Amendment 20, the main-leg seat relief on top of the A19 V01 stop-land trim): 2:33:06 /
+  29.28 g / 55 changes (A19 lay_v01 2:33:01 / 29.28 / 55; A18 lay_c 2:33:22 / 29.32 / 55).
+- P1A, P2, P3 and STAND are the kit-n12 bytes (BYTE-ID). P1F, PB-N15, P1A, P2, P3 and STAND are byte-identical to
+  the A19 kit `8646d0d4…` (and the A18 kit `a8dc1db8…`).
+- PB-N15 is slice PB-b: 0:46:18 / 8.56 g / 0 changes, cap 1:30:00 / 15 g / 0.
+
+**What N15 changes against N12.**
+- **Main gear (F1–F4).** The bogies swing on a printed pin joint with stops: a −4.0° body stop, hang windows, and the
+  Amendment 8–10 stock pocket, lamp hull, wedge fill and stay-crotch web. Amendment 19 (V01) trims the four main-truck
+  stop lands to |v| ≤ 0.90 above z 4.58 (fore) / 6.02 (hang), with hang-land tops 6.86 W / 6.62 B: land width 3.64 →
+  1.80, side face W 2.18 → 0.19 mm², B 3.10 → 1.33 mm². G-LAND-V passes in CAD (|v| 0.900) and in the G-code (≤ 0.903;
+  tops 6.92 W / 6.56 B). G-TRANSFER passes (removal only; F4 angles within ±0.004°), so the stand chain results carry
+  over from c994.
+- **Nose (F5).** A straight nose leg at X 24.85 sits in a fixed receiver in P1F.
+- **Spar mouths (F8).** Each mouth has a removable pad.
+- **Belly (Amendments 13–18).** The fore fuselage now prints on a removable white belly cradle with a 0.24 gap, after the
+  747 C35 lesson that digital support gates are not finish tests. The fore-fuselage brim changed from outer_only (c994) to
+  outer_and_inner (1Rb, Amendment 17.1), which brims the keel islands. Against 1R only `brim_type` changed in the
+  project; in the G-code the brim changed, plus the seven internal FVS re-plan courses (Z 1.88, 41.48, 41.60, 42.08,
+  42.56, 42.68, 44.36) and a Z 42.80 order-only change (A18.0). Against c994 the cradle was also added.
+
+**Print order.**
+1. Print G1 first (the gear joint proof).
+2. Print PB-N15 (plate 7). Remove its cradles by hand and photograph the K0, K1, K2 and F1 undersides under raking light
+   from the same angle, including the F1 rim line at |Y| 5.6–9.0. P1F is not started until K1 and F1 meet all three:
+   - (i) adjacent roads fused, with no open line or rib on the shelves at Z ≥ 0.56;
+   - (ii) a visible improvement over K0;
+   - (iii) the cradle came off by hand, without tools and without tearing, leaving no strand ≥ 0.5 mm on the skin.
+   K0 (support off) is the photo's negative control: it must show open lines or ribs at Z 0.56 where K1 shows none. If
+   K0 prints closed, the comparison proves nothing; that is disclosed and the P1F release photos become the proof.
+3. Print P1F. Remove the belly cradle by hand and photograph, with criteria (i)–(iii): the keel underside at X 136–193,
+   |Y| ≤ 6; the rear underside at X 232–257; the chin at X 12–53 (the cradle lifts off without touching the nose-gear
+   well); and the keel's first 0.6 mm, including the Z 0.44 keel trace over the brim (below).
+
+No P1F start without these PB-N15 photos or the ruled K0 exception. P1A, P2, P3 and STAND may print meanwhile, once the
+kit SHA-256 is verified. PB-N15 proves the keel (X 152–182) and fore barrel (X 66–96) only; the chin and rear cradles
+are proven only by the P1F release photos, and K1 backs the 9 keel runs at X 160.66–164.71, so its photo does not prove
+that class.
+
+**G-IDENT stays FAIL (Amendment 5, verbatim; on lay_v01 and lay_v02b the same three residuals at the same sites).**
+> G-IDENT FAIL (lay_c): WR/WL flow 0.00096 on a 0.357 cheek-face road (z 3.56); BL JZ H 0.055 at the slot corner
+> (z 3.32); BR/BL outside H 0.054 at the stub root (z 4.04). N PASS. PJ-A15 withdrawn; G1 is the physical proof.
+
+A19 requires G-IDENT differences only in the zones. The lay_v01 lines are not byte-identical to lay_c:
+`CHECK A19-GIDENT-ZONES FAIL-AS-WRITTEN`. The verdicts are the same; 19 differing sites lie in the zones and 7 outside.
+All 7 outside shifts stay within their clauses. One new failing sub-clause is in the zone: the BR deep-void wall min is
+0.395 (≥ 0.40) at z 5.84 (lay_c 0.403). It lies below the trim height z 6.02, where the CAD is unchanged, and its mirror
+at v +1.352 stays 0.403: a 0.008 seam shift, not a blocker (A19.7). BR already FAILed G-IDENT on H.
+On lay_v02b, **A20-IDENT passes as ruled (A20.9.3)**: G-TRANSFER-A20 (1) 30/30 STLs SHA-identical, (1a) 4/4 print/body pairs at 0.0000, G-SEAT-RELIEF (6) recipe identity. The deposited site diff (rebased on lay_v01 with the 4 relief boxes and the W tenons declared) stays FAIL-as-written and is not binding: the verdicts are the same, 12 sites in zone (0 in the A20 zones) and 7 outside, each re-slice worst-site noise within its threshold. BR returns to 0.403, and the deep-void wall sub-clause now reads **WL 0.399 (< 0.40) in zone at z 5.96**: the same seam-placement class, disclosed in place of BR 0.395.
+
+**A10 is NOT ACCEPTED (D01, Amendment 19.5: publish proceeds).** G-OPEN-PARITY passes 7/7 and G-OPEN passes 6/6
+headless on `m4/run7` (P1F = 1Rb, G1 = lay_v02b). The isolated GUI witness on P1F and the A13 cradle GUI witness were not
+made, because macOS UI scripting is disabled on the build host (0 native witnesses). No workaround was attempted. The
+delivered file holds stored G-code only, so printing never re-slices. The README's owner step: before re-slicing any
+editable project in Bambu Studio 02.09.01.70, open it and check P1F (layer 0.12, Arachne, 3 walls, prime tower 45,
+preheat 10, the two cradle parts as their own objects with their overrides); if any differ, print
+`AirbusA380.gcode.3mf` instead.
+
+**Binding reads on 1Rb (Amendment 18.3), all PASS:**
+- G-DRIFT-SKIN at 0.050 / 0.002 with only D-BRIM. The 38 / 43 failing rows are all Brim at z 0.20 inside the keel box.
+- F9 as scoped: 0 / 0 / 0, sanity count 0.
+- G-BRIM-KEEL: 0.917 / 0.768.
+- G-FINISH (1)–(5) with the A16.1 keel disposition: keel N45 43/40.
+- G-CRADLE (1)–(5) with the A15.4 / A16.2 dispositions: rim sup minimum 0.338.
+- G-FLOOR 0.
+- G-SUP (1) and (3).
+- G-DRIFT-INT (2) and (4).
+- z 0.32 keel-flank banch rows: 0 (12 on 1R).
+
+**Disclosed FAIL-as-written (A18.3; no re-rule).** A18.3 expected the 1Rb values within ±5 % of 1R, because only the
+internal FVS changed. Four rows exceed that.
+
+| Row | 1R | 1Rb | Change | Within ±5 %? | Origin |
+|---|---|---|---|---|---|
+| G-DRIFT-INT (3) flow | 247 roads | 481 roads | +95 % | No | FVS re-plan courses (A18.0) |
+| Off-list rows outside the zone (D7 read) | 137 | 230 | +68 % | No | FVS re-plan courses (A18.0) |
+| Off-list rows plate-wide (A11 read) | 230 | 323 | +40 % | No | FVS re-plan courses plus the D7 zone scope |
+| D7 rows outside the zone | 260 | 335 | +29 % | No | FVS re-plan courses plus the D7 zone scope |
+| G-DRIFT-INT (1) bridges, unmatched N15 / N12 | 44 / 60 | 44 / 60 (z 5.36: 11 / 27; 10.16: 47 / 45; 11.72: 33 / 34) | 0 | Yes | unchanged from 1R |
+| G-SUP (2) coverage: N12-supported runs ≥ 2.0 below 90 % | 103 of 168 | 103 of 168 (sample runs all inside the cradle zone) | 0 | Yes | unchanged from 1R |
+| D7 support E outside Ω ⊕ 3.0 | +5.695 % (1223.389 mm, +0.20 g) | +5.905 % (1225.815 / 1157.469 mm, +0.21 g) | +0.2 % | Yes | Cradle brim (SUP-R) |
+| G-SUP (4) material | 9.118 g | 9.1794 g against N12 7.3423 g (+25.021 %) | +0.7 % | Yes | Cradle brim (SUP-R) |
+
+- **Where the flow and off-list growth comes from.** It all lies on the FVS re-plan courses that A18.0 lists (Z 1.88,
+  41.48–44.36), which are internal.
+  - Flow-flagged interior rows on those courses rise from 89 to 269. Elsewhere they stay at 94.
+  - The D7 off-list change is +105 FVS flow rows at z 41.48 / 42.68; off-list banch rows go 17 → 5 (the 12 z 0.32
+    keel-flank rows vanish with the brim; the ruling's text predicted 15).
+  - The G-LOCAL read of these roads gives H ≤ 0.029. Nothing visible changes.
+- **Where the D7 and G-SUP (4) growth comes from.** It is the cradle brim that the outer_and_inner setting adds, classed
+  SUP-R (removable): brim SUP-R grows from 4067.57 to 4611.59 mm.
+- **Also disclosed:**
+  - D5 at z 3.80, body (123.52, 18.56). It is the same as on 1R: anchored, stretch 5.896 against the 5.998 cap, lost
+    4.953 against the 2.00 cap, on the fairing underside within G-FINISH (1).
+  - D6: 81 sflow rows.
+  - Rows tied to a BROKEN control (C-D5-III-C, C-D5) stay unproven FAILs. On 1Rb, C-D3-F-AREA and C-D3-F-SEG find
+    their site and read NEGATIVE CONTROL OK.
+  - R-D3-LEAD FAIL: D3-F maximum 0.932 on 1Rb (1.083 on 1R), run 3 lost 0.752.
+  - C-D7-OUT: the named A15.4 site finds no plant and is BROKEN (kept, superseded by A17.5); the A17.5 run rule deletes
+    3 interface roads at (124.9, −18.56), supported 1.0 → 0.0 on a 3.151 run: NEGATIVE CONTROL OK.
+  - The Z 0.44 keel trace: 128.218 mm at Z 0.44 (plate lines 28881–28967) lies wholly over the Z 0.20 brim with 0 mm of
+    Z 0.32 overlap, a nominal 0.12 mm vertical gap, not previous-course fusion. F9 reads 0 because it is projected over
+    brim. 1Rb backs the three long c994 runs above Z 0.56 (141.8 / 46.4 / 21.2 mm), not all early-course air.
+  - G-FINISH (4) compares footprint areas per cell; an equal-area relocation inside a cell would pass it, so separation
+    is carried by the location tests (skin drift, F9, G-BRIM-KEEL, G-FINISH (1)–(3)).
+  - G1 nose yoke: plate line 70354 in the lay_v02b G1 (70246 in lay_v01, 70227 in lay_c; the nose is unchanged) at Z 2.72 is 2.380 mm of whole-width air on an anchored chain (G1 N A45 1.47 mm²
+    against P5's 0.0882); it is in the owner's gear inspection.
+  - G-LOCAL-1Rb FAILs as written: 153 internal FVS roads fail dE (maximum 0.028), with H ≤ 0.029.
+  - F9 cradle tail: chain 607, a Z 0.32 cradle Sparse-infill tail at (141.10, −12.03), length 2.234, reach 0.342. It is
+    removable and not an F9 subject.
+  - G-PB-IDENT FAIL. G-PB-BACK binds in its place and PASSes.
+  - K1 backs the 9 keel runs at X 160.66–164.71, so its photo does not prove that class.
+  - C-NB-Z0.56 as written stays BROKEN. The L6.0 plant and the 2.0 drift twin are the ruled controls, both OK.
+  - C-SPLIT reads as coded.
+
+**Amendment 19 (V01, D01, D02): disclosed.**
+- **V01 CLOSED-WITH-DISCLOSURE (A19.7).** The residual side-on land profile stays: the wing-gear fore fin, 1.28 mm²
+  between the tyres (z 5.90–6.90, the over-travel bearing face), and the body-gear aft core, 2.33 mm². They sit 1.15 / 1.60
+  behind the tyre face (W fin c994 0.23) and are 1.80 wide instead of 3.64. Side-visible land outline W 2.18 → 1.80 mm²,
+  B 3.10 → 2.40 mm² (lead, tyres only). The shape critic's re-check (CLOSED-WITH-DISCLOSURE) reads above the z 4.30 beam,
+  with the tyres and the chrome piston subtracted:
+  - the recessed fins stay side-visible, W 1.61 mm² and B 1.09 mm²; the fore top stays 6.90 (the bearing face);
+  - the B aft carrier shelf (posts and lintel, z 4.30–6.02 at |v| 1.82, +1.72 above the beam) stays, 1.36 mm²;
+  - side profile total W 2.00 → 1.61 mm², B 3.16 → 2.45 mm².
+  The closure was conditional on every lay_v01 control reading NEGATIVE CONTROL OK, and it is met: the 17 plants give 18
+  control lines OK, the re-slice gives 35 / 35 OK (including the 3 G-CATCH stock controls on WR and BR), and the G-WSTRUT
+  controls on run_v01 give 10 / 10 OK. This is the same control set as on lay_c, so no plant was re-sited.
+- **G-G1-LOCAL FAIL as written:**
+  > GATE G-G1-LOCAL FAIL: two-way point-sampled H outside the zones: max 0.0304 (<= 0.002), roads over 3877
+  Bambu re-planned the outer-wall seams of the four changed main-unit objects (54/54 course-tool loops below z 4.25; the
+  unchanged nose 0/53). So the whole deposited G1 set was rerun on lay_v01 with the readers unchanged, and every binding
+  verdict equals lay_c's: G-EYE wall 0.511 / 0.511 / 0.502 / 0.503, G-STRAP, G-PIN, G-RETAIN, G-COMP, G-SWING ≥ 0.383,
+  G-STOCK ≥ 0.238, G-STOP-AIR ≥ 0.233, G-SAG, G-FIRST, G-RIM 22/22, G-COLOUR, G-CATCH with 10 controls, G-TAXI, G-SOURCE,
+  F12 (10 controls), A9 CAD. C-G1-LOCAL (0.010 plant on lay_c) fails as required.
+- **G-STOP-AIR-P (a disclosed strengthening, challenger C07).** G-STOP-AIR as coded could pass a deleted stop top on
+  clearance. The strengthened read first requires deposit on both the leg and the truck side on every stop-window course.
+  On lay_v01 it passes on all four mains, presence 124 / 124, with the same clearances (over ≥ 0.233, hang ≥ 0.556).
+  C-STOP-TOP-DEL deletes the WR truck-side stop top at z 6.92 (1.23 → 0 mm²): the old rule still passes, the new one fails
+  as required.
+- **C-TRANSFER-BUMP restated (A19.7).** The 0.10 cube as first ruled did not fail (verbatim):
+  > CONTROL C-TRANSFER-BUMP PASSES -> CONTROL BROKEN: ... WR add 0.001000 (<=0.001)
+  It adds exactly the 0.001 mm³ limit. A19.7 rules this a control defect and restates the control as a 0.12 cube
+  (0.001728 mm³), which fails as required. The gate is unchanged.
+- **A9-IDENT / A10-IDENT FAIL as written** (their bases predate A19). They are dispositioned by A19-IDENT PASS: exactly the 8
+  truck-alloy STLs differ from c994; the change is removal only, inside the A19 boxes. C-A19-IDENT fails as required.
+- **F12-SLOTS / F12-LIST reader input:** the A19 F12 run read a stale top-level pre-a18 kit log. They were re-read on the A19
+  kit with the same clauses: PASS, and 3 controls fail as required.
+- **G-LIFT dep** is read in CAD on the c994 gear in its deposited position, so it carries over through G-TRANSFER.
+- **D02 DISCLOSED-FAIL.** The airframe-only owner-camera refit misses the 3.0 px held-out limit on both declared protocols
+  (held-out 11.87 px with 7 fit points; 10.62 px with 6). C-FIT-GEAR fails as required. G-DAYLIGHT stays on the N14 camera,
+  +2.038 dep / +2.149 CAD (≥ +1.20). The evidence is the fixed-camera gain +2.333 over N12 and the 3D tyre→airframe
+  clearance 3.455. There is no geometry change.
+- **V02–V05** (not in A19):
+  - V02: the BLG shoulder +0.828, and the drag brace 0.16–0.28 below the skin (from N12);
+  - V03: the +1.80 dual display (F2);
+  - V04: plain inner tyre faces, in shadow across 2.05 / 2.50;
+  - V05: the frozen OML (A18.5).
+
+- **Display blend.** `AirbusA380.blend` is new in N15 (`6fa05f27…`, run3 with the A20 main legs; replacing N12/N13
+  `b2879afd…`): it opens in scene Stand at 9.86° with the A19/A20 main trucks on their hang stops (wing 8.54°, body 2.14° front-low to the ground) and the
+  1Rb fore body without the cradle; scene Table stands on all 22 tyres. Nine gates on the reopened file pass and their
+  13 controls fail as required (data/n15/blend/gate-blend.log); the saved main-leg whites equal the A20 leg files
+  (G-BLEND-LEGW, whose A19-leg control fails). A first build (run1) was rejected because the repo's
+  table camera stored a stale matrix; gate G-CAM-FRAME now catches that.
+
+**A6 main-gear seats: DISCLOSED-FAIL (Amendment 20, A20.8).** On the A19 G1 (lay_v01) the flat main-leg shoulder met the host on its inboard edge 0.49 below the land (W, wing underside) and 0.35 below it (B, belly), so no main tenon seated. Amendment 20 relieves each main shoulder below the land (G1 only; `seat_relief` v 0.15 / c 0.18 inside the 4.5 × 4.5 × 1.0 box, 0.5346 mm³ W / 0.5529 mm³ B removed, hidden under the skin) and moves the W tenon −0.059 to centre it; P1F and P2 are untouched. Stop rule 16 allowed one fallback build; A20.8 ships lay_v02b (v02, c 0.12, ties on seat height but fails INSERT at 0.0066 air).
+- Measured on the sliced G1 (lay_v02b), every seat row recomputed from the G1 bytes: INSERT passes on all 5 (air 0.103 mains, 0.104 N), FIT 0.104 on every side, LEAD and KEY pass.
+- **W seat height FAIL: WR +0.0347, WL +0.0348** (limit ±0.025). Cause: the layer grid. The top printed tread course is 17.8405 against the land at 17.875, so the leg rises 0.035 until the land ring touches. W floats on its pin (F3): the pin gaps become 0.345 / 0.415 (≥ 0.050). Nothing visible.
+- **B seat contact FAIL:** BR 0.1012 mm² and BL 0.0956 mm², at the aft-inboard corner only; fore 0 (gap 0.059), outboard 0 (gap 0.295) (contact-ray reader, patch map in data/n15/REPORT.md §4d). B seat height passes: −0.0201 / −0.0202. N passes (−0.0005; contact 3.6544 mm² on all four sides).
+- The tenon bounds any B lean to 1.44° (atan(0.104 / 4.2) = 1.42°). At that lean: pitch ≤ 0.017° (both B legs), roll ≤ 0.061° (one leg; 0.42 mm wingtip difference), bogie fore-aft ≤ 0.30. Without lean: pitch 0.0070°, roll 0.0001°. Gear-to-stand gap ≥ 4.07; G-DAYLIGHT ≥ 1.99 (≥ 1.20).
+- A20.8.2(5): A20.7's "every main leg now seats at its land" is replaced by the measured shifts W +0.035, B −0.020, N −0.0005, with the B contact at the aft-inboard corner only.
+- The README assembly line: "B main legs touch their seat only at the aft-inboard corner: press home and hold the leg square, fore-aft and sideways, until the CA grabs (the tenon allows up to 1.4° of lean)."
+- The fixed readers C11–C14 (swept seat height, contact rays, bound seat JSON, print↔body pair guard) and their 11 controls: each control fails as required (data/n15/gates.log, A6 and A20).
+- **F12 on the relieved G1: DISCLOSED-FAIL (A20.9).** F12-THIN 6 and F12-ENGRAVE 4: 10 items of 0.028–0.072 mm² (reader areas; the lead's sections read up to 0.077) and 0.10–0.14 wide, the residue of the relief cut where it meets the leg's outer wall, 0.04–0.28 below the lands, under the wing or belly skin; lay_v01 had none. The slicer lays no bead on any of them (the outer-wall road runs inboard and bridges the notches), so they have no effect on A6 (read from the same G1 roads) or on appearance. The gate, reader and air list are unchanged; lay_v01 is rejected (seat shift 0.368, INSERT air 0.002, a visible 0.35–0.49 shoulder gap) and no further build is made (stop rule 16). Next candidate: add the residue `C − opening(C, 0.225)` and grooves `closing(C, 0.15) − C` to the relief and run the F12 reader on the CAD legs before slicing.
+
+**OWNER-14** (FB1 1Rb against FB2) was superseded by Amendment 18 and not asked. Stop rule 15 is final: no further
+DISPUTE, amendment or P1F re-slice.
+
+**Detail lost (F2, disclosed).**
+- Table stance is 1.80 high.
+- Stand legs are 0.84–1.51 short of the airborne photo median.
+- B daylight is 3.14 in 3D (ruled; as built 3.455 tyre→airframe, G-DAYLIGHT dep +2.038 at A6, ≥ 1.99 with the A20
+  seat shifts and the worst tenon lean) against 4.34 in the photos.
+
+**Physical items, NOT PASS until printed:**
+- G1 stock out with the strap intact and free swing (F1).
+- 10 untapped returns per play end per hand (F4).
+- 22 tyre contacts with no rock (F3, F6); each B leg held square until the CA grabs (A20.8).
+- The P1F pad comes off cleanly and the spars fit both ways (F8).
+- The P1F first 0.6 mm lies down at the keel end, and the keel brim comes off (F9); photograph the keel's first 0.6 mm,
+  including the Z 0.44 trace over the brim.
+- The PB-N15 photo gate (K0, K1, K2, F1 and the F1 rim line), and the P1F keel, rear and chin release photos (A13.4,
+  A14.3, A15, A16.5).
+- The G1 nose yoke at Z 2.72 is intact.
+- The trimmed G1 stop lands (V01) still stop each truck at both play ends (covered by the 10 returns).
+- Lift-off without scuff or catch (F2).
+
 ## Candidate N14: lift-off gear with all three legs extended (measured NO-GO, not shipped)
 
 Owner's words after N12/N13: "the gear is still not in correct position - check with references and real sources" (screenshot of the
@@ -599,8 +811,8 @@ Stand and kit:
 
 **Artifacts:**
 - [AirbusA380.gcode.3mf](AirbusA380.gcode.3mf) `eee1ed3838b8cad8e969ad8cb7109ed5d66ef618ce6062be9f5858eabb910af7`
-- [AirbusA380-P2S.3mf](editable-3mf/AirbusA380-P2S.3mf) `f83b3266d7c6b4993cffc8ab430d07a4ce229c98f9cad811809e9030afa8d3dd`
-- [AirbusA380-gear-P2S.3mf](editable-3mf/AirbusA380-gear-P2S.3mf) `dcf03247e561220ca4c34244a49f5f98245ee7fd8a48afe770d4bdaece5520fb`
+- [AirbusA380-P2S.3mf](https://github.com/vasilyevstan/3d-design/blob/7edf4d426957701c96088e6216edfa37f161a732/AirbusA380/editable-3mf/AirbusA380-P2S.3mf) `f83b3266d7c6b4993cffc8ab430d07a4ce229c98f9cad811809e9030afa8d3dd`
+- [AirbusA380-gear-P2S.3mf](https://github.com/vasilyevstan/3d-design/blob/7edf4d426957701c96088e6216edfa37f161a732/AirbusA380/editable-3mf/AirbusA380-gear-P2S.3mf) `dcf03247e561220ca4c34244a49f5f98245ee7fd8a48afe770d4bdaece5520fb`
 - [AirbusA380.blend](AirbusA380.blend) `0887f36411be20042d64820f945a638dfa83518c1272eaecd879385cf6e7f6c8`
 - Named alternative: N6, commit `4f7a196`, `AirbusA380.gcode.3mf` `c50f00abb43f641a4c9ec27e091e0240faa8a7b10b5c775ef53916909fc8c32c`.
 - A14 R3-S v3 evidence: [challenger RESULTS](data/n7-r3s-v3-challenger-RESULTS.md), [builder run](data/n7-r3s-v3-builder-report.md), result JSON `data/n7-r3s-v3-kit21.json.gz` (`638cac4a…` uncompressed).
@@ -652,8 +864,8 @@ Only P4 could change. P1/P2/P3/P5/P6 had to stay byte-equal to N5 `193ca60`.
 | Artifact | SHA-256 |
 | --- | --- |
 | [AirbusA380.gcode.3mf](AirbusA380.gcode.3mf): six checked plates, only plate 4 changed (`c8bb753c`) | `c50f00abb43f641a4c9ec27e091e0240faa8a7b10b5c775ef53916909fc8c32c` |
-| [AirbusA380-P2S.3mf](editable-3mf/AirbusA380-P2S.3mf) (unchanged) | `12f5de88bc218db737bbb2aae25c65a99065dc4245ab8f5f21fcedbccb0af7ae` |
-| [AirbusA380-gear-P2S.3mf](editable-3mf/AirbusA380-gear-P2S.3mf): P4 two bogie sets and nose wheels, P5 legs | `e57f9a2fae546f6bfd178bfa662104d70260525af9a6ae0a1de97ad14f25d4d4` |
+| [AirbusA380-P2S.3mf](https://github.com/vasilyevstan/3d-design/blob/193ca6067c2a5ec8ff96abcf4e58eb277d2a2459/AirbusA380/editable-3mf/AirbusA380-P2S.3mf) (unchanged) | `12f5de88bc218db737bbb2aae25c65a99065dc4245ab8f5f21fcedbccb0af7ae` |
+| [AirbusA380-gear-P2S.3mf](https://github.com/vasilyevstan/3d-design/blob/43f095d79918fc317e9e58f7bece6c92d1930fde/AirbusA380/editable-3mf/AirbusA380-gear-P2S.3mf): P4 two bogie sets and nose wheels, P5 legs | `e57f9a2fae546f6bfd178bfa662104d70260525af9a6ae0a1de97ad14f25d4d4` |
 | [AirbusA380.blend](AirbusA380.blend) | `85fc01767d32d4ee3368bb27e828601bacf94c411254f1b3f5f8c8583e24bda8` |
 
 **Totals:** 28:54:15, 390.89 g, 447 colour changes. P4 is 0:44:24 / 3.23 g / 0 changes.
@@ -735,8 +947,8 @@ Owner's requests:
 | Artifact | SHA-256 |
 | --- | --- |
 | [AirbusA380.gcode.3mf](AirbusA380.gcode.3mf): six checked plates, byte for byte, no model objects | `512102a697097ab319508c9ee671f2e05874d96785eb8dc59132dad84f12d1f0` |
-| [AirbusA380-P2S.3mf](editable-3mf/AirbusA380-P2S.3mf): P1 body, P2 flying surfaces, P3 powerplants, P6 stand and nose aft doors | `12f5de88bc218db737bbb2aae25c65a99065dc4245ab8f5f21fcedbccb0af7ae` |
-| [AirbusA380-gear-P2S.3mf](editable-3mf/AirbusA380-gear-P2S.3mf): P4 bogies and nose wheels, P5 legs | `8426080d4d1b84f781d5860deec94c52a451cb1481123f387e3f1f788b2b5f46` |
+| [AirbusA380-P2S.3mf](https://github.com/vasilyevstan/3d-design/blob/193ca6067c2a5ec8ff96abcf4e58eb277d2a2459/AirbusA380/editable-3mf/AirbusA380-P2S.3mf): P1 body, P2 flying surfaces, P3 powerplants, P6 stand and nose aft doors | `12f5de88bc218db737bbb2aae25c65a99065dc4245ab8f5f21fcedbccb0af7ae` |
+| [AirbusA380-gear-P2S.3mf](https://github.com/vasilyevstan/3d-design/blob/193ca6067c2a5ec8ff96abcf4e58eb277d2a2459/AirbusA380/editable-3mf/AirbusA380-gear-P2S.3mf): P4 bogies and nose wheels, P5 legs | `8426080d4d1b84f781d5860deec94c52a451cb1481123f387e3f1f788b2b5f46` |
 | [AirbusA380.blend](AirbusA380.blend), the inspection scene | `e7aa278f807b5668c3080437ea9dc06669e8edb0052b1e5d7d5821dacfd9fb71` |
 
 **Totals:** 28:36:05 and 389.32 g, with 447 colour changes and 4 colours. The caps are 36 h and 450 g.
@@ -816,8 +1028,8 @@ Owner's requests:
 | Artifact | SHA-256 |
 | --- | --- |
 | [AirbusA380.gcode.3mf](AirbusA380.gcode.3mf): the seven checked plates, byte for byte, no model objects | `1145c5dfd531978848e39fe6e93612bb53f989ca2f0052afc6ee5d4a192027a6` |
-| [AirbusA380-P2S.3mf](editable-3mf/AirbusA380-P2S.3mf): P1 body, P2 flying surfaces, P3 powerplants, P6 rotors, P7 stand | `8a7e65acd91e7cd39375fd577d1ccade1aa6a869709e4ba69fb6acd929826c8e` |
-| [AirbusA380-gear-P2S.3mf](editable-3mf/AirbusA380-gear-P2S.3mf): P4 white gear and doors, P5 gear legs | `79f34bbb97072b56942215024d350cda7a47ab634bd25ba01f13c20eb60f7362` |
+| [AirbusA380-P2S.3mf](https://github.com/vasilyevstan/3d-design/blob/93d92b5e5ad91f652a0f8262b5c9ab5e5b14648a/AirbusA380/editable-3mf/AirbusA380-P2S.3mf): P1 body, P2 flying surfaces, P3 powerplants, P6 rotors, P7 stand | `8a7e65acd91e7cd39375fd577d1ccade1aa6a869709e4ba69fb6acd929826c8e` |
+| [AirbusA380-gear-P2S.3mf](https://github.com/vasilyevstan/3d-design/blob/93d92b5e5ad91f652a0f8262b5c9ab5e5b14648a/AirbusA380/editable-3mf/AirbusA380-gear-P2S.3mf): P4 white gear and doors, P5 gear legs | `79f34bbb97072b56942215024d350cda7a47ab634bd25ba01f13c20eb60f7362` |
 | [AirbusA380.blend](AirbusA380.blend), the inspection scene | `920a2d2eb5fed1e434a6699ff39d8acd754a81062adc9446ce0a79e89a97040f` |
 
 Totals: 17:01:27 and 221.97 g including purge (caps 20:45 and 271 g). P1 is 9:40:41 / 137.94 g with 193 colour changes, the verified slice: with A5 off it passes the strict deposit comparison against the gated slice (worst layer 0.0181 mm², shift 0.0213 mm). The P1 FIXPOINT re-slice check fails by 0.0047 mm, and that is disclosed (F2).
@@ -898,8 +1110,8 @@ Owner's request: "can we have more detail on the wings? can we have the rear gea
 | Artifact | SHA-256 |
 | --- | --- |
 | [AirbusA380.gcode.3mf](AirbusA380.gcode.3mf): the seven checked plates, byte for byte, no model objects | `309fc5764c5bee310a50dffb69985f2f8baed721649192fef81f2ee648790348` |
-| [AirbusA380-P2S.3mf](editable-3mf/AirbusA380-P2S.3mf): P1 body, P2 flying surfaces, P3 powerplants, P6 rotors, P7 stand | `1e4b527acaeb2600a199c4dd6d89e72d1a69cc9450ba19c802351f8546afd099` |
-| [AirbusA380-gear-P2S.3mf](editable-3mf/AirbusA380-gear-P2S.3mf): P4 white gear and doors, P5 gear legs (unchanged from N2) | `1f9e34738e10607a65cbd291f6a9dd027f18a72b6a6b298595fe80ff7878f411` |
+| [AirbusA380-P2S.3mf](https://github.com/vasilyevstan/3d-design/blob/323d25d49ec6f63ab8c09771cc3eed58d62030f8/AirbusA380/editable-3mf/AirbusA380-P2S.3mf): P1 body, P2 flying surfaces, P3 powerplants, P6 rotors, P7 stand | `1e4b527acaeb2600a199c4dd6d89e72d1a69cc9450ba19c802351f8546afd099` |
+| [AirbusA380-gear-P2S.3mf](https://github.com/vasilyevstan/3d-design/blob/323d25d49ec6f63ab8c09771cc3eed58d62030f8/AirbusA380/editable-3mf/AirbusA380-gear-P2S.3mf): P4 white gear and doors, P5 gear legs (unchanged from N2) | `1f9e34738e10607a65cbd291f6a9dd027f18a72b6a6b298595fe80ff7878f411` |
 | [AirbusA380.blend](AirbusA380.blend), the inspection scene | `245dbb17c7e287361180a1c298e6240f362cd587dafbff34a6aad7673ae9c32b` |
 
 Totals: 17:07:18 and 223.87 g including purge (caps 20:45 and 271 g). P2 is 1:56:13 / 16.76 g (+10:58 / +0.75 g), and P3 is 3:55:38 / 53.58 g (−3:09 / −0.69 g). 48 of the 52 printed parts are byte-identical to N2; only Wing-R/L-3 and GP7270-OutR/L-3 changed. The P1 body plate is the verified slice; with A5 off, it passes the strict deposit comparison at 0.0017 mm².

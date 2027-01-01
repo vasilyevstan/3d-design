@@ -1,0 +1,38 @@
+00:00.326  blend            | Read blend: "/Users/stanvasilyev/projects/pet/3d_design/AirbusA380/AirbusA380.blend"
+INFO mesh WR-leg__n15_run_v02b__white        <- n15/build/gear/run8/run_v02b/stl/body/WR-leg__white.stl (4560 facets, 0 degenerate dropped, 2282 verts)
+INFO mesh WR-leg__n15_run_v02b__alloy        <- n15/build/gear/run8/run_v02b/stl/body/WR-leg__alloy.stl (1268 facets, 4 degenerate dropped, 634 verts)
+INFO mesh WR-truck__n15_run_v02b__alloy      <- n15/build/gear/run8/run_v02b/stl/body/WR-truck__alloy.stl (6162 facets, 0 degenerate dropped, 3077 verts)
+INFO mesh WR-truck__n15_run_v02b__charcoal   <- n15/build/gear/run8/run_v02b/stl/body/WR-truck__charcoal.stl (53760 facets, 0 degenerate dropped, 26880 verts)
+INFO mesh WL-leg__n15_run_v02b__white        <- n15/build/gear/run8/run_v02b/stl/body/WL-leg__white.stl (4560 facets, 0 degenerate dropped, 2282 verts)
+INFO mesh WL-leg__n15_run_v02b__alloy        <- n15/build/gear/run8/run_v02b/stl/body/WL-leg__alloy.stl (1268 facets, 4 degenerate dropped, 634 verts)
+INFO mesh WL-truck__n15_run_v02b__alloy      <- n15/build/gear/run8/run_v02b/stl/body/WL-truck__alloy.stl (6162 facets, 0 degenerate dropped, 3077 verts)
+INFO mesh WL-truck__n15_run_v02b__charcoal   <- n15/build/gear/run8/run_v02b/stl/body/WL-truck__charcoal.stl (53760 facets, 0 degenerate dropped, 26880 verts)
+INFO mesh BR-leg__n15_run_v02b__white        <- n15/build/gear/run8/run_v02b/stl/body/BR-leg__white.stl (3630 facets, 0 degenerate dropped, 1815 verts)
+INFO mesh BR-leg__n15_run_v02b__alloy        <- n15/build/gear/run8/run_v02b/stl/body/BR-leg__alloy.stl (1224 facets, 0 degenerate dropped, 612 verts)
+INFO mesh BR-truck__n15_run_v02b__alloy      <- n15/build/gear/run8/run_v02b/stl/body/BR-truck__alloy.stl (8266 facets, 0 degenerate dropped, 4129 verts)
+INFO mesh BR-truck__n15_run_v02b__charcoal   <- n15/build/gear/run8/run_v02b/stl/body/BR-truck__charcoal.stl (80640 facets, 0 degenerate dropped, 40320 verts)
+INFO mesh BL-leg__n15_run_v02b__white        <- n15/build/gear/run8/run_v02b/stl/body/BL-leg__white.stl (3630 facets, 0 degenerate dropped, 1815 verts)
+INFO mesh BL-leg__n15_run_v02b__alloy        <- n15/build/gear/run8/run_v02b/stl/body/BL-leg__alloy.stl (1224 facets, 0 degenerate dropped, 612 verts)
+INFO mesh BL-truck__n15_run_v02b__alloy      <- n15/build/gear/run8/run_v02b/stl/body/BL-truck__alloy.stl (8266 facets, 0 degenerate dropped, 4129 verts)
+INFO mesh BL-truck__n15_run_v02b__charcoal   <- n15/build/gear/run8/run_v02b/stl/body/BL-truck__charcoal.stl (80640 facets, 0 degenerate dropped, 40320 verts)
+INFO mesh N__n15_run_v02b__white             <- n15/build/gear/run8/run_v02b/stl/body/N__white.stl (1368 facets, 0 degenerate dropped, 686 verts)
+INFO mesh N__n15_run_v02b__alloy             <- n15/build/gear/run8/run_v02b/stl/body/N__alloy.stl (3026 facets, 0 degenerate dropped, 1515 verts)
+INFO mesh N__n15_run_v02b__charcoal          <- n15/build/gear/run8/run_v02b/stl/body/N__charcoal.stl (26880 facets, 0 degenerate dropped, 13440 verts)
+INFO mesh fore-white__n15_p1f_1Rb            <- n15/build/blend/p1f-1Rb/fore-white.stl (1679650 facets, 42 degenerate dropped, 844645 verts)
+INFO mesh fore-charcoal__n15_p1f_1Rb         <- n15/build/blend/p1f-1Rb/fore-charcoal.stl (92466 facets, 0 degenerate dropped, 46737 verts)
+INFO mesh fore-alloy__n15_p1f_1Rb            <- n15/build/blend/p1f-1Rb/fore-alloy.stl (70250 facets, 0 degenerate dropped, 35121 verts)
+INFO mesh Mouth-pad-R__n15_p1f_1Rb           <- n15/build/blend/p1f-1Rb/Mouth-pad-R.stl (252 facets, 0 degenerate dropped, 128 verts)
+INFO mesh Mouth-pad-L__n15_p1f_1Rb           <- n15/build/blend/p1f-1Rb/Mouth-pad-L.stl (252 facets, 0 degenerate dropped, 128 verts)
+INFO WR hang_cad 18.40234375 deg about pin (170.04007, 0, 1.32561) after shift (0.06507, -0.37439) [gear/run8/run_v02b gates_cad.json / build.json]
+INFO WL hang_cad 18.40234375 deg about pin (170.04007, 0, 1.32561) after shift (0.06507, -0.37439) [gear/run8/run_v02b gates_cad.json / build.json]
+INFO BR hang_cad 12.00390625 deg about pin (186.41322, 0, 1.02502) after shift (0.05822, -0.67498) [gear/run8/run_v02b gates_cad.json / build.json]
+INFO BL hang_cad 12.00390625 deg about pin (186.41322, 0, 1.02502) after shift (0.05822, -0.67498) [gear/run8/run_v02b gates_cad.json / build.json]
+INFO Stand: removed 30 N12 gear objects, added 22, fore data swapped 3; airframe pitch 9.858999 deg
+INFO Table: 49 aircraft objects and the camera raised +1.80 along world Z (22 tyres on Z 0; camera airframe-locked)
+INFO Table: removed 30 N12 gear objects, added 22, fore data swapped 3; airframe pitch -0.000000 deg
+INFO orphan meshes removed: 49; meshes in use 50
+Info: Saved as "AirbusA380.blend"
+SAVED /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n15/build/blend/run3/AirbusA380.blend sha256 6fa05f27baf12aa69e59c738650c4dc0ef26714f2d7dcb3ab2a5904e9e5a1b09
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:31:22)
+
+Blender quit

@@ -1,0 +1,7 @@
+INPUT cand /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n15/build/kit/a20/kit-n15.gcode.3mf sha 33d74b7b478b3ac6; ref /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/conductor-pack/kit-n12.gcode.3mf sha e62fb58e474175e6
+  P1A  plate 2 cand 39acff1c96c2 ref 39acff1c96c2 ==
+  P2   plate 3 cand bf56fa763c4a ref bf56fa763c4a ==
+  P3   plate 4 cand 6f5341ca1eea ref 6f5341ca1eea ==
+  STAND plate 6 cand c98026832589 ref c98026832589 ==
+GATE BYTE-ID kit-n15.gcode.3mf: plate G-code sha256 == kit-n12.gcode.3mf for ['P1A', 'P2', 'P3', 'STAND'] -> PASS
+CONTROL BYTE-ID-flip: P1A byte 12019303 xor 0x01 (in memory): 00043443e7e5 vs 39acff1c96c2 -> FAIL (as required) NEGATIVE CONTROL OK

@@ -1,0 +1,422 @@
+{
+ "lines": [
+  "INFO mesh WR-leg__n15_run_v02b__white        <- n15/build/gear/run8/run_v02b/stl/body/WR-leg__white.stl (4560 facets, 0 degenerate dropped, 2282 verts)",
+  "INFO mesh WR-leg__n15_run_v02b__alloy        <- n15/build/gear/run8/run_v02b/stl/body/WR-leg__alloy.stl (1268 facets, 4 degenerate dropped, 634 verts)",
+  "INFO mesh WR-truck__n15_run_v02b__alloy      <- n15/build/gear/run8/run_v02b/stl/body/WR-truck__alloy.stl (6162 facets, 0 degenerate dropped, 3077 verts)",
+  "INFO mesh WR-truck__n15_run_v02b__charcoal   <- n15/build/gear/run8/run_v02b/stl/body/WR-truck__charcoal.stl (53760 facets, 0 degenerate dropped, 26880 verts)",
+  "INFO mesh WL-leg__n15_run_v02b__white        <- n15/build/gear/run8/run_v02b/stl/body/WL-leg__white.stl (4560 facets, 0 degenerate dropped, 2282 verts)",
+  "INFO mesh WL-leg__n15_run_v02b__alloy        <- n15/build/gear/run8/run_v02b/stl/body/WL-leg__alloy.stl (1268 facets, 4 degenerate dropped, 634 verts)",
+  "INFO mesh WL-truck__n15_run_v02b__alloy      <- n15/build/gear/run8/run_v02b/stl/body/WL-truck__alloy.stl (6162 facets, 0 degenerate dropped, 3077 verts)",
+  "INFO mesh WL-truck__n15_run_v02b__charcoal   <- n15/build/gear/run8/run_v02b/stl/body/WL-truck__charcoal.stl (53760 facets, 0 degenerate dropped, 26880 verts)",
+  "INFO mesh BR-leg__n15_run_v02b__white        <- n15/build/gear/run8/run_v02b/stl/body/BR-leg__white.stl (3630 facets, 0 degenerate dropped, 1815 verts)",
+  "INFO mesh BR-leg__n15_run_v02b__alloy        <- n15/build/gear/run8/run_v02b/stl/body/BR-leg__alloy.stl (1224 facets, 0 degenerate dropped, 612 verts)",
+  "INFO mesh BR-truck__n15_run_v02b__alloy      <- n15/build/gear/run8/run_v02b/stl/body/BR-truck__alloy.stl (8266 facets, 0 degenerate dropped, 4129 verts)",
+  "INFO mesh BR-truck__n15_run_v02b__charcoal   <- n15/build/gear/run8/run_v02b/stl/body/BR-truck__charcoal.stl (80640 facets, 0 degenerate dropped, 40320 verts)",
+  "INFO mesh BL-leg__n15_run_v02b__white        <- n15/build/gear/run8/run_v02b/stl/body/BL-leg__white.stl (3630 facets, 0 degenerate dropped, 1815 verts)",
+  "INFO mesh BL-leg__n15_run_v02b__alloy        <- n15/build/gear/run8/run_v02b/stl/body/BL-leg__alloy.stl (1224 facets, 0 degenerate dropped, 612 verts)",
+  "INFO mesh BL-truck__n15_run_v02b__alloy      <- n15/build/gear/run8/run_v02b/stl/body/BL-truck__alloy.stl (8266 facets, 0 degenerate dropped, 4129 verts)",
+  "INFO mesh BL-truck__n15_run_v02b__charcoal   <- n15/build/gear/run8/run_v02b/stl/body/BL-truck__charcoal.stl (80640 facets, 0 degenerate dropped, 40320 verts)",
+  "INFO mesh N__n15_run_v02b__white             <- n15/build/gear/run8/run_v02b/stl/body/N__white.stl (1368 facets, 0 degenerate dropped, 686 verts)",
+  "INFO mesh N__n15_run_v02b__alloy             <- n15/build/gear/run8/run_v02b/stl/body/N__alloy.stl (3026 facets, 0 degenerate dropped, 1515 verts)",
+  "INFO mesh N__n15_run_v02b__charcoal          <- n15/build/gear/run8/run_v02b/stl/body/N__charcoal.stl (26880 facets, 0 degenerate dropped, 13440 verts)",
+  "INFO mesh fore-white__n15_p1f_1Rb            <- n15/build/blend/p1f-1Rb/fore-white.stl (1679650 facets, 42 degenerate dropped, 844645 verts)",
+  "INFO mesh fore-charcoal__n15_p1f_1Rb         <- n15/build/blend/p1f-1Rb/fore-charcoal.stl (92466 facets, 0 degenerate dropped, 46737 verts)",
+  "INFO mesh fore-alloy__n15_p1f_1Rb            <- n15/build/blend/p1f-1Rb/fore-alloy.stl (70250 facets, 0 degenerate dropped, 35121 verts)",
+  "INFO mesh Mouth-pad-R__n15_p1f_1Rb           <- n15/build/blend/p1f-1Rb/Mouth-pad-R.stl (252 facets, 0 degenerate dropped, 128 verts)",
+  "INFO mesh Mouth-pad-L__n15_p1f_1Rb           <- n15/build/blend/p1f-1Rb/Mouth-pad-L.stl (252 facets, 0 degenerate dropped, 128 verts)",
+  "INFO WR hang_cad 18.40234375 deg about pin (170.04007, 0, 1.32561) after shift (0.06507, -0.37439) [gear/run8/run_v02b gates_cad.json / build.json]",
+  "INFO WL hang_cad 18.40234375 deg about pin (170.04007, 0, 1.32561) after shift (0.06507, -0.37439) [gear/run8/run_v02b gates_cad.json / build.json]",
+  "INFO BR hang_cad 12.00390625 deg about pin (186.41322, 0, 1.02502) after shift (0.05822, -0.67498) [gear/run8/run_v02b gates_cad.json / build.json]",
+  "INFO BL hang_cad 12.00390625 deg about pin (186.41322, 0, 1.02502) after shift (0.05822, -0.67498) [gear/run8/run_v02b gates_cad.json / build.json]",
+  "INFO Stand: removed 30 N12 gear objects, added 22, fore data swapped 3; airframe pitch 9.858999 deg",
+  "INFO Table: 49 aircraft objects and the camera raised +1.80 along world Z (22 tyres on Z 0; camera airframe-locked)",
+  "INFO Table: removed 30 N12 gear objects, added 22, fore data swapped 3; airframe pitch -0.000000 deg",
+  "INFO orphan meshes removed: 49; meshes in use 50"
+ ],
+ "inputs": {
+  "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n15/build/gear/run8/run_v02b/stl/body/WR-leg__white.stl": {
+   "sha256": "5289f035962a5f5a0ec6ea1b29efb6a90334fa614c232225dd17a46918d97098",
+   "facets": 4560,
+   "degenerate_dropped": 0,
+   "verts": 2282
+  },
+  "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n15/build/gear/run8/run_v02b/stl/body/WR-leg__alloy.stl": {
+   "sha256": "cb73d6e3b4f8b152721cb8711ce672a41e6a5739a6d1312500d4766afd4882cd",
+   "facets": 1268,
+   "degenerate_dropped": 4,
+   "verts": 634
+  },
+  "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n15/build/gear/run8/run_v02b/stl/body/WR-truck__alloy.stl": {
+   "sha256": "513dad0a19be7ffdc4d74f53fa04c4f230ccf219905c1c031b1bad1a026442ac",
+   "facets": 6162,
+   "degenerate_dropped": 0,
+   "verts": 3077
+  },
+  "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n15/build/gear/run8/run_v02b/stl/body/WR-truck__charcoal.stl": {
+   "sha256": "4c0fe8f48f5aa39f469aae9b73a7f080530e5044b80ff7853802c13f7409efd7",
+   "facets": 53760,
+   "degenerate_dropped": 0,
+   "verts": 26880
+  },
+  "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n15/build/gear/run8/run_v02b/stl/body/WL-leg__white.stl": {
+   "sha256": "f1e2aef64b2b01f3380303ca4e9a4bcccfb8b5b797995160f1ea1462e19b0abc",
+   "facets": 4560,
+   "degenerate_dropped": 0,
+   "verts": 2282
+  },
+  "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n15/build/gear/run8/run_v02b/stl/body/WL-leg__alloy.stl": {
+   "sha256": "0afca2162414f44bf93abf1c30a6e2392310c0f7e2b1df3118477d6542223f34",
+   "facets": 1268,
+   "degenerate_dropped": 4,
+   "verts": 634
+  },
+  "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n15/build/gear/run8/run_v02b/stl/body/WL-truck__alloy.stl": {
+   "sha256": "7063293a4538e5480301f3a27083836545dfc827b6fea4df394216dd3dfed8b4",
+   "facets": 6162,
+   "degenerate_dropped": 0,
+   "verts": 3077
+  },
+  "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n15/build/gear/run8/run_v02b/stl/body/WL-truck__charcoal.stl": {
+   "sha256": "a4e168a00fc00b2d4869984b0783a9492868e38dac5d186cedd5ecfeceaa2ea5",
+   "facets": 53760,
+   "degenerate_dropped": 0,
+   "verts": 26880
+  },
+  "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n15/build/gear/run8/run_v02b/stl/body/BR-leg__white.stl": {
+   "sha256": "3f037710b867e43792804f86a5e35c5da3f3434366df5238c46c8f7af37663b0",
+   "facets": 3630,
+   "degenerate_dropped": 0,
+   "verts": 1815
+  },
+  "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n15/build/gear/run8/run_v02b/stl/body/BR-leg__alloy.stl": {
+   "sha256": "34d53b43cf6c8cdafbf364c6328ffbd8ae9b8b80f2003fe0f184b361e25f63e0",
+   "facets": 1224,
+   "degenerate_dropped": 0,
+   "verts": 612
+  },
+  "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n15/build/gear/run8/run_v02b/stl/body/BR-truck__alloy.stl": {
+   "sha256": "81713c6b4363c1ee351783b687ec625f28bab85007526f7d2922acb57cea99eb",
+   "facets": 8266,
+   "degenerate_dropped": 0,
+   "verts": 4129
+  },
+  "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n15/build/gear/run8/run_v02b/stl/body/BR-truck__charcoal.stl": {
+   "sha256": "b8861d6711f5022d4adaec29b23736c3b080173d500d26003ee80d515a379976",
+   "facets": 80640,
+   "degenerate_dropped": 0,
+   "verts": 40320
+  },
+  "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n15/build/gear/run8/run_v02b/stl/body/BL-leg__white.stl": {
+   "sha256": "8d7274af3fc943b706a2743ac5b46fe4b6d71d744d213a8081a5434c41e930ef",
+   "facets": 3630,
+   "degenerate_dropped": 0,
+   "verts": 1815
+  },
+  "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n15/build/gear/run8/run_v02b/stl/body/BL-leg__alloy.stl": {
+   "sha256": "a7c29df7859ab40f86897c7a8efb71100f78a358329adb2af5a08fc57e99a2fa",
+   "facets": 1224,
+   "degenerate_dropped": 0,
+   "verts": 612
+  },
+  "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n15/build/gear/run8/run_v02b/stl/body/BL-truck__alloy.stl": {
+   "sha256": "a70b1d1711c7598b1f2949f0c91f2f437a9a3dbf3df42f09696b7076f848fe13",
+   "facets": 8266,
+   "degenerate_dropped": 0,
+   "verts": 4129
+  },
+  "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n15/build/gear/run8/run_v02b/stl/body/BL-truck__charcoal.stl": {
+   "sha256": "a86d1fcc162271ecd03b8939fdeaff19a0ef0fbc042235efb405c393f3c79cd5",
+   "facets": 80640,
+   "degenerate_dropped": 0,
+   "verts": 40320
+  },
+  "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n15/build/gear/run8/run_v02b/stl/body/N__white.stl": {
+   "sha256": "d583628d92de3d717fef95f1efda7835901d5a0654594eb08cfc4b3285d5b597",
+   "facets": 1368,
+   "degenerate_dropped": 0,
+   "verts": 686
+  },
+  "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n15/build/gear/run8/run_v02b/stl/body/N__alloy.stl": {
+   "sha256": "c255858b98261096f216f226a4b45a7b5005998bf1dd89708184f786618525a4",
+   "facets": 3026,
+   "degenerate_dropped": 0,
+   "verts": 1515
+  },
+  "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n15/build/gear/run8/run_v02b/stl/body/N__charcoal.stl": {
+   "sha256": "2b32c8a02d2f09de3b0ff1c1790575cea3eebb51fd479d820d842fd7ef8b6850",
+   "facets": 26880,
+   "degenerate_dropped": 0,
+   "verts": 13440
+  },
+  "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n15/build/blend/p1f-1Rb/fore-white.stl": {
+   "sha256": "5b8f21f1ebe456ad8aa617d90dd04728d0ad6a556d4ea197963a04d503a14d3d",
+   "facets": 1679650,
+   "degenerate_dropped": 42,
+   "verts": 844645
+  },
+  "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n15/build/blend/p1f-1Rb/fore-charcoal.stl": {
+   "sha256": "e51f1e1ea688b5a1341ac39b6b31bea74dc7535249df4ab615fe13707d23a648",
+   "facets": 92466,
+   "degenerate_dropped": 0,
+   "verts": 46737
+  },
+  "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n15/build/blend/p1f-1Rb/fore-alloy.stl": {
+   "sha256": "21d804cd3f6cc45ff6177bb2b78a89da84ccc75f0fd760ff9fbb19e54a4138bf",
+   "facets": 70250,
+   "degenerate_dropped": 0,
+   "verts": 35121
+  },
+  "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n15/build/blend/p1f-1Rb/Mouth-pad-R.stl": {
+   "sha256": "9ede9ccd662945793dde8da45911ea99866ca4583159fccbecd3e6267b5ba814",
+   "facets": 252,
+   "degenerate_dropped": 0,
+   "verts": 128
+  },
+  "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n15/build/blend/p1f-1Rb/Mouth-pad-L.stl": {
+   "sha256": "16237a40b67e395ca436699bcc8c4c10721004b11de4613098b7c3d78e75f06a",
+   "facets": 252,
+   "degenerate_dropped": 0,
+   "verts": 128
+  }
+ },
+ "scenes": {
+  "Stand": {
+   "removed": [
+    "BL-bogie-A-alloy [Stand]",
+    "BL-bogie-A-charcoal [Stand]",
+    "BL-bogie-B-alloy [Stand]",
+    "BL-bogie-B-charcoal [Stand]",
+    "BL-leg-lower-alloy [Stand]",
+    "BL-leg-upper-white [Stand]",
+    "BR-bogie-A-alloy [Stand]",
+    "BR-bogie-A-charcoal [Stand]",
+    "BR-bogie-B-alloy [Stand]",
+    "BR-bogie-B-charcoal [Stand]",
+    "BR-leg-lower-alloy [Stand]",
+    "BR-leg-upper-white [Stand]",
+    "N-leg-alloy [Stand]",
+    "N-leg-white [Stand]",
+    "N-wheel-L-alloy [Stand]",
+    "N-wheel-L-charcoal [Stand]",
+    "N-wheel-R-alloy [Stand]",
+    "N-wheel-R-charcoal [Stand]",
+    "WL-bogie-A-alloy [Stand]",
+    "WL-bogie-A-charcoal [Stand]",
+    "WL-bogie-B-alloy [Stand]",
+    "WL-bogie-B-charcoal [Stand]",
+    "WL-leg-lower-alloy [Stand]",
+    "WL-leg-upper-white [Stand]",
+    "WR-bogie-A-alloy [Stand]",
+    "WR-bogie-A-charcoal [Stand]",
+    "WR-bogie-B-alloy [Stand]",
+    "WR-bogie-B-charcoal [Stand]",
+    "WR-leg-lower-alloy [Stand]",
+    "WR-leg-upper-white [Stand]"
+   ],
+   "added": [
+    "WR-leg-white [Stand]",
+    "WR-leg-alloy [Stand]",
+    "WR-truck-alloy [Stand]",
+    "WR-truck-charcoal [Stand]",
+    "WL-leg-white [Stand]",
+    "WL-leg-alloy [Stand]",
+    "WL-truck-alloy [Stand]",
+    "WL-truck-charcoal [Stand]",
+    "BR-leg-white [Stand]",
+    "BR-leg-alloy [Stand]",
+    "BR-truck-alloy [Stand]",
+    "BR-truck-charcoal [Stand]",
+    "BL-leg-white [Stand]",
+    "BL-leg-alloy [Stand]",
+    "BL-truck-alloy [Stand]",
+    "BL-truck-charcoal [Stand]",
+    "N-white [Stand]",
+    "N-alloy [Stand]",
+    "N-charcoal [Stand]",
+    "Mouth-pad-R [Stand]",
+    "Mouth-pad-L [Stand]",
+    "View 5 A6 owner camera (owner_n14_cam)"
+   ],
+   "data_swapped": [
+    "fore-white [Stand]: fore-body-1 -> fore-white__n15_p1f_1Rb",
+    "fore-charcoal [Stand]: fore-body-2 -> fore-charcoal__n15_p1f_1Rb",
+    "fore-alloy [Stand]: fore-body-3 -> fore-alloy__n15_p1f_1Rb"
+   ],
+   "raised": []
+  },
+  "Table": {
+   "removed": [
+    "BL-bogie-A-alloy [Table]",
+    "BL-bogie-A-charcoal [Table]",
+    "BL-bogie-B-alloy [Table]",
+    "BL-bogie-B-charcoal [Table]",
+    "BL-leg-lower-alloy [Table]",
+    "BL-leg-upper-white [Table]",
+    "BR-bogie-A-alloy [Table]",
+    "BR-bogie-A-charcoal [Table]",
+    "BR-bogie-B-alloy [Table]",
+    "BR-bogie-B-charcoal [Table]",
+    "BR-leg-lower-alloy [Table]",
+    "BR-leg-upper-white [Table]",
+    "N-leg-alloy [Table]",
+    "N-leg-white [Table]",
+    "N-wheel-L-alloy [Table]",
+    "N-wheel-L-charcoal [Table]",
+    "N-wheel-R-alloy [Table]",
+    "N-wheel-R-charcoal [Table]",
+    "WL-bogie-A-alloy [Table]",
+    "WL-bogie-A-charcoal [Table]",
+    "WL-bogie-B-alloy [Table]",
+    "WL-bogie-B-charcoal [Table]",
+    "WL-leg-lower-alloy [Table]",
+    "WL-leg-upper-white [Table]",
+    "WR-bogie-A-alloy [Table]",
+    "WR-bogie-A-charcoal [Table]",
+    "WR-bogie-B-alloy [Table]",
+    "WR-bogie-B-charcoal [Table]",
+    "WR-leg-lower-alloy [Table]",
+    "WR-leg-upper-white [Table]"
+   ],
+   "added": [
+    "WR-leg-white [Table]",
+    "WR-leg-alloy [Table]",
+    "WR-truck-alloy [Table]",
+    "WR-truck-charcoal [Table]",
+    "WL-leg-white [Table]",
+    "WL-leg-alloy [Table]",
+    "WL-truck-alloy [Table]",
+    "WL-truck-charcoal [Table]",
+    "BR-leg-white [Table]",
+    "BR-leg-alloy [Table]",
+    "BR-truck-alloy [Table]",
+    "BR-truck-charcoal [Table]",
+    "BL-leg-white [Table]",
+    "BL-leg-alloy [Table]",
+    "BL-truck-alloy [Table]",
+    "BL-truck-charcoal [Table]",
+    "N-white [Table]",
+    "N-alloy [Table]",
+    "N-charcoal [Table]",
+    "Mouth-pad-R [Table]",
+    "Mouth-pad-L [Table]",
+    "display table plate [Table]"
+   ],
+   "data_swapped": [
+    "fore-white [Table]: fore-body-1 -> fore-white__n15_p1f_1Rb",
+    "fore-charcoal [Table]: fore-body-2 -> fore-charcoal__n15_p1f_1Rb",
+    "fore-alloy [Table]: fore-body-3 -> fore-alloy__n15_p1f_1Rb"
+   ],
+   "raised": [
+    "fore-white [Table]",
+    "fore-charcoal [Table]",
+    "fore-alloy [Table]",
+    "aft-white [Table]",
+    "aft-charcoal [Table]",
+    "aft-alloy [Table]",
+    "aft-red [Table]",
+    "Aft-spar-3 [Table]",
+    "Forward-spar-3 [Table]",
+    "GP7270-InL-1 [Table]",
+    "GP7270-InL-2 [Table]",
+    "GP7270-InL-3 [Table]",
+    "GP7270-InR-1 [Table]",
+    "GP7270-InR-2 [Table]",
+    "GP7270-InR-3 [Table]",
+    "GP7270-OutL-1 [Table]",
+    "GP7270-OutL-2 [Table]",
+    "GP7270-OutL-3 [Table]",
+    "GP7270-OutR-1 [Table]",
+    "GP7270-OutR-2 [Table]",
+    "GP7270-OutR-3 [Table]",
+    "Stabilizer-L-3 [Table]",
+    "Stabilizer-R-3 [Table]",
+    "Tail-spar-3 [Table]",
+    "Wing-L [Table]",
+    "Wing-R [Table]",
+    "N-doors [Table]",
+    "Mouth-pad-R [Table]",
+    "Mouth-pad-L [Table]",
+    "WR-leg-white [Table]",
+    "WR-leg-alloy [Table]",
+    "WR-truck-alloy [Table]",
+    "WR-truck-charcoal [Table]",
+    "WL-leg-white [Table]",
+    "WL-leg-alloy [Table]",
+    "WL-truck-alloy [Table]",
+    "WL-truck-charcoal [Table]",
+    "BR-leg-white [Table]",
+    "BR-leg-alloy [Table]",
+    "BR-truck-alloy [Table]",
+    "BR-truck-charcoal [Table]",
+    "BL-leg-white [Table]",
+    "BL-leg-alloy [Table]",
+    "BL-truck-alloy [Table]",
+    "BL-truck-charcoal [Table]",
+    "N-white [Table]",
+    "N-alloy [Table]",
+    "N-charcoal [Table]",
+    "View 4 table side pitch 0"
+   ]
+  }
+ },
+ "hang": {
+  "WR": {
+   "ang": 18.40234375,
+   "sh": [
+    0.06507170250738593,
+    -0.3743870637893226
+   ],
+   "pin": [
+    170.0400717025074,
+    0.0,
+    1.3256129362106774
+   ],
+   "drop": 1.8,
+   "Xpin": 169.975
+  },
+  "WL": {
+   "ang": 18.40234375,
+   "sh": [
+    0.06507170250738593,
+    -0.3743870637893226
+   ],
+   "pin": [
+    170.0400717025074,
+    0.0,
+    1.3256129362106774
+   ],
+   "drop": 1.8,
+   "Xpin": 169.975
+  },
+  "BR": {
+   "ang": 12.00390625,
+   "sh": [
+    0.05822204961187162,
+    -0.6749778991799202
+   ],
+   "pin": [
+    186.41322204961187,
+    0.0,
+    1.0250221008200797
+   ],
+   "drop": 1.8,
+   "Xpin": 186.355
+  },
+  "BL": {
+   "ang": 12.00390625,
+   "sh": [
+    0.05822204961187162,
+    -0.6749778991799202
+   ],
+   "pin": [
+    186.41322204961187,
+    0.0,
+    1.0250221008200797
+   ],
+   "drop": 1.8,
+   "Xpin": 186.355
+  }
+ },
+ "out": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n15/build/blend/run3/AirbusA380.blend",
+ "out_sha256": "6fa05f27baf12aa69e59c738650c4dc0ef26714f2d7dcb3ab2a5904e9e5a1b09"
+}

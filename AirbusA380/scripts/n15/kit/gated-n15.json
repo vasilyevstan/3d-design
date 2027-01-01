@@ -1,0 +1,53 @@
+{
+ "P1F": {
+  "src": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n15/build/p1f/m-padp-slice/fore.gcode.3mf",
+  "plate": 1,
+  "log": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n15/build/p1f/gmouth/padp2.out",
+  "pattern": "INFO cand \\S+fore\\.gcode\\.3mf sha ([0-9a-f]+)",
+  "old_kit": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/conductor-pack/kit-n12.gcode.3mf",
+  "old_kit_plate": 1,
+  "note": "G-MOUTH/G-SPAR-CLEAR (gmouth/padp2), G-NEARBED (p1f/sag/m-padp)"
+ },
+ "P1A": {
+  "src": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/t1/w4/T3oT1-P1A/aft.gcode.3mf",
+  "plate": 1,
+  "byte_ref": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/conductor-pack/kit-n12.gcode.3mf",
+  "byte_ref_plate": 2,
+  "note": "kit-n12 member, BYTE-ID"
+ },
+ "P2": {
+  "src": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/t1/w4/B-P2/P2.gcode.3mf",
+  "plate": 1,
+  "byte_ref": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/conductor-pack/kit-n12.gcode.3mf",
+  "byte_ref_plate": 3,
+  "note": "kit-n12 member, BYTE-ID"
+ },
+ "P3": {
+  "src": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/air/p3/c/P3.gcode.3mf",
+  "plate": 1,
+  "byte_ref": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/conductor-pack/kit-n12.gcode.3mf",
+  "byte_ref_plate": 4,
+  "note": "kit-n12 member, BYTE-ID"
+ },
+ "G1": {
+  "src": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n15/build/gear/run6/lay_c/G1/G1.gcode.3mf",
+  "plate": 1,
+  "log": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n15/build/gear/run6/lay_c/paths-gear.log",
+  "pattern": "INFO G1 stream \\S+ sha ([0-9a-f]+)",
+  "note": "paths_gear full read on lay_c (A9 Order 5)"
+ },
+ "STAND": {
+  "src": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/air/s4/s4a/sliced.3mf",
+  "plate": 1,
+  "byte_ref": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/conductor-pack/kit-n12.gcode.3mf",
+  "byte_ref_plate": 7,
+  "note": "kit-n12 member, BYTE-ID"
+ },
+ "PJ-A15": {
+  "src": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n15/build/gear/run6/lay_c/PJ-A15/PJ-A15.gcode.3mf",
+  "plate": 1,
+  "log": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n15/build/gear/run6/lay_c/paths-gear.log",
+  "pattern": "INFO PJ-A15 stream sha ([0-9a-f]+)",
+  "note": "paths_gear full read on lay_c (archived white rehearsal, not a proof; not packed)"
+ }
+}

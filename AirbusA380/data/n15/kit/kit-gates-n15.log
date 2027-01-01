@@ -1,0 +1,28 @@
+INPUT kit /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n15/build/kit/a20/kit-n15.gcode.3mf sha256 33d74b7b478b3ac6a39891870c95b5c1caa0e9dad4bb1e7986c596575fe09df0; 64 members; spec slots ['P1F', 'P1A', 'P2', 'P3', 'G1', 'STAND', 'PB-N15']
+  PASSED P1F    gated file fore.gcode.3mf sha 8b3f2e9664cf5d88; gate log padp-1Rb.out writes 8b3f2e9664cf -> ==
+  PASSED P1A    source plate sha 39acff1c96c2; kit-n12 plate 2 sha 39acff1c96c2 -> ==
+  PASSED P2     source plate sha bf56fa763c4a; kit-n12 plate 3 sha bf56fa763c4a -> ==
+  PASSED P3     source plate sha 6f5341ca1eea; kit-n12 plate 4 sha 6f5341ca1eea -> ==
+  PASSED G1     gated file G1.gcode.3mf sha 8cd07839ce2c15c5; gate log paths-gear.log writes 8cd07839ce2c15c5 -> ==
+  PASSED STAND  source plate sha c98026832589; kit-n12 plate 7 sha c98026832589 -> ==
+  PASSED PB-N15 gated file pb-b.gcode.3mf sha dfb16d611f40cffa plate G-code sha f231d5c02c72eab2; gate log pbfin-K0.log writes G-code f231d5c02c72 -> ==
+  ARCHIVED PJ-A15 white rehearsal (not a proof, not packed): PJ-A15.gcode.3mf file sha 7a580723825685e6, plate G-code sha aaf8a5baeb91ba0b
+  plate 1 P1F    plater_name P1F    objects  1 (== source True) tools [0, 1, 2] filaments [1, 2, 3] md5 OK sha256 b186e416af929f70 passed ==
+  plate 2 P1A    plater_name P1A    objects  1 (== source True) tools [0, 1, 2, 3] filaments [1, 2, 3, 4] md5 OK sha256 39acff1c96c272f1 passed ==
+  plate 3 P2     plater_name P2     objects  7 (== source True) tools []        filaments [3]       md5 OK sha256 bf56fa763c4aba6f passed ==
+  plate 4 P3     plater_name P3     objects  5 (== source True) tools [0, 1, 2] filaments [1, 2, 3] md5 OK sha256 6f5341ca1eeae355 passed ==
+  plate 5 G1     plater_name G1     objects  5 (== source True) tools [0, 1, 2] filaments [1, 2, 3] md5 OK sha256 10aee9978c88a8d9 passed ==
+  plate 6 STAND  plater_name STAND  objects  1 (== source True) tools []        filaments [1]       md5 OK sha256 c98026832589a0ca passed ==
+  plate 7 PB-N15 plater_name PB-N15: print before P1F objects  4 (== source True) tools []        filaments [1]       md5 OK sha256 f231d5c02c72eab2 passed ==
+  .model counts {'objects': 0, 'meshes': 0, 'items': 0}
+GATE K-MEMBERS 7 G-code members (6 kit + 1 proof; G1 not split), rels and stems -> PASS []
+GATE K-ROLES plate-role inventory (plater_name, object list == gated source, G1 tools [0,1,2] / filaments 1-3; plate 7 'PB-N15: print before P1F'; no PJ-A15 plate or archived PJ-A15 G-code) -> PASS []
+GATE K-PASSED member MD5 == md5(G-code) and G-code sha256 == the toolpath that passed (gate-logged file / kit-n12 BYTE-ID) -> PASS []
+GATE K-NOMODEL .model 0 objects / 0 meshes / 0 build items -> PASS []
+CONTROL C-KIT-PJ-INCLUDED (archived PJ-A15 G-code (sha aaf8a5baeb91) packed as plate 8 with its stems, records and rel) -> FAIL (as required) NEGATIVE CONTROL OK ['K-MEMBERS', 'K-ROLES']
+CONTROL C-KIT-G1-OMITTED (plate 5 G1 member, stems, records and rel removed) -> FAIL (as required) NEGATIVE CONTROL OK ['K-MEMBERS', 'K-ROLES']
+CONTROL C-KIT-OBJECT-INJECTED (one <object>/<mesh> and a build <item> added to 3D/3dmodel.model) -> FAIL (as required) NEGATIVE CONTROL OK ['K-NOMODEL']
+CONTROL C-KIT-OLD-P1F (P1F member <- kit-n12 P1F (sha 669ed9a8046c) with its own valid MD5 324F958B8BC6) -> FAIL (as required) NEGATIVE CONTROL OK ['K-PASSED']
+CONTROL C-KIT-FLIP-BYTE (G1 member byte 3170490 xor 0x01) -> FAIL (as required) NEGATIVE CONTROL OK ['K-PASSED']
+CONTROL C-KIT-PB-OMITTED (plate 7 PB-N15 member, stems, records and rel removed) -> FAIL (as required) NEGATIVE CONTROL OK ['K-MEMBERS', 'K-ROLES']
+KIT-GATES-N15-DONE gates PASS controls_ok=6/6

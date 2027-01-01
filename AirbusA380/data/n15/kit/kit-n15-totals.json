@@ -1,0 +1,102 @@
+{
+ "out": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n15/build/kit/a20/kit-n15.gcode.3mf",
+ "out_sha256": "33d74b7b478b3ac6a39891870c95b5c1caa0e9dad4bb1e7986c596575fe09df0",
+ "base": "/Users/stanvasilyev/projects/pet/3d_design/AirbusA380/AirbusA380.gcode.3mf",
+ "base_sha256": "e62fb58e474175e66316fc5b614d0ebef8f07e5f8e86e1579f670082cfab1ee0",
+ "plates": [
+  {
+   "n": 1,
+   "slot": "P1F",
+   "title": "P1-fore body (N15: F5 option 2 nose receiver, F8 option 2 spar-mouth pad, A15 removable belly cradle, 1Rb keel brim)",
+   "src": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n15/build/p1f/a17-slice/fore.gcode.3mf",
+   "src_plate": 1,
+   "gcode_sha256": "b186e416af929f70d5b00e8cd16f346996424606ef989ec94ab0525e8bbc4541",
+   "time_h": 21.515,
+   "grams": 242.86,
+   "changes": 191
+  },
+  {
+   "n": 2,
+   "slot": "P1A",
+   "title": "P1-aft body + tail (kit-n12 bytes)",
+   "src": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/t1/w4/T3oT1-P1A/aft.gcode.3mf",
+   "src_plate": 1,
+   "gcode_sha256": "39acff1c96c272f1df48160be4372fcb0623c9f1cfac013de1447c1ac4ab5398",
+   "time_h": 9.733,
+   "grams": 150.68,
+   "changes": 188
+  },
+  {
+   "n": 3,
+   "slot": "P2",
+   "title": "P2 wings + stabilisers (kit-n12 bytes)",
+   "src": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n11/air/t1/w4/B-P2/P2.gcode.3mf",
+   "src_plate": 1,
+   "gcode_sha256": "bf56fa763c4aba6f4a46638d26ecc4e0075c2a69b976b54c440577747da0aa2d",
+   "time_h": 8.808,
+   "grams": 106.55,
+   "changes": 0
+  },
+  {
+   "n": 4,
+   "slot": "P3",
+   "title": "P3 engines, pylons, N-doors (kit-n12 bytes)",
+   "src": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/air/p3/c/P3.gcode.3mf",
+   "src_plate": 1,
+   "gcode_sha256": "6f5341ca1eeae355b6e1daaf980ea0cefd229dac338e34380091ffd51d7675f1",
+   "time_h": 9.326,
+   "grams": 127.13,
+   "changes": 233
+  },
+  {
+   "n": 5,
+   "slot": "G1",
+   "title": "G1 upright gear, five units, 3 colours (N15 run_v02b: run_v01 + A20 seat relief v 0.15 / c 0.18, W tenon dy -0.059)",
+   "src": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n15/build/gear/run8/lay_v02b/G1/G1.gcode.3mf",
+   "src_plate": 1,
+   "gcode_sha256": "10aee9978c88a8d9abb7004c2ff0519c0752a1fb4e14bb1a1573c915c34c6d3a",
+   "time_h": 2.552,
+   "grams": 29.28,
+   "changes": 55
+  },
+  {
+   "n": 6,
+   "slot": "STAND",
+   "title": "Stand s4a (kit-n12 bytes)",
+   "src": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n12/air/s4/s4a/sliced.3mf",
+   "src_plate": 1,
+   "gcode_sha256": "c98026832589a0ca2c84a4b08cbcf23e68c30493eee4f7c2150a02db55deb4ee",
+   "time_h": 1.487,
+   "grams": 21.35,
+   "changes": 0
+  },
+  {
+   "n": 7,
+   "slot": "PB-N15",
+   "title": "PB-N15 proof coupon (A13.4; slice PB-b, A17.2/A18.4): K0 baseline (support off), K1 keel 0.24, K2 keel 0.12, F1 fore 0.24 (K1/K2/F1 brim as 1Rb); print before P1F",
+   "src": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n15/build/p1f/pb-b/slice/pb-b.gcode.3mf",
+   "src_plate": 1,
+   "gcode_sha256": "f231d5c02c72eab26d64ef921b24593a02af4a70f0edf5a989ba84eea11a3671",
+   "time_h": 0.772,
+   "grams": 8.56,
+   "changes": 0
+  }
+ ],
+ "pending": [],
+ "totals": {
+  "time_h": 53.421,
+  "grams": 677.85,
+  "changes": 667
+ },
+ "caps": {
+  "time_h": 68.0,
+  "grams": 920.0,
+  "changes": 800,
+  "plate_margin_mm": 3.0
+ },
+ "left_for_pending": {
+  "time_h": 14.579,
+  "grams": 242.15,
+  "changes": 133
+ }
+}

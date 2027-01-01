@@ -1,0 +1,180 @@
+{
+ "file": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n15/build/blend/run3/AirbusA380.blend",
+ "file_sha256": "6fa05f27baf12aa69e59c738650c4dc0ef26714f2d7dcb3ab2a5904e9e5a1b09",
+ "pitch": 9.858999350866267,
+ "axle": {
+  "WR": [
+   8.543347613908221,
+   8.54334439913373,
+   -3.2142078297602883e-15,
+   2
+  ],
+  "WL": [
+   8.543347613908418,
+   8.54334439913373,
+   -3.2142078297602883e-15,
+   2
+  ],
+  "BR": [
+   2.1449078270634288,
+   2.1449068991337357,
+   2.0714689668815854e-15,
+   3
+  ],
+  "BL": [
+   2.144907827063574,
+   2.1449068991337357,
+   2.0714689668815854e-15,
+   3
+  ]
+ },
+ "table_tyres": [
+  [
+   "WR-truck-charcoal",
+   0.0
+  ],
+  [
+   "WR-truck-charcoal",
+   0.0
+  ],
+  [
+   "WR-truck-charcoal",
+   0.0
+  ],
+  [
+   "WR-truck-charcoal",
+   0.0
+  ],
+  [
+   "WL-truck-charcoal",
+   0.0
+  ],
+  [
+   "WL-truck-charcoal",
+   0.0
+  ],
+  [
+   "WL-truck-charcoal",
+   0.0
+  ],
+  [
+   "WL-truck-charcoal",
+   0.0
+  ],
+  [
+   "BR-truck-charcoal",
+   0.0
+  ],
+  [
+   "BR-truck-charcoal",
+   0.0
+  ],
+  [
+   "BR-truck-charcoal",
+   0.0
+  ],
+  [
+   "BR-truck-charcoal",
+   0.0
+  ],
+  [
+   "BR-truck-charcoal",
+   0.0
+  ],
+  [
+   "BR-truck-charcoal",
+   0.0
+  ],
+  [
+   "BL-truck-charcoal",
+   0.0
+  ],
+  [
+   "BL-truck-charcoal",
+   0.0
+  ],
+  [
+   "BL-truck-charcoal",
+   0.0
+  ],
+  [
+   "BL-truck-charcoal",
+   0.0
+  ],
+  [
+   "BL-truck-charcoal",
+   0.0
+  ],
+  [
+   "BL-truck-charcoal",
+   0.0
+  ],
+  [
+   "N-charcoal",
+   0.0
+  ],
+  [
+   "N-charcoal",
+   0.0
+  ]
+ ],
+ "window_scenes": [
+  "Stand"
+ ],
+ "stand_base": {
+  "z": -8.795840074071748e-07,
+  "tilt": 1.18919001439631e-06
+ },
+ "lines": [
+  "INFO reopened /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n15/build/blend/run3/AirbusA380.blend sha256 6fa05f27baf12aa69e59c738650c4dc0ef26714f2d7dcb3ab2a5904e9e5a1b09 (Blender 5.2.3 LTS)",
+  "INFO object sets: Stand 54 (N12 gear removed 30), Table 50 (removed 30); missing {'Stand': [], 'Table': []} extra {'Stand': [], 'Table': []}",
+  "INFO 1Rb project p1f/a17-src/fore.3mf sha fe9ed089b8c0 (json fe9ed089b8c0); slice p1f/a17-slice/fore.gcode.3mf plate G-code b186e416af92 = kit/a20 P1F b186e416af92: True",
+  "GATE G-BLEND-SET PASS: object sets exact (Stand 54, Table 50); 48 gear/P1F objects carry their source facets (run_v02b body STLs, 1Rb P1F parts), shas and AMS materials (bad []); 54 kept objects keep the repo facets and matrices (Table +1.80 Z) (bad []); 1Rb project and P1F plate G-code = kit/a20: True",
+  "CONTROL C-SET-C994 fails the gate as required: NEGATIVE CONTROL OK: saved WR-truck-alloy facets 653098521e83 vs the pre-A19 run_c994 WR-truck__alloy.stl 9d8e593a192b",
+  "CONTROL C-SET-V01LEG fails the gate as required: NEGATIVE CONTROL OK: saved WR-leg-white facets 520b380b5d3f vs the A19 run_v01 WR-leg__white.stl 66c3ae3abad6",
+  "CONTROL C-SET-N12P1F fails the gate as required: NEGATIVE CONTROL OK: saved fore-white facets 12a9bcb77c7f vs the repo N12 fore-white a21f077861d1",
+  "CONTROL C-SET-LEFTOVER fails the gate as required: NEGATIVE CONTROL OK: the Stand set with one N12 gear object (WR-bogie-A-alloy) left over",
+  "GATE G-STAND-POSE PASS: Stand airframe pitch 9.8590 deg (A2 S-STAND 9.859-9.967); objects off the fore-white matrix (trucks excepted): none; fore-white + stand matrices vs the repo seat pose max |d| 0.00e+00; stand base 384 verts at Z -0.0000 (spread 0.0000), plane tilt 0.0000 deg (<= 0.05), footprint 156.0 x 64.0 mm",
+  "CONTROL C-STAND-PITCH fails the gate as required: NEGATIVE CONTROL OK: fore-white pitched +0.2 deg: pitch 10.0590",
+  "CONTROL C-STAND-LEVEL fails the gate as required: NEGATIVE CONTROL OK: stand tilted 0.5 deg about Y: base Z -0.6285, tilt 0.5000 deg",
+  "GATE G-BOGIE-WORLD PASS: Stand axle lines front-low (world): WR 8.5433 deg (want 8.5433 = hang 18.4023 - pitch 9.8590 + table line -0.0000; 2 axles); WL 8.5433 deg (want 8.5433 = hang 18.4023 - pitch 9.8590 + table line -0.0000; 2 axles); BR 2.1449 deg (want 2.1449 = hang 12.0039 - pitch 9.8590 + table line +0.0000; 3 axles); BL 2.1449 deg (want 2.1449 = hang 12.0039 - pitch 9.8590 + table line +0.0000; 3 axles); tolerance 0.02 deg",
+  "CONTROL C-BOGIE-ROT fails the gate as required: NEGATIVE CONTROL OK: WR truck +0.5 deg about its pin (world [-4.716, 0.0, 51.821]): axle line 9.0433 vs 8.5433",
+  "CONTROL C-BOGIE-TABLE fails the gate as required: NEGATIVE CONTROL OK: WR truck at the table pose on the stand: axle line -9.8590 vs 8.5433",
+  "GATE G-BOGIE-SRC PASS: Stand truck charcoal (airframe frame) vs gear/run6/stand/gear-cad hang charcoal files (the stand-chain CAD hang, same tyres and stops): max nearest distance 0.000016 mm (<= 0.001)",
+  "CONTROL C-BOGIE-SRC-TABLE fails the gate as required: NEGATIVE CONTROL OK: WR truck charcoal at the table pose vs the hang files: max 2.4116 mm",
+  "INFO Table tyre WR-truck-charcoal  min z +0.00000 centre [163.62, 27.75, 3.5]",
+  "INFO Table tyre WR-truck-charcoal  min z +0.00000 centre [163.62, 34.53, 3.5]",
+  "INFO Table tyre WR-truck-charcoal  min z +0.00000 centre [172.12, 27.75, 3.5]",
+  "INFO Table tyre WR-truck-charcoal  min z +0.00000 centre [172.12, 34.53, 3.5]",
+  "INFO Table tyre WL-truck-charcoal  min z +0.00000 centre [163.62, -34.53, 3.5]",
+  "INFO Table tyre WL-truck-charcoal  min z +0.00000 centre [163.62, -27.75, 3.5]",
+  "INFO Table tyre WL-truck-charcoal  min z +0.00000 centre [172.12, -34.53, 3.5]",
+  "INFO Table tyre WL-truck-charcoal  min z +0.00000 centre [172.12, -27.75, 3.5]",
+  "INFO Table tyre BR-truck-charcoal  min z +0.00000 centre [175.76, 9.32, 3.5]",
+  "INFO Table tyre BR-truck-charcoal  min z +0.00000 centre [175.76, 17.0, 3.5]",
+  "INFO Table tyre BR-truck-charcoal  min z +0.00000 centre [184.26, 9.32, 3.5]",
+  "INFO Table tyre BR-truck-charcoal  min z +0.00000 centre [184.26, 17.0, 3.5]",
+  "INFO Table tyre BR-truck-charcoal  min z +0.00000 centre [192.76, 9.32, 3.5]",
+  "INFO Table tyre BR-truck-charcoal  min z +0.00000 centre [192.76, 17.0, 3.5]",
+  "INFO Table tyre BL-truck-charcoal  min z +0.00000 centre [175.76, -17.0, 3.5]",
+  "INFO Table tyre BL-truck-charcoal  min z +0.00000 centre [175.76, -9.32, 3.5]",
+  "INFO Table tyre BL-truck-charcoal  min z +0.00000 centre [184.26, -17.0, 3.5]",
+  "INFO Table tyre BL-truck-charcoal  min z +0.00000 centre [184.26, -9.32, 3.5]",
+  "INFO Table tyre BL-truck-charcoal  min z +0.00000 centre [192.76, -17.0, 3.5]",
+  "INFO Table tyre BL-truck-charcoal  min z +0.00000 centre [192.76, -9.32, 3.5]",
+  "INFO Table tyre N-charcoal         min z +0.00000 centre [24.85, -2.63, 3.17]",
+  "INFO Table tyre N-charcoal         min z +0.00000 centre [24.85, 2.63, 3.17]",
+  "GATE G-TABLE-22 PASS: Table: 22 tyre islands (need 22), min Z +0.00000..+0.00000 (|z| <= 0.02 on the table plane; plate Z 0.000..0.000)",
+  "CONTROL C-TABLE-22 fails the gate as required: NEGATIVE CONTROL OK: WR truck +0.10: 22 tyres, min Z +0.0000..+0.1000",
+  "GATE G-DEFAULT-SCENE PASS: reopened file: window scenes ['Stand'], context scene Stand (need Stand)",
+  "GATE G-LOOK PASS: Stand True, Table True: Workbench, MATERIAL, STUDIO paint.sl, cavity BOTH, shadows OFF (False/False), AgX",
+  "CONTROL C-LOOK fails the gate as required: NEGATIVE CONTROL OK: Stand shadows switched on in memory",
+  "GATE G-CLIP PASS: 6 cameras, 10 3D views at clip 1 / 2000: True",
+  "CONTROL C-CLIP fails the gate as required: NEGATIVE CONTROL OK: A6 camera clip start 0.01 in memory",
+  "GATE G-CAM-FRAME PASS: render cameras on the evaluated reopened file: A6 = owner_n14_cam.json (matrix max |d| 6.1e-06, lens/shift/res True); table-side = repo evaluated matrix +1.80 Z (max |d| 7.6e-07) at [181.76, -1000.0, 62.23]; aircraft sample vertices in frame and clip: A6 1.0000 of 16515, table-side 1.0000 of 16515 (need >= 0.98)",
+  "CONTROL C-CAM-STALE fails the gate as required: NEGATIVE CONTROL OK: table camera at the run1 pose (identity +1.80 Z): matrix |d| 1000.0, in frame 0.0160 of 16515",
+  "INFO C-DEFAULT-SCENE copy saved with the windows on Table: /Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n15/build/blend/run3/ctl-table-copy.blend (the gated file is not saved)",
+  "SUMMARY gate: 9 gates, 13 controls, failing none"
+ ],
+ "fails": []
+}

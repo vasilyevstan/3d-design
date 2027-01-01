@@ -1,0 +1,44 @@
+{
+ "blend": "/Volumes/BigMac_Ext/copilot_tmp/boeing747_a380/A380-C3-12735012/n15/build/blend/run3/AirbusA380.blend",
+ "blend_sha256": "6fa05f27baf12aa69e59c738650c4dc0ef26714f2d7dcb3ab2a5904e9e5a1b09",
+ "blender": "5.2.3 LTS",
+ "renders": [
+  {
+   "scene": "Stand",
+   "camera": "View 5 A6 owner camera (owner_n14_cam)",
+   "res": [
+    1423,
+    457
+   ],
+   "file": "blend/run3/views/A6-stand-n15.png",
+   "sha256": "eac21dc6689021e31a904feaf95130bc21677dc55d368f044a649796ba616500",
+   "look": {
+    "engine": "BLENDER_WORKBENCH",
+    "light": "STUDIO",
+    "color": "MATERIAL",
+    "shadow": false,
+    "cavity": true,
+    "view_transform": "AgX"
+   }
+  },
+  {
+   "scene": "Table",
+   "camera": "View 4 table side pitch 0",
+   "res": [
+    1600,
+    1000
+   ],
+   "file": "blend/run3/views/table-side-n15.png",
+   "sha256": "bae5af13660664ab0b536103d5018e1decbd0975489d73d6a86f113dcb1aa005",
+   "look": {
+    "engine": "BLENDER_WORKBENCH",
+    "light": "STUDIO",
+    "color": "MATERIAL",
+    "shadow": false,
+    "cavity": true,
+    "view_transform": "AgX"
+   }
+  }
+ ],
+ "blend_unchanged": true
+}

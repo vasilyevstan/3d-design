@@ -1,0 +1,10 @@
+plate 1 P1F    <- a17-slice/fore.gcode.3mf p1: sha MATCH b186e416af92 md5 OK 21.515 h 242.86 g 191 ch
+plate 2 P1A    <- T3oT1-P1A/aft.gcode.3mf p1: sha MATCH 39acff1c96c2 md5 OK 9.733 h 150.68 g 188 ch
+plate 3 P2     <- B-P2/P2.gcode.3mf p1: sha MATCH bf56fa763c4a md5 OK 8.808 h 106.55 g 0 ch
+plate 4 P3     <- c/P3.gcode.3mf p1: sha MATCH 6f5341ca1eea md5 OK 9.326 h 127.13 g 233 ch
+plate 5 G1     <- G1/G1.gcode.3mf p1: sha MATCH 10aee9978c88 md5 OK 2.552 h 29.28 g 55 ch
+plate 6 STAND  <- s4a/sliced.3mf p1: sha MATCH c98026832589 md5 OK 1.487 h 21.35 g 0 ch
+plate 7 PB-N15 <- slice/pb-b.gcode.3mf p1: sha MATCH f231d5c02c72 md5 OK 0.772 h 8.56 g 0 ch
+slot prefix (source has fewer AMS slots, same order/colours): [('G1', 'filament_colour', 3, 4), ('G1', 'filament_type', 3, 4), ('STAND', 'filament_colour', 3, 4), ('STAND', 'filament_type', 3, 4)]
+packed, not in cap totals: [('PB-N15', 0.772, 8.56, 0)]
+KIT (ready plates 7, costed 6): 53.42 h / 677.85 g / 667 changes vs caps 68.0 h / 920.0 g / 800; left for pending []: 14.58 h / 242.15 g / 133 changes
