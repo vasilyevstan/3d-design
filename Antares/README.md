@@ -324,7 +324,20 @@ git show a7c1a9e:Antares/Exterior-study.blend > "$OUT/step209.blend"
 blender -b "$OUT/step209.blend" --disable-autoexec --python-exit-code 1 -P Antares/scripts/lidfinish.py -- "$OUT/study.blend" "$OUT/deck.json"
 ```
 
+Step 211 uses Step 210. It smooths the upper side-window trim on both
+sides without moving the seats, the buried fold or the lower arc:
+
+```sh
+git show fa6434d:Antares/Exterior-study.blend > "$OUT/step210.blend"
+blender -b "$OUT/step210.blend" --disable-autoexec --python-exit-code 1 -P Antares/scripts/backlight.py -- "$OUT/study.blend" "$OUT/trim.json"
+```
+
 ## Status
+
+**Round 21, R75 upper window trim:** [Step 210 beside Step 211](views/r20/trim-c38.jpg).
+The sharpest kinks on the silver strip are about half as sharp. Seen
+from below, its edges turn 16–29% less but still pinch halfway down.
+The painted metal and the rear opening are unchanged.
 
 **Round 21, R73/R75 outer deck shoulders:** [Step 209, finish-only control and Step 210](views/r20/deck-c37.jpg).
 The shallow hollows outside the lid seams are about 27% less deep.

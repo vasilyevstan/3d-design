@@ -19659,3 +19659,41 @@ cabin are unchanged. All ten studio checks pass.
 
 **Source:** `Exterior-study.blend`, 72,405,882 bytes. SHA-256:
 `42859dd9f1e4b4a8ba37d82df93cc9c3e01044d31f7ba83bc6fb39dbbdd2845d`.
+
+## Step 211 — Upper side-window trim (R75)
+
+[Step 210 and Step 211, from below on both sides and from the side](views/r20/trim-c38.jpg).
+The silver strip pinched in and then changed direction abruptly. The
+pinch is less pronounced, not gone. This is a close-up change, not a
+change to the roof, rear opening or the metal at the foot of the window.
+
+**Shape.** `backlight.py` fits the change in tangent along each rail
+using the distances between successive sections. A first fit smoothed
+the visible strip but added 56 crossings with the pillar. Fixing just
+the local contact area introduced a kink at its end. The final fit keeps
+the entire buried fold, both backing seats and the spans defining the
+two rear outlines fixed. It moves 506 mirrored `dlo_chrome` vertices
+in sections 12–54 by at most 0.0145 mm (0.046 cm full size). The silver
+width changes by at most 0.0031 mm. Blender derives the normals from
+the faces. There is no paint or material adjustment.
+
+**Visible edges.** In the two low views at four times the image scale,
+the narrowest visible silver width rises from 15.84 to 17.32 pixels
+and from 8.10 to 8.82 pixels. Following both edges at luminance 102,
+with two-pixel Gaussian smoothing, the summed absolute direction
+changes fall from 124.8°/112.3° to 99.9°/80.2° on the left and from
+139.4°/106.5° to 117.5°/84.5° on the right. The worst single bends
+on the four projected rails over the four low views fall from
+8.65°/7.68°/9.22°/3.85° to 4.24°/4.98°/3.76°/3.48°.
+The lower rear outlines remain at 0.0634 and 0.2808 pixels from the
+fixed reference.
+
+**Reopened file.** Face rotation p99/peak was 4.30°/4.41°. All seven
+sets of contact pairs, the other 81 meshes, the 5,301 lid boundary
+positions, both straight sill rows, the cabin sightline and the front
+wing crop are unchanged. All 16 preview renders match the saved file
+pixel for pixel. No change of two levels or more occurred outside the
+trim footprint in 31 views. All ten studio checks pass.
+
+**Source:** `Exterior-study.blend`, 72,425,200 bytes. SHA-256:
+`bd9d67a5e27620153472917d3165c78bd78c51e15ecf9156e9a4ffbc93d61f6b`.

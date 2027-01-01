@@ -29,6 +29,7 @@ STEP205 = 'e6ff6f412b6e92bb6404f470f960cd4deb78128df41f46eca7930f80c758d6b5'
 STEP206 = '843960edc5c0fa2f26d7ee49fe292dbc392ff705b140bb287f12f94142e1a3d1'
 STEP207 = '147348c4cbcd606f3ebde88055c178a8c3c8329c1d8b7b43407a6660576ef2f5'
 STEP208 = 'e1c4acf3ba3f02b687ae396801e52e856de1c52453b376842f7aa82e169e358e'
+STEP210 = '42859dd9f1e4b4a8ba37d82df93cc9c3e01044d31f7ba83bc6fb39dbbdd2845d'
 FRAME = ('body', 'dlo_chrome', 'header_return_L', 'header_return_R', 'quarter_panel', 'rear surround', 'tub')
 
 
@@ -910,11 +911,8 @@ def finish_shoulders(body, mask):
     return dict(moved=int(moved.sum()), max_mm=float(np.linalg.norm(q - p, axis=1).max()))
 
 
-def lower_trim_arc(p, q, faces, left, right):
-    # Only the lower run beyond both rear silhouettes is free. Solve the
-    # visible profiles together, leaving both backing rails on their seats.
-    index = left[55:89, 2:].ravel()
-    columns = np.full((len(q), 3), -1)
+def trim_equations(size, index):
+    columns = np.full((size, 3), -1)
     columns[index] = np.arange(index.size * 3).reshape(-1, 3)
     blocks = []
 
@@ -925,6 +923,14 @@ def lower_trim_arc(p, q, faces, left, right):
         matrix = coo_matrix((values, (i, col[i, j])), shape=(len(ids), 3 * len(index)))
         blocks.append((matrix.tocsr() * weight, np.broadcast_to(value, len(ids)) * weight))
 
+    return blocks, add
+
+
+def lower_trim_arc(p, q, faces, left, right):
+    # Only the lower run beyond both rear silhouettes is free. Solve the
+    # visible profiles together, leaving both backing rails on their seats.
+    index = left[55:89, 2:].ravel()
+    blocks, add = trim_equations(len(q), index)
     lines = left[53:91, 2:]
     triples = np.stack([lines[:-2], lines[1:-1], lines[2:]], axis=-1).reshape(-1, 3)
     for axis in np.eye(3):
@@ -969,6 +975,86 @@ def lower_trim_arc(p, q, faces, left, right):
         high = tilt > 4.65
         penalty[high] *= np.maximum(1.35, (tilt[high] / 4.45)**2)
     raise ValueError('Lower trim rotation limit not reached')
+
+
+def upper_trim_arc(mesh):
+    from lidfinish import area_vectors, unit
+
+    p = arr(mesh, 'vertices', 'co', len(mesh.vertices), k=3)
+    faces = arr(mesh, 'loop_triangles', 'vertices', len(mesh.loop_triangles), np.int32, 3)
+    left = 4257 + np.arange(96)[:, None] * 11 + np.arange(11)
+    # Leave both seats and the buried fold (10) in place. These additional
+    # spans, not just the two anchor points, set the outline in the rear views.
+    fixed = np.r_[left[12:23, 2:5].ravel(), left[12:24, 5], left[12:51, 6], left[48:55, 8]]
+    index = np.setdiff1d(left[12:55, 2:10], fixed)
+    if mesh.has_custom_normals or not np.array_equal(p[index] * [1, -1, 1], p[index + 10769]):
+        raise ValueError('Expected symmetric trim with geometric normals')
+    blocks, add = trim_equations(len(p), index)
+
+    # Penalise changes in tangent per unit distance, not uneven station
+    # spacing. Give the sideways kink more weight than the roofward bend.
+    for j in range(2, 10):
+        rail = left[10:57, j]
+        triples = np.column_stack([rail[:-2], rail[1:-1], rail[2:]])
+        edge = np.diff(p[rail], axis=0)
+        inv = .17 / np.linalg.norm(edge, axis=1)
+        coeff = np.column_stack([inv[:-1], -inv[:-1] - inv[1:], inv[1:]])
+        tangent = unit(unit(edge[:-1]) + unit(edge[1:]))
+        lateral = unit(np.cross(tangent, [0., 0., 1.]))
+        for axis, weight in ((lateral, 4.), (np.cross(lateral, tangent), 1.)):
+            c = coeff[:, :, None] * axis[:, None]
+            add(triples, c, weight * (.22 if j == 2 else 1.), -(c * p[triples]).sum((1, 2)))
+    for axis in np.eye(3):
+        add(index[:, None], axis, .09)
+        for j in range(1, 10):
+            add(left[:, j:j + 2], np.array([[1.], [-1.]]) * axis, 2. if j == 9 else .19)
+    pair = left[:, [3, 7]]
+    width = unit(p[pair[:, 1]] - p[pair[:, 0]])
+    add(pair, np.stack([-width, width], axis=1), 3.)
+    rail = left[:, 6]
+    normal = unit(np.cross(np.gradient(p[rail], axis=0), [1., 0., 0.]))
+    add(rail[:, None], normal[:, None], 8.)
+    matrix = vstack([m for m, _ in blocks]).tocsr()
+    rhs = matrix.T @ np.concatenate([v for _, v in blocks])
+    lhs = matrix.T @ matrix
+
+    tri = faces[np.isin(faces, index).any(1)]
+    a, b, c = p[tri].transpose(1, 0, 2)
+    cross = np.cross(b - a, c - a)
+    normal = unit(cross)
+    basis = np.cross(normal[:, None], np.stack([c - b, a - c, b - a], axis=1))
+    basis /= np.linalg.norm(cross, axis=1)[:, None, None]
+    blocks.clear()
+    for j in range(3):
+        add(tri, basis[:, :, j, None] * normal[:, None, :], 1.)
+    penalty = np.full(len(tri), .024**2)
+    resist = np.zeros(len(index))
+    for _ in range(36):
+        matrix = lhs + diags(np.repeat(resist, 3)) + sum(m.T @ diags(penalty) @ m for m, _ in blocks)
+        delta = spsolve(matrix.tocsc(), rhs).reshape(-1, 3)
+        q = p.copy()
+        q[index] += delta
+        q[index + 10769] += delta * [1, -1, 1]
+        q = q.astype(np.float32).astype(float)
+        tilt = np.degrees(np.arccos(np.clip((normal * unit(area_vectors(q, tri))).sum(1), -1, 1)))
+        move = np.linalg.norm(delta, axis=1)
+        if move.max() < .015 and tilt.max() < 7.8 and np.percentile(tilt, 99) < 4.9:
+            break
+        high = move > .015 * .94
+        resist[high] = (resist[high] + .003) * (move[high] / (.91 * .015))**2
+        high = tilt > 4.53
+        penalty[high] *= np.maximum(1.35, (tilt[high] / 4.31)**2)
+    else:
+        raise ValueError('Upper trim movement or rotation limit not reached')
+
+    moved = check_surface(p, q, faces)
+    for ids in (left, left + 10769):
+        widths = [np.linalg.norm(v[ids[:, 3]] - v[ids[:, 7]], axis=1) for v in (p, q)]
+        if moved[ids[:, [0, 1, 10]]].any() or np.abs(widths[1] - widths[0]).max() > .01:
+            raise ValueError('Upper trim seat, fold or silver width changed')
+    mesh.vertices.foreach_set('co', q.astype(np.float32).ravel())
+    mesh.update()
+    return dict(moved=int(moved.sum()), max_mm=float(np.linalg.norm(q - p, axis=1).max()))
 
 
 def fair_trim(mesh, refine=False, anchored=False):
@@ -1178,6 +1264,8 @@ def main(out, report, uncut=None):
         result = {'tub': recut_sightline(uncut, envelope=digest == STEP204)}
     elif uncut is not None:
         raise ValueError('Only the Step 202 and 204 studies take an uncut shell')
+    elif digest == STEP210:
+        result = {'trim': upper_trim_arc(bpy.data.objects['dlo_chrome'].data)}
     elif digest == STEP208:
         result = {'shoulders': finish_shoulders(bpy.data.objects['body'], studio_mask()),
                   'trim': fair_trim(bpy.data.objects['dlo_chrome'].data, anchored=True)}
@@ -1217,7 +1305,7 @@ def main(out, report, uncut=None):
         result = {name: edit(bpy.data.objects[name], mask, shape, preserve_encoding=True)
                   for name in ('body', 'tub', 'rear surround')}
     else:
-        raise ValueError('Use the unmodified Step 195, 197, 198, 199, 201, 202, 203, 204, 205, 206, 207 or 208 study')
+        raise ValueError('Use the unmodified Step 195, 197, 198, 199, 201, 202, 203, 204, 205, 206, 207, 208 or 210 study')
     print('OPENING', result)
     bpy.ops.wm.save_as_mainfile(filepath=out, compress=True)
     Path(report).write_text(json.dumps(result, indent=2))
