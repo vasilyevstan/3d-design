@@ -443,7 +443,20 @@ git show 667de65:Antares/Exterior-study.blend > "$OUT/step224.blend"
 blender -b "$OUT/step224.blend" --disable-autoexec --python-exit-code 1 -P Antares/scripts/linerend.py -- rear-return "$OUT/study.blend"
 ```
 
+Step 226 seats the right fuel flap's dark outline just below the
+surrounding metal. Start from Step 225, use a new output path and
+set `ANTARES_BPYLIB` as for the boot skin.
+
+```sh
+git show 57d076e:Antares/Exterior-study.blend > "$OUT/step225.blend"
+blender -b "$OUT/step225.blend" --disable-autoexec --python-exit-code 1 -P Antares/scripts/bootskin.py -- filler-seat "$OUT/study.blend"
+```
+
 ## Status
+
+**Fuel flap:** [Right rear quarter in paint and neutral grey, with four close-ups](views/r20/filler-c67.png).
+The shut line now follows the surrounding metal instead of dipping
+into the groove at the sides. The lower lip still catches the light.
 
 **Side windows:** [Centre pillars before and after, both sides and neutral grey](views/r20/posts-c61.png).
 The front and rear openings now turn into the centre pillars without

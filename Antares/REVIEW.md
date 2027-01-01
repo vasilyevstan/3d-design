@@ -20335,3 +20335,106 @@ an exterior-study fit, not a printing clearance.
 
 **Source:** `Exterior-study.blend`, 72,394,706 bytes. SHA-256:
 `8572b50d33d6c3a1149e6fe6a6c3c923a36f252956889548b5980c97305b779d`.
+
+### Surface trials after Step 225 — not applied
+
+**Rear door and quarter.** In the registered side view the strongest
+light-to-dark edge is nearly level on the door. Between x = 32 and
+35.5 mm it rises 0.024 mm on the model and falls 0.06 mm in the
+photograph. Behind the shut, from x = 36.5 to 41 mm, the model rises
+0.358 mm (1.13 cm full size) against 0.096 mm (0.30 cm) in the
+photograph. The largest step extrapolated across the shut is only
+0.0096 mm. The quarter's rise, not panel misalignment, makes the V.
+
+Moving 210 door vertices by up to 0.0163 mm preserved all 3,080
+contacts but reduced the drop of the 21° contour by only 9%, from
+0.266 to 0.242 mm. The lower reflection edge in the right side view
+worsened by 11.5% RMS and 14.5% at the peak. A stronger fit disturbed
+the band width. Neither changed the quarter. The V remains open for
+a joint door and quarter reconstruction, not another door-only pass.
+
+**Front wings above the lamps.** The existing hollow is 0.1671 mm
+deep (0.53 cm full size), with 22.38° of slope reversal and 16 sharp
+edges. Two mirrored fits reduced the depth to about 0.0323 mm without
+moving the bonnet shut or lamp paths. Neither passed both surface checks.
+
+| Trial | Largest added turn per 0.05 mm, left / right | New striped-light pixels, left / right |
+| --- | ---: | ---: |
+| Limits | 1.50° / 1.50° | 139 / 749 |
+| Taper to the shoulder | 2.81° / 2.85° | 21 / 663 |
+| Fill to contact at the front | 1.33° / 1.32° | 209 / 1,654 |
+
+The taper cut off a fill still 0.041–0.056 mm deep near x = −64.4
+to −63.6 mm, |y| = 25.40–25.49 mm. The slope fell from 10° to 2.4°
+then rose to 14.8° within 0.4 mm. The resulting **2.85° fold** ruled
+it out. The historical exception at a different location does not
+apply. Nine dark pixels above the highlight changed by one grey level
+inside the repair; both highlight edges and the peak were identical
+over 340 columns. Filling to contact instead removed the fold but
+introduced too many new stripe edges in both 1,200-pixel close-ups.
+The wing top remains open. Any future fill must reach a depth of
+0.005 mm or less before it ends.
+
+## Step 226: a continuous shut around the right fuel flap, R48 study
+
+[Whole car in paint and neutral grey, then four close-ups](views/r20/filler-c67.png)
+
+In the owner's photographs the edge of the flap continues around both
+sides. In the model it broke into separate arcs when viewed from the
+front or rear. The dark strip followed the floor of a groove that is
+deeper on the sides than at the top. The groove walls hid the strip
+at oblique angles.
+
+`bootskin.py filler-seat` samples the flap and surrounding quarter at
+radii 1.95 and 2.95 mm, interpolates between them and smooths the
+result around the circle. The 0.14 mm wide strip sits 0.020 mm below
+that fit. Only its depth changes, by up to 0.185 mm (0.58 cm full
+size). The flap, groove, paint, materials and plain left quarter do
+not change. The largest turn between successive segments of the
+outline falls from 26.18° to 0.95°.
+
+Each of 384 positions has four faces across the strip. A position
+counts as hidden if no ray to the interior of any of its four faces
+reaches the strip first.
+
+| View | Hidden positions before | Hidden positions after |
+|---|---:|---:|
+| Registered rear three-quarter | 147 | 0 |
+| Registered front three-quarter | 205 | 0 |
+| Low rear three-quarter | 153 | 0 |
+
+The lower lip still catches the light. The strip is geometrically
+visible there, but not uniformly dark. At a contrast of four grey
+levels against adjacent paint, 99 more positions read dark from the
+rear and 76 more from the front. Neither view loses a dark position.
+
+**Rejected:** deeper offsets of 0.045 and 0.100 mm intersected the
+quarter. Raising the strip above the metal would expose the line but
+make a false rim. Raising the fitted strip by just 0.015 mm fails
+the depth check. A 0.030 mm lift puts the high point 0.0152 mm
+above the surrounding metal.
+
+The independent quadratic fit to the surrounding metal puts the strip
+0.0148–0.0234 mm below the surface. The two frozen reference arrays
+have SHA-256 digests:
+
+- Metal fit: `46bb9accbb2a917c47f23a4065125b3a55dfce70d897f05d33f8dd2e0e7775f6`
+- Seated strip: `01d25d3f6f79a83af138872e670f5f6d5374aa9861a587c5961975d0f0729df0`
+
+**Still open:** at stations 19–25 the original skin join has a notch
+0.0115 mm (0.036 cm full size) below the inner shoulder chord.
+Neither skin was reshaped.
+
+**Reopened study:** All 9,216 samples reach the strip across six
+right-side views. The strip's 3,072 triangles clear both skins and
+each other. The smallest sampled separation is 0.0219 mm (0.069 cm
+full size). This separate strip represents a shut in the exterior
+study, not a working flap or a printing clearance.
+
+The other 81 meshes, 11 cameras and 20 sets of contact pairs are
+unchanged. Across 71 frames from 39 cameras, no pixel changes outside
+the projected strip or on the silhouette. The 16 reopened previews
+match the independent build.
+
+**Source:** `Exterior-study.blend`, 72,443,756 bytes. SHA-256:
+`606fd37aa5b7473f647a71945c24dea6f89a0d94621327a49a70998be6b5ca14`.

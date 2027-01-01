@@ -2,6 +2,7 @@
 over the old body.
 
     Blender -b IN.blend --python-exit-code 1 -P scripts/bootskin.py -- build OUT.blend [r70|a|s189|f0|s186|s185|s184|ctl_none] [--report OUT.json]
+    Blender -b STEP225.blend --python-exit-code 1 -P scripts/bootskin.py -- filler-seat OUT.blend
 
 Needs scipy and scikit-image in Blender's Python: set ANTARES_BPYLIB to a directory made once with
     <Blender's python3> -m pip install --target DIR --no-deps scipy scikit-image lazy_loader
@@ -1296,6 +1297,9 @@ def build_r70(out, rep, preflight=False):
 
 def main():
     a = sys.argv[sys.argv.index('--') + 1:]
+    if a[0] == 'filler-seat':
+        cmd_filler_seat(*a[1:])
+        return
     rep = a[a.index('--report') + 1] if '--report' in a else None
     a = [x for i, x in enumerate(a) if x != '--report' and (i == 0 or a[i - 1] != '--report')]
     out = a[1]; var = a[2] if len(a) > 2 else 'a'
@@ -1813,18 +1817,22 @@ def finish_flank(obj, surface, mask):
     return dict(max_mm=float(np.max(abs(move))), finish_loops=len(j))
 
 
-def filler_shut():
-    from scipy.ndimage import maximum_filter
-
-    trees = quarter_trees()
-
-    def floor(a, b):
-        return max(h.y for tr in trees if (h := tr.ray_cast((a, 33, b), (0, -1, 0))[0]) is not None)
-
+def filler_grid(trees):
     t = np.arange(384) * 2 * np.pi / 384
     r = np.linspace(2.355, 2.495, 5)
     x = 51.2 + np.cos(t[:, None]) * r
     z = 22.9 + np.sin(t[:, None]) * r
+
+    def floor(a, b):
+        return max(h.y for tr in trees if (h := tr.ray_cast((a, 33, b), (0, -1, 0))[0]) is not None)
+
+    return t, r, x, z, floor
+
+
+def filler_shut():
+    from scipy.ndimage import maximum_filter
+
+    _, r, x, z, floor = filler_grid(quarter_trees())
     y = np.array([[floor(a, b) for a, b in zip(xx, zz)] for xx, zz in zip(x, z)]) + .016
     # Span the discontinuous floor where the two skins meet; a chord between
     # point samples alone cuts into the higher lip.
@@ -1839,6 +1847,43 @@ def filler_shut():
     m.update()
     obj = bpy.data.objects.new(m.name, m)
     bpy.data.objects['boot_skin'].users_collection[0].objects.link(obj)
+
+
+def cmd_filler_seat(out):
+    import hashlib
+    from pathlib import Path
+    from scipy.ndimage import gaussian_filter1d, median_filter
+
+    dest = Path(out).resolve()
+    source = '8572b50d33d6c3a1149e6fe6a6c3c923a36f252956889548b5980c97305b779d'
+    if dest.suffix != '.blend' or dest.exists() or hashlib.sha256(Path(bpy.data.filepath).read_bytes()).hexdigest() != source:
+        raise ValueError('Use Step 225 and a new output file')
+    obj = bpy.data.objects['filler_shut']
+    m = obj.data
+    trees = quarter_trees()
+    t, r, x, z, floor = filler_grid(trees)
+    p = arr(m, 'vertices', 'co', len(m.vertices)).reshape(len(t), len(r), 3)
+    if not obj.matrix_world.is_identity or not np.array_equal(p[:, :, [0, 2]], np.stack([x, z], axis=2).astype('f')):
+        raise ValueError('Unexpected filler outline')
+
+    # Bridge the groove from the two intact skins, not its variable-depth floor.
+    lips = np.array([[floor(51.2 + radius * np.cos(angle), 22.9 + radius * np.sin(angle))
+                      for radius in (1.95, 2.95)] for angle in t])
+    inner, outer = median_filter(lips, size=(11, 1), mode='wrap').T
+    seat = inner[:, None] + (outer - inner)[:, None] * (r - 1.95)
+    y = gaussian_filter1d(seat, 7, axis=0, mode='wrap') - .020
+    reach = y - p[:, :, 1]
+    if not np.isfinite(y).all() or reach.min() <= 0 or reach.max() > .21:
+        raise ValueError('Unexpected filler shut travel')
+    p[:, :, 1] = y
+    m.vertices.foreach_set('co', p.astype('f').ravel())
+    m.update()
+    bpy.context.view_layer.update()
+    shut = BVHTree.FromObject(obj, bpy.context.evaluated_depsgraph_get())
+    if any(shut.overlap(tree) for tree in trees):
+        raise ValueError('Filler shut intersects the quarter')
+    print('Filler shut peak travel mm', reach.max(), flush=True)
+    bpy.ops.wm.save_as_mainfile(filepath=str(dest), compress=True)
 
 
 def finish_quarters(mask):
