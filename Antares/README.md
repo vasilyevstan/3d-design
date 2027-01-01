@@ -427,6 +427,14 @@ git show 84f58df:Antares/Exterior-study.blend > "$OUT/step222.blend"
 blender -b "$OUT/step222.blend" --disable-autoexec --python-exit-code 1 -P Antares/scripts/details_cb.py -- post-corners "$OUT/study.blend"
 ```
 
+Step 224 tucks the leading ends of the front wheelhouse liners behind
+the bumper. Start from Step 223 and use a new output path.
+
+```sh
+git show 82eb20f:Antares/Exterior-study.blend > "$OUT/step223.blend"
+blender -b "$OUT/step223.blend" --disable-autoexec --python-exit-code 1 -P Antares/scripts/linerend.py -- leading "$OUT/study.blend"
+```
+
 ## Status
 
 **Side windows:** [Centre pillars before and after, both sides and neutral grey](views/r20/posts-c61.png).
@@ -437,9 +445,10 @@ the reverse notch. The door shut and chrome stay in place.
 The broad shelf under the fog lamps is now a narrow join. The lamps,
 intake and lower spoiler wall stay in place.
 
-**Front wheelhouses:** [Before and after, both sides and neutral grey](views/r20/liners-c58.png).
-The black points behind the front tyres are gone. The painted sills,
-arches and wheels are unchanged.
+**Front wheelhouses:** [Bumper ends](views/r20/leading-c62.png) and
+[sill ends](views/r20/liners-c58.png). The black points ahead of and
+behind the front tyres are gone. The painted sills, arches and wheels
+are unchanged.
 
 **Door mirrors:** [Step 219 and Step 220, both sides and neutral grey](views/r20/mirrors-c56.png).
 The outer wall now rounds into the rim without the dip that made the

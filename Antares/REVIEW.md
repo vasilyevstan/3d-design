@@ -20220,3 +20220,60 @@ brightness jump created a 61-level jump elsewhere.
 
 **Source:** `Exterior-study.blend`, 72,456,459 bytes. SHA-256:
 `8fc3428d2b022499ec73702bdb538512a392b3ca40aad0461b534a814130f99b`.
+
+## Step 224 — Front wheelhouse liners at the bumper (R75)
+
+[Both sides, front three-quarter and neutral grey](views/r20/leading-c62.png).
+The black wedge ahead of each front tyre came from the leading end
+of the wheelhouse liner, not the rubber. In both side views all 124
+samples on the mark hit the liner. Without it the same rays hit the
+body or tyre. The owner's photographs show no corresponding tab.
+
+`linerend.py leading` starts from Step 223 (`82eb20f`). Stations
+35–40 curve around the tyre and taper between it and the inner tub.
+Where the liner previously penetrated the tyre by up to 0.519 mm,
+it now clears the tread by at least 0.03 mm. The outer edges turn
+in behind the bumper to |y| = 25.67 mm. The 48 points move by up
+to 0.980 mm (3.10 cm full size). Their heights, the sill ends from
+Step 221, the tyres and the painted arch do not move.
+
+| Measurement | Step 223 | Step 224 |
+|---|---:|---:|
+| Liner samples outside the body, per side | 1,221 | 0 |
+| Samples without body cover, per side | 352 | 0 |
+| Liner / tyre intersecting triangle pairs | 136 | 0 |
+| Liner / tub intersecting triangle pairs | 0 | 0 |
+| Liner / body contact pairs near the bumper | 443 | 377 |
+
+The cover check samples the 12 outer triangles at 32 intervals per
+edge, including shared boundaries: 6,732 samples per side. The new
+surface sits 0.325–0.497 mm inside the body (1.03–1.57 cm full size).
+The 100 affected triangles retain their orientation. The largest
+turn is 16.06 degrees and the smallest area is 0.0164 mm².
+
+Of the local body contacts, 291 pairs remain, 152 are lost and 86
+are added. All changes are at the leading ends. Across both complete
+front liners the body contact count falls from 1,611 to 1,545.
+The other 16 contact sets, including the 640 pairs at the sill ends,
+are identical. The other 81 meshes and all 11 cameras stay fixed.
+
+In each side view the isolated dark patch falls from 31 pixels to
+zero. It also disappears in both front views and four registered
+views. In 71 frames across 39 views the outer silhouette is unchanged
+and no pixels change outside the repair. All 16 preview frames match
+the reopened study.
+
+**Rejected:** pulling the edge inward alone hid the wedge but left
+98 tyre crossings and 352 samples per side without cover. Moving the
+whole liner forward exposed a new black patch. Keeping the original
+section thickness crossed the tub in 102 places. Even a smaller taper
+left 10 crossings.
+
+**Still open:** station 36 has a 0.022 mm hollow facing the tread,
+hidden in these views. The narrowest section is only 0.035 mm deep
+along the length of the car. Both the wall and wheel clearance need
+a separate treatment for printing. The thin reflection at the bumper
+join from Step 222 is unchanged.
+
+**Source:** `Exterior-study.blend`, 72,457,444 bytes. SHA-256:
+`db0d29179bb2bfecd46600190f02a943fc937e69171b80630a946e25e7098850`.

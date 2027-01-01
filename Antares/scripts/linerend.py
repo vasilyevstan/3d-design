@@ -1,8 +1,10 @@
 """Wheelhouse liner ends.
 
     Blender -b STEP220.blend --python-exit-code 1 -P linerend.py -- front OUT.blend
+    Blender -b STEP223.blend --python-exit-code 1 -P linerend.py -- leading OUT.blend
 
-The front liner follows the sill as it turns under. Only its outer edge changes.
+At the sill, only the front liner's outer edge changes. At the leading end,
+the last six sections follow the tyre and taper under the bumper.
 
 Rear liner aft end behind the rear tyre (Catalogue 60, P66 / C08, D66).
 
@@ -603,6 +605,54 @@ def cmd_front(out):
     bpy.ops.wm.save_as_mainfile(filepath=str(dest), compress=True)
 
 
+def leading_return(v, sections):
+    if v.shape != (336, 3) or len(sections) != 6 or not np.array_equal(v[:164] * [1, -1, 1], v[164:328]):
+        raise ValueError('Expected the Step 223 front liner')
+    q = v.copy()
+    for start, sign in ((0, -1), (164, 1)):
+        for i, (x, depth, edge) in enumerate(sections, 35):
+            if depth <= 0:
+                raise ValueError('Inverted front liner section')
+            j = start + 4 * i
+            q[j:j + 4, 0] = (x, x - depth, x - depth, x)
+            q[j:j + 2, 1] = sign * edge
+    return q.astype(np.float32)
+
+
+def cmd_leading(out):
+    from mathutils.bvhtree import BVHTree
+    dest = Path(out).resolve()
+    cfg = CFG['leading']
+    if dest.suffix != '.blend' or dest.exists() or hashlib.sha256(Path(bpy.data.filepath).read_bytes()).hexdigest() != cfg['source']:
+        raise ValueError('Use Step 223 and a new output file')
+    obj = bpy.data.objects['liner_F']
+    m = obj.data
+    if not obj.matrix_world.is_identity or m.has_custom_normals or m.uv_layers or len(m.polygons) != 664:
+        raise ValueError('Unexpected front liner geometry or finish')
+    v = verts(obj)
+    q = leading_return(v, cfg['sections'])
+    if not np.isfinite(q).all() or not np.array_equal(np.flatnonzero(np.any(v != q, axis=1)), np.r_[140:164, 304:328]):
+        raise ValueError('Unexpected reach of leading return')
+    faces = np.array([tuple(f.vertices) for f in m.polygons])
+
+    def normals(points):
+        a, b, c = points[faces].transpose(1, 0, 2)
+        return np.cross(b - a, c - a)
+
+    n = normals(q.astype(float))
+    if np.any(np.einsum('ij,ij->i', normals(v), n) <= 0) or np.linalg.norm(n, axis=1).min() < .002:
+        raise ValueError('Folded or collapsed front liner')
+    set_verts(obj, q)
+    bpy.context.view_layer.update()
+    dg = bpy.context.evaluated_depsgraph_get()
+    liner = BVHTree.FromObject(obj, dg)
+    for name in ('tyre_F', 'tub', 'arch_lip_F', 'spoiler_front', 'bumper_front_skin'):
+        if liner.overlap(BVHTree.FromObject(bpy.data.objects[name], dg)):
+            raise ValueError(f'Front liner crosses {name}')
+    print('Leading return peak mm', np.linalg.norm(q - v, axis=1).max(), flush=True)
+    bpy.ops.wm.save_as_mainfile(filepath=str(dest), compress=True)
+
+
 def check_file(expect=None):
     fp = Path(bpy.data.filepath).resolve()
     assert '/3d_design/' not in str(fp) + '/', fp
@@ -1134,4 +1184,5 @@ if __name__ == '__main__' and bpy is not None and '--' in sys.argv:
     elif a[0] == 'tangent': cmd_tangent(a[1], a[2], a[3] if len(a) > 3 else None)
     elif a[0] == 'build': cmd_build(a[1], a[2] if len(a) > 2 else None)
     elif a[0] == 'front': cmd_front(a[1])
+    elif a[0] == 'leading': cmd_leading(a[1])
     else: sys.exit(__doc__)
