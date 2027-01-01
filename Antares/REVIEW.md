@@ -20034,3 +20034,45 @@ rear-left view, not at normal size. No compensating pass.
 
 **Source:** `Exterior-study.blend`, 72,474,137 bytes. SHA-256:
 `d56f5783b32921803ad03c17779b10f54f6790d5eca13c572aa24dafde610153`.
+
+## Step 220 — Door mirror housings (R75)
+
+[Both sides and front three-quarter, including neutral grey](views/r20/mirrors-c56.png).
+
+R95: door-mirror aft join rebuilt in mirrorform.loft - outer line tangent
+plus a .5 mm fillet, centre line parabola aft of x_a, inner half anchored.
+Highlight jog reduced from 1.25-1.48 px to .12-.17 px.
+G95 2.021/3.753/.000 against 4 failing controls.
+Previous variant Step 219 = `6ffcfde`.
+
+The old 0.6 mm width ramp left a hollow before the glass rim. Four
+registered photographs show a continuous curve there. The figures above
+measure the upward peak of the reflection against the chord between its
+ends. Counting deviations in either direction, the largest remaining
+error is 0.22 px. The smaller step further forward at ring 49 remains
+open. The new loft moves 1,283 points on each side by at most 0.1895 mm
+(0.60 cm full size), without moving the glass, rim or mounts.
+
+| Construction | Angle rise | Largest turn | Hollow |
+| --- | ---: | ---: | ---: |
+| Original ramp | 9.57° | 20.90° | 0.125 mm |
+| Outer curve alone | 2.02° | 18.22° | 0 |
+| Two local smoothing trials | 6.24° / 6.30° | 19.18° / 19.18° | 0.091 / 0.087 mm |
+| Both curves rebuilt | 2.02° | 3.75° | 0 |
+| Limits | 2.50° | 4.00° | 0.010 mm |
+
+The loft reproduces the new sections exactly from the Step 180 glass
+input. All 1,352 contact vertices, 2,972 mirror contact pairs, 960 sharp
+edges and 2,112 graphite rim corners stay fixed. The painted wall takes
+its new normals up to the shared edge. The front outline changes by
+−0.0115 to +0.0177 mm, without changing the width or the glass outline.
+The original near-mirror errors in the front photograph remain 0.03,
+0.16 and 0.00 mm at the top, bottom and outside. Rear width remains
+75 px. The other 81 meshes are unchanged.
+
+**Reported separately:** the crown is 3.8 / 3.5 lightness units brighter
+than the housing in the side / front views (G-M4). The inherited
+0.95 mm stalk remains below 1.00 mm (G-M5, open for the print phase).
+
+**Source:** `Exterior-study.blend`, 72,459,731 bytes. SHA-256:
+`e3043ef7a847916462f6a6801ae2f02f0982d157df05548a046b918c6a5618b2`.

@@ -17,6 +17,9 @@ ctl_narrow (outer face 0.4 inboard), ctl_box (square section), ctl_stalk06 (neck
 moved 0.1).
 
 Chain position: ... exhaustplace -> wheelform -> mirrorform -> finish4 -> paint2 cand3.
+    Blender -b STEP219.blend --python-exit-code 1 -P mirrorform.py -- aft-join OUT.blend
+    The aft join uses the same loft with the original scaled glass plane. ctl_s218 preserves the old ramp;
+    ctl_outeronly rounds the outer wall but leaves the sharp turn in the centre line.
     Blender -b IN.blend --python-exit-code 1 -P mirrorform.py -- build OUT.blend [variant]
     Blender -b X.blend  --python-exit-code 1 -P mirrorform.py -- measure DIR/meas_TAG.json
     Blender -b X.blend  --python-exit-code 1 -P mirrorform.py -- render DIR/TAG [views]
@@ -110,11 +113,13 @@ def quad_round(wa, wz, t):
     return a, z
 
 
-def ring(ac, wa, zc, wz, n, m):
+def ring(ac, wa, zc, wz, n, m, wa_out=None):
     """Section ring: per quadrant (outer-top, outer-bottom, inner-top, inner-bottom) a superellipse of exponent n, or
     with n == 0 a rounded corner (quad_round)."""
     t = np.linspace(0, 2 * np.pi, m, endpoint=False)
     c, s = np.cos(t), np.sin(t)
+    if wa_out is not None:
+        wa = np.where(c > 1e-12, wa_out, wa)
     q = np.where(c >= 0, np.where(s >= 0, n[0], n[1]), np.where(s >= 0, n[2], n[3])).astype(float)
     qs = np.where(q > 0, q, 2.0)
     ra = wa * np.abs(c) ** (2 / qs); rz = wz * np.abs(s) ** (2 / qs)
@@ -127,7 +132,12 @@ def ring(ac, wa, zc, wz, n, m):
 def loft(P, G):
     """New left housing (columns x, a, z): vertices, quads/tris, per-face material ('M' matte, 'G' graphite), sharp
     edge rings; G is the (scaled) glass that defines the aft plane."""
-    c, nrm = fit_plane(G); GL = CFG['glass']
+    if G is None:
+        plane = CFG['scaled_glass_plane']
+        c, nrm = np.array(plane['centre']), np.array(plane['normal'])
+    else:
+        c, nrm = fit_plane(G)
+    GL = CFG['glass']
     def xplane(a, z, off):                                      # x on the plane offset `off` along the normal
         return c[0] + (off - nrm[1] * (a - c[1]) - nrm[2] * (z - c[2])) / nrm[0]
     AF = CFG['aft']; xa, tip = CFG['x_a'], P['tip']
@@ -140,10 +150,31 @@ def loft(P, G):
     L = CFG['nose_len']; g = np.sqrt(1 - (1 - np.clip((xs - tip) / L, 0, 1)) ** 2)
     ac, wa = 0.5 * (ai + ao), 0.5 * (ao - ai) * g
     zc, wz = 0.5 * (zb + zt), np.maximum(0.5 * (zt - zb), 0) * g
+    wa_out = wa
+    if join := P.get('aft_join'):
+        # Tangent from the start of the full-width section to the forward flank.
+        xr, ar, w = xa + .6, AF['a_out'] + P['dy_out'], join['w']
+        grid = np.linspace(tip + .5, xa, 4001)
+        slopes = (ar - bounds(grid, P)[1]) / (xr - grid)
+        k = np.argmin(slopes)
+        slope = slopes[k]
+        outer = np.where(xs <= grid[k], ao, ar - slope * (xr - xs))
+        outer = np.where(xs >= xr - w, ar - slope * np.maximum(xr + w - xs, 0) ** 2 / (4 * w), outer)
+        if not join.get('outer_only'):
+            # Carry the incoming centre slope to zero without shifting the inner mounting line.
+            step = 1e-4
+            inner, flank, _, _ = bounds(np.array([xa - step, xa]), P)
+            prev, start = (inner + flank) / 2
+            gradient = (start - prev) / step
+            length = 2 * (acA - start) / gradient
+            dx = np.clip(xs - xa, 0, length)
+            ac = np.where(xs <= xa, ac, start + gradient * dx * (1 - dx / (2 * length)))
+            wa = np.where(xs <= xa, wa, (ac - ai) * g)
+        wa_out = (outer - ac) * g
     b = np.clip((xs - (xa - 1.2)) / (x_end - (xa - 1.2)), 0, 1) ** 2
     V, rings = [], []
     for i in range(ns):
-        ra, rz = ring(ac[i], wa[i], zc[i], wz[i], n, m)
+        ra, rz = ring(ac[i], wa[i], zc[i], wz[i], n, m, wa_out[i])
         rx = xs[i] + b[i] * (xplane(ra, rz, GL['rim_out']) - xplane(ac[i], zc[i], GL['rim_out']))
         rings.append(len(V)); V.extend(zip(rx, ra, rz))
     lip = GL['lip']
@@ -165,6 +196,65 @@ def loft(P, G):
     V = np.array(V)
     sharp = [rings[ns - 1], rings[ns], rings[ns + 1]]
     return V, F, Mt, sharp, rings, m, (ac[-1], wa[-1], zc[-1], wz[-1])
+
+
+def join_metrics(V):
+    """Largest concave and convex turns in plan, and the deepest hollow at the aft join."""
+    ns, m = CFG['stations'], CFG['ring']
+    grid = V[:ns * m].reshape(ns, m, 3)
+    band = grid[55:, np.arange(-19, 25)]
+    angle = np.arctan2(np.diff(band[:, :, 1], axis=0), np.diff(band[:, :, 0], axis=0))
+    step = np.degrees(np.diff(angle, axis=0))
+    x, a = grid[56:68, [0, 6, 12], :2].transpose(2, 0, 1)
+    chord = a[0] + (a[-1] - a[0]) * (x - x[0]) / (x[-1] - x[0])
+    return float(step.max()), float(-step.min()), float((a - chord).min())
+
+
+def cmd_aft_join(out):
+    sys.path.insert(0, str(HERE))
+    from backlight import arr, studio_mask, update_paint
+
+    src = Path(bpy.data.filepath)
+    if Path(out).exists() or hashlib.sha256(src.read_bytes()).hexdigest() != 'd56f5783b32921803ad03c17779b10f54f6790d5eca13c572aa24dafde610153':
+        raise ValueError('Use Step 219 and a fresh output file')
+    obj = bpy.data.objects['mirror']
+    me = obj.data
+    assert obj.matrix_world.is_identity and not me.has_custom_normals
+    shapes = {}
+    for tag in ('ctl_s218', 'ctl_outeronly', 'cand'):
+        v = loft(CFG['params'][tag], None)[0].astype(np.float32)
+        rise, turn, waist = join_metrics(v.astype(float))
+        print('G95', tag, 'rise, turn, waist', rise, turn, waist, flush=True)
+        if tag == 'ctl_s218':
+            assert rise > 2.5 and turn > 4 and waist < -.01
+        elif tag == 'ctl_outeronly':
+            assert turn > 4
+        else:
+            assert rise <= 2.5 and turn <= 4 and waist >= -.01
+        shapes[tag] = np.vstack((v * [1, -1, 1], v))
+    p, q = shapes['ctl_s218'], shapes['cand']
+    assert np.array_equal(p, arr(me, 'vertices', 'co', len(me.vertices), k=3))
+    moved = np.any(q != p, axis=1)
+    r, t = np.divmod(np.arange(len(p)) % (len(p) // 2), CFG['ring'])
+    fixed = (r < 51) | (r >= 71) | ((r <= 63) & (t >= 24) & (t <= 72))
+    assert not moved[fixed].any() and abs(np.max(q[:, 1]) - 29.8) <= .001
+    sharp = arr(me, 'edges', 'use_edge_sharp', len(me.edges), bool)
+    edges = arr(me, 'edges', 'vertices', len(me.edges), np.int32, 2)
+    assert sharp.sum() == 960 and not moved[edges[sharp]].any()
+    lv = arr(me, 'loops', 'vertex_index', len(me.loops), np.int32)
+    starts = arr(me, 'polygons', 'loop_start', len(me.polygons), np.int32)
+    sizes = arr(me, 'polygons', 'loop_total', len(me.polygons), np.int32)
+
+    def whole_faces(mask):
+        return np.repeat(np.logical_or.reduceat(mask, starts), sizes)
+
+    neighbours = lv[whole_faces(moved[lv])]
+    paint = whole_faces(np.isin(lv, neighbours))
+    me.vertices.foreach_set('co', q.astype(np.float32).ravel())
+    me.update()
+    update_paint(obj, studio_mask(), paint)
+    print('Aft join', moved.sum(), 'vertices, peak mm', np.linalg.norm(q - p, axis=1).max(), flush=True)
+    bpy.ops.wm.save_as_mainfile(filepath=str(Path(out).resolve()), compress=True)
 
 
 def scale_glass(G, P):
@@ -518,6 +608,8 @@ if __name__ == '__main__':
     cmd = argv[0]
     if cmd == 'build':
         cmd_build(argv[1], argv[2] if len(argv) > 2 else 'cand')
+    elif cmd == 'aft-join':
+        cmd_aft_join(argv[1])
     elif cmd == 'measure':
         cmd_measure(argv[1])
     elif cmd == 'gates':

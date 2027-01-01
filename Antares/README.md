@@ -394,7 +394,20 @@ blender -b "$OUT/step218.blend" --disable-autoexec --python-exit-code 1 -P Antar
 blender -b "$OUT/step218.blend" --disable-autoexec --python-exit-code 1 -P Antares/scripts/lamplip.py -- gates "$OUT/study.blend"
 ```
 
+Step 220 uses Step 219. It rebuilds the aft curve of each door mirror
+from the original sections. `ctl_s218` in `mirrorform.json` retains
+the earlier loft for comparison; `cand` now includes the rounded join.
+
+```sh
+git show 6ffcfde:Antares/Exterior-study.blend > "$OUT/step219.blend"
+blender -b "$OUT/step219.blend" --disable-autoexec --python-exit-code 1 -P Antares/scripts/mirrorform.py -- aft-join "$OUT/study.blend"
+```
+
 ## Status
+
+**Door mirrors:** [Step 219 and Step 220, both sides and neutral grey](views/r20/mirrors-c56.png).
+The outer wall now rounds into the rim without the dip that made the
+reflection jog. The glass, rim and mounts are unchanged.
 
 **Rear lamps:** [Both profiles, neutral grey and rear three-quarter](views/r20/lamps-c55.png).
 The pointed ends below the lamps are gone. The outline still extends
@@ -584,7 +597,7 @@ Previous variant: Step 190 at `84e0827`.
 
 The [R65 lamps](views/r20/lamps-c3.jpg) are unchanged: the hard round disc that read as a sticker on each headlamp lens is gone (the reflector bowl now fades in softly and barely shows), both lamps match, and each indicator shows five soft shaded ribs instead of ten hard lines, as in the owner's photographs. No shape changed. Still wrong: at whole-car size the lenses read as pale panels rather than clear glass over a reflector.
 
-The [R65 mirrors](views/r20/mirror-c3.jpg) and [exhaust tip](views/r20/exhaust-c3.jpg) are unchanged: each door mirror housing is 2.7 mm longer (about 8.5 cm on the real car) and reaches forward into the window corner as a rounded pod, as in the owner's side photograph; its height and outer edge are unchanged, so it stays inside the front photograph's outline. The exhaust tip is satin steel with a dark bore instead of a near-white tube. Still wrong: seen from behind, the mirror housings are about 7 % narrower than in the photograph.
+The [R65 mirror length](views/r20/mirror-c3.jpg) and [exhaust tip](views/r20/exhaust-c3.jpg) are unchanged: each door mirror housing is 2.7 mm longer (about 8.5 cm on the real car) and reaches forward into the window corner as a rounded pod, as in the owner's side photograph; its height and outer edge are unchanged, so it stays inside the front photograph's outline. The exhaust tip is satin steel with a dark bore instead of a near-white tube. Still wrong: seen from behind, the mirror housings are about 7 % narrower than in the photograph.
 
 The [R65 finish](views/r20/finish-c2.jpg) is unchanged: the headlamp lenses read as clear glass with a thin bright rim and no stepped tone edges, the indicators are clear, the shut lines are fine dark lines as dark as in the owner's side photograph instead of inked on, and the wheel arch lips no longer carry a bright ring. No shape changed. Still wrong: the headlamps lack the photographs' dark reflector detail.
 
