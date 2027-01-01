@@ -19006,3 +19006,60 @@ means are 39.4 and 39.5, colour errors 2.49 and 2.54.
 
 **Source:** `Exterior-study.blend`, 67,241,947 bytes. SHA-256:
 `d9b6defa37d05fc11c917b4b27d1ae83ed85893e5d57432fb3ca0d6a43cc94fe`.
+
+## Step 199: outer rear pillars and quarter-window trim (R74)
+
+[Step 198 left, Step 199 right](views/r20/pillars-c21.jpg). The owner's
+rear reference and two oblique photographs show excess width outside
+the rubber. Widening the glass again would move the wrong edge. The
+upper chrome, painted shoulder and lower quarter-window turn now move
+inward together, without changing the height or length of the opening.
+Maximum changes per side: chrome 0.405 mm (1.28 cm full size), body
+0.249 mm (0.79 cm), quarter panel 0.148 mm (0.47 cm).
+
+`backlight.py` uses a sloping section across the pillar, a shared
+linear slope at the upper trim joint and a separate taper at the foot.
+A wider inset thinned the metal; lifting the panel to compensate left
+glare or gave back most of the outline gain. Neither is in this file.
+
+| Same-camera comparison | Step 198 | Step 199 |
+| --- | ---: | ---: |
+| Owner's rear outline, half-width RMS, eight rows | 3.12 px | 2.17 px |
+| Independent rear photo, painted band RMS, four rows | 16.09 px | 8.49 px |
+| Low-view dips, three angles | 3.33 / 1.13 / 1.01 px | 1.95 / 1.08 / 0.86 px |
+
+The independent view is rolled. Compare both sides at each row, not
+just the nearer chrome. On rows 320, 350, 385 and 420 the half-width
+decreases by 7.29, 8.72, 8.26 and 8.03 px. The largest departures
+from separate cubic fits across all 101 rows are 1.24 and 1.47 px.
+Use the outermost projected edge: an inside-out ray search can stop
+at a gap behind the trim. Doubling the inset overshoots the top row
+by 2.02 px and produces a 2.91 px right-side departure. The owner's
+rear width check alone would not reject that control.
+
+The first taper ended too abruptly just below row 420. Extending it
+from 0.31 mm to 1.86 mm (0.98 to 5.88 cm full size) moves only the
+lower chrome. Over rows 400–460 the largest change in outline slope
+against Step 198 is 0.23 / 0.21 px per row, left / right. Over rows
+400–440 the local cubic errors are 0.14 / 0.15 px. The short taper
+and a 0.66 mm intermediate taper failed on the right at 0.93 and
+0.48 px per row respectively (limit 0.35).
+
+**Reopened file.** All 79 other meshes, including the complete seal,
+the recess and filler shut, retain their positions, materials and UVs.
+The two straight rows, the original strict contact pairs, the side
+outline and the roof outline are unchanged. No collapsed or reversed
+triangles. Across 1,518 matched lateral sections no span fell below
+the lesser of 0.8 mm (2.53 cm full size) and its previous value. All
+ten studio contrast checks passed. The saved views match the preview
+pixel for pixel.
+
+**Still visible.** The painted band is still wide near the bottom in
+the independent rear view. In the oblique views the fixed surround
+itself forms part of the far outline. Some projected far strips were
+already below 1 px in Step 198; neither far outline moved. The dark
+recess remains opaque and the reflection behind the straight lower
+edge remains open.
+
+**Source:** `Exterior-study.blend`, 67,262,971 bytes. SHA-256:
+`58054a86aebbf192bff17a32b0fd91ba30ab19b08f3f37b2a353410e324a710e`.

@@ -228,7 +228,20 @@ blender -b "$OUT/step197.blend" --disable-autoexec --python-exit-code 1 -P Antar
 Like the other `Shut gap` ribbons, `filler_shut` is a display-only
 surface. Exclude it from printable shells.
 
+For Step 199 use the same environment and the unmodified Step 198 study:
+
+```sh
+git show d119122:Antares/Exterior-study.blend > "$OUT/step198.blend"
+blender -b "$OUT/step198.blend" --disable-autoexec --python-exit-code 1 -P Antares/scripts/backlight.py -- "$OUT/study.blend" "$OUT/pillars.json"
+```
+
 ## Status
+
+**Round 21, R74 outer pillars:** [Step 198 beside Step 199](views/r20/pillars-c21.jpg).
+The outer chrome and adjoining metal sit closer to the rear opening.
+The complete rear seal, its straight lower edge and the dark recess
+are unchanged. The comparison is of the exterior, not a view through
+the cabin.
 
 **Round 21, R73–R74 rear opening and finish:** [Step 197 beside Step 198](views/r20/finish-c20.jpg).
 The upper window is wider, with a higher header and a broader rubber edge.

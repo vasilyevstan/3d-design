@@ -1,4 +1,4 @@
-"""Shape the rear opening and both pillars from Step 195, or finish Step 197."""
+"""Shape the opening from Step 195, finish Step 197, or fair the outer pillars of Step 198."""
 import hashlib
 import json
 from pathlib import Path
@@ -17,6 +17,7 @@ from scipy.spatial import cKDTree
 
 SOURCE = '0de711841b33f26b91e3606f32e7c632c5afcfb803595a9b44952d7043f0c04c'
 STEP197 = '1822558b2baeb3baefd7acf7a5242b44a0b1ca742d26ee945ceb9723c546372a'
+STEP198 = 'd9b6defa37d05fc11c917b4b27d1ae83ed85893e5d57432fb3ca0d6a43cc94fe'
 
 
 def opening(mesh):
@@ -181,12 +182,41 @@ def finish(mask):
     return result
 
 
+def outer_pillar(p, part):
+    x, y, z = p.T
+    a = np.abs(y)
+
+    def roll(v, width):
+        t = np.clip(v / width, 0, 1)
+        return np.maximum(v - width, 0) + width * t**3 * (1 - .5 * t)
+
+    # Sloping section datum outside the fixed tub and rear seal.
+    s = a + .51 * (z - 39) - .075 * (x - 33) - 19.16
+    start = .883 + .158 * ease(33.45, 32.1, x) + .30 * ease(35.95, 34.2, z)
+    # Carry both outer edges around the turn without pulling in the thin lower return.
+    start -= .21 * ease(72.58, 73.18, x + z) * ease(38.65, 39.28, x) * ease(31.60, 33.46, z)
+    band = .265 + .14 * ease(39.4, 35.2, z)
+    strip = .74 * (roll(s - start, .085) - roll(s - start - band / .74, .085))
+    foot = ease(30.04, 33.8, z) * ease(45.7, 42.5, x)
+    # One affine landing across the interleaved upper body and trim faces.
+    joint = .18 * roll(s - .936 - .105 * ease(30.8, 31.54, x), .04) * ease(27.62, 28.32, x)
+    top = ease(30.79, 32.54, x)
+    inset = foot * ((1 - top) * joint + top * strip)
+    crown = roll(a + .48 * (z - 41) - 19.49 - .055 * ease(29.15, 29.78, x), .055)
+    seat = .68 * crown * ease(23.1, 24.45, x) * ease(30.6, 28.0, x) * ease(39.05, 40.1, z)
+    return p - np.column_stack((0 * x, np.sign(y) * (inset + seat), 0 * z))
+
+
 def main(out, report):
     source = Path(bpy.data.filepath)
     if len({source.resolve(), Path(out).resolve(), Path(report).resolve()}) != 3:
         raise ValueError('Use separate input, output and report files')
     digest = hashlib.sha256(source.read_bytes()).hexdigest()
-    if digest == STEP197:
+    if digest == STEP198:
+        mask = studio_mask()
+        result = {name: edit(bpy.data.objects[name], mask, outer_pillar, preserve_encoding=True)
+                  for name in ('body', 'dlo_chrome', 'quarter_panel')}
+    elif digest == STEP197:
         result = finish(studio_mask())
     elif digest == SOURCE:
         shape = opening(bpy.data.objects['rear surround'].data)
@@ -194,7 +224,7 @@ def main(out, report):
         result = {name: edit(bpy.data.objects[name], mask, shape, preserve_encoding=True)
                   for name in ('body', 'tub', 'rear surround')}
     else:
-        raise ValueError('Use the unmodified Step 195 or Step 197 study')
+        raise ValueError('Use the unmodified Step 195, 197 or 198 study')
     print('OPENING', result)
     bpy.ops.wm.save_as_mainfile(filepath=out, compress=True)
     Path(report).write_text(json.dumps(result, indent=2))
