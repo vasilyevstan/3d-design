@@ -364,7 +364,20 @@ git show e394722:Antares/Exterior-study.blend > "$OUT/step214.blend"
 blender -b "$OUT/step214.blend" --disable-autoexec --python-exit-code 1 -P Antares/scripts/paint2.py -- rear-seam "$OUT/study.blend"
 ```
 
+Step 216 uses Step 215. It seats the painted body against the lid at
+the outer end of each rear lamp:
+
+```sh
+git show bc7c991:Antares/Exterior-study.blend > "$OUT/step215.blend"
+blender -b "$OUT/step215.blend" --disable-autoexec --python-exit-code 1 -P Antares/scripts/lidfinish.py -- "$OUT/study.blend" "$OUT/returns.json"
+```
+
 ## Status
+
+**Round 21, R73–75 outer lamp ends:** [Step 215 and Step 216 in paint and grey](views/r20/return-c49.png).
+The pale dot and broken line beside each lamp disappear at normal
+resolution. A separate gap over the silver strip remains farther
+around each corner in the low view.
 
 **Round 21, R73 rear bumper:** [Step 214 and Step 215, with close-ups](views/r20/seam-c48.png).
 The narrow reflection below the bright strip now crosses the centre

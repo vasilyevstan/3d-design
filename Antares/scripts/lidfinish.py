@@ -25,6 +25,7 @@ STEP209 = 'f4182b5d3008d050e80f09d1d9f36da95e46b5edf01a01a95428486a137fd059'
 STEP211 = 'bd9d67a5e27620153472917d3165c78bd78c51e15ecf9156e9a4ffbc93d61f6b'
 STEP212 = '4e1224b3cc0f8febf3ff1645a91d9de68974763848a6157bb3d73ac309c76a9b'
 STEP213 = 'abac47280b60257df46e29b16e0bae5f3ba052ad49aa54fb33becd832034eefa'
+STEP215 = '0a25eb3213024b1048c7415d7c7bd1f1b38a2b1dfcc999d42a1e2d76a7f29b61'
 ROLL_COS = np.sqrt(.5)
 
 
@@ -163,19 +164,33 @@ def deck_field(skin):
     return fair
 
 
-def lamp_returns(mesh, skin):
+def lamp_returns(mesh, skin, seat=False):
     p = arr(mesh, 'vertices', 'co', len(mesh.vertices), k=3)
     x, y, z = p.T
     ids = np.flatnonzero((x > 65.9) & (x < 67.33) & (abs(y) > 25) & (abs(z - 27.27) < .0001))
     q = p.copy()
-    for j in ids:
-        side = np.sign(y[j])
-        hit, v, _, _ = skin.ray_cast((x[j], side * 30, 27.271), (0, -side, 0), distance=6)
-        if not hit:
-            raise ValueError('Missing lid edge over lamp return')
-        q[j, 1] = v.y - side * .003
-    move = float(np.max(np.abs(q[ids, 1] - y[ids])))
-    if len(ids) != 28 or move > .21:
+    if seat:
+        # Carry the end of the horizontal return down the short vertical joint.
+        end = ids[x[ids] < 65.94]
+        lower = np.flatnonzero((abs(x - 65.93315) < .0001) & (abs(abs(y) - 25.9594) < .0001)
+                               & (abs(z - 27.09718) < .0001))
+        if len(end) != 2 or len(lower) != 2:
+            raise ValueError('Missing lamp return corners')
+        q[ids, 1] += np.sign(y[ids]) * .0043
+        q[end, 0] -= .016
+        q[end, 1] = y[end] + np.sign(y[end]) * .014
+        q[lower, 0] -= .0165
+        q[lower, 1] += np.sign(y[lower]) * .0185
+        ids = np.r_[ids, lower]
+    else:
+        for j in ids:
+            side = np.sign(y[j])
+            hit, v, _, _ = skin.ray_cast((x[j], side * 30, 27.271), (0, -side, 0), distance=6)
+            if not hit:
+                raise ValueError('Missing lid edge over lamp return')
+            q[j, 1] = v.y - side * .003
+    move = float(np.linalg.norm(q[ids] - p[ids], axis=1).max())
+    if len(ids) != (30 if seat else 28) or move > (.025 if seat else .21):
         raise ValueError('Unexpected lamp return profile')
     faces = arr(mesh, 'loop_triangles', 'vertices', len(mesh.loop_triangles), np.int32, 3)
     faces = faces[np.isin(faces, ids).any(1)]
@@ -590,7 +605,9 @@ def main(out, report):
         raise ValueError('Use separate input, output and report files')
     digest = hashlib.sha256(source.read_bytes()).hexdigest()
     skin = bpy.data.objects['boot_skin']
-    if digest in (STEP209, STEP211, STEP212, STEP213):
+    if digest == STEP215:
+        result = dict(body=lamp_returns(bpy.data.objects['body'].data, skin, seat=True))
+    elif digest in (STEP209, STEP211, STEP212, STEP213):
         result = dict(boot_skin=finish_shoulders(skin, digest))
     elif digest == STEP200:
         deck = edit(skin, studio_mask(), deck_field(skin), preserve_encoding=True)
@@ -604,7 +621,7 @@ def main(out, report):
         if max(result['boot_skin']['max_mm']) > .15:
             raise ValueError('Shoulder displacement exceeded 0.15 mm')
     else:
-        raise ValueError('Use the unmodified Step 194, 200, 209, 211, 212 or 213 study')
+        raise ValueError('Use the unmodified Step 194, 200, 209, 211, 212, 213 or 215 study')
     print('LID', result)
     bpy.ops.wm.save_as_mainfile(filepath=out, compress=True)
     Path(report).write_text(json.dumps(result, indent=2))

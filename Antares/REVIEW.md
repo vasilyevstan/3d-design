@@ -19866,3 +19866,37 @@ an oblique view. Those trials are excluded.
 
 **Source:** `Exterior-study.blend`, 72,468,925 bytes. SHA-256:
 `0a25eb3213024b1048c7415d7c7bd1f1b38a2b1dfcc999d42a1e2d76a7f29b61`.
+
+## Step 216 — Body return beside each rear lamp (R73–75)
+
+[Low and oblique views, before and after](views/r20/return-c49.png).
+The pale dot beside the vertical trim was a sightline through the
+joint to the deck, not a paint fault. `lidfinish.lamp_returns` seats
+the horizontal edge and its short vertical end on each side. Only
+15 body vertices per side move, by at most 0.02479 mm (0.078 cm full
+size). Heights, lid, lamps, trim and paint coordinates stay fixed.
+
+**Reopened study.** In the low 72° views the brightest pixel in the
+slit falls from 84 / 83 to 29 / 28. On the right the neutral grey
+range narrows from 112–129 to 128–129. At quarter-pixel spacing the
+wider right crop drops from 63 exposed samples to one, and the two
+nearby 65° crops from 41 each to zero. The projected gap in the
+right crop falls from 4.141 to 0.019 square pixels. This is not a
+watertight joint. In the oblique view the largest adjacent brightness
+step along the dotted line falls from 15 to 2.
+
+The owner's rear view has a local outward shift of at most 0.123 px
+on the right outline and none on the left. Reducing the seating
+distance reopened more of the slit. The largest face turn is 4.67°.
+There are no new intersections; a deliberately displaced corner
+creates 30. All seven sets of contact pairs, the 5,301 lid boundary
+points, the straight sill, cabin sightline and bumper highlight are
+unchanged. The 31 matched views have no change of two or more levels
+outside the affected triangles and all ten studio checks pass.
+
+**Separate opening.** Farther around each corner, eight pixel-centre
+rays in the low 65° view still reach the tub above the lamp. Extending
+the painted edge there folded triangles and was rejected.
+
+**Source:** `Exterior-study.blend`, 72,479,350 bytes. SHA-256:
+`39d466e06151e701d55903d4b7b9318a7c2c945443b4480871416d6d155a1d02`.
