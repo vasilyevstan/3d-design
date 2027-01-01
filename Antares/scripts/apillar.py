@@ -1,6 +1,9 @@
 """R52-05 A-pillar seal turn and roof silhouette kink.  Three flags, each ships on its own; cand = sil + arc.
 
     Blender -b Exterior-study.blend --python-exit-code 1 -P apillar.py -- build OUT.blend MODE
+    Blender -b STEP226.blend --python-exit-code 1 -P apillar.py -- terminal OUT.blend
+
+terminal: fair the two painted ends of the roof shut on the open-window study, without replaying the glass work.
 
 MODE: base | sil | arc | cand | rim | ctl_slit | ctl_see | ctl_out | ctl_open | ctl_spike
       | ctl_rimbase | ctl_rimvert | ctl_rimface | ctl_rimcov | ctl_rimstep
@@ -1036,8 +1039,68 @@ def rim_front_gate(TRc):
     return dict(**out, ok=bool(ok))
 
 
+def terminal_fair(obj):
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from backlight import arr, studio_mask, update_paint
+
+    m = obj.data
+    cfg = CFG['terminal69']
+    rows = np.asarray(cfg['points'], dtype=np.float32)
+    ids = rows[:, :2].T.astype(np.int32).ravel()
+    if len(np.unique(ids)) != 40 or np.isin(ids, cfg['pinned']).any() or not obj.matrix_world.is_identity:
+        raise ValueError('Unexpected roof terminal footprint')
+
+    def mirror(xyz):
+        return np.vstack((xyz, xyz * [1, -1, 1])).astype(np.float32)
+
+    p = arr(m, 'vertices', 'co', len(m.vertices), np.float32, 3)
+    before, after = mirror(rows[:, 2:5]), mirror(rows[:, 5:])
+    travel = np.linalg.norm(after - before, axis=1)
+    if not np.array_equal(p[ids], before) or not np.all((travel > 0) & (travel <= .06)):
+        raise ValueError('Unexpected roof terminal positions')
+
+    faces = arr(m, 'loop_triangles', 'vertices', len(m.loop_triangles), np.int32, 3)
+    moved = np.zeros(len(p), bool)
+    moved[ids] = True
+    hit = moved[faces].any(1)
+    mat = arr(m, 'loop_triangles', 'material_index', len(faces), np.int32)
+    if hit.sum() != 116 or any(m.materials[i].name != 'Matte' for i in np.unique(mat[hit])):
+        raise ValueError('Roof terminal reached a protected face')
+    t = faces[hit]
+    p[ids] = after
+    a, b, c = p[t].astype(float).transpose(1, 0, 2)
+    normal = np.cross(b - a, c - a)
+    outward = -.22 * normal[:, 0] + .60 * np.sign(a[:, 1]) * normal[:, 1] + .77 * normal[:, 2]
+    if not np.all(outward > 0):
+        raise ValueError('Folded roof terminal')
+
+    # A moved triangle affects the normals at all three vertices, not just the moved ones.
+    lv = arr(m, 'loops', 'vertex_index', len(m.loops), np.int32)
+    starts = arr(m, 'polygons', 'loop_start', len(m.polygons), np.int32)
+    sizes = arr(m, 'polygons', 'loop_total', len(m.polygons), np.int32)
+    active = np.isin(lv, np.unique(t))
+    fan = np.repeat(np.logical_or.reduceat(active, starts), sizes)
+    m.vertices.foreach_set('co', p.ravel())
+    m.update()
+    update_paint(obj, studio_mask(), fan)
+    bpy.context.view_layer.update()
+    print('Roof terminals: moved', len(ids), 'peak mm', travel.max(), flush=True)
+
+
 def main():
     a = sys.argv[sys.argv.index('--') + 1:]
+    if a[:1] == ['terminal']:
+        import hashlib
+
+        if len(a) != 2:
+            raise SystemExit(__doc__)
+        out = Path(a[1]).resolve()
+        source = '606fd37aa5b7473f647a71945c24dea6f89a0d94621327a49a70998be6b5ca14'
+        if out.suffix != '.blend' or out.exists() or hashlib.sha256(Path(bpy.data.filepath).read_bytes()).hexdigest() != source:
+            raise ValueError('Use Step 226 and a new output file')
+        terminal_fair(bpy.data.objects['body'])
+        bpy.ops.wm.save_as_mainfile(filepath=str(out), compress=True)
+        return
     if a[0] != 'build': raise SystemExit(__doc__)
     out = Path(a[1]).resolve(); mode = a[2]; flags = set(a[3:])
     if mode not in MODES: raise SystemExit('unknown mode ' + mode)

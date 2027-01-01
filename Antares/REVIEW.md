@@ -20438,3 +20438,100 @@ match the independent build.
 
 **Source:** `Exterior-study.blend`, 72,443,756 bytes. SHA-256:
 `606fd37aa5b7473f647a71945c24dea6f89a0d94621327a49a70998be6b5ca14`.
+
+### Handle plate trial after Step 226 — not applied
+
+The owner's photographs suggest a lower corner radius near 1.00 mm
+(3.16 cm full size) on the backing plates. Rebuilding the original
+0.45 mm radius reproduced both handles exactly. A 0.46 mm control
+changed the geometry, confirming that the comparison detects a small
+change in radius.
+
+Rounding just the lower corners to 1.00 mm also moved the join with
+the black levers by 0.0061 mm at the front and 0.0069 mm at the rear
+(0.019 and 0.022 cm full size). Both exceed the 0.002 mm limit on
+lever movement. The plates and the projecting levers remain unchanged.
+
+### Whole-car metal review on Step 226 (R76)
+
+[Marked paint and grey crops](views/r20/metal-review-c70.png) ·
+[Reflection bands from the physical surface](views/r20/metal-bands-c70.png)
+
+The metal is **not uniformly smooth**. The main panels read well.
+The most visible interruptions are where panels turn into the lamps,
+window openings and adjacent panels. The shape critic compared the
+owner's photographs with paint and neutral grey views. Additional
+overhead, straight front, cowl, low sill and high rear views checked
+the areas hidden in the three-quarter views.
+
+| Priority | Area | Finding |
+|---|---|---|
+| High | Front bumper below both lamp corners | The reflection doubles back on a pinched shelf. The split is also visible in grey. A local patch previously transferred the break towards the plate. |
+| High | Upper wings beside the bonnet shut | The hollow above each lamp is still present. The earlier 0.167 mm sag (0.53 cm full size) is distinct from the repaired highlight over the wheel. The rejected fills are not in this model. |
+| High | Rear pillars, outer deck and upper quarters | The reflection pinches at both lower window corners and breaks along the shoulder. Across the 7 mm chord from x 49.5 to 56.5, the outer deck sits up to 0.162 mm (0.51 cm full size) below it. Median depth on each side is about 0.142 mm (0.45 cm). Not all of that curvature should be removed. Preserve the lid shut and straight window edge. |
+| High | Front pillars at the roof | A mirrored white spot comes from folded painted faces, not the rubber. See Step 227. |
+| Medium | Lower rear bumper | The lower edge undulates and the corners look slightly faceted from below. The bright strip itself runs cleanly. |
+| Medium | Rear bonnet corners and cowl | Uneven reflections ahead of the pillars. Keep the intentional transverse shut; its depth is not a measure of a dent. |
+| Low | Roof near the rear header | At x 21.5–26, the longitudinal slope briefly reverses by 0.85° at 7.45 mm off centre and 1.45° at 13.95 mm. Visible under stripes, not as a dent in studio views. |
+| Low | Bright trim | Slight width variation at the mirror base and rear quarter-window bend. The long chrome runs, exhaust and rim outlines read cleanly. The wheel openings still have slightly uneven inner highlights. |
+
+**Leave alone:** the broad door skins, lower sill runs, central bonnet,
+grille header, roof crown, sunroof perimeter, upper pillar flanks,
+mirror shells, fuel flap outline and boot centre. The crease below
+the windows, door gaps, rub strips and trailing lip are deliberate.
+The rise just aft of the rear door is in the quarter, not a step
+between the door panels.
+
+**How to read the bands.** Five orthographic first-hit scans at
+0.1 mm spacing give 3,003,200 rays. Slope comes from the depth of
+the visible surface, not the shading normals. Compare 0.4 mm chords
+spaced 0.2 mm apart, excluding gaps, steep returns and changes of
+part. The 95th percentile of the larger of the two axial turns is
+0.07° on the central front door, 0.08° on the rear door, 0.23° on
+the boot centre and 0.29° on the bonnet centre. These describe the
+sampled areas, not a tolerance for a corner. A smooth radius can
+turn steeply; a broken reflection and an unintended reversal are
+more informative than the largest angle in a box.
+
+### Step 227: painted roof groove ends above the windscreen
+
+[Whole car and four views of the corners](views/r20/terminal-c69.png)
+
+The owner's photographs show a continuous turn from pillar to roof.
+On the study, one triangle each side faced back into the corner.
+Fourteen edges turned through more than 45°, the worst through 85.16°.
+This produced a white dot on each painted corner, separate from the
+rubber edge. The repair changes the surface, not the light or the seal.
+
+| Fit | Vertices moved | Result |
+|---|---:|---|
+| Free outline | 42 | One bright sample left, but the outline moved 0.223 px. At (1089, 103) the first channel changed from 223 in grey and 221 in paint to 232 in both. Rejected. |
+| Three pairs fixed | 36 | Outline held, but 40 bright samples remained, including 13 in one front view with peak 181. Rejected. |
+| Outline pair fixed | 40 | Hold 54594 and 398545. Two bright samples left across the six original views, down from 84 above 125. Peak 140, down from 191. The additional low view went from five to one, peak 141. |
+
+`apillar.py terminal` reads the 20 paired positions in `apillar.json`.
+The coordinates are the single-precision result of fitting triangle
+directions with area, turn and travel limits. Storing the solution
+avoids small differences between numerical libraries. The generator
+checks the Step 226 input, reflects the fit exactly and updates only
+the local paint mapping. Peak travel is 0.05004 mm (0.16 cm full size).
+All 116 affected triangles face out. No edge at or below 30° crossed
+30°, none now exceeds 45° and no triangles newly cross.
+
+The independent fit, generated file and packed study match in
+coordinates, triangles, sharp flags, encoded and decoded normals and
+paint coordinates. The remaining 81 meshes, 11 cameras, rear opening,
+boot boundary and all 21 sets of contacts are unchanged. The local
+480 contacts comprise 467 with the surround and 13 with the tub.
+A 0.01 mm lift at the seal was rejected. The 71 frames in 39 views
+show no silhouette changes, new holes, change outside the repair or
+new samples above 150 rising more than 15. All 16 reopened previews
+match with identical camera clipping. The protected pixel is unchanged;
+two neighbouring grey pixels differ from Step 226 by one level in
+three channels in total, identically in the independent fit.
+
+**Still open:** about 1.5 mm (4.7 cm full size) of the groove remains
+painted before the dark line starts. Four turns per side of 31.52°,
+35.80°, 31.64° and 32.46° remain by the fixed seal. Some nearly flat
+edges retain their original sharp flags. The lining streaks and the
+bead at the outer edge of the seal are separate from this repair.

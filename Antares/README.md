@@ -452,7 +452,20 @@ git show 57d076e:Antares/Exterior-study.blend > "$OUT/step225.blend"
 blender -b "$OUT/step225.blend" --disable-autoexec --python-exit-code 1 -P Antares/scripts/bootskin.py -- filler-seat "$OUT/study.blend"
 ```
 
+Step 227 reshapes the painted ends of the roof grooves above the
+windscreen pillars. Use the same `ANTARES_BPYLIB` and a new output.
+
+```sh
+git show 5276dad:Antares/Exterior-study.blend > "$OUT/step226.blend"
+blender -b "$OUT/step226.blend" --disable-autoexec --python-exit-code 1 -P Antares/scripts/apillar.py -- terminal "$OUT/study.blend"
+```
+
 ## Status
+
+**Roof corners:** [Paint and grey, both sides](views/r20/terminal-c69.png).
+The white flash at each front pillar is gone. The seal and lining
+are unchanged. The [whole-car surface review](views/r20/metal-review-c70.png)
+also shows the wing, bumper and rear shoulder issues still open.
 
 **Fuel flap:** [Right rear quarter in paint and neutral grey, with four close-ups](views/r20/filler-c67.png).
 The shut line now follows the surrounding metal instead of dipping
