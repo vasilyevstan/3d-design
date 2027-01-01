@@ -1,4 +1,4 @@
-"""Rear opening, finish, outer pillars and lined sightline from Steps 195, 197, 198 and 199."""
+"""Rear opening, finish, pillars, lined sightline and quarter-window returns."""
 import hashlib
 import json
 from pathlib import Path
@@ -19,6 +19,7 @@ SOURCE = '0de711841b33f26b91e3606f32e7c632c5afcfb803595a9b44952d7043f0c04c'
 STEP197 = '1822558b2baeb3baefd7acf7a5242b44a0b1ca742d26ee945ceb9723c546372a'
 STEP198 = 'd9b6defa37d05fc11c917b4b27d1ae83ed85893e5d57432fb3ca0d6a43cc94fe'
 STEP199 = '58054a86aebbf192bff17a32b0fd91ba30ab19b08f3f37b2a353410e324a710e'
+STEP201 = '801632b448faab6030634633c52da7599e95848048f09c81fda6ea75204c611b'
 
 
 def opening(mesh):
@@ -310,12 +311,42 @@ def open_sightline():
     return dict(vertices=len(result.vertices), faces=count, lined=int((mi == slot).sum()))
 
 
+def quarter_returns(mesh):
+    from lidfinish import area_vectors
+
+    # Step 201: the inboard graphite vertex of each 11-point trim section.
+    # Minimum insets covering the daylight slit in both registered rear views.
+    inset = np.array([.0055, .0176, .0310, .0439, .0497, .0416, .0340, .0252, .0184])
+    left = 5027 + 11 * np.arange(len(inset))
+    right = 15796 + 11 * np.arange(len(inset))
+    p = arr(mesh, 'vertices', 'co', len(mesh.vertices), k=3)
+    if not np.array_equal(p[left], p[right] * [1, -1, 1]):
+        raise ValueError('Asymmetric quarter-window returns')
+    faces = arr(mesh, 'loop_triangles', 'vertices', len(mesh.loop_triangles), np.int32, 3)
+    active = np.isin(faces, np.r_[left, right]).any(1)
+    if any(mesh.materials[mesh.loop_triangles[i].material_index].name != 'Graphite'
+           for i in np.flatnonzero(active)):
+        raise ValueError('Unexpected bright trim on the inner return')
+    q = p.copy()
+    q[left, 1] += inset
+    q[right, 1] -= inset
+    q = q.astype(np.float32)
+    f = faces[active]
+    if not np.all((area_vectors(p, f) * area_vectors(q, f)).sum(1) > 0):
+        raise ValueError('Folded or collapsed quarter-window return')
+    mesh.vertices.foreach_set('co', q.ravel())
+    mesh.update()
+    return dict(moved=2 * len(inset), max_mm=float(np.abs(q - p).max()))
+
+
 def main(out, report):
     source = Path(bpy.data.filepath)
     if len({source.resolve(), Path(out).resolve(), Path(report).resolve()}) != 3:
         raise ValueError('Use separate input, output and report files')
     digest = hashlib.sha256(source.read_bytes()).hexdigest()
-    if digest == STEP199:
+    if digest == STEP201:
+        result = {'dlo_chrome': quarter_returns(bpy.data.objects['dlo_chrome'].data)}
+    elif digest == STEP199:
         result = {'tub': open_sightline()}
     elif digest == STEP198:
         mask = studio_mask()
@@ -329,7 +360,7 @@ def main(out, report):
         result = {name: edit(bpy.data.objects[name], mask, shape, preserve_encoding=True)
                   for name in ('body', 'tub', 'rear surround')}
     else:
-        raise ValueError('Use the unmodified Step 195, 197, 198 or 199 study')
+        raise ValueError('Use the unmodified Step 195, 197, 198, 199 or 201 study')
     print('OPENING', result)
     bpy.ops.wm.save_as_mainfile(filepath=out, compress=True)
     Path(report).write_text(json.dumps(result, indent=2))

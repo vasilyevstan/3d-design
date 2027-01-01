@@ -19152,3 +19152,38 @@ the local grey peaks. Both are excluded.
 
 **Source:** `Exterior-study.blend`, 64,846,641 bytes. SHA-256:
 `801632b448faab6030634633c52da7599e95848048f09c81fda6ea75204c611b`.
+
+## Step 202: daylight at the lower quarter-window returns (R74)
+
+[Step 201 left, Step 202 right](views/r20/returns-c24.jpg). The first
+row shows the rear opening. Below it are the two outer edges in the
+second rear camera, then the right edge in grey.
+
+**Cause and correction.** The white marks were background visible
+between the graphite backing and the body. Moving the painted edge to
+0.003 mm inside the backing still left a 0.013 px opening between
+stations. Instead, `backlight.py` brings the nine inner return points
+on each side inward by up to 0.0497 mm (0.16 cm full size). Only
+graphite faces touch these points. The silver strip does not move.
+
+**Reopened file.** Measuring the projected trim and paint separately
+at eighth-row intervals avoids mistaking the inner paint edge for
+the silhouette. The widest gaps were 0.428 px on both sides in the
+direct view and 0.988 / 1.153 px in the second camera. All four are
+closed. A separate ray sweep at 0.05 px spacing went from 47 / 47 and
+236 / 310 background hits to zero. Both side silhouettes are unchanged.
+The other 81 meshes, both straight sill rows and the clear view through
+the cabin (centre rows 69–125) stay fixed. The 1,115 rear contact pairs
+and the 184 pairs in a separate trim check spanning x 36–42 retain
+their identities. All ten studio checks pass.
+
+**Not included.** Two local fills reduced the dip behind the chrome
+but introduced a crease. The painted pillar still has uneven highlights:
+a cubic surface fit improved the oblique paint variation by only 8%
+and lost a wall sample. A wider fit with a 0.03 mm cap (0.09 cm full
+size) preserved the samples but fell short of the 25% improvement
+in all three cameras. Neither fit is in the study. The outer corner
+smudges and the lower pillar width in the second rear view remain open.
+
+**Source:** `Exterior-study.blend`, 64,846,316 bytes. SHA-256:
+`eb955bf51ab376012b690c94ad086ef64de7931d86a24cfc3b05716346a0ec02`.

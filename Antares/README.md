@@ -249,7 +249,19 @@ git show 8c97128:Antares/Exterior-study.blend > "$OUT/step200.blend"
 blender -b "$OUT/step200.blend" --disable-autoexec --python-exit-code 1 -P Antares/scripts/lidfinish.py -- "$OUT/study.blend" "$OUT/finish.json"
 ```
 
+For Step 202 use the same environment and the unmodified Step 201 study:
+
+```sh
+git show bf44f69:Antares/Exterior-study.blend > "$OUT/step201.blend"
+blender -b "$OUT/step201.blend" --disable-autoexec --python-exit-code 1 -P Antares/scripts/backlight.py -- "$OUT/study.blend" "$OUT/returns.json"
+```
+
 ## Status
+
+**Round 21, R74 quarter-window returns:** [Step 201 beside Step 202](views/r20/returns-c24.jpg).
+The dark backing now closes the daylight slits between the trim and
+both rear pillars. The silver edge, painted panels and rear opening
+stay in place. The close-ups show the change in gloss and grey.
 
 **Round 21, R73 rear finish:** [Step 200 beside Step 201](views/r20/finish-c23.jpg).
 The lid now has a smoother reflection behind the straight window edge.
