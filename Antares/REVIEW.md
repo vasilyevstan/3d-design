@@ -19253,3 +19253,20 @@ pairs are unchanged. All ten studio checks pass.
 
 **Source:** `Exterior-study.blend`, 64,846,878 bytes. SHA-256:
 `3c28863cf2f7aa07538cf71d1bd59c50062af675dabc170944b3fb647ff664c8`.
+
+### Follow-up: pillar face and upper corners deferred (R73, R74)
+
+Step 204 remains the model. The painted pillars still show uneven
+reflections. Smoothing the outer face and moving its backing introduced
+a glint beside the chrome, changed eight contact pairs and failed 83 of
+1,744 section checks. The smaller fallback was not built: its forecast
+fell short of the required 25% reduction in variation in all three views.
+
+Both rear photographs put the turn from roof to pillar about
+0.35–0.46 mm too far out on each side (1.1–1.5 cm full size). Moving
+the roof edge, returns and trim together exposed a strip in the low
+view and lost 250 contact pairs while adding 206. Moving only the
+upper trim preserved all 3,943 pairs and reduced the local outline
+step from 1.56 to 0.76 pixels. It barely changed the overall corner
+and narrowed the silver strip at the roof joint, so neither trial
+replaced the published shape.
