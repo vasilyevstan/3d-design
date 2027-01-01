@@ -19564,3 +19564,61 @@ was 3.49° or less. No new thin faces; all ten finish checks pass.
 
 **Source:** `Exterior-study.blend`, 72,407,087 bytes. SHA-256:
 `e1c4acf3ba3f02b687ae396801e52e856de1c52453b376842f7aa82e169e358e`.
+
+## Step 209 — Lower rear pillars and side-window trim (R75)
+
+[Before the finish pass, Step 208 and Step 209](views/r20/finish-c36.jpg).
+The low views show a smoother transition into the shoulders. The
+upper turn of the rear opening and the waviness higher up the side
+trim remain visible. The front wing highlight stays continuous.
+
+**Metal.** `backlight.py` samples the outside skin on an inclined
+0.08 mm grid. It fits local quadratic sections along and across the
+pillar, then solves for the heights of the actual triangles. The two
+sides share displacements at matching points. The correction starts
+at x = 38 and reaches full strength at 42. Contact triangles and the
+seal seat stay fixed. The 4,506 changed vertices move at most 0.1183 mm
+(0.37 cm full size). Of 6,805 shared edges inside the patch, 358
+turned by at least 5° before, 56 after. Face rotation p99/peak was
+4.83°/5.12°. The largest signed shift averaged over a 2 mm Gaussian
+was 0.0131 mm on each side. A planted 0.05 mm bump with a 3 mm
+standard deviation read 0.0346 mm, above the 0.03 mm limit.
+
+**Finish.** The fitted sections do not supply paint normals. Each
+triangle contributes three area-weighted samples to a 0.5 mm Gaussian
+cut off at three standard deviations. Faces across a 30° fold are
+excluded. The result fades with the displacement mask. The saved
+normals agree with recomputation to 0.035°. Against independently
+smoothed geometry, the 99th percentile error across all 29,873 changed
+corners fell from 5.66°/4.94°/4.82° to 4.99°/4.67°/4.51° at scales
+0.25/0.5/0.89 mm. At 0.5 mm the count at least 3° off fell from
+2,301 to 1,267. An earlier spline trial looked smoother but increased
+that count from 4,786 to 13,594 on its own patch. It was discarded.
+
+**Low views.** With the mask inset 16 pixels from the edges, the
+65° ripple fell from 1.227/1.228 to 0.868/0.892. Keeping the new
+trim and the same normal calculation but restoring the old metal
+gave 1.242/1.246. Smoothed controls read 0.170/0.180; adding the
+test ripple gave 2.496/2.517. At 72° the result was 0.926/0.928,
+down from 1.224/1.245. The wider edge-inclusive measure at 65° was
+12.73/12.97. The one inherited roof-edge pair at 65° remains at
+5.44°; no 72° pair reaches 5°. The roof notch remains 0.391/0 px.
+
+**Trim.** Both backing points per section and the two outline anchors
+are fixed. The lower arc is solved across the visible profiles at
+stations 55–88. Peak movement was 0.0814 mm (0.26 cm full size),
+width change 0.0060 mm and face rotation p99/peak 4.63°/5.53°.
+Across four low views the largest one-pixel turns on profiles
+3/5/7/9 fell from 9.35°/8.03°/13.10°/13.90° to
+8.65°/7.68°/9.22°/3.85°. The trim uses automatic mesh normals.
+
+**Preserved.** Lower-outline movement in the two registered views
+was 0.0634/0.2808 px. The straight sill, roof returns, through-view,
+lining thickness and all seven contact sets are unchanged. All 31
+views match outside the projected edit. The bright streak in the
+live view is the moving silver edge: all 89 pixels above level 150
+with a rise over 8 hit the trim, none exceeded 200. All ten studio
+checks pass.
+
+**Source:** `Exterior-study.blend`, 72,407,337 bytes. SHA-256:
+`f4182b5d3008d050e80f09d1d9f36da95e46b5edf01a01a95428486a137fd059`.

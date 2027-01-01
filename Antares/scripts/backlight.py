@@ -12,6 +12,8 @@ from deckwindow import ease, edit, studio_mask
 from paint2 import arr
 from scipy.interpolate import CubicHermiteSpline, CubicSpline
 from scipy.ndimage import gaussian_filter1d
+from scipy.sparse import coo_matrix, diags, vstack
+from scipy.sparse.linalg import spsolve
 from scipy.spatial import cKDTree
 
 
@@ -26,6 +28,7 @@ STEP204 = '3c28863cf2f7aa07538cf71d1bd59c50062af675dabc170944b3fb647ff664c8'
 STEP205 = 'e6ff6f412b6e92bb6404f470f960cd4deb78128df41f46eca7930f80c758d6b5'
 STEP206 = '843960edc5c0fa2f26d7ee49fe292dbc392ff705b140bb287f12f94142e1a3d1'
 STEP207 = '147348c4cbcd606f3ebde88055c178a8c3c8329c1d8b7b43407a6660576ef2f5'
+STEP208 = 'e1c4acf3ba3f02b687ae396801e52e856de1c52453b376842f7aa82e169e358e'
 FRAME = ('body', 'dlo_chrome', 'header_return_L', 'header_return_R', 'quarter_panel', 'rear surround', 'tub')
 
 
@@ -711,13 +714,274 @@ def check_surface(p, q, faces):
     return moved
 
 
-def fair_trim(mesh, refine=False):
+def shoulder_samples(body, seal, trim):
+    from mathutils import Vector
+
+    # Measure the skin uniformly, not according to the much denser seal mesh.
+    axis = Vector((0, .8, .6))
+    x, v = np.mgrid[27:48:.08, -6:6:.08]
+    samples = []
+    for a, b in zip(x.ravel(), v.ravel()):
+        if a >= 46 or abs(b) >= 3.6:
+            continue
+        u = b + .69 * (a - 34) - 20
+        start = Vector((a, .8 * 48 + .6 * u, .6 * 48 - .8 * u))
+        hit, point, normal, _ = body.ray_cast(start, -axis, distance=15)
+        if (hit and point.z > 32.1 and normal.dot(axis) > .60 and
+                seal.find_nearest(point)[3] > .28 and trim.find_nearest(point)[3] > .21):
+            samples.append((a, b, point.dot(axis)))
+    return np.array(samples)
+
+
+def shoulder_slopes(samples, centres):
+    # A local quadratic keeps the crosswise crown while following the longer
+    # run down the pillar. Only its derivatives enter the position solve.
+    scale = np.array([1.55, .78])
+    tree = cKDTree(samples[:, :2] / scale)
+    slopes = np.empty_like(centres)
+    count = min(len(samples), int(28 * scale.prod() / .08**2))
+    for chunk in np.array_split(np.arange(len(centres)), 1 + len(centres) // 256):
+        points = centres[chunk]
+        distance, ids = tree.query(points / scale, k=count, distance_upper_bound=3)
+        near = samples[np.minimum(ids, len(samples) - 1)]
+        x, v = ((near[:, :, :2] - points[:, None]) / scale).transpose(2, 0, 1)
+        basis = np.stack((np.ones_like(x), x, v, x*x, x*v, v*v), axis=2)
+        weighted = basis.transpose(0, 2, 1) * np.exp(-.5 * distance**2)[:, None]
+        lhs = np.einsum('ijk,ikl->ijl', weighted, basis)
+        rhs = np.einsum('ijk,ikl->ijl', weighted, near[:, :, 2:])
+        coeff = np.linalg.solve(lhs + 1.e-10 * np.eye(6), rhs)
+        slopes[chunk] = coeff[:, 1:3, 0] / scale
+    slopes[:, 0] -= .69 * slopes[:, 1]
+    return slopes
+
+
+def shoulder_weights(body, p, faces, h, v):
+    from mathutils import Vector
+    from mathutils.bvhtree import BVHTree
+
+    x, y, z = p.T
+    side = np.sign(y)
+    normals = arr(body.data, 'vertices', 'normal', len(p), k=3)
+    up = .8 * side * normals[:, 1] + .6 * normals[:, 2]
+    region = ((x > 29) & (x < 47.5) & (np.abs(y) > 15) & (np.abs(y) < 26) &
+              (z > 31) & (z < 42) & (np.abs(v) < 4) & (up > .48))
+    visible = np.zeros(len(p), bool)
+    for i in np.flatnonzero(region):
+        axis = Vector((0, .8 * side[i], .6))
+        hit, point, _, _ = body.ray_cast(Vector(p[i]) + axis * 6, -axis, distance=6.1)
+        visible[i] = hit and abs(point.dot(axis) - h[i]) < .00025
+    local = faces[region[faces].any(1)]
+    skin = BVHTree.FromPolygons(p.tolist(), local.tolist(), all_triangles=True)
+    fixed = np.zeros(len(p), bool)
+    distance = np.full(len(p), 2.)
+    dg = bpy.context.evaluated_depsgraph_get()
+    trees = {name: BVHTree.FromObject(bpy.data.objects[name], dg)
+             for name in ('rear surround', 'dlo_chrome', 'boot_skin', 'quarter_panel', 'tub')}
+    for name, tree in trees.items():
+        hits = skin.overlap(tree)
+        if hits:
+            fixed[local[[i for i, _ in hits]]] = True
+        for i in np.flatnonzero(visible):
+            d = tree.find_nearest(p[i], 2.)[3]
+            if d is not None:
+                distance[i] = min(distance[i], d)
+        if name == 'rear surround':
+            seal = distance.copy()
+            fixed[local[(seal[local] < .16).any(1)]] = True
+    w = ease(38, 42, x) * ease(46.6, 43, x) * ease(32, 34.4, z) * ease(41.6, 39.4, z)
+    w *= ease(.18, .85, distance) * ease(.35, .87, seal) * ease(3.5, 2.22, np.abs(v)) * ease(.56, .85, up)
+    w[fixed | ~visible | (w < .01)] = 0
+    return w, shoulder_samples(body, trees['rear surround'], trees['dlo_chrome'])
+
+
+def shoulder_roll(body, p, faces):
+    x, y, z = p.T
+    side = np.sign(y)
+    u = .6 * np.abs(y) - .8 * z
+    h = .8 * np.abs(y) + .6 * z
+    v = u - .69 * (x - 34) + 20
+    w, samples = shoulder_weights(body, p, faces, h, v)
+    tri = faces[(w[faces] > 0).any(1)]
+    a, b, c = np.c_[x, u, h][tri].transpose(1, 0, 2)
+    cross = np.cross(b - a, c - a)
+    area = np.linalg.norm(cross, axis=1)
+    # Folding both sides into the same section reverses the left winding.
+    w[tri[(cross[:, 2] * side[tri[:, 0]] < .54 * area) | (area < 1.e-8)]] = 0
+    active = w > 0
+    keep = active[tri].any(1)
+    tri, cross, area = tri[keep], cross[keep], area[keep]
+    a, b, c = a[keep], b[keep], c[keep]
+    old = -cross[:, :2] / cross[:, 2, None]
+    target = shoulder_slopes(samples, np.c_[x, v][tri].mean(1))
+
+    # Mirror mates share a single unknown height. The two sparse operators
+    # differentiate the triangles themselves, including faces along the fade.
+    key = np.round(np.c_[x, np.abs(y), z][active], 4)
+    _, group = np.unique(key, axis=0, return_inverse=True)
+    group = group.ravel()
+    col = np.full(len(p), -1)
+    col[active] = group
+    basis = np.stack((b - c, c - a, a - b), axis=1) / cross[:, 2, None, None]
+    i, j = np.where(active[tri])
+    shape = (len(tri), group.max() + 1)
+    gradients = [coo_matrix((g[i, j], (i, col[tri[i, j]])), shape=shape).tocsr()
+                 for g in (basis[:, :, 1], -basis[:, :, 0])]
+    resistance = np.zeros(shape[1])
+    np.maximum.at(resistance, group, 1 / w[active])
+    strength = w[tri].mean(1)
+    wt = np.clip(area / np.median(area), .08, 4)
+    rhs = sum(g.T @ (wt * strength * (target - old)[:, k]) for k, g in enumerate(gradients))
+    lhs = diags((.20 * resistance)**2) + sum(g.T @ diags(wt) @ g for g in gradients)
+
+    def directions(slopes):
+        n = np.c_[-slopes, np.ones(len(slopes))]
+        return n / np.linalg.norm(n, axis=1)[:, None]
+
+    original = directions(old)
+    penalty = np.zeros(len(tri))
+    for _ in range(32):
+        matrix = lhs + sum(g.T @ diags(penalty) @ g for g in gradients)
+        change = spsolve(matrix.tocsc(), rhs)
+        now = old + np.column_stack([g @ change for g in gradients])
+        tilt = np.degrees(np.arccos(np.clip((original * directions(now)).sum(1), -1, 1)))
+        if tilt.max() < 7.75 and np.percentile(tilt, 99) < 4.9:
+            break
+        high = tilt > 4.76
+        penalty[high] = (penalty[high] + .06 * wt[high]) * (tilt[high] / 4.56)**2
+    else:
+        raise ValueError('Shoulder slope limit not reached')
+    q = p.copy()
+    q[active, 1] += .8 * side[active] * change[group]
+    q[active, 2] += .6 * change[group]
+    return q.astype(np.float32).astype(float), w
+
+
+def shoulder_directions(q, faces, ids):
+    # Integrate the rebuilt metal over the same physical radius everywhere.
+    # Three samples per triangle avoid bias towards the dense seal-side rows.
+    points = q[ids]
+    region = ((q > points.min(0) - 2.5) & (q < points.max(0) + 2.5)).all(1)
+    tri = faces[region[faces].any(1)]
+    a, b, c = q[tri].transpose(1, 0, 2)
+    vector = np.cross(b - a, c - a)
+    area = np.linalg.norm(vector, axis=1)
+    ref = np.zeros_like(q)
+    for j in range(3):
+        np.add.at(ref, tri[:, j], vector)
+    axis = ref[ids] / np.linalg.norm(ref[ids], axis=1)[:, None]
+    normal = vector / np.maximum(area, 1.e-14)[:, None]
+    samples = (q[tri] + q[tri].mean(1)[:, None, :]) * .5
+    tree = cKDTree(samples.reshape(-1, 3))
+    result = np.empty_like(points)
+    for chunk in np.array_split(np.arange(len(ids)), 1 + len(ids) // 192):
+        pairs = cKDTree(points[chunk]).sparse_distance_matrix(tree, 1.5, output_type='coo_matrix')
+        i, j = pairs.row, pairs.col // 3
+        same = (normal[j] * axis[chunk][i]).sum(1) >= np.cos(np.pi / 6)
+        wt = np.exp(-.5 * (pairs.data / .5)**2) * same
+        for k in range(3):
+            result[chunk, k] = np.bincount(i, wt * vector[j, k], minlength=len(chunk))
+    return result / np.linalg.norm(result, axis=1)[:, None]
+
+
+def finish_shoulders(body, mask):
+    m = body.data
+    p = arr(m, 'vertices', 'co', len(m.vertices), k=3)
+    faces = arr(m, 'loop_triangles', 'vertices', len(m.loop_triangles), np.int32, 3)
+    q, w = shoulder_roll(body, p, faces)
+    moved = check_surface(p, q, faces)
+    patch = moved.copy()
+    patch[faces[moved[faces].any(1)]] = True
+    lv = arr(m, 'loops', 'vertex_index', len(m.loops), np.int32)
+    cn = arr(m, 'corner_normals', 'vector', len(lv), k=3)
+    enc = arr(m.attributes['custom_normal'], 'data', 'value', len(lv), np.int16, 2)
+    active = patch[lv]
+    ids, group = np.unique(lv[active], return_inverse=True)
+    actual = shoulder_directions(q, faces, ids)[group.ravel()]
+    blend = cn[active] + w[lv[active], None] * (actual - cn[active])
+    cn[active] = blend / np.linalg.norm(blend, axis=1)[:, None]
+    if not np.isfinite(cn[active]).all():
+        raise ValueError('Undefined shoulder normal')
+    starts = arr(m, 'polygons', 'loop_start', len(m.polygons), np.int32)
+    sizes = arr(m, 'polygons', 'loop_total', len(m.polygons), np.int32)
+    m.vertices.foreach_set('co', q.astype(np.float32).ravel())
+    m.update()
+    write_normals(m, cn, enc, active)
+    update_paint(body, mask, np.repeat(np.logical_or.reduceat(active, starts), sizes))
+    return dict(moved=int(moved.sum()), max_mm=float(np.linalg.norm(q - p, axis=1).max()))
+
+
+def lower_trim_arc(p, q, faces, left, right):
+    # Only the lower run beyond both rear silhouettes is free. Solve the
+    # visible profiles together, leaving both backing rails on their seats.
+    index = left[55:89, 2:].ravel()
+    columns = np.full((len(q), 3), -1)
+    columns[index] = np.arange(index.size * 3).reshape(-1, 3)
+    blocks = []
+
+    def add(ids, coeff, weight, value=0.):
+        col = columns[ids].reshape(len(ids), -1)
+        i, j = np.where(col >= 0)
+        values = np.broadcast_to(coeff, (*ids.shape, 3)).reshape(col.shape)[i, j]
+        matrix = coo_matrix((values, (i, col[i, j])), shape=(len(ids), 3 * len(index)))
+        blocks.append((matrix.tocsr() * weight, np.broadcast_to(value, len(ids)) * weight))
+
+    lines = left[53:91, 2:]
+    triples = np.stack([lines[:-2], lines[1:-1], lines[2:]], axis=-1).reshape(-1, 3)
+    for axis in np.eye(3):
+        coeff = np.array([[1.], [-2.], [1.]]) * axis
+        add(triples, coeff, 1., -(q[triples] * coeff).sum((1, 2)))
+        add(index[:, None], axis, .022)
+    pair = left[:, [3, 7]]
+    width = q[pair[:, 1]] - q[pair[:, 0]]
+    width /= np.linalg.norm(width, axis=1)[:, None]
+    add(pair, np.stack([-width, width], axis=1), .9)
+    for j in range(1, 10):
+        for axis in np.eye(3):
+            add(left[:, j:j + 2], np.array([[1.], [-1.]]) * axis, .02 if j < 9 else 1.)
+    matrix = vstack([a for a, _ in blocks]).tocsr()
+    lhs = matrix.T @ matrix
+    rhs = matrix.T @ np.concatenate([b for _, b in blocks])
+
+    # Bound rotations against the input, including the anchor correction.
+    tri = faces[np.isin(faces, index).any(1)]
+    a, b, c = p[tri].transpose(1, 0, 2)
+    cross = np.cross(b - a, c - a)
+    area = np.linalg.norm(cross, axis=1)
+    normal = cross / area[:, None]
+    basis = np.cross(normal[:, None], np.stack([c - b, a - c, b - a], axis=1)) / area[:, None, None]
+    blocks.clear()
+    for j in range(3):
+        coeff = basis[:, :, j, None] * normal[:, None, :]
+        add(tri, coeff, 1., -((q[tri] - p[tri]) * coeff).sum((1, 2)))
+    penalty = np.full(len(tri), .014**2)
+    for _ in range(24):
+        matrix = lhs + sum(m.T @ diags(penalty) @ m for m, _ in blocks)
+        target = rhs + sum(m.T @ (penalty * b) for m, b in blocks)
+        delta = spsolve(matrix.tocsc(), target).reshape(-1, 3)
+        result = q.copy()
+        result[index] += delta
+        result[right[55:89, 2:].ravel()] += delta * [1, -1, 1]
+        a, b, c = result[tri].transpose(1, 0, 2)
+        n = np.cross(b - a, c - a)
+        tilt = np.degrees(np.arccos(np.clip((n * normal).sum(1) / np.linalg.norm(n, axis=1), -1, 1)))
+        if tilt.max() < 7.8 and np.percentile(tilt, 99) < 4.9:
+            return result.astype(np.float32)
+        high = tilt > 4.65
+        penalty[high] *= np.maximum(1.35, (tilt[high] / 4.45)**2)
+    raise ValueError('Lower trim rotation limit not reached')
+
+
+def fair_trim(mesh, refine=False, anchored=False):
     # Each row runs from the inner backing, across the silver, to the outer return.
     p = arr(mesh, 'vertices', 'co', len(mesh.vertices), k=3)
     right = 15026 + np.arange(96)[:, None] * 11 + np.arange(11)
     left = right - 10769
     x = p[right[:, 5], 0]
-    if refine:
+    if anchored:
+        r = np.arange(len(right))
+        lower = ease(50, 62, r)
+        w = ease(12, 19, r) * ease(86, 78, r) * (.42 + .28 * lower)
+    elif refine:
         r = np.arange(len(right))
         w = ease(19, 28, r) * ease(87, 78, r) * (1 - .51 * ease(49, 63, r))
         lower = ease(47, 63, r)
@@ -730,24 +994,46 @@ def fair_trim(mesh, refine=False):
     # the close pairs on the return equally to avoid twisting the thin wall.
     q = p.copy()
     for ids, side in ((left, -1), (right, 1)):
-        if refine:
+        if refine or anchored:
             # Fair the two silver borders independently. Retain the broad arc
             # in the rear view by taking most of the middle correction along X.
             rail = p[ids]
-            delta = gaussian_filter1d(rail, 2.1, axis=0) - rail
-            delta -= (1 - ease(45, 60, r))[:, None, None] * gaussian_filter1d(delta, 1.42, axis=0)
+            delta = gaussian_filter1d(rail, 2. if anchored else 2.1, axis=0) - rail
+            if anchored:
+                delta -= (1 - .2 * lower)[:, None, None] * gaussian_filter1d(delta, 2.6, axis=0)
+                fore, across = .8 - .56 * lower, .22 + .62 * lower
+                profile = np.array([0, 0, .3, .82, .91, 1, 1, 1, 1, 1, 1])
+            else:
+                delta -= (1 - ease(45, 60, r))[:, None, None] * gaussian_filter1d(delta, 1.42, axis=0)
+                fore, across = .95 - .55 * lower, .25 + .51 * lower
+                profile = np.array([0, 0, .27, .85, .9, 1, 1, 1, 1, 1, 1])
             delta[:, :3] = delta[:, 3:4]
             delta[:, 10] = delta[:, 9]
-            delta[:, :, 0] -= side * (.95 - .55 * lower)[:, None] * delta[:, :, 1]
-            delta[:, :, 1:] *= (.25 + .51 * lower)[:, None, None]
-            profile = np.array([0, 0, .27, .85, .9, 1, 1, 1, 1, 1, 1])
+            delta[:, :, 0] -= side * fore[:, None] * delta[:, :, 1]
+            delta[:, :, 1:] *= across[:, None, None]
         else:
             rail = p[ids[:, 5]]
             delta = (gaussian_filter1d(rail, 2.5, axis=0) - rail)[:, None, :]
             profile = np.array([0, 0, .1, .46, .53, .75, .85, .85, .74, .68, .68])
         q[ids] += w[:, None, None] * delta * profile[None, :, None]
+        if anchored:
+            # These two points set the lower outline in the two rear cameras.
+            # Carry their correction across the section rather than pinching it.
+            offset = q[ids].astype(np.float32) - p[ids]
+            for row, col in ((19, 4), (38, 6)):
+                fade = ease(9, 0, np.abs(r - row))
+                offset -= fade[:, None, None] * (profile / profile[col])[None, :, None] * offset[row, col]
+            q[ids] = (p[ids] + offset).astype(np.float32)
     q = q.astype(np.float32)
     faces = arr(mesh, 'loop_triangles', 'vertices', len(mesh.loop_triangles), np.int32, 3)
+    if anchored:
+        q = lower_trim_arc(p, q.astype(float), faces, left, right)
+        for ids in (left, right):
+            widths = [np.linalg.norm(v[ids[:, 3]] - v[ids[:, 7]], axis=1) for v in (p, q)]
+            anchors = ids[[19, 38], [4, 6]]
+            if (not np.array_equal(q[ids[:, :2]], p[ids[:, :2]]) or
+                    not np.array_equal(q[anchors], p[anchors]) or np.abs(widths[1] - widths[0]).max() > .01):
+                raise ValueError('Trim backing, outline anchor or silver width changed')
     moved = check_surface(p, q.astype(float), faces)
     mesh.vertices.foreach_set('co', q.ravel())
     mesh.update()
@@ -892,6 +1178,9 @@ def main(out, report, uncut=None):
         result = {'tub': recut_sightline(uncut, envelope=digest == STEP204)}
     elif uncut is not None:
         raise ValueError('Only the Step 202 and 204 studies take an uncut shell')
+    elif digest == STEP208:
+        result = {'shoulders': finish_shoulders(bpy.data.objects['body'], studio_mask()),
+                  'trim': fair_trim(bpy.data.objects['dlo_chrome'].data, anchored=True)}
     elif digest == STEP207:
         mask = studio_mask()
         result = {name: edit(bpy.data.objects[name], mask, header_roll, preserve_encoding=True)
@@ -928,7 +1217,7 @@ def main(out, report, uncut=None):
         result = {name: edit(bpy.data.objects[name], mask, shape, preserve_encoding=True)
                   for name in ('body', 'tub', 'rear surround')}
     else:
-        raise ValueError('Use the unmodified Step 195, 197, 198, 199, 201, 202, 203, 204, 205, 206 or 207 study')
+        raise ValueError('Use the unmodified Step 195, 197, 198, 199, 201, 202, 203, 204, 205, 206, 207 or 208 study')
     print('OPENING', result)
     bpy.ops.wm.save_as_mainfile(filepath=out, compress=True)
     Path(report).write_text(json.dumps(result, indent=2))

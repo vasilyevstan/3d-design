@@ -308,7 +308,22 @@ git show 324954b:Antares/Exterior-study.blend > "$OUT/step207.blend"
 blender -b "$OUT/step207.blend" --disable-autoexec --python-exit-code 1 -P Antares/scripts/backlight.py -- "$OUT/study.blend" "$OUT/pillar.json"
 ```
 
+Step 209 uses Step 208. It reshapes the lower rear pillars and smooths
+the side-window trim, keeping the seal and both trim seats fixed:
+
+```sh
+git show a9b7f94:Antares/Exterior-study.blend > "$OUT/step208.blend"
+blender -b "$OUT/step208.blend" --disable-autoexec --python-exit-code 1 -P Antares/scripts/backlight.py -- "$OUT/study.blend" "$OUT/shoulders.json"
+```
+
 ## Status
+
+**Round 21, R75 lower pillars and window trim:** [Steps 205, 208 and 209](views/r20/finish-c36.jpg).
+The metal rolls more evenly into the shoulders. In the low rear view,
+the ripple measured on the paint alone fell by 29% on the left and
+27% on the right. The lower bend in the silver strip is smoother.
+The upper window corners and the curve higher up the strip still
+differ from the photographs.
 
 **Round 21, R75 roof returns and paint:** [Step 207 beside Step 208](views/r20/pillar-c34.jpg).
 The tips no longer poke through the roof. Both pillars have a more
