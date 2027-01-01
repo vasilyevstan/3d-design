@@ -191,6 +191,13 @@ model, the candidate and the evidence.
   9.41–9.42 mm outside the bare root footprint. The nominal 10 mm brim stopped 0.222 mm short of the root.
   Check the deposited gap before crediting a brim. Verify root adhesion, tip sway and clean removal on the first
   wing before printing its mirror.
+- **Check every first-skin road, not just the worst one.** On the 747 C36, a keel cap
+  backed a 102.64 mm curve but displaced native support under another 174.83 mm. Compare
+  each exposed interval at the same XY against the old slice, using each move's own width
+  and height. One width per chain falsely added 0.409 mm at Z13.46. Check the gap at the
+  actual skin, not just the projected strip. A coupon must match the parent's occupied
+  heights: the tailcone sample kept its profile but missed 97 of 100 levels. Inspect that
+  surface on the parent instead. Neither digital backing nor brim contact proves finish.
 
 ## Gates
 - **Moving a symmetric key off-centre does not make it one-way.** The 747 C31b seam key was first offset 1.5 mm sideways. Its

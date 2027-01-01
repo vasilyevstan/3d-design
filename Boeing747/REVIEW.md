@@ -1,5 +1,123 @@
 # Boeing 747 — review decisions
 
+## Candidate 36 — upright tailplanes, aft backing and a fore-belly proof
+
+The owner asked whether other surfaces could show the same ribs and sag as the earlier
+wing undersides. A1 checked all ten packed [C35 plates (`c80beb6`)](https://github.com/vasilyevstan/3d-design/tree/c80beb6/Boeing747).
+It found the same sparse backing under the horizontal tailplanes: 35.8% / 37.9% nearby
+interface on the left / right, 0.868 mm median pitch and 0.24 mm of air. The audit also
+found continuous paths with **no backing across the full bead width**: 102.64 mm on P1's
+fine-layer keel and 34.50 / 22.82 mm under P2's aft belly / tailcone. These are predictions
+from the paths, not reports that those parts have failed in print.
+
+[PT on the bed](views/c36-pt.png) · [Matched P2 undersides](views/c36-underside.png) ·
+[Tail joint](views/c36-tail-joint.png). The bed view uses the actual sliced brim outlines.
+The underside views compare the parts on P2, not two different assembled silhouettes.
+
+**Selected: L8b, run 3.** Keep C35 P1 byte for byte, including its unresolved curved keel
+wall. Stand the tailplanes on PT. On P2 keep C35's layer heights, narrow the interface
+spacing and add two removable strips. The tailcone sample failed registration and is not
+in the file. The three short prints come first; neither body is cleared by the digital checks.
+
+**Decisions and rejected trials**
+
+- **L7:** Cut only the two aft Alloy tailplane components along the canted plane
+  `abs(Y) + 0.19 X + 0.25 Z = 95.6822` in installed millimetres. Keep the collars on P2.
+  Stand both stabilizers on their roots on PT. Run 2 tried a 0.65 mm P1 keel cap,
+  90 × 0.10 mm and 6 × 0.18 mm on P2 before Z10.82, P1's dense interface and two
+  white strips on their own foundations. The all-fine alternative changed the seam grid.
+- **L7a:** The first 45° pocket left only 0.184 mm of skin. Use an integral chordwise V-rib
+  at X380–400, 1.40 mm wide and 0.70 mm high, in a closed 1.824 × 0.912 mm groove.
+  The rib locates the part; the canted face takes the glue. There is no loose spar.
+- **L7b:** The original time estimate assumed coarser layers. PT uses 0.16 mm after the first
+  layer. Keep the 8 mm outer brim, gap set to zero, and cap PT at 1:00 / 15 g / 0.
+- **L7c:** The first early-band P2 left 17.409 mm wholly over air at Z0.94. Run 2 tried
+  a sacrificial pad at X264.00–271.80. It topped at Z0.74, the permanent body's nominal
+  lower datum. The first deposited structural course topped at Z0.84 on that trial.
+- **L7d:** The pad cleared the hidden seam by 0.117859 mm in the project and 0.097266 mm
+  in the slice (limits 0.10 and 0.09 mm). The PC-T cap became 0:50 / 6 g / 0.
+  Run 2's PC-T matched 154/154 levels with 320.95 mm² projected and 0.397 mm S2 stock
+  pitch. Despite a nominal 0.24 mm stock gap, native interface gave zero air on
+  5.29/24.28 mm. This was not a measurement of the parent.
+- **V1 REJECT:** The run 2 keel, S2 and seam-pad axes had zero whole-width air on their
+  target courses. But 16.67 mm of S1 first appeared at 0.30 mm air, leaving 1.46 mm
+  wholly open at Z9.34 under the 0.25 mm cutoff. Another 3.008 mm² off-axis had only
+  0.10 mm air. More importantly, the stock displaced backing elsewhere. New exposed paths
+  included 174.79 mm on P1 and 12.19 / 23.12 mm at P2 Z9.92 / Z10.64. Comparing regional
+  maxima missed them. Neither run 2 body is packed.
+- **L8:** Restore P1 without a cap. Use the frozen tail cut and rib, but remove the P2
+  fine band and seam pad. The original grid gives 0.24 mm steps instead of 0.10 mm on
+  the low belly. Only interface spacing changes among P2's support settings. S1 covers
+  the union of the C35 first roads through Z9.38 in X303–317, within 11 mm of centre,
+  radius 0.21 mm plus a 1 mm margin. Its 13 terraces follow the earlier backing heights.
+  Two inter-road voids would have put spikes through the shell; omit 0.006179 mm² of
+  internal sections, not exterior skin. S2 stays unchanged.
+- **L8a:** Compare every screened exterior interval, not regional maxima. Use the width
+  and height of each paid move. At Z13.46, a chain-wide maximum falsely added 0.409372 mm;
+  the local calculation gives 9.469458 → 9.469458 mm. No reslice or tolerance change.
+- **L8b:** Studio discarded both two-knot coupon profiles. Both corrected four-knot profiles
+  survived. PB-C36′ (plate label **PB-C36**) matches P1; PC-T matched only 3/100 P2 levels
+  with 101 occupied heights. Its first post-raft height was 0.70 instead of 0.74 and S2
+  was at 23.02 instead of 23.06. Exclude PC-T and inspect P2 itself.
+
+**Digital checks** · [Evidence and controls](data/c36-gates.json) · [Costs and sources](data/c36-ledger.json) ·
+[File hashes](data/c36-manifest.json) · [Pack](data/pack_manifest.json)
+
+| Check | Selected result | Failing control |
+| --- | --- | --- |
+| G1 cut | Plane residual < 0.001 mm; trailing edge ≥ 1.1127 mm; elevator return 4.890 mm; bevel line 0.300 mm. | Vertical cut, shifted plane and missing bevel. |
+| G2 tail joint | Wall ≥ 1.0234 mm including the mouth and bed layers. Clearance 0.14970–0.15253 mm, clash zero, stand-off ≥ 1.0967 mm reversed, lower flank ≥ 58.73°. | Extended groove left 0.737 mm; tight groove clashed; yaw-only joint and rectangular rib failed. |
+| G3 backing | S1 at Z9.38: 34.50 → 0 mm wholly open. S2 at Z23.06: 22.82 → 0 mm. Median native pitch 0.368 mm in both regions. PT unsupported area beyond 0.45 mm ≤ 0.0126 mm² per side; no supports. | C34 wings 70.387 mm, C35 pitch 0.868 mm, strips removed, tails flat. The P5 nose control stays at zero. |
+| G3 differential | P2: 548 exact queries, 186 intervals outside exclusions. No new exterior span over 5.00 mm or growth over 0.05 mm. Maximum growth +0.022340 mm at Z30.50. | 8 × 1.6 mm mat cut: 7.5654 mm. Rejected run 2 P1: 174.8282 mm; P2: 12.1963 / 23.1271 mm with local widths. |
+| G4 seam | 816/816 sides over 68 courses, 0.1041–0.1132 mm clearance, 10/10 support bins. No support inside the receiver. | Whole-belly fine grid, filled receiver, C35 trial minimum 0.0606 mm and 804-side inventory. |
+| G5 PT stance | Sliced brim touches ≥ 99.45% of each outer root perimeter. Static margin ≥ +5.769 mm even excluding brim mass. | A 0.222 mm gap gave zero contact; without brims both margins were negative. |
+| G6 costs and samples | All included jobs within caps. PB-C36 matches 46/46 occupied levels to Z5.04, with 81.55 mm of the 102.68 mm P1 path, not added backing. | Deleted course, changed spacing, wrong raft height, over-cap time, mass or loads. |
+| G7 inventory | Eight C35 streams byte-identical. 86 unchanged STLs, one altered, two new. Blend reopened: 86 meshes on Stand, 85 linked on Table. | Byte edits, Alloy swapped with slot 4, missing mesh or stale P2. |
+
+**What remains unproven.** P1 retains the A1 keel risk. PB-C36 has the same settings
+and grid but not the same interface footprint. Check X177–197 and the Z1.04 curve;
+the rear keel at Z1.94 has 24.79 mm of exposed axis but 0 mm open across the full bead.
+P2 still has unsupported spans at Z9.62 (34.26 mm), Z15.14 (28.63 mm) and Z22.82 (22.75 mm).
+S1's design top is Z8.94, deposited at Z8.90. S2 tops at Z22.58. Both give 0.24 mm
+nominal air on the measured paths. Native support touches 0.00 mm of the 24.28 mm
+S2 path at zero gap. Off-axis S1 stock touches the skin in the path model: 0.152 mm²
+summed over courses, not a prediction of scar area. The owner described the seam
+sample as “fits, but a bit loose”; check the real joint before gluing.
+
+**Inspect on the actual prints.** On P1 inspect the rear keel X239–263, both fairing cheeks,
+chin and white transition apron. On P2 inspect the first skin just aft of the seam, under the
+aft belly and tailcone, and around the exhaust. Inspect the four wing tab heels on PW-R,
+the four fan faces on PE, the main-truck undersides on PJ-T32 and both external belly faces
+on PJ-S31. Send a photo of any loose strands, ridges or removal scars.
+Inspect the P2 tailcone underside X ≥ 360 (bed Z19.46–35.30), especially S2 at X367.5–376.1 near Z23.
+
+The wing joint is unchanged. The [C35 path check](data/c35-gates.json) measured
+≥0.38571 mm roof spare; the independent conservative replay gave ≥0.35125 mm.
+
+**Proof order: PW-R → PT → PB-C36.** Wait for the owner's photos of all three proofs
+before starting P1, P2, PW-L or PE. Complete the gear and seam checks, then print P1 before P2.
+The wing's 10 mm brim has a measured gap of 0.222 mm and cannot be
+credited for stability. PT's calculated contact does not prove adhesion either.
+Check the [print instructions](README.md) for lift, sway, clean removal and underside finish.
+
+| Job | Time / g / changes / seeded | Stream or archive SHA-256 |
+| --- | --- | --- |
+| P1 | 8:31:54 / 219.37 / 105 / 106 | `90694a13aeb1b762f60f9b21582921fb073a0a38a0abe639d6b698206fd64a72` |
+| P2 | 18:14:08 / 342.97 / 585 / 586 | `829b8f40d51ca7d142dbd474ad7c2b50ad3f4ccfafb196155d1fe6565a9e8d99` |
+| PT | 0:55:13 / 13.90 / 0 / 0 | `b4fa2410457ef89ce8cfd687d79c4d175db9a9bca8cd03003513957fadf63b65` |
+| PB-C36 | 0:37:24 / 7.31 / 0 / 0 | `06fb07e734648c8e9cfe8ecc40c12997a86ecf6fff44ecbc169b3e98fdd92e6d` |
+| Kit | 40:08:23 / 825.77 / 884 / 890 | Plates 1–8 of the archive below |
+| All eleven | 42:16:54 / 862.21 / 884 / 890 | `c3fa3b81c20d51dacbea51e5fe2cda0cfd0dbbfe55748e955c2d0e8d2aae94a4` |
+
+**Panel verdicts:** Challenger V1 REJECT (run 2), V2 PASS on the run 3 P2 differential,
+V3 **ACCEPT** `c3fa3b81` for physical proofs only · Shape critic S4 **ACCEPT** (tail plan and
+dihedral ≤ 0.000005 mm vs C35, rib hidden, no permanent keel geometry) · Lead L8a accepted P2;
+L8b authorized omission of the failed sample.
+
+C36 FINAL (lead): ACCEPT kit c3fa3b81 for physical proofs (PW-R → PT → PB-C36′ → P1 → P2); P1 = C35 90694a13; PC-T omitted, tailcone inspected on P2; gate hardening is a required follow-up before the next fuselage reslice; physical NOT PASS.
+
+**Physical status: NOT PASS.**
+
 ## Candidate 35 — print complete wings on their roots and proof the belly separately
 
 The owner reported sagging wing strands on C33 and ribbed wing undersides plus belly ridges on [C34 (`e6381b4`)](https://github.com/vasilyevstan/3d-design/tree/e6381b4/Boeing747).

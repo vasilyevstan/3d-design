@@ -18,6 +18,13 @@ if not bpy.app.background:
     raise RuntimeError("Run in a separate background Blender, never the open Margaret scene.")
 args = sys.argv[sys.argv.index("--") + 1:]
 out = Path(args[0]).resolve()
+if "--c36" in args:
+    # Use the published C35 facets. L7 permits one cut, not a fresh loft.
+    import subprocess
+    subprocess.run([os.environ["C36_PYTHON"], "-B", str(Path(__file__).with_name("c36tail.py")),
+                    str(out)], check=True)
+    bpy.ops.wm.quit_blender()
+    sys.exit(0)
 if "--c35" in args:
     # C35 is a post-loft operation on the exact C33 F1d release facets.
     # Never regenerate the native FB1 joint or resample an outboard panel.

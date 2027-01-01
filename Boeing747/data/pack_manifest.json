@@ -1,6 +1,6 @@
 {
  "pack": "Boeing747.gcode.3mf",
- "pack_sha256": "2d65d3d2103c495b38821e2edadf0bbf7987e868c4cb6e478cc3d66eb6bb2319",
+ "pack_sha256": "c3fa3b81c20d51dacbea51e5fe2cda0cfd0dbbfe55748e955c2d0e8d2aae94a4",
  "plates": {
   "1": {
    "name": "P1",
@@ -16,15 +16,15 @@
   },
   "2": {
    "name": "P2",
-   "sha256": "93d91c7e30738ab366e86f3901283f5543662c10abdc3d22fc81a8b3aa6f3930",
-   "seconds": 72165,
-   "hms": "20:02:45",
-   "grams": 368.91,
-   "changes_j7": 601,
+   "sha256": "829b8f40d51ca7d142dbd474ad7c2b50ad3f4ccfafb196155d1fe6565a9e8d99",
+   "seconds": 65648,
+   "hms": "18:14:08",
+   "grams": 342.97,
+   "changes_j7": 585,
    "coloured": true,
-   "seeded": 602,
-   "raw_m620": 603,
-   "changes": 601
+   "seeded": 586,
+   "raw_m620": 587,
+   "changes": 585
   },
   "3": {
    "name": "PW-R",
@@ -87,11 +87,11 @@
    "changes": 44
   },
   "8": {
-   "name": "PB-C35",
-   "sha256": "9fd296f0ec277d7381d8e92aeed2e671661d93825648756cf791fdacc20d0f09",
-   "seconds": 2560,
-   "hms": "0:42:40",
-   "grams": 12.5,
+   "name": "PT",
+   "sha256": "b4fa2410457ef89ce8cfd687d79c4d175db9a9bca8cd03003513957fadf63b65",
+   "seconds": 3313,
+   "hms": "0:55:13",
+   "grams": 13.9,
    "changes_j7": 0,
    "coloured": false,
    "seeded": 0,
@@ -99,6 +99,18 @@
    "changes": 0
   },
   "9": {
+   "name": "PB-C36",
+   "sha256": "06fb07e734648c8e9cfe8ecc40c12997a86ecf6fff44ecbc169b3e98fdd92e6d",
+   "seconds": 2244,
+   "hms": "0:37:24",
+   "grams": 7.31,
+   "changes_j7": 0,
+   "coloured": false,
+   "seeded": 0,
+   "raw_m620": 2,
+   "changes": 0
+  },
+  "10": {
    "name": "PJ-T32",
    "sha256": "1cfe48bf9a4e80dcac54c48864d7a655aeccf24c992c327c77bb6467d47f4047",
    "seconds": 2402,
@@ -110,7 +122,7 @@
    "raw_m620": 2,
    "changes": 0
   },
-  "10": {
+  "11": {
    "name": "PJ-S31",
    "sha256": "fa3da13b2fb490f016b0ed53888593067ea8436f0fc78e32c8fc343c9e7c944c",
    "seconds": 3065,
@@ -124,20 +136,20 @@
   }
  },
  "kit": {
-  "seconds": 147707,
-  "grams": 837.81,
-  "seeded": 906,
-  "changes": 900
+  "seconds": 144503,
+  "grams": 825.77,
+  "seeded": 890,
+  "changes": 884
  },
  "all_plates": {
-  "seconds": 155734,
-  "grams": 879.44,
-  "seeded": 906,
-  "changes": 900
+  "seconds": 152214,
+  "grams": 862.21,
+  "seeded": 890,
+  "changes": 884
  },
- "selection": "L4 chamfer",
- "installed": "run4",
- "blend_sha256": "4f7066561e8a11df1b2aaf75dcc8c7cefc1ed6c561840db802289146becfa027",
+ "selection": "L8b",
+ "installed": "run3",
+ "blend_sha256": "913708501023b5f5d0039106f85dd0b1e228aeed0a5f7849fe43c94830dc3666",
  "gates_ok": true,
  "controls_broken": false,
  "physical": "NOT PASS"

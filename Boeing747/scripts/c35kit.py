@@ -111,10 +111,10 @@ def xml(e):
     return ET.tostring(e,encoding="utf-8",xml_declaration=True)
 
 
-def assemble(refs,target):
-    # Scratch transport envelope only. Use P1 as the Studio SkipModel
-    # template. Its transient CAD/instances are removed by gcode_only.
-    with zipfile.ZipFile(refs[1][0]) as z:
+def assemble(refs,target,order=ORDER,template=1):
+    # Use a model-bearing source (P2 when P1 is already stripped).
+    # Its transient CAD/instances are removed by gcode_only.
+    with zipfile.ZipFile(refs[template][0]) as z:
         files={n:z.read(n) for n in z.namelist() if not n.startswith("Metadata/")}
         cfg=ET.fromstring(z.read(CFG))
         si=ET.fromstring(z.read(SI))
@@ -135,14 +135,14 @@ def assemble(refs,target):
                 src.remove(m)
             fields={m.get("key"):m for m in src.findall("metadata")}
             fields["plater_id"].set("value",str(k))
-            fields["plater_name"].set("value",ORDER[k-1])
+            fields["plater_name"].set("value",order[k-1])
             for key,m in fields.items():
                 if key.endswith("_file"):
                     m.set("value",m.get("value").replace(f"_{i}.",f"_{k}."))
             cfg.append(src)
             info=plate(ET.fromstring(z.read(SI)),"index",i)
             info.find("metadata[@key='index']").set("value",str(k))
-            if ORDER[k-1]=="PB-C35":
+            if order[k-1]=="PB-C35":
                 # P1 and its cropped coupon both inherit 835. The coupon
                 # has no G-code labels, so assign a unique metadata id.
                 ob,=info.findall("object")
@@ -173,14 +173,14 @@ def stripped(path):
                 and not any(e.tag in ("object","model_instance","assemble") for e in cfg.iter()))
 
 
-def audit(job,refs,costs):
+def audit(job,refs,costs,order=ORDER,kit_count=7,limits=LIMITS):
     raw=pack.read_plates(job)
     ids=pack.read_ids(job)
     labels=pack._si_plates(ids["si"])
     ms=pack._ms_plates(ids["ms"])
     def match(rows):
         return (set(rows)==set(refs)==set(labels)==set(ms) and
-                all(r["md5_ok"] and r["sha"]==costs[ORDER[k-1]]["sha256"] and
+                all(r["md5_ok"] and r["sha"]==costs[order[k-1]]["sha256"] and
                     ms[k]["gcode_file"]==f"Metadata/plate_{k}.gcode" for k,r in rows.items()))
     assert match(raw) and not match(dict(list(raw.items())[1:]))
     assert all(not match({**raw,k:{**raw[k],"sha":"fault"}}) and
@@ -196,7 +196,7 @@ def audit(job,refs,costs):
                 if len(values)!=1 or gc["starts"]: return False
             elif values!=gc["header"] or values!=gc["starts"]: return False
         return True
-    assert valid(labels) and not valid({**labels,8:labels[1]})
+    assert valid(labels) and not valid({**labels,kit_count+1:labels[1]})
     with zipfile.ZipFile(job) as z:
         assert stripped(job) and z.testzip() is None and len(set(z.namelist()))==len(z.namelist())
         targets=[r.get("Target") for r in ET.fromstring(z.read(RELS))]
@@ -206,7 +206,7 @@ def audit(job,refs,costs):
         assert len(sequence)==len(refs)
         for k,(path,i) in refs.items():
             pl=plate(cfg,"plater_id",k)
-            assert pl.find("metadata[@key='plater_name']").get("value")==ORDER[k-1]
+            assert pl.find("metadata[@key='plater_name']").get("value")==order[k-1]
             assert all(m.get("value") in z.namelist() for m in pl.findall("metadata")
                        if m.get("key").endswith("_file"))
             with zipfile.ZipFile(path) as src:
@@ -214,20 +214,20 @@ def audit(job,refs,costs):
                 assert sequence[f"plate_{k}"]==json.loads(src.read(SEQ))[f"plate_{i}"]
     rows=pack.manifest_of(raw)
     for k,row in rows.items():
-        name=row["name"]=ORDER[k-1]
+        name=row["name"]=order[k-1]
         row["changes"]=row["changes_j7"]
         assert all(row[key]==value for key,value in costs[name].items())
     def totals(count):
         return {key:round(sum(rows[k][key] for k in range(1,count+1)),2)
                 for key in ("seconds","grams","seeded","changes")}
-    kit=totals(7)
-    assert kit==costs["kit"] and totals(8)!=kit
-    for key,cap in LIMITS.items():
+    kit=totals(kit_count)
+    assert kit==costs["kit"] and totals(kit_count+1)!=kit
+    for key,cap in limits.items():
         r=costs[key]
-        assert all(r[n]<=v for n,v in zip(("seconds","grams","seeded"),cap))
-    print("GATE PACK streams PASS / NEGATIVE CONTROL OK: 10 SHA/MD5/preview sets, labels, kit; "
+        assert all(r[n]<=v for n,v in zip(("seconds","grams","seeded"),cap) if v is not None)
+    print(f"GATE PACK streams PASS / NEGATIVE CONTROL OK: {len(order)} SHA/MD5/preview sets, labels, kit; "
           "missing plate, SHA/MD5 edits, duplicate ID, coupon in kit")
-    return rows,kit,totals(10)
+    return rows,kit,totals(len(order))
 
 
 def main(out,shave):
