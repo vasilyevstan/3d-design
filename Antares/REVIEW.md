@@ -19739,3 +19739,53 @@ pixel for pixel. All ten studio checks pass.
 
 **Source:** `Exterior-study.blend`, 72,461,405 bytes. SHA-256:
 `4e1224b3cc0f8febf3ff1645a91d9de68974763848a6157bb3d73ac309c76a9b`.
+
+## Step 213 — Lid at the lower rear-window corners (R73)
+
+[Rear left, rear right and raised views in gloss and grey](views/r20/crown-c41.jpg).
+In the owner's photographs the lid falls away smoothly from the window.
+On the model it dipped and rose again just inside the seams. The dark
+patches are smaller now, but the narrow strip against the fixed edge
+still darkens, and the steepest local inclination rose from 16.86° to
+17.40°. The straight window sill and the seam positions are unchanged.
+
+**Shape.** `lidfinish.py` evaluates one mirrored cubic B-spline with
+19 by 13 height controls from `agents/ref/lid-crown.json`. Its start
+follows the corner of the body overlap. The perimeter stays fixed.
+Very short edges share a displacement before rounding, then the fit
+relaxes the two rings around the remaining steeply rotated triangles.
+Only height changes, on 5,282 lid vertices per side, by at most
+0.0646 mm (0.20 cm full size). Face rotation p99/peak is 3.87°/6.56°.
+
+The median rise after a low point falls from 0.031 to 0.013 mm
+(0.098 to 0.041 cm full size). In the main window, x = 51.05 to 59.3,
+the 99th percentile of absolute longitudinal curvature after 0.25 mm
+Gaussian smoothing falls from 0.110 to 0.089 per mm. The transition
+at x = 50.8 is tighter: the peak rises from 0.174 to 0.212 per mm.
+At the lid side edge the transverse peak rises from 0.257 to 0.299
+per mm. Both bends lie inside the window reflection.
+
+**Reflection.** At the original camera samples on upward-facing metal
+inside the seams, the counts below luminance 113 were 314/250 before,
+328/263 with the new finish on the old metal and 229/179 after reshaping
+(-27%/-28%, or 0.70/0.68 of the finish-only control). At the fixed
+overlap itself the counts fall only 15%/13%, from 166/131 to 142/114.
+Recasting the rays on the new surface gives 312/248, 325/259 and
+226/175 on that common footprint. The change is not just a different
+finish. Grey changes by at most 8 and 11 levels in the two rear views.
+In the owner's near-level view, 72 pixels darken by more than 15 levels
+and none brighten by that much. The two main changes thicken the existing
+seam shadow at the window corners by two pixels.
+
+**Reopened file.** The saved positions, sampled heights, decoded normals
+and six preview renders match the reviewed fit. At 0.50 mm the median
+normal error on the 67,389 changed corners rose from 0.089° to 0.145°,
+but p99 fell from 2.48° to 2.37° and the count at or above 3° fell
+from 458 to 398. Across all 249,998 distinct lid corners changed since
+Step 209, p99 fell at all three scales. The other 81 meshes, 5,301 lid
+boundary points, seven sets of contact pairs, cabin sightline and front
+wing highlight are unchanged. No change of two levels or more appears
+outside the lid footprint in 31 views. All ten studio checks pass.
+
+**Source:** `Exterior-study.blend`, 72,471,425 bytes. SHA-256:
+`abac47280b60257df46e29b16e0bae5f3ba052ad49aa54fb33becd832034eefa`.

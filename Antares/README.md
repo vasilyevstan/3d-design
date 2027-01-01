@@ -340,7 +340,21 @@ git show d91ab54:Antares/Exterior-study.blend > "$OUT/step211.blend"
 blender -b "$OUT/step211.blend" --disable-autoexec --python-exit-code 1 -P Antares/scripts/lidfinish.py -- "$OUT/study.blend" "$OUT/roll.json"
 ```
 
+Step 213 uses Step 212 and the fitted sections in `agents/ref/lid-crown.json`.
+It smooths the lid just inside the two seams at the foot of the rear window:
+
+```sh
+git show edf7551:Antares/Exterior-study.blend > "$OUT/step212.blend"
+blender -b "$OUT/step212.blend" --disable-autoexec --python-exit-code 1 -P Antares/scripts/lidfinish.py -- "$OUT/study.blend" "$OUT/crown.json"
+```
+
 ## Status
+
+**Round 21, R73 lid at the rear window:** [Before, finish alone and Step 213](views/r20/crown-c41.jpg).
+The lid rises less behind the window. The dark patches at the corners
+shrank by 27% and 28% in the two rear three-quarter views. Seen nearly
+level from behind, the seam shadow thickens by two pixels at the corners.
+The straight sill and the seams have not moved.
 
 **Round 21, R73 rear shoulders:** [Before, finish alone and Step 212](views/r20/roll-c39.jpg).
 The reflection above the lamps runs straighter on both sides. Its width

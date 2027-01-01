@@ -1,4 +1,4 @@
-"""Rebuild the perimeter, finish the lamp returns or fair the outer deck shoulders."""
+"""Rebuild the lid perimeter, finish the lamp returns or fair the deck and shoulders."""
 import hashlib
 import json
 from pathlib import Path
@@ -11,9 +11,10 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).parent))
 from deckwindow import ease, edit, studio_mask
 from paint2 import arr
-from scipy.interpolate import CubicSpline, RectBivariateSpline
+from scipy.interpolate import BSpline, CubicSpline, RectBivariateSpline
 from scipy.ndimage import gaussian_filter, gaussian_filter1d, map_coordinates, median_filter
 from scipy.sparse import coo_matrix, diags
+from scipy.sparse.csgraph import connected_components
 from scipy.sparse.linalg import spsolve
 from scipy.spatial import cKDTree
 
@@ -22,6 +23,7 @@ SOURCE = '714ba44fe5bf798f6485260f9ede2e8fb9bb974e02534698bff30c33d23900b5'
 STEP200 = '0aa1258ed1929c44ec10e34966f4ecc356de4b3b18c3e6f885982f517df01f16'
 STEP209 = 'f4182b5d3008d050e80f09d1d9f36da95e46b5edf01a01a95428486a137fd059'
 STEP211 = 'bd9d67a5e27620153472917d3165c78bd78c51e15ecf9156e9a4ffbc93d61f6b'
+STEP212 = '4e1224b3cc0f8febf3ff1645a91d9de68974763848a6157bb3d73ac309c76a9b'
 ROLL_COS = np.sqrt(.5)
 
 
@@ -390,7 +392,106 @@ def roll_normals(skin, p):
     return unit(np.column_stack([a, ROLL_COS * side * (b + 1), ROLL_COS * (1 - b)]))
 
 
-def finish_shoulders(skin, roll=False):
+def crown_weights(p, faces, grid):
+    x, y, z = p.T
+    w = ease(50.36, 50.91, x) * ease(59.21, 58.25, x)
+    w *= ease(16.3, 17.4, abs(y)) * ease(20.37, 20.315, abs(y))
+    w *= ease(.04, .012, abs(on_grid(grid[..., 0], p) - z))
+    w[w < .01] = 0
+
+    # Every edge incident on a candidate has both of its triangles in this
+    # subset, except at the open perimeter overlapping the fixed body.
+    tri = faces[(w[faces] > 0).any(1)]
+    used = np.zeros(len(p), bool)
+    used[tri] = True
+    w[~used] = 0
+    edges = np.sort(tri[:, [[0, 1], [1, 2], [2, 0]]].reshape(-1, 2), axis=1)
+    edge, count = np.unique(edges, axis=0, return_counts=True)
+    w[edge[count == 1]] = 0
+    n = area_vectors(p, tri)
+    w[tri[(unit(n)[:, 2] < .89) & (np.linalg.norm(n, axis=1) > 1.e-6)]] = 0
+    return w
+
+
+def crown_field(p, w):
+    net = json.loads((Path(__file__).resolve().parents[1] / 'agents/ref/lid-crown.json').read_text())
+    heights = np.array(net['height_change_mm'])
+
+    def basis(x, span, count):
+        knots = np.linspace(*span, count - 2)
+        return BSpline(np.pad(knots, 3, mode='edge'), np.eye(count), 3, extrapolate=False)(x)
+
+    active = w > 0
+    x, y, _ = abs(p[active]).T
+    u = basis(x, net['x_mm'], heights.shape[0])
+    v = basis(y, net['abs_y_mm'], heights.shape[1])
+    # The body overlap turns inboard at the corner. Start each section
+    # behind that turn, and come back to the original metal before the groove.
+    corner = 50.66 - .42 * ease(17.78, 18.43, y) - .4 * ease(18.43, 19, y)
+    fade = ease(corner + .04, corner + .78, x) * ease(59.18, 58.1, x)
+    fade *= ease(15.52, 16.76, y) * ease(20.37, 19.88, y)
+    delta = np.zeros(len(p))
+    delta[active] = np.einsum('ij,jk,ik->i', u, heights, v) * fade * w[active]
+    if not np.isfinite(delta).all():
+        raise ValueError('Lid crown outside fitted sections')
+    return delta
+
+
+def crown_heights(p, faces, w):
+    delta = crown_field(p, w)
+    active = abs(delta) > 1.e-8
+    tri = faces[active[faces].any(1)]
+    before = area_vectors(p, tri)
+    # The old tessellation includes edges shorter than a float32 height
+    # increment. Give their endpoints one displacement before rounding.
+    edges = np.roll(p[tri], -1, axis=1) - p[tri]
+    i, j = np.where(np.linalg.norm(edges, axis=2) < .00008)
+    graph = coo_matrix((np.ones(len(i)), (tri[i, j], tri[i, (j + 1) % 3])), shape=(len(p), len(p)))
+    _, group = connected_components(graph, directed=False)
+    move = (np.bincount(group, delta) / np.bincount(group))[group]
+    q = p.copy()
+    q[active, 2] = (p[active, 2] + move[active]).astype(np.float32)
+
+    # Relax rotations on the two rings around any remaining sliver, with
+    # the rest of the spline and the perimeter held fixed.
+    def rotation():
+        dot = (unit(before) * unit(area_vectors(q, tri))).sum(1)
+        return np.degrees(np.arccos(np.clip(dot, -1., 1.)))
+
+    angle = rotation()
+    high = angle > 7.5
+    if high.any():
+        free = np.zeros(len(p), bool)
+        free[tri[high]] = True
+        for _ in range(2):
+            free[tri[free[tri].any(1)]] = True
+        free = np.isin(group, group[free]) & active
+        local = free[tri].any(1)
+        t = tri[local]
+        a, b, c = p[t].transpose(1, 0, 2)
+        basis = np.stack((b - c, c - a, a - b), axis=1)
+        basis /= np.maximum(np.linalg.norm(before[local], axis=1), 1.e-13)[:, None, None]
+        _, col = np.unique(group[free], return_inverse=True)
+        index = np.full(len(p), -1)
+        index[free] = col.ravel()
+        i, j = np.where(free[t])
+        shape = (len(t), col.max() + 1)
+        penalty = np.where(high[local], .3 * (angle[local] / 6.8)**2, 0.)
+        matrix = diags(np.full(shape[1], 30.))
+        rhs = np.zeros(shape[1])
+        for v in (basis[:, :, 1], -basis[:, :, 0]):
+            g = coo_matrix((v[i, j], (i, index[t[i, j]])), shape=shape).tocsr()
+            matrix += g.T @ diags(1 + penalty) @ g
+            rhs -= g.T @ (penalty * np.sum(v * move[t], axis=1))
+        change = spsolve(matrix.tocsc(), rhs)
+        q[free, 2] = (p[free, 2] + move[free] + change[col.ravel()]).astype(np.float32)
+        angle = rotation()
+    if np.percentile(angle, 99) > 5 or angle.max() > 8:
+        raise ValueError('Lid crown rotation limit exceeded')
+    return q
+
+
+def finish_shoulders(skin, roll=False, crown=False):
     from backlight import update_paint, write_normals
 
     m = skin.data
@@ -400,10 +501,17 @@ def finish_shoulders(skin, roll=False):
     if roll:
         coords = roll_coords(p)
         w = roll_weights(p, faces, coords)
+    elif crown:
+        w = crown_weights(p, faces, grid)
     else:
         w = deck_weights(p, faces, grid)
     tri = faces[(w[faces] > 0).any(1)]
-    q = roll_heights(p, tri, w, coords, grid) if roll else shoulder_heights(p, tri, w, grid)
+    if roll:
+        q = roll_heights(p, tri, w, coords, grid)
+    elif crown:
+        q = crown_heights(p, tri, w)
+    else:
+        q = shoulder_heights(p, tri, w, grid)
     check_faces(p, q, tri)
     peak = float(np.linalg.norm(q - p, axis=1).max())
     if peak > (.02 if roll else .075):
@@ -423,7 +531,8 @@ def finish_shoulders(skin, roll=False):
         target[w > 0] = roll_normals(skin, q[w > 0])
         outward = (normals[active] * target[lv[active]]).sum(1) > .84
     else:
-        slopes = deck_slopes(shoulder_grid(), q[w > 0], .46, .46)
+        along, across = (.32, .23) if crown else (.46, .46)
+        slopes = deck_slopes(shoulder_grid(), q[w > 0], along, across)
         target[w > 0] = unit(np.column_stack((-slopes, np.ones(len(slopes)))))
         outward = normals[active, 2] > .8
     mix = w[lv[active], None] * outward[:, None]
@@ -441,8 +550,8 @@ def main(out, report):
         raise ValueError('Use separate input, output and report files')
     digest = hashlib.sha256(source.read_bytes()).hexdigest()
     skin = bpy.data.objects['boot_skin']
-    if digest in (STEP209, STEP211):
-        result = dict(boot_skin=finish_shoulders(skin, roll=digest == STEP211))
+    if digest in (STEP209, STEP211, STEP212):
+        result = dict(boot_skin=finish_shoulders(skin, roll=digest == STEP211, crown=digest == STEP212))
     elif digest == STEP200:
         deck = edit(skin, studio_mask(), deck_field(skin), preserve_encoding=True)
         if max(deck['max_mm']) > .05:
@@ -455,7 +564,7 @@ def main(out, report):
         if max(result['boot_skin']['max_mm']) > .15:
             raise ValueError('Shoulder displacement exceeded 0.15 mm')
     else:
-        raise ValueError('Use the unmodified Step 194, 200, 209 or 211 study')
+        raise ValueError('Use the unmodified Step 194, 200, 209, 211 or 212 study')
     print('LID', result)
     bpy.ops.wm.save_as_mainfile(filepath=out, compress=True)
     Path(report).write_text(json.dumps(result, indent=2))
