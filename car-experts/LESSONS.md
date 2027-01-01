@@ -725,3 +725,10 @@ of the matching section, with the candidate and the evidence.
 - **Passing gates is not progress the owner can see.** After many sub-mm steps every numeric gate passed while the owner
   still saw separate humps on the quarters; compare each candidate with the photograph at the owner's views first, and size
   changes in centimetres of the real car.
+
+## Round 21, R94: lamp return
+
+- **Measure the backing before setting a surface or outline limit.** Direct rays at the original vertices showed
+  that the straight target crossed the required seat at 614 of 1,806 points, by up to 0.229 mm. Repeat the
+  outline check with the lens hidden: the body alone was 0.2192 mm beyond the photograph, so moving only the
+  lens could not reach 0.10 mm. Record the body and lens contributions separately.

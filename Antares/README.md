@@ -386,7 +386,19 @@ git show 612a85d:Antares/Exterior-study.blend > "$OUT/step217.blend"
 blender -b "$OUT/step217.blend" --disable-autoexec --python-exit-code 1 -P Antares/scripts/bonnetcorner.py -- wing-foot "$OUT/study.blend"
 ```
 
+Step 219 uses Step 218. It seats the graphite edge below the rear lamps:
+
+```sh
+git show dc95e2c:Antares/Exterior-study.blend > "$OUT/step218.blend"
+blender -b "$OUT/step218.blend" --disable-autoexec --python-exit-code 1 -P Antares/scripts/lamplip.py -- build "$OUT/study.blend"
+blender -b "$OUT/step218.blend" --disable-autoexec --python-exit-code 1 -P Antares/scripts/lamplip.py -- gates "$OUT/study.blend"
+```
+
 ## Status
+
+**Rear lamps:** [Both profiles, neutral grey and rear three-quarter](views/r20/lamps-c55.png).
+The pointed ends below the lamps are gone. The outline still extends
+0.30 mm (0.95 cm full size) beyond the photograph at that height.
 
 **Front shoulders:** [Step 217 and Step 218, both sides and neutral grey](views/r20/shoulder-c51.png).
 The reflection bends more gradually towards each front door. It still

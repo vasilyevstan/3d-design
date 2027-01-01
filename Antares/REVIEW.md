@@ -19996,3 +19996,41 @@ trial is in the model. The sharp seam and pillar step stay fixed.
 
 **Source:** `Exterior-study.blend`, 72,470,722 bytes. SHA-256:
 `0ca25bd6f6361b0e3d986f63543c3350ef12546fe3e90bfaf8ac3061e4c07c34`.
+
+## Step 219 — Lower edge of the rear lamp panel (R73, R75)
+
+[Both sides and the rear, Step 218 (`dc95e2c`) and Step 219](views/r20/lamps-c55.png).
+**R94 partial: lens-owned spike removed; reduced, not fixed.** The graphite
+return curled back below the lamps, leaving a pointed projection on both
+sides. `lamplip.py` draws each row towards the face above it, stopping
+where the metal backing requires it. The two skins travel together.
+Only X changes, on 1,618 vertices by at most 0.599 mm (1.90 cm full size).
+The red lenses, upper band, body, bumper and other 81 meshes are unchanged.
+
+The side projections lose 6.25 px of overhang. In each tip window the
+original, half move and final return give 114, 42 and 0 hits. Straightening
+the return without measuring its seat would cut 0.246 mm into the metal.
+The saved return clears it by at least 0.0135 mm, with no crossings
+(displaced control: nine). There is no new interior daylight in 35
+cameras. The extra background in the side views is outside the car.
+
+**Open — outline.** The Step 187/188 row under the lamps falls from
++0.617553 to +0.301447 mm. The new ceiling is +0.3015 mm, replacing
++0.623. Hiding the panel leaves +0.2192 mm on body face 103807; the
+lens adds 0.0822 mm. The original GL2 limits (0.10 mm and X at most
+70.69 mm, measured 70.759) remain open. Only revisit them with a change
+to the supporting metal. The other ten photograph rows are unchanged.
+
+**Open — local normals (E3, informational).** At 0.25 / 0.50 / 0.89 mm
+the 99th-percentile errors fall from 26.31 / 26.64 / 26.66° to
+23.97 / 24.69 / 24.83°. Median errors roughly double, as do corners
+at or above 3° (2,958 / 3,202 / 3,226 to 6,138 / 6,476 / 6,594).
+The change is confined to the 0.02–0.03 mm return, below printable
+thickness. About 49% is on hidden inner faces. Outside, the increase
+is at |Y| 8–17.3 mm (12–16 mm: 0 to 996 corners); at the silhouette
+the 99th percentile improves from 15.6° to 12.5°. A roughly one-pixel
+kink in the grey line at 12–16 mm is visible at about 10× in the
+rear-left view, not at normal size. No compensating pass.
+
+**Source:** `Exterior-study.blend`, 72,474,137 bytes. SHA-256:
+`d56f5783b32921803ad03c17779b10f54f6790d5eca13c572aa24dafde610153`.
