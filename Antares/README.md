@@ -299,13 +299,27 @@ git show d563f46:Antares/Exterior-study.blend > "$OUT/step206.blend"
 blender -b "$OUT/step206.blend" --disable-autoexec --python-exit-code 1 -P Antares/scripts/backlight.py -- "$OUT/study.blend" "$OUT/roof.json"
 ```
 
+Step 208 uses the Step 207 study. It seats the two roof returns,
+rounds the corner above each side window and fairs the reflections
+on the outward-facing paint:
+
+```sh
+git show 324954b:Antares/Exterior-study.blend > "$OUT/step207.blend"
+blender -b "$OUT/step207.blend" --disable-autoexec --python-exit-code 1 -P Antares/scripts/backlight.py -- "$OUT/study.blend" "$OUT/pillar.json"
+```
+
 ## Status
+
+**Round 21, R75 roof returns and paint:** [Step 207 beside Step 208](views/r20/pillar-c34.jpg).
+The tips no longer poke through the roof. Both pillars have a more
+even reflection, but the wider dip beside the seal and the wavy trim
+are still visible from below.
 
 **Round 21, R75 roof and trim:** [Step 206 beside Step 207](views/r20/roof-c33.jpg).
 The bright zigzag across the roof is gone. The paint on both pillars
 is more even, and the silver strip turns more smoothly. The low rear
 views still show a valley beside the seal and a bend in the lower trim.
-A short return projects above the painted roof at the window corner.
+Step 208 addresses the projecting return at the window corner.
 
 **Round 21, R74–75 surface finish:** [Step 205 beside Step 206](views/r20/finish-c32.jpg).
 The reflection over each front wheel is continuous. The upper rear

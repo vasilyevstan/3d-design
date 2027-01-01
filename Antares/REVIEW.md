@@ -19497,3 +19497,70 @@ pass.
 
 **Source:** `Exterior-study.blend`, 72,415,710 bytes. SHA-256:
 `147348c4cbcd606f3ebde88055c178a8c3c8329c1d8b7b43407a6660576ef2f5`.
+
+## Step 208 — Roof returns and pillar reflections (R75)
+
+[Same cameras, gloss and neutral surfaces](views/r20/pillar-c34.jpg).
+The bright tip was a support poking through the metal. The ripples on
+the pillar were partly a separate problem: two samples on a single
+flat triangle differed by 14.3° in the direction used to shade them.
+
+**Shape.** The last eleven sections of each return sit 0.05664 mm
+(0.18 cm full size) deeper on their upper row only. A deeper cut
+lost contact with the roof lining. Raising the adjacent metal to
+smooth the outline changed two bottom contacts, so instead the
+adjoining high point rolls down by up to 0.029 mm (0.09 cm) across
+the skin, trim, returns and lining. In 7,035 probes per side the
+minimum cover was 0.00196 mm, engagement 0.00188 mm, thickness
+0.01717 mm and clearance above the trim where present 0.02481 mm.
+These are geometric overlaps in the exterior study, not print margins.
+
+The mesh reversal in both mirrors fell from 0.822 to 0.391 px at
+65°/17°, 0.044 to zero at 72°/14° and 0.090 to 0.012 at 78°/11°.
+Against Step 205 the upper turn moved in by 2.42 px per side in the
+owner's rear view and 5.96/6.69 px in the independent view. Maximum
+lower movement stayed at 0.064/0.282 px. The straight sill, view
+through the cabin, front crest crop and backing overlap are intact.
+
+**Paint.** The outward normal fit balances 0.20 mm cells across both
+sides, rejecting the folded underside. It affects 33,672 corners on
+11,584 faces and moves no vertices. Fresh rays on the saved surface,
+four pixels apart and within 0.25 mm in space, found these changes
+on each side in the count of shading jumps of at least 5°:
+
+| View | Step 207 | Step 208 |
+| --- | ---: | ---: |
+| 65°/17° | 5 of 60 | 1 of 60 |
+| 72°/14° | 2 of 37 | 0 of 37 |
+| Pillar close-up | 175 of 6,719 | 18 of 6,744 |
+
+The close-up 95th percentile fell from 3.55° to 2.05°. Reusing
+the old ray positions missed the last 5.44° jump in the first view.
+The wide high-pass measurement remains 12.81/13.00. The old target
+of 9.6 could not distinguish a planted ripple from edge contrast.
+With a full-resolution body mask, a normalised 8 px Gaussian and a
+16 px inset, the residual is 1.227/1.228 at 65° and 1.224/1.245 at
+72°. The 65° controls read 0.24/0.25 with a smoothed interior and
+2.52/2.53 with a four-level ripple added. The broader dip and trim
+remain open. The live-view change above level 200 includes a 27 px
+strip, one pixel deep and open to the sky in every column. No new
+isolated glints or daylight holes appeared.
+
+**Contact audit.** The end caps retained their triangulation. The
+roof, assembly, local and independent frame scans each lost 262
+triangle pairs and gained 37, all on the upper and side faces of
+the two returns. Grouped by return polygon and opposing triangle,
+38 top and 34 side contacts with the body disappeared per side,
+none appeared. The 225 pairs on removed body contacts all face
+outwards (normal Z at least 0.900). The other 19 body pairs on
+each side of the comparison are on the underside. All 170 underside
+body-triangle/return-polygon contacts survive: 15 lost and 15 new
+pairs have an unchanged partner and four switch diagonals within
+the same face. All bottom contacts, trim polygon contacts and
+unrelated pairs stayed fixed. The new roof, assembly, local and
+frame counts are 3,718/3,932/1,648/4,122. The rear, lower pillar
+and wing scans retained all 1,115/394/92 pairs. Maximum face rotation
+was 3.49° or less. No new thin faces; all ten finish checks pass.
+
+**Source:** `Exterior-study.blend`, 72,407,087 bytes. SHA-256:
+`e1c4acf3ba3f02b687ae396801e52e856de1c52453b376842f7aa82e169e358e`.

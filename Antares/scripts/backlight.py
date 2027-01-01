@@ -25,6 +25,7 @@ STEP203 = '25a6d672c77d0fde97f05de31c517e69959d738a1f7070990aa0f9ce8cd0ce22'
 STEP204 = '3c28863cf2f7aa07538cf71d1bd59c50062af675dabc170944b3fb647ff664c8'
 STEP205 = 'e6ff6f412b6e92bb6404f470f960cd4deb78128df41f46eca7930f80c758d6b5'
 STEP206 = '843960edc5c0fa2f26d7ee49fe292dbc392ff705b140bb287f12f94142e1a3d1'
+STEP207 = '147348c4cbcd606f3ebde88055c178a8c3c8329c1d8b7b43407a6660576ef2f5'
 FRAME = ('body', 'dlo_chrome', 'header_return_L', 'header_return_R', 'quarter_panel', 'rear surround', 'tub')
 
 
@@ -278,6 +279,48 @@ def roof_turn(p, part):
                 step = np.rint((b - a) / (7 * unit)) * unit
                 q[row, 1:] = a + np.arange(8)[:, None] * step
     return q
+
+
+def header_roll(p, part):
+    x, y, z = p.T
+    w = ramp(29.65, 28, x, .42) * ramp(26.8, 27.95, x, .24)
+    w *= ramp(15.75, 17.45, np.abs(y), .55) * ramp(20.6, 19.1, np.abs(y), .4) * ramp(40, 41.85, z, .5)
+    q = p.copy()
+    q[:, 2] -= .029 * w
+    return q
+
+
+def update_paint(o, mask, active):
+    import paint2
+
+    m = o.data
+    old = arr(m.uv_layers[paint2.CFG['uv']], 'data', 'uv', len(m.loops), np.float32, 2)
+    paint2.paint_uvs([o], True, len(mask), paint2.CFG['studio3']['uv_grid'], mask)
+    layer = m.uv_layers[paint2.CFG['uv']]
+    uv = arr(layer, 'data', 'uv', len(m.loops), np.float32, 2)
+    uv[~active] = old[~active]
+    layer.data.foreach_set('uv', uv.ravel())
+    m.update()
+
+
+def seat_header(o, mask):
+    m = o.data
+    p = arr(m, 'vertices', 'co', len(m.vertices), k=3)
+    rows = np.arange(len(p) - 176, len(p)).reshape(11, 16)
+    if not np.all(p[rows, 0] == np.arange(25, 27.51, .25)[:, None]):
+        raise ValueError('Unexpected terminal header section')
+    # Only the upper run pierced the roof. Keep the underside on the chrome.
+    # A binary-exact drop preserves the straight rows on both end caps.
+    q = p.copy()
+    q[rows[:, 8:], 2] -= 29 / 512
+    f = arr(m, 'loop_triangles', 'vertices', len(m.loop_triangles), np.int32, 3)
+    check_surface(p, q, f)
+    m.vertices.foreach_set('co', q.astype(np.float32).ravel())
+    m.update()
+    if not np.array_equal(f, arr(m, 'loop_triangles', 'vertices', len(m.loop_triangles), np.int32, 3)):
+        raise ValueError('Header cap triangulation changed')
+    update_paint(o, mask, arr(m, 'loops', 'vertex_index', len(m.loops), np.int32) >= rows[0, 0])
+    return dict(moved=rows[:, 8:].size, drop_mm=29 / 512)
 
 
 def pillar_surface(body, p, normals, faces, refine=False):
@@ -712,7 +755,6 @@ def fair_trim(mesh, refine=False):
 
 
 def finish_panels(mask, refine=False):
-    import paint2
     from bonnetcorner import wing_crest
 
     body = bpy.data.objects['body']
@@ -725,7 +767,6 @@ def finish_panels(mask, refine=False):
     lv = arr(m, 'loops', 'vertex_index', len(m.loops), np.int32)
     cn = arr(m, 'corner_normals', 'vector', len(lv), k=3)
     enc = arr(m.attributes['custom_normal'], 'data', 'value', len(lv), np.int16, 2)
-    old = arr(m.uv_layers[paint2.CFG['uv']], 'data', 'uv', len(lv), np.float32, 2)
     q, ids, w, target = pillar_surface(body, p, n, faces, refine)
     if refine:
         crown, rows, weight, tangent = roof_surface(body, p, n, faces)
@@ -756,22 +797,85 @@ def finish_panels(mask, refine=False):
         raise ValueError('Missing pillar fit')
     blend = cn[rear] + w[j, None] * (target[j] - cn[rear])
     cn[rear] = blend / np.linalg.norm(blend, axis=1)[:, None]
-    m.normals_split_custom_set(cn.tolist())
-    layer = m.attributes['custom_normal']
-    updated = arr(layer, 'data', 'value', len(lv), np.int16, 2)
-    updated[~active] = enc[~active]
-    layer.data.foreach_set('value', updated.ravel())
-    m.update()
-    paint2.paint_uvs([body], True, len(mask), paint2.CFG['studio3']['uv_grid'], mask)
-    layer = m.uv_layers[paint2.CFG['uv']]
-    uv = arr(layer, 'data', 'uv', len(lv), np.float32, 2)
-    uv[~active] = old[~active]
-    layer.data.foreach_set('uv', uv.ravel())
-    m.update()
+    write_normals(m, cn, enc, active)
+    update_paint(body, mask, active)
     groups = [('roof', moved & (p[:, 2] > 42.6)), ('pillars', moved & (p[:, 2] <= 42.6))] if refine else [
         ('wings', moved & (p[:, 0] < 0)), ('pillars', moved & (p[:, 0] > 0))]
     return {tag: dict(moved=int(k.sum()), max_mm=float(np.linalg.norm(q[k] - p[k], axis=1).max()))
             for tag, k in groups}
+
+
+def write_normals(m, normals, encoded, active):
+    m.normals_split_custom_set(normals.tolist())
+    layer = m.attributes['custom_normal']
+    updated = arr(layer, 'data', 'value', len(active), np.int16, 2)
+    updated[~active] = encoded[~active]
+    layer.data.foreach_set('value', updated.ravel())
+    m.update()
+
+
+def local_tangents(points, directions):
+    # Average the mirrors once per location, then once per 0.20 mm cell.
+    # Otherwise the dense rows beside the seal dominate the open panel.
+    points, group = np.unique(np.round(points, 4), axis=0, return_inverse=True)
+    source = np.zeros_like(points)
+    np.add.at(source, group, directions)
+    source /= np.linalg.norm(source, axis=1)[:, None]
+    _, cell, count = np.unique(np.round(points / .20), axis=0, return_inverse=True, return_counts=True)
+    centres = np.zeros((len(count), 3))
+    normals = np.zeros_like(centres)
+    np.add.at(centres, cell, points)
+    centres /= count[:, None]
+    np.add.at(normals, cell, source)
+    normals /= np.linalg.norm(normals, axis=1)[:, None]
+
+    tree = cKDTree(centres)
+    target = .25 * source
+    for chunk in np.array_split(np.arange(len(points)), max(1, len(points) // 512)):
+        distance, ids = tree.query(points[chunk], k=128)
+        offset = centres[ids] - points[chunk, None]
+        height = np.einsum('ijk,ik->ij', offset, source[chunk])
+        agreement = np.einsum('ijk,ik->ij', normals[ids], source[chunk])
+        w = np.exp(-.5 * (distance / .89)**2) * ease(.72, .93, agreement) * ease(.35, .07, np.abs(height))
+        target[chunk] += np.einsum('ij,ijk->ik', w, normals[ids])
+    target /= np.linalg.norm(target, axis=1)[:, None]
+    return target[group]
+
+
+def pillar_reflections(body, mask):
+    m = body.data
+    lv = arr(m, 'loops', 'vertex_index', len(m.loops), np.int32)
+    p = arr(m, 'vertices', 'co', len(m.vertices), k=3)[lv]
+    cn = arr(m, 'corner_normals', 'vector', len(lv), k=3)
+    x, y, z = p.T
+    side = np.sign(y)
+    v = .6 * np.abs(y) - .8 * z - .69 * (x - 34) + 20
+    up = .8 * side * cn[:, 1] + .6 * cn[:, 2]
+    # A vertex on the fold also has inward-facing corners. Do not weld them.
+    ids = np.flatnonzero((x > 26) & (x < 46) & (np.abs(y) > 14) & (np.abs(y) < 24.5) &
+                         (z > 32) & (z < 43) & (up > .55) & (cn[:, 2] > .21) & (np.abs(v) < 5))
+    points, n = p[ids], cn[ids]
+    points[:, 1] *= side[ids]
+    n[:, 1] *= side[ids]
+    delta = local_tangents(points, n) - n
+    w = ease(26, 30, x[ids]) * ease(46, 42, x[ids]) * ease(32, 35, z[ids]) * ease(43, 41.45, z[ids])
+    w *= ease(.55, .79, up[ids]) * ease(.21, .42, n[:, 2]) * ease(5, 3.25, np.abs(v[ids]))
+    w *= ease(.58, .31, np.linalg.norm(delta, axis=1))
+    n += w[:, None] * delta
+    n /= np.linalg.norm(n, axis=1)[:, None]
+    n[:, 1] *= side[ids]
+    changed = np.linalg.norm(n - cn[ids], axis=1) > .0001
+    active = np.zeros(len(lv), bool)
+    active[ids[changed]] = True
+    cn[ids[changed]] = n[changed]
+    enc = arr(m.attributes['custom_normal'], 'data', 'value', len(lv), np.int16, 2)
+    write_normals(m, cn, enc, active)
+    # paint2 chooses the azimuth mapping per polygon, not per corner.
+    starts = arr(m, 'polygons', 'loop_start', len(m.polygons), np.int32)
+    sizes = arr(m, 'polygons', 'loop_total', len(m.polygons), np.int32)
+    affected = np.logical_or.reduceat(active, starts)
+    update_paint(body, mask, np.repeat(affected, sizes))
+    return dict(loops=int(active.sum()), faces=int(affected.sum()))
 
 
 def main(out, report, uncut=None):
@@ -788,6 +892,13 @@ def main(out, report, uncut=None):
         result = {'tub': recut_sightline(uncut, envelope=digest == STEP204)}
     elif uncut is not None:
         raise ValueError('Only the Step 202 and 204 studies take an uncut shell')
+    elif digest == STEP207:
+        mask = studio_mask()
+        result = {name: edit(bpy.data.objects[name], mask, header_roll, preserve_encoding=True)
+                  for name in FRAME}
+        result['paint'] = pillar_reflections(bpy.data.objects['body'], mask)
+        result['seats'] = {name: seat_header(bpy.data.objects[name], mask)
+                           for name in ('header_return_L', 'header_return_R')}
     elif digest in (STEP205, STEP206):
         refine = digest == STEP206
         mask = studio_mask()
@@ -817,7 +928,7 @@ def main(out, report, uncut=None):
         result = {name: edit(bpy.data.objects[name], mask, shape, preserve_encoding=True)
                   for name in ('body', 'tub', 'rear surround')}
     else:
-        raise ValueError('Use the unmodified Step 195, 197, 198, 199, 201, 202, 203, 204, 205 or 206 study')
+        raise ValueError('Use the unmodified Step 195, 197, 198, 199, 201, 202, 203, 204, 205, 206 or 207 study')
     print('OPENING', result)
     bpy.ops.wm.save_as_mainfile(filepath=out, compress=True)
     Path(report).write_text(json.dumps(result, indent=2))
