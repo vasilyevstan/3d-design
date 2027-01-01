@@ -242,7 +242,19 @@ git show b49463e:Antares/Exterior-study.blend > "$OUT/step199.blend"
 blender -b "$OUT/step199.blend" --disable-autoexec --python-exit-code 1 -P Antares/scripts/backlight.py -- "$OUT/study.blend" "$OUT/sightline.json"
 ```
 
+For Step 201 use the same environment and the unmodified Step 200 study:
+
+```sh
+git show 8c97128:Antares/Exterior-study.blend > "$OUT/step200.blend"
+blender -b "$OUT/step200.blend" --disable-autoexec --python-exit-code 1 -P Antares/scripts/lidfinish.py -- "$OUT/study.blend" "$OUT/finish.json"
+```
+
 ## Status
+
+**Round 21, R73 rear finish:** [Step 200 beside Step 201](views/r20/finish-c23.jpg).
+The lid now has a smoother reflection behind the straight window edge.
+The body returns above both lamps close a slit visible from below. The
+chrome around the lenses stays. The two outer corner smudges remain.
 
 **Round 21, R74 open sightline:** [Step 199 beside Step 200](views/r20/opening-c22.jpg).
 The front and rear windows now open through the inner shell. From

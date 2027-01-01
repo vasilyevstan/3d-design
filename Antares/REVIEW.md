@@ -19113,3 +19113,42 @@ at some oblique angles. The deck reflection remains a separate issue.
 
 **Source:** `Exterior-study.blend`, 64,912,322 bytes. SHA-256:
 `0aa1258ed1929c44ec10e34966f4ecc356de4b3b18c3e6f885982f517df01f16`.
+
+## Step 201: centre of the boot lid and upper lamp returns (R73)
+
+[Step 200 left, Step 201 right](views/r20/finish-c23.jpg). Same studio,
+camera and exposure. The first two rows show the deck in gloss and
+grey. The next two show the upper lamp corner from below and the side.
+The last row checks the open sightline from behind.
+
+**Lid.** Restoring geometry normals alone did not remove the dark
+reflection. `lidfinish.py` now blends the centre into the clean deck
+using its measured height and slope. The maximum vertical correction
+is 0.042 mm (0.13 cm full size). In the elevated view, columns 380–760
+and rows 340–380, the peak departure from a quadratic fitted to each
+row falls from 24.61 to 3.67 luminance levels in gloss and from 1.91
+to 1.44 in grey. All 5,301 open lid boundary vertices stay fixed.
+
+**Lamp corners.** From below, a ray through the bright horizontal
+mark hit the underside of the lid instead of the quarter. The body
+now reaches just inside the lid edge. Only 28 body vertices moved,
+sideways by at most 0.205 mm (0.65 cm full size). The same three rays
+now hit the body. The bright pixels above 70 in the low-view seam
+crop fall from 122 to zero. Compared with a lid-only control, the
+grey change stays within two rows of the joint. The vertical light
+strip is intentional lens trim, not the slit; it remains unchanged.
+
+**Reopened study.** The other 80 meshes, including the window surround,
+lining, lamp assemblies and shut lines, are unchanged. All 1,115 local
+strict contact pairs match. The projected lid edge moves by at most
+0.212 px in the matched reference and 0.125 px in the second rear
+view. The clear centre still spans rows 69–125. Both straight rows
+remain fixed and the ten studio contrast checks pass.
+
+**Still open.** The smudges at the two outer window corners remain.
+Smoothing patches with radii of 4 and 8 mm (12.65 and 25.30 cm full
+size) introduced ten and two contacts respectively. Neither removed
+the local grey peaks. Both are excluded.
+
+**Source:** `Exterior-study.blend`, 64,846,641 bytes. SHA-256:
+`801632b448faab6030634633c52da7599e95848048f09c81fda6ea75204c611b`.
