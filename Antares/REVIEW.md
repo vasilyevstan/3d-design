@@ -19697,3 +19697,45 @@ trim footprint in 31 views. All ten studio checks pass.
 
 **Source:** `Exterior-study.blend`, 72,425,200 bytes. SHA-256:
 `bd9d67a5e27620153472917d3165c78bd78c51e15ecf9156e9a4ffbc93d61f6b`.
+
+## Step 212 — Shoulder roll above the rear lamps (R73)
+
+[Left and right, original shape, finish alone and reshaped metal](views/r20/roll-c39.jpg).
+In the owner's photographs the reflection runs from the pillar towards
+the lamp with little change in width. On the model it widened and then
+stepped down. The main step is less pronounced. The rise nearest the
+pillar and the dark patches at the window corners remain.
+
+**Shape.** At x = 55.5 the shoulder almost stopped turning partway
+down, then turned sharply again. `lidfinish.py` measures sections at
+45° across the shoulder. It fits the longitudinal slope over the panel
+and a steady turn between the measured slopes above and below the flat
+spot. The triangle solver moves 22,738 `boot_skin` vertices, 11,369 per
+side, by at most 0.0159 mm (0.050 cm full size). Exact mirror pairs stay
+exact; the small differences already in the mesh remain. Face rotation
+p99/peak is 1.86°/5.27°. Across the central sections the RMS second
+difference of inclination at 0.2 mm intervals falls from 0.333° to
+0.164°. One new sign change in each front taper measures less than
+0.002° per 0.06 mm sample. The total per side falls from 92 to 83.
+
+**Reflection.** The finish uses the triangles measured after the fit,
+not the target slopes. With the same finish calculation on unchanged
+metal, the width variation at luminance 145 rose from 1.20/1.36 to
+1.74/2.04 pixels. Reshaping the metal brought it down to 0.65/0.91.
+At thresholds 145 and 160 the lower edge deviates 46–59% less from a
+straight line, the upper edge 17–23% less. Mean width falls by about
+one pixel. Short-range lower-edge curvature increases slightly, from
+0.00195 to 0.00285 and 0.01045 to 0.01093 pixels per column squared at
+145. Neither view shows a new crease. Neutral grey changes by at most
+one level in these two views.
+
+**Reopened file.** Coordinates, measured grid and decoded corner normals
+match the reviewed fit. At 0.50 mm the 99th percentile of the angle
+between shading and measured surface normals falls from 2.22° to 1.71°.
+The other 81 meshes, 5,301 lid perimeter points, seven sets of contact
+pairs, rear-window sill, cabin sightline and front-wing highlight are
+unchanged. The two registered gloss and grey pairs reproduce the preview
+pixel for pixel. All ten studio checks pass.
+
+**Source:** `Exterior-study.blend`, 72,461,405 bytes. SHA-256:
+`4e1224b3cc0f8febf3ff1645a91d9de68974763848a6157bb3d73ac309c76a9b`.

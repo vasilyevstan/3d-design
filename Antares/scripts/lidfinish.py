@@ -21,6 +21,8 @@ from scipy.spatial import cKDTree
 SOURCE = '714ba44fe5bf798f6485260f9ede2e8fb9bb974e02534698bff30c33d23900b5'
 STEP200 = '0aa1258ed1929c44ec10e34966f4ecc356de4b3b18c3e6f885982f517df01f16'
 STEP209 = 'f4182b5d3008d050e80f09d1d9f36da95e46b5edf01a01a95428486a137fd059'
+STEP211 = 'bd9d67a5e27620153472917d3165c78bd78c51e15ecf9156e9a4ffbc93d61f6b'
+ROLL_COS = np.sqrt(.5)
 
 
 def shoulder_field(skin):
@@ -259,52 +261,152 @@ def shoulder_heights(p, tri, w, grid):
     ends = [on_grid(grid[..., 0], np.column_stack((np.full_like(y, end), y))) for end in (49.5, 56.5)]
     fade = ease(49.5, 50, x) * ease(56.5, 55.5, x) * ease(20.95, 21.75, abs(y)) * ease(24.3, 23.25, abs(y))
     target[:, 0] += 1.05 * fade * ((ends[1] - ends[0]) / 7 - old[:, 0])
+    return fit_slopes(p, tri, w, p, target - old)
+
+
+def fit_slopes(p, tri, w, coords, correction, roll=False):
+    before = area_vectors(coords, tri)
+    physical = area_vectors(p, tri) if roll else before
 
     # Each pair of mirror mates shares one height change. Differentiate the
     # triangle interpolants with the fixed boundary included in their stencils.
     active = w > 0
-    _, group = np.unique(abs(p[active]).round(4), axis=0, return_inverse=True)
+    key = coords[active] if roll else abs(p[active])
+    _, group = np.unique(key.round(4), axis=0, return_inverse=True)
     group = group.ravel()
     col = np.full(len(p), -1)
     col[active] = group
-    a, b, c = p[tri].transpose(1, 0, 2)
+    a, b, c = coords[tri].transpose(1, 0, 2)
     basis = np.stack((b - c, c - a, a - b), axis=1) / before[:, 2, None, None]
     i, j = np.where(active[tri])
     shape = (len(tri), group.max() + 1)
     gradients = [coo_matrix((g[i, j], (i, col[tri[i, j]])), shape=shape).tocsr()
                  for g in (basis[:, :, 1], -basis[:, :, 0])]
-    wt = np.clip(before[:, 2] / np.median(before[:, 2]), .04, 6.)
+    projected = abs(before[:, 2])
+    wt = np.clip(projected / np.median(projected), .04, 6.)
     resistance = np.zeros(shape[1])
     np.maximum.at(resistance, group, 1 / w[active])
-    rhs = sum(g.T @ (wt * w[tri].mean(1) * (target - old)[:, k]) for k, g in enumerate(gradients))
+    rhs = sum(g.T @ (wt * w[tri].mean(1) * correction[:, k]) for k, g in enumerate(gradients))
     penalty = np.zeros(len(tri))
     q = p.copy()
+    hold = (.22 if roll else .175) * resistance
     for _ in range(24):
-        matrix = diags((.175 * resistance)**2) + sum(g.T @ diags(wt + penalty) @ g for g in gradients)
+        matrix = diags(hold**2) + sum(g.T @ diags(wt + penalty) @ g for g in gradients)
         change = spsolve(matrix.tocsc(), rhs)
-        q[active, 2] = (p[active, 2] + change[group]).astype(np.float32)
-        dot = (unit(before) * unit(area_vectors(q, tri))).sum(1)
+        if roll:
+            side = np.sign(p[active, 1])
+            delta = ROLL_COS * change[group, None] * np.column_stack([side, np.ones(len(side))])
+            q[active, 1:] = (p[active, 1:] + delta).astype(np.float32)
+        else:
+            q[active, 2] = (p[active, 2] + change[group]).astype(np.float32)
+        dot = (unit(physical) * unit(area_vectors(q, tri))).sum(1)
         angle = np.degrees(np.arccos(np.clip(dot, -1., 1.)))
-        if np.percentile(angle, 99) <= 4.95 and angle.max() < 7.9:
+        if roll:
+            if np.percentile(angle, 99) < 4.9 and angle.max() < 7.85:
+                return q
+            high = angle > 4.65
+            penalty[high] = (penalty[high] + .06 * wt[high]) * (angle[high] / 4.3)**2
+        elif np.percentile(angle, 99) <= 4.95 and angle.max() < 7.9:
             return q
-        high = angle > 4.75
-        penalty[high] = (penalty[high] + .06 * wt[high]) * (angle[high] / 4.4)**2
+        else:
+            high = angle > 4.75
+            penalty[high] = (penalty[high] + .06 * wt[high]) * (angle[high] / 4.4)**2
     raise ValueError('Deck shoulder rotation limit not reached')
 
 
-def finish_shoulders(skin):
+def roll_coords(p):
+    x, y, z = p.T
+    return np.column_stack([x, ROLL_COS * (abs(y) - z + 8), ROLL_COS * (abs(y) + z - 56)])
+
+
+def roll_grid(skin):
+    # The lamp-side shoulder is steep. Sample across the roll at 45 degrees
+    # rather than foreshortening the lower half with vertical deck rays.
+    tree = BVHTree.FromObject(skin, bpy.context.evaluated_depsgraph_get())
+    c = ROLL_COS
+
+    def sample(x, u, side):
+        origin = (x, side * (24 + c * (6 + u)), 32 + c * (6 - u))
+        v, n, _, _ = tree.ray_cast(origin, (0, -side * c, -c), 10)
+        if v is None:
+            return -10., 0., 0., 0.
+        return c * (abs(v.y) + v.z - 56), n.x, c * (side * n.y - n.z), c * (side * n.y + n.z)
+
+    xs, us = np.arange(44, 67.01, .06), np.arange(-3, 6.01, .06)
+    return xs, us, np.array([[[sample(x, u, side) for u in us] for x in xs] for side in (-1, 1)])
+
+
+def roll_weights(p, faces, coords):
+    x, u, h = coords.T
+    w = ease(46.55, 49.7, x) * ease(64.12, 60.65, x) * ease(1.32, 2.7, u) * ease(5.28, 4.13, u)
+    w *= ease(27.5, 28.4, p[:, 2]) * ease(1.3, .88, abs(h))
+    tri = faces[(w[faces] >= .01).any(1)]
+    used = np.zeros(len(p), bool)
+    used[tri] = True
+    w[~used | (w < .01)] = 0
+    n = area_vectors(p, tri)
+    normal = unit(n)
+    up = ROLL_COS * (normal[:, 2] + normal[:, 1] * np.sign(p[tri[:, 0], 1]))
+    w[tri[(up < .73) | (np.linalg.norm(n, axis=1) < 1.e-7)]] = 0
+    return w
+
+
+def roll_heights(p, tri, w, coords, grid):
+    xs, us, data = grid
+    a, b = np.meshgrid(xs, us, indexing='ij')
+    valid = (data[..., 3].min(0) > .74) & (a > 46.44) & (a < 64.3) & (b >= 1.32) & (b <= 5.22)
+    basis = np.polynomial.chebyshev.chebvander2d((a - 55) / 9, (b - 3.3) / 2, (4, 4))
+    coeff = np.linalg.lstsq(basis[valid], data[..., 0].mean(0)[valid], rcond=None)[0]
+    surface = RectBivariateSpline(xs, us, np.einsum('ijk,k->ij', basis, coeff))
+
+    # Take the longitudinal slope from the whole panel. Across it, turn at
+    # a steady rate between the two measured tangents either side of the flat.
+    x, u, _ = coords[tri].mean(1).T
+    span = (xs > 46.75) & (xs < 64.2)
+    angles = []
+    for edge in (1.95, 4.45):
+        band = abs(us - edge) < .15
+        theta = np.arctan2(data[:, :, band, 2], data[:, :, band, 3]).mean((0, 2))
+        angles.append(np.polynomial.Polynomial.fit(xs[span], theta[span], 3)(x))
+    t = (u - 1.95) / 2.5
+    target = np.column_stack([surface.ev(x, u, dx=1), -np.tan((1 - t) * angles[0] + t * angles[1])])
+    n = area_vectors(coords, tri)
+    return fit_slopes(p, tri, w, coords, target + n[:, :2] / n[:, 2, None], roll=True)
+
+
+def roll_normals(skin, p):
+    _, _, data = roll_grid(skin)
+    valid = data[..., 3] > .7
+    x, u, _ = roll_coords(p).T
+    side = np.sign(p[:, 1])
+
+    def smooth(v):
+        return gaussian_filter(v, (0, .32 / .06, .19 / .06), truncate=3)
+
+    denominator = np.maximum(smooth(valid.astype(float)), 1.e-10)
+    sample = [(side > 0).astype(int), (x - 44) / .06, (u + 3) / .06]
+    a, b = [map_coordinates(smooth(valid * data[..., i] / np.maximum(.6, data[..., 3])) / denominator,
+                            sample, order=1, mode='nearest') for i in (1, 2)]
+    return unit(np.column_stack([a, ROLL_COS * side * (b + 1), ROLL_COS * (1 - b)]))
+
+
+def finish_shoulders(skin, roll=False):
     from backlight import update_paint, write_normals
 
     m = skin.data
     p = arr(m, 'vertices', 'co', len(m.vertices), k=3)
     faces = arr(m, 'loop_triangles', 'vertices', len(m.loop_triangles), np.int32, 3)
-    grid = shoulder_grid()
-    w = deck_weights(p, faces, grid)
+    grid = roll_grid(skin) if roll else shoulder_grid()
+    if roll:
+        coords = roll_coords(p)
+        w = roll_weights(p, faces, coords)
+    else:
+        w = deck_weights(p, faces, grid)
     tri = faces[(w[faces] > 0).any(1)]
-    q = shoulder_heights(p, tri, w, grid)
+    q = roll_heights(p, tri, w, coords, grid) if roll else shoulder_heights(p, tri, w, grid)
     check_faces(p, q, tri)
-    peak = float(np.max(abs(q[:, 2] - p[:, 2])))
-    if peak > .075:
+    peak = float(np.linalg.norm(q - p, axis=1).max())
+    if peak > (.02 if roll else .075):
         raise ValueError('Excessive deck shoulder displacement')
 
     lv = arr(m, 'loops', 'vertex_index', len(m.loops), np.int32)
@@ -315,17 +417,22 @@ def finish_shoulders(skin):
     bpy.context.view_layer.update()
 
     # Measure the finished triangles again; the target slopes are not paint normals.
-    slopes = deck_slopes(shoulder_grid(), q[w > 0], .46, .46)
     target = np.zeros_like(q)
-    target[w > 0] = unit(np.column_stack((-slopes, np.ones(len(slopes)))))
     active = np.isin(lv, tri)
-    mix = w[lv[active], None] * (normals[active, 2:3] > .8)
+    if roll:
+        target[w > 0] = roll_normals(skin, q[w > 0])
+        outward = (normals[active] * target[lv[active]]).sum(1) > .84
+    else:
+        slopes = deck_slopes(shoulder_grid(), q[w > 0], .46, .46)
+        target[w > 0] = unit(np.column_stack((-slopes, np.ones(len(slopes)))))
+        outward = normals[active, 2] > .8
+    mix = w[lv[active], None] * outward[:, None]
     normals[active] = unit(normals[active] + mix * (target[lv[active]] - normals[active]))
     write_normals(m, normals, encoded, active)
     starts = arr(m, 'polygons', 'loop_start', len(m.polygons), np.int32)
     sizes = arr(m, 'polygons', 'loop_total', len(m.polygons), np.int32)
     update_paint(skin, studio_mask(), np.repeat(np.logical_or.reduceat(active, starts), sizes))
-    return dict(moved=int(np.count_nonzero(q[:, 2] != p[:, 2])), max_mm=peak)
+    return dict(moved=int(np.any(q != p, axis=1).sum()), max_mm=peak)
 
 
 def main(out, report):
@@ -334,8 +441,8 @@ def main(out, report):
         raise ValueError('Use separate input, output and report files')
     digest = hashlib.sha256(source.read_bytes()).hexdigest()
     skin = bpy.data.objects['boot_skin']
-    if digest == STEP209:
-        result = dict(boot_skin=finish_shoulders(skin))
+    if digest in (STEP209, STEP211):
+        result = dict(boot_skin=finish_shoulders(skin, roll=digest == STEP211))
     elif digest == STEP200:
         deck = edit(skin, studio_mask(), deck_field(skin), preserve_encoding=True)
         if max(deck['max_mm']) > .05:
@@ -348,7 +455,7 @@ def main(out, report):
         if max(result['boot_skin']['max_mm']) > .15:
             raise ValueError('Shoulder displacement exceeded 0.15 mm')
     else:
-        raise ValueError('Use the unmodified Step 194, 200 or 209 study')
+        raise ValueError('Use the unmodified Step 194, 200, 209 or 211 study')
     print('LID', result)
     bpy.ops.wm.save_as_mainfile(filepath=out, compress=True)
     Path(report).write_text(json.dumps(result, indent=2))

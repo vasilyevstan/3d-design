@@ -332,7 +332,20 @@ git show fa6434d:Antares/Exterior-study.blend > "$OUT/step210.blend"
 blender -b "$OUT/step210.blend" --disable-autoexec --python-exit-code 1 -P Antares/scripts/backlight.py -- "$OUT/study.blend" "$OUT/trim.json"
 ```
 
+Step 212 uses Step 211. It rounds the flat spot in each shoulder above
+the rear lamps, then measures the new metal to update the finish:
+
+```sh
+git show d91ab54:Antares/Exterior-study.blend > "$OUT/step211.blend"
+blender -b "$OUT/step211.blend" --disable-autoexec --python-exit-code 1 -P Antares/scripts/lidfinish.py -- "$OUT/study.blend" "$OUT/roll.json"
+```
+
 ## Status
+
+**Round 21, R73 rear shoulders:** [Before, finish alone and Step 212](views/r20/roll-c39.jpg).
+The reflection above the lamps runs straighter on both sides. Its width
+varies 27–46% less in the two rear views. It still rises beside the
+pillar. The dark patches at the corners of the rear window are separate.
 
 **Round 21, R75 upper window trim:** [Step 210 beside Step 211](views/r20/trim-c38.jpg).
 The sharpest kinks on the silver strip are about half as sharp. Seen
