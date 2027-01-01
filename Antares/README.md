@@ -235,7 +235,21 @@ git show d119122:Antares/Exterior-study.blend > "$OUT/step198.blend"
 blender -b "$OUT/step198.blend" --disable-autoexec --python-exit-code 1 -P Antares/scripts/backlight.py -- "$OUT/study.blend" "$OUT/pillars.json"
 ```
 
+For Step 200 use the same environment and the unmodified Step 199 study:
+
+```sh
+git show b49463e:Antares/Exterior-study.blend > "$OUT/step199.blend"
+blender -b "$OUT/step199.blend" --disable-autoexec --python-exit-code 1 -P Antares/scripts/backlight.py -- "$OUT/study.blend" "$OUT/sightline.json"
+```
+
 ## Status
+
+**Round 21, R74 open sightline:** [Step 199 beside Step 200](views/r20/opening-c22.jpg).
+The front and rear windows now open through the inner shell. From
+directly behind, the smaller opening is the view through the front
+window. From above, the dark lining hides the underside of the car.
+The side windows remain closed recesses. No glazing or cabin fittings
+were added.
 
 **Round 21, R74 outer pillars:** [Step 198 beside Step 199](views/r20/pillars-c21.jpg).
 The outer chrome and adjoining metal sit closer to the rear opening.

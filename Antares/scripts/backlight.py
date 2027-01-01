@@ -1,4 +1,4 @@
-"""Shape the opening from Step 195, finish Step 197, or fair the outer pillars of Step 198."""
+"""Rear opening, finish, outer pillars and lined sightline from Steps 195, 197, 198 and 199."""
 import hashlib
 import json
 from pathlib import Path
@@ -18,6 +18,7 @@ from scipy.spatial import cKDTree
 SOURCE = '0de711841b33f26b91e3606f32e7c632c5afcfb803595a9b44952d7043f0c04c'
 STEP197 = '1822558b2baeb3baefd7acf7a5242b44a0b1ca742d26ee945ceb9723c546372a'
 STEP198 = 'd9b6defa37d05fc11c917b4b27d1ae83ed85893e5d57432fb3ca0d6a43cc94fe'
+STEP199 = '58054a86aebbf192bff17a32b0fd91ba30ab19b08f3f37b2a353410e324a710e'
 
 
 def opening(mesh):
@@ -207,12 +208,116 @@ def outer_pillar(p, part):
     return p - np.column_stack((0 * x, np.sign(y) * (inset + seat), 0 * z))
 
 
+def lining_section(inner):
+    """Clockwise half-arches mirrored about the centreline, in transverse (y, z) mm."""
+    def side(z):
+        y = 19.22 - .45 * (z - 33) if inner else 19.56 - .51 * (z - 33)
+        return np.array([y, z])
+
+    def turn(a, b, c):
+        t = np.linspace(0, 1, 17)[:, None]
+        return a * (1 - t)**2 + 2 * b * t * (1 - t) + c * t**2
+
+    y = np.linspace(0, 14.4, 25)
+    if inner:
+        z = 40.795 - .175 * (y / 10)**2 - .115 * (y / 10)**4 - .015 * (y / 10)**6
+        z += .075 * ease(7.5, 12, y) * ease(14.7, 12.3, y)
+    else:
+        z = 41.18 - .76 * (y / 15.8)**2
+    roof = np.column_stack((y, z))
+    corner = turn(roof[-1], side(39.28 if inner else 40.42), side(38.4 if inner else 39.15))
+    foot = turn(side(33.45), side(32.32), np.array([18.42, 32.32]))
+    half = np.concatenate([roof, corner[1:], foot])
+    return np.r_[half, half[:0:-1] * [-1, 1]]
+
+
+def open_sightline():
+    import bmesh
+
+    tub = bpy.data.objects['tub']
+    old = tub.data
+    inner, rear = lining_section(True), lining_section(False)
+    front = rear + .64 * (inner - rear)
+    sections = [(-39, front), (-16, front), (-14, inner), (30, inner), (32, rear), (55, rear)]
+    verts = [(x, y, z) for x, section in sections for y, z in section]
+    n = len(inner)
+    faces = [tuple(range(n)), tuple(reversed(range(len(verts) - n, len(verts))))]
+    for start in range(0, len(verts) - n, n):
+        for k in range(n):
+            i, j = start + k, start + (k + 1) % n
+            faces.append((i, i + n, j + n, j))
+
+    lining = bpy.data.materials.new('Window lining')
+    lining.diffuse_color = (.031, .036, .041, 1)
+    slot = len(old.materials)
+    old.materials.append(lining)
+    mesh = bpy.data.meshes.new('Sightline')
+    mesh.from_pydata(verts, [], faces)
+    for material in old.materials:
+        mesh.materials.append(material)
+    for face in mesh.polygons:
+        face.material_index = slot
+    mesh.update()
+    cutter = bpy.data.objects.new('Sightline', mesh)
+    bpy.context.scene.collection.objects.link(cutter)
+    mod = tub.modifiers.new('Cabin opening', 'BOOLEAN')
+    try:
+        mod.object = cutter
+        mod.operation = 'DIFFERENCE'
+        mod.solver = 'FLOAT'
+        mod.double_threshold = 1e-6
+        bpy.context.view_layer.update()
+        dg = bpy.context.evaluated_depsgraph_get()
+        result = bpy.data.meshes.new_from_object(tub.evaluated_get(dg))
+    finally:
+        tub.modifiers.remove(mod)
+        bpy.data.objects.remove(cutter, do_unlink=True)
+        bpy.data.meshes.remove(mesh)
+
+    # The long cut faces have near-collinear rim samples. Default triangulation
+    # can cross the header; fan each wall from its own centre instead.
+    bm = bmesh.new()
+    try:
+        bm.from_mesh(result)
+        walls = [f for f in bm.faces if f.material_index == slot and len(f.verts) > 4]
+        bmesh.ops.poke(bm, faces=walls, center_mode='BOUNDS')
+        bm.to_mesh(result)
+    finally:
+        bm.free()
+    result.update()
+
+    def euler(m):
+        return len(m.vertices) - len(m.edges) + len(m.polygons)
+
+    if euler(old) - euler(result) != 2:
+        raise ValueError('Expected one passage between the window openings')
+    count = len(result.polygons)
+    x, y, z = arr(result, 'polygons', 'center', count, k=3).T
+    ny = arr(result, 'polygons', 'normal', count, k=3)[:, 1]
+    mi = arr(result, 'polygons', 'material_index', count, np.int32)
+    # Keep the side recess beside the windscreen pillar on its original finish.
+    back = (x > 28) & (x < 51) & (z > 31.4) & (abs(y) < 21 - .45 * (z - 33))
+    screen = (x < -25.9 + 1.48 * (z - 32)) & (x > -36) & (z > 29.8)
+    screen &= (abs(y) < 22 - .47 * (z - 31)) & ((abs(ny) < .68) | ((z > 39.6) & (x < -14.65)))
+    mi[(mi == result.materials.find('Recess')) & (back | screen)] = slot
+    result.polygons.foreach_set('material_index', mi)
+    result.update()
+    name = old.name
+    tub.data = result
+    if not old.users:
+        bpy.data.meshes.remove(old)
+    result.name = name
+    return dict(vertices=len(result.vertices), faces=count, lined=int((mi == slot).sum()))
+
+
 def main(out, report):
     source = Path(bpy.data.filepath)
     if len({source.resolve(), Path(out).resolve(), Path(report).resolve()}) != 3:
         raise ValueError('Use separate input, output and report files')
     digest = hashlib.sha256(source.read_bytes()).hexdigest()
-    if digest == STEP198:
+    if digest == STEP199:
+        result = {'tub': open_sightline()}
+    elif digest == STEP198:
         mask = studio_mask()
         result = {name: edit(bpy.data.objects[name], mask, outer_pillar, preserve_encoding=True)
                   for name in ('body', 'dlo_chrome', 'quarter_panel')}
@@ -224,7 +329,7 @@ def main(out, report):
         result = {name: edit(bpy.data.objects[name], mask, shape, preserve_encoding=True)
                   for name in ('body', 'tub', 'rear surround')}
     else:
-        raise ValueError('Use the unmodified Step 195, 197 or 198 study')
+        raise ValueError('Use the unmodified Step 195, 197, 198 or 199 study')
     print('OPENING', result)
     bpy.ops.wm.save_as_mainfile(filepath=out, compress=True)
     Path(report).write_text(json.dumps(result, indent=2))

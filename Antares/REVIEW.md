@@ -19063,3 +19063,53 @@ edge remains open.
 
 **Source:** `Exterior-study.blend`, 67,262,971 bytes. SHA-256:
 `58054a86aebbf192bff17a32b0fd91ba30ab19b08f3f37b2a353410e324a710e`.
+
+## Step 200: open sightline through the rear and front windows (R74)
+
+[Step 199 left, Step 200 right](views/r20/opening-c22.jpg). In the
+owner's direct rear reference the smaller trapezoid inside the seal is
+the view through the front window. The old blue-grey recess blocked
+that view. The new opening cuts through `tub` only. It retains the
+outside rubber, the straight lower edge, roof, pillars and boot.
+
+`backlight.py` joins rounded front and rear openings with a dark
+lining under the roof and a shelf below the rear window. The shelf
+is at z 32.32 mm (102.23 cm full size). The long cut faces are split
+from their centres to avoid triangles crossing the densely sampled
+header. The front, central and rear sections have minimum sampled
+normal spans of 0.820, 0.829 and 1.091 mm (2.59, 2.62 and 3.45 cm
+full size). An earlier straight passage left only 0.188 mm (0.59 cm)
+under one roof corner. Across 59,329 samples from the closed side
+windows to the lining in the saved file, the minimum on each side is
+0.858 mm (2.71 cm full size), above the earlier 0.599 mm (1.89 cm).
+
+**Matched rear view.** At 626 by 480 the top seal occupies rows
+38 to 41 in both views. At row 90 the left seal is at columns 130
+to 133 versus 132 to 136 in the reference. The clear opening runs from
+row 69 to 125 at centre and from column 182 to 443 at row 90.
+The light band in the photograph starts lower, around row 93, behind
+the tinted glass and interior. The opening does not imitate those
+details by lowering the roof.
+The two sides agree within 1 px. Against the initial lined profile,
+the largest contour distance is 5.39 px at the rounded upper corners
+and 3 px elsewhere. An unlined cut showed the wheels from above and
+light slits beside the pillars (peaks 216 and 199 out of 255). Leaving
+the old recess colour on the return produced a second frame with
+header luminance 81–89. The finished inner edge peaks at 46–48 at
+the header and three sampled side rows.
+
+**Reopened study.** The inner shell stays connected. Its Euler
+characteristic changes from −5 to −7, one new through-opening. The
+original boundary locations and strict contacts in the window region
+are unchanged, with no collapsed triangles. The other 81 meshes,
+including both 431-point straight rows of the rear surround, are
+unchanged. All ten studio contrast checks pass.
+
+**Still open.** The side windows are not cut through. The view has no
+headrests or interior mirror. The separate far-side seal experiment
+was not applied: its first profile raised a lip and the tucked version
+exposed a notch at the upper turn. The painted strip still disappears
+at some oblique angles. The deck reflection remains a separate issue.
+
+**Source:** `Exterior-study.blend`, 64,912,322 bytes. SHA-256:
+`0aa1258ed1929c44ec10e34966f4ecc356de4b3b18c3e6f885982f517df01f16`.
