@@ -19335,3 +19335,22 @@ rather than narrowing the Phase A opening to meet print targets.
 
 **Source:** `Exterior-study.blend`, 64,981,792 bytes. SHA-256:
 `e6ff6f412b6e92bb6404f470f960cd4deb78128df41f46eca7930f80c758d6b5`.
+
+### Follow-up: upper roof-to-pillar turn (R74)
+
+The outside turn remains about 0.35–0.46 mm too wide per side
+(1.1–1.5 cm full size). The previous measurement in the second
+rear photograph included part of the lower pillar: 27% of samples
+on the left and 44% on the right. For both photographs, classify
+the **Step 205 surface points** by their projection into the owner's
+rear view. Rows 36–55 define the upper turn; row 56 and below belong
+to the lower pillar. Keep those assignments fixed across comparisons.
+
+With the seal and lower pillar held still, a 0.40 mm lateral taper
+(1.27 cm full size) predicts an average shift of 1.91 px per side
+in the owner's view but only 4.60 / 4.05 px in the second view,
+short of 5 px on each side. The estimated useful correction for this
+approach tops out at about 0.23 mm per side (0.73 cm full size)
+before the surface bends too sharply. This was a projection, not a
+build. A larger correction would require reshaping the upper seal,
+pillar skins and cabin lining together. Step 205 stays unchanged.
