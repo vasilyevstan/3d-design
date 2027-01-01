@@ -4,6 +4,7 @@
     Blender -b BASE.blend --python-exit-code 1 -P bonnetcorner.py -- build OUT.blend [noswage] [ridge|hole|repaint|flatswage]
     Blender -b ANY.blend  --python-exit-code 1 -P bonnetcorner.py -- measure OUT.json
     Blender -b ANY.blend  --python-exit-code 1 -P bonnetcorner.py -- render OUTDIR
+    Blender -b STEP216.blend --python-exit-code 1 -P bonnetcorner.py -- wing-roll OUT.blend
     python3 bonnetcorner.py closeups BASE.json BASE_RENDER_DIR CAND_RENDER_DIR CLOSEUPS.json
     python3 bonnetcorner.py gates BASE.json CAND.json REPORT.json [CLOSEUPS.json]
 
@@ -39,6 +40,7 @@ import numpy as np
 
 REF = Path(__file__).resolve().parent.parent / 'agents' / 'ref' / 'bonnetcorner.json'
 CFG = json.loads(REF.read_text())
+STEP216 = '39d466e06151e701d55903d4b7b9318a7c2c945443b4480871416d6d155a1d02'
 
 
 def wing_crest(p, normals, sharp, edges):
@@ -70,6 +72,100 @@ def wing_crest(p, normals, sharp, edges):
     q = p.copy()
     q[ids, 1:] += (ridge(u) - old(u)) * w[:, None] * np.c_[np.sign(y[ids]), np.ones_like(u)]
     return q
+
+
+def wing_sections(x, u, height, triangles, stations, offsets):
+    """Sample the outer envelope independently of the spacing of the wing mesh."""
+    lo = x[triangles].min(1)
+    hi = x[triangles].max(1)
+    grid = np.full((len(stations), len(offsets)), -np.inf)
+    for row, station in enumerate(stations):
+        a = triangles[(lo <= station) & (hi > station)]
+        b = np.roll(a, 1, axis=1)
+        cut = (x[a] > station) != (x[b] > station)
+        a, b = a[cut], b[cut]
+        w = (station - x[a]) / (x[b] - x[a])
+        left, right = (u[a] + w * (u[b] - u[a])).reshape(-1, 2).T
+        h0, h1 = (height[a] + w * (height[b] - height[a])).reshape(-1, 2).T
+        i, j = np.where((left[:, None] > offsets) != (right[:, None] > offsets))
+        h = h0[i] + (offsets[j] - left[i]) * (h1[i] - h0[i]) / (right[i] - left[i])
+        np.maximum.at(grid[row], j, h)
+    if not np.isfinite(grid).all():
+        raise ValueError('Incomplete wing section')
+    return grid
+
+
+def wing_roll(p, faces):
+    from scipy.interpolate import RectBivariateSpline
+    from scipy.ndimage import gaussian_filter
+
+    def fade(a, b, v):
+        t = np.clip((v - a) / (b - a), 0, 1)
+        return t * t * (3 - 2 * t)
+
+    # Follow the rise of the crest. Its normal is about 22 degrees above horizontal.
+    x, y, z = p.T
+    s, c = np.sin(np.deg2rad(22)), np.cos(np.deg2rad(22))
+    dz, dy = z - 23.73 - .102 * (x + 52), np.abs(y) - 26.96
+    u, height = c * dz - s * dy, c * dy + s * dz
+    stations = np.arange(-57.995, -40., .05)
+    offsets = np.arange(-1.795, 1.81, .01)
+    skin = (x > -60) & (x < -38) & (y > 24) & (height > -.9) & (abs(u) < 3)
+    grid = wing_sections(x, u, height, faces[skin[faces].any(1)], stations, offsets)
+    roll = gaussian_filter(grid, (.87 / .05, .30 / .01), mode='nearest')
+    field = RectBivariateSpline(stations, offsets, roll)
+    weight = fade(-57.9, -55.6, x) * fade(-42, -46, x) * fade(1.56, .68, abs(u))
+    ids = np.flatnonzero((weight > 0) & (height >= -.86) & (abs(y) >= 24.9))
+    d = weight[ids] * (field.ev(x[ids], u[ids]) - height[ids])
+    # Blend from the crisper leading roll into the broader one above the wheel.
+    target = p[ids, 1:] + np.column_stack((c * np.sign(y[ids]) * d, s * d))
+    strength = .40 + .27 * fade(-54.65, -51., x[ids])
+    q = p.copy()
+    q[ids, 1:] += strength[:, None] * (target.astype(np.float32) - p[ids, 1:])
+    return q.astype(np.float32).astype(float)
+
+
+def finish_wings(out):
+    import hashlib
+    sys.path.insert(0, str(Path(__file__).parent))
+    from backlight import arr, studio_mask, update_paint, write_normals
+    from lidfinish import area_vectors, unit
+
+    bpy = bl()
+    src = Path(bpy.data.filepath)
+    if src.resolve() == Path(out).resolve() or hashlib.sha256(src.read_bytes()).hexdigest() != STEP216:
+        raise ValueError('Use Step 216 and a separate output file')
+    body = bpy.data.objects['body']
+    m = body.data
+    p = arr(m, 'vertices', 'co', len(m.vertices), k=3)
+    faces = arr(m, 'loop_triangles', 'vertices', len(m.loop_triangles), np.int32, 3)
+    q = wing_roll(p, faces)
+    moved = (p != q).any(1)
+    t = faces[moved[faces].any(1)]
+    edges = arr(m, 'edges', 'vertices', len(m.edges), np.int32, 2)
+    sharp = arr(m, 'edges', 'use_edge_sharp', len(m.edges), bool)
+    peak = np.linalg.norm(q[moved] - p[moved], axis=1).max()
+    if moved.sum() != 1004 or peak > .04 or moved[edges[sharp]].any():
+        raise ValueError('Unexpected wing roll footprint')
+    a, b = (unit(area_vectors(v, t)) for v in (p, q))
+    tilt = np.degrees(np.arccos(np.clip((a * b).sum(1), -1, 1)))
+    if np.percentile(tilt, 99) >= 5 or tilt.max() >= 8:
+        raise ValueError('Excessive wing triangle rotation')
+
+    n = len(m.loops)
+    lv = arr(m, 'loops', 'vertex_index', n, np.int32)
+    active = np.isin(lv, np.unique(t))
+    cn = arr(m, 'corner_normals', 'vector', n, k=3)
+    enc = arr(m.attributes['custom_normal'], 'data', 'value', n, np.int16, 2)
+    m.vertices.foreach_set('co', q.astype(np.float32).ravel())
+    m.update()
+    cn[active] = arr(m, 'vertices', 'normal', len(p), k=3)[lv[active]]
+    write_normals(m, cn, enc, active)
+    starts = arr(m, 'polygons', 'loop_start', len(m.polygons), np.int32)
+    sizes = arr(m, 'polygons', 'loop_total', len(m.polygons), np.int32)
+    update_paint(body, studio_mask(), np.repeat(np.logical_or.reduceat(active, starts), sizes))
+    log('wing roll', moved.sum(), 'peak mm', peak, 'max tilt', tilt.max())
+    bpy.ops.wm.save_as_mainfile(filepath=out, compress=True)
 
 
 def log(*a):
@@ -1012,7 +1108,9 @@ def closeups(basej, based, candd, outf=None):
 if __name__ == '__main__':
     argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:]
     mode = argv[0]
-    if mode == 'build':
+    if mode == 'wing-roll':
+        finish_wings(argv[1])
+    elif mode == 'build':
         build(argv[1], set(argv[2:]))
     elif mode == 'measure':
         measure(argv[1])

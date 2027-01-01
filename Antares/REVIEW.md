@@ -19900,3 +19900,57 @@ the painted edge there folded triangles and was rejected.
 
 **Source:** `Exterior-study.blend`, 72,479,350 bytes. SHA-256:
 `39d466e06151e701d55903d4b7b9318a7c2c945443b4480871416d6d155a1d02`.
+
+## Step 217 — Roll above the front wheels (R75)
+
+[Wheel-level, front three-quarter and neutral views](views/r20/wing-c50.png).
+Step 206 reconnected the reflection. Its width still dropped abruptly
+near the middle of each wheel. Cuts through the metal show a broad
+roll turning into a tight crease. `bonnetcorner.py wing-roll` samples
+the outer surface at 0.05 mm intervals along the wing and 0.01 mm across
+it, in sections inclined 22° above horizontal. It smooths the sections
+more along the car than across it, with a lighter blend toward the lamp.
+The same surface drives both sides. The 502 vertices per side move at
+most 0.03524 mm (0.11 cm full size). The largest face turn is 5.24°.
+The finish follows the new vertex normals, with no change to the light.
+
+**Reopened study.** In the wheel-level view, measure the reflection
+between rows 330 and 399, columns 1530–1869. At luminance 145 the
+largest loss of width over ten columns falls from 4.29 to 2.02 pixels.
+At 135 and 155 it falls from 4.48 to 2.18 and 3.93 to 1.89. The weakest
+peak rises from 172 to 174.
+
+**Open: narrower section toward the headlamp.** At column 1690
+(model X −56.6 mm) the width changes little: 1.97 to 2.09 pixels.
+It now runs from 3.80 down to 2.09 and back to 3.61 pixels.
+Across columns 1660–1730, subtracting this minimum from the smaller
+of the two flanking peaks gives a pinch depth of 1.65 before and 1.52
+pixels after. The lower edge's local curvature norm falls from 0.083
+to 0.065. The crest itself continues uphill through all ten segments
+on each side. In the [original Step 205 view](views/r20/surfaces-c50.jpg)
+the reflection was broken across columns 1656–1696. Its peak at 1690
+was 89, now 183. Further widening in this view made the upper edge
+less even in both side views and was rejected.
+
+All 14 matched renders of the regenerated and packed studies agree.
+The 99th percentile difference between the finish and local geometry
+at 0.5 mm falls from 11.34° to 6.36°. The other 81 meshes, topology,
+sharp edges, seven contact sets and the wider 1,302-pair wing check
+are unchanged. In 33 views no change of two or more levels falls
+outside the 2,820 triangles sharing the affected normals. All ten
+studio checks pass.
+
+**Outer rear lamps, still open.** Above the silver strip the low
+views retain 141 / 135 interior samples at quarter-pixel spacing.
+Two ways of joining the edges left about 4.1 square pixels exposed
+and produced triangles with angles under 0.002°. A recessed strip
+covered the opening but intersected the body on both sides. None
+of these changes is in the model. The measured exposed areas in square
+pixels (left / right) are 4.06 / 0.31 in the owner's view, 2.31 / 2.38
+in the matched straight view, 2.44 / 2.44 in the raised rear view and
+0 / 7.13 in the independent rear view. The notch in neutral grey is
+25.5 levels deep in the owner's view and 16.5 / 14 in the matched
+straight view. In paint it reads as part of the dark panel gap.
+
+**Source:** `Exterior-study.blend`, 72,468,319 bytes. SHA-256:
+`bc705b2f8a9e1c6408e3c948ab176df27099cfd5638bef4c7fd0d0359e3564a2`.

@@ -372,7 +372,22 @@ git show bc7c991:Antares/Exterior-study.blend > "$OUT/step215.blend"
 blender -b "$OUT/step215.blend" --disable-autoexec --python-exit-code 1 -P Antares/scripts/lidfinish.py -- "$OUT/study.blend" "$OUT/returns.json"
 ```
 
+Step 217 uses Step 216. It smooths the roll above both front wheels:
+
+```sh
+git show a9306b2:Antares/Exterior-study.blend > "$OUT/step216.blend"
+blender -b "$OUT/step216.blend" --disable-autoexec --python-exit-code 1 -P Antares/scripts/bonnetcorner.py -- wing-roll "$OUT/study.blend"
+```
+
 ## Status
+
+**Surface progress:** [Both rear pillars and the front wing, Step 205 to Step 217](views/r20/surfaces-c50.jpg).
+The paired views use the same light and camera on each side. The metal
+beside the side windows is smoother and the front reflection is continuous.
+
+**Round 21, R75 front wings:** [Step 216 and Step 217, wheel-level and front views](views/r20/wing-c50.png).
+The reflection tapers more gradually over the wheel. The narrow stretch
+closer to the headlamp remains.
 
 **Round 21, R73–75 outer lamp ends:** [Step 215 and Step 216 in paint and grey](views/r20/return-c49.png).
 The pale dot and broken line beside each lamp disappear at normal
