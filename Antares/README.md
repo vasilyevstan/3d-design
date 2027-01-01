@@ -204,7 +204,24 @@ blender -b "$OUT/step195.blend" --disable-autoexec --python-exit-code 1 -P Antar
 both pillars together. It seats the hidden lip under the surround
 without changing the lower seal or the boot.
 
+For Step 197, start from the published Step 196 study:
+
+```sh
+git show e859905:Antares/Exterior-study.blend > "$OUT/step196.blend"
+blender -b "$OUT/step196.blend" --disable-autoexec --python-exit-code 1 -P Antares/scripts/backlight_sill.py -- "$OUT/study.blend" "$OUT/sill.json"
+```
+
+`backlight_sill.py` straightens the lower rear opening and the outer
+lip together. It samples the existing boot shoulders to shape the
+deck behind the new edge. Both lower corner tips stay fixed.
+
 ## Status
+
+**Round 21, R72 lower rear window:** [Step 196 beside Step 197](views/r20/boot-c19.jpg).
+The lower seal now runs straight for 34.42 mm (109 cm full size)
+between the corner transitions. The boot side seams and the upper
+window are unchanged. A faint dark streak remains on the deck just
+behind the glass.
 
 **Round 21, R71 rear window:** [Step 195 beside Step 196](views/r20/boot-c18.jpg).
 The upper corners turn more smoothly and the sides no longer kink.

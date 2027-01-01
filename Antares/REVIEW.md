@@ -18894,3 +18894,51 @@ is at its limit. The boot seam bow and rear side profile are unchanged.
 
 **Source:** `Exterior-study.blend`, 67,088,544 bytes. SHA-256:
 `91904a426f5afaa5687e011c44efc72b8f840faa322a9a4bd9ba5a21bc00b03a`.
+
+## Step 197 - R72: straight lower rear window
+
+[Step 196 on the left, Step 197 on the right](views/r20/boot-c19.jpg).
+The owner's crop shows the bottom edge of the rear glass, not the
+two longitudinal boot seams. Two independent checks found a physical
+bow and a reversal before each lower corner. Oblique photographs show
+one continuous line. Straight-rear references suggest a shallow crown
+of about 0.4 mm (1.3 cm full size); the owner's requested straight
+line takes precedence.
+
+`backlight_sill.py` moves the recessed surface, seal, body and boot
+skin together. The centre moves forward 2.74 mm and down 0.95 mm
+(8.7 and 3.0 cm full size). Both the seal centre and the paint-side
+lip are straight in depth and height over 431 stations, spanning
+34.42 mm (109 cm full size). The deck blends back to its existing
+shoulders. The corner tips, upper opening and boot side seams stay put.
+
+| Lower-edge check | Step 196 | Step 197 |
+| --- | ---: | ---: |
+| Maximum 3D distance to the chord, stations 518-924 (mm) | 2.217 | 0.000 |
+| Elevated view, material boundary peak / RMS, stations 505-935 (px) | 3.13 / 1.69 | 0.15 / 0.05 |
+| Elevated view, gloss threshold peak / RMS, stations 518-924 (px) | 3.35 / 1.70 | 1.19 / 0.17 |
+
+The image rows use a fitted straight line. The first measures
+anti-aliased object coverage independent of paint; the second uses
+the first rising luminance crossing at 128, which also sees reflections.
+Straightening only the centre left a flared lip with 1.41 px peak
+material error. The final lip compresses the original section locally
+by up to 0.31 mm (1.0 cm full size). The corners still turn smoothly.
+
+Reopened study: 81 meshes, 11 cameras, 77 meshes unchanged, identical
+strict intersection pairs, no new reversed or collapsed faces. Ten
+rendered views match the preview.
+
+**Open 1: deck streak just behind the glass.** Against Step 196 the
+darker band covers 456 pixels in the elevated view and 730 and 327
+in the two oblique views (luminance drop over 15). The centre rises
+0.017 mm above the seal line at x 50.5; its slope changes from
+-0.049 to -0.026. At x 52.5, 15 mm off centre, the longitudinal
+curvature is +0.050 per mm. Starting the deck transition earlier
+introduced 73 new intersecting triangle pairs and lost four. A
+centre-only adjustment introduced 12. Neither change is in the file.
+Dark areas at the two lower corners are 43-51% smaller in the fixed
+corner masks. The pillar widths and boot side profile remain open.
+
+**Source:** `Exterior-study.blend`, 67,388,148 bytes. SHA-256:
+`1822558b2baeb3baefd7acf7a5242b44a0b1ca742d26ee945ceb9723c546372a`.
