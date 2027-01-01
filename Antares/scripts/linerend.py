@@ -1,4 +1,10 @@
-"""Rear liner aft end behind the rear tyre (Catalogue 60, P66 / C08, D66).
+"""Wheelhouse liner ends.
+
+    Blender -b STEP220.blend --python-exit-code 1 -P linerend.py -- front OUT.blend
+
+The front liner follows the sill as it turns under. Only its outer edge changes.
+
+Rear liner aft end behind the rear tyre (Catalogue 60, P66 / C08, D66).
 
 In the owner's side photograph the rear wheelhouse liner ends level with the bumper bottom; the model's `liner_R` /
 `liner_wall_R` aft tongue hangs ~49 px (2.47 mm projected) below the bumper as a black flap over open ground.
@@ -511,6 +517,92 @@ def cross_pairs():
 
 
 # ------------------------------------------------------------------ commands (Blender)
+def front_return(v, faces, sharp, cfg):
+    """Follow the sill in |y|, retaining the wheel-facing and backing profiles in x,z."""
+    rows = cfg['abs_y']
+    if v.shape != (328, 3) or not np.array_equal(v[:164] * [1, -1, 1], v[164:]):
+        raise ValueError('Expected the mirrored 41-station front liner')
+    q = v.copy()
+    faces = faces.copy()
+    sharp = set(sharp)
+    for start, sign in ((0, -1), (164, 1)):
+        for i, y in enumerate(rows):
+            q[start + 4 * i:start + 4 * i + 2, 1] = sign * y
+        rings = [[start, start + 1]]
+        for fraction, wheel, sill in cfg['return']:
+            pair = v[start:start + 2] + fraction * (v[start + 4:start + 6] - v[start:start + 2])
+            pair[:, 1] = (sign * wheel, sign * sill)
+            ring = [len(q), len(q) + 1]
+            q = np.vstack((q, pair))
+            for k in (0, 1):
+                a, b = rings[-1][k], start + 4 + k
+                edge = tuple(sorted((a, b)))
+                sharp.remove(edge)
+                sharp.update(tuple(sorted((i, ring[k]))) for i in edge)
+                split = np.flatnonzero((faces == a).any(1) & (faces == b).any(1))
+                if len(split) != 2:
+                    raise ValueError('Expected two incident faces on each liner edge')
+                old = faces[split]
+                faces[split] = np.where(old == a, ring[k], old)
+                faces = np.vstack((faces, np.where(old == b, ring[k], old)))
+            rings.append(ring)
+        # The old diagonal must not bridge the new cross-sections.
+        rings.append([start + 4, start + 5])
+        outer = np.isin(faces, rings).all(1)
+        band = []
+        for (a, b), (c, d) in zip(rings, rings[1:]):
+            band.extend([[a, b, d], [a, d, c]] if sign < 0 else [[a, c, d], [a, d, b]])
+        faces[outer] = band
+    return q, faces, sharp
+
+
+def cmd_front(out):
+    from mathutils.bvhtree import BVHTree
+    dest = Path(out).resolve()
+    cfg = CFG['front']
+    if dest.suffix != '.blend' or dest.exists() or hashlib.sha256(Path(bpy.data.filepath).read_bytes()).hexdigest() != cfg['source']:
+        raise ValueError('Use Step 220 and a new output file')
+    obj = bpy.data.objects['liner_F']
+    m = obj.data
+    if m.has_custom_normals or m.uv_layers or not all(f.use_smooth for f in m.polygons):
+        raise ValueError('Unexpected front liner finish')
+    v = verts(obj)
+    faces = np.array([list(f.vertices) for f in m.polygons], np.int32)
+    sharp = {tuple(sorted(e.vertices)) for e in m.edges if e.use_edge_sharp}
+    mat = [f.material_index for f in m.polygons]
+    q, tris, sharp = front_return(v, faces, sharp, cfg)
+    body = BVHTree.FromObject(bpy.data.objects['body'], bpy.context.evaluated_depsgraph_get())
+    # The intermediate wheel-facing vertices lie in the open arch, not above sill metal.
+    for i in np.flatnonzero((q[:, 0] > -41) & (q[:, 2] < 9.6) & (np.abs(q[:, 1]) > 20)):
+        x, y, z = q[i].astype('f')
+        side = 1 if y > 0 else -1
+        hit = body.ray_cast((x, 34 * side, z), (0, -side, 0), 34)[0]
+        if hit is None and i >= len(v) and i % 2 == 0:
+            continue
+        if hit is None or abs(y) - abs(hit.y) > .05:
+            raise ValueError(f'Front liner outside the sill at vertex {i}')
+    changed = np.flatnonzero((tris[:len(faces)] != faces).any(1))
+    added = {mat[i] for i in changed}
+    if len(added) != 1 or m.materials[next(iter(added))].name != 'Graphite well depth F':
+        raise ValueError('The return must stay wholly on the dark inner liner')
+    m.clear_geometry()
+    m.from_pydata(q.tolist(), [], tris.tolist())
+    m.update()
+    m.polygons.foreach_set('material_index', np.array(mat + [added.pop()] * (len(tris) - len(faces)), np.int32))
+    for f in m.polygons:
+        f.use_smooth = True
+    for e in m.edges:
+        e.use_edge_sharp = tuple(sorted(e.vertices)) in sharp
+    m.update()
+    if m.validate() or {tuple(sorted(e.vertices)) for e in m.edges if e.use_edge_sharp} != sharp:
+        raise ValueError('Invalid front liner topology or edge path')
+    topo, actual, _, _, _, _ = mesh_sig(obj)
+    if any(topo[k] for k in ('boundary', 'nonmanifold', 'degenerate')) or not np.array_equal(actual, q.astype('f')):
+        raise ValueError('Invalid front liner shells')
+    print('Front liner', topo, 'peak inset', np.max(np.abs(actual[:len(v)] - v)), flush=True)
+    bpy.ops.wm.save_as_mainfile(filepath=str(dest), compress=True)
+
+
 def check_file(expect=None):
     fp = Path(bpy.data.filepath).resolve()
     assert '/3d_design/' not in str(fp) + '/', fp
@@ -1041,4 +1133,5 @@ if __name__ == '__main__' and bpy is not None and '--' in sys.argv:
     elif a[0] == 'dlook': cmd_dlook(a[1], a[2], a[3] if len(a) > 3 else None)
     elif a[0] == 'tangent': cmd_tangent(a[1], a[2], a[3] if len(a) > 3 else None)
     elif a[0] == 'build': cmd_build(a[1], a[2] if len(a) > 2 else None)
+    elif a[0] == 'front': cmd_front(a[1])
     else: sys.exit(__doc__)

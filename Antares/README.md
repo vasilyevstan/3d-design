@@ -403,7 +403,19 @@ git show 6ffcfde:Antares/Exterior-study.blend > "$OUT/step219.blend"
 blender -b "$OUT/step219.blend" --disable-autoexec --python-exit-code 1 -P Antares/scripts/mirrorform.py -- aft-join "$OUT/study.blend"
 ```
 
+Step 221 uses Step 220. It curves the front wheelhouse liner ends
+inwards to follow the painted sills. Use a fresh output path.
+
+```sh
+git show a0f1d6b:Antares/Exterior-study.blend > "$OUT/step220.blend"
+blender -b "$OUT/step220.blend" --disable-autoexec --python-exit-code 1 -P Antares/scripts/linerend.py -- front "$OUT/study.blend"
+```
+
 ## Status
+
+**Front wheelhouses:** [Before and after, both sides and neutral grey](views/r20/liners-c58.png).
+The black points behind the front tyres are gone. The painted sills,
+arches and wheels are unchanged.
 
 **Door mirrors:** [Step 219 and Step 220, both sides and neutral grey](views/r20/mirrors-c56.png).
 The outer wall now rounds into the rim without the dip that made the

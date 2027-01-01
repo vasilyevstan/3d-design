@@ -20076,3 +20076,47 @@ than the housing in the side / front views (G-M4). The inherited
 
 **Source:** `Exterior-study.blend`, 72,459,731 bytes. SHA-256:
 `e3043ef7a847916462f6a6801ae2f02f0982d157df05548a046b918c6a5618b2`.
+
+## Step 221 — Front wheelhouse liner ends (R75)
+
+[Step 220 and Step 221, both sides and neutral grey](views/r20/liners-c58.png).
+Previous variant: Step 220 `a0f1d6b`.
+
+The front wheelhouse liners now end inside the sill line; no black fin
+behind the front tyres. In four of the owner's photographs the painted
+sill rolls into the wheel opening. The old liner stayed straight as the
+metal turned inwards. `linerend.py front` brings the lower ends in by
+1.754 mm (5.55 cm full size), following the metal on one edge and
+covering the wheel opening on the other. Only `liner_F` changes: 12
+points moved sideways, 8 added and 16 extra triangles. No paint or
+custom normal changes.
+
+A half tuck left 43 of 139 half-pixel tip samples on each side. A
+straight cut exposed a pale triangle, and lifting the end opened 43
+daylight samples in one view. A first curved return looked right but
+projected 0.254 mm beyond the metal. At the repaired end this falls to
+0.0274 mm (limit 0.05). The four points facing the open arch have no
+metal directly behind them; the nearest metal is 0.089 / 0.069 mm away.
+All 8,084 samples of the upper join are inside the body.
+
+Both tip counts are zero. Seven views show no new daylight or liner
+coverage. A finer grid confirms that only the original 12 body samples
+remain on each side. The local body-to-liner contacts retain 488 of
+657 original pairs, lose 169 and add 152, all changes at the sill ends.
+The other 81 meshes are unchanged. Across 37 cameras there are no
+changed pixels outside the liner area; all 16 replay pairs match.
+
+**Open, inherited:** the opposite ends near x = −58 still have the
+same 136 tyre-to-liner triangle intersections as Step 220. The minimum
+sampled vertex distances remain 0.1742 and 0.0117 mm, the latter at
+tyre vertex (−58.644, −25.551, 9.264). The unchanged forward points
+extend 0.094 and 0.221 mm beyond the metal. At the repaired end the
+liner-to-tyre vertex distance is 1.363 mm.
+
+**Front bumper, unchanged:** three trials removed the rectangular break
+in the reflection below the lamp but moved it towards the plate. In
+the wider view the new jumps reached 43, 45 and 42 lightness levels
+respectively, above the limit of 30. None is in this study.
+
+**Source:** `Exterior-study.blend`, 72,458,116 bytes. SHA-256:
+`5e13a7672a9e7743c88d4683d9cba060f735092207b5c20450da2a27d84103ea`.
