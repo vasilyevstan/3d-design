@@ -19187,3 +19187,38 @@ smudges and the lower pillar width in the second rear view remain open.
 
 **Source:** `Exterior-study.blend`, 64,846,316 bytes. SHA-256:
 `eb955bf51ab376012b690c94ad086ef64de7931d86a24cfc3b05716346a0ec02`.
+
+## Step 203: widen the view through the cabin (R74)
+
+[Step 202 left, Step 203 right](views/r20/sightline-c25.jpg). The
+last row is the owner's low view, unchanged pixel for pixel in both
+gloss and neutral grey. The
+small bright trapezoid seen through the rear opening is bounded by
+the cabin lining and the front opening. At row 90 the ray through
+the left reference edge hit only the lining, not the rear seal.
+`backlight.py` recuts the original shell with a wider upper turn and
+a front flare that tapers to zero at the foot. The lining material
+and both exterior surrounds stay unchanged.
+
+**Matched rear camera, 626 x 480.** The connected bright area gains
+182 pixels and loses none. The clear span at rows 80 / 90 / 110 grows
+from 248 / 262 / 278 to 252 / 266 / 282 pixels. The owner's photograph
+measures 267 / 276 / 292. The top still rounds off earlier than the
+reference. The two sides agree to one pixel. The four rim readings
+remain 46 / 46 / 48 / 46.
+
+**Reopened file.** The single shell retains its 1,640 boundary
+locations, Euler characteristic of -7 and the same contact triangles.
+Minimum sampled spans at the front transition, middle and rear
+transition are 0.810 / 0.813 / 1.089 mm. The other 81 meshes, 11
+cameras, both straight sill rows, 5,301 lid boundary vertices and
+1,115 rear contact pairs are unchanged. All ten studio checks pass.
+
+**Excluded.** Changing the lining colour, depth gradient or roughness
+either created a bright wall in oblique views or left a dark frame.
+The wider quarter-panel fits reduced the dip behind the chrome to
+about 0.025 mm but left a concentrated shadow toward the lid. The
+painted shoulder and the corner smudges remain open.
+
+**Source:** `Exterior-study.blend`, 64,838,641 bytes. SHA-256:
+`25a6d672c77d0fde97f05de31c517e69959d738a1f7070990aa0f9ce8cd0ce22`.

@@ -256,7 +256,22 @@ git show bf44f69:Antares/Exterior-study.blend > "$OUT/step201.blend"
 blender -b "$OUT/step201.blend" --disable-autoexec --python-exit-code 1 -P Antares/scripts/backlight.py -- "$OUT/study.blend" "$OUT/returns.json"
 ```
 
+For Step 203 use the same environment. The generator takes the exterior
+from Step 202 and recuts only the original, unopened shell from Step 199:
+
+```sh
+git show d0d998c:Antares/Exterior-study.blend > "$OUT/step202.blend"
+git show b49463e:Antares/Exterior-study.blend > "$OUT/step199.blend"
+blender -b "$OUT/step202.blend" --disable-autoexec --python-exit-code 1 -P Antares/scripts/backlight.py -- "$OUT/study.blend" "$OUT/sightline.json" "$OUT/step199.blend"
+```
+
 ## Status
+
+**Round 21, R74 through-view:** [Step 202 beside Step 203](views/r20/sightline-c25.jpg).
+The view through the front opening is wider at the sides and upper
+corners. The rear seal, straight lower edge and exterior panels stay
+fixed. The arch still looks darker and the clear view is narrower than
+in the owner's photograph.
 
 **Round 21, R74 quarter-window returns:** [Step 201 beside Step 202](views/r20/returns-c24.jpg).
 The dark backing now closes the daylight slits between the trim and

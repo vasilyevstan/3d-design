@@ -20,6 +20,7 @@ STEP197 = '1822558b2baeb3baefd7acf7a5242b44a0b1ca742d26ee945ceb9723c546372a'
 STEP198 = 'd9b6defa37d05fc11c917b4b27d1ae83ed85893e5d57432fb3ca0d6a43cc94fe'
 STEP199 = '58054a86aebbf192bff17a32b0fd91ba30ab19b08f3f37b2a353410e324a710e'
 STEP201 = '801632b448faab6030634633c52da7599e95848048f09c81fda6ea75204c611b'
+STEP202 = 'eb955bf51ab376012b690c94ad086ef64de7931d86a24cfc3b05716346a0ec02'
 
 
 def opening(mesh):
@@ -209,7 +210,7 @@ def outer_pillar(p, part):
     return p - np.column_stack((0 * x, np.sign(y) * (inset + seat), 0 * z))
 
 
-def lining_section(inner):
+def lining_section(inner, flared=False):
     """Clockwise half-arches mirrored about the centreline, in transverse (y, z) mm."""
     def side(z):
         y = 19.22 - .45 * (z - 33) if inner else 19.56 - .51 * (z - 33)
@@ -228,17 +229,28 @@ def lining_section(inner):
     roof = np.column_stack((y, z))
     corner = turn(roof[-1], side(39.28 if inner else 40.42), side(38.4 if inner else 39.15))
     foot = turn(side(33.45), side(32.32), np.array([18.42, 32.32]))
+    if inner and flared:
+        roof[:, 1] += .045 * ease(7, 12, y)
+        t = np.linspace(0, 1, len(corner))
+        corner[:, 1] += .045 * (1 - t**2) + .10 * np.sin(np.pi * t)**2
     half = np.concatenate([roof, corner[1:], foot])
+    if inner and flared:
+        half[:, 0] += .035 * ease(14.4, 16.55, half[:, 0]) * ease(32.32, 33.45, half[:, 1])
     return np.r_[half, half[:0:-1] * [-1, 1]]
 
 
-def open_sightline():
+def open_sightline(flared=False):
     import bmesh
 
     tub = bpy.data.objects['tub']
     old = tub.data
-    inner, rear = lining_section(True), lining_section(False)
+    inner, rear = lining_section(True, flared), lining_section(False)
     front = rear + .64 * (inner - rear)
+    if flared:
+        y = np.abs(front[:, 0])
+        front[:, 1] -= .032 * ease(7, 12, y) * ease(15.4, 13, y)
+        spread = np.interp(front[:, 1], [32.32, 33.45, 38.4], [0, .065, .255])
+        front[:, 0] += np.sign(front[:, 0]) * ease(14.5, 16.9, y) * spread
     sections = [(-39, front), (-16, front), (-14, inner), (30, inner), (32, rear), (55, rear)]
     verts = [(x, y, z) for x, section in sections for y, z in section]
     n = len(inner)
@@ -248,8 +260,11 @@ def open_sightline():
             i, j = start + k, start + (k + 1) % n
             faces.append((i, i + n, j + n, j))
 
-    lining = bpy.data.materials.new('Window lining')
-    lining.diffuse_color = (.031, .036, .041, 1)
+    if flared:
+        lining = bpy.data.materials['Window lining']
+    else:
+        lining = bpy.data.materials.new('Window lining')
+        lining.diffuse_color = (.031, .036, .041, 1)
     slot = len(old.materials)
     old.materials.append(lining)
     mesh = bpy.data.meshes.new('Sightline')
@@ -339,12 +354,39 @@ def quarter_returns(mesh):
     return dict(moved=2 * len(inset), max_mm=float(np.abs(q - p).max()))
 
 
-def main(out, report):
+def recut_sightline(uncut):
+    # A second Boolean through the old cut would leave the original corner fans.
+    tub = bpy.data.objects['tub']
+    old = tub.data
+    with bpy.data.libraries.load(str(uncut), link=False) as (_, data):
+        data.objects = ['tub']
+    source = data.objects[0]
+    for i in range(len(source.data.materials)):
+        source.data.materials[i] = old.materials[i]
+    tub.data = source.data
+    bpy.data.objects.remove(source, do_unlink=True)
+    name = old.name
+    bpy.data.meshes.remove(old)
+    tub.data.name = name
+    bpy.context.view_layer.update()
+    return open_sightline(flared=True)
+
+
+def main(out, report, uncut=None):
     source = Path(bpy.data.filepath)
-    if len({source.resolve(), Path(out).resolve(), Path(report).resolve()}) != 3:
+    paths = [source, Path(out), Path(report)]
+    if uncut is not None:
+        paths.append(Path(uncut))
+    if len({p.resolve() for p in paths}) != len(paths):
         raise ValueError('Use separate input, output and report files')
     digest = hashlib.sha256(source.read_bytes()).hexdigest()
-    if digest == STEP201:
+    if digest == STEP202:
+        if not uncut or hashlib.sha256(Path(uncut).read_bytes()).hexdigest() != STEP199:
+            raise ValueError('Supply the uncut Step 199 study after the report path')
+        result = {'tub': recut_sightline(uncut)}
+    elif uncut is not None:
+        raise ValueError('Only the Step 202 study takes an uncut shell')
+    elif digest == STEP201:
         result = {'dlo_chrome': quarter_returns(bpy.data.objects['dlo_chrome'].data)}
     elif digest == STEP199:
         result = {'tub': open_sightline()}
@@ -360,7 +402,7 @@ def main(out, report):
         result = {name: edit(bpy.data.objects[name], mask, shape, preserve_encoding=True)
                   for name in ('body', 'tub', 'rear surround')}
     else:
-        raise ValueError('Use the unmodified Step 195, 197, 198, 199 or 201 study')
+        raise ValueError('Use the unmodified Step 195, 197, 198, 199, 201 or 202 study')
     print('OPENING', result)
     bpy.ops.wm.save_as_mainfile(filepath=out, compress=True)
     Path(report).write_text(json.dumps(result, indent=2))
