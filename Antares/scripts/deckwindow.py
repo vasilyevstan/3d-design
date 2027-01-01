@@ -175,14 +175,14 @@ def sides(p, part, stored=False):
     return lower + (1 - ease(34, 41, x))[:, None] * (upper - lower)
 
 
-def edit(o, azdep, transform, preserve_encoding=False):
+def edit(o, azdep, transform, preserve_encoding=False, start_x=23):
     me = o.data
     assert np.allclose(np.array(o.matrix_world), np.eye(4)) and not o.modifiers, o.name
     p = paint2.arr(me, 'vertices', 'co', len(me.vertices), k=3)
     if transform is landing:
         zone = (p[:, 0] > 33) & (p[:, 0] < 68) & (p[:, 2] > 28)
     else:
-        zone = (p[:, 0] > 23) & (np.abs(p[:, 1]) < 26.5) & (p[:, 2] > 27.9)
+        zone = (p[:, 0] > start_x) & (np.abs(p[:, 1]) < 26.5) & (p[:, 2] > 27.9)
     ids = np.flatnonzero(zone)
     q = sides(p[ids], o.name, stored=True) if transform is sides else transform(p[ids], o.name)
     moved = np.any(q.astype(np.float32) != p[ids].astype(np.float32), axis=1)

@@ -282,7 +282,23 @@ git show b49463e:Antares/Exterior-study.blend > "$OUT/step199.blend"
 blender -b "$OUT/step204.blend" --disable-autoexec --python-exit-code 1 -P Antares/scripts/backlight.py -- "$OUT/study.blend" "$OUT/envelope.json" "$OUT/step199.blend"
 ```
 
+Step 206 uses the Step 205 study directly. It reshapes the upper
+frame, fairs the painted pillars and trim, and repairs the two front
+wing crests in one pass:
+
+```sh
+git show 5c28af2:Antares/Exterior-study.blend > "$OUT/step205.blend"
+blender -b "$OUT/step205.blend" --disable-autoexec --python-exit-code 1 -P Antares/scripts/backlight.py -- "$OUT/study.blend" "$OUT/finish.json"
+```
+
 ## Status
+
+**Round 21, R74–75 surface finish:** [Step 205 beside Step 206](views/r20/finish-c32.jpg).
+The reflection over each front wheel is continuous. The upper rear
+frame is narrower and the painted pillars are smoother. A low rear
+view still shows a dip between the roof trim and seal, and a kink
+in the chrome. The straight sill, boot and view through the cabin
+stay fixed.
 
 **Round 21, R74 rear window:** [Step 204 beside Step 205](views/r20/envelope-c29.jpg).
 The view through the cabin is wider and the top is flatter. Across 57

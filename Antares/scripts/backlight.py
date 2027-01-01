@@ -23,6 +23,7 @@ STEP201 = '801632b448faab6030634633c52da7599e95848048f09c81fda6ea75204c611b'
 STEP202 = 'eb955bf51ab376012b690c94ad086ef64de7931d86a24cfc3b05716346a0ec02'
 STEP203 = '25a6d672c77d0fde97f05de31c517e69959d738a1f7070990aa0f9ce8cd0ce22'
 STEP204 = '3c28863cf2f7aa07538cf71d1bd59c50062af675dabc170944b3fb647ff664c8'
+STEP205 = 'e6ff6f412b6e92bb6404f470f960cd4deb78128df41f46eca7930f80c758d6b5'
 
 
 def opening(mesh):
@@ -228,6 +229,104 @@ def lower_pillar(p, part):
     q = p.copy()
     q[:, 1] -= np.sign(y) * .24 * weight * (1 + .14 * bias)
     return q
+
+
+def upper_frame(p, part):
+    """One oblique section through the roof, turn, upper seal and lining."""
+    def ramp(a, b, value, radius):
+        def knee(d):
+            t = np.clip(d / radius, 0, 1)
+            return radius * t**3 * (1 - .5 * t) + np.maximum(0, d - radius)
+
+        length = abs(b - a)
+        s = (value - a) * np.sign(b - a)
+        return (knee(s) - knee(s - length + radius)) / (length - radius)
+
+    x, y, z = p.T
+    station = x + .59 * (np.abs(y) - 19.5) + .09 * (z - 41.05)
+    w = ramp(10, 22.5, x, 1.5) * ramp(30.2, 24.45, station, .65)
+    w *= ramp(34.5, 40.2, z, 1.1) * ease(11, 17.75, np.abs(y))
+    q = p.copy()
+    q[:, 1] -= np.sign(y) * .398 * w
+    return q
+
+
+def pillar_surface(body, p, normals, faces):
+    from mathutils import Vector
+    from mathutils.bvhtree import BVHTree
+    from quarternormals import Spline
+
+    # Height above an inclined plane, with the second parameter following the rail.
+    x, y, z = p.T
+    side = np.sign(y)
+    h = .8 * np.abs(y) + .6 * z
+    v = .6 * np.abs(y) - .8 * z - .69 * (x - 34) + 20
+    region = ((x > 23) & (x < 44) & (np.abs(y) > 14) & (np.abs(y) < 25) &
+              (z > 32) & (z < 44) & (np.abs(v) < 6))
+    up = .8 * side * normals[:, 1] + .6 * normals[:, 2]
+
+    def visible(i):
+        axis = Vector((0, side[i] * .8, .6))
+        ok, point, _, _ = body.ray_cast(Vector(p[i]) + 6 * axis, -axis, distance=6.1)
+        return ok and abs(point.dot(axis) - h[i]) < .0002
+
+    ids = np.array([i for i in np.flatnonzero(region & (up > .45)) if visible(i)])
+    fixed = np.zeros(len(p), bool)
+    local = faces[region[faces].any(1)]
+    skin = BVHTree.FromPolygons(p.tolist(), local.tolist(), all_triangles=True)
+    dist = np.full(len(p), 10.)
+    dg = bpy.context.evaluated_depsgraph_get()
+    for name in ('rear surround', 'dlo_chrome', 'quarter_panel', 'tub',
+                 'header_return_L', 'header_return_R', 'boot_skin'):
+        other = BVHTree.FromObject(bpy.data.objects[name], dg)
+        hits = skin.overlap(other)
+        if hits:
+            fixed[local[[i for i, _ in hits]]] = True
+        for i in ids:
+            d = other.find_nearest(p[i], 1.4)[3]
+            if d is not None:
+                dist[i] = min(d, dist[i])
+        if name == 'rear surround':
+            seal = dist[ids].copy()
+
+    # Reject return walls from the fit. Both sides use the same physical surface.
+    good = ids[(y[ids] > 0) & (dist[ids] > .085) & (up[ids] > .75)]
+    spline = Spline([23, 44, -6, 6], 2.4, 1.65)
+    for _ in range(3):
+        spline.fit(x[good], v[good], h[good], .16, .12)
+        good = good[np.abs(spline.ev(x[good], v[good]) - h[good]) < .21]
+    a, b = x[ids], v[ids]
+    w = ease(25.5, 29, a) * ease(42.7, 39.4, a) * ease(33, 35, z[ids]) * ease(43.65, 42, z[ids])
+    w *= ease(.16, .86, dist[ids]) * ease(.54, .84, up[ids]) * ease(5.85, 4.7, np.abs(b))
+    w *= ease(.52, 1.02, seal)
+    w[fixed[ids]] = 0
+    dh = w * .14 * np.tanh((spline.ev(a, b) - h[ids]) / .14)
+    # A long, shallow triangle can amplify a small displacement at its apex.
+    # Limit the local change of slope on the original triangles, not on a grid.
+    from lidfinish import area_vectors
+    free = np.zeros(len(p), bool)
+    free[ids] = w > 0
+    patch = local[free[local].any(1)]
+    old = area_vectors(p, patch)
+    q = p.copy()
+    for _ in range(12):
+        q[ids, 1] = y[ids] + .8 * side[ids] * dh
+        q[ids, 2] = z[ids] + .6 * dh
+        new = area_vectors(q, patch)
+        angle = np.arctan2(np.linalg.norm(np.cross(old, new), axis=1), (old * new).sum(axis=1))
+        if angle.max() < np.radians(4.5):
+            break
+        scale = np.ones(len(p))
+        np.minimum.at(scale, patch, (np.radians(4.3) / np.maximum(angle, 1e-9))[:, None])
+        dh *= scale[ids]
+    else:
+        raise ValueError('Cannot fair the pillar without a local crease')
+
+    dx = (spline.ev(a + .001, b) - spline.ev(a - .001, b)) / .002
+    dv = (spline.ev(a, b + .001) - spline.ev(a, b - .001)) / .002
+    target = np.c_[.69 * dv - dx, side[ids] * (.8 - .6 * dv), .6 + .8 * dv]
+    target /= np.linalg.norm(target, axis=1)[:, None]
+    return q, ids, w, target
 
 
 def lining_section(inner, flared=False):
@@ -490,6 +589,92 @@ def recut_sightline(uncut, envelope=False):
     return result
 
 
+def check_surface(p, q, faces):
+    from lidfinish import area_vectors
+    moved = np.any(p != q, axis=1)
+    changed = faces[moved[faces].any(axis=1)]
+    if not np.all((area_vectors(p, changed) * area_vectors(q, changed)).sum(axis=1) > 0):
+        raise ValueError('Folded or collapsed surface triangle')
+    return moved
+
+
+def fair_trim(mesh):
+    # Each row runs from the inner backing, across the silver, to the outer return.
+    p = arr(mesh, 'vertices', 'co', len(mesh.vertices), k=3)
+    right = 15026 + np.arange(96)[:, None] * 11 + np.arange(11)
+    left = right - 10769
+    x = p[right[:, 5], 0]
+    w = ease(30.9, 32.1, x) * ease(40.45, 39.5, x)
+    w *= .5 + .5 * ease(37.5, 38.65, x)
+    if not np.array_equal(p[right[w > 0]] * [1, -1, 1], p[left[w > 0]]):
+        raise ValueError('Asymmetric quarter trim')
+    # Keep both backing points fixed, including the nine slit repairs. Carry
+    # the close pairs on the return equally to avoid twisting the thin wall.
+    profile = np.array([0, 0, .1, .46, .53, .75, .85, .85, .74, .68, .68])
+    q = p.copy()
+    for ids in (left, right):
+        rail = p[ids[:, 5]]
+        delta = gaussian_filter1d(rail, 2.5, axis=0) - rail
+        q[ids] += (w[:, None] * delta)[:, None, :] * profile[None, :, None]
+    q = q.astype(np.float32)
+    faces = arr(mesh, 'loop_triangles', 'vertices', len(mesh.loop_triangles), np.int32, 3)
+    moved = check_surface(p, q.astype(float), faces)
+    mesh.vertices.foreach_set('co', q.ravel())
+    mesh.update()
+    return dict(moved=int(moved.sum()), max_mm=float(np.linalg.norm(q - p, axis=1).max()))
+
+
+def finish_panels(mask):
+    import paint2
+    from bonnetcorner import wing_crest
+
+    body = bpy.data.objects['body']
+    m = body.data
+    p = arr(m, 'vertices', 'co', len(m.vertices), k=3)
+    n = arr(m, 'vertices', 'normal', len(p), k=3)
+    faces = arr(m, 'loop_triangles', 'vertices', len(m.loop_triangles), np.int32, 3)
+    edges = arr(m, 'edges', 'vertices', len(m.edges), np.int32, 2)
+    sharp = arr(m.attributes['sharp_edge'], 'data', 'value', len(edges), bool)
+    lv = arr(m, 'loops', 'vertex_index', len(m.loops), np.int32)
+    cn = arr(m, 'corner_normals', 'vector', len(lv), k=3)
+    enc = arr(m.attributes['custom_normal'], 'data', 'value', len(lv), np.int16, 2)
+    old = arr(m.uv_layers[paint2.CFG['uv']], 'data', 'uv', len(lv), np.float32, 2)
+    q, ids, w, target = pillar_surface(body, p, n, faces)
+    q = wing_crest(q, n, sharp, edges).astype(np.float32)
+    moved = check_surface(p, q.astype(float), faces)
+    m.vertices.foreach_set('co', q.ravel())
+    m.attributes['sharp_edge'].data.foreach_set('value', sharp)
+    m.update()
+
+    # Weld the split highlight on the wing; on the sail use the surface tangents
+    # with the same fade as the metal. A full reset exposes the folded return.
+    active = moved[lv]
+    fore = active & (p[lv, 0] < 0)
+    cn[fore] = arr(m, 'vertices', 'normal', len(p), k=3)[lv[fore]]
+    lookup = np.full(len(p), -1, np.int32)
+    lookup[ids] = np.arange(len(ids))
+    rear = active & ~fore
+    j = lookup[lv[rear]]
+    if np.any(j < 0):
+        raise ValueError('Missing pillar fit')
+    blend = cn[rear] + w[j, None] * (target[j] - cn[rear])
+    cn[rear] = blend / np.linalg.norm(blend, axis=1)[:, None]
+    m.normals_split_custom_set(cn.tolist())
+    layer = m.attributes['custom_normal']
+    updated = arr(layer, 'data', 'value', len(lv), np.int16, 2)
+    updated[~active] = enc[~active]
+    layer.data.foreach_set('value', updated.ravel())
+    m.update()
+    paint2.paint_uvs([body], True, len(mask), paint2.CFG['studio3']['uv_grid'], mask)
+    layer = m.uv_layers[paint2.CFG['uv']]
+    uv = arr(layer, 'data', 'uv', len(lv), np.float32, 2)
+    uv[~active] = old[~active]
+    layer.data.foreach_set('uv', uv.ravel())
+    m.update()
+    return {tag: dict(moved=int(k.sum()), max_mm=float(np.linalg.norm(q[k] - p[k], axis=1).max()))
+            for tag, k in [('wings', moved & (p[:, 0] < 0)), ('pillars', moved & (p[:, 0] > 0))]}
+
+
 def main(out, report, uncut=None):
     source = Path(bpy.data.filepath)
     paths = [source, Path(out), Path(report)]
@@ -504,6 +689,14 @@ def main(out, report, uncut=None):
         result = {'tub': recut_sightline(uncut, envelope=digest == STEP204)}
     elif uncut is not None:
         raise ValueError('Only the Step 202 and 204 studies take an uncut shell')
+    elif digest == STEP205:
+        mask = studio_mask()
+        result = {name: edit(bpy.data.objects[name], mask, upper_frame, preserve_encoding=True, start_x=10)
+                  for name in ('body', 'dlo_chrome', 'header_return_L', 'header_return_R',
+                               'quarter_panel', 'rear surround', 'tub')}
+        result['trim'] = fair_trim(bpy.data.objects['dlo_chrome'].data)
+        bpy.context.view_layer.update()
+        result.update(finish_panels(mask))
     elif digest == STEP203:
         mask = studio_mask()
         result = {name: edit(bpy.data.objects[name], mask, lower_pillar, preserve_encoding=True)
@@ -524,7 +717,7 @@ def main(out, report, uncut=None):
         result = {name: edit(bpy.data.objects[name], mask, shape, preserve_encoding=True)
                   for name in ('body', 'tub', 'rear surround')}
     else:
-        raise ValueError('Use the unmodified Step 195, 197, 198, 199, 201, 202, 203 or 204 study')
+        raise ValueError('Use the unmodified Step 195, 197, 198, 199, 201, 202, 203, 204 or 205 study')
     print('OPENING', result)
     bpy.ops.wm.save_as_mainfile(filepath=out, compress=True)
     Path(report).write_text(json.dumps(result, indent=2))

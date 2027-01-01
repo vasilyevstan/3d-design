@@ -41,6 +41,37 @@ REF = Path(__file__).resolve().parent.parent / 'agents' / 'ref' / 'bonnetcorner.
 CFG = json.loads(REF.read_text())
 
 
+def wing_crest(p, normals, sharp, edges):
+    """Fair the interrupted wing ridge above each front wheel (Step 205 input)."""
+    from scipy.interpolate import CubicSpline
+    from deckwindow import ease
+
+    x, y, z = p[edges].mean(axis=1).T
+    strip = sharp & (x > -57.4) & (x < -54.4) & (np.abs(y) > 26.6) & (z > 23) & (z < 23.8)
+    marks = np.unique(edges[strip])
+    x, y, z = p.T
+    left, right = (marks[side * y[marks] > 0] for side in (-1, 1))
+    left, right = (p[i[np.argsort(x[i])]] for i in (left, right))
+    if strip.sum() != 20 or len(right) != 11 or not np.array_equal(left, right * [1, -1, 1]):
+        raise ValueError('Expected the two isolated ten-edge wing creases')
+    sharp[strip] = False
+
+    # Continue the undamaged rail through the split segment, carrying the roll with it.
+    guide = np.array([[-58.5725, 26.6025, 22.8204], [-57.8871, 26.7121, 23.0072],
+                      [-53.209, 27.016, 23.630], [-52.086, 27.013, 23.692]])
+    control = np.vstack((guide[:2], right, [-54.22, 27.016, 23.57], [-53.745, 27.016, 23.594], guide[2:]))
+    ridge = CubicSpline(guide[:, 0], guide[:, 1:], bc_type='natural')
+    old = CubicSpline(control[:, 0], control[:, 1:], bc_type='natural')
+    ids = np.flatnonzero((x > guide[1, 0]) & (x < guide[2, 0]) & (np.abs(y) > 25) &
+                         (z > 21) & (z < 26) & (y * normals[:, 1] > 5))
+    u = x[ids]
+    d = np.linalg.norm(np.c_[np.abs(y[ids]), z[ids]] - old(u), axis=1)
+    w = ease(1.55, .2, d) * ease(guide[1, 0], -57.05, u) * ease(guide[2, 0], -54.15, u)
+    q = p.copy()
+    q[ids, 1:] += (ridge(u) - old(u)) * w[:, None] * np.c_[np.sign(y[ids]), np.ones_like(u)]
+    return q
+
+
 def log(*a):
     print('BCORNER', *a, flush=True)
 

@@ -19354,3 +19354,76 @@ approach tops out at about 0.23 mm per side (0.73 cm full size)
 before the surface bends too sharply. This was a projection, not a
 build. A larger correction would require reshaping the upper seal,
 pillar skins and cabin lining together. Step 205 stays unchanged.
+
+## Step 206 — Front wing crests and rear pillar finish (R74–75)
+
+[Matched views, Step 205 left and Step 206 right](views/r20/finish-c32.jpg).
+The three close-ups cover two different faults. The break above the
+front wheel is in one painted mesh. The uneven rear reflection spans
+the metal between the side-window trim and the rear seal.
+
+**Front wings.** A short run of ten sharp edges on each side split
+the highlight. Four of the ten segments also ran downhill against
+the surrounding ridge. `bonnetcorner.wing_crest` continues the ridge
+through the split using the sound sections on either side and carries
+the adjacent roll with it. It clears only those twenty sharp flags.
+All ten segments now rise on both sides. Maximum travel is 0.144 mm
+(0.45 cm full size). The paint, light and camera have not changed.
+
+**Rear frame.** `backlight.upper_frame` uses an oblique section shared
+by the outer and inner skins, upper seal, quarter panels, chrome and
+roof returns. Maximum inset is 0.398 mm per side (1.26 cm full size);
+the upper seal moves up to 0.094 mm (0.30 cm). The lower ring from
+stations 423 through 1017 is fixed. The broader horizontal taper from
+the previous study missed the upper-turn target in the second photo.
+
+On the **same Step 205 surface points**, the turn moves in 2.19 px on
+each side in the owner's rear view and 5.40 / 6.13 px in the second
+view (5.35 / 5.14 px within its earlier turn bands). Maximum lower
+outline shifts are 0.064 and 0.261 px respectively, rounded up. The
+first trim fit moved the second lower outline 0.504 px and was rejected.
+The final fit halves the motion along the upper run of the strip, not
+at the lower bend. Its two backing points per section stay fixed.
+
+For comparison with the earlier **whole image bands**, approximate
+signed excess widths in pixels, left / right, after subtracting the
+measured shifts from the original photo-mask readings:
+
+| View | Rows (left; right) | Step 205 | Step 206 |
+|---|---|---:|---:|
+| Owner | 36–43; 36–43 | 4.4 / 3.7 | 0.9 / 0.2 |
+| Owner | 44–55; 44–55 | 3.2 / 1.8 | 1.9 / 0.5 |
+| Second | 200–239; 175–209 | 12.1 / 24.5 | 4.6 / 17.8 |
+| Second | 240–289; 210–259 | 11.7 / 23.2 | 10.7 / 23.0 |
+
+**Painted pillars.** The same inclined cubic surface guides the metal
+and shading tangents on both sides. The fit excludes hidden returns,
+protects the first row beside the seal and limits local slope changes
+on the actual triangles. A first pass introduced a bright line beside
+the chrome. Later attempts introduced 300 and 76 new crossings; none
+of those versions was used. The smoother reflection is clearest
+in the side close-up. From low behind the car, a dip remains between
+the end of the roof trim and the upper seal. The lower chrome arc
+still has a kink. R75 remains open.
+
+**Saved-file checks.** In the 370 × 280 front-wing crop, columns
+20–359, rows 70–139, the count of columns without a highlight
+(peak luminance below 150) fell from 41 to zero. The weakest peak rose
+from 86 to 172. In the 640 × 500 low rear views, the standard deviation
+of the paint brightness fell from 6.37 to 4.27 on the left and 6.64 to
+4.49 on the right (mirror the right view, columns 300–419, rows
+205–269, 45 < luminance < 175, erode three pixels). This is local
+reflection variation, not a measure of silhouette accuracy.
+
+The rear through-view mask has zero changed pixels and width error
+911. The chrome still overlaps the backing in both projections. Exact
+triangle contacts are retained in the wing (92), rear (1,115), lower
+pillar (394), roof (3,943), local (1,873) and combined (4,157) scans.
+The limiting lining sample remains 0.272746 mm; the same 1,945 faces
+account for 274.27 mm² below 0.80 mm. All ten studio checks pass.
+One front-view pixel outside the edited triangles differed by five
+levels between runs; its body face, normals and UVs were identical and
+the pixel matched when both files were rendered in the same session.
+
+**Source:** `Exterior-study.blend`, 65,046,579 bytes. SHA-256:
+`843960edc5c0fa2f26d7ee49fe292dbc392ff705b140bb287f12f94142e1a3d1`.
