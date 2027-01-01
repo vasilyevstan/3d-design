@@ -5,6 +5,7 @@
     Blender -b ANY.blend  --python-exit-code 1 -P bonnetcorner.py -- measure OUT.json
     Blender -b ANY.blend  --python-exit-code 1 -P bonnetcorner.py -- render OUTDIR
     Blender -b STEP216.blend --python-exit-code 1 -P bonnetcorner.py -- wing-roll OUT.blend
+    Blender -b STEP217.blend --python-exit-code 1 -P bonnetcorner.py -- wing-foot OUT.blend
     python3 bonnetcorner.py closeups BASE.json BASE_RENDER_DIR CAND_RENDER_DIR CLOSEUPS.json
     python3 bonnetcorner.py gates BASE.json CAND.json REPORT.json [CLOSEUPS.json]
 
@@ -41,6 +42,7 @@ import numpy as np
 REF = Path(__file__).resolve().parent.parent / 'agents' / 'ref' / 'bonnetcorner.json'
 CFG = json.loads(REF.read_text())
 STEP216 = '39d466e06151e701d55903d4b7b9318a7c2c945443b4480871416d6d155a1d02'
+STEP217 = 'bc705b2f8a9e1c6408e3c948ab176df27099cfd5638bef4c7fd0d0359e3564a2'
 
 
 def wing_crest(p, normals, sharp, edges):
@@ -95,13 +97,14 @@ def wing_sections(x, u, height, triangles, stations, offsets):
     return grid
 
 
+def fade(a, b, v):
+    t = np.clip((v - a) / (b - a), 0, 1)
+    return t * t * (3 - 2 * t)
+
+
 def wing_roll(p, faces):
     from scipy.interpolate import RectBivariateSpline
     from scipy.ndimage import gaussian_filter
-
-    def fade(a, b, v):
-        t = np.clip((v - a) / (b - a), 0, 1)
-        return t * t * (3 - 2 * t)
 
     # Follow the rise of the crest. Its normal is about 22 degrees above horizontal.
     x, y, z = p.T
@@ -125,7 +128,37 @@ def wing_roll(p, faces):
     return q.astype(np.float32).astype(float)
 
 
-def finish_wings(out):
+def wing_foot(p, faces, normals):
+    """Ease the bend ahead of the front doors, stopping two rows before the joint."""
+    from scipy.interpolate import CubicHermiteSpline, RectBivariateSpline
+    from scipy.ndimage import gaussian_filter1d
+
+    x, y, z = p.T
+    stations = np.arange(-39.995, -32.21, .025)
+    heights = np.arange(23.005, 28.61, .01)
+    skin = (x > -44) & (x < -20) & (y > 22) & (z > 19) & (z < 33)
+    grid = wing_sections(x, z, y, faces[skin[faces].any(1)], stations, heights)
+    start, end = -37., -32.96
+    anchors = [np.argmin(abs(stations - s)) for s in (start, end)]
+    skin_y = gaussian_filter1d(grid, .08 / .01, axis=1)
+    slopes = np.gradient(gaussian_filter1d(skin_y, .2 / .025, axis=0), .025, axis=0)
+    loft = CubicHermiteSpline(stations[anchors], skin_y[anchors], slopes[anchors])
+    gap = RectBivariateSpline(stations, heights, loft(stations) - skin_y)
+
+    ids = np.flatnonzero((x > start) & (x < end) & (z > 23.85) & (z < 28.3) &
+                         (abs(y) > 24.5) & (normals[:, 1] * np.sign(y) > .56))
+    u, v = x[ids], z[ids]
+    weight = fade(start, start + .8, u) * fade(end, end - .75, u) * fade(23.85, 24.75, v) * fade(28.3, 27.2, v)
+    # Fill only the hollow, then carry the lower roll into the wider upper section.
+    target = (abs(y[ids]) + weight * .31 * gap.ev(u, v)).astype(np.float32)
+    roll = fade(start, -34.1, u) * fade(end, -33.95, u) * fade(23.85, 24.8, v) * fade(28.3, 26.8, v)
+    q = p.copy()
+    q[ids, 1] = np.sign(y[ids]) * (np.maximum(abs(y[ids]), target) +
+                                   .024 * roll * np.exp(-.5 * ((v - 25.75) / .87) ** 2))
+    return q.astype(np.float32).astype(float)
+
+
+def finish_wings(out, foot=False):
     import hashlib
     sys.path.insert(0, str(Path(__file__).parent))
     from backlight import arr, studio_mask, update_paint, write_normals
@@ -133,20 +166,23 @@ def finish_wings(out):
 
     bpy = bl()
     src = Path(bpy.data.filepath)
-    if src.resolve() == Path(out).resolve() or hashlib.sha256(src.read_bytes()).hexdigest() != STEP216:
-        raise ValueError('Use Step 216 and a separate output file')
+    expected = STEP217 if foot else STEP216
+    if src.resolve() == Path(out).resolve() or hashlib.sha256(src.read_bytes()).hexdigest() != expected:
+        raise ValueError(f'Use Step {217 if foot else 216} and a separate output file')
     body = bpy.data.objects['body']
     m = body.data
     p = arr(m, 'vertices', 'co', len(m.vertices), k=3)
     faces = arr(m, 'loop_triangles', 'vertices', len(m.loop_triangles), np.int32, 3)
-    q = wing_roll(p, faces)
+    q = wing_foot(p, faces, arr(m, 'vertices', 'normal', len(p), k=3)) if foot else wing_roll(p, faces)
     moved = (p != q).any(1)
     t = faces[moved[faces].any(1)]
     edges = arr(m, 'edges', 'vertices', len(m.edges), np.int32, 2)
     sharp = arr(m, 'edges', 'use_edge_sharp', len(m.edges), bool)
     peak = np.linalg.norm(q[moved] - p[moved], axis=1).max()
-    if moved.sum() != 1004 or peak > .04 or moved[edges[sharp]].any():
+    if moved.sum() != (406 if foot else 1004) or peak > .04 or moved[edges[sharp]].any():
         raise ValueError('Unexpected wing roll footprint')
+    if foot and (np.isin(t, edges[sharp]).any() or p[moved, 0].max() > -33.3):
+        raise ValueError('Wing correction reached the door joint')
     a, b = (unit(area_vectors(v, t)) for v in (p, q))
     tilt = np.degrees(np.arccos(np.clip((a * b).sum(1), -1, 1)))
     if np.percentile(tilt, 99) >= 5 or tilt.max() >= 8:
@@ -1108,8 +1144,8 @@ def closeups(basej, based, candd, outf=None):
 if __name__ == '__main__':
     argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:]
     mode = argv[0]
-    if mode == 'wing-roll':
-        finish_wings(argv[1])
+    if mode in ('wing-roll', 'wing-foot'):
+        finish_wings(argv[1], foot=mode == 'wing-foot')
     elif mode == 'build':
         build(argv[1], set(argv[2:]))
     elif mode == 'measure':

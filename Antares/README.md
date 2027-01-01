@@ -379,7 +379,18 @@ git show a9306b2:Antares/Exterior-study.blend > "$OUT/step216.blend"
 blender -b "$OUT/step216.blend" --disable-autoexec --python-exit-code 1 -P Antares/scripts/bonnetcorner.py -- wing-roll "$OUT/study.blend"
 ```
 
+Step 218 uses Step 217. It smooths the shoulders ahead of the front doors:
+
+```sh
+git show 612a85d:Antares/Exterior-study.blend > "$OUT/step217.blend"
+blender -b "$OUT/step217.blend" --disable-autoexec --python-exit-code 1 -P Antares/scripts/bonnetcorner.py -- wing-foot "$OUT/study.blend"
+```
+
 ## Status
+
+**Front shoulders:** [Step 217 and Step 218, both sides and neutral grey](views/r20/shoulder-c51.png).
+The reflection bends more gradually towards each front door. It still
+widens at the seam.
 
 **Surface progress:** [Both rear pillars and the front wing, Step 205 to Step 217](views/r20/surfaces-c50.jpg).
 The paired views use the same light and camera on each side. The metal

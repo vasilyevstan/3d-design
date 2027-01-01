@@ -19954,3 +19954,45 @@ straight view. In paint it reads as part of the dark panel gap.
 
 **Source:** `Exterior-study.blend`, 72,468,319 bytes. SHA-256:
 `bc705b2f8a9e1c6408e3c948ab176df27099cfd5638bef4c7fd0d0359e3564a2`.
+
+## Step 218 — Front shoulder approaching the door (R75)
+
+[Front and side views, with the same surface in neutral grey](views/r20/shoulder-c51.png).
+In four matched photographs the shoulder continues across the front
+door joint. On the model the reflection widened abruptly just ahead
+of that joint. This step smooths the approach, not the peak.
+
+`bonnetcorner.py wing-foot` measures the outer skin at each height,
+fits a cubic between the end sections using their measured slopes,
+and fills part of the hollow. A rounded lower section carries the
+turn into that wider shoulder. The change stops two rows short of the
+joint. Only lateral coordinates move: 203 vertices per side, mirrored,
+at most 0.0324 mm (0.10 cm full size). Face rotation is 2.15° at the
+99th percentile and 2.32° maximum. The finish uses the resulting
+vertex normals, not a painted correction.
+
+At luminance 145, following the reflection from the door towards the wheel:
+
+| View | Upper-edge curvature norm | Largest width drop over 10 columns (px) | Peak width (px) |
+| --- | ---: | ---: | ---: |
+| Right side | 0.423 → 0.311 | 7.71 → 6.57 | 23.61 → 23.61 |
+| Left side | 0.418 → 0.309 | 7.78 → 6.64 | 23.25 → 23.25 |
+| Left front | 0.798 → 0.550 | 10.46 → 8.62 | 22.73 → 21.68 |
+| Right front | 0.805 → 0.555 | 10.51 → 8.61 | 22.61 → 21.48 |
+
+Across the patch, longitudinal curvature RMS falls from 0.05115 to
+0.04358 per mm. Two local values increased and are ceilings for later
+work: RMS at Z 23.7–24.3 mm (0.01108 → 0.01168 per mm) and median
+normal error at 0.89 mm (0.759° → 0.777°). The 99th percentile improves
+at all three scales. The saved model preserves the wheel highlight,
+straight sill, other 81 meshes and all contact pairs. No pixel changed
+by two or more levels outside the 1,208 affected triangles in 37 views.
+
+**Still open:** the bright peak at the seam. The 16° to 26° turn
+still spans 2.16 / 2.15 mm at X −33 / −32.5 mm, above the 1.60 mm
+target. Fitting to the neighbouring wing and door sections instead
+turned faces by 23.37° and 22.17° in two trials (limit 8°). Neither
+trial is in the model. The sharp seam and pillar step stay fixed.
+
+**Source:** `Exterior-study.blend`, 72,470,722 bytes. SHA-256:
+`0ca25bd6f6361b0e3d986f63543c3350ef12546fe3e90bfaf8ac3061e4c07c34`.
