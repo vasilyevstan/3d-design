@@ -20173,3 +20173,50 @@ upper bumper break described in Step 221 is unchanged.
 
 **Source:** `Exterior-study.blend`, 72,442,670 bytes. SHA-256:
 `ba3f250bca1c15a5fc82d4127eafddddc10bbb3dca480e490790041e6ddb63b5`.
+
+## Step 223 — Upper side-window corners at the centre pillars (R75)
+
+[Whole car, both sides, rear three-quarter and neutral grey](views/r20/posts-c61.png).
+The owner's photographs show the top of each opening turning into
+the pillar. In Step 222 (`84f58df`) the front corner ended in a
+triangular tab and the rear corner turned back up under the rail.
+Both edges now flare out over their upper 0.8 mm (2.5 cm full size).
+
+`details_cb.py post-corners` fits the front and rear edges of the
+existing 199-section posts separately. The last three front sections
+taper behind the fixed chrome. Only 444 points move, along the length
+of the car, by at most 1.0404 mm (3.29 cm full size). The two sides
+mirror each other. The foot, centre shut, cap, painted metal and
+chrome stay fixed. No paint or custom normals are used for the repair.
+
+**Checks:** both front edges run forward through rows 179–192 and both
+rear edges run aft through rows 180–194. Step 222 failed both checks.
+The 1,084 affected triangles retain their orientation. The largest
+normal turn from Step 222 is 89.36 degrees on the underside of the
+rear return. The smallest affected area is 0.00164 mm². There are
+no post crossings. The other 81 meshes,
+11 cameras, 16 sets of contact pairs, straight rear-window sill and
+cabin sightlines match Step 222. Across 39 views and 71 frames the
+outer outline is unchanged, with no image change outside the repair.
+All 16 matched preview frames repeat exactly after reopening.
+
+**Rejected:** a wider flare looked like a bracket. A shorter return
+enclosed small glimpses of the cabin under the rail. The first
+extension hid them at normal size but left three and five isolated
+rays in two oblique views at four samples per pixel axis. The tapered
+return leaves none at either four or eight. Carrying it farther
+introduces 20 crossings with the chrome.
+
+**Still visible:** the front corner spans about 0.75 by 0.62 mm
+(2.4 by 2.0 cm full size), larger than the roughly 0.3 mm (0.95 cm)
+turn in the owner's side photograph. A smaller turn would expose
+the fixed body triangle. Both curves meet the rail at about 45–50
+degrees rather than tangentially. A short flat remains at the rear.
+
+**Upper front bumper:** the separate full-width backing was not used.
+The outer skin is incomplete above the plate and moving the backing
+would affect the plate recess. A test that removed the 45-level
+brightness jump created a 61-level jump elsewhere.
+
+**Source:** `Exterior-study.blend`, 72,456,459 bytes. SHA-256:
+`8fc3428d2b022499ec73702bdb538512a392b3ca40aad0461b534a814130f99b`.

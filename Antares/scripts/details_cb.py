@@ -3,6 +3,7 @@ quarter-light divider (B3), body-colour C-pillar band (B4), rear-screen header (
 from the d8X design curves; plus the C-B gates. Blender side:
 
   Blender -b BASE.blend -P details_cb.py -- build ITEMS SAVE.blend      ITEMS: b1,b2,b3,cage (comma list)
+  Blender -b STEP222.blend -P details_cb.py -- post-corners SAVE.blend  upper B2 returns (set ANTARES_BPYLIB)
   Blender -b X.blend -P details_cb.py -- probe OUT.json                   3-D gate probes (B1, B3, B4, B5, B6 crown, GB7)
   Blender -b X.blend -P details_cb.py -- hash OUT.json [ctrl]             GC6 receipt (all objects outside the write set)
   Blender -b X.blend -P details_cb.py -- raymap OUTDIR views              (details_p1.ca_raymap)
@@ -497,6 +498,74 @@ def build_b2(H):
     set_mesh('b_pillar', np.r_[V, Vb], F2)
 
 
+def post_corners(points):
+    """Round the two window returns on each post, keeping the middle shut and cap fixed."""
+    from scipy.interpolate import PchipInterpolator
+
+    grid = points.reshape(2, 199, 20, 3).copy()
+    front = [(179, 2.669), (182, 2.61), (184, 2.50), (186, 2.332), (188, 2.123),
+             (190, 1.99), (192, 1.94), (193, 2.22), (194, 2.70), (195, 2.99)]
+    rear = [(184, 5.943), (186, 6.05), (188, 6.235), (190, 6.403), (192, 6.538),
+            (194, 6.69), (195, 6.01), (196, 5.935), (197, 5.885)]
+    for edge, bevel, start, stop, knots in ((9, [7, 8, 9, 10, 11, 12], 175, 196, front),
+                                            (0, [0, 1, 2, 17, 18, 19], 180, 198, rear)):
+        base = grid[0, :, edge, 0]
+        rows, x = np.array(knots).T
+        anchors = np.r_[start - 1, start, rows, stop:min(stop + 2, len(base))]
+        profile = PchipInterpolator(anchors, np.r_[base[start - 1:start + 1], x, base[stop:stop + 2]])
+        ix = np.arange(start + 1, stop)
+        shift = profile(ix) - base[ix]
+        for col in bevel:
+            grid[:, ix, col, 0] += shift
+
+    # Taper the inside of the front return behind the header to clear the chrome.
+    grid = grid.astype(np.float32).astype(float)
+    for row, x in enumerate((2.40, 2.89, 3.07), start=193):
+        grid[:, row, 10:13, 0] += x - grid[0, row, 10, 0]
+    return grid.reshape(-1, 3).astype(np.float32)
+
+
+def cmd_post_corners(out):
+    import hashlib
+    from pathlib import Path
+    from paint2 import arr
+
+    bpy = P1._bl()[0]
+    dest = Path(out).resolve()
+    source = 'ba3f250bca1c15a5fc82d4127eafddddc10bbb3dca480e490790041e6ddb63b5'
+    if dest.suffix != '.blend' or dest.exists() or hashlib.sha256(Path(bpy.data.filepath).read_bytes()).hexdigest() != source:
+        raise ValueError('Use Step 222 and a new output file')
+    obj = bpy.data.objects['b_pillar']
+    m = obj.data
+    if (not obj.matrix_world.is_identity or len(m.vertices) != 7960 or len(m.polygons) != 15912
+            or len(m.loops) != 3 * len(m.polygons) or m.has_custom_normals or m.uv_layers):
+        raise ValueError('Unexpected B-pillar sections')
+    sys.path.insert(0, os.environ['ANTARES_BPYLIB'])
+    p = arr(m, 'vertices', 'co', len(m.vertices), k=3)
+    q = post_corners(p)
+    moved = np.flatnonzero(np.any(p != q, axis=1))
+    if (len(moved) != 444 or not np.isfinite(q).all() or np.abs(q - p).max() > 1.041
+            or not np.array_equal(p[:, 1:], q[:, 1:]) or not np.array_equal(q[:3980], q[3980:] * [1, -1, 1])
+            or np.any(np.isin(moved % 20, [3, 4, 5, 6, 13, 14, 15, 16]))
+            or not np.all(np.isin(moved // 20 % 199, np.arange(176, 198)))):
+        raise ValueError('Unexpected reach of B-pillar returns')
+    tri = arr(m, 'loop_triangles', 'vertices', len(m.loop_triangles), np.int32, 3)
+    local = tri[np.isin(tri, moved).any(axis=1)]
+
+    def normals(points):
+        a, b, c = points[local].transpose(1, 0, 2)
+        return np.cross(b - a, c - a)
+
+    old, new = normals(p), normals(q.astype(float))
+    if np.any(np.einsum('ij,ij->i', old, new) <= 0) or np.linalg.norm(new, axis=1).min() < .002:
+        raise ValueError('Folded or collapsed B-pillar face')
+    m.vertices.foreach_set('co', q.ravel())
+    m.update()
+    bpy.context.view_layer.update()
+    print('B-pillar returns', len(moved), 'peak mm', np.abs(q - p).max(), flush=True)
+    bpy.ops.wm.save_as_mainfile(filepath=str(dest), compress=True)
+
+
 def build(items, save):
     bpy = P1._bl()[0]
     if 'cage' in items or 'top' in items or 'side' in items:
@@ -764,6 +833,7 @@ if __name__ == '__main__':
     if a[0] == 'curves':
         json.dump({n: {str(m): curve(n, m).tolist() for m in (100, 200, 400, 600, 800, 3000)} for n in CURVE_NAMES}, open(a[1], 'w'))
     if a[0] == 'build': build(a[1].split(','), a[2])
+    elif a[0] == 'post-corners': cmd_post_corners(a[1])
     elif a[0] == 'edge':
         bpy = P1._bl()[0]; sv = P1._set_levels('render'); V, T, _ = P1.eval_mesh(bpy.data.objects['body'], disable=('BOOLEAN',))
         for y0 in (0.01, 2.0, 4.0, 6.0, 8.0, 10.0, 12.0): print('EDGE', y0, _section_edge(V, T, -y0))

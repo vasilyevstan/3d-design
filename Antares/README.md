@@ -419,7 +419,19 @@ git show 084477b:Antares/Exterior-study.blend > "$OUT/step221.blend"
 blender -b "$OUT/step221.blend" --disable-autoexec --python-exit-code 1 -P Antares/scripts/frontbumper.py -- lower-join "$OUT/study.blend"
 ```
 
+Step 223 reshapes the upper corners of both centre pillars on Step 222.
+Use a new output path and the same `ANTARES_BPYLIB` as for the rear opening.
+
+```sh
+git show 84f58df:Antares/Exterior-study.blend > "$OUT/step222.blend"
+blender -b "$OUT/step222.blend" --disable-autoexec --python-exit-code 1 -P Antares/scripts/details_cb.py -- post-corners "$OUT/study.blend"
+```
+
 ## Status
+
+**Side windows:** [Centre pillars before and after, both sides and neutral grey](views/r20/posts-c61.png).
+The front and rear openings now turn into the centre pillars without
+the reverse notch. The door shut and chrome stay in place.
 
 **Lower front bumper:** [Both corners, far outline and neutral grey](views/r20/join-c59.png).
 The broad shelf under the fog lamps is now a narrow join. The lamps,
