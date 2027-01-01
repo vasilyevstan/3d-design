@@ -19789,3 +19789,46 @@ outside the lid footprint in 31 views. All ten studio checks pass.
 
 **Source:** `Exterior-study.blend`, 72,471,425 bytes. SHA-256:
 `abac47280b60257df46e29b16e0bae5f3ba052ad49aa54fb33becd832034eefa`.
+
+## Step 214 — Shoulder below the rear pillar (R73)
+
+[Both shoulders, detail and grey comparison](views/r20/bridge-c42.jpg).
+In the owner's photographs the band above the lamps turns gradually.
+On the model the upper edge rose abruptly as it approached the pillar.
+This step reduces the rise. It does not straighten the whole shoulder.
+
+**Shape.** `lidfinish.py` joins the measured heights and slopes at
+x = 46.4 and 51.56 with cubic sections. It subtracts most of the lift
+shared with the lower roll, then tapers the correction out above the
+lower edge. Moving the full section instead made the lower edge wavier.
+The fit moves 1,712 `boot_skin` vertices per side by at most 0.00842 mm
+(0.027 cm full size). The maximum triangle rotation is 1.31°.
+
+From x = 46.75 to 51.8 and across the oblique section from 1.4 to
+4.35 mm, the turn measured from filtered heights no longer reverses
+direction (69 samples per side before, zero after). The turn is less
+uniform: the RMS second difference of inclination rises from 0.0144°
+to 0.0179° per 0.06 mm step. Neither rear view shows a new ripple.
+
+**Reflection.** At luminance 145 the peak departure from a straight
+line near the pillar falls from 1.95/2.33 pixels to 0.61/0.85. The
+same finish on unchanged metal gives 1.24/1.39. At thresholds 145 and
+160 the peak falls 69%/65% on the left and 63%/59% on the right.
+Across the measured band the upper-edge residual falls 28–33% and
+21–31% respectively against Step 213. The lower edge is unchanged.
+The neutral grey views differ by at most one level.
+
+The measured strips stop short of the pillar. Tracing the edge all
+the way to the pillar shows a tighter turn at x = 46.8–47.2, just
+outside the strips. On the right the peak second difference there
+increases from 0.057 to 0.085 pixels per column squared.
+
+**Reopened file.** Both registered gloss and grey pairs match the
+preview. The straight rear view and the owner's near-level view are
+unchanged. The 99th percentile normal error at 0.50 mm on the 24,168
+changed corners falls from 0.89° to 0.85°. The Step 213 inner lid,
+the other 81 meshes, seven sets of contact pairs, lid boundary, straight
+sill and cabin sightline are unchanged. All ten studio checks pass.
+
+**Source:** `Exterior-study.blend`, 72,469,661 bytes. SHA-256:
+`4ead29f72f2f4cf6a0eac78b225919f0948682852c5b36be554bc24605d3a4f6`.

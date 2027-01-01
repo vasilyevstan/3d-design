@@ -11,7 +11,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).parent))
 from deckwindow import ease, edit, studio_mask
 from paint2 import arr
-from scipy.interpolate import BSpline, CubicSpline, RectBivariateSpline
+from scipy.interpolate import BSpline, CubicHermiteSpline, CubicSpline, RectBivariateSpline
 from scipy.ndimage import gaussian_filter, gaussian_filter1d, map_coordinates, median_filter
 from scipy.sparse import coo_matrix, diags
 from scipy.sparse.csgraph import connected_components
@@ -24,6 +24,7 @@ STEP200 = '0aa1258ed1929c44ec10e34966f4ecc356de4b3b18c3e6f885982f517df01f16'
 STEP209 = 'f4182b5d3008d050e80f09d1d9f36da95e46b5edf01a01a95428486a137fd059'
 STEP211 = 'bd9d67a5e27620153472917d3165c78bd78c51e15ecf9156e9a4ffbc93d61f6b'
 STEP212 = '4e1224b3cc0f8febf3ff1645a91d9de68974763848a6157bb3d73ac309c76a9b'
+STEP213 = 'abac47280b60257df46e29b16e0bae5f3ba052ad49aa54fb33becd832034eefa'
 ROLL_COS = np.sqrt(.5)
 
 
@@ -338,10 +339,14 @@ def roll_grid(skin):
     return xs, us, np.array([[[sample(x, u, side) for u in us] for x in xs] for side in (-1, 1)])
 
 
-def roll_weights(p, faces, coords):
+def roll_weights(p, faces, coords, front=False):
     x, u, h = coords.T
-    w = ease(46.55, 49.7, x) * ease(64.12, 60.65, x) * ease(1.32, 2.7, u) * ease(5.28, 4.13, u)
-    w *= ease(27.5, 28.4, p[:, 2]) * ease(1.3, .88, abs(h))
+    if front:
+        w = ease(46.34, 46.85, x) * ease(52., 51.1, x) * ease(1.44, 2.6, u) * ease(4.10, 3.30, u)
+        w *= ease(27.48, 28.13, p[:, 2]) * ease(1.3, .8, abs(h))
+    else:
+        w = ease(46.55, 49.7, x) * ease(64.12, 60.65, x) * ease(1.32, 2.7, u) * ease(5.28, 4.13, u)
+        w *= ease(27.5, 28.4, p[:, 2]) * ease(1.3, .88, abs(h))
     tri = faces[(w[faces] >= .01).any(1)]
     used = np.zeros(len(p), bool)
     used[tri] = True
@@ -374,6 +379,38 @@ def roll_heights(p, tri, w, coords, grid):
     target = np.column_stack([surface.ev(x, u, dx=1), -np.tan((1 - t) * angles[0] + t * angles[1])])
     n = area_vectors(coords, tri)
     return fit_slopes(p, tri, w, coords, target + n[:, :2] / n[:, 2, None], roll=True)
+
+
+def front_roll(p, w, coords, grid):
+    xs, us, data = grid
+    rows, cols = (xs > 46.33) & (xs <= 53), (us >= 1.18) & (us <= 5.5)
+    xs, us = xs[rows], us[cols]
+    height = data[..., 0].mean(0)[rows][:, cols]
+    if height.min() < -1.5:
+        raise ValueError('Missing front shoulder section')
+
+    # Join the slopes on the pillar and lamp sides of the brief reversal.
+    start, end = 46.4, 51.56
+    ends, slopes = [], []
+    for edge, sign in ((start, 1), (end, -1)):
+        t = xs - edge
+        band = (t * sign >= -.04) & (t * sign <= .48)
+        z = np.polynomial.polynomial.polyfit(t[band], height[band], 2)
+        ends.append(z[0])
+        slopes.append(z[1])
+    bridge = CubicHermiteSpline([start, end], ends, slopes)
+    delta = bridge(xs.clip(start, end)) - height
+    fit = RectBivariateSpline(xs, us, gaussian_filter(delta, (.095 / .06, .14 / .06)))
+
+    # Subtract the common lift at u=3.8 so the lower roll stays in place.
+    active = w > 0
+    x, u, _ = coords[active].T
+    radial = fit.ev(x, u) - .78 * fit.ev(x, np.full_like(x, 3.8))
+    radial *= ease(1.42, 3.20, u)
+    shift = radial * w[active] * 1.42 * ease(end, end - .36, x)
+    q = p.copy()
+    q[active, 1:] += ROLL_COS * shift[:, None] * np.column_stack((np.sign(p[active, 1]), np.ones(len(x))))
+    return q.astype(np.float32).astype(float)
 
 
 def roll_normals(skin, p):
@@ -491,24 +528,27 @@ def crown_heights(p, faces, w):
     return q
 
 
-def finish_shoulders(skin, roll=False, crown=False):
+def finish_shoulders(skin, source):
     from backlight import update_paint, write_normals
 
     m = skin.data
     p = arr(m, 'vertices', 'co', len(m.vertices), k=3)
     faces = arr(m, 'loop_triangles', 'vertices', len(m.loop_triangles), np.int32, 3)
+    roll = source in (STEP211, STEP213)
     grid = roll_grid(skin) if roll else shoulder_grid()
     if roll:
         coords = roll_coords(p)
-        w = roll_weights(p, faces, coords)
-    elif crown:
+        w = roll_weights(p, faces, coords, front=source == STEP213)
+    elif source == STEP212:
         w = crown_weights(p, faces, grid)
     else:
         w = deck_weights(p, faces, grid)
     tri = faces[(w[faces] > 0).any(1)]
-    if roll:
+    if source == STEP213:
+        q = front_roll(p, w, coords, grid)
+    elif roll:
         q = roll_heights(p, tri, w, coords, grid)
-    elif crown:
+    elif source == STEP212:
         q = crown_heights(p, tri, w)
     else:
         q = shoulder_heights(p, tri, w, grid)
@@ -531,7 +571,7 @@ def finish_shoulders(skin, roll=False, crown=False):
         target[w > 0] = roll_normals(skin, q[w > 0])
         outward = (normals[active] * target[lv[active]]).sum(1) > .84
     else:
-        along, across = (.32, .23) if crown else (.46, .46)
+        along, across = (.32, .23) if source == STEP212 else (.46, .46)
         slopes = deck_slopes(shoulder_grid(), q[w > 0], along, across)
         target[w > 0] = unit(np.column_stack((-slopes, np.ones(len(slopes)))))
         outward = normals[active, 2] > .8
@@ -550,8 +590,8 @@ def main(out, report):
         raise ValueError('Use separate input, output and report files')
     digest = hashlib.sha256(source.read_bytes()).hexdigest()
     skin = bpy.data.objects['boot_skin']
-    if digest in (STEP209, STEP211, STEP212):
-        result = dict(boot_skin=finish_shoulders(skin, roll=digest == STEP211, crown=digest == STEP212))
+    if digest in (STEP209, STEP211, STEP212, STEP213):
+        result = dict(boot_skin=finish_shoulders(skin, digest))
     elif digest == STEP200:
         deck = edit(skin, studio_mask(), deck_field(skin), preserve_encoding=True)
         if max(deck['max_mm']) > .05:
@@ -564,7 +604,7 @@ def main(out, report):
         if max(result['boot_skin']['max_mm']) > .15:
             raise ValueError('Shoulder displacement exceeded 0.15 mm')
     else:
-        raise ValueError('Use the unmodified Step 194, 200, 209, 211 or 212 study')
+        raise ValueError('Use the unmodified Step 194, 200, 209, 211, 212 or 213 study')
     print('LID', result)
     bpy.ops.wm.save_as_mainfile(filepath=out, compress=True)
     Path(report).write_text(json.dumps(result, indent=2))

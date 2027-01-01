@@ -348,7 +348,20 @@ git show edf7551:Antares/Exterior-study.blend > "$OUT/step212.blend"
 blender -b "$OUT/step212.blend" --disable-autoexec --python-exit-code 1 -P Antares/scripts/lidfinish.py -- "$OUT/study.blend" "$OUT/crown.json"
 ```
 
+Step 214 uses Step 213. It smooths the upper shoulder where the
+reflection turns below each rear pillar:
+
+```sh
+git show b8e80b5:Antares/Exterior-study.blend > "$OUT/step213.blend"
+blender -b "$OUT/step213.blend" --disable-autoexec --python-exit-code 1 -P Antares/scripts/lidfinish.py -- "$OUT/study.blend" "$OUT/shoulder.json"
+```
+
 ## Status
+
+**Round 21, R73 shoulder below the pillar:** [Before, finish alone and Step 214](views/r20/bridge-c42.jpg).
+The reflection runs straighter on both sides as it approaches the
+pillar. A tighter turn remains at the pillar itself. The lower edge
+and the straight rear view are unchanged.
 
 **Round 21, R73 lid at the rear window:** [Before, finish alone and Step 213](views/r20/crown-c41.jpg).
 The lid rises less behind the window. The dark patches at the corners
