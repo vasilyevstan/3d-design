@@ -22,6 +22,7 @@ STEP199 = '58054a86aebbf192bff17a32b0fd91ba30ab19b08f3f37b2a353410e324a710e'
 STEP201 = '801632b448faab6030634633c52da7599e95848048f09c81fda6ea75204c611b'
 STEP202 = 'eb955bf51ab376012b690c94ad086ef64de7931d86a24cfc3b05716346a0ec02'
 STEP203 = '25a6d672c77d0fde97f05de31c517e69959d738a1f7070990aa0f9ce8cd0ce22'
+STEP204 = '3c28863cf2f7aa07538cf71d1bd59c50062af675dabc170944b3fb647ff664c8'
 
 
 def opening(mesh):
@@ -258,7 +259,99 @@ def lining_section(inner, flared=False):
     return np.r_[half, half[:0:-1] * [-1, 1]]
 
 
-def open_sightline(flared=False):
+def cabin_walls():
+    from mathutils.bvhtree import BVHTree
+
+    vertices, triangles = [], []
+    offset = 0
+    for obj in bpy.context.scene.objects:
+        if obj.type != 'MESH':
+            continue
+        mesh = obj.data
+        p = arr(mesh, 'vertices', 'co', len(mesh.vertices), k=3)
+        mat = np.array(obj.matrix_world)
+        p = np.einsum('ij,kj->ik', p, mat[:3, :3]) + mat[:3, 3]
+        n = len(mesh.loop_triangles)
+        f = arr(mesh, 'loop_triangles', 'vertices', n, np.int32, 3)
+        if obj.name == 'tub':
+            f = f[arr(mesh, 'loop_triangles', 'material_index', n, np.int32) != 3]
+        keep = (p[f, 0].max(1) > -40) & (p[f, 0].min(1) < 29) & (p[f, 2].max(1) > 32)
+        if not keep.any():
+            continue
+        ids, local = np.unique(f[keep], return_inverse=True)
+        vertices.append(p[ids])
+        triangles.append(offset + local.reshape(-1, 3))
+        offset += len(ids)
+    return BVHTree.FromPolygons(np.vstack(vertices).tolist(), np.vstack(triangles).tolist(), all_triangles=True)
+
+
+def envelope_cutter(sections, walls, t_A=.25):
+    """Loft the registered clear contour, keeping the existing shelf and aft lining."""
+    from scipy.interpolate import PchipInterpolator
+    from scipy.ndimage import gaussian_filter, maximum_filter
+
+    front, inner = sections[1][1], sections[2][1]
+    # Half-width and row in the 626 by 480 rear camera, including the half-pixel reveal.
+    u = np.linspace(0, 118, 120)
+    arc = np.linspace(.025, np.arctan(1 / .8), 30)
+    contour = np.vstack([np.c_[u, 66 + 1.5 * (u / 118)**2],
+                         np.c_[117.8 + 8 * np.sin(arc), 75.5 - 8 * np.cos(arc)],
+                         [[129.5, 75], [133.5, 80], [138.5, 90], [142.5, 100],
+                          [147, 110], [149.5, 120], [149.5, 121]]])
+    length = np.r_[0, np.cumsum(np.linalg.norm(np.diff(contour, axis=0), axis=1))]
+    u, v = [np.interp(np.linspace(0, length[-1], 41), length, axis) for axis in contour.T]
+    f, k = 626 * 147.4 / 36, 12.65 / 310
+    slope = (239.5 - v) / f
+    dz = (slope - k) / (1 + slope * k)
+    dy = u * (1 - k * dz) / (f * np.sqrt(1 + k * k))
+    xs = np.r_[-39., np.arange(-16., 28.5, .5)]
+    cone = np.array([0, 32.45]) + (310 - xs[:, None, None]) * np.c_[dy, dz]
+    tangent = np.gradient(cone, axis=1)
+    normal = np.stack([-tangent[:, :, 1], tangent[:, :, 0]], axis=2)
+    normal /= np.linalg.norm(normal, axis=2, keepdims=True)
+    normal[:, 0] = [0, 1]
+    pull = np.zeros(cone.shape[:2])
+    for i, x in enumerate(xs):
+        for j, point in enumerate(cone[i]):
+            for side in (-1, 1):
+                for _ in range(24):
+                    y, z = point - pull[i, j] * normal[i, j]
+                    distance = walls.find_nearest((x, side * y, z))[3]
+                    if distance >= t_A + .025 or not t_A:
+                        break
+                    pull[i, j] += max(.01, t_A + .025 - distance)
+    spread = gaussian_filter(maximum_filter(pull, 3), 1, radius=2)
+    cone -= np.maximum(pull, spread)[:, :, None] * normal
+    cone[:, :, 1] = np.minimum.accumulate(cone[:, :, 1], axis=1)
+
+    # The open windscreen's top return is also the side silhouette.
+    cap = PchipInterpolator([0, 5.5, 8, 10, 11.5, 13, 14.5, 16.5],
+                            [41.17, 41.15, 41.03, 40.86, 40.69, 40.48, 40.23, 39.71])
+    result = []
+    for x, target in zip(xs, cone):
+        y, z = target.T
+        limit = cap(np.minimum(y, 16.5)) + cap(16.5, 1) * np.maximum(y - 16.5, 0)
+        z -= ease(-14, -16, x) * np.maximum(z - limit, 0)
+        a = inner + np.clip((-14 - x) / 2, 0, 1) * (front - inner)
+        # Both half-arches run monotonically in y-z. Moving along (1,1)
+        # takes their outer envelope without changing the bottom return.
+        h = target[:, 0] - target[:, 1]
+        old = a[:42, 0] - a[:42, 1]
+        if np.any(np.diff(h) <= 0):
+            raise ValueError(f'Folded sightline at {x}')
+        h = np.minimum(h, old[-1] - .01)
+        h += ease(16, 28, x) * (old[:41] - h)
+        h[0] = min(h[0], old[0])
+        z = np.maximum(np.interp(h, old, a[:42, 1]),
+                       np.interp(h, target[:, 0] - target[:, 1], target[:, 1], right=33.45))
+        half = a[:len(a) // 2 + 1].copy()
+        half[:41] = np.c_[h + z, z]
+        half[0, 0] = 0
+        result.append((x, np.r_[half, half[:0:-1] * [-1, 1]]))
+    return result + sections[3:]
+
+
+def open_sightline(flared=False, walls=None):
     import bmesh
 
     tub = bpy.data.objects['tub']
@@ -271,6 +364,8 @@ def open_sightline(flared=False):
         spread = np.interp(front[:, 1], [32.32, 33.45, 38.4], [0, .065, .255])
         front[:, 0] += np.sign(front[:, 0]) * ease(14.5, 16.9, y) * spread
     sections = [(-39, front), (-16, front), (-14, inner), (30, inner), (32, rear), (55, rear)]
+    if walls is not None:
+        sections = envelope_cutter(sections, walls)
     verts = [(x, y, z) for x, section in sections for y, z in section]
     n = len(inner)
     faces = [tuple(range(n)), tuple(reversed(range(len(verts) - n, len(verts))))]
@@ -373,10 +468,11 @@ def quarter_returns(mesh):
     return dict(moved=2 * len(inset), max_mm=float(np.abs(q - p).max()))
 
 
-def recut_sightline(uncut):
+def recut_sightline(uncut, envelope=False):
     # A second Boolean through the old cut would leave the original corner fans.
     tub = bpy.data.objects['tub']
     old = tub.data
+    walls = cabin_walls() if envelope else None
     with bpy.data.libraries.load(str(uncut), link=False) as (_, data):
         data.objects = ['tub']
     source = data.objects[0]
@@ -388,7 +484,10 @@ def recut_sightline(uncut):
     bpy.data.meshes.remove(old)
     tub.data.name = name
     bpy.context.view_layer.update()
-    return open_sightline(flared=True)
+    result = open_sightline(flared=True, walls=walls)
+    if envelope:
+        result['backing'] = edit(tub, studio_mask(), lower_pillar, preserve_encoding=True)
+    return result
 
 
 def main(out, report, uncut=None):
@@ -399,12 +498,12 @@ def main(out, report, uncut=None):
     if len({p.resolve() for p in paths}) != len(paths):
         raise ValueError('Use separate input, output and report files')
     digest = hashlib.sha256(source.read_bytes()).hexdigest()
-    if digest == STEP202:
+    if digest in (STEP202, STEP204):
         if not uncut or hashlib.sha256(Path(uncut).read_bytes()).hexdigest() != STEP199:
             raise ValueError('Supply the uncut Step 199 study after the report path')
-        result = {'tub': recut_sightline(uncut)}
+        result = {'tub': recut_sightline(uncut, envelope=digest == STEP204)}
     elif uncut is not None:
-        raise ValueError('Only the Step 202 study takes an uncut shell')
+        raise ValueError('Only the Step 202 and 204 studies take an uncut shell')
     elif digest == STEP203:
         mask = studio_mask()
         result = {name: edit(bpy.data.objects[name], mask, lower_pillar, preserve_encoding=True)
@@ -425,7 +524,7 @@ def main(out, report, uncut=None):
         result = {name: edit(bpy.data.objects[name], mask, shape, preserve_encoding=True)
                   for name in ('body', 'tub', 'rear surround')}
     else:
-        raise ValueError('Use the unmodified Step 195, 197, 198, 199, 201, 202 or 203 study')
+        raise ValueError('Use the unmodified Step 195, 197, 198, 199, 201, 202, 203 or 204 study')
     print('OPENING', result)
     bpy.ops.wm.save_as_mainfile(filepath=out, compress=True)
     Path(report).write_text(json.dumps(result, indent=2))

@@ -19270,3 +19270,68 @@ upper trim preserved all 3,943 pairs and reduced the local outline
 step from 1.56 to 0.76 pixels. It barely changed the overall corner
 and narrowed the silver strip at the roof joint, so neither trial
 replaced the published shape.
+
+## Step 205: reshape the view through the rear window (R74)
+
+[Step 204 left, Step 205 right](views/r20/envelope-c29.jpg). The
+opening visible inside the rear seal is bounded by the windscreen
+return and the roof lining. `backlight.py` projects the rounded
+outline in the owner's photograph into the cabin, pulls the cut
+inward near the roof corners and keeps the original shelf. Only the
+lining changes. No glass, colour or lighting change is involved.
+
+**Matched rear view.** At 626 by 480, measure the span from first to
+last pixel of the connected light region, not the count of light
+pixels (the mirror interrupts the photograph). The mask uses luminance
+at least 150, eight neighbours and a seed at column 250, row 100.
+This differs from the earlier threshold of 180. Summing absolute
+width differences over rows 65–121 gives 1,883 pixels before and 911
+after, down 51.6%. The centre starts at row 67 instead of 69. The
+opening gains 1,005 pixels and loses none. At rows 70 / 80 / 90 / 110:
+
+| Width in pixels | 70 | 80 | 90 | 110 |
+| --- | ---: | ---: | ---: | ---: |
+| Photograph | 252 | 267 | 277 | 294 |
+| Step 204 | 133 | 254 | 267 | 282 |
+| Step 205 | 179 | 266 | 277 | 294 |
+
+**Trade-off still open.** With no glass, the top of the windscreen
+also forms the side outline. A flatter cut scored 439 but left a
+4.52 px notch in that outline. The first curved return still bent
+too sharply on the right. The final return moves the two outlines
+by up to 2.14 and 1.91 px (about 0.21 and 0.19 mm, or 0.67 and
+0.60 cm full size), without reversing their slope. Keeping the old
+side profile more closely would leave a narrower rear view. The top
+corners still turn in early, and the arch remains darker than the
+photograph. The recessed side windows are unchanged.
+
+Rows 65–79 account for 893 of the 911 remaining pixels of width
+error. The fitted corner radius is about 52 px, down from 142–151 px
+and within the 27–56 px range measured in the photograph. It does
+not meet the initial 20 px target. The curved return prioritises a
+smooth side outline over that target.
+
+**Reopened file.** One connected shell, unchanged 1,640 boundary
+locations and Euler characteristic −7. The 81 other meshes, all
+non-lining triangles, 11 cameras, materials, both straight sill
+rows and 5,301 lid boundary vertices stay fixed. The 1,115 rear
+and 394 local contact pairs retain their identities, as do the
+13 body, 84 self and 94 surround contacts of the shell. The low
+view is identical. All ten studio checks pass.
+
+**Phase B: material to restore before printing.** These are sampled
+distances from the lining to the nearest non-lining surface, in mm,
+not a print approval. Areas in mm² are estimates from triangle centres;
+the last column counts side-facing lining only. The thinnest sampled
+point is at (−9.67, 14.83, 40.38). Rework the thin returns in Phase B
+rather than narrowing the Phase A opening to meet print targets.
+
+| x interval (mm) | Minimum (mm) | Below 0.80 | Side below 0.599 |
+| --- | ---: | ---: | ---: |
+| −39 to −16 | 0.514 | 23.52 | 4.45 |
+| −16 to −9 | 0.273 | 183.74 | 0.43 |
+| −9 to 16 | 0.282 | 67.02 | 0 |
+| 16 to 28 | 0.888 | 0 | 0 |
+
+**Source:** `Exterior-study.blend`, 64,981,792 bytes. SHA-256:
+`e6ff6f412b6e92bb6404f470f960cd4deb78128df41f46eca7930f80c758d6b5`.

@@ -272,7 +272,24 @@ git show 7e0dbb9:Antares/Exterior-study.blend > "$OUT/step203.blend"
 blender -b "$OUT/step203.blend" --disable-autoexec --python-exit-code 1 -P Antares/scripts/backlight.py -- "$OUT/study.blend" "$OUT/pillars.json"
 ```
 
+For Step 205 the generator uses Step 204 for the exterior and clearance
+measurements. It recuts the original shell, then restores the Step 204
+pillar backing on that shell only:
+
+```sh
+git show 7583b03:Antares/Exterior-study.blend > "$OUT/step204.blend"
+git show b49463e:Antares/Exterior-study.blend > "$OUT/step199.blend"
+blender -b "$OUT/step204.blend" --disable-autoexec --python-exit-code 1 -P Antares/scripts/backlight.py -- "$OUT/study.blend" "$OUT/envelope.json" "$OUT/step199.blend"
+```
+
 ## Status
+
+**Round 21, R74 rear window:** [Step 204 beside Step 205](views/r20/envelope-c29.jpg).
+The view through the cabin is wider and the top is flatter. Across 57
+rows the width error against the owner's photograph fell by 51.6%.
+The top corners still turn in earlier than in the photograph. The
+outside seal, straight sill and boot stay fixed. The thinner inner
+header is for Phase A; see [Step 205](REVIEW.md) for the Phase B work.
 
 **Round 21, R74 lower rear pillars:** [Step 203 beside Step 204](views/r20/pillars-c26.jpg).
 The lower pillars and quarter-window trim now flare less beside the
