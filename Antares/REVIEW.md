@@ -20535,3 +20535,130 @@ painted before the dark line starts. Four turns per side of 31.52°,
 35.80°, 31.64° and 32.46° remain by the fixed seal. Some nearly flat
 edges retain their original sharp flags. The lining streaks and the
 bead at the outer edge of the seal are separate from this repair.
+
+### R76–R77: surface review of Step 227, no model change
+
+[Low front view in paint and grey, wing section, indicator angle and
+rear shoulder section](views/r20/surface-diagnosis.png)
+
+The wing hollow, stepped highlight above the indicator and rear
+shoulder hollow remain visible. The curves show the existing metal,
+not a proposed replacement.
+
+#### Front wing trials, not applied
+
+The low front crop matches the model camera at native resolution
+(correlation 0.99896). It shows two faults above the indicator. The
+upper panel sags 0.167 mm (0.53 cm full size) and has a 44.54° fold.
+Below it the flank turns in by 0.158 mm (0.50 cm) at height 20.5 mm
+before widening towards the arch. The bright line jumps ten rows
+between columns 107 and 108. At row 140 the first hit jumps 3.113 mm
+along the car. The earlier hollow-only fit changes no pixel by more
+than 15 levels in this crop.
+
+The first joint fit cut the sag to 0.029 mm and the jump to three
+rows, but added 170 and 840 stripe pixels against limits of 139 and
+749. A smoother join cleared the stripe test but introduced 65
+boundary turns above the 1.5° increase limit. A common front taper
+then passed the perimeter check, yet the full surface showed up to
+3.31° additional turn per 0.05 mm near the lamp.
+
+The flank-only fallback cut the jump to four rows and 0.984 mm on
+the fixed probe. The upper fold remained. In the low side view the
+highlight dipped 5.14 px from its chord instead of 3.11 px, with
+the same new bend in two matched front views. The shape critic
+rejected it. None of these trials changed the published wing.
+
+One further calculation moved the crown and flank together along
+the surface normals, holding the physical contacts fixed and checking
+the projected outline every quarter pixel. It stopped after 0.000265 mm
+of travel. Peak and median sag were still 0.16667 and 0.10932 mm,
+the reversal was 22.31°, 80 sections exceeded 0.08 mm and the flank
+still turned in by 0.15773 mm. There was no model build. The earlier
+common taper displaced one outline by 1.19 px where the photograph
+showed no corresponding edge. That is a fault of that taper, not a
+minimum displacement required of every possible wing.
+
+The three oblique views put the apparent corner on the wing near
+X −65 mm. The corresponding mark in the front view hits the indicator
+frame at X −68.73 mm, not the same point. The oblique rays agree to
+0.051 mm on the model. On the owner's photographs the largest miss
+is 0.82 mm, or 0.62 mm after local alignment on the side marker.
+Both exceed the 0.30 mm limit for a triangulated target. The visible
+offset is a reason to review the corner as a whole, not a dimension
+for cutting back the wing.
+
+**The far indicator.** Step 127 checks the near indicator's wrap.
+Its six rows still pass at 0.256 mm maximum error. On the far side
+the outer edge moves only 2.5 px across 60 rows, against about 22 px
+in the photograph. The separate opening trace is inside the visible
+edge. The front camera sees the lens there, not the wing.
+
+The shape critic confirmed the direction of the discrepancy. A fit
+using seven or eight landmarks outside the corner in each of five
+independent photographs gave wing-tip misses of 2.99, 1.73 and
+5.54 px in the three views showing the tip. The limit is 4 px.
+Removing one landmark at a time reduced the inferred displacement
+to as little as 36% of its original value. The upper and lower
+opening corners fitted more closely in projection but varied too
+much with the camera fit. The estimated uncertainty from the
+landmarks alone exceeded 0.29 mm, against 0.20 mm allowed. The
+owner's viewport is a check on the model, not a sixth photograph.
+
+The V beside the mirror is farther back, at the front door joint.
+At X −32.374, Z 26.940 the outer section is 0.0922 mm (0.29 cm full
+size) proud of the line between the two Step 218 anchors. Even with
+the 0.025 mm allowance that calls for 0.0672 mm of inward travel.
+On the adjacent row, vertex 390334 can move only 0.0278 mm inward
+before a face at the fixed seam reaches the 8° rotation limit.
+The excess continues above Z 27.35. Another wing-only cut ending
+there would leave a fold. The sharp return and dark joint stay fixed.
+
+#### Bonnet strip inside both shut lines, not applied
+
+The notch farther up the same crop is on the bonnet itself. The
+owner's photographs show an uninterrupted strip between the styling
+crease and the shut. On the model the surface falls and rises again
+by 0.02685 mm (0.085 cm full size) at X −46.87, 23.405 mm from centre.
+It is not a split normal, the panel gap or the edge of the cowl.
+
+The wider fit reduced the rise to 0.00029 mm. Two antialiased pixels
+at (466,753) and (473,751) crossed the background threshold in the
+oblique view. The outline itself moved 0.00000 px, so neither change
+was a demonstrated improvement towards the photograph.
+
+The shorter fit kept those pixels but started inside the ripple at
+X −50.10. Despite a lower peak rise of 0.00403 mm and a reduction in
+backwards highlight travel from 2.22 to 0.87 px, a new dark spot
+appeared on both sides. It covered 27, 40 and 17 connected pixels
+in three matched views, and four in the owner's view. The lead found
+it after the initial visual review and exact saved-file comparison.
+The fit was withdrawn.
+
+Keep the original strip. A replacement must limit the rise to
+0.001 mm at every station, preserve the outline and perimeter turn
+limits, and add no group of four or more pixels over eight levels
+darker than both the original and the wider fit.
+
+#### Rear shoulder and lid, not applied
+
+The shoulder beside the rear window still dips below the chord
+between X 49.5 and 56.5. On the left and right the median dips
+are 0.143 and 0.142 mm (about 0.45 cm full size). The hollow
+continues across the shut. At X 52 the lip stands just 0.029 mm
+above the shoulder 0.4 mm farther out. Lifting the shoulder alone
+would create a ridge before filling the 0.164 mm dip.
+
+The narrow fit reduced median depth by 31% but added a 7.92° fold
+and ten and eight new transverse extrema. Limiting the turn between
+neighbours avoided the extra extrema, but recovered only 11% and
+increased curvature across the strip.
+
+One height field across the lid, shut and shoulder reduced the
+calculated median dip to 0.051 mm on both sides. It moved the far
+outline away from the owner's photographs at 208 quarter-pixel
+stations in the left view and 57 in the right. At column 1570.25
+in the left view the edge went from row 436.12 to 434.46, while
+the photographed edge was near row 460. The calculation stopped
+before a model build. The straight window edge, shut and pillar
+remain as in Step 227.
