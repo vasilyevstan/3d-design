@@ -19222,3 +19222,34 @@ painted shoulder and the corner smudges remain open.
 
 **Source:** `Exterior-study.blend`, 64,838,641 bytes. SHA-256:
 `25a6d672c77d0fde97f05de31c517e69959d738a1f7070990aa0f9ce8cd0ce22`.
+
+## Step 204: reduce the lower rear pillar flare (R74)
+
+[Step 203 left, Step 204 right](views/r20/pillars-c26.jpg). The
+quarter-window trim forms much of the outer edge in the rear views.
+`backlight.py` moves it inward by up to 0.24 mm (0.76 cm full size)
+with the painted skin, quarter panel and inner shell. The first trial
+left a white streak across the pillar under the fixed studio lights.
+The revised surface turns earlier across the paint than at the trim
+and inner return. The lights and materials are unchanged.
+
+**Matched outlines.** RMS half-width error falls from 8.49 to 5.17
+pixels in the independent rear photograph and from 2.17 to 2.06 in
+the owner's straight rear view. The lower two samples in the first
+view are still 6.80 and 6.87 pixels too wide per side on average.
+In two oblique views the near trim moves rearward by up to 4.85 and
+3.87 pixels. Its lower corner still ends short of the photographed
+corner. The far outline and both side rooflines stay fixed.
+The clear area through the cabin is
+pixel-identical: 252 / 266 / 282 pixels across at rows 80 / 90 / 110,
+against 267 / 276 / 292 in the owner's photograph. The darker arch,
+shoulder dip and corner smudges remain visible.
+
+**Reopened file.** All 17 matched renders reproduce the preview.
+Both trim gaps stay closed. All 1,518 sampled sections retain the
+required span. The other 78 meshes, both straight sill rows, 5,301
+lid boundary vertices, 1,115 rear contact pairs and 394 local contact
+pairs are unchanged. All ten studio checks pass.
+
+**Source:** `Exterior-study.blend`, 64,846,878 bytes. SHA-256:
+`3c28863cf2f7aa07538cf71d1bd59c50062af675dabc170944b3fb647ff664c8`.

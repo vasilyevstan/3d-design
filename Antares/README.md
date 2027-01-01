@@ -265,7 +265,20 @@ git show b49463e:Antares/Exterior-study.blend > "$OUT/step199.blend"
 blender -b "$OUT/step202.blend" --disable-autoexec --python-exit-code 1 -P Antares/scripts/backlight.py -- "$OUT/study.blend" "$OUT/sightline.json" "$OUT/step199.blend"
 ```
 
+For Step 204 use the same environment and the unmodified Step 203 study:
+
+```sh
+git show 7e0dbb9:Antares/Exterior-study.blend > "$OUT/step203.blend"
+blender -b "$OUT/step203.blend" --disable-autoexec --python-exit-code 1 -P Antares/scripts/backlight.py -- "$OUT/study.blend" "$OUT/pillars.json"
+```
+
 ## Status
+
+**Round 21, R74 lower rear pillars:** [Step 203 beside Step 204](views/r20/pillars-c26.jpg).
+The lower pillars and quarter-window trim now flare less beside the
+rear opening. The seal, straight sill and view through the cabin stay
+fixed. The opening still looks darker and narrower than in the owner's
+photograph.
 
 **Round 21, R74 through-view:** [Step 202 beside Step 203](views/r20/sightline-c25.jpg).
 The view through the front opening is wider at the sides and upper

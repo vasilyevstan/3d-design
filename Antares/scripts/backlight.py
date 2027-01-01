@@ -21,6 +21,7 @@ STEP198 = 'd9b6defa37d05fc11c917b4b27d1ae83ed85893e5d57432fb3ca0d6a43cc94fe'
 STEP199 = '58054a86aebbf192bff17a32b0fd91ba30ab19b08f3f37b2a353410e324a710e'
 STEP201 = '801632b448faab6030634633c52da7599e95848048f09c81fda6ea75204c611b'
 STEP202 = 'eb955bf51ab376012b690c94ad086ef64de7931d86a24cfc3b05716346a0ec02'
+STEP203 = '25a6d672c77d0fde97f05de31c517e69959d738a1f7070990aa0f9ce8cd0ce22'
 
 
 def opening(mesh):
@@ -210,6 +211,24 @@ def outer_pillar(p, part):
     return p - np.column_stack((0 * x, np.sign(y) * (inset + seat), 0 * z))
 
 
+def lower_pillar(p, part):
+    x, y, z = p.T
+    s = np.abs(y) + .51 * (z - 35)
+    # Carry the thin inner skin slightly farther than the outer face. The
+    # outermost band translates as one piece with the silver and its backing.
+    t = np.clip((22.68 - s) / .36, 0, 1)
+    bias = np.maximum(22.32 - s, 0) + .36 * t**3 * (1 - .5 * t)
+    # Finish the roll earlier on the painted face than on either return.
+    outer = ease(22.2, 22.65, s)
+    end = 41.65 + 1.65 * ease(22.03, 20.84, s) + 2 * outer
+    weight = ease(31.5, 36.6, x) * ease(end, 38.25 + 1.8 * outer, x + 1.30 * (z - 34))
+    weight *= ease(31, 33.72, z) * ease(38.15 + .55 * bias, 34.15, z)
+    weight *= ease(19.30, 20.50, s) * ease(25.16, 23.52, s) * ease(45, 42, x)
+    q = p.copy()
+    q[:, 1] -= np.sign(y) * .24 * weight * (1 + .14 * bias)
+    return q
+
+
 def lining_section(inner, flared=False):
     """Clockwise half-arches mirrored about the centreline, in transverse (y, z) mm."""
     def side(z):
@@ -386,6 +405,10 @@ def main(out, report, uncut=None):
         result = {'tub': recut_sightline(uncut)}
     elif uncut is not None:
         raise ValueError('Only the Step 202 study takes an uncut shell')
+    elif digest == STEP203:
+        mask = studio_mask()
+        result = {name: edit(bpy.data.objects[name], mask, lower_pillar, preserve_encoding=True)
+                  for name in ('body', 'dlo_chrome', 'quarter_panel', 'tub')}
     elif digest == STEP201:
         result = {'dlo_chrome': quarter_returns(bpy.data.objects['dlo_chrome'].data)}
     elif digest == STEP199:
@@ -402,7 +425,7 @@ def main(out, report, uncut=None):
         result = {name: edit(bpy.data.objects[name], mask, shape, preserve_encoding=True)
                   for name in ('body', 'tub', 'rear surround')}
     else:
-        raise ValueError('Use the unmodified Step 195, 197, 198, 199, 201 or 202 study')
+        raise ValueError('Use the unmodified Step 195, 197, 198, 199, 201, 202 or 203 study')
     print('OPENING', result)
     bpy.ops.wm.save_as_mainfile(filepath=out, compress=True)
     Path(report).write_text(json.dumps(result, indent=2))
