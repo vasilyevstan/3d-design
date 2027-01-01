@@ -316,7 +316,20 @@ git show a9b7f94:Antares/Exterior-study.blend > "$OUT/step208.blend"
 blender -b "$OUT/step208.blend" --disable-autoexec --python-exit-code 1 -P Antares/scripts/backlight.py -- "$OUT/study.blend" "$OUT/shoulders.json"
 ```
 
+Step 210 uses Step 209. It reshapes the metal just outside both lid
+shut lines, keeping the perimeter, shut lines and rear window fixed:
+
+```sh
+git show a7c1a9e:Antares/Exterior-study.blend > "$OUT/step209.blend"
+blender -b "$OUT/step209.blend" --disable-autoexec --python-exit-code 1 -P Antares/scripts/lidfinish.py -- "$OUT/study.blend" "$OUT/deck.json"
+```
+
 ## Status
+
+**Round 21, R73/R75 outer deck shoulders:** [Step 209, finish-only control and Step 210](views/r20/deck-c37.jpg).
+The shallow hollows outside the lid seams are about 27% less deep.
+The reflection now follows the shoulder more evenly on both sides.
+The dark patches inside the seams at the foot of the window remain.
 
 **Round 21, R75 lower pillars and window trim:** [Steps 205, 208 and 209](views/r20/finish-c36.jpg).
 The metal rolls more evenly into the shoulders. In the low rear view,

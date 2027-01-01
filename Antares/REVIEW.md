@@ -19622,3 +19622,40 @@ checks pass.
 
 **Source:** `Exterior-study.blend`, 72,407,337 bytes. SHA-256:
 `f4182b5d3008d050e80f09d1d9f36da95e46b5edf01a01a95428486a137fd059`.
+
+## Step 210 — Outer deck shoulders (R73, R75)
+
+[Step 209, unchanged metal with the new finish, and Step 210](views/r20/deck-c37.jpg).
+The hollow outside each lid seam interrupted the reflection below
+the rear window. A simple lift introduced a streak. A wider fit
+improved the outer shoulder but enlarged the dark patch inside the
+seam. Neither trial is in the model. The inside patch remains open.
+
+**Shape.** `lidfinish.py` measures the upper skin on a 0.05 mm grid,
+excluding the recessed shut. It fits the triangle slopes to the local
+roll and the line between x = 49.5 and 56.5. Matching left and right
+vertices share a height change. Only `boot_skin` moves: 6,061 vertices,
+at most 0.0654 mm (0.21 cm full size). Face rotation p99/peak was
+4.61°/5.85°. Across 36 sections per side at |y| = 21.50–23.25,
+median depth below the line fell from 0.196/0.196 to 0.143/0.142 mm.
+Maximum depth fell from 0.211/0.210 to 0.164/0.164 mm. All sampled
+cross-sections now fall outwards without a reversal.
+
+**Reflection.** The finish uses slopes measured again from the final
+triangles, with a 0.46 mm Gaussian on projected area. The two fixed
+outer-shoulder masks contain 1,151 and 852 pixels. Counts below level
+113 fell from 260/201 to 124/98. Applying the same finish to unchanged
+metal gave 228/185. In neutral grey the standard deviations fell from
+5.03/6.17 to 3.55/4.70, against 4.31/5.57 for the control.
+Across 39,918 changed corners, p99 angular error against independently
+smoothed geometry at 0.25/0.50/0.89 mm fell from 2.99°/3.59°/3.62°
+to 2.86°/3.06°/3.12°. At 0.50 mm the count at least 3° off fell
+from 488 to 431.
+
+**Reopened file.** All vertices match the reviewed geometry. The
+other 81 meshes, the 5,301 lid boundary points, the 1,115 rear
+contact pairs, both straight sill rows and the view through the
+cabin are unchanged. All ten studio checks pass.
+
+**Source:** `Exterior-study.blend`, 72,405,882 bytes. SHA-256:
+`42859dd9f1e4b4a8ba37d82df93cc9c3e01044d31f7ba83bc6fb39dbbdd2845d`.

@@ -1,4 +1,4 @@
-"""Rebuild the lid perimeter from Step 194 or finish the lid and lamp returns from Step 200."""
+"""Rebuild the perimeter, finish the lamp returns or fair the outer deck shoulders."""
 import hashlib
 import json
 from pathlib import Path
@@ -12,11 +12,15 @@ sys.path.insert(0, str(Path(__file__).parent))
 from deckwindow import ease, edit, studio_mask
 from paint2 import arr
 from scipy.interpolate import CubicSpline, RectBivariateSpline
-from scipy.ndimage import gaussian_filter, gaussian_filter1d
+from scipy.ndimage import gaussian_filter, gaussian_filter1d, map_coordinates, median_filter
+from scipy.sparse import coo_matrix, diags
+from scipy.sparse.linalg import spsolve
+from scipy.spatial import cKDTree
 
 
 SOURCE = '714ba44fe5bf798f6485260f9ede2e8fb9bb974e02534698bff30c33d23900b5'
 STEP200 = '0aa1258ed1929c44ec10e34966f4ecc356de4b3b18c3e6f885982f517df01f16'
+STEP209 = 'f4182b5d3008d050e80f09d1d9f36da95e46b5edf01a01a95428486a137fd059'
 
 
 def shoulder_field(skin):
@@ -188,13 +192,151 @@ def lamp_returns(mesh, skin):
     return dict(moved=len(ids), max_mm=move)
 
 
+def shoulder_grid():
+    deps = bpy.context.evaluated_depsgraph_get()
+    trees = [BVHTree.FromObject(bpy.data.objects[key], deps) for key in ('body', 'boot_skin')]
+    xs, ys = np.arange(46, 60.01, .05), np.arange(11, 26.01, .05)
+
+    def sample(x, y):
+        hits = (tree.ray_cast((x, y, 36), (0, 0, -1), 6) for tree in trees)
+        return max(((p.z, *n) for p, n, _, _ in hits if p is not None), default=(0.,) * 4)
+
+    return np.array([[[sample(x, side * y) for y in ys] for x in xs] for side in (-1, 1)])
+
+
+def on_grid(grid, p):
+    side = (p[:, 1] > 0).astype(int)
+    return map_coordinates(grid, [side, (p[:, 0] - 46) * 20, (abs(p[:, 1]) - 11) * 20],
+                           order=1, mode='nearest')
+
+
+def deck_slopes(grid, p, along, across):
+    # Integrate over projected area, excluding the recessed shut and buried returns.
+    h, nx, ny, nz = grid.transpose(3, 0, 1, 2)
+    valid = (nz > .85) & (h > 31.6) & (h < 33.6) & (h >= median_filter(h, (1, 5, 11)) - .032)
+
+    def smooth(a):
+        return gaussian_filter(a * valid, (0, along * 20, across * 20), truncate=3)
+
+    denominator = np.maximum(smooth(1.), 1.e-12)
+    return np.column_stack([on_grid(-smooth(n / np.maximum(nz, .7)) / denominator, p)
+                            for n in (nx, ny)])
+
+
+def unit(v):
+    return v / np.maximum(np.linalg.norm(v, axis=1, keepdims=True), 1.e-16)
+
+
+def deck_weights(p, faces, grid):
+    x, y, z = p.T
+    w = ease(49.27, 50.44, x) * ease(58.2, 54.1, x) * ease(24.5, 22.45, abs(y))
+    w *= ease(.055, .012, abs(on_grid(grid[..., 0], p) - z)) * ease(32, 32.42, z)
+    for name in ('boot_shut', 'seam_core'):
+        m = bpy.data.objects[name].data
+        pts = arr(m, 'vertices', 'co', len(m.vertices), k=3)
+        tri = arr(m, 'loop_triangles', 'vertices', len(m.loop_triangles), np.int32, 3)
+        samples = np.vstack((pts[np.unique(tri)], pts[tri].mean(1)))
+        w *= ease(.32, 1.15, cKDTree(samples).query(p)[0])
+    w[w < .015] = 0
+    tri = faces[(w[faces] > 0).any(1)]
+    n = area_vectors(p, tri)
+    w[tri[(unit(n)[:, 2] < .82) | (n[:, 2] < 2.e-7)]] = 0
+    w *= ease(20.92, 21.67, abs(y))
+    # Loose duplicates must not inherit the height of a coincident mirror mate.
+    used = np.zeros(len(p), bool)
+    used[tri] = True
+    w[~used | (w < .015)] = 0
+    return w
+
+
+def shoulder_heights(p, tri, w, grid):
+    centres = p[tri].mean(1)
+    x, y, _ = centres.T
+    before = area_vectors(p, tri)
+    old = -before[:, :2] / before[:, 2, None]
+    target = deck_slopes(grid, centres, 1.8, 1.05)
+    # Pull the longitudinal valley towards the chord, retaining the transverse roll.
+    ends = [on_grid(grid[..., 0], np.column_stack((np.full_like(y, end), y))) for end in (49.5, 56.5)]
+    fade = ease(49.5, 50, x) * ease(56.5, 55.5, x) * ease(20.95, 21.75, abs(y)) * ease(24.3, 23.25, abs(y))
+    target[:, 0] += 1.05 * fade * ((ends[1] - ends[0]) / 7 - old[:, 0])
+
+    # Each pair of mirror mates shares one height change. Differentiate the
+    # triangle interpolants with the fixed boundary included in their stencils.
+    active = w > 0
+    _, group = np.unique(abs(p[active]).round(4), axis=0, return_inverse=True)
+    group = group.ravel()
+    col = np.full(len(p), -1)
+    col[active] = group
+    a, b, c = p[tri].transpose(1, 0, 2)
+    basis = np.stack((b - c, c - a, a - b), axis=1) / before[:, 2, None, None]
+    i, j = np.where(active[tri])
+    shape = (len(tri), group.max() + 1)
+    gradients = [coo_matrix((g[i, j], (i, col[tri[i, j]])), shape=shape).tocsr()
+                 for g in (basis[:, :, 1], -basis[:, :, 0])]
+    wt = np.clip(before[:, 2] / np.median(before[:, 2]), .04, 6.)
+    resistance = np.zeros(shape[1])
+    np.maximum.at(resistance, group, 1 / w[active])
+    rhs = sum(g.T @ (wt * w[tri].mean(1) * (target - old)[:, k]) for k, g in enumerate(gradients))
+    penalty = np.zeros(len(tri))
+    q = p.copy()
+    for _ in range(24):
+        matrix = diags((.175 * resistance)**2) + sum(g.T @ diags(wt + penalty) @ g for g in gradients)
+        change = spsolve(matrix.tocsc(), rhs)
+        q[active, 2] = (p[active, 2] + change[group]).astype(np.float32)
+        dot = (unit(before) * unit(area_vectors(q, tri))).sum(1)
+        angle = np.degrees(np.arccos(np.clip(dot, -1., 1.)))
+        if np.percentile(angle, 99) <= 4.95 and angle.max() < 7.9:
+            return q
+        high = angle > 4.75
+        penalty[high] = (penalty[high] + .06 * wt[high]) * (angle[high] / 4.4)**2
+    raise ValueError('Deck shoulder rotation limit not reached')
+
+
+def finish_shoulders(skin):
+    from backlight import update_paint, write_normals
+
+    m = skin.data
+    p = arr(m, 'vertices', 'co', len(m.vertices), k=3)
+    faces = arr(m, 'loop_triangles', 'vertices', len(m.loop_triangles), np.int32, 3)
+    grid = shoulder_grid()
+    w = deck_weights(p, faces, grid)
+    tri = faces[(w[faces] > 0).any(1)]
+    q = shoulder_heights(p, tri, w, grid)
+    check_faces(p, q, tri)
+    peak = float(np.max(abs(q[:, 2] - p[:, 2])))
+    if peak > .075:
+        raise ValueError('Excessive deck shoulder displacement')
+
+    lv = arr(m, 'loops', 'vertex_index', len(m.loops), np.int32)
+    normals = arr(m, 'corner_normals', 'vector', len(lv), k=3)
+    encoded = arr(m.attributes['custom_normal'], 'data', 'value', len(lv), np.int16, 2)
+    m.vertices.foreach_set('co', q.astype(np.float32).ravel())
+    m.update()
+    bpy.context.view_layer.update()
+
+    # Measure the finished triangles again; the target slopes are not paint normals.
+    slopes = deck_slopes(shoulder_grid(), q[w > 0], .46, .46)
+    target = np.zeros_like(q)
+    target[w > 0] = unit(np.column_stack((-slopes, np.ones(len(slopes)))))
+    active = np.isin(lv, tri)
+    mix = w[lv[active], None] * (normals[active, 2:3] > .8)
+    normals[active] = unit(normals[active] + mix * (target[lv[active]] - normals[active]))
+    write_normals(m, normals, encoded, active)
+    starts = arr(m, 'polygons', 'loop_start', len(m.polygons), np.int32)
+    sizes = arr(m, 'polygons', 'loop_total', len(m.polygons), np.int32)
+    update_paint(skin, studio_mask(), np.repeat(np.logical_or.reduceat(active, starts), sizes))
+    return dict(moved=int(np.count_nonzero(q[:, 2] != p[:, 2])), max_mm=peak)
+
+
 def main(out, report):
     source = Path(bpy.data.filepath)
     if len({Path(s).resolve() for s in (source, out, report)}) != 3:
         raise ValueError('Use separate input, output and report files')
     digest = hashlib.sha256(source.read_bytes()).hexdigest()
     skin = bpy.data.objects['boot_skin']
-    if digest == STEP200:
+    if digest == STEP209:
+        result = dict(boot_skin=finish_shoulders(skin))
+    elif digest == STEP200:
         deck = edit(skin, studio_mask(), deck_field(skin), preserve_encoding=True)
         if max(deck['max_mm']) > .05:
             raise ValueError('Deck displacement exceeded 0.05 mm')
@@ -206,7 +348,7 @@ def main(out, report):
         if max(result['boot_skin']['max_mm']) > .15:
             raise ValueError('Shoulder displacement exceeded 0.15 mm')
     else:
-        raise ValueError('Use the unmodified Step 194 or 200 study')
+        raise ValueError('Use the unmodified Step 194, 200 or 209 study')
     print('LID', result)
     bpy.ops.wm.save_as_mainfile(filepath=out, compress=True)
     Path(report).write_text(json.dumps(result, indent=2))
