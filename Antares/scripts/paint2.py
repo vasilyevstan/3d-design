@@ -26,6 +26,7 @@ elevation band of sky `add` over reflection elevation r0..r1 before the gain, so
 strip (the boot's quarter facet, normal ~38 deg: r ~58) reflects a bright band like the photographs, on that material only.
 
     Blender -b BASE.blend --python-exit-code 1 -P paint2.py -- build OUT.blend [cand|weak|chrome|flat|cand3|mirror3|tint3] [--boot-only]
+    Blender -b STEP214.blend --python-exit-code 1 -P paint2.py -- rear-seam OUT.blend     # local studio lookup only
     Blender -b X.blend    --python-exit-code 1 -P paint2.py -- render OUTDIR TAG        # 4 registered views + frame 11, masks
     Blender -b X.blend    --python-exit-code 1 -P paint2.py -- f0render OUTDIR TAG      # P2, P5 beauty + F0 patch masks
     python3 paint2.py f0check OUTDIR TAG                                                  # F0-contrast gate, exit 1 on any FAIL
@@ -294,6 +295,49 @@ def paint_uvs(objects, s3, N, UVG, azdep):
         uv.data.foreach_set('uv', UV.ravel()); me.update()
         faces[o.name] = int(sel.sum())
     return faces
+
+
+def rear_seam(out):
+    """Sample the rounded bumper edge once where the mirror seam splits its corner fan."""
+    source = Path(bpy.data.filepath)
+    if hashlib.sha256(source.read_bytes()).hexdigest() != '4ead29f72f2f4cf6a0eac78b225919f0948682852c5b36be554bc24605d3a4f6':
+        raise ValueError('rear-seam requires the published Step 214 study')
+    if Path(out).resolve() == source.resolve():
+        raise ValueError('write the finished study to a separate file')
+    me = bpy.data.objects['bumper_rear_skin'].data
+    p = arr(me, 'vertices', 'co', len(me.vertices), k=3)
+    edges = arr(me, 'edges', 'vertices', len(me.edges), np.int32, 2)
+    x, y, z = p.T
+    at_roll = (x > 73.1) & (abs(y) < 0.0001) & (z > 16.1) & (z < 16.4)
+    pair, = edges[at_roll[edges].all(1)]
+    assert 0 < np.linalg.norm(p[pair[0]] - p[pair[1]]) < 0.0003
+
+    # The two slivers containing both endpoints describe the split, not the roll.
+    f = arr(me, 'loop_triangles', 'vertices', len(me.loop_triangles), np.int32, 3)
+    count = np.isin(f, pair).sum(1)
+    fan = f[count == 1]
+    assert len(fan) == 6 and np.count_nonzero(count == 2) == 2
+    a, b, c = p[fan].transpose(1, 0, 2)
+    normals = np.cross(b - a, c - a)
+    normals /= np.linalg.norm(normals, axis=1, keepdims=True)
+    rays = p[fan[~np.isin(fan, pair)]].reshape(-1, 2, 3) - p[pair].mean(0)
+    rays /= np.linalg.norm(rays, axis=2, keepdims=True)
+    angles = np.arccos(np.clip((rays[:, 0] * rays[:, 1]).sum(1), -1, 1))
+    assert abs(np.degrees(angles.sum()) - 360) < 0.01
+    normal = np.average(normals, axis=0, weights=angles)
+    normal /= np.linalg.norm(normal)
+    assert normals[:, 0].min() > 0.9 and abs(normal[1]) < 0.0001
+
+    layer = me.uv_layers[CFG['uv']]
+    uv = arr(layer, 'data', 'uv', len(me.loops), np.float32, 2)
+    corners = np.isin(arr(me, 'loops', 'vertex_index', len(me.loops), np.int32), pair)
+    assert corners.sum() == 10 and np.all(uv[corners, 0] == 0.5 / CFG['studio3']['image_px'])
+    grid = CFG['studio3']['uv_grid']
+    uv[corners, 1] = np.round((np.arcsin(normal[2]) / np.pi + 0.5) * grid) / grid
+    layer.data.foreach_set('uv', uv.ravel())
+    me.update()
+    print('REAR SEAM', pair, normal, uv[corners][0], flush=True)
+    bpy.ops.wm.save_as_mainfile(filepath=str(out), compress=True)
 
 
 # ---------------------------------------------------------------- render
@@ -602,6 +646,8 @@ def cmd_check(*a):
 def main(argv):
     if argv[0] == 'build':
         build(argv[1], argv[2] if len(argv) > 2 else 'cand', boot_only='--boot-only' in argv[2:])
+    elif argv[0] == 'rear-seam':
+        rear_seam(argv[1])
     elif argv[0] == 'render':
         cmd_render(argv[1], argv[2])
     elif argv[0] == 'f0render':

@@ -356,7 +356,26 @@ git show b8e80b5:Antares/Exterior-study.blend > "$OUT/step213.blend"
 blender -b "$OUT/step213.blend" --disable-autoexec --python-exit-code 1 -P Antares/scripts/lidfinish.py -- "$OUT/study.blend" "$OUT/shoulder.json"
 ```
 
+Step 215 uses Step 214. It corrects the studio reflection at the centre
+of the rear bumper without changing its shape:
+
+```sh
+git show e394722:Antares/Exterior-study.blend > "$OUT/step214.blend"
+blender -b "$OUT/step214.blend" --disable-autoexec --python-exit-code 1 -P Antares/scripts/paint2.py -- rear-seam "$OUT/study.blend"
+```
+
 ## Status
+
+**Round 21, R73 rear bumper:** [Step 214 and Step 215, with close-ups](views/r20/seam-c48.png).
+The narrow reflection below the bright strip now crosses the centre
+without a break. The neutral grey views are unchanged.
+
+**Rear body and window opening:** [Steps 190, 209 and 214 side by side](views/r20/rear-progress-c42.jpg).
+The straight rear view shows the change in the opening and the sightline
+through the cabin. The two rear three-quarter views show the shoulders
+in the same light. The last row shows the surfaces in neutral grey.
+The uneven band above the lamps remains. Step 215 only closes a small
+paint break at the bumper centre, not visible at this scale.
 
 **Round 21, R73 shoulder below the pillar:** [Before, finish alone and Step 214](views/r20/bridge-c42.jpg).
 The reflection runs straighter on both sides as it approaches the

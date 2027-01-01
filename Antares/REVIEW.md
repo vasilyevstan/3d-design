@@ -19832,3 +19832,37 @@ sill and cabin sightline are unchanged. All ten studio checks pass.
 
 **Source:** `Exterior-study.blend`, 72,469,661 bytes. SHA-256:
 `4ead29f72f2f4cf6a0eac78b225919f0948682852c5b36be554bc24605d3a4f6`.
+
+## Step 215 — Rear bumper reflection (R73)
+
+[Rear view, both rear corners and neutral grey](views/r20/seam-c48.png).
+The reflection under the bright strip had a dark notch at the centre.
+The bumper itself was smooth. At height 16.17 mm the depth varied
+symmetrically from 73.17472 to 73.17496 mm and back across the joint.
+
+Two vertices just 0.000273 mm apart (0.00086 cm full size) split the
+rounded edge. Each sampled the paint from only one side of the roll.
+`paint2.py rear-seam` uses the six surrounding triangles, weighted by
+their angles at the joint, excluding the two slivers along the split.
+Their angles sum to 359.996°. The resulting paint elevation matches
+both neighbouring vertices. Only the V coordinate at ten corners of
+`bumper_rear_skin` changes. Extending the correction to the next row
+gave no further improvement.
+
+**Reopened study.** In the owner's rear view, take the maximum luminance
+in rows 713–718 for each column from 1440 to 1485. The minimum rises
+from 61 to 145, the largest adjacent step falls from 39 to 1, and the
+six columns below 100 disappear. Future studio paint rebuilds must keep
+this local correction: require a minimum of 140 and a step of at most 2.
+The five matched grey views are identical. No change falls outside the
+joint in 31 projected views. All 82 meshes retain their positions,
+topology and normals. The seven sets of contact pairs, straight sill,
+cabin sightline and 11 cameras are unchanged. All ten studio checks pass.
+
+**Separate lamp band.** [Steps 190, 209 and 214](views/r20/rear-progress-c42.jpg)
+show the same uneven graphite return above the inner lamps. Smoothing
+it made little visible difference in paint and opened a bright slit in
+an oblique view. Those trials are excluded.
+
+**Source:** `Exterior-study.blend`, 72,468,925 bytes. SHA-256:
+`0a25eb3213024b1048c7415d7c7bd1f1b38a2b1dfcc999d42a1e2d76a7f29b61`.
