@@ -18942,3 +18942,67 @@ corner masks. The pillar widths and boot side profile remain open.
 
 **Source:** `Exterior-study.blend`, 67,388,148 bytes. SHA-256:
 `1822558b2baeb3baefd7acf7a5242b44a0b1ca742d26ee945ceb9723c546372a`.
+
+## Step 198: rear opening, pillar and quarter finish (R73–R74)
+
+[Step 197 left, Step 198 right](views/r20/finish-c20.jpg). Same cameras,
+studio paint and neutral grey. The side and front three-quarter views
+on both sides were checked as well as the close-ups. No lighting change.
+
+**Straight rear.** The owner's reference shows the front windscreen
+through the cabin. The bright inner trapezoid is not the perimeter of
+the rear window. Compare the black rubber on the outside instead. The
+spoiler obscures the base, so it supplies no new sill target. The
+reference view is approximate: 626 × 480, 147.4 mm lens on a horizontal
+36 mm sensor, eye (310, 0, 32.45) looking at (0, 0, 19.8). The body
+spans about 560 pixels at the lamps. This is not the higher owner
+viewport, which shows more deck.
+
+At rows 50 through 120 every ten pixels, the reference half-widths
+between rubber centrelines are 157.5, 163, 168.5, 174.5, 180, 185,
+190 and 194.5 pixels. The model uses the midpoint of the dark run
+(mean RGB below 51) on the left, measured from the symmetry axis.
+RMS error falls from 4.10 to 1.37 px; the uppermost row was 9 px too
+narrow per side and now matches. The visible seal extends over the next
+bead bands, not a second strip. The surround moves up to 0.74 mm out
+per side and 0.33 mm up (2.35 and 1.05 cm full size). All 595 lower
+sections, including the two straight 431-point rows, are unchanged.
+
+**Pillar.** Low-angle rays switch from the side chrome to a depressed
+strip of bodywork and then to a higher shoulder. A shared slope carries
+the chrome and metal together. The sampled longitudinal roof sections
+at offsets 17.5, 18, 18.5 and 19 mm now descend over the painted join.
+At 650 × 340, the deepest dip between visible peaks over columns 65–250
+falls from 9.20 / 7.95 / 7.44 px to 3.33 / 1.13 / 1.01 px in three
+low views. The steepest angle still shows a small dip.
+
+**Quarters.** Both vertical marks on the plain side were on `boot_skin`.
+The old z=24 width samples passed through the right filler groove and
+carried its walls onto both flanks. The replacement surface interpolates
+across those lanes and the skirt join. At z=24.3, the offsets from the
+chords spanning ±0.6 mm at x=49 and 53.4 fall from 0.068 and 0.197 mm
+(0.21 and 0.62 cm full size) to about 0.001 mm each. The apparent lamp
+tab was painted metal shaded toward the pocket ledge. The paint now
+follows the flank tangent across that join. Both lenses and their trim
+are untouched. A 0.14 mm dark line (0.44 cm full size) follows the
+actual right filler groove across both skins.
+
+**Reopened file.** 82 meshes including the new filler shut, 11 cameras.
+The original connectivity and strict intersection pairs in the repair
+region are unchanged. No reversed or collapsed faces. All 3,072 new
+shut triangles clear the body, quarter skin and each other. The only
+original face material changes are 2,436 rubber-band faces. The
+opaque recess does not reproduce cabin transparency. The Step 197
+deck reflection remains open.
+
+**Paint check.** The old F0 mask selected only `body`, leaving five
+rear-face pixels in one view and none in the other on both studies.
+Including the visible `boot_skin` in the same panel tests gives 31,460
+and 18,544 rear-face pixels. All four original colour renders are
+pixel-identical with and without the mask fix. Both studies pass all
+ten unchanged limits. Step 198 lid/quarter luminance standard deviations
+are 64.5 and 61.4, p95 186 and 190, clipping 0% in both views. Rear-face
+means are 39.4 and 39.5, colour errors 2.49 and 2.54.
+
+**Source:** `Exterior-study.blend`, 67,241,947 bytes. SHA-256:
+`d9b6defa37d05fc11c917b4b27d1ae83ed85893e5d57432fb3ca0d6a43cc94fe`.

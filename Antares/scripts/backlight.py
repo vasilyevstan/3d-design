@@ -1,4 +1,4 @@
-"""Shape the rear opening and both pillars from the Step 195 study."""
+"""Shape the rear opening and both pillars from Step 195, or finish Step 197."""
 import hashlib
 import json
 from pathlib import Path
@@ -16,6 +16,7 @@ from scipy.spatial import cKDTree
 
 
 SOURCE = '0de711841b33f26b91e3606f32e7c632c5afcfb803595a9b44952d7043f0c04c'
+STEP197 = '1822558b2baeb3baefd7acf7a5242b44a0b1ca742d26ee945ceb9723c546372a'
 
 
 def opening(mesh):
@@ -117,16 +118,83 @@ def opening(mesh):
     return shape
 
 
+def upper_opening(p, part):
+    x, y, z = p.T
+    a = np.abs(y)
+    # Across the sail, fill the trough and release the high shoulder behind it.
+    u = .82 * (x - 31.1) - .57 * (a - 18.65)
+    w = ease(16.97, 18.02, a) * ease(20.19, 18.35, a) * ease(37, 40, z) * ease(29.25, 30.52, x)
+    h = (.285 * np.exp(-((u + .61) / 1.52)**2) - .182 * np.exp(-((u - 1.85) / 1.85)**2))
+    h *= w * ease(-3, -1.6, u) * ease(6, 4, u)
+
+    # Use one affine slope through the interleaved chrome and body triangles.
+    def roll(start):
+        t = np.clip((x - start) / .6, 0, 1)
+        return np.maximum(x - start - .6, 0) + .6 * t**3 * (1 - .5 * t)
+
+    flat = (ease(18.04, 18.97, a) * ease(20.7, 19.78, a) * ease(38.4, 40, z)
+            * ease(28.9, 29.16, x) * ease(34.6, 32.85, x))
+    slope = .089 * (roll(29.09) - roll(31.68)) * ease(34.7, 32.1, x)
+    h += flat * (slope - h)
+    h += (.17 * np.exp(-((x - 31.34) / 1.16)**2 - ((a - 18.81) / .72)**2)
+          * ease(30.63, 31.34, x) * ease(35, 33, x) * ease(38, 40, z))
+
+    rail = 15.55 + .308 * (x - 31)
+    edge = rail + 4.25 + .43 * ease(32, 37, x)
+    fade = (ease(22.8, 30.15, x) * ease(46.5, 29.5, x) * ease(33.72, 35.6, z)
+            * ease(45.70, 44.6, x))
+    lock = (1 - ease(16.65, 18, a) * ease(30.5, 29.1, x)) * (1 - flat)
+    dy = .745 * ease(3, 14.35, a) * ease(edge, rail - .52, a) * fade * lock
+    dz = ((.25 + .081 * ease(6, 13, a)) * ease(22.5, 30.4, x) * ease(43, 32, x)
+          * ease(34, 39, z) * ease(rail + 2.95, rail - 1.35, a) * lock)
+    dz -= dy * .33 * ease(rail - .6, rail + 1.9, a)
+    dz += (.14 * np.exp(-((x - 28.68) / 1.66)**2) * ease(23, 25, x) * ease(36, 39, z)
+           * ease(15.4, 16.9, a) * ease(18.06, 17.47, a))
+    return p + np.column_stack((.3 * h, np.sign(y) * (.55 * h + dy), .81 * h + dz))
+
+
+def finish(mask):
+    import bootskin
+    import rearglass
+
+    seal = bpy.data.objects['rear surround']
+    me = seal.data
+
+    def ring():
+        return arr(me, 'vertices', 'co', len(me.vertices), k=3).reshape(1440, 16, 3)
+
+    original = ring()
+    bands = rearglass.bead_bands(seal)
+    mi = arr(me, 'polygons', 'material_index', len(bands), np.int32)
+    station = arr(me, 'polygons', 'vertices', len(bands), np.int32, 3).min(1) // 16
+    upper = (station < 423) | (station >= 1017)
+    change = upper & (bands <= 7) & (mi == rearglass.slot(seal, rearglass.CFG['body_mat']))
+    mi[change] = rearglass.slot(seal, rearglass.CFG['seal_mat'])
+    me.polygons.foreach_set('material_index', mi)
+    me.update()
+    result = {name: edit(bpy.data.objects[name], mask, upper_opening, preserve_encoding=True)
+              for name in ('body', 'tub', 'rear surround', 'dlo_chrome')}
+    if not np.array_equal(original[423:1018], ring()[423:1018]):
+        raise ValueError('Lower rear window moved')
+    result['rubber_faces'] = int(change.sum())
+    result['quarters'] = bootskin.finish_quarters(mask)
+    return result
+
+
 def main(out, report):
     source = Path(bpy.data.filepath)
     if len({source.resolve(), Path(out).resolve(), Path(report).resolve()}) != 3:
         raise ValueError('Use separate input, output and report files')
-    if hashlib.sha256(source.read_bytes()).hexdigest() != SOURCE:
-        raise ValueError('Use the unmodified Step 195 study')
-    shape = opening(bpy.data.objects['rear surround'].data)
-    mask = studio_mask()
-    result = {name: edit(bpy.data.objects[name], mask, shape, preserve_encoding=True)
-              for name in ('body', 'tub', 'rear surround')}
+    digest = hashlib.sha256(source.read_bytes()).hexdigest()
+    if digest == STEP197:
+        result = finish(studio_mask())
+    elif digest == SOURCE:
+        shape = opening(bpy.data.objects['rear surround'].data)
+        mask = studio_mask()
+        result = {name: edit(bpy.data.objects[name], mask, shape, preserve_encoding=True)
+                  for name in ('body', 'tub', 'rear surround')}
+    else:
+        raise ValueError('Use the unmodified Step 195 or Step 197 study')
     print('OPENING', result)
     bpy.ops.wm.save_as_mainfile(filepath=out, compress=True)
     Path(report).write_text(json.dumps(result, indent=2))

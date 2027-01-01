@@ -375,7 +375,7 @@ F0KEY = {'lid': (0, 0, 255), 'quarter': (255, 255, 0), 'rearface': (0, 255, 255)
 
 def cmd_f0render(outdir, tag):
     """studio3 gate views (owner boot photograph P2, refined rear-left P5): beauty in the render look, then F0 region masks
-    on `body` paint faces: lid and quarter = the paint2 `boot` and `quarter` panels, rearface = the face above the tail
+    on `body` and `boot_skin` paint: lid and quarter = the paint2 `boot` and `quarter` panels, rearface = the face above the tail
     lamps (studio3.gate.rearface)."""
     S = bpy.context.scene; sh = S.display.shading; Path(outdir).mkdir(parents=True, exist_ok=True)
     assert (S.render.engine, sh.light, sh.studio_light, sh.color_type) == ('BLENDER_WORKBENCH', 'STUDIO', 'paint.sl', 'TEXTURE')
@@ -404,7 +404,7 @@ def cmd_f0render(outdir, tag):
         for k in ('paint',) + tuple(F0KEY):
             me.materials.append(K[k])
         new = mi.copy(); new[isp] = base
-        if o.name == 'body':
+        if o.name in ('body', 'boot_skin'):
             c = arr(me, 'polygons', 'center', n, k=3); nn = arr(me, 'polygons', 'normal', n, k=3); x, y, z = c.T
             for j, (k, pk) in enumerate((('lid', 'boot'), ('quarter', 'quarter')), 1):
                 p = P[pk]

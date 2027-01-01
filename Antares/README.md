@@ -215,7 +215,27 @@ blender -b "$OUT/step196.blend" --disable-autoexec --python-exit-code 1 -P Antar
 lip together. It samples the existing boot shoulders to shape the
 deck behind the new edge. Both lower corner tips stay fixed.
 
+For Step 198, use the same Blender Python environment as for the boot skin
+(`ANTARES_BPYLIB` with SciPy and scikit-image). Start from Step 197:
+
+```sh
+git show 697ffcf:Antares/Exterior-study.blend > "$OUT/step197.blend"
+blender -b "$OUT/step197.blend" --disable-autoexec --python-exit-code 1 -P Antares/scripts/backlight.py -- "$OUT/study.blend" "$OUT/finish.json"
+```
+
+`backlight.py` selects the opening treatment by input digest and calls
+`bootskin.finish_quarters` for the two flanks and the right filler shut.
+Like the other `Shut gap` ribbons, `filler_shut` is a display-only
+surface. Exclude it from printable shells.
+
 ## Status
+
+**Round 21, R73–R74 rear opening and finish:** [Step 197 beside Step 198](views/r20/finish-c20.jpg).
+The upper window is wider, with a higher header and a broader rubber edge.
+The straight lower edge and both returns stay fixed. The painted quarters
+no longer carry vertical impressions from the filler recess. The dark
+window recess is still opaque; the study does not model a view through
+the cabin.
 
 **Round 21, R72 lower rear window:** [Step 196 beside Step 197](views/r20/boot-c19.jpg).
 The lower seal now runs straight for 34.42 mm (109 cm full size)

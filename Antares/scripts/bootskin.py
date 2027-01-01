@@ -1703,4 +1703,150 @@ def main():
     print('BOOTSKIN', json.dumps(R))
 
 
-main()
+def quarter_trees():
+    deps = bpy.context.evaluated_depsgraph_get()
+    return [BVHTree.FromObject(bpy.data.objects[key], deps) for key in ('body', 'boot_skin')]
+
+
+def quarter_surface():
+    from scipy.interpolate import RectBivariateSpline, CubicSpline
+    from scipy.ndimage import gaussian_filter
+
+    trees = quarter_trees()
+
+    def width(x, z):
+        return max((-p.y for t in trees if (p := t.ray_cast((x, -36, z), (0, 1, 0))[0]) is not None),
+                   default=np.nan)
+
+    xs = np.arange(38, 68.01, .125)
+    zs = np.arange(20, 31.76, .125)
+    a = np.array([[width(x, z) for z in zs] for x in xs])
+    # The old z=24 datum sampled both walls of the right flap and propagated
+    # them up both flanks. Bridge those lanes and the skirt join on the plain side.
+    for j, z in enumerate(zs):
+        good = ((abs(xs - 49.05) > .72) & (abs(xs - 53.35) > .72)) | (z >= 27.5)
+        good &= np.isfinite(a[:, j]) & (a[:, j] > 23)
+        if z < 27.5:
+            good &= xs <= 65.875
+        curve = CubicSpline(xs[good], a[good, j], bc_type='natural')
+        a[:, j] = curve(np.minimum(xs, 65.875) if z < 27.5 else xs)
+        if z < 27.5:
+            a[xs > 65.875, j] -= .28 * (xs[xs > 65.875] - 65.875)
+    good = (zs < 23.375) | (zs > 24.375)
+    a = CubicSpline(zs[good], a[:, good], axis=1)(zs)
+    return RectBivariateSpline(xs, zs, gaussian_filter(a, (11, 3.6), mode='nearest'))
+
+
+def finish_flank(obj, surface, mask):
+    from deckwindow import ease, keep_orientation
+    import paint2
+    from paint2 import arr
+
+    m = obj.data
+    p = arr(m, 'vertices', 'co', len(m.vertices), k=3)
+    x, y, z = p.T
+    i = np.flatnonzero((x > 39) & (x < 67.625) & (z > 21) & (z < 31.2) & (abs(y) > 23.8))
+    x, y, z = p[i].T
+    r = np.hypot(x - 51.2, z - 22.9)
+    sg = np.sign(y)
+    target = surface.ev(x, z)
+    dep = target - abs(y)
+    w = ease(41.5, 46, x) * ease(30.6, 29.25, z) * ease(21, 23, z)
+    w *= ease(65.97 + 1.6 * ease(26.35, 28, z), 64.85 + 1.25 * ease(26.35, 28, z), x)
+    w *= ease(.46, .29, dep) * ease(-.32, -.15, dep)
+    # Carry the same tangent across both skins, but leave their buried overlap in place.
+    shade = w.copy()
+    if obj.name == 'body':
+        w *= ease(.15, .04, dep) * ease(46.18, 44.5, x)
+        shade *= ease(.45, .21, dep)
+        lamp = ease(65, 65.63, x) * ease(68.2, 67.29, x) * ease(23.4, 24, z) * ease(27.98, 27.48, z)
+        shade = np.maximum(shade, lamp * ease(.73, .34, dep))
+        shade *= np.where(y > 0, ease(22.99, 23.5, z) + ease(23.5, 22.99, z) * ease(2.69, 2.97, r), 1)
+    else:
+        w *= ease(23.68, 23.96, z) * ease(47.28, 48.5, x)
+        w *= np.where(y > 0, 1 - ease(3.3, 2.65, r) * ease(24.44, 23.95, z), 1)
+        target -= np.where(y > 0, .065 * ease(2.21, 2.4, r) * ease(2.64, 2.46, r), 0)
+    move = w * (target - abs(y))
+    lv = arr(m, 'loops', 'vertex_index', len(m.loops), np.int32)
+    cn = arr(m, 'corner_normals', 'vector', len(lv), k=3)
+    enc = arr(m.attributes['custom_normal'], 'data', 'value', len(lv), np.int16, 2)
+    f = arr(m, 'loop_triangles', 'vertices', len(m.loop_triangles), np.int32, 3)
+    index = np.full(len(p), -1, np.int32)
+    index[i[w > 0]] = np.flatnonzero(w > 0)
+    f = f[(index[f] >= 0).any(1)]
+
+    def cross():
+        a, b, c = p[f].transpose(1, 0, 2)
+        return np.cross(b - a, c - a)
+
+    old = cross()
+    p[i, 1] = (y + sg * move).astype(np.float32)
+    keep_orientation(p, f, index, old)
+    if np.any(((cross() * old).sum(1) <= 0) & (np.linalg.norm(old, axis=1) > 0)):
+        raise ValueError('Folded quarter on ' + obj.name)
+    m.vertices.foreach_set('co', p.astype(np.float32).ravel())
+    m.update()
+    nn = np.column_stack((-surface.ev(x, z, dx=1), sg, -surface.ev(x, z, dy=1)))
+    nn /= np.linalg.norm(nn, axis=1)[:, None]
+    # The paint at the pocket follows the measured flank tangent, not the lamp's upper ledge.
+    g = ease(65.1, 65.78, x) * ease(27.95, 27.43, z) * ease(24.8, 26.6, z)
+    nn += (np.column_stack((np.full(len(x), .26), sg * .943, np.full(len(x), .2))) - nn) * g[:, None]
+    if obj.name == 'boot_skin':
+        shade = np.maximum(shade, g * ease(67.1, 66.5, x))
+    index[i[shade > 0]] = np.flatnonzero(shade > 0)
+    j = np.flatnonzero(index[lv] >= 0)
+    k = index[lv[j]]
+    cn[j] += (nn[k] - cn[j]) * shade[k, None]
+    cn[j] /= np.linalg.norm(cn[j], axis=1)[:, None]
+    m.normals_split_custom_set(cn.tolist())
+    m.update()
+    layer = m.attributes['custom_normal']
+    enc[j] = arr(layer, 'data', 'value', len(lv), np.int16, 2)[j]
+    layer.data.foreach_set('value', enc.ravel())
+    m.update()
+    uv = arr(m.uv_layers['paintgloss'], 'data', 'uv', len(lv), np.float32, 2)
+    paint2.paint_uvs([obj], True, len(mask), paint2.CFG['studio3']['uv_grid'], mask)
+    layer = m.uv_layers['paintgloss']
+    uv[j] = arr(layer, 'data', 'uv', len(lv), np.float32, 2)[j]
+    layer.data.foreach_set('uv', uv.ravel())
+    m.update()
+    return dict(max_mm=float(np.max(abs(move))), finish_loops=len(j))
+
+
+def filler_shut():
+    from scipy.ndimage import maximum_filter
+
+    trees = quarter_trees()
+
+    def floor(a, b):
+        return max(h.y for tr in trees if (h := tr.ray_cast((a, 33, b), (0, -1, 0))[0]) is not None)
+
+    t = np.arange(384) * 2 * np.pi / 384
+    r = np.linspace(2.355, 2.495, 5)
+    x = 51.2 + np.cos(t[:, None]) * r
+    z = 22.9 + np.sin(t[:, None]) * r
+    y = np.array([[floor(a, b) for a, b in zip(xx, zz)] for xx, zz in zip(x, z)]) + .016
+    # Span the discontinuous floor where the two skins meet; a chord between
+    # point samples alone cuts into the higher lip.
+    join = (z > 23.4) & (z < 24.35)
+    y[join] = maximum_filter(y, size=(5, 5), mode=('wrap', 'nearest'))[join]
+    p = np.stack([x, y, z], axis=2).reshape(-1, 3)
+    f = [(j, (j + len(r)) % len(p), (j + len(r) + 1) % len(p), j + 1)
+         for j in range(len(p)) if j % len(r) != len(r) - 1]
+    m = bpy.data.meshes.new('filler_shut')
+    m.from_pydata(p.tolist(), [], f)
+    m.materials.append(bpy.data.materials['Shut gap'])
+    m.update()
+    obj = bpy.data.objects.new(m.name, m)
+    bpy.data.objects['boot_skin'].users_collection[0].objects.link(obj)
+
+
+def finish_quarters(mask):
+    surface = quarter_surface()
+    result = {key: finish_flank(bpy.data.objects[key], surface, mask) for key in ('boot_skin', 'body')}
+    filler_shut()
+    return result
+
+
+if __name__ == '__main__':
+    main()
