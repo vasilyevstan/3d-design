@@ -20827,3 +20827,51 @@ outside the repair. All 16 reopened frames matched the independent
 build, and all ten studio checks passed.
 
 Packed SHA-256: `63a68bf95134f6beb9c5aa64c55fd2ee1b4e936f4f5b40fa37d8d220ce271ae1`.
+
+### Step 231: windscreen pillars (R81, fourth close-up)
+
+[Step 230 and Step 231, same camera in paint and neutral grey](views/r20/pillar-section.png)
+
+The owner's photographs show one rounded painted strip between the
+windscreen moulding and the door frame. The old return rose out of a
+deep groove. Part of the seal also appeared twice, with metal between
+the two runs. The first convex fit removed the groove but left a
+diagonal pinch at the roof and a sharp reflection at the foot.
+
+**Form.** `apillar.py pressing` fits the two skins and channel as a
+single section. The roof end follows the adjacent body in height and
+slope. The lower end eases into the cowl. The rubber follows the
+inside of the new lip. The 17 rails and their channel are mirrored
+over 156 stations. Each of the 796 clipped points follows its original
+edge rather than a guessed mirror partner. The return moves up to
+1.367 mm (4.32 cm full size) at 12,028 vertices. The adjoining 128 body
+points move up to 0.1183 mm (0.374 cm). The studio finish follows the
+new geometry; the dark green paint and the lights are unchanged.
+
+**Result.** At heights 30.5, 31.5, 33, 33.8, 34.5, 36, 36.9 and 37.5 mm,
+each side has one seal run and no reversal over 5 degrees across the
+painted face. The old section had seven reversals at 33.8 mm and a
+painted strip splitting the seal at 36.9 mm. In the middle of the
+reported view the count of abrupt changes over 5 degrees fell from
+794 to zero. The shape critic accepted the change in four matched
+views and the lead approved the saved study.
+
+**Limits.** The windscreen tube ends at 30.17 mm. At 30 mm the return
+alone has no reversal, but measuring from the end of the graphite
+moulding includes an unchanged body strip with a 13.8 degree valley
+on both sides. The return covers all 109 pixels there in the reported
+view. This strip and a small glint at the foot in the magnified front
+view remain open (C2a), as does the soft upper transition at
+38.25-38.5 mm (C2b).
+
+**Preservation.** The packed file matches the independent build and
+the raw save. All 23 sets of contacts retain their membership and
+positions, including the 4,122 frame contacts. The other 80 meshes,
+11 cameras, straight lower rear-window rows, 5,301 lid boundary
+points and the view through the cabin are unchanged. Twelve damaged
+inputs were rejected. Across 71 frames in 39 views there were no new
+holes or changes outside the repair. The 16 reopened frames matched,
+as did the other five reported close-ups in both finishes. All ten
+studio checks passed.
+
+Packed SHA-256: `c5adcdd9e80a3a2a7d4afddb7363da110a2fc9d61d675bc9c543b35bbb8bf46f`.

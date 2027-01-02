@@ -2,8 +2,10 @@
 
     Blender -b Exterior-study.blend --python-exit-code 1 -P apillar.py -- build OUT.blend MODE
     Blender -b STEP226.blend --python-exit-code 1 -P apillar.py -- terminal OUT.blend
+    Blender -b STEP230.blend --python-exit-code 1 -P apillar.py -- pressing OUT.blend
 
 terminal: fair the two painted ends of the roof shut on the open-window study, without replaying the glass work.
+pressing: rebuild both windscreen posts and their upper paint transitions from the fitted section.
 
 MODE: base | sil | arc | cand | rim | ctl_slit | ctl_see | ctl_out | ctl_open | ctl_spike
       | ctl_rimbase | ctl_rimvert | ctl_rimface | ctl_rimcov | ctl_rimstep
@@ -1087,18 +1089,124 @@ def terminal_fair(obj):
     print('Roof terminals: moved', len(ids), 'peak mm', travel.max(), flush=True)
 
 
+def pressing_data(obj, fit):
+    from backlight import arr, check_surface
+
+    m = obj.data
+    body = obj.name == 'body'
+    if not obj.matrix_world.is_identity or m.has_custom_normals != body:
+        raise ValueError('Unexpected pillar transform or normal layer')
+    p = arr(m, 'vertices', 'co', len(m.vertices), k=3)
+    faces = arr(m, 'loop_triangles', 'vertices', len(m.loop_triangles), np.int32, 3)
+    material = arr(m, 'polygons', 'material_index', len(m.polygons), np.int32)
+    q = p.copy()
+    mirror = np.array([1, -1, 1])
+    if body:
+        ids = fit['body']
+        if (ids.shape != (64, 2) or ids.dtype.kind not in 'iu' or ids.min() < 0 or ids.max() >= len(p)
+                or np.unique(ids).size != ids.size or fit['crown'].shape != (64, 2, 3)):
+            raise ValueError('Unexpected pillar crown pairs')
+        q[ids] = fit['crown']
+        d = q[ids] - p[ids]
+        if (np.linalg.norm(p[ids[:, 0]] * mirror - p[ids[:, 1]], axis=1).max() > .001
+                or not np.array_equal(d[:, 0] * mirror, d[:, 1]) or q[ids, 2].max() >= 40.04):
+            raise ValueError('Asymmetric pillar or protected header')
+        poly, target = fit['wall'], 11
+        count, limit, ntri = 128, .12, 346
+    else:
+        # Two skins of 17 rails and a folded channel; the clipped vertices
+        # on the two sides have different parents, not a fixed mirror offset.
+        grid = np.arange(8602).reshape(17, 253, 2)[:, :156]
+        ids = np.r_[grid.ravel(), 8602:8914]
+        edge, w = fit['edge'], fit['weight']
+        if (obj.name != 'win_return' or len(p) != 19012 or fit['shell'].shape != (len(ids), 3)
+                or not np.array_equal(p[ids] * mirror, p[ids + 9108])
+                or edge.shape != (796, 2) or edge.dtype.kind not in 'iu' or edge.min() < 0 or edge.max() >= 18216
+                or w.shape != (796,) or not np.all((w > 0) & (w < 1))):
+            raise ValueError('Unexpected windscreen return section')
+        a, b = edge.T
+        if np.linalg.norm(p[a] + w[:, None] * (p[b] - p[a]) - p[18216:], axis=1).max() > .000003:
+            raise ValueError('Clipped return no longer on its parent edge')
+        q[ids] = fit['shell']
+        q[ids + 9108] = q[ids] * mirror
+        q[18216:] = (q[a] + w[:, None] * (q[b] - q[a])).astype(np.float32)
+        poly, target = fit['channel'], fit['material']
+        if target.shape != poly.shape or not np.isin(target, [2, 17]).all():
+            raise ValueError('Invalid return material')
+        count, limit, ntri = 12028, 1.37, 24124
+    if (poly.shape != (1631 if body else 3490,) or poly.dtype.kind not in 'iu'
+            or poly[0] < 0 or poly[-1] >= len(material) or not (poly[1:] > poly[:-1]).all()
+            or not np.isin(material[poly], [0] if body else [1, 17]).all() or np.any(material[poly] == target)):
+        raise ValueError('Invalid pillar seal boundary')
+    material[poly] = target
+    moved = check_surface(p, q, faces)
+    peak = np.linalg.norm(q[moved] - p[moved], axis=1).max(initial=0)
+    if moved.sum() != count or moved[faces].any(1).sum() != ntri or not 0 < peak <= limit:
+        raise ValueError('Unexpected pillar footprint or travel')
+    return q, faces, moved, material, poly, peak
+
+
+def pressing(obj, data):
+    from backlight import arr, shoulder_directions, studio_mask, update_paint, write_normals
+
+    q, faces, moved, material, poly, peak = data
+    m = obj.data
+    lv = arr(m, 'loops', 'vertex_index', len(m.loops), np.int32)
+    starts = arr(m, 'polygons', 'loop_start', len(m.polygons), np.int32)
+    sizes = arr(m, 'polygons', 'loop_total', len(m.polygons), np.int32)
+    if m.has_custom_normals:
+        cn = arr(m, 'corner_normals', 'vector', len(lv), np.float32, 3)
+        enc = arr(m.attributes['custom_normal'], 'data', 'value', len(lv), np.int16, 2)
+    m.vertices.foreach_set('co', q.astype(np.float32).ravel())
+    m.update()
+    bpy.context.view_layer.update()
+    if not np.array_equal(faces, arr(m, 'loop_triangles', 'vertices', len(faces), np.int32, 3)):
+        raise ValueError('Pillar triangulation changed')
+    if m.has_custom_normals:
+        use = moved[lv]
+        ids, ix = np.unique(lv[use], return_inverse=True)
+        measured = shoulder_directions(q, faces, ids)[ix.ravel()]
+        keep = (cn[use] * measured).sum(1) > .84
+        cn[use] = np.where(keep[:, None], measured, cn[use])
+        write_normals(m, cn, enc, use)
+    m.polygons.foreach_set('material_index', material)
+    m.update()
+    # A moved corner affects the normal at every corner of its polygon,
+    # including the opposite corner of a quad across the tessellation diagonal.
+    fan = moved.copy()
+    fan[lv[np.repeat(np.logical_or.reduceat(moved[lv], starts), sizes)]] = True
+    paint = np.logical_or.reduceat(fan[lv], starts)
+    paint[poly] = True
+    update_paint(obj, studio_mask(), np.repeat(paint, sizes))
+    bpy.context.view_layer.update()
+    print('Pillar', obj.name, 'moved', moved.sum(), 'peak mm', peak, flush=True)
+
+
 def main():
     a = sys.argv[sys.argv.index('--') + 1:]
-    if a[:1] == ['terminal']:
+    if a[:1] in (['terminal'], ['pressing']):
         import hashlib
 
         if len(a) != 2:
             raise SystemExit(__doc__)
         out = Path(a[1]).resolve()
-        source = '606fd37aa5b7473f647a71945c24dea6f89a0d94621327a49a70998be6b5ca14'
+        source = {'terminal': '606fd37aa5b7473f647a71945c24dea6f89a0d94621327a49a70998be6b5ca14',
+                  'pressing': '63a68bf95134f6beb9c5aa64c55fd2ee1b4e936f4f5b40fa37d8d220ce271ae1'}[a[0]]
         if out.suffix != '.blend' or out.exists() or hashlib.sha256(Path(bpy.data.filepath).read_bytes()).hexdigest() != source:
-            raise ValueError('Use Step 226 and a new output file')
-        terminal_fair(bpy.data.objects['body'])
+            raise ValueError('Use the specified input study and a new output file')
+        if a[0] == 'terminal':
+            terminal_fair(bpy.data.objects['body'])
+        else:
+            import os
+            sys.path[:0] = [str(Path(__file__).resolve().parent), os.environ['ANTARES_BPYLIB']]
+            path = REF / 'pillar-section.npz'
+            if hashlib.sha256(path.read_bytes()).hexdigest() != 'ab64e86b3702b31d5972e63555078a85fc95d42503640cb8f46233b58c5993d9':
+                raise ValueError('Unexpected pillar section table')
+            with np.load(path) as fit:
+                parts = [bpy.data.objects[key] for key in ('body', 'win_return')]
+                data = [pressing_data(obj, fit) for obj in parts]
+            for obj, patch in zip(parts, data):
+                pressing(obj, patch)
         bpy.ops.wm.save_as_mainfile(filepath=str(out), compress=True)
         return
     if a[0] != 'build': raise SystemExit(__doc__)

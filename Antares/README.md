@@ -487,7 +487,20 @@ git show af0bbf1:Antares/Exterior-study.blend > "$OUT/step229.blend"
 blender -b "$OUT/step229.blend" --disable-autoexec --python-exit-code 1 -P Antares/scripts/backlight.py -- "$OUT/study.blend" "$OUT/quarter-arc.json"
 ```
 
+Step 231 rebuilds the two windscreen pillars from the Step 230 study
+and `agents/ref/pillar-section.npz`. Use the same `ANTARES_BPYLIB`
+and a new output path.
+
+```sh
+git show eb8070a:Antares/Exterior-study.blend > "$OUT/step230.blend"
+blender -b "$OUT/step230.blend" --disable-autoexec --python-exit-code 1 -P Antares/scripts/apillar.py -- pressing "$OUT/study.blend"
+```
+
 ## Status
+
+**Windscreen pillars:** [Before and after, in paint and neutral grey](views/r20/pillar-section.png).
+One rounded strip now runs from the windscreen seal to the silver
+door frame, without the deep groove or the second strip of rubber.
 
 **Rear side-window frame:** [Paint, grey, both low angles and visible silver width](views/r20/quarter-arc.png).
 The strip no longer pinches almost shut halfway down the rear pillar.
