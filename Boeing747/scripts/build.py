@@ -18,6 +18,12 @@ if not bpy.app.background:
     raise RuntimeError("Run in a separate background Blender, never the open Margaret scene.")
 args = sys.argv[sys.argv.index("--") + 1:]
 out = Path(args[0]).resolve()
+if "--c37" in args:
+    import subprocess
+    subprocess.run([os.environ["C37_PYTHON"], "-B", str(Path(__file__).with_name("c37split.py")),
+                    str(out)], check=True)
+    bpy.ops.wm.quit_blender()
+    sys.exit(0)
 if "--c36" in args:
     # Use the published C35 facets. L7 permits one cut, not a fresh loft.
     import subprocess

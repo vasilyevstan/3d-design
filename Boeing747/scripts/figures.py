@@ -7,6 +7,10 @@ from PIL import Image, ImageDraw, ImageFont
 
 
 views=Path(sys.argv[1])/"views"
+if "--c37" in sys.argv:
+    from c37views import sheets
+    sheets(views.resolve().parent)
+    raise SystemExit(0)
 im=Image.open(views/"profile.png").convert("RGB")
 w,h=im.size
 fig=Image.new("RGB",(w,h+100),"#263342")

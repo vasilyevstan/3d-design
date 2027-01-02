@@ -218,6 +218,11 @@ def prepare(out, plate, trial):
         k,rows,profile,log,extra = aft(out,g,plate)
     else:
         k,rows,profile,log,extra = fore(out,g,plate)
+    write_project(w,source,plate,trial,k,rows,profile,log,extra)
+
+
+def write_project(w,source,plate,trial,k,rows,profile,log,extra,*,paint=None,process=None,label=None):
+    """Shared single-plate writer. Optional paint follows original triangle order."""
     objects = [o for o in X.plate_objects(source,k) if o["name"] in rows]
     ids = {o["oid"] for o in objects}
     assert len(ids)==len(rows)
@@ -269,7 +274,7 @@ def prepare(out, plate, trial):
                 v,f = parts[j]
                 local = X.from_bed(v,c["T"],o["T"],o["org"])
                 assert np.max(abs(X.to_bed(local,c["T"],o["T"],o["org"])-v)) < 1.e-6
-                raw = model_text(local, f)
+                raw = model_text(local, f, None if paint is None else paint[j])
                 old.replace(files,path,pattern,lambda match:re.sub("<mesh>.*?</mesh>",raw,match,flags=re.S))
                 part.find("mesh_stat").set("face_count",str(len(f)))
             if plate=="PT":
@@ -289,6 +294,8 @@ def prepare(out, plate, trial):
                 oid = X.meta(e,"object_id")
                 if oid not in ids:
                     p.remove(e)
+                elif label is not None:
+                    meta(e,"identify_id",label)
                 elif plate in ("PB-C36","PC-T"):
                     meta(e,"identify_id","3835" if plate=="PB-C36" else "3946")
                 elif plate=="PT":
@@ -308,7 +315,9 @@ def prepare(out, plate, trial):
     proc = json.loads(files[SET])
     for key in ("wipe_tower_x","wipe_tower_y"):
         proc[key] = [proc[key][k-1]]
-    if plate=="PB-C36":
+    if process is not None:
+        proc.update(process)
+    elif plate=="PB-C36":
         proc.update(independent_support_layer_height="0",enable_prime_tower="1")
     else:
         assert proc["independent_support_layer_height"]=="1"
@@ -323,7 +332,8 @@ def prepare(out, plate, trial):
                     [before==want,dict(want,support_interface_top_layers="3")==want],
                     f"C35 {len(before)} object keys, spacing only; old pitch, 3 courses")
         log["effective_support"] = want
-    files[PROFILE] = ("object_id=1|"+";".join(f"{v:.8f}" for v in profile)+"\n").encode()
+    if profile:
+        files[PROFILE] = ("object_id=1|"+";".join(f"{v:.8f}" for v in profile)+"\n").encode()
     files[SET] = json.dumps(proc,indent=2).encode()
     w.mkdir(parents=True,exist_ok=False)
     target = w/"input.3mf"

@@ -254,128 +254,6 @@
     "volume_mm3": 124126.9472
    }
   ],
-  "Fuselage_Fore": [
-   {
-    "stl": "Fuselage_Fore_5_Porcelain.stl",
-    "slot": 1,
-    "feature": "Fairing cheeks and tenons",
-    "volume_mm3": 5788.110292789123
-   },
-   {
-    "stl": "Fuselage_Fore_6_Alloy.stl",
-    "slot": 3,
-    "feature": "Flight deck glazing",
-    "volume_mm3": 23.897967314199104
-   },
-   {
-    "stl": "Fuselage_Fore_7_Alloy.stl",
-    "slot": 3,
-    "feature": "Flight deck glazing",
-    "volume_mm3": 23.930041971614774
-   },
-   {
-    "stl": "Fuselage_Fore_8_Alloy.stl",
-    "slot": 3,
-    "feature": "Flight deck glazing",
-    "volume_mm3": 11.586366628831618
-   },
-   {
-    "stl": "Fuselage_Fore_9_Alloy.stl",
-    "slot": 3,
-    "feature": "Flight deck glazing",
-    "volume_mm3": 11.641897321135554
-   },
-   {
-    "stl": "Fuselage_Fore_10_Alloy.stl",
-    "slot": 3,
-    "feature": "Flight deck glazing",
-    "volume_mm3": 8.422127307018021
-   },
-   {
-    "stl": "Fuselage_Fore_11_Alloy.stl",
-    "slot": 3,
-    "feature": "Flight deck glazing",
-    "volume_mm3": 8.42307752307664
-   },
-   {
-    "stl": "Fuselage_Fore_12_Blue black.stl",
-    "slot": 4,
-    "feature": "Upper deck light",
-    "volume_mm3": 57.46354169293286
-   },
-   {
-    "stl": "Fuselage_Fore_13_Blue black.stl",
-    "slot": 4,
-    "feature": "Upper deck light",
-    "volume_mm3": 57.45841908424406
-   },
-   {
-    "stl": "Fuselage_Fore_14_Blue black.stl",
-    "slot": 4,
-    "feature": "Upper deck light",
-    "volume_mm3": 57.608580935043165
-   },
-   {
-    "stl": "Fuselage_Fore_15_Blue black.stl",
-    "slot": 4,
-    "feature": "Upper deck light",
-    "volume_mm3": 57.60479096237119
-   },
-   {
-    "stl": "Fuselage_Fore_16_Blue black.stl",
-    "slot": 4,
-    "feature": "Upper deck light",
-    "volume_mm3": 57.29445467495555
-   },
-   {
-    "stl": "Fuselage_Fore_17_Blue black.stl",
-    "slot": 4,
-    "feature": "Upper deck light",
-    "volume_mm3": 57.28973834699385
-   },
-   {
-    "stl": "Fuselage_Fore_18_Blue black.stl",
-    "slot": 4,
-    "feature": "Anti-glare panel",
-    "volume_mm3": 275.5226613519622
-   },
-   {
-    "stl": "Fuselage_Fore_19_Evergreen.stl",
-    "slot": 2,
-    "feature": "Lower green band",
-    "volume_mm3": 52577.640104607104
-   },
-   {
-    "stl": "Fuselage_Fore_20_Porcelain.stl",
-    "slot": 1,
-    "feature": "White cheatline",
-    "volume_mm3": 14605.898961874555
-   },
-   {
-    "stl": "Fuselage_Fore_21_Blue black.stl",
-    "slot": 4,
-    "feature": "Dark upper band",
-    "volume_mm3": 48825.35425401404
-   },
-   {
-    "stl": "Fuselage_Fore_22_Porcelain.stl",
-    "slot": 1,
-    "feature": "Shell",
-    "volume_mm3": 237083.46242384313
-   },
-   {
-    "stl": "Fuselage_Fore_23_Alloy.stl",
-    "slot": 3,
-    "feature": "Cabin windows",
-    "volume_mm3": 375.59889154752153
-   },
-   {
-    "stl": "Fuselage_Fore_24_Alloy.stl",
-    "slot": 3,
-    "feature": "Cabin windows",
-    "volume_mm3": 375.66647987327013
-   }
-  ],
   "Fuselage_Aft": [
    {
     "stl": "Fuselage_Aft_1_Alloy.stl",
@@ -553,12 +431,142 @@
     "feature": "Stabilizer",
     "volume_mm3": 6520.583176394525
    }
+  ],
+  "Fore_Upper": [
+   {
+    "stl": "Fore_Upper_5_Evergreen.stl",
+    "feature": "Fairing crest (Fore_19)",
+    "slot": 2,
+    "volume_mm3": 59.515292346530316
+   },
+   {
+    "stl": "Fuselage_Fore_6_Alloy.stl",
+    "slot": 3,
+    "feature": "Flight deck glazing",
+    "volume_mm3": 23.897967314199104
+   },
+   {
+    "stl": "Fuselage_Fore_7_Alloy.stl",
+    "slot": 3,
+    "feature": "Flight deck glazing",
+    "volume_mm3": 23.930041971614774
+   },
+   {
+    "stl": "Fuselage_Fore_8_Alloy.stl",
+    "slot": 3,
+    "feature": "Flight deck glazing",
+    "volume_mm3": 11.586366628831618
+   },
+   {
+    "stl": "Fuselage_Fore_9_Alloy.stl",
+    "slot": 3,
+    "feature": "Flight deck glazing",
+    "volume_mm3": 11.641897321135554
+   },
+   {
+    "stl": "Fuselage_Fore_10_Alloy.stl",
+    "slot": 3,
+    "feature": "Flight deck glazing",
+    "volume_mm3": 8.422127307018021
+   },
+   {
+    "stl": "Fuselage_Fore_11_Alloy.stl",
+    "slot": 3,
+    "feature": "Flight deck glazing",
+    "volume_mm3": 8.42307752307664
+   },
+   {
+    "stl": "Fuselage_Fore_12_Blue black.stl",
+    "slot": 4,
+    "feature": "Upper deck light",
+    "volume_mm3": 57.46354169293286
+   },
+   {
+    "stl": "Fuselage_Fore_13_Blue black.stl",
+    "slot": 4,
+    "feature": "Upper deck light",
+    "volume_mm3": 57.45841908424406
+   },
+   {
+    "stl": "Fuselage_Fore_14_Blue black.stl",
+    "slot": 4,
+    "feature": "Upper deck light",
+    "volume_mm3": 57.608580935043165
+   },
+   {
+    "stl": "Fuselage_Fore_15_Blue black.stl",
+    "slot": 4,
+    "feature": "Upper deck light",
+    "volume_mm3": 57.60479096237119
+   },
+   {
+    "stl": "Fuselage_Fore_16_Blue black.stl",
+    "slot": 4,
+    "feature": "Upper deck light",
+    "volume_mm3": 57.29445467495555
+   },
+   {
+    "stl": "Fuselage_Fore_17_Blue black.stl",
+    "slot": 4,
+    "feature": "Upper deck light",
+    "volume_mm3": 57.28973834699385
+   },
+   {
+    "stl": "Fuselage_Fore_18_Blue black.stl",
+    "slot": 4,
+    "feature": "Anti-glare panel",
+    "volume_mm3": 275.5226613519622
+   },
+   {
+    "stl": "Fuselage_Fore_19_Evergreen.stl",
+    "slot": 2,
+    "feature": "Lower green band",
+    "volume_mm3": 52569.16569551084
+   },
+   {
+    "stl": "Fuselage_Fore_20_Porcelain.stl",
+    "slot": 1,
+    "feature": "White cheatline",
+    "volume_mm3": 14605.898961874555
+   },
+   {
+    "stl": "Fuselage_Fore_21_Blue black.stl",
+    "slot": 4,
+    "feature": "Dark upper band",
+    "volume_mm3": 48825.35425401404
+   },
+   {
+    "stl": "Fore_Upper_22_Porcelain.stl",
+    "slot": 1,
+    "feature": "Shell",
+    "volume_mm3": 123778.02627402736
+   },
+   {
+    "stl": "Fuselage_Fore_23_Alloy.stl",
+    "slot": 3,
+    "feature": "Cabin windows",
+    "volume_mm3": 375.59889154752153
+   },
+   {
+    "stl": "Fuselage_Fore_24_Alloy.stl",
+    "slot": 3,
+    "feature": "Cabin windows",
+    "volume_mm3": 375.66647987327013
+   }
+  ],
+  "Fore_Lower": [
+   {
+    "stl": "Fore_Lower_1_Porcelain.stl",
+    "slot": 1,
+    "feature": "Belly, tenons and lower J1",
+    "volume_mm3": 119034.02217885636
+   }
   ]
  },
  "joints": [
   {
    "part": "Wing_L",
-   "host": "Fuselage_Fore",
+   "host": "Fore_Lower",
    "axis": [
     0.0,
     -0.7071067811865475,
@@ -580,11 +588,11 @@
     -10.790539404934425,
     9.98602217670913
    ],
-   "tenon_on": "Fuselage_Fore"
+   "tenon_on": "Fore_Lower"
   },
   {
    "part": "Wing_R",
-   "host": "Fuselage_Fore",
+   "host": "Fore_Lower",
    "axis": [
     0.0,
     0.7071067811865475,
@@ -606,7 +614,7 @@
     10.790539404934425,
     9.98602217670913
    ],
-   "tenon_on": "Fuselage_Fore"
+   "tenon_on": "Fore_Lower"
   },
   {
    "part": "Engine_L_In",
@@ -160799,5 +160807,27 @@
     ]
    }
   }
+ },
+ "c37": {
+  "base": "e847d32",
+  "archive": "c3fa3b81c20d51dacbea51e5fe2cda0cfd0dbbfe55748e955c2d0e8d2aae94a4",
+  "split": 27.16,
+  "pocket": [
+   212.4,
+   213.578,
+   215.554,
+   2.4,
+   27.96
+  ],
+  "removed": 8.48338049986251,
+  "vertical": 6.221610047410563,
+  "relief": 2.261770452451948,
+  "crest": 59.515292346530316,
+  "halves": {
+   "P1U": "Fore_Upper",
+   "P1L": "Fore_Lower"
+  },
+  "male": "both",
+  "adhesive_stop": 258.88
  }
 }

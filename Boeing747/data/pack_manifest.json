@@ -1,20 +1,32 @@
 {
  "pack": "Boeing747.gcode.3mf",
- "pack_sha256": "c3fa3b81c20d51dacbea51e5fe2cda0cfd0dbbfe55748e955c2d0e8d2aae94a4",
+ "pack_sha256": "c99a44a0db80b50381b2ff0d4c40b2ff60c88c34f2e5919bfcf30312e029f9a0",
  "plates": {
   "1": {
-   "name": "P1",
-   "sha256": "90694a13aeb1b762f60f9b21582921fb073a0a38a0abe639d6b698206fd64a72",
-   "seconds": 30714,
-   "hms": "8:31:54",
-   "grams": 219.37,
-   "changes_j7": 105,
-   "coloured": true,
-   "seeded": 106,
-   "raw_m620": 107,
-   "changes": 105
+   "name": "P1L",
+   "sha256": "88bc45327f6999f8ea3532a897f6b088451dfdb4df1761b52a900e4c5155d3a1",
+   "seconds": 7303,
+   "hms": "2:01:43",
+   "grams": 53.37,
+   "changes_j7": 0,
+   "coloured": false,
+   "seeded": 0,
+   "raw_m620": 2,
+   "changes": 0
   },
   "2": {
+   "name": "P1U",
+   "sha256": "279604ed1fe7207fd1a0b1222a70df7b5c6c87772208c21f9dd7f4fa04ce38a9",
+   "seconds": 18685,
+   "hms": "5:11:25",
+   "grams": 157.9,
+   "changes_j7": 108,
+   "coloured": true,
+   "seeded": 109,
+   "raw_m620": 110,
+   "changes": 108
+  },
+  "3": {
    "name": "P2",
    "sha256": "829b8f40d51ca7d142dbd474ad7c2b50ad3f4ccfafb196155d1fe6565a9e8d99",
    "seconds": 65648,
@@ -26,7 +38,7 @@
    "raw_m620": 587,
    "changes": 585
   },
-  "3": {
+  "4": {
    "name": "PW-R",
    "sha256": "54d7ebc98917d175456f893e7f0f13ada6fa4613f97bc82f85b85415c5b6af69",
    "seconds": 9166,
@@ -38,7 +50,7 @@
    "raw_m620": 26,
    "changes": 24
   },
-  "4": {
+  "5": {
    "name": "PW-L",
    "sha256": "4b18f05d63dfb26b0799df5b8e8477cabe71af7e44ab495664ee40ebe4be9e00",
    "seconds": 9203,
@@ -50,7 +62,7 @@
    "raw_m620": 26,
    "changes": 24
   },
-  "5": {
+  "6": {
    "name": "PE",
    "sha256": "bea06dabb028c1b9f8245f40b04510609a698031426f6fe3f6faab344c1337ef",
    "seconds": 12926,
@@ -62,7 +74,7 @@
    "raw_m620": 104,
    "changes": 102
   },
-  "6": {
+  "7": {
    "name": "P4",
    "sha256": "3a3e9b377ea04fc2142629df38b1ba9a803dc5a6b40b3af859728ada499daa46",
    "seconds": 6059,
@@ -74,7 +86,7 @@
    "raw_m620": 2,
    "changes": 0
   },
-  "7": {
+  "8": {
    "name": "P5",
    "sha256": "c706863d455030363956886fcc3c1dbb0b78a66afa25fece613f29acbbbd2ae1",
    "seconds": 7474,
@@ -86,24 +98,12 @@
    "raw_m620": 46,
    "changes": 44
   },
-  "8": {
+  "9": {
    "name": "PT",
    "sha256": "b4fa2410457ef89ce8cfd687d79c4d175db9a9bca8cd03003513957fadf63b65",
    "seconds": 3313,
    "hms": "0:55:13",
    "grams": 13.9,
-   "changes_j7": 0,
-   "coloured": false,
-   "seeded": 0,
-   "raw_m620": 2,
-   "changes": 0
-  },
-  "9": {
-   "name": "PB-C36",
-   "sha256": "06fb07e734648c8e9cfe8ecc40c12997a86ecf6fff44ecbc169b3e98fdd92e6d",
-   "seconds": 2244,
-   "hms": "0:37:24",
-   "grams": 7.31,
    "changes_j7": 0,
    "coloured": false,
    "seeded": 0,
@@ -136,21 +136,18 @@
   }
  },
  "kit": {
-  "seconds": 144503,
-  "grams": 825.77,
-  "seeded": 890,
-  "changes": 884
+  "seconds": 139777,
+  "grams": 817.67,
+  "seeded": 893,
+  "changes": 887
  },
  "all_plates": {
-  "seconds": 152214,
-  "grams": 862.21,
-  "seeded": 890,
-  "changes": 884
+  "seconds": 145244,
+  "grams": 846.8,
+  "seeded": 893,
+  "changes": 887
  },
- "selection": "L8b",
- "installed": "run3",
- "blend_sha256": "913708501023b5f5d0039106f85dd0b1e228aeed0a5f7849fe43c94830dc3666",
- "gates_ok": true,
- "controls_broken": false,
+ "blend_sha256": "bf2cd46ab9a384b558c516d771d11fba8cff27e739a3e44aad2a39bdf7372836",
+ "selection": "L13 F-N1",
  "physical": "NOT PASS"
 }

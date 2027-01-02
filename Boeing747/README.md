@@ -1,13 +1,49 @@
-# Boeing 747-121(A/SF) — 1:160 kit (C36)
+# Boeing 747-121(A/SF) — 1:160 kit (C37)
 
-**Print PW-R first (plate 3, 2:33), then PT (8, 0:55) and PB-C36 (9, 0:37).**
-**Wait for the owner's photos of all three proofs before starting P1, P2, PW-L or PE.**
-**Physical status: NOT PASS.** A clean preview is not a finish test.
+**Proof order: P1L → P1U → dry-fit and glue → PW-R → PT.**
 
-The printed wing undersides sagged or showed ribs, and the belly showed ridges. The wings
-and now both tailplanes print on their roots so their broad faces build vertically. The short
-white sample tests the fore belly only. Photograph the undersides first, in raking light,
-after removing the backing. The tailcone must be checked on P2 itself.
+Print the white belly first (plate 1, 2:01:43).
+**Wait for the owner's P1L photos before starting P1U.** Keep the pieces unglued.
+**Physical status: NOT PASS.** Stop and send photos on any defect.
+
+The old fore belly printed face down. The owner found open strands and rings along the keel.
+The fore body now splits at the bottom of the green band. Both flat faces go on the bed.
+The white keel prints on top, away from the supports. **P1L is the actual part and the proof**:
+there is no separate belly sample. The aft belly still prints face down on P2.
+
+![Old and new paths seen from below, at the same scale; not a finish prediction](views/c37-belly.png)
+
+1. **P1L.** Cool and [clean the part](#clean-the-parts). Photograph the keel from below with
+   the nose to the left and the stand opening on the right, as above. Include the two fairing
+   cheeks. Shine **raking light along the centreline 125–160 mm aft of the nose tip** of the
+   white piece. Check particularly at X142, Y0 on the assembled datum (133.24 mm aft of
+   P1L’s own tip): nine solid layers (0.7221 mm) rather than
+   the 0.80 mm target. Stop and send a photo of any pillowing, pinhole, loose line or ridge.
+   - Check for a raised lip on the flat bed edge. File the support scars in Zone 2
+     (X180–226.5). They should stay in the wing-root crease.
+     The open rear fairing in Zone 3 (X226.5–258) should be clean. Inspect both tenons:
+     **≤ 3.05 mm thick** after cleanup. The wing root or PW-R proof must slide on without force.
+   - Check that the lower part of the J1 key is intact. Seat the nose gear in unglued P1L
+     and try the stand peg without glue. Inspect the socket roof. Repeat with the aircraft dry-assembled: no rocking,
+     wings level side to side, **≤ 1 mm difference between wingtips**. Record any checks that
+     must wait for the matching part. These checks are not a load rating.
+2. **After the owner approves the P1L photos, print P1U (plate 2) from this file only.**
+   Stitched G6 passed on packed P1U `279604ed` in archive `c99a44a0`. Check both hashes
+   in the table below. Do not use the earlier 142-layer upper shell. Photograph the
+   radome lip from low in front: the first 1 mm above the seam, X≈8–12 mm from the assembled
+   nose tip. Check the green crest and door tops. Stop on a loose strand, sag or raised edge.
+3. **Dry-fit only after both parts pass inspection.** Use P2 as the jig. Check the J1 seat
+   and both cheeks at the [six stations](#assembly). The stand peg must slide in without
+   bottoming on the socket roof. Then follow the two glue stages below. Keep glue out of
+   the stand socket. **If you don't have P2 yet**, leave the halves separate while you
+   complete the outstanding proofs below. Return to this step once P2 is available.
+
+![Front-low view of the packed P1U paths; the three fine layers are highlighted on the right](views/c37-nose.png)
+
+### Outstanding proofs: PW-R → PT
+
+Both are real kit parts. Keep P2, PW-L and PE on hold until the owner has checked the
+P1L, PW-R and PT photos. Do not substitute wing or tail parts from earlier joint designs.
 
 ![The right wing standing on its root on the print bed, before slicing](views/c35-pw-r.png)
 
@@ -26,13 +62,9 @@ after removing the backing. The tailcone must be checked on P2 itself.
 2. **PT prints both real tailplanes.** Check that the 8 mm brims hold and neither root
    lifts. Photograph both skins, the straight edges and the cleaned grooves. Keep the parts
    for assembly. The matching ribs are on P2; the push-fit check must wait for that print.
-3. **PB-C36 tests the white belly at X176–218.** Check the cropped belly for fused lines
-   without ribs, loose threads or removal scars. Check the first skin around X177–197 and
-   the keel line at bed Z1.04, within 7 mm of centre. PB-C36 contains 81.55 mm of the
-   102.68 mm P1 path. It does not prove the rear keel or the P2 aft belly.
-4. **Stop on a defect.** Send photos rather than starting a long job. Once all three proofs
-   pass in hand, complete the [gear and seam checks](#owner-proof-sheet). Print P1 before P2.
-   Dry-fit PW-R on P1, then the wing leg and both pylons when available. Repeat the wing checks on PW-L.
+3. **Stop on a defect.** Send photos rather than starting a long job. Complete the
+   [gear and seam checks](#owner-proof-sheet). Dry-fit PW-R on P1L, then the wing leg
+   and both pylons when available. Repeat the wing checks on PW-L.
 
 ![Both tailplanes on the bed, CAD and the sliced brim footprints](views/c36-pt.png)
 
@@ -44,9 +76,9 @@ change on this one. Use one photo-approved fallback and one reprint per failure.
 - **Root holds but the tip sways or shifts:** use a 15 mm brim and 50% outer-wall speed above
   build Z 100 mm. The next option is a modelled breakaway prop under the tip's trailing edge.
 - **Two failures = STOP.** Discuss options with the owner before another attempt. PW-L must
-  mirror the proven PW-R recipe. Keep P1, P2, PW-L and PE on hold until all three proofs pass.
+  mirror the proven PW-R recipe.
 
-**Inspect on the actual prints.** On P1 inspect the rear keel X239–263, both fairing cheeks,
+**Inspect on the actual prints.** On P1L inspect the rear keel X239–263, both fairing cheeks,
 chin and white transition apron. On P2 inspect the first skin just aft of the seam, under the
 aft belly and tailcone, and around the exhaust. Inspect the four wing tab heels on PW-R,
 the four fan faces on PE, the main-truck undersides on PJ-T32 and both external belly faces
@@ -58,63 +90,65 @@ Look for fused support, scars and sag along the strip. X is measured aft from th
 
 ![P2 from below, before and after moving the tailplanes to PT; same CAD camera and scale](views/c36-underside.png)
 
-**Use PT with C36 P2 only.** Earlier aft bodies already include the tailplanes. The wing joint
+**Use PT with this P2** (unchanged from C36). Earlier aft bodies already include the tailplanes. The wing joint
 meets the white fairing. The exposed wing strut remains **13.38 mm**. Each main truck prints captive on its pin;
 there is **no wire** to fit. The trucks tilt as units; individual wheels do not spin. The nose is fixed.
 
 The short upper deck follows Boeing's D6-58326 and photographs of the 747-121(A/SF). The
 [main-deck windows](views/c31c-windows.png) follow the passenger configuration: 72 left, 81 right
-and five door panes on each side. All 163 are flush in CAD and present in the packed paths, with no separate glazing.
+and five door panes on each side. All 163 are flush in CAD, with no separate glazing.
 The left gap is for the cargo door. The four-colour model carries no titles, registration or logo. The fin has four stripes over a ring arc.
-At 441.6 × 372.8 × 120.8 mm the body exceeds the P2S bed diagonal, so it prints in two sections
-with a one-way glued key. The [Blender file](Boeing747.blend) shows it on the table and on its 15° stand.
+At 441.6 × 372.8 × 120.8 mm the body exceeds the P2S bed diagonal. The two fore pieces
+share one glued key into the aft body. The [Blender file](Boeing747.blend) opens on the
+[15° stand](views/c37-stand.png) with a separate [Table scene](views/c37-table.png).
 
 ## Plates and proof jobs
 
 Open [Boeing747.gcode.3mf](Boeing747.gcode.3mf) on a **Bambu Lab P2S, 0.4 mm nozzle, textured PEI, PLA Basic**.
 Send one plate at a time. Keep the supplied orientation, scale, supports and AMS mapping. Do not re-slice.
 The file holds the sliced plates only, without the models, so Bambu Studio opens it in **Preview** and prints
-the checked G-code as is. Look for **eleven plates**, **PW-R: 991 layers**, **PT: 423 layers**
-and **PB-C36: 46 layers**. If Studio offers to slice or shows an older kit, stop.
-The names are job labels, not plate numbers: **P4 is plate 6**. The table starts in proof order.
+the checked G-code as is. Look for **eleven plates**, **P1L: 149 layers**, **P1U: 144 layers**,
+**PW-R: 991 layers** and **PT: 423 layers**. If Studio offers to slice or shows an older kit, stop.
+Use the job labels: **P2 is plate 3**, **P4 is plate 7**. The plate numbers are not the proof order.
 
 | Item | What prints | Layers and recipe | Time | Filament | Changes (J-7 / seeded) | Cap (time / g / changes) | Status | SHA-256 |
 | --- | --- | --- | ---: | ---: | ---: | --- | --- | --- |
-| PW-R | Plate 3: complete right wing, first proof | Root down, 0.16 mm after 0.20 first; 10 mm brim, trees at four tab starts, lamp tower | 2:32:46 | 43.70 g | 24 / 25 | 3:00 / 45 / 40 | NOT PASS | `54d7ebc98917d175456f893e7f0f13ada6fa4613f97bc82f85b85415c5b6af69` |
-| PT | Plate 8: both tailplanes, slot 3 | Root down, 0.16 mm after 0.20 first; 8 mm outer brim, zero gap, 3 walls, 15% infill, no supports | 0:55:13 | 13.90 g | 0 / 0 | 1:00 / 15 / 0 | NOT PASS | `b4fa2410457ef89ce8cfd687d79c4d175db9a9bca8cd03003513957fadf63b65` |
-| PB-C36 | Plate 9: belly sample X176–218 | P1 fine layers to Z5.04, no stock; mono white, no tower | 0:37:24 | 7.31 g | 0 / 0 | 0:45 / — / 0 | NOT PASS | `06fb07e734648c8e9cfe8ecc40c12997a86ecf6fff44ecbc169b3e98fdd92e6d` |
+| P1L | Plate 1: white fore belly, tenons and lower key | Belly up, 149 layers, local supports only, no tower | 2:01:43 | 53.37 g | 0 / 0 | 3:00 / 65 / 0 | NOT PASS | `88bc45327f6999f8ea3532a897f6b088451dfdb4df1761b52a900e4c5155d3a1` |
+| P1U | Plate 2: upper fore body and upper key | Crown up, 0.20 mm first, 3 × 0.08, then 0.24; four colours, tower, no supports | 5:11:25 | 157.90 g | 108 / 109 | 5:15 / 162 / 110 | NOT PASS | `279604ed1fe7207fd1a0b1222a70df7b5c6c87772208c21f9dd7f4fa04ce38a9` |
+| P2 | Plate 3: aft fuselage, fin and integral tail ribs | Two-layer raft, trees, terraced S1 and curved S2; 0.24 mm to Z45.14, then 0.28 mm; prime tower | 18:14:08 | 342.97 g | 585 / 586 | 20:30 / 365 / 592 | NOT PASS | `829b8f40d51ca7d142dbd474ad7c2b50ad3f4ccfafb196155d1fe6565a9e8d99` |
+| PW-R | Plate 4: complete right wing | Root down, 0.16 mm after 0.20 first; 10 mm brim, trees at four tab starts, lamp tower | 2:32:46 | 43.70 g | 24 / 25 | 3:00 / 45 / 40 | NOT PASS | `54d7ebc98917d175456f893e7f0f13ada6fa4613f97bc82f85b85415c5b6af69` |
+| PW-L | Plate 5: complete left wing | Root down, 0.16 mm after 0.20 first; 10 mm brim, trees at four tab starts, lamp tower | 2:33:23 | 43.74 g | 24 / 25 | 3:00 / 45 / 40 | NOT PASS | `4b18f05d63dfb26b0799df5b8e8477cabe71af7e44ab495664ee40ebe4be9e00` |
+| PE | Plate 6: four engines with integral pylons | 0.24 mm after 0.20 first; 2 mm brims, no raft or supports, prime tower | 3:35:26 | 63.56 g | 102 / 103 | 4:58:29 / 99.14 / 105 | NOT PASS | `bea06dabb028c1b9f8245f40b04510609a698031426f6fe3f6faab344c1337ef` |
+| P4 | Plate 7: stand, upright | 0.24 mm after 0.20 first; no support; mono white | 1:40:59 | 69.78 g | 0 / 0 | 2:00 / 85 / 0 | NOT PASS | `3a3e9b377ea04fc2142629df38b1ba9a803dc5a6b40b3af859728ada499daa46` |
+| P5 | Plate 8: four captive main units and fixed nose | 0.16 mm after 0.20 first; modelled stock under mains, support under nose, slots 1 and 4, prime tower | 2:04:34 | 28.75 g | 44 / 45 | 2:30 / 36 / 55 | NOT PASS | `c706863d455030363956886fcc3c1dbb0b78a66afa25fece613f29acbbbd2ae1` |
+| PT | Plate 9: both tailplanes, slot 3 | Root down, 0.16 mm after 0.20 first; 8 mm outer brim, zero gap, 3 walls, 15% infill, no supports | 0:55:13 | 13.90 g | 0 / 0 | 1:00 / 15 / 0 | NOT PASS | `b4fa2410457ef89ce8cfd687d79c4d175db9a9bca8cd03003513957fadf63b65` |
 | PJ-T32 | Plate 10: four captive main units, no nose | 0.16 mm after 0.20 first; mono white, modelled stock, no tower | 0:40:02 | 3.51 g | 0 / 0 | 1:15 / 15 / 0 | NOT PASS | `1cfe48bf9a4e80dcac54c48864d7a655aeccf24c992c327c77bb6467d47f4047` |
 | PJ-S31 | Plate 11: fore key and aft sleeve samples | 0.24 mm after 0.20 first; two-layer raft, tree supports, solid keys; mono white | 0:51:05 | 25.62 g | 0 / 0 | 1:15 / 30 / 0 | NOT PASS | `fa3da13b2fb490f016b0ed53888593067ea8436f0fc78e32c8fc343c9e7c944c` |
-| P1 | Plate 1: fore fuselage, white fairings, wing tenons and seam key | Two-layer raft, trees, no keel cap; 0.10 mm belly, 16 × 0.20 mm, then 0.24 mm; prime tower | 8:31:54 | 219.37 g | 105 / 106 | 8:35 / 220 / 106 | NOT PASS | `90694a13aeb1b762f60f9b21582921fb073a0a38a0abe639d6b698206fd64a72` |
-| P2 | Plate 2: aft fuselage, fin and integral tail ribs | Two-layer raft, trees, terraced S1 and curved S2; 0.24 mm to Z45.14, then 0.28 mm; prime tower | 18:14:08 | 342.97 g | 585 / 586 | 20:30 / 365 / 592 | NOT PASS | `829b8f40d51ca7d142dbd474ad7c2b50ad3f4ccfafb196155d1fe6565a9e8d99` |
-| PW-L | Plate 4: complete left wing | Root down, 0.16 mm after 0.20 first; 10 mm brim, trees at four tab starts, lamp tower | 2:33:23 | 43.74 g | 24 / 25 | 3:00 / 45 / 40 | NOT PASS | `4b18f05d63dfb26b0799df5b8e8477cabe71af7e44ab495664ee40ebe4be9e00` |
-| PE | Plate 5: four engines with integral pylons | 0.24 mm after 0.20 first; 2 mm brims, no raft or supports, prime tower | 3:35:26 | 63.56 g | 102 / 103 | 4:58:29 / 99.14 / 105 | NOT PASS | `bea06dabb028c1b9f8245f40b04510609a698031426f6fe3f6faab344c1337ef` |
-| P4 | Plate 6: stand, upright | 0.24 mm after 0.20 first; no support; mono white | 1:40:59 | 69.78 g | 0 / 0 | 2:00 / 85 / 0 | NOT PASS | `3a3e9b377ea04fc2142629df38b1ba9a803dc5a6b40b3af859728ada499daa46` |
-| P5 | Plate 7: four captive main units and fixed nose | 0.16 mm after 0.20 first; modelled stock under mains, support under nose, slots 1 and 4, prime tower | 2:04:34 | 28.75 g | 44 / 45 | 2:30 / 36 / 55 | NOT PASS | `c706863d455030363956886fcc3c1dbb0b78a66afa25fece613f29acbbbd2ae1` |
-| Kit | Plates 1–8: aircraft and stand | PW-R and PT count once; exclude three sample jobs | 40:08:23 | 825.77 g | 884 / 890 | 43:30 / 930 / 1050 | NOT PASS | `c3fa3b81c20d51dacbea51e5fe2cda0cfd0dbbfe55748e955c2d0e8d2aae94a4` |
-| All eleven | Kit plus PB-C36, PJ-T32 and PJ-S31 | Plates 1–11 | 42:16:54 | 862.21 g | 884 / 890 | Kit and proofs capped separately | NOT PASS | `c3fa3b81c20d51dacbea51e5fe2cda0cfd0dbbfe55748e955c2d0e8d2aae94a4` |
+| Kit | Plates 1–9: aircraft and stand | P1L, PW-R and PT count once; exclude two sample jobs | 38:49:37 | 817.67 g | 887 / 893 | 42:06:29 / 881.40 / 924 | NOT PASS | `c99a44a0db80b50381b2ff0d4c40b2ff60c88c34f2e5919bfcf30312e029f9a0` |
+| All eleven | Kit plus PJ-T32 and PJ-S31 | Plates 1–11 | 40:20:44 | 846.80 g | 887 / 893 | Kit and proofs capped separately | NOT PASS | `c99a44a0db80b50381b2ff0d4c40b2ff60c88c34f2e5919bfcf30312e029f9a0` |
 
 - Plate hashes cover the individual G-code streams. Both totals give the **whole archive** SHA-256.
-  P2 changed. PT is new; PB-C36 replaces the earlier belly sample.
-  P1, PW-R, PW-L, PE, P4, P5, PJ-T32 and PJ-S31 are byte-identical to
-  [C35](https://github.com/vasilyevstan/3d-design/tree/c80beb6/Boeing747).
+  P1L and P1U replace P1 and its belly sample. The other nine streams are byte-identical to
+  [C36](https://github.com/vasilyevstan/3d-design/tree/e847d32/Boeing747).
   Times include startup; grams sum the per-slot header values, including purge, stock and supports.
 - J-7 counts actual slot changes (`M620 S0A` through `M620 S3A`) after machine startup and before
   end code, starting with the last startup load. Seeded adds the first load on each multicolour plate.
-  The caps use seeded counts. The dash means PB-C36 has no separate weight cap.
-- **P1 and PB-C36:** Three concentric interface layers, zero spacing, 0.35 mm side clearance.
-  The sample matches P1's support settings and 46/46 occupied heights through Z5.04,
-  not the actual interface footprint. There is no added keel cap.
+  The caps use seeded counts. **P1L + P1U: 7:13:08 / 211.27 g / 109 seeded**, cap 10:30 / 275 g / 140.
+- **P1L:** 0.20 mm first layer, then 68 × 0.08, 2 × 0.18, 36 × 0.20 and 42 × 0.080233 mm.
+  Top thickness setting 0.88 mm, ironing off. Manual supports only under the tenons and
+  Zone 2, two interface layers at zero spacing, 0.20 mm nominal top gap. Neither fore
+  piece has a raft or brim. Both have 0.10 mm first-layer edge compensation.
 - **P2:** Two interface layers, zero spacing, 0.35 mm side clearance. The white S1 and S2
   strips give 0.24 mm nominal air along the two measured paths. Native support touches
-  0.00 mm of the 24.28 mm S2 path at zero gap. At the S1 terrace edges there is local
-  contact outside the measured path. Check for scars when removing both strips.
+  0.00 mm of the 24.28 mm S2 path at zero gap. Neither measured path has a wholly
+  unsupported interval, but the air gap does not prove fusion. At the S1 terrace edges
+  there is local contact outside the measured path. Check for scars when removing both strips.
 - **[PE engine plate](views/c35-pe.png):** `raft_layers 0, enable_support 0, raft_first_layer_expansion −1 (inactive, inherited); C34 engine recipe unchanged.`
   The engines retain the C34 relative layout; PE translates all four +2.50 mm in bed Y.
 
 | AMS slot | Filament | Where it goes |
 | --- | --- | --- |
-| 1 | Porcelain / warm white `#F3F1E9` | Body, belly, fairings, wing lights, cheatline, fin, cowls, legs, hubs, stand and three sample jobs |
+| 1 | Porcelain / warm white `#F3F1E9` | Body, belly, fairings, wing lights, cheatline, fin, cowls, legs, hubs, stand and two sample jobs |
 | 2 | Dark green `#267156` | Lower fuselage band, fin stripes |
 | 3 | Alloy / light grey `#A6ACB0` | Windscreen, main-deck panes, wings, tailplanes, inlet lips, spinners and cores |
 | 4 | Blue black / Charcoal `#243542` | Upper band, visor, upper-deck lights, fin stripes, APU nozzle, fans, tyres and brake packs |
@@ -134,9 +168,10 @@ left. Keep them labelled as you lift them off; the sides are the pilot's left an
 2. **PT.** Facing the front edge of the bed, the aircraft's right tailplane is on your left.
    Label the pair before lifting. Cut away the cooled brims in short sections. Trim the lip
    on the hidden root face only; keep the bevel and both ends of each groove intact.
-3. **PB-C36 and P1.** Remove the raft, clip the tree trunks in sections and peel the thin
-   interface away from the belly. On P1 check the tenons, stand opening,
-   body gear sockets and rear keel as well.
+3. **P1L and P1U.** Remove support only from under the two wing tenons and the adjoining
+   fairing creases on P1L. File residue flush, not into the 3 mm tenons. Check both halves
+   of the key, the gear sockets, stand opening and the pocket above it. Leave both broad
+   bed faces flat. Neither part has a raft. P1U has no support to remove.
 4. **PE.** Trim the 2 mm engine brims flush at the inlet rims. Keep the pylons on their engines.
 5. **PJ-T32 and P5. Lift each modelled stock block away** from the cooled main unit. Flex the plate to release the unit,
    hold the tyres and cheeks, and pull the single white block straight down, away from the eye.
@@ -147,38 +182,57 @@ left. Keep them labelled as you lift them off; the sides are the pilot's left an
    Peel the stepped aft-belly strip (S1, X303–317) and curved tailcone strip (S2) away
    in small sections. Stop if either pulls at the skin. Leave the two **grey ribs** on
    the tail collars intact.
-7. **PJ-S31.** Remove the raft and trees. On P1 and the seam proof, feel along the underside
-   of the male key's tip and scrape any droop flat before fitting.
-8. **P4 (plate 6).** No support. Check the stand peg is clean.
+7. **PJ-S31.** Remove the raft and trees. Feel along the underside of the sample key's tip
+   and scrape any droop flat before fitting. This sample tests the aft socket fit, not
+   alignment of the two fore parts.
+8. **P4 (plate 7).** No support. Check the stand peg is clean.
 
 ## Assembly
 
-Complete the [proof checks](#owner-proof-sheet) first. Dry-fit the colour units before gluing anything.
+**Fore joint · Proof order: P1L → P1U → dry-fit.** Complete the checks for each joint
+before gluing it. **Two glue operations, not one.**
+The fore split runs along the bottom of the green band, at Z27.16. The two projecting
+pieces together form the [centred J1 key](views/c31b-seam-key.png), flat on top (12 mm)
+and pointed underneath. Its 18 mm engagement locates the body in P2. No loose pins.
 
-1. **Seam.** Dry-seat the fore and aft halves three times (≤ 10 N; gap and step ≤ 0.15 mm).
-   The [centred key](views/c31b-seam-key.png) is flat on top (12 mm) and pointed underneath.
-   The nominal design uses 0.10 mm clearance per side and 18 mm engagement. The C36 paths
-   measure 0.1041–0.1132 mm per side. Upside down it stays at least 0.94 mm
-   outside the mouth; a roll of 20°–340° is blocked by at least 1.06 mm. Do not force it.
-   Glue both seam faces and the male key, clamp on the outer skin with tape or bands nose-to-tail, cure 24 h.
-2. **Wings and engines.** With the body upright, align the [root pocket](views/c35-root-joint.png)
+![Fore seam and separated halves; front at left](views/c37-seam.png)
+
+1. **Dry-fit P1U and P1L into P2 with both male pieces seated.** Meet the flat faces.
+   Butt P1L against P2 at X263.88; the lower key's 45° sides sit in the V-groove.
+   Insert the stand peg and tape across the seam at X40 and X250. Check the aft butt for
+   a gap. Repeat three times (≤ 10 N; gap and step ≤ 0.15 mm). Never force the key.
+2. **Run a fingernail across the seam on both cheeks at X≈10, 40, 130, 185, 250 and 263 mm,
+   and along the nose curve.** Measure X from the assembled nose tip. Any catch means
+   re-seat. Aim for no perceptible step: ≤ 0.10 mm at X40 and X250, ≤ 0.15 mm along the
+   whole seam. Two checks alone can miss a sideways shift at the nose.
+3. **Glue the fore faces only.** Separate the parts. Use medium CA or 5-minute epoxy,
+   leaving a **2 mm dry band inside the skin** and **2 mm around the stand socket, opening,
+   pocket and tapered relief**. At this stage put **no glue aft of X258.88 or on the male key**.
+   Reassemble in P2 as a dry jig. Repeat the peg and fingernail checks, tape and hold
+   for 60 s with CA. Keep P2 and the peg unglued. Allow a full cure (24 h for CA;
+   follow the adhesive instructions for epoxy).
+4. **Only then glue J1.** Pull the fore assembly out of P2. Glue both transverse seam
+   faces and the male key, bonding its two pieces together. Seat again and hold with
+   tape or bands nose-to-tail. Allow the second joint to cure fully (24 h for CA).
+   **Only after full cure**, lift by the crown off the stand. Stop if the joint opens or creaks.
+5. **Wings and engines.** With the body upright, align the [root pocket](views/c35-root-joint.png)
    with the 18 × 3 mm body tenon. Slide each wing **down and inboard at 45°** toward the fuselage.
    Do not push horizontally or twist. Dry-fit first: the faces should seat flush on either side
    of the intentional 0.35 mm V-line (≤ 10 N by hand; gap and step each ≤ 0.15 mm outside the bevel).
    Photograph the fit and check the tip angles from the front. Glue the mating face
-   and tenon on P1 only. Fit each engine's pylon key straight up into its slot without forcing it.
-3. **Tailplanes.** Match each PT root to its P2 collar with the elevator line aft.
+   and tenon on P1L only. Fit each engine's pylon key straight up into its slot without forcing it.
+6. **Tailplanes.** Match each PT root to its P2 collar with the elevator line aft.
    **Slide the groove onto the rib** straight toward the sloping face. The ends are closed:
    do not slide along the rib. Dry-fit both sides without force. Check the tips from behind;
    the bevels should leave a narrow, even 0.30 mm V-line. Remove, apply a thin film of glue
    to the mating faces and seat again. Hold both sides aligned as the glue cures. No loose key.
-4. **Gear.** Dry-fit all five upright units in their keyed sockets. The two longer mains go under the wings,
+7. **Gear.** Dry-fit all five upright units in their keyed sockets. The two longer mains go under the wings,
    the shorter pair under the body. Check all 18 tyre flats on glass or stone and repeat T-Q below.
    Fit each leg with a small dot of gel CA **at the socket only**. Keep the pin, eye and truck free.
    No wire, hinge assembly or adhesive at the joint.
-5. **Stand.** Lower the aircraft along the peg at 15° until the belly seats. Do not glue it.
-   The 5.0 × 4.0 mm peg seats 15.78 mm into a 5.4 × 4.4 mm socket, leaving 0.20 mm per side.
-   Maximum calculated rock is 1.45°. To remove, lift along the peg.
+8. **Stand.** Lower the aircraft along the peg at 15° until the belly seats. Do not glue it.
+   The 5.0 × 4.0 mm peg fits a 5.4 × 4.4 mm socket, leaving 0.20 mm per side.
+   Calculated rock is 1.46°. To remove, lift along the peg.
 
 Lift roughly level (within ±5° pitch and ±3° roll) or straight off the stand. Set down within 5° of level
 and allow the trucks to slide and settle. Wider handling angles require separate filmed releases.
@@ -207,15 +261,14 @@ and allow the trucks to slide and settle. Wider handling angles require separate
 - The wing seat prints at 21.00 mm. Its loaded limit is 20.68 mm against the 20.92533 mm socket,
   leaving 0.24533 mm of upward float. The nose and body support the aircraft. With ±0.05 mm
   seat variation the calculated maximum nose gap is 0.0238 mm, roll 1.1463° and tip drop 3.4887 mm.
-- The [C33 balance estimate](data/cg.json) is historical, not a C36 mass measurement.
-  The [C33 installed gear](data/c33-gates.json)
-  clears the stand by 3.84167 mm in the display pose. The [stand check](data/stand.json) gives
-  3.23140 mm swept clearance after play and a 1.11477 mm minimum extraction bound. These are
-  different checks, not interchangeable clearances.
+- The [C33 balance estimate](data/cg.json) is historical, not a C37 mass measurement.
+  The [C37 stand check](data/c37-gates.json) gives 3.21251 mm swept clearance and
+  a 1.05748 mm minimum extraction bound. The peg clears the upper pocket by 0.41506 mm.
+  The projected bearing area at 0.20 mm closure is 9.16 mm², not a load test.
 
 ## Owner proof sheet
 
-**After PW-R, PT and PB-C36 pass, print PJ-T32 (plate 10).** Use white PLA Basic in slot 1.
+**After P1L, PW-R and PT pass inspection, print PJ-T32 (plate 10).** Use white PLA Basic in slot 1.
 Clean all four units as above. Check each hand and
 family separately, off the airframe. Stop on any failed check; a push that frees a truck does not prove
 gravity release. No physical item is PASS. Record results and film the motion with an angle reference at
@@ -247,10 +300,10 @@ gravity release. No physical item is PASS. Record results and film the motion wi
 | --- | --- | --- |
 | R-C32-CAD | At exact CAD level the body pin is 0.34625 mm off-centre against 0.34 mm radial clearance: **0.001862 mm³ per body truck** (0.001861720 unrounded). | A further +0.05 mm gives 0.046029 mm³. Deposited-contact Table overlap 0, host insertion 0.000000 mm³, stance 0/32 failures. |
 | R-C33-FILLET | A shallow 0.39–0.78 mm concavity remains at x 141.5–148, 21.2–23 mm off centre. | The p.28 lower profile differs by 0.336 mm RMS. The exposed strut is 13.384 mm and the wing/body ratio is 2.13. |
-| P1 keel | At Z1.04 the original curved wall has 102.64 mm wholly over air in the audit, not a 102.64 mm straight bridge. | PB-C36 checks only part of this curve. Stop and send photos on droop. |
-| P1 rear keel | The packed P1 replay finds a 24.79 mm axis interval at Z1.94, with 0 mm wholly in air across the bead. | Outside PB-C36. Inspect the rear keel for local ridges and removal scars. |
-| P2 remaining spans | Existing unsupported spans remain at Z9.62 (34.26 mm), Z15.14 (28.63 mm) and Z22.82 (22.75 mm). | No new exposed span over 5.00 mm or growth over 0.05 mm in the path audit. Inspect the actual underside. |
-| R-C34-KEYEND replay | Seam key: 10/10 support bins, maximum gap 1.0191 mm. | Limit 1.50 mm. All 816 clearances are 0.1041–0.1132 mm. Inspect the tip before inserting. |
+| P1L keel | 14,679/14,680 sampled columns reach 0.80 mm of solid skin. At X142, Y0 one measures 0.7221 mm. | Check with raking light. Fine layers cover 81.255% of the shallow dome by area, not all of it. |
+| P1U | Eight legacy door spans shorten. The longest unsupported nose span through bed Z1.00 is now 2.761 mm at Z0.92. | Check the lip just above the seam on the print. |
+| P2 remaining spans | Existing unsupported spans remain at Z9.62 (34.26 mm), Z15.14 (28.63 mm) and Z22.82 (22.75 mm). | Inspect the actual underside. If it has the old keel defect, the next option is a flat split at Z27.16 to X333, not included here. |
+| Fore seam and J1 | First-layer inset 0.1043–0.1048 mm on the two cut faces. J1: 1,128/1,128 sides including 1,104/1,104 reference checks, 0.1046–0.1212 mm away from the relieved first courses. | Roll 20°–340° blocked by ≥ 1.198 mm. Check both halves together in P2, not just the sample. |
 | Outboard pylon slots | One weak layer on PW-R and two on PW-L. Longest weak span 8.055 mm. | The printed paths leave calculated clearance, not a guarantee against droop. Check K-6. |
 | FG1, inherited 0.60 mm stock | Historical hinge probe 0.598 mm from 0.002 mm ray-origin bias; CAD floor 0.600 mm. | The outer wing retains the original panel surface. |
 | N / P, nacelle ground clearance | Outboard 13.884 mm; inboard 8.806 mm. | ACAP p.30–31 ranges 11.38–13.31 / 7.13–8.56 mm; +0.57 / +0.24 mm over. |
@@ -300,45 +353,48 @@ Panel grooves are wider than scale; fans have 12 ribs. Hoses, louvres, beacons a
 ## Files and rebuild
 
 `Boeing747.blend` opens in **Stand**. Select **Table** for the level pose. `stl/` contains
-installed parts and modifiers, not the plate layouts. The [89 STL hashes](data/sha256.json)
-include both new tailplanes. Preserve the ASCII meshes byte for byte. See `c36` for the
-tail joint, `c35` for the wing joint and `c32_gear` for poses in [geometry](data/geometry.json).
+installed parts and modifiers, not the plate layouts. The [90 STL hashes](data/sha256.json)
+include 86 unchanged from C36. Preserve the meshes byte for byte. See `c37` for the fore
+split, `c36` for the tail joint, `c35` for the wing joint and `c32_gear` for poses in
+[geometry](data/geometry.json).
 
 **Verify the installed kit:** Use a Python environment with the dependencies listed below and fetch history
-containing `c80beb6`. From the repository root run `<path-to-venv>/bin/python -B Boeing747/scripts/c36docs.py`.
+containing `e847d32`. From the repository root run `<path-to-venv>/bin/python -B Boeing747/scripts/c37docs.py`.
 See the [print manifest](data/pack_manifest.json),
-[C36 file hashes](data/c36-manifest.json), [plate ledger](data/c36-ledger.json),
-[measurements and controls](data/c36-gates.json) and [review](REVIEW.md).
+[C37 file hashes](data/c37-manifest.json), [plate ledger](data/c37-ledger.json),
+[measurements and controls](data/c37-gates.json) and [review](REVIEW.md).
 
 **Engineering replay, not printing instructions.** Use fresh output directories outside the
-repository. Use a separate [C35 checkout](https://github.com/vasilyevstan/3d-design/tree/c80beb6/Boeing747)
+repository. Use a separate [C36 checkout](https://github.com/vasilyevstan/3d-design/tree/e847d32/Boeing747)
 with the current `Boeing747/scripts/` copied over it. The post-loft and comparison scripts read
 the old STLs, layout, G-code and data relative to that directory. Keep `Margaret/scripts/` alongside.
-The reference tools were Python 3.14 for geometry and paths, NumPy, SciPy, trimesh, manifold3d, Shapely, Pillow for sheets,
+The reference tools were Python 3.14 for geometry and paths, NumPy, SciPy, trimesh, manifold3d, Shapely, rtree, Pillow for sheets,
 Blender 5.2.3 LTS and Bambu Studio 02.09.01.70 with P2S presets.
 
-1. **Geometry only.** Create an empty `BUILD/run2`. From `Boeing747/scripts/`, set `C36_PYTHON`
-   to the geometry Python executable and run Blender with
-   `-b --factory-startup --python-exit-code 1 -P build.py -- BUILD/run2 --c36`.
-   This cuts the published aft Alloy mesh, not a new loft. `c36tail.py` checks both hands.
-2. **Path certification requires external fixtures.** The model-bearing C33 source from `af2a5e5`
-   was `BUILD/c33-project.3mf`
-   (SHA-256 `cfea2a735cc6c0ff878bcfe93e23f0f4c31b3f0697bde3de0ec18eb86f747af4`).
-   `c36slice.py` and `c36stock.py` describe the jobs. Do not re-slice to reproduce the release:
-   it requires the original single-plate archives, input projects, recipes, costs and rejected
-   attempts under `BUILD/run2` (rejected bodies, released PT) and `BUILD/run3` (selected inputs,
-   including `c35/data` and `c35/stl`), plus the sibling A1/V1 `review/`, `kit/` and C35 `evidence/`
-   fixtures. Work on copies. From the scripts folder use the environment above. Run
-   `python c36paths.py BUILD/run3 controls` and repeat with `PT`. Run `python c36backing.py BUILD/run3 controls`,
-   then repeat with `original` and `scan P2`. Run `python c36paths.py BUILD/run3 P2`, then repeat with
-   `j1 P2`, `PB-C36 corrected`, `PC-T corrected` (expected failure; exclude this sample) and `ledger`.
-3. **Display and pack.** Run `c32blend.py` in background Blender with `-- BUILD/run3`.
-   Reopen the output blend headlessly and run the same script with `-- BUILD/run3 --verify`.
-   In a replay folder without an output archive, `python c36kit.py BUILD/run3` calls
-   `gcode_only.py` and verifies all eleven streams, labels, previews and checksums.
-   Run `python c36views.py --brim BUILD/run3`, then `c36views.py` in background Blender with
-   `-- BUILD/run3`, then `python c36views.py BUILD/run3` with Pillow for the three sheets.
-   `python c36kit.py BUILD/run3 --install` records the local inspection evidence and replaces
-   the files in the replay checkout only.
+1. **Geometry.** From `Boeing747/scripts/`, export `C37_PYTHON` pointing to the geometry
+   Python, and use an absolute path for `BUILD`. Create an empty `BUILD/run1`. Run Blender
+   with `-b --factory-startup --python-exit-code 1 -P build.py -- BUILD/run1 --c37`.
+   `c37split.py` cuts the archived solids, not a new loft. Check `sha256.json` against the
+   installed hashes. Copy `stl/`, `geometry.json` and `sha256.json` to a fresh `BUILD/run4`.
+   Repeat the Blender command with `assembly.py -- BUILD/run4 --c37`.
+2. **Slice inputs.** `c37slice.py` records the P1L settings, triangle painting and profile
+   guard. The source was `BUILD/c33-project.3mf` from `af2a5e5`, SHA-256
+   `cfea2a735cc6c0ff878bcfe93e23f0f4c31b3f0697bde3de0ec18eb86f747af4`.
+   The final jobs use F-G5 for P1L and F-N1 for P1U. **Exact replay needs external fixtures, not a new slice.**
+   Restore `input.3mf`, `sliced.3mf`, `recipe.json` and `cost.json` in `run4/P1L/fallback`
+   and `run4/P1U/fallback`. For the controls also restore `run1/P1L/{primary,fallback}`,
+   `run2/P1L/primary`, `run3/P1U/primary`, `run4/P1U/primary` and the rejected `run3/Boeing747.gcode.3mf`
+   under `BUILD`. These trial projects are not part of the print file.
+3. **Checks.** Run `python c37gates.py BUILD/run4 fit fallback`, replacing the last two
+   arguments in turn with `recipes fallback`, `tenons fallback`, `backing P1`, `backing P1L fallback`,
+   `backing P1U fallback`, `key legacy` and `key fallback`. Each command appends to the same evidence file.
+   Run `python c37gates.py BUILD/run4 inherited` for the report-only C36 inventory.
+4. **Display and pack.** Run `c32blend.py` in background Blender with `-- BUILD/run4`.
+   Reopen `BUILD/run4/Boeing747.blend` headlessly with that script and `-- BUILD/run4 --verify`.
+   `python c37kit.py BUILD/run4` calls `gcode_only.py`. Run `python paths.py BUILD/run4 --c37`,
+   then repeat with `--suppress-features` (must fail on the missing coloured paths). Reopen
+   the blend in background with `present.py -- BUILD/run4 --c37`, then run
+   `python figures.py BUILD/run4 --c37`. Use `python c37kit.py BUILD/run4 --install` only
+   in the disposable C36 checkout: this replaces the old parts and print file there.
 
 Coordinates are millimetres: x aft from the radome, +y starboard, +z up.

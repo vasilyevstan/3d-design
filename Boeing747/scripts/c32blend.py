@@ -13,7 +13,7 @@ root=Path(args[0]).resolve()
 g=json.loads((root/"geometry.json").read_text())
 st=g["stand31"]
 units=g["c32_gear"]
-prefix="c36-" if g.get("c36") else "c33-" if g.get("c33") else "c32-"
+prefix=next((k+"-" for k in ("c37","c36","c33") if g.get(k)),"c32-")
 sha=json.loads((root/"sha256.json").read_text())["installed"]
 paths={p.stem:p for p in sorted((root/"stl").glob("*.stl"))}
 assert all(sha[p.name]==hashlib.sha256(p.read_bytes()).hexdigest() for p in paths.values())

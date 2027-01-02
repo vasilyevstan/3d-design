@@ -18,6 +18,10 @@ HERE = Path(__file__).resolve().parent
 PY = sys.executable
 out = Path(sys.argv[1]).resolve()
 SUP = "--suppress-features" in sys.argv[2:]
+if "--c37" in sys.argv:
+    from c37kit import paths
+    paths(out,SUP)
+    raise SystemExit(0)
 C29 = Path("/Volumes/BigMac_Ext/copilot_tmp/boeing747_c29")
 REF4, REF3 = C29 / "build/run4", C29 / "build/run3"
 PILOT = Path("/Volumes/BigMac_Ext/copilot_tmp/antares_tmp/c26-pilot/normal")

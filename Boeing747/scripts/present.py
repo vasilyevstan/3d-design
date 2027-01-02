@@ -14,6 +14,11 @@ if not bpy.app.background:
 out=Path(sys.argv[sys.argv.index("--")+1])
 views=out/"views"
 views.mkdir(exist_ok=True)
+if "--c37" in sys.argv:
+    sys.path.insert(0,str(Path(__file__).resolve().parent))
+    from c37views import render
+    render(out.resolve())
+    raise SystemExit(0)
 s=bpy.context.scene
 s.render.engine="BLENDER_WORKBENCH"
 s.render.image_settings.file_format="PNG"

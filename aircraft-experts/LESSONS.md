@@ -198,8 +198,25 @@ model, the candidate and the evidence.
   actual skin, not just the projected strip. A coupon must match the parent's occupied
   heights: the tailcone sample kept its profile but missed 97 of 100 levels. Inspect that
   surface on the parent instead. Neither digital backing nor brim contact proves finish.
+- **Put a shallow belly on top and use the actual part as the proof when a crop changes
+  its support.** The 747 C36 print showed open strands where the path check found 102.64 mm
+  over air. C37 split the fore body at the colour line, with both cut faces on the bed.
+  The crop cut through a fairing and introduced a 26.42 mm fault. The white part itself
+  takes 2:01:43. Photograph it in raking light before spending five hours on the upper half.
+  Use the aft socket to align both pieces and check both cheeks, including the nose, before glue.
+- **Measure skin from the highest deposit, not a slicer label.** At X234.59 on the 747 C37,
+  two roads sat above a “top surface” move. Counting down from that move understated the
+  solid thickness by 0.16 mm. Use local bead widths and stop at the first missing solid
+  layer. Disclose thin spots separately: nine solid layers at X142 still need a print check.
 
 ## Gates
+- **Measure continuous extrusion across slicer labels.** On the 747 C37 the nozzle kept
+  extruding through an Outer wall → Overhang wall change. Splitting there hid a 7.997 mm
+  unsupported span under the nose even though every move was counted. Join moves in the
+  same family before filtering by length or subtracting backing. Travel, retraction, a Z
+  change or an XY discontinuity break the road; comments and feed changes do not. Replay
+  with labels inserted and removed. Check the actual layer heights too: Studio kept the
+  profile in the project but printed the old second layer in the first trial.
 - **Moving a symmetric key off-centre does not make it one-way.** The 747 C31b seam key was first offset 1.5 mm sideways. Its
   octagon is symmetric under a 180° roll, so the rolled half still went in 18.8 mm when it was also shifted 3 mm. Prove a one-way
   key with a roll sweep that lets the part translate freely, report a certified bound between the samples, and check between the

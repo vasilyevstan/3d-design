@@ -1,6 +1,133 @@
 # Boeing 747 — review decisions
 
+## Candidate 37 — print the fore belly facing up
+
+The owner asked, “any way that surface can be also smoother?” The
+[C36 (`e847d32`)](https://github.com/vasilyevstan/3d-design/tree/e847d32/Boeing747)
+print showed contour rings, open strands along the keel and blobs near the sockets.
+On that plate a curved wall ran **102.64 mm over air** at bed Z1.04. The exterior shape
+alone hid the problem. [Compare the paths from below](views/c37-belly.png) and
+[the joint from the side](views/c37-seam.png). The cameras match within each pair.
+The lines illustrate deposition, not the finish of a print.
+
+**Selected: L13 F-N1, run 4.** Split only the fore body at the lower green edge, Z27.16.
+P1L prints the white belly facing up. P1U prints the rest of the nose crown up. Both
+lie on their cut faces. No loose locator, extra colour, new outside groove or ironing.
+The [Stand](views/c37-stand.png) and [Table](views/c37-table.png) scenes show the same
+exterior. P2 and the other eight retained jobs are byte-identical to C36.
+
+**Decisions and trials**
+
+- **L10 and L10a.** The higher Z28.94 cut left detached green strips. At Z27.16 the
+  fairing crest (59.515 mm³) becomes green, without changing its contour. The cut crosses
+  the stand roof. Continue the pocket through both upper materials to Z27.96 and taper
+  the forward lip. Removing just the vertical pocket left 0.052 mm clearance. Keep both
+  parts of the J1 key: trimming off its point allowed insertion at 90°. The lower flanks
+  locate P1L in P2. Allowing ±0.15 mm at only two stations could miss a 0.193 mm
+  step near the nose. The 0.10 mm target at X40 and X250 bounds rigid extrapolation
+  at 0.131 mm. Check all six stations on the actual print.
+- **L11.** The first coarse layers gave a 0.533 mm step at X230. Keep the run 1 solids
+  and P1U; use 68 fine layers after the P1L bed layer, then transition back to 0.20 mm
+  and finish with 42 × 0.080233 mm. Paint support only under the tenons and the steep
+  Zone 2 crease, not the open fairing. The primary support foot cleared the part by only
+  0.19464 mm. F-G5 set `raft_first_layer_expansion` to 0; no extra Zone 2 paint.
+  Withdraw the coupon: its X224 cut introduced a 26.42 mm unsupported run.
+- **L12.** The original thickness probe stopped at a move labelled “top surface” at
+  X234.59, Y1.81. Two deposits above it changed 0.72210 to 0.88256 mm. Start at the
+  uppermost bead covering each point, using that move's width. Count consecutive solid
+  layers within 0.20 mm laterally, treating gaps under 0.40 mm as closed. Sparse infill
+  does not count. No geometry build or slice in run 3. The only accepted short column
+  is **X142, Y0: 0.7221 mm** (nine fine courses). It needs a physical check.
+- **L13.** Challenger V2 found a 7.99735 mm unsupported nose road in run 3 at bed
+  Z0.44, lines 4156–4172. A feature label changed from outer to overhang wall without
+  interrupting extrusion. Count the entire road before testing the backing. The first
+  attempt kept the two 0.12 mm steps in the project but not in the paid paths: Studio
+  went straight to Z0.44 again. **F-N1** retains a 0.20 mm first layer, then three
+  0.08 mm layers. No nose support, geometry
+  change or other plate re-slice. [Front-low preview of P1U](views/c37-nose.png).
+- **L14 · P1U paths.** Above Z0.44 all 140 layer heights match run 3. The toolpaths were
+  resliced: 118/140 layers have identical model deposition. The other 22 differ only in
+  seam starts (Z1.16–5.48), internal walls (Z12.68 and Z31.40) or infill (Z0.68 and Z0.92).
+  The stitched comparison with C36 finds zero new exterior spans over 5.00 mm.
+- **L14 · Hidden glue face.** With `bottom_shell_layers = 3` and `bottom_shell_thickness = 0`,
+  P1U has 0.36 mm of solid skin against P1L instead of 0.68 mm. Sparse infill starts at Z0.44
+  instead of Z0.92. The stand-socket cap retains six solid layers. See C38-2 below.
+
+**Digital checks** · [Gates and controls](data/c37-gates.json) · [Plate ledger](data/c37-ledger.json) ·
+[File hashes](data/c37-manifest.json) · [Pack](data/pack_manifest.json)
+
+| Check | Selected result | Failing control |
+| --- | --- | --- |
+| G1 solids | Pocket and relief remove 8.483 mm³. No added material. One connected body per fore job. 90/90 STL hashes match run 1. | Equal-volume swap, merged 9 mm pad, missing J1 plane, changed stand or P2. |
+| G2 stand | Peg to P1U 0.41506 mm, minimum extraction 1.05748 mm. At +0.20 closure the projection is 9.16 mm², not load proof. | Omit taper, clip roof (5.27 mm²) or advance seat 0.10 mm at +5°. |
+| G3–4 roof and colour | 0.63133 mm ligament with six complete solid layers. 392 crest moves over 20 side-courses, slot 2 only. | Deleted patch in layer 2, Z26.60 cut, white crest or filled window. |
+| G5 tenons | Interface pitch 0.3776 mm, largest open interval 0.1786 mm, bed clearance ≥ 0.43583 mm. These isolated starts rely on support. | Missing stripe 7.72 mm; omitted side 18 mm; shifted foot 0.25508 mm clearance. |
+| G6 backing | P1L: 44,421/44,421 moves, 149/149 courses, seven regions. No wholly open exterior road over 5.00 mm. Both long bridges anchored. | C36 P1 replay 102.64172 mm; missing course or chain, wrong frame or role, 8 × 1.6 mm cut gives 7.586 mm. |
+| S6 fairing | Shape unchanged. Zone 2 paint ≤ 78.51 mm² per side, none visible from the Stand camera. Zone 3 has no support; X230 step 0.2136 mm. | Filled flank adds a 2.327 mm ledge; automatic support covers over 337 mm² per side; coarse start leaves 10.827 mm over air. |
+| G6 nose | 50,556/50,556 P1U moves. Through Z1.00 at X ≤ 12 the longest unsupported span is 2.761 mm at Z0.92. The three gaps share one 5.563 mm weak-overlap region; the road has ≥ 0.03 mm overlap at each end of that region. | The old 50,162/50,162 moves still give 7.99735 mm with feature comments added or stripped. Removing the fine steps also fails. |
+| G6 doors | Eight legacy door spans shorten by at least 0.150596 mm. Five hidden partitions give 0/9 side rays. No new exterior span over 5.00 mm on P1U. | Stretch a door by 0.10 mm or add a 5.50 mm span. A C36 self-comparison finds no new spans. |
+| G7 upper | 144/144 heights including Z0.20, 0.28, 0.36 and 0.44. First-layer inset 0.1043–0.1047 mm. | Discard the profile, shift a higher layer, or use 0.15 or zero compensation. |
+| G7 dome | Fine band covers 81.255% of 4,513.658 mm². At 0.5 mm spacing, bed Z ≥ 13.24 and slope < 15°, 14,679/14,680 samples reach 0.80 mm; none below 0.72 mm. | Run 1: 33 thin by exact capsules, 34 in the polygon replay, three below 0.72 in both. Erasing 8 × 1.6 at Z16.3291 leaves 13 thin, minimum 0.08023 mm. |
+| G8 key | Separate flat and chamfer fits, rounded beads. Legacy 888/888, reference 1,104/1,104, selected 1,128/1,128 over 94 courses. No clash. Roll bound 1.1981 mm. | +0.010 mm on chamfer gives 0.095085 mm. +0.20 mm sideways overlaps by 2.46321 mm² on the selected grid. |
+| G9 and pack | Pair 7:13:08 / 211.27 g / 109 seeded. Nine counted jobs, two samples, no models in the archive. Blend reopened with 87 meshes, 86 linked. | +1 second, +0.01 g or +1 load over cap, stale stream, missing plate, coloured roads suppressed, absent mesh. |
+| G10 instructions | Check the packed G6 result, both tables and [assembly steps](README.md#assembly). | Bypass the photos, glue the socket, change the nose datum, revive the old sequence, omit a station or cure, or claim a proven finish. |
+
+**Proof order: P1L → P1U → dry-fit.** Photograph the keel with raking light along the
+centreline 125–160 mm aft of the nose tip of the white part. X142 is 133.24 mm aft of
+P1L’s own tip. Stitched G6 passed on packed P1U `279604ed` in archive `c99a44a0`.
+Wait for approval of the P1L photos before printing P1U. Photograph the radome lip.
+Check the crease, rear fairing, cleaned tenons, gear and stand before glue.
+Use P2 as a jig with both halves of the key seated.
+Check both cheeks by fingernail at six stations and around the nose. Keep a 2 mm dry band
+inside the skin and around the stand features. Cure the fore joint before bonding J1.
+PW-R → PT remain outstanding.
+
+**Aft belly unchanged.** P2 still prints face down. Unsupported spans remain at
+Z9.62 (34.26 mm), Z15.14 (28.63 mm) and Z22.82 (22.75 mm). Inspect the actual aft skin
+and the tailcone. The S1/S2 air gap of 0.24 mm does not establish fusion.
+
+**C38 follow-ups — report only.** None blocks C37.
+
+- **C38-1 · Inherited spans.** Of 20 P2 follow-ups, 17 extend recorded intervals. Three
+  have no prior line match: Z22.58 port (13.33645 and 10.19890 mm) and Z31.94 on the
+  forward joint face (11.89475 mm, hidden in assembly). Check visibility in the
+  [nine-stream scan](data/c37-inherited.json). Raw WALL/SKIN gaps over 5 mm / follow-ups:
+  P2 277/20, PW-R 8/8, PW-L 8/8, PE 48/48, P4 0/0, P5 16/16, PT 0/0, PJ-T32 16/16,
+  PJ-S31 63/60. `open9` counts first hits within 0.45 mm at nine samples from −Z, −Y,
+  +Y, +X, −X and +Z. Exposure is not a print defect. P2 stock still backs the measured
+  paths at Z9.38 and Z23.06 under C36's near-support rule.
+- **C38-2 · P1U glue face.** If the infill dimples the face or the skin peels, set
+  `bottom_shell_thickness = 0.68` on P1U only. Require ≥ 0.68 mm of solid deposition
+  under the cut face; this 0.36 mm skin must fail that future check.
+- **C38-3 · P1L keel.** Act on the 0.7221 mm skin at X142, Y0 (nine courses) only if
+  the raking-light photo shows a defect.
+- **C38-4 · P1U lip.** At Z0.92 the gaps are 0.558, 2.761 and 0.572 mm within the
+  5.563 mm weak-overlap region. If the nose photo shows a defect, review a lip blend
+  or painted support with S7 for visibility.
+- **C38-5 · Variable layers.** Without a raft, match the first Bambu profile knot to
+  the first-layer height. Otherwise the CLI can silently revert the profile (`05833db3`).
+  Keep G7's checks of both the retained profile and the deposited heights.
+- **C38-6 · Stability.** Check the owner's PW-R photos for tip wobble and root lift
+  (sliced CG margin −9.41 mm, brim gap 0.222 mm) and the PT photos for brim bonding.
+
+| Job | Time / g / changes / seeded | Stream or archive SHA-256 |
+| --- | --- | --- |
+| P1L | 2:01:43 / 53.37 / 0 / 0 | `88bc45327f6999f8ea3532a897f6b088451dfdb4df1761b52a900e4c5155d3a1` |
+| P1U | 5:11:25 / 157.90 / 108 / 109 | `279604ed1fe7207fd1a0b1222a70df7b5c6c87772208c21f9dd7f4fa04ce38a9` |
+| P2 | 18:14:08 / 342.97 / 585 / 586 | `829b8f40d51ca7d142dbd474ad7c2b50ad3f4ccfafb196155d1fe6565a9e8d99` |
+| Kit | 38:49:37 / 817.67 / 887 / 893 | Plates 1–9 of the archive below |
+| All eleven | 40:20:44 / 846.80 / 887 / 893 | `c99a44a0db80b50381b2ff0d4c40b2ff60c88c34f2e5919bfcf30312e029f9a0` |
+
+**Panel verdicts:** Defender D1 ACCEPT (concept) · Shape critic S7 ACCEPT (unchanged shape) ·
+Challenger V2 REJECT (run 3 nose overhang, `d1baf6be`) · Challenger V3 ACCEPT (run 4) ·
+**Lead L14 FINAL: ACCEPT (digital)**.
+
+**Physical status: NOT PASS.** Await the owner's ordered proofs, including the P1L
+keel and P1U lip photos, the dry fit, PW-R and PT.
+
 ## Candidate 36 — upright tailplanes, aft backing and a fore-belly proof
+
+**Historical only.** This earlier proof order does not apply to C37.
 
 The owner asked whether other surfaces could show the same ribs and sag as the earlier
 wing undersides. A1 checked all ten packed [C35 plates (`c80beb6`)](https://github.com/vasilyevstan/3d-design/tree/c80beb6/Boeing747).

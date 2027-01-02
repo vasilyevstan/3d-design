@@ -16,6 +16,13 @@ from mathutils.kdtree import KDTree
 args=sys.argv[sys.argv.index("--")+1:]
 out=Path(args[0])
 geo=json.loads((out/"geometry.json").read_text())
+if "--c37" in args:
+    import bpy,subprocess
+    assert bpy.app.background and "c37" in geo
+    subprocess.run([os.environ["C37_PYTHON"],"-B",str(Path(__file__).with_name("c37gates.py")),
+                    str(out.resolve()),"assembly"],check=True)
+    bpy.ops.wm.quit_blender()
+    sys.exit(0)
 dt=np.dtype([("n","<f4",3),("v","<f4",(3,3)),("attr","<u2")])
 
 
