@@ -1,6 +1,75 @@
 # Boeing 747 — review decisions
 
+## Candidate 38 — both wings and both tailplanes on one plate
+
+The owner asked to “put all the gray wings to the same plate to be printed together”.
+**Print PG first (plate 12).** It replaces three jobs in the counted kit. Plates 4, 5
+and 9 are reprint-only. One shared tower and start sequence save **44:25 / 10.51 g /
+24 actual changes** versus those three jobs. One failed wing can now cost the whole
+plate. Skip an isolated failure on the printer or cancel if another part is at risk.
+
+**L15 / L15a selection: run 2, 10 s fallback, rechecked as run 3 without slicing.**
+[C37 (`6831266`)](https://github.com/vasilyevstan/3d-design/tree/6831266/Boeing747)
+supplied plates 1–11 unchanged, the display blend and all 90 STL hashes. No geometry
+build. The wings fit C35 and later fore bodies, including C36 P1 `90694a13`. PT fits
+the ribbed C36+ P2 `829b8f40`. Keep PT as spares for C35 P2 `93d91c7e`: its tails
+are integral. [Bed view and first-layer checks](views/c38-pg.png).
+
+**Layout.** No X shift or rotation. PW-L moves −76 mm in Y, both tails +73 mm
+and PW-R +8 mm. The wings lean outward. The tower moves from Y186 to Y196 at
+X200.5. Print by layer: Z0.20, then 0.16 mm. The tower ends at Z8.52, the tails
+at Z67.72 and the wings at Z158.60. The L15 probe quoted path-centre extrema;
+including bead radii gives the smaller, conservative clearances below.
+
+**Why 10 s in PG only.** `slow_down_layer_time` is 4 s on the separate plates.
+Median outer-wall speed drops to about 68/48/32 mm/s in the Z100–120, 120–140 and
+140+ bands. Both wings now share the cooling time. At 8 s (`707c4346`), 26 layers
+per wing exceeded the 1.05 median limit; the worst ratios were 1.059693 left and
+1.094397 right. At 10 s both the highest layer median and the highest individual
+ratio were **1.000×** above PT. Below Z67.88 the wall ratios (median / p95 / max)
+were 1.047 / 1.196 / 1.330 left and 1.058 / 1.208 / 1.330 right. Both tails were
+1.654 / 2.227 / 6.055. These lower layers are report-only. Watch for sway in print.
+
+**Why G-BRIM′.** The 99.45% floor was rounded down from the single PT, leaving only
+0.0015 percentage points of margin on Tail_L. Reordering one corner of its brim
+(889 moves instead of 886) cost 0.0019 percentage points, or **2 µm** of the
+104.26 mm root perimeter. The initial stop was correct under L15. L15a kept C36's
+24 segments per quadrant and compared both plates by the same method. The 64/128
+segment values (99.45087% / 99.45097% left) are information only.
+
+Each tail needs ≥ 99.40% contact and may lose at most 0.010 percentage points
+against its single, with zero gap, identical Z0.20 outer walls, inner walls and bottom
+surface, and brim extrusion within ±0.5%. Right: 99.456418% vs 99.456415%; left:
+99.449615% vs 99.451548%. Both gaps are zero. The wing brims are **not bonded**:
+0.222 mm gaps, no stability credit. No contact measurement proves bed adhesion.
+
+| Packed check | Result | Live negative controls rejected |
+| --- | --- | --- |
+| G-ID | 14/991 changed layers left, 11/991 right, 1/423 per tail. Maximum layer E difference 0.06259%. 234 white moves per wing. No new exterior span over 5 mm; matched growth 0. | +0.01 mm registration, wrong hand, deleted 34.851 mm right wall → 28.151 mm over air |
+| G-SPD | Both wing maxima 1.000 at Z ≥ 67.88 | F × 1.10 above Z100 |
+| G-BRIM′ | Both tails meet both limits. Single −0.009 pp accepted. | +0.222 gap, 0.7572 mm contact removed, single −0.011 pp, wall X+0.01, bonded wing |
+| G-SPACE | Minimum all-height box gap 11.783 mm, bed edge 8.672 mm | Tower at Y186, right wing +3 |
+| G-STR | 2,928 crossings (2,916 direct, 12 via chute); ≥ 0.79998 mm net retract and 0.400 mm lift before the main inter-object traverse; local lift circles and chute-to-tower staging are not traverses. | Retraction removed, hop zero |
+| G-CLR | 24 actual / 25 seeded | Singles added, two extra changes, high tower |
+| G-LBL (L15b) | 0 wrong or unlabelled out of 906,646 paid moves; 0 of 5,232 tower moves assigned to a single object. 3,891 balanced pairs, depth 2. All four pick IDs match. | Wing_L bit 1→2 at Z2.44, line 50497 (688 wrong despite unchanged layer counts), stripped labels, tower bit 8, swapped tail IDs |
+| G-CAP / G-PACK | Kit excludes reprints; 12 model-free streams, inherited SHA/MD5 and previews unchanged | +1 s / +0.01 g / +1, double-counted reprints, one-byte edits, missing PG, retained CAD |
+
+| Job | Time / g / actual / seeded | SHA-256 or scope |
+| --- | --- | --- |
+| PG | 5:16:57 / 90.83 / 24 / 25 | `3c84221158d527bedcb1d4c343da74a20ca1c523b39ace1ff6ddfef90d2d8f36` |
+| Kit | 38:05:12 / 807.16 / 863 / 868 | Plates 1–3, 6–8 and 12 |
+| Print set | 39:36:19 / 836.29 / 863 / 868 | Kit plus 10 and 11; 43:30 / 930 g / 1050 cap |
+| All twelve | 45:37:41 / 937.63 / 911 / 918 | `d3c4094cda9cc4ff413fead8ee1730fb8b9f9ecc00c93f63ec69c4181ba9e5ad` |
+
+[Ledger](data/c38-ledger.json) · [Packed measurements](data/c38-gates.json) · [File hashes](data/c38-manifest.json).
+**Challenger V4 ACCEPT · Lead L15b FINAL ACCEPT (digital).** The per-move Skip check
+used the unchanged L15a fallback stream. It did not exercise printer firmware.
+**Physical status: NOT PASS.** Await the owner's PG photos, especially the Tail_L corner
+at X89–97, Y90–95, all four roots and the last 30 mm of both wings.
+
 ## Candidate 37 — print the fore belly facing up
+
+**Historical only.** The C37 proof order is superseded by PG first in C38.
 
 The owner asked, “any way that surface can be also smoother?” The
 [C36 (`e847d32`)](https://github.com/vasilyevstan/3d-design/tree/e847d32/Boeing747)

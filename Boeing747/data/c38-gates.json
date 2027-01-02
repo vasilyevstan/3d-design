@@ -1,0 +1,609 @@
+{
+ "pack": {
+  "lines": [
+   "GATE G-PACK PASS / NEGATIVE CONTROL OK: 11 C37 SHA/MD5 and preview sets unchanged; PG 12 3c842211, labels, zero models; one byte per stream, PG missing, CAD envelope rejected"
+  ],
+  "sha256": "d3c4094cda9cc4ff413fead8ee1730fb8b9f9ecc00c93f63ec69c4181ba9e5ad"
+ },
+ "packed": {
+  "archive": "d3c4094cda9cc4ff413fead8ee1730fb8b9f9ecc00c93f63ec69c4181ba9e5ad",
+  "stream": "3c84221158d527bedcb1d4c343da74a20ca1c523b39ace1ff6ddfef90d2d8f36",
+  "recipe": {
+   "dy": {
+    "Wing_L": -76.0,
+    "Tail_R": 73.0,
+    "Tail_L": 73.0,
+    "Wing_R": 8.0
+   },
+   "seconds": 10,
+   "flush": 1,
+   "base": "c99a44a0db80b50381b2ff0d4c40b2ff60c88c34f2e5919bfcf30312e029f9a0",
+   "project": "bc3af679036dcc0d5e7f2a5b76c76d57a735a2c6e00455a815098ff5aca1d399",
+   "labels": {
+    "Wing_L": 3801,
+    "Tail_R": 3802,
+    "Tail_L": 3803,
+    "Wing_R": 3804
+   },
+   "cad": {
+    "Wing_L": [
+     41.863812100000004,
+     9.843412,
+     0.0,
+     214.1592407,
+     60.52614460000001,
+     158.6942248
+    ],
+    "Tail_L": [
+     96.0,
+     89.0,
+     0.0,
+     151.7406509,
+     99.1252601,
+     67.7766711
+    ],
+    "Tail_R": [
+     16.0,
+     88.99999999999999,
+     0.0,
+     71.7406374,
+     99.125256,
+     67.7766711
+    ],
+    "Wing_R": [
+     41.863812100000004,
+     127.47385539999999,
+     0.0,
+     214.1592407,
+     178.156588,
+     158.6942248
+    ]
+   },
+   "errors": {
+    "Wing_L": 0.0,
+    "Tail_L": 0.0,
+    "Tail_R": 0.0,
+    "Wing_R": 1.4210854715202004e-14
+   },
+   "tower": [
+    200.5,
+    196.0
+   ],
+   "template": "cfea2a735cc6c0ff878bcfe93e23f0f4c31b3f0697bde3de0ec18eb86f747af4",
+   "preflight": {
+    "gaps": {
+     "Prime tower/Wing_L": 122.77848412422419,
+     "Prime tower/Wing_R": 14.383658671100163,
+     "Prime tower/Tail_L": 96.27905392879143,
+     "Prime tower/Tail_R": 152.80796720940702,
+     "Wing_L/Wing_R": 48.44699848075037,
+     "Wing_L/Tail_L": 16.387076011952132,
+     "Wing_L/Tail_R": 11.914098590107585,
+     "Wing_R/Tail_L": 11.783037948786571,
+     "Wing_R/Tail_R": 16.26198478597979,
+     "Tail_L/Tail_R": 14.683906021623272
+    },
+    "boxes": {
+     "Prime tower": [
+      197.04491289545302,
+      192.5549562452974,
+      230.49513569826146,
+      225.7750437547026
+     ],
+     "Wing_L": [
+      32.61649326303712,
+      9.833592177393385,
+      214.1592407,
+      69.7764721210732
+     ],
+     "Wing_R": [
+      32.61555342353393,
+      118.22347060182358,
+      214.1592407,
+      178.17129757419724
+     ],
+     "Tail_L": [
+      88.67152348840645,
+      86.16354813302533,
+      153.98745068620113,
+      106.440432653037
+     ],
+     "Tail_R": [
+      8.671522998073591,
+      81.69057071118078,
+      73.98761746678318,
+      101.96148581584379
+     ]
+    },
+    "edge": 8.671522998073591,
+    "minimum": 11.783037948786571,
+    "ok": true,
+    "lines": [
+     "GATE G-SPACE CAD PASS / NEGATIVE CONTROL OK: pair 11.7830, edge 8.6715 mm vs 4.3837, 6.7830; tower Y186, PW-R +3 rejected",
+     "GATE G-ID CAD PASS / NEGATIVE CONTROL OK: 90 STL SHA; 4 unchanged objects, \u0394X=0, \u0394Y={'Wing_L': -76.0, 'Tail_R': 73.0, 'Tail_L': 73.0, 'Wing_R': 8.0}; X+.01 rejected"
+    ]
+   }
+  },
+  "space": {
+   "gaps": {
+    "Prime tower/Wing_L": 122.7784841242242,
+    "Prime tower/Tail_L": 96.27905392879144,
+    "Prime tower/Wing_R": 14.383658671100164,
+    "Prime tower/Tail_R": 152.80796720940705,
+    "Wing_L/Tail_L": 16.38707601195216,
+    "Wing_L/Wing_R": 48.44699848075039,
+    "Wing_L/Tail_R": 11.9140985901076,
+    "Tail_L/Wing_R": 11.783037948786586,
+    "Tail_L/Tail_R": 14.683906021623285,
+    "Wing_R/Tail_R": 16.261984785979788
+   },
+   "boxes": {
+    "Prime tower": [
+     197.04491289545302,
+     192.5549562452974,
+     230.49513569826146,
+     225.7750437547026
+    ],
+    "Wing_L": [
+     32.61649326303712,
+     9.833592177393383,
+     214.0587576741553,
+     69.77647212107318
+    ],
+    "Tail_L": [
+     88.67152348840645,
+     86.16354813302534,
+     153.98745068620113,
+     106.44043265303699
+    ],
+    "Wing_R": [
+     32.61555342353393,
+     118.22347060182358,
+     214.05820164291848,
+     178.17129757419724
+    ],
+    "Tail_R": [
+     8.671522998073591,
+     81.69057071118078,
+     73.98761746678316,
+     101.96148581584379
+    ]
+   },
+   "edge": 8.671522998073591,
+   "minimum": 11.783037948786586,
+   "ok": true
+  },
+  "travel": {
+   "count": 2928,
+   "direct": 2916,
+   "net": 0.7999799999999999,
+   "hop": 0.39999999999997726,
+   "failures": [],
+   "routes": {
+    "Prime tower \u2192 Wing_L": 41,
+    "Wing_L \u2192 Tail_L": 423,
+    "Tail_L \u2192 Wing_R": 423,
+    "Wing_R \u2192 Tail_R": 423,
+    "Tail_R \u2192 Prime tower": 40,
+    "Tail_R \u2192 Wing_L": 382,
+    "Prime tower \u2192 Wing_R": 12,
+    "Wing_R \u2192 Wing_L": 592,
+    "Wing_L \u2192 Wing_R": 579,
+    "Wing_L \u2192 Prime tower": 12,
+    "Tail_R \u2192 Wing_R": 1
+   }
+  },
+  "labels": {
+   "counts": {
+    "Wing_L": 991,
+    "Tail_R": 423,
+    "Tail_L": 423,
+    "Wing_R": 991
+   },
+   "pairs": 3891
+  },
+  "colour": {
+   "actual": 24,
+   "seeded": 25,
+   "tower": 8.52,
+   "extra": [
+    26,
+    27
+   ]
+  },
+  "totals": {
+   "PG": {
+    "seconds": 19017,
+    "grams": 90.83,
+    "seeded": 25,
+    "changes": 24,
+    "hms": "5:16:57"
+   },
+   "kit": {
+    "seconds": 137112,
+    "grams": 807.16,
+    "seeded": 868,
+    "changes": 863,
+    "hms": "38:05:12"
+   },
+   "print_set": {
+    "seconds": 142579,
+    "grams": 836.29,
+    "seeded": 868,
+    "changes": 863,
+    "hms": "39:36:19"
+   },
+   "all_plates": {
+    "seconds": 164261,
+    "grams": 937.63,
+    "seeded": 918,
+    "changes": 911,
+    "hms": "45:37:41"
+   }
+  },
+  "support_purge": 0,
+  "identity": {
+   "objects": {
+    "Wing_L": {
+     "ok": true,
+     "count": 374581,
+     "layers": 991,
+     "changed": [
+      15.72,
+      16.2,
+      31.72,
+      32.2,
+      33.48,
+      67.4,
+      67.72,
+      67.88,
+      68.04,
+      68.36,
+      91.56,
+      92.68,
+      93.0,
+      94.6
+     ],
+     "max_E_fraction": 0.0006258829093130913,
+     "lamps": 234,
+     "differential": {
+      "ok": true,
+      "levels": 35,
+      "checks": []
+     }
+    },
+    "Tail_R": {
+     "ok": true,
+     "count": 79611,
+     "layers": 423,
+     "changed": [
+      0.2
+     ],
+     "max_E_fraction": 3.386847785558089e-07,
+     "lamps": 0,
+     "differential": {
+      "ok": true,
+      "levels": 3,
+      "checks": []
+     }
+    },
+    "Tail_L": {
+     "ok": true,
+     "count": 79752,
+     "layers": 423,
+     "changed": [
+      0.2
+     ],
+     "max_E_fraction": 2.258127198562221e-07,
+     "lamps": 0,
+     "differential": {
+      "ok": true,
+      "levels": 3,
+      "checks": []
+     }
+    },
+    "Wing_R": {
+     "ok": true,
+     "count": 372702,
+     "layers": 991,
+     "changed": [
+      14.76,
+      15.24,
+      15.88,
+      16.36,
+      32.04,
+      32.36,
+      32.84,
+      33.16,
+      33.48,
+      57.16,
+      67.56
+     ],
+     "max_E_fraction": 3.349909803662676e-06,
+     "lamps": 234,
+     "differential": {
+      "ok": true,
+      "levels": 30,
+      "checks": [
+       {
+        "z": 16.68,
+        "lines": [
+         293533,
+         293537
+        ],
+        "run": 12.13913740020145,
+        "growth": 0.0,
+        "fail": false
+       }
+      ]
+     }
+    }
+   },
+   "cut": {
+    "ok": false,
+    "count": 372701,
+    "layers": 991,
+    "changed": [
+     14.76,
+     15.24,
+     15.88,
+     16.36,
+     32.04,
+     32.36,
+     32.84,
+     33.16,
+     33.48,
+     57.16,
+     67.56,
+     79.24
+    ],
+    "max_E_fraction": 0.09406256810274205,
+    "lamps": 234,
+    "differential": {
+     "ok": false,
+     "levels": 33,
+     "checks": [
+      {
+       "z": 16.68,
+       "lines": [
+        293533,
+        293537
+       ],
+       "run": 12.13913740020145,
+       "growth": 0.0,
+       "fail": false
+      },
+      {
+       "z": 79.4,
+       "lines": [
+        1046322,
+        1046322
+       ],
+       "run": 28.151407543216052,
+       "growth": null,
+       "fail": true
+      }
+     ]
+    }
+   },
+   "cut_line": 1045199,
+   "cut_length": 34.851
+  },
+  "speed": {
+   "objects": {
+    "Wing_L": {
+     "ok": true,
+     "wall_moves": 235650,
+     "unmatched": 0,
+     "max_median": 1.0,
+     "at": 158.6,
+     "peak": 1.0,
+     "below": [
+      0.7320169252468265,
+      1.0465735196274117,
+      1.1959901800327333,
+      1.329590781503915
+     ],
+     "above": [
+      0.6505161895823557,
+      0.8074904580152672,
+      0.8194444444444444,
+      1.0
+     ],
+     "over": 0
+    },
+    "Tail_R": {
+     "ok": true,
+     "wall_moves": 71567,
+     "unmatched": 0,
+     "max_median": 0.0,
+     "at": null,
+     "peak": 0.0,
+     "below": [
+      1.0,
+      1.6537114261884904,
+      2.2274609748327494,
+      6.055
+     ],
+     "above": [],
+     "over": 0
+    },
+    "Tail_L": {
+     "ok": true,
+     "wall_moves": 71656,
+     "unmatched": 0,
+     "max_median": 0.0,
+     "at": null,
+     "peak": 0.0,
+     "below": [
+      1.0,
+      1.6537114261884904,
+      2.2274609748327494,
+      6.055
+     ],
+     "above": [],
+     "over": 0
+    },
+    "Wing_R": {
+     "ok": true,
+     "wall_moves": 235974,
+     "unmatched": 0,
+     "max_median": 1.0,
+     "at": 158.6,
+     "peak": 1.0,
+     "below": [
+      0.7386425536550822,
+      1.0583826429980276,
+      1.2079928081072246,
+      1.3297571993224166
+     ],
+     "above": [
+      0.6753958587088916,
+      0.8035462989023361,
+      0.8200808625336927,
+      1.0
+     ],
+     "over": 0
+    }
+   },
+   "negative": {
+    "ok": false,
+    "wall_moves": 235974,
+    "unmatched": 0,
+    "max_median": 1.1,
+    "at": 158.6,
+    "peak": 1.1,
+    "below": [
+     0.7386425536550822,
+     1.0583826429980276,
+     1.2079928081072246,
+     1.3297571993224166
+    ],
+    "above": [
+     0.7377331420373028,
+     0.8825214899713468,
+     0.8974834437086093,
+     1.1
+    ],
+    "over": 4
+   }
+  },
+  "brim": {
+   "Wing_L": {
+    "current": {
+     "contact": 0.0,
+     "perimeter": 195.18026569655174,
+     "gap": 0.22207623563514234,
+     "brim_area": 1960.75801958652,
+     "base_area": 716.9552348566929,
+     "negative": 0.0
+    },
+    "original": {
+     "contact": 0.0,
+     "perimeter": 195.18027405449158,
+     "gap": 0.22207623563514206,
+     "brim_area": 1960.7560373742967,
+     "base_area": 716.9724432145912,
+     "negative": 0.0
+    },
+    "ok": true
+   },
+   "Tail_R": {
+    "current": {
+     "contact": 0.9945641780594043,
+     "perimeter": 104.25965179332688,
+     "gap": 0.0,
+     "brim_area": 936.0612241707862,
+     "base_area": 154.1070431277379,
+     "negative": 0.0,
+     "delta_pp": 2.610071792030766e-06,
+     "brim_E_fraction": -3.9532264795028027e-07,
+     "identical": {
+      "Outer wall": 65,
+      "Inner wall": 187,
+      "Bottom surface": 24
+     },
+     "convergence_only": {
+      "64": 0.9945719897426742,
+      "128": 0.9945733797288588
+     }
+    },
+    "original": {
+     "contact": 0.9945641519586864,
+     "perimeter": 104.25965179332684,
+     "gap": 0.0,
+     "brim_area": 936.0671683224543,
+     "base_area": 154.10704312773785,
+     "negative": 0.0
+    },
+    "ok": true
+   },
+   "Tail_L": {
+    "current": {
+     "contact": 0.9944961483267628,
+     "perimeter": 104.26000323882677,
+     "gap": 0.0,
+     "brim_area": 936.1159056300435,
+     "base_area": 154.02385472356033,
+     "negative": 0.0,
+     "delta_pp": -0.0019327281718162226,
+     "brim_E_fraction": -2.6355353721640995e-07,
+     "identical": {
+      "Outer wall": 65,
+      "Inner wall": 185,
+      "Bottom surface": 21
+     },
+     "cut_line": 5182,
+     "cut_contact": 0.9872335273197099,
+     "lost_mm": 0.7572008897177049,
+     "convergence_only": {
+      "64": 0.9945087035862016,
+      "128": 0.9945096729220212
+     }
+    },
+    "original": {
+     "contact": 0.994515475608481,
+     "perimeter": 104.2600032388268,
+     "gap": 0.0,
+     "brim_area": 936.1163569137723,
+     "base_area": 154.02385472356042,
+     "negative": 0.0
+    },
+    "ok": true
+   },
+   "Wing_R": {
+    "current": {
+     "contact": 0.0,
+     "perimeter": 195.19783073461235,
+     "gap": 0.22206839648909277,
+     "brim_area": 1960.2788533129858,
+     "base_area": 716.3929271789684,
+     "negative": 0.0
+    },
+    "original": {
+     "contact": 0.0,
+     "perimeter": 195.19783073461235,
+     "gap": 0.22206839648910004,
+     "brim_area": 1960.2786370162862,
+     "base_area": 716.393147894193,
+     "negative": 0.0
+    },
+    "ok": true
+   }
+  },
+  "failed": [],
+  "lines": [
+   "GATE G-SPACE PASS / NEGATIVE CONTROL OK: pair 11.7830, edge 8.6715 mm vs 4.3837, 6.7830; tower Y186, PW-R +3 rejected",
+   "GATE G-STR PASS / NEGATIVE CONTROL OK: 2928 flights (2916 direct, 12 via chute); min 0.79998 / 0.40000 mm; no retract, no lift rejected",
+   "GATE G-LBL PASS / NEGATIVE CONTROL OK: individual skip labels {'Wing_L': 991, 'Tail_R': 423, 'Tail_L': 423, 'Wing_R': 991}; 3891 M624/M625 pairs; stripped, missing Tail_R first rejected",
+   "GATE G-CLR PASS / NEGATIVE CONTROL OK: 24 actual / 25 seeded, tower Z8.52; singles 48/50, two extra M620, tower +.32 rejected",
+   "GATE G-CAP PG PASS / NEGATIVE CONTROL OK: 5:16:57 / 90.83 g / 25 seeded; +1 s/.01 g/1; seconds, grams, seeded rejected",
+   "GATE G-CAP kit PASS / NEGATIVE CONTROL OK: 38:05:12 / 807.16 g / 868 seeded; +1 s/.01 g/1; seconds, grams, seeded, PG + 4/5/9 rejected",
+   "GATE G-CAP print_set PASS / NEGATIVE CONTROL OK: 39:36:19 / 836.29 g / 868 seeded; +1 s/.01 g/1; seconds, grams, seeded rejected",
+   "GATE G-ID PASS / NEGATIVE CONTROL OK: changed Wing_L 14/991, Tail_R 1/423, Tail_L 1/423, Wing_R 11/991; \u0394E \u2264 0.06259%; 468 lamps; cut 34.851 mm \u2192 28.151 air; registration +.01, PW-L vs 54d7ebc9, cut identity, cut differential rejected",
+   "GATE G-SPD PASS / NEGATIVE CONTROL OK: L/R maximum median, peak 1.000000/1.000000, 1.000000/1.000000; control 1.100000; F \u00d7 1.10 rejected",
+   "GATE G-BRIM\u2032 PASS / NEGATIVE CONTROL OK: PT R/L 99.456417806%/99.449614833%, \u0394 +0.000003/-0.001933 pp; \u2212.009 pp accepted; PW gaps 0.222068/0.222076; N5 Wing_L bonded, N1 Tail_R +.222, N1 Tail_L +.222, N2 cut 0.7572 mm relative, N2 absolute, N3 \u2212.011 pp, N4 outer X+.01, N5 Wing_R bonded rejected"
+  ]
+ },
+ "source_archive": "84d41385ad1124aeb0e32ccd43e6d44bb1825266810e3facc78c7410bf870b33"
+}

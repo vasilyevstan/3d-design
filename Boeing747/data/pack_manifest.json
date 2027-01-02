@@ -1,6 +1,6 @@
 {
  "pack": "Boeing747.gcode.3mf",
- "pack_sha256": "c99a44a0db80b50381b2ff0d4c40b2ff60c88c34f2e5919bfcf30312e029f9a0",
+ "pack_sha256": "d3c4094cda9cc4ff413fead8ee1730fb8b9f9ecc00c93f63ec69c4181ba9e5ad",
  "plates": {
   "1": {
    "name": "P1L",
@@ -133,21 +133,42 @@
    "seeded": 0,
    "raw_m620": 2,
    "changes": 0
+  },
+  "12": {
+   "name": "PG",
+   "sha256": "3c84221158d527bedcb1d4c343da74a20ca1c523b39ace1ff6ddfef90d2d8f36",
+   "seconds": 19017,
+   "hms": "5:16:57",
+   "grams": 90.83,
+   "changes_j7": 24,
+   "coloured": true,
+   "seeded": 25,
+   "raw_m620": 26,
+   "changes": 24
   }
  },
  "kit": {
-  "seconds": 139777,
-  "grams": 817.67,
-  "seeded": 893,
-  "changes": 887
+  "seconds": 137112,
+  "grams": 807.16,
+  "seeded": 868,
+  "changes": 863,
+  "hms": "38:05:12"
+ },
+ "print_set": {
+  "seconds": 142579,
+  "grams": 836.29,
+  "seeded": 868,
+  "changes": 863,
+  "hms": "39:36:19"
  },
  "all_plates": {
-  "seconds": 145244,
-  "grams": 846.8,
-  "seeded": 893,
-  "changes": 887
+  "seconds": 164261,
+  "grams": 937.63,
+  "seeded": 918,
+  "changes": 911,
+  "hms": "45:37:41"
  },
  "blend_sha256": "bf2cd46ab9a384b558c516d771d11fba8cff27e739a3e44aad2a39bdf7372836",
- "selection": "L13 F-N1",
+ "selection": "L15a 10 s",
  "physical": "NOT PASS"
 }

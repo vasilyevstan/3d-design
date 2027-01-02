@@ -208,6 +208,12 @@ model, the candidate and the evidence.
   two roads sat above a “top surface” move. Counting down from that move understated the
   solid thickness by 0.16 mm. Use local bead widths and stop at the first missing solid
   layer. Disclose thin spots separately: nine solid layers at X142 still need a print check.
+- **Compare wall speeds when sharing a plate.** On the 747 C38, two wings shared the
+  minimum layer time. Doubling it from 4 to 8 s still put 26 layers per wing over the
+  1.05× median limit. At 10 s neither wing exceeded its single-plate speed above the tails.
+  Check brim contact against the original with the same method: reordering one corner
+  changed contact by 2 µm without changing the root. Keep an absolute floor and test a
+  deleted road. Neither the speed check nor the contact calculation proves stability.
 
 ## Gates
 - **Measure continuous extrusion across slicer labels.** On the 747 C37 the nozzle kept
