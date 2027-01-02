@@ -478,7 +478,20 @@ git show fc61eb7:Antares/Exterior-study.blend > "$OUT/step228.blend"
 blender -b "$OUT/step228.blend" --disable-autoexec --python-exit-code 1 -P Antares/scripts/backlight.py -- "$OUT/study.blend" "$OUT/roof-edge.json"
 ```
 
+Step 230 reforms the silver strip and its black return around both
+rear side windows. Use the Step 229 study and `agents/ref/dlo-leg.npz`
+with the same `ANTARES_BPYLIB` and fresh output paths.
+
+```sh
+git show af0bbf1:Antares/Exterior-study.blend > "$OUT/step229.blend"
+blender -b "$OUT/step229.blend" --disable-autoexec --python-exit-code 1 -P Antares/scripts/backlight.py -- "$OUT/study.blend" "$OUT/quarter-arc.json"
+```
+
 ## Status
+
+**Rear side-window frame:** [Paint, grey, both low angles and visible silver width](views/r20/quarter-arc.png).
+The strip no longer pinches almost shut halfway down the rear pillar.
+There is still some narrowing and a small step where the frame meets the roof.
 
 **Roof edge:** [Paint, neutral grey and the actual folds](views/r20/roof-edge.png).
 The roll above each rear door now follows a single crease into the
@@ -486,8 +499,8 @@ corner. The silver side-window frame is separate from this strip.
 
 **Rear pillars and shoulders:** [Low rear view, paint and neutral grey](views/r20/rear-roll.png).
 The dip above the side-window trim and the notch in the shoulder
-have been reduced on both sides. The side-window trim, rear seal
-and straight lower window edge keep their previous positions.
+have been reduced on both sides. The rear seal and straight lower
+window edge keep their previous positions.
 
 **Roof corners:** [Paint and grey, both sides](views/r20/terminal-c69.png).
 The white flash at each front pillar is gone. The seal and lining

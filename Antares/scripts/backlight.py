@@ -32,6 +32,7 @@ STEP208 = 'e1c4acf3ba3f02b687ae396801e52e856de1c52453b376842f7aa82e169e358e'
 STEP210 = '42859dd9f1e4b4a8ba37d82df93cc9c3e01044d31f7ba83bc6fb39dbbdd2845d'
 STEP227 = '90d3b8cb0063f68a05eed8ff5b9a3c136b22f93b0fa4d33d6815e704ed4dc77d'
 STEP228 = '37dfec622d8c5c4d1fd3ecdd98a37f2c6bddbd747cbd944279dacae0d49b0e59'
+STEP229 = 'd853378595bbeb1783f4ff96415b9390476018e5122c8c34ad1b4d59e866adb2'
 FRAME = ('body', 'dlo_chrome', 'header_return_L', 'header_return_R', 'quarter_panel', 'rear surround', 'tub')
 REAR_ROLL = {
     'body': (5966, (24.4, 15.45, 31.3), (45, 25, 44), .28),
@@ -1119,6 +1120,47 @@ def upper_trim_arc(mesh):
     return dict(moved=int(moved.sum()), max_mm=float(np.linalg.norm(q - p, axis=1).max()))
 
 
+def fair_leg(mesh, fit):
+    from lidfinish import area_vectors, unit
+
+    p = arr(mesh, 'vertices', 'co', len(mesh.vertices), k=3)
+    faces = arr(mesh, 'loop_triangles', 'vertices', len(mesh.loop_triangles), np.int32, 3)
+    if (hashlib.sha256(p.astype('<f4').tobytes()).hexdigest() != '6fe3ce65e7eecdf9561899eb4f0a5f3c32e508dd6beeb5d3d3627510e36d803a'
+            or hashlib.sha256(faces.astype('<i4').tobytes()).hexdigest() != '6a9a0d9c5b1d26c2c65bb315371368b9a6c84d234195b6936f263d0425c6174b'):
+        raise ValueError('Unexpected Step 229 window frame')
+    # The same section continues for sixteen stations above the old rear leg.
+    # Keep the backing (0, 1), buried fold (10), contact and outline points.
+    right = 15026 + np.arange(-16, 92)[:, None] * 11 + np.arange(11)
+    fixed = np.r_[right[:4, 9], right[18, 2], right[20:23, 9],
+                  right[35, 4], right[36:38, 5], right[54, 6]]
+    ids = np.setdiff1d(right[:, 2:10], fixed)
+    mate = ids - 10769
+    mirror = np.array([1, -1, 1])
+    after = fit['after']
+    if (mesh.has_custom_normals or fit['ids'].dtype.kind not in 'iu' or not np.array_equal(fit['ids'], ids)
+            or not np.array_equal(fit['before'], p[ids]) or not np.array_equal(p[ids] * mirror, p[mate])
+            or after.shape != (len(ids), 3) or after.dtype != np.float32 or not np.isfinite(after).all()):
+        raise ValueError('Unexpected quarter-window section')
+    q = p.copy()
+    q[ids], q[mate] = after, after * mirror
+    travel = np.linalg.norm(q[ids] - p[ids], axis=1)
+    widths = [np.linalg.norm(v[right[:, 3]] - v[right[:, 7]], axis=1) for v in (p, q)]
+    if travel.min() <= 0 or travel.max() > .10 or np.abs(widths[1] - widths[0]).max() >= .01:
+        raise ValueError('Quarter-window displacement or width out of bounds')
+    moved = check_surface(p, q, faces)
+    tri = faces[moved[faces].any(1)]
+    a, b = area_vectors(p, tri), area_vectors(q, tri)
+    ratio = np.linalg.norm(b, axis=1) / np.linalg.norm(a, axis=1)
+    tilt = np.degrees(np.arccos(np.clip((unit(a) * unit(b)).sum(1), -1, 1)))
+    if np.abs(ratio - 1).max() > .19 or np.percentile(tilt, 99) >= 4.9 or tilt.max() >= 7.8:
+        raise ValueError('Quarter-window return stretched or twisted')
+    mesh.vertices.foreach_set('co', q.astype(np.float32).ravel())
+    mesh.update()
+    if not np.array_equal(faces, arr(mesh, 'loop_triangles', 'vertices', len(faces), np.int32, 3)):
+        raise ValueError('Quarter-window triangulation changed')
+    return dict(moved=int(moved.sum()), max_mm=float(travel.max()))
+
+
 def fair_trim(mesh, refine=False, anchored=False):
     # Each row runs from the inner backing, across the silver, to the outer return.
     p = arr(mesh, 'vertices', 'co', len(mesh.vertices), k=3)
@@ -1326,6 +1368,11 @@ def main(out, report, uncut=None):
         result = {'tub': recut_sightline(uncut, envelope=digest == STEP204)}
     elif uncut is not None:
         raise ValueError('Only the Step 202 and 204 studies take an uncut shell')
+    elif digest == STEP229:
+        if Path(out).exists() or Path(report).exists():
+            raise ValueError('Use new output and report paths for the quarter-window arc')
+        with np.load(Path(__file__).resolve().parents[1] / 'agents/ref/dlo-leg.npz') as fit:
+            result = {'trim': fair_leg(bpy.data.objects['dlo_chrome'].data, fit)}
     elif digest == STEP228:
         if Path(out).exists() or Path(report).exists():
             raise ValueError('Use new output and report paths for the roof edge')
@@ -1378,7 +1425,7 @@ def main(out, report, uncut=None):
         result = {name: edit(bpy.data.objects[name], mask, shape, preserve_encoding=True)
                   for name in ('body', 'tub', 'rear surround')}
     else:
-        raise ValueError('Use the unmodified Step 195, 197, 198, 199, 201, 202, 203, 204, 205, 206, 207, 208, 210, 227 or 228 study')
+        raise ValueError('Use the unmodified Step 195, 197, 198, 199, 201, 202, 203, 204, 205, 206, 207, 208, 210, 227, 228 or 229 study')
     print('OPENING', result)
     bpy.ops.wm.save_as_mainfile(filepath=out, compress=True)
     Path(report).write_text(json.dumps(result, indent=2))

@@ -20775,3 +20775,55 @@ new close-up lie on this roof strip. Its pinched silver edge and the
 black return belong to the window frame, not the roof.
 
 Packed SHA-256: `d853378595bbeb1783f4ff96415b9390476018e5122c8c34ad1b4d59e866adb2`.
+
+### Step 230: rear side-window frame and return (R80, R81)
+
+[Step 229 and Step 230 in the reported view, with both low views](views/r20/quarter-arc.png)
+
+The silver strip appeared to twist, nearly disappear, then swell
+again. The black return followed the same kink. The two are part of
+one rounded section. `backlight.py` now carries that section through
+the upper bend rather than starting the fit halfway down it. The
+backing, buried fold, seats and rear outline anchors stay in place.
+This is a change to the mesh, with no custom normals or paint edits.
+
+**What is visible.** In the sixth close-up, from row 65 to 205, the
+frontmost silver went from 1.13–7.01 to 2.36–5.46 px wide. Its standard
+deviation fell from 1.66 to 0.80 px. The projected edges agreed with
+all 546 original and 528 final silver pixels in the sampled rows.
+Measuring only the distance between two construction rails misses the
+curved side of the strip. The maximum turn along the upper bend fell
+from 15.80 to 6.91 degrees.
+
+| Low view, enlarged four times | Silver width before / after (px) | Sum of turns on the two edges before / after (degrees) |
+|---|---|---|
+| Left, 65 degrees | 17.32–30.74 / 21.23–29.62 | 99.86, 80.20 / 82.16, 58.04 |
+| Right, 72 degrees | 8.82–23.06 / 11.92–18.11 | 117.53, 84.51 / 79.77, 65.09 |
+
+**Limits.** A narrow waist remains (O7). At row 145 the rail spacing
+is 1.68 px, between 2.49 and 2.16 px. The first tighter fit missed
+the 1.85 px minimum. A wider constraint reached 2.07 px but increased
+one local kink from 1.9 to 3.7 degrees. A shorter one reached 1.93 px
+but worsened the right outer edge from 79.77 to 83.76 degrees. The
+lead's fallback retains the smoother arc accepted by the shape critic.
+The slight facet and step at the upper corner (O5) remain: in the
+rear view the outline still switches from trim to metal to trim.
+
+**Rebuild.** `fair_leg` checks the starting mesh and triangle order
+and mirrors 852 fitted points from `dlo-leg.npz`. The 1,704 vertices
+move at most 0.09871 mm (0.312 cm full size); silver width changes by
+at most 0.00894 mm (0.0283 cm). The 3,890 affected faces retain
+81.98–118.53% of their area. Rotation at the 99th percentile and
+maximum is 4.80 and 4.82 degrees. All 4,122 frame contacts match
+exactly. Both sides still cover the opening in both rear views.
+
+All 23 contact sets, the other 81 meshes, 11 cameras, the two
+straight lower rear-window rows, the 5,301 lid boundary points and
+the view through the cabin are unchanged. The three registered trim
+projections moved at most 1.85, 1.78 and 1.12 px. Scaling the movement
+by 2.2 failed all three limits. Ten altered inputs were rejected.
+Across 71 frames in 39 views there were no new holes or changes
+outside the repair. All 16 reopened frames matched the independent
+build, and all ten studio checks passed.
+
+Packed SHA-256: `63a68bf95134f6beb9c5aa64c55fd2ee1b4e936f4f5b40fa37d8d220ce271ae1`.
