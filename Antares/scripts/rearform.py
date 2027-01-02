@@ -14,7 +14,12 @@ Chain (Step 176 candidate): Step 175 blend -> rearform.py build -> paint2.py bui
   bl.sh -b IN.blend --python-exit-code 1 -P Antares/scripts/rearform.py -- build OUT.blend
 Internal (python3 + numpy + scipy, env RF_PY, default /usr/bin/python3):  rearform.py mesh WD | q WD
 Set RF_KEEP=1 to keep the work folder OUT.blend.rfwork.
+
+Full-width painted band below the rear lamps (Step 232 input):
+  bl.sh -b IN.blend --python-exit-code 1 -P Antares/scripts/rearform.py -- lamp-band OUT.blend
 """
+import hashlib
+from pathlib import Path
 import sys, os, json, time, subprocess, warnings
 import numpy as np
 warnings.filterwarnings('ignore')
@@ -32,6 +37,8 @@ PY = os.environ.get('RF_PY', '/usr/bin/python3')
 R_ROLL, R_KNEE, R_PC, R_LOW = 2.5, 3.0, 1.5, 5.0
 X_FRONT, X_TR = 54.0, 58.0          # stage-1 front border and the x where the design reaches its targets
 Z_SIDE, Z_TOP_LAMP, X_LAMP = 24.5, 27.6, 66.0
+STEP232 = '96ad71d8db97a88f3e3a63c83eb06d26917af44157efe45839ee947b82efe4b9'
+BAND_FIT = 'dd77263a8f47eb7e682ec3b187b9938870e312d52c99e0ebccf904be89da6db5'
 
 
 def polyfit2(a, b, f, da, db):
@@ -490,8 +497,166 @@ if __name__ == '__main__' and not IN_BL:
     else:
         sys.exit('mode? mesh|q')
 
-if IN_BL:
-    argv = sys.argv[sys.argv.index('--') + 1:]
+def lamp_band_loft(p, fit):
+    from scipy.interpolate import CubicSpline
+
+    pairs, rail, section = (fit[k] for k in ('pairs', 'rail', 'section'))
+    if (pairs.shape != (519, 2) or rail.shape != (36,) or section.shape != (384, 2)
+            or pairs.dtype.kind not in 'iu' or rail.dtype.kind not in 'iu'
+            or min(pairs.min(), rail.min()) < 0 or max(pairs.max(), rail.max()) >= len(p)
+            or np.unique(pairs).size != 1033 or not np.isfinite(section).all()):
+        raise ValueError('Invalid lamp band stations')
+    left, right = pairs.T
+    mirror = np.array([1., -1., 1.])
+    source = p[np.r_[left, rail]].astype(np.float32)
+    if (hashlib.sha256(source.tobytes()).hexdigest() != '4bbd590794d8b140b209e25c34c4ddf03dce2a6e150d1da4ffde0d94ad0105da'
+            or not np.array_equal(p[left] * mirror, p[right])):
+        raise ValueError('Unexpected lamp band or upper rail')
+
+    def fade(a, b, x):
+        u = np.clip((x - a) / (b - a), 0., 1.)
+        return u * u * (3. - 2. * u)
+
+    # Radius and height at the original diagonal stations, including the folded ledge.
+    q = p.copy()
+    corner = left[p[left, 1] < -17.]
+    radius, height = section.T
+    old = (p[corner, 0] - 71. - p[corner, 1] - 14.) / np.sqrt(2.)
+    q[corner, :2] += ((radius - old) / np.sqrt(2.))[:, None] * [1., -1.]
+    q[corner, 2] = height
+
+    # Mirror the fixed top rail through the centre before fitting, so its slope
+    # vanishes there. Blend the last four millimetres into the corner sections.
+    guide = p[np.r_[rail[:0:-1], rail]]
+    knots = np.r_[p[rail[:0:-1], 1], -p[rail, 1]]
+    centre = left[p[left, 1] > -21.]
+    y, z = -p[centre, 1], p[centre, 2]
+    x, high = CubicSpline(knots, guide[:, [0, 2]])(y).T
+    low = 17.521 - .065 * fade(13., 18.5, y) + .085 * fade(19., 21., y)
+    h = np.where(z < 17.84, low, z)
+    t = (high - h) / (high - low)
+    wall = x + (high - h) * (.09 + .01 * fade(11., 17., y)) + .016 * t * (1. - t)
+    end = fade(15.55, 17.08, y) * fade(18.08, 17.17, y)
+    wall += end * (x - .038 * np.tanh(np.maximum(high - h, 0.) / .45) - wall)
+    q[centre] += (np.c_[wall, -y, h] - q[centre]) * fade(21., 17., y[:, None])
+    q[left] = q[left].astype(np.float32)
+    q[right] = q[left] * mirror
+
+    x, y, z = p[left].T
+    travel = np.linalg.norm(q[left] - p[left], axis=1)
+    if (not np.all((travel > 0) & (travel <= .71)) or np.any(z < 17.44) or np.any(y <= -27.)
+            or np.any(q[left, 2] < 17.44) or np.any(q[left[z <= 19.12], 2] > 19.12)):
+        raise ValueError('Lamp band crossed the foot, side or travel limit')
+    lip = left[z > 19.12]
+    a, b, c = p[lip].T
+    dx, dy, dz = (q[lip] - p[lip]).T
+    if (len(lip) != 21 or not np.all((a > 66.) & (b >= -26.20) & (b <= -25.50) & (c < 19.46))
+            or not np.all((dx < 0) & (dy > 0) & (dz == 0) & (abs(dx + dy) < .000006))
+            or travel[z > 19.12].max() > .14):
+        raise ValueError('Invalid upper ledge trim')
+    return q
+
+
+def lamp_band_edges(q, faces, moved):
+    from lidfinish import area_vectors, unit
+
+    # Only classify edges shared by exactly two triangles. The lamp pocket
+    # also contains coincident returns; those retain their original splits.
+    links = np.sort(faces[:, [[0, 1], [1, 2], [2, 0]]].reshape(-1, 2), axis=1)
+    edges, group, count = np.unique(links, axis=0, return_inverse=True, return_counts=True)
+    ends = np.cumsum(count)[count == 2]
+    a, b = np.argsort(group.ravel())[np.c_[ends - 2, ends - 1]].T // 3
+    edge = edges[count == 2]
+    normals = unit(area_vectors(q, faces))
+    cosine = np.sum(normals[a] * normals[b], axis=1)
+    x, y, z = q[edge].mean(1).T
+    station = (71. - x + abs(y) - 14.) / np.sqrt(2.)
+    dz = np.ptp(q[edge, 2], axis=1)
+    both = moved[edge].all(1)
+    wall = both & (z > 17.645) & (z < 18.972) & (station < 14.15)
+    foot = both & (z > 17.43) & (z < 17.75) & (dz < .15)
+    end = (station > 4.25) & (station < 5.75) & (dz < .08)
+    top = (z > 19.025) & (z < 19.16) & (station < 2.95)
+    touched = moved[faces].any(1)
+    rim = top & ~moved[edge].any(1) & (touched[a] | touched[b]) & (cosine < np.cos(np.radians(30.)))
+    fold = foot & (cosine < np.cos(np.radians(np.where(end, 12., 26.))))
+    return edge[wall & (cosine > np.cos(np.radians(23.)))], edge[fold | rim]
+
+
+def lamp_band(obj, fit):
+    from backlight import arr, check_surface, studio_mask, update_paint
+
+    m = obj.data
+    if (obj.name != 'body' or not obj.matrix_world.is_identity or not m.has_custom_normals
+            or m.materials[0].name != 'Matte'):
+        raise ValueError('Unexpected painted body')
+    p = arr(m, 'vertices', 'co', len(m.vertices), k=3)
+    faces = arr(m, 'loop_triangles', 'vertices', len(m.loop_triangles), np.int32, 3)
+    material = arr(m, 'loop_triangles', 'material_index', len(faces), np.int32)
+    q = lamp_band_loft(p, fit)
+    moved = check_surface(p, q, faces)
+    touched = moved[faces].any(1)
+    if moved.sum() != 1033 or touched.sum() != 2474 or material[touched].any():
+        raise ValueError('Unexpected lamp band footprint')
+    fan = moved.copy()
+    fan[faces[touched]] = True
+    smooth, split = lamp_band_edges(q, faces[fan[faces].sum(1) >= 2], moved)
+    edges = arr(m, 'edges', 'vertices', len(m.edges), np.int32, 2)
+    sharp = arr(m, 'edges', 'use_edge_sharp', len(edges), bool)
+
+    def keys(e):
+        return e.min(1).astype(np.int64) * len(p) + e.max(1)
+
+    key = keys(edges)
+    soften = sharp & np.isin(key, keys(smooth))
+    crease = ~sharp & np.isin(key, keys(split))
+    if soften.sum() != 208 or crease.sum() != 220 or not fan[split].all():
+        raise ValueError('Unexpected lamp return folds')
+    sharp[soften] = False
+    sharp[crease] = True
+
+    # Use the rebuilt geometry's normals, not the previous ledge's custom field.
+    loops = arr(m, 'loops', 'vertex_index', len(m.loops), np.int32)
+    enc = arr(m.attributes['custom_normal'], 'data', 'value', len(loops), np.int16, 2)
+    reset = moved.copy()
+    reset[split] = True
+    enc[reset[loops]] = 0
+    m.vertices.foreach_set('co', q.astype(np.float32).ravel())
+    m.edges.foreach_set('use_edge_sharp', sharp)
+    m.attributes['custom_normal'].data.foreach_set('value', enc.ravel())
+    m.update()
+    bpy.context.view_layer.update()
+    if not np.array_equal(faces, arr(m, 'loop_triangles', 'vertices', len(faces), np.int32, 3)):
+        raise ValueError('Lamp band triangulation changed')
+    starts = arr(m, 'polygons', 'loop_start', len(m.polygons), np.int32)
+    sizes = arr(m, 'polygons', 'loop_total', len(m.polygons), np.int32)
+    update_paint(obj, studio_mask(), np.repeat(np.logical_or.reduceat(fan[loops], starts), sizes))
+    bpy.context.view_layer.update()
+    print('Lamp band', moved.sum(), 'vertices,', touched.sum(), 'triangles, peak mm',
+          np.linalg.norm(q[moved] - p[moved], axis=1).max())
+
+
+def build_lamp_band(out):
+    src = Path(bpy.data.filepath)
+    out = Path(out).resolve()
+    if out.suffix != '.blend' or out.exists() or hashlib.sha256(src.read_bytes()).hexdigest() != STEP232:
+        raise ValueError('Use the Step 232 study and a new .blend output')
+    path = Path(HERE).parent / 'agents/ref/lamp-band.npz'
+    if hashlib.sha256(path.read_bytes()).hexdigest() != BAND_FIT:
+        raise ValueError('Unexpected lamp band sections')
+    sys.path[:0] = [HERE, os.environ['ANTARES_BPYLIB']]
+    with np.load(path) as fit:
+        lamp_band(bpy.data.objects['body'], fit)
+    if bpy.ops.wm.save_as_mainfile(filepath=str(out), compress=True) != {'FINISHED'}:
+        raise RuntimeError('Could not save the lamp band study')
+
+
+argv = sys.argv[sys.argv.index('--') + 1:] if IN_BL and __name__ == '__main__' else []
+if argv[:1] == ['lamp-band']:
+    if len(argv) != 2:
+        raise SystemExit(__doc__)
+    build_lamp_band(argv[1])
+elif IN_BL and __name__ == '__main__':
     assert argv[0] == 'build', 'usage: -- build OUT.blend'
     OUT = os.path.abspath(argv[1]); WD = OUT + '.rfwork'; os.makedirs(WD, exist_ok=True)
     RAYS = os.path.join(WD, 'rays.npz')

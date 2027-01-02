@@ -505,7 +505,20 @@ git show 949c7b7:Antares/Exterior-study.blend > "$OUT/step231.blend"
 blender -b "$OUT/step231.blend" --disable-autoexec --python-exit-code 1 -P Antares/scripts/lidfinish.py -- "$OUT/study.blend" "$OUT/shut.json"
 ```
 
+Step 233 builds the painted band below both rear lamps from the Step 232
+study and `agents/ref/lamp-band.npz`. Use the same `ANTARES_BPYLIB`
+and a new output path.
+
+```sh
+git show f62e285:Antares/Exterior-study.blend > "$OUT/step232.blend"
+blender -b "$OUT/step232.blend" --disable-autoexec --python-exit-code 1 -P Antares/scripts/rearform.py -- lamp-band "$OUT/study.blend"
+```
+
 ## Status
+
+**Below the rear lamps:** [Whole car and close-ups in both finishes](views/r20/lamp-band.png).
+One painted band runs across the rear instead of a raised lip and a
+hollow. A short glint remains under the outer lens corner.
 
 **Boot shut:** [Both finishes and a close-up of the bend](views/r20/shut-section.png).
 The gap now turns once into a straight, even line on each side.

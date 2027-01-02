@@ -20918,3 +20918,58 @@ no outline changes, new holes or changes outside the repair. The
 in either finish. All ten studio checks passed.
 
 Packed SHA-256: `96ad71d8db97a88f3e3a63c83eb06d26917af44157efe45839ee947b82efe4b9`.
+
+### Step 233: painted band below the rear lamps (R81, second close-up)
+
+[Step 232 and Step 233, whole car and the reported view in paint and grey](views/r20/lamp-band.png)
+
+The white wave below the lenses was a reflection from a real fold in
+the green body, not the silver bumper strip. The old lip stood up to
+0.38 mm proud (1.20 cm full size) above a hollow up to 0.32 mm deep
+(1.01 cm). Two registered photographs show one straight band there.
+
+**Form.** `rearform.py` builds the centre from the fixed upper rail
+and blends it into mirrored radius and height sections around the
+corners. It moves 1,033 points on 2,474 triangles by up to 0.706 mm
+(2.23 cm). The 42 points on the upper ledge move only horizontally,
+inwards. The lamp seats, lenses, bumper, silver strip and boot shut
+stay fixed. The real top and bottom folds retain separate normals.
+The wall uses its new geometry, with no change to colour or lighting.
+
+**Result.** All 903 vertical sections passed without a reversal over
+0.02 mm (0.063 cm). Another 58 sections through the ledge, measured
+both exposed and behind the lenses, showed one turn onto the seat.
+Maximum contour errors in the two photographs fell from 5.49 and
+5.95 pixels to 1.96 and 3.90 pixels (0.135 and 0.128 mm, or 0.43
+and 0.41 cm full size). Departures from a straight line fell from
+3.02 and 6.13 pixels to 0.14 and 1.26 pixels.
+
+In the same 18,437 interior paint pixels, the number with a brightness
+jump over 10 levels fell from 2,926 to 190 in the studio and from
+886 to 26 in neutral grey. The first trial failed the one-pixel
+outline limit in 28 samples in the low rear views. The revised centre
+cleared all 28 and the corner turn fell from 34.25 to 14.44 degrees.
+
+**Still visible.** Six bright pixels above 125 remain on the fixed
+lamp seat, which has a 0.122 mm step (0.39 cm full size). There is
+faint vertical shading at the ends of the band in grey. The separate
+23.1-degree turn at the lamp-to-panel joint is unchanged. The dark
+line at the foot is the joint with the bumper, as in the photographs.
+
+**Preservation.** All 23 contact sets retained their exact pairs and
+positions, including the 752 rear contacts. None of the 363 removed
+crossings returned. The other 81 meshes, 11 cameras, 5,301 lid boundary
+points, straight rear-window rows and cabin view are unchanged.
+The packed file matched the independent and raw builds. All fourteen
+construction controls and five negative photo controls were rejected.
+
+Across 71 frames in 39 views there were no new holes or changes
+outside the repair. Every outline change over one pixel was checked
+against both full assemblies: 75 trims above the hollow (up to
+0.311 mm, 0.98 cm) and 43 fills below the lip (up to 0.210 mm,
+0.67 cm). All were between the painted band and the background.
+All 16 reopened views matched their independent renders. Only the
+second of the six reported close-ups changed. All ten studio checks
+passed.
+
+Packed SHA-256: `2b483f0bb05e25e30c58d9ebc22d39209920a6e5299e67db9cb23fceb037e5f0`.
