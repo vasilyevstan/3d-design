@@ -496,7 +496,20 @@ git show eb8070a:Antares/Exterior-study.blend > "$OUT/step230.blend"
 blender -b "$OUT/step230.blend" --disable-autoexec --python-exit-code 1 -P Antares/scripts/apillar.py -- pressing "$OUT/study.blend"
 ```
 
+Step 232 forms the boot shut at both lower rear-window corners from
+the Step 231 study and `agents/ref/shut-section.npz`. Use the same
+`ANTARES_BPYLIB` and fresh output paths.
+
+```sh
+git show 949c7b7:Antares/Exterior-study.blend > "$OUT/step231.blend"
+blender -b "$OUT/step231.blend" --disable-autoexec --python-exit-code 1 -P Antares/scripts/lidfinish.py -- "$OUT/study.blend" "$OUT/shut.json"
+```
+
 ## Status
+
+**Boot shut:** [Both finishes and a close-up of the bend](views/r20/shut-section.png).
+The gap now turns once into a straight, even line on each side.
+The pale reflection on the dark green metal beside it remains.
 
 **Windscreen pillars:** [Before and after, in paint and neutral grey](views/r20/pillar-section.png).
 One rounded strip now runs from the windscreen seal to the silver

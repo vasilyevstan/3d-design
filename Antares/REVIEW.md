@@ -20875,3 +20875,46 @@ as did the other five reported close-ups in both finishes. All ten
 studio checks passed.
 
 Packed SHA-256: `c5adcdd9e80a3a2a7d4afddb7363da110a2fc9d61d675bc9c543b35bbb8bf46f`.
+
+### Step 232: boot shut at the rear window (R81, first close-up)
+
+[Step 231 and Step 232, same camera in paint and neutral grey](views/r20/shut-section.png)
+
+The owner's photographs show one even gap running back from each
+rear-window corner. The old strip cut through the metal, narrowing
+and widening as it came back into view. At the join the gap changed
+tone and its centre doubled back by 2.5 pixels.
+
+**Form.** `lidfinish.py` sweeps the existing insert and side strip
+along two straight legs joined by a tangent bend of radius 0.8 mm
+(2.53 cm full size). The height and crossfall follow the flanks of
+the recess. The insert moves at 1,960 points by up to 0.439 mm
+(1.39 cm), the side strips at 428 points by up to 0.264 mm (0.84 cm).
+Only the dark recess takes the same material as the side gap.
+No metal, lamp, window edge or light moved.
+
+**Result.** The gap measures 0.183-0.184 mm (0.58 cm full size).
+The straight leg stays within 0.00029 mm (0.00092 cm) of its line
+in plan. In rows 86-150 of the reported view, the visible gap went
+from 2-5 pixels to 3-4 pixels, with no split or backtracking.
+The shape critic and lead accepted the single-tone bend. The pale
+patch beside the top of the seam is a reflection on the unchanged
+dark green paint, not white paint. The uneven highlight on the lid
+remains open.
+
+**Contacts.** The rear set changed from 1,115 pairs to 752. The only
+removals were the 27 crossings of the old strip with the body and
+336 with the lid skin. All were identified before the rebuild. No
+pair was added. The 752 retained pairs and the other 22 sets keep
+their exact membership and positions. The removed crossings must
+not return.
+
+**Preservation.** The packed study matched the independent build
+and raw save. The other 80 meshes, 11 cameras, 5,301 lid boundary
+points, straight rear-window rows, sill and cabin view are unchanged.
+Ten damaged inputs were rejected. The 71 frames in 39 views showed
+no outline changes, new holes or changes outside the repair. The
+16 reopened frames matched. Only the first reported close-up changed
+in either finish. All ten studio checks passed.
+
+Packed SHA-256: `96ad71d8db97a88f3e3a63c83eb06d26917af44157efe45839ee947b82efe4b9`.

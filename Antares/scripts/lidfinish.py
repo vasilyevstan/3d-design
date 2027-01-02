@@ -26,6 +26,7 @@ STEP211 = 'bd9d67a5e27620153472917d3165c78bd78c51e15ecf9156e9a4ffbc93d61f6b'
 STEP212 = '4e1224b3cc0f8febf3ff1645a91d9de68974763848a6157bb3d73ac309c76a9b'
 STEP213 = 'abac47280b60257df46e29b16e0bae5f3ba052ad49aa54fb33becd832034eefa'
 STEP215 = '0a25eb3213024b1048c7415d7c7bd1f1b38a2b1dfcc999d42a1e2d76a7f29b61'
+STEP231 = 'c5adcdd9e80a3a2a7d4afddb7363da110a2fc9d61d675bc9c543b35bbb8bf46f'
 ROLL_COS = np.sqrt(.5)
 
 
@@ -93,6 +94,95 @@ def area_vectors(p, faces):
 def check_faces(p, q, faces):
     if not np.all((area_vectors(p, faces) * area_vectors(q, faces)).sum(1) > 0):
         raise ValueError('Folded or collapsed lid triangle')
+
+
+def shut_sweep(section, across, drop):
+    # Arc length zero is the rear tangent. The two straight legs share one
+    # 0.8 mm bend; height and bank follow the metal on either side of the gap.
+    s, height, bank = section.T
+    angle = np.arctan(-.069)
+    radius = .8
+    bend = np.clip(s, radius * (np.radians(-21.52218744) - angle), 0)
+    a = angle + bend / radius
+    forward = np.column_stack((np.cos(a), np.sin(a)))
+    left = np.column_stack((-np.sin(a), np.cos(a)))
+    centre = np.array([50.568, 20.652208]) + radius * np.array([-np.sin(angle), np.cos(angle)])
+    xy = centre + forward * (s - bend)[:, None] - radius * left
+    xy = xy[:, None] + left[:, None] * across[None, :, None]
+    z = height[:, None] + bank[:, None] * across - drop
+    return np.concatenate((xy, z[:, :, None]), axis=2)
+
+
+def shut_points(name, p, fit):
+    def smooth(u):
+        t = np.clip(u, 0., 1.)
+        return t * t * (3 - 2 * t)
+
+    half = .183 / 2
+    mirror = np.array([1, -1, 1])
+    for key, size in [('top', 23), ('back', 23), ('side', 107)]:
+        a = fit[key]
+        if (a.shape != (size, 3) or not np.isfinite(a).all() or not np.all(np.diff(a[:, 0]) > 0)
+                or not np.all((a[:, 1] > 32.7) & (a[:, 1] < 32.9)) or np.max(abs(a[:, 2])) > .2):
+            raise ValueError('Invalid shut section')
+    if name == 'seam_core':
+        # Twenty-two closed sections, then six paired points at the cut end.
+        d = np.interp(np.arange(22), [0, 7, 8, 13, 14, 21],
+                      [-.205, -half, -.88 * half, .88 * half, half, .205])
+        drop = .004 * smooth((abs(d) - half) / (.205 - half)) + .008 * (abs(d) < half)
+        top = shut_sweep(fit['top'], d, drop)
+        back = shut_sweep(fit['back'], d, drop + .003)
+        strip = np.concatenate((top[:-1], back[:-1, ::-1]), axis=1)
+        side = np.vstack((strip.reshape(-1, 3), top[-1, 8:14], back[-1, 13:7:-1]))
+        q = np.vstack((side * mirror, side))
+    elif name == 'boot_shut':
+        # The original ribbon has unused vertices. The inner and outer rails
+        # exchange order on the other side. Keep the aft splice in place.
+        bars = np.arange(107)[:, None] + [0, 518]
+        x = p[bars, 0].mean(1)
+        blend = smooth((x - 54.44) / (55.535 - 54.44))[:, None, None]
+        drop = .016 * (1 - smooth((fit['side'][:, 0] - .102) / .24))
+        side = shut_sweep(fit['side'], np.array([-half, half]), drop[:, None])
+        q = p.copy()
+        for ids, target in [(bars, side), (bars[:, ::-1] + 1036, side * mirror)]:
+            q[ids] = target + blend * (p[ids] - target)
+    else:
+        raise ValueError('Unexpected shut part')
+    return q.astype(np.float32).astype(float)
+
+
+def shut_corner():
+    from backlight import update_paint
+
+    path = Path(__file__).resolve().parents[1] / 'agents/ref/shut-section.npz'
+    if hashlib.sha256(path.read_bytes()).hexdigest() != 'd8000ab3bad064c582a11602f43bcf72a01e867ff032b139448fd4ab203dfdcc':
+        raise ValueError('Unexpected shut section table')
+    with np.load(path) as table:
+        fit = dict(table)
+    result = {}
+    for name, slots, count, limit in [('seam_core', ['Matte', 'Shadow'], 1960, .44),
+                                      ('boot_shut', ['Shut gap'], 428, .27)]:
+        obj = bpy.data.objects[name]
+        m = obj.data
+        if not obj.matrix_world.is_identity or m.has_custom_normals or [s.name for s in m.materials] != slots:
+            raise ValueError('Unexpected shut transform, normals or materials')
+        p = arr(m, 'vertices', 'co', len(m.vertices), k=3)
+        faces = arr(m, 'loop_triangles', 'vertices', len(m.loop_triangles), np.int32, 3)
+        q = shut_points(name, p, fit)
+        check_faces(p, q, faces)
+        travel = np.linalg.norm(q - p, axis=1)
+        if np.count_nonzero(travel) != count or travel.max() > limit:
+            raise ValueError('Unexpected shut footprint or travel')
+        m.vertices.foreach_set('co', q.astype(np.float32).ravel())
+        m.update()
+        if not np.array_equal(faces, arr(m, 'loop_triangles', 'vertices', len(faces), np.int32, 3)):
+            raise ValueError('Shut triangulation changed')
+        if name == 'seam_core':
+            m.materials[1] = bpy.data.objects['boot_shut'].data.materials[0]
+            bpy.context.view_layer.update()
+            update_paint(obj, studio_mask(), np.ones(len(m.loops), bool))
+        result[name] = dict(moved=count, max_mm=float(travel.max()))
+    return result
 
 
 def returns(mesh):
@@ -605,7 +695,9 @@ def main(out, report):
         raise ValueError('Use separate input, output and report files')
     digest = hashlib.sha256(source.read_bytes()).hexdigest()
     skin = bpy.data.objects['boot_skin']
-    if digest == STEP215:
+    if digest == STEP231:
+        result = shut_corner()
+    elif digest == STEP215:
         result = dict(body=lamp_returns(bpy.data.objects['body'].data, skin, seat=True))
     elif digest in (STEP209, STEP211, STEP212, STEP213):
         result = dict(boot_skin=finish_shoulders(skin, digest))
@@ -621,7 +713,7 @@ def main(out, report):
         if max(result['boot_skin']['max_mm']) > .15:
             raise ValueError('Shoulder displacement exceeded 0.15 mm')
     else:
-        raise ValueError('Use the unmodified Step 194, 200, 209, 211, 212, 213 or 215 study')
+        raise ValueError('Use the unmodified Step 194, 200, 209, 211, 212, 213, 215 or 231 study')
     print('LID', result)
     bpy.ops.wm.save_as_mainfile(filepath=out, compress=True)
     Path(report).write_text(json.dumps(result, indent=2))
