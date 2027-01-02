@@ -20723,3 +20723,55 @@ sharper than the open panel. Two folds at x = 50.1 and 54.0 mm
 remain in the shoulder mesh (47 and 51.5 degrees). The first no
 longer forms a notch in the reported outline. This change does not
 raise the inner deck or change the front wings or indicators.
+
+### Step 229: painted roof edge over the rear doors (R76, R79, R80)
+
+[Both sides in paint, neutral grey and the mesh edges in plan](views/r20/roof-edge.png)
+
+The owner's photographs show a crease running back above the side
+windows. The model split it into several parallel folds. The change
+in the highlight is subtle: even the original had a single brightness
+peak at all three comparison points. The plan views show the change in
+the metal itself, not the paint or the silver frame.
+
+**Shape.** Along the 6 mm run (19 cm full size), from x = 17 to 23 mm,
+the number of metal edges turning more than 15 degrees fell from 208
+to 9 on each side. Counts in successive 1 mm sections:
+
+| Edge | 17–18 | 18–19 | 19–20 | 20–21 | 21–22 | 22–23 |
+|---|---:|---:|---:|---:|---:|---:|
+| Step 228 | 5 | 8 | 31 | 66 | 67 | 31 |
+| Step 229 | 0 | 2 | 1 | 1 | 0 | 5 |
+
+The fit follows one 46-point crease per side. It keeps both triangles
+beside each existing fold of 30 degrees or more fixed, including the
+points opposite the edge. Fixing just the endpoints let the folded
+return rotate by over 20 degrees in a rejected fit. No protected
+fold rotated in the final mesh. The median angle on the crease from
+x = 17 to 22 mm fell from 22.96 to 19.78 degrees. No new edge crossed
+15 degrees. The smallest remaining triangle area was 81% of its
+original area.
+
+`backlight.py` replays `roof-edge.npz` on the Step 228 mesh. The
+3,480 changed vertices move at most 0.04364 mm (0.14 cm full size)
+across and up or down, never along the car. The two sides share
+displacements. The finish is measured on the resulting 7,668 affected
+triangles and their neighbours, keeping the original split at the
+return. The studio lighting and paint colour do not change.
+
+**Saved model.** The production and independent builds agree with
+the packed model. Twelve altered inputs were rejected. All 81 other
+meshes, 11 cameras, 23 sets of contact pairs and their coordinates,
+the 5,301 lid boundary points and both straight rear sill rows are
+unchanged. The Step 228 roof and shoulder dips remain 0.277 and
+0.152 px. Across 71 frames from 39 views, the outline moved by at
+most 1 px in the registered photographs and 1.42 px in the study
+views. No new holes or changes outside the projected repair were
+found. The 16 reopened frames and the original close-up matched the
+independent build. All ten studio checks passed.
+
+**Limit.** Only 70 of the 11,445 painted body pixels in the sixth
+new close-up lie on this roof strip. Its pinched silver edge and the
+black return belong to the window frame, not the roof.
+
+Packed SHA-256: `d853378595bbeb1783f4ff96415b9390476018e5122c8c34ad1b4d59e866adb2`.

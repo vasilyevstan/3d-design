@@ -469,7 +469,20 @@ git show bd4e31f:Antares/Exterior-study.blend > "$OUT/step227.blend"
 blender -b "$OUT/step227.blend" --disable-autoexec --python-exit-code 1 -P Antares/scripts/backlight.py -- "$OUT/study.blend" "$OUT/rear-roll.json"
 ```
 
+Step 229 rebuilds the painted roof edge above the two rear doors.
+The fit in `agents/ref/roof-edge.npz` applies to the Step 228 study.
+Use the same `ANTARES_BPYLIB` and new output paths.
+
+```sh
+git show fc61eb7:Antares/Exterior-study.blend > "$OUT/step228.blend"
+blender -b "$OUT/step228.blend" --disable-autoexec --python-exit-code 1 -P Antares/scripts/backlight.py -- "$OUT/study.blend" "$OUT/roof-edge.json"
+```
+
 ## Status
+
+**Roof edge:** [Paint, neutral grey and the actual folds](views/r20/roof-edge.png).
+The roll above each rear door now follows a single crease into the
+corner. The silver side-window frame is separate from this strip.
 
 **Rear pillars and shoulders:** [Low rear view, paint and neutral grey](views/r20/rear-roll.png).
 The dip above the side-window trim and the notch in the shoulder

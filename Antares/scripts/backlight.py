@@ -31,7 +31,13 @@ STEP207 = '147348c4cbcd606f3ebde88055c178a8c3c8329c1d8b7b43407a6660576ef2f5'
 STEP208 = 'e1c4acf3ba3f02b687ae396801e52e856de1c52453b376842f7aa82e169e358e'
 STEP210 = '42859dd9f1e4b4a8ba37d82df93cc9c3e01044d31f7ba83bc6fb39dbbdd2845d'
 STEP227 = '90d3b8cb0063f68a05eed8ff5b9a3c136b22f93b0fa4d33d6815e704ed4dc77d'
+STEP228 = '37dfec622d8c5c4d1fd3ecdd98a37f2c6bddbd747cbd944279dacae0d49b0e59'
 FRAME = ('body', 'dlo_chrome', 'header_return_L', 'header_return_R', 'quarter_panel', 'rear surround', 'tub')
+REAR_ROLL = {
+    'body': (5966, (24.4, 15.45, 31.3), (45, 25, 44), .28),
+    'boot_skin': (7048, (46.6, 23.55, 30.5), (55.5, 26.25, 33), .12),
+}
+ROOF_EDGE = (3480, (17, 16.3, 42.6), (23.5, 18.1, 44), .10)
 
 
 def opening(mesh):
@@ -885,14 +891,13 @@ def shoulder_directions(q, faces, ids):
     return result / np.linalg.norm(result, axis=1)[:, None]
 
 
-def rear_roll(obj, p, fit):
+def rear_roll(obj, p, fit, limits=None):
     name = obj.name
-    ids, before, after, weight = (fit[name + '_' + key] for key in ('ids', 'before', 'after', 'weight'))
-    count, lower, upper, limit = {
-        'body': (5966, (24.4, 15.45, 31.3), (45, 25, 44), .28),
-        'boot_skin': (7048, (46.6, 23.55, 30.5), (55.5, 26.25, 33), .12),
-    }[name]
-    if (ids.shape != (count,) or ids[0] < 0 or ids[-1] >= len(p) or not np.all(ids[1:] > ids[:-1])
+    prefix = name + '_' if limits is None else ''
+    ids, before, after, weight = (fit[prefix + key] for key in ('ids', 'before', 'after', 'weight'))
+    count, lower, upper, limit = REAR_ROLL[name] if limits is None else limits
+    if (ids.shape != (count,) or ids.dtype.kind not in 'iu' or ids[0] < 0 or ids[-1] >= len(p)
+            or not np.all(ids[1:] > ids[:-1])
             or not np.array_equal(p[ids], before) or after.shape != before.shape
             or weight.shape != ids.shape or not np.all((weight > 0) & (weight <= 1))):
         raise ValueError('Unexpected rear roll input: ' + name)
@@ -909,16 +914,30 @@ def rear_roll(obj, p, fit):
     sharp = arr(m, 'edges', 'use_edge_sharp', len(edges), bool)
     if np.isin(edges[sharp], ids).any():
         raise ValueError('Rear roll crossed an intentional edge')
+    if limits == ROOF_EDGE:
+        chain = fit['chain']
+        if (name != 'body' or chain.shape != (2, 46) or chain.dtype.kind not in 'iu'
+                or chain.min() < 0 or chain.max() >= len(p) or np.unique(chain).size != chain.size
+                or not np.array_equal(chain[:, [0, -1]], [[878888, 848712], [879111, 849527]])):
+            raise ValueError('Unexpected roof crease path')
+        mirror = np.array([1, -1, 1])
+        distance, mate = cKDTree(before).query(before * mirror)
+        delta = after.astype(float) - before
+        if (distance.max() > .0008 or not np.array_equal(mate[mate], np.arange(count))
+                or np.linalg.norm(p[chain[0]] * mirror - p[chain[1]], axis=1).max() > .0008
+                or np.linalg.norm(delta * mirror - delta[mate], axis=1).max() > 1.e-6
+                or not np.array_equal(weight, weight[mate])):
+            raise ValueError('Asymmetric roof strip')
     q, w = p.copy(), np.zeros(len(p))
     q[ids], w[ids] = after, weight
     return q, w
 
 
-def finish_shoulders(body, mask, fit=None):
+def finish_shoulders(body, mask, fit=None, limits=None):
     m = body.data
     p = arr(m, 'vertices', 'co', len(m.vertices), k=3)
     faces = arr(m, 'loop_triangles', 'vertices', len(m.loop_triangles), np.int32, 3)
-    q, w = shoulder_roll(body, p, faces) if fit is None else rear_roll(body, p, fit)
+    q, w = shoulder_roll(body, p, faces) if fit is None else rear_roll(body, p, fit, limits)
     moved = check_surface(p, q, faces)
     patch = moved.copy()
     patch[faces[moved[faces].any(1)]] = True
@@ -1307,6 +1326,11 @@ def main(out, report, uncut=None):
         result = {'tub': recut_sightline(uncut, envelope=digest == STEP204)}
     elif uncut is not None:
         raise ValueError('Only the Step 202 and 204 studies take an uncut shell')
+    elif digest == STEP228:
+        if Path(out).exists() or Path(report).exists():
+            raise ValueError('Use new output and report paths for the roof edge')
+        with np.load(Path(__file__).resolve().parents[1] / 'agents/ref/roof-edge.npz') as fit:
+            result = {'body': finish_shoulders(bpy.data.objects['body'], studio_mask(), fit, ROOF_EDGE)}
     elif digest == STEP227:
         if Path(out).exists() or Path(report).exists():
             raise ValueError('Use new output and report paths for the rear roll')
@@ -1354,7 +1378,7 @@ def main(out, report, uncut=None):
         result = {name: edit(bpy.data.objects[name], mask, shape, preserve_encoding=True)
                   for name in ('body', 'tub', 'rear surround')}
     else:
-        raise ValueError('Use the unmodified Step 195, 197, 198, 199, 201, 202, 203, 204, 205, 206, 207, 208, 210 or 227 study')
+        raise ValueError('Use the unmodified Step 195, 197, 198, 199, 201, 202, 203, 204, 205, 206, 207, 208, 210, 227 or 228 study')
     print('OPENING', result)
     bpy.ops.wm.save_as_mainfile(filepath=out, compress=True)
     Path(report).write_text(json.dumps(result, indent=2))
