@@ -30,6 +30,7 @@ STEP206 = '843960edc5c0fa2f26d7ee49fe292dbc392ff705b140bb287f12f94142e1a3d1'
 STEP207 = '147348c4cbcd606f3ebde88055c178a8c3c8329c1d8b7b43407a6660576ef2f5'
 STEP208 = 'e1c4acf3ba3f02b687ae396801e52e856de1c52453b376842f7aa82e169e358e'
 STEP210 = '42859dd9f1e4b4a8ba37d82df93cc9c3e01044d31f7ba83bc6fb39dbbdd2845d'
+STEP227 = '90d3b8cb0063f68a05eed8ff5b9a3c136b22f93b0fa4d33d6815e704ed4dc77d'
 FRAME = ('body', 'dlo_chrome', 'header_return_L', 'header_return_R', 'quarter_panel', 'rear surround', 'tub')
 
 
@@ -884,11 +885,40 @@ def shoulder_directions(q, faces, ids):
     return result / np.linalg.norm(result, axis=1)[:, None]
 
 
-def finish_shoulders(body, mask):
+def rear_roll(obj, p, fit):
+    name = obj.name
+    ids, before, after, weight = (fit[name + '_' + key] for key in ('ids', 'before', 'after', 'weight'))
+    count, lower, upper, limit = {
+        'body': (5966, (24.4, 15.45, 31.3), (45, 25, 44), .28),
+        'boot_skin': (7048, (46.6, 23.55, 30.5), (55.5, 26.25, 33), .12),
+    }[name]
+    if (ids.shape != (count,) or ids[0] < 0 or ids[-1] >= len(p) or not np.all(ids[1:] > ids[:-1])
+            or not np.array_equal(p[ids], before) or after.shape != before.shape
+            or weight.shape != ids.shape or not np.all((weight > 0) & (weight <= 1))):
+        raise ValueError('Unexpected rear roll input: ' + name)
+    travel = np.linalg.norm(after.astype(float) - before, axis=1)
+    if (not np.all((travel > 0) & (travel <= limit)) or not np.array_equal(before[:, 0], after[:, 0])
+            or not np.all((abs(before) >= lower) & (abs(before) <= upper))):
+        raise ValueError('Rear roll out of bounds: ' + name)
+    # Moving even the outer vertices of these triangles cuts the rear seal.
+    seat = [74370, 74467, 74568, 74624, 418156, 418253, 418354, 418410]
+    if name == 'body' and np.isin(ids, seat).any():
+        raise ValueError('Rear roll crossed the seal seat')
+    m = obj.data
+    edges = arr(m, 'edges', 'vertices', len(m.edges), np.int32, 2)
+    sharp = arr(m, 'edges', 'use_edge_sharp', len(edges), bool)
+    if np.isin(edges[sharp], ids).any():
+        raise ValueError('Rear roll crossed an intentional edge')
+    q, w = p.copy(), np.zeros(len(p))
+    q[ids], w[ids] = after, weight
+    return q, w
+
+
+def finish_shoulders(body, mask, fit=None):
     m = body.data
     p = arr(m, 'vertices', 'co', len(m.vertices), k=3)
     faces = arr(m, 'loop_triangles', 'vertices', len(m.loop_triangles), np.int32, 3)
-    q, w = shoulder_roll(body, p, faces)
+    q, w = shoulder_roll(body, p, faces) if fit is None else rear_roll(body, p, fit)
     moved = check_surface(p, q, faces)
     patch = moved.copy()
     patch[faces[moved[faces].any(1)]] = True
@@ -896,16 +926,29 @@ def finish_shoulders(body, mask):
     cn = arr(m, 'corner_normals', 'vector', len(lv), k=3)
     enc = arr(m.attributes['custom_normal'], 'data', 'value', len(lv), np.int16, 2)
     active = patch[lv]
-    ids, group = np.unique(lv[active], return_inverse=True)
-    actual = shoulder_directions(q, faces, ids)[group.ravel()]
-    blend = cn[active] + w[lv[active], None] * (actual - cn[active])
-    cn[active] = blend / np.linalg.norm(blend, axis=1)[:, None]
-    if not np.isfinite(cn[active]).all():
-        raise ValueError('Undefined shoulder normal')
     starts = arr(m, 'polygons', 'loop_start', len(m.polygons), np.int32)
     sizes = arr(m, 'polygons', 'loop_total', len(m.polygons), np.int32)
     m.vertices.foreach_set('co', q.astype(np.float32).ravel())
     m.update()
+    loops = active if fit is None else moved[lv]
+    ids, group = np.unique(lv[loops], return_inverse=True)
+    if fit is not None:
+        bpy.context.view_layer.update()
+        if not np.array_equal(faces, arr(m, 'loop_triangles', 'vertices', len(faces), np.int32, 3)):
+            raise ValueError('Rear roll changed triangulation')
+    if body.name == 'boot_skin':
+        from lidfinish import roll_normals
+        actual = roll_normals(body, q[ids])[group.ravel()]
+    else:
+        actual = shoulder_directions(q, faces, ids)[group.ravel()]
+    fade = w[lv[loops], None]
+    if fit is not None:
+        # Preserve the split at the folded returns; measure the finish on the rebuilt metal.
+        fade *= ((actual * cn[loops]).sum(1) > .84)[:, None]
+    blend = cn[loops] + fade * (actual - cn[loops])
+    cn[loops] = blend / np.linalg.norm(blend, axis=1)[:, None]
+    if not np.isfinite(cn[active]).all():
+        raise ValueError('Undefined shoulder normal')
     write_normals(m, cn, enc, active)
     update_paint(body, mask, np.repeat(np.logical_or.reduceat(active, starts), sizes))
     return dict(moved=int(moved.sum()), max_mm=float(np.linalg.norm(q - p, axis=1).max()))
@@ -1264,6 +1307,12 @@ def main(out, report, uncut=None):
         result = {'tub': recut_sightline(uncut, envelope=digest == STEP204)}
     elif uncut is not None:
         raise ValueError('Only the Step 202 and 204 studies take an uncut shell')
+    elif digest == STEP227:
+        if Path(out).exists() or Path(report).exists():
+            raise ValueError('Use new output and report paths for the rear roll')
+        mask = studio_mask()
+        with np.load(Path(__file__).resolve().parents[1] / 'agents/ref/rear-roll.npz') as fit:
+            result = {name: finish_shoulders(bpy.data.objects[name], mask, fit) for name in ('body', 'boot_skin')}
     elif digest == STEP210:
         result = {'trim': upper_trim_arc(bpy.data.objects['dlo_chrome'].data)}
     elif digest == STEP208:
@@ -1305,7 +1354,7 @@ def main(out, report, uncut=None):
         result = {name: edit(bpy.data.objects[name], mask, shape, preserve_encoding=True)
                   for name in ('body', 'tub', 'rear surround')}
     else:
-        raise ValueError('Use the unmodified Step 195, 197, 198, 199, 201, 202, 203, 204, 205, 206, 207, 208 or 210 study')
+        raise ValueError('Use the unmodified Step 195, 197, 198, 199, 201, 202, 203, 204, 205, 206, 207, 208, 210 or 227 study')
     print('OPENING', result)
     bpy.ops.wm.save_as_mainfile(filepath=out, compress=True)
     Path(report).write_text(json.dumps(result, indent=2))

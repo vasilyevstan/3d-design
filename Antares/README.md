@@ -460,7 +460,21 @@ git show 5276dad:Antares/Exterior-study.blend > "$OUT/step226.blend"
 blender -b "$OUT/step226.blend" --disable-autoexec --python-exit-code 1 -P Antares/scripts/apillar.py -- terminal "$OUT/study.blend"
 ```
 
+Step 228 fairs both rear pillars into the roof and the outer shoulders
+below them. Use `ANTARES_BPYLIB` as above and new output paths. The
+fit in `agents/ref/rear-roll.npz` is specific to the Step 227 mesh.
+
+```sh
+git show bd4e31f:Antares/Exterior-study.blend > "$OUT/step227.blend"
+blender -b "$OUT/step227.blend" --disable-autoexec --python-exit-code 1 -P Antares/scripts/backlight.py -- "$OUT/study.blend" "$OUT/rear-roll.json"
+```
+
 ## Status
+
+**Rear pillars and shoulders:** [Low rear view, paint and neutral grey](views/r20/rear-roll.png).
+The dip above the side-window trim and the notch in the shoulder
+have been reduced on both sides. The side-window trim, rear seal
+and straight lower window edge keep their previous positions.
 
 **Roof corners:** [Paint and grey, both sides](views/r20/terminal-c69.png).
 The white flash at each front pillar is gone. The seal and lining

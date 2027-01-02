@@ -20662,3 +20662,64 @@ in the left view the edge went from row 436.12 to 434.46, while
 the photographed edge was near row 460. The calculation stopped
 before a model build. The straight window edge, shut and pillar
 remain as in Step 227.
+
+### Step 228: roof to rear pillar and outer shoulder (R79)
+
+[Reported view, both sides and higher rear view](views/r20/rear-roll.png)
+
+The low rear view shows two separate ridges. Above the chrome, the
+roof flattened and then rose sharply to the rear seal. Below it, the
+near shoulder hid the pillar behind a second crest. The owner's
+photographs show a continuous roll in both places. The window corner
+and the boot shut are real edges and are not part of the roll.
+
+The reported 141 by 149 pixel crop matches the original viewport at
+0.998 correlation. The table measures the projected triangle edges
+every quarter pixel, not the brightness of the paint. Depth is the
+largest dip below the chord joining the ends of each interval.
+
+| Profile in the crop | Columns | Step 227 | Step 228 |
+|---|---:|---:|---:|
+| Roof above the side window | 30.5 to 90.5 | 2.950 px | 0.277 px |
+| Outer shoulder across the notch | 60.5 to 102.5 | 1.765 px | 0.152 px |
+
+**Metal.** The two sides share changes in height above inclined
+section planes. The fit reduces changes of slope between neighbouring
+triangles. On the shoulder it blends the slopes of sections at
+x = 47.93 and 54.12 mm, either side of the notch. Nearly coincident
+vertices move together. The first outline-only shoulder fit left a
+second crest visible in depth and was rejected. Another fit cut the
+rear surround. Freezing the four complete seat triangles rather
+than just their closest vertices kept the metal clear of the seal.
+
+`backlight.py` replays the fitted positions and blend weights from
+`rear-roll.npz`. The 5,966 body vertices move at most 0.266 mm
+(0.84 cm full size); 7,048 outer shoulder vertices move at most
+0.104 mm (0.33 cm). No vertex moves along the car. The finish uses
+the existing pillar and shoulder measurements on the new triangles,
+not the target curve. The studio lighting and paint colour are unchanged.
+
+**Saved model.** All 23 contact groups retain their members and
+coordinates, including all 394 rear seal contacts. The 5,301 lid
+boundary points, straight lower window edge, other 80 meshes and 11
+cameras are unchanged. Both independent and production builds match
+the packed geometry, corner normals and UVs. Twelve altered inputs
+were rejected.
+
+The new outline differs from Step 227 inside the repaired area. In
+71 frames from 39 views there were no new holes or outline changes
+outside it. Relative to the earlier fit that cut the seal, six of
+eight comparison views had identical outline masks. One background
+pixel changed classification in each low view; the corresponding
+projected edges moved less than 0.005 px. All 16 reopened frames,
+the reported paint and grey views and all 21,009 first hits matched
+the independent build. All ten studio checks passed.
+
+Packed SHA-256: `37dfec622d8c5c4d1fd3ecdd98a37f2c6bddbd747cbd944279dacae0d49b0e59`.
+
+**Limits.** In the pixel grid the roof still has a one-pixel step
+next to the fixed chrome. The folded return at the pillar foot remains
+sharper than the open panel. Two folds at x = 50.1 and 54.0 mm
+remain in the shoulder mesh (47 and 51.5 degrees). The first no
+longer forms a notch in the reported outline. This change does not
+raise the inner deck or change the front wings or indicators.
